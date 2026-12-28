@@ -1,0 +1,8 @@
+interpreter D:\ApexOptions\.venv numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py
+.......................E                                                 [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_the_installed_registry_serves_the_next_live_session _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\75656adab65a4d569af64bf7d2254b4e\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\75656adab65a4d569af64bf7d2254b4e\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_forecast_repairs.py::test_the_installed_registry_serves_the_next_live_session
+23 passed, 1 error in 38.48s

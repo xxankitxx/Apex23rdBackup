@@ -1,0 +1,688 @@
+{
+ "placebo_any35": {
+  "what": "35 signals of any book refused by coin flip",
+  "draws": 927,
+  "money_median": 180943727,
+  "money_p5": 30144439,
+  "money_p95": 1018295021,
+  "money_max": 5818232900,
+  "share_of_draws_beating_four_money": 0.282,
+  "draws_with_money_at_or_over_BG": 3,
+  "lost_median": 103,
+  "lost_min": 93,
+  "lost_p5": 97,
+  "draws_with_lost_at_or_under_BG(94)": 2,
+  "refused_losers_median": 16,
+  "refused_losers_max": 24,
+  "costs_median": 11806237,
+  "draws_costs_at_or_over_BG": 2,
+  "live_median": 262760,
+  "draws_live_at_or_over_BG": 13
+ },
+ "placebo_lead30": {
+  "what": "30 Leader signals refused by coin flip",
+  "draws": 736,
+  "money_median": 191263436,
+  "money_p5": 32433087,
+  "money_p95": 1012017589,
+  "money_max": 4058154409,
+  "share_of_draws_beating_four_money": 0.279,
+  "draws_with_money_at_or_over_BG": 1,
+  "lost_median": 103,
+  "lost_min": 95,
+  "lost_p5": 98,
+  "draws_with_lost_at_or_under_BG(94)": 0,
+  "refused_losers_median": 15,
+  "refused_losers_max": 22,
+  "costs_median": 11535817,
+  "draws_costs_at_or_over_BG": 0,
+  "live_median": 291946,
+  "draws_live_at_or_over_BG": 25
+ },
+ "placebo_far23": {
+  "what": "rule G kept; 23 Leader signals 3+ days from expiry refused by coin flip instead of filter B",
+  "draws": 1105,
+  "money_median": 3212021762,
+  "money_p5": 1864658461,
+  "money_p95": 5484897771,
+  "money_max": 8452108575,
+  "share_of_draws_beating_four_money": 1.0,
+  "draws_with_money_at_or_over_BG": 340,
+  "lost_median": 94,
+  "lost_min": 89,
+  "lost_p5": 91,
+  "draws_with_lost_at_or_under_BG(94)": 577,
+  "refused_losers_median": 12,
+  "refused_losers_max": 19,
+  "costs_median": 21558854,
+  "draws_costs_at_or_over_BG": 239,
+  "live_median": 595518,
+  "draws_live_at_or_over_BG": 311
+ },
+ "B_alone": {
+  "end_rs": 555584499,
+  "trades": 241,
+  "lost": 105,
+  "won": 136,
+  "up_days": 24,
+  "down_days": 11,
+  "worst_day_pct": -34.7,
+  "deepest_fall_pct": -66.4
+ },
+ "G_alone": {
+  "end_rs": 2759138345,
+  "trades": 246,
+  "lost": 102,
+  "won": 144,
+  "up_days": 25,
+  "down_days": 11,
+  "worst_day_pct": -34.8,
+  "deepest_fall_pct": -61.3
+ },
+ "four": {
+  "end_rs": 339132844,
+  "trades": 257,
+  "lost": 115,
+  "won": 142,
+  "up_days": 22,
+  "down_days": 14,
+  "worst_day_pct": -34.7,
+  "deepest_fall_pct": -66.5
+ },
+ "BG": {
+  "end_rs": 3869237074,
+  "trades": 233,
+  "lost": 94,
+  "won": 139,
+  "up_days": 27,
+  "down_days": 8,
+  "worst_day_pct": -34.8,
+  "deepest_fall_pct": -59.5
+ },
+ "leave_one_out": [
+  {
+   "out": "2026-10-21",
+   "bg": 5429819810,
+   "four": 540263169,
+   "ratio": 10.05,
+   "bg_lost": 88,
+   "four_lost": 107
+  },
+  {
+   "out": "2026-10-22",
+   "bg": 4314463367,
+   "four": 417833098,
+   "ratio": 10.33,
+   "bg_lost": 91,
+   "four_lost": 111
+  },
+  {
+   "out": "2026-10-23",
+   "bg": 1856555807,
+   "four": 174137795,
+   "ratio": 10.66,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-10-26",
+   "bg": 1228958329,
+   "four": 113106238,
+   "ratio": 10.87,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-10-27",
+   "bg": 331378773,
+   "four": 28560407,
+   "ratio": 11.6,
+   "bg_lost": 93,
+   "four_lost": 114
+  },
+  {
+   "out": "2026-10-28",
+   "bg": 3222054638,
+   "four": 282327366,
+   "ratio": 11.41,
+   "bg_lost": 90,
+   "four_lost": 111
+  },
+  {
+   "out": "2026-10-29",
+   "bg": 2631028917,
+   "four": 230977446,
+   "ratio": 11.39,
+   "bg_lost": 93,
+   "four_lost": 114
+  },
+  {
+   "out": "2026-10-30",
+   "bg": 3961178577,
+   "four": 347381247,
+   "ratio": 11.4,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-11-02",
+   "bg": 2874042586,
+   "four": 489923192,
+   "ratio": 5.87,
+   "bg_lost": 91,
+   "four_lost": 110
+  },
+  {
+   "out": "2026-11-03",
+   "bg": 4935258821,
+   "four": 433168798,
+   "ratio": 11.39,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-11-04",
+   "bg": 3846664326,
+   "four": 371113687,
+   "ratio": 10.37,
+   "bg_lost": 90,
+   "four_lost": 110
+  },
+  {
+   "out": "2026-11-05",
+   "bg": 3523276572,
+   "four": 320112719,
+   "ratio": 11.01,
+   "bg_lost": 93,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-11-06",
+   "bg": 2214977943,
+   "four": 194451511,
+   "ratio": 11.39,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-11-09",
+   "bg": 3757684053,
+   "four": 451106449,
+   "ratio": 8.33,
+   "bg_lost": 88,
+   "four_lost": 106
+  },
+  {
+   "out": "2026-11-11",
+   "bg": 4003040241,
+   "four": 351262342,
+   "ratio": 11.4,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-11-12",
+   "bg": 3615821844,
+   "four": 317023955,
+   "ratio": 11.41,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-11-13",
+   "bg": 4841656544,
+   "four": 410456289,
+   "ratio": 11.8,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-11-16",
+   "bg": 5931001189,
+   "four": 519829358,
+   "ratio": 11.41,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-11-17",
+   "bg": 864585533,
+   "four": 75696033,
+   "ratio": 11.42,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-11-18",
+   "bg": 2978647027,
+   "four": 290192835,
+   "ratio": 10.26,
+   "bg_lost": 91,
+   "four_lost": 111
+  },
+  {
+   "out": "2026-11-19",
+   "bg": 2220030010,
+   "four": 160024393,
+   "ratio": 13.87,
+   "bg_lost": 92,
+   "four_lost": 114
+  },
+  {
+   "out": "2026-11-20",
+   "bg": 1834072717,
+   "four": 173742472,
+   "ratio": 10.56,
+   "bg_lost": 94,
+   "four_lost": 114
+  },
+  {
+   "out": "2026-11-23",
+   "bg": 2335625560,
+   "four": 273302188,
+   "ratio": 8.55,
+   "bg_lost": 90,
+   "four_lost": 109
+  },
+  {
+   "out": "2026-11-25",
+   "bg": 3268533249,
+   "four": 286493561,
+   "ratio": 11.41,
+   "bg_lost": 91,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-11-26",
+   "bg": 2867579396,
+   "four": 251353037,
+   "ratio": 11.41,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-11-27",
+   "bg": 3458561765,
+   "four": 303145057,
+   "ratio": 11.41,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-11-30",
+   "bg": 3474039734,
+   "four": 304496583,
+   "ratio": 11.41,
+   "bg_lost": 93,
+   "four_lost": 114
+  },
+  {
+   "out": "2026-12-01",
+   "bg": 1509899662,
+   "four": 220972630,
+   "ratio": 6.83,
+   "bg_lost": 89,
+   "four_lost": 109
+  },
+  {
+   "out": "2026-12-02",
+   "bg": 3449714812,
+   "four": 302358415,
+   "ratio": 11.41,
+   "bg_lost": 93,
+   "four_lost": 114
+  },
+  {
+   "out": "2026-12-03",
+   "bg": 3869237074,
+   "four": 402790874,
+   "ratio": 9.61,
+   "bg_lost": 94,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-12-04",
+   "bg": 3426805900,
+   "four": 352221676,
+   "ratio": 9.73,
+   "bg_lost": 92,
+   "four_lost": 112
+  },
+  {
+   "out": "2026-12-07",
+   "bg": 3753970796,
+   "four": 329033729,
+   "ratio": 11.41,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-12-08",
+   "bg": 2143421547,
+   "four": 187866996,
+   "ratio": 11.41,
+   "bg_lost": 87,
+   "four_lost": 108
+  },
+  {
+   "out": "2026-12-09",
+   "bg": 3694800432,
+   "four": 373557956,
+   "ratio": 9.89,
+   "bg_lost": 93,
+   "four_lost": 110
+  },
+  {
+   "out": "2026-12-10",
+   "bg": 4788617312,
+   "four": 392365104,
+   "ratio": 12.2,
+   "bg_lost": 92,
+   "four_lost": 113
+  },
+  {
+   "out": "2026-12-11",
+   "bg": 3351307161,
+   "four": 281253747,
+   "ratio": 11.92,
+   "bg_lost": 92,
+   "four_lost": 113
+  }
+ ],
+ "leave_two_out": {
+  "pairs": 630,
+  "ratio_min": 3.513295355617322,
+  "ratio_p5": 5.869269101198937,
+  "ratio_median": 10.510053200960723,
+  "worst": [
+   [
+    "3.513295355617322",
+    "2026-11-02",
+    "2026-12-01",
+    "1121540061",
+    "319227377"
+   ],
+   [
+    "4.28338137194366",
+    "2026-11-02",
+    "2026-11-09",
+    "2792208209",
+    "651870092"
+   ],
+   [
+    "4.394235522851084",
+    "2026-11-02",
+    "2026-11-23",
+    "1734881096",
+    "394808400"
+   ],
+   [
+    "4.9391396696459156",
+    "2026-11-02",
+    "2026-12-03",
+    "2874042586",
+    "581891337"
+   ],
+   [
+    "4.988866292092231",
+    "2026-11-09",
+    "2026-12-01",
+    "1466370405",
+    "293928584"
+   ]
+  ],
+  "bg_money_min": 73580577
+ },
+ "best_five_days_removed": [
+  {
+   "day": "2026-11-02",
+   "gain_x": 1.94,
+   "without_it": {
+    "bg": 2874042586,
+    "four": 489923192,
+    "ratio": 5.87
+   },
+   "without_it_and_those_above": {
+    "bg": 2874042586,
+    "four": 489923192,
+    "ratio": 5.87,
+    "bg_lost": 91,
+    "four_lost": 110
+   }
+  },
+  {
+   "day": "2026-12-01",
+   "gain_x": 1.67,
+   "without_it": {
+    "bg": 1509899662,
+    "four": 220972630,
+    "ratio": 6.83
+   },
+   "without_it_and_those_above": {
+    "bg": 1121540061,
+    "four": 319227377,
+    "ratio": 3.51,
+    "bg_lost": 86,
+    "four_lost": 104
+   }
+  },
+  {
+   "day": "2026-11-09",
+   "gain_x": 1.37,
+   "without_it": {
+    "bg": 3757684053,
+    "four": 451106449,
+    "ratio": 8.33
+   },
+   "without_it_and_those_above": {
+    "bg": 1089599919,
+    "four": 424754235,
+    "ratio": 2.57,
+    "bg_lost": 80,
+    "four_lost": 95
+   }
+  },
+  {
+   "day": "2026-11-23",
+   "gain_x": 1.33,
+   "without_it": {
+    "bg": 2335625560,
+    "four": 273302188,
+    "ratio": 8.55
+   },
+   "without_it_and_those_above": {
+    "bg": 657728704,
+    "four": 342288667,
+    "ratio": 1.92,
+    "bg_lost": 76,
+    "four_lost": 89
+   }
+  },
+  {
+   "day": "2026-12-03",
+   "gain_x": 1.19,
+   "without_it": {
+    "bg": 3869237074,
+    "four": 402790874,
+    "ratio": 9.61
+   },
+   "without_it_and_those_above": {
+    "bg": 657728704,
+    "four": 406550586,
+    "ratio": 1.62,
+    "bg_lost": 76,
+    "four_lost": 87
+   }
+  }
+ ],
+ "live10": {
+  "four": {
+   "end": 283326,
+   "lost": 31,
+   "trades": 65,
+   "fall": -60.1,
+   "costs_end": 140162,
+   "costs_lost": 33
+  },
+  "B": {
+   "end": 396517,
+   "lost": 24,
+   "trades": 55,
+   "fall": -59.1,
+   "costs_end": 227016,
+   "costs_lost": 26
+  },
+  "G": {
+   "end": 443896,
+   "lost": 28,
+   "trades": 63,
+   "fall": -61.1,
+   "costs_end": 239467,
+   "costs_lost": 30
+  },
+  "BG": {
+   "end": 647404,
+   "lost": 23,
+   "trades": 56,
+   "fall": -59.2,
+   "costs_end": 370066,
+   "costs_lost": 25
+  }
+ },
+ "first18": {
+  "four": {
+   "end": 2588253,
+   "lost": 62,
+   "trades": 127,
+   "fall": -66.5,
+   "costs_end": 1290622,
+   "costs_lost": 69
+  },
+  "B": {
+   "end": 2982784,
+   "lost": 60,
+   "trades": 124,
+   "fall": -66.3,
+   "costs_end": 1565549,
+   "costs_lost": 67
+  },
+  "G": {
+   "end": 8566993,
+   "lost": 55,
+   "trades": 121,
+   "fall": -53.1,
+   "costs_end": 4571935,
+   "costs_lost": 62
+  },
+  "BG": {
+   "end": 9314389,
+   "lost": 52,
+   "trades": 117,
+   "fall": -54.6,
+   "costs_end": 5126034,
+   "costs_lost": 59
+  }
+ },
+ "last18": {
+  "four": {
+   "end": 12813991,
+   "lost": 53,
+   "trades": 130,
+   "fall": -60.9,
+   "costs_end": 6030952,
+   "costs_lost": 57
+  },
+  "B": {
+   "end": 18124504,
+   "lost": 45,
+   "trades": 117,
+   "fall": -59.5,
+   "costs_end": 7234482,
+   "costs_lost": 48
+  },
+  "G": {
+   "end": 31317372,
+   "lost": 47,
+   "trades": 125,
+   "fall": -61.3,
+   "costs_end": 9152919,
+   "costs_lost": 51
+  },
+  "BG": {
+   "end": 40451558,
+   "lost": 42,
+   "trades": 116,
+   "fall": -59.5,
+   "costs_end": 9929968,
+   "costs_lost": 45
+  }
+ },
+ "no_big": {
+  "four": {
+   "end": 6162329,
+   "lost": 111,
+   "trades": 236,
+   "fall": -70.1,
+   "costs_end": 648677,
+   "costs_lost": 122
+  },
+  "B": {
+   "end": 10428881,
+   "lost": 101,
+   "trades": 220,
+   "fall": -69.4,
+   "costs_end": 1161820,
+   "costs_lost": 111
+  },
+  "G": {
+   "end": 52995298,
+   "lost": 98,
+   "trades": 225,
+   "fall": -61.3,
+   "costs_end": 7421961,
+   "costs_lost": 109
+  },
+  "BG": {
+   "end": 73580577,
+   "lost": 90,
+   "trades": 212,
+   "fall": -59.5,
+   "costs_end": 8828151,
+   "costs_lost": 100
+  }
+ },
+ "replay26": {
+  "four": {
+   "end": 123957214,
+   "lost": 84,
+   "trades": 192,
+   "fall": -66.5,
+   "costs_end": 10726193,
+   "costs_lost": 93
+  },
+  "B": {
+   "end": 141204464,
+   "lost": 81,
+   "trades": 186,
+   "fall": -66.4,
+   "costs_end": 11299964,
+   "costs_lost": 89
+  },
+  "G": {
+   "end": 610934916,
+   "lost": 74,
+   "trades": 183,
+   "fall": -53.2,
+   "costs_end": 15749718,
+   "costs_lost": 83
+  },
+  "BG": {
+   "end": 588932844,
+   "lost": 71,
+   "trades": 177,
+   "fall": -54.7,
+   "costs_end": 16017390,
+   "costs_lost": 79
+  }
+ }
+}

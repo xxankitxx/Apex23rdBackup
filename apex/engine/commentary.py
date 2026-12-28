@@ -26,6 +26,7 @@ PERFORMANCE  one evaluation = one facts build (one numpy op over 14 stocks + ~60
 import json
 import math
 import os
+import re
 import zlib
 from collections import deque
 from dataclasses import dataclass, field
@@ -36,6 +37,7 @@ TONES = ("warning", "caution", "confidence", "praise", "lesson", "information")
 TONE_RANK = {t: i for i, t in enumerate(TONES)}            # lower = wins a tie first
 KINDS = ("entry", "premium", "trail", "basket", "greeks", "book", "structure", "time", "day", "data", "review")
 
+PAIR_GAP_S = 60.0        # the live pair: at most one remark a minute, warnings included (24 Dec: one every 3 s)
 MAX_PER_SEC = 1          # at most one new remark per evaluation second
 MAX_PER_10S = 3          # non-warning remarks in any 10-s window
 WARN_MIN_GAP_S = 15.0    # the same warning key never twice inside this, even if its watched number moved
@@ -90,6 +92,16 @@ def pts(x, nd=1):
 
 def pct(x, nd=1):
     return "—" if x is None else f"{x:+.{nd}f} %"
+
+
+def rule_pct(x):
+    """Compact rule-price return. Never round a near miss up across a whole percent."""
+    if x is None or not math.isfinite(x):
+        return "—"
+    value = f"{x:+.2f}".rstrip("0").rstrip(".")
+    if x > 0 and "." not in value and x < int(value):
+        return f"under {value} %"
+    return value.replace("-", "−") + " %"
 
 
 def mins(s):
@@ -344,34 +356,38 @@ def verdict_of(f: dict, trail: float) -> dict:
     if mf is not None and mf <= 3:
         rules.append(("EXIT-SOON", 0.9, f"{mins(mf * 60)} to the {f['flatten_hms']} flatten"))
     if bp >= 0.5 * trail and gf >= 0.6:
-        rules.append(("EXIT-SOON", 0.8, f"{gf:.0%} of the best gain (+{f['best_pct']:.0f} %) is gone"))
+        # under the entry the share passes 100 %, and "208 % of the gain is gone" says nothing
+        part = "all" if gf >= 1 else f"{100 * gf:.0f} %"
+        rules.append(("EXIT-SOON", 0.8, f"{part} of the best gain ({rule_pct(f['best_pct'])}) is gone{f.get('pair_lock_text', '')}"))
     if (f.get("sync_against") or 0.0) >= 0.5 and f.get("z_for", 0.0) <= -1.0:
-        rules.append(("EXIT-SOON", 0.75, f"the basket flipped against you: {f['sync_against']:.0%} of the weight the other way"))
+        rules.append(("EXIT-SOON", 0.75, f"big stocks have turned against you: {100 * f['sync_against']:.0f} % of Nifty by weight"))
     if sd is not None and sd <= 0.5 * trail:
         rules.append(("WATCH", 0.7, f"spot {sd:.1f} pts from the stop"))
     if bp >= 0.5 * trail and gf >= 0.35:
-        rules.append(("WATCH", 0.6, f"given back {f['giveback_pct']:.0f} % of {f['best_pct']:.0f} %"))
+        rules.append(("WATCH", 0.6, f"{'all' if gf >= 1 else f'{100 * gf:.0f} %'} of the best gain ({rule_pct(f['best_pct'])}) is gone{f.get('pair_lock_text', '')}"))
     if f.get("sellers_q") == "REFILLING" and f.get("sellers_o") == "REFILLING" and (f.get("prem_slope60") or 0.0) < 0:
-        rules.append(("WATCH", 0.55, "sellers are refilling on your contract and the premium is slipping"))
+        rules.append(("WATCH", 0.55, "new sell orders keep coming on your option and its price is slipping"))
     if (f.get("top_hurter_pts") or 0.0) <= -3.0 and f.get("n_hurting", 0) > f.get("n_helping", 0):
-        rules.append(("WATCH", 0.5, f"{f['top_hurter']} is dragging ({f['top_hurter_pts']:+.1f} pts) and more stocks hurt than help"))
+        rules.append(("WATCH", 0.5, f"{f['top_hurter']} pulls against you ({f['top_hurter_pts']:+.1f} points) and more big stocks hurt than help"))
     if (f.get("iv_share") or 0.0) >= 0.5:
-        rules.append(("WATCH", 0.45, f"{f['iv_share']:.0%} of the gain is IV, not spot — it can leave as fast as it came"))
+        rules.append(("WATCH", 0.45, "half or more of the option's rise is from options getting dearer, not from Nifty moving"))
     if f.get("regime_with") == -1:
         rules.append(("WATCH", 0.4, f"the regime is {f['regime'].lower()} the other way"))
     if f.get("gap_on"):
         rules.append(("WATCH", 0.4, "data gap: the stop cannot be trusted until fresh quotes arrive"))
     # evidence FOR holding (only these can justify a HOLD)
     if f.get("trail_armed") and (f.get("locked_pts") or 0.0) > 0:
-        rules.append(("HOLD", 0.8, f"the trail locks {f['locked_pts']:+.1f} spot pts; the stop is past your entry"))
+        rules.append(("HOLD", 0.8, f"the trailing trigger is {f['locked_pts']:+.1f} spot pts beyond entry"))
     if (f.get("sync_for") or 0.0) >= 0.5 and f.get("z_for", 0.0) >= 0:
-        rules.append(("HOLD", 0.7, f"{f['sync_for']:.0%} of the index weight is moving your way"))
-    if f.get("sellers_q") in ("PULLED", "DRAIN-FAST") or f.get("sellers_o") in ("PULLED", "DRAIN-FAST"):
-        rules.append(("HOLD", 0.65, f"sellers on your contract are {f['sellers_q'].lower()}"))
+        rules.append(("HOLD", 0.7, f"{100 * f['sync_for']:.0f} % of Nifty by weight is moving your way"))
+    gone = {"PULLED": "being withdrawn", "DRAIN-FAST": "falling fast"}
+    sellers = gone.get(f.get("sellers_q")) or gone.get(f.get("sellers_o"))      # name the reading that is true
+    if sellers:
+        rules.append(("HOLD", 0.65, f"sell orders on your option are {sellers}"))
     if f.get("top_helper") and (f.get("top_helper_pts") or 0.0) >= 3.0 and f.get("n_helping", 0) >= f.get("n_hurting", 0):
-        rules.append(("HOLD", 0.6, f"{f['top_helper']} carries {f['top_helper_pts']:+.1f} pts of this move"))
+        rules.append(("HOLD", 0.6, f"{f['top_helper']} adds {f['top_helper_pts']:+.1f} Nifty points your way"))
     if (f.get("spot_fav") or 0.0) > 0 and (f.get("spot_r60") or 0.0) > 0:
-        rules.append(("HOLD", 0.5, f"spot {f['spot_fav']:+.1f} pts in your favour and still moving ({f['spot_r60']:+.1f} in 60 s)"))
+        rules.append(("HOLD", 0.5, f"Nifty is {f['spot_fav']:+.1f} points your way and still moving ({f['spot_r60']:+.1f} in a minute)"))
     if not rules:
         return {"level": "WATCH", "score": 0.3, "reason": "no evidence either way yet"}
     lvl = max(rules, key=lambda r: (LEVELS.index(r[0]), r[1]))
@@ -379,8 +395,9 @@ def verdict_of(f: dict, trail: float) -> dict:
 
 
 # ── REVIEW at the exit ───────────────────────────────────────────────────────────────────────────────
-def review_of(t: dict, f: Optional[dict]) -> str:
-    """One sentence-group from the closed trade record `t` (paper.close_trade) and the last facts `f`."""
+def review_of(t: dict, f: Optional[dict], why: Optional[str] = None) -> str:
+    """One sentence-group from the closed trade record `t` (paper.close_trade) and the last facts `f`.
+    why = the exit in plain words (the pair account, 24 Dec); None = the reason's first word, as before."""
     bits = []
     mid_in = _n(t.get("mid_in"))
     if mid_in:
@@ -388,6 +405,10 @@ def review_of(t: dict, f: Optional[dict]) -> str:
         bits.append(f"entered {over:+.2f} over the mid" if over > 0.05 else "entered at the mid" if abs(over) <= 0.05 else f"entered {abs(over):.2f} under the mid")
     best = 100.0 * max(t.get("peak_pts") or 0.0, 0.0) / t["entry"]
     bits.append(f"best {best:+.0f} %, closed {t['ret_pct']:+.0f} % ({rs(t['pnl_rs'])}, {t['lots']} lots)")
+    if t.get("true_fill"):                   # docs/184 (183 C-02): the figures above are rule prices before charges
+        net = _n(t.get("net_rs"))
+        bits.append(f"at rule prices; the account {'made' if net > 0 else 'lost' if net < 0 else 'was flat at'} {rs(abs(net))} after charges"
+                    if net is not None else "at rule prices; the account's own result is not known")
     gb = best - t["ret_pct"]
     if gb >= 3:
         bits.append(f"gave back {gb:.0f} %")
@@ -400,8 +421,112 @@ def review_of(t: dict, f: Optional[dict]) -> str:
             bits.append(f"IV {'gave' if f['iv_pts'] > 0 else 'took'} {abs(f['iv_pts']):.1f} pts")
         if f.get("theta_pts_so_far") is not None and f["theta_pts_so_far"] <= -0.5:
             bits.append(f"theta took {abs(f['theta_pts_so_far']):.1f} pts over {mins(t.get('hold_s'))}")
-    bits.append(f"out on {t['reason'].split(' ')[0]}")
+    bits.append(why or f"out on {t['reason'].split(' ')[0]}")
     return "This trade: " + "; ".join(bits) + "."
+
+
+# ── 24 Dec: the pair account (conductor.PairConductor, policy "pair") ─────────────────────────────────
+# Most remarks were written for a book that buys breakouts and sells on a spot trail. The pair's books have fixed exits
+# and refuse nothing. 25 Dec: its live remarks are a short list of their own (cmt_pair.py), at most one a minute. The
+# entry and review cards still borrow older lines, and one that names a trail, a rule, a gate, a regime, an entry grade
+# or an amount at the rule's price as the owner's own money is left out by this pattern.
+_PAIR_NOT = re.compile(
+    r"trail|\block|\bstops?\b|stop_|\brules?\b|target|regime|\bbreak|breakout|\bbroke|retest|tested twice|second attempt|"
+    r"\bgates?\b|veto|advisor|\bengine\b|episode|swing|\bgrade|reason_|\{guard|ref_|hour_|19 Oct|\bband\b|textbook|"
+    r"paper|\bLTP\b|\{entry[:}_]|entry_(?:over|cost|vs|spread|look)|over_mid|mid_in|mid_txt|got the mid|"
+    r"pnl_rs|day_pnl|day_best|\{capital|cap_deployed|last_entry|cost_status|no next one|"
+    r"An exit is pending|real return", re.I)
+
+
+def pair_account(eng):
+    """True while the account on the panel is the live pair."""
+    return (getattr(getattr(eng, "conductor", None), "policy", None) == "pair"
+            and getattr(eng.conductor, "name", None) == eng.champion)
+
+
+def pair_facts(f, ctx, pos):
+    """Put the source book's REAL exits in place of the old account's: the forced exit time, and no Nifty stop for a
+    book that sells on the option's price only. Returns the price levels for the verdict."""
+    from .. import config
+    from .decision_commentary import pair_ladder
+    rules, levels = pair_ladder(ctx, pos, ctx["now_s"])
+    # A peak in the observed price path does not itself arm a lock. Only the
+    # source book's own lock state may identify an active floor at this time.
+    f["pair_lock_text"] = ""
+    for level in levels:
+        if level["kind"] == "LOCK_ARM":
+            f["pair_lock_text"] = f" · lock unconfirmed (needs ₹{level['px']:.2f})"
+        elif level["kind"] == "LOCK":
+            f["pair_lock_text"] = f" · lock armed (floor ₹{level['px']:.2f})"
+    h, m = (int(x) for x in rules["flat_at"].split(":"))
+    f.update(flatten_hms=rules["flat_at"],
+             min_to_flatten=h * 60 + m - config.hm(ctx["now_dt"]) - ctx["now_dt"].second / 60.0)
+    if not any(x["kind"] == "SPOT_STOP" for x in levels):
+        f.update(stop_spot=None, stop_dist=None)
+    paid = _n(pos.get("fill_entry")) if pos.get("true_fill") else _n(pos.get("entry"))
+    bid, ltp = f.get("bid"), f.get("ltp")
+    # True only when the option is over what was paid at the bid AND by the rule's price; False when it is under on both
+    up = None if not (paid and bid and ltp) else True if bid > paid and ltp > f["entry"] else False if bid < paid and ltp < f["entry"] else None
+    f.update(trail_armed=False, locked_pts=None, locked_rs_est=None, regime_with=0, acct_paid=paid, acct_up=up,
+             pair_left_s=min(x for x in (rules.get("clock_left_s"), f["min_to_flatten"] * 60) if x is not None))
+    return rules, levels
+
+
+def pair_verdict(f, exits, trail):
+    """verdict_of without the old account's exits: EXIT-SOON only when one of the source book's own exits is close."""
+    rules, levels = exits
+    base = verdict_of(dict(f, exit_pending=False, stop_dist=None, min_to_flatten=None, gap_on=False), trail)
+    if base["level"] == "EXIT-SOON":
+        base = dict(base, level="WATCH")
+    if f.get("exit_pending"):
+        from .decision_commentary import pair_reason
+        return {"level": "EXIT-SOON", "score": 1.0, "reason": f"being sold: {pair_reason(f.get('pending_reason'))}"}
+    if f.get("gap_on"):
+        return {"level": "WATCH", "score": 0.7, "reason": "data gap: a sale on price waits for fresh prices"}
+    near = []
+    d, sp, ltp, entry = f["dir"], f.get("spot"), f.get("ltp"), f["entry"]
+    for x in levels:
+        k, px = x["kind"], x["px"]
+        if k == "TARGET" and ltp >= px - 0.02 * entry:
+            near.append(f"the option is close to its selling price {px:.2f}")
+        elif k in ("SL", "LOCK") and ltp <= px + 0.02 * entry:
+            near.append(f"the option is close to {px:.2f}, where it is sold")
+        elif k == "SPOT_STOP" and sp is not None and (sp - px) * d <= 3:
+            near.append(f"Nifty is close to {px:,.1f}, where the trade is sold")
+        elif k == "SPOT_TARGET" and sp is not None and (px - sp) * d <= 3:
+            near.append(f"Nifty is close to its level {px:,.1f}, where the trade is sold")
+    left = min(x for x in (rules.get("clock_left_s"), f["min_to_flatten"] * 60) if x is not None)
+    if left <= 180:
+        near.append(f"it is sold on time in {mins(max(left, 0))}")
+    return {"level": "EXIT-SOON", "score": 0.95, "reason": near[0]} if near else base
+
+
+def pair_entry_card(card, record):
+    """The entry card without the grade, which was fitted to the old account's breakouts on 19 Oct."""
+    facts = [x for x in str(card["lines"][1]).split(" · ") if not _PAIR_NOT.search(x) and "no push" not in x]
+    return dict(card, grade=None, verdict=None, score=None,
+                lines=[x for x in ("At entry: " + "; ".join(facts) if facts else None, record) if x])
+
+
+def pair_review(t, why):
+    """The remark at the sale: why, and what the account made or lost."""
+    net = _n(t.get("net_rs"))
+    if net is None:
+        return f"Sold: {why}. The account's own result is not known."
+    did = f"made {rs(net)}" if net > 0 else f"lost {rs(-net)}" if net < 0 else "neither made nor lost money"
+    return f"Sold: {why}. The account {did} after charges."
+
+
+def pair_review_card(t, trades):
+    """What the closed trade did, in three plain lines."""
+    from .decision_commentary import pair_name, pair_reason
+    best = 100.0 * max(_n(t.get("peak_pts")) or 0.0, 0.0) / t["entry"]
+    nets = [_n(x.get("net_rs")) for x in trades if not x.get("adjustment")]
+    day = f"Today: {len(nets)} trade{'' if len(nets) == 1 else 's'}"
+    if nets and all(x is not None for x in nets):
+        day += f", {sum(1 for x in nets if x > 0)} won, {rs(sum(nets))} after charges"
+    return {"grade": None, "lines": [f"{pair_name(t.get('src'))}'s trade, held {mins(t.get('hold_s'))}: {pair_reason(t.get('reason'))}.",
+                                     f"By the rule's price it closed at {rule_pct(t['ret_pct'])}. Its best was {rule_pct(best)}.", day + "."]}
 
 
 # ── the engine-side object ───────────────────────────────────────────────────────────────────────────
@@ -456,6 +581,10 @@ class Commentary:
         self._n_today = 0
         self._tape_n = 0
         self._hold_since = None
+        from .cmt_pair import TEMPLATES as pair_list      # here, not at the first trade: an import there would cost that step
+        self._pair_tp = pair_list
+        self._pair_said = -1e9                      # market time of the pair's last remark
+        self._pair_exits = None                     # the held trade's real exits while the pair is live, else None
         self.eval_ms = 0.0
 
     # ── lifecycle ────────────────────────────────────────────────────────────
@@ -465,26 +594,34 @@ class Commentary:
         if book is None:
             return
         now = ctx["now_s"]
+        pair = pair_account(eng)
         if book.pos is None:
             if self.memo is not None:                       # the trade just closed: review it once
                 t = book.trades[-1] if book.trades else None
                 if t and int(round(t["t_in"])) == self.memo.trade_id:
+                    why = None
+                    if pair:
+                        from .decision_commentary import pair_reason
+                        why = pair_reason(t.get("reason"))
                     self._emit(ctx, Template("review", "review", "lesson", 100, lambda f: True,
-                                             ["{text}"], once=True), self.last_facts or {}, {"text": review_of(t, self.last_facts)})
+                                             ["{text}"], once=True), self.last_facts or {},
+                                                      {"text": pair_review(t, why) if pair else review_of(t, self.last_facts, why)})
                     self.review = self.items[0] if self.items else None
                     for m in self.mods:
                         fn = getattr(m, "review_card", None)
                         if fn and self.review_card is None:
                             try:
-                                card = fn(t, self.last_facts or {})
+                                card = pair_review_card(t, book.trades) if pair else fn(t, self.last_facts or {})
                                 if card:
                                     self.review_card = dict(card, pnl_rs=t.get("pnl_rs"), ret_pct=t.get("ret_pct"),
+                                                            net_rs=t.get("net_rs"), true_fill=bool(t.get("true_fill")),  # docs/184
                                                             time=ctx["now_dt"].strftime("%H:%M:%S"), t=round(ctx["now_s"], 1))
                                     for m2 in self.mods:            # the basket's "who made / who ruined it" lines
                                         fn2 = getattr(m2, "review_lines", None)
                                         if fn2:
                                             try:
-                                                extra = [x for x in fn2(t, self.last_facts or {}, limit=2) if x]
+                                                extra = [x for x in fn2(t, self.last_facts or {}, limit=2) if x
+                                                         and not (pair and _PAIR_NOT.search(x))]
                                                 self.review_card["lines"] = list(self.review_card.get("lines") or []) + extra
                                             except Exception as e:
                                                 self._warn(m2, "review_lines", e)
@@ -507,6 +644,7 @@ class Commentary:
                         self._warn(m, "extend_memo", e)
             self.items.clear(); self.review = None; self.verdict = None; self.entry_card = None; self.review_card = None
             self._fired.clear(); self._recent.clear(); self._hold_since = None
+            self._pair_said = -1e9
             self._last_eval_s = -1e9                          # evaluate on the entry tick itself
         if now - self._last_eval_s < 1.0:
             return
@@ -516,6 +654,9 @@ class Commentary:
         if px:
             self.memo.prem.append((now, px)); self.memo.prem_sum += px
         f = build_facts(ctx, eng, book, self.memo)
+        self._pair_exits = None
+        if pair:
+            self._pair_exits = pair_facts(f, ctx, book.pos)      # before the content modules read the exits
         for m in self.mods:
             fn = getattr(m, "extend_facts", None)
             if fn:
@@ -538,6 +679,8 @@ class Commentary:
                             rl = _track.line(book.pos, book.pos.get("src") or book.name)
                             if rl and len(card.get("lines") or []) >= 3:
                                 card = dict(card, ref_line=card["lines"][2], lines=list(card["lines"][:2]) + [rl], record=rl)
+                            if pair:
+                                card = pair_entry_card(card, rl)
                             self.entry_card = dict(card, time=ctx["now_dt"].strftime("%H:%M:%S"))
                             self._tape(ctx, {"kind": "entry_card", "trade_id": f["trade_id"], **card})
                     except Exception as e:
@@ -548,7 +691,7 @@ class Commentary:
 
     # ── verdict with upward-only hysteresis (a warning is immediate; a calm-down needs 3 s) ─────
     def _verdict(self, ctx, f, trail):
-        v = verdict_of(f, trail)
+        v = verdict_of(f, trail) if self._pair_exits is None else pair_verdict(f, self._pair_exits, trail)
         prev = self.verdict
         if prev and LEVELS.index(v["level"]) < LEVELS.index(prev["level"]):
             self._hold_since = self._hold_since if self._hold_since is not None else ctx["now_s"]
@@ -568,11 +711,13 @@ class Commentary:
     # ── the selector ───────────────────────────────────────────────────────────
     def _select(self, ctx, f):
         now = ctx["now_s"]
+        if self._pair_exits is not None and now - self._pair_said < PAIR_GAP_S:
+            return
         while self._recent and now - self._recent[0] > 10.0:
             self._recent.popleft()
         budget_ok = len(self._recent) < MAX_PER_10S
         cands = []
-        for tp in self.templates:
+        for tp in (self.templates if self._pair_exits is None else self._pair_tp):
             if tp.kind == "review" or f["hold_s"] < tp.min_hold_s:
                 continue
             fired = self._fired.get(tp.key)
@@ -600,6 +745,8 @@ class Commentary:
             return
         best = min(cands, key=lambda tp: (TONE_RANK[tp.tone] if tp.tone == "warning" else 1, -tp.prio, tp.key))
         self._emit(ctx, best, f)
+        if self._pair_exits is not None:
+            self._pair_said = now
 
     def _emit(self, ctx, tp: Template, f: dict, extra: Optional[dict] = None):
         fired = self._fired.setdefault(tp.key, {"t": -1e9, "n": 0, "watch": {}})
@@ -681,9 +828,9 @@ TEMPLATES: List[Template] = [
     Template(
         key="trail_lock", kind="trail", tone="confidence", prio=85, cooldown_s=60, step={"locked_pts": 3.0},
         when=lambda f: f.get("trail_armed") and (f.get("locked_pts") or 0) > 0,
-        phrasings=["The premium is {ret_pct:+.0f} %; the trail now locks {locked_pts:+.0f} spot pts (≈ {locked_rs_txt}) — the stop {stop_spot:.0f} is on the right side of your entry {spot_in:.0f}.",
-                   "Stop moved to {stop_spot:.0f}: {locked_pts:+.0f} spot pts are yours whatever happens next (≈ {locked_rs_txt} at delta {delta:.2f}).",
-                   "Locked in: spot can come back {stop_dist:.0f} pts before the trail fires, and it fires {locked_pts:+.0f} pts beyond where you got in."],
+        phrasings=["The trail is {locked_pts:+.0f} spot pts beyond the entry at {spot_in:.0f}. The trigger is {stop_spot:.0f}.",
+                   "The stop is now {stop_spot:.0f}. At delta {delta:.2f} the estimated move is {locked_rs_txt}. The final option fill can differ.",
+                   "Spot is {stop_dist:.0f} pts from the trailing stop. The option can still lose money after costs."],
         slots=lambda f: {"locked_rs_txt": rs(f.get("locked_rs_est"))},
         note="pos.stop_spot / pos.spot_in are the book's own numbers (D-116); the rupee figure is delta × qty, an estimate."),
     Template(
@@ -726,9 +873,10 @@ TEMPLATES: List[Template] = [
     Template(
         key="giveback", kind="premium", tone="warning", prio=88, cooldown_s=30, step={"giveback_frac": 0.1},
         when=lambda f: (f.get("best_pts") or 0) >= 6 and (f.get("giveback_frac") or 0) >= 0.35,
-        phrasings=["You have given back {giveback_pct:.0f} % of a {best_pct:+.0f} % best — the premium is {ltp:.2f} against a peak of {peak:.2f}; {guard}.",
-                   "Peak was {best_pct:+.0f} %, now {ret_pct:+.0f} %: {giveback_frac:.0%} of the gain is gone. {guard_cap} is the only thing deciding."],
-        slots=lambda f: {"peak": (f.get("entry") or 0.0) + (f.get("best_pts") or 0.0), "guard": guard_text(f),
+        phrasings=["The premium fell from {peak:.2f} ({best_return}) to {ltp:.2f} ({now_return}) under the rule. {guard_cap}.",
+                   "The best rule return was {best_return}. It is now {now_return}. {guard_cap}."],
+        slots=lambda f: {"peak": (f.get("entry") or 0.0) + (f.get("best_pts") or 0.0),
+                         "best_return": rule_pct(f.get("best_pct")), "now_return": rule_pct(f.get("ret_pct")),
                          "guard_cap": guard_text(f)[0].upper() + guard_text(f)[1:]},
         note="warning: the honesty rule — the panel must say when the gain is leaving, with the numbers."),
     Template(

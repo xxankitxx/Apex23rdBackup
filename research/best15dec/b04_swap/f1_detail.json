@@ -1,0 +1,157 @@
+{
+ "changes": [
+  {
+   "day": "2026-10-26",
+   "book": "apex_edge",
+   "side": "CE",
+   "hour": 14.3,
+   "alpha": 14.1,
+   "new": 3.8,
+   "held_alpha": 30.0,
+   "held_new": 5.1
+  },
+  {
+   "day": "2026-10-30",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 14.27,
+   "alpha": -10.2,
+   "new": 4.5,
+   "held_alpha": 7.5,
+   "held_new": 5.2
+  },
+  {
+   "day": "2026-11-02",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "hour": 14.61,
+   "alpha": 0.8,
+   "new": 3.0,
+   "held_alpha": 43.6,
+   "held_new": 7.7
+  },
+  {
+   "day": "2026-11-06",
+   "book": "apex_edge",
+   "side": "CE",
+   "hour": 14.15,
+   "alpha": 20.4,
+   "new": 8.3,
+   "held_alpha": 22.0,
+   "held_new": 5.0
+  },
+  {
+   "day": "2026-11-11",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "hour": 14.29,
+   "alpha": 1.5,
+   "new": 3.0,
+   "held_alpha": 15.0,
+   "held_new": 13.5
+  },
+  {
+   "day": "2026-11-13",
+   "book": "spot_orb45",
+   "side": "PE",
+   "hour": 14.07,
+   "alpha": -20.5,
+   "new": 3.1,
+   "held_alpha": 51.3,
+   "held_new": 17.6
+  },
+  {
+   "day": "2026-11-17",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "hour": 14.12,
+   "alpha": -16.3,
+   "new": 5.5,
+   "held_alpha": 6.5,
+   "held_new": 5.0
+  },
+  {
+   "day": "2026-11-18",
+   "book": "apex_edge",
+   "side": "CE",
+   "hour": 14.63,
+   "alpha": -2.1,
+   "new": 3.0,
+   "held_alpha": 22.5,
+   "held_new": 17.4
+  },
+  {
+   "day": "2026-11-25",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "hour": 14.12,
+   "alpha": 4.9,
+   "new": 4.5,
+   "held_alpha": 9.0,
+   "held_new": 5.0
+  },
+  {
+   "day": "2026-11-27",
+   "book": "noise_brk",
+   "side": "PE",
+   "hour": 14.73,
+   "alpha": 4.4,
+   "new": 3.8,
+   "held_alpha": 23.1,
+   "held_new": 17.2
+  },
+  {
+   "day": "2026-12-11",
+   "book": "noise_brk",
+   "side": "CE",
+   "hour": 14.05,
+   "alpha": 13.7,
+   "new": 20.9,
+   "held_alpha": 7.1,
+   "held_new": 5.0
+  },
+  {
+   "day": "2026-12-11",
+   "book": "apex_edge",
+   "side": "CE",
+   "hour": 14.51,
+   "alpha": 6.6,
+   "new": 3.8,
+   "held_alpha": 29.4,
+   "held_new": 9.2
+  }
+ ],
+ "score": {
+  "name": "late14_m5_x3",
+  "lost": 75,
+  "trades": 227,
+  "lost_change": -4,
+  "end_rs": 306910355680,
+  "x": 1.742,
+  "x_first18": 1.28,
+  "x_last18": 1.361,
+  "x_live": 1.035,
+  "x_costs": 1.036,
+  "x_nobig": 1.39,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   2,
+   1,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ }
+}

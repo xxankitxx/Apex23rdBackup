@@ -1,0 +1,1180 @@
+{
+ "alpha": {
+  "lost": 79,
+  "trades": 227,
+  "end_rs": 176183435905,
+  "dec1415": [
+   9,
+   18,
+   75719
+  ]
+ },
+ "rules": {
+  "m1_edge_against15": {
+   "name": "m1_edge_against15",
+   "lost": 73,
+   "trades": 222,
+   "lost_change": -6,
+   "end_rs": 277412306848,
+   "x": 1.575,
+   "x_first18": 1.462,
+   "x_last18": 1.074,
+   "x_live": 0.984,
+   "x_costs": 1.035,
+   "x_nobig": 1.581,
+   "fall": -43.9,
+   "big": 45,
+   "refused": [
+    10,
+    3,
+    0
+   ],
+   "days": [
+    5,
+    3,
+    28
+   ],
+   "passes": true,
+   "strict": false,
+   "dec1415": [
+    9,
+    18,
+    75719
+   ],
+   "how": "Edge book (apex_edge) is refused when the future has moved 25 points or more AGAINST the trade over the last 15 minutes (a call after a 25-point fall, a put after a 25-point rise).",
+   "alpha_trades_refused_directly": 11,
+   "refused_rows": [
+    [
+     "2026-10-21",
+     "09:49",
+     "apex_edge",
+     "CE",
+     -9.8
+    ],
+    [
+     "2026-10-21",
+     "10:35",
+     "apex_edge",
+     "PE",
+     -3.4
+    ],
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     "PE",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "11:33",
+     "apex_edge",
+     "CE",
+     -10.1
+    ],
+    [
+     "2026-10-30",
+     "14:16",
+     "apex_edge",
+     "PE",
+     -10.2
+    ],
+    [
+     "2026-10-30",
+     "14:21",
+     "ts_c20_9y",
+     "CE",
+     -0.7
+    ],
+    [
+     "2026-11-04",
+     "10:50",
+     "apex_edge",
+     "PE",
+     19.2
+    ],
+    [
+     "2026-11-18",
+     "09:57",
+     "apex_edge",
+     "PE",
+     7.6
+    ],
+    [
+     "2026-11-18",
+     "10:07",
+     "ts_c20_9y",
+     "CE",
+     -4.8
+    ],
+    [
+     "2026-11-18",
+     "14:37",
+     "apex_edge",
+     "CE",
+     -2.1
+    ],
+    [
+     "2026-11-26",
+     "11:54",
+     "apex_edge",
+     "PE",
+     -9.7
+    ],
+    [
+     "2026-11-27",
+     "11:38",
+     "apex_edge",
+     "PE",
+     -11.2
+    ],
+    [
+     "2026-12-11",
+     "14:30",
+     "apex_edge",
+     "CE",
+     6.6
+    ]
+   ],
+   "refused_by_day": 8,
+   "worst_day_pct": -25.7,
+   "dec1415_refused": [],
+   "coin_toss_40_draws": {
+    "draws": 40,
+    "chance_money_as_good": 0,
+    "chance_losers_as_few": 0,
+    "chance_both": 0,
+    "chance_passes": 2,
+    "chance_strict": 0,
+    "median_x": 0.5025,
+    "median_lost": 77.0
+   },
+   "neighbours": "Edge, 15-minute move against of 15/20/25/30/35/40 points: all six pass (losers 69-76, money x1.20-2.65); 20 is strict, 25 misses strict only on live days (x0.98)."
+  },
+  "m2_breakout_pop_in_pullback": {
+   "name": "m2_breakout_pop_in_pullback",
+   "lost": 73,
+   "trades": 222,
+   "lost_change": -6,
+   "end_rs": 368006710646,
+   "x": 2.089,
+   "x_first18": 1.514,
+   "x_last18": 1.379,
+   "x_live": 1.311,
+   "x_costs": 1.052,
+   "x_nobig": 2.1,
+   "fall": -37.7,
+   "big": 44,
+   "refused": [
+    6,
+    0,
+    0
+   ],
+   "days": [
+    6,
+    0,
+    30
+   ],
+   "passes": true,
+   "strict": true,
+   "dec1415": [
+    9,
+    18,
+    75719
+   ],
+   "how": "Breakout book (noise_brk) is refused when the future jumped 9+ points the trade's way in the last minute while still 27+ points short of its own 15-minute extreme on the trade's side (a one-minute pop inside a pullback, not a breakout).",
+   "alpha_trades_refused_directly": 6,
+   "refused_rows": [
+    [
+     "2026-10-22",
+     "09:22",
+     "noise_brk",
+     "PE",
+     -6.0
+    ],
+    [
+     "2026-10-26",
+     "09:39",
+     "noise_brk",
+     "PE",
+     -14.0
+    ],
+    [
+     "2026-10-28",
+     "10:44",
+     "noise_brk",
+     "PE",
+     -8.9
+    ],
+    [
+     "2026-11-25",
+     "09:45",
+     "noise_brk",
+     "CE",
+     -3.6
+    ],
+    [
+     "2026-11-30",
+     "09:56",
+     "noise_brk",
+     "CE",
+     -16.6
+    ],
+    [
+     "2026-12-09",
+     "10:00",
+     "noise_brk",
+     "CE",
+     -9.9
+    ]
+   ],
+   "refused_by_day": 6,
+   "worst_day_pct": -28.1,
+   "dec1415_refused": [],
+   "coin_toss_40_draws": {
+    "draws": 40,
+    "chance_money_as_good": 0,
+    "chance_losers_as_few": 0,
+    "chance_both": 0,
+    "chance_passes": 12,
+    "chance_strict": 4,
+    "median_x": 0.8625,
+    "median_lost": 78.0
+   },
+   "neighbours": "last-minute jump 9/11/13 with pullback 15-35: all 15 settings pass the strict bar; a jump of only 5 or 7 fails with pullback under 30 (money x0.66-0.85)."
+  },
+  "m3_leader_call_at_high": {
+   "name": "m3_leader_call_at_high",
+   "lost": 77,
+   "trades": 224,
+   "lost_change": -2,
+   "end_rs": 225217469177,
+   "x": 1.278,
+   "x_first18": 1.078,
+   "x_last18": 1.184,
+   "x_live": 1.184,
+   "x_costs": 1.02,
+   "x_nobig": 1.277,
+   "fall": -43.9,
+   "big": 44,
+   "refused": [
+    4,
+    2,
+    0
+   ],
+   "days": [
+    3,
+    0,
+    33
+   ],
+   "passes": true,
+   "strict": true,
+   "dec1415": [
+    9,
+    18,
+    75719
+   ],
+   "how": "Leader calls (ts_c20_9y CE) are refused when the future sits in the top tenth of the day's range so far (buying calls at the day's high).",
+   "alpha_trades_refused_directly": 5,
+   "refused_rows": [
+    [
+     "2026-11-03",
+     "09:25",
+     "ts_c20_9y",
+     "CE",
+     0.6
+    ],
+    [
+     "2026-11-03",
+     "09:48",
+     "ts_c20_9y",
+     "CE",
+     -13.5
+    ],
+    [
+     "2026-11-03",
+     "11:36",
+     "ts_c20_9y",
+     "CE",
+     7.4
+    ],
+    [
+     "2026-11-17",
+     "11:16",
+     "ts_c20_9y",
+     "CE",
+     -0.2
+    ],
+    [
+     "2026-11-17",
+     "11:56",
+     "ts_c20_9y",
+     "CE",
+     -1.6
+    ],
+    [
+     "2026-12-08",
+     "11:28",
+     "ts_c20_9y",
+     "CE",
+     -15.5
+    ]
+   ],
+   "refused_by_day": 3,
+   "worst_day_pct": -28.1,
+   "dec1415_refused": [],
+   "coin_toss_40_draws": {
+    "draws": 40,
+    "chance_money_as_good": 1,
+    "chance_losers_as_few": 12,
+    "chance_both": 1,
+    "chance_passes": 5,
+    "chance_strict": 1,
+    "median_x": 0.5165,
+    "median_lost": 78.0
+   },
+   "neighbours": "top 5 %, 10 %, 15 % of the day's range pass strict (x1.37, 1.28, 1.52); top 20 % and 25 % fail badly (x0.66, x0.13); on puts the same rule loses money. Narrow."
+  },
+  "m4_edge_plus_breakout": {
+   "name": "m4_edge_plus_breakout",
+   "lost": 67,
+   "trades": 217,
+   "lost_change": -12,
+   "end_rs": 586514517760,
+   "x": 3.329,
+   "x_first18": 2.24,
+   "x_last18": 1.482,
+   "x_live": 1.29,
+   "x_costs": 1.093,
+   "x_nobig": 3.341,
+   "fall": -37.7,
+   "big": 45,
+   "refused": [
+    16,
+    3,
+    0
+   ],
+   "days": [
+    10,
+    3,
+    23
+   ],
+   "passes": true,
+   "strict": true,
+   "dec1415": [
+    9,
+    18,
+    75719
+   ],
+   "how": "m1 and m2 together.",
+   "alpha_trades_refused_directly": 17,
+   "refused_rows": [
+    [
+     "2026-10-21",
+     "09:49",
+     "apex_edge",
+     "CE",
+     -9.8
+    ],
+    [
+     "2026-10-21",
+     "10:35",
+     "apex_edge",
+     "PE",
+     -3.4
+    ],
+    [
+     "2026-10-22",
+     "09:22",
+     "noise_brk",
+     "PE",
+     -6.0
+    ],
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     "PE",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "11:33",
+     "apex_edge",
+     "CE",
+     -10.1
+    ],
+    [
+     "2026-10-26",
+     "09:39",
+     "noise_brk",
+     "PE",
+     -14.0
+    ],
+    [
+     "2026-10-28",
+     "10:44",
+     "noise_brk",
+     "PE",
+     -8.9
+    ],
+    [
+     "2026-10-30",
+     "14:16",
+     "apex_edge",
+     "PE",
+     -10.2
+    ],
+    [
+     "2026-10-30",
+     "14:21",
+     "ts_c20_9y",
+     "CE",
+     -0.7
+    ],
+    [
+     "2026-11-04",
+     "10:50",
+     "apex_edge",
+     "PE",
+     19.2
+    ],
+    [
+     "2026-11-18",
+     "09:57",
+     "apex_edge",
+     "PE",
+     7.6
+    ],
+    [
+     "2026-11-18",
+     "10:07",
+     "ts_c20_9y",
+     "CE",
+     -4.8
+    ],
+    [
+     "2026-11-18",
+     "14:37",
+     "apex_edge",
+     "CE",
+     -2.1
+    ],
+    [
+     "2026-11-25",
+     "09:45",
+     "noise_brk",
+     "CE",
+     -3.6
+    ],
+    [
+     "2026-11-26",
+     "11:54",
+     "apex_edge",
+     "PE",
+     -9.7
+    ],
+    [
+     "2026-11-27",
+     "11:38",
+     "apex_edge",
+     "PE",
+     -11.2
+    ],
+    [
+     "2026-11-30",
+     "09:56",
+     "noise_brk",
+     "CE",
+     -16.6
+    ],
+    [
+     "2026-12-09",
+     "10:00",
+     "noise_brk",
+     "CE",
+     -9.9
+    ],
+    [
+     "2026-12-11",
+     "14:30",
+     "apex_edge",
+     "CE",
+     6.6
+    ]
+   ],
+   "refused_by_day": 13,
+   "worst_day_pct": -25.7,
+   "dec1415_refused": [],
+   "coin_toss_40_draws": {
+    "draws": 40,
+    "chance_money_as_good": 0,
+    "chance_losers_as_few": 0,
+    "chance_both": 0,
+    "chance_passes": 4,
+    "chance_strict": 0,
+    "median_x": 0.38649999999999995,
+    "median_lost": 76.0
+   },
+   "neighbours": "with Edge at 15 or 20 instead of 25: 63/210 x5.59 and 65/213 x3.40, both strict but they turn away 2 and 1 wins of 20 %+."
+  },
+  "m5_all_three": {
+   "name": "m5_all_three",
+   "lost": 65,
+   "trades": 214,
+   "lost_change": -14,
+   "end_rs": 749511325443,
+   "x": 4.254,
+   "x_first18": 2.413,
+   "x_last18": 1.759,
+   "x_live": 1.525,
+   "x_costs": 1.113,
+   "x_nobig": 4.266,
+   "fall": -37.7,
+   "big": 45,
+   "refused": [
+    20,
+    5,
+    0
+   ],
+   "days": [
+    13,
+    3,
+    20
+   ],
+   "passes": true,
+   "strict": true,
+   "dec1415": [
+    9,
+    18,
+    75719
+   ],
+   "how": "m1, m2 and m3 together.",
+   "alpha_trades_refused_directly": 22,
+   "refused_rows": [
+    [
+     "2026-10-21",
+     "09:49",
+     "apex_edge",
+     "CE",
+     -9.8
+    ],
+    [
+     "2026-10-21",
+     "10:35",
+     "apex_edge",
+     "PE",
+     -3.4
+    ],
+    [
+     "2026-10-22",
+     "09:22",
+     "noise_brk",
+     "PE",
+     -6.0
+    ],
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     "PE",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "11:33",
+     "apex_edge",
+     "CE",
+     -10.1
+    ],
+    [
+     "2026-10-26",
+     "09:39",
+     "noise_brk",
+     "PE",
+     -14.0
+    ],
+    [
+     "2026-10-28",
+     "10:44",
+     "noise_brk",
+     "PE",
+     -8.9
+    ],
+    [
+     "2026-10-30",
+     "14:16",
+     "apex_edge",
+     "PE",
+     -10.2
+    ],
+    [
+     "2026-10-30",
+     "14:21",
+     "ts_c20_9y",
+     "CE",
+     -0.7
+    ],
+    [
+     "2026-11-03",
+     "09:25",
+     "ts_c20_9y",
+     "CE",
+     0.6
+    ],
+    [
+     "2026-11-03",
+     "09:48",
+     "ts_c20_9y",
+     "CE",
+     -13.5
+    ],
+    [
+     "2026-11-03",
+     "11:36",
+     "ts_c20_9y",
+     "CE",
+     7.4
+    ],
+    [
+     "2026-11-04",
+     "10:50",
+     "apex_edge",
+     "PE",
+     19.2
+    ],
+    [
+     "2026-11-17",
+     "11:16",
+     "ts_c20_9y",
+     "CE",
+     -0.2
+    ],
+    [
+     "2026-11-17",
+     "11:56",
+     "ts_c20_9y",
+     "CE",
+     -1.6
+    ],
+    [
+     "2026-11-18",
+     "09:57",
+     "apex_edge",
+     "PE",
+     7.6
+    ],
+    [
+     "2026-11-18",
+     "10:07",
+     "ts_c20_9y",
+     "CE",
+     -4.8
+    ],
+    [
+     "2026-11-18",
+     "14:37",
+     "apex_edge",
+     "CE",
+     -2.1
+    ],
+    [
+     "2026-11-25",
+     "09:45",
+     "noise_brk",
+     "CE",
+     -3.6
+    ],
+    [
+     "2026-11-26",
+     "11:54",
+     "apex_edge",
+     "PE",
+     -9.7
+    ],
+    [
+     "2026-11-27",
+     "11:38",
+     "apex_edge",
+     "PE",
+     -11.2
+    ],
+    [
+     "2026-11-30",
+     "09:56",
+     "noise_brk",
+     "CE",
+     -16.6
+    ],
+    [
+     "2026-12-08",
+     "11:28",
+     "ts_c20_9y",
+     "CE",
+     -15.5
+    ],
+    [
+     "2026-12-09",
+     "10:00",
+     "noise_brk",
+     "CE",
+     -9.9
+    ],
+    [
+     "2026-12-11",
+     "14:30",
+     "apex_edge",
+     "CE",
+     6.6
+    ]
+   ],
+   "refused_by_day": 16,
+   "worst_day_pct": -25.7,
+   "dec1415_refused": [],
+   "coin_toss_40_draws": {
+    "draws": 40,
+    "chance_money_as_good": 0,
+    "chance_losers_as_few": 0,
+    "chance_both": 0,
+    "chance_passes": 0,
+    "chance_strict": 0,
+    "median_x": 0.208,
+    "median_lost": 75.0
+   },
+   "neighbours": "with Edge at 20: 63/210 x4.35 strict (1 win of 20 %+ turned away)."
+  },
+  "m6_edge_breakoutrange_leader": {
+   "name": "m6_edge_breakoutrange_leader",
+   "lost": 59,
+   "trades": 197,
+   "lost_change": -20,
+   "end_rs": 1342240331496,
+   "x": 7.618,
+   "x_first18": 3.545,
+   "x_last18": 2.146,
+   "x_live": 1.417,
+   "x_costs": 1.182,
+   "x_nobig": 7.642,
+   "fall": -39.7,
+   "big": 47,
+   "refused": [
+    31,
+    20,
+    0
+   ],
+   "days": [
+    19,
+    5,
+    12
+   ],
+   "passes": true,
+   "strict": true,
+   "dec1415": [
+    8,
+    17,
+    88670
+   ],
+   "how": "m1 and m3, with Breakout refused whenever the future's last-15-minute range is 60 points or more (this turns away 30 of Breakout's 50 trades).",
+   "alpha_trades_refused_directly": 44,
+   "refused_rows": [
+    [
+     "2026-10-21",
+     "09:20",
+     "noise_brk",
+     "CE",
+     0.2
+    ],
+    [
+     "2026-10-21",
+     "09:49",
+     "apex_edge",
+     "CE",
+     -9.8
+    ],
+    [
+     "2026-10-21",
+     "10:35",
+     "apex_edge",
+     "PE",
+     -3.4
+    ],
+    [
+     "2026-10-21",
+     "12:18",
+     "noise_brk",
+     "PE",
+     -5.0
+    ],
+    [
+     "2026-10-21",
+     "12:31",
+     "noise_brk",
+     "PE",
+     -8.6
+    ],
+    [
+     "2026-10-21",
+     "13:41",
+     "noise_brk",
+     "PE",
+     -7.1
+    ],
+    [
+     "2026-10-21",
+     "13:57",
+     "ts_c20_9y",
+     "PE",
+     3.2
+    ],
+    [
+     "2026-10-22",
+     "09:22",
+     "noise_brk",
+     "PE",
+     -6.0
+    ],
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     "PE",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "11:33",
+     "apex_edge",
+     "CE",
+     -10.1
+    ],
+    [
+     "2026-10-26",
+     "09:20",
+     "noise_brk",
+     "PE",
+     1.5
+    ],
+    [
+     "2026-10-26",
+     "09:39",
+     "noise_brk",
+     "PE",
+     -14.0
+    ],
+    [
+     "2026-10-26",
+     "10:50",
+     "noise_brk",
+     "CE",
+     -13.6
+    ],
+    [
+     "2026-10-28",
+     "09:20",
+     "noise_brk",
+     "PE",
+     2.5
+    ],
+    [
+     "2026-10-28",
+     "10:05",
+     "noise_brk",
+     "PE",
+     2.5
+    ],
+    [
+     "2026-10-30",
+     "14:16",
+     "apex_edge",
+     "PE",
+     -10.2
+    ],
+    [
+     "2026-10-30",
+     "14:21",
+     "ts_c20_9y",
+     "CE",
+     -0.7
+    ],
+    [
+     "2026-11-02",
+     "09:20",
+     "noise_brk",
+     "CE",
+     15.0
+    ],
+    [
+     "2026-11-03",
+     "09:25",
+     "ts_c20_9y",
+     "CE",
+     0.6
+    ],
+    [
+     "2026-11-03",
+     "09:48",
+     "ts_c20_9y",
+     "CE",
+     -13.5
+    ],
+    [
+     "2026-11-03",
+     "11:36",
+     "ts_c20_9y",
+     "CE",
+     7.4
+    ],
+    [
+     "2026-11-04",
+     "09:21",
+     "noise_brk",
+     "CE",
+     -0.1
+    ],
+    [
+     "2026-11-04",
+     "09:39",
+     "noise_brk",
+     "CE",
+     -5.6
+    ],
+    [
+     "2026-11-04",
+     "10:50",
+     "apex_edge",
+     "PE",
+     19.2
+    ],
+    [
+     "2026-11-05",
+     "09:46",
+     "noise_brk",
+     "CE",
+     1.4
+    ],
+    [
+     "2026-11-06",
+     "09:52",
+     "noise_brk",
+     "CE",
+     -9.8
+    ],
+    [
+     "2026-11-06",
+     "12:20",
+     "noise_brk",
+     "CE",
+     -6.1
+    ],
+    [
+     "2026-11-11",
+     "09:20",
+     "noise_brk",
+     "CE",
+     -7.6
+    ],
+    [
+     "2026-11-12",
+     "09:20",
+     "noise_brk",
+     "CE",
+     12.1
+    ],
+    [
+     "2026-11-13",
+     "09:20",
+     "noise_brk",
+     "PE",
+     -8.4
+    ],
+    [
+     "2026-11-16",
+     "09:50",
+     "noise_brk",
+     "CE",
+     -15.3
+    ],
+    [
+     "2026-11-17",
+     "11:16",
+     "ts_c20_9y",
+     "CE",
+     -0.2
+    ],
+    [
+     "2026-11-17",
+     "11:56",
+     "ts_c20_9y",
+     "CE",
+     -1.6
+    ],
+    [
+     "2026-11-18",
+     "09:57",
+     "apex_edge",
+     "PE",
+     7.6
+    ],
+    [
+     "2026-11-18",
+     "10:07",
+     "ts_c20_9y",
+     "CE",
+     -4.8
+    ],
+    [
+     "2026-11-18",
+     "14:37",
+     "apex_edge",
+     "CE",
+     -2.1
+    ],
+    [
+     "2026-11-25",
+     "09:23",
+     "noise_brk",
+     "CE",
+     9.9
+    ],
+    [
+     "2026-11-25",
+     "10:14",
+     "noise_brk",
+     "CE",
+     4.5
+    ],
+    [
+     "2026-11-26",
+     "11:54",
+     "apex_edge",
+     "PE",
+     -9.7
+    ],
+    [
+     "2026-11-27",
+     "11:21",
+     "noise_brk",
+     "PE",
+     1.9
+    ],
+    [
+     "2026-11-27",
+     "11:38",
+     "apex_edge",
+     "PE",
+     -11.2
+    ],
+    [
+     "2026-11-30",
+     "09:20",
+     "noise_brk",
+     "CE",
+     11.4
+    ],
+    [
+     "2026-11-30",
+     "09:56",
+     "noise_brk",
+     "CE",
+     -16.6
+    ],
+    [
+     "2026-12-02",
+     "09:20",
+     "noise_brk",
+     "PE",
+     10.1
+    ],
+    [
+     "2026-12-08",
+     "11:28",
+     "ts_c20_9y",
+     "CE",
+     -15.5
+    ],
+    [
+     "2026-12-09",
+     "09:20",
+     "noise_brk",
+     "CE",
+     3.3
+    ],
+    [
+     "2026-12-09",
+     "10:00",
+     "noise_brk",
+     "CE",
+     -9.9
+    ],
+    [
+     "2026-12-11",
+     "12:57",
+     "noise_brk",
+     "CE",
+     -14.6
+    ],
+    [
+     "2026-12-11",
+     "14:30",
+     "apex_edge",
+     "CE",
+     6.6
+    ],
+    [
+     "2026-12-11",
+     "14:35",
+     "noise_brk",
+     "CE",
+     4.9
+    ],
+    [
+     "2026-12-11",
+     "14:41",
+     "ts_c20_9y",
+     "PE",
+     -7.7
+    ]
+   ],
+   "refused_by_day": 24,
+   "worst_day_pct": -24.9,
+   "dec1415_refused": [
+    [
+     "2026-12-14",
+     "12:11",
+     "noise_brk",
+     "PE",
+     -15.7
+    ]
+   ],
+   "coin_toss_40_draws": {
+    "draws": 40,
+    "chance_money_as_good": 0,
+    "chance_losers_as_few": 0,
+    "chance_both": 0,
+    "chance_passes": 2,
+    "chance_strict": 1,
+    "median_x": 0.124,
+    "median_lost": 69.0
+   },
+   "neighbours": "Breakout range line 40/45/50/55/60/65 all strict alone (x2.05-3.67); 70 and above no better than alpha (x1.02, 0.92, 0.94, 0.66). With Edge at 20: 57/193 x7.79."
+  }
+ },
+ "counts": {
+  "static_looks_on_alpha_trades": 116356,
+  "full_runs": 1011,
+  "full_runs_by_round": {
+   "r1": 521,
+   "r3": 210,
+   "r4": 62,
+   "r5": 160,
+   "r6": 50
+  },
+  "coin_toss_runs": 440
+ },
+ "caveats": [
+  "Every rule was chosen on the same 36 days it is scored on; 14-15 Dec is the only unseen data and rules m1-m5 refused nothing there (no evidence either way).",
+  "The coin toss answers 'is this better than refusing the same number of that book's trades at random', not 'would it survive a search of this size'; about 116,000 quick looks and 1011 full runs stand behind six rules.",
+  "m3 rests on 5 trades on 3 days; m2 on 6 trades on 6 days."
+ ],
+ "house_rules": "Four round-1 batches ran past the 2-minute limit (machine busy with the other agents) and finished in the background, one after another, never two of mine at once. Nothing outside b01_market was written."
+}

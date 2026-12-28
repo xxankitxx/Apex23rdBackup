@@ -1,0 +1,18 @@
+{
+ "which": "orig",
+ "mode": "pointer",
+ "hold": 1.0,
+ "first_beat": null,
+ "stopped_at": null,
+ "fault": null,
+ "sent": 4,
+ "taken": 0,
+ "lock_at": 0,
+ "exit_before_close": 1,
+ "log": [],
+ "returncode": 1,
+ "files": [
+  "current.txt 3",
+  "current.txt.tmp 43"
+ ]
+}

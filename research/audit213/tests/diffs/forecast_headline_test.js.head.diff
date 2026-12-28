@@ -1,0 +1,16 @@
+--- HEAD
++++ now:tests/js/forecast_headline_test.js
+@@ -9,5 +9,5 @@
+ assert(t.startsWith("The put has the higher chance of gaining 5% before losing 5% within 5 minutes: 60% against 40%."), t);
+ assert(!/more likely to rise|Strong enough/i.test(t), t);
+-assert(t.endsWith("Raw entry level not reached."), t);
++assert(t.endsWith("Unfiltered entry level not reached."), t);
+ // reviewer case 2: held contracts only, nothing buyable
+ t = forecastHeadline([row("CE", "held", 0.5, 0.2)], 5, "5");
+@@ -18,5 +18,5 @@
+ // two sides, near equal, one at the raw level
+ t = forecastHeadline([row("CE", "exe", 0.31, 0.3, true), row("PE", "exe", 0.30, 0.3)], 5, "5");
+-assert(/about the same chance/.test(t) && /Raw entry level reached on the call\.$/.test(t), t);
++assert(/about the same chance/.test(t) && /Unfiltered entry level reached on the call\.$/.test(t), t);
+ assert.strictEqual(forecastHeadline([], 5, "5"), "");
+ console.log("headline checks passed: 5");

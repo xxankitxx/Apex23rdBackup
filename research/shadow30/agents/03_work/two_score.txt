@@ -1,0 +1,96 @@
+
+==== tape 45 2026-10-19 2026-12-24
+0 base                       old         t12    n    425 lost 62% avg +0.493 beforecost +1.003 day  +4.37 losedays 27 gain +0.00 (+0.00,+0.00) odd +0.00 even +0.00 halves +0.00 +0.00 winLost 0 losersGone 0
+0 base                       old         first  n    950 lost 67% avg -0.636 beforecost -0.126 day  -9.61 losedays 34 gain +0.00 (+0.00,+0.00) odd +0.00 even +0.00 halves +0.00 +0.00 winLost 0 losersGone 0
+1 wider trail                20 pts      t12    n    360 lost 63% avg +0.253 beforecost +0.763 day  +2.10 losedays 26 gain -2.27 (-8.06,+3.75) odd -3.85 even -0.62 halves -5.40 +0.71 winLost 42 losersGone 72 randdrop -0.6 beats 18%
+1 wider trail                30 pts      t12    n    284 lost 63% avg +0.235 beforecost +0.745 day  -2.25 losedays 25 gain -6.62 (-16.01,+1.92) odd -5.36 even -7.95 halves -3.80 -9.32 winLost 67 losersGone 130 randdrop -1.6 beats 5%
+1 wider trail                0.6 x range t12    n    290 lost 60% avg +2.287 beforecost +2.797 day +14.93 losedays 20 gain +10.56 (+0.14,+21.46) odd +4.02 even +17.40 halves +5.82 +15.10 winLost 70 losersGone 122 randdrop -2.2 beats 100%
+2 quiet spell                20 min      t12    n    158 lost 64% avg -0.470 beforecost +0.040 day  -2.19 losedays 30 gain -6.56 (-16.55,+2.95) odd -6.94 even -6.16 halves -15.32 +1.82 winLost 108 losersGone 179 randdrop -3.0 beats 10%
+2 quiet spell                40 min      t12    n     62 lost 65% avg -2.281 beforecost -1.771 day  -3.19 losedays 26 gain -7.56 (-20.79,+3.14) odd -4.17 even -11.10 halves -18.04 +2.46 winLost 141 losersGone 233 randdrop -3.6 beats 2%
+2 quiet spell                60 min      t12    n     27 lost 52% avg +0.952 beforecost +1.462 day  +0.61 losedays 13 gain -3.76 (-16.10,+6.39) odd -0.85 even -6.81 halves -14.04 +6.07 winLost 149 losersGone 251 randdrop -4.2 beats 60%
+3 longer range               30 min      t12    n    270 lost 63% avg +0.208 beforecost +0.718 day  +0.48 losedays 26 gain -3.89 (-12.20,+3.78) odd -3.06 even -4.77 halves -7.81 -0.14 winLost 108 losersGone 169 randdrop -1.4 beats 18%
+3 longer range               60 min      t12    n    195 lost 66% avg -0.656 beforecost -0.146 day  -3.32 losedays 29 gain -7.69 (-18.53,+0.69) odd -4.11 even -11.42 halves -12.96 -2.64 winLost 121 losersGone 201 randdrop -2.8 beats 5%
+3 longer range               day         t12    n    121 lost 64% avg +0.605 beforecost +1.115 day  +1.93 losedays 27 gain -2.44 (-13.64,+6.93) odd +3.37 even -8.53 halves -12.54 +7.22 winLost 140 losersGone 227 randdrop -2.6 beats 48%
+1 wider trail                20 pts      first  n    693 lost 65% avg -0.414 beforecost +0.096 day  -9.17 losedays 28 gain +0.43 (-8.73,+10.18) odd -7.61 even +8.84 halves +1.84 -0.91 winLost 125 losersGone 238 randdrop +2.0 beats 32%
+1 wider trail                30 pts      first  n    490 lost 64% avg -0.624 beforecost -0.114 day  -8.81 losedays 26 gain +0.80 (-16.93,+17.15) odd -3.14 even +4.91 halves +5.54 -3.74 winLost 210 losersGone 422 randdrop +3.8 beats 28%
+1 wider trail                0.6 x range first  n    658 lost 64% avg -0.210 beforecost +0.300 day  -7.19 losedays 30 gain +2.42 (-10.57,+14.30) odd +6.15 even -1.47 halves -12.80 +16.98 winLost 125 losersGone 253 randdrop +2.2 beats 55%
+2 quiet spell                20 min      first  n    412 lost 70% avg -1.786 beforecost -1.276 day -14.30 losedays 37 gain -4.69 (-17.06,+5.65) odd -2.54 even -6.94 halves -17.85 +7.89 winLost 198 losersGone 367 randdrop +4.4 beats 2%
+2 quiet spell                40 min      first  n    134 lost 70% avg -2.376 beforecost -1.866 day  -7.32 losedays 33 gain +2.29 (-14.82,+15.65) odd +11.04 even -6.87 halves -13.27 +17.17 winLost 275 losersGone 551 randdrop +7.6 beats 2%
+2 quiet spell                60 min      first  n     61 lost 67% avg -2.243 beforecost -1.733 day  -2.86 losedays 28 gain +6.74 (-9.31,+20.24) odd +15.47 even -2.38 halves -10.15 +22.90 winLost 294 losersGone 598 randdrop +8.8 beats 12%
+3 longer range               30 min      first  n    617 lost 67% avg -0.732 beforecost -0.222 day  -8.27 losedays 35 gain +1.33 (-6.34,+7.58) odd +4.75 even -2.23 halves -3.89 +6.34 winLost 180 losersGone 381 randdrop +3.4 beats 38%
+3 longer range               60 min      first  n    444 lost 67% avg -0.737 beforecost -0.227 day  -7.37 losedays 31 gain +2.23 (-8.57,+11.32) odd +5.95 even -1.66 halves -5.95 +10.06 winLost 224 losersGone 455 randdrop +4.7 beats 22%
+3 longer range               day         first  n    268 lost 67% avg -0.716 beforecost -0.206 day  -4.22 losedays 27 gain +5.38 (-9.59,+19.95) odd +15.02 even -4.70 halves -11.76 +21.78 winLost 249 losersGone 532 randdrop +6.9 beats 40%
+4 trend hour                 0.25        first  n    300 lost 65% avg +0.090 beforecost +0.600 day  +3.32 losedays 29 gain +12.93 (+6.89,+19.35) odd +21.50 even +3.96 halves +9.98 +15.75 winLost 226 losersGone 479 randdrop +7.4 beats 88%
+4 trend hour                 0.35        first  n    231 lost 65% avg +0.194 beforecost +0.704 day  +3.92 losedays 21 gain +13.52 (+7.35,+19.75) odd +21.75 even +4.91 halves +8.26 +18.56 winLost 239 losersGone 504 randdrop +6.6 beats 95%
+4 trend hour                 0.45        first  n    202 lost 64% avg +0.366 beforecost +0.876 day  +4.56 losedays 13 gain +14.16 (+8.19,+20.76) odd +22.05 even +5.92 halves +10.45 +17.72 winLost 242 losersGone 514 randdrop +7.0 beats 95%
+5 hold outside               60 s        first  n    752 lost 67% avg -0.729 beforecost -0.219 day  -7.26 losedays 30 gain +2.34 (-4.57,+9.63) odd -1.83 even +6.71 halves -3.79 +8.21 winLost 302 losersGone 619 randdrop +0.7 beats 65%
+6 runaway added              10 pts      t12    n    693 lost 69% avg -0.905 beforecost -0.395 day  -9.06 losedays 31 gain -13.43 (-21.67,-3.91) odd -24.97 even -1.38 halves -6.67 -19.90 winLost 70 losersGone 110 | new kind 410 avg -1.689
+6 runaway added              15 pts      t12    n    635 lost 68% avg -0.778 beforecost -0.268 day -10.31 losedays 32 gain -14.68 (-21.00,-8.99) odd -20.07 even -9.05 halves -9.10 -20.03 winLost 51 losersGone 74 | new kind 295 avg -1.839
+6 runaway added              20 pts      t12    n    572 lost 66% avg -0.370 beforecost +0.140 day  -5.66 losedays 32 gain -10.03 (-16.29,-3.12) odd -11.13 even -8.88 halves -4.71 -15.12 winLost 33 losersGone 52 | new kind 198 avg -1.745
+7b failed retest, other side 3 pts       t12    n    547 lost 62% avg -0.119 beforecost +0.391 day  +1.49 losedays 27 gain -2.88 (-7.26,+2.71) odd -6.59 even +1.00 halves +0.62 -6.23 winLost 28 losersGone 68 | new kind 187 avg -1.747
+7b failed retest, other side 6 pts       t12    n    542 lost 63% avg -0.230 beforecost +0.280 day  +0.42 losedays 27 gain -3.95 (-8.58,+1.02) odd -7.48 even -0.26 halves -0.11 -7.62 winLost 26 losersGone 61 | new kind 174 avg -1.942
+7b failed retest, other side 10 pts      t12    n    530 lost 63% avg -0.238 beforecost +0.272 day  -0.56 losedays 30 gain -4.93 (-9.33,+0.05) odd -8.51 even -1.19 halves -1.42 -8.29 winLost 22 losersGone 51 | new kind 152 avg -2.099
+8 fade the runaway           10 pts      t12    n    731 lost 64% avg -0.142 beforecost +0.368 day  -5.60 losedays 30 gain -9.97 (-17.32,-2.68) odd -13.27 even -6.52 halves -12.98 -7.09 winLost 68 losersGone 115 | new kind 427 avg -0.732
+8 fade the runaway           15 pts      t12    n    670 lost 63% avg +0.248 beforecost +0.758 day  +1.14 losedays 26 gain -3.23 (-10.47,+4.53) odd -9.30 even +3.11 halves -2.38 -4.04 winLost 43 losersGone 73 | new kind 301 avg -0.239
+8 fade the runaway           20 pts      t12    n    608 lost 63% avg +0.195 beforecost +0.705 day  -1.11 losedays 25 gain -5.48 (-13.62,+2.06) odd -9.94 even -0.83 halves -7.90 -3.17 winLost 27 losersGone 44 | new kind 214 avg +0.076
+random minutes {'12': (675, -0.734), '20': (675, -0.389), '30': (675, 0.619)}
+
+==== hist 474 2024-11-14 2026-10-16
+0 base                       old         t12    n   3978 lost 69% avg -0.833 beforecost -0.323 day  -6.77 losedays 323 gain +0.00 (+0.00,+0.00) odd +0.00 even +0.00 halves +0.00 +0.00 winLost 0 losersGone 0
+0 base                       old         first  n   8527 lost 69% avg -0.765 beforecost -0.255 day -13.42 losedays 332 gain +0.00 (+0.00,+0.00) odd +0.00 even +0.00 halves +0.00 +0.00 winLost 0 losersGone 0
+1 wider trail                20 pts      t12    n   3220 lost 66% avg -0.823 beforecost -0.313 day  -5.98 losedays 311 gain +0.79 (-1.33,+2.87) odd +2.33 even -0.74 halves +3.76 -2.17 winLost 404 losersGone 918 randdrop +1.2 beats 32%
+1 wider trail                30 pts      t12    n   2591 lost 64% avg -1.331 beforecost -0.821 day  -7.61 losedays 309 gain -0.84 (-3.84,+2.44) odd +1.13 even -2.81 halves +0.27 -1.95 winLost 659 losersGone 1392 randdrop +2.5 beats 0%
+1 wider trail                0.6 x range t12    n   2902 lost 65% avg -1.133 beforecost -0.623 day  -6.22 losedays 316 gain +0.56 (-2.19,+3.66) odd +0.96 even +0.16 halves -0.39 +1.50 winLost 517 losersGone 1113 randdrop +1.7 beats 10%
+2 quiet spell                20 min      t12    n   1648 lost 68% avg -0.879 beforecost -0.369 day  -3.15 losedays 306 gain +3.63 (+1.55,+5.84) odd +4.43 even +2.83 halves +3.79 +3.46 winLost 832 losersGone 1822 randdrop +3.8 beats 42%
+2 quiet spell                40 min      t12    n    672 lost 70% avg -1.532 beforecost -1.022 day  -2.06 losedays 295 gain +4.72 (+2.22,+7.03) odd +5.46 even +3.97 halves +6.05 +3.38 winLost 1094 losersGone 2375 randdrop +5.5 beats 10%
+2 quiet spell                60 min      t12    n    272 lost 66% avg -1.499 beforecost -0.989 day  -0.83 losedays 157 gain +5.95 (+3.37,+8.40) odd +7.12 even +4.77 halves +7.43 +4.47 winLost 1170 losersGone 2595 randdrop +6.3 beats 22%
+3 longer range               30 min      t12    n   2632 lost 70% avg -1.085 beforecost -0.575 day  -5.90 losedays 332 gain +0.87 (-1.26,+2.92) odd +2.03 even -0.29 halves +0.93 +0.81 winLost 816 losersGone 1707 randdrop +2.3 beats 2%
+3 longer range               60 min      t12    n   1859 lost 70% avg -1.250 beforecost -0.740 day  -4.44 losedays 325 gain +2.34 (-0.42,+4.92) odd +4.82 even -0.14 halves +3.91 +0.77 winLost 974 losersGone 2062 randdrop +3.8 beats 5%
+3 longer range               day         t12    n   1106 lost 69% avg -0.986 beforecost -0.476 day  -2.11 losedays 291 gain +4.67 (+2.06,+7.29) odd +7.99 even +1.34 halves +6.03 +3.30 winLost 1078 losersGone 2322 randdrop +5.0 beats 42%
+1 wider trail                20 pts      first  n   5992 lost 66% avg -0.715 beforecost -0.205 day -10.80 losedays 316 gain +2.63 (-0.08,+5.37) odd +5.27 even -0.01 halves +6.21 -0.96 winLost 1237 losersGone 2783 randdrop +4.1 beats 8%
+1 wider trail                30 pts      first  n   4328 lost 64% avg -1.164 beforecost -0.654 day -10.95 losedays 332 gain +2.47 (-1.24,+6.22) odd +0.71 even +4.23 halves +5.28 -0.34 winLost 1861 losersGone 4093 randdrop +6.5 beats 2%
+1 wider trail                0.6 x range first  n   6485 lost 67% avg -0.790 beforecost -0.280 day -11.91 losedays 334 gain +1.51 (-1.21,+4.67) odd -0.34 even +3.37 halves +0.58 +2.45 winLost 893 losersGone 2028 randdrop +3.3 beats 5%
+2 quiet spell                20 min      first  n   4293 lost 68% avg -0.676 beforecost -0.166 day  -5.37 losedays 314 gain +8.05 (+5.73,+10.66) odd +8.41 even +7.69 halves +10.48 +5.62 winLost 1431 losersGone 3254 randdrop +6.9 beats 85%
+2 quiet spell                40 min      first  n   1430 lost 71% avg -1.628 beforecost -1.118 day  -4.82 losedays 341 gain +8.60 (+5.29,+11.45) odd +8.44 even +8.76 halves +11.07 +6.13 winLost 2331 losersGone 4989 randdrop +11.0 beats 0%
+2 quiet spell                60 min      first  n    614 lost 70% avg -1.449 beforecost -0.939 day  -1.88 losedays 293 gain +11.54 (+8.30,+14.79) odd +11.83 even +11.24 halves +14.83 +8.25 winLost 2525 losersGone 5494 randdrop +12.4 beats 5%
+3 longer range               30 min      first  n   5653 lost 69% avg -0.968 beforecost -0.458 day -11.44 losedays 337 gain +1.98 (-0.45,+4.51) odd +2.47 even +1.49 halves +2.50 +1.47 winLost 1702 losersGone 3544 randdrop +4.5 beats 2%
+3 longer range               60 min      first  n   4036 lost 69% avg -1.075 beforecost -0.565 day  -8.89 losedays 335 gain +4.53 (+1.48,+7.28) odd +6.28 even +2.77 halves +6.14 +2.92 winLost 2046 losersGone 4346 randdrop +7.1 beats 2%
+3 longer range               day         first  n   2378 lost 70% avg -1.195 beforecost -0.685 day  -5.92 losedays 325 gain +7.50 (+4.48,+10.16) odd +9.52 even +5.48 halves +10.81 +4.19 winLost 2308 losersGone 4895 randdrop +9.7 beats 0%
+4 trend hour                 0.25        first  n   2715 lost 67% avg -1.041 beforecost -0.531 day  -5.97 losedays 309 gain +7.45 (+5.42,+9.61) odd +9.22 even +5.69 halves +10.30 +4.60 winLost 1966 losersGone 4430 randdrop +8.8 beats 15%
+4 trend hour                 0.35        first  n   1999 lost 66% avg -1.160 beforecost -0.650 day  -4.71 losedays 216 gain +8.71 (+6.57,+10.84) odd +10.42 even +7.00 halves +11.58 +5.84 winLost 2080 losersGone 4684 randdrop +10.2 beats 5%
+4 trend hour                 0.45        first  n   1741 lost 66% avg -1.278 beforecost -0.768 day  -4.50 losedays 124 gain +8.92 (+6.77,+11.00) odd +10.12 even +7.72 halves +12.17 +5.66 winLost 2098 losersGone 4751 randdrop +10.5 beats 12%
+5 hold outside               60 s        first  n   6780 lost 68% avg -0.692 beforecost -0.182 day  -9.97 losedays 325 gain +3.45 (+0.70,+6.04) odd +6.01 even +0.89 halves +5.80 +1.10 winLost 2589 losersGone 5673 randdrop +2.8 beats 75%
+6 runaway added              10 pts      t12    n   6137 lost 68% avg -0.759 beforecost -0.249 day  -9.50 losedays 309 gain -2.72 (-5.56,+0.00) odd +2.05 even -7.50 halves -2.59 -2.86 winLost 458 losersGone 988 | new kind 3143 avg -0.759
+6 runaway added              15 pts      t12    n   5659 lost 69% avg -0.788 beforecost -0.278 day  -8.60 losedays 320 gain -1.82 (-4.30,+0.75) odd +1.94 even -5.59 halves -1.75 -1.90 winLost 290 losersGone 635 | new kind 2212 avg -0.810
+6 runaway added              20 pts      t12    n   5218 lost 69% avg -0.839 beforecost -0.329 day  -9.17 losedays 319 gain -2.40 (-4.32,-0.29) odd +0.11 even -4.90 halves -2.96 -1.83 winLost 191 losersGone 390 | new kind 1546 avg -0.721
+7b failed retest, other side 3 pts       t12    n   5359 lost 69% avg -0.683 beforecost -0.173 day  -7.39 losedays 315 gain -0.61 (-2.63,+1.34) odd +0.51 even -1.74 halves -1.45 +0.23 winLost 364 losersGone 743 | new kind 2031 avg -0.413
+7b failed retest, other side 6 pts       t12    n   5184 lost 69% avg -0.651 beforecost -0.141 day  -7.34 losedays 315 gain -0.57 (-2.47,+1.20) odd +0.23 even -1.36 halves -0.76 -0.37 winLost 341 losersGone 688 | new kind 1830 avg -0.109
+7b failed retest, other side 10 pts      t12    n   4963 lost 69% avg -0.631 beforecost -0.121 day  -6.80 losedays 311 gain -0.03 (-1.67,+1.67) odd +0.27 even -0.32 halves -0.42 +0.37 winLost 276 losersGone 595 | new kind 1515 avg -0.002
+8 fade the runaway           10 pts      t12    n   6461 lost 67% avg -0.662 beforecost -0.152 day  -8.02 losedays 322 gain -1.25 (-4.09,+1.49) odd -3.54 even +1.05 halves -2.38 -0.11 winLost 442 losersGone 985 | new kind 3315 avg -0.607
+8 fade the runaway           15 pts      t12    n   5941 lost 67% avg -0.498 beforecost +0.012 day  -6.78 losedays 315 gain -0.01 (-2.29,+2.18) odd -2.89 even +2.87 halves -0.03 +0.01 winLost 261 losersGone 594 | new kind 2357 avg -0.035
+8 fade the runaway           20 pts      t12    n   5387 lost 67% avg -0.520 beforecost -0.010 day  -6.08 losedays 326 gain +0.69 (-1.07,+2.55) odd -1.62 even +3.00 halves +0.70 +0.68 winLost 177 losersGone 382 | new kind 1654 avg +0.145
+random minutes {'12': (7095, -0.701), '20': (7095, -0.894), '30': (7095, -1.126)}
+normal t12 0 base old 373 days 3207 avg -0.709 day -5.96
+normal t12 3 longer range day 373 days 878 avg -0.648 day -1.53
+normal t12 1 wider trail 30 pts 373 days 2026 avg -0.934 day -5.55
+normal t12 1 wider trail 20 pts 373 days 2573 avg -0.621 day -4.9
+expiry t12 0 base old 101 days 771 avg -1.346 day -9.79
+expiry t12 3 longer range day 101 days 228 avg -2.284 day -4.24
+expiry t12 1 wider trail 30 pts 101 days 565 avg -2.755 day -15.23
+expiry t12 1 wider trail 20 pts 101 days 647 avg -1.626 day -9.98
+normal first 0 base old 373 days 6874 avg -0.657 day -11.95
+normal first 4 trend hour 0.25 373 days 1062 avg -0.771 day -2.48
+normal first 4 trend hour 0.35 373 days 346 avg -0.899 day -0.88
+normal first 4 trend hour 0.45 373 days 88 avg -2.477 day -0.61
+normal first 3 longer range day 373 days 1901 avg -0.908 day -4.78
+normal first 1 wider trail 30 pts 373 days 3361 avg -0.955 day -9.6
+normal first 1 wider trail 20 pts 373 days 4768 avg -0.647 day -9.17
+expiry first 0 base old 101 days 1653 avg -1.215 day -18.87
+expiry first 4 trend hour 0.25 101 days 1653 avg -1.215 day -18.87
+expiry first 4 trend hour 0.35 101 days 1653 avg -1.215 day -18.87
+expiry first 4 trend hour 0.45 101 days 1653 avg -1.215 day -18.87
+expiry first 3 longer range day 101 days 477 avg -2.338 day -10.13
+expiry first 1 wider trail 30 pts 101 days 967 avg -1.889 day -15.93
+expiry first 1 wider trail 20 pts 101 days 1224 avg -0.982 day -16.8
+expiry before 11:30 330 avg -0.498
+expiry after 11:30 441 avg -1.980

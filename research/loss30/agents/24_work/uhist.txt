@@ -1,0 +1,4 @@
+hist STATE one-way 0.5 days 474 losing 57->165 old +2.88 new +1.18 gain -1.69 (-5.01 to +1.27) A/B -2.23/-1.15 w/o best -1.84 random states [-3.1, -2.9, -1.2, -1.4, -0.3, -4.8] one,not,yes [('itm_vw', 'itm_vw', 'orbfade'), ('itm_vw', 'orb_right', 'itm_vw')]
+hist STATE one-way 0.7 days 474 losing 57->184 old +2.88 new +1.34 gain -1.54 (-5.07 to +1.56) A/B -2.02/-1.06 w/o best -1.72 random states [-1.7, -1.7, -4.1, -2.6, -1.3, -1.3] one,not,yes [('itm_vw', 'itm_vw', 'orbfade'), ('itm_vw', 'orb_right', 'orbfade')]
+hist STATE wide for the hour days 474 losing 57->134 old +2.88 new +3.13 gain +0.25 (-2.46 to +2.59) A/B -0.26/+0.76 w/o best +0.07 random states [-3.8, -3.2, -1.8, -2.3, -4.4, -1.4] one,not,yes [('itm_vw', 'itm_vw', 'orbfade'), ('itm_vw', 'itm_vw', 'orbfade')]
+[waited 40 s, ran 70 s, 363 MB]

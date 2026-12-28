@@ -1,0 +1,42 @@
+197 {'apex_edge': 99, 'orb_right': 51, 'spot_orb45': 47}
+
+ orb_right 51 tr, lost 23, straight 5, avg +1.71, days 44
+{'STRAIGHT': (5, -54), 'SMALL_UP': (11, -118), 'UP_5': (3, -31), 'UP_10': (4, -43), 'WON': (28, 333)}
+last30 DEAR 20 tr, lost 11, straight 2, avg -1.86, days 18 | FAIR 12 tr, lost 5, straight 1, avg +2.68, days 12
+early16 DEAR 12 tr, lost 6, straight 1, avg +0.13, days 10 | FAIR 7 tr, lost 1, straight 1, avg +12.95, days 7
+losers with NO check at all 1 of 23 | winners some check would refuse 25 of 28 | straight with no check 1
+paid - last price: mean 0.08 >=0.5: 3 <=-0.5: 6 range -2.83 3.33
+   rose fast in the last minute >=4.72 flagged 33 tr, lost 17, straight 3, avg -0.87, days 28 | rest avg +6.44
+   far above its 10-min average >=8.14 flagged 34 tr, lost 16, straight 3, avg +0.90, days 30 | rest avg +3.32
+   paid above the signal price >=0.3 flagged 13 tr, lost 7, straight 1, avg -0.47, days 13 | rest avg +2.46
+   wide gap >=0.26 flagged 16 tr, lost 12, straight 2, avg -6.46, days 16 | rest avg +5.44
+   late rule 15 tr, lost 7, straight 1, avg +2.34, days 15 | rest 36 tr, lost 16, straight 4, avg +1.45, days 29
+   dearer than last time at this level 9 tr, lost 4, straight 2, avg +0.41, days 9 known for 17
+
+ spot_orb45 47 tr, lost 16, straight 4, avg +3.57, days 39
+{'STRAIGHT': (4, -92), 'SMALL_UP': (5, -110), 'UP_5': (3, -86), 'UP_10': (4, -55), 'WON': (31, 510)}
+last30 DEAR 21 tr, lost 9, straight 2, avg +3.57, days 20 | FAIR 11 tr, lost 5, straight 1, avg -1.41, days 11
+early16 DEAR 12 tr, lost 2, straight 1, avg +4.67, days 8 | FAIR 3 tr, lost 0, straight 0, avg +17.35, days 3
+losers with NO check at all 0 of 16 | winners some check would refuse 30 of 31 | straight with no check 0
+paid - last price: mean -0.08 >=0.5: 3 <=-0.5: 6 range -2.25 0.97
+   rose fast in the last minute >=4.72 flagged 31 tr, lost 11, straight 3, avg +3.32, days 27 | rest avg +4.04
+   far above its 10-min average >=8.14 flagged 27 tr, lost 9, straight 3, avg +2.40, days 24 | rest avg +5.14
+   paid above the signal price >=0.3 flagged 16 tr, lost 6, straight 1, avg -1.55, days 14 | rest avg +6.21
+   wide gap >=0.26 flagged 16 tr, lost 6, straight 1, avg +4.50, days 15 | rest avg +3.08
+   fear price jumped >=0.07 flagged 9 tr, lost 4, straight 2, avg -1.33, days 9 | rest avg +4.73
+   late rule 12 tr, lost 4, straight 1, avg +5.30, days 12 | rest 35 tr, lost 12, straight 3, avg +2.97, days 28
+   dearer than last time at this level 6 tr, lost 1, straight 1, avg +7.44, days 6 known for 19
+
+ apex_edge 99 tr, lost 46, straight 9, avg +2.91, days 34
+{'STRAIGHT': (9, -93), 'SMALL_UP': (18, -175), 'UP_5': (12, -106), 'UP_10': (7, -60), 'WON': (53, 722)}
+last30 DEAR 25 tr, lost 13, straight 2, avg +2.78, days 9 | FAIR 51 tr, lost 23, straight 4, avg +3.72, days 21
+early16 DEAR 3 tr, lost 2, straight 0, avg -0.98, days 3 | FAIR 20 tr, lost 8, straight 3, avg +1.62, days 9
+losers with NO check at all 4 of 46 | winners some check would refuse 35 of 53 | straight with no check 2
+paid - last price: mean 0.19 >=0.5: 16 <=-0.5: 4 range -2.57 6.14
+   rose fast in the last minute >=4.72 flagged 8 tr, lost 5, straight 1, avg +0.72, days 4 | rest avg +3.11
+   far above its 10-min average >=8.14 flagged 18 tr, lost 10, straight 1, avg +2.18, days 6 | rest avg +3.08
+   paid above the signal price >=0.3 flagged 29 tr, lost 14, straight 4, avg +3.09, days 19 | rest avg +2.84
+   wide gap >=0.26 flagged 30 tr, lost 16, straight 4, avg +1.84, days 18 | rest avg +3.38
+   fear price jumped >=0.07 flagged 18 tr, lost 10, straight 1, avg +2.03, days 12 | rest avg +3.11
+   dearer than last time at this level 10 tr, lost 5, straight 1, avg +6.30, days 9 known for 83
+[waited 41 s, ran 13 s, 88 MB]

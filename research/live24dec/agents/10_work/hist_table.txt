@@ -1,0 +1,35 @@
+days 382 2024-11-14 2026-10-16 second half from 2025-10-20 | real 950 random 4750 mean -0.7 -0.38
+
+1 paid up
+  all      plain 950 tr, 589 lost, -0.70 | rule 740 tr, 454 lost, -0.86 | change -0.16 (99 % -0.82 to +0.43; 95 % -0.64 to +0.30) | losers gone 135, winners gone 75, new losers 0 | sum -661 -> -633
+  1st half plain 509 tr, 331 lost, -1.30 | rule 377 tr, 245 lost, -1.62 | change -0.32 (99 % -1.32 to +0.61; 95 % -1.06 to +0.39) | losers gone 86, winners gone 46, new losers 0 | sum -662 -> -612
+  2nd half plain 441 tr, 258 lost, +0.00 | rule 363 tr, 209 lost, -0.06 | change -0.06 (99 % -0.84 to +0.70; 95 % -0.66 to +0.52) | losers gone 49, winners gone 29, new losers 0 | sum +1 -> -21
+  random   plain 4750 tr, 2875 lost, -0.38 | rule 2442 tr, 1463 lost, -0.43 | change -0.05 (99 % -0.56 to +0.45; 95 % -0.44 to +0.33) | losers gone 1412, winners gone 896, new losers 0 | sum -1807 -> -1044
+
+2 opening move
+  all      plain 950 tr, 589 lost, -0.70 | rule 659 tr, 406 lost, -0.83 | change -0.14 (99 % -0.86 to +0.59; 95 % -0.69 to +0.40) | losers gone 183, winners gone 108, new losers 0 | sum -661 -> -549
+  1st half plain 509 tr, 331 lost, -1.30 | rule 370 tr, 235 lost, -1.19 | change +0.11 (99 % -0.84 to +0.99; 95 % -0.59 to +0.77) | losers gone 96, winners gone 43, new losers 0 | sum -662 -> -440
+  2nd half plain 441 tr, 258 lost, +0.00 | rule 289 tr, 171 lost, -0.38 | change -0.38 (99 % -1.57 to +0.74; 95 % -1.29 to +0.51) | losers gone 87, winners gone 65, new losers 0 | sum +1 -> -109
+  random   plain 4750 tr, 2875 lost, -0.38 | rule 4463 tr, 2699 lost, -0.41 | change -0.03 (99 % -0.19 to +0.12; 95 % -0.15 to +0.08) | losers gone 176, winners gone 111, new losers 0 | sum -1807 -> -1846
+
+3 deeper
+  all      plain 753 tr, 461 lost, -0.83 | rule 543 tr, 318 lost, -0.27 | change +0.57 (99 % -0.69 to +1.93; 95 % -0.41 to +1.59) | losers gone 149, winners gone 159, new losers 6 | sum -627 -> -145
+  1st half plain 385 tr, 249 lost, -1.57 | rule 281 tr, 167 lost, -0.46 | change +1.11 (99 % -0.93 to +3.13; 95 % -0.41 to +2.63) | losers gone 84, winners gone 76, new losers 2 | sum -603 -> -128
+  2nd half plain 368 tr, 212 lost, -0.07 | rule 262 tr, 151 lost, -0.06 | change +0.00 (99 % -1.66 to +1.64; 95 % -1.29 to +1.28) | losers gone 65, winners gone 83, new losers 4 | sum -24 -> -16
+  random   plain 3765 tr, 2220 lost, -0.25 | rule 2559 tr, 1533 lost, -0.54 | change -0.29 (99 % -0.82 to +0.25; 95 % -0.71 to +0.12) | losers gone 713, winners gone 906, new losers 26 | sum -954 -> -1387
+
+4 spent
+  all      plain 753 tr, 461 lost, -0.83 | rule 753 tr, 490 lost, -0.83 | change +0.00 (99 % -0.35 to +0.31; 95 % -0.26 to +0.24) | losers gone 0, winners gone 29, new losers 29 | sum -627 -> -627
+  1st half plain 385 tr, 249 lost, -1.57 | rule 385 tr, 262 lost, -1.40 | change +0.17 (99 % -0.29 to +0.56; 95 % -0.16 to +0.47) | losers gone 0, winners gone 13, new losers 13 | sum -603 -> -539
+  2nd half plain 368 tr, 212 lost, -0.07 | rule 368 tr, 228 lost, -0.24 | change -0.17 (99 % -0.75 to +0.32; 95 % -0.61 to +0.21) | losers gone 0, winners gone 16, new losers 16 | sum -24 -> -88
+  random   plain 3765 tr, 2220 lost, -0.25 | rule 3765 tr, 2362 lost, -0.37 | change -0.12 (99 % -0.28 to +0.04; 95 % -0.24 to +0.01) | losers gone 3, winners gone 145, new losers 145 | sum -954 -> -1388
+
+5 reclaim
+  all      plain 950 tr, 589 lost, -0.70 | rule 1182 tr, 749 lost, -0.99 | change -0.30 (99 % -0.75 to +0.16; 95 % -0.63 to +0.05) | losers gone 0, winners gone 0, new losers 160 | sum -661 -> -1172
+  1st half plain 509 tr, 331 lost, -1.30 | rule 658 tr, 433 lost, -1.44 | change -0.14 (99 % -0.80 to +0.55; 95 % -0.64 to +0.38) | losers gone 0, winners gone 0, new losers 102 | sum -662 -> -949
+  2nd half plain 441 tr, 258 lost, +0.00 | rule 524 tr, 316 lost, -0.43 | change -0.43 (99 % -0.94 to +0.12; 95 % -0.81 to -0.01) | losers gone 0, winners gone 0, new losers 58 | sum +1 -> -223
+  random   plain 4750 tr, 2875 lost, -0.38 | rule 5629 tr, 3411 lost, -0.30 | change +0.08 (99 % -0.14 to +0.29; 95 % -0.09 to +0.24) | losers gone 0, winners gone 0, new losers 536 | sum -1807 -> -1712
+   second buys real 232 lost 160 mean -2.20
+   second buys random 879 lost 536 mean +0.11
+
+losers' best price before the sale:  {5: 247, 8: 151, 10: 105, 15: 27} of 589 | all that touched +10: 431

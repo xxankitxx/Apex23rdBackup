@@ -1,0 +1,115 @@
+
+ Pullback 99 34
+  ('R4', 1, 60)   price paid against ask at signal +0.28 (-0.04 to +0.65)  median wait 4 s
+  ('R4', 2, 60)   price paid against ask at signal +0.54 (+0.12 to +0.96)  median wait 10 s
+  ('R4', 3, 60)   price paid against ask at signal +0.39 (-0.23 to +0.97)  median wait 16 s
+  ('R3', 0.5, 60) price paid against ask at signal +0.03 (-0.34 to +0.33)  median wait 7 s
+  ('R3', 1, 60)   price paid against ask at signal +0.04 (-0.34 to +0.38)  median wait 10 s
+  ('R2', 1, 60)   price paid against ask at signal +0.37 (-0.22 to +0.98)  median wait 23 s
+  ('R2', 2, 60)   price paid against ask at signal +0.42 (-0.37 to +1.22)  median wait 60 s
+  ('R2', 3, 120)  price paid against ask at signal +0.60 (-0.20 to +1.36)  median wait 120 s
+  ('R5', 0, 15)   price paid against ask at signal +0.35 (+0.13 to +0.59)  median wait 4 s
+  ('wait', 0, 30) price paid against ask at signal +0.24 (-0.52 to +0.97)  median wait 30 s
+  ('wait', 0, 60) price paid against ask at signal +0.26 (-0.91 to +1.38)  median wait 60 s
+  ('wait', 0, 120) price paid against ask at signal +0.87 (-0.48 to +2.12)  median wait 120 s
+  ('R1', 1, 30) filled 58% |  ('R1', 1, 60) filled 72% |  ('R1', 1, 120) filled 81% |  ('R1', 2, 30) filled 37% |  ('R1', 2, 60) filled 49% |  ('R1', 2, 120) filled 64% |  ('R1', 3, 30) filled 25% |  ('R1', 3, 60) filled 38% |  ('R1', 3, 120) filled 49% |
+ All pullback entries distinct 422 43
+  ('R4', 1, 60)   price paid against ask at signal +0.17 (+0.05 to +0.30)  median wait 5 s
+  ('R4', 2, 60)   price paid against ask at signal +0.37 (+0.19 to +0.56)  median wait 10 s
+  ('R4', 3, 60)   price paid against ask at signal +0.30 (+0.01 to +0.57)  median wait 18 s
+  ('R3', 0.5, 60) price paid against ask at signal +0.17 (+0.02 to +0.34)  median wait 6 s
+  ('R3', 1, 60)   price paid against ask at signal +0.26 (+0.09 to +0.46)  median wait 11 s
+  ('R2', 1, 60)   price paid against ask at signal +0.51 (+0.22 to +0.81)  median wait 28 s
+  ('R2', 2, 60)   price paid against ask at signal +0.41 (+0.05 to +0.82)  median wait 60 s
+  ('R2', 3, 120)  price paid against ask at signal +0.41 (-0.04 to +0.86)  median wait 120 s
+  ('R5', 0, 15)   price paid against ask at signal +0.37 (+0.23 to +0.54)  median wait 4 s
+  ('wait', 0, 30) price paid against ask at signal +0.30 (-0.04 to +0.68)  median wait 30 s
+  ('wait', 0, 60) price paid against ask at signal +0.31 (-0.19 to +0.82)  median wait 60 s
+  ('wait', 0, 120) price paid against ask at signal +0.51 (-0.08 to +1.18)  median wait 120 s
+  ('R1', 1, 30) filled 52% |  ('R1', 1, 60) filled 64% |  ('R1', 1, 120) filled 73% |  ('R1', 2, 30) filled 32% |  ('R1', 2, 60) filled 46% |  ('R1', 2, 120) filled 58% |  ('R1', 3, 30) filled 16% |  ('R1', 3, 60) filled 30% |  ('R1', 3, 120) filled 43% |
+ random times 2480 43
+  ('R4', 1, 60)   price paid against ask at signal -0.09 (-0.17 to -0.01)  median wait 5 s
+  ('R4', 2, 60)   price paid against ask at signal -0.07 (-0.19 to +0.03)  median wait 11 s
+  ('R4', 3, 60)   price paid against ask at signal -0.07 (-0.21 to +0.06)  median wait 20 s
+  ('R3', 0.5, 60) price paid against ask at signal -0.04 (-0.11 to +0.02)  median wait 7 s
+  ('R3', 1, 60)   price paid against ask at signal -0.03 (-0.12 to +0.04)  median wait 12 s
+  ('R2', 1, 60)   price paid against ask at signal +0.39 (+0.27 to +0.53)  median wait 21 s
+  ('R2', 2, 60)   price paid against ask at signal +0.35 (+0.21 to +0.50)  median wait 60 s
+  ('R2', 3, 120)  price paid against ask at signal +0.34 (+0.14 to +0.57)  median wait 120 s
+  ('R5', 0, 15)   price paid against ask at signal +0.33 (+0.24 to +0.41)  median wait 4 s
+  ('wait', 0, 30) price paid against ask at signal +0.01 (-0.12 to +0.14)  median wait 30 s
+  ('wait', 0, 60) price paid against ask at signal +0.10 (-0.06 to +0.26)  median wait 60 s
+  ('wait', 0, 120) price paid against ask at signal +0.08 (-0.15 to +0.32)  median wait 120 s
+  ('R1', 1, 30) filled 57% |  ('R1', 1, 60) filled 68% |  ('R1', 1, 120) filled 78% |  ('R1', 2, 30) filled 35% |  ('R1', 2, 60) filled 49% |  ('R1', 2, 120) filled 63% |  ('R1', 3, 30) filled 22% |  ('R1', 3, 60) filled 35% |  ('R1', 3, 120) filled 49% |
+ after a fall 1086 43
+  ('R4', 1, 60)   price paid against ask at signal -0.02 (-0.09 to +0.05)  median wait 5 s
+  ('R4', 2, 60)   price paid against ask at signal -0.01 (-0.11 to +0.08)  median wait 12 s
+  ('R4', 3, 60)   price paid against ask at signal +0.02 (-0.12 to +0.16)  median wait 20 s
+  ('R3', 0.5, 60) price paid against ask at signal +0.04 (-0.06 to +0.14)  median wait 7 s
+  ('R3', 1, 60)   price paid against ask at signal +0.11 (-0.02 to +0.23)  median wait 13 s
+  ('R2', 1, 60)   price paid against ask at signal +0.26 (+0.15 to +0.36)  median wait 25 s
+  ('R2', 2, 60)   price paid against ask at signal +0.19 (+0.04 to +0.33)  median wait 60 s
+  ('R2', 3, 120)  price paid against ask at signal +0.24 (-0.04 to +0.56)  median wait 120 s
+  ('R5', 0, 15)   price paid against ask at signal +0.30 (+0.24 to +0.37)  median wait 5 s
+  ('wait', 0, 30) price paid against ask at signal +0.08 (-0.06 to +0.21)  median wait 30 s
+  ('wait', 0, 60) price paid against ask at signal -0.03 (-0.24 to +0.16)  median wait 60 s
+  ('wait', 0, 120) price paid against ask at signal +0.10 (-0.29 to +0.47)  median wait 120 s
+  ('R1', 1, 30) filled 55% |  ('R1', 1, 60) filled 65% |  ('R1', 1, 120) filled 75% |  ('R1', 2, 30) filled 31% |  ('R1', 2, 60) filled 46% |  ('R1', 2, 120) filled 58% |  ('R1', 3, 30) filled 18% |  ('R1', 3, 60) filled 31% |  ('R1', 3, 120) filled 44% |
+ random_entry 227 45
+  ('R4', 1, 60)   price paid against ask at signal -0.13 (-0.27 to +0.00)  median wait 5 s
+  ('R4', 2, 60)   price paid against ask at signal -0.40 (-0.73 to -0.10)  median wait 11 s
+  ('R4', 3, 60)   price paid against ask at signal -0.35 (-0.65 to -0.05)  median wait 22 s
+  ('R3', 0.5, 60) price paid against ask at signal -0.18 (-0.36 to -0.00)  median wait 7 s
+  ('R3', 1, 60)   price paid against ask at signal -0.17 (-0.37 to +0.05)  median wait 14 s
+  ('R2', 1, 60)   price paid against ask at signal +0.07 (-0.17 to +0.32)  median wait 23 s
+  ('R2', 2, 60)   price paid against ask at signal +0.01 (-0.25 to +0.33)  median wait 60 s
+  ('R2', 3, 120)  price paid against ask at signal +0.01 (-0.44 to +0.47)  median wait 120 s
+  ('R5', 0, 15)   price paid against ask at signal +0.19 (+0.06 to +0.35)  median wait 4 s
+  ('wait', 0, 30) price paid against ask at signal -0.10 (-0.43 to +0.27)  median wait 30 s
+  ('wait', 0, 60) price paid against ask at signal -0.32 (-0.82 to +0.14)  median wait 60 s
+  ('wait', 0, 120) price paid against ask at signal -0.32 (-1.24 to +0.54)  median wait 120 s
+  ('R1', 1, 30) filled 56% |  ('R1', 1, 60) filled 67% |  ('R1', 1, 120) filled 78% |  ('R1', 2, 30) filled 32% |  ('R1', 2, 60) filled 46% |  ('R1', 2, 120) filled 61% |  ('R1', 3, 30) filled 16% |  ('R1', 3, 60) filled 31% |  ('R1', 3, 120) filled 43% |
+count    99.000000
+mean      2.552029
+std      12.629618
+min     -11.687390
+25%     -10.012339
+50%       0.750901
+75%      18.590549
+max      21.860413
+Name: net, dtype: float64
+             day        tm  rr        K    net     why    why1   net1    why2    w2    p2   net2
+n                                                                                               
+59    2026-10-28  12:17:08  CE  22600.0  18.72  TARGET  TARGET  20.54    SKIP   NaN   NaN   0.00
+181   2026-10-30  09:48:06  CE  22900.0  18.98  TARGET  TARGET  19.81    SKIP   NaN   NaN   0.00
+379   2026-11-02  09:25:07  CE  23150.0  19.41  TARGET  TARGET  18.50    SKIP   NaN   NaN   0.00
+380   2026-11-02  13:20:32  PE  23350.0  19.29  TARGET    SKIP   0.00    SKIP   NaN   NaN   0.00
+796   2026-11-04  10:51:01  PE  23900.0  19.68  TARGET    SKIP   0.00    SKIP   NaN   NaN   0.00
+1032  2026-11-06  14:09:00  CE  24750.0  18.46  TARGET  TARGET  17.70    SKIP   NaN   NaN   0.00
+1474  2026-11-13  10:19:25  CE  25150.0  19.93  TARGET  TARGET  19.50  TARGET  41.0 -1.99  15.77
+1672  2026-11-17  09:42:42  CE  25250.0  20.14  TARGET  TARGET  21.36  TARGET   5.0 -2.01  18.09
+1673  2026-11-17  09:50:42  CE  25300.0  17.18  TARGET  TARGET  18.34  TARGET   7.0 -2.01  18.69
+2030  2026-11-19  10:26:50  CE  25200.0  19.01  TARGET  TARGET  19.69    SKIP   NaN   NaN   0.00
+2154  2026-11-20  09:26:19  CE  25350.0  18.45  TARGET    SKIP   0.00    SKIP   NaN   NaN   0.00
+2155  2026-11-20  10:20:54  CE  25400.0  19.51  TARGET  TARGET  19.93  TARGET  24.0 -2.00  20.55
+2156  2026-11-20  11:05:13  CE  25450.0  19.94  TARGET  TARGET  19.06    SKIP   NaN   NaN   0.00
+2296  2026-11-23  09:27:26  PE  25850.0  20.60  TARGET  TARGET  20.22  TARGET  17.0 -2.00  20.23
+2298  2026-11-23  09:59:42  PE  25750.0  18.92  TARGET    SKIP   0.00    SKIP   NaN   NaN   0.00
+2655  2026-11-25  09:25:43  CE  25700.0  19.52  TARGET  TARGET  20.01  TARGET  15.0 -2.00  19.61
+2657  2026-11-25  12:16:18  PE  26000.0  19.23  TARGET    SKIP   0.00    SKIP   NaN   NaN   0.00
+2829  2026-11-26  09:30:32  PE  25850.0  19.76  TARGET  TARGET  18.02  TARGET  31.0 -2.01  19.40
+3808  2026-12-04  13:31:17  CE  25700.0  21.86  TARGET  TARGET  19.42  TARGET  25.0 -1.99  19.89
+3992  2026-12-07  09:25:05  CE  25650.0  19.59  TARGET  TARGET  18.90  TARGET   5.0 -2.00  20.14
+4101  2026-12-08  09:32:05  CE  25850.0  20.72  TARGET  TARGET  14.82    SKIP   NaN   NaN   0.00
+4103  2026-12-08  10:39:43  PE  26200.0  21.36  TARGET  TARGET  19.79    SKIP   NaN   NaN   0.00
+4813  2026-12-14  09:43:50  PE  26050.0  19.16  TARGET  TARGET  19.13  TARGET   9.0 -2.00  19.59
+5022  2026-12-15  09:30:58  PE  26050.0  19.80  TARGET  TARGET  19.17  TARGET   6.0 -1.98  19.78
+5024  2026-12-15  09:47:09  PE  26000.0  17.61  TARGET  TARGET  19.45  TARGET  45.0 -2.01  20.70
+5479  2026-12-17  09:38:18  PE  25600.0  19.59  TARGET  TARGET  19.53  TARGET  22.0 -2.01  19.36
+5845  2026-12-22  09:30:01  PE  25550.0  19.91  TARGET  TARGET  19.54  TARGET   8.0 -2.01  20.76
+5851  2026-12-22  14:19:31  PE  25400.0  18.32  TARGET    SKIP   0.00    SKIP   NaN   NaN   0.00
+6275  2026-12-23  09:33:48  CE  25400.0  19.85  TARGET  TARGET  19.59  TARGET  51.0 -1.99  19.49
+6410  2026-12-24  09:28:57  PE  25500.0  20.98  TARGET  TARGET  20.09  TARGET  41.0 -1.98  19.77
+Empty DataFrame
+Columns: [day, tm, rr, K, net, why, why2, w2, p2, net2]
+Index: []

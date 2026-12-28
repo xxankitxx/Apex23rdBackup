@@ -234,10 +234,12 @@ class Live:
         if key != self.key:
             self.key, self.path, self.first = key, [], None
         rr, src = t.get("rr"), t.get("src") or account
-        tr = {"book": src, "rr": rr, "strike": int(t.get("strike") or 0), "time_in": t.get("time_in"), "entry": t.get("entry"),
+        tr = {"book": src, "key": t.get("key"), "t_in": t.get("t_in"),
+              "rr": rr, "strike": int(t.get("strike") or 0), "time_in": t.get("time_in"), "entry": t.get("entry"),
               "why": t.get("why"), "open": pos is not None, "acct_book": src in self.acct}
         if closed is not None:
-            tr.update(time_out=closed.get("time_out"), ret_pct=closed.get("ret_pct"), reason=closed.get("reason"))
+            tr.update(time_out=closed.get("time_out"), ret_pct=closed.get("ret_pct"), reason=closed.get("reason"),
+                      net_rs=closed.get("net_rs"), true_fill=bool(closed.get("true_fill")))   # docs/184: display only
             v = {"ok": True, "day": self.day, "t": clock, "trade": tr, "first": self.first, "path": self.path,
                  "last": self.path[-1] if self.path else None, "table": self._tbl_note()}
             sig = ("closed", key)

@@ -1,0 +1,39 @@
+"""Static distributions of recorded timestamps. No tick decoding loop, indicator or engine state."""
+from pathlib import Path
+import gzip,json,statistics as st,collections
+from datetime import datetime,timezone,timedelta
+ist=timezone(timedelta(hours=5,minutes=30))
+def clock(t):return datetime.fromtimestamp(t,ist).isoformat(timespec='milliseconds')[11:23]
+out={}
+for d in ('before','after'):
+ f=Path('data/ticks/2026-12-24'+('' if d=='before' else '.p2')+'.jsonl.gz')
+ res=out[d]={}
+ dif={'spot':[],'fut':[]}; spot=[]
+ try:
+  with gzip.open(f,'rb') as fp:
+   for b in fp:
+    if not (b'"4.1!NIFTY 50"' in b or b'"4.1!58875"' in b) or b'"k":"p"' not in b:continue
+    r=json.loads(b);t=r['t']/1e9;pkt=r['d']
+    if not 33300<(t+19800)%86400<54000:continue
+    sym={'4.1!NIFTY 50':'spot','4.1!58875':'fut'}[pkt[0]]
+    dif[sym].append(t-pkt[-2])
+    if sym=='spot':spot.append(t)
+ except EOFError:res['eof']='truncated'
+ for sym,v in dif.items():
+  v.sort()
+  res[sym]=dict(n=len(v),median=round(st.median(v),4),p01=round(v[len(v)//100],4),p99=round(v[len(v)*99//100],4),ahead=sum(x<0 for x in v),ahead_gt1=sum(x< -1 for x in v),ahead_gt2=sum(x< -2 for x in v))
+ spot.sort()
+ res['span']=[clock(spot[0]),clock(spot[-1])]
+ res['gaps_gt_10']=[[clock(a),clock(b),round(b-a,3)] for a,b in zip(spot,spot[1:]) if b-a>10]
+ result=collections.Counter();raw=collections.Counter();times=[]
+ for line in open('data/evidence/2026-12-24.jsonl','rb'):
+  x=json.loads(line);t=x['at']
+  if not 33300<(t+19800)%86400<54000 or (d=='before')!=(t<1798096828):continue
+  times.append(t);row=x['detail'][4]
+  if x['halted']:result['paused']+=1
+  elif row[1]>0:result['scored']+=1
+  else:
+   result['unmeasured']+=1
+   raw['no fresh prices' if 'Fresh option' in row[-1] else 'awaiting retest' if 'retest' in row[-1] else 'other']+=1
+ res['journal']={**result,**raw,'first':clock(times[0]),'last':clock(times[-1])}
+print(json.dumps(out,indent=2))

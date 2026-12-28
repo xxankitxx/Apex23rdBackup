@@ -1,0 +1,80 @@
+no raw quote: 0.0 | apex_edge 0 mean diff table-raw -0.008
+
+[table prices] books 105, different sets 43; best score by luck mid 2.05 95% 3.14; best average by luck mid +3.8 95% +8.6
+                 book  trades    avg  score  alone  best_of_all   sign  best_plain
+1           apex_edge      76  3.407  3.337  0.001        0.030  0.050       0.584
+2   edge_bracket_only     197  0.980  1.667  0.050        0.770  0.921       0.989
+3  spot_dc12_t12_r002     132  1.159  1.286  0.090        0.951  0.982       0.979
+4           sq_expand      60  2.050  0.828  0.200        0.999  0.999       0.864
+5             orbfade      22  2.337  0.778  0.210        1.000  1.000       0.809
+6           m2.0_s0.5      23  1.313  0.639  0.248        1.000  1.000       0.966
+          book  trades    avg  score  alone  best_of_all  sign  best_plain
+15  spot_orb45      32  1.858  0.426  0.329          1.0   1.0       0.897
+21      c20_9y     156  0.631  0.342  0.352          1.0   1.0       0.999
+
+[raw recorded prices] books 105, different sets 43; best score by luck mid 2.05 95% 3.14; best average by luck mid +3.8 95% +8.7
+                 book  trades    avg  score  alone  best_of_all   sign  best_plain
+1           apex_edge      76  3.489  3.530  0.001        0.018  0.033       0.567
+2   edge_bracket_only     197  0.991  1.704  0.047        0.747  0.915       0.989
+3  spot_dc12_t12_r002     132  1.261  1.427  0.069        0.902  0.968       0.970
+4             orbfade      22  2.408  0.799  0.204        1.000  0.999       0.792
+5           sq_expand      60  1.910  0.775  0.215        1.000  0.999       0.886
+6             t28_tt8     183  0.386  0.687  0.233        1.000  1.000       1.000
+          book  trades    avg  score  alone  best_of_all  sign  best_plain
+15  spot_orb45      32  2.037  0.463  0.315          1.0   1.0       0.864
+27      c20_9y     156  0.512  0.275  0.378          1.0   1.0       1.000
+
+[raw, without 17 Nov, 1 Dec, 8 Dec] books 98, different sets 43; best score by luck mid 2.05 95% 3.10; best average by luck mid +3.6 95% +7.1
+                 book  trades    avg  score  alone  best_of_all   sign  best_plain
+1           apex_edge      69  3.117  3.008  0.003        0.063  0.114       0.601
+2  spot_dc12_t12_r002      71  2.363  2.986  0.001        0.066  0.848       0.782
+3   edge_bracket_only     140  0.697  1.025  0.147        0.995  0.996       0.999
+4             orbfade      22  2.408  0.798  0.204        1.000  0.999       0.772
+5           t28_cheap     112  0.587  0.529  0.290        1.000  1.000       1.000
+6     edge_gate_trail      70  0.572  0.426  0.310        1.000  1.000       1.000
+          book  trades    avg  score  alone  best_of_all  sign  best_plain
+29  spot_orb45      29 -0.982 -0.291  0.638          1.0   1.0         1.0
+76      c20_9y     114 -2.497 -2.326  0.991          1.0   1.0         1.0
+
+[raw, all 46 sessions] books 109, different sets 43; best score by luck mid 2.11 95% 3.21; best average by luck mid +3.8 95% +8.5
+                 book  trades    avg  score  alone  best_of_all   sign  best_plain
+1           apex_edge      99  2.936  3.108  0.002        0.065  0.071       0.687
+2     m2.0_s0.5_trend      33  3.396  1.452  0.077        0.917  0.964       0.589
+3  spot_dc12_t12_r002     139  1.113  1.328  0.089        0.955  0.984       0.985
+4   edge_bracket_only     247  0.839  1.245  0.102        0.972  0.986       0.996
+5          spot_orb45      47  3.668  1.086  0.133        0.991  0.993       0.532
+6           m2.5_s0.6      33  2.320  1.046  0.143        0.993  0.997       0.817
+          book  trades    avg  score  alone  best_of_all   sign  best_plain
+5   spot_orb45      47  3.668  1.086  0.133        0.991  0.993       0.532
+20      c20_9y     175  1.106  0.636  0.255        1.000  1.000       0.986
+
+FADING cost
+   early 16     trades 23 avg +1.28 (90% -2.1 to +5.7)
+   days 1-10    trades 28 avg +6.68 (90% +3.6 to +10.0)
+   days 11-20   trades 15 avg +2.26 (90% -0.9 to +5.8)
+   days 21-30   trades 33 avg +1.16 (90% -0.1 to +2.4)
+   first 10 to last 10: +6.68 -> +1.16, change -5.52 (90% -9.1 to -2.2); shuffled days fall this much 0.007
+   first 15 to last 15: +6.06 -> +1.37, change -4.68 (90% -8.0 to -1.7); shuffled days fall this much 0.009
+   early 16 to last 30: +1.28 -> +3.41, change +2.13 (90% -2.7 to +6.0); shuffled days fall this much 0.847
+   first 23 to last 23 of 46: +3.47 -> +2.55, change -0.91 (90% -4.9 to +2.5); shuffled days fall this much 0.320
+   steady line over 30 sessions: -2.45 % a trade per ten sessions (90% -4.23 to -0.90); shuffled days fall this fast 0.020
+   steady line over 46 sessions: -0.42 % a trade per ten sessions (90% -2.03 to +0.75); shuffled days fall this fast 0.288
+   last 15 above zero? chance by luck 0.054
+   largest before-minus-after gap at any date 3.2 shuffled as large 0.282
+   the same inside the 30 5.18 shuffled as large 0.022
+
+FADING raw
+   early 16     trades 23 avg +1.11 (90% -2.3 to +5.6)
+   days 1-10    trades 28 avg +6.63 (90% +3.8 to +9.8)
+   days 11-20   trades 15 avg +2.89 (90% -0.2 to +6.3)
+   days 21-30   trades 33 avg +1.09 (90% -0.1 to +2.3)
+   first 10 to last 10: +6.63 -> +1.09, change -5.54 (90% -8.9 to -2.4); shuffled days fall this much 0.006
+   first 15 to last 15: +6.02 -> +1.55, change -4.48 (90% -7.7 to -1.6); shuffled days fall this much 0.009
+   early 16 to last 30: +1.11 -> +3.49, change +2.38 (90% -2.4 to +6.3); shuffled days fall this much 0.881
+   first 23 to last 23 of 46: +3.45 -> +2.60, change -0.85 (90% -4.7 to +2.6); shuffled days fall this much 0.334
+   steady line over 30 sessions: -2.44 % a trade per ten sessions (90% -4.13 to -0.95); shuffled days fall this fast 0.017
+   steady line over 46 sessions: -0.35 % a trade per ten sessions (90% -1.95 to +0.85); shuffled days fall this fast 0.323
+   last 15 above zero? chance by luck 0.037
+   largest before-minus-after gap at any date 3.33 shuffled as large 0.247
+   the same inside the 30 4.98 shuffled as large 0.022
+[waited 0 s, ran 5 s, 318 MB]

@@ -1,0 +1,46 @@
+shared buys by 12+ books: 380 lost 216 avg 0.03
+worst
+2026-12-01 14:21:13 25900 PE books 20 fams 2 avg -20.7 (-21.1 to -13.8) tape ask 41.80 -> 14:22:30 bid 33.10; best bid in hour after 42.25; Nifty 25882.6 -> 25894.2
+2026-12-22 13:46:14 25350 CE books 19 fams 1 avg -19.9 (-19.9 to -19.9) tape ask 28.50 -> 13:46:50 bid 22.90; best bid in hour after 111.45; Nifty 25348.8 -> 25341.2
+2026-11-23 12:55:23 25500 PE books 19 fams 1 avg -18.4 (-18.4 to -18.4) tape ask 75.85 -> 12:56:43 bid 62.10; best bid in hour after 91.75; Nifty 25470.8 -> 25485.7
+2026-12-15 10:52:18 25850 CE books 19 fams 1 avg -17.6 (-18.6 to +0.7) tape ask 86.65 -> 10:55:44 bid 70.75; best bid in hour after 97.25; Nifty 25895.3 -> 25883.3
+2026-12-15 12:01:22 25850 CE books 24 fams 4 avg -16.7 (-17.4 to -10.9) tape ask 76.10 -> 12:07:04 bid 63.05; best bid in hour after 142.50; Nifty 25891.3 -> 25882.1
+2026-12-15 14:03:32 26000 PE books 21 fams 3 avg -16.6 (-17.0 to -11.1) tape ask 54.10 -> 14:07:08 bid 45.05; best bid in hour after 88.00; Nifty 25950.9 -> 25960.2
+2026-12-22 09:43:23 25500 PE books 21 fams 2 avg -16.4 (-17.5 to +4.3) tape ask 92.35 -> 09:52:05 bid 78.70; best bid in hour after 98.95; Nifty 25428.4 -> 25441.8
+2026-11-23 12:42:31 25550 PE books 21 fams 2 avg -16.4 (-16.9 to -9.1) tape ask 100.00 -> 12:44:58 bid 83.45; best bid in hour after 133.50; Nifty 25483.7 -> 25505.7
+best
+2026-12-01 09:26:22 25950 CE books 22 fams 3 avg +46.8 (+0.9 to +70.0) tape ask 89.80 -> 09:32:02 bid 149.90; best bid in hour after 170.60; Nifty 25980.7 -> 26059.8
+2026-12-08 11:52:55 26150 PE books 20 fams 1 avg +50.4 (+8.7 to +60.2) tape ask 76.95 -> 12:05:29 bid 120.90; best bid in hour after 150.30; Nifty 26092.2 -> 26036.1
+2026-12-11 11:50:18 25650 CE books 21 fams 3 avg +52.9 (-0.7 to +77.3) tape ask 173.60 -> 13:02:55 bid 303.25; best bid in hour after 310.10; Nifty 25682.6 -> 25853.6
+2026-11-17 13:04:22 25450 PE books 19 fams 1 avg +57.6 (+7.8 to +66.6) tape ask 50.00 -> 13:09:30 bid 83.45; best bid in hour after 117.50; Nifty 25431.6 -> 25384.9
+2026-12-22 14:30:24 25350 CE books 23 fams 5 avg +59.6 (+8.8 to +73.6) tape ask 38.10 -> 14:36:15 bid 76.10; best bid in hour after 111.45; Nifty 25378.2 -> 25422.6
+2026-12-01 12:04:42 25850 CE books 19 fams 1 avg +65.9 (+4.6 to +90.0) tape ask 81.95 -> 12:16:38 bid 142.25; best bid in hour after 198.65; Nifty 25894.1 -> 25965.3
+all family entries before cost -0.17 (charges only removed; spread stays)
+books with 200+ trades 31 before-cost avg>0: 17 after >0: 2 mean before 0.02 after -0.48
+books <100 trades 48 mean after 0.87
+dc12 1502 lost 996 avg -0.34 w/o best 2 -0.4
+leader 440 lost 223 avg -0.61 w/o best 2 -1.03
+orb 32 lost 14 avg 1.86 w/o best 2 -2.22
+orbfade 22 lost 10 avg 2.34 w/o best 2 -1.12
+sq_expand 60 lost 34 avg 2.05 w/o best 2 0.13
+swing 805 lost 482 avg -0.23 w/o best 2 -0.35
+=== slow families 30 ['ft_prem', 'swing', 's01', 'leader', 'prem_mom', 'adv_expand', 'ch_break', 'straddle', 'sq_expand', 'futures', 'orb', 'fbreak', 'noise', 'orbfade', 'itm_vw', 'summit_turn']
+0 others: 1236 own 0.23 lost 0.51 30 min 0.92 bracket -0.31
+1 others: 978 own -0.87 lost 0.58 30 min -0.21 bracket -1.06
+2 others: 694 own 0.12 lost 0.53 30 min 1.1 bracket -0.45
+3 others: 514 own -0.12 lost 0.56 30 min 1.03 bracket -0.78
+4 others: 445 own -1.54 lost 0.63 30 min -5.08 bracket -0.88
+>= 1 gap -0.81 shifted 0.35 p 0.98
+>= 2 gap -0.15 shifted 0.34 p 0.72
+>= 3 gap -0.62 shifted 0.34 p 0.71
+slow1 winners dropped 605 losers 631 family day -3.29 -> -3.49 random drop -2.43 day gain -0.20 [-1.4  1. ] odd -0.07 even -0.32 without best day -0.49 better/worse 14/16
+=== slow families early ['ft_prem', 'swing', 's01', 'leader', 'prem_mom', 'adv_expand', 'ch_break', 'straddle', 'sq_expand', 'futures', 'orb', 'fbreak', 'noise', 'orbfade', 'itm_vw', 'summit_turn']
+0 others: 554 own 0.2 lost 0.54 30 min 1.59 bracket 0.68
+1 others: 405 own 0.69 lost 0.55 30 min 2.43 bracket 0.99
+2 others: 197 own -1.79 lost 0.62 30 min -3.13 bracket -2.26
+3 others: 82 own -1.69 lost 0.59 30 min -5.52 bracket -2.43
+4 others: 25 own 2.44 lost 0.44 30 min -7.42 bracket 6.9
+>= 1 gap -0.42 shifted 0.4 p 0.85
+>= 2 gap -1.83 shifted 0.46 p 0.855
+>= 3 gap -0.76 shifted nan p 0.56
+slow1 winners dropped 256 losers 298 family day 3.25 -> 0.02 random drop -0.15 day gain -3.23 [-9.7  2.5] odd +1.42 even -7.88 without best day -4.54 better/worse 9/6

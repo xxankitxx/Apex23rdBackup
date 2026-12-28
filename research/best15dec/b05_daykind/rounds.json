@@ -1,0 +1,161 @@
+[
+ {
+  "round": 1,
+  "idea": "single day readings straight from the winners/losers table: gap, first 15/30/45 min, first-hour break, range, crossings, weekday, by book and side",
+  "variants": 28,
+  "passing": 7,
+  "strict": 5,
+  "best": {
+   "name": "ALL PE |m30|<0.15",
+   "lost": 71,
+   "trades": 215,
+   "x": 2.456,
+   "ref": [
+    12,
+    9,
+    0
+   ],
+   "days": [
+    4,
+    0,
+    32
+   ],
+   "strict": true
+  },
+  "why_moved_on": "several passed, all on the Breakout book or on puts after a flat first half hour; Leader, Pullback and Opening-range cells all lost money; moved on to map the Breakout book"
+ },
+ {
+  "round": 2,
+  "idea": "Breakout by the kind of day, readings 'so far' at the signal: flat start, side against the first 15/30/45 min, crossings of the open, range so far against the five-day average, gap, puts",
+  "variants": 67,
+  "passing": 49,
+  "strict": 27,
+  "best": {
+   "name": "NB rngrel<0.6",
+   "lost": 71,
+   "trades": 209,
+   "x": 2.508,
+   "ref": [
+    10,
+    16,
+    0
+   ],
+   "days": [
+    9,
+    5,
+    22
+   ],
+   "strict": false
+  },
+  "why_moved_on": "many pass but most rest on 2-5 days; range-so-far acts on 14+ days but fails the live days; moved to readings fixed at a clock time"
+ },
+ {
+  "round": 3,
+  "idea": "kind of day fixed at a clock time (10/15/20/30/45/60/90 min): crossings, range against five-day average, how one-way the start was; Breakout, then sides for all books",
+  "variants": 60,
+  "passing": 23,
+  "strict": 4,
+  "best": {
+   "name": "NB rngrel30<0.5",
+   "lost": 73,
+   "trades": 214,
+   "x": 2.234,
+   "ref": [
+    7,
+    12,
+    0
+   ],
+   "days": [
+    7,
+    3,
+    26
+   ],
+   "strict": true
+  },
+  "why_moved_on": "Breakout off after a quiet first 30 minutes passes strict on 10 days; every all-book side rule loses money"
+ },
+ {
+  "round": 4,
+  "idea": "yesterday's account result, yesterday's direction and range, weekday and days to expiry crossed with book and side",
+  "variants": 151,
+  "passing": 30,
+  "strict": 9,
+  "best": {
+   "name": "NB after a day over +100%",
+   "lost": 73,
+   "trades": 217,
+   "x": 2.104,
+   "ref": [
+    6,
+    9,
+    0
+   ],
+   "days": [
+    4,
+    2,
+    30
+   ],
+   "strict": false
+  },
+  "why_moved_on": "only Breakout cells pass, none strict with 8+ days; calendar cells rest on 1-5 days each; moved back to the quiet-start rule"
+ },
+ {
+  "round": 5,
+  "idea": "the quiet-start rule's neighbours (7 clock times x 4 levels), the same on other books and by side, and combined with 'no Breakout puts' / 'first-45-minute side'",
+  "variants": 53,
+  "passing": 44,
+  "strict": 29,
+  "best": {
+   "name": "NB quiet30 or PE",
+   "lost": 68,
+   "trades": 206,
+   "x": 3.086,
+   "ref": [
+    13,
+    17,
+    0
+   ],
+   "days": [
+    10,
+    4,
+    22
+   ],
+   "strict": true
+  },
+  "why_moved_on": "all 28 neighbours pass, 17 strict; on Leader, Pullback, Opening range it loses heavily; combinations pass strict with 11-14 days"
+ },
+ {
+  "round": 6,
+  "idea": "first hour's range broken or not and on which side, by book and side",
+  "variants": 24,
+  "passing": 2,
+  "strict": 1,
+  "best": {
+   "name": "NB after 10:15 while the first hour's range is unbroken",
+   "lost": 77,
+   "trades": 223,
+   "x": 1.141,
+   "ref": [
+    2,
+    3,
+    0
+   ],
+   "days": [
+    2,
+    1,
+    33
+   ],
+   "strict": false
+  },
+  "why_moved_on": "nothing useful: 1 tiny pass on 1 day; confirms only the Breakout book can be gated by the kind of day"
+ },
+ {
+  "round": 7,
+  "idea": "checks, not a search: every figure for six rules (final.py) and coin tosses (coin.py, coin_days.py), 44 draws each",
+  "variants": 1,
+  "passing": 1,
+  "strict": 0,
+  "best": null,
+  "why_moved_on": "done"
+ }
+]

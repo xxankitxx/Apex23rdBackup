@@ -1,0 +1,52 @@
+two years: trades 955 days 472 avg -0.67
+
+B dearer than at the last crossing
+30 sessions                                  refused 15 of 76 | day gain +1.81 against blind +3.18 score 1.89 chance 0.0352
+early 16                                     refused 7 of 23 | day gain -5.08 against blind -4.64 score -1.99 chance 0.9727
+30 sessions (01)                             refused 15 of 76 | day gain +1.81 against blind +3.18 score 1.89 chance 0.0338
+two years                                    refused 327 (207 lost) -1.73 kept -0.12 | day gain +1.27, against a blind drop +0.78 score 2.07 chance 0.0208; random refusals as good 0.0145 | kept day +0.08 chance 0.460
+  two years odd                              refused 156 (102 lost) -2.19 kept -0.11 | day gain +1.40, against a blind drop +0.70 score 1.54 chance 0.0630; random refusals as good 0.0795 | kept day -0.05 chance 0.521
+  two years even                             refused 171 (105 lost) -1.30 kept -0.12 | day gain +1.14, against a blind drop +0.90 score 1.47 chance 0.0737; random refusals as good 0.0375 | kept day +0.20 chance 0.431
+
+A falling knife
+30 sessions                                  refused 14 of 76 | day gain +2.31 against blind +3.59 score 2.26 chance 0.0145
+early 16                                     refused 5 of 23 | day gain +1.91 against blind +2.23 score 1.81 chance 0.0458
+two years                                    refused 357 (235 lost) -1.51 kept -0.16 | day gain +1.12, against a blind drop +0.70 score 1.65 chance 0.0504; random refusals as good 0.0485 | kept day -0.08 chance 0.549
+two years, push read 1 s earlier             refused 178 (123 lost) -2.54 kept -0.24 | day gain +0.96, against a blind drop +0.76 score 2.39 chance 0.0096; random refusals as good 0.0100 | kept day -0.24 chance 0.617
+days up to 26 Nov made the rule; after it:
+27 Nov on                                    refused 10 (7 lost) -2.10 kept +2.45 | day gain +1.64, against a blind drop +1.75 score 0.92 chance 0.1931; random refusals as good 0.1720 | kept day +3.52 chance 0.071
+
+AFTER ALLOWING FOR THE TRIES (n = separate tries)
+B 30 days 0.0352 early 0.9727 two years 0.0208 | 30 days as best of 150: 0.995 | two years as best of 24 / 150 / 300: [np.float64(0.4), np.float64(0.96), np.float64(1.0)] | all three together 0.1331 -> best of 24/150/300 [np.float64(0.97), np.float64(1.0), np.float64(1.0)]
+A 30 days 0.0145 early 0.0458 two years 0.0504 | 30 days as best of 150: 0.888 | two years as best of 24 / 150 / 300: [np.float64(0.71), np.float64(1.0), np.float64(1.0)] | all three together 0.0007 -> best of 24/150/300 [np.float64(0.02), np.float64(0.1), np.float64(0.2)]
+
+FILL RULE
+11 ask out of line by .5%: buy 1 s later                                       last30         apex_edge          days 24 old +9.61 gain -0.040 score -0.60 days better 4 worse 2 chance 0.73805 best of 300 1.000
+11 ask out of line by .5%: buy 1 s later                                       last30         spot_orb45         days 28 old +2.06 gain -0.026 score -1.00 days better 0 worse 1 chance 1.00000 best of 300 1.000
+11 ask out of line by .5%: buy 1 s later                                       last30         c20_9y             days 28 old +8.63 gain +1.005 score 1.93 days better 14 worse 1 chance 0.03835 best of 300 1.000
+11 ask out of line by .5%: buy 1 s later                                       last30         spot_dc12_t12      days 29 old -8.13 gain +1.141 score 3.79 days better 22 worse 4 chance 0.00020 best of 300 0.058
+11 ask out of line by .5%: buy 1 s later                                       last30         t28_gap            days 29 old -3.35 gain +0.068 score 0.74 days better 6 worse 3 chance 0.24830 best of 300 1.000
+11 ask out of line by .5%: buy 1 s later                                       last30         fade_switch        days 30 old -14.86 gain +1.636 score 4.20 days better 26 worse 4 chance 0.00005 best of 300 0.015
+11 ask out of line by .5%: buy 1 s later                                       last30         p05_adaptive       days 30 old -17.01 gain +1.673 score 5.56 days better 28 worse 2 chance 0.00005 best of 300 0.015
+11 ask out of line by .5%: buy 1 s later                                       last30         n01_ctl_price      days 30 old -36.27 gain +1.032 score 5.10 days better 26 worse 3 chance 0.00005 best of 300 0.015
+11 ask out of line by .5%: buy 1 s later                                       last30         random_entry       days 30 old -3.48 gain +0.427 score 2.75 days better 12 worse 2 chance 0.00730 best of 300 0.889
+11 ask out of line by .5%: buy 1 s later                                       last30         sq_expand          days 25 old +5.77 gain +0.247 score 2.21 days better 7 worse 1 chance 0.02015 best of 300 0.998
+11 out of line against a neighbour: buy 1 s later (mean of changed trades)     0.25% expiry   ALL                days 6 old -0.39 gain +0.156 score 3.13 days better 6 worse 0 chance 0.01540 best of 300 0.990
+11 out of line against a neighbour: buy 1 s later (mean of changed trades)     0.25% other    ALL                days 24 old -0.72 gain +0.102 score 14.84 days better 24 worse 0 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 2 s later (mean of changed trades)     0.25% expiry   ALL                days 6 old -0.38 gain +0.164 score 2.48 days better 6 worse 0 chance 0.01550 best of 300 0.991
+11 out of line against a neighbour: buy 2 s later (mean of changed trades)     0.25% other    ALL                days 24 old -0.72 gain +0.116 score 13.28 days better 23 worse 1 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 5 s later (mean of changed trades)     0.25% expiry   ALL                days 6 old -0.41 gain +0.128 score 1.19 days better 5 worse 1 chance 0.14365 best of 300 1.000
+11 out of line against a neighbour: buy 5 s later (mean of changed trades)     0.25% other    ALL                days 24 old -0.73 gain +0.122 score 7.72 days better 22 worse 2 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 1 s later (mean of changed trades)     0.5% expiry    ALL                days 6 old -0.48 gain +0.194 score 3.52 days better 6 worse 0 chance 0.01465 best of 300 0.988
+11 out of line against a neighbour: buy 1 s later (mean of changed trades)     0.5% other     ALL                days 24 old -0.77 gain +0.156 score 15.38 days better 24 worse 0 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 2 s later (mean of changed trades)     0.5% expiry    ALL                days 6 old -0.47 gain +0.176 score 2.51 days better 5 worse 1 chance 0.03085 best of 300 1.000
+11 out of line against a neighbour: buy 2 s later (mean of changed trades)     0.5% other     ALL                days 24 old -0.77 gain +0.175 score 14.95 days better 24 worse 0 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 5 s later (mean of changed trades)     0.5% expiry    ALL                days 6 old -0.50 gain +0.143 score 1.40 days better 5 worse 1 chance 0.10785 best of 300 1.000
+11 out of line against a neighbour: buy 5 s later (mean of changed trades)     0.5% other     ALL                days 24 old -0.77 gain +0.188 score 9.25 days better 24 worse 0 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 1 s later (mean of changed trades)     1.0% expiry    ALL                days 6 old -0.46 gain +0.246 score 3.78 days better 6 worse 0 chance 0.01465 best of 300 0.988
+11 out of line against a neighbour: buy 1 s later (mean of changed trades)     1.0% other     ALL                days 24 old -0.75 gain +0.256 score 17.84 days better 24 worse 0 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 2 s later (mean of changed trades)     1.0% expiry    ALL                days 6 old -0.46 gain +0.264 score 3.57 days better 6 worse 0 chance 0.01645 best of 300 0.993
+11 out of line against a neighbour: buy 2 s later (mean of changed trades)     1.0% other     ALL                days 24 old -0.75 gain +0.268 score 13.40 days better 24 worse 0 chance 0.00005 best of 300 0.015
+11 out of line against a neighbour: buy 5 s later (mean of changed trades)     1.0% expiry    ALL                days 6 old -0.48 gain +0.223 score 1.92 days better 5 worse 1 chance 0.04830 best of 300 1.000
+11 out of line against a neighbour: buy 5 s later (mean of changed trades)     1.0% other     ALL                days 24 old -0.77 gain +0.302 score 8.40 days better 24 worse 0 chance 0.00005 best of 300 0.015
+[waited 0 s, ran 11 s, 415 MB]

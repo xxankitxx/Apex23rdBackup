@@ -1,0 +1,346 @@
+DAY FACTS (known at the open / at the minute shown)
+2026-10-21 repl H1 wd 2 expiry ['2026-10-27'] dte 6 6 False gap 130.55 vix 14.92 | rng15/30/45 98.15 131.5 131.5 | mv 76.9 352.3 277.2 | ratio None None None | er45 0.0372 read@ 14.52 29.8 44.38
+2026-10-22 repl H1 wd 3 expiry ['2026-10-27'] dte 5 5 False gap 55.55 vix 16.52 | rng15/30/45 123.95 127.45 127.45 | mv -204.1 -147.1 -42.0 | ratio None None None | er45 0.0852 read@ 14.58 29.47 44.95
+2026-10-23 repl H1 wd 4 expiry ['2026-10-27'] dte 4 4 False gap -78.1 vix 16.22 | rng15/30/45 85.2 121.35 182.25 | mv 148.3 108.5 24.8 | ratio None None None | er45 0.2117 read@ 13.5 29.7 44.6
+2026-10-26 repl H1 wd 0 expiry ['2026-10-27'] dte 1 1 False gap 17.75 vix 17.3 | rng15/30/45 128.6 128.6 269.55 | mv -65.5 -71.6 95.0 | ratio 1.31 1.01 2.05 | er45 0.234 read@ 14.83 29.42 44.98
+2026-10-27 repl H1 wd 1 expiry ['2026-10-27'] dte 0 0 True gap -13.1 vix 17.3 | rng15/30/45 90.45 112.35 112.35 | mv 36.0 30.1 17.0 | ratio 0.81 0.88 0.72 | er45 0.0557 read@ 14.87 29.85 44.18
+2026-10-28 repl H1 wd 2 expiry ['2026-11-03'] dte 6 6 False gap -73.5 vix 17.06 | rng15/30/45 135.0 147.55 147.55 | mv -130.8 -226.2 -95.6 | ratio 1.38 1.16 1.12 | er45 0.0081 read@ 14.12 29.78 44.8
+2026-10-29 repl H1 wd 3 expiry ['2026-11-03'] dte 5 5 False gap -17.5 vix 16.23 | rng15/30/45 86.35000000000001 110.65 110.64999999999999 | mv 58.8 56.1 32.5 | ratio 0.78 0.86 0.79 | er45 0.1763 read@ 14.0 29.68 43.5
+2026-10-30 repl H1 wd 4 expiry ['2026-11-03'] dte 4 4 False gap -25.25 vix 15.6 | rng15/30/45 59.55 73.35 97.65 | mv 0.2 1.2 64.9 | ratio 0.61 0.58 0.74 | er45 0.0484 read@ 14.95 29.37 44.67
+2026-11-02 repl H1 wd 0 expiry ['2026-11-03'] dte 1 1 False gap 216.1 vix 15.34 | rng15/30/45 77.3 103.0 117.1 | mv 48.7 84.0 520.2 | ratio 0.82 0.83 0.9 | er45 0.2324 read@ 14.6 29.12 44.93
+2026-11-03 repl H1 wd 1 expiry ['2026-11-03'] dte 0 0 True gap 244.35 vix 15.82 | rng15/30/45 136.29999999999998 139.15 147.54999999999998 | mv 536.1 43.2 58.1 | ratio 1.51 1.15 1.16 | er45 0.4153 read@ 13.72 29.4 43.12
+2026-11-04 repl H1 wd 2 expiry ['2026-11-09'] dte 5 5 False gap 11.1 vix 15.96 | rng15/30/45 231.55 236.75 236.75 | mv 198.2 206.5 160.1 | ratio 2.46 1.9 1.83 | er45 0.4154 read@ 14.55 29.13 44.3
+2026-11-05 repl H1 wd 3 expiry ['2026-11-09'] dte 4 4 False gap -468.45 vix 15.23 | rng15/30/45 70.45 83.05000000000001 133.95 | mv 909.1 946.8 962.8 | ratio 0.72 0.65 1.02 | er45 0.2191 read@ 14.75 29.98 44.93
+2026-11-06 repl H1 wd 4 expiry ['2026-11-09'] dte 3 3 False gap 50.3 vix 15.83 | rng15/30/45 143.79999999999998 188.75 279.05 | mv -79.2 -21.5 31.4 | ratio 1.52 1.52 2.1 | er45 0.2903 read@ 14.53 29.95 43.62
+2026-11-09 repl H1 wd 0 expiry ['2026-11-09'] dte 0 0 True gap -132.35 vix 18.08 | rng15/30/45 170.7 193.5 193.5 | mv 152.2 117.5 133.9 | ratio 1.74 1.52 1.44 | er45 0.1347 read@ 14.78 29.77 44.83
+2026-11-11 repl H1 wd 2 expiry ['2026-11-17'] dte 6 6 False gap 328.15 vix 17.4 | rng15/30/45 122.25 142.0 148.14999999999998 | mv 7.9 77.5 668.2 | ratio 1.1 1.11 1.05 | er45 0.0488 read@ 14.53 29.87 44.63
+2026-11-12 repl H1 wd 3 expiry ['2026-11-17'] dte 5 5 False gap 54.55 vix 16.96 | rng15/30/45 191.95 206.39999999999998 219.15 | mv 266.4 164.2 295.6 | ratio 1.57 1.6 1.49 | er45 0.4197 read@ 14.02 29.87 43.53
+2026-11-13 repl H1 wd 4 expiry ['2026-11-17'] dte 4 4 False gap 79.0 vix 16.35 | rng15/30/45 118.94999999999999 118.94999999999999 149.95 | mv -231.3 -19.2 -153.6 | ratio 0.97 0.91 1.02 | er45 0.1206 read@ 13.98 29.65 44.83
+2026-11-16 repl H1 wd 0 expiry ['2026-11-17'] dte 1 1 False gap 71.8 vix 15.69 | rng15/30/45 104.55000000000001 104.55 131.8 | mv 148.2 88.8 120.7 | ratio 0.86 0.81 0.89 | er45 0.1516 read@ 14.55 29.52 44.43
+2026-11-17 repl H2 wd 1 expiry ['2026-11-17'] dte 0 0 True gap 53.2 vix 15.12 | rng15/30/45 87.0 87.0 111.95 | mv 47.6 68.5 199.1 | ratio 0.72 0.68 0.76 | er45 0.2106 read@ 14.37 29.67 44.2
+2026-11-18 repl H2 wd 2 expiry ['2026-11-23'] dte 5 5 False gap -94.6 vix 15.69 | rng15/30/45 108.85 162.8 184.35 | mv -217.5 -89.0 -35.8 | ratio 0.92 1.28 1.25 | er45 0.1277 read@ 14.97 29.9 44.85
+2026-11-19 repl H2 wd 3 expiry ['2026-11-23'] dte 4 4 False gap 54.65 vix 15.81 | rng15/30/45 136.60000000000002 146.7 175.14999999999998 | mv -54.1 -62.4 111.2 | ratio 1.2 1.15 1.19 | er45 0.1553 read@ 15.0 29.27 45.0
+2026-11-20 repl H2 wd 4 expiry ['2026-11-23'] dte 3 3 False gap -145.55 vix 15.9 | rng15/30/45 131.4 140.7 184.2 | mv -215.1 -158.8 -125.7 | ratio 1.1 1.09 1.25 | er45 0.2825 read@ 14.95 30.0 44.98
+2026-11-23 repl H2 wd 0 expiry ['2026-11-23'] dte 0 0 True gap -145.7 vix 18.12 | rng15/30/45 321.25 421.7 421.7 | mv 32.0 -237.1 7.4 | ratio 2.66 3.24 2.85 | er45 0.35 read@ 14.97 29.92 44.95
+2026-11-25 repl H2 wd 2 expiry ['2026-12-01'] dte 6 6 False gap -293.2 vix 16.99 | rng15/30/45 117.15 135.7 135.95 | mv 700.4 668.8 703.1 | ratio 0.96 1.03 0.92 | er45 0.1129 read@ 14.9 29.95 44.87
+2026-11-26 repl H2 wd 3 expiry ['2026-12-01'] dte 5 5 False gap -85.05 vix 16.76 | rng15/30/45 103.25 136.79999999999998 139.45 | mv -56.5 -114.6 -36.1 | ratio 0.86 1.02 0.94 | er45 0.0437 read@ 14.98 29.78 44.13
+2026-11-27 repl H2 wd 4 expiry ['2026-12-01'] dte 4 4 False gap 79.2 vix 16.23 | rng15/30/45 102.69999999999999 102.69999999999999 102.7 | mv -9.7 -109.4 14.0 | ratio 0.86 0.76 0.7 | er45 0.0024 read@ 14.0 29.02 44.18
+2026-11-30 live H2 wd 0 expiry ['2026-12-01'] dte 1 1 False gap 152.05 vix 15.87 | rng15/30/45 95.55 128.1 128.1 | mv 377.0 100.2 368.4 | ratio 0.81 0.96 0.87 | er45 0.1465 read@ 14.78 29.67 44.63
+2026-12-01 live H2 wd 1 expiry ['2026-12-01'] dte 0 0 True gap -30.3 vix 16.0 | rng15/30/45 None None 70.94999999999999 | mv None None -7.8 | ratio None None 0.48 | er45 0.0471 read@ 14.95 29.73 44.35
+2026-12-02 live H2 wd 2 expiry ['2026-12-08'] dte 6 6 False gap 189.35 vix 15.81 | rng15/30/45 145.8 156.55 174.0 | mv -523.2 -149.9 -543.9 | ratio 1.24 1.19 1.21 | er45 0.1921 read@ 14.92 28.55 44.9
+2026-12-03 live H2 wd 3 expiry ['2026-12-08'] dte 5 5 False gap -203.35 vix 15.29 | rng15/30/45 None None None | mv None None None | ratio None None None | er45 None read@ 14.35 29.33 44.03
+2026-12-04 live H2 wd 4 expiry ['2026-12-08'] dte 4 4 False gap 209.3 vix 15.7 | rng15/30/45 111.39999999999999 111.4 111.4 | mv -346.9 -6.8 22.2 | ratio 0.94 0.83 0.75 | er45 0.0293 read@ 13.77 29.45 44.58
+2026-12-07 live H2 wd 0 expiry ['2026-12-08'] dte 1 1 False gap -9.95 vix 15.18 | rng15/30/45 93.95 97.6 100.80000000000001 | mv -32.7 35.3 19.7 | ratio 0.8 0.74 0.7 | er45 0.0157 read@ 15.0 27.82 44.8
+2026-12-08 live H2 wd 1 expiry ['2026-12-08'] dte 0 0 True gap -72.5 vix 14.51 | rng15/30/45 61.75 90.14999999999999 101.75 | mv 17.7 48.2 195.7 | ratio 0.54 0.69 0.73 | er45 0.2944 read@ 14.9 29.9 44.57
+2026-12-09 live H2 wd 2 expiry ['2026-12-15'] dte 6 6 False gap -13.85 vix 14.32 | rng15/30/45 77.35000000000001 118.69999999999999 124.0 | mv 39.4 114.3 62.6 | ratio 0.69 0.92 0.9 | er45 0.0336 read@ 14.62 29.45 44.65
+2026-12-10 live H2 wd 3 expiry ['2026-12-15'] dte 5 5 False gap -31.45 vix 14.26 | rng15/30/45 141.15 152.25 152.25 | mv 46.0 -11.8 2.4 | ratio 1.28 1.19 1.12 | er45 0.1323 read@ 14.82 29.92 44.73
+2026-12-11 live H2 wd 4 expiry ['2026-12-15'] dte 4 4 False gap -146.85 vix 15.16 | rng15/30/45 128.45 177.05 202.7 | mv -199.5 -158.9 -130.6 | ratio 1.15 1.38 1.47 | er45 0.2989 read@ 14.8 29.97 44.82
+checks passed 26 s
+
+POOLS ALONE, ALL DAY
+four                                         all36      Rs 33,91,32,844   257 L 115 fall  -66.5 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,28,13,991 | costs  Rs 1,42,99,346 | days +0 -0 | first18 Rs 25,88,253
+three_no_breakout                            all36      Rs 72,51,33,940   218 L  93 fall  -63.7 | live   Rs 2,25,427   55 L 28 | last18   Rs 1,08,06,264 | costs  Rs 1,77,45,360 | days +18 -11 | first18 Rs 65,31,500
+c20_9s_lead                                  all36      Rs 38,25,17,432   250 L 111 fall  -60.4 | live   Rs 3,43,071   59 L 26 | last18   Rs 1,18,20,843 | costs  Rs 1,52,76,109 | days +15 -18 | first18 Rs 31,59,987
+four+fade3x                                  all36      Rs 89,30,30,226   260 L 115 fall  -60.9 | live   Rs 2,35,431   66 L 32 | last18   Rs 2,05,29,088 | costs  Rs 1,78,50,416 | days +14 -4 | first18 Rs 42,52,666
+four+p02_clock                               all36    Rs 1,35,17,21,221   916 L 442 fall  -82.5 | live  Rs 14,11,173  319 L155 | last18  Rs 10,30,28,453 | costs     Rs 1,71,008 | days +14 -18 | first18 Rs 12,84,762
+leader_only                                  all36       Rs 4,19,40,344   152 L  74 fall  -56.7 | live   Rs 1,28,005   43 L 24 | last18      Rs 7,36,909 | costs  Rs 1,07,63,603 | days +16 -19 | first18 Rs 55,86,923
+orb+pullback                                 all36       Rs 2,64,14,811   106 L  36 fall  -45.1 | live   Rs 2,94,750   19 L  7 | last18     Rs 39,20,836 | costs    Rs 70,46,679 | days +21 -15 | first18 Rs 6,35,892
+no_leader                                    all36       Rs 1,28,29,727   152 L  61 fall  -50.9 | live   Rs 3,53,006   29 L 10 | last18     Rs 45,20,062 | costs    Rs 31,45,253 | days +21 -14 | first18 Rs 2,68,851
+
+DAY-LEVEL KINDS: each pool's result inside the kind (sum of the days compounded, %), lost/trades; first 18 | last 18
+
+== expiry day: 7 days (3 in the first 18, 4 in the last 18, 2 live)   FEWER THAN 8 DAYS: PROVES NOTHING
+   four               first18 L 13/ 32     593.4% up 1/3 | last18 L 22/ 47    1437.9% up 4/4 | live10 L 13/ 26     177.0% up 2/2
+   three_no_breakout  first18 L 13/ 32     593.4% up 1/3 | last18 L 22/ 47    1437.9% up 4/4 | live10 L 13/ 26     177.0% up 2/2
+   c20_9s_lead        first18 L 14/ 33     368.6% up 1/3 | last18 L 24/ 51     812.3% up 3/4 | live10 L 13/ 26     136.4% up 2/2
+   four+fade3x        first18 L 13/ 34    1038.8% up 2/3 | last18 L 22/ 48    2363.9% up 4/4 | live10 L 14/ 27     136.5% up 2/2
+   four+p02_clock     first18 L 67/139     479.6% up 2/3 | last18 L 93/229   16375.4% up 4/4 | live10 L 52/118     963.0% up 2/2
+   leader_only        first18 L 15/ 31     276.5% up 1/3 | last18 L 21/ 42     637.6% up 3/4 | live10 L 12/ 24     110.8% up 2/2
+   orb+pullback       first18 L  1/  6      71.3% up 3/3 | last18 L  3/ 11     301.5% up 3/4 | live10 L  2/  5      97.6% up 1/2
+   no_leader          first18 L  1/  6      71.3% up 3/3 | last18 L  3/ 11     301.5% up 3/4 | live10 L  2/  5      97.6% up 1/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 1219.7/92.0/115.7; c20_9s 395.6/185.6/174.9; spot_orb45 55.3/101.1/53.7; apex_edge -1.7/60.7/15.9; noise_brk 0.0/0.0/0.0; fade3x 53.3/23.0/24.9; p02_clock -5.6/134.8/19.2
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: tp_c20_9y 1220% -> 92%; ts_c20_9y 1220% -> 92%; fr_c20_9y 930% -> 148%; c20_9y 919% -> 154%; lw_c20_9y 919% -> 154%
+
+== day before expiry: 5 days (3 in the first 18, 2 in the last 18, 2 live)   FEWER THAN 8 DAYS: PROVES NOTHING
+   four               first18 L 11/ 21      40.1% up 1/3 | last18 L  3/  9      14.8% up 2/2 | live10 L  3/  9      14.8% up 2/2
+   three_no_breakout  first18 L  6/ 15     152.1% up 1/3 | last18 L  2/  5      11.3% up 2/2 | live10 L  2/  5      11.3% up 2/2
+   c20_9s_lead        first18 L 10/ 21     101.0% up 2/3 | last18 L  3/  8       0.5% up 1/2 | live10 L  3/  8       0.5% up 1/2
+   four+fade3x        first18 L 11/ 21      40.1% up 1/3 | last18 L  3/  9      14.8% up 2/2 | live10 L  3/  9      14.8% up 2/2
+   four+p02_clock     first18 L 26/ 52      98.2% up 1/3 | last18 L 34/ 70      33.1% up 2/2 | live10 L 34/ 70      33.1% up 2/2
+   leader_only        first18 L  2/  7     176.7% up 1/3 | last18 L  1/  2      -3.4% up 0/2 | live10 L  1/  2      -3.4% up 0/2
+   orb+pullback       first18 L  4/  8      -8.9% up 1/3 | last18 L  1/  3      15.1% up 2/2 | live10 L  1/  3      15.1% up 2/2
+   no_leader          first18 L 11/ 16     -60.7% up 0/3 | last18 L  2/  7      18.8% up 2/2 | live10 L  2/  7      18.8% up 2/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 354.9/-3.4/-3.4; c20_9s 364.2/-15.4/-15.4; spot_orb45 -38.6/-3.8/-3.8; apex_edge 23.3/19.6/19.6; noise_brk -58.4/11.4/11.4; fade3x 0.0/0.0/0.0; p02_clock 2.5/41.1/41.1
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: c20_9s 364% -> -15%; st15_c20_9y 355% -> -3%; ts_c20_9y 355% -> -3%; c20_9e 298% -> -38%; c20_9h 298% -> -38%
+
+== expiry or the day before (0-1 days left): 12 days (6 in the first 18, 6 in the last 18, 4 live)
+   four               first18 L 24/ 53     871.3% up 2/6 | last18 L 25/ 56    1665.5% up 6/6 | live10 L 16/ 35     218.0% up 4/4
+   three_no_breakout  first18 L 19/ 47    1647.9% up 2/6 | last18 L 24/ 52    1610.9% up 6/6 | live10 L 15/ 31     208.2% up 4/4
+   c20_9s_lead        first18 L 24/ 54     842.1% up 3/6 | last18 L 27/ 59     816.5% up 4/6 | live10 L 16/ 34     137.5% up 3/4
+   four+fade3x        first18 L 24/ 55    1495.2% up 3/6 | last18 L 25/ 57    2728.4% up 6/6 | live10 L 17/ 36     171.5% up 4/4
+   four+p02_clock     first18 L 93/191    1048.8% up 3/6 | last18 L127/299   21831.7% up 6/6 | live10 L 86/188    1315.0% up 4/4
+   leader_only        first18 L 17/ 38     941.7% up 2/6 | last18 L 22/ 44     612.8% up 3/6 | live10 L 13/ 26     103.7% up 2/4
+   orb+pullback       first18 L  5/ 14      56.1% up 4/6 | last18 L  4/ 14     362.1% up 5/6 | live10 L  3/  8     127.5% up 3/4
+   no_leader          first18 L 12/ 22     -32.6% up 3/6 | last18 L  5/ 18     376.9% up 5/6 | live10 L  4/ 12     134.8% up 3/4
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 5903.7/85.6/108.5; c20_9s 2200.8/141.5/132.5; spot_orb45 -4.7/93.5/47.9; apex_edge 21.2/92.2/38.7; noise_brk -58.4/11.4/11.4; fade3x 53.3/23.0/24.9; p02_clock -3.3/231.5/68.2
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: ts_c20_9y 5904% -> 86%; tp_c20_9y 5155% -> 40%; st15_c20_9y 4538% -> 146%; fr_c20_9y 4003% -> 81%; c20_9y 3959% -> 86%
+
+== 2-3 days left: 2 days (1 in the first 18, 1 in the last 18, 0 live)   FEWER THAN 8 DAYS: PROVES NOTHING
+   four               first18 L  2/  6      74.8% up 1/1 | last18 L  1/  5      95.2% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   three_no_breakout  first18 L  0/  3      39.2% up 1/1 | last18 L  1/  4      66.0% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   c20_9s_lead        first18 L  2/  6      74.8% up 1/1 | last18 L  0/  4     111.0% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   four+fade3x        first18 L  2/  6      74.8% up 1/1 | last18 L  1/  5      95.2% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   four+p02_clock     first18 L 10/ 16      33.3% up 1/1 | last18 L 11/ 27      90.5% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   leader_only        first18 L  0/  3      98.4% up 1/1 | last18 L  1/  1      -7.3% up 0/1 | live10 L  0/  0       0.0% up 0/0
+   orb+pullback       first18 L  0/  2      32.4% up 1/1 | last18 L  0/  3      79.4% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   no_leader          first18 L  2/  5      66.3% up 1/1 | last18 L  0/  4     111.0% up 1/1 | live10 L  0/  0       0.0% up 0/0
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 98.4/-14.2/0.0; c20_9s 98.4/-21.9/0.0; spot_orb45 10.0/23.9/0.0; apex_edge 11.1/74.2/0.0; noise_brk 11.9/17.6/0.0; fade3x 0.0/0.0/0.0; p02_clock -27.4/-20.7/0.0
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: thr_hw 313% -> -26%; adv_expand 111% -> -8%; c20_9v 101% -> -28%; pgb_c20_9y 101% -> -14%; c20_8x 99% -> -28%
+
+== 4 or more days left: 22 days (11 in the first 18, 11 in the last 18, 6 live)
+   four               first18 L 36/ 68      65.3% up 5/11 | last18 L 27/ 69     280.7% up 7/11 | live10 L 15/ 30     -14.0% up 2/6
+   three_no_breakout  first18 L 26/ 54     189.2% up 6/11 | last18 L 23/ 58     291.2% up 6/11 | live10 L 13/ 24     -25.1% up 1/6
+   c20_9s_lead        first18 L 36/ 66      97.8% up 7/11 | last18 L 22/ 61     526.8% up 8/11 | live10 L 10/ 25      48.9% up 3/6
+   four+fade3x        first18 L 36/ 68      65.3% up 5/11 | last18 L 27/ 69     280.7% up 7/11 | live10 L 15/ 30     -14.0% up 2/6
+   four+p02_clock     first18 L 84/146      -9.4% up 4/11 | last18 L117/237     152.6% up 6/11 | live10 L 69/131       3.6% up 2/6
+   leader_only        first18 L 19/ 35     183.4% up 5/11 | last18 L 15/ 31      13.6% up 5/11 | live10 L 11/ 17     -37.8% up 1/6
+   orb+pullback       first18 L 16/ 38     213.0% up 7/11 | last18 L 11/ 35     404.6% up 9/11 | live10 L  4/ 11      34.5% up 4/6
+   no_leader          first18 L 26/ 55     144.8% up 8/11 | last18 L 16/ 48     381.3% up 8/11 | live10 L  6/ 17      54.4% up 4/6
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 169.2/7.4/-35.2; c20_9s 260.6/32.8/30.8; spot_orb45 91.8/77.9/20.1; apex_edge 70.8/144.1/-8.2; noise_brk 1.4/34.5/29.5; fade3x 0.0/0.0/0.0; p02_clock -37.7/-24.4/-7.3
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: ch_break 475% -> -78%; spot_ft_prem10 347% -> -98%; c20_9v 261% -> 53%; c20_9s 261% -> 33%; t28_ts 225% -> 1%
+
+== not expiry day: 29 days (15 in the first 18, 14 in the last 18, 8 live)
+   four               first18 L 49/ 95     304.6% up 7/15 | last18 L 31/ 83     753.0% up 10/14 | live10 L 18/ 39      -1.2% up 4/8
+   three_no_breakout  first18 L 32/ 72     914.9% up 8/15 | last18 L 26/ 67     622.3% up 9/14 | live10 L 15/ 29     -16.6% up 3/8
+   c20_9s_lead        first18 L 48/ 93     595.0% up 10/15 | last18 L 25/ 73    1228.5% up 10/14 | live10 L 13/ 33      49.6% up 4/8
+   four+fade3x        first18 L 49/ 95     304.6% up 7/15 | last18 L 31/ 83     753.0% up 10/14 | live10 L 18/ 39      -1.2% up 4/8
+   four+p02_clock     first18 L120/214     139.4% up 6/15 | last18 L162/334     540.4% up 9/14 | live10 L103/201      37.9% up 4/8
+   leader_only        first18 L 21/ 45    1455.5% up 7/15 | last18 L 17/ 34       1.8% up 5/14 | live10 L 12/ 19     -39.8% up 1/8
+   orb+pullback       first18 L 20/ 48     277.6% up 9/15 | last18 L 12/ 41     942.1% up 12/14 | live10 L  5/ 14      54.9% up 6/8
+   no_leader          first18 L 39/ 76      60.0% up 9/15 | last18 L 18/ 59    1105.9% up 11/14 | live10 L  8/ 24      83.4% up 6/8
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 2329.8/-10.9/-37.4; c20_9s 3220.8/-12.2/10.6; spot_orb45 29.4/112.1/15.5; apex_edge 134.0/408.5/9.8; noise_brk -52.8/76.1/44.3; fade3x 0.0/0.0/0.0; p02_clock -53.6/-15.4/30.9
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: c20_9s 3221% -> -12%; c20_9v 2783% -> -32%; st15_c20_9y 2330% -> -11%; ts_c20_9y 2330% -> -11%; pgb_c20_9y 2066% -> 16%
+
+== Monday: 7 days (4 in the first 18, 3 in the last 18, 2 live)   FEWER THAN 8 DAYS: PROVES NOTHING
+   four               first18 L 20/ 35       5.3% up 1/4 | last18 L  9/ 21      42.5% up 3/3 | live10 L  3/  9      14.8% up 2/2
+   three_no_breakout  first18 L 15/ 29      89.5% up 1/4 | last18 L  8/ 17      38.1% up 3/3 | live10 L  2/  5      11.3% up 2/2
+   c20_9s_lead        first18 L 19/ 35      31.5% up 2/4 | last18 L 11/ 24     -16.6% up 1/3 | live10 L  3/  8       0.5% up 1/2
+   four+fade3x        first18 L 20/ 37      57.1% up 2/4 | last18 L  8/ 21     167.3% up 3/3 | live10 L  3/  9      14.8% up 2/2
+   four+p02_clock     first18 L 59/107     -17.4% up 1/4 | last18 L 60/140     283.1% up 3/3 | live10 L 34/ 70      33.1% up 2/2
+   leader_only        first18 L 11/ 20      96.5% up 1/4 | last18 L  7/ 12     -10.4% up 0/3 | live10 L  1/  2      -3.4% up 0/2
+   orb+pullback       first18 L  4/  9      -3.6% up 2/4 | last18 L  1/  6      83.6% up 3/3 | live10 L  1/  3      15.1% up 2/2
+   no_leader          first18 L 11/ 17     -58.4% up 1/4 | last18 L  2/ 10      89.4% up 3/3 | live10 L  2/  7      18.8% up 2/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 766.3/-76.8/-3.4; c20_9s 531.1/-77.2/-15.4; spot_orb45 -35.1/7.5/-3.8; apex_edge 9.9/52.4/19.6; noise_brk -58.4/11.4/11.4; fade3x 83.0/18.2/0.0; p02_clock -44.2/175.2/41.1
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: ts_c20_9y 766% -> -77%; tp_c20_9y 658% -> -82%; pm_c20_9y 642% -> -80%; st15_c20_9y 642% -> -77%; fr_c20_9y 553% -> -81%
+
+== Tuesday: 5 days (2 in the first 18, 3 in the last 18, 2 live)   FEWER THAN 8 DAYS: PROVES NOTHING
+   four               first18 L  4/ 18     822.5% up 1/2 | last18 L 16/ 35    1139.3% up 3/3 | live10 L 13/ 26     177.0% up 2/2
+   three_no_breakout  first18 L  4/ 18     822.5% up 1/2 | last18 L 16/ 35    1139.3% up 3/3 | live10 L 13/ 26     177.0% up 2/2
+   c20_9s_lead        first18 L  5/ 19     616.3% up 1/2 | last18 L 16/ 35     998.9% up 3/3 | live10 L 13/ 26     136.4% up 2/2
+   four+fade3x        first18 L  4/ 18     915.4% up 1/2 | last18 L 17/ 36     958.0% up 3/3 | live10 L 14/ 27     136.5% up 2/2
+   four+p02_clock     first18 L 34/ 84    1290.3% up 2/2 | last18 L 67/159    5624.6% up 3/3 | live10 L 52/118     963.0% up 2/2
+   leader_only        first18 L  6/ 18     430.2% up 1/2 | last18 L 15/ 32     695.9% up 3/3 | live10 L 12/ 24     110.8% up 2/2
+   orb+pullback       first18 L  1/  5      61.9% up 2/2 | last18 L  3/  8     151.8% up 2/3 | live10 L  2/  5      97.6% up 1/2
+   no_leader          first18 L  1/  5      61.9% up 2/2 | last18 L  3/  8     151.8% up 2/3 | live10 L  2/  5      97.6% up 1/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 593.1/699.7/115.7; c20_9s 264.5/959.1/174.9; spot_orb45 46.8/80.0/53.7; apex_edge 10.3/26.1/15.9; noise_brk 0.0/0.0/0.0; fade3x -16.2/4.0/24.9; p02_clock 73.2/20.5/19.2
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: tp_c20_9y 593% -> 700%; ts_c20_9y 593% -> 700%; fr_c20_9y 528% -> 870%; c20_9y 525% -> 959%; lw_c20_9y 525% -> 959%
+
+== Wednesday: 8 days (4 in the first 18, 4 in the last 18, 2 live)
+   four               first18 L 19/ 29     -32.3% up 1/4 | last18 L 13/ 31      40.8% up 3/4 | live10 L  6/ 13       1.8% up 1/2
+   three_no_breakout  first18 L 11/ 21      38.8% up 3/4 | last18 L 11/ 26      72.2% up 2/4 | live10 L  5/  9     -13.8% up 0/2
+   c20_9s_lead        first18 L 16/ 27     -11.6% up 2/4 | last18 L  9/ 23      85.0% up 3/4 | live10 L  3/  9      28.3% up 1/2
+   four+fade3x        first18 L 19/ 29     -32.3% up 1/4 | last18 L 13/ 31      40.8% up 3/4 | live10 L  6/ 13       1.8% up 1/2
+   four+p02_clock     first18 L 31/ 50     -38.1% up 1/4 | last18 L 28/ 60      18.5% up 3/4 | live10 L 12/ 24      -6.5% up 1/2
+   leader_only        first18 L 10/ 16      51.0% up 3/4 | last18 L  9/ 16     -10.7% up 1/4 | live10 L  5/  7     -20.2% up 0/2
+   orb+pullback       first18 L  5/ 13      68.6% up 3/4 | last18 L  3/ 12     121.8% up 4/4 | live10 L  0/  2       8.0% up 2/2
+   no_leader          first18 L 13/ 23      -1.0% up 3/4 | last18 L  5/ 17      81.4% up 4/4 | live10 L  1/  6      27.7% up 2/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 53.2/-15.8/-17.2; c20_9s 110.0/-30.7/-7.5; spot_orb45 81.5/25.1/8.0; apex_edge 1.4/86.2/0.0; noise_brk -46.5/9.1/24.0; fade3x 0.0/0.0/0.0; p02_clock 1.4/21.0/-8.8
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: spot_dual 314% -> 17%; spot_pb45 314% -> 17%; c20_9v 191% -> -27%; spot_dual_rg 135% -> 40%; c20_9s 110% -> -31%
+
+== Thursday: 8 days (4 in the first 18, 4 in the last 18, 2 live)
+   four               first18 L  9/ 21      39.2% up 3/4 | last18 L  7/ 17     108.1% up 2/4 | live10 L  4/  5     -27.2% up 0/2
+   three_no_breakout  first18 L  8/ 16       8.9% up 2/4 | last18 L  7/ 15      40.7% up 2/4 | live10 L  4/  5     -27.2% up 0/2
+   c20_9s_lead        first18 L  8/ 20      78.3% up 4/4 | last18 L  7/ 18     125.1% up 2/4 | live10 L  3/  5     -13.7% up 0/2
+   four+fade3x        first18 L  9/ 21      39.2% up 3/4 | last18 L  7/ 17     108.1% up 2/4 | live10 L  4/  5     -27.2% up 0/2
+   four+p02_clock     first18 L 22/ 44      36.1% up 2/4 | last18 L 46/ 86     121.0% up 2/4 | live10 L 27/ 43     -10.1% up 0/2
+   leader_only        first18 L  5/ 10      39.0% up 1/4 | last18 L  2/  8      42.1% up 3/4 | live10 L  2/  4       0.0% up 1/2
+   orb+pullback       first18 L  5/ 10       4.1% up 2/4 | last18 L  5/ 10      25.4% up 2/4 | live10 L  2/  2     -19.2% up 0/2
+   no_leader          first18 L  6/ 16      51.3% up 3/4 | last18 L  6/ 13      78.4% up 2/4 | live10 L  2/  2     -19.2% up 0/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 31.0/42.1/0.0; c20_9s 78.9/47.2/18.6; spot_orb45 32.8/9.9/-10.1; apex_edge 18.2/14.2/-10.1; noise_brk 64.2/42.3/0.0; fade3x 0.0/0.0/0.0; p02_clock 19.1/-29.3/-3.1
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: c20_9s 79% -> 47%; noise_brk 64% -> 42%; spot_ft_prem10 51% -> -42%; rx_c20_9y 44% -> 58%; t28_fill 44% -> 9%
+
+== Friday: 8 days (4 in the first 18, 4 in the last 18, 2 live)
+   four               first18 L 10/ 24     206.4% up 2/4 | last18 L  8/ 26     153.5% up 3/4 | live10 L  5/ 12      16.1% up 1/2
+   three_no_breakout  first18 L  7/ 20     166.3% up 2/4 | last18 L  6/ 21     167.9% up 3/4 | live10 L  4/ 10      19.5% up 1/2
+   c20_9s_lead        first18 L 14/ 25     119.2% up 2/4 | last18 L  6/ 24     217.4% up 4/4 | live10 L  4/ 11      34.5% up 2/2
+   four+fade3x        first18 L 10/ 24     206.4% up 2/4 | last18 L  8/ 26     153.5% up 3/4 | live10 L  5/ 12      16.1% up 1/2
+   four+p02_clock     first18 L 41/ 68      43.5% up 2/4 | last18 L 54/118      83.8% up 2/4 | live10 L 30/ 64      23.2% up 1/2
+   leader_only        first18 L  4/ 12     168.0% up 2/4 | last18 L  5/  8     -17.0% up 1/4 | live10 L  4/  6     -22.0% up 0/2
+   orb+pullback       first18 L  6/ 17     136.2% up 3/4 | last18 L  3/ 16     225.4% up 4/4 | live10 L  2/  7      54.1% up 2/2
+   no_leader          first18 L  9/ 21     171.7% up 3/4 | last18 L  5/ 22     213.7% up 3/4 | live10 L  3/  9      49.7% up 2/2
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 166.2/-23.0/-21.8; c20_9s 90.4/1.8/19.1; spot_orb45 -12.5/60.4/23.7; apex_edge 58.3/99.9/2.1; noise_brk 29.1/1.9/4.5; fade3x 0.0/0.0/0.0; p02_clock -62.5/-29.9/4.9
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: thr_hw 313% -> -26%; ch_break 287% -> -77%; adv_expand 196% -> -66%; spot_ft_prem10 173% -> -97%; t28_all 172% -> -71%
+
+== gap up: 17 days (11 in the first 18, 6 in the last 18, 3 live)
+   four               first18 L 40/ 72     -20.2% up 3/11 | last18 L 11/ 39    1175.6% up 5/6 | live10 L  5/ 15      20.3% up 2/3
+   three_no_breakout  first18 L 24/ 52      69.6% up 4/11 | last18 L  9/ 30     768.4% up 4/6 | live10 L  4/ 10       0.3% up 1/3
+   c20_9s_lead        first18 L 39/ 71      42.7% up 6/11 | last18 L 10/ 38    1641.8% up 6/6 | live10 L  4/ 14      62.9% up 3/3
+   four+fade3x        first18 L 40/ 72     -12.2% up 3/11 | last18 L 11/ 39    1175.6% up 5/6 | live10 L  5/ 15      20.3% up 2/3
+   four+p02_clock     first18 L 84/166      49.4% up 4/11 | last18 L 75/165     674.3% up 4/6 | live10 L 41/ 81      -2.9% up 2/3
+   leader_only        first18 L 17/ 37     259.8% up 4/11 | last18 L  6/ 16     320.4% up 3/6 | live10 L  3/  6     -17.0% up 0/3
+   orb+pullback       first18 L 13/ 26      12.7% up 5/11 | last18 L  4/ 17     169.7% up 6/6 | live10 L  1/  5      46.8% up 3/3
+   no_leader          first18 L 32/ 50     -58.2% up 5/11 | last18 L  7/ 28     288.2% up 5/6 | live10 L  2/ 10      76.1% up 3/3
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 649.8/328.6/-13.9; c20_9s 554.3/285.1/-19.4; spot_orb45 -39.5/67.6/20.9; apex_edge 100.0/31.8/-0.5; noise_brk -77.1/64.2/39.2; fade3x -4.8/-16.7/0.0; p02_clock 100.2/-31.3/-6.9
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: st15_c20_9y 650% -> 345%; ts_c20_9y 650% -> 329%; rx_c20_9y 611% -> 423%; fr_c20_9y 579% -> 423%; c20_9e 579% -> 31%
+
+== gap down: 19 days (7 in the first 18, 12 in the last 18, 7 live)
+   four               first18 L 22/ 55    3416.9% up 5/7 | last18 L 42/ 91     928.4% up 9/12 | live10 L 26/ 50     127.5% up 4/7
+   three_no_breakout  first18 L 21/ 52    4050.6% up 5/7 | last18 L 39/ 84    1179.2% up 9/12 | live10 L 24/ 45     130.2% up 4/7
+   c20_9s_lead        first18 L 23/ 55    2182.6% up 5/7 | last18 L 39/ 86     595.9% up 7/12 | live10 L 22/ 45     117.1% up 3/7
+   four+fade3x        first18 L 22/ 57    5147.5% up 6/7 | last18 L 42/ 92    1547.5% up 9/12 | live10 L 27/ 51      94.2% up 4/7
+   four+p02_clock     first18 L103/187     829.2% up 4/7 | last18 L180/398   13527.4% up 9/12 | live10 L114/238    1409.8% up 4/7
+   leader_only        first18 L 19/ 39    1527.8% up 4/7 | last18 L 32/ 60      78.6% up 5/12 | live10 L 21/ 37      52.9% up 3/7
+   orb+pullback       first18 L  8/ 28     474.0% up 7/7 | last18 L 11/ 35    1451.3% up 9/12 | live10 L  6/ 14     108.4% up 4/7
+   no_leader          first18 L  8/ 32     555.8% up 7/7 | last18 L 14/ 42    1147.1% up 9/12 | live10 L  8/ 19     105.9% up 4/7
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 4177.1/-60.1/56.8; c20_9s 2415.4/-34.9/277.5; spot_orb45 232.5/154.5/46.9; apex_edge 15.0/519.9/28.0; noise_brk 106.3/7.3/3.6; fade3x 61.0/47.7/24.9; p02_clock -78.1/189.5/67.6
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: ts_c20_9y 4177% -> -60%; tp_c20_9y 3784% -> -58%; pgb_c20_9y 3317% -> -44%; st15_c20_9y 3204% -> -49%; c20_9y 2900% -> -46%
+
+== big gap (over 74 pts, first-18 median): 19 days (8 in the first 18, 11 in the last 18, 5 live)
+   four               first18 L 34/ 61     -52.2% up 2/8 | last18 L 27/ 73     517.6% up 9/11 | live10 L  9/ 23      22.1% up 3/5
+   three_no_breakout  first18 L 27/ 53     -15.9% up 3/8 | last18 L 23/ 62     686.7% up 8/11 | live10 L  7/ 16       4.9% up 2/5
+   c20_9s_lead        first18 L 37/ 62     -47.6% up 4/8 | last18 L 26/ 71     558.9% up 9/11 | live10 L  7/ 21      83.8% up 4/5
+   four+fade3x        first18 L 34/ 63     -21.4% up 3/8 | last18 L 26/ 73    1059.0% up 9/11 | live10 L  9/ 23      22.1% up 3/5
+   four+p02_clock     first18 L 87/169     -43.5% up 2/8 | last18 L143/319     820.3% up 8/11 | live10 L 64/132      30.2% up 3/5
+   leader_only        first18 L 20/ 36      -0.1% up 3/8 | last18 L 18/ 34     -18.9% up 3/11 | live10 L  7/ 10     -39.6% up 0/5
+   orb+pullback       first18 L 11/ 26      87.5% up 5/8 | last18 L  8/ 36    1428.7% up 10/11 | live10 L  2/  9      74.5% up 4/5
+   no_leader          first18 L 19/ 36       8.3% up 5/8 | last18 L 12/ 48    1122.7% up 9/11 | live10 L  4/ 16     103.3% up 4/5
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 442.9/-81.6/-37.1; c20_9s 126.9/-77.4/19.9; spot_orb45 -12.5/154.0/40.1; apex_edge 86.9/456.2/2.1; noise_brk -10.7/21.7/41.8; fade3x 74.3/18.2/0.0; p02_clock 7.3/74.5/19.8
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: t28_all 663% -> -70%; t28_core_fill 650% -> -31%; t28_d46_fill 639% -> -34%; t28_ts 604% -> 50%; t28_bidpile 535% -> 6%
+
+== small gap (up to 74 pts): 17 days (10 in the first 18, 7 in the last 18, 5 live)
+   four               first18 L 28/ 66    5763.4% up 6/10 | last18 L 26/ 57    2024.1% up 5/7 | live10 L 22/ 42     124.1% up 3/5
+   three_no_breakout  first18 L 18/ 51    8270.4% up 6/10 | last18 L 25/ 52    1312.1% up 5/7 | live10 L 21/ 39     120.3% up 3/5
+   c20_9s_lead        first18 L 25/ 64    6115.7% up 7/10 | last18 L 23/ 53    1739.3% up 4/7 | live10 L 19/ 38      92.4% up 2/5
+   four+fade3x        first18 L 28/ 66    5763.4% up 6/10 | last18 L 27/ 58    1713.3% up 5/7 | live10 L 23/ 43      91.3% up 3/5
+   four+p02_clock     first18 L100/184    2357.9% up 6/10 | last18 L112/244   11364.9% up 5/7 | live10 L 91/187    1025.7% up 3/5
+   leader_only        first18 L 16/ 40    5760.1% up 5/10 | last18 L 20/ 42     826.5% up 5/7 | live10 L 17/ 33     109.8% up 3/5
+   orb+pullback       first18 L 10/ 28     245.1% up 7/10 | last18 L  7/ 16     173.7% up 5/7 | live10 L  5/ 10      75.4% up 3/5
+   no_leader          first18 L 21/ 46     153.1% up 7/10 | last18 L  9/ 22     296.0% up 5/7 | live10 L  6/ 13      78.4% up 3/5
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 5806.4/830.9/114.7; c20_9s 7154.0/1008.8/153.6; spot_orb45 129.8/67.9/26.8; apex_edge 23.0/46.9/24.7; noise_brk -47.1/44.7/1.7; fade3x -12.0/4.0/24.9; p02_clock -59.2/13.9/30.2
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: c20_9s 7154% -> 1009%; c20_9v 6969% -> 705%; rx_c20_9y 5811% -> 747%; ts_c20_9y 5806% -> 831%; pgb_c20_9y 5744% -> 756%
+
+== very big gap (over 131 pts, first-18 top third): 13 days (5 in the first 18, 8 in the last 18, 5 live)
+   four               first18 L 21/ 37     -58.2% up 1/5 | last18 L 19/ 49     250.1% up 6/8 | live10 L  9/ 23      22.1% up 3/5
+   three_no_breakout  first18 L 18/ 33     -48.7% up 2/5 | last18 L 16/ 40     269.5% up 5/8 | live10 L  7/ 16       4.9% up 2/5
+   c20_9s_lead        first18 L 21/ 38     -38.4% up 3/5 | last18 L 18/ 48     257.5% up 6/8 | live10 L  7/ 21      83.8% up 4/5
+   four+fade3x        first18 L 21/ 39     -31.3% up 2/5 | last18 L 18/ 49     557.0% up 6/8 | live10 L  9/ 23      22.1% up 3/5
+   four+p02_clock     first18 L 73/141     -51.6% up 1/5 | last18 L112/252     742.7% up 6/8 | live10 L 64/132      30.2% up 3/5
+   leader_only        first18 L 15/ 25     -53.5% up 1/5 | last18 L 15/ 26     -30.4% up 1/8 | live10 L  7/ 10     -39.6% up 0/5
+   orb+pullback       first18 L  4/ 11      33.9% up 4/5 | last18 L  3/ 19     670.7% up 7/8 | live10 L  2/  9      74.5% up 4/5
+   no_leader          first18 L  7/ 15       9.1% up 4/5 | last18 L  6/ 28     630.3% up 7/8 | live10 L  4/ 16     103.3% up 4/5
+   books alone on paper (first18 / last18 / live %): ts_c20_9y 148.7/-83.5/-37.1; c20_9s 48.2/-71.9/19.9; spot_orb45 10.8/107.2/40.1; apex_edge 23.6/243.8/2.1; noise_brk 8.7/84.8/41.8; fade3x 74.3/18.2/0.0; p02_clock 3.9/128.4/19.8
+   top 5 of 120 books in this kind on the first 18, then the same books on the last 18: t28_tt8 208% -> 165%; t28_fill 183% -> -8%; t28_mh15 181% -> 121%; lvl_trail_rx_be 168% -> 106%; t28_ts 149% -> 96%
+
+LATE KINDS: candidate books' own paper trades taken while the kind held (lost/trades, average % a trade), first 18 | last 18
+  after 15 min: index moved more than 148 pts from the open (first-18 median)
+      ts_c20_9y L25/50 2.5 | L13/24 -1.5; c20_9s L29/50 0.7 | L14/19 -0.1; spot_orb45 L3/8 1.3 | L2/9 9.4; apex_edge L7/17 3.6 | L5/17 6.3; noise_brk L3/6 7.2 | L5/14 1.2; fade3x L1/4 15.8 | L0/0 None; p02_clock L88/184 0.2 | L105/218 0.1
+  after 15 min: index moved more than 198 pts from the open (first-18 top third)
+      ts_c20_9y L11/22 -1.4 | L13/24 -1.5; c20_9s L12/21 -2.8 | L14/19 -0.1; spot_orb45 L3/6 -1.4 | L2/9 9.4; apex_edge L4/9 2.5 | L5/17 6.3; noise_brk L1/3 10.6 | L5/14 1.2; fade3x L1/1 -4.8 | L0/0 None; p02_clock L44/101 0.9 | L105/218 0.1
+  after 15 min: index moved 148 pts or less from the open
+      ts_c20_9y L16/43 15.7 | L36/64 1.7; c20_9s L11/38 18.4 | L35/64 2.3; spot_orb45 L4/14 7.0 | L2/9 14.4; apex_edge L14/28 0.4 | L9/20 3.7; noise_brk L18/23 -4.1 | L4/10 2.6; fade3x L1/1 -12.0 | L4/6 4.0; p02_clock L127/237 -0.4 | L218/434 0.1
+  after 15 min: range so far over 1.0 x the typical range of earlier days (trending/wide morning)
+      ts_c20_9y L22/51 7.0 | L23/34 -3.7; c20_9s L23/52 6.0 | L22/35 -0.9; spot_orb45 L1/8 10.3 | L1/6 9.9; apex_edge L7/16 0.4 | L4/10 5.2; noise_brk L12/14 -4.3 | L2/8 9.5; fade3x L1/4 15.8 | L2/3 9.2; p02_clock L92/193 0.1 | L107/226 0.2
+  after 15 min: range so far over 1.3 x the typical range of earlier days (trending/wide morning)
+      ts_c20_9y L21/48 7.4 | L18/23 -5.6; c20_9s L22/49 5.9 | L18/25 -4.8; spot_orb45 L1/7 8.9 | L0/1 11.7; apex_edge L7/14 -0.4 | L1/2 4.2; noise_brk L11/13 -4.6 | L0/0 None; fade3x L1/4 15.8 | L2/3 9.2; p02_clock L92/193 0.1 | L37/97 0.9
+  after 15 min: range so far under 1.0 x the typical range (quiet/sideways morning)
+      ts_c20_9y L13/29 10.7 | L26/54 3.7; c20_9s L10/25 12.0 | L27/48 3.6; spot_orb45 L6/11 -1.5 | L3/12 12.8; apex_edge L6/13 1.6 | L10/27 4.7; noise_brk L4/9 1.8 | L7/16 -2.1; fade3x L1/1 -12.0 | L2/3 -1.3; p02_clock L123/228 -0.4 | L216/426 0.1
+  after 15 min: range so far under 0.75 x the typical range (quiet/sideways morning)
+      ts_c20_9y L4/4 -2.0 | L17/32 5.4; c20_9s L4/4 -3.0 | L14/28 7.9; spot_orb45 L1/3 13.2 | L0/3 37.6; apex_edge L4/6 -3.0 | L3/6 5.1; noise_brk L0/2 20.5 | L1/2 -0.3; fade3x L0/0 None | L2/3 -1.3; p02_clock L43/68 -1.2 | L82/159 -0.0
+  after 15 min: move up from the open
+      ts_c20_9y L34/73 7.5 | L37/63 1.4; c20_9s L38/73 6.2 | L35/61 2.3; spot_orb45 L5/15 4.3 | L2/8 17.0; apex_edge L12/28 2.1 | L6/13 4.3; noise_brk L13/19 -0.8 | L3/8 0.3; fade3x L2/5 10.2 | L4/6 4.0; p02_clock L194/380 -0.1 | L168/349 0.3
+  after 15 min: move down from the open
+      ts_c20_9y L7/20 12.7 | L12/25 -0.6; c20_9s L2/15 19.0 | L14/22 0.2; spot_orb45 L2/7 6.2 | L2/10 7.8; apex_edge L9/17 0.9 | L8/24 5.2; noise_brk L8/10 -3.6 | L6/16 2.5; fade3x L0/0 None | L0/0 None; p02_clock L21/41 -0.4 | L155/303 -0.0
+  after 15 min: move continues the gap
+      ts_c20_9y L18/35 3.1 | L13/25 5.2; c20_9s L17/33 3.0 | L14/22 7.5; spot_orb45 L4/9 -0.4 | L1/7 10.1; apex_edge L7/17 1.5 | L5/15 7.3; noise_brk L14/15 -7.2 | L4/10 0.2; fade3x L1/1 -4.8 | L1/1 -16.7; p02_clock L83/182 0.5 | L146/299 0.1
+  after 15 min: move against the gap
+      ts_c20_9y L23/58 12.0 | L36/63 -0.9; c20_9s L23/55 11.6 | L35/61 -0.4; spot_orb45 L3/13 8.6 | L3/11 13.0; apex_edge L14/28 1.7 | L9/22 3.2; noise_brk L7/14 4.1 | L5/14 2.9; fade3x L1/4 14.0 | L3/5 8.1; p02_clock L132/239 -0.6 | L177/353 0.1
+  after 30 min: index moved more than 89 pts from the open (first-18 median)
+      ts_c20_9y L26/45 3.6 | L33/51 -3.0; c20_9s L24/40 3.2 | L34/48 -2.3; spot_orb45 L1/8 10.4 | L1/11 9.3; apex_edge L10/21 0.7 | L6/20 5.6; noise_brk L8/11 0.7 | L7/18 -0.5; fade3x L0/2 22.0 | L1/1 -6.0; p02_clock L57/104 -0.6 | L149/319 0.2
+  after 30 min: index moved more than 147 pts from the open (first-18 top third)
+      ts_c20_9y L14/21 3.0 | L25/36 -4.2; c20_9s L10/16 4.8 | L25/35 -2.2; spot_orb45 L1/5 9.1 | L1/6 11.7; apex_edge L7/14 -0.4 | L2/10 8.9; noise_brk L8/10 -1.8 | L1/6 6.1; fade3x L0/0 None | L1/1 -6.0; p02_clock L23/42 -0.3 | L87/196 0.4
+  after 30 min: index moved 89 pts or less from the open
+      ts_c20_9y L14/42 12.3 | L16/33 4.6; c20_9s L15/42 11.4 | L15/31 5.6; spot_orb45 L6/14 1.8 | L3/7 15.9; apex_edge L7/17 2.6 | L3/7 4.5; noise_brk L10/14 -2.9 | L1/4 11.5; fade3x L1/1 -4.8 | L1/2 5.1; p02_clock L143/277 -0.1 | L146/279 0.2
+  after 30 min: range so far over 1.0 x the typical range of earlier days (trending/wide morning)
+      ts_c20_9y L22/50 7.0 | L29/47 -2.8; c20_9s L23/51 6.0 | L31/46 -1.7; spot_orb45 L1/8 10.3 | L2/10 9.0; apex_edge L6/15 1.2 | L5/17 7.2; noise_brk L9/11 -3.7 | L4/11 5.3; fade3x L1/3 13.1 | L1/1 -6.0; p02_clock L85/175 0.1 | L122/257 0.3
+  after 30 min: range so far over 1.3 x the typical range of earlier days (trending/wide morning)
+      ts_c20_9y L15/30 5.4 | L20/25 -6.5; c20_9s L16/30 4.2 | L19/26 -2.9; spot_orb45 L1/3 -1.5 | L0/2 13.8; apex_edge L1/5 6.7 | L1/4 5.7; noise_brk L5/6 0.6 | L1/3 1.3; fade3x L0/2 22.0 | L1/1 -6.0; p02_clock L48/88 -0.9 | L53/129 0.6
+  after 30 min: range so far under 1.0 x the typical range (quiet/sideways morning)
+      ts_c20_9y L12/26 10.4 | L20/37 3.5; c20_9s L9/22 11.7 | L18/33 4.4; spot_orb45 L6/11 -1.5 | L2/8 15.5; apex_edge L4/10 2.7 | L4/10 2.1; noise_brk L4/8 1.9 | L4/11 -2.0; fade3x L0/0 None | L1/2 5.1; p02_clock L115/206 -0.5 | L173/341 0.1
+  after 30 min: range so far under 0.75 x the typical range (quiet/sideways morning)
+      ts_c20_9y L4/4 -2.0 | L14/27 5.0; c20_9s L4/4 -3.0 | L13/25 6.9; spot_orb45 L1/3 13.2 | L1/3 33.0; apex_edge L3/5 -1.5 | L2/3 -0.5; noise_brk L0/1 39.5 | L0/0 None; fade3x L0/0 None | L1/2 5.1; p02_clock L38/58 -1.3 | L106/206 0.1
+  after 30 min: move up from the open
+      ts_c20_9y L33/69 6.2 | L20/38 3.9; c20_9s L37/69 4.8 | L18/32 5.3; spot_orb45 L5/15 4.3 | L2/7 17.6; apex_edge L10/24 1.8 | L3/7 3.6; noise_brk L11/16 -0.6 | L2/6 -0.5; fade3x L1/3 13.1 | L1/2 5.1; p02_clock L182/347 -0.2 | L139/278 0.2
+  after 30 min: move down from the open
+      ts_c20_9y L7/18 13.6 | L29/46 -3.3; c20_9s L2/13 21.3 | L31/47 -2.3; spot_orb45 L2/7 6.2 | L2/11 8.2; apex_edge L7/14 1.1 | L6/20 5.9; noise_brk L7/9 -2.5 | L6/16 2.5; fade3x L0/0 None | L1/1 -6.0; p02_clock L18/34 -0.5 | L156/320 0.2
+  after 30 min: move continues the gap
+      ts_c20_9y L18/35 3.1 | L30/45 -1.1; c20_9s L17/33 3.0 | L31/46 0.3; spot_orb45 L4/9 -0.4 | L1/8 10.4; apex_edge L7/17 1.5 | L4/12 6.3; noise_brk L12/13 -7.9 | L4/10 0.2; fade3x L1/1 -4.8 | L2/2 -11.4; p02_clock L77/164 0.5 | L154/325 0.3
+  after 30 min: move against the gap
+      ts_c20_9y L22/52 10.9 | L19/39 1.2; c20_9s L22/49 10.4 | L18/33 1.6; spot_orb45 L3/13 8.6 | L3/10 13.1; apex_edge L10/21 1.6 | L5/15 4.5; noise_brk L6/12 5.8 | L4/12 2.9; fade3x L0/2 22.0 | L0/1 26.9; p02_clock L123/217 -0.8 | L141/273 0.1
+  after 45 min: index moved more than 121 pts from the open (first-18 median)
+      ts_c20_9y L21/41 4.6 | L19/38 3.9; c20_9s L20/37 4.9 | L18/34 7.8; spot_orb45 L5/9 -4.8 | L1/8 22.0; apex_edge L3/11 7.0 | L4/11 5.6; noise_brk L10/11 -3.7 | L1/9 6.2; fade3x L0/2 22.0 | L0/1 26.9; p02_clock L70/129 -0.6 | L142/279 -0.1
+  after 45 min: index moved more than 160 pts from the open (first-18 top third)
+      ts_c20_9y L8/17 6.8 | L15/33 5.4; c20_9s L7/14 10.7 | L15/30 7.5; spot_orb45 L3/6 -1.5 | L1/6 22.7; apex_edge L3/9 4.3 | L3/6 3.1; noise_brk L9/10 -3.2 | L0/5 6.8; fade3x L0/0 None | L0/1 26.9; p02_clock L28/51 -0.4 | L108/210 -0.0
+  after 45 min: index moved 121 pts or less from the open
+      ts_c20_9y L14/40 11.0 | L34/58 -1.0; c20_9s L14/39 9.7 | L33/54 -1.2; spot_orb45 L2/13 11.7 | L4/10 0.4; apex_edge L11/22 -0.5 | L4/12 4.9; noise_brk L5/11 3.8 | L6/12 -0.2; fade3x L0/0 None | L1/1 -6.0; p02_clock L114/223 0.0 | L189/379 0.4
+  after 45 min: range so far over 1.0 x the typical range of earlier days (trending/wide morning)
+      ts_c20_9y L23/51 5.1 | L25/36 -4.4; c20_9s L23/50 4.2 | L25/36 -2.3; spot_orb45 L3/11 5.7 | L1/6 9.1; apex_edge L5/15 3.2 | L2/8 8.6; noise_brk L7/10 1.7 | L4/10 5.4; fade3x L0/2 22.0 | L1/1 -6.0; p02_clock L87/179 0.1 | L91/194 0.3
+  after 45 min: range so far over 1.3 x the typical range of earlier days (trending/wide morning)
+      ts_c20_9y L13/31 7.6 | L18/23 -6.2; c20_9s L14/31 6.5 | L17/24 -2.4; spot_orb45 L1/4 3.8 | L0/2 13.8; apex_edge L3/8 3.5 | L1/3 1.2; noise_brk L6/7 -2.3 | L1/3 1.3; fade3x L0/2 22.0 | L1/1 -6.0; p02_clock L44/82 -0.9 | L50/121 0.6
+  after 45 min: range so far under 1.0 x the typical range (quiet/sideways morning)
+      ts_c20_9y L7/20 14.9 | L28/60 4.2; c20_9s L5/18 16.2 | L26/52 5.4; spot_orb45 L4/8 0.4 | L4/12 10.5; apex_edge L3/6 -0.9 | L6/15 3.4; noise_brk L3/6 -1.5 | L3/11 -0.1; fade3x L0/0 None | L0/1 26.9; p02_clock L97/173 -0.5 | L240/464 0.1
+  after 45 min: range so far under 0.75 x the typical range (quiet/sideways morning)
+      ts_c20_9y L3/12 21.0 | L16/34 3.2; c20_9s L4/13 18.1 | L15/32 4.9; spot_orb45 L1/4 11.9 | L2/4 16.6; apex_edge L2/2 -10.5 | L3/7 1.2; noise_brk L0/0 None | L2/5 -3.4; fade3x L0/0 None | L0/1 26.9; p02_clock L55/94 -1.0 | L139/264 0.2
+  after 45 min: move up from the open
+      ts_c20_9y L28/70 8.8 | L37/64 1.0; c20_9s L32/70 7.4 | L34/60 1.8; spot_orb45 L5/17 5.6 | L4/12 11.6; apex_edge L11/26 1.9 | L5/14 4.4; noise_brk L14/20 0.4 | L4/14 3.0; fade3x L0/2 22.0 | L1/2 10.4; p02_clock L174/331 -0.3 | L229/458 0.2
+  after 45 min: move down from the open
+      ts_c20_9y L7/11 0.6 | L16/32 0.9; c20_9s L2/6 6.4 | L17/28 3.3; spot_orb45 L2/5 2.7 | L1/6 6.8; apex_edge L3/7 2.5 | L3/9 6.6; noise_brk L1/2 -3.2 | L3/7 1.5; fade3x L0/0 None | L0/0 None; p02_clock L10/21 0.6 | L102/200 0.2
+  after 45 min: move continues the gap
+      ts_c20_9y L16/39 7.3 | L21/43 4.1; c20_9s L15/37 7.4 | L21/39 6.1; spot_orb45 L4/11 2.4 | L2/10 7.5; apex_edge L8/20 2.6 | L5/17 6.0; noise_brk L15/17 -5.0 | L6/18 2.7; fade3x L0/0 None | L0/0 None; p02_clock L76/163 0.4 | L197/387 0.1
+  after 45 min: move against the gap
+      ts_c20_9y L19/42 8.2 | L32/53 -1.5; c20_9s L19/39 7.3 | L30/49 -0.8; spot_orb45 L3/11 7.4 | L3/8 13.1; apex_edge L6/13 1.2 | L3/6 3.1; noise_brk L0/5 17.1 | L1/3 1.8; fade3x L0/2 22.0 | L1/2 10.4; p02_clock L108/189 -0.7 | L134/271 0.3
+  any moment: day's range so far over 1.0 x typical for that minute
+      ts_c20_9y L16/35 7.5 | L38/66 -0.3; c20_9s L18/35 5.7 | L38/65 -0.2; spot_orb45 L1/4 5.4 | L2/5 -0.6; apex_edge L7/14 -1.5 | L12/32 4.8; noise_brk L10/12 -3.0 | L6/16 2.7; fade3x L1/3 17.2 | L2/4 13.6; p02_clock L61/129 -0.0 | L207/416 0.0
+  any moment: day's range so far over 1.3 x typical for that minute
+      ts_c20_9y L4/11 8.8 | L24/35 -4.2; c20_9s L4/11 8.8 | L21/34 -2.8; spot_orb45 L1/3 3.2 | L1/2 -0.3; apex_edge L5/9 -2.4 | L5/13 5.4; noise_brk L7/8 -1.9 | L1/4 5.4; fade3x L0/1 23.9 | L2/4 13.6; p02_clock L18/39 -0.2 | L90/202 0.3
+  any moment: day's range so far under 1.0 x typical for that minute
+      ts_c20_9y L20/48 8.2 | L19/39 4.4; c20_9s L16/45 8.9 | L19/35 6.9; spot_orb45 L6/15 3.0 | L3/14 14.0; apex_edge L8/20 3.8 | L3/10 9.6; noise_brk L6/11 -0.7 | L3/8 -0.2; fade3x L1/2 -0.2 | L2/2 -15.4; p02_clock L157/308 -0.1 | L172/351 0.3
+  any moment: day's range so far under 0.75 x typical for that minute
+      ts_c20_9y L5/20 17.1 | L8/16 1.1; c20_9s L3/18 20.3 | L8/15 -0.4; spot_orb45 L5/11 3.0 | L2/6 12.9; apex_edge L3/7 3.2 | L1/3 10.7; noise_brk L2/4 -3.1 | L0/3 7.0; fade3x L0/0 None | L2/2 -15.4; p02_clock L83/155 -0.4 | L85/162 0.2
+  any moment: day is trending (straightness reading er_day over 0.15)
+      ts_c20_9y L13/26 -0.2 | L30/45 -0.6; c20_9s L14/25 -1.1 | L29/46 0.6; spot_orb45 L2/9 6.2 | L1/7 20.5; apex_edge L5/12 0.3 | L4/9 5.2; noise_brk L11/15 -3.2 | L2/4 0.0; fade3x L2/3 2.4 | L3/5 8.1; p02_clock L63/130 0.2 | L131/280 0.2
+  any moment: day is trending (straightness reading er_day over 0.25)
+      ts_c20_9y L4/7 -2.4 | L14/18 -6.8; c20_9s L4/7 -2.4 | L14/18 -6.8; spot_orb45 L1/4 3.7 | L0/2 8.3; apex_edge L0/1 1.2 | L2/4 4.8; noise_brk L4/6 -1.3 | L0/0 None; fade3x L1/2 9.5 | L3/5 8.1; p02_clock L16/40 0.8 | L35/82 0.6
+  any moment: day is sideways (er_day under 0.1)
+      ts_c20_9y L22/56 12.7 | L20/47 1.9; c20_9s L20/52 13.2 | L21/40 2.0; spot_orb45 L4/11 4.9 | L3/7 0.0; apex_edge L11/24 2.0 | L7/18 4.5; noise_brk L3/4 -9.3 | L2/6 1.5; fade3x L0/2 22.0 | L0/0 None; p02_clock L109/214 -0.3 | L162/322 0.5
+  any moment: day is sideways (er_day under 0.06)
+      ts_c20_9y L16/37 11.5 | L13/28 1.7; c20_9s L15/34 12.5 | L15/25 -0.2; spot_orb45 L3/5 -6.2 | L2/5 0.8; apex_edge L7/14 2.1 | L6/12 0.8; noise_brk L0/0 None | L2/3 -3.0; fade3x L0/2 22.0 | L0/0 None; p02_clock L81/149 -0.7 | L108/208 0.4
+  any moment: under 30 % of books with a finished trade are in profit (bad day for everyone)
+      ts_c20_9y L12/25 9.3 | L16/28 1.5; c20_9s L16/28 6.5 | L15/26 4.3; spot_orb45 L3/9 5.0 | L1/8 18.8; apex_edge L6/10 -1.0 | L4/11 4.9; noise_brk L5/8 0.3 | L1/4 -0.8; fade3x L0/1 23.9 | L1/1 -6.0; p02_clock L78/145 -0.2 | L101/211 0.3
+  any moment: under 40 % of books with a finished trade are in profit (bad day for everyone)
+      ts_c20_9y L14/32 8.4 | L25/43 -0.3; c20_9s L18/34 6.2 | L24/39 1.4; spot_orb45 L4/12 4.7 | L1/10 16.3; apex_edge L8/13 -2.3 | L5/15 4.6; noise_brk L7/11 2.8 | L1/8 3.4; fade3x L0/1 23.9 | L2/2 -11.0; p02_clock L94/183 0.0 | L170/348 0.2
+  any moment: over 50 % of books with a finished trade are in profit (good day)
+      ts_c20_9y L23/47 8.8 | L28/54 2.4; c20_9s L19/42 9.7 | L26/51 3.2; spot_orb45 L2/7 5.4 | L3/8 5.0; apex_edge L10/24 3.1 | L5/12 5.4; noise_brk L9/13 -2.0 | L3/8 7.0; fade3x L2/4 6.8 | L1/2 -1.1; p02_clock L100/196 -0.2 | L165/318 0.0
+  any moment: over 60 % of books with a finished trade are in profit (good day)
+      ts_c20_9y L18/38 8.7 | L12/26 6.6; c20_9s L16/34 9.8 | L11/23 7.3; spot_orb45 L1/6 9.7 | L2/4 2.6; apex_edge L8/18 1.9 | L3/7 3.4; noise_brk L8/12 -0.9 | L1/4 12.1; fade3x L2/4 6.8 | L1/2 -1.1; p02_clock L74/148 -0.3 | L88/164 -0.3
+  any moment: over 55 % of today's finished paper trades lost
+      ts_c20_9y L16/33 8.0 | L34/65 1.2; c20_9s L18/33 7.4 | L34/64 2.2; spot_orb45 L5/13 2.6 | L3/11 12.0; apex_edge L7/13 0.3 | L9/21 3.3; noise_brk L7/11 -0.3 | L2/10 3.3; fade3x L0/1 23.9 | L2/3 1.6; p02_clock L74/138 -0.5 | L245/493 0.3
+  any moment: over 60 % of today's finished paper trades lost
+      ts_c20_9y L8/15 5.4 | L8/20 4.7; c20_9s L8/14 5.3 | L8/19 9.7; spot_orb45 L1/4 8.6 | L1/6 20.9; apex_edge L2/4 2.3 | L5/10 2.2; noise_brk L4/5 -6.2 | L0/1 2.5; fade3x L0/1 23.9 | L0/1 26.9; p02_clock L28/52 -0.6 | L64/141 0.4
+  any moment: over 65 % of today's finished paper trades lost
+      ts_c20_9y L2/4 20.4 | L2/7 9.4; c20_9s L2/4 20.4 | L3/7 19.6; spot_orb45 L0/2 7.8 | L1/3 34.0; apex_edge L0/1 20.7 | L2/4 0.6; noise_brk L3/4 -5.4 | L0/1 2.5; fade3x L0/1 23.9 | L0/1 26.9; p02_clock L6/16 0.1 | L11/41 1.8
+  any moment: under 50 % of today's finished paper trades lost
+      ts_c20_9y L9/20 10.9 | L9/19 8.6; c20_9s L9/18 12.8 | L9/18 9.9; spot_orb45 L0/4 14.8 | L2/4 2.6; apex_edge L6/11 -1.6 | L3/9 5.9; noise_brk L4/6 -0.1 | L3/5 -4.9; fade3x L2/2 -8.4 | L1/3 15.8; p02_clock L62/116 -0.2 | L55/110 0.1
+  any moment: under 45 % of today's finished paper trades lost
+      ts_c20_9y L3/5 11.2 | L3/6 11.2; c20_9s L4/6 8.8 | L3/6 7.5; spot_orb45 L0/0 None | L1/3 10.3; apex_edge L3/4 -2.6 | L1/4 9.2; noise_brk L1/1 -0.7 | L1/2 0.5; fade3x L2/2 -8.4 | L1/2 -1.1; p02_clock L14/24 -0.8 | L26/54 0.3
+
+56 late kinds x 7 pools 44 s

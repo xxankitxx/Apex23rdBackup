@@ -1,0 +1,97 @@
+
+2026-11-23 14:34:36 c20_9y PE 25450 accounts 22 ask 46.65 cost -19.6 sold 14:36:20 dear_n 4 why COUNCIL EXP brk v=-32
+  ask   {-300: 35.15, -120: 39.7, -60: 43.3, -30: 40.35, -10: 46.3, -5: 47.55, -2: 48.1, 0: 46.65, 2: 44.5, 5: 45.0, 10: 43.6, 30: 47.45, 60: 46.85, 120: 36.85, 300: 49.4}
+  bid   {0: 46.5, 2: 44.35, 5: 44.85, 10: 43.45, 20: 43.7, 30: 47.3, 60: 46.75, 120: 36.7, 300: 49.3}
+  nifty in favour {-300: -21.8, -120: -17.6, -60: -8.9, -30: -10.7, -10: 0.7, -5: -0.8, 0: -0.0, 5: -0.4, 10: -1.2, 30: 1.8, 60: -1.1, 120: -15.7, 300: 11.8}
+  refused by {'conductor_g3': 'R-025: veto 1 (delta = -0.576 < 0 and vix_chg5 = -0.23 < -0.0199)', 'conductor_rg': 'regime: quant veto (daily max drawdown circuit breaker: capital 74962 ', 'conductor_wp60': 'whipsaw pause: two losses on opposite sides, 14 min left'}
+
+2026-11-23 10:05:58 adv_expand CE 25600 accounts 19 ask 121.7 cost -16.3 sold 10:06:32 dear_n 1 why COUNCIL AEI 75 (Stage 3 Ignition, coil+bnf+hw+break)
+  ask   {-300: 102.85, -120: 112.1, -60: 109.0, -30: 117.35, -10: 116.45, -5: 116.65, -2: 118.8, 0: 122.05, 2: 118.75, 5: 115.95, 10: 115.8, 30: 105.3, 60: 98.8, 120: 101.1, 300: 93.6}
+  bid   {0: 121.8, 2: 118.5, 5: 115.75, 10: 115.5, 20: 107.85, 30: 105.0, 60: 98.5, 120: 100.75, 300: 93.4}
+  nifty in favour {-300: -25.8, -120: -5.6, -60: -16.4, -30: -1.1, -10: -3.2, -5: -4.0, 0: 0.0, 5: -2.4, 10: -7.2, 30: -18.8, 60: -28.9, 120: -30.1, 300: -39.8}
+  refused by {'conductor': 'regime: expiry session trades c20 pool only', 'conductor_rg': 'regime: expiry session trades c20 pool only', 'conductor_sl': 'side lock: c20 CE today 0 won, 12 lost (last 12)', 'conductor_wp60': 'whipsaw pause: two losses on opposite sides, 3 min left'}
+
+2026-11-27 11:38:55 apex_edge PE 25750 accounts 22 ask 184.35 cost -11.1 sold 12:01:59 dear_n 0 why PE: 94-pt impulse 25761.5 -> 25667.2 pulled back 50 % to 25714.6; stop 25761.5, target 255
+  ask   {-300: 206.45, -120: 196.85, -60: 191.05, -30: 191.4, -10: 189.2, -5: 188.4, -2: 186.5, 0: 184.35, 2: 184.7, 5: 184.5, 10: 186.25, 30: 187.1, 60: 189.2, 120: 191.55, 300: 196.75}
+  bid   {0: 183.9, 2: 184.25, 5: 184.1, 10: 185.8, 20: 188.15, 30: 186.65, 60: 188.75, 120: 191.1, 300: 196.45}
+  nifty in favour {-300: 30.9, -120: 18.6, -60: 6.7, -30: 7.1, -10: 4.3, -5: 4.2, 0: -0.0, 5: -0.3, 10: 1.0, 30: 0.4, 60: -0.6, 120: 9.7, 300: 23.3}
+  refused by {'conductor_g3': 'R-025: veto 1 (delta = -0.542 < 0 and vix_chg5 = -0.04 < -0.0199)', 'conductor_g4': 'R-026: veto 1 (prem_rv5 = 1.299 < 1.3401)'}
+
+2026-12-01 10:01:58 spot_orb45 PE 26050 accounts 21 ask 121.7 cost -19.4 sold 10:15:52 dear_n 3 why spot 25968.2 broke the opening range low 25968.7
+  ask   {-300: 107.7, -120: 104.25, -60: 116.4, -30: 121.8, -10: 116.9, -5: 119.6, -2: 119.35, 0: 121.7, 2: 123.55, 5: 126.55, 10: 124.5, 30: 121.0, 60: 117.15, 120: 116.0, 300: 127.5}
+  bid   {0: 121.35, 2: 123.25, 5: 126.2, 10: 124.15, 20: 117.65, 30: 120.7, 60: 116.85, 120: 115.75, 300: 127.2}
+  nifty in favour {-300: -20.3, -120: -25.5, -60: -10.0, -30: -3.7, -10: -6.2, -5: -3.2, 0: -0.0, 5: 3.6, 10: 4.7, 30: -3.8, 60: -4.7, 120: -10.0, 300: 12.5}
+  refused by {'conductor_g2': 'R-024: veto 1 (room_ext_x = -0.0246 < 0.5)'}
+
+2026-12-01 14:21:13 c20_9y PE 25900 accounts 3 ask 41.8 cost -21.1 sold 14:22:30 dear_n 3 why COUNCIL EXP brk v=-20
+  ask   {-300: 25.35, -120: 29.55, -60: 34.95, -30: 38.0, -10: 41.35, -5: 41.9, -2: 41.2, 0: 41.8, 2: 42.35, 5: 41.95, 10: 41.35, 30: 38.05, 60: 36.6, 120: 32.1, 300: 23.8}
+  bid   {0: 41.65, 2: 42.25, 5: 41.8, 10: 41.2, 20: 40.25, 30: 37.9, 60: 36.5, 120: 32.05, 300: 23.7}
+  nifty in favour {-300: -32.3, -120: -19.7, -60: -10.8, -30: -7.2, -10: -2.5, -5: 1.0, 0: -0.0, 5: -1.4, 10: 0.9, 30: -6.1, 60: -10.5, 120: -13.0, 300: -30.2}
+  refused by {'conductor_candidate': 'R-021: veto 1 (expiry_day = 1 >= 0.5)'}
+
+2026-12-08 13:37:36 apex_edge PE 26050 accounts 24 ask 68.65 cost -17.9 sold 13:42:42 dear_n 1 why spot 25989.5 came back to the broken 12-min low 25991.3 and held (+1.8 pts) after running 
+  ask   {-300: 62.55, -120: 77.45, -60: 77.35, -30: 77.0, -10: 74.85, -5: 69.5, -2: 68.65, 0: 72.6, 2: 70.75, 5: 70.0, 10: 69.8, 30: 69.95, 60: 68.55, 120: 68.6, 300: 65.95}
+  bid   {0: 72.35, 2: 70.6, 5: 69.8, 10: 69.55, 20: 72.2, 30: 69.75, 60: 68.35, 120: 68.4, 300: 65.8}
+  nifty in favour {-300: -12.8, -120: 1.3, -60: 3.6, -30: 3.2, -10: 3.2, -5: 0.1, 0: -0.0, 5: -0.8, 10: -1.7, 30: -2.5, 60: -4.6, 120: -5.0, 300: -2.3}
+  refused by {}
+
+2026-12-15 10:52:18 ts_c20_9y CE 25850 accounts 28 ask 84.0 cost -18.6 sold 10:55:44 dear_n 3 why COUNCIL EXP brk v=+21
+  ask   {-300: 65.65, -120: 72.75, -60: 70.5, -30: 81.65, -10: 84.9, -5: 84.6, -2: 85.3, 0: 86.65, 2: 85.2, 5: 85.65, 10: 83.8, 30: 85.45, 60: 84.8, 120: 78.5, 300: 62.85}
+  bid   {0: 86.45, 2: 85.15, 5: 85.4, 10: 83.55, 20: 81.75, 30: 85.25, 60: 84.6, 120: 78.3, 300: 62.75}
+  nifty in favour {-300: -30.1, -120: -20.0, -60: -19.4, -30: -2.8, -10: -2.5, -5: -3.7, 0: 0.0, 5: 0.8, 10: 0.3, 30: 0.1, 60: 3.7, 120: -9.8, 300: -33.9}
+  refused by {'conductor_av': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_candidate': 'R-021: veto 1 (expiry_day = 1 >= 0.5)'}
+
+2026-12-21 09:59:36 ts_c20_9y CE 25600 accounts 9 ask 102.5 cost -16.2 sold 10:03:03 dear_n 2 why COUNCIL NORM pb v=+31
+  ask   {-300: 106.8, -120: 114.3, -60: 113.0, -30: 100.45, -10: 97.6, -5: 100.45, -2: 102.6, 0: 102.5, 2: 102.0, 5: 101.95, 10: 101.8, 30: 98.0, 60: 99.6, 120: 94.85, 300: 87.4}
+  bid   {0: 102.2, 2: 101.8, 5: 101.7, 10: 101.5, 20: 99.25, 30: 97.75, 60: 99.4, 120: 94.6, 300: 87.2}
+  nifty in favour {-300: 10.9, -120: 27.6, -60: 26.0, -30: 2.5, -10: -4.6, -5: 0.1, 0: 0.0, 5: 0.1, 10: 0.5, 30: -1.8, 60: -1.7, 120: -6.9, 300: -23.8}
+  refused by {}
+
+2026-12-21 10:09:48 spot_orb45 PE 25650 accounts 7 ask 122.15 cost -11.1 sold 10:31:46 dear_n 3 why spot 25580.5 broke the opening range low 25581.2
+  ask   {-300: 113.3, -120: 116.3, -60: 114.45, -30: 114.15, -10: 117.2, -5: 118.7, -2: 121.95, 0: 123.65, 2: 123.35, 5: 122.85, 10: 121.7, 30: 123.45, 60: 123.1, 120: 121.4, 300: 127.25}
+  bid   {0: 123.3, 2: 123.0, 5: 122.55, 10: 121.4, 20: 119.75, 30: 123.2, 60: 122.8, 120: 121.1, 300: 126.9}
+  nifty in favour {-300: -11.6, -120: -10.4, -60: -8.8, -30: -10.2, -10: -5.7, -5: -4.7, 0: -0.0, 5: 1.9, 10: 1.4, 30: 2.4, 60: 3.3, 120: 3.8, 300: 9.0}
+  refused by {}
+
+2026-12-22 11:20:08 ts_c20_9y PE 25450 accounts 34 ask 75.4 cost -16.6 sold 11:25:12 dear_n 4 why COUNCIL EXP brk v=-21
+  ask   {-300: 52.1, -120: 57.3, -60: 67.85, -30: 69.6, -10: 69.1, -5: 72.05, -2: 75.4, 0: 75.35, 2: 72.5, 5: 74.8, 10: 73.35, 30: 73.65, 60: 72.25, 120: 70.3, 300: 64.3}
+  bid   {0: 75.25, 2: 72.3, 5: 74.55, 10: 73.2, 20: 71.7, 30: 73.45, 60: 72.05, 120: 70.15, 300: 64.0}
+  nifty in favour {-300: -26.6, -120: -21.0, -60: -8.9, -30: -3.2, -10: -4.4, -5: -3.8, 0: -0.0, 5: 0.1, 10: -0.6, 30: -0.0, 60: 1.3, 120: -3.1, 300: -12.4}
+  refused by {'conductor_av': 'avwap: PE 293 points beyond the average from the five-day high (limit ', 'conductor_candidate': 'R-021: veto 1 (expiry_day = 1 >= 0.5)', 'conductor_cxe': 'regime: expiry session trades ts_c20_9y/spot_orb45/apex_edge/noise_brk', 'conductor_g2': 'R-024: veto 1 (room_ext_x = -0.1204 < 0.5)', 'conductor_sl': 'side lock: c20 PE today 0 won, 12 lost (last 12)'}
+
+2026-12-22 10:26:33 ts_c20_9y CE 25400 accounts 24 ask 84.85 cost -16.0 sold 10:29:19 dear_n 3 why COUNCIL EXP brk v=+20
+  ask   {-300: 73.8, -120: 69.7, -60: 76.0, -30: 79.35, -10: 81.55, -5: 83.75, -2: 84.55, 0: 84.85, 2: 84.45, 5: 84.2, 10: 82.2, 30: 82.2, 60: 76.9, 120: 76.6, 300: 65.65}
+  bid   {0: 84.65, 2: 84.2, 5: 83.95, 10: 82.0, 20: 81.8, 30: 82.05, 60: 76.7, 120: 76.35, 300: 65.45}
+  nifty in favour {-300: -18.8, -120: -22.4, -60: -12.7, -30: -10.3, -10: -4.7, -5: -1.6, 0: 0.0, 5: -0.4, 10: 0.4, 30: -1.1, 60: -6.3, 120: -12.6, 300: -29.4}
+  refused by {'conductor': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_c9s': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_candidate': 'R-021: veto 1 (expiry_day = 1 >= 0.5)', 'conductor_cxe': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_cy': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_fl': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_four': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_p1': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_rg': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_s17': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_sl': 'side lock: c20 CE today 0 won, 12 lost (last 12)', 'trial_entry': "regime: same side after the leader's losing trade (CE; free after its ", 'trial_plan_pressure': "regime: same side after the leader's losing trade (CE; free after its ", 'trial_summit': "regime: same side after the leader's losing trade (CE; free after its "}
+
+2026-12-22 13:46:14 ts_c20_9y CE 25350 accounts 22 ask 28.15 cost -19.9 sold 13:46:50 dear_n 3 why COUNCIL EXP brk v=+20
+  ask   {-300: 19.1, -120: 19.95, -60: 22.65, -30: 22.85, -10: 26.4, -5: 29.85, -2: 28.15, 0: 28.5, 2: 28.8, 5: 28.55, 10: 26.7, 30: 24.85, 60: 24.4, 120: 22.65, 300: 46.2}
+  bid   {0: 28.4, 2: 28.75, 5: 28.5, 10: 26.55, 20: 25.9, 30: 24.75, 60: 24.3, 120: 22.6, 300: 46.1}
+  nifty in favour {-300: -23.5, -120: -17.4, -60: -11.2, -30: -10.8, -10: -3.5, -5: 0.4, 0: 0.0, 5: 0.4, 10: -0.2, 30: -3.8, 60: -8.7, 120: -12.8, 300: 23.0}
+  refused by {'conductor': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_alpha': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_av': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_c9s': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_candidate': 'R-021: veto 1 (expiry_day = 1 >= 0.5)', 'conductor_cxe': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_cy': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_fl': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_four': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_p1': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_rg': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_s17': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_sl': 'side lock: c20 CE today 0 won, 12 lost (last 12)', 'trial_entry': "regime: same side after the leader's losing trade (CE; free after its ", 'trial_plan_pressure': "regime: same side after the leader's losing trade (CE; free after its ", 'trial_summit': "regime: same side after the leader's losing trade (CE; free after its "}
+
+2026-12-22 14:30:41 ts_c20_9y CE 25350 accounts 26 ask 46.15 cost 73.6 sold 14:35:34 dear_n 4 why COUNCIL EXP brk v=+21
+  ask   {-300: 24.7, -120: 30.85, -60: 34.7, -30: 40.35, -10: 47.4, -5: 47.2, -2: 46.15, 0: 45.35, 2: 46.4, 5: 45.8, 10: 47.95, 30: 55.25, 60: 63.55, 120: 63.25, 300: 80.65}
+  bid   {0: 45.2, 2: 46.25, 5: 45.65, 10: 47.85, 20: 51.7, 30: 55.0, 60: 63.35, 120: 63.05, 300: 80.35}
+  nifty in favour {-300: -28.2, -120: -15.8, -60: -9.3, -30: -0.7, -10: -1.3, -5: -0.0, 0: 0.0, 5: -0.2, 10: 2.5, 30: 16.0, 60: 20.2, 120: 21.8, 300: 37.2}
+  refused by {'conductor': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_av': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_s17': "regime: same side after the leader's losing trade (CE; free after its ", 'conductor_sl': 'side lock: c20 CE today 0 won, 12 lost (last 12)', 'trial_entry': "regime: same side after the leader's losing trade (CE; free after its ", 'trial_plan_pressure': "regime: same side after the leader's losing trade (CE; free after its ", 'trial_summit': "regime: same side after the leader's losing trade (CE; free after its "}
+
+2026-12-23 10:22:22 spot_orb45 PE 25450 accounts 32 ask 182.55 cost -10.5 sold 10:58:05 dear_n 0 why spot 25357.6 broke the opening range low 25357.8
+  ask   {-300: 166.9, -120: 170.45, -60: 176.9, -30: 175.4, -10: 179.65, -5: 182.6, -2: 182.55, 0: 184.45, 2: 184.6, 5: 184.9, 10: 183.3, 30: 184.7, 60: 183.1, 120: 190.6, 300: 199.2}
+  bid   {0: 184.0, 2: 184.4, 5: 184.65, 10: 183.0, 20: 182.0, 30: 184.2, 60: 182.7, 120: 190.1, 300: 198.65}
+  nifty in favour {-300: -27.2, -120: -22.8, -60: -14.1, -30: -15.7, -10: -8.6, -5: -2.2, 0: -0.0, 5: 3.1, 10: 3.3, 30: 4.5, 60: 3.4, 120: 11.8, 300: 33.9}
+  refused by {'conductor_g1': 'R-023: veto 1 (expiry_day = 0 < 0.5 and room_lvl_x = -0.0063 < 0.6)', 'conductor_g2': 'R-024: veto 1 (room_ext_x = -0.0063 < 0.5)', 'conductor_g4': 'R-026: veto 1 (prem_rv5 = 1.024 < 1.3401)'}
+
+CHECKS on distinct account trades and on all distinct book trades (n, lost, avg, sum, big winners >=15 lost)
+prem60>=10 165: 95 lost +0.95 (rest -0.09) big 21 days 15 | 1842: 923 lost +0.32 (rest -0.35) big 151 days 26 | 366: 202 lost +0.31 (rest -0.26) big 32 days 14
+prem60>=20 53: 29 lost +1.41 (rest -0.03) big 4 days 11 | 546: 246 lost +1.48 (rest -0.34) big 63 days 12 | 73: 35 lost +1.56 (rest -0.24) big 7 days 7
+vs_avg10>=30 76: 44 lost +3.16 (rest -0.15) big 12 days 8 | 854: 444 lost +0.14 (rest -0.31) big 70 days 13 | 119: 60 lost +0.75 (rest -0.24) big 10 days 7
+ask<50 55: 31 lost -0.61 (rest +0.05) big 3 days 6 | 397: 207 lost -0.69 (rest -0.29) big 54 days 6 | 29: 17 lost -2.32 (rest -0.19) big 4 days 2
+prem60<0 771: 448 lost -0.40 (rest +0.48) big 36 days 30 | 9294: 5250 lost -0.36 (rest -0.25) big 209 days 30 | 1279: 715 lost -0.07 (rest -0.27) big 59 days 15
+nifty60 against (<0) 756: 446 lost -0.54 (rest +0.59) big 34 days 30 | 8983: 5093 lost -0.39 (rest -0.24) big 204 days 30 | 1216: 673 lost -0.14 (rest -0.24) big 55 days 15
+slip>=2 40: 19 lost +4.12 (rest -0.09) big 4 days 9 | 300: 128 lost +2.57 (rest -0.33) big 32 days 16 | 49: 18 lost +2.90 (rest -0.24) big 4 days 10
+dear_n>=3 269: 148 lost +1.13 (rest -0.22) big 30 days 23 | 3242: 1707 lost +0.24 (rest -0.38) big 232 days 30 | 732: 421 lost -0.33 (rest -0.18) big 45 days 15
+dear_n>=4 99: 57 lost +0.91 (rest -0.04) big 10 days 15 | 1160: 617 lost -0.03 (rest -0.31) big 99 days 28 | 256: 139 lost +0.05 (rest -0.22) big 18 days 15
+pos10>=.95 178: 94 lost +1.38 (rest -0.16) big 24 days 27 | 4161: 2359 lost -0.16 (rest -0.33) big 162 days 30 | 1191: 702 lost -0.52 (rest -0.08) big 30 days 15
+[waited 189 s, ran 11 s, 196 MB]

@@ -35,7 +35,8 @@ EXTRA = dict(RW_MULT=2.0, RW_GAP=30, PB_DMAX=0.75, PB_AMAX=900, SEQ_S=900, SEQ_C
 
 def _prior(day):
     try:
-        L = json.load(open(LEVELS_PATH, encoding="utf-8"))
+        with open(LEVELS_PATH, encoding="utf-8") as stream:
+            L = json.load(stream)
         ks = sorted(k for k in L if k < day)
         if ks:
             p = L[ks[-1]]

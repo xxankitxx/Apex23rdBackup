@@ -1,0 +1,34 @@
+ok   0    15s tests/test171_anchors.py: 5 passed in 8.99s
+ok   0    17s tests/test171_startup.py: 41 passed in 11.68s
+ok   0    15s tests/test172_lock.py: 4 passed in 10.20s
+ok   0    15s tests/test173_ideas.py: 3 passed in 9.59s
+ok   0    21s tests/test174_adversary.py: 2 passed in 15.69s
+ok   0    24s tests/test174_prices.py: 2 passed in 18.57s
+ok   0    23s tests/test175_greeks.py: 5 passed in 16.70s
+ok   0    14s tests/test176_capture.py: 7 passed in 9.65s
+ok   0    12s tests/test176_queue.py: 4 passed in 8.24s
+ok   0    16s tests/test_agree_10dec.py: 6 passed in 11.80s
+ok   0    22s tests/test_burst_21dec.py: 8 passed in 16.93s
+ok   0    11s tests/test_c20_9s.py: 3 passed in 7.78s
+ok   0    51s tests/test_c6_feed.py: 4 passed in 46.61s
+ok   0    18s tests/test_companions_13dec.py: 21 passed in 13.79s
+ok   0    11s tests/test_defects.py: 4 passed in 7.39s
+ok   0    17s tests/test_exit_twins_13nov.py: 3 passed in 13.40s
+ok   0    16s tests/test_forecast_lab_days_23dec.py: 3 passed in 11.43s
+ok   0    24s tests/test_forecast_nightly.py: 24 passed in 19.75s
+ok   0    25s tests/test_ideas182_avwap_producer.py: 14 passed in 21.08s
+ok   0    50s tests/test_indicators_6dec.py: 14 passed in 45.56s
+ok   0    16s tests/test_live_card_25dec.py: 2 passed in 11.85s
+ok   0    21s tests/test_moneymap_13dec.py: 9 passed in 16.08s
+ok   0    36s tests/test_ops_10nov.py: 10 passed in 30.62s
+ok   0   128s tests/test_pair_failures_24dec.py: 33 passed in 123.77s (0:02:03)
+ok   0    17s tests/test_predict.py: 12 passed in 13.17s
+ok   0    20s tests/test_quantview.py: 2 passed in 15.40s
+ok   0    17s tests/test_restricted_books.py: 7 passed in 13.11s
+ok   0    15s tests/test_save_fast.py: 11 passed in 11.31s
+ok   0    12s tests/test_sidewatch_samples.py: 12 passed in 7.91s
+ok   0    16s tests/test_summit_16dec.py: 34 passed in 12.24s
+ok   0     8s tests/test_track_1dec.py: 3 passed in 5.17s
+ok   0     9s tests/test_v2_upgrades_26nov.py: 11 passed in 6.26s
+ok   0    14s tests/test_wp1.py: 13 passed, 1 xpassed in 11.05s
+done

@@ -1,0 +1,32 @@
+live2.pkl ('I7', 'mid', 'early') [['early', 0.0, 5, 3, -0.22], ['early', 1.0, 6, 4, -2.12]]
+live2.pkl ('I7', 'far', 'early') [['early', 0.0, 5, 3, 5.97], ['early', 1.0, 6, 5, -5.46]]
+live2.pkl ('I7', '60min', 'early') [['early', 0.0, 5, 3, 2.7], ['early', 1.0, 6, 6, -10.49]]
+live2.pkl ('I7', 'mid', 'ctl') [['30', 0.0, 160, 126, -1.69], ['30', 1.0, 80, 57, -1.65], ['early', 0.0, 50, 38, -2.96], ['early', 1.0, 70, 47, -0.23]]
+live2.pkl ('I7', 'far', 'ctl') [['30', 0.0, 160, 128, -3.4], ['30', 1.0, 80, 57, -1.24], ['early', 0.0, 50, 36, -1.52], ['early', 1.0, 70, 57, -4.24]]
+live2.pkl ('I7', '60min', 'ctl') [['30', 0.0, 160, 108, -2.37], ['30', 1.0, 80, 50, 1.72], ['early', 0.0, 50, 34, 2.81], ['early', 1.0, 70, 49, -2.0]]
+live2.pkl ('I7', 'mid', 'notrade') [['30', 0.0, 2, 2, -10.39]]
+live2.pkl ('I7', 'far', 'notrade') [['30', 0.0, 2, 2, -10.39]]
+live2.pkl ('I7', '60min', 'notrade') [['30', 0.0, 2, 2, -10.39]]
+live2.pkl ('I7', 'mid', 'book') [['30', 0.0, 14, 8, 2.33], ['30', 1.0, 8, 6, -3.18]]
+live2.pkl ('I7', 'far', 'book') [['30', 0.0, 14, 9, 8.51], ['30', 1.0, 8, 6, 3.38]]
+live2.pkl ('I7', '60min', 'book') [['30', 0.0, 14, 9, 7.44], ['30', 1.0, 8, 6, -1.99]]
+2y pair + orbfade every day: losing 263->260 of 474, day -0.35->+1.01 gain +1.36 (+0.18 to +2.50) odd/even +1.58/+1.13 halves +1.59/+1.13 w/o best +1.23 w/o 5 +0.79 days changed 285 random days as good 100% growing: x0.000141 vs x1.48e-06
+2y pair + orbfade only after a wide yesterday: losing 263->258 of 474, day -0.35->+0.64 gain +1.00 (+0.19 to +1.85) odd/even +1.60/+0.40 halves +1.01/+0.99 w/o best +0.87 w/o 5 +0.52 days changed 143 random days as good 19% growing: x0.000131 vs x1.48e-06
+2y pair + orbfade only after a quiet yesterday: losing 263->265 of 474, day -0.35->+0.01 gain +0.36 (-0.47 to +1.21) odd/even -0.01/+0.74 halves +0.58/+0.14 w/o best +0.23 w/o 5 -0.16 days changed 142 random days as good 81% growing: x1.6e-06 vs x1.48e-06
+2y pair + orbfade every day, fade first: losing 263->260 of 474, day -0.35->+1.01 gain +1.36 (+0.17 to +2.55) odd/even +1.45/+1.28 halves +1.59/+1.14 w/o best +1.24 w/o 5 +0.79 days changed 287 random days as good 100% growing: x0.000141 vs x1.48e-06
+2y pair + orbfade+rev_fbreak every day: losing 263->265 of 474, day -0.35->+1.43 gain +1.78 (+0.38 to +3.19) odd/even +2.45/+1.12 halves +2.14/+1.42 w/o best +1.59 w/o 5 +1.07 days changed 322 random days as good 100% growing: x0.000154 vs x1.48e-06
+2y pair + orbfade+rev_fbreak only after a wide yesterday: losing 263->258 of 474, day -0.35->+1.38 gain +1.73 (+0.80 to +2.67) odd/even +2.45/+1.02 halves +1.75/+1.72 w/o best +1.54 w/o 5 +1.04 days changed 164 random days as good 2% growing: x0.00122 vs x1.48e-06
+2y pair + orbfade+rev_fbreak only after a quiet yesterday: losing 263->270 of 474, day -0.35->-0.31 gain +0.05 (-0.97 to +1.08) odd/even -0.01/+0.10 halves +0.39/-0.30 w/o best -0.08 w/o 5 -0.53 days changed 158 random days as good 98% growing: x1.86e-07 vs x1.48e-06
+2y pair + orbfade+rev_fbreak every day, fade first: losing 263->264 of 474, day -0.35->+1.41 gain +1.76 (+0.37 to +3.22) odd/even +2.33/+1.20 halves +2.14/+1.39 w/o best +1.57 w/o 5 +1.05 days changed 322 random days as good 100% growing: x0.00013 vs x1.48e-06
+30 days pair + orbfade every day: losing 11->13 of 30, day +9.03->+10.94 gain +1.90 (-2.71 to +7.25) odd/even +1.97/+1.84 halves +1.27/+2.54 w/o best +0.07 w/o 5 -4.08 days changed 15 random days as good 100% growing: x11.4 vs x8.21
+30 days pair + orbfade only after a wide yesterday: losing 11->13 of 30, day +9.03->+7.89 gain -1.14 (-3.09 to +0.83) odd/even +0.59/-2.88 halves -1.32/-0.96 w/o best -1.92 w/o 5 -2.23 days changed 6 random days as good 89% growing: x5.62 vs x8.21
+30 days pair + orbfade only after a quiet yesterday: losing 11->11 of 30, day +9.03->+12.08 gain +3.05 (-1.02 to +7.69) odd/even +1.38/+4.72 halves +2.59/+3.50 w/o best +1.26 w/o 5 -1.85 days changed 9 random days as good 11% growing: x16.7 vs x8.21
+30 days pair + orbfade every day, fade first: losing 11->13 of 30, day +9.03->+10.94 gain +1.90 (-2.65 to +7.01) odd/even +1.97/+1.84 halves +1.27/+2.54 w/o best +0.07 w/o 5 -4.08 days changed 15 random days as good 100% growing: x11.4 vs x8.21
+30 days pair + orbfade+rev_fbreak every day: losing 11->11 of 30, day +9.03->+15.17 gain +6.14 (-0.60 to +13.55) odd/even +12.12/+0.15 halves +4.69/+7.58 w/o best +4.45 w/o 5 -2.15 days changed 19 random days as good 100% growing: x27.5 vs x8.21
+30 days pair + orbfade+rev_fbreak only after a wide yesterday: losing 11->12 of 30, day +9.03->+10.19 gain +1.16 (-3.60 to +6.36) odd/even +6.68/-4.36 halves +1.84/+0.48 w/o best -0.66 w/o 5 -3.77 days changed 8 random days as good 66% growing: x7.68 vs x8.21
+30 days pair + orbfade+rev_fbreak only after a quiet yesterday: losing 11->10 of 30, day +9.03->+14.01 gain +4.98 (+0.28 to +10.47) odd/even +5.45/+4.51 halves +2.86/+7.10 w/o best +3.25 w/o 5 -1.49 days changed 11 random days as good 33% growing: x29.4 vs x8.21
+30 days pair + orbfade+rev_fbreak every day, fade first: losing 11->11 of 30, day +9.03->+15.17 gain +6.14 (-0.56 to +13.03) odd/even +12.12/+0.15 halves +4.69/+7.58 w/o best +4.45 w/o 5 -2.15 days changed 19 random days as good 100% growing: x27.5 vs x8.21
+first half [[80.0, 53.0, -0.35], [98.0, 55.0, 1.76]]
+second half [[96.0, 55.0, 0.38], [86.0, 40.0, 3.86]]
+taking fewer or later: pair trades lost to orbfade 0
+[waited 22 s, ran 27 s, 366 MB]

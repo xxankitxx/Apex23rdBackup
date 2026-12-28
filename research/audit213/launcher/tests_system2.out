@@ -1,0 +1,30 @@
+== test_companions_13dec  03:38:54
+.....................E                                                   [100%]
+=================================== ERRORS ====================================
+___________ ERROR at teardown of test_flags_are_on_the_command_line ___________
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json, D:\ApexOptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl
+=========================== short test summary info ===========================
+ERROR tests/test_companions_13dec.py::test_flags_are_on_the_command_line - Fa...
+21 passed, 1 error in 13.55s
+exit 1  03:39:13
+== test_ops_10nov  03:39:13
+..........E                                                              [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_a_reconnect_round_stays_reconnecting_and_the_first_connect_is_connecting _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json, D:\ApexOptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl
+=========================== short test summary info ===========================
+ERROR tests/test_ops_10nov.py::test_a_reconnect_round_stays_reconnecting_and_the_first_connect_is_connecting
+10 passed, 1 error in 16.50s
+exit 1  03:39:32
+== test_slow_clock_25dec  03:39:32
+...........                                                              [100%]
+11 passed in 4.74s
+exit 0  03:39:39
+== rerun test_companions_13dec  03:40:48
+.....................                                                    [100%]
+21 passed in 11.06s
+exit 0  03:41:04
+== rerun test_ops_10nov  03:41:04
+..........                                                               [100%]
+10 passed in 30.37s
+exit 0  03:41:38

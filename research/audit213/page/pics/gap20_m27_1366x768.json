@@ -1,0 +1,140 @@
+{
+ "vw": 1366,
+ "vh": 768,
+ "docW": 1366,
+ "docH": 1454,
+ "small": [],
+ "cut": [
+  {
+   "at": "main > #liveCard > div.lc",
+   "text": "holding, Break of the first 45 minutes' range, 25450 PUT, score is pau",
+   "sw": 2272,
+   "cw": 1328,
+   "sh": 374,
+   "ch": 374
+  },
+  {
+   "at": "main > #liveCard > div.lc > p.lc-sr",
+   "text": "holding, Break of the first 45 minutes' range, 25450 PUT, score is pau",
+   "sw": 437,
+   "cw": 1,
+   "sh": 20,
+   "ch": 1
+  }
+ ],
+ "overlap": [
+  {
+   "a": "25,359.55",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "H 25,515.80",
+   "bAt": "header.bar > div.bar-top > #t-spot > #hdrange",
+   "w": 51,
+   "h": 3
+  },
+  {
+   "a": "25,359.55",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "L 25,393.00",
+   "bAt": "div.bar-top > #t-spot > #hdrange > span",
+   "w": 23,
+   "h": 3
+  },
+  {
+   "a": "holding, Break of the first 45 minutes' ",
+   "aAt": "main > #liveCard > div.lc > p.lc-sr",
+   "b": "Break of the first 45 minutes' range",
+   "bAt": "#liveCard > div.lc > div.lc-head > h2.lc-name",
+   "w": 437,
+   "h": 17
+  }
+ ],
+ "texts": {
+  "mode": "Paper · live",
+  "spot": "25,359.55",
+  "spotsub": "−166.45 (−0.65%)",
+  "hdrange": "FutH 25,515.80L 25,393.00",
+  "vix": "13.18",
+  "vixsub": "HIDDEN: −0.01vs first",
+  "vixchg": "HIDDEN: ",
+  "clock": "10:14:29",
+  "phase": "buys paused",
+  "clocksub": "HIDDEN: waiting for clean prices",
+  "caplabel": "HIDDEN: Equity",
+  "cap": "₹1,26,389",
+  "daypnl": "+₹26,389 today",
+  "health": "No new data",
+  "feed": "No new data",
+  "strip": "FEED STALE — waiting for market data",
+  "stale": "FEED STALE — waiting for market data",
+  "laptopalert": "HIDDEN: ",
+  "tradeflash": "HIDDEN: ",
+  "liveCard": "holding, Break of the first 45 minutes' range, 25450 PUT, score is paused Break of the first 45 minutes' range ● HOLDING PAUSED 25450 PUT 12 lots · expires 29 Dec Held 14m 16s · leaves in 4h 45m TOTAL SCORE ▲ FOR 46 − ▼ AGAINST 19 = +27 HOLD 6 of 9 answered paused · 12 s old −100 0 +100 No new total +13 since 10:08 +60 −60 bought 10:00 high +48 · low +5 last 10:14 RESULT NOW 15 s old +₹5,579 +4.8 % best +₹8,387 ▼ ₹2,808 If sold now, after charges about +₹5,183 Break-even about 150.32 · charges ₹335 NOW 157.15 STOP 135.50 · −₹11,540 PAID 149.90 TARGET NIFTY 25,312.6 · 47 points away Not proven · sells nothing",
+  "liveTiles": "Market evidence ▲ +4 waiting · 13 s Option forecast ▼ −2 12 s old Market push ▲ +17 12 s old Day direction ▲ +17 12 s old Other books ▲ +12 12 s old Option chart ▼ −17 12 s old Option holding up – Past patterns ● 0 12 s old Next 2 minutes –",
+  "liveSmall": "BOOKED TODAY +₹20,8101 won · 0 lost FUTURES LEVELS · NOW 25,395 ▲ 5 to 25,400 · ▼ 2 to 25,39313 s old MARKET · 13 s old 70% of Nifty for it · 24% againstBuyers lifting the ask",
+  "sessionTrades": "TODAY'S PAPER TRADES 1 trade · 1 won · 0 lost · +₹20,810 after charges BOUGHT → SOLD BOOK OPTION RESULT WHY IT SOLD 09:28 → 09:45 16m 57s Pullback after a strong Nifty move 25500 PUT +₹20,810 best-price estimate Target reached",
+  "tstats": "1 trade · 1 won · 0 lost · +₹20,810 after charges",
+  "lights": "Chart for calls ✗ AGAINST Chart for puts ✗ AGAINST Nifty, next 2 min ○ waiting Average price rule · 25450 PUT · old 15m call below ○ waiting Futures ✓ yes 5m bounce ○ waiting 1m hold ○ waiting",
+  "oneRemark": "NOTE No remark on this trade yet.",
+  "liveAccounts": "Paper accounts · 0/1 loaded All-in · gross P&L on closed trades Pair · Pullback first, Opening range second Unavailable —",
+  "peerBooks": "",
+  "header": "Paper · live Nifty 25,359.55 −166.45 (−0.65%) FutH 25,515.80L 25,393.00 VIX 13.18 Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact Writer press"
+ },
+ "links": [
+  {
+   "t": "Trade",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Trades",
+   "shown": true,
+   "x": 518,
+   "w": 58
+  },
+  {
+   "t": "Accounts",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Scores",
+   "shown": true,
+   "x": 580,
+   "w": 59
+  },
+  {
+   "t": "Decision",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Forecast",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Panels\nLive books\nThe six mark",
+   "shown": true,
+   "x": 643,
+   "w": 82
+  },
+  {
+   "t": "Tab muted",
+   "shown": true,
+   "x": 1271,
+   "w": 83
+  }
+ ],
+ "firstFold": 1065,
+ "cardBox": [
+  18,
+  85,
+  1330,
+  376
+ ],
+ "secondsAfterReady": 30.5
+}

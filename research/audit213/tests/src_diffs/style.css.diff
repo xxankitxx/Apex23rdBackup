@@ -1,0 +1,17 @@
+--- before:research/ui30/break/K2/copy16/static/style.css
++++ now:apex/static/style.css
+@@ -258,2 +258,9 @@
+ .fold[open] { grid-column: 1 / -1; }
++/* Give large inner details a remembered height. Keep summaries, anchors and status checks in layout. */
++@media screen {
++  #folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live]) {
++    content-visibility:auto;
++    contain-intrinsic-block-size:auto 240px;
++  }
++}
+ .fold > summary { display: flex; align-items: center; gap: 4px 14px; min-height: 42px; padding: 8px 16px; cursor: pointer; list-style: none; border-radius: 10px; }
+@@ -279,2 +286,4 @@
+ .sec-head > span b { color: var(--ink-2); font-weight: 500; }
++.shadow24-link { color: var(--ink-2); font: 600 var(--fs-sm)/1.4 var(--txt); text-underline-offset: 3px; }
++.shadow24-link:hover, .shadow24-link:focus-visible { color: var(--ink); }
+ .small, .legend { line-height: 1.45; }

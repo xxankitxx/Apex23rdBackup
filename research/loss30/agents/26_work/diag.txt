@@ -1,0 +1,31 @@
+past win rate of the book {'won': (0.579, 0.57, 0.588), 'not straight': (0.605, 0.592, 0.618), 'same exit won': (0.513, 0.505, 0.521)} top tenth (0.129, -0.202, 0.468)
+past not-straight rate of the book {'won': (0.555, 0.544, 0.565), 'not straight': (0.658, 0.644, 0.673), 'same exit won': (0.504, 0.494, 0.515)} top tenth (0.214, -0.368, 0.83)
+WIN_WIDE_LR inside book and day {'won': (0.52, 0.511, 0.529), 'not straight': (0.511, 0.5, 0.521), 'same exit won': (0.517, 0.501, 0.533)}
+       cost  same   entry  absd  prem60   nif  minute  hold  peak   won       g
+top                                                                            
+False -0.79 -1.21  158.96  0.59    0.72 -0.00  175.92  2.95  3.58  0.38  113.25
+True   0.03  0.22  148.14  0.59    0.68  0.15  196.31  5.78  5.88  0.49  129.65
+  books most over-chosen {'n01_ctl_price': 0.01, 't28_fill': 0.011, 'thr_hw': 0.011, 'adv_expand': 0.012, 'fx_c20_9y': 0.012, 'p02_top1': 0.015, 'n06_ctl_breadth': 0.017, 'RAW': 0.018} under {'s03_recruit': -0.121, 'spot_dc12_t12_first': -0.032, 'p05_adaptive': -0.015, 'spot_dc12_t12': -0.015, 'p02_ctl_mom': -0.01, 'n01_ctl_flow': -0.01}
+  random_entry: upper half -1.86 45 lower half 0.58 66 same exit -2.18 0.47
+STRAIGHT_WIDE_LR inside book and day {'won': (0.528, 0.522, 0.534), 'not straight': (0.524, 0.517, 0.531), 'same exit won': (0.51, 0.491, 0.528)}
+       cost  same   entry  absd  prem60   nif  minute   hold  peak   won       g
+top                                                                             
+False -0.73 -1.14  158.91  0.59    0.54  0.05  177.58   2.58  3.36  0.39  113.80
+True  -0.64 -0.45  146.25  0.57    3.12 -0.44  179.34  11.38  9.37  0.46  126.25
+  books most over-chosen {'ch_break': 0.021, 'fx_c20_9y': 0.021, 'thr_sis': 0.024, 'thr_hw': 0.027, 't28_fwd': 0.032, 'RAW': 0.044, 't28_all': 0.053, 'adv_expand': 0.065} under {'n02_ctl_mr': -0.074, 'p05_adaptive': -0.06, 'n06_ctl_breadth': -0.056, 'p02_clock': -0.043, 'n01_ctl_price': -0.036, 'fade_switch': -0.034}
+  random_entry: upper half -1.29 46 lower half 0.21 65 same exit 0.48 -1.4
+SIZE_WIDE_LR inside book and day {'won': (0.491, 0.48, 0.502), 'not straight': (0.489, 0.479, 0.498), 'same exit won': (0.501, 0.485, 0.517)}
+       cost  same   entry  absd  prem60   nif  minute  hold  peak   won       g
+top                                                                            
+False -0.76 -1.18  158.70  0.59    0.78 -0.04  176.19  2.95   3.6  0.39  113.57
+True  -0.34 -0.16  150.94  0.59    0.07  0.56  193.11  5.79   5.7  0.41  126.02
+  books most over-chosen {'spot_dual': 0.01, 'fx_c20_9y': 0.012, 't28_mh15': 0.013, 'edge_gate_only': 0.014, 'RAW': 0.02, 't28_fill': 0.02, 't28_fwd': 0.021, 't28_all': 0.032} under {'s03_recruit': -0.048, 'n06_ctl_breadth': -0.041, 'fade_switch': -0.036, 'p02_ctl_mom': -0.022, 'spot_ft_prem10': -0.017, 'n01_ctl_price': -0.017}
+  random_entry: upper half -0.72 62 lower half -0.02 49 same exit -0.34 -0.96
+SAME_WIDE_LR inside book and day {'won': (0.507, 0.496, 0.518), 'not straight': (0.503, 0.492, 0.514), 'same exit won': (0.503, 0.472, 0.531)}
+       cost  same   entry  absd  prem60   nif  minute  hold  peak   won       g
+top                                                                            
+False -0.73 -1.10  158.33  0.59    0.72  0.07  176.77  3.07  3.69  0.39  114.46
+True  -0.61 -1.01  154.87  0.59    0.71 -0.56  186.87  4.46  4.69  0.38  116.91
+  books most over-chosen {'spot_dc12_t12': 0.005, 'p05_adaptive': 0.006, 't28_all': 0.006, 'thr_sis': 0.006, 'thr_hw': 0.006, 'p02_top1': 0.006, 'adv_expand': 0.006, 't28_fill': 0.007} under {'fade_switch': -0.019, 's03_recruit': -0.019, 'n06_ctl_breadth': -0.017, 'p02_ctl_mom': -0.016, 'n01_ctl_price': -0.015, 'p02_clock': -0.012}
+  random_entry: upper half 0.26 71 lower half -1.59 40 same exit -1.74 1.36
+[waited 0 s, ran 20 s, 251 MB]

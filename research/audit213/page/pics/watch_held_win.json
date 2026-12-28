@@ -1,0 +1,921 @@
+{
+ "seconds": 40,
+ "samples": 397,
+ "redraws": 247,
+ "longest_gap_ms": 232,
+ "events": [
+  [
+   0.1,
+   "a[-1]",
+   "APPEARED",
+   "34 px"
+  ]
+ ],
+ "at_end": [
+  [
+   "header.bar[-1]",
+   "ok",
+   77
+  ],
+  [
+   "div.bar-top[-1]",
+   "ok",
+   44
+  ],
+  [
+   "div.mark[-1]",
+   "ok",
+   20
+  ],
+  [
+   "#mode",
+   "ok",
+   20
+  ],
+  [
+   "#t-spot",
+   "ok",
+   21
+  ],
+  [
+   "#spot",
+   "ok",
+   21
+  ],
+  [
+   "#spotsub",
+   "ok",
+   18
+  ],
+  [
+   "#spotsub b.down[0]",
+   "ok",
+   18
+  ],
+  [
+   "#spotsub span.mist[0]",
+   "hidden",
+   0
+  ],
+  [
+   "#spotsub span.mist.rng[1]",
+   "hidden",
+   0
+  ],
+  [
+   "#t-vix",
+   "ok",
+   21
+  ],
+  [
+   "#vixsub",
+   "hidden",
+   0
+  ],
+  [
+   "#vixsub b.down[0]",
+   "hidden",
+   0
+  ],
+  [
+   "#vixsub span.mist[0]",
+   "hidden",
+   0
+  ],
+  [
+   "#vixchg",
+   "hidden",
+   0
+  ],
+  [
+   "nav.jumps[-1]",
+   "ok",
+   34
+  ],
+  [
+   "span.links[-1]",
+   "ok",
+   34
+  ],
+  [
+   "a[-1]",
+   "ok",
+   34
+  ],
+  [
+   "#liveJump",
+   "ok",
+   30
+  ],
+  [
+   "#liveJump option[0]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[1]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[2]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[3]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[4]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[5]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[6]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[7]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[8]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[9]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[10]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[11]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[12]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[13]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[14]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[15]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[16]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[17]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[18]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[19]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[20]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[21]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[22]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[23]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[24]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[25]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[26]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[27]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[28]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[29]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[30]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[31]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[32]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[33]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[34]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[35]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[36]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[37]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[38]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[39]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[40]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[41]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[42]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[43]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[44]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[45]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[46]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[47]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[48]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[49]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[50]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[51]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[52]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[53]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[54]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[55]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveJump option[56]",
+   "hidden",
+   0
+  ],
+  [
+   "#t-clock",
+   "ok",
+   20
+  ],
+  [
+   "#t-clock span.lbl[0]",
+   "hidden",
+   0
+  ],
+  [
+   "#t-clock span.sub[1]",
+   "ok",
+   20
+  ],
+  [
+   "#phase",
+   "ok",
+   20
+  ],
+  [
+   "#clocksub",
+   "hidden",
+   0
+  ],
+  [
+   "div.money[-1]",
+   "ok",
+   26
+  ],
+  [
+   "#caplabel",
+   "hidden",
+   0
+  ],
+  [
+   "#cap",
+   "ok",
+   26
+  ],
+  [
+   "#daypnl span.up[0]",
+   "ok",
+   18
+  ],
+  [
+   "#snd",
+   "ok",
+   20
+  ],
+  [
+   "#strip",
+   "empty",
+   32
+  ],
+  [
+   "#stale",
+   "hidden",
+   0
+  ],
+  [
+   "#laptopalert",
+   "hidden",
+   0
+  ],
+  [
+   "#tradeflash",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard",
+   "ok",
+   376
+  ],
+  [
+   "#liveCard div.lc[0]",
+   "ok",
+   376
+  ],
+  [
+   "#liveCard div.lc-head[1]",
+   "ok",
+   40
+  ],
+  [
+   "#liveCard h2.lc-name[0]",
+   "ok",
+   40
+  ],
+  [
+   "#liveCard span.lc-own[0]",
+   "ok",
+   30
+  ],
+  [
+   "#liveCard span.lc-fresh[1]",
+   "ok",
+   30
+  ],
+  [
+   "#liveCard div.lc-line[2]",
+   "ok",
+   34
+  ],
+  [
+   "#liveCard b.lc-leg.put[0]",
+   "ok",
+   28
+  ],
+  [
+   "#liveCard span.lc-lots[3]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard span.lc-near[4]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard span.lc-time[5]",
+   "ok",
+   26
+  ],
+  [
+   "#liveCard div.lc-body[3]",
+   "ok",
+   190
+  ],
+  [
+   "#liveCard div.lc-score[4]",
+   "ok",
+   188
+  ],
+  [
+   "#liveCard div.lc-cap[5]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard small[0]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard span.lc-sum[6]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard b.lc-plus[1]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard b.lc-minus[2]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard div.lc-big[6]",
+   "ok",
+   100
+  ],
+  [
+   "#liveCard b.lc-total.t-for[3]",
+   "ok",
+   100
+  ],
+  [
+   "#liveCard div.lc-says[7]",
+   "ok",
+   74
+  ],
+  [
+   "#liveCard span.lc-word.w-for[7]",
+   "ok",
+   34
+  ],
+  [
+   "#liveCard span.lc-alt[9]",
+   "hidden",
+   24
+  ],
+  [
+   "#liveCard span.lc-count[10]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard span.lc-note[11]",
+   "empty",
+   20
+  ],
+  [
+   "#liveCard div.lc-ends[10]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard span[12]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard span[14]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard div.lc-mid[11]",
+   "ok",
+   188
+  ],
+  [
+   "#liveCard div.lc-trail.sct[12]",
+   "ok",
+   174
+  ],
+  [
+   "#liveCard div.sct-head[13]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard b.sct-back[4]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard span.sct-since[15]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard div.sct-plot[14]",
+   "ok",
+   124
+  ],
+  [
+   "#liveCard canvas.sct-l[0]",
+   "empty",
+   124
+  ],
+  [
+   "#liveCard div.sct-foot[15]",
+   "ok",
+   18
+  ],
+  [
+   "#liveCard small.sct-x0[3]",
+   "ok",
+   18
+  ],
+  [
+   "#liveCard small.sct-ends[4]",
+   "ok",
+   18
+  ],
+  [
+   "#liveCard div.lc-skips[16]",
+   "hidden",
+   174
+  ],
+  [
+   "#liveCard small[6]",
+   "hidden",
+   14
+  ],
+  [
+   "#liveCard div.lc-other[17]",
+   "hidden",
+   32
+  ],
+  [
+   "#liveCard b[5]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard strong.t-none[0]",
+   "hidden",
+   26
+  ],
+  [
+   "#liveCard span[16]",
+   "hidden",
+   15
+  ],
+  [
+   "#liveCard small.lc-skhead[7]",
+   "hidden",
+   14
+  ],
+  [
+   "#liveCard p[1]",
+   "hidden",
+   48
+  ],
+  [
+   "#liveCard b[6]",
+   "hidden",
+   19
+  ],
+  [
+   "#liveCard span[17]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard p[2]",
+   "hidden",
+   48
+  ],
+  [
+   "#liveCard b[7]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard span[18]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard div.lc-money[18]",
+   "ok",
+   188
+  ],
+  [
+   "#liveCard div.lc-cap[19]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard small.lc-mlabel[8]",
+   "ok",
+   20
+  ],
+  [
+   "#liveCard span.lc-mtag[19]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard b.lc-rs.t-for[8]",
+   "ok",
+   62
+  ],
+  [
+   "#liveCard div.lc-pct[20]",
+   "ok",
+   28
+  ],
+  [
+   "#liveCard b.lc-ma.t-for[9]",
+   "ok",
+   28
+  ],
+  [
+   "#liveCard span.lc-mb[20]",
+   "ok",
+   28
+  ],
+  [
+   "#liveCard span.lc-mc[21]",
+   "ok",
+   22
+  ],
+  [
+   "#liveCard span.lc-md[22]",
+   "ok",
+   22
+  ],
+  [
+   "#liveCard div.lc-low[21]",
+   "ok",
+   64
+  ],
+  [
+   "#liveCard div.lc-rail[22]",
+   "ok",
+   64
+  ],
+  [
+   "#liveCard div.lc-now[23]",
+   "ok",
+   22
+  ],
+  [
+   "#liveCard b[10]",
+   "ok",
+   22
+  ],
+  [
+   "#liveCard div.lc-mk[26]",
+   "hidden",
+   10
+  ],
+  [
+   "#liveCard i[6]",
+   "hidden",
+   16
+  ],
+  [
+   "#liveCard div.lc-labels[29]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard span.lc-stop[23]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard span.lc-l[24]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard span.lc-l[25]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard span.lc-target[26]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard div.lc-waits[30]",
+   "hidden",
+   64
+  ],
+  [
+   "#liveCard p.none[3]",
+   "hidden",
+   48
+  ],
+  [
+   "#liveCard b[11]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard em[0]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard span[27]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard p.none[4]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard b[12]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard em[1]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard span[28]",
+   "hidden",
+   0
+  ],
+  [
+   "#liveCard div.lc-foot[31]",
+   "ok",
+   24
+  ],
+  [
+   "#liveCard span.lc-receipt[29]",
+   "hidden",
+   20
+  ],
+  [
+   "#liveCard span.lc-proof[30]",
+   "ok",
+   20
+  ],
+  [
+   "#liveTiles",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles ul.lc-tiles[0]",
+   "ok",
+   86
+  ],
+  [
+   "#liveSmall",
+   "ok",
+   62
+  ],
+  [
+   "#liveSmall div.lc-small[0]",
+   "ok",
+   62
+  ],
+  [
+   "#sessionTrades",
+   "ok",
+   176
+  ],
+  [
+   "#lights",
+   "ok",
+   69
+  ],
+  [
+   "#oneRemark",
+   "ok",
+   44
+  ]
+ ]
+}

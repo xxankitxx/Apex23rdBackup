@@ -1,0 +1,9 @@
+stale mark leaves independently fresh comparison and DOM repair The input did not match the regular expression /4 of 4 other books read<\/small>/. Input:
+
+'<div class="ins-source"><small>Live books · 4 of 4 other books read · list not confirmed</small><strong title="ts_c20_9y">Source · Leader 25000 CALL</strong></div><div><small class="ins-plus">In favour · 0</small><div>—</div></div><div><small class="ins-minus">Against · 0</small><div>—</div></div><div><small class="ins-quiet">Neutral · 4</small><div><span title="spot_orb45">Opening range</span><i> / </i><span title="apex_edge">Pullback</span><i> / </i><span title="noise_brk">Breakout</span><i> / </i><span title="spot_pb45">Filler</span></div></div>'
+
+alias across all four accounts The input did not match the regular expression /3 of 4 other books read<\/small>.*Unavailable · 1/. Input:
+
+'<div class="ins-source"><small>Live books · 3 of 4 other books read · list not confirmed</small><strong title="ts_c20_9y">Source · Leader 25000 CALL</strong></div><div><small class="ins-plus">In favour · 0</small><div>—</div></div><div><small class="ins-minus">Against · 0</small><div>—</div></div><div><small class="ins-quiet">Neutral · 3</small><div><span title="apex_edge">Pullback</span><i> / </i><span title="noise_brk">Breakout</span><i> / </i><span title="spot_pb45">Filler</span></div></div><div><small class="ins-quiet">Unavailable · 1</small><div><span title="conductor">Opening range</span></div></div>'
+
+128 checks, 2 failures

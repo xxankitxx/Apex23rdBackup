@@ -1,0 +1,77 @@
+--- before:research/ui30/build/before_mend_1945/engine_main.py
++++ now:apex/engine_main.py
+@@ -888,2 +888,9 @@
+         """Log the exception being handled, at most once a minute per name."""
++        # Only decision failures can invalidate an observed book. Report-only
++        # callbacks (e.g. "pred note" and "conductor alignment") are independent.
++        if getattr(self, "_shadow24", None) is not None and (
++                name in ("pred", "pred start", "gen2", "risk step", "conductor", "risk conductor")
++                or name.startswith(("council ", "entry ", "exit ", "conductor ",
++                                    "risk council ", "risk conductor ")) and name != "conductor alignment"):
++            self.__dict__.setdefault("_shadow24_faults", set()).add(name)
+         now = time.monotonic()
+@@ -1351,2 +1358,3 @@
+         now_ns = self.t.now_ns()
++        self._shadow24_time = now_ns
+         now_s = now_ns / 1e9
+@@ -2916,2 +2924,3 @@
+         now_ns = self.t.now_ns()
++        self._shadow24_quote_time = now_ns
+         opts = self.opts
+@@ -3989,3 +3998,4 @@
+             usable = (o and o.get("ltp") and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
+-                      and not (ctx.get("blackout") or {}).get("on"))
++                      # screen only: while the guard lets stops act on these prices, the page shows them too (25 Dec)
++                      and (not (ctx.get("blackout") or {}).get("on") or (ctx.get("blackout") or {}).get("exits_ok")))
+             last = (o.get("ltp") if usable else None) or p.get("last") or p["entry"]
+@@ -4119,3 +4129,3 @@
+             "spot_prev": fnum(snap["close"][self.spot_id], 2) if self.spot_id is not None and snap["close"][self.spot_id] > 0 else None,
+-            "vix_prev": None,
++            "vix_prev": fnum(snap["close"][vi], 2) if (vi := getattr(self, "key", {}).get("INDIAVIX|SPOT")) is not None and snap["close"][vi] > 0 else None,
+             "flatten_at": "%02d:%02d" % config.flatten_at(self.now_dt), "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
+@@ -4204,2 +4214,3 @@
+         from .feed_core import source_hash
++        comparison = getattr(self, "_shadow24", None)
+         log(f"starting in {self.mode} mode · code {source_hash()}")
+@@ -4241,2 +4252,10 @@
+             self._loop_stat(self.loop_ms)
++            # The trade, save, heartbeat and dashboard cycle has completed.
++            # Use the remaining sleep budget. Never wait for the comparison.
++            if comparison is not None and not comparison.paused:
++                try:
++                    comparison.after_step(self, ok, t0)
++                except Exception as exc:
++                    comparison = None
++                    log(f"SHADOW 24 handoff disabled: {type(exc).__name__}")
+             if ok and not settled:                   # after the first completed step: it builds the day and every book
+@@ -4359,5 +4378,29 @@
+     LOG = open(os.path.join(config.LOG_DIR, "engine.log"), "a", encoding="utf-8")
++    if mode == "live":
++        from .host_perf import ensure_live_priority
++        ensure_live_priority("apex.engine_main", log)
+     t = Table()
+     blob = StateBlob()
+-    Engine(t, blob, mode).run()
++    eng = Engine(t, blob, mode)
++    link = None
++    if mode == "live" and config.PAPER_ONLY and os.environ.get("APEX_SHADOW24", "1") != "0":
++        try:
++            from research.audits.doc210.live_bridge import Link
++            link = eng._shadow24 = Link(config, log)
++            log(f"SHADOW 24 paper comparison starting. http://127.0.0.1:{config.PORT}/shadow-24")
++        except Exception as exc:
++            log(f"SHADOW 24 unavailable, primary engine continues: {type(exc).__name__}: {exc}")
++    try:
++        if mode == "live" and config.FEED_SYNC_DISPATCH:
++            from .host_perf import live_dispatch
++            with live_dispatch("engine", log):
++                eng.run()
++        else:
++            eng.run()
++    finally:
++        if link is not None:
++            try:
++                link.close()
++            except Exception as exc:
++                log(f"SHADOW 24 shutdown: {type(exc).__name__}: {exc}")
+ 

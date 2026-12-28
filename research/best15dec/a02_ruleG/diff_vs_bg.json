@@ -1,0 +1,88 @@
+{
+ "bg_p1_40_p2_30_lossbetween": [
+  {
+   "day": "2026-11-09",
+   "in": "this rule only",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "time": "10:20:17",
+   "ret_pct": -6.2
+  },
+  {
+   "day": "2026-11-09",
+   "in": "plain B+G only",
+   "book": "spot_orb45",
+   "side": "PE",
+   "time": "10:40:48",
+   "ret_pct": 5.8
+  },
+  {
+   "day": "2026-11-09",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "time": "10:56:20",
+   "ret_pct": -14.4
+  },
+  {
+   "day": "2026-12-08",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "time": "14:29:15",
+   "ret_pct": -2.1
+  }
+ ],
+ "bg_p1_60_p2_30_lossbetween": [
+  {
+   "day": "2026-12-08",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "time": "14:29:15",
+   "ret_pct": -2.1
+  }
+ ],
+ "bg_p1_60_p2_40_lossbetween": [
+  {
+   "day": "2026-10-28",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "time": "14:44:49",
+   "ret_pct": -2.1
+  },
+  {
+   "day": "2026-11-04",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "time": "10:34:58",
+   "ret_pct": -2.7
+  },
+  {
+   "day": "2026-11-04",
+   "in": "this rule only",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "time": "11:11:10",
+   "ret_pct": -10.1
+  },
+  {
+   "day": "2026-11-04",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "time": "12:04:24",
+   "ret_pct": 0.9
+  },
+  {
+   "day": "2026-12-08",
+   "in": "plain B+G only",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "time": "14:29:15",
+   "ret_pct": -2.1
+  }
+ ]
+}

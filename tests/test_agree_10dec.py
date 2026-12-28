@@ -69,8 +69,9 @@ def test_gateway_serves_every_live_panel_file():
     for n in names:
         assert gateway._LIVE_RE.match(n + ".json") and gateway._LIVE_RE.match(n + "_8790.json"), n
     html = open(os.path.join(root, "apex", "static", "index.html"), encoding="utf-8").read()
-    assert '<section class="agree" id="agree" hidden' in html            # owner: no panel when no trade is on
-    assert "sec.hidden = !(v.trade && v.trade.open)" in js
+    # 25 Dec (owner: nothing appears or vanishes): the panel keeps its place inside a fold and says "NO TRADE" when flat
+    assert '<section class="agree" id="agree"' in html and '<section class="agree" id="agree" hidden' not in html
+    assert "sec.hidden = " not in js.split("function renderAgree(", 1)[1].split("function renderMoney(", 1)[0]
 
 
 def test_trade_card_names_the_book():

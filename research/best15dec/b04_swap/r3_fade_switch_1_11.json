@@ -1,0 +1,282 @@
+[
+ {
+  "name": "swap edge_1112 > fade_switch opp20",
+  "lost": 80,
+  "trades": 236,
+  "lost_change": 1,
+  "end_rs": 332294386797,
+  "x": 1.886,
+  "x_first18": 1.664,
+  "x_last18": 1.133,
+  "x_live": 1.0,
+  "x_costs": 1.041,
+  "x_nobig": 1.902,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   4,
+   5,
+   0
+  ],
+  "days": [
+   5,
+   2,
+   29
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_1114 > fade_switch opp10",
+  "lost": 81,
+  "trades": 226,
+  "lost_change": 2,
+  "end_rs": 109297362874,
+  "x": 0.62,
+  "x_first18": 1.174,
+  "x_last18": 0.532,
+  "x_live": 0.785,
+  "x_costs": 0.952,
+  "x_nobig": 0.621,
+  "fall": -45.6,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   9,
+   12,
+   1
+  ],
+  "days": [
+   3,
+   8,
+   25
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_1114 > fade_switch opp15",
+  "lost": 84,
+  "trades": 236,
+  "lost_change": 5,
+  "end_rs": 136508058315,
+  "x": 0.775,
+  "x_first18": 1.401,
+  "x_last18": 0.557,
+  "x_live": 0.822,
+  "x_costs": 0.968,
+  "x_nobig": 0.777,
+  "fall": -45.6,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   10,
+   13,
+   1
+  ],
+  "days": [
+   4,
+   7,
+   25
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_1114 > fade_switch opp20",
+  "lost": 87,
+  "trades": 245,
+  "lost_change": 8,
+  "end_rs": 145985024341,
+  "x": 0.829,
+  "x_first18": 1.384,
+  "x_last18": 0.603,
+  "x_live": 0.822,
+  "x_costs": 0.964,
+  "x_nobig": 0.83,
+  "fall": -45.6,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   12,
+   15,
+   1
+  ],
+  "days": [
+   6,
+   8,
+   22
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_10h13 > fade_switch opp10",
+  "lost": 76,
+  "trades": 228,
+  "lost_change": -3,
+  "end_rs": 294100395672,
+  "x": 1.669,
+  "x_first18": 1.926,
+  "x_last18": 0.866,
+  "x_live": 0.774,
+  "x_costs": 1.036,
+  "x_nobig": 1.68,
+  "fall": -44.5,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   7,
+   7,
+   1
+  ],
+  "days": [
+   9,
+   3,
+   24
+  ],
+  "passes": true,
+  "strict": false
+ },
+ {
+  "name": "swap edge_10h13 > fade_switch opp15",
+  "lost": 79,
+  "trades": 239,
+  "lost_change": 0,
+  "end_rs": 409459844499,
+  "x": 2.324,
+  "x_first18": 2.572,
+  "x_last18": 0.903,
+  "x_live": 0.751,
+  "x_costs": 1.054,
+  "x_nobig": 2.34,
+  "fall": -46.1,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   7,
+   6,
+   1
+  ],
+  "days": [
+   10,
+   3,
+   23
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_10h13 > fade_switch opp20",
+  "lost": 85,
+  "trades": 252,
+  "lost_change": 6,
+  "end_rs": 400283994922,
+  "x": 2.272,
+  "x_first18": 2.257,
+  "x_last18": 1.006,
+  "x_live": 0.804,
+  "x_costs": 1.037,
+  "x_nobig": 2.281,
+  "fall": -47.2,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   7,
+   8,
+   1
+  ],
+  "days": [
+   11,
+   4,
+   21
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_11p > fade_switch opp10",
+  "lost": 79,
+  "trades": 224,
+  "lost_change": 0,
+  "end_rs": 158086033698,
+  "x": 0.897,
+  "x_first18": 1.635,
+  "x_last18": 0.548,
+  "x_live": 0.773,
+  "x_costs": 0.991,
+  "x_nobig": 0.899,
+  "fall": -45.6,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   16,
+   14,
+   2
+  ],
+  "days": [
+   6,
+   9,
+   21
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_11p > fade_switch opp15",
+  "lost": 82,
+  "trades": 238,
+  "lost_change": 3,
+  "end_rs": 225906431964,
+  "x": 1.282,
+  "x_first18": 2.106,
+  "x_last18": 0.609,
+  "x_live": 0.81,
+  "x_costs": 1.013,
+  "x_nobig": 1.284,
+  "fall": -45.6,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   17,
+   15,
+   2
+  ],
+  "days": [
+   8,
+   8,
+   20
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_11p > fade_switch opp20",
+  "lost": 86,
+  "trades": 247,
+  "lost_change": 7,
+  "end_rs": 229670570482,
+  "x": 1.304,
+  "x_first18": 1.978,
+  "x_last18": 0.66,
+  "x_live": 0.81,
+  "x_costs": 1.006,
+  "x_nobig": 1.312,
+  "fall": -45.6,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   18,
+   18,
+   2
+  ],
+  "days": [
+   6,
+   10,
+   20
+  ],
+  "passes": false,
+  "strict": false
+ }
+]

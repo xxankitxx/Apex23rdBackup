@@ -34,7 +34,8 @@ IV_OVER_RV = 1.26          # ATM implied / 20-session realised volatility, media
 def day_sigma(day, path=None):
     """standard deviation of the last 20 daily log returns of the closes BEFORE `day` (None with under 10)."""
     try:
-        L = json.load(open(path or _a8.LEVELS_PATH, encoding="utf-8"))
+        with open(path or _a8.LEVELS_PATH, encoding="utf-8") as stream:
+            L = json.load(stream)
     except Exception:
         return None
     cs = [float(L[k]["close"]) for k in sorted(L) if k < day and (L[k] or {}).get("close")]

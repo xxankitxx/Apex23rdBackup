@@ -1,0 +1,20 @@
+days 450 book 537 control 3438 net = -0.509 + 0.9959 x rule replay equals stored on 537
+halves split at 2025-11-10
+
+B: ranges are 98.75 %
+BOOK as is: lost 302 of 537 mean +0.63 median minutes held 12.35
+CONTROL as is: lost 2027 of 3438 mean -0.75 median minutes held 14.591666666666667
+E1 mean +0.63 -> +0.01 change -0.61 (-1.76 to +0.46) halves -0.43 -0.80 | control -0.09 (-0.30 to +0.10) | book less control -0.53 (-1.63 to +0.53) | changed 375 lost 302 -> 383 losers turned 22 winners lost 103 | gained on losers +1715, given up on winners -2045
+E2 mean +0.63 -> +0.62 change -0.01 (-0.74 to +0.78) halves -0.33 +0.30 | control -0.18 (-0.73 to +0.45) | book less control +0.16 (-0.76 to +1.05) | changed 122 lost 302 -> 325 losers turned 0 winners lost 23 | gained on losers +0, given up on winners -6
+E3 mean +0.63 -> +0.71 change +0.08 (-0.30 to +0.47) halves -0.02 +0.18 | control +0.05 (-0.12 to +0.21) | book less control +0.03 (-0.35 to +0.44) | changed 51 lost 302 -> 295 losers turned 11 winners lost 4 | gained on losers +225, given up on winners -181
+E4 mean +0.63 -> +0.60 change -0.03 (-0.77 to +0.67) halves +0.37 -0.43 | control +0.02 (-0.24 to +0.27) | book less control -0.05 (-0.85 to +0.69) | changed 125 lost 302 -> 240 losers turned 62 winners lost 0 | gained on losers +777, given up on winners -793
+
+A5: buys at every 20th minute outside the range, by distance from the open
+control far 1510, 857 lost, -0.55 | near 1928, 1170 lost, -0.91 | gap +0.36 (-0.71 to +1.42)
+book far 79, 53 lost, -3.59 | near 458, 249 lost, +1.35 | gap -4.94 (-7.59 to -2.02)
+book gap less control gap (-8.09 to -2.20)
+control, clock 0-75 min far 56, 32 lost, +0.02 | near 131, 89 lost, -2.85 | gap +2.88 (-1.23 to +7.24)
+control, clock 75-165 min far 302, 163 lost, +0.30 | near 520, 320 lost, -0.96 | gap +1.27 (-0.91 to +3.43)
+control, clock 165-1666 min far 1152, 662 lost, -0.80 | near 1277, 761 lost, -0.69 | gap -0.11 (-1.43 to +1.16)
+control expiry True far 293, 181 lost, -0.21 | near 392, 265 lost, -0.76 | gap +0.55 (-2.17 to +3.10)
+control expiry False far 1217, 676 lost, -0.63 | near 1536, 905 lost, -0.95 | gap +0.32 (-0.85 to +1.51)

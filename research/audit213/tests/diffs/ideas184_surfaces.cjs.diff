@@ -1,0 +1,45 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/ideas184_surfaces.cjs
++++ now:tests/ideas184_surfaces.cjs
+@@ -19,6 +19,6 @@
+ ok('voice card: a true-fill day shows the loss count and money after charges, rule figure beside it',()=>{
+   const s=voiceDay(rows.new.day);
+-  assert.match(s,/^0 won · 1 lost after charges, /);assert.match(s,/1,576/);assert.match(s,/rule prices ₹5,850$/);assert.doesNotMatch(s,/est\./);
+-  assert.match(voiceDay({...rows.new.day,estimated:true}),/ est\. · rule prices/);
++  assert.match(s,/^0 won · 1 lost after charges, /);assert.match(s,/1,576/);assert.match(s,/signal prices ₹5,850$/);assert.doesNotMatch(s,/est\./);
++  assert.match(voiceDay({...rows.new.day,estimated:true}),/ est\. · signal prices/);
+   assert.match(voiceDay({...rows.new.day,net_rs:null}),/cash unknown/);
+ });
+@@ -33,5 +33,5 @@
+   const t=rows.new.trade,el=review({pnl_rs:t.pnl_rs,ret_pct:t.ret_pct,net_rs:t.net_rs,true_fill:true},t);
+   assert.match(el.cmtreviewrs.textContent,/^−₹1,576\.25 after charges$/);assert.equal(el.cmtreviewrs.className,'cmt-review-rs down');
+-  assert.match(el.cmtreviewret.textContent,/^rule price \+₹5,850 · \+6\.\d % on the premium before charges/);
++  assert.match(el.cmtreviewret.textContent,/^signal price \+₹5,850 · \+6\.\d % on the premium before charges/);
+ });
+ ok('review card: an unknown account result is said, never shown as the rule figure',()=>{
+@@ -42,5 +42,5 @@
+   const t=rows.old.trade,el=review({pnl_rs:t.pnl_rs,ret_pct:t.ret_pct},t);
+   assert.equal(el.cmtreviewrs.textContent,'+₹5,850');assert.equal(el.cmtreviewrs.className,'cmt-review-rs up');
+-  assert.doesNotMatch(el.cmtreviewret.textContent,/rule price|before charges/);
++  assert.doesNotMatch(el.cmtreviewret.textContent,/signal price|before charges/);
+ });
+ 
+@@ -50,10 +50,10 @@
+ ok('agreement panel: the percentage is uncoloured rule price, the account result carries the colour',()=>{
+   const t=rows.new.trade,s=sold({...t,true_fill:true});
+-  assert.match(s,/<b class="">\+6\.\d+ %<\/b> at rule prices, before charges\. Account <b class="dn">−₹1,576 after charges<\/b>/);
++  assert.match(s,/<b class="">\+6\.\d+ %<\/b> at signal prices, before charges\. Account <b class="dn">−₹1,576 after charges<\/b>/);
+   assert.match(sold({...t,true_fill:true,net_rs:-0.3}),/>\+₹0 after charges<\/b>/);
+   assert.match(sold({...t,true_fill:true,net_rs:null}),/Account <b class="">result unknown<\/b>/);
+ });
+ ok('agreement panel: an older trade draws as before',()=>{
+-  const s=sold(rows.old.trade);assert.match(s,/<b class="up">\+6\.\d+ %<\/b>\. TEST exit/);assert.doesNotMatch(s,/Account|rule prices/);
++  const s=sold(rows.old.trade);assert.match(s,/<b class="up">\+6\.\d+ %<\/b>\. TEST exit/);assert.doesNotMatch(s,/Account|signal prices/);
+ });
+ 
+@@ -63,5 +63,5 @@
+ ok('Lab what-if: says what the account paid and how far its result is from the figures shown',()=>{
+   const h=rows.new.held,s=paid(h,{entry:h.entry});
+-  assert.match(s,/rule price ₹97\.00; the account paid ₹100\.17/);assert.match(s,/−₹3\.17 a unit/);
++  assert.match(s,/signal price ₹97\.00; the paper purchase cost ₹100\.17/);assert.match(s,/−₹3\.17 a unit/);
+   assert.equal(paid(rows.old.held,{entry:97}),'');assert.equal(paid(null,{entry:97}),'');assert.equal(paid(h,null),'');
+   assert.equal(paid({true_fill:true,fill_entry:97},{entry:97}),'');assert.equal(paid({true_fill:true,fill_entry:null},{entry:97}),'');

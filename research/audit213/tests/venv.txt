@@ -1,0 +1,36 @@
+ok   0     3s tests/test172_feed.py: 3 passed in 1.91s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+done
+FAIL 1    14s tests/test_feed_24dec.py: 9 passed, 1 error in 8.99s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_feed_24dec.py::test_a_killed_feed_leaves_a_tape_that_reads_up_to_the_last_second
+ok   0     8s tests/test171_startup.py: 41 passed in 5.30s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0     6s tests/test_slow_clock_25dec.py: 11 passed in 3.13s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0    14s tests/test172_probes.py: 10 passed in 9.64s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+FAIL 1    20s tests/test_wp1.py: 13 passed, 1 xpassed, 1 error in 13.23s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_wp1.py::test_engineio_messages_dispatched_in_order_on_the_read_thread
+ok   0    46s tests/test_c6_feed.py: 4 passed in 39.98s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+FAIL 1    48s tests/test_forecast_repairs.py: 23 passed, 1 error in 38.48s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_forecast_repairs.py::test_the_installed_registry_serves_the_next_live_session
+ok   0    25s tests/test_wp5.py: 1 passed, 8 skipped in 15.13s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+FAIL 1    35s tests/test_install.py: 17 passed, 1 error in 26.22s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_install.py::test_windows_start_requires_successful_preflight[0-expected1]
+ok   0     9s tests/test_forecast_lab_state.py: 22 passed in 3.40s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0    14s tests/test_pred.py: 8 passed in 11.32s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0    13s tests/test174_host.py: 17 passed in 7.76s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+FAIL 1    11s tests/test_laptop_24dec.py: 6 passed, 1 error in 6.10s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_laptop_24dec.py::test_the_label_after_the_open - Failed: the...
+FAIL 1    29s tests/test_ops_10nov.py: 10 passed, 1 error in 22.34s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_ops_10nov.py::test_a_reconnect_round_stays_reconnecting_and_the_first_connect_is_connecting
+FAIL 1    12s tests/test_avwap202.py: 5 passed, 1 error in 7.07s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_avwap202.py::test_rounded_line_keeps_full_precision_only_on_ties
+FAIL 1    22s tests/test_live_path_15nov.py: 10 passed, 1 error in 16.34s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_live_path_15nov.py::test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid
+ok   0     8s tests/test_readiness_166.py: 22 passed in 5.87s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0     8s tests/test_scorecard_24dec.py: 18 passed in 4.84s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0     6s tests/test_sim_reset.py: 1 passed in 4.07s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+ok   0    38s tests/test_wp3.py: 7 passed in 35.70s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+FAIL 1    22s tests/test_summit_live_21dec.py: 4 failed, 1 passed in 16.54s [v numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py]
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[fallback]
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[decline]
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[keep] - s...
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[expiry]
+stopped by me at 03:47 before tests/test_pair_engine_24dec.py finished (its child processes import pytest, which .venv lacks)

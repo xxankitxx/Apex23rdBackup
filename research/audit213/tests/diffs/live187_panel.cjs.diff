@@ -1,0 +1,19 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/live187_panel.cjs
++++ now:tests/live187_panel.cjs
+@@ -131,7 +131,7 @@
+   const js=source('insights.js'),cut=/  function checks\(a\) \{[\s\S]*?\n  \}\n/.exec(js.replace(/\r/g,''))[0];
+   const checks=new Function('esc',cut+'return checks;')(String),base={coverage:80,qty:1040,bidQty:260,flowReady:true,rows:[{},{}]};
+-  assert.match(checks({...base,sizeBasis:'sweep'}),/<span class="met">Size: visible bids · top bid 260 \/ 1040 units<\/span>/);
++  assert.match(checks({...base,sizeBasis:'sweep'}),/<span class="met">Quote · top bid 260 \/ 1040 units<\/span>/);
+   assert.match(checks({...base,sizeBasis:'top'}),/<span class="need">Top bid 260 \/ 1040 units<\/span>/);
+-  assert.match(checks({...base,sizeBasis:'sweep',bidQty:0}),/<span class="need">Size/);
++  assert.match(checks({...base,sizeBasis:'sweep',bidQty:0}),/<span class="need">Quote/);
+ });
+ test('the help text says what the total is, uses the words of the card, and that it trades nothing',()=>{
+@@ -389,5 +389,5 @@
+ });
+ test('wordy panels: premium-held-up and who-agrees keep their glance and fold the rest behind "More", state kept',()=>{
+-  const js=source('panels.js');
++  const js=source('panels.js').replace(/\r\n/g,'\n');
+   const fold=new Function(js.slice(js.indexOf('function foldMore('),js.indexOf('// 10 Dec (owner): the account'))+';return foldMore;')();
+   assert.equal(fold({querySelector:()=>null},'2 earlier today','<p>x</p>'),'<details class="ph-more"><summary><b>More</b> <span>2 earlier today</span></summary><p>x</p></details>');

@@ -1,0 +1,13 @@
+import csv
+R=[("c20_9y","35 of 98 expiry-day trades hit the 15 % stop (-561 points); profit is 5-13 big runners on 2 of 6 expiry days","KEEP","none to its own rules; see c20_9ys (new twin) under c20_9s","156 trades avg +0.63, -0.44 without best two; since 23 Nov 130 trades avg -0.01; day avg +8.6, -4.1 without 17 Nov"),
+("c20_9s","same as c20_9y; its own rule (refuse old moves on normal days) is the one thing that helped","NEW VERSION","build c20_9ys = c20_9y plus this book's refusal (council/c20_9s.py _SIMixin over c20_9y); keep c20_9s too: two shadow accounts read it","refused trades: two years 92 on 80 days avg -2.91 against +0.17 kept; 30 sessions 14 on 11 days avg -4.07 (5 won); LEAD, not proof"),
+("c20_9x","same entries as c20_9y without its two refusals: 15 extra trades that lost","KEEP","none; parent rule set and comparison for the others","extra trades: 5 on expiry days avg -8.6, 10 on normal days avg -3.6"),
+("RAW","copy of c20_9x","RETIRE","stop it as a book of its own once learning.py:933, :999 and diagnostics read c20_9x instead","169 of 169 trades identical to c20_9x"),
+("c20_9x_r002","copy of c20_9x on expiry days, no trade on other days","RETIRE","drop from RESTRICTED in config.py","102 of 102 trades identical to c20_9x"),
+("c20_9x_r004","c20_9x with no normal-day buy after 12:00, a time wall","RETIRE","drop from RESTRICTED in config.py; the owner wants no time walls","133 of 133 trades are c20_9x's; its 31 normal-day trades avg -1.17"),
+("c20_9v","same as c20_9x on expiry days; round-number sale adds little on normal days","RETIRE","none; pgb_c20_9y already carries the useful half","159 of 171 trades identical to c20_9x; +0.21 a trade against +0.15"),
+("c20_9e","sells 6 points off the best on expiry days: cuts the runners, then buys again and pays again","RETIRE","none (its 24 Dec fault fix touched one trade)","shared expiry buys -145 points against c20_9y +132; 202 trades, -0.93 before costs"),
+("c20_9h","keeps half the gain from +15 % on expiry days: cuts runners at a normal pause","RETIRE","none","shared expiry buys +14 points against c20_9y +208; 178 trades, -0.50 before costs"),
+("c20_9t","keeps 60 % of the gain in a choppy trade: cuts runners on expiry days","RETIRE","none; its normal-day exit lost on the early days and over two years (books25dec 10.md)","shared expiry buys +67 points against c20_9y +247; 178 trades, +0.06 before costs"),
+("c20_8x","older version of the same rules; its 29 extra trades lost","RETIRE","none","177 trades, 111 lost, -0.15 before costs; 148 buys shared with c20_9y")]
+w=csv.writer(open('books.csv','w',newline='',encoding='utf8')); w.writerow("book main_cause verdict change evidence".split()); w.writerows(R)

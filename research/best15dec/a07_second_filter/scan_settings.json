@@ -1,0 +1,164 @@
+[
+ {
+  "least_refused": 3,
+  "most_refused_share": 0.5,
+  "placebo": "results shuffled within book over 36 days",
+  "lines": 752,
+  "real_pass_both": 2,
+  "placebo_mean": 11.0,
+  "placebo_p5": 2.45,
+  "placebo_p95": 22.549999999999997,
+  "share_of_shuffles_at_or_above_real": 0.98,
+  "share_of_shuffles_at_or_below_real": 0.06,
+  "real_reasons_of_2x_lines": {
+   "fewer than 2 refused": 84,
+   "refused a win of 20 %+": 284,
+   "no cut found": 968,
+   "not more losers than winners": 118,
+   "pass": 50
+  },
+  "placebo_reasons_mean": {
+   "no cut found": 897.1,
+   "refused a win of 20 %+": 309.1,
+   "fewer than 2 refused": 76.1,
+   "pass": 74.8,
+   "not more losers than winners": 144.2,
+   "refused trades made money": 2.7
+  }
+ },
+ {
+  "least_refused": 3,
+  "most_refused_share": 0.5,
+  "placebo": "results shuffled within book inside each half",
+  "lines": 752,
+  "real_pass_both": 2,
+  "placebo_mean": 6.8,
+  "placebo_p5": 2.0,
+  "placebo_p95": 13.099999999999994,
+  "share_of_shuffles_at_or_above_real": 0.96,
+  "share_of_shuffles_at_or_below_real": 0.08,
+  "real_reasons_of_2x_lines": {
+   "fewer than 2 refused": 84,
+   "refused a win of 20 %+": 284,
+   "no cut found": 968,
+   "not more losers than winners": 118,
+   "pass": 50
+  },
+  "placebo_reasons_mean": {
+   "no cut found": 920.3,
+   "not more losers than winners": 146.0,
+   "refused a win of 20 %+": 302.7,
+   "fewer than 2 refused": 71.1,
+   "pass": 61.9,
+   "refused trades made money": 2.1
+  }
+ },
+ {
+  "least_refused": 2,
+  "most_refused_share": 0.5,
+  "placebo": "results shuffled within book over 36 days",
+  "lines": 752,
+  "real_pass_both": 1,
+  "placebo_mean": 12.05,
+  "placebo_p5": 3.9000000000000004,
+  "placebo_p95": 24.049999999999997,
+  "share_of_shuffles_at_or_above_real": 1.0,
+  "share_of_shuffles_at_or_below_real": 0.025,
+  "real_reasons_of_2x_lines": {
+   "fewer than 2 refused": 141,
+   "refused a win of 20 %+": 308,
+   "no cut found": 850,
+   "not more losers than winners": 144,
+   "pass": 61
+  },
+  "placebo_reasons_mean": {
+   "no cut found": 769.9,
+   "refused a win of 20 %+": 330.1,
+   "fewer than 2 refused": 150.1,
+   "pass": 84.2,
+   "not more losers than winners": 166.6,
+   "refused trades made money": 3.1
+  }
+ },
+ {
+  "least_refused": 5,
+  "most_refused_share": 0.5,
+  "placebo": "results shuffled within book over 36 days",
+  "lines": 752,
+  "real_pass_both": 0,
+  "placebo_mean": 7.75,
+  "placebo_p5": 1.0,
+  "placebo_p95": 18.049999999999997,
+  "share_of_shuffles_at_or_above_real": 1.0,
+  "share_of_shuffles_at_or_below_real": 0.025,
+  "real_reasons_of_2x_lines": {
+   "no cut found": 1147,
+   "refused a win of 20 %+": 208,
+   "not more losers than winners": 89,
+   "fewer than 2 refused": 34,
+   "pass": 26
+  },
+  "placebo_reasons_mean": {
+   "no cut found": 1078.6,
+   "refused a win of 20 %+": 247.2,
+   "pass": 54.3,
+   "fewer than 2 refused": 20.9,
+   "not more losers than winners": 101.2,
+   "refused trades made money": 1.8
+  }
+ },
+ {
+  "least_refused": 3,
+  "most_refused_share": 0.3,
+  "placebo": "results shuffled within book over 36 days",
+  "lines": 752,
+  "real_pass_both": 3,
+  "placebo_mean": 11.233333333333333,
+  "placebo_p5": 3.45,
+  "placebo_p95": 23.0,
+  "share_of_shuffles_at_or_above_real": 0.9666666666666667,
+  "share_of_shuffles_at_or_below_real": 0.06666666666666667,
+  "real_reasons_of_2x_lines": {
+   "fewer than 2 refused": 90,
+   "refused a win of 20 %+": 235,
+   "no cut found": 1009,
+   "not more losers than winners": 124,
+   "pass": 46
+  },
+  "placebo_reasons_mean": {
+   "no cut found": 933.6,
+   "refused a win of 20 %+": 265.1,
+   "fewer than 2 refused": 90.1,
+   "pass": 71.4,
+   "not more losers than winners": 141.3,
+   "refused trades made money": 2.5
+  }
+ },
+ {
+  "least_refused": 5,
+  "most_refused_share": 0.3,
+  "placebo": "results shuffled within book inside each half",
+  "lines": 752,
+  "real_pass_both": 0,
+  "placebo_mean": 3.7333333333333334,
+  "placebo_p5": 0.0,
+  "placebo_p95": 8.549999999999997,
+  "share_of_shuffles_at_or_above_real": 1.0,
+  "share_of_shuffles_at_or_below_real": 0.13333333333333333,
+  "real_reasons_of_2x_lines": {
+   "no cut found": 1222,
+   "refused a win of 20 %+": 136,
+   "not more losers than winners": 89,
+   "fewer than 2 refused": 34,
+   "pass": 23
+  },
+  "placebo_reasons_mean": {
+   "no cut found": 1194.0,
+   "not more losers than winners": 90.1,
+   "refused a win of 20 %+": 159.4,
+   "fewer than 2 refused": 25.1,
+   "pass": 33.9,
+   "refused trades made money": 1.6
+  }
+ }
+]

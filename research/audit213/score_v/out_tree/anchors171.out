@@ -1,0 +1,9 @@
+ok causal subsecond endpoints for all 50 across three intervals
+ok eligibility still uses exchange time, vintage and latest causal generation
+ok current off-band marks cannot suppress viable backup charts
+ok first fractional second accepts only prints at or after the open
+ok retests require departure, return and escape independent of AVWAP
+ok futures-only backup, ahead and stale cuts
+ok first second excludes a pre-open futures report from support and resistance
+ok invalid primary IDs cannot supply standalone or dated fallback prices
+8 generated checks passed

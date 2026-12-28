@@ -1,0 +1,58 @@
+{
+ "_read_me": [
+  "Shape of ApexInsights.view(). Same object in event.detail of document 'apex:view'. Null-safe: before the first publication state is 'waiting' and total is null.",
+  "Fields marked + are additions to BUILD.md. Nothing in BUILD.md was renamed.",
+  "state: live | waiting | old | paused | none (session closed) | failed. word is '' once the value is over 60 s old (print the clock time of 'at' instead).",
+  "tone is 'none' as soon as the value is over 5 s old or the call has under 3 answers: never colour an old HOLD green. While word is kept for a line, note says 'at the +20 line'.",
+  "shown: whole number with sign, '+34', '−8', '0' or '–'. rows[].points of rows with counted=true add up EXACTLY to shown. An 'old' row is a reading that answered earlier in this trade and does not now: draw it, say its age, do not add it.",
+  "rows: always these nine ids in this order, held and flat. Flat: conditions, books, desks are state 'none' (say NOT NOW / after the buy).",
+  "rows[].value is -1..+1 (bar from the middle). rows[].say is one short sentence, for a tooltip only.",
+  "fill is the purchase time (epoch seconds, pos.t_in), null when flat. key changes with the contract, the fill, a sale, the day and the expiry: compare key, never keep a value across keys.",
+  "ageMs is worked out when view() is called: call it again on your own timer for a ticking age. The event fires on every change and once a second while a value is not live.",
+  "Flat: the view is the better of the two at-the-money options (steadied, so it does not flip); 'other' is the opposite side.",
+  "rows[].from is 'observer' while the first row stands on the observer's reading: after a reload, until this tab has its own history. Its ageMs is the observer's own age. say names the origin. null otherwise.",
+  "rows[].waitS (first row only) = seconds until its first answer can come, while it has none and nothing is paused: print 'waiting 8 s'. null otherwise, and never below 1.",
+  "After a reload or a pause the figure from before stays, dated, until three readings answer (five seconds at most). A row with weight 0 is state 'none': never drawn as a vote.",
+  "HEALTH CHECK: dashboard-health.js compares the card with view() word for word. Please mark: [data-live=\"total\"] text = shown; [data-live=\"word\"] text = word; [data-live=\"leg\"] text contains '25400 PUT' (strike, space, CALL or PUT, any case) inside #liveCard, and nothing else on the page may use those attributes."
+ ],
+ "held": {
+  "key": "[\"2026-12-24\",\"2026-12-29\",25400,\"PE\",[\"NIFTY|OPT|2026-12-29|25400|PE\",1766554614.2],2,1766553000.1]",
+  "held": true, "fill": 1766554614.2, "strike": 25400, "side": "PE", "expiry": "2026-12-29",
+  "at": 1766554700.5, "ageMs": 420, "state": "live",
+  "total": 34.6, "shown": "+35", "word": "HOLD", "tone": "for",
+  "answered": 7, "possible": 9, "thin": false, "note": "",
+  "+lo": 4.7, "+hi": 49.1,
+  "rows": [
+   {"id":"evidence","name":"Market evidence","points":3,"value":0.22,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"Price levels, stocks and orders lean this way"},
+   {"id":"forecast","name":"Option forecast","points":-8,"value":-0.54,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"This option likelier to fall than rise soon"},
+   {"id":"conditions","name":"Market push","points":14,"value":1,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"Nifty, banks and big stocks moving with you"},
+   {"id":"sidenow","name":"Day direction","points":14,"value":1,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"The day so far favours your side"},
+   {"id":"books","name":"Other books","points":12,"value":0.82,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"More other books took your side"},
+   {"id":"sidewatch","name":"Option chart","points":0,"value":0,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"The two option charts do not agree"},
+   {"id":"premium","name":"Option holding up","points":null,"value":null,"state":"waiting","ageMs":null,"counted":false,"from":null,"waitS":null,"say":"Neither option is unusually dear right now"},
+   {"id":"desks","name":"Past patterns","points":0,"value":0,"state":"live","ageMs":420,"counted":true,"from":null,"waitS":null,"say":"Past trades like this show no difference"},
+   {"id":"lab","name":"Next 2 minutes","points":4,"value":0.5,"state":"old","ageMs":9400,"counted":false,"from":null,"waitS":null,"say":"Nifty leans your way for two minutes"}
+  ],
+  "sale": {"net": -859.4, "units": 845, "of": 845, "ageMs": 900, "+state": "live", "+est": false},
+  "cost": {"rs": 412.6, "points": 0.49},
+  "avwap": [
+   {"label":"15m call below","state":"pass"}, {"label":"Futures","state":"fail"},
+   {"label":"5m bounce","state":"wait"}, {"label":"1m hold","state":"blind"}
+  ],
+  "stocks": {"line": "62% of Nifty for it · 30% against"},
+  "queue": {"line": "Buyers lifting the ask"},
+  "+levels": {"price": 25410.2, "above": {"at": 25450, "away": 39.8, "tested": true, "held": 2, "failed": 0}, "below": {"at": 25400, "away": 10.2, "tested": false, "held": 0, "failed": 0}, "line": "Room up 40 · tested 2, held 2", "ageMs": 420},
+  "+oi": {"calls": 120300, "puts": 340100, "ageS": 50, "sameS": 0, "confirmed": false, "line": "Puts added more · 50 s ago · unconfirmed"},
+  "+tilt": {"way": "level", "line": "Wings level · no side"},
+  "+other": null
+ },
+ "notes": {
+  "sale": "net null = the whole quantity cannot be priced (units < of: the bids are short). units/of = units the bids seen would take. sale stays with its age for the same fill; null before the first reading and when flat. est true = the purchase was not priced from the order book, print '~'.",
+  "cost": "rs = buy charge booked + modelled sell charges, for the whole quantity; points = the same per unit, in rupees of option price. null when flat or not known yet.",
+  "avwap.state": "pass | fail | wait | blind. [] until the first reading.",
+  "levels.above/below": "nearest level of the Nifty future on each side, null if none. tested = it has held at least once (draw solid), else hollow.",
+  "oi": "contracts added (+) or closed (-) between the last two polls. ageS = true age of the figures. sameS > 0 = the broker has repeated the very same figures for that many seconds: say so, never 'fresh'.",
+  "tilt.way": "level | for | against | split (two methods disagree) | none (no data). for/against = for the option shown.",
+  "words": "held HOLD / SPLIT / AGAINST; flat TAKE / NO CLEAR LEAD / STAY AWAY; under three answers TOO FEW ANSWERS (total still shown, tone none)."
+ }
+}

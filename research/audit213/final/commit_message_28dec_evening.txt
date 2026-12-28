@@ -1,0 +1,17 @@
+28 Dec evening: audit of docs 215 to 220, 22 mends, tests brought in line (docs/221)
+
+ChatGPT's work of 28 Dec (header quote strip, live card, paper ledger, S/R rank
+tables, S/R extremes paper book, Shadow 24 sender and worker) checked and mended.
+
+Page: no freeze on a clock correction; the held trade's money figure no longer
+blinks to a dash; never greener than the price now allows; OLD mark back; the sold
+trade's best, giveback and per cent shown after a sale. S/R ranks need a fifth of
+the evidence. Paper book arms only on a reading that enters an established top
+five, leaves the day record alone, can be left out with APEX_SR_PAPER_ON=0.
+Shadow 24: a hand-off fault is reported to the worker. The page generator now
+reproduces the installed page.
+
+Python suite 265 of 266 files, page tests 73 of 74 (the one failure needs
+Playwright, not installed); parity ALL MATCH. No replay was run.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

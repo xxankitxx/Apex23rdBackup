@@ -31,7 +31,7 @@ from .fade import _MinuteClock
 from .thr_d1 import days_to_expiry
 
 PATH = os.path.join(config.LEARN_DIR, "noise_band.json")
-N = dict(FIRST=5, LAST=344, MIN_DAYS=14, MAX_AGE_DAYS=6)
+N = dict(FIRST=5, LAST=344, MIN_DAYS=14, MAX_AGE_DAYS=6, OPEN_BY=300)   # OPEN_BY: a first forward later than this (s) is not the open
 
 
 def band_for(day, path=None):
@@ -76,8 +76,15 @@ class _NoiseMixin(_MinuteClock):
         self.nb_band, self.nb_why = band_for(D.day, self.BAND)
         self.nb_open = None                              # the day's first forward
         self.nb_state = 0                                # +1 above the band, -1 below, 0 inside
+        saved = (getattr(self, "ctl", None) or {}).get("nb")        # 25 Dec: a restart keeps the day's open and side
+        if saved and saved[0] == D.day:
+            self.nb_open, self.nb_state = float(saved[1]), int(saved[2])
         self.nb_log = []                                 # (row, side, taken)
         self._mn = None                                  # the minute clock starts again each day
+
+    def _nb_save(self, D):
+        if getattr(self, "ctl", None) is not None:
+            self.ctl["nb"] = [D.day, self.nb_open, self.nb_state]
 
     def on_second(self, i, D, pos):
         sig = super().on_second(i, D, pos)               # the champion: its own state and, while holding, its exits
@@ -90,7 +97,11 @@ class _NoiseMixin(_MinuteClock):
         due = self._minute_due(i)                        # every second: a missed minute close is read once, late
         if np.isfinite(f):
             if self.nb_open is None:
+                if i > N["OPEN_BY"]:
+                    self.nb_band, self.nb_why = None, "the day's opening forward was not seen"
+                    return sig if pos is not None else None
                 self.nb_open = float(f)
+                self._nb_save(D)
             b = (i + 1) // 60 - 1                        # the minute that has just closed
             if due and N["FIRST"] <= b <= N["LAST"]:
                 w = float(self.nb_band["prof"][b]); pc = self.nb_band["pc"]
@@ -100,6 +111,7 @@ class _NoiseMixin(_MinuteClock):
                     edge = "CE" if s > 0 else "PE"
                     self._nb_line = f"NOISE BREAK {'up' if s > 0 else 'down'}: {f:.0f} outside {dn:.0f}-{up:.0f}"
                 self.nb_state = s
+                self._nb_save(D)
         if pos is not None:
             if edge:
                 self.nb_log.append((int(i), edge, False))

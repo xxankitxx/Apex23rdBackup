@@ -1,0 +1,188 @@
+  >> account position: src ts_c20_9y exit_plan None entry 97.0 fill_entry 100.16666666666667 buy_fee 67.59 qty 975 lots 15 true_fill True
+
+  ---- (b) HOLDING, bid 99.00 (rule entry 97.00, account paid 100.1667) ----
+  >> mode: HOLDING
+  >> headline: I hold 15 lots of the 25000 CE (CALL), +2.1 % now. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move.
+  >> commentary: Summit is managing this trade under the source book’s exit rules. The displayed return uses the top bid. Full-size proceeds can differ. A new opposite reversal can arm an early exit while the bid is below the entry ask and at least two of Bank Nifty, Fin Nifty and the heavyweight basket move against this trade.
+  >> closed: None
+  >> day: {'trades': 0, 'won': 0, 'pnl_rs': 0}
+  >> hold: entry 97.0 bid 99.0 ret_pct 2.1 level HOLD nearest None mark_basis top bid keys with fill/net/fee: ['fill_t']
+  >>    contains 'I sold at 103.00 (+6.2 %)': False
+  >>    contains ' % now': True
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': False
+  >>    contains 'net': False
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': False
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >>    truth: account now, sold at the top bid, before sale charges = -1205.09 Rs = -1.16 % ; card says 2.1 %
+
+  ---- (c) floor 98.00 (>= rule entry 97, < paid 100.17), bid 102.00 ----
+  >> mode: HOLDING
+  >> headline: I hold 15 lots of the 25000 CE (CALL), +5.2 % now, best +5.7 %. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move.
+  >> commentary: Summit is managing this trade under the source book’s exit rules. The displayed return uses the top bid. Full-size proceeds can differ. A new opposite reversal can arm an early exit while the bid is below the entry ask and at least two of Bank Nifty, Fin Nifty and the heavyweight basket move against this trade.
+  >> closed: None
+  >> day: {'trades': 0, 'won': 0, 'pnl_rs': 0}
+  >> hold: entry 97.0 bid 102.0 ret_pct 5.2 level PROTECTED nearest FLOOR mark_basis top bid keys with fill/net/fee: ['fill_t']
+  >>    contains 'I sold at 103.00 (+6.2 %)': False
+  >>    contains ' % now': True
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': False
+  >>    contains 'net': False
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': False
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >>    truth: a sale AT the 98.00 floor leaves the account -2180.09 Rs before sale charges
+
+  ---- (c2) floor 98.00, bid 99.50 (between rule entry and price paid) ----
+  >> mode: HOLDING
+  >> headline: I hold 15 lots of the 25000 CE (CALL), +2.6 % now, best +5.7 %. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move.
+  >> line[0]: Nearest exit: my profit floor. I am close to selling.
+  >> commentary: Summit is managing this trade under the source book’s exit rules. The displayed return uses the top bid. Full-size proceeds can differ. A new opposite reversal can arm an early exit while the bid is below the entry ask and at least two of Bank Nifty, Fin Nifty and the heavyweight basket move against this trade.
+  >> closed: None
+  >> day: {'trades': 0, 'won': 0, 'pnl_rs': 0}
+  >> hold: entry 97.0 bid 99.5 ret_pct 2.6 level NEAR nearest FLOOR mark_basis top bid keys with fill/net/fee: ['fill_t']
+  >>    contains 'I sold at 103.00 (+6.2 %)': False
+  >>    contains ' % now': True
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': False
+  >>    contains 'net': False
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': False
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >> closed row: exit 103.0 ret_pct 6.186 pnl_rs 5850.0 fill_entry 100.16666666666667 fill_exit 98.83333333333333 fees_rs 276.25 net_rs -1576.25 true_fill True capital 98423.75
+
+  ---- (a) 1 s AFTER THE CLOSE ----
+  >> mode: WAITING
+  >> headline: Summit is flat. Monitoring 5 source books for an eligible trigger.
+  >> line[0]: I sold at 103.00 (+6.2 %) at 10:00:00, test exit.
+  >> commentary: Fewer than two peer readings are available. The extra entry check cannot veto on peer opposition. Missing option history or full-size quotes leave the underlying entry decision intact.
+  >> closed: {'exit': 103.0, 'ret_pct': 6.2, 'reason': 'TEST exit', 'time': '10:00:00'}
+  >> day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': False}
+  >>    contains 'I sold at 103.00 (+6.2 %)': True
+  >>    contains ' % now': False
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': False
+  >>    contains 'net': True
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': True
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >> 125 s later: closed key present: False | first line: None
+.  >> account position: src ts_c20_9y exit_plan None entry 97.0 fill_entry 100.16666666666667 buy_fee 67.59 qty 975 lots 15 true_fill True
+
+  ---- (b) HOLDING, bid 99.00 (rule entry 97.00, account paid 100.1667) ----
+  >> mode: HOLDING
+  >> headline: I hold 15 lots of the 25000 CE (CALL), +2.1 % now. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move.
+  >> line[0]: I sell at the first of: 15:20.
+  >> line[1]: Nothing says sell yet. I hold.
+  >> commentary: I hold 15 lots of the 25000 CE (CALL), +2.1 % now. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move. The account is following ts_c20_9y; that book owns the entry and the active exit rules. This position has been held for 0.3 minutes. I sell at the first of: 15:20. Nothing says sell yet. I hold. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.
+  >> closed: None
+  >> day: {'trades': 0, 'won': 0, 'pnl_rs': 0}
+  >> hold: entry 97.0 bid 99.0 ret_pct 2.1 level HOLD nearest None mark_basis top bid keys with fill/net/fee: ['fill_t']
+  >>    contains 'I sold at 103.00 (+6.2 %)': False
+  >>    contains ' % now': True
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': True
+  >>    contains 'net': False
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': False
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >>    truth: account now, sold at the top bid, before sale charges = -1205.09 Rs = -1.16 % ; card says 2.1 %
+
+  ---- (c) floor 98.00 (>= rule entry 97, < paid 100.17), bid 102.00 ----
+  >> mode: HOLDING
+  >> headline: I hold 15 lots of the 25000 CE (CALL), +5.2 % now, best +5.7 %. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move.
+  >> line[0]: I sell at the first of: bid 82.45 (premium stop -15 %); bid 98.00 (my profit floor); 80 min more on the clock; 15:20.
+  >> line[1]: My floor is above my entry: this trade can no longer lose much.
+  >> commentary: I hold 15 lots of the 25000 CE (CALL), +5.2 % now, best +5.7 %. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move. The account is following ts_c20_9y; that book owns the entry and the active exit rules. This position has been held for 0.5 minutes. I sell at the first of: bid 82.45 (premium stop -15 %); bid 98.00 (my profit floor); 80 min more on the clock; 15:20. My floor is above my entry: this trade can no longer lose much. The nearest displayed exit condition is FLOOR; distance alone does not mean it has fired. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.
+  >> closed: None
+  >> day: {'trades': 0, 'won': 0, 'pnl_rs': 0}
+  >> hold: entry 97.0 bid 102.0 ret_pct 5.2 level PROTECTED nearest FLOOR mark_basis top bid keys with fill/net/fee: ['fill_t']
+  >>    contains 'I sold at 103.00 (+6.2 %)': False
+  >>    contains ' % now': True
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': True
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': True
+  >>    contains 'net': False
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': False
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >>    truth: a sale AT the 98.00 floor leaves the account -2180.09 Rs before sale charges
+
+  ---- (c2) floor 98.00, bid 99.50 (between rule entry and price paid) ----
+  >> mode: HOLDING
+  >> headline: I hold 15 lots of the 25000 CE (CALL), +2.6 % now, best +5.7 %. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move.
+  >> line[0]: I sell at the first of: bid 82.45 (premium stop -15 %); bid 98.00 (my profit floor); 80 min more on the clock; 15:20.
+  >> line[1]: Nearest exit: my profit floor. I am close to selling.
+  >> commentary: I hold 15 lots of the 25000 CE (CALL), +2.6 % now, best +5.7 %. The leader (ts_c20_9y) gave this trade: it buys a pullback inside a strong 20-minute move. The account is following ts_c20_9y; that book owns the entry and the active exit rules. This position has been held for 0.5 minutes. I sell at the first of: bid 82.45 (premium stop -15 %); bid 98.00 (my profit floor); 80 min more on the clock; 15:20. Nearest exit: my profit floor. I am close to selling. The nearest displayed exit condition is FLOOR; distance alone does not mean it has fired. Time in the trade is not, by itself, a new exit instruction. A modest gain is not secured unless an active exit rule protects it and the sale actually fills. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.
+  >> closed: None
+  >> day: {'trades': 0, 'won': 0, 'pnl_rs': 0}
+  >> hold: entry 97.0 bid 99.5 ret_pct 2.6 level NEAR nearest FLOOR mark_basis top bid keys with fill/net/fee: ['fill_t']
+  >>    contains 'I sold at 103.00 (+6.2 %)': False
+  >>    contains ' % now': True
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': True
+  >>    contains 'net': False
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': False
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >> closed row: exit 103.0 ret_pct 6.186 pnl_rs 5850.0 fill_entry 100.16666666666667 fill_exit 98.83333333333333 fees_rs 276.25 net_rs -1576.25 true_fill True capital 98423.75
+
+  ---- (a) 1 s AFTER THE CLOSE ----
+  >> mode: WAITING
+  >> headline: Summit is flat. Monitoring 5 source books for an eligible trigger.
+  >> line[0]: I sold at 103.00 (+6.2 %) at 10:00:00, test exit.
+  >> line[1]: flat: no eligible trigger
+  >> commentary: Summit is flat. Monitoring 5 source books for an eligible trigger. I sold at 103.00 (+6.2 %) at 10:00:00, test exit. flat: no eligible trigger Account status: flat: no eligible trigger. The trigger and book-readiness indicators show which conditions are still missing. A market move without an eligible pool trigger does not become an order, and a ready setup still needs a valid contract and an eligible fill. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary.
+  >> closed: {'exit': 103.0, 'ret_pct': 6.2, 'reason': 'TEST exit', 'time': '10:00:00'}
+  >> day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': False}
+  >>    contains 'I sold at 103.00 (+6.2 %)': True
+  >>    contains ' % now': False
+  >>    contains 'My floor is above my entry: this trade can no longer lose much': False
+  >>    contains 'after charges': False
+  >>    contains 'charges': False
+  >>    contains 'account': False
+  >>    contains 'net': True
+  >>    contains '100.17': False
+  >>    contains '100.1667': False
+  >>    contains '1,576': False
+  >>    contains '1576': True
+  >>    contains '-1.7': False
+  >>    contains 'paid': False
+  >> 125 s later: closed key present: False | first line: flat: no eligible trigger
+.
+2 passed in 2.21s

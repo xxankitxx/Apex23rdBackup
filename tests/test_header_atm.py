@@ -28,29 +28,26 @@ def test_tiles_exist_in_the_html():
     html = _read("index.html")
     for i in ("t-ce", "t-pe", "atmce", "atmpe", "cek", "pek", "cesub", "pesub", "ceheld", "peheld"):
         assert f'id="{i}"' in html, i
-    assert html.index('id="t-spot"') < html.index('id="t-ce"') < html.index('id="t-pe"') < html.index('id="t-vix"')
+    # 25 Dec (docs/188): the header is one line (Nifty, VIX, clock, money); the option tiles are in the fold "Market prices"
+    assert html.index('id="t-spot"') < html.index('id="t-vix"') < html.index("</header>") < html.index('id="fold-prices"') \
+        < html.index('id="t-ce"') < html.index('id="t-pe"') < html.index('id="t-iv"')
 
 
-def test_every_grid_is_rectangular_and_every_header_layout_places_the_tiles():
+def test_every_grid_is_rectangular_and_the_header_is_one_line():
     css = _read("style.css")
-    grids = _areas(css)
-    assert grids, "no grid-template-areas found"
-    for rows in grids:
-        widths = {len(r) for r in rows}
-        assert len(widths) == 1, f"ragged grid-template-areas: {rows}"
-    header = [rows for rows in grids if any("spot" in r for r in rows)]
-    assert len(header) >= 3, "expected the wide, medium and phone header layouts"
-    for rows in header:
-        cells = {c for r in rows for c in r}
-        assert {"ce", "pe", "spot", "fut", "vix", "iv", "clock", "money", "health", "mark", "stale"} <= cells, rows
-    assert ".ht-ce   { grid-area: ce;" in css and ".ht-pe   { grid-area: pe;" in css
+    for rows in _areas(css):
+        assert len({len(r) for r in rows}) == 1, f"ragged grid-template-areas: {rows}"
+    # 25 Dec (docs/188): the header stays at the top; its line of figures is .bar-top, and the strip of warnings is under it
+    assert re.search(r"\.bar \{ position: sticky; top: 0;", css)
+    assert re.search(r"\.bar-top \{ display: flex;[^}]*min-height: 44px", css)
+    assert ".ht-ce   { --acc" in css and ".ht-pe   { --acc" in css
     assert "--c-ce:" in css and "--c-pe:" in css
 
 
 def test_app_js_feeds_the_tiles_from_the_tick_stream():
     js = _read("app.js")
-    assert "const ATM = { ce: -1, pe: -1, ba: {} }" in js
-    assert "idOf(`NIFTY|OPT|${s.w0}|${Math.round(K)}|${rr}`)" in js       # the engine's strike and this week's expiry
+    assert "const ATM = { ce: -1, pe: -1 }" in js                         # 28 Dec: bid and ask now come from the quote store
+    assert "`NIFTY|OPT|${s.w0}|${Math.round(s.atm)}|`" in js               # the engine's strike and this week's expiry
     assert 'hdrNum(id === ATM.ce ? "atmce" : "atmpe", ltp)' in js         # painted on the tick, like Spot
     assert "tile.classList.toggle(\"held\", held)" in js
     for msg in ("chain after the open", "no chain yet", "contract not in the feed", "waiting for a print"):

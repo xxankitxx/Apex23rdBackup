@@ -1,0 +1,26 @@
+          day  t_in  t_out  sg       cost  peak_bid   tag   ex
+0  2024-11-18  1140   1293   1  -9.240274       0.0  base  mid
+1  2024-11-19  1140   1770  -1  -9.442843       0.0  base  mid
+2  2024-11-22   960   1483  -1  25.088915       0.0  base  mid
+buy time theirs minus mine, minutes {'count': 359.0, 'mean': 3.1, 'std': 14.7, 'min': -113.0, '25%': 0.0, '50%': 0.0, '75%': 4.0, 'max': 79.0}
+same side, same minute 204 theirs 1.25 mine mid 1.12 real 0.12 link 0.88 | theirs without best 5 0.1
+same side, later/earlier 130 theirs 1.37 mine mid -3.09 real -2.31 link 0.48 | theirs without best 5 0.12
+other side 25 theirs 2.17 mine mid 5.72 real 8.65 link 0.22 | theirs without best 5 -1.72
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\loss30\agents\28_work\e3.py", line 17, in <module>
+    for ts,*v in con.execute("select ts,o,h,l,c from bars where kind='opt' and expiry=? and strike=? and right=? and interval='1minute' and ts between ? and ?",(e,x.K,'call' if x.sg>0 else 'put',x.day+" 09:15",x.day+" 15:30")):
+                                                                                                                                                                   ^^^
+AttributeError: 'Pandas' object has no attribute 'K'
+[waited 0 s, ran 5 s, 106 MB]
+same side, same minute 204 theirs 1.25 mine mid 1.12 real 0.12 link 0.88 | theirs without best 5 0.1
+same side, later/earlier 130 theirs 1.37 mine mid -3.09 real -2.31 link 0.48 | theirs without best 5 0.12
+other side 25 theirs 2.17 mine mid 5.72 real 8.65 link 0.22 | theirs without best 5 -1.72
+THEIR signals 360 {'theirs': 1.42, 'mid': 1.48, 'live': -0.19, 'br': 0.06} halves live -0.82 0.43 lost 152 link 0.93
+{0: 360} {'e0': nan, 'en': 161.15}
+theirs - mine on their signals: mean -0.06 top 5 days             day  theirs   mid  live    br  e0     en  sec     d
+157  2025-09-15    12.3 -10.5   6.9  -3.7 NaN   89.6    0  22.8
+258  2026-04-09    18.4 -10.5  -4.4   9.3 NaN  249.2    0  28.9
+182  2025-11-10    23.4 -10.9  16.3  19.5 NaN   94.0    0  34.3
+213  2026-01-05    24.5 -10.5   1.5 -10.5 NaN   83.3    0  35.1
+334  2026-08-31    47.0 -10.5 -10.5 -10.5 NaN  105.7    0  57.5
+[waited 0 s, ran 8 s, 109 MB]

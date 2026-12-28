@@ -1,0 +1,73 @@
+{
+ "tag": "hook1",
+ "args": {
+  "frames": 30,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "hook": true,
+  "busy": false,
+  "tag": "hook1",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:19:31",
+ "worker_pid": 14480,
+ "shm": "wnsm_8fa31a1e",
+ "startup": {
+  "wall_s": 8.21,
+  "cpu_s": 7.58,
+  "rss_mb": 78.3,
+  "threads": 7,
+  "nice": "16384",
+  "cmdline": [
+   "-B",
+   "-m",
+   "research.audits.doc210.live_worker",
+   "wnsm_8fa31a1e"
+  ],
+  "n_procs": 2
+ },
+ "first_frame": {
+  "wall_s": 0.02,
+  "cpu_s": 0.3,
+  "rss_mb": 210.2
+ },
+ "paced": {
+  "frames": 30,
+  "rate_hz": 10.0,
+  "send_wall_s": 2.91,
+  "drain_wall_s": 2.93,
+  "worker_cpu_s": 0.375,
+  "cpu_ms_per_frame": 12.5,
+  "cpu_pct_of_one_core": 12.8,
+  "peak_backlog_frames": 1,
+  "rss_mb": 211.5,
+  "paused": false,
+  "sender_ms_median": 0.7689,
+  "sender_ms_max": 1.5416
+ },
+ "final": {
+  "sent": 31,
+  "consumed": 31,
+  "fault": 0,
+  "paused": false,
+  "detail": "",
+  "logs": [],
+  "rss_mb": 211.5,
+  "total_cpu_s": 8.25,
+  "io": {
+   "read_count": 1549,
+   "write_count": 72,
+   "read_bytes": 15674628,
+   "write_bytes": 173314,
+   "other_count": 37809,
+   "other_bytes": 927224
+  },
+  "threads": 7
+ },
+ "close": {
+  "wall_s": 0.62,
+  "returncode": 0
+ }
+}

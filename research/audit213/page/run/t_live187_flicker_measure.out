@@ -1,0 +1,1 @@
+usage: node tests/live187_flicker_measure.cjs <day.jsonl> [until]

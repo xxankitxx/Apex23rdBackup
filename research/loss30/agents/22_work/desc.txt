@@ -1,0 +1,69 @@
+== ALL FAMILIES
+after a win                                          n  5756 lost   58% avg -0.43 vs own avg -0.08 (-0.28 to +0.13) days 45
+after a loss                                         n  8301 lost   60% avg -0.34 vs own avg +0.05 (-0.16 to +0.24) days 45
+after a straight loss                                n  4371 lost   62% avg -0.55 vs own avg -0.10 (-0.22 to +0.01) days 45
+after another kind of loss                           n  3930 lost   58% avg -0.11 vs own avg +0.21 (-0.16 to +0.56) days 45
+after two losses                                     n  4979 lost   61% avg -0.40 vs own avg -0.00 (-0.23 to +0.22) days 45
+same day, after a win                                n  5401 lost   58% avg -0.50 vs own avg -0.12 (-0.34 to +0.11) days 45
+same day, after a straight loss                      n  4236 lost   62% avg -0.53 vs own avg -0.08 (-0.19 to +0.04) days 45
+same day, after two losses                           n  4728 lost   61% avg -0.38 vs own avg +0.04 (-0.20 to +0.26) days 45
+first trade of the day                               n   802 lost   56% avg +0.10 vs own avg +0.06 (-0.64 to +0.80) days 46
+second                                               n   657 lost   58% avg -0.29 vs own avg -0.16 (-1.00 to +0.70) days 45
+third or later                                       n 12624 lost   59% avg -0.40 vs own avg +0.00 (-0.14 to +0.16) days 45
+== FOUR
+after a win                                          n   170 lost   49% avg +1.68 vs own avg +0.00 (-2.09 to +2.29) days 42
+after a loss                                         n   177 lost   52% avg +1.73 vs own avg +0.12 (-2.56 to +3.21) days 39
+after a straight loss                                n    34 lost   47% avg +3.07 vs own avg +1.68 (-4.01 to +9.29) days 19
+after another kind of loss                           n   143 lost   53% avg +1.41 vs own avg -0.25 (-2.65 to +2.50) days 37
+after two losses                                     n    90 lost   53% avg -0.81 vs own avg -2.31 (-5.09 to +1.26) days 31
+same day, after a win                                n   108 lost   55% avg +0.88 vs own avg -0.71 (-4.04 to +3.39) days 32
+same day, after a straight loss                      n    28 lost   43% avg +5.75 vs own avg +4.24 (-2.79 to +13.79) days 17
+same day, after two losses                           n    61 lost   56% avg -1.72 vs own avg -3.18 (-6.28 to +1.73) days 23
+first trade of the day                               n   121 lost   45% avg +2.00 vs own avg +0.31 (-1.50 to +2.15) days 46
+second                                               n    67 lost   51% avg +2.43 vs own avg +0.73 (-2.56 to +4.21) days 35
+third or later                                       n   163 lost   56% avg +1.04 vs own avg -0.53 (-3.10 to +2.74) days 28
+== PAIR
+after a win                                          n    80 lost   44% avg +2.17 vs own avg -0.34 (-2.17 to +1.39) days 40
+after a loss                                         n    68 lost   47% avg +3.29 vs own avg +0.78 (-1.48 to +3.12) days 35
+after a straight loss                                n     9 lost   33% avg +5.53 vs own avg +2.61 (-0.64 to +5.99) days 8
+after another kind of loss                           n    59 lost   49% avg +2.95 vs own avg +0.50 (-2.08 to +3.21) days 33
+after two losses                                     n    31 lost   45% avg +3.76 vs own avg +1.35 (-2.31 to +5.78) days 22
+same day, after a win                                n    34 lost   56% avg -0.35 vs own avg -3.15 (-6.51 to +0.44) days 24
+same day, after a straight loss                      n     8 lost   38% avg +6.02 vs own avg +3.10 (-0.66 to +6.91) days 7
+same day, after two losses                           n    15 lost   33% avg +6.77 vs own avg +4.01 (-1.02 to +11.17) days 12
+first trade of the day                               n    78 lost   44% avg +2.49 vs own avg +0.26 (-1.81 to +2.37) days 46
+second                                               n    33 lost   55% avg +1.35 vs own avg -1.31 (-4.56 to +2.00) days 27
+third or later                                       n    39 lost   44% avg +3.50 vs own avg +0.59 (-1.78 to +3.34) days 20
+== ALL FAMILIES
+this side has won less than the other today          n  6446 lost   60% avg -0.45 vs own avg -0.07 (-0.41 to +0.26) days 45
+this side has won more                               n  7400 lost   59% avg -0.32 vs own avg +0.05 (-0.19 to +0.30) days 45
+last 60 min: less                                    n  6483 lost   59% avg -0.35 vs own avg +0.04 (-0.19 to +0.27) days 45
+last 60 min: more                                    n  7310 lost   59% avg -0.41 vs own avg -0.05 (-0.29 to +0.19) days 45
+0-1 families hold this side now                      n  6917 lost   58% avg -0.44 vs own avg -0.07 (-0.24 to +0.11) days 46
+6+ hold this side now                                n   647 lost   59% avg +0.20 vs own avg +0.56 (-0.12 to +1.13) days 35
+more hold the other side now                         n  4804 lost   59% avg -0.46 vs own avg -0.06 (-0.21 to +0.10) days 45
+== FOUR
+this side has won less than the other today          n   132 lost   53% avg +2.73 vs own avg +0.98 (-1.42 to +3.45) days 34
+this side has won more                               n   199 lost   50% avg +0.91 vs own avg -0.69 (-2.54 to +1.27) days 45
+last 60 min: less                                    n   122 lost   49% avg +2.55 vs own avg +0.87 (-1.39 to +3.21) days 33
+last 60 min: more                                    n   207 lost   52% avg +1.09 vs own avg -0.56 (-2.61 to +1.65) days 43
+0-1 families hold this side now                      n   152 lost   53% avg +0.39 vs own avg -1.41 (-3.41 to +0.55) days 42
+6+ hold this side now                                n    19 lost   58% avg +5.98 vs own avg +4.87 (-4.06 to +14.82) days 11
+more hold the other side now                         n    78 lost   49% avg +1.07 vs own avg -0.91 (-2.68 to +0.84) days 33
+== PAIR
+this side has won less than the other today          n    50 lost   44% avg +4.16 vs own avg +1.51 (-1.21 to +3.90) days 23
+this side has won more                               n    91 lost   46% avg +1.79 vs own avg -0.61 (-2.47 to +1.24) days 44
+last 60 min: less                                    n    42 lost   36% avg +6.00 vs own avg +3.40 (+0.35 to +6.40) days 23
+last 60 min: more                                    n    98 lost   50% avg +0.99 vs own avg -1.46 (-3.00 to +0.10) days 43
+0-1 families hold this side now                      n    74 lost   50% avg +1.20 vs own avg -1.47 (-3.78 to +0.80) days 36
+6+ hold this side now                                n     5 lost   60% avg -3.16 vs own avg -5.11 (-12.81 to +2.79) days 5
+more hold the other side now                         n    42 lost   43% avg +2.83 vs own avg -0.05 (-2.37 to +2.32) days 25
+rank of books over the last 1 days against today: +0.155 on 45 days; days shuffled +0.110 (+0.046 to +0.177)
+rank of books over the last 3 days against today: +0.157 on 43 days; days shuffled +0.153 (+0.095 to +0.219)
+rank of books over the last 5 days against today: +0.164 on 41 days; days shuffled +0.166 (+0.105 to +0.224)
+rank of books over the last 10 days against today: +0.231 on 36 days; days shuffled +0.188 (+0.130 to +0.255)
+rank of books over the last 20 days against today: +0.190 on 26 days; days shuffled +0.219 (+0.138 to +0.295)
+hindsight: best single book of FAM over 46 days [(np.float64(7.74), 'c20_9y'), (np.float64(5.57), 'apex_edge'), (np.float64(3.14), 'sq_expand'), (np.float64(1.86), 'orb_right'), (np.float64(1.12), 'orbfade'), (np.float64(0.73), 'rev_fbreak')]
+hindsight: each day best book 53.2
+avg of all awake -4.97
+[waited 76 s, ran 171 s, 390 MB]

@@ -1,0 +1,30 @@
+28 Dec: audit of the work of 26-28 Dec (docs 198-213), proven mends, both new live extras off unless asked for
+
+What the live account buys and sells is unchanged (rules check: ALL MATCH).
+
+Off unless the owner asks for them, one environment value each:
+- the 24-book comparison "Shadow 24" (APEX_SHADOW24=1). It was on by default for today's live session.
+- the raised thread level for the engine and the feed (APEX_THREAD_BOOST=1). Also on by default before.
+Neither has run in a live session.
+
+Mended:
+- the hand-off to the comparison is inside the engine's own pass time (loop_ms)
+- the comparison no longer ends itself while its worker is still loading (5 to 150 s on a busy laptop)
+- a report file held by a virus scan no longer ends the comparison; the worker prints one plain line when it
+  stops, removes its private settings folder, and a slow stop cannot raise at the close
+- /shadow-24: plain words when switched off, no endless reload, nothing under 12 px
+- the start prints "py -3.13 run_apex.py ..." and its heavy-jobs warning leaves out the system's own worker
+- observer day file limit 128 -> 192 MiB (rows grew 45 % on 26 Dec)
+- page: "15m put below" under a CALL while waiting, "No rules buy/sell" fit their column, "signal price" on the
+  session panel, "Live books" label; the page generators reproduce the installed page again
+- four test patterns tightened; comments made true; two stray files removed
+- new tests: tests/test_mends_28dec.py, tests/mends_28dec.cjs, one case in research/audits/doc210
+
+Not changed, the owner decides: the new six-row grade rule of 26 Dec and its blinking words, the switch
+LEVEL_HISTORY_REPAIR turned on, the wider AVWAP chart rule. Full record: docs/214.
+
+Also in this commit: docs 203-214, research/audits/doc203, doc205, doc210, doc213 and the audit reports in
+research/audit213. One Python test that still expected Saturday's old page words was brought up to date.
+The secrets folder stays out of this repository, as its own README and ignore list say.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

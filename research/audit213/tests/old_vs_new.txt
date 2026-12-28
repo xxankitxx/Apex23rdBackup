@@ -1,0 +1,57 @@
+FAIL old tests/dashboard_169.cjs (from research/ui30/break/K2/root): 0 failing case lines
+     AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+FAIL old tests/doc194_missing_cases_25dec.cjs (from research/ui30/break/K2/root): 2 failing case lines
+     FAIL 7 the AVWAP wait and the six-row grade: held back with ANCHOR_BLOCKS_GRADE true, judged on the points with false | Expected values to be strictly deep-equal:
+     FAIL 25 26 35 the comparison books of the same trade stay through a pause, dated; a sale takes them away | The input did not match the regular expression /^<span>Conductor books · (no trade on|waiting for data)<\/span>$/. Input:
+FAIL old tests/giveback_195.cjs (from research/ui30/break/K2/root): 3 failing case lines
+     FAILED 14 giveback cases
+     FAIL the live card: the trade in its money line, the day in the line of the day, never in one sentence
+     FAIL a fall larger than the best is ALL, never more than the gain (23 Dec 10:22: best +14,987, result −10,194)
+PASS old tests/health_card_25dec.cjs (from research/ui30/break/K2/root): 0 failing case lines
+FAIL old tests/ideas182_model.cjs (from research/audit186/B/fix): 1 failing case lines
+     FAIL fill, exit-decision and close readings are written once and never replaced
+FAIL old tests/ideas184_accounts.cjs (from research/ui30/break/K2/root): 9 failing case lines
+     FAIL worked example: every surface shows ONE LOSS of ₹1,576.25, and the rule price +₹5,850 beside it
+     FAIL a put mirrors the call: same account figures, same colours
+     FAIL an older session / a source book row is drawn exactly as before (rule prices, no account wording)
+     FAIL buy fallback (top quote): the leg is named and the cash is marked estimated
+     FAIL sale fallback (top quote) and sale with no quote are named separately
+     FAIL an unpriced purchase is named too, and an unknown result stays "—" with no colour
+     FAIL an account holding a position bought at the top quote says so on its card
+     FAIL held position: the rule-price figure is labelled, the account line and the header use the price paid
+     FAILED
+PASS old tests/ideas184_levels.cjs (from research/audit186/B/fix): 0 failing case lines
+FAIL old tests/ideas184_model.cjs (from research/ui30/break/K2/root): 1 failing case lines
+     FAIL H-01 a pending exit, an armed Pressure exit, a stale mark and the price basis are each said as they are published
+FAIL old tests/ideas184_surfaces.cjs (from research/ui30/break/K2/root): 1 failing case lines
+     FAIL voice card: a true-fill day shows the loss count and money after charges, rule figure beside it
+FAIL old tests/ideas186_accounts.cjs (from research/ui30/break/K2/root): 3 failing case lines
+     FAIL A1: an open account figure says it is valued at the last price, not the bid
+     FAIL A7: an account whose cash is unknown shows "—" with no colour and no bar
+     FAILED
+FAIL old tests/ideas186_model.cjs (from research/ui30/break/K2/root): 3 failing case lines
+     ✖ B3 a restored record without a split needs a grade its net and coverage allow (51.6197ms)
+     ✖ failing tests:
+     ✖ B3 a restored record without a split needs a grade its net and coverage allow (51.6197ms)
+FAIL old tests/js/lab_payload_contract_test.js (from research/ui30/break/mend_page/root): 0 failing case lines
+     AssertionError [ERR_ASSERTION]: held: the held what-if is not first
+FAIL old tests/live187_panel.cjs (from research/ui30/break/K2/root): 1 failing case lines
+     FAIL the size pill follows the score’s own size check: a fresh bid when the sale sweeps the visible bids
+FAIL old tests/live_view_25dec.cjs (from research/ui30/break/K2/root): 1 failing case lines
+     FAIL the shape of view_example.json, and the points shown add up exactly to the total shown · ENOENT: no such file or directory, open 'D:\ApexOptions\research\audit213\tests\old\research\ui30\build\view_example.json'
+PASS old tests/mend_25dec.cjs (from research/ui30/break/mend_card2/copy): 0 failing case lines
+FAIL old tests/mend_page2_25dec.cjs (from research/ui30/break/mend_page/root): 5 failing case lines
+     FAIL rows 35 105 177 flat: the strip keeps its place and says "no trade on" in one line; nothing of the sold trade stays and nothing passes as verified · Expected values to be strictly equal: + actual - expected  + '<span>Live books · no trade on</span>' - '<s
+     FAIL rows 35 105 177 held but not comparable (data pause, closed, another account): one line "not compared now"; before any data "waiting for data" · {"blackout":{"on":true}} + actual - expected  + '<span>Live books · not compared now</span>' - '<span>Conducto
+     FAIL rows 35 105 177 a pause never marks the one line as "PAUSED · as last read"; the kept comparison of the same purchase still is · Expected values to be strictly equal: + actual - expected  + '<span>Live books · no trade on</span>' - '<span>Conductor books 
+     FAIL row 62 a comparison that cannot be made says why, in the strip · Expected values to be strictly equal: + actual - expected  + '<span>Live books · unavailable: the list is for another trade</span>' - '<span>Conductor books · unavailable: the list is for an
+     FAIL panel 175 the row "if Nifty moves": what the held option gains or loses against its bid now in 5 minutes, for each move; one line when no trade is on · The input did not match the regular expression /25150 CE \(100 units\).*bid now \(₹241\.65\).*charges a
+PASS old tests/observer187.cjs (from research/ui30/break/K2/root): 0 failing case lines
+PASS old tests/observer_24dec.cjs (from research/ui30/break/K2/root): 0 failing case lines
+FAIL old tests/page188_cost.cjs (from research/ui30/break/K2/root): 1 failing case lines
+     FAIL without basis "pair" the net card is the old one · The input did not match the regular expression /Historical net win · top quotes/. Input:
+FAIL old tests/peer171.cjs (from research/ui30/break/K2/root): 0 failing case lines
+     trial_summit CE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+     trial_summit PE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+     trial_plan_pressure CE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+PASS old tests/trade_view_25dec.cjs (from research/ui30/break/K2/root): 0 failing case lines

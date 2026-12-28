@@ -1,0 +1,50 @@
+
+ LIVE OR trades 40 floor sold 6 losers helped 5 67 winners cut 1 -16 net per OR trade +1.26 | extra Pullback trades 1 sum +1 gone 0 0
+biggest cuts [(-16.079744834322007, '2026-11-27', '10:25:17', 18.7, 2.6), (12.511308598538278, '2026-12-21', '10:09:48', -11.1, 1.4), (12.779303074311526, '2026-12-01', '10:01:58', -10.8, 2.0), (12.824333456042552, '2026-12-23', '10:22:22', -10.4, 2.4), (13.159483126841081, '2026-11-20', '10:37:47', -11.9, 1.2), (15.394359988739506, '2026-11-23', '10:51:49', -12.5, 2.9)]
+biggest saves [(12.779303074311526, '2026-12-01', '10:01:58', -10.8, 2.0), (12.824333456042552, '2026-12-23', '10:22:22', -10.4, 2.4), (13.159483126841081, '2026-11-20', '10:37:47', -11.9, 1.2), (15.394359988739506, '2026-11-23', '10:51:49', -12.5, 2.9)]
+[(-16.079744834322007, '2026-11-27', '10:25:17', 18.7, 2.6), (12.511308598538278, '2026-12-21', '10:09:48', -11.1, 1.4), (12.779303074311526, '2026-12-01', '10:01:58', -10.8, 2.0), (12.824333456042552, '2026-12-23', '10:22:22', -10.4, 2.4), (13.159483126841081, '2026-11-20', '10:37:47', -11.9, 1.2), (15.394359988739506, '2026-11-23', '10:51:49', -12.5, 2.9)] [('2026-12-23', ('P', '10:47:55'), 1.4)] []
+day change mean 1552 sd 6034;  OR trades per session 1.00
+  20 sessions (~20 OR trades, 3 floor sales): money ahead 86%, 90% range -10,589 to +78,321; losing days fewer 79% same 21% more 0%
+  40 sessions (~40 OR trades, 6 floor sales): money ahead 95%, 90% range +917 to +128,282; losing days fewer 96% same 4% more 0%
+  80 sessions (~80 OR trades, 12 floor sales): money ahead 99%, 90% range +40,268 to +214,715; losing days fewer 100% same 0% more 0%
+  160 sessions (~160 OR trades, 24 floor sales): money ahead 100%, 90% range +127,374 to +377,924; losing days fewer 100% same 0% more 0%
+  250 sessions (~250 OR trades, 38 floor sales): money ahead 100%, 90% range +235,008 to +549,603; losing days fewer 100% same 0% more 0%
+  sessions to show Rs 500 a day, 80 in 100, 1 in 20 false: 901
+  sessions to show Rs 1000 a day, 80 in 100, 1 in 20 false: 225
+  sessions to show Rs 1500 a day, 80 in 100, 1 in 20 false: 100
+  sessions to show Rs 2000 a day, 80 in 100, 1 in 20 false: 56
+without best 5 day changes -16017 without worst 5 78095
+
+ TWO YEARS OR trades 542 floor sold 125 losers helped 65 811 winners cut 60 -781 net per OR trade +0.06 | extra Pullback trades 11 sum -82 gone 0 0
+biggest cuts [(np.float64(-50.86444615803871), '2026-01-05', 16513, np.float64(53.4), 2.5), (-35.75043291629122, '2025-03-24', 2704, 38.2, 2.5), (-28.228067808176068, '2025-01-21', 2707, 30.7, 2.5), (-26.822733720345155, '2026-01-08', 3315, 29.3, 2.5), (-26.01106254620712, '2026-09-01', 5763, 28.5, 2.5), (-24.97075077873846, '2025-12-31', 4595, 27.4, 2.5), (-23.53565024902874, '2025-10-16', 4295, 26.0, 2.5), (-22.939029922536534, '2025-12-09', 10287, 25.4, 2.5)]
+biggest saves [(15.334848515536661, '2025-04-04', 2751, -12.8, 2.5), (15.454610013521725, '2026-02-03', 3060, -13.0, 2.5), (16.95738331842719, '2025-04-02', 5804, -15.4, 1.5), (18.076353232021372, '2026-04-28', 11785, -15.9, 2.2)]
+day change mean -70 sd 6728;  OR trades per session 1.15
+  20 sessions (~23 OR trades, 5 floor sales): money ahead 51%, 90% range -53,816 to +44,397; losing days fewer 21% same 48% more 31%
+  40 sessions (~46 OR trades, 11 floor sales): money ahead 49%, 90% range -73,850 to +64,317; losing days fewer 27% same 33% more 40%
+  80 sessions (~92 OR trades, 21 floor sales): money ahead 47%, 90% range -107,579 to +88,669; losing days fewer 29% same 21% more 50%
+  160 sessions (~184 OR trades, 42 floor sales): money ahead 46%, 90% range -152,649 to +124,595; losing days fewer 28% same 15% more 58%
+  250 sessions (~288 OR trades, 66 floor sales): money ahead 44%, 90% range -194,686 to +154,865; losing days fewer 26% same 11% more 63%
+  sessions to show Rs 500 a day, 80 in 100, 1 in 20 false: 1120
+  sessions to show Rs 1000 a day, 80 in 100, 1 in 20 false: 280
+  sessions to show Rs 1500 a day, 80 in 100, 1 in 20 false: 124
+  sessions to show Rs 2000 a day, 80 in 100, 1 in 20 false: 70
+without best 5 day changes -130151 without worst 5 132287
+late: OR trades the account had and would refuse 79 lost 52 avg -3.46
+40-session stretches 432 as good as live +62,079: 0.04398148148148148 losing days 3 fewer or better 0.0
+2024H2 31 L1 money -1039 losing days 2 | late money -37564
+2025H1 122 L1 money 53616 losing days 1 | late money 132401
+2025H2 123 L1 money 9495 losing days 0 | late money 4041
+2026H1 119 L1 money -39863 losing days -3 | late money 108568
+2026H2 76 L1 money -55058 losing days 3 | late money 25899
+rec 45 today lost 79 / 168 losing days 18 sum 386307 change 0
+rec 45 10/3 lost 75 / 169 losing days 18 sum 407503 change 21196
+rec 45 8/3 lost 73 / 169 losing days 19 sum 377359 change -8948
+rec 45 12/3 lost 76 / 169 losing days 17 sum 398149 change 11842
+rec 45 late lost 72 / 155 losing days 15 sum 392241 change 5934
+rec 45 10/3+late lost 71 / 156 losing days 16 sum 365354 change -20953
+deg 45 today lost 89 / 173 losing days 21 sum 237026 change 0
+deg 45 10/3 lost 86 / 175 losing days 22 sum 260888 change 23862
+deg 45 8/3 lost 83 / 175 losing days 22 sum 232854 change -4171
+deg 45 12/3 lost 86 / 175 losing days 22 sum 261030 change 24005
+deg 45 late lost 83 / 160 losing days 19 sum 226100 change -10926
+deg 45 10/3+late lost 81 / 161 losing days 20 sum 218475 change -18551

@@ -98,6 +98,16 @@ if(require.main===module){
   delete partial.anchors.swings.rows['25000|CE'].timing;
   close(points(partial),14);assert.equal(read(partial).pending,true);
   assert.equal(read(partial,'CE',s,24950).pending,false);
+  const directed=observer(s), pair=directed.anchors.swings.rows;
+  pair['25000|PE'].timing.follow=null;
+  pair['25000|CE'].timing.latest=null;
+  close(points(directed),15);
+  close(points(directed,'PE'),-15);
+  assert.equal(read(directed).pending,false);
+  pair['25000|PE'].timing.prior=null;
+  close(points(directed),14);
+  close(read(directed).quality,14/15);
+  assert.equal(read(directed).pending,true);
   for(const field of ['latest','prior','bounce','follow']){
     const b=observer(s);
     b.anchors.swings.rows[['latest','prior'].includes(field)?'25000|PE':'25000|CE'].timing[field]=false;

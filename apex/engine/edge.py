@@ -73,7 +73,17 @@ def snapshot(eng, snap, spot, fut):
         out["iv_chg5"] = _r(eng.iv_change(300), 2)
     imp = getattr(eng, "impulse", None)
     if imp is not None and len(imp.samples) > 60:
-        xs = [p for t, p in imp.samples if t >= imp.samples[-1][0] - 900]
+        # Both measurements use the same trusted samples. Keep the original
+        # inclusive cutoff and the first observed print after each 60 s gap.
+        end = imp.samples[-1][0]
+        cutoff, nxt = end - 900, end - 1800
+        xs, bars = [], []
+        for t, px in imp.samples:
+            if t >= cutoff:
+                xs.append(px)
+            if t >= nxt:
+                bars.append(px)
+                nxt = t + 60.0
         if len(xs) > 300:
             r = np.diff(np.log(np.asarray(xs, dtype=float)))
             rv = float(np.std(r)) * math.sqrt(252 * 22500) * 100   # convention: 252 days x 22,500 s per session
@@ -82,7 +92,7 @@ def snapshot(eng, snap, spot, fut):
                 out["rv15"] = _r(rv, 2)
                 if out["iv_atm"]:
                     out["iv_rv"] = _r(out["iv_atm"] / rv, 2)
-        out["v_min30"] = _r(var_per_min(imp.samples, 1800), 3)
+        out["v_min30"] = _r(_bar_variance(bars, 5), 3)
     pv = getattr(eng, "_pb_view", None) or {}
     if pv.get("ok") and sp is not None and pv.get("rng"):
         out["imp_rng"] = _r(pv["rng"], 1)
@@ -115,6 +125,10 @@ def var_per_min(samples, window_s=1800, min_bars=5):
         if t >= nxt:
             bars.append(p)
             nxt = t + 60.0
+    return _bar_variance(bars, min_bars)
+
+
+def _bar_variance(bars, min_bars):
     if len(bars) < min_bars + 1:
         return None
     d = np.diff(np.asarray(bars, dtype=float))

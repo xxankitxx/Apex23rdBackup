@@ -1,0 +1,9 @@
+process class at start: 32
+1 no launch mode set (a test, a replay): level before 0, inside 0, after 0 | said []
+2 live, process class NORMAL: level before 0, inside 0, after 0 | said ['WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL']
+   ensure_live_priority -> 32768 ['WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL', 'apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS']
+3 live, ABOVE_NORMAL, switch unset (the normal launch): level before 0, inside 2, after 0 | said ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+4 same, role websocket: level before 0, inside 2, after 0 | said ['websocket scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+5 live, APEX_THREAD_BOOST=0: level before 0, inside 0, after 0 | said ['engine scheduling unchanged by request']
+6 live, APEX_THREAD_BOOST=1: level before 0, inside 2, after 0 | said ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+logical CPUs allowed: 16

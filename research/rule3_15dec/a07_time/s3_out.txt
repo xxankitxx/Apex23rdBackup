@@ -1,0 +1,335 @@
+477
+
+== base (3)
+four, no rule                                L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+rule3 side 60                                L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+rule3 either 60                              L  86/211 all     63.60 cr live   2.54 L f18    41.71 L l18    1.47 cr nobig   5.26 cr costs   1.58 cr fall  -53.2 +17/-15 ref L29 W24 maxW 63.4
+ chosen on first 18: rule3 side 60 -> last18 3.11 cr (rank 1 of 3)
+ chosen on last 18 : rule3 side 60 -> first18 46.58 L (rank 1 of 3)
+
+== window_signal (21)
+on only for signals 9.25-10                  L 113/255 all     39.44 cr live   2.83 L f18    30.10 L l18    1.28 cr nobig   74.71 L costs   1.53 cr fall  -61.1 +10/-3 ref L2 W0 maxW -5.6
+on only for signals 9.25-11                  L 108/248 all     82.69 cr live   2.47 L f18    41.28 L l18    1.95 cr nobig   1.57 cr costs   1.78 cr fall  -60.9 +11/-3 ref L5 W3 maxW 7.0
+on only for signals 9.25-12                  L 107/249 all    157.56 cr live   4.01 L f18    47.46 L l18    3.24 cr nobig   2.98 cr costs   1.97 cr fall  -60.9 +14/-3 ref L7 W3 maxW 7.0
+on only for signals 9.25-13                  L 102/242 all    232.72 cr live   3.95 L f18    64.54 L l18    3.51 cr nobig   4.41 cr costs   2.05 cr fall  -61.3 +21/-7 ref L11 W4 maxW 7.0
+on only for signals 9.25-14                  L 101/240 all    158.18 cr live   4.05 L f18    43.55 L l18    3.54 cr nobig   2.98 cr costs   1.94 cr fall  -61.3 +20/-8 ref L12 W5 maxW 48.3
+on only for signals 9.25-15.5                L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+on only for signals 10-11                    L 110/250 all     71.12 cr live   2.47 L f18    35.50 L l18    1.95 cr nobig   1.35 cr costs   1.72 cr fall  -60.9 +13/-3 ref L3 W3 maxW 7.0
+on only for signals 10-12                    L 109/251 all    135.55 cr live   4.01 L f18    40.83 L l18    3.24 cr nobig   2.60 cr costs   1.93 cr fall  -60.9 +14/-3 ref L5 W3 maxW 7.0
+on only for signals 10-13                    L 104/244 all    200.29 cr live   3.95 L f18    55.55 L l18    3.51 cr nobig   3.76 cr costs   2.01 cr fall  -61.3 +21/-7 ref L9 W4 maxW 7.0
+on only for signals 10-14                    L 103/242 all    136.05 cr live   4.05 L f18    37.46 L l18    3.54 cr nobig   2.58 cr costs   1.89 cr fall  -61.3 +20/-8 ref L10 W5 maxW 48.3
+on only for signals 10-15.5                  L 103/241 all    127.99 cr live   3.57 L f18    40.04 L l18    3.11 cr nobig   2.43 cr costs   1.86 cr fall  -61.3 +20/-8 ref L11 W6 maxW 48.3
+on only for signals 11-12                    L 112/254 all     57.96 cr live   4.52 L f18    29.77 L l18    1.90 cr nobig   1.09 cr costs   1.66 cr fall  -61.5 +13/-4 ref L3 W1 maxW 11.9
+on only for signals 11-13                    L 107/247 all     85.55 cr live   4.44 L f18    40.44 L l18    2.06 cr nobig   1.59 cr costs   1.77 cr fall  -61.3 +19/-10 ref L7 W2 maxW 11.9
+on only for signals 11-14                    L 106/245 all     58.17 cr live   4.44 L f18    27.31 L l18    2.07 cr nobig   1.09 cr costs   1.57 cr fall  -69.2 +16/-10 ref L8 W3 maxW 48.3
+on only for signals 11-15.5                  L 106/244 all     54.68 cr live   3.91 L f18    29.18 L l18    1.82 cr nobig   1.03 cr costs   1.55 cr fall  -69.3 +15/-12 ref L9 W4 maxW 48.3
+on only for signals 12-13                    L 110/250 all     50.13 cr live   2.80 L f18    35.22 L l18    1.39 cr nobig   93.04 L costs   1.61 cr fall  -61.3 +17/-8 ref L4 W1 maxW 1.5
+on only for signals 12-14                    L 110/249 all     33.83 cr live   2.80 L f18    23.78 L l18    1.39 cr nobig   63.04 L costs   1.38 cr fall  -73.2 +15/-8 ref L4 W2 maxW 48.3
+on only for signals 12-15.5                  L 110/247 all     30.83 cr live   2.28 L f18    25.42 L l18    1.18 cr nobig   58.04 L costs   1.35 cr fall  -73.2 +19/-9 ref L5 W4 maxW 48.3
+on only for signals 13-14                    L 114/255 all     26.44 cr live   2.67 L f18    21.52 L l18    1.20 cr nobig   49.66 L costs   1.26 cr fall  -77.4 +17/-5 ref L1 W2 maxW 48.3
+on only for signals 13-15.5                  L 114/253 all     22.53 cr live   2.17 L f18    21.52 L l18    1.03 cr nobig   42.26 L costs   1.23 cr fall  -77.4 +17/-8 ref L1 W4 maxW 48.3
+on only for signals 14-15.5                  L 115/255 all     32.73 cr live   2.30 L f18    29.31 L l18    1.09 cr nobig   62.41 L costs   1.41 cr fall  -66.5 +17/-7 ref L1 W2 maxW 13.7
+ chosen on first 18: on only for signals 9.25-13 -> last18 3.51 cr (rank 3 of 21)
+ chosen on last 18 : on only for signals 9.25-14 -> first18 43.55 L (rank 5 of 21)
+
+== window_loss (21)
+on only for losses booked 9.25-10            L 108/250 all     72.23 cr live   2.83 L f18    41.28 L l18    1.71 cr nobig   1.37 cr costs   1.73 cr fall  -60.9 +12/-2 ref L5 W0 maxW -5.6
+on only for losses booked 9.25-11            L 108/250 all    137.03 cr live   4.01 L f18    41.28 L l18    3.24 cr nobig   2.60 cr costs   1.93 cr fall  -60.9 +12/-3 ref L6 W3 maxW 7.0
+on only for losses booked 9.25-12            L 105/247 all    208.04 cr live   4.01 L f18    56.21 L l18    3.60 cr nobig   3.90 cr costs   2.04 cr fall  -60.9 +14/-3 ref L9 W3 maxW 7.0
+on only for losses booked 9.25-13            L 101/240 all    158.18 cr live   4.05 L f18    43.55 L l18    3.54 cr nobig   2.98 cr costs   1.94 cr fall  -61.3 +20/-8 ref L12 W5 maxW 48.3
+on only for losses booked 9.25-14            L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+on only for losses booked 9.25-15.5          L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+on only for losses booked 10-11              L 112/255 all    157.40 cr live   4.01 L f18    49.44 L l18    3.11 cr nobig   2.98 cr costs   1.97 cr fall  -62.1 +11/-2 ref L6 W4 maxW 14.2
+on only for losses booked 10-12              L 109/252 all    238.98 cr live   4.01 L f18    67.33 L l18    3.45 cr nobig   4.49 cr costs   2.10 cr fall  -60.9 +14/-3 ref L9 W4 maxW 14.2
+on only for losses booked 10-13              L 105/245 all    181.74 cr live   4.05 L f18    52.16 L l18    3.39 cr nobig   3.43 cr costs   2.00 cr fall  -61.3 +19/-8 ref L12 W6 maxW 48.3
+on only for losses booked 10-14              L 105/244 all    170.84 cr live   3.57 L f18    55.75 L l18    2.98 cr nobig   3.27 cr costs   1.97 cr fall  -61.3 +20/-9 ref L13 W7 maxW 48.3
+on only for losses booked 10-15.5            L 105/244 all    170.84 cr live   3.57 L f18    55.75 L l18    2.98 cr nobig   3.27 cr costs   1.97 cr fall  -61.3 +20/-9 ref L13 W7 maxW 48.3
+on only for losses booked 11-12              L 112/254 all     51.50 cr live   2.83 L f18    35.25 L l18    1.42 cr nobig   95.52 L costs   1.64 cr fall  -60.9 +12/-3 ref L3 W0 maxW -10.3
+on only for losses booked 11-13              L 109/248 all     38.86 cr live   2.80 L f18    27.31 L l18    1.39 cr nobig   72.74 L costs   1.46 cr fall  -69.2 +17/-9 ref L5 W2 maxW 48.3
+on only for losses booked 11-14              L 109/246 all     35.39 cr live   2.28 L f18    29.18 L l18    1.18 cr nobig   66.74 L costs   1.43 cr fall  -69.3 +14/-12 ref L6 W4 maxW 48.3
+on only for losses booked 11-15.5            L 109/246 all     35.39 cr live   2.28 L f18    29.18 L l18    1.18 cr nobig   66.74 L costs   1.43 cr fall  -69.3 +14/-12 ref L6 W4 maxW 48.3
+on only for losses booked 12-13              L 112/251 all     25.60 cr live   2.80 L f18    20.05 L l18    1.25 cr nobig   47.08 L costs   1.28 cr fall  -77.4 +13/-12 ref L2 W2 maxW 48.3
+on only for losses booked 12-14              L 112/249 all     23.33 cr live   2.28 L f18    21.44 L l18    1.06 cr nobig   43.80 L costs   1.24 cr fall  -77.4 +14/-12 ref L3 W4 maxW 48.3
+on only for losses booked 12-15.5            L 112/249 all     23.33 cr live   2.28 L f18    21.44 L l18    1.06 cr nobig   43.80 L costs   1.24 cr fall  -77.4 +14/-12 ref L3 W4 maxW 48.3
+on only for losses booked 13-14              L 115/255 all     32.73 cr live   2.30 L f18    29.31 L l18    1.09 cr nobig   62.41 L costs   1.41 cr fall  -66.5 +17/-7 ref L1 W2 maxW 13.7
+on only for losses booked 13-15.5            L 115/255 all     32.73 cr live   2.30 L f18    29.31 L l18    1.09 cr nobig   62.41 L costs   1.41 cr fall  -66.5 +17/-7 ref L1 W2 maxW 13.7
+on only for losses booked 14-15.5            L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+ chosen on first 18: on only for losses booked 10-12 -> last18 3.45 cr (rank 3 of 21)
+ chosen on last 18 : on only for losses booked 9.25-12 -> first18 56.21 L (rank 2 of 21)
+
+== window_signal_either (21)
+either side, signals 9.25-10                 L 112/252 all     30.64 cr live   2.83 L f18    31.67 L l18    93.89 L nobig   69.25 L costs   1.48 cr fall  -60.9 +9/-5 ref L3 W4 maxW 41.6
+either side, signals 9.25-11                 L 105/240 all     60.75 cr live   2.36 L f18    43.24 L l18    1.36 cr nobig   1.35 cr costs   1.71 cr fall  -60.9 +8/-7 ref L11 W9 maxW 41.6
+either side, signals 9.25-12                 L  98/232 all    139.40 cr live   2.02 L f18    1.15 cr l18    1.17 cr nobig   3.10 cr costs   1.88 cr fall  -67.0 +18/-9 ref L17 W13 maxW 63.4
+either side, signals 9.25-13                 L  93/222 all     77.22 cr live   2.84 L f18    45.60 L l18    1.64 cr nobig   6.41 cr costs   1.60 cr fall  -53.2 +16/-13 ref L23 W19 maxW 63.4
+either side, signals 9.25-14                 L  90/217 all     45.78 cr live   2.17 L f18    36.29 L l18    1.22 cr nobig   3.80 cr costs   1.49 cr fall  -53.2 +16/-13 ref L25 W21 maxW 63.4
+either side, signals 9.25-15.5               L  86/211 all     63.60 cr live   2.54 L f18    41.71 L l18    1.47 cr nobig   5.26 cr costs   1.58 cr fall  -53.2 +17/-15 ref L29 W24 maxW 63.4
+either side, signals 10-11                   L 109/249 all    125.45 cr live   2.36 L f18    77.44 L l18    1.57 cr nobig   2.39 cr costs   1.90 cr fall  -60.9 +12/-5 ref L4 W5 maxW 20.0
+either side, signals 10-12                   L 102/237 all    157.49 cr live   2.02 L f18    1.48 cr l18    1.04 cr nobig   2.99 cr costs   1.93 cr fall  -67.0 +20/-8 ref L8 W11 maxW 63.4
+either side, signals 10-13                   L  97/226 all     81.20 cr live   2.84 L f18    54.45 L l18    1.45 cr nobig   5.71 cr costs   1.62 cr fall  -53.2 +19/-10 ref L14 W18 maxW 63.4
+either side, signals 10-14                   L  94/221 all     48.02 cr live   2.17 L f18    43.26 L l18    1.08 cr nobig   3.39 cr costs   1.51 cr fall  -53.2 +17/-13 ref L16 W20 maxW 63.4
+either side, signals 10-15.5                 L  90/215 all     66.74 cr live   2.54 L f18    49.71 L l18    1.31 cr nobig   4.72 cr costs   1.61 cr fall  -53.2 +17/-15 ref L20 W23 maxW 63.4
+either side, signals 11-12                   L 105/243 all     77.52 cr live   2.38 L f18    68.76 L l18    1.10 cr nobig   1.46 cr costs   1.71 cr fall  -67.0 +20/-5 ref L7 W6 maxW 63.4
+either side, signals 11-13                   L 100/233 all     43.00 cr live   3.35 L f18    27.30 L l18    1.54 cr nobig   3.03 cr costs   1.31 cr fall  -53.2 +18/-11 ref L13 W12 maxW 63.4
+either side, signals 11-14                   L  97/228 all     25.47 cr live   2.50 L f18    21.72 L l18    1.14 cr nobig   1.80 cr costs   1.21 cr fall  -53.2 +16/-11 ref L15 W14 maxW 63.4
+either side, signals 11-15.5                 L  93/222 all     35.41 cr live   2.99 L f18    24.97 L l18    1.38 cr nobig   2.50 cr costs   1.30 cr fall  -53.2 +17/-13 ref L19 W17 maxW 63.4
+either side, signals 12-13                   L 108/242 all     14.89 cr live   2.70 L f18    10.66 L l18    1.36 cr nobig   1.04 cr costs   1.02 cr fall  -61.1 +14/-14 ref L8 W9 maxW 62.3
+either side, signals 12-14                   L 106/237 all      7.96 cr live   1.87 L f18     7.67 L l18    1.01 cr nobig   55.71 L costs   85.29 L fall  -68.9 +14/-14 ref L9 W11 maxW 62.3
+either side, signals 12-15.5                 L 102/231 all     11.32 cr live   2.32 L f18     9.01 L l18    1.23 cr nobig   79.29 L costs   94.70 L fall  -64.4 +18/-14 ref L14 W14 maxW 62.3
+either side, signals 13-14                   L 111/250 all     21.80 cr live   2.00 L f18    22.80 L l18    93.56 L nobig   40.84 L costs   1.24 cr fall  -77.4 +14/-11 ref L3 W3 maxW 48.3
+either side, signals 13-15.5                 L 107/244 all     30.30 cr live   2.45 L f18    26.22 L l18    1.13 cr nobig   57.20 L costs   1.33 cr fall  -74.0 +17/-9 ref L7 W6 maxW 48.3
+either side, signals 14-15.5                 L 110/249 all     52.80 cr live   3.15 L f18    34.41 L l18    1.50 cr nobig   99.91 L costs   1.56 cr fall  -62.1 +20/-6 ref L6 W4 maxW 13.7
+ chosen on first 18: either side, signals 10-12 -> last18 1.04 cr (rank 18 of 21)
+ chosen on last 18 : either side, signals 9.25-13 -> first18 45.60 L (rank 7 of 21)
+
+== window_off (21)
+on except signals 9.25-10                    L 103/241 all    127.99 cr live   3.57 L f18    40.04 L l18    3.11 cr nobig   2.43 cr costs   1.86 cr fall  -61.3 +20/-8 ref L11 W6 maxW 48.3
+on except signals 9.25-11                    L 106/244 all     54.68 cr live   3.91 L f18    29.18 L l18    1.82 cr nobig   1.03 cr costs   1.55 cr fall  -69.3 +15/-12 ref L9 W4 maxW 48.3
+on except signals 9.25-12                    L 110/247 all     30.83 cr live   2.28 L f18    25.42 L l18    1.18 cr nobig   58.04 L costs   1.35 cr fall  -73.2 +19/-9 ref L5 W4 maxW 48.3
+on except signals 9.25-13                    L 114/253 all     22.53 cr live   2.17 L f18    21.52 L l18    1.03 cr nobig   42.26 L costs   1.23 cr fall  -77.4 +17/-8 ref L1 W4 maxW 48.3
+on except signals 9.25-14                    L 115/255 all     32.73 cr live   2.30 L f18    29.31 L l18    1.09 cr nobig   62.41 L costs   1.41 cr fall  -66.5 +17/-7 ref L1 W2 maxW 13.7
+on except signals 9.25-15.5                  L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+on except signals 10-11                      L 104/242 all     63.62 cr live   3.91 L f18    33.95 L l18    1.82 cr nobig   1.20 cr costs   1.63 cr fall  -64.2 +19/-8 ref L11 W4 maxW 48.3
+on except signals 10-12                      L 108/245 all     35.86 cr live   2.28 L f18    29.57 L l18    1.18 cr nobig   66.74 L costs   1.45 cr fall  -68.9 +17/-9 ref L7 W4 maxW 48.3
+on except signals 10-13                      L 112/251 all     26.21 cr live   2.17 L f18    25.01 L l18    1.03 cr nobig   49.26 L costs   1.28 cr fall  -73.7 +17/-7 ref L3 W4 maxW 48.3
+on except signals 10-14                      L 113/253 all     38.09 cr live   2.30 L f18    34.09 L l18    1.09 cr nobig   72.49 L costs   1.50 cr fall  -61.0 +20/-3 ref L3 W2 maxW 13.7
+on except signals 10-15.5                    L 113/255 all     39.44 cr live   2.83 L f18    30.10 L l18    1.28 cr nobig   74.71 L costs   1.53 cr fall  -61.1 +10/-3 ref L2 W0 maxW -5.6
+on except signals 11-12                      L 103/238 all     75.13 cr live   2.06 L f18    40.52 L l18    1.80 cr nobig   1.41 cr costs   1.71 cr fall  -61.3 +20/-10 ref L10 W7 maxW 48.3
+on except signals 11-13                      L 107/244 all     54.98 cr live   1.96 L f18    34.33 L l18    1.56 cr nobig   1.04 cr costs   1.59 cr fall  -63.9 +19/-8 ref L6 W7 maxW 48.3
+on except signals 11-14                      L 108/246 all     79.79 cr live   2.08 L f18    46.73 L l18    1.67 cr nobig   1.53 cr costs   1.75 cr fall  -60.9 +21/-6 ref L6 W5 maxW 13.7
+on except signals 11-15.5                    L 108/248 all     82.69 cr live   2.47 L f18    41.28 L l18    1.95 cr nobig   1.57 cr costs   1.78 cr fall  -60.9 +11/-3 ref L5 W3 maxW 7.0
+on except signals 12-13                      L 105/245 all    108.84 cr live   3.38 L f18    39.42 L l18    2.69 cr nobig   2.05 cr costs   1.81 cr fall  -63.3 +22/-6 ref L9 W6 maxW 48.3
+on except signals 12-14                      L 107/247 all    151.99 cr live   3.44 L f18    53.71 L l18    2.76 cr nobig   2.91 cr costs   1.94 cr fall  -60.9 +22/-5 ref L8 W5 maxW 13.7
+on except signals 12-15.5                    L 107/249 all    157.56 cr live   4.01 L f18    47.46 L l18    3.24 cr nobig   2.98 cr costs   1.97 cr fall  -60.9 +14/-3 ref L7 W3 maxW 7.0
+on except signals 13-14                      L 102/240 all    212.23 cr live   3.38 L f18    69.04 L l18    2.99 cr nobig   3.99 cr costs   2.02 cr fall  -61.3 +23/-7 ref L12 W6 maxW 13.7
+on except signals 13-15.5                    L 102/242 all    232.72 cr live   3.95 L f18    64.54 L l18    3.51 cr nobig   4.41 cr costs   2.05 cr fall  -61.3 +21/-7 ref L11 W4 maxW 7.0
+on except signals 14-15.5                    L 101/240 all    158.18 cr live   4.05 L f18    43.55 L l18    3.54 cr nobig   2.98 cr costs   1.94 cr fall  -61.3 +20/-8 ref L12 W5 maxW 48.3
+ chosen on first 18: on except signals 13-14 -> last18 2.99 cr (rank 5 of 21)
+ chosen on last 18 : on except signals 14-15.5 -> first18 43.55 L (rank 6 of 21)
+
+== expiry (4)
+side: expiry days only                       L 109/253 all    103.53 cr live   4.52 L f18    35.44 L l18    2.85 cr nobig   1.98 cr costs   1.81 cr fall  -62.1 +10/-3 ref L5 W0 maxW -0.8
+side: other days only                        L 107/243 all     48.75 cr live   2.13 L f18    34.01 L l18    1.39 cr nobig   91.73 L costs   1.57 cr fall  -64.2 +18/-7 ref L8 W6 maxW 48.3
+either: expiry days only                     L  99/236 all     40.30 cr live   2.61 L f18    20.51 L l18    1.91 cr nobig   3.33 cr costs   1.31 cr fall  -53.2 +11/-10 ref L18 W10 maxW 63.4
+either: other days only                      L 102/232 all     53.54 cr live   2.73 L f18    52.65 L l18    99.48 L nobig   1.01 cr costs   1.71 cr fall  -69.0 +17/-10 ref L11 W14 maxW 48.3
+ chosen on first 18: either: other days only -> last18 99.48 L (rank 4 of 4)
+ chosen on last 18 : side: expiry days only -> first18 35.44 L (rank 2 of 4)
+
+== trend (24)
+on only when er >= 0.3 (trending)            L 103/241 all    141.28 cr live   3.38 L f18    46.58 L l18    2.95 cr nobig   2.66 cr costs   1.89 cr fall  -63.3 +22/-7 ref L12 W7 maxW 48.3
+on only when er < 0.3 (range)                L 113/254 all     33.53 cr live   2.80 L f18    25.88 L l18    1.27 cr nobig   60.88 L costs   1.43 cr fall  -66.5 +0/-1 ref L1 W0 maxW -0.9
+on only when er >= 0.4 (trending)            L 105/244 all    122.94 cr live   3.60 L f18    42.40 L l18    2.83 cr nobig   2.34 cr costs   1.85 cr fall  -60.9 +20/-8 ref L10 W6 maxW 48.3
+on only when er < 0.4 (range)                L 111/252 all     41.06 cr live   2.80 L f18    28.44 L l18    1.41 cr nobig   77.30 L costs   1.52 cr fall  -63.2 +9/-4 ref L3 W0 maxW -0.9
+on only when er >= 0.5 (trending)            L 105/244 all    134.76 cr live   3.60 L f18    46.46 L l18    2.83 cr nobig   2.53 cr costs   1.88 cr fall  -60.9 +21/-7 ref L10 W7 maxW 48.3
+on only when er < 0.5 (range)                L 109/250 all     51.19 cr live   2.80 L f18    35.44 L l18    1.41 cr nobig   97.94 L costs   1.61 cr fall  -62.1 +8/-3 ref L4 W0 maxW -0.9
+on only when er >= 0.6 (trending)            L 106/245 all    133.73 cr live   3.53 L f18    46.46 L l18    2.81 cr nobig   2.52 cr costs   1.87 cr fall  -60.9 +21/-7 ref L9 W7 maxW 48.3
+on only when er < 0.6 (range)                L 109/249 all     49.60 cr live   2.58 L f18    35.44 L l18    1.36 cr nobig   94.92 L costs   1.61 cr fall  -62.1 +8/-4 ref L4 W1 maxW 3.2
+on only when er >= 0.7 (trending)            L 108/248 all     61.57 cr live   2.29 L f18    34.08 L l18    1.77 cr nobig   1.16 cr costs   1.61 cr fall  -64.2 +19/-6 ref L9 W4 maxW 48.3
+on only when er < 0.7 (range)                L 105/246 all    129.17 cr live   4.08 L f18    43.53 L l18    2.89 cr nobig   2.44 cr costs   1.84 cr fall  -62.1 +21/-7 ref L9 W2 maxW 7.0
+on only when er >= 0.8 (trending)            L 111/252 all     63.23 cr live   2.50 L f18    41.06 L l18    1.50 cr nobig   1.20 cr costs   1.71 cr fall  -60.9 +14/-3 ref L5 W2 maxW 13.7
+on only when er < 0.8 (range)                L 105/244 all     83.26 cr live   4.05 L f18    29.37 L l18    2.76 cr nobig   1.56 cr costs   1.63 cr fall  -69.1 +19/-8 ref L9 W4 maxW 48.3
+on only when er60 >= 0.3 (trending)          L 106/247 all    138.52 cr live   3.98 L f18    43.03 L l18    3.14 cr nobig   2.64 cr costs   1.87 cr fall  -60.9 +20/-6 ref L9 W5 maxW 48.3
+on only when er60 < 0.3 (range)              L 107/243 all     42.89 cr live   2.33 L f18    38.24 L l18    1.09 cr nobig   81.68 L costs   1.60 cr fall  -61.3 +10/-8 ref L5 W4 maxW 11.9
+on only when er60 >= 0.4 (trending)          L 108/248 all     67.36 cr live   2.50 L f18    34.17 L l18    1.92 cr nobig   1.28 cr costs   1.63 cr fall  -64.0 +19/-6 ref L6 W4 maxW 48.3
+on only when er60 < 0.4 (range)              L 104/242 all     92.02 cr live   4.05 L f18    48.30 L l18    1.85 cr nobig   1.73 cr costs   1.82 cr fall  -61.3 +14/-5 ref L9 W4 maxW 11.9
+on only when er60 >= 0.5 (trending)          L 108/248 all     67.36 cr live   2.50 L f18    34.17 L l18    1.92 cr nobig   1.28 cr costs   1.63 cr fall  -64.0 +19/-6 ref L6 W4 maxW 48.3
+on only when er60 < 0.5 (range)              L 104/242 all     92.02 cr live   4.05 L f18    48.30 L l18    1.85 cr nobig   1.73 cr costs   1.82 cr fall  -61.3 +14/-5 ref L9 W4 maxW 11.9
+on only when er60 >= 0.6 (trending)          L 109/249 all     61.27 cr live   2.50 L f18    31.09 L l18    1.92 cr nobig   1.15 cr costs   1.59 cr fall  -67.3 +20/-6 ref L6 W3 maxW 48.3
+on only when er60 < 0.6 (range)              L 104/242 all     92.02 cr live   4.05 L f18    48.30 L l18    1.85 cr nobig   1.73 cr costs   1.82 cr fall  -61.3 +14/-5 ref L9 W4 maxW 11.9
+on only when er60 >= 0.7 (trending)          L 109/249 all     61.27 cr live   2.50 L f18    31.09 L l18    1.92 cr nobig   1.15 cr costs   1.59 cr fall  -67.3 +20/-6 ref L6 W3 maxW 48.3
+on only when er60 < 0.7 (range)              L 103/242 all    113.29 cr live   4.05 L f18    59.45 L l18    1.85 cr nobig   2.14 cr costs   1.84 cr fall  -61.3 +22/-5 ref L10 W4 maxW 11.9
+on only when er60 >= 0.8 (trending)          L 113/254 all     35.57 cr live   2.83 L f18    20.34 L l18    1.71 cr nobig   64.83 L costs   1.41 cr fall  -73.7 +8/-5 ref L3 W2 maxW 48.3
+on only when er60 < 0.8 (range)              L 103/242 all    147.92 cr live   3.57 L f18    59.27 L l18    2.43 cr nobig   2.80 cr costs   1.92 cr fall  -61.3 +20/-8 ref L11 W4 maxW 13.7
+ chosen on first 18: on only when er60 < 0.7 (range) -> last18 1.85 cr (rank 16 of 24)
+ chosen on last 18 : on only when er60 >= 0.3 (trending) -> first18 43.03 L (rank 10 of 24)
+
+== direction (21)
+on only when signal is against the day's move by > 0.0 % L 107/250 all    102.35 cr live   4.44 L f18    35.44 L l18    2.82 cr nobig   1.96 cr costs   1.81 cr fall  -62.1 +10/-4 ref L6 W0 maxW -0.8
+on only when signal is with the day's move by > 0.0 % L 105/241 all     80.94 cr live   2.03 L f18    46.46 L l18    1.69 cr nobig   1.53 cr costs   1.73 cr fall  -63.3 +20/-9 ref L12 W8 maxW 48.3
+on unless signal is with the day's move by > 0.0 % L 107/250 all    102.35 cr live   4.44 L f18    35.44 L l18    2.82 cr nobig   1.96 cr costs   1.81 cr fall  -62.1 +10/-4 ref L6 W0 maxW -0.8
+on only when signal is against the day's move by > 0.1 % L 109/253 all    103.53 cr live   4.52 L f18    35.44 L l18    2.85 cr nobig   1.98 cr costs   1.81 cr fall  -62.1 +10/-3 ref L5 W0 maxW -0.8
+on only when signal is with the day's move by > 0.1 % L 105/241 all     80.94 cr live   2.03 L f18    46.46 L l18    1.69 cr nobig   1.53 cr costs   1.73 cr fall  -63.3 +20/-9 ref L12 W8 maxW 48.3
+on unless signal is with the day's move by > 0.1 % L 107/250 all    102.35 cr live   4.44 L f18    35.44 L l18    2.82 cr nobig   1.96 cr costs   1.81 cr fall  -62.1 +10/-4 ref L6 W0 maxW -0.8
+on only when signal is against the day's move by > 0.2 % L 109/253 all    103.53 cr live   4.52 L f18    35.44 L l18    2.85 cr nobig   1.98 cr costs   1.81 cr fall  -62.1 +10/-3 ref L5 W0 maxW -0.8
+on only when signal is with the day's move by > 0.2 % L 105/241 all     80.94 cr live   2.03 L f18    46.46 L l18    1.69 cr nobig   1.53 cr costs   1.73 cr fall  -63.3 +20/-9 ref L12 W8 maxW 48.3
+on unless signal is with the day's move by > 0.2 % L 107/250 all    102.35 cr live   4.44 L f18    35.44 L l18    2.82 cr nobig   1.96 cr costs   1.81 cr fall  -62.1 +10/-4 ref L6 W0 maxW -0.8
+on only when signal is against the day's move by > 0.3 % L 109/253 all    103.53 cr live   4.52 L f18    35.44 L l18    2.85 cr nobig   1.98 cr costs   1.81 cr fall  -62.1 +10/-3 ref L5 W0 maxW -0.8
+on only when signal is with the day's move by > 0.3 % L 106/243 all     77.39 cr live   2.19 L f18    46.46 L l18    1.63 cr nobig   1.46 cr costs   1.71 cr fall  -60.9 +20/-7 ref L11 W7 maxW 48.3
+on unless signal is with the day's move by > 0.3 % L 106/249 all    114.10 cr live   4.44 L f18    35.44 L l18    3.13 cr nobig   2.18 cr costs   1.84 cr fall  -62.1 +10/-3 ref L7 W0 maxW -0.8
+on only when signal is against the day's move by > 0.5 % L 112/256 all    138.92 cr live   4.28 L f18    49.44 L l18    2.74 cr nobig   2.63 cr costs   1.92 cr fall  -62.1 +12/-1 ref L3 W2 maxW 14.2
+on only when signal is with the day's move by > 0.5 % L 106/244 all     82.77 cr live   2.29 L f18    46.46 L l18    1.74 cr nobig   1.56 cr costs   1.73 cr fall  -60.9 +20/-7 ref L11 W6 maxW 48.3
+on unless signal is with the day's move by > 0.5 % L 106/248 all    106.68 cr live   4.08 L f18    35.44 L l18    2.93 cr nobig   2.04 cr costs   1.82 cr fall  -62.1 +9/-4 ref L7 W1 maxW 7.0
+on only when signal is against the last hour's move by > 10 pts L 112/254 all     76.35 cr live   4.21 L f18    28.44 L l18    2.62 cr nobig   1.44 cr costs   1.69 cr fall  -63.2 +9/-4 ref L3 W2 maxW 4.6
+on unless signal is with the last hour's move by > 10 pts L 107/249 all    190.33 cr live   4.19 L f18    64.28 L l18    2.88 cr nobig   3.63 cr costs   2.04 cr fall  -61.3 +15/-4 ref L7 W3 maxW 14.2
+on only when signal is against the last hour's move by > 20 pts L 112/255 all     78.80 cr live   4.27 L f18    28.44 L l18    2.70 cr nobig   1.48 cr costs   1.70 cr fall  -63.2 +9/-4 ref L3 W1 maxW 4.6
+on unless signal is with the last hour's move by > 20 pts L 106/249 all    197.94 cr live   4.21 L f18    64.28 L l18    2.99 cr nobig   3.77 cr costs   2.05 cr fall  -61.3 +15/-4 ref L8 W2 maxW 14.2
+on only when signal is against the last hour's move by > 30 pts L 112/256 all     82.41 cr live   4.52 L f18    28.44 L l18    2.83 cr nobig   1.55 cr costs   1.71 cr fall  -63.2 +10/-3 ref L3 W0 maxW -8.9
+on unless signal is with the last hour's move by > 30 pts L 104/245 all    139.03 cr live   4.05 L f18    48.30 L l18    2.80 cr nobig   2.62 cr costs   1.94 cr fall  -61.3 +15/-3 ref L9 W2 maxW 7.0
+ chosen on first 18: on unless signal is with the last hour's move by > 10 pts -> last18 2.88 cr (rank 4 of 21)
+ chosen on last 18 : on unless signal is with the day's move by > 0.3 % -> first18 35.44 L (rank 17 of 21)
+
+== range_size (8)
+on only when the day's range so far < 0.6 %  L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+on only when the day's range so far >= 0.6 % L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+on only when the day's range so far < 0.8 %  L 110/249 all     58.30 cr live   2.42 L f18    35.25 L l18    1.61 cr nobig   1.08 cr costs   1.70 cr fall  -61.3 +11/-5 ref L4 W3 maxW 7.0
+on only when the day's range so far >= 0.8 % L 106/247 all     86.64 cr live   3.98 L f18    34.21 L l18    2.47 cr nobig   1.65 cr costs   1.72 cr fall  -64.0 +21/-7 ref L9 W3 maxW 48.3
+on only when the day's range so far < 1.0 %  L 106/246 all    131.44 cr live   4.05 L f18    48.30 L l18    2.64 cr nobig   2.48 cr costs   1.94 cr fall  -61.3 +14/-4 ref L8 W4 maxW 7.0
+on only when the day's range so far >= 1.0 % L 109/250 all     73.44 cr live   2.50 L f18    47.72 L l18    1.50 cr nobig   1.39 cr costs   1.69 cr fall  -60.9 +19/-7 ref L6 W3 maxW 48.3
+on only when the day's range so far < 1.2 %  L 104/244 all    153.00 cr live   4.05 L f18    56.21 L l18    2.64 cr nobig   2.87 cr costs   1.98 cr fall  -61.3 +13/-5 ref L10 W4 maxW 7.0
+on only when the day's range so far >= 1.2 % L 112/252 all     32.99 cr live   2.50 L f18    21.44 L l18    1.50 cr nobig   61.83 L costs   1.32 cr fall  -77.4 +16/-8 ref L3 W2 maxW 48.3
+ chosen on first 18: on only when the day's range so far < 1.2 % -> last18 2.64 cr (rank 3 of 8)
+ chosen on last 18 : on only when the day's range so far >= 0.6 % -> first18 46.58 L (rank 4 of 8)
+
+== minutes_by_part (216)
+rest by time of loss: morning 90 / midday 60 / afternoon 0 L  98/235 all    196.41 cr live   2.55 L f18    94.10 L l18    2.03 cr nobig   3.69 cr costs   1.99 cr fall  -61.3 +20/-8 ref L14 W9 maxW 57.2
+rest by time of loss: morning 90 / midday 60 / afternoon 90 L  97/233 all    188.79 cr live   2.25 L f18    1.03 cr l18    1.79 cr nobig   3.58 cr costs   1.97 cr fall  -61.3 +20/-8 ref L16 W10 maxW 57.2
+rest by time of loss: morning 90 / midday 60 / afternoon 120 L  97/233 all    188.79 cr live   2.25 L f18    1.03 cr l18    1.79 cr nobig   3.58 cr costs   1.97 cr fall  -61.3 +20/-8 ref L16 W10 maxW 57.2
+rest by time of loss: morning 90 / midday 60 / afternoon 30 L  98/234 all    184.84 cr live   2.25 L f18    1.01 cr l18    1.79 cr nobig   3.50 cr costs   1.96 cr fall  -61.3 +22/-8 ref L15 W10 maxW 57.2
+rest by time of loss: morning 90 / midday 60 / afternoon 45 L  98/234 all    184.84 cr live   2.25 L f18    1.01 cr l18    1.79 cr nobig   3.50 cr costs   1.96 cr fall  -61.3 +22/-8 ref L15 W10 maxW 57.2
+rest by time of loss: morning 90 / midday 60 / afternoon 60 L  98/234 all    184.84 cr live   2.25 L f18    1.01 cr l18    1.79 cr nobig   3.50 cr costs   1.96 cr fall  -61.3 +22/-8 ref L15 W10 maxW 57.2
+rest by time of loss: morning 90 / midday 0 / afternoon 90 L 104/243 all    173.21 cr live   2.28 L f18    1.03 cr l18    1.64 cr nobig   3.29 cr costs   1.97 cr fall  -60.9 +23/-4 ref L10 W8 maxW 57.2
+rest by time of loss: morning 90 / midday 0 / afternoon 120 L 104/243 all    173.21 cr live   2.28 L f18    1.03 cr l18    1.64 cr nobig   3.29 cr costs   1.97 cr fall  -60.9 +23/-4 ref L10 W8 maxW 57.2
+rest by time of loss: morning 90 / midday 0 / afternoon 0 L 105/245 all    170.10 cr live   2.58 L f18    89.19 L l18    1.86 cr nobig   3.21 cr costs   1.98 cr fall  -60.9 +13/-3 ref L8 W7 maxW 57.2
+rest by time of loss: morning 90 / midday 0 / afternoon 30 L 105/244 all    169.49 cr live   2.28 L f18    1.01 cr l18    1.64 cr nobig   3.23 cr costs   1.96 cr fall  -60.9 +23/-5 ref L9 W8 maxW 57.2
+rest by time of loss: morning 90 / midday 0 / afternoon 45 L 105/244 all    169.49 cr live   2.28 L f18    1.01 cr l18    1.64 cr nobig   3.23 cr costs   1.96 cr fall  -60.9 +23/-5 ref L9 W8 maxW 57.2
+rest by time of loss: morning 90 / midday 0 / afternoon 60 L 105/244 all    169.49 cr live   2.28 L f18    1.01 cr l18    1.64 cr nobig   3.23 cr costs   1.96 cr fall  -60.9 +23/-5 ref L9 W8 maxW 57.2
+ ...worst:
+rest by time of loss: morning 0 / midday 120 / afternoon 120 L 104/234 all      5.32 cr live   1.98 L f18     8.73 L l18    59.24 L nobig   28.62 L costs   77.48 L fall  -81.0 +14/-17 ref L12 W13 maxW 62.5
+rest by time of loss: morning 0 / midday 120 / afternoon 30 L 105/235 all      5.21 cr live   1.98 L f18     8.54 L l18    59.24 L nobig   27.72 L costs   76.52 L fall  -81.0 +15/-16 ref L11 W13 maxW 62.5
+rest by time of loss: morning 0 / midday 120 / afternoon 45 L 105/235 all      5.21 cr live   1.98 L f18     8.54 L l18    59.24 L nobig   27.72 L costs   76.52 L fall  -81.0 +15/-16 ref L11 W13 maxW 62.5
+rest by time of loss: morning 0 / midday 120 / afternoon 60 L 105/235 all      5.21 cr live   1.98 L f18     8.54 L l18    59.24 L nobig   27.72 L costs   76.52 L fall  -81.0 +15/-16 ref L11 W13 maxW 62.5
+ chosen on first 18: rest by time of loss: morning 120 / midday 0 / afternoon 90 -> last18 87.89 L (rank 183 of 216)
+ chosen on last 18 : rest by time of loss: morning 60 / midday 60 / afternoon 0 -> first18 43.55 L (rank 97 of 216)
+
+== minutes_by_expiry (36)
+rest: expiry days 0 / other days 0           L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+rest: expiry days 0 / other days 30          L 111/249 all     39.02 cr live   2.19 L f18    28.69 L l18    1.33 cr nobig   75.96 L costs   1.47 cr fall  -69.8 +16/-9 ref L5 W5 maxW 48.3
+rest: expiry days 0 / other days 45          L 109/245 all     36.88 cr live   2.13 L f18    28.69 L l18    1.25 cr nobig   71.88 L costs   1.46 cr fall  -69.8 +16/-10 ref L6 W6 maxW 48.3
+rest: expiry days 0 / other days 60          L 107/243 all     48.75 cr live   2.13 L f18    34.01 L l18    1.39 cr nobig   91.73 L costs   1.57 cr fall  -64.2 +18/-7 ref L8 W6 maxW 48.3
+rest: expiry days 0 / other days 90          L 105/240 all     45.48 cr live   2.14 L f18    37.79 L l18    1.17 cr nobig   85.94 L costs   1.59 cr fall  -64.5 +16/-12 ref L9 W9 maxW 48.3
+rest: expiry days 0 / other days 120         L 103/237 all     55.20 cr live   2.14 L f18    34.51 L l18    1.55 cr nobig   1.03 cr costs   1.67 cr fall  -64.5 +17/-11 ref L13 W10 maxW 48.3
+rest: expiry days 30 / other days 0          L 111/253 all     61.77 cr live   2.83 L f18    35.32 L l18    1.71 cr nobig   1.19 cr costs   1.65 cr fall  -62.1 +7/-4 ref L3 W0 maxW -8.9
+rest: expiry days 30 / other days 30         L 107/245 all     71.09 cr live   2.19 L f18    39.14 L l18    1.77 cr nobig   1.35 cr costs   1.68 cr fall  -60.9 +19/-7 ref L8 W5 maxW 48.3
+rest: expiry days 30 / other days 45         L 105/241 all     67.20 cr live   2.13 L f18    39.14 L l18    1.68 cr nobig   1.28 cr costs   1.67 cr fall  -61.3 +19/-8 ref L9 W6 maxW 48.3
+rest: expiry days 30 / other days 60         L 103/239 all     88.84 cr live   2.13 L f18    46.43 L l18    1.86 cr nobig   1.67 cr costs   1.76 cr fall  -61.3 +19/-8 ref L11 W6 maxW 48.3
+rest: expiry days 30 / other days 90         L 101/236 all     83.03 cr live   2.14 L f18    51.65 L l18    1.56 cr nobig   1.58 cr costs   1.75 cr fall  -61.3 +19/-9 ref L12 W9 maxW 48.3
+rest: expiry days 30 / other days 120        L  99/233 all    100.65 cr live   2.14 L f18    47.13 L l18    2.08 cr nobig   1.90 cr costs   1.83 cr fall  -61.3 +20/-9 ref L16 W10 maxW 48.3
+rest: expiry days 45 / other days 0          L 110/252 all     67.96 cr live   2.83 L f18    38.84 L l18    1.71 cr nobig   1.30 cr costs   1.68 cr fall  -62.1 +10/-2 ref L3 W1 maxW 12.4
+rest: expiry days 45 / other days 30         L 106/244 all     78.16 cr live   2.19 L f18    43.03 L l18    1.77 cr nobig   1.49 cr costs   1.71 cr fall  -60.9 +18/-7 ref L8 W6 maxW 48.3
+rest: expiry days 45 / other days 45         L 104/240 all     73.88 cr live   2.13 L f18    43.03 L l18    1.68 cr nobig   1.41 cr costs   1.70 cr fall  -61.3 +18/-8 ref L9 W7 maxW 48.3
+rest: expiry days 45 / other days 60         L 102/238 all     97.66 cr live   2.13 L f18    51.03 L l18    1.86 cr nobig   1.85 cr costs   1.78 cr fall  -61.3 +20/-9 ref L11 W7 maxW 48.3
+rest: expiry days 45 / other days 90         L 100/235 all     91.19 cr live   2.14 L f18    56.73 L l18    1.56 cr nobig   1.73 cr costs   1.77 cr fall  -61.3 +18/-10 ref L12 W10 maxW 48.3
+rest: expiry days 45 / other days 120        L  98/232 all    110.59 cr live   2.14 L f18    51.78 L l18    2.08 cr nobig   2.09 cr costs   1.86 cr fall  -61.3 +19/-10 ref L16 W11 maxW 48.3
+rest: expiry days 60 / other days 0          L 109/253 all    103.53 cr live   4.52 L f18    35.44 L l18    2.85 cr nobig   1.98 cr costs   1.81 cr fall  -62.1 +10/-3 ref L5 W0 maxW -0.8
+rest: expiry days 60 / other days 30         L 105/245 all    119.21 cr live   3.63 L f18    39.31 L l18    2.96 cr nobig   2.25 cr costs   1.83 cr fall  -60.9 +20/-8 ref L10 W5 maxW 48.3
+rest: expiry days 60 / other days 45         L 103/241 all    112.68 cr live   3.57 L f18    39.31 L l18    2.80 cr nobig   2.13 cr costs   1.83 cr fall  -61.3 +20/-9 ref L11 W6 maxW 48.3
+rest: expiry days 60 / other days 60         L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+rest: expiry days 60 / other days 90         L  99/236 all    138.94 cr live   3.57 L f18    51.78 L l18    2.61 cr nobig   2.63 cr costs   1.91 cr fall  -61.3 +19/-11 ref L14 W9 maxW 48.3
+rest: expiry days 60 / other days 120        L  97/233 all    168.57 cr live   3.57 L f18    47.26 L l18    3.47 cr nobig   3.20 cr costs   1.99 cr fall  -61.3 +21/-9 ref L18 W10 maxW 48.3
+rest: expiry days 90 / other days 0          L 105/244 all     26.25 cr live   2.03 L f18    22.53 L l18    1.14 cr nobig   1.05 cr costs   1.20 cr fall  -62.1 +14/-9 ref L8 W6 maxW 62.5
+rest: expiry days 90 / other days 30         L 101/236 all     30.15 cr live   1.62 L f18    24.92 L l18    1.18 cr nobig   1.21 cr costs   1.22 cr fall  -60.1 +16/-12 ref L13 W11 maxW 62.5
+rest: expiry days 90 / other days 45         L  99/232 all     28.50 cr live   1.54 L f18    24.92 L l18    1.12 cr nobig   1.14 cr costs   1.22 cr fall  -60.5 +16/-13 ref L14 W12 maxW 62.5
+rest: expiry days 90 / other days 60         L  97/230 all     37.68 cr live   1.54 L f18    29.57 L l18    1.24 cr nobig   1.50 cr costs   1.30 cr fall  -60.5 +17/-13 ref L16 W12 maxW 62.5
+rest: expiry days 90 / other days 90         L  95/227 all     35.13 cr live   1.57 L f18    32.83 L l18    1.04 cr nobig   1.42 cr costs   1.31 cr fall  -60.5 +16/-13 ref L17 W15 maxW 62.5
+rest: expiry days 90 / other days 120        L  93/224 all     42.67 cr live   1.57 L f18    30.00 L l18    1.38 cr nobig   1.71 cr costs   1.40 cr fall  -60.5 +15/-14 ref L21 W16 maxW 62.5
+rest: expiry days 120 / other days 0         L 104/239 all     27.58 cr live   1.55 L f18    41.63 L l18    63.99 L nobig   1.50 cr costs   1.26 cr fall  -64.7 +12/-10 ref L11 W12 maxW 63.4
+rest: expiry days 120 / other days 30        L 100/231 all     31.67 cr live   1.26 L f18    46.07 L l18    66.46 L nobig   1.69 cr costs   1.28 cr fall  -60.5 +13/-16 ref L16 W17 maxW 63.4
+rest: expiry days 120 / other days 45        L  98/227 all     29.94 cr live   1.21 L f18    46.07 L l18    62.80 L nobig   1.60 cr costs   1.27 cr fall  -61.0 +13/-17 ref L17 W18 maxW 63.4
+rest: expiry days 120 / other days 60        L  96/225 all     39.55 cr live   1.21 L f18    54.59 L l18    70.32 L nobig   2.12 cr costs   1.37 cr fall  -61.0 +15/-16 ref L19 W18 maxW 63.4
+rest: expiry days 120 / other days 90        L  94/222 all     36.94 cr live   1.23 L f18    60.72 L l18    59.07 L nobig   1.99 cr costs   1.39 cr fall  -61.0 +15/-15 ref L20 W21 maxW 63.4
+rest: expiry days 120 / other days 120       L  92/219 all     44.84 cr live   1.23 L f18    55.44 L l18    78.42 L nobig   2.42 cr costs   1.47 cr fall  -61.0 +13/-18 ref L24 W22 maxW 63.4
+ chosen on first 18: rest: expiry days 120 / other days 90 -> last18 59.07 L (rank 36 of 36)
+ chosen on last 18 : rest: expiry days 60 / other days 120 -> first18 47.26 L (rank 9 of 36)
+
+== minutes_by_trend (36)
+rest: trending (er>=0.5 at the loss) 0 / range 0 L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+rest: trending (er>=0.5 at the loss) 0 / range 30 L 114/255 all     34.83 cr live   2.48 L f18    28.44 L l18    1.20 cr nobig   65.46 L costs   1.47 cr fall  -63.2 +7/-5 ref L1 W1 maxW 7.0
+rest: trending (er>=0.5 at the loss) 0 / range 45 L 111/252 all     71.79 cr live   2.42 L f18    61.96 L l18    1.13 cr nobig   1.36 cr costs   1.74 cr fall  -62.1 +9/-3 ref L3 W2 maxW 7.0
+rest: trending (er>=0.5 at the loss) 0 / range 60 L 109/248 all     45.76 cr live   2.42 L f18    35.44 L l18    1.26 cr nobig   87.56 L costs   1.59 cr fall  -62.1 +7/-4 ref L4 W2 maxW 7.0
+rest: trending (er>=0.5 at the loss) 0 / range 90 L 106/243 all     25.45 cr live   2.48 L f18    23.00 L l18    1.08 cr nobig   1.03 cr costs   1.24 cr fall  -62.1 +12/-9 ref L7 W7 maxW 62.5
+rest: trending (er>=0.5 at the loss) 0 / range 120 L 105/243 all     30.88 cr live   2.48 L f18    20.10 L l18    1.50 cr nobig   1.26 cr costs   1.24 cr fall  -62.1 +17/-9 ref L9 W7 maxW 62.5
+rest: trending (er>=0.5 at the loss) 30 / range 0 L 108/247 all     69.32 cr live   2.50 L f18    35.68 L l18    1.89 cr nobig   1.31 cr costs   1.66 cr fall  -62.4 +20/-7 ref L7 W4 maxW 48.3
+rest: trending (er>=0.5 at the loss) 30 / range 30 L 107/245 all     71.09 cr live   2.19 L f18    39.14 L l18    1.77 cr nobig   1.35 cr costs   1.68 cr fall  -60.9 +19/-7 ref L8 W5 maxW 48.3
+rest: trending (er>=0.5 at the loss) 30 / range 45 L 104/242 all    146.76 cr live   2.13 L f18    85.44 L l18    1.68 cr nobig   2.77 cr costs   1.91 cr fall  -61.3 +19/-8 ref L10 W6 maxW 48.3
+rest: trending (er>=0.5 at the loss) 30 / range 60 L 103/239 all     75.23 cr live   2.13 L f18    39.31 L l18    1.86 cr nobig   1.43 cr costs   1.70 cr fall  -61.3 +19/-8 ref L10 W6 maxW 48.3
+rest: trending (er>=0.5 at the loss) 30 / range 90 L 100/234 all     41.76 cr live   2.19 L f18    25.46 L l18    1.60 cr nobig   1.69 cr costs   1.34 cr fall  -60.5 +18/-11 ref L13 W11 maxW 62.5
+rest: trending (er>=0.5 at the loss) 30 / range 120 L  98/234 all     50.95 cr live   2.19 L f18    22.38 L l18    2.22 cr nobig   2.05 cr costs   1.41 cr fall  -60.5 +17/-10 ref L15 W11 maxW 62.5
+rest: trending (er>=0.5 at the loss) 45 / range 0 L 107/246 all     76.13 cr live   2.50 L f18    39.19 L l18    1.89 cr nobig   1.44 cr costs   1.69 cr fall  -60.9 +19/-8 ref L7 W5 maxW 48.3
+rest: trending (er>=0.5 at the loss) 45 / range 30 L 106/244 all     78.16 cr live   2.19 L f18    43.03 L l18    1.77 cr nobig   1.49 cr costs   1.71 cr fall  -60.9 +18/-7 ref L8 W6 maxW 48.3
+rest: trending (er>=0.5 at the loss) 45 / range 45 L 104/240 all     73.88 cr live   2.13 L f18    43.03 L l18    1.68 cr nobig   1.41 cr costs   1.70 cr fall  -61.3 +18/-8 ref L9 W7 maxW 48.3
+rest: trending (er>=0.5 at the loss) 45 / range 60 L 103/239 all     75.23 cr live   2.13 L f18    39.31 L l18    1.86 cr nobig   1.43 cr costs   1.70 cr fall  -61.3 +19/-8 ref L10 W6 maxW 48.3
+rest: trending (er>=0.5 at the loss) 45 / range 90 L 100/234 all     41.76 cr live   2.19 L f18    25.46 L l18    1.60 cr nobig   1.69 cr costs   1.34 cr fall  -60.5 +18/-11 ref L13 W11 maxW 62.5
+rest: trending (er>=0.5 at the loss) 45 / range 120 L  98/233 all     50.95 cr live   2.19 L f18    22.38 L l18    2.22 cr nobig   2.06 cr costs   1.39 cr fall  -60.5 +17/-10 ref L16 W11 maxW 62.5
+rest: trending (er>=0.5 at the loss) 60 / range 0 L 106/246 all    144.95 cr live   3.77 L f18    46.46 L l18    3.04 cr nobig   2.73 cr costs   1.89 cr fall  -60.9 +22/-6 ref L9 W6 maxW 48.3
+rest: trending (er>=0.5 at the loss) 60 / range 30 L 105/244 all    148.81 cr live   3.53 L f18    51.03 L l18    2.84 cr nobig   2.82 cr costs   1.90 cr fall  -60.9 +21/-8 ref L10 W7 maxW 48.3
+rest: trending (er>=0.5 at the loss) 60 / range 45 L 102/240 all    146.28 cr live   3.57 L f18    51.03 L l18    2.80 cr nobig   2.77 cr costs   1.90 cr fall  -61.3 +21/-9 ref L12 W7 maxW 48.3
+rest: trending (er>=0.5 at the loss) 60 / range 60 L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+rest: trending (er>=0.5 at the loss) 60 / range 90 L  98/234 all     82.72 cr live   3.64 L f18    30.19 L l18    2.67 cr nobig   3.30 cr costs   1.55 cr fall  -60.5 +19/-10 ref L16 W11 maxW 62.5
+rest: trending (er>=0.5 at the loss) 60 / range 120 L  96/232 all     97.66 cr live   3.54 L f18    26.50 L l18    3.58 cr nobig   3.88 cr costs   1.59 cr fall  -60.5 +20/-8 ref L19 W12 maxW 62.5
+rest: trending (er>=0.5 at the loss) 90 / range 0 L 103/239 all     61.66 cr live   1.73 L f18    50.59 L l18    1.19 cr nobig   1.17 cr costs   1.63 cr fall  -60.9 +21/-8 ref L10 W10 maxW 57.2
+rest: trending (er>=0.5 at the loss) 90 / range 30 L 102/237 all     63.26 cr live   1.56 L f18    55.51 L l18    1.11 cr nobig   1.20 cr costs   1.64 cr fall  -60.9 +20/-8 ref L11 W11 maxW 57.2
+rest: trending (er>=0.5 at the loss) 90 / range 45 L  99/233 all     62.19 cr live   1.51 L f18    55.51 L l18    1.09 cr nobig   1.18 cr costs   1.65 cr fall  -61.3 +20/-9 ref L13 W11 maxW 57.2
+rest: trending (er>=0.5 at the loss) 90 / range 60 L  98/232 all     63.30 cr live   1.51 L f18    50.70 L l18    1.21 cr nobig   1.20 cr costs   1.66 cr fall  -61.3 +20/-8 ref L14 W10 maxW 57.2
+rest: trending (er>=0.5 at the loss) 90 / range 90 L  95/227 all     35.13 cr live   1.57 L f18    32.83 L l18    1.04 cr nobig   1.42 cr costs   1.31 cr fall  -60.5 +16/-13 ref L17 W15 maxW 62.5
+rest: trending (er>=0.5 at the loss) 90 / range 120 L  94/225 all     37.86 cr live   1.53 L f18    26.30 L l18    1.40 cr nobig   1.52 cr costs   1.32 cr fall  -60.5 +20/-10 ref L20 W16 maxW 62.5
+rest: trending (er>=0.5 at the loss) 120 / range 0 L 100/231 all     46.04 cr live   1.37 L f18    65.35 L l18    68.02 L nobig   1.18 cr costs   1.53 cr fall  -60.5 +17/-11 ref L15 W17 maxW 63.4
+rest: trending (er>=0.5 at the loss) 120 / range 30 L  99/229 all     47.24 cr live   1.26 L f18    71.74 L l18    63.58 L nobig   1.21 cr costs   1.54 cr fall  -60.5 +16/-12 ref L16 W18 maxW 63.4
+rest: trending (er>=0.5 at the loss) 120 / range 45 L  97/225 all     44.66 cr live   1.21 L f18    71.74 L l18    60.12 L nobig   1.14 cr costs   1.53 cr fall  -61.0 +16/-13 ref L17 W19 maxW 63.4
+rest: trending (er>=0.5 at the loss) 120 / range 60 L  96/223 all     42.22 cr live   1.21 L f18    60.84 L l18    67.32 L nobig   1.08 cr costs   1.52 cr fall  -61.0 +16/-11 ref L18 W19 maxW 63.4
+rest: trending (er>=0.5 at the loss) 120 / range 90 L  94/221 all     40.27 cr live   1.23 L f18    69.11 L l18    56.53 L nobig   2.16 cr costs   1.41 cr fall  -61.0 +15/-14 ref L20 W22 maxW 63.4
+rest: trending (er>=0.5 at the loss) 120 / range 120 L  92/219 all     44.84 cr live   1.23 L f18    55.44 L l18    78.42 L nobig   2.42 cr costs   1.47 cr fall  -61.0 +13/-18 ref L24 W22 maxW 63.4
+ chosen on first 18: rest: trending (er>=0.5 at the loss) 30 / range 45 -> last18 1.68 cr (rank 15 of 36)
+ chosen on last 18 : rest: trending (er>=0.5 at the loss) 60 / range 120 -> first18 26.50 L (rank 28 of 36)
+
+== minutes_by_family (36)
+rest: Leader 0 / others 0                    L 115/257 all     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig   61.62 L costs   1.43 cr fall  -66.5 +0/-0 ref L0 W0 maxW 0.0
+rest: Leader 0 / others 30                   L 111/249 all     39.02 cr live   2.19 L f18    28.69 L l18    1.33 cr nobig   75.96 L costs   1.47 cr fall  -69.8 +16/-9 ref L5 W5 maxW 48.3
+rest: Leader 0 / others 45                   L 111/248 all     37.31 cr live   2.19 L f18    28.69 L l18    1.27 cr nobig   72.71 L costs   1.46 cr fall  -69.8 +16/-9 ref L5 W6 maxW 48.3
+rest: Leader 0 / others 60                   L 110/247 all     44.24 cr live   2.19 L f18    34.01 L l18    1.27 cr nobig   83.47 L costs   1.54 cr fall  -64.2 +17/-7 ref L6 W6 maxW 48.3
+rest: Leader 0 / others 90                   L 109/246 all     40.82 cr live   2.19 L f18    37.36 L l18    1.06 cr nobig   77.20 L costs   1.55 cr fall  -64.2 +17/-9 ref L6 W8 maxW 48.3
+rest: Leader 0 / others 120                  L 107/243 all     49.51 cr live   2.19 L f18    34.10 L l18    1.41 cr nobig   93.11 L costs   1.63 cr fall  -64.2 +14/-8 ref L10 W9 maxW 48.3
+rest: Leader 30 / others 0                   L 111/253 all     61.77 cr live   2.83 L f18    35.32 L l18    1.71 cr nobig   1.19 cr costs   1.65 cr fall  -62.1 +7/-4 ref L3 W0 maxW -8.9
+rest: Leader 30 / others 30                  L 107/245 all     71.09 cr live   2.19 L f18    39.14 L l18    1.77 cr nobig   1.35 cr costs   1.68 cr fall  -60.9 +19/-7 ref L8 W5 maxW 48.3
+rest: Leader 30 / others 45                  L 107/244 all     67.97 cr live   2.19 L f18    39.14 L l18    1.69 cr nobig   1.29 cr costs   1.67 cr fall  -60.9 +19/-7 ref L8 W6 maxW 48.3
+rest: Leader 30 / others 60                  L 106/243 all     80.62 cr live   2.19 L f18    46.43 L l18    1.69 cr nobig   1.52 cr costs   1.72 cr fall  -60.9 +19/-8 ref L9 W6 maxW 48.3
+rest: Leader 30 / others 90                  L 105/242 all     74.43 cr live   2.19 L f18    51.03 L l18    1.42 cr nobig   1.41 cr costs   1.71 cr fall  -60.9 +20/-8 ref L9 W8 maxW 48.3
+rest: Leader 30 / others 120                 L 103/239 all     90.18 cr live   2.19 L f18    46.53 L l18    1.89 cr nobig   1.70 cr costs   1.79 cr fall  -60.9 +14/-11 ref L13 W9 maxW 48.3
+rest: Leader 45 / others 0                   L 108/249 all     67.19 cr live   2.80 L f18    38.84 L l18    1.69 cr nobig   1.29 cr costs   1.68 cr fall  -62.1 +10/-3 ref L4 W1 maxW 12.4
+rest: Leader 45 / others 30                  L 104/241 all     77.27 cr live   2.14 L f18    43.03 L l18    1.75 cr nobig   1.47 cr costs   1.71 cr fall  -61.3 +18/-8 ref L9 W6 maxW 48.3
+rest: Leader 45 / others 45                  L 104/240 all     73.88 cr live   2.13 L f18    43.03 L l18    1.68 cr nobig   1.41 cr costs   1.70 cr fall  -61.3 +18/-8 ref L9 W7 maxW 48.3
+rest: Leader 45 / others 60                  L 103/239 all     87.61 cr live   2.13 L f18    51.03 L l18    1.68 cr nobig   1.66 cr costs   1.75 cr fall  -61.3 +20/-9 ref L10 W7 maxW 48.3
+rest: Leader 45 / others 90                  L 102/238 all     80.87 cr live   2.14 L f18    56.08 L l18    1.41 cr nobig   1.53 cr costs   1.74 cr fall  -61.3 +19/-9 ref L10 W9 maxW 48.3
+rest: Leader 45 / others 120                 L 100/235 all     98.04 cr live   2.14 L f18    51.17 L l18    1.87 cr nobig   1.85 cr costs   1.82 cr fall  -61.3 +16/-10 ref L14 W10 maxW 48.3
+rest: Leader 60 / others 0                   L 106/249 all    114.10 cr live   4.44 L f18    35.44 L l18    3.13 cr nobig   2.18 cr costs   1.84 cr fall  -62.1 +10/-3 ref L7 W0 maxW -0.8
+rest: Leader 60 / others 30                  L 102/241 all    131.38 cr live   3.59 L f18    39.31 L l18    3.25 cr nobig   2.49 cr costs   1.87 cr fall  -61.3 +20/-8 ref L12 W5 maxW 48.3
+rest: Leader 60 / others 45                  L 102/240 all    125.61 cr live   3.57 L f18    39.31 L l18    3.11 cr nobig   2.38 cr costs   1.86 cr fall  -61.3 +20/-8 ref L12 W6 maxW 48.3
+rest: Leader 60 / others 60                  L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+rest: Leader 60 / others 90                  L 100/238 all    137.34 cr live   3.57 L f18    51.18 L l18    2.61 cr nobig   2.61 cr costs   1.90 cr fall  -61.3 +20/-10 ref L13 W8 maxW 48.3
+rest: Leader 60 / others 120                 L  98/235 all    166.59 cr live   3.57 L f18    46.70 L l18    3.47 cr nobig   3.13 cr costs   1.98 cr fall  -61.3 +16/-9 ref L17 W9 maxW 48.3
+rest: Leader 90 / others 0                   L 101/238 all     29.22 cr live   1.98 L f18    22.75 L l18    1.25 cr nobig   1.19 cr costs   1.24 cr fall  -62.5 +14/-9 ref L11 W7 maxW 62.5
+rest: Leader 90 / others 30                  L  97/230 all     33.64 cr live   1.63 L f18    25.24 L l18    1.30 cr nobig   1.35 cr costs   1.26 cr fall  -60.5 +20/-11 ref L16 W12 maxW 62.5
+rest: Leader 90 / others 45                  L  97/229 all     32.17 cr live   1.54 L f18    25.24 L l18    1.24 cr nobig   1.29 cr costs   1.25 cr fall  -60.5 +20/-11 ref L16 W13 maxW 62.5
+rest: Leader 90 / others 60                  L  96/228 all     38.15 cr live   1.54 L f18    29.92 L l18    1.24 cr nobig   1.54 cr costs   1.31 cr fall  -60.5 +20/-10 ref L17 W13 maxW 62.5
+rest: Leader 90 / others 90                  L  95/227 all     35.13 cr live   1.57 L f18    32.83 L l18    1.04 cr nobig   1.42 cr costs   1.31 cr fall  -60.5 +16/-13 ref L17 W15 maxW 62.5
+rest: Leader 90 / others 120                 L  93/224 all     42.67 cr live   1.57 L f18    30.00 L l18    1.38 cr nobig   1.71 cr costs   1.40 cr fall  -60.5 +15/-14 ref L21 W16 maxW 62.5
+rest: Leader 120 / others 0                  L 100/233 all     30.74 cr live   1.52 L f18    42.11 L l18    70.79 L nobig   1.66 cr costs   1.31 cr fall  -65.0 +12/-13 ref L14 W13 maxW 63.4
+rest: Leader 120 / others 30                 L  96/225 all     35.35 cr live   1.24 L f18    46.66 L l18    73.56 L nobig   1.91 cr costs   1.32 cr fall  -61.0 +18/-13 ref L19 W18 maxW 63.4
+rest: Leader 120 / others 45                 L  96/224 all     33.80 cr live   1.21 L f18    46.66 L l18    70.32 L nobig   1.83 cr costs   1.31 cr fall  -61.0 +18/-13 ref L19 W19 maxW 63.4
+rest: Leader 120 / others 60                 L  95/223 all     40.02 cr live   1.21 L f18    55.22 L l18    70.32 L nobig   2.17 cr costs   1.39 cr fall  -61.0 +18/-12 ref L20 W19 maxW 63.4
+rest: Leader 120 / others 90                 L  94/222 all     36.94 cr live   1.23 L f18    60.72 L l18    59.07 L nobig   1.99 cr costs   1.39 cr fall  -61.0 +15/-15 ref L20 W21 maxW 63.4
+rest: Leader 120 / others 120                L  92/219 all     44.84 cr live   1.23 L f18    55.44 L l18    78.42 L nobig   2.42 cr costs   1.47 cr fall  -61.0 +13/-18 ref L24 W22 maxW 63.4
+ chosen on first 18: rest: Leader 120 / others 90 -> last18 59.07 L (rank 36 of 36)
+ chosen on last 18 : rest: Leader 60 / others 120 -> first18 46.70 L (rank 9 of 36)
+
+== minutes_flat (9)
+rest 15 everywhere                           L 112/252 all     56.29 cr live   2.50 L f18    38.69 L l18    1.42 cr nobig   1.06 cr costs   1.64 cr fall  -60.9 +19/-6 ref L4 W3 maxW 13.7
+rest 20 everywhere                           L 111/250 all     43.46 cr live   2.50 L f18    28.65 L l18    1.48 cr nobig   81.62 L costs   1.48 cr fall  -69.8 +16/-7 ref L6 W4 maxW 48.3
+rest 30 everywhere                           L 107/245 all     71.09 cr live   2.19 L f18    39.14 L l18    1.77 cr nobig   1.35 cr costs   1.68 cr fall  -60.9 +19/-7 ref L8 W5 maxW 48.3
+rest 45 everywhere                           L 104/240 all     73.88 cr live   2.13 L f18    43.03 L l18    1.68 cr nobig   1.41 cr costs   1.70 cr fall  -61.3 +18/-8 ref L9 W7 maxW 48.3
+rest 60 everywhere                           L 101/239 all    148.84 cr live   3.57 L f18    46.58 L l18    3.11 cr nobig   2.80 cr costs   1.91 cr fall  -61.3 +22/-7 ref L13 W6 maxW 48.3
+rest 75 everywhere                           L  97/235 all    131.87 cr live   3.64 L f18    39.31 L l18    3.27 cr nobig   3.34 cr costs   1.87 cr fall  -60.5 +16/-12 ref L16 W9 maxW 48.3
+rest 90 everywhere                           L  95/227 all     35.13 cr live   1.57 L f18    32.83 L l18    1.04 cr nobig   1.42 cr costs   1.31 cr fall  -60.5 +16/-13 ref L17 W15 maxW 62.5
+rest 120 everywhere                          L  92/219 all     44.84 cr live   1.23 L f18    55.44 L l18    78.42 L nobig   2.42 cr costs   1.47 cr fall  -61.0 +13/-18 ref L24 W22 maxW 63.4
+rest 180 everywhere                          L  86/209 all     40.35 cr live   1.50 L f18    51.99 L l18    75.56 L nobig   2.97 cr costs   1.45 cr fall  -55.1 +17/-15 ref L29 W26 maxW 63.7
+ chosen on first 18: rest 120 everywhere -> last18 78.42 L (rank 8 of 9)
+ chosen on last 18 : rest 75 everywhere -> first18 39.31 L (rank 5 of 9)

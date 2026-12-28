@@ -51,7 +51,8 @@ def _ew(prev, x, dt, half_life):
 
 def _imb(a, b):
     with np.errstate(divide="ignore", invalid="ignore"):
-        return np.where((a + b) > 0, (a - b) / (a + b), np.nan)
+        total = a + b
+        return np.where(total > 0, (a - b) / total, np.nan)
 
 
 class Flow:
@@ -92,9 +93,10 @@ class Flow:
         last = getattr(m, "raw_prints", s["ltp"])
         pa, pb, pl = p["ask"], p["bid"], getattr(m, "prev_prints", p["ltp"])
         last = np.where(np.isfinite(last) & (last > 0), last, np.nan)
-        buy = (dq > 0) & (pa > 0) & (last >= pa)
-        sell = (dq > 0) & (pb > 0) & (last <= pb) & ~buy
-        mid = (dq > 0) & ~buy & ~sell
+        print_mask = dq > 0
+        buy = print_mask & (pa > 0) & (last >= pa)
+        sell = print_mask & (pb > 0) & (last <= pb) & ~buy
+        mid = print_mask & ~buy & ~sell
         up = mid & (last > pl)
         dn = mid & (last < pl)
         vb = np.where(buy | up, dq, 0.0)
@@ -104,8 +106,9 @@ class Flow:
         # T02: the three 10-s EWMAs in one stacked call (elementwise: the same arithmetic per row)
         agg = _ew(np.asarray((self.agg_b, self.agg_s, self.unc)), np.asarray((vb, vs, vu)) * rate, dt, 10.0)
         self.agg_b, self.agg_s, self.unc = agg[0], agg[1], agg[2]
-        self.vol_s = _ew(self.vol_s, dq * rate, dt, 5.0)
-        self.vol_base = _ew(self.vol_base, dq * rate, dt, 300.0)
+        volume_rate = dq * rate
+        self.vol_s = _ew(self.vol_s, volume_rate, dt, 5.0)
+        self.vol_base = _ew(self.vol_base, volume_rate, dt, 300.0)
         # Same wall-clock window as the depth comparison, even under irregular sampling.
         now = m.now
         if self._volume and self._volume[-1][0] > now:
@@ -141,12 +144,15 @@ class Flow:
         # C-18 (advisor side): depth that has not refreshed for DEPTH_STALE_S says nothing about
         # the book now - frozen depth would otherwise read HOLDING. Such rows get no class.
         stale = self._depth_stale(m)
-        if stale is not None and stale.any():
-            for c in (self.cls_b, self.cls_s, self.cls_bo, self.cls_so):
-                c[stale] = UNK
-        # imbalances
-        self.imb_q = _imb(sb, ss)
-        self.imb_o = _imb(sbo, sso)
+        if stale is not None:
+            np.copyto(cls4, UNK, where=stale)
+        # A strict overflow policy can stop after assigning the first pair.
+        # Preserve that order for exceptions and custom NumPy handlers.
+        if np.geterr()["over"] in ("ignore", "warn"):
+            self.imb_q, self.imb_o = _imb(now4[::2], now4[1::2])
+        else:
+            self.imb_q = _imb(sb, ss)
+            self.imb_o = _imb(sbo, sso)
         tbq, tsq = s["tbq"].astype(float), s["tsq"].astype(float)
         self.imb_t = _imb(np.where(tbq > 0, tbq, np.nan), np.where(tsq > 0, tsq, np.nan))
         pt = m.imb_t_ago(30)
@@ -191,25 +197,31 @@ class Flow:
         with np.errstate(divide="ignore", invalid="ignore"):
             r10 = np.log(now / a10)
             r60 = np.log(now / a60)
-        cls = np.full(now.shape, UNK)
         ok = np.isfinite(r10) & (a10 > 0) & (now > 0)
-        cls[ok] = HOLD
-        cls[ok & (r10 > 0.15)] = REFILL
+        cls = np.where(ok, HOLD, UNK)
+        if not ok.any():
+            return cls
+        refill = r10 > 0.15
+        np.putmask(cls, ok & refill, REFILL)
         # C-35: a side that drained over 60 s but is refilling over the last 10 s is REFILLING,
         # not still draining - DRAIN-SLOW only while the last 10 s is not itself a refill.
-        cls[ok & np.isfinite(r60) & (r60 <= -0.30) & (r10 > -0.40) & (r10 <= 0.15)] = DSLOW
         fast = ok & (r10 <= -0.40)
-        cls[fast] = DFAST
+        np.putmask(cls, ok & np.isfinite(r60) & (r60 <= -0.30) & ~fast & ~refill, DSLOW)
+        # Only a fast drain can be classified PULLED. Keep the division
+        # and the strict threshold exactly as before on every eligible row.
+        if not fast.any():
+            return cls
+        np.putmask(cls, fast, DFAST)
         drop = np.where(ok, a10 - now, 0.0)
         with np.errstate(divide="ignore", invalid="ignore"):
             explained = np.where(drop > 0, consumed10 / drop, 1.0)
-        cls[fast & (r10 <= -0.50) & (explained < 0.25)] = PULL
+        np.putmask(cls, fast & (r10 <= -0.50) & (explained < 0.25), PULL)
         return cls
 
     def side(self, i, direction):
         """The OPPOSING side's state for a contract that should move in `direction`
         (+1: the asks oppose a rising price). Returns (qty class, orders class, imbalance for)."""
-        imb = float(self.imb_o[i]) if np.isfinite(self.imb_o[i]) else 0.0
+        imb = float(self.imb_o[i]) if math.isfinite(self.imb_o[i]) else 0.0
         if direction > 0:
             return int(self.cls_s[i]), int(self.cls_so[i]), imb
         return int(self.cls_b[i]), int(self.cls_bo[i]), -imb
@@ -226,7 +238,7 @@ class Flow:
         agg = ((self.agg_b[i] - self.agg_s[i]) / tot) if tot > 0 else 0.0
         agg *= direction
         v = (chg5 if chg5 is not None else m.change(m.ltp, 5))[i] / 5.0 * direction
-        v = 0.0 if not np.isfinite(v) else max(-1.0, min(1.0, v / 0.5))
+        v = 0.0 if not math.isfinite(v) else max(-1.0, min(1.0, v / 0.5))
         trust = 0.5 + 0.5 * max(0.0, float(self.lead[i]))         # 0.5 .. 1.0
         book = 0.25 * drain_q + 0.25 * drain_o + 0.15 * imb + 0.1 * (1.0 if (cq == PULL or co == PULL) else 0.0)
         return 0.25 * v + 0.25 * agg + trust * book

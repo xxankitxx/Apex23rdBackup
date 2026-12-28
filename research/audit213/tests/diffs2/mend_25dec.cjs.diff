@@ -1,0 +1,8 @@
+--- before:research/ui30/break/mend_card2/copy/tests/mend_25dec.cjs
++++ now:tests/mend_25dec.cjs
+@@ -70,2 +70,5 @@
+   A.equal(p(null),'');A.equal(p({rs:612.6,points:.86}),'');A.equal(ctl().step(...STATES.flat).m.paidTip,'');
++  A.match(p({rs:612.6,sell:300,even:137.1,est:false,basis:'sweep'}),/^PAID: the order book/);
++  A.match(p({rs:612.6,sell:300,even:137.1,est:true,basis:'touch'}),/^PAID is an estimate: the best offer at the purchase/);
++  A.match(p({rs:612.6,sell:300,even:null,est:true,basis:'ltp'}),/^PAID is an estimate: the last traded price/);
+ });

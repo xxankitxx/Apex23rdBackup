@@ -1,0 +1,6 @@
+system Python: other python processes 1, counted as heavy jobs 1
+   WARNING would list: C:\Users\x\AppData\Local\Programs\Python\Python313\python.exe -B -m research.audits.doc210.live_worker wnsm_1a2b3c4d 1002 D:\ApexOptions\data 8780
+.venv: other python processes 5, counted as heavy jobs 2
+   WARNING would list: D:\ApexOptions\.venv\Scripts\python.exe -B -m research.audits.doc210.live_worker wnsm_1a2b3c4d 1002 D:\ApexOptions\data 8780
+   WARNING would list: D:\ApexOptions\.venv\Scripts\python.exe -B -m research.audits.doc210.live_worker wnsm_1a2b3c4d 1002 D:\ApexOptions\data 8780
+real process query now: 5.8 s, 15 other python processes

@@ -1,0 +1,33 @@
+ok   0    19s modified    tests/test172_probes.py: 10 passed in 14.02s
+ok   0    17s modified    tests/test_avwap202.py: 5 passed in 11.26s
+ok   0    55s modified    tests/test_forecast_repairs.py: 23 passed in 45.00s
+ok   0    39s run_apex    tests/test171_startup.py: 41 passed in 29.44s
+ok   0    21s run_apex    tests/test174_host.py: 17 passed in 14.82s
+ok   0    34s run_apex    tests/test_companions_13dec.py: 21 passed in 27.49s
+ok   0    36s run_apex    tests/test_feed_24dec.py: 9 passed in 29.10s
+ok   0    36s run_apex    tests/test_forecast_lab_state.py: 22 passed in 25.32s
+ok   0    93s run_apex    tests/test_install.py: 17 passed in 84.10s (0:01:24)
+ok   0    16s run_apex    tests/test_laptop_24dec.py: 6 passed in 10.43s
+FAIL 1    43s run_apex    tests/test_live_path_15nov.py: 10 passed, 1 error in 35.94s
+       tests/test_live_path_15nov.py::test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid
+ok   0    23s run_apex    tests/test_ops169.py: 11 passed in 16.81s
+ok   0    37s run_apex    tests/test_ops_10nov.py: 10 passed in 31.47s
+ok   0    24s run_apex    tests/test_page_25dec.py: 16 passed in 17.88s
+FAIL 1   191s run_apex    tests/test_pair_engine_24dec.py: 8 passed, 1 error in 185.21s (0:03:05)
+       tests/test_pair_engine_24dec.py::test_live_launch_on_the_first_pair_day[session]
+FAIL TIMEOUT   237s run_apex    tests/test_pair_failures_24dec.py: 
+FAIL 1    70s run_apex    tests/test_readiness_166.py: 22 passed, 1 error in 56.61s
+       tests/test_readiness_166.py::test_a_half_line_that_was_no_trade_never_blocks_a_second_restart
+ok   0    69s run_apex    tests/test_run_apex_create_retry.py: 4 passed in 47.26s
+ok   0   109s run_apex    tests/test_scan_speed_25dec.py: 4 passed in 74.91s (0:01:14)
+FAIL 1    14s run_apex    tests/test_scorecard_24dec.py: 18 passed, 1 error in 10.17s
+       tests/test_scorecard_24dec.py::test_the_card_says_when_the_record_is_long_enough_to_judge
+FAIL 1    22s run_apex    tests/test_sim_reset.py: 1 passed, 1 error in 17.33s
+       tests/test_sim_reset.py::test_each_sim_run_gets_a_fresh_folder_and_continue_resumes_the_latest
+FAIL 1   141s run_apex    tests/test_summit_live_21dec.py: 5 passed, 1 error in 133.38s (0:02:13)
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[expiry] - ...
+ok   0    33s run_apex    tests/test_ui_layout.py: 14 passed in 26.61s
+FAIL 1    72s run_apex    tests/test_wp3.py: 7 passed, 1 error in 64.58s (0:01:04)
+       tests/test_wp3.py::test_corrupt_state_preserved - Failed: the test sess...
+ok   0   114s run_apex    tests/test_wp6.py: 16 passed, 2 xfailed in 111.21s (0:01:51)
+stopped by me at 03:39 to free port 9486 for the venv runs

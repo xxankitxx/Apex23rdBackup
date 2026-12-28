@@ -1,0 +1,39 @@
+PASS process class after ensure_live_priority | ABOVE_NORMAL_PRIORITY_CLASS -> ABOVE_NORMAL_PRIORITY_CLASS; log=['apex.feed_breeze priority verified: ABOVE_NORMAL_PRIORITY_CLASS']
+PASS install_sync_dispatch returns True
+PASS both methods replaced on the class the SDK uses | read=install_sync_dispatch.<locals>.read_socket recv=install_sync_dispatch.<locals>._receive_packet
+PASS wrap not stacked by repeated installs
+PASS c1: connect_stream connected, client is engineio.Client
+PASS c1: 3000 ticks delivered in order on one thread | got=3000 threads=1
+PASS c1: read thread level inside the tick handler == 2 | {2: 3000}
+PASS c1: read thread is engineio's own read_loop_task
+PASS c1: every PING answered with PONG | pongs=6 join_sent=True
+PASS log has the verified line | ['engineio: messages dispatched in the read loop, in order (D-106)', 'websocket scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+PASS c1 drop: socketio reconnected by itself (same client, new read thread) | stubs=2
+PASS c2 (library reconnect): 2000 ticks in order, one thread, level 2 | got=2000 levels=Counter({2: 2000})
+PASS wrap still the same function after reconnect
+PASS drop_stream returns True and the old read thread ends
+PASS c3: connect_stream connected, client is engineio.Client
+PASS c3: 3000 ticks delivered in order on one thread | got=3000 threads=1
+PASS c3: read thread level inside the tick handler == 2 | {2: 3000}
+PASS c3: read thread is engineio's own read_loop_task
+PASS c3: every PING answered with PONG | pongs=6 join_sent=True
+PASS c4 log raises: connect_stream connected, client is engineio.Client
+PASS c4 log raises: 3000 ticks delivered in order on one thread | got=3000 threads=1
+PASS c4 log raises: read thread level inside the tick handler == 2 | {2: 3000}
+PASS c4 log raises: read thread is engineio's own read_loop_task
+PASS c4 log raises: every PING answered with PONG | pongs=6 join_sent=True
+PASS c5 WinDLL raises: connect_stream connected, client is engineio.Client
+PASS c5 WinDLL raises: 3000 ticks delivered in order on one thread | got=3000 threads=1
+PASS c5 WinDLL raises: read thread level inside the tick handler == 0 | {0: 3000}
+PASS c5 WinDLL raises: read thread is engineio's own read_loop_task
+PASS c5 WinDLL raises: every PING answered with PONG | pongs=6 join_sent=True
+PASS c5 logged the unavailable warning | ['WARNING: websocket scheduling unavailable (OSError)']
+PASS c6 APEX_THREAD_BOOST=0: connect_stream connected, client is engineio.Client
+PASS c6 APEX_THREAD_BOOST=0: 3000 ticks delivered in order on one thread | got=3000 threads=1
+PASS c6 APEX_THREAD_BOOST=0: read thread level inside the tick handler == 0 | {0: 3000}
+PASS c6 APEX_THREAD_BOOST=0: read thread is engineio's own read_loop_task
+PASS c6 APEX_THREAD_BOOST=0: every PING answered with PONG | pongs=6 join_sent=True
+PASS c6 logged 'unchanged by request'
+PASS direct call: level 0 before and after a normal return | {'before': 0, 'raised': None, 'after': 0}
+PASS direct call: exception passes through unchanged, level restored | {'before': 0, 'raised': 'Boom', 'after': 0}
+SUMMARY python=3.13.0 exe=C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe engineio=? checks=38 failed=0 [] non-daemon threads left=[]

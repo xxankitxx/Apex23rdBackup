@@ -4,7 +4,7 @@ A standalone Nifty options dashboard for **live market data and paper trading**.
 
 ## Start on Windows
 
-Use **64-bit Python 3.13** with the Windows `py` launcher. Clone or extract the **whole repository** into a short, writable folder. Keep the supplied `data` directory alongside `apex`. The four accounts use the saved learning state, rules, probability model and prior-session summaries. No second application, research process, replay, Node installation or raw tick archive is required to launch.
+Use **64-bit Python 3.13** with the Windows `py` launcher. Clone or extract the **whole repository** into a short, writable folder. Keep the supplied `data` directory alongside `apex`. The accounts use the saved learning state, rules, probability model and prior-session summaries. Keep `research/audits/doc210` for the optional 24-book comparison. No manual worker launch, replay or raw tick archive is required.
 
 In PowerShell, open the folder containing `ApexOptions.cmd` and run this once.
 
@@ -23,11 +23,13 @@ Setup creates a project-local `.venv`, installs the versions tested on Windows f
 
 1. Complete Breeze login in the browser. Paste the new session value or the redirect URL into the hidden prompt in PowerShell. The default profile is `secrets\breeze.json`. No `p2` profile is needed. This repository tracks the default profile, so keep daily session changes local.
 2. `start` runs the online preflight. It starts the app only if preflight succeeds. To check connectivity without launching use `.\ApexOptions.cmd preflight`. If you get **NO-GO**, read the failed line. An expired session requires a new login. A busy port can mean the app is already open.
-3. Check [the local dashboard](http://127.0.0.1:8780/) for fresh data, four active accounts and the actual symbol coverage. The independent stock candle feed can be unavailable even when index quotes work. Forecast Lab starts alongside the engine. Use Ctrl+C to stop and wait for the final save message.
+3. Check [the local dashboard](http://127.0.0.1:8780/) for fresh data, the current lead and actual symbol coverage. The independent stock candle feed can be unavailable even when index quotes work. Forecast Lab starts alongside the engine. Use Ctrl+C to stop and wait for the final save message.
+4. The standard launcher enables **all 24 paper comparisons** and requests the **Windows engine and feed thread boost** by default for a live start. Explicit environment settings take precedence. Setting `APEX_SHADOW24=0` or `APEX_THREAD_BOOST=0` disables that feature. After launch, open **Other books → Shadow books today → [Compare 24 after costs](http://127.0.0.1:8780/shadow-24)**. Check that the report is current, all 24 pairs appear, processed frames increase and the data guard is clear. A live dashboard alone does not establish comparison coverage. Run the offline `check` before launch. The online preflight may warn and let the lead account continue when the paper comparison is unavailable. See [Doc 220](docs/220_LIVE_WATCH_AND_SR_28DEC.md) for the 28 December results and remaining checks.
 
 | Paper account | Purpose |
 | --- | --- |
-| Conductor | Advanced Entry + Exits + Pressure, the lead account |
+| Conductor from 24 December 2026 | Pullback first, Opening range second |
+| Five comparison accounts on the pair panel | Previous lead, profit floor, loss rest, premium plan and late-entry alternative |
 | Original Summit | Baseline |
 | Exits + Pressure | Exit and pressure changes |
 | Advanced Entry | Entry changes |
@@ -42,7 +44,7 @@ Previous-session inputs are dated. SIDE WATCH and other panels can withhold read
 
 ### Direct Python commands
 
-The wrapper uses `.venv\Scripts\python.exe run_apex.py` with `check`, `session`, `preflight` and `live`. For a separate profile append `--profile NAME` consistently to each of the last three commands. For a demonstration with generated prices and no broker login use `.\.venv\Scripts\python.exe run_apex.py sim`. Simulation uses a separate data folder and different defaults from the four-account live launch.
+The wrapper uses `.venv\Scripts\python.exe run_apex.py` with `check`, `session`, `preflight` and `live`. For a separate profile append `--profile NAME` consistently to each of the last three commands. For a demonstration with generated prices and no broker login use `.\.venv\Scripts\python.exe run_apex.py sim`. Simulation uses a separate data folder and different defaults from the live launch.
 
 ## Dashboard reference from the original release
 

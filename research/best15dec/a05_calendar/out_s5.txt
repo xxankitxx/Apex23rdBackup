@@ -1,0 +1,52 @@
+C1 BG + Breakout off 6 days out               88/223    747.41 cr live   5.58 L f18    1.47 cr l18    4.95 cr nobig   14.11 cr real    2.45 cr fall -60.2 4:16/5 bg:4/2 ref [31, 18, 0]
+C2 BG + Leader and Breakout off 6 days out    83/214    787.01 cr live   6.01 L f18    1.58 cr l18    4.85 cr nobig   14.83 cr real    2.47 cr fall -60.2 4:16/5 bg:4/2 ref [36, 26, 2]
+C2t BG + Leader, Breakout off when theta > -  82/215   1045.91 cr live   6.01 L f18    2.08 cr l18    4.91 cr nobig   19.66 cr real    2.55 cr fall -60.2 4:16/5 bg:4/2 ref [36, 24, 1]
+C3 G + B line 15 before 11:00                 91/231    575.36 cr live   7.41 L f18    1.18 cr l18    4.76 cr nobig   10.90 cr real    2.33 cr fall -59.5 4:15/3 bg:4/0 ref [32, 9, 0]
+C1+C3                                         85/221   1111.04 cr live   6.27 L f18    1.86 cr l18    5.81 cr nobig   20.85 cr real    2.55 cr fall -60.2 4:18/4 bg:8/2 ref [36, 19, 0]
+C2+C3                                         80/212   1169.95 cr live   6.90 L f18    2.00 cr l18    5.70 cr nobig   22.19 cr real    2.58 cr fall -60.2 4:18/4 bg:8/2 ref [41, 27, 2]
+C2t+C3                                        79/213   1555.03 cr live   6.90 L f18    2.63 cr l18    5.76 cr nobig   29.28 cr real    2.65 cr fall -60.2 4:18/4 bg:8/2 ref [41, 25, 1]
+C1 + B off on d34                             90/228    747.30 cr live   4.93 L f18    1.47 cr l18    4.95 cr nobig   14.06 cr real    2.43 cr fall -58.4 4:13/2 bg:7/5 ref [26, 14, 0]
+C1 + Leader no entry after 14:00              80/210   1024.81 cr live   7.95 L f18    1.19 cr l18    8.39 cr nobig   25.58 cr real    2.51 cr fall -54.7 4:18/6 bg:8/4 ref [40, 23, 1]
+C3 + Leader no entry after 14:00              83/218    788.66 cr live  10.92 L f18    95.11 L l18    8.09 cr nobig   19.87 cr real    2.40 cr fall -51.4 4:19/5 bg:10/3 ref [41, 14, 1]
+C1+C3 + Pullback no entry 11-12               81/218   1762.10 cr live   6.27 L f18    2.56 cr l18    6.70 cr nobig   33.28 cr real    2.68 cr fall -60.2 4:20/5 bg:11/3 ref [41, 19, 1]
+C1 morning only (before 11)                   90/226    703.25 cr live   6.07 L f18    1.25 cr l18    5.48 cr nobig   13.29 cr real    2.42 cr fall -60.2 4:16/5 bg:4/2 ref [31, 16, 0]
+C1 after 11 only                              92/230    392.63 cr live   5.96 L f18    1.05 cr l18    3.65 cr nobig    7.42 cr real    2.27 cr fall -59.5 4:13/5 bg:1/1 ref [27, 10, 0]
+Breakout off 5 and 6 days out                 85/216    575.31 cr live   5.58 L f18    1.13 cr l18    4.95 cr nobig   10.93 cr real    2.38 cr fall -61.8 4:16/7 bg:6/4 ref [35, 22, 0]
+Breakout off on exactly 5 days out            91/226    295.19 cr live   6.47 L f18    71.07 L l18    4.05 cr nobig    5.59 cr real    2.18 cr fall -64.7 4:13/6 bg:2/2 ref [31, 12, 0]
+Breakout off on exactly 4 days out            90/224    363.89 cr live   6.67 L f18    1.00 cr l18    3.54 cr nobig    6.94 cr real    2.21 cr fall -59.5 4:15/3 bg:3/2 ref [31, 12, 1]
+Breakout off on exactly 1 day out             90/224    337.16 cr live   6.23 L f18    83.75 L l18    3.92 cr nobig    6.36 cr real    2.24 cr fall -59.5 4:15/5 bg:2/2 ref [31, 14, 0]
+Breakout off every day                        75/194    328.69 cr live   5.50 L f18    89.89 L l18    3.56 cr nobig    6.17 cr real    2.23 cr fall -60.2 4:19/9 bg:11/10 ref [45, 33, 2]
+four + Breakout off 6 days out (no B, no G)  108/247     76.08 cr live   2.31 L f18    47.47 L l18    1.56 cr nobig    1.44 cr real    1.77 cr fall -63.8 4:4/2 bg:8/13 ref [7, 9, 0]
+
+ C1 BG + Breakout off 6 days out : days whose result differs from plain B+G (day %: four / B+G / this)
+   2026-10-21 d57 dte 6 -32.58 -28.7 -13.55 trades 8 -> 5
+   2026-10-22 d57 dte 5 -14.85 -9.87 -10.61 trades 4 -> 4
+   2026-10-23 d34 dte 4 97.57 106.77 102.45 trades 8 -> 8
+   2026-10-26 d1 dte 1 195.37 207.94 207.75 trades 10 -> 10
+   2026-10-27 exp dte 0 1061.05 1066.85 1068.88 trades 12 -> 12
+   2026-10-28 d57 dte 6 20.05 20.09 48.71 trades 7 -> 6
+   2026-11-11 d57 dte 6 -3.36 -3.35 4.56 trades 5 -> 4
+   2026-11-25 d57 dte 6 18.37 18.38 71.07 trades 9 -> 8
+   2026-12-02 d57 dte 6 12.16 12.16 -3.47 trades 4 -> 3
+   2026-12-09 d57 dte 6 -9.22 4.72 2.96 trades 4 -> 1
+   extra refusals: [('10-21', '09:20', 'noise', 0.2), ('10-21', '12:18', 'noise', -5.0), ('10-21', '12:31', 'noise', -8.6), ('10-21', '13:41', 'noise', -7.1), ('10-21', '13:57', 'ts_c2', 3.2), ('10-28', '09:20', 'noise', 2.5), ('10-28', '10:05', 'noise', 2.5), ('10-28', '10:44', 'noise', -8.9), ('11-11', '09:20', 'noise', -7.6), ('11-25', '09:23', 'noise', 9.9), ('11-25', '09:45', 'noise', -3.6), ('11-25', '10:14', 'noise', 4.5), ('12-02', '09:20', 'noise', 10.1), ('12-02', '11:32', 'noise', 10.7), ('12-09', '09:20', 'noise', 3.3), ('12-09', '09:35', 'noise', 9.3), ('12-09', '10:00', 'noise', -9.9)]
+
+ C2 BG + Leader and Breakout off 6 days out : days whose result differs from plain B+G (day %: four / B+G / this)
+   2026-10-21 d57 dte 6 -32.58 -28.7 -13.55 trades 8 -> 5
+   2026-10-22 d57 dte 5 -14.85 -9.87 -10.61 trades 4 -> 4
+   2026-10-23 d34 dte 4 97.57 106.77 102.45 trades 8 -> 8
+   2026-10-26 d1 dte 1 195.37 207.94 207.75 trades 10 -> 10
+   2026-10-27 exp dte 0 1061.05 1066.85 1068.88 trades 12 -> 12
+   2026-10-28 d57 dte 6 20.05 20.09 32.7 trades 7 -> 5
+   2026-11-11 d57 dte 6 -3.36 -3.35 25.8 trades 5 -> 2
+   2026-11-25 d57 dte 6 18.37 18.38 54.34 trades 9 -> 4
+   2026-12-02 d57 dte 6 12.16 12.16 4.91 trades 4 -> 1
+   2026-12-09 d57 dte 6 -9.22 4.72 2.96 trades 4 -> 1
+   extra refusals: [('10-21', '09:20', 'noise', 0.2), ('10-21', '12:18', 'noise', -5.0), ('10-21', '12:31', 'noise', -8.6), ('10-21', '13:41', 'noise', -7.1), ('10-21', '13:57', 'ts_c2', 3.2), ('10-28', '09:20', 'noise', 2.5), ('10-28', '10:05', 'noise', 2.5), ('10-28', '10:44', 'noise', -8.9), ('10-28', '10:46', 'ts_c2', 7.4), ('10-28', '12:17', 'ts_c2', 38.0), ('10-28', '13:28', 'ts_c2', -3.4), ('11-11', '09:20', 'noise', -7.6), ('11-11', '12:18', 'ts_c2', 8.4), ('11-11', '14:00', 'ts_c2', -9.0), ('11-11', '14:17', 'ts_c2', 1.5), ('11-25', '09:23', 'noise', 9.9), ('11-25', '09:45', 'noise', -3.6), ('11-25', '10:14', 'noise', 4.5), ('11-25', '12:15', 'ts_c2', 3.1), ('11-25', '12:36', 'ts_c2', 25.5), ('11-25', '13:36', 'ts_c2', 1.1), ('11-25', '14:07', 'ts_c2', 4.9), ('11-25', '14:28', 'ts_c2', -2.5), ('11-25', '14:42', 'ts_c2', -4.7), ('12-02', '09:20', 'noise', 10.1), ('12-02', '10:19', 'ts_c2', 2.8), ('12-02', '10:55', 'ts_c2', -10.5), ('12-02', '11:32', 'noise', 10.7), ('12-02', '13:52', 'ts_c2', 3.8), ('12-09', '09:20', 'noise', 3.3), ('12-09', '09:35', 'noise', 9.3), ('12-09', '10:00', 'noise', -9.9)]
+
+ C3 G + B line 15 before 11:00 : days whose result differs from plain B+G (day %: four / B+G / this)
+   2026-10-30 d34 dte 4 -2.28 -2.32 7.95 trades 4 -> 5
+   2026-11-13 d34 dte 4 -17.37 -20.09 -8.6 trades 5 -> 4
+   2026-11-18 d57 dte 5 16.83 29.89 33.02 trades 7 -> 6
+   2026-12-04 d34 dte 4 -3.72 12.91 29.68 trades 4 -> 3
+   extra refusals: [('10-30', '09:45', 'ts_c2', -1.7), ('11-13', '10:53', 'ts_c2', -12.6), ('11-18', '10:28', 'ts_c2', -2.4), ('11-18', '12:11', 'ts_c2', -10.3), ('12-04', '10:24', 'ts_c2', -12.9), ('12-04', '13:23', 'ts_c2', 2.2)]

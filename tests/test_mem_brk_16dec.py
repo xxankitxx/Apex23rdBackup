@@ -57,7 +57,7 @@ def test_registered_as_a_shadow_book_in_no_pool():
     assert "mem_brk" in learning.SHADOW_BOOKS and config.validate() == []
     assert "mem_brk" not in [m["book"] for m in cond.Conductor(DAY, names, log_dir="").members]
     assert "mem_brk" not in cond.account_books(DAY)
-    assert voice.book_words("mem_brk")["name"] == "Memory-break book"
+    assert voice.book_words("mem_brk")["name"] == "Option climbs back over yesterday's fall"
 
 
 def test_levels_are_read_only_when_fresh_and_for_todays_weekly(tmp_path):

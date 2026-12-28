@@ -1,0 +1,8 @@
+book,main_cause,verdict,change,evidence
+spot_ft_prem10,"costs: about zero before them, 31 trades a day, both sides of a 12-minute range",RETIRE,"none needed; optional replacement is a 40/20 bracket (lead only)","30 sessions: 890 trades, +0.15 % at book price, -0.05 % at ask/bid, -0.35 % after charges; two years 13,000 rebuilt trades -0.32 %"
+spot_orb45,"entry side wrong from the start (stops); one +92.8 % trade, itself caused by the late range window, carries the record",KEEP,"none new; the right-range fix of 24 Dec is correct (touches live)","32 trades +1.86 %, -1.07 % without 8 Dec; rebuilt with the right range -0.32 %; two years +0.31 % (-0.78 to +1.44)"
+spot_orb45_r002,"copy of spot_orb45 on expiry days (its rule is off there)",RETIRE,none,"6 trades, all also in spot_orb45; 1 of 28 normal-day trades passed its rule (books25dec/15)"
+spot_orb45_r003,"same trades as spot_orb45 less four refusals (3 losers, 1 winner)",TOO FEW,"none; keep as comparison","28 trades +3.05 %, -1.57 % without best two; 4 refused trades in 24 sessions"
+spot_orb45_r005,"exact copy of spot_orb45",RETIRE,none,"32 of 32 trades identical in 30 sessions"
+orbfade,"too few trades; most losers are quick trailing stops",TOO FEW,"keep exits as they are","22 trades +2.34 %, -1.12 % without best two; three other exits gave more losers"
+mem_brk,"no trade: its setup has not come in 6 live days",TOO FEW,none,"two-year rate is 88 trade days in 492, so 6 quiet days happen about 3 times in 10"

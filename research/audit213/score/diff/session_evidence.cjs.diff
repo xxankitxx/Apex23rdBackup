@@ -1,0 +1,174 @@
+--- research/audit213/score/base/session_evidence.cjs	2026-12-28 03:08:12.568812400 +0530
++++ /dev/fd/63	2026-12-28 03:08:12.000000000 +0530
+@@ -116,11 +116,11 @@
+     },ms));
+     return false;
+   }
+   const win=global.window={evidenceObserver:true};
+-  for(const name of ['levels','stocks','flows','model','research'])
++  for(const name of ['levels','stocks','flows','model','research','extremes'])
+     require(path.join(__dirname,'static','insight-'+name+'.js'));
+-  const calc=win.ApexEvidence.create(), history=win.ApexResearch.create();
++  const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
+   const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
+   function get(p){
+     try{ if(fs.statSync(p).size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
+     return null;
+@@ -203,9 +203,9 @@
+   note('started · process '+process.pid+(process.version?' · node '+process.version:'')+
+     (restore?' · snapshot on disk for '+String(restore.day).slice(0,10):' · no usable snapshot on disk'));
+   // Only a successful append acknowledges a stage. Compare immutable
+   // stage references, never serialise the entire journal on a warm tick.
+-  const stageSeen=new Map(), kinds=['fill','first','decision','close'];
++  const stageSeen=new Map(), kinds=['fill','first','verified','decision','close'];
+   let writtenRevision=0, lastAnalysis=null, owed=false, buildChanges=0;
+   function remember(stages){
+     for(const [id,st] of stages)stageSeen.set(id,kinds.map(k=>st[k]));
+     while(stageSeen.size>64)stageSeen.delete(stageSeen.keys().next().value);
+@@ -250,9 +250,9 @@
+       Array.isArray(a.markers)&&a.markers.length<=400&&a.markers.every(t=>Number.isFinite(t)&&t<=at)&&
+       (a.peak==null||Array.isArray(a.peak.values)&&a.peak.values.length===6&&Number.isFinite(a.peak.netRs)&&a.peak.at<=at);
+   }
+   function startDay(day,now){
+-    session=day;stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
++    session=day;extremes.reset();stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
+     // A regressive first delivery must not discard the recovered watermark.
+     // Never restore an invalid, future, wrong-build or other-session snapshot.
+     // docs/186 B4: another gateway build costs only the saved analysis, not the journal or health.
+     const sameGateway=!gatewayBuild || !restore?.gatewayBuild || restore.gatewayBuild===gatewayBuild;
+@@ -274,9 +274,9 @@
+         logged=Math.floor(last);loggedTx=restore.tx;loggedLagValid=h.lagValid;
+       }
+       // Invalid reference counts can throw on every subsequent sample.
+       // Keep the independently validated fill journal and sequence watermark.
+-      if(!sameGateway){restore.analysis=null;buildChanges++;}
++      if(!sameGateway){restore.analysis=null;restore.extremes=null;buildChanges++;}
+       else if(!recoverable(restore.analysis,day,last)){
+         restore.analysis=null;restoreFailures++;failures++;
+       }
+     }
+@@ -348,8 +348,9 @@
+       if(restore){
+         calc.merge(s,restore.journal);
+         if(restore.health.detailLogged)remember(calc.journal().stages);
+         lastAnalysis=restore.analysis;
++      if(restore.extremes && restore.extremes.last<=restore.at && !extremes.restore(restore.extremes,s))restoreFailures++;
+         restore=null;
+       }
+       const tx=identity(s),lagValid=win.ApexEvidence.validLag(s);
+       // This second is already written and nothing about a trade changed: the reading below
+@@ -357,8 +358,11 @@
+       const repeat=wrote===sec&&lastTx===tx&&lagValid===lastLagValid&&!terminal&&!s.pos&&
+         writtenRevision===calc.stageRevision()&&calc.idle?.()===true;
+       panelData(s,sec);
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
++    // Every accepted publication, including a peak between two journal seconds.
++    // No new reads, timers or writes. Persist with the next ordinary snapshot.
++    extremes.observe(s,f.current);
+       // Memory only, and never a reason to lose the row or the snapshot.
+       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
+       tm[3]=mono();
+       const revision=calc.stageRevision();
+@@ -396,16 +400,29 @@
+         return !prior || kinds.some((k,i)=>st[k]!==prior[i]);
+       });
+       let kept={};
+       try{kept=record.row(s,f,analysis,b,sec);}catch(e){recordFault(e);}
+-      const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
++      const proof=r=>{
++      const sr=r.rows[4], f=sr.facts;
++      return {v:1,gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,support:r.support,
++        range:[r.directionLo,r.directionHi],direction:r.direction,
++        checks:win.ApexEvidence.gradeChecks(r),overlap:r.rows.map(v=>v.overlap),
++        ratio:Math.max(r.p,r.n)-3*(Math.min(r.p,r.n)+100-r.coverage),
++        confirmation:r.rows[0].confirmation??null,counter:r.counter,
++        avwap:r.rows[0].setup??{v:1,state:'unavailable',qualified:false,why:r.rows[0].reason?.slice(0,100)},
++        level:[sr.remainingFor??null,sr.remainingAgainst??null],gaps:f?.gaps,continuity:f?.continuity,
++        exit:r.exitVerdict??null};
++    };
++    const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
+         recovery:calc.recovery?.(),stages:stageRows.length?stageRows:undefined,
+         controller:a.context?.controller?.plan,exitPending:a.context?.exitPending?.since,order:a.context?.order?.leg,
+         gaps,ageRejected,reordered,seqResets,detailFailures,snapshotFailures,inputRejected,restoreFailures,
+         recorder:{state:s.health?.rec_state,backlog:s.health?.rec_backlog,dropped:s.health?.rec_dropped,
+           packetErrors:s.health?.packet_errors},
+         contract:[a.strike,a.side,a.qty],trade:s.pos?[s.pos.key,s.pos.t_in,s.pos.trigger_t,s.pos.src]:null,
+-        reading:[a.net,a.coverage,a.score,a.grade,a.essential,a.pending],detail,votes,dials:three,
++        quoteClock:{lag:s.health?.lag_s??null,receivedAge:s.fut_age??null,print:s.fut_trade_stamp_s??null,
++          printAge:s.fut_trade_age_s??null,guard:s.blackout?.on===true,feed:s.feed??null},
++        gradeVersion:a.gradeVersion,reading:[a.net,a.coverage,a.score,a.grade,a.essential,a.pending],detail,votes,dials:three,
+         peers:a.context?.peers,
+         other:!s.pos && f.other ? {contract:[f.other.strike,f.other.side,f.other.qty],
+           reading:[f.other.net,f.other.coverage,f.other.score,f.other.grade,f.other.essential,f.other.pending],
+           detail:f.other.rows.map(r=>[r.budget,r.quality,r.value,r.quality?r.points:null,r.quality?null:r.reason.slice(0,110)])}:null,
+@@ -416,9 +433,9 @@
+         prices:(analysis.rows||[]).map(r=>[r.k,r.q,r.buy,r.bid,r.net,r.coverage,r.base,r.adverse,r.why]),
+         heldExit:s.pos&&analysis.rows?.length?((r)=>({contract:r.k,units:r.q,paperEntry:s.pos.entry,
+           bidSweep:r.bid??null,netRs:r.netRs??null,quoteAt:r.quoteAt??null,depthAt:r.depthAt??null,
+           validUntil:r.validUntil??null}))(analysis.rows[0]):undefined,
+-        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept};
++        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept,proof:proof(a),otherProof:!s.pos&&f.other?proof(f.other):undefined};
+       // Detail and atomic snapshot are separate writes. A failed replacement
+       // may be retried in the same second without duplicating the detail row.
+       let detailLogged=!stageRows.length&&logged===sec&&loggedTx===tx&&lagValid===loggedLagValid;
+       // A newly started observer may reuse a confirmed same-second detail.
+@@ -459,9 +476,9 @@
+           lagValid===lastLagValid && revision===writtenRevision && sec-snapAt<every){wrote=sec;return;}
+       publishing=true;
+       // The candidates already contain both ATM readings. Do not duplicate them.
+       const pack={version:1,build,day,at:t,tx,journal,analysis,evidenceSchema,gatewayBuild,
+-        held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
++        extremes:extremes.snapshot(),held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
+         health:{failures,detailFailures,snapshotFailures,skipped,gaps,ageRejected,reordered,seqResets,
+           inputRejected,restoreFailures,buildChanges,detailLogged:detailLogged&&(disk??receiptBytes)!=null,
+           lagValid,starts,capped,bytes:disk??receiptBytes,sequence:seq}};
+       // Forward dated public market inputs, never a grade for a later quote.
+@@ -593,9 +610,9 @@
+     }
+     const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike);
+     return {schema:VECTOR_SCHEMA,at:s.published_s,delivered:near(m.received),sequence:m.sequence,holding:!!s.pos,
+       contract:[a.strike,a.side],call:{version:E().CALL.version,sw:E().turned(),total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
+-      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,essential:a.essential===true,pending:a.pending===true,
++      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,gradeVersion:a.gradeVersion,strictGrade:a.strictGrade,essential:a.essential===true,pending:a.pending===true,
+         rows:a.rows.map(r=>[r.id,r.budget,near(r.quality,4),r.quality?near(r.points):null,r.quality?null:String(r.reason||'').slice(0,110)])},
+       size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
+       quote:h?{bid:h.bid??null,ask:h.ask??null,age:near(h.age_s),depthAge:near(h.depth_age_s)}:null,
+       ages:ages(s,x,m.b),stockWeights:m.b?.asof??null};
+@@ -748,15 +765,25 @@
+     let b=lasting.get(o);
+     if(!b)lasting.set(o,b=Buffer.from(make(o)));
+     flush();room(b.length);b.copy(out,n);n+=b.length;
+   }
++  // Intern only the small schema keys. Values, prices and symbol names are
++  // never memoized here. Cap the map even if a future schema adds dynamic keys.
++  const names=new Map();
++  function key(k){
++    const cached=names.get(k);
++    if(cached!==undefined)return cached;
++    const value=JSON.stringify(k)+':';
++    if(names.size<256 && k.length<=48)names.set(k,value);
++    return value;
++  }
+   // Own keys in order, undefined left out, as JSON.stringify does.
+   function object(o,special){
+     let sep='{';
+     for(const k of Object.keys(o)){
+       const v=o[k];
+       if(v===undefined)continue;
+-      text+=sep+JSON.stringify(k)+':';sep=',';
++      text+=sep+key(k);sep=',';
+       const own=v!==null&&typeof v==='object'?special[k]:undefined;
+       if(own)own(v);else plain(v);
+     }
+     text+=sep==='{'?'{}':'}';
+@@ -790,9 +817,9 @@
+       if(!s)lasting.set(r,s=JSON.stringify(r));
+       text+=s;
+     }})};
+   const record=r=>keep(r,JSON.stringify);
+-  const stages={fill:record,first:record,decision:record,close:record};
++  const stages={fill:record,first:record,verified:record,decision:record,close:record};
+   const pair=print=>e=>list(e,print);
+   const journal={entries:a=>list(a,pair(record)),stages:a=>list(a,pair(st=>object(st,stages)))};
+   const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:reading,
+     candidates:a=>list(a,pair(reading))};

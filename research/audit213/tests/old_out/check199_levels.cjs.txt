@@ -1,0 +1,10 @@
+ok Missing quotes and fresh untested quotes both remain directionless
+ok One futures support hold only fills the supporting half for a call
+ok Futures resistance reverses the uncertainty without inventing support
+ok Prior AVWAP sessions can be missing while eight verified premium marks stay usable
+ok A late print cannot erase or create a hold, and a genuine clock rewind cannot borrow it
+ok A late print during an interruption cannot settle the visit or discard existing holds
+ok The first publication starts the watch, so even a first-to-second quote gap counts
+ok Expiry, trading day and mode boundaries reset the trial independently
+ok The installed consolidated scorer uses the correct half on each side and keeps the original bounds
+9 checks passed

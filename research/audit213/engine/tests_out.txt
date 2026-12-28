@@ -1,0 +1,143 @@
+=== tests/test174_host.py  start 03:16:40
+.................                                                        [100%]
+17 passed in 17.25s
+=== tests/test174_host.py  exit 0  secs 28
+=== tests/test_ops_10nov.py  start 03:17:09
+..........                                                               [100%]
+10 passed in 60.75s (0:01:00)
+=== tests/test_ops_10nov.py  exit 0  secs 71
+=== tests/test172_feed.py  start 03:18:21
+...                                                                      [100%]
+3 passed in 18.27s
+=== tests/test172_feed.py  exit 0  secs 29
+=== tests/test_feed_24dec.py  start 03:18:49
+.........                                                                [100%]
+9 passed in 21.67s
+=== tests/test_feed_24dec.py  exit 0  secs 33
+=== tests/test_c6_feed.py  start 03:19:22
+....E
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_an_open_position_falls_back_to_the_futures_stop_when_spot_is_untrusted _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\c924755592c24e49b65f00ed2c72d335\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\c924755592c24e49b65f00ed2c72d335\comparison.json
+---------------------------- Captured stdout call -----------------------------
+2026-12-28 03:20:15 mkt=10:01:22 ENGINE registry v1: 8 instruments, weekly 2026-10-27, next 
+2026-12-28 03:20:15 mkt=10:00:00 ENGINE CONDUCTOR pool as of 2026-10-21: 0 pair(s)
+2026-12-28 03:20:15 mkt=10:00:00 ENGINE CONDUCTOR HAS NO POOL: no entry is active today. The live account will not trade
+2026-12-28 03:20:15 mkt=10:00:00 ENGINE FORECAST artefact for 2026-10-21: chronological: no artefact fitted before 2026-10-21 (the first is trained through 2026-10-26) · NOT usable: chronological: no artefact fitted before 2026-10-21 (the first is trained through 2026-10-26)
+2026-12-28 03:20:15 mkt=10:00:00 ENGINE mem_brk: no trade possible today: no nightly fall-levels file
+=========================== short test summary info ===========================
+ERROR tests/test_c6_feed.py::test_an_open_position_falls_back_to_the_futures_stop_when_spot_is_untrusted
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+4 passed, 1 error in 57.69s
+=== tests/test_c6_feed.py  exit 1  secs 65
+=== tests/test174_gateway_shutdown.py  start 03:20:27
+.....                                                                    [100%]
+5 passed in 5.57s
+=== tests/test174_gateway_shutdown.py  exit 0  secs 10
+=== tests/test_laptop_24dec.py  start 03:20:38
+......                                                                   [100%]
+6 passed in 8.24s
+=== tests/test_laptop_24dec.py  exit 0  secs 12
+=== tests/test_slow_clock_25dec.py  start 03:20:50
+...........                                                              [100%]
+11 passed in 10.38s
+=== tests/test_slow_clock_25dec.py  exit 0  secs 15
+=== tests/test171_anchors.py  start 03:21:05
+.....                                                                    [100%]
+5 passed in 8.41s
+=== tests/test171_anchors.py  exit 0  secs 15
+=== tests/test_169_anchor_integrity.py  start 03:21:20
+.....                                                                    [100%]
+5 passed in 7.85s
+=== tests/test_169_anchor_integrity.py  exit 0  secs 13
+=== tests/test_avwap202.py  start 03:21:33
+.....                                                                    [100%]
+5 passed in 7.58s
+=== tests/test_avwap202.py  exit 0  secs 13
+=== tests/test_breadth_observer.py  start 03:21:46
+...........                                                              [100%]
+11 passed in 34.90s
+=== tests/test_breadth_observer.py  exit 0  secs 41
+=== tests/test_ideas182_avwap_producer.py  start 03:22:28
+..............E
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_swing_sums_saved_at_the_close_carry_exactly_into_later_sessions _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96db36735637401b91fac451b268dd6e\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96db36735637401b91fac451b268dd6e\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_ideas182_avwap_producer.py::test_swing_sums_saved_at_the_close_carry_exactly_into_later_sessions
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+14 passed, 1 error in 55.92s
+=== tests/test_ideas182_avwap_producer.py  exit 1  secs 69
+=== tests/test_ideas184_avwap_producer.py  start 03:23:37
+.....E
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_chart_fields_at_a_minute_use_nothing_from_after_it _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96db36735637401b91fac451b268dd6e\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96db36735637401b91fac451b268dd6e\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_ideas184_avwap_producer.py::test_chart_fields_at_a_minute_use_nothing_from_after_it
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+5 passed, 1 error in 64.27s (0:01:04)
+=== tests/test_ideas184_avwap_producer.py  exit 1  secs 72
+=== tests/test_ideas186_swings.py  start 03:24:49
+....                                                                     [100%]
+4 passed in 21.85s
+=== tests/test_ideas186_swings.py  exit 0  secs 29
+=== tests/test_option_swings.py  start 03:25:19
+.........E
+=================================== ERRORS ====================================
+____ ERROR at teardown of test_first_ordered_sequence_and_intrabar_breach _____
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json, D:\ApexOptions\data\shadow24_9488\current.txt, D:\ApexOptions\data\shadow24_9488\state\82bea719730b4081812611aa5e85ce65\learning\bench.json, D:\ApexOptions\data\shadow24_9488\state\82bea719730b4081812611aa5e85ce65\learning\expiry_switch.json
+=========================== short test summary info ===========================
+ERROR tests/test_option_swings.py::test_first_ordered_sequence_and_intrabar_breach
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+9 passed, 1 error in 57.79s
+=== tests/test_option_swings.py  exit 1  secs 68
+=== tests/test_ideas184_breadth.py  start 03:26:27
+.......E
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_late_candles_are_counted_in_the_packet_the_page_already_reads _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_ideas184_breadth.py::test_late_candles_are_counted_in_the_packet_the_page_already_reads
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+7 passed, 1 error in 24.66s
+=== tests/test_ideas184_breadth.py  exit 1  secs 36
+=== tests/test172_probes.py  start 03:27:04
+..........E
+=================================== ERRORS ====================================
+______ ERROR at teardown of test_oversize_skips_separate_from_successes _______
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test172_probes.py::test_oversize_skips_separate_from_successes - ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+10 passed, 1 error in 29.74s
+=== tests/test172_probes.py  exit 1  secs 42
+=== tests/test_wp1.py  start 03:27:46
+.........X....E
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_engineio_messages_dispatched_in_order_on_the_read_thread _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json
+---------------------------- Captured stdout call -----------------------------
+2026-12-28 03:28:38 FEED engineio: messages dispatched in the read loop, in order (D-106)
+=========================== short test summary info ===========================
+ERROR tests/test_wp1.py::test_engineio_messages_dispatched_in_order_on_the_read_thread
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+13 passed, 1 xpassed, 1 error in 46.63s
+=== tests/test_wp1.py  exit 1  secs 62
+=== tests/test175_engine.py  start 03:28:49
+.......E
+=================================== ERRORS ====================================
+______ ERROR at teardown of test_panel_worker_fifo_shutdown_and_failure _______
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test175_engine.py::test_panel_worker_fifo_shutdown_and_failure - ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+7 passed, 1 error in 56.23s
+=== tests/test175_engine.py  exit 1  secs 79
+=== tests/test_pair_engine_24dec.py  start 03:30:13
+.......=== tests/test_pair_engine_24dec.py  exit 124  secs 247
+=== tests/test172_held.py  start 03:34:18
+..                                                                       [100%]
+2 passed in 17.95s
+=== tests/test172_held.py  exit 0  secs 29
+ALL DONE 03:34:47

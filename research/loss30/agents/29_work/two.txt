@@ -1,0 +1,109 @@
+two years, rows by agent {'02': 27, '03': 33, '04': 42, '07': 12, '08': 14, '09': 54, '14': 3, '15': 3, '18': 437, '21': 94, '22': 30, '23': 17, '24': 87, '25': 18, '27': 144}
+
+[TWO YEARS GAIN] 570 settings 474 days | best 8.26 27 | G | 15:00 | spot_dc12_t12 avg +10.55 | best by luck mid 2.85/2.75 95% 3.78/3.46 (recomputed-in-draw mid 3.12 95% 4.28) | luck as good 0.0000/0.0000/0.000 | like 299/226 separate tries
+    single p<.05: 107 (by luck about 28) | pass 10 % limit 54 | pass whole-family 5 %: 26 | below: average +0.40, share positive 57%
+   pass: old book loses 51 new positive 9
+     ag                                          idea                                                                 setting                         book    chg  chdays  days_given    old    new  score     p   avg  pass10  pmax
+301  24  3 follow-up: failed break by yesterday range                                          only after a wide yesterday 2y    pair + orbfade+rev_fbreak  164.0     164         474  -0.35   1.38   2.91  0.00  1.73    True  0.44
+527  09                                       1 PANIC                                                                     >2%         rev_fbreak (rebuilt)   11.0      10          10 -12.58   1.20   2.89  0.01  0.29    True  0.45
+339  24                                           4 G                                                   single book 2y halves                      by kind  208.0     208         474   2.88   5.06   2.78  0.00  2.18    True  0.56
+304  24                                 4 G follow-up                                              added on large-gap days 2y  pair + orbfade + rev_fbreak  171.0     171         474  -0.35   1.39   2.66  0.00  1.75    True  0.67
+276  24                                           4 G  single book 2y odd/even (first run, with the two rebuilt-minute books)                      by kind  224.0     224         474   5.10  11.56   2.54  0.01  6.46    True  0.77
+526  09                                       1 PANIC                                                                     >1%         rev_fbreak (rebuilt)   44.0      42          42  -4.31   0.46   2.53  0.01  0.42    True  0.78
+315  24                                           4 G                                                 single book 2y odd/even                      by kind  213.0     213         474   2.88   4.87   2.51  0.01  1.99    True  0.80
+568  09                                   7 NB-RETEST                                                                      10          noise_brk (rebuilt)  667.0     296         306  -0.86   1.48   2.50  0.01  1.51    True  0.80
+569  09                                   7 NB-RETEST                                                                      15          noise_brk (rebuilt)  718.0     292         306  -0.86   1.56   2.44  0.01  1.56    True  0.84
+
+[TWO YEARS BEYOND TRADING LESS] 570 settings 474 days | best 3.13 18 | 9 refuse 12-min break if option 13%/35% over avg | 2 years | spot_dc12_t12 avg +1.18 | best by luck mid 2.89/2.85 95% 3.71/3.57 (recomputed-in-draw mid 3.09 95% 4.11) | luck as good 0.2862/0.2584/0.460 | like 340/305 separate tries
+    single p<.05: 24 (by luck about 28) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -1.87, share positive 18%
+   of these new positive 0
+Empty DataFrame
+Columns: [ag, idea, setting, book, chg, chdays, days_given, old, new, score, p, avg, pass10, pmax]
+Index: []
+
+[TWO YEARS MAKES MONEY] 570 settings 474 days | best 2.47 18 | 10 opening range: buy ONLY if option 10%+ over avg (reverse) | 2 years | orb_right avg +0.88 | best by luck mid 2.82/2.63 95% 3.90/3.44 (recomputed-in-draw mid 2.62 95% 3.73) | luck as good 0.7522/0.6569/0.621 | like 273/155 separate tries
+    single p<.05: 11 (by luck about 28) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -1.43, share positive 24%
+     ag                                                          idea                                                                 setting       book    chg  chdays  days_given    old     new  score      p     avg  pass10   pmax
+137  18  10 opening range: buy ONLY if option 10%+ over avg (reverse)                                                                 2 years  orb_right  329.0     283         357  0.474   1.168  2.472  0.008   0.880   False  0.752
+339  24                                                           4 G                                                   single book 2y halves    by kind  208.0     208         474  2.875   5.060  2.420  0.013   5.060   False  0.791
+315  24                                                           4 G                                                 single book 2y odd/even    by kind  213.0     213         474  2.875   4.869  2.325  0.016   4.869   False  0.848
+318  24                                                         5 R15                                                 single book 2y odd/even    by kind  238.0     238         474  0.523   3.411  2.271  0.019   3.411   False  0.878
+341  24                                                         5 R15                                                   single book 2y halves    by kind  224.0     224         474  2.097   3.411  2.271  0.019   3.411   False  0.878
+354  24                                                           8 U                                                  wide for the hour hist   by state  237.0     237         474  2.875   3.126  2.258  0.020   3.126   False  0.884
+340  24                                                           4 G                                                     two books 2y halves    by kind  400.0     400         474  3.204   4.948  2.246  0.018   4.948   False  0.888
+136  18   10 opening range: buy ONLY if option 7%+ over avg (reverse)                                                                 2 years  orb_right  243.0     221         357  0.474   1.188  2.048  0.020   0.895   False  0.954
+274  24                                                           3 Y    two books 2y odd/even (first run, with the two rebuilt-minute books)    by kind  282.0     282         474  0.778   5.751  1.855  0.041   5.751   False  0.986
+312  24                                                           3 Y                                                 single book 2y odd/even    by kind  207.0     207         474  2.875   3.490  1.772  0.048   3.490   False  0.993
+276  24                                                           4 G  single book 2y odd/even (first run, with the two rebuilt-minute books)    by kind  224.0     224         474  5.102  11.559  1.768  0.055  11.559   False  0.993
+319  24                                                         5 R15                                                   two books 2y odd/even    by kind  343.0     343         474  0.619   2.895  1.712  0.050   2.895   False  0.995
+317  24                                                           4 G                                  keep pair, change one kind 2y odd/even    by kind  224.0     224         474 -0.353   3.682  1.676  0.055   3.682   False  0.996
+426  27                                                             B                                                                     300  orb_right  339.0     313         429  1.895   0.109  1.593  0.059   0.099   False  0.999
+
+[EARLY 16 GAIN] 1764 settings 16 days | best 10.02 12 | 6 fast | 0.1 | n01_ctl_price avg +44.30 | best by luck mid 2.60/2.58 95% 3.73/2.97 (recomputed-in-draw mid 3.80 95% 5.28) | luck as good 0.0000/0.0000/0.000 | like 68/66 separate tries
+    single p<.05: 271 (by luck about 88) | pass 10 % limit 137 | pass whole-family 5 %: 20 | below: average +0.52, share positive 56%
+   pass: old book loses 134 new positive 24
+      ag                            idea      setting                          book     chg  chdays  days_given        old   new  score    p    avg  pass10  pmax
+688   18             8 cheaper neighbour  0.25% other                           ALL  1190.0      12          12  -0.450000  0.53   4.13  0.0   0.98    True  0.08
+661   18        7 limit when dear ivjump     1% other                           ALL   871.0      12          12  -0.450000  0.38   4.10  0.0   0.83    True  0.09
+650   18         7 limit when dear run60     2% other                           ALL  1056.0      12          12  -0.450000  0.64   3.94  0.0   1.09    True  0.12
+407   12                          6 fast          0.1                     n02_relax   421.0      16          16 -15.190000  2.07   3.76  0.0  17.26    True  0.18
+265   11                               6         30.0              premium_momentum   320.0      15          16 -19.150000  5.27   3.71  0.0  24.41    True  0.20
+690   18             8 cheaper neighbour   0.5% other                           ALL   707.0      12          12  -0.450000  0.39   3.71  0.0   0.84    True  0.20
+400   12                          6 fast          0.2                     n02_relax   393.0      16          16 -15.190000  0.33   3.60  0.0  15.52    True  0.25
+1582  27                               G        15:00                   fade_switch    13.0      15          15 -27.719999  0.09   3.53  0.0  27.81    True  0.30
+689   18  8b cheaper, only deeper strike  0.25% other                           ALL   834.0      12          12  -0.450000  0.07   3.38  0.0   0.52    True  0.40
+692   18             8 cheaper neighbour   1.0% other                           ALL   323.0      12          12  -0.450000  0.19   3.25  0.0   0.64    True  0.53
+1230  18         7 limit when dear run60     2% other  10 Futures-led episode books    73.0      10          10  -0.200000  0.96   3.21  0.0   1.17    True  0.56
+261   11                               6         15.0              premium_momentum   320.0      15          16 -19.150000  0.70   3.09  0.0  19.85    True  0.66
+
+[EARLY 16 BEYOND TRADING LESS] 1764 settings 16 days | best 5.30 12 | 6 fast | 0.5 | n01_ctl_price avg +43.20 | best by luck mid 2.63/2.68 95% 3.74/3.03 (recomputed-in-draw mid 3.97 95% 5.56) | luck as good 0.0007/0.0093/0.077 | like 73/81 separate tries
+    single p<.05: 187 (by luck about 88) | pass 10 % limit 23 | pass whole-family 5 %: 3 | below: average -0.96, share positive 53%
+   of these new positive 8
+      ag                            idea       setting                         book     chg  chdays  days_given        old        new  score    p    avg  pass10  pmax
+389   12                          6 fast           0.5                n01_ctl_price   759.0      15          16 -53.430000 -25.379999   5.30  0.0  43.20    True  0.01
+397   12                          6 fast           0.2                n01_ctl_price  1067.0      16          16 -53.430000 -13.530000   4.92  0.0  49.96    True  0.02
+1396  19                      big stocks           1.0          spot_dc12_t12_first    62.0      14          14 -10.200000  -2.070000   4.71  0.0   7.83    True  0.03
+405   12                          6 fast           0.1                n01_ctl_price  1177.0      16          16 -53.430000  -9.130000   4.37  0.0  26.20    True  0.07
+893   18            1-5 refuse dear slip  top20% other  03 12-minute breakout books   178.0      12          12  -5.230000  -1.030000   4.34  0.0   4.18    True  0.07
+396   12                          6 fast           0.2                 n01_ctl_flow   271.0      16          16 -18.870001  -0.360000   4.15  0.0  11.63    True  0.12
+661   18        7 limit when dear ivjump      1% other                          ALL   871.0      12          12  -0.450000   0.380000   4.14  0.0   0.82    True  0.12
+688   18             8 cheaper neighbour   0.25% other                          ALL  1190.0      12          12  -0.450000   0.530000   4.10  0.0   0.97    True  0.13
+953   18             8 cheaper neighbour    1.0% other  03 12-minute breakout books    85.0      12          12  -5.230000  -3.910000   4.00  0.0   1.23    True  0.17
+650   18         7 limit when dear run60      2% other                          ALL  1056.0      12          12  -0.450000   0.640000   3.96  0.0   1.08    True  0.19
+689   18  8b cheaper, only deeper strike   0.25% other                          ALL   834.0      12          12  -0.450000   0.070000   3.94  0.0   0.52    True  0.20
+934   18         7 limit when dear smile      1% other  03 12-minute breakout books   174.0      12          12  -5.230000  -1.820000   3.86  0.0   3.22    True  0.24
+949   18             8 cheaper neighbour   0.25% other  03 12-minute breakout books   266.0      12          12  -5.230000  -2.720000   3.81  0.0   2.37    True  0.27
+691   18  8b cheaper, only deeper strike    0.5% other                          ALL   447.0      12          12  -0.450000  -0.000000   3.70  0.0   0.45    True  0.34
+
+[EARLY 16 MAKES MONEY] 1764 settings 16 days | best 3.15 28 | G | refuse iv_rise>=-.06 | spot_orb45 avg +6.74 | best by luck mid 2.47/2.50 95% 3.59/2.96 (recomputed-in-draw mid 3.46 95% 5.26) | luck as good 0.1461/0.4595/0.637 | like 53/56 separate tries
+    single p<.05: 45 (by luck about 88) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.46, share positive 49%
+      ag                   idea                                              setting                                book    chg  chdays  days_given    old     new  score      p     avg  pass10   pmax
+1714  28                      G                                 refuse iv_rise>=-.06                          spot_orb45    8.0       6          16  6.008   6.741  3.147  0.008   6.741   False  0.460
+550   16              2 confirm                                                +0.5%                          spot_orb45   15.0      11          11  6.007   7.163  3.042  0.006   7.163   False  0.538
+1713  28                      D                                   ordinary over180>1                          spot_orb45    7.0       7          16  6.008   8.056  2.805  0.008   8.056   False  0.726
+532   12            9 stretched                                               either                          spot_orb45    8.0       6          11  6.008   6.075  2.717  0.014   6.075   False  0.784
+772   18  1-5 refuse dear local                                          top5% other  02 Opening range and its relatives   17.0       7          10  1.773   4.560  2.539  0.014   4.560   False  0.874
+774   18  1-5 refuse dear smile                                          top5% other  02 Opening range and its relatives   29.0       8          10  1.773   6.602  2.497  0.012   6.602   False  0.892
+793   18  1-5 refuse dear avg10                                         top20% other  02 Opening range and its relatives  210.0      10          10  1.773   8.275  2.326  0.012   8.275   False  0.948
+786   18  1-5 refuse dear local                                         top10% other  02 Opening range and its relatives   43.0      10          10  1.773   3.929  2.306  0.014   3.929   False  0.953
+765   18  1-5 refuse dear avg10                                          top5% other  02 Opening range and its relatives   72.0       9          10  1.773   6.774  2.246  0.016   6.774   False  0.965
+542   15                     I1                                                  +0%                                pair   72.0      16          16  5.246   7.649  2.221  0.024   7.649   False  0.969
+1589  27                      A                                                  300                           orb_right   14.0      11          15  5.382   2.913  2.220  0.022   2.913   False  0.969
+1760  28                      G                                 refuse iv_rise>=-.06                      spot_ft_prem10  257.0      13          16 -0.444  12.246  2.207  0.023  12.246   False  0.971
+577   16      7 refuse one fact              rank 3 chosen on odd+even: b_sp300 high                          spot_orb45    8.0       6          11  6.007   4.683  2.183  0.032   4.683   False  0.975
+1522  24                  7 W45  two books chosen on 2 years, judged on 46 live days                             by kind    7.0       7          16  5.709   6.551  2.157  0.025   6.551   False  0.979
+all 1732 rank agreement 30 vs early: gain 0.42, own day 0.51
+   gain best 1% of 30 days (17): +21.2 -> early +19.8 (all +0.6), positive 94%
+   gain best 5% of 30 days (86): +13.0 -> early +12.3 (all +0.6), positive 81%
+   gain best 10% of 30 days (173): +9.3 -> early +8.5 (all +0.6), positive 81%
+   new best 1% of 30 days (17): +10.3 -> early +2.9 (all -2.4), positive 71%
+   new best 5% of 30 days (86): +6.6 -> early +2.9 (all -2.4), positive 77%
+   new best 10% of 30 days (173): +4.6 -> early +2.1 (all -2.4), positive 75%
+calm 539 rank agreement 30 vs early: gain 0.21, own day 0.23
+   gain best 1% of 30 days (5): +8.2 -> early -3.4 (all -1.4), positive 40%
+   gain best 5% of 30 days (26): +4.6 -> early -1.8 (all -1.4), positive 46%
+   gain best 10% of 30 days (53): +3.4 -> early -1.4 (all -1.4), positive 45%
+   new best 1% of 30 days (5): +11.4 -> early +1.5 (all +0.6), positive 60%
+   new best 5% of 30 days (26): +9.2 -> early +2.3 (all +0.6), positive 73%
+   new best 10% of 30 days (53): +7.6 -> early +2.6 (all +0.6), positive 75%
+[waited 0 s, ran 7 s, 178 MB]

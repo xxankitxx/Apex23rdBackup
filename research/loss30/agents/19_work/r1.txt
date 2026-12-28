@@ -1,0 +1,218 @@
+== fault.py
+== lock18 0
+Empty DataFrame
+Columns: [n, mean, worst, ret]
+Index: []
+Empty DataFrame
+Columns: [day, book, rr, strike, minute, peak_ret, peak_bid, ret, cost, reason]
+Index: []
+== be8 54
+                  n  mean  worst  ret
+book                                 
+lvl_trail_be     27  -4.8  -12.9 -4.1
+lvl_trail_rx_be  27  -4.8  -13.5 -4.1
+              day             book  rr   strike  minute  peak_ret  peak_bid     ret    cost                                   reason
+18499  2026-12-01  lvl_trail_rx_be  CE  25900.0     259      9.79     9.364 -11.082 -13.456  STOP (premium -11.1 %, hard stop -10 %)
+22346  2026-12-04     lvl_trail_be  PE  25650.0      51      8.01     7.742 -11.911 -12.915  STOP (premium -11.9 %, hard stop -10 %)
+42230  2026-12-23  lvl_trail_rx_be  CE  25400.0      40      8.55     8.236 -10.752 -11.224  STOP (premium -10.8 %, hard stop -10 %)
+39897  2026-12-22     lvl_trail_be  CE  25300.0     271      8.42     7.680  -9.827 -11.023  STOP (premium -10.4 %, hard stop -10 %)
+30761  2026-12-14  lvl_trail_rx_be  PE  25950.0     308      8.58     7.908 -10.644 -10.949  STOP (premium -10.6 %, hard stop -10 %)
+35903  2026-12-17     lvl_trail_be  PE  25600.0      48      8.53     8.115 -10.195 -10.702  STOP (premium -10.2 %, hard stop -10 %)
+2421   2026-11-16     lvl_trail_be  CE  25200.0      60      8.08     8.047 -10.168 -10.178  STOP (premium -10.2 %, hard stop -10 %)
+3540   2026-11-17     lvl_trail_be  PE  25500.0     303     10.78    10.696  -9.338  -9.476  STOP (premium -10.1 %, hard stop -10 %)
+32435  2026-12-15     lvl_trail_be  PE  26000.0     224      9.59     9.184  -7.755  -8.316                                    TRAIL
+25326  2026-12-08  lvl_trail_rx_be  PE  26050.0     290     11.61    10.712  -7.491  -7.486                                    TRAIL
+== early4.5 414
+                n  mean  worst  ret
+book                               
+t28_all        83  -7.6  -13.5 -7.2
+t28_core_fill  87  -7.6  -13.5 -7.2
+t28_d46_fill   93  -7.8  -13.5 -7.3
+t28_fill       89  -3.7  -12.3 -3.1
+t28_fwd        62  -4.2  -12.9 -3.7
+              day           book  rr   strike  minute  peak_ret  peak_bid     ret    cost                                                     reason
+18675  2026-12-01  t28_core_fill  CE  25900.0     259      9.79     9.364 -11.082 -13.456                    STOP (premium -11.1 %, hard stop -10 %)
+40240  2026-12-22        t28_fwd  CE  25300.0     258      4.87     3.801 -11.111 -12.860                    STOP (premium -11.1 %, hard stop -10 %)
+40243  2026-12-22        t28_fwd  CE  25350.0     296      5.14     3.640 -12.206 -12.506                    STOP (premium -12.2 %, hard stop -10 %)
+32725  2026-12-15        t28_fwd  PE  25950.0     329     11.98    11.157 -11.777 -12.365                    STOP (premium -11.8 %, hard stop -10 %)
+32567  2026-12-15        t28_all  PE  25950.0     274      7.19     7.193 -11.137 -12.309                    STOP (premium -11.1 %, hard stop -10 %)
+35974  2026-12-17   t28_d46_fill  PE  25500.0      48      9.64     9.399 -10.133 -11.968                    STOP (premium -10.1 %, hard stop -10 %)
+15939  2026-11-27  t28_core_fill  PE  25650.0     143     14.62    14.618 -11.207 -11.810                    STOP (premium -11.2 %, hard stop -10 %)
+25451  2026-12-08       t28_fill  PE  26000.0     261      6.58     6.340 -10.646 -11.637                    STOP (premium -10.6 %, hard stop -10 %)
+40234  2026-12-22        t28_fwd  PE  25400.0     147      8.19     5.848 -10.526 -11.489  BOOK at DAY LOW 25372.5 (best 25376.7 could not break it)
+15971  2026-11-27   t28_d46_fill  PE  25800.0      18     12.84    12.635 -10.621 -11.369                    STOP (premium -10.6 %, hard stop -10 %)
+== tt8 16
+          n  mean  worst  ret
+book                         
+t28_tt8  16  -7.1  -13.5 -6.3
+              day     book  rr   strike  minute  peak_ret  peak_bid     ret    cost                                   reason
+18949  2026-12-01  t28_tt8  CE  25900.0     259      9.79     9.364 -11.082 -13.456  STOP (premium -11.1 %, hard stop -10 %)
+22513  2026-12-04  t28_tt8  PE  25650.0      51      8.01     7.742 -11.911 -12.915  STOP (premium -11.9 %, hard stop -10 %)
+42353  2026-12-23  t28_tt8  CE  25400.0      40      8.55     8.236 -10.752 -11.224  STOP (premium -10.8 %, hard stop -10 %)
+30956  2026-12-14  t28_tt8  PE  25950.0     308      8.58     7.908 -10.644 -10.949  STOP (premium -10.6 %, hard stop -10 %)
+36036  2026-12-17  t28_tt8  PE  25600.0      48      8.53     8.115 -10.195 -10.702  STOP (premium -10.2 %, hard stop -10 %)
+2537   2026-11-16  t28_tt8  CE  25200.0      60      8.08     8.047 -10.168 -10.178  STOP (premium -10.2 %, hard stop -10 %)
+3739   2026-11-17  t28_tt8  PE  25500.0     303     10.78    10.696  -9.338  -9.476  STOP (premium -10.1 %, hard stop -10 %)
+32751  2026-12-15  t28_tt8  PE  26000.0     224      9.59     9.184  -7.755  -8.316                                    TRAIL
+25740  2026-12-08  t28_tt8  CE  26000.0     193      9.33     8.956  -6.609  -7.275                                    TRAIL
+40283  2026-12-22  t28_tt8  CE  25300.0     259     11.01    10.606  -2.929  -5.500                                    TRAIL
+== Leader type floors 108
+             n  mean  worst  ret
+book                            
+adv_expand  19  -2.0  -16.5 -0.7
+c20_8x      16  -3.1   -8.5 -2.5
+c20_9e       1  -2.9   -2.9 -2.1
+c20_9s       8  -1.3   -2.9 -0.5
+c20_9t       4  -1.3   -2.0  0.7
+c20_9v       8  -1.3   -2.9 -0.5
+c20_9x       8  -1.3   -2.9 -0.5
+c20_9y       8  -1.3   -2.9 -0.5
+ch_break     1  -1.6   -1.6 -1.5
+fr_c20_9y   13  -1.9   -5.9 -1.2
+fx_c20_9y    1  -2.9   -2.9 -2.1
+sq_expand   10  -3.9  -11.8 -3.4
+thr_hw       2  -2.9   -3.0 -2.2
+thr_sis      1  -3.0   -3.0 -2.2
+ts_c20_9y    8  -1.3   -2.9 -0.5
+              day        book  dte  rr   strike  minute  peak_ret  peak_bid     ret    cost             reason
+38608  2026-12-21  adv_expand    1  PE  25600.0     203       0.0     8.103 -15.949 -16.464         COUNCIL SL
+43708  2026-12-24   sq_expand    5  PE  25400.0     186       0.0     8.568 -11.425 -11.756  COUNCIL FWD_TRAIL
+31309  2026-12-14   sq_expand    1  PE  25950.0     122       0.0    11.573 -10.375 -10.484  COUNCIL FWD_TRAIL
+30959  2026-12-14      c20_8x    1  PE  25950.0     105       0.0    14.709  -7.855  -8.483  COUNCIL FWD_TRAIL
+36041  2026-12-17      c20_8x    5  PE  25700.0     237       0.0     9.091  -5.477  -5.940  COUNCIL FWD_TRAIL
+26094  2026-12-08   fr_c20_9y    0  CE  26000.0     268       0.0    23.833  -3.194  -5.903    COUNCIL BE_LOCK
+36040  2026-12-17      c20_8x    5  PE  25650.0     127       0.0     9.622  -5.756  -5.226  COUNCIL FWD_TRAIL
+40617  2026-12-22   fr_c20_9y    0  CE  25350.0     275       0.0    16.523  -5.179  -4.739    COUNCIL BE_LOCK
+21276  2026-12-03   sq_expand    5  PE  25700.0      78       0.0     8.178  -4.231  -4.731  COUNCIL FWD_TRAIL
+3745   2026-11-17      c20_8x    0  CE  25450.0     161       NaN    22.957  -4.904  -4.707    COUNCIL BE_LOCK
+20365  2026-12-02      c20_8x    6  PE  25700.0     277       0.0     8.630  -3.851  -4.604  COUNCIL FWD_TRAIL
+28530  2026-12-10      c20_8x    5  PE  25950.0      84       0.0    10.140  -4.720  -4.527  COUNCIL FWD_TRAIL
+14921  2026-11-26  adv_expand    5  PE  25850.0     298       0.0     8.605  -3.619  -4.521  COUNCIL FWD_TRAIL
+28715  2026-12-10   sq_expand    5  CE  25900.0      49       0.0     8.662  -4.549  -4.406  COUNCIL FWD_TRAIL
+34946  2026-12-16  adv_expand    6  PE  25850.0     101       0.0     8.178  -3.795  -4.236  COUNCIL FWD_TRAIL
+22519  2026-12-04      c20_8x    4  PE  25800.0     170       0.0     9.790  -4.011  -4.152  COUNCIL FWD_TRAIL
+20586  2026-12-02  adv_expand    6  PE  25700.0     261       0.0     8.318  -2.147  -3.268  COUNCIL FWD_TRAIL
+34721  2026-12-16      c20_8x    6  PE  25850.0     107       0.0    10.065  -2.666  -3.191  COUNCIL FWD_TRAIL
+38495  2026-12-21      thr_hw    1  PE  25700.0       1       0.0    22.544  -2.214  -2.950    COUNCIL BE_LOCK
+26375  2026-12-08   ts_c20_9y    0  CE  26000.0     314       0.0    15.720  -2.083  -2.947    COUNCIL BE_LOCK
+14492  2026-11-26      c20_8x    5  CE  25900.0     170       0.0     8.144  -2.615  -2.915  COUNCIL FWD_TRAIL
+23947  2026-12-07      thr_hw    1  CE  25700.0       1       0.0    13.004  -2.117  -2.816    COUNCIL BE_LOCK
+40611  2026-12-22   fr_c20_9y    0  CE  25400.0      91       0.0    17.676  -0.734  -2.196    COUNCIL BE_LOCK
+38596  2026-12-21   sq_expand    1  PE  25600.0     258       0.0    21.328  -1.352  -2.135         COUNCIL BE
+3963   2026-11-17   fr_c20_9y    0  CE  25450.0     161       NaN    19.723  -1.315  -1.955    COUNCIL BE_LOCK
+[waited 7 s, ran 12 s, 161 MB]
+== f.py 0
+4391 1814
+[waited 133 s, ran 46 s, 403 MB]
+== a2.py
+['last30']
+apex_edge             real               n    76 days 24 avg +3.41 lost 47% straight 8% | up5: 71% of trades, of those lost 30% | up10: 57%, lost 16% | up1 lost 43%
+apex_edge             rebuilt            n    76 days 24 avg +2.54 lost 50% straight 12% | up5: 70% of trades, of those lost 32% | up10: 57%, lost 21% | up1 lost 43%
+apex_edge             random             n  1520 days 24 avg -0.30 lost 60% straight 14% | up5: 63% of trades, of those lost 37% | up10: 44%, lost 22% | up1 lost 53%
+apex_edge             random other side  n  1520 days 24 avg -1.35 lost 65% straight 15% | up5: 60% of trades, of those lost 43% | up10: 41%, lost 25% | up1 lost 59%
+   book minus random, lost after 5 % up: -5 points, 90 % range -14 to +3
+c20_9x                real               n   169 days 28 avg +0.15 lost 57% straight 11% | up5: 70% of trades, of those lost 38% | up10: 49%, lost 20% | up1 lost 51%
+c20_9x                rebuilt            n   169 days 28 avg -0.02 lost 51% straight 12% | up5: 67% of trades, of those lost 27% | up10: 46%, lost 10% | up1 lost 44%
+c20_9x                random             n  1014 days 28 avg -1.20 lost 53% straight 13% | up5: 67% of trades, of those lost 30% | up10: 45%, lost 12% | up1 lost 46%
+c20_9x                random other side  n  1014 days 28 avg +0.31 lost 52% straight 13% | up5: 67% of trades, of those lost 29% | up10: 48%, lost 13% | up1 lost 45%
+   book minus random, lost after 5 % up: -2 points, 90 % range -8 to +4
+c20_9y                real               n   156 days 28 avg +0.63 lost 57% straight 12% | up5: 69% of trades, of those lost 37% | up10: 48%, lost 20% | up1 lost 51%
+c20_9y                rebuilt            n   156 days 28 avg +0.50 lost 51% straight 12% | up5: 67% of trades, of those lost 26% | up10: 47%, lost 11% | up1 lost 44%
+c20_9y                random             n  3120 days 28 avg -0.27 lost 50% straight 12% | up5: 68% of trades, of those lost 28% | up10: 50%, lost 13% | up1 lost 44%
+c20_9y                random other side  n  3120 days 28 avg -0.76 lost 53% straight 12% | up5: 67% of trades, of those lost 29% | up10: 47%, lost 11% | up1 lost 46%
+   book minus random, lost after 5 % up: -2 points, 90 % range -8 to +5
+edge_bracket_only     real               n   197 days 29 avg +0.98 lost 58% straight 9% | up5: 66% of trades, of those lost 38% | up10: 51%, lost 24% | up1 lost 54%
+edge_bracket_only     rebuilt            n   197 days 29 avg +0.52 lost 59% straight 12% | up5: 65% of trades, of those lost 40% | up10: 51%, lost 27% | up1 lost 54%
+edge_bracket_only     random             n  3940 days 29 avg +0.50 lost 61% straight 15% | up5: 64% of trades, of those lost 39% | up10: 48%, lost 22% | up1 lost 54%
+edge_bracket_only     random other side  n  3940 days 29 avg -1.01 lost 65% straight 15% | up5: 60% of trades, of those lost 42% | up10: 43%, lost 25% | up1 lost 58%
+   book minus random, lost after 5 % up: +1 points, 90 % range -4 to +5
+edge_breakout         real               n   147 days 28 avg -0.08 lost 58% straight 7% | up5: 65% of trades, of those lost 35% | up10: 46%, lost 22% | up1 lost 55%
+edge_breakout         rebuilt            n   147 days 28 avg -0.02 lost 57% straight 12% | up5: 65% of trades, of those lost 36% | up10: 45%, lost 20% | up1 lost 52%
+edge_breakout         random             n  2940 days 28 avg +0.36 lost 57% straight 13% | up5: 64% of trades, of those lost 35% | up10: 44%, lost 17% | up1 lost 51%
+edge_breakout         random other side  n  2940 days 28 avg -1.89 lost 65% straight 15% | up5: 58% of trades, of those lost 42% | up10: 36%, lost 24% | up1 lost 59%
+   book minus random, lost after 5 % up: +1 points, 90 % range -8 to +9
+fade_switch           real               n  1271 days 30 avg -0.33 lost 51% straight 27% | up5: 21% of trades, of those lost 12% | up10: 5%, lost 9% | up1 lost 34%
+fade_switch           rebuilt            n  1271 days 30 avg -0.38 lost 53% straight 29% | up5: 19% of trades, of those lost 12% | up10: 5%, lost 8% | up1 lost 33%
+fade_switch           random             n  7626 days 30 avg -0.50 lost 54% straight 28% | up5: 19% of trades, of those lost 12% | up10: 4%, lost 7% | up1 lost 37%
+fade_switch           random other side  n  7626 days 30 avg -0.57 lost 54% straight 29% | up5: 18% of trades, of those lost 12% | up10: 4%, lost 6% | up1 lost 36%
+   book minus random, lost after 5 % up: +0 points, 90 % range -3 to +4
+futures_only          real               n   236 days 30 avg +0.07 lost 61% straight 21% | up5: 48% of trades, of those lost 27% | up10: 20%, lost 10% | up1 lost 51%
+futures_only          rebuilt            n   236 days 30 avg +0.01 lost 64% straight 23% | up5: 45% of trades, of those lost 26% | up10: 17%, lost 10% | up1 lost 53%
+futures_only          random             n  1416 days 30 avg -0.88 lost 69% straight 30% | up5: 37% of trades, of those lost 26% | up10: 18%, lost 10% | up1 lost 56%
+futures_only          random other side  n  1416 days 30 avg -0.38 lost 66% straight 27% | up5: 37% of trades, of those lost 20% | up10: 19%, lost 7% | up1 lost 54%
+   book minus random, lost after 5 % up: +1 points, 90 % range -7 to +10
+premium_momentum      real               n   428 days 30 avg -0.87 lost 63% straight 18% | up5: 52% of trades, of those lost 30% | up10: 34%, lost 20% | up1 lost 55%
+premium_momentum      rebuilt            n   426 days 30 avg -1.03 lost 67% straight 20% | up5: 48% of trades, of those lost 33% | up10: 29%, lost 17% | up1 lost 58%
+premium_momentum      random             n  2568 days 30 avg -0.63 lost 66% straight 22% | up5: 49% of trades, of those lost 34% | up10: 30%, lost 18% | up1 lost 57%
+premium_momentum      random other side  n  2568 days 30 avg -0.84 lost 69% straight 22% | up5: 47% of trades, of those lost 38% | up10: 27%, lost 19% | up1 lost 60%
+   book minus random, lost after 5 % up: -1 points, 90 % range -6 to +5
+random_entry          real               n   163 days 30 avg -0.70 lost 66% straight 21% | up5: 43% of trades, of those lost 24% | up10: 18%, lost 7% | up1 lost 56%
+random_entry          rebuilt            n   163 days 30 avg -0.65 lost 71% straight 25% | up5: 33% of trades, of those lost 26% | up10: 16%, lost 8% | up1 lost 62%
+random_entry          random             n   978 days 30 avg -0.83 lost 68% straight 25% | up5: 39% of trades, of those lost 22% | up10: 18%, lost 10% | up1 lost 58%
+random_entry          random other side  n   978 days 30 avg -0.73 lost 69% straight 27% | up5: 39% of trades, of those lost 27% | up10: 19%, lost 13% | up1 lost 58%
+   book minus random, lost after 5 % up: +4 points, 90 % range -9 to +16
+spot_dc12_t12_first   real               n  1163 days 29 avg -0.44 lost 66% straight 24% | up5: 39% of trades, of those lost 22% | up10: 19%, lost 8% | up1 lost 55%
+spot_dc12_t12_first   rebuilt            n  1153 days 29 avg +0.19 lost 62% straight 19% | up5: 45% of trades, of those lost 21% | up10: 22%, lost 7% | up1 lost 53%
+spot_dc12_t12_first   random             n  6978 days 29 avg -0.23 lost 65% straight 25% | up5: 40% of trades, of those lost 21% | up10: 20%, lost 7% | up1 lost 53%
+spot_dc12_t12_first   random other side  n  6978 days 29 avg -0.38 lost 67% straight 26% | up5: 38% of trades, of those lost 21% | up10: 20%, lost 7% | up1 lost 55%
+   book minus random, lost after 5 % up: +0 points, 90 % range -1 to +2
+spot_ft_prem10        real               n   890 days 29 avg -0.35 lost 50% straight 16% | up5: 64% of trades, of those lost 23% | up10: 35%, lost 0% | up1 lost 41%
+spot_ft_prem10        rebuilt            n   886 days 29 avg -0.04 lost 49% straight 13% | up5: 66% of trades, of those lost 24% | up10: 43%, lost 0% | up1 lost 42%
+spot_ft_prem10        random             n  5340 days 29 avg -0.20 lost 49% straight 15% | up5: 66% of trades, of those lost 23% | up10: 41%, lost 0% | up1 lost 40%
+spot_ft_prem10        random other side  n  5340 days 29 avg -1.27 lost 54% straight 16% | up5: 61% of trades, of those lost 25% | up10: 36%, lost 0% | up1 lost 46%
+   book minus random, lost after 5 % up: +2 points, 90 % range -2 to +6
+['early16']
+apex_edge             real               n    23 days 10 avg +1.28 lost 43% straight 13% | up5: 65% of trades, of those lost 20% | up10: 43%, lost 0% | up1 lost 35%
+apex_edge             rebuilt            n    23 days 10 avg +1.43 lost 48% straight 13% | up5: 61% of trades, of those lost 21% | up10: 43%, lost 0% | up1 lost 40%
+apex_edge             random             n   460 days 10 avg -0.50 lost 61% straight 14% | up5: 59% of trades, of those lost 37% | up10: 39%, lost 18% | up1 lost 54%
+apex_edge             random other side  n   460 days 10 avg -0.41 lost 61% straight 14% | up5: 62% of trades, of those lost 38% | up10: 40%, lost 23% | up1 lost 54%
+   book minus random, lost after 5 % up: -15 points, 90 % range -33 to +2
+c20_9x                real               n    43 days  8 avg +2.26 lost 58% straight 9% | up5: 74% of trades, of those lost 44% | up10: 65%, lost 36% | up1 lost 54%
+c20_9x                rebuilt            n    43 days  8 avg +2.61 lost 42% straight 9% | up5: 70% of trades, of those lost 17% | up10: 56%, lost 8% | up1 lost 36%
+c20_9x                random             n   258 days  8 avg +0.33 lost 48% straight 12% | up5: 66% of trades, of those lost 22% | up10: 47%, lost 10% | up1 lost 41%
+c20_9x                random other side  n   258 days  8 avg -0.21 lost 52% straight 11% | up5: 68% of trades, of those lost 30% | up10: 50%, lost 14% | up1 lost 47%
+   book minus random, lost after 5 % up: -5 points, 90 % range -11 to -1
+c20_9y                random             n   380 days  4 avg +0.18 lost 56% straight 13% | up5: 64% of trades, of those lost 31% | up10: 47%, lost 13% | up1 lost 49%
+c20_9y                random other side  n   380 days  4 avg +1.25 lost 55% straight 15% | up5: 64% of trades, of those lost 30% | up10: 48%, lost 12% | up1 lost 47%
+   book minus random, lost after 5 % up: -0 points, 90 % range -11 to +10
+edge_bracket_only     real               n    50 days 10 avg +0.42 lost 56% straight 12% | up5: 66% of trades, of those lost 36% | up10: 44%, lost 14% | up1 lost 50%
+edge_bracket_only     rebuilt            n    50 days 10 avg +0.36 lost 56% straight 10% | up5: 66% of trades, of those lost 36% | up10: 44%, lost 14% | up1 lost 51%
+edge_bracket_only     random             n  1000 days 10 avg +0.77 lost 57% straight 14% | up5: 62% of trades, of those lost 33% | up10: 44%, lost 17% | up1 lost 51%
+edge_bracket_only     random other side  n  1000 days 10 avg -0.72 lost 63% straight 18% | up5: 59% of trades, of those lost 38% | up10: 40%, lost 22% | up1 lost 54%
+   book minus random, lost after 5 % up: +3 points, 90 % range -9 to +14
+edge_breakout         real               n    49 days 10 avg -2.71 lost 69% straight 8% | up5: 63% of trades, of those lost 52% | up10: 43%, lost 33% | up1 lost 67%
+edge_breakout         rebuilt            n    49 days 10 avg -2.63 lost 69% straight 14% | up5: 59% of trades, of those lost 48% | up10: 43%, lost 33% | up1 lost 64%
+edge_breakout         random             n   980 days 10 avg -0.26 lost 59% straight 13% | up5: 60% of trades, of those lost 33% | up10: 41%, lost 18% | up1 lost 53%
+edge_breakout         random other side  n   980 days 10 avg -0.76 lost 61% straight 12% | up5: 59% of trades, of those lost 36% | up10: 39%, lost 18% | up1 lost 55%
+   book minus random, lost after 5 % up: +15 points, 90 % range +7 to +28
+fade_switch           real               n   829 days 15 avg -0.86 lost 54% straight 26% | up5: 19% of trades, of those lost 15% | up10: 2%, lost 19% | up1 lost 39%
+fade_switch           rebuilt            n   828 days 15 avg -0.82 lost 53% straight 27% | up5: 16% of trades, of those lost 13% | up10: 2%, lost 17% | up1 lost 37%
+fade_switch           random             n  4974 days 15 avg -0.60 lost 55% straight 30% | up5: 15% of trades, of those lost 14% | up10: 2%, lost 5% | up1 lost 35%
+fade_switch           random other side  n  4974 days 15 avg -0.49 lost 53% straight 29% | up5: 17% of trades, of those lost 11% | up10: 2%, lost 6% | up1 lost 34%
+   book minus random, lost after 5 % up: -0 points, 90 % range -3 to +3
+futures_only          real               n   199 days 15 avg -0.45 lost 59% straight 29% | up5: 42% of trades, of those lost 12% | up10: 18%, lost 3% | up1 lost 43%
+futures_only          rebuilt            n   199 days 15 avg -0.45 lost 63% straight 32% | up5: 37% of trades, of those lost 11% | up10: 16%, lost 0% | up1 lost 46%
+futures_only          random             n  1194 days 15 avg -0.43 lost 65% straight 29% | up5: 36% of trades, of those lost 14% | up10: 16%, lost 6% | up1 lost 50%
+futures_only          random other side  n  1194 days 15 avg -0.88 lost 68% straight 27% | up5: 34% of trades, of those lost 18% | up10: 15%, lost 3% | up1 lost 56%
+   book minus random, lost after 5 % up: -3 points, 90 % range -11 to +2
+premium_momentum      real               n   330 days 15 avg -0.37 lost 61% straight 18% | up5: 50% of trades, of those lost 27% | up10: 29%, lost 11% | up1 lost 53%
+premium_momentum      rebuilt            n   330 days 15 avg -0.76 lost 66% straight 21% | up5: 45% of trades, of those lost 31% | up10: 25%, lost 15% | up1 lost 57%
+premium_momentum      random             n  1980 days 15 avg -0.92 lost 68% straight 25% | up5: 43% of trades, of those lost 30% | up10: 25%, lost 13% | up1 lost 57%
+premium_momentum      random other side  n  1980 days 15 avg -0.22 lost 66% straight 23% | up5: 45% of trades, of those lost 29% | up10: 26%, lost 14% | up1 lost 56%
+   book minus random, lost after 5 % up: +1 points, 90 % range -3 to +4
+random_entry          real               n    86 days 15 avg -2.28 lost 67% straight 30% | up5: 41% of trades, of those lost 29% | up10: 12%, lost 10% | up1 lost 53%
+random_entry          rebuilt            n    84 days 15 avg -2.16 lost 77% straight 33% | up5: 35% of trades, of those lost 41% | up10: 11%, lost 22% | up1 lost 66%
+random_entry          random             n   516 days 15 avg -1.14 lost 71% straight 31% | up5: 36% of trades, of those lost 28% | up10: 16%, lost 7% | up1 lost 57%
+random_entry          random other side  n   516 days 15 avg -0.15 lost 66% straight 26% | up5: 38% of trades, of those lost 24% | up10: 18%, lost 2% | up1 lost 55%
+   book minus random, lost after 5 % up: +13 points, 90 % range -1 to +30
+spot_dc12_t12_first   real               n   574 days 14 avg -0.29 lost 66% straight 26% | up5: 39% of trades, of those lost 20% | up10: 18%, lost 10% | up1 lost 54%
+spot_dc12_t12_first   rebuilt            n   574 days 14 avg +0.52 lost 61% straight 22% | up5: 44% of trades, of those lost 18% | up10: 21%, lost 4% | up1 lost 50%
+spot_dc12_t12_first   random             n  3444 days 14 avg -0.05 lost 65% straight 27% | up5: 38% of trades, of those lost 15% | up10: 20%, lost 3% | up1 lost 52%
+spot_dc12_t12_first   random other side  n  3444 days 14 avg -0.32 lost 65% straight 26% | up5: 38% of trades, of those lost 17% | up10: 18%, lost 5% | up1 lost 53%
+   book minus random, lost after 5 % up: +3 points, 90 % range -2 to +8
+spot_ft_prem10        real               n   382 days 13 avg +0.11 lost 48% straight 15% | up5: 65% of trades, of those lost 21% | up10: 34%, lost 0% | up1 lost 39%
+spot_ft_prem10        rebuilt            n   382 days 13 avg +0.32 lost 48% straight 12% | up5: 68% of trades, of those lost 24% | up10: 46%, lost 0% | up1 lost 41%
+spot_ft_prem10        random             n  2292 days 13 avg -0.52 lost 51% straight 15% | up5: 63% of trades, of those lost 23% | up10: 38%, lost 0% | up1 lost 43%
+spot_ft_prem10        random other side  n  2292 days 13 avg -0.95 lost 52% straight 16% | up5: 61% of trades, of those lost 22% | up10: 38%, lost 0% | up1 lost 43%
+   book minus random, lost after 5 % up: +1 points, 90 % range -3 to +5
+[waited 90 s, ran 17 s, 128 MB]

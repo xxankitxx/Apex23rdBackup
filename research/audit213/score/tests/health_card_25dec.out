@@ -1,0 +1,16 @@
+ok   the right word, number and option, all visible: confirmed
+ok   another word is never confirmed, and named as wrong once it lasts
+ok   an old total is never confirmed, and named as wrong once it lasts
+ok   another strike is never confirmed, and named as wrong once it lasts
+ok   the other side is never confirmed, and named as wrong once it lasts
+ok   an empty card is never confirmed, and named as wrong once it lasts
+ok   a hidden number is not a shown number
+ok   a view of another option than the one held verifies nothing
+ok   under three answers it is reported as no call
+ok   an old value without a word is accepted without a word
+ok   Doc 197: only an explicit wait for the first answers can clear the flat display warning
+ok   after a sale the last trade stands on the card: said so, no alarm, and never counted as a confirmed score
+ok   held, no current score: this trade’s earlier total, dated on the card, is not a wrong call
+ok   held and a current score is there, yet the card shows an earlier one or none: that is an alarm
+ok   no number on the card: waiting for score display; a card that says "now" is still compared word for word
+15 of 15 passed

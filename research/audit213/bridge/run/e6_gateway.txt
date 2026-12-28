@@ -1,0 +1,23 @@
+gateway /shadow-24, folder D:\ApexOptions\research\audit213\bridge\run\doc210\e6\shadow24_9487
+  no shadow24 folder at all                                      -> 200 UNAVAILABLE page
+  folder, no current.txt                                         -> 200 UNAVAILABLE page
+  current.txt empty (half written)                               -> 200 UNAVAILABLE page
+  current.txt = today/token, report not written yet              -> 200 UNAVAILABLE page
+  current.txt = today/token, folder there, no html               -> 200 UNAVAILABLE page
+  current.txt = today/token, html there                          -> 200 served 71 bytes: b'<html><script src="/static/shadow24.js"></script><table></ta'
+  html is empty (0 bytes)                                        -> 200 served 0 bytes: b''
+  pointer with a trailing newline                                -> 200 UNAVAILABLE page
+  pointer ../../outside (path escape)                            -> 200 UNAVAILABLE page
+  pointer today/../../outside                                    -> 200 UNAVAILABLE page
+  pointer absolute path                                          -> 200 UNAVAILABLE page
+  pointer yesterday's date                                       -> 200 UNAVAILABLE page
+  pointer upper-case token                                       -> 200 UNAVAILABLE page
+  pointer non-ASCII bytes                                        -> 200 UNAVAILABLE page
+  pointer 1 MiB of junk                                          -> 200 UNAVAILABLE page
+  current.txt is a directory                                     -> 200 UNAVAILABLE page
+  comparison.html is a directory                                 -> 200 UNAVAILABLE page
+  APEX_SHADOW24=0 (switched off), good report on disk            -> 200 UNAVAILABLE page
+  APEX_SHADOW24_AFTER later than the pointer (old launch)        -> 200 UNAVAILABLE page
+  APEX_SHADOW24_AFTER not a number                               -> 200 UNAVAILABLE page
+  APEX_SHADOW24_AFTER = nan                                      -> 200 served 71 bytes: b'<html><script src="/static/shadow24.js"></script><table></ta'
+  headers: {'cache-control': 'no-store', 'content-length': '71', 'content-type': 'text/html; charset=utf-8'}

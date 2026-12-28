@@ -1,0 +1,6 @@
+import live_bridge (orjson, rules)            CPU   0.75 s   wall   0.80 s
+from apex import config                       CPU   0.03 s   wall   0.03 s
+import display (first report)                 CPU   0.05 s   wall   0.04 s
+import live_session (apex engine library)     CPU   7.94 s   wall   8.49 s
+TOTAL before the first heartbeat              CPU   8.77 s   wall   9.36 s   (+ interpreter start 0.69 s CPU)
+modules loaded: 871

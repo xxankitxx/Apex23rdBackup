@@ -1,0 +1,57 @@
+A as lived FIRE 09:28:39 apex_edge PE: 74-pt impulse 25493.2 -> 25418.8 pulled back 51 % to 25456.5; stop 25493.2, target 25344.4
+A as lived FIRE 10:00:13 spot_orb45 spot 25376.2 broke the opening range low 25377.1
+A as lived FIRE 11:06:53 apex_edge PE: 61-pt impulse 25346.2 -> 25285.6 pulled back 50 % to 25316.1; stop 25346.2, target 25224.9
+A as lived FIRE 11:45:59 apex_edge CE: 68-pt impulse 25295.8 -> 25363.5 pulled back 50 % to 25329.3; stop 25295.8, target 25431.2
+B no outage FIRE 09:28:39 apex_edge PE: 74-pt impulse 25493.2 -> 25418.8 pulled back 51 % to 25456.5; stop 25493.2, target 25344.4
+B no outage FIRE 10:00:13 spot_orb45 spot 25376.2 broke the opening range low 25377.1
+B no outage FIRE 11:06:53 apex_edge PE: 61-pt impulse 25346.2 -> 25285.6 pulled back 50 % to 25316.1; stop 25346.2, target 25224.9
+B no outage FIRE 11:45:59 apex_edge CE: 68-pt impulse 25295.8 -> 25363.5 pulled back 50 % to 25329.3; stop 25295.8, target 25431.2
+
+== A apex_edge
+12:16:00 12:33:27 range under 60 | rng 40.2-44.4 pullback 1..51% side {-1} | no impulse: 45-min range 44 pts < 60
+12:50:33 12:50:53 blackout |  | blackout
+12:50:54 13:26:32 45-min window not full enough |  | 45-min spot window warming
+13:26:33 13:30:47 range under 60 | rng 53.0-57.0 pullback -0..99% side {1, -1} | no impulse: 45-min range 53 pts < 60
+13:30:48 13:31:37 still extending | rng 60.3-69.6 pullback -0..8% side {-1} | PE impulse 60 pts still extending (extreme 25287.7)
+13:31:38 13:31:56 waiting for 50-78 % | rng 69.6-69.6 pullback 1..6% side {-1} | PE impulse 70 pts (25348.0 -> 25278.3): waiting for a pullback into 50-78 % (now 7 %)
+13:31:57 13:33:25 still extending | rng 70.4-81.8 pullback -0..8% side {-1} | PE impulse 70 pts still extending (extreme 25277.5)
+13:33:26 13:39:26 waiting for 50-78 % | rng 81.8-81.8 pullback 0..31% side {-1} | PE impulse 82 pts (25348.0 -> 25266.2): waiting for a pullback into 50-78 % (now 3 %)
+13:39:27 13:40:02 still extending | rng 81.9-85.5 pullback -0..10% side {-1} | PE impulse 82 pts still extending (extreme 25266.0)
+13:40:03 14:13:23 waiting for 50-78 % | rng 60.3-85.5 pullback 0..32% side {-1} | PE impulse 85 pts (25348.0 -> 25262.5): waiting for a pullback into 50-78 % (now 10 %)
+14:13:24 14:44:59 range under 60 | rng 29.0-59.7 pullback 0..100% side {1, -1} | no impulse: 45-min range 60 pts < 60
+14:45:00 14:48:08 after 14:45 | rng 31.5-33.8 pullback 35..62% side {1} | pullback book: no new entries after 14:45
+14:48:09 14:50:51 blackout |  | blackout
+14:50:52 15:29:59 after 14:45 | rng 30.6-42.0 pullback -0..97% side {1, -1} | pullback book: no new entries after 14:45
+{'range under 60': 3199, 'blackout': 184, '45-min window not full enough': 2139, 'still extending': 175, 'waiting for 50-78 %': 2381, 'after 14:45': 2537}
+
+== A spot_orb45
+12:16:00 12:33:27 PE already taken | points under the high: min 163.2 | ORB PE already taken today
+12:50:33 12:50:53 blackout |  | blackout
+12:50:54 14:44:59 PE already taken | points under the high: min 145.2 | ORB PE already taken today
+14:45:00 14:48:08 after 14:45 | points under the high: min 208.2 | ORB: no new entries after 14:45
+14:48:09 14:50:51 blackout |  | blackout
+14:50:52 15:29:59 after 14:45 | points under the high: min 198.2 | ORB: no new entries after 14:45
+{'PE already taken': 7894, 'blackout': 184, 'after 14:45': 2537}
+A {'hi': 25493.15, 'lo': 25254.4, 'or_hi': 25493.15, 'or_lo': 25377.1, 'range_on': False} 09:15:29 15:11:47 range since None
+
+== B apex_edge
+12:16:00 13:30:47 range under 60 | rng 35.3-57.0 pullback -0..99% side {1, -1} | no impulse: 45-min range 44 pts < 60
+13:30:48 13:31:37 still extending | rng 60.3-69.6 pullback -0..8% side {-1} | PE impulse 60 pts still extending (extreme 25287.7)
+13:31:38 13:31:56 waiting for 50-78 % | rng 69.6-69.6 pullback 1..6% side {-1} | PE impulse 70 pts (25348.0 -> 25278.3): waiting for a pullback into 50-78 % (now 7 %)
+13:31:57 13:33:25 still extending | rng 70.4-81.8 pullback -0..8% side {-1} | PE impulse 70 pts still extending (extreme 25277.5)
+13:33:26 13:39:26 waiting for 50-78 % | rng 81.8-81.8 pullback 0..31% side {-1} | PE impulse 82 pts (25348.0 -> 25266.2): waiting for a pullback into 50-78 % (now 3 %)
+13:39:27 13:40:02 still extending | rng 81.9-85.5 pullback -0..10% side {-1} | PE impulse 82 pts still extending (extreme 25266.0)
+13:40:03 14:13:23 waiting for 50-78 % | rng 60.3-85.5 pullback 0..32% side {-1} | PE impulse 85 pts (25348.0 -> 25262.5): waiting for a pullback into 50-78 % (now 10 %)
+14:13:24 14:44:59 range under 60 | rng 29.0-59.7 pullback 0..100% side {1, -1} | no impulse: 45-min range 60 pts < 60
+14:45:00 14:48:10 after 14:45 | rng 31.5-33.8 pullback 35..62% side {1} | pullback book: no new entries after 14:45
+14:48:11 14:50:30 stale spot | rng 31.5-31.5 pullback nan..nan% side {1} | spot quote 6 s old (limit 5 s)
+14:50:31 15:29:59 after 14:45 | rng 30.6-42.0 pullback -0..97% side {1, -1} | pullback book: no new entries after 14:45
+{'range under 60': 6384, 'still extending': 175, 'waiting for 50-78 %': 2381, 'after 14:45': 2560, 'stale spot': 140}
+
+== B spot_orb45
+12:16:00 14:44:59 PE already taken | points under the high: min 145.2 | ORB PE already taken today
+14:45:00 14:48:10 after 14:45 | points under the high: min 208.2 | ORB: no new entries after 14:45
+14:48:11 14:50:30 stale spot |  | spot quote 6 s old (limit 5 s)
+14:50:31 15:29:59 after 14:45 | points under the high: min 198.2 | ORB: no new entries after 14:45
+{'PE already taken': 8940, 'after 14:45': 2560, 'stale spot': 140}
+B {'hi': 25493.15, 'lo': 25254.4, 'or_hi': 25493.15, 'or_lo': 25377.1, 'range_on': False} 09:15:29 15:11:47 range since None

@@ -1,0 +1,19 @@
+worker pid 16720 ring wnsm_b1bfc429
+startup {'wall_s': 5.13, 'cpu_s': 4.58, 'rss_mb': 75.2, 'threads': 7, 'nice': '16384', 'cmdline': ['-B', '-m', 'research.audits.doc210.live_worker', 'wnsm_b1bfc429'], 'n_procs': 3}
+first_frame {'wall_s': 0.01, 'cpu_s': 0.27, 'rss_mb': 207.5}
+SHADOW 24 tracking 24 paper pairs. Session a2e697cb. http://127.0.0.1:9488/shadow-24
+paced {'frames': 50, 'rate_hz': 10.0, 'send_wall_s': 4.9, 'drain_wall_s': 4.91, 'worker_cpu_s': 0.297, 'cpu_ms_per_frame': 5.938, 'cpu_pct_of_one_core': 6.0, 'peak_backlog_frames': 1, 'rss_mb': 209.3, 'paused': False, 'sender_ms_median': 0.4726, 'sender_ms_max': 1.3635}
+final {'sent': 51, 'consumed': 51, 'fault': 0, 'paused': False, 'detail': '', 'logs': [], 'rss_mb': 209.3, 'total_cpu_s': 5.14, 'io': {'read_count': 1378, 'write_count': 34, 'read_bytes': 15350535, 'write_bytes': 207075, 'other_count': 16447, 'other_bytes': 649178}, 'threads': 7}
+ORPHAN-READY driver 11900 worker 12132
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 207, in main
+    serve(shm, int(parent), Path(root), int(port))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 152, in serve
+    raise RuntimeError("Live engine stopped without a final marker")
+RuntimeError: Live engine stopped without a final marker

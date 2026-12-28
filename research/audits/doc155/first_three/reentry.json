@@ -1,0 +1,202 @@
+{
+  "matched_accounts": [
+    "conductor_sl",
+    "conductor_wp60",
+    "conductor_d1",
+    "conductor_fd",
+    "conductor_xs",
+    "conductor_rt",
+    "conductor_m",
+    "conductor_g1",
+    "conductor_g2",
+    "conductor_g4",
+    "conductor_f1",
+    "conductor_f2",
+    "conductor_f3",
+    "conductor_f4",
+    "conductor_f5",
+    "conductor_f6",
+    "conductor_ts",
+    "conductor_alt",
+    "conductor_f7",
+    "conductor_f8",
+    "conductor_rg",
+    "conductor_av",
+    "conductor_cy",
+    "conductor_p1",
+    "conductor_fl",
+    "conductor_c9s",
+    "conductor_cxe",
+    "conductor_four",
+    "conductor_alpha"
+  ],
+  "events": {
+    "conductor": [
+      {
+        "t": 1797827339.0022085,
+        "time": "09:58:59",
+        "event": "summit",
+        "book": "noise_brk",
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "side": "PE",
+        "took": false,
+        "why": "summit: Breakout back into a contract at 98.95, under the 113.95 the account last sold it at",
+        "missing": [],
+        "crowd_60": [
+          26,
+          57
+        ],
+        "first30": 177.1,
+        "prev_days": 5,
+        "jump": 21.25,
+        "short": 25.55,
+        "price": 98.95,
+        "last_sale": 113.95
+      },
+      {
+        "t": 1797827339.0022085,
+        "time": "09:58:59",
+        "event": "entry_model",
+        "book": "noise_brk",
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "trigger": 1797827339.0022085,
+        "status": "blocked upstream",
+        "capital": 111456.25,
+        "why": "runner safeguard: premium expansion, opposing retreat or peer support",
+        "reading": {
+          "version": "entry-v1",
+          "at": 1797827339.0022085,
+          "veto": false,
+          "action": "keep",
+          "delta": -0.54,
+          "gamma": 0.00182,
+          "theta_min": -0.0937,
+          "vega": 5.91,
+          "iv": 14.63,
+          "future": 25662.05,
+          "bid": 98.55,
+          "ask": 98.8,
+          "opposite": "NIFTY|OPT|2026-12-22|25650|CE",
+          "units": 1105,
+          "buy": 98.80294117647058,
+          "sell": 98.51764705882353,
+          "depth_age": 0.8088510036468506,
+          "fee_pts": 0.2764157751443439,
+          "friction": 0.561709892791399,
+          "break_even_points": 1.556675455150502,
+          "target_points": 6.967990729285942,
+          "peer_returns": {
+            "bank": 0.0005812396629124583,
+            "fin": 0.0010650521245954003,
+            "basket": 0.0008308983661461861
+          },
+          "against": 0,
+          "backing": 3,
+          "15": {
+            "t": 1797827324.0682511,
+            "push": 10.549999999999272,
+            "own": 4.700000000000003,
+            "sold": 5.200000000000003,
+            "opposite": -4.599999999999994,
+            "cover": -4.299999999999997,
+            "iv_change": 0.010000000000001563
+          },
+          "60": {
+            "t": 1797827279.0140188,
+            "push": 21.650000000001455,
+            "own": 12.049999999999997,
+            "sold": 12.549999999999997,
+            "opposite": -11.399999999999991,
+            "cover": -10.950000000000003,
+            "iv_change": 0.0600000000000005
+          },
+          "protected": true,
+          "paths": 7,
+          "group": "direction",
+          "reached": 3,
+          "cleared": 4,
+          "reach_rate": 0.42857142857142855,
+          "clear_rate": 0.5714285714285714,
+          "median_favorable": 2.25,
+          "iv_quartiles": [
+            -0.45500000000000007,
+            -0.16999999999999993,
+            0.23499999999999943
+          ],
+          "points_by_iv": [
+            11.79508386127324,
+            8.780445490994481,
+            4.444577305060592
+          ],
+          "why": "runner safeguard: premium expansion, opposing retreat or peer support"
+        }
+      },
+      {
+        "t": 1797827339.0022085,
+        "time": "09:58:59",
+        "event": "rule_block",
+        "book": "noise_brk",
+        "rule": null,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "why": "summit: Breakout back into a contract at 98.95, under the 113.95 the account last sold it at"
+      }
+    ],
+    "trial_summit": [
+      {
+        "t": 1797827339.0022085,
+        "time": "09:58:59",
+        "event": "summit",
+        "book": "noise_brk",
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "side": "PE",
+        "took": false,
+        "why": "summit: Breakout back into a contract at 98.95, under the 113.95 the account last sold it at",
+        "missing": [],
+        "crowd_60": [
+          26,
+          57
+        ],
+        "first30": 177.1,
+        "prev_days": 5,
+        "jump": 21.25,
+        "short": 25.55,
+        "price": 98.95,
+        "last_sale": 113.95
+      },
+      {
+        "t": 1797827339.0022085,
+        "time": "09:58:59",
+        "event": "rule_block",
+        "book": "noise_brk",
+        "rule": null,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "why": "summit: Breakout back into a contract at 98.95, under the 113.95 the account last sold it at"
+      }
+    ],
+    "conductor_m": [
+      {
+        "t": 1797827339.0022085,
+        "time": "09:58:59",
+        "event": "owner",
+        "book": "noise_brk",
+        "rule": null,
+        "standing": "full",
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "why": "COUNCIL NOISE BREAK down: 25629 outside 25640-25912",
+        "tier": 1
+      },
+      {
+        "t": 1797827340.0076957,
+        "time": "09:59:00",
+        "event": "entry",
+        "book": "noise_brk",
+        "rule": null,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "entry": 99.5,
+        "lots": 17,
+        "why": "COUNCIL NOISE BREAK down: 25629 outside 25640-25912",
+        "fill_delay_s": 1.01
+      }
+    ]
+  }
+}

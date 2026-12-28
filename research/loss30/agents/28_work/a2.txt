@@ -1,0 +1,74 @@
+copy of the exits on the real 99: 2.8 real 2.91
+expiry rows of B: on expiry days the book buys breakouts; with a level reading 12 of 24 ; ordinary 75 of 75
+B last30 dearer>-3                         ref=46 days=19 lost=23 won=23 ref_avg=1.83 kept_avg=5.83 gap90=(-9.2, -0.2) day=-2.45 odd=-6.14 even=1.24 nobest=-3.35 losedays=7>3 luck=3.8
+B last30 dearer>-1                         ref=18 days=13 lost=12 won=6 ref_avg=1.07 kept_avg=4.13 gap90=(-10.4, 3.5) day=-0.11 odd=-1.12 even=0.91 nobest=-0.96 losedays=7>7 luck=15.5
+B last30 dearer>0                          ref=15 days=13 lost=12 won=3 ref_avg=-2.75 kept_avg=4.92 gap90=(-13.9, -1.3) day=1.81 odd=0.14 even=3.48 nobest=1.02 losedays=7>4 luck=1.0
+B last30 dearer>0.5                        ref=15 days=13 lost=12 won=3 ref_avg=-2.75 kept_avg=4.92 gap90=(-13.9, -1.3) day=1.81 odd=0.14 even=3.48 nobest=1.02 losedays=7>4 luck=1.0
+B last30 dearer>1                          ref=9 days=8 lost=7 won=2 ref_avg=-1.92 kept_avg=4.12 gap90=(-14.2, 1.1) day=0.76 odd=-1.2 even=2.72 nobest=0.32 losedays=7>5 luck=10.0
+B last30 dearer>3                          ref=6 days=5 lost=4 won=2 ref_avg=1.0 kept_avg=3.61 gap90=(-14.6, 6.6) day=-0.15 odd=-1.2 even=0.9 nobest=-0.62 losedays=7>5 luck=34.3
+B last30 >0 cost1                          ref=15 days=13 lost=12 won=3 ref_avg=-3.1500000953674316 kept_avg=4.820000171661377 gap90=(-14.2, -1.6) day=2.04 odd=0.33 even=3.75 nobest=1.24 losedays=7>4 luck=0.8
+B last30 >0 costr                          ref=15 days=13 lost=12 won=3 ref_avg=-2.64 kept_avg=5.0 gap90=(-13.5, -1.6) day=1.75 odd=0.25 even=3.25 nobest=0.99 losedays=6>4 luck=1.1
+C last30 A or B                            ref=24 days=16 lost=18 won=6 ref_avg=-2.11 kept_avg=5.95 gap90=(-13.9, -2.3) day=2.58 odd=0.76 even=4.4 nobest=1.81 losedays=7>3 luck=0.6
+C last30 A and B                           ref=5 days=5 lost=5 won=0 ref_avg=-7.67 kept_avg=4.19 gap90=(-16.0, -7.3) day=1.42 odd=0.87 even=1.98 nobest=0.97 losedays=7>5 luck=2.3
+C last30 A only                            ref=9 days=7 lost=6 won=3 ref_avg=-1.04 kept_avg=4.01 gap90=(-13.0, 2.7) day=0.83 odd=0.74 even=0.92 nobest=0.43 losedays=7>7 luck=11.6
+C last30 B only                            ref=10 days=10 lost=7 won=3 ref_avg=-0.3 kept_avg=3.97 gap90=(-11.7, 3.8) day=0.34 odd=-0.81 even=1.5 nobest=-0.11 losedays=7>5 luck=21.3
+last30 A                   pair cost : trades 102>89 lost 48>38 losing days 11>8 day +9.03>+10.95 gain +1.92 (-0.57, 4.31) odd +1.85 even +1.98 nobest +1.19  lakh 8.21>12.80
+last30 A                   pair cost1: trades 102>89 lost 48>38 losing days 11>8 day +8.54>+10.75 gain +2.21 (-0.36, 4.76) odd +1.92 even +2.50 nobest +1.37  lakh 7.15>12.09
+last30 A                   pair costr: trades 102>89 lost 48>38 losing days 10>8 day +9.29>+11.10 gain +1.81 (-0.6, 4.14) odd +1.82 even +1.81 nobest +1.20  lakh 9.01>13.46
+                           book freed too: 1 added, avg +21.64, lost 0; day +12.42 gain +3.39 losing days 8
+last30 B                   pair cost : trades 102>87 lost 48>36 losing days 11>10 day +9.03>+10.63 gain +1.59 (-1.56, 4.62) odd -0.24 even +3.43 nobest +0.83  lakh 8.21>13.82
+last30 B                   pair cost1: trades 102>87 lost 48>36 losing days 11>10 day +8.54>+10.39 gain +1.85 (-1.3, 4.93) odd -0.03 even +3.73 nobest +1.09  lakh 7.15>12.84
+last30 B                   pair costr: trades 102>87 lost 48>36 losing days 10>9 day +9.29>+10.83 gain +1.54 (-1.5, 4.45) odd -0.12 even +3.20 nobest +0.81  lakh 9.01>14.74
+                           book freed too: nothing to add
+last30 A or B              pair cost : trades 102>79 lost 48>31 losing days 11>10 day +9.03>+11.03 gain +1.99 (-1.27, 5.14) odd +0.60 even +3.39 nobest +1.25  lakh 8.21>14.37
+last30 A or B              pair cost1: trades 102>79 lost 48>31 losing days 11>10 day +8.54>+10.95 gain +2.41 (-0.84, 5.61) odd +0.86 even +3.96 nobest +1.57  lakh 7.15>13.97
+last30 A or B              pair costr: trades 102>79 lost 48>31 losing days 10>10 day +9.29>+11.25 gain +1.96 (-1.19, 5.0) odd +0.72 even +3.21 nobest +1.25  lakh 9.01>15.31
+                           book freed too: 1 added, avg +21.64, lost 0; day +12.26 gain +3.22 losing days 10
+B early16 dearer>-3                        ref=17 days=7 lost=7 won=10 ref_avg=2.35 kept_avg=-1.74 gap90=(-4.6, 12.8) day=-2.25 odd=1.28 even=-5.79 nobest=-2.91 losedays=5>3 luck=47.0
+B early16 dearer>-1                        ref=10 days=6 lost=3 won=7 ref_avg=7.11 kept_avg=-3.2 gap90=(4.1, 16.3) day=-4.13 odd=-1.58 even=-6.68 nobest=-4.41 losedays=5>5 luck=94.8
+B early16 dearer>0                         ref=7 days=5 lost=1 won=6 ref_avg=12.88 kept_avg=-3.79 gap90=(7.6, 24.4) day=-5.09 odd=-3.69 even=-6.48 nobest=-5.42 losedays=5>5 luck=99.7
+B early16 dearer>0.5                       ref=6 days=4 lost=1 won=5 ref_avg=11.7 kept_avg=-2.4 gap90=(3.9, 23.0) day=-4.13 odd=-1.77 even=-6.48 nobest=-4.4 losedays=5>5 luck=98.1
+B early16 dearer>1                         ref=5 days=3 lost=1 won=4 ref_avg=10.0 kept_avg=-1.14 gap90=(1.8, 20.2) day=-3.24 odd=0.0 even=-6.48 nobest=-3.45 losedays=5>5 luck=95.8
+B early16 dearer>3                         ref=2 days=2 lost=0 won=2 ref_avg=19.68 kept_avg=-0.47 gap90=(1.1, 22.8) day=-2.59 odd=0.0 even=-5.18 nobest=-2.76 losedays=5>6 luck=98.1
+B early16 >0 cost1                         ref=7 days=5 lost=1 won=6 ref_avg=12.399999618530273 kept_avg=-3.7799999713897705 gap90=(7.4, 23.7) day=-4.85 odd=-3.71 even=-6.0 nobest=-5.18 losedays=5>5 luck=99.7
+B early16 >0 costr                         ref=7 days=5 lost=2 won=5 ref_avg=12.57 kept_avg=-3.91 gap90=(7.4, 24.3) day=-4.93 odd=-3.68 even=-6.18 nobest=-5.3 losedays=5>5 luck=99.7
+C early16 A or B                           ref=11 days=7 lost=3 won=8 ref_avg=6.55 kept_avg=-3.55 gap90=(0.9, 18.3) day=-4.05 odd=-1.42 even=-6.68 nobest=-5.08 losedays=5>4 luck=97.2
+C early16 A and B                          ref=1 days=1 lost=1 won=0 ref_avg=-10.32 kept_avg=1.81 gap90=(-16.7, 1.4) day=0.79 odd=0.0 even=1.57 nobest=0.0 losedays=5>5 luck=0.0
+C early16 A only                           ref=4 days=4 lost=2 won=2 ref_avg=-4.52 kept_avg=2.5 gap90=(-14.0, -0.2) day=1.14 odd=2.49 even=-0.22 nobest=0.45 losedays=5>3 luck=15.9
+C early16 B only                           ref=6 days=5 lost=0 won=6 ref_avg=16.74 kept_avg=-4.18 gap90=(12.9, 26.2) day=-5.74 odd=-3.69 even=-7.79 nobest=-6.12 losedays=5>6 luck=100.0
+early16 A                  pair cost : trades 41>36 lost 17>14 losing days 6>4 day +5.25>+7.27 gain +2.03 (0.38, 4.11) odd +2.59 even +1.46 nobest +1.34  lakh 2.00>2.71
+early16 A                  pair cost1: trades 41>36 lost 17>14 losing days 6>4 day +4.88>+6.98 gain +2.10 (0.5, 4.17) odd +2.75 even +1.46 nobest +1.40  lakh 1.89>2.58
+early16 A                  pair costr: trades 41>36 lost 18>15 losing days 6>4 day +4.99>+7.04 gain +2.05 (0.37, 4.15) odd +2.58 even +1.53 nobest +1.37  lakh 1.91>2.60
+                           book freed too: 1 added, avg +7.57, lost 0; day +7.85 gain +2.60 losing days 4
+early16 B                  pair cost : trades 41>35 lost 17>16 losing days 6>8 day +5.25>+1.45 gain -3.79 (-7.91, -0.53) odd -2.15 even -5.43 nobest -4.04  lakh 2.00>1.07
+early16 B                  pair cost1: trades 41>35 lost 17>16 losing days 6>8 day +4.88>+1.26 gain -3.62 (-7.48, -0.53) odd -2.05 even -5.18 nobest -3.86  lakh 1.89>1.04
+early16 B                  pair costr: trades 41>35 lost 18>16 losing days 6>8 day +4.99>+1.34 gain -3.65 (-7.77, -0.46) odd -2.16 even -5.13 nobest -3.94  lakh 1.91>1.05
+                           book freed too: nothing to add
+early16 A or B             pair cost : trades 41>31 lost 17>14 losing days 6>6 day +5.25>+2.64 gain -2.60 (-7.09, 1.37) odd +0.44 even -5.65 nobest -3.60  lakh 2.00>1.30
+early16 A or B             pair cost1: trades 41>31 lost 17>14 losing days 6>6 day +4.88>+2.52 gain -2.36 (-6.64, 1.46) odd +0.70 even -5.42 nobest -3.36  lakh 1.89>1.28
+early16 A or B             pair costr: trades 41>31 lost 18>14 losing days 6>6 day +4.99>+2.50 gain -2.49 (-6.93, 1.47) odd +0.42 even -5.39 nobest -3.48  lakh 1.91>1.27
+                           book freed too: 1 added, avg +7.57, lost 0; day +3.22 gain -2.03 losing days 6
+B since: 25 Dec (rule written last night, no trades since)
+
+B, sisters and random, 46 days, ordinary days
+edge_bracket_only 30                       ref=22 days=16 lost=18 won=4 ref_avg=-4.57 kept_avg=2.18 gap90=(-12.4, -1.1) day=4.36 odd=2.21 even=6.5 nobest=2.83 losedays=14>10 luck=0.3
+edge_bracket_only 16                       ref=11 days=6 lost=4 won=7 ref_avg=6.8 kept_avg=0.82 gap90=(-3.4, 14.3) day=-3.9 odd=-2.79 even=-5.02 nobest=-4.84 losedays=4>3 luck=79.3
+spot_pb45 30                               ref=21 days=15 lost=13 won=8 ref_avg=-4.51 kept_avg=-2.76 gap90=(-10.0, 6.0) day=2.25 odd=-3.27 even=7.77 nobest=1.07 losedays=18>13 luck=42.7
+spot_pb45 16                               ref=15 days=9 lost=7 won=8 ref_avg=1.12 kept_avg=-0.02 gap90=(-12.6, 12.8) day=1.32 odd=2.14 even=0.49 nobest=-0.94 losedays=5>5 luck=38.7
+edge_gate_only 30                          ref=16 days=13 lost=9 won=7 ref_avg=-3.99 kept_avg=1.12 gap90=(-14.7, 3.1) day=1.65 odd=-3.7 even=6.99 nobest=0.6 losedays=12>7 luck=15.3
+edge_gate_only 16                          ref=7 days=5 lost=1 won=6 ref_avg=8.41 kept_avg=-5.08 gap90=(6.7, 19.4) day=-3.24 odd=-1.6 even=-4.89 nobest=-3.46 losedays=5>5 luck=97.7
+edge_gate_trail 30                         ref=16 days=13 lost=10 won=6 ref_avg=-1.56 kept_avg=1.57 gap90=(-9.8, 2.4) day=0.28 odd=-4.55 even=5.11 nobest=-0.23 losedays=12>8 luck=24.0
+edge_gate_trail 16                         ref=7 days=5 lost=1 won=6 ref_avg=8.85 kept_avg=-1.28 gap90=(4.2, 14.6) day=-3.53 odd=-1.77 even=-5.28 nobest=-3.76 losedays=5>5 luck=97.0
+t28_gap 30                                 ref=23 days=16 lost=16 won=7 ref_avg=-3.26 kept_avg=-0.43 gap90=(-7.6, 1.8) day=2.14 odd=-3.1 even=7.37 nobest=0.88 losedays=19>12 luck=13.7
+t28_gap 16                                 ref=11 days=6 lost=5 won=6 ref_avg=2.34 kept_avg=1.98 gap90=(-7.0, 6.5) day=-1.27 odd=0.02 even=-2.55 nobest=-2.09 losedays=3>3 luck=53.3
+t28_all 30                                 ref=73 days=22 lost=51 won=22 ref_avg=-1.97 kept_avg=-0.91 gap90=(-3.2, 1.0) day=4.98 odd=2.53 even=7.42 nobest=4.05 losedays=16>14 luck=12.7
+t28_all 16                                 ref=20 days=6 lost=12 won=8 ref_avg=-1.04 kept_avg=0.62 gap90=(-5.8, 4.1) day=1.52 odd=-4.25 even=7.3 nobest=-1.03 losedays=2>3 luck=24.3
+spot_dual 30                               ref=21 days=15 lost=13 won=8 ref_avg=-4.51 kept_avg=-2.76 gap90=(-10.0, 6.0) day=2.25 odd=-3.27 even=7.77 nobest=1.07 losedays=18>13 luck=42.7
+spot_dual 16                               ref=15 days=9 lost=7 won=8 ref_avg=1.12 kept_avg=-0.02 gap90=(-12.6, 12.8) day=1.32 odd=2.14 even=0.49 nobest=-0.94 losedays=5>5 luck=38.7
+c20_9y 30                                  ref=25 days=17 lost=17 won=8 ref_avg=-1.97 kept_avg=0.24 gap90=(-8.7, 5.5) day=1.63 odd=-0.7 even=3.96 nobest=0.59 losedays=10>8 luck=31.3
+spot_dc12_t12 30                           ref=87 days=23 lost=67 won=20 ref_avg=-1.2 kept_avg=-0.78 gap90=(-1.1, 0.4) day=2.99 odd=3.75 even=2.23 nobest=2.5 losedays=20>18 luck=32.3
+spot_dc12_t12 16                           ref=56 days=12 lost=38 won=18 ref_avg=-0.75 kept_avg=0.43 gap90=(-2.9, 0.5) day=2.83 odd=-1.29 even=6.96 nobest=1.02 losedays=9>7 luck=12.7
+random_entry 30                            ref=24 days=14 lost=14 won=10 ref_avg=-0.28 kept_avg=-0.78 gap90=(-1.9, 3.0) day=0.18 odd=0.18 even=0.17 nobest=-0.31 losedays=12>13 luck=67.7
+random_entry 16                            ref=16 days=9 lost=9 won=7 ref_avg=-0.86 kept_avg=-1.09 gap90=(-1.5, 1.9) day=0.7 odd=1.9 even=-0.49 nobest=0.17 losedays=8>8 luck=56.3
+link between A and B: both 6 A 19 B 22 corr z,dl -0.06
+[waited 0 s, ran 30 s, 396 MB]

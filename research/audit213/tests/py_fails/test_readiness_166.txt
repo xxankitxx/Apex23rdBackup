@@ -1,0 +1,7 @@
+......................E                                                  [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_a_half_line_that_was_no_trade_never_blocks_a_second_restart _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_readiness_166.py::test_a_half_line_that_was_no_trade_never_blocks_a_second_restart
+22 passed, 1 error in 56.61s

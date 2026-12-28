@@ -1,0 +1,7 @@
+.......E                                                                 [100%]
+=================================== ERRORS ====================================
+______________ ERROR at teardown of test_corrupt_state_preserved ______________
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\3c81af36bba54bbeb9dfacb89f2ce85d\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\3c81af36bba54bbeb9dfacb89f2ce85d\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_wp3.py::test_corrupt_state_preserved - Failed: the test sess...
+7 passed, 1 error in 49.76s

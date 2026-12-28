@@ -1,0 +1,51 @@
+chosen on 30 days, judged on early16 ['fade_switch', 'spot_dc12_t12_first', 'spot_ft_prem10', 'spot_dc12_t12', 't28_gap', 'apex_edge', 'orb_right', 'm2.0_s0.5', 't28_all', 't28_fill', 't28_fwd', 'edge_breakout', 't28_ivfall', 'spot_pb45', 'straddle_spike', 'm2.0_s0.5_novol', 'm1.5_s0.4', 'm2.0_s0.5_trend', 'm1.5_s0.6']
+E   a days 16 losing 6->6 old +5.25 new +1.45 gain -3.79 (-10.42 to +0.96) w/o best -4.77 as good by chance 87% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:spot_dc12_t12
+T   a days 16 losing 6->6 old +5.25 new +1.50 gain -3.75 (-11.11 to +2.86) w/o best -6.06 as good by chance 70% | one apex_edge>orb_right; 0:spot_dc12_t12, 1:apex_edge, 2:apex_edge>orb_right
+Y   a days 16 losing 6->7 old +5.25 new +2.76 gain -2.48 (-5.24 to +0.09) w/o best -2.78 as good by chance 63% | one apex_edge>orb_right; 0:m2.0_s0.5_trend, 1:apex_edge>orb_right
+G   a days 16 losing 6->6 old +5.25 new +5.25 gain +0.00 (+0.00 to +0.00) w/o best +0.00 as good by chance 35% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:apex_edge>orb_right
+V   a days 16 losing 6->6 old +5.25 new +5.25 gain +0.00 (+0.00 to +0.00) w/o best +0.00 as good by chance 41% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:apex_edge>orb_right
+E   b days 16 losing 7->6 old +4.74 new -5.55 gain -10.29 (-23.31 to +1.67) w/o best -12.46 as good by chance 96% | one apex_edge>m2.0_s0.5_trend; 0:apex_edge>orb_right, 1:fade_switch>spot_dc12_t12_first
+T   b days 16 losing 7->6 old +4.74 new -6.79 gain -11.53 (-24.20 to +0.10) w/o best -13.78 as good by chance 84% | one apex_edge>m2.0_s0.5_trend; 0:fade_switch>spot_dc12_t12_first, 1:apex_edge>t28_fwd, 2:apex_edge>orb_right
+Y   b days 16 losing 7->8 old +4.74 new +2.23 gain -2.51 (-7.78 to +2.71) w/o best -4.16 as good by chance 44% | one apex_edge>m2.0_s0.5_trend; 0:apex_edge>m2.0_s0.5_trend, 1:apex_edge>orb_right
+G   b days 16 losing 7->7 old +4.74 new -5.48 gain -10.23 (-18.20 to -3.30) w/o best -11.77 as good by chance 86% | one apex_edge>m2.0_s0.5_trend; 0:apex_edge>m2.0_s0.5_trend, 1:edge_breakout>t28_ivfall
+V   b days 16 losing 7->6 old +4.74 new -0.84 gain -5.59 (-15.90 to +4.41) w/o best -8.97 as good by chance 58% | one apex_edge>m2.0_s0.5_trend; 0:apex_edge>m2.0_s0.5_trend, 1:t28_gap>t28_fill
+E   c days 16 losing 6->6 old +5.25 new +1.45 gain -3.79 (-10.42 to +1.05) w/o best -4.77 as good by chance 88% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:spot_dc12_t12
+T   c days 16 losing 6->6 old +5.25 new +5.29 gain +0.04 (-3.64 to +3.91) w/o best -2.02 as good by chance 23% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:apex_edge, 2:apex_edge>orb_right
+Y   c days 16 losing 6->7 old +5.25 new +2.76 gain -2.48 (-5.23 to +0.11) w/o best -2.78 as good by chance 66% | one apex_edge>orb_right; 0:m2.0_s0.5_trend, 1:apex_edge>orb_right
+G   c days 16 losing 6->6 old +5.25 new +5.25 gain +0.00 (+0.00 to +0.00) w/o best +0.00 as good by chance 36% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:apex_edge>orb_right
+V   c days 16 losing 6->6 old +5.25 new +5.25 gain +0.00 (+0.00 to +0.00) w/o best +0.00 as good by chance 36% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:apex_edge>orb_right
+R15 a days 16 losing 7->6 old +4.67 new +4.28 gain -0.39 (-4.18 to +2.97) w/o best -1.78 as good by chance 31% | one apex_edge>orb_right; 0:m2.0_s0.5_trend, 1:apex_edge>orb_right
+R15 b days 16 losing 6->6 old +3.96 new -0.32 gain -4.28 (-12.89 to +3.88) w/o best -6.62 as good by chance 62% | one apex_edge>m2.0_s0.5_trend; 0:apex_edge>m2.0_s0.5_trend, 1:t28_fill>spot_pb45
+R15 c days 16 losing 7->6 old +4.67 new +4.28 gain -0.39 (-3.90 to +3.01) w/o best -1.78 as good by chance 30% | one apex_edge>orb_right; 0:m2.0_s0.5_trend, 1:apex_edge>orb_right
+R45 a days 16 losing 6->5 old +5.75 new +6.32 gain +0.57 (-3.15 to +3.84) w/o best -0.76 as good by chance 6% | one apex_edge>orb_right; 0:m2.0_s0.5_trend, 1:apex_edge>orb_right
+W45 a days 16 losing 6->5 old +5.75 new +3.50 gain -2.25 (-5.47 to +0.75) w/o best -3.12 as good by chance 35% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:t28_fill
+R45 b days 16 losing 4->11 old +5.04 new -14.06 gain -19.10 (-30.31 to -8.19) w/o best -21.74 as good by chance 78% | one apex_edge>m2.0_s0.5_trend; 0:fade_switch>spot_dc12_t12_first, 1:t28_ivfall>spot_pb45
+W45 b days 16 losing 4->6 old +5.04 new +4.58 gain -0.46 (-9.92 to +8.40) w/o best -2.38 as good by chance 16% | one apex_edge>m2.0_s0.5_trend; 0:apex_edge>orb_right, 1:t28_fill>spot_pb45
+R45 c days 16 losing 6->5 old +5.75 new +6.32 gain +0.57 (-2.99 to +3.98) w/o best -0.76 as good by chance 9% | one apex_edge>orb_right; 0:m2.0_s0.5_trend, 1:apex_edge>orb_right
+W45 c days 16 losing 6->5 old +5.75 new +3.50 gain -2.25 (-5.76 to +0.83) w/o best -3.12 as good by chance 53% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:t28_fill
+chosen on 2 years, judged on 46 live days ['apex_edge', 'c20_9y', 'ch_break', 'noise_brk', 'orb_right', 'orbfade', 'rev_fbreak', 'spot_dc12_t12', 'spot_dc12_t12_first', 'sq_expand', 't28_gap']
+E   a days 46 losing 10->13 old +1.12 new +2.21 gain +1.09 (-0.48 to +2.97) w/o best +0.42 as good by chance 21% | one orbfade; 0:orbfade, 1:apex_edge
+T   a days 46 losing 10->15 old +1.12 new +2.89 gain +1.77 (-1.71 to +5.37) w/o best +0.60 as good by chance 16% | one orbfade; 0:apex_edge, 1:apex_edge>orb_right, 2:orbfade
+Y   a days 46 losing 10->14 old +1.12 new +0.38 gain -0.73 (-4.05 to +2.37) w/o best -1.34 as good by chance 84% | one orbfade; 0:orb_right, 1:orbfade
+G   a days 46 losing 10->12 old +1.12 new +3.38 gain +2.26 (-1.36 to +5.69) w/o best +1.56 as good by chance 10% | one orbfade; 0:apex_edge>orb_right, 1:orbfade
+V   a days 45 losing 10->9 old +1.14 new +1.34 gain +0.20 (-2.05 to +2.47) w/o best -0.40 as good by chance 43% | one orbfade; 0:orb_right, 1:orbfade
+E   b days 46 losing 22->19 old +3.00 new +4.91 gain +1.91 (-0.30 to +4.48) w/o best +1.01 as good by chance 5% | one orbfade>orb_right; 0:orbfade>orb_right, 1:apex_edge>ch_break
+T   b days 46 losing 22->16 old +3.00 new +6.62 gain +3.63 (-0.36 to +7.77) w/o best +2.28 as good by chance 5% | one orbfade>orb_right; 0:apex_edge>ch_break, 1:apex_edge>orb_right, 2:orbfade>orb_right
+Y   b days 46 losing 22->16 old +3.00 new -0.07 gain -3.07 (-7.40 to +1.31) w/o best -3.88 as good by chance 96% | one orbfade>orb_right; 0:ch_break>orb_right, 1:orbfade>rev_fbreak
+G   b days 46 losing 22->16 old +3.00 new +2.26 gain -0.73 (-3.58 to +1.97) w/o best -1.48 as good by chance 77% | one orbfade>orb_right; 0:orb_right>orbfade, 1:orbfade>rev_fbreak
+V   b days 45 losing 21->15 old +3.31 new -0.54 gain -3.85 (-7.51 to -0.49) w/o best -4.43 as good by chance 97% | one orbfade>orb_right; 0:orbfade>orb_right, 1:orbfade>ch_break
+E   c days 46 losing 17->15 old +7.72 new +1.76 gain -5.96 (-11.34 to -1.00) w/o best -7.29 as good by chance 80% | one apex_edge>orb_right; 0:orbfade, 1:apex_edge>orb_right
+T   c days 46 losing 17->17 old +7.72 new +2.44 gain -5.28 (-9.62 to -1.38) w/o best -6.06 as good by chance 91% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:apex_edge>orb_right, 2:orbfade
+Y   c days 46 losing 17->14 old +7.72 new +2.47 gain -5.24 (-9.51 to -1.64) w/o best -5.82 as good by chance 92% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:orbfade
+G   c days 46 losing 17->12 old +7.72 new +3.38 gain -4.34 (-8.57 to -0.57) w/o best -4.89 as good by chance 73% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:orbfade
+V   c days 45 losing 17->18 old +7.52 new +4.54 gain -2.99 (-6.12 to -0.43) w/o best -3.32 as good by chance 55% | one apex_edge>orb_right; 0:orb_right, 1:apex_edge>orb_right
+R15 a days 46 losing 10->15 old +1.12 new +1.68 gain +0.56 (-2.84 to +3.85) w/o best -0.01 as good by chance 51% | one orbfade; 0:orb_right, 1:orbfade
+R15 b days 46 losing 22->12 old +3.00 new +3.99 gain +0.99 (-2.91 to +4.85) w/o best +0.01 as good by chance 16% | one orbfade>orb_right; 0:orb_right>rev_fbreak, 1:orbfade>noise_brk
+R15 c days 46 losing 21->16 old +5.86 new +3.14 gain -2.72 (-6.09 to +0.43) w/o best -3.44 as good by chance 59% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:orbfade
+R45 a days 46 losing 20->12 old +1.86 new +0.67 gain -1.20 (-3.45 to +0.86) w/o best -1.50 as good by chance 65% | one orb_right; 0:orb_right, 1:noise_brk
+W45 a days 46 losing 20->10 old +1.86 new +1.76 gain -0.10 (-2.50 to +2.02) w/o best -0.59 as good by chance 40% | one orb_right; 0:orb_right, 1:noise_brk
+R45 b days 46 losing 17->16 old +4.14 new +3.63 gain -0.51 (-2.85 to +1.64) w/o best -1.17 as good by chance 19% | one orb_right>rev_fbreak; 0:orb_right>rev_fbreak, 1:orb_right>noise_brk
+W45 b days 46 losing 17->16 old +4.14 new +4.04 gain -0.10 (-3.82 to +3.70) w/o best -1.13 as good by chance 11% | one orb_right>rev_fbreak; 0:orb_right>rev_fbreak, 1:noise_brk>t28_gap
+R45 c days 46 losing 19->18 old +4.53 new +4.61 gain +0.08 (-2.10 to +2.15) w/o best -0.48 as good by chance 9% | one apex_edge>orb_right; 0:orb_right, 1:apex_edge>orb_right
+W45 c days 46 losing 19->9 old +4.53 new +2.33 gain -2.20 (-5.51 to +0.76) w/o best -2.73 as good by chance 66% | one apex_edge>orb_right; 0:apex_edge>orb_right, 1:noise_brk
+[waited 226 s, ran 51 s, 358 MB]

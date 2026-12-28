@@ -1,0 +1,162 @@
+PAIR
+   last30 {'day': np.float64(9.03), 'lose_days': np.float64(11.0), 'trades': 102, 'lost': 48, 'p05_95': (np.float64(9.0), np.float64(9.0))}
+   early16 {'day': np.float64(5.25), 'lose_days': np.float64(6.0), 'trades': 41, 'lost': 17, 'p05_95': (np.float64(5.2), np.float64(5.2))}
+   all46 {'day': np.float64(7.72), 'lose_days': np.float64(17.0), 'trades': 143, 'lost': 65, 'p05_95': (np.float64(7.7), np.float64(7.7))}
+apex_edge [{'day': np.float64(7.69), 'lose_days': np.float64(7.0), 'trades': 76, 'lost': 36, 'p05_95': (np.float64(7.7), np.float64(7.7))}, {'day': np.float64(1.6), 'lose_days': np.float64(5.0), 'trades': 23, 'lost': 10, 'p05_95': (np.float64(1.6), np.float64(1.6))}]
+orb_right [{'day': np.float64(-0.19), 'lose_days': np.float64(15.0), 'trades': 32, 'lost': 16, 'p05_95': (np.float64(-0.2), np.float64(-0.2))}, {'day': np.float64(5.71), 'lose_days': np.float64(5.0), 'trades': 19, 'lost': 7, 'p05_95': (np.float64(5.7), np.float64(5.7))}]
+c20_9y [{'day': np.float64(8.06), 'lose_days': np.float64(14.0), 'trades': 156, 'lost': 89, 'p05_95': (np.float64(8.1), np.float64(8.1))}, {'day': np.float64(7.13), 'lose_days': np.float64(2.0), 'trades': 19, 'lost': 10, 'p05_95': (np.float64(7.1), np.float64(7.1))}]
+noise_brk [{'day': np.float64(-0.38), 'lose_days': np.float64(4.0), 'trades': 26, 'lost': 11, 'p05_95': (np.float64(-0.4), np.float64(-0.4))}, {'day': np.float64(0.0), 'lose_days': np.float64(0.0), 'trades': 0, 'lost': 0, 'p05_95': (np.float64(0.0), np.float64(0.0))}]
+
+0 COIN TOSS | a FOUR 2 books
+   last30 {'day': np.float64(10.29), 'lose_days': np.float64(14.6), 'trades': 149, 'lost': 79, 'p05_95': (np.float64(0.2), np.float64(19.1))}
+   odd {'day': np.float64(9.64), 'lose_days': np.float64(7.0), 'trades': 69, 'lost': 36, 'p05_95': (np.float64(-0.7), np.float64(19.0))}
+   even {'day': np.float64(10.94), 'lose_days': np.float64(7.6), 'trades': 81, 'lost': 43, 'p05_95': (np.float64(-5.8), np.float64(23.3))}
+   early16 {'day': np.float64(9.33), 'lose_days': np.float64(4.7), 'trades': 45, 'lost': 20, 'p05_95': (np.float64(5.6), np.float64(13.9))}
+   all46 {'day': np.float64(9.96), 'lose_days': np.float64(19.3), 'trades': 195, 'lost': 98, 'p05_95': (np.float64(3.1), np.float64(15.6))}
+   gain on pair last30 1.26 (np.float64(-10.17), np.float64(15.22)) without best day -5.38 early16 4.09 (np.float64(1.16), np.float64(7.73))
+
+1 HEDGE | a FOUR 2 books
+   last30 {'day': np.float64(9.99), 'lose_days': np.float64(17.1), 'trades': 190, 'lost': 105, 'p05_95': (np.float64(1.8), np.float64(14.6))}
+   odd {'day': np.float64(5.99), 'lose_days': np.float64(9.3), 'trades': 86, 'lost': 48, 'p05_95': (np.float64(-1.6), np.float64(12.7))}
+   even {'day': np.float64(13.98), 'lose_days': np.float64(7.8), 'trades': 104, 'lost': 57, 'p05_95': (np.float64(-4.0), np.float64(20.3))}
+   early16 {'day': np.float64(9.08), 'lose_days': np.float64(4.4), 'trades': 48, 'lost': 22, 'p05_95': (np.float64(6.6), np.float64(14.0))}
+   all46 {'day': np.float64(9.67), 'lose_days': np.float64(21.5), 'trades': 238, 'lost': 126, 'p05_95': (np.float64(4.4), np.float64(13.2))}
+   gain on pair last30 0.95 (np.float64(-16.21), np.float64(22.09)) without best day -8.95 early16 3.84 (np.float64(1.05), np.float64(7.19))
+   gain on coin toss last30 -0.31 (np.float64(-6.3), np.float64(6.99)) early16 -0.25 all -0.29 (np.float64(-4.21), np.float64(4.39))
+   money went to [('c20_9y', 47), ('apex_edge', 29), ('noise_brk', 14), ('orb_right', 10)] books changed per day 0.51
+   shuffled days, all46: 7.75 range [ 5.41 10.24] share as good as the real order 0.12
+
+2 THOMPSON | a FOUR 2 books
+   last30 {'day': np.float64(8.44), 'lose_days': np.float64(17.7), 'trades': 182, 'lost': 102, 'p05_95': (np.float64(-1.4), np.float64(14.6))}
+   odd {'day': np.float64(6.0), 'lose_days': np.float64(9.2), 'trades': 81, 'lost': 45, 'p05_95': (np.float64(-2.1), np.float64(12.8))}
+   even {'day': np.float64(10.87), 'lose_days': np.float64(8.5), 'trades': 101, 'lost': 57, 'p05_95': (np.float64(-6.9), np.float64(21.0))}
+   early16 {'day': np.float64(8.36), 'lose_days': np.float64(5.1), 'trades': 51, 'lost': 23, 'p05_95': (np.float64(5.6), np.float64(12.2))}
+   all46 {'day': np.float64(8.41), 'lose_days': np.float64(22.8), 'trades': 233, 'lost': 125, 'p05_95': (np.float64(2.0), np.float64(12.8))}
+   gain on pair last30 -0.6 (np.float64(-14.75), np.float64(17.01)) without best day -8.66 early16 3.11 (np.float64(0.15), np.float64(6.23))
+   gain on coin toss last30 -1.86 (np.float64(-5.96), np.float64(2.35)) early16 -0.98 all -1.55 (np.float64(-4.39), np.float64(1.28))
+   money went to [('c20_9y', 42), ('apex_edge', 42), ('orb_right', 13), ('noise_brk', 3)] books changed per day 0.35
+   shuffled days, all46: 7.03 range [5.08 9.19] share as good as the real order 0.2
+
+3 FIXED SHARE | a FOUR 2 books
+   last30 {'day': np.float64(10.8), 'lose_days': np.float64(14.8), 'trades': 151, 'lost': 81, 'p05_95': (np.float64(0.8), np.float64(19.0))}
+   odd {'day': np.float64(8.22), 'lose_days': np.float64(7.2), 'trades': 71, 'lost': 37, 'p05_95': (np.float64(-2.4), np.float64(18.0))}
+   even {'day': np.float64(13.37), 'lose_days': np.float64(7.6), 'trades': 81, 'lost': 44, 'p05_95': (np.float64(-5.3), np.float64(26.2))}
+   early16 {'day': np.float64(9.64), 'lose_days': np.float64(4.6), 'trades': 46, 'lost': 20, 'p05_95': (np.float64(5.6), np.float64(14.0))}
+   all46 {'day': np.float64(10.39), 'lose_days': np.float64(19.5), 'trades': 197, 'lost': 101, 'p05_95': (np.float64(3.4), np.float64(15.6))}
+   gain on pair last30 1.76 (np.float64(-10.49), np.float64(17.48)) without best day -5.91 early16 4.39 (np.float64(1.27), np.float64(8.32))
+   gain on coin toss last30 0.5 (np.float64(-1.06), np.float64(2.61)) early16 0.31 all 0.44 (np.float64(-0.62), np.float64(1.77))
+   money went to [('apex_edge', 34), ('c20_9y', 28), ('orb_right', 26), ('noise_brk', 13)] books changed per day 0.65
+   shuffled days, all46: 9.37 range [ 7.46 10.91] share as good as the real order 0.18
+26 s
+
+0 COIN TOSS | b FAM 2 books
+   last30 {'day': np.float64(-10.19), 'lose_days': np.float64(21.1), 'trades': 829, 'lost': 491, 'p05_95': (np.float64(-19.4), np.float64(2.2))}
+   odd {'day': np.float64(-13.52), 'lose_days': np.float64(11.0), 'trades': 411, 'lost': 248, 'p05_95': (np.float64(-24.3), np.float64(-1.3))}
+   even {'day': np.float64(-6.86), 'lose_days': np.float64(10.1), 'trades': 418, 'lost': 243, 'p05_95': (np.float64(-20.8), np.float64(12.6))}
+   early16 {'day': np.float64(-3.93), 'lose_days': np.float64(9.3), 'trades': 399, 'lost': 222, 'p05_95': (np.float64(-20.6), np.float64(18.5))}
+   all46 {'day': np.float64(-8.01), 'lose_days': np.float64(30.4), 'trades': 1228, 'lost': 713, 'p05_95': (np.float64(-17.4), np.float64(3.5))}
+   gain on pair last30 -19.23 (np.float64(-25.64), np.float64(-13.1)) without best day -20.58 early16 -9.18 (np.float64(-18.83), np.float64(1.37))
+
+1 HEDGE | b FAM 2 books
+   last30 {'day': np.float64(-5.71), 'lose_days': np.float64(20.4), 'trades': 320, 'lost': 186, 'p05_95': (np.float64(-13.5), np.float64(5.0))}
+   odd {'day': np.float64(-5.42), 'lose_days': np.float64(10.7), 'trades': 151, 'lost': 90, 'p05_95': (np.float64(-16.9), np.float64(7.5))}
+   even {'day': np.float64(-6.01), 'lose_days': np.float64(9.6), 'trades': 169, 'lost': 96, 'p05_95': (np.float64(-16.6), np.float64(14.4))}
+   early16 {'day': np.float64(-9.25), 'lose_days': np.float64(8.8), 'trades': 318, 'lost': 174, 'p05_95': (np.float64(-19.4), np.float64(5.0))}
+   all46 {'day': np.float64(-6.94), 'lose_days': np.float64(29.1), 'trades': 637, 'lost': 360, 'p05_95': (np.float64(-13.1), np.float64(1.1))}
+   gain on pair last30 -14.75 (np.float64(-22.82), np.float64(-6.63)) without best day -16.48 early16 -14.5 (np.float64(-22.27), np.float64(-6.93))
+   gain on coin toss last30 4.48 (np.float64(-2.73), np.float64(11.29)) early16 -5.32 all 1.07 (np.float64(-4.21), np.float64(6.25))
+   money went to [('c20_9y', 35), ('apex_edge', 19), ('orb_right', 11), ('lvl_trail', 5), ('premium_momentum', 4), ('spot_ft_prem10', 3)] books changed per day 0.9
+   shuffled days, all46: -2.62 range [-6.13  1.  ] share as good as the real order 0.98
+
+2 THOMPSON | b FAM 2 books
+   last30 {'day': np.float64(-3.81), 'lose_days': np.float64(20.6), 'trades': 315, 'lost': 187, 'p05_95': (np.float64(-14.5), np.float64(7.9))}
+   odd {'day': np.float64(-5.95), 'lose_days': np.float64(10.8), 'trades': 157, 'lost': 96, 'p05_95': (np.float64(-18.4), np.float64(7.1))}
+   even {'day': np.float64(-1.67), 'lose_days': np.float64(9.8), 'trades': 158, 'lost': 91, 'p05_95': (np.float64(-16.8), np.float64(20.3))}
+   early16 {'day': np.float64(-3.83), 'lose_days': np.float64(8.6), 'trades': 332, 'lost': 179, 'p05_95': (np.float64(-17.1), np.float64(17.9))}
+   all46 {'day': np.float64(-3.82), 'lose_days': np.float64(29.2), 'trades': 647, 'lost': 365, 'p05_95': (np.float64(-12.2), np.float64(6.6))}
+   gain on pair last30 -12.85 (np.float64(-23.62), np.float64(-0.95)) without best day -17.42 early16 -9.08 (np.float64(-20.59), np.float64(4.19))
+   gain on coin toss last30 6.38 (np.float64(-2.43), np.float64(16.32)) early16 0.1 all 4.2 (np.float64(-2.21), np.float64(11.01))
+   money went to [('c20_9y', 37), ('apex_edge', 22), ('sq_expand', 9), ('premium_momentum', 7), ('lvl_trail', 4), ('itm_vw', 3)] books changed per day 0.88
+   shuffled days, all46: -3.12 range [-6.92  0.73] share as good as the real order 0.59
+
+3 FIXED SHARE | b FAM 2 books
+   last30 {'day': np.float64(-5.45), 'lose_days': np.float64(19.4), 'trades': 496, 'lost': 288, 'p05_95': (np.float64(-13.8), np.float64(4.9))}
+   odd {'day': np.float64(-6.99), 'lose_days': np.float64(9.7), 'trades': 248, 'lost': 147, 'p05_95': (np.float64(-19.6), np.float64(4.8))}
+   even {'day': np.float64(-3.91), 'lose_days': np.float64(9.7), 'trades': 247, 'lost': 141, 'p05_95': (np.float64(-16.0), np.float64(14.9))}
+   early16 {'day': np.float64(-4.38), 'lose_days': np.float64(8.7), 'trades': 337, 'lost': 187, 'p05_95': (np.float64(-18.3), np.float64(14.0))}
+   all46 {'day': np.float64(-5.08), 'lose_days': np.float64(28.2), 'trades': 833, 'lost': 475, 'p05_95': (np.float64(-13.3), np.float64(4.2))}
+   gain on pair last30 -14.48 (np.float64(-19.9), np.float64(-9.09)) without best day -15.58 early16 -9.63 (np.float64(-18.27), np.float64(-0.85))
+   gain on coin toss last30 4.74 (np.float64(3.18), np.float64(6.33)) early16 -0.45 all 2.94 (np.float64(1.45), np.float64(4.35))
+   money went to [('apex_edge', 14), ('orb_right', 8), ('c20_9y', 6), ('sq_expand', 5), ('lvl_trail', 5), ('n06_lead', 5)] books changed per day 0.99
+   shuffled days, all46: -4.75 range [-7.08 -2.54] share as good as the real order 0.61
+70 s
+
+0 COIN TOSS | c FAM 1 book
+   last30 {'day': np.float64(-6.29), 'lose_days': np.float64(18.1), 'trades': 496, 'lost': 295, 'p05_95': (np.float64(-14.0), np.float64(2.6))}
+   odd {'day': np.float64(-8.7), 'lose_days': np.float64(9.2), 'trades': 241, 'lost': 147, 'p05_95': (np.float64(-17.8), np.float64(1.5))}
+   even {'day': np.float64(-3.88), 'lose_days': np.float64(8.9), 'trades': 254, 'lost': 149, 'p05_95': (np.float64(-14.3), np.float64(11.9))}
+   early16 {'day': np.float64(-2.74), 'lose_days': np.float64(8.5), 'trades': 250, 'lost': 141, 'p05_95': (np.float64(-15.6), np.float64(14.6))}
+   all46 {'day': np.float64(-5.06), 'lose_days': np.float64(26.6), 'trades': 746, 'lost': 436, 'p05_95': (np.float64(-12.1), np.float64(3.0))}
+   gain on pair last30 -15.32 (np.float64(-21.86), np.float64(-9.14)) without best day -16.55 early16 -7.99 (np.float64(-14.75), np.float64(-0.61))
+
+1 HEDGE | c FAM 1 book
+   last30 {'day': np.float64(-3.09), 'lose_days': np.float64(15.6), 'trades': 188, 'lost': 109, 'p05_95': (np.float64(-10.0), np.float64(6.1))}
+   odd {'day': np.float64(-4.16), 'lose_days': np.float64(8.6), 'trades': 90, 'lost': 55, 'p05_95': (np.float64(-13.3), np.float64(6.4))}
+   even {'day': np.float64(-2.02), 'lose_days': np.float64(7.0), 'trades': 98, 'lost': 54, 'p05_95': (np.float64(-11.8), np.float64(15.4))}
+   early16 {'day': np.float64(-6.92), 'lose_days': np.float64(7.9), 'trades': 189, 'lost': 106, 'p05_95': (np.float64(-14.9), np.float64(2.4))}
+   all46 {'day': np.float64(-4.42), 'lose_days': np.float64(23.5), 'trades': 378, 'lost': 215, 'p05_95': (np.float64(-10.0), np.float64(2.6))}
+   gain on pair last30 -12.12 (np.float64(-19.11), np.float64(-5.46)) without best day -13.43 early16 -12.16 (np.float64(-17.05), np.float64(-7.17))
+   gain on coin toss last30 3.2 (np.float64(-2.01), np.float64(7.91)) early16 -4.17 all 0.63 (np.float64(-3.19), np.float64(4.32))
+   money went to [('c20_9y', 46), ('apex_edge', 15), ('orb_right', 9), ('premium_momentum', 4), ('lvl_trail', 4), ('spot_ft_prem10', 3)] books changed per day 0.76
+   shuffled days, all46: -0.92 range [-3.22  2.09] share as good as the real order 1.0
+
+2 THOMPSON | c FAM 1 book
+   last30 {'day': np.float64(0.48), 'lose_days': np.float64(14.8), 'trades': 182, 'lost': 106, 'p05_95': (np.float64(-9.0), np.float64(11.8))}
+   odd {'day': np.float64(-2.6), 'lose_days': np.float64(8.2), 'trades': 91, 'lost': 56, 'p05_95': (np.float64(-14.1), np.float64(5.6))}
+   even {'day': np.float64(3.56), 'lose_days': np.float64(6.6), 'trades': 90, 'lost': 50, 'p05_95': (np.float64(-10.8), np.float64(22.1))}
+   early16 {'day': np.float64(-6.03), 'lose_days': np.float64(8.5), 'trades': 208, 'lost': 117, 'p05_95': (np.float64(-14.5), np.float64(4.4))}
+   all46 {'day': np.float64(-1.78), 'lose_days': np.float64(23.3), 'trades': 390, 'lost': 224, 'p05_95': (np.float64(-9.2), np.float64(6.2))}
+   gain on pair last30 -8.55 (np.float64(-19.62), np.float64(3.51)) without best day -12.83 early16 -11.27 (np.float64(-18.66), np.float64(-3.22))
+   gain on coin toss last30 6.77 (np.float64(-2.4), np.float64(17.1)) early16 -3.28 all 3.27 (np.float64(-3.1), np.float64(10.23))
+   money went to [('c20_9y', 65), ('apex_edge', 11), ('sq_expand', 5), ('premium_momentum', 4), ('itm_vw', 2), ('adv_expand', 2)] books changed per day 0.62
+   shuffled days, all46: -1.47 range [-4.41  1.75] share as good as the real order 0.55
+
+3 FIXED SHARE | c FAM 1 book
+   last30 {'day': np.float64(-3.52), 'lose_days': np.float64(16.2), 'trades': 276, 'lost': 161, 'p05_95': (np.float64(-9.5), np.float64(4.4))}
+   odd {'day': np.float64(-4.45), 'lose_days': np.float64(8.1), 'trades': 138, 'lost': 82, 'p05_95': (np.float64(-13.2), np.float64(5.1))}
+   even {'day': np.float64(-2.6), 'lose_days': np.float64(8.1), 'trades': 138, 'lost': 79, 'p05_95': (np.float64(-11.9), np.float64(10.7))}
+   early16 {'day': np.float64(-2.25), 'lose_days': np.float64(7.9), 'trades': 204, 'lost': 114, 'p05_95': (np.float64(-14.2), np.float64(13.1))}
+   all46 {'day': np.float64(-3.08), 'lose_days': np.float64(24.1), 'trades': 480, 'lost': 275, 'p05_95': (np.float64(-9.1), np.float64(3.6))}
+   gain on pair last30 -12.56 (np.float64(-18.09), np.float64(-7.4)) without best day -13.54 early16 -7.49 (np.float64(-13.5), np.float64(-1.22))
+   gain on coin toss last30 2.77 (np.float64(1.37), np.float64(4.07)) early16 0.5 all 1.98 (np.float64(0.93), np.float64(3.01))
+   money went to [('apex_edge', 15), ('orb_right', 8), ('c20_9y', 7), ('lvl_trail', 5), ('t28_core', 5), ('n06_lead', 5)] books changed per day 0.92
+   shuffled days, all46: -2.65 range [-4.16 -0.89] share as good as the real order 0.64
+99 s
+
+8 STAY UNLESS PROVEN a t1.0 [('2026-10-19', 'apex_edge')]
+   last30 {'day': np.float64(7.69), 'lose_days': np.float64(7.0), 'trades': 76, 'lost': 36, 'p05_95': (np.float64(7.7), np.float64(7.7))}
+   odd {'day': np.float64(9.88), 'lose_days': np.float64(3.0), 'trades': 34, 'lost': 13, 'p05_95': (np.float64(9.9), np.float64(9.9))}
+   even {'day': np.float64(5.5), 'lose_days': np.float64(4.0), 'trades': 42, 'lost': 23, 'p05_95': (np.float64(5.5), np.float64(5.5))}
+   early16 {'day': np.float64(1.6), 'lose_days': np.float64(5.0), 'trades': 23, 'lost': 10, 'p05_95': (np.float64(1.6), np.float64(1.6))}
+   all46 {'day': np.float64(5.57), 'lose_days': np.float64(12.0), 'trades': 99, 'lost': 46, 'p05_95': (np.float64(5.6), np.float64(5.6))}
+   gain on staying with apex_edge last30 0.0 (np.float64(0.0), np.float64(0.0)) early16 0.0
+   shuffled days all46 3.45 [-1.66  5.57] real 5.57
+
+8 STAY UNLESS PROVEN b t1.64 [('2026-10-19', 'apex_edge')]
+   last30 {'day': np.float64(7.69), 'lose_days': np.float64(7.0), 'trades': 76, 'lost': 36, 'p05_95': (np.float64(7.7), np.float64(7.7))}
+   odd {'day': np.float64(9.88), 'lose_days': np.float64(3.0), 'trades': 34, 'lost': 13, 'p05_95': (np.float64(9.9), np.float64(9.9))}
+   even {'day': np.float64(5.5), 'lose_days': np.float64(4.0), 'trades': 42, 'lost': 23, 'p05_95': (np.float64(5.5), np.float64(5.5))}
+   early16 {'day': np.float64(1.6), 'lose_days': np.float64(5.0), 'trades': 23, 'lost': 10, 'p05_95': (np.float64(1.6), np.float64(1.6))}
+   all46 {'day': np.float64(5.57), 'lose_days': np.float64(12.0), 'trades': 99, 'lost': 46, 'p05_95': (np.float64(5.6), np.float64(5.6))}
+   gain on staying with apex_edge last30 0.0 (np.float64(0.0), np.float64(0.0)) early16 0.0
+   shuffled days all46 5.38 [5.57 5.57] real 5.57
+
+8 STAY UNLESS PROVEN c t2.33 [('2026-10-19', 'apex_edge')]
+   last30 {'day': np.float64(7.69), 'lose_days': np.float64(7.0), 'trades': 76, 'lost': 36, 'p05_95': (np.float64(7.7), np.float64(7.7))}
+   odd {'day': np.float64(9.88), 'lose_days': np.float64(3.0), 'trades': 34, 'lost': 13, 'p05_95': (np.float64(9.9), np.float64(9.9))}
+   even {'day': np.float64(5.5), 'lose_days': np.float64(4.0), 'trades': 42, 'lost': 23, 'p05_95': (np.float64(5.5), np.float64(5.5))}
+   early16 {'day': np.float64(1.6), 'lose_days': np.float64(5.0), 'trades': 23, 'lost': 10, 'p05_95': (np.float64(1.6), np.float64(1.6))}
+   all46 {'day': np.float64(5.57), 'lose_days': np.float64(12.0), 'trades': 99, 'lost': 46, 'p05_95': (np.float64(5.6), np.float64(5.6))}
+   gain on staying with apex_edge last30 0.0 (np.float64(0.0), np.float64(0.0)) early16 0.0
+   shuffled days all46 5.57 [5.57 5.57] real 5.57
+[waited 288 s, ran 209 s, 350 MB]

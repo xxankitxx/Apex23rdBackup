@@ -1,0 +1,8 @@
+73c73
+<   return { time: t.time_out || "", what: `${t.strike ?? ""} ${side}`.trim(), rs, money: rs == null ? "account result unknown" : `${sinr(rs)}${acct ? " after charges" : " at rule prices"}`, why: typeof plainWhy === "function" ? plainWhy(t.reason) : t.reason || "" };
+---
+>   return { time: t.time_out || "", what: `${t.strike ?? ""} ${side}`.trim(), rs, money: rs == null ? "account result unknown" : `${sinr(rs)}${acct ? " after charges" : " at signal prices"}`, why: typeof plainWhy === "function" ? plainWhy(t.reason) : t.reason || "" };
+208c208
+<   $("cmtreviewret").textContent = nil(rc.ret_pct ?? t.ret_pct) ? "" : `${acct ? "rule price " + sinr(rc.pnl_rs ?? t.pnl_rs) + " · " : ""}${sgn(rc.ret_pct ?? t.ret_pct, 1)} % on the premium${acct ? " before charges" : ""}${nil(t.hold_s) ? "" : ` · ${dur(t.hold_s)} held`}`;
+---
+>   $("cmtreviewret").textContent = nil(rc.ret_pct ?? t.ret_pct) ? "" : `${acct ? "signal price " + sinr(rc.pnl_rs ?? t.pnl_rs) + " · " : ""}${sgn(rc.ret_pct ?? t.ret_pct, 1)} % on the premium${acct ? " before charges" : ""}${nil(t.hold_s) ? "" : ` · ${dur(t.hold_s)} held`}`;

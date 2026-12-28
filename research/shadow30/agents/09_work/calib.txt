@@ -1,0 +1,27 @@
+b           exp  
+itm_vw      True     47.0
+noise_brk   False    46.0
+rev_fbreak  False    46.0
+sq_expand   False    41.0
+            True     48.0
+Name: m, dtype: float32
+
+ sq_expand live 60 found in rebuild 51 same-trade avg live/rebuild [2.94 3.25] corr 0.98
+   tape rebuild, live days no strike 1 {'days': 26, 'losing_days': 14, 'trades': 69, 'lost': 41, 'avg': 1.56, 'mid': -5.1, 'best': 86.7, 'worst': -18.4, 'avg_without_best2': -0.32, 'day_avg': 5.22, 'was10_lost': 10, 'was10': 37}
+   tape rebuild, all 46 no strike 1 {'days': 45, 'losing_days': 23, 'trades': 108, 'lost': 64, 'avg': 2.48, 'mid': -5.32, 'best': 86.7, 'worst': -20.5, 'avg_without_best2': 1.13, 'day_avg': 6.02, 'was10_lost': 18, 'was10': 61}
+   same from minute bars, 46 no strike 0 {'days': 40, 'losing_days': 17, 'trades': 93, 'lost': 51, 'avg': 3.91, 'mid': -0.51, 'best': 84.1, 'worst': -15.5, 'avg_without_best2': 2.15, 'day_avg': 8.87, 'was10_lost': 13, 'was10': 55}
+
+ rev_fbreak live 27 found in rebuild 25 same-trade avg live/rebuild [-0.22 -0.4 ] corr 1.0
+   tape rebuild, live days no strike 0 {'days': 19, 'losing_days': 12, 'trades': 28, 'lost': 18, 'avg': -0.78, 'mid': -6.53, 'best': 21.7, 'worst': -14.7, 'avg_without_best2': -2.5, 'day_avg': -1.17, 'was10_lost': 2, 'was10': 11}
+   tape rebuild, all 46 no strike 0 {'days': 30, 'losing_days': 19, 'trades': 44, 'lost': 27, 'avg': -0.49, 'mid': -6.08, 'best': 21.7, 'worst': -14.7, 'avg_without_best2': -1.54, 'day_avg': -0.65, 'was10_lost': 4, 'was10': 20}
+   same from minute bars, 46 no strike 0 {'days': 30, 'losing_days': 15, 'trades': 41, 'lost': 24, 'avg': -0.76, 'mid': -2.91, 'best': 19.5, 'worst': -13.5, 'avg_without_best2': -1.8, 'day_avg': -1.04, 'was10_lost': 4, 'was10': 20}
+
+ noise_brk live 26 found in rebuild 6 same-trade avg live/rebuild [-1.33 -3.79] corr 0.82
+   tape rebuild, live days no strike 0 {'days': 13, 'losing_days': 6, 'trades': 29, 'lost': 11, 'avg': -1.57, 'mid': 1.48, 'best': 11.1, 'worst': -15.8, 'avg_without_best2': -2.47, 'day_avg': -3.4, 'was10_lost': 0, 'was10': 11}
+   tape rebuild, all 46 no strike 0 {'days': 34, 'losing_days': 21, 'trades': 96, 'lost': 44, 'avg': -1.67, 'mid': 1.24, 'best': 20.1, 'worst': -16.9, 'avg_without_best2': -2.09, 'day_avg': -4.88, 'was10_lost': 0, 'was10': 38}
+   same from minute bars, 46 no strike 0 {'days': 29, 'losing_days': 19, 'trades': 81, 'lost': 32, 'avg': 0.07, 'mid': 3.82, 'best': 26.4, 'worst': -15.5, 'avg_without_best2': -0.54, 'day_avg': 0.01, 'was10_lost': 1, 'was10': 38}
+
+ ch_break live 93 found in rebuild 68 same-trade avg live/rebuild [-0.76 -0.82] corr 0.97
+   tape rebuild, live days no strike 0 {'days': 19, 'losing_days': 11, 'trades': 117, 'lost': 55, 'avg': -0.82, 'mid': 1.32, 'best': 36.2, 'worst': -19.5, 'avg_without_best2': -1.44, 'day_avg': -3.26, 'was10_lost': 1, 'was10': 46}
+   tape rebuild, all 46 no strike 0 {'days': 35, 'losing_days': 17, 'trades': 216, 'lost': 99, 'avg': 0.35, 'mid': 1.37, 'best': 62.8, 'worst': -19.5, 'avg_without_best2': -0.22, 'day_avg': 1.35, 'was10_lost': 2, 'was10': 92}
+   same from minute bars, 46 no strike 0 {'days': 28, 'losing_days': 16, 'trades': 133, 'lost': 62, 'avg': 0.56, 'mid': 1.49, 'best': 94.8, 'worst': -15.5, 'avg_without_best2': -0.7, 'day_avg': 3.55, 'was10_lost': 0, 'was10': 57}

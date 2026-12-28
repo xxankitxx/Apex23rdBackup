@@ -32,12 +32,20 @@ def attach_quotes(state, snap, now, fid, fut_age, chain_expiry, greek_stamp=None
         if stamp <= 0:
             return None
         dt = now - stamp / 1e9
-        return max(0, round(dt, 4)) if dt >= -1e-6 else None
+        if dt < -1e-6:
+            return None
+        seconds = round(dt, 4)
+        return seconds if seconds > 0 else 0
 
     def trade_age(i):
         # A reordered quote refreshes recv_ns while leaving the last print unchanged.
         stamp = _number(printed[i])
-        return max(0, round(now - stamp, 3)) if stamp and stamp <= now + 2 else None
+        # Feed storage tolerates jitter. A dashboard return must still have
+        # two causal prints from this session. A fast exchange clock can
+        # qualify on the next publication without discarding the packet.
+        if not stamp or stamp > now or (open_epoch and stamp < open_epoch):
+            return None
+        return round(now - stamp, 3)
 
     for row in state["heroes"]:
         i = row["id"]
@@ -49,7 +57,11 @@ def attach_quotes(state, snap, now, fid, fut_age, chain_expiry, greek_stamp=None
     for row in state["eq"]:
         i = row["id"]
         quote, trade = age(received, i), trade_age(i)
-        row.update(age_s=max(quote, trade) if None not in (quote, trade) else None, ltp=_number(ltp[i]))
+        if quote is None or trade is None:
+            age_s = None
+        else:
+            age_s = trade if trade > quote else quote
+        row.update(age_s=age_s, ltp=_number(ltp[i]))
     if fid is not None:
         state.update(fut_bid=_number(bid[fid]), fut_ask=_number(ask[fid]),
                      fut_trade_age_s=trade_age(fid), fut_trade_stamp_s=_number(printed[fid]),

@@ -1,0 +1,9 @@
+book,main_cause,verdict,change,evidence
+sq_expand,"No proven edge: normal days lose (-0.36 % x 41); profit is 19 expiry trades and one +80.9 % trade",KEEP,none,"two years, rebuilt from minute bars: 785 trades -1.58 % each, random times -0.71 %; the rebuild sees only about half the same signals"
+rev_fbreak,"10 of 16 losers were never up 3 %: the reversal simply did not come; one loser (17 Dec) from a false day high",KEEP,"none proven; 10-minute-old level is a small lead for more trades","two years 411 trades +0.08 % against -0.69 % random; range -0.96 to +1.12"
+ch_break,"Entry side wrong from the start: 42 of 46 losers were never up 10 %; about 0.46 % a trade is cost",KEEP,"none now; watch trades whose saved gamma rent is 1.5 or more","live 35 trades +2.11 % against 58 at -2.68 %; two years +0.47 against -0.15 %; fails on the 16 early days"
+adv_expand,"14 all-in trades a day with 18.6 % swings: compounding turns +0.07 % a trade into -1.23 %; normal days lose before costs (-0.53 %)",KEEP,none; never an account book,"without best two trades -0.80 % (random_entry -0.68 %); repeat and box rules do no better than dropping trades at random"
+itm_vw,"Three days only; one +92 % day pays for two days near -40 %",TOO FEW,none,"two years 101 expiry days +0.76 % a trade but the average expiry day falls from +13.5 % to -6.4 % without the best five"
+ec_noise_brk,"The early cut sold two later winners and trimmed two losers",TOO FEW,none,"17 same buys: -70.4 with the cut against -52.0 without (sum of %)"
+noise_brk,"Buys after the move and is turned out by the index trail; opening price wrong on many days (docs/191)",KEEP,none beyond the 24 Dec fix; comparable from 28 Dec,"two years 919 trades -0.26 % each; rebuying on trend days loses on every check"
+summit_turn,"Four days; a signal source more than a book",TOO FEW,none,"19 trades -1.43 % each"

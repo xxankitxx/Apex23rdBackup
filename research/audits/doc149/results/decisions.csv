@@ -1,0 +1,443 @@
+﻿day,account,time,event,source,key,reason,matches,return_pct
+2026-10-19,conductor,09:25:00,rule_block,spot_pb45,NIFTY|OPT|2026-10-19|23000|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-15.121
+2026-10-19,conductor,09:33:04,rule_block,spot_pb45,NIFTY|OPT|2026-10-19|23150|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,7.927
+2026-10-19,conductor,09:36:29,occupied,apex_edge,NIFTY|OPT|2026-10-19|23000|CE,,1,18.657
+2026-10-19,conductor,09:52:12,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|23150|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,-16.234
+2026-10-19,conductor,09:55:06,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|23150|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,29.273
+2026-10-19,conductor,10:04:46,rule_block,spot_pb45,NIFTY|OPT|2026-10-19|22950|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.313
+2026-10-19,conductor,10:19:47,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|23000|CE,summit: other books' CE trades of the last hour already won (109 of 155),1,2.463
+2026-10-19,conductor,10:29:27,rule_block,spot_pb45,NIFTY|OPT|2026-10-19|23200|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,0,
+2026-10-19,conductor,10:30:05,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|23050|CE,summit: other books' CE trades of the last hour already won (129 of 167),1,-14.583
+2026-10-19,conductor,11:09:48,rule_block,spot_pb45,NIFTY|OPT|2026-10-19|23150|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,63.818
+2026-10-19,conductor,11:34:56,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|23050|PE,summit: other books' PE trades of the last hour already won (74 of 83),1,16.073
+2026-10-19,conductor,11:51:13,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|23050|PE,summit: other books' PE trades of the last hour already won (69 of 80),1,20.04
+2026-10-19,conductor,12:16:19,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|22950|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,-15.574
+2026-10-19,conductor,12:41:35,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|22950|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,-13.957
+2026-10-19,conductor,12:50:09,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-19|22950|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,-15.625
+2026-10-21,conductor,09:49:39,occupied,apex_edge,NIFTY|OPT|2026-10-27|23000|CE,,1,-9.764
+2026-10-21,conductor,09:49:39,occupied,spot_pb45,NIFTY|OPT|2026-10-27|23000|CE,,1,-16.266
+2026-10-21,conductor,10:04:58,rule_block,spot_orb45,NIFTY|OPT|2026-10-27|23050|PE,summit: Opening range PE against the day's open (+1.0 points),1,9.834
+2026-10-21,conductor,10:35:14,rule_block,apex_edge,NIFTY|OPT|2026-10-27|23050|PE,summit: Pullback PE after a 54-point move against it in 15 min,1,-3.443
+2026-10-21,conductor,10:35:14,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|23050|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,69.12
+2026-10-21,conductor,11:15:10,occupied,ts_c20_9y,NIFTY|OPT|2026-10-27|23000|PE,,1,80.93
+2026-10-21,conductor,12:31:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22800|PE,summit: Breakout on a 9-point one-minute jump still 44 points short of its 15-min extreme,1,-8.247
+2026-10-21,conductor,12:33:14,rule_block,apex_edge,NIFTY|OPT|2026-10-27|22850|PE,regime: quant veto (falling knife: domino z -1.65 < -1.50),1,9.607
+2026-10-21,conductor,12:33:14,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,10.97
+2026-10-21,conductor,13:13:59,occupied,noise_brk,NIFTY|OPT|2026-10-27|22800|PE,,1,-7.664
+2026-10-21,conductor,13:16:28,occupied,ts_c20_9y,NIFTY|OPT|2026-10-27|22800|PE,,1,-1.462
+2026-10-21,conductor,13:41:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22750|PE,summit: other books' PE trades of the last hour already won (63 of 90),1,-7.209
+2026-10-21,conductor,13:57:29,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22750|PE,summit: other books' PE trades of the last hour already won (108 of 143),1,3.219
+2026-10-21,conductor,13:57:43,rule_block,apex_edge,NIFTY|OPT|2026-10-27|22800|PE,regime: quant veto (falling knife: domino z -2.08 < -1.50),1,9.162
+2026-10-21,conductor,13:57:43,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,3.893
+2026-10-21,conductor,14:09:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22750|PE,summit: other books' PE trades of the last hour already won (101 of 139),1,4.254
+2026-10-21,conductor,14:34:53,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22750|PE,summit: other books' PE trades of the last hour already won (78 of 111),1,5.882
+2026-10-22,conductor,09:30:08,rule_block,apex_edge,NIFTY|OPT|2026-10-27|22700|PE,regime: quant veto (falling knife: domino z -2.38 < -1.50),1,20.0
+2026-10-22,conductor,09:30:08,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,6.626
+2026-10-22,conductor,09:39:44,rule_block,apex_edge,NIFTY|OPT|2026-10-27|22700|PE,summit: 22 other books' PE trades lost in the last 15 min,1,-9.946
+2026-10-22,conductor,09:39:44,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-22.325
+2026-10-22,conductor,10:17:31,rule_block,spot_orb45,NIFTY|OPT|2026-10-27|22650|CE,"summit: Leader lost twice running, every book rests 30 min",1,-10.021
+2026-10-22,conductor,10:49:49,rule_block,apex_edge,NIFTY|OPT|2026-10-27|22650|CE,regime: quant veto (falling knife: domino z -1.88 < -1.50),1,20.91
+2026-10-22,conductor,11:33:16,rule_block,apex_edge,NIFTY|OPT|2026-10-27|22700|CE,summit: Pullback CE after a 45-point move against it in 15 min,1,-10.108
+2026-10-22,conductor,11:33:16,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-15.257
+2026-10-22,conductor,12:27:53,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-21.135
+2026-10-22,conductor,13:12:03,occupied,spot_pb45,NIFTY|OPT|2026-10-27|22700|CE,,1,-20.882
+2026-10-22,conductor,13:56:44,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22750|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-18.356
+2026-10-22,conductor,14:02:47,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22650|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,-2.521
+2026-10-22,conductor,14:40:28,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22650|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,6.75
+2026-10-23,conductor,09:22:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22750|CE,summit: Breakout on a 10-point one-minute jump still 62 points short of its 15-min extreme,1,1.244
+2026-10-23,conductor,09:25:59,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,14.597
+2026-10-23,conductor,09:43:01,occupied,apex_edge,NIFTY|OPT|2026-10-27|22850|PE,,1,20.972
+2026-10-23,conductor,09:43:01,occupied,spot_pb45,NIFTY|OPT|2026-10-27|22850|PE,,1,71.858
+2026-10-23,conductor,10:02:59,occupied,noise_brk,NIFTY|OPT|2026-10-27|22700|PE,,1,25.148
+2026-10-23,conductor,11:11:25,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22550|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.065
+2026-10-23,conductor,11:27:56,occupied,apex_edge,NIFTY|OPT|2026-10-27|22450|CE,,1,-11.123
+2026-10-23,conductor,12:13:23,occupied,apex_edge,NIFTY|OPT|2026-10-27|22550|PE,,1,9.428
+2026-10-23,conductor,12:54:40,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22500|PE,summit: other books' PE trades of the last hour already won (104 of 147),1,-14.174
+2026-10-23,conductor,12:58:10,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22500|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-18.406
+2026-10-23,audit_trio,12:13:23,occupied,apex_edge,NIFTY|OPT|2026-10-27|22550|PE,,1,9.428
+2026-10-23,audit_trio,12:58:10,occupied,apex_edge,NIFTY|OPT|2026-10-27|22500|PE,,1,1.152
+2026-10-26,conductor,09:29:22,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22600|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-26.979
+2026-10-26,conductor,09:35:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22550|PE,"summit: Breakout back into a contract at 163.00, under the 178.70 the account last sold it at",1,-11.799
+2026-10-26,conductor,09:57:59,occupied,noise_brk,NIFTY|OPT|2026-10-27|22700|CE,,1,0.431
+2026-10-26,conductor,10:38:27,occupied,apex_edge,NIFTY|OPT|2026-10-27|22550|CE,,1,-9.422
+2026-10-26,conductor,10:38:27,occupied,spot_pb45,NIFTY|OPT|2026-10-27|22550|CE,,1,18.967
+2026-10-26,conductor,10:50:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22650|CE,"summit: quiet start, the first 30 min moved 124 points, under half the 3-day average day range 378",1,-13.668
+2026-10-26,conductor,11:46:03,occupied,apex_edge,NIFTY|OPT|2026-10-27|22700|PE,,1,-9.962
+2026-10-26,conductor,14:09:59,rule_block,noise_brk,NIFTY|OPT|2026-10-27|22750|CE,"summit: quiet start, the first 30 min moved 124 points, under half the 3-day average day range 378",1,-15.346
+2026-10-26,conductor,14:17:42,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22700|CE,summit: Leader call in the top tenth of the day's range (0.90),1,4.077
+2026-10-26,conductor,14:18:07,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22650|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.733
+2026-10-27,conductor,09:28:06,occupied,ts_c20_9y,NIFTY|OPT|2026-10-27|22650|CE,,1,1.555
+2026-10-27,conductor,09:40:33,occupied,ts_c20_9y,NIFTY|OPT|2026-10-27|22700|CE,,1,-9.669
+2026-10-27,conductor,10:00:36,pending,ts_c20_9y,NIFTY|OPT|2026-10-27|22700|CE,,1,5.235
+2026-10-27,conductor,10:17:12,occupied,spot_pb45,NIFTY|OPT|2026-10-27|22650|CE,,1,-23.499
+2026-10-27,conductor,10:34:15,occupied,spot_pb45,NIFTY|OPT|2026-10-27|22850|PE,,1,-48.263
+2026-10-27,conductor,12:52:58,occupied,spot_pb45,NIFTY|OPT|2026-10-27|22700|CE,,1,-36.793
+2026-10-27,conductor,13:57:44,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22750|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,5.369
+2026-10-27,conductor,14:15:02,occupied,ts_c20_9y,NIFTY|OPT|2026-10-27|22700|PE,,1,2.828
+2026-10-27,conductor,14:16:56,rule_block,ts_c20_9y,NIFTY|OPT|2026-10-27|22650|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-11.859
+2026-10-27,conductor,14:27:22,rule_block,spot_pb45,NIFTY|OPT|2026-10-27|22700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-68.915
+2026-10-28,conductor,09:44:59,rule_block,noise_brk,NIFTY|OPT|2026-11-03|22650|PE,"summit: Breakout back into a contract at 228.35, under the 257.15 the account last sold it at",1,-10.752
+2026-10-28,conductor,09:45:26,rule_block,apex_edge,NIFTY|OPT|2026-11-03|22650|PE,regime: quant veto (falling knife: domino z -2.34 < -1.50),1,-9.292
+2026-10-28,conductor,09:45:26,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22650|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,14.087
+2026-10-28,conductor,10:01:59,rule_block,noise_brk,NIFTY|OPT|2026-11-03|22650|PE,"summit: quiet start, the first 30 min moved 84 points, under half the 5-day average day range 334",1,4.803
+2026-10-28,conductor,10:16:59,occupied,noise_brk,NIFTY|OPT|2026-11-03|22550|PE,,1,-6.576
+2026-10-28,conductor,10:47:07,occupied,apex_edge,NIFTY|OPT|2026-11-03|22600|PE,,1,-9.381
+2026-10-28,conductor,10:47:07,occupied,spot_pb45,NIFTY|OPT|2026-11-03|22600|PE,,1,-13.316
+2026-10-28,conductor,11:10:43,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|22550|CE,summit: other books' CE trades of the last hour already won (53 of 76),1,6.547
+2026-10-28,conductor,12:17:05,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22600|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,40.609
+2026-10-28,conductor,13:18:30,rule_block,apex_edge,NIFTY|OPT|2026-11-03|22700|CE,regime: quant veto (falling knife: domino z -1.92 < -1.50),1,-10.048
+2026-10-28,conductor,13:18:30,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-9.872
+2026-10-28,conductor,13:29:59,occupied,apex_edge,NIFTY|OPT|2026-11-03|22800|PE,,1,4.585
+2026-10-28,conductor,14:27:30,rule_block,apex_edge,NIFTY|OPT|2026-11-03|22750|PE,regime: quant veto (level rejection: PE at 22709.8 within 5pts of failed trade at 22712.7),1,2.012
+2026-10-28,conductor,14:44:48,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|22750|PE,summit: the Leader takes no put from 14:00,1,-2.145
+2026-10-28,audit_trio,10:07:29,occupied,rev_fbreak,NIFTY|OPT|2026-11-03|22500|CE,,1,-2.59
+2026-10-29,conductor,09:31:12,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22650|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,7.598
+2026-10-29,conductor,09:43:43,occupied,ts_c20_9y,NIFTY|OPT|2026-11-03|22700|CE,,1,6.157
+2026-10-29,conductor,10:24:59,rule_block,noise_brk,NIFTY|OPT|2026-11-03|22800|CE,"summit: quiet start, the first 30 min moved 124 points, under half the 5-day average day range 300",1,9.432
+2026-10-29,conductor,10:58:28,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22800|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,13.51
+2026-10-29,conductor,10:59:59,occupied,noise_brk,NIFTY|OPT|2026-11-03|22800|CE,,1,5.691
+2026-10-29,conductor,11:15:47,occupied,ts_c20_9y,NIFTY|OPT|2026-11-03|22900|PE,,1,-3.435
+2026-10-29,conductor,12:21:59,rule_block,noise_brk,NIFTY|OPT|2026-11-03|22850|CE,"summit: quiet start, the first 30 min moved 124 points, under half the 5-day average day range 300",1,-12.643
+2026-10-29,conductor,12:59:57,occupied,ts_c20_9y,NIFTY|OPT|2026-11-03|22900|PE,,1,-4.057
+2026-10-29,conductor,13:53:59,rule_block,noise_brk,NIFTY|OPT|2026-11-03|22850|CE,"summit: quiet start, the first 30 min moved 124 points, under half the 5-day average day range 300",1,4.608
+2026-10-29,conductor,14:12:38,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|22850|CE,summit: Leader call in the top tenth of the day's range (0.90),1,13.778
+2026-10-30,conductor,09:48:05,occupied,apex_edge,NIFTY|OPT|2026-11-03|22900|CE,,1,20.746
+2026-10-30,conductor,09:48:05,occupied,spot_pb45,NIFTY|OPT|2026-11-03|22900|CE,,1,10.388
+2026-10-30,conductor,09:57:11,rule_block,apex_edge,NIFTY|OPT|2026-11-03|22900|CE,summit: 32 other books' CE trades lost in the last 15 min,1,-10.035
+2026-10-30,conductor,09:57:11,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22900|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-19.953
+2026-10-30,conductor,10:42:56,rule_block,apex_edge,NIFTY|OPT|2026-11-03|22950|PE,summit: Pullback PE after a 29-point move against it in 15 min,1,-10.778
+2026-10-30,conductor,10:42:56,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|22950|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-13.912
+2026-10-30,conductor,12:31:39,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23050|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-19.27
+2026-10-30,conductor,14:16:12,rule_block,apex_edge,NIFTY|OPT|2026-11-03|23050|PE,summit: Pullback PE after a 34-point move against it in 15 min,1,-10.212
+2026-10-30,conductor,14:16:12,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23050|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-15.8
+2026-10-30,audit_trio,11:24:16,occupied,rev_fbreak,NIFTY|OPT|2026-11-03|23050|PE,,1,-13.16
+2026-11-02,conductor,09:25:08,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23150|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,18.737
+2026-11-02,conductor,09:41:59,rule_block,noise_brk,NIFTY|OPT|2026-11-03|23250|CE,summit: other books' CE trades of the last hour already won (37 of 46),1,6.089
+2026-11-02,conductor,10:18:44,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23200|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,7.629
+2026-11-02,conductor,12:32:02,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23250|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-20.965
+2026-11-02,conductor,12:58:32,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23300|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,40.659
+2026-11-02,conductor,13:15:37,rule_block,spot_orb45,NIFTY|OPT|2026-11-03|23250|PE,summit: Opening range PE against the day's open (+20.5 points),1,-10.103
+2026-11-02,conductor,13:20:25,rule_block,apex_edge,NIFTY|OPT|2026-11-03|23300|PE,summit: 35 other books' PE trades lost in the last 15 min,1,19.667
+2026-11-02,conductor,13:20:25,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23300|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,22.208
+2026-11-02,conductor,13:20:46,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23250|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,9.044
+2026-11-02,conductor,13:45:13,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23300|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-26.724
+2026-11-02,audit_trio,13:15:37,occupied,spot_orb45,NIFTY|OPT|2026-11-03|23250|PE,,1,-10.103
+2026-11-03,conductor,09:25:59,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23550|CE,summit: Leader call in the top tenth of the day's range (1.00),1,4.553
+2026-11-03,conductor,09:48:04,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23550|CE,summit: the Leader rests 45 min after any book's loss on that side (CE),1,-13.478
+2026-11-03,conductor,10:14:31,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23550|CE,summit: the Leader rests 45 min after any book's loss on that side (CE),1,10.444
+2026-11-03,conductor,11:04:31,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23700|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,3.148
+2026-11-03,conductor,11:36:59,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23600|CE,summit: Leader call in the top tenth of the day's range (0.92),1,3.779
+2026-11-03,conductor,12:10:33,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23700|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,4.632
+2026-11-03,conductor,12:10:34,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23550|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,13.952
+2026-11-03,conductor,12:49:48,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23600|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,6.412
+2026-11-03,conductor,13:16:50,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-03|23650|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,5.701
+2026-11-03,conductor,13:48:40,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23650|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,14.73
+2026-11-03,conductor,14:36:35,rule_block,spot_pb45,NIFTY|OPT|2026-11-03|23750|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,2.903
+2026-11-04,conductor,10:50:58,rule_block,apex_edge,NIFTY|OPT|2026-11-09|23900|PE,summit: Pullback PE after a 41-point move against it in 15 min,1,19.178
+2026-11-04,conductor,10:50:58,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|23900|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,20.144
+2026-11-04,conductor,11:17:35,occupied,spot_pb45,NIFTY|OPT|2026-11-09|23850|PE,,1,22.724
+2026-11-04,conductor,11:27:54,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|23750|CE,"summit: Leader lost twice running, every book rests 30 min",1,-8.875
+2026-11-04,conductor,12:04:23,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|23800|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,7.101
+2026-11-04,conductor,12:22:56,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|23800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-11.855
+2026-11-04,conductor,14:01:40,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|23850|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,15.667
+2026-11-05,conductor,09:36:46,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24400|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-11.554
+2026-11-05,conductor,10:06:48,rule_block,apex_edge,NIFTY|OPT|2026-11-09|24300|CE,regime: quant veto (falling knife: domino z -1.85 < -1.50),1,2.686
+2026-11-05,conductor,10:06:48,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24300|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.193
+2026-11-05,conductor,10:16:27,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24450|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,-3.505
+2026-11-05,conductor,13:42:59,rule_block,noise_brk,NIFTY|OPT|2026-11-09|24500|CE,summit: other books' CE trades of the last hour already won (41 of 49),1,11.459
+2026-11-05,conductor,13:56:59,rule_block,noise_brk,NIFTY|OPT|2026-11-09|24500|CE,summit: other books' CE trades of the last hour already won (52 of 74),1,5.455
+2026-11-05,conductor,14:16:51,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24500|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-4.015
+2026-11-05,audit_trio,12:36:43,occupied,spot_orb45,NIFTY|OPT|2026-11-09|24400|CE,,1,20.998
+2026-11-06,conductor,09:24:59,rule_block,noise_brk,NIFTY|OPT|2026-11-09|24500|PE,summit: Breakout on a 22-point one-minute jump still 94 points short of its 15-min extreme,1,-7.761
+2026-11-06,conductor,09:52:59,rule_block,noise_brk,NIFTY|OPT|2026-11-09|24600|CE,summit: other books' CE trades of the last hour already won (61 of 86),1,-9.755
+2026-11-06,conductor,10:27:10,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24550|CE,summit: Leader call in the top tenth of the day's range (0.90),1,13.126
+2026-11-06,conductor,10:29:59,occupied,noise_brk,NIFTY|OPT|2026-11-09|24650|CE,,1,-11.28
+2026-11-06,conductor,10:36:16,rule_block,apex_edge,NIFTY|OPT|2026-11-09|24600|CE,regime: quant veto (falling knife: domino z -2.60 < -1.50),1,-9.798
+2026-11-06,conductor,10:36:16,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24600|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-11.235
+2026-11-06,conductor,11:12:05,rule_block,apex_edge,NIFTY|OPT|2026-11-09|24700|PE,regime: quant veto (falling knife: domino z -3.00 < -1.50),1,2.249
+2026-11-06,conductor,11:12:05,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-23.598
+2026-11-06,conductor,12:56:10,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24600|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,44.163
+2026-11-06,conductor,13:12:59,rule_block,noise_brk,NIFTY|OPT|2026-11-09|24650|CE,summit: the Breakout book rests 60 min after its own loss,1,4.375
+2026-11-06,conductor,14:08:58,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24750|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,17.983
+2026-11-06,conductor,14:09:28,occupied,ts_c20_9y,NIFTY|OPT|2026-11-09|24750|CE,,1,4.408
+2026-11-09,conductor,09:44:43,rule_block,apex_edge,NIFTY|OPT|2026-11-09|25050|PE,regime: quant veto (falling knife: domino z -1.77 < -1.50),1,-10.9
+2026-11-09,conductor,09:45:29,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24850|CE,summit: the Leader rests 60 min on the side it lost (CE),1,-8.909
+2026-11-09,conductor,10:20:16,occupied,ts_c20_9y,NIFTY|OPT|2026-11-09|24850|CE,,1,-6.176
+2026-11-09,conductor,10:27:16,occupied,ts_c20_9y,NIFTY|OPT|2026-11-09|24950|PE,,1,-14.592
+2026-11-09,conductor,10:38:10,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24950|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,12.43
+2026-11-09,conductor,10:56:19,occupied,ts_c20_9y,NIFTY|OPT|2026-11-09|24850|CE,,1,-14.365
+2026-11-09,conductor,11:51:28,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|25050|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-13.46
+2026-11-09,conductor,11:56:06,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|25050|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,19.697
+2026-11-09,conductor,11:57:09,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|24900|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-62.09
+2026-11-09,conductor,12:16:32,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|25000|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,19.613
+2026-11-09,conductor,13:31:52,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24850|CE,summit: other books' CE trades of the last hour already won (145 of 215),1,3.562
+2026-11-09,conductor,13:35:35,rule_block,spot_pb45,NIFTY|OPT|2026-11-09|25000|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,6.223
+2026-11-09,conductor,13:46:29,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24900|CE,summit: other books' CE trades of the last hour already won (202 of 278),1,4.15
+2026-11-09,conductor,13:53:29,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-09|24900|CE,summit: other books' CE trades of the last hour already won (226 of 301),1,-14.597
+2026-11-11,conductor,09:25:19,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25300|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-13.778
+2026-11-11,conductor,09:38:59,occupied,noise_brk,NIFTY|OPT|2026-11-17|25400|CE,,1,-6.34
+2026-11-11,conductor,09:58:42,rule_block,apex_edge,NIFTY|OPT|2026-11-17|25300|CE,regime: quant veto (falling knife: domino z -1.95 < -1.50),1,0.184
+2026-11-11,conductor,12:39:29,occupied,spot_orb45,NIFTY|OPT|2026-11-17|25350|PE,,1,-10.235
+2026-11-11,conductor,12:56:45,rule_block,apex_edge,NIFTY|OPT|2026-11-17|25400|PE,regime: quant veto (falling knife: domino z -1.72 < -1.50),1,11.575
+2026-11-11,conductor,12:56:45,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25400|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,34.991
+2026-11-11,conductor,14:00:34,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25300|PE,summit: the Leader takes no put from 14:00,1,-9.022
+2026-11-11,conductor,14:02:11,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25350|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,15.597
+2026-11-11,audit_trio,13:13:04,occupied,rev_fbreak,NIFTY|OPT|2026-11-17|25250|CE,,1,-13.213
+2026-11-12,conductor,10:08:21,occupied,ts_c20_9y,NIFTY|OPT|2026-11-17|25350|CE,,1,-8.699
+2026-11-12,conductor,10:10:15,occupied,apex_edge,NIFTY|OPT|2026-11-17|25300|CE,,1,1.237
+2026-11-12,conductor,10:10:15,occupied,spot_pb45,NIFTY|OPT|2026-11-17|25300|CE,,1,-13.262
+2026-11-12,conductor,12:47:08,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25300|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-9.599
+2026-11-12,audit_pair,10:10:15,occupied,apex_edge,NIFTY|OPT|2026-11-17|25300|CE,,1,1.237
+2026-11-12,audit_trio,10:10:15,occupied,apex_edge,NIFTY|OPT|2026-11-17|25300|CE,,1,1.237
+2026-11-13,conductor,09:31:59,rule_block,noise_brk,NIFTY|OPT|2026-11-17|25150|PE,summit: Breakout on a 14-point one-minute jump still 31 points short of its 15-min extreme,1,-12.822
+2026-11-13,conductor,09:33:26,rule_block,apex_edge,NIFTY|OPT|2026-11-17|25200|PE,regime: quant veto (falling knife: domino z -1.53 < -1.50),1,-10.932
+2026-11-13,conductor,09:33:26,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25200|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-16.738
+2026-11-13,conductor,09:41:18,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25150|CE,summit: other books' CE trades of the last hour already won (19 of 26),1,7.869
+2026-11-13,conductor,10:19:32,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25150|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,11.187
+2026-11-13,conductor,10:35:00,occupied,spot_orb45,NIFTY|OPT|2026-11-17|25200|CE,,1,-10.172
+2026-11-13,conductor,10:57:20,occupied,spot_pb45,NIFTY|OPT|2026-11-17|25200|CE,,1,-11.192
+2026-11-13,conductor,14:29:45,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25150|PE,summit: the Leader takes no put from 14:00,1,-12.795
+2026-11-13,audit_pair,10:35:00,occupied,spot_orb45,NIFTY|OPT|2026-11-17|25200|CE,,1,-10.172
+2026-11-13,audit_trio,10:35:00,occupied,spot_orb45,NIFTY|OPT|2026-11-17|25200|CE,,1,-10.172
+2026-11-13,audit_trio,10:35:55,occupied,rev_fbreak,NIFTY|OPT|2026-11-17|25300|PE,,1,13.892
+2026-11-13,audit_trio,14:23:40,occupied,rev_fbreak,NIFTY|OPT|2026-11-17|25050|CE,,1,19.157
+2026-11-16,conductor,10:15:48,occupied,spot_pb45,NIFTY|OPT|2026-11-17|25200|CE,,1,-18.333
+2026-11-16,conductor,10:46:47,rule_block,spot_orb45,NIFTY|OPT|2026-11-17|25300|PE,summit: Opening range PE against the day's open (+1.8 points),1,-10.086
+2026-11-16,conductor,11:05:11,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25350|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,10.493
+2026-11-16,conductor,14:26:16,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25300|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,0.413
+2026-11-17,conductor,09:25:18,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25250|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,11.735
+2026-11-17,conductor,09:35:04,occupied,apex_edge,NIFTY|OPT|2026-11-17|25400|PE,,1,-9.757
+2026-11-17,conductor,09:42:41,occupied,apex_edge,NIFTY|OPT|2026-11-17|25250|CE,,1,20.521
+2026-11-17,conductor,10:17:27,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25350|CE,summit: the Leader rests 45 min after any book's loss on that side (CE),1,3.697
+2026-11-17,conductor,10:32:44,rule_block,spot_pb45,NIFTY|OPT|2026-11-17|25300|CE,regime: quant veto (level rejection: CE at 25384.0 within 5pts of failed trade at 25382.0),1,8.881
+2026-11-17,conductor,10:33:10,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25450|PE,summit: other books' PE trades of the last hour already won (73 of 104),1,-15.675
+2026-11-17,conductor,11:16:44,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25400|CE,summit: other books' CE trades of the last hour already won (103 of 140),1,3.793
+2026-11-17,conductor,11:56:01,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-17|25450|CE,summit: other books' CE trades of the last hour already won (136 of 195),1,5.136
+2026-11-17,conductor,13:38:20,occupied,spot_pb45,NIFTY|OPT|2026-11-17|25450|PE,,1,-63.478
+2026-11-18,conductor,09:25:44,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25300|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-11.781
+2026-11-18,conductor,09:32:05,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25400|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,20.24
+2026-11-18,conductor,09:57:59,rule_block,apex_edge,NIFTY|OPT|2026-11-23|25350|PE,summit: Pullback PE after a 56-point move against it in 15 min,1,7.624
+2026-11-18,conductor,09:57:59,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25350|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,12.617
+2026-11-18,conductor,10:07:03,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25250|CE,summit: the Leader rests 45 min after any book's loss on that side (CE),1,-4.842
+2026-11-18,conductor,11:12:56,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25300|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-8.261
+2026-11-18,conductor,11:33:02,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25200|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-8.839
+2026-11-18,conductor,12:35:59,occupied,noise_brk,NIFTY|OPT|2026-11-23|25250|PE,,1,6.691
+2026-11-18,conductor,12:59:09,occupied,ts_c20_9y,NIFTY|OPT|2026-11-23|25250|PE,,1,12.081
+2026-11-18,conductor,13:16:53,lost_priority,spot_pb45,NIFTY|OPT|2026-11-23|25250|PE,,1,-10.322
+2026-11-18,conductor,13:21:59,occupied,noise_brk,NIFTY|OPT|2026-11-23|25250|PE,,1,6.888
+2026-11-18,conductor,13:45:17,occupied,ts_c20_9y,NIFTY|OPT|2026-11-23|25200|PE,,1,-9.317
+2026-11-18,conductor,14:37:30,rule_block,apex_edge,NIFTY|OPT|2026-11-23|25200|CE,summit: Pullback CE after a 33-point move against it in 15 min,1,-2.111
+2026-11-18,conductor,14:37:30,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25200|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-2.111
+2026-11-18,audit_trio,12:33:24,occupied,rev_fbreak,NIFTY|OPT|2026-11-23|25150|CE,,1,-13.672
+2026-11-19,conductor,09:36:38,rule_block,apex_edge,NIFTY|OPT|2026-11-23|25200|PE,summit: 25 other books' PE trades lost in the last 15 min,1,-9.75
+2026-11-19,conductor,09:36:38,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25200|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-27.794
+2026-11-19,conductor,10:26:49,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25200|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,16.072
+2026-11-19,conductor,10:59:57,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25250|CE,summit: other books' CE trades of the last hour already won (92 of 134),1,3.706
+2026-11-19,conductor,11:31:59,rule_block,noise_brk,NIFTY|OPT|2026-11-23|25300|CE,summit: other books' CE trades of the last hour already won (92 of 118),1,6.988
+2026-11-19,conductor,13:13:59,rule_block,noise_brk,NIFTY|OPT|2026-11-23|25350|CE,"summit: Breakout back into a contract at 151.45, under the 161.10 the account last sold it at",1,5.644
+2026-11-19,audit_trio,10:48:42,occupied,rev_fbreak,NIFTY|OPT|2026-11-23|25350|PE,,1,-14.021
+2026-11-20,conductor,09:26:16,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25350|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,7.314
+2026-11-20,conductor,10:20:53,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25400|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,10.686
+2026-11-20,conductor,10:47:22,occupied,ts_c20_9y,NIFTY|OPT|2026-11-23|25500|CE,,1,6.422
+2026-11-20,conductor,11:05:11,rule_block,apex_edge,NIFTY|OPT|2026-11-23|25450|CE,summit: 32 other books' CE trades lost in the last 15 min,1,20.308
+2026-11-20,conductor,11:05:11,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25450|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,10.445
+2026-11-20,conductor,12:22:59,rule_block,noise_brk,NIFTY|OPT|2026-11-23|25650|CE,"summit: quiet start, the first 30 min moved 128 points, under half the 5-day average day range 257",1,7.97
+2026-11-20,conductor,13:59:57,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25700|CE,summit: Leader call in the top tenth of the day's range (0.99),1,4.219
+2026-11-20,conductor,14:27:54,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25750|CE,summit: Leader call in the top tenth of the day's range (0.95),1,-11.466
+2026-11-20,audit_trio,10:37:46,occupied,spot_orb45,NIFTY|OPT|2026-11-23|25500|CE,,1,-10.61
+2026-11-23,conductor,09:37:03,rule_block,apex_edge,NIFTY|OPT|2026-11-23|25800|PE,regime: quant veto (falling knife: domino z -1.54 < -1.50),1,-10.73
+2026-11-23,conductor,09:59:41,occupied,apex_edge,NIFTY|OPT|2026-11-23|25750|PE,,1,19.078
+2026-11-23,conductor,10:07:29,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25700|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-14.536
+2026-11-23,conductor,10:11:50,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25700|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-4.888
+2026-11-23,conductor,10:16:23,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25550|CE,"summit: Leader lost twice running, every book rests 30 min",1,-12.331
+2026-11-23,conductor,10:22:05,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25650|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-14.556
+2026-11-23,conductor,10:37:24,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25650|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-10.901
+2026-11-23,conductor,10:46:38,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25650|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-14.358
+2026-11-23,conductor,10:51:43,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25650|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-4.13
+2026-11-23,conductor,11:04:09,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25600|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-12.547
+2026-11-23,conductor,11:08:11,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25650|PE,regime: quant veto (level rejection: PE at 25573.8 within 5pts of failed trade at 25570.0),1,-24.236
+2026-11-23,conductor,11:14:26,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25550|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,11.929
+2026-11-23,conductor,11:36:51,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25650|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,42.147
+2026-11-23,conductor,12:29:39,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25550|PE,summit: other books' PE trades of the last hour already won (190 of 272),1,-16.222
+2026-11-23,conductor,12:42:26,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25550|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-16.384
+2026-11-23,conductor,12:55:18,occupied,ts_c20_9y,NIFTY|OPT|2026-11-23|25500|PE,,1,-16.342
+2026-11-23,conductor,13:23:57,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25500|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-15.011
+2026-11-23,conductor,13:40:29,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25500|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-10.478
+2026-11-23,conductor,14:00:56,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25500|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,17.118
+2026-11-23,conductor,14:18:02,rule_block,spot_pb45,NIFTY|OPT|2026-11-23|25500|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,7.672
+2026-11-23,conductor,14:34:34,rule_block,ts_c20_9y,NIFTY|OPT|2026-11-23|25450|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-15.773
+2026-11-25,conductor,09:25:57,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,12.612
+2026-11-25,conductor,09:27:59,occupied,noise_brk,NIFTY|OPT|2026-12-01|25700|CE,,1,5.421
+2026-11-25,conductor,09:46:53,rule_block,apex_edge,NIFTY|OPT|2026-12-01|25700|CE,regime: quant veto (falling knife: domino z -2.81 < -1.50),1,6.581
+2026-11-25,conductor,09:46:53,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,59.928
+2026-11-25,conductor,09:55:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25750|CE,"summit: quiet start, the first 30 min moved 172 points, under half the 5-day average day range 410",1,-6.442
+2026-11-25,conductor,10:16:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25750|CE,summit: other books' CE trades of the last hour already won (103 of 150),1,4.119
+2026-11-25,conductor,12:16:15,occupied,apex_edge,NIFTY|OPT|2026-12-01|26000|PE,,1,20.811
+2026-11-25,conductor,12:16:15,occupied,spot_pb45,NIFTY|OPT|2026-12-01|26000|PE,,1,38.873
+2026-11-25,conductor,13:10:51,rule_block,spot_orb45,NIFTY|OPT|2026-12-01|25750|PE,summit: Opening range PE against the day's open (+53.2 points),1,-9.877
+2026-11-25,conductor,13:30:02,rule_block,apex_edge,NIFTY|OPT|2026-12-01|25800|PE,regime: quant veto (falling knife: domino z -2.11 < -1.50),1,-6.761
+2026-11-25,conductor,13:30:02,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-9.994
+2026-11-25,conductor,14:23:01,rule_block,apex_edge,NIFTY|OPT|2026-12-01|25750|CE,regime: quant veto (falling knife: domino z -1.54 < -1.50),1,5.698
+2026-11-25,conductor,14:28:06,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25850|PE,summit: the Leader takes no put from 14:00,1,-2.456
+2026-11-25,conductor,14:42:16,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25850|PE,summit: the Leader takes no put from 14:00,1,-4.73
+2026-11-25,audit_trio,10:22:21,occupied,rev_fbreak,NIFTY|OPT|2026-12-01|25900|PE,,1,-13.352
+2026-11-25,audit_trio,13:17:10,occupied,rev_fbreak,NIFTY|OPT|2026-12-01|25600|CE,,1,20.241
+2026-11-26,conductor,09:30:31,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,14.163
+2026-11-26,conductor,09:51:12,rule_block,apex_edge,NIFTY|OPT|2026-12-01|25850|PE,summit: 22 other books' PE trades lost in the last 15 min,1,-10.095
+2026-11-26,conductor,09:51:12,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-20.0
+2026-11-26,conductor,10:23:18,occupied,ts_c20_9y,NIFTY|OPT|2026-12-01|25800|CE,,1,9.221
+2026-11-26,conductor,11:13:44,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25900|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-10.376
+2026-11-26,conductor,11:54:12,rule_block,apex_edge,NIFTY|OPT|2026-12-01|26000|PE,summit: Pullback PE after a 28-point move against it in 15 min,1,-9.723
+2026-11-26,conductor,11:54:12,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|26000|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.604
+2026-11-26,conductor,13:19:12,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25950|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.273
+2026-11-26,conductor,13:45:00,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25950|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,11.933
+2026-11-26,conductor,14:07:59,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-16.818
+2026-11-26,audit_trio,10:19:12,occupied,rev_fbreak,NIFTY|OPT|2026-12-01|25900|PE,,1,-12.905
+2026-11-27,conductor,09:33:50,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25900|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,18.886
+2026-11-27,conductor,11:20:59,occupied,noise_brk,NIFTY|OPT|2026-12-01|25750|PE,,1,1.554
+2026-11-27,conductor,11:38:54,rule_block,apex_edge,NIFTY|OPT|2026-12-01|25750|PE,summit: 22 other books' PE trades lost in the last 15 min,1,-11.171
+2026-11-27,conductor,11:38:54,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25750|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,10.766
+2026-11-27,conductor,11:41:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25750|PE,"summit: quiet start, the first 30 min moved 88 points, under half the 5-day average day range 436",1,-10.662
+2026-11-27,conductor,12:37:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25700|PE,"summit: quiet start, the first 30 min moved 88 points, under half the 5-day average day range 436",1,-12.824
+2026-11-27,conductor,12:41:57,rule_block,apex_edge,NIFTY|OPT|2026-12-01|25750|PE,summit: 23 other books' PE trades lost in the last 15 min,1,10.999
+2026-11-27,conductor,12:58:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25700|PE,"summit: quiet start, the first 30 min moved 88 points, under half the 5-day average day range 436",1,1.501
+2026-11-27,conductor,13:37:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25700|PE,"summit: quiet start, the first 30 min moved 88 points, under half the 5-day average day range 436",1,-10.347
+2026-11-27,conductor,13:38:34,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,5.492
+2026-11-27,conductor,14:42:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25700|PE,"summit: quiet start, the first 30 min moved 88 points, under half the 5-day average day range 436",1,6.065
+2026-11-27,audit_trio,13:10:09,occupied,rev_fbreak,NIFTY|OPT|2026-12-01|25600|CE,,1,-5.584
+2026-11-30,conductor,09:56:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25800|CE,"summit: quiet start, the first 30 min moved 183 points, under half the 5-day average day range 411",1,-16.264
+2026-11-30,conductor,10:00:08,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|25700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,10.797
+2026-11-30,conductor,10:23:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25800|CE,"summit: quiet start, the first 30 min moved 183 points, under half the 5-day average day range 411",1,4.725
+2026-11-30,conductor,10:40:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25800|CE,"summit: quiet start, the first 30 min moved 183 points, under half the 5-day average day range 411",1,4.942
+2026-11-30,conductor,11:11:59,rule_block,noise_brk,NIFTY|OPT|2026-12-01|25800|CE,"summit: quiet start, the first 30 min moved 183 points, under half the 5-day average day range 411",1,6.923
+2026-12-01,conductor,09:26:25,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|26100|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-23.055
+2026-12-01,conductor,09:48:08,occupied,spot_pb45,NIFTY|OPT|2026-12-01|25900|CE,,1,-36.651
+2026-12-01,conductor,10:23:06,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|26000|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,4.315
+2026-12-01,conductor,10:41:32,occupied,spot_pb45,NIFTY|OPT|2026-12-01|26050|PE,,1,18.61
+2026-12-01,conductor,11:00:09,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25950|PE,summit: the Leader rests 60 min on the side it lost (PE),1,-16.852
+2026-12-01,conductor,11:17:15,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|26000|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,17.864
+2026-12-01,conductor,11:38:10,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25850|CE,summit: the Leader rests 60 min on the side it lost (CE),1,-15.833
+2026-12-01,conductor,12:39:18,occupied,spot_pb45,NIFTY|OPT|2026-12-01|25900|CE,,1,-51.782
+2026-12-01,conductor,12:51:16,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25950|PE,summit: other books' PE trades of the last hour already won (110 of 137),1,0.589
+2026-12-01,conductor,13:07:10,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25900|CE,summit: the Leader rests 60 min on the side it lost (CE),1,-0.424
+2026-12-01,conductor,13:29:42,rule_block,spot_pb45,NIFTY|OPT|2026-12-01|26000|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,7.904
+2026-12-01,conductor,13:45:25,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25950|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,4.052
+2026-12-01,conductor,14:21:08,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-01|25900|PE,summit: the Leader rests 60 min on the side it lost (PE),1,-14.793
+2026-12-02,conductor,10:00:16,occupied,spot_orb45,NIFTY|OPT|2026-12-08|25700|PE,,1,4.911
+2026-12-02,conductor,11:00:03,occupied,spot_pb45,NIFTY|OPT|2026-12-08|25650|PE,,1,-16.714
+2026-12-02,conductor,11:32:59,rule_block,noise_brk,NIFTY|OPT|2026-12-08|25700|PE,"summit: Breakout back into a contract at 239.30, under the 245.35 the account last sold it at",1,10.713
+2026-12-02,conductor,13:52:32,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|25700|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,3.828
+2026-12-03,conductor,09:30:02,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,56.907
+2026-12-03,conductor,10:59:29,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-10.764
+2026-12-03,conductor,12:57:35,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25600|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-13.592
+2026-12-03,conductor,13:57:32,rule_block,apex_edge,NIFTY|OPT|2026-12-08|25650|CE,summit: 23 other books' CE trades lost in the last 15 min,1,2.792
+2026-12-03,conductor,14:00:23,occupied,ts_c20_9y,NIFTY|OPT|2026-12-08|25750|PE,,1,-12.737
+2026-12-03,conductor,14:11:10,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25650|CE,regime: quant veto (level rejection: CE at 25598.5 within 5pts of failed trade at 25599.8),1,-10.775
+2026-12-03,audit_trio,10:59:29,occupied,apex_edge,NIFTY|OPT|2026-12-08|25700|PE,,1,-10.665
+2026-12-04,conductor,09:34:25,rule_block,apex_edge,NIFTY|OPT|2026-12-08|25600|CE,regime: quant veto (falling knife: domino z -1.71 < -1.50),1,-10.501
+2026-12-04,conductor,09:34:25,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25600|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-23.463
+2026-12-04,conductor,10:03:59,rule_block,noise_brk,NIFTY|OPT|2026-12-08|25600|PE,"summit: quiet start, the first 30 min moved 104 points, under half the 5-day average day range 289",1,2.526
+2026-12-04,conductor,10:06:47,rule_block,apex_edge,NIFTY|OPT|2026-12-08|25650|PE,regime: quant veto (falling knife: domino z -2.38 < -1.50),1,-9.716
+2026-12-04,conductor,10:06:47,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25650|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-24.101
+2026-12-04,conductor,10:10:00,rule_block,spot_orb45,NIFTY|OPT|2026-12-08|25650|CE,summit: Opening range CE against the day's open (-13.0 points),1,-12.357
+2026-12-04,conductor,13:23:55,occupied,apex_edge,NIFTY|OPT|2026-12-08|25700|CE,,1,21.615
+2026-12-04,conductor,13:23:55,occupied,spot_pb45,NIFTY|OPT|2026-12-08|25700|CE,,1,8.948
+2026-12-04,conductor,13:47:12,rule_block,apex_edge,NIFTY|OPT|2026-12-08|25750|CE,regime: quant veto (falling knife: domino z -1.67 < -1.50),1,2.659
+2026-12-04,conductor,13:47:12,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25750|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-13.262
+2026-12-04,conductor,14:36:11,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-6.744
+2026-12-04,conductor,14:37:39,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|25800|PE,summit: the Leader takes no put from 14:00,1,-3.444
+2026-12-07,conductor,09:25:02,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25650|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,6.692
+2026-12-07,conductor,09:58:36,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-24.224
+2026-12-07,conductor,10:16:50,rule_block,spot_orb45,NIFTY|OPT|2026-12-08|25800|PE,summit: Opening range PE against the day's open (+3.2 points),1,-10.844
+2026-12-07,conductor,10:24:03,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,16.042
+2026-12-07,conductor,12:24:59,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-22.173
+2026-12-08,conductor,09:33:43,occupied,ts_c20_9y,NIFTY|OPT|2026-12-08|25900|CE,,1,5.804
+2026-12-08,conductor,10:15:03,occupied,ts_c20_9y,NIFTY|OPT|2026-12-08|25950|CE,,1,59.402
+2026-12-08,conductor,10:39:13,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26150|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,3.408
+2026-12-08,conductor,11:06:10,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|26200|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-20.937
+2026-12-08,conductor,11:28:21,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26100|CE,summit: Leader call in the top tenth of the day's range (0.99),1,-15.726
+2026-12-08,conductor,12:09:44,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26050|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-14.296
+2026-12-08,conductor,12:20:14,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26050|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-16.46
+2026-12-08,conductor,12:59:09,occupied,ts_c20_9y,NIFTY|OPT|2026-12-08|26050|PE,,1,9.196
+2026-12-08,conductor,13:18:08,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|25950|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-34.169
+2026-12-08,conductor,13:37:34,rule_block,apex_edge,NIFTY|OPT|2026-12-08|26050|PE,regime: quant veto (level rejection: PE at 25989.5 within 5pts of failed trade at 25990.3),1,-12.135
+2026-12-08,conductor,13:43:00,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26000|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,1.218
+2026-12-08,conductor,14:04:50,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26000|PE,summit: the Leader rests 45 min after any book's loss on that side (PE),1,-14.819
+2026-12-08,conductor,14:19:03,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26000|PE,summit: the Leader takes no put from 14:00,1,3.085
+2026-12-08,conductor,14:20:56,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26000|PE,summit: the Leader takes no put from 14:00,1,-18.504
+2026-12-08,conductor,14:28:43,rule_block,spot_pb45,NIFTY|OPT|2026-12-08|26050|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,14.726
+2026-12-08,conductor,14:29:10,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-08|26000|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,-16.528
+2026-12-09,conductor,09:58:41,rule_block,apex_edge,NIFTY|OPT|2026-12-15|26000|CE,regime: quant veto (falling knife: domino z -1.83 < -1.50),1,-10.029
+2026-12-09,conductor,09:58:41,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|26000|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-15.97
+2026-12-09,conductor,10:00:59,rule_block,noise_brk,NIFTY|OPT|2026-12-15|26000|CE,"summit: quiet start, the first 30 min moved 132 points, under half the 5-day average day range 280",1,-9.908
+2026-12-09,conductor,12:47:47,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25950|CE,"summit: Leader lost twice running, every book rests 30 min",1,-0.612
+2026-12-09,conductor,13:15:03,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|26000|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,4.088
+2026-12-09,conductor,14:02:36,rule_block,apex_edge,NIFTY|OPT|2026-12-15|26000|PE,summit: Pullback PE after a 29-point move against it in 15 min,1,-10.212
+2026-12-09,conductor,14:02:36,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|26000|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-14.817
+2026-12-10,conductor,09:39:14,rule_block,apex_edge,NIFTY|OPT|2026-12-15|25900|CE,summit: 41 other books' CE trades lost in the last 15 min,1,-10.169
+2026-12-10,conductor,09:39:14,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25900|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-22.832
+2026-12-10,conductor,14:27:39,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,5.162
+2026-12-11,conductor,10:14:44,occupied,apex_edge,NIFTY|OPT|2026-12-15|25700|CE,,1,-10.5
+2026-12-11,conductor,10:14:44,occupied,spot_pb45,NIFTY|OPT|2026-12-15|25700|CE,,1,-14.834
+2026-12-11,conductor,10:58:25,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25750|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-19.137
+2026-12-11,conductor,11:50:42,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25650|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,0.307
+2026-12-11,conductor,12:57:59,rule_block,noise_brk,NIFTY|OPT|2026-12-15|25900|CE,summit: other books' CE trades of the last hour already won (74 of 111),1,-14.565
+2026-12-11,conductor,14:30:32,rule_block,apex_edge,NIFTY|OPT|2026-12-15|25900|CE,summit: 23 other books' CE trades lost in the last 15 min,1,6.082
+2026-12-11,conductor,14:30:32,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25900|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,6.535
+2026-12-11,conductor,14:35:59,rule_block,noise_brk,NIFTY|OPT|2026-12-15|25900|CE,"summit: Breakout back into a contract at 150.45, under the 192.05 the account last sold it at",1,5.279
+2026-12-11,conductor,14:41:28,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|26000|PE,summit: the Leader takes no put from 14:00,1,-8.508
+2026-12-14,conductor,10:09:48,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|26000|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-15.613
+2026-12-14,conductor,10:21:36,rule_block,apex_edge,NIFTY|OPT|2026-12-15|25850|CE,regime: quant veto (falling knife: domino z -1.59 < -1.50),1,-2.884
+2026-12-14,conductor,10:21:36,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25850|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-10.332
+2026-12-14,conductor,11:06:30,occupied,spot_pb45,NIFTY|OPT|2026-12-15|26000|PE,,1,11.682
+2026-12-14,conductor,12:30:25,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25950|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-8.935
+2026-12-14,conductor,14:24:06,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25900|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-12.087
+2026-12-14,audit_trio,10:04:23,occupied,rev_fbreak,NIFTY|OPT|2026-12-15|25850|CE,,1,20.185
+2026-12-15,conductor,09:27:09,occupied,apex_edge,NIFTY|OPT|2026-12-15|26050|PE,,1,-10.158
+2026-12-15,conductor,09:30:57,occupied,apex_edge,NIFTY|OPT|2026-12-15|26050|PE,,1,19.455
+2026-12-15,conductor,09:38:13,rule_block,apex_edge,NIFTY|OPT|2026-12-15|26000|PE,summit: 88 other books' PE trades lost in the last 15 min,1,-9.795
+2026-12-15,conductor,09:44:16,rule_block,apex_edge,NIFTY|OPT|2026-12-15|26000|PE,summit: 86 other books' PE trades lost in the last 15 min,1,22.67
+2026-12-15,conductor,10:14:20,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25900|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-15.16
+2026-12-15,conductor,10:18:28,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25800|CE,"summit: Leader lost twice running, every book rests 30 min",1,1.27
+2026-12-15,conductor,10:20:43,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25950|PE,"summit: Leader lost twice running, every book rests 30 min",1,11.16
+2026-12-15,conductor,10:30:42,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25900|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-12.751
+2026-12-15,conductor,10:52:21,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25850|CE,summit: the Leader rests 60 min on the side it lost (CE),1,-16.237
+2026-12-15,conductor,10:56:53,occupied,ts_c20_9y,NIFTY|OPT|2026-12-15|25900|PE,,1,4.124
+2026-12-15,conductor,11:15:59,occupied,ts_c20_9y,NIFTY|OPT|2026-12-15|25850|CE,,1,1.012
+2026-12-15,conductor,11:50:14,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25800|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,8.266
+2026-12-15,conductor,12:18:01,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25900|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,-15.083
+2026-12-15,conductor,12:26:47,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25900|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,7.1
+2026-12-15,conductor,12:33:04,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25950|CE,regime: same side after the leader's losing trade (CE; free after its next trade on the other side),1,3.34
+2026-12-15,conductor,13:00:07,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25900|CE,"summit: Leader lost twice running, every book rests 30 min",1,6.399
+2026-12-15,conductor,13:42:01,rule_block,spot_pb45,NIFTY|OPT|2026-12-15|25900|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,9.015
+2026-12-15,conductor,13:43:05,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|26000|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,4.862
+2026-12-15,conductor,14:03:30,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|26000|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,-13.079
+2026-12-15,conductor,14:15:01,rule_block,ts_c20_9y,NIFTY|OPT|2026-12-15|25950|PE,regime: same side after the leader's losing trade (PE; free after its next trade on the other side),1,5.3
+2026-12-16,conductor,09:25:00,rule_block,apex_edge,NIFTY|OPT|2026-12-22|25800|CE,regime: quant veto (falling knife: domino z -2.57 < -1.50),1,-9.894
+2026-12-16,conductor,09:25:00,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25800|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-6.55
+2026-12-16,conductor,09:45:59,rule_block,noise_brk,NIFTY|OPT|2026-12-22|25800|PE,summit: other books' PE trades of the last hour already won (35 of 42),1,-8.603
+2026-12-16,conductor,09:58:59,rule_block,noise_brk,NIFTY|OPT|2026-12-22|25850|PE,summit: other books' PE trades of the last hour already won (41 of 54),1,-10.983
+2026-12-16,conductor,10:02:49,rule_block,apex_edge,NIFTY|OPT|2026-12-22|25850|PE,regime: quant veto (falling knife: domino z -2.40 < -1.50),1,-3.107
+2026-12-16,conductor,10:02:49,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25850|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,22.767
+2026-12-16,conductor,12:12:59,occupied,noise_brk,NIFTY|OPT|2026-12-22|25800|PE,,1,1.865
+2026-12-16,conductor,12:21:24,occupied,spot_orb45,NIFTY|OPT|2026-12-22|25750|PE,,1,-9.934
+2026-12-16,conductor,12:54:36,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-10.968
+2026-12-16,conductor,13:32:59,occupied,noise_brk,NIFTY|OPT|2026-12-22|25800|PE,,1,5.461
+2026-12-16,conductor,14:28:53,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25800|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-1.133
+2026-12-16,audit_trio,12:21:24,occupied,spot_orb45,NIFTY|OPT|2026-12-22|25750|PE,,1,-9.934
+2026-12-17,conductor,09:32:59,rule_block,noise_brk,NIFTY|OPT|2026-12-22|25550|PE,summit: other books' PE trades of the last hour already won (9 of 13),1,-13.645
+2026-12-17,conductor,09:38:19,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25600|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,9.344
+2026-12-17,conductor,09:52:59,occupied,noise_brk,NIFTY|OPT|2026-12-22|25550|PE,,1,-8.965
+2026-12-17,conductor,10:03:34,rule_block,apex_edge,NIFTY|OPT|2026-12-22|25600|PE,regime: quant veto (falling knife: domino z -1.67 < -1.50),1,-10.125
+2026-12-17,conductor,10:03:34,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25600|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-17.471
+2026-12-17,conductor,10:34:51,rule_block,spot_orb45,NIFTY|OPT|2026-12-22|25550|CE,summit: Opening range CE against the day's open (-15.8 points),1,7.191
+2026-12-17,conductor,11:01:37,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25550|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,13.478
+2026-12-17,conductor,11:22:14,occupied,ts_c20_9y,NIFTY|OPT|2026-12-22|25650|PE,,1,4.426
+2026-12-17,conductor,12:37:17,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25600|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-9.297
+2026-12-17,conductor,13:19:18,occupied,apex_edge,NIFTY|OPT|2026-12-22|25700|PE,,1,-2.496
+2026-12-17,conductor,13:19:18,occupied,spot_pb45,NIFTY|OPT|2026-12-22|25700|PE,,1,-19.414
+2026-12-17,audit_trio,10:37:05,occupied,rev_fbreak,NIFTY|OPT|2026-12-22|25650|PE,,1,-13.342
+2026-12-18,conductor,09:50:11,rule_block,apex_edge,NIFTY|OPT|2026-12-22|25700|PE,summit: Pullback PE after a 41-point move against it in 15 min,1,-10.082
+2026-12-18,conductor,09:50:11,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25700|PE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,-30.594
+2026-12-18,conductor,10:47:26,rule_block,spot_orb45,NIFTY|OPT|2026-12-22|25700|CE,summit: Opening range CE against the day's open (-8.2 points),1,12.456
+2026-12-18,conductor,11:35:27,rule_block,spot_pb45,NIFTY|OPT|2026-12-22|25700|CE,summit: the filler trades only within 60 min after a losing Leader trade on that side,1,5.172

@@ -1,0 +1,16 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/health_card_25dec.cjs
++++ now:tests/health_card_25dec.cjs
+@@ -38,4 +38,13 @@
+ test('an old value without a word is accepted without a word',()=>{const h=health({...VIEW,word:''});h.draw('','+31','25000 CALL');h.parts['[data-live="word"]'].hidden=true;assert.doesNotMatch(h.report(1600),/WRONG/);});
+ const FLAT={...VIEW,key:'f',held:false,strike:25000,side:'CE'};
++test('Doc 197: only an explicit wait for the first answers can clear the flat display warning',()=>{
++  for(const [answered,total,warn] of [[0,null,'false'],[2,20,'false'],[5,40,'true']]){
++    const h=health({...FLAT,state:answered?'live':'waiting',answered,total},null);
++    h.observe();h.says('none');h.parts['.lc'].dataset.waiting='answers';
++    const r=h.report(1600);assert.equal(h.warning(),warn);
++    if(warn==='false')assert.match(r,/waiting for the first answers/);
++    assert.doesNotMatch(r,/total and call shown/);
++  }
++});
+ test('after a sale the last trade stands on the card: said so, no alarm, and never counted as a confirmed score',()=>{
+   const h=health(FLAT,null);h.observe();h.says('before');h.draw('','−12','25100 PUT');delete h.parts['[data-live="total"]'];

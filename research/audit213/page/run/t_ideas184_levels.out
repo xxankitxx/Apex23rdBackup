@@ -1,0 +1,21 @@
+ok 185 · invalid grid, age, coverage or order cannot earn the chart point
+ok C-04 · 183 counterexample · at 10:13 the page says the chart setup is waiting
+ok C-04 · no later price or candle close creates an earlier confirmation
+ok C-04 · an eligible later chart-aligned bounce confirms, and only once its 1m candle has closed
+ok C-04 · puts mirror calls exactly
+ok C-04 · a reclaim invalidates, a missing minute and a missing prior line cannot confirm
+ok C-04 · ATM remap · each new pair is judged from its own two contracts, nothing is carried
+ok C-04 · a held strike outside the eight · no points, and a rolling state changes nothing
+ok C-04 · stale mark, other expiry and old connection give no reading; record stays within the journal limit
+ok H-07 · one hold is depth 50 %, one fresh failure more is 75 % · deeper and weaker, never "reliable"
+ok H-07 · a candidate alone never earns defence credit; an open visit is shown as unresolved
+ok C-01 · interrupt() keeps a completed level and cancels an open visit; reset() keeps nothing
+ok C-01 · nothing survives an expiry, day or mode change, with or without interrupt()
+ok C-01 · premium charts and the cross-market reader follow the same rule
+ok 202 · independent same-candle reference has its own follow and hold
+ok 202 · equality is never wholly below, a displayed tie may conceal a strict difference
+ok 202 · same candle and alignment proof for a side, reverse, and missing data
+ok 202 · rolling failure cannot hide a valid 15m while waiting for a 5m grid bounce
+ok 202 · status and exact pair survive weighting through to the live copy
+19 checks passed, 0 failed
+PASS ideas184_levels · chart confirmation, early indication, invalidation, evidence depth, interrupt and reset

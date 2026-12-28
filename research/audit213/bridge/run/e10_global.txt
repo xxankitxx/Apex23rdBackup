@@ -1,0 +1,17 @@
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+Link.__init__ wall ms: [13.4, 14.4, 30.2, 14.3, 18.2] | process CPU ms (15.6 ms clock ticks): [15.6, 0.0, 15.6, 15.6, 15.6]
+env passed to the worker differs from the engine's only by: OPENBLAS_NUM_THREADS, OMP_NUM_THREADS, MKL_NUM_THREADS = 1
+--- worker up; now the engine marks a fault (ring full). Everything below this line until 'worker exit' was printed by the WORKER into this console:
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 207, in main
+    serve(shm, int(parent), Path(root), int(port))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 162, in serve
+    raise RuntimeError(ring.ERROR[failure])
+RuntimeError: Comparison buffer full
+--- worker exit code 1

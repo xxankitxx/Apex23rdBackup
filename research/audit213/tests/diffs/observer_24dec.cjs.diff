@@ -1,0 +1,9 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/observer_24dec.cjs
++++ now:tests/observer_24dec.cjs
+@@ -25,5 +25,5 @@
+   for(const file of ['model','levels','stocks']){
+     const js=fs.readFileSync(path.join(apex,'static','insight-'+file+'.js'),'utf8');
+-    const text=/const P10=[\s\S]*?\n {2}\};\n/.exec(js);assert.ok(text,file);
++    const text=/const P10=[\s\S]*?\n {2}\};\r?\n/.exec(js);assert.ok(text,file);
+     const near=new Function(text[0]+'return near;')();
+     for(const x of values)for(const d of [1,2,3,4]){

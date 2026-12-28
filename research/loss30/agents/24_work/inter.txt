@@ -1,0 +1,74 @@
+30 days odd/even (43, 30) E +0.13 (chance as good 30%) | T -0.14 (chance as good 72%) | Y +0.34 (chance as good 6%) | G +0.00 (chance as good 52%) | R15 +0.26 (chance as good 12%) | R45 +0.31 (chance as good 9%) | V -0.15 (chance as good 74%) | W45 +0.39 (chance as good 2%)
+early16 / 30 days (16, 46) E -0.20 (chance as good 75%) | T +0.20 (chance as good 26%) | Y +0.11 (chance as good 36%) | G -0.24 (chance as good 80%) | R15 +0.29 (chance as good 17%) | R45 +0.63 (chance as good 1%) | V +nan (chance as good 0%) | W45 +0.45 (chance as good 6%)
+2y odd/even (16, 474) E +0.82 (chance as good 0%) | T +0.62 (chance as good 1%) | Y +0.89 (chance as good 0%) | G -0.01 (chance as good 49%) | R15 -0.15 (chance as good 67%) | R45 +0.46 (chance as good 5%) | V -0.13 (chance as good 64%) | W45 +0.66 (chance as good 1%)
+2y halves (16, 474) E +0.88 (chance as good 0%) | T +0.21 (chance as good 26%) | Y +0.58 (chance as good 2%) | G +0.12 (chance as good 32%) | R15 +0.19 (chance as good 27%) | R45 +0.53 (chance as good 3%) | V +0.02 (chance as good 47%) | W45 +0.77 (chance as good 0%)
+2y / 46 live days, shared books (14, 520) E +0.21 (chance as good 27%) | T +0.13 (chance as good 33%) | Y +0.15 (chance as good 30%) | G -0.15 (chance as good 69%) | R15 +0.11 (chance as good 39%) | R45 +0.36 (chance as good 13%) | V +0.19 (chance as good 27%) | W45 +0.53 (chance as good 5%)
+
+2y: average day result by kind, 0 | 1, and 90 % range of the difference
+E apex_edge -1.6|+0.1; fade12 -3.7|-18.9*; fade20 +0.3|+0.7; ft_40_20 +0.0|+24.1; leader -1.1|-10.7*; orb_right +1.1|-0.6; spot_dc12_t12 -6.0|-9.8; spot_dc12_t12_first -12.0|-18.9; spot_ft_prem10 -15.2|+18.0*; sq_expand -3.1|-4.1
+T apex_edge +0.1|-1.6; fade12 -18.9|-3.7*; fade20 +0.7|+0.3; ft_40_20 +24.1|+0.0; leader -10.7|-1.1; orb_right -0.6|+1.1; spot_dc12_t12 -9.8|-6.0; spot_dc12_t12_first -18.9|-12.0; spot_ft_prem10 +18.0|-15.2*; sq_expand -4.1|-3.1
+Y apex_edge -1.1|-1.3; ch_break +1.1|-4.1*; fade12 -14.0|+0.1*; fade20 -2.3|+2.4*; ft_40_20 +15.5|-5.3*; itm_vw +25.1|+0.2; leader -5.0|-3.7; noise_brk -0.6|-1.1; orb_right +1.7|-0.1; orbfade +0.0|+2.7*; rev_fbreak -2.5|+2.5*; spot_dc12_t12 -7.2|-6.4; spot_dc12_t12_first -10.0|-17.0*; spot_ft_prem10 -2.3|-14.1*; sq_expand -1.2|-5.3*; t28_gap_normal -0.3|-4.2*
+G apex_edge +0.5|-2.8; ch_break -1.5|-1.8; fade12 -4.1|-9.5; fade20 +0.3|+0.4; ft_40_20 -4.2|+13.6; itm_vw +41.5|-15.0*; leader -3.5|-5.0; noise_brk +0.3|-2.0; orb_right +0.9|+0.6; orbfade -0.5|+3.2*; rev_fbreak -2.3|+2.4*; spot_dc12_t12 -4.0|-9.4*; spot_dc12_t12_first -13.5|-13.4; spot_ft_prem10 -8.9|-7.6; sq_expand -1.4|-5.0; t28_gap_normal -2.2|-2.7
+R15 apex_edge -1.2|-1.2; ch_break -2.0|-1.3; fade12 -8.9|-4.9; fade20 -1.2|+1.5; ft_40_20 +11.9|-1.8; itm_vw +15.2|+11.6; leader -2.2|-6.1; noise_brk -2.1|+0.1; orb_right +1.3|+0.2; orbfade -0.2|+3.0*; rev_fbreak +0.1|+0.4; spot_dc12_t12 -7.5|-6.1; spot_dc12_t12_first -15.3|-11.5; spot_ft_prem10 -6.7|-9.7; sq_expand -3.9|-2.6; t28_gap_normal -3.2|-1.8
+R45 apex_edge -3.2|+0.8*; ch_break -3.0|-0.2; fade12 -6.2|-7.7; fade20 -0.4|+0.8; ft_40_20 +4.5|+5.8; itm_vw +0.1|+28.3; leader -4.8|-3.9; noise_brk -5.1|+2.3*; orb_right +0.8|+0.7; orbfade +2.0|+0.8; rev_fbreak +1.0|-0.7; spot_dc12_t12 -8.3|-5.2; spot_dc12_t12_first -15.8|-11.1; spot_ft_prem10 -11.2|-5.1; sq_expand -4.0|-2.6; t28_gap_normal -3.5|-1.4
+V apex_edge -2.1|+0.5; ch_break -3.4|+0.8; fade12 -10.6|-1.6*; fade20 -0.3|+1.1; ft_40_20 -0.2|-0.3; itm_vw +7.8|+11.4; leader -3.9|-4.5; noise_brk +0.3|-2.3; orb_right +1.4|-0.5; orbfade +1.4|+1.5; rev_fbreak -0.7|+1.5; spot_dc12_t12 -5.8|-9.2; spot_dc12_t12_first -10.8|-15.1; spot_ft_prem10 -9.4|-7.9; sq_expand -3.5|-3.1; t28_gap_normal -2.7|-2.1
+W45 apex_edge -3.5|+1.2*; ch_break -3.1|+0.0; fade12 -5.0|-8.8; fade20 -0.4|+1.0; ft_40_20 -7.2|+17.0*; itm_vw -1.5|+25.1; leader -2.9|-5.5; noise_brk -4.4|+2.5*; orb_right +1.5|+0.1; orbfade +4.6|-1.8*; rev_fbreak +0.3|+0.1; spot_dc12_t12 -9.6|-4.1*; spot_dc12_t12_first -19.3|-7.7*; spot_ft_prem10 -13.9|-2.7*; sq_expand -4.3|-2.4; t28_gap_normal -5.4|+1.0*
+                     size             <lambda_0>              mean            
+U                       0     1     2          0     1     2     0     1     2
+book                                                                          
+apex_edge             499   253   166       0.62  0.60  0.64 -0.30 -0.36 -1.62
+ch_break              677   286   314       0.46  0.49  0.45 -0.29  0.24 -0.20
+fade12               3829  1663  2150       0.62  0.61  0.61 -0.29 -0.51 -0.59
+fade20                338   129   183       0.62  0.54  0.59 -0.25  1.40  0.29
+ft_40_20             1551   599   831       0.63  0.62  0.63  0.27  1.16  0.37
+itm_vw                548   233   173       0.51  0.53  0.55  0.77  1.28  0.02
+leader                631   236   301       0.54  0.54  0.56 -0.41 -1.18 -2.30
+noise_brk             311   263   345       0.44  0.38  0.46 -0.87  1.72 -1.23
+orb_right             263   105   169       0.51  0.60  0.62  1.73  0.35 -0.91
+orbfade               115    74   171       0.55  0.59  0.56  0.72  0.06  2.49
+rev_fbreak            160    89   162       0.48  0.67  0.54  1.40 -1.70 -0.26
+spot_dc12_t12        2000   898  1080       0.69  0.66  0.70 -0.94 -0.04 -1.29
+spot_dc12_t12_first  4302  1920  2305       0.69  0.68  0.69 -0.70 -0.77 -0.88
+spot_ft_prem10       6610  2797  3593       0.49  0.51  0.50 -0.20 -0.54 -0.39
+sq_expand             285   180   320       0.73  0.70  0.65 -2.64 -2.08 -0.36
+t28_gap_normal        523   181   123       0.62  0.60  0.61 -1.06 -0.37 -1.18
+                     size       <lambda_0>        mean      
+W                       0     1          0     1     0     1
+book                                                        
+apex_edge             347   571       0.61  0.62 -0.17 -0.80
+ch_break              447   830       0.47  0.46 -0.06 -0.20
+fade12               3607  4035       0.61  0.62 -0.48 -0.37
+fade20                153   497       0.59  0.60  0.21  0.23
+ft_40_20             1312  1669       0.62  0.63  0.37  0.56
+itm_vw                534   420       0.50  0.56  1.56 -0.26
+leader                391   777       0.55  0.54  0.09 -1.63
+noise_brk             345   574       0.43  0.43 -0.07 -0.38
+orb_right             349   188       0.56  0.57  0.95  0.04
+orbfade               198   162       0.56  0.57  0.13  3.01
+rev_fbreak            195   216       0.54  0.55  0.39 -0.20
+spot_dc12_t12        1882  2096       0.69  0.68 -0.91 -0.76
+spot_dc12_t12_first  4037  4490       0.68  0.69 -0.65 -0.87
+spot_ft_prem10       5837  7163       0.50  0.50 -0.34 -0.31
+sq_expand             357   428       0.68  0.70 -0.93 -2.13
+t28_gap_normal        302   525       0.64  0.60 -0.93 -0.93
+                       size                          mean                  
+eff                   False           True          False       True       
+wd                    False   True    False   True  False True  False True 
+book                                                                       
+apex_edge             181.0   318.0   111.0   308.0 -0.39 -0.25 -1.37 -0.68
+ch_break              354.0   323.0   150.0   450.0 -1.23  0.73 -0.90  0.31
+fade12               1960.0  1869.0  2738.0  1075.0 -0.32 -0.26 -0.61 -0.41
+fade20                189.0   149.0   273.0    39.0 -0.83  0.48  0.61  1.73
+ft_40_20              710.0   841.0   421.0  1009.0  0.64 -0.04 -0.11  1.04
+itm_vw                282.0   266.0    84.0   322.0  0.92  0.61  0.03  0.93
+leader                319.0   312.0   147.0   390.0 -0.22 -0.60 -1.00 -2.12
+noise_brk              41.0   270.0     3.0   605.0 -2.92 -0.56  3.28  0.03
+orb_right              66.0   197.0     2.0   272.0  3.43  1.15  7.62 -0.49
+orbfade               114.0     1.0   245.0     NaN  0.81 -9.87  1.75   NaN
+rev_fbreak            141.0    19.0   251.0     NaN  1.75 -1.16 -0.77   NaN
+spot_dc12_t12         979.0  1021.0   673.0  1305.0 -0.48 -1.38 -0.85 -0.66
+spot_dc12_t12_first  2164.0  2138.0  1529.0  2696.0 -0.66 -0.75 -1.02 -0.72
+spot_ft_prem10       3251.0  3359.0  2164.0  4226.0 -0.14 -0.25 -0.71 -0.33
+sq_expand              47.0   238.0     NaN   500.0 -4.55 -2.26   NaN -0.98
+t28_gap_normal        285.0   238.0   176.0   128.0 -1.87 -0.10  0.78 -2.74
+[waited 83 s, ran 226 s, 366 MB]

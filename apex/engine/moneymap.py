@@ -18,6 +18,7 @@ assumes a writer who holds naked, which the feed cannot confirm.
 """
 import json
 import os
+from bisect import bisect_left
 from collections import deque
 
 import numpy as np
@@ -32,8 +33,20 @@ def pain_curve(K, oc, op, step=10.0):
     """rupees all option holders are paid if the index settles at X, on a grid of X; (X, pain)."""
     K = np.asarray(K, float)
     X = np.arange(K[0], K[-1] + step * 0.5, step)
-    p = (np.asarray(oc, float)[None, :] * np.maximum(X[:, None] - K[None, :], 0)).sum(1) + \
-        (np.asarray(op, float)[None, :] * np.maximum(K[None, :] - X[:, None], 0)).sum(1)
+    oc, op = np.asarray(oc, float), np.asarray(op, float)
+    if K.ndim == 1 and oc.shape == op.shape == K.shape:
+        # One private grid, keeping both full strike reductions in their
+        # original order. Reversing the subtraction still matters at zero.
+        grid = X[:, None] - K[None, :]
+        np.maximum(grid, 0, out=grid)
+        np.multiply(oc[None, :], grid, out=grid)
+        p = grid.sum(1)
+        np.subtract(K[None, :], X[:, None], out=grid)
+        np.maximum(grid, 0, out=grid)
+        np.multiply(op[None, :], grid, out=grid)
+        return X, p + grid.sum(1)
+    p = (oc[None, :] * np.maximum(X[:, None] - K[None, :], 0)).sum(1) + \
+        (op[None, :] * np.maximum(K[None, :] - X[:, None], 0)).sum(1)
     return X, p
 
 
@@ -84,12 +97,16 @@ class Live:
             return self.v
         ks = sorted(int(float(k)) for k in chain)
         K = np.array(ks, float)
-        get = lambda k, s: float((chain.get(str(k)) or chain.get(k) or chain.get(float(k)) or {}).get(s) or 0.0)
-        oc = np.array([get(k, "call") for k in ks])
-        op = np.array([get(k, "put") for k in ks])
+        # Pressure replaces the entire chain on refresh. Both sides read
+        # the same rows of this minute's snapshot in the original strike order.
+        rows = [chain.get(str(k)) or chain.get(k) or chain.get(float(k)) or {} for k in ks]
+        oc = np.array([float(row.get("call") or 0.0) for row in rows])
+        op = np.array([float(row.get("put") or 0.0) for row in rows])
         n_feed = 0
         for (k, rr), o in (oi_feed or {}).items():
-            j = int(np.searchsorted(K, k))
+            # The feed supplies integer strikes. Search the ordered list directly,
+            # keeping the first occurrence when several keys cover a strike.
+            j = bisect_left(ks, k) if type(k) is int and -2**53 < k < 2**53 else int(K.searchsorted(k))
             if j < len(ks) and ks[j] == k and o == o and o >= 0:
                 (oc if rr == "CE" else op)[j] = o
                 n_feed += 1
@@ -98,10 +115,11 @@ class Live:
         pc = np.array([quotes.get((k, "CE"), np.nan) for k in ks], float)
         pp = np.array([quotes.get((k, "PE"), np.nan) for k in ks], float)
         cost = np.full((len(ks), 2), np.nan)
+        sides = ((0, "CE", oc, pc), (1, "PE", op, pp))
         for j, k in enumerate(ks):
-            for s, (rr, oi, px) in enumerate((("CE", oc[j], pc[j]), ("PE", op[j], pp[j]))):
+            for s, rr, oi, px in sides:
                 key = f"{k}|{rr}"
-                st = book_step(self.book.get(key), oi, px)
+                st = book_step(self.book.get(key), oi[j], px[j])
                 if st is not None:
                     self.book[key] = st
                     cost[j, s] = st[1]
@@ -159,6 +177,30 @@ class Live:
 
     def view(self):
         return self.v
+
+
+def snapshot_of(L):
+    """Copy one council row for the minute worker, before dispatch."""
+    i = int(L.i)
+    if i < 0 or not L.col:
+        return {}, {}
+    arrays = getattr(L, "bid", None), getattr(L, "ask", None), getattr(L, "oi", None)
+    # LiveDay uses bounded float32 matrices. Convert one row at a time to
+    # Python floats, preserving the scalar midpoint's double arithmetic.
+    if not all(type(x) is np.ndarray and x.ndim == 2 and x.dtype.kind == "f"
+               and x.dtype.itemsize in (4, 8) and x.shape[1] <= max(96, 2 * len(L.col)) for x in arrays):
+        return quotes_of(L), oi_of(L)
+    bids, asks, oi = (x[i].tolist() for x in arrays)
+    quotes, interest = {}, {}
+    for key, c in L.col.items():
+        if type(c) is not int or type(key) is not tuple or len(key) != 2 or type(key[0]) is not int:
+            return quotes_of(L), oi_of(L)
+        b, a, o = bids[c], asks[c], oi[c]
+        if b > 0 and a >= b:
+            quotes[key] = 0.5 * (b + a)
+        if o > 0:
+            interest[key] = o
+    return quotes, interest
 
 
 def quotes_of(L, i=None):

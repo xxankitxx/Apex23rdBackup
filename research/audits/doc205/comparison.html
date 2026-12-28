@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexOptions · Account comparison</title>
+<style>
+:root{color-scheme:light;--ink:#172D43;--mid:#425975;--line:#dbe3e9;--light:#f1f6f7;--loss:#aa2b37;--gain:#075e50;--accent:#0d6e63}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1450px;margin:auto;padding:28px clamp(12px,3.2vw,48px) 70px}header,.tools,.metrics{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:4px 0;font-size:clamp(25px,3vw,40px);letter-spacing:-.04em}h2{font-size:21px;margin:24px 0 6px}p{margin:3px 0 12px;color:var(--mid)}
+.kicker,.tag,.mini{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.tag{padding:6px 12px;border-radius:5px;letter-spacing:.08em;background:#dcf2e9}.warning{background:#fff3d9;color:#804806}.note{border-left:4px solid #cd7a1f;background:#fff5df;padding:12px 15px;color:#73451a;margin:16px 0}.good{background:#e4f2ee;color:var(--gain);border-color:var(--accent)}
+label{font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}select,button{font:inherit;background:white;border:1px solid #bfccd8;color:var(--ink);border-radius:6px;padding:7px 12px}
+button{cursor:pointer}button:hover,.active{color:#fff;background:var(--accent)}
+.metrics{align-items:stretch;margin:18px 0 10px}.metric{background:#fff;border:1px solid var(--line);border-top:3px solid #8ea8b7;flex:1;min-width:230px;border-radius:7px;padding:14px 16px}
+.metric:first-child{border-top-color:var(--accent)}.metric strong{font-size:26px;display:block;letter-spacing:-.025em}.metric span{font-size:13px;color:var(--mid)}
+.grid{overflow:auto;border:1px solid var(--line);border-radius:8px;background:white;max-height:68vh}table{border-spacing:0;width:100%;font-size:13px;white-space:nowrap}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}th{background:#183146;color:#fff;position:sticky;top:0;z-index:2;font-size:12px}td:first-child,th:first-child{text-align:left;position:sticky;left:0}td:first-child{background:#fff;z-index:1;font-weight:600}th:first-child{z-index:3}
+td:nth-child(3){font-weight:650}td.wrap{white-space:normal;min-width:240px;text-align:left}.pos{color:var(--gain)}.neg{color:var(--loss)}
+tr.pick td{background:#e4f3ef}#daily tbody tr{cursor:pointer}#daily tbody tr:hover td{background:#edf3f7}
+.small{font-size:13px;color:var(--mid)}.left{text-align:left}#detail{scroll-margin:10px}summary{font-size:18px;cursor:pointer;font-weight:650}details{margin-top:18px}button:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #c27911;outline-offset:-3px}
+@media(max-width:660px){.metric{width:100%;min-width:100%;padding:8px 12px}.metrics{gap:7px}.metric strong{font-size:22px}main{padding:15px 10px}.tools{gap:8px}label{flex-wrap:wrap}td,th{padding:9px 8px}}
+@media print{.grid{max-height:none;overflow:visible}body{background:#fff}table{font-size:10px}td,th{padding:3px}.tools,button{display:none}}
+</style>
+<main>
+<header><div><div class="kicker">ApexOptions &nbsp; / &nbsp; Research 205</div><h1>Pair and Summit comparison</h1></div><span id="flag" class="tag"></span></header>
+<p>One ₹1,00,000 account per date and strategy. Whole lots, one position at a time. Values include modeled fees.</p>
+<div id="notice" class="note"></div>
+<div class="tools"><label>Compare <select id="policy"></select></label><label id="quality">Tape selection <select id="sample"><option value="nodefect">Exclude 19 October</option><option value="clean">Stricter tape checks</option><option value="all">Include known defect</option></select></label></div>
+<div id="cards" class="metrics"></div><p id="coverage" class="small"></p>
+<h2>Day by day</h2><p id="hint"></p><div id="daily" class="grid"></div>
+<div id="detail"><h2 id="title"></h2><p>Entry and exit prices are per unit. A touch uses the best quoted price where a full-depth execution was unavailable. Times are IST.</p><div id="trades" class="grid"></div></div>
+<details open><summary>All research accounts</summary><p id="basis"></p><div id="all" class="grid"></div></details>
+<details id="integrity"><summary>Recording and account checks</summary><p>Stricter checks require coverage from 09:15 to 15:30, no gap over 60 seconds, no reversed timestamps, no damaged parts and no known defect. Gaps shorter than a minute can still affect outcomes. All clocks use IST.</p><div id="audit" class="grid"></div></details>
+<p class="small" style="margin-top:22px">A tests loss of support. B tests remaining upside after friction. C uses the entry regime. D ranks simultaneous bids for the slot and tracks displaced trades separately. E distinguishes stalls, reversals, early losses and runners. The extra Leader account tests a broader source pool.</p>
+</main>
+<script>
+const data=/*PAYLOAD*/;
+const names={conductor:'Current pair',trial_summit:'Summit',premise:'A · Premise',room:'B · Premium room',regime:'C · Regime',slot:'D · Slot',state:'E · Trade state',combined:'Combined A–E',combined_plus:'Combined + Leader',control:'Pair control',trial_plan_pressure:'Plan + Pressure',trial_entry:'Advanced Entry',conductor_pf:'PF',conductor_pl:'PL',conductor_pp:'PP',conductor_p4:'P4',conductor_y23:'Y23'};
+const id=x=>document.getElementById(x), num=x=>Number(x).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), col=x=>+x>0?'pos':+x<0?'neg':'';
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const cash=x=>'<span class="'+col(x)+'">'+(x<0?'−':'')+'₹'+num(Math.abs(x))+'</span>';
+const tl=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+const tr=(v,attr='')=>'<tr '+attr+'>'+v.map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+const dict=Object.fromEntries(data.rows.map(x=>[x.day+x.account,x]));
+const val=(d,n)=>dict[d+n];
+const score=x=>+x.wins+' / '+x.losses+' / '+x.trades;
+let focus=data.dates.at(-1),list=[],keys=[];
+id('policy').innerHTML=data.accounts.filter(n=>!['conductor','trial_summit','control'].includes(n)).map(n=>'<option value="'+n+'">'+names[n]+'</option>').join('');
+id('policy').value='combined';
+const audit=data.coverage||[];
+id('flag').textContent=data.partial?'Partial · booked only':data.dates.length+' / '+audit.length+' tapes verified';
+id('notice').textContent=data.partial?'Every date shown stopped before the end of the tape. Different market clocks apply. Open positions and later trades are excluded. Do not use these amounts as day-end results.':'Historical simulations only. A completed tape can contain gaps. Check the stricter sample and the depth assumptions before interpreting differences.';
+if(data.partial){id('quality').style.display='none';id('integrity').style.display='none'}
+if(data.partial||data.dates.length!==audit.length)id('flag').classList.add('warning');
+else id('notice').classList.add('good');
+function stats(n,ds){const a=ds.map(d=>val(d,n)).filter(r=>r.valid!=='False'),sum=k=>a.reduce((s,t)=>s+(+t[k]),0);return{n,days:a.length,net:sum('net'),trades:sum('trades'),wins:sum('wins'),losses:sum('losses'),fees:sum('fees'),red:a.filter(x=>+x.net<0).length,green:a.filter(x=>+x.net>0).length,quiet:a.filter(x=>+x.trades===0).length,runner:sum('runners20'),touch:sum('touchLegs')}}
+function detail(d,jump=false){
+focus=d;id('title').textContent=d+' · Closed trades';
+const rows=keys.flatMap(n=>data.fills.filter(f=>f.day===d&&f.account===n).map(f=>tr([names[n],esc(f.start),esc(f.end),esc(f.book),esc(f.key.split('|').slice(-2).join(' ')),esc(f.regime),num(f.buy),num(f.sell),f.qty,num(f.fees),cash(f.net),esc(f.basis),esc(f.reason)])));
+id('trades').innerHTML=rows.length?tl(['Account','Buy','Sell','Source','Strike','Regime','Paid','Sold','Qty','Fees ₹','Net','Entry/exit basis','Reason'],rows):'<p style="padding:12px">No closed trades in this selection.</p>';
+document.querySelectorAll('#daily tbody tr').forEach(t=>t.classList.toggle('pick',t.dataset.day===d));
+if(jump)id('detail').scrollIntoView({block:'start'})}
+function render(){
+const n=id('policy').value;keys=[n,'conductor','trial_summit'];const sample=id('sample').value;
+const requested=data.dates.filter(d=>data.partial || (sample==='clean'?val(d,n).whole==='True':sample==='nodefect'?d!=='2026-10-19':true));
+list=requested.filter(d=>keys.every(k=>val(d,k).valid!=='False'));
+id('coverage').textContent=list.length+' common dates · '+(requested.length-list.length)+' excluded due to open or unpriced positions · '+(data.partial?'Partial comparisons only':'Sum of independent daily balances less starting cash');
+id('cards').innerHTML=keys.map(k=>stats(k,list)).map(r=>'<div class="metric"><div class="mini">'+names[r.n]+'</div>'+(r.days?'<strong>'+cash(r.net)+'</strong><span>'+r.trades+' trades · '+r.wins+' won · '+r.losses+' lost · ₹'+num(r.fees)+' fees'+(data.partial?'':'<br>'+r.green+' green days · '+r.red+' red · '+r.quiet+' idle')+'</span>':'<strong>—</strong><span>No shared dates</span>')+'</div>').join('');
+id('hint').textContent='W / L / T counts wins, losses and total trades. Choose a date to inspect the individual trades.';
+id('daily').innerHTML=tl(['Date',data.partial?'As of IST':'Tape',names[n],'W / L / T','Pair','W / L / T','Summit','W / L / T','vs pair','vs Summit'],list.map(d=>{let [a,b,c]=keys.map(q=>val(d,q));return tr([d,data.partial?a.asOf:a.knownDefect==='True'?'Known defect':a.whole==='True'?'Passed checks':'Check gaps',cash(a.net),score(a),cash(b.net),score(b),cash(c.net),score(c),cash(a.net-b.net),cash(a.net-c.net)],'data-day="'+d+'" tabindex="0"')}));
+const common=list.filter(d=>data.accounts.every(k=>val(d,k).valid!=='False'));
+id('basis').textContent='All rows use the same '+common.length+' dates shared by all 17 accounts in this selection. Each return of 20% or more uses net profit divided by the premium paid. A touch is a best-quote estimate. The pair control checks the original orders.';
+id('all').innerHTML=tl(['Strategy','Dates','Net','Trades','Wins','Losses','Fees ₹',...(data.partial?[]:['Red days','≥20%','Touch legs'])],data.accounts.map(k=>stats(k,common)).map(s=>tr([names[s.n],s.days,...(s.days?[cash(s.net),s.trades,s.wins,s.losses,num(s.fees),...(data.partial?[]:[s.red,s.runner,s.touch])]:Array(data.partial?5:8).fill('—'))])));
+id('audit').innerHTML=tl(['Date','State','First','Last','Largest gap (s)','Damaged parts','Clock reversals','Sample','Exclusions'],audit.map(a=>tr([a.day,esc(a.state),a.start,a.end,a.largestGap,a.badParts,a.clockBack,a.knownDefect==='True'?'Known defect':a.whole==='True'?'Stricter':'Check gaps',esc(data.accounts.filter(k=>val(a.day,k)?.valid==='False').map(k=>names[k]+' · '+val(a.day,k).exclusion).join(', ')||'—')])));
+document.querySelectorAll('#daily tbody tr').forEach(t=>{t.onclick=()=>detail(t.dataset.day,true);t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();t.click()}}});
+if(list.length)detail(list.includes(focus)?focus:list.at(-1));else{id('trades').textContent='';id('title').textContent='No matched data'}}
+id('policy').onchange=render;id('sample').onchange=render;render();
+</script></html>

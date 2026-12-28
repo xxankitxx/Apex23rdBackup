@@ -1,0 +1,8 @@
+bridge file D:\ApexOptions\research\audits\doc210\live_bridge.py python D:\ApexOptions\.venv\Scripts\python.exe
+  first beat 2.6s
+SHADOW 24 tracking 24 paper pairs. Session 821958fc. http://127.0.0.1:9497/shadow-24
+  tracking, caught up 2.8s sent 19
+RESULT hang: sent 19 read 19 paused False fault None beat 2.6159466999961296 tracking 2.81675389999873
+close 7.01s err None code 1
+survivors [psutil.Process(pid=9896, name='conhost.exe', status='stopped', started='04:04:24')]
+report Tracking steps 1 sent 18 issues []

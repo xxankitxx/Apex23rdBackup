@@ -1,0 +1,59 @@
+8a9,10
+>   // Translate visible text only. Contract keys and CSS classes keep the exchange codes.
+>   const optionText=x=>String(x??"").replace(/(\d)(?=CE\b|PE\b)/g,"$1 ").replace(/\b(CE|PE)\b/g,s=>s==="CE"?"CALL":"PUT");
+126c128
+<       const r = x.rec ? `${x.rec.side} ${pct(x.rec.w10)} of ${x.rec.n}` : (v == null ? "not ready" : x.cut == null ? "no counted record" : `under ±${x.cut}: no lean`);
+---
+>       const r = x.rec ? `${esc(optionText(x.rec.side))} ${pct(x.rec.w10)} of ${x.rec.n}` : (v == null ? "not ready" : x.cut == null ? "no counted record" : `under ±${x.cut}: no lean`);
+253c255
+<         <td>${o ? `${esc(o.k)} ${esc(o.rr)} at ${esc(o.e)} since ${esc(o.i || "")} · <b class="${o.p > 0 ? "up" : o.p < 0 ? "down" : ""}">${sgn(o.p, 1)} pts (${sgn(o.r, 1)} %)</b>` : `<span class="mist">flat</span>`}</td>
+---
+>         <td>${o ? `${esc(o.k)} ${esc(optionText(o.rr))} at ${esc(o.e)} since ${esc(o.i || "")} · <b class="${o.p > 0 ? "up" : o.p < 0 ? "down" : ""}">${sgn(o.p, 1)} pts (${sgn(o.r, 1)} %)</b>` : `<span class="mist">flat</span>`}</td>
+260c262
+<           <td>${esc(x.k)} ${esc(x.rr)} · in ${esc(x.e)} · out ${esc(x.x)}</td><td class="r"></td><td class="r">${esc(x.why || "")}</td>
+---
+>           <td>${esc(x.k)} ${esc(optionText(x.rr))} · in ${esc(x.e)} · out ${esc(x.x)}</td><td class="r"></td><td class="r">${esc(x.why || "")}</td>
+346c348
+<       <h3><b>${e.strike} ${e.side}</b> is growing while the index sits still ${oiTag(c.oi)}${c.tight ? `<span class="ph-tag">VERY STILL</span>` : ""}${e.active ? `<span class="ph-now">NOW</span>` : ""}</h3>
+---
+>       <h3><b>${e.strike} ${esc(optionText(e.side))}</b> is growing while the index sits still ${oiTag(c.oi)}${c.tight ? `<span class="ph-tag">VERY STILL</span>` : ""}${e.active ? `<span class="ph-now">NOW</span>` : ""}</h3>
+349c351
+<       <div class="ph-split"><span>from the forward <b>${sgn(c.basis)}</b></span><span>from volatility <b>${sgn(c.vol)}</b></span><span>${e.strike} ${other} against decay <b>${c.other == null ? "–" : sgn(c.other)}</b></span></div>
+---
+>       <div class="ph-split"><span>from the forward <b>${sgn(c.basis)}</b></span><span>from volatility <b>${sgn(c.vol)}</b></span><span>${e.strike} ${esc(optionText(other))} against decay <b>${c.other == null ? "–" : sgn(c.other)}</b></span></div>
+359c361
+<       <h3><b>${e.strike} ${e.side}</b> costs more than it did at this level ${oiTag(c.oi)}${e.active ? `<span class="ph-now">NOW</span>` : ""}</h3>
+---
+>       <h3><b>${e.strike} ${esc(optionText(e.side))}</b> costs more than it did at this level ${oiTag(c.oi)}${e.active ? `<span class="ph-now">NOW</span>` : ""}</h3>
+362c364
+<       <div class="ph-split"><span>from the forward <b>${sgn(c.basis)}</b></span><span>from volatility <b>${sgn(c.vol)}</b></span><span>${e.strike} ${other} against decay <b>${c.other == null ? "–" : sgn(c.other)}</b></span></div>
+---
+>       <div class="ph-split"><span>from the forward <b>${sgn(c.basis)}</b></span><span>from volatility <b>${sgn(c.vol)}</b></span><span>${e.strike} ${esc(optionText(other))} against decay <b>${c.other == null ? "–" : sgn(c.other)}</b></span></div>
+374c376
+<     return `<div class="ph-card ${e.side.toLowerCase()}${e.mode === "sat" ? " sat" : ""}"><h3><b>${e.strike} ${e.side}</b> ${e.mode === "sat" ? "dearer, index still" : "dearer than before here"} ${oiTag(c.oi)}${e.active ? `<span class="ph-now">NOW</span>` : ""}</h3>` +
+---
+>     return `<div class="ph-card ${e.side.toLowerCase()}${e.mode === "sat" ? " sat" : ""}"><h3><b>${e.strike} ${e.side === "CE" ? "CALL" : e.side === "PE" ? "PUT" : "—"}</b> ${e.mode === "sat" ? "dearer, index still" : "dearer than before here"} ${oiTag(c.oi)}${e.active ? `<span class="ph-now">NOW</span>` : ""}</h3>` +
+405c407
+<         old.map((e) => `<tr><td>${esc(e.start)}–${esc(e.last)}</td><td>${e.mode === "sat" ? "sat still" : "came back"}</td><td><b>${e.strike} ${e.side}</b></td><td>${f1(e.level)}</td><td>${f1(e.then_px)} at ${esc(e.then_t)}</td><td>${f1(e.start_px)}</td><td>${sgn(e.extra_start)} (peak ${sgn(e.extra_max)})</td><td>${e.mins} min</td><td>${e.prob_start && e.prob_start.win10 ? f1(e.prob_start.win10.p) + " %" : "–"}</td><td class="ph-oitd ${(e.cur || {}).oi || ""}">${e.oi_start ? (e.oi_start === (e.cur || {}).oi ? e.oi_start : e.oi_start + ", then " + ((e.cur || {}).oi || "–")) : "–"}</td>` +
+---
+>         old.map((e) => `<tr><td>${esc(e.start)}–${esc(e.last)}</td><td>${e.mode === "sat" ? "sat still" : "came back"}</td><td><b>${e.strike} ${esc(optionText(e.side))}</b></td><td>${f1(e.level)}</td><td>${f1(e.then_px)} at ${esc(e.then_t)}</td><td>${f1(e.start_px)}</td><td>${sgn(e.extra_start)} (peak ${sgn(e.extra_max)})</td><td>${e.mins} min</td><td>${e.prob_start && e.prob_start.win10 ? f1(e.prob_start.win10.p) + " %" : "–"}</td><td class="ph-oitd ${(e.cur || {}).oi || ""}">${e.oi_start ? (e.oi_start === (e.cur || {}).oi ? e.oi_start : e.oi_start + ", then " + ((e.cur || {}).oi || "–")) : "–"}</td>` +
+421c423
+<     return rows.map((x) => `<li class="${x.acct ? "acct" : ""}${x.held ? " held" : ""}"><b title="${esc(x.book)}">${esc(nameOf(x.book))}</b>${x.acct ? ` <span class="ag-tag">account book</span>` : ""} <span>${esc(x.how)}</span></li>`).join("");
+---
+>     return rows.map((x) => `<li class="${x.acct ? "acct" : ""}${x.held ? " held" : ""}"><b title="${esc(x.book)}">${esc(nameOf(x.book))}</b>${x.acct ? ` <span class="ag-tag">account book</span>` : ""} <span>${esc(optionText(x.how))}</span></li>`).join("");
+517c519
+<     let h = `<p class="ag-head"><b>${esc(nameOf(t.book))}</b> gave this trade${t.acct_book ? "" : " (not one of the account's own books)"} at ${esc(t.time_in)}. <span class="ag-why">${esc(t.why || "")}</span></p>`;
+---
+>     let h = `<p class="ag-head"><b>${esc(nameOf(t.book))}</b> gave this trade${t.acct_book ? "" : " (not one of the account's own books)"} at ${esc(t.time_in)}. <span class="ag-why">${esc(optionText(t.why || ""))}</span></p>`;
+520c522
+<       h += `<p class="ph-line">Sold at ${esc(t.time_out)}: <b class="${t.true_fill ? "" : t.ret_pct > 0 ? "up" : "dn"}">${sgn(t.ret_pct)} %</b>${t.true_fill ? ` at rule prices, before charges. Account <b class="${typeof t.net_rs === "number" && isFinite(t.net_rs) ? (t.net_rs > 0 ? "up" : t.net_rs < 0 ? "dn" : "") : ""}">${typeof t.net_rs === "number" && isFinite(t.net_rs) ? (Math.round(t.net_rs) < 0 ? "−" : "+") + "₹" + Math.abs(Math.round(t.net_rs)).toLocaleString("en-IN") + " after charges" : "result unknown"}</b>` : ""}. ${esc(t.reason || "")}</p>`;
+---
+>       h += `<p class="ph-line">Sold at ${esc(t.time_out)}: <b class="${t.true_fill ? "" : t.ret_pct > 0 ? "up" : "dn"}">${sgn(t.ret_pct)} %</b>${t.true_fill ? ` at signal prices, before charges. Account <b class="${typeof t.net_rs === "number" && isFinite(t.net_rs) ? (t.net_rs > 0 ? "up" : t.net_rs < 0 ? "dn" : "") : ""}">${typeof t.net_rs === "number" && isFinite(t.net_rs) ? (Math.round(t.net_rs) < 0 ? "−" : "+") + "₹" + Math.abs(Math.round(t.net_rs)).toLocaleString("en-IN") + " after charges" : "result unknown"}</b>` : ""}. ${esc(t.reason || "")}</p>`;
+828c830
+<     if (!o || o.px == null) return `${o ? esc(o.strike) + " " + esc(o.side) : "–"}: no reading`;
+---
+>     if (!o || o.px == null) return `${o ? esc(o.strike) + " " + esc(optionText(o.side)) : "–"}: no reading`;
+830c832
+<     return (o.want != null && o.want !== o.strike ? `(${o.want} has no figures from yesterday) ` : "") + `${o.strike} ${o.side} ${tcN(o.px, 1)} is ${Math.abs(g).toFixed(1)} % ${g >= 0 ? "over" : "under"} its line ${tcN(o.line, 1)}` +
+---
+>     return (o.want != null && o.want !== o.strike ? `(${o.want} has no figures from yesterday) ` : "") + `${o.strike} ${esc(optionText(o.side))} ${tcN(o.px, 1)} is ${Math.abs(g).toFixed(1)} % ${g >= 0 ? "over" : "under"} its line ${tcN(o.line, 1)}` +

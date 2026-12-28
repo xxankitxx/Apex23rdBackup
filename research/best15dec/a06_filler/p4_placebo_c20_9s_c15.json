@@ -1,0 +1,251 @@
+{
+ "book": "c20_9s",
+ "window": "c15",
+ "real": {
+  "x_vs_BG": 2.18,
+  "fill": {
+   "trades": 10,
+   "lost": 5,
+   "big_wins_20pct": 1,
+   "big_losses_20pct": 0,
+   "sum_pct": 71.6,
+   "days": 9
+  }
+ },
+ "window_days": 12,
+ "window_minutes_total": 300,
+ "placebo": [
+  {
+   "seed": 0,
+   "x_vs_BG": 1.18,
+   "trades": 1,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 1,
+   "x_vs_BG": 0.982,
+   "trades": 2,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 2,
+   "x_vs_BG": 1.324,
+   "trades": 3,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 3,
+   "x_vs_BG": 1.051,
+   "trades": 1,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 4,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 5,
+   "x_vs_BG": 1.079,
+   "trades": 3,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 6,
+   "x_vs_BG": 0.61,
+   "trades": 3,
+   "lost": 2,
+   "big_wins": 0
+  },
+  {
+   "seed": 7,
+   "x_vs_BG": 1.611,
+   "trades": 2,
+   "lost": 1,
+   "big_wins": 1
+  },
+  {
+   "seed": 8,
+   "x_vs_BG": 1.714,
+   "trades": 1,
+   "lost": 0,
+   "big_wins": 1
+  },
+  {
+   "seed": 9,
+   "x_vs_BG": 0.934,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 10,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 11,
+   "x_vs_BG": 0.94,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 12,
+   "x_vs_BG": 0.934,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 13,
+   "x_vs_BG": 0.934,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 14,
+   "x_vs_BG": 0.936,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 15,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 16,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 17,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 18,
+   "x_vs_BG": 0.572,
+   "trades": 2,
+   "lost": 2,
+   "big_wins": 0
+  },
+  {
+   "seed": 19,
+   "x_vs_BG": 0.865,
+   "trades": 2,
+   "lost": 2,
+   "big_wins": 0
+  },
+  {
+   "seed": 20,
+   "x_vs_BG": 0.978,
+   "trades": 3,
+   "lost": 2,
+   "big_wins": 0
+  },
+  {
+   "seed": 21,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 22,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 23,
+   "x_vs_BG": 0.982,
+   "trades": 2,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 24,
+   "x_vs_BG": 0.984,
+   "trades": 2,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 25,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 26,
+   "x_vs_BG": 1.0,
+   "trades": 0,
+   "lost": 0,
+   "big_wins": 0
+  },
+  {
+   "seed": 27,
+   "x_vs_BG": 0.865,
+   "trades": 2,
+   "lost": 2,
+   "big_wins": 0
+  },
+  {
+   "seed": 28,
+   "x_vs_BG": 0.94,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  },
+  {
+   "seed": 29,
+   "x_vs_BG": 0.934,
+   "trades": 1,
+   "lost": 1,
+   "big_wins": 0
+  }
+ ],
+ "paper_inside_window": {
+  "trades": 10,
+  "lost": 5,
+  "big_wins_20pct": 1,
+  "avg_pct": 7.16
+ },
+ "paper_outside_window": {
+  "trades": 184,
+  "lost": 94,
+  "big_wins_20pct": 27,
+  "avg_pct": 5.1
+ },
+ "placebo_summary": {
+  "runs": 30,
+  "median_x": 0.99,
+  "best_x": 1.714,
+  "share_above_1": 0.2,
+  "runs_at_or_above_real": 0,
+  "trades_total": 36,
+  "lost_total": 22,
+  "big_wins_total": 2
+ }
+}

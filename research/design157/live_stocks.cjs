@@ -37,13 +37,16 @@ assert.match(call.items.join('|'),/Sectors \(bp\) · bank \+10 · it -5/);
 assert.doesNotMatch(call.items.join('|'),/OUTSIDE/);
 const put=read(packet,'PE');
 match(put.value,-call.value);
-assert.match(put.detail,/B leads support/);
+// docs/183 H-07: "leads" is kept for a shown time order. The largest
+// supporter is called that. The old wording must be gone, not merely allowed.
+assert.match(put.detail,/B is the largest support \(\+5 bp\)/);
+assert.doesNotMatch(put.detail+call.detail,/leads|Leaders/);
 assert.match(put.detail,/A is the largest drag/);
 assert.match(put.items.join('|'),/Support \(bp\) · B \+5/);
 assert.match(put.items.join('|'),/Against \(bp\) · A -10/);
 assert.deepEqual(read(packet,'CE'),call);
 assert.equal(JSON.stringify(packet),initial);
-const partial=read(frame(60,[A(100.05),B(99,{age_s:5.1})]),'CE');
+const partial=read(frame(60,[A(100.05),B(99,{age_s:10.1})]),'CE');
 match(partial.value,50);
 match(partial.quality,.06);
 assert.match(partial.items.join('|'),/1 stale/);
@@ -52,7 +55,7 @@ const unchanged=read(frame(60,[A(),B()]),'CE');
 match(unchanged.value,0); match(unchanged.quality,.09);
 assert.match(unchanged.items.join('|'),/Unchanged · A, B/);
 
-for (const age_s of [-1,NaN,Infinity,null,undefined,5.001,'1']) {
+for (const age_s of [-1,NaN,Infinity,null,undefined,10.001,'1']) {
   warm();
   none(read(frame(60,[A(101,{age_s})]),'CE'));
   warm([A(101,{age_s})]);
@@ -80,10 +83,37 @@ assert.doesNotMatch(read(frame(60,[A(100.08)]),'CE').items.join('|'),/pts/);
 
 // No reading can use information from after its reference time.
 warm();
+const causalEndpoint=read(frame(60,[A(100.1),B(101)]),'CE');
+match(causalEndpoint.value,100);
+warm();
+read(frame(0.75,[A(119),B(120)]),'CE');
+// The later quote must neither replace the exact endpoint nor erase it.
+assert.deepEqual(read(frame(60,[A(100.1),B(101)]),'CE'),causalEndpoint);
+read.reset();
 read(frame(0.75,[A(119),B(120)]),'CE');
 none(read(frame(60,[A(100.1),B(101)]),'CE'));
 warm();
-none(read(frame(62.01,[A()]),'CE'));
+none(read(frame(70.01,[A()]),'CE')); // an endpoint may be ten seconds old by its own stamp (was two)
+// The precise rule, both ends (docs/183 E-02). A price is usable while its own
+// stamp is at most 10 s old: now, and at the moment the earlier end stands for.
+warm();
+const tenOld=read(frame(60,[A(101,{age_s:10})]),'CE');
+match(tenOld.value,100);match(tenOld.quality,.06);
+assert.match(tenOld.items.join('|'),/A price may be up to 10s old by its own stamp/);
+warm();
+none(read(frame(60,[A(101,{age_s:10.001})]),'CE'));
+warm([A(100,{age_s:0})]);
+match(read(frame(70,[A(101,{age_s:0})]),'CE').value,100);       // the earlier end is exactly 10 s before its target
+warm([A(100,{age_s:0})]);
+none(read(frame(70.001,[A(101,{age_s:0})]),'CE'));
+warm([A(100,{age_s:.1})]);
+none(read(frame(70,[A(101,{age_s:0})]),'CE'));                  // 10.1 s by its own stamp, whatever the publication time
+// An interruption erases nothing but no main-feed quote pairs across it.
+// Only a reset (new day, mode, expiry, backwards clock) empties the history.
+warm();
+read.interrupt();
+none(read(frame(60,[A(101)]),'CE'));
+match(read(frame(120,[A(102)]),'CE').quality,.06);              // numeric again at the first pair made after it
 warm();
 none(read(frame(60,[A()],{mode:'sim'}),'CE'));
 warm();

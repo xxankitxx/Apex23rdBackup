@@ -1,0 +1,203 @@
+===== taped30 30 sessions
+apex_edge              n    72 avg +3.82 lost   32 losing days   8 day avg  +8.86 | expiry +8.27 (16) other +2.55
+edge_gate_only         n    73 avg +0.95 lost   35 losing days  14 day avg  +2.38 | expiry +3.44 (17) other +0.19
+edge_gate_trail        n    73 avg +1.48 lost   37 losing days  14 day avg  +3.34 | expiry +3.44 (17) other +0.89
+edge_bracket_only      n   199 avg +1.73 lost  109 losing days  14 day avg  +9.11 | expiry +3.03 (115) other -0.05
+edge_breakout          n   179 avg +0.75 lost   99 losing days  14 day avg  +4.13 | expiry +8.27 (16) other +0.01
+spot_pb45              n   107 avg -1.74 lost   55 losing days  20 day avg  -7.31 | expiry +1.01 (26) other -2.63
+spot_dc12_t12          n   558 avg -0.06 lost  372 losing days  20 day avg  -0.89 | expiry +2.11 (110) other -0.60
+spot_dc12_t12_first    n  1087 avg -0.40 lost  713 losing days  23 day avg -17.14 | expiry +0.55 (217) other -0.64
+spot_dual              n   191 avg +0.10 lost  114 losing days  20 day avg  +0.32 | expiry +2.11 (110) other -2.63
+lvl_trail              n   194 avg +0.05 lost  121 losing days  21 day avg  -1.82 | expiry +1.13 (113) other -1.46
+A|full|spot_pb45             avg -1.74->+0.53 n 107->123 lost 55->67 losing days 20->16 | day gain +8.03 (+0.7 to +15.3) odd +7.28 even +8.78 no-best-day +6.32 | sum of trades +252 odd +129 even +123 | changed 224 on 30 d, winners lost 14, losers gone 10
+A|full60|spot_pb45           avg -1.74->-0.07 n 107->116 lost 55->73 losing days 20->18 | day gain +5.77 (-1.7 to +13.4) odd +4.00 even +7.55 no-best-day +3.98 | sum of trades +179 odd +76 even +103 | changed 213 on 30 d, winners lost 16, losers gone 3
+A|clock30|spot_pb45          avg -1.74->-0.51 n 107->122 lost 55->58 losing days 20->17 | day gain +3.04 (-1.7 to +7.5) odd +0.25 even +5.83 no-best-day +2.06 | sum of trades +124 odd +27 even +96 | changed 93 on 24 d, winners lost 5, losers gone 9
+B|bracket|spot_dc12_t12      avg -0.06->+0.63 n 558->384 lost 372->221 losing days 20->17 | day gain +5.25 (-9.6 to +20.2) odd +12.75 even -2.25 no-best-day +1.26 | sum of trades +277 odd +211 even +66 | changed 940 on 30 d, winners lost 121, losers gone 253
+B|bracket|spot_dc12_t12_first avg -0.40->-0.08 n 1087->643 lost 713->395 losing days 23->19 | day gain +9.80 (-2.0 to +22.1) odd +20.57 even -0.97 no-best-day +7.06 | sum of trades +386 odd +408 even -21 | changed 1728 on 30 d, winners lost 296, losers gone 551
+B|bracket|spot_dual          avg +0.10->+1.57 n 191->212 lost 114->116 losing days 20->15 | day gain +8.14 (-5.4 to +21.5) odd +9.19 even +7.09 no-best-day +4.25 | sum of trades +314 odd +118 even +196 | changed 395 on 30 d, winners lost 16, losers gone 32
+B|bracket|lvl_trail          avg +0.05->+1.73 n 194->199 lost 121->109 losing days 21->14 | day gain +10.93 (+1.4 to +21.1) odd +5.79 even +16.08 no-best-day +7.18 | sum of trades +335 odd +67 even +267 | changed 305 on 29 d, winners lost 11, losers gone 35
+C|1|apex_edge                avg +3.82->+2.15 n 72->62 lost 32->31 losing days 8->14 | day gain -4.81 (-10.1 to +0.2) odd +0.76 even -10.37 no-best-day -5.97 | sum of trades -142 odd -3 even -139 | changed 96 on 24 d, winners lost 11, losers gone 9
+C|1.5|apex_edge              avg +3.82->+1.35 n 72->61 lost 32->30 losing days 8->16 | day gain -5.78 (-12.1 to +0.6) odd +2.77 even -14.33 no-best-day -7.51 | sum of trades -193 odd +14 even -207 | changed 91 on 23 d, winners lost 12, losers gone 10
+C|2|apex_edge                avg +3.82->+1.33 n 72->61 lost 32->30 losing days 8->16 | day gain -5.88 (-12.1 to +0.4) odd +2.21 even -13.96 no-best-day -7.63 | sum of trades -194 odd +5 even -199 | changed 91 on 23 d, winners lost 12, losers gone 10
+E|15|apex_edge               avg +3.82->+3.34 n 72->90 lost 32->43 losing days 8->13 | day gain +1.35 (-2.5 to +5.4) odd +5.94 even -3.24 no-best-day -0.16 | sum of trades +26 odd +66 even -40 | changed 22 on 18 d, winners lost 0, losers gone 2
+E|30|apex_edge               avg +3.82->+3.34 n 72->90 lost 32->43 losing days 8->13 | day gain +1.35 (-2.7 to +5.5) odd +5.94 even -3.24 no-best-day -0.16 | sum of trades +26 odd +66 even -40 | changed 22 on 18 d, winners lost 0, losers gone 2
+E|60|apex_edge               avg +3.82->+3.34 n 72->90 lost 32->43 losing days 8->13 | day gain +1.35 (-2.7 to +5.8) odd +5.94 even -3.24 no-best-day -0.16 | sum of trades +26 odd +66 even -40 | changed 22 on 18 d, winners lost 0, losers gone 2
+C|1|edge_bracket_only        avg +1.73->+1.65 n 199->155 lost 109->86 losing days 14->17 | day gain +6.02 (-11.9 to +27.9) odd -6.34 even +18.39 no-best-day -3.55 | sum of trades -88 odd -68 even -20 | changed 310 on 29 d, winners lost 46, losers gone 53
+C|1.5|edge_bracket_only      avg +1.73->-1.45 n 199->142 lost 109->83 losing days 14->20 | day gain -18.40 (-29.0 to -8.6) odd -13.27 even -23.53 no-best-day -20.57 | sum of trades -549 odd -125 even -424 | changed 285 on 28 d, winners lost 49, losers gone 54
+C|2|edge_bracket_only        avg +1.73->-1.06 n 199->140 lost 109->80 losing days 14->20 | day gain -17.41 (-27.5 to -7.5) odd -10.90 even -23.92 no-best-day -19.56 | sum of trades -493 odd -88 even -405 | changed 283 on 28 d, winners lost 49, losers gone 54
+E|15|edge_bracket_only       avg +1.73->+1.21 n 199->231 lost 109->132 losing days 14->19 | day gain -1.55 (-8.6 to +6.3) odd +3.32 even -6.41 no-best-day -4.40 | sum of trades -65 odd +19 even -83 | changed 98 on 19 d, winners lost 15, losers gone 18
+E|30|edge_bracket_only       avg +1.73->+1.28 n 199->232 lost 109->132 losing days 14->19 | day gain -0.40 (-8.5 to +7.3) odd +5.62 even -6.41 no-best-day -3.20 | sum of trades -46 odd +37 even -83 | changed 99 on 19 d, winners lost 15, losers gone 18
+E|60|edge_bracket_only       avg +1.73->+1.28 n 199->232 lost 109->132 losing days 14->19 | day gain -0.40 (-8.2 to +7.8) odd +5.62 even -6.41 no-best-day -3.20 | sum of trades -46 odd +37 even -83 | changed 99 on 19 d, winners lost 15, losers gone 18
+D|0.25|apex_edge             avg +3.82->+1.88 n 72->131 lost 32->69 losing days 8->14 | day gain -1.62 (-6.1 to +3.1) odd -3.12 even -0.12 no-best-day -2.94 | sum of trades -28 odd -46 even +18 | changed 63 on 20 d, winners lost 1, losers gone 1
+D|0.35|apex_edge             avg +3.82->+1.25 n 72->105 lost 32->56 losing days 8->14 | day gain -5.32 (-9.0 to -1.9) odd -5.48 even -5.16 no-best-day -6.28 | sum of trades -144 odd -79 even -65 | changed 37 on 18 d, winners lost 1, losers gone 1
+D|0.7|apex_edge              avg +3.82->+2.27 n 72->49 lost 32->26 losing days 8->12 | day gain -5.35 (-9.5 to -1.7) odd -5.32 even -5.39 no-best-day -5.96 | sum of trades -164 odd -76 even -88 | changed 23 on 17 d, winners lost 17, losers gone 6
+F|5|edge_breakout            avg +0.75->+0.32 n 179->194 lost 99->110 losing days 14->14 | day gain -2.12 (-6.2 to +1.5) odd +0.30 even -4.53 no-best-day -2.96 | sum of trades -73 odd +8 even -81 | changed 63 on 14 d, winners lost 9, losers gone 15
+F|10|edge_breakout           avg +0.75->+0.36 n 179->195 lost 99->111 losing days 14->14 | day gain -1.64 (-6.5 to +2.9) odd +2.09 even -5.37 no-best-day -2.54 | sum of trades -64 odd +41 even -105 | changed 108 on 20 d, winners lost 19, losers gone 27
+F|30|edge_breakout           avg +0.75->+0.20 n 179->202 lost 99->117 losing days 14->15 | day gain -2.64 (-8.5 to +3.0) odd -2.82 even -2.45 no-best-day -3.63 | sum of trades -95 odd -45 even -51 | changed 143 on 23 d, winners lost 25, losers gone 35
+F|5|edge_bracket_only        avg +1.73->+0.54 n 199->254 lost 109->150 losing days 14->18 | day gain -7.89 (-17.8 to +2.4) odd -4.14 even -11.64 no-best-day -10.98 | sum of trades -207 odd -29 even -178 | changed 97 on 15 d, winners lost 10, losers gone 11
+F|10|edge_bracket_only       avg +1.73->+0.48 n 199->269 lost 109->160 losing days 14->17 | day gain -7.42 (-19.6 to +4.8) odd -6.42 even -8.43 no-best-day -12.71 | sum of trades -215 odd -55 even -161 | changed 124 on 19 d, winners lost 11, losers gone 16
+F|30|edge_bracket_only       avg +1.73->+0.72 n 199->285 lost 109->167 losing days 14->18 | day gain -6.26 (-18.5 to +6.0) odd -4.39 even -8.13 no-best-day -11.51 | sum of trades -140 odd -8 even -132 | changed 152 on 26 d, winners lost 14, losers gone 19
+G|0.8|spot_pb45              avg -1.74->-1.55 n 107->116 lost 55->72 losing days 20->21 | day gain +0.45 (-6.5 to +6.9) odd -2.63 even +3.52 no-best-day -0.63 | sum of trades +7 odd -31 even +38 | changed 133 on 28 d, winners lost 11, losers gone 0
+G|0.9|spot_pb45              avg -1.74->-1.52 n 107->114 lost 55->61 losing days 20->18 | day gain +1.42 (-2.0 to +4.6) odd -2.35 even +5.18 no-best-day +0.92 | sum of trades +13 odd -54 even +67 | changed 115 on 25 d, winners lost 3, losers gone 0
+H|nolevel|edge_gate_only     avg +0.95->+0.11 n 73->71 lost 35->37 losing days 14->16 | day gain -2.16 (-3.9 to -0.5) odd -3.73 even -0.59 no-best-day -2.39 | sum of trades -61 odd -56 even -5 | changed 56 on 16 d, winners lost 5, losers gone 3
+H|nolevel|edge_gate_trail    avg +1.48->+1.28 n 73->71 lost 37->39 losing days 14->13 | day gain -0.89 (-2.7 to +0.7) odd -2.28 even +0.50 no-best-day -1.35 | sum of trades -18 odd -27 even +9 | changed 52 on 15 d, winners lost 5, losers gone 3
+random times and sides, per trade:
+   R|trail        n  1350 avg -0.39 (-0.77 to +0.01) lost 68 % 
+   R|bracket      n  1130 avg -0.29 (-0.96 to +0.39) lost 61 % 
+   R|clock30      n  1350 avg -0.38 (-0.78 to +0.02) lost 68 % 
+   R|full60       n  1065 avg -0.14 (-0.88 to +0.62) lost 63 % 
+   R|C1           n  1086 avg -0.72 (-1.43 to +0.07) lost 63 % 
+   R|C1.5         n  1010 avg -0.58 (-1.46 to +0.36) lost 59 % 
+   R|C2           n   980 avg -0.65 (-1.57 to +0.32) lost 58 % 
+   R|E15          n  1310 avg -0.06 (-0.77 to +0.59) lost 60 % added trades avg +0.80 (218)
+   R|E30          n  1310 avg -0.06 (-0.74 to +0.61) lost 60 % added trades avg +0.80 (218)
+   R|E60          n  1310 avg -0.06 (-0.77 to +0.57) lost 60 % added trades avg +0.80 (218)
+   R|F5           n  1302 avg -0.16 (-0.85 to +0.51) lost 61 % added trades avg +0.33 (204)
+   R|F10          n  1376 avg -0.30 (-0.95 to +0.36) lost 61 % added trades avg -0.32 (308)
+   R|F30          n  1521 avg -0.42 (-1.11 to +0.31) lost 62 % added trades avg -0.52 (496)
+   added trades only E|15|apex_edge           n 20 on 18 d avg +0.02 lost 13 sum +0 without best day -22
+   added trades only E|30|apex_edge           n 20 on 18 d avg +0.02 lost 13 sum +0 without best day -22
+   added trades only E|60|apex_edge           n 20 on 18 d avg +0.02 lost 13 sum +0 without best day -22
+   added trades only E|15|edge_bracket_only   n 55 on 19 d avg -0.40 lost 36 sum -22 without best day -72
+   added trades only E|30|edge_bracket_only   n 56 on 19 d avg -0.06 lost 36 sum -3 without best day -54
+   added trades only E|60|edge_bracket_only   n 56 on 19 d avg -0.06 lost 36 sum -3 without best day -54
+   added trades only F|5|edge_breakout        n 24 on 14 d avg -2.90 lost 17 sum -70 without best day -89
+   added trades only F|10|edge_breakout       n 41 on 20 d avg -0.71 lost 26 sum -29 without best day -59
+   added trades only F|30|edge_breakout       n 55 on 23 d avg -1.46 lost 37 sum -80 without best day -110
+   added trades only F|5|edge_bracket_only    n 59 on 15 d avg -1.61 lost 40 sum -95 without best day -153
+   added trades only F|10|edge_bracket_only   n 78 on 19 d avg -1.23 lost 52 sum -96 without best day -164
+   added trades only F|30|edge_bracket_only   n 97 on 26 d avg -0.07 lost 60 sum -7 without best day -74
+===== early16 16 sessions
+apex_edge              n    54 avg +2.29 lost   27 losing days   6 day avg  +7.06 | expiry +0.86 (8) other +2.54
+edge_gate_only         n    46 avg +3.70 lost   18 losing days   6 day avg +14.43 | expiry +5.90 (5) other +3.43
+edge_gate_trail        n    50 avg +4.42 lost   21 losing days   6 day avg +15.35 | expiry +5.90 (5) other +4.25
+edge_bracket_only      n   132 avg +1.48 lost   75 losing days   5 day avg  +9.29 | expiry +0.42 (71) other +2.70
+edge_breakout          n   102 avg -0.20 lost   65 losing days  10 day avg  -4.35 | expiry +0.86 (8) other -0.29
+spot_pb45              n    68 avg +1.54 lost   30 losing days   8 day avg  +9.75 | expiry -6.60 (18) other +4.47
+spot_dc12_t12          n   295 avg +0.26 lost  180 losing days  11 day avg  +5.71 | expiry +1.35 (66) other -0.05
+spot_dc12_t12_first    n   637 avg -0.14 lost  409 losing days  12 day avg  -4.34 | expiry +0.72 (145) other -0.39
+spot_dual              n   116 avg +2.70 lost   60 losing days   7 day avg +20.39 | expiry +1.35 (66) other +4.47
+lvl_trail              n   127 avg +2.51 lost   64 losing days   5 day avg +22.08 | expiry +1.21 (67) other +3.97
+A|full|spot_pb45             avg +1.54->+0.36 n 68->91 lost 30->53 losing days 8->8 | day gain -8.31 (-29.0 to +11.5) odd -11.47 even -5.15 no-best-day -13.18 | sum of trades -72 odd -83 even +11 | changed 159 on 16 d, winners lost 11, losers gone 4
+A|full60|spot_pb45           avg +1.54->+0.34 n 68->84 lost 30->50 losing days 8->8 | day gain -9.12 (-29.2 to +9.2) odd -15.16 even -3.07 no-best-day -13.45 | sum of trades -76 odd -111 even +35 | changed 146 on 16 d, winners lost 9, losers gone 2
+A|clock30|spot_pb45          avg +1.54->+0.27 n 68->88 lost 30->41 losing days 8->9 | day gain -2.26 (-18.8 to +14.7) odd -3.64 even -0.88 no-best-day -9.44 | sum of trades -81 odd -47 even -35 | changed 74 on 16 d, winners lost 4, losers gone 4
+B|bracket|spot_dc12_t12      avg +0.26->-0.28 n 295->205 lost 180->130 losing days 11->8 | day gain -14.02 (-34.0 to +3.5) odd -20.95 even -7.09 no-best-day -17.54 | sum of trades -135 odd -102 even -33 | changed 500 on 16 d, winners lost 87, losers gone 123
+B|bracket|spot_dc12_t12_first avg -0.14->+0.94 n 637->358 lost 409->213 losing days 12->9 | day gain +21.38 (-4.5 to +49.6) odd -7.49 even +50.24 no-best-day +12.53 | sum of trades +426 odd +61 even +365 | changed 989 on 16 d, winners lost 171, losers gone 314
+B|bracket|spot_dual          avg +2.70->+1.40 n 116->139 lost 60->79 losing days 7->5 | day gain -11.49 (-36.4 to +10.7) odd -17.33 even -5.65 no-best-day -16.57 | sum of trades -119 odd -75 even -44 | changed 255 on 16 d, winners lost 16, losers gone 19
+B|bracket|lvl_trail          avg +2.51->+1.48 n 127->132 lost 64->75 losing days 5->5 | day gain -12.79 (-31.2 to +2.0) odd -15.89 even -9.70 no-best-day -15.52 | sum of trades -124 odd -74 even -50 | changed 203 on 16 d, winners lost 18, losers gone 18
+C|1|apex_edge                avg +2.29->-0.23 n 54->50 lost 27->27 losing days 6->6 | day gain -5.16 (-16.0 to +3.2) odd -11.01 even +0.69 no-best-day -6.73 | sum of trades -135 odd -144 even +8 | changed 72 on 14 d, winners lost 5, losers gone 6
+C|1.5|apex_edge              avg +2.29->+0.40 n 54->48 lost 27->24 losing days 6->5 | day gain -3.21 (-15.7 to +7.0) odd -7.81 even +1.38 no-best-day -6.52 | sum of trades -104 odd -117 even +12 | changed 70 on 13 d, winners lost 6, losers gone 10
+C|2|apex_edge                avg +2.29->+0.12 n 54->48 lost 27->24 losing days 6->5 | day gain -3.37 (-16.5 to +7.8) odd -8.85 even +2.12 no-best-day -6.72 | sum of trades -118 odd -121 even +3 | changed 70 on 13 d, winners lost 6, losers gone 10
+E|15|apex_edge               avg +2.29->+1.57 n 54->64 lost 27->35 losing days 6->6 | day gain -0.99 (-7.3 to +5.9) odd -4.51 even +2.54 no-best-day -4.44 | sum of trades -23 odd -34 even +11 | changed 14 on 6 d, winners lost 0, losers gone 2
+E|30|apex_edge               avg +2.29->+1.57 n 54->64 lost 27->35 losing days 6->6 | day gain -0.99 (-7.2 to +5.8) odd -4.51 even +2.54 no-best-day -4.44 | sum of trades -23 odd -34 even +11 | changed 14 on 6 d, winners lost 0, losers gone 2
+E|60|apex_edge               avg +2.29->+1.57 n 54->64 lost 27->35 losing days 6->6 | day gain -0.99 (-7.2 to +6.2) odd -4.51 even +2.54 no-best-day -4.44 | sum of trades -23 odd -34 even +11 | changed 14 on 6 d, winners lost 0, losers gone 2
+C|1|edge_bracket_only        avg +1.48->-0.03 n 132->104 lost 75->60 losing days 5->8 | day gain -13.19 (-26.9 to -0.5) odd -23.58 even -2.80 no-best-day -15.94 | sum of trades -198 odd -217 even +19 | changed 200 on 15 d, winners lost 23, losers gone 36
+C|1.5|edge_bracket_only      avg +1.48->-1.70 n 132->91 lost 75->53 losing days 5->8 | day gain -16.96 (-34.4 to -1.2) odd -25.36 even -8.57 no-best-day -21.04 | sum of trades -350 odd -253 even -97 | changed 187 on 15 d, winners lost 27, losers gone 43
+C|2|edge_bracket_only        avg +1.48->-3.62 n 132->88 lost 75->50 losing days 5->8 | day gain -20.58 (-38.6 to -2.7) odd -33.14 even -8.02 no-best-day -24.72 | sum of trades -513 odd -393 even -121 | changed 184 on 14 d, winners lost 28, losers gone 48
+E|15|edge_bracket_only       avg +1.48->+1.46 n 132->163 lost 75->94 losing days 5->7 | day gain +3.62 (-6.5 to +14.0) odd +0.32 even +6.91 no-best-day +0.47 | sum of trades +43 odd +5 even +38 | changed 73 on 12 d, winners lost 4, losers gone 17
+E|30|edge_bracket_only       avg +1.48->+1.46 n 132->163 lost 75->94 losing days 5->7 | day gain +3.62 (-7.2 to +14.0) odd +0.32 even +6.91 no-best-day +0.47 | sum of trades +43 odd +5 even +38 | changed 73 on 12 d, winners lost 4, losers gone 17
+E|60|edge_bracket_only       avg +1.48->+1.46 n 132->163 lost 75->94 losing days 5->7 | day gain +3.62 (-6.6 to +14.0) odd +0.32 even +6.91 no-best-day +0.47 | sum of trades +43 odd +5 even +38 | changed 73 on 12 d, winners lost 4, losers gone 17
+D|0.25|apex_edge             avg +2.29->+3.32 n 54->76 lost 27->37 losing days 6->6 | day gain +7.77 (+0.9 to +14.9) odd +6.87 even +8.67 no-best-day +5.06 | sum of trades +129 odd +62 even +67 | changed 24 on 10 d, winners lost 0, losers gone 1
+D|0.35|apex_edge             avg +2.29->+2.50 n 54->61 lost 27->31 losing days 6->6 | day gain +1.21 (-2.3 to +5.1) odd +1.76 even +0.65 no-best-day -0.29 | sum of trades +29 odd +20 even +8 | changed 7 on 5 d, winners lost 0, losers gone 0
+D|0.7|apex_edge              avg +2.29->+1.41 n 54->41 lost 27->21 losing days 6->7 | day gain -3.69 (-7.4 to -0.2) odd -1.67 even -5.71 no-best-day -4.65 | sum of trades -66 odd -22 even -44 | changed 15 on 9 d, winners lost 8, losers gone 6
+F|5|edge_breakout            avg -0.20->-0.40 n 102->112 lost 65->71 losing days 10->10 | day gain -1.24 (-5.4 to +3.2) odd -0.23 even -2.25 no-best-day -3.31 | sum of trades -24 odd -3 even -21 | changed 30 on 9 d, winners lost 4, losers gone 6
+F|10|edge_breakout           avg -0.20->-0.31 n 102->111 lost 65->70 losing days 10->10 | day gain -0.54 (-4.6 to +3.9) odd -1.52 even +0.43 no-best-day -2.57 | sum of trades -13 odd -17 even +4 | changed 39 on 9 d, winners lost 6, losers gone 9
+F|30|edge_breakout           avg -0.20->+0.13 n 102->111 lost 65->70 losing days 10->10 | day gain +2.77 (-3.8 to +9.7) odd +5.11 even +0.43 no-best-day +0.11 | sum of trades +35 odd +28 even +7 | changed 81 on 14 d, winners lost 13, losers gone 23
+F|5|edge_bracket_only        avg +1.48->+1.72 n 132->154 lost 75->87 losing days 5->6 | day gain +1.58 (-6.9 to +9.6) odd -2.45 even +5.60 no-best-day -0.86 | sum of trades +71 odd +31 even +40 | changed 62 on 9 d, winners lost 6, losers gone 14
+F|10|edge_bracket_only       avg +1.48->+0.81 n 132->160 lost 75->95 losing days 5->6 | day gain -4.94 (-9.6 to -0.7) odd -7.50 even -2.38 no-best-day -5.92 | sum of trades -65 odd -52 even -13 | changed 68 on 12 d, winners lost 5, losers gone 15
+F|30|edge_bracket_only       avg +1.48->+1.19 n 132->171 lost 75->100 losing days 5->5 | day gain -1.61 (-8.9 to +5.7) odd -8.10 even +4.88 no-best-day -4.33 | sum of trades +8 odd -35 even +43 | changed 105 on 13 d, winners lost 13, losers gone 20
+G|0.8|spot_pb45              avg +1.54->+2.01 n 68->84 lost 30->46 losing days 8->9 | day gain +1.32 (-11.9 to +14.3) odd -4.48 even +7.12 no-best-day -2.97 | sum of trades +65 odd +4 even +60 | changed 86 on 16 d, winners lost 5, losers gone 0
+G|0.9|spot_pb45              avg +1.54->+0.49 n 68->78 lost 30->40 losing days 8->8 | day gain -9.45 (-20.9 to +0.4) odd -14.58 even -4.32 no-best-day -11.02 | sum of trades -66 odd -69 even +3 | changed 76 on 15 d, winners lost 4, losers gone 0
+H|nolevel|edge_gate_only     avg +3.70->+7.58 n 46->42 lost 18->17 losing days 6->6 | day gain +3.87 (-12.0 to +20.4) odd +15.39 even -7.65 no-best-day -2.93 | sum of trades +148 odd +145 even +3 | changed 44 on 10 d, winners lost 4, losers gone 3
+H|nolevel|edge_gate_trail    avg +4.42->+5.27 n 50->47 lost 21->23 losing days 6->5 | day gain -0.79 (-9.4 to +6.7) odd +4.28 even -5.86 no-best-day -3.17 | sum of trades +27 odd +47 even -21 | changed 41 on 10 d, winners lost 5, losers gone 1
+random times and sides, per trade:
+   R|trail        n   723 avg -0.85 (-1.41 to -0.37) lost 69 % 
+   R|bracket      n   609 avg -0.75 (-1.89 to +0.22) lost 62 % 
+   R|clock30      n   723 avg -0.89 (-1.44 to -0.37) lost 69 % 
+   R|full60       n   583 avg -0.58 (-1.61 to +0.36) lost 64 % 
+   R|C1           n   583 avg -1.00 (-2.13 to +0.13) lost 62 % 
+   R|C1.5         n   547 avg -0.59 (-2.02 to +0.81) lost 57 % 
+   R|C2           n   526 avg -0.40 (-1.88 to +0.90) lost 55 % 
+   R|E15          n   716 avg -0.44 (-1.54 to +0.69) lost 61 % added trades avg +0.94 (131)
+   R|E30          n   717 avg -0.46 (-1.57 to +0.69) lost 61 % added trades avg +0.83 (132)
+   R|E60          n   717 avg -0.46 (-1.57 to +0.68) lost 61 % added trades avg +0.83 (132)
+   R|F5           n   722 avg -0.26 (-1.39 to +0.81) lost 61 % added trades avg +1.20 (131)
+   R|F10          n   775 avg -0.02 (-0.97 to +0.97) lost 60 % added trades avg +1.81 (199)
+   R|F30          n   844 avg -0.14 (-1.17 to +0.83) lost 61 % added trades avg +0.69 (296)
+   added trades only E|15|apex_edge           n 12 on 6 d avg -4.06 lost 10 sum -49 without best day -82
+   added trades only E|30|apex_edge           n 12 on 6 d avg -4.06 lost 10 sum -49 without best day -82
+   added trades only E|60|apex_edge           n 12 on 6 d avg -4.06 lost 10 sum -49 without best day -82
+   added trades only E|15|edge_bracket_only   n 43 on 12 d avg -1.85 lost 31 sum -79 without best day -113
+   added trades only E|30|edge_bracket_only   n 43 on 12 d avg -1.85 lost 31 sum -79 without best day -113
+   added trades only E|60|edge_bracket_only   n 43 on 12 d avg -1.85 lost 31 sum -79 without best day -113
+   added trades only F|5|edge_breakout        n 15 on 9 d avg +0.04 lost 9 sum +1 without best day -27
+   added trades only F|10|edge_breakout       n 18 on 9 d avg +0.09 lost 11 sum +2 without best day -18
+   added trades only F|30|edge_breakout       n 32 on 14 d avg +0.64 lost 20 sum +20 without best day +3
+   added trades only F|5|edge_bracket_only    n 28 on 9 d avg -1.75 lost 20 sum -49 without best day -76
+   added trades only F|10|edge_bracket_only   n 38 on 12 d avg -4.37 lost 30 sum -166 without best day -176
+   added trades only F|30|edge_bracket_only   n 55 on 13 d avg -2.06 lost 39 sum -113 without best day -153
+===== twoyear 471 sessions
+apex_edge              n   951 avg -0.71 lost  591 losing days 236 day avg  -1.27 | expiry -0.10 (198) other -0.86
+edge_gate_only         n   953 avg -0.88 lost  493 losing days 228 day avg  -1.60 | expiry -0.35 (215) other -1.04
+edge_gate_trail        n   984 avg -0.67 lost  580 losing days 247 day avg  -1.36 | expiry -0.08 (217) other -0.84
+edge_bracket_only      n  2464 avg -1.02 lost 1596 losing days 275 day avg  -4.76 | expiry -1.13 (1459) other -0.86
+edge_breakout          n  2483 avg -1.22 lost 1585 losing days 299 day avg  -6.38 | expiry -0.10 (198) other -1.32
+spot_pb45              n  1292 avg +0.04 lost  627 losing days 236 day avg  +0.24 | expiry +1.15 (298) other -0.30
+spot_dc12_t12          n  7454 avg -0.51 lost 5086 losing days 332 day avg  -7.67 | expiry -0.21 (1504) other -0.59
+spot_dual              n  2498 avg -0.24 lost 1515 losing days 255 day avg  -1.09 | expiry -0.21 (1504) other -0.30
+A|full|spot_pb45             avg +0.04->-0.86 n 1292->1540 lost 627->947 losing days 236->261 | day gain -2.99 (-6.2 to -0.1) odd -2.25 even -3.74 no-best-day -3.23 | sum of trades -1366 odd -524 even -842 | changed 2762 on 415 d, winners lost 248, losers gone 89
+A|full60|spot_pb45           avg +0.04->-1.26 n 1292->1460 lost 627->961 losing days 236->269 | day gain -4.18 (-7.0 to -1.4) odd -4.22 even -4.15 no-best-day -4.42 | sum of trades -1888 odd -994 even -894 | changed 2656 on 415 d, winners lost 258, losers gone 55
+A|clock30|spot_pb45          avg +0.04->-0.16 n 1292->1504 lost 627->775 losing days 236->239 | day gain -0.94 (-3.2 to +1.2) odd -0.21 even -1.66 no-best-day -1.16 | sum of trades -289 odd -7 even -282 | changed 1444 on 350 d, winners lost 104, losers gone 84
+B|bracket|spot_dc12_t12      avg -0.51->-1.04 n 7454->5140 lost 5086->3282 losing days 332->333 | day gain -3.39 (-6.3 to -0.4) odd -3.99 even -2.78 no-best-day -3.81 | sum of trades -1547 odd -537 even -1010 | changed 12412 on 471 d, winners lost 1576, losers gone 3080
+B|bracket|spot_dual          avg -0.24->-0.99 n 2498->2675 lost 1515->1719 losing days 255->280 | day gain -3.95 (-6.6 to -1.1) odd -6.51 even -1.38 no-best-day -4.37 | sum of trades -2055 odd -1360 even -695 | changed 4931 on 428 d, winners lost 369, losers gone 386
+C|1|apex_edge                avg -0.71->-0.40 n 951->873 lost 591->501 losing days 236->219 | day gain +0.82 (-0.6 to +2.2) odd +0.12 even +1.53 no-best-day +0.59 | sum of trades +325 odd -139 even +465 | changed 1344 on 323 d, winners lost 64, losers gone 131
+C|1.5|apex_edge              avg -0.71->-0.31 n 951->844 lost 591->462 losing days 236->215 | day gain +1.09 (-0.5 to +2.7) odd +0.47 even +1.71 no-best-day +0.86 | sum of trades +407 odd -111 even +518 | changed 1357 on 326 d, winners lost 71, losers gone 166
+C|2|apex_edge                avg -0.71->-0.11 n 951->839 lost 591->452 losing days 236->216 | day gain +1.47 (-0.1 to +3.1) odd +0.81 even +2.13 no-best-day +1.23 | sum of trades +583 odd -15 even +598 | changed 1376 on 326 d, winners lost 76, losers gone 181
+E|15|apex_edge               avg -0.71->-0.63 n 951->1071 lost 591->668 losing days 236->243 | day gain +0.05 (-0.6 to +0.8) odd +0.67 even -0.57 no-best-day -0.09 | sum of trades -2 odd +98 even -100 | changed 200 on 114 d, winners lost 15, losers gone 25
+E|30|apex_edge               avg -0.71->-0.61 n 951->1072 lost 591->668 losing days 236->243 | day gain +0.10 (-0.5 to +0.8) odd +0.77 even -0.57 no-best-day -0.04 | sum of trades +17 odd +117 even -100 | changed 201 on 115 d, winners lost 15, losers gone 25
+E|60|apex_edge               avg -0.71->-0.59 n 951->1073 lost 591->668 losing days 236->243 | day gain +0.17 (-0.5 to +0.8) odd +0.77 even -0.43 no-best-day +0.03 | sum of trades +39 odd +117 even -78 | changed 202 on 115 d, winners lost 15, losers gone 25
+C|1|edge_bracket_only        avg -1.02->-1.22 n 2464->1914 lost 1596->1147 losing days 275->267 | day gain -0.51 (-2.7 to +1.7) odd +1.10 even -2.13 no-best-day -0.94 | sum of trades +179 odd +457 even -278 | changed 3648 on 376 d, winners lost 342, losers gone 701
+C|1.5|edge_bracket_only      avg -1.02->-1.16 n 2464->1790 lost 1596->1027 losing days 275->262 | day gain +0.60 (-2.4 to +3.9) odd +4.88 even -3.69 no-best-day -0.31 | sum of trades +435 odd +1049 even -614 | changed 3546 on 378 d, winners lost 371, losers gone 801
+C|2|edge_bracket_only        avg -1.02->-1.16 n 2464->1756 lost 1596->1001 losing days 275->267 | day gain +0.76 (-2.2 to +4.0) odd +5.38 even -3.87 no-best-day -0.14 | sum of trades +482 odd +1185 even -703 | changed 3562 on 379 d, winners lost 393, losers gone 831
+E|15|edge_bracket_only       avg -1.02->-0.61 n 2464->2793 lost 1596->1778 losing days 275->275 | day gain +2.02 (+0.5 to +3.7) odd +4.38 even -0.34 no-best-day +1.62 | sum of trades +810 odd +709 even +100 | changed 923 on 206 d, winners lost 90, losers gone 207
+E|30|edge_bracket_only       avg -1.02->-0.60 n 2464->2797 lost 1596->1779 losing days 275->275 | day gain +2.14 (+0.6 to +3.8) odd +4.52 even -0.25 no-best-day +1.74 | sum of trades +847 odd +736 even +111 | changed 933 on 207 d, winners lost 91, losers gone 209
+E|60|edge_bracket_only       avg -1.02->-0.59 n 2464->2799 lost 1596->1780 losing days 275->275 | day gain +2.18 (+0.6 to +3.9) odd +4.52 even -0.16 no-best-day +1.79 | sum of trades +862 odd +736 even +125 | changed 935 on 208 d, winners lost 91, losers gone 209
+D|0.25|apex_edge             avg -0.71->-1.05 n 951->1552 lost 591->991 losing days 236->260 | day gain -2.21 (-3.3 to -1.1) odd -1.58 even -2.85 no-best-day -2.38 | sum of trades -959 odd -219 even -740 | changed 633 on 217 d, winners lost 8, losers gone 8
+D|0.35|apex_edge             avg -0.71->-0.65 n 951->1248 lost 591->775 losing days 236->250 | day gain -0.52 (-1.3 to +0.2) odd -0.10 even -0.95 no-best-day -0.70 | sum of trades -138 odd +82 even -220 | changed 323 on 164 d, winners lost 5, losers gone 8
+D|0.7|apex_edge              avg -0.71->-1.04 n 951->701 lost 591->447 losing days 236->212 | day gain -0.04 (-0.7 to +0.7) odd -0.31 even +0.23 no-best-day -0.12 | sum of trades -59 odd -93 even +34 | changed 280 on 171 d, winners lost 112, losers gone 153
+F|5|edge_breakout            avg -1.22->-1.12 n 2483->2730 lost 1585->1740 losing days 299->290 | day gain -0.19 (-1.1 to +0.8) odd +1.39 even -1.78 no-best-day -0.35 | sum of trades -21 odd +477 even -498 | changed 979 on 217 d, winners lost 128, losers gone 238
+F|10|edge_breakout           avg -1.22->-1.06 n 2483->2852 lost 1585->1817 losing days 299->285 | day gain -0.05 (-1.4 to +1.3) odd +1.06 even -1.18 no-best-day -0.35 | sum of trades +6 odd +404 even -398 | changed 1501 on 288 d, winners lost 198, losers gone 368
+F|30|edge_breakout           avg -1.22->-1.14 n 2483->2976 lost 1585->1908 losing days 299->285 | day gain -0.62 (-2.2 to +0.9) odd -0.83 even -0.41 no-best-day -0.92 | sum of trades -350 odd -100 even -250 | changed 2157 on 339 d, winners lost 300, losers gone 532
+F|5|edge_bracket_only        avg -1.02->-0.76 n 2464->3153 lost 1596->2045 losing days 275->265 | day gain -0.22 (-1.6 to +1.1) odd +1.49 even -1.93 no-best-day -0.56 | sum of trades +109 odd +310 even -201 | changed 1295 on 198 d, winners lost 98, losers gone 205
+F|10|edge_bracket_only       avg -1.02->-0.64 n 2464->3360 lost 1596->2160 losing days 275->256 | day gain +0.70 (-1.2 to +2.7) odd +3.25 even -1.86 no-best-day +0.09 | sum of trades +353 odd +664 even -311 | changed 1714 on 270 d, winners lost 136, losers gone 273
+F|30|edge_bracket_only       avg -1.02->-0.61 n 2464->3621 lost 1596->2314 losing days 275->256 | day gain +0.33 (-1.6 to +2.3) odd +4.75 even -4.10 no-best-day -0.27 | sum of trades +305 odd +1032 even -727 | changed 2205 on 346 d, winners lost 186, losers gone 338
+G|0.8|spot_pb45              avg +0.04->-0.60 n 1292->1460 lost 627->903 losing days 236->258 | day gain -1.63 (-3.8 to +0.4) odd -1.75 even -1.51 no-best-day -1.79 | sum of trades -931 odd -481 even -450 | changed 1704 on 364 d, winners lost 155, losers gone 9
+G|0.9|spot_pb45              avg +0.04->-0.20 n 1292->1367 lost 627->739 losing days 236->254 | day gain -0.28 (-1.6 to +1.0) odd -0.74 even +0.19 no-best-day -0.43 | sum of trades -319 odd -273 even -46 | changed 1385 on 337 d, winners lost 66, losers gone 6
+H|nolevel|edge_gate_only     avg -0.88->-0.55 n 953->890 lost 493->498 losing days 228->229 | day gain +0.88 (-0.5 to +2.4) odd +0.62 even +1.15 no-best-day +0.57 | sum of trades +348 odd +45 even +303 | changed 805 on 249 d, winners lost 106, losers gone 72
+H|nolevel|edge_gate_trail    avg -0.67->-0.97 n 984->951 lost 580->635 losing days 247->252 | day gain -0.40 (-1.4 to +0.6) odd -1.17 even +0.37 no-best-day -0.54 | sum of trades -263 odd -351 even +88 | changed 709 on 230 d, winners lost 112, losers gone 42
+random times and sides, per trade:
+   R|trail        n  5106 avg -0.53 (-0.72 to -0.33) lost 66 % 
+   R|bracket      n  4227 avg -0.41 (-0.73 to -0.10) lost 60 % 
+   R|clock30      n  5109 avg -0.54 (-0.72 to -0.36) lost 66 % 
+   R|full60       n  3916 avg -0.44 (-0.83 to -0.06) lost 63 % 
+   R|C1           n  4059 avg -0.91 (-1.33 to -0.51) lost 59 % 
+   R|C1.5         n  3828 avg -0.81 (-1.26 to -0.35) lost 56 % 
+   R|C2           n  3743 avg -0.75 (-1.21 to -0.28) lost 55 % 
+   R|E15          n  4818 avg -0.44 (-0.73 to -0.14) lost 60 % added trades avg -0.41 (685)
+   R|E30          n  4823 avg -0.45 (-0.75 to -0.16) lost 60 % added trades avg -0.47 (690)
+   R|E60          n  4824 avg -0.45 (-0.75 to -0.14) lost 60 % added trades avg -0.49 (691)
+   R|F5           n  4741 avg -0.34 (-0.64 to -0.05) lost 60 % added trades avg +0.48 (618)
+   R|F10          n  5055 avg -0.33 (-0.62 to -0.04) lost 60 % added trades avg +0.02 (1011)
+   R|F30          n  5596 avg -0.34 (-0.61 to -0.05) lost 60 % added trades avg -0.12 (1721)
+   added trades only E|15|apex_edge           n 140 on 114 d avg -0.39 lost 91 sum -55 without best day -96
+   added trades only E|30|apex_edge           n 141 on 115 d avg -0.25 lost 91 sum -35 without best day -77
+   added trades only E|60|apex_edge           n 142 on 115 d avg -0.10 lost 91 sum -14 without best day -55
+   added trades only E|15|edge_bracket_only   n 503 on 206 d avg +0.28 lost 313 sum +142 without best day +67
+   added trades only E|30|edge_bracket_only   n 510 on 207 d avg +0.35 lost 316 sum +178 without best day +102
+   added trades only E|60|edge_bracket_only   n 512 on 208 d avg +0.37 lost 317 sum +192 without best day +116
+   added trades only F|5|edge_breakout        n 386 on 217 d avg -0.82 lost 246 sum -318 without best day -376
+   added trades only F|10|edge_breakout       n 618 on 288 d avg -1.09 lost 401 sum -671 without best day -726
+   added trades only F|30|edge_breakout       n 911 on 339 d avg -1.13 lost 587 sum -1030 without best day -1115
+   added trades only F|5|edge_bracket_only    n 769 on 198 d avg +0.01 lost 498 sum +6 without best day -93
+   added trades only F|10|edge_bracket_only   n 1036 on 270 d avg +0.14 lost 658 sum +143 without best day +11
+   added trades only F|30|edge_bracket_only   n 1348 on 346 d avg +0.30 lost 833 sum +411 without best day +278

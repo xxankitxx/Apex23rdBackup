@@ -1,0 +1,79 @@
+ALL BOOKS, distinct buys, own exits; then random buys with 10-min sale and 12-pt trail
+== last30 expiry
+unexplained rise -99 to -2 n  1187 days  6 lost 53% avg -0.29 (-0.69 to +0.15) | rnd10                    n  3700 days  6 lost 56% avg -0.73 (-1.71 to +0.40) | rndTr                    n  3700 days  6 lost 65% avg -1.95 (-2.82 to -1.10)
+unexplained rise -2 to 0 n  1349 days  6 lost 55% avg +0.37 (-0.17 to +1.01) | rnd10                    n  2702 days  6 lost 54% avg +0.42 (-0.11 to +0.90) | rndTr                    n  2702 days  6 lost 60% avg -0.06 (-1.23 to +1.24)
+unexplained rise 0 to 2  n  1297 days  6 lost 55% avg -0.15 (-0.66 to +0.35) | rnd10                    n  2514 days  6 lost 56% avg -1.29 (-2.11 to -0.47) | rndTr                    n  2514 days  6 lost 62% avg -1.06 (-2.62 to +0.53)
+unexplained rise 2 to 4  n   709 days  6 lost 53% avg +0.22 (-1.07 to +1.57) | rnd10                    n  1627 days  6 lost 56% avg -1.59 (-2.47 to -0.83) | rndTr                    n  1627 days  6 lost 62% avg -1.24 (-2.36 to -0.21)
+unexplained rise 4 to 6  n   327 days  6 lost 53% avg -1.29 (-2.47 to -0.04) | rnd10                    n   722 days  6 lost 57% avg -0.43 (-2.84 to +2.14) | rndTr                    n   722 days  6 lost 56% avg +0.31 (-0.73 to +1.41)
+unexplained rise 6 to 99 n   261 days  6 lost 56% avg -1.89 (-2.63 to -1.14) | rnd10                    n   668 days  6 lost 54% avg +0.80 (-3.80 to +5.66) | rndTr                    n   668 days  6 lost 58% avg -0.95 (-4.44 to +1.82)
+spread 0 to 0.15         n   465 days  6 lost 57% avg -0.63 (-1.28 to +0.11) | rnd10                    n  1024 days  6 lost 57% avg -1.33 (-3.33 to +0.47) | rndTr                    n  1024 days  6 lost 63% avg -1.05 (-2.67 to +0.65)
+spread 0.15 to 0.25      n  1915 days  6 lost 53% avg +0.42 (+0.01 to +0.95) | rnd10                    n  4147 days  6 lost 55% avg -0.94 (-1.41 to -0.45) | rndTr                    n  4147 days  6 lost 61% avg -0.74 (-1.86 to +0.46)
+spread 0.25 to 0.4       n  2693 days  6 lost 55% avg -0.39 (-0.78 to +0.04) | rnd10                    n  6417 days  6 lost 55% avg -0.59 (-1.13 to -0.04) | rndTr                    n  6417 days  6 lost 62% avg -1.25 (-2.13 to -0.27)
+spread 0.4 to 9          n    56 days  5 lost 62% avg -4.62 (-9.31 to -0.84) | rnd10                    n   345 days  6 lost 51% avg +5.23 (-4.78 to +12.48) | rndTr                    n   345 days  6 lost 61% avg -0.86 (-9.67 to +5.27)
+== last30 normal
+unexplained rise -99 to -2 n   945 days 24 lost 55% avg -0.29 (-0.55 to -0.01) | rnd10                    n  2989 days 24 lost 52% avg -0.43 (-0.77 to -0.12) | rndTr                    n  2989 days 24 lost 64% avg -0.92 (-1.11 to -0.73)
+unexplained rise -2 to 0 n  6768 days 24 lost 59% avg -0.57 (-0.69 to -0.45) | rnd10                    n 21717 days 24 lost 55% avg -0.56 (-0.65 to -0.46) | rndTr                    n 21717 days 24 lost 62% avg -0.68 (-0.82 to -0.55)
+unexplained rise 0 to 2  n  7175 days 24 lost 60% avg -0.68 (-0.79 to -0.57) | rnd10                    n 20236 days 24 lost 55% avg -0.66 (-0.76 to -0.57) | rndTr                    n 20236 days 24 lost 62% avg -0.74 (-0.89 to -0.60)
+unexplained rise 2 to 4  n  1015 days 24 lost 60% avg -0.91 (-1.39 to -0.35) | rnd10                    n  2453 days 24 lost 54% avg -0.56 (-0.98 to -0.04) | rndTr                    n  2453 days 24 lost 60% avg -0.69 (-0.96 to -0.40)
+unexplained rise 4 to 6  n   114 days 16 lost 50% avg +0.01 (-1.42 to +1.51) | rnd10                    n   150 days 19 lost 63% avg -2.24 (-4.08 to -0.31) | rndTr                    n   150 days 19 lost 61% avg -0.88 (-2.17 to +0.50)
+unexplained rise 6 to 99 n    32 days  9 lost 56% avg -1.03 (-3.37 to +1.49) | rnd10                    n    24 days  9 lost 58% avg -0.35 (-6.43 to +4.58) | rndTr                    n    24 days  9 lost 71% avg -1.08 (-4.11 to +2.85)
+spread 0 to 0.15         n  2185 days 24 lost 58% avg -0.51 (-0.69 to -0.34) | rnd10                    n  5913 days 24 lost 53% avg -0.35 (-0.53 to -0.15) | rndTr                    n  5913 days 24 lost 60% avg -0.44 (-0.61 to -0.27)
+spread 0.15 to 0.25      n  9897 days 24 lost 59% avg -0.61 (-0.71 to -0.51) | rnd10                    n 29377 days 24 lost 55% avg -0.58 (-0.66 to -0.49) | rndTr                    n 29377 days 24 lost 62% avg -0.73 (-0.87 to -0.60)
+spread 0.25 to 0.4       n  3965 days 24 lost 59% avg -0.71 (-0.88 to -0.52) | rnd10                    n 12271 days 24 lost 55% avg -0.76 (-0.92 to -0.59) | rndTr                    n 12271 days 24 lost 63% avg -0.85 (-1.06 to -0.63)
+spread 0.4 to 9          n     1 days  1 lost 0% avg +3.76 (+3.76 to +3.76) | rnd10                    n     6 days  6 lost 67% avg +0.19 (-8.47 to +10.05) | rndTr                    n     6 days  6 lost 67% avg -1.95 (-5.14 to +1.65)
+== early16 expiry
+unexplained rise -99 to -2 n   110 days  3 lost 67% avg -2.46 (-4.32 to -0.19) | rnd10                    n  2237 days  4 lost 55% avg -1.03 (-1.97 to -0.03) | rndTr                    n  2237 days  4 lost 62% avg -1.81 (-2.79 to -0.91)
+unexplained rise -2 to 0 n   144 days  3 lost 56% avg -1.93 (-2.35 to -1.54) | rnd10                    n  2092 days  4 lost 55% avg -0.86 (-1.24 to -0.54) | rndTr                    n  2092 days  4 lost 60% avg -0.83 (-1.81 to +0.27)
+unexplained rise 0 to 2  n   158 days  3 lost 61% avg -1.53 (-3.08 to -0.30) | rnd10                    n  1946 days  4 lost 56% avg -0.72 (-1.26 to +0.02) | rndTr                    n  1946 days  4 lost 59% avg -0.71 (-1.56 to +0.20)
+unexplained rise 2 to 4  n   111 days  3 lost 58% avg +0.28 (-2.22 to +2.61) | rnd10                    n  1041 days  4 lost 53% avg +1.06 (-0.76 to +3.02) | rndTr                    n  1041 days  4 lost 57% avg -0.34 (-2.05 to +1.27)
+unexplained rise 4 to 6  n    57 days  3 lost 58% avg +0.16 (-4.48 to +4.20) | rnd10                    n   424 days  4 lost 56% avg -1.56 (-3.24 to +0.05) | rndTr                    n   424 days  4 lost 62% avg -2.53 (-4.02 to -1.11)
+unexplained rise 6 to 99 n    38 days  3 lost 55% avg +1.73 (-6.56 to +5.28) | rnd10                    n   269 days  4 lost 56% avg -1.82 (-4.89 to +2.04) | rndTr                    n   269 days  4 lost 55% avg -0.13 (-3.88 to +2.90)
+spread 0 to 0.15         n    52 days  3 lost 54% avg +0.22 (-0.90 to +0.81) | rnd10                    n   674 days  4 lost 56% avg -2.59 (-3.53 to -1.56) | rndTr                    n   674 days  4 lost 62% avg -1.83 (-2.27 to -1.46)
+spread 0.15 to 0.25      n   270 days  3 lost 62% avg -1.80 (-3.18 to -0.60) | rnd10                    n  3207 days  4 lost 56% avg -0.98 (-1.46 to -0.55) | rndTr                    n  3207 days  4 lost 60% avg -1.16 (-1.84 to -0.43)
+spread 0.25 to 0.4       n   293 days  3 lost 59% avg -0.60 (-2.31 to +1.08) | rnd10                    n  4058 days  4 lost 54% avg -0.10 (-1.04 to +1.03) | rndTr                    n  4058 days  4 lost 59% avg -0.86 (-2.32 to +0.85)
+spread 0.4 to 9          n     3 days  1 lost 67% avg -10.63 (-10.63 to -10.63) | rnd10                    n    69 days  4 lost 49% avg -3.51 (-12.20 to +6.30) | rndTr                    n    69 days  4 lost 58% avg -2.27 (-4.86 to +1.17)
+== early16 normal
+unexplained rise -99 to -2 n   150 days 12 lost 59% avg +0.18 (-0.51 to +0.87) | rnd10                    n  1325 days 12 lost 53% avg -0.23 (-0.61 to +0.32) | rndTr                    n  1325 days 12 lost 62% avg -0.69 (-0.93 to -0.44)
+unexplained rise -2 to 0 n  1149 days 12 lost 60% avg -0.59 (-0.94 to -0.25) | rnd10                    n 11373 days 12 lost 56% avg -0.52 (-0.67 to -0.38) | rndTr                    n 11373 days 12 lost 62% avg -0.40 (-0.64 to -0.15)
+unexplained rise 0 to 2  n  1350 days 12 lost 59% avg -0.18 (-0.54 to +0.22) | rnd10                    n 10093 days 12 lost 55% avg -0.48 (-0.70 to -0.26) | rndTr                    n 10093 days 12 lost 62% avg -0.53 (-0.88 to -0.16)
+unexplained rise 2 to 4  n   209 days 12 lost 57% avg -0.56 (-1.34 to +0.16) | rnd10                    n  1086 days 12 lost 54% avg -0.07 (-0.55 to +0.60) | rndTr                    n  1086 days 12 lost 60% avg -0.25 (-0.70 to +0.24)
+unexplained rise 4 to 6  n    28 days  8 lost 54% avg +0.12 (-1.96 to +3.90) | rnd10                    n    99 days 10 lost 57% avg +0.55 (-1.46 to +3.12) | rndTr                    n    99 days 10 lost 49% avg +1.11 (-0.24 to +2.71)
+unexplained rise 6 to 99 n    13 days  6 lost 69% avg -3.45 (-6.26 to -0.58) | rnd10                    n    32 days  6 lost 56% avg -0.98 (-2.29 to +0.59) | rndTr                    n    32 days  6 lost 69% avg -2.49 (-3.53 to -1.85)
+spread 0 to 0.15         n   385 days 12 lost 58% avg -0.25 (-0.72 to +0.39) | rnd10                    n  3211 days 12 lost 54% avg -0.57 (-0.95 to -0.24) | rndTr                    n  3211 days 12 lost 62% avg -0.58 (-0.94 to -0.22)
+spread 0.15 to 0.25      n  1839 days 12 lost 59% avg -0.24 (-0.46 to +0.05) | rnd10                    n 15200 days 12 lost 55% avg -0.46 (-0.61 to -0.32) | rndTr                    n 15200 days 12 lost 62% avg -0.45 (-0.73 to -0.17)
+spread 0.25 to 0.4       n   675 days 12 lost 60% avg -0.77 (-1.32 to -0.26) | rnd10                    n  5585 days 12 lost 57% avg -0.42 (-0.70 to -0.19) | rndTr                    n  5585 days 12 lost 61% avg -0.41 (-0.79 to -0.06)
+spread 0.4 to 9 none | rnd10                    n     5 days  5 lost 60% avg -6.56 (-12.27 to -0.77) | rndTr                    n     5 days  5 lost 40% avg -0.01 (-2.26 to +2.06)
+1 6 premium_momentum {'16': (5, 3), '30': (18, 7)}
+2 0.4 premium_momentum {'16': (1, 1), '30': (7, 3)}
+5 7 straddle_spike {'16': (9, 5), '30': (16, 8)}
+5 3 straddle_spike {'16': (18, 6), '30': (29, 9)}
+4 20 fade_switch {'16': (812, 15), '30': (1249, 30)}
+3 8 fade_switch {'16': (772, 15), '30': (1125, 30)}
+2026-12-01 14:13:19 straddle_spike 25900 CE cost -30.4 excess +5.3 spread 0.18 slip -0.09 regime DIRECTIONAL exit STOP hold 3.3
+    -300s:36.85/25899 -120s:37.00/25901 -60s:44.35/25911 -30s:45.95/25914 -10s:47.15/25914 -3s:51.65/25919 +0s:52.95/25921 +3s:52.25/25920 +10s:50.90/25919 +30s:47.65/25915 +60s:45.35/25915 +120s:45.45/25915 +300s:33.75/25905 +600s:32.50/25897
+2026-12-22 13:36:40 straddle_spike 25300 CE cost -19.7 excess -1.6 spread 0.29 slip 1.06 regime BREAKOUT exit STOP hold 0.34
+    -300s:42.30/25319 -120s:46.75/25327 -60s:52.25/25335 -30s:51.95/25334 -10s:53.70/25339 -3s:52.30/25334 +0s:51.35/25335 +3s:48.80/25331 +10s:48.75/25329 +30s:43.15/25320 +60s:44.00/25322 +120s:48.15/25327 +300s:49.70/25330 +600s:57.50/25343
+2026-12-22 13:21:24 straddle_spike 25300 CE cost -23.0 excess +2.2 spread 0.20 slip 0.00 regime BREAKOUT exit STOP hold 0.99
+    -300s:24.50/25277 -120s:43.00/25315 -60s:38.75/25308 -30s:44.80/25318 -10s:47.00/25322 -3s:48.20/25324 +0s:50.70/25326 +3s:51.35/25326 +10s:47.25/25327 +30s:45.70/25321 +60s:37.90/25315 +120s:33.65/25306 +300s:33.85/25302 +600s:42.30/25320
+2026-12-08 14:25:10 premium_momentum 26000 PE cost -46.8 excess +4.9 spread 0.33 slip 0.89 regime RANGE exit STOP hold 3.56
+    -300s:41.75/25964 -120s:40.60/25962 -60s:39.35/25968 -30s:41.10/25964 -10s:43.40/25962 -3s:43.30/25962 +0s:45.25/25962 +3s:42.85/25962 +10s:44.25/25959 +30s:43.45/25956 +60s:39.45/25959 +120s:38.50/25963 +300s:24.05/25987 +600s:33.35/25971
+2026-12-15 14:38:09 premium_momentum 25950 CE cost -44.5 excess -12.8 spread 0.47 slip -0.23 regime COMPRESSION exit STOP hold 1.28
+    -300s:14.25/25944 -120s:21.30/25953 -60s:23.45/25957 -30s:22.40/25959 -10s:21.80/25958 -3s:21.70/25958 +0s:21.15/25959 +3s:20.30/25958 +10s:20.05/25958 +30s:16.55/25951 +60s:13.10/25946 +120s:11.25/25940 +300s:9.55/25938 +600s:8.65/25933
+2026-12-08 14:29:45 premium_momentum 26000 CE cost -38.7 excess +6.1 spread 0.51 slip 0.86 regime DIRECTIONAL exit STOP hold 4.96
+    -300s:14.50/25963 -120s:14.80/25963 -60s:23.75/25982 -30s:26.25/25987 -10s:29.65/25992 -3s:29.60/25990 +0s:29.35/25990 +3s:27.50/25988 +10s:28.65/25990 +30s:31.30/25990 +60s:28.55/25988 +120s:26.10/25987 +300s:18.55/25975 +600s:15.55/25972
+2026-12-08 13:13:29 futures_only 26000 CE cost -6.4 excess +0.4 spread 0.44 slip 3.45 regime BREAKOUT exit TRAIL hold 0.23
+    -300s:45.10/26005 -120s:48.80/26013 -60s:54.00/26020 -30s:60.30/26026 -10s:60.35/26027 -3s:88.45/26060 +0s:90.85/26066 +3s:95.70/26074 +10s:92.35/26066 +30s:91.35/26061 +60s:76.35/26048 +120s:76.50/26036 +300s:57.70/26029 +600s:40.50/26002
+2026-12-22 10:04:17 futures_only 25500 PE cost -14.0 excess +3.0 spread 0.05 slip -0.35 regime COMPRESSION exit STOP hold 1.8
+    -300s:86.25/25431 -120s:84.45/25435 -60s:87.10/25430 -30s:82.45/25435 -10s:90.90/25425 -3s:96.40/25422 +0s:99.10/25417 +3s:96.15/25416 +10s:97.35/25417 +30s:93.05/25421 +60s:94.75/25417 +120s:92.00/25426 +300s:94.20/25420 +600s:92.00/25423
+2026-12-15 11:18:07 random_entry 25800 CE cost -10.4 excess +2.3 spread 0.26 slip 0.26 regime DIRECTIONAL exit STOP hold 2.48
+    -300s:88.15/25860 -120s:100.35/25875 -60s:104.65/25881 -30s:109.30/25890 -10s:112.20/25895 -3s:114.15/25897 +0s:118.00/25895 +3s:117.95/25896 +10s:115.40/25895 +30s:112.75/25894 +60s:107.45/25890 +120s:103.75/25887 +300s:109.05/25888 +600s:129.35/25908
+2026-12-22 14:19:28 fade_switch 25400 PE cost -2.4 excess -10.0 spread 0.24 slip -0.12 regime DIRECTIONAL exit HOLD-LIMIT hold 3.02
+    -300s:34.50/25376 -120s:44.00/25365 -60s:46.20/25359 -30s:46.65/25356 -10s:45.45/25354 -3s:41.20/25357 +0s:42.05/25358 +3s:41.55/25358 +10s:43.15/25357 +30s:45.95/25356 +60s:49.90/25350 +120s:51.80/25345 +300s:47.05/25352 +600s:33.30/25370
+2026-12-22 13:20:19 fade_switch 25350 PE cost -18.7 excess -0.0 spread 0.17 slip 0.09 regime BREAKOUT exit STOP hold 0.9
+    -300s:90.15/25270 -120s:66.05/25298 -60s:53.10/25314 -30s:59.25/25308 -10s:61.50/25300 -3s:58.20/25306 +0s:58.30/25307 +3s:57.60/25306 +10s:55.20/25311 +30s:55.70/25314 +60s:47.00/25323 +120s:54.60/25316 +300s:62.30/25300 +600s:44.70/25322
+2026-11-19 10:33:00 fade60 25300 PE cost -13.5 excess +0.6 spread 0.21 slip 0.34 regime COMPRESSION exit COUNCIL FWD_TRAIL hold 13.73
+    -300s:162.00/25267 -120s:164.70/25256 -60s:168.85/25249 -30s:165.40/25254 -10s:161.90/25261 -3s:162.30/25262 +0s:163.60/25261 +3s:164.15/25261 +10s:160.70/25264 +30s:161.25/25267 +60s:158.20/25273 +120s:159.30/25269 +300s:153.05/25278 +600s:149.95/25282
+2026-11-23 09:33:00 fade3x 25500 CE cost -16.3 excess -3.0 spread 0.23 slip -0.71 regime UNCERTAIN exit COUNCIL FWD_TRAIL hold 1.27
+    -300s:244.70/25723 -120s:239.50/25710 -60s:206.80/25672 -30s:187.20/25646 -10s:182.75/25640 -3s:177.95/25636 +0s:176.40/25636 +3s:174.55/25629 +10s:175.80/25627 +30s:172.70/25627 +60s:169.90/25626 +120s:139.15/25576 +300s:230.60/25699 +600s:205.45/25669
+[waited 45 s, ran 20 s, 251 MB]
+ALLDONE

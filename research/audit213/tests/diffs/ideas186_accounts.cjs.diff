@@ -1,0 +1,29 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/ideas186_accounts.cjs
++++ now:tests/ideas186_accounts.cjs
+@@ -31,9 +31,9 @@
+ test('A1: an open account figure says it is valued at the last price, not the bid', () => {
+   const o = open(103);                                   // one tick before the worked close books −1,576.25
+-  assert.match(o.acct, /^Paid 100\.17 · buy order book · by the rule's price 97\.00: <span class="up">\+₹5,850<\/span>$/);
+-  assert.match(o.day, /^<span class="up" title="Open trade \+₹2,695 on the price paid · at last price · closed trades ₹0">\+₹2,695 with this trade<\/span>$/);
++  assert.match(o.acct, /^Paid 100\.17 · buy order book · by the signal price 97\.00: <span class="up">\+₹5,850<\/span>$/);
++  assert.match(o.day, /^<span class="up" title="Open trade \+₹2,695 on the price paid · at last price · closed trades ₹0">\+₹2,695 today<\/span>$/);
+   assert.equal(o.cap, '₹1,02,695');                      // the arithmetic is unchanged
+   const old = open(103, {}, true);                       // a source book's / older position: as before, no label
+-  assert.equal(old.day, '<span class="up" title="Open trade +₹5,850 · closed trades ₹0">+₹5,850 with this trade</span>');
++  assert.equal(old.day, '<span class="up" title="Open trade +₹5,850 · closed trades ₹0">+₹5,850 today</span>');
+ });
+ 
+@@ -71,5 +71,5 @@
+   const p = pub(trade({ net_rs: null }), b, row(b, { gross: -1576.25 }));
+   let bar = strip(surfaces(p).bar);
+-  assert.match(bar, /title="Rule prices ₹5,850 before charges"/); assert.match(bar, / · rule prices · cash unknown<\/span>/);
++  assert.match(bar, /title="Signal prices ₹5,850 before charges"/); assert.match(bar, / · signal prices · cash unknown<\/span>/);
+   assert.match(bar, /<span class="track"><\/span> <span class="v ">—<\/span>/);
+   assert(!/class="v up"|class="v down"|<i style/.test(bar), bar);
+@@ -77,5 +77,5 @@
+   p.variants = [b, { name: 'RAW', trades: 1, wins: 1, pnl_pts: 1, pnl_rs: 100, capital: 100100, open: false }];
+   bar = strip(surfaces(p).bar);
+-  assert.match(bar, /No rules \(RAW\)<\/span> <span class="track"><i style="left:50%;width:50%;/);
++  assert.match(bar, /No rules<\/span> <span class="track"><i style="left:50%;width:50%;/);
+   // a known account and a source book are drawn as before
+   bar = strip(surfaces(pub(trade(), book())).bar);

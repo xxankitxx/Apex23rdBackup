@@ -1,0 +1,41 @@
+two days 101 random buys 31293 avg -0.79
+cost avg10>10                                in  4148 on 101 days avg -1.11 lost 68% | out -0.74 lost 66% | gap (-0.8, 0.1) halves -0.09 -0.63
+cost avg10>15                                in  2426 on 100 days avg -1.48 lost 70% | out -0.73 lost 66% | gap (-1.3, -0.2) halves -0.12 -1.39
+cost avg10>20                                in  1488 on 100 days avg -1.57 lost 70% | out -0.75 lost 67% | gap (-1.5, -0.1) halves -0.21 -1.5
+cost avg10>30                                in   661 on  93 days avg -1.66 lost 70% | out -0.77 lost 67% | gap (-1.9, 0.1) halves -0.73 -1.11
+cost avg10>40                                in   328 on  85 days avg -2.00 lost 72% | out -0.77 lost 67% | gap (-2.7, 0.2) halves -1.34 -1.03
+cost up300>15                                in  3969 on 101 days avg -0.84 lost 68% | out -0.78 lost 67% | gap (-0.5, 0.4) halves 0.45 -0.54
+cost up300>20                                in  2734 on 100 days avg -1.27 lost 69% | out -0.74 lost 66% | gap (-1.1, 0.0) halves 0.06 -1.1
+cost up300>30                                in  1405 on  98 days avg -1.44 lost 70% | out -0.75 lost 67% | gap (-1.5, 0.1) halves -0.14 -1.27
+cost up300>40                                in   818 on  95 days avg -1.99 lost 72% | out -0.75 lost 67% | gap (-2.1, -0.3) halves -0.7 -1.84
+ten avg10>10                                 in  4148 on 101 days avg -0.93 lost 57% | out -0.80 lost 55% | gap (-1.4, 1.1) halves 0.11 -0.35
+ten avg10>15                                 in  2426 on 100 days avg -1.66 lost 57% | out -0.75 lost 55% | gap (-2.4, 0.6) halves -0.3 -1.53
+ten avg10>20                                 in  1488 on 100 days avg -2.03 lost 58% | out -0.76 lost 55% | gap (-3.1, 0.4) halves -1.03 -1.55
+ten avg10>30                                 in   661 on  93 days avg -2.99 lost 59% | out -0.77 lost 55% | gap (-4.8, 0.3) halves -2.52 -1.82
+ten avg10>40                                 in   328 on  85 days avg -2.74 lost 59% | out -0.80 lost 55% | gap (-5.8, 1.8) halves -2.4 -1.26
+ten up300>15                                 in  3969 on 101 days avg -1.31 lost 56% | out -0.75 lost 55% | gap (-1.7, 0.5) halves 0.07 -1.15
+ten up300>20                                 in  2734 on 100 days avg -2.06 lost 57% | out -0.70 lost 55% | gap (-2.6, -0.1) halves -0.97 -1.74
+ten up300>30                                 in  1405 on  98 days avg -3.07 lost 60% | out -0.71 lost 55% | gap (-4.1, -0.7) halves -2.3 -2.42
+ten up300>40                                 in   818 on  95 days avg -3.98 lost 61% | out -0.73 lost 55% | gap (-5.4, -1.2) halves -3.66 -2.78
+lead avg10>10                                in  4148 on 101 days avg -0.15 lost 54% | out -0.49 lost 53% | gap (-0.6, 1.2) halves 0.71 0.0
+lead avg10>15                                in  2426 on 100 days avg -0.84 lost 56% | out -0.41 lost 53% | gap (-1.5, 0.6) halves 0.24 -1.1
+lead avg10>20                                in  1488 on 100 days avg -1.01 lost 57% | out -0.41 lost 53% | gap (-1.9, 0.7) halves 0.18 -1.48
+lead avg10>30                                in   661 on  93 days avg -1.93 lost 58% | out -0.41 lost 53% | gap (-3.3, 0.3) halves -0.73 -2.62
+lead avg10>40                                in   328 on  85 days avg -2.37 lost 60% | out -0.42 lost 53% | gap (-4.2, 0.2) halves -1.41 -2.8
+lead up300>15                                in  3969 on 101 days avg -0.03 lost 54% | out -0.50 lost 54% | gap (-0.3, 1.3) halves 1.26 -0.25
+lead up300>20                                in  2734 on 100 days avg -0.80 lost 56% | out -0.41 lost 53% | gap (-1.2, 0.4) halves 0.25 -1.02
+lead up300>30                                in  1405 on  98 days avg -1.39 lost 56% | out -0.40 lost 53% | gap (-2.2, 0.2) halves -0.29 -1.75
+lead up300>40                                in   818 on  95 days avg -2.15 lost 58% | out -0.40 lost 53% | gap (-3.3, -0.2) halves -1.1 -2.52
+same price band / time band
+price 20-50 avg10>20                         in   221 on  74 days avg -2.27 lost 72% | out -0.19 lost 65% | gap (-3.7, -0.5) halves -2.18 -1.76
+price 50-90 avg10>20                         in   916 on  98 days avg -1.57 lost 70% | out -0.73 lost 66% | gap (-1.7, 0.1) halves 0.04 -1.69
+price 90-2000 avg10>20                       in   351 on  67 days avg -1.14 lost 69% | out -1.16 lost 68% | gap (-1.1, 1.2) halves 0.64 -0.71
+minute 0-135 avg10>20                        in   515 on  95 days avg -1.16 lost 69% | out -0.92 lost 67% | gap (-1.4, 1.0) halves 0.17 -0.78
+minute 135-255 avg10>20                      in   417 on  88 days avg -1.88 lost 71% | out -0.78 lost 66% | gap (-2.4, 0.1) halves -0.82 -1.37
+minute 255-375 avg10>20                      in   556 on  88 days avg -1.72 lost 71% | out -0.38 lost 66% | gap (-2.4, -0.4) halves -0.33 -2.3
+after removing price x time band averages    in  1488 on 100 days avg -0.79 lost 70% | out +0.04 lost 66% | gap (-1.5, -0.1) halves -0.17 -1.54
+   same, up300>30                            in  1405 on  98 days avg -0.67 lost 70% | out +0.03 lost 66% | gap (-1.5, 0.1) halves -0.13 -1.32
+Nifty side only: same Nifty push without the option rise
+strong Nifty push only: avg10>20             in  1174 on 100 days avg -1.80 lost 71% | out -1.28 lost 69% | gap (-1.3, 0.3) halves -0.15 -0.93
+by day, avg10>20 (share of days where in < out): 0.63
+[waited 0 s, ran 22 s, 114 MB]

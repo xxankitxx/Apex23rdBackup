@@ -1,0 +1,9 @@
+--- before:research/ui30/break/K2/root/tests/ideas184_model.cjs
++++ now:tests/ideas184_model.cjs
+@@ -259,4 +259,4 @@
+   const paid=para(held(104,{entry:97,true_fill:true,fill_entry:100.166667}));
+-  assert.ok(paid.includes('Leader holds 975 of the 25000 call · paid ₹100.17 (account fill · rule price ₹97).'),paid);
+-  assert.ok(para(held(104,{entry:97})).includes('· rule price ₹97 (account fill not published).'));
++  assert.ok(paid.includes('Leader holds 975 of the 25000 call · paid ₹100.17 (account fill · signal price ₹97).'),paid);
++  assert.ok(para(held(104,{entry:97})).includes('· signal price ₹97 (account fill not published).'));
+ });

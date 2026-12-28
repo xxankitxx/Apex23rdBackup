@@ -1,0 +1,12 @@
+ok calls and puts mirror; points, lists and the record reconcile
+ok a candle reconnect keeps valid pairs; the reading equals an unbroken stream
+ok a reconnect never splices two price sources, and interleaved streams are refused
+ok candles outlive a main-feed blackout and reconnect; nothing is read during one
+ok stale names are excluded by their own stamp; the limit is ten seconds and shown
+ok each stock is measured against its own earlier minutes, with a floor
+ok no look-ahead: later prices and later minutes change nothing already judged
+ok missing weight: sector table, uncertainty arithmetic and honest quality
+ok basket against the future, same minute: stronger, weaker, in step; never called a lead (docs/183 H-07)
+ok more than 50 names or more than 100% weight is still rejected
+ok facts stay small, bounded and serialisable in every state
+PASS 11 constructed stock cases

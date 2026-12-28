@@ -1,0 +1,2335 @@
+{
+ "days": [
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-09",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+  "2026-11-19",
+  "2026-11-20",
+  "2026-11-23",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-14",
+  "2026-12-15"
+ ],
+ "burn": 10,
+ "accounts": {
+  "hindsight: full account (conductor_summit)": {
+   "end": 25736233208,
+   "trades": 138,
+   "lost": 33,
+   "won": 105,
+   "up": 24,
+   "down": 3,
+   "flat": 1,
+   "sum_fresh_pct": 2179.8,
+   "worst": {
+    "day": "2026-12-14",
+    "trades": 5,
+    "lost": 3,
+    "carry_pct": -14.99,
+    "fresh_pct": -14.06,
+    "money": 15653477294
+   },
+   "best": {
+    "day": "2026-11-17",
+    "trades": 8,
+    "lost": 1,
+    "carry_pct": 464.74,
+    "fresh_pct": 456.12,
+    "money": 6448095
+   },
+   "days": [
+    {
+     "day": "2026-11-04",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": 33.69,
+     "fresh_pct": 33.69,
+     "money": 133686
+    },
+    {
+     "day": "2026-11-05",
+     "trades": 2,
+     "lost": 1,
+     "carry_pct": 7.7,
+     "fresh_pct": 7.49,
+     "money": 143982
+    },
+    {
+     "day": "2026-11-06",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 72.61,
+     "fresh_pct": 71.01,
+     "money": 248525
+    },
+    {
+     "day": "2026-11-09",
+     "trades": 12,
+     "lost": 3,
+     "carry_pct": 227.38,
+     "fresh_pct": 224.05,
+     "money": 813615
+    },
+    {
+     "day": "2026-11-11",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 7.77,
+     "fresh_pct": 8.02,
+     "money": 876805
+    },
+    {
+     "day": "2026-11-12",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 17.61,
+     "fresh_pct": 16.31,
+     "money": 1031187
+    },
+    {
+     "day": "2026-11-13",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 12.82,
+     "fresh_pct": 11.82,
+     "money": 1163335
+    },
+    {
+     "day": "2026-11-16",
+     "trades": 2,
+     "lost": 1,
+     "carry_pct": -1.85,
+     "fresh_pct": -1.78,
+     "money": 1141781
+    },
+    {
+     "day": "2026-11-17",
+     "trades": 8,
+     "lost": 1,
+     "carry_pct": 464.74,
+     "fresh_pct": 456.12,
+     "money": 6448095
+    },
+    {
+     "day": "2026-11-18",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 26.24,
+     "fresh_pct": 24.86,
+     "money": 8140211
+    },
+    {
+     "day": "2026-11-19",
+     "trades": 4,
+     "lost": 0,
+     "carry_pct": 100.7,
+     "fresh_pct": 93.24,
+     "money": 16337062
+    },
+    {
+     "day": "2026-11-20",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 79.36,
+     "fresh_pct": 75.57,
+     "money": 29301910
+    },
+    {
+     "day": "2026-11-23",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 142.92,
+     "fresh_pct": 133.74,
+     "money": 71179431
+    },
+    {
+     "day": "2026-11-25",
+     "trades": 6,
+     "lost": 0,
+     "carry_pct": 101.22,
+     "fresh_pct": 96.75,
+     "money": 143230584
+    },
+    {
+     "day": "2026-11-26",
+     "trades": 5,
+     "lost": 0,
+     "carry_pct": 73.66,
+     "fresh_pct": 68.35,
+     "money": 248732861
+    },
+    {
+     "day": "2026-11-27",
+     "trades": 4,
+     "lost": 0,
+     "carry_pct": 19.36,
+     "fresh_pct": 18.19,
+     "money": 296876833
+    },
+    {
+     "day": "2026-11-30",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 20.19,
+     "fresh_pct": 19.31,
+     "money": 356830494
+    },
+    {
+     "day": "2026-12-01",
+     "trades": 11,
+     "lost": 3,
+     "carry_pct": 273.8,
+     "fresh_pct": 268.08,
+     "money": 1333829523
+    },
+    {
+     "day": "2026-12-02",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 1.31,
+     "fresh_pct": 1.05,
+     "money": 1351278604
+    },
+    {
+     "day": "2026-12-03",
+     "trades": 0,
+     "lost": 0,
+     "carry_pct": 0.0,
+     "fresh_pct": 0.0,
+     "money": 1351278604
+    },
+    {
+     "day": "2026-12-04",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 47.96,
+     "fresh_pct": 45.51,
+     "money": 1999334428
+    },
+    {
+     "day": "2026-12-07",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 15.61,
+     "fresh_pct": 14.79,
+     "money": 2311372547
+    },
+    {
+     "day": "2026-12-08",
+     "trades": 11,
+     "lost": 3,
+     "carry_pct": 407.8,
+     "fresh_pct": 394.84,
+     "money": 11737264172
+    },
+    {
+     "day": "2026-12-09",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 16.24,
+     "fresh_pct": 15.21,
+     "money": 13643199414
+    },
+    {
+     "day": "2026-12-10",
+     "trades": 1,
+     "lost": 1,
+     "carry_pct": -10.14,
+     "fresh_pct": -9.44,
+     "money": 12259542415
+    },
+    {
+     "day": "2026-12-11",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 50.19,
+     "fresh_pct": 45.56,
+     "money": 18413078340
+    },
+    {
+     "day": "2026-12-14",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": -14.99,
+     "fresh_pct": -14.06,
+     "money": 15653477294
+    },
+    {
+     "day": "2026-12-15",
+     "trades": 10,
+     "lost": 3,
+     "carry_pct": 64.41,
+     "fresh_pct": 61.53,
+     "money": 25736233208
+    }
+   ]
+  },
+  "hindsight: conductor_alpha rules": {
+   "end": 1055183879,
+   "trades": 175,
+   "lost": 61,
+   "won": 114,
+   "up": 21,
+   "down": 6,
+   "flat": 1,
+   "sum_fresh_pct": 1553.9,
+   "worst": {
+    "day": "2026-12-14",
+    "trades": 6,
+    "lost": 4,
+    "carry_pct": -28.35,
+    "fresh_pct": -26.8,
+    "money": 1016492811
+   },
+   "best": {
+    "day": "2026-11-17",
+    "trades": 9,
+    "lost": 3,
+    "carry_pct": 346.4,
+    "fresh_pct": 340.88,
+    "money": 2571953
+   },
+   "days": [
+    {
+     "day": "2026-11-04",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": 32.8,
+     "fresh_pct": 32.8,
+     "money": 132799
+    },
+    {
+     "day": "2026-11-05",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 8.95,
+     "fresh_pct": 8.76,
+     "money": 144687
+    },
+    {
+     "day": "2026-11-06",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 74.13,
+     "fresh_pct": 69.85,
+     "money": 251941
+    },
+    {
+     "day": "2026-11-09",
+     "trades": 14,
+     "lost": 5,
+     "carry_pct": 179.43,
+     "fresh_pct": 175.49,
+     "money": 703999
+    },
+    {
+     "day": "2026-11-11",
+     "trades": 5,
+     "lost": 2,
+     "carry_pct": -3.19,
+     "fresh_pct": -3.11,
+     "money": 681516
+    },
+    {
+     "day": "2026-11-12",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 7.07,
+     "fresh_pct": 7.2,
+     "money": 729678
+    },
+    {
+     "day": "2026-11-13",
+     "trades": 4,
+     "lost": 2,
+     "carry_pct": -8.57,
+     "fresh_pct": -7.99,
+     "money": 667177
+    },
+    {
+     "day": "2026-11-16",
+     "trades": 2,
+     "lost": 1,
+     "carry_pct": -13.64,
+     "fresh_pct": -13.75,
+     "money": 576151
+    },
+    {
+     "day": "2026-11-17",
+     "trades": 9,
+     "lost": 3,
+     "carry_pct": 346.4,
+     "fresh_pct": 340.88,
+     "money": 2571953
+    },
+    {
+     "day": "2026-11-18",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 32.92,
+     "fresh_pct": 32.35,
+     "money": 3418705
+    },
+    {
+     "day": "2026-11-19",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 74.15,
+     "fresh_pct": 66.4,
+     "money": 5953725
+    },
+    {
+     "day": "2026-11-20",
+     "trades": 4,
+     "lost": 0,
+     "carry_pct": 110.86,
+     "fresh_pct": 106.44,
+     "money": 12554205
+    },
+    {
+     "day": "2026-11-23",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 139.98,
+     "fresh_pct": 131.8,
+     "money": 30127316
+    },
+    {
+     "day": "2026-11-25",
+     "trades": 8,
+     "lost": 2,
+     "carry_pct": 48.35,
+     "fresh_pct": 46.58,
+     "money": 44694955
+    },
+    {
+     "day": "2026-11-26",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 34.92,
+     "fresh_pct": 30.85,
+     "money": 60304416
+    },
+    {
+     "day": "2026-11-27",
+     "trades": 9,
+     "lost": 2,
+     "carry_pct": -0.67,
+     "fresh_pct": -1.9,
+     "money": 59900551
+    },
+    {
+     "day": "2026-11-30",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 11.38,
+     "fresh_pct": 11.98,
+     "money": 66714387
+    },
+    {
+     "day": "2026-12-01",
+     "trades": 13,
+     "lost": 4,
+     "carry_pct": 201.01,
+     "fresh_pct": 196.33,
+     "money": 200815897
+    },
+    {
+     "day": "2026-12-02",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 12.16,
+     "fresh_pct": 11.07,
+     "money": 225235272
+    },
+    {
+     "day": "2026-12-03",
+     "trades": 0,
+     "lost": 0,
+     "carry_pct": 0.0,
+     "fresh_pct": 0.0,
+     "money": 225235272
+    },
+    {
+     "day": "2026-12-04",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 47.96,
+     "fresh_pct": 45.51,
+     "money": 333252051
+    },
+    {
+     "day": "2026-12-07",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 15.61,
+     "fresh_pct": 14.79,
+     "money": 385261931
+    },
+    {
+     "day": "2026-12-08",
+     "trades": 13,
+     "lost": 5,
+     "carry_pct": 276.94,
+     "fresh_pct": 269.18,
+     "money": 1452187489
+    },
+    {
+     "day": "2026-12-09",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 4.72,
+     "fresh_pct": 4.98,
+     "money": 1520746200
+    },
+    {
+     "day": "2026-12-10",
+     "trades": 2,
+     "lost": 2,
+     "carry_pct": -19.2,
+     "fresh_pct": -17.28,
+     "money": 1228774832
+    },
+    {
+     "day": "2026-12-11",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 15.45,
+     "fresh_pct": 17.43,
+     "money": 1418675270
+    },
+    {
+     "day": "2026-12-14",
+     "trades": 6,
+     "lost": 4,
+     "carry_pct": -28.35,
+     "fresh_pct": -26.8,
+     "money": 1016492811
+    },
+    {
+     "day": "2026-12-15",
+     "trades": 12,
+     "lost": 5,
+     "carry_pct": 3.81,
+     "fresh_pct": 4.08,
+     "money": 1055183879
+    }
+   ]
+  },
+  "no rule at all (five books)": {
+   "end": 1663533,
+   "trades": 213,
+   "lost": 95,
+   "won": 118,
+   "up": 18,
+   "down": 10,
+   "flat": 0,
+   "sum_fresh_pct": 605.3,
+   "worst": {
+    "day": "2026-12-04",
+    "trades": 8,
+    "lost": 5,
+    "carry_pct": -53.94,
+    "fresh_pct": -51.72,
+    "money": 1233919
+   },
+   "best": {
+    "day": "2026-11-17",
+    "trades": 9,
+    "lost": 2,
+    "carry_pct": 278.26,
+    "fresh_pct": 279.45,
+    "money": 200129
+   },
+   "days": [
+    {
+     "day": "2026-11-04",
+     "trades": 8,
+     "lost": 5,
+     "carry_pct": 23.78,
+     "fresh_pct": 23.78,
+     "money": 123783
+    },
+    {
+     "day": "2026-11-05",
+     "trades": 5,
+     "lost": 2,
+     "carry_pct": 12.99,
+     "fresh_pct": 13.52,
+     "money": 139864
+    },
+    {
+     "day": "2026-11-06",
+     "trades": 7,
+     "lost": 3,
+     "carry_pct": 22.16,
+     "fresh_pct": 18.79,
+     "money": 170856
+    },
+    {
+     "day": "2026-11-09",
+     "trades": 13,
+     "lost": 7,
+     "carry_pct": -44.12,
+     "fresh_pct": -45.32,
+     "money": 95482
+    },
+    {
+     "day": "2026-11-11",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 26.76,
+     "fresh_pct": 30.25,
+     "money": 121037
+    },
+    {
+     "day": "2026-11-12",
+     "trades": 5,
+     "lost": 2,
+     "carry_pct": -4.18,
+     "fresh_pct": -2.34,
+     "money": 115980
+    },
+    {
+     "day": "2026-11-13",
+     "trades": 6,
+     "lost": 4,
+     "carry_pct": -32.47,
+     "fresh_pct": -33.29,
+     "money": 78326
+    },
+    {
+     "day": "2026-11-16",
+     "trades": 4,
+     "lost": 3,
+     "carry_pct": -32.45,
+     "fresh_pct": -33.66,
+     "money": 52908
+    },
+    {
+     "day": "2026-11-17",
+     "trades": 9,
+     "lost": 2,
+     "carry_pct": 278.26,
+     "fresh_pct": 279.45,
+     "money": 200129
+    },
+    {
+     "day": "2026-11-18",
+     "trades": 8,
+     "lost": 4,
+     "carry_pct": 17.3,
+     "fresh_pct": 18.7,
+     "money": 234745
+    },
+    {
+     "day": "2026-11-19",
+     "trades": 6,
+     "lost": 1,
+     "carry_pct": 109.18,
+     "fresh_pct": 103.75,
+     "money": 491040
+    },
+    {
+     "day": "2026-11-20",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 94.14,
+     "fresh_pct": 91.08,
+     "money": 953323
+    },
+    {
+     "day": "2026-11-23",
+     "trades": 12,
+     "lost": 5,
+     "carry_pct": 31.2,
+     "fresh_pct": 30.63,
+     "money": 1250757
+    },
+    {
+     "day": "2026-11-25",
+     "trades": 9,
+     "lost": 3,
+     "carry_pct": 18.18,
+     "fresh_pct": 20.86,
+     "money": 1478101
+    },
+    {
+     "day": "2026-11-26",
+     "trades": 9,
+     "lost": 4,
+     "carry_pct": 12.49,
+     "fresh_pct": 12.36,
+     "money": 1662662
+    },
+    {
+     "day": "2026-11-27",
+     "trades": 8,
+     "lost": 2,
+     "carry_pct": 2.95,
+     "fresh_pct": 1.8,
+     "money": 1711701
+    },
+    {
+     "day": "2026-11-30",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 11.31,
+     "fresh_pct": 11.98,
+     "money": 1905239
+    },
+    {
+     "day": "2026-12-01",
+     "trades": 13,
+     "lost": 6,
+     "carry_pct": 48.83,
+     "fresh_pct": 45.63,
+     "money": 2835590
+    },
+    {
+     "day": "2026-12-02",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 12.17,
+     "fresh_pct": 11.07,
+     "money": 3180626
+    },
+    {
+     "day": "2026-12-03",
+     "trades": 2,
+     "lost": 2,
+     "carry_pct": -15.77,
+     "fresh_pct": -15.06,
+     "money": 2678963
+    },
+    {
+     "day": "2026-12-04",
+     "trades": 8,
+     "lost": 5,
+     "carry_pct": -53.94,
+     "fresh_pct": -51.72,
+     "money": 1233919
+    },
+    {
+     "day": "2026-12-07",
+     "trades": 4,
+     "lost": 2,
+     "carry_pct": -17.61,
+     "fresh_pct": -17.27,
+     "money": 1016620
+    },
+    {
+     "day": "2026-12-08",
+     "trades": 17,
+     "lost": 8,
+     "carry_pct": 96.39,
+     "fresh_pct": 94.88,
+     "money": 1996541
+    },
+    {
+     "day": "2026-12-09",
+     "trades": 9,
+     "lost": 5,
+     "carry_pct": -15.24,
+     "fresh_pct": -14.78,
+     "money": 1692260
+    },
+    {
+     "day": "2026-12-10",
+     "trades": 4,
+     "lost": 2,
+     "carry_pct": -8.8,
+     "fresh_pct": -7.05,
+     "money": 1543384
+    },
+    {
+     "day": "2026-12-11",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 20.48,
+     "fresh_pct": 19.1,
+     "money": 1859521
+    },
+    {
+     "day": "2026-12-14",
+     "trades": 7,
+     "lost": 5,
+     "carry_pct": -30.68,
+     "fresh_pct": -30.63,
+     "money": 1289081
+    },
+    {
+     "day": "2026-12-15",
+     "trades": 14,
+     "lost": 6,
+     "carry_pct": 29.05,
+     "fresh_pct": 28.78,
+     "money": 1663533
+    }
+   ]
+  },
+  "c20_9y alone": {
+   "end": 191520,
+   "trades": 166,
+   "lost": 92,
+   "won": 74,
+   "up": 12,
+   "down": 15,
+   "flat": 1,
+   "sum_fresh_pct": 418.2,
+   "worst": {
+    "day": "2026-11-23",
+    "trades": 24,
+    "lost": 18,
+    "carry_pct": -75.4,
+    "fresh_pct": -74.04,
+    "money": 89798
+   },
+   "best": {
+    "day": "2026-11-17",
+    "trades": 10,
+    "lost": 5,
+    "carry_pct": 280.46,
+    "fresh_pct": 280.39,
+    "money": 481777
+   },
+   "days": [
+    {
+     "day": "2026-11-04",
+     "trades": 5,
+     "lost": 4,
+     "carry_pct": -26.68,
+     "fresh_pct": -26.68,
+     "money": 73321
+    },
+    {
+     "day": "2026-11-05",
+     "trades": 1,
+     "lost": 1,
+     "carry_pct": -5.03,
+     "fresh_pct": -5.9,
+     "money": 69632
+    },
+    {
+     "day": "2026-11-06",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 91.49,
+     "fresh_pct": 94.24,
+     "money": 133342
+    },
+    {
+     "day": "2026-11-09",
+     "trades": 20,
+     "lost": 10,
+     "carry_pct": 64.14,
+     "fresh_pct": 57.06,
+     "money": 218862
+    },
+    {
+     "day": "2026-11-11",
+     "trades": 3,
+     "lost": 2,
+     "carry_pct": -4.27,
+     "fresh_pct": -4.8,
+     "money": 209509
+    },
+    {
+     "day": "2026-11-12",
+     "trades": 4,
+     "lost": 3,
+     "carry_pct": -4.76,
+     "fresh_pct": -4.27,
+     "money": 199544
+    },
+    {
+     "day": "2026-11-13",
+     "trades": 4,
+     "lost": 3,
+     "carry_pct": -25.17,
+     "fresh_pct": -23.5,
+     "money": 149315
+    },
+    {
+     "day": "2026-11-16",
+     "trades": 1,
+     "lost": 1,
+     "carry_pct": -15.19,
+     "fresh_pct": -14.75,
+     "money": 126630
+    },
+    {
+     "day": "2026-11-17",
+     "trades": 10,
+     "lost": 5,
+     "carry_pct": 280.46,
+     "fresh_pct": 280.39,
+     "money": 481777
+    },
+    {
+     "day": "2026-11-18",
+     "trades": 6,
+     "lost": 5,
+     "carry_pct": -24.42,
+     "fresh_pct": -23.22,
+     "money": 364111
+    },
+    {
+     "day": "2026-11-19",
+     "trades": 1,
+     "lost": 0,
+     "carry_pct": 16.74,
+     "fresh_pct": 15.24,
+     "money": 425055
+    },
+    {
+     "day": "2026-11-20",
+     "trades": 2,
+     "lost": 2,
+     "carry_pct": -14.13,
+     "fresh_pct": -13.28,
+     "money": 365008
+    },
+    {
+     "day": "2026-11-23",
+     "trades": 24,
+     "lost": 18,
+     "carry_pct": -75.4,
+     "fresh_pct": -74.04,
+     "money": 89798
+    },
+    {
+     "day": "2026-11-25",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": 10.2,
+     "fresh_pct": 10.0,
+     "money": 98957
+    },
+    {
+     "day": "2026-11-26",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 19.5,
+     "fresh_pct": 19.3,
+     "money": 118252
+    },
+    {
+     "day": "2026-11-27",
+     "trades": 1,
+     "lost": 0,
+     "carry_pct": 14.3,
+     "fresh_pct": 13.15,
+     "money": 135159
+    },
+    {
+     "day": "2026-11-30",
+     "trades": 0,
+     "lost": 0,
+     "carry_pct": 0.0,
+     "fresh_pct": 0.0,
+     "money": 135159
+    },
+    {
+     "day": "2026-12-01",
+     "trades": 16,
+     "lost": 7,
+     "carry_pct": 129.05,
+     "fresh_pct": 132.78,
+     "money": 309580
+    },
+    {
+     "day": "2026-12-02",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 16.19,
+     "fresh_pct": 15.51,
+     "money": 359688
+    },
+    {
+     "day": "2026-12-03",
+     "trades": 1,
+     "lost": 1,
+     "carry_pct": -6.38,
+     "fresh_pct": -5.73,
+     "money": 336756
+    },
+    {
+     "day": "2026-12-04",
+     "trades": 4,
+     "lost": 2,
+     "carry_pct": -13.05,
+     "fresh_pct": -13.15,
+     "money": 292819
+    },
+    {
+     "day": "2026-12-07",
+     "trades": 2,
+     "lost": 2,
+     "carry_pct": -26.85,
+     "fresh_pct": -26.3,
+     "money": 214195
+    },
+    {
+     "day": "2026-12-08",
+     "trades": 17,
+     "lost": 8,
+     "carry_pct": 18.91,
+     "fresh_pct": 17.37,
+     "money": 254703
+    },
+    {
+     "day": "2026-12-09",
+     "trades": 3,
+     "lost": 3,
+     "carry_pct": -19.99,
+     "fresh_pct": -20.08,
+     "money": 203795
+    },
+    {
+     "day": "2026-12-10",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 17.95,
+     "fresh_pct": 17.89,
+     "money": 240371
+    },
+    {
+     "day": "2026-12-11",
+     "trades": 3,
+     "lost": 2,
+     "carry_pct": 46.06,
+     "fresh_pct": 46.84,
+     "money": 351088
+    },
+    {
+     "day": "2026-12-14",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": -2.18,
+     "fresh_pct": -2.38,
+     "money": 343445
+    },
+    {
+     "day": "2026-12-15",
+     "trades": 19,
+     "lost": 9,
+     "carry_pct": -44.24,
+     "fresh_pct": -43.5,
+     "money": 191520
+    }
+   ]
+  },
+  "A: rules that helped alone, earlier days": {
+   "end": 9442617718,
+   "trades": 154,
+   "lost": 44,
+   "won": 110,
+   "up": 24,
+   "down": 4,
+   "flat": 0,
+   "sum_fresh_pct": 2014.5,
+   "worst": {
+    "day": "2026-12-10",
+    "trades": 2,
+    "lost": 2,
+    "carry_pct": -19.2,
+    "fresh_pct": -17.28,
+    "money": 6395116547
+   },
+   "best": {
+    "day": "2026-11-17",
+    "trades": 8,
+    "lost": 1,
+    "carry_pct": 464.76,
+    "fresh_pct": 456.12,
+    "money": 5660467
+   },
+   "days": [
+    {
+     "day": "2026-11-04",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": 33.69,
+     "fresh_pct": 33.69,
+     "money": 133686
+    },
+    {
+     "day": "2026-11-05",
+     "trades": 3,
+     "lost": 2,
+     "carry_pct": 4.79,
+     "fresh_pct": 4.46,
+     "money": 140092
+    },
+    {
+     "day": "2026-11-06",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 73.0,
+     "fresh_pct": 71.01,
+     "money": 242353
+    },
+    {
+     "day": "2026-11-09",
+     "trades": 12,
+     "lost": 3,
+     "carry_pct": 226.59,
+     "fresh_pct": 224.05,
+     "money": 791496
+    },
+    {
+     "day": "2026-11-11",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 7.61,
+     "fresh_pct": 8.02,
+     "money": 851696
+    },
+    {
+     "day": "2026-11-12",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 17.52,
+     "fresh_pct": 16.31,
+     "money": 1000890
+    },
+    {
+     "day": "2026-11-13",
+     "trades": 5,
+     "lost": 2,
+     "carry_pct": 2.02,
+     "fresh_pct": 0.88,
+     "money": 1021112
+    },
+    {
+     "day": "2026-11-16",
+     "trades": 2,
+     "lost": 1,
+     "carry_pct": -1.84,
+     "fresh_pct": -1.78,
+     "money": 1002275
+    },
+    {
+     "day": "2026-11-17",
+     "trades": 8,
+     "lost": 1,
+     "carry_pct": 464.76,
+     "fresh_pct": 456.12,
+     "money": 5660467
+    },
+    {
+     "day": "2026-11-18",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 23.62,
+     "fresh_pct": 22.73,
+     "money": 6997468
+    },
+    {
+     "day": "2026-11-19",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 81.12,
+     "fresh_pct": 75.36,
+     "money": 12673945
+    },
+    {
+     "day": "2026-11-20",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 79.37,
+     "fresh_pct": 75.57,
+     "money": 22733433
+    },
+    {
+     "day": "2026-11-23",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 142.9,
+     "fresh_pct": 133.74,
+     "money": 55219643
+    },
+    {
+     "day": "2026-11-25",
+     "trades": 6,
+     "lost": 0,
+     "carry_pct": 101.22,
+     "fresh_pct": 96.75,
+     "money": 111111529
+    },
+    {
+     "day": "2026-11-26",
+     "trades": 6,
+     "lost": 1,
+     "carry_pct": 56.12,
+     "fresh_pct": 52.67,
+     "money": 173472474
+    },
+    {
+     "day": "2026-11-27",
+     "trades": 6,
+     "lost": 0,
+     "carry_pct": 52.02,
+     "fresh_pct": 48.96,
+     "money": 263706767
+    },
+    {
+     "day": "2026-11-30",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 20.19,
+     "fresh_pct": 19.31,
+     "money": 316961607
+    },
+    {
+     "day": "2026-12-01",
+     "trades": 11,
+     "lost": 3,
+     "carry_pct": 273.8,
+     "fresh_pct": 268.08,
+     "money": 1184798314
+    },
+    {
+     "day": "2026-12-02",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 1.31,
+     "fresh_pct": 1.05,
+     "money": 1200299176
+    },
+    {
+     "day": "2026-12-03",
+     "trades": 1,
+     "lost": 1,
+     "carry_pct": -3.52,
+     "fresh_pct": -3.14,
+     "money": 1158087253
+    },
+    {
+     "day": "2026-12-04",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 13.98,
+     "fresh_pct": 13.92,
+     "money": 1320032663
+    },
+    {
+     "day": "2026-12-07",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 15.61,
+     "fresh_pct": 14.79,
+     "money": 1526050755
+    },
+    {
+     "day": "2026-12-08",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 346.18,
+     "fresh_pct": 334.96,
+     "money": 6809009231
+    },
+    {
+     "day": "2026-12-09",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 16.24,
+     "fresh_pct": 15.21,
+     "money": 7914678695
+    },
+    {
+     "day": "2026-12-10",
+     "trades": 2,
+     "lost": 2,
+     "carry_pct": -19.2,
+     "fresh_pct": -17.28,
+     "money": 6395116547
+    },
+    {
+     "day": "2026-12-11",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 40.8,
+     "fresh_pct": 39.63,
+     "money": 9004259776
+    },
+    {
+     "day": "2026-12-14",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": -14.99,
+     "fresh_pct": -14.06,
+     "money": 7654776257
+    },
+    {
+     "day": "2026-12-15",
+     "trades": 11,
+     "lost": 4,
+     "carry_pct": 23.36,
+     "fresh_pct": 23.53,
+     "money": 9442617718
+    }
+   ]
+  },
+  "B: rules the full account missed, earlier days": {
+   "end": 9215013855,
+   "trades": 150,
+   "lost": 42,
+   "won": 108,
+   "up": 23,
+   "down": 4,
+   "flat": 1,
+   "sum_fresh_pct": 1954.9,
+   "worst": {
+    "day": "2026-11-16",
+    "trades": 3,
+    "lost": 2,
+    "carry_pct": -16.71,
+    "fresh_pct": -16.65,
+    "money": 564750
+   },
+   "best": {
+    "day": "2026-11-17",
+    "trades": 9,
+    "lost": 2,
+    "carry_pct": 461.65,
+    "fresh_pct": 455.8,
+    "money": 3171926
+   },
+   "days": [
+    {
+     "day": "2026-11-04",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": 33.69,
+     "fresh_pct": 33.69,
+     "money": 133686
+    },
+    {
+     "day": "2026-11-05",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 8.89,
+     "fresh_pct": 8.76,
+     "money": 145575
+    },
+    {
+     "day": "2026-11-06",
+     "trades": 5,
+     "lost": 1,
+     "carry_pct": 70.85,
+     "fresh_pct": 70.92,
+     "money": 248710
+    },
+    {
+     "day": "2026-11-09",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 175.12,
+     "fresh_pct": 174.71,
+     "money": 684252
+    },
+    {
+     "day": "2026-11-11",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 6.37,
+     "fresh_pct": 6.46,
+     "money": 727838
+    },
+    {
+     "day": "2026-11-12",
+     "trades": 6,
+     "lost": 2,
+     "carry_pct": 6.97,
+     "fresh_pct": 7.2,
+     "money": 778581
+    },
+    {
+     "day": "2026-11-13",
+     "trades": 3,
+     "lost": 2,
+     "carry_pct": -12.92,
+     "fresh_pct": -12.6,
+     "money": 678022
+    },
+    {
+     "day": "2026-11-16",
+     "trades": 3,
+     "lost": 2,
+     "carry_pct": -16.71,
+     "fresh_pct": -16.65,
+     "money": 564750
+    },
+    {
+     "day": "2026-11-17",
+     "trades": 9,
+     "lost": 2,
+     "carry_pct": 461.65,
+     "fresh_pct": 455.8,
+     "money": 3171926
+    },
+    {
+     "day": "2026-11-18",
+     "trades": 4,
+     "lost": 1,
+     "carry_pct": 26.22,
+     "fresh_pct": 24.86,
+     "money": 4003487
+    },
+    {
+     "day": "2026-11-19",
+     "trades": 4,
+     "lost": 0,
+     "carry_pct": 100.59,
+     "fresh_pct": 93.24,
+     "money": 8030634
+    },
+    {
+     "day": "2026-11-20",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 79.31,
+     "fresh_pct": 75.57,
+     "money": 14399685
+    },
+    {
+     "day": "2026-11-23",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 142.9,
+     "fresh_pct": 133.74,
+     "money": 34976598
+    },
+    {
+     "day": "2026-11-25",
+     "trades": 6,
+     "lost": 0,
+     "carry_pct": 101.21,
+     "fresh_pct": 96.75,
+     "money": 70375521
+    },
+    {
+     "day": "2026-11-26",
+     "trades": 5,
+     "lost": 0,
+     "carry_pct": 73.66,
+     "fresh_pct": 68.35,
+     "money": 122211247
+    },
+    {
+     "day": "2026-11-27",
+     "trades": 8,
+     "lost": 1,
+     "carry_pct": 11.13,
+     "fresh_pct": 9.87,
+     "money": 135817178
+    },
+    {
+     "day": "2026-11-30",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 20.19,
+     "fresh_pct": 19.31,
+     "money": 163244812
+    },
+    {
+     "day": "2026-12-01",
+     "trades": 13,
+     "lost": 5,
+     "carry_pct": 215.8,
+     "fresh_pct": 211.66,
+     "money": 515521038
+    },
+    {
+     "day": "2026-12-02",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 1.31,
+     "fresh_pct": 1.05,
+     "money": 522264736
+    },
+    {
+     "day": "2026-12-03",
+     "trades": 0,
+     "lost": 0,
+     "carry_pct": 0.0,
+     "fresh_pct": 0.0,
+     "money": 522264736
+    },
+    {
+     "day": "2026-12-04",
+     "trades": 2,
+     "lost": 0,
+     "carry_pct": 47.96,
+     "fresh_pct": 45.51,
+     "money": 772736702
+    },
+    {
+     "day": "2026-12-07",
+     "trades": 3,
+     "lost": 1,
+     "carry_pct": 15.61,
+     "fresh_pct": 14.79,
+     "money": 893338306
+    },
+    {
+     "day": "2026-12-08",
+     "trades": 12,
+     "lost": 4,
+     "carry_pct": 328.99,
+     "fresh_pct": 319.9,
+     "money": 3832343525
+    },
+    {
+     "day": "2026-12-09",
+     "trades": 3,
+     "lost": 0,
+     "carry_pct": 16.24,
+     "fresh_pct": 15.21,
+     "money": 4454651909
+    },
+    {
+     "day": "2026-12-10",
+     "trades": 1,
+     "lost": 1,
+     "carry_pct": -10.14,
+     "fresh_pct": -9.44,
+     "money": 4002873261
+    },
+    {
+     "day": "2026-12-11",
+     "trades": 4,
+     "lost": 0,
+     "carry_pct": 64.7,
+     "fresh_pct": 58.8,
+     "money": 6592912623
+    },
+    {
+     "day": "2026-12-14",
+     "trades": 5,
+     "lost": 3,
+     "carry_pct": -14.99,
+     "fresh_pct": -14.06,
+     "money": 5604821538
+    },
+    {
+     "day": "2026-12-15",
+     "trades": 10,
+     "lost": 3,
+     "carry_pct": 64.41,
+     "fresh_pct": 61.53,
+     "money": 9215013855
+    }
+   ]
+  }
+ },
+ "chosen": {
+  "A: rules that helped alone, earlier days": {
+   "2026-11-04": [
+    "filler",
+    "rest_all",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-05": [
+    "filler",
+    "rest_all",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-06": [
+    "filler",
+    "rest_all",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-09": [
+    "filler",
+    "rest_all",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-11": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-12": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-13": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-16": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-17": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-18": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-19": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-20": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-23": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-25": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-26": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-27": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-11-30": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-01": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-02": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-03": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-04": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-07": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-08": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-09": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-10": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-11": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-14": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ],
+   "2026-12-15": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "high_call",
+    "late_take"
+   ]
+  },
+  "B: rules the full account missed, earlier days": {
+   "2026-11-04": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-05": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-06": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-09": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put"
+   ],
+   "2026-11-11": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put"
+   ],
+   "2026-11-12": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put"
+   ],
+   "2026-11-13": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put"
+   ],
+   "2026-11-16": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-17": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-18": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-19": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-20": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "quiet_start",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-23": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-25": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-26": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-27": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-11-30": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-01": [
+    "filler",
+    "rest_all",
+    "iv_line",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-02": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "cheaper",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-03": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-04": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-07": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-08": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-09": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-10": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-11": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-14": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ],
+   "2026-12-15": [
+    "filler",
+    "rest_all",
+    "rest_lead",
+    "iv_line",
+    "rest_any",
+    "or_open",
+    "crowd_won",
+    "crowd_lost",
+    "jump",
+    "against",
+    "late_put",
+    "late_take"
+   ]
+  }
+ }
+}

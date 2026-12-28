@@ -1,0 +1,10 @@
+files 217 calls without an encoding: 9
+apex/engine/levels.py:124  [open mode 'r']  with open(os.path.join(config.DATA_DIR, "chain_latest.json")) as f:
+apex/engine/paper.py:2643  [open mode '?']  with open(tmp, "wb" if data else "w", buffering=1024 * 1024, **options) as f:
+apex/feed_breeze.py:278  [open mode 'r']  d = json.load(open(self.path))
+apex/feed_breeze.py:371  [open mode 'r']  return json.load(open(config.TOKEN_CACHE_JSON))
+apex/feed_breeze.py:377  [open mode 'w']  json.dump(self.cache, open(config.TOKEN_CACHE_JSON, "w"), indent=1)
+apex/feed_breeze.py:1049  [open mode 'w']  with open(tmp, "w") as f:
+apex/forecast_lab/tape.py:121  [open mode 'w']  json.dump(res, open(os.path.join(OUT, f"walk_{tag}.json"), "w"), indent=1)
+research/audits/doc210/diagnose_handoff.py:84  [write_text]  Path(path).write_text(json.dumps([seen, gaps]))
+research/audits/doc210/diagnose_handoff.py:200  [read_text]  count, gaps = json.loads(path.read_text())

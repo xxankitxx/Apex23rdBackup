@@ -1,0 +1,164 @@
+rows with blanks: 3 [('09', '8 ITM-HOLD', '2', 'itm_vw'), ('09', '8 ITM-HOLD', '3', 'itm_vw'), ('09', '8 ITM-HOLD', '5', 'itm_vw')]
+kind  control  existing  idea  reference   All
+ag                                            
+01          0         0    32          0    32
+02          0         0    22          0    22
+03          0         0    36          0    36
+04          0         8    35          0    43
+05          0         0    23          0    23
+06          0         2    53          0    55
+07          0         0    24          0    24
+08          0         9    27          0    36
+09          0         0    24          0    24
+10         15         0    69          0    84
+11          4         0    29          2    35
+12          0         0   166          0   166
+13          0         0   120          5   125
+14         19        22    24          0    65
+15          3         0   115          0   118
+16          0         0   502          0   502
+All        41        41  1301          7  1390
+no change 25 exact copies 35
+{'01': 3, '03': 1, '06': 1, '07': 1, '09': 2, '11': 1, '12': 10, '14': 4, '15': 8, '16': 4}
+used in the luck check 1286 of which changed on 10+ days 1084
+ideas (agent+idea+setting ignoring book) 435
+groups moving together: corr .9 1016  .7 592  .5 259
+spread of settings equals 16.3 separate directions (30 days allow under 29)
+filters that could be checked 344 not matched 0 {}
+average: apparent day gain 6.01  what random dropping alone gives 5.92  left over 0.09
+
+[FILTERS AGAINST DROPPING THE SAME SHARE, all days] 267 settings, 30 days. best score 2.89 = 16 | D1 | b_side1030 | family:dc12 (gain +7.3); (sign-flip score 2.59); best by luck: middle 2.50 (resampled) 2.47 (sign flip), 95 % 3.54 3.03; chance of as good 0.245 / 0.351; like 75 / 70 independent tries
+   one-setting p<.05: 10 expected if nothing works about 13 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 0
+     ag       idea     setting            book     chg  chdays    gain  score      p  pass10   pmax  excess  new_day  dropped
+231  16         D1  b_side1030     family:dc12   568.0      29  16.478  2.885  0.003   False  0.351   7.288   -6.712    0.378
+197  16         A1           3      family:s01    73.0      25   3.603  2.265  0.016   False  0.907   2.356   -6.869    0.119
+234  16         D1  b_side1030  family:ft_prem   280.0      29  12.791  1.994  0.028   False  0.991   6.883   -0.283    0.345
+170  16         A1           1      family:s01    12.0      10   1.034  1.903  0.036   False  0.997   0.829   -9.438    0.020
+183  16         A1           2      family:s01    29.0      20   1.790  1.875  0.039   False  0.998   1.295   -8.682    0.047
+249  16         D1    c_expiry     family:fade  1043.0      24  18.110  1.856  0.034   False  0.999   5.163    1.839    0.791
+228  16         D1      a_wide    family:swing   410.0      17  10.324  1.842  0.039   False  0.999   8.090    7.000    0.509
+157  13    6 TREND        5min     s03_recruit  1271.0      30  23.318  1.841  0.050   False  0.999   7.772  -16.978    0.443
+18   09  5 CH-RENT         1.5        ch_break    58.0      20   4.980  1.827  0.039   False  0.999   3.413    2.423    0.624
+114  13    3 AGREE        120s    s01_ctl_cash    80.0      21   2.823  1.762  0.046   False  1.000   2.171    1.285    0.339
+194  16         A1           3      family:p02   351.0      30   7.901  1.675  0.057   False  1.000   3.799  -16.678    0.175
+104  13   2 STRONG      top50%        p02_top1   254.0      25   8.966  1.569  0.067   False  1.000   4.595    0.508    0.488
+
+[FILTERS AGAINST DROPPING THE SAME SHARE, all days capped +/-10] 267 settings, 30 days. best score 4.12 = 16 | D1 | c_expiry | family:s03 (gain +5.5); (sign-flip score 3.33); best by luck: middle 2.53 (resampled) 2.63 (sign flip), 95 % 3.42 3.29; chance of as good 0.004 / 0.042; like 81 / 103 independent tries
+   one-setting p<.05: 22 expected if nothing works about 13 | survivors 10 %: 2  20 %: 3 | resampled only 6 sign only 3
+     ag     idea     setting             book     chg  chdays    gain  score      p  pass10   pmax  excess  new_day  dropped
+264  16       D1    c_expiry       family:s03  2304.0      24  34.661  4.123  0.000    True  0.042   3.557   -5.350    0.815
+249  16       D1    c_expiry      family:fade  1043.0      24  18.110  3.689  0.001    True  0.115   5.163    1.839    0.791
+231  16       D1  b_side1030      family:dc12   568.0      29  16.478  3.244  0.002   False  0.297   7.288   -6.712    0.378
+256  16       D1    c_expiry       family:n06  1795.0      24  30.486  2.926  0.004   False  0.523   1.636   -7.639    0.814
+255  16       D1    c_expiry       family:n02  1773.0      24  22.947  2.914  0.004   False  0.533   1.291   -4.211    0.808
+262  16       D1    c_expiry  family:prem_mom   251.0      24  10.918  2.712  0.007   False  0.700  -0.009   -6.114    0.589
+157  13  6 TREND        5min      s03_recruit  1271.0      30  23.318  2.551  0.009   False  0.821   7.772  -16.978    0.443
+254  16       D1    c_expiry       family:n01  1826.0      24  25.468  2.398  0.013   False  0.910  -2.182  -10.033    0.803
+69   12  6 cheap         120       n02_ctl_mr  1661.0      29  20.827  2.330  0.014   False  0.939   1.657   -1.925    0.849
+261  16       D1    c_expiry       family:p05  1200.0      24  14.721  2.289  0.015   False  0.952   2.009   -2.051    0.769
+197  16       A1           3       family:s01    73.0      25   3.603  2.276  0.015   False  0.956   2.356   -6.869    0.119
+187  16       A1           3      family:dc12   440.0      28  10.830  1.994  0.029   False  0.996   3.701  -12.360    0.293
+
+[FILTERS AGAINST DROPPING THE SAME SHARE, without 17 Nov and 8 Dec] 267 settings, 28 days. best score 3.30 = 16 | D1 | b_side1030 | family:dc12 (gain +8.2); (sign-flip score 2.84); best by luck: middle 2.50 (resampled) 2.48 (sign flip), 95 % 3.51 3.04; chance of as good 0.086 / 0.139; like 73 / 70 independent tries
+   one-setting p<.05: 14 expected if nothing works about 13 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 4
+     ag       idea     setting               book     chg  chdays    gain  score      p  pass10   pmax  excess  new_day  dropped
+231  16         D1  b_side1030        family:dc12   568.0      29  16.478  3.302  0.001   False  0.139   7.288   -6.712    0.378
+187  16         A1           3        family:dc12   440.0      28  10.830  2.731  0.006   False  0.526   3.701  -12.360    0.293
+234  16         D1  b_side1030     family:ft_prem   280.0      29  12.791  2.535  0.008   False  0.715   6.883   -0.283    0.345
+264  16         D1    c_expiry         family:s03  2304.0      24  34.661  2.163  0.017   False  0.959   3.557   -5.350    0.815
+239  16         D1  b_side1030         family:n06   816.0      30  17.010  2.088  0.023   False  0.978   5.670  -21.116    0.370
+180  16         A1           2         family:p02   151.0      29   4.031  2.034  0.028   False  0.987   2.283  -20.548    0.075
+229  16         D1  b_side1030  family:adv_expand   117.0      23   9.103  1.931  0.034   False  0.996   5.042    2.461    0.359
+104  13   2 STRONG      top50%           p02_top1   254.0      25   8.966  1.858  0.043   False  0.998   4.595    0.508    0.488
+18   09  5 CH-RENT         1.5           ch_break    58.0      20   4.980  1.833  0.038   False  0.999   3.413    2.423    0.624
+194  16         A1           3         family:p02   351.0      30   7.901  1.783  0.048   False  0.999   3.799  -16.678    0.175
+114  13    3 AGREE        120s       s01_ctl_cash    80.0      21   2.823  1.744  0.046   False  1.000   2.171    1.285    0.339
+89   13   2 STRONG      top10%       p05_adaptive  1426.0      30  16.755  1.716  0.048   False  1.000   1.663   -0.186    0.897
+
+[FILTERS AGAINST DROPPING THE SAME SHARE, without 17 Nov and 8 Dec capped +/-10] 267 settings, 28 days. best score 5.67 = 16 | D1 | c_expiry | family:s03 (gain +6.6); (sign-flip score 3.90); best by luck: middle 2.52 (resampled) 2.62 (sign flip), 95 % 3.39 3.27; chance of as good 0.000 / 0.002; like 76 / 97 independent tries
+   one-setting p<.05: 22 expected if nothing works about 13 | survivors 10 %: 5  20 %: 12 | resampled only 15 sign only 10
+     ag     idea     setting               book     chg  chdays    gain  score      p  pass10   pmax  excess  new_day  dropped
+264  16       D1    c_expiry         family:s03  2304.0      24  34.661  5.669  0.000    True  0.002   3.557   -5.350    0.815
+249  16       D1    c_expiry        family:fade  1043.0      24  18.110  4.054  0.000    True  0.053   5.163    1.839    0.791
+256  16       D1    c_expiry         family:n06  1795.0      24  30.486  3.918  0.000    True  0.072   1.636   -7.639    0.814
+231  16       D1  b_side1030        family:dc12   568.0      29  16.478  3.530  0.001    True  0.171   7.288   -6.712    0.378
+255  16       D1    c_expiry         family:n02  1773.0      24  22.947  3.423  0.001    True  0.212   1.291   -4.211    0.808
+261  16       D1    c_expiry         family:p05  1200.0      24  14.721  3.025  0.003   False  0.451   2.009   -2.051    0.769
+262  16       D1    c_expiry    family:prem_mom   251.0      24  10.918  2.997  0.003   False  0.473  -0.009   -6.114    0.589
+66   12  6 cheap         120      n01_ctl_price  1486.0      30  28.271  2.824  0.005   False  0.613  -1.133   -7.981    0.843
+67   12  6 cheap         120  n01_ctl_price_ind  1493.0      30  27.917  2.759  0.006   False  0.669  -1.172   -7.899    0.844
+69   12  6 cheap         120         n02_ctl_mr  1661.0      29  20.827  2.716  0.006   False  0.704   1.657   -1.925    0.849
+187  16       A1           3        family:dc12   440.0      28  10.830  2.699  0.007   False  0.717   3.701  -12.360    0.293
+254  16       D1    c_expiry         family:n01  1826.0      24  25.468  2.681  0.007   False  0.732  -2.182  -10.033    0.803
+
+[NEW RESULT PER TRADE LESS OLD RESULT PER TRADE, all days] 376 settings, 30 days. best score 2.48 = 12 | 2 longer | 1 | n01_ctl_price (gain +0.3); (sign-flip score 2.29); best by luck: middle 2.52 (resampled) 2.57 (sign flip), 95 % 3.55 3.13; chance of as good 0.534 / 0.850; like 79 / 90 independent tries
+   one-setting p<.05: 20 expected if nothing works about 19 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 0
+     ag           idea setting               book  trades  chdays   gain    new  against  score      p  pass10   pmax
+20   12       2 longer       1      n01_ctl_price    1599      30  0.297 -0.472   -0.769  2.477  0.010   False  0.850
+356  16             E2      40    family:straddle      89      14  4.183  4.455    0.272  2.426  0.010   False  0.882
+21   12       2 longer       1  n01_ctl_price_ind    1607      30  0.287 -0.465   -0.753  2.339  0.013   False  0.927
+211  16             E2      20     family:futures      57      25  4.075  3.712   -0.364  2.271  0.016   False  0.954
+241  16             E4       2         family:n01    2273      30  0.215 -0.473   -0.688  2.182  0.019   False  0.977
+339  16             E4       4         family:s03    2828      30  0.551  0.017   -0.533  2.156  0.019   False  0.981
+161  16             E1      30    family:ch_break      93      21  2.529  1.653   -0.877  2.144  0.019   False  0.983
+80   12  7 strong+long       5      n01_ctl_price     242      30  1.003  0.233   -0.769  2.109  0.022   False  0.987
+
+[NEW RESULT PER TRADE LESS OLD RESULT PER TRADE, without 17 Nov and 8 Dec] 375 settings, 28 days. best score 3.74 = 16 | E4 | 4 | family:prem_mom (gain +1.3); (sign-flip score 3.09); best by luck: middle 2.51 (resampled) 2.56 (sign flip), 95 % 3.55 3.12; chance of as good 0.030 / 0.059; like 76 / 84 independent tries
+   one-setting p<.05: 18 expected if nothing works about 19 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 1
+     ag           idea setting               book  trades  chdays   gain    new  against  score      p  pass10   pmax
+314  16             E4       4    family:prem_mom     374      28  1.257  0.180   -1.077  3.744  0.001   False  0.059
+240  16             E4       2         family:n01    2139      28  0.239 -0.470   -0.708  2.322  0.013   False  0.934
+79   12  7 strong+long       5      n01_ctl_price     228      28  1.062  0.267   -0.795  2.285  0.013   False  0.948
+80   12  7 strong+long       5  n01_ctl_price_ind     227      28  1.066  0.289   -0.777  2.273  0.014   False  0.952
+160  16             E1      30    family:ch_break      93      21  2.529  1.653   -0.877  2.141  0.019   False  0.982
+127  13        5 FLOOR    0.10          p02_clock     255      25  0.811  0.411   -0.400  2.049  0.023   False  0.993
+19   12       2 longer       1      n01_ctl_price    1503      28  0.244 -0.551   -0.795  2.009  0.026   False  0.995
+128  13        5 FLOOR    0.15          p02_clock      68      14  0.845  0.446   -0.400  1.991  0.028   False  0.996
+
+[NEW RESULT PER TRADE LESS RANDOM ENTRIES UNDER THE SAME RULE, all days] 347 settings, 30 days. best score 2.58 = 16 | E2 | 40 | family:straddle (gain +5.6); (sign-flip score 2.37); best by luck: middle 2.45 (resampled) 2.49 (sign flip), 95 % 3.50 3.11; chance of as good 0.402 / 0.644; like 67 / 74 independent tries
+   one-setting p<.05: 26 expected if nothing works about 17 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 0
+     ag      idea setting              book  trades  chdays    gain     new  against  score      p  pass10   pmax
+327  16        E2      40   family:straddle      89      14   5.606   4.455   -1.151  2.584  0.007   False  0.644
+182  16        E2      20    family:futures      57      25   5.053   3.712   -1.342  2.327  0.013   False  0.837
+319  16        E3      25  family:sq_expand      60      25  14.103  15.342    1.239  2.271  0.014   False  0.869
+4    12  2 longer       1        n02_ctl_mr    1710      30   0.328  -0.167   -0.496  2.184  0.017   False  0.911
+12   12  2 longer       5        n02_ctl_mr    1011      30   0.583  -0.139   -0.722  2.177  0.019   False  0.913
+330  16        E3      15   family:straddle      89      14   4.149   2.454   -1.695  2.087  0.021   False  0.946
+7    12  2 longer       1          n06_lead      80      23   0.750   0.053   -0.697  1.998  0.027   False  0.969
+285  16        E4       3   family:prem_mom     426      30   0.544   0.051   -0.493  1.994  0.027   False  0.969
+
+[NEW RESULT PER TRADE LESS RANDOM ENTRIES UNDER THE SAME RULE, without 17 Nov and 8 Dec] 347 settings, 28 days. best score 1.96 = 13 | 8 RUN | 20 | s01_ctl_cash (gain +1.4); (sign-flip score 1.87); best by luck: middle 2.43 (resampled) 2.48 (sign flip), 95 % 3.48 3.10; chance of as good 0.843 / 0.976; like 63 / 71 independent tries
+   one-setting p<.05: 12 expected if nothing works about 17 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 0
+     ag      idea setting              book  trades  chdays    gain     new  against  score      p  pass10   pmax
+107  13     8 RUN      20      s01_ctl_cash     207      26   1.408   0.502   -0.906  1.960  0.029   False  0.976
+12   12  2 longer       5        n02_ctl_mr     942      28   0.554  -0.238   -0.792  1.939  0.031   False  0.979
+268  16        E2    none        family:p05    1453      28   3.379   1.659   -1.719  1.914  0.033   False  0.983
+319  16        E3      25  family:sq_expand      54      23  12.853  13.312    0.458  1.865  0.036   False  0.988
+7    12  2 longer       1          n06_lead      78      21   0.704  -0.074   -0.777  1.863  0.036   False  0.988
+132  16        E1      30   family:ch_break      93      21   2.852   1.653   -1.199  1.842  0.037   False  0.990
+108  13     8 RUN      20      s01_ctl_sfut     217      27   1.016   0.110   -0.906  1.804  0.040   False  0.993
+4    12  2 longer       1        n02_ctl_mr    1613      28   0.225  -0.268   -0.492  1.775  0.043   False  0.995
+
+[NEW RESULT PER TRADE ABOVE ZERO, all days] 379 settings, 30 days. best score 2.09 = 16 | E2 | 40 | family:straddle (gain +4.5); (sign-flip score 1.98); best by luck: middle 2.53 (resampled) 2.49 (sign flip), 95 % 3.60 3.14; chance of as good 0.829 / 0.929; like 81 / 74 independent tries
+   one-setting p<.05: 2 expected if nothing works about 19 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 0
+     ag idea setting              book  trades  chdays    gain     new  against  score      p  pass10   pmax
+359  16   E2      40   family:straddle      89      14   4.455   4.455        0  2.087  0.020   False  0.929
+351  16   E3      25  family:sq_expand      60      25  15.342  15.342        0  2.034  0.026   False  0.945
+214  16   E2      20    family:futures      57      25   3.712   3.712        0  1.652  0.056   False  0.995
+355  16   E1      10   family:straddle      89      14   4.649   4.649        0  1.565  0.069   False  0.998
+345  16   E1      60  family:sq_expand      60      25   8.445   8.445        0  1.563  0.065   False  0.998
+357  16   E1      60   family:straddle      89      14  11.918  11.918        0  1.500  0.078   False  0.999
+354  16   E4       4  family:sq_expand      60      25   1.708   1.708        0  1.417  0.084   False  1.000
+211  16   E1      10    family:futures      57      25   1.729   1.729        0  1.376  0.091   False  1.000
+
+[NEW RESULT PER TRADE ABOVE ZERO, without 17 Nov and 8 Dec] 378 settings, 28 days. best score 1.60 = 16 | E3 | 25 | family:sq_expand (gain +13.3); (sign-flip score 1.56); best by luck: middle 2.53 (resampled) 2.47 (sign flip), 95 % 3.58 3.13; chance of as good 0.987 / 0.995; like 79 / 68 independent tries
+   one-setting p<.05: 0 expected if nothing works about 19 | survivors 10 %: 0  20 %: 0 | resampled only 0 sign only 0
+     ag     idea setting              book  trades  chdays    gain     new  against  score      p  pass10   pmax
+350  16       E3      25  family:sq_expand      54      23  13.312  13.312        0  1.604  0.061   False  0.995
+356  16       E1      60   family:straddle      66      12  13.408  13.408        0  1.286  0.104   False  1.000
+163  16       E1      30   family:ch_break      93      21   1.653   1.653        0  1.214  0.120   False  1.000
+354  16       E1      10   family:straddle      66      12   4.639   4.639        0  1.170  0.150   False  1.000
+302  16       E3      25        family:p05    1453      28   3.213   3.213        0  1.071  0.149   False  1.000
+130  13  5 FLOOR    0.10         p02_clock     255      25   0.411   0.411        0  1.058  0.152   False  1.000
+131  13  5 FLOOR    0.15         p02_clock      68      14   0.446   0.446        0  1.053  0.159   False  1.000
+347  16       E2    none  family:sq_expand      54      23   6.561   6.561        0  1.024  0.171   False  1.000

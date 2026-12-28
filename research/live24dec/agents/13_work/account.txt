@@ -1,0 +1,36 @@
+ts_c20_9y in the live account 2026-12-02 2026-12-22 n 53 days 14 lost 32 avg loss -10.3 avg win 10.9 mean -1.90 sum -100.5 worst -16.6 Rs -151414 worst Rs -52234
+    COUNCIL BE_LOCK 10 lost 1 sum 18.2
+    COUNCIL FWD_TRAIL 9 lost 7 sum -20.6
+    COUNCIL SL 15 lost 15 sum -231.9
+    COUNCIL STALL 12 lost 9 sum -19.1
+    COUNCIL STALL_LOCK 5 lost 0 sum 26.6
+    COUNCIL TP 2 lost 0 sum 126.5
+c20_9y in the live account 2026-11-09 2026-11-23 n 45 days 10 lost 30 avg loss -8.5 avg win 24.0 mean 2.37 sum 106.8 worst -22.0 Rs 246756 worst Rs -14202
+    COUNCIL BE_LOCK 5 lost 4 sum -1.3
+    COUNCIL FWD_TRAIL 28 lost 21 sum -78.0
+    COUNCIL PREM_TRAIL 2 lost 0 sum 127.6
+    COUNCIL RAMP_LOCK 1 lost 0 sum 17.0
+    COUNCIL SL 5 lost 5 sum -81.1
+    COUNCIL TIME 4 lost 0 sum 122.6
+conductor 118631.08
+    apex_edge 09:28:57 09:45:54 PE 25500.0 136.15 164.7 21.0 20413 None 20810.44 TARGET (premium +21.0 %) ['src', 'net_rs', 'depth_net_estimate']
+    spot_orb45 10:00:13 10:26:48 PE 25450.0 150.55 167.6 11.3 13299 None 13338.3 LOCK (167.60 fell 10.1 % from best 186.40; armed +18 % at 10:17:51) ['src', 'net_rs', 'depth_net_estimate']
+    apex_edge 11:06:54 11:10:50 PE 25400.0 154.05 138.5 -10.1 -13140 None -13463.87 STOP (premium -10.1 %) ['src', 'net_rs', 'depth_net_estimate']
+    apex_edge 11:45:59 12:15:59 CE 25350.0 139.05 136.75 -1.7 -1944 None -2053.79 TIME (max hold 30 min) ['src', 'net_rs', 'depth_net_estimate']
+conductor_p4 112058.77
+    apex_edge 09:28:57 09:45:54 PE 25500.0 136.15 164.7 21.0 20413 None 20810.44 TARGET (premium +21.0 %) ['src', 'net_rs', 'depth_net_estimate']
+    noise_brk 09:58:00 10:03:48 PE 25450.0 148.05 154.7 4.5 5187 None 4083.32 COUNCIL STALL_LOCK ['src', 'net_rs', 'depth_net_estimate']
+    noise_brk 10:09:00 10:14:56 PE 25450.0 147.2 154.5 5.0 6168 None 4843.97 COUNCIL STALL_LOCK ['src', 'net_rs', 'depth_net_estimate']
+    ts_c20_9y 11:05:42 11:13:22 PE 25400.0 159.9 135.4 -15.3 -19110 None -19452.0 COUNCIL SL ['src', 'net_rs', 'depth_net_estimate']
+    noise_brk 11:28:00 11:33:02 PE 25450.0 149.4 155.45 4.0 4326 None 3672.48 COUNCIL STALL_LOCK ['src', 'net_rs', 'depth_net_estimate']
+    apex_edge 11:45:59 12:15:59 CE 25350.0 139.05 136.75 -1.7 -1794 None -1899.44 TIME (max hold 30 min) ['src', 'net_rs', 'depth_net_estimate']
+apex_edge 106639.75
+    None 09:28:57 09:45:54 PE 25500.0 136.15 164.7 21.0 20413 None None TARGET (premium +21.0 %) []
+    None 11:06:54 11:10:50 PE 25400.0 154.05 138.5 -10.1 -12129 None None STOP (premium -10.1 %) []
+    None 11:45:59 12:15:59 CE 25350.0 139.05 136.75 -1.7 -1644 None None TIME (max hold 30 min) []
+spot_orb45 111082.5
+    None 10:00:13 10:26:48 PE 25450.0 150.55 167.6 11.3 11082 None None LOCK (167.60 fell 10.1 % from best 186.40; armed +18 % at 10:17:51) []
+noise_brk 113393.25
+    None 09:58:00 10:03:48 PE 25450.0 148.05 154.7 4.5 4322 None None COUNCIL STALL_LOCK []
+    None 10:09:00 10:14:56 PE 25450.0 147.2 154.5 5.0 4745 None None COUNCIL STALL_LOCK []
+    None 11:28:00 11:33:02 PE 25450.0 149.4 155.45 4.0 4326 None None COUNCIL STALL_LOCK []

@@ -1,0 +1,885 @@
+{
+ "thr": 14.53082523953833,
+ "scen": {
+  "four": {
+   "how": "Today's four, nothing added",
+   "all36": {
+    "end_rs": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "won": 142,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -66.5
+   },
+   "live10": {
+    "end_rs": 283326,
+    "trades": 65,
+    "lost": 31,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -14.9,
+    "deepest_fall_pct": -60.1
+   },
+   "first18": {
+    "end_rs": 2588253,
+    "trades": 127,
+    "lost": 62,
+    "won": 65,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -66.5
+   },
+   "last18": {
+    "end_rs": 12813991,
+    "trades": 130,
+    "lost": 53,
+    "won": 77,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 6162329,
+    "trades": 236,
+    "lost": 111,
+    "won": 125,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -70.1
+   },
+   "real_costs": {
+    "end_rs": 14299346,
+    "trades": 257,
+    "lost": 126,
+    "won": 131,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -39.6,
+    "deepest_fall_pct": -71.7
+   },
+   "real_costs_live10": {
+    "end_rs": 140162,
+    "trades": 65,
+    "lost": 33,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.2,
+    "deepest_fall_pct": -66.8
+   },
+   "refused": [
+    0,
+    0,
+    0
+   ],
+   "standins": [
+    0,
+    0,
+    0
+   ],
+   "days": [
+    0,
+    0,
+    36
+   ]
+  },
+  "B": {
+   "how": "Filter B alone",
+   "all36": {
+    "end_rs": 555584499,
+    "trades": 241,
+    "lost": 105,
+    "won": 136,
+    "up_days": 24,
+    "down_days": 11,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -66.4
+   },
+   "live10": {
+    "end_rs": 396517,
+    "trades": 55,
+    "lost": 24,
+    "won": 31,
+    "up_days": 8,
+    "down_days": 1,
+    "worst_day_pct": -18.8,
+    "deepest_fall_pct": -59.1
+   },
+   "first18": {
+    "end_rs": 2982784,
+    "trades": 124,
+    "lost": 60,
+    "won": 64,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -66.3
+   },
+   "last18": {
+    "end_rs": 18124504,
+    "trades": 117,
+    "lost": 45,
+    "won": 72,
+    "up_days": 16,
+    "down_days": 1,
+    "worst_day_pct": -19.2,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "end_rs": 10428881,
+    "trades": 220,
+    "lost": 101,
+    "won": 119,
+    "up_days": 22,
+    "down_days": 11,
+    "worst_day_pct": -34.4,
+    "deepest_fall_pct": -69.4
+   },
+   "real_costs": {
+    "end_rs": 16024859,
+    "trades": 241,
+    "lost": 115,
+    "won": 126,
+    "up_days": 25,
+    "down_days": 10,
+    "worst_day_pct": -37.4,
+    "deepest_fall_pct": -66.6
+   },
+   "real_costs_live10": {
+    "end_rs": 227016,
+    "trades": 55,
+    "lost": 26,
+    "won": 29,
+    "up_days": 7,
+    "down_days": 2,
+    "worst_day_pct": -20.5,
+    "deepest_fall_pct": -64.1
+   },
+   "refused": [
+    14,
+    8,
+    0
+   ],
+   "standins": [
+    0,
+    0,
+    0
+   ],
+   "days": [
+    8,
+    4,
+    24
+   ]
+  },
+  "G": {
+   "how": "Rule G alone",
+   "all36": {
+    "end_rs": 2759138345,
+    "trades": 246,
+    "lost": 102,
+    "won": 144,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 443896,
+    "trades": 63,
+    "lost": 28,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.2,
+    "deepest_fall_pct": -61.1
+   },
+   "first18": {
+    "end_rs": 8566993,
+    "trades": 121,
+    "lost": 55,
+    "won": 66,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -53.1
+   },
+   "last18": {
+    "end_rs": 31317372,
+    "trades": 125,
+    "lost": 47,
+    "won": 78,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 52995298,
+    "trades": 225,
+    "lost": 98,
+    "won": 127,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -34.5,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 20913140,
+    "trades": 246,
+    "lost": 113,
+    "won": 133,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -36.9,
+    "deepest_fall_pct": -48.7
+   },
+   "real_costs_live10": {
+    "end_rs": 239467,
+    "trades": 63,
+    "lost": 30,
+    "won": 33,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.7,
+    "deepest_fall_pct": -66.4
+   },
+   "refused": [
+    14,
+    0,
+    0
+   ],
+   "standins": [
+    0,
+    0,
+    0
+   ],
+   "days": [
+    7,
+    1,
+    28
+   ]
+  },
+  "BG": {
+   "how": "Filter B + rule G",
+   "all36": {
+    "end_rs": 3869237074,
+    "trades": 233,
+    "lost": 94,
+    "won": 139,
+    "up_days": 27,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -59.5
+   },
+   "live10": {
+    "end_rs": 647404,
+    "trades": 56,
+    "lost": 23,
+    "won": 33,
+    "up_days": 8,
+    "down_days": 1,
+    "worst_day_pct": -19.0,
+    "deepest_fall_pct": -59.2
+   },
+   "first18": {
+    "end_rs": 9314389,
+    "trades": 117,
+    "lost": 52,
+    "won": 65,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -54.6
+   },
+   "last18": {
+    "end_rs": 40451558,
+    "trades": 116,
+    "lost": 42,
+    "won": 74,
+    "up_days": 16,
+    "down_days": 1,
+    "worst_day_pct": -19.2,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "end_rs": 73580577,
+    "trades": 212,
+    "lost": 90,
+    "won": 122,
+    "up_days": 25,
+    "down_days": 8,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -59.5
+   },
+   "real_costs": {
+    "end_rs": 22294437,
+    "trades": 233,
+    "lost": 104,
+    "won": 129,
+    "up_days": 27,
+    "down_days": 8,
+    "worst_day_pct": -32.4,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "end_rs": 370066,
+    "trades": 56,
+    "lost": 25,
+    "won": 31,
+    "up_days": 7,
+    "down_days": 2,
+    "worst_day_pct": -20.4,
+    "deepest_fall_pct": -64.2
+   },
+   "refused": [
+    27,
+    8,
+    0
+   ],
+   "standins": [
+    0,
+    0,
+    0
+   ],
+   "days": [
+    13,
+    4,
+    19
+   ]
+  },
+  "BG_s1": {
+   "how": "B + G + the day's leader stands in while the Leader rests (either side)",
+   "all36": {
+    "end_rs": 2583764773,
+    "trades": 326,
+    "lost": 143,
+    "won": 183,
+    "up_days": 24,
+    "down_days": 11,
+    "worst_day_pct": -28.7,
+    "deepest_fall_pct": -70.5
+   },
+   "live10": {
+    "end_rs": 265565,
+    "trades": 91,
+    "lost": 44,
+    "won": 47,
+    "up_days": 6,
+    "down_days": 3,
+    "worst_day_pct": -18.7,
+    "deepest_fall_pct": -70.0
+   },
+   "first18": {
+    "end_rs": 22846250,
+    "trades": 159,
+    "lost": 72,
+    "won": 87,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -28.7,
+    "deepest_fall_pct": -46.6
+   },
+   "last18": {
+    "end_rs": 10968634,
+    "trades": 167,
+    "lost": 71,
+    "won": 96,
+    "up_days": 14,
+    "down_days": 3,
+    "worst_day_pct": -19.2,
+    "deepest_fall_pct": -70.5
+   },
+   "no_big_days": {
+    "end_rs": 57886643,
+    "trades": 304,
+    "lost": 138,
+    "won": 166,
+    "up_days": 22,
+    "down_days": 11,
+    "worst_day_pct": -28.7,
+    "deepest_fall_pct": -70.5
+   },
+   "real_costs": {
+    "end_rs": 20022472,
+    "trades": 326,
+    "lost": 154,
+    "won": 172,
+    "up_days": 24,
+    "down_days": 11,
+    "worst_day_pct": -32.4,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "end_rs": 108672,
+    "trades": 91,
+    "lost": 46,
+    "won": 45,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -23.0,
+    "deepest_fall_pct": -76.1
+   },
+   "refused": [
+    27,
+    11,
+    0
+   ],
+   "standins": [
+    104,
+    54,
+    3
+   ],
+   "days": [
+    16,
+    10,
+    10
+   ]
+  },
+  "BG_s2": {
+   "how": "Same, the stand-in only on the side the Leader is resting",
+   "all36": {
+    "end_rs": 2182374765,
+    "trades": 292,
+    "lost": 125,
+    "won": 167,
+    "up_days": 27,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -66.3
+   },
+   "live10": {
+    "end_rs": 283589,
+    "trades": 81,
+    "lost": 38,
+    "won": 43,
+    "up_days": 8,
+    "down_days": 1,
+    "worst_day_pct": -18.8,
+    "deepest_fall_pct": -66.1
+   },
+   "first18": {
+    "end_rs": 10972250,
+    "trades": 145,
+    "lost": 66,
+    "won": 79,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -56.6
+   },
+   "last18": {
+    "end_rs": 19411016,
+    "trades": 147,
+    "lost": 59,
+    "won": 88,
+    "up_days": 16,
+    "down_days": 1,
+    "worst_day_pct": -19.2,
+    "deepest_fall_pct": -66.3
+   },
+   "no_big_days": {
+    "end_rs": 49044966,
+    "trades": 270,
+    "lost": 120,
+    "won": 150,
+    "up_days": 25,
+    "down_days": 8,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -66.3
+   },
+   "real_costs": {
+    "end_rs": 19774391,
+    "trades": 292,
+    "lost": 135,
+    "won": 157,
+    "up_days": 24,
+    "down_days": 11,
+    "worst_day_pct": -32.4,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "end_rs": 133037,
+    "trades": 81,
+    "lost": 40,
+    "won": 41,
+    "up_days": 7,
+    "down_days": 2,
+    "worst_day_pct": -19.9,
+    "deepest_fall_pct": -72.0
+   },
+   "refused": [
+    27,
+    11,
+    0
+   ],
+   "standins": [
+    68,
+    35,
+    3
+   ],
+   "days": [
+    14,
+    9,
+    13
+   ]
+  },
+  "BG_s3": {
+   "how": "Same as the first, also while all books rest 30 minutes",
+   "all36": {
+    "end_rs": 1035017959,
+    "trades": 374,
+    "lost": 170,
+    "won": 204,
+    "up_days": 24,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -70.5
+   },
+   "live10": {
+    "end_rs": 285094,
+    "trades": 108,
+    "lost": 54,
+    "won": 54,
+    "up_days": 7,
+    "down_days": 2,
+    "worst_day_pct": -18.7,
+    "deepest_fall_pct": -70.2
+   },
+   "first18": {
+    "end_rs": 8401506,
+    "trades": 184,
+    "lost": 86,
+    "won": 98,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -59.0
+   },
+   "last18": {
+    "end_rs": 11990346,
+    "trades": 190,
+    "lost": 84,
+    "won": 106,
+    "up_days": 15,
+    "down_days": 2,
+    "worst_day_pct": -19.2,
+    "deepest_fall_pct": -70.5
+   },
+   "no_big_days": {
+    "end_rs": 22984495,
+    "trades": 352,
+    "lost": 165,
+    "won": 187,
+    "up_days": 22,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -70.5
+   },
+   "real_costs": {
+    "end_rs": 16712477,
+    "trades": 374,
+    "lost": 181,
+    "won": 193,
+    "up_days": 23,
+    "down_days": 12,
+    "worst_day_pct": -31.5,
+    "deepest_fall_pct": -41.9
+   },
+   "real_costs_live10": {
+    "end_rs": 96460,
+    "trades": 108,
+    "lost": 56,
+    "won": 52,
+    "up_days": 5,
+    "down_days": 4,
+    "worst_day_pct": -23.3,
+    "deepest_fall_pct": -76.2
+   },
+   "refused": [
+    24,
+    10,
+    0
+   ],
+   "standins": [
+    150,
+    78,
+    3
+   ],
+   "days": [
+    16,
+    10,
+    10
+   ]
+  },
+  "BG_s4": {
+   "how": "Stand-in is the best of the Leader's sister books",
+   "all36": {
+    "end_rs": 2111531185,
+    "trades": 251,
+    "lost": 104,
+    "won": 147,
+    "up_days": 26,
+    "down_days": 9,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -58.1
+   },
+   "live10": {
+    "end_rs": 552108,
+    "trades": 63,
+    "lost": 26,
+    "won": 37,
+    "up_days": 8,
+    "down_days": 1,
+    "worst_day_pct": -19.1,
+    "deepest_fall_pct": -57.2
+   },
+   "first18": {
+    "end_rs": 7794423,
+    "trades": 124,
+    "lost": 56,
+    "won": 68,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -58.1
+   },
+   "last18": {
+    "end_rs": 26211622,
+    "trades": 127,
+    "lost": 48,
+    "won": 79,
+    "up_days": 16,
+    "down_days": 1,
+    "worst_day_pct": -19.2,
+    "deepest_fall_pct": -57.4
+   },
+   "no_big_days": {
+    "end_rs": 47417775,
+    "trades": 229,
+    "lost": 99,
+    "won": 130,
+    "up_days": 24,
+    "down_days": 9,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -62.2
+   },
+   "real_costs": {
+    "end_rs": 20595383,
+    "trades": 251,
+    "lost": 114,
+    "won": 137,
+    "up_days": 26,
+    "down_days": 9,
+    "worst_day_pct": -32.4,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "end_rs": 299990,
+    "trades": 63,
+    "lost": 28,
+    "won": 35,
+    "up_days": 7,
+    "down_days": 2,
+    "worst_day_pct": -20.5,
+    "deepest_fall_pct": -64.0
+   },
+   "refused": [
+    27,
+    9,
+    0
+   ],
+   "standins": [
+    22,
+    11,
+    0
+   ],
+   "days": [
+    14,
+    9,
+    13
+   ]
+  },
+  "G_s1": {
+   "how": "Rule G + the day's leader stand-in, without filter B",
+   "all36": {
+    "end_rs": 1828046919,
+    "trades": 361,
+    "lost": 159,
+    "won": 202,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -25.7,
+    "deepest_fall_pct": -71.8
+   },
+   "live10": {
+    "end_rs": 185436,
+    "trades": 107,
+    "lost": 52,
+    "won": 55,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -17.5,
+    "deepest_fall_pct": -71.3
+   },
+   "first18": {
+    "end_rs": 20256350,
+    "trades": 176,
+    "lost": 80,
+    "won": 96,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -25.7,
+    "deepest_fall_pct": -44.8
+   },
+   "last18": {
+    "end_rs": 8800975,
+    "trades": 185,
+    "lost": 79,
+    "won": 106,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -18.1,
+    "deepest_fall_pct": -71.8
+   },
+   "no_big_days": {
+    "end_rs": 41008184,
+    "trades": 339,
+    "lost": 154,
+    "won": 185,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -25.7,
+    "deepest_fall_pct": -71.8
+   },
+   "real_costs": {
+    "end_rs": 18060841,
+    "trades": 361,
+    "lost": 176,
+    "won": 185,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -34.5,
+    "deepest_fall_pct": -53.9
+   },
+   "real_costs_live10": {
+    "end_rs": 65698,
+    "trades": 107,
+    "lost": 58,
+    "won": 49,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -23.4,
+    "deepest_fall_pct": -82.4
+   },
+   "refused": [
+    16,
+    3,
+    1
+   ],
+   "standins": [
+    129,
+    64,
+    3
+   ],
+   "days": [
+    14,
+    9,
+    13
+   ]
+  },
+  "BG_always": {
+   "how": "Comparison: B + G with the day's leader allowed all day",
+   "all36": {
+    "end_rs": 104431719,
+    "trades": 761,
+    "lost": 378,
+    "won": 383,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -58.7,
+    "deepest_fall_pct": -77.7
+   },
+   "live10": {
+    "end_rs": 96211,
+    "trades": 261,
+    "lost": 134,
+    "won": 127,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -56.0,
+    "deepest_fall_pct": -76.9
+   },
+   "first18": {
+    "end_rs": 5827212,
+    "trades": 356,
+    "lost": 176,
+    "won": 180,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -38.5,
+    "deepest_fall_pct": -67.0
+   },
+   "last18": {
+    "end_rs": 1754019,
+    "trades": 405,
+    "lost": 202,
+    "won": 203,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -58.6,
+    "deepest_fall_pct": -77.6
+   },
+   "no_big_days": {
+    "end_rs": 3688091,
+    "trades": 735,
+    "lost": 370,
+    "won": 365,
+    "up_days": 18,
+    "down_days": 16,
+    "worst_day_pct": -58.6,
+    "deepest_fall_pct": -77.6
+   },
+   "real_costs": {
+    "end_rs": 56066,
+    "trades": 761,
+    "lost": 410,
+    "won": 351,
+    "up_days": 16,
+    "down_days": 20,
+    "worst_day_pct": -63.9,
+    "deepest_fall_pct": -97.4
+   },
+   "real_costs_live10": {
+    "end_rs": 13471,
+    "trades": 256,
+    "lost": 144,
+    "won": 112,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -60.4,
+    "deepest_fall_pct": -89.8
+   },
+   "refused": [
+    46,
+    12,
+    3
+   ],
+   "standins": [
+    580,
+    309,
+    10
+   ],
+   "days": [
+    17,
+    17,
+    2
+   ]
+  }
+ }
+}

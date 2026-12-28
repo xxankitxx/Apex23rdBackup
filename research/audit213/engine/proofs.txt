@@ -1,0 +1,30 @@
+== t_route.py
+1 today's report present -> 200 7900 bytes, refresh script: True | placeholder left: False
+2 switched off -> 200 <title>Shadow books</title><meta http-equiv="refresh" content="10"><h2>Today's comparison is unavailable</h2><p>No current report yet. Checking every 10 seconds. If this persists
+3 report older than this launch -> 200 <title>Shadow books</title><meta http-equiv="refresh" conten
+4 bad env value -> 200 <title>Shadow books</title><meta http-equiv="refresh" conten
+== t_lock.py (run 03:25)
+file held 50 ms -> written after 57 ms
+file held 300 ms -> PermissionError after 91 ms: the worker would stop here
+== t_worker_start.py (3 runs, 03:20, machine ~70% busy)
+seconds to first heartbeat: 9.71 / 7.04 / 6.55 (limit 12)
+== benchmark_handoff (03:22, machine ~70% busy)
+1200 sends in ms, p50 / p95 / p99 / max: [ 0.9592 2.524805 4.834665 24.2134 ]
+A not a live launch: level inside 0 | said []
+B live, process class still NORMAL: level inside 0 | said ['WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL']
+C apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS
+D level inside 2 | said engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)
+E level after 0
+F body error passes through: socket dropped | level after 0
+G log that raises: level inside 2
+H level after 0
+I switched off: level inside 0 | said engine scheduling unchanged by request
+one closed trade on the wire: 957 bytes; room in a slot beside the quote table: 319464 bytes
+100 earlier trades at the restart -> accepted
+200 earlier trades at the restart -> accepted
+250 earlier trades at the restart -> accepted
+300 earlier trades at the restart -> accepted
+350 earlier trades at the restart -> comparison refused: ValueError in send:234
+400 earlier trades at the restart -> comparison refused: ValueError in send:234
+as it stands : loop_ms seen by the engine's time account = [0.1, 0.0, 0.1] (the 30 ms handoff is missing)
+block moved  : loop_ms seen by the engine's time account = [30.6, 30.7, 30.8]

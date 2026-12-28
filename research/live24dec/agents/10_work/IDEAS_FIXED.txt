@@ -1,0 +1,16 @@
+Written 24 Dec 2026, 16:12, before any of the five was measured. (I had seen the list of live trades and their results, not split by any idea.)
+Book: apex_edge ("Pullback"). Its rule: Nifty moves 60+ points inside 45 min, gives back 50 %, the book buys the move's side at once; +20 % / -10 % / 30 min / 15:00.
+Not re-tested because already done: wait for a turn of 5/10/15 points, fast/slow pullback, impulse size and length, against the day, late, order of trades,
+ time of day, floors, trails, targets, stops, clocks, cuts at 2/3/5/10/20 min, 1-5 % cheaper limits, AVWAP/VWAP, 480 recorded facts (docs 115, 116, 120, 129, 187, 189).
+1 PAID UP (entry, refuse): refuse when the option costs more than the average of its own last ten one-minute closes.
+   Reason: a pullback should make the option cheap; if it is still dear, the buyer pays for a move that already happened.
+2 OPENING MOVE (entry, refuse): refuse when the start of the move is a price from the first five minutes (09:15 to 09:20).
+   Reason: that move is the opening settling, not a trend, and its pullback need not resume.
+3 DEEPER (entry, other price): do not buy at 50 %; buy when 61.8 % is given back, within 15 minutes and before a new extreme; else no trade. Not on expiry days (other entry rule).
+   Reason: cheaper, and nearer the point where the idea is wrong.
+4 SPENT (exit): sell when the pullback passes 80 % of the move (78 % + 2 % slack). Not on expiry days.
+   Reason: the book itself refuses to BUY past that point, so it should not HOLD past it.
+5 RECLAIM (extra trade): after a -10 % stop, if within 30 minutes of the first buy Nifty is back at the level of the first buy and the move's start was not crossed, buy the same option once more, same exits.
+   Reason: about half the stopped options come back above the entry (docs/129).
+PASS needs all: better mean after 0.51 % cost in BOTH halves of the two years; 99 % range of the change (day-resampled, 0.05/5 for five tries) above zero;
+ same direction on the live trades; and a larger effect than the same rule gives random entries (same day, side, exits; five per trade).

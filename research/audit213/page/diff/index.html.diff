@@ -1,0 +1,73 @@
+73c73
+<   <section class="trades" id="sessionTrades" aria-label="Paper trades">
+---
+>   <section class="trades" id="sessionTrades" aria-label="Today's paper trades">
+100c100
+<   <div class="heldcard" id="heldcard" role="group" aria-label="Held trade · factor changes"></div>
+---
+>   <div class="heldcard" id="heldcard" role="group" aria-label="The six market readings, at entry and now"></div>
+109a110
+>         <div id="srDay" role="region" aria-label="Support and resistance · daily high and low"></div>
+110a112
+>           <div id="insSignal" role="group" aria-label="Direction, coverage, chart setup and exit depth"></div>
+142c144,145
+<             <p>A score needs 75 covered points and visible bids that take the whole quantity. None of the rows has a validated win rate, and related rows can share one market move. The rules row by row, and each change, are in documents 182, 184 and 187.</p>
+---
+>             <p>The evidence grade needs 75 covered points and verified quote, size and flow inputs. Net votes for the stronger side must exceed the other side by more than three to one. At least 35% of the directional weight must survive each of two separate checks. We remove the strongest source group, then independently test the worst missing evidence. Each margin uses at least 30 points as its denominator. AVWAP and tested levels form one group. Open interest and seller pressure form another. Stocks and queue each stand alone.</p>
+>             <p>Well supported means the balance favours this option. Poorly supported means it opposes this option. Neither label confirms a candle, guarantees an exit or estimates a win rate. Check setup and exit depth separately. Each chart reserves half its budget for support and half for resistance. The original strict check remains available below.</p>
+149c152
+<   <section class="heavy" id="heavy" aria-label="Heavyweights">
+---
+>   <section class="heavy" id="heavy" aria-label="Heavyweights, last 15 seconds">
+173c176
+<   <section class="cmt" id="cmt" aria-label="Live-trade commentary">
+---
+>   <section class="cmt" id="cmt" aria-label="Remarks">
+218c221
+<   <section class="trace" id="trace" aria-label="Futures trace">
+---
+>   <section class="trace" id="trace" aria-label="Futures, last 5 minutes">
+223c226
+<   <section class="vortex" id="vortex" aria-label="Trigger">
+---
+>   <section class="vortex" id="vortex" aria-label="What the two live books wait for">
+277c280
+<   <section class="indb" id="indb" aria-label="Indicator breaches">
+---
+>   <section class="indb" id="indb" aria-label="Indicator breaches and setups">
+286c289
+<   <section class="mmap" id="mmap" aria-label="Open-interest money map">
+---
+>   <section class="mmap" id="mmap" aria-label="OI money map">
+290c293
+<   <section class="oimap" id="oimap" aria-label="Open interest map">
+---
+>   <section class="oimap" id="oimap" aria-label="Where the walls are">
+301c304
+<   <section class="ladder" id="ladder" aria-label="Hero contracts">
+---
+>   <section class="ladder" id="ladder" aria-label="Ten hero contracts">
+325,326c328,329
+<   <section class="shadow" id="shadow" aria-label="Shadow books">
+<     <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><span id="shhint"></span></div>
+---
+>   <section class="shadow" id="shadow" aria-label="Shadow books today">
+>     <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><a class="shadow24-link" href="/shadow-24" target="_blank" rel="noopener">Compare 24 after costs ↗</a><span id="shhint"></span></div>
+329c332
+<   <section class="books" id="comparison" aria-label="Parallel books">
+---
+>   <section class="books" id="comparison" aria-label="Comparison books">
+356c359
+<       <span class="lbl"><span class="atmw">ATM </span>CE <span id="cek"></span></span>
+---
+>       <span class="lbl"><span class="atmw">ATM </span>CALL <span id="cek"></span></span>
+362c365
+<     <span class="lbl"><span class="atmw">ATM </span>PE <span id="pek"></span></span>
+---
+>     <span class="lbl"><span class="atmw">ATM </span>PUT <span id="pek"></span></span>
+378c381
+<   <aside id="liveProof" aria-label="Dashboard status">
+---
+>   <aside id="liveProof" aria-label="System and events: status">
+400a404
+> <script src="/static/insight-extremes.js" defer></script>

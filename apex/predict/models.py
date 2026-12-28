@@ -99,6 +99,14 @@ class Calibrator:
         k = self._bin(float(p))
         return (self.s[k] + self.prior * float(p)) / (self.n[k] + self.prior)
 
+    def smooth(self, p):
+        """24 Dec: one() without its steps. The bins' corrections are joined by straight lines between bin centres, so a
+        tiny change of the forecast can no longer move the calibrated value by a whole bin's correction."""
+        p, e, q = float(p), self.edges, len(self.n)
+        mid = [0.5 * (e[k] + e[k + 1]) for k in range(q)]
+        sh = [(self.s[k] - self.p[k]) / (self.n[k] + self.prior) for k in range(q)]
+        return p + float(np.interp(p, mid, sh))
+
     def __call__(self, p):
         out = []
         for a in np.atleast_1d(p):

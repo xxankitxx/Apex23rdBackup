@@ -1,0 +1,265 @@
+FAIL worked example: every surface shows ONE LOSS of ₹1,576.25, and the rule price +₹5,850 beside it
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<span class="mist">rule price \+₹5,850 · \+6\.00 pts · before charges<\/span>/. Input:
+
+'<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">−₹1,576</b><span class="sold-line">25000 CALL · exit rule · 1 min · full-size prices</span></div>\n' +
+  '        <div class="sold-book">c20_9y</div>\n' +
+  '        <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TEST</span>\n' +
+  '        <span>25000 CALL · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs down" title="−₹1,576.25">−₹1,576</b>\n' +
+  '        <span>after charges · buy order book · sell order book</span><span class="mist">signal price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span>\n' +
+  '        <span class="mist" title="TEST exit">TEST exit</span></div></details>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:123:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:118:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL a put mirrors the call: same account figures, same colours
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /25000 PE · 15 lots · 975 qty · ₹97,663 paid<\/span><b class="rs down" title="−₹1,576\.25">−₹1,576<\/b>/. Input:
+
+'<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">−₹1,576</b><span class="sold-line">25000 PUT · exit rule · 1 min · full-size prices</span></div>\n' +
+  '        <div class="sold-book">c20_9y</div>\n' +
+  '        <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TEST</span>\n' +
+  '        <span>25000 PUT · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs down" title="−₹1,576.25">−₹1,576</b>\n' +
+  '        <span>after charges · buy order book · sell order book</span><span class="mist">signal price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span>\n' +
+  '        <span class="mist" title="TEST exit">TEST exit</span></div></details>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:166:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:163:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL an older session / a source book row is drawn exactly as before (rule prices, no account wording)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'Sold 15 × 25000 CALL at 103.00. c20_9y. TEST exit. +₹5,850.'
+- 'Sold 15 × 25000 CE at 103.00. c20_9y. TEST exit. +₹5,850.'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:176:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:170:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL buy fallback (top quote): the leg is named and the cash is marked estimated
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /after charges · buy top quote · sell order book · <span class="chip warn" title="the visible levels do not cover the affordable quantity; buy packet age 0\.1 s, quote age unverified">estimated<\/span>/. Input:
+
+'<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">−₹1,576</b><span class="sold-line">25000 CALL · exit rule · 1 min · best-price estimate</span></div>\n' +
+  '        <div class="sold-book">c20_9y</div>\n' +
+  '        <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TEST</span>\n' +
+  '        <span>25000 CALL · 15 lots · 975 qty · ₹97,500 paid</span><b class="rs down" title="−₹1,576.25">−₹1,576</b>\n' +
+  '        <span>after charges · buy best price · sell order book · <span class="chip warn" title="the visible levels do not cover the affordable quantity; buy packet age 0.1 s, quote age unverified">estimated</span></span><span class="mist">signal price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span>\n' +
+  '        <span class="mist" title="TEST exit">TEST exit</span></div></details>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:193:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:189:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL sale fallback (top quote) and sale with no quote are named separately
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /buy order book · sell top quote · <span class="chip warn" title="no order-book frame covers the whole quantity within the timing checks">estimated<\/span>/. Input:
+
+'<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">−₹1,576</b><span class="sold-line">25000 CALL · exit rule · 1 min · best-price estimate</span></div>\n' +
+  '        <div class="sold-book">c20_9y</div>\n' +
+  '        <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TEST</span>\n' +
+  '        <span>25000 CALL · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs down" title="−₹1,576.25">−₹1,576</b>\n' +
+  '        <span>after charges · buy order book · sell best price · <span class="chip warn" title="no order-book frame covers the whole quantity within the timing checks">estimated</span></span><span class="mist">signal price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span>\n' +
+  '        <span class="mist" title="TEST exit">TEST exit</span></div></details>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:206:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:203:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL an unpriced purchase is named too, and an unknown result stays "—" with no colour
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /buy no quote \(rule price\) · sell order book · <span class="chip warn"/. Input:
+
+'<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">−₹1,576</b><span class="sold-line">25000 CALL · exit rule · 1 min · unpriced</span></div>\n' +
+  '        <div class="sold-book">c20_9y</div>\n' +
+  '        <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TEST</span>\n' +
+  '        <span>25000 CALL · 15 lots · 975 qty · ₹94,575 paid</span><b class="rs down" title="−₹1,576.25">−₹1,576</b>\n' +
+  '        <span>after charges · buy no quote (signal price) · sell order book · <span class="chip warn" title="no quote for the contract">estimated</span></span><span class="mist">signal price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span>\n' +
+  '        <span class="mist" title="TEST exit">TEST exit</span></div></details>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:218:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:215:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL an account holding a position bought at the top quote says so on its card
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /<small class="down">Open position bought at the top quote · estimated<\/small>/. Input:
+
+'summitPrimary">\n' +
+  '      <b>Advanced Entry + Exits + Pressure</b>\n' +
+  '      <div><span data-state="Holding" title="">Holding</span> · 1 closed · 1 lost · 0 won\n' +
+  `      <strong class="down" title="-₹1,576.25">-₹1,576</strong></div><small class="down">Open position bought at the best offer · estimated</small><details class="summitMore"><summary>How it was priced</summary><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Best price: best ask or bid only; the full order may cost a little more. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 best price · 0 unpriced</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Signal prices are the source book's prices before charges; the trading rules read those.">Signal prices ₹5,850 before charges · cash reconciles</small></details></div><div class="summitAccount">\n` +
+  '      <b>Original Summit</b>\n' +
+  '      <div><span data-state="Unavailable" title="">Unavailable</span>\n' +
+  '      <strong class="">—</strong>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:249:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:246:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL held position: the rule-price figure is labelled, the account line and the header use the price paid
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /account paid <b>100\.17<\/b> \(buy order book\) · rule price <b>97\.00<\/b> vs mid 99\.50 · in at/. Input:
+
+'<div class="pb-open" data-rr="CE">\n' +
+  '  <div class="pb-id">\n' +
+  '    <div class="row"><span class="side">LONG</span><span class="k">25000 CALL</span><span class="rr">CALLS ▲</span></div>\n' +
+  '    <div class="pb-book" title="c20_9y">Trade given by <b>c20_9y</b></div>\n' +
+  '    <div class="row"><span class="pb-tag" id="pbtag">FRESH ●</span><span class="exp">expiry <b>29 Dec</b></span><span class="pb-frozen" id="pbfrozen"></span></div>\n' +
+  '    <div class="pb-fill">paper purchase <b>100.17</b> (buy order book) · signal price <b>97.00</b> vs mid 99.50 · in at <b>10:00:00</b></div>\n' +
+  '  </div>\n' +
+  '  <div class="pb-pnl">\n' +
+  '    <span class="lbl">My money, after the buy charge · 15 lots · 975 units</span>\n' +
+  '    <b class="pb-big" id="pospnl">—</b>\n' +
+  '    <span class="pb-sec" id="pospts">—</span><span class="pb-sec" id="posret">—</span>\n' +
+  '    <small class="pb-basis">At the last price · the sale charge is still to come</small><small class="pb-basis" id="posacct"></small>\n' +
+  '  </div>\n' +
+  '  <div class="pb-rail">\n' +
+  '    <div class="pb-cap" id="railcap">—</div>\n' +
+  '    <div class="rail" id="rail"><i class="seg" id="railseg"></i><i class="mk stop"></i><i class="mk mid" id="railmid"></i><i class="mk arm" id="railarm"></i><i class="now" id="railnow"></i></div>\n' +
+  '    <div class="rail-lab"><span class="l" id="raill"></span><span class="m" id="railm"></span><span class="r" id="railr"></span></div>\n' +
+  '    <div class="pb-lock" id="pblock" hidden></div>\n' +
+  '    <div class="pb-chips" id="pbchips"></div>\n' +
+  '  </div>\n' +
+  '  <div class="pb-path">\n' +
+  '    <div class="trip"><span>Entry<b>97.00</b></span><i>→</i><span class="now">Now<b id="poslast">—</b></span><i>→</i><span class="best">Best<b id="pospeak">—</b></span></div>\n' +
+  '    <canvas id="posline" height="72" aria-label="Change in premium since entry, in points"></canvas>\n' +
+  '  </div>\n' +
+  '  \n' +
+  '  <div class="pb-hud cv-trend">\n' +
+  '    <div class="hud-top">\n' +
+  '      <div class="hud-left">\n' +
+  '        <div class="pr-head"><span class="hud-subhead">Ends in profit</span><span class="pr-when live">now</span></div>\n' +
+  `        <div class="pg" id="hudgauge" data-tone="none" data-n="" title="No count exists for this book: the table covers the account's four counted books, not the filler.">\n` +
+  '          <svg class="pg-svg" viewBox="0 0 200 108" aria-hidden="true" focusable="false">\n' +
+  '          <defs><linearGradient id="pgGrad" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="184" y2="0"><stop offset="0" class="pg-s0"/><stop offset=".5" class="pg-s1"/><stop offset="1" class="pg-s2"/></linearGradient></defs>\n' +
+  '          <path class="pg-track" d="M16 100 A84 84 0 0 1 184 100" pathLength="100"/>\n' +
+  '          <path class="pg-scale" d="M16 100 A84 84 0 0 1 184 100" pathLength="100"/>\n' +
+  '          <path class="pg-val" id="hudarc" d="M16 100 A84 84 0 0 1 184 100" pathLength="100" style="stroke-dasharray:0 100"/>\n' +
+  '          <line class="pg-even" x1="100" y1="2" x2="100" y2="7"/>\n' +
+  '          <g class="pg-needle" id="hudneedle" style="transform:rotate(0deg)"><circle cx="16" cy="100" r="5.5"/></g>\n' +
+  '        </svg>\n' +
+  '          <div class="pg-read"><b class="pg-n" id="hudwinp">—</b><span class="pg-of">in 100</span></div>\n' +
+  '          <span class="hud-badge" id="hudbadge">Chance of ending in profit: not counted for this book</span>\n' +
+  '        </div>\n' +
+  '        <div class="pg-ends" aria-hidden="true"><span>0</span><span>100</span></div>\n' +
+  '        <div class="hud-win" id="hudwin"><span class="pr-basis">Not counted for this book: the table covers the four counted books, not the filler</span></div>\n' +
+  '      </div>\n' +
+  '      <div class="hud-mid">\n' +
+  '        <div class="pr-head"><span class="hud-subhead">Stop or target: which comes first</span><span class="pr-when">set at entry · in 100</span></div><p class="pr-none">Target probabilities are unavailable. Entry readings are missing or the estimates disagree.</p>\n' +
+  '        <b id="hudp10" hidden></b><b id="hudp20" hidden></b><b id="hudp30" hidden></b>\n' +
+  '      </div>\n' +
+  '      <div class="hud-right">\n' +
+  '        <div class="pr-head"><span class="hud-subhead">How far it has to go</span><span class="pr-when">Nifty points</span></div><p class="pr-none">The distance to the target could not be worked out at entry.</p><b id="hudpeak" hidden></b>\n' +
+  '        <span class="hud-horizon"></span><span class="hud-elasticity"></span>\n' +
+  '      </div>\n' +
+  '    </div>\n' +
+  '    <details class="hud-fold">\n' +
+  '      <summary>How these were counted</summary>\n' +
+  '      <div class="hud-fold-body">\n' +
+  '        <b class="hud-directive" id="huddirective"></b>\n' +
+  '        <p class="hud-guidance" id="hudguidance"></p>\n' +
+  '        \n' +
+  '        \n' +
+  '        <p>Entry score — of 100 (a hand-written score, not a chance).</p>\n' +
+  '      </div>\n' +
+  '    </details>\n' +
+  '    <div class="hud-bot">\n' +
+  '      <div class="hud-live-status">\n' +
+  '        <span class="hud-live-tag neutral" id="hudlivetag">FRESH ENTRY</span>\n' +
+  '        <span class="hud-live-msg" id="hudlivemsg">Monitoring position.</span>\n' +
+  '      </div>\n' +
+  '      <div class="hud-ratchet-map" id="hudratchetmap"><span class="map-step active" id="stepsl">Strategy Stop</span><i class="arr">→</i><span class="map-step">No early BE floor</span></div>\n' +
+  '    </div>\n' +
+  '  </div>\n' +
+  '  \n' +
+  '  <details class="pb-expl">\n' +
+  '    <summary>\n' +
+  '      <span class="expl-title"><b>Entry evidence &amp; exit plan</b></span>\n' +
+  '      <span class="expl-toggle">Details</span>\n' +
+  '    </summary>\n' +
+  '    <div class="expl-grid">\n' +
+  '      <div class="expl-card">\n' +
+  '        <span class="expl-lbl">1. SETUP THESIS &amp; TRIGGER</span>\n' +
+  '        <p class="expl-txt" id="explthesis">No trigger description recorded.</p>\n' +
+  '      </div>\n' +
+  '      <div class="expl-card">\n' +
+  '        <span class="expl-lbl">2. STRUCTURAL HEADROOM</span>\n' +
+  '        <p class="expl-txt" id="explheadroom">Distance to the next level is unknown.</p>\n' +
+  '      </div>\n' +
+  '      <div class="expl-card">\n' +
+  '        <span class="expl-lbl">3. ORDER FLOW &amp; BREADTH</span>\n' +
+  '        <p class="expl-txt" id="explflow">No order flow or breadth reading recorded.</p>\n' +
+  '      </div>\n' +
+  '      <div class="expl-card">\n' +
+  '        <span class="expl-lbl">4. HOLDING PLAN</span>\n' +
+  '        <p class="expl-txt pre-wrap" id="explplan">No holding plan recorded.</p>\n' +
+  '      </div>\n' +
+  '    </div>\n' +
+  '  </details>\n' +
+  '  <div class="tiles pb-size">\n' +
+  '    <div class="tile hi"><span class="l">Lots</span><b>15</b><small>× 65 per lot</small></div>\n' +
+  '    <div class="tile hi"><span class="l">Quantity</span><b>975</b><small>one order</small></div>\n' +
+  '    \n' +
+  '    <div class="tile"><span class="l">Capital deployed</span><b>₹97,730</b><small>98% of ₹1,00,000</small><div class="util"><i style="width:97.73008999999999%"></i></div></div>\n' +
+  '    <div class="tile"><span class="l">Cash left</span><b>₹2,270</b><small>0 more lots affordable</small></div>\n' +
+  '  </div>\n' +
+  '  <div class="tiles pb-greeks">\n' +
+  '    <div class="tile"><span class="l">Delta</span><b id="gdelta">—</b><small id="gdelta2">at entry —</small></div>\n' +
+  '    <div class="tile"><span class="l">Theta / min</span><b id="gtheta">—</b><small id="gtheta2">—</small></div>\n' +
+  '    <div class="tile"><span class="l">IV</span><b id="giv">—</b><small id="giv2">at entry —</small></div>\n' +
+  '  </div>\n' +
+  '  <div class="tiles pb-clock">\n' +
+  '    <div class="tile"><span class="l">In trade</span><b id="poshold">—</b><small id="poshold2">since 10:00:00</small></div>\n' +
+  '    <div class="tile" id="exittile"><span class="l">Exit clock</span><b id="posexit">—</b><small id="posexitwhy">flat at 15:35</small></div>\n' +
+  '  </div></div>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:268:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:115:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_accounts.cjs:261:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAILED

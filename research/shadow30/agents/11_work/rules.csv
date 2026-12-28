@@ -1,0 +1,1051 @@
+idea,setting,book,day,old_day_pct,new_day_pct,changed_trades
+1 spike clock,filter,straddle_spike,2026-11-12,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-13,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-16,-22.952,-22.952,0
+1 spike clock,filter,straddle_spike,2026-11-17,-15.233,-11.625,7
+1 spike clock,filter,straddle_spike,2026-11-18,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-19,-6.799,-6.799,0
+1 spike clock,filter,straddle_spike,2026-11-20,-2.454,-2.454,0
+1 spike clock,filter,straddle_spike,2026-11-23,-35.076,0.0,5
+1 spike clock,filter,straddle_spike,2026-11-25,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-26,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-27,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-30,-13.73,-13.73,0
+1 spike clock,filter,straddle_spike,2026-12-01,-43.434,0.0,12
+1 spike clock,filter,straddle_spike,2026-12-02,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-03,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-04,-0.9,-0.9,0
+1 spike clock,filter,straddle_spike,2026-12-07,11.64,11.64,0
+1 spike clock,filter,straddle_spike,2026-12-08,4.365,-22.105,10
+1 spike clock,filter,straddle_spike,2026-12-09,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-10,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-11,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-14,3.07,3.07,0
+1 spike clock,filter,straddle_spike,2026-12-15,12.258,-33.82,13
+1 spike clock,filter,straddle_spike,2026-12-16,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-17,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-18,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-21,-6.976,-6.976,0
+1 spike clock,filter,straddle_spike,2026-12-22,21.988,175.713,13
+1 spike clock,filter,straddle_spike,2026-12-23,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-24,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-12,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-13,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-16,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-17,101.029,23.996,10
+1 spike clock,rebuild,straddle_spike,2026-11-18,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-19,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-20,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-23,3.257,-57.02,8
+1 spike clock,rebuild,straddle_spike,2026-11-25,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-26,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-27,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-30,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-01,-47.129,-59.594,9
+1 spike clock,rebuild,straddle_spike,2026-12-02,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-03,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-04,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-07,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-08,-25.675,4.6,10
+1 spike clock,rebuild,straddle_spike,2026-12-09,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-10,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-11,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-14,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-15,-22.441,-58.053,12
+1 spike clock,rebuild,straddle_spike,2026-12-16,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-17,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-18,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-21,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-22,3.604,-10.969,9
+1 spike clock,rebuild,straddle_spike,2026-12-23,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-17,101.029,245.787,8
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-23,3.257,-21.189,8
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-01,-47.129,-55.906,14
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-08,-25.675,-0.702,14
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-15,-22.441,-48.162,16
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-22,3.604,60.852,17
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-17,101.029,203.171,8
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-23,3.257,-34.223,8
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-01,-47.129,-64.531,14
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-08,-25.675,-79.341,14
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-15,-22.441,33.207,16
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-22,3.604,152.216,17
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-17,101.029,211.465,8
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-23,3.257,-84.275,9
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-01,-47.129,-54.852,14
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-08,-25.675,-21.699,14
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-15,-22.441,-83.402,16
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-22,3.604,77.498,17
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-17,101.029,141.861,8
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-23,3.257,-82.054,8
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-01,-47.129,-67.395,14
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-08,-25.675,-85.691,14
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-15,-22.441,-30.878,16
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-22,3.604,235.049,17
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-24,0.0,0.0,0
+4 other side,other,futures_only,2026-11-12,-16.7189998626709,-3.911,7
+4 other side,other,futures_only,2026-11-13,11.574999809265137,-25.778,8
+4 other side,other,futures_only,2026-11-16,-10.642999649047852,-16.888,5
+4 other side,other,futures_only,2026-11-17,4.742000102996826,-26.544,4
+4 other side,other,futures_only,2026-11-18,-4.23799991607666,-21.138,8
+4 other side,other,futures_only,2026-11-19,2.336999893188477,-4.492,3
+4 other side,other,futures_only,2026-11-20,15.802000045776367,-17.592,5
+4 other side,other,futures_only,2026-11-23,15.163999557495115,-66.527,28
+4 other side,other,futures_only,2026-11-25,6.415999889373779,-18.279,24
+4 other side,other,futures_only,2026-11-26,-30.73699951171875,-18.578,18
+4 other side,other,futures_only,2026-11-27,-24.24799919128418,-7.387,9
+4 other side,other,futures_only,2026-11-30,-8.760000228881836,-3.344,5
+4 other side,other,futures_only,2026-12-01,-58.68899917602539,71.807,13
+4 other side,other,futures_only,2026-12-02,-7.38100004196167,-12.395,6
+4 other side,other,futures_only,2026-12-03,-2.5360000133514404,-0.189,4
+4 other side,other,futures_only,2026-12-04,32.95199966430664,-44.849,13
+4 other side,other,futures_only,2026-12-07,11.024999618530272,-13.529,3
+4 other side,other,futures_only,2026-12-08,65.71199798583984,-38.322,6
+4 other side,other,futures_only,2026-12-09,1.3589999675750732,3.501,3
+4 other side,other,futures_only,2026-12-10,-9.713000297546388,11.671,5
+4 other side,other,futures_only,2026-12-11,-8.630000114440918,-9.141,8
+4 other side,other,futures_only,2026-12-14,-18.1560001373291,1.572,6
+4 other side,other,futures_only,2026-12-15,-8.064000129699707,-11.773,6
+4 other side,other,futures_only,2026-12-16,-10.326000213623049,1.878,5
+4 other side,other,futures_only,2026-12-17,-11.404999732971191,-12.846,7
+4 other side,other,futures_only,2026-12-18,25.86599922180176,-16.828,5
+4 other side,other,futures_only,2026-12-21,6.129000186920166,17.413,4
+4 other side,other,futures_only,2026-12-22,-1.0750000476837158,-38.338,4
+4 other side,other,futures_only,2026-12-23,0.7570000290870667,-18.216,11
+4 other side,other,futures_only,2026-12-24,9.586999893188477,-8.593,3
+4 other side,other,random_entry,2026-11-12,-3.430000066757202,-11.178,8
+4 other side,other,random_entry,2026-11-13,10.17300033569336,-16.553,5
+4 other side,other,random_entry,2026-11-16,-15.868000030517578,-0.916,6
+4 other side,other,random_entry,2026-11-17,73.96099853515625,-27.916,6
+4 other side,other,random_entry,2026-11-18,-2.9159998893737797,-9.736,6
+4 other side,other,random_entry,2026-11-19,-17.218000411987305,-8.217,6
+4 other side,other,random_entry,2026-11-20,-20.53199958801269,-14.956,8
+4 other side,other,random_entry,2026-11-23,-9.913000106811523,0.878,2
+4 other side,other,random_entry,2026-11-25,-1.815000057220459,-1.478,6
+4 other side,other,random_entry,2026-11-26,-21.52899932861328,28.722,5
+4 other side,other,random_entry,2026-11-27,22.87299919128418,-5.75,5
+4 other side,other,random_entry,2026-11-30,7.947999954223633,8.858,4
+4 other side,other,random_entry,2026-12-01,9.319000244140623,-36.735,4
+4 other side,other,random_entry,2026-12-02,-20.733999252319336,22.781,6
+4 other side,other,random_entry,2026-12-03,-13.156000137329102,4.083,8
+4 other side,other,random_entry,2026-12-04,-28.70599937438965,24.245,6
+4 other side,other,random_entry,2026-12-07,-6.374000072479248,-28.074,6
+4 other side,other,random_entry,2026-12-08,-48.42399978637695,13.792,4
+4 other side,other,random_entry,2026-12-09,-11.59000015258789,10.611,2
+4 other side,other,random_entry,2026-12-10,-4.124000072479248,5.42,4
+4 other side,other,random_entry,2026-12-11,15.946999549865724,-15.8,4
+4 other side,other,random_entry,2026-12-14,-0.2249999940395355,-5.646,2
+4 other side,other,random_entry,2026-12-15,-27.43099975585937,-24.595,5
+4 other side,other,random_entry,2026-12-16,1.1130000352859497,-4.757,4
+4 other side,other,random_entry,2026-12-17,5.9629998207092285,-6.139,2
+4 other side,other,random_entry,2026-12-18,6.940000057220459,-27.476,10
+4 other side,other,random_entry,2026-12-21,-56.25600051879883,94.861,14
+4 other side,other,random_entry,2026-12-22,61.98899841308594,-25.643,4
+4 other side,other,random_entry,2026-12-23,-24.312000274658203,38.5,5
+4 other side,other,random_entry,2026-12-24,-4.730999946594238,16.309,5
+4 other side,other,premium_momentum,2026-11-12,-12.612000465393066,0.542,3
+4 other side,other,premium_momentum,2026-11-13,-21.17200088500977,12.647,7
+4 other side,other,premium_momentum,2026-11-16,-33.75299835205078,-32.803,22
+4 other side,other,premium_momentum,2026-11-17,143.90199279785156,-79.742,24
+4 other side,other,premium_momentum,2026-11-18,-16.55699920654297,-7.693,8
+4 other side,other,premium_momentum,2026-11-19,-2.424999952316284,-18.918,9
+4 other side,other,premium_momentum,2026-11-20,-31.016000747680664,3.659,20
+4 other side,other,premium_momentum,2026-11-23,-90.33000183105467,109.885,37
+4 other side,other,premium_momentum,2026-11-25,-7.058000087738037,-18.68,10
+4 other side,other,premium_momentum,2026-11-26,-11.295000076293944,11.831,12
+4 other side,other,premium_momentum,2026-11-27,-18.07099914550781,-7.499,12
+4 other side,other,premium_momentum,2026-11-30,-35.30099868774414,-13.491,14
+4 other side,other,premium_momentum,2026-12-01,-81.5739974975586,-72.975,31
+4 other side,other,premium_momentum,2026-12-02,-3.157999992370605,-6.548,2
+4 other side,other,premium_momentum,2026-12-03,-8.848999977111816,-25.856,11
+4 other side,other,premium_momentum,2026-12-04,-17.658000946044922,-2.357,14
+4 other side,other,premium_momentum,2026-12-07,9.428000450134276,-27.448,13
+4 other side,other,premium_momentum,2026-12-08,-19.243000030517575,-83.896,28
+4 other side,other,premium_momentum,2026-12-09,10.878000259399414,-4.299,4
+4 other side,other,premium_momentum,2026-12-10,-3.3510000705718994,-1.897,4
+4 other side,other,premium_momentum,2026-12-11,-12.248000144958496,1.466,12
+4 other side,other,premium_momentum,2026-12-14,-47.97200012207031,37.878,16
+4 other side,other,premium_momentum,2026-12-15,-72.64900207519531,-87.529,30
+4 other side,other,premium_momentum,2026-12-16,-5.4720001220703125,8.897,4
+4 other side,other,premium_momentum,2026-12-17,-41.762001037597656,12.888,13
+4 other side,other,premium_momentum,2026-12-18,-26.020000457763672,11.864,10
+4 other side,other,premium_momentum,2026-12-21,-43.95000076293945,38.014,16
+4 other side,other,premium_momentum,2026-12-22,59.73400115966797,-15.777,25
+4 other side,other,premium_momentum,2026-12-23,-9.039999961853027,-24.158,12
+4 other side,other,premium_momentum,2026-12-24,-6.327000141143799,42.623,3
+4 other side,other,fade_switch,2026-11-12,-37.97100067138672,-17.886,55
+4 other side,other,fade_switch,2026-11-13,-15.281000137329102,-26.872,35
+4 other side,other,fade_switch,2026-11-16,-37.85300064086914,17.062,29
+4 other side,other,fade_switch,2026-11-17,20.951000213623047,-44.287,20
+4 other side,other,fade_switch,2026-11-18,-38.03900146484375,-14.839,54
+4 other side,other,fade_switch,2026-11-19,-16.457000732421875,-21.724,36
+4 other side,other,fade_switch,2026-11-20,-59.875,41.756,54
+4 other side,other,fade_switch,2026-11-23,-63.23400115966797,-50.203,87
+4 other side,other,fade_switch,2026-11-25,-8.489999771118164,-57.698,80
+4 other side,other,fade_switch,2026-11-26,-42.98099899291992,-24.421,68
+4 other side,other,fade_switch,2026-11-27,-0.7250000238418579,-47.36,56
+4 other side,other,fade_switch,2026-11-30,-30.19499969482422,-0.835,25
+4 other side,other,fade_switch,2026-12-01,18.94700050354004,-80.096,47
+4 other side,other,fade_switch,2026-12-02,1.0809999704360962,-34.695,38
+4 other side,other,fade_switch,2026-12-03,-12.003999710083008,-26.535,46
+4 other side,other,fade_switch,2026-12-04,-27.35400009155273,-35.979,64
+4 other side,other,fade_switch,2026-12-07,-8.09000015258789,-30.243,22
+4 other side,other,fade_switch,2026-12-08,43.98799896240234,-76.107,38
+4 other side,other,fade_switch,2026-12-09,-13.01200008392334,-8.859,21
+4 other side,other,fade_switch,2026-12-10,-0.8429999947547913,-28.317,24
+4 other side,other,fade_switch,2026-12-11,-33.505001068115234,-29.052,49
+4 other side,other,fade_switch,2026-12-14,-30.209999084472656,-7.393,36
+4 other side,other,fade_switch,2026-12-15,-18.902000427246094,-47.749,36
+4 other side,other,fade_switch,2026-12-16,-29.43600082397461,-11.488,35
+4 other side,other,fade_switch,2026-12-17,-41.619998931884766,4.986,43
+4 other side,other,fade_switch,2026-12-18,7.414000034332275,-44.209,30
+4 other side,other,fade_switch,2026-12-21,34.319000244140625,-59.371,24
+4 other side,other,fade_switch,2026-12-22,141.68600463867188,-90.613,40
+4 other side,other,fade_switch,2026-12-23,-36.63399887084961,-14.453,50
+4 other side,other,fade_switch,2026-12-24,-26.45800018310547,-13.122,29
+4 other side,other,straddle_spike,2026-11-12,0.0,0.0,0
+4 other side,other,straddle_spike,2026-11-13,0.0,0.0,0
+4 other side,other,straddle_spike,2026-11-16,-23.097999572753903,-4.282,4
+4 other side,other,straddle_spike,2026-11-17,33.40999984741211,-67.025,9
+4 other side,other,straddle_spike,2026-11-18,0.0,0.0,0
+4 other side,other,straddle_spike,2026-11-19,-5.545000076293945,0.604,1
+4 other side,other,straddle_spike,2026-11-20,-3.046999931335449,-5.703,1
+4 other side,other,straddle_spike,2026-11-23,-31.88400077819824,87.989,5
+4 other side,other,straddle_spike,2026-11-25,0.0,0.0,0
+4 other side,other,straddle_spike,2026-11-26,0.0,0.0,0
+4 other side,other,straddle_spike,2026-11-27,0.0,0.0,0
+4 other side,other,straddle_spike,2026-11-30,-19.399999618530277,4.507,2
+4 other side,other,straddle_spike,2026-12-01,-65.35099792480469,29.097,12
+4 other side,other,straddle_spike,2026-12-02,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-03,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-04,-0.7760000228881836,-4.267,1
+4 other side,other,straddle_spike,2026-12-07,8.496000289916992,-19.548,2
+4 other side,other,straddle_spike,2026-12-08,15.041999816894531,52.227,14
+4 other side,other,straddle_spike,2026-12-09,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-10,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-11,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-14,0.6179999709129333,-15.18,3
+4 other side,other,straddle_spike,2026-12-15,19.924999237060547,-79.898,17
+4 other side,other,straddle_spike,2026-12-16,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-17,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-18,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-21,-12.720000267028809,0.465,1
+4 other side,other,straddle_spike,2026-12-22,87.9520034790039,-62.739,17
+4 other side,other,straddle_spike,2026-12-23,0.0,0.0,0
+4 other side,other,straddle_spike,2026-12-24,0.0,0.0,0
+4 other side,other,fade_switch_r002,2026-11-12,-34.15299987792969,-13.493,48
+4 other side,other,fade_switch_r002,2026-11-13,-3.071000099182129,-25.758,25
+4 other side,other,fade_switch_r002,2026-11-16,-36.48400115966797,24.764,20
+4 other side,other,fade_switch_r002,2026-11-17,20.951000213623047,-44.287,20
+4 other side,other,fade_switch_r002,2026-11-18,12.36299991607666,-37.953,29
+4 other side,other,fade_switch_r002,2026-11-19,-7.045000076293945,-19.019,23
+4 other side,other,fade_switch_r002,2026-11-20,-46.10200119018555,19.587,36
+4 other side,other,fade_switch_r002,2026-11-23,-63.23400115966797,-50.203,87
+4 other side,other,fade_switch_r002,2026-11-25,-28.30699920654297,-12.511,39
+4 other side,other,fade_switch_r002,2026-11-26,-25.437000274658203,-5.747,30
+4 other side,other,fade_switch_r002,2026-11-27,44.887001037597656,-58.654,39
+4 other side,other,fade_switch_r002,2026-11-30,-16.86199951171875,-10.645,20
+4 other side,other,fade_switch_r002,2026-12-01,18.94700050354004,-80.096,47
+4 other side,other,fade_switch_r002,2026-12-02,-5.227000236511231,-24.854,33
+4 other side,other,fade_switch_r002,2026-12-03,-17.16200065612793,-3.174,22
+4 other side,other,fade_switch_r002,2026-12-04,46.33200073242188,-53.194,31
+4 other side,other,fade_switch_r002,2026-12-07,-12.432000160217283,-7.453,14
+4 other side,other,fade_switch_r002,2026-12-08,43.98799896240234,-76.107,38
+4 other side,other,fade_switch_r002,2026-12-09,-16.836000442504883,0.337,17
+4 other side,other,fade_switch_r002,2026-12-10,-2.7149999141693115,-16.813,17
+4 other side,other,fade_switch_r002,2026-12-11,-30.670000076293945,-10.591,33
+4 other side,other,fade_switch_r002,2026-12-14,-39.46599960327149,18.11,32
+4 other side,other,fade_switch_r002,2026-12-15,-18.902000427246094,-47.749,36
+4 other side,other,fade_switch_r002,2026-12-16,-16.985000610351562,-16.129,25
+4 other side,other,fade_switch_r002,2026-12-17,-33.827999114990234,4.602,30
+4 other side,other,fade_switch_r002,2026-12-18,-1.7929999828338623,-33.736,26
+4 other side,other,fade_switch_r002,2026-12-21,28.77199935913086,-54.117,20
+4 other side,other,fade_switch_r002,2026-12-22,141.68600463867188,-90.613,40
+4 other side,other,fade_switch_r002,2026-12-23,-26.94700050354004,-2.466,32
+4 other side,other,fade_switch_r002,2026-12-24,-21.035999298095703,-10.418,20
+4 other side,always fade,fade_switch,2026-11-12,-37.97100067138672,-15.534,54
+4 other side,always fade,fade_switch,2026-11-13,-15.281000137329102,-3.067,34
+4 other side,always fade,fade_switch,2026-11-16,-37.85300064086914,-43.517,29
+4 other side,always fade,fade_switch,2026-11-17,20.951000213623047,-59.804,20
+4 other side,always fade,fade_switch,2026-11-18,-38.03900146484375,83.203,54
+4 other side,always fade,fade_switch,2026-11-19,-16.457000732421875,-17.259,34
+4 other side,always fade,fade_switch,2026-11-20,-59.875,-45.539,53
+4 other side,always fade,fade_switch,2026-11-23,-63.23400115966797,-70.008,85
+4 other side,always fade,fade_switch,2026-11-25,-8.489999771118164,-60.543,80
+4 other side,always fade,fade_switch,2026-11-26,-42.98099899291992,-46.7,67
+4 other side,always fade,fade_switch,2026-11-27,-0.7250000238418579,55.059,53
+4 other side,always fade,fade_switch,2026-11-30,-30.19499969482422,-21.836,25
+4 other side,always fade,fade_switch,2026-12-01,18.94700050354004,22.175,46
+4 other side,always fade,fade_switch,2026-12-02,1.0809999704360962,-18.696,38
+4 other side,always fade,fade_switch,2026-12-03,-12.003999710083008,-38.699,45
+4 other side,always fade,fade_switch,2026-12-04,-27.35400009155273,59.59,59
+4 other side,always fade,fade_switch,2026-12-07,-8.09000015258789,-29.237,22
+4 other side,always fade,fade_switch,2026-12-08,43.98799896240234,-68.943,36
+4 other side,always fade,fade_switch,2026-12-09,-13.01200008392334,-24.457,19
+4 other side,always fade,fade_switch,2026-12-10,-0.8429999947547913,-13.582,24
+4 other side,always fade,fade_switch,2026-12-11,-33.505001068115234,-45.124,45
+4 other side,always fade,fade_switch,2026-12-14,-30.209999084472656,-52.537,36
+4 other side,always fade,fade_switch,2026-12-15,-18.902000427246094,-9.854,35
+4 other side,always fade,fade_switch,2026-12-16,-29.43600082397461,-12.391,33
+4 other side,always fade,fade_switch,2026-12-17,-41.619998931884766,-34.383,40
+4 other side,always fade,fade_switch,2026-12-18,7.414000034332275,-18.907,28
+4 other side,always fade,fade_switch,2026-12-21,34.319000244140625,14.027,22
+4 other side,always fade,fade_switch,2026-12-22,141.68600463867188,224.653,36
+4 other side,always fade,fade_switch,2026-12-23,-36.63399887084961,-35.925,48
+4 other side,always fade,fade_switch,2026-12-24,-26.45800018310547,-23.639,29
+4 other side,always follow,fade_switch,2026-11-12,-37.97100067138672,-39.698,55
+4 other side,always follow,fade_switch,2026-11-13,-15.281000137329102,-36.087,35
+4 other side,always follow,fade_switch,2026-11-16,-37.85300064086914,28.801,29
+4 other side,always follow,fade_switch,2026-11-17,20.951000213623047,67.642,20
+4 other side,always follow,fade_switch,2026-11-18,-38.03900146484375,-71.197,51
+4 other side,always follow,fade_switch,2026-11-19,-16.457000732421875,-20.965,35
+4 other side,always follow,fade_switch,2026-11-20,-59.875,4.442,54
+4 other side,always follow,fade_switch,2026-11-23,-63.23400115966797,-38.956,85
+4 other side,always follow,fade_switch,2026-11-25,-8.489999771118164,-1.892,79
+4 other side,always follow,fade_switch,2026-11-26,-42.98099899291992,-19.146,65
+4 other side,always follow,fade_switch,2026-11-27,-0.7250000238418579,-66.298,54
+4 other side,always follow,fade_switch,2026-11-30,-30.19499969482422,-11.44,25
+4 other side,always follow,fade_switch,2026-12-01,18.94700050354004,-80.622,45
+4 other side,always follow,fade_switch,2026-12-02,1.0809999704360962,-18.81,38
+4 other side,always follow,fade_switch,2026-12-03,-12.003999710083008,5.456,46
+4 other side,always follow,fade_switch,2026-12-04,-27.35400009155273,-70.857,64
+4 other side,always follow,fade_switch,2026-12-07,-8.09000015258789,-9.397,22
+4 other side,always follow,fade_switch,2026-12-08,43.98799896240234,10.774,37
+4 other side,always follow,fade_switch,2026-12-09,-13.01200008392334,4.95,21
+4 other side,always follow,fade_switch,2026-12-10,-0.8429999947547913,-17.749,24
+4 other side,always follow,fade_switch,2026-12-11,-33.505001068115234,-14.031,47
+4 other side,always follow,fade_switch,2026-12-14,-30.209999084472656,36.169,36
+4 other side,always follow,fade_switch,2026-12-15,-18.902000427246094,-52.994,36
+4 other side,always follow,fade_switch,2026-12-16,-29.43600082397461,-28.709,35
+4 other side,always follow,fade_switch,2026-12-17,-41.619998931884766,-6.592,43
+4 other side,always follow,fade_switch,2026-12-18,7.414000034332275,-26.101,30
+4 other side,always follow,fade_switch,2026-12-21,34.319000244140625,-52.14,24
+4 other side,always follow,fade_switch,2026-12-22,141.68600463867188,-93.012,40
+4 other side,always follow,fade_switch,2026-12-23,-36.63399887084961,-15.4,49
+4 other side,always follow,fade_switch,2026-12-24,-26.45800018310547,-16.328,29
+5 wider bracket,w24,fade_switch,2026-11-12,-37.97100067138672,-50.681,55
+5 wider bracket,w24,fade_switch,2026-11-13,-15.281000137329102,25.116,35
+5 wider bracket,w24,fade_switch,2026-11-16,-37.85300064086914,1.434,29
+5 wider bracket,w24,fade_switch,2026-11-17,20.951000213623047,-40.255,20
+5 wider bracket,w24,fade_switch,2026-11-18,-38.03900146484375,-29.184,54
+5 wider bracket,w24,fade_switch,2026-11-19,-16.457000732421875,60.362,36
+5 wider bracket,w24,fade_switch,2026-11-20,-59.875,-59.74,54
+5 wider bracket,w24,fade_switch,2026-11-23,-63.23400115966797,-30.701,87
+5 wider bracket,w24,fade_switch,2026-11-25,-8.489999771118164,-15.452,80
+5 wider bracket,w24,fade_switch,2026-11-26,-42.98099899291992,-24.883,68
+5 wider bracket,w24,fade_switch,2026-11-27,-0.7250000238418579,-4.769,56
+5 wider bracket,w24,fade_switch,2026-11-30,-30.19499969482422,-6.953,25
+5 wider bracket,w24,fade_switch,2026-12-01,18.94700050354004,-80.299,47
+5 wider bracket,w24,fade_switch,2026-12-02,1.0809999704360962,55.785,38
+5 wider bracket,w24,fade_switch,2026-12-03,-12.003999710083008,-1.336,46
+5 wider bracket,w24,fade_switch,2026-12-04,-27.35400009155273,-39.469,64
+5 wider bracket,w24,fade_switch,2026-12-07,-8.09000015258789,-25.164,22
+5 wider bracket,w24,fade_switch,2026-12-08,43.98799896240234,364.864,38
+5 wider bracket,w24,fade_switch,2026-12-09,-13.01200008392334,-24.585,21
+5 wider bracket,w24,fade_switch,2026-12-10,-0.8429999947547913,2.88,24
+5 wider bracket,w24,fade_switch,2026-12-11,-33.505001068115234,-44.665,49
+5 wider bracket,w24,fade_switch,2026-12-14,-30.209999084472656,0.832,36
+5 wider bracket,w24,fade_switch,2026-12-15,-18.902000427246094,-48.977,36
+5 wider bracket,w24,fade_switch,2026-12-16,-29.43600082397461,-20.447,35
+5 wider bracket,w24,fade_switch,2026-12-17,-41.619998931884766,-30.324,43
+5 wider bracket,w24,fade_switch,2026-12-18,7.414000034332275,-34.905,30
+5 wider bracket,w24,fade_switch,2026-12-21,34.319000244140625,1.168,24
+5 wider bracket,w24,fade_switch,2026-12-22,141.68600463867188,576.708,40
+5 wider bracket,w24,fade_switch,2026-12-23,-36.63399887084961,7.527,50
+5 wider bracket,w24,fade_switch,2026-12-24,-26.45800018310547,-9.483,29
+5 wider bracket,w36,fade_switch,2026-11-12,-37.97100067138672,-57.155,55
+5 wider bracket,w36,fade_switch,2026-11-13,-15.281000137329102,-7.535,35
+5 wider bracket,w36,fade_switch,2026-11-16,-37.85300064086914,-27.902,29
+5 wider bracket,w36,fade_switch,2026-11-17,20.951000213623047,-83.546,20
+5 wider bracket,w36,fade_switch,2026-11-18,-38.03900146484375,10.671,54
+5 wider bracket,w36,fade_switch,2026-11-19,-16.457000732421875,-3.237,36
+5 wider bracket,w36,fade_switch,2026-11-20,-59.875,-62.725,54
+5 wider bracket,w36,fade_switch,2026-11-23,-63.23400115966797,-93.982,87
+5 wider bracket,w36,fade_switch,2026-11-25,-8.489999771118164,41.494,80
+5 wider bracket,w36,fade_switch,2026-11-26,-42.98099899291992,23.563,68
+5 wider bracket,w36,fade_switch,2026-11-27,-0.7250000238418579,19.042,56
+5 wider bracket,w36,fade_switch,2026-11-30,-30.19499969482422,-29.721,25
+5 wider bracket,w36,fade_switch,2026-12-01,18.94700050354004,-78.627,47
+5 wider bracket,w36,fade_switch,2026-12-02,1.0809999704360962,55.538,38
+5 wider bracket,w36,fade_switch,2026-12-03,-12.003999710083008,41.407,46
+5 wider bracket,w36,fade_switch,2026-12-04,-27.35400009155273,23.328,64
+5 wider bracket,w36,fade_switch,2026-12-07,-8.09000015258789,-12.055,22
+5 wider bracket,w36,fade_switch,2026-12-08,43.98799896240234,106.462,38
+5 wider bracket,w36,fade_switch,2026-12-09,-13.01200008392334,-15.267,21
+5 wider bracket,w36,fade_switch,2026-12-10,-0.8429999947547913,-17.832,24
+5 wider bracket,w36,fade_switch,2026-12-11,-33.505001068115234,-21.302,49
+5 wider bracket,w36,fade_switch,2026-12-14,-30.209999084472656,63.418,36
+5 wider bracket,w36,fade_switch,2026-12-15,-18.902000427246094,46.802,36
+5 wider bracket,w36,fade_switch,2026-12-16,-29.43600082397461,-27.735,35
+5 wider bracket,w36,fade_switch,2026-12-17,-41.619998931884766,-45.479,43
+5 wider bracket,w36,fade_switch,2026-12-18,7.414000034332275,-7.916,30
+5 wider bracket,w36,fade_switch,2026-12-21,34.319000244140625,-16.614,24
+5 wider bracket,w36,fade_switch,2026-12-22,141.68600463867188,-68.933,40
+5 wider bracket,w36,fade_switch,2026-12-23,-36.63399887084961,34.555,50
+5 wider bracket,w36,fade_switch,2026-12-24,-26.45800018310547,2.125,29
+6 bigger jump,15,fade_switch,2026-11-12,-28.344,4.234,54
+6 bigger jump,15,fade_switch,2026-11-13,-17.163,-6.76,33
+6 bigger jump,15,fade_switch,2026-11-16,-22.045,0.985,27
+6 bigger jump,15,fade_switch,2026-11-17,10.747,5.661,18
+6 bigger jump,15,fade_switch,2026-11-18,-37.896,2.5,53
+6 bigger jump,15,fade_switch,2026-11-19,-5.952,10.817,33
+6 bigger jump,15,fade_switch,2026-11-20,-60.098,-11.654,51
+6 bigger jump,15,fade_switch,2026-11-23,-61.897,-17.865,76
+6 bigger jump,15,fade_switch,2026-11-25,-15.576,1.743,73
+6 bigger jump,15,fade_switch,2026-11-26,-40.772,-4.5,66
+6 bigger jump,15,fade_switch,2026-11-27,8.165,1.236,54
+6 bigger jump,15,fade_switch,2026-11-30,-37.08,0.0,25
+6 bigger jump,15,fade_switch,2026-12-01,3.122,0.0,47
+6 bigger jump,15,fade_switch,2026-12-02,-9.179,0.0,38
+6 bigger jump,15,fade_switch,2026-12-03,-27.781,0.0,46
+6 bigger jump,15,fade_switch,2026-12-04,-1.776,2.997,60
+6 bigger jump,15,fade_switch,2026-12-07,-19.368,-7.199,21
+6 bigger jump,15,fade_switch,2026-12-08,66.38,17.012,37
+6 bigger jump,15,fade_switch,2026-12-09,-8.045,1.422,20
+6 bigger jump,15,fade_switch,2026-12-10,15.508,-1.827,23
+6 bigger jump,15,fade_switch,2026-12-11,-37.994,-3.25,46
+6 bigger jump,15,fade_switch,2026-12-14,-28.06,0.0,36
+6 bigger jump,15,fade_switch,2026-12-15,16.7,-18.53,33
+6 bigger jump,15,fade_switch,2026-12-16,-33.205,0.0,35
+6 bigger jump,15,fade_switch,2026-12-17,-24.978,-3.693,40
+6 bigger jump,15,fade_switch,2026-12-18,-12.791,0.0,30
+6 bigger jump,15,fade_switch,2026-12-21,29.574,-0.405,23
+6 bigger jump,15,fade_switch,2026-12-22,9.507,30.456,38
+6 bigger jump,15,fade_switch,2026-12-23,-47.341,-6.64,49
+6 bigger jump,15,fade_switch,2026-12-24,-28.142,0.0,29
+6 bigger jump,20,fade_switch,2026-11-12,-28.344,0.0,55
+6 bigger jump,20,fade_switch,2026-11-13,-17.163,0.0,35
+6 bigger jump,20,fade_switch,2026-11-16,-22.045,0.0,29
+6 bigger jump,20,fade_switch,2026-11-17,10.747,5.661,18
+6 bigger jump,20,fade_switch,2026-11-18,-37.896,0.0,54
+6 bigger jump,20,fade_switch,2026-11-19,-5.952,0.0,36
+6 bigger jump,20,fade_switch,2026-11-20,-60.098,0.0,54
+6 bigger jump,20,fade_switch,2026-11-23,-61.897,-7.718,85
+6 bigger jump,20,fade_switch,2026-11-25,-15.576,0.0,80
+6 bigger jump,20,fade_switch,2026-11-26,-40.772,0.0,68
+6 bigger jump,20,fade_switch,2026-11-27,8.165,0.0,56
+6 bigger jump,20,fade_switch,2026-11-30,-37.08,0.0,25
+6 bigger jump,20,fade_switch,2026-12-01,3.122,0.0,47
+6 bigger jump,20,fade_switch,2026-12-02,-9.179,0.0,38
+6 bigger jump,20,fade_switch,2026-12-03,-27.781,0.0,46
+6 bigger jump,20,fade_switch,2026-12-04,-1.776,0.078,61
+6 bigger jump,20,fade_switch,2026-12-07,-19.368,0.0,22
+6 bigger jump,20,fade_switch,2026-12-08,66.38,0.0,38
+6 bigger jump,20,fade_switch,2026-12-09,-8.045,0.0,21
+6 bigger jump,20,fade_switch,2026-12-10,15.508,0.0,24
+6 bigger jump,20,fade_switch,2026-12-11,-37.994,3.646,48
+6 bigger jump,20,fade_switch,2026-12-14,-28.06,0.0,36
+6 bigger jump,20,fade_switch,2026-12-15,16.7,0.0,36
+6 bigger jump,20,fade_switch,2026-12-16,-33.205,0.0,35
+6 bigger jump,20,fade_switch,2026-12-17,-24.978,0.0,43
+6 bigger jump,20,fade_switch,2026-12-18,-12.791,0.0,30
+6 bigger jump,20,fade_switch,2026-12-21,29.574,0.0,24
+6 bigger jump,20,fade_switch,2026-12-22,9.507,0.0,40
+6 bigger jump,20,fade_switch,2026-12-23,-47.341,0.0,50
+6 bigger jump,20,fade_switch,2026-12-24,-28.142,0.0,29
+4 other side,always fade,fade_switch_r002,2026-11-12,-34.15299987792969,-34.153,47
+4 other side,always fade,fade_switch_r002,2026-11-13,-3.071000099182129,-3.071,24
+4 other side,always fade,fade_switch_r002,2026-11-16,-36.48400115966797,-36.484,20
+4 other side,always fade,fade_switch_r002,2026-11-17,20.951000213623047,-59.804,20
+4 other side,always fade,fade_switch_r002,2026-11-18,12.36299991607666,12.363,29
+4 other side,always fade,fade_switch_r002,2026-11-19,-7.045000076293945,-7.045,21
+4 other side,always fade,fade_switch_r002,2026-11-20,-46.10200119018555,-50.235,35
+4 other side,always fade,fade_switch_r002,2026-11-23,-63.23400115966797,-70.008,85
+4 other side,always fade,fade_switch_r002,2026-11-25,-28.30699920654297,-23.921,39
+4 other side,always fade,fade_switch_r002,2026-11-26,-25.437000274658203,-25.436,29
+4 other side,always fade,fade_switch_r002,2026-11-27,44.887001037597656,39.57,36
+4 other side,always fade,fade_switch_r002,2026-11-30,-16.86199951171875,-16.862,20
+4 other side,always fade,fade_switch_r002,2026-12-01,18.94700050354004,22.175,46
+4 other side,always fade,fade_switch_r002,2026-12-02,-5.227000236511231,-5.226,33
+4 other side,always fade,fade_switch_r002,2026-12-03,-17.16200065612793,-17.162,21
+4 other side,always fade,fade_switch_r002,2026-12-04,46.33200073242188,46.332,26
+4 other side,always fade,fade_switch_r002,2026-12-07,-12.432000160217283,-17.333,14
+4 other side,always fade,fade_switch_r002,2026-12-08,43.98799896240234,-68.943,36
+4 other side,always fade,fade_switch_r002,2026-12-09,-16.836000442504883,-16.836,15
+4 other side,always fade,fade_switch_r002,2026-12-10,-2.7149999141693115,-2.715,17
+4 other side,always fade,fade_switch_r002,2026-12-11,-30.670000076293945,-28.33,28
+4 other side,always fade,fade_switch_r002,2026-12-14,-39.46599960327149,-39.466,32
+4 other side,always fade,fade_switch_r002,2026-12-15,-18.902000427246094,-9.854,35
+4 other side,always fade,fade_switch_r002,2026-12-16,-16.985000610351562,-16.985,23
+4 other side,always fade,fade_switch_r002,2026-12-17,-33.827999114990234,-33.828,27
+4 other side,always fade,fade_switch_r002,2026-12-18,-1.7929999828338623,-1.793,24
+4 other side,always fade,fade_switch_r002,2026-12-21,28.77199935913086,28.772,18
+4 other side,always fade,fade_switch_r002,2026-12-22,141.68600463867188,224.653,36
+4 other side,always fade,fade_switch_r002,2026-12-23,-26.94700050354004,-26.947,30
+4 other side,always fade,fade_switch_r002,2026-12-24,-21.035999298095703,-21.036,20
+4 other side,always follow,fade_switch_r002,2026-11-12,-34.15299987792969,-13.493,48
+4 other side,always follow,fade_switch_r002,2026-11-13,-3.071000099182129,-25.758,25
+4 other side,always follow,fade_switch_r002,2026-11-16,-36.48400115966797,24.764,20
+4 other side,always follow,fade_switch_r002,2026-11-17,20.951000213623047,67.642,20
+4 other side,always follow,fade_switch_r002,2026-11-18,12.36299991607666,-37.953,29
+4 other side,always follow,fade_switch_r002,2026-11-19,-7.045000076293945,-19.019,23
+4 other side,always follow,fade_switch_r002,2026-11-20,-46.10200119018555,29.518,36
+4 other side,always follow,fade_switch_r002,2026-11-23,-63.23400115966797,-38.956,85
+4 other side,always follow,fade_switch_r002,2026-11-25,-28.30699920654297,-17.555,39
+4 other side,always follow,fade_switch_r002,2026-11-26,-25.437000274658203,-5.747,30
+4 other side,always follow,fade_switch_r002,2026-11-27,44.887001037597656,-57.079,39
+4 other side,always follow,fade_switch_r002,2026-11-30,-16.86199951171875,-10.645,20
+4 other side,always follow,fade_switch_r002,2026-12-01,18.94700050354004,-80.622,45
+4 other side,always follow,fade_switch_r002,2026-12-02,-5.227000236511231,-24.854,33
+4 other side,always follow,fade_switch_r002,2026-12-03,-17.16200065612793,-3.174,22
+4 other side,always follow,fade_switch_r002,2026-12-04,46.33200073242188,-53.194,31
+4 other side,always follow,fade_switch_r002,2026-12-07,-12.432000160217283,-1.966,14
+4 other side,always follow,fade_switch_r002,2026-12-08,43.98799896240234,10.774,37
+4 other side,always follow,fade_switch_r002,2026-12-09,-16.836000442504883,0.337,17
+4 other side,always follow,fade_switch_r002,2026-12-10,-2.7149999141693115,-16.813,17
+4 other side,always follow,fade_switch_r002,2026-12-11,-30.670000076293945,-13.51,32
+4 other side,always follow,fade_switch_r002,2026-12-14,-39.46599960327149,18.11,32
+4 other side,always follow,fade_switch_r002,2026-12-15,-18.902000427246094,-52.994,36
+4 other side,always follow,fade_switch_r002,2026-12-16,-16.985000610351562,-16.129,25
+4 other side,always follow,fade_switch_r002,2026-12-17,-33.827999114990234,4.602,30
+4 other side,always follow,fade_switch_r002,2026-12-18,-1.7929999828338623,-33.736,26
+4 other side,always follow,fade_switch_r002,2026-12-21,28.77199935913086,-54.117,20
+4 other side,always follow,fade_switch_r002,2026-12-22,141.68600463867188,-93.012,40
+4 other side,always follow,fade_switch_r002,2026-12-23,-26.94700050354004,-2.466,32
+4 other side,always follow,fade_switch_r002,2026-12-24,-21.035999298095703,-10.418,20
+5 wider bracket,w24,fade_switch_r002,2026-11-12,-34.15299987792969,-38.842,48
+5 wider bracket,w24,fade_switch_r002,2026-11-13,-3.071000099182129,4.415,25
+5 wider bracket,w24,fade_switch_r002,2026-11-16,-36.48400115966797,8.669,20
+5 wider bracket,w24,fade_switch_r002,2026-11-17,20.951000213623047,-40.255,20
+5 wider bracket,w24,fade_switch_r002,2026-11-18,12.36299991607666,55.148,29
+5 wider bracket,w24,fade_switch_r002,2026-11-19,-7.045000076293945,62.433,23
+5 wider bracket,w24,fade_switch_r002,2026-11-20,-46.10200119018555,-46.718,36
+5 wider bracket,w24,fade_switch_r002,2026-11-23,-63.23400115966797,-30.701,87
+5 wider bracket,w24,fade_switch_r002,2026-11-25,-28.30699920654297,-25.204,39
+5 wider bracket,w24,fade_switch_r002,2026-11-26,-25.437000274658203,-20.378,30
+5 wider bracket,w24,fade_switch_r002,2026-11-27,44.887001037597656,85.644,39
+5 wider bracket,w24,fade_switch_r002,2026-11-30,-16.86199951171875,-39.436,20
+5 wider bracket,w24,fade_switch_r002,2026-12-01,18.94700050354004,-80.299,47
+5 wider bracket,w24,fade_switch_r002,2026-12-02,-5.227000236511231,78.314,33
+5 wider bracket,w24,fade_switch_r002,2026-12-03,-17.16200065612793,-28.016,22
+5 wider bracket,w24,fade_switch_r002,2026-12-04,46.33200073242188,-13.368,31
+5 wider bracket,w24,fade_switch_r002,2026-12-07,-12.432000160217283,-37.131,14
+5 wider bracket,w24,fade_switch_r002,2026-12-08,43.98799896240234,364.864,38
+5 wider bracket,w24,fade_switch_r002,2026-12-09,-16.836000442504883,-21.863,17
+5 wider bracket,w24,fade_switch_r002,2026-12-10,-2.7149999141693115,-6.368,17
+5 wider bracket,w24,fade_switch_r002,2026-12-11,-30.670000076293945,-20.221,33
+5 wider bracket,w24,fade_switch_r002,2026-12-14,-39.46599960327149,15.346,32
+5 wider bracket,w24,fade_switch_r002,2026-12-15,-18.902000427246094,-48.977,36
+5 wider bracket,w24,fade_switch_r002,2026-12-16,-16.985000610351562,-5.261,25
+5 wider bracket,w24,fade_switch_r002,2026-12-17,-33.827999114990234,-16.225,30
+5 wider bracket,w24,fade_switch_r002,2026-12-18,-1.7929999828338623,-47.979,26
+5 wider bracket,w24,fade_switch_r002,2026-12-21,28.77199935913086,-1.715,20
+5 wider bracket,w24,fade_switch_r002,2026-12-22,141.68600463867188,576.708,40
+5 wider bracket,w24,fade_switch_r002,2026-12-23,-26.94700050354004,-43.26,32
+5 wider bracket,w24,fade_switch_r002,2026-12-24,-21.035999298095703,-7.535,20
+5 wider bracket,w36,fade_switch_r002,2026-11-12,-34.15299987792969,-53.021,48
+5 wider bracket,w36,fade_switch_r002,2026-11-13,-3.071000099182129,32.124,25
+5 wider bracket,w36,fade_switch_r002,2026-11-16,-36.48400115966797,-0.733,20
+5 wider bracket,w36,fade_switch_r002,2026-11-17,20.951000213623047,-83.546,20
+5 wider bracket,w36,fade_switch_r002,2026-11-18,12.36299991607666,43.989,29
+5 wider bracket,w36,fade_switch_r002,2026-11-19,-7.045000076293945,50.031,23
+5 wider bracket,w36,fade_switch_r002,2026-11-20,-46.10200119018555,-18.804,36
+5 wider bracket,w36,fade_switch_r002,2026-11-23,-63.23400115966797,-93.982,87
+5 wider bracket,w36,fade_switch_r002,2026-11-25,-28.30699920654297,-1.86,39
+5 wider bracket,w36,fade_switch_r002,2026-11-26,-25.437000274658203,-31.786,30
+5 wider bracket,w36,fade_switch_r002,2026-11-27,44.887001037597656,66.981,39
+5 wider bracket,w36,fade_switch_r002,2026-11-30,-16.86199951171875,-44.681,20
+5 wider bracket,w36,fade_switch_r002,2026-12-01,18.94700050354004,-78.627,47
+5 wider bracket,w36,fade_switch_r002,2026-12-02,-5.227000236511231,32.904,33
+5 wider bracket,w36,fade_switch_r002,2026-12-03,-17.16200065612793,-21.651,22
+5 wider bracket,w36,fade_switch_r002,2026-12-04,46.33200073242188,69.175,31
+5 wider bracket,w36,fade_switch_r002,2026-12-07,-12.432000160217283,-46.974,14
+5 wider bracket,w36,fade_switch_r002,2026-12-08,43.98799896240234,106.462,38
+5 wider bracket,w36,fade_switch_r002,2026-12-09,-16.836000442504883,-6.498,17
+5 wider bracket,w36,fade_switch_r002,2026-12-10,-2.7149999141693115,-10.658,17
+5 wider bracket,w36,fade_switch_r002,2026-12-11,-30.670000076293945,19.311,33
+5 wider bracket,w36,fade_switch_r002,2026-12-14,-39.46599960327149,98.91,32
+5 wider bracket,w36,fade_switch_r002,2026-12-15,-18.902000427246094,46.802,36
+5 wider bracket,w36,fade_switch_r002,2026-12-16,-16.985000610351562,-19.495,25
+5 wider bracket,w36,fade_switch_r002,2026-12-17,-33.827999114990234,-48.062,30
+5 wider bracket,w36,fade_switch_r002,2026-12-18,-1.7929999828338623,-20.862,26
+5 wider bracket,w36,fade_switch_r002,2026-12-21,28.77199935913086,18.939,20
+5 wider bracket,w36,fade_switch_r002,2026-12-22,141.68600463867188,-68.933,40
+5 wider bracket,w36,fade_switch_r002,2026-12-23,-26.94700050354004,-53.199,32
+5 wider bracket,w36,fade_switch_r002,2026-12-24,-21.035999298095703,16.718,20
+6 bigger jump,15,fade_switch_r002,2026-11-12,-26.862,-0.225,46
+6 bigger jump,15,fade_switch_r002,2026-11-13,-4.658,-3.956,24
+6 bigger jump,15,fade_switch_r002,2026-11-16,-16.023,0.985,18
+6 bigger jump,15,fade_switch_r002,2026-11-17,10.747,5.661,18
+6 bigger jump,15,fade_switch_r002,2026-11-18,17.194,2.5,28
+6 bigger jump,15,fade_switch_r002,2026-11-19,1.478,1.503,22
+6 bigger jump,15,fade_switch_r002,2026-11-20,-55.051,-2.579,34
+6 bigger jump,15,fade_switch_r002,2026-11-23,-61.897,-17.865,76
+6 bigger jump,15,fade_switch_r002,2026-11-25,-20.707,-1.154,35
+6 bigger jump,15,fade_switch_r002,2026-11-26,-21.302,1.36,29
+6 bigger jump,15,fade_switch_r002,2026-11-27,52.132,5.344,38
+6 bigger jump,15,fade_switch_r002,2026-11-30,-17.148,0.0,20
+6 bigger jump,15,fade_switch_r002,2026-12-01,3.122,0.0,47
+6 bigger jump,15,fade_switch_r002,2026-12-02,-16.555,0.0,33
+6 bigger jump,15,fade_switch_r002,2026-12-03,-21.777,0.0,22
+6 bigger jump,15,fade_switch_r002,2026-12-04,58.48,0.0,31
+6 bigger jump,15,fade_switch_r002,2026-12-07,-10.366,-7.199,13
+6 bigger jump,15,fade_switch_r002,2026-12-08,66.38,17.012,37
+6 bigger jump,15,fade_switch_r002,2026-12-09,-12.047,0.0,17
+6 bigger jump,15,fade_switch_r002,2026-12-10,10.19,-1.827,16
+6 bigger jump,15,fade_switch_r002,2026-12-11,-35.28,-0.264,31
+6 bigger jump,15,fade_switch_r002,2026-12-14,-30.494,0.0,32
+6 bigger jump,15,fade_switch_r002,2026-12-15,16.7,-18.53,33
+6 bigger jump,15,fade_switch_r002,2026-12-16,-25.835,0.0,25
+6 bigger jump,15,fade_switch_r002,2026-12-17,-25.461,-8.166,28
+6 bigger jump,15,fade_switch_r002,2026-12-18,-10.736,0.0,26
+6 bigger jump,15,fade_switch_r002,2026-12-21,17.081,0.0,20
+6 bigger jump,15,fade_switch_r002,2026-12-22,9.507,30.456,38
+6 bigger jump,15,fade_switch_r002,2026-12-23,-18.809,0.0,32
+6 bigger jump,15,fade_switch_r002,2026-12-24,-26.323,-5.388,19
+6 bigger jump,20,fade_switch_r002,2026-11-12,-26.862,0.0,48
+6 bigger jump,20,fade_switch_r002,2026-11-13,-4.658,0.0,25
+6 bigger jump,20,fade_switch_r002,2026-11-16,-16.023,0.0,20
+6 bigger jump,20,fade_switch_r002,2026-11-17,10.747,5.661,18
+6 bigger jump,20,fade_switch_r002,2026-11-18,17.194,0.0,29
+6 bigger jump,20,fade_switch_r002,2026-11-19,1.478,0.0,23
+6 bigger jump,20,fade_switch_r002,2026-11-20,-55.051,0.0,36
+6 bigger jump,20,fade_switch_r002,2026-11-23,-61.897,-7.718,85
+6 bigger jump,20,fade_switch_r002,2026-11-25,-20.707,-3.307,38
+6 bigger jump,20,fade_switch_r002,2026-11-26,-21.302,0.0,30
+6 bigger jump,20,fade_switch_r002,2026-11-27,52.132,0.0,39
+6 bigger jump,20,fade_switch_r002,2026-11-30,-17.148,0.0,20
+6 bigger jump,20,fade_switch_r002,2026-12-01,3.122,0.0,47
+6 bigger jump,20,fade_switch_r002,2026-12-02,-16.555,0.0,33
+6 bigger jump,20,fade_switch_r002,2026-12-03,-21.777,0.0,22
+6 bigger jump,20,fade_switch_r002,2026-12-04,58.48,0.0,31
+6 bigger jump,20,fade_switch_r002,2026-12-07,-10.366,0.0,14
+6 bigger jump,20,fade_switch_r002,2026-12-08,66.38,0.0,38
+6 bigger jump,20,fade_switch_r002,2026-12-09,-12.047,0.0,17
+6 bigger jump,20,fade_switch_r002,2026-12-10,10.19,0.0,17
+6 bigger jump,20,fade_switch_r002,2026-12-11,-35.28,3.646,32
+6 bigger jump,20,fade_switch_r002,2026-12-14,-30.494,0.0,32
+6 bigger jump,20,fade_switch_r002,2026-12-15,16.7,0.0,36
+6 bigger jump,20,fade_switch_r002,2026-12-16,-25.835,0.0,25
+6 bigger jump,20,fade_switch_r002,2026-12-17,-25.461,0.0,30
+6 bigger jump,20,fade_switch_r002,2026-12-18,-10.736,0.0,26
+6 bigger jump,20,fade_switch_r002,2026-12-21,17.081,0.0,20
+6 bigger jump,20,fade_switch_r002,2026-12-22,9.507,0.0,40
+6 bigger jump,20,fade_switch_r002,2026-12-23,-18.809,0.0,32
+6 bigger jump,20,fade_switch_r002,2026-12-24,-26.323,-5.388,19
+3 same gate,partner check,futures_only,2026-11-12,-14.316,-4.387,6
+3 same gate,partner check,futures_only,2026-11-13,-9.413,0.0,8
+3 same gate,partner check,futures_only,2026-11-16,-3.945,-5.435,3
+3 same gate,partner check,futures_only,2026-11-17,-0.323,-0.323,0
+3 same gate,partner check,futures_only,2026-11-18,-4.682,-6.084,6
+3 same gate,partner check,futures_only,2026-11-19,9.788,0.0,3
+3 same gate,partner check,futures_only,2026-11-20,21.738,0.0,5
+3 same gate,partner check,futures_only,2026-11-23,-12.752,-17.917,26
+3 same gate,partner check,futures_only,2026-11-25,30.287,-3.23,22
+3 same gate,partner check,futures_only,2026-11-26,-28.005,-4.367,15
+3 same gate,partner check,futures_only,2026-11-27,-30.52,-5.309,7
+3 same gate,partner check,futures_only,2026-11-30,-13.323,0.0,5
+3 same gate,partner check,futures_only,2026-12-01,-31.378,-18.259,11
+3 same gate,partner check,futures_only,2026-12-02,1.479,-0.44,5
+3 same gate,partner check,futures_only,2026-12-03,-5.155,0.0,4
+3 same gate,partner check,futures_only,2026-12-04,4.083,-4.523,11
+3 same gate,partner check,futures_only,2026-12-07,2.695,0.0,3
+3 same gate,partner check,futures_only,2026-12-08,61.499,23.55,2
+3 same gate,partner check,futures_only,2026-12-09,11.863,10.244,1
+3 same gate,partner check,futures_only,2026-12-10,-0.42,-0.399,3
+3 same gate,partner check,futures_only,2026-12-11,-4.637,-2.785,7
+3 same gate,partner check,futures_only,2026-12-14,-14.939,-6.413,5
+3 same gate,partner check,futures_only,2026-12-15,2.986,-6.756,5
+3 same gate,partner check,futures_only,2026-12-16,-6.128,0.0,5
+3 same gate,partner check,futures_only,2026-12-17,-16.776,-9.092,5
+3 same gate,partner check,futures_only,2026-12-18,23.118,0.378,4
+3 same gate,partner check,futures_only,2026-12-21,10.655,-0.892,3
+3 same gate,partner check,futures_only,2026-12-22,-17.06,0.0,4
+3 same gate,partner check,futures_only,2026-12-23,5.368,5.555,10
+3 same gate,partner check,futures_only,2026-12-24,14.692,8.562,2
+3 same gate,partner check,premium_momentum,2026-11-12,-12.873,-12.873,0
+3 same gate,partner check,premium_momentum,2026-11-13,-15.27,-8.06,4
+3 same gate,partner check,premium_momentum,2026-11-16,-40.057,-8.292,14
+3 same gate,partner check,premium_momentum,2026-11-17,63.277,23.252,23
+3 same gate,partner check,premium_momentum,2026-11-18,-20.22,-10.993,4
+3 same gate,partner check,premium_momentum,2026-11-19,-16.481,-12.218,2
+3 same gate,partner check,premium_momentum,2026-11-20,-29.01,-33.103,10
+3 same gate,partner check,premium_momentum,2026-11-23,-80.658,21.877,34
+3 same gate,partner check,premium_momentum,2026-11-25,-8.037,-6.161,4
+3 same gate,partner check,premium_momentum,2026-11-26,-13.598,-19.444,5
+3 same gate,partner check,premium_momentum,2026-11-27,-21.813,-10.576,3
+3 same gate,partner check,premium_momentum,2026-11-30,-13.301,-16.028,7
+3 same gate,partner check,premium_momentum,2026-12-01,-69.948,-30.256,24
+3 same gate,partner check,premium_momentum,2026-12-02,-10.102,-10.102,0
+3 same gate,partner check,premium_momentum,2026-12-03,-7.115,-7.115,0
+3 same gate,partner check,premium_momentum,2026-12-04,-2.403,-17.848,5
+3 same gate,partner check,premium_momentum,2026-12-07,-8.264,28.182,9
+3 same gate,partner check,premium_momentum,2026-12-08,-80.806,-77.734,23
+3 same gate,partner check,premium_momentum,2026-12-09,13.006,13.006,0
+3 same gate,partner check,premium_momentum,2026-12-10,-5.428,-8.326,1
+3 same gate,partner check,premium_momentum,2026-12-11,0.154,8.321,3
+3 same gate,partner check,premium_momentum,2026-12-14,-15.033,1.418,7
+3 same gate,partner check,premium_momentum,2026-12-15,-59.802,122.589,21
+3 same gate,partner check,premium_momentum,2026-12-16,-3.001,-3.001,0
+3 same gate,partner check,premium_momentum,2026-12-17,-29.232,-25.082,2
+3 same gate,partner check,premium_momentum,2026-12-18,-18.187,-14.375,2
+3 same gate,partner check,premium_momentum,2026-12-21,-32.956,1.312,12
+3 same gate,partner check,premium_momentum,2026-12-22,44.503,32.877,23
+3 same gate,partner check,premium_momentum,2026-12-23,-15.403,-10.456,6
+3 same gate,partner check,premium_momentum,2026-12-24,-2.924,-1.871,1
+3 same gate,partner check,random_entry,2026-11-12,-7.166,-3.835,5
+3 same gate,partner check,random_entry,2026-11-13,13.515,0.0,5
+3 same gate,partner check,random_entry,2026-11-16,-12.235,-8.181,5
+3 same gate,partner check,random_entry,2026-11-17,-15.61,-20.245,4
+3 same gate,partner check,random_entry,2026-11-18,-2.755,-0.326,5
+3 same gate,partner check,random_entry,2026-11-19,-16.767,0.0,6
+3 same gate,partner check,random_entry,2026-11-20,-19.589,4.961,7
+3 same gate,partner check,random_entry,2026-11-23,-7.822,0.0,2
+3 same gate,partner check,random_entry,2026-11-25,-2.07,1.081,5
+3 same gate,partner check,random_entry,2026-11-26,-19.763,-3.604,4
+3 same gate,partner check,random_entry,2026-11-27,21.885,7.372,4
+3 same gate,partner check,random_entry,2026-11-30,11.857,0.0,4
+3 same gate,partner check,random_entry,2026-12-01,9.766,0.0,4
+3 same gate,partner check,random_entry,2026-12-02,-15.935,0.0,6
+3 same gate,partner check,random_entry,2026-12-03,-15.193,-2.693,6
+3 same gate,partner check,random_entry,2026-12-04,-24.217,-2.548,5
+3 same gate,partner check,random_entry,2026-12-07,-0.495,-1.536,5
+3 same gate,partner check,random_entry,2026-12-08,-47.969,-21.434,2
+3 same gate,partner check,random_entry,2026-12-09,-7.18,0.0,2
+3 same gate,partner check,random_entry,2026-12-10,0.079,0.866,3
+3 same gate,partner check,random_entry,2026-12-11,10.476,5.695,3
+3 same gate,partner check,random_entry,2026-12-14,-3.435,0.0,2
+3 same gate,partner check,random_entry,2026-12-15,39.362,-10.443,4
+3 same gate,partner check,random_entry,2026-12-16,1.759,-0.732,3
+3 same gate,partner check,random_entry,2026-12-17,-1.308,0.0,2
+3 same gate,partner check,random_entry,2026-12-18,9.706,2.988,8
+3 same gate,partner check,random_entry,2026-12-21,-52.032,-4.119,12
+3 same gate,partner check,random_entry,2026-12-22,72.778,8.865,3
+3 same gate,partner check,random_entry,2026-12-23,-22.73,0.0,5
+3 same gate,partner check,random_entry,2026-12-24,-5.896,14.122,4
+7 fade after turn,20 plain,fade20,2026-11-12,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-13,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-16,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-17,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-18,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-19,0.0,-10.517,1
+7 fade after turn,20 plain,fade20,2026-11-20,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-23,0.0,21.66,1
+7 fade after turn,20 plain,fade20,2026-11-25,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-26,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-27,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-11-30,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-01,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-02,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-03,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-04,0.0,-10.821,1
+7 fade after turn,20 plain,fade20,2026-12-07,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-08,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-09,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-10,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-11,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-14,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-15,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-16,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-17,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-18,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-21,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-22,0.0,-10.84,1
+7 fade after turn,20 plain,fade20,2026-12-23,0.0,0.0,0
+7 fade after turn,20 plain,fade20,2026-12-24,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-12,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-13,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-16,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-17,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-18,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-19,-10.517,0.0,1
+7 fade after turn,20 turn20,fade20,2026-11-20,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-23,21.66,0.0,1
+7 fade after turn,20 turn20,fade20,2026-11-25,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-26,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-27,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-11-30,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-01,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-02,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-03,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-04,-10.821,0.0,1
+7 fade after turn,20 turn20,fade20,2026-12-07,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-08,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-09,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-10,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-11,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-14,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-15,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-16,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-17,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-18,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-21,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-22,-10.84,0.0,1
+7 fade after turn,20 turn20,fade20,2026-12-23,0.0,0.0,0
+7 fade after turn,20 turn20,fade20,2026-12-24,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-12,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-13,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-16,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-17,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-18,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-19,-10.517,0.0,1
+7 fade after turn,20 turn35,fade20,2026-11-20,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-23,21.66,0.0,1
+7 fade after turn,20 turn35,fade20,2026-11-25,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-26,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-27,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-11-30,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-01,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-02,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-03,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-04,-10.821,0.0,1
+7 fade after turn,20 turn35,fade20,2026-12-07,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-08,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-09,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-10,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-11,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-14,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-15,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-16,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-17,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-18,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-21,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-22,-10.84,0.0,1
+7 fade after turn,20 turn35,fade20,2026-12-23,0.0,0.0,0
+7 fade after turn,20 turn35,fade20,2026-12-24,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-12,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-13,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-16,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-17,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-18,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-19,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-20,0.0,-9.996,1
+7 fade after turn,60 plain,fade60,2026-11-23,0.0,-10.508,1
+7 fade after turn,60 plain,fade60,2026-11-25,0.0,-10.115,2
+7 fade after turn,60 plain,fade60,2026-11-26,0.0,-10.459,1
+7 fade after turn,60 plain,fade60,2026-11-27,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-11-30,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-01,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-02,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-03,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-04,0.0,-10.047,1
+7 fade after turn,60 plain,fade60,2026-12-07,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-08,0.0,19.959,1
+7 fade after turn,60 plain,fade60,2026-12-09,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-10,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-11,0.0,-10.139,1
+7 fade after turn,60 plain,fade60,2026-12-14,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-15,0.0,-10.807,1
+7 fade after turn,60 plain,fade60,2026-12-16,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-17,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-18,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-21,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-22,0.0,19.082,1
+7 fade after turn,60 plain,fade60,2026-12-23,0.0,0.0,0
+7 fade after turn,60 plain,fade60,2026-12-24,0.0,6.884,1
+7 fade after turn,60 turn20,fade60,2026-11-12,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-13,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-16,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-17,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-18,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-19,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-20,-9.996,0.0,1
+7 fade after turn,60 turn20,fade60,2026-11-23,-10.508,0.0,1
+7 fade after turn,60 turn20,fade60,2026-11-25,-10.115,0.0,2
+7 fade after turn,60 turn20,fade60,2026-11-26,-10.459,0.0,1
+7 fade after turn,60 turn20,fade60,2026-11-27,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-11-30,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-01,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-02,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-03,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-04,-10.047,0.0,1
+7 fade after turn,60 turn20,fade60,2026-12-07,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-08,19.959,20.593,1
+7 fade after turn,60 turn20,fade60,2026-12-09,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-10,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-11,-10.139,0.0,1
+7 fade after turn,60 turn20,fade60,2026-12-14,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-15,-10.807,21.992,1
+7 fade after turn,60 turn20,fade60,2026-12-16,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-17,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-18,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-21,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-22,19.082,0.0,1
+7 fade after turn,60 turn20,fade60,2026-12-23,0.0,0.0,0
+7 fade after turn,60 turn20,fade60,2026-12-24,6.884,0.0,1
+7 fade after turn,60 turn35,fade60,2026-11-12,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-13,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-16,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-17,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-18,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-19,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-20,-9.996,0.0,1
+7 fade after turn,60 turn35,fade60,2026-11-23,-10.508,0.0,1
+7 fade after turn,60 turn35,fade60,2026-11-25,-10.115,0.0,2
+7 fade after turn,60 turn35,fade60,2026-11-26,-10.459,0.0,1
+7 fade after turn,60 turn35,fade60,2026-11-27,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-11-30,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-01,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-02,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-03,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-04,-10.047,0.0,1
+7 fade after turn,60 turn35,fade60,2026-12-07,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-08,19.959,-10.932,1
+7 fade after turn,60 turn35,fade60,2026-12-09,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-10,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-11,-10.139,0.0,1
+7 fade after turn,60 turn35,fade60,2026-12-14,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-15,-10.807,0.0,1
+7 fade after turn,60 turn35,fade60,2026-12-16,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-17,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-18,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-21,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-22,19.082,0.0,1
+7 fade after turn,60 turn35,fade60,2026-12-23,0.0,0.0,0
+7 fade after turn,60 turn35,fade60,2026-12-24,6.884,0.0,1
+8 against last minute,12-pt trail,random times,2026-11-12,-43.418,15.186,23
+8 against last minute,12-pt trail,random times,2026-11-13,-50.322,-12.281,24
+8 against last minute,12-pt trail,random times,2026-11-16,-63.727,-19.283,24
+8 against last minute,12-pt trail,random times,2026-11-17,-80.624,542.704,23
+8 against last minute,12-pt trail,random times,2026-11-18,-41.067,-17.445,31
+8 against last minute,12-pt trail,random times,2026-11-19,25.837,-45.585,31
+8 against last minute,12-pt trail,random times,2026-11-20,-19.32,-59.662,30
+8 against last minute,12-pt trail,random times,2026-11-23,19.98,-60.391,34
+8 against last minute,12-pt trail,random times,2026-11-25,-32.532,64.29,27
+8 against last minute,12-pt trail,random times,2026-11-26,-17.078,-25.177,25
+8 against last minute,12-pt trail,random times,2026-11-27,-43.37,14.992,24
+8 against last minute,12-pt trail,random times,2026-11-30,13.391,-53.579,24
+8 against last minute,12-pt trail,random times,2026-12-01,-53.905,-88.316,31
+8 against last minute,12-pt trail,random times,2026-12-02,-16.646,-27.685,28
+8 against last minute,12-pt trail,random times,2026-12-03,5.24,-28.336,28
+8 against last minute,12-pt trail,random times,2026-12-04,-30.273,-46.184,31
+8 against last minute,12-pt trail,random times,2026-12-07,5.25,-60.872,27
+8 against last minute,12-pt trail,random times,2026-12-08,-11.042,-66.345,26
+8 against last minute,12-pt trail,random times,2026-12-09,67.69,-18.123,25
+8 against last minute,12-pt trail,random times,2026-12-10,5.187,-31.632,28
+8 against last minute,12-pt trail,random times,2026-12-11,-27.362,-17.611,30
+8 against last minute,12-pt trail,random times,2026-12-14,32.89,-59.379,27
+8 against last minute,12-pt trail,random times,2026-12-15,-66.223,-65.157,25
+8 against last minute,12-pt trail,random times,2026-12-16,10.72,-10.727,29
+8 against last minute,12-pt trail,random times,2026-12-17,-20.612,-26.926,27
+8 against last minute,12-pt trail,random times,2026-12-18,30.383,-70.781,26
+8 against last minute,12-pt trail,random times,2026-12-21,-65.53,62.564,18
+8 against last minute,12-pt trail,random times,2026-12-22,-15.11,-56.545,26
+8 against last minute,12-pt trail,random times,2026-12-23,-40.921,8.306,26
+8 against last minute,12-pt trail,random times,2026-12-24,-3.793,-55.388,27
+8 against last minute,bracket,random times,2026-11-12,-73.598,59.109,23
+8 against last minute,bracket,random times,2026-11-13,-67.727,-37.948,24
+8 against last minute,bracket,random times,2026-11-16,-54.631,-7.028,24
+8 against last minute,bracket,random times,2026-11-17,-78.62,148.443,23
+8 against last minute,bracket,random times,2026-11-18,-50.344,-54.634,31
+8 against last minute,bracket,random times,2026-11-19,-20.928,-30.573,31
+8 against last minute,bracket,random times,2026-11-20,-51.546,-69.888,30
+8 against last minute,bracket,random times,2026-11-23,-57.06,54.076,34
+8 against last minute,bracket,random times,2026-11-25,-4.074,5.156,27
+8 against last minute,bracket,random times,2026-11-26,-31.673,-55.661,25
+8 against last minute,bracket,random times,2026-11-27,-76.716,-64.898,24
+8 against last minute,bracket,random times,2026-11-30,235.574,-60.38,24
+8 against last minute,bracket,random times,2026-12-01,-27.802,-84.527,31
+8 against last minute,bracket,random times,2026-12-02,-28.091,-7.76,28
+8 against last minute,bracket,random times,2026-12-03,35.548,16.506,28
+8 against last minute,bracket,random times,2026-12-04,-72.153,-82.548,31
+8 against last minute,bracket,random times,2026-12-07,203.486,-60.778,28
+8 against last minute,bracket,random times,2026-12-08,-39.916,-35.409,26
+8 against last minute,bracket,random times,2026-12-09,-0.128,-55.16,25
+8 against last minute,bracket,random times,2026-12-10,-21.442,-43.034,28
+8 against last minute,bracket,random times,2026-12-11,15.002,-39.164,30
+8 against last minute,bracket,random times,2026-12-14,-54.25,-74.064,27
+8 against last minute,bracket,random times,2026-12-15,-45.237,133.96,25
+8 against last minute,bracket,random times,2026-12-16,7.683,-55.736,29
+8 against last minute,bracket,random times,2026-12-17,-28.441,22.687,27
+8 against last minute,bracket,random times,2026-12-18,-11.315,-71.661,26
+8 against last minute,bracket,random times,2026-12-21,-71.578,106.624,18
+8 against last minute,bracket,random times,2026-12-22,158.173,-85.408,26
+8 against last minute,bracket,random times,2026-12-23,-18.036,-24.317,26
+8 against last minute,bracket,random times,2026-12-24,-11.402,-64.333,27

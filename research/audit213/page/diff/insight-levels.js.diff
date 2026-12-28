@@ -1,0 +1,214 @@
+130,134c130,143
+<     // The feed keeps a price whose exchange stamp is up to two seconds older (feed_core.py px_ok).
+<     // Such a print is out of order, not a new session: ignore it and keep every dated test.
+<     if (repair() && d && d.hard === hard && d.soft === soft && now < d.t && d.t - now <= 2) return d;
+<     if (!d || d.hard !== hard || now < d.t) {
+<       d = {hard,soft,t:-1,serial:0,zones:[],bars:[],diff:[],pair:null,hist:[],gaps:0,since:now,gapAt:null,
+---
+>     // The feed accepts an exchange stamp up to two seconds older (feed_core.py px_ok).
+>     // A publication-clock rewind must never borrow a test from the future.
+>     const repaired=repair(), publication=s.published_s;
+>     const rewind=repaired && d && publication<d.publication;
+>     if (repaired && d && d.hard===hard && !rewind && now<d.t && d.t-now<=2) {
+>       if(d.publication!==publication)d.late++;
+>       d.publication=publication;
+>       // Keep completed tests through a reconnect. Wait for a current print before showing them.
+>       if(d.hold || d.soft!==soft)return null;
+>       return d;
+>     }
+>     if (!d || d.hard !== hard || rewind || now < d.t) {
+>       const cause=!d?'start':d.hard!==hard?'session':rewind?'clock rewind':'stamp rewind';
+>       d = {hard,soft,t:-1,serial:0,zones:[],bars:[],diff:[],pair:null,hist:[],gaps:0,since:now,gapAt:null,cause,late:0,
+140a150
+>       d.cause=d.soft!==soft?'stream change':d.hold?'interruption':'sample gap';
+153a164
+>     d.publication=publication;
+412a424
+>     let coveredFor=0,coveredAgainst=0,demonstrated=0;
+423c435
+<         const budget=.5*weight*zone.depth;
+---
+>         const half=.5*weight, budget=half*zone.depth;
+425c437,439
+<         if(multiplier>0)pos+=effect;else neg+=effect;
+---
+>         if(multiplier>0){pos+=effect;coveredFor+=budget;}
+>         else {neg+=effect;coveredAgainst+=budget;}
+>         demonstrated+=half;
+442a457,461
+>       // Initialize this at the first quote too. Otherwise an initial gap can
+>       // be mistaken for a quiet market when there has been just one sample.
+>       if(d && repair())d.heard=now;
+>     }
+>     if(d) {
+528,529c547,549
+<     if(source?.marks && source.expiry===s.w0 && valid(s.atm) && source.generation===s.reconnects &&
+<        Number.isInteger(source.generation) && s.published_s-source.made<=3.5){
+---
+>     if(source?.marks && source.expiry===s.w0 && s.w0>=s.now.slice(0,10) &&
+>        valid(s.atm) && source.generation===s.reconnects && Number.isInteger(source.generation) &&
+>        source.made<=s.published_s && s.published_s-source.made<=3.5){
+534a555,556
+>         const a=observe(s,now-Math.floor(s.published_s)+Math.floor(source.marks[key][1]),px,key);
+>         if(!a)return;
+537d558
+<         const a=observe(s,now-Math.floor(s.published_s)+Math.floor(source.marks[key][1]),px,key);
+542c563
+<         premiums.push([name,px,a.sup?a.sup.z.p:null,tally(a.sup),a.sup?a.sup.strength:null,
+---
+>         premiums.push([name,a.px,a.sup?a.sup.z.p:null,tally(a.sup),a.sup?a.sup.strength:null,
+577a599,611
+>     // Doc 198. The unmeasured fraction of a supporting half can help or
+>     // contribute zero. It cannot turn into a second opposing half. Keep the
+>     // observed net and overlap intact, and give no vote to an absent barrier.
+>     // The three gap reasons below are disjoint and use points out of 15.
+>     const remainingFor=15*Math.max(0,.5-coveredFor);
+>     const remainingAgainst=15*Math.max(0,.5-coveredAgainst);
+>     const priced=(d ? .6 : 0)+available*.05;
+>     const gaps={missing:(d?0:9)+(8-available)*.75,
+>       untested:15*Math.max(0,priced-demonstrated),shallow:15*Math.max(0,demonstrated-covered)};
+>     const continuity=d?{cause:d.cause,at:d.since,late:d.late}:null;
+>     items.push('Uncovered level points · '+near(gaps.missing,2)+' without fresh prices, '+
+>       near(gaps.untested,2)+' without a demonstrated hold, '+near(gaps.shallow,2)+' from partial test depth. '+
+>       'Remaining capacity · up to '+near(remainingFor,2)+' for and '+near(remainingAgainst,2)+' against this side.');
+593c627,628
+<     const facts={badges:badges.slice(0,10).map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler};
+---
+>     const facts={badges:badges.slice(0,10).map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler,
+>       remainingFor,remainingAgainst,gaps,continuity};
+600c635
+<         scope,reactions,facts,reliability:0,covered:0,depth};
+---
+>         scope,reactions,facts,reliability:0,covered:0,depth,remainingFor,remainingAgainst};
+606a642
+>       remainingFor,remainingAgainst,
+673,674c709
+<     // A producer that sends the day history is judged by the rolling rule
+<     // alone. The clock-aligned 45-bar rule remains only for older packets.
+---
+>     // Day-history packets use ordered chart candles. Rolling runs are context.
+713,714c748,752
+<       reading.prior=lines[1];
+<       reading.today=lines[0];
+---
+>       const exact=a.exactLines?.[key];
+>       const line=i=>px===lines[i] && Array.isArray(exact) && valid(exact[i]) &&
+>         Math.abs(exact[i]-lines[i])<=.0050000001 ? exact[i] : lines[i];
+>       reading.prior=line(1);
+>       reading.today=line(0);
+758c796
+<       const g=c && Number.isFinite(at) && at>=OPEN+300 && (at-OPEN)%300===0 &&
+---
+>       let g=c && Number.isFinite(at) && at>=OPEN+300 && (at-OPEN)%300===0 &&
+761c799,807
+<         (c.follow===null ? c.one===null : lag>=60 && typeof c.follow==='boolean' && count(c.one,1)) ? c : null;
+---
+>          (c.follow===null ? c.one===null : lag>=60 && typeof c.follow==='boolean' && count(c.one,1)) ? c : null;
+>       // A prior-line bounce is preferred, but another independently completed
+>       // test on this exact chart candle can still be live after that line breaks.
+>       const alt=b.c5_alt;
+>       const holding=ref=>valid(lineOf(ref)) && buy.px-lineOf(ref)>1e-9;
+>       if(g && alt && g.held && g.follow===true && !holding(g.ref) &&
+>          alt.t===g.t && alt.ref===(g.ref==='prior'?'today':'prior') &&
+>          alt.looks===g.looks && alt.one===g.one && alt.held===true && alt.follow===true &&
+>          holding(alt.ref))g=alt;
+769a816
+>       out.latest15=closed[0]?.[0]??null;
+775c822
+<         if(valid(out.line) && buy.px>out.line && valid(sell.prior) && sell.px<sell.prior){
+---
+>         if(valid(buy.prior) && holding(g.ref) && valid(sell.prior) && sell.prior-sell.px>1e-9){
+781a829,840
+>       // A failed *rolling* bounce must not invalidate a later chart candle.
+>       // Retain the rolling evidence separately and never award a chart point here.
+>       if(out.invalid && closed.length && (!before || g.follow===null)){
+>         out.rollingInvalid=out.invalid;
+>         out.invalid=null;
+>         out.state=out.roll?'early':'wait';
+>       }
+>       if(before && (g.follow===false || !g.held)){
+>         out.invalid=g.follow===false?'no 1m follow-through after the '+g.t+' bounce':
+>           'the bounce lost its line after '+g.t;
+>         if(!out.roll)out.state='invalid';
+>       }
+784c843,845
+<       out.wait=!closed.length ? (out.run>0 && Number.isFinite(next) ? 'chart candle closes '+hhmm(next) :
+---
+>       out.unverified15=!closed.length && out.run>0 && (!Number.isFinite(next)||next<=endT);
+>       out.wait=!closed.length ? (out.unverified15?'a verified 15m chart candle with traded volume':
+>           out.run>0 && Number.isFinite(next) ? 'chart candle closes '+hhmm(next) :
+1007,1008c1068,1069
+<       const first=!seen||x.run===null?'blind':x.tilt?'fail':x.k15?'pass':x.run>0?'wait':'fail';
+<       const five=!seen?'blind':first!=='pass'||!x.k5?'wait':x.k5.held&&x.c1!==false?'pass':'fail';
+---
+>       const first=!seen||x.run===null?'blind':x.tilt?'fail':x.latest15?'pass':x.run>0?'wait':'fail';
+>       const five=!seen?'blind':first!=='pass'||!x.k15||!x.k5?'wait':x.k5.held&&x.c1!==false?'pass':'fail';
+1044a1106,1139
+>     // The pair can be complete in either direction. Only a positive chart
+>     // sequence WITH wider agreement confirms the option being considered.
+>     // Log both directions at observation time, including the flat second leg.
+>     function setupProof(r,pending){
+>       if(!modern || !r)return null;
+>       const x=r.fwd, b=r.own?.stage, o=r.opp?.stage;
+>       const seq=r.sequence, sign=seq===-1?-1:1;
+>       const state=!r.own||!r.opp?'missing_price':
+>         !valid(r.own.prior)||!valid(r.opp.prior)?'missing_anchor':
+>         !live||!b||!o||!Number.isInteger(o.run)?'missing_history':
+>         x.tilt?'both_below':
+>         seq&&!future?'missing_futures':
+>         seq&&future.points*sign<=0?'futures_disagree':
+>         seq&&optionNet*sign<=0?'basket_disagree':
+>         seq===1&&!pending?'confirmed':seq===-1&&!pending?'opposite':
+>         o.quiet?'quiet_15':x.unverified15?'unverified_15':
+>         !x.latest15?(x.gap?'history_gap':x.run?'forming_15':'need_15'):
+>         !x.k5&&Math.floor(endT/300)*300>=clock(x.latest15)+300&&b.span<5+(endT%300)/60?'missing_5':
+>         !x.k15||!x.k5?'need_5':
+>         x.c1===null?(endT>clock(x.k5.t)?'missing_1':'forming_1'):x.c1===false?'failed_1':
+>         !x.k5.held?'lost_5':'price_left';
+>       const miss=b?.miss5;
+>       const lastMiss=state==='need_5'&&Array.isArray(miss)&&miss.length===3&&
+>         clock(miss[0])>=clock(x.latest15)+300&&clock(miss[0])<=endT?miss:null;
+>       return {v:1,state,qualified:state==='confirmed',ce:r.ce,pe:r.pe,through,seq,
+>         fut:future?near(future.points,3):null,basket:near(optionNet,3),
+>         under:x.run,closed15:x.latest15??null,prior15:x.k15?.[0]??null,
+>         bounce:x.k5?.t??null,ref:x.k5?.ref??null,follow:x.c1,held:x.k5?.held??null,
+>         reverse15:r.rev?.k15?.[0]??null,reverse5:r.rev?.k5?.t??null,
+>         reverse1:r.rev?.c1??null,early:!!x.roll,miss5:lastMiss,
+>         miss1:state==='failed_1'?b.miss1??null:null,
+>         next5:state==='need_5'?hhmm(Math.floor(endT/300)*300+300):null,
+>         wait:x.wait,looks:[x.k15?.[1]??null,x.k5?.looks??null,x.k5?.one??null]};
+>     }
+1114a1210,1212
+>         else if(x.latest15 && !x.k15) reason=other+' cleared its 15m chart test to '+x.latest15+'. Waiting for '+x.wait+'.';
+>         else if(x.k15 && !x.k5) reason=other+' cleared its 15m chart test to '+x.k15[0]+'. Waiting for '+title+' to touch and reclaim a line in a later 5m chart candle.';
+>         else if(x.k15 && x.k5 && x.c1===null) reason=title+' bounced to '+x.k5.t+'. Waiting for the next completed minute ('+x.wait+').'+(endT>clock(x.k5.t)?' Its result is missing.':'');
+1128a1227,1231
+>       const setup=setupProof(r,pending);
+>       if(setup?.miss5){
+>         const [time,yesterday,today]=setup.miss5;
+>         reason+=' The 5m candle to '+time+' · yesterday’s line · '+yesterday+' · today’s line · '+today+'.';
+>       }
+1131c1234
+<       return {...result,detail:common+leg,reason,pending,confirmation:r?.sequence,facts:shown,
+---
+>       return {...result,detail:common+leg,reason,pending,confirmation:r?.sequence,setup,facts:shown,
+1258c1361
+<       return {items:['Swing and two-session anchors · waiting for fresh observer data.',
+---
+>       return {pricesOnly:a,items:['Swing and two-session anchors · waiting for fresh observer data.',
+1324c1427,1428
+<       return {anchor:absent("Live market time or fresh data unavailable."), structure:absent("Live market time or fresh data unavailable.")};
+---
+>       return {anchor:absent("Live market time or fresh data unavailable."),
+>         structure:{...absent("Live market time or fresh data unavailable."),remainingFor:7.5,remainingAgainst:7.5}};
+1338c1442,1443
+<     return {anchor:reading, structure:structure(s,side,now,first.source,first)};
+---
+>     // A verified premium mark does not need the previous two sessions of AVWAP history.
+>     return {anchor:reading, structure:structure(s,side,now,first.source||first.pricesOnly,first)};
+1350a1456
+>       if(!d)return null;
+1354c1460
+<       return {price:px,support:zone(d.sup),resistance:zone(d.res)};
+---
+>       return {price:d.px,support:zone(d.sup),resistance:zone(d.res)};

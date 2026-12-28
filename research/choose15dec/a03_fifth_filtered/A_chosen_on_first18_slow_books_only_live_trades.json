@@ -1,0 +1,836 @@
+{
+ "2026-11-30": [
+  {
+   "src": "noise_brk",
+   "time_in": null,
+   "time_out": null,
+   "rr": "CE",
+   "strike": 25800.0,
+   "entry": 135.14999389648438,
+   "exit": 150.5,
+   "ret_pct": 11.35775567646171,
+   "reason": "STALL_LOCK"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "09:38:35",
+   "time_out": "09:49:08",
+   "rr": "CE",
+   "strike": 25850.0,
+   "entry": 133.2,
+   "exit": 113.6,
+   "ret_pct": -14.715,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "09:56:19",
+   "time_out": "10:03:43",
+   "rr": "CE",
+   "strike": 25800.0,
+   "entry": 125.95,
+   "exit": 111.5,
+   "ret_pct": -11.473,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": null,
+   "time_out": null,
+   "rr": "CE",
+   "strike": 25800.0,
+   "entry": 130.14999389648438,
+   "exit": 139.1999969482422,
+   "ret_pct": 6.953517845691026,
+   "reason": "STALL_LOCK"
+  },
+  {
+   "src": "thr_sis",
+   "time_in": "10:34:24",
+   "time_out": "11:06:10",
+   "rr": "PE",
+   "strike": 25900.0,
+   "entry": 146.4,
+   "exit": 129.1,
+   "ret_pct": -11.817,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": null,
+   "time_out": null,
+   "rr": "CE",
+   "strike": 25800.0,
+   "entry": 141.5500030517578,
+   "exit": 151.6999969482422,
+   "ret_pct": 7.170606624976927,
+   "reason": "STALL_LOCK"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "12:08:27",
+   "time_out": "12:14:19",
+   "rr": "CE",
+   "strike": 25850.0,
+   "entry": 128.2,
+   "exit": 134.1,
+   "ret_pct": 4.602,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "12:18:27",
+   "time_out": "12:56:10",
+   "rr": "CE",
+   "strike": 25850.0,
+   "entry": 132.95,
+   "exit": 149.6,
+   "ret_pct": 12.524,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "12:59:41",
+   "time_out": "13:10:23",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 120.95,
+   "exit": 127.2,
+   "ret_pct": 5.167,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "13:15:53",
+   "time_out": "13:23:31",
+   "rr": "CE",
+   "strike": 25950.0,
+   "entry": 114.2,
+   "exit": 123.9,
+   "ret_pct": 8.494,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "thr_hw",
+   "time_in": "13:28:15",
+   "time_out": "14:04:37",
+   "rr": "CE",
+   "strike": 25950.0,
+   "entry": 128.0,
+   "exit": 109.05,
+   "ret_pct": -14.805,
+   "reason": "COUNCIL SL"
+  }
+ ],
+ "2026-12-01": [
+  {
+   "src": "ts_c20_9y",
+   "time_in": "09:26:39",
+   "time_out": "09:30:44",
+   "rr": "CE",
+   "strike": 25950.0,
+   "entry": 101.2,
+   "exit": 169.15,
+   "ret_pct": 67.144,
+   "reason": "COUNCIL TP"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "09:43:39",
+   "time_out": "09:57:22",
+   "rr": "PE",
+   "strike": 26100.0,
+   "entry": 121.35,
+   "exit": 135.0,
+   "ret_pct": 11.248,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "10:01:58",
+   "time_out": "10:15:52",
+   "rr": "PE",
+   "strike": 26050.0,
+   "entry": 123.4,
+   "exit": 98.45,
+   "ret_pct": -20.219,
+   "reason": "STOP (premium -20.2 %, hard stop -20 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:23:08",
+   "time_out": "10:32:32",
+   "rr": "PE",
+   "strike": 26000.0,
+   "entry": 105.35,
+   "exit": 109.8,
+   "ret_pct": 4.224,
+   "reason": "COUNCIL BE_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:40:00",
+   "time_out": "10:43:38",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 88.75,
+   "exit": 79.3,
+   "ret_pct": -10.648,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "11:00:11",
+   "time_out": "11:12:28",
+   "rr": "PE",
+   "strike": 25950.0,
+   "entry": 94.45,
+   "exit": 78.7,
+   "ret_pct": -16.675,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "11:38:12",
+   "time_out": "11:40:59",
+   "rr": "CE",
+   "strike": 25850.0,
+   "entry": 83.5,
+   "exit": 71.1,
+   "ret_pct": -14.85,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "12:32:30",
+   "time_out": "12:47:30",
+   "rr": "PE",
+   "strike": 26050.0,
+   "entry": 94.25,
+   "exit": 137.55,
+   "ret_pct": 45.942,
+   "reason": "COUNCIL TIME"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "12:51:19",
+   "time_out": "12:54:26",
+   "rr": "PE",
+   "strike": 25950.0,
+   "entry": 76.25,
+   "exit": 76.8,
+   "ret_pct": 0.721,
+   "reason": "COUNCIL BE_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:07:11",
+   "time_out": "13:14:31",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 59.15,
+   "exit": 58.7,
+   "ret_pct": -0.761,
+   "reason": "COUNCIL BE_LOCK"
+  },
+  {
+   "src": "straddle_spike",
+   "time_in": "13:33:11",
+   "time_out": "13:37:02",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 63.75,
+   "exit": 46.3,
+   "ret_pct": -27.373,
+   "reason": "STOP"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:38:00",
+   "time_out": "13:53:00",
+   "rr": "PE",
+   "strike": 25950.0,
+   "entry": 68.0,
+   "exit": 88.45,
+   "ret_pct": 30.074,
+   "reason": "COUNCIL TIME"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "14:12:26",
+   "time_out": "14:13:35",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 45.2,
+   "exit": 46.65,
+   "ret_pct": 3.208,
+   "reason": "COUNCIL BE_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "14:21:13",
+   "time_out": "14:22:30",
+   "rr": "PE",
+   "strike": 25900.0,
+   "entry": 41.65,
+   "exit": 33.3,
+   "ret_pct": -20.048,
+   "reason": "COUNCIL SL"
+  }
+ ],
+ "2026-12-02": [
+  {
+   "src": "noise_brk",
+   "time_in": "09:21:01",
+   "time_out": "10:17:57",
+   "rr": "PE",
+   "strike": 25750.0,
+   "entry": 246.0,
+   "exit": 270.85,
+   "ret_pct": 10.102,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:19:03",
+   "time_out": "10:35:07",
+   "rr": "PE",
+   "strike": 25700.0,
+   "entry": 238.75,
+   "exit": 245.35,
+   "ret_pct": 2.764,
+   "reason": "COUNCIL STALL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:55:33",
+   "time_out": "11:19:53",
+   "rr": "PE",
+   "strike": 25650.0,
+   "entry": 244.7,
+   "exit": 219.1,
+   "ret_pct": -10.462,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": "11:33:00",
+   "time_out": "12:11:06",
+   "rr": "PE",
+   "strike": 25700.0,
+   "entry": 239.9,
+   "exit": 265.6,
+   "ret_pct": 10.713,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "n01_release",
+   "time_in": "12:18:03",
+   "time_out": "12:19:59",
+   "rr": "CE",
+   "strike": 25550.0,
+   "entry": 232.0,
+   "exit": 233.3,
+   "ret_pct": 0.56,
+   "reason": "THESIS (price beyond the zone the signal rested on)"
+  }
+ ],
+ "2026-12-03": [
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:34:28",
+   "time_out": "13:49:29",
+   "rr": "CE",
+   "strike": 25650.0,
+   "entry": 196.2,
+   "exit": 189.3,
+   "ret_pct": -3.517,
+   "reason": "COUNCIL STALL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "14:00:24",
+   "time_out": "14:02:56",
+   "rr": "PE",
+   "strike": 25750.0,
+   "entry": 205.7,
+   "exit": 179.5,
+   "ret_pct": -12.737,
+   "reason": "COUNCIL FWD_TRAIL"
+  }
+ ],
+ "2026-12-04": [
+  {
+   "src": "spot_orb45",
+   "time_in": "10:03:13",
+   "time_out": "10:05:11",
+   "rr": "PE",
+   "strike": 25650.0,
+   "entry": 190.95,
+   "exit": 232.65,
+   "ret_pct": 21.838,
+   "reason": "BOOK at 25500 25500.0 (locked +18 % at 10:04:06)"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "10:10:01",
+   "time_out": "10:11:53",
+   "rr": "CE",
+   "strike": 25650.0,
+   "entry": 197.05,
+   "exit": 172.7,
+   "ret_pct": -12.357,
+   "reason": "STOP (premium -12.4 %, hard stop -10 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:24:05",
+   "time_out": "10:26:20",
+   "rr": "CE",
+   "strike": 25700.0,
+   "entry": 182.55,
+   "exit": 158.95,
+   "ret_pct": -12.928,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "m2.0_s0.5_novol",
+   "time_in": "11:36:54",
+   "time_out": "11:38:42",
+   "rr": "PE",
+   "strike": 25850.0,
+   "entry": 183.6,
+   "exit": 181.35,
+   "ret_pct": -1.225,
+   "reason": "STOP"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "12:05:14",
+   "time_out": "12:11:39",
+   "rr": "PE",
+   "strike": 25800.0,
+   "entry": 178.25,
+   "exit": 187.4,
+   "ret_pct": 5.133,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:23:35",
+   "time_out": "13:38:36",
+   "rr": "CE",
+   "strike": 25700.0,
+   "entry": 172.9,
+   "exit": 176.7,
+   "ret_pct": 2.198,
+   "reason": "COUNCIL STALL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "14:37:41",
+   "time_out": "14:52:56",
+   "rr": "PE",
+   "strike": 25800.0,
+   "entry": 156.1,
+   "exit": 150.45,
+   "ret_pct": -3.619,
+   "reason": "COUNCIL STALL"
+  }
+ ],
+ "2026-12-07": [
+  {
+   "src": "apex_edge",
+   "time_in": "09:25:05",
+   "time_out": "09:46:44",
+   "rr": "CE",
+   "strike": 25650.0,
+   "entry": 183.2,
+   "exit": 219.15,
+   "ret_pct": 19.623,
+   "reason": "TARGET (premium +20.1 %)"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "10:16:51",
+   "time_out": "10:19:14",
+   "rr": "PE",
+   "strike": 25800.0,
+   "entry": 158.15,
+   "exit": 141.0,
+   "ret_pct": -10.844,
+   "reason": "STOP (premium -10.8 %, hard stop -10 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:25:30",
+   "time_out": "10:40:31",
+   "rr": "PE",
+   "strike": 25800.0,
+   "entry": 126.95,
+   "exit": 127.4,
+   "ret_pct": 0.354,
+   "reason": "COUNCIL STALL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "11:31:27",
+   "time_out": "11:46:28",
+   "rr": "CE",
+   "strike": 25750.0,
+   "entry": 112.2,
+   "exit": 108.05,
+   "ret_pct": -3.699,
+   "reason": "COUNCIL STALL"
+  }
+ ],
+ "2026-12-08": [
+  {
+   "src": "apex_edge",
+   "time_in": "09:32:05",
+   "time_out": "09:49:15",
+   "rr": "CE",
+   "strike": 25850.0,
+   "entry": 126.35,
+   "exit": 153.3,
+   "ret_pct": 21.33,
+   "reason": "TARGET (premium +21.3 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "09:54:39",
+   "time_out": "09:58:03",
+   "rr": "PE",
+   "strike": 26000.0,
+   "entry": 73.45,
+   "exit": 62.0,
+   "ret_pct": -15.589,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "10:09:01",
+   "time_out": "10:26:02",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 117.6,
+   "exit": 226.55,
+   "ret_pct": 92.645,
+   "reason": "BOOK at 26100 26100.0 (locked +18 % at 10:15:05)"
+  },
+  {
+   "src": "apex_edge",
+   "time_in": "10:39:43",
+   "time_out": "10:41:54",
+   "rr": "PE",
+   "strike": 26200.0,
+   "entry": 122.65,
+   "exit": 147.95,
+   "ret_pct": 20.628,
+   "reason": "TARGET (premium +20.6 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:49:19",
+   "time_out": "10:56:30",
+   "rr": "CE",
+   "strike": 26050.0,
+   "entry": 87.9,
+   "exit": 90.6,
+   "ret_pct": 3.072,
+   "reason": "COUNCIL BE_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "11:28:22",
+   "time_out": "11:37:12",
+   "rr": "CE",
+   "strike": 26100.0,
+   "entry": 82.15,
+   "exit": 69.4,
+   "ret_pct": -15.52,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "11:52:55",
+   "time_out": "12:03:21",
+   "rr": "PE",
+   "strike": 26150.0,
+   "entry": 77.5,
+   "exit": 126.6,
+   "ret_pct": 63.355,
+   "reason": "COUNCIL TP"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "12:04:22",
+   "time_out": "12:05:46",
+   "rr": "PE",
+   "strike": 26100.0,
+   "entry": 90.75,
+   "exit": 76.4,
+   "ret_pct": -15.813,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:13:25",
+   "time_out": "13:13:44",
+   "rr": "CE",
+   "strike": 26000.0,
+   "entry": 83.7,
+   "exit": 86.05,
+   "ret_pct": 2.808,
+   "reason": "COUNCIL BE_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:28:31",
+   "time_out": "13:29:04",
+   "rr": "CE",
+   "strike": 26000.0,
+   "entry": 57.75,
+   "exit": 48.55,
+   "ret_pct": -15.931,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "apex_edge",
+   "time_in": "13:37:36",
+   "time_out": "13:42:42",
+   "rr": "PE",
+   "strike": 26050.0,
+   "entry": 68.4,
+   "exit": 60.1,
+   "ret_pct": -12.135,
+   "reason": "STOP (premium -12.1 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "14:04:51",
+   "time_out": "14:05:29",
+   "rr": "PE",
+   "strike": 26000.0,
+   "entry": 40.15,
+   "exit": 34.2,
+   "ret_pct": -14.819,
+   "reason": "COUNCIL SL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "14:29:15",
+   "time_out": "14:30:05",
+   "rr": "CE",
+   "strike": 26000.0,
+   "entry": 26.4,
+   "exit": 25.85,
+   "ret_pct": -2.083,
+   "reason": "COUNCIL BE_LOCK"
+  }
+ ],
+ "2026-12-09": [
+  {
+   "src": "noise_brk",
+   "time_in": "09:21:00",
+   "time_out": "09:32:28",
+   "rr": "CE",
+   "strike": 25950.0,
+   "entry": 226.4,
+   "exit": 233.85,
+   "ret_pct": 3.291,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": "09:36:00",
+   "time_out": "09:53:57",
+   "rr": "CE",
+   "strike": 26000.0,
+   "entry": 214.4,
+   "exit": 234.35,
+   "ret_pct": 9.305,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": "10:01:00",
+   "time_out": "10:05:05",
+   "rr": "CE",
+   "strike": 26000.0,
+   "entry": 218.0,
+   "exit": 196.4,
+   "ret_pct": -9.908,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "10:33:24",
+   "time_out": "10:45:41",
+   "rr": "PE",
+   "strike": 26000.0,
+   "entry": 209.8,
+   "exit": 216.0,
+   "ret_pct": 2.955,
+   "reason": "BOOK at 25900 25900.0"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "11:59:19",
+   "time_out": "12:10:34",
+   "rr": "CE",
+   "strike": 25950.0,
+   "entry": 218.5,
+   "exit": 204.1,
+   "ret_pct": -6.59,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "12:24:52",
+   "time_out": "12:39:24",
+   "rr": "PE",
+   "strike": 26050.0,
+   "entry": 217.0,
+   "exit": 199.1,
+   "ret_pct": -8.249,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "12:47:48",
+   "time_out": "13:02:49",
+   "rr": "CE",
+   "strike": 25950.0,
+   "entry": 212.65,
+   "exit": 210.7,
+   "ret_pct": -0.917,
+   "reason": "COUNCIL STALL"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:15:00",
+   "time_out": "13:36:51",
+   "rr": "PE",
+   "strike": 26000.0,
+   "entry": 205.6,
+   "exit": 219.1,
+   "ret_pct": 6.566,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:50:48",
+   "time_out": "14:06:02",
+   "rr": "PE",
+   "strike": 26000.0,
+   "entry": 223.65,
+   "exit": 214.25,
+   "ret_pct": -4.203,
+   "reason": "COUNCIL STALL"
+  }
+ ],
+ "2026-12-10": [
+  {
+   "src": "apex_edge",
+   "time_in": "09:39:15",
+   "time_out": "09:46:54",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 200.4,
+   "exit": 180.2,
+   "ret_pct": -10.08,
+   "reason": "STOP (premium -10.1 %)"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "10:43:23",
+   "time_out": "10:54:21",
+   "rr": "PE",
+   "strike": 25950.0,
+   "entry": 204.6,
+   "exit": 183.85,
+   "ret_pct": -10.142,
+   "reason": "STOP (premium -10.1 %, hard stop -10 %)"
+  },
+  {
+   "src": "ts_c20_9y",
+   "time_in": "13:25:30",
+   "time_out": "13:36:23",
+   "rr": "PE",
+   "strike": 25900.0,
+   "entry": 173.6,
+   "exit": 185.7,
+   "ret_pct": 6.97,
+   "reason": "COUNCIL STALL_LOCK"
+  }
+ ],
+ "2026-12-11": [
+  {
+   "src": "ts_c20_9y",
+   "time_in": "10:02:21",
+   "time_out": "10:14:53",
+   "rr": "CE",
+   "strike": 25700.0,
+   "entry": 182.25,
+   "exit": 170.85,
+   "ret_pct": -6.255,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "apex_edge",
+   "time_in": "10:58:26",
+   "time_out": "11:28:26",
+   "rr": "PE",
+   "strike": 25750.0,
+   "entry": 172.7,
+   "exit": 185.25,
+   "ret_pct": 7.267,
+   "reason": "TIME (max hold 30 min)"
+  },
+  {
+   "src": "spot_orb45",
+   "time_in": "12:20:20",
+   "time_out": "12:36:54",
+   "rr": "CE",
+   "strike": 25750.0,
+   "entry": 165.3,
+   "exit": 191.5,
+   "ret_pct": 15.85,
+   "reason": "BOOK at 25800 25800.0"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": "12:58:00",
+   "time_out": "13:50:27",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 161.0,
+   "exit": 137.55,
+   "ret_pct": -14.565,
+   "reason": "COUNCIL FWD_TRAIL"
+  },
+  {
+   "src": "noise_brk",
+   "time_in": "14:03:01",
+   "time_out": "14:10:08",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 158.9,
+   "exit": 180.65,
+   "ret_pct": 13.688,
+   "reason": "COUNCIL STALL_LOCK"
+  },
+  {
+   "src": "apex_edge",
+   "time_in": "14:30:37",
+   "time_out": "15:00:00",
+   "rr": "CE",
+   "strike": 25900.0,
+   "entry": 153.85,
+   "exit": 163.95,
+   "ret_pct": 6.565,
+   "reason": "TIME (15:00 book flatten)"
+  }
+ ]
+}

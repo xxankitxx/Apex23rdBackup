@@ -1,0 +1,3 @@
+{"tag": "system", "run": 0, "query_started_s": 0.03, "query_returned_s": 3.17, "engine_imported_s": 7.87, "worker_started_s": 8.05, "others": 5, "heavy_all": 3, "worker_lines_in_warning": 0, "line": ""}
+{"tag": "system", "run": 1, "query_started_s": 0.02, "query_returned_s": 2.68, "engine_imported_s": 6.73, "worker_started_s": 6.94, "others": 9, "heavy_all": 5, "worker_lines_in_warning": 0, "line": ""}
+{"tag": "system", "run": 2, "query_started_s": 0.05, "query_returned_s": 3.32, "engine_imported_s": 9.57, "worker_started_s": 9.76, "others": 10, "heavy_all": 7, "worker_lines_in_warning": 0, "line": ""}

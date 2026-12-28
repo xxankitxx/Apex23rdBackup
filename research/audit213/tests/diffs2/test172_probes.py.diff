@@ -1,0 +1,14 @@
+--- before:research/ui30/build/before_mend_1720/tests/test172_probes.py
++++ now:tests/test172_probes.py
+@@ -57,2 +57,11 @@
+     return e, clock, records, writes
++
++
++@pytest.mark.parametrize("previous,expected", [(13.073, 13.07), (0, None), (-1, None), (float("nan"), None)])
++def test_vix_previous_close_published_from_registry_including_id_zero(rig, previous, expected):
++    e, _, _, writes = rig
++    e.key = {"INDIAVIX|SPOT": 0}
++    e.m.snap["close"] = [previous]
++    e.publish()
++    assert writes[-1][0]["vix_prev"] == expected
+ 

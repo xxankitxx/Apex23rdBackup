@@ -1,0 +1,8910 @@
+{
+ "account": {
+  "delta": {
+   "n": 257,
+   "cut_low": 0.5446973645076401,
+   "cut_high": 0.5813098655713824,
+   "median_losers": 0.5584336063447308,
+   "median_winners": 0.5557662631231128,
+   "low": {
+    "n": 86,
+    "lost": 36,
+    "lost_pct": 41.9,
+    "avg_ret": 3.78,
+    "big_wins": 7
+   },
+   "mid": {
+    "n": 85,
+    "lost": 41,
+    "lost_pct": 48.2,
+    "avg_ret": 3.98,
+    "big_wins": 12
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 6.46,
+    "big_wins": 17
+   },
+   "rank_corr_first18": -0.02,
+   "lost_gap_first18": -9.8,
+   "rank_corr_last18": -0.014,
+   "lost_gap_last18": 13.3,
+   "rank_corr_all": -0.017,
+   "lost_gap_all": 2.3
+  },
+  "gamma": {
+   "n": 257,
+   "cut_low": 0.0009613627041870269,
+   "cut_high": 0.001494895780380611,
+   "median_losers": 0.001072601093562102,
+   "median_winners": 0.001106746107942442,
+   "low": {
+    "n": 86,
+    "lost": 45,
+    "lost_pct": 52.3,
+    "avg_ret": 0.24,
+    "big_wins": 4
+   },
+   "mid": {
+    "n": 85,
+    "lost": 28,
+    "lost_pct": 32.9,
+    "avg_ret": 7.22,
+    "big_wins": 13
+   },
+   "high": {
+    "n": 86,
+    "lost": 42,
+    "lost_pct": 48.8,
+    "avg_ret": 6.79,
+    "big_wins": 19
+   },
+   "rank_corr_first18": 0.047,
+   "lost_gap_first18": -9.4,
+   "rank_corr_last18": 0.007,
+   "lost_gap_last18": 2.4,
+   "rank_corr_all": 0.034,
+   "lost_gap_all": -3.5
+  },
+  "theta": {
+   "n": 257,
+   "cut_low": -0.1332222649769998,
+   "cut_high": -0.047367582059439535,
+   "median_losers": -0.051056724310052475,
+   "median_winners": -0.052052109043910784,
+   "low": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 9.36,
+    "big_wins": 20
+   },
+   "mid": {
+    "n": 85,
+    "lost": 36,
+    "lost_pct": 42.4,
+    "avg_ret": 3.0,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 42,
+    "lost_pct": 48.8,
+    "avg_ret": 1.85,
+    "big_wins": 6
+   },
+   "rank_corr_first18": -0.099,
+   "lost_gap_first18": 16.9,
+   "rank_corr_last18": 0.016,
+   "lost_gap_last18": -5.8,
+   "rank_corr_all": -0.049,
+   "lost_gap_all": 5.8
+  },
+  "vega": {
+   "n": 257,
+   "cut_low": 5.0418720541833535,
+   "cut_high": 10.893230721122869,
+   "median_losers": 10.285058228400043,
+   "median_winners": 9.509681758879777,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 8.09,
+    "big_wins": 20
+   },
+   "mid": {
+    "n": 85,
+    "lost": 33,
+    "lost_pct": 38.8,
+    "avg_ret": 5.77,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 44,
+    "lost_pct": 51.2,
+    "avg_ret": 0.37,
+    "big_wins": 5
+   },
+   "rank_corr_first18": -0.094,
+   "lost_gap_first18": 19.0,
+   "rank_corr_last18": -0.028,
+   "lost_gap_last18": -1.7,
+   "rank_corr_all": -0.053,
+   "lost_gap_all": 7.0
+  },
+  "iv": {
+   "n": 257,
+   "cut_low": 15.256211387077684,
+   "cut_high": 21.513908784998883,
+   "median_losers": 16.862362994710903,
+   "median_winners": 17.20652251986246,
+   "low": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 2.3,
+    "big_wins": 8
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 2.46,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 9.43,
+    "big_wins": 20
+   },
+   "rank_corr_first18": 0.1,
+   "lost_gap_first18": -13.1,
+   "rank_corr_last18": -0.055,
+   "lost_gap_last18": 4.9,
+   "rank_corr_all": 0.017,
+   "lost_gap_all": -2.3
+  },
+  "premium": {
+   "n": 257,
+   "cut_low": 134.4311984741211,
+   "cut_high": 189.46004251708985,
+   "median_losers": 174.1750030517578,
+   "median_winners": 170.66250228881836,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 7.15,
+    "big_wins": 19
+   },
+   "mid": {
+    "n": 85,
+    "lost": 32,
+    "lost_pct": 37.6,
+    "avg_ret": 5.98,
+    "big_wins": 12
+   },
+   "high": {
+    "n": 86,
+    "lost": 43,
+    "lost_pct": 50.0,
+    "avg_ret": 1.11,
+    "big_wins": 5
+   },
+   "rank_corr_first18": -0.057,
+   "lost_gap_first18": 8.9,
+   "rank_corr_last18": 0.011,
+   "lost_gap_last18": -1.4,
+   "rank_corr_all": -0.026,
+   "lost_gap_all": 3.5
+  },
+  "spread_pct": {
+   "n": 257,
+   "cut_low": 0.20830356999927432,
+   "cut_high": 0.2433078572805875,
+   "median_losers": 0.2245428089915798,
+   "median_winners": 0.22689712445428417,
+   "low": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 3.91,
+    "big_wins": 10
+   },
+   "mid": {
+    "n": 85,
+    "lost": 43,
+    "lost_pct": 50.6,
+    "avg_ret": 2.41,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 7.88,
+    "big_wins": 15
+   },
+   "rank_corr_first18": 0.145,
+   "lost_gap_first18": -22.4,
+   "rank_corr_last18": -0.115,
+   "lost_gap_last18": 10.4,
+   "rank_corr_all": 0.011,
+   "lost_gap_all": -7.0
+  },
+  "dte": {
+   "n": 257,
+   "cut_low": 1.1509753888888887,
+   "cut_high": 5.0652462592592595,
+   "median_losers": 4.160497685185185,
+   "median_winners": 4.065023148148148,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 8.02,
+    "big_wins": 20
+   },
+   "mid": {
+    "n": 85,
+    "lost": 34,
+    "lost_pct": 40.0,
+    "avg_ret": 5.31,
+    "big_wins": 12
+   },
+   "high": {
+    "n": 86,
+    "lost": 43,
+    "lost_pct": 50.0,
+    "avg_ret": 0.9,
+    "big_wins": 4
+   },
+   "rank_corr_first18": -0.081,
+   "lost_gap_first18": 15.5,
+   "rank_corr_last18": 0.004,
+   "lost_gap_last18": -4.3,
+   "rank_corr_all": -0.044,
+   "lost_gap_all": 5.8
+  },
+  "theta_pct_min": {
+   "n": 257,
+   "cut_low": -0.09588859385595808,
+   "cut_high": -0.024002256946461294,
+   "median_losers": -0.02830803756054056,
+   "median_winners": -0.030026217934374398,
+   "low": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 7.93,
+    "big_wins": 19
+   },
+   "mid": {
+    "n": 85,
+    "lost": 32,
+    "lost_pct": 37.6,
+    "avg_ret": 5.57,
+    "big_wins": 13
+   },
+   "high": {
+    "n": 86,
+    "lost": 44,
+    "lost_pct": 51.2,
+    "avg_ret": 0.73,
+    "big_wins": 4
+   },
+   "rank_corr_first18": -0.101,
+   "lost_gap_first18": 11.1,
+   "rank_corr_last18": -0.001,
+   "lost_gap_last18": 0.3,
+   "rank_corr_all": -0.058,
+   "lost_gap_all": 5.8
+  },
+  "gamma_pct": {
+   "n": 257,
+   "cut_low": 4.299118665978669,
+   "cut_high": 6.277615251301667,
+   "median_losers": 4.646423193646017,
+   "median_winners": 4.908688162111428,
+   "low": {
+    "n": 86,
+    "lost": 43,
+    "lost_pct": 50.0,
+    "avg_ret": 0.65,
+    "big_wins": 5
+   },
+   "mid": {
+    "n": 85,
+    "lost": 31,
+    "lost_pct": 36.5,
+    "avg_ret": 6.87,
+    "big_wins": 13
+   },
+   "high": {
+    "n": 86,
+    "lost": 41,
+    "lost_pct": 47.7,
+    "avg_ret": 6.73,
+    "big_wins": 18
+   },
+   "rank_corr_first18": 0.035,
+   "lost_gap_first18": -6.5,
+   "rank_corr_last18": -0.01,
+   "lost_gap_last18": 3.7,
+   "rank_corr_all": 0.026,
+   "lost_gap_all": -2.3
+  },
+  "breakeven_pts_min": {
+   "n": 257,
+   "cut_low": 0.08765402133218994,
+   "cut_high": 0.23085253948767992,
+   "median_losers": 0.09504871015389531,
+   "median_winners": 0.09855674041433429,
+   "low": {
+    "n": 86,
+    "lost": 43,
+    "lost_pct": 50.0,
+    "avg_ret": 1.51,
+    "big_wins": 7
+   },
+   "mid": {
+    "n": 85,
+    "lost": 35,
+    "lost_pct": 41.2,
+    "avg_ret": 4.43,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 8.29,
+    "big_wins": 19
+   },
+   "rank_corr_first18": 0.099,
+   "lost_gap_first18": -17.2,
+   "rank_corr_last18": -0.018,
+   "lost_gap_last18": 3.4,
+   "rank_corr_all": 0.05,
+   "lost_gap_all": -7.0
+  },
+  "skew_iv": {
+   "n": 257,
+   "cut_low": -0.033868313284675204,
+   "cut_high": 0.01889511239317329,
+   "median_losers": -0.007331555119666211,
+   "median_winners": -0.0011511164168490073,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 5.25,
+    "big_wins": 15
+   },
+   "mid": {
+    "n": 85,
+    "lost": 42,
+    "lost_pct": 49.4,
+    "avg_ret": 1.36,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 7.57,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.088,
+   "lost_gap_first18": -13.1,
+   "rank_corr_last18": 0.033,
+   "lost_gap_last18": -1.8,
+   "rank_corr_all": 0.069,
+   "lost_gap_all": -8.1
+  },
+  "d_iv_10": {
+   "n": 257,
+   "cut_low": -0.027663738761504346,
+   "cut_high": 0.03138553688567143,
+   "median_losers": 0.0036576066352156378,
+   "median_winners": 0.005612289533929449,
+   "low": {
+    "n": 86,
+    "lost": 42,
+    "lost_pct": 48.8,
+    "avg_ret": 4.5,
+    "big_wins": 13
+   },
+   "mid": {
+    "n": 85,
+    "lost": 35,
+    "lost_pct": 41.2,
+    "avg_ret": 4.29,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 5.42,
+    "big_wins": 12
+   },
+   "rank_corr_first18": 0.06,
+   "lost_gap_first18": -13.5,
+   "rank_corr_last18": 0.011,
+   "lost_gap_last18": 3.5,
+   "rank_corr_all": 0.046,
+   "lost_gap_all": -4.7
+  },
+  "d_delta_10": {
+   "n": 257,
+   "cut_low": 0.001267087332011297,
+   "cut_high": 0.006984224014032984,
+   "median_losers": 0.004298208781208568,
+   "median_winners": 0.003728449737400552,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 3.72,
+    "big_wins": 11
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 4.0,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 6.5,
+    "big_wins": 15
+   },
+   "rank_corr_first18": 0.045,
+   "lost_gap_first18": -11.2,
+   "rank_corr_last18": -0.135,
+   "lost_gap_last18": 14.8,
+   "rank_corr_all": -0.05,
+   "lost_gap_all": 2.3
+  },
+  "d_gamma_pct_10": {
+   "n": 257,
+   "cut_low": -0.4615888708756712,
+   "cut_high": 0.06069397225686867,
+   "median_losers": -0.09975409798534951,
+   "median_winners": -0.13622231995278344,
+   "low": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 5.83,
+    "big_wins": 13
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 3.06,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 5.31,
+    "big_wins": 13
+   },
+   "rank_corr_first18": -0.062,
+   "lost_gap_first18": 15.0,
+   "rank_corr_last18": 0.045,
+   "lost_gap_last18": -9.7,
+   "rank_corr_all": -0.011,
+   "lost_gap_all": 2.3
+  },
+  "d_theta_pct_10": {
+   "n": 257,
+   "cut_low": -0.2880685357967246,
+   "cut_high": 0.09540480376220223,
+   "median_losers": -0.09886166116493955,
+   "median_winners": 0.012233168313990905,
+   "low": {
+    "n": 86,
+    "lost": 42,
+    "lost_pct": 48.8,
+    "avg_ret": 3.92,
+    "big_wins": 13
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 5.62,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 36,
+    "lost_pct": 41.9,
+    "avg_ret": 4.69,
+    "big_wins": 12
+   },
+   "rank_corr_first18": 0.103,
+   "lost_gap_first18": -12.4,
+   "rank_corr_last18": 0.145,
+   "lost_gap_last18": -1.5,
+   "rank_corr_all": 0.132,
+   "lost_gap_all": -7.0
+  },
+  "d_prem_pct_10": {
+   "n": 257,
+   "cut_low": 0.4500103332719647,
+   "cut_high": 2.162897725518889,
+   "median_losers": 1.2156464528839228,
+   "median_winners": 1.1639730737600384,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 3.08,
+    "big_wins": 11
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 4.91,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 6.23,
+    "big_wins": 14
+   },
+   "rank_corr_first18": 0.084,
+   "lost_gap_first18": -16.1,
+   "rank_corr_last18": -0.102,
+   "lost_gap_last18": 16.2,
+   "rank_corr_all": -0.014,
+   "lost_gap_all": 0.0
+  },
+  "d_fut_10": {
+   "n": 257,
+   "cut_low": 1.2271465270996085,
+   "cut_high": 5.1587467041015636,
+   "median_losers": 3.4375076293945312,
+   "median_winners": 3.4812564849853516,
+   "low": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 4.39,
+    "big_wins": 12
+   },
+   "mid": {
+    "n": 85,
+    "lost": 40,
+    "lost_pct": 47.1,
+    "avg_ret": 3.7,
+    "big_wins": 13
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 6.12,
+    "big_wins": 11
+   },
+   "rank_corr_first18": 0.052,
+   "lost_gap_first18": -2.1,
+   "rank_corr_last18": -0.085,
+   "lost_gap_last18": 6.6,
+   "rank_corr_all": -0.019,
+   "lost_gap_all": 1.2
+  },
+  "iv_push_pct_10": {
+   "n": 257,
+   "cut_low": -0.12053229297630168,
+   "cut_high": 0.17773713520810575,
+   "median_losers": 0.0236376718665961,
+   "median_winners": 0.0393375006694531,
+   "low": {
+    "n": 86,
+    "lost": 43,
+    "lost_pct": 50.0,
+    "avg_ret": 4.44,
+    "big_wins": 13
+   },
+   "mid": {
+    "n": 85,
+    "lost": 33,
+    "lost_pct": 38.8,
+    "avg_ret": 4.37,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 5.41,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.074,
+   "lost_gap_first18": -12.6,
+   "rank_corr_last18": 0.0,
+   "lost_gap_last18": 4.5,
+   "rank_corr_all": 0.045,
+   "lost_gap_all": -4.7
+  },
+  "d_skew_10": {
+   "n": 257,
+   "cut_low": -0.034554448715140795,
+   "cut_high": 0.03415524277675753,
+   "median_losers": 0.0021535551968487887,
+   "median_winners": 0.005253933197540972,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 5.2,
+    "big_wins": 12
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 2.58,
+    "big_wins": 9
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 6.42,
+    "big_wins": 15
+   },
+   "rank_corr_first18": -0.011,
+   "lost_gap_first18": 3.9,
+   "rank_corr_last18": 0.106,
+   "lost_gap_last18": -6.9,
+   "rank_corr_all": 0.061,
+   "lost_gap_all": -2.3
+  },
+  "d_iv_30": {
+   "n": 257,
+   "cut_low": -0.02673129386254919,
+   "cut_high": 0.055376875935788404,
+   "median_losers": 0.010455970226758149,
+   "median_winners": 0.019446072341681997,
+   "low": {
+    "n": 86,
+    "lost": 43,
+    "lost_pct": 50.0,
+    "avg_ret": 4.61,
+    "big_wins": 17
+   },
+   "mid": {
+    "n": 85,
+    "lost": 40,
+    "lost_pct": 47.1,
+    "avg_ret": 1.9,
+    "big_wins": 6
+   },
+   "high": {
+    "n": 86,
+    "lost": 32,
+    "lost_pct": 37.2,
+    "avg_ret": 7.67,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.14,
+   "lost_gap_first18": -28.1,
+   "rank_corr_last18": -0.043,
+   "lost_gap_last18": 3.3,
+   "rank_corr_all": 0.043,
+   "lost_gap_all": -12.8
+  },
+  "d_delta_30": {
+   "n": 257,
+   "cut_low": 0.0022305401477318793,
+   "cut_high": 0.009710306747091564,
+   "median_losers": 0.005939924041654665,
+   "median_winners": 0.0052889704982733154,
+   "low": {
+    "n": 86,
+    "lost": 36,
+    "lost_pct": 41.9,
+    "avg_ret": 3.3,
+    "big_wins": 11
+   },
+   "mid": {
+    "n": 85,
+    "lost": 40,
+    "lost_pct": 47.1,
+    "avg_ret": 5.65,
+    "big_wins": 9
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 5.28,
+    "big_wins": 16
+   },
+   "rank_corr_first18": 0.026,
+   "lost_gap_first18": -7.9,
+   "rank_corr_last18": -0.072,
+   "lost_gap_last18": 15.6,
+   "rank_corr_all": -0.028,
+   "lost_gap_all": 3.5
+  },
+  "d_gamma_pct_30": {
+   "n": 257,
+   "cut_low": -0.5984432259277603,
+   "cut_high": 0.005950643691934267,
+   "median_losers": -0.25150263710665977,
+   "median_winners": -0.303244507307876,
+   "low": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 7.36,
+    "big_wins": 14
+   },
+   "mid": {
+    "n": 85,
+    "lost": 45,
+    "lost_pct": 52.9,
+    "avg_ret": 1.35,
+    "big_wins": 7
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 5.47,
+    "big_wins": 15
+   },
+   "rank_corr_first18": -0.139,
+   "lost_gap_first18": 27.5,
+   "rank_corr_last18": 0.119,
+   "lost_gap_last18": -18.1,
+   "rank_corr_all": 0.005,
+   "lost_gap_all": 4.7
+  },
+  "d_theta_pct_30": {
+   "n": 257,
+   "cut_low": -0.48726925816004235,
+   "cut_high": 0.1445091427493847,
+   "median_losers": -0.15899999134836307,
+   "median_winners": -0.03660782433124732,
+   "low": {
+    "n": 86,
+    "lost": 41,
+    "lost_pct": 47.7,
+    "avg_ret": 6.1,
+    "big_wins": 16
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 3.78,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 4.33,
+    "big_wins": 9
+   },
+   "rank_corr_first18": 0.109,
+   "lost_gap_first18": -8.2,
+   "rank_corr_last18": 0.028,
+   "lost_gap_last18": -2.6,
+   "rank_corr_all": 0.066,
+   "lost_gap_all": -4.7
+  },
+  "d_prem_pct_30": {
+   "n": 257,
+   "cut_low": 0.7149148614068832,
+   "cut_high": 3.088347923204209,
+   "median_losers": 1.7668299776717022,
+   "median_winners": 1.5395023764066096,
+   "low": {
+    "n": 86,
+    "lost": 34,
+    "lost_pct": 39.5,
+    "avg_ret": 4.24,
+    "big_wins": 12
+   },
+   "mid": {
+    "n": 85,
+    "lost": 43,
+    "lost_pct": 50.6,
+    "avg_ret": 3.32,
+    "big_wins": 7
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 6.64,
+    "big_wins": 17
+   },
+   "rank_corr_first18": 0.052,
+   "lost_gap_first18": -14.3,
+   "rank_corr_last18": -0.082,
+   "lost_gap_last18": 23.2,
+   "rank_corr_all": -0.016,
+   "lost_gap_all": 4.7
+  },
+  "d_fut_30": {
+   "n": 257,
+   "cut_low": 1.907158197021484,
+   "cut_high": 7.483434767150879,
+   "median_losers": 5.787506103515625,
+   "median_winners": 4.612508773803711,
+   "low": {
+    "n": 86,
+    "lost": 34,
+    "lost_pct": 39.5,
+    "avg_ret": 4.32,
+    "big_wins": 12
+   },
+   "mid": {
+    "n": 85,
+    "lost": 42,
+    "lost_pct": 49.4,
+    "avg_ret": 5.18,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 4.73,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.036,
+   "lost_gap_first18": -4.2,
+   "rank_corr_last18": -0.107,
+   "lost_gap_last18": 17.6,
+   "rank_corr_all": -0.036,
+   "lost_gap_all": 5.8
+  },
+  "iv_push_pct_30": {
+   "n": 257,
+   "cut_low": -0.08825852279880865,
+   "cut_high": 0.3008100630378873,
+   "median_losers": 0.0917071760505066,
+   "median_winners": 0.14239093366046607,
+   "low": {
+    "n": 86,
+    "lost": 42,
+    "lost_pct": 48.8,
+    "avg_ret": 4.57,
+    "big_wins": 15
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 4.46,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 34,
+    "lost_pct": 39.5,
+    "avg_ret": 5.19,
+    "big_wins": 11
+   },
+   "rank_corr_first18": 0.15,
+   "lost_gap_first18": -27.9,
+   "rank_corr_last18": -0.045,
+   "lost_gap_last18": 9.3,
+   "rank_corr_all": 0.041,
+   "lost_gap_all": -9.3
+  },
+  "d_skew_30": {
+   "n": 257,
+   "cut_low": -0.028248657342879707,
+   "cut_high": 0.05559990308654274,
+   "median_losers": 0.00022521957521726144,
+   "median_winners": 0.007030583071010454,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 5.49,
+    "big_wins": 16
+   },
+   "mid": {
+    "n": 85,
+    "lost": 48,
+    "lost_pct": 56.5,
+    "avg_ret": -0.39,
+    "big_wins": 4
+   },
+   "high": {
+    "n": 86,
+    "lost": 29,
+    "lost_pct": 33.7,
+    "avg_ret": 9.06,
+    "big_wins": 16
+   },
+   "rank_corr_first18": 0.103,
+   "lost_gap_first18": -18.3,
+   "rank_corr_last18": 0.003,
+   "lost_gap_last18": -3.1,
+   "rank_corr_all": 0.055,
+   "lost_gap_all": -10.5
+  },
+  "d_iv_60": {
+   "n": 257,
+   "cut_low": -0.0523667104413013,
+   "cut_high": 0.04954109871536441,
+   "median_losers": -0.010345662097502317,
+   "median_winners": 0.000743408409445423,
+   "low": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 7.9,
+    "big_wins": 21
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 2.06,
+    "big_wins": 6
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 4.23,
+    "big_wins": 9
+   },
+   "rank_corr_first18": 0.087,
+   "lost_gap_first18": -22.2,
+   "rank_corr_last18": -0.181,
+   "lost_gap_last18": 21.0,
+   "rank_corr_all": -0.057,
+   "lost_gap_all": 0.0
+  },
+  "d_delta_60": {
+   "n": 257,
+   "cut_low": 0.0011939170295047642,
+   "cut_high": 0.015979011932736823,
+   "median_losers": 0.007837683615796953,
+   "median_winners": 0.007419198595212062,
+   "low": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 5.27,
+    "big_wins": 12
+   },
+   "mid": {
+    "n": 85,
+    "lost": 45,
+    "lost_pct": 52.9,
+    "avg_ret": 1.07,
+    "big_wins": 6
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 7.84,
+    "big_wins": 18
+   },
+   "rank_corr_first18": -0.045,
+   "lost_gap_first18": 2.5,
+   "rank_corr_last18": -0.01,
+   "lost_gap_last18": 6.9,
+   "rank_corr_all": -0.02,
+   "lost_gap_all": 4.7
+  },
+  "d_gamma_pct_60": {
+   "n": 257,
+   "cut_low": -0.9491651210341756,
+   "cut_high": 0.19075242490120933,
+   "median_losers": -0.21179496771502881,
+   "median_winners": -0.14356171809305485,
+   "low": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 6.15,
+    "big_wins": 15
+   },
+   "mid": {
+    "n": 85,
+    "lost": 44,
+    "lost_pct": 51.8,
+    "avg_ret": 0.86,
+    "big_wins": 4
+   },
+   "high": {
+    "n": 86,
+    "lost": 34,
+    "lost_pct": 39.5,
+    "avg_ret": 7.17,
+    "big_wins": 17
+   },
+   "rank_corr_first18": -0.028,
+   "lost_gap_first18": 8.1,
+   "rank_corr_last18": 0.13,
+   "lost_gap_last18": -15.6,
+   "rank_corr_all": 0.062,
+   "lost_gap_all": -3.5
+  },
+  "d_theta_pct_60": {
+   "n": 257,
+   "cut_low": -0.6047059041123889,
+   "cut_high": 0.10159227418425411,
+   "median_losers": -0.22240645272664228,
+   "median_winners": -0.1267472405153791,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 6.56,
+    "big_wins": 16
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 3.17,
+    "big_wins": 9
+   },
+   "high": {
+    "n": 86,
+    "lost": 36,
+    "lost_pct": 41.9,
+    "avg_ret": 4.47,
+    "big_wins": 11
+   },
+   "rank_corr_first18": 0.095,
+   "lost_gap_first18": -14.2,
+   "rank_corr_last18": -0.077,
+   "lost_gap_last18": 4.1,
+   "rank_corr_all": 0.003,
+   "lost_gap_all": -4.7
+  },
+  "d_prem_pct_60": {
+   "n": 257,
+   "cut_low": 0.19430924702057292,
+   "cut_high": 4.6257587282942225,
+   "median_losers": 2.274676146937038,
+   "median_winners": 2.3904459347084073,
+   "low": {
+    "n": 86,
+    "lost": 34,
+    "lost_pct": 39.5,
+    "avg_ret": 5.4,
+    "big_wins": 12
+   },
+   "mid": {
+    "n": 85,
+    "lost": 44,
+    "lost_pct": 51.8,
+    "avg_ret": 1.13,
+    "big_wins": 7
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 7.65,
+    "big_wins": 17
+   },
+   "rank_corr_first18": -0.028,
+   "lost_gap_first18": -3.2,
+   "rank_corr_last18": -0.026,
+   "lost_gap_last18": 10.7,
+   "rank_corr_all": -0.02,
+   "lost_gap_all": 3.5
+  },
+  "d_fut_60": {
+   "n": 257,
+   "cut_low": 0.7452986694335935,
+   "cut_high": 11.305336367797855,
+   "median_losers": 6.01249885559082,
+   "median_winners": 7.187496185302734,
+   "low": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 4.86,
+    "big_wins": 11
+   },
+   "mid": {
+    "n": 85,
+    "lost": 43,
+    "lost_pct": 50.6,
+    "avg_ret": 4.27,
+    "big_wins": 12
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 5.09,
+    "big_wins": 13
+   },
+   "rank_corr_first18": -0.056,
+   "lost_gap_first18": 4.3,
+   "rank_corr_last18": -0.011,
+   "lost_gap_last18": 10.7,
+   "rank_corr_all": -0.026,
+   "lost_gap_all": 7.0
+  },
+  "iv_push_pct_60": {
+   "n": 257,
+   "cut_low": -0.13436821855280984,
+   "cut_high": 0.29760384611541063,
+   "median_losers": 0.027675819166990526,
+   "median_winners": 0.048479257642617034,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 6.17,
+    "big_wins": 15
+   },
+   "mid": {
+    "n": 85,
+    "lost": 36,
+    "lost_pct": 42.4,
+    "avg_ret": 4.54,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 3.51,
+    "big_wins": 10
+   },
+   "rank_corr_first18": 0.124,
+   "lost_gap_first18": -32.5,
+   "rank_corr_last18": -0.179,
+   "lost_gap_last18": 25.8,
+   "rank_corr_all": -0.038,
+   "lost_gap_all": -1.2
+  },
+  "d_skew_60": {
+   "n": 257,
+   "cut_low": -0.037088699867673075,
+   "cut_high": 0.041611732073102266,
+   "median_losers": -0.010560373814769153,
+   "median_winners": 0.002846070595753647,
+   "low": {
+    "n": 86,
+    "lost": 41,
+    "lost_pct": 47.7,
+    "avg_ret": 4.55,
+    "big_wins": 15
+   },
+   "mid": {
+    "n": 85,
+    "lost": 40,
+    "lost_pct": 47.1,
+    "avg_ret": 2.95,
+    "big_wins": 9
+   },
+   "high": {
+    "n": 86,
+    "lost": 34,
+    "lost_pct": 39.5,
+    "avg_ret": 6.7,
+    "big_wins": 12
+   },
+   "rank_corr_first18": 0.125,
+   "lost_gap_first18": -14.8,
+   "rank_corr_last18": 0.025,
+   "lost_gap_last18": -3.2,
+   "rank_corr_all": 0.067,
+   "lost_gap_all": -8.1
+  },
+  "d_iv_300": {
+   "n": 257,
+   "cut_low": -0.14201826938089968,
+   "cut_high": 0.04563959203495513,
+   "median_losers": -0.0510883652950711,
+   "median_winners": -0.050904564402118324,
+   "low": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 9.78,
+    "big_wins": 19
+   },
+   "mid": {
+    "n": 85,
+    "lost": 47,
+    "lost_pct": 55.3,
+    "avg_ret": 0.22,
+    "big_wins": 6
+   },
+   "high": {
+    "n": 86,
+    "lost": 35,
+    "lost_pct": 40.7,
+    "avg_ret": 4.16,
+    "big_wins": 11
+   },
+   "rank_corr_first18": -0.018,
+   "lost_gap_first18": -5.4,
+   "rank_corr_last18": -0.168,
+   "lost_gap_last18": 10.5,
+   "rank_corr_all": -0.095,
+   "lost_gap_all": 2.3
+  },
+  "d_delta_300": {
+   "n": 257,
+   "cut_low": -0.010625602336175113,
+   "cut_high": 0.036391730126384754,
+   "median_losers": 0.013886167388542536,
+   "median_winners": 0.017754816295832865,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 4.8,
+    "big_wins": 10
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 4.19,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 5.22,
+    "big_wins": 16
+   },
+   "rank_corr_first18": -0.063,
+   "lost_gap_first18": -2.2,
+   "rank_corr_last18": -0.009,
+   "lost_gap_last18": 9.2,
+   "rank_corr_all": -0.032,
+   "lost_gap_all": 2.3
+  },
+  "d_gamma_pct_300": {
+   "n": 257,
+   "cut_low": -1.222395204939835,
+   "cut_high": 1.0486352783064112,
+   "median_losers": 0.3087937040700428,
+   "median_winners": -0.07590164387735188,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 4.55,
+    "big_wins": 14
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 3.71,
+    "big_wins": 9
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 5.95,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.07,
+   "lost_gap_first18": 4.8,
+   "rank_corr_last18": 0.014,
+   "lost_gap_last18": -5.0,
+   "rank_corr_all": 0.049,
+   "lost_gap_all": 0.0
+  },
+  "d_theta_pct_300": {
+   "n": 257,
+   "cut_low": -1.001926402953135,
+   "cut_high": 0.37058045460112554,
+   "median_losers": -0.20499691961962663,
+   "median_winners": -0.37002255346306745,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 7.66,
+    "big_wins": 19
+   },
+   "mid": {
+    "n": 85,
+    "lost": 36,
+    "lost_pct": 42.4,
+    "avg_ret": 3.07,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 3.47,
+    "big_wins": 9
+   },
+   "rank_corr_first18": 0.07,
+   "lost_gap_first18": -3.3,
+   "rank_corr_last18": -0.091,
+   "lost_gap_last18": 0.4,
+   "rank_corr_all": -0.01,
+   "lost_gap_all": -1.2
+  },
+  "d_prem_pct_300": {
+   "n": 257,
+   "cut_low": -3.8171495927700017,
+   "cut_high": 10.553148871317141,
+   "median_losers": 4.765805079042584,
+   "median_winners": 6.157483913491946,
+   "low": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 4.52,
+    "big_wins": 9
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 3.93,
+    "big_wins": 12
+   },
+   "high": {
+    "n": 86,
+    "lost": 38,
+    "lost_pct": 44.2,
+    "avg_ret": 5.77,
+    "big_wins": 15
+   },
+   "rank_corr_first18": -0.061,
+   "lost_gap_first18": -6.9,
+   "rank_corr_last18": -0.016,
+   "lost_gap_last18": 8.3,
+   "rank_corr_all": -0.036,
+   "lost_gap_all": 0.0
+  },
+  "d_fut_300": {
+   "n": 257,
+   "cut_low": -11.564422595214845,
+   "cut_high": 22.52200491333009,
+   "median_losers": 10.47500228881836,
+   "median_winners": 12.51874852180481,
+   "low": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 4.79,
+    "big_wins": 10
+   },
+   "mid": {
+    "n": 85,
+    "lost": 37,
+    "lost_pct": 43.5,
+    "avg_ret": 4.59,
+    "big_wins": 14
+   },
+   "high": {
+    "n": 86,
+    "lost": 39,
+    "lost_pct": 45.3,
+    "avg_ret": 4.83,
+    "big_wins": 12
+   },
+   "rank_corr_first18": -0.085,
+   "lost_gap_first18": 2.9,
+   "rank_corr_last18": -0.008,
+   "lost_gap_last18": -0.2,
+   "rank_corr_all": -0.04,
+   "lost_gap_all": 0.0
+  },
+  "iv_push_pct_300": {
+   "n": 257,
+   "cut_low": -0.45323859114358706,
+   "cut_high": 0.40708634097723495,
+   "median_losers": -0.08635690351973165,
+   "median_winners": -0.13102350773422253,
+   "low": {
+    "n": 86,
+    "lost": 33,
+    "lost_pct": 38.4,
+    "avg_ret": 9.66,
+    "big_wins": 17
+   },
+   "mid": {
+    "n": 85,
+    "lost": 45,
+    "lost_pct": 52.9,
+    "avg_ret": 1.46,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 86,
+    "lost": 37,
+    "lost_pct": 43.0,
+    "avg_ret": 3.07,
+    "big_wins": 11
+   },
+   "rank_corr_first18": -0.103,
+   "lost_gap_first18": 4.2,
+   "rank_corr_last18": -0.147,
+   "lost_gap_last18": 6.2,
+   "rank_corr_all": -0.119,
+   "lost_gap_all": 4.7
+  },
+  "d_skew_300": {
+   "n": 257,
+   "cut_low": -0.03912214522411254,
+   "cut_high": 0.05163781039421441,
+   "median_losers": 0.007030257220075331,
+   "median_winners": 0.010752819937806524,
+   "low": {
+    "n": 86,
+    "lost": 40,
+    "lost_pct": 46.5,
+    "avg_ret": 3.7,
+    "big_wins": 11
+   },
+   "mid": {
+    "n": 85,
+    "lost": 39,
+    "lost_pct": 45.9,
+    "avg_ret": 2.99,
+    "big_wins": 7
+   },
+   "high": {
+    "n": 86,
+    "lost": 36,
+    "lost_pct": 41.9,
+    "avg_ret": 7.51,
+    "big_wins": 18
+   },
+   "rank_corr_first18": 0.156,
+   "lost_gap_first18": -14.5,
+   "rank_corr_last18": 0.043,
+   "lost_gap_last18": 4.1,
+   "rank_corr_all": 0.102,
+   "lost_gap_all": -4.7
+  },
+  "d_iv_900": {
+   "n": 239,
+   "cut_low": -0.20803826615667492,
+   "cut_high": 0.0033302418718883474,
+   "median_losers": -0.09500922040013016,
+   "median_winners": -0.11196404369798185,
+   "low": {
+    "n": 80,
+    "lost": 36,
+    "lost_pct": 45.0,
+    "avg_ret": 5.86,
+    "big_wins": 13
+   },
+   "mid": {
+    "n": 79,
+    "lost": 41,
+    "lost_pct": 51.9,
+    "avg_ret": 0.93,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 80,
+    "lost": 33,
+    "lost_pct": 41.2,
+    "avg_ret": 6.19,
+    "big_wins": 12
+   },
+   "rank_corr_first18": 0.045,
+   "lost_gap_first18": -13.9,
+   "rank_corr_last18": -0.061,
+   "lost_gap_last18": 7.1,
+   "rank_corr_all": -0.009,
+   "lost_gap_all": -3.8
+  },
+  "d_delta_900": {
+   "n": 239,
+   "cut_low": 0.0075803744985115775,
+   "cut_high": 0.04579851755787698,
+   "median_losers": 0.018572375200813673,
+   "median_winners": 0.02934189486330352,
+   "low": {
+    "n": 80,
+    "lost": 43,
+    "lost_pct": 53.8,
+    "avg_ret": 2.05,
+    "big_wins": 9
+   },
+   "mid": {
+    "n": 79,
+    "lost": 31,
+    "lost_pct": 39.2,
+    "avg_ret": 5.65,
+    "big_wins": 11
+   },
+   "high": {
+    "n": 80,
+    "lost": 36,
+    "lost_pct": 45.0,
+    "avg_ret": 5.34,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.092,
+   "lost_gap_first18": -13.6,
+   "rank_corr_last18": 0.014,
+   "lost_gap_last18": -3.8,
+   "rank_corr_all": 0.046,
+   "lost_gap_all": -8.7
+  },
+  "d_gamma_pct_900": {
+   "n": 239,
+   "cut_low": -0.05172525050920172,
+   "cut_high": 1.7367823929754413,
+   "median_losers": 1.1948833724557573,
+   "median_winners": 0.8576035248517799,
+   "low": {
+    "n": 80,
+    "lost": 36,
+    "lost_pct": 45.0,
+    "avg_ret": 3.06,
+    "big_wins": 9
+   },
+   "mid": {
+    "n": 79,
+    "lost": 34,
+    "lost_pct": 43.0,
+    "avg_ret": 4.16,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 80,
+    "lost": 40,
+    "lost_pct": 50.0,
+    "avg_ret": 5.79,
+    "big_wins": 16
+   },
+   "rank_corr_first18": -0.004,
+   "lost_gap_first18": 8.9,
+   "rank_corr_last18": 0.017,
+   "lost_gap_last18": 1.4,
+   "rank_corr_all": 0.01,
+   "lost_gap_all": 5.0
+  },
+  "d_theta_pct_900": {
+   "n": 239,
+   "cut_low": -1.2836033192083869,
+   "cut_high": 0.23319707528260167,
+   "median_losers": -0.46907054066608334,
+   "median_winners": -0.51226449248577,
+   "low": {
+    "n": 80,
+    "lost": 31,
+    "lost_pct": 38.8,
+    "avg_ret": 8.1,
+    "big_wins": 15
+   },
+   "mid": {
+    "n": 79,
+    "lost": 41,
+    "lost_pct": 51.9,
+    "avg_ret": 0.44,
+    "big_wins": 6
+   },
+   "high": {
+    "n": 80,
+    "lost": 38,
+    "lost_pct": 47.5,
+    "avg_ret": 4.43,
+    "big_wins": 12
+   },
+   "rank_corr_first18": 0.019,
+   "lost_gap_first18": 3.7,
+   "rank_corr_last18": -0.095,
+   "lost_gap_last18": 14.0,
+   "rank_corr_all": -0.038,
+   "lost_gap_all": 8.7
+  },
+  "d_prem_pct_900": {
+   "n": 239,
+   "cut_low": -0.15852722030782995,
+   "cut_high": 12.715132432593524,
+   "median_losers": 4.799568060814363,
+   "median_winners": 6.646463772063926,
+   "low": {
+    "n": 80,
+    "lost": 44,
+    "lost_pct": 55.0,
+    "avg_ret": 1.78,
+    "big_wins": 9
+   },
+   "mid": {
+    "n": 79,
+    "lost": 31,
+    "lost_pct": 39.2,
+    "avg_ret": 5.18,
+    "big_wins": 10
+   },
+   "high": {
+    "n": 80,
+    "lost": 35,
+    "lost_pct": 43.8,
+    "avg_ret": 6.07,
+    "big_wins": 14
+   },
+   "rank_corr_first18": 0.101,
+   "lost_gap_first18": -16.3,
+   "rank_corr_last18": -0.007,
+   "lost_gap_last18": -6.3,
+   "rank_corr_all": 0.046,
+   "lost_gap_all": -11.3
+  },
+  "d_fut_900": {
+   "n": 239,
+   "cut_low": 4.737199145507812,
+   "cut_high": 32.0556574863434,
+   "median_losers": 16.475001454353333,
+   "median_winners": 19.912498474121094,
+   "low": {
+    "n": 80,
+    "lost": 44,
+    "lost_pct": 55.0,
+    "avg_ret": 1.44,
+    "big_wins": 9
+   },
+   "mid": {
+    "n": 79,
+    "lost": 33,
+    "lost_pct": 41.8,
+    "avg_ret": 7.73,
+    "big_wins": 13
+   },
+   "high": {
+    "n": 80,
+    "lost": 33,
+    "lost_pct": 41.2,
+    "avg_ret": 3.88,
+    "big_wins": 11
+   },
+   "rank_corr_first18": 0.098,
+   "lost_gap_first18": -19.7,
+   "rank_corr_last18": 0.04,
+   "lost_gap_last18": -7.4,
+   "rank_corr_all": 0.068,
+   "lost_gap_all": -13.8
+  },
+  "iv_push_pct_900": {
+   "n": 239,
+   "cut_low": -1.27961814123399,
+   "cut_high": -0.0652036337301812,
+   "median_losers": -0.5740156783973434,
+   "median_winners": -0.6231407567714203,
+   "low": {
+    "n": 80,
+    "lost": 37,
+    "lost_pct": 46.2,
+    "avg_ret": 6.43,
+    "big_wins": 17
+   },
+   "mid": {
+    "n": 79,
+    "lost": 37,
+    "lost_pct": 46.8,
+    "avg_ret": 4.18,
+    "big_wins": 8
+   },
+   "high": {
+    "n": 80,
+    "lost": 36,
+    "lost_pct": 45.0,
+    "avg_ret": 2.4,
+    "big_wins": 8
+   },
+   "rank_corr_first18": -0.065,
+   "lost_gap_first18": -2.6,
+   "rank_corr_last18": -0.048,
+   "lost_gap_last18": -0.8,
+   "rank_corr_all": -0.053,
+   "lost_gap_all": -1.3
+  },
+  "d_skew_900": {
+   "n": 239,
+   "cut_low": -0.047945846684355795,
+   "cut_high": 0.0331869796134564,
+   "median_losers": -0.0033563320253060525,
+   "median_winners": -0.003868538209420014,
+   "low": {
+    "n": 80,
+    "lost": 37,
+    "lost_pct": 46.2,
+    "avg_ret": 4.79,
+    "big_wins": 14
+   },
+   "mid": {
+    "n": 79,
+    "lost": 37,
+    "lost_pct": 46.8,
+    "avg_ret": 1.26,
+    "big_wins": 6
+   },
+   "high": {
+    "n": 80,
+    "lost": 36,
+    "lost_pct": 45.0,
+    "avg_ret": 6.93,
+    "big_wins": 13
+   },
+   "rank_corr_first18": 0.138,
+   "lost_gap_first18": -12.6,
+   "rank_corr_last18": -0.047,
+   "lost_gap_last18": 10.3,
+   "rank_corr_all": 0.046,
+   "lost_gap_all": -1.3
+  }
+ },
+ "all_books": {
+  "delta": {
+   "n": 44177,
+   "cut_low": 0.5440104671869351,
+   "cut_high": 0.6300922911776894,
+   "median_losers": 0.5580926671773251,
+   "median_winners": 0.5590098149981556,
+   "low": {
+    "n": 14724,
+    "lost": 7993,
+    "lost_pct": 54.3,
+    "avg_ret": 0.59,
+    "big_wins": 379
+   },
+   "mid": {
+    "n": 14738,
+    "lost": 8057,
+    "lost_pct": 54.7,
+    "avg_ret": 0.56,
+    "big_wins": 417
+   },
+   "high": {
+    "n": 14715,
+    "lost": 7963,
+    "lost_pct": 54.1,
+    "avg_ret": 0.75,
+    "big_wins": 697
+   },
+   "rank_corr_first18": -0.004,
+   "lost_gap_first18": -2.2,
+   "rank_corr_last18": -0.031,
+   "lost_gap_last18": 1.4,
+   "rank_corr_all": -0.019,
+   "lost_gap_all": -0.2
+  },
+  "gamma": {
+   "n": 44177,
+   "cut_low": 0.0009803532147238951,
+   "cut_high": 0.0015522649364126167,
+   "median_losers": 0.0011119341552280825,
+   "median_winners": 0.0011218262000275195,
+   "low": {
+    "n": 14724,
+    "lost": 8073,
+    "lost_pct": 54.8,
+    "avg_ret": 0.3,
+    "big_wins": 274
+   },
+   "mid": {
+    "n": 14754,
+    "lost": 7998,
+    "lost_pct": 54.2,
+    "avg_ret": 0.54,
+    "big_wins": 301
+   },
+   "high": {
+    "n": 14699,
+    "lost": 7942,
+    "lost_pct": 54.0,
+    "avg_ret": 1.06,
+    "big_wins": 918
+   },
+   "rank_corr_first18": -0.002,
+   "lost_gap_first18": -1.4,
+   "rank_corr_last18": -0.05,
+   "lost_gap_last18": -0.3,
+   "rank_corr_all": -0.028,
+   "lost_gap_all": -0.8
+  },
+  "theta": {
+   "n": 44177,
+   "cut_low": -0.12522780832937502,
+   "cut_high": -0.048459567529580944,
+   "median_losers": -0.05190780052174734,
+   "median_winners": -0.051999222392364985,
+   "low": {
+    "n": 14724,
+    "lost": 7872,
+    "lost_pct": 53.5,
+    "avg_ret": 1.3,
+    "big_wins": 967
+   },
+   "mid": {
+    "n": 14736,
+    "lost": 8192,
+    "lost_pct": 55.6,
+    "avg_ret": 0.06,
+    "big_wins": 257
+   },
+   "high": {
+    "n": 14717,
+    "lost": 7949,
+    "lost_pct": 54.0,
+    "avg_ret": 0.55,
+    "big_wins": 269
+   },
+   "rank_corr_first18": 0.002,
+   "lost_gap_first18": 2.3,
+   "rank_corr_last18": 0.061,
+   "lost_gap_last18": -0.5,
+   "rank_corr_all": 0.033,
+   "lost_gap_all": 0.5
+  },
+  "vega": {
+   "n": 44177,
+   "cut_low": 4.859475710548136,
+   "cut_high": 10.841448360853562,
+   "median_losers": 9.658512925385054,
+   "median_winners": 9.500792285609256,
+   "low": {
+    "n": 14724,
+    "lost": 7887,
+    "lost_pct": 53.6,
+    "avg_ret": 1.13,
+    "big_wins": 911
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 7970,
+    "lost_pct": 54.1,
+    "avg_ret": 0.66,
+    "big_wins": 360
+   },
+   "high": {
+    "n": 14724,
+    "lost": 8156,
+    "lost_pct": 55.4,
+    "avg_ret": 0.11,
+    "big_wins": 222
+   },
+   "rank_corr_first18": -0.002,
+   "lost_gap_first18": 2.9,
+   "rank_corr_last18": 0.054,
+   "lost_gap_last18": 0.6,
+   "rank_corr_all": 0.025,
+   "lost_gap_all": 1.8
+  },
+  "iv": {
+   "n": 44177,
+   "cut_low": 15.149648821336251,
+   "cut_high": 20.510246318161194,
+   "median_losers": 16.71067464314376,
+   "median_winners": 17.09063683269937,
+   "low": {
+    "n": 14724,
+    "lost": 8158,
+    "lost_pct": 55.4,
+    "avg_ret": 0.13,
+    "big_wins": 162
+   },
+   "mid": {
+    "n": 14732,
+    "lost": 7991,
+    "lost_pct": 54.2,
+    "avg_ret": 0.49,
+    "big_wins": 385
+   },
+   "high": {
+    "n": 14721,
+    "lost": 7864,
+    "lost_pct": 53.4,
+    "avg_ret": 1.28,
+    "big_wins": 946
+   },
+   "rank_corr_first18": 0.007,
+   "lost_gap_first18": -4.0,
+   "rank_corr_last18": -0.042,
+   "lost_gap_last18": -0.1,
+   "rank_corr_all": -0.013,
+   "lost_gap_all": -2.0
+  },
+  "premium": {
+   "n": 44177,
+   "cut_low": 138.9250030517578,
+   "cut_high": 185.2249984741211,
+   "median_losers": 166.1750030517578,
+   "median_winners": 164.9499969482422,
+   "low": {
+    "n": 14731,
+    "lost": 7892,
+    "lost_pct": 53.6,
+    "avg_ret": 1.17,
+    "big_wins": 948
+   },
+   "mid": {
+    "n": 14744,
+    "lost": 8027,
+    "lost_pct": 54.4,
+    "avg_ret": 0.48,
+    "big_wins": 258
+   },
+   "high": {
+    "n": 14702,
+    "lost": 8094,
+    "lost_pct": 55.1,
+    "avg_ret": 0.26,
+    "big_wins": 287
+   },
+   "rank_corr_first18": -0.001,
+   "lost_gap_first18": 3.5,
+   "rank_corr_last18": 0.056,
+   "lost_gap_last18": -0.0,
+   "rank_corr_all": 0.03,
+   "lost_gap_all": 1.5
+  },
+  "spread_pct": {
+   "n": 44177,
+   "cut_low": 0.21338552848005668,
+   "cut_high": 0.24875875253198163,
+   "median_losers": 0.2329373464790903,
+   "median_winners": 0.23282531395757292,
+   "low": {
+    "n": 14724,
+    "lost": 7930,
+    "lost_pct": 53.9,
+    "avg_ret": 0.52,
+    "big_wins": 356
+   },
+   "mid": {
+    "n": 14739,
+    "lost": 8052,
+    "lost_pct": 54.6,
+    "avg_ret": 0.59,
+    "big_wins": 491
+   },
+   "high": {
+    "n": 14714,
+    "lost": 8031,
+    "lost_pct": 54.6,
+    "avg_ret": 0.8,
+    "big_wins": 646
+   },
+   "rank_corr_first18": 0.005,
+   "lost_gap_first18": -0.2,
+   "rank_corr_last18": -0.03,
+   "lost_gap_last18": 1.4,
+   "rank_corr_all": -0.015,
+   "lost_gap_all": 0.7
+  },
+  "dte": {
+   "n": 44177,
+   "cut_low": 1.0718109814814814,
+   "cut_high": 4.248819444444444,
+   "median_losers": 4.050810185185186,
+   "median_winners": 4.039866898148148,
+   "low": {
+    "n": 14724,
+    "lost": 7868,
+    "lost_pct": 53.4,
+    "avg_ret": 1.09,
+    "big_wins": 894
+   },
+   "mid": {
+    "n": 14730,
+    "lost": 8107,
+    "lost_pct": 55.0,
+    "avg_ret": 0.44,
+    "big_wins": 352
+   },
+   "high": {
+    "n": 14723,
+    "lost": 8038,
+    "lost_pct": 54.6,
+    "avg_ret": 0.38,
+    "big_wins": 247
+   },
+   "rank_corr_first18": 0.006,
+   "lost_gap_first18": 3.1,
+   "rank_corr_last18": 0.059,
+   "lost_gap_last18": 0.0,
+   "rank_corr_all": 0.034,
+   "lost_gap_all": 1.2
+  },
+  "theta_pct_min": {
+   "n": 44177,
+   "cut_low": -0.08448068779115742,
+   "cut_high": -0.025635324778001307,
+   "median_losers": -0.03008488628776381,
+   "median_winners": -0.03097720744912607,
+   "low": {
+    "n": 14738,
+    "lost": 7837,
+    "lost_pct": 53.2,
+    "avg_ret": 1.24,
+    "big_wins": 959
+   },
+   "mid": {
+    "n": 14716,
+    "lost": 8169,
+    "lost_pct": 55.5,
+    "avg_ret": 0.22,
+    "big_wins": 265
+   },
+   "high": {
+    "n": 14723,
+    "lost": 8007,
+    "lost_pct": 54.4,
+    "avg_ret": 0.45,
+    "big_wins": 269
+   },
+   "rank_corr_first18": 0.005,
+   "lost_gap_first18": 3.3,
+   "rank_corr_last18": 0.062,
+   "lost_gap_last18": -0.0,
+   "rank_corr_all": 0.035,
+   "lost_gap_all": 1.2
+  },
+  "gamma_pct": {
+   "n": 44177,
+   "cut_low": 4.4005686997683355,
+   "cut_high": 6.105938908694817,
+   "median_losers": 4.991716771636048,
+   "median_winners": 4.990424454249935,
+   "low": {
+    "n": 14724,
+    "lost": 7997,
+    "lost_pct": 54.3,
+    "avg_ret": 0.55,
+    "big_wins": 350
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 8093,
+    "lost_pct": 54.9,
+    "avg_ret": 0.26,
+    "big_wins": 225
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7923,
+    "lost_pct": 53.8,
+    "avg_ret": 1.1,
+    "big_wins": 918
+   },
+   "rank_corr_first18": -0.005,
+   "lost_gap_first18": -2.3,
+   "rank_corr_last18": -0.055,
+   "lost_gap_last18": 0.0,
+   "rank_corr_all": -0.036,
+   "lost_gap_all": -0.5
+  },
+  "breakeven_pts_min": {
+   "n": 44177,
+   "cut_low": 0.08959944901542986,
+   "cut_high": 0.2066101620108091,
+   "median_losers": 0.09759924034513484,
+   "median_winners": 0.09854607378784737,
+   "low": {
+    "n": 14724,
+    "lost": 8033,
+    "lost_pct": 54.6,
+    "avg_ret": 0.49,
+    "big_wins": 262
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 8100,
+    "lost_pct": 55.0,
+    "avg_ret": 0.16,
+    "big_wins": 268
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7880,
+    "lost_pct": 53.5,
+    "avg_ret": 1.26,
+    "big_wins": 963
+   },
+   "rank_corr_first18": -0.004,
+   "lost_gap_first18": -3.0,
+   "rank_corr_last18": -0.06,
+   "lost_gap_last18": 0.2,
+   "rank_corr_all": -0.033,
+   "lost_gap_all": -1.0
+  },
+  "skew_iv": {
+   "n": 44177,
+   "cut_low": -0.025228388184714904,
+   "cut_high": 0.023008763726820206,
+   "median_losers": -0.001165740551639649,
+   "median_winners": -0.0011336515566423566,
+   "low": {
+    "n": 14724,
+    "lost": 7986,
+    "lost_pct": 54.2,
+    "avg_ret": 0.68,
+    "big_wins": 538
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 8261,
+    "lost_pct": 56.1,
+    "avg_ret": 0.27,
+    "big_wins": 324
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7766,
+    "lost_pct": 52.7,
+    "avg_ret": 0.96,
+    "big_wins": 631
+   },
+   "rank_corr_first18": 0.02,
+   "lost_gap_first18": -2.9,
+   "rank_corr_last18": -0.006,
+   "lost_gap_last18": -0.3,
+   "rank_corr_all": 0.006,
+   "lost_gap_all": -1.5
+  },
+  "d_iv_10": {
+   "n": 44177,
+   "cut_low": -0.03061722645706796,
+   "cut_high": 0.02864895494332206,
+   "median_losers": -0.0021388242837483418,
+   "median_winners": 2.8373477334309172e-05,
+   "low": {
+    "n": 14724,
+    "lost": 8256,
+    "lost_pct": 56.1,
+    "avg_ret": 0.51,
+    "big_wins": 595
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 7953,
+    "lost_pct": 54.0,
+    "avg_ret": 0.54,
+    "big_wins": 327
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7804,
+    "lost_pct": 53.0,
+    "avg_ret": 0.85,
+    "big_wins": 571
+   },
+   "rank_corr_first18": 0.027,
+   "lost_gap_first18": -2.3,
+   "rank_corr_last18": 0.031,
+   "lost_gap_last18": -3.7,
+   "rank_corr_all": 0.029,
+   "lost_gap_all": -3.1
+  },
+  "d_delta_10": {
+   "n": 44177,
+   "cut_low": -0.0018503844502746336,
+   "cut_high": 0.003615175456640953,
+   "median_losers": 0.0006909052925703207,
+   "median_winners": 0.0011987660970136371,
+   "low": {
+    "n": 14725,
+    "lost": 8272,
+    "lost_pct": 56.2,
+    "avg_ret": 0.57,
+    "big_wins": 596
+   },
+   "mid": {
+    "n": 14728,
+    "lost": 8073,
+    "lost_pct": 54.8,
+    "avg_ret": 0.19,
+    "big_wins": 269
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7668,
+    "lost_pct": 52.1,
+    "avg_ret": 1.15,
+    "big_wins": 628
+   },
+   "rank_corr_first18": 0.013,
+   "lost_gap_first18": -3.4,
+   "rank_corr_last18": 0.012,
+   "lost_gap_last18": -4.8,
+   "rank_corr_all": 0.012,
+   "lost_gap_all": -4.1
+  },
+  "d_gamma_pct_10": {
+   "n": 44177,
+   "cut_low": -0.24360129992188062,
+   "cut_high": 0.1894090778019386,
+   "median_losers": -0.005791780021024984,
+   "median_winners": -0.04077165845072228,
+   "low": {
+    "n": 14753,
+    "lost": 7623,
+    "lost_pct": 51.7,
+    "avg_ret": 1.06,
+    "big_wins": 617
+   },
+   "mid": {
+    "n": 14712,
+    "lost": 8232,
+    "lost_pct": 56.0,
+    "avg_ret": 0.15,
+    "big_wins": 297
+   },
+   "high": {
+    "n": 14712,
+    "lost": 8158,
+    "lost_pct": 55.5,
+    "avg_ret": 0.69,
+    "big_wins": 579
+   },
+   "rank_corr_first18": -0.024,
+   "lost_gap_first18": 3.6,
+   "rank_corr_last18": -0.024,
+   "lost_gap_last18": 3.9,
+   "rank_corr_all": -0.025,
+   "lost_gap_all": 3.8
+  },
+  "d_theta_pct_10": {
+   "n": 44177,
+   "cut_low": -0.22990631039091491,
+   "cut_high": 0.18320815653574837,
+   "median_losers": -0.0186566377951225,
+   "median_winners": -0.012390711047260972,
+   "low": {
+    "n": 14725,
+    "lost": 7905,
+    "lost_pct": 53.7,
+    "avg_ret": 0.81,
+    "big_wins": 594
+   },
+   "mid": {
+    "n": 14728,
+    "lost": 8116,
+    "lost_pct": 55.1,
+    "avg_ret": 0.28,
+    "big_wins": 310
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7992,
+    "lost_pct": 54.3,
+    "avg_ret": 0.82,
+    "big_wins": 589
+   },
+   "rank_corr_first18": 0.016,
+   "lost_gap_first18": -1.1,
+   "rank_corr_last18": 0.003,
+   "lost_gap_last18": 2.3,
+   "rank_corr_all": 0.01,
+   "lost_gap_all": 0.6
+  },
+  "d_prem_pct_10": {
+   "n": 44177,
+   "cut_low": -0.5839665674540306,
+   "cut_high": 1.1095195482600582,
+   "median_losers": 0.22315728987556405,
+   "median_winners": 0.37911029777185634,
+   "low": {
+    "n": 14725,
+    "lost": 8244,
+    "lost_pct": 56.0,
+    "avg_ret": 0.62,
+    "big_wins": 604
+   },
+   "mid": {
+    "n": 14728,
+    "lost": 8108,
+    "lost_pct": 55.1,
+    "avg_ret": 0.13,
+    "big_wins": 229
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7661,
+    "lost_pct": 52.0,
+    "avg_ret": 1.16,
+    "big_wins": 660
+   },
+   "rank_corr_first18": 0.015,
+   "lost_gap_first18": -2.3,
+   "rank_corr_last18": 0.013,
+   "lost_gap_last18": -5.6,
+   "rank_corr_all": 0.014,
+   "lost_gap_all": -4.0
+  },
+  "d_fut_10": {
+   "n": 44177,
+   "cut_low": -1.5125045776367188,
+   "cut_high": 3.0249862670898438,
+   "median_losers": 0.6500024795532227,
+   "median_winners": 0.9875001907348633,
+   "low": {
+    "n": 14728,
+    "lost": 8279,
+    "lost_pct": 56.2,
+    "avg_ret": 0.58,
+    "big_wins": 611
+   },
+   "mid": {
+    "n": 14726,
+    "lost": 8028,
+    "lost_pct": 54.5,
+    "avg_ret": 0.2,
+    "big_wins": 265
+   },
+   "high": {
+    "n": 14723,
+    "lost": 7706,
+    "lost_pct": 52.3,
+    "avg_ret": 1.13,
+    "big_wins": 617
+   },
+   "rank_corr_first18": 0.006,
+   "lost_gap_first18": -3.2,
+   "rank_corr_last18": 0.011,
+   "lost_gap_last18": -4.6,
+   "rank_corr_all": 0.008,
+   "lost_gap_all": -3.9
+  },
+  "iv_push_pct_10": {
+   "n": 44177,
+   "cut_low": -0.1340789450811954,
+   "cut_high": 0.1459577018912544,
+   "median_losers": -0.009048224711507073,
+   "median_winners": 0.009759366617540552,
+   "low": {
+    "n": 14724,
+    "lost": 8309,
+    "lost_pct": 56.4,
+    "avg_ret": 0.38,
+    "big_wins": 548
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 7864,
+    "lost_pct": 53.4,
+    "avg_ret": 0.66,
+    "big_wins": 375
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7840,
+    "lost_pct": 53.2,
+    "avg_ret": 0.86,
+    "big_wins": 570
+   },
+   "rank_corr_first18": 0.03,
+   "lost_gap_first18": -3.1,
+   "rank_corr_last18": 0.026,
+   "lost_gap_last18": -3.1,
+   "rank_corr_all": 0.028,
+   "lost_gap_all": -3.2
+  },
+  "d_skew_10": {
+   "n": 44177,
+   "cut_low": -0.0352829140731481,
+   "cut_high": 0.03394676309244615,
+   "median_losers": -7.374649840796721e-06,
+   "median_winners": -0.0009392437225419492,
+   "low": {
+    "n": 14726,
+    "lost": 8011,
+    "lost_pct": 54.4,
+    "avg_ret": 0.86,
+    "big_wins": 596
+   },
+   "mid": {
+    "n": 14753,
+    "lost": 8044,
+    "lost_pct": 54.5,
+    "avg_ret": 0.28,
+    "big_wins": 283
+   },
+   "high": {
+    "n": 14698,
+    "lost": 7958,
+    "lost_pct": 54.1,
+    "avg_ret": 0.77,
+    "big_wins": 614
+   },
+   "rank_corr_first18": 0.007,
+   "lost_gap_first18": 0.1,
+   "rank_corr_last18": 0.012,
+   "lost_gap_last18": -0.6,
+   "rank_corr_all": 0.01,
+   "lost_gap_all": -0.3
+  },
+  "d_iv_30": {
+   "n": 44177,
+   "cut_low": -0.04101963507537332,
+   "cut_high": 0.03452240322327493,
+   "median_losers": -0.0036265427256626515,
+   "median_winners": -0.001975703926293537,
+   "low": {
+    "n": 14728,
+    "lost": 8144,
+    "lost_pct": 55.3,
+    "avg_ret": 0.66,
+    "big_wins": 604
+   },
+   "mid": {
+    "n": 14726,
+    "lost": 8155,
+    "lost_pct": 55.4,
+    "avg_ret": 0.38,
+    "big_wins": 340
+   },
+   "high": {
+    "n": 14723,
+    "lost": 7714,
+    "lost_pct": 52.4,
+    "avg_ret": 0.87,
+    "big_wins": 549
+   },
+   "rank_corr_first18": 0.03,
+   "lost_gap_first18": -4.3,
+   "rank_corr_last18": 0.02,
+   "lost_gap_last18": -1.5,
+   "rank_corr_all": 0.025,
+   "lost_gap_all": -2.9
+  },
+  "d_delta_30": {
+   "n": 44177,
+   "cut_low": -0.003365129983252919,
+   "cut_high": 0.0066979771413283404,
+   "median_losers": 0.002263176286061319,
+   "median_winners": 0.0022111742006158397,
+   "low": {
+    "n": 14724,
+    "lost": 8056,
+    "lost_pct": 54.7,
+    "avg_ret": 0.37,
+    "big_wins": 496
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 8134,
+    "lost_pct": 55.2,
+    "avg_ret": 0.62,
+    "big_wins": 347
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7823,
+    "lost_pct": 53.1,
+    "avg_ret": 0.92,
+    "big_wins": 650
+   },
+   "rank_corr_first18": 0.026,
+   "lost_gap_first18": -3.2,
+   "rank_corr_last18": -0.011,
+   "lost_gap_last18": -0.2,
+   "rank_corr_all": 0.006,
+   "lost_gap_all": -1.6
+  },
+  "d_gamma_pct_30": {
+   "n": 44177,
+   "cut_low": -0.3361905087121948,
+   "cut_high": 0.28059460116713897,
+   "median_losers": -0.025313216140843142,
+   "median_winners": -0.03653045979215008,
+   "low": {
+    "n": 14724,
+    "lost": 7861,
+    "lost_pct": 53.4,
+    "avg_ret": 0.88,
+    "big_wins": 609
+   },
+   "mid": {
+    "n": 14730,
+    "lost": 8049,
+    "lost_pct": 54.6,
+    "avg_ret": 0.55,
+    "big_wins": 380
+   },
+   "high": {
+    "n": 14723,
+    "lost": 8103,
+    "lost_pct": 55.0,
+    "avg_ret": 0.48,
+    "big_wins": 504
+   },
+   "rank_corr_first18": -0.051,
+   "lost_gap_first18": 4.0,
+   "rank_corr_last18": 0.01,
+   "lost_gap_last18": -0.5,
+   "rank_corr_all": -0.019,
+   "lost_gap_all": 1.6
+  },
+  "d_theta_pct_30": {
+   "n": 44177,
+   "cut_low": -0.34946144784753397,
+   "cut_high": 0.224186511820165,
+   "median_losers": -0.06311374944776293,
+   "median_winners": -0.04579115367566167,
+   "low": {
+    "n": 14724,
+    "lost": 8029,
+    "lost_pct": 54.5,
+    "avg_ret": 0.77,
+    "big_wins": 606
+   },
+   "mid": {
+    "n": 14729,
+    "lost": 8218,
+    "lost_pct": 55.8,
+    "avg_ret": 0.36,
+    "big_wins": 399
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7766,
+    "lost_pct": 52.7,
+    "avg_ret": 0.77,
+    "big_wins": 488
+   },
+   "rank_corr_first18": -0.0,
+   "lost_gap_first18": -0.3,
+   "rank_corr_last18": 0.026,
+   "lost_gap_last18": -3.0,
+   "rank_corr_all": 0.014,
+   "lost_gap_all": -1.8
+  },
+  "d_prem_pct_30": {
+   "n": 44177,
+   "cut_low": -1.1206389700364472,
+   "cut_high": 1.9982651025781228,
+   "median_losers": 0.613635412109037,
+   "median_winners": 0.5951225047800879,
+   "low": {
+    "n": 14726,
+    "lost": 8102,
+    "lost_pct": 55.0,
+    "avg_ret": 0.44,
+    "big_wins": 535
+   },
+   "mid": {
+    "n": 14737,
+    "lost": 8083,
+    "lost_pct": 54.8,
+    "avg_ret": 0.55,
+    "big_wins": 311
+   },
+   "high": {
+    "n": 14714,
+    "lost": 7828,
+    "lost_pct": 53.2,
+    "avg_ret": 0.92,
+    "big_wins": 647
+   },
+   "rank_corr_first18": 0.031,
+   "lost_gap_first18": -3.3,
+   "rank_corr_last18": -0.005,
+   "lost_gap_last18": -0.6,
+   "rank_corr_all": 0.012,
+   "lost_gap_all": -1.8
+  },
+  "d_fut_30": {
+   "n": 44177,
+   "cut_low": -2.8749934326171873,
+   "cut_high": 5.649993896484375,
+   "median_losers": 1.7625007629394531,
+   "median_winners": 1.7499980926513672,
+   "low": {
+    "n": 14724,
+    "lost": 8077,
+    "lost_pct": 54.9,
+    "avg_ret": 0.36,
+    "big_wins": 477
+   },
+   "mid": {
+    "n": 14734,
+    "lost": 7959,
+    "lost_pct": 54.0,
+    "avg_ret": 0.99,
+    "big_wins": 521
+   },
+   "high": {
+    "n": 14719,
+    "lost": 7977,
+    "lost_pct": 54.2,
+    "avg_ret": 0.56,
+    "big_wins": 495
+   },
+   "rank_corr_first18": 0.017,
+   "lost_gap_first18": -1.3,
+   "rank_corr_last18": -0.009,
+   "lost_gap_last18": -0.2,
+   "rank_corr_all": 0.003,
+   "lost_gap_all": -0.7
+  },
+  "iv_push_pct_30": {
+   "n": 44177,
+   "cut_low": -0.1776590282975126,
+   "cut_high": 0.18463918488873884,
+   "median_losers": -0.004853658712640859,
+   "median_winners": 0.00773741137359296,
+   "low": {
+    "n": 14724,
+    "lost": 8098,
+    "lost_pct": 55.0,
+    "avg_ret": 0.76,
+    "big_wins": 600
+   },
+   "mid": {
+    "n": 14730,
+    "lost": 8179,
+    "lost_pct": 55.5,
+    "avg_ret": 0.38,
+    "big_wins": 377
+   },
+   "high": {
+    "n": 14723,
+    "lost": 7736,
+    "lost_pct": 52.5,
+    "avg_ret": 0.76,
+    "big_wins": 516
+   },
+   "rank_corr_first18": 0.028,
+   "lost_gap_first18": -2.9,
+   "rank_corr_last18": 0.016,
+   "lost_gap_last18": -1.9,
+   "rank_corr_all": 0.022,
+   "lost_gap_all": -2.5
+  },
+  "d_skew_30": {
+   "n": 44177,
+   "cut_low": -0.03753627199284404,
+   "cut_high": 0.03445332896610799,
+   "median_losers": -0.002406109203770268,
+   "median_winners": 1.4503668692433802e-05,
+   "low": {
+    "n": 14727,
+    "lost": 8029,
+    "lost_pct": 54.5,
+    "avg_ret": 0.83,
+    "big_wins": 593
+   },
+   "mid": {
+    "n": 14726,
+    "lost": 8161,
+    "lost_pct": 55.4,
+    "avg_ret": 0.14,
+    "big_wins": 255
+   },
+   "high": {
+    "n": 14724,
+    "lost": 7823,
+    "lost_pct": 53.1,
+    "avg_ret": 0.94,
+    "big_wins": 645
+   },
+   "rank_corr_first18": 0.008,
+   "lost_gap_first18": 0.7,
+   "rank_corr_last18": 0.019,
+   "lost_gap_last18": -3.3,
+   "rank_corr_all": 0.014,
+   "lost_gap_all": -1.4
+  },
+  "d_iv_60": {
+   "n": 44171,
+   "cut_low": -0.05381186261895799,
+   "cut_high": 0.03847078546322935,
+   "median_losers": -0.008599890292998458,
+   "median_winners": -0.00693356822921154,
+   "low": {
+    "n": 14722,
+    "lost": 7969,
+    "lost_pct": 54.1,
+    "avg_ret": 1.04,
+    "big_wins": 633
+   },
+   "mid": {
+    "n": 14728,
+    "lost": 8191,
+    "lost_pct": 55.6,
+    "avg_ret": 0.26,
+    "big_wins": 284
+   },
+   "high": {
+    "n": 14721,
+    "lost": 7849,
+    "lost_pct": 53.3,
+    "avg_ret": 0.61,
+    "big_wins": 575
+   },
+   "rank_corr_first18": 0.004,
+   "lost_gap_first18": -0.2,
+   "rank_corr_last18": 0.0,
+   "lost_gap_last18": -1.3,
+   "rank_corr_all": 0.002,
+   "lost_gap_all": -0.8
+  },
+  "d_delta_60": {
+   "n": 44171,
+   "cut_low": -0.004979821186150541,
+   "cut_high": 0.008852262349033274,
+   "median_losers": 0.002505325161160754,
+   "median_winners": 0.002076238859897661,
+   "low": {
+    "n": 14722,
+    "lost": 7959,
+    "lost_pct": 54.1,
+    "avg_ret": 0.71,
+    "big_wins": 523
+   },
+   "mid": {
+    "n": 14727,
+    "lost": 8130,
+    "lost_pct": 55.2,
+    "avg_ret": 0.19,
+    "big_wins": 223
+   },
+   "high": {
+    "n": 14722,
+    "lost": 7920,
+    "lost_pct": 53.8,
+    "avg_ret": 1.01,
+    "big_wins": 746
+   },
+   "rank_corr_first18": 0.007,
+   "lost_gap_first18": -1.9,
+   "rank_corr_last18": -0.022,
+   "lost_gap_last18": 1.1,
+   "rank_corr_all": -0.009,
+   "lost_gap_all": -0.3
+  },
+  "d_gamma_pct_60": {
+   "n": 44171,
+   "cut_low": -0.393017780410132,
+   "cut_high": 0.3751682643113652,
+   "median_losers": 0.01695634944074431,
+   "median_winners": -0.003093086552613533,
+   "low": {
+    "n": 14726,
+    "lost": 7824,
+    "lost_pct": 53.1,
+    "avg_ret": 0.88,
+    "big_wins": 730
+   },
+   "mid": {
+    "n": 14725,
+    "lost": 8131,
+    "lost_pct": 55.2,
+    "avg_ret": 0.31,
+    "big_wins": 256
+   },
+   "high": {
+    "n": 14720,
+    "lost": 8054,
+    "lost_pct": 54.7,
+    "avg_ret": 0.72,
+    "big_wins": 506
+   },
+   "rank_corr_first18": -0.031,
+   "lost_gap_first18": 4.2,
+   "rank_corr_last18": 0.02,
+   "lost_gap_last18": -0.8,
+   "rank_corr_all": -0.005,
+   "lost_gap_all": 1.6
+  },
+  "d_theta_pct_60": {
+   "n": 44171,
+   "cut_low": -0.44183460374261674,
+   "cut_high": 0.2854675370748817,
+   "median_losers": -0.0930730161493587,
+   "median_winners": -0.054146494396184464,
+   "low": {
+    "n": 14722,
+    "lost": 8065,
+    "lost_pct": 54.8,
+    "avg_ret": 0.78,
+    "big_wins": 622
+   },
+   "mid": {
+    "n": 14727,
+    "lost": 8136,
+    "lost_pct": 55.2,
+    "avg_ret": 0.42,
+    "big_wins": 375
+   },
+   "high": {
+    "n": 14722,
+    "lost": 7808,
+    "lost_pct": 53.0,
+    "avg_ret": 0.71,
+    "big_wins": 495
+   },
+   "rank_corr_first18": 0.005,
+   "lost_gap_first18": -0.2,
+   "rank_corr_last18": 0.026,
+   "lost_gap_last18": -3.0,
+   "rank_corr_all": 0.016,
+   "lost_gap_all": -1.7
+  },
+  "d_prem_pct_60": {
+   "n": 44171,
+   "cut_low": -1.5475004506614654,
+   "cut_high": 2.5869676879898273,
+   "median_losers": 0.6670045901572941,
+   "median_winners": 0.5421695939029636,
+   "low": {
+    "n": 14723,
+    "lost": 7939,
+    "lost_pct": 53.9,
+    "avg_ret": 0.67,
+    "big_wins": 492
+   },
+   "mid": {
+    "n": 14726,
+    "lost": 8187,
+    "lost_pct": 55.6,
+    "avg_ret": 0.16,
+    "big_wins": 221
+   },
+   "high": {
+    "n": 14722,
+    "lost": 7883,
+    "lost_pct": 53.5,
+    "avg_ret": 1.08,
+    "big_wins": 779
+   },
+   "rank_corr_first18": 0.01,
+   "lost_gap_first18": -1.5,
+   "rank_corr_last18": -0.019,
+   "lost_gap_last18": 0.4,
+   "rank_corr_all": -0.006,
+   "lost_gap_all": -0.4
+  },
+  "d_fut_60": {
+   "n": 44171,
+   "cut_low": -4.20001220703125,
+   "cut_high": 6.825000762939453,
+   "median_losers": 2.049997329711914,
+   "median_winners": 1.6624975204467773,
+   "low": {
+    "n": 14724,
+    "lost": 7927,
+    "lost_pct": 53.8,
+    "avg_ret": 0.74,
+    "big_wins": 491
+   },
+   "mid": {
+    "n": 14728,
+    "lost": 8200,
+    "lost_pct": 55.7,
+    "avg_ret": 0.26,
+    "big_wins": 388
+   },
+   "high": {
+    "n": 14719,
+    "lost": 7882,
+    "lost_pct": 53.5,
+    "avg_ret": 0.91,
+    "big_wins": 613
+   },
+   "rank_corr_first18": 0.0,
+   "lost_gap_first18": -1.5,
+   "rank_corr_last18": -0.016,
+   "lost_gap_last18": 0.5,
+   "rank_corr_all": -0.009,
+   "lost_gap_all": -0.3
+  },
+  "iv_push_pct_60": {
+   "n": 44171,
+   "cut_low": -0.22669444571126635,
+   "cut_high": 0.21124819293569222,
+   "median_losers": -0.0190294556058829,
+   "median_winners": -0.008618805476614942,
+   "low": {
+    "n": 14722,
+    "lost": 8109,
+    "lost_pct": 55.1,
+    "avg_ret": 0.83,
+    "big_wins": 550
+   },
+   "mid": {
+    "n": 14727,
+    "lost": 7993,
+    "lost_pct": 54.3,
+    "avg_ret": 0.45,
+    "big_wins": 340
+   },
+   "high": {
+    "n": 14722,
+    "lost": 7907,
+    "lost_pct": 53.7,
+    "avg_ret": 0.63,
+    "big_wins": 602
+   },
+   "rank_corr_first18": 0.017,
+   "lost_gap_first18": -2.8,
+   "rank_corr_last18": -0.006,
+   "lost_gap_last18": -0.1,
+   "rank_corr_all": 0.005,
+   "lost_gap_all": -1.4
+  },
+  "d_skew_60": {
+   "n": 44171,
+   "cut_low": -0.037968230050414165,
+   "cut_high": 0.03471151852612329,
+   "median_losers": -0.0038287457173269424,
+   "median_winners": 0.0019151141780110459,
+   "low": {
+    "n": 14725,
+    "lost": 8333,
+    "lost_pct": 56.6,
+    "avg_ret": 0.37,
+    "big_wins": 542
+   },
+   "mid": {
+    "n": 14724,
+    "lost": 7935,
+    "lost_pct": 53.9,
+    "avg_ret": 0.6,
+    "big_wins": 305
+   },
+   "high": {
+    "n": 14722,
+    "lost": 7741,
+    "lost_pct": 52.6,
+    "avg_ret": 0.93,
+    "big_wins": 645
+   },
+   "rank_corr_first18": 0.042,
+   "lost_gap_first18": -3.6,
+   "rank_corr_last18": 0.027,
+   "lost_gap_last18": -4.3,
+   "rank_corr_all": 0.035,
+   "lost_gap_all": -4.0
+  },
+  "d_iv_300": {
+   "n": 44164,
+   "cut_low": -0.10126754693159278,
+   "cut_high": 0.054775284240841375,
+   "median_losers": -0.024662017723244,
+   "median_winners": -0.02675237507059891,
+   "low": {
+    "n": 14720,
+    "lost": 7816,
+    "lost_pct": 53.1,
+    "avg_ret": 1.03,
+    "big_wins": 568
+   },
+   "mid": {
+    "n": 14724,
+    "lost": 8169,
+    "lost_pct": 55.5,
+    "avg_ret": 0.17,
+    "big_wins": 277
+   },
+   "high": {
+    "n": 14720,
+    "lost": 8021,
+    "lost_pct": 54.5,
+    "avg_ret": 0.71,
+    "big_wins": 647
+   },
+   "rank_corr_first18": -0.021,
+   "lost_gap_first18": 2.0,
+   "rank_corr_last18": -0.021,
+   "lost_gap_last18": 0.7,
+   "rank_corr_all": -0.021,
+   "lost_gap_all": 1.4
+  },
+  "d_delta_300": {
+   "n": 44164,
+   "cut_low": -0.005186084634960594,
+   "cut_high": 0.024459446509702602,
+   "median_losers": 0.012044138465611531,
+   "median_winners": 0.00897714116129178,
+   "low": {
+    "n": 14720,
+    "lost": 7569,
+    "lost_pct": 51.4,
+    "avg_ret": 0.82,
+    "big_wins": 434
+   },
+   "mid": {
+    "n": 14724,
+    "lost": 8255,
+    "lost_pct": 56.1,
+    "avg_ret": 0.07,
+    "big_wins": 239
+   },
+   "high": {
+    "n": 14720,
+    "lost": 8182,
+    "lost_pct": 55.6,
+    "avg_ret": 1.02,
+    "big_wins": 819
+   },
+   "rank_corr_first18": -0.032,
+   "lost_gap_first18": 3.7,
+   "rank_corr_last18": -0.056,
+   "lost_gap_last18": 4.4,
+   "rank_corr_all": -0.045,
+   "lost_gap_all": 4.2
+  },
+  "d_gamma_pct_300": {
+   "n": 44164,
+   "cut_low": -0.6766530196630436,
+   "cut_high": 0.7490220681986015,
+   "median_losers": 0.05616632976714886,
+   "median_winners": 0.13309797362790476,
+   "low": {
+    "n": 14720,
+    "lost": 8152,
+    "lost_pct": 55.4,
+    "avg_ret": 0.81,
+    "big_wins": 758
+   },
+   "mid": {
+    "n": 14742,
+    "lost": 8185,
+    "lost_pct": 55.5,
+    "avg_ret": 0.23,
+    "big_wins": 256
+   },
+   "high": {
+    "n": 14702,
+    "lost": 7669,
+    "lost_pct": 52.2,
+    "avg_ret": 0.87,
+    "big_wins": 478
+   },
+   "rank_corr_first18": 0.01,
+   "lost_gap_first18": -2.1,
+   "rank_corr_last18": 0.035,
+   "lost_gap_last18": -3.9,
+   "rank_corr_all": 0.024,
+   "lost_gap_all": -3.2
+  },
+  "d_theta_pct_300": {
+   "n": 44164,
+   "cut_low": -0.8600694395599517,
+   "cut_high": 0.40959201867247774,
+   "median_losers": -0.24507243885978358,
+   "median_winners": -0.1680601189476938,
+   "low": {
+    "n": 14721,
+    "lost": 8276,
+    "lost_pct": 56.2,
+    "avg_ret": 0.62,
+    "big_wins": 595
+   },
+   "mid": {
+    "n": 14724,
+    "lost": 7872,
+    "lost_pct": 53.5,
+    "avg_ret": 0.99,
+    "big_wins": 460
+   },
+   "high": {
+    "n": 14719,
+    "lost": 7858,
+    "lost_pct": 53.4,
+    "avg_ret": 0.3,
+    "big_wins": 437
+   },
+   "rank_corr_first18": -0.002,
+   "lost_gap_first18": -1.3,
+   "rank_corr_last18": 0.034,
+   "lost_gap_last18": -4.1,
+   "rank_corr_all": 0.017,
+   "lost_gap_all": -2.8
+  },
+  "d_prem_pct_300": {
+   "n": 44164,
+   "cut_low": -1.8480512584442288,
+   "cut_high": 7.317639207763079,
+   "median_losers": 3.2540931522974104,
+   "median_winners": 2.398934198358993,
+   "low": {
+    "n": 14720,
+    "lost": 7549,
+    "lost_pct": 51.3,
+    "avg_ret": 0.74,
+    "big_wins": 417
+   },
+   "mid": {
+    "n": 14724,
+    "lost": 8321,
+    "lost_pct": 56.5,
+    "avg_ret": 0.14,
+    "big_wins": 226
+   },
+   "high": {
+    "n": 14720,
+    "lost": 8136,
+    "lost_pct": 55.3,
+    "avg_ret": 1.03,
+    "big_wins": 849
+   },
+   "rank_corr_first18": -0.035,
+   "lost_gap_first18": 3.4,
+   "rank_corr_last18": -0.052,
+   "lost_gap_last18": 4.2,
+   "rank_corr_all": -0.044,
+   "lost_gap_all": 4.0
+  },
+  "d_fut_300": {
+   "n": 44164,
+   "cut_low": -4.887503464317322,
+   "cut_high": 17.355897198772464,
+   "median_losers": 9.368741989135742,
+   "median_winners": 7.275001525878906,
+   "low": {
+    "n": 14720,
+    "lost": 7532,
+    "lost_pct": 51.2,
+    "avg_ret": 0.85,
+    "big_wins": 436
+   },
+   "mid": {
+    "n": 14724,
+    "lost": 8118,
+    "lost_pct": 55.1,
+    "avg_ret": 0.73,
+    "big_wins": 491
+   },
+   "high": {
+    "n": 14720,
+    "lost": 8356,
+    "lost_pct": 56.8,
+    "avg_ret": 0.33,
+    "big_wins": 565
+   },
+   "rank_corr_first18": -0.045,
+   "lost_gap_first18": 5.2,
+   "rank_corr_last18": -0.05,
+   "lost_gap_last18": 5.7,
+   "rank_corr_all": -0.049,
+   "lost_gap_all": 5.6
+  },
+  "iv_push_pct_300": {
+   "n": 44164,
+   "cut_low": -0.4367516283905744,
+   "cut_high": 0.3387884161335598,
+   "median_losers": -0.059030620608311934,
+   "median_winners": -0.08686281244291738,
+   "low": {
+    "n": 14739,
+    "lost": 7796,
+    "lost_pct": 52.9,
+    "avg_ret": 1.11,
+    "big_wins": 520
+   },
+   "mid": {
+    "n": 14706,
+    "lost": 8072,
+    "lost_pct": 54.9,
+    "avg_ret": 0.22,
+    "big_wins": 325
+   },
+   "high": {
+    "n": 14719,
+    "lost": 8138,
+    "lost_pct": 55.3,
+    "avg_ret": 0.57,
+    "big_wins": 647
+   },
+   "rank_corr_first18": -0.035,
+   "lost_gap_first18": 2.9,
+   "rank_corr_last18": -0.026,
+   "lost_gap_last18": 1.7,
+   "rank_corr_all": -0.03,
+   "lost_gap_all": 2.4
+  },
+  "d_skew_300": {
+   "n": 44164,
+   "cut_low": -0.03731796685838562,
+   "cut_high": 0.038530197016697715,
+   "median_losers": -0.0010182486444049177,
+   "median_winners": 0.0028292061592702367,
+   "low": {
+    "n": 14721,
+    "lost": 8130,
+    "lost_pct": 55.2,
+    "avg_ret": 0.48,
+    "big_wins": 507
+   },
+   "mid": {
+    "n": 14723,
+    "lost": 7926,
+    "lost_pct": 53.8,
+    "avg_ret": 0.75,
+    "big_wins": 336
+   },
+   "high": {
+    "n": 14720,
+    "lost": 7950,
+    "lost_pct": 54.0,
+    "avg_ret": 0.69,
+    "big_wins": 649
+   },
+   "rank_corr_first18": 0.01,
+   "lost_gap_first18": 0.7,
+   "rank_corr_last18": 0.025,
+   "lost_gap_last18": -3.1,
+   "rank_corr_all": 0.017,
+   "lost_gap_all": -1.2
+  },
+  "d_iv_900": {
+   "n": 43199,
+   "cut_low": -0.19613743430688385,
+   "cut_high": 0.04049882724416198,
+   "median_losers": -0.08372775545683608,
+   "median_winners": -0.08501667317204475,
+   "low": {
+    "n": 14398,
+    "lost": 7894,
+    "lost_pct": 54.8,
+    "avg_ret": 0.52,
+    "big_wins": 470
+   },
+   "mid": {
+    "n": 14414,
+    "lost": 7984,
+    "lost_pct": 55.4,
+    "avg_ret": 0.27,
+    "big_wins": 329
+   },
+   "high": {
+    "n": 14387,
+    "lost": 7758,
+    "lost_pct": 53.9,
+    "avg_ret": 0.95,
+    "big_wins": 642
+   },
+   "rank_corr_first18": 0.027,
+   "lost_gap_first18": -2.4,
+   "rank_corr_last18": -0.012,
+   "lost_gap_last18": 0.2,
+   "rank_corr_all": 0.006,
+   "lost_gap_all": -0.9
+  },
+  "d_delta_900": {
+   "n": 43199,
+   "cut_low": -0.002711693512196578,
+   "cut_high": 0.036244267134065866,
+   "median_losers": 0.016579513717598582,
+   "median_winners": 0.01385386744246353,
+   "low": {
+    "n": 14412,
+    "lost": 7711,
+    "lost_pct": 53.5,
+    "avg_ret": 0.14,
+    "big_wins": 299
+   },
+   "mid": {
+    "n": 14390,
+    "lost": 7796,
+    "lost_pct": 54.2,
+    "avg_ret": 1.05,
+    "big_wins": 498
+   },
+   "high": {
+    "n": 14397,
+    "lost": 8129,
+    "lost_pct": 56.5,
+    "avg_ret": 0.55,
+    "big_wins": 644
+   },
+   "rank_corr_first18": -0.003,
+   "lost_gap_first18": 0.7,
+   "rank_corr_last18": -0.058,
+   "lost_gap_last18": 4.9,
+   "rank_corr_all": -0.033,
+   "lost_gap_all": 3.0
+  },
+  "d_gamma_pct_900": {
+   "n": 43199,
+   "cut_low": -0.19355031403480005,
+   "cut_high": 1.7010847356888956,
+   "median_losers": 0.648907310662783,
+   "median_winners": 0.8253508005912069,
+   "low": {
+    "n": 14398,
+    "lost": 8162,
+    "lost_pct": 56.7,
+    "avg_ret": 0.38,
+    "big_wins": 507
+   },
+   "mid": {
+    "n": 14403,
+    "lost": 7873,
+    "lost_pct": 54.7,
+    "avg_ret": 0.56,
+    "big_wins": 379
+   },
+   "high": {
+    "n": 14398,
+    "lost": 7601,
+    "lost_pct": 52.8,
+    "avg_ret": 0.8,
+    "big_wins": 555
+   },
+   "rank_corr_first18": 0.006,
+   "lost_gap_first18": -2.3,
+   "rank_corr_last18": 0.042,
+   "lost_gap_last18": -5.1,
+   "rank_corr_all": 0.026,
+   "lost_gap_all": -3.9
+  },
+  "d_theta_pct_900": {
+   "n": 43199,
+   "cut_low": -1.1586373194124366,
+   "cut_high": 0.7158989812301231,
+   "median_losers": -0.32792251498754976,
+   "median_winners": -0.24055339262488706,
+   "low": {
+    "n": 14401,
+    "lost": 8067,
+    "lost_pct": 56.0,
+    "avg_ret": 0.69,
+    "big_wins": 484
+   },
+   "mid": {
+    "n": 14412,
+    "lost": 7855,
+    "lost_pct": 54.5,
+    "avg_ret": 0.37,
+    "big_wins": 367
+   },
+   "high": {
+    "n": 14386,
+    "lost": 7714,
+    "lost_pct": 53.6,
+    "avg_ret": 0.69,
+    "big_wins": 590
+   },
+   "rank_corr_first18": 0.016,
+   "lost_gap_first18": -1.7,
+   "rank_corr_last18": 0.008,
+   "lost_gap_last18": -3.1,
+   "rank_corr_all": 0.012,
+   "lost_gap_all": -2.4
+  },
+  "d_prem_pct_900": {
+   "n": 43199,
+   "cut_low": -2.0945918452632273,
+   "cut_high": 9.421372592165156,
+   "median_losers": 3.809523809523818,
+   "median_winners": 2.620942331079945,
+   "low": {
+    "n": 14399,
+    "lost": 7618,
+    "lost_pct": 52.9,
+    "avg_ret": 0.39,
+    "big_wins": 362
+   },
+   "mid": {
+    "n": 14409,
+    "lost": 7935,
+    "lost_pct": 55.1,
+    "avg_ret": 0.77,
+    "big_wins": 486
+   },
+   "high": {
+    "n": 14391,
+    "lost": 8083,
+    "lost_pct": 56.2,
+    "avg_ret": 0.58,
+    "big_wins": 593
+   },
+   "rank_corr_first18": -0.003,
+   "lost_gap_first18": 1.6,
+   "rank_corr_last18": -0.052,
+   "lost_gap_last18": 4.6,
+   "rank_corr_all": -0.03,
+   "lost_gap_all": 3.3
+  },
+  "d_fut_900": {
+   "n": 43199,
+   "cut_low": -3.424996032333374,
+   "cut_high": 24.92499153022766,
+   "median_losers": 11.56250011920929,
+   "median_winners": 9.474994659423828,
+   "low": {
+    "n": 14398,
+    "lost": 7712,
+    "lost_pct": 53.6,
+    "avg_ret": 0.16,
+    "big_wins": 282
+   },
+   "mid": {
+    "n": 14403,
+    "lost": 7850,
+    "lost_pct": 54.5,
+    "avg_ret": 1.02,
+    "big_wins": 637
+   },
+   "high": {
+    "n": 14398,
+    "lost": 8074,
+    "lost_pct": 56.1,
+    "avg_ret": 0.56,
+    "big_wins": 522
+   },
+   "rank_corr_first18": -0.004,
+   "lost_gap_first18": 0.5,
+   "rank_corr_last18": -0.038,
+   "lost_gap_last18": 4.3,
+   "rank_corr_all": -0.022,
+   "lost_gap_all": 2.5
+  },
+  "iv_push_pct_900": {
+   "n": 43199,
+   "cut_low": -1.064619555637067,
+   "cut_high": 0.17517125594761307,
+   "median_losers": -0.45708864526777954,
+   "median_winners": -0.5042222192975878,
+   "low": {
+    "n": 14398,
+    "lost": 7931,
+    "lost_pct": 55.1,
+    "avg_ret": 0.58,
+    "big_wins": 560
+   },
+   "mid": {
+    "n": 14406,
+    "lost": 7822,
+    "lost_pct": 54.3,
+    "avg_ret": 0.54,
+    "big_wins": 396
+   },
+   "high": {
+    "n": 14395,
+    "lost": 7883,
+    "lost_pct": 54.8,
+    "avg_ret": 0.63,
+    "big_wins": 485
+   },
+   "rank_corr_first18": 0.002,
+   "lost_gap_first18": -0.7,
+   "rank_corr_last18": -0.0,
+   "lost_gap_last18": -0.1,
+   "rank_corr_all": 0.001,
+   "lost_gap_all": -0.3
+  },
+  "d_skew_900": {
+   "n": 43199,
+   "cut_low": -0.039035681298404956,
+   "cut_high": 0.03784950890667882,
+   "median_losers": -0.0009748270515474999,
+   "median_winners": -3.940446730021918e-06,
+   "low": {
+    "n": 14411,
+    "lost": 7998,
+    "lost_pct": 55.5,
+    "avg_ret": 0.38,
+    "big_wins": 460
+   },
+   "mid": {
+    "n": 14407,
+    "lost": 7957,
+    "lost_pct": 55.2,
+    "avg_ret": 0.34,
+    "big_wins": 365
+   },
+   "high": {
+    "n": 14381,
+    "lost": 7681,
+    "lost_pct": 53.4,
+    "avg_ret": 1.03,
+    "big_wins": 616
+   },
+   "rank_corr_first18": 0.018,
+   "lost_gap_first18": -2.8,
+   "rank_corr_last18": 0.009,
+   "lost_gap_last18": -1.6,
+   "rank_corr_all": 0.013,
+   "lost_gap_all": -2.1
+  }
+ },
+ "by_book": {
+  "ts_c20_9y": {
+   "delta": {
+    "n": 129,
+    "cut_low": 0.5563472029146752,
+    "cut_high": 0.630548552425118,
+    "median_losers": 0.5794797878657775,
+    "median_winners": 0.5766159090588704,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 4.7,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 5.86,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.48,
+     "big_wins": 9
+    },
+    "rank_corr_first18": -0.127,
+    "lost_gap_first18": -0.3,
+    "rank_corr_last18": 0.003,
+    "lost_gap_last18": -4.5,
+    "rank_corr_all": -0.05,
+    "lost_gap_all": -2.3
+   },
+   "gamma": {
+    "n": 129,
+    "cut_low": 0.0010426213250402162,
+    "cut_high": 0.0022454094687412514,
+    "median_losers": 0.0015768220435919572,
+    "median_winners": 0.0015219041010178075,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 1.88,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 4.6,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 9.56,
+     "big_wins": 12
+    },
+    "rank_corr_first18": 0.062,
+    "lost_gap_first18": -20.6,
+    "rank_corr_last18": -0.035,
+    "lost_gap_last18": 1.7,
+    "rank_corr_all": 0.013,
+    "lost_gap_all": -7.0
+   },
+   "theta": {
+    "n": 129,
+    "cut_low": -0.43975278448783944,
+    "cut_high": -0.050755649576248625,
+    "median_losers": -0.30533804098708295,
+    "median_winners": -0.32556059827250333,
+    "low": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 6.3,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 17,
+     "lost_pct": 39.5,
+     "avg_ret": 7.95,
+     "big_wins": 8
+    },
+    "high": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 1.78,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.073,
+    "lost_gap_first18": -5.5,
+    "rank_corr_last18": 0.034,
+    "lost_gap_last18": 4.5,
+    "rank_corr_all": -0.03,
+    "lost_gap_all": 0.0
+   },
+   "vega": {
+    "n": 129,
+    "cut_low": 2.118917085848038,
+    "cut_high": 10.54623981927235,
+    "median_losers": 2.477671710029851,
+    "median_winners": 2.6059849623975087,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 10.93,
+     "big_wins": 13
+    },
+    "mid": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 4.94,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 0.16,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.1,
+    "lost_gap_first18": 27.2,
+    "rank_corr_last18": 0.035,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": -0.032,
+    "lost_gap_all": 11.6
+   },
+   "iv": {
+    "n": 129,
+    "cut_low": 16.300848081448905,
+    "cut_high": 27.546225504753494,
+    "median_losers": 22.175440794348,
+    "median_winners": 23.92570650252321,
+    "low": {
+     "n": 43,
+     "lost": 25,
+     "lost_pct": 58.1,
+     "avg_ret": 0.84,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 8.03,
+     "big_wins": 9
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 7.16,
+     "big_wins": 9
+    },
+    "rank_corr_first18": 0.044,
+    "lost_gap_first18": -13.1,
+    "rank_corr_last18": 0.01,
+    "lost_gap_last18": -14.6,
+    "rank_corr_all": 0.034,
+    "lost_gap_all": -14.0
+   },
+   "premium": {
+    "n": 129,
+    "cut_low": 99.12672049560547,
+    "cut_high": 175.92724051513673,
+    "median_losers": 136.9250030517578,
+    "median_winners": 130.6875,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 8.41,
+     "big_wins": 11
+    },
+    "mid": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 7.59,
+     "big_wins": 7
+    },
+    "high": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 0.03,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.079,
+    "lost_gap_first18": 20.6,
+    "rank_corr_last18": 0.035,
+    "lost_gap_last18": 3.3,
+    "rank_corr_all": -0.022,
+    "lost_gap_all": 9.3
+   },
+   "spread_pct": {
+    "n": 129,
+    "cut_low": 0.2073931213616206,
+    "cut_high": 0.2429961428142331,
+    "median_losers": 0.2214277065567223,
+    "median_winners": 0.22844224648193273,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 4.12,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 2.25,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 17,
+     "lost_pct": 39.5,
+     "avg_ret": 9.65,
+     "big_wins": 10
+    },
+    "rank_corr_first18": 0.196,
+    "lost_gap_first18": -35.8,
+    "rank_corr_last18": -0.157,
+    "lost_gap_last18": 13.5,
+    "rank_corr_all": 0.014,
+    "lost_gap_all": -11.6
+   },
+   "dte": {
+    "n": 129,
+    "cut_low": 0.1932971111111111,
+    "cut_high": 4.174797592592592,
+    "median_losers": 0.2521527777777778,
+    "median_winners": 0.25313078703703706,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 9.29,
+     "big_wins": 12
+    },
+    "mid": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 4.99,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 1.76,
+     "big_wins": 3
+    },
+    "rank_corr_first18": -0.086,
+    "lost_gap_first18": 21.1,
+    "rank_corr_last18": 0.038,
+    "lost_gap_last18": 0.2,
+    "rank_corr_all": -0.022,
+    "lost_gap_all": 9.3
+   },
+   "theta_pct_min": {
+    "n": 129,
+    "cut_low": -0.44688251742796026,
+    "cut_high": -0.027335277876921363,
+    "median_losers": -0.2774204598344013,
+    "median_winners": -0.31860145765186265,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 9.54,
+     "big_wins": 12
+    },
+    "mid": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.8,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 0.69,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.109,
+    "lost_gap_first18": 16.1,
+    "rank_corr_last18": 0.03,
+    "lost_gap_last18": -4.2,
+    "rank_corr_all": -0.037,
+    "lost_gap_all": 4.7
+   },
+   "gamma_pct": {
+    "n": 129,
+    "cut_low": 4.618159744100147,
+    "cut_high": 8.903705856435302,
+    "median_losers": 6.593338081451502,
+    "median_winners": 6.5129618511548415,
+    "low": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 1.74,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 4.54,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 9.75,
+     "big_wins": 12
+    },
+    "rank_corr_first18": 0.056,
+    "lost_gap_first18": -20.8,
+    "rank_corr_last18": -0.041,
+    "lost_gap_last18": -2.6,
+    "rank_corr_all": -0.0,
+    "lost_gap_all": -9.3
+   },
+   "breakeven_pts_min": {
+    "n": 129,
+    "cut_low": 0.09354315608730804,
+    "cut_high": 0.6772991673299315,
+    "median_losers": 0.48803947435545625,
+    "median_winners": 0.5183828684832997,
+    "low": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 1.25,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 43,
+     "lost": 17,
+     "lost_pct": 39.5,
+     "avg_ret": 8.02,
+     "big_wins": 8
+    },
+    "high": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 6.75,
+     "big_wins": 10
+    },
+    "rank_corr_first18": 0.08,
+    "lost_gap_first18": -1.9,
+    "rank_corr_last18": -0.031,
+    "lost_gap_last18": -7.1,
+    "rank_corr_all": 0.027,
+    "lost_gap_all": -4.7
+   },
+   "skew_iv": {
+    "n": 129,
+    "cut_low": -0.04728497049479807,
+    "cut_high": 0.03431919591507536,
+    "median_losers": -0.00374438853236736,
+    "median_winners": -0.015024282240916342,
+    "low": {
+     "n": 43,
+     "lost": 17,
+     "lost_pct": 39.5,
+     "avg_ret": 9.13,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 43,
+     "lost": 26,
+     "lost_pct": 60.5,
+     "avg_ret": -0.56,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 7.46,
+     "big_wins": 8
+    },
+    "rank_corr_first18": 0.003,
+    "lost_gap_first18": 1.9,
+    "rank_corr_last18": -0.058,
+    "lost_gap_last18": 12.5,
+    "rank_corr_all": -0.023,
+    "lost_gap_all": 7.0
+   },
+   "d_iv_10": {
+    "n": 129,
+    "cut_low": -0.03615786564768963,
+    "cut_high": 0.0735474692214174,
+    "median_losers": 0.010450873741324473,
+    "median_winners": 0.014812954538227785,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 8.03,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 2.14,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.86,
+     "big_wins": 7
+    },
+    "rank_corr_first18": 0.109,
+    "lost_gap_first18": -19.4,
+    "rank_corr_last18": -0.035,
+    "lost_gap_last18": 13.9,
+    "rank_corr_all": 0.037,
+    "lost_gap_all": -2.3
+   },
+   "d_delta_10": {
+    "n": 129,
+    "cut_low": 0.005108735702067463,
+    "cut_high": 0.012592624800187921,
+    "median_losers": 0.007773362072633683,
+    "median_winners": 0.008896918483399796,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 4.93,
+     "big_wins": 6
+    },
+    "mid": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 3.38,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 7.72,
+     "big_wins": 10
+    },
+    "rank_corr_first18": -0.024,
+    "lost_gap_first18": 5.7,
+    "rank_corr_last18": -0.096,
+    "lost_gap_last18": 1.0,
+    "rank_corr_all": -0.069,
+    "lost_gap_all": 4.7
+   },
+   "d_gamma_pct_10": {
+    "n": 129,
+    "cut_low": -1.087665550243259,
+    "cut_high": -0.1479159230569194,
+    "median_losers": -0.49188360431469125,
+    "median_winners": -0.5126066946417207,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 8.29,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 1.21,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 6.54,
+     "big_wins": 7
+    },
+    "rank_corr_first18": -0.001,
+    "lost_gap_first18": 20.6,
+    "rank_corr_last18": 0.014,
+    "lost_gap_last18": 2.4,
+    "rank_corr_all": 0.001,
+    "lost_gap_all": 9.3
+   },
+   "d_theta_pct_10": {
+    "n": 129,
+    "cut_low": -0.5952334924386942,
+    "cut_high": 0.026073171916683756,
+    "median_losers": -0.255655969993418,
+    "median_winners": -0.20000158084632624,
+    "low": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 7.22,
+     "big_wins": 11
+    },
+    "mid": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 3.31,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 5.5,
+     "big_wins": 5
+    },
+    "rank_corr_first18": 0.164,
+    "lost_gap_first18": -20.3,
+    "rank_corr_last18": 0.04,
+    "lost_gap_last18": 4.2,
+    "rank_corr_all": 0.105,
+    "lost_gap_all": -7.0
+   },
+   "d_prem_pct_10": {
+    "n": 129,
+    "cut_low": 1.566885030506579,
+    "cut_high": 3.9799794041631666,
+    "median_losers": 2.404396543735876,
+    "median_winners": 2.4408316973404176,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 4.98,
+     "big_wins": 6
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 2.47,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 8.58,
+     "big_wins": 10
+    },
+    "rank_corr_first18": 0.042,
+    "lost_gap_first18": -8.0,
+    "rank_corr_last18": -0.091,
+    "lost_gap_last18": 0.5,
+    "rank_corr_all": -0.033,
+    "lost_gap_all": -2.3
+   },
+   "d_fut_10": {
+    "n": 129,
+    "cut_low": 4.195473217773437,
+    "cut_high": 7.321430603027345,
+    "median_losers": 5.562511444091797,
+    "median_winners": 5.593746185302734,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 4.75,
+     "big_wins": 6
+    },
+    "mid": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 3.57,
+     "big_wins": 7
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 7.71,
+     "big_wins": 7
+    },
+    "rank_corr_first18": -0.015,
+    "lost_gap_first18": 14.6,
+    "rank_corr_last18": 0.03,
+    "lost_gap_last18": -17.9,
+    "rank_corr_all": 0.002,
+    "lost_gap_all": -2.3
+   },
+   "iv_push_pct_10": {
+    "n": 129,
+    "cut_low": -0.10135507399139257,
+    "cut_high": 0.2965090102181738,
+    "median_losers": 0.06490324071676175,
+    "median_winners": 0.07920688062149928,
+    "low": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 8.24,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 3.37,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 4.42,
+     "big_wins": 6
+    },
+    "rank_corr_first18": 0.1,
+    "lost_gap_first18": -25.6,
+    "rank_corr_last18": -0.055,
+    "lost_gap_last18": 12.7,
+    "rank_corr_all": 0.019,
+    "lost_gap_all": -4.7
+   },
+   "d_skew_10": {
+    "n": 129,
+    "cut_low": -0.056667685489391384,
+    "cut_high": 0.06482334559404397,
+    "median_losers": 0.008649253064063611,
+    "median_winners": -0.0017235894946412977,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 9.13,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": -0.72,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 7.62,
+     "big_wins": 9
+    },
+    "rank_corr_first18": 0.054,
+    "lost_gap_first18": -11.1,
+    "rank_corr_last18": 0.008,
+    "lost_gap_last18": 13.1,
+    "rank_corr_all": 0.031,
+    "lost_gap_all": 2.3
+   },
+   "d_iv_30": {
+    "n": 129,
+    "cut_low": -0.016033711518449293,
+    "cut_high": 0.09195466538771985,
+    "median_losers": 0.026227177751703135,
+    "median_winners": 0.028289813187364066,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 6.14,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 0.87,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 9.02,
+     "big_wins": 9
+    },
+    "rank_corr_first18": 0.084,
+    "lost_gap_first18": -35.6,
+    "rank_corr_last18": -0.063,
+    "lost_gap_last18": 13.3,
+    "rank_corr_all": 0.007,
+    "lost_gap_all": -9.3
+   },
+   "d_delta_30": {
+    "n": 129,
+    "cut_low": 0.004943199996878028,
+    "cut_high": 0.02015869559326631,
+    "median_losers": 0.007783483517537104,
+    "median_winners": 0.008228111147429717,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 2.23,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 8.2,
+     "big_wins": 7
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.61,
+     "big_wins": 9
+    },
+    "rank_corr_first18": 0.046,
+    "lost_gap_first18": -7.8,
+    "rank_corr_last18": -0.048,
+    "lost_gap_last18": 13.6,
+    "rank_corr_all": -0.02,
+    "lost_gap_all": 4.7
+   },
+   "d_gamma_pct_30": {
+    "n": 129,
+    "cut_low": -1.9130829562158127,
+    "cut_high": -0.2716379578523648,
+    "median_losers": -0.5377060913411613,
+    "median_winners": -0.5004967545043648,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 9.19,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 25,
+     "lost_pct": 58.1,
+     "avg_ret": -0.78,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 7.62,
+     "big_wins": 8
+    },
+    "rank_corr_first18": -0.048,
+    "lost_gap_first18": 19.0,
+    "rank_corr_last18": 0.102,
+    "lost_gap_last18": -9.1,
+    "rank_corr_all": 0.037,
+    "lost_gap_all": 4.7
+   },
+   "d_theta_pct_30": {
+    "n": 129,
+    "cut_low": -1.049583397520748,
+    "cut_high": 0.0010621432399757153,
+    "median_losers": -0.4191902882820897,
+    "median_winners": -0.28171522053390685,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 4.88,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 6.66,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 4.5,
+     "big_wins": 5
+    },
+    "rank_corr_first18": 0.106,
+    "lost_gap_first18": -4.5,
+    "rank_corr_last18": 0.016,
+    "lost_gap_last18": 0.4,
+    "rank_corr_all": 0.059,
+    "lost_gap_all": -2.3
+   },
+   "d_prem_pct_30": {
+    "n": 129,
+    "cut_low": 1.544641604485591,
+    "cut_high": 6.591717452740156,
+    "median_losers": 2.5905219696244597,
+    "median_winners": 2.7019804983983597,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 1.89,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 10.02,
+     "big_wins": 9
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 4.12,
+     "big_wins": 7
+    },
+    "rank_corr_first18": 0.057,
+    "lost_gap_first18": -16.4,
+    "rank_corr_last18": -0.087,
+    "lost_gap_last18": 14.6,
+    "rank_corr_all": -0.029,
+    "lost_gap_all": 2.3
+   },
+   "d_fut_30": {
+    "n": 129,
+    "cut_low": 4.737492846679688,
+    "cut_high": 8.350957700347902,
+    "median_losers": 7.012504577636719,
+    "median_winners": 5.524993896484375,
+    "low": {
+     "n": 43,
+     "lost": 17,
+     "lost_pct": 39.5,
+     "avg_ret": 4.54,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 7.96,
+     "big_wins": 9
+    },
+    "high": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 3.53,
+     "big_wins": 6
+    },
+    "rank_corr_first18": 0.074,
+    "lost_gap_first18": -7.1,
+    "rank_corr_last18": -0.091,
+    "lost_gap_last18": 26.6,
+    "rank_corr_all": -0.038,
+    "lost_gap_all": 11.6
+   },
+   "iv_push_pct_30": {
+    "n": 129,
+    "cut_low": -0.03541298573374441,
+    "cut_high": 0.38157773893821734,
+    "median_losers": 0.16485612822016785,
+    "median_winners": 0.17194566817302964,
+    "low": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.97,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 4.49,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.57,
+     "big_wins": 7
+    },
+    "rank_corr_first18": 0.054,
+    "lost_gap_first18": -18.3,
+    "rank_corr_last18": -0.071,
+    "lost_gap_last18": 15.1,
+    "rank_corr_all": -0.023,
+    "lost_gap_all": 0.0
+   },
+   "d_skew_30": {
+    "n": 129,
+    "cut_low": -0.031099068148788392,
+    "cut_high": 0.10492814035215396,
+    "median_losers": 0.02798966581052942,
+    "median_winners": 0.011620258852074183,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 8.35,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 43,
+     "lost": 26,
+     "lost_pct": 60.5,
+     "avg_ret": -1.3,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 8.98,
+     "big_wins": 10
+    },
+    "rank_corr_first18": 0.046,
+    "lost_gap_first18": -6.7,
+    "rank_corr_last18": -0.037,
+    "lost_gap_last18": 8.5,
+    "rank_corr_all": -0.0,
+    "lost_gap_all": 2.3
+   },
+   "d_iv_60": {
+    "n": 129,
+    "cut_low": -0.049913417551934146,
+    "cut_high": 0.06598414465594378,
+    "median_losers": -0.010464303429891242,
+    "median_winners": 0.00580433026709376,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 12.85,
+     "big_wins": 14
+    },
+    "mid": {
+     "n": 43,
+     "lost": 26,
+     "lost_pct": 60.5,
+     "avg_ret": -2.73,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 5.91,
+     "big_wins": 6
+    },
+    "rank_corr_first18": 0.094,
+    "lost_gap_first18": -28.7,
+    "rank_corr_last18": -0.178,
+    "lost_gap_last18": 19.4,
+    "rank_corr_all": -0.062,
+    "lost_gap_all": -2.3
+   },
+   "d_delta_60": {
+    "n": 129,
+    "cut_low": 0.0024010031879471683,
+    "cut_high": 0.033269519963858574,
+    "median_losers": 0.013661038406519554,
+    "median_winners": 0.017454751209925956,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 5.41,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 43,
+     "lost": 25,
+     "lost_pct": 58.1,
+     "avg_ret": 1.52,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 9.11,
+     "big_wins": 10
+    },
+    "rank_corr_first18": -0.026,
+    "lost_gap_first18": -1.6,
+    "rank_corr_last18": -0.019,
+    "lost_gap_last18": 6.9,
+    "rank_corr_all": -0.025,
+    "lost_gap_all": 4.7
+   },
+   "d_gamma_pct_60": {
+    "n": 129,
+    "cut_low": -2.285527831864542,
+    "cut_high": 0.011562617798853082,
+    "median_losers": -0.47912504162876957,
+    "median_winners": -0.6401600445585631,
+    "low": {
+     "n": 43,
+     "lost": 16,
+     "lost_pct": 37.2,
+     "avg_ret": 8.17,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 27,
+     "lost_pct": 62.8,
+     "avg_ret": -0.56,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 8.41,
+     "big_wins": 8
+    },
+    "rank_corr_first18": 0.041,
+    "lost_gap_first18": 25.4,
+    "rank_corr_last18": 0.102,
+    "lost_gap_last18": -2.5,
+    "rank_corr_all": 0.069,
+    "lost_gap_all": 9.3
+   },
+   "d_theta_pct_60": {
+    "n": 129,
+    "cut_low": -1.5592541914355453,
+    "cut_high": -0.0461573060969058,
+    "median_losers": -0.5208002538292344,
+    "median_winners": -0.3368295388213538,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 8.73,
+     "big_wins": 11
+    },
+    "mid": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 2.17,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 5.13,
+     "big_wins": 5
+    },
+    "rank_corr_first18": 0.17,
+    "lost_gap_first18": -13.5,
+    "rank_corr_last18": -0.061,
+    "lost_gap_last18": 13.3,
+    "rank_corr_all": 0.046,
+    "lost_gap_all": 0.0
+   },
+   "d_prem_pct_60": {
+    "n": 129,
+    "cut_low": 0.6804717589119634,
+    "cut_high": 10.840246817175867,
+    "median_losers": 3.320485279249641,
+    "median_winners": 4.2677383004686265,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 5.72,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 43,
+     "lost": 27,
+     "lost_pct": 62.8,
+     "avg_ret": 2.37,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 7.94,
+     "big_wins": 9
+    },
+    "rank_corr_first18": -0.022,
+    "lost_gap_first18": -10.4,
+    "rank_corr_last18": -0.035,
+    "lost_gap_last18": 6.0,
+    "rank_corr_all": -0.031,
+    "lost_gap_all": 0.0
+   },
+   "d_fut_60": {
+    "n": 129,
+    "cut_low": 2.2186988800048817,
+    "cut_high": 12.854222528076171,
+    "median_losers": 5.325004577636719,
+    "median_winners": 8.17500352859497,
+    "low": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 5.53,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 3.33,
+     "big_wins": 7
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 7.17,
+     "big_wins": 8
+    },
+    "rank_corr_first18": -0.078,
+    "lost_gap_first18": 5.3,
+    "rank_corr_last18": -0.039,
+    "lost_gap_last18": 7.0,
+    "rank_corr_all": -0.053,
+    "lost_gap_all": 7.0
+   },
+   "iv_push_pct_60": {
+    "n": 129,
+    "cut_low": -0.12042994370550182,
+    "cut_high": 0.41596724678851976,
+    "median_losers": 0.13908288524388568,
+    "median_winners": 0.06177413760358211,
+    "low": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 9.87,
+     "big_wins": 11
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 0.58,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 5.57,
+     "big_wins": 6
+    },
+    "rank_corr_first18": 0.126,
+    "lost_gap_first18": -42.4,
+    "rank_corr_last18": -0.175,
+    "lost_gap_last18": 18.6,
+    "rank_corr_all": -0.057,
+    "lost_gap_all": -7.0
+   },
+   "d_skew_60": {
+    "n": 129,
+    "cut_low": -0.047974263457701165,
+    "cut_high": 0.09778297216006218,
+    "median_losers": 0.005301013990671732,
+    "median_winners": 0.007169736327228282,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 7.83,
+     "big_wins": 10
+    },
+    "mid": {
+     "n": 43,
+     "lost": 25,
+     "lost_pct": 58.1,
+     "avg_ret": 1.29,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 6.91,
+     "big_wins": 7
+    },
+    "rank_corr_first18": 0.085,
+    "lost_gap_first18": -0.8,
+    "rank_corr_last18": -0.015,
+    "lost_gap_last18": 2.0,
+    "rank_corr_all": 0.043,
+    "lost_gap_all": 0.0
+   },
+   "d_iv_300": {
+    "n": 129,
+    "cut_low": -0.15481696614120474,
+    "cut_high": 0.058070565256990135,
+    "median_losers": -0.043017507078954575,
+    "median_winners": -0.03911280615920831,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 10.85,
+     "big_wins": 11
+    },
+    "mid": {
+     "n": 43,
+     "lost": 25,
+     "lost_pct": 58.1,
+     "avg_ret": -0.69,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 43,
+     "lost": 18,
+     "lost_pct": 41.9,
+     "avg_ret": 5.88,
+     "big_wins": 8
+    },
+    "rank_corr_first18": 0.121,
+    "lost_gap_first18": -25.4,
+    "rank_corr_last18": -0.182,
+    "lost_gap_last18": 10.5,
+    "rank_corr_all": -0.049,
+    "lost_gap_all": -4.7
+   },
+   "d_delta_300": {
+    "n": 129,
+    "cut_low": -0.011485934525704965,
+    "cut_high": 0.05899361802846539,
+    "median_losers": 0.021551492168303987,
+    "median_winners": 0.034500173263383005,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 3.12,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 4.2,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 8.71,
+     "big_wins": 11
+    },
+    "rank_corr_first18": -0.08,
+    "lost_gap_first18": -6.5,
+    "rank_corr_last18": 0.046,
+    "lost_gap_last18": 3.1,
+    "rank_corr_all": -0.014,
+    "lost_gap_all": -2.3
+   },
+   "d_gamma_pct_300": {
+    "n": 129,
+    "cut_low": -2.5789253787094157,
+    "cut_high": 0.9896153348591964,
+    "median_losers": 0.1697940391397701,
+    "median_winners": -0.5172936331474753,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 5.23,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 3.64,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 7.15,
+     "big_wins": 6
+    },
+    "rank_corr_first18": 0.096,
+    "lost_gap_first18": 10.0,
+    "rank_corr_last18": 0.001,
+    "lost_gap_last18": -4.3,
+    "rank_corr_all": 0.04,
+    "lost_gap_all": 2.3
+   },
+   "d_theta_pct_300": {
+    "n": 129,
+    "cut_low": -1.8509200240140815,
+    "cut_high": 0.1403361779159561,
+    "median_losers": -0.6062652045429995,
+    "median_winners": -0.7918071550874983,
+    "low": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 5.88,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 43,
+     "lost": 15,
+     "lost_pct": 34.9,
+     "avg_ret": 8.16,
+     "big_wins": 7
+    },
+    "high": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 1.99,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.183,
+    "lost_gap_first18": -9.7,
+    "rank_corr_last18": -0.175,
+    "lost_gap_last18": 10.0,
+    "rank_corr_all": -0.004,
+    "lost_gap_all": 0.0
+   },
+   "d_prem_pct_300": {
+    "n": 129,
+    "cut_low": -3.964771618656099,
+    "cut_high": 17.83100085748835,
+    "median_losers": 5.508360219161212,
+    "median_winners": 8.490241955236232,
+    "low": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 5.33,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 1.49,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 9.22,
+     "big_wins": 11
+    },
+    "rank_corr_first18": -0.076,
+    "lost_gap_first18": -4.2,
+    "rank_corr_last18": 0.038,
+    "lost_gap_last18": -1.4,
+    "rank_corr_all": -0.017,
+    "lost_gap_all": -4.7
+   },
+   "d_fut_300": {
+    "n": 129,
+    "cut_low": -11.488460534667968,
+    "cut_high": 24.091510394287116,
+    "median_losers": 10.849996566772461,
+    "median_winners": 13.887502670288086,
+    "low": {
+     "n": 43,
+     "lost": 22,
+     "lost_pct": 51.2,
+     "avg_ret": 5.28,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 2.46,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 8.29,
+     "big_wins": 10
+    },
+    "rank_corr_first18": -0.09,
+    "lost_gap_first18": 4.1,
+    "rank_corr_last18": 0.045,
+    "lost_gap_last18": -9.3,
+    "rank_corr_all": -0.027,
+    "lost_gap_all": -4.7
+   },
+   "iv_push_pct_300": {
+    "n": 129,
+    "cut_low": -0.42352931607458527,
+    "cut_high": 0.4290253027077365,
+    "median_losers": -0.050555276201056626,
+    "median_winners": 0.01968747211185929,
+    "low": {
+     "n": 43,
+     "lost": 20,
+     "lost_pct": 46.5,
+     "avg_ret": 10.12,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 43,
+     "lost": 24,
+     "lost_pct": 55.8,
+     "avg_ret": 1.25,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 4.66,
+     "big_wins": 8
+    },
+    "rank_corr_first18": -0.09,
+    "lost_gap_first18": 0.3,
+    "rank_corr_last18": -0.122,
+    "lost_gap_last18": -6.2,
+    "rank_corr_all": -0.103,
+    "lost_gap_all": -2.3
+   },
+   "d_skew_300": {
+    "n": 129,
+    "cut_low": -0.035485754961089994,
+    "cut_high": 0.06655427677289337,
+    "median_losers": 0.014452768669803717,
+    "median_winners": 0.01579051151908012,
+    "low": {
+     "n": 43,
+     "lost": 19,
+     "lost_pct": 44.2,
+     "avg_ret": 6.26,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 43,
+     "lost": 23,
+     "lost_pct": 53.5,
+     "avg_ret": 1.83,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 43,
+     "lost": 21,
+     "lost_pct": 48.8,
+     "avg_ret": 7.94,
+     "big_wins": 10
+    },
+    "rank_corr_first18": 0.124,
+    "lost_gap_first18": -5.6,
+    "rank_corr_last18": 0.0,
+    "lost_gap_last18": 12.9,
+    "rank_corr_all": 0.066,
+    "lost_gap_all": 4.7
+   },
+   "d_iv_900": {
+    "n": 124,
+    "cut_low": -0.23688714383316814,
+    "cut_high": 0.008448693197290103,
+    "median_losers": -0.0949644779022929,
+    "median_winners": -0.1253513686610752,
+    "low": {
+     "n": 41,
+     "lost": 21,
+     "lost_pct": 51.2,
+     "avg_ret": 5.39,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 42,
+     "lost": 22,
+     "lost_pct": 52.4,
+     "avg_ret": 2.24,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 41,
+     "lost": 18,
+     "lost_pct": 43.9,
+     "avg_ret": 7.45,
+     "big_wins": 7
+    },
+    "rank_corr_first18": 0.117,
+    "lost_gap_first18": -14.7,
+    "rank_corr_last18": 0.051,
+    "lost_gap_last18": -2.4,
+    "rank_corr_all": 0.074,
+    "lost_gap_all": -7.3
+   },
+   "d_delta_900": {
+    "n": 124,
+    "cut_low": 0.012039151103564487,
+    "cut_high": 0.04459511538979784,
+    "median_losers": 0.02273125335986148,
+    "median_winners": 0.02934189486330352,
+    "low": {
+     "n": 41,
+     "lost": 22,
+     "lost_pct": 53.7,
+     "avg_ret": 2.02,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 42,
+     "lost": 17,
+     "lost_pct": 40.5,
+     "avg_ret": 7.61,
+     "big_wins": 7
+    },
+    "high": {
+     "n": 41,
+     "lost": 22,
+     "lost_pct": 53.7,
+     "avg_ret": 5.32,
+     "big_wins": 8
+    },
+    "rank_corr_first18": 0.06,
+    "lost_gap_first18": -7.6,
+    "rank_corr_last18": 0.006,
+    "lost_gap_last18": 6.7,
+    "rank_corr_all": 0.015,
+    "lost_gap_all": 0.0
+   },
+   "d_gamma_pct_900": {
+    "n": 124,
+    "cut_low": -0.012760694152140005,
+    "cut_high": 1.8641057488126376,
+    "median_losers": 1.05019405868092,
+    "median_winners": 0.9284298031795979,
+    "low": {
+     "n": 41,
+     "lost": 21,
+     "lost_pct": 51.2,
+     "avg_ret": 2.38,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 42,
+     "lost": 21,
+     "lost_pct": 50.0,
+     "avg_ret": 3.61,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 41,
+     "lost": 19,
+     "lost_pct": 46.3,
+     "avg_ret": 9.06,
+     "big_wins": 11
+    },
+    "rank_corr_first18": 0.082,
+    "lost_gap_first18": -13.7,
+    "rank_corr_last18": -0.035,
+    "lost_gap_last18": 2.2,
+    "rank_corr_all": 0.009,
+    "lost_gap_all": -4.9
+   },
+   "d_theta_pct_900": {
+    "n": 124,
+    "cut_low": -1.3607676090795968,
+    "cut_high": 0.15718057445397932,
+    "median_losers": -0.49864452516408253,
+    "median_winners": -0.5788593339350889,
+    "low": {
+     "n": 41,
+     "lost": 18,
+     "lost_pct": 43.9,
+     "avg_ret": 8.12,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 42,
+     "lost": 25,
+     "lost_pct": 59.5,
+     "avg_ret": -0.63,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 41,
+     "lost": 18,
+     "lost_pct": 43.9,
+     "avg_ret": 7.67,
+     "big_wins": 8
+    },
+    "rank_corr_first18": 0.146,
+    "lost_gap_first18": -2.3,
+    "rank_corr_last18": -0.002,
+    "lost_gap_last18": 1.4,
+    "rank_corr_all": 0.056,
+    "lost_gap_all": 0.0
+   },
+   "d_prem_pct_900": {
+    "n": 124,
+    "cut_low": 1.380042723043641,
+    "cut_high": 11.627762599945436,
+    "median_losers": 6.470930090273819,
+    "median_winners": 5.89718601289706,
+    "low": {
+     "n": 41,
+     "lost": 19,
+     "lost_pct": 46.3,
+     "avg_ret": 3.39,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 42,
+     "lost": 20,
+     "lost_pct": 47.6,
+     "avg_ret": 3.43,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 41,
+     "lost": 22,
+     "lost_pct": 53.7,
+     "avg_ret": 8.23,
+     "big_wins": 10
+    },
+    "rank_corr_first18": 0.079,
+    "lost_gap_first18": 0.9,
+    "rank_corr_last18": -0.031,
+    "lost_gap_last18": 10.0,
+    "rank_corr_all": 0.015,
+    "lost_gap_all": 7.3
+   },
+   "d_fut_900": {
+    "n": 124,
+    "cut_low": 6.398921504974365,
+    "cut_high": 26.888318865561487,
+    "median_losers": 18.037498474121094,
+    "median_winners": 17.375001907348633,
+    "low": {
+     "n": 41,
+     "lost": 20,
+     "lost_pct": 48.8,
+     "avg_ret": 3.36,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 42,
+     "lost": 23,
+     "lost_pct": 54.8,
+     "avg_ret": 5.03,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 41,
+     "lost": 18,
+     "lost_pct": 43.9,
+     "avg_ret": 6.63,
+     "big_wins": 8
+    },
+    "rank_corr_first18": 0.084,
+    "lost_gap_first18": -13.8,
+    "rank_corr_last18": 0.031,
+    "lost_gap_last18": -0.4,
+    "rank_corr_all": 0.055,
+    "lost_gap_all": -4.9
+   },
+   "iv_push_pct_900": {
+    "n": 124,
+    "cut_low": -2.027410989637415,
+    "cut_high": -0.43391845990245753,
+    "median_losers": -1.0357152424302114,
+    "median_winners": -1.0017199285737681,
+    "low": {
+     "n": 41,
+     "lost": 21,
+     "lost_pct": 51.2,
+     "avg_ret": 6.38,
+     "big_wins": 9
+    },
+    "mid": {
+     "n": 42,
+     "lost": 18,
+     "lost_pct": 42.9,
+     "avg_ret": 6.4,
+     "big_wins": 6
+    },
+    "high": {
+     "n": 41,
+     "lost": 22,
+     "lost_pct": 53.7,
+     "avg_ret": 2.2,
+     "big_wins": 4
+    },
+    "rank_corr_first18": -0.046,
+    "lost_gap_first18": 8.8,
+    "rank_corr_last18": 0.013,
+    "lost_gap_last18": -2.2,
+    "rank_corr_all": 0.001,
+    "lost_gap_all": 2.4
+   },
+   "d_skew_900": {
+    "n": 124,
+    "cut_low": -0.05893356979133301,
+    "cut_high": 0.055774488887003794,
+    "median_losers": 0.004798520547411034,
+    "median_winners": -0.003868538209420014,
+    "low": {
+     "n": 41,
+     "lost": 17,
+     "lost_pct": 41.5,
+     "avg_ret": 7.08,
+     "big_wins": 8
+    },
+    "mid": {
+     "n": 42,
+     "lost": 24,
+     "lost_pct": 57.1,
+     "avg_ret": -1.53,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 41,
+     "lost": 20,
+     "lost_pct": 48.8,
+     "avg_ret": 9.62,
+     "big_wins": 9
+    },
+    "rank_corr_first18": 0.06,
+    "lost_gap_first18": 2.3,
+    "rank_corr_last18": -0.018,
+    "lost_gap_last18": 11.3,
+    "rank_corr_all": 0.017,
+    "lost_gap_all": 7.3
+   }
+  },
+  "spot_orb45": {
+   "delta": null,
+   "gamma": null,
+   "theta": null,
+   "vega": null,
+   "iv": null,
+   "premium": null,
+   "spread_pct": null,
+   "dte": null,
+   "theta_pct_min": null,
+   "gamma_pct": null,
+   "breakeven_pts_min": null,
+   "skew_iv": null,
+   "d_iv_10": null,
+   "d_delta_10": null,
+   "d_gamma_pct_10": null,
+   "d_theta_pct_10": null,
+   "d_prem_pct_10": null,
+   "d_fut_10": null,
+   "iv_push_pct_10": null,
+   "d_skew_10": null,
+   "d_iv_30": null,
+   "d_delta_30": null,
+   "d_gamma_pct_30": null,
+   "d_theta_pct_30": null,
+   "d_prem_pct_30": null,
+   "d_fut_30": null,
+   "iv_push_pct_30": null,
+   "d_skew_30": null,
+   "d_iv_60": null,
+   "d_delta_60": null,
+   "d_gamma_pct_60": null,
+   "d_theta_pct_60": null,
+   "d_prem_pct_60": null,
+   "d_fut_60": null,
+   "iv_push_pct_60": null,
+   "d_skew_60": null,
+   "d_iv_300": null,
+   "d_delta_300": null,
+   "d_gamma_pct_300": null,
+   "d_theta_pct_300": null,
+   "d_prem_pct_300": null,
+   "d_fut_300": null,
+   "iv_push_pct_300": null,
+   "d_skew_300": null,
+   "d_iv_900": null,
+   "d_delta_900": null,
+   "d_gamma_pct_900": null,
+   "d_theta_pct_900": null,
+   "d_prem_pct_900": null,
+   "d_fut_900": null,
+   "iv_push_pct_900": null,
+   "d_skew_900": null
+  },
+  "apex_edge": {
+   "delta": {
+    "n": 48,
+    "cut_low": 0.5449933490451616,
+    "cut_high": 0.5597411572863875,
+    "median_losers": 0.549387961478297,
+    "median_winners": 0.5531228234643306,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 1.5,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 6.42,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 8.74,
+     "big_wins": 5
+    },
+    "rank_corr_first18": 0.112,
+    "lost_gap_first18": -5.4,
+    "rank_corr_last18": 0.372,
+    "lost_gap_last18": -15.3,
+    "rank_corr_all": 0.273,
+    "lost_gap_all": -12.5
+   },
+   "gamma": {
+    "n": 48,
+    "cut_low": 0.0009422195647017286,
+    "cut_high": 0.0010903133216565114,
+    "median_losers": 0.000961535767883032,
+    "median_winners": 0.0010367778792856979,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.26,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 1.92,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 10.49,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.068,
+    "lost_gap_first18": 4.2,
+    "rank_corr_last18": 0.223,
+    "lost_gap_last18": -27.5,
+    "rank_corr_all": 0.188,
+    "lost_gap_all": -12.5
+   },
+   "theta": {
+    "n": 48,
+    "cut_low": -0.05162164102941133,
+    "cut_high": -0.045773270523539585,
+    "median_losers": -0.04452021875080803,
+    "median_winners": -0.05050184456797885,
+    "low": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 11.25,
+     "big_wins": 6
+    },
+    "mid": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 5.53,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 10,
+     "lost_pct": 62.5,
+     "avg_ret": -0.12,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.551,
+    "lost_gap_first18": 57.8,
+    "rank_corr_last18": -0.236,
+    "lost_gap_last18": 15.6,
+    "rank_corr_all": -0.399,
+    "lost_gap_all": 37.5
+   },
+   "vega": {
+    "n": 48,
+    "cut_low": 9.703199196089086,
+    "cut_high": 11.153522652286105,
+    "median_losers": 10.811118984857615,
+    "median_winners": 10.70854101291059,
+    "low": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 11.13,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 2.79,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 2.74,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.256,
+    "lost_gap_first18": 16.7,
+    "rank_corr_last18": -0.281,
+    "lost_gap_last18": 35.7,
+    "rank_corr_all": -0.269,
+    "lost_gap_all": 25.0
+   },
+   "iv": {
+    "n": 48,
+    "cut_low": 14.503765044214925,
+    "cut_high": 16.04217086009594,
+    "median_losers": 14.68349249766072,
+    "median_winners": 15.346871270443675,
+    "low": {
+     "n": 16,
+     "lost": 9,
+     "lost_pct": 56.2,
+     "avg_ret": -0.08,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.62,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 10.11,
+     "big_wins": 5
+    },
+    "rank_corr_first18": 0.525,
+    "lost_gap_first18": -63.5,
+    "rank_corr_last18": 0.125,
+    "lost_gap_last18": -4.8,
+    "rank_corr_all": 0.297,
+    "lost_gap_all": -31.2
+   },
+   "premium": {
+    "n": 48,
+    "cut_low": 174.71545046310425,
+    "cut_high": 195.67547304458617,
+    "median_losers": 186.8125,
+    "median_winners": 181.48749923706055,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 8.62,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 2.77,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.28,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.082,
+    "lost_gap_first18": -4.2,
+    "rank_corr_last18": -0.103,
+    "lost_gap_last18": 15.0,
+    "rank_corr_all": -0.11,
+    "lost_gap_all": 6.2
+   },
+   "spread_pct": {
+    "n": 48,
+    "cut_low": 0.19338029212412966,
+    "cut_high": 0.23984557578502916,
+    "median_losers": 0.22563660682842646,
+    "median_winners": 0.2193405018298963,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 4.77,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 7.69,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 4.2,
+     "big_wins": 3
+    },
+    "rank_corr_first18": -0.005,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": -0.005,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": 0.018,
+    "lost_gap_all": 0.0
+   },
+   "dte": {
+    "n": 48,
+    "cut_low": 4.0981409560185185,
+    "cut_high": 5.154741138888888,
+    "median_losers": 5.127361111111111,
+    "median_winners": 4.165190972222222,
+    "low": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 12.71,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 2.45,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 1.49,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.288,
+    "lost_gap_first18": 21.4,
+    "rank_corr_last18": -0.226,
+    "lost_gap_last18": 38.9,
+    "rank_corr_all": -0.305,
+    "lost_gap_all": 31.2
+   },
+   "theta_pct_min": {
+    "n": 48,
+    "cut_low": -0.029579430256705428,
+    "cut_high": -0.022301171666621843,
+    "median_losers": -0.022228459035791688,
+    "median_winners": -0.027453174312125975,
+    "low": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 12.17,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.36,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 9,
+     "lost_pct": 56.2,
+     "avg_ret": -0.87,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.416,
+    "lost_gap_first18": 35.0,
+    "rank_corr_last18": -0.189,
+    "lost_gap_last18": 37.5,
+    "rank_corr_all": -0.339,
+    "lost_gap_all": 37.5
+   },
+   "gamma_pct": {
+    "n": 48,
+    "cut_low": 4.144307566846027,
+    "cut_high": 4.72626504879907,
+    "median_losers": 4.284354899913103,
+    "median_winners": 4.586821770109983,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 2.72,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.23,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 10.71,
+     "big_wins": 5
+    },
+    "rank_corr_first18": 0.127,
+    "lost_gap_first18": -35.6,
+    "rank_corr_last18": 0.149,
+    "lost_gap_last18": -24.7,
+    "rank_corr_all": 0.188,
+    "lost_gap_all": -31.2
+   },
+   "breakeven_pts_min": {
+    "n": 48,
+    "cut_low": 0.08257016509316034,
+    "cut_high": 0.095095026346156,
+    "median_losers": 0.08013275101379352,
+    "median_winners": 0.0915023593137855,
+    "low": {
+     "n": 16,
+     "lost": 10,
+     "lost_pct": 62.5,
+     "avg_ret": -0.17,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 7.45,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 9.38,
+     "big_wins": 6
+    },
+    "rank_corr_first18": 0.504,
+    "lost_gap_first18": -46.7,
+    "rank_corr_last18": 0.176,
+    "lost_gap_last18": -3.3,
+    "rank_corr_all": 0.372,
+    "lost_gap_all": -31.2
+   },
+   "skew_iv": {
+    "n": 48,
+    "cut_low": -0.031932117865631084,
+    "cut_high": 0.003613621692784552,
+    "median_losers": -0.010641529761296065,
+    "median_winners": -0.01573768975708656,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 4.67,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.94,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 7.05,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.244,
+    "lost_gap_first18": -23.8,
+    "rank_corr_last18": -0.188,
+    "lost_gap_last18": -4.8,
+    "rank_corr_all": 0.02,
+    "lost_gap_all": -12.5
+   },
+   "d_iv_10": {
+    "n": 48,
+    "cut_low": -0.024516583091465618,
+    "cut_high": 0.011510755916672307,
+    "median_losers": -0.013736740862785313,
+    "median_winners": -0.010698524798498366,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.46,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 5.46,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 5.74,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.322,
+    "lost_gap_first18": -33.3,
+    "rank_corr_last18": -0.148,
+    "lost_gap_last18": 8.6,
+    "rank_corr_all": 0.054,
+    "lost_gap_all": -6.2
+   },
+   "d_delta_10": {
+    "n": 48,
+    "cut_low": -0.006341903251276343,
+    "cut_high": -0.0025680004936669133,
+    "median_losers": -0.0036214589959081556,
+    "median_winners": -0.004200734419214591,
+    "low": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 9.03,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 2.59,
+     "big_wins": 5
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.04,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.015,
+    "lost_gap_first18": 25.5,
+    "rank_corr_last18": -0.055,
+    "lost_gap_last18": -7.3,
+    "rank_corr_all": -0.078,
+    "lost_gap_all": 12.5
+   },
+   "d_gamma_pct_10": {
+    "n": 48,
+    "cut_low": 0.03078137743525148,
+    "cut_high": 0.3078092639710624,
+    "median_losers": 0.1527341092368406,
+    "median_winners": 0.15965431004294484,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.87,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 6.38,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.41,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.253,
+    "lost_gap_first18": 17.1,
+    "rank_corr_last18": 0.153,
+    "lost_gap_last18": -11.1,
+    "rank_corr_all": -0.025,
+    "lost_gap_all": 0.0
+   },
+   "d_theta_pct_10": {
+    "n": 48,
+    "cut_low": 0.037895242853178954,
+    "cut_high": 0.3535621993382095,
+    "median_losers": 0.06469691009938217,
+    "median_winners": 0.209950500724565,
+    "low": {
+     "n": 16,
+     "lost": 9,
+     "lost_pct": 56.2,
+     "avg_ret": 0.8,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.96,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 9.89,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.392,
+    "lost_gap_first18": -52.8,
+    "rank_corr_last18": 0.128,
+    "lost_gap_last18": -23.2,
+    "rank_corr_all": 0.275,
+    "lost_gap_all": -37.5
+   },
+   "d_prem_pct_10": {
+    "n": 48,
+    "cut_low": -1.6934702437409337,
+    "cut_high": -0.6776793066450875,
+    "median_losers": -1.017975766858642,
+    "median_winners": -1.200528188978156,
+    "low": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 9.4,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 9,
+     "lost_pct": 56.2,
+     "avg_ret": 1.51,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 5.75,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.057,
+    "lost_gap_first18": 15.0,
+    "rank_corr_last18": -0.055,
+    "lost_gap_last18": -8.3,
+    "rank_corr_all": -0.054,
+    "lost_gap_all": 6.2
+   },
+   "d_fut_10": {
+    "n": 48,
+    "cut_low": -5.634546112632752,
+    "cut_high": -2.262205735397338,
+    "median_losers": -3.543743133544922,
+    "median_winners": -4.487504959106445,
+    "low": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 10.96,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 10,
+     "lost_pct": 62.5,
+     "avg_ret": -0.42,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.11,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.044,
+    "lost_gap_first18": 40.0,
+    "rank_corr_last18": 0.08,
+    "lost_gap_last18": -10.6,
+    "rank_corr_all": -0.03,
+    "lost_gap_all": 12.5
+   },
+   "iv_push_pct_10": {
+    "n": 48,
+    "cut_low": -0.11817149691354581,
+    "cut_high": 0.06578578208032287,
+    "median_losers": -0.08294682123848204,
+    "median_winners": -0.045832612112109726,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 2.17,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 8.75,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 5.74,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.39,
+    "lost_gap_first18": -41.7,
+    "rank_corr_last18": -0.096,
+    "lost_gap_last18": 3.6,
+    "rank_corr_all": 0.117,
+    "lost_gap_all": -18.8
+   },
+   "d_skew_10": {
+    "n": 48,
+    "cut_low": -0.018704469333093846,
+    "cut_high": 0.019802769331000312,
+    "median_losers": 0.0020479655387373175,
+    "median_winners": -0.0115386465780562,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 8.07,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 4.09,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 4.5,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.214,
+    "lost_gap_first18": -5.4,
+    "rank_corr_last18": -0.165,
+    "lost_gap_last18": 2.8,
+    "rank_corr_all": -0.021,
+    "lost_gap_all": 0.0
+   },
+   "d_iv_30": {
+    "n": 48,
+    "cut_low": -0.034892807033311726,
+    "cut_high": 0.011364530399590157,
+    "median_losers": -0.031951543930751336,
+    "median_winners": -0.007848948972982717,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 4.37,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.68,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 7.61,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.38,
+    "lost_gap_first18": -38.1,
+    "rank_corr_last18": 0.081,
+    "lost_gap_last18": -17.8,
+    "rank_corr_all": 0.165,
+    "lost_gap_all": -25.0
+   },
+   "d_delta_30": {
+    "n": 48,
+    "cut_low": -0.011368427157220055,
+    "cut_high": -0.00589309383969856,
+    "median_losers": -0.009589767411955108,
+    "median_winners": -0.008900842870959769,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.41,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 9,
+     "lost_pct": 56.2,
+     "avg_ret": 1.1,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 9.14,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.213,
+    "lost_gap_first18": -25.0,
+    "rank_corr_last18": 0.132,
+    "lost_gap_last18": 5.0,
+    "rank_corr_all": 0.144,
+    "lost_gap_all": -6.2
+   },
+   "d_gamma_pct_30": {
+    "n": 48,
+    "cut_low": 0.17717212474972271,
+    "cut_high": 0.8067330619942087,
+    "median_losers": 0.598939387381725,
+    "median_winners": 0.31407128827161124,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.86,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 2.0,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 7.79,
+     "big_wins": 5
+    },
+    "rank_corr_first18": -0.309,
+    "lost_gap_first18": 16.7,
+    "rank_corr_last18": 0.108,
+    "lost_gap_last18": -10.0,
+    "rank_corr_all": -0.064,
+    "lost_gap_all": 0.0
+   },
+   "d_theta_pct_30": {
+    "n": 48,
+    "cut_low": -0.02547996842958853,
+    "cut_high": 0.4810058036054284,
+    "median_losers": 0.14364981667368548,
+    "median_winners": 0.32495896690608594,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 6.22,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 3.4,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 7.04,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.146,
+    "lost_gap_first18": -23.8,
+    "rank_corr_last18": -0.193,
+    "lost_gap_last18": -3.3,
+    "rank_corr_all": -0.031,
+    "lost_gap_all": -12.5
+   },
+   "d_prem_pct_30": {
+    "n": 48,
+    "cut_low": -3.375898016055506,
+    "cut_high": -2.0688864896724666,
+    "median_losers": -2.9448447748184226,
+    "median_winners": -2.3910760649798357,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.45,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.88,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 9.32,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.314,
+    "lost_gap_first18": -42.9,
+    "rank_corr_last18": 0.128,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": 0.192,
+    "lost_gap_all": -18.8
+   },
+   "d_fut_30": {
+    "n": 48,
+    "cut_low": -10.054533153915406,
+    "cut_high": -7.058317291259765,
+    "median_losers": -9.23749589920044,
+    "median_winners": -8.73124885559082,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.42,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 2.14,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 10.11,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.221,
+    "lost_gap_first18": -32.1,
+    "rank_corr_last18": 0.068,
+    "lost_gap_last18": 2.8,
+    "rank_corr_all": 0.141,
+    "lost_gap_all": -12.5
+   },
+   "iv_push_pct_30": {
+    "n": 48,
+    "cut_low": -0.17246501009673224,
+    "cut_high": 0.07651156341946291,
+    "median_losers": -0.1583393584981414,
+    "median_winners": -0.01466720486139541,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 4.37,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.57,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 5.72,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.335,
+    "lost_gap_first18": -38.1,
+    "rank_corr_last18": -0.036,
+    "lost_gap_last18": -6.7,
+    "rank_corr_all": 0.127,
+    "lost_gap_all": -18.8
+   },
+   "d_skew_30": {
+    "n": 48,
+    "cut_low": -0.02924466070582385,
+    "cut_high": 0.02557440595264865,
+    "median_losers": -0.006951548662526008,
+    "median_winners": -0.005016629830825736,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 7.14,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 3.1,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 6.43,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.201,
+    "lost_gap_first18": -16.7,
+    "rank_corr_last18": -0.137,
+    "lost_gap_last18": -15.7,
+    "rank_corr_all": -0.002,
+    "lost_gap_all": -12.5
+   },
+   "d_iv_60": {
+    "n": 48,
+    "cut_low": -0.08481046620448043,
+    "cut_high": 0.0010033212674732436,
+    "median_losers": -0.06806528067238166,
+    "median_winners": -0.031885091794151,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 4.35,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 4.56,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 7.74,
+     "big_wins": 2
+    },
+    "rank_corr_first18": 0.329,
+    "lost_gap_first18": -52.8,
+    "rank_corr_last18": 0.042,
+    "lost_gap_last18": -4.8,
+    "rank_corr_all": 0.119,
+    "lost_gap_all": -18.8
+   },
+   "d_delta_60": {
+    "n": 48,
+    "cut_low": -0.01732840746811188,
+    "cut_high": -0.009473898578797801,
+    "median_losers": -0.013925926162316027,
+    "median_winners": -0.014567792299982785,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.11,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 9,
+     "lost_pct": 56.2,
+     "avg_ret": 0.93,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 9.62,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.078,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": 0.078,
+    "lost_gap_last18": -10.0,
+    "rank_corr_all": 0.083,
+    "lost_gap_all": -6.2
+   },
+   "d_gamma_pct_60": {
+    "n": 48,
+    "cut_low": 0.4065272670844723,
+    "cut_high": 1.0642349681041714,
+    "median_losers": 0.9311675039861966,
+    "median_winners": 0.8120532490571986,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 8.49,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 4.94,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 3.23,
+     "big_wins": 4
+    },
+    "rank_corr_first18": -0.302,
+    "lost_gap_first18": 33.3,
+    "rank_corr_last18": -0.096,
+    "lost_gap_last18": 11.4,
+    "rank_corr_all": -0.157,
+    "lost_gap_all": 18.8
+   },
+   "d_theta_pct_60": {
+    "n": 48,
+    "cut_low": -0.08999444445603996,
+    "cut_high": 0.6423936841844683,
+    "median_losers": 0.17801372308796637,
+    "median_winners": 0.27952399861554955,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.47,
+     "big_wins": 3
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 7.57,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 4.62,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.159,
+    "lost_gap_first18": -30.0,
+    "rank_corr_last18": -0.133,
+    "lost_gap_last18": 6.1,
+    "rank_corr_all": -0.054,
+    "lost_gap_all": -6.2
+   },
+   "d_prem_pct_60": {
+    "n": 48,
+    "cut_low": -5.152697221572469,
+    "cut_high": -2.9817509173536347,
+    "median_losers": -4.477294728935449,
+    "median_winners": -4.022170825351795,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.05,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 10,
+     "lost_pct": 62.5,
+     "avg_ret": -0.84,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 11.46,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.144,
+    "lost_gap_first18": -14.3,
+    "rank_corr_last18": 0.142,
+    "lost_gap_last18": -11.1,
+    "rank_corr_all": 0.138,
+    "lost_gap_all": -12.5
+   },
+   "d_fut_60": {
+    "n": 48,
+    "cut_low": -17.61355167350769,
+    "cut_high": -9.828953070497512,
+    "median_losers": -12.58749771118164,
+    "median_winners": -14.262508392333984,
+    "low": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 9.04,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 11,
+     "lost_pct": 68.8,
+     "avg_ret": -1.23,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 8.85,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.022,
+    "lost_gap_first18": 4.8,
+    "rank_corr_last18": 0.012,
+    "lost_gap_last18": 8.9,
+    "rank_corr_all": 0.037,
+    "lost_gap_all": 6.2
+   },
+   "iv_push_pct_60": {
+    "n": 48,
+    "cut_low": -0.3928139894379529,
+    "cut_high": 0.05669810179493209,
+    "median_losers": -0.3480355406388722,
+    "median_winners": -0.09014635648947433,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 1.21,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 7.64,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 7.81,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.365,
+    "lost_gap_first18": -55.0,
+    "rank_corr_last18": 0.117,
+    "lost_gap_last18": -11.4,
+    "rank_corr_all": 0.171,
+    "lost_gap_all": -25.0
+   },
+   "d_skew_60": {
+    "n": 48,
+    "cut_low": -0.04085377673547977,
+    "cut_high": 0.021153510273042533,
+    "median_losers": -0.028599383137697942,
+    "median_winners": 0.01228348805057955,
+    "low": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 1.25,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 7.38,
+     "big_wins": 4
+    },
+    "high": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 8.03,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.618,
+    "lost_gap_first18": -60.0,
+    "rank_corr_last18": -0.02,
+    "lost_gap_last18": -3.0,
+    "rank_corr_all": 0.172,
+    "lost_gap_all": -25.0
+   },
+   "d_iv_300": {
+    "n": 48,
+    "cut_low": -0.11612345346716697,
+    "cut_high": -0.03353150306768935,
+    "median_losers": -0.06792177851513981,
+    "median_winners": -0.08312439062229116,
+    "low": {
+     "n": 16,
+     "lost": 3,
+     "lost_pct": 18.8,
+     "avg_ret": 11.95,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 10,
+     "lost_pct": 62.5,
+     "avg_ret": -0.83,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 5.54,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.195,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": -0.108,
+    "lost_gap_last18": 25.0,
+    "rank_corr_all": -0.188,
+    "lost_gap_all": 12.5
+   },
+   "d_delta_300": {
+    "n": 48,
+    "cut_low": -0.03281108295084147,
+    "cut_high": -0.0173123624706961,
+    "median_losers": -0.02867564508883469,
+    "median_winners": -0.02440417949193674,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.53,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 6.89,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 6.24,
+     "big_wins": 5
+    },
+    "rank_corr_first18": -0.054,
+    "lost_gap_first18": 5.6,
+    "rank_corr_last18": 0.297,
+    "lost_gap_last18": -5.4,
+    "rank_corr_all": 0.123,
+    "lost_gap_all": 0.0
+   },
+   "d_gamma_pct_300": {
+    "n": 48,
+    "cut_low": 0.8770458344195512,
+    "cut_high": 1.9722881876973626,
+    "median_losers": 1.428400001973773,
+    "median_winners": 1.7122395894867082,
+    "low": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.77,
+     "big_wins": 4
+    },
+    "mid": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.54,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 6.35,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.26,
+    "lost_gap_first18": 8.9,
+    "rank_corr_last18": -0.217,
+    "lost_gap_last18": 4.2,
+    "rank_corr_all": 0.019,
+    "lost_gap_all": 6.2
+   },
+   "d_theta_pct_300": {
+    "n": 48,
+    "cut_low": 0.300278302152433,
+    "cut_high": 0.9196814331673059,
+    "median_losers": 0.780108480348185,
+    "median_winners": 0.4773699190838476,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 5.18,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 7.43,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.05,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.149,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": -0.118,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": -0.117,
+    "lost_gap_all": 0.0
+   },
+   "d_prem_pct_300": {
+    "n": 48,
+    "cut_low": -9.904585223594692,
+    "cut_high": -5.523919981283852,
+    "median_losers": -8.376388697885856,
+    "median_winners": -7.982363349661237,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.27,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.41,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 6.98,
+     "big_wins": 5
+    },
+    "rank_corr_first18": -0.079,
+    "lost_gap_first18": -6.9,
+    "rank_corr_last18": 0.288,
+    "lost_gap_last18": -5.4,
+    "rank_corr_all": 0.097,
+    "lost_gap_all": -6.2
+   },
+   "d_fut_300": {
+    "n": 48,
+    "cut_low": -34.87663990058899,
+    "cut_high": -17.303473123931884,
+    "median_losers": -29.05000114440918,
+    "median_winners": -23.64374351501465,
+    "low": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 4.1,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 16,
+     "lost": 5,
+     "lost_pct": 31.2,
+     "avg_ret": 6.32,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 6.24,
+     "big_wins": 5
+    },
+    "rank_corr_first18": -0.069,
+    "lost_gap_first18": 12.5,
+    "rank_corr_last18": 0.295,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": 0.12,
+    "lost_gap_all": 6.2
+   },
+   "iv_push_pct_300": {
+    "n": 48,
+    "cut_low": -0.49063698018300067,
+    "cut_high": -0.039588191380461026,
+    "median_losers": -0.1406373974761589,
+    "median_winners": -0.23319755403852094,
+    "low": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 10.0,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 16,
+     "lost": 8,
+     "lost_pct": 50.0,
+     "avg_ret": 3.08,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 6,
+     "lost_pct": 37.5,
+     "avg_ret": 3.59,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.273,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": -0.165,
+    "lost_gap_last18": 25.0,
+    "rank_corr_all": -0.208,
+    "lost_gap_all": 12.5
+   },
+   "d_skew_300": {
+    "n": 48,
+    "cut_low": -0.03476678549657776,
+    "cut_high": 0.044474526822291846,
+    "median_losers": 0.01372024729029142,
+    "median_winners": 0.009612977622285024,
+    "low": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 4.45,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 16,
+     "lost": 4,
+     "lost_pct": 25.0,
+     "avg_ret": 8.42,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 16,
+     "lost": 7,
+     "lost_pct": 43.8,
+     "avg_ret": 3.79,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.359,
+    "lost_gap_first18": -33.3,
+    "rank_corr_last18": -0.272,
+    "lost_gap_last18": 27.1,
+    "rank_corr_all": -0.021,
+    "lost_gap_all": 0.0
+   },
+   "d_iv_900": {
+    "n": 43,
+    "cut_low": -0.19701823733833462,
+    "cut_high": -0.06997192999964563,
+    "median_losers": -0.14134058883780304,
+    "median_winners": -0.13337748608182598,
+    "low": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": 6.14,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 15,
+     "lost": 7,
+     "lost_pct": 46.7,
+     "avg_ret": 1.47,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 14,
+     "lost": 5,
+     "lost_pct": 35.7,
+     "avg_ret": 5.08,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.384,
+    "lost_gap_first18": -54.8,
+    "rank_corr_last18": -0.331,
+    "lost_gap_last18": 35.7,
+    "rank_corr_all": -0.007,
+    "lost_gap_all": -7.1
+   },
+   "d_delta_900": {
+    "n": 43,
+    "cut_low": -0.01543825501381104,
+    "cut_high": 0.0046992600201530435,
+    "median_losers": -0.009033435161610759,
+    "median_winners": -0.0034116385181081066,
+    "low": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": 1.8,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 15,
+     "lost": 7,
+     "lost_pct": 46.7,
+     "avg_ret": 4.22,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 14,
+     "lost": 4,
+     "lost_pct": 28.6,
+     "avg_ret": 6.46,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.132,
+    "lost_gap_first18": -16.7,
+    "rank_corr_last18": 0.113,
+    "lost_gap_last18": -17.5,
+    "rank_corr_all": 0.181,
+    "lost_gap_all": -21.4
+   },
+   "d_gamma_pct_900": {
+    "n": 43,
+    "cut_low": 0.9268571711811884,
+    "cut_high": 2.114130403555997,
+    "median_losers": 1.6812091693801046,
+    "median_winners": 1.1606656730290155,
+    "low": {
+     "n": 14,
+     "lost": 3,
+     "lost_pct": 21.4,
+     "avg_ret": 8.41,
+     "big_wins": 5
+    },
+    "mid": {
+     "n": 15,
+     "lost": 8,
+     "lost_pct": 53.3,
+     "avg_ret": 2.43,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": 1.78,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.504,
+    "lost_gap_first18": 54.8,
+    "rank_corr_last18": 0.106,
+    "lost_gap_last18": 3.6,
+    "rank_corr_all": -0.15,
+    "lost_gap_all": 28.6
+   },
+   "d_theta_pct_900": {
+    "n": 43,
+    "cut_low": -1.3574238029817915,
+    "cut_high": 0.3643891583874212,
+    "median_losers": 0.3149545135971099,
+    "median_winners": -0.51226449248577,
+    "low": {
+     "n": 14,
+     "lost": 5,
+     "lost_pct": 35.7,
+     "avg_ret": 6.96,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 15,
+     "lost": 4,
+     "lost_pct": 26.7,
+     "avg_ret": 4.69,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 14,
+     "lost": 9,
+     "lost_pct": 64.3,
+     "avg_ret": 0.81,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.106,
+    "lost_gap_first18": 12.5,
+    "rank_corr_last18": -0.256,
+    "lost_gap_last18": 41.7,
+    "rank_corr_all": -0.134,
+    "lost_gap_all": 28.6
+   },
+   "d_prem_pct_900": {
+    "n": 43,
+    "cut_low": -5.502490935451639,
+    "cut_high": -0.214359835021981,
+    "median_losers": -4.184925587608168,
+    "median_winners": -1.7211135925049748,
+    "low": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": 1.74,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 8,
+     "lost_pct": 53.3,
+     "avg_ret": 2.24,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 14,
+     "lost": 3,
+     "lost_pct": 21.4,
+     "avg_ret": 8.64,
+     "big_wins": 4
+    },
+    "rank_corr_first18": 0.299,
+    "lost_gap_first18": -41.7,
+    "rank_corr_last18": 0.084,
+    "lost_gap_last18": -17.5,
+    "rank_corr_all": 0.223,
+    "lost_gap_all": -28.6
+   },
+   "d_fut_900": {
+    "n": 43,
+    "cut_low": -17.214510205841066,
+    "cut_high": 3.3392340354919483,
+    "median_losers": -11.60626220703125,
+    "median_winners": -3.950000762939453,
+    "low": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": 0.42,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 7,
+     "lost_pct": 46.7,
+     "avg_ret": 5.52,
+     "big_wins": 3
+    },
+    "high": {
+     "n": 14,
+     "lost": 4,
+     "lost_pct": 28.6,
+     "avg_ret": 6.46,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.136,
+    "lost_gap_first18": -7.1,
+    "rank_corr_last18": 0.243,
+    "lost_gap_last18": -22.9,
+    "rank_corr_all": 0.222,
+    "lost_gap_all": -21.4
+   },
+   "iv_push_pct_900": {
+    "n": 43,
+    "cut_low": -0.9346398960690898,
+    "cut_high": -0.30221214322945045,
+    "median_losers": -0.7214863511958335,
+    "median_winners": -0.6231407567714203,
+    "low": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": 5.77,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 15,
+     "lost": 6,
+     "lost_pct": 40.0,
+     "avg_ret": 2.41,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": 4.43,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.297,
+    "lost_gap_first18": -23.8,
+    "rank_corr_last18": -0.076,
+    "lost_gap_last18": 17.9,
+    "rank_corr_all": 0.039,
+    "lost_gap_all": 0.0
+   },
+   "d_skew_900": {
+    "n": 43,
+    "cut_low": -0.02095671138308647,
+    "cut_high": 0.03684809211696441,
+    "median_losers": -0.004537505720919599,
+    "median_winners": -0.008040671550352263,
+    "low": {
+     "n": 14,
+     "lost": 8,
+     "lost_pct": 57.1,
+     "avg_ret": 1.98,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 15,
+     "lost": 4,
+     "lost_pct": 26.7,
+     "avg_ret": 6.68,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": 3.65,
+     "big_wins": 3
+    },
+    "rank_corr_first18": 0.457,
+    "lost_gap_first18": -52.4,
+    "rank_corr_last18": -0.42,
+    "lost_gap_last18": 21.4,
+    "rank_corr_all": -0.061,
+    "lost_gap_all": -14.3
+   }
+  },
+  "noise_brk": {
+   "delta": {
+    "n": 51,
+    "cut_low": 0.535828831924858,
+    "cut_high": 0.5460695124311788,
+    "median_losers": 0.5419584152405148,
+    "median_winners": 0.5412424228267095,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 3.45,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -1.74,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.51,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.033,
+    "lost_gap_first18": -2.2,
+    "rank_corr_last18": -0.278,
+    "lost_gap_last18": -20.0,
+    "rank_corr_all": -0.119,
+    "lost_gap_all": 11.8
+   },
+   "gamma": {
+    "n": 51,
+    "cut_low": 0.0008699519037648364,
+    "cut_high": 0.0011026829713615392,
+    "median_losers": 0.0009281150731463195,
+    "median_winners": 0.0010310269156596425,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.66,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -0.58,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.15,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.19,
+    "lost_gap_first18": 8.3,
+    "rank_corr_last18": 0.1,
+    "lost_gap_last18": -13.9,
+    "rank_corr_all": -0.066,
+    "lost_gap_all": -5.9
+   },
+   "theta": {
+    "n": 51,
+    "cut_low": -0.05405492629147484,
+    "cut_high": -0.045542191415890255,
+    "median_losers": -0.049904590120065644,
+    "median_winners": -0.048032887724291935,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.14,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.47,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.56,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.334,
+    "lost_gap_first18": -12.1,
+    "rank_corr_last18": 0.021,
+    "lost_gap_last18": -3.3,
+    "rank_corr_all": 0.129,
+    "lost_gap_all": -11.8
+   },
+   "vega": {
+    "n": 51,
+    "cut_low": 10.098292535242688,
+    "cut_high": 11.639604754035602,
+    "median_losers": 10.931570199947902,
+    "median_winners": 10.786425023756667,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.46,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.93,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 0.84,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.26,
+    "lost_gap_first18": -17.2,
+    "rank_corr_last18": -0.131,
+    "lost_gap_last18": 8.3,
+    "rank_corr_all": 0.145,
+    "lost_gap_all": -11.8
+   },
+   "iv": {
+    "n": 51,
+    "cut_low": 15.145336610050098,
+    "cut_high": 17.34941282174716,
+    "median_losers": 17.105882905215473,
+    "median_winners": 15.941093747347622,
+    "low": {
+     "n": 17,
+     "lost": 5,
+     "lost_pct": 29.4,
+     "avg_ret": 3.95,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 11,
+     "lost_pct": 64.7,
+     "avg_ret": 0.51,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -2.24,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.24,
+    "lost_gap_first18": 33.3,
+    "rank_corr_last18": -0.099,
+    "lost_gap_last18": -7.3,
+    "rank_corr_all": -0.195,
+    "lost_gap_all": 23.5
+   },
+   "premium": {
+    "n": 51,
+    "cut_low": 163.09025051116944,
+    "cut_high": 207.98362602233888,
+    "median_losers": 197.35000610351562,
+    "median_winners": 176.875,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.2,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.37,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.66,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.178,
+    "lost_gap_first18": -19.0,
+    "rank_corr_last18": -0.083,
+    "lost_gap_last18": 5.0,
+    "rank_corr_all": 0.081,
+    "lost_gap_all": 0.0
+   },
+   "spread_pct": {
+    "n": 51,
+    "cut_low": 0.2052230759535703,
+    "cut_high": 0.23798174878374967,
+    "median_losers": 0.21814091937283095,
+    "median_winners": 0.22200073026723416,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.26,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.04,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.0,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.046,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": -0.23,
+    "lost_gap_last18": 25.0,
+    "rank_corr_all": 0.012,
+    "lost_gap_all": 0.0
+   },
+   "dte": {
+    "n": 51,
+    "cut_low": 3.7646655092592587,
+    "cut_high": 5.52404050925926,
+    "median_losers": 5.181273148148149,
+    "median_winners": 4.1875231481481485,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.46,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.88,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -0.11,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.318,
+    "lost_gap_first18": -6.1,
+    "rank_corr_last18": -0.109,
+    "lost_gap_last18": 8.3,
+    "rank_corr_all": 0.13,
+    "lost_gap_all": -5.9
+   },
+   "theta_pct_min": {
+    "n": 51,
+    "cut_low": -0.032739554787860545,
+    "cut_high": -0.02059740947260553,
+    "median_losers": -0.023272356440320503,
+    "median_winners": -0.026697088660262623,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.46,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.88,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -0.11,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.308,
+    "lost_gap_first18": -6.1,
+    "rank_corr_last18": -0.045,
+    "lost_gap_last18": 8.3,
+    "rank_corr_all": 0.102,
+    "lost_gap_all": -5.9
+   },
+   "gamma_pct": {
+    "n": 51,
+    "cut_low": 3.7899519871729086,
+    "cut_high": 4.861988977907789,
+    "median_losers": 3.906045587338334,
+    "median_winners": 4.632769100658679,
+    "low": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -0.66,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 1.68,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.2,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.245,
+    "lost_gap_first18": 10.7,
+    "rank_corr_last18": 0.066,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": -0.067,
+    "lost_gap_all": -11.8
+   },
+   "breakeven_pts_min": {
+    "n": 51,
+    "cut_low": 0.08481603672521423,
+    "cut_high": 0.1021757127519273,
+    "median_losers": 0.0931861180840372,
+    "median_winners": 0.08612662767713358,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.13,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -0.36,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.46,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.345,
+    "lost_gap_first18": 14.4,
+    "rank_corr_last18": -0.083,
+    "lost_gap_last18": -3.3,
+    "rank_corr_all": -0.116,
+    "lost_gap_all": 5.9
+   },
+   "skew_iv": {
+    "n": 51,
+    "cut_low": -0.008900618380429772,
+    "cut_high": 0.029176242081704447,
+    "median_losers": -0.006860224056254305,
+    "median_winners": 0.011452257608766947,
+    "low": {
+     "n": 17,
+     "lost": 11,
+     "lost_pct": 64.7,
+     "avg_ret": -5.0,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 6.3,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 0.93,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.268,
+    "lost_gap_first18": -8.3,
+    "rank_corr_last18": 0.06,
+    "lost_gap_last18": -27.5,
+    "rank_corr_all": 0.265,
+    "lost_gap_all": -23.5
+   },
+   "d_iv_10": {
+    "n": 51,
+    "cut_low": -0.02056242643015087,
+    "cut_high": 0.021607032319200112,
+    "median_losers": 0.005530114086013671,
+    "median_winners": 0.005612289533929449,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -1.51,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 4.84,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -1.1,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.048,
+    "lost_gap_first18": 7.5,
+    "rank_corr_last18": -0.123,
+    "lost_gap_last18": -19.0,
+    "rank_corr_all": -0.001,
+    "lost_gap_all": 0.0
+   },
+   "d_delta_10": {
+    "n": 51,
+    "cut_low": -0.0022353795229617095,
+    "cut_high": 0.0015960773593259624,
+    "median_losers": 0.0001781826275621956,
+    "median_winners": 0.000521745524694639,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.32,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -1.49,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.4,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.134,
+    "lost_gap_first18": 35.7,
+    "rank_corr_last18": 0.113,
+    "lost_gap_last18": -20.0,
+    "rank_corr_all": 0.026,
+    "lost_gap_all": 0.0
+   },
+   "d_gamma_pct_10": {
+    "n": 51,
+    "cut_low": -0.07291151593142992,
+    "cut_high": 0.17775223109734586,
+    "median_losers": 0.03207887692280309,
+    "median_winners": 0.0024671264069464627,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.22,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.42,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.42,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.084,
+    "lost_gap_first18": -27.8,
+    "rank_corr_last18": 0.078,
+    "lost_gap_last18": 30.4,
+    "rank_corr_all": 0.012,
+    "lost_gap_all": 0.0
+   },
+   "d_theta_pct_10": {
+    "n": 51,
+    "cut_low": -0.08148159620307614,
+    "cut_high": 0.16636224750158346,
+    "median_losers": -0.007382515643761245,
+    "median_winners": 0.05715265187292706,
+    "low": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -3.06,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.78,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.51,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.153,
+    "lost_gap_first18": -24.2,
+    "rank_corr_last18": -0.031,
+    "lost_gap_last18": -40.0,
+    "rank_corr_all": 0.078,
+    "lost_gap_all": -11.8
+   },
+   "d_prem_pct_10": {
+    "n": 51,
+    "cut_low": -0.5737915782761193,
+    "cut_high": 0.48539989358468644,
+    "median_losers": 0.061169562482699114,
+    "median_winners": 0.2133545498255507,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.32,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -0.41,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.32,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.13,
+    "lost_gap_first18": 37.5,
+    "rank_corr_last18": 0.069,
+    "lost_gap_last18": -17.8,
+    "rank_corr_all": 0.022,
+    "lost_gap_all": 5.9
+   },
+   "d_fut_10": {
+    "n": 51,
+    "cut_low": -1.9293069076538087,
+    "cut_high": 1.779247932434082,
+    "median_losers": 0.10000801086425781,
+    "median_winners": 0.5625,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.38,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -2.32,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.17,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.15,
+    "lost_gap_first18": 39.6,
+    "rank_corr_last18": 0.103,
+    "lost_gap_last18": -5.0,
+    "rank_corr_all": 0.008,
+    "lost_gap_all": 5.9
+   },
+   "iv_push_pct_10": {
+    "n": 51,
+    "cut_low": -0.09319736780750032,
+    "cut_high": 0.14532902476718246,
+    "median_losers": 0.029472617401112625,
+    "median_winners": 0.043105931553212046,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -1.51,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 4.84,
+     "big_wins": 2
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -1.1,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.053,
+    "lost_gap_first18": 7.5,
+    "rank_corr_last18": -0.101,
+    "lost_gap_last18": -19.0,
+    "rank_corr_all": 0.024,
+    "lost_gap_all": 0.0
+   },
+   "d_skew_10": {
+    "n": 51,
+    "cut_low": -0.01760631707456313,
+    "cut_high": 0.02980444249838779,
+    "median_losers": 0.013993577783363853,
+    "median_winners": 0.017487011327715907,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.33,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 6,
+     "lost_pct": 35.3,
+     "avg_ret": 3.13,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.23,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.167,
+    "lost_gap_first18": 30.9,
+    "rank_corr_last18": 0.2,
+    "lost_gap_last18": -42.9,
+    "rank_corr_all": 0.059,
+    "lost_gap_all": 5.9
+   },
+   "d_iv_30": {
+    "n": 51,
+    "cut_low": -0.01769336310912504,
+    "cut_high": 0.03663059814911757,
+    "median_losers": 0.009294499037199033,
+    "median_winners": 0.01711138332632367,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.99,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.07,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.31,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.343,
+    "lost_gap_first18": -27.8,
+    "rank_corr_last18": -0.226,
+    "lost_gap_last18": 27.5,
+    "rank_corr_all": 0.068,
+    "lost_gap_all": 0.0
+   },
+   "d_delta_30": {
+    "n": 51,
+    "cut_low": 0.0012236083020587705,
+    "cut_high": 0.006280977588348156,
+    "median_losers": 0.00473089768523427,
+    "median_winners": 0.004333127679225501,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.93,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.51,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.19,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.392,
+    "lost_gap_first18": 37.5,
+    "rank_corr_last18": 0.006,
+    "lost_gap_last18": 2.2,
+    "rank_corr_all": -0.14,
+    "lost_gap_all": 11.8
+   },
+   "d_gamma_pct_30": {
+    "n": 51,
+    "cut_low": -0.3216827326424434,
+    "cut_high": 0.005291008951175959,
+    "median_losers": -0.12707910755956897,
+    "median_winners": -0.17716653877830058,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 1.28,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.65,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.6,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.16,
+    "lost_gap_first18": 22.7,
+    "rank_corr_last18": 0.178,
+    "lost_gap_last18": -20.0,
+    "rank_corr_all": -0.041,
+    "lost_gap_all": 5.9
+   },
+   "d_theta_pct_30": {
+    "n": 51,
+    "cut_low": -0.1022226957474242,
+    "cut_high": 0.26486911787183554,
+    "median_losers": -0.046332401267434875,
+    "median_winners": 0.07348801941726713,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.79,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.24,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 1.2,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.499,
+    "lost_gap_first18": -42.7,
+    "rank_corr_last18": -0.151,
+    "lost_gap_last18": 12.5,
+    "rank_corr_all": 0.179,
+    "lost_gap_all": -11.8
+   },
+   "d_prem_pct_30": {
+    "n": 51,
+    "cut_low": 0.479510913900564,
+    "cut_high": 2.2510210253160703,
+    "median_losers": 1.5078012686622122,
+    "median_winners": 1.4439689992233329,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.44,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -0.67,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.46,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.233,
+    "lost_gap_first18": 25.0,
+    "rank_corr_last18": -0.01,
+    "lost_gap_last18": 2.2,
+    "rank_corr_all": -0.103,
+    "lost_gap_all": 5.9
+   },
+   "d_fut_30": {
+    "n": 51,
+    "cut_low": 1.0493231582641598,
+    "cut_high": 6.654505577087402,
+    "median_losers": 5.225006103515625,
+    "median_winners": 4.043750762939453,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.93,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.78,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.08,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.314,
+    "lost_gap_first18": 35.7,
+    "rank_corr_last18": -0.061,
+    "lost_gap_last18": 0.0,
+    "rank_corr_all": -0.112,
+    "lost_gap_all": 5.9
+   },
+   "iv_push_pct_30": {
+    "n": 51,
+    "cut_low": -0.07063842291784649,
+    "cut_high": 0.23857164616245213,
+    "median_losers": 0.03577872273286234,
+    "median_winners": 0.10765530677196683,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.35,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.56,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.31,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.36,
+    "lost_gap_first18": -38.9,
+    "rank_corr_last18": -0.262,
+    "lost_gap_last18": 27.5,
+    "rank_corr_all": 0.067,
+    "lost_gap_all": -5.9
+   },
+   "d_skew_30": {
+    "n": 51,
+    "cut_low": -0.0128177238011598,
+    "cut_high": 0.04984888605592095,
+    "median_losers": -0.0010745502354525538,
+    "median_winners": 0.022674581597587062,
+    "low": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -0.66,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.54,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 5,
+     "lost_pct": 29.4,
+     "avg_ret": 4.43,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.479,
+    "lost_gap_first18": -53.6,
+    "rank_corr_last18": -0.191,
+    "lost_gap_last18": 2.4,
+    "rank_corr_all": 0.244,
+    "lost_gap_all": -29.4
+   },
+   "d_iv_60": {
+    "n": 51,
+    "cut_low": -0.025296321845192205,
+    "cut_high": 0.05516663199828661,
+    "median_losers": -0.00493365654188338,
+    "median_winners": -0.003143152794794768,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.25,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 6,
+     "lost_pct": 35.3,
+     "avg_ret": 5.03,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -4.05,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.045,
+    "lost_gap_first18": -16.4,
+    "rank_corr_last18": -0.13,
+    "lost_gap_last18": 35.7,
+    "rank_corr_all": -0.134,
+    "lost_gap_all": 5.9
+   },
+   "d_delta_60": {
+    "n": 51,
+    "cut_low": 0.00680380949801187,
+    "cut_high": 0.011678441580123497,
+    "median_losers": 0.010302024637932394,
+    "median_winners": 0.008503218760883446,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.89,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.99,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.65,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.345,
+    "lost_gap_first18": 30.4,
+    "rank_corr_last18": 0.056,
+    "lost_gap_last18": null,
+    "rank_corr_all": -0.143,
+    "lost_gap_all": 5.9
+   },
+   "d_gamma_pct_60": {
+    "n": 51,
+    "cut_low": -0.7366533081025078,
+    "cut_high": -0.015367609753321795,
+    "median_losers": -0.1878764045268544,
+    "median_winners": -0.20033841333130242,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -2.85,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.83,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.25,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.002,
+    "lost_gap_first18": 6.4,
+    "rank_corr_last18": 0.132,
+    "lost_gap_last18": -19.0,
+    "rank_corr_all": 0.135,
+    "lost_gap_all": -5.9
+   },
+   "d_theta_pct_60": {
+    "n": 51,
+    "cut_low": -0.3492831094688339,
+    "cut_high": 0.1723568155783135,
+    "median_losers": -0.10722075115691121,
+    "median_winners": -0.11688243131473541,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.41,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 4.03,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -3.21,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.147,
+    "lost_gap_first18": -16.4,
+    "rank_corr_last18": -0.126,
+    "lost_gap_last18": 19.0,
+    "rank_corr_all": -0.102,
+    "lost_gap_all": 0.0
+   },
+   "d_prem_pct_60": {
+    "n": 51,
+    "cut_low": 2.39341909175022,
+    "cut_high": 3.951594916161504,
+    "median_losers": 3.535591786314951,
+    "median_winners": 2.58077471824375,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 3.32,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.15,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -2.23,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.291,
+    "lost_gap_first18": 23.9,
+    "rank_corr_last18": 0.003,
+    "lost_gap_last18": 37.5,
+    "rank_corr_all": -0.167,
+    "lost_gap_all": 17.6
+   },
+   "d_fut_60": {
+    "n": 51,
+    "cut_low": 7.412373466491699,
+    "cut_high": 11.917046632766723,
+    "median_losers": 9.887500762939453,
+    "median_winners": 8.724998474121094,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.83,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.01,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -0.61,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.279,
+    "lost_gap_first18": 27.8,
+    "rank_corr_last18": 0.019,
+    "lost_gap_last18": null,
+    "rank_corr_all": -0.111,
+    "lost_gap_all": 11.8
+   },
+   "iv_push_pct_60": {
+    "n": 51,
+    "cut_low": -0.12007246398238933,
+    "cut_high": 0.3381509165462231,
+    "median_losers": -0.01063841549107059,
+    "median_winners": -0.014752055594531398,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.25,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 6,
+     "lost_pct": 35.3,
+     "avg_ret": 5.03,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -4.05,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.037,
+    "lost_gap_first18": -16.4,
+    "rank_corr_last18": -0.114,
+    "lost_gap_last18": 35.7,
+    "rank_corr_all": -0.127,
+    "lost_gap_all": 5.9
+   },
+   "d_skew_60": {
+    "n": 51,
+    "cut_low": -0.017283298002410727,
+    "cut_high": 0.029858261340351588,
+    "median_losers": -0.003434947832831048,
+    "median_winners": 0.003144541525786082,
+    "low": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.8,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.28,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 2.75,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.119,
+    "lost_gap_first18": -2.7,
+    "rank_corr_last18": 0.204,
+    "lost_gap_last18": -33.3,
+    "rank_corr_all": 0.11,
+    "lost_gap_all": -17.6
+   },
+   "d_iv_300": {
+    "n": 51,
+    "cut_low": -0.11597371532730337,
+    "cut_high": 0.06350374394939666,
+    "median_losers": -0.0510883652950711,
+    "median_winners": -0.08055373780416486,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 3.18,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.88,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -2.83,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.075,
+    "lost_gap_first18": 8.3,
+    "rank_corr_last18": -0.229,
+    "lost_gap_last18": 20.0,
+    "rank_corr_all": -0.19,
+    "lost_gap_all": 11.8
+   },
+   "d_delta_300": {
+    "n": 51,
+    "cut_low": 0.009342609834128742,
+    "cut_high": 0.03070188161538261,
+    "median_losers": 0.014722863700930344,
+    "median_winners": 0.022589482642971392,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.6,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 0.32,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.3,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.172,
+    "lost_gap_first18": -25.7,
+    "rank_corr_last18": -0.173,
+    "lost_gap_last18": -1.4,
+    "rank_corr_all": 0.027,
+    "lost_gap_all": -5.9
+   },
+   "d_gamma_pct_300": {
+    "n": 51,
+    "cut_low": -0.9905262317481142,
+    "cut_high": 0.5557880013576558,
+    "median_losers": 0.04166628494259861,
+    "median_winners": -0.09394939729379104,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": -0.99,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.66,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 4.87,
+     "big_wins": 2
+    },
+    "rank_corr_first18": -0.068,
+    "lost_gap_first18": 12.7,
+    "rank_corr_last18": 0.314,
+    "lost_gap_last18": -14.3,
+    "rank_corr_all": 0.118,
+    "lost_gap_all": 5.9
+   },
+   "d_theta_pct_300": {
+    "n": 51,
+    "cut_low": -0.8748558268316976,
+    "cut_high": 0.14265675034049735,
+    "median_losers": -0.20642029081130442,
+    "median_winners": -0.36998681293111124,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.07,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 3.63,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -3.47,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.133,
+    "lost_gap_first18": 8.3,
+    "rank_corr_last18": -0.129,
+    "lost_gap_last18": 20.0,
+    "rank_corr_all": -0.199,
+    "lost_gap_all": 11.8
+   },
+   "d_prem_pct_300": {
+    "n": 51,
+    "cut_low": 1.7046055773798696,
+    "cut_high": 9.399895600007516,
+    "median_losers": 4.9905012282352335,
+    "median_winners": 8.415720162639651,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.6,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 0.14,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 1.49,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.129,
+    "lost_gap_first18": -30.2,
+    "rank_corr_last18": -0.181,
+    "lost_gap_last18": -5.0,
+    "rank_corr_all": 0.013,
+    "lost_gap_all": -11.8
+   },
+   "d_fut_300": {
+    "n": 51,
+    "cut_low": 8.980370407104488,
+    "cut_high": 30.433753566741945,
+    "median_losers": 16.275009155273438,
+    "median_winners": 23.06874656677246,
+    "low": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": 1.1,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -0.85,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.98,
+     "big_wins": 1
+    },
+    "rank_corr_first18": 0.198,
+    "lost_gap_first18": -25.7,
+    "rank_corr_last18": -0.177,
+    "lost_gap_last18": -1.4,
+    "rank_corr_all": 0.05,
+    "lost_gap_all": -5.9
+   },
+   "iv_push_pct_300": {
+    "n": 51,
+    "cut_low": -0.5900120004273226,
+    "cut_high": 0.6799954084443957,
+    "median_losers": -0.09754759906422095,
+    "median_winners": -0.2824973553803813,
+    "low": {
+     "n": 17,
+     "lost": 7,
+     "lost_pct": 41.2,
+     "avg_ret": 5.48,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 17,
+     "lost": 10,
+     "lost_pct": 58.8,
+     "avg_ret": -1.1,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": -2.15,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.02,
+    "lost_gap_first18": -6.4,
+    "rank_corr_last18": -0.274,
+    "lost_gap_last18": 16.7,
+    "rank_corr_all": -0.145,
+    "lost_gap_all": 5.9
+   },
+   "d_skew_300": {
+    "n": 51,
+    "cut_low": -0.035399524601149285,
+    "cut_high": 0.03536783335468841,
+    "median_losers": 0.011076490346106915,
+    "median_winners": -0.004701044883632932,
+    "low": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 1.71,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 17,
+     "lost": 8,
+     "lost_pct": 47.1,
+     "avg_ret": 2.38,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 17,
+     "lost": 9,
+     "lost_pct": 52.9,
+     "avg_ret": -1.86,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.11,
+    "lost_gap_first18": 0.0,
+    "rank_corr_last18": -0.2,
+    "lost_gap_last18": -5.0,
+    "rank_corr_all": 0.005,
+    "lost_gap_all": 5.9
+   },
+   "d_iv_900": {
+    "n": 43,
+    "cut_low": -0.1773436088301494,
+    "cut_high": 0.017539273962428915,
+    "median_losers": -0.09556330030011662,
+    "median_winners": -0.07680231266249393,
+    "low": {
+     "n": 14,
+     "lost": 8,
+     "lost_pct": 57.1,
+     "avg_ret": 1.95,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 8,
+     "lost_pct": 53.3,
+     "avg_ret": -0.07,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": -0.94,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.108,
+    "lost_gap_first18": -25.0,
+    "rank_corr_last18": -0.009,
+    "lost_gap_last18": -8.3,
+    "rank_corr_all": -0.082,
+    "lost_gap_all": -14.3
+   },
+   "d_delta_900": {
+    "n": 43,
+    "cut_low": 0.009029650449480753,
+    "cut_high": 0.04330204475998356,
+    "median_losers": 0.013019842412498817,
+    "median_winners": 0.029604409006722565,
+    "low": {
+     "n": 14,
+     "lost": 10,
+     "lost_pct": 71.4,
+     "avg_ret": -2.55,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 6,
+     "lost_pct": 40.0,
+     "avg_ret": 4.1,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": -0.91,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.256,
+    "lost_gap_first18": -50.0,
+    "rank_corr_last18": 0.187,
+    "lost_gap_last18": -17.9,
+    "rank_corr_all": 0.143,
+    "lost_gap_all": -28.6
+   },
+   "d_gamma_pct_900": {
+    "n": 43,
+    "cut_low": -0.27431866441923725,
+    "cut_high": 1.594521662195848,
+    "median_losers": 1.4399089723167502,
+    "median_winners": 0.6807005657852194,
+    "low": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": -0.94,
+     "big_wins": 0
+    },
+    "mid": {
+     "n": 15,
+     "lost": 6,
+     "lost_pct": 40.0,
+     "avg_ret": 3.09,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 10,
+     "lost_pct": 71.4,
+     "avg_ret": -1.44,
+     "big_wins": 1
+    },
+    "rank_corr_first18": -0.201,
+    "lost_gap_first18": 38.9,
+    "rank_corr_last18": -0.003,
+    "lost_gap_last18": 15.0,
+    "rank_corr_all": -0.091,
+    "lost_gap_all": 28.6
+   },
+   "d_theta_pct_900": {
+    "n": 43,
+    "cut_low": -0.6527857084114672,
+    "cut_high": 0.41971890125835637,
+    "median_losers": -0.05846210320268885,
+    "median_winners": -0.1190481071656313,
+    "low": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": 2.67,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 7,
+     "lost_pct": 46.7,
+     "avg_ret": 2.22,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 8,
+     "lost_pct": 57.1,
+     "avg_ret": -4.11,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.008,
+    "lost_gap_first18": -25.0,
+    "rank_corr_last18": -0.121,
+    "lost_gap_last18": null,
+    "rank_corr_all": -0.236,
+    "lost_gap_all": 7.1
+   },
+   "d_prem_pct_900": {
+    "n": 43,
+    "cut_low": 0.1492969486924461,
+    "cut_high": 22.31522125206382,
+    "median_losers": 2.7110174806785237,
+    "median_winners": 9.05299045398069,
+    "low": {
+     "n": 14,
+     "lost": 10,
+     "lost_pct": 71.4,
+     "avg_ret": -2.55,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 6,
+     "lost_pct": 40.0,
+     "avg_ret": 4.1,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": -0.91,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.258,
+    "lost_gap_first18": -50.0,
+    "rank_corr_last18": 0.131,
+    "lost_gap_last18": -17.9,
+    "rank_corr_all": 0.116,
+    "lost_gap_all": -28.6
+   },
+   "d_fut_900": {
+    "n": 43,
+    "cut_low": 8.196152690887448,
+    "cut_high": 42.154747830963146,
+    "median_losers": 13.86874771118164,
+    "median_winners": 26.275012969970703,
+    "low": {
+     "n": 14,
+     "lost": 10,
+     "lost_pct": 71.4,
+     "avg_ret": -2.55,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 5,
+     "lost_pct": 33.3,
+     "avg_ret": 5.68,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": -2.59,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.342,
+    "lost_gap_first18": -45.5,
+    "rank_corr_last18": 0.154,
+    "lost_gap_last18": null,
+    "rank_corr_all": 0.133,
+    "lost_gap_all": -21.4
+   },
+   "iv_push_pct_900": {
+    "n": 43,
+    "cut_low": -0.5761856311505268,
+    "cut_high": 0.6158021123866818,
+    "median_losers": -0.199754452987375,
+    "median_winners": -0.3029118707176958,
+    "low": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": 5.42,
+     "big_wins": 2
+    },
+    "mid": {
+     "n": 15,
+     "lost": 9,
+     "lost_pct": 60.0,
+     "avg_ret": -2.39,
+     "big_wins": 0
+    },
+    "high": {
+     "n": 14,
+     "lost": 6,
+     "lost_pct": 42.9,
+     "avg_ret": -1.93,
+     "big_wins": 0
+    },
+    "rank_corr_first18": 0.122,
+    "lost_gap_first18": -37.9,
+    "rank_corr_last18": -0.055,
+    "lost_gap_last18": null,
+    "rank_corr_all": -0.08,
+    "lost_gap_all": -7.1
+   },
+   "d_skew_900": {
+    "n": 43,
+    "cut_low": -0.04065542225394852,
+    "cut_high": 0.005819878022062588,
+    "median_losers": -0.019882007482918684,
+    "median_winners": -0.009347367514705995,
+    "low": {
+     "n": 14,
+     "lost": 8,
+     "lost_pct": 57.1,
+     "avg_ret": -0.17,
+     "big_wins": 1
+    },
+    "mid": {
+     "n": 15,
+     "lost": 7,
+     "lost_pct": 46.7,
+     "avg_ret": 2.02,
+     "big_wins": 1
+    },
+    "high": {
+     "n": 14,
+     "lost": 7,
+     "lost_pct": 50.0,
+     "avg_ret": -1.05,
+     "big_wins": 0
+    },
+    "rank_corr_first18": -0.053,
+    "lost_gap_first18": 19.7,
+    "rank_corr_last18": -0.059,
+    "lost_gap_last18": null,
+    "rank_corr_all": 0.093,
+    "lost_gap_all": -7.1
+   }
+  }
+ },
+ "n_account": 257,
+ "lost_account": 115
+}

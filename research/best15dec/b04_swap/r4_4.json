@@ -1,0 +1,114 @@
+[
+ {
+  "name": "hold10_all_14h",
+  "lost": 81,
+  "trades": 227,
+  "lost_change": 2,
+  "end_rs": 143951050570,
+  "x": 0.817,
+  "x_first18": 0.907,
+  "x_last18": 0.902,
+  "x_live": 0.982,
+  "x_costs": 0.978,
+  "x_nobig": 0.817,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   2,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "hold20_all_14h",
+  "lost": 80,
+  "trades": 227,
+  "lost_change": 1,
+  "end_rs": 205305997841,
+  "x": 1.165,
+  "x_first18": 1.065,
+  "x_last18": 1.093,
+  "x_live": 1.099,
+  "x_costs": 1.007,
+  "x_nobig": 1.166,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "hold30_all_14h",
+  "lost": 80,
+  "trades": 227,
+  "lost_change": 1,
+  "end_rs": 169994255527,
+  "x": 0.965,
+  "x_first18": 0.965,
+  "x_last18": 1.0,
+  "x_live": 1.0,
+  "x_costs": 0.997,
+  "x_nobig": 0.966,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "hold45_all_14h",
+  "lost": 79,
+  "trades": 227,
+  "lost_change": 0,
+  "end_rs": 183012010673,
+  "x": 1.039,
+  "x_first18": 1.039,
+  "x_last18": 1.0,
+  "x_live": 1.0,
+  "x_costs": 1.002,
+  "x_nobig": 1.038,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": false,
+  "strict": false
+ }
+]

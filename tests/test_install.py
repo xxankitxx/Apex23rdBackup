@@ -33,6 +33,13 @@ def test_install_dashboard_assets(tmp_path):
         '<link href="/static/theme.css?v=42"><script src="/static/app.js"></script>'
         '<script src="/static/held.js" onerror="this.remove()"></script>')
     (tmp_path / "app.js").touch()
+    # 22 Dec: a required file that is not linked, is absent or is empty is reported too
+    need = run_apex.DASHBOARD_ASSETS | {"theme.css", "insight-research.js", "sr-paper.js"}   # the observer's two own files
+    assert run_apex.missing_dashboard_files(tmp_path) == sorted("/static/" + n for n in need)
+    links = "".join(f'<script src="/static/{n}"></script>' for n in sorted(run_apex.DASHBOARD_ASSETS))
+    (tmp_path / "index.html").write_text('<link href="/static/theme.css?v=42">' + links)
+    for n in need - {"theme.css"}:
+        (tmp_path / n).write_text("x")
     assert run_apex.missing_dashboard_files(tmp_path) == ["/static/theme.css"]
 
 
@@ -68,6 +75,7 @@ def test_check_is_offline_and_cannot_produce_a_go(monkeypatch, capsys):
 
     monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)
     monkeypatch.setattr(run_apex, "summit_preflight", lambda day: None)
+    monkeypatch.setattr(run_apex, "summit_preflight_shape", lambda day: None)   # 23 Dec: the pair-shape check reads the same saved state
     monkeypatch.setattr(run_apex, "scan_credentials", lambda root: [])
     monkeypatch.setattr(run_apex.socket, "create_connection", unexpected)
     monkeypatch.setattr(run_apex, "supervise", unexpected)

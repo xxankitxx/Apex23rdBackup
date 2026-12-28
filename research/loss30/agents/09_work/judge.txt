@@ -1,0 +1,213 @@
+LOSS SPLIT, last 30: trades | nifty part, rest (decay, volatility, delta error), cost
+adv_expand   all           326 cost    0.1 nifty    1.5 rest   -0.9 | Nifty pts 60s before  10.4 5m  24.6 15m run  41.8 | after 10s   0.9 30s   0.8 60s   1.2 best  27.6 at sale    1.6 | not Nifty (rest<-half) 37 hold 14.6 expl60  0.7
+adv_expand   STRAIGHT       34 cost  -12.8 nifty   -9.7 rest   -2.6 | Nifty pts 60s before  10.9 5m  24.3 15m run  44.2 | after 10s  -2.2 30s  -6.6 60s -10.2 best   1.4 at sale  -23.9 | not Nifty (rest<-half) 2 hold  6.3 expl60  1.2
+adv_expand   other losers  146 cost   -9.7 nifty   -6.7 rest   -2.5 | Nifty pts 60s before  10.6 5m  25.6 15m run  43.2 | after 10s   1.1 30s   0.7 60s  -0.1 best  13.3 at sale  -15.2 | not Nifty (rest<-half) 35 hold 10.7 expl60  0.9
+adv_expand   won           146 cost   12.9 nifty   12.3 rest    1.2 | Nifty pts 60s before  10.1 5m  23.7 15m run  39.9 | after 10s   1.4 30s   2.6 60s   5.1 best  48.0 at sale   24.2 | not Nifty (rest<-half) 0 hold 20.4 expl60  0.3
+ch_break     all            93 cost   -0.9 nifty    0.1 rest   -0.5 | Nifty pts 60s before  13.5 5m  27.2 15m run  59.9 | after 10s   0.7 30s   1.2 60s   1.6 best  30.8 at sale    0.7 | not Nifty (rest<-half) 9 hold 14.8 expl60  0.7
+ch_break     STRAIGHT        7 cost  -14.6 nifty  -13.4 rest   -0.7 | Nifty pts 60s before  18.8 5m  29.6 15m run  59.4 | after 10s  -1.4 30s  -6.3 60s -19.7 best   1.9 at sale  -43.4 | not Nifty (rest<-half) 0 hold  9.1 expl60 -0.1
+ch_break     other losers   39 cost   -9.6 nifty   -7.1 rest   -2.0 | Nifty pts 60s before  12.9 5m  27.6 15m run  62.3 | after 10s   0.1 30s  -0.1 60s   0.3 best  15.8 at sale  -22.8 | not Nifty (rest<-half) 9 hold 14.1 expl60  0.9
+ch_break     won            47 cost    8.4 nifty    8.1 rest    0.8 | Nifty pts 60s before  13.2 5m  26.5 15m run  58.0 | after 10s   1.4 30s   3.5 60s   5.9 best  47.6 at sale   26.8 | not Nifty (rest<-half) 0 hold 16.3 expl60  0.6
+sq_expand    all            60 cost    2.0 nifty    3.8 rest   -1.2 | Nifty pts 60s before   7.9 5m  15.0 15m run  28.7 | after 10s   0.8 30s   0.9 60s   1.3 best  31.9 at sale    5.8 | not Nifty (rest<-half) 12 hold 26.3 expl60  1.1
+sq_expand    STRAIGHT        5 cost  -14.4 nifty  -10.1 rest   -3.8 | Nifty pts 60s before   8.7 5m  21.8 15m run  38.8 | after 10s   0.2 30s  -5.2 60s  -7.0 best   2.3 at sale  -24.0 | not Nifty (rest<-half) 0 hold  8.7 expl60  1.4
+sq_expand    other losers   29 cost   -8.0 nifty   -4.4 rest   -3.2 | Nifty pts 60s before   8.7 5m  15.0 15m run  28.4 | after 10s   0.4 30s   1.0 60s   1.0 best  19.1 at sale  -12.2 | not Nifty (rest<-half) 12 hold 19.2 expl60  1.1
+sq_expand    won            26 cost   16.5 nifty   15.5 rest    1.5 | Nifty pts 60s before   6.8 5m  13.6 15m run  27.1 | after 10s   1.2 30s   2.0 60s   3.1 best  51.8 at sale   31.5 | not Nifty (rest<-half) 0 hold 37.7 expl60  1.1
+rev_fbreak   all            27 cost    1.3 nifty    1.7 rest    0.1 | Nifty pts 60s before   5.3 5m -14.6 15m run  11.5 | after 10s   1.1 30s   2.5 60s   2.9 best  27.0 at sale    1.1 | not Nifty (rest<-half) 3 hold 20.3 expl60  0.6
+rev_fbreak   STRAIGHT        6 cost  -13.6 nifty  -11.1 rest   -2.0 | Nifty pts 60s before   4.4 5m  -8.9 15m run  11.5 | after 10s  -0.3 30s  -0.6 60s  -2.7 best   3.7 at sale  -32.7 | not Nifty (rest<-half) 1 hold 14.3 expl60  1.0
+rev_fbreak   other losers   10 cost  -10.3 nifty   -7.9 rest   -1.8 | Nifty pts 60s before   6.2 5m -21.4 15m run  12.8 | after 10s   2.1 30s   4.4 60s   4.7 best  17.7 at sale  -29.7 | not Nifty (rest<-half) 2 hold 25.2 expl60  0.5
+rev_fbreak   won            11 cost   19.9 nifty   17.4 rest    3.0 | Nifty pts 60s before   5.1 5m -11.6 15m run  10.2 | after 10s   0.9 30s   2.5 60s   4.5 best  48.0 at sale   47.5 | not Nifty (rest<-half) 0 hold 19.2 expl60  0.6
+noise_brk    all            26 cost   -0.9 nifty    1.1 rest   -1.5 | Nifty pts 60s before  14.5 5m  15.0 15m run  55.4 | after 10s   0.4 30s   0.8 60s   1.8 best  28.3 at sale    1.5 | not Nifty (rest<-half) 1 hold 13.9 expl60  0.4
+noise_brk    STRAIGHT        5 cost  -12.5 nifty  -10.1 rest   -1.9 | Nifty pts 60s before   9.7 5m   4.7 15m run  35.2 | after 10s  -3.4 30s  -7.0 60s  -8.5 best   5.4 at sale  -35.6 | not Nifty (rest<-half) 0 hold 14.1 expl60 -0.6
+noise_brk    other losers    6 cost  -12.2 nifty   -7.5 rest   -4.2 | Nifty pts 60s before  16.2 5m  33.3 15m run  79.4 | after 10s   0.4 30s   3.2 60s   1.3 best  16.4 at sale  -23.8 | not Nifty (rest<-half) 1 hold 10.1 expl60  1.4
+noise_brk    won            15 cost    7.5 nifty    8.3 rest   -0.3 | Nifty pts 60s before  15.4 5m  11.2 15m run  52.5 | after 10s   1.6 30s   2.5 60s   5.4 best  40.6 at sale   24.0 | not Nifty (rest<-half) 0 hold 15.3 expl60  0.4
+ec_noise_brk all            18 cost   -3.8 nifty   -1.4 rest   -1.9 | Nifty pts 60s before  10.1 5m  11.4 15m run  54.2 | after 10s  -0.2 30s   0.0 60s  -0.1 best  18.0 at sale   -7.3 | not Nifty (rest<-half) 2 hold  8.3 expl60  0.5
+ec_noise_brk STRAIGHT        5 cost   -9.4 nifty   -6.7 rest   -2.2 | Nifty pts 60s before   3.6 5m  -6.6 15m run  41.1 | after 10s  -4.2 30s  -5.6 60s  -5.2 best   4.2 at sale  -21.3 | not Nifty (rest<-half) 1 hold  3.4 expl60  0.4
+ec_noise_brk other losers    6 cost  -11.6 nifty   -7.2 rest   -3.8 | Nifty pts 60s before  16.2 5m  33.3 15m run  79.4 | after 10s   0.4 30s   3.2 60s   1.3 best  15.8 at sale  -23.0 | not Nifty (rest<-half) 1 hold  9.2 expl60  1.4
+ec_noise_brk won             7 cost    6.8 nifty    7.4 rest   -0.1 | Nifty pts 60s before   9.4 5m   5.5 15m run  42.0 | after 10s   2.2 30s   1.4 60s   2.4 best  29.7 at sale   16.2 | not Nifty (rest<-half) 0 hold 11.0 expl60 -0.1
+itm_vw       all            21 cost   -0.5 nifty    2.5 rest   -2.4 | Nifty pts 60s before  12.2 5m  11.3 15m run  34.7 | after 10s  -0.8 30s  -0.1 60s   2.0 best  19.3 at sale    2.8 | not Nifty (rest<-half) 4 hold  6.0 expl60  1.1
+itm_vw       STRAIGHT        1 cost  -16.2 nifty  -12.8 rest   -2.9 | Nifty pts 60s before  20.6 5m   3.8 15m run  23.1 | after 10s  -6.2 30s  -8.8 60s -13.6 best   0.0 at sale  -15.2 | not Nifty (rest<-half) 0 hold  1.0 expl60 -2.6
+itm_vw       other losers    8 cost  -17.9 nifty  -10.6 rest   -6.7 | Nifty pts 60s before  14.8 5m  19.5 15m run  40.7 | after 10s  -2.1 30s  -5.8 60s  -8.7 best   6.2 at sale  -12.7 | not Nifty (rest<-half) 4 hold  4.5 expl60  5.7
+itm_vw       won            12 cost   12.3 nifty   12.5 rest    0.4 | Nifty pts 60s before   9.7 5m   6.5 15m run  31.6 | after 10s   0.4 30s   4.5 60s  10.4 best  29.6 at sale   14.7 | not Nifty (rest<-half) 0 hold  7.4 expl60 -1.7
+summit_turn  all            19 cost   -1.4 nifty    0.9 rest   -1.8 | Nifty pts 60s before  -1.4 5m -19.0 15m run   6.7 | after 10s   0.2 30s   1.4 60s   0.5 best  14.8 at sale    0.4 | not Nifty (rest<-half) 5 hold 14.9 expl60  1.6
+summit_turn  STRAIGHT        2 cost  -11.3 nifty   -9.1 rest   -1.7 | Nifty pts 60s before   1.7 5m -19.5 15m run   8.7 | after 10s  -0.7 30s  -4.8 60s  -9.8 best   2.6 at sale  -26.9 | not Nifty (rest<-half) 0 hold  7.2 expl60  1.2
+summit_turn  other losers   10 cost   -9.6 nifty   -5.5 rest   -3.6 | Nifty pts 60s before   0.6 5m -18.6 15m run   7.7 | after 10s   0.1 30s   1.5 60s  -0.2 best  10.7 at sale   -6.8 | not Nifty (rest<-half) 5 hold 11.6 expl60  2.2
+summit_turn  won             7 cost   13.0 nifty   12.8 rest    0.8 | Nifty pts 60s before  -5.0 5m -19.4 15m run   4.6 | after 10s   0.6 30s   3.1 60s   4.5 best  24.0 at sale   18.4 | not Nifty (rest<-half) 0 hold 21.8 expl60  0.8
+random_entry all           164 cost   -0.7 nifty   -0.5 rest    0.4 | Nifty pts 60s before   4.6 5m   5.6 15m run  26.9 | after 10s  -0.0 30s   0.1 60s   0.4 best  18.1 at sale   -2.9 | not Nifty (rest<-half) 20 hold  5.7 expl60  0.2
+random_entry STRAIGHT       35 cost   -5.8 nifty   -4.2 rest   -1.0 | Nifty pts 60s before   4.0 5m   5.1 15m run  22.7 | after 10s  -1.3 30s  -4.0 60s  -6.3 best   1.7 at sale  -11.3 | not Nifty (rest<-half) 1 hold  2.1 expl60 -0.3
+random_entry other losers   72 cost   -5.1 nifty   -5.1 rest    0.5 | Nifty pts 60s before   5.1 5m   7.3 15m run  27.7 | after 10s   0.2 30s   0.5 60s   0.5 best   8.9 at sale  -12.3 | not Nifty (rest<-half) 19 hold  6.1 expl60  0.4
+random_entry won            57 cost    8.0 nifty    7.5 rest    1.0 | Nifty pts 60s before   4.3 5m   3.7 15m run  28.3 | after 10s   0.4 30s   2.0 60s   4.4 best  39.9 at sale   14.1 | not Nifty (rest<-half) 0 hold  7.4 expl60  0.1
+
+=== adv_expand
+1 PANIC >1%   adv_expand    [30] ch 128 (23d) losers 79 winners 49 avg-ch -1.32>+0.00 lost 180>101 day -6.64>+5.33 odd +10.20 even +13.74 nobest +6.63 random drop +4.19, as good 9%
+1 PANIC >2%   adv_expand    [30] ch 63 (15d) losers 43 winners 20 avg-ch -2.70>+0.00 lost 180>137 day -6.64>+1.46 odd +13.11 even +3.09 nobest +3.91 random drop +2.25, as good 11%
+1 PANIC >3%   adv_expand    [30] ch 36 (7d) losers 23 winners 13 avg-ch -0.72>+0.00 lost 180>157 day -6.64>-5.45 odd +5.81 even -3.42 nobest -0.65 random drop +1.47, as good 54%
+2 PRICE CAP >0.3% adv_expand    [30] ch 79 (22d) losers 38 winners 41 avg-ch +2.07>+0.00 lost 180>142 day -6.64>-4.32 odd +5.61 even -0.97 nobest -1.71 random drop +2.87, as good 56%
+2 PRICE CAP >0.6% adv_expand    [30] ch 37 (11d) losers 19 winners 18 avg-ch -1.95>+0.00 lost 180>161 day -6.64>-1.10 odd +3.99 even +7.10 nobest +3.20 random drop +1.44, as good 11%
+2 PRICE CAP >1.0% adv_expand    [30] ch 22 (8d) losers 12 winners 10 avg-ch -2.54>+0.00 lost 180>168 day -6.64>-1.48 odd +3.81 even +6.52 nobest +2.70 random drop +0.94, as good 5%
+3 LIMIT -1%   adv_expand    [30] ch 326 (23d) losers 180 winners 146 avg-ch +0.07>-0.09 lost 180>149 day -6.64>-6.31 odd +2.10 even -1.43 nobest -0.59 
+3 LIMIT -2%   adv_expand    [30] ch 326 (23d) losers 180 winners 146 avg-ch +0.07>+0.13 lost 180>126 day -6.64>-2.92 odd +3.80 even +3.64 nobest +2.15 
+3 LIMIT -4%   adv_expand    [30] ch 326 (23d) losers 180 winners 146 avg-ch +0.07>-0.26 lost 180>96 day -6.64>-5.76 odd +12.09 even -10.34 nobest -0.63 
+4 PROOF 60s   adv_expand    [30] ch 103 (23d) losers 65 winners 38 avg-ch -2.20>-3.38 lost 180>210 day -6.64>-9.53 odd +3.13 even -8.92 nobest -4.19 
+4 PROOF 120s  adv_expand    [30] ch 71 (23d) losers 46 winners 25 avg-ch -2.78>-4.21 lost 180>204 day -6.64>-8.44 odd +0.15 even -3.74 nobest -2.74 
+4 PROOF 180s  adv_expand    [30] ch 55 (22d) losers 36 winners 19 avg-ch -3.44>-4.10 lost 180>194 day -6.64>-7.78 odd +0.16 even -2.45 nobest -2.12 
+
+=== ch_break
+1 PANIC >1%   ch_break      [30] ch 33 (15d) losers 17 winners 16 avg-ch -2.27>+0.00 lost 46>29 day -2.56>+0.14 odd +6.68 even -1.28 nobest +1.85 random drop +0.90, as good 14%
+1 PANIC >2%   ch_break      [30] ch 15 (8d) losers 9 winners 6 avg-ch -6.11>+0.00 lost 46>37 day -2.56>+0.36 odd +5.32 even +0.52 nobest +2.08 random drop +0.47, as good 2%
+1 PANIC >3%   ch_break      [30] ch 6 (5d) losers 5 winners 1 avg-ch -10.78>+0.00 lost 46>41 day -2.56>-0.76 odd +2.02 even +1.58 nobest +1.13 random drop +0.16, as good 2%
+2 PRICE CAP >0.3% ch_break      [30] ch 27 (13d) losers 14 winners 13 avg-ch -0.98>+0.00 lost 46>32 day -2.56>-1.61 odd +3.21 even -1.32 nobest +0.42 random drop +0.72, as good 46%
+2 PRICE CAP >0.6% ch_break      [30] ch 11 (8d) losers 6 winners 5 avg-ch -2.05>+0.00 lost 46>40 day -2.56>-2.07 odd -0.53 even +1.49 nobest +0.03 random drop +0.35, as good 45%
+2 PRICE CAP >1.0% ch_break      [30] ch 3 (3d) losers 3 winners 0 avg-ch -8.27>+0.00 lost 46>43 day -2.56>-1.86 odd +0.51 even +0.89 nobest +0.45 random drop +0.09, as good 16%
+3 LIMIT -1%   ch_break      [30] ch 93 (21d) losers 46 winners 47 avg-ch -0.88>-1.47 lost 46>42 day -2.56>-4.56 odd -1.15 even -2.85 nobest -2.36 
+3 LIMIT -2%   ch_break      [30] ch 93 (21d) losers 46 winners 47 avg-ch -0.88>-0.68 lost 46>35 day -2.56>-2.34 odd +0.27 even +0.16 nobest -0.69 
+3 LIMIT -4%   ch_break      [30] ch 93 (21d) losers 46 winners 47 avg-ch -0.88>-0.80 lost 46>18 day -2.56>-2.44 odd +1.00 even -0.76 nobest -0.80 
+4 PROOF 60s   ch_break      [30] ch 36 (18d) losers 21 winners 15 avg-ch -2.72>-2.56 lost 46>59 day -2.56>-2.33 odd -2.41 even +2.86 nobest -0.67 
+4 PROOF 120s  ch_break      [30] ch 25 (14d) losers 16 winners 9 avg-ch -3.86>-4.01 lost 46>54 day -2.56>-2.42 odd -2.73 even +3.00 nobest -0.65 
+4 PROOF 180s  ch_break      [30] ch 22 (13d) losers 14 winners 8 avg-ch -4.60>-4.21 lost 46>54 day -2.56>-1.98 odd -1.26 even +2.41 nobest -0.26 
+
+=== sq_expand
+1 PANIC >1%   sq_expand     [30] ch 29 (18d) losers 17 winners 12 avg-ch +1.40>+0.00 lost 34>17 day +4.81>+2.32 odd +1.18 even -6.15 nobest -3.62 random drop -2.53, as good 52%
+1 PANIC >2%   sq_expand     [30] ch 10 (7d) losers 5 winners 5 avg-ch +5.36>+0.00 lost 34>29 day +4.81>+2.42 odd -1.09 even -3.70 nobest -2.98 random drop -0.90, as good 80%
+1 PANIC >3%   sq_expand     [30] ch 7 (5d) losers 3 winners 4 avg-ch +7.77>+0.00 lost 34>31 day +4.81>+2.37 odd -1.62 even -3.25 nobest -3.02 random drop -0.70, as good 88%
+2 PRICE CAP >0.3% sq_expand     [30] ch 12 (10d) losers 7 winners 5 avg-ch -0.64>+0.00 lost 34>27 day +4.81>+5.15 odd -0.57 even +1.24 nobest -0.15 random drop -1.09, as good 24%
+2 PRICE CAP >0.6% sq_expand     [30] ch 7 (6d) losers 5 winners 2 avg-ch -2.01>+0.00 lost 34>29 day +4.81>+5.44 odd +0.12 even +1.14 nobest +0.15 random drop -0.59, as good 23%
+2 PRICE CAP >1.0% sq_expand     [30] ch 2 (2d) losers 1 winners 1 avg-ch +6.70>+0.00 lost 34>33 day +4.81>+4.48 odd -0.67 even +0.00 nobest -0.42 random drop -0.16, as good 65%
+3 LIMIT -1%   sq_expand     [30] ch 60 (25d) losers 34 winners 26 avg-ch +2.05>+1.65 lost 34>28 day +4.81>+3.30 odd +0.30 even -3.32 nobest -2.05 
+3 LIMIT -2%   sq_expand     [30] ch 60 (25d) losers 34 winners 26 avg-ch +2.05>+2.53 lost 34>18 day +4.81>+4.97 odd +0.83 even -0.51 nobest -0.24 
+3 LIMIT -4%   sq_expand     [30] ch 60 (25d) losers 34 winners 26 avg-ch +2.05>+2.89 lost 34>9 day +4.81>+5.81 odd -1.01 even +3.00 nobest +0.09 
+4 PROOF 60s   sq_expand     [30] ch 23 (16d) losers 16 winners 7 avg-ch -0.57>-3.27 lost 34>39 day +4.81>+2.94 odd -0.73 even -3.00 nobest -2.49 
+4 PROOF 120s  sq_expand     [30] ch 15 (10d) losers 10 winners 5 avg-ch -3.68>-5.16 lost 34>38 day +4.81>+3.92 odd +1.15 even -2.94 nobest -1.45 
+4 PROOF 180s  sq_expand     [30] ch 12 (8d) losers 8 winners 4 avg-ch -3.90>-5.41 lost 34>37 day +4.81>+4.10 odd +0.79 even -2.21 nobest -1.13 
+
+=== rev_fbreak
+1 PANIC >1%   rev_fbreak    [30] ch 7 (6d) losers 5 winners 2 avg-ch -1.59>+0.00 lost 16>11 day +1.12>+1.57 odd +1.50 even -0.60 nobest -0.42 random drop -0.31, as good 31%
+1 PANIC >2%   rev_fbreak    [30] ch 4 (3d) losers 3 winners 1 avg-ch -3.51>+0.00 lost 16>13 day +1.12>+1.58 odd +1.71 even -0.80 nobest -0.41 random drop -0.15, as good 31%
+1 PANIC >3%   rev_fbreak    [30] ch 3 (2d) losers 2 winners 1 avg-ch -2.47>+0.00 lost 16>14 day +1.12>+1.31 odd +1.71 even -1.34 nobest -0.69 random drop -0.12, as good 38%
+2 PRICE CAP >0.3% rev_fbreak    [30] ch 1 (1d) losers 1 winners 0 avg-ch -14.05>+0.00 lost 16>15 day +1.12>+1.53 odd +0.81 even +0.00 nobest +0.00 random drop -0.02, as good 38%
+2 PRICE CAP >0.6% rev_fbreak    [30] ch 1 (1d) losers 1 winners 0 avg-ch -14.05>+0.00 lost 16>15 day +1.12>+1.53 odd +0.81 even +0.00 nobest +0.00 random drop -0.04, as good 38%
+2 PRICE CAP >1.0% rev_fbreak    [30] ch 1 (1d) losers 1 winners 0 avg-ch -14.05>+0.00 lost 16>15 day +1.12>+1.53 odd +0.81 even +0.00 nobest +0.00 random drop -0.05, as good 36%
+3 LIMIT -1%   rev_fbreak    [30] ch 27 (18d) losers 16 winners 11 avg-ch +1.27>+1.73 lost 16>12 day +1.12>+1.47 odd -1.63 even +2.32 nobest -0.24 
+3 LIMIT -2%   rev_fbreak    [30] ch 27 (18d) losers 16 winners 11 avg-ch +1.27>+1.87 lost 16>9 day +1.12>+1.57 odd -1.56 even +2.44 nobest -0.19 
+3 LIMIT -4%   rev_fbreak    [30] ch 27 (18d) losers 16 winners 11 avg-ch +1.27>-0.62 lost 16>5 day +1.12>-0.55 odd -3.66 even +0.31 nobest -2.26 
+4 PROOF 60s   rev_fbreak    [30] ch 15 (11d) losers 11 winners 4 avg-ch -3.69>-2.10 lost 16>18 day +1.12>+2.00 odd -2.10 even +3.86 nobest +0.18 
+4 PROOF 120s  rev_fbreak    [30] ch 9 (8d) losers 7 winners 2 avg-ch -5.97>-3.99 lost 16>18 day +1.12>+1.66 odd -1.33 even +2.40 nobest -0.11 
+4 PROOF 180s  rev_fbreak    [30] ch 9 (8d) losers 7 winners 2 avg-ch -5.97>-4.40 lost 16>18 day +1.12>+1.52 odd -1.67 even +2.45 nobest -0.26 
+
+=== noise_brk
+1 PANIC >1%   noise_brk     [30] ch 7 (6d) losers 3 winners 4 avg-ch -3.63>+0.00 lost 11>8 day -0.38>+0.14 odd -0.03 even +1.06 nobest -0.08 random drop +0.01, as good 30%
+1 PANIC >2%   noise_brk     [30] ch 4 (4d) losers 2 winners 2 avg-ch -4.93>+0.00 lost 11>9 day -0.38>+0.04 odd -0.22 even +1.06 nobest -0.18 random drop +0.00, as good 31%
+1 PANIC >3%   noise_brk     [30] ch 3 (3d) losers 2 winners 1 avg-ch -10.29>+0.00 lost 11>9 day -0.38>+0.54 odd +0.78 even +1.06 nobest +0.33 random drop -0.01, as good 6%
+2 PRICE CAP >0.3% noise_brk     [30] ch 6 (6d) losers 2 winners 4 avg-ch +3.91>+0.00 lost 11>9 day -0.38>-1.52 odd -1.41 even -0.87 nobest -1.58 random drop -0.01, as good 88%
+2 PRICE CAP >0.6% noise_brk     [30] ch 5 (5d) losers 2 winners 3 avg-ch +3.76>+0.00 lost 11>9 day -0.38>-1.36 odd -1.11 even -0.87 nobest -1.42 random drop +0.02, as good 88%
+2 PRICE CAP >1.0% noise_brk     [30] ch 1 (1d) losers 0 winners 1 avg-ch +9.97>+0.00 lost 11>11 day -0.38>-0.74 odd +0.00 even -0.73 nobest -0.38 random drop -0.00, as good 84%
+3 LIMIT -1%   noise_brk     [30] ch 26 (11d) losers 11 winners 15 avg-ch -0.89>-1.01 lost 11>10 day -0.38>-0.47 odd -0.64 even +0.46 nobest -0.42 
+3 LIMIT -2%   noise_brk     [30] ch 26 (11d) losers 11 winners 15 avg-ch -0.89>-2.32 lost 11>9 day -0.38>-1.85 odd -2.71 even -0.23 nobest -1.90 
+3 LIMIT -4%   noise_brk     [30] ch 26 (11d) losers 11 winners 15 avg-ch -0.89>-0.71 lost 11>7 day -0.38>-0.49 odd -1.17 even +0.94 nobest -0.73 
+4 PROOF 60s   noise_brk     [30] ch 11 (7d) losers 6 winners 5 avg-ch -3.36>-2.92 lost 11>16 day -0.38>-0.55 odd +1.05 even -1.39 nobest -0.65 
+4 PROOF 120s  noise_brk     [30] ch 9 (7d) losers 5 winners 4 avg-ch -2.81>-3.34 lost 11>15 day -0.38>-0.89 odd -0.03 even -1.00 nobest -0.81 
+4 PROOF 180s  noise_brk     [30] ch 6 (6d) losers 4 winners 2 avg-ch -6.20>-5.63 lost 11>13 day -0.38>-0.45 odd +0.38 even -0.53 nobest -0.42 
+
+=== ec_noise_brk
+1 PANIC >1%   ec_noise_brk  [30] ch 6 (4d) losers 5 winners 1 avg-ch -9.62>+0.00 lost 11>6 day -2.19>-0.28 odd +2.64 even +1.19 nobest +1.34 random drop +0.71, as good 2%
+1 PANIC >2%   ec_noise_brk  [30] ch 3 (3d) losers 3 winners 0 avg-ch -13.53>+0.00 lost 11>8 day -2.19>-0.86 odd +1.47 even +1.19 nobest +0.76 random drop +0.35, as good 1%
+1 PANIC >3%   ec_noise_brk  [30] ch 2 (2d) losers 2 winners 0 avg-ch -16.42>+0.00 lost 11>9 day -2.19>-1.18 odd +0.84 even +1.19 nobest +0.43 random drop +0.24, as good 1%
+2 PRICE CAP >0.3% ec_noise_brk  [30] ch 3 (3d) losers 2 winners 1 avg-ch +2.27>+0.00 lost 11>9 day -2.19>-2.42 odd -0.45 even +0.00 nobest -0.66 random drop +0.38, as good 85%
+2 PRICE CAP >0.6% ec_noise_brk  [30] ch 3 (3d) losers 2 winners 1 avg-ch +2.27>+0.00 lost 11>9 day -2.19>-2.42 odd -0.45 even +0.00 nobest -0.66 random drop +0.34, as good 83%
+2 PRICE CAP >1.0% ec_noise_brk  [30] ch 0 (0d) losers 0 winners 0 avg-ch +0.00>+0.00 lost 11>11 day -2.19>-2.19 odd +0.00 even +0.00 nobest +0.00 
+3 LIMIT -1%   ec_noise_brk  [30] ch 18 (7d) losers 11 winners 7 avg-ch -3.82>-2.74 lost 11>10 day -2.19>-1.61 odd +0.69 even +0.47 nobest +0.27 
+3 LIMIT -2%   ec_noise_brk  [30] ch 18 (7d) losers 11 winners 7 avg-ch -3.82>-3.60 lost 11>9 day -2.19>-2.08 odd -0.32 even +0.56 nobest -0.27 
+3 LIMIT -4%   ec_noise_brk  [30] ch 18 (7d) losers 11 winners 7 avg-ch -3.82>-2.20 lost 11>8 day -2.19>-1.27 odd +0.27 even +1.57 nobest +0.34 
+4 PROOF 60s   ec_noise_brk  [30] ch 8 (4d) losers 6 winners 2 avg-ch -6.65>-2.99 lost 11>13 day -2.19>-1.29 odd +1.44 even +0.35 nobest +0.57 
+4 PROOF 120s  ec_noise_brk  [30] ch 4 (4d) losers 4 winners 0 avg-ch -10.52>-3.82 lost 11>11 day -2.19>-1.42 odd +1.05 even +0.49 nobest +0.53 
+4 PROOF 180s  ec_noise_brk  [30] ch 2 (2d) losers 2 winners 0 avg-ch -12.00>-6.06 lost 11>11 day -2.19>-1.85 odd +0.36 even +0.33 nobest +0.17 
+
+=== itm_vw
+1 PANIC >1%   itm_vw        [30] ch 10 (2d) losers 7 winners 3 avg-ch -8.92>+0.00 lost 9>2 day +0.22>+2.88 odd +2.09 even +3.25 nobest +1.08 random drop -0.14, as good 7%
+1 PANIC >2%   itm_vw        [30] ch 8 (2d) losers 6 winners 2 avg-ch -10.01>+0.00 lost 9>3 day +0.22>+2.51 odd +2.41 even +2.17 nobest +1.12 random drop -0.31, as good 6%
+1 PANIC >3%   itm_vw        [30] ch 6 (2d) losers 4 winners 2 avg-ch -6.84>+0.00 lost 9>5 day +0.22>+1.32 odd +1.29 even +0.91 nobest +0.47 random drop -0.20, as good 24%
+2 PRICE CAP >0.3% itm_vw        [30] ch 6 (3d) losers 2 winners 4 avg-ch +4.45>+0.00 lost 9>7 day +0.22>-0.67 odd +0.95 even -2.71 nobest -1.40 random drop -0.23, as good 62%
+2 PRICE CAP >0.6% itm_vw        [30] ch 4 (3d) losers 1 winners 3 avg-ch +6.12>+0.00 lost 9>8 day +0.22>-1.27 odd +0.95 even -3.93 nobest -2.03 random drop -0.13, as good 80%
+2 PRICE CAP >1.0% itm_vw        [30] ch 1 (1d) losers 0 winners 1 avg-ch +2.79>+0.00 lost 9>9 day +0.22>+0.16 odd +0.00 even -0.11 nobest -0.06 random drop -0.02, as good 64%
+3 LIMIT -1%   itm_vw        [30] ch 21 (3d) losers 9 winners 12 avg-ch -0.54>-3.53 lost 9>8 day +0.22>-2.43 odd +0.34 even -5.63 nobest -3.24 
+3 LIMIT -2%   itm_vw        [30] ch 21 (3d) losers 9 winners 12 avg-ch -0.54>-3.16 lost 9>8 day +0.22>-2.26 odd +0.63 even -5.58 nobest -3.20 
+3 LIMIT -4%   itm_vw        [30] ch 21 (3d) losers 9 winners 12 avg-ch -0.54>-3.18 lost 9>8 day +0.22>-2.15 odd +0.41 even -5.14 nobest -3.19 
+4 PROOF 60s   itm_vw        [30] ch 3 (2d) losers 2 winners 1 avg-ch -9.83>-4.16 lost 9>10 day +0.22>+0.73 odd +0.65 even +0.37 nobest +0.19 
+4 PROOF 120s  itm_vw        [30] ch 1 (1d) losers 1 winners 0 avg-ch -17.03>-8.23 lost 9>9 day +0.22>+0.90 odd +0.00 even +1.36 nobest +0.00 
+4 PROOF 180s  itm_vw        [30] ch 1 (1d) losers 1 winners 0 avg-ch -17.03>-0.59 lost 9>9 day +0.22>+1.49 odd +0.00 even +2.54 nobest +0.00 
+
+=== summit_turn
+1 PANIC >1%   summit_turn   [30] ch 7 (3d) losers 4 winners 3 avg-ch -1.48>+0.00 lost 12>8 day -1.02>-0.74 odd -1.19 even +1.75 nobest -0.61 random drop +0.43, as good 55%
+1 PANIC >2%   summit_turn   [30] ch 6 (3d) losers 4 winners 2 avg-ch -5.14>+0.00 lost 12>8 day -1.02>-0.04 odd +0.20 even +1.75 nobest +0.10 random drop +0.30, as good 19%
+1 PANIC >3%   summit_turn   [30] ch 5 (2d) losers 3 winners 2 avg-ch -3.91>+0.00 lost 12>9 day -1.02>-0.37 odd -0.46 even +1.75 nobest -0.24 random drop +0.27, as good 32%
+2 PRICE CAP >0.3% summit_turn   [30] ch 12 (4d) losers 7 winners 5 avg-ch -0.67>+0.00 lost 12>5 day -1.02>-0.78 odd -1.25 even +1.72 nobest -0.56 random drop +0.65, as good 65%
+2 PRICE CAP >0.6% summit_turn   [30] ch 5 (2d) losers 4 winners 1 avg-ch -4.45>+0.00 lost 12>8 day -1.02>-0.07 odd +1.04 even +0.86 nobest +0.44 random drop +0.28, as good 19%
+2 PRICE CAP >1.0% summit_turn   [30] ch 5 (2d) losers 4 winners 1 avg-ch -4.45>+0.00 lost 12>8 day -1.02>-0.07 odd +1.04 even +0.86 nobest +0.44 random drop +0.31, as good 19%
+3 LIMIT -1%   summit_turn   [30] ch 19 (4d) losers 12 winners 7 avg-ch -1.43>-2.40 lost 12>10 day -1.02>-1.56 odd -1.14 even +0.04 nobest -0.67 
+3 LIMIT -2%   summit_turn   [30] ch 19 (4d) losers 12 winners 7 avg-ch -1.43>-1.88 lost 12>8 day -1.02>-1.15 odd -1.01 even +0.75 nobest -0.47 
+3 LIMIT -4%   summit_turn   [30] ch 19 (4d) losers 12 winners 7 avg-ch -1.43>-2.51 lost 12>5 day -1.02>-1.41 odd -0.97 even +0.19 nobest -0.89 
+4 PROOF 60s   summit_turn   [30] ch 6 (3d) losers 5 winners 1 avg-ch -6.47>-2.71 lost 12>12 day -1.02>-0.23 odd +1.68 even -0.11 nobest +0.16 
+4 PROOF 120s  summit_turn   [30] ch 3 (2d) losers 3 winners 0 avg-ch -8.04>-2.02 lost 12>12 day -1.02>-0.47 odd +1.05 even +0.05 nobest +0.02 
+4 PROOF 180s  summit_turn   [30] ch 3 (2d) losers 3 winners 0 avg-ch -8.04>-3.21 lost 12>12 day -1.02>-0.58 odd +0.86 even +0.01 nobest +0.00 
+
+=== random_entry
+1 PANIC >1%   random_entry  [30] ch 31 (19d) losers 18 winners 13 avg-ch +0.80>+0.00 lost 107>89 day -3.48>-4.84 odd -2.23 even -0.49 nobest -2.49 random drop +0.66, as good 88%
+      [E16] ch 19 (10d) losers 12 winners 7 avg-ch -2.33>+0.00 lost 58>46 day -11.14>-8.08 odd +4.73 even +1.40 nobest +1.85 random drop +2.20, as good 26%
+1 PANIC >2%   random_entry  [30] ch 16 (11d) losers 10 winners 6 avg-ch +2.90>+0.00 lost 107>97 day -3.48>-5.29 odd -2.81 even -0.80 nobest -2.54 random drop +0.31, as good 93%
+      [E16] ch 9 (7d) losers 5 winners 4 avg-ch -1.17>+0.00 lost 58>53 day -11.14>-10.24 odd +2.37 even -0.57 nobest +0.49 random drop +1.03, as good 57%
+1 PANIC >3%   random_entry  [30] ch 10 (9d) losers 7 winners 3 avg-ch -1.17>+0.00 lost 107>100 day -3.48>-3.16 odd +1.45 even -0.80 nobest -0.43 random drop +0.24, as good 52%
+      [E16] ch 5 (4d) losers 2 winners 3 avg-ch +2.64>+0.00 lost 58>56 day -11.14>-11.43 odd -0.03 even -0.55 nobest -0.54 random drop +0.59, as good 88%
+2 PRICE CAP >0.3% random_entry  [30] ch 22 (16d) losers 11 winners 11 avg-ch +3.06>+0.00 lost 107>96 day -3.48>-5.59 odd +0.31 even -4.53 nobest -2.70 random drop +0.45, as good 94%
+      [E16] ch 12 (8d) losers 7 winners 5 avg-ch -0.94>+0.00 lost 58>51 day -11.14>-10.20 odd +2.78 even -0.90 nobest +0.12 random drop +1.44, as good 67%
+2 PRICE CAP >0.6% random_entry  [30] ch 11 (10d) losers 4 winners 7 avg-ch +6.97>+0.00 lost 107>103 day -3.48>-5.74 odd +0.75 even -5.26 nobest -2.85 random drop +0.25, as good 96%
+      [E16] ch 5 (4d) losers 3 winners 2 avg-ch +1.56>+0.00 lost 58>55 day -11.14>-11.27 odd +0.00 even -0.27 nobest -0.40 random drop +0.57, as good 82%
+2 PRICE CAP >1.0% random_entry  [30] ch 5 (5d) losers 3 winners 2 avg-ch -4.54>+0.00 lost 107>104 day -3.48>-2.66 odd +1.10 even +0.54 nobest +0.33 random drop +0.08, as good 10%
+      [E16] ch 3 (3d) losers 1 winners 2 avg-ch +8.46>+0.00 lost 58>57 day -11.14>-11.96 odd +0.00 even -1.65 nobest -1.13 random drop +0.35, as good 97%
+3 LIMIT -1%   random_entry  [30] ch 164 (30d) losers 107 winners 57 avg-ch -0.68>-0.23 lost 107>86 day -3.48>-1.11 odd +1.99 even +2.75 nobest +1.99 
+      [E16] ch 86 (15d) losers 58 winners 28 avg-ch -2.28>-2.08 lost 58>50 day -11.14>-10.57 odd +1.65 even -0.51 nobest -0.24 
+3 LIMIT -2%   random_entry  [30] ch 164 (30d) losers 107 winners 57 avg-ch -0.68>-0.15 lost 107>67 day -3.48>-1.00 odd +2.35 even +2.61 nobest +1.96 
+      [E16] ch 86 (15d) losers 58 winners 28 avg-ch -2.28>-1.46 lost 58>44 day -11.14>-7.61 odd +5.08 even +1.97 nobest +2.63 
+3 LIMIT -4%   random_entry  [30] ch 164 (30d) losers 107 winners 57 avg-ch -0.68>-0.01 lost 107>28 day -3.48>-0.26 odd +1.55 even +4.89 nobest +2.23 
+      [E16] ch 86 (15d) losers 58 winners 28 avg-ch -2.28>-0.49 lost 58>24 day -11.14>-2.83 odd +11.04 even +5.59 nobest +6.93 
+4 PROOF 60s   random_entry  [30] ch 56 (24d) losers 39 winners 17 avg-ch -0.27>-2.11 lost 107>120 day -3.48>-6.77 odd +1.03 even -7.62 nobest -4.26 
+      [E16] ch 27 (12d) losers 18 winners 9 avg-ch -1.23>-2.19 lost 58>65 day -11.14>-12.14 odd +2.53 even -4.53 nobest -1.61 
+4 PROOF 120s  random_entry  [30] ch 27 (16d) losers 21 winners 6 avg-ch -3.22>-2.40 lost 107>111 day -3.48>-3.01 odd +0.91 even +0.04 nobest +0.13 
+      [E16] ch 12 (7d) losers 9 winners 3 avg-ch -1.47>-2.82 lost 58>59 day -11.14>-11.45 odd +1.03 even -1.66 nobest -0.62 
+4 PROOF 180s  random_entry  [30] ch 13 (11d) losers 10 winners 3 avg-ch -3.42>-3.06 lost 107>109 day -3.48>-3.29 odd -0.42 even +0.79 nobest -0.02 
+      [E16] ch 6 (6d) losers 4 winners 2 avg-ch +1.35>-2.45 lost 58>60 day -11.14>-11.92 odd +0.45 even -2.00 nobest -0.99 
+
+adv: bn300 {'count': 326.0, 'mean': 0.122, 'std': 0.091, 'min': -0.048, '25%': 0.067, '50%': 0.102, '75%': 0.154, 'max': 0.792}
+8 ADV-LAG <=1   adv_expand    [30] ch 105 (22d) losers 52 winners 53 avg-ch +0.30>+0.00 lost 180>128 day -6.64>-4.96 odd +0.08 even +3.28 nobest +0.40 random drop +3.66, as good 64%
+8 ADV-LAG <=0.75adv_expand    [30] ch 165 (22d) losers 85 winners 80 avg-ch -0.33>+0.00 lost 180>95 day -6.64>-1.12 odd +7.77 even +3.27 nobest +3.72 random drop +5.13, as good 44%
+8 ADV-LAG <=0.5 adv_expand    [30] ch 236 (22d) losers 124 winners 112 avg-ch +0.07>+0.00 lost 180>56 day -6.64>-1.19 odd +4.74 even +6.17 nobest +0.61 random drop +6.12, as good 50%
+
+POOLED last30 577 avg 0.01
+  panic>1          refused 224 on 27d avg -1.58 lost 60% sum -354 winners>15 31 | odd -1.00 even -2.18 | kept +1.03 lost 50%
+  panic>2          refused 111 on 20d avg -3.25 lost 66% sum -360 winners>15 15 | odd -1.20 even -5.57 | kept +0.79 lost 51%
+  panic>3          refused 66 on 15d avg -2.05 lost 64% sum -135 winners>15 12 | odd +0.39 even -5.35 | kept +0.28 lost 53%
+  cap>0.3          refused 143 on 25d avg +1.10 lost 50% sum +157 winners>15 20 | odd +2.65 even -0.23 | kept -0.34 lost 56%
+  cap>0.6          refused 70 on 18d avg -1.46 lost 54% sum -102 winners>15 7 | odd -1.97 even -0.94 | kept +0.22 lost 54%
+  cap>1.0          refused 35 on 13d avg -2.59 lost 60% sum -91 winners>15 3 | odd -3.42 even -1.72 | kept +0.18 lost 54%
+  limit1 MISSED    refused 131 on 25d avg +4.77 lost 31% sum +625 winners>15 23 | odd +4.88 even +4.64 | kept -1.38 lost 61%
+  limit2 MISSED    refused 212 on 27d avg +3.43 lost 37% sum +726 winners>15 33 | odd +3.11 even +3.74 | kept -1.97 lost 64%
+  limit4 MISSED    refused 351 on 27d avg +3.00 lost 43% sum +1054 winners>15 52 | odd +4.04 even +2.03 | kept -4.63 lost 72%
+  iv_rise>.05      refused 123 on 25d avg -2.59 lost 63% sum -319 winners>15 13 | odd -2.28 even -2.90 | kept +0.72 lost 52%
+  spread top       refused 119 on 23d avg +1.28 lost 52% sum +152 winners>15 19 | odd +0.95 even +1.69 | kept -0.31 lost 55%
+  prem60>8         refused 139 on 19d avg +0.36 lost 55% sum +51 winners>15 23 | odd +0.10 even +0.75 | kept -0.10 lost 54%
+  vs_avg10>10      refused 144 on 22d avg -1.03 lost 59% sum -149 winners>15 20 | odd -0.27 even -1.89 | kept +0.36 lost 52%
+  run15>40         refused 217 on 26d avg -1.51 lost 59% sum -328 winners>15 19 | odd -1.40 even -1.60 | kept +0.93 lost 51%
+
+POOLED early16 0 avg nan
+  panic>1          refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  panic>2          refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  panic>3          refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  cap>0.3          refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  cap>0.6          refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  cap>1.0          refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  limit1 MISSED    refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  limit2 MISSED    refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  limit4 MISSED    refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  iv_rise>.05      refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  spread top       refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  prem60>8         refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  vs_avg10>10      refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+  run15>40         refused 0 on 0d avg +nan lost nan% sum +0 winners>15 0 | odd +nan even +nan | kept +nan lost nan%
+[waited 105 s, ran 23 s, 92 MB]

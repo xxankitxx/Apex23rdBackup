@@ -1,0 +1,204 @@
+179 variants 30.5 s
+
+== F CE
+after CE loss, family, 20m         L 112/252 all  34.48cr live  2.50L f18  23.36L l18  1.44cr nobig  63.85L cost  1.44cr fall -69.8 d +12 -7 ref L3 W3 maxW 48%
+after CE loss, family, 30m         L 109/248 all  47.30cr live  2.19L f18  25.68L l18  1.80cr nobig  87.98L cost  1.57cr fall -66.8 d +10 -6 ref L5 W4 maxW 48%
+after CE loss, family, 40m         L 106/245 all  97.57cr live  2.13L f18  55.99L l18  1.70cr nobig  1.83cr cost  1.85cr fall -61.3 d +13 -6 ref L7 W5 maxW 48%
+after CE loss, family, 45m         L 106/245 all  97.57cr live  2.13L f18  55.99L l18  1.70cr nobig  1.83cr cost  1.85cr fall -61.3 d +13 -6 ref L7 W5 maxW 48%
+after CE loss, family, 50m         L 105/243 all 101.22cr live  2.13L f18  58.09L l18  1.70cr nobig  1.91cr cost  1.86cr fall -61.3 d +12 -6 ref L8 W6 maxW 48%
+after CE loss, family, 55m         L 103/242 all 110.37cr live  3.57L f18  37.95L l18  2.84cr nobig  2.08cr cost  1.87cr fall -61.3 d +12 -8 ref L10 W5 maxW 48%
+after CE loss, family, 60m         L 103/242 all 110.37cr live  3.57L f18  37.95L l18  2.84cr nobig  2.08cr cost  1.87cr fall -61.3 d +12 -8 ref L10 W5 maxW 48%
+after CE loss, family, 65m         L 102/241 all 112.72cr live  3.64L f18  37.95L l18  2.90cr nobig  2.13cr cost  1.88cr fall -60.5 d +13 -8 ref L11 W5 maxW 48%
+after CE loss, family, 70m         L 102/241 all 113.52cr live  3.64L f18  37.95L l18  2.92cr nobig  2.14cr cost  1.88cr fall -60.5 d +13 -8 ref L11 W6 maxW 48%
+after CE loss, family, 75m         L 101/241 all 138.97cr live  3.64L f18  37.95L l18  3.58cr nobig  2.63cr cost  1.93cr fall -60.5 d +13 -8 ref L12 W6 maxW 48%
+after CE loss, family, 80m         L 100/237 all 101.78cr live  3.64L f18  37.95L l18  2.62cr nobig  1.92cr cost  1.84cr fall -60.5 d +13 -8 ref L12 W7 maxW 48%
+after CE loss, family, 90m         L 99/237 all 141.17cr live  2.29L f18  82.71L l18  1.67cr nobig  2.67cr cost  1.93cr fall -60.5 d +14 -6 ref L13 W8 maxW 57%
+after CE loss, family, 105m        L 99/230 all  81.66cr live  1.67L f18  67.49L l18  1.18cr nobig  1.56cr cost  1.74cr fall -61.6 d +18 -10 ref L14 W13 maxW 57%
+
+== F PE
+after PE loss, family, 20m         L 114/255 all  42.81cr live  2.83L f18  31.78L l18  1.32cr nobig  80.98L cost  1.48cr fall -66.5 d +18 -7 ref L3 W1 maxW 2%
+after PE loss, family, 30m         L 113/254 all  53.24cr live  2.83L f18  39.52L l18  1.32cr nobig  1.01cr cost  1.57cr fall -62.1 d +21 -5 ref L4 W1 maxW 2%
+after PE loss, family, 40m         L 112/252 all  52.84cr live  2.67L f18  43.47L l18  1.19cr nobig  1.01cr cost  1.58cr fall -63.3 d +21 -6 ref L5 W3 maxW 12%
+after PE loss, family, 45m         L 112/250 all  37.24cr live  2.67L f18  43.47L l18  83.77L nobig  70.87L cost  1.48cr fall -63.3 d +18 -7 ref L6 W4 maxW 42%
+after PE loss, family, 50m         L 110/250 all  67.48cr live  2.67L f18  43.47L l18  1.52cr nobig  1.28cr cost  1.64cr fall -63.3 d +21 -6 ref L7 W3 maxW 12%
+after PE loss, family, 55m         L 110/250 all  67.48cr live  2.67L f18  43.47L l18  1.52cr nobig  1.28cr cost  1.64cr fall -63.3 d +21 -6 ref L7 W3 maxW 12%
+after PE loss, family, 60m         L 109/249 all  75.21cr live  2.67L f18  43.47L l18  1.68cr nobig  1.42cr cost  1.67cr fall -63.3 d +21 -6 ref L8 W3 maxW 12%
+after PE loss, family, 65m         L 108/246 all  48.10cr live  2.67L f18  33.35L l18  1.40cr nobig  1.20cr cost  1.42cr fall -63.3 d +17 -9 ref L9 W5 maxW 33%
+after PE loss, family, 70m         L 108/246 all  48.10cr live  2.67L f18  33.35L l18  1.40cr nobig  1.20cr cost  1.42cr fall -63.3 d +17 -9 ref L9 W5 maxW 33%
+after PE loss, family, 75m         L 106/245 all  55.18cr live  2.78L f18  36.66L l18  1.46cr nobig  1.40cr cost  1.54cr fall -62.1 d +16 -11 ref L10 W5 maxW 33%
+after PE loss, family, 80m         L 106/243 all  37.47cr live  1.88L f18  36.33L l18  1.00cr nobig  95.68L cost  1.43cr fall -62.5 d +15 -12 ref L10 W7 maxW 46%
+after PE loss, family, 90m         L 106/241 all  14.49cr live  1.88L f18  14.06L l18  1.00cr nobig  58.83L cost  1.01cr fall -72.1 d +14 -15 ref L10 W9 maxW 62%
+after PE loss, family, 105m        L 105/237 all  10.25cr live  1.88L f18  14.14L l18  70.75L nobig  41.50L cost  91.63L fall -71.8 d +13 -16 ref L11 W12 maxW 62%
+
+== F against open
+loser against open, family, 20m       L 114/256 all  37.26cr live  2.83L f18  28.44L l18  1.28cr nobig  70.02L cost  1.48cr fall -63.2 d +8 -3 ref L1 W0 maxW -9%
+loser against open, family, 30m       L 112/254 all  49.73cr live  2.83L f18  28.44L l18  1.71cr nobig  93.60L cost  1.56cr fall -63.2 d +9 -3 ref L2 W0 maxW -9%
+loser against open, family, 40m       L 109/252 all 107.21cr live  2.80L f18  61.96L l18  1.69cr nobig  2.04cr cost  1.84cr fall -62.1 d +11 -2 ref L4 W0 maxW -1%
+loser against open, family, 45m       L 109/252 all 107.21cr live  2.80L f18  61.96L l18  1.69cr nobig  2.04cr cost  1.84cr fall -62.1 d +11 -2 ref L4 W0 maxW -1%
+loser against open, family, 50m       L 109/251 all  93.92cr live  2.80L f18  54.28L l18  1.69cr nobig  1.79cr cost  1.81cr fall -62.1 d +10 -3 ref L4 W1 maxW 14%
+loser against open, family, 55m       L 107/250 all 102.35cr live  4.44L f18  35.44L l18  2.82cr nobig  1.96cr cost  1.81cr fall -62.1 d +10 -4 ref L6 W0 maxW -1%
+loser against open, family, 60m       L 107/250 all 102.35cr live  4.44L f18  35.44L l18  2.82cr nobig  1.96cr cost  1.81cr fall -62.1 d +10 -4 ref L6 W0 maxW -1%
+loser against open, family, 65m       L 106/247 all  65.61cr live  4.44L f18  27.25L l18  2.35cr nobig  1.66cr cost  1.55cr fall -62.1 d +13 -5 ref L7 W2 maxW 33%
+loser against open, family, 70m       L 106/247 all  65.61cr live  4.44L f18  27.25L l18  2.35cr nobig  1.66cr cost  1.55cr fall -62.1 d +13 -5 ref L7 W2 maxW 33%
+loser against open, family, 75m       L 105/247 all  80.33cr live  4.44L f18  27.25L l18  2.88cr nobig  2.04cr cost  1.60cr fall -62.1 d +14 -5 ref L8 W2 maxW 33%
+loser against open, family, 80m       L 104/242 all  58.27cr live  4.44L f18  26.99L l18  2.11cr nobig  1.49cr cost  1.51cr fall -62.4 d +12 -9 ref L8 W4 maxW 33%
+loser against open, family, 90m       L 103/241 all  50.71cr live  2.93L f18  36.92L l18  1.34cr nobig  2.06cr cost  1.46cr fall -62.5 d +15 -8 ref L9 W6 maxW 59%
+loser against open, family, 105m       L 103/236 all  32.36cr live  2.08L f18  32.34L l18  97.82L nobig  1.32cr cost  1.24cr fall -62.4 d +14 -11 ref L10 W9 maxW 59%
+
+== F against prev
+loser against prev, family, 20m       L 114/256 all  37.26cr live  2.83L f18  28.44L l18  1.28cr nobig  70.02L cost  1.48cr fall -63.2 d +8 -3 ref L1 W0 maxW -9%
+loser against prev, family, 30m       L 112/254 all  49.73cr live  2.83L f18  28.44L l18  1.71cr nobig  93.60L cost  1.56cr fall -63.2 d +9 -3 ref L2 W0 maxW -9%
+loser against prev, family, 40m       L 111/254 all 101.77cr live  2.67L f18  61.96L l18  1.60cr nobig  1.93cr cost  1.82cr fall -63.3 d +11 -2 ref L3 W1 maxW 7%
+loser against prev, family, 45m       L 111/254 all 101.77cr live  2.67L f18  61.96L l18  1.60cr nobig  1.93cr cost  1.82cr fall -63.3 d +11 -2 ref L3 W1 maxW 7%
+loser against prev, family, 50m       L 111/253 all  89.15cr live  2.67L f18  54.28L l18  1.60cr nobig  1.70cr cost  1.79cr fall -63.3 d +10 -3 ref L3 W2 maxW 14%
+loser against prev, family, 55m       L 109/252 all  97.15cr live  4.22L f18  35.44L l18  2.68cr nobig  1.86cr cost  1.79cr fall -63.3 d +10 -4 ref L5 W1 maxW 7%
+loser against prev, family, 60m       L 109/252 all  97.15cr live  4.22L f18  35.44L l18  2.68cr nobig  1.86cr cost  1.79cr fall -63.3 d +10 -4 ref L5 W1 maxW 7%
+loser against prev, family, 65m       L 109/251 all  81.00cr live  4.22L f18  35.44L l18  2.23cr nobig  1.55cr cost  1.75cr fall -63.3 d +9 -5 ref L5 W2 maxW 20%
+loser against prev, family, 70m       L 109/251 all  81.00cr live  4.22L f18  35.44L l18  2.23cr nobig  1.55cr cost  1.75cr fall -63.3 d +9 -5 ref L5 W2 maxW 20%
+loser against prev, family, 75m       L 107/250 all 103.52cr live  4.43L f18  35.44L l18  2.85cr nobig  1.98cr cost  1.81cr fall -62.1 d +9 -5 ref L7 W2 maxW 20%
+loser against prev, family, 80m       L 106/245 all  75.17cr live  4.43L f18  35.14L l18  2.09cr nobig  1.45cr cost  1.72cr fall -62.5 d +12 -6 ref L7 W4 maxW 20%
+loser against prev, family, 90m       L 105/245 all 104.37cr live  2.93L f18  76.69L l18  1.33cr nobig  2.00cr cost  1.82cr fall -62.5 d +13 -5 ref L8 W5 maxW 57%
+loser against prev, family, 105m       L 105/240 all  66.63cr live  2.06L f18  67.15L l18  96.93L nobig  1.26cr cost  1.70cr fall -62.5 d +13 -5 ref L8 W8 maxW 57%
+
+== F against t30
+loser against t30, family, 20m        L 114/256 all  37.26cr live  2.83L f18  28.44L l18  1.28cr nobig  70.02L cost  1.48cr fall -63.2 d +8 -3 ref L1 W0 maxW -9%
+loser against t30, family, 30m        L 111/253 all  58.88cr live  2.83L f18  33.65L l18  1.71cr nobig  1.12cr cost  1.67cr fall -60.9 d +13 -3 ref L3 W0 maxW -9%
+loser against t30, family, 40m        L 110/254 all 128.45cr live  2.83L f18  73.38L l18  1.71cr nobig  2.44cr cost  1.90cr fall -60.9 d +14 -2 ref L4 W0 maxW -9%
+loser against t30, family, 45m        L 110/254 all 128.45cr live  2.83L f18  73.38L l18  1.71cr nobig  2.44cr cost  1.90cr fall -60.9 d +14 -2 ref L4 W0 maxW -9%
+loser against t30, family, 50m        L 110/253 all 112.50cr live  2.83L f18  64.28L l18  1.71cr nobig  2.14cr cost  1.87cr fall -60.9 d +14 -2 ref L4 W1 maxW 14%
+loser against t30, family, 55m        L 109/253 all 121.78cr live  4.52L f18  42.00L l18  2.83cr nobig  2.31cr cost  1.88cr fall -60.9 d +15 -4 ref L5 W0 maxW -6%
+loser against t30, family, 60m        L 109/252 all 118.00cr live  4.28L f18  42.00L l18  2.74cr nobig  2.24cr cost  1.88cr fall -60.9 d +15 -4 ref L5 W1 maxW 3%
+loser against t30, family, 65m        L 109/251 all  98.38cr live  4.28L f18  42.00L l18  2.29cr nobig  1.87cr cost  1.83cr fall -60.9 d +13 -5 ref L5 W2 maxW 20%
+loser against t30, family, 70m        L 109/251 all  98.38cr live  4.28L f18  42.00L l18  2.29cr nobig  1.87cr cost  1.83cr fall -60.9 d +13 -5 ref L5 W2 maxW 20%
+loser against t30, family, 75m        L 108/251 all 120.44cr live  4.28L f18  42.00L l18  2.80cr nobig  2.28cr cost  1.88cr fall -60.9 d +14 -5 ref L6 W2 maxW 20%
+loser against t30, family, 80m        L 107/247 all  88.21cr live  4.28L f18  42.00L l18  2.05cr nobig  1.68cr cost  1.79cr fall -60.9 d +14 -5 ref L6 W3 maxW 20%
+loser against t30, family, 90m        L 106/246 all  75.33cr live  2.82L f18  56.39L l18  1.30cr nobig  1.43cr cost  1.73cr fall -60.9 d +14 -4 ref L7 W5 maxW 62%
+loser against t30, family, 105m       L 105/241 all  50.00cr live  2.10L f18  49.38L l18  98.98L nobig  95.00L cost  1.53cr fall -60.9 d +17 -6 ref L9 W7 maxW 62%
+
+== F level-10
+index wrong side of loser entry by 10+, family, 20m  L 114/256 all  37.26cr live  2.83L f18  28.44L l18  1.28cr nobig  70.02L cost  1.48cr fall -63.2 d +8 -3 ref L1 W0 maxW -9%
+index wrong side of loser entry by 10+, family, 30m  L 112/254 all  49.73cr live  2.83L f18  28.44L l18  1.71cr nobig  93.60L cost  1.56cr fall -63.2 d +9 -3 ref L2 W0 maxW -9%
+index wrong side of loser entry by 10+, family, 40m  L 111/255 all 108.45cr live  2.83L f18  61.96L l18  1.71cr nobig  2.06cr cost  1.84cr fall -62.1 d +11 -1 ref L3 W0 maxW -9%
+index wrong side of loser entry by 10+, family, 45m  L 111/255 all 108.45cr live  2.83L f18  61.96L l18  1.71cr nobig  2.06cr cost  1.84cr fall -62.1 d +11 -1 ref L3 W0 maxW -9%
+index wrong side of loser entry by 10+, family, 50m  L 111/254 all  95.00cr live  2.83L f18  54.28L l18  1.71cr nobig  1.81cr cost  1.80cr fall -62.1 d +10 -2 ref L3 W1 maxW 14%
+index wrong side of loser entry by 10+, family, 55m  L 109/253 all 103.53cr live  4.52L f18  35.44L l18  2.85cr nobig  1.98cr cost  1.81cr fall -62.1 d +10 -3 ref L5 W0 maxW -1%
+index wrong side of loser entry by 10+, family, 60m  L 109/253 all 103.53cr live  4.52L f18  35.44L l18  2.85cr nobig  1.98cr cost  1.81cr fall -62.1 d +10 -3 ref L5 W0 maxW -1%
+index wrong side of loser entry by 10+, family, 65m  L 108/251 all  79.51cr live  4.61L f18  26.65L l18  2.91cr nobig  2.03cr cost  1.59cr fall -62.1 d +15 -7 ref L6 W1 maxW 33%
+index wrong side of loser entry by 10+, family, 70m  L 108/251 all  79.51cr live  4.61L f18  26.65L l18  2.91cr nobig  2.03cr cost  1.59cr fall -62.1 d +15 -7 ref L6 W1 maxW 33%
+index wrong side of loser entry by 10+, family, 75m  L 107/251 all  97.34cr live  4.61L f18  26.65L l18  3.57cr nobig  2.48cr cost  1.64cr fall -62.1 d +14 -7 ref L7 W1 maxW 33%
+index wrong side of loser entry by 10+, family, 80m  L 106/246 all  48.85cr live  3.26L f18  26.65L l18  1.79cr nobig  1.24cr cost  1.44cr fall -62.1 d +15 -7 ref L7 W3 maxW 46%
+index wrong side of loser entry by 10+, family, 90m  L 105/246 all  67.78cr live  2.03L f18  58.11L l18  1.14cr nobig  1.72cr cost  1.64cr fall -62.1 d +15 -8 ref L8 W4 maxW 57%
+index wrong side of loser entry by 10+, family, 105m  L 105/242 all  56.05cr live  1.95L f18  51.37L l18  1.07cr nobig  1.42cr cost  1.50cr fall -62.1 d +17 -9 ref L9 W8 maxW 57%
+
+== F rule3
+rule 3 side that lost, family, 20m       L 111/250 all  43.46cr live  2.50L f18  28.65L l18  1.48cr nobig  81.62L cost  1.48cr fall -69.8 d +16 -7 ref L6 W4 maxW 48%
+rule 3 side that lost, family, 30m       L 107/245 all  71.09cr live  2.19L f18  39.14L l18  1.77cr nobig  1.35cr cost  1.68cr fall -60.9 d +19 -7 ref L8 W5 maxW 48%
+rule 3 side that lost, family, 40m       L 104/240 all  73.88cr live  2.13L f18  43.03L l18  1.68cr nobig  1.41cr cost  1.70cr fall -61.3 d +18 -8 ref L9 W7 maxW 48%
+rule 3 side that lost, family, 45m       L 104/240 all  73.88cr live  2.13L f18  43.03L l18  1.68cr nobig  1.41cr cost  1.70cr fall -61.3 d +18 -8 ref L9 W7 maxW 48%
+rule 3 side that lost, family, 50m       L 103/239 all  87.61cr live  2.13L f18  51.03L l18  1.68cr nobig  1.66cr cost  1.75cr fall -61.3 d +20 -9 ref L10 W7 maxW 48%
+rule 3 side that lost, family, 55m       L 102/240 all 133.53cr live  3.57L f18  46.58L l18  2.80cr nobig  2.51cr cost  1.88cr fall -61.3 d +21 -7 ref L12 W6 maxW 48%
+rule 3 side that lost, family, 60m       L 101/239 all 148.84cr live  3.57L f18  46.58L l18  3.11cr nobig  2.80cr cost  1.91cr fall -61.3 d +22 -7 ref L13 W6 maxW 48%
+rule 3 side that lost, family, 65m       L 99/235 all  97.21cr live  3.64L f18  35.73L l18  2.65cr nobig  2.44cr cost  1.76cr fall -60.5 d +20 -10 ref L15 W8 maxW 48%
+rule 3 side that lost, family, 70m       L 99/235 all  97.91cr live  3.64L f18  35.73L l18  2.67cr nobig  2.46cr cost  1.76cr fall -60.5 d +20 -10 ref L15 W9 maxW 48%
+rule 3 side that lost, family, 75m       L 97/235 all 131.87cr live  3.64L f18  39.31L l18  3.27cr nobig  3.34cr cost  1.87cr fall -60.5 d +16 -12 ref L16 W9 maxW 48%
+rule 3 side that lost, family, 80m       L 96/229 all  65.55cr live  2.41L f18  38.94L l18  1.64cr nobig  1.65cr cost  1.66cr fall -60.5 d +18 -12 ref L16 W12 maxW 48%
+rule 3 side that lost, family, 90m       L 95/227 all  35.13cr live  1.57L f18  32.83L l18  1.04cr nobig  1.42cr cost  1.31cr fall -60.5 d +16 -13 ref L17 W15 maxW 62%
+rule 3 side that lost, family, 105m      L 94/218 all  27.34cr live  1.67L f18  24.69L l18  1.08cr nobig  1.10cr cost  1.27cr fall -61.6 d +12 -19 ref L21 W20 maxW 62%
+
+== F with open
+loser with open, family, 20m        L 112/251 all  39.60cr live  2.50L f18  26.11L l18  1.48cr nobig  72.57L cost  1.42cr fall -72.5 d +20 -7 ref L5 W4 maxW 48%
+loser with open, family, 30m        L 110/248 all  50.62cr live  2.19L f18  35.68L l18  1.38cr nobig  95.78L cost  1.58cr fall -62.4 d +19 -8 ref L7 W5 maxW 48%
+loser with open, family, 40m        L 109/245 all  47.95cr live  2.03L f18  39.19L l18  1.19cr nobig  90.86L cost  1.58cr fall -63.3 d +18 -10 ref L8 W8 maxW 48%
+loser with open, family, 45m        L 109/243 all  33.80cr live  2.03L f18  39.19L l18  84.11L nobig  64.11L cost  1.48cr fall -63.3 d +17 -11 ref L9 W9 maxW 48%
+loser with open, family, 50m        L 106/242 all  72.62cr live  2.03L f18  46.46L l18  1.53cr nobig  1.37cr cost  1.70cr fall -63.3 d +20 -8 ref L11 W8 maxW 48%
+loser with open, family, 55m        L 106/242 all  72.62cr live  2.03L f18  46.46L l18  1.53cr nobig  1.37cr cost  1.70cr fall -63.3 d +20 -8 ref L11 W8 maxW 48%
+loser with open, family, 60m        L 105/241 all  80.94cr live  2.03L f18  46.46L l18  1.69cr nobig  1.53cr cost  1.73cr fall -63.3 d +20 -9 ref L12 W8 maxW 48%
+loser with open, family, 65m        L 104/240 all  82.66cr live  2.06L f18  46.46L l18  1.73cr nobig  1.56cr cost  1.73cr fall -62.5 d +21 -9 ref L13 W8 maxW 48%
+loser with open, family, 70m        L 104/240 all  83.25cr live  2.07L f18  46.46L l18  1.74cr nobig  1.57cr cost  1.74cr fall -62.5 d +21 -9 ref L13 W9 maxW 48%
+loser with open, family, 75m        L 102/239 all  95.61cr live  2.17L f18  51.11L l18  1.82cr nobig  1.81cr cost  1.78cr fall -60.9 d +21 -7 ref L14 W9 maxW 48%
+loser with open, family, 80m        L 102/238 all  65.51cr live  1.50L f18  51.11L l18  1.25cr nobig  1.24cr cost  1.67cr fall -60.9 d +21 -8 ref L14 W10 maxW 48%
+loser with open, family, 90m        L 102/237 all  40.30cr live  1.50L f18  31.46L l18  1.25cr nobig  76.13L cost  1.49cr fall -69.9 d +19 -12 ref L14 W11 maxW 62%
+loser with open, family, 105m        L 101/231 all  25.78cr live  1.44L f18  29.40L l18  85.46L nobig  48.35L cost  1.37cr fall -71.7 d +15 -14 ref L15 W16 maxW 62%
+
+== F with prev
+loser with prev, family, 20m        L 113/252 all  32.26cr live  2.50L f18  21.28L l18  1.48cr nobig  61.26L cost  1.40cr fall -72.5 d +12 -7 ref L3 W4 maxW 48%
+loser with prev, family, 30m        L 111/249 all  41.29cr live  2.19L f18  29.12L l18  1.38cr nobig  79.20L cost  1.56cr fall -62.4 d +11 -7 ref L5 W5 maxW 48%
+loser with prev, family, 40m        L 108/244 all  41.20cr live  2.13L f18  31.96L l18  1.26cr nobig  77.76L cost  1.58cr fall -61.3 d +12 -7 ref L7 W7 maxW 48%
+loser with prev, family, 45m        L 108/242 all  29.04cr live  2.13L f18  31.96L l18  88.61L nobig  54.91L cost  1.48cr fall -61.3 d +11 -8 ref L8 W8 maxW 48%
+loser with prev, family, 50m        L 105/241 all  62.30cr live  2.13L f18  37.85L l18  1.61cr nobig  1.18cr cost  1.70cr fall -61.3 d +10 -9 ref L10 W7 maxW 48%
+loser with prev, family, 55m        L 105/241 all  62.30cr live  2.13L f18  37.85L l18  1.61cr nobig  1.18cr cost  1.70cr fall -61.3 d +10 -9 ref L10 W7 maxW 48%
+loser with prev, family, 60m        L 104/240 all  69.44cr live  2.13L f18  37.85L l18  1.78cr nobig  1.31cr cost  1.73cr fall -61.3 d +12 -8 ref L11 W7 maxW 48%
+loser with prev, family, 65m        L 102/237 all  54.45cr live  2.19L f18  29.05L l18  1.82cr nobig  1.39cr cost  1.60cr fall -60.5 d +15 -10 ref L13 W8 maxW 48%
+loser with prev, family, 70m        L 102/237 all  54.84cr live  2.19L f18  29.05L l18  1.83cr nobig  1.40cr cost  1.60cr fall -60.5 d +15 -10 ref L13 W9 maxW 48%
+loser with prev, family, 75m        L 102/237 all  54.84cr live  2.19L f18  29.05L l18  1.83cr nobig  1.40cr cost  1.60cr fall -60.5 d +15 -10 ref L13 W9 maxW 48%
+loser with prev, family, 80m        L 102/236 all  37.58cr live  1.50L f18  29.05L l18  1.26cr nobig  95.91L cost  1.49cr fall -60.5 d +15 -11 ref L13 W10 maxW 48%
+loser with prev, family, 90m        L 102/234 all  14.56cr live  1.50L f18  11.27L l18  1.26cr nobig  57.45L cost  1.07cr fall -69.8 d +13 -13 ref L13 W12 maxW 62%
+loser with prev, family, 105m        L 101/228 all  9.35cr live  1.45L f18  10.59L l18  86.24L nobig  37.49L cost  96.08L fall -71.6 d +10 -19 ref L14 W17 maxW 62%
+
+== F with t30
+loser with t30, family, 20m        L 112/251 all  39.60cr live  2.50L f18  26.11L l18  1.48cr nobig  72.57L cost  1.42cr fall -72.5 d +20 -7 ref L5 W4 maxW 48%
+loser with t30, family, 30m        L 110/248 all  50.62cr live  2.19L f18  35.68L l18  1.38cr nobig  95.78L cost  1.58cr fall -62.4 d +19 -8 ref L7 W5 maxW 48%
+loser with t30, family, 40m        L 107/243 all  50.52cr live  2.13L f18  39.19L l18  1.26cr nobig  95.72L cost  1.60cr fall -61.3 d +18 -10 ref L9 W7 maxW 48%
+loser with t30, family, 45m        L 107/241 all  35.61cr live  2.13L f18  39.19L l18  88.61L nobig  67.53L cost  1.49cr fall -61.3 d +17 -11 ref L10 W8 maxW 48%
+loser with t30, family, 50m        L 104/240 all  76.51cr live  2.13L f18  46.46L l18  1.61cr nobig  1.44cr cost  1.72cr fall -61.3 d +20 -8 ref L12 W7 maxW 48%
+loser with t30, family, 55m        L 104/240 all  76.51cr live  2.13L f18  46.46L l18  1.61cr nobig  1.44cr cost  1.72cr fall -61.3 d +20 -8 ref L12 W7 maxW 48%
+loser with t30, family, 60m        L 103/239 all  85.27cr live  2.13L f18  46.46L l18  1.78cr nobig  1.61cr cost  1.74cr fall -61.3 d +20 -9 ref L13 W7 maxW 48%
+loser with t30, family, 65m        L 101/236 all  66.83cr live  2.19L f18  35.67L l18  1.82cr nobig  1.69cr cost  1.63cr fall -60.5 d +18 -10 ref L15 W8 maxW 48%
+loser with t30, family, 70m        L 101/236 all  67.31cr live  2.19L f18  35.67L l18  1.83cr nobig  1.70cr cost  1.63cr fall -60.5 d +18 -10 ref L15 W9 maxW 48%
+loser with t30, family, 75m        L 100/236 all  73.97cr live  2.19L f18  39.19L l18  1.83cr nobig  1.86cr cost  1.69cr fall -60.5 d +16 -12 ref L15 W9 maxW 48%
+loser with t30, family, 80m        L 100/234 all  50.23cr live  1.50L f18  38.84L l18  1.26cr nobig  1.27cr cost  1.58cr fall -60.5 d +19 -11 ref L15 W11 maxW 48%
+loser with t30, family, 90m        L 100/233 all  31.58cr live  1.50L f18  24.43L l18  1.26cr nobig  1.27cr cost  1.27cr fall -60.5 d +18 -11 ref L15 W12 maxW 59%
+loser with t30, family, 105m        L 99/227 all  20.26cr live  1.45L f18  22.91L l18  86.24L nobig  80.55L cost  1.15cr fall -61.6 d +15 -17 ref L16 W17 maxW 59%
+
+== T two-speed
+two-speed open: against 45m, with 10m      L 106/249 all 149.89cr live  2.80L f18  86.62L l18  1.69cr nobig  2.84cr cost  1.93cr fall -61.3 d +20 -5 ref L7 W0 maxW -1%
+two-speed open: against 45m, with 15m      L 106/247 all 178.01cr live  2.47L f18  92.64L l18  1.87cr nobig  3.36cr cost  1.97cr fall -61.3 d +23 -6 ref L8 W3 maxW 14%
+two-speed open: against 45m, with 20m      L 106/246 all 119.98cr live  2.47L f18  62.45L l18  1.87cr nobig  2.27cr cost  1.86cr fall -61.3 d +21 -7 ref L8 W4 maxW 48%
+two-speed open: against 45m, with 30m      L 104/243 all 153.50cr live  2.14L f18  85.44L l18  1.75cr nobig  2.90cr cost  1.92cr fall -61.3 d +19 -8 ref L10 W5 maxW 48%
+two-speed open: against 45m, with 45m      L 104/240 all  73.88cr live  2.13L f18  43.03L l18  1.68cr nobig  1.41cr cost  1.70cr fall -61.3 d +18 -8 ref L9 W7 maxW 48%
+two-speed open: against 60m, with 10m      L 104/247 all 143.14cr live  4.44L f18  49.56L l18  2.82cr nobig  2.68cr cost  1.91cr fall -61.3 d +21 -5 ref L9 W0 maxW -1%
+two-speed open: against 60m, with 15m      L 104/245 all 169.95cr live  3.91L f18  52.99L l18  3.13cr nobig  3.23cr cost  1.96cr fall -61.3 d +23 -7 ref L10 W3 maxW 14%
+two-speed open: against 60m, with 20m      L 104/244 all 114.58cr live  3.91L f18  35.73L l18  3.13cr nobig  2.18cr cost  1.82cr fall -62.4 d +20 -7 ref L10 W4 maxW 48%
+two-speed open: against 60m, with 30m      L 103/242 all 117.86cr live  3.59L f18  39.31L l18  2.92cr nobig  2.23cr cost  1.84cr fall -61.3 d +20 -9 ref L11 W5 maxW 48%
+two-speed open: against 60m, with 45m      L 103/241 all 112.68cr live  3.57L f18  39.31L l18  2.80cr nobig  2.13cr cost  1.83cr fall -61.3 d +20 -9 ref L11 W6 maxW 48%
+two-speed open: against 75m, with 10m      L 102/244 all 112.23cr live  4.44L f18  38.07L l18  2.88cr nobig  2.81cr cost  1.78cr fall -61.3 d +19 -9 ref L11 W2 maxW 33%
+two-speed open: against 75m, with 15m      L 102/242 all 133.08cr live  3.91L f18  40.64L l18  3.20cr nobig  3.38cr cost  1.83cr fall -61.3 d +18 -8 ref L12 W5 maxW 33%
+two-speed open: against 75m, with 20m      L 102/241 all  89.82cr live  3.91L f18  27.44L l18  3.20cr nobig  2.26cr cost  1.62cr fall -62.4 d +16 -10 ref L12 W6 maxW 48%
+two-speed open: against 75m, with 30m      L 101/239 all  92.37cr live  3.59L f18  30.20L l18  2.99cr nobig  2.32cr cost  1.65cr fall -61.3 d +16 -12 ref L13 W7 maxW 48%
+two-speed open: against 75m, with 45m      L 101/238 all  88.32cr live  3.57L f18  30.20L l18  2.86cr nobig  2.22cr cost  1.64cr fall -61.3 d +16 -12 ref L13 W8 maxW 48%
+two-speed open: against 90m, with 10m      L 100/238 all  70.95cr live  2.93L f18  51.65L l18  1.34cr nobig  2.85cr cost  1.57cr fall -61.3 d +17 -10 ref L12 W6 maxW 59%
+two-speed open: against 90m, with 15m      L 100/236 all  84.33cr live  2.58L f18  55.29L l18  1.49cr nobig  3.38cr cost  1.61cr fall -61.3 d +20 -10 ref L13 W9 maxW 59%
+two-speed open: against 90m, with 20m      L 100/235 all  56.83cr live  2.58L f18  37.27L l18  1.49cr nobig  2.29cr cost  1.42cr fall -61.3 d +18 -11 ref L13 W10 maxW 59%
+two-speed open: against 90m, with 30m      L 99/233 all  58.42cr live  2.28L f18  40.99L l18  1.39cr nobig  2.35cr cost  1.47cr fall -61.3 d +19 -11 ref L14 W11 maxW 59%
+two-speed open: against 90m, with 45m      L 99/232 all  55.86cr live  2.25L f18  40.99L l18  1.33cr nobig  2.24cr cost  1.46cr fall -61.3 d +19 -11 ref L14 W12 maxW 59%
+two-speed t30: against 45m, with 10m      L 108/252 all 151.61cr live  2.83L f18  86.62L l18  1.71cr nobig  2.88cr cost  1.93cr fall -60.9 d +20 -4 ref L6 W0 maxW -6%
+two-speed t30: against 45m, with 15m      L 108/250 all 180.06cr live  2.50L f18  92.64L l18  1.89cr nobig  3.40cr cost  1.97cr fall -60.9 d +23 -5 ref L7 W3 maxW 14%
+two-speed t30: against 45m, with 20m      L 108/249 all 121.36cr live  2.50L f18  62.45L l18  1.89cr nobig  2.29cr cost  1.85cr fall -60.9 d +21 -6 ref L7 W4 maxW 48%
+two-speed t30: against 45m, with 30m      L 106/246 all 155.27cr live  2.19L f18  85.44L l18  1.77cr nobig  2.93cr cost  1.92cr fall -60.9 d +19 -7 ref L9 W5 maxW 48%
+two-speed t30: against 45m, with 45m      L 104/240 all  73.88cr live  2.13L f18  43.03L l18  1.68cr nobig  1.41cr cost  1.70cr fall -61.3 d +18 -8 ref L9 W7 maxW 48%
+two-speed t30: against 60m, with 10m      L 107/250 all 139.22cr live  4.28L f18  49.56L l18  2.74cr nobig  2.61cr cost  1.90cr fall -60.9 d +21 -4 ref L7 W1 maxW 3%
+two-speed t30: against 60m, with 15m      L 107/248 all 165.29cr live  3.77L f18  52.99L l18  3.04cr nobig  3.14cr cost  1.94cr fall -60.9 d +23 -6 ref L8 W4 maxW 14%
+two-speed t30: against 60m, with 20m      L 107/247 all 111.44cr live  3.77L f18  35.73L l18  3.04cr nobig  2.12cr cost  1.80cr fall -62.4 d +20 -6 ref L8 W5 maxW 48%
+two-speed t30: against 60m, with 30m      L 106/245 all 114.63cr live  3.53L f18  39.31L l18  2.84cr nobig  2.17cr cost  1.82cr fall -60.9 d +20 -8 ref L9 W6 maxW 48%
+two-speed t30: against 60m, with 45m      L 103/241 all 112.68cr live  3.57L f18  39.31L l18  2.80cr nobig  2.13cr cost  1.83cr fall -61.3 d +20 -9 ref L11 W6 maxW 48%
+two-speed t30: against 75m, with 10m      L 106/249 all 142.11cr live  4.28L f18  49.56L l18  2.80cr nobig  2.66cr cost  1.90cr fall -60.9 d +20 -5 ref L8 W2 maxW 20%
+two-speed t30: against 75m, with 15m      L 106/247 all 168.72cr live  3.77L f18  52.99L l18  3.11cr nobig  3.20cr cost  1.95cr fall -60.9 d +22 -7 ref L9 W5 maxW 20%
+two-speed t30: against 75m, with 20m      L 106/246 all 113.74cr live  3.77L f18  35.73L l18  3.11cr nobig  2.16cr cost  1.81cr fall -62.4 d +20 -7 ref L9 W6 maxW 48%
+two-speed t30: against 75m, with 30m      L 105/244 all 117.00cr live  3.53L f18  39.31L l18  2.91cr nobig  2.21cr cost  1.83cr fall -60.9 d +19 -9 ref L10 W7 maxW 48%
+two-speed t30: against 75m, with 45m      L 102/240 all 115.02cr live  3.57L f18  39.31L l18  2.86cr nobig  2.17cr cost  1.83cr fall -61.3 d +19 -10 ref L12 W7 maxW 48%
+two-speed t30: against 90m, with 10m      L 104/244 all  88.92cr live  2.82L f18  66.55L l18  1.30cr nobig  1.67cr cost  1.75cr fall -60.9 d +21 -4 ref L9 W5 maxW 62%
+two-speed t30: against 90m, with 15m      L 104/242 all 105.58cr live  2.49L f18  71.18L l18  1.45cr nobig  1.99cr cost  1.79cr fall -60.9 d +23 -6 ref L10 W8 maxW 62%
+two-speed t30: against 90m, with 20m      L 104/241 all  71.17cr live  2.49L f18  47.99L l18  1.45cr nobig  1.34cr cost  1.68cr fall -60.9 d +21 -7 ref L10 W9 maxW 62%
+two-speed t30: against 90m, with 30m      L 103/239 all  73.18cr live  2.30L f18  52.78L l18  1.35cr nobig  1.39cr cost  1.69cr fall -60.9 d +19 -7 ref L11 W10 maxW 62%
+two-speed t30: against 90m, with 45m      L 100/235 all  71.94cr live  2.25L f18  52.78L l18  1.33cr nobig  1.36cr cost  1.69cr fall -61.3 d +19 -8 ref L13 W10 maxW 62%
+
+== U union
+against open OR index wrong side by 20+, 45m    L 109/252 all 107.21cr live  2.80L f18  61.96L l18  1.69cr nobig  2.04cr cost  1.84cr fall -62.1 d +11 -2 ref L4 W0 maxW -1%
+against open OR index wrong side by 10+, 45m    L 109/252 all 107.21cr live  2.80L f18  61.96L l18  1.69cr nobig  2.04cr cost  1.84cr fall -62.1 d +11 -2 ref L4 W0 maxW -1%
+against open OR index wrong side by 0+, 45m    L 109/250 all  98.79cr live  2.42L f18  61.96L l18  1.55cr nobig  1.88cr cost  1.82cr fall -62.1 d +10 -4 ref L4 W2 maxW 7%
+against open OR index wrong side by 20+, 60m    L 107/250 all 102.35cr live  4.44L f18  35.44L l18  2.82cr nobig  1.96cr cost  1.81cr fall -62.1 d +10 -4 ref L6 W0 maxW -1%
+against open OR index wrong side by 10+, 60m    L 107/250 all 102.35cr live  4.44L f18  35.44L l18  2.82cr nobig  1.96cr cost  1.81cr fall -62.1 d +10 -4 ref L6 W0 maxW -1%
+against open OR index wrong side by 0+, 60m    L 107/248 all  94.31cr live  4.08L f18  35.44L l18  2.60cr nobig  1.81cr cost  1.79cr fall -62.1 d +9 -6 ref L6 W2 maxW 7%
+against open OR index wrong side by 20+, 75m    L 104/246 all  82.03cr live  4.57L f18  27.25L l18  2.94cr nobig  2.08cr cost  1.61cr fall -62.1 d +15 -5 ref L9 W2 maxW 33%
+against open OR index wrong side by 10+, 75m    L 104/246 all  82.03cr live  4.57L f18  27.25L l18  2.94cr nobig  2.08cr cost  1.61cr fall -62.1 d +15 -5 ref L9 W2 maxW 33%
+against open OR index wrong side by 0+, 75m    L 104/244 all  75.59cr live  4.15L f18  27.25L l18  2.71cr nobig  1.91cr cost  1.59cr fall -62.1 d +14 -7 ref L9 W4 maxW 33%

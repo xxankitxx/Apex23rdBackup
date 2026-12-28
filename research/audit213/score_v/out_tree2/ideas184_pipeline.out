@@ -1,0 +1,9 @@
+ok the three routes agree on an uninterrupted stream
+ok a completed level survives an ordinary reconnect through the shared calculator and the observer
+ok a completed level survives a counted feed gap through the shared calculator and the observer
+ok a completed level survives 4.6 seconds of silence through the shared calculator and the observer
+ok a blackout pauses the reading and the completed level returns after it; nothing is scored while dark
+ok a visit that was open when the stream broke cannot settle through the break
+ok a reversed clock, a new expiry and a new day leave no earlier level behind
+ok after a full loss of history the reading cannot be numeric at once, and says what it waits for
+PASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each

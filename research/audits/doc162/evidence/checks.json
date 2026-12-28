@@ -1,0 +1,78 @@
+{
+  "performance": [
+    {
+      "day": 18,
+      "minutes": 374,
+      "steps": 204425,
+      "over300": 1898,
+      "over1000": 6,
+      "peak": 1622.98,
+      "peak_minute": "12:24",
+      "mean_ms": 52.003,
+      "max_books_phase": 1529.11,
+      "max_one_hz_phase": 526.71
+    },
+    {
+      "day": 21,
+      "minutes": 374,
+      "steps": 211520,
+      "over300": 456,
+      "over1000": 0,
+      "peak": 881.65,
+      "peak_minute": "15:23",
+      "mean_ms": 44.76,
+      "max_books_phase": 544.19,
+      "max_one_hz_phase": 595.11
+    }
+  ],
+  "journal": {
+    "fills_each": 3,
+    "accounts": 4,
+    "opposing_turns": 1,
+    "vetoes": 0,
+    "gross": -14446.25,
+    "net": {
+      "touch": -14162.77,
+      "stress": -15595.81,
+      "depth": -14269.97
+    },
+    "last_event": "15:49:01"
+  },
+  "brier": {
+    "all": {
+      "trades": 167,
+      "marks": 3857,
+      "days": 32,
+      "p": 0.14006,
+      "flat": 0.2322,
+      "reference": 0.23166
+    },
+    "paired": {
+      "trades": 158,
+      "marks": 3520,
+      "days": 32,
+      "old": 0.14492,
+      "p": 0.1426
+    },
+    "minute": {
+      "trades": 157,
+      "marks": 157,
+      "days": 32,
+      "old": 0.21034,
+      "p": 0.22283
+    }
+  },
+  "baseline_changed": [
+    "2026-11-03"
+  ],
+  "outcomes": {
+    "runners": 32,
+    "stalled": 43,
+    "over15m_losers": 25
+  },
+  "doc156": {
+    "complete": false,
+    "expected": 42,
+    "finished": 0
+  }
+}

@@ -1,0 +1,112 @@
+/* The original trade ledger's reason rail, account colours and type scale
+   stay in style.css. These rules apply only to the closed-trade table. */
+#sessionTrades .tt-scroll { container: paper-history / inline-size; }
+#sessionTrades .tsum { white-space: normal; }
+#tt .tt-day { caption-side: top; padding: 0 0 10px; text-align: left; }
+#tt .tt-summary {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+  border-radius: var(--r-sm); overflow: hidden;
+}
+#tt .tt-summary > * {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: var(--s2); padding: 8px 14px;
+  color: var(--ink-2); font: 500 14px/1.3 var(--txt); overflow-wrap: anywhere;
+}
+#tt .tt-summary b { font: 700 17px/1.25 var(--num); }
+#tt .tt-summary b:not(.up, .down) { color: var(--ink); }
+#tt .tt-summary small { background: var(--deep); }
+#tt :is(.tt-toggle, .tt-breakdown) { text-align: left; }
+#tt tr.t td { vertical-align: top; line-height: 1.3; }
+#tt tr.t td:is(.bk, .tt-path, .why), #tt tr.t td small {
+  white-space: normal; overflow-wrap: anywhere;
+}
+#tt tr.t td.bk { width: 25%; font: 600 15px/1.35 var(--txt); }
+#tt tr.t td small { color: var(--ink-2); letter-spacing: 0; }
+#tt tr.t td.bk small { color: var(--mist); }
+#tt tr.t td.bk .tt-outcome { color: var(--ink-2); font: 500 14px/1.3 var(--txt); }
+#tt tr.t td .tt-times, #tt tr.t td .tt-range { font-weight: 600; }
+#tt tr.t td .tt-short { color: var(--gold); font-weight: 600; }
+#tt tr.t td .tt-return { font-size: 14px; font-weight: 600; color: var(--ink); }
+#tt tr.t td.tt-path { min-width: 165px; }
+#tt tr.t td.tt-prices { min-width: 150px; }
+#tt tr.t td.why { min-width: 112px; max-width: 220px; font-size: 15px; }
+#tt tr.t td.tt-prices { font-weight: 700; }
+#tt tr.t td.rs { line-height: 1.1; }
+#tt .tt-toggle {
+  display: flex; align-items: center; gap: 8px; margin-top: 5px; min-height: 30px;
+  background: var(--s2); border: 1px solid var(--line-strong); border-radius: 6px;
+  padding: 4px 10px; font: 600 14px/1.25 var(--txt); color: var(--refill); cursor: pointer;
+}
+#tt .tt-toggle::after {
+  content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#tt .tt-toggle[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+#tt .tt-toggle:hover, #tt .tt-toggle[aria-expanded="true"] { background: var(--s3); color: var(--ink); }
+#tt .tt-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#tt .tt-extra[hidden], #tt .tt-breakdown[hidden] { display: none; }
+#tt .tt-extra td { padding-block: 12px; background: var(--s2); white-space: normal; }
+#tt .tt-breakdown {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px;
+  color: var(--ink-2); font: 500 14px/1.45 var(--txt); overflow-wrap: anywhere;
+}
+#tt .tt-breakdown > div { min-width: 0; padding-left: 12px; border-left: 2px solid var(--line-strong); }
+#tt .tt-breakdown b { display: block; margin-bottom: 3px; color: var(--ink); font-size: 15px; }
+#tt .tt-breakdown p { margin: 5px 0 0; }
+
+@container paper-history (max-width: 1380px) {
+  #sessionTrades #tt :is(th, td) { padding-inline: 8px; }
+  #tt tr.t td.bk { width: 22%; }
+  #tt th { letter-spacing: .055em; }
+  #tt .tt-summary > * { padding: 8px 10px; }
+}
+
+/* Keep the result and the disclosure reachable together when the table
+   would otherwise require horizontal scrolling. */
+@container paper-history (max-width: 1110px) {
+  #tt, #tt caption, #tt tbody, #tt tbody > tr:not(.t):not([hidden]), #tt tbody > tr > td { display: block; }
+  #tt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #tt tr.t {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "contract time prices result" "book book path exit";
+    margin-top: 10px; border-radius: var(--r-sm); overflow: hidden;
+    border: 1px solid var(--line); border-left: 3px solid var(--rs);
+  }
+  #tt tr.t td:is(.bk, .ct, .when, .tt-prices, .tt-path, .rs, .why) {
+    min-width: 0; max-width: none; width: auto; white-space: normal;
+    overflow-wrap: anywhere; box-shadow: none;
+  }
+  #tt tr.t td.ct { grid-area: contract; }
+  #tt tr.t td.when { grid-area: time; }
+  #tt tr.t td.tt-prices { grid-area: prices; }
+  #tt tr.t td.rs { grid-area: result; }
+  #tt tr.t td.bk { grid-area: book; }
+  #tt tr.t td.tt-path { grid-area: path; }
+  #tt tr.t td.why { grid-area: exit; text-align: right; }
+  #tt .tt-toggle { margin-left: auto; min-height: 36px; }
+  #tt tr.t td.when::before { content: "Bought → sold · IST"; }
+  #tt tr.t td.tt-prices::before { content: "Buy → sell"; }
+  #tt tr.t td.rs::before { content: "Result"; }
+  #tt[data-net="true"] tr.t td.rs::before { content: "Net result"; }
+  #tt tr.t td:is(.when, .tt-prices, .rs)::before {
+    display: block; font: 600 12px/1.25 var(--txt); margin-bottom: 4px;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--mist); text-shadow: none;
+  }
+}
+@container paper-history (max-width: 760px) {
+  #tt .tt-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tt .tt-summary small { grid-column: 1 / -1; }
+  #tt tr.t {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "contract result" "time prices" "book book" "path exit";
+  }
+  #tt .tt-breakdown { grid-template-columns: 1fr 1fr; }
+  #tt .tt-toggle { min-height: 42px; }
+}
+@container paper-history (max-width: 510px) {
+  #tt .tt-breakdown { grid-template-columns: 1fr; }
+  #tt tr.t td:is(.when, .tt-prices, .tt-path) { font-size: 14px; }
+  #tt .tt-summary > * { font-size: 13px; }
+  #tt .tt-summary b { font-size: 15px; }
+}

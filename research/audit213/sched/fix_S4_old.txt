@@ -1,0 +1,13 @@
+    try:
+        import psutil
+        process = psutil.Process()
+        before = process.nice()
+        if before == psutil.NORMAL_PRIORITY_CLASS:
+            process.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS)
+        effective = process.nice()
+        if effective != psutil.ABOVE_NORMAL_PRIORITY_CLASS:
+            log(f"WARNING: {module} priority {effective.name}, expected ABOVE_NORMAL_PRIORITY_CLASS")
+        else:
+            log(f"{module} priority verified: {effective.name}")
+    except Exception as exc:
+        log(f"WARNING: {module} priority unverified ({type(exc).__name__})")

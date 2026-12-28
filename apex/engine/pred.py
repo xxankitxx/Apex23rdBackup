@@ -133,7 +133,7 @@ class Pred:
         fcs = self.fc.forecast_many([g[3] for g in got]) if got else []      # every contract in one pass
         for (kk, rr, tag, x), f in zip(got, fcs):
             hm = T.HORIZONS[-1]
-            ec = self.cal_T.one(f["pT"][hm]) - self.cal_A.one(f["pA"][hm])
+            ec = self.cal_T.smooth(f["pT"][hm]) - self.cal_A.smooth(f["pA"][hm])
             c = dict(x=x, f=f, edge=f["edge"], edge_cal=ec, k=kk, rr=rr, ask=float(np.asarray(oask, float)[kk, rr]))
             self.cur[(float(K[kk]), rr)] = c
             if sample and self.led is not None:
@@ -304,12 +304,14 @@ class Pred:
             return self._panel[1]
         hs = T.HORIZONS
         hm, h1 = hs[-1], (60 if 60 in hs else hs[0])
-        rows = []
+        rows, near = [], []
         for key, c in self.cur.items():
             tag = self.tags.get(key)
-            if tag is None and self.exe is not None:
-                continue
             f = c["f"]
+            if tag is None and self.exe is not None:     # scored already: the LIVE call reads the strike it shows, no other
+                near.append(dict(strike=float(key[0]), side="CE" if key[1] == 0 else "PE", tag="near",
+                                 up=round(float(f["pT"][hm]), 4), down=round(float(f["pA"][hm]), 4)))
+                continue
             r = self.rg.ranges(c["x"]) or {}
             rows.append(dict(strike=float(key[0]), side="CE" if key[1] == 0 else "PE", tag=tag or "near",
                              ask=round(float(c["ask"]), 2) if np.isfinite(c["ask"]) else None,
@@ -329,7 +331,7 @@ class Pred:
         out = dict(ok=bool(self.fc.ok), ready=bool(self.ready()), why=None if rows else (self.why.get("p02_clock") or self.fc.why),
                    model=self.fc.hash, trained_through=(self.fc.art or {}).get("training_cutoff"), in_sample=self.in_sample,
                    horizon_s=int(hm), short_s=int(h1), barrier_pct=round(100 * T.BARRIER, 1), line_in=self.line_in,
-                   line_out=self.line_out, expiry=self.expiry, rows=rows, missing=missing, signals=int(self.n_sig), last=last,
+                   line_out=self.line_out, expiry=self.expiry, rows=rows, near=near, missing=missing, signals=int(self.n_sig), last=last,
                    ranges=bool(self.rg.ok), t=self.now,
                    range_model=self.rg.hash if self.rg.ok else None,
                    range_trained_through=(self.rg.art or {}).get("training_cutoff") if self.rg.ok else None,

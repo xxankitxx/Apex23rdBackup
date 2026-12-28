@@ -6,6 +6,7 @@ The reference, sizing, owner priority and exits remain in the Conductor.
 from collections import deque
 from dataclasses import dataclass
 from datetime import datetime
+from numbers import Integral
 import math
 import statistics
 
@@ -17,7 +18,7 @@ STEP = 15
 HISTORY = 90 * 60
 MIN_PATHS = 6
 TARGET = .03
-VERSION = "entry-v1.1"
+VERSION = "entry-v1.2"
 
 
 def finite(x):
@@ -384,19 +385,42 @@ def decision(ctx, key, cash):
     return answer("insufficient joint evidence to reject", "keep")
 
 
+def evidence_row(quote, key):
+    """Verify the current contract for reports. Its row may move on reconnect."""
+    if not key or not quote or quote.get("key") != key:
+        return None
+    i = quote.get("id")
+    # Negative indices and Boolean values can silently select a different row.
+    return i if isinstance(i, Integral) and not isinstance(i, bool) and i >= 0 else None
+
+
 def markout(ctx, key, reading, due):
-    """At the first step due, estimate proceeds at visible bids for the original size."""
-    o = ctx.get("by_key", {}).get(key)
-    snap = ctx.get("entry_snap")
-    if (snap is None or not fresh(o) or not 0 <= ctx["now_s"]-due <= 1
+    """An as-of snapshot, not necessarily a new quote after the horizon."""
+    now, o, snap = ctx["now_s"], ctx.get("by_key", {}).get(key), ctx.get("entry_snap")
+    info = dict(due=due, measured_at=now, post_horizon=False)
+    if (snap is None or not fresh(o) or not 0 <= now-due <= 1
             or (ctx.get("blackout") or {}).get("on")):
-        return dict(issue="quote unavailable on time")
-    q, i = reading["units"], o["id"]
-    age = ctx["now_s"]-float(snap["depth_ns"][i])*1e-9
-    px = sweep(snap, i, q, False, o["bid"]) if 0 <= age <= 5 else None
+        return dict(info, issue="quote unavailable on time")
+    q, i = reading["units"], evidence_row(o, key)
+    if i is None:
+        return dict(info, issue="quote identity unavailable")
+    try:
+        receipts = snap["recv_ns"]
+    except (KeyError, ValueError):
+        receipts = None
+    stamp, tick = int(snap["depth_ns"][i]), now - o["age"]
+    received = int(receipts[i]) if receipts is not None else None
+    info.update(quote_at=tick, depth_ns=stamp, recv_ns=received)
+    if (stamp <= 0 or not 0 <= now - stamp/1e9 <= 5 or
+            (received is not None and (received <= 0 or not 0 <= now - received/1e9 <= 5))):
+        return dict(info, issue="sell depth or receipt unavailable")
+    px = sweep(snap, i, q, False, o["bid"])
     if px is None:
-        return dict(issue="sell depth unavailable")
+        return dict(info, issue="sell depth unavailable")
+    info["post_horizon"] = (tick >= due and received is not None
+                            and min(stamp, received) >= round(due*1e9))
+    info["basis"] = "post_horizon" if info["post_horizon"] else "as_of"
     value = q * reading["buy"]
     live = frame(dict(ctx, options=()), snap, ctx["entry_fid"])
-    return dict(units=q, sell=px, future=live.future if live else None,
+    return dict(info, units=q, sell=px, future=live.future if live else None,
                 net=q*px-value-fees(q, value, True, reading.get("fee_day"))-fees(q, q*px, False, reading.get("fee_day")))

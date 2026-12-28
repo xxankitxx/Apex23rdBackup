@@ -1,0 +1,78 @@
+raw 51122 cut 36 bad 0 net_rs rows 470 ret mismatch 0 exit<=0 0
+dupes 0
+net figure used: {'conductor': 8, 'conductor_sl': 12, 'conductor_wp60': 13, 'conductor_d1': 13, 'conductor_fd': 14, 'conductor_xs': 13, 'conductor_rt': 13, 'conductor_m': 13, 'conductor_g1': 7, 'conductor_g2': 8, 'conductor_g3': 9, 'conductor_g4': 7, 'conductor_f1': 13, 'conductor_f2': 13, 'conductor_f3': 17, 'conductor_f4': 13, 'conductor_f5': 13, 'conductor_f6': 13, 'conductor_ts': 13, 'conductor_alt': 13, 'conductor_f7': 13, 'conductor_f8': 14, 'conductor_nd': 27, 'conductor_rg': 12, 'conductor_av': 12, 'conductor_cy': 12, 'conductor_p1': 30, 'conductor_fl': 12, 'conductor_c9s': 12, 'conductor_cxe': 12, 'conductor_four': 12, 'conductor_alpha': 12, 'conductor_s17': 8, 'trial_summit': 8, 'trial_plan_pressure': 8, 'trial_entry': 8, 'conductor_v1': 1, 'conductor_candidate': 1, 'conductor_pf': 4, 'conductor_p4': 6, 'conductor_pp': 4, 'conductor_y23': 4} real cost there: mean 0.16 median 0.26
+sessions 46 2026-10-19 2026-12-24 books with a trade 170 ranked 154 dropped 16 trades ranked 50929
+groups 64 sizes [22, 20, 20, 15, 3, 3, 3, 3, 2, 2, 2, 2]
+books mean>0 37 of 154 | all ranked trades mean -0.61 lost 30204 | groups reps mean>0 8 | t>2 1 t<-2 27
+apex_edge              lost   46 of   99 ( 46%) days 34 (losing 10) mean  +2.72% median  +1.00 se  0.95 t +2.86 since 10-28 g5
+m2.0_s0.5_trend        lost   14 of   33 ( 42%) days 24 (losing 12) mean  +2.71% median  +0.44 se  2.38 t +1.14 since 10-21 g37
+edge_bracket_only      lost  142 of  247 ( 57%) days 39 (losing 19) mean  +0.67% median -10.14 se  0.66 t +1.01 since 10-28 g1
+spot_orb45             lost   16 of   47 ( 34%) days 39 (losing 12) mean  +3.21% median  +7.14 se  3.34 t +0.96 since 10-23 g7
+spot_pb45_r002         lost    5 of   25 ( 20%) days  7 (losing  2) mean  +2.90% median  +9.28 se  3.32 t +0.87 since 11-09 g16
+conductor_av           lost   32 of   66 ( 48%) days 14 (losing  6) mean  +2.49% median  +0.78 se  2.90 t +0.86 since 12-07 g10
+sq_expand              lost   33 of   59 ( 56%) days 24 (losing 14) mean  +1.93% median  -1.52 se  2.49 t +0.78 since 11-17 g58
+spot_dc12_t12_r002     lost   87 of  139 ( 63%) days 16 (losing  9) mean  +0.70% median  -3.57 se  0.91 t +0.77 since 11-09 g1
+orbfade                lost   10 of   22 ( 45%) days 22 (losing 10) mean  +2.06% median  +1.56 se  3.03 t +0.68 since 11-16 g45
+spot_orb45_r003        lost   11 of   29 ( 38%) days 25 (losing  8) mean  +2.93% median  +6.24 se  4.75 t +0.62 since 11-11 g7
+m2.5_s0.6              lost   20 of   39 ( 51%) days 22 (losing 12) mean  +1.21% median  -1.50 se  2.05 t +0.59 since 10-19 g4
+conductor_cxe          lost   24 of   47 ( 51%) days  7 (losing  4) mean  +0.70% median  -1.75 se  1.40 t +0.50 since 12-16 g3
+edge_gate_trail        lost   54 of  101 ( 53%) days 34 (losing 18) mean  +0.49% median  -2.23 se  1.06 t +0.46 since 10-28 g5
+c20_9y                 lost   99 of  175 ( 57%) days 32 (losing 16) mean  +0.78% median  -3.73 se  1.73 t +0.45 since 11-05 g2
+spot_orb45_r005        lost   14 of   33 ( 42%) days 29 (losing 11) mean  +1.77% median  +5.90 se  4.22 t +0.42 since 11-11 g7
+c20_9x_r002            lost   65 of  114 ( 57%) days  7 (losing  3) mean  +1.04% median  -2.50 se  2.67 t +0.39 since 11-09 g2
+conductor_four         lost   26 of   47 ( 55%) days  7 (losing  4) mean  +0.51% median  -3.12 se  1.40 t +0.36 since 12-16 g3
+pm_c20_9y              lost   72 of  128 ( 56%) days 26 (losing 13) mean  +0.72% median  -4.31 se  2.02 t +0.36 since 11-16 g2
+c20_9s                 lost  102 of  180 ( 57%) days 33 (losing 16) mean  +0.62% median  -3.73 se  1.76 t +0.36 since 11-04 g2
+gap3_s0.4_r003         lost    7 of   10 ( 70%) days  8 (losing  5) mean  +0.84% median  -2.64 se  2.39 t +0.35 since 11-09 g13
+bottom
+p05_adaptive           lost  963 of 1595 ( 60%) days 31 (losing 28) mean  -0.65% median  -0.64 se  0.09 t -7.42 since 11-11 g49
+n02_ctl_mr             lost 1150 of 2060 ( 56%) days 31 (losing 28) mean  -0.68% median  -1.07 se  0.09 t -7.84 since 11-11 g41
+n01_ctl_price_ind      lost 1053 of 1850 ( 57%) days 31 (losing 30) mean  -1.07% median  -1.97 se  0.13 t -8.39 since 11-11 g14
+n01_ctl_price          lost 1051 of 1842 ( 57%) days 31 (losing 30) mean  -1.09% median  -2.00 se  0.13 t -8.50 since 11-11 g14
+s03_recruit            lost 2156 of 2957 ( 73%) days 31 (losing 30) mean  -0.83% median  -1.18 se  0.05 t -15.26 since 11-11 g56
+top by mean
+spot_orb45             lost   16 of   47 ( 34%) days 39 (losing 12) mean  +3.21% median  +7.14 se  3.34 t +0.96 since 10-23 g7
+spot_orb45_r003        lost   11 of   29 ( 38%) days 25 (losing  8) mean  +2.93% median  +6.24 se  4.75 t +0.62 since 11-11 g7
+spot_pb45_r002         lost    5 of   25 ( 20%) days  7 (losing  2) mean  +2.90% median  +9.28 se  3.32 t +0.87 since 11-09 g16
+apex_edge              lost   46 of   99 ( 46%) days 34 (losing 10) mean  +2.72% median  +1.00 se  0.95 t +2.86 since 10-28 g5
+m2.0_s0.5_trend        lost   14 of   33 ( 42%) days 24 (losing 12) mean  +2.71% median  +0.44 se  2.38 t +1.14 since 10-21 g37
+conductor_av           lost   32 of   66 ( 48%) days 14 (losing  6) mean  +2.49% median  +0.78 se  2.90 t +0.86 since 12-07 g10
+special
+PAIR                   lost   57 of  133 ( 43%) days 42 (losing 12) mean  +3.24% median  +2.93 se  1.19 t +2.72 since 10-23 rank -
+apex_edge              lost   46 of   99 ( 46%) days 34 (losing 10) mean  +2.72% median  +1.00 se  0.95 t +2.86 since 10-28 rank 1
+spot_orb45             lost   16 of   47 ( 34%) days 39 (losing 12) mean  +3.21% median  +7.14 se  3.34 t +0.96 since 10-23 rank 4
+c20_9y                 lost   99 of  175 ( 57%) days 32 (losing 16) mean  +0.78% median  -3.73 se  1.73 t +0.45 since 11-05 rank 14
+ts_c20_9y              lost   90 of  156 ( 58%) days 25 (losing 16) mean  -0.03% median  -2.31 se  1.74 t -0.01 since 11-17 rank 40
+random_entry           lost  175 of  256 ( 68%) days 46 (losing 34) mean  -1.66% median  -3.14 se  0.62 t -2.68 since 10-19 rank 135
+noise_brk              lost   11 of   26 ( 42%) days 11 (losing  4) mean  -1.25% median  +0.95 se  3.05 t -0.41 since 12-02 rank 73
+ALL 154 best apex_edge t 2.86 | k1: White 0.868 SPA 0.187 studentised White 0.228 luck-t mean 2.45 95% 3.75 | k5: White 0.823 SPA 0.203 studentised White 0.241 luck-t mean 2.46 95% 4.37 | sign flip p 0.383 luck-t mean 2.83
+GROUP REPS 64 best m2.0_s0.5_trend t 1.14 | k1: White 0.738 SPA 0.915 studentised White 0.987 luck-t mean 2.31 95% 3.57 | k5: White 0.685 SPA 0.903 studentised White 0.973 luck-t mean 2.26 95% 3.76 | sign flip p 0.989 luck-t mean 2.51
+BOOKS WITH 20+ DAYS (cross-check) 130 best apex_edge t 2.86 | k1: White 0.565 SPA 0.127 studentised White 0.171 luck-t mean 2.28 95% 3.51 | k5: White 0.539 SPA 0.124 studentised White 0.164 luck-t mean 2.24 95% 3.65 | sign flip p 0.237 luck-t mean 2.41
+BEST OF EACH GROUP (chosen after the fact) 64 best apex_edge t 2.86 | k1: White 0.786 SPA 0.123 studentised White 0.176 luck-t mean 2.30 95% 3.53 | k5: White 0.748 SPA 0.136 studentised White 0.169 luck-t mean 2.25 95% 3.82 | sign flip p 0.287 luck-t mean 2.56
+WITHOUT ACCOUNTS 119 best apex_edge t 2.86 | k1: White 0.854 SPA 0.143 studentised White 0.192 luck-t mean 2.36 95% 3.56 | k5: White 0.797 SPA 0.141 studentised White 0.178 luck-t mean 2.29 95% 3.63 | sign flip p 0.374 luck-t mean 2.79
+deflated best apex_edge raw 2.72 luck allowance 2.69 left 0.02 | on reps left 0.33
+alone, no allowance for choosing: 95% range PAIR [1.   5.69] share<=0 0.002 c20_9y [-2.42  4.46] share<=0 0.332
+odd->even     all  books 149 rank corr +0.25 (by mean -0.07) | winner apex_edge +2.13 -> +3.24 (place 1) | top10 +2.22 -> +1.09, all -0.92 -> +0.37, bottom10 -> +0.14
+   top10: apex_edge rev_fbreak spot_orb45 conductor_av spot_pb45_r002 c20_9x_r002 orbfade edge_gate_trail c20_9x_r004 conductor_ts
+odd->even     reps books 61 rank corr +0.51 (by mean -0.08) | winner rev_fbreak +4.22 -> -3.20 (place 38) | top10 +1.19 -> +0.79, all -0.84 -> -0.05, bottom10 -> -0.55
+even->odd     all  books 149 rank corr +0.25 (by mean -0.07) | winner apex_edge +3.24 -> +2.13 (place 1) | top10 +4.18 -> -2.90, all +0.37 -> -0.92, bottom10 -> -0.90
+   top10: apex_edge edge_bracket_only m2.0_s0.6 m1.5_s0.6 m2.5_s0.6 m2.0_s0.5_trend m1.5_s0.4_r002 m2.0_s0.5_ivinterp m1.5_s0.5 m2.0_s0.5
+even->odd     reps books 61 rank corr +0.51 (by mean -0.08) | winner m2.0_s0.5_trend +5.52 -> -2.20 (place 23) | top10 +2.21 -> -1.05, all -0.05 -> -0.84, bottom10 -> -0.76
+first->second all  books 129 rank corr +0.24 (by mean -0.21) | winner sq_expand +8.04 -> +0.38 (place 20) | top10 +3.74 -> -0.31, all +0.99 -> -0.33, bottom10 -> -0.31
+   top10: sq_expand apex_edge t28_ts c20_9x_r004 t28_fill conductor_g1 edge_gate_trail t28_gap_ts c20_9y conductor_f3
+first->second reps books 53 rank corr +0.44 (by mean -0.09) | winner sq_expand +8.04 -> +0.38 (place 6) | top10 +3.01 -> -0.10, all -0.03 -> -0.43, bottom10 -> -0.29
+PAIR {'odd': '+2.20% (61)', 'even': '+4.11% (72)', 'first': '+2.96% (54)', 'second': '+3.42% (79)'}
+apex_edge {'odd': '+2.13% (47)', 'even': '+3.24% (52)', 'first': '+3.32% (39)', 'second': '+2.32% (60)'}
+spot_orb45 {'odd': '+2.75% (22)', 'even': '+3.62% (25)', 'first': '+1.93% (23)', 'second': '+4.45% (24)'}
+edge_gate_trail {'odd': '+0.75% (48)', 'even': '+0.25% (53)', 'first': '+1.63% (39)', 'second': '-0.22% (62)'}
+c20_9y {'odd': '+0.16% (81)', 'even': '+1.31% (94)', 'first': '+4.41% (45)', 'second': '-0.48% (130)'}
+half boundary 2026-11-23
+PAIR sum of trade % 431, without best 3 days 214, without best 5 147; best trades [21. 23. 33. 38. 92.] last 10 sessions 45.3 on 40
+   group mates: 
+apex_edge sum of trade % 269, without best 3 days 140, without best 5 83; best trades [20. 20. 21. 21. 21.] last 10 sessions 29.0 on 33
+   group mates: ['apex_edge', 'edge_gate_only', 'edge_gate_trail']
+spot_orb45 sum of trade % 151, without best 3 days 12, without best 5 -32; best trades [21. 23. 33. 38. 92.] last 10 sessions -5.2 on 10
+   group mates: ['spot_orb45', 'spot_orb45_r003', 'spot_orb45_r005']
+c20_9y sum of trade % 136, without best 3 days -241, without best 5 -347; best trades [67. 69. 70. 71. 92.] last 10 sessions -123.1 on 53
+   group mates: ['RAW', 'c20_8x', 'c20_9e', 'c20_9h', 'c20_9s', 'c20_9t', 'c20_9v', 'c20_9x', 'c20_9x_r002', 'c20_9x_r004', 'c20_9y', 'conductor_v1', 'fr_c20_9y', 'lw_c20_9y', 'pgb_c20_9y', 'pm_c20_9y', 'rx_c20_9y', 'st15_c20_9y', 'tp_c20_9y', 'ts_c20_9y']
+24 Dec pair [('09:28:57', 20.17), ('10:00:13', 10.53), ('11:06:54', -10.89), ('11:45:59', -2.45)]

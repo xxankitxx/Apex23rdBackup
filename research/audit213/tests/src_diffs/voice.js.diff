@@ -1,0 +1,12 @@
+--- before:research/ui30/break/K2/copy/static/voice.js
++++ now:apex/static/voice.js
+@@ -178,3 +178,3 @@
+   const what = h && (bookNames() && bookNames().what(h.src) || (h.from || {}).what);
+-  return !h ? "" : (what ? `<p class="v-record"><small>WHAT THE BOOK DOES</small>${vesc(what)}</p>` : "") + (h.record ? `<p class="v-record"><small>SOURCE HISTORY</small>${vesc(h.record)}</p>` :
++  return !h ? "" : (what ? `<p class="v-record"><small>WHAT THE BOOK DOES</small>${vesc(what)}</p>` : "") + (h.record ? `<p class="v-record"><small>SOURCE HISTORY</small>${vesc(plainVoice(h.record))}</p>` :
+       `<p class="v-record"><small>SOURCE HISTORY</small>No matching record available.</p>`);
+@@ -221,3 +221,3 @@
+   const voiceDay = d => d.net_trades > 0 && d.net_trades === d.trades
+-    ? `${d.won_net || 0} won · ${d.lost_net || 0} lost after charges, ${typeof d.net_rs === "number" && isFinite(d.net_rs) ? inr(d.net_rs) : "cash unknown"}${d.estimated ? " est." : ""} · rule prices ${inr(d.pnl_rs)}`
++    ? `${d.won_net || 0} won · ${d.lost_net || 0} lost after charges, ${typeof d.net_rs === "number" && isFinite(d.net_rs) ? inr(d.net_rs) : "cash unknown"}${d.estimated ? " est." : ""} · signal prices ${inr(d.pnl_rs)}`
+     : `${d.won || 0} won, ${inr(d.pnl_rs)}`;

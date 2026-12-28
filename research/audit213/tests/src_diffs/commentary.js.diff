@@ -1,0 +1,12 @@
+--- before:research/ui30/break/K2/copy11/static/commentary.js
++++ now:apex/static/commentary.js
+@@ -72,3 +72,3 @@
+   const side = (t.rr || t.side) === "CE" ? "CALL" : (t.rr || t.side) === "PE" ? "PUT" : "";
+-  return { time: t.time_out || "", what: `${t.strike ?? ""} ${side}`.trim(), rs, money: rs == null ? "account result unknown" : `${sinr(rs)}${acct ? " after charges" : " at rule prices"}`, why: typeof plainWhy === "function" ? plainWhy(t.reason) : t.reason || "" };
++  return { time: t.time_out || "", what: `${t.strike ?? ""} ${side}`.trim(), rs, money: rs == null ? "account result unknown" : `${sinr(rs)}${acct ? " after charges" : " at signal prices"}`, why: typeof plainWhy === "function" ? plainWhy(t.reason) : t.reason || "" };
+ }
+@@ -207,3 +207,3 @@
+   const b = $("cmtreviewrs"); b.textContent = acct ? (own ? sinr(net) + " after charges" : "account result unknown") : sinr(big); b.className = "cmt-review-rs " + (big == null ? "" : tone(big));
+-  $("cmtreviewret").textContent = nil(rc.ret_pct ?? t.ret_pct) ? "" : `${acct ? "rule price " + sinr(rc.pnl_rs ?? t.pnl_rs) + " · " : ""}${sgn(rc.ret_pct ?? t.ret_pct, 1)} % on the premium${acct ? " before charges" : ""}${nil(t.hold_s) ? "" : ` · ${dur(t.hold_s)} held`}`;
++  $("cmtreviewret").textContent = nil(rc.ret_pct ?? t.ret_pct) ? "" : `${acct ? "signal price " + sinr(rc.pnl_rs ?? t.pnl_rs) + " · " : ""}${sgn(rc.ret_pct ?? t.ret_pct, 1)} % on the premium${acct ? " before charges" : ""}${nil(t.hold_s) ? "" : ` · ${dur(t.hold_s)} held`}`;
+     return;

@@ -1,0 +1,62 @@
+.....E                                                                   [100%]
+=================================== ERRORS ====================================
+__________ ERROR at teardown of test_paper_feed_integration[expiry] ___________
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\493fefa89de74d1b9b994e070ff737b7\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\493fefa89de74d1b9b994e070ff737b7\comparison.json, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.json, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\worker_error.txt, D:\ApexOptions\data\shadow24_9488\current.txt, D:\ApexOptions\data\shadow24_9488\state\493fefa89de74d1b9b994e070ff737b7\learning\bench.json, D:\ApexOptions\data\shadow24_9488\state\493fefa89de74d1b9b994e070ff737b7\learning\expiry_switch.json
+---------------------------- Captured stdout call -----------------------------
+2026-12-28 03:35:20 ENGINE registry v1: 8 instruments, weekly 2026-12-22, next 
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE LIVE PAPER champion=conductor conductor=entry_plan_pressure parallel=['trial_summit', 'trial_plan_pressure', 'trial_entry']
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR pool as of 2026-12-22: 5 pair(s) · ts_c20_9y+free/full · spot_orb45+free/full · apex_edge+free/full · noise_brk+free/full · spot_pb45+free/low
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR CONDUCTOR_SUMMIT: Leader ts_c20_9y, spot_orb45, apex_edge, noise_brk and the filler spot_pb45, under the account's own admission and 14 entry rules and the 14:00 exit (docs/142, 145, 146). Chosen in hindsight on 36 taped days.
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR summit rules: filler, rest_all, rest_lead, rest_any, or_open, crowd_won, crowd_lost, quiet_start, jump, cheaper, against, late_put, high_call, rest_brk, late_take
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR SUMMIT: added by the owner (config.SUMMIT_RULES_ON): rest_brk
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR SUMMIT: the level-rejection check works for every book but the Leader (config.SUMMIT_LEVEL_ALL_FROM)
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR SUMMIT: switched OFF by the owner (config.SUMMIT_RULES_OFF): iv_line
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR SUMMIT: only 0 earlier day range(s) on file (C:\Users\Ankit Madhogaria\AppData\Local\Temp\pytest-of-Ankit Madhogaria\pytest-789\test_paper_feed_integration_ex0\summit\ranges.json); the quiet-start rule is OFF today
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE CONDUCTOR Summit features entry, plan, pressure
+
+2026-12-28 03:35:22 mkt=10:00:00 ENGINE FORECAST artefact for 2026-12-22: chronological: artefact 503e615a291e trained through 2026-11-11 · recorded as published 2026-11-11 16:36:35 IST, before the open of 2026-12-22
+
+2026-12-28 03:35:23 mkt=10:00:00 ENGINE mem_brk: no trade possible today: no nightly fall-levels file
+
+2026-12-28 03:35:26 mkt=10:00:23 ENGINE WEATHER first photograph (noise_brk): 392 fields, version 5 · not yet filled: 5 Opening gap, 15 Current impulse, 37 OI change, 39 Gamma map, 44 Smile position, 51 Premium response, 54 Premium race odds, 64 Last trade, 65 Direction history, 69 Yesterday's shape, 70 Pivot levels, 93 The wings, 94 Own-strike OI, 95 Futures OI build-up, 99 Call/put flow tilt
+
+2026-12-28 03:35:26 mkt=10:00:26 ENGINE no futures and no index price: no entry and no forward-based exit. Champion-family positions keep their premium stop, hold clock and forced flat on the option's own quote; an account leaves a filler's trade at the option's own quote; other books wait; 5 open position(s) (conductor, noise_brk, trial_summit, trial_plan_pressure, trial_entry)
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE registry v1: 8 instruments, weekly 2026-12-22, next 
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE LIVE PAPER champion=conductor conductor=entry_plan_pressure parallel=['trial_summit', 'trial_plan_pressure', 'trial_entry']
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR pool as of 2026-12-22: 5 pair(s) · ts_c20_9y+free/full · spot_orb45+free/full · apex_edge+free/full · noise_brk+free/full · spot_pb45+free/low
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR CONDUCTOR_SUMMIT: Leader ts_c20_9y, spot_orb45, apex_edge, noise_brk and the filler spot_pb45, under the account's own admission and 14 entry rules and the 14:00 exit (docs/142, 145, 146). Chosen in hindsight on 36 taped days.
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR summit rules: filler, rest_all, rest_lead, rest_any, or_open, crowd_won, crowd_lost, quiet_start, jump, cheaper, against, late_put, high_call, rest_brk, late_take
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR SUMMIT: added by the owner (config.SUMMIT_RULES_ON): rest_brk
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR SUMMIT: the level-rejection check works for every book but the Leader (config.SUMMIT_LEVEL_ALL_FROM)
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR SUMMIT: switched OFF by the owner (config.SUMMIT_RULES_OFF): iv_line
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR SUMMIT: only 0 earlier day range(s) on file (C:\Users\Ankit Madhogaria\AppData\Local\Temp\pytest-of-Ankit Madhogaria\pytest-789\test_paper_feed_integration_ex0\summit\ranges.json); the quiet-start rule is OFF today
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE CONDUCTOR Summit features entry, plan, pressure
+
+2026-12-28 03:35:28 mkt=10:00:49 ENGINE FORECAST artefact for 2026-12-22: chronological: artefact 503e615a291e trained through 2026-11-11 · recorded as published 2026-11-11 16:36:35 IST, before the open of 2026-12-22
+
+2026-12-28 03:35:29 mkt=10:00:49 ENGINE mem_brk: no trade possible today: no nightly fall-levels file
+
+2026-12-28 03:35:29 mkt=10:00:49 ENGINE WEATHER first photograph (conductor): 392 fields, version 5 · not yet filled: 5 Opening gap, 15 Current impulse, 37 OI change, 39 Gamma map, 44 Smile position, 51 Premium response, 54 Premium race odds, 64 Last trade, 65 Direction history, 69 Yesterday's shape, 70 Pivot levels, 93 The wings, 94 Own-strike OI, 95 Futures OI build-up, 99 Call/put flow tilt
+
+=========================== short test summary info ===========================
+ERROR tests/test_summit_live_21dec.py::test_paper_feed_integration[expiry] - ...
+5 passed, 1 error in 133.38s (0:02:13)

@@ -102,7 +102,7 @@ def test_decay_row_says_paid_or_not():
 def test_live_panel_has_a_read_a_ladder_and_a_board():
     pl = C.plain(_flat())
     assert pl["verdict"]["word"] in ("WAIT", "CALLS FAVOURED", "PUTS FAVOURED", "TILT TO CALLS", "TILT TO PUTS")
-    assert pl["verdict"]["conf"] in ("high", "medium", "low", "untested today")
+    assert pl["verdict"]["conf"] == "untested today" or pl["verdict"]["conf"].endswith(" right today")
     hs = [r["h"] for r in pl["ladder"]]                                   # 15:14: no 30-minute horizon left
     assert hs and hs[0] == 300 and set(hs) <= {300, 900, 1800} and hs == sorted(hs)
     assert all(r["lo80"] <= r["lo50"] <= r["mid"] <= r["hi50"] <= r["hi80"] for r in pl["ladder"])
@@ -180,3 +180,18 @@ def test_feed_writes_a_market_change_only_after_a_minute():
     at(60, "choppy")
     f = at(125, "choppy")
     assert len(f) == n0 + 1 and f[0]["text"] == "The market turned choppy."
+
+
+def test_the_note_states_the_record_and_todays_count():
+    """23 Dec: the past figure is the 26-day count of every stated lean, and today's read is a count, not 'high'."""
+    p = _flat()
+    x = next(y for y in p["path"] if y["h"] == 120)
+    x["mu"], x["sd"] = -1.0, 5.0
+    s = next(y for y in p["score"]["fut"] if y["h"] == 120)
+    s["dir_n"], s["dir_hit"] = 288, 0.667                                 # 288 overlapping = 12 separate checks
+    w = _rows(p)["way"]["note"]
+    assert "On 26 recorded days such leans were right 61 %" in w and "Beyond 2 minutes it is a coin toss" in w
+    assert "strongest" not in w and "tiny moves left out" in w
+    assert C.verdict(p)["conf"] == "8 of 12 right today"
+    s["dir_n"] = 48
+    assert C.verdict(p)["conf"] == "untested today"

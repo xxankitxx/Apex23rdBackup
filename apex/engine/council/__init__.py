@@ -112,7 +112,7 @@ class LiveDay:
                 pass
         F, ft = getattr(eng, "fwd", None), getattr(eng, "_fwd_t", None)
         self.fwd_fresh[i] = False
-        if F is not None and ft is not None and np.isfinite(F) and ctx["now_s"] - ft <= 2.0:
+        if F is not None and ft is not None and np.isfinite(F) and ctx["now_s"] - ft <= 2.0 and not (i <= 300 and getattr(eng, "_fwd_guess", False)):   # 24 Dec: the index is never the opening forward
             self.fwd[i] = float(F)
             self.fwd_fresh[i] = 0 <= ctx["now_s"] - ft <= 2.0 and not (ctx.get("blackout") or {}).get("on", False)
         if ctx.get("spot"):
@@ -125,7 +125,25 @@ class LiveDay:
             if fa == fa and fa > 0 and getattr(self, "fvw", None) is not None:
                 self.fvw[i] = fa
         new = False
-        for o in ctx.get("options") or ():
+        # Only the current row is written below. Keep its views local, including
+        # across duplicate contracts where the second update can be partial.
+        bid_row, ask_row, ltp_row, mid_row, age_row = (
+            self.bid[i], self.ask[i], self.ltp[i], self.mid[i], self.age[i])
+        iv_row, delta_row, gamma_row = self.iv[i], self.delta[i], self.gamma[i]
+        theta_row, vega_row = self.theta[i], self.vega[i]
+        options = ctx.get("options") or ()
+        source = snap
+        if snap is not None:
+            oi_row, ttq_row, tbq_row, tsq_row, avg_row = (
+                self.oi[i], self.ttq[i], self.tbq[i], self.tsq[i], self.avg[i])
+            # Only the engine's complete structured array has stable column
+            # views. Read mappings and incomplete inputs one field at a time.
+            names = ("oi", "ttq", "tbq", "tsq", "avg")
+            if (type(options) is list and type(snap) is np.ndarray and snap.ndim == 1
+                    and (fields := snap.dtype.fields) is not None
+                    and all(name in fields and fields[name][0].kind in "fiu" for name in names)):
+                source = {name: snap[name] for name in names}
+        for o in options:
             if o.get("expiry") != w0 or o.get("rr") not in ("CE", "PE"):
                 continue
             key = (int(o["strike"]), o["rr"])
@@ -143,21 +161,41 @@ class LiveDay:
                     continue
                 c = self.col[key] = len(self.col)
                 new = True
-            self.ids[o["id"]] = c
+            q = o["id"]
+            self.ids[q] = c
             b, a_, ltp = o.get("bid"), o.get("ask"), o.get("ltp")
-            vals = {"bid": b, "ask": a_, "ltp": ltp, "age": o.get("age"), "iv": o.get("iv"),
-                    "delta": o.get("delta"), "gamma": o.get("gamma"), "theta": o.get("theta_min"),
-                    "vega": (eng.greek.get(o["id"]) or {}).get("vega")}
-            vals["mid"] = (b + a_) / 2 if (b and a_ and a_ >= b > 0) else ltp
-            if snap is not None:
-                q = o["id"]
-                vals.update(oi=float(snap["oi"][q]), ttq=float(snap["ttq"][q]), tbq=float(snap["tbq"][q]),
-                            tsq=float(snap["tsq"][q]), avg=float(snap["avg"][q]))
-            for f, v in vals.items():
-                if v is not None and v == v and not (f in ("bid", "ask", "ltp", "mid", "avg") and v <= 0):
-                    getattr(self, f)[i, c] = v
-            if self.age[i, c] != self.age[i, c] or vals["age"] is None:
-                self.age[i, c] = 9e9
+            age, iv = o.get("age"), o.get("iv")
+            delta, gamma, theta = o.get("delta"), o.get("gamma"), o.get("theta_min")
+            vega = (eng.greek.get(q) or {}).get("vega")
+            mid = (b + a_) / 2 if (b and a_ and a_ >= b > 0) else ltp
+            # Read all inputs before committing even one field. Preserve the
+            # first failure if a snapshot is incomplete or a number is invalid.
+            if source is not None:
+                oi, ttq = float(source["oi"][q]), float(source["ttq"][q])
+                tbq, tsq = float(source["tbq"][q]), float(source["tsq"][q])
+                price = float(source["avg"][q])
+            # A missing price may reject ordered comparison (Decimal
+            # NaN). Skip it before checking positivity.
+            if b is not None and b == b and not b <= 0:
+                bid_row[c] = b
+            if a_ is not None and a_ == a_ and not a_ <= 0:
+                ask_row[c] = a_
+            if ltp is not None and ltp == ltp and not ltp <= 0:
+                ltp_row[c] = ltp
+            for row, value in ((age_row, age), (iv_row, iv), (delta_row, delta),
+                               (gamma_row, gamma), (theta_row, theta), (vega_row, vega)):
+                if value is not None and value == value:
+                    row[c] = value
+            if mid is not None and mid == mid and not mid <= 0:
+                mid_row[c] = mid
+            if source is not None:
+                for row, value in ((oi_row, oi), (ttq_row, ttq), (tbq_row, tbq), (tsq_row, tsq)):
+                    if value == value:
+                        row[c] = value
+                if price == price and not price <= 0:
+                    avg_row[c] = price
+            if age_row[c] != age_row[c] or age is None:
+                age_row[c] = 9e9
         if new:
             ks = sorted(self.col, key=self.col.get)
             self.K = np.array([float(k) for k, _ in ks])
@@ -215,6 +253,35 @@ class Adapter:
         self.D = shared_day(day, expiry)
         self.day, self.last_i = day, -1
 
+    def _note_sale(self, book, D):
+        """24 Dec: the strategy's pause after a sale runs on its own clock. A sale made here (the forecast exit) or before
+        a restart was never told to it, and fx_c20_9y bought the same side back a second later, 81 times. The re-entry
+        twin is left out: buying back is its purpose."""
+        s = self.strat
+        if not book.trades or book.p.get("reenter") or not hasattr(s, "last_exit"):
+            return
+        t = book.trades[-1]
+        if t.get("t_out") is None:
+            return
+        x = int(t["t_out"] - D.t_open)
+        if x - s.last_exit > 10:                              # its own sales are already on the clock (the fill is later)
+            s.last_exit = x
+            if hasattr(s, "last") and (s.last is None or isinstance(s.last, tuple)):   # rev_fbreak's "last" is a second
+                s.last = ((t.get("ret_pct") or 0.0) / 100.0, t["rr"], x)
+
+    def _keep_best(self, spos):
+        """24 Dec: the trail's best point is saved with the trade. A restart used to start it again at the current price,
+        so a trail that had almost been reached was put back by the whole distance."""
+        s, st, up = self.strat, spos["st"], spos["rr"] == "CE"
+        for attr, key, hi in (("best", "_best", up), ("spk", "_spk", True)):
+            v, old = getattr(s, attr, None), st.get(key)
+            if v is None or v != v:
+                continue
+            if old is not None and (old > v if hi else old < v):
+                v = old
+                setattr(s, attr, v)
+            st[key] = float(v)
+
     def step(self, eng, book, ctx):
         """True if the book traded this second."""
         D = self.D
@@ -233,6 +300,7 @@ class Adapter:
             ltp = (o or {}).get("ltp")
             if ltp and not (ctx.get("blackout") or {}).get("on"):
                 book.pos["last"] = ltp
+                book.pos["best_prem"] = max(book.pos.get("best_prem") or book.pos["entry"], ltp)   # 24 Dec: stayed at the buy price
                 book.pos["peak_pts"] = max(book.pos.get("peak_pts") or 0.0, ltp - book.pos["entry"])
                 book.pos["worst_pts"] = min(book.pos.get("worst_pts") or 0.0, ltp - book.pos["entry"])   # 7 Nov
         if book.pos and book.pos.get("pending"):
@@ -297,7 +365,15 @@ class Adapter:
                     return paper.request_exit(book, ctx, hx, o) is not None
         if book.trades and getattr(self.strat, "ONE_A_DAY", False):   # 17 Dec (mem_brk): one trade a day must also hold
             self.strat.traded_today = True                             # after a restart, when the strategy is new
+        self.strat.ctl = book.ctl                                   # 25 Dec: what a book must remember across a restart (noise_brk)
+        if spos is None:
+            self._note_sale(book, D)
         act = self.strat.on_second(i, D, spos)
+        if spos is not None:
+            if act is None:
+                self._keep_best(spos)
+            else:                                             # a sale the book may refuse (fr_c20_9y): its trail starts afresh, as before
+                spos["st"].pop("_best", None), spos["st"].pop("_spk", None)
         if spos is not None and book.pos:
             for k in ("earned_floor_val", "earned_floor_kind", "pb_i", "earned_floor_pct", "earned_floor_peak", "earned_floor_reason"):
                 if k in spos:

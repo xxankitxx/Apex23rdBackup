@@ -1,0 +1,76 @@
+rows 43396 distinct 27325
+F ALL distinct expiry 30 avg10>10 ref=2554 days=6 lost=1307 won=1247 ref_avg=0.82 kept_avg=0.05 g=(0.2, 1.4) day=-2452.41 odd=0.15 even=-4904.97 nobest=-2537.47 ld=5>6 luck=100.0
+F ALL distinct expiry 30 avg10>15 ref=1879 days=6 lost=961 won=918 ref_avg=0.5 kept_avg=0.32 g=(-0.1, 0.6) day=-2409.97 odd=0.62 even=-4820.56 nobest=-2494.87 ld=5>5 luck=95.0
+F ALL distinct expiry 30 avg10>20 ref=1381 days=6 lost=693 won=688 ref_avg=0.62 kept_avg=0.31 g=(-0.4, 1.2) day=-2425.31 odd=2.77 even=-4853.4 nobest=-2510.86 ld=5>5 luck=100.0
+F ALL distinct expiry 30 avg10>30 ref=802 days=6 lost=414 won=388 ref_avg=0.21 kept_avg=0.41 g=(-1.6, 1.2) day=-2383.65 odd=11.42 even=-4778.72 nobest=-2471.47 ld=5>4 luck=100.0
+F ALL distinct expiry 30 avg10>40 ref=474 days=6 lost=253 won=221 ref_avg=-0.67 kept_avg=0.47 g=(-3.4, 0.8) day=-2106.21 odd=5.9 even=-4218.32 nobest=-2181.83 ld=5>5 luck=100.0
+F ALL distinct expiry 16 avg10>10 ref=395 days=3 lost=219 won=176 ref_avg=0.4 kept_avg=-1.54 g=(-0.2, 3.7) day=-11.18 odd=-17.15 even=-5.22 nobest=-12.03 ld=2>3 luck=100.0
+F ALL distinct expiry 16 avg10>15 ref=262 days=3 lost=148 won=114 ref_avg=-0.31 kept_avg=-0.65 g=(-1.9, 2.1) day=-1.33 odd=2.09 even=-4.75 nobest=-2.51 ld=2>2 luck=65.0
+F ALL distinct expiry 16 avg10>20 ref=172 days=3 lost=95 won=77 ref_avg=-0.27 kept_avg=-0.61 g=(-2.9, 2.3) day=-5.87 odd=-7.43 even=-4.32 nobest=-6.27 ld=2>2 luck=85.0
+F ALL distinct expiry 16 avg10>30 ref=88 days=3 lost=50 won=38 ref_avg=-0.5 kept_avg=-0.54 g=(-4.0, 1.8) day=-3.0 odd=-2.8 even=-3.2 nobest=-3.21 ld=2>2 luck=55.0
+F ALL distinct expiry 16 avg10>40 ref=52 days=3 lost=33 won=19 ref_avg=-1.38 kept_avg=-0.47 g=(-6.1, 1.0) day=-1.06 odd=-0.67 even=-1.45 nobest=-1.13 ld=2>2 luck=75.0
+F ALL distinct expiry 30 up300>15 ref=2105 days=6 lost=1113 won=992 ref_avg=0.33 kept_avg=0.41 g=(-0.6, 0.6) day=-2439.79 odd=5.58 even=-4885.16 nobest=-2526.41 ld=5>5 luck=90.0
+F ALL distinct expiry 30 up300>20 ref=1630 days=6 lost=846 won=784 ref_avg=0.24 kept_avg=0.43 g=(-0.6, 0.6) day=-2432.48 odd=3.92 even=-4868.89 nobest=-2518.09 ld=5>5 luck=95.0
+F ALL distinct expiry 30 up300>30 ref=1009 days=6 lost=542 won=467 ref_avg=-0.45 kept_avg=0.55 g=(-2.4, 0.5) day=-2378.69 odd=16.86 even=-4774.25 nobest=-2506.1 ld=5>3 luck=95.0
+F ALL distinct expiry 30 up300>40 ref=662 days=6 lost=361 won=301 ref_avg=-0.74 kept_avg=0.52 g=(-3.2, 0.5) day=-2264.71 odd=3.73 even=-4533.14 nobest=-2365.51 ld=5>4 luck=95.0
+F ALL distinct expiry 16 up300>15 ref=320 days=3 lost=182 won=138 ref_avg=0.36 kept_avg=-1.18 g=(-0.7, 3.3) day=-9.01 odd=-12.97 even=-5.04 nobest=-9.65 ld=2>3 luck=90.0
+F ALL distinct expiry 16 up300>20 ref=226 days=3 lost=132 won=94 ref_avg=-0.27 kept_avg=-0.65 g=(-1.1, 1.2) day=-4.58 odd=-6.47 even=-2.69 nobest=-4.9 ld=2>2 luck=85.0
+F ALL distinct expiry 16 up300>30 ref=123 days=3 lost=73 won=50 ref_avg=-0.52 kept_avg=-0.54 g=(-2.8, 2.9) day=-3.56 odd=-17.01 even=9.89 nobest=-9.07 ld=2>2 luck=80.0
+F ALL distinct expiry 16 up300>40 ref=84 days=3 lost=53 won=31 ref_avg=-1.14 kept_avg=-0.46 g=(-3.2, 1.3) day=-3.7 odd=-11.21 even=3.82 nobest=-5.98 ld=2>3 luck=70.0
+ size mean <lambda_0> size mean
+day 
+2026-10-27 80 2.67 37 194 0.07
+2026-11-03 47 -7.64 34 206 -2.56
+2026-11-09 45 2.21 24 188 0.82
+2026-11-17 161 3.71 66 585 0.92
+2026-11-23 176 0.87 82 935 -0.45
+2026-12-01 252 -0.16 127 826 0.57
+2026-12-08 270 1.00 133 761 0.26
+2026-12-15 226 -0.36 117 726 0.13
+2026-12-22 296 -0.16 168 743 0.71
+ size mean size mean
+day 
+2026-10-27 52 -1.14 222 1.29
+2026-11-03 31 -7.14 222 -2.99
+2026-11-09 40 5.42 193 0.19
+2026-11-17 126 4.50 620 0.91
+2026-11-23 131 -0.68 980 -0.19
+2026-12-01 149 -1.88 929 0.77
+2026-12-08 198 -2.74 833 1.21
+2026-12-15 163 -1.10 789 0.25
+2026-12-22 242 0.28 797 0.52
+distinct buying moments on expiry 4029
+ moments avg10>20 ref=643 days=9 lost=354 won=289 ref_avg=-0.96 kept_avg=-0.3 g=(-1.7, 0.5) day=-0.23 odd=1.8 even=-2.25 nobest=-0.93 ld=9>9 luck=75.5
+ moments up300>30 ref=488 days=9 lost=278 won=210 ref_avg=-1.32 kept_avg=-0.28 g=(-2.0, 0.1) day=-1.56 odd=-0.62 even=-2.5 nobest=-1.78 ld=9>9 luck=97.0
+ moments, option 0-50 rupees, avg10>20 ref=84 days=8 lost=52 won=32 ref_avg=-3.98 kept_avg=-1.68 g=(-6.4, 0.4) day=3.24 odd=5.93 even=0.55 nobest=1.5 ld=7>6 luck=29.5
+ moments, option 50-90 rupees, avg10>20 ref=307 days=9 lost=176 won=131 ref_avg=-1.19 kept_avg=0.1 g=(-2.8, 0.6) day=3.02 odd=1.28 even=4.77 nobest=-9.26 ld=6>6 luck=29.5
+ moments, option 90-1000 rupees, avg10>20 ref=252 days=9 lost=126 won=126 ref_avg=0.33 kept_avg=-0.46 g=(-0.5, 1.7) day=0.35 odd=1.44 even=-0.73 nobest=-0.28 ld=8>9 luck=72.5
+F apex_edge 30 avg10>20 of 22 ref=6 days=3 lost=3 won=3 ref_avg=4.31 kept_avg=4.05 g=(-8.4, 13.1) day=-0.71 odd=0.42 even=-1.84 nobest=-0.95 ld=1>1 luck=56.0
+F apex_edge 30 up300>30 ref=5 days=4 lost=3 won=2 ref_avg=1.29 kept_avg=4.95 g=(-19.4, 7.2) day=-0.03 odd=0.97 even=-1.02 nobest=-0.53 ld=1>1 luck=37.5
+F c20_9y 30 avg10>20 of 98 ref=51 days=6 lost=27 won=24 ref_avg=3.35 kept_avg=-0.21 g=(-2.8, 9.2) day=-8.45 odd=-1.01 even=-15.9 nobest=-9.92 ld=3>4 luck=55.5
+F c20_9y 30 up300>30 ref=34 days=6 lost=19 won=15 ref_avg=3.23 kept_avg=0.8 g=(-1.8, 8.6) day=-8.3 odd=-3.11 even=-13.49 nobest=-9.76 ld=3>4 luck=75.5
+F c20_9y 16 avg10>20 of 12 ref=3 days=1 lost=1 won=2 ref_avg=20.37 kept_avg=-1.17 g=(21.5, 21.5) day=-2.91 odd=-5.81 even=0.0 nobest=-3.1 ld=0>1 luck=85.0
+F c20_9y 16 up300>30 ref=4 days=1 lost=2 won=2 ref_avg=12.06 kept_avg=0.29 g=(11.8, 11.8) day=-2.13 odd=-4.27 even=0.0 nobest=-2.28 ld=0>1 luck=69.5
+F spot_orb45 30 avg10>20 of 5 refused 0
+F spot_orb45 30 up300>30 refused 0
+F edge_breakout 30 avg10>20 of 19 ref=5 days=3 lost=3 won=2 ref_avg=1.42 kept_avg=4.08 g=(-12.5, 13.1) day=-0.22 odd=0.42 even=-0.87 nobest=-0.55 ld=1>1 luck=54.0
+F edge_breakout 30 up300>30 ref=4 days=4 lost=3 won=1 ref_avg=-3.08 kept_avg=5.1 g=(-19.4, 5.0) day=0.45 odd=0.97 even=-0.06 nobest=-0.03 ld=1>1 luck=28.0
+F random_entry 30 avg10>20 of 25 ref=7 days=6 lost=5 won=2 ref_avg=-6.68 kept_avg=6.19 g=(-18.6, -5.8) day=1.39 odd=2.08 even=0.7 nobest=0.88 ld=3>3 luck=12.5
+F random_entry 30 up300>30 ref=7 days=6 lost=5 won=2 ref_avg=-6.68 kept_avg=6.19 g=(-18.6, -5.8) day=1.39 odd=2.08 even=0.7 nobest=0.88 ld=3>3 luck=12.5
+F random_entry 16 avg10>20 of 14 refused 1
+F random_entry 16 up300>30 refused 0
+F spot_dc12_t12 30 avg10>20 of 118 ref=28 days=6 lost=18 won=10 ref_avg=-3.41 kept_avg=2.57 g=(-9.7, -2.7) day=4.38 odd=-0.49 even=9.24 nobest=2.95 ld=2>2 luck=3.5
+F spot_dc12_t12 30 up300>30 ref=20 days=5 lost=13 won=7 ref_avg=-2.68 kept_avg=1.93 g=(-7.7, -0.1) day=2.36 odd=-0.77 even=5.5 nobest=1.28 ld=2>2 luck=10.5
+F spot_dc12_t12 16 avg10>20 of 35 refused 1
+F spot_dc12_t12 16 up300>30 refused 2
+F spot_ft_prem10 30 avg10>20 of 365 ref=197 days=6 lost=93 won=104 ref_avg=0.08 kept_avg=0.79 g=(-1.6, 0.1) day=1.06 odd=3.9 even=-1.77 nobest=-1.14 ld=2>1 luck=40.5
+F spot_ft_prem10 30 up300>30 ref=151 days=6 lost=76 won=75 ref_avg=-0.71 kept_avg=1.19 g=(-3.2, -0.7) day=6.58 odd=4.12 even=9.04 nobest=3.23 ld=2>2 luck=6.5
+F spot_ft_prem10 16 avg10>20 of 127 ref=51 days=3 lost=25 won=26 ref_avg=-0.02 kept_avg=-0.39 g=(-1.6, 0.4) day=-2.76 odd=2.88 even=-8.41 nobest=-4.08 ld=2>2 luck=56.5
+F spot_ft_prem10 16 up300>30 ref=32 days=3 lost=17 won=15 ref_avg=-0.79 kept_avg=-0.06 g=(-2.5, 0.6) day=3.2 odd=1.02 even=5.37 nobest=0.54 ld=2>2 luck=17.5
+F t28_gap 30 avg10>20 of 106 ref=27 days=6 lost=19 won=8 ref_avg=-3.28 kept_avg=1.75 g=(-6.0, -3.8) day=3.35 odd=2.68 even=4.02 nobest=2.42 ld=3>0 luck=5.0
+F t28_gap 30 up300>30 ref=20 days=6 lost=14 won=6 ref_avg=-2.47 kept_avg=1.15 g=(-6.2, 1.3) day=1.94 odd=1.84 even=2.03 nobest=1.11 ld=3>2 luck=12.0
+F t28_gap 16 avg10>20 of 16 refused 1
+F t28_gap 16 up300>30 refused 1
+F adv_expand 30 avg10>20 of 113 ref=28 days=5 lost=12 won=16 ref_avg=3.99 kept_avg=1.54 g=(-6.9, 11.7) day=0.52 odd=0.07 even=0.96 nobest=-0.56 ld=2>2 luck=50.0
+F adv_expand 30 up300>30 ref=30 days=5 lost=15 won=15 ref_avg=2.25 kept_avg=2.11 g=(-6.9, 5.8) day=0.72 odd=-0.65 even=2.09 nobest=-0.44 ld=2>2 luck=40.0
+[waited 0 s, ran 6 s, 143 MB]

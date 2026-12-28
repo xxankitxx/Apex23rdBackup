@@ -26,7 +26,8 @@ import os
 import random
 import threading
 import time
-from datetime import date
+from datetime import date, timezone
+from itertools import repeat
 
 import numpy as np
 
@@ -40,7 +41,7 @@ LAST_LOAD_ERROR = ""        # C-43: why the last load_books() found no usable bo
 LAST_LOAD_NOTE = ""         # 10 Nov: a warning about the last load_books() that did not stop it ("" = none)
 
 
-_REV = operator.attrgetter("_rev")
+_TOKEN = operator.attrgetter("_change_token")
 
 
 class ClosedTrade(dict):
@@ -51,36 +52,50 @@ class ClosedTrade(dict):
     touch(trade) after one (the rolling audit and the uncached final save catch any that is missed)."""
     _rev = 0
 
-    def __setitem__(self, k, v):
+    def __init__(self, *args, **kwargs):
+        # The same-length trade list can contain a different record with
+        # the very same numeric revision. A fresh identity prevents both
+        # replacement and reordering from fooling a per-book cache.
+        if hasattr(self, "_change_token"):
+            self._changed()
+        else:
+            self._change_token = object()
+        super().__init__(*args, **kwargs)
+
+    def _changed(self):
         self._rev += 1
+        self._change_token = object()
+
+    def __setitem__(self, k, v):
+        self._changed()
         dict.__setitem__(self, k, v)
 
     def __delitem__(self, k):
-        self._rev += 1
+        self._changed()
         dict.__delitem__(self, k)
 
     def update(self, *a, **kw):
-        self._rev += 1
+        self._changed()
         dict.update(self, *a, **kw)
 
     def pop(self, *a):
-        self._rev += 1
+        self._changed()
         return dict.pop(self, *a)
 
     def popitem(self):
-        self._rev += 1
+        self._changed()
         return dict.popitem(self)
 
     def setdefault(self, k, d=None):
-        self._rev += 1
+        self._changed()
         return dict.setdefault(self, k, d)
 
     def clear(self):
-        self._rev += 1
+        self._changed()
         dict.clear(self)
 
     def __ior__(self, other):
-        self._rev += 1
+        self._changed()
         dict.update(self, other)
         return self
 
@@ -91,7 +106,7 @@ class ClosedTrade(dict):
 def touch(trade):
     """Say that a closed trade changed in a way its dict cannot see (a nested value). The next save re-serialises it."""
     if isinstance(trade, ClosedTrade):
-        trade._rev += 1
+        trade._changed()
     else:
         _TRADE_JSON["m"].pop(id(trade), None)
     return trade
@@ -120,7 +135,9 @@ class Book:
                 "pos": self.pos, "trades": self.trades, "fired": sorted(self.fired_episodes),
                 "last_exit_s": getattr(self, "last_exit_s", None), "swing_last": self.ctl.get("swing_last"),
                 "pb_done": self.ctl.get("pb_done"), "orb_done": self.ctl.get("orb_done"),
+                "nb": self.ctl.get("nb"),               # 25 Dec: noise_brk: [day, the opening forward, side of the band]
                 "reentry": self.ctl.get("reentry"),
+                "lapsed_signals": self.ctl.get("lapsed_signals"),   # 25 Dec (docs/193): record only
                 "owner": self.ctl.get("owner")}      # 8 Nov: the Conductor's pending owner (apex/engine/conductor.py)
 
     @classmethod
@@ -137,36 +154,180 @@ class Book:
             b.ctl["pb_done"] = d["pb_done"]
         if d.get("orb_done"):
             b.ctl["orb_done"] = d["orb_done"]
+        if d.get("nb"):
+            b.ctl["nb"] = d["nb"]
         if d.get("reentry"):
             b.ctl["reentry"] = d["reentry"]
+        if d.get("lapsed_signals"):
+            b.ctl["lapsed_signals"] = d["lapsed_signals"]
         if d.get("owner"):
             b.ctl["owner"] = d["owner"]
+            # Source requests are intentionally transient. Leave the owner for
+            # the normal match/release path and report why it may be released.
+            b.ctl["_restored_owner"] = d["owner"]
         return b
 
     # ── stats ──────────────────────────────────────────────────────────────
-    def stats(self):
+    def _stats_totals(self):
         """10 Nov (docs/41 section 13): the dashboard asks every book for this at every publish, and it used to walk
         every closed trade each time (7.9 ms a publish by the close of 9 Nov, 105 books). The sums are now kept
         until a trade is added or any closed trade is written to (ClosedTrade counts its own changes). A book whose
         trades are plain dicts is computed every time, as before. Same numbers either way."""
         try:
-            key = (len(self.trades), sum(map(_REV, self.trades)))
+            key = tuple(map(_TOKEN, self.trades)) if self.trades else ()
         except AttributeError:
             key = None
         c = self.__dict__.get("_stats")
         if key is None or c is None or c[0] != key:
-            pts = [t["pnl_pts"] for t in self.trades]
+            # docs/186 A10: a closed row whose pnl_pts / pnl_rs is missing or not a finite number is left out of the
+            # sums and counted (c[7]); it used to raise here and stop every book's publish. Healthy books: same numbers.
+            ok = [t for t in self.trades if _readable(t.get("pnl_pts")) and _readable(t.get("pnl_rs"))]
+            pts = [t["pnl_pts"] for t in ok]
             wins = [x for x in pts if x > 0]
-            c = (key, len(pts), len(wins), round(sum(pts), 2), round(sum(t["pnl_rs"] for t in self.trades), 0),
-                 round(100.0 * len(wins) / len(pts), 1) if pts else None)
+            c = (key, len(self.trades), len(wins), round(sum(pts), 2), round(sum(t["pnl_rs"] for t in ok), 0),
+                 round(100.0 * len(wins) / len(pts), 1) if pts else None,
+                 _account_totals(self.trades),    # docs/184 (183 C-02): the account's own money, BESIDE the above
+                 len(self.trades) - len(ok))
             if key is not None:
                 self._stats = c
-        return {"name": self.name, "trades": c[1], "wins": c[2],
-                "pnl_pts": c[3],
-                "pnl_rs": c[4],
-                "capital": round(self.capital, 0),
-                "win_rate": c[5],
-                "open": bool(self.pos)}
+        return c
+
+    def stats(self):
+        return self._stats_row(self._stats_totals())
+
+    def _stats_row(self, c):
+        row = {"name": self.name, "trades": c[1], "wins": c[2],
+               "pnl_pts": c[3],
+               "pnl_rs": c[4],
+               "capital": round(self.capital, 0),
+               "win_rate": c[5],
+               "open": bool(self.pos)}
+        if len(c) > 6 and c[6] is not None:
+            # docs/184 (183 C-02). Only a book that holds true-fill trades gets this key, so every other book's row
+            # is exactly what it was. The eight fields above keep their meaning (the SOURCE's prices, before
+            # charges): they are what was published before and nothing here replaces them.
+            row["acct"] = _account_row(c[6], self.capital)
+        if len(c) > 7 and c[7]:
+            row["unreadable"] = c[7]              # docs/186 A10: closed rows left out of the sums above (only when > 0)
+        return row
+
+
+def _readable(v):
+    """docs/186 A10: a finite number that can be summed (never None, text or a bool)."""
+    try:
+        return v is not None and not isinstance(v, (bool, str)) and math.isfinite(v)
+    except (TypeError, ValueError):
+        return False
+
+
+_FILL_WORD = {"sweep": "order book", "touch": "top quote", "ltp": "no quote (rule price)"}
+
+
+def fill_basis(t):
+    """docs/184 (183 C-02): how each leg of an account's trade was priced, in the words the screen and the log use.
+    None for a trade that is not a true-fill account trade (a source book, an earlier session). `sell` is None while
+    the position is open. `estimated` is True when any leg was not the whole quantity through the visible order
+    book: a top quote is kinder than a real order of that size, and "no quote" is the rule's own price.
+    Reads the trade, writes nothing; no rule and no price calls this."""
+    if not t or not t.get("true_fill"):
+        return None
+    fin = t.get("fill_in")
+    closed = "fill_out" in t
+    fout = t.get("fill_out") if closed else None
+    buy = _FILL_WORD.get(fin, "unknown")
+    sell = _FILL_WORD.get(fout, "unknown") if closed else None
+    return {"buy": buy, "sell": sell, "text": f"buy {buy}" + (f" · sell {sell}" if closed else ""),
+            "estimated": fin != "sweep" or (closed and fout != "sweep"),
+            "unpriced": "ltp" in (fin, fout)}
+
+
+def _account_totals(trades):
+    """docs/184 (183 C-02): what an account's closed trades did to its CASH. None for a book with no true-fill trade.
+
+    Book.stats() counts a win on positive SOURCE points and sums SOURCE-price rupees (pnl_pts, pnl_rs): right for a
+    source book, and kept as it is because those are the figures the page always showed. An account's capital moves
+    by net_rs (paper.close_trade), so on the true-fill days the two can have opposite signs. This walks the same
+    trades once more and keeps three piles apart, each the amount that pile moved the capital by:
+      true-fill closes        net_rs   (wins / losses by its sign; legs counted by pricing method)
+      recovery adjustments    net_rs or pnl_rs, whichever moved the capital (never a win or a loss)
+      other rows              pnl_rs   (a row with no true fill in the same book)
+    A row whose amount is missing makes its pile unknown (None); it is never read as zero."""
+    if not any(t.get("true_fill") for t in trades):
+        return None
+    n = wins = losses = flat = unknown = unpriced = adj_n = old_n = 0
+    net = ref = fee = adj = old = 0.0
+    adj_ok = old_ok = ref_ok = fee_ok = True
+    incomplete = rule_gain_cash_loss = rule_loss_cash_gain = 0
+
+    def amount(v):
+        return None if isinstance(v, bool) else _num(v)
+    legs = {"sweep": 0, "touch": 0, "ltp": 0}
+    for t in trades:
+        true = bool(t.get("true_fill"))
+        move = amount(t.get("net_rs") if true else t.get("pnl_rs"))
+        if t.get("adjustment"):
+            adj_n += 1
+            if move is None:
+                adj_ok = False
+            else:
+                adj += move
+        elif not true:
+            old_n += 1
+            if move is None:
+                old_ok = False
+            else:
+                old += move
+        else:
+            n += 1
+            for k in ("fill_in", "fill_out"):
+                if t.get(k) in legs:
+                    legs[t[k]] += 1
+            unpriced += bool(t.get("unpriced") or "ltp" in (t.get("fill_in"), t.get("fill_out")))
+            gross, charges = amount(t.get("pnl_rs")), amount(t.get("fees_rs"))
+            ref_ok &= gross is not None
+            fee_ok &= charges is not None and charges >= 0
+            ref += gross or 0.0
+            fee += charges or 0.0
+            # Cash can reconcile even if the evidence for a leg is lost.
+            incomplete += (move is None or gross is None or charges is None or charges < 0
+                           or amount(t.get("buy_fee")) is None      # docs/186 A6: purchase charge lost = zero booked
+                           or t.get("fill_in") not in legs or t.get("fill_out") not in legs
+                           or (amount(t.get("fill_entry")) or 0) <= 0 or (amount(t.get("fill_exit")) or 0) <= 0)
+            if move is None:
+                unknown += 1
+            else:
+                # Explain where the account and the source history disagree
+                # without feeding the cash result back into Summit's rules.
+                if gross is not None:
+                    rule_gain_cash_loss += gross > 0 > move
+                    rule_loss_cash_gain += gross < 0 < move
+                net += move
+                wins += move > 0
+                losses += move < 0
+                flat += move == 0
+    return {"trades": n, "wins": wins, "losses": losses, "flat": flat, "unknown": unknown,
+            "net_rs": None if unknown else round(net, 2) + 0.0, "ref_rs": round(ref, 2) + 0.0 if ref_ok else None,
+            "fees_rs": round(fee, 2) + 0.0 if fee_ok else None, "legs": legs, "incomplete": incomplete,
+            "estimated": bool(legs["touch"] or legs["ltp"] or incomplete),
+            "unpriced": unpriced, "rule_gain_cash_loss": rule_gain_cash_loss,
+            "rule_loss_cash_gain": rule_loss_cash_gain,
+            "adj_n": adj_n, "adj_rs": round(adj, 2) + 0.0 if adj_ok else None,
+            "legacy_n": old_n, "legacy_rs": round(old, 2) + 0.0 if old_ok else None}
+
+
+def _account_row(a, capital):
+    """The published copy of _account_totals plus the cash bridge: opening cash (START_CAPITAL, fresh every day)
+    + true-fill net closes + recovery adjustments + other rows = closing cash. `residual_rs` is what that leaves
+    unexplained and `reconciled` says whether it is nothing; both are None when any pile is unknown."""
+    out = dict(a, legs=dict(a["legs"]))
+    close = _num(capital)
+    parts = (a["net_rs"], a["adj_rs"], a["legacy_rs"])
+    day = None if None in parts else round(sum(parts), 2) + 0.0
+    residual = (None if day is None or close is None
+                else round(close - config.START_CAPITAL - day, 2) + 0.0)
+    out.update(open_rs=float(config.START_CAPITAL), close_rs=None if close is None else round(close, 2),
+               day_rs=day, residual_rs=residual, reconciled=None if residual is None else abs(residual) < 0.005)
+    return out
 
 
 def entry_dir(book, ctx):
@@ -305,6 +466,16 @@ def _signal_snapshot(ctx, d):
             "iv_rise": f(ctx.get("iv_rise_since_onset")), "ep_type": (ctx.get("episode") or {}).get("type")}
 
 
+def _spot_expiry_day(ctx, now):
+    # The engine already computed the date for this step. Standalone callers
+    # and copies with a different expiry still need the direct comparison.
+    w0 = ctx.get("w0")
+    clock = ctx.get("_entry_clock")
+    if clock and clock[0] is now and clock[1] == w0:
+        return clock[3]
+    return now.date().isoformat() == w0
+
+
 def evaluate_spot_breakout(book, ctx):
     """D-116 (council 4, member m28 'R2'; red-teamed by m30): Nifty SPOT breaks its previous N-minute
     range -> buy the option in the break's direction. The weekly options price off spot, not off the
@@ -314,11 +485,11 @@ def evaluate_spot_breakout(book, ctx):
     trade's best spot. Optional expiry-day entry end (spot_expiry_end)."""
     p = book.p
     fill = False
-    if p.get("entry_mode") == "orb":                         # D-141 (council 9 T08): opening-range breakout
+    mode = p.get("entry_mode")
+    if mode == "orb":                                       # D-141 (council 9 T08): opening-range breakout
         return evaluate_orb(book, ctx)
-    if p.get("entry_mode") == "pullback":                    # D-134: the pullback book has its own entry
-        expiry_day = ctx["now_dt"].date().isoformat() == ctx.get("w0")
-        if not (p.get("dte0_retest") and expiry_day):         # D-137: the dual book uses the retest on expiry day
+    if mode == "pullback":                                   # D-134: the pullback book has its own entry
+        if not (p.get("dte0_retest") and _spot_expiry_day(ctx, ctx["now_dt"])):  # D-137: dual book
             fire, why = evaluate_pullback(book, ctx)
             if fire or not p.get("rt_fill"):
                 return fire, why
@@ -335,14 +506,15 @@ def evaluate_spot_breakout(book, ctx):
         return False, f"spot quote {age:.0f} s old (limit {config.SPOT_STALE_S:.0f} s)"
     now = ctx["now_dt"]
     end = p.get("spot_expiry_end")
-    if end and now.date().isoformat() == ctx.get("w0") and config.hm(now) >= config.mins(tuple(end)):
+    if end and _spot_expiry_day(ctx, now) and config.hm(now) >= config.mins(tuple(end)):
         book.ctl.pop("rt", None)
         return False, "expiry day: spot breakout stops at %02d:%02d" % tuple(end)
-    ext, tol = p.get("retest_ext") or 0.0, p.get("retest_tol") or 0.0
-    fail, win = p.get("retest_fail") or 0.0, p.get("retest_window_s") or 0
+    ext = p.get("retest_ext") or 0.0
     rt = book.ctl.get("rt") if ext > 0 else None
     note = ""
     if rt:                                                   # D-131: a break is ARMED at its level; judge it first
+        tol = p.get("retest_tol") or 0.0
+        fail, win = p.get("retest_fail") or 0.0, p.get("retest_window_s") or 0
         rel = (sp - rt["L"]) * rt["d"]
         rt["run"] = max(rt.get("run") or 0.0, rel)            # 27 Oct: how far it ran beyond the level (trigger strength)
         side = "CE" if rt["d"] > 0 else "PE"
@@ -371,7 +543,20 @@ def evaluate_spot_breakout(book, ctx):
             return False, f"{side} armed: pullback to {rt['L']:.1f} awaited (spot {rel:+.1f} pts beyond, needs <= {tol:.0f})"
     d = 1 if sp > hi else (-1 if sp < lo else 0)
     if d == 0:
-        return False, f"spot {sp:.1f} inside its {p['spot_dc'] // 60}-min range {lo:.1f}-{hi:.1f}" + note
+        # The range is common to the snapshot. An armed break can still have
+        # a book-specific cancellation note, appended even on a cache hit.
+        cache = ctx.get("_step_cache") if type(ctx) is dict else None
+        if (type(cache) is dict and type(sp) is type(lo) is type(hi) is float
+                and type(p) is dict and type(dc := p["spot_dc"]) is int):
+            prior = cache.get("spot_range")
+            if prior and prior[0] is sp and prior[1] is lo and prior[2] is hi and prior[3] == dc:
+                return False, prior[4] + note
+        else:
+            cache = None
+        text = f"spot {sp:.1f} inside its {p['spot_dc'] // 60}-min range {lo:.1f}-{hi:.1f}"
+        if cache is not None:
+            cache["spot_range"] = sp, lo, hi, dc, text
+        return False, text + note
     if p.get("swing", True):
         last = book.ctl.get("swing_last")       # D-122: only the LAST trade's swing counts (m28 harness rule)
         lb = last["best"] if (last and last["d"] == d) else None
@@ -434,8 +619,25 @@ def evaluate_pullback(book, ctx):
         return False, "pullback book: no new entries after %02d:%02d" % tuple(end)
     dv = ctx.get("day") or {}
     if p.get("range_gate") and dv.get("range_on"):          # D-141 (council 9 T04): the trend is over; no trend entries
-        return False, (f"range mode since {_hhmm(dv.get('range_since'))}: day {dv.get('lo') or 0:.0f}-{dv.get('hi') or 0:.0f} "
-                       f"gave back 61.8 % — waiting for a new day high or low")
+        # Many variants format the same range timestamp and prices. Only
+        # reuse immutable inputs from this step, after the per-book gate.
+        cache = ctx.get("_step_cache") if type(ctx) is dict else None
+        if type(cache) is dict and type(dv) is dict and type(config.IST) is timezone:
+            since, low, high = dv.get("range_since"), dv.get("lo"), dv.get("hi")
+            if type(since) is type(low) is type(high) is float:
+                prior = cache.get("range_reason")
+                if (prior and prior[0] is since and prior[1] is low and prior[2] is high
+                        and prior[3] is config.IST):
+                    return False, prior[4]
+            else:
+                cache = None
+        else:
+            cache = None
+        text = (f"range mode since {_hhmm(dv.get('range_since'))}: day {dv.get('lo') or 0:.0f}-{dv.get('hi') or 0:.0f} "
+                f"gave back 61.8 % — waiting for a new day high or low")
+        if cache is not None:
+            cache["range_reason"] = since, low, high, config.IST, text
+        return False, text
     if sp is None or not v.get("ok"):
         return False, "45-min spot window warming"
     rng, d = v["rng"], v["d"]
@@ -465,8 +667,24 @@ def evaluate_pullback(book, ctx):
     if fmax > z1 + p.get("pb_zone_slack", 0.0):
         return False, f"{side} impulse spent: the pullback reached {100 * fmax:.0f} % (> {100 * z1:.0f} %)"
     if not (z0 <= f <= z1):
-        return False, (f"{side} impulse {rng:.0f} pts ({origin:.1f} -> {ext_px:.1f}): waiting for a pullback into "
-                       f"{100 * z0:.0f}-{100 * z1:.0f} % (now {100 * f:.0f} %)")
+        # Reuse only the formatted explanation, never a gate or a setup.
+        # Match the source floats by identity (preserving signed zeros).
+        # Positive zone limits may be equal but separate after a restore.
+        cache = ctx.get("_step_cache") if type(ctx) is dict else None
+        if (type(cache) is dict and type(d) is int
+                and type(sp) is type(rng) is type(origin) is type(ext_px) is type(z0) is type(z1) is float
+                and z0 > 0 and z1 > 0):
+            prior = cache.get("pullback_reason")
+            if (prior and prior[0] is sp and prior[1] is rng and prior[2] is origin and prior[3] is ext_px
+                    and prior[4] == z0 and prior[5] == z1 and prior[6] == d):
+                return False, prior[7]
+        else:
+            cache = None
+        text = (f"{side} impulse {rng:.0f} pts ({origin:.1f} -> {ext_px:.1f}): waiting for a pullback into "
+                f"{100 * z0:.0f}-{100 * z1:.0f} % (now {100 * f:.0f} %)")
+        if cache is not None:
+            cache["pullback_reason"] = sp, rng, origin, ext_px, z0, z1, d, text
+        return False, text
     book.ctl["pb_done"] = key
     book.ctl["pb_trade"] = {"d": d, "origin": origin, "ext_px": ext_px, "rng": rng, "pbx": v["pbx"], "f": round(f, 3)}
     book.ctl.update({"dir": d, "fire_id": -(SPOT_ID0 + int(ctx["now_s"])), "ep_type": "SPOT-PULLBACK",
@@ -721,6 +939,7 @@ def reentry_check(book, ctx, d, opt):
                   f"{opt.get('ltp') or 0:.2f}" + (f", {k} {opt['rr']} {o2['ltp']:.2f}" if o2 and o2.get("ltp") else ""))
 
 
+_GT_PRICE = operator.itemgetter(1)
 _GT_BUF = {}          # (book, t_in) -> [(t, px)]: the smoothing window of the gain trail (rebuilt after a restart)
 
 
@@ -760,7 +979,9 @@ def _hard_stop_gain_trail(book, ctx, pos, px, o):
     buf.append((now, px))
     while buf and buf[0][0] < now - w:
         buf.pop(0)
-    g = 100.0 * (sum(b[1] for b in buf) / len(buf) / pos["entry"] - 1.0)
+    # Keep Python's sum, order and fresh window on every call. The C
+    # item getter avoids a generator resume for each retained quote.
+    g = 100.0 * (sum(map(_GT_PRICE, buf)) / len(buf) / pos["entry"] - 1.0)
     pk_raw = pos.get("gt_peak_raw")
     if pk_raw is None:
         pk_raw = float(pos.get("gt_peak") or 0.0)
@@ -1093,8 +1314,11 @@ def _daily_brake(book, ctx):
         if dd <= -lim:
             book.blocked = f"daily stop: {dd:+.1f} % on the day"
             return f"DAILY STOP: book is {dd:+.1f} % on the day (limit -{lim:.0f} %)"
-    n = 0 if book.p.get("no_streak_pause") else config.LOSS_STREAK_N
-    if n > 0 and len(book.trades) >= n and all(t["ret_pct"] <= 0 for t in book.trades[-n:]):
+    # An exemption only matters for an enabled rule. Read the current
+    # settings on every decision, including when reusing a step clock.
+    n = config.LOSS_STREAK_N
+    if (n > 0 and not book.p.get("no_streak_pause") and len(book.trades) >= n
+            and all(t["ret_pct"] <= 0 for t in book.trades[-n:])):
         if config.LOSS_STREAK_PAUSE_S <= 0:          # D-117: 0 = stopped for the rest of the day
             book.blocked = f"{n} losses in a row: stopped for the day"
             return f"DAILY STOP: {n} losses in a row, stopped for the day"
@@ -1102,12 +1326,11 @@ def _daily_brake(book, ctx):
         if t_out is not None and ctx["now_s"] - t_out < config.LOSS_STREAK_PAUSE_S:
             left = config.LOSS_STREAK_PAUSE_S - (ctx["now_s"] - t_out)
             return f"pause: {n} losses in a row, {left / 60:.0f} min left"
-    cap = 0 if book.p.get("no_trade_cap") else config.MAX_ENTRIES_PER_DAY
-    if cap > 0 and len(book.trades) + (1 if book.pos else 0) >= cap:
+    cap = config.MAX_ENTRIES_PER_DAY
+    if cap > 0 and not book.p.get("no_trade_cap") and len(book.trades) + (1 if book.pos else 0) >= cap:
         return f"DAILY STOP: {cap} entries taken today (limit)"
     end = config.EXPIRY_ENTRY_END
-    now = ctx.get("now_dt")
-    if end and not book.p.get("expiry_window_exempt") and now is not None:
+    if end and not book.p.get("expiry_window_exempt") and (now := ctx.get("now_dt")) is not None:
         clock = ctx.get("_entry_clock")
         if not clock or clock[0] is not now or clock[1] != ctx.get("w0"):
             clock = entry_clock(now, ctx.get("w0"))
@@ -1139,7 +1362,8 @@ def evaluate_entry(book, ctx, gates):
     clock = ctx.get("_entry_clock")
     if not clock or clock[0] is not now:
         clock = entry_clock(now, ctx.get("w0"))
-    if p.get("momentum"):
+    momentum = p.get("momentum")
+    if momentum:
         _momentum_rearm(book, ctx)
     if p.get("pb_gap_block_s"):
         _track_gap(book, ctx)
@@ -1149,14 +1373,15 @@ def evaluate_entry(book, ctx, gates):
         return False, "entry pending"
     if not clock[2]:
         return False, "outside entry window"
-    bo = ctx.get("blackout") or {}
-    if bo.get("on"):                         # D-063: no entry on frozen or just-resumed data
+    bo = ctx.get("blackout")
+    if bo and bo.get("on"):                  # D-063: no entry on frozen or just-resumed data
         return False, f"DATA GAP: {bo.get('why') or 'feed recovering'}"
     last_x = getattr(book, "last_exit_s", None)
-    cool = p.get("cooldown_s", config.REENTRY_COOLDOWN_S)
-    if last_x is not None and cool > 0 and ctx["now_s"] - last_x < cool:
-        # D-109 (owner): no re-entry for 60 s after any exit — on 19 Oct the books flipped PE -> CE in 1 s
-        return False, f"cool-down: {cool - (ctx['now_s'] - last_x):.0f} s after the last exit"
+    if last_x is not None:
+        cool = p.get("cooldown_s", config.REENTRY_COOLDOWN_S)
+        if cool > 0 and ctx["now_s"] - last_x < cool:
+            # D-109 (owner): no re-entry for 60 s after any exit — on 19 Oct the books flipped PE -> CE in 1 s
+            return False, f"cool-down: {cool - (ctx['now_s'] - last_x):.0f} s after the last exit"
     brake = _daily_brake(book, ctx)          # D-113: per-book daily loss stop and losing-streak pause
     if brake:
         return False, brake
@@ -1170,7 +1395,7 @@ def evaluate_entry(book, ctx, gates):
         return evaluate_spike_entry(book, ctx, gates)
     if p.get("random"):                      # control: random entry time, same exits
         return evaluate_random_entry(book, ctx)
-    if p.get("momentum"):                    # control: raw premium momentum, no theta model
+    if momentum:                             # control: raw premium momentum, no theta model
         return evaluate_momentum_entry(book, ctx, gates)
     if ep is None:
         return False, "no episode"
@@ -1350,7 +1575,20 @@ def evaluate_momentum_entry(book, ctx, gates):
     return True, f"{leg} leg of {sw.get('K', 0):.0f} up {c:.1f} pts in 5 min (no theta model)"
 
 
-_SETUP_KEYS_ALL = ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit")
+_SETUP_KEYS_ALL = ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit",
+                   "fill")                            # 24 Dec: a refused or lapsed filler left its mark on the next, ordinary trade
+
+
+LAPSED_KEEP = 60            # signals that never became a trade, kept per book and day (25 Dec, docs/193)
+
+
+def _price(x):
+    """A usable price, or None: a missing, zero or broken quote is never recorded as a number."""
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    return round(x, 2) if math.isfinite(x) and x > 0 else None
 
 
 def request_entry(book, ctx, opt, reason):
@@ -1375,12 +1613,14 @@ def request_entry(book, ctx, opt, reason):
         cur[opt.get("rr")] = cur.get(opt.get("rr"), 0) + 1
     book.ctl["pending_entry"] = {"t": ctx["now_s"], "time": ctx["now_dt"].strftime("%H:%M:%S"), "key": opt["key"],
                                  "id": opt["id"], "why": reason, "trigger_ltp": opt.get("ltp"),
+                                 # 25 Dec (docs/193): the price on offer at the signal. Record only, no rule reads it
+                                 "trigger_bid": _price(opt.get("bid")), "trigger_ask": _price(opt.get("ask")),
+                                 "trigger_quote_age": opt.get("age"),
                                  "d": d, "fut_trig": ctx.get("fut"),    # 10 Nov (photo items 120, 122)
                                  "signal_trig": _signal_snapshot(ctx, d), "edge_trig": edge_trig,
                                  "weather_trig": weather_trig,
                                  "want": book.ctl.get("want") if book.p.get("gen") in config.PRED_BOOKS else None,
-                                 "ctl": {k: book.ctl.get(k) for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade",
-                                                                       "trig_str", "trig_unit")}}   # 28 Oct: strength too
+                                 "ctl": {k: book.ctl.get(k) for k in _SETUP_KEYS_ALL}}   # 28 Oct: strength too
     return None
 
 
@@ -1448,7 +1688,7 @@ def try_fill_entry(book, ctx):
     if bo.get("on") or kill or too_late or (waited > max_s and not (printed and stalled)) or (
             ctx.get("now_dt") is not None and config.hm(ctx["now_dt"]) >= config.mins(config.last_entry(ctx["now_dt"]))):
         book.ctl.pop("pending_entry", None)
-        for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
+        for k in _SETUP_KEYS_ALL:
             book.ctl.pop(k, None)
         if bo.get("on"):
             why = "data gap"
@@ -1466,6 +1706,10 @@ def try_fill_entry(book, ctx):
             rl = book.ctl.setdefault("req_log", [])   # book next fills, so a retry is known to be a retry
             rl.append([pe["t"], pe.get("d")])
             del rl[:-50]
+        # 25 Dec (docs/193): what a missed signal would have cost. A new list each time: a save may hold the old one
+        book.ctl["lapsed_signals"] = ((book.ctl.get("lapsed_signals") or []) + [{"t": pe["t"], "time": pe.get("time"), "key": pe["key"], "trigger_bid": pe.get("trigger_bid"),
+                     "trigger_ask": pe.get("trigger_ask"), "bid": _price((o or {}).get("bid")),
+                     "ask": _price((o or {}).get("ask")), "waited_s": round(waited, 2), "why": why}])[-LAPSED_KEEP:]
         book.blocked = f"entry lapsed: {why}"
         return None, f"entry lapsed: {why}"
     if not printed:
@@ -1474,7 +1718,7 @@ def try_fill_entry(book, ctx):
         if v is not None:
             book.ctl[k] = v
     book.ctl.pop("pending_entry", None)
-    pos = open_trade(book, ctx, o, pe["why"])
+    pos = open_trade(book, ctx, o, pe["why"], trigger=pe)
     if not pos:                                       # 7 Nov (F5): e.g. unaffordable; the restored trigger keys
         for k in _SETUP_KEYS_ALL:                     # must not survive to steer the book's next entry
             book.ctl.pop(k, None)
@@ -1496,6 +1740,10 @@ def try_fill_entry(book, ctx):
         pos["edge_trig"] = pe.get("edge_trig")
         pos["weather_trig"] = pe.get("weather_trig")   # 7 Nov (stage 2): the eight factors at the trigger
         pos["trigger_ltp"] = pe["trigger_ltp"]
+        for k in ("trigger_bid", "trigger_ask", "trigger_quote_age"):   # 25 Dec (docs/193): record only
+            pos[k] = pe.get(k)
+        paid = _price(pos.get("entry_ask"))
+        pos["ask_slip"] = round(paid - pe["trigger_ask"], 2) if paid and pe.get("trigger_ask") else None
         pos["fill_delay_s"] = round(waited, 2)
         if waited > config.ENTRY_FILL_MAX_S:           # 15 Nov: a look that came after the window (the engine was
             pos["late_entry"] = True                   # late), or a twin with a longer wait and a quiet option
@@ -1511,7 +1759,7 @@ def try_fill_entry(book, ctx):
     return None, book.blocked or "entry rejected"
 
 
-def open_trade(book, ctx, opt, reason):
+def open_trade(book, ctx, opt, reason, *, trigger=None):
     px = opt["ltp"]
     lots = config.all_in_lots(book.capital, px)   # owner's rule: all-in on every trade, no position sizing
     if lots < 1:
@@ -1564,8 +1812,21 @@ def open_trade(book, ctx, opt, reason):
         pass
     try:                                             # 21 Nov: Advance Target Probabilities & Holding Conviction (100-Agent Council)
         from .trade_conviction import compute_trade_conviction
-        cv_ctx = dict(ctx, weather_trig=book.pos.get("weather_trig") or {})
-        book.pos["conviction"] = compute_trade_conviction(cv_ctx, dict(opt, entry=px), book, reason)
+        # The delayed fill runs before try_fill_entry copies the trigger fields.
+        # Do not replace that photograph with the weather on the fill step.
+        from .summit_entry import finite
+        matched = bool(trigger and trigger.get("key") == opt["key"]
+                       and finite(trigger.get("t")) and trigger["t"] <= ctx["now_s"])
+        weather = trigger.get("weather_trig") if matched else None
+        cv_ctx = dict(ctx, weather_trig=weather or {})
+        if trigger is not None:
+            cv_ctx["weather"] = weather or {}
+        cv = compute_trade_conviction(cv_ctx, dict(opt, entry=px), book, reason)
+        cv["provenance"] = {"basis": "fill", "fill_t": ctx["now_s"],
+                            "trigger_t": trigger["t"] if matched else None,
+                            "weather": ("trigger" if weather else "unavailable" if trigger is not None
+                                        or not ctx.get("weather") else "fill")}
+        book.pos["conviction"] = cv
     except Exception:
         pass
     if ep_id is not None:
@@ -1626,9 +1887,18 @@ def check_exit(book, ctx):
         pos["best"] = max(pos["best"], fut) if d > 0 else min(pos["best"], fut)
     best_fav = (pos["best"] - pos["fut_in"]) * d
     reason = None
+    prem = None                                   # 24 Dec: a sale decided by the option's own price, not by the index
+    fixes = config.live_fixes(book.day)
     dom = ctx["domino"]
     if p.get("spot_trail") and pos.get("fill"):   # 28 Oct (team 15): retest filler, premium bracket only
         reason = None
+        sp = ctx.get("spot")
+        if sp is not None and not blackout:       # 24 Dec: the one-trade-per-swing rule reads this at the sale; a filler
+            b0 = pos.get("best_spot", pos.get("spot_in") or sp)          # never kept it and broke the rule 189 times
+            nb = max(b0, sp) if d > 0 else min(b0, sp)
+            if nb != pos.get("best_spot"):
+                pos["best_spot_t"] = ctx["now_s"]
+            pos["best_spot"] = nb
         if not blackout and px and o and o.get("age") is not None and o["age"] <= config.EXIT_QUOTE_STALE_S:
             r = 100.0 * (px / pos["entry"] - 1.0)
             if r >= p.get("fill_tgt", 10.0):
@@ -1643,11 +1913,12 @@ def check_exit(book, ctx):
                 lock_reason = _premium_lock_exit(book, ctx, pos, px, o)
                 if lock_reason:
                     reason = lock_reason
+        prem = reason if fixes else None
         S_opp = -1.0
     elif p.get("spot_trail"):                     # D-116: spot books exit on the spot trail only
         reason = None if blackout else _spot_trail_exit(book, ctx, pos)
         if p.get("prem_tgt") and not blackout:       # D-141: premium-booking books exit on the premium only
-            reason = _premium_book_exit(book, pos, px, o)
+            reason = prem = _premium_book_exit(book, pos, px, o)
         if reason is None and not blackout and p.get("lvl_book"):
             reason = _level_book_exit(book, ctx, pos)
         lock_reason = None if blackout else _premium_lock_exit(book, ctx, pos, px, o)
@@ -1659,6 +1930,9 @@ def check_exit(book, ctx):
         elif reason and pos.get("lock_armed"):
             reason = f"{reason} (locked {p['lock_pct']:+.0f} % at {pos['lock_armed_at']})"
         sa = ctx.get("spot_age")
+        prem = (prem or gt_reason or lock_reason) if fixes else None
+        if prem and sa is not None and sa > config.EXIT_FUT_STALE_S:
+            reason = prem                         # 24 Dec: the index is silent or not trusted; the option's own stop leads
         if reason is None and not blackout and sa is not None and sa > config.SPOT_FROZEN_EXIT_S:
             # D-124 (review): the index has stopped arriving; a trail on a frozen number is no stop at all.
             # Fall back to the futures-mid stop/trail at spot_trail points so the position is never unprotected.
@@ -1721,14 +1995,20 @@ def check_exit(book, ctx):
     if reason is None and pos.get("pending"):    # a triggered exit is committed even if price bounces
         reason = pos["pending"]["reason"]
         timed = reason.startswith("TIME")
+        prem = reason if pos["pending"].get("prem") else None
     fut_age = ctx.get("fut_age")
     if p.get("spot_trail") and reason and "futures:" not in reason:
         fut_age = ctx.get("spot_age", fut_age)    # D-124: a spot-priced exit waits for fresh spot; the futures fallback does not
+        if prem is not None and reason == prem:   # 24 Dec: nor does a premium stop, target or lock (until then an index
+            fut_age = None                        # that was stale or not trusted left the position with no stop at all).
+            # The option's own quote must still be fresh: that test is below and unchanged.
     if reason and not timed and (blackout or (fut_age is not None and fut_age > config.EXIT_FUT_STALE_S)):
         return None
     if reason and not timed:
         age = o.get("age") if o else None
         pend = pos.setdefault("pending", {"reason": reason, "since": ctx["now_s"], "trigger_px": px})
+        if prem is not None and reason == prem:
+            pend["prem"] = True
         try:                                      # 10 Nov (items 123-126): the position at the exit request
             _w5.hold_mark(pos, ctx, o, "exit_req")
         except Exception:                         # noqa: BLE001
@@ -1813,11 +2093,28 @@ def try_fill_exit(book, ctx):
 
 def close_trade(book, ctx, px, reason, o=None):
     pos = book.pos
+    true = None
+    if pos.get("true_fill"):
+        # 23 Dec (docs/179 F-01, F-18): a Conductor account sells its own whole quantity at order-book prices and pays
+        # charges on both legs (apex/engine/truefill.py). `px` came in as the price the exit was decided or copied at.
+        from . import truefill
+        from .summit_entry import fees as _fees
+        # "exit", pnl_pts, pnl_rs and ret_pct below keep their old meaning (the source's prices, before charges), so
+        # every rule that reads the account's trades decides exactly as before. The MONEY is net_rs.
+        paid = float(pos.get("fill_entry") or pos["entry"])
+        sell_why = []
+        sold, basis = truefill.sell(ctx, o, pos, px, sell_why)
+        charge = float(pos.get("buy_fee") or 0.0) + _fees(pos["qty"], sold * pos["qty"], False, ctx["now_dt"].date())
+        true = {"true_fill": True, "fill_exit": sold, "fill_out": basis, "fees_rs": round(charge, 2),
+                "net_rs": round((sold - paid) * pos["qty"] - charge, 2),
+                "unpriced": truefill.LTP in (pos.get("fill_in"), basis)}
+        if basis != truefill.SWEEP:           # docs/181 section 2: say why the order book was not used
+            true["fill_out_why"] = "; ".join(sell_why) or None
     pnl_pts = round(px - pos["entry"], 2)
     pnl_rs = round((px - pos["entry"]) * pos["qty"], 2)  # swept VWAP can have fractional paise
     # D-064: under all-in sizing the account earns the RETURN ON PREMIUM, not premium points
     ret_pct = round(100.0 * (px - pos["entry"]) / pos["entry"], 3) if pos["entry"] else 0.0
-    book.capital = round(book.capital + pnl_rs, 2)
+    book.capital = round(book.capital + (true["net_rs"] if true else pnl_rs), 2)   # 23 Dec: an account keeps the net
     try:                                      # 10 Nov (items 123-126): an exit with no request gets its snapshot here
         _w5.hold_mark(pos, ctx, o or (ctx.get("by_key") or {}).get(pos["key"]), "exit")
     except Exception:                         # noqa: BLE001
@@ -1829,16 +2126,19 @@ def close_trade(book, ctx, px, reason, o=None):
               "exit_quote_age": (o or {}).get("age"),
               "fut_out": _fx(ctx), "fut_out_ltp": ctx["fut"], "capital_after": book.capital,
               "phase_out": config.session_phase(ctx["now_dt"])})
+    if true:
+        t.update(true)
     if "depth_buy" in pos:
-        from .summit_entry import fees, visible_bid
+        from .summit_entry import fees, finite
+        from .summit_net import depth_mark
         qty = pos["qty"]
         buy = pos["depth_buy"]
-        sell = (visible_bid(ctx, o, qty, pos.get("exit_trigger_t"))
+        sell = (depth_mark(ctx, o, pos, buy=False)
                 if o and not pos.get("late_source_exit") and not pos.get("stale_exit") else None)
         day = ctx["now_dt"].date()
         t.update(depth_sell=sell, depth_net_estimate=None,
                  fee_estimate=round(fees(qty, pos["entry"]*qty, True, day) + fees(qty, px*qty, False, day), 2))
-        if buy is not None and sell is not None:
+        if finite(buy) and buy > 0 and sell is not None:
             t["depth_net_estimate"] = round((sell-buy)*qty - fees(qty, buy*qty, True, day)
                                            - fees(qty, sell*qty, False, day), 2)
     if "funded" in pos:
@@ -1918,13 +2218,14 @@ def _replace_retry(src, dst):
 
 
 _TRADE_JSON = {"day": None, "m": {}}     # id(closed trade) -> (the trade, its field count, its revision, its JSON text)
-_BOOK_TRADES_CACHE = {"day": None, "m": {}}  # id(book) -> (key, joined_trades_json)
-_BOOK_HEAD_CACHE = {"day": None, "m": {}}    # id(book) -> (book, head_key, prefix_json)
+_BOOK_TRADES_CACHE = {"day": None, "m": {}}  # id(book) -> (book, key, tuple of immutable text pieces)
+_BOOK_HEAD_CACHE = {"day": None, "m": {}}    # id(book) -> (book, head_key, prefix_json, scalars)
+_BOOK_PHOTOS = {"day": None, "m": {}}        # flat observations for open and most recently closed positions
 _CACHE_AUDIT = {"ptr": 0, "checked": 0, "stale": 0, "last": ""}
 AUDIT_PER_SAVE = 2                       # cached trades re-serialised and compared on every save (rolling over the file)
 
 
-def _trade_text(t, check=False):
+def _trade_text(t, check=False, photos=None, book_id=None, latest=False):
     """9 Nov: a CLOSED trade's JSON text, serialised once. On 9 Nov (live) every save re-serialised every closed trade
     of every book with its ~400-field photograph (7.7 MB by 14:43); the engine stood still for 1 s per save at 09:30
     and 6-8 s from noon, exits filled that much late and every council entry lapsed (3-s fill window) after 12:05.
@@ -1940,7 +2241,20 @@ def _trade_text(t, check=False):
     hit = c is not None and c[0] is t and c[1] == len(t) and c[2] == rev
     if hit and not check:
         return c[3]
-    txt = json.dumps(t, default=str)
+    # Audits must independently encode even the large trigger and hold fields.
+    if check or photos is None or (type(t) is not dict and type(t) is not ClosedTrade):
+        txt = json.dumps(t, default=str)
+    else:
+        # Keep one closed snapshot per book. Older history may also refer to
+        # an already captured trigger, but never populates a cache per trade.
+        previous = photos.get(book_id)
+        key = (book_id, "closed")
+        if latest:
+            previous = photos.get(key, previous)
+        if latest or (previous and previous[1] and id(t.get("weather_trig")) == previous[0]):
+            txt = _snapshot_text(t, t, previous, photos, key if latest else None)
+        else:
+            txt = json.dumps(t, default=str)
     if check:
         _CACHE_AUDIT["checked"] += 1
         if hit and c[3] != txt:
@@ -1950,16 +2264,276 @@ def _trade_text(t, check=False):
     return txt
 
 
-def _books_chunks(books, day, full=False):
+def _scalar_text(value):
+    # Default JSON uses repr for exact finite floats. Non-finite values
+    # have different spellings and still use the encoder.
+    if type(value) is float and math.isfinite(value):
+        return repr(value)
+    return json.dumps(value)
+
+
+class _QueuedPhoto:
+    """A large flat trigger, detached before the async save is handed off.
+
+    The key and value tuples contain only exact immutable scalars. A job can
+    be replaced, retried, or consumed after the book closes. The only write
+    after capture is memoizing the deterministic string. A synchronous
+    caller may independently compute that same string without waiting.
+    """
+    __slots__ = ("keys", "values", "text")
+
+    def __init__(self, keys, values):
+        self.keys, self.values, self.text = keys, values, None
+
+    def render(self):
+        if self.text is None:
+            self.text = json.dumps(dict(zip(self.keys, self.values)))
+        return self.text
+
+
+class _SaveChunks:
+    """Re-iterable on every writer retry, including a partial write."""
+    __slots__ = ("parts",)
+
+    def __init__(self, parts):
+        self.parts = tuple(parts)
+
+    def __iter__(self):
+        for piece in self.parts:
+            yield piece.render() if type(piece) is _QueuedPhoto else piece
+
+
+def _flat_photo(photo, cached, *, defer=False):
+    """Freeze only plain JSON scalars. Compare in order by identity, preserving
+    numeric types, both zero signs and every change in key order."""
+    if type(photo) is not dict:
+        return None
+    same_keys = (cached is not None and len(cached[0]) == len(photo)
+                 and all(map(operator.is_, cached[0], photo)))
+    if same_keys:
+        current = iter(photo.values())
+        matches = map(operator.is_, cached[1], current)
+        if all(matches):
+            pending = cached[2]
+            if type(pending) is _QueuedPhoto and (not defer or pending.text is not None):
+                return cached[0], cached[1], pending.render()
+            return cached
+        # all() consumed the first mismatch. The iterator's remaining length
+        # is a hint only. Require a distinct, verified index for each mismatch
+        # and a matching tail before editing any text. Re-encode broad changes.
+        keys, values, text = cached
+        if type(text) is _QueuedPhoto:
+            # Do not pull unfinished work back onto the engine for sparse
+            # edits. Recapture the complete new values without aliasing.
+            if defer and text.text is None:
+                return _flat_photo(photo, None, defer=True)
+            text = text.render()
+        changed = []
+        # Patching a few more fields pays off only on a large photograph.
+        limit = 6 if len(keys) >= 100 else 2
+        for _ in range(limit):
+            i = len(keys) - operator.length_hint(current) - 1
+            if not 0 <= i < len(keys) or (changed and i <= changed[-1]):
+                break
+            value = photo[keys[i]]
+            cls = type(value)
+            if (value is values[i] or (value is not None and cls is not str
+                    and cls is not int and cls is not float and cls is not bool)):
+                break
+            changed.append(i)
+            if all(matches):
+                for index in changed:
+                    key = keys[index]
+                    # Anchor at a field boundary so an escaped quote in a
+                    # different key cannot match. Two Unicode keys (astral
+                    # and surrogate pair) can still have identical encodings.
+                    marker = json.dumps(key) + ": "
+                    if not key.isascii() and text.count(marker) != 1:
+                        break
+                    marker = ("{" if index == 0 else ", ") + marker
+                    old = marker + _scalar_text(values[index])
+                    text = text.replace(old, marker + _scalar_text(photo[key]), 1)
+                else:
+                    return keys, tuple(photo.values()), text
+                break
+            # Two leading differences and a third mismatch usually mean a
+            # new photograph. Avoid extra probes on distinct cold saves.
+            if i == 1 and len(changed) == 2:
+                break
+    # Exact type identity matters here. An unusual metaclass can give a
+    # mutable value's type the same hash and equality as a built-in type.
+    for value in photo.values():
+        cls = type(value)
+        # Python may raise on decimal conversion of a huge integer. Keep
+        # such failures on the caller, before anything enters the writer.
+        if defer and cls is int and value.bit_length() > 2048:
+            defer = False
+        if cls is not float and value is not None and cls is not int and cls is not str and cls is not bool:
+            return None
+    if not same_keys and not all(map(operator.is_, map(type, photo), repeat(str))):
+        return None
+    keys = cached[0] if same_keys else tuple(photo)
+    values = tuple(photo.values())
+    return keys, values, _QueuedPhoto(keys, values) if defer else json.dumps(photo)
+
+
+def _freeze_head(value, depth=0):
+    """Save the structure and order of ordinary JSON containers. Keep only
+    exact immutable scalars. Unknown types and deep trees are never reused."""
+    if depth > 8:
+        raise TypeError
+    cls = type(value)
+    if cls is dict:
+        if not all(map(operator.is_, map(type, value), repeat(str))):
+            raise TypeError
+        keys, items = tuple(value), list(value.values())
+    elif cls is list or cls is tuple:
+        keys, items = None, list(value)
+    else:
+        raise TypeError
+    children = []
+    for i, item in enumerate(items):
+        typ = type(item)
+        if item is None or typ is int or typ is str or typ is float or typ is bool:
+            continue
+        children.append((keys[i] if keys is not None else i, _freeze_head(item, depth + 1)))
+        items[i] = None
+    return cls, keys, tuple(items), tuple(children)
+
+
+def _matches_head(value, frozen):
+    cls, keys, items, children = frozen
+    if type(value) is not cls or len(value) != len(items):
+        return False
+    if keys is not None and not all(map(operator.is_, keys, value)):
+        return False
+    if children:
+        value = value.copy() if keys is not None else list(value)
+        for key, child in children:
+            if not _matches_head(value[key], child):
+                return False
+            value[key] = None
+    return all(map(operator.is_, items, value.values() if keys is not None else value))
+
+
+def _open_parts(before, trigger, after, quote):
+    """Insert only a finite float at a previously checked, unique marker."""
+    if quote is not None:
+        replacement = '"last": ' + repr(quote)
+        before = before.replace('"last": null', replacement, 1)
+        after = after.replace('"last": null', replacement, 1)
+    return before, trigger[2], after
+
+
+def _snapshot_text(obj, pos, cached, photos, slot, *, split=False, defer=False):
+    """Capture a head or trade now, reusing only checked immutable pieces."""
+    trig = pos.get("weather_trig")
+    trigger = (_flat_photo(trig, cached[1] if cached else None, defer=defer and split and len(trig) >= 100)
+               if type(trig) is dict and len(trig) >= 64 else None)
+    marks = pos.get("weather_hold")
+    holds = []
+    if type(marks) is list and len(marks) >= 2:
+        before = cached[2] if cached else ()
+        for i, mark in enumerate(marks):
+            frozen = _flat_photo(mark, before[i] if i < len(before) else None)
+            if frozen is None:
+                holds.clear()
+                break
+            holds.append(frozen)
+    if not trigger and not holds:
+        if slot is not None:
+            photos.pop(slot, None)
+        return json.dumps(obj, default=str)
+    # Cold books can share checked photographs, never a cached head. Retire
+    # the latter when any hold changes or the open position becomes a trade.
+    own = photos.get(slot) if slot is not None else None
+    cache_head = (split and trigger and slot is not None and
+                  (not own or (len(own[2]) == len(holds) and all(map(operator.is_, own[2], holds)))))
+    holds = tuple(holds)
+    if slot is not None:
+        photos[slot] = (id(trig), trigger, holds)
+    # A custom key can compare equal to the requested field yet encode with
+    # a different spelling, leaving just a nested marker for replace().
+    if not all(map(operator.is_, map(type, pos), repeat(str))):
+        return json.dumps(obj, default=str)
+    shadow = pos.copy()
+    if trigger:
+        shadow["weather_trig"] = None
+    if holds:
+        shadow["weather_hold"] = None
+    # The latest quote frequently changes by itself. The marker is checked
+    # for uniqueness after inserting holds. JSON uses repr for finite floats.
+    head = shadow if obj is pos else dict(obj, pos=shadow)
+    quote = frozen = None
+    if cache_head:
+        last = shadow.get("last")
+        if type(last) is float and math.isfinite(last):
+            quote = last
+            shadow["last"] = None
+        if own and len(own) > 3:
+            was_float, state, before, after = own[3]
+            if was_float == (quote is not None) and _matches_head(head, state):
+                photos[slot] = (id(trig), trigger, holds, own[3])
+                return _open_parts(before, trigger, after, quote)
+        else:
+            try:
+                frozen = _freeze_head(head)
+            except TypeError:
+                pass
+        if frozen is None and quote is not None:
+            shadow["last"], quote = quote, None
+    # Do not invoke str() twice on custom values if a marker is ambiguous.
+    try:
+        text = json.dumps(head)
+    except TypeError:
+        return json.dumps(obj, default=str)
+    # A duplicated marker in another nested field is ambiguous.
+    if holds:
+        if text.count('"weather_hold": null') != 1:
+            return json.dumps(obj, default=str)
+        text = text.replace('"weather_hold": null', '"weather_hold": [' + ", ".join(h[2] for h in holds) + "]", 1)
+    if trigger:
+        if text.count('"weather_trig": null') != 1:
+            return json.dumps(obj, default=str)
+        if split:
+            # Keep large immutable trigger text as its own write chunk. Joining
+            # it into a head only to slice and prefix it copies it several times.
+            before, _, after = text.partition('"weather_trig": null')
+            before += '"weather_trig": '
+            if frozen is not None:
+                if quote is not None and text.count('"last": null') != 1:
+                    return json.dumps(obj, default=str)
+                photos[slot] = (id(trig), trigger, holds, (quote is not None, frozen, before, after))
+                return _open_parts(before, trigger, after, quote)
+            return before, trigger[2], after
+        text = text.replace('"weather_trig": null', '"weather_trig": ' + trigger[2], 1)
+    return text
+
+
+def _head_text(j, book_id, photos, previous=None, *, split=False, defer=False):
+    pos = j.get("pos")
+    if type(pos) is not dict:
+        if book_id in photos:
+            photos[book_id, "closed"] = photos.pop(book_id)[:3]
+        return json.dumps(j, default=str)
+    return _snapshot_text(j, pos, photos.get(book_id, previous), photos, book_id, split=split, defer=defer)
+
+
+def _books_chunks(books, day, full=False, *, defer=False):
     """The books file in pieces, same content as json.dumps({name: book.to_json()}): closed trades come from the
     cache and nothing large is copied (the pieces go straight to the file). full=True serialises every trade afresh
     (the end-of-day and stop saves); otherwise AUDIT_PER_SAVE cached trades are re-checked, rolling through the file."""
     if _TRADE_JSON["day"] != day:
         _TRADE_JSON["day"], _TRADE_JSON["m"] = day, {}
-    if _BOOK_TRADES_CACHE["day"] != day:
+    # A full audit can repair unreported nested writes without changing revision keys.
+    # Retire the old book snapshots so a later ordinary save cannot undo its corrections.
+    if full or _BOOK_TRADES_CACHE["day"] != day:
         _BOOK_TRADES_CACHE["day"], _BOOK_TRADES_CACHE["m"] = day, {}
-    if _BOOK_HEAD_CACHE["day"] != day:
+    if full or _BOOK_HEAD_CACHE["day"] != day:
         _BOOK_HEAD_CACHE["day"], _BOOK_HEAD_CACHE["m"] = day, {}
+    if full or _BOOK_PHOTOS["day"] != day:
+        _BOOK_PHOTOS["day"], _BOOK_PHOTOS["m"] = day, {}
+    photos = _BOOK_PHOTOS["m"]
     a0 = _CACHE_AUDIT["ptr"]
     a1 = a0 + AUDIT_PER_SAVE
     idx = 0
@@ -1967,30 +2541,48 @@ def _books_chunks(books, day, full=False):
     first = True
     bt_cache = _BOOK_TRADES_CACHE["m"]
     bh_cache = _BOOK_HEAD_CACHE["m"]
+    previous = None
+    pending = False
     for n, b in books.items():
         head_key = None
-        if not full and not b.pos:
+        # Only an actual flat position can use a cached flat header.
+        # A malformed empty object from a restore must serialize as itself.
+        if not full and b.pos is None:
             ctl = b.ctl
             sw, pbd, obd = ctl.get("swing_last"), ctl.get("pb_done"), ctl.get("orb_done")
             re, ow = ctl.get("reentry"), ctl.get("owner")
+            nb, lapsed = ctl.get("nb"), ctl.get("lapsed_signals")   # lapsed: replaced, never changed in place
             if not (isinstance(sw, (dict, list, set)) or isinstance(pbd, (dict, list, set))
                     or isinstance(obd, (dict, list, set)) or isinstance(re, (dict, list, set))
-                    or isinstance(ow, (dict, list, set))):
-                head_key = (n, first, b.name, id(b.p), len(b.p), b.day, b.capital,
-                            id(b.fired_episodes), len(b.fired_episodes),
-                            getattr(b, "last_exit_s", None), sw, pbd, obd, re, ow)
+                    or isinstance(ow, (dict, list, set)) or isinstance(nb, (dict, list, set))):
+                head_key = (n, first, b.name, id(b.p), len(b.p), b.day,
+                            id(b.fired_episodes), len(b.fired_episodes))
+                # Equality alone aliases 1, True, 1.0 and both zero signs.
+                scalars = (b.capital, getattr(b, "last_exit_s", None), sw, pbd, obd, re, ow, nb, lapsed)
         hc = bh_cache.get(id(b)) if head_key is not None else None
-        if hc is not None and hc[0] is b and hc[1] == head_key:
+        if (hc is not None and hc[0] is b and hc[1] == head_key
+                and all(map(operator.is_, hc[3], scalars))):
             out.append(hc[2])
             trades = b.trades or []
         else:
             j = b.to_json()
             trades = j.pop("trades", None) or []
-            head = json.dumps(j, default=str)
-            prefix = (("" if first else ", ") + json.dumps(n) + ": " + (head[:-1] + ", " if len(head) > 2 else "{")
-                      + '"trades": [')
+            # Open positions can hold shallow copies of the same observation.
+            # On a cold book try the preceding open snapshot. _flat_photo still
+            # verifies every key and value by identity, in iteration order.
+            head = (json.dumps(j, default=str) if full else
+                    _head_text(j, id(b), photos, previous, split=head_key is None, defer=defer and not full))
+            start = ("" if first else ", ") + json.dumps(n) + ": "
+            if type(head) is tuple:
+                previous = photos.get(id(b))
+                before, trigger, after = head
+                pending = pending or type(trigger) is _QueuedPhoto
+                out.extend((start + before, trigger))
+                prefix = after[:-1] + ', "trades": ['
+            else:
+                prefix = start + (head[:-1] + ", " if len(head) > 2 else "{") + '"trades": ['
             if head_key is not None:
-                bh_cache[id(b)] = (b, head_key, prefix)
+                bh_cache[id(b)] = (b, head_key, prefix, scalars)
             out.append(prefix)
         first = False
         nt = len(trades)
@@ -1998,13 +2590,13 @@ def _books_chunks(books, day, full=False):
             tr_key = None
             if not full and (idx + nt <= a0 or idx >= a1):
                 try:
-                    tr_key = (id(trades), nt, sum(map(_REV, trades)), id(trades[0]), id(trades[-1]))
+                    tr_key = tuple(map(_TOKEN, trades))
                 except AttributeError:
                     tr_key = None
             if tr_key is not None:
                 c = bt_cache.get(id(b))
                 if c is not None and c[0] is b and c[1] == tr_key:
-                    out.append(c[2])
+                    out.extend(c[2])
                     out.append("]}")
                     idx += nt
                     continue
@@ -2012,41 +2604,58 @@ def _books_chunks(books, day, full=False):
             for k, t in enumerate(trades):
                 if k:
                     parts.append(", ")
-                parts.append(_trade_text(t, full or a0 <= idx < a1))
+                parts.append(_trade_text(t, full or a0 <= idx < a1, photos, id(b), k == nt - 1))
                 idx += 1
-            joined = "".join(parts)
+            # Keep references to the already frozen strings, even on audit and revision misses.
             if not full:
                 try:
-                    save_key = (id(trades), nt, sum(map(_REV, trades)), id(trades[0]), id(trades[-1]))
-                    bt_cache[id(b)] = (b, save_key, joined)
+                    save_key = tuple(map(_TOKEN, trades))
+                    bt_cache[id(b)] = (b, save_key, tuple(parts))
                 except AttributeError:
                     pass
-            out.append(joined)
+            out.extend(parts)
         out.append("]}")
     out.append("}")
     _CACHE_AUDIT["ptr"] = a1 if a1 < idx else 0
-    return out
+    return _SaveChunks(out) if pending else out
 
 
 def _books_text(books, day, full=False):
     return "".join(_books_chunks(books, day, full))
 
 
+_WRITE_CLOCK = threading.local()  # direct saves and the worker can overlap
+
+
+def _write_stamp():
+    try:
+        return time.perf_counter()
+    except Exception:
+        return None  # Ignore a missing diagnostic, including around the mandatory fsync.
+
+
 def _write_tmp(path, chunks, suffix=".tmp"):
-    """Write the whole text to path + suffix (flushed). Returns the temporary file's name."""
+    """Write and flush the complete snapshot. Only live commits request phase timestamps."""
     tmp = path + suffix
-    if isinstance(chunks, (bytes, bytearray)):
-        with open(tmp, "wb", buffering=1024 * 1024) as f:
+    record = getattr(_WRITE_CLOCK, "record", False)
+    data = isinstance(chunks, (bytes, bytearray))
+    options = {} if data else {"encoding": "utf-8", "newline": "\n"}
+    with open(tmp, "wb" if data else "w", buffering=1024 * 1024, **options) as f:
+        if record:
+            opened = _write_stamp()
+        if data:
             f.write(chunks)
-            f.flush()
-            if not config.REPLAY_FAST:  # routine commits run on BooksSaver
-                os.fsync(f.fileno())
-    else:
-        with open(tmp, "w", encoding="utf-8", newline="\n", buffering=1024 * 1024) as f:
+        else:
             f.writelines(chunks)
-            f.flush()
-            if not config.REPLAY_FAST:
-                os.fsync(f.fileno())
+        if record:
+            written = _write_stamp()
+        f.flush()
+        if record:
+            flushed = _write_stamp()
+        if not config.REPLAY_FAST:
+            os.fsync(f.fileno())
+        if record:
+            _WRITE_CLOCK.times = opened, written, flushed, _write_stamp()
     return tmp
 
 
@@ -2055,9 +2664,8 @@ def _write_books(path, chunks):
 
 
 class _Saver:
-    """9 Nov: the engine's in-session saves. The text is built on the engine's step (about 10 ms for a full day,
-    closed trades cached); the disk write, fsync and replace (about 100 ms for 7.7 MB) run on this thread, so a save
-    no longer holds the step. Latest wins: a newer save replaces one still waiting.
+    """9 Nov: the engine's in-session saves. The engine captures immutable pieces. This thread formats any deferred
+    scalar observations, writes the file, flushes, fsyncs and replaces. Latest wins: a newer save replaces one still waiting.
 
     10 Nov (docs/38 O3), three faults removed:
     1. a save that FAILED was dropped and flush() then said "idle": the failed state is now kept and written again
@@ -2082,6 +2690,8 @@ class _Saver:
         self.last_error = ""
         self.last_ms = None
         self.last_ok_t = None
+        self._measure_writes = os.environ.get("APEX_LAUNCH_MODE") == "live" and not config.REPLAY_FAST
+        self._write_summary = None
         self.pending_t = None                # monotonic time of the oldest state not yet on disk
 
     def _next(self):
@@ -2104,8 +2714,18 @@ class _Saver:
         t0 = time.perf_counter()
         if self.on_disk.get(path, 0) > gen:
             return True
-        tmp = _write_tmp(path, chunks, suffix)
+        if self._measure_writes:
+            _WRITE_CLOCK.record, _WRITE_CLOCK.times = True, None
+        try:
+            tmp = _write_tmp(path, chunks, suffix)
+        finally:
+            if self._measure_writes:
+                _WRITE_CLOCK.record = False
+        if self._measure_writes:
+            closed = _write_stamp()
         with self.wlock:
+            if self._measure_writes:
+                locked = _write_stamp()
             if self.on_disk.get(path, 0) > gen:          # a newer state landed while this one was being written
                 try:
                     os.remove(tmp)
@@ -2114,15 +2734,41 @@ class _Saver:
                 return True
             _replace_retry(tmp, path)
             self.on_disk[path] = gen
+        detail = None
+        if self._measure_writes and _WRITE_CLOCK.times is not None:
+            try:
+                ended = _write_stamp()
+                stamps = (t0, *_WRITE_CLOCK.times, closed, locked, ended)
+                names = ("open", "write", "flush", "fsync", "close", "lock", "replace")
+                detail = {key: round((b - a) * 1000, 3)
+                          for key, a, b in zip(names, stamps, stamps[1:])}
+                detail.update(total=round((ended - t0) * 1000, 3), generation=gen,
+                              completed_at=time.time(), direct=suffix == ".tmp.sync")
+            except Exception:
+                detail = None  # A measurement cannot turn a committed generation into a failed save.
         with self.cv:
             self.commits += 1
             self.fails_row = 0
             self.last_ms = (time.perf_counter() - t0) * 1000.0
             self.last_ok_t = time.monotonic()
+            if detail is not None:
+                info = self._write_summary
+                if info is None:
+                    info = self._write_summary = {"n": 0, "over100": 0, "worst_ms": detail}
+                info["n"] += 1
+                info["over100"] += int(detail["total"] > 100)
+                if detail["total"] > info["worst_ms"]["total"]:
+                    info["worst_ms"] = detail
             if self.job is None:
                 self.pending_t = None
             self.cv.notify_all()
         return True
+
+    def completed_writes(self):
+        """Detach this interval's successful commits without waiting for the filesystem lock."""
+        with self.cv:
+            summary, self._write_summary = self._write_summary, None
+        return summary or {"n": 0, "over100": 0, "worst_ms": None}
 
     def _run(self):
         while True:
@@ -2198,15 +2844,19 @@ def save_books(books, day, full=False):
 
 
 def save_books_async(books, day):
-    """The engine's hot-path save: build the text now, write it off the step. A fast replay writes at once."""
+    """Freeze now. The existing writer formats large cold scalar observations and commits the file."""
     if config.REPLAY_FAST:
         return save_books(books, day)
-    _SAVER.put(os.path.join(config.PAPER_DIR, f"{day}.json"), _books_chunks(books, day))
+    _SAVER.put(os.path.join(config.PAPER_DIR, f"{day}.json"), _books_chunks(books, day, defer=True))
 
 
 def save_flush(timeout=30.0):
     """Wait until every requested save is on disk. True if it got there; False = still writing or failing."""
     return _SAVER.flush(timeout)
+
+
+def completed_writes():
+    return _SAVER.completed_writes()
 
 
 def save_status():
@@ -2299,7 +2949,13 @@ def write_trades_csv(book, day):
             "spot_in", "best_spot", "stop_spot",                   # D-124: the spot books' stop path
             "lock_armed", "lock_armed_at", "lock_floor", "best_prem",            # D-127: the profit lock
             "trigger_ltp", "fill_delay_s", "fill_slip", "exit_trigger_px",      # D-126: next-print fills
-            "exit_fill_delay_s"]                                                 # 3 Nov: the exit's own wait
+            "exit_fill_delay_s",                                                 # 3 Nov: the exit's own wait
+            # 23 Dec (docs/179 F-01): an account's order-book fills; blank for a source book and for earlier days
+            "fill_entry", "fill_exit", "fill_in", "fill_out", "fees_rs", "net_rs", "unpriced",
+            # 23 Dec (docs/181 section 2): why a leg was not priced through the order book, and the buy quote's age
+            "fill_in_why", "fill_out_why", "fill_in_age",
+            # 25 Dec (docs/193): the price on offer at the signal, and how far it had moved by the purchase
+            "trigger_bid", "trigger_ask", "trigger_quote_age", "ask_slip"]
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()

@@ -97,7 +97,29 @@ assert.deepEqual(out,zone(5,25061,{force:{verdict:"BROKE"},pressure:{}}));
 for (let i=6;i<=35;i++) zone(i,25050);
 assert.ok(zone(35,25050).items.some(t=>t.includes("30s")));
 assert.equal(zone(36,25050,{fut_age:6}).value,null);
-assert.equal(zone(37,25050).value,null);
+// docs 183 E-02 (docs 184). Until 23 Dec a single stale futures look wiped the whole record, so the next
+// fresh look read null. Now the stale look is an unobserved interval: RETENTION of each dated, completed
+// test, INVALIDATION of everything that depends on continuity. Both are asserted, with the exact value.
+{
+  const after=zone(37,25050), f=after.reactions.FUT;
+  // Retention: the 25030 hold of second 3 and the 25070 hold of second 5, with their own times.
+  assert.deepEqual([f.support.level,f.support.count,f.support.known,f.resistance.level,f.resistance.count,f.resistance.known],
+    [25030,1,36003,25070,1,36005]);
+  // Zone half-width 2 (sigma15 4). Each hold travelled more than 6 widths after a 1 s delay; price is 20 away.
+  const response=.35+.2/(1+1/45), strength=age=>Math.round(100*(.2+.25/3+response)*Math.exp(-age/900)/(1+20/12));
+  const depth=age=>1-Math.pow(.5,Math.exp(-age/900));
+  assert.equal(f.support.strength,strength(34));
+  assert.equal(f.resistance.strength,strength(32));
+  const bs=.3*depth(34), br=.3*depth(32);
+  assert.ok(Math.abs(after.quality-(bs+br))<1e-12);
+  assert.ok(Math.abs(after.value-(bs*strength(34)-br*strength(32))/(bs+br))<1e-12);
+  assert.ok(Math.abs(after.value-(-0.023427884611674457))<1e-12);
+  // Invalidation: the rolling comparison restarted (no 30 s change survives) and the gap is counted.
+  assert.ok(!after.items.some(t=>t.includes("30s")));
+  assert.equal(after.facts.record.gaps,1);
+  assert.equal(after.facts.record.watch_s,0);
+  assert.equal(after.facts.record.speed,null);
+}
 assert.equal(zone(38,25050,{fut_age:null}).value,null);
 assert.equal(zone(39,null).value,null);
 assert.equal(zone(40,25050,{blackout:{on:true}}).value,null);
@@ -109,7 +131,27 @@ for(let i=0;i<2500;i++) {
   const r=zone(i,p);
   if (r.value!==null) assert.ok(Math.abs(r.value)<=100 && r.quality>0 && r.quality<=1);
 }
-assert.ok(zone(2499,25050).value!==null);
-assert.equal(zone(2506,25050).value,null);
+{
+  // A seven-second gap. Was: the reading returned null. Now: every completed test stays with its level,
+  // the rolling inputs restart, and the reading is the same levels seven seconds older.
+  const before=zone(2499,25050), after=zone(2506,25050);
+  assert.ok(before.value!==null && after.value!==null);
+  for(const k of ["support","resistance"]) {
+    const a=before.reactions.FUT[k], b=after.reactions.FUT[k];
+    assert.deepEqual([b.id,b.level,b.count,b.failed,b.stalled,b.known,b.last],[a.id,a.level,a.count,a.failed,a.stalled,a.known,a.last]);
+    assert.ok(b.depth<=a.depth && b.depth>a.depth-.01);   // seven seconds older, nothing added or dropped
+  }
+  assert.equal(after.facts.record.gaps,before.facts.record.gaps+1);
+  assert.equal(after.facts.record.watch_s,0);
+  // An open visit can never be settled by a price seen after a stale look or after a gap.
+  for(const [stale,escape] of [[i=>zone(i,25050,{fut_age:6}),3],[()=>null,9]]) {
+    levels.reset();
+    zone(0,25050); zone(1,25050);
+    assert.equal(zone(2,25031).value,null);        // the visit to 25030 opens here
+    stale(3);
+    assert.equal(zone(escape+1,25036).value,null); // the same escape that earned 44 above earns nothing
+    assert.equal(zone(escape+1,25036).reactions.FUT.support,null);
+  }
+}
 console.log("Side Watch and independent zone checks passed, including 2,500 synthetic observations in",
             Math.round(performance.now()-start), "ms");

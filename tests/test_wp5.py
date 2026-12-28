@@ -143,7 +143,7 @@ def test_state_has_ages():
 
 def test_with_ages_empty_and_odd_blobs():
     _setup()
-    assert set(json.loads(gateway.with_ages(b"{}"))) == {"engine_age_ms", "feed_age_ms"}
+    assert set(json.loads(gateway.with_ages(b"{}"))) == {"gateway_time_s", "engine_age_ms", "feed_age_ms"}
     assert gateway.with_ages(b"not json") == b"not json"            # never corrupts a frame
 
 

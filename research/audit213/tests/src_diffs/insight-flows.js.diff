@@ -1,0 +1,9 @@
+--- before:research/ui30/agents/47_work/run/8847/apex/static/insight-flows.js
++++ now:apex/static/insight-flows.js
+@@ -293,3 +293,5 @@
+     else {
+-      badges.push({text:'Size test for the grade: sweep of visible bids · '+(sized?'met':'not met'),tone:sized?'plus':'need'});
++      badges.push({text:'Size test for the grade: '+(!sized?'bid unverified':
++        exit.verdict==='sweep'?'sweep of visible bids · met':
++        exit.verdict==='top'?'top bid covers all':'bid verified · full exit '+(exit.verdict==='short'?'short':'unknown')),tone:sized?'plus':'need'});
+       if(sized && exit.verdict!=='top' && exit.verdict!=='sweep') badges.push({text:(exit.verdict==='short'?'Depth short · ':'Depth not read · ')+

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\audit213\bridge_v\copy\research\audits\doc210\live_worker.py", line 162, in serve
+    raise RuntimeError(ring.ERROR[failure])
+RuntimeError: Worker heartbeat missing

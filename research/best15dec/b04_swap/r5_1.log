@@ -1,0 +1,41 @@
+late14_m2_x2                       L 74/228 (-5) x1.425 f18 x1.10 l18 x1.30 live x0.94 costs x1.02 nobig x1.18 fall -44 big 43/44 ref [1, 2, 0] days [1, 0, 35] PASS
+late14_m2_x3                       L 75/228 (-4) x1.461 f18 x1.15 l18 x1.26 live x0.96 costs x1.02 nobig x1.21 fall -44 big 43/44 ref [1, 2, 0] days [0, 1, 35] PASS
+late14_m2_x4                       L 77/228 (-2) x1.143 f18 x0.93 l18 x1.23 live x0.96 costs x1.00 nobig x0.95 fall -44 big 43/44 ref [0, 2, 0] days [1, 0, 35] PASS
+late14_m2_x5                       L 78/228 (-1) x1.072 f18 x0.84 l18 x1.28 live x0.97 costs x1.00 nobig x0.89 fall -44 big 43/44 ref [1, 0, 0] days [1, 0, 35] PASS
+late14_m3_x2                       L 75/228 (-4) x1.225 f18 x0.94 l18 x1.31 live x1.00 costs x1.00 nobig x1.24 fall -44 big 43/44 ref [1, 2, 0] days [1, 0, 35] PASS
+late14_m3_x3                       L 75/228 (-4) x1.339 f18 x0.99 l18 x1.36 live x1.02 costs x1.01 nobig x1.35 fall -44 big 43/44 ref [1, 2, 0] days [1, 0, 35] PASS
+late14_m3_x4                       L 77/228 (-2) x1.037 f18 x0.79 l18 x1.31 live x1.02 costs x0.99 nobig x1.05 fall -44 big 43/44 ref [0, 2, 0] days [1, 0, 35] PASS
+late14_m3_x5                       L 78/228 (-1) x0.957 f18 x0.71 l18 x1.36 live x1.04 costs x0.99 nobig x0.97 fall -44 big 43/44 ref [1, 0, 0] days [1, 0, 35] ----
+late14_m5_x2                       L 75/227 (-4) x1.592 f18 x1.22 l18 x1.31 live x1.02 costs x1.03 nobig x1.26 fall -44 big 44/44 ref [2, 1, 0] days [0, 0, 36] PASS STRICT
+late14_m5_x3                       L 75/227 (-4) x1.742 f18 x1.28 l18 x1.36 live x1.03 costs x1.04 nobig x1.39 fall -44 big 44/44 ref [2, 1, 0] days [0, 0, 36] PASS STRICT
+late14_m5_x4                       L 77/227 (-2) x1.320 f18 x1.02 l18 x1.30 live x1.04 costs x1.02 nobig x1.05 fall -44 big 44/44 ref [1, 1, 0] days [0, 0, 36] PASS STRICT
+late14_m5_x5                       L 78/227 (-1) x1.209 f18 x0.90 l18 x1.34 live x1.05 costs x1.01 nobig x0.97 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] PASS
+late14_m7_x2                       L 77/227 (-2) x1.070 f18 x1.06 l18 x1.01 live x0.97 costs x1.00 nobig x1.08 fall -44 big 43/44 ref [2, 0, 0] days [0, 0, 36] PASS
+late14_m7_x3                       L 77/227 (-2) x1.154 f18 x1.10 l18 x1.05 live x0.98 costs x1.01 nobig x1.16 fall -44 big 43/44 ref [2, 0, 0] days [0, 0, 36] PASS
+late14_m7_x4                       L 79/227 (+0) x0.875 f18 x0.87 l18 x1.00 live x0.99 costs x0.99 nobig x0.87 fall -44 big 43/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14_m7_x5                       L 79/227 (+0) x0.927 f18 x0.90 l18 x1.02 live x1.00 costs x0.99 nobig x0.94 fall -44 big 43/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14_m10_x2                      L 77/227 (-2) x1.059 f18 x1.05 l18 x1.00 live x0.98 costs x1.00 nobig x1.06 fall -44 big 43/44 ref [2, 0, 0] days [0, 0, 36] PASS
+late14_m10_x3                      L 77/227 (-2) x1.118 f18 x1.09 l18 x1.03 live x0.98 costs x1.00 nobig x1.12 fall -44 big 43/44 ref [2, 0, 0] days [0, 0, 36] PASS
+late14_m10_x4                      L 79/227 (+0) x0.839 f18 x0.86 l18 x0.98 live x0.98 costs x0.98 nobig x0.84 fall -44 big 43/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14_m10_x5                      L 79/227 (+0) x0.867 f18 x0.87 l18 x0.99 live x0.99 costs x0.98 nobig x0.88 fall -44 big 43/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m2_x2                     L 78/227 (-1) x0.948 f18 x0.97 l18 x0.98 live x0.96 costs x0.99 nobig x1.00 fall -44 big 44/44 ref [0, 1, 0] days [0, 0, 36] ----
+late14.5_m2_x3                     L 78/227 (-1) x0.992 f18 x0.97 l18 x1.02 live x0.97 costs x1.00 nobig x1.04 fall -44 big 44/44 ref [0, 1, 0] days [0, 0, 36] ----
+late14.5_m2_x4                     L 79/227 (+0) x0.957 f18 x0.98 l18 x0.97 live x0.98 costs x0.99 nobig x1.01 fall -44 big 44/44 ref [0, 1, 0] days [0, 0, 36] ----
+late14.5_m2_x5                     L 79/227 (+0) x1.001 f18 x1.00 l18 x0.99 live x0.99 costs x1.00 nobig x1.05 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m3_x2                     L 78/227 (-1) x0.789 f18 x0.81 l18 x0.98 live x0.96 costs x0.98 nobig x1.00 fall -44 big 44/44 ref [0, 1, 0] days [0, 0, 36] ----
+late14.5_m3_x3                     L 78/227 (-1) x0.825 f18 x0.81 l18 x1.02 live x0.97 costs x0.98 nobig x1.04 fall -44 big 44/44 ref [0, 1, 0] days [0, 0, 36] ----
+late14.5_m3_x4                     L 79/227 (+0) x0.796 f18 x0.82 l18 x0.97 live x0.98 costs x0.98 nobig x1.01 fall -44 big 44/44 ref [0, 1, 0] days [0, 0, 36] ----
+late14.5_m3_x5                     L 79/227 (+0) x0.832 f18 x0.84 l18 x0.99 live x0.99 costs x0.98 nobig x1.05 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m5_x2                     L 78/227 (-1) x0.996 f18 x1.02 l18 x0.98 live x0.96 costs x1.00 nobig x1.00 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m5_x3                     L 78/227 (-1) x1.041 f18 x1.02 l18 x1.02 live x0.97 costs x1.00 nobig x1.04 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] PASS
+late14.5_m5_x4                     L 79/227 (+0) x1.005 f18 x1.03 l18 x0.97 live x0.98 costs x1.00 nobig x1.01 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m5_x5                     L 79/227 (+0) x1.050 f18 x1.05 l18 x0.99 live x0.99 costs x1.00 nobig x1.05 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m7_x2                     L 78/227 (-1) x0.999 f18 x1.02 l18 x0.98 live x0.96 costs x1.00 nobig x1.00 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m7_x3                     L 78/227 (-1) x1.041 f18 x1.02 l18 x1.02 live x0.97 costs x1.00 nobig x1.04 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] PASS
+late14.5_m7_x4                     L 79/227 (+0) x1.005 f18 x1.03 l18 x0.97 live x0.98 costs x1.00 nobig x1.01 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m7_x5                     L 79/227 (+0) x1.050 f18 x1.05 l18 x0.99 live x0.99 costs x1.00 nobig x1.05 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m10_x2                    L 78/227 (-1) x1.043 f18 x1.03 l18 x1.00 live x0.98 costs x1.00 nobig x1.05 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] PASS
+late14.5_m10_x3                    L 78/227 (-1) x1.064 f18 x1.03 l18 x1.03 live x0.98 costs x1.00 nobig x1.07 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] PASS
+late14.5_m10_x4                    L 79/227 (+0) x1.013 f18 x1.03 l18 x0.98 live x0.98 costs x1.00 nobig x1.02 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+late14.5_m10_x5                    L 79/227 (+0) x1.037 f18 x1.04 l18 x0.99 live x0.99 costs x1.00 nobig x1.04 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+secs 42 of 40

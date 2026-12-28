@@ -1,0 +1,101 @@
+﻿day,account,n,mode,issue
+2026-10-19,conductor,2,depth,insufficient sell levels
+2026-10-19,audit_with_leader,2,depth,insufficient sell levels
+2026-10-21,conductor,5,depth,depth top mismatch buy
+2026-10-22,audit_pair,4,depth,depth top mismatch sell
+2026-10-22,audit_trio,4,depth,depth top mismatch sell
+2026-10-22,audit_with_leader,6,depth,depth top mismatch sell
+2026-10-23,conductor,3,depth,depth top mismatch buy
+2026-10-23,audit_pair,3,depth,depth top mismatch buy
+2026-10-23,audit_trio,3,depth,depth top mismatch buy
+2026-10-23,audit_with_leader,3,depth,depth top mismatch buy
+2026-10-23,audit_reclaim,3,depth,depth top mismatch buy
+2026-10-23,audit_confirm,3,depth,depth top mismatch buy
+2026-10-26,audit_reclaim,3,depth,missing buy depth
+2026-10-26,audit_confirm,3,depth,missing buy depth
+2026-10-26,reclaim,1,depth,missing buy depth
+2026-10-26,confirmed,1,depth,missing buy depth
+2026-10-27,conductor,13,depth,insufficient buy levels
+2026-10-27,audit_with_leader,15,depth,insufficient buy levels
+2026-10-28,conductor,7,depth,depth top mismatch buy
+2026-10-28,audit_pair,7,depth,depth top mismatch buy
+2026-10-28,audit_trio,7,depth,depth top mismatch buy
+2026-10-28,audit_with_leader,9,depth,depth top mismatch buy
+2026-10-28,audit_reclaim,8,depth,depth top mismatch buy
+2026-10-28,audit_confirm,8,depth,depth top mismatch buy
+2026-10-29,audit_reclaim,3,depth,missing buy depth
+2026-10-29,reclaim,1,depth,missing buy depth
+2026-11-02,audit_reclaim,4,depth,insufficient buy levels
+2026-11-03,conductor,2,depth,missing buy depth
+2026-11-03,audit_with_leader,2,depth,missing buy depth
+2026-11-03,audit_reclaim,7,depth,insufficient buy levels
+2026-11-03,reclaim,6,depth,insufficient buy levels
+2026-11-03,confirmed,3,depth,insufficient buy levels
+2026-11-06,audit_pair,2,depth,depth top mismatch sell
+2026-11-06,audit_trio,2,depth,depth top mismatch sell
+2026-11-06,audit_with_leader,2,depth,depth top mismatch sell
+2026-11-06,audit_reclaim,6,depth,missing buy depth
+2026-11-06,audit_confirm,2,depth,depth top mismatch sell
+2026-11-06,reclaim,4,depth,missing buy depth
+2026-11-06,confirmed,4,depth,missing buy depth
+2026-11-09,conductor,7,depth,missing buy depth
+2026-11-09,audit_with_leader,10,depth,missing buy depth
+2026-11-12,conductor,5,depth,depth top mismatch buy
+2026-11-12,audit_with_leader,3,depth,depth top mismatch buy
+2026-11-19,audit_trio,4,depth,missing buy depth
+2026-11-19,audit_reclaim,4,depth,missing buy depth
+2026-11-19,audit_confirm,4,depth,missing buy depth
+2026-11-19,reclaim,3,depth,missing buy depth
+2026-11-20,audit_reclaim,7,depth,missing buy depth
+2026-11-20,reclaim,3,depth,missing buy depth
+2026-11-23,conductor,6,depth,depth top mismatch buy
+2026-11-23,audit_pair,4,depth,depth top mismatch buy
+2026-11-23,audit_trio,4,depth,depth top mismatch buy
+2026-11-23,audit_with_leader,18,depth,depth top mismatch sell
+2026-11-23,audit_reclaim,4,depth,depth top mismatch buy
+2026-11-23,audit_confirm,4,depth,depth top mismatch buy
+2026-11-25,audit_reclaim,4,depth,missing buy depth
+2026-11-25,audit_confirm,4,depth,missing buy depth
+2026-11-25,reclaim,2,depth,missing buy depth
+2026-11-25,confirmed,1,depth,missing buy depth
+2026-11-26,audit_pair,4,depth,missing buy depth
+2026-11-26,audit_trio,4,depth,missing buy depth
+2026-11-26,audit_with_leader,4,depth,missing buy depth
+2026-11-26,audit_reclaim,6,depth,missing buy depth
+2026-11-26,audit_confirm,5,depth,missing buy depth
+2026-11-26,reclaim,6,depth,missing buy depth
+2026-11-26,confirmed,3,depth,missing buy depth
+2026-11-30,audit_trio,2,depth,missing buy depth
+2026-11-30,audit_reclaim,6,depth,missing buy depth
+2026-11-30,audit_confirm,4,depth,missing buy depth
+2026-11-30,reclaim,5,depth,missing buy depth
+2026-11-30,confirmed,3,depth,missing buy depth
+2026-12-01,conductor,1,depth,insufficient sell levels
+2026-12-01,audit_with_leader,1,depth,insufficient sell levels
+2026-12-03,conductor,1,depth,missing buy depth
+2026-12-03,audit_pair,1,depth,missing buy depth
+2026-12-03,audit_trio,1,depth,missing buy depth
+2026-12-03,audit_with_leader,1,depth,missing buy depth
+2026-12-03,audit_reclaim,1,depth,missing buy depth
+2026-12-03,audit_confirm,1,depth,missing buy depth
+2026-12-08,conductor,7,depth,insufficient buy levels
+2026-12-08,audit_pair,4,depth,insufficient buy levels
+2026-12-08,audit_trio,4,depth,insufficient buy levels
+2026-12-08,audit_with_leader,13,depth,insufficient buy levels
+2026-12-08,audit_reclaim,5,depth,insufficient sell levels
+2026-12-08,audit_confirm,5,depth,insufficient buy levels
+2026-12-08,reclaim,2,depth,missing buy depth
+2026-12-11,conductor,2,depth,depth top mismatch sell
+2026-12-11,audit_pair,2,depth,depth top mismatch sell
+2026-12-11,audit_trio,2,depth,depth top mismatch sell
+2026-12-11,audit_with_leader,2,depth,depth top mismatch sell
+2026-12-11,audit_reclaim,2,depth,depth top mismatch sell
+2026-12-11,audit_confirm,2,depth,depth top mismatch sell
+2026-12-11,reclaim,1,depth,missing buy depth
+2026-12-14,audit_trio,5,depth,depth top mismatch sell
+2026-12-14,audit_reclaim,6,depth,depth top mismatch sell
+2026-12-14,audit_confirm,6,depth,depth top mismatch sell
+2026-12-18,audit_trio,4,depth,missing buy depth
+2026-12-18,audit_reclaim,7,depth,missing buy depth
+2026-12-18,audit_confirm,5,depth,missing buy depth
+2026-12-18,reclaim,5,depth,missing buy depth

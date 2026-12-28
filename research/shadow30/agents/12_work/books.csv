@@ -1,0 +1,10 @@
+book,main_cause,verdict,change,evidence
+n01_absorb,entry side wrong from the start: 19 of 36 losers never rose 1 %,TOO FEW,none,"49 trades 25 days; -1.34 % before costs, -1.85 % after; worse than n01_ctl_price on 19 of 25 shared days (gap -1.09, range -2.41 to +0.38)"
+n01_release,chance; about zero before costs,TOO FEW,none,"23 trades 16 days; +0.15 % before costs, -0.36 % after"
+n01_ctl_price,costs on 59 trades a day; signal worth nothing,KEEP,none; comparison for n01_absorb and n01_release,"1762 trades; -0.25 % before costs, -0.77 % after; two years of one-second futures: -0.14 points in 1 min"
+n01_ctl_flow,costs; signal gone after one minute,KEEP,none; comparison for n01_absorb and n01_release,"575 trades; 0.00 % before costs, -0.53 % after"
+n02_relax,costs; does not beat the plain fade,RETIRE,stop it together with n02_ctl_mr; conductor_f6 needs it and Summit-type shadows count its trades,"479 trades; +0.04 % before costs, -0.47 % after; 1317 rebuilt signals: option -0.26 % in 1 min, -0.50 % in 5 min"
+n02_ctl_mr,costs on 65 trades a day,RETIRE,no job left once n02_relax stops; conductor_f4 needs it and Summit-type shadows count its trades,"1957 trades; +0.16 % before costs, -0.37 % after; two years: -0.22 points in 1 min, -0.49 % an option trade"
+n06_lead,small real push in the first minute then nothing; held past it,TOO FEW,none now; keep recording. Lead: sell after 1 minute,"81 trades 23 days; -0.71 % after costs; sold after 1 min +0.05 % (random -0.70 %), early days -0.69 %"
+n06_ctl_breadth,costs on 73 trades a day; the option has already moved,KEEP,none; comparison for n06_lead and s03_recruit,"2180 trades; -0.22 % before costs, -0.75 % after; future +1.0 point in the next minute, option +0.01 %"
+n01_ctl_price_ind,copy of n01_ctl_price,RETIRE,stop it; Summit-type shadows count its trades,"1758 of 1770 trades identical; -0.75 % after costs"

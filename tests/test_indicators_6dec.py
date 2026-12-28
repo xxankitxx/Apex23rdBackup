@@ -69,6 +69,46 @@ def make_book(seed=7, nb=IND.NB):
     return B, L
 
 
+def test_dashboard_prior_padding_cannot_move_today_into_future():
+    book, _ = make_book(nb=67)
+    def view():
+        c, d0, pri, sg = book.cols()
+        return IP._clean(IP.build_view(c, d0, pri, sg, book.day, book.nb, {}))
+    expected = view()
+    book.prior = [(d, *(np.pad(a, (0, IP.avwap.NBAR - IND.NB),
+                               constant_values=0 if j == 3 else np.nan)
+                        for j, a in enumerate(cols))) for d, *cols in book.prior]
+    v = view()
+    assert len(v["hist"]["bull"]) == v["nb"] == 67
+    assert v["phase"] and len(v["phase"]["scores"]) == 5
+    assert v["t"] == "10:22" and all((r["since"] or "") <= v["t"] for r in v["rows"])
+    for key in ("rows", "count", "breaches", "setups", "phase", "hist"):
+        assert v[key] == expected[key]
+    # A real later close must survive, without filling the gap before it.
+    book.prior[-1][3][IND.NB + 1] = 24500
+    c, d0, pri, sg = book.cols()
+    assert d0 == 2 * IND.NB + 2 and c["c"][d0-1] == 24500 and np.isnan(c["c"][d0-2])
+    assert len(c["day"]) == len(c["c"]) == d0 + book.nb
+    with pytest.raises(ValueError, match="timestamps"):
+        IP.build_view(c, d0, pri, sg, book.day, book.nb - 1, {})
+    c["day"] = c["day"][:-1]
+    with pytest.raises(ValueError, match="Indicator column day"):
+        IND.make_table(c, d0, pri, sg)
+
+
+def test_dashboard_late_minute_uses_live_capacity_without_reusing_old_options():
+    panel = IP.Panel("2026-01-05", prior=[], spawn=False)
+    b = IP.avwap.NBAR - 1
+    start = panel.t_open + 60 * b
+    panel.tick(start)
+    for off in range(60):
+        panel.second(start + off, 24500, 100 + off, 100, 100)
+    old = type("Stale", (), {"i": b * 60 - 1})()
+    assert panel.tick(start + 60, old) == b
+    assert panel.book.nb == b + 1 and panel.book.rows[b]["c"] == 24500
+    assert panel.book.oim[b] is None
+
+
 @pytest.fixture(scope="module")
 def book():
     return make_book()

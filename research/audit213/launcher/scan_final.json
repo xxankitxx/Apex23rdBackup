@@ -1,0 +1,411 @@
+{
+ "python": "C:\\Users\\Ankit Madhogaria\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+ "total_s": 93.6,
+ "files": 26418,
+ "chars": 1554177168,
+ "hits_s": 62.1,
+ "leak_files": [],
+ "top": {
+  "research": [
+   19313,
+   924727684,
+   40.6
+  ],
+  "graphify-out": [
+   5875,
+   513259159,
+   13.1
+  ],
+  "docs": [
+   310,
+   99265715,
+   7.4
+  ],
+  "apex": [
+   482,
+   12328654,
+   0.7
+  ],
+  "tests": [
+   293,
+   2496613,
+   0.1
+  ],
+  ".": [
+   28,
+   833731,
+   0.1
+  ],
+  "agent-skills": [
+   77,
+   744081,
+   0.1
+  ],
+  ".claude": [
+   21,
+   209811,
+   0.0
+  ],
+  "tmp": [
+   10,
+   146060,
+   0.0
+  ],
+  "reviews": [
+   3,
+   87199,
+   0.0
+  ],
+  "output": [
+   1,
+   50811,
+   0.0
+  ],
+  ".venv": [
+   4,
+   27348,
+   0.0
+  ],
+  ".pytest_cache": [
+   1,
+   302,
+   0.0
+  ]
+ },
+ "sub": {
+  "research/ui30/break": [
+   9929,
+   390049392,
+   19.5
+  ],
+  "graphify-out/cache/ast": [
+   5616,
+   148307841,
+   4.0
+  ],
+  "graphify-out": [
+   9,
+   129578374,
+   3.5
+  ],
+  "graphify-out/2026-12-26": [
+   5,
+   119765468,
+   2.4
+  ],
+  "docs": [
+   231,
+   97610025,
+   7.3
+  ],
+  "research/ui30/doc195": [
+   1569,
+   79801534,
+   3.3
+  ],
+  "research/live24dec/agents": [
+   238,
+   56601622,
+   1.4
+  ],
+  "research/loss30/agents": [
+   571,
+   36947573,
+   1.0
+  ],
+  "research/books25dec": [
+   8,
+   33787034,
+   2.3
+  ],
+  "research/books25dec/agents": [
+   350,
+   31058027,
+   0.8
+  ],
+  "graphify-out/2026-12-24": [
+   5,
+   28824222,
+   0.7
+  ],
+  "graphify-out/2026-12-23": [
+   5,
+   24689550,
+   0.8
+  ],
+  "research/ui30/build": [
+   824,
+   23611911,
+   1.2
+  ],
+  "research/shadow30/agents": [
+   474,
+   21064705,
+   0.9
+  ],
+  "research/audit213/tests": [
+   884,
+   15057372,
+   0.9
+  ],
+  "graphify-out/2026-12-17": [
+   5,
+   12635688,
+   0.4
+  ],
+  "graphify-out/2026-12-16": [
+   5,
+   12521741,
+   0.4
+  ],
+  "graphify-out/2026-12-15": [
+   5,
+   12314953,
+   0.3
+  ],
+  "graphify-out/2026-12-13": [
+   5,
+   10687789,
+   0.3
+  ],
+  "graphify-out/2026-12-14": [
+   5,
+   10686531,
+   0.3
+  ],
+  "research/ui30/agents": [
+   297,
+   10577600,
+   0.4
+  ],
+  "research/audit213/score_v": [
+   379,
+   9039955,
+   0.7
+  ],
+  "research/rule3_15dec/a03_loss_kind": [
+   22,
+   8524393,
+   0.2
+  ],
+  "research/audits/doc150": [
+   30,
+   7465479,
+   0.7
+  ],
+  "research/rule3_15dec/a09_across": [
+   25,
+   7440228,
+   0.2
+  ],
+  "research/audits/doc113_results": [
+   9,
+   6899411,
+   0.2
+  ],
+  "research/ui30/doc194": [
+   227,
+   6740595,
+   0.3
+  ],
+  "research/live23dec": [
+   25,
+   6724055,
+   0.2
+  ],
+  "research/audits/doc111_results": [
+   6,
+   6505020,
+   0.2
+  ],
+  "apex/graphify-out/cache": [
+   180,
+   6481448,
+   0.2
+  ],
+  "research/ui30/check197": [
+   134,
+   6142640,
+   0.3
+  ],
+  "research/audits/doc105_results": [
+   11,
+   6131510,
+   0.2
+  ],
+  "research/audits/doc149": [
+   40,
+   5883722,
+   0.6
+  ],
+  "research/ui30/check": [
+   164,
+   5355520,
+   0.2
+  ],
+  "research/audits/doc115_results": [
+   3,
+   5172109,
+   0.1
+  ],
+  "research/choose15dec/a05_slot_twins": [
+   14,
+   4742158,
+   0.1
+  ],
+  "research/best15dec": [
+   44,
+   4534877,
+   0.1
+  ],
+  "research/conductors13dec/a03_pairs": [
+   4,
+   3857962,
+   0.1
+  ],
+  "research/dynpool15dec": [
+   8,
+   3648403,
+   0.1
+  ],
+  "research/rule3_15dec/a10_audit": [
+   25,
+   3611506,
+   0.1
+  ]
+ },
+ "venv_files": [
+  ".venv/pyvenv.cfg",
+  ".venv/Scripts/activate.bat",
+  ".venv/Scripts/Activate.ps1",
+  ".venv/Scripts/deactivate.bat"
+ ],
+ "venv_count": 4,
+ "biggest": [
+  [
+   117457522,
+   "graphify-out/graph.json",
+   3.02
+  ],
+  [
+   117410393,
+   "graphify-out/2026-12-26/graph.json",
+   2.29
+  ],
+  [
+   35940969,
+   "docs/194_ALL_RECORDED_TRADES_25DEC.csv",
+   2.76
+  ],
+  [
+   33999045,
+   "docs/195B_QUOTE_PATH_AUDIT_25DEC.csv",
+   2.36
+  ],
+  [
+   28043863,
+   "graphify-out/2026-12-24/graph.json",
+   0.66
+  ],
+  [
+   25568384,
+   "research/books25dec/agents/07_work/tr.csv",
+   0.64
+  ],
+  [
+   24039513,
+   "graphify-out/2026-12-23/graph.json",
+   0.72
+  ],
+  [
+   19828075,
+   "research/books25dec/trades_tape.csv",
+   1.38
+  ],
+  [
+   15773838,
+   "research/ui30/doc195/01_work/all_trades.csv",
+   0.79
+  ],
+  [
+   13942412,
+   "research/books25dec/trades.csv",
+   0.95
+  ],
+  [
+   12192584,
+   "graphify-out/2026-12-17/graph.json",
+   0.38
+  ],
+  [
+   12079654,
+   "graphify-out/2026-12-16/graph.json",
+   0.4
+  ],
+  [
+   11883281,
+   "graphify-out/2026-12-15/graph.json",
+   0.31
+  ],
+  [
+   11290263,
+   "docs/195A_RECORDED_LEVELS_25DEC.csv",
+   0.91
+  ],
+  [
+   11213835,
+   "research/loss30/agents/18_work/rules.csv",
+   0.28
+  ],
+  [
+   10325797,
+   "graphify-out/2026-12-13/graph.json",
+   0.28
+  ],
+  [
+   10325163,
+   "graphify-out/2026-12-14/graph.json",
+   0.27
+  ],
+  [
+   7453739,
+   "research/rule3_15dec/a03_loss_kind/describe_books.json",
+   0.18
+  ],
+  [
+   6699475,
+   "research/ui30/doc195/23_work/x_slim.csv",
+   0.42
+  ],
+  [
+   6490026,
+   "graphify-out/.graphify_partition_cache.json",
+   0.13
+  ],
+  [
+   6173117,
+   "research/live23dec/wf_cache.json",
+   0.15
+  ],
+  [
+   5170757,
+   "research/live24dec/agents/04_work/idx_p2.json",
+   0.1
+  ],
+  [
+   4450035,
+   "research/loss30/agents/24_work/rules.csv",
+   0.11
+  ],
+  [
+   3841674,
+   "research/conductors13dec/a03_pairs/result.json",
+   0.08
+  ],
+  [
+   3525073,
+   "research/audits/doc150/results/comparison.html",
+   0.32
+  ]
+ ]
+}

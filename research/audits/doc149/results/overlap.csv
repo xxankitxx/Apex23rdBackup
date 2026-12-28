@@ -1,0 +1,6 @@
+﻿baseline,challenger,days,shared,lost_winners,avoided_losses,new,wins_missed,losses_saved,new_net,shared_change,gain
+conductor,audit_pair,41,74,100,63,80,2237732.1,1051747.76,-120781.99,39427.72,-1267338.61
+conductor,audit_trio,41,70,102,65,102,2255740.9,1078812.63,-153573.49,35356.43,-1295145.32
+audit_pair,audit_trio,41,147,3,4,25,29422.98,46371.33,-40519.72,-4235.34,-27806.71
+audit_trio,audit_confirm,41,158,5,9,102,47139.44,82729.69,33213.44,-9752.3,59051.39
+audit_trio,audit_reclaim,41,149,9,14,187,99651.04,130620.08,-118586.23,-45512.69,-133129.88

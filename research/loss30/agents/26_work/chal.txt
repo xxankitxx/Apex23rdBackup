@@ -1,0 +1,25 @@
+SAME_WIDE_LR 95 {'losing_days': 12, 'days': 20, 'lost': 186, 'trades': 332, 'avg': 0.56, 'day': 19.77, 'no_best': 0.22} same-exit avg 0.14 pair day 3.34 gain (16.43, -14.2, 55.89) Pullback day 1.89
+SAME_WIDE_LR 96 {'losing_days': 10, 'days': 20, 'lost': 151, 'trades': 269, 'avg': 0.95, 'day': 23.13, 'no_best': 8.92} same-exit avg 0.47 pair day 3.34 gain (19.79, -10.86, 55.36) Pullback day 1.89
+SAME_WIDE_LR 97 {'losing_days': 10, 'days': 20, 'lost': 112, 'trades': 204, 'avg': 0.65, 'day': 7.47, 'no_best': 1.1} same-exit avg 0.51 pair day 3.34 gain (4.13, -9.25, 19.92) Pullback day 1.89
+SAME_WIDE_LR 98 {'losing_days': 10, 'days': 20, 'lost': 77, 'trades': 149, 'avg': 1.01, 'day': 6.33, 'no_best': 2.16} same-exit avg 0.57 pair day 3.34 gain (2.99, -7.62, 15.43) Pullback day 1.89
+SAME_WIDE_LR 99 {'losing_days': 7, 'days': 20, 'lost': 39, 'trades': 77, 'avg': 2.26, 'day': 11.17, 'no_best': 4.94} same-exit avg -0.18 pair day 3.34 gain (7.82, -6.47, 24.31) Pullback day 1.89
+  days {'2026-11-27': 10.6, '2026-11-30': 51.1, '2026-12-01': 69.6, '2026-12-02': 0.0, '2026-12-03': 4.9, '2026-12-04': -9.7, '2026-12-07': 3.0, '2026-12-08': 85.7, '2026-12-09': -12.8, '2026-12-10': 2.1, '2026-12-11': 23.4, '2026-12-14': -6.8, '2026-12-15': -5.9, '2026-12-16': -12.4, '2026-12-17': -0.2, '2026-12-18': 0.7, '2026-12-21': -33.4, '2026-12-22': -30.7, '2026-12-23': -11.4, '2026-12-24': -1.2}
+  without best 2 / 5 trades 0.07 -0.72 by book 149 {'p05_adaptive': 18, 's03_recruit': 12, 'n06_ctl_breadth': 10, 'n02_ctl_mr': 10, 'p02_top1': 10, 'adv_expand': 9}
+SAME_NARROW_LR 95 {'losing_days': 14, 'days': 29, 'lost': 152, 'trades': 265, 'avg': 0.08, 'day': -1.8, 'no_best': -4.33} same-exit avg 0.18 pair day 9.72 gain (-11.52, -19.47, -3.99) Pullback day 7.95
+SAME_NARROW_LR 96 {'losing_days': 12, 'days': 29, 'lost': 126, 'trades': 217, 'avg': 0.29, 'day': -0.41, 'no_best': -2.44} same-exit avg 0.72 pair day 9.72 gain (-10.13, -17.8, -2.64) Pullback day 7.95
+SAME_NARROW_LR 97 {'losing_days': 7, 'days': 29, 'lost': 91, 'trades': 174, 'avg': 1.07, 'day': 4.43, 'no_best': 2.17} same-exit avg 0.96 pair day 9.72 gain (-5.29, -13.53, 2.99) Pullback day 7.95
+SAME_NARROW_LR 98 {'losing_days': 7, 'days': 29, 'lost': 67, 'trades': 131, 'avg': 1.56, 'day': 7.16, 'no_best': 2.98} same-exit avg 0.88 pair day 9.72 gain (-2.56, -12.8, 8.41) Pullback day 7.95
+SAME_NARROW_LR 99 {'losing_days': 6, 'days': 29, 'lost': 43, 'trades': 81, 'avg': 0.13, 'day': -0.41, 'no_best': -1.94} same-exit avg 0.47 pair day 9.72 gain (-10.13, -18.3, -2.62) Pullback day 7.95
+SAME_LEAVEOUT_LR 95 {'losing_days': 17, 'days': 31, 'lost': 310, 'trades': 512, 'avg': -0.61, 'day': -7.48, 'no_best': -10.49} same-exit avg -1.79 pair day 8.52 gain (-16.0, -26.77, -5.08) Pullback day 7.58
+SAME_LEAVEOUT_LR 96 {'losing_days': 21, 'days': 31, 'lost': 265, 'trades': 434, 'avg': -0.9, 'day': -9.9, 'no_best': -12.71} same-exit avg -1.68 pair day 8.52 gain (-18.42, -28.46, -8.02) Pullback day 7.58
+SAME_LEAVEOUT_LR 97 {'losing_days': 20, 'days': 31, 'lost': 210, 'trades': 350, 'avg': -0.57, 'day': -6.03, 'no_best': -8.36} same-exit avg -1.66 pair day 8.52 gain (-14.55, -24.1, -4.93) Pullback day 7.58
+SAME_LEAVEOUT_LR 98 {'losing_days': 15, 'days': 31, 'lost': 133, 'trades': 246, 'avg': -0.06, 'day': -1.13, 'no_best': -3.28} same-exit avg -0.13 pair day 8.52 gain (-9.65, -18.11, -1.57) Pullback day 7.58
+SAME_LEAVEOUT_LR 99 {'losing_days': 15, 'days': 31, 'lost': 75, 'trades': 135, 'avg': -0.93, 'day': -4.33, 'no_best': -5.22} same-exit avg -0.19 pair day 8.52 gain (-12.85, -19.82, -6.61) Pullback day 7.58
+SAME_WIDE_GB 95 {'losing_days': 10, 'days': 20, 'lost': 186, 'trades': 353, 'avg': 0.13, 'day': 13.32, 'no_best': -9.04} same-exit avg -0.93 pair day 3.34 gain (9.98, -17.54, 53.91) Pullback day 1.89
+SAME_WIDE_GB 96 {'losing_days': 8, 'days': 20, 'lost': 151, 'trades': 285, 'avg': -0.06, 'day': 0.64, 'no_best': -7.05} same-exit avg -0.28 pair day 3.34 gain (-2.71, -15.38, 12.72) Pullback day 1.89
+SAME_WIDE_GB 97 {'losing_days': 8, 'days': 20, 'lost': 130, 'trades': 228, 'avg': -0.65, 'day': -2.74, 'no_best': -11.06} same-exit avg -0.96 pair day 3.34 gain (-6.08, -20.39, 11.03) Pullback day 1.89
+SAME_WIDE_GB 98 {'losing_days': 7, 'days': 20, 'lost': 105, 'trades': 188, 'avg': -0.55, 'day': -3.56, 'no_best': -7.1} same-exit avg -0.81 pair day 3.34 gain (-6.9, -16.02, 2.31) Pullback day 1.89
+SAME_WIDE_GB 99 {'losing_days': 6, 'days': 20, 'lost': 81, 'trades': 143, 'avg': -0.4, 'day': -1.93, 'no_best': -4.66} same-exit avg -0.3 pair day 3.34 gain (-5.28, -13.11, 2.64) Pullback day 1.89
+found: best day 9.43 best trade 1.14 middle of 32 settings [-16.46  -0.28]
+150 shuffles: best day [11.82 43.63] as good 0.613 | best trade [0.91 1.88] as good 0.293 | middle setting trade -0.36 as good 0.18
+[waited 0 s, ran 24 s, 505 MB]

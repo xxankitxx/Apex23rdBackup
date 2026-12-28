@@ -1,0 +1,8 @@
+signals 692 no contract on tape 3
+f20_10 last30 trades 314 lost 198 losing days 22 avg -0.91 (-1.86 to +0.16) random same day -0.62 odd/even -0.36 -1.39 day -10.58 without best day -13.89 expiry -1.13 n=95, other -0.81 without best2 -1.09
+f20_10 early16 trades 172 lost 114 losing days 11 avg -1.62 (-3.28 to +0.14) random same day +0.03 odd/even -0.77 -2.61 day -15.23 without best day -20.18 expiry -1.75 n=55, other -1.57 without best2 -1.95
+f10_7 last30 trades 373 lost 233 losing days 21 avg -1.17 (-1.97 to -0.37) random same day -0.55 odd/even -0.72 -1.62 day -12.72 without best day -15.65 expiry -1.80 n=95, other -0.96 without best2 -1.26
+f10_7 early16 trades 212 lost 137 losing days 11 avg -1.61 (-2.39 to -0.74) random same day -0.62 odd/even -1.53 -1.69 day -19.56 without best day -22.52 expiry -2.78 n=55, other -1.19 without best2 -1.75
+ftrail last30 trades 353 lost 223 losing days 22 avg -1.41 (-2.17 to -0.59) random same day -0.74 odd/even -0.58 -2.19 day -15.45 without best day -18.03 expiry -1.72 n=91, other -1.30 without best2 -1.69
+ftrail early16 trades 200 lost 129 losing days 13 avg -2.06 (-2.90 to -0.99) random same day -0.69 odd/even -2.04 -2.07 day -22.01 without best day -26.04 expiry -3.67 n=54, other -1.46 without best2 -2.48
+[waited 28 s, ran 47 s, 119 MB]

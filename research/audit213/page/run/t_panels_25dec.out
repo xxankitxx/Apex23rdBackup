@@ -1,0 +1,13 @@
+ok a pause keeps the picture of the same trade, hands nothing to the score, and does not count as a new fill
+ok after the sale the picture stays as that trade; the next purchase takes it away
+ok one failed poll drops nothing; a card over 12 s old is not scored
+ok the dial works for the pair: the counted share while held, else the book's own record
+ok voice: no HOLD verdict; near only from the live card
+ok one remark: at most one change a minute, a warning too; then the warning first; never another trade's after a sale
+ok held strip: the same fill keeps its figures, another fill does not, flat says so
+ok session folds: a late answer of the observer changes nothing for ten seconds; then the picture is dated, never emptied
+ok session folds: a short pause changes nothing, a long one dates them by itself
+ok session folds: another trade empties them at once, except the two that do not depend on it; another day empties all
+ok session folds: one opened during the wait shows the dated snapshot, and an inexact one adds no line
+ok no owned file hides on a pause
+12 passed

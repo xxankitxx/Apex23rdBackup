@@ -80,14 +80,20 @@ def taylor(g, dF, dsig, dt_years):
             + g["vanna"] * dF * dsig + 0.5 * g["vomma"] * dsig * dsig + g["charm"] * dF * dt_years)
 
 
+def _price_delta_s(F, K, sT, is_call):
+    """Share d1 and erfc during inversion, retaining the price's multiply order."""
+    d1 = (math.log(F / K) + 0.5 * sT * sT) / sT
+    tail = math.erfc(-d1 / _SQ2)
+    call = F * 0.5 * tail - K * 0.5 * math.erfc(-(d1 - sT) / _SQ2)
+    if is_call:
+        return call, 0.5 * tail
+    return call - (F - K), 0.5 * tail - 1.0
+
+
 def price_s(F, K, T, sig, is_call):
     """Scalar Black-76 price (math.erfc; for hot loops)."""
-    T = max(T, T_MIN)
-    sig = max(sig, 1e-4)
-    sT = sig * math.sqrt(T)
-    d1 = (math.log(F / K) + 0.5 * sT * sT) / sT
-    call = F * 0.5 * math.erfc(-d1 / _SQ2) - K * 0.5 * math.erfc(-(d1 - sT) / _SQ2)
-    return call if is_call else call - (F - K)
+    sT = max(sig, 1e-4) * math.sqrt(max(T, T_MIN))
+    return _price_delta_s(F, K, sT, is_call)[0]
 
 
 def delta_s(F, K, T, sig, is_call):
@@ -103,12 +109,14 @@ def forward_for_premium(target, K, T, sig, is_call, F_lo, F_hi, iters=60):
     Newton on delta inside the bracket [F_lo, F_hi], bisection whenever a Newton step leaves it.
     Returns NaN when the target is outside [price(F_lo), price(F_hi)]. Scalar inputs."""
     lo, hi = float(F_lo), float(F_hi)
-    p_lo, p_hi = price_s(lo, K, T, sig, is_call), price_s(hi, K, T, sig, is_call)
+    sT = max(sig, 1e-4) * math.sqrt(max(T, T_MIN))
+    p_lo, _ = _price_delta_s(lo, K, sT, is_call)
+    p_hi, _ = _price_delta_s(hi, K, sT, is_call)
     if not (min(p_lo, p_hi) <= target <= max(p_lo, p_hi)):
         return float("nan")
     x = 0.5 * (lo + hi)
     for _ in range(iters):
-        px = price_s(x, K, T, sig, is_call)
+        px, d = _price_delta_s(x, K, sT, is_call)
         err = px - target
         if abs(err) < 1e-7:
             return x
@@ -116,7 +124,6 @@ def forward_for_premium(target, K, T, sig, is_call, F_lo, F_hi, iters=60):
             lo = x
         else:
             hi = x
-        d = delta_s(x, K, T, sig, is_call)
         nx = x - err / d if abs(d) > 1e-9 else 0.5 * (lo + hi)
         x = nx if lo < nx < hi else 0.5 * (lo + hi)
         if hi - lo < 1e-6:

@@ -1,0 +1,107 @@
+{
+ "details": 50,
+ "cut": [],
+ "words": {
+  "conductor": [
+   1,
+   {
+    "Conductor": 1
+   }
+  ],
+  "gross": [
+   1,
+   {
+    "gross P&L": 1
+   }
+  ]
+ },
+ "small": [],
+ "nan": [],
+ "where": {
+  "CE_PE": [],
+  "bare": [],
+  "rule_price": [
+   [
+    "ph-more v-more",
+    "This is Opening range's trade, held for 14 minutes. The account is at +5.3 % before charges; by the rule's pri"
+   ],
+   [
+    "sessionRoom",
+    "Held trade money · account fill · net +₹4,541 · sale proceeds after sell charges ₹121539 (not profit) · at the"
+   ],
+   [
+    "sessionQueue",
+    "Result if the full quantity is sold at the displayed bids · net +₹4,541 · basis: account fill (best ask) · est"
+   ],
+   [
+    "sessionNotes",
+    "Best observed full-size bid sweep ₹156.51 at 10:14:10 IST · net +₹4,823 · basis: account fill (best ask) · est"
+   ]
+  ],
+  "RAW": [],
+  "NaN": [],
+  "doc": [],
+  "conductor": [
+   [
+    "sessionHealth",
+    "No conductor event counters received."
+   ],
+   [
+    "fcsec",
+    "Display only: the Conductor decides every trade and does not read this."
+   ]
+  ],
+  "candidate": [
+   [
+    "insStructure",
+    "Resistance candidate 25,400 · round · untested · no points"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "candidate · failed tests only"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "candidate"
+   ],
+   [
+    "insStructure",
+    "Resistance needs an observed reaction. Nearest candidate 25400.00 (round) is 5.00 points away and earns no sco"
+   ],
+   [
+    "sessionRoom",
+    "No ranking · A position is held · ranking compares flat candidates only · No tested futures barrier in local r"
+   ],
+   [
+    "insWatch",
+    "Resistance candidate 25,400 · round · untested · no points"
+   ]
+  ]
+ },
+ "docH": 18140,
+ "docW": 1366
+}

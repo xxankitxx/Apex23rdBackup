@@ -91,6 +91,14 @@ def test_historical_roster_not_projected_onto_old_regimes(monkeypatch):
     assert alignment.view(c, books, "2026-11-30") is None
 
 
+def test_unknown_session_is_not_todays_position():
+    c, books = fixture()
+    del books[ORB].day
+    assert alignment.view(c, books, DAY)["rows"][0]["state"] == "unavailable"
+    del books["conductor"].day
+    assert alignment.view(c, books, DAY) is None
+
+
 def test_no_votes_for_missing_wrong_day_or_malformed_positions():
     c, books = fixture()
     del books[ORB]

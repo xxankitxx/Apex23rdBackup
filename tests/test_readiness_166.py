@@ -76,6 +76,7 @@ def test_login_redirect_local_only(monkeypatch,tmp_path,capsys):
     assert json.loads(p.read_bytes())["session_token"]=="a+b-9"
     text=capsys.readouterr().out
     assert "dummy" not in text and "a+b-9" not in text
+    assert "already open" in text and "reconnects by itself" in text and "not started yet: run" in text
     assert run_apex.session_value("apiSession=x-y_z")=="x-y_z"
     assert run_apex.session_value(" abc== ")=="abc=="
     before=p.read_bytes()
@@ -262,9 +263,10 @@ def test_chain_pairing_and_times(tmp_path,monkeypatch):
     from tests.test_wp1 import _fake_feed
     monkeypatch.setattr(config,"DATA_DIR",str(tmp_path))
     monkeypatch.setattr(feed_breeze,"log",lambda *_:None)
-    contracts = [{"strike_price":25000+50*i,"open_interest":100,"expiry_date":"22-DEC-2026"} for i in range(6)]
+    exp=config.now_ist().date()            # an expiry that is never in the past on the day the test runs
+    contracts = [{"strike_price":25000+50*i,"open_interest":100,"expiry_date":exp.strftime("%d-%b-%Y").upper()} for i in range(6)]
     f=_fake_feed({"call":{"Success":contracts},"put":{"Success":contracts}})
-    f.w0=date.fromisoformat(DAY)
+    f.w0=exp
     f.poll_chain()
     assert f.t.c("chain_version")==1
     file=Path(tmp_path)/"chain_latest.json"
@@ -276,8 +278,25 @@ def test_chain_pairing_and_times(tmp_path,monkeypatch):
     for put in ([dict(r,strike_price=r["strike_price"]+500) for r in contracts],
                 contracts+[contracts[0]], [dict(contracts[0],open_interest=-1)]+contracts[1:],
                 [dict(contracts[0],right="call")]+contracts[1:],
-                [dict(contracts[0],expiry_date="29-Dec-2026")]+contracts[1:]):
+                [dict(contracts[0],expiry_date="29-Dec-2099")]+contracts[1:]):
         f=_fake_feed({"call":{"Success":contracts},"put":{"Success":put}})
-        f.w0=date.fromisoformat(DAY)
+        f.w0=exp
         f.poll_chain()
         assert f.t.c("chain_version")==0 and json.loads(file.read_bytes())==good
+
+
+def test_a_half_line_that_was_no_trade_never_blocks_a_second_restart(tmp_path, monkeypatch):
+    """23 Dec review: the first restart ends the half line with a newline; the second one refused the start."""
+    from datetime import date
+    from apex import config
+    from apex.engine import summit_readiness as R
+    monkeypatch.setattr(config, "PAPER_DIR", str(tmp_path))
+    p, day = tmp_path / "conductor_2026-12-24.jsonl", date(2026, 12, 24)
+    half = '{"t": 1.0, "time": "09:01:00", "event": "flat", "why": "no elig'
+    whole = '{"t": 2.0, "time": "09:02:00", "event": "flat", "why": "x"}\n'
+    for text in (half, half + "\n" + whole):
+        p.write_text(text, encoding="utf-8")
+        R._check_first_start(day)
+    p.write_text(half.replace("flat", "entry") + "\n" + whole, encoding="utf-8")
+    with pytest.raises(ValueError):
+        R._check_first_start(day)

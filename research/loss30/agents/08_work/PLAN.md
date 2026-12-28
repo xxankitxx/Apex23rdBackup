@@ -1,0 +1,14 @@
+Agent 08 (loss30), 25 Dec 2026. Written before any result of A to H. Already seen: reports 07 and 08, books25dec 03 and 10, the trade list and 16 trades second by second (e1.py, e2.py), quartile splits of every facts column.
+Because spread quartiles were seen (tight half +6.1, wide half -2.7 on expiry days), idea F is suggested by these days: only early16 can support it.
+Old = recorded results for refusals; for changed sales or contracts old = the same copy of c20_9y's exits (books25dec 10_work/sim.py), acting one second later.
+A. PRICE AHEAD OF NIFTY, refuse. Seen: 22 Dec 14:37:37 the call rose 33.45 to 42.45 in 28 s while Nifty rose 4.5 points; 8 Dec 14:21 likewise; the big winner 8 Dec 10:15 rose about as Nifty did. Reason: the part of a jump Nifty does not explain is a rush of buyers and comes back; c20_9y's two volatility refusals use a 30-second mean and are blind to it. Measure: (ask now - mid 60 s ago - delta x Nifty's move in 60 s, last 5 s mean) / ask. Refuse at 4, 7, 10 %. All days.
+B. SAME LEVEL FAILED BEFORE, refuse. Reason: a second buy on the same side inside a range that already threw the first one out is the same bet again. After a losing expiry buy, the same side only when Nifty is 0, 5, 10 points beyond the best Nifty reached during that losing trade. Until the end of the day.
+C. BROKEN LEVEL LOST, sell (expiry). Reason: the buy exists because Nifty passed its 10-minute high or low. Sell when smoothed Nifty is 5, 10, 15 points back inside the old extreme. (Shadow30 04 tried 3, 6, 9 on spot_dual books, failed; not on the Leader, not wider.)
+D. STOP NEEDS CONFIRMING, sell later. Seen: 15 Dec 12:33 stopped after 9 s on a short dip. The -15 % stop acts only after 3, 5, 10 seconds in a row under the line. All days.
+E. NOT A CHEAP CONTRACT (expiry). Reason: 15 % of a 28-rupee option is 4 rupees, about 8 Nifty points: ordinary noise. If the price is under 60, 80, 100, take the nearest contract deeper in the money that costs at least that.
+F. WIDE SPREAD, refuse, spread at or over 0.25, 0.30, 0.35 % at the buy. Expiry days.
+G. EXPIRY LOCK EARLIER: once up 8, 10, 12 % sell at +2 % (today it starts at 15 %).
+H. WAIT FOR THE FAIR PRICE. As A at 7 %, but do not refuse: buy when the ask is within 1 % of mid 60 s before the signal + delta x Nifty's move since, for at most 60, 180, 300 s; else no trade.
+Controls: A, B, F against dropping the same number at random (2,000 draws); C, D, E, G on random times and sides on the same expiry days; A also on random_entry's own trades.
+early16: c20_9x's trades (c20_9y started 5 Nov). Two years: A (one-minute move, minute closes), B, C, E, G on report 07's rebuilt expiry trigger; D, F, H cannot be expressed.
+Family: judged on c20_9y's buys; then the chosen setting is read on every family book and on thr_sis, thr_hw.

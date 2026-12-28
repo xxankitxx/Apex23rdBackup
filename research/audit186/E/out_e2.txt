@@ -1,0 +1,64 @@
+  >> pnl_rs missing -> Book.stats() RAISES KeyError 'pnl_rs'
+  >> pnl_rs missing -> _variant_part RAISES KeyError 'pnl_rs'
+  >> pnl_rs missing -> account_basis OK net_unverified
+.  >> pnl_pts missing -> Book.stats() RAISES KeyError 'pnl_pts'
+  >> pnl_pts missing -> _variant_part RAISES KeyError 'pnl_pts'
+  >> pnl_pts missing -> account_basis OK net_unverified
+.  >> pnl_rs None -> Book.stats() RAISES TypeError unsupported operand type(s) for +: 'int' and 'NoneType'
+  >> pnl_rs None -> _variant_part RAISES TypeError unsupported operand type(s) for +: 'int' and 'NoneType'
+  >> pnl_rs None -> account_basis OK net_unverified
+.  >> pnl_pts None -> Book.stats() RAISES TypeError '>' not supported between instances of 'NoneType' and 'int'
+  >> pnl_pts None -> _variant_part RAISES TypeError '>' not supported between instances of 'NoneType' and 'int'
+  >> pnl_pts None -> account_basis OK net_unverified
+.  >> pnl_pts text -> Book.stats() RAISES TypeError '>' not supported between instances of 'str' and 'int'
+  >> pnl_pts text -> _variant_part RAISES TypeError '>' not supported between instances of 'str' and 'int'
+  >> pnl_pts text -> account_basis OK net_unverified
+.  >> healthy: tick -> True | frames 1 | book {'name': 'conductor', 'trades': 1, 'pnl_rs': 5850.0} | variants rows: ['conductor', 'trial_summit', 'noise_brk'] | log lines 0
+.  >> --- damage: book 'noise_brk' loses 'pnl_rs' on its one closed row (champion is 'conductor') ---
+  >> tick right after the damage (slow parts cached < 1 s): -> True frames 2 log lines 0
+  >>    that frame's table still shows the damaged book as: {'trades': 1, 'pnl_pts': 2.0, 'pnl_rs': 130.0} (the cached pre-damage row)
+  >> 20 further ticks -> Counter({False: 20}) | new frames 0 | new log lines 20
+  >> each log line is a full traceback; the last one ends:
+  >>                                                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  >>         File "D:\ApexOptions\apex\engine\paper.py", line 178, in <genexpr>
+  >>           c = (key, len(pts), len(wins), round(sum(pts), 2), round(sum(t["pnl_rs"] for t in self.trades), 0),
+  >>                                                                        ~^^^^^^^^^^
+  >>       KeyError: 'pnl_rs'
+  >> 3 x _publish_lead_cycle('exit'): new frames 0 | log lines since: ["publish exit faulted: KeyError: 'pnl_rs'"]
+  >> frames after the cache expired: 0 => no book's state, healthy or not, reached blob.write_state
+  >> live mode, warm save due: tick -> False | _save_warm called: False
+  >> row repaired in memory -> tick True frames now 1
+.  >> --- damage: book 'noise_brk' loses 'pnl_pts' on its one closed row (champion is 'conductor') ---
+  >> tick right after the damage (slow parts cached < 1 s): -> True frames 2 log lines 0
+  >>    that frame's table still shows the damaged book as: {'trades': 1, 'pnl_pts': 2.0, 'pnl_rs': 130.0} (the cached pre-damage row)
+  >> 20 further ticks -> Counter({False: 20}) | new frames 0 | new log lines 20
+  >> each log line is a full traceback; the last one ends:
+  >>           totals = book._stats_totals()
+  >>         File "D:\ApexOptions\apex\engine\paper.py", line 176, in _stats_totals
+  >>           pts = [t["pnl_pts"] for t in self.trades]
+  >>                  ~^^^^^^^^^^^
+  >>       KeyError: 'pnl_pts'
+  >> 3 x _publish_lead_cycle('exit'): new frames 0 | log lines since: ["publish exit faulted: KeyError: 'pnl_pts'"]
+  >> frames after the cache expired: 0 => no book's state, healthy or not, reached blob.write_state
+  >> live mode, warm save due: tick -> False | _save_warm called: False
+  >> row repaired in memory -> tick True frames now 1
+.  >> --- damage: book 'conductor' loses 'pnl_rs' on its one closed row (champion is 'conductor') ---
+  >> tick right after the damage (slow parts cached < 1 s): -> False frames 1 log lines 1
+  >> 20 further ticks -> Counter({False: 20}) | new frames 0 | new log lines 20
+  >> each log line is a full traceback; the last one ends:
+  >>                                                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  >>         File "D:\ApexOptions\apex\engine\paper.py", line 178, in <genexpr>
+  >>           c = (key, len(pts), len(wins), round(sum(pts), 2), round(sum(t["pnl_rs"] for t in self.trades), 0),
+  >>                                                                        ~^^^^^^^^^^
+  >>       KeyError: 'pnl_rs'
+  >> 3 x _publish_lead_cycle('exit'): new frames 0 | log lines since: ["publish exit faulted: KeyError: 'pnl_rs'"]
+  >> frames after the cache expired: 0 => no book's state, healthy or not, reached blob.write_state
+  >> live mode, warm save due: tick -> False | _save_warm called: False
+  >> row repaired in memory -> tick True frames now 1
+.  >> Book.from_json accepts the damaged row: trades 1 ClosedTrade
+  >> after a restart on that file: 5 ticks -> [False, False, False, False, False] | frames EVER published: 0 | log lines 5
+.  >> patched: ticks [True, True, True] frames 3 log 0
+  >> patched: damaged row publishes as {'name': 'noise_brk', 'trades': 2, 'wins': 0, 'pnl_pts': -1.0, 'pnl_rs': -65.0, 'capital': 100000.0, 'win_rate': 0.0, 'open': False, 'unreadable': 1}
+  >> patched: healthy rows {'conductor': (1, 5850.0), 'trial_summit': (1, 5850.0)}
+.
+11 passed in 3.43s

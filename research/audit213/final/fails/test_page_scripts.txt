@@ -1,0 +1,45 @@
+......................................F..........................        [100%]
+================================== FAILURES ===================================
+______________________ test_page_script[live_ui219.cjs] _______________________
+
+script = 'live_ui219.cjs'
+
+    @pytest.mark.parametrize("script", OWN)
+    def test_page_script(script):
+        node = shutil.which("node")
+        if not node:
+            pytest.skip("node is not on this machine")
+        run = subprocess.run([node, os.path.join(HERE, script)], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                             timeout=600, cwd=os.path.dirname(HERE))
+>       assert run.returncode == 0, (run.stdout[-3000:] + "\n" + run.stderr[-3000:])
+E       AssertionError: 
+E         node:internal/modules/cjs/loader:1568
+E           throw err;
+E           ^
+E         
+E         Error: Cannot find module 'playwright'
+E         Require stack:
+E         - D:\ApexOptions\tests\live_ui219.cjs
+E             at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)
+E             at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+E             at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+E             at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+E             at Module._load (node:internal/modules/cjs/loader:1341:5)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.require (node:internal/modules/cjs/loader:1674:12)
+E             at require (node:internal/modules/helpers:157:16)
+E             at Object.<anonymous> (D:\ApexOptions\tests\live_ui219.cjs:5:20)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14) {
+E           code: 'MODULE_NOT_FOUND',
+E           requireStack: [ 'D:\\ApexOptions\\tests\\live_ui219.cjs' ]
+E         }
+E         
+E         Node.js v24.22.1
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\live_ui219.cjs'], returncode=1,...ode: 'MODULE_NOT_FOUND',\n  requireStack: [ 'D:\\\\ApexOptions\\\\tests\\\\live_ui219.cjs' ]\n}\n\nNode.js v24.22.1\n").returncode
+
+tests\test_page_scripts.py:37: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_page_scripts.py::test_page_script[live_ui219.cjs] - Asserti...
+1 failed, 64 passed in 198.50s (0:03:18)

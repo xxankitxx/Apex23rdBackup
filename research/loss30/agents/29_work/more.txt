@@ -1,0 +1,48 @@
+
+[BEYOND TRADING LESS, books not losing over 2 a day] 1094 settings 30 days | best 3.28 07 | A | other top20% >=1.36 | c20_9y avg +4.42 | best by luck mid 2.81/2.77 95% 3.80/3.27 (recomputed-in-draw mid 3.78 95% 5.22) | luck as good 0.1880/0.3796/0.757 | like 156/143 separate tries
+    single p<.05: 71 (by luck about 55) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.85, share positive 42%
+      ag     idea              setting               book   chg  chdays   old    new  score    p   avg  pass10  pmax
+120   07        A  other top20% >=1.36             c20_9y  12.0      10  8.06  12.38   3.28  0.0  4.42   False  0.38
+1005  27        A                  300          orb_right  26.0      25  0.21   0.87   3.03  0.0  0.85   False  0.63
+1067  28        C               A or B  edge_bracket_only  41.0      22  2.52  10.30   2.97  0.0  6.70   False  0.69
+281   12  7 clock                   bl        st15_c20_9y  21.0      15  7.55  11.41   2.93  0.0  3.77   False  0.73
+291   12  7 clock                   bl          ts_c20_9y  21.0      15  7.23  11.31   2.90  0.0  3.80   False  0.76
+
+[same, no3] 1094 settings 27 days | best 3.21 07 | A | other top20% >=1.36 | c20_9y avg +4.76 | best by luck mid 2.77/2.75 95% 3.78/3.24 (recomputed-in-draw mid 3.80 95% 5.17) | luck as good 0.2089/0.4707/0.801 | like 135/130 separate tries
+    single p<.05: 54 (by luck about 55) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -3.03, share positive 39%
+
+[BEYOND TRADING LESS without neighbour-strike rows] 3065 settings 30 days | best 7.87 13 | 4 LEAN | 0.5 | s03_recruit avg +23.70 | best by luck mid 3.05/3.01 95% 4.07/3.45 (recomputed-in-draw mid 4.12 95% 5.51) | luck as good 0.0000/0.0000/0.000 | like 288/255 separate tries
+    single p<.05: 286 (by luck about 153) | pass 10 % limit 24 | pass whole-family 5 %: 9 | below: average -1.63, share positive 46%
+pass 24 old loses >5 24 new>0 4 {('11', '3'): 3, ('12', '6 fast'): 3, ('13', '4 LEAN'): 3, ('18', '11 ask out of line by .5%: buy 1 s later'): 3, ('18', '7 limit when dear smile'): 2, ('13', '3 BURST'): 2, ('18', '1-5 refuse dear avg10'): 1, ('12', '9 stretched'): 1, ('18', '1-5 refuse dear run60'): 1, ('18', '1-5 refuse dear local'): 1, ('18', '7 limit when dear local'): 1, ('19', 'banks'): 1}
+
+[CONTROLS day gain] 214 settings 30 days | best 4.58 11 | 6 | 30.0 | RANDOM40 avg +29.31 | best by luck mid 2.29/2.27 95% 3.33/2.90 (recomputed-in-draw mid 3.01 95% 4.49) | luck as good 0.0022/0.0014/0.043 | like 46/45 separate tries
+    single p<.05: 24 (by luck about 11) | pass 10 % limit 4 | pass whole-family 5 %: 3 | below: average +1.07, share positive 48%
+
+[CONTROLS make money] 214 settings 30 days | best 2.78 27 | G | 15:00 | random_entry avg +1.70 | best by luck mid 2.03/1.96 95% 3.20/2.80 (recomputed-in-draw mid 2.17 95% 3.64) | luck as good 0.1304/0.1334/0.209 | like 27/23 separate tries
+    single p<.05: 5 (by luck about 11) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -4.58, share positive 11%
+     ag     idea      setting          book   chg  chdays    old     new  score      p     avg  pass10   pmax
+201  27        G        15:00  random_entry  29.0      30 -3.203   1.697  2.781  0.005   1.697   False  0.133
+180  23  control  pair + idle          idle   0.0      30  9.035   4.517  2.291  0.016   4.517   False  0.349
+204  27        H        15:00  random_entry  24.0      30 -3.203  10.013  1.982  0.028  10.013   False  0.562
+198  27        F        15:00  random_entry  25.0      30 -3.203   1.050  1.856  0.035   1.050   False  0.646
+
+[search pick makes money] 51 settings 30 days | best 2.66 23 | C all 91 | k3 by steady on all | apex_edge|orbfade|m2.0_s0.5_bookexit avg +3.26 | best by luck mid 1.28/1.38 95% 2.75/2.43 (recomputed-in-draw mid 1.22 95% 2.43) | luck as good 0.0594/0.0510/0.031 | like 6/7 separate tries
+    single p<.05: 23 (by luck about 3) | pass 10 % limit 23 | pass whole-family 5 %: 0 | below: average +3.99, share positive 98%
+    ag      idea              setting                                  book    chg  chdays    old    new  score      p    avg  pass10   pmax
+50  23  C all 91  k3 by steady on all  apex_edge|orbfade|m2.0_s0.5_bookexit  121.0      30  9.035  3.259  2.660  0.005  3.259    True  0.059
+11  23         C  k3 by steady on all           apex_edge|orbfade|m1.5_s0.5  121.0      30  9.035  3.353  2.631  0.006  3.353    True  0.063
+46  23  C all 91  k2 by steady on all          apex_edge|m2.0_s0.5_bookexit   99.0      30  9.035  4.031  2.621  0.008  4.031    True  0.064
+3   23         C  k2 by steady on all                     apex_edge|orbfade   98.0      30  9.035  4.703  2.574  0.006  4.703    True  0.070
+
+[hindsight makes money] 51 settings 30 days | best 2.73 20 | HINDSIGHT best group | 3_grow | apex_edge>orb_right>rev_fbreak avg +14.04 | best by luck mid 1.78/1.77 95% 3.04/2.62 (recomputed-in-draw mid 1.84 95% 3.22) | luck as good 0.1007/0.0862/0.151 | like 16/16 separate tries
+    single p<.05: 6 (by luck about 3) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -0.56, share positive 43%
+    ag                         idea               setting                                      book   chg  chdays    old     new  score      p     avg  pass10   pmax
+8   20         HINDSIGHT best group                3_grow            apex_edge>orb_right>rev_fbreak  23.0      14  9.035  14.043  2.725  0.009  14.043   False  0.101
+10  20         HINDSIGHT best group                4_grow  apex_edge>orb_right>sq_expand>rev_fbreak  67.0      25  9.035  20.579  2.718  0.006  20.579   False  0.102
+4   20         HINDSIGHT best group                1_grow                                 apex_edge  32.0      27  9.035   7.692  2.539  0.010   7.692   False  0.142
+18  20  split: chosen on other days  1-15 -> 16-30|1|grow                                 apex_edge  17.0      13  7.754   7.692  2.539  0.010   7.692   False  0.142
+[('4.0', np.float64(-1.89), np.float64(-1.73), np.float64(-5.34)), ('6.0', np.float64(5.84), np.float64(1.71), np.float64(-2.06)), ('8.0', np.float64(8.2), np.float64(0.69), np.float64(-1.68))]
+[  0.    0.    1.1   0.6   0.   -2.8   0.   -0.3   0.    0.    0.    0.2
+  -6.2   0.    0.    0.   -1.2 134.4   0.    0.    0.    1.7 -47.5   0.
+   0.   -0.8   8.8  87.6  -0.6   0. ]
+[waited 0 s, ran 8 s, 256 MB]

@@ -1,0 +1,10 @@
+worker pid 17424 ring wnsm_c77a99a6
+startup {'wall_s': 10.1, 'cpu_s': 9.44, 'rss_mb': 78.7, 'threads': 7, 'nice': '16384', 'cmdline': ['-B', '-m', 'research.audits.doc210.live_worker', 'wnsm_c77a99a6'], 'n_procs': 2}
+first_frame {'wall_s': 0.01, 'cpu_s': 0.3, 'rss_mb': 210.3}
+SHADOW 24 tracking 24 paper pairs. Session 7cbfcb61. http://127.0.0.1:9488/shadow-24
+paced {'frames': 20, 'rate_hz': 10.0, 'send_wall_s': 1.91, 'drain_wall_s': 1.92, 'worker_cpu_s': 0.141, 'cpu_ms_per_frame': 7.031, 'cpu_pct_of_one_core': 7.3, 'peak_backlog_frames': 1, 'rss_mb': 211.4, 'paused': False, 'sender_ms_median': 0.4342, 'sender_thread_cpu_ms_per_frame': 0.0, 'sender_ms_max': 1.634}
+report_after_paced {'status': 'Tracking', 'asof': '11:00:00', 'steps': 1, 'sent': 2, 'consumed': 1, 'gaps': 0, 'issues': [], 'input_warning': '', 'coverage': ['Late start. Compare the observed period only.'], 'comparable': True, 'lag_ms': 0.0}
+lock {'reader_held_s': 0.63, 'engine_log': [], 'fault': 0, 'error': None, 'worker_exit': None, 'worker_error_tail': None, 'status_left_on_disk': 'Tracking', 'files_left': ['comparison.html', 'comparison.json']}
+final {'sent': 121, 'consumed': 121, 'fault': 0, 'paused': False, 'detail': '', 'logs': [], 'rss_mb': 213.4, 'total_cpu_s': 10.8, 'io': {'read_count': 1568, 'write_count': 13, 'read_bytes': 15622173, 'write_bytes': 244583, 'other_count': 38086, 'other_bytes': 915416}, 'threads': 7}
+close {'wall_s': 0.39, 'returncode': 0, 'ring_released': True, 'report': {'status': 'Stopped', 'asof': '11:00:12', 'steps': 121, 'sent': 121, 'consumed': 121, 'gaps': 0, 'issues': [], 'input_warning': '', 'coverage': ['Late start. Compare the observed period only.', 'Stopped before the usual flatten time. Partial session only.'], 'comparable': True, 'lag_ms': 0.0}}
+exit=0

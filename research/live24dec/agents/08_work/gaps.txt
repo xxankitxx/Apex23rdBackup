@@ -1,0 +1,82 @@
+lines 3972872 out of order 0
+
+WHOLE FEED: 3885910 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.58 -> 12:50:33.47 1024.9 s | other messages meanwhile 0 | filled later 20
+   14:48:06.03 -> 14:50:31.68 145.6 s | other messages meanwhile 0 | filled later 21
+
+NIFTY|SPOT: 231076 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.48 -> 12:50:33.47 1025.0 s | other messages meanwhile 3 | filled later 0
+   14:48:05.99 -> 14:50:31.68 145.7 s | other messages meanwhile 17 | filled later 1
+
+BANKNIFTY|SPOT: 92390 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.45 -> 12:50:33.68 1025.2 s | other messages meanwhile 29 | filled later 0
+   14:48:05.98 -> 14:50:31.73 145.7 s | other messages meanwhile 30 | filled later 1
+
+FINNIFTY|SPOT: 92390 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.47 -> 12:50:33.71 1025.2 s | other messages meanwhile 29 | filled later 0
+   14:48:05.97 -> 14:50:31.73 145.8 s | other messages meanwhile 32 | filled later 1
+
+INDIAVIX|SPOT: 42613 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.40 -> 12:50:33.90 1025.5 s | other messages meanwhile 102 | filled later 0
+   14:48:06.02 -> 14:50:31.99 146.0 s | other messages meanwhile 57 | filled later 0
+
+NIFTY|FUT quotes: 26598 messages, 2 silences over 5 s, total 1174 s
+   12:33:27.95 -> 12:50:34.15 1026.2 s | other messages meanwhile 242 | filled later 0
+   14:48:05.10 -> 14:50:32.78 147.7 s | other messages meanwhile 333 | filled later 0
+
+BANKNIFTY|FUT quotes: 23653 messages, 2 silences over 5 s, total 1172 s
+   12:33:28.58 -> 12:50:33.50 1024.9 s | other messages meanwhile 6 | filled later 0
+   14:48:05.21 -> 14:50:32.46 147.3 s | other messages meanwhile 259 | filled later 1
+
+FINNIFTY|FUT quotes: 13387 messages, 18 silences over 5 s, total 1355 s
+   12:33:28.16 -> 12:50:34.11 1025.9 s | other messages meanwhile 172 | filled later 1
+   14:48:05.00 -> 14:50:32.44 147.4 s | other messages meanwhile 305 | filled later 0
+   09:16:27.76 -> 09:16:42.18 14.4 s | other messages meanwhile 2848 | filled later 0
+   09:18:36.56 -> 09:18:50.64 14.1 s | other messages meanwhile 2462 | filled later 0
+   09:16:42.18 -> 09:16:56.20 14.0 s | other messages meanwhile 2666 | filled later 0
+   09:17:09.44 -> 09:17:23.26 13.8 s | other messages meanwhile 2563 | filled later 0
+   09:16:56.20 -> 09:17:09.44 13.2 s | other messages meanwhile 2531 | filled later 0
+   09:17:23.26 -> 09:17:36.49 13.2 s | other messages meanwhile 2479 | filled later 0
+   09:17:36.49 -> 09:17:49.72 13.2 s | other messages meanwhile 2476 | filled later 0
+   09:18:01.10 -> 09:18:13.36 12.3 s | other messages meanwhile 2296 | filled later 0
+   09:16:15.94 -> 09:16:27.76 11.8 s | other messages meanwhile 2284 | filled later 0
+   09:18:13.36 -> 09:18:24.95 11.6 s | other messages meanwhile 2088 | filled later 0
+
+NIFTY|FUT order book: 13175 messages, 3 silences over 5 s, total 1179 s
+   10:45:01.92 -> 10:45:06.93 5.0 s | other messages meanwhile 422 | filled later 0
+   12:33:27.96 -> 12:50:34.15 1026.2 s | other messages meanwhile 237 | filled later 0
+   14:48:04.58 -> 14:50:32.82 148.2 s | other messages meanwhile 438 | filled later 0
+
+ALL OPTIONS quotes: 1991203 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.52 -> 12:50:33.47 1024.9 s | other messages meanwhile 3 | filled later 12
+   14:48:06.03 -> 14:50:31.70 145.7 s | other messages meanwhile 3 | filled later 11
+
+ALL OPTIONS order books: 238447 messages, 2 silences over 5 s, total 1171 s
+   12:33:28.44 -> 12:50:33.50 1025.1 s | other messages meanwhile 19 | filled later 0
+   14:48:05.86 -> 14:50:31.77 145.9 s | other messages meanwhile 50 | filled later 1
+
+weekly options 25200-25500, each contract, silences over 5 s apart from the two known stops
+   NIFTY|OPT|2026-12-29|25200|CE count 0 longest []
+   NIFTY|OPT|2026-12-29|25200|PE count 0 longest []
+   NIFTY|OPT|2026-12-29|25250|CE count 1 longest ['09:45:01.48 5.6s feed 302']
+   NIFTY|OPT|2026-12-29|25250|PE count 1 longest ['09:45:01.49 5.0s feed 179']
+   NIFTY|OPT|2026-12-29|25300|CE count 0 longest []
+   NIFTY|OPT|2026-12-29|25300|PE count 0 longest []
+   NIFTY|OPT|2026-12-29|25350|CE count 0 longest []
+   NIFTY|OPT|2026-12-29|25350|PE count 0 longest []
+   NIFTY|OPT|2026-12-29|25400|CE count 0 longest []
+   NIFTY|OPT|2026-12-29|25400|PE count 0 longest []
+   NIFTY|OPT|2026-12-29|25450|CE count 0 longest []
+   NIFTY|OPT|2026-12-29|25450|PE count 0 longest []
+   NIFTY|OPT|2026-12-29|25500|CE count 0 longest []
+   NIFTY|OPT|2026-12-29|25500|PE count 0 longest []
+all option contracts 88 with none 49 median count 0.0 max (np.str_('NIFTY|OPT|2026-12-29|25050|CE'), 6)
+hour 9 delay of NIFTY spot s: median 0.71 99th 1.15 worst 1.61
+hour 10 delay of NIFTY spot s: median 0.63 99th 1.13 worst 1.24
+hour 11 delay of NIFTY spot s: median 0.64 99th 1.11 worst 1.23
+hour 12 delay of NIFTY spot s: median 0.48 99th 1.09 worst 1.18
+hour 13 delay of NIFTY spot s: median -1.34 99th -0.90 worst 0.09
+hour 14 delay of NIFTY spot s: median -1.34 99th -0.90 worst 0.33
+hour 15 delay of NIFTY spot s: median -1.31 99th -0.81 worst -0.71
+seconds with no message at all 1178 of 23100
+NIFTY spot exchange seconds missing 1180 runs over 5 s: [('12:33:29.00', '12:50:34.00', 1026), ('14:48:08.00', '14:50:32.00', 145)] | shorter runs 5

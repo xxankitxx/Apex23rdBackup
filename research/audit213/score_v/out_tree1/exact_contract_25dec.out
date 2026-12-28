@@ -1,0 +1,14 @@
+ok   flat: the forecast of 25100 is not used for 25400, and the call has too few readings
+ok   flat: one strike away is still another contract
+ok   flat: the exact strike counts, as "exe", as "held" by a book, or from the near list
+ok   another expiry is not used, flat or held
+ok   a forecast older than 5 seconds is not used
+ok   the other side is not used
+ok   pair: the genuine other book is accepted, both ways round
+ok   pair: a declared book that is not a member is refused
+ok   pair: a declared extra book is refused
+ok   pair: a source that is not a member is refused
+ok   pair: one, three or repeated members are refused
+ok   pair: a wrong list no longer reaches the total as "Books on this side"
+ok   option price held up and side watch: another expiry is not used, and an old minute file is not used
+13 of 13 pass

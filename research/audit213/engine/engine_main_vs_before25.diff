@@ -1,0 +1,121 @@
+--- research/ui30/build/before_py/apex/engine_main.py	2026-12-25 09:50:11.472525100 +0530
++++ apex/engine_main.py	2026-12-28 02:46:03.587295800 +0530
+@@ -886,6 +886,13 @@
+ 
+     def _fault(self, name):
+         """Log the exception being handled, at most once a minute per name."""
++        # Only decision failures can invalidate an observed book. Report-only
++        # callbacks (e.g. "pred note" and "conductor alignment") are independent.
++        if getattr(self, "_shadow24", None) is not None and (
++                name in ("pred", "pred start", "gen2", "risk step", "conductor", "risk conductor")
++                or name.startswith(("council ", "entry ", "exit ", "conductor ",
++                                    "risk council ", "risk conductor ")) and name != "conductor alignment"):
++            self.__dict__.setdefault("_shadow24_faults", set()).add(name)
+         now = time.monotonic()
+         if config.SUMMIT_LIVE_PARALLEL and "conductor" in name.split():
+             account = name.split()[-1]
+@@ -1349,6 +1356,7 @@
+     def step(self):
+         self._lap_t = time.perf_counter()
+         now_ns = self.t.now_ns()
++        self._shadow24_time = now_ns
+         now_s = now_ns / 1e9
+         self.now_s = now_s
+         self.now_dt = datetime.fromtimestamp(now_s, config.IST)
+@@ -2914,6 +2922,7 @@
+         (T02: the per-row values are gathered once as Python floats; the session-open epoch and the
+         clock are computed once per call instead of once per row. Same dicts, same values.)"""
+         now_ns = self.t.now_ns()
++        self._shadow24_quote_time = now_ns
+         opts = self.opts
+         if not opts:
+             return []
+@@ -3987,7 +3996,8 @@
+             if o and o["id"] != p["id"]:
+                 p["id"] = o["id"]                   # follow the contract if its row moved
+             usable = (o and o.get("ltp") and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
+-                      and not (ctx.get("blackout") or {}).get("on"))
++                      # screen only: while the guard lets stops act on these prices, the page shows them too (25 Dec)
++                      and (not (ctx.get("blackout") or {}).get("on") or (ctx.get("blackout") or {}).get("exits_ok")))
+             last = (o.get("ltp") if usable else None) or p.get("last") or p["entry"]
+             peak_pts = p.get("peak_pts", 0.)
+             best_prem = p.get("best_prem") or p["entry"]
+@@ -4117,7 +4127,7 @@
+             "ledger": self.ledger.view() if getattr(self, "ledger", None) else None,
+             "commentary": self.commentary.view() if getattr(self, "commentary", None) else None,   # council 5
+             "spot_prev": fnum(snap["close"][self.spot_id], 2) if self.spot_id is not None and snap["close"][self.spot_id] > 0 else None,
+-            "vix_prev": None,
++            "vix_prev": fnum(snap["close"][vi], 2) if (vi := getattr(self, "key", {}).get("INDIAVIX|SPOT")) is not None and snap["close"][vi] > 0 else None,
+             "flatten_at": "%02d:%02d" % config.flatten_at(self.now_dt), "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
+             "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
+             "trades": [{k: t.get(k) for k in ("time_in", "time_out", "t_in", "trigger_t", "key", "adjustment", "rr", "strike", "lots", "entry", "exit",
+@@ -4131,7 +4141,10 @@
+                                               "fill_in_why", "fill_out_why",
+                                               # docs/184 (183 C-02): the age of the quote a weaker purchase used,
+                                               # as the CSV has it; None (unknown) on an order-book purchase
+-                                              "fill_in_age")}
++                                              "fill_in_age",
++                                              # doc 195: the best points of the rule's price, so the page can say after a
++                                              # reload how much of its best a sold trade gave back. Display only.
++                                              "peak_pts")}
+                        for t in (champ.trades[-25:] if champ else [])][::-1],
+             "events": list(self.events)[:60],
+         }
+@@ -4199,6 +4212,7 @@
+ 
+     def _run_loop(self):
+         from .feed_core import source_hash
++        comparison = getattr(self, "_shadow24", None)
+         log(f"starting in {self.mode} mode · code {source_hash()}")
+         src = audio.init(log)
+         log(f"audio: {src}" if src else "audio: off")
+@@ -4236,6 +4250,14 @@
+                 self._thread_ms = (time.thread_time() - cpu0) * 1000
+                 self._feed_updates = int(self.t.c("msgs")) - msgs0
+             self._loop_stat(self.loop_ms)
++            # The trade, save, heartbeat and dashboard cycle has completed.
++            # Use the remaining sleep budget. Never wait for the comparison.
++            if comparison is not None and not comparison.paused:
++                try:
++                    comparison.after_step(self, ok, t0)
++                except Exception as exc:
++                    comparison = None
++                    log(f"SHADOW 24 handoff disabled: {type(exc).__name__}")
+             if ok and not settled:                   # after the first completed step: it builds the day and every book
+                 settled = True
+                 self._safe("settle memory", _settle_memory)
+@@ -4354,9 +4376,33 @@
+     warnings.filterwarnings("ignore", category=RuntimeWarning)   # NaN = "no quote yet"
+     mode = sys.argv[1] if len(sys.argv) > 1 else "live"
+     LOG = open(os.path.join(config.LOG_DIR, "engine.log"), "a", encoding="utf-8")
++    if mode == "live":
++        from .host_perf import ensure_live_priority
++        ensure_live_priority("apex.engine_main", log)
+     t = Table()
+     blob = StateBlob()
+-    Engine(t, blob, mode).run()
++    eng = Engine(t, blob, mode)
++    link = None
++    if mode == "live" and config.PAPER_ONLY and os.environ.get("APEX_SHADOW24", "1") != "0":
++        try:
++            from research.audits.doc210.live_bridge import Link
++            link = eng._shadow24 = Link(config, log)
++            log(f"SHADOW 24 paper comparison starting. http://127.0.0.1:{config.PORT}/shadow-24")
++        except Exception as exc:
++            log(f"SHADOW 24 unavailable, primary engine continues: {type(exc).__name__}: {exc}")
++    try:
++        if mode == "live" and config.FEED_SYNC_DISPATCH:
++            from .host_perf import live_dispatch
++            with live_dispatch("engine", log):
++                eng.run()
++        else:
++            eng.run()
++    finally:
++        if link is not None:
++            try:
++                link.close()
++            except Exception as exc:
++                log(f"SHADOW 24 shutdown: {type(exc).__name__}: {exc}")
+ 
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,19 @@
+// picture and measures of a local html file (no server): node shot_file.mjs FILE OUT WxH
+import {spawn,execFileSync} from 'node:child_process';import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
+const [file,out,size]=process.argv.slice(2),[W,H]=size.split('x').map(Number),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const profile=path.resolve('run/chrome_'+process.pid);fs.mkdirSync(profile,{recursive:true});
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,`--window-size=${W},${H}`,'--no-first-run','--no-default-browser-check','--disable-extensions','--disable-background-networking','--mute-audio','--hide-scrollbars','about:blank'],{stdio:'ignore'});
+let ws,n=0;const wait=new Map(),errors=[];const send=(method,params={})=>new Promise((ok,no)=>{const id=++n;wait.set(id,[ok,no]);ws.send(JSON.stringify({id,method,params}));});
+const js=async e=>{const r=await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+try{const f=path.join(profile,'DevToolsActivePort');let port;for(let i=0;i<300&&!port;i++){await sleep(100);try{port=fs.readFileSync(f,'utf8').split('\n')[0].trim();}catch{}}
+ const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page');ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b;});
+ ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id){const [a,b]=wait.get(d.id);wait.delete(d.id);d.error?b(Error(d.error.message)):a(d.result);}else if(d.method==='Runtime.exceptionThrown')errors.push(d.params.exceptionDetails.exception?.description||d.params.exceptionDetails.text);else if(d.method==='Runtime.consoleAPICalled'&&d.params.type==='error')errors.push('console: '+d.params.args.map(a=>a.value??a.description).join(' '));};
+ await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:W,height:H,deviceScaleFactor:1,mobile:false});
+ await send('Page.navigate',{url:pathToFileURL(path.resolve(file)).href});await sleep(Number(process.argv[5]||2500));
+ const r=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(out,Buffer.from(r.data,'base64'));
+ const m=await js(`(()=>{const o={small:[],docW:document.documentElement.scrollWidth,vw:innerWidth,msg:[...document.querySelectorAll('small')].map(s=>s.textContent.trim().slice(0,90)).slice(0,6),status:document.getElementById('status')?.textContent,kicker:document.querySelector('.kicker')?.textContent.replace(/\\s+/g,' ').trim(),title:document.title};const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const seen=new Set();while(n=tw.nextNode()){const t=n.nodeValue.trim();if(!t)continue;const e=n.parentElement;if(!e||/^(SCRIPT|STYLE|OPTION)$/.test(e.tagName)||!e.getClientRects().length)continue;const fs=parseFloat(getComputedStyle(e).fontSize);if(fs<11.95){const k=e.className+'|'+fs;if(!seen.has(k)){seen.add(k);o.small.push([fs,t.slice(0,60),e.className||e.tagName]);}}}return o;})()`);
+ console.log(JSON.stringify(m,null,1));console.log('errors',JSON.stringify(errors));
+}catch(e){console.log('FAILED',e.stack);}
+try{await Promise.race([send('Browser.close'),sleep(1500)]);}catch{}await sleep(400);
+try{execFileSync('powershell',['-NoProfile','-Command',`Get-CimInstance Win32_Process | ? {$_.Name -eq 'chrome.exe' -and $_.CommandLine -match 'chrome_${process.pid}(\\D|$)'} | % {Stop-Process -Id $_.ProcessId -Force -EA 0}`],{stdio:'ignore',timeout:30000});}catch{}
+chrome.kill();await sleep(300);try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:250});}catch{}process.exit(0);

@@ -1,0 +1,199 @@
+{
+ "note": "chronological hazard artefacts (label version 2): an artefact forecasts only sessions after its training cut-off; the last one was published before the next live session",
+ "min_train": 5,
+ "artefacts": [
+  {
+   "file": "artefacts/hazard_2026-10-26.json",
+   "hash": "aec17b99b14d",
+   "kind": "hazard",
+   "trained_through": "2026-10-26",
+   "effective_from": "2026-10-27",
+   "training_sessions": 5,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.05622880152657117,
+    "0.9": 0.06154789171703306,
+    "0.95": 0.10625129984838108,
+    "0.99": 0.19780207242452252
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-10-27.json",
+   "hash": "7edaf3d5d152",
+   "kind": "hazard",
+   "trained_through": "2026-10-27",
+   "effective_from": "2026-10-28",
+   "training_sessions": 6,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.0545309401538267,
+    "0.9": 0.05191344137526206,
+    "0.95": 0.08737854089361502,
+    "0.99": 0.16867597140828788
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-10-28.json",
+   "hash": "bc6fd3c53e0d",
+   "kind": "hazard",
+   "trained_through": "2026-10-28",
+   "effective_from": "2026-10-29",
+   "training_sessions": 7,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.050461230648219196,
+    "0.9": 0.053864212388242294,
+    "0.95": 0.08721209651079329,
+    "0.99": 0.16843481600102625
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-10-29.json",
+   "hash": "1260349a9a02",
+   "kind": "hazard",
+   "trained_through": "2026-10-29",
+   "effective_from": "2026-10-30",
+   "training_sessions": 8,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.04918947612689731,
+    "0.9": 0.07533095460657736,
+    "0.95": 0.11374562107768549,
+    "0.99": 0.2036154453097741
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-10-30.json",
+   "hash": "bc4a35399051",
+   "kind": "hazard",
+   "trained_through": "2026-10-30",
+   "effective_from": "2026-11-02",
+   "training_sessions": 9,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.052697537997137,
+    "0.9": 0.062187707430661265,
+    "0.95": 0.09995569782435171,
+    "0.99": 0.1856945168318083
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-02.json",
+   "hash": "6d531c12d772",
+   "kind": "hazard",
+   "trained_through": "2026-11-02",
+   "effective_from": "2026-11-03",
+   "training_sessions": 10,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.05125821619789872,
+    "0.9": 0.049875524189442626,
+    "0.95": 0.08561327469973945,
+    "0.99": 0.16345046433446156
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-03.json",
+   "hash": "7b66fa4226c6",
+   "kind": "hazard",
+   "trained_through": "2026-11-03",
+   "effective_from": "2026-11-04",
+   "training_sessions": 11,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.05175041489220544,
+    "0.9": 0.060472833779253166,
+    "0.95": 0.0984001734480272,
+    "0.99": 0.17073029372492182
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-04.json",
+   "hash": "e2dbde3bc210",
+   "kind": "hazard",
+   "trained_through": "2026-11-04",
+   "effective_from": "2026-11-05",
+   "training_sessions": 12,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.053651498641568096,
+    "0.9": 0.05461191965379274,
+    "0.95": 0.0909655292444562,
+    "0.99": 0.16480139418362644
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-05.json",
+   "hash": "45dc1f571689",
+   "kind": "hazard",
+   "trained_through": "2026-11-05",
+   "effective_from": "2026-11-06",
+   "training_sessions": 13,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.05521345994905508,
+    "0.9": 0.04475889216880494,
+    "0.95": 0.07789301178270355,
+    "0.99": 0.14567354668814372
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-06.json",
+   "hash": "18b157f57d67",
+   "kind": "hazard",
+   "trained_through": "2026-11-06",
+   "effective_from": "2026-11-09",
+   "training_sessions": 14,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.0561527205845192,
+    "0.9": 0.03596583401029183,
+    "0.95": 0.0644901068017949,
+    "0.99": 0.11940061757977795
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-09.json",
+   "hash": "528dbc70ac33",
+   "kind": "hazard",
+   "trained_through": "2026-11-09",
+   "effective_from": "2026-11-11",
+   "training_sessions": 15,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.05690183252665082,
+    "0.9": 0.034518491616212954,
+    "0.95": 0.061356785667934344,
+    "0.99": 0.11198703024015944
+   }
+  },
+  {
+   "file": "artefacts/hazard_2026-11-11.json",
+   "hash": "503e615a291e",
+   "kind": "hazard",
+   "trained_through": "2026-11-11",
+   "effective_from": null,
+   "training_sessions": 16,
+   "feature_schema": "0ede257aeb7d",
+   "label_version": 2,
+   "lines": {
+    "0.5": -0.05762477139216049,
+    "0.9": 0.023170211186437535,
+    "0.95": 0.0481166969605961,
+    "0.99": 0.09902544833635546
+   },
+   "published": "2026-11-11 16:36:35"
+  }
+ ]
+}

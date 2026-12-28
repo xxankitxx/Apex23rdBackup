@@ -1,0 +1,622 @@
+== 01_work\rules.csv rows 960 settings 32 nan 0 not30 0 dup 0 zero-change 0
+   idea  setting                 book   n  nd    old    new    ch  gain
+0     A  clock30            spot_pb45  30  30 -219.4 -128.2    93   3.0
+1     A     full            spot_pb45  30  30 -219.4   21.5   224   8.0
+2     A   full60            spot_pb45  30  30 -219.4  -46.2   213   5.8
+3     B  bracket            lvl_trail  30  30  -54.5  273.4   305  10.9
+4     B  bracket        spot_dc12_t12  30  30  -26.7  130.9   940   5.3
+5     B  bracket  spot_dc12_t12_first  30  30 -514.3 -220.4  1728   9.8
+6     B  bracket            spot_dual  30  30    9.6  253.8   395   8.1
+7     C        1            apex_edge  30  30  265.7  121.5    96  -4.8
+8     C        1    edge_bracket_only  30  30  273.4  454.1   310   6.0
+9     C      1.5            apex_edge  30  30  265.7   92.3    91  -5.8
+10    C      1.5    edge_bracket_only  30  30  273.4 -278.6   285 -18.4
+11    C        2            apex_edge  30  30  265.7   89.4    91  -5.9
+12    C        2    edge_bracket_only  30  30  273.4 -248.8   283 -17.4
+13    D     0.25            apex_edge  30  30  265.7  217.0    63  -1.6
+14    D     0.35            apex_edge  30  30  265.7  106.0    37  -5.3
+15    D      0.7            apex_edge  30  30  265.7  105.1    23  -5.4
+16    E       15            apex_edge  30  30  265.7  306.2    22   1.4
+17    E       15    edge_bracket_only  30  30  273.4  227.0    98  -1.5
+18    E       30            apex_edge  30  30  265.7  306.2    22   1.4
+19    E       30    edge_bracket_only  30  30  273.4  261.5    99  -0.4
+20    E       60            apex_edge  30  30  265.7  306.2    22   1.4
+21    E       60    edge_bracket_only  30  30  273.4  261.5    99  -0.4
+22    F       10    edge_bracket_only  30  30  273.4   50.7   124  -7.4
+23    F       10        edge_breakout  30  30  123.9   74.8   108  -1.6
+24    F       30    edge_bracket_only  30  30  273.4   85.6   152  -6.3
+25    F       30        edge_breakout  30  30  123.9   44.8   143  -2.6
+26    F        5    edge_bracket_only  30  30  273.4   36.6    97  -7.9
+27    F        5        edge_breakout  30  30  123.9   60.3    63  -2.1
+28    G      0.8            spot_pb45  30  30 -219.4 -206.0   133   0.4
+29    G      0.9            spot_pb45  30  30 -219.4 -176.9   115   1.4
+30    H  nolevel       edge_gate_only  30  30   71.4    6.6    56  -2.2
+31    H  nolevel      edge_gate_trail  30  30  100.1   73.5    52  -0.9
+== 02_work\rules.csv rows 660 settings 22 nan 0 not30 0 dup 0 zero-change 0
+   idea           setting            book   n  nd    old    new    ch  gain
+0    I1               b10      spot_orb45  30  30  -10.7 -103.1    63  -3.1
+1    I1                b5      spot_orb45  30  30  -10.7  -15.8    62  -0.2
+2    I1             right      spot_orb45  30  30   52.2  -10.7    27  -2.1
+3    I2  bar_to13nov_only      spot_orb45  30  30  -30.9  -29.8     4   0.0
+4    I3           newbest      spot_orb45  30  30  -10.7   61.1    13   2.4
+5    I3           recross      spot_orb45  30  30  -10.7   23.6    14   1.1
+6    I3             wait5      spot_orb45  30  30  -10.7   46.4     4   1.9
+7    I4              in10      spot_orb45  30  30  -10.7  -13.7    17  -0.1
+8    I4               mid      spot_orb45  30  30  -10.7  -11.2     7  -0.0
+9    I4               now      spot_orb45  30  30  -10.7  -38.8    17  -0.9
+10   I5                10      spot_orb45  30  30  -10.7  -80.3    12  -2.3
+11   I5                20      spot_orb45  30  30  -10.7  -72.0    11  -2.0
+12   I5                30      spot_orb45  30  30  -10.7  -39.5    11  -1.0
+13   I6             30min  spot_ft_prem10  30  30 -468.3 -147.7   411  10.7
+14   I6             60min  spot_ft_prem10  30  30 -468.3  -73.5   528  13.2
+15   I6               day  spot_ft_prem10  30  30 -468.3 -135.6   680  11.1
+16   I7             60min         orbfade  30  30   51.4   88.3    44   1.2
+17   I7               far         orbfade  30  30   51.4  146.2    44   3.2
+18   I7               mid         orbfade  30  30   51.4    7.1    44  -1.5
+19   I8             20/10  spot_ft_prem10  30  30 -603.1 -338.3   836   8.8
+20   I8             20/20  spot_ft_prem10  30  30 -603.1 -122.2  1124  16.0
+21   I8             40/20  spot_ft_prem10  30  30 -603.1 -198.0  1031  13.5
+== 03_work\rules.csv rows 1080 settings 36 nan 0 not30 0 dup 0 zero-change 0
+                             idea      setting                 book   n  nd    old    new    ch  gain
+0                   1 wider trail  0.6 x range        spot_dc12_t12  30  30   30.8 -245.1   608  -9.2
+1                   1 wider trail  0.6 x range  spot_dc12_t12_first  30  30 -535.5 -294.6   983   8.0
+2                   1 wider trail       20 pts        spot_dc12_t12  30  30   30.8 -245.4   577  -9.2
+3                   1 wider trail       20 pts  spot_dc12_t12_first  30  30 -535.5 -147.7  1144  12.9
+4                   1 wider trail       30 pts        spot_dc12_t12  30  30   30.8 -296.9   641 -10.9
+5                   1 wider trail       30 pts  spot_dc12_t12_first  30  30 -535.5 -343.0  1257   6.4
+6                   2 quiet spell       20 min        spot_dc12_t12  30  30   30.8  -44.6   494  -2.5
+7                   2 quiet spell       20 min  spot_dc12_t12_first  30  30 -535.5 -196.6   895  11.3
+8                   2 quiet spell       40 min        spot_dc12_t12  30  30   30.8  -17.7   539  -1.6
+9                   2 quiet spell       40 min  spot_dc12_t12_first  30  30 -535.5  -75.0  1052  15.4
+10                  2 quiet spell       60 min        spot_dc12_t12  30  30   30.8   -8.5   553  -1.3
+11                  2 quiet spell       60 min  spot_dc12_t12_first  30  30 -535.5  -11.9  1077  17.5
+12                 3 longer range       30 min        spot_dc12_t12  30  30   30.8 -110.1   476  -4.7
+13                 3 longer range       30 min  spot_dc12_t12_first  30  30 -535.5 -251.6   833   9.5
+14                 3 longer range       60 min        spot_dc12_t12  30  30   30.8  -93.4   519  -4.1
+15                 3 longer range       60 min  spot_dc12_t12_first  30  30 -535.5 -143.8   935  13.1
+16                 3 longer range          day        spot_dc12_t12  30  30   30.8  -14.4   540  -1.5
+17                 3 longer range          day  spot_dc12_t12_first  30  30 -535.5  -15.0  1007  17.4
+18                   4 trend hour         0.25  spot_dc12_t12_first  30  30 -535.5 -121.0   864  13.8
+19                   4 trend hour         0.35  spot_dc12_t12_first  30  30 -535.5  -43.1   892  16.4
+20                   4 trend hour         0.45  spot_dc12_t12_first  30  30 -535.5  -18.5   883  17.2
+21                 5 hold outside         15 s  spot_dc12_t12_first  30  30 -535.5 -722.6  1883  -6.2
+22                 5 hold outside         30 s  spot_dc12_t12_first  30  30 -535.5 -563.0  1780  -0.9
+23                 5 hold outside         60 s  spot_dc12_t12_first  30  30 -535.5 -498.4  1648   1.2
+24                6 runaway added       10 pts        spot_dc12_t12  30  30   30.8 -602.2   721 -21.1
+25                6 runaway added       15 pts        spot_dc12_t12  30  30   30.8 -486.1   444 -17.2
+26                6 runaway added       20 pts        spot_dc12_t12  30  30   30.8 -451.9   298 -16.1
+27  7a failed break (never fires)       10 pts        spot_dc12_t12  30  30   30.8   31.1     1   0.0
+28  7a failed break (never fires)        3 pts        spot_dc12_t12  30  30   30.8   34.1     1   0.1
+29  7a failed break (never fires)        6 pts        spot_dc12_t12  30  30   30.8   31.1     1   0.0
+30   7b failed retest, other side       10 pts        spot_dc12_t12  30  30   30.8 -182.7   405  -7.1
+31   7b failed retest, other side        3 pts        spot_dc12_t12  30  30   30.8  -91.4   519  -4.1
+32   7b failed retest, other side        6 pts        spot_dc12_t12  30  30   30.8 -206.7   482  -7.9
+33             8 fade the runaway       10 pts        spot_dc12_t12  30  30   30.8 -428.2   851 -15.3
+34             8 fade the runaway       15 pts        spot_dc12_t12  30  30   30.8 -227.2   501  -8.6
+35             8 fade the runaway       20 pts        spot_dc12_t12  30  30   30.8  -42.8   312  -2.5
+== 04_work\rules.csv rows 1290 settings 43 nan 0 not30 0 dup 0 zero-change 0
+   idea                          setting           book   n  nd    old    new   ch  gain
+0     A                               A1      lvl_trail  30  30  -45.5  -56.6   48  -0.4
+1     A                               A1   spot_dual_rg  30  30  -68.1  -72.3   50  -0.1
+2     A                               A2      lvl_trail  30  30  -45.5   -0.7   36   1.5
+3     A                               A2   spot_dual_rg  30  30  -68.1  -36.2   38   1.1
+4     A                               A3      lvl_trail  30  30  -45.5  -93.0   20  -1.6
+5     A                               A3   spot_dual_rg  30  30  -68.1  -92.0   22  -0.8
+6     B                              B15      lvl_trail  30  30  -56.6  -28.7   21   0.9
+7     B                              B15  spot_dual_lvl  30  30  -72.3  -67.0   20   0.2
+8     B                              B25      lvl_trail  30  30  -56.6  -33.0   32   0.8
+9     B                              B25  spot_dual_lvl  30  30  -72.3  -56.7   31   0.5
+10    B                              B40      lvl_trail  30  30  -56.6  -82.8   38  -0.9
+11    B                              B40  spot_dual_lvl  30  30  -72.3 -108.4   37  -1.2
+12    C                              C10      lvl_trail  30  30  -64.6  -89.4   31  -0.8
+13    C                              C10  spot_dual_lvl  30  30  -97.3 -101.7   39  -0.1
+14    C                              C20      lvl_trail  30  30  -64.6 -102.2   33  -1.3
+15    C                              C20  spot_dual_lvl  30  30  -97.3  -59.4   41   1.3
+16    C                              C30      lvl_trail  30  30  -64.6  -43.6   35   0.7
+17    C                              C30  spot_dual_lvl  30  30  -97.3   11.8   43   3.6
+18    D                               D3      lvl_trail  30  30  -56.6 -119.8   71  -2.1
+19    D                               D3  spot_dual_lvl  30  30  -72.3 -152.7   75  -2.7
+20    D                               D6      lvl_trail  30  30  -56.6 -101.1   32  -1.5
+21    D                               D6  spot_dual_lvl  30  30  -72.3 -136.8   38  -2.2
+22    D                               D9      lvl_trail  30  30  -56.6  -46.8    9   0.3
+23    D                               D9  spot_dual_lvl  30  30  -72.3  -59.5   11   0.4
+24    E                              E16      lvl_trail  30  30  -56.6 -164.5   61  -3.6
+25    E                              E16  spot_dual_lvl  30  30  -72.3 -188.8   79  -3.9
+26    E                              E20      lvl_trail  30  30  -56.6 -206.7   62  -5.0
+27    E                              E20  spot_dual_lvl  30  30  -72.3 -132.3   79  -2.0
+28    E                              E30      lvl_trail  30  30  -56.6  -78.6   62  -0.7
+29    E                              E30  spot_dual_lvl  30  30  -72.3  117.7   79   6.3
+30    F                               F1      spot_dual  30  30 -131.4 -206.2  141  -2.5
+31    F                               F2      spot_dual  30  30 -131.4 -235.7  551  -3.5
+32    F                               F3      spot_dual  30  30 -131.4 -310.5  692  -6.0
+33    G                                G      lvl_trail  30  30  -56.6  -38.7   13   0.6
+34    G                                G  spot_dual_lvl  30  30  -72.3  -91.9   13  -0.7
+35    H      book as built: lvl_trail_re      lvl_trail  30  30  -64.5  -97.1   37  -1.1
+36    H      book as built: lvl_trail_rx   lvl_trail_re  30  30  -97.1  -77.8    6   0.6
+37    H  book as built: lvl_trail_rx_c10   lvl_trail_rx  30  30  -77.8  -43.1   11   1.2
+38    H      book as built: spot_dual_rg      spot_dual  30  30 -131.4  -93.3    6   1.3
+39    T         book as built: lvl_trail  spot_dual_lvl  30  30  -97.3  -64.5   57   1.1
+40    T      book as built: lvl_trail_be      lvl_trail  30  30  -64.5  -33.5   12   1.0
+41    T   book as built: lvl_trail_rx_be   lvl_trail_rx  30  30  -77.8  -45.5   12   1.1
+42    T     book as built: spot_dual_lvl   spot_dual_rg  30  30  -93.3  -97.3   54  -0.1
+== 05_work\rules.csv rows 690 settings 23 nan 0 not30 0 dup 0 zero-change 1
+                          idea       setting     book   n  nd  old    new   ch  gain
+0                       1 slow        10 min  t28_gap  30  30 44.4   26.9   10  -0.6
+1                       1 slow        20 min  t28_gap  30  30 44.4   26.8   22  -0.6
+2                       1 slow        30 min  t28_gap  30  30 44.4   44.2   49  -0.0
+3                       2 room        k 0.75  t28_gap  30  30 44.4  -18.6   45  -2.1
+4                       2 room           k 1  t28_gap  30  30 44.4   93.0   16   1.6
+5                       2 room        k 1.25  t28_gap  30  30 44.4   66.1    3   0.7
+6                3 not at high           1 %  t28_gap  30  30 44.4   44.4    0   0.0
+7                3 not at high           2 %  t28_gap  30  30 44.4   66.2    6   0.7
+8                3 not at high           4 %  t28_gap  30  30 44.4  209.1   27   5.5
+9         4 strike normal days          0.46  t28_gap  30  30 44.4    4.4  154  -1.3
+10        4 strike normal days       nearest  t28_gap  30  30 44.4   -7.4  123  -1.7
+11        4 strike normal days        one in  t28_gap  30  30 44.4   19.0  148  -0.8
+12             5 strike expiry           lag  t28_gap  30  30 44.4  -31.4  115  -2.5
+13             5 strike expiry       nearest  t28_gap  30  30 44.4 -183.1  195  -7.6
+14             5 strike expiry        two in  t28_gap  30  30 44.4   11.0   90  -1.1
+15              6 two together   room1+high2  t28_gap  30  30 44.4  117.6   20   2.4
+16              6 two together  slow20+high2  t28_gap  30  30 44.4   48.6   28   0.1
+17              6 two together  slow20+room1  t28_gap  30  30 44.4   52.4   35   0.3
+18                 7 ask again        10 min  t28_gap  30  30 44.4   98.5   34   1.8
+19                 7 ask again         2 min  t28_gap  30  30 44.4  114.6   30   2.3
+20                 7 ask again         5 min  t28_gap  30  30 44.4   95.3   32   1.7
+21  8 opposite side of a spike     structure  t28_gap  30  30 44.4   -0.8   44  -1.5
+22  8 opposite side of a spike     t28 exits  t28_gap  30  30 44.4  -30.1   44  -2.5
+== 06_work\rules.csv rows 1650 settings 55 nan 0 not30 0 dup 0 zero-change 0
+                       idea              setting           book   n  nd    old    new   ch  gain
+0        0_drop_all_fillers                 none  t28_core_fill  30  30 -241.2 -157.6  272   2.8
+1        0_drop_all_fillers                 none   t28_d46_fill  30  30 -160.4 -118.5  251   1.4
+2        0_drop_all_fillers                 none       t28_fill  30  30   17.0   52.2  257   1.2
+3    0_existing_entry_check          t28_bidpile        t28_gap  30  30  -97.1 -120.6    8  -0.8
+4    0_existing_entry_check           t28_ivfall        t28_gap  30  30  -97.1  -23.0   60   2.5
+5       1_exit_same_entries              cushion        t28_gap  30  30  -93.4  -44.2   43   1.6
+6       1_exit_same_entries                 mh15        t28_gap  30  30  -93.4  -40.7   38   1.8
+7       1_exit_same_entries                 st20        t28_gap  30  30  -93.4 -180.0   53  -2.9
+8       1_exit_same_entries                   ts        t28_gap  30  30  -93.4  -67.1   17   0.9
+9       1_exit_same_entries                  tt8        t28_gap  30  30  -93.4   21.9   36   3.8
+10     2_swing_rule_fillers  first_loose_version  t28_core_fill  30  30 -241.2 -266.1    6  -0.8
+11     2_swing_rule_fillers  first_loose_version   t28_d46_fill  30  30 -160.4 -198.6    3  -1.3
+12     2_swing_rule_fillers  first_loose_version       t28_fill  30  30   17.0  -15.2    7  -1.1
+13     2_swing_rule_fillers                   on  t28_core_fill  30  30 -241.2 -139.5   59   3.4
+14     2_swing_rule_fillers                   on   t28_d46_fill  30  30 -160.4  -95.0   55   2.2
+15     2_swing_rule_fillers                   on       t28_fill  30  30   17.0  113.1   54   3.2
+16      3_filler_with_trend                45min  t28_core_fill  30  30 -241.2 -280.3   52  -1.3
+17      3_filler_with_trend                45min   t28_d46_fill  30  30 -160.4 -188.6   40  -0.9
+18      3_filler_with_trend                45min       t28_fill  30  30   17.0  -41.6   51  -2.0
+19      3_filler_with_trend                 both  t28_core_fill  30  30 -241.2 -215.6  104   0.9
+20      3_filler_with_trend                 both   t28_d46_fill  30  30 -160.4 -128.5   92   1.1
+21      3_filler_with_trend                 both       t28_fill  30  30   17.0   81.6  103   2.2
+..                      ...                  ...            ...  ..  ..    ...    ...  ...   ...
+33         4_filler_bracket               ftrail       t28_fill  30  30   47.9   83.6  184   1.2
+34           5_filler_waits                   w3  t28_core_fill  30  30 -234.8 -197.9  258   1.2
+35           5_filler_waits                   w3   t28_d46_fill  30  30 -158.0 -138.8  239   0.6
+36           5_filler_waits                   w3       t28_fill  30  30   47.9    5.6  236  -1.4
+37           5_filler_waits                   w5  t28_core_fill  30  30 -234.8 -215.5  273   0.6
+38           5_filler_waits                   w5   t28_d46_fill  30  30 -158.0 -194.7  253  -1.2
+39           5_filler_waits                   w5       t28_fill  30  30   47.9   54.2  257   0.2
+40           5_filler_waits                   w8  t28_core_fill  30  30 -234.8 -270.3  273  -1.2
+41           5_filler_waits                   w8   t28_d46_fill  30  30 -158.0 -237.1  252  -2.6
+42           5_filler_waits                   w8       t28_fill  30  30   47.9   27.5  258  -0.7
+43              6_two_exits             tt8+mh15        t28_gap  30  30  -93.4  -15.3   55   2.6
+44              6_two_exits          tt8+mh15+ts        t28_gap  30  30  -93.4   -6.6   64   2.9
+45              6_two_exits               tt8+ts        t28_gap  30  30  -93.4   49.4   52   4.8
+46  7_other_side_after_stop             any_stop        t28_gap  30  30  -97.1 -105.8   33  -0.3
+47  7_other_side_after_stop             any_stop       t28_mh15  30  30  -54.6    9.8   21   2.1
+48  7_other_side_after_stop             any_stop        t28_tt8  30  30   20.9   69.9   26   1.6
+49  7_other_side_after_stop          past_origin        t28_gap  30  30  -97.1  -92.2    2   0.2
+50  7_other_side_after_stop          past_origin       t28_mh15  30  30  -54.6  -36.7    1   0.6
+51  7_other_side_after_stop          past_origin        t28_tt8  30  30   20.9   28.3    2   0.2
+52     8_fwd_index_confirms         index 50-78%        t28_fwd  30  30 -203.5 -236.1   90  -1.1
+53     8_fwd_index_confirms           index>=45%        t28_fwd  30  30 -203.5 -231.4   65  -0.9
+54     8_fwd_index_confirms           index>=50%        t28_fwd  30  30 -203.5 -236.1   90  -1.1
+== 07_work\rules.csv rows 720 settings 24 nan 0 not30 0 dup 0 zero-change 0
+   idea                                    setting    book   n  nd   old    new   ch  gain
+0     A                                  9s normal  c20_9y  30  30 241.8  247.4   19   0.2
+1     A                                  9t normal  c20_9y  30  30 241.8  255.2   38   0.4
+2     A                 9t normal less 9s refusals  c20_9y  30  30 241.8  280.5   39   1.3
+3     B                                      14:55  c20_9y  30  30 241.8  111.5    8  -4.3
+4     B                                      15:05  c20_9y  30  30 241.8  126.2   11  -3.9
+5     B                                      15:15  c20_9y  30  30 241.8   58.9   13  -6.1
+6     C                                     30 min  c20_9y  30  30 279.1  396.1    9   3.9
+7     C                                     45 min  c20_9y  30  30 279.1  557.9   11   9.3
+8     C                                     90 min  c20_9y  30  30 279.1  557.9   11   9.3
+9     D                                  within 10  c20_9y  30  30 241.8    9.8   73  -7.7
+10    D                                  within 25  c20_9y  30  30 241.8  -77.4   67 -10.6
+11    D                                  within 40  c20_9y  30  30 241.8  -59.4   64 -10.0
+12    E                                         40  c20_9y  30  30 241.8 -104.2  191 -11.5
+13    E                             40 day extreme  c20_9y  30  30 241.8  121.5   79  -4.0
+14    E                                         60  c20_9y  30  30 241.8  149.2   96  -3.1
+15    F                                       20 %  c20_9y  30  30 279.1  367.7   34   3.0
+16    F                                       25 %  c20_9y  30  30 279.1  397.0   34   3.9
+17    F                                       35 %  c20_9y  30  30 279.1  441.0   35   5.4
+18    G                                        0.5  c20_9y  30  30 241.8  172.6    2  -2.3
+19    G                                       0.75  c20_9y  30  30 241.8  166.3    6  -2.5
+20    G                                        1.0  c20_9y  30  30 241.8  -69.5   24 -10.4
+21    H  c20_9y + refuse impulse older than 11 min  c20_9y  30  30 241.8  294.5   14   1.8
+22    H  c20_9y + refuse impulse older than 13 min  c20_9y  30  30 241.8  258.0    6   0.5
+23    H   c20_9y + refuse impulse older than 8 min  c20_9y  30  30 241.8  302.5   30   2.0
+== 08_work\rules.csv rows 1080 settings 36 nan 0 not30 0 dup 0 zero-change 1
+                            idea   setting         book   n  nd    old    new   ch  gain
+0             0 existing version        fr    fr_c20_9y  30  30  241.8  228.3    8  -0.4
+1             0 existing version        fx    fx_c20_9y  30  30  241.8  -43.1  196  -9.5
+2             0 existing version        lw    lw_c20_9y  30  30  267.5  267.5    0   0.0
+3             0 existing version       pgb   pgb_c20_9y  30  30  267.5  272.8    3   0.2
+4             0 existing version        pm    pm_c20_9y  30  30  267.5  218.4   22  -1.6
+5             0 existing version        rx    rx_c20_9y  30  30  241.8  239.9    1  -0.1
+6             0 existing version      st15  st15_c20_9y  30  30  267.5  226.6   23  -1.4
+7             0 existing version        tp    tp_c20_9y  30  30  267.5  253.8    9  -0.5
+8             0 existing version        ts    ts_c20_9y  30  30  283.3  217.0   31  -2.2
+9                     1 fx pause         a    fx_c20_9y  30  30  -43.1   -3.2   67   1.3
+10                    1 fx pause         b    fx_c20_9y  30  30  -43.1    5.2   69   1.6
+11                    1 fx pause         c    fx_c20_9y  30  30  -43.1   69.3   78   3.7
+12                2 thr stronger        10       thr_hw  30  30  -98.0  -39.3   53   2.0
+13                2 thr stronger        10      thr_sis  30  30 -250.8  -36.1   59   7.2
+14                2 thr stronger        12       thr_hw  30  30  -98.0   64.5   73   5.4
+15                2 thr stronger        12      thr_sis  30  30 -250.8  -13.7   83   7.9
+16                2 thr stronger        16       thr_hw  30  30  -98.0   13.6   83   3.7
+17                2 thr stronger        16      thr_sis  30  30 -250.8  -17.2   89   7.8
+18              3 thr other side  opposite       thr_hw  30  30 -122.5 -151.0   92  -1.0
+19              3 thr other side  opposite      thr_sis  30  30 -249.2   13.4   95   8.8
+20              4 thr first only        30       thr_hw  30  30  -98.0  -64.0   39   1.1
+21              4 thr first only        30      thr_sis  30  30 -250.8 -227.4   37   0.8
+22              4 thr first only        60       thr_hw  30  30  -98.0    9.7   56   3.6
+23              4 thr first only        60      thr_sis  30  30 -250.8 -139.3   53   3.7
+24                   5 quick cut       120       c20_9y  30  30  372.7  369.6   17  -0.1
+25                   5 quick cut        60       c20_9y  30  30  372.7  315.5   32  -1.9
+26                   5 quick cut        90       c20_9y  30  30  372.7  384.7   21   0.4
+27       6 other side after stop       180       c20_9y  30  30  372.7  468.0   23   3.2
+28       6 other side after stop     99999       c20_9y  30  30  372.7  413.5   40   1.4
+29       7 buy again on new high        15       c20_9y  30  30  372.7  197.5   20  -5.8
+30       7 buy again on new high        30       c20_9y  30  30  372.7  184.1   25  -6.3
+31       7 buy again on new high         5       c20_9y  30  30  372.7  217.0   10  -5.2
+32  8 small target ordinary days        10       c20_9y  30  30  372.7  330.0   21  -1.4
+33  8 small target ordinary days         5       c20_9y  30  30  372.7  346.8   42  -0.9
+34  8 small target ordinary days         7       c20_9y  30  30  372.7  387.6   39   0.5
+35    9 fx on ordinary days only  as built       c20_9y  30  30  241.8  334.8   54   3.1
+== 09_work\rules.csv rows 720 settings 24 nan 18 not30 0 dup 0 zero-change 3
+            idea        setting        book   n  nd    old    new    ch  gain
+0      1 SQ-FAIL         edge-5   sq_expand  30  30  144.3   59.7  35.0  -2.8
+1      1 SQ-FAIL       far edge   sq_expand  30  30  144.3  152.8   3.0   0.3
+2      1 SQ-FAIL         middle   sq_expand  30  30  144.3   42.9  17.0  -3.4
+3      2 SQ-MORE     10-min box   sq_expand  30  30  136.3  -28.4 145.0  -5.5
+4      2 SQ-MORE         box .8   sq_expand  30  30  136.3   32.5  67.0  -3.5
+5      2 SQ-MORE       day .10%   sq_expand  30  30  136.3  136.6  10.0   0.0
+6      3 FB-MORE     10 min old  rev_fbreak  30  30   -3.8  -43.5   6.0  -1.3
+7      3 FB-MORE     expiry too  rev_fbreak  30  30   -3.8  -31.0   7.0  -0.9
+8      3 FB-MORE  yesterday too  rev_fbreak  30  30   -3.8  -71.3  24.0  -2.3
+9     4 NB-AGAIN       again 15   noise_brk  30  30   28.9  -40.9  18.0  -2.3
+10    4 NB-AGAIN       again 30   noise_brk  30  30   28.9  -10.4  11.0  -1.3
+11    4 NB-AGAIN        again 5   noise_brk  30  30   28.9  -37.7  23.0  -2.2
+12     5 CH-RENT           1.25    ch_break  30  30  -76.7   20.9  47.0   3.3
+13     5 CH-RENT            1.5    ch_break  30  30  -76.7   72.7  58.0   5.0
+14     5 CH-RENT            2.0    ch_break  30  30  -76.7   24.6  73.0   3.4
+15  6 ADV-REPEAT              0  adv_expand  30  30 -199.3   67.7 194.0   8.9
+16  6 ADV-REPEAT             10  adv_expand  30  30 -199.3   -8.4 201.0   6.4
+17  6 ADV-REPEAT              5  adv_expand  30  30 -199.3   43.9 196.0   8.1
+18     7 ADV-BOX           <=48  adv_expand  30  30 -199.3  -68.4 115.0   4.4
+19     7 ADV-BOX   <=48 & <=.65  adv_expand  30  30 -199.3    5.3 221.0   6.8
+20     7 ADV-BOX           <=60  adv_expand  30  30 -199.3 -136.7  77.0   2.1
+21    8 ITM-HOLD              2      itm_vw  30  30    6.5    0.0   0.0  -0.2
+22    8 ITM-HOLD              3      itm_vw  30  30    6.5    0.0   0.0  -0.2
+23    8 ITM-HOLD              5      itm_vw  30  30    6.5    0.0   0.0  -0.2
+== 10_work\rules.csv rows 2520 settings 84 nan 0 not30 0 dup 0 zero-change 0
+                        idea       setting             book   n  nd    old    new   ch  gain
+0                    1 trend           >=0     futures_only  30  30  -13.5  -34.0  137  -0.7
+1                    1 trend           >=0        m2.0_s0.4  30  30  -30.8  -21.7    4   0.3
+2                    1 trend           >=0        m2.0_s0.5  30  30   19.6   25.0    3   0.2
+3                    1 trend           >=0  m2.0_s0.5_novol  30  30  -27.7  -19.6   14   0.3
+4                    1 trend           >=0     random_entry  30  30 -104.4  -86.9   82   0.6
+5                    1 trend          >=20     futures_only  30  30  -13.5   96.3  160   3.7
+6                    1 trend          >=20        m2.0_s0.4  30  30  -30.8   49.8    8   2.7
+7                    1 trend          >=20        m2.0_s0.5  30  30   19.6   77.1    5   1.9
+8                    1 trend          >=20  m2.0_s0.5_novol  30  30  -27.7   62.5   21   3.0
+9                    1 trend          >=20     random_entry  30  30 -104.4  -72.2  111   1.1
+10                   1 trend          >=40     futures_only  30  30  -13.5   81.5  176   3.2
+11                   1 trend          >=40        m2.0_s0.4  30  30  -30.8   50.0   11   2.7
+12                   1 trend          >=40        m2.0_s0.5  30  30   19.6   83.2    7   2.1
+13                   1 trend          >=40  m2.0_s0.5_novol  30  30  -27.7   68.7   27   3.2
+14                   1 trend          >=40     random_entry  30  30 -104.4  -83.2  129   0.7
+15         2 lower coherence        S>=0.0        m2.0_s0.4  30  30  -30.8  -94.2   16  -2.1
+16         2 lower coherence        S>=0.2        m2.0_s0.4  30  30  -30.8  -62.5    7  -1.1
+17         2 lower coherence        S>=0.3        m2.0_s0.4  30  30  -30.8  -35.5    3  -0.2
+18          3 no regime gate  S_novol>=0.4        m2.0_s0.4  30  30  -30.8   68.7  164   3.3
+19          3 no regime gate  S_novol>=0.5        m2.0_s0.4  30  30  -30.8   42.2  142   2.4
+20          3 no regime gate  S_novol>=0.6        m2.0_s0.4  30  30  -30.8   41.7  111   2.4
+21  4 no volume test + trend           >=0        m2.0_s0.5  30  30   19.6  -19.6   23  -1.3
+..                       ...           ...              ...  ..  ..    ...    ...  ...   ...
+62               7 buy again         20min  m2.0_s0.5_novol  30  30  -28.4  -69.4   19  -1.4
+63               7 buy again         20min     random_entry  30  30  -94.6 -109.6   49  -0.5
+64               7 buy again          5min     futures_only  30  30   20.3  -56.6   68  -2.6
+65               7 buy again          5min        m2.0_s0.4  30  30  -40.9  -77.2    9  -1.2
+66               7 buy again          5min        m2.0_s0.5  30  30   13.2   -5.4    7  -0.6
+67               7 buy again          5min  m2.0_s0.5_novol  30  30  -28.4  -59.3   15  -1.0
+68               7 buy again          5min     random_entry  30  30  -94.6 -117.5   30  -0.8
+69            8 wait to hold           15s     futures_only  30  30   20.3   14.4  236  -0.2
+70            8 wait to hold           15s        m2.0_s0.4  30  30  -40.9   -8.2   34   1.1
+71            8 wait to hold           15s        m2.0_s0.5  30  30   13.2   18.9   23   0.2
+72            8 wait to hold           15s  m2.0_s0.5_novol  30  30  -28.4   -0.7   57   0.9
+73            8 wait to hold           15s     random_entry  30  30  -94.6 -143.2  163  -1.6
+74            8 wait to hold           30s     futures_only  30  30   20.3 -113.5  236  -4.5
+75            8 wait to hold           30s        m2.0_s0.4  30  30  -40.9  -61.1   34  -0.7
+76            8 wait to hold           30s        m2.0_s0.5  30  30   13.2  -45.9   23  -2.0
+77            8 wait to hold           30s  m2.0_s0.5_novol  30  30  -28.4  -39.7   57  -0.4
+78            8 wait to hold           30s     random_entry  30  30  -94.6 -125.1  163  -1.0
+79            8 wait to hold           60s     futures_only  30  30   20.3 -142.7  236  -5.4
+80            8 wait to hold           60s        m2.0_s0.4  30  30  -40.9  -73.6   34  -1.1
+81            8 wait to hold           60s        m2.0_s0.5  30  30   13.2  -37.6   23  -1.7
+82            8 wait to hold           60s  m2.0_s0.5_novol  30  30  -28.4  -48.9   57  -0.7
+83            8 wait to hold           60s     random_entry  30  30  -94.6 -155.7  163  -2.0
+== 11_work\rules.csv rows 1050 settings 35 nan 0 not30 0 dup 0 zero-change 0
+                     idea              setting              book   n  nd    old    new    ch  gain
+0           1 spike clock               filter    straddle_spike  30  30  -94.2   69.1    60   5.4
+1           1 spike clock              rebuild    straddle_spike  30  30   12.6 -157.0    58  -5.7
+2            2 spike room    20 pts, old clock    straddle_spike  30  30   12.6  180.7    77   5.6
+3            2 spike room  20 pts, right clock    straddle_spike  30  30   12.6   44.7    78   1.1
+4            2 spike room    30 pts, old clock    straddle_spike  30  30   12.6  210.5    77   6.6
+5            2 spike room  30 pts, right clock    straddle_spike  30  30   12.6  110.9    77   3.3
+6             3 same gate        partner check      futures_only  30  30  -13.5  -48.3   196  -1.2
+7             3 same gate        partner check  premium_momentum  30  30 -511.0  -91.1   249  14.0
+8             3 same gate        partner check      random_entry  30  30 -109.0  -33.7   135   2.5
+9            4 other side          always fade       fade_switch  30  30 -360.8 -351.5  1229   0.3
+10           4 other side          always fade  fade_switch_r002  30  30 -146.8 -259.6   886  -3.8
+11           4 other side        always follow       fade_switch  30  30 -360.8 -650.2  1253  -9.6
+12           4 other side        always follow  fade_switch_r002  30  30 -146.8 -527.5   923 -12.7
+13           4 other side                other       fade_switch  30  30 -360.8 -880.6  1271 -17.3
+14           4 other side                other  fade_switch_r002  30  30 -146.8 -738.4   929 -19.7
+15           4 other side                other      futures_only  30  30  -21.9 -347.6   236 -10.9
+16           4 other side                other  premium_momentum  30  30 -454.9 -239.4   426   7.2
+17           4 other side                other      random_entry  30  30 -123.1   -2.5   162   4.0
+18           4 other side                other    straddle_spike  30  30    3.6  -83.8    89  -2.9
+19        5 wider bracket                  w24       fade_switch  30  30 -360.8  474.4  1271  27.8
+20        5 wider bracket                  w24  fade_switch_r002  30  30 -146.8  631.8   929  26.0
+21        5 wider bracket                  w36       fade_switch  30  30 -360.8 -209.2  1271   5.1
+22        5 wider bracket                  w36  fade_switch_r002  30  30 -146.8 -101.0   929   1.5
+23          6 bigger jump                   15       fade_switch  30  30 -445.8   -3.3  1214  14.8
+24          6 bigger jump                   15  fade_switch_r002  30  30 -194.3   -2.3   888   6.4
+25          6 bigger jump                   20       fade_switch  30  30 -445.8    1.7  1263  14.9
+26          6 bigger jump                   20  fade_switch_r002  30  30 -194.3   -7.1   922   6.2
+27      7 fade after turn             20 plain            fade20  30  30    0.0  -10.5     4  -0.4
+28      7 fade after turn            20 turn20            fade20  30  30  -10.5    0.0     4   0.4
+29      7 fade after turn            20 turn35            fade20  30  30  -10.5    0.0     4   0.4
+30      7 fade after turn             60 plain            fade60  30  30    0.0  -26.1    11  -0.9
+31      7 fade after turn            60 turn20            fade60  30  30  -26.1   42.6    11   2.3
+32      7 fade after turn            60 turn35            fade60  30  30  -26.1  -10.9    11   0.5
+33  8 against last minute          12-pt trail      random times  30  30 -526.3 -315.4   805   7.0
+34  8 against last minute              bracket      random times  30  30 -341.2 -618.3   806  -9.2
+== 12_work\rules.csv rows 4980 settings 166 nan 0 not30 0 dup 0 zero-change 0
+                                        idea setting                   book   n  nd     old    new    ch  gain
+0                                1 strongest    0.05             n01_absorb  30  30   -93.0    0.0    49   3.1
+1                                1 strongest    0.05           n01_ctl_flow  30  30  -329.6   14.1   543  11.5
+2                                1 strongest    0.05          n01_ctl_price  30  30 -1087.6  -80.7  1694  33.6
+3                                1 strongest    0.05      n01_ctl_price_ind  30  30 -1074.5  -80.7  1702  33.1
+4                                1 strongest    0.05            n01_release  30  30    -8.9    0.0    23   0.3
+5                                1 strongest    0.05             n02_ctl_mr  30  30  -682.6  -60.7  1861  20.7
+6                                1 strongest    0.05              n02_relax  30  30  -217.4  -15.8   467   6.7
+7                                1 strongest    0.05        n06_ctl_breadth  30  30 -1155.0 -192.2  1997  32.1
+8                                1 strongest    0.05               n06_lead  30  30   -57.2    0.0    81   1.9
+9                                1 strongest     0.2             n01_absorb  30  30   -93.0  -13.7    46   2.6
+10                               1 strongest     0.2           n01_ctl_flow  30  30  -329.6  -46.4   445   9.4
+11                               1 strongest     0.2          n01_ctl_price  30  30 -1087.6 -202.2  1463  29.5
+12                               1 strongest     0.2      n01_ctl_price_ind  30  30 -1074.5 -201.6  1472  29.1
+13                               1 strongest     0.2            n01_release  30  30    -8.9    0.0    23   0.3
+14                               1 strongest     0.2             n02_ctl_mr  30  30  -682.6  -95.8  1615  19.6
+15                               1 strongest     0.2              n02_relax  30  30  -217.4  -21.5   394   6.5
+16                               1 strongest     0.2        n06_ctl_breadth  30  30 -1155.0 -500.2  1605  21.8
+17                               1 strongest     0.2               n06_lead  30  30   -57.2  -16.7    61   1.4
+18                               1 strongest     0.5             n01_absorb  30  30   -93.0  -28.9    28   2.1
+19                               1 strongest     0.5           n01_ctl_flow  30  30  -329.6  -87.5   228   8.1
+20                               1 strongest     0.5          n01_ctl_price  30  30 -1087.6 -605.3   960  16.1
+21                               1 strongest     0.5      n01_ctl_price_ind  30  30 -1074.5 -605.0   963  15.6
+..                                       ...     ...                    ...  ..  ..     ...    ...   ...   ...
+144                            7 strong+long      30              n02_relax  30  30  -217.4  -47.9   479   5.7
+145                            7 strong+long      30        n06_ctl_breadth  30  30 -1155.0  157.7  2180  43.8
+146                            7 strong+long      30               n06_lead  30  30   -57.2   30.2    81   2.9
+147                            7 strong+long       5             n01_absorb  30  30   -93.0   -9.3    49   2.8
+148                            7 strong+long       5           n01_ctl_flow  30  30  -329.6  -42.9   575   9.6
+149                            7 strong+long       5          n01_ctl_price  30  30 -1087.6   12.6  1762  36.7
+150                            7 strong+long       5      n01_ctl_price_ind  30  30 -1074.5   17.8  1770  36.4
+151                            7 strong+long       5            n01_release  30  30    -8.9    0.0    23   0.3
+152                            7 strong+long       5             n02_ctl_mr  30  30  -682.6   27.5  1957  23.7
+153                            7 strong+long       5              n02_relax  30  30  -217.4 -108.3   479   3.6
+154                            7 strong+long       5        n06_ctl_breadth  30  30 -1155.0 -485.4  2180  22.3
+155                            7 strong+long       5               n06_lead  30  30   -57.2  -20.6    81   1.2
+156  7b strongest 1 in 20, held (seen first)      15  NEW_n01_ctl_price_ind  30  30     0.0 -145.6   113  -4.9
+157  7b strongest 1 in 20, held (seen first)      15         NEW_n02_ctl_mr  30  30     0.0 -250.8   123  -8.4
+158  7b strongest 1 in 20, held (seen first)      30  NEW_n01_ctl_price_ind  30  30     0.0  -41.2    99  -1.4
+159  7b strongest 1 in 20, held (seen first)      30         NEW_n02_ctl_mr  30  30     0.0 -216.3   113  -7.2
+160  7b strongest 1 in 20, held (seen first)       5  NEW_n01_ctl_price_ind  30  30     0.0 -156.7   136  -5.2
+161  7b strongest 1 in 20, held (seen first)       5         NEW_n02_ctl_mr  30  30     0.0   54.1   140   1.8
+162                          8 no early sale       -             n01_absorb  30  30   -93.0  -88.1    49   0.2
+163                          8 no early sale       -            n01_release  30  30    -8.9  -20.9    23  -0.4
+164                          8 no early sale       -              n02_relax  30  30  -217.4 -203.4   479   0.5
+165                          8 no early sale       -               n06_lead  30  30   -57.2  -49.4    81   0.3
+== 13_work\rules.csv rows 3750 settings 125 nan 0 not30 0 dup 0 zero-change 0
+                   idea setting          book   n  nd     old     new    ch  gain
+0                1 HOLD   15min     p02_clock  30  30  -503.7  -395.7  1226   3.6
+1                1 HOLD   15min   p02_ctl_mom  30  30  -437.1  -472.0   833  -1.2
+2                1 HOLD   15min      p02_top1  30  30  -253.7   -12.7   520   8.0
+3                1 HOLD   15min  p05_adaptive  30  30  -508.2     8.2  1589  17.2
+4                1 HOLD   15min  s01_ctl_cash  30  30   -46.1  -278.7   236  -7.8
+5                1 HOLD   15min  s01_ctl_sfut  30  30  -100.2  -105.2   240  -0.2
+6                1 HOLD   15min  s01_transmit  30  30  -257.0  -182.2   411   2.5
+7                1 HOLD   15min   s03_recruit  30  30 -1208.9  -470.1  2870  24.6
+8                1 HOLD   30min     p02_clock  30  30  -503.7   -82.1  1226  14.1
+9                1 HOLD   30min   p02_ctl_mom  30  30  -437.1  -275.9   833   5.4
+10               1 HOLD   30min      p02_top1  30  30  -253.7   -79.1   520   5.8
+11               1 HOLD   30min  p05_adaptive  30  30  -508.2   259.7  1589  25.6
+12               1 HOLD   30min  s01_ctl_cash  30  30   -46.1  -103.3   236  -1.9
+13               1 HOLD   30min  s01_ctl_sfut  30  30  -100.2  -131.3   240  -1.0
+14               1 HOLD   30min  s01_transmit  30  30  -257.0  -264.7   411  -0.3
+15               1 HOLD   30min   s03_recruit  30  30 -1208.9  -311.9  2870  29.9
+16               1 HOLD    5min     p02_clock  30  30  -503.7  -145.5  1226  11.9
+17               1 HOLD    5min   p02_ctl_mom  30  30  -437.1  -672.0   833  -7.8
+18               1 HOLD    5min      p02_top1  30  30  -253.7    58.3   520  10.4
+19               1 HOLD    5min  p05_adaptive  30  30  -508.2  -234.1  1589   9.1
+20               1 HOLD    5min  s01_ctl_cash  30  30   -46.1  -201.2   236  -5.2
+21               1 HOLD    5min  s01_ctl_sfut  30  30  -100.2  -160.3   240  -2.0
+..                  ...     ...           ...  ..  ..     ...     ...   ...   ...
+103           7 CONFIRM     3pt  s01_transmit  30  30  -257.0   -16.3   411   8.0
+104           7 CONFIRM     3pt   s03_recruit  30  30 -1208.9  -760.8  2870  14.9
+105           7 CONFIRM     5pt  s01_transmit  30  30  -257.0   -80.8   411   5.9
+106           7 CONFIRM     5pt   s03_recruit  30  30 -1208.9  -631.2  2870  19.3
+107           7 CONFIRM     8pt  s01_transmit  30  30  -257.0   -42.5   411   7.1
+108           7 CONFIRM     8pt   s03_recruit  30  30 -1208.9  -331.0  2870  29.3
+109               8 RUN      20  s01_ctl_cash  30  30   -46.1    95.3   236   4.7
+110               8 RUN      20  s01_ctl_sfut  30  30  -100.2   -14.7   240   2.9
+111               8 RUN      20  s01_transmit  30  30  -257.0  -205.4   411   1.7
+112               8 RUN      20   s03_recruit  30  30 -1208.9  -784.0  2870  14.2
+113               8 RUN      30  s01_ctl_cash  30  30   -46.1   -72.8   236  -0.9
+114               8 RUN      30  s01_ctl_sfut  30  30  -100.2  -149.6   240  -1.6
+115               8 RUN      30  s01_transmit  30  30  -257.0  -192.4   411   2.2
+116               8 RUN      30   s03_recruit  30  30 -1208.9  -999.9  2870   7.0
+117               8 RUN    none  s01_ctl_cash  30  30   -46.1  -188.0   236  -4.7
+118               8 RUN    none  s01_ctl_sfut  30  30  -100.2   -71.7   240   1.0
+119               8 RUN    none  s01_transmit  30  30  -257.0   -99.1   411   5.3
+120               8 RUN    none   s03_recruit  30  30 -1208.9  -767.2  2870  14.7
+121  Q3 same exit 12/10    120s  s01_ctl_cash  30  30   -46.1    15.7   236   2.1
+122  Q3 same exit 12/10    120s  s01_ctl_sfut  30  30  -100.2     3.3   240   3.4
+123  Q3 same exit 12/10    120s  s01_transmit  30  30  -257.0  -115.9   411   4.7
+124  Q3 same exit 12/10    120s   s03_recruit  30  30 -1208.9 -1350.1  2870  -4.7
+== 14_work\rules.csv rows 1950 settings 65 nan 0 not30 0 dup 0 zero-change 13
+                                     idea                setting                 book   n  nd    old    new   ch  gain
+0   AUDIT_existing_account_vs_conductor_m                 as_run            conductor  30  30   13.1   65.4   99   1.7
+1   AUDIT_existing_account_vs_conductor_m                 as_run        conductor_alt  30  30   13.1   35.8    2   0.8
+2   AUDIT_existing_account_vs_conductor_m                 as_run  conductor_candidate  30  30   13.1  350.8  223  11.3
+3   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_d1  30  30   13.1 -181.7   77  -6.5
+4   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_f1  30  30   13.1  168.1   73   5.2
+5   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_f2  30  30   13.1   13.1    0   0.0
+6   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_f3  30  30   13.1  134.1   96   4.0
+7   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_f4  30  30   13.1 -100.3  219  -3.8
+8   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_f5  30  30   13.1  -59.2  288  -2.4
+9   AUDIT_existing_account_vs_conductor_m                 as_run         conductor_f6  30  30   13.1    3.0   36  -0.3
+10  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_fd  30  30   13.1    3.1   17  -0.3
+11  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_fo  30  30   13.1  -73.7  256  -2.9
+12  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_g1  30  30   13.1   35.0   54   0.7
+13  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_g2  30  30   13.1   11.7   66  -0.0
+14  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_g3  30  30   13.1  -94.5   65  -3.6
+15  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_g4  30  30   13.1   87.1   89   2.5
+16  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_rt  30  30   13.1  -18.4    4  -1.0
+17  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_sl  30  30   13.1   18.4   81   0.2
+18  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_ts  30  30   13.1  184.3   25   5.7
+19  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_v1  30  30   13.1  161.0  206   4.9
+20  AUDIT_existing_account_vs_conductor_m                 as_run       conductor_wp60  30  30   13.1  -52.1   30  -2.2
+21  AUDIT_existing_account_vs_conductor_m                 as_run         conductor_xs  30  30   13.1   13.1    0   0.0
+..                                    ...                    ...                  ...  ..  ..    ...    ...  ...   ...
+43                              N2_switch     any_control_random           rebuilt_P2  30  30  327.0  292.1   30  -1.2
+44                              N2_switch                 losing           rebuilt_L3  30  30  446.9  559.4   18   3.7
+45                              N2_switch                 losing           rebuilt_P2  30  30  327.0  348.0    3   0.7
+46                              N2_switch  losing_control_random           rebuilt_L3  30  30  446.9  518.4   34   2.4
+47                              N2_switch  losing_control_random           rebuilt_P2  30  30  327.0  348.4   24   0.7
+48                            N3_twin_out                  first           rebuilt_C5  30  30  119.5  -52.0  146  -5.7
+49                            N3_twin_out                   last           rebuilt_C5  30  30  119.5  117.1   18  -0.1
+50                           N4_cost_gate                    0.3         conductor_d1  30  30 -221.3 -246.4   23  -0.8
+51                           N4_cost_gate                    0.3         conductor_f4  30  30 -100.3 -105.5   44  -0.2
+52                           N4_cost_gate                    0.3         conductor_f5  30  30  -59.2 -109.1   65  -1.7
+53                           N4_cost_gate                    0.3          conductor_m  30  30   13.1  -14.4   24  -0.9
+54                           N4_cost_gate            0.3_control         random_entry  30  30 -104.4 -169.2    6  -2.2
+55                           N4_cost_gate                    0.5         conductor_d1  30  30 -221.3 -221.3    0   0.0
+56                           N4_cost_gate                    0.5         conductor_f4  30  30 -100.3 -100.3    0   0.0
+57                           N4_cost_gate                    0.5         conductor_f5  30  30  -59.2  -59.2    0   0.0
+58                           N4_cost_gate                    0.5          conductor_m  30  30   13.1   13.1    0   0.0
+59                           N4_cost_gate            0.5_control         random_entry  30  30 -104.4 -104.4    0   0.0
+60                           N4_cost_gate                    0.8         conductor_d1  30  30 -221.3 -221.3    0   0.0
+61                           N4_cost_gate                    0.8         conductor_f4  30  30 -100.3 -100.3    0   0.0
+62                           N4_cost_gate                    0.8         conductor_f5  30  30  -59.2  -59.2    0   0.0
+63                           N4_cost_gate                    0.8          conductor_m  30  30   13.1   13.1    0   0.0
+64                           N4_cost_gate            0.8_control         random_entry  30  30 -104.4 -104.4    0   0.0
+== 15_work\rules.csv rows 3540 settings 118 nan 0 not30 0 dup 0 zero-change 0
+                                idea                      setting               book   n  nd    old   new    ch  gain
+0         A profit floor on the pair                      pf 10/3       conductor_pf  30  30  329.8 250.3    63  -2.6
+1        B Leader and Breakout added                   p4 no rest       conductor_p4  30  30  329.8 374.8   183   1.5
+2        B Leader and Breakout added                     p4 rest1       conductor_p4  30  30  329.8 344.2   103   0.5
+3        B Leader and Breakout added                     p4 rest2       conductor_p4  30  30  329.8 172.1   108  -5.3
+4    C Opening range on premium plan                           pp       conductor_pp  30  30  329.8 220.5    37  -3.6
+5            D no late Opening range                       pl 0.5       conductor_pl  30  30  329.8 333.9    11   0.1
+6                   E one third book               third book RAW           pair+3rd  30  30  329.8 333.2   171   0.1
+7                   E one third book        third book adv_expand           pair+3rd  30  30  329.8 147.8   317  -6.1
+8                   E one third book            third book c20_8x           pair+3rd  30  30  329.8 191.4   180  -4.6
+9                   E one third book            third book c20_9e           pair+3rd  30  30  329.8  54.9   193  -9.2
+10                  E one third book            third book c20_9h           pair+3rd  30  30  329.8  76.9   175  -8.4
+11                  E one third book            third book c20_9s           pair+3rd  30  30  329.8 392.1   158   2.1
+12                  E one third book            third book c20_9t           pair+3rd  30  30  329.8 109.4   175  -7.3
+13                  E one third book            third book c20_9v           pair+3rd  30  30  329.8 340.0   173   0.3
+14                  E one third book            third book c20_9x           pair+3rd  30  30  329.8 333.2   171   0.1
+15                  E one third book       third book c20_9x_r004           pair+3rd  30  30  329.8 424.5   141   3.2
+16                  E one third book            third book c20_9y           pair+3rd  30  30  329.8 356.7   159   0.9
+17                  E one third book          third book ch_break           pair+3rd  30  30  329.8 181.3    89  -5.0
+18                  E one third book       third book fade_switch           pair+3rd  30  30  329.8 -93.1  1095 -14.1
+19                  E one third book  third book fade_switch_r002           pair+3rd  30  30  329.8 112.9   802  -7.2
+20                  E one third book         third book fr_c20_9y           pair+3rd  30  30  329.8 345.2   159   0.5
+21                  E one third book      third book futures_only           pair+3rd  30  30  329.8 265.0   196  -2.2
+..                               ...                          ...                ...  ..  ..    ...   ...   ...   ...
+96                  E one third book          third book t28_st20           pair+3rd  30  30  329.8 137.1   104  -6.4
+97                  E one third book            third book t28_ts           pair+3rd  30  30  329.8 159.6   107  -5.7
+98                  E one third book           third book t28_tt8           pair+3rd  30  30  329.8 230.5   105  -3.3
+99                  E one third book         third book tp_c20_9y           pair+3rd  30  30  329.8 372.4   155   1.4
+100                 E one third book         third book ts_c20_9y           pair+3rd  30  30  329.8 352.8   158   0.8
+101           F third book gives way                c20_9y yields        pair+c20_9y  30  30  329.8 356.9   136   0.9
+102           F third book gives way                    p4 yields       conductor_p4  30  30  329.8 194.9    90  -4.5
+103           F third book gives way                random yields  pair+random_entry  30  30  329.8 178.1   143  -5.1
+104                 G control random                        rest2       random_entry  30  30 -104.4  12.3    67   3.9
+105           G rest after 2nd loser                        rest2    conductor_alpha  30  30   -5.8 -21.7    10  -0.5
+106           G rest after 2nd loser                        rest2       conductor_av  30  30  226.1 240.7     5   0.5
+107           G rest after 2nd loser                        rest2      conductor_c9s  30  30  -71.2  -6.0    18   2.2
+108           G rest after 2nd loser                        rest2      conductor_cxe  30  30   14.4  -0.1     9  -0.5
+109           G rest after 2nd loser                        rest2       conductor_cy  30  30  -59.0  -9.5    19   1.7
+110           G rest after 2nd loser                        rest2       conductor_f7  30  30  243.8  25.9    96  -7.3
+111           G rest after 2nd loser                        rest2       conductor_f8  30  30   49.2  39.6    98  -0.3
+112           G rest after 2nd loser                        rest2       conductor_fl  30  30 -114.4 -68.4    19   1.5
+113           G rest after 2nd loser                        rest2     conductor_four  30  30    6.8  -7.6     9  -0.5
+114           G rest after 2nd loser                        rest2       conductor_nd  30  30 -166.8  17.5   153   6.1
+115           G rest after 2nd loser                        rest2       conductor_p1  30  30 -141.7 -61.1   115   2.7
+116           G rest after 2nd loser                        rest2       conductor_rg  30  30  -70.6  -8.2    32   2.1
+117               H plan and no late                        pp+pl               pair  30  30  329.8 237.7    40  -3.1
+== 16_work\rules.csv rows 15060 settings 502 nan 0 not30 0 dup 0 zero-change 10
+    idea setting                                              book   n  nd     old     new    ch  gain
+0     A1       1                                 family:adv_expand  30  30  -199.3  -380.9    19  -6.1
+1     A1       1                                   family:ch_break  30  30   -76.7   -76.7     0   0.0
+2     A1       1                                       family:dc12  30  30  -695.7  -694.0    64   0.1
+3     A1       1                                       family:fade  30  30  -488.1  -469.9    49   0.6
+4     A1       1                                     family:fbreak  30  30    33.7    33.7     0   0.0
+5     A1       1                                    family:ft_prem  30  30  -392.2  -390.5    10   0.1
+6     A1       1                                    family:futures  30  30   -33.7   -33.7     0   0.0
+7     A1       1                                     family:itm_vw  30  30     6.5   -39.0     4  -1.5
+8     A1       1                                     family:leader  30  30   -78.9   -45.6    20   1.1
+9     A1       1                                        family:n01  30  30 -1065.0 -1019.8    51   1.5
+10    A1       1                                        family:n02  30  30  -814.7  -797.3    70   0.6
+11    A1       1                                        family:n06  30  30 -1143.8 -1116.7    61   0.9
+12    A1       1                                      family:noise  30  30   -44.0   -30.9     4   0.4
+13    A1       1                                        family:orb  30  30    57.7    47.4     1  -0.3
+14    A1       1                                    family:orbfade  30  30    51.4    49.1     1  -0.1
+15    A1       1                                        family:p02  30  30  -737.4  -718.2    41   0.6
+16    A1       1                                        family:p05  30  30  -503.1  -471.2    61   1.1
+17    A1       1                                   family:prem_mom  30  30  -511.0  -524.8     5  -0.5
+18    A1       1                                        family:s01  30  30  -314.2  -283.1    12   1.0
+19    A1       1                                        family:s03  30  30 -1200.3 -1102.1   233   3.3
+20    A1       1                                  family:sq_expand  30  30   144.3   161.1     1   0.6
+21    A1       1                                   family:straddle  30  30   -94.2   -94.2     0   0.0
+..   ...     ...                                               ...  ..  ..     ...     ...   ...   ...
+480   E4       4                                     family:itm_vw  30  30     6.5    87.3    21   2.7
+481   E4       4                                     family:leader  30  30   -78.9   -51.7   440   0.9
+482   E4       4                                        family:n01  30  30 -1065.0  -400.2  2273  22.2
+483   E4       4                                        family:n02  30  30  -814.7  -527.1  2194   9.6
+484   E4       4                                        family:n06  30  30 -1143.8  -582.1  2206  18.7
+485   E4       4                                      family:noise  30  30   -44.0    13.5    27   1.9
+486   E4       4                                        family:orb  30  30    57.7    -8.7    32  -2.2
+487   E4       4                                    family:orbfade  30  30    51.4    -6.1    22  -1.9
+488   E4       4                                        family:p02  30  30  -737.4  -605.5  2002   4.4
+489   E4       4                                        family:p05  30  30  -503.1  -334.6  1561   5.6
+490   E4       4                                   family:prem_mom  30  30  -511.0    40.7   426  18.4
+491   E4       4  family:pullback (first run, families not merged)  30  30  -215.4   236.6   360  15.1
+492   E4       4                                        family:s01  30  30  -314.2  -404.3   611  -3.0
+493   E4       4                                        family:s03  30  30 -1200.3  -622.0  2828  19.3
+494   E4       4                                  family:sq_expand  30  30   144.3   109.0    60  -1.2
+495   E4       4                                   family:straddle  30  30   -94.2   125.0    89   7.3
+496   E4       4                                family:summit_turn  30  30   -30.5   -11.8    19   0.6
+497   E4       4                                      family:swing  30  30   -99.7   -98.5   805   0.0
+498   E4       4       family:t28 (first run, families not merged)  30  30     9.2   -12.0   679  -0.7
+499   M1     0.2                                         new:speed  30  30     0.0    53.7    41   1.8
+500   M1    0.25                                         new:speed  30  30     0.0  -104.6    30  -3.5
+501   M1     0.3                                         new:speed  30  30     0.0   -69.2    22  -2.3

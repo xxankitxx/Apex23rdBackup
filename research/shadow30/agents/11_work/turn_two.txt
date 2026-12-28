@@ -1,0 +1,55 @@
+missed {(20, 'plain'): 2, (20, 'turn20'): 2, (20, 'turn35'): 1, (60, 'plain'): 1, (60, 'turn20'): 1, (60, 'turn35'): 1}
+fade20 plain  first yr  all     trades  129 days  82 lost 61% avg +0.17 (-1.52 to +1.72) other side -0.24
+fade20 plain  first yr  expiry  trades   24 days  17 lost 67% avg -0.51 (-4.80 to +3.84) other side +3.24
+fade20 plain  first yr  normal  trades  105 days  65 lost 60% avg +0.33 (-1.55 to +2.10) other side -1.03
+fade20 plain  second yr all     trades  123 days  77 lost 63% avg -0.34 (-2.24 to +1.45) other side -0.12
+fade20 plain  second yr expiry  trades   30 days  20 lost 80% avg -4.51 (-7.61 to -1.20) other side +1.49
+fade20 plain  second yr normal  trades   93 days  57 lost 57% avg +1.01 (-1.17 to +3.14) other side -0.64
+fade20 plain  both      all     trades  252 days 159 lost 62% avg -0.07 (-1.30 to +1.15) other side -0.18
+fade20 plain  both      expiry  trades   54 days  37 lost 74% avg -2.73 (-5.40 to -0.01) other side +2.27
+fade20 plain  both      normal  trades  198 days 122 lost 59% avg +0.65 (-0.75 to +1.99) other side -0.85
+fade20 turn20 first yr  all     trades  108 days  70 lost 66% avg -1.59 (-3.34 to +0.04) other side -1.40
+fade20 turn20 first yr  expiry  trades   18 days  14 lost 89% avg -7.18 (-10.51 to -3.37) other side +1.16
+fade20 turn20 first yr  normal  trades   90 days  56 lost 61% avg -0.47 (-2.26 to +1.40) other side -1.92
+fade20 turn20 second yr all     trades  104 days  66 lost 64% avg -0.81 (-2.91 to +1.27) other side -1.93
+fade20 turn20 second yr expiry  trades   24 days  16 lost 67% avg -0.51 (-5.29 to +3.97) other side -3.26
+fade20 turn20 second yr normal  trades   80 days  50 lost 64% avg -0.90 (-3.17 to +1.49) other side -1.53
+fade20 turn20 both      all     trades  212 days 136 lost 65% avg -1.21 (-2.59 to +0.11) other side -1.66
+fade20 turn20 both      expiry  trades   42 days  30 lost 76% avg -3.37 (-6.85 to +0.03) other side -1.37
+fade20 turn20 both      normal  trades  170 days 106 lost 62% avg -0.67 (-2.08 to +0.76) other side -1.73
+fade20 turn35 first yr  all     trades   66 days  43 lost 67% avg -1.71 (-4.37 to +0.71) other side -2.18
+fade20 turn35 first yr  expiry  trades   11 days   9 lost 82% avg -5.06 (-10.51 to +0.40) other side +0.40
+fade20 turn35 first yr  normal  trades   55 days  34 lost 64% avg -1.04 (-3.88 to +1.55) other side -2.69
+fade20 turn35 second yr all     trades   69 days  48 lost 65% avg +0.15 (-2.33 to +2.56) other side -2.30
+fade20 turn35 second yr expiry  trades   15 days  11 lost 60% avg +1.49 (-4.51 to +6.63) other side -4.51
+fade20 turn35 second yr normal  trades   54 days  37 lost 67% avg -0.22 (-2.92 to +2.34) other side -1.69
+fade20 turn35 both      all     trades  135 days  91 lost 66% avg -0.76 (-2.62 to +1.05) other side -2.24
+fade20 turn35 both      expiry  trades   26 days  20 lost 69% avg -1.28 (-5.71 to +3.04) other side -2.43
+fade20 turn35 both      normal  trades  109 days  71 lost 65% avg -0.63 (-2.51 to +1.25) other side -2.20
+fade60 plain  first yr  all     trades  160 days 103 lost 67% avg -1.44 (-2.92 to +0.02) other side -1.61
+fade60 plain  first yr  expiry  trades   38 days  24 lost 79% avg -4.19 (-7.18 to -1.00) other side -3.40
+fade60 plain  first yr  normal  trades  122 days  79 lost 63% avg -0.58 (-2.18 to +1.04) other side -1.05
+fade60 plain  second yr all     trades  154 days 103 lost 55% avg +0.50 (-0.94 to +1.90) other side -1.49
+fade60 plain  second yr expiry  trades   34 days  20 lost 62% avg +0.96 (-1.80 to +4.04) other side -3.45
+fade60 plain  second yr normal  trades  120 days  83 lost 53% avg +0.37 (-1.20 to +1.94) other side -0.93
+fade60 plain  both      all     trades  314 days 206 lost 61% avg -0.49 (-1.53 to +0.53) other side -1.55
+fade60 plain  both      expiry  trades   72 days  44 lost 71% avg -1.76 (-3.79 to +0.37) other side -3.43
+fade60 plain  both      normal  trades  242 days 162 lost 58% avg -0.11 (-1.20 to +1.02) other side -0.99
+fade60 turn20 first yr  all     trades  119 days  81 lost 67% avg -1.82 (-3.33 to -0.28) other side -1.07
+fade60 turn20 first yr  expiry  trades   25 days  19 lost 80% avg -4.51 (-8.11 to -0.91) other side +0.29
+fade60 turn20 first yr  normal  trades   94 days  62 lost 64% avg -1.11 (-2.69 to +0.58) other side -1.43
+fade60 turn20 second yr all     trades  105 days  76 lost 53% avg +1.26 (-0.77 to +3.29) other side -4.05
+fade60 turn20 second yr expiry  trades   25 days  17 lost 56% avg +2.69 (-3.31 to +9.06) other side -6.18
+fade60 turn20 second yr normal  trades   80 days  59 lost 52% avg +0.81 (-0.82 to +2.47) other side -3.39
+fade60 turn20 both      all     trades  224 days 157 lost 61% avg -0.38 (-1.62 to +0.85) other side -2.47
+fade60 turn20 both      expiry  trades   50 days  36 lost 68% avg -0.91 (-4.74 to +2.69) other side -2.95
+fade60 turn20 both      normal  trades  174 days 121 lost 59% avg -0.22 (-1.42 to +0.95) other side -2.33
+fade60 turn35 first yr  all     trades   48 days  39 lost 71% avg -1.93 (-4.52 to +0.50) other side -2.40
+fade60 turn35 first yr  expiry  trades    5 days   4 lost 80% avg -4.51 (-10.51 to +2.35) other side +1.49
+fade60 turn35 first yr  normal  trades   43 days  35 lost 70% avg -1.63 (-4.26 to +0.91) other side -2.85
+fade60 turn35 second yr all     trades   54 days  45 lost 52% avg +1.70 (-1.03 to +4.25) other side -0.80
+fade60 turn35 second yr expiry  trades   16 days  13 lost 69% avg -1.14 (-6.51 to +4.49) other side +0.74
+fade60 turn35 second yr normal  trades   38 days  32 lost 45% avg +2.89 (+0.08 to +5.49) other side -1.45
+fade60 turn35 both      all     trades  102 days  84 lost 61% avg -0.01 (-1.89 to +1.76) other side -1.55
+fade60 turn35 both      expiry  trades   21 days  17 lost 71% avg -1.94 (-7.18 to +2.54) other side +0.92
+fade60 turn35 both      normal  trades   81 days  67 lost 58% avg +0.49 (-1.53 to +2.37) other side -2.19

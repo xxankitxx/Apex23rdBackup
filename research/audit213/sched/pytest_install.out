@@ -1,0 +1,8 @@
+.................E                                                       [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_windows_start_requires_successful_preflight[0-expected1] _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.json, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\worker_error.txt
+=========================== short test summary info ===========================
+ERROR tests/test_install.py::test_windows_start_requires_successful_preflight[0-expected1]
+17 passed, 1 error in 70.13s (0:01:10)
+exit 1

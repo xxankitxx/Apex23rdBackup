@@ -1,0 +1,4 @@
+cycles/s 2.11e+09
+instruments 137 options 84
+warm CPU us: mean 115 p50 110 p99 229 | plain p50 81 greeks p50 143 | wall p50 116 max 3501
+cold CPU us: mean 310 p50 227 p99 943 | plain p50 205 greeks p50 264 | wall p50 256 max 3170

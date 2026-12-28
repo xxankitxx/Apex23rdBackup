@@ -1,0 +1,33 @@
+// Pure arithmetic fixtures for Doc 198. No stream, no engine, no symbols.
+'use strict';
+global.window = {};
+const assert = require('node:assert/strict');
+require(process.cwd()+'/apex/static/insight-model.js');
+const M = window.ApexEvidence;
+const names = ['anchor','stocks','flow','position','structure','sellers'];
+const output = [];
+function test(name, value, quality, expected, {essential=true,pending=false,counter=false,noQueue=false,overlap=0}={}) {
+  const raw = Object.fromEntries(names.map(k=>[k,{quality,value,overlap}]));
+  if(counter)raw.anchor.confirmation=-1;
+  if(noQueue)delete raw.flow;
+  const r = M.assess(raw,essential,pending);
+  assert.equal(r.grade,expected,name);
+  output.push([name,r.coverage,r.net,r.lo,r.hi,r.robust,r.contested,r.grade,M.gradeWord(r.grade)]);
+}
+const yes='Well supported', no='Poorly supported', mixed='Mixed', missing='Insufficient evidence';
+assert.equal(M.SWITCH.ANCHOR_BLOCKS_GRADE,true);
+test('perfect information +35',35,1,yes);
+test('just below +35',34.999,1,mixed);
+test('perfect information -35',-35,1,no);
+test('coverage 90, bound +35',50,.9,yes);
+test('coverage 80, exactly three to one',75,.8,mixed);
+test('coverage 80, just over three to one',75.001,.8,yes);
+test('coverage 75 unanimous',100,.75,mixed);
+test('just under 75',100,.74999,missing);
+test('no queue',100,1,missing,{noQueue:true});
+test('essential false',100,1,missing,{essential:false});
+test('pending',100,1,mixed,{pending:true});
+test('opposite confirmation',100,1,mixed,{counter:true});
+test('net 35 with internal opposition',35,1,mixed,{overlap:3});
+assert.equal(M.gradeWord(yes),yes);
+console.log(JSON.stringify(output,null,1));

@@ -1,0 +1,26 @@
+{
+ "which": "copy",
+ "mode": "lock",
+ "hold": 4.0,
+ "cpu_to_beat": 1.31,
+ "first_beat": 1.41,
+ "stopped_at": null,
+ "fault": null,
+ "sent": 159,
+ "taken": 159,
+ "lock_at": 11.34,
+ "exit_before_close": null,
+ "log": [],
+ "returncode": 0,
+ "files": [
+  "2026-12-28/8be51a92/comparison.html 29034",
+  "2026-12-28/8be51a92/comparison.json 8948",
+  "current.txt 43"
+ ],
+ "report": {
+  "status": "Stopped",
+  "issues": [],
+  "steps": 159,
+  "sent": 159
+ }
+}

@@ -1,0 +1,1 @@
+mkdir -p vix; for f in /d/ApexOptions/data/ticks/2026-1[012]-*.jsonl.gz; do d=$(basename $f .jsonl.gz); [ -s vix/$d.txt ] || (zcat $f | grep -a '^{"k":"vix"' > vix/$d.txt) & while [ $(jobs -r | wc -l) -ge 4 ]; do sleep 0.3; done; done; wait; ls vix | wc -l

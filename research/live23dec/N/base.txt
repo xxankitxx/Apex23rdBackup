@@ -1,0 +1,15 @@
+coin toss, stop first trades 54835 lost 63 % mean -0.90 (-1.00 to -0.81)
+coin toss, target first trades 54835 lost 62 % mean -0.88 (-0.97 to -0.78)
+first half (30, 200) days 227 losing 129 | mean Rs -96 (-345 to +152), before costs +187 | sum -21795 | worst day -7239, without best five -47946
+first half (105, 200) days 230 losing 139 | mean Rs -236 (-466 to -17), before costs +43 | sum -54192 | worst day -8869, without best five -73375
+first half (105, 300) days 41 losing 25 | mean Rs -1102 (-2119 to -291), before costs -806 | sum -45183 | worst day -13070, without best five -54372
+first half (30, 300) days 32 losing 17 | mean Rs +25 (-1122 to +1080), before costs +325 | sum +816 | worst day -12520, without best five -23221
+CHOSEN (30, 300)
+second half days 44 losing 23 | mean Rs -473 (-1248 to +252), before costs -183 | sum -20797 | worst day -8747, without best five -40116
+record only:
+second half (30, 200) days 229 losing 149 | mean Rs -253 (-453 to -46), before costs +40 | sum -57857 | worst day -6586, without best five -82494
+second half (105, 200) days 232 losing 159 | mean Rs -312 (-515 to -116), before costs -23 | sum -72499 | worst day -7752, without best five -92842
+second half (105, 300) days 58 losing 38 | mean Rs -535 (-1094 to +28), before costs -242 | sum -31018 | worst day -6614, without best five -50996
+second half (30, 300) days 44 losing 23 | mean Rs -473 (-1279 to +295), before costs -183 | sum -20797 | worst day -8747, without best five -40116
+chosen, expiry days days 18 losing 7 | mean Rs +110 (-2474 to +2582), before costs +344 | sum +1984 | worst day -12520, without best five -27693
+chosen, other days days 58 losing 33 | mean Rs -379 (-651 to -114), before costs -66 | sum -21965 | worst day -3650, without best five -29474

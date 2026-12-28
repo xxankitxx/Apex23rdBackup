@@ -1,0 +1,25 @@
+FAIL H-01 a pending exit, an armed Pressure exit, a stale mark and the price basis are each said as they are published
+D:\ApexOptions\research\audit213\tests\old\tests\ideas184_model.cjs:16
+  try{fn();cases++;}catch(e){console.error('FAIL',name);throw e;}
+                                                        ^
+
+AssertionError [ERR_ASSERTION]: Leader holds 975 of the 25000 call · paid ₹100.17 (account fill · signal price ₹97). Other books’ positions at 10:03:44 · against none · with it none · flat Opening range, Pullback, Breakout, Filler · 4 of 4 verified. A position held now is not a new signal. No reading supports it now. No reading opposes it now. Not available · AVWAP, Nifty stocks, Queue change, Open interest, Support & resistance, Seller pressure. No reading is available yet. Top-bid size unavailable for 975 units at this instant. The panel cannot establish a directional grade. The exit controller is not published for this trade. These readings change no order.
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas184_model.cjs:260:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_model.cjs:16:7)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas184_model.cjs:253:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

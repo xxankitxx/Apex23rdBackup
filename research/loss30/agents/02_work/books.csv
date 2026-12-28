@@ -1,0 +1,9 @@
+book,trades,lost,straight,gave_back,dear_lost,why_straight,why_dear,entry_check_today,best_change,effect,verdict
+spot_ft_prem10,890,449,141,129,301,"Nifty back inside its 12-minute range within a minute (137 of 141), but 300 of 441 winners also came back; the worst five were expiry afternoons where -10 % is 5 to 14 Nifty points","buys after the option has already jumped; worst cases up 20 to 26 % beyond Nifty's own move in 2 minutes","none on price: premium 20 to 600, quote under 15 s old, delta band; slippage recorded, never tested","none (sell 10 points back inside: +1.2 a day over two years, no better per trade)","average stays -0.3 %",STOP
+spot_orb45,32,14,3,7,9,"7, 10 and 22 Dec: 10 Dec was the wrong range, the others poked 2 to 3 points and turned","buys on the second of the break; none was far above Nifty's own move","none on price, same three contract checks","right opening range (on from 28 Dec)","correct, not a gain",KEEP
+orb_right,32,16,4,6,0,"17 Nov, 7, 8, 22 Dec: 10 to 49 s outside, then back; option under 160 rupees so -10 % is only 18 to 30 points","dear against Nifty (3 % or more) only 3 of 32, 1 lost","as spot_orb45","none passed","-",KEEP
+spot_orb45_r002,6,3,1,2,3,copy of spot_orb45 on expiry days,same,as spot_orb45,none,-,STOP
+spot_orb45_r003,28,11,2,5,7,copy less four refusals,same,as spot_orb45,none,-,KEEP
+spot_orb45_r005,32,14,3,7,9,exact copy,same,as spot_orb45,none,-,STOP
+orbfade,22,10,2,3,0,"16 and 24 Dec: the break it bet against kept going","never dear: it buys a falling option","delta band and quote age; no price check",none tested here,-,KEEP
+mem_brk,0,0,0,0,0,no trade,no trade,-,-,-,KEEP

@@ -1,0 +1,51 @@
+n01_absorb         n49 lost 36 | before costs -1.34, up days before 6/25, after 5 | costs 0.51, lost only to costs 0 | sum before -65 after -91 | best 2 trades +41.1 best day +22.8 worst day -19.3 (2026-11-17) | was+5 lost 4 never up 1% 19 | fault trades 0 sum +0.0 | expiry day n11 avg -2.37 other -1.70
+n01_ctl_flow       n575 lost 315 | before costs -0.00, up days before 14/30, after 10 | costs 0.53, lost only to costs 16 | sum before -2 after -305 | best 2 trades +67.5 best day +37.7 worst day -41.7 (2026-11-20) | was+5 lost 21 never up 1% 174 | fault trades 0 sum +0.0 | expiry day n110 avg -0.13 other -0.62
+n01_ctl_price      n1762 lost 989 | before costs -0.25, up days before 7/30, after 3 | costs 0.52, lost only to costs 28 | sum before -441 after -1356 | best 2 trades +62.1 best day +41.6 worst day -157.3 (2026-12-15) | was+5 lost 58 never up 1% 501 | fault trades 2 sum +5.7 | expiry day n345 avg -1.26 other -0.65
+n01_ctl_price_ind  n1770 lost 990 | before costs -0.23, up days before 9/30, after 3 | costs 0.52, lost only to costs 28 | sum before -413 after -1332 | best 2 trades +62.1 best day +41.6 worst day -157.3 (2026-12-15) | was+5 lost 59 never up 1% 499 | fault trades 2 sum +5.7 | expiry day n346 avg -1.23 other -0.64
+n01_release        n23 lost 15 | before costs +0.15, up days before 7/16, after 7 | costs 0.51, lost only to costs 2 | sum before +3 after -8 | best 2 trades +19.8 best day +8.4 worst day -9.8 (2026-12-14) | was+5 lost 2 never up 1% 7 | fault trades 0 sum +0.0 | expiry day n6 avg -1.22 other -0.06
+n02_ctl_mr         n1957 lost 1062 | before costs +0.16, up days before 16/30, after 3 | costs 0.52, lost only to costs 64 | sum before +308 after -718 | best 2 trades +48.4 best day +56.3 worst day -87.0 (2026-11-20) | was+5 lost 33 never up 1% 675 | fault trades 0 sum +0.0 | expiry day n382 avg +0.04 other -0.47
+n02_relax          n479 lost 249 | before costs +0.04, up days before 16/30, after 8 | costs 0.51, lost only to costs 37 | sum before +20 after -225 | best 2 trades +24.1 best day +22.6 worst day -45.7 (2026-12-01) | was+5 lost 3 never up 1% 187 | fault trades 0 sum +0.0 | expiry day n88 avg -0.42 other -0.48
+n06_ctl_breadth    n2180 lost 1152 | before costs -0.22, up days before 10/30, after 3 | costs 0.52, lost only to costs 28 | sum before -488 after -1628 | best 2 trades +58.1 best day +113.6 worst day -246.0 (2026-12-08) | was+5 lost 70 never up 1% 565 | fault trades 1 sum -24.7 | expiry day n407 avg -1.01 other -0.69
+n06_lead           n81 lost 53 | before costs -0.19, up days before 9/23, after 8 | costs 0.52, lost only to costs 2 | sum before -15 after -57 | best 2 trades +25.4 best day +15.6 worst day -20.1 (2026-12-17) | was+5 lost 0 never up 1% 29 | fault trades 0 sum +0.0 | expiry day n7 avg -2.48 other -0.54
+real book less its comparison, same days, before costs, day-resampled 90 %
+n01_absorb - n01_ctl_price 25 days -1.85 vs -0.76 gap -1.09 [-2.41  0.38] better on 6
+n01_release - n01_ctl_price 16 days -0.36 vs -0.77 gap 0.4 [-1.13  1.92] better on 7
+n01_absorb - n01_ctl_flow 25 days -1.85 vs -0.61 gap -1.24 [-2.59  0.13] better on 5
+n01_release - n01_ctl_flow 16 days -0.36 vs -0.43 gap 0.07 [-1.6   1.62] better on 8
+n02_relax - n02_ctl_mr 30 days -0.47 vs -0.37 gap -0.1 [-0.35  0.13] better on 15
+n06_lead - n06_ctl_breadth 23 days -0.71 vs -0.83 gap 0.13 [-0.74  0.97] better on 9
+n01_ctl_price - n01_ctl_price_ind 30 days -0.77 vs -0.75 gap -0.02 [-0.03 -0.01] better on 0
+twins 1758
+                    book         day      t_in     t_out  rr   strike     ask    exit  peak_bid  low_bid    cost                                               reason  max_age
+38620         n01_absorb  2026-12-15  12:55:55  12:58:29  CE  25900.0   71.30   59.25     7.294  -13.931 -17.551  THESIS (price beyond the zone the signal rested on)      0.0
+24560         n01_absorb  2026-12-01  12:40:44  12:44:55  CE  25900.0   86.40   71.40     7.634  -17.235 -17.488                                                 STOP      1.0
+9835          n01_absorb  2026-11-17  09:26:43  09:33:33  CE  25250.0  112.35   97.55     3.486  -14.784 -14.573                                                 STOP      1.0
+38680       n01_ctl_flow  2026-12-15  13:58:57  14:00:48  PE  26000.0   50.05   38.25     1.898  -22.378 -22.678                                                 STOP      0.0
+31460       n01_ctl_flow  2026-12-08  13:02:01  13:02:27  PE  26050.0   80.20   65.00     2.743  -20.885 -21.185                                                 STOP      0.0
+46019       n01_ctl_flow  2026-12-22  13:46:08  13:47:39  CE  25300.0   63.90   50.65     2.435  -20.424 -21.036                                                 STOP      1.0
+31450      n01_ctl_price  2026-12-08  14:24:29  14:28:43  PE  26000.0   42.70   24.35     5.601  -43.291 -43.391                                                 STOP      0.0
+46000      n01_ctl_price  2026-12-22  14:32:15  14:35:31  PE  25450.0   45.25   30.65    14.994  -29.988 -33.228                                                 STOP      1.0
+31448      n01_ctl_price  2026-12-08  14:17:51  14:19:15  CE  25950.0   55.70   41.25     1.710  -25.833 -26.332                                                 STOP      1.0
+31664  n01_ctl_price_ind  2026-12-08  14:24:29  14:28:43  PE  26000.0   42.70   24.35     5.601  -43.291 -43.391                                                 STOP      0.0
+46240  n01_ctl_price_ind  2026-12-22  14:32:15  14:35:31  PE  25450.0   45.25   30.65    14.994  -29.988 -33.228                                                 STOP      1.0
+31662  n01_ctl_price_ind  2026-12-08  14:17:51  14:19:15  CE  25950.0   55.70   41.25     1.710  -25.833 -26.332                                                 STOP      1.0
+37155        n01_release  2026-12-14  14:14:58  14:17:28  PE  25900.0  141.00  130.10     2.363   -7.488  -9.839                                                 STOP      1.0
+38622        n01_release  2026-12-15  11:28:38  11:28:52  CE  25850.0   89.30   82.15    -0.224   -6.663  -6.963  THESIS (price beyond the zone the signal rested on)      0.0
+49759        n01_release  2026-12-24  11:23:49  11:24:48  CE  25350.0  149.95  143.00     0.434   -4.576  -4.801  THESIS (price beyond the zone the signal rested on)      0.0
+31541         n02_ctl_mr  2026-12-08  14:26:59  14:28:44  PE  26050.0   77.65   58.40     5.491  -26.227 -26.765                                                 STOP      0.0
+46088         n02_ctl_mr  2026-12-22  13:27:47  13:29:01  PE  25350.0   49.20   39.05     0.608  -20.973 -21.032                                                 STOP      0.0
+31538         n02_ctl_mr  2026-12-08  14:17:51  14:19:00  CE  25950.0   55.70   45.05     1.710  -18.902 -19.420                                                 STOP      1.0
+38689          n02_relax  2026-12-15  12:32:51  12:33:04  PE  26000.0   67.60   55.40     0.000  -17.804 -18.347                                                 STOP      0.0
+15426          n02_relax  2026-11-23  14:05:48  14:06:24  CE  25350.0   89.65   73.85     1.339  -18.015 -18.315                                                 STOP      0.0
+31479          n02_relax  2026-12-08  14:03:06  14:04:48  CE  25950.0   61.00   50.95     2.536  -18.384 -17.125                                                 STOP      0.0
+31608    n06_ctl_breadth  2026-12-08  14:25:03  14:28:43  PE  26000.0   43.30   24.35     5.972  -43.091 -44.180                                                 STOP      0.0
+31603    n06_ctl_breadth  2026-12-08  14:09:44  14:12:08  PE  26050.0   72.35   47.90     1.791  -34.022 -34.728                                                 STOP      1.0
+31598    n06_ctl_breadth  2026-12-08  13:40:26  13:43:05  PE  26050.0   74.60   50.55     4.024  -32.193 -32.539                                                 STOP      1.0
+31543           n06_lead  2026-12-08  10:43:58  10:49:00  PE  26150.0  107.65   90.20     1.117  -16.061 -16.556                                                 STOP      3.0
+15524           n06_lead  2026-11-23  09:30:23  09:30:47  CE  25600.0  175.40  161.65     2.113   -7.796  -8.253                                                 STOP      0.0
+22326           n06_lead  2026-11-27  10:06:10  10:08:03  PE  25850.0  174.80  162.25     0.315   -7.180  -7.480                                                 STOP      2.0
+              day      t_in         t_out  rr   strike     ask    exit   cost  after10  after10_end
+30164  2026-12-07  10:04:51  1.796618e+09  PE  25850.0  160.60  157.00 -2.666   22.895       18.208
+42321  2026-12-17  09:36:21  1.797480e+09  CE  25450.0  200.80  204.90  1.144   15.857       -1.325
+28700  2026-12-04  10:40:44  1.796361e+09  CE  25750.0  184.10  183.45 -0.572   12.146       -0.654
+18749  2026-11-25  13:09:41  1.795593e+09  PE  25750.0  268.45  262.65 -2.908   12.144        2.276

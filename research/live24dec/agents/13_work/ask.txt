@@ -1,0 +1,105 @@
+tape price against journal entry, median gap 0.47 %, 95th pct 2.24 %
+
+-- all
+real sale vs random entry, same hold           n 174 days 31 | real lost  56% mean net +1.17 | random lost  53% mean net +0.13 (95% -2.25 to +2.39) | random at or above real 0.192
+fixed 5 min hold, no exits                     n 174 days 31 | real lost  55% mean net +0.72 | random lost  54% mean net -0.34 (95% -2.50 to +1.93) | random at or above real 0.175
+fixed 10 min hold, no exits                    n 174 days 31 | real lost  55% mean net -0.90 | random lost  54% mean net -0.35 (95% -3.38 to +2.81) | random at or above real 0.625
+fixed 15 min hold, no exits                    n 174 days 31 | real lost  56% mean net -0.35 | random lost  54% mean net -0.11 (95% -3.81 to +3.92) | random at or above real 0.542
+fixed 30 min hold, no exits                    n 174 days 31 | real lost  53% mean net +0.11 | random lost  54% mean net +0.33 (95% -4.86 to +5.66) | random at or above real 0.533
+copy of the Leader's exits on both             n 174 days 31 | real lost  50% mean net +1.35 | random lost  53% mean net -0.35 (95% -2.77 to +2.28) | random at or above real 0.091
+
+-- expiry
+real sale vs random entry, same hold           n 110 days  7 | real lost  55% mean net +1.64 | random lost  53% mean net -0.10 (95% -3.52 to +3.26) | random at or above real 0.154
+fixed 5 min hold, no exits                     n 110 days  7 | real lost  55% mean net +1.14 | random lost  54% mean net -0.39 (95% -3.56 to +3.00) | random at or above real 0.182
+fixed 10 min hold, no exits                    n 110 days  7 | real lost  57% mean net -1.07 | random lost  55% mean net -0.49 (95% -5.18 to +4.43) | random at or above real 0.589
+fixed 15 min hold, no exits                    n 110 days  7 | real lost  56% mean net -0.30 | random lost  55% mean net -0.19 (95% -5.86 to +5.93) | random at or above real 0.507
+fixed 30 min hold, no exits                    n 110 days  7 | real lost  53% mean net +0.21 | random lost  55% mean net +0.29 (95% -7.83 to +8.68) | random at or above real 0.507
+copy of the Leader's exits on both             n 110 days  7 | real lost  50% mean net +2.03 | random lost  55% mean net -0.50 (95% -4.20 to +3.33) | random at or above real 0.102
+
+-- other days
+real sale vs random entry, same hold           n  64 days 24 | real lost  56% mean net +0.35 | random lost  53% mean net +0.49 (95% -2.39 to +3.49) | random at or above real 0.528
+fixed 5 min hold, no exits                     n  64 days 24 | real lost  53% mean net -0.00 | random lost  55% mean net -0.27 (95% -1.77 to +1.34) | random at or above real 0.361
+fixed 10 min hold, no exits                    n  64 days 24 | real lost  52% mean net -0.62 | random lost  53% mean net -0.13 (95% -2.11 to +2.04) | random at or above real 0.678
+fixed 15 min hold, no exits                    n  64 days 24 | real lost  55% mean net -0.43 | random lost  53% mean net +0.13 (95% -2.40 to +2.62) | random at or above real 0.670
+fixed 30 min hold, no exits                    n  64 days 24 | real lost  55% mean net -0.08 | random lost  52% mean net +0.23 (95% -3.13 to +3.66) | random at or above real 0.577
+copy of the Leader's exits on both             n  64 days 24 | real lost  50% mean net +0.19 | random lost  50% mean net -0.11 (95% -2.53 to +2.57) | random at or above real 0.392
+
+copy check: real entries, copied exits mean gross +1.86; ts records
+matched 147 copy +1.37 recorded +0.93 corr 0.96, same winner/loser 135
+
+## 1 FADED MOVE, normal days
+  all
+  as it is                       n  64 lost  36 (56%) mean +0.35 sum +22.6
+  kept                           n  31 lost  19 (61%) mean -1.83 sum -56.8
+  refused (their real result)    n  33 lost  17 (52%) mean +2.41 sum +79.4
+  first half
+  as it is                       n  33 lost  20 (61%) mean +0.91 sum +30.0
+  kept                           n  19 lost  12 (63%) mean -0.90 sum -17.1
+  refused (their real result)    n  14 lost   8 (57%) mean +3.37 sum +47.1
+  second half
+  as it is                       n  31 lost  16 (52%) mean -0.24 sum -7.4
+  kept                           n  12 lost   7 (58%) mean -3.31 sum -39.7
+  refused (their real result)    n  19 lost   9 (47%) mean +1.70 sum +32.3
+  other
+  as it is                       n  64 lost  36 (56%) mean +0.35 sum +22.6
+  kept                           n  31 lost  19 (61%) mean -1.83 sum -56.8
+  refused (their real result)    n  33 lost  17 (52%) mean +2.41 sum +79.4
+kept vs random entries                         n  31 days 20 | real lost  61% mean net -1.83 | random lost  54% mean net -0.00 (95% -3.87 to +4.04) | random at or above real 0.818
+  refusing the same number at random does as well: 0.86
+
+## 2 WAIT ONE MINUTE
+  all
+  as it is                       n 174 lost  97 (56%) mean +1.17 sum +203.1
+  kept                           n  78 lost  41 (53%) mean +3.04 sum +236.8
+  refused (their real result)    n  96 lost  68 (71%) mean -5.69 sum -546.0
+  first half
+  as it is                       n  75 lost  45 (60%) mean +2.09 sum +156.8
+  kept                           n  36 lost  20 (56%) mean +2.50 sum +90.0
+  refused (their real result)    n  39 lost  26 (67%) mean -3.63 sum -141.7
+  second half
+  as it is                       n  99 lost  52 (53%) mean +0.47 sum +46.3
+  kept                           n  42 lost  21 (50%) mean +3.50 sum +146.8
+  refused (their real result)    n  57 lost  42 (74%) mean -7.09 sum -404.3
+  expiry
+  as it is                       n 110 lost  61 (55%) mean +1.64 sum +180.5
+  kept                           n  44 lost  24 (55%) mean +3.87 sum +170.4
+  refused (their real result)    n  66 lost  47 (71%) mean -6.40 sum -422.4
+  other
+  as it is                       n  64 lost  36 (56%) mean +0.35 sum +22.6
+  kept                           n  34 lost  17 (50%) mean +1.95 sum +66.4
+  refused (their real result)    n  30 lost  21 (70%) mean -4.12 sum -123.6
+kept vs random entries                         n  78 days 24 | real lost  53% mean net +3.04 | random lost  51% mean net +0.97 (95% -2.61 to +4.72) | random at or above real 0.130
+
+## 3 LATE IN THE DAY MOVE
+  all
+  as it is                       n 174 lost  97 (56%) mean +1.17 sum +203.1
+  kept                           n 132 lost  71 (54%) mean +2.21 sum +291.2
+  refused (their real result)    n  42 lost  26 (62%) mean -2.10 sum -88.2
+  first half
+  as it is                       n  75 lost  45 (60%) mean +2.09 sum +156.8
+  kept                           n  48 lost  29 (60%) mean +2.60 sum +124.6
+  refused (their real result)    n  27 lost  16 (59%) mean +1.19 sum +32.2
+  second half
+  as it is                       n  99 lost  52 (53%) mean +0.47 sum +46.3
+  kept                           n  84 lost  42 (50%) mean +1.98 sum +166.7
+  refused (their real result)    n  15 lost  10 (67%) mean -8.02 sum -120.3
+  expiry
+  as it is                       n 110 lost  61 (55%) mean +1.64 sum +180.5
+  kept                           n  78 lost  40 (51%) mean +4.18 sum +326.0
+  refused (their real result)    n  32 lost  21 (66%) mean -4.55 sum -145.5
+  other
+  as it is                       n  64 lost  36 (56%) mean +0.35 sum +22.6
+  kept                           n  54 lost  31 (57%) mean -0.64 sum -34.8
+  refused (their real result)    n  10 lost   5 (50%) mean +5.74 sum +57.4
+kept vs random entries                         n 132 days 30 | real lost  54% mean net +2.21 | random lost  55% mean net -0.31 (95% -2.85 to +2.51) | random at or above real 0.040
+  refusing the same number at random does as well: 0.12
+
+-10 % sale, from the journal low (sold at -10.5):
+c20_9y all trades 175 touched -10: 77 | losers 65 better +233.0 | winners cut 12 cost -296.9 | net -63.9 sum before +276.5
+   winners cut: [('2026-11-09', '09:35:29', -12.2, 6.7), ('2026-11-09', '10:38:12', -13.0, 14.4), ('2026-11-09', '11:57:17', -10.2, 23.4), ('2026-11-17', '13:29:43', -13.3, 34.0), ('2026-11-23', '11:53:07', -11.1, 2.6), ('2026-12-01', '09:43:39', -14.2, 11.2), ('2026-12-01', '13:38:00', -15.1, 30.1), ('2026-12-08', '09:33:44', -10.4, 5.1), ('2026-12-14', '11:00:12', -11.4, 5.5), ('2026-12-15', '09:47:06', -11.0, 31.2), ('2026-12-15', '11:24:45', -15.1, 0.8), ('2026-12-22', '14:15:50', -10.1, 5.9)]
+c20_9y expiry trades 110 touched -10: 61 | losers 50 better +201.6 | winners cut 11 cost -280.8 | net -79.2 sum before +236.6
+c20_9y other trades 65 touched -10: 16 | losers 15 better +31.3 | winners cut 1 cost -16.0 | net +15.3 sum before +39.9
+ts_c20_9y all trades 156 touched -10: 68 | losers 59 better +191.1 | winners cut 9 cost -221.1 | net -30.0 sum before +120.8
+   winners cut: [('2026-11-17', '13:29:43', -13.3, 34.0), ('2026-11-23', '11:53:07', -11.1, 2.6), ('2026-12-01', '09:43:39', -14.2, 11.2), ('2026-12-01', '12:16:23', -11.1, 5.7), ('2026-12-01', '13:38:00', -15.1, 30.1), ('2026-12-08', '09:33:44', -10.4, 5.1), ('2026-12-15', '09:47:06', -11.0, 31.2), ('2026-12-15', '11:24:45', -15.1, 0.8), ('2026-12-22', '14:15:50', -10.1, 5.9)]
+ts_c20_9y expiry trades 100 touched -10: 56 | losers 47 better +195.7 | winners cut 9 cost -221.1 | net -25.4 sum before +172.7
+ts_c20_9y other trades 56 touched -10: 12 | losers 12 better -4.6 | winners cut 0 cost +0.0 | net -4.6 sum before -51.9

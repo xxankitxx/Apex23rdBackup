@@ -1,0 +1,17 @@
+research/audits/doc210/check_bridge.py
+OLD
+        from .live_bridge import Link, shared_memory
+
+NEW
+        from .live_bridge import HEART, Link, get, shared_memory
+
+OLD
+            e.day = t.date().isoformat()
+            link.after_step(e, True, time.perf_counter())
+
+NEW
+            e.day = t.date().isoformat()
+            ready = time.monotonic() + 90
+            while not get(link.buf, HEART) and time.monotonic() < ready:
+                time.sleep(.05)
+            link.after_step(e, True, time.perf_counter())

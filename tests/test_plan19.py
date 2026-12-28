@@ -176,7 +176,7 @@ def test_d115_signal_recorded_on_the_trade_and_in_the_learning_record():
     assert t["signal"] == sg and t["t_out"] == 1100.0
     learning.record_day("2026-10-21", {"m2.0_s0.5": b})
     rows = [r for r in learning._read_days_rows()[0] if r["book"] == "m2.0_s0.5"]
-    assert rows and rows[0]["trades"][0]["signal"]["z"] == 3.0
+    assert rows and rows[-1]["trades"][0]["signal"]["z"] == 3.0        # the last one written: another test file may have saved this day too
 
 
 def test_new_reasons_have_their_own_class():

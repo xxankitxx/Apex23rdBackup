@@ -1,0 +1,11 @@
+skipped days 0
+trades 954 days 383 lost 590 mean -0.66 | up5 593 of them lost 233 | up10 428 lost 101
+R1 lower high+low    6 sold early 518 on 291d better 269 | losers saved 158 winners lost  25 winners cut 246 | lost 590->457 | gain     -79 (odd -56 even -23 first half +284 second -364) mean -0.66->-0.74 | same waits at random +36, rule better in 0.18
+R1 lower high+low   10 sold early 363 on 232d better 197 | losers saved  95 winners lost  29 winners cut 164 | lost 590->524 | gain     -70 (odd -32 even -38 first half +255 second -324) mean -0.66->-0.73 | same waits at random +27, rule better in 0.23
+R1 lower high+low   15 sold early 206 on 159d better 107 | losers saved  42 winners lost  25 winners cut  96 | lost 590->573 | gain     +11 (odd -18 even +29 first half +147 second -136) mean -0.66->-0.65 | same waits at random +21, rule better in 0.46
+R2 flash            20 sold early 408 on 249d better 201 | losers saved 136 winners lost   5 winners cut 207 | lost 590->459 | gain    +258 (odd +230 even +27 first half +275 second -17) mean -0.66->-0.39 | same waits at random +34, rule better in 0.93
+R2 flash            45 sold early 359 on 228d better 181 | losers saved 109 winners lost   8 winners cut 178 | lost 590->489 | gain     +86 (odd +94 even -8 first half +131 second -45) mean -0.66->-0.57 | same waits at random +20, rule better in 0.67
+R2 flash            90 sold early 283 on 197d better 138 | losers saved  77 winners lost  18 winners cut 145 | lost 590->531 | gain     -62 (odd +11 even -73 first half +28 second -91) mean -0.66->-0.73 | same waits at random +12, rule better in 0.29
+R3 premium fails     3 sold early 219 on 166d better 127 | losers saved  57 winners lost  30 winners cut  91 | lost 590->563 | gain     +15 (odd +52 even -37 first half +179 second -163) mean -0.66->-0.65 | same waits at random +18, rule better in 0.49
+R3 premium fails     5 sold early  82 on  73d better  50 | losers saved  13 winners lost   9 winners cut  30 | lost 590->586 | gain      +8 (odd +23 even -16 first half +21 second -13) mean -0.66->-0.65 | same waits at random +6, rule better in 0.51
+R3 premium fails     7 sold early  30 on  30d better  19 | losers saved   5 winners lost   6 winners cut  10 | lost 590->591 | gain     -34 (odd +35 even -70 first half -19 second -15) mean -0.66->-0.70 | same waits at random +2, rule better in 0.20

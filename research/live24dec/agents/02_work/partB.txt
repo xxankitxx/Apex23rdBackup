@@ -1,0 +1,96 @@
+{'book trades': 912, 'left out, open in a gap': 39} distinct (minute, side): 364 losers 208 avg -0.50
+B. all books 24 Dec: FOR | AGAINST | SILENT ; p alone, p corrected (win, avg)
+evidence     98 trades  53 lost  45 won avg -0.25 |   75 trades  39 lost  36 won avg -0.05 |  191 trades 116 lost  75 won avg -0.81 | diff win -2 avg -0.20 p 0.83/0.86 corrected 1.00/1.00
+forecast    103 trades  63 lost  40 won avg -0.92 |  251 trades 140 lost 111 won avg -0.32 |   10 trades   5 lost   5 won avg -0.89 | diff win -5 avg -0.60 p 0.44/0.34 corrected 1.00/1.00
+sidenow     115 trades  60 lost  55 won avg -0.17 |  100 trades  58 lost  42 won avg -1.00 |  149 trades  90 lost  59 won avg -0.43 | diff win +6 avg +0.83 p 0.59/0.57 corrected 0.99/0.98
+sidewatch   184 trades 101 lost  83 won avg -0.63 |  180 trades 107 lost  73 won avg -0.38 |    0 trades   0 lost   0 won avg +0.00 | diff win +5 avg -0.25 p 0.65/0.94 corrected 1.00/1.00
+premium      35 trades  23 lost  12 won avg -0.72 |   31 trades  12 lost  19 won avg +0.74 |  298 trades 173 lost 125 won avg -0.61 | diff win -27 avg -1.45 p 0.09/0.29 corrected 0.91/1.00
+lab          41 trades  25 lost  16 won avg -0.65 |   34 trades  21 lost  13 won avg -1.60 |  289 trades 162 lost 127 won avg -0.36 | diff win +1 avg +0.95 p 0.94/0.40 corrected 1.00/1.00
+conditions   50 trades  26 lost  24 won avg +0.40 |   47 trades  27 lost  20 won avg -1.02 |  267 trades 155 lost 112 won avg -0.58 | diff win +5 avg +1.42 p 0.76/0.35 corrected 1.00/1.00
+total       138 trades  78 lost  60 won avg -0.76 |  127 trades  75 lost  52 won avg -0.83 |   99 trades  55 lost  44 won avg +0.27 | diff win +3 avg +0.07 p 0.83/0.98 corrected 1.00/1.00
+count        97 trades  59 lost  38 won avg -1.11 |  119 trades  67 lost  52 won avg -0.70 |  148 trades  82 lost  66 won avg +0.05 | diff win -5 avg -0.41 p 0.66/0.81 corrected 1.00/1.00
+calls  171 trades 105 lost  66 won avg -1.04
+puts  193 trades 103 lost  90 won avg -0.03
+C2 alarm 0: 11 trades with it, 4 lost, avg +1.57; index points for the side from alarm to exit +7.5, against same-age no-alarm difference +5.7; worse after in 3; distinct half-hours 3
+C2 alarm -20: 34 trades with it, 19 lost, avg -0.10; index points for the side from alarm to exit +3.6, against same-age no-alarm difference +2.3; worse after in 19; distinct half-hours 8
+C1 main account
+apex_edge PE 21.4 net_rs 20810.44
+   09:28:59 n 6 total -29 count -2 net Rs None {'evidence': -0.17, 'forecast': 0.22, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   09:30:00 n 6 total -30 count -2 net Rs None {'evidence': -0.21, 'forecast': 0.23, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   09:30:59 n 7 total -35 count -3 net Rs None {'evidence': -0.21, 'forecast': 0.26, 'sidenow': 0.0, 'sidewatch': -1.0, 'premium': -0.5, 'lab': 0.0, 'conditions': -1.0}
+   09:31:59 n 7 total -31 count -1 net Rs -2311 {'evidence': 0.04, 'forecast': 0.31, 'sidenow': 0.0, 'sidewatch': -1.0, 'premium': -0.5, 'lab': 0.0, 'conditions': -1.0}
+   09:33:00 n 7 total -24 count -1 net Rs 4309 {'evidence': 0.08, 'forecast': 0.15, 'sidenow': 0.0, 'sidewatch': -1.0, 'premium': -0.5, 'lab': 0.0, 'conditions': -0.4}
+   09:34:00 n 7 total -9 count +1 net Rs 7219 {'evidence': 0.02, 'forecast': 0.09, 'sidenow': 0.0, 'sidewatch': -1.0, 'premium': -0.5, 'lab': 0.0, 'conditions': 0.8}
+   09:34:59 n 7 total -20 count -3 net Rs 4167 {'evidence': -0.09, 'forecast': -0.2, 'sidenow': 0.0, 'sidewatch': -1.0, 'premium': -0.5, 'lab': 0.0, 'conditions': 0.4}
+   09:36:00 n 7 total -14 count -1 net Rs -777 {'evidence': -0.11, 'forecast': 0.25, 'sidenow': 0.0, 'sidewatch': -1.0, 'premium': -0.5, 'lab': 0.0, 'conditions': 0.4}
+   09:36:59 n 6 total -30 count -2 net Rs -3281 {'evidence': -0.23, 'forecast': 0.02, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.6}
+   09:38:00 n 6 total -31 count -2 net Rs -5915 {'evidence': -0.13, 'forecast': 0.04, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   09:39:00 n 6 total -19 count +0 net Rs None {'evidence': 0.21, 'forecast': 0.06, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.4}
+   09:40:00 n 6 total -14 count +0 net Rs 3041 {'evidence': 0.06, 'forecast': -0.11, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.2}
+   09:41:00 n 6 total -1 count +0 net Rs 7975 {'evidence': 0.16, 'forecast': -0.25, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   09:41:59 n 6 total -1 count +2 net Rs 1935 {'evidence': 0.05, 'forecast': 0.12, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   09:42:59 n 6 total +3 count +0 net Rs 10670 {'evidence': 0.24, 'forecast': -0.07, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   09:43:59 n 6 total +16 count +3 net Rs None {'evidence': 0.16, 'forecast': 0.32, 'sidenow': 0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   09:45:00 n 6 total -2 count +0 net Rs 14495 {'evidence': 0.22, 'forecast': -0.32, 'sidenow': 0.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+spot_orb45 PE 11.3 net_rs 13338.3
+   10:00:59 n 6 total +54 count +5 net Rs 3938 {'evidence': 0.22, 'forecast': 0.04, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:02:00 n 6 total +18 count +1 net Rs 5141 {'evidence': 0.08, 'forecast': -0.02, 'sidenow': 1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:02:59 n 6 total +11 count +1 net Rs 3429 {'evidence': 0.13, 'forecast': -0.25, 'sidenow': 1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   10:03:59 n 6 total +13 count +1 net Rs 4879 {'evidence': 0.29, 'forecast': -0.13, 'sidenow': 1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.6}
+   10:04:59 n 6 total +14 count +3 net Rs -1265 {'evidence': 0.12, 'forecast': 0.16, 'sidenow': 0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   10:06:00 n 6 total +8 count +2 net Rs None {'evidence': 0.01, 'forecast': 0.09, 'sidenow': 0.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.6}
+   10:06:59 n 6 total +13 count +2 net Rs -5229 {'evidence': 0.11, 'forecast': 0.24, 'sidenow': 0.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.6}
+   10:07:59 n 6 total +13 count +2 net Rs -2738 {'evidence': 0.13, 'forecast': 0.04, 'sidenow': 0.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.4}
+   10:09:00 n 6 total +22 count +1 net Rs None {'evidence': 0.09, 'forecast': -0.09, 'sidenow': 0.5, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.2}
+   10:09:59 n 6 total +31 count +3 net Rs None {'evidence': 0.16, 'forecast': -0.23, 'sidenow': 0.75, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 0.2}
+   10:10:59 n 6 total +11 count +1 net Rs 1907 {'evidence': 0.14, 'forecast': -0.23, 'sidenow': 0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:12:00 n 6 total +11 count +1 net Rs None {'evidence': 0.15, 'forecast': -0.02, 'sidenow': 0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   10:13:00 n 6 total +17 count +1 net Rs None {'evidence': 0.11, 'forecast': -0.11, 'sidenow': 1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:14:00 n 6 total +18 count +1 net Rs None {'evidence': 0.17, 'forecast': -0.12, 'sidenow': 1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:14:59 n 6 total +11 count +1 net Rs 1437 {'evidence': 0.13, 'forecast': -0.08, 'sidenow': 1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.6}
+   10:16:00 n 6 total +48 count +3 net Rs None {'evidence': 0.27, 'forecast': -0.39, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:17:00 n 6 total +48 count +3 net Rs None {'evidence': 0.26, 'forecast': -0.38, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:18:00 n 6 total +48 count +3 net Rs None {'evidence': 0.18, 'forecast': -0.32, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:18:59 n 6 total +47 count +3 net Rs 22213 {'evidence': 0.23, 'forecast': -0.4, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:20:00 n 6 total +51 count +3 net Rs None {'evidence': 0.15, 'forecast': -0.07, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 1.0}
+   10:20:59 n 6 total +49 count +3 net Rs None {'evidence': 0.3, 'forecast': -0.17, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 0.8}
+   10:22:00 n 6 total +40 count +3 net Rs None {'evidence': 0.12, 'forecast': -0.11, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 0.4}
+   10:22:59 n 6 total +45 count +3 net Rs 23751 {'evidence': 0.15, 'forecast': -0.06, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 0.6}
+   10:24:00 n 6 total +38 count +4 net Rs None {'evidence': 0.11, 'forecast': 0.16, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': 0.0}
+   10:25:00 n 6 total +29 count +3 net Rs 19459 {'evidence': 0.13, 'forecast': 0.0, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.4}
+   10:25:59 n 6 total +23 count +1 net Rs 18574 {'evidence': 0.06, 'forecast': -0.11, 'sidenow': 1.0, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.6}
+apex_edge PE -10.5 net_rs -13463.87
+   11:06:58 n 6 total +19 count +2 net Rs -859 {'evidence': 0.05, 'forecast': 0.03, 'sidenow': 0.75, 'sidewatch': 1.0, 'lab': -0.5, 'conditions': -0.2}
+   11:07:59 n 6 total +11 count +0 net Rs -7956 {'evidence': 0.03, 'forecast': -0.04, 'sidenow': 0.75, 'sidewatch': 1.0, 'lab': -0.5, 'conditions': -0.6}
+   11:09:00 n 6 total +20 count +3 net Rs None {'evidence': 0.03, 'forecast': 0.04, 'sidenow': 0.75, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.6}
+   11:09:59 n 6 total +20 count +1 net Rs -10908 {'evidence': 0.05, 'forecast': -0.0, 'sidenow': 0.75, 'sidewatch': 1.0, 'lab': 0.0, 'conditions': -0.6}
+apex_edge CE -1.9 net_rs -2053.79
+   11:47:00 n 7 total -32 count -2 net Rs None {'evidence': -0.13, 'forecast': 0.01, 'sidenow': -1.0, 'sidewatch': -1.0, 'premium': 0.5, 'lab': 0.0, 'conditions': -0.6}
+   11:48:00 n 7 total -4 count +0 net Rs 6169 {'evidence': 0.04, 'forecast': -0.15, 'sidenow': -0.5, 'sidewatch': -1.0, 'premium': 0.5, 'lab': 0.0, 'conditions': 0.8}
+   11:49:00 n 7 total -6 count -2 net Rs None {'evidence': -0.03, 'forecast': -0.2, 'sidenow': -0.5, 'sidewatch': -1.0, 'premium': 0.5, 'lab': 0.0, 'conditions': 0.8}
+   11:50:00 n 6 total -24 count -3 net Rs None {'evidence': -0.1, 'forecast': -0.05, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.2}
+   11:50:59 n 6 total -14 count +1 net Rs 645 {'evidence': 0.04, 'forecast': 0.44, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.2}
+   11:52:00 n 6 total -9 count -1 net Rs None {'evidence': -0.01, 'forecast': 0.55, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.4}
+   11:53:00 n 6 total -40 count -3 net Rs 1404 {'evidence': -0.06, 'forecast': 0.17, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -1.0}
+   11:54:00 n 6 total -39 count -3 net Rs None {'evidence': -0.15, 'forecast': 0.36, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   11:55:00 n 6 total -47 count -3 net Rs None {'evidence': -0.2, 'forecast': 0.4, 'sidenow': -1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -1.0}
+   11:56:00 n 6 total -42 count -5 net Rs None {'evidence': -0.12, 'forecast': -0.04, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.6}
+   11:57:00 n 6 total -49 count -3 net Rs None {'evidence': -0.16, 'forecast': 0.03, 'sidenow': -1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   11:57:59 n 6 total -51 count -5 net Rs None {'evidence': -0.1, 'forecast': -0.4, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   11:58:59 n 6 total -50 count -5 net Rs -8168 {'evidence': -0.23, 'forecast': -0.22, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   12:00:00 n 6 total -41 count -5 net Rs -7331 {'evidence': -0.13, 'forecast': -0.2, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.4}
+   12:00:59 n 6 total -46 count -5 net Rs -6482 {'evidence': -0.12, 'forecast': -0.08, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   12:02:00 n 6 total -33 count -4 net Rs None {'evidence': -0.16, 'forecast': -0.09, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.0}
+   12:03:00 n 6 total -54 count -5 net Rs -10429 {'evidence': -0.23, 'forecast': -0.23, 'sidenow': -1.0, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.8}
+   12:03:59 n 6 total -29 count -3 net Rs None {'evidence': -0.05, 'forecast': -0.16, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.2}
+   12:05:00 n 6 total -30 count -3 net Rs None {'evidence': -0.02, 'forecast': -0.41, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.4}
+   12:05:59 n 6 total -35 count -3 net Rs -1038 {'evidence': -0.09, 'forecast': -0.68, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.4}
+   12:07:00 n 6 total -16 count -1 net Rs None {'evidence': 0.04, 'forecast': -0.32, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   12:08:00 n 6 total -15 count -3 net Rs None {'evidence': -0.13, 'forecast': -0.05, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   12:08:59 n 6 total -13 count -3 net Rs 3272 {'evidence': -0.08, 'forecast': -0.0, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   12:09:59 n 6 total -12 count -1 net Rs 3701 {'evidence': 0.08, 'forecast': -0.12, 'sidenow': -0.5, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': 0.8}
+   12:11:00 n 6 total -37 count -5 net Rs -3468 {'evidence': -0.28, 'forecast': -0.0, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.2}
+   12:11:59 n 6 total -33 count -3 net Rs -2793 {'evidence': -0.05, 'forecast': 0.2, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -0.4}
+   12:12:59 n 6 total -45 count -3 net Rs None {'evidence': -0.12, 'forecast': 0.19, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.0, 'conditions': -1.0}
+   12:14:00 n 6 total -30 count -2 net Rs None {'evidence': -0.1, 'forecast': 0.13, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.5, 'conditions': -0.6}
+   12:15:00 n 6 total -36 count -4 net Rs -1674 {'evidence': -0.04, 'forecast': -0.09, 'sidenow': -0.75, 'sidewatch': -1.0, 'lab': 0.5, 'conditions': -0.8}

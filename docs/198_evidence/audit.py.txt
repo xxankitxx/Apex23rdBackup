@@ -1,0 +1,135 @@
+"""Doc 198. Offline aggregation only. Run from the project root with Python 3, numpy and pandas.
+Reads only the two named dashboard logs. Writes JSON to stdout. No engine, signals or simulated execution.
+"""
+from pathlib import Path
+import sys, json, hashlib, datetime as dt
+from collections import Counter, defaultdict
+import pandas as pd
+import numpy as np
+IST=dt.timezone(dt.timedelta(hours=5,minutes=30))
+def clock(t):return dt.datetime.fromtimestamp(t,IST).strftime("%H:%M:%S.%f")[:-3]
+B=np.array([15.,20.,30.,12.,15.,8.])
+names=['anchor','stocks','queue','OI','levels','sellers']
+rows=[]; votes=[]; fills={}; stages={}; days={}; reasons=defaultdict(Counter)
+for day in [23,24]:
+    src=Path(f'data/evidence/2026-12-{day}.jsonl')
+    h=hashlib.sha256()
+    seen=Counter(); seconds=set(); pairs=Counter(); versions=Counter(); priceReasons=Counter();priceMax=-999;priceBest=-999;priceBestNeg=-999;priceValid=0;priceBestRow=None;intervals=[];block=None;secPending=Counter()
+    for line,b in enumerate(src.open('rb'),1):
+        h.update(b)
+        x=json.loads(b)
+        assert x['day']==src.stem
+        t=x['at']; seconds.add(int(t)); versions[(x['build'],x.get('evidenceSchema'))]+=1
+        tr=x.get('trade'); tid=clock(tr[1]) if tr else ''
+        pause=x.get('halted'); held=bool(tr)
+        seen['primary']+=1
+        if held:fills[day,tid]=tr[1]
+        if not held:
+            for row in x.get('prices',[]):
+                priceReasons[row[-1]]+=1
+                if isinstance(row[4],(int,float)): priceMax=max(priceMax,row[4])
+                if isinstance(row[4],(int,float)) and isinstance(row[5],(int,float)):
+                    priceValid+=1;priceBestNeg=max(priceBestNeg,-row[4]+row[5]-100)
+                    if row[4]+row[5]-100>priceBest:
+                        priceBest=row[4]+row[5]-100;priceBestRow=[line,clock(t),row[0],row[4],row[5],row[-1]]
+            if pause:
+                if block is None or t-block[1]>3:
+                    block=[t,t,0];intervals.append(block)
+                block[1]=t;block[2]+=1
+            else:block=None
+        else:block=None
+        if x.get('other'):
+            seen['secondary']+=1
+            r,u=x['reading'],x['other']['reading']
+            secPending[str((x['contract'][1],x['other']['contract'][1],r[5],u[5]))]+=1
+            pairs['equalCoverage']+=abs(r[1]-u[1])<1e-9
+            pairs['oppositeNet']+=abs(r[0]+u[0])<1e-9
+            pairs['bothNumeric']+=r[2] is not None and u[2] is not None
+        for key,entry in x.get('stages',[]):
+            for kind,s in entry.items():
+                if not isinstance(s,dict) or 'split' not in s:continue
+                p,n,c=np.sum(s['split'],axis=0)
+                m=100-c
+                assert abs(p-n-s['net'])<1e-8 and abs(c-s['coverage'])<1e-8
+                assert abs(p-n-m-s['lo'])<1e-8 and abs(p-n+m-s['hi'])<1e-8
+                available=c>=75 and s['essential'] and s['split'][2][2]>0
+                robust=min(p,n)+m<max(p,n)/3
+                contested=p+n>=30 and 2*min(p,n)/(p+n)>=.5
+                grade='Insufficient evidence' if not available else 'Mixed' if s['pending'] or s['counter'] or contested or not robust else 'Well supported' if p-n-m>=35 else 'Poorly supported' if p-n+m<=-35 else 'Mixed'
+                assert grade==s['grade']
+                stages[day,key,kind]=[day,kind,clock(s['at']),s['grade'],s['pending'],s['counter'],s['essential'],p,n,c,p-n-m,p-3*(n+m),sum(min(a,b) for a,b,_ in s['split']),s.get('lag'),s.get('bidQty')]
+        for sec,a in enumerate([x,x.get('other')]):
+            if not a:continue
+            strike,side,qty=a['contract']
+            net,cov,sc,grade,ess,pen=a['reading']
+            d=a['detail']; assert [r[0] for r in d]==list(B)
+            q=[r[1] for r in d]; pts=[r[3] or 0 for r in d]; val=[r[2] or 0 for r in d]
+            num=sc is not None
+            rows.append([day,line,t,sec,tid,held,pause,ess,pen,num,sc,net,cov,grade,strike,side,qty]+q+pts+val)
+            if not sec:
+                seen['paused']+=pause
+                seen['paused_no_guard']+=pause and not x.get('guard')
+                seen['held_missing_qty']+=held and not qty
+                seen['active_held_missing_qty']+=held and not qty and not pause
+                seen['paused_held']+=held and pause
+                for i,r in enumerate(d):
+                    if not r[1]:reasons[day,held,pause,names[i]][r[4] or '-']+=1
+                if x.get('votes'):
+                    av,st,f,o,l,s=[a or {} for a in x['votes']]
+                    v={k:av.get(k) for k in ['sel_state','sel_15','sel_5','sel_1','sel_seq','sel_chart','sel_outside','chart_confirmed','rolling_seen','setups','fresh','fut','rule','pairs_tested','conflict','sel_invalid','sel_wait','shared','earlier']}
+                    v.update({k:f.get(k) for k in ['exit_verdict','size_test_met','top_units','qty','size_test','own_class']})
+                    v.update(mapped=st.get('mapped'),scored=st.get('scored'),weight=st.get('covered'),F=l.get('fut') is not None,watch=l.get('watch_s'),gaps=l.get('gaps'),prems=l.get('premiums_tested'),sz=f.get('size_test_top_only'),oiConf=o.get('oi_confirmed'),iv1=s.get('sell_value_moving'),iv2=s.get('sell_value_fixed'),iv=s.get('sell_value'),ivn=s.get('sell_iv_legs'),queueWhy=d[2][4],room=l.get('room_status'),sup=l.get('sup_level') is not None,res=l.get('res_level') is not None)
+                    votes.append(dict(day=day,held=held,pause=pause,ess=ess,pen=pen,num=num,tid=tid,**v))
+    days[day]=dict(sha=h.hexdigest(),seq=secPending,priceCounts=priceReasons,priceMax=priceMax,priceValid=priceValid,priceBest=priceBest,priceBestNeg=priceBestNeg,priceBestRow=priceBestRow,flatPauses=[[clock(a),clock(b),n] for a,b,n in sorted(intervals,key=lambda t:-t[-1])[:4]],seconds=len(seconds),pairs=pairs,details=seen,versions=str(versions))
+df=pd.DataFrame(rows,columns='day line at sec tid held pause ess pen num sc net cov grade strike side qty'.split()+['q'+str(i) for i in range(6)]+['p'+str(i) for i in range(6)]+['v'+str(i) for i in range(6)])
+v=pd.DataFrame(votes)
+Q,P,V=[df[[k+str(i) for i in range(6)]].to_numpy(float) for k in 'qpv']
+assert ((Q>=0)&(Q<=1)&(abs(V)<=100)).all()
+num=df.num.to_numpy(); pen=df.pen.to_numpy(bool)
+c=df['cov'].to_numpy(); net=df.net.to_numpy(); m=100-c
+a=np.maximum(P,0).sum(axis=1); n=np.maximum(-P,0).sum(axis=1)
+lo=net-m; opp=-net-m; margin=a-3*(n+m); negative=n-3*(a+m)
+enough=c>=75
+avail=enough & df.ess.to_numpy(bool)&(Q[:,2]>0)
+calc=dict(maxPtsError=abs(P-B*Q*V/100).max(),maxNetError=abs(net-P.sum(axis=1)).max(),maxCovError=abs(c-(Q*B).sum(axis=1)).max(),maxScoreError=abs(df.sc[num]-net[num]).max(),availableMismatch=(avail!=num).sum(),wellImpossibleEvenIgnoringOtherTests=lo.max()<35,poorImpossibleEvenIgnoringOtherTests=opp.max()<35,gradeMismatch=(np.where(avail,'Mixed','Insufficient evidence')!=df.grade).sum())
+assert max(list(calc.values())[:4])<1e-8 and not calc['gradeMismatch'] and not calc['availableMismatch'] and lo.max()<35 and opp.max()<35
+def counts(x):return {str(k):v for k,v in Counter('NA' if not isinstance(w,tuple) and pd.isna(w) else w for w in x).most_common(10)}
+def record(i):
+    r=df.iloc[i]
+    return dict(day=r.day,line=r.line,secondary=r.sec,at=clock(r['at']),held=r.held,contract=str(r.strike)+r.side,net=net[i],C=c[i],lo=lo[i],margin=margin[i],p0=a[i],n0=n[i],pen=pen[i],num=num[i],ess=r.ess,points=P[i].tolist(),covered=(B*Q[i]).tolist())
+def dist(x):
+    return np.percentile(x,[0,5,50,90,95,99,100]).round(5).tolist()
+def metrics(idx):
+    mask=np.asarray(idx,dtype=bool)
+    def ct(y):return np.sum(mask & y)
+    def best(y):return record(np.where(mask,y,-np.inf).argmax())
+    return dict(total=mask.sum(),grades=counts(df.grade[mask]),all6=ct(Q.min(axis=1)>0),all6num=ct(num&(Q.min(axis=1)>0)),numNonpendingPositive=ct(num&~pen&(net>0)),sufficientNonpendingPositive=ct(num&~pen&(lo>0)),srGapGtHalf=ct((1-Q[:,4])*15>m/2),gapAll=np.mean(m[mask]),fullEssentialMissing=ct(enough&~df.ess&(Q[:,2]>0)),srGap9=ct((1-Q[:,4])*15>=9-1e-10),onlyPause=ct(df.pause),C75=ct(enough),ess=ct(df.ess),c75_ess=ct(enough&df.ess),queue0=ct(Q[:,2]==0),noPending=ct(~pen),num=ct(num),numReady=ct(num&~pen),net35=ct(net>=35),rawNeg35=ct(net<=-35),net35Ready=ct((net>=35)&~pen),lo35=ct(lo>=35),upperRobust=ct(margin>0),upperRobustNeg=ct(negative>0),upperRobustReady=ct((margin>0)&~pen),positiveBound=ct(lo>0),negativeBound=ct(opp>0),zeroInInterval=ct((lo<=0)&(opp<=0)),C=dist(c[mask]),net=dist(net[mask]),lo=dist(lo[mask]),negativeLo=dist(opp[mask]),optimisticMargin=dist(margin[mask]),bestLo=best(lo),bestMargin=best(margin),bestNet=best(net),allFav=ct(P.min(axis=1)>0),noNeg=ct(P.min(axis=1)>=0))
+def factors(mask):
+    out={}
+    for j,k in enumerate(names):
+        q=Q[mask,j];p=P[mask,j]
+        out[k]=dict(zero=(q==0).sum(),partial=((q>0)&(q<1-1e-10)).sum(),full=(q>=1-1e-10).sum(),zeroVote=((q>0)&(p==0)).sum(),meanGap=np.mean(B[j]*(1-q)),meanAbs=np.mean(abs(p)),absPts=dist(abs(p)),covered=dist(B[j]*q),commonCover=counts((B[j]*q).round(4)),nonzero=(p!=0).sum())
+    return out
+def sensitivities(mask):
+    # Hold the original signed contributions fixed. No new observations or trades.
+    out={}
+    for j,k in enumerate(names+['all','none']):
+        rem=m-((1-Q[:,j])*B[j] if j<6 else m if j==6 else 0)
+        out[k]=dict(bound35=np.sum(mask&(net-rem>=35)),both=np.sum(mask&(net-rem>=35)&(a>3*(n+rem))),readyBoth=np.sum(mask&(net-rem>=35)&(a>3*(n+rem))&~pen),maxLo=(net-rem)[mask].max())
+    return out
+groups={'all':np.ones(len(df),bool),'numeric':num,'numericReady':num&~pen,'unpaused':~df.pause,'held':df.held&~df.pause,'heldNumeric':df.held&num,'flatNumeric':~df.held&num,'primary':df.sec==0}
+for day in days:
+    D=df.day==day
+    groups[str(day)]=D;groups[str(day)+'numeric']=D&num
+    for k in [False,True]:
+        groups[str(day)+('held' if k else 'flat')]=D&(df.held==k)&~df.pause&(df.sec==0)
+    groups[str(day)+'paused']=D&df.pause
+def vstats(u):
+    a=u[u.sel_state.notna()]
+    return dict(all=len(u),anchorN=len(a),exit=counts(u.exit_verdict),numExit=counts(u[u.num].exit_verdict),enoughTop=(u.top_units>=u.qty).sum(),essLowTop=(u.ess&(u.top_units<u.qty)).sum(),essNoTop=(u.ess&u.top_units.isna()).sum(),size=counts(u.size_test),sizeMet=counts(u.size_test_met),hasF=u.F.sum(),stocks50=u.mapped.eq(50).sum(),scored50=u.scored.eq(50).sum(),stocksKnown=u.scored.count(),stockDistribution=dist(u.scored.dropna().to_numpy()) if u.scored.count() else [],fnoSide=(u.F&~u.sup&~u.res).sum(),fWatchShort=(u.watch<=15).sum(),watch=dist(u.watch.dropna().to_numpy()) if u.watch.count() else [],eightP=(u.prems==8).sum(),sizeTop=counts(u.sz),szshort=(~u.ess & u.sz.eq(False)).sum(),qFail=counts(u[~u.ess].queueWhy),oiNoConfirm=u.oiConf.eq(0).sum(),oiSeen=u.oiConf.count(),ivN=u.iv.count(),ivAll=(u.ivn==10).sum(),ivZero=u.iv.eq(0).sum(),ivBothZero=(u.iv1.eq(0)&u.iv2.eq(0)).sum(),ivOpp=(u.iv1*u.iv2<0).sum(),AV={k:counts(a[k]) for k in ['sel_state','sel_15','sel_5','sel_1','sel_seq','sel_chart','sel_outside','chart_confirmed','rolling_seen','fresh','fut','setups','rule','pairs_tested','conflict','shared','earlier']},room=counts(u.room),sup=u.sup.sum(),res=u.res.sum(),both=(u.sup&u.res).sum(),either=(u.sup|u.res).sum(),wait=counts(a.sel_wait.str.replace(r'\d\d:\d\d','time',regex=True)),invalid=counts(a.sel_invalid.str.replace(r'\d\d:\d\d','time',regex=True)),cond=counts(zip(a.sel_15,a.sel_5,a.sel_1)),clear=(~u.pen).sum(),anySetupPending=(u.pen&u.setups.gt(0)).sum(),strikeSetupPending=(u.pen&u.sel_seq.abs().eq(1)).sum(),all8Fut=(u.fut.eq(1)&u.fresh.eq(8)).sum())
+voted={str(d)+k:vstats(v[(v.day==d)&~v.pause&(v.held==flag)]) for d in days for k,flag in [('held',True),('flat',False)]}
+trades={}
+for (day,tid),g in df[df.held&~df.pause].groupby(['day','tid']):
+    mask=df.index.isin(g.index)
+    trades[str(day)+' '+tid]=dict(rows=metrics(mask),firstNumericAfter=round(g.loc[g.num,'at'].min()-fills[day,tid],3) if g.num.any() else None,contract=str(g.strike.iloc[0])+g.side.iloc[0],numBest=metrics(mask&num)['bestLo'] if (num&mask).any() else None)
+print(json.dumps(dict(days=days,check=calc,sensitivity=sensitivities(num),groups={k:metrics(w) for k,w in groups.items()},factors={k:factors(w) for k,w in groups.items()},votes=voted,missing={str(k):c.most_common(3) for k,c in reasons.items()},stages=list(stages.values()),trades=trades,net35=[record(i) for i in np.flatnonzero(net>=35)]),default=lambda o:o.item(),indent=1,allow_nan=False))

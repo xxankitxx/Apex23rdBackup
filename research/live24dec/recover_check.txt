@@ -1,0 +1,9 @@
+stock/stock future 46 contracts | empty [] | gap seconds with a trade, median 429.0 | overlap seconds 1102 inside 1087 worst miss (hundredths of a %) 6.7
+index/future 7 contracts | empty [] | gap seconds with a trade, median 472.0 | overlap seconds 241 inside 233 worst miss (hundredths of a %) 7.5
+option 68 contracts | empty [] | gap seconds with a trade, median 638.5 | overlap seconds 1998 inside 1983 worst miss (hundredths of a %) 83.3
+rows 65152
+('INDIAVIX|SPOT', 351, 39, np.int64(33), np.float64(7.541478129713264))
+('NIFTY|FUT', 472, 24, np.int64(23), np.float64(0.19715699611600718))
+('NIFTY|OPT|2026-12-29|25350|CE', 971, 53, np.int64(52), np.float64(11.441647597254438))
+('NIFTY|OPT|2026-12-29|25350|PE', 981, 53, np.int64(53), 0.0)
+('NIFTY|SPOT', 1024, 54, np.int64(54), 0.0)

@@ -1,0 +1,141 @@
+FOUR today                                           L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+expiry days ['2026-10-27', '2026-11-03', '2026-11-09', '2026-11-17', '2026-11-23', '2026-12-01', '2026-12-08']
+fixed done 360 631 s
+CHECK c20_9s leader: {'end_rs': 382517432, 'trades': 250, 'lost': 111, 'won': 139, 'up_days': 24, 'down_days': 12, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.4} {'end_rs': 343071, 'trades': 59, 'lost': 26, 'won': 33, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -9.9, 'deepest_fall_pct': -57.7}
+morning done 645 s
+daytype done 649 s
+FOUR today                                           L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+
+== fixed: top 12 by all 36 (hindsight)
+fixed c20_9s+spot_orb45+apex_edge                    L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+fixed c20_9s+spot_orb45_r005+apex_edge               L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+fixed c20_9s+spot_orb45_r003+apex_edge               L110/248 all    Rs 36,93,52,611 | live L26/59 Rs 3,43,071 | first18  Rs 34,08,296 | last18  Rs 1,05,61,295 | costs  Rs 1,44,41,059 | nobig  Rs 73,91,765 | +17 -16
+fixed ts_c20_9y+spot_orb45+apex_edge                 L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+fixed ts_c20_9y+spot_orb45_r005+apex_edge            L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+fixed ts_c20_9y+spot_orb45_r003+apex_edge            L114/255 all    Rs 32,61,68,096 | live L31/65 Rs 2,83,326 | first18  Rs 27,80,627 | last18  Rs 1,14,54,597 | costs  Rs 1,34,61,589 | nobig  Rs 62,36,465 | +12 -10
+fixed tp_c20_9y+spot_orb45+apex_edge                 L113/248 all    Rs 24,00,82,088 | live L29/62 Rs 2,50,020 | first18  Rs 22,20,636 | last18  Rs 1,04,76,110 | costs  Rs 1,40,77,240 | nobig  Rs 46,01,764 | +14 -12
+fixed tp_c20_9y+spot_orb45_r005+apex_edge            L113/248 all    Rs 24,00,82,088 | live L29/62 Rs 2,50,020 | first18  Rs 22,20,636 | last18  Rs 1,04,76,110 | costs  Rs 1,40,77,240 | nobig  Rs 46,01,764 | +14 -12
+fixed st15_c20_9y+spot_orb45+apex_edge               L115/257 all    Rs 23,64,90,676 | live L31/65 Rs 2,32,538 | first18  Rs 20,35,555 | last18  Rs 1,13,65,193 | costs  Rs 1,25,22,928 | nobig  Rs 47,82,454 | +12 -9
+fixed st15_c20_9y+spot_orb45_r005+apex_edge          L115/257 all    Rs 23,64,90,676 | live L31/65 Rs 2,32,538 | first18  Rs 20,35,555 | last18  Rs 1,13,65,193 | costs  Rs 1,25,22,928 | nobig  Rs 47,82,454 | +12 -9
+fixed st15_c20_9y+spot_orb45_r003+apex_edge          L114/255 all    Rs 22,72,23,782 | live L31/65 Rs 2,32,538 | first18  Rs 21,85,341 | last18  Rs 1,01,69,007 | costs  Rs 1,20,54,378 | nobig  Rs 45,61,802 | +9 -12
+fixed tp_c20_9y+spot_orb45_r003+apex_edge            L112/246 all    Rs 22,55,18,214 | live L29/62 Rs 2,50,020 | first18  Rs 23,29,972 | last18    Rs 93,95,247 | costs  Rs 1,28,91,369 | nobig  Rs 41,71,516 | +11 -15
+
+== fixed: top 12 by first 18 (the honest choice)
+fixed c20_9s+spot_orb45_r003+edge_gate_trail         L124/264 all     Rs 9,64,24,421 | live L32/64 Rs 1,57,730 | first18  Rs 36,75,352 | last18    Rs 25,52,899 | costs  Rs 1,15,68,214 | nobig  Rs 24,65,025 | +14 -22
+fixed c20_9s+spot_orb45_r003+apex_edge               L110/248 all    Rs 36,93,52,611 | live L26/59 Rs 3,43,071 | first18  Rs 34,08,296 | last18  Rs 1,05,61,295 | costs  Rs 1,44,41,059 | nobig  Rs 73,91,765 | +17 -16
+fixed c20_9s+spot_orb45+apex_edge                    L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+fixed c20_9s+spot_orb45_r005+apex_edge               L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+fixed ts_c20_9y+spot_orb45_r003+edge_gate_trail      L129/271 all     Rs 7,40,89,432 | live L37/70 Rs 1,31,060 | first18  Rs 31,32,189 | last18    Rs 22,94,589 | costs  Rs 1,01,49,042 | nobig  Rs 17,68,102 | +12 -20
+fixed c20_9s+spot_orb45+edge_gate_trail              L125/266 all     Rs 9,09,66,595 | live L32/64 Rs 1,57,730 | first18  Rs 31,03,177 | last18    Rs 28,53,787 | costs  Rs 1,15,90,488 | nobig  Rs 23,17,908 | +13 -23
+fixed c20_9s+spot_orb45_r005+edge_gate_trail         L125/266 all     Rs 9,09,66,595 | live L32/64 Rs 1,57,730 | first18  Rs 31,03,177 | last18    Rs 28,53,787 | costs  Rs 1,15,90,488 | nobig  Rs 23,17,908 | +13 -23
+fixed c20_9s+spot_orb45_r002+edge_gate_trail         L124/256 all     Rs 3,79,39,869 | live L29/59 Rs 1,57,242 | first18  Rs 28,69,397 | last18    Rs 12,83,088 | costs    Rs 72,28,631 | nobig   Rs 9,74,396 | +13 -22
+fixed ts_c20_9y+spot_orb45_r003+apex_edge            L114/255 all    Rs 32,61,68,096 | live L31/65 Rs 2,83,326 | first18  Rs 27,80,627 | last18  Rs 1,14,54,597 | costs  Rs 1,34,61,589 | nobig  Rs 62,36,465 | +12 -10
+fixed ts_c20_9y+spot_orb45+edge_gate_trail           L130/273 all     Rs 6,99,37,027 | live L37/70 Rs 1,31,060 | first18  Rs 26,47,608 | last18    Rs 25,66,360 | costs  Rs 1,07,99,073 | nobig  Rs 17,16,060 | +10 -21
+fixed ts_c20_9y+spot_orb45_r005+edge_gate_trail      L130/273 all     Rs 6,99,37,027 | live L37/70 Rs 1,31,060 | first18  Rs 26,47,608 | last18    Rs 25,66,360 | costs  Rs 1,07,99,073 | nobig  Rs 17,16,060 | +10 -21
+fixed tp_c20_9y+spot_orb45_r003+edge_gate_trail      L127/262 all     Rs 5,10,29,803 | live L35/67 Rs 1,17,778 | first18  Rs 26,14,477 | last18    Rs 19,05,408 | costs    Rs 97,64,290 | nobig  Rs 12,21,088 | +14 -20
+
+== fixed: top 8 by live 10 (hindsight)
+fixed c20_9x_r002+spot_orb45_r002+apex_edge          L 93/203 all     Rs 2,14,39,644 | live L18/45 Rs 4,28,721 | first18   Rs 3,77,475 | last18    Rs 55,57,790 | costs    Rs 36,85,090 | nobig   Rs 3,80,010 | +14 -22
+fixed c20_9x_r002+spot_orb45+apex_edge               L 95/219 all     Rs 8,00,29,417 | live L21/50 Rs 4,20,691 | first18   Rs 7,30,887 | last18  Rs 1,07,13,805 | costs    Rs 90,57,448 | nobig  Rs 16,06,105 | +18 -17
+fixed c20_9x_r002+spot_orb45_r003+apex_edge          L 94/217 all     Rs 7,60,20,769 | live L21/50 Rs 4,20,691 | first18   Rs 7,74,086 | last18    Rs 95,65,008 | costs    Rs 89,42,676 | nobig  Rs 14,82,755 | +18 -17
+fixed c20_9x_r002+spot_orb45_r005+apex_edge          L 95/219 all     Rs 8,00,29,417 | live L21/50 Rs 4,20,691 | first18   Rs 7,30,887 | last18  Rs 1,07,13,805 | costs    Rs 90,57,448 | nobig  Rs 16,06,105 | +18 -17
+fixed c20_9s+spot_orb45_r002+apex_edge               L110/239 all    Rs 14,27,68,923 | live L23/54 Rs 3,44,975 | first18  Rs 22,42,027 | last18    Rs 61,76,395 | costs  Rs 1,07,65,300 | nobig  Rs 29,22,554 | +15 -20
+fixed c20_9s+spot_orb45+apex_edge                    L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+fixed c20_9s+spot_orb45_r003+apex_edge               L110/248 all    Rs 36,93,52,611 | live L26/59 Rs 3,43,071 | first18  Rs 34,08,296 | last18  Rs 1,05,61,295 | costs  Rs 1,44,41,059 | nobig  Rs 73,91,765 | +17 -16
+fixed c20_9s+spot_orb45_r005+apex_edge               L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+
+== fixed: one slot changed, the others today's
+fixed c20_9e+spot_orb45+apex_edge                    L118/279 all     Rs 1,70,11,753 | live L30/69 Rs 1,75,910 | first18   Rs 8,78,973 | last18    Rs 18,23,059 | costs    Rs 11,72,478 | nobig  Rs 58,47,343 | +8 -25
+fixed c20_9h+spot_orb45+apex_edge                    L120/261 all       Rs 46,64,365 | live L28/63 Rs 1,51,217 | first18   Rs 3,54,137 | last18    Rs 12,89,945 | costs     Rs 3,86,654 | nobig  Rs 15,17,289 | +9 -24
+fixed c20_9s+spot_orb45+apex_edge                    L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+fixed c20_9t+spot_orb45+apex_edge                    L111/282 all     Rs 1,70,33,835 | live L30/65   Rs 70,698 | first18  Rs 10,93,171 | last18    Rs 15,02,733 | costs    Rs 15,72,513 | nobig  Rs 13,34,783 | +18 -16
+fixed c20_9v+spot_orb45+apex_edge                    L116/260 all    Rs 10,67,94,236 | live L30/64 Rs 2,01,491 | first18  Rs 17,54,673 | last18    Rs 59,41,063 | costs  Rs 1,01,80,231 | nobig  Rs 21,45,921 | +13 -18
+fixed c20_9x+spot_orb45+apex_edge                    L120/257 all     Rs 7,69,87,399 | live L30/64 Rs 1,96,324 | first18  Rs 13,21,432 | last18    Rs 56,62,430 | costs    Rs 90,84,111 | nobig  Rs 14,97,598 | +11 -22
+fixed c20_9x_r002+spot_orb45+apex_edge               L 95/219 all     Rs 8,00,29,417 | live L21/50 Rs 4,20,691 | first18   Rs 7,30,887 | last18  Rs 1,07,13,805 | costs    Rs 90,57,448 | nobig  Rs 16,06,105 | +18 -17
+fixed c20_9x_r004+spot_orb45+apex_edge               L105/234 all    Rs 15,00,82,386 | live L24/55 Rs 3,22,092 | first18  Rs 14,14,522 | last18  Rs 1,03,41,426 | costs  Rs 1,05,46,474 | nobig  Rs 29,25,709 | +12 -20
+fixed c20_9y+spot_orb45+apex_edge                    L113/248 all    Rs 16,68,21,016 | live L29/62 Rs 2,14,381 | first18  Rs 17,41,274 | last18    Rs 93,38,229 | costs  Rs 1,18,44,741 | nobig  Rs 33,53,153 | +13 -17
+fixed fr_c20_9y+spot_orb45+apex_edge                 L113/247 all    Rs 17,94,51,156 | live L29/61 Rs 2,47,284 | first18  Rs 16,32,103 | last18  Rs 1,07,25,557 | costs  Rs 1,19,03,886 | nobig  Rs 39,36,021 | +10 -18
+fixed fx_c20_9y+spot_orb45+apex_edge                 L116/338 all     Rs 9,64,73,318 | live L28/71 Rs 1,68,227 | first18  Rs 13,37,392 | last18    Rs 69,98,177 | costs    Rs 62,07,862 | nobig Rs 1,01,69,924 | +16 -17
+fixed lw_c20_9y+spot_orb45+apex_edge                 L113/248 all    Rs 16,68,21,016 | live L29/62 Rs 2,14,381 | first18  Rs 17,41,274 | last18    Rs 93,38,229 | costs  Rs 1,18,44,741 | nobig  Rs 33,53,153 | +13 -17
+fixed pgb_c20_9y+spot_orb45+apex_edge                L113/248 all    Rs 18,37,94,265 | live L29/62 Rs 2,14,381 | first18  Rs 18,96,052 | last18    Rs 94,48,206 | costs  Rs 1,22,18,404 | nobig  Rs 36,68,026 | +13 -17
+fixed pm_c20_9y+spot_orb45+apex_edge                 L107/237 all    Rs 10,46,61,428 | live L26/57 Rs 2,40,660 | first18  Rs 10,53,365 | last18    Rs 96,45,647 | costs    Rs 94,22,082 | nobig  Rs 44,42,065 | +11 -17
+fixed rx_c20_9y+spot_orb45+apex_edge                 L113/248 all    Rs 16,20,24,107 | live L29/62 Rs 2,14,381 | first18  Rs 16,90,720 | last18    Rs 93,38,229 | costs  Rs 1,13,42,588 | nobig  Rs 33,07,640 | +14 -16
+fixed st15_c20_9y+spot_orb45+apex_edge               L115/257 all    Rs 23,64,90,676 | live L31/65 Rs 2,32,538 | first18  Rs 20,35,555 | last18  Rs 1,13,65,193 | costs  Rs 1,25,22,928 | nobig  Rs 47,82,454 | +12 -9
+fixed tp_c20_9y+spot_orb45+apex_edge                 L113/248 all    Rs 24,00,82,088 | live L29/62 Rs 2,50,020 | first18  Rs 22,20,636 | last18  Rs 1,04,76,110 | costs  Rs 1,40,77,240 | nobig  Rs 46,01,764 | +14 -12
+fixed ts_c20_9y+spot_orb45+apex_edge                 L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+fixed ts_c20_9y+spot_orb45+apex_edge                 L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+fixed ts_c20_9y+spot_orb45_r002+apex_edge            L113/245 all    Rs 15,25,66,669 | live L28/60 Rs 2,74,993 | first18  Rs 20,47,862 | last18    Rs 72,48,014 | costs  Rs 1,03,30,575 | nobig  Rs 27,73,479 | +15 -16
+fixed ts_c20_9y+spot_orb45_r003+apex_edge            L114/255 all    Rs 32,61,68,096 | live L31/65 Rs 2,83,326 | first18  Rs 27,80,627 | last18  Rs 1,14,54,597 | costs  Rs 1,34,61,589 | nobig  Rs 62,36,465 | +12 -10
+fixed ts_c20_9y+spot_orb45_r005+apex_edge            L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+fixed ts_c20_9y+spot_orb45+apex_edge                 L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+fixed ts_c20_9y+spot_orb45+edge_bracket_only         L190/363 all       Rs 62,51,741 | live L50/92   Rs 62,417 | first18   Rs 4,12,959 | last18    Rs 14,86,041 | costs     Rs 1,63,067 | nobig   Rs 1,54,987 | +14 -19
+fixed ts_c20_9y+spot_orb45+edge_breakout             L167/316 all       Rs 43,21,692 | live L43/80 Rs 1,10,608 | first18   Rs 6,74,012 | last18     Rs 6,22,951 | costs     Rs 1,78,511 | nobig     Rs 79,762 | +9 -26
+fixed ts_c20_9y+spot_orb45+edge_gate_only            L118/256 all     Rs 2,33,99,889 | live L35/68   Rs 76,399 | first18  Rs 11,75,344 | last18    Rs 19,51,642 | costs    Rs 55,18,285 | nobig   Rs 5,48,412 | +13 -20
+fixed ts_c20_9y+spot_orb45+edge_gate_trail           L130/273 all     Rs 6,99,37,027 | live L37/70 Rs 1,31,060 | first18  Rs 26,47,608 | last18    Rs 25,66,360 | costs  Rs 1,07,99,073 | nobig  Rs 17,16,060 | +10 -21
+
+== morning: top 12 by first 18
+morning alone profit last3 slots=O                   L115/254 all    Rs 34,75,68,391 | live L30/62 Rs 2,64,054 | first18  Rs 41,69,385 | last18    Rs 81,02,072 | costs  Rs 1,51,89,671 | nobig  Rs 65,60,201 | +11 -5
+morning alone profit_xbest last3 slots=O             L115/254 all    Rs 34,75,68,391 | live L30/62 Rs 2,64,054 | first18  Rs 41,69,385 | last18    Rs 81,02,072 | costs  Rs 1,51,89,671 | nobig  Rs 65,60,201 | +11 -5
+morning alone profit_xbest last5 slots=O             L115/252 all    Rs 24,39,72,513 | live L30/62 Rs 2,64,054 | first18  Rs 38,01,787 | last18    Rs 62,47,827 | costs  Rs 1,42,78,160 | nobig  Rs 46,15,433 | +9 -8
+morning alone profit last1 slots=O                   L114/256 all    Rs 40,89,82,543 | live L31/64 Rs 2,45,746 | first18  Rs 36,15,221 | last18  Rs 1,10,62,546 | costs  Rs 1,48,91,784 | nobig  Rs 76,77,986 | +5 -3
+morning alone winshare last5 slots=O                 L115/253 all    Rs 25,92,19,414 | live L30/62 Rs 2,64,054 | first18  Rs 36,15,221 | last18    Rs 69,64,569 | costs  Rs 1,38,00,766 | nobig  Rs 48,43,999 | +5 -6
+morning alone winshare last10 slots=O                L116/255 all    Rs 26,82,53,930 | live L31/65 Rs 2,83,326 | first18  Rs 36,15,221 | last18    Rs 72,15,888 | costs  Rs 1,38,78,337 | nobig  Rs 50,13,929 | +4 -5
+morning alone winshare lastAll slots=O               L116/255 all    Rs 26,82,53,930 | live L31/65 Rs 2,83,326 | first18  Rs 36,15,221 | last18    Rs 72,15,888 | costs  Rs 1,38,78,337 | nobig  Rs 50,13,929 | +4 -5
+morning acct profit last5 slots=O                    L115/253 all    Rs 26,97,47,025 | live L30/62 Rs 2,64,054 | first18  Rs 36,15,221 | last18    Rs 72,58,541 | costs  Rs 1,39,19,958 | nobig  Rs 50,09,496 | +5 -6
+morning acct profit_xbest last5 slots=O              L115/253 all    Rs 26,97,47,025 | live L30/62 Rs 2,64,054 | first18  Rs 36,15,221 | last18    Rs 72,58,541 | costs  Rs 1,39,19,958 | nobig  Rs 50,09,496 | +5 -6
+morning alone profit last1 slots=LOP                 L129/295 all    Rs 19,66,30,866 | live L26/56 Rs 2,32,103 | first18  Rs 33,64,860 | last18    Rs 56,98,096 | costs    Rs 99,97,070 | nobig  Rs 36,18,509 | +17 -16
+morning alone profit last5 slots=O                   L115/252 all    Rs 21,15,85,749 | live L30/62 Rs 2,64,054 | first18  Rs 32,97,871 | last18    Rs 62,47,827 | costs  Rs 1,32,88,002 | nobig  Rs 38,84,908 | +3 -7
+morning alone profit last10 slots=O                  L116/254 all    Rs 21,67,01,996 | live L31/65 Rs 2,83,326 | first18  Rs 32,97,871 | last18    Rs 64,02,403 | costs  Rs 1,33,38,175 | nobig  Rs 39,76,096 | +3 -7
+
+== morning: top 12 by all 36
+morning alone profit last1 slots=O                   L114/256 all    Rs 40,89,82,543 | live L31/64 Rs 2,45,746 | first18  Rs 36,15,221 | last18  Rs 1,10,62,546 | costs  Rs 1,48,91,784 | nobig  Rs 76,77,986 | +5 -3
+morning acct profit last1 slots=O                    L114/255 all    Rs 35,64,43,321 | live L31/64 Rs 2,45,746 | first18  Rs 32,97,871 | last18  Rs 1,05,66,466 | costs  Rs 1,45,54,743 | nobig  Rs 66,29,299 | +4 -4
+morning alone profit last3 slots=O                   L115/254 all    Rs 34,75,68,391 | live L30/62 Rs 2,64,054 | first18  Rs 41,69,385 | last18    Rs 81,02,072 | costs  Rs 1,51,89,671 | nobig  Rs 65,60,201 | +11 -5
+morning alone profit_xbest last3 slots=O             L115/254 all    Rs 34,75,68,391 | live L30/62 Rs 2,64,054 | first18  Rs 41,69,385 | last18    Rs 81,02,072 | costs  Rs 1,51,89,671 | nobig  Rs 65,60,201 | +11 -5
+morning alone winshare last1 slots=O                 L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning alone profit_xbest last1 slots=LOP           L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning alone profit_xbest last1 slots=L             L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning alone profit_xbest last1 slots=O             L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning alone profit_xbest last1 slots=P             L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning acct profit_xbest last1 slots=LOP            L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning acct profit_xbest last1 slots=L              L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+morning acct profit_xbest last1 slots=O              L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+
+== morning: top 8 by live
+morning alone profit_xbest last3 slots=L             L107/249 all    Rs 28,85,29,130 | live L24/54 Rs 3,57,059 | first18  Rs 26,93,088 | last18  Rs 1,04,52,450 | costs  Rs 1,45,42,955 | nobig  Rs 58,78,367 | +15 -14
+morning acct profit_xbest last3 slots=L              L109/252 all    Rs 16,70,83,520 | live L24/54 Rs 3,57,059 | first18  Rs 15,59,121 | last18  Rs 1,04,52,450 | costs  Rs 1,09,29,801 | nobig  Rs 29,56,334 | +17 -14
+morning acct profit_xbest last5 slots=L              L109/263 all     Rs 7,92,34,753 | live L24/54 Rs 3,45,200 | first18  Rs 12,96,202 | last18    Rs 59,31,303 | costs    Rs 83,97,728 | nobig  Rs 24,22,892 | +12 -21
+morning alone profit_xbest last3 slots=LOP           L131/275 all     Rs 3,61,54,793 | live L23/51 Rs 3,34,865 | first18   Rs 6,34,528 | last18    Rs 55,98,769 | costs    Rs 29,51,154 | nobig  Rs 12,20,187 | +14 -17
+morning alone winshare last1 slots=P                 L141/296 all     Rs 7,13,50,724 | live L39/79 Rs 3,25,878 | first18  Rs 15,00,416 | last18    Rs 46,48,453 | costs    Rs 70,28,729 | nobig  Rs 13,29,690 | +12 -16
+morning acct profit last3 slots=L                    L110/257 all    Rs 19,02,59,655 | live L25/56 Rs 3,05,169 | first18  Rs 20,37,820 | last18    Rs 91,06,612 | costs  Rs 1,15,58,741 | nobig  Rs 33,83,699 | +13 -17
+morning acct winshare last3 slots=O                  L116/255 all    Rs 25,17,45,433 | live L30/63 Rs 3,02,124 | first18  Rs 25,88,253 | last18    Rs 94,53,988 | costs  Rs 1,36,12,549 | nobig  Rs 46,50,819 | +3 -3
+morning acct winshare last5 slots=O                  L115/252 all    Rs 21,64,73,287 | live L29/61 Rs 2,91,360 | first18  Rs 25,88,253 | last18    Rs 81,36,512 | costs  Rs 1,32,53,837 | nobig  Rs 39,69,226 | +5 -6
+
+== daytype: top 30 by all 36
+daytype-table weekday all-slots hindsight-all36      L112/293 all  Rs 5,50,25,87,360 | live L25/63 Rs 8,52,924 | first18 Rs 1,05,44,753 | last18  Rs 5,08,18,617 | costs  Rs 2,18,71,021 | nobig Rs 10,40,97,837 | +22 -12
+daytype-table weekday leader-only hindsight-all36    L 95/262 all  Rs 2,46,74,22,683 | live L21/55 Rs 7,85,285 | first18  Rs 47,34,475 | last18  Rs 5,07,96,624 | costs  Rs 1,91,41,819 | nobig Rs 4,67,18,287 | +25 -9
+daytype-table weekday all-slots chosen-first18       L111/269 all  Rs 1,33,26,29,282 | live L30/63 Rs 2,52,526 | first18 Rs 2,14,41,805 | last18    Rs 60,75,177 | costs  Rs 1,86,63,503 | nobig Rs 2,52,30,685 | +17 -13
+daytype-table expiry all-slots hindsight-all36       L107/244 all  Rs 1,03,25,20,930 | live L26/59 Rs 4,10,947 | first18  Rs 50,56,157 | last18  Rs 1,99,41,042 | costs  Rs 1,83,24,356 | nobig Rs 1,93,13,484 | +19 -11
+daytype-table expiry leader-only chosen-first18      L108/245 all    Rs 95,37,45,449 | live L26/59 Rs 4,10,947 | first18  Rs 46,71,981 | last18  Rs 1,99,41,042 | costs  Rs 1,83,27,472 | nobig Rs 1,82,73,500 | +16 -13
+daytype-table expiry leader-only hindsight-all36     L108/245 all    Rs 95,37,45,449 | live L26/59 Rs 4,10,947 | first18  Rs 46,71,981 | last18  Rs 1,99,41,042 | costs  Rs 1,83,27,472 | nobig Rs 1,82,73,500 | +16 -13
+daytype-table weekday leader-only chosen-first18     L111/269 all    Rs 82,06,18,758 | live L31/64 Rs 2,28,252 | first18  Rs 97,33,312 | last18    Rs 81,69,045 | costs  Rs 1,73,57,294 | nobig Rs 1,54,67,301 | +20 -10
+daytype-table expiry all-slots chosen-first18        L117/256 all    Rs 47,10,12,408 | live L30/62 Rs 2,30,075 | first18  Rs 73,77,249 | last18    Rs 62,30,436 | costs  Rs 1,65,98,444 | nobig  Rs 89,10,010 | +15 -16
+daytype-wf expiry acct profit slots=L                L112/246 all    Rs 41,01,80,511 | live L26/59 Rs 4,10,947 | first18  Rs 20,10,179 | last18  Rs 1,99,41,042 | costs  Rs 1,39,54,458 | nobig  Rs 76,86,329 | +14 -14
+daytype-wf weekday acct profit slots=L               L112/262 all    Rs 37,49,90,321 | live L28/63 Rs 3,80,846 | first18  Rs 27,18,113 | last18  Rs 1,33,61,170 | costs  Rs 1,48,76,203 | nobig  Rs 69,71,820 | +15 -12
+daytype-wf weekday acct winshare slots=L             L109/282 all    Rs 32,88,96,110 | live L28/67 Rs 1,54,821 | first18  Rs 25,36,526 | last18  Rs 1,26,72,005 | costs  Rs 1,35,02,219 | nobig  Rs 61,41,250 | +18 -12
+daytype-wf weekday alone profit slots=L              L115/254 all    Rs 28,81,55,819 | live L31/64 Rs 2,15,170 | first18  Rs 33,71,666 | last18    Rs 83,43,167 | costs  Rs 1,49,84,770 | nobig  Rs 54,91,448 | +11 -12
+daytype-wf weekday alone winshare slots=L            L111/275 all    Rs 26,76,44,589 | live L28/67 Rs 1,54,821 | first18  Rs 27,40,864 | last18    Rs 94,78,685 | costs  Rs 1,31,43,719 | nobig  Rs 52,86,435 | +15 -14
+daytype-wf expiry alone profit slots=L               L113/251 all    Rs 20,90,29,304 | live L32/65 Rs 1,97,299 | first18  Rs 21,54,459 | last18    Rs 94,51,648 | costs  Rs 1,21,96,379 | nobig  Rs 39,44,867 | +10 -13
+daytype-wf expiry alone winshare slots=L             L109/299 all    Rs 11,47,97,002 | live L28/71 Rs 1,68,227 | first18  Rs 19,50,229 | last18    Rs 57,31,074 | costs    Rs 74,91,620 | nobig  Rs 34,44,767 | +17 -16
+daytype-wf expiry acct winshare slots=L              L114/300 all     Rs 9,89,63,846 | live L28/71 Rs 1,68,227 | first18  Rs 16,81,028 | last18    Rs 57,31,074 | costs    Rs 74,09,937 | nobig  Rs 30,17,967 | +18 -16
+daytype-wf weekday acct profit slots=LOP             L121/268 all     Rs 9,19,29,230 | live L27/63 Rs 4,45,719 | first18   Rs 8,36,811 | last18  Rs 1,07,53,230 | costs    Rs 92,88,521 | nobig  Rs 17,33,226 | +10 -20
+daytype-wf expiry acct profit slots=LOP              L122/258 all     Rs 6,27,59,095 | live L26/59 Rs 4,10,947 | first18   Rs 5,37,561 | last18  Rs 1,14,26,566 | costs    Rs 66,54,561 | nobig  Rs 11,01,569 | +14 -18
+daytype-wf weekday alone winshare slots=LOP          L120/280 all     Rs 6,20,58,317 | live L31/70   Rs 72,616 | first18  Rs 13,37,370 | last18    Rs 44,98,648 | costs    Rs 75,30,464 | nobig  Rs 12,42,102 | +11 -18
+daytype-wf weekday alone profit slots=LOP            L144/295 all     Rs 4,94,03,486 | live L35/69 Rs 1,45,344 | first18  Rs 21,89,111 | last18    Rs 21,92,279 | costs    Rs 80,47,817 | nobig   Rs 9,56,876 | +13 -16
+daytype-wf weekday acct winshare slots=LOP           L121/290 all     Rs 4,50,36,786 | live L29/68   Rs 96,038 | first18   Rs 6,56,592 | last18    Rs 67,25,841 | costs    Rs 63,89,248 | nobig   Rs 8,32,124 | +12 -17
+daytype-wf expiry alone profit slots=LOP             L146/294 all       Rs 99,12,571 | live L46/86   Rs 78,527 | first18  Rs 10,26,088 | last18     Rs 9,41,740 | costs    Rs 17,84,430 | nobig   Rs 1,88,595 | +12 -21
+daytype-wf expiry alone winshare slots=LOP           L119/303 all       Rs 57,70,247 | live L32/75   Rs 65,839 | first18   Rs 5,89,912 | last18     Rs 9,54,555 | costs     Rs 2,96,034 | nobig   Rs 1,64,126 | +14 -20
+daytype-wf expiry acct winshare slots=LOP            L121/297 all       Rs 32,49,426 | live L30/70   Rs 54,656 | first18   Rs 2,14,306 | last18    Rs 14,89,820 | costs     Rs 1,82,240 | nobig   Rs 1,03,627 | +14 -21
+morning variants 120 beat four all36: 4 live: 9 last18: 3
+fixed variants 360 beat four all36: 3 live: 12 last18: 0 first18: 12
+total 650 s

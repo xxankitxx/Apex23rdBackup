@@ -1,0 +1,110 @@
+{
+  "stats": {
+    "copies": 120,
+    "control": false,
+    "warm": false,
+    "sleep_ms": 99.0,
+    "ideal": null,
+    "prefer": null,
+    "timer": false,
+    "boost": null,
+    "qos": false,
+    "changing": true,
+    "deployed": true,
+    "first_slot_prepared": true,
+    "verified_frames": 120,
+    "prepare_us": [
+      120.75,
+      864.42
+    ],
+    "publish_us": [
+      40.8,
+      347.6
+    ],
+    "start_cpu": {
+      "11": 3,
+      "12": 15,
+      "14": 7,
+      "8": 27,
+      "6": 11,
+      "4": 38,
+      "13": 9,
+      "2": 6,
+      "0": 2,
+      "10": 1,
+      "15": 1
+    },
+    "max_wake_ms": 101.512,
+    "peak_backlog": 1,
+    "gc": 1,
+    "switches": 3,
+    "cpu_moves": 1,
+    "peer_long_pauses": 140,
+    "poll_ms": 12.0,
+    "with_poll": true,
+    "load": 0,
+    "max_internal_us": 1298.5,
+    "late_from_zero_work": 0,
+    "milliseconds": [
+      0.162,
+      0.71216,
+      1.10235,
+      1.47169,
+      1.5215
+    ],
+    "cycles": [
+      355158.0,
+      2493770.0,
+      3367593.0
+    ],
+    "over_1ms": 3,
+    "over_5ms": 0
+  },
+  "slow": [
+    {
+      "index": 1,
+      "ms": 1.1,
+      "preparation": 1.0207,
+      "publication": 0.0793,
+      "cycles": 2402009,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        11,
+        11
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 2,
+      "ms": 1.5215,
+      "preparation": 0.885,
+      "publication": 0.6365,
+      "cycles": 3367593,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        12,
+        12
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 3,
+      "ms": 1.1029,
+      "preparation": 0.7283,
+      "publication": 0.3746,
+      "cycles": 2515294,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        12,
+        12
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    }
+  ]
+}

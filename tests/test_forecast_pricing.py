@@ -97,15 +97,15 @@ def test_expiry_day_decay_is_a_third_of_the_old_value():
 
 
 def test_no_clock_gives_no_decay_rate_and_says_why():
-    now, exp = datetime(2026, 12, 30, 11, 0, tzinfo=config.IST), "2027-01-05"
+    now, exp = datetime(2027, 12, 30, 11, 0, tzinfo=config.IST), "2028-01-04"   # the first year with no calendar
     K = np.arange(25000.0, 25401.0, 50.0)
     lab = C.Lab(n_paths=20, options=False)
-    lab.day, lab.last_t = "2026-12-30", now.timestamp()
+    lab.day, lab.last_t = "2027-12-30", now.timestamp()
     lab.chain = _chain(now, exp, 25190.0, K, np.full(len(K), 0.14))
     lab.vol[600] = 1.0
     rows, rent = lab.decay_rows()
     assert rows and all(r["trade"] is None and r["lot_hour"] is None for r in rows)
-    assert rent["be"] is None and rent["ratio"] is None and "2027" in rent["why"]
+    assert rent["be"] is None and rent["ratio"] is None and "2028" in rent["why"]
     assert any("business clock unavailable" in e for e in lab.events)
     assert lab.v_sec() == 1.0                                              # the implied part is left out, not guessed
 

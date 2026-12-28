@@ -1,0 +1,13 @@
+burst 4 5 trades 27590 days 473 stop first -1.10 (-1.17 -1.03) target first -0.31 | halves -1.12 -1.08
+burst 6 5 trades 16676 days 464 stop first -1.42 (-1.50 -1.33) target first -0.25 | halves -1.46 -1.36
+burst 8 5 trades 10905 days 440 stop first -1.64 (-1.74 -1.54) target first -0.08 | halves -1.70 -1.58
+index 15 8 trades 5681 days 455 stop first -1.17 (-1.33 -1.01) target first -0.62 | halves -1.31 -1.00
+index 15 10 trades 5456 days 455 stop first -1.16 (-1.35 -0.98) target first -0.71 | halves -1.41 -0.86
+index 15 15 trades 5092 days 455 stop first -1.18 (-1.43 -0.93) target first -0.94 | halves -1.65 -0.63
+index 20 8 trades 2518 days 382 stop first -1.20 (-1.47 -0.93) target first -0.56 | halves -1.22 -1.19
+index 20 10 trades 2461 days 382 stop first -1.31 (-1.62 -1.03) target first -0.79 | halves -1.44 -1.14
+index 20 15 trades 2330 days 382 stop first -1.49 (-1.85 -1.10) target first -1.09 | halves -1.94 -0.90
+index 30 8 trades 621 days 206 stop first -1.07 (-1.63 -0.55) target first -0.22 | halves -0.76 -1.58
+index 30 10 trades 614 days 206 stop first -1.10 (-1.78 -0.45) target first -0.42 | halves -0.98 -1.31
+index 30 15 trades 594 days 206 stop first -1.40 (-2.19 -0.64) target first -0.89 | halves -1.26 -1.63
+[waited 121 s, ran 10 s, 122 MB]

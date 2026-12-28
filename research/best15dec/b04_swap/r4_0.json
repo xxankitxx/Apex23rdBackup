@@ -1,0 +1,394 @@
+[
+ {
+  "name": "futx5_lead_exp",
+  "lost": 88,
+  "trades": 215,
+  "lost_change": 9,
+  "end_rs": 852670745,
+  "x": 0.005,
+  "x_first18": 0.021,
+  "x_last18": 0.228,
+  "x_live": 0.646,
+  "x_costs": 0.471,
+  "x_nobig": 0.244,
+  "fall": -70.1,
+  "big": 34,
+  "alpha_big": 44,
+  "refused": [
+   4,
+   1,
+   2
+  ],
+  "days": [
+   2,
+   4,
+   30
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx10_lead_exp",
+  "lost": 82,
+  "trades": 219,
+  "lost_change": 3,
+  "end_rs": 17685956463,
+  "x": 0.1,
+  "x_first18": 0.114,
+  "x_last18": 0.876,
+  "x_live": 0.85,
+  "x_costs": 0.788,
+  "x_nobig": 0.244,
+  "fall": -58.9,
+  "big": 40,
+  "alpha_big": 44,
+  "refused": [
+   3,
+   1,
+   2
+  ],
+  "days": [
+   2,
+   2,
+   32
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx20_lead_exp",
+  "lost": 80,
+  "trades": 223,
+  "lost_change": 1,
+  "end_rs": 52123574585,
+  "x": 0.296,
+  "x_first18": 0.324,
+  "x_last18": 0.908,
+  "x_live": 1.0,
+  "x_costs": 0.899,
+  "x_nobig": 0.337,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   2,
+   1,
+   0
+  ],
+  "days": [
+   0,
+   1,
+   35
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx30_lead_exp",
+  "lost": 79,
+  "trades": 227,
+  "lost_change": 0,
+  "end_rs": 178629688635,
+  "x": 1.014,
+  "x_first18": 1.0,
+  "x_last18": 1.013,
+  "x_live": 1.0,
+  "x_costs": 1.001,
+  "x_nobig": 1.014,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx5_lead_notexp",
+  "lost": 91,
+  "trades": 228,
+  "lost_change": 12,
+  "end_rs": 24398953369,
+  "x": 0.138,
+  "x_first18": 0.265,
+  "x_last18": 0.523,
+  "x_live": 0.731,
+  "x_costs": 0.81,
+  "x_nobig": 0.138,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   2,
+   7,
+   27
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx10_lead_notexp",
+  "lost": 91,
+  "trades": 228,
+  "lost_change": 12,
+  "end_rs": 21841721415,
+  "x": 0.124,
+  "x_first18": 0.244,
+  "x_last18": 0.509,
+  "x_live": 0.731,
+  "x_costs": 0.783,
+  "x_nobig": 0.121,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   2,
+   7,
+   27
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx20_lead_notexp",
+  "lost": 87,
+  "trades": 227,
+  "lost_change": 8,
+  "end_rs": 26372046538,
+  "x": 0.15,
+  "x_first18": 0.304,
+  "x_last18": 0.492,
+  "x_live": 0.802,
+  "x_costs": 0.826,
+  "x_nobig": 0.151,
+  "fall": -45.6,
+  "big": 42,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   1,
+   0
+  ],
+  "days": [
+   0,
+   5,
+   31
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx30_lead_notexp",
+  "lost": 81,
+  "trades": 226,
+  "lost_change": 2,
+  "end_rs": 108078621537,
+  "x": 0.613,
+  "x_first18": 0.607,
+  "x_last18": 1.011,
+  "x_live": 1.005,
+  "x_costs": 0.96,
+  "x_nobig": 0.616,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx5_lead_far",
+  "lost": 85,
+  "trades": 228,
+  "lost_change": 6,
+  "end_rs": 86110340776,
+  "x": 0.489,
+  "x_first18": 0.839,
+  "x_last18": 0.582,
+  "x_live": 0.814,
+  "x_costs": 0.934,
+  "x_nobig": 0.489,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   2,
+   5,
+   29
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx10_lead_far",
+  "lost": 85,
+  "trades": 228,
+  "lost_change": 6,
+  "end_rs": 81642674068,
+  "x": 0.463,
+  "x_first18": 0.823,
+  "x_last18": 0.564,
+  "x_live": 0.805,
+  "x_costs": 0.921,
+  "x_nobig": 0.462,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   2,
+   5,
+   29
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx20_lead_far",
+  "lost": 86,
+  "trades": 227,
+  "lost_change": 7,
+  "end_rs": 36452641926,
+  "x": 0.207,
+  "x_first18": 0.42,
+  "x_last18": 0.492,
+  "x_live": 0.802,
+  "x_costs": 0.848,
+  "x_nobig": 0.209,
+  "fall": -45.6,
+  "big": 42,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   1,
+   0
+  ],
+  "days": [
+   0,
+   4,
+   32
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx30_lead_far",
+  "lost": 80,
+  "trades": 226,
+  "lost_change": 1,
+  "end_rs": 150998021128,
+  "x": 0.857,
+  "x_first18": 0.848,
+  "x_last18": 1.011,
+  "x_live": 1.005,
+  "x_costs": 0.983,
+  "x_nobig": 0.858,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   1,
+   35
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx5_lead_14h",
+  "lost": 81,
+  "trades": 227,
+  "lost_change": 2,
+  "end_rs": 215258118284,
+  "x": 1.222,
+  "x_first18": 1.185,
+  "x_last18": 1.031,
+  "x_live": 1.085,
+  "x_costs": 1.014,
+  "x_nobig": 1.226,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   1,
+   0,
+   35
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "futx10_lead_14h",
+  "lost": 81,
+  "trades": 227,
+  "lost_change": 2,
+  "end_rs": 184704157457,
+  "x": 1.048,
+  "x_first18": 1.117,
+  "x_last18": 0.938,
+  "x_live": 1.0,
+  "x_costs": 1.004,
+  "x_nobig": 1.05,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   1,
+   0,
+   35
+  ],
+  "passes": false,
+  "strict": false
+ }
+]

@@ -1,0 +1,39 @@
+{
+  "suites": {
+    "dashboard_169": 0,
+    "ideas182_model": 0,
+    "ideas182_panels": 0,
+    "ideas184_model": 0,
+    "ideas184_pipeline": 0,
+    "ideas184_research": 0,
+    "ideas184_surfaces": 0,
+    "ideas185_integrity": 0,
+    "ideas186_model": 0,
+    "ideas186_levels": 0,
+    "doc194_call_order_25dec": 0,
+    "doc194_missing_cases_25dec": 0,
+    "evidence194_25dec": 0,
+    "mend_score_25dec": 0,
+    "mend_score2_25dec": 0,
+    "observer187": 0,
+    "observer_24dec": 0,
+    "screen171": 0,
+    "live187_panel": 0,
+    "health_card_25dec": 0,
+    "score": 0,
+    "extremes": 0,
+    "extremes_extra": 0,
+    "levels": 0,
+    "observer": 0,
+    "grades201": 0,
+    "pytests": 0
+  },
+  "pytests": 60,
+  "browser": [
+    "1440",
+    "1024",
+    "768",
+    "390",
+    "390-closed"
+  ]
+}

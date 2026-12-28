@@ -1,0 +1,42 @@
+{
+ "tag": "race_fixed",
+ "args": {
+  "frames": 300,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 0,
+  "hook": false,
+  "race": true,
+  "suspend": 14.0,
+  "stall": 0.0,
+  "t0": "11:00",
+  "jump": "",
+  "encode_only": false,
+  "copy": true,
+  "lock": 0.0,
+  "busy": false,
+  "tag": "race_fixed",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "04:07:50",
+ "worker_pid": 13124,
+ "shm": "wnsm_46aa670e",
+ "race": {
+  "worker_first_heartbeat_s": 15.7,
+  "engine_stopped_comparing_at_s": null,
+  "fault": 0,
+  "error": null,
+  "frames_sent": 41,
+  "consumed": 41,
+  "engine_log": [],
+  "worker_exit": null
+ },
+ "close": {
+  "wall_s": 0.09,
+  "returncode": 0,
+  "ring_released": true,
+  "report": "NameError(\"name 'report_now' is not defined\")"
+ }
+}

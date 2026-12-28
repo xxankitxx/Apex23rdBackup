@@ -1,0 +1,7 @@
+--- before:research/ui30/break/K2/root/tests/page188_cost.cjs
++++ now:tests/page188_cost.cjs
+@@ -168,3 +168,3 @@
+   const {basis,...w}=heldPair,h=net({},1).hud({...w,p:95,validated:167,tested_days:32,brier:.14,brier_flat:.23});
+-  assert.match(h,/Historical net win · top quotes/);assert.match(h,/Exits \+ Pressure · base 54%/);assert.match(h,/mean squared probability error/);
++  assert.match(h,/Historical net win · best bids and offers/);assert.match(h,/Exits \+ Pressure · base 54%/);assert.match(h,/mean squared probability error/);
+ });

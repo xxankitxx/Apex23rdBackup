@@ -1,0 +1,85 @@
+ok   0    15s page        tests/test_live_card_25dec.py: 2 passed in 10.57s
+ok   0    13s page        tests/test_live187_panel.py: 3 passed in 8.46s
+ok   0     8s page        tests/test_scorecard_24dec.py: 18 passed in 5.04s
+ok   0    12s page        tests/test_sim_reset.py: 1 passed in 7.92s
+ok   0    29s page        tests/test_readiness_166.py: 22 passed in 22.25s
+FAIL 1    29s page        tests/test_live_path_15nov.py: 10 passed, 1 error in 23.93s
+       tests/test_live_path_15nov.py::test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid
+ok   0    20s page        tests/test_ideas184_surfaces.py: 20 passed in 18.51s
+ok   0     5s page        tests/test_mend_python_25dec.py: 22 passed in 3.40s
+FAIL 1    54s page        tests/test_wp3.py: 7 passed, 1 error in 49.76s
+       tests/test_wp3.py::test_corrupt_state_preserved - Failed: the test sess...
+ok   0    90s page        tests/test_pair_failures_24dec.py: 33 passed in 86.87s (0:01:26)
+ok   0    48s page        tests/test_summit_live_21dec.py: 5 passed in 45.57s
+ok   0   132s page        tests/test_page_scripts.py: 54 passed in 127.72s (0:02:07)
+ok   0    11s feed_breeze tests/test_wp1.py: 13 passed, 1 xpassed in 9.14s
+ok   0     6s feed_breeze tests/test_session_evidence_168.py: 9 passed in 3.87s
+ok   0     8s feed_breeze tests/test_slow_clock_25dec.py: 11 passed in 5.33s
+ok   0     7s feed_breeze tests/test_dashboard_contracts_169.py: 5 passed in 4.52s
+ok   0     5s feed_breeze tests/test172_feed.py: 3 passed in 3.60s
+ok   0     8s feed_breeze tests/test_chain_budget_13dec.py: 4 passed in 7.26s
+ok   0    11s feed_breeze tests/test_fsutil.py: 4 passed in 8.07s
+ok   0    10s gateway     tests/test_wp5.py: 1 passed, 8 skipped in 6.55s
+ok   0     6s gateway     tests/test_agree_10dec.py: 6 passed in 3.22s
+ok   0     4s gateway     tests/test174_prices.py: 2 passed in 3.06s
+ok   0     7s gateway     tests/test_forecast_lab_dash.py: 4 passed in 5.01s
+ok   0    19s gateway     tests/test_breadth_observer.py: 11 passed in 15.01s
+ok   0    17s gateway     tests/test_ideas186_engine.py: 29 passed in 12.61s
+ok   0     9s gateway     tests/test_revisit_7dec.py: 10 passed in 6.45s
+ok   0    17s gateway     tests/test_tradecard_13dec.py: 10 passed in 14.24s
+ok   0     9s gateway     tests/test171_ipc.py: 7 passed in 5.77s
+ok   0    16s gateway     tests/test_moneymap_13dec.py: 9 passed in 11.35s
+ok   0    58s gateway     tests/test_indicators_6dec.py: 14 passed in 53.77s
+NOT RUN (deadline 03:59) gateway tests/test172_continuity.py
+NOT RUN (deadline 03:59) gateway tests/test172_lock.py
+NOT RUN (deadline 03:59) gateway tests/test174_gateway_shutdown.py
+NOT RUN (deadline 03:59) engine_main tests/test_trading_169.py
+NOT RUN (deadline 03:59) engine_main tests/test_review_7nov.py
+NOT RUN (deadline 03:59) engine_main tests/test_spot_guard_seed_3dec.py
+NOT RUN (deadline 03:59) engine_main tests/test173_book_timer.py
+NOT RUN (deadline 03:59) engine_main tests/test173_perf.py
+NOT RUN (deadline 03:59) engine_main tests/test_restricted_books.py
+NOT RUN (deadline 03:59) engine_main tests/test_doc65_16nov.py
+NOT RUN (deadline 03:59) engine_main tests/test_forecast_lifecycle.py
+NOT RUN (deadline 03:59) engine_main tests/test175_greeks.py
+NOT RUN (deadline 03:59) engine_main tests/test175_pressure.py
+NOT RUN (deadline 03:59) engine_main tests/test176_display.py
+NOT RUN (deadline 03:59) engine_main tests/test176_oracle.py
+NOT RUN (deadline 03:59) engine_main tests/test176_state.py
+NOT RUN (deadline 03:59) engine_main tests/test_council_view.py
+NOT RUN (deadline 03:59) engine_main tests/test173_windows.py
+NOT RUN (deadline 03:59) engine_main tests/test174_clocks.py
+NOT RUN (deadline 03:59) engine_main tests/test174_panels.py
+NOT RUN (deadline 03:59) engine_main tests/test175_publish.py
+NOT RUN (deadline 03:59) engine_main tests/test175_rows.py
+NOT RUN (deadline 03:59) engine_main tests/test176_wire.py
+NOT RUN (deadline 03:59) engine_main tests/test175_engine.py
+NOT RUN (deadline 03:59) engine_main tests/test176_second.py
+NOT RUN (deadline 03:59) engine_main tests/test_live_alignment.py
+NOT RUN (deadline 03:59) engine_main tests/test176_minute.py
+NOT RUN (deadline 03:59) engine_main tests/test_summit_policy_20dec.py
+NOT RUN (deadline 03:59) engine_main tests/test175_faults.py
+NOT RUN (deadline 03:59) engine_main tests/test176_dispatch.py
+NOT RUN (deadline 03:59) engine_main tests/test176_panelcost.py
+NOT RUN (deadline 03:59) engine_main tests/test176_recovery.py
+NOT RUN (deadline 03:59) engine_main tests/test_burst_21dec.py
+NOT RUN (deadline 03:59) engine_main tests/test_review_165.py
+NOT RUN (deadline 03:59) engine_main tests/test_ideas184_accounts.py
+NOT RUN (deadline 03:59) engine_main tests/test_ideas185_account_integrity.py
+NOT RUN (deadline 03:59) engine_main tests/test172_held.py
+NOT RUN (deadline 03:59) engine_main tests/test173_pressure.py
+NOT RUN (deadline 03:59) engine_main tests/test_summit_engine_16dec.py
+NOT RUN (deadline 03:59) engine_main tests/test_step_time_23dec.py
+NOT RUN (deadline 03:59) engine_main tests/test_truefill_engine_23dec.py
+NOT RUN (deadline 03:59) engine_main tests/test_faults_25dec.py
+NOT RUN (deadline 03:59) engine_main tests/test_open_price_25dec.py
+NOT RUN (deadline 03:59) engine_main tests/test172_slow.py
+NOT RUN (deadline 03:59) engine_main tests/test172_accounts.py
+NOT RUN (deadline 03:59) engine_main tests/test172_disk.py
+NOT RUN (deadline 03:59) engine_main tests/test171_latency.py
+NOT RUN (deadline 03:59) engine_main tests/test_c14_ideas.py
+NOT RUN (deadline 03:59) engine_main tests/test171_perf.py
+NOT RUN (deadline 03:59) engine_main tests/test_doc63_15nov.py
+NOT RUN (deadline 03:59) engine_main tests/test_live_pick_17dec.py
+NOT RUN (deadline 03:59) engine_main tests/test_wp2.py
+done

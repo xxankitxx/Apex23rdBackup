@@ -1,0 +1,14 @@
+--- before:research/ui30/break/K2/root/tests/health_card_25dec.cjs
++++ now:tests/health_card_25dec.cjs
+@@ -39,2 +39,11 @@
+ const FLAT={...VIEW,key:'f',held:false,strike:25000,side:'CE'};
++test('Doc 197: only an explicit wait for the first answers can clear the flat display warning',()=>{
++  for(const [answered,total,warn] of [[0,null,'false'],[2,20,'false'],[5,40,'true']]){
++    const h=health({...FLAT,state:answered?'live':'waiting',answered,total},null);
++    h.observe();h.says('none');h.parts['.lc'].dataset.waiting='answers';
++    const r=h.report(1600);assert.equal(h.warning(),warn);
++    if(warn==='false')assert.match(r,/waiting for the first answers/);
++    assert.doesNotMatch(r,/total and call shown/);
++  }
++});
+ test('after a sale the last trade stands on the card: said so, no alarm, and never counted as a confirmed score',()=>{

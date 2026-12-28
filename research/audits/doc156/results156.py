@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal as D
 
 import bridge156 as bridge
+import dated_costs
 from bridge156 import run
 import report151 as prior
 import verify
@@ -143,7 +144,8 @@ def check_day(folder,day,original,quarantine):
     assert (a["orders"],a["balance"],a["open"])==(len(ref["trades"]),ref["balance"],ref["open"])
     audit,quotes=evidence(folder/"checks156",meta)
     log=(folder/"worker.log").read_text("utf8",errors="replace")
-    assert "Traceback" not in log and "FAULT " not in log,folder
+    if any(term in log for term in ("Traceback", "FAULT ", "ENGINE NOT RUNNING")):
+        raise RuntimeError(f"Engine failure in {folder}")
     counts=re.findall(r"fast replay: (\d+) engine steps in .*?\s\((?:.+?)ms per step, (\d+) packets\)",log)
     assert counts and int(counts[-1][0])+1==meta["steps"] and int(counts[-1][1])==audit["packets"]
     assert audit["packets"]>0
@@ -170,9 +172,9 @@ def compare(day,paths,archived):
         for k in sorted(base.keys()|current.keys()|old.keys(),key=lambda k:k[1]):
             a,b,h=base.get(k),current.get(k),old.get(k)
             archive_match=None
-            if day<run.ASOF and old:
+            if day<run.ASOF:
                 archive_match=bool(h and a and h["source"]==a["source"] and h["reason"]==a["reason"]
-                    and all(a.get(f) is not None and abs(float(h[f])-a[f])<.0001
+                    and all(a.get(f) is not None and h.get(f) is not None and abs(float(h[f])-a[f])<.0001
                             for f in ("entry","exit","qty","gross","tout","touch_pnl"))) if h or a else None
             result.append(dict(day=day,account=label,contract=k[0],tin=k[1],
                 control_matches_archive=archive_match,
@@ -226,7 +228,7 @@ def summarize(daily,paired):
     return table
 
 
-def render(coverage,daily,summary,final):
+def render(coverage,daily,summary,final,archive_differences):
     def rs(x):
         return "—" if x is None else f"{x:+,.2f}"
     count=len(daily)
@@ -234,7 +236,11 @@ def render(coverage,daily,summary,final):
     state="Complete engine coverage" if final else "In progress"
     lines=["# Doc 156 · Summit and the three Doc 155 changes","",
            f"**{state}** · {count} of {needed} inventoried recordings have completed both the replay and packet checks.",
-           "The inventory includes 21 December only after the close. Amounts are modeled rupees after charges at the recorded ask and bid. Each account starts each day at ₹100,000.",
+           "The table retains the original frozen fee scenario of 3,510 units per order on every date.",
+           "See the [dated fee comparison](dated_daily.csv) and [individual trades](dated_trades.csv) for a separate calculation using 1,755 units from 2 November.",
+           "Both models apply to fixed paper decisions and start each day at ₹100,000. Neither establishes actual broker fills.",
+           (f"**Control discrepancy.** {archive_differences} unmatched archive rows require reconciliation before a claim of improvement."
+            if archive_differences else "Control archive checks cover only matched historical dates."),
            "","Only comparable, priced days count below. The intact sample also excludes damaged recordings. No results means no verdict yet.",
            "","| Sample | Account | Days | Net ₹ | vs Summit ₹ | Green/red | Trades | Losing trades | Worst day ₹ | Old runners retained |",
            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -263,6 +269,7 @@ def publish(final=False):
     _,archived=prior.benchmark()
     daily={}
     runs,paired,trades,events=[],[],[],[]
+    dated_days, dated_rows = [], []
     for d,orig in originals.items():
         folder=bridge.completed(d)
         if not folder or not (folder/"checks156/bookcheck.json").exists():
@@ -273,6 +280,12 @@ def publish(final=False):
         paths={}
         for label,b in books.items():
             dayrow,rows=account(d,label,b,quotes,audit["status"])
+            dated_day, dated_trades = dated_costs.ledger(d, label, b["trades"], quotes, CASH)
+            dated_day["status"] = audit["status"]
+            for m in MODES:
+                dated_day["frozen_" + m] = dayrow[m]
+            dated_days.append(dated_day)
+            dated_rows.extend(dict(row, status=audit["status"]) for row in dated_trades)
             daily[d][label]=dayrow
             paths[label]=rows
             trades.extend(rows)
@@ -287,10 +300,14 @@ def publish(final=False):
     for name,rows in (("coverage",index),("runs",runs),("summary",summary),("pairs",paired),
                       ("daily",[r for by in daily.values() for r in by.values()]),("trades",trades),("events",events)):
         save(name,rows)
-    render(coverage,daily,summary,final)
+    save("dated_daily", dated_days)
+    save("dated_trades", dated_rows)
+    differences = sum(r["control_matches_archive"] is False for r in paired if r["account"]=="reference")
+    render(coverage,daily,summary,final,differences)
     run.write(OUT/"verification.json",dict(complete=final,finished=len(daily),expected=len(coverage["days"]),
         decimal_checks=sum(m+"_pnl" in r for r in trades for m in MODES),
-        archive_differences=sum(r["control_matches_archive"] is False for r in paired if r["account"]=="reference"),
+        archive_differences=differences, archive_review_required=bool(differences),
+        dated_costs_sha=sha(Path(dated_costs.__file__)),
         source=sha(Path(__file__)),study=score.data(bridge.BASE/"study.json"),
         files={p.name:sha(p) for p in OUT.glob("*.csv")}))
     print("Doc 156 verified comparisons",len(daily),"of",len(coverage["days"]),flush=True)

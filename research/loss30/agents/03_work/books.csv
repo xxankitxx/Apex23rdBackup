@@ -1,0 +1,7 @@
+book,trades,lost,straight,gave_back,dear_lost,why_straight,why_dear,entry_check_today,best_change,effect,verdict
+spot_dc12_t12,593,405,138,49,87,entry does not know the side; 5 points against before 5 for; random_entry fails straight just as often,expiry afternoons: the option jumps in the last 10 to 60 s and falls back,delta band and Rs 20-600 only; no price or lateness check,none that passed,8 ideas failed,KEEP as comparison only
+spot_dc12_t12_1130,526,369,134,31,60,all buys are the parent's,as parent,as parent,none,gives up the parent's better expiry hours in this period,STOP
+spot_dc12_t12_nolock,592,409,138,53,91,all buys are the parent's,as parent,as parent,none,the +18 % lock of the parent is worth 0.13 % a trade,STOP
+spot_dc12_t12_r002,132,81,16,29,50,118 of 132 trades are the parent's expiry trades,as parent,as parent plus trend rule on normal days,none,six expiry days; early expiry days lost 2.0 % a trade before costs,STOP
+spot_dc12_t12_first,1166,768,277,101,272,buys the first second of a break; nothing known about the side,same,as parent,none that passed,8 ideas failed,STOP
+spot_dc12_t12_first_r003,1128,742,276,95,270,near copy of first,same,as parent plus breadth rule,none,none,STOP

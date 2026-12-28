@@ -1,0 +1,28 @@
+days 307 trades 827 lost 509 avg -0.93
+                                size  mean     sum  <lambda_0>
+idea        setting      side                                 
+1 slow      10           False   728 -0.98 -716.59         448
+            20           False   508 -0.58 -292.16         304
+            30           False   225  0.19   42.79         129
+2 room      0.75         False   564 -0.40 -223.48         341
+            1.0          False   723 -0.86 -621.58         445
+            1.25         False   791 -0.80 -636.10         484
+4 strike    0.46         False   843 -0.77 -652.72         525
+            nearest      False   840 -0.78 -657.93         524
+            one in       False   823 -0.97 -798.45         508
+6 two       slow20+room1 False   450 -0.58 -261.14         271
+7 ask again room 10m     False   719 -0.84 -606.05         443
+                         True     56 -1.51  -84.72          35
+            room 2m      False   721 -0.85 -611.38         444
+                         True     37 -0.98  -36.43          23
+            room 5m      False   720 -0.85 -615.41         444
+                         True     50 -1.45  -72.28          32
+8 opposite  structure    False   827 -0.93 -767.90         509
+                         True    336 -0.33 -111.12         202
+            t28 exits    False   827 -0.93 -767.90         509
+                         True    336  0.32  105.94         181
+base                     False   827 -0.93 -767.90         509
+
+real	4m12.120s
+user	0m0.077s
+sys	0m0.359s

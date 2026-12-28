@@ -1,0 +1,15 @@
+F pair split 30 equal each morning x2.63, alone x3.83
+F pair split 16 equal each morning x1.72, alone x1.62
+F pair + Leader 30 equal each morning x3.09, alone x4.21
+F pair + Leader 16 equal each morning x2.30, alone x2.13
+F pair + sq_expand 30 equal each morning x5.12, alone x4.90
+F pair + sq_expand 16 equal each morning x1.47, alone x1.50
+12986
+two years, pair|orbfade less pair|idle +0.45 a day (-0.22 to 1.14) odd +1.00 even -0.10
+two years, pair|spot_pb45 less pair|idle +0.12 a day (-1.38 to 1.67) odd -0.60 even +0.85
+two years, pair|Leader copy less pair|idle -1.05 a day (-2.11 to 0.04) odd -0.70 even -1.39
+30 days, partner orbfade less idle +0.86 (-0.82 to 2.70)
+30 days, partner sq_expand less idle +2.41 (-1.63 to 6.84)
+30 days, partner rev_fbreak less idle +0.56 (-1.58 to 2.79)
+30 days, partner c20_9y less idle +4.03 (-5.14 to 16.15)
+[waited 23 s, ran 24 s, 366 MB]

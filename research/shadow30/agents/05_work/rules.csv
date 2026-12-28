@@ -1,0 +1,691 @@
+idea,setting,book,day,old_day_pct,new_day_pct,changed_trades
+1 slow,10 min,t28_gap,2026-11-12,-10.678,-10.678,0
+1 slow,10 min,t28_gap,2026-11-13,-1.143,10.238,1
+1 slow,10 min,t28_gap,2026-11-16,-5.663,-5.663,0
+1 slow,10 min,t28_gap,2026-11-17,-39.629,-39.629,0
+1 slow,10 min,t28_gap,2026-11-18,-9.274,1.892,1
+1 slow,10 min,t28_gap,2026-11-19,0.429,0.429,0
+1 slow,10 min,t28_gap,2026-11-20,27.86,20.902,1
+1 slow,10 min,t28_gap,2026-11-23,-25.306,-25.306,0
+1 slow,10 min,t28_gap,2026-11-25,77.45,60.091,1
+1 slow,10 min,t28_gap,2026-11-26,-13.858,-16.396,1
+1 slow,10 min,t28_gap,2026-11-27,-11.651,-11.651,0
+1 slow,10 min,t28_gap,2026-11-30,-10.21,-10.21,0
+1 slow,10 min,t28_gap,2026-12-01,134.521,134.521,0
+1 slow,10 min,t28_gap,2026-12-02,-11.62,-11.62,0
+1 slow,10 min,t28_gap,2026-12-03,0.0,0.0,0
+1 slow,10 min,t28_gap,2026-12-04,-27.153,-18.661,1
+1 slow,10 min,t28_gap,2026-12-07,-17.665,-28.464,1
+1 slow,10 min,t28_gap,2026-12-08,-36.048,-36.048,0
+1 slow,10 min,t28_gap,2026-12-09,-11.243,-11.243,0
+1 slow,10 min,t28_gap,2026-12-10,-6.597,-6.597,0
+1 slow,10 min,t28_gap,2026-12-11,-15.546,-15.546,0
+1 slow,10 min,t28_gap,2026-12-14,-4.324,-4.324,0
+1 slow,10 min,t28_gap,2026-12-15,57.81,57.81,0
+1 slow,10 min,t28_gap,2026-12-16,-26.549,-21.582,1
+1 slow,10 min,t28_gap,2026-12-17,3.922,3.922,0
+1 slow,10 min,t28_gap,2026-12-18,-7.406,-6.571,1
+1 slow,10 min,t28_gap,2026-12-21,-1.206,-1.206,0
+1 slow,10 min,t28_gap,2026-12-22,51.186,51.186,0
+1 slow,10 min,t28_gap,2026-12-23,-13.267,-13.267,0
+1 slow,10 min,t28_gap,2026-12-24,-2.755,-19.426,1
+1 slow,20 min,t28_gap,2026-11-12,-10.678,-10.678,0
+1 slow,20 min,t28_gap,2026-11-13,-1.143,10.238,1
+1 slow,20 min,t28_gap,2026-11-16,-5.663,-5.663,0
+1 slow,20 min,t28_gap,2026-11-17,-39.629,-39.629,0
+1 slow,20 min,t28_gap,2026-11-18,-9.274,1.892,1
+1 slow,20 min,t28_gap,2026-11-19,0.429,12.517,1
+1 slow,20 min,t28_gap,2026-11-20,27.86,4.676,2
+1 slow,20 min,t28_gap,2026-11-23,-25.306,-25.306,0
+1 slow,20 min,t28_gap,2026-11-25,77.45,34.514,3
+1 slow,20 min,t28_gap,2026-11-26,-13.858,-6.279,2
+1 slow,20 min,t28_gap,2026-11-27,-11.651,-0.138,1
+1 slow,20 min,t28_gap,2026-11-30,-10.21,-10.21,0
+1 slow,20 min,t28_gap,2026-12-01,134.521,134.521,0
+1 slow,20 min,t28_gap,2026-12-02,-11.62,-11.62,0
+1 slow,20 min,t28_gap,2026-12-03,0.0,0.0,0
+1 slow,20 min,t28_gap,2026-12-04,-27.153,-18.661,1
+1 slow,20 min,t28_gap,2026-12-07,-17.665,-28.464,1
+1 slow,20 min,t28_gap,2026-12-08,-36.048,-36.048,0
+1 slow,20 min,t28_gap,2026-12-09,-11.243,-11.243,0
+1 slow,20 min,t28_gap,2026-12-10,-6.597,4.337,1
+1 slow,20 min,t28_gap,2026-12-11,-15.546,-15.546,0
+1 slow,20 min,t28_gap,2026-12-14,-4.324,-13.919,3
+1 slow,20 min,t28_gap,2026-12-15,57.81,57.81,0
+1 slow,20 min,t28_gap,2026-12-16,-26.549,-21.582,1
+1 slow,20 min,t28_gap,2026-12-17,3.922,15.752,1
+1 slow,20 min,t28_gap,2026-12-18,-7.406,-6.571,1
+1 slow,20 min,t28_gap,2026-12-21,-1.206,-1.206,0
+1 slow,20 min,t28_gap,2026-12-22,51.186,51.186,0
+1 slow,20 min,t28_gap,2026-12-23,-13.267,-18.487,1
+1 slow,20 min,t28_gap,2026-12-24,-2.755,-19.426,1
+1 slow,30 min,t28_gap,2026-11-12,-10.678,-10.678,0
+1 slow,30 min,t28_gap,2026-11-13,-1.143,0.0,2
+1 slow,30 min,t28_gap,2026-11-16,-5.663,4.228,3
+1 slow,30 min,t28_gap,2026-11-17,-39.629,-39.629,0
+1 slow,30 min,t28_gap,2026-11-18,-9.274,9.422,3
+1 slow,30 min,t28_gap,2026-11-19,0.429,12.517,1
+1 slow,30 min,t28_gap,2026-11-20,27.86,4.676,2
+1 slow,30 min,t28_gap,2026-11-23,-25.306,-25.306,0
+1 slow,30 min,t28_gap,2026-11-25,77.45,7.327,5
+1 slow,30 min,t28_gap,2026-11-26,-13.858,-4.079,3
+1 slow,30 min,t28_gap,2026-11-27,-11.651,-0.138,1
+1 slow,30 min,t28_gap,2026-11-30,-10.21,0.0,1
+1 slow,30 min,t28_gap,2026-12-01,134.521,134.521,0
+1 slow,30 min,t28_gap,2026-12-02,-11.62,-11.62,0
+1 slow,30 min,t28_gap,2026-12-03,0.0,0.0,0
+1 slow,30 min,t28_gap,2026-12-04,-27.153,-20.486,3
+1 slow,30 min,t28_gap,2026-12-07,-17.665,-19.851,2
+1 slow,30 min,t28_gap,2026-12-08,-36.048,-36.048,0
+1 slow,30 min,t28_gap,2026-12-09,-11.243,-11.243,0
+1 slow,30 min,t28_gap,2026-12-10,-6.597,4.337,1
+1 slow,30 min,t28_gap,2026-12-11,-15.546,-11.437,2
+1 slow,30 min,t28_gap,2026-12-14,-4.324,-19.745,5
+1 slow,30 min,t28_gap,2026-12-15,57.81,57.81,0
+1 slow,30 min,t28_gap,2026-12-16,-26.549,-1.93,3
+1 slow,30 min,t28_gap,2026-12-17,3.922,-8.013,3
+1 slow,30 min,t28_gap,2026-12-18,-7.406,0.0,3
+1 slow,30 min,t28_gap,2026-12-21,-1.206,0.0,1
+1 slow,30 min,t28_gap,2026-12-22,51.186,51.186,0
+1 slow,30 min,t28_gap,2026-12-23,-13.267,-11.224,3
+1 slow,30 min,t28_gap,2026-12-24,-2.755,-10.362,2
+2 room,k 0.75,t28_gap,2026-11-12,-10.678,0.0,1
+2 room,k 0.75,t28_gap,2026-11-13,-1.143,-10.324,1
+2 room,k 0.75,t28_gap,2026-11-16,-5.663,-5.663,0
+2 room,k 0.75,t28_gap,2026-11-17,-39.629,-30.84,7
+2 room,k 0.75,t28_gap,2026-11-18,-9.274,-13.559,2
+2 room,k 0.75,t28_gap,2026-11-19,0.429,0.429,0
+2 room,k 0.75,t28_gap,2026-11-20,27.86,10.7,1
+2 room,k 0.75,t28_gap,2026-11-23,-25.306,-7.094,4
+2 room,k 0.75,t28_gap,2026-11-25,77.45,41.585,2
+2 room,k 0.75,t28_gap,2026-11-26,-13.858,-0.746,2
+2 room,k 0.75,t28_gap,2026-11-27,-11.651,-1.332,1
+2 room,k 0.75,t28_gap,2026-11-30,-10.21,-10.21,0
+2 room,k 0.75,t28_gap,2026-12-01,134.521,20.636,7
+2 room,k 0.75,t28_gap,2026-12-02,-11.62,0.0,1
+2 room,k 0.75,t28_gap,2026-12-03,0.0,0.0,0
+2 room,k 0.75,t28_gap,2026-12-04,-27.153,-28.788,2
+2 room,k 0.75,t28_gap,2026-12-07,-17.665,-17.665,0
+2 room,k 0.75,t28_gap,2026-12-08,-36.048,-36.048,0
+2 room,k 0.75,t28_gap,2026-12-09,-11.243,-0.609,1
+2 room,k 0.75,t28_gap,2026-12-10,-6.597,-10.48,1
+2 room,k 0.75,t28_gap,2026-12-11,-15.546,-5.735,1
+2 room,k 0.75,t28_gap,2026-12-14,-4.324,-17.671,2
+2 room,k 0.75,t28_gap,2026-12-15,57.81,57.81,0
+2 room,k 0.75,t28_gap,2026-12-16,-26.549,-15.895,2
+2 room,k 0.75,t28_gap,2026-12-17,3.922,12.368,2
+2 room,k 0.75,t28_gap,2026-12-18,-7.406,-10.765,2
+2 room,k 0.75,t28_gap,2026-12-21,-1.206,-1.206,0
+2 room,k 0.75,t28_gap,2026-12-22,51.186,51.186,0
+2 room,k 0.75,t28_gap,2026-12-23,-13.267,-9.33,1
+2 room,k 0.75,t28_gap,2026-12-24,-2.755,20.691,2
+2 room,k 1,t28_gap,2026-11-12,-10.678,0.0,1
+2 room,k 1,t28_gap,2026-11-13,-1.143,-1.143,0
+2 room,k 1,t28_gap,2026-11-16,-5.663,-5.663,0
+2 room,k 1,t28_gap,2026-11-17,-39.629,-39.629,0
+2 room,k 1,t28_gap,2026-11-18,-9.274,-5.415,1
+2 room,k 1,t28_gap,2026-11-19,0.429,0.429,0
+2 room,k 1,t28_gap,2026-11-20,27.86,27.86,0
+2 room,k 1,t28_gap,2026-11-23,-25.306,-18.982,3
+2 room,k 1,t28_gap,2026-11-25,77.45,67.452,1
+2 room,k 1,t28_gap,2026-11-26,-13.858,-3.434,1
+2 room,k 1,t28_gap,2026-11-27,-11.651,-11.651,0
+2 room,k 1,t28_gap,2026-11-30,-10.21,-10.21,0
+2 room,k 1,t28_gap,2026-12-01,134.521,134.521,0
+2 room,k 1,t28_gap,2026-12-02,-11.62,-11.62,0
+2 room,k 1,t28_gap,2026-12-03,0.0,0.0,0
+2 room,k 1,t28_gap,2026-12-04,-27.153,-36.666,1
+2 room,k 1,t28_gap,2026-12-07,-17.665,-17.665,0
+2 room,k 1,t28_gap,2026-12-08,-36.048,-36.048,0
+2 room,k 1,t28_gap,2026-12-09,-11.243,-0.609,1
+2 room,k 1,t28_gap,2026-12-10,-6.597,-10.48,1
+2 room,k 1,t28_gap,2026-12-11,-15.546,-15.546,0
+2 room,k 1,t28_gap,2026-12-14,-4.324,-4.324,0
+2 room,k 1,t28_gap,2026-12-15,57.81,57.81,0
+2 room,k 1,t28_gap,2026-12-16,-26.549,-15.895,2
+2 room,k 1,t28_gap,2026-12-17,3.922,15.752,1
+2 room,k 1,t28_gap,2026-12-18,-7.406,-10.765,2
+2 room,k 1,t28_gap,2026-12-21,-1.206,-1.206,0
+2 room,k 1,t28_gap,2026-12-22,51.186,51.186,0
+2 room,k 1,t28_gap,2026-12-23,-13.267,-13.267,0
+2 room,k 1,t28_gap,2026-12-24,-2.755,8.185,1
+2 room,k 1.25,t28_gap,2026-11-12,-10.678,-10.678,0
+2 room,k 1.25,t28_gap,2026-11-13,-1.143,-1.143,0
+2 room,k 1.25,t28_gap,2026-11-16,-5.663,-5.663,0
+2 room,k 1.25,t28_gap,2026-11-17,-39.629,-39.629,0
+2 room,k 1.25,t28_gap,2026-11-18,-9.274,-9.274,0
+2 room,k 1.25,t28_gap,2026-11-19,0.429,0.429,0
+2 room,k 1.25,t28_gap,2026-11-20,27.86,27.86,0
+2 room,k 1.25,t28_gap,2026-11-23,-25.306,-25.306,0
+2 room,k 1.25,t28_gap,2026-11-25,77.45,77.45,0
+2 room,k 1.25,t28_gap,2026-11-26,-13.858,-13.858,0
+2 room,k 1.25,t28_gap,2026-11-27,-11.651,-11.651,0
+2 room,k 1.25,t28_gap,2026-11-30,-10.21,-10.21,0
+2 room,k 1.25,t28_gap,2026-12-01,134.521,134.521,0
+2 room,k 1.25,t28_gap,2026-12-02,-11.62,-11.62,0
+2 room,k 1.25,t28_gap,2026-12-03,0.0,0.0,0
+2 room,k 1.25,t28_gap,2026-12-04,-27.153,-27.153,0
+2 room,k 1.25,t28_gap,2026-12-07,-17.665,-17.665,0
+2 room,k 1.25,t28_gap,2026-12-08,-36.048,-36.048,0
+2 room,k 1.25,t28_gap,2026-12-09,-11.243,-11.243,0
+2 room,k 1.25,t28_gap,2026-12-10,-6.597,-6.597,0
+2 room,k 1.25,t28_gap,2026-12-11,-15.546,-15.546,0
+2 room,k 1.25,t28_gap,2026-12-14,-4.324,-4.324,0
+2 room,k 1.25,t28_gap,2026-12-15,57.81,57.81,0
+2 room,k 1.25,t28_gap,2026-12-16,-26.549,-17.518,1
+2 room,k 1.25,t28_gap,2026-12-17,3.922,15.752,1
+2 room,k 1.25,t28_gap,2026-12-18,-7.406,-6.571,1
+2 room,k 1.25,t28_gap,2026-12-21,-1.206,-1.206,0
+2 room,k 1.25,t28_gap,2026-12-22,51.186,51.186,0
+2 room,k 1.25,t28_gap,2026-12-23,-13.267,-13.267,0
+2 room,k 1.25,t28_gap,2026-12-24,-2.755,-2.755,0
+3 not at high,1 %,t28_gap,2026-11-12,-10.678,-10.678,0
+3 not at high,1 %,t28_gap,2026-11-13,-1.143,-1.143,0
+3 not at high,1 %,t28_gap,2026-11-16,-5.663,-5.663,0
+3 not at high,1 %,t28_gap,2026-11-17,-39.629,-39.629,0
+3 not at high,1 %,t28_gap,2026-11-18,-9.274,-9.274,0
+3 not at high,1 %,t28_gap,2026-11-19,0.429,0.429,0
+3 not at high,1 %,t28_gap,2026-11-20,27.86,27.86,0
+3 not at high,1 %,t28_gap,2026-11-23,-25.306,-25.306,0
+3 not at high,1 %,t28_gap,2026-11-25,77.45,77.45,0
+3 not at high,1 %,t28_gap,2026-11-26,-13.858,-13.858,0
+3 not at high,1 %,t28_gap,2026-11-27,-11.651,-11.651,0
+3 not at high,1 %,t28_gap,2026-11-30,-10.21,-10.21,0
+3 not at high,1 %,t28_gap,2026-12-01,134.521,134.521,0
+3 not at high,1 %,t28_gap,2026-12-02,-11.62,-11.62,0
+3 not at high,1 %,t28_gap,2026-12-03,0.0,0.0,0
+3 not at high,1 %,t28_gap,2026-12-04,-27.153,-27.153,0
+3 not at high,1 %,t28_gap,2026-12-07,-17.665,-17.665,0
+3 not at high,1 %,t28_gap,2026-12-08,-36.048,-36.048,0
+3 not at high,1 %,t28_gap,2026-12-09,-11.243,-11.243,0
+3 not at high,1 %,t28_gap,2026-12-10,-6.597,-6.597,0
+3 not at high,1 %,t28_gap,2026-12-11,-15.546,-15.546,0
+3 not at high,1 %,t28_gap,2026-12-14,-4.324,-4.324,0
+3 not at high,1 %,t28_gap,2026-12-15,57.81,57.81,0
+3 not at high,1 %,t28_gap,2026-12-16,-26.549,-26.549,0
+3 not at high,1 %,t28_gap,2026-12-17,3.922,3.922,0
+3 not at high,1 %,t28_gap,2026-12-18,-7.406,-7.406,0
+3 not at high,1 %,t28_gap,2026-12-21,-1.206,-1.206,0
+3 not at high,1 %,t28_gap,2026-12-22,51.186,51.186,0
+3 not at high,1 %,t28_gap,2026-12-23,-13.267,-13.267,0
+3 not at high,1 %,t28_gap,2026-12-24,-2.755,-2.755,0
+3 not at high,2 %,t28_gap,2026-11-12,-10.678,-10.678,0
+3 not at high,2 %,t28_gap,2026-11-13,-1.143,-1.143,0
+3 not at high,2 %,t28_gap,2026-11-16,-5.663,-5.663,0
+3 not at high,2 %,t28_gap,2026-11-17,-39.629,-29.097,2
+3 not at high,2 %,t28_gap,2026-11-18,-9.274,-9.274,0
+3 not at high,2 %,t28_gap,2026-11-19,0.429,0.429,0
+3 not at high,2 %,t28_gap,2026-11-20,27.86,27.86,0
+3 not at high,2 %,t28_gap,2026-11-23,-25.306,-28.145,2
+3 not at high,2 %,t28_gap,2026-11-25,77.45,77.45,0
+3 not at high,2 %,t28_gap,2026-11-26,-13.858,-13.858,0
+3 not at high,2 %,t28_gap,2026-11-27,-11.651,-11.651,0
+3 not at high,2 %,t28_gap,2026-11-30,-10.21,-10.21,0
+3 not at high,2 %,t28_gap,2026-12-01,134.521,134.521,0
+3 not at high,2 %,t28_gap,2026-12-02,-11.62,-11.62,0
+3 not at high,2 %,t28_gap,2026-12-03,0.0,0.0,0
+3 not at high,2 %,t28_gap,2026-12-04,-27.153,-27.153,0
+3 not at high,2 %,t28_gap,2026-12-07,-17.665,-17.665,0
+3 not at high,2 %,t28_gap,2026-12-08,-36.048,-27.645,1
+3 not at high,2 %,t28_gap,2026-12-09,-11.243,-11.243,0
+3 not at high,2 %,t28_gap,2026-12-10,-6.597,-6.597,0
+3 not at high,2 %,t28_gap,2026-12-11,-15.546,-15.546,0
+3 not at high,2 %,t28_gap,2026-12-14,-4.324,-4.324,0
+3 not at high,2 %,t28_gap,2026-12-15,57.81,57.81,0
+3 not at high,2 %,t28_gap,2026-12-16,-26.549,-26.549,0
+3 not at high,2 %,t28_gap,2026-12-17,3.922,3.922,0
+3 not at high,2 %,t28_gap,2026-12-18,-7.406,-7.406,0
+3 not at high,2 %,t28_gap,2026-12-21,-1.206,-1.206,0
+3 not at high,2 %,t28_gap,2026-12-22,51.186,56.898,1
+3 not at high,2 %,t28_gap,2026-12-23,-13.267,-13.267,0
+3 not at high,2 %,t28_gap,2026-12-24,-2.755,-2.755,0
+3 not at high,4 %,t28_gap,2026-11-12,-10.678,-10.678,0
+3 not at high,4 %,t28_gap,2026-11-13,-1.143,-1.143,0
+3 not at high,4 %,t28_gap,2026-11-16,-5.663,-5.663,0
+3 not at high,4 %,t28_gap,2026-11-17,-39.629,-9.96,6
+3 not at high,4 %,t28_gap,2026-11-18,-9.274,-9.274,0
+3 not at high,4 %,t28_gap,2026-11-19,0.429,0.429,0
+3 not at high,4 %,t28_gap,2026-11-20,27.86,27.86,0
+3 not at high,4 %,t28_gap,2026-11-23,-25.306,-28.145,2
+3 not at high,4 %,t28_gap,2026-11-25,77.45,77.45,0
+3 not at high,4 %,t28_gap,2026-11-26,-13.858,-13.858,0
+3 not at high,4 %,t28_gap,2026-11-27,-11.651,-11.651,0
+3 not at high,4 %,t28_gap,2026-11-30,-10.21,-10.21,0
+3 not at high,4 %,t28_gap,2026-12-01,134.521,139.425,3
+3 not at high,4 %,t28_gap,2026-12-02,-11.62,-11.62,0
+3 not at high,4 %,t28_gap,2026-12-03,0.0,0.0,0
+3 not at high,4 %,t28_gap,2026-12-04,-27.153,-27.153,0
+3 not at high,4 %,t28_gap,2026-12-07,-17.665,-17.665,0
+3 not at high,4 %,t28_gap,2026-12-08,-36.048,-23.903,6
+3 not at high,4 %,t28_gap,2026-12-09,-11.243,-11.243,0
+3 not at high,4 %,t28_gap,2026-12-10,-6.597,-6.597,0
+3 not at high,4 %,t28_gap,2026-12-11,-15.546,-15.546,0
+3 not at high,4 %,t28_gap,2026-12-14,-4.324,-4.324,0
+3 not at high,4 %,t28_gap,2026-12-15,57.81,124.574,5
+3 not at high,4 %,t28_gap,2026-12-16,-26.549,-26.549,0
+3 not at high,4 %,t28_gap,2026-12-17,3.922,3.922,0
+3 not at high,4 %,t28_gap,2026-12-18,-7.406,-7.406,0
+3 not at high,4 %,t28_gap,2026-12-21,-1.206,-1.206,0
+3 not at high,4 %,t28_gap,2026-12-22,51.186,105.283,5
+3 not at high,4 %,t28_gap,2026-12-23,-13.267,-13.267,0
+3 not at high,4 %,t28_gap,2026-12-24,-2.755,-2.755,0
+4 strike normal days,0.46,t28_gap,2026-11-12,-10.678,-10.757,2
+4 strike normal days,0.46,t28_gap,2026-11-13,-1.143,-0.71,4
+4 strike normal days,0.46,t28_gap,2026-11-16,-5.663,-2.825,8
+4 strike normal days,0.46,t28_gap,2026-11-17,-39.629,-39.629,0
+4 strike normal days,0.46,t28_gap,2026-11-18,-9.274,-9.447,8
+4 strike normal days,0.46,t28_gap,2026-11-19,0.429,1.183,4
+4 strike normal days,0.46,t28_gap,2026-11-20,27.86,36.064,6
+4 strike normal days,0.46,t28_gap,2026-11-23,-25.306,-25.306,0
+4 strike normal days,0.46,t28_gap,2026-11-25,77.45,55.764,12
+4 strike normal days,0.46,t28_gap,2026-11-26,-13.858,-30.489,11
+4 strike normal days,0.46,t28_gap,2026-11-27,-11.651,-22.846,9
+4 strike normal days,0.46,t28_gap,2026-11-30,-10.21,-10.411,2
+4 strike normal days,0.46,t28_gap,2026-12-01,134.521,134.521,0
+4 strike normal days,0.46,t28_gap,2026-12-02,-11.62,-10.883,2
+4 strike normal days,0.46,t28_gap,2026-12-03,0.0,0.0,0
+4 strike normal days,0.46,t28_gap,2026-12-04,-27.153,-25.764,10
+4 strike normal days,0.46,t28_gap,2026-12-07,-17.665,-37.165,8
+4 strike normal days,0.46,t28_gap,2026-12-08,-36.048,-36.048,0
+4 strike normal days,0.46,t28_gap,2026-12-09,-11.243,-11.001,4
+4 strike normal days,0.46,t28_gap,2026-12-10,-6.597,-6.26,4
+4 strike normal days,0.46,t28_gap,2026-12-11,-15.546,-14.288,6
+4 strike normal days,0.46,t28_gap,2026-12-14,-4.324,-1.903,14
+4 strike normal days,0.46,t28_gap,2026-12-15,57.81,57.81,0
+4 strike normal days,0.46,t28_gap,2026-12-16,-26.549,-27.545,8
+4 strike normal days,0.46,t28_gap,2026-12-17,3.922,6.518,10
+4 strike normal days,0.46,t28_gap,2026-12-18,-7.406,2.159,6
+4 strike normal days,0.46,t28_gap,2026-12-21,-1.206,-1.494,2
+4 strike normal days,0.46,t28_gap,2026-12-22,51.186,51.186,0
+4 strike normal days,0.46,t28_gap,2026-12-23,-13.267,-13.646,8
+4 strike normal days,0.46,t28_gap,2026-12-24,-2.755,-2.376,6
+4 strike normal days,nearest,t28_gap,2026-11-12,-10.678,-10.183,2
+4 strike normal days,nearest,t28_gap,2026-11-13,-1.143,-0.942,4
+4 strike normal days,nearest,t28_gap,2026-11-16,-5.663,-3.975,8
+4 strike normal days,nearest,t28_gap,2026-11-17,-39.629,-39.629,0
+4 strike normal days,nearest,t28_gap,2026-11-18,-9.274,-9.999,8
+4 strike normal days,nearest,t28_gap,2026-11-19,0.429,0.43,2
+4 strike normal days,nearest,t28_gap,2026-11-20,27.86,36.064,6
+4 strike normal days,nearest,t28_gap,2026-11-23,-25.306,-25.306,0
+4 strike normal days,nearest,t28_gap,2026-11-25,77.45,48.128,6
+4 strike normal days,nearest,t28_gap,2026-11-26,-13.858,-29.708,11
+4 strike normal days,nearest,t28_gap,2026-11-27,-11.651,-33.763,6
+4 strike normal days,nearest,t28_gap,2026-11-30,-10.21,-10.893,2
+4 strike normal days,nearest,t28_gap,2026-12-01,134.521,134.521,0
+4 strike normal days,nearest,t28_gap,2026-12-02,-11.62,-11.054,2
+4 strike normal days,nearest,t28_gap,2026-12-03,0.0,0.0,0
+4 strike normal days,nearest,t28_gap,2026-12-04,-27.153,-26.885,6
+4 strike normal days,nearest,t28_gap,2026-12-07,-17.665,-16.975,8
+4 strike normal days,nearest,t28_gap,2026-12-08,-36.048,-36.048,0
+4 strike normal days,nearest,t28_gap,2026-12-09,-11.243,-11.05,2
+4 strike normal days,nearest,t28_gap,2026-12-10,-6.597,-6.803,4
+4 strike normal days,nearest,t28_gap,2026-12-11,-15.546,-14.176,2
+4 strike normal days,nearest,t28_gap,2026-12-14,-4.324,-2.884,14
+4 strike normal days,nearest,t28_gap,2026-12-15,57.81,57.81,0
+4 strike normal days,nearest,t28_gap,2026-12-16,-26.549,-26.328,6
+4 strike normal days,nearest,t28_gap,2026-12-17,3.922,4.702,8
+4 strike normal days,nearest,t28_gap,2026-12-18,-7.406,-5.911,6
+4 strike normal days,nearest,t28_gap,2026-12-21,-1.206,-1.494,2
+4 strike normal days,nearest,t28_gap,2026-12-22,51.186,51.186,0
+4 strike normal days,nearest,t28_gap,2026-12-23,-13.267,-13.889,4
+4 strike normal days,nearest,t28_gap,2026-12-24,-2.755,-2.359,4
+4 strike normal days,one in,t28_gap,2026-11-12,-10.678,-10.428,2
+4 strike normal days,one in,t28_gap,2026-11-13,-1.143,-2.371,4
+4 strike normal days,one in,t28_gap,2026-11-16,-5.663,-8.57,8
+4 strike normal days,one in,t28_gap,2026-11-17,-39.629,-39.629,0
+4 strike normal days,one in,t28_gap,2026-11-18,-9.274,-9.182,8
+4 strike normal days,one in,t28_gap,2026-11-19,0.429,0.138,4
+4 strike normal days,one in,t28_gap,2026-11-20,27.86,26.76,6
+4 strike normal days,one in,t28_gap,2026-11-23,-25.306,-25.306,0
+4 strike normal days,one in,t28_gap,2026-11-25,77.45,65.672,12
+4 strike normal days,one in,t28_gap,2026-11-26,-13.858,-13.535,10
+4 strike normal days,one in,t28_gap,2026-11-27,-11.651,-11.374,6
+4 strike normal days,one in,t28_gap,2026-11-30,-10.21,-11.433,2
+4 strike normal days,one in,t28_gap,2026-12-01,134.521,134.521,0
+4 strike normal days,one in,t28_gap,2026-12-02,-11.62,-11.331,2
+4 strike normal days,one in,t28_gap,2026-12-03,0.0,0.0,0
+4 strike normal days,one in,t28_gap,2026-12-04,-27.153,-26.253,10
+4 strike normal days,one in,t28_gap,2026-12-07,-17.665,-19.678,8
+4 strike normal days,one in,t28_gap,2026-12-08,-36.048,-36.048,0
+4 strike normal days,one in,t28_gap,2026-12-09,-11.243,-10.971,4
+4 strike normal days,one in,t28_gap,2026-12-10,-6.597,-7.073,4
+4 strike normal days,one in,t28_gap,2026-12-11,-15.546,-15.818,6
+4 strike normal days,one in,t28_gap,2026-12-14,-4.324,-10.947,12
+4 strike normal days,one in,t28_gap,2026-12-15,57.81,57.81,0
+4 strike normal days,one in,t28_gap,2026-12-16,-26.549,-26.472,8
+4 strike normal days,one in,t28_gap,2026-12-17,3.922,3.173,10
+4 strike normal days,one in,t28_gap,2026-12-18,-7.406,-5.667,6
+4 strike normal days,one in,t28_gap,2026-12-21,-1.206,-0.552,2
+4 strike normal days,one in,t28_gap,2026-12-22,51.186,51.186,0
+4 strike normal days,one in,t28_gap,2026-12-23,-13.267,-13.46,8
+4 strike normal days,one in,t28_gap,2026-12-24,-2.755,-4.161,6
+5 strike expiry,lag,t28_gap,2026-11-12,-10.678,-10.678,0
+5 strike expiry,lag,t28_gap,2026-11-13,-1.143,-1.143,0
+5 strike expiry,lag,t28_gap,2026-11-16,-5.663,-5.663,0
+5 strike expiry,lag,t28_gap,2026-11-17,-39.629,-31.209,16
+5 strike expiry,lag,t28_gap,2026-11-18,-9.274,-9.274,0
+5 strike expiry,lag,t28_gap,2026-11-19,0.429,0.429,0
+5 strike expiry,lag,t28_gap,2026-11-20,27.86,27.86,0
+5 strike expiry,lag,t28_gap,2026-11-23,-25.306,-5.544,13
+5 strike expiry,lag,t28_gap,2026-11-25,77.45,77.45,0
+5 strike expiry,lag,t28_gap,2026-11-26,-13.858,-13.858,0
+5 strike expiry,lag,t28_gap,2026-11-27,-11.651,-11.651,0
+5 strike expiry,lag,t28_gap,2026-11-30,-10.21,-10.21,0
+5 strike expiry,lag,t28_gap,2026-12-01,134.521,43.009,24
+5 strike expiry,lag,t28_gap,2026-12-02,-11.62,-11.62,0
+5 strike expiry,lag,t28_gap,2026-12-03,0.0,0.0,0
+5 strike expiry,lag,t28_gap,2026-12-04,-27.153,-27.153,0
+5 strike expiry,lag,t28_gap,2026-12-07,-17.665,-17.665,0
+5 strike expiry,lag,t28_gap,2026-12-08,-36.048,-34.396,16
+5 strike expiry,lag,t28_gap,2026-12-09,-11.243,-11.243,0
+5 strike expiry,lag,t28_gap,2026-12-10,-6.597,-6.597,0
+5 strike expiry,lag,t28_gap,2026-12-11,-15.546,-15.546,0
+5 strike expiry,lag,t28_gap,2026-12-14,-4.324,-4.324,0
+5 strike expiry,lag,t28_gap,2026-12-15,57.81,30.28,26
+5 strike expiry,lag,t28_gap,2026-12-16,-26.549,-26.549,0
+5 strike expiry,lag,t28_gap,2026-12-17,3.922,3.922,0
+5 strike expiry,lag,t28_gap,2026-12-18,-7.406,-7.406,0
+5 strike expiry,lag,t28_gap,2026-12-21,-1.206,-1.206,0
+5 strike expiry,lag,t28_gap,2026-12-22,51.186,64.603,20
+5 strike expiry,lag,t28_gap,2026-12-23,-13.267,-13.267,0
+5 strike expiry,lag,t28_gap,2026-12-24,-2.755,-2.755,0
+5 strike expiry,nearest,t28_gap,2026-11-12,-10.678,-10.678,0
+5 strike expiry,nearest,t28_gap,2026-11-13,-1.143,-1.143,0
+5 strike expiry,nearest,t28_gap,2026-11-16,-5.663,-5.663,0
+5 strike expiry,nearest,t28_gap,2026-11-17,-39.629,11.906,26
+5 strike expiry,nearest,t28_gap,2026-11-18,-9.274,-9.274,0
+5 strike expiry,nearest,t28_gap,2026-11-19,0.429,0.429,0
+5 strike expiry,nearest,t28_gap,2026-11-20,27.86,27.86,0
+5 strike expiry,nearest,t28_gap,2026-11-23,-25.306,-27.256,34
+5 strike expiry,nearest,t28_gap,2026-11-25,77.45,77.45,0
+5 strike expiry,nearest,t28_gap,2026-11-26,-13.858,-13.858,0
+5 strike expiry,nearest,t28_gap,2026-11-27,-11.651,-11.651,0
+5 strike expiry,nearest,t28_gap,2026-11-30,-10.21,-10.21,0
+5 strike expiry,nearest,t28_gap,2026-12-01,134.521,-48.812,37
+5 strike expiry,nearest,t28_gap,2026-12-02,-11.62,-11.62,0
+5 strike expiry,nearest,t28_gap,2026-12-03,0.0,0.0,0
+5 strike expiry,nearest,t28_gap,2026-12-04,-27.153,-27.153,0
+5 strike expiry,nearest,t28_gap,2026-12-07,-17.665,-17.665,0
+5 strike expiry,nearest,t28_gap,2026-12-08,-36.048,-55.503,43
+5 strike expiry,nearest,t28_gap,2026-12-09,-11.243,-11.243,0
+5 strike expiry,nearest,t28_gap,2026-12-10,-6.597,-6.597,0
+5 strike expiry,nearest,t28_gap,2026-12-11,-15.546,-15.546,0
+5 strike expiry,nearest,t28_gap,2026-12-14,-4.324,-4.324,0
+5 strike expiry,nearest,t28_gap,2026-12-15,57.81,19.374,27
+5 strike expiry,nearest,t28_gap,2026-12-16,-26.549,-26.549,0
+5 strike expiry,nearest,t28_gap,2026-12-17,3.922,3.922,0
+5 strike expiry,nearest,t28_gap,2026-12-18,-7.406,-7.406,0
+5 strike expiry,nearest,t28_gap,2026-12-21,-1.206,-1.206,0
+5 strike expiry,nearest,t28_gap,2026-12-22,51.186,15.368,28
+5 strike expiry,nearest,t28_gap,2026-12-23,-13.267,-13.267,0
+5 strike expiry,nearest,t28_gap,2026-12-24,-2.755,-2.755,0
+5 strike expiry,two in,t28_gap,2026-11-12,-10.678,-10.678,0
+5 strike expiry,two in,t28_gap,2026-11-13,-1.143,-1.143,0
+5 strike expiry,two in,t28_gap,2026-11-16,-5.663,-5.663,0
+5 strike expiry,two in,t28_gap,2026-11-17,-39.629,-37.852,16
+5 strike expiry,two in,t28_gap,2026-11-18,-9.274,-9.274,0
+5 strike expiry,two in,t28_gap,2026-11-19,0.429,0.429,0
+5 strike expiry,two in,t28_gap,2026-11-20,27.86,27.86,0
+5 strike expiry,two in,t28_gap,2026-11-23,-25.306,-27.696,8
+5 strike expiry,two in,t28_gap,2026-11-25,77.45,77.45,0
+5 strike expiry,two in,t28_gap,2026-11-26,-13.858,-13.858,0
+5 strike expiry,two in,t28_gap,2026-11-27,-11.651,-11.651,0
+5 strike expiry,two in,t28_gap,2026-11-30,-10.21,-10.21,0
+5 strike expiry,two in,t28_gap,2026-12-01,134.521,113.281,14
+5 strike expiry,two in,t28_gap,2026-12-02,-11.62,-11.62,0
+5 strike expiry,two in,t28_gap,2026-12-03,0.0,0.0,0
+5 strike expiry,two in,t28_gap,2026-12-04,-27.153,-27.153,0
+5 strike expiry,two in,t28_gap,2026-12-07,-17.665,-17.665,0
+5 strike expiry,two in,t28_gap,2026-12-08,-36.048,-29.926,22
+5 strike expiry,two in,t28_gap,2026-12-09,-11.243,-11.243,0
+5 strike expiry,two in,t28_gap,2026-12-10,-6.597,-6.597,0
+5 strike expiry,two in,t28_gap,2026-12-11,-15.546,-15.546,0
+5 strike expiry,two in,t28_gap,2026-12-14,-4.324,-4.324,0
+5 strike expiry,two in,t28_gap,2026-12-15,57.81,33.303,18
+5 strike expiry,two in,t28_gap,2026-12-16,-26.549,-26.549,0
+5 strike expiry,two in,t28_gap,2026-12-17,3.922,3.922,0
+5 strike expiry,two in,t28_gap,2026-12-18,-7.406,-7.406,0
+5 strike expiry,two in,t28_gap,2026-12-21,-1.206,-1.206,0
+5 strike expiry,two in,t28_gap,2026-12-22,51.186,58.036,12
+5 strike expiry,two in,t28_gap,2026-12-23,-13.267,-13.267,0
+5 strike expiry,two in,t28_gap,2026-12-24,-2.755,-2.755,0
+6 two together,slow20+room1,t28_gap,2026-11-12,-10.678,0.0,1
+6 two together,slow20+room1,t28_gap,2026-11-13,-1.143,10.238,1
+6 two together,slow20+room1,t28_gap,2026-11-16,-5.663,-5.663,0
+6 two together,slow20+room1,t28_gap,2026-11-17,-39.629,-39.629,0
+6 two together,slow20+room1,t28_gap,2026-11-18,-9.274,6.226,2
+6 two together,slow20+room1,t28_gap,2026-11-19,0.429,12.517,1
+6 two together,slow20+room1,t28_gap,2026-11-20,27.86,4.676,2
+6 two together,slow20+room1,t28_gap,2026-11-23,-25.306,-18.982,3
+6 two together,slow20+room1,t28_gap,2026-11-25,77.45,26.935,4
+6 two together,slow20+room1,t28_gap,2026-11-26,-13.858,-6.279,2
+6 two together,slow20+room1,t28_gap,2026-11-27,-11.651,-0.138,1
+6 two together,slow20+room1,t28_gap,2026-11-30,-10.21,-10.21,0
+6 two together,slow20+room1,t28_gap,2026-12-01,134.521,134.521,0
+6 two together,slow20+room1,t28_gap,2026-12-02,-11.62,-11.62,0
+6 two together,slow20+room1,t28_gap,2026-12-03,0.0,0.0,0
+6 two together,slow20+room1,t28_gap,2026-12-04,-27.153,-29.282,2
+6 two together,slow20+room1,t28_gap,2026-12-07,-17.665,-28.464,1
+6 two together,slow20+room1,t28_gap,2026-12-08,-36.048,-36.048,0
+6 two together,slow20+room1,t28_gap,2026-12-09,-11.243,-0.609,1
+6 two together,slow20+room1,t28_gap,2026-12-10,-6.597,0.0,2
+6 two together,slow20+room1,t28_gap,2026-12-11,-15.546,-15.546,0
+6 two together,slow20+room1,t28_gap,2026-12-14,-4.324,-13.919,3
+6 two together,slow20+room1,t28_gap,2026-12-15,57.81,57.81,0
+6 two together,slow20+room1,t28_gap,2026-12-16,-26.549,-10.208,3
+6 two together,slow20+room1,t28_gap,2026-12-17,3.922,15.752,1
+6 two together,slow20+room1,t28_gap,2026-12-18,-7.406,-10.765,2
+6 two together,slow20+room1,t28_gap,2026-12-21,-1.206,-1.206,0
+6 two together,slow20+room1,t28_gap,2026-12-22,51.186,51.186,0
+6 two together,slow20+room1,t28_gap,2026-12-23,-13.267,-18.487,1
+6 two together,slow20+room1,t28_gap,2026-12-24,-2.755,-10.362,2
+6 two together,slow20+high2,t28_gap,2026-11-12,-10.678,-10.678,0
+6 two together,slow20+high2,t28_gap,2026-11-13,-1.143,10.238,1
+6 two together,slow20+high2,t28_gap,2026-11-16,-5.663,-5.663,0
+6 two together,slow20+high2,t28_gap,2026-11-17,-39.629,-29.097,2
+6 two together,slow20+high2,t28_gap,2026-11-18,-9.274,1.892,1
+6 two together,slow20+high2,t28_gap,2026-11-19,0.429,12.517,1
+6 two together,slow20+high2,t28_gap,2026-11-20,27.86,4.676,2
+6 two together,slow20+high2,t28_gap,2026-11-23,-25.306,-28.145,2
+6 two together,slow20+high2,t28_gap,2026-11-25,77.45,34.514,3
+6 two together,slow20+high2,t28_gap,2026-11-26,-13.858,-6.279,2
+6 two together,slow20+high2,t28_gap,2026-11-27,-11.651,-0.138,1
+6 two together,slow20+high2,t28_gap,2026-11-30,-10.21,-10.21,0
+6 two together,slow20+high2,t28_gap,2026-12-01,134.521,134.521,0
+6 two together,slow20+high2,t28_gap,2026-12-02,-11.62,-11.62,0
+6 two together,slow20+high2,t28_gap,2026-12-03,0.0,0.0,0
+6 two together,slow20+high2,t28_gap,2026-12-04,-27.153,-18.661,1
+6 two together,slow20+high2,t28_gap,2026-12-07,-17.665,-28.464,1
+6 two together,slow20+high2,t28_gap,2026-12-08,-36.048,-27.645,1
+6 two together,slow20+high2,t28_gap,2026-12-09,-11.243,-11.243,0
+6 two together,slow20+high2,t28_gap,2026-12-10,-6.597,4.337,1
+6 two together,slow20+high2,t28_gap,2026-12-11,-15.546,-15.546,0
+6 two together,slow20+high2,t28_gap,2026-12-14,-4.324,-13.919,3
+6 two together,slow20+high2,t28_gap,2026-12-15,57.81,57.81,0
+6 two together,slow20+high2,t28_gap,2026-12-16,-26.549,-21.582,1
+6 two together,slow20+high2,t28_gap,2026-12-17,3.922,15.752,1
+6 two together,slow20+high2,t28_gap,2026-12-18,-7.406,-6.571,1
+6 two together,slow20+high2,t28_gap,2026-12-21,-1.206,-1.206,0
+6 two together,slow20+high2,t28_gap,2026-12-22,51.186,56.898,1
+6 two together,slow20+high2,t28_gap,2026-12-23,-13.267,-18.487,1
+6 two together,slow20+high2,t28_gap,2026-12-24,-2.755,-19.426,1
+6 two together,room1+high2,t28_gap,2026-11-12,-10.678,0.0,1
+6 two together,room1+high2,t28_gap,2026-11-13,-1.143,-1.143,0
+6 two together,room1+high2,t28_gap,2026-11-16,-5.663,-5.663,0
+6 two together,room1+high2,t28_gap,2026-11-17,-39.629,-29.097,2
+6 two together,room1+high2,t28_gap,2026-11-18,-9.274,-5.415,1
+6 two together,room1+high2,t28_gap,2026-11-19,0.429,0.429,0
+6 two together,room1+high2,t28_gap,2026-11-20,27.86,27.86,0
+6 two together,room1+high2,t28_gap,2026-11-23,-25.306,-18.982,3
+6 two together,room1+high2,t28_gap,2026-11-25,77.45,67.452,1
+6 two together,room1+high2,t28_gap,2026-11-26,-13.858,-3.434,1
+6 two together,room1+high2,t28_gap,2026-11-27,-11.651,-11.651,0
+6 two together,room1+high2,t28_gap,2026-11-30,-10.21,-10.21,0
+6 two together,room1+high2,t28_gap,2026-12-01,134.521,134.521,0
+6 two together,room1+high2,t28_gap,2026-12-02,-11.62,-11.62,0
+6 two together,room1+high2,t28_gap,2026-12-03,0.0,0.0,0
+6 two together,room1+high2,t28_gap,2026-12-04,-27.153,-36.666,1
+6 two together,room1+high2,t28_gap,2026-12-07,-17.665,-17.665,0
+6 two together,room1+high2,t28_gap,2026-12-08,-36.048,-27.645,1
+6 two together,room1+high2,t28_gap,2026-12-09,-11.243,-0.609,1
+6 two together,room1+high2,t28_gap,2026-12-10,-6.597,-10.48,1
+6 two together,room1+high2,t28_gap,2026-12-11,-15.546,-15.546,0
+6 two together,room1+high2,t28_gap,2026-12-14,-4.324,-4.324,0
+6 two together,room1+high2,t28_gap,2026-12-15,57.81,57.81,0
+6 two together,room1+high2,t28_gap,2026-12-16,-26.549,-15.895,2
+6 two together,room1+high2,t28_gap,2026-12-17,3.922,15.752,1
+6 two together,room1+high2,t28_gap,2026-12-18,-7.406,-10.765,2
+6 two together,room1+high2,t28_gap,2026-12-21,-1.206,-1.206,0
+6 two together,room1+high2,t28_gap,2026-12-22,51.186,56.898,1
+6 two together,room1+high2,t28_gap,2026-12-23,-13.267,-13.267,0
+6 two together,room1+high2,t28_gap,2026-12-24,-2.755,8.185,1
+7 ask again,2 min,t28_gap,2026-11-12,-10.678,-10.872,2
+7 ask again,2 min,t28_gap,2026-11-13,-1.143,-1.143,0
+7 ask again,2 min,t28_gap,2026-11-16,-5.663,-5.663,0
+7 ask again,2 min,t28_gap,2026-11-17,-39.629,-21.96,4
+7 ask again,2 min,t28_gap,2026-11-18,-9.274,-9.155,2
+7 ask again,2 min,t28_gap,2026-11-19,0.429,0.429,0
+7 ask again,2 min,t28_gap,2026-11-20,27.86,27.86,0
+7 ask again,2 min,t28_gap,2026-11-23,-25.306,-26.115,2
+7 ask again,2 min,t28_gap,2026-11-25,77.45,67.452,1
+7 ask again,2 min,t28_gap,2026-11-26,-13.858,-3.434,1
+7 ask again,2 min,t28_gap,2026-11-27,-11.651,-11.651,0
+7 ask again,2 min,t28_gap,2026-11-30,-10.21,-10.21,0
+7 ask again,2 min,t28_gap,2026-12-01,134.521,134.521,0
+7 ask again,2 min,t28_gap,2026-12-02,-11.62,-11.62,0
+7 ask again,2 min,t28_gap,2026-12-03,0.0,0.0,0
+7 ask again,2 min,t28_gap,2026-12-04,-27.153,-24.937,2
+7 ask again,2 min,t28_gap,2026-12-07,-17.665,-17.665,0
+7 ask again,2 min,t28_gap,2026-12-08,-36.048,-35.178,2
+7 ask again,2 min,t28_gap,2026-12-09,-11.243,-0.609,1
+7 ask again,2 min,t28_gap,2026-12-10,-6.597,-5.835,2
+7 ask again,2 min,t28_gap,2026-12-11,-15.546,-15.546,0
+7 ask again,2 min,t28_gap,2026-12-14,-4.324,-4.324,0
+7 ask again,2 min,t28_gap,2026-12-15,57.81,57.81,0
+7 ask again,2 min,t28_gap,2026-12-16,-26.549,-16.594,3
+7 ask again,2 min,t28_gap,2026-12-17,3.922,15.752,1
+7 ask again,2 min,t28_gap,2026-12-18,-7.406,-5.19,4
+7 ask again,2 min,t28_gap,2026-12-21,-1.206,-1.206,0
+7 ask again,2 min,t28_gap,2026-12-22,51.186,54.805,2
+7 ask again,2 min,t28_gap,2026-12-23,-13.267,-13.267,0
+7 ask again,2 min,t28_gap,2026-12-24,-2.755,8.185,1
+7 ask again,5 min,t28_gap,2026-11-12,-10.678,-10.872,2
+7 ask again,5 min,t28_gap,2026-11-13,-1.143,-1.143,0
+7 ask again,5 min,t28_gap,2026-11-16,-5.663,-5.663,0
+7 ask again,5 min,t28_gap,2026-11-17,-39.629,-21.96,4
+7 ask again,5 min,t28_gap,2026-11-18,-9.274,-9.155,2
+7 ask again,5 min,t28_gap,2026-11-19,0.429,0.429,0
+7 ask again,5 min,t28_gap,2026-11-20,27.86,27.86,0
+7 ask again,5 min,t28_gap,2026-11-23,-25.306,-26.115,2
+7 ask again,5 min,t28_gap,2026-11-25,77.45,67.452,1
+7 ask again,5 min,t28_gap,2026-11-26,-13.858,-12.086,2
+7 ask again,5 min,t28_gap,2026-11-27,-11.651,-11.651,0
+7 ask again,5 min,t28_gap,2026-11-30,-10.21,-10.21,0
+7 ask again,5 min,t28_gap,2026-12-01,134.521,134.521,0
+7 ask again,5 min,t28_gap,2026-12-02,-11.62,-11.62,0
+7 ask again,5 min,t28_gap,2026-12-03,0.0,0.0,0
+7 ask again,5 min,t28_gap,2026-12-04,-27.153,-24.937,2
+7 ask again,5 min,t28_gap,2026-12-07,-17.665,-17.665,0
+7 ask again,5 min,t28_gap,2026-12-08,-36.048,-35.178,2
+7 ask again,5 min,t28_gap,2026-12-09,-11.243,-11.286,2
+7 ask again,5 min,t28_gap,2026-12-10,-6.597,-5.835,2
+7 ask again,5 min,t28_gap,2026-12-11,-15.546,-15.546,0
+7 ask again,5 min,t28_gap,2026-12-14,-4.324,-4.324,0
+7 ask again,5 min,t28_gap,2026-12-15,57.81,57.81,0
+7 ask again,5 min,t28_gap,2026-12-16,-26.549,-16.594,3
+7 ask again,5 min,t28_gap,2026-12-17,3.922,15.752,1
+7 ask again,5 min,t28_gap,2026-12-18,-7.406,-5.19,4
+7 ask again,5 min,t28_gap,2026-12-21,-1.206,-1.206,0
+7 ask again,5 min,t28_gap,2026-12-22,51.186,54.805,2
+7 ask again,5 min,t28_gap,2026-12-23,-13.267,-13.267,0
+7 ask again,5 min,t28_gap,2026-12-24,-2.755,8.185,1
+7 ask again,10 min,t28_gap,2026-11-12,-10.678,-10.872,2
+7 ask again,10 min,t28_gap,2026-11-13,-1.143,-1.143,0
+7 ask again,10 min,t28_gap,2026-11-16,-5.663,-5.663,0
+7 ask again,10 min,t28_gap,2026-11-17,-39.629,-21.96,4
+7 ask again,10 min,t28_gap,2026-11-18,-9.274,-9.155,2
+7 ask again,10 min,t28_gap,2026-11-19,0.429,0.429,0
+7 ask again,10 min,t28_gap,2026-11-20,27.86,27.86,0
+7 ask again,10 min,t28_gap,2026-11-23,-25.306,-26.115,2
+7 ask again,10 min,t28_gap,2026-11-25,77.45,80.389,2
+7 ask again,10 min,t28_gap,2026-11-26,-13.858,-12.086,2
+7 ask again,10 min,t28_gap,2026-11-27,-11.651,-11.651,0
+7 ask again,10 min,t28_gap,2026-11-30,-10.21,-10.21,0
+7 ask again,10 min,t28_gap,2026-12-01,134.521,134.521,0
+7 ask again,10 min,t28_gap,2026-12-02,-11.62,-11.62,0
+7 ask again,10 min,t28_gap,2026-12-03,0.0,0.0,0
+7 ask again,10 min,t28_gap,2026-12-04,-27.153,-24.937,2
+7 ask again,10 min,t28_gap,2026-12-07,-17.665,-17.665,0
+7 ask again,10 min,t28_gap,2026-12-08,-36.048,-35.178,2
+7 ask again,10 min,t28_gap,2026-12-09,-11.243,-11.286,2
+7 ask again,10 min,t28_gap,2026-12-10,-6.597,-5.835,2
+7 ask again,10 min,t28_gap,2026-12-11,-15.546,-15.546,0
+7 ask again,10 min,t28_gap,2026-12-14,-4.324,-4.324,0
+7 ask again,10 min,t28_gap,2026-12-15,57.81,57.81,0
+7 ask again,10 min,t28_gap,2026-12-16,-26.549,-16.594,3
+7 ask again,10 min,t28_gap,2026-12-17,3.922,15.752,1
+7 ask again,10 min,t28_gap,2026-12-18,-7.406,-5.19,4
+7 ask again,10 min,t28_gap,2026-12-21,-1.206,-1.206,0
+7 ask again,10 min,t28_gap,2026-12-22,51.186,54.805,2
+7 ask again,10 min,t28_gap,2026-12-23,-13.267,-13.267,0
+7 ask again,10 min,t28_gap,2026-12-24,-2.755,-1.595,2
+8 opposite side of a spike,structure,t28_gap,2026-11-12,-10.678,-10.678,0
+8 opposite side of a spike,structure,t28_gap,2026-11-13,-1.143,34.743,2
+8 opposite side of a spike,structure,t28_gap,2026-11-16,-5.663,-5.663,0
+8 opposite side of a spike,structure,t28_gap,2026-11-17,-39.629,-39.629,0
+8 opposite side of a spike,structure,t28_gap,2026-11-18,-9.274,13.868,2
+8 opposite side of a spike,structure,t28_gap,2026-11-19,0.429,49.749,2
+8 opposite side of a spike,structure,t28_gap,2026-11-20,27.86,-16.688,4
+8 opposite side of a spike,structure,t28_gap,2026-11-23,-25.306,-25.306,0
+8 opposite side of a spike,structure,t28_gap,2026-11-25,77.45,-1.275,6
+8 opposite side of a spike,structure,t28_gap,2026-11-26,-13.858,-8.894,4
+8 opposite side of a spike,structure,t28_gap,2026-11-27,-11.651,-10.2,2
+8 opposite side of a spike,structure,t28_gap,2026-11-30,-10.21,-10.21,0
+8 opposite side of a spike,structure,t28_gap,2026-12-01,134.521,134.521,0
+8 opposite side of a spike,structure,t28_gap,2026-12-02,-11.62,-11.62,0
+8 opposite side of a spike,structure,t28_gap,2026-12-03,0.0,0.0,0
+8 opposite side of a spike,structure,t28_gap,2026-12-04,-27.153,-28.021,2
+8 opposite side of a spike,structure,t28_gap,2026-12-07,-17.665,-35.474,2
+8 opposite side of a spike,structure,t28_gap,2026-12-08,-36.048,-36.048,0
+8 opposite side of a spike,structure,t28_gap,2026-12-09,-11.243,-11.243,0
+8 opposite side of a spike,structure,t28_gap,2026-12-10,-6.597,29.081,2
+8 opposite side of a spike,structure,t28_gap,2026-12-11,-15.546,-15.546,0
+8 opposite side of a spike,structure,t28_gap,2026-12-14,-4.324,-21.824,6
+8 opposite side of a spike,structure,t28_gap,2026-12-15,57.81,57.81,0
+8 opposite side of a spike,structure,t28_gap,2026-12-16,-26.549,-15.511,2
+8 opposite side of a spike,structure,t28_gap,2026-12-17,3.922,5.009,2
+8 opposite side of a spike,structure,t28_gap,2026-12-18,-7.406,-16.161,2
+8 opposite side of a spike,structure,t28_gap,2026-12-21,-1.206,-1.206,0
+8 opposite side of a spike,structure,t28_gap,2026-12-22,51.186,51.186,0
+8 opposite side of a spike,structure,t28_gap,2026-12-23,-13.267,-27.705,2
+8 opposite side of a spike,structure,t28_gap,2026-12-24,-2.755,-27.887,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-12,-10.678,-10.678,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-13,-1.143,34.743,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-16,-5.663,-5.663,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-17,-39.629,-39.629,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-18,-9.274,13.868,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-19,0.429,25.216,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-20,27.86,-16.688,4
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-23,-25.306,-25.306,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-25,77.45,8.286,6
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-26,-13.858,-8.894,4
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-27,-11.651,-10.2,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-11-30,-10.21,-10.21,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-01,134.521,134.521,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-02,-11.62,-11.62,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-03,0.0,0.0,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-04,-27.153,-21.403,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-07,-17.665,-35.474,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-08,-36.048,-36.048,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-09,-11.243,-11.243,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-10,-6.597,5.966,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-11,-15.546,-15.546,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-14,-4.324,-19.666,6
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-15,57.81,57.81,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-16,-26.549,-15.511,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-17,3.922,5.009,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-18,-7.406,-16.161,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-21,-1.206,-1.206,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-22,51.186,51.186,0
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-23,-13.267,-27.705,2
+8 opposite side of a spike,t28 exits,t28_gap,2026-12-24,-2.755,-27.887,2

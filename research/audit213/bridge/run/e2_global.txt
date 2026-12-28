@@ -1,0 +1,18 @@
+live registry v3: 137 instruments, 84 options, 23 equities; quote table 512 rows x 400 bytes = 204800 bytes
+calibration: 2.085 e9 thread cycles per CPU-second
+
+back to back (caches warm): 6000 calls, GC runs inside 3
+  first call: 5171 us wall, 4790 us CPU, frame 27238 + 204800 bytes
+  plain            n= 3600  CPU us mean   497.4 p50   454.1 p99  1178.3 max   1955.0 | wall us p50   425.1 p99   1898.7 max   11981.3 | json bytes 1743..1743 + table 204800
+  greeks           n= 1800  CPU us mean   846.9 p50   795.4 p99  1782.4 max   2284.2 | wall us p50   762.1 p99   2406.1 max   10123.0 | json bytes 8503..8503 + table 204800
+  greeks+forecast  n=  599  CPU us mean  1106.1 p50  1002.4 p99  2361.4 max  14446.2 | wall us p50   977.7 p99   3816.5 max    9896.1 | json bytes 8503..8503 + table 204800
+  ALL after the first: CPU mean 663.0 us a call = 0.663 % of one core at 10 steps a second; total CPU 3.977 s over 5999 calls; wall max 11981 us (wall-clock, ten other agents running)
+
+2 ms apart, 8 MiB touched between (caches cold): 3000 calls, GC runs inside 0
+  first call: 1232 us wall, 1315 us CPU, frame 8503 + 204800 bytes
+  plain            n= 1800  CPU us mean  1069.5 p50   971.0 p99  1829.6 max   2264.4 | wall us p50   990.0 p99   7786.5 max   37008.6 | json bytes 1743..1743 + table 204800
+  greeks           n=  900  CPU us mean  1564.3 p50  1393.2 p99  2682.1 max   2922.8 | wall us p50  1529.3 p99  11252.4 max   21455.2 | json bytes 8503..8503 + table 204800
+  greeks+forecast  n=  299  CPU us mean  1886.2 p50  1710.5 p99  3099.3 max   3362.5 | wall us p50  1878.1 p99  11354.8 max   15022.5 | json bytes 8503..8503 + table 204800
+  ALL after the first: CPU mean 1299.4 us a call = 1.299 % of one core at 10 steps a second; total CPU 3.897 s over 2999 calls; wall max 37009 us (wall-clock, ten other agents running)
+
+paused link: 1246 ns CPU a call (the engine loop skips the call anyway); log lines so far 0

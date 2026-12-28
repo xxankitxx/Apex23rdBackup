@@ -1,0 +1,5115 @@
+{
+  "install": {
+    "revision": "b60f781bab73b9224867f829cab1ae2c5c1a1e9f5eaebe971d6d7642da87671c",
+    "baseline": "4b9e2bccd19de6ba326f22734927bf63c487ed5414dc458295a2f5b2efff8cee",
+    "verified": {
+      "checkkeep": "68454e4bc135ac9257d77fac2e5c755b38bc63a2c579cb140e13667b51ff1b95",
+      "checkdecline": "518a39742ace7991d2eb928785d0ee077ac506d849e3ccfc79fb2a7efc6915aa",
+      "checkfallback": "94cf2cb188df427b6f99d5f82b60c172d1a7683cea8237d78879fef811d7514f",
+      "checkexpiry": "3ddb3684103a1b6484af203af14427f1da52e233e1d6e9f61bd1730cab14d6d2",
+      "focusfinal": "2d4e51690b3329a6c203982ad83a6a880fdab3a2c0338b52e3fc91934af50f9f",
+      "ui173": "c10e09462d47a76fa5a2402cf07b73420150481ee685e94a5cdee2e7717b4646",
+      "js173": "22e598cc38a958e8181a3fdfa922fce51bfe45d521d93d25e361317126091287",
+      "otherfinal": "a9baa036628582dbe079f8f9f403f02b25c24a3c03ed1aa278a0c634ef4884e1",
+      "accfinal": "d72a676ab96f8b581ccbe886f576e10dc816f3456f3b62a62ad7509095a6b5da",
+      "savefinal": "4fec7a5a8e2dcbaabd5196583b46061547885d6f8a45e7929154c3f683131ecb",
+      "bridge173": "abe1f6fed8ed16d24e10b045320c6ac6c19ccbf6b6cd42a516b6ddfc55daa71c",
+      "stressfinalfeed": "a338b5e37fa3778683cf034c2c6e91263b0b1eb8c1fa264ce01d5a75218f600d",
+      "stressfinalreader": "bdfb02a185fc017410f2611611a1b0b47ace6f5ce5d5af72289e8639a4324748",
+      "stressfinalwriter": "f93049c68de34514de739e4f5d8d0e064bb7a663db690f12c93dda6783efc40a",
+      "stresspacedfeed": "f1c13f5fbb4c247c0a1453259a087aa5287a5a459defac29c790f8c02e452149",
+      "stresspacedreader": "65a01c6b50276469076d9f5e7c3a04c1eed90b53802860d9079ee142389b470e",
+      "stresspacedwriter": "79a93c2dda856d5116675fc9f0b6aa3b76c457b88b3abdba8cd163bf993b2af6",
+      "savebench": "cabb6392169d3b61d75013c4fde4be80c8ed51f089002afb56e7f1c49f6cb123",
+      "barbench": "ecf9c08b2e2c2cbeeb0f95bf19dc93b1a68c8f0519ddaae8d8a3f29fee064b93",
+      "wide1": "944d77cf8a7a63a5f35745af1dd69d868a71de8dfc027b9221e508163ef5b3fc",
+      "wide0": "4e046ea2b89200c526363060316c26595c2f725c7d95951adc5439ad7c2f0af0",
+      "wide2": "8809443a8cba68bdb7db12341b98efc9f945ac3f115fd3773c99c315ba17dbe6",
+      "wide3": "cd5a8c8953b05dbd01dd498b38690f732606a0d1d10354d3473632d537acf79d",
+      "cycleA": "50373a3250e2a9887f08f934d4d948b6aea4fcc368484886d880963498d4f6bc",
+      "cycleB": "ac02bb528ee1b2780f9ea86dd3d867fc397745768dc4c46b52b65d307cff9c5e",
+      "regularA": "a03c2d41a8e2d760d6f17341da546f3b7118046129f40112097ea2ec068b31e1",
+      "regularB": "1f844b0cfb354901d76fb3061f6a8a74c98b3a3b2a2e82c53ed03704c0baf5d6",
+      "boundary": "09b7e3e3a6c3ab219e6cf9d188606f1b709de04d0da2ce6e2db23c4704a0a922",
+      "threadA": "a11d7b71e86434419eaf6feed9d891aa7e13fb411e6e485d67a80a40d87e4cb5",
+      "threadB": "76bee806a4204f5d1390dca8cf6c47c5637e6c254d0c90ce56d73202a6bfb61a",
+      "activeA": "67405da53c00359a688da88835d2bc4ace4cc69238f1d2af40945410c3cc099f",
+      "activeB": "b611ac828b247a9eb1853deea2764ace8497b90d56aec5983c4463a94c287328",
+      "installed173accounts": "2f31ad1db064432dbd9f2b7a843f454d5b4a4deb5f13eb9a0cac2ec972416ef6",
+      "installed173suite": "b1e65c3edc471ce29b14b07981df57df2c68bc11eb9dc7cea15b24c6a6edddae",
+      "installed173ui": "c10e09462d47a76fa5a2402cf07b73420150481ee685e94a5cdee2e7717b4646"
+    },
+    "parity": {
+      "decline": {
+        "data": [
+          [
+            "conductor",
+            0,
+            0,
+            []
+          ],
+          [
+            "trial_summit",
+            0,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                null
+              ]
+            ]
+          ],
+          [
+            "trial_plan_pressure",
+            0,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                null
+              ]
+            ]
+          ],
+          [
+            "trial_entry",
+            0,
+            0,
+            []
+          ]
+        ],
+        "sha256": "b05952d96848ea9cd2f4a04de41e4cfec462f0c1ffa446e7f5a515af33929470"
+      },
+      "keep": {
+        "data": [
+          [
+            "conductor",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.08
+              ]
+            ]
+          ],
+          [
+            "trial_summit",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.08
+              ]
+            ]
+          ],
+          [
+            "trial_plan_pressure",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.08
+              ]
+            ]
+          ],
+          [
+            "trial_entry",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.08
+              ]
+            ]
+          ]
+        ],
+        "sha256": "41ff541fedd1c145156969088bf50de14850aaa4df5c36cf68ed897062a202eb"
+      },
+      "expiry": {
+        "data": [
+          [
+            "conductor",
+            1,
+            1,
+            [
+              [
+                1690,
+                57.25580047997937,
+                57.17
+              ]
+            ]
+          ],
+          [
+            "trial_summit",
+            1,
+            1,
+            [
+              [
+                1690,
+                57.25580047997937,
+                57.17
+              ]
+            ]
+          ],
+          [
+            "trial_plan_pressure",
+            1,
+            1,
+            [
+              [
+                1690,
+                57.25580047997937,
+                57.17
+              ]
+            ]
+          ],
+          [
+            "trial_entry",
+            1,
+            1,
+            [
+              [
+                1690,
+                57.25580047997937,
+                57.17
+              ]
+            ]
+          ]
+        ],
+        "sha256": "b984f2e8ad5f7f18f9eb5bad2bfd3d554e14d52d6dc6d9b5e8e27025887db608"
+      },
+      "fallback": {
+        "data": [
+          [
+            "conductor",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.1
+              ]
+            ]
+          ],
+          [
+            "trial_summit",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.1
+              ]
+            ]
+          ],
+          [
+            "trial_plan_pressure",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.1
+              ]
+            ]
+          ],
+          [
+            "trial_entry",
+            1,
+            1,
+            [
+              [
+                975,
+                98.15106983333499,
+                98.1
+              ]
+            ]
+          ]
+        ],
+        "sha256": "b9a1206cd61e6fddf2e0e4fc80502191c0c778b09a388b489b2e272b23ad5790"
+      }
+    },
+    "files": {
+      "apex/engine_main.py": [
+        "a7b9f5412d50cef839810114be6a35ea43d1dd34b0967b5c90e141d1b82823ef",
+        "dc108aad410ea974bfc0f1f0e1d5430a05e562dc27584e05db9a8193f7c45ff5"
+      ],
+      "tests/test173_avwap.py": [
+        null,
+        "6f27f5c74c9c7ab063dba294fb4737191cdc5f2e9554bc03f902408aba9a76e0"
+      ],
+      "tests/test173_book_timer.py": [
+        null,
+        "49f206fb2f4f3c9ee8b3a2708be5be8c1206658f304dc405175f52f5fbd54de3"
+      ],
+      "tests/test173_dispatch.py": [
+        null,
+        "30386bc9e1ede8a802ac7453c2e333420605f1e7c414f71625104d61c91ec04c"
+      ],
+      "tests/test173_full_audit.py": [
+        null,
+        "fab30697bf6befea039d1c9df1b2cd6aa5b97cf505a0a0efd3efd1644415af57"
+      ],
+      "tests/test173_ideas.py": [
+        null,
+        "e4850c442ccbeab6ecc283855d0a478868bff6b308297afae1e5724fb0c0b053"
+      ],
+      "tests/test173_perf.py": [
+        null,
+        "2dd9e015dd76df45d44dab17b7db17922f3fff30b02f0df81baed8ea2905f93d"
+      ],
+      "tests/test173_pressure.py": [
+        null,
+        "95ee7bdb537d2db675b98d0860a86797162603ecb0bcf2943b2ad28a23e6877d"
+      ],
+      "tests/test173_quant.py": [
+        null,
+        "9d68c7704cbfca5fab79f1482865130a3651ec9a2262405ba6fa7e85812bcbe3"
+      ],
+      "tests/test173_save.py": [
+        null,
+        "d7d1545bdfc9c712fad917c2d1d9846d7cebdef15a5977de52924fdf819b8d31"
+      ],
+      "tests/test173_shadow.py": [
+        null,
+        "5e67aec38b8fc62fdce394563d156378e80f2dbbe3e5c6ed4286403aca0ae31e"
+      ],
+      "tests/test173_weather.py": [
+        null,
+        "a501aae4260dd3a979fde905a8590989980f8ac9f430fe8697dabd35c9414fb6"
+      ],
+      "tests/test173_windows.py": [
+        null,
+        "51bc1c143ca819994b99da13bf1723640f7e9dad330f85ee9bc80869422440ac"
+      ],
+      "apex/engine/avwap.py": [
+        "995443a1da7423d6c97a35b5b33dc590e942fbc42460ee2c05911c83521eff83",
+        "99a58adeb10a8da5a923b7d0e332a0119983e5c21796e4f7039d187a1a9c88e7"
+      ],
+      "apex/engine/edge.py": [
+        "49f8775b0b24266d2e6e899ada11085ed85d57f0f9423881f7e373a3cbf4b17b",
+        "c05fc453be3fdc2ddbbae1087f363b4aede881acfa07d308bf19ac03899a7177"
+      ],
+      "apex/engine/gex.py": [
+        "c85233fe5107e26d91f63f72ccb13cb628395d4adbf89090ca99fdf20503e58c",
+        "e25df41001c32dc03da96ecf428f98ba96c6be84d0536e20ef7ef2cffb4b25c9"
+      ],
+      "apex/engine/indpanel.py": [
+        "18bff439d74de86e53299253458563459cee13ce97efa96a4cb644a0e092991c",
+        "50921dafef55c6cc69ac234c911f5123dcab42af2679bd2079f03e4c9f46bc8b"
+      ],
+      "apex/engine/paper.py": [
+        "d3e903ce722fe141709c6c77c91cefc2b34524a12cc7625eb203b616af380882",
+        "4075116b4784187faa33821f9d8d9ede9c1c1130b4d3505616788a017fb0b6d9"
+      ],
+      "apex/engine/weather.py": [
+        "639a806f49cd01291c61acd51c2db2587691db2a705774f8950d00c5f4c435bf",
+        "1f0109267315f5580c477d293899d8ad6b22e9046d9b74fbe5293b03d9d518e7"
+      ],
+      "apex/quant/passage.py": [
+        "36265ec4afc6c235ae8bdefcad7156d37ef25cb1b4d524bc3fccc5adf40a7c0a",
+        "b7f55dd63a55005012dd415a6a9f4fecf17773a759fa2ff5fbb8129ece3ee2cd"
+      ],
+      "apex/quant/svi.py": [
+        "cb6bf78fbfbfe18e008bb0af260d93e81e2a9dc17e3e891f7daa3ade50c6a03a",
+        "ed63e4d379e8410636c2df7ab624b84ce3a74ace6a0ce47c83d2480ccd1896a4"
+      ],
+      "apex/engine/council/c20_9y.py": [
+        "2f555eab6a4bd9bfec1f5bff0ff9c56b81547d3c7f66af4aa725018f641c8428",
+        "9f2bab00fa65f1d341b30156dc823bb9b0b7e4d9b4df05cdfeccf49689aa055b"
+      ],
+      "apex/engine/ideas/i00_move_clock.py": [
+        "f222e526b835f862d16f8656176a8f6f6e8efe0e15087100b007359780041beb",
+        "a148c22353e8220bc47df54d089ef9b11cb8531b0f7099b64baf827566b3e6b4"
+      ],
+      "apex/engine/ideas/i06_aggressors.py": [
+        "7e03f1b7586dee0ae5ae1679bab466756422a01a3d4640517086e41d70651814",
+        "794dcc7ef755e285174cd649166027f0989ff767675c906f93ad480d808190c5"
+      ],
+      "apex/engine/ideas/i07_gamma_vs_theta.py": [
+        "7cec128e4ee24bf527375976edec88d5ec8f181813adf615641d7687c6eee372",
+        "70f82f9b7c26adf7c3521f71695cd08e2ba4c2f138ee6b322a30f9bfdec06088"
+      ],
+      "apex/engine/ideas/__init__.py": [
+        "6b39740916c3eb45f2d098a88c01c33ec4a2679fd05df0a1b3db80f912f2ab18",
+        "be0fb7a55174335bd5bf7050a2520e6ebeca5296a24190bcaa5fe13ee1633b38"
+      ]
+    },
+    "at": "2026-12-22T18:13:24.391388",
+    "written": 26
+  },
+  "readback": {
+    "sha": "b60f781bab73b9224867f829cab1ae2c5c1a1e9f5eaebe971d6d7642da87671c",
+    "n": 437,
+    "changed": 26
+  },
+  "source_log_sha256": "99fc04e2d809b18be8d5b608c03730fcc6145985aedb50795a1b3ff2a9af5616",
+  "period_fields": [
+    "first",
+    "last",
+    "loops",
+    "over300",
+    "median_minute_p50",
+    "median_mean_market",
+    "median_mean_books",
+    "median_mean_one_hz_all_steps",
+    "median_mean_greeks",
+    "median_mean_publish"
+  ],
+  "periods": [
+    [
+      "09:15",
+      "10:26",
+      42757,
+      9,
+      5.86,
+      1.2955,
+      1.8375,
+      0.6355,
+      0.4645,
+      0.706
+    ],
+    [
+      "10:27",
+      "15:28",
+      145624,
+      3841,
+      52.745,
+      11.661,
+      16.427,
+      6.7975,
+      5.0075,
+      9.6515
+    ],
+    [
+      "15:29",
+      "15:40",
+      7132,
+      2,
+      7.58,
+      2.63,
+      1.178,
+      0.817,
+      0.734,
+      1.857
+    ]
+  ],
+  "historical": {
+    "step:one-hz": {
+      "n": 1945,
+      "retained": 853,
+      "cpu80": 62,
+      "leaders": {
+        "avwap": 83,
+        "quant view": 670,
+        "publish": 69,
+        "ideas": 4,
+        "edge snapshot": 5,
+        "warm save": 4,
+        "save books (shadow)": 3,
+        "forward history": 1,
+        "book:*": 12,
+        "strike levels": 1,
+        "pred": 1
+      },
+      "tbl": {
+        "quant view": [
+          853,
+          114.4,
+          339.98
+        ],
+        "publish": [
+          710,
+          53.3,
+          159.43
+        ],
+        "edge snapshot": [
+          767,
+          38.8,
+          151.27
+        ],
+        "avwap": [
+          299,
+          67.6,
+          223.55
+        ],
+        "ideas": [
+          563,
+          31.0,
+          87.94
+        ],
+        "strike levels": [
+          583,
+          29.9,
+          65.01
+        ],
+        "forward history": [
+          300,
+          22.4,
+          69.54
+        ],
+        "pred": [
+          89,
+          27.7,
+          82.33
+        ],
+        "book:*": [
+          23,
+          124.4,
+          204.35
+        ],
+        "warm save": [
+          21,
+          64.9,
+          140.97
+        ],
+        "weather base": [
+          45,
+          25.2,
+          43.87
+        ],
+        "save books (shadow)": [
+          5,
+          92.1,
+          123.08
+        ],
+        "agree view": [
+          2,
+          31.3,
+          31.42
+        ],
+        "voice": [
+          2,
+          25.0,
+          30.28
+        ]
+      },
+      "top": [
+        {
+          "mkt": "14:56:00.322",
+          "ms": 1003.41,
+          "thread_cpu_ms": 437.5,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 217,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:one-hz": 611.7,
+            "step:market": 92.5,
+            "publish": 87.93,
+            "step:post-books": 68.88
+          },
+          "details_ms": {
+            "quant view": 339.98,
+            "avwap": 165.4,
+            "publish": 87.93,
+            "ideas": 68.7,
+            "edge snapshot": 49.35
+          }
+        },
+        {
+          "mkt": "15:08:00.948",
+          "ms": 754.48,
+          "thread_cpu_ms": 328.12,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 159,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:one-hz": 533.3,
+            "publish": 57.45,
+            "step:guard-domino-regime": 43.93,
+            "step:pre-books": 32.01
+          },
+          "details_ms": {
+            "quant view": 253.44,
+            "avwap": 167.98,
+            "forward history": 60.13,
+            "publish": 57.45,
+            "edge snapshot": 38.33
+          }
+        },
+        {
+          "mkt": "13:42:00.535",
+          "ms": 776.68,
+          "thread_cpu_ms": 390.62,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 164,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:one-hz": 497.07,
+            "step:guard-domino-regime": 65.21,
+            "step:pre-books": 55.93,
+            "publish": 39.27
+          },
+          "details_ms": {
+            "quant view": 210.13,
+            "avwap": 139.9,
+            "edge snapshot": 92.34,
+            "strike levels": 44.86,
+            "publish": 39.27
+          }
+        },
+        {
+          "mkt": "13:27:00.297",
+          "ms": 1047.44,
+          "thread_cpu_ms": 625.0,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 214,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:one-hz": 493.82,
+            "step:pressure-gex": 256.49,
+            "publish": 99.65,
+            "step:pre-books": 48.65
+          },
+          "details_ms": {
+            "quant view": 216.88,
+            "avwap": 154.27,
+            "publish": 99.65,
+            "edge snapshot": 73.99,
+            "ideas": 40.49
+          }
+        },
+        {
+          "mkt": "14:59:00.747",
+          "ms": 801.85,
+          "thread_cpu_ms": 437.5,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 170,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:one-hz": 487.12,
+            "warm save": 107.53,
+            "step:guard-domino-regime": 85.65,
+            "publish": 40.38
+          },
+          "details_ms": {
+            "quant view": 275.6,
+            "avwap": 148.24,
+            "warm save": 107.53,
+            "publish": 40.38,
+            "edge snapshot": 38.97
+          }
+        }
+      ],
+      "seconds": [
+        [
+          "00",
+          163
+        ],
+        [
+          "01",
+          28
+        ],
+        [
+          "57",
+          19
+        ],
+        [
+          "04",
+          18
+        ],
+        [
+          "41",
+          18
+        ],
+        [
+          "56",
+          17
+        ],
+        [
+          "30",
+          17
+        ],
+        [
+          "23",
+          16
+        ],
+        [
+          "11",
+          15
+        ],
+        [
+          "46",
+          15
+        ],
+        [
+          "02",
+          15
+        ],
+        [
+          "06",
+          14
+        ],
+        [
+          "28",
+          14
+        ],
+        [
+          "05",
+          14
+        ],
+        [
+          "38",
+          14
+        ],
+        [
+          "18",
+          14
+        ],
+        [
+          "48",
+          13
+        ],
+        [
+          "50",
+          13
+        ],
+        [
+          "24",
+          13
+        ],
+        [
+          "44",
+          13
+        ],
+        [
+          "58",
+          13
+        ],
+        [
+          "45",
+          12
+        ],
+        [
+          "27",
+          12
+        ],
+        [
+          "25",
+          12
+        ],
+        [
+          "31",
+          12
+        ],
+        [
+          "22",
+          12
+        ],
+        [
+          "40",
+          12
+        ],
+        [
+          "20",
+          12
+        ],
+        [
+          "13",
+          12
+        ],
+        [
+          "54",
+          12
+        ],
+        [
+          "43",
+          11
+        ],
+        [
+          "03",
+          11
+        ],
+        [
+          "08",
+          11
+        ],
+        [
+          "15",
+          11
+        ],
+        [
+          "16",
+          11
+        ],
+        [
+          "26",
+          11
+        ],
+        [
+          "12",
+          11
+        ],
+        [
+          "47",
+          11
+        ],
+        [
+          "49",
+          11
+        ],
+        [
+          "09",
+          11
+        ],
+        [
+          "32",
+          11
+        ],
+        [
+          "52",
+          10
+        ],
+        [
+          "21",
+          10
+        ],
+        [
+          "07",
+          10
+        ],
+        [
+          "39",
+          10
+        ],
+        [
+          "35",
+          9
+        ],
+        [
+          "10",
+          9
+        ],
+        [
+          "51",
+          9
+        ],
+        [
+          "33",
+          9
+        ],
+        [
+          "14",
+          8
+        ],
+        [
+          "36",
+          8
+        ],
+        [
+          "59",
+          8
+        ],
+        [
+          "53",
+          8
+        ],
+        [
+          "42",
+          7
+        ],
+        [
+          "19",
+          7
+        ],
+        [
+          "55",
+          6
+        ],
+        [
+          "17",
+          5
+        ],
+        [
+          "29",
+          5
+        ],
+        [
+          "34",
+          5
+        ],
+        [
+          "37",
+          5
+        ]
+      ]
+    },
+    "step:books": {
+      "n": 868,
+      "retained": 313,
+      "cpu80": 264,
+      "leaders": {
+        "conductor": 3,
+        "book:*": 152,
+        "save books (trade)": 28,
+        "save books (shadow)": 58,
+        "publish": 27,
+        "avwap": 1,
+        "save exit state": 23,
+        "weather base": 2,
+        "quant view": 7,
+        "strike levels": 1,
+        "ideas": 6,
+        "warm save": 2,
+        "pred": 2,
+        "commentary": 1
+      },
+      "tbl": {
+        "book:*": [
+          295,
+          100.3,
+          290.21
+        ],
+        "publish": [
+          278,
+          58.4,
+          180.88
+        ],
+        "save books (shadow)": [
+          63,
+          299.7,
+          464.07
+        ],
+        "save books (trade)": [
+          38,
+          246.2,
+          508.68
+        ],
+        "save exit state": [
+          23,
+          286.4,
+          418.34
+        ],
+        "quant view": [
+          118,
+          29.8,
+          152.09
+        ],
+        "conductor": [
+          75,
+          17.5,
+          441.39
+        ],
+        "pred": [
+          122,
+          24.4,
+          93.63
+        ],
+        "ideas": [
+          110,
+          28.7,
+          69.11
+        ],
+        "strike levels": [
+          104,
+          29.0,
+          61.36
+        ],
+        "weather base": [
+          102,
+          21.2,
+          49.79
+        ],
+        "edge snapshot": [
+          51,
+          21.6,
+          82.97
+        ],
+        "warm save": [
+          14,
+          65.6,
+          167.35
+        ],
+        "pred note": [
+          14,
+          58.3,
+          91.91
+        ]
+      },
+      "top": [
+        {
+          "mkt": "13:28:43.078",
+          "ms": 1377.8,
+          "thread_cpu_ms": 1203.12,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 286,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:books": 1218.35,
+            "publish": 94.98,
+            "step:pre-books": 32.28,
+            "step:market": 14.6
+          },
+          "details_ms": {
+            "conductor": 441.39,
+            "save books (trade)": 379.51,
+            "publish": 94.98,
+            "commentary": 94.74,
+            "pred note": 81.85
+          }
+        },
+        {
+          "mkt": "14:30:41.038",
+          "ms": 1230.34,
+          "thread_cpu_ms": 1031.25,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 242,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:books": 1056.76,
+            "publish": 83.09,
+            "step:pre-books": 42.7,
+            "step:market": 17.22
+          },
+          "details_ms": {
+            "save books (trade)": 460.84,
+            "conductor": 277.04,
+            "pred note": 91.27,
+            "publish": 83.09,
+            "book:c20_8x": 24.24
+          }
+        },
+        {
+          "mkt": "14:41:21.567",
+          "ms": 1159.2,
+          "thread_cpu_ms": 1093.75,
+          "photos": 35,
+          "reused": 33,
+          "feed_updates_during_tick": 271,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:books": 1042.19,
+            "publish": 79.05,
+            "step:greeks": 12.49,
+            "step:market": 8.92
+          },
+          "details_ms": {
+            "book:spot_dc12_t12": 191.19,
+            "save books (trade)": 132.38,
+            "conductor": 117.77,
+            "book:t28_cheapK": 83.16,
+            "publish": 79.05
+          }
+        },
+        {
+          "mkt": "14:41:22.737",
+          "ms": 1580.55,
+          "thread_cpu_ms": 1250.0,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 362,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:books": 1029.89,
+            "publish": 138.74,
+            "step:pre-books": 102.38,
+            "step:one-hz": 73.06
+          },
+          "details_ms": {
+            "save books (trade)": 495.19,
+            "conductor": 246.77,
+            "publish": 138.74,
+            "ideas": 62.63,
+            "strike levels": 41.82
+          }
+        },
+        {
+          "mkt": "11:25:12.071",
+          "ms": 1076.61,
+          "thread_cpu_ms": 1000.0,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 175,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:books": 942.28,
+            "publish": 36.15,
+            "step:pre-books": 34.82,
+            "step:market": 27.12
+          },
+          "details_ms": {
+            "save books (trade)": 508.68,
+            "conductor": 324.42,
+            "publish exit": 106.77,
+            "publish": 36.15,
+            "commentary": 28.89
+          }
+        }
+      ],
+      "seconds": [
+        [
+          "00",
+          11
+        ],
+        [
+          "01",
+          10
+        ],
+        [
+          "45",
+          9
+        ],
+        [
+          "50",
+          9
+        ],
+        [
+          "03",
+          9
+        ],
+        [
+          "10",
+          8
+        ],
+        [
+          "27",
+          8
+        ],
+        [
+          "12",
+          8
+        ],
+        [
+          "32",
+          7
+        ],
+        [
+          "06",
+          7
+        ],
+        [
+          "46",
+          7
+        ],
+        [
+          "59",
+          7
+        ],
+        [
+          "09",
+          7
+        ],
+        [
+          "30",
+          7
+        ],
+        [
+          "08",
+          7
+        ],
+        [
+          "48",
+          7
+        ],
+        [
+          "53",
+          7
+        ],
+        [
+          "22",
+          6
+        ],
+        [
+          "14",
+          6
+        ],
+        [
+          "54",
+          6
+        ],
+        [
+          "21",
+          6
+        ],
+        [
+          "40",
+          6
+        ],
+        [
+          "33",
+          6
+        ],
+        [
+          "51",
+          6
+        ],
+        [
+          "23",
+          6
+        ],
+        [
+          "28",
+          6
+        ],
+        [
+          "07",
+          6
+        ],
+        [
+          "05",
+          6
+        ],
+        [
+          "49",
+          6
+        ],
+        [
+          "02",
+          6
+        ],
+        [
+          "41",
+          6
+        ],
+        [
+          "43",
+          5
+        ],
+        [
+          "26",
+          5
+        ],
+        [
+          "35",
+          5
+        ],
+        [
+          "34",
+          5
+        ],
+        [
+          "42",
+          5
+        ],
+        [
+          "16",
+          4
+        ],
+        [
+          "24",
+          4
+        ],
+        [
+          "20",
+          4
+        ],
+        [
+          "38",
+          4
+        ],
+        [
+          "15",
+          4
+        ],
+        [
+          "36",
+          4
+        ],
+        [
+          "11",
+          4
+        ],
+        [
+          "55",
+          4
+        ],
+        [
+          "47",
+          3
+        ],
+        [
+          "17",
+          3
+        ],
+        [
+          "18",
+          3
+        ],
+        [
+          "39",
+          3
+        ],
+        [
+          "52",
+          3
+        ],
+        [
+          "13",
+          3
+        ],
+        [
+          "04",
+          3
+        ],
+        [
+          "29",
+          3
+        ],
+        [
+          "44",
+          3
+        ],
+        [
+          "19",
+          2
+        ],
+        [
+          "31",
+          2
+        ],
+        [
+          "57",
+          2
+        ],
+        [
+          "56",
+          2
+        ],
+        [
+          "58",
+          1
+        ],
+        [
+          "37",
+          1
+        ]
+      ]
+    },
+    "step:pre-books": {
+      "n": 283,
+      "retained": 48,
+      "cpu80": 43,
+      "leaders": {
+        "publish": 26,
+        "pred": 5,
+        "ideas": 7,
+        "strike levels": 8,
+        "quant view": 2
+      },
+      "tbl": {
+        "publish": [
+          40,
+          52.0,
+          96.31
+        ],
+        "strike levels": [
+          43,
+          35.7,
+          60.25
+        ],
+        "pred": [
+          36,
+          30.5,
+          71.03
+        ],
+        "quant view": [
+          38,
+          27.5,
+          72.59
+        ],
+        "weather base": [
+          35,
+          26.1,
+          43.29
+        ],
+        "ideas": [
+          26,
+          32.1,
+          61.04
+        ],
+        "edge snapshot": [
+          12,
+          19.8,
+          24.88
+        ],
+        "book:*": [
+          8,
+          16.0,
+          28.98
+        ],
+        "voice": [
+          2,
+          8.9,
+          10.82
+        ]
+      },
+      "top": [
+        {
+          "mkt": "14:15:49.223",
+          "ms": 638.79,
+          "thread_cpu_ms": 453.12,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 126,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pre-books": 176.07,
+            "step:books": 96.2,
+            "step:one-hz": 92.42,
+            "publish": 73.13
+          },
+          "details_ms": {
+            "publish": 73.13,
+            "strike levels": 59.17,
+            "quant view": 46.82,
+            "weather base": 43.29,
+            "pred": 38.39
+          }
+        },
+        {
+          "mkt": "12:14:53.065",
+          "ms": 568.45,
+          "thread_cpu_ms": 500.0,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 111,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pre-books": 147.79,
+            "step:books": 90.42,
+            "step:one-hz": 73.1,
+            "publish": 55.9
+          },
+          "details_ms": {
+            "publish": 55.9,
+            "strike levels": 53.84,
+            "weather base": 42.61,
+            "pred": 32.82,
+            "quant view": 27.44
+          }
+        },
+        {
+          "mkt": "12:30:23.002",
+          "ms": 505.17,
+          "thread_cpu_ms": 437.5,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 101,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pre-books": 144.99,
+            "step:books": 86.02,
+            "step:one-hz": 72.86,
+            "publish": 65.32
+          },
+          "details_ms": {
+            "publish": 65.32,
+            "strike levels": 45.41,
+            "pred": 39.53,
+            "weather base": 37.77,
+            "quant view": 27.46
+          }
+        },
+        {
+          "mkt": "13:40:50.064",
+          "ms": 525.82,
+          "thread_cpu_ms": 468.75,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 104,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pre-books": 135.82,
+            "step:one-hz": 80.72,
+            "step:books": 73.86,
+            "publish": 71.98
+          },
+          "details_ms": {
+            "publish": 71.98,
+            "strike levels": 40.98,
+            "pred": 40.8,
+            "quant view": 40.08,
+            "weather base": 31.82
+          }
+        },
+        {
+          "mkt": "14:44:15.126",
+          "ms": 538.74,
+          "thread_cpu_ms": 437.5,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 111,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pre-books": 135.82,
+            "step:books": 70.02,
+            "publish": 67.71,
+            "step:one-hz": 61.86
+          },
+          "details_ms": {
+            "publish": 67.71,
+            "pred": 53.06,
+            "strike levels": 46.7,
+            "ideas": 31.33,
+            "quant view": 24.61
+          }
+        }
+      ],
+      "seconds": [
+        [
+          "48",
+          4
+        ],
+        [
+          "53",
+          3
+        ],
+        [
+          "30",
+          3
+        ],
+        [
+          "16",
+          3
+        ],
+        [
+          "19",
+          2
+        ],
+        [
+          "31",
+          2
+        ],
+        [
+          "49",
+          2
+        ],
+        [
+          "03",
+          2
+        ],
+        [
+          "15",
+          2
+        ],
+        [
+          "21",
+          1
+        ],
+        [
+          "25",
+          1
+        ],
+        [
+          "12",
+          1
+        ],
+        [
+          "39",
+          1
+        ],
+        [
+          "10",
+          1
+        ],
+        [
+          "01",
+          1
+        ],
+        [
+          "43",
+          1
+        ],
+        [
+          "45",
+          1
+        ],
+        [
+          "42",
+          1
+        ],
+        [
+          "33",
+          1
+        ],
+        [
+          "14",
+          1
+        ],
+        [
+          "23",
+          1
+        ],
+        [
+          "29",
+          1
+        ],
+        [
+          "28",
+          1
+        ],
+        [
+          "24",
+          1
+        ],
+        [
+          "07",
+          1
+        ],
+        [
+          "05",
+          1
+        ],
+        [
+          "54",
+          1
+        ],
+        [
+          "00",
+          1
+        ],
+        [
+          "40",
+          1
+        ],
+        [
+          "50",
+          1
+        ],
+        [
+          "11",
+          1
+        ],
+        [
+          "59",
+          1
+        ],
+        [
+          "04",
+          1
+        ],
+        [
+          "13",
+          1
+        ]
+      ]
+    },
+    "step:pressure-gex": {
+      "n": 140,
+      "retained": 34,
+      "cpu80": 25,
+      "leaders": {
+        "publish": 27,
+        "book:*": 1,
+        "save books (shadow)": 1,
+        "pred": 1,
+        "quant view": 3,
+        "strike levels": 1
+      },
+      "tbl": {
+        "publish": [
+          32,
+          64.9,
+          130.41
+        ],
+        "quant view": [
+          15,
+          28.2,
+          103.84
+        ],
+        "ideas": [
+          15,
+          27.9,
+          100.52
+        ],
+        "strike levels": [
+          16,
+          24.9,
+          73.16
+        ],
+        "book:*": [
+          10,
+          8.8,
+          129.67
+        ],
+        "edge snapshot": [
+          11,
+          17.0,
+          39.67
+        ],
+        "weather base": [
+          9,
+          19.7,
+          34.74
+        ],
+        "pred": [
+          8,
+          15.3,
+          34.84
+        ],
+        "save books (shadow)": [
+          1,
+          104.9,
+          104.87
+        ],
+        "avwap": [
+          1,
+          47.8,
+          47.75
+        ],
+        "dashboard quotes": [
+          12,
+          3.3,
+          5.77
+        ],
+        "forecast panel": [
+          5,
+          8.1,
+          11.59
+        ],
+        "conductor": [
+          11,
+          3.1,
+          5.53
+        ],
+        "forward view": [
+          11,
+          2.8,
+          4.89
+        ]
+      },
+      "top": [
+        {
+          "mkt": "10:30:54.927",
+          "ms": 376.65,
+          "thread_cpu_ms": 281.25,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 80,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pressure-gex": 264.23,
+            "publish": 30.14,
+            "step:market": 27.74,
+            "step:greeks": 21.83
+          },
+          "details_ms": {
+            "publish": 30.14,
+            "straddle": 2.02,
+            "conductor": 1.82,
+            "forward view": 1.68,
+            "dashboard quotes": 1.58
+          }
+        },
+        {
+          "mkt": "13:46:18.542",
+          "ms": 824.95,
+          "thread_cpu_ms": 562.5,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 189,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pressure-gex": 252.61,
+            "step:one-hz": 171.28,
+            "publish": 100.89,
+            "step:pre-books": 79.64
+          },
+          "details_ms": {
+            "quant view": 103.84,
+            "publish": 100.89,
+            "strike levels": 51.91,
+            "ideas": 37.87,
+            "edge snapshot": 33.12
+          }
+        },
+        {
+          "mkt": "14:50:55.931",
+          "ms": 599.62,
+          "thread_cpu_ms": 421.88,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 118,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pressure-gex": 246.85,
+            "step:one-hz": 162.13,
+            "step:pre-books": 39.41,
+            "publish": 39.19
+          },
+          "details_ms": {
+            "quant view": 84.91,
+            "edge snapshot": 39.67,
+            "publish": 39.19,
+            "strike levels": 29.01,
+            "ideas": 27.87
+          }
+        },
+        {
+          "mkt": "14:54:36.624",
+          "ms": 434.98,
+          "thread_cpu_ms": 406.25,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 107,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pressure-gex": 237.22,
+            "publish": 118.21,
+            "step:books": 21.35,
+            "step:ctx": 17.45
+          },
+          "details_ms": {
+            "publish": 118.21,
+            "forward view": 4.89,
+            "dashboard quotes": 3.77,
+            "conductor": 3.08,
+            "atm iv interp": 1.42
+          }
+        },
+        {
+          "mkt": "12:53:06.744",
+          "ms": 389.59,
+          "thread_cpu_ms": 328.12,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 88,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:pressure-gex": 235.94,
+            "publish": 54.88,
+            "step:books": 22.87,
+            "step:ctx": 22.44
+          },
+          "details_ms": {
+            "publish": 54.88,
+            "dashboard quotes": 3.82,
+            "conductor": 3.54,
+            "forward view": 3.47,
+            "summit chain": 2.69
+          }
+        }
+      ],
+      "seconds": [
+        [
+          "10",
+          4
+        ],
+        [
+          "51",
+          2
+        ],
+        [
+          "01",
+          2
+        ],
+        [
+          "03",
+          2
+        ],
+        [
+          "06",
+          2
+        ],
+        [
+          "08",
+          2
+        ],
+        [
+          "12",
+          2
+        ],
+        [
+          "54",
+          1
+        ],
+        [
+          "00",
+          1
+        ],
+        [
+          "58",
+          1
+        ],
+        [
+          "53",
+          1
+        ],
+        [
+          "04",
+          1
+        ],
+        [
+          "50",
+          1
+        ],
+        [
+          "49",
+          1
+        ],
+        [
+          "25",
+          1
+        ],
+        [
+          "28",
+          1
+        ],
+        [
+          "48",
+          1
+        ],
+        [
+          "20",
+          1
+        ],
+        [
+          "18",
+          1
+        ],
+        [
+          "15",
+          1
+        ],
+        [
+          "23",
+          1
+        ],
+        [
+          "29",
+          1
+        ],
+        [
+          "46",
+          1
+        ],
+        [
+          "55",
+          1
+        ],
+        [
+          "36",
+          1
+        ]
+      ]
+    },
+    "step:market": {
+      "n": 166,
+      "retained": 63,
+      "cpu80": 17,
+      "leaders": {
+        "publish": 30,
+        "pred": 3,
+        "quant view": 7,
+        "ideas": 16,
+        "weather base": 3,
+        "strike levels": 3,
+        "save books (shadow)": 1
+      },
+      "tbl": {
+        "publish": [
+          59,
+          56.9,
+          125.14
+        ],
+        "ideas": [
+          44,
+          49.5,
+          118.94
+        ],
+        "quant view": [
+          42,
+          39.4,
+          74.09
+        ],
+        "strike levels": [
+          40,
+          34.1,
+          57.61
+        ],
+        "pred": [
+          25,
+          29.8,
+          116.43
+        ],
+        "weather base": [
+          24,
+          30.7,
+          52.5
+        ],
+        "edge snapshot": [
+          34,
+          17.4,
+          39.22
+        ],
+        "book:*": [
+          18,
+          12.1,
+          24.58
+        ],
+        "voice": [
+          16,
+          10.4,
+          17.19
+        ],
+        "save books (shadow)": [
+          1,
+          96.9,
+          96.94
+        ],
+        "forecast panel": [
+          2,
+          14.6,
+          15.5
+        ],
+        "avwap": [
+          2,
+          13.5,
+          15.37
+        ],
+        "conductor": [
+          3,
+          3.6,
+          5.02
+        ],
+        "weather feed v3": [
+          1,
+          5.0,
+          5.05
+        ]
+      },
+      "top": [
+        {
+          "mkt": "12:06:30.495",
+          "ms": 694.14,
+          "thread_cpu_ms": 453.12,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 146,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:market": 235.57,
+            "step:pre-books": 153.38,
+            "step:books": 129.98,
+            "publish": 122.76
+          },
+          "details_ms": {
+            "publish": 122.76,
+            "pred": 116.43,
+            "weather base": 30.27,
+            "book:c20_8x": 20.05,
+            "voice": 8.36
+          }
+        },
+        {
+          "mkt": "13:42:18.342",
+          "ms": 527.51,
+          "thread_cpu_ms": 343.75,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 142,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:market": 226.02,
+            "step:books": 107.85,
+            "step:pre-books": 96.27,
+            "publish": 46.56
+          },
+          "details_ms": {
+            "weather base": 52.5,
+            "publish": 46.56,
+            "pred": 34.62,
+            "voice": 17.19,
+            "book:c20_8x": 12.96
+          }
+        },
+        {
+          "mkt": "13:07:11.119",
+          "ms": 803.03,
+          "thread_cpu_ms": 468.75,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 174,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:market": 208.01,
+            "step:pre-books": 164.29,
+            "step:one-hz": 97.5,
+            "step:post-books": 94.71
+          },
+          "details_ms": {
+            "ideas": 94.58,
+            "publish": 70.48,
+            "strike levels": 49.72,
+            "pred": 44.23,
+            "weather base": 40.84
+          }
+        },
+        {
+          "mkt": "12:33:35.541",
+          "ms": 651.08,
+          "thread_cpu_ms": 406.25,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 125,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:market": 193.76,
+            "step:one-hz": 107.88,
+            "step:pre-books": 72.53,
+            "publish": 67.22
+          },
+          "details_ms": {
+            "publish": 67.22,
+            "ideas": 49.99,
+            "strike levels": 49.95,
+            "quant view": 46.71,
+            "edge snapshot": 25.48
+          }
+        },
+        {
+          "mkt": "14:37:57.898",
+          "ms": 651.07,
+          "thread_cpu_ms": 296.88,
+          "photos": 0,
+          "reused": 0,
+          "feed_updates_during_tick": 138,
+          "torn_rows": 0,
+          "phases_ms": {
+            "step:market": 191.06,
+            "step:guard-domino-regime": 85.75,
+            "step:one-hz": 79.82,
+            "publish": 60.51
+          },
+          "details_ms": {
+            "publish": 60.51,
+            "ideas": 56.71,
+            "quant view": 45.85,
+            "strike levels": 27.5,
+            "edge snapshot": 16.02
+          }
+        }
+      ],
+      "seconds": [
+        [
+          "11",
+          5
+        ],
+        [
+          "45",
+          3
+        ],
+        [
+          "21",
+          3
+        ],
+        [
+          "02",
+          3
+        ],
+        [
+          "42",
+          3
+        ],
+        [
+          "44",
+          2
+        ],
+        [
+          "46",
+          2
+        ],
+        [
+          "22",
+          2
+        ],
+        [
+          "54",
+          2
+        ],
+        [
+          "56",
+          2
+        ],
+        [
+          "57",
+          2
+        ],
+        [
+          "01",
+          2
+        ],
+        [
+          "31",
+          2
+        ],
+        [
+          "36",
+          2
+        ],
+        [
+          "09",
+          2
+        ],
+        [
+          "10",
+          2
+        ],
+        [
+          "53",
+          2
+        ],
+        [
+          "16",
+          1
+        ],
+        [
+          "49",
+          1
+        ],
+        [
+          "51",
+          1
+        ],
+        [
+          "25",
+          1
+        ],
+        [
+          "26",
+          1
+        ],
+        [
+          "28",
+          1
+        ],
+        [
+          "58",
+          1
+        ],
+        [
+          "30",
+          1
+        ],
+        [
+          "32",
+          1
+        ],
+        [
+          "04",
+          1
+        ],
+        [
+          "34",
+          1
+        ],
+        [
+          "05",
+          1
+        ],
+        [
+          "35",
+          1
+        ],
+        [
+          "40",
+          1
+        ],
+        [
+          "41",
+          1
+        ],
+        [
+          "17",
+          1
+        ],
+        [
+          "18",
+          1
+        ],
+        [
+          "48",
+          1
+        ],
+        [
+          "52",
+          1
+        ],
+        [
+          "55",
+          1
+        ],
+        [
+          "59",
+          1
+        ],
+        [
+          "03",
+          1
+        ]
+      ]
+    }
+  },
+  "paired": {
+    "regular": {
+      "timing": [
+        {
+          "step:one-hz": [
+            100,
+            3.3768,
+            5.1321,
+            13.0451,
+            14.3813,
+            3.4739
+          ],
+          "step:books": [
+            600,
+            1.1973,
+            4.5824,
+            6.7854,
+            14.794,
+            1.9967
+          ],
+          "step:greeks": [
+            600,
+            0.004,
+            1.0943,
+            1.2387,
+            2.789,
+            0.3374
+          ],
+          "step:market": [
+            600,
+            1.4147,
+            1.9002,
+            3.2233,
+            4.1269,
+            1.4885
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0111,
+            0.0144,
+            0.0191,
+            0.0688,
+            0.0115
+          ],
+          "avwap": [
+            100,
+            0.0922,
+            1.2435,
+            7.0933,
+            7.447,
+            0.4939
+          ],
+          "quant view": [
+            100,
+            0.4216,
+            2.1922,
+            3.621,
+            5.1297,
+            1.0617
+          ],
+          "conductor": [
+            600,
+            0.2297,
+            0.2971,
+            0.3823,
+            7.5906,
+            0.2647
+          ],
+          "edge snapshot": [
+            100,
+            0.9365,
+            1.1599,
+            1.1769,
+            1.19,
+            0.9639
+          ],
+          "ideas": [
+            600,
+            0.0018,
+            1.091,
+            1.6799,
+            3.3623,
+            0.1817
+          ],
+          "forward history": [
+            100,
+            0.3967,
+            0.5083,
+            0.7397,
+            2.2319,
+            0.4321
+          ],
+          "save books (shadow)": [
+            2,
+            1.4114,
+            6.0467,
+            6.0467,
+            6.0467,
+            3.729
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            0.0123,
+            0.0141,
+            0.0148,
+            0.0148,
+            0.0123
+          ],
+          "all": [
+            600,
+            4.3993,
+            16.0174,
+            19.676,
+            26.1528,
+            6.6438
+          ],
+          "Mcycles": [
+            600,
+            9.0003,
+            31.858,
+            38.7998,
+            53.4936,
+            13.3412
+          ],
+          "worst": [
+            {
+              "i": 384,
+              "ms": 26.153,
+              "parts": {
+                "step:one-hz": 14.38,
+                "avwap": 7.09,
+                "quant view": 5.13,
+                "step:books": 4.09,
+                "step:pre-books": 1.97
+              }
+            },
+            {
+              "i": 144,
+              "ms": 25.29,
+              "parts": {
+                "step:one-hz": 13.05,
+                "avwap": 7.45,
+                "step:books": 4.51,
+                "quant view": 3.62,
+                "step:pre-books": 2.03
+              }
+            },
+            {
+              "i": 492,
+              "ms": 21.136,
+              "parts": {
+                "step:books": 6.72,
+                "step:one-hz": 5.57,
+                "book:c20_8x": 2.62,
+                "step:pre-books": 2.56,
+                "quant view": 2.1
+              }
+            }
+          ]
+        },
+        {
+          "step:one-hz": [
+            100,
+            2.9686,
+            6.4079,
+            11.5469,
+            12.1211,
+            3.2907
+          ],
+          "step:books": [
+            600,
+            1.1241,
+            3.773,
+            4.8508,
+            15.6936,
+            1.7738
+          ],
+          "step:greeks": [
+            600,
+            0.0036,
+            1.1165,
+            1.7239,
+            3.693,
+            0.3488
+          ],
+          "step:market": [
+            600,
+            1.4054,
+            1.8354,
+            2.5007,
+            3.7046,
+            1.4595
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0102,
+            0.0129,
+            0.018,
+            0.0726,
+            0.0107
+          ],
+          "avwap": [
+            100,
+            0.0805,
+            2.5469,
+            5.9765,
+            6.3319,
+            0.5532
+          ],
+          "quant view": [
+            100,
+            0.427,
+            3.4584,
+            4.4534,
+            6.051,
+            1.0767
+          ],
+          "conductor": [
+            600,
+            0.2309,
+            0.311,
+            0.4787,
+            8.0924,
+            0.2711
+          ],
+          "edge snapshot": [
+            100,
+            0.6347,
+            0.8611,
+            1.0876,
+            1.6543,
+            0.6716
+          ],
+          "ideas": [
+            600,
+            0.0019,
+            1.0383,
+            1.5859,
+            3.7767,
+            0.173
+          ],
+          "forward history": [
+            100,
+            0.3962,
+            0.5707,
+            1.4879,
+            2.0591,
+            0.4452
+          ],
+          "save books (shadow)": [
+            2,
+            1.4632,
+            6.5339,
+            6.5339,
+            6.5339,
+            3.9986
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            0.0122,
+            0.0155,
+            0.0689,
+            0.0689,
+            0.0141
+          ],
+          "all": [
+            600,
+            4.3347,
+            14.8907,
+            18.7962,
+            23.5295,
+            6.3018
+          ],
+          "Mcycles": [
+            600,
+            8.851,
+            29.0791,
+            33.6993,
+            47.9515,
+            12.6628
+          ],
+          "worst": [
+            {
+              "i": 384,
+              "ms": 23.529,
+              "parts": {
+                "step:one-hz": 12.12,
+                "avwap": 5.98,
+                "quant view": 4.45,
+                "step:books": 3.61,
+                "step:pre-books": 1.89
+              }
+            },
+            {
+              "i": 144,
+              "ms": 21.893,
+              "parts": {
+                "step:one-hz": 11.55,
+                "avwap": 6.33,
+                "quant view": 3.71,
+                "step:books": 3.25,
+                "step:pre-books": 1.79
+              }
+            },
+            {
+              "i": 402,
+              "ms": 21.747,
+              "parts": {
+                "step:one-hz": 7.96,
+                "quant view": 6.05,
+                "step:books": 4.33,
+                "step:pre-books": 2.7,
+                "step:market": 1.97
+              }
+            }
+          ]
+        }
+      ],
+      "improved": {
+        "step:books": {
+          "n": 600,
+          "faster": 516,
+          "median_change_ms": -0.0939
+        },
+        "step:one-hz": {
+          "n": 100,
+          "faster": 82,
+          "median_change_ms": -0.34975
+        },
+        "quant view": {
+          "n": 100,
+          "faster": 58,
+          "median_change_ms": -0.0086
+        },
+        "step:market": {
+          "n": 600,
+          "faster": 324,
+          "median_change_ms": -0.00875
+        },
+        "step:pressure-gex": {
+          "n": 600,
+          "faster": 497,
+          "median_change_ms": -0.0009
+        }
+      },
+      "unchanged": [
+        "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "1463287692e93b8dd9a44b3495750afd01d4b556cd9c916020002979d096bcce"
+      ],
+      "distinct": [
+        4,
+        100
+      ],
+      "raw_hashes": [
+        "34e9941b6c5f247efc2a10d6dd5dc17fc5db54b9549676d2f1aaae1abb33a9c4",
+        "da10826d5a30ce5f19c7e18ccab334b26f23dd3dd32572864cef5142852ff4f3"
+      ]
+    },
+    "cycle": {
+      "timing": [
+        {
+          "step:one-hz": [
+            100,
+            3.5448,
+            6.4142,
+            18.415,
+            19.5339,
+            3.8962
+          ],
+          "step:books": [
+            600,
+            1.1945,
+            5.6201,
+            7.8594,
+            16.2581,
+            2.2476
+          ],
+          "step:greeks": [
+            600,
+            0.0039,
+            1.7812,
+            2.6694,
+            3.7529,
+            0.561
+          ],
+          "step:market": [
+            600,
+            1.4355,
+            1.9962,
+            3.2902,
+            5.9164,
+            1.5253
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0601,
+            12.7486,
+            14.9217,
+            19.3925,
+            2.1091
+          ],
+          "avwap": [
+            100,
+            0.1179,
+            1.3217,
+            11.8066,
+            12.7822,
+            0.6944
+          ],
+          "quant view": [
+            100,
+            0.4072,
+            2.2241,
+            4.6431,
+            4.6912,
+            1.0753
+          ],
+          "conductor": [
+            600,
+            0.2315,
+            0.3276,
+            0.5621,
+            6.8717,
+            0.2693
+          ],
+          "edge snapshot": [
+            100,
+            0.9555,
+            1.2867,
+            2.6762,
+            2.8436,
+            1.0488
+          ],
+          "ideas": [
+            600,
+            0.0018,
+            1.5063,
+            2.7797,
+            4.1441,
+            0.2537
+          ],
+          "forward history": [
+            100,
+            0.4113,
+            0.5401,
+            0.8228,
+            1.5677,
+            0.4375
+          ],
+          "save books (shadow)": [
+            2,
+            1.1303,
+            5.2379,
+            5.2379,
+            5.2379,
+            3.1841
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            12.2181,
+            17.9824,
+            19.3322,
+            19.3322,
+            13.0063
+          ],
+          "all": [
+            600,
+            5.4951,
+            31.9292,
+            37.4763,
+            48.2173,
+            10.4537
+          ],
+          "Mcycles": [
+            600,
+            11.1573,
+            62.828,
+            73.0431,
+            95.6571,
+            20.9509
+          ],
+          "worst": [
+            {
+              "i": 144,
+              "ms": 48.217,
+              "parts": {
+                "step:one-hz": 19.53,
+                "avwap": 12.78,
+                "step:pressure-gex": 11.57,
+                "step:books": 5.26,
+                "quant view": 4.64
+              }
+            },
+            {
+              "i": 384,
+              "ms": 46.94,
+              "parts": {
+                "step:one-hz": 18.41,
+                "avwap": 11.81,
+                "step:pressure-gex": 11.55,
+                "step:books": 5.14,
+                "quant view": 4.69
+              }
+            },
+            {
+              "i": 270,
+              "ms": 39.075,
+              "parts": {
+                "step:books": 10.62,
+                "step:pre-books": 6.17,
+                "step:one-hz": 5.28,
+                "step:post-books": 4.19,
+                "ideas": 4.14
+              }
+            }
+          ]
+        },
+        {
+          "step:one-hz": [
+            100,
+            2.9414,
+            4.8972,
+            16.6245,
+            19.138,
+            3.2041
+          ],
+          "step:books": [
+            600,
+            1.1384,
+            4.9806,
+            7.4663,
+            13.6435,
+            2.0385
+          ],
+          "step:greeks": [
+            600,
+            0.0037,
+            1.7679,
+            2.6066,
+            3.8084,
+            0.5526
+          ],
+          "step:market": [
+            600,
+            1.4429,
+            1.925,
+            3.0746,
+            9.7086,
+            1.5276
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0599,
+            2.1417,
+            2.7214,
+            3.6625,
+            0.4101
+          ],
+          "avwap": [
+            100,
+            0.1013,
+            2.087,
+            12.0706,
+            13.716,
+            0.681
+          ],
+          "quant view": [
+            100,
+            0.4055,
+            1.668,
+            2.9582,
+            3.8274,
+            0.8971
+          ],
+          "conductor": [
+            600,
+            0.2369,
+            0.3179,
+            0.5033,
+            7.9747,
+            0.2728
+          ],
+          "edge snapshot": [
+            100,
+            0.6109,
+            0.7535,
+            1.2779,
+            1.48,
+            0.6385
+          ],
+          "ideas": [
+            600,
+            0.0018,
+            1.3836,
+            1.8787,
+            4.4832,
+            0.2234
+          ],
+          "forward history": [
+            100,
+            0.3932,
+            0.5196,
+            0.6081,
+            0.9565,
+            0.4084
+          ],
+          "save books (shadow)": [
+            2,
+            1.2118,
+            5.5608,
+            5.5608,
+            5.5608,
+            3.3863
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            2.2639,
+            2.7246,
+            2.753,
+            2.753,
+            2.3343
+          ],
+          "all": [
+            600,
+            5.3862,
+            19.7517,
+            22.5906,
+            42.3,
+            8.2753
+          ],
+          "Mcycles": [
+            600,
+            10.9594,
+            39.0576,
+            45.5639,
+            88.6092,
+            16.6876
+          ],
+          "worst": [
+            {
+              "i": 270,
+              "ms": 42.3,
+              "parts": {
+                "step:books": 11.66,
+                "step:pre-books": 6.58,
+                "step:one-hz": 4.85,
+                "step:post-books": 4.54,
+                "ideas": 4.48
+              }
+            },
+            {
+              "i": 384,
+              "ms": 37.134,
+              "parts": {
+                "step:one-hz": 19.14,
+                "avwap": 13.72,
+                "step:books": 5.99,
+                "quant view": 3.83,
+                "step:pre-books": 3.15
+              }
+            },
+            {
+              "i": 144,
+              "ms": 33.054,
+              "parts": {
+                "step:one-hz": 16.62,
+                "avwap": 12.07,
+                "step:books": 3.98,
+                "step:pre-books": 3.16,
+                "quant view": 2.96
+              }
+            }
+          ]
+        }
+      ],
+      "improved": {
+        "step:books": {
+          "n": 600,
+          "faster": 484,
+          "median_change_ms": -0.06705
+        },
+        "step:one-hz": {
+          "n": 100,
+          "faster": 93,
+          "median_change_ms": -0.57145
+        },
+        "quant view": {
+          "n": 100,
+          "faster": 80,
+          "median_change_ms": -0.02985
+        },
+        "step:market": {
+          "n": 600,
+          "faster": 288,
+          "median_change_ms": 0.00625
+        },
+        "step:pressure-gex": {
+          "n": 600,
+          "faster": 356,
+          "median_change_ms": -0.0024
+        }
+      },
+      "unchanged": [
+        "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      ],
+      "distinct": [
+        4,
+        100
+      ],
+      "raw_hashes": [
+        "1a0767a0ae569ddc1b4fa43b309c7cadc45ecf78e32ed9d07c53794fb81b4899",
+        "628f51a010073d38b2573b5a5f1173a750fa03bab36b149d518f1c86f9c92656"
+      ]
+    },
+    "thread": {
+      "timing": [
+        {
+          "step:one-hz": [
+            100,
+            3.2163,
+            6.2045,
+            16.9007,
+            28.0325,
+            3.6869
+          ],
+          "step:books": [
+            600,
+            1.1448,
+            4.2502,
+            6.2442,
+            13.8403,
+            1.9421
+          ],
+          "step:greeks": [
+            600,
+            0.0034,
+            1.0467,
+            1.5333,
+            3.4497,
+            0.3306
+          ],
+          "step:market": [
+            600,
+            1.3458,
+            1.8793,
+            3.3147,
+            6.9996,
+            1.4382
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0104,
+            0.0132,
+            0.0187,
+            0.4388,
+            0.0116
+          ],
+          "avwap": [
+            100,
+            0.098,
+            1.2418,
+            10.7387,
+            25.8285,
+            0.7677
+          ],
+          "quant view": [
+            100,
+            0.3991,
+            1.9994,
+            4.3944,
+            5.797,
+            1.0537
+          ],
+          "conductor": [
+            600,
+            0.2229,
+            0.288,
+            0.5067,
+            10.4636,
+            0.2675
+          ],
+          "edge snapshot": [
+            100,
+            0.8885,
+            1.0729,
+            1.4328,
+            2.235,
+            0.9218
+          ],
+          "ideas": [
+            600,
+            0.0018,
+            1.0549,
+            1.9581,
+            3.0904,
+            0.1841
+          ],
+          "forward history": [
+            100,
+            0.3869,
+            0.5278,
+            0.9858,
+            1.5637,
+            0.411
+          ],
+          "save books (shadow)": [
+            2,
+            1.1354,
+            5.8193,
+            5.8193,
+            5.8193,
+            3.4773
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            0.0115,
+            0.0143,
+            0.0144,
+            0.0144,
+            0.0116
+          ],
+          "all": [
+            600,
+            4.3428,
+            16.0273,
+            18.6746,
+            39.349,
+            6.5202
+          ],
+          "Mcycles": [
+            600,
+            8.6389,
+            30.6356,
+            34.2917,
+            64.7467,
+            12.7379
+          ],
+          "worst": [
+            {
+              "i": 0,
+              "ms": 39.349,
+              "parts": {
+                "step:one-hz": 28.03,
+                "avwap": 25.83,
+                "agree view": 8.07,
+                "step:books": 3.35,
+                "step:ctx": 2.34
+              }
+            },
+            {
+              "i": 384,
+              "ms": 31.226,
+              "parts": {
+                "step:one-hz": 16.9,
+                "avwap": 10.74,
+                "step:books": 7.6,
+                "book:c20_8x": 4.45,
+                "quant view": 4.39
+              }
+            },
+            {
+              "i": 144,
+              "ms": 26.482,
+              "parts": {
+                "step:one-hz": 13.9,
+                "avwap": 8.19,
+                "step:books": 4.67,
+                "quant view": 3.66,
+                "step:pre-books": 2.09
+              }
+            }
+          ]
+        },
+        {
+          "step:one-hz": [
+            100,
+            2.7998,
+            5.7716,
+            15.3392,
+            23.8736,
+            3.3223
+          ],
+          "step:books": [
+            600,
+            1.1031,
+            3.9301,
+            6.551,
+            13.1024,
+            1.7795
+          ],
+          "step:greeks": [
+            600,
+            0.0034,
+            1.0384,
+            1.1387,
+            2.0528,
+            0.3195
+          ],
+          "step:market": [
+            600,
+            1.3464,
+            1.9905,
+            3.973,
+            15.9737,
+            1.466
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0102,
+            0.0129,
+            0.0466,
+            0.1109,
+            0.011
+          ],
+          "avwap": [
+            100,
+            0.101,
+            2.3756,
+            10.5783,
+            22.1005,
+            0.7832
+          ],
+          "quant view": [
+            100,
+            0.3866,
+            2.2167,
+            3.5658,
+            3.8408,
+            0.9429
+          ],
+          "conductor": [
+            600,
+            0.2233,
+            0.2823,
+            0.3785,
+            7.8166,
+            0.2601
+          ],
+          "edge snapshot": [
+            100,
+            0.5882,
+            0.7066,
+            1.9055,
+            3.8831,
+            0.651
+          ],
+          "ideas": [
+            600,
+            0.0018,
+            0.9993,
+            1.4029,
+            3.0632,
+            0.1618
+          ],
+          "forward history": [
+            100,
+            0.3835,
+            0.4777,
+            1.4865,
+            1.9054,
+            0.4245
+          ],
+          "save books (shadow)": [
+            2,
+            1.2888,
+            5.7018,
+            5.7018,
+            5.7018,
+            3.4953
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            0.0116,
+            0.0136,
+            0.0168,
+            0.0168,
+            0.0117
+          ],
+          "all": [
+            600,
+            4.2633,
+            15.0989,
+            18.2353,
+            35.5539,
+            6.3008
+          ],
+          "Mcycles": [
+            600,
+            8.5511,
+            28.2634,
+            32.3003,
+            56.1807,
+            12.1823
+          ],
+          "worst": [
+            {
+              "i": 0,
+              "ms": 35.554,
+              "parts": {
+                "step:one-hz": 23.87,
+                "avwap": 22.1,
+                "avwap:panels": 22.06,
+                "agree view": 7.13,
+                "step:books": 3.09
+              }
+            },
+            {
+              "i": 222,
+              "ms": 28.215,
+              "parts": {
+                "step:market": 15.97,
+                "step:one-hz": 4.44,
+                "step:books": 2.86,
+                "quant view": 1.57,
+                "step:pre-books": 1.56
+              }
+            },
+            {
+              "i": 144,
+              "ms": 26.135,
+              "parts": {
+                "step:one-hz": 15.34,
+                "avwap": 10.58,
+                "avwap:panels": 6.19,
+                "avwap:indicator": 3.79,
+                "step:books": 3.36
+              }
+            }
+          ]
+        }
+      ],
+      "improved": {
+        "step:books": {
+          "n": 600,
+          "faster": 458,
+          "median_change_ms": -0.05765
+        },
+        "step:one-hz": {
+          "n": 100,
+          "faster": 85,
+          "median_change_ms": -0.3882
+        },
+        "quant view": {
+          "n": 100,
+          "faster": 64,
+          "median_change_ms": -0.01965
+        },
+        "step:market": {
+          "n": 600,
+          "faster": 288,
+          "median_change_ms": 0.0071
+        },
+        "step:pressure-gex": {
+          "n": 600,
+          "faster": 341,
+          "median_change_ms": -0.0002
+        }
+      },
+      "unchanged": [
+        "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "1463287692e93b8dd9a44b3495750afd01d4b556cd9c916020002979d096bcce"
+      ],
+      "distinct": [
+        4,
+        100
+      ],
+      "raw_hashes": [
+        "dfafe17126c9fc179b414c6bd3c0e31cbce1b7fc05dc401bcaa72e72b40f469c",
+        "5ad9abd1630ebc034dd4aa41d99aa9ff311dcee6244da615c4f4f5969d018889"
+      ],
+      "reported": [
+        {
+          "one_hz": {
+            "n": 71,
+            "max_ms": 23.874,
+            "worst": {
+              "mkt": "10:00:24.009",
+              "tick_ms": 35.554,
+              "top_phase": "avwap",
+              "top_ms": 22.1,
+              "thread_ms": 0.0,
+              "parts_ms": {
+                "avwap:bars": 0.008,
+                "avwap:indicator": 0.023,
+                "avwap:panels": 22.061
+              }
+            },
+            "p95_ms": 5.799,
+            "p99_ms": 23.874
+          },
+          "run_books": {
+            "n": 424,
+            "max_ms": 13.102,
+            "worst": {
+              "mkt": "10:00:26.019",
+              "tick_ms": 17.216,
+              "top_phase": "save books (shadow)",
+              "top_ms": 5.702,
+              "thread_ms": 15.625
+            },
+            "p95_ms": 4.128,
+            "p99_ms": 6.551
+          },
+          "run_books_with_save": {
+            "n": 2,
+            "max_ms": 13.102,
+            "worst": {
+              "mkt": "10:00:26.019",
+              "tick_ms": 17.216,
+              "top_phase": "save books (shadow)",
+              "top_ms": 5.702,
+              "thread_ms": 15.625
+            },
+            "p95_ms": 13.102,
+            "p99_ms": 13.102
+          },
+          "run_books_without_save": {
+            "n": 422,
+            "max_ms": 9.084,
+            "worst": {
+              "mkt": "10:01:20.279",
+              "tick_ms": 11.843,
+              "top_phase": "conductor",
+              "top_ms": 7.817,
+              "thread_ms": 0.0
+            },
+            "p95_ms": 3.862,
+            "p99_ms": 6.193
+          },
+          "book_save": {
+            "n": 2,
+            "max_ms": 5.702,
+            "worst": {
+              "mkt": "10:00:26.019",
+              "tick_ms": 17.216,
+              "top_phase": "save books (shadow)",
+              "top_ms": 5.702
+            },
+            "p95_ms": 5.702,
+            "p99_ms": 5.702
+          }
+        },
+        {
+          "one_hz": {
+            "n": 29,
+            "max_ms": 5.951,
+            "worst": {
+              "mkt": "10:02:12.729",
+              "tick_ms": 18.235,
+              "top_phase": "avwap",
+              "top_ms": 2.637,
+              "thread_ms": 0.0,
+              "parts_ms": {
+                "avwap:bars": 0.007,
+                "avwap:indicator": 0.027,
+                "avwap:panels": 2.595
+              }
+            },
+            "p95_ms": 5.772,
+            "p99_ms": 5.951
+          },
+          "run_books": {
+            "n": 176,
+            "max_ms": 9.458,
+            "worst": {
+              "mkt": "10:02:49.069",
+              "tick_ms": 14.372,
+              "top_phase": "voice",
+              "top_ms": 4.766,
+              "thread_ms": 0.0
+            },
+            "p95_ms": 3.86,
+            "p99_ms": 8.555
+          },
+          "run_books_with_save": {
+            "n": 0,
+            "max_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "worst": null
+          },
+          "run_books_without_save": {
+            "n": 176,
+            "max_ms": 9.458,
+            "worst": {
+              "mkt": "10:02:49.069",
+              "tick_ms": 14.372,
+              "top_phase": "voice",
+              "top_ms": 4.766,
+              "thread_ms": 0.0
+            },
+            "p95_ms": 3.86,
+            "p99_ms": 8.555
+          },
+          "book_save": {
+            "n": 0,
+            "max_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "worst": null
+          }
+        }
+      ],
+      "avwap_detail": [
+        {
+          "index": 0,
+          "avwap:bars": 0.0081,
+          "avwap:indicator": 0.0227,
+          "avwap:panels": 22.0608,
+          "avwap": 22.1005
+        },
+        {
+          "index": 144,
+          "avwap:bars": 0.5809,
+          "avwap:indicator": 3.7944,
+          "avwap:panels": 6.1913,
+          "avwap": 10.5783
+        },
+        {
+          "index": 384,
+          "avwap:bars": 0.1254,
+          "avwap:indicator": 1.1879,
+          "avwap:panels": 7.8211,
+          "avwap": 9.142
+        },
+        {
+          "index": 72,
+          "avwap:bars": 0.0074,
+          "avwap:indicator": 0.0262,
+          "avwap:panels": 3.14,
+          "avwap": 3.1817
+        }
+      ]
+    },
+    "active": {
+      "timing": [
+        {
+          "step:one-hz": [
+            100,
+            3.503,
+            7.1295,
+            26.0015,
+            40.638,
+            4.2715
+          ],
+          "step:books": [
+            600,
+            1.2074,
+            5.5791,
+            8.1321,
+            15.2231,
+            2.2566
+          ],
+          "step:greeks": [
+            600,
+            0.0039,
+            1.787,
+            2.148,
+            3.8359,
+            0.5531
+          ],
+          "step:market": [
+            600,
+            1.4349,
+            2.1585,
+            3.3596,
+            8.8329,
+            1.5504
+          ],
+          "step:pressure-gex": [
+            600,
+            0.0606,
+            12.4219,
+            14.2079,
+            15.4995,
+            2.0544
+          ],
+          "avwap": [
+            100,
+            0.1088,
+            1.2897,
+            19.1653,
+            37.8752,
+            1.0619
+          ],
+          "quant view": [
+            100,
+            0.4231,
+            2.3637,
+            4.6818,
+            4.724,
+            1.1009
+          ],
+          "conductor": [
+            600,
+            0.2307,
+            0.2979,
+            0.5925,
+            6.8487,
+            0.2687
+          ],
+          "edge snapshot": [
+            100,
+            0.945,
+            1.5035,
+            2.29,
+            2.8624,
+            1.0257
+          ],
+          "ideas": [
+            600,
+            0.0018,
+            1.5378,
+            2.2709,
+            4.5623,
+            0.2492
+          ],
+          "forward history": [
+            100,
+            0.3973,
+            0.5411,
+            0.9702,
+            1.6719,
+            0.4324
+          ],
+          "save books (shadow)": [
+            2,
+            1.138,
+            5.7381,
+            5.7381,
+            5.7381,
+            3.438
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            12.2377,
+            15.4745,
+            15.4995,
+            15.4995,
+            12.7274
+          ],
+          "all": [
+            600,
+            5.546,
+            32.4532,
+            38.0842,
+            70.0288,
+            10.5398
+          ],
+          "Mcycles": [
+            600,
+            11.0774,
+            62.9507,
+            74.1937,
+            112.9523,
+            20.8734
+          ],
+          "worst": [
+            {
+              "i": 0,
+              "ms": 70.029,
+              "parts": {
+                "step:one-hz": 40.64,
+                "avwap": 37.88,
+                "step:pressure-gex": 13.01,
+                "agree view": 11.46,
+                "step:books": 5.24
+              }
+            },
+            {
+              "i": 384,
+              "ms": 56.081,
+              "parts": {
+                "step:one-hz": 26.0,
+                "avwap": 19.17,
+                "step:pressure-gex": 11.06,
+                "step:books": 8.78,
+                "book:c20_8x": 5.15
+              }
+            },
+            {
+              "i": 144,
+              "ms": 48.007,
+              "parts": {
+                "step:one-hz": 20.61,
+                "avwap": 15.19,
+                "step:pressure-gex": 10.6,
+                "step:books": 5.14,
+                "quant view": 3.49
+              }
+            }
+          ]
+        },
+        {
+          "step:one-hz": [
+            100,
+            2.9739,
+            6.1655,
+            20.0493,
+            37.0999,
+            3.6759
+          ],
+          "step:books": [
+            600,
+            1.1434,
+            4.7349,
+            6.5974,
+            15.8082,
+            2.0074
+          ],
+          "step:greeks": [
+            600,
+            0.0038,
+            1.7707,
+            2.0296,
+            3.1031,
+            0.5442
+          ],
+          "step:market": [
+            600,
+            1.4466,
+            1.9746,
+            3.2542,
+            4.6066,
+            1.5341
+          ],
+          "step:pressure-gex": [
+            600,
+            0.06,
+            2.1123,
+            2.558,
+            3.9619,
+            0.4067
+          ],
+          "avwap": [
+            100,
+            0.1039,
+            2.3835,
+            14.4282,
+            35.0097,
+            1.0069
+          ],
+          "quant view": [
+            100,
+            0.3965,
+            1.9885,
+            3.836,
+            4.2056,
+            0.939
+          ],
+          "conductor": [
+            600,
+            0.2311,
+            0.3054,
+            0.5806,
+            7.8303,
+            0.2676
+          ],
+          "edge snapshot": [
+            100,
+            0.625,
+            0.8542,
+            1.216,
+            1.4071,
+            0.6523
+          ],
+          "ideas": [
+            600,
+            0.0019,
+            1.3133,
+            2.0042,
+            4.0319,
+            0.2237
+          ],
+          "forward history": [
+            100,
+            0.3927,
+            0.5555,
+            1.5378,
+            1.856,
+            0.4355
+          ],
+          "save books (shadow)": [
+            2,
+            1.1974,
+            6.1581,
+            6.1581,
+            6.1581,
+            3.6777
+          ],
+          "save books (trade)": [],
+          "save exit state": [],
+          "pressure_rebuild_subset": [
+            25,
+            2.2703,
+            2.6533,
+            2.8696,
+            2.8696,
+            2.3058
+          ],
+          "all": [
+            600,
+            5.4914,
+            19.9465,
+            24.5504,
+            55.4075,
+            8.374
+          ],
+          "Mcycles": [
+            600,
+            10.9881,
+            39.895,
+            47.5208,
+            82.3184,
+            16.7546
+          ],
+          "worst": [
+            {
+              "i": 0,
+              "ms": 55.407,
+              "parts": {
+                "step:one-hz": 37.1,
+                "avwap": 35.01,
+                "avwap:panels": 34.95,
+                "agree view": 9.12,
+                "step:books": 4.12
+              }
+            },
+            {
+              "i": 384,
+              "ms": 35.834,
+              "parts": {
+                "step:one-hz": 20.05,
+                "avwap": 13.87,
+                "avwap:panels": 12.28,
+                "quant view": 4.21,
+                "step:books": 4.17
+              }
+            },
+            {
+              "i": 144,
+              "ms": 35.207,
+              "parts": {
+                "step:one-hz": 19.09,
+                "avwap": 14.43,
+                "avwap:panels": 11.99,
+                "step:books": 4.08,
+                "quant view": 2.94
+              }
+            }
+          ]
+        }
+      ],
+      "improved": {
+        "step:books": {
+          "n": 600,
+          "faster": 480,
+          "median_change_ms": -0.07425
+        },
+        "step:one-hz": {
+          "n": 100,
+          "faster": 88,
+          "median_change_ms": -0.47205
+        },
+        "quant view": {
+          "n": 100,
+          "faster": 84,
+          "median_change_ms": -0.03485
+        },
+        "step:market": {
+          "n": 600,
+          "faster": 307,
+          "median_change_ms": -0.00565
+        },
+        "step:pressure-gex": {
+          "n": 600,
+          "faster": 346,
+          "median_change_ms": -0.0024
+        }
+      },
+      "unchanged": [
+        "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      ],
+      "distinct": [
+        4,
+        100
+      ],
+      "raw_hashes": [
+        "02af86b4f04d5e1460b4e9d310832abcb506892fbd94de0d8208ff06ca804e80",
+        "6ec4978a774151fc5a7c4cb7806269a73212cfa0c4474ba4c62f6f3a97894754"
+      ],
+      "reported": [
+        {
+          "one_hz": {
+            "n": 70,
+            "max_ms": 37.1,
+            "worst": {
+              "mkt": "10:00:24.009",
+              "tick_ms": 55.407,
+              "top_phase": "avwap",
+              "top_ms": 35.01,
+              "thread_ms": 31.25,
+              "parts_ms": {
+                "avwap:bars": 0.011,
+                "avwap:indicator": 0.035,
+                "avwap:panels": 34.953
+              }
+            },
+            "p95_ms": 6.278,
+            "p99_ms": 37.1
+          },
+          "run_books": {
+            "n": 415,
+            "max_ms": 15.808,
+            "worst": {
+              "mkt": "10:00:26.019",
+              "tick_ms": 21.203,
+              "top_phase": "save books (shadow)",
+              "top_ms": 6.158,
+              "thread_ms": 15.625
+            },
+            "p95_ms": 4.714,
+            "p99_ms": 5.798
+          },
+          "run_books_with_save": {
+            "n": 2,
+            "max_ms": 15.808,
+            "worst": {
+              "mkt": "10:00:26.019",
+              "tick_ms": 21.203,
+              "top_phase": "save books (shadow)",
+              "top_ms": 6.158,
+              "thread_ms": 15.625
+            },
+            "p95_ms": 15.808,
+            "p99_ms": 15.808
+          },
+          "run_books_without_save": {
+            "n": 413,
+            "max_ms": 8.131,
+            "worst": {
+              "mkt": "10:01:20.279",
+              "tick_ms": 11.197,
+              "top_phase": "conductor",
+              "top_ms": 6.448,
+              "thread_ms": 0.0
+            },
+            "p95_ms": 4.7,
+            "p99_ms": 5.188
+          },
+          "book_save": {
+            "n": 2,
+            "max_ms": 6.158,
+            "worst": {
+              "mkt": "10:00:26.019",
+              "tick_ms": 21.203,
+              "top_phase": "save books (shadow)",
+              "top_ms": 6.158
+            },
+            "p95_ms": 6.158,
+            "p99_ms": 6.158
+          }
+        },
+        {
+          "one_hz": {
+            "n": 30,
+            "max_ms": 6.293,
+            "worst": {
+              "mkt": "10:02:39.909",
+              "tick_ms": 34.783,
+              "top_phase": "quant view",
+              "top_ms": 2.953,
+              "thread_ms": 0.0
+            },
+            "p95_ms": 6.166,
+            "p99_ms": 6.293
+          },
+          "run_books": {
+            "n": 185,
+            "max_ms": 9.191,
+            "worst": {
+              "mkt": "10:02:20.379",
+              "tick_ms": 13.079,
+              "top_phase": "conductor",
+              "top_ms": 7.83,
+              "thread_ms": 15.625
+            },
+            "p95_ms": 5.239,
+            "p99_ms": 8.702
+          },
+          "run_books_with_save": {
+            "n": 0,
+            "max_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "worst": null
+          },
+          "run_books_without_save": {
+            "n": 185,
+            "max_ms": 9.191,
+            "worst": {
+              "mkt": "10:02:20.379",
+              "tick_ms": 13.079,
+              "top_phase": "conductor",
+              "top_ms": 7.83,
+              "thread_ms": 15.625
+            },
+            "p95_ms": 5.239,
+            "p99_ms": 8.702
+          },
+          "book_save": {
+            "n": 0,
+            "max_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "worst": null
+          }
+        }
+      ],
+      "avwap_detail": [
+        {
+          "index": 0,
+          "avwap:bars": 0.0112,
+          "avwap:indicator": 0.0352,
+          "avwap:panels": 34.9527,
+          "avwap": 35.0097
+        },
+        {
+          "index": 144,
+          "avwap:bars": 0.5345,
+          "avwap:indicator": 1.8886,
+          "avwap:panels": 11.9889,
+          "avwap": 14.4282
+        },
+        {
+          "index": 384,
+          "avwap:bars": 0.1469,
+          "avwap:indicator": 1.4384,
+          "avwap:panels": 12.2797,
+          "avwap": 13.8731
+        },
+        {
+          "index": 504,
+          "avwap:bars": 0.0081,
+          "avwap:indicator": 0.0273,
+          "avwap:panels": 3.027,
+          "avwap": 3.0704
+        }
+      ]
+    }
+  },
+  "serial": {
+    "before": {
+      "step:one-hz": [
+        200,
+        3.4652,
+        7.1029,
+        19.2607,
+        20.9509,
+        3.8452
+      ],
+      "step:books": [
+        1200,
+        1.1682,
+        5.496,
+        8.1853,
+        16.5096,
+        2.2153
+      ],
+      "step:greeks": [
+        1200,
+        0.0036,
+        1.8537,
+        2.8494,
+        4.9455,
+        0.5602
+      ],
+      "step:market": [
+        1200,
+        1.3715,
+        2.1542,
+        3.652,
+        18.4531,
+        1.5299
+      ],
+      "step:pressure-gex": [
+        1200,
+        0.0597,
+        12.6974,
+        14.5395,
+        26.6827,
+        2.1139
+      ],
+      "avwap": [
+        200,
+        0.1011,
+        1.4289,
+        12.2061,
+        13.8549,
+        0.6611
+      ],
+      "quant view": [
+        200,
+        0.3882,
+        2.4027,
+        4.5041,
+        5.5995,
+        1.0808
+      ],
+      "conductor": [
+        1200,
+        0.2224,
+        0.3541,
+        0.6944,
+        8.292,
+        0.2704
+      ],
+      "edge snapshot": [
+        200,
+        0.9285,
+        1.7561,
+        2.7693,
+        3.4339,
+        1.0283
+      ],
+      "ideas": [
+        1200,
+        0.0018,
+        1.5179,
+        1.9337,
+        7.0401,
+        0.2409
+      ],
+      "forward history": [
+        200,
+        0.3881,
+        0.6021,
+        2.0769,
+        4.1703,
+        0.4496
+      ],
+      "save books (shadow)": [
+        4,
+        2.1678,
+        6.1527,
+        6.1527,
+        6.1527,
+        3.8031
+      ],
+      "save books (trade)": [],
+      "save exit state": [],
+      "pressure_rebuild_subset": [
+        50,
+        12.3984,
+        14.1075,
+        19.3376,
+        19.3376,
+        12.4524
+      ],
+      "all": [
+        1200,
+        5.536,
+        31.4592,
+        36.1908,
+        48.3255,
+        10.36
+      ],
+      "Mcycles": [
+        1200,
+        10.8523,
+        61.8358,
+        68.0902,
+        95.2189,
+        20.4369
+      ],
+      "worst": [
+        {
+          "i": 384,
+          "ms": 48.325,
+          "parts": {
+            "step:one-hz": 20.95,
+            "avwap": 13.85,
+            "step:pressure-gex": 10.65,
+            "step:pre-books": 5.35,
+            "quant view": 5.32
+          }
+        },
+        {
+          "i": 144,
+          "ms": 47.892,
+          "parts": {
+            "step:one-hz": 18.07,
+            "step:pressure-gex": 13.04,
+            "avwap": 12.21,
+            "step:books": 5.24,
+            "quant view": 3.54
+          }
+        },
+        {
+          "i": 144,
+          "ms": 47.191,
+          "parts": {
+            "step:one-hz": 19.84,
+            "avwap": 13.63,
+            "step:pressure-gex": 11.12,
+            "step:books": 5.39,
+            "quant view": 4.32
+          }
+        }
+      ]
+    },
+    "after": {
+      "step:one-hz": [
+        200,
+        3.0072,
+        6.5244,
+        17.8003,
+        29.4643,
+        3.5059
+      ],
+      "step:books": [
+        1200,
+        1.1316,
+        5.911,
+        8.2867,
+        17.8811,
+        2.2014
+      ],
+      "step:greeks": [
+        1200,
+        0.0041,
+        1.994,
+        3.164,
+        6.4174,
+        0.5935
+      ],
+      "step:market": [
+        1200,
+        1.422,
+        2.9207,
+        4.3536,
+        10.8301,
+        1.6481
+      ],
+      "step:pressure-gex": [
+        1200,
+        0.0599,
+        2.2881,
+        4.0744,
+        8.8676,
+        0.4708
+      ],
+      "avwap": [
+        200,
+        0.1078,
+        1.4915,
+        12.0137,
+        19.1014,
+        0.6898
+      ],
+      "quant view": [
+        200,
+        0.4157,
+        2.7582,
+        4.3837,
+        7.4872,
+        1.0225
+      ],
+      "conductor": [
+        1200,
+        0.228,
+        0.4294,
+        1.3211,
+        12.7249,
+        0.2978
+      ],
+      "edge snapshot": [
+        200,
+        0.6175,
+        1.0414,
+        2.1144,
+        3.4049,
+        0.695
+      ],
+      "ideas": [
+        1200,
+        0.0018,
+        1.5001,
+        2.7149,
+        4.6864,
+        0.2455
+      ],
+      "forward history": [
+        200,
+        0.3922,
+        0.6571,
+        1.1106,
+        1.606,
+        0.4354
+      ],
+      "save books (shadow)": [
+        4,
+        3.2607,
+        9.015,
+        9.015,
+        9.015,
+        4.783
+      ],
+      "save books (trade)": [],
+      "save exit state": [],
+      "pressure_rebuild_subset": [
+        50,
+        2.264,
+        5.16,
+        6.0195,
+        6.0195,
+        2.6311
+      ],
+      "all": [
+        1200,
+        6.17,
+        21.472,
+        27.0931,
+        65.7673,
+        9.0075
+      ],
+      "Mcycles": [
+        1200,
+        10.812,
+        39.5286,
+        49.5194,
+        122.8928,
+        16.8307
+      ],
+      "worst": [
+        {
+          "i": 384,
+          "ms": 65.767,
+          "parts": {
+            "step:one-hz": 29.46,
+            "avwap": 19.1,
+            "step:books": 11.17,
+            "quant view": 7.49,
+            "step:pre-books": 6.85
+          }
+        },
+        {
+          "i": 528,
+          "ms": 52.97,
+          "parts": {
+            "step:books": 11.69,
+            "step:one-hz": 7.73,
+            "step:greeks": 6.42,
+            "step:pre-books": 5.91,
+            "book:c20_8x": 5.34
+          }
+        },
+        {
+          "i": 522,
+          "ms": 48.116,
+          "parts": {
+            "step:books": 10.79,
+            "step:pre-books": 8.44,
+            "step:one-hz": 8.01,
+            "step:ctx": 4.19,
+            "step:market": 4.13
+          }
+        }
+      ]
+    },
+    "runs": {
+      "wide0": {
+        "step:books": [
+          600,
+          1.1789,
+          5.6506,
+          8.4245,
+          16.5096
+        ],
+        "step:one-hz": [
+          100,
+          3.4155,
+          7.0537,
+          19.2607,
+          19.8403
+        ],
+        "quant view": [
+          100,
+          0.3827,
+          2.4027,
+          4.5041,
+          5.5995
+        ],
+        "avwap": [
+          100,
+          0.1072,
+          1.2157,
+          11.6452,
+          13.6317
+        ],
+        "ideas": [
+          600,
+          0.0018,
+          1.5747,
+          1.9337,
+          3.3816
+        ],
+        "edge snapshot": [
+          100,
+          0.9282,
+          1.4048,
+          3.0235,
+          3.4339
+        ],
+        "forward history": [
+          100,
+          0.3924,
+          0.5799,
+          2.0769,
+          2.142
+        ],
+        "step:pre-books": [
+          600,
+          0.2743,
+          3.0883,
+          4.0381,
+          7.1701
+        ],
+        "conductor": [
+          600,
+          0.2261,
+          0.3699,
+          0.5317,
+          8.292
+        ],
+        "step:pressure-gex": [
+          600,
+          0.0606,
+          12.6949,
+          14.5395,
+          26.6827
+        ],
+        "save books (trade)": [],
+        "step:market": [
+          600,
+          1.3817,
+          2.1299,
+          3.3221,
+          18.4531
+        ],
+        "step": [
+          600,
+          5.5404,
+          31.8248,
+          36.2847,
+          47.1912
+        ],
+        "gc": 10,
+        "books": 166,
+        "frames": "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "indicators": "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      },
+      "wide2": {
+        "step:books": [
+          600,
+          1.1566,
+          5.1347,
+          8.0621,
+          16.2071
+        ],
+        "step:one-hz": [
+          100,
+          3.4928,
+          7.1029,
+          18.0686,
+          20.9509
+        ],
+        "quant view": [
+          100,
+          0.3973,
+          2.2399,
+          3.5411,
+          5.3232
+        ],
+        "avwap": [
+          100,
+          0.0969,
+          2.1265,
+          12.2061,
+          13.8549
+        ],
+        "ideas": [
+          600,
+          0.0017,
+          1.3937,
+          1.8549,
+          7.0401
+        ],
+        "edge snapshot": [
+          100,
+          0.931,
+          1.7582,
+          2.6534,
+          2.7693
+        ],
+        "forward history": [
+          100,
+          0.3836,
+          0.6411,
+          0.9765,
+          4.1703
+        ],
+        "step:pre-books": [
+          600,
+          0.2042,
+          2.9847,
+          4.7521,
+          8.4549
+        ],
+        "conductor": [
+          600,
+          0.2178,
+          0.3191,
+          1.3194,
+          7.6844
+        ],
+        "step:pressure-gex": [
+          600,
+          0.0583,
+          12.6974,
+          14.4422,
+          19.8922
+        ],
+        "save books (trade)": [],
+        "step:market": [
+          600,
+          1.3487,
+          2.1542,
+          4.2945,
+          8.2285
+        ],
+        "step": [
+          600,
+          5.5198,
+          30.6774,
+          35.517,
+          48.3255
+        ],
+        "gc": 10,
+        "books": 166,
+        "frames": "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "indicators": "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      },
+      "wide1": {
+        "step:books": [
+          600,
+          1.1471,
+          6.2394,
+          9.4336,
+          17.8811
+        ],
+        "step:one-hz": [
+          100,
+          2.9698,
+          7.1802,
+          17.8003,
+          19.4111
+        ],
+        "quant view": [
+          100,
+          0.4209,
+          2.9755,
+          4.0846,
+          4.5073
+        ],
+        "avwap": [
+          100,
+          0.1063,
+          1.497,
+          12.0137,
+          14.5005
+        ],
+        "ideas": [
+          600,
+          0.0018,
+          1.5221,
+          2.5599,
+          3.7013
+        ],
+        "edge snapshot": [
+          100,
+          0.6253,
+          1.1638,
+          1.8553,
+          2.1829
+        ],
+        "forward history": [
+          100,
+          0.3946,
+          0.6571,
+          1.0333,
+          1.2034
+        ],
+        "step:pre-books": [
+          600,
+          0.2886,
+          2.9618,
+          5.4103,
+          8.4448
+        ],
+        "conductor": [
+          600,
+          0.2321,
+          0.4432,
+          1.139,
+          12.7249
+        ],
+        "step:pressure-gex": [
+          600,
+          0.0606,
+          2.2862,
+          3.6851,
+          8.8676
+        ],
+        "save books (trade)": [],
+        "step:market": [
+          600,
+          1.452,
+          3.2444,
+          4.6613,
+          10.8301
+        ],
+        "step": [
+          600,
+          6.3366,
+          22.1531,
+          27.6972,
+          52.9703
+        ],
+        "gc": 10,
+        "books": 166,
+        "frames": "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "indicators": "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      },
+      "wide3": {
+        "step:books": [
+          600,
+          1.0992,
+          5.5421,
+          7.3416,
+          14.669
+        ],
+        "step:one-hz": [
+          100,
+          3.021,
+          6.4285,
+          17.5272,
+          29.4643
+        ],
+        "quant view": [
+          100,
+          0.4011,
+          2.4029,
+          4.3837,
+          7.4872
+        ],
+        "avwap": [
+          100,
+          0.1078,
+          1.4627,
+          10.7496,
+          19.1014
+        ],
+        "ideas": [
+          600,
+          0.0018,
+          1.4783,
+          2.7149,
+          4.6864
+        ],
+        "edge snapshot": [
+          100,
+          0.6087,
+          0.8784,
+          2.1144,
+          3.4049
+        ],
+        "forward history": [
+          100,
+          0.3886,
+          0.6365,
+          1.1106,
+          1.606
+        ],
+        "step:pre-books": [
+          600,
+          0.2771,
+          2.9238,
+          4.4022,
+          6.8473
+        ],
+        "conductor": [
+          600,
+          0.2239,
+          0.3773,
+          1.4511,
+          9.1204
+        ],
+        "step:pressure-gex": [
+          600,
+          0.0592,
+          2.3008,
+          4.5964,
+          7.9119
+        ],
+        "save books (trade)": [],
+        "step:market": [
+          600,
+          1.3947,
+          2.6055,
+          4.0577,
+          4.8741
+        ],
+        "step": [
+          600,
+          5.9865,
+          20.7919,
+          25.3126,
+          65.7673
+        ],
+        "gc": 10,
+        "books": 166,
+        "frames": "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "indicators": "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      },
+      "cycleA": {
+        "step:books": [
+          600,
+          1.1945,
+          5.6201,
+          7.8594,
+          16.2581
+        ],
+        "step:one-hz": [
+          100,
+          3.5448,
+          6.4142,
+          18.415,
+          19.5339
+        ],
+        "quant view": [
+          100,
+          0.4072,
+          2.2241,
+          4.6431,
+          4.6912
+        ],
+        "avwap": [
+          100,
+          0.1179,
+          1.3217,
+          11.8066,
+          12.7822
+        ],
+        "ideas": [
+          600,
+          0.0018,
+          1.5063,
+          2.7797,
+          4.1441
+        ],
+        "edge snapshot": [
+          100,
+          0.9555,
+          1.2867,
+          2.6762,
+          2.8436
+        ],
+        "forward history": [
+          100,
+          0.4113,
+          0.5401,
+          0.8228,
+          1.5677
+        ],
+        "step:pre-books": [
+          600,
+          0.2244,
+          3.0135,
+          3.7286,
+          6.1701
+        ],
+        "conductor": [
+          600,
+          0.2315,
+          0.3276,
+          0.5621,
+          6.8717
+        ],
+        "step:pressure-gex": [
+          600,
+          0.0601,
+          12.7486,
+          14.9217,
+          19.3925
+        ],
+        "save books (trade)": [],
+        "step:market": [
+          600,
+          1.4355,
+          1.9962,
+          3.2902,
+          5.9164
+        ],
+        "step": [
+          600,
+          5.4951,
+          31.9292,
+          37.4763,
+          48.2173
+        ],
+        "gc": 10,
+        "books": 166,
+        "frames": "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "indicators": "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      },
+      "cycleB": {
+        "step:books": [
+          600,
+          1.1384,
+          4.9806,
+          7.4663,
+          13.6435
+        ],
+        "step:one-hz": [
+          100,
+          2.9414,
+          4.8972,
+          16.6245,
+          19.138
+        ],
+        "quant view": [
+          100,
+          0.4055,
+          1.668,
+          2.9582,
+          3.8274
+        ],
+        "avwap": [
+          100,
+          0.1013,
+          2.087,
+          12.0706,
+          13.716
+        ],
+        "ideas": [
+          600,
+          0.0018,
+          1.3836,
+          1.8787,
+          4.4832
+        ],
+        "edge snapshot": [
+          100,
+          0.6109,
+          0.7535,
+          1.2779,
+          1.48
+        ],
+        "forward history": [
+          100,
+          0.3932,
+          0.5196,
+          0.6081,
+          0.9565
+        ],
+        "step:pre-books": [
+          600,
+          0.2347,
+          2.8456,
+          3.4044,
+          6.5787
+        ],
+        "conductor": [
+          600,
+          0.2369,
+          0.3179,
+          0.5033,
+          7.9747
+        ],
+        "step:pressure-gex": [
+          600,
+          0.0599,
+          2.1417,
+          2.7214,
+          3.6625
+        ],
+        "save books (trade)": [],
+        "step:market": [
+          600,
+          1.4429,
+          1.925,
+          3.0746,
+          9.7086
+        ],
+        "step": [
+          600,
+          5.3862,
+          19.7517,
+          22.5906,
+          42.3
+        ],
+        "gc": 10,
+        "books": 166,
+        "frames": "0e0553bc259ccd701504eb79457259ca317a9457883fff956986d3d75e0e65bf",
+        "indicators": "200274afd5cfc04e6ea5ab6f0e03a1a7298cd3866769970746577881635646f7"
+      }
+    }
+  },
+  "fields": [
+    "count",
+    "p50_ms",
+    "p95_ms",
+    "p99_ms",
+    "max_ms",
+    "mean_ms"
+  ],
+  "Mcycles_units": "millions",
+  "save_fields": [
+    "p50_ms",
+    "p95_ms",
+    "p99_ms",
+    "max_ms"
+  ],
+  "save": [
+    {
+      "books": 100,
+      "trades": 1500,
+      "rate": 0,
+      "cold": [
+        442.1189,
+        419.5415
+      ],
+      "warm": [
+        [
+          29.5372,
+          108.8518,
+          138.019,
+          138.019
+        ],
+        [
+          10.855,
+          41.2225,
+          41.4827,
+          41.4827
+        ]
+      ],
+      "matches": 23
+    },
+    {
+      "books": 100,
+      "trades": 1500,
+      "rate": 1,
+      "cold": [
+        466.6204,
+        426.8392
+      ],
+      "warm": [
+        [
+          66.8594,
+          108.5252,
+          112.8533,
+          112.8533
+        ],
+        [
+          43.379,
+          91.2221,
+          128.8431,
+          128.8431
+        ]
+      ],
+      "matches": 23
+    },
+    {
+      "books": 256,
+      "trades": 0,
+      "rate": 0,
+      "cold": [
+        72.7091,
+        87.744
+      ],
+      "warm": [
+        [
+          75.3108,
+          136.1184,
+          157.2857,
+          157.2857
+        ],
+        [
+          22.9431,
+          43.3635,
+          52.8157,
+          52.8157
+        ]
+      ],
+      "matches": 23
+    }
+  ],
+  "writer_fields": [
+    "p50_us",
+    "p95_us",
+    "p99_us",
+    "max_us"
+  ],
+  "writers": {
+    "rollover": [
+      [
+        108.4,
+        242.6,
+        456.7,
+        628.1
+      ],
+      [
+        19.4,
+        35.1,
+        165.7,
+        1169.0
+      ]
+    ],
+    "encoder": [
+      [
+        15911.2,
+        18863.6,
+        37269.4,
+        37269.4
+      ],
+      [
+        5620.6,
+        6682.8,
+        7433.5,
+        7433.5
+      ]
+    ],
+    "bytes": 242230
+  },
+  "arm_order": [
+    "original",
+    "updated"
+  ],
+  "interruptions": {
+    "final": {
+      "feed": {
+        "elapsed_s": 2.1887451999937184,
+        "accepted": 30000,
+        "backlog": 30000,
+        "errors": 0,
+        "drops": 0,
+        "ordered": 30000,
+        "final_backlog": 0
+      },
+      "writer": {
+        "pause_s": 2.200747800001409
+      },
+      "reader": {
+        "skipped_incomplete": 533,
+        "intermediate": 532,
+        "max_msgs_while_odd": 29993,
+        "recovered_seq": 4,
+        "torn_rows_during_polling": 0,
+        "final_torn": 0
+      }
+    },
+    "paced": {
+      "feed": {
+        "elapsed_s": 11.416592199995648,
+        "accepted": 30000,
+        "backlog": 30000,
+        "errors": 0,
+        "drops": 0,
+        "ordered": 30000,
+        "final_backlog": 0
+      },
+      "writer": {
+        "pause_s": 11.424881699960679
+      },
+      "reader": {
+        "skipped_incomplete": 3060,
+        "intermediate": 3055,
+        "max_msgs_while_odd": 30000,
+        "recovered_seq": 4,
+        "torn_rows_during_polling": 0,
+        "final_torn": 0
+      }
+    }
+  },
+  "harnesses": {
+    "additional.py": "c050840427f5af65294e52477660adf8853d444988500581bc4371ed27556cd6",
+    "analyze.py": "af20545b8cf71155508fe6d578ad0157a0e391abe34b510729c67817997b268c",
+    "bench.py": "745964d3e46b100fb572b27444f82bcd8bf2dd9d24c5e610218c95b7905321e3",
+    "breaks.py": "419e2852680869e85ce312faee64126c7ab0ab872add326465e05518502ae2e0",
+    "bridge.py": "0b1f4b4300d1a67369399d96afd0a3d318b0ddcbc7a2982ae5c914bdf27d9023",
+    "cleanup.py": "fef4300d93281f452783ae9874862605f65dad7544f8d1b1b93067138b0f562c",
+    "compare.py": "cdd4666ef17114502fd27fe47f926d855c35b975014238f95c949a79934d06b5",
+    "events.py": "5570ab341a5c98a1cd8cef5c93d44e8e9e4ecf4ba789eb15be1195ac7b1ba0be",
+    "evidence.py": "fc64ea9520d8378f64a987f4f0cacb7120500eb2fabdb1f84b3f892edd4d8050",
+    "finalize.py": "9ea3614b709c2f428e57577ecb72d5102d720cb09be84fb24ddde38d750cba41",
+    "foc.py": "bec1c68a546b357703f3fe6bba3bb9317c8f79a82798b47eb5bc71367e7c35af",
+    "idle.py": "3d0eac1d9ef226aac89962c8eb835a88aae1cabeb35c51fd06d5e3994ee1bb93",
+    "install.py": "9958e1ae438124a5340578094b747494a0a795dc8a71cc1631b01f12e180d90f",
+    "isolate.py": "f21645cac968cf4484a8af98bb1ae82a8970f3e16a2cacc14e81190ee36eeafa",
+    "job.py": "1ff4e4ea7f4d4add9856995ffd49adce61d4b81ccf15c69aee89a405730f1174",
+    "measure.py": "9d7a5abe7f24ec6d522b6f4a9120a68caa8cfebb14af6f2ccad75aadd1fd8342",
+    "merge.py": "ab1433835bbb6e9edc159f07b0e0a83c4eb0ad9f0e9bc824fc32e0e811436413",
+    "pair.py": "9986837d4aa0df14d444c276d28a2a7b669dad965f88d2d9f3949e17311ab1a1",
+    "perfcheck.py": "6752c2858f0f443c4fa0c8494fba0579fc30fd64ceb5b4a4a0b20562c4f07f89",
+    "readback.py": "1de42e4de5aa541caf957faef4c921d3c4a0503f6e670a89af6e12f87825f93c",
+    "savecase.py": "06d3556086e529d1a0eb4e2721dcd579fb8a9c64ba7fa8e3cdea128d91b87e95",
+    "savetest.py": "e457a5894622acd6d0868597a8fcb3afe091ca7db3b0dc2b31adc36b743cdae3",
+    "spotprofile.py": "5b3d0d906c5cd20358a4529d4900d0c65c7cd0136e3e021440cbc96bdbb8d620",
+    "stress.py": "68c3efd4192616dc42da06484a1aa68562005ac290ec7cfd5e92c381518213fa",
+    "threads.py": "974ad2ed243531ad0674a794a7928706b56151184e787e9b6fcc2e78ef898883",
+    "writers.py": "0be947c5c68cce5ec063ea0dc841ed609fe732ef5e45ba9e3fca6595e570a40f"
+  },
+  "agent_notes": {
+    "a1": "4d11ef4d6213feb11bd33f7f0a966f06aa4a64a9f07325c05ba8305026ce23f7",
+    "a2": "46bb750d0b80b990a66c87576a1990f4d1cff3beb46c24132804638a8d1b3c84",
+    "a3": "3ce52630cad1c817f8fde7ef98ec96aef7c8bb709e3371e068cfb15ca4a4cb8e",
+    "a4": "e4fc72d74a2337d5059b280fdfa0142abd147a4c81df425dbea3d37b261492f9",
+    "a5": "cc03a161d393b3b562608ef570723cf23d1e558f26e94c8e1d0f5a1f688b550f",
+    "a6": "761b7f0eb61facd6b414d7bef80439299379004ad5c76802416ae6b0da388796",
+    "a7": "050718431739c673bc20389b213702d417a54c78a12de87709b3c6f8279d5436",
+    "a8": "12cb1143cd91564299ea0a5b418b43fc04ca5c186359faaaebe0fb6aa51d69b8",
+    "a9": "92b0abae8d4b4bed28bd41d5003719f9802abbe78249ddc55986db27ede431d0",
+    "a10": "9324f1c0438dcf40fdbc7e94718dba78e0d7aab45ef4a2075ddd7a1de066cffc",
+    "a11": "b47270da3928371f09fb7e121a82d59add77c39638e745f3924281972d5b1029",
+    "a12": "458d8963d0d91a87347f619b63cdc3c5ce308b347a14335fa829f6000b199f41"
+  }
+}

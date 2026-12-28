@@ -61,7 +61,6 @@ class _YMixin:
             return
         A = int(Y["IV_AVG"])
         nK = len(D.K)
-        ks = np.unique(D.K) if nK else None
         is_live = hasattr(D, "fwd_fresh")
         cache = None
         if is_live:
@@ -79,6 +78,9 @@ class _YMixin:
                 ent = {"nK": nK, "iv": D.iv, "raw": self._y_raw, "avg": self._y_avg, "last": -1}
                 cache[self.IV_SCALE] = ent
 
+        # Once a sibling has populated this live second the cache returns
+        # above. Only the book doing the calculation needs the sorted strikes.
+        ks = np.unique(D.K) if nK else None
         refs = np.where(np.isfinite(D.fwd[r0:i + 1]), D.fwd[r0:i + 1], D.spot[r0:i + 1])
         fin_idx = np.flatnonzero(np.isfinite(refs)) if ks is not None else np.empty(0, dtype=np.intp)
         if len(fin_idx):

@@ -1,0 +1,172 @@
+all books, best first by t; g = copy group
+apex_edge              lost   45 of   99 ( 45%) days 34 (losing  7) mean  +3.52% median  +1.80 se  0.95 t +3.70 since 10-28 g5
+edge_bracket_only      lost  141 of  247 ( 57%) days 39 (losing 16) mean  +1.47% median  -9.34 se  0.66 t +2.21 since 10-28 g1
+t28_tt8                lost  118 of  222 ( 53%) days 38 (losing 18) mean  +0.91% median  -1.22 se  0.53 t +1.73 since 10-29 g1
+t28_mh15               lost  130 of  228 ( 57%) days 38 (losing 21) mean  +0.75% median  -1.47 se  0.44 t +1.70 since 10-29 g1
+p05_adaptive           lost  756 of 1595 ( 47%) days 31 (losing 11) mean  +0.15% median  +0.16 se  0.09 t +1.64 since 11-11 g49
+spot_dc12_t12_r002     lost   86 of  139 ( 62%) days 16 (losing  6) mean  +1.50% median  -2.77 se  0.91 t +1.64 since 11-09 g1
+t28_fill               lost  326 of  568 ( 57%) days 38 (losing 14) mean  +0.57% median  -1.62 se  0.36 t +1.58 since 10-29 g11
+s01_ctl_cash           lost  106 of  241 ( 44%) days 29 (losing 12) mean  +0.38% median  +0.94 se  0.25 t +1.56 since 11-11 g53
+m2.0_s0.5_trend        lost   14 of   33 ( 42%) days 24 (losing 11) mean  +3.51% median  +1.24 se  2.38 t +1.48 since 10-21 g37
+n02_ctl_mr             lost 1062 of 2060 ( 52%) days 31 (losing 13) mean  +0.12% median  -0.27 se  0.09 t +1.42 since 11-11 g41
+lvl_trail_rx_be        lost  125 of  225 ( 56%) days 39 (losing 22) mean  +0.75% median  -1.54 se  0.53 t +1.42 since 10-28 g1
+t28_ivfall             lost   94 of  168 ( 56%) days 35 (losing 18) mean  +0.99% median  -1.88 se  0.74 t +1.35 since 10-29 g62
+edge_gate_trail        lost   53 of  101 ( 52%) days 34 (losing 18) mean  +1.29% median  -1.43 se  1.06 t +1.22 since 10-28 g5
+spot_orb45             lost   16 of   47 ( 34%) days 39 (losing 12) mean  +4.01% median  +7.94 se  3.34 t +1.20 since 10-23 g7
+lvl_trail_rx_c10       lost  129 of  226 ( 57%) days 39 (losing 22) mean  +0.66% median  -2.38 se  0.57 t +1.16 since 10-28 g1
+t28_nohigh             lost  124 of  213 ( 58%) days 38 (losing 22) mean  +0.88% median  -2.68 se  0.76 t +1.15 since 10-29 g1
+t28_req                lost  120 of  206 ( 58%) days 36 (losing 20) mean  +0.67% median  -2.66 se  0.59 t +1.14 since 10-29 g1
+lvl_trail_be           lost  139 of  244 ( 57%) days 39 (losing 23) mean  +0.68% median  -1.62 se  0.60 t +1.14 since 10-28 g1
+spot_pb45_r002         lost    5 of   25 ( 20%) days  7 (losing  2) mean  +3.70% median +10.08 se  3.32 t +1.12 since 11-09 g16
+t28_cheapK             lost  126 of  215 ( 59%) days 38 (losing 20) mean  +0.69% median  -2.55 se  0.62 t +1.10 since 10-29 g60
+t28_ts                 lost  133 of  226 ( 59%) days 38 (losing 20) mean  +0.62% median  -2.64 se  0.56 t +1.10 since 10-29 g1
+sq_expand              lost   32 of   59 ( 54%) days 24 (losing 14) mean  +2.73% median  -0.72 se  2.49 t +1.10 since 11-17 g58
+conductor_av           lost   32 of   66 ( 48%) days 14 (losing  6) mean  +3.14% median  +1.58 se  2.92 t +1.08 since 12-07 g10
+spot_ft_prem10         lost  632 of 1271 ( 50%) days 42 (losing 19) mean  +0.29% median  +1.51 se  0.27 t +1.06 since 10-23 g57
+t28_gap_ts             lost  133 of  225 ( 59%) days 38 (losing 20) mean  +0.56% median  -2.64 se  0.55 t +1.02 since 10-29 g1
+m2.5_s0.6              lost   20 of   39 ( 51%) days 22 (losing 12) mean  +2.01% median  -0.70 se  2.05 t +0.98 since 10-19 g4
+conductor_wp60         lost  121 of  220 ( 55%) days 28 (losing 14) mean  +0.69% median  -2.60 se  0.72 t +0.96 since 11-16 g3
+conductor_ts           lost  146 of  262 ( 56%) days 26 (losing 13) mean  +0.99% median  -2.20 se  1.03 t +0.95 since 11-17 g3
+orbfade                lost   10 of   22 ( 45%) days 22 (losing 10) mean  +2.86% median  +2.36 se  3.03 t +0.94 since 11-16 g45
+t28_cheap              lost  114 of  195 ( 58%) days 36 (losing 21) mean  +0.69% median  -2.79 se  0.75 t +0.93 since 10-29 g1
+p02_clock              lost  613 of 1227 ( 50%) days 31 (losing 12) mean  +0.11% median  +0.03 se  0.12 t +0.92 since 11-11 g46
+conductor_cxe          lost   24 of   47 ( 51%) days  7 (losing  3) mean  +1.29% median  -1.75 se  1.41 t +0.92 since 12-16 g3
+c20_9y                 lost   97 of  175 ( 55%) days 32 (losing 16) mean  +1.58% median  -2.93 se  1.73 t +0.92 since 11-05 g2
+fade_switch_r002       lost  515 of 1028 ( 50%) days 32 (losing 17) mean  +0.22% median  -0.04 se  0.24 t +0.91 since 11-09 g32
+lvl_trail_rx           lost  130 of  225 ( 58%) days 39 (losing 22) mean  +0.50% median  -2.47 se  0.56 t +0.90 since 10-28 g1
+t28_d46_fill           lost  337 of  573 ( 59%) days 38 (losing 14) mean  +0.29% median  -5.73 se  0.33 t +0.90 since 10-29 g8
+c20_9s                 lost  100 of  180 ( 56%) days 33 (losing 16) mean  +1.42% median  -2.93 se  1.76 t +0.81 since 11-04 g2
+spot_orb45_r003        lost   11 of   29 ( 38%) days 25 (losing  8) mean  +3.73% median  +7.04 se  4.75 t +0.79 since 11-11 g7
+conductor_four         lost   26 of   47 ( 55%) days  7 (losing  3) mean  +1.10% median  -2.32 se  1.41 t +0.78 since 12-16 g3
+lvl_trail_re           lost  133 of  229 ( 58%) days 39 (losing 23) mean  +0.42% median  -2.61 se  0.55 t +0.77 since 10-28 g1
+pm_c20_9y              lost   71 of  128 ( 55%) days 26 (losing 13) mean  +1.52% median  -3.51 se  2.02 t +0.76 since 11-16 g2
+t28_gap                lost  130 of  223 ( 58%) days 38 (losing 22) mean  +0.41% median  -2.61 se  0.56 t +0.74 since 10-29 g1
+conductor_rg           lost   79 of  143 ( 55%) days 23 (losing 12) mean  +0.72% median  -2.08 se  0.97 t +0.74 since 11-23 g3
+adv_expand             lost  171 of  325 ( 53%) days 23 (losing 15) mean  +0.61% median  -1.98 se  0.83 t +0.74 since 11-23 g18
+lvl_trail              lost  144 of  244 ( 59%) days 39 (losing 23) mean  +0.46% median  -2.64 se  0.63 t +0.73 since 10-28 g1
+conductor_f3           lost  192 of  339 ( 57%) days 27 (losing 14) mean  +0.55% median  -2.88 se  0.76 t +0.72 since 11-17 g23
+c20_9v                 lost  115 of  211 ( 55%) days 35 (losing 16) mean  +1.12% median  -2.08 se  1.56 t +0.72 since 11-02 g2
+c20_9x_r002            lost   63 of  114 ( 55%) days  7 (losing  3) mean  +1.84% median  -1.70 se  2.67 t +0.69 since 11-09 g2
+gap3_s0.4_r003         lost    7 of   10 ( 70%) days  8 (losing  5) mean  +1.64% median  -1.84 se  2.39 t +0.69 since 11-09 g13
+fx_c20_9y              lost   88 of  261 ( 34%) days 29 (losing 13) mean  +0.45% median  +4.92 se  0.66 t +0.67 since 11-11 g34
+pgb_c20_9y             lost   82 of  150 ( 55%) days 26 (losing 13) mean  +1.22% median  -2.27 se  1.90 t +0.64 since 11-16 g2
+c20_9x_r004            lost   80 of  145 ( 55%) days 27 (losing 12) mean  +1.33% median  -2.08 se  2.07 t +0.64 since 11-09 g2
+lw_c20_9y              lost   82 of  150 ( 55%) days 26 (losing 13) mean  +1.18% median  -2.27 se  1.90 t +0.62 since 11-16 g2
+spot_orb45_r005        lost   14 of   33 ( 42%) days 29 (losing 11) mean  +2.57% median  +6.70 se  4.22 t +0.61 since 11-11 g7
+c20_9x                 lost  117 of  212 ( 55%) days 36 (losing 18) mean  +0.93% median  -2.59 se  1.55 t +0.60 since 10-30 g2
+tp_c20_9y              lost   83 of  152 ( 55%) days 26 (losing 13) mean  +1.08% median  -2.27 se  1.84 t +0.59 since 11-16 g2
+m2.0_s0.5_tvfast       lost   28 of   45 ( 62%) days 27 (losing 18) mean  +0.70% median  -1.17 se  1.23 t +0.57 since 10-21 g4
+rev_fbreak             lost   16 of   27 ( 59%) days 18 (losing  9) mean  +1.72% median  -6.17 se  3.09 t +0.56 since 11-18 g52
+s01_ctl_sfut           lost  116 of  250 ( 46%) days 30 (losing 14) mean  +0.14% median  +0.65 se  0.26 t +0.56 since 11-11 g54
+conductor_g4           lost   96 of  168 ( 57%) days 22 (losing 11) mean  +0.72% median  -3.32 se  1.33 t +0.55 since 11-17 g27
+m1.5_s0.4_r002         lost    8 of   15 ( 53%) days  8 (losing  4) mean  +1.42% median  -1.67 se  2.60 t +0.55 since 11-09 g4
+t28_st20               lost  125 of  219 ( 57%) days 38 (losing 20) mean  +0.35% median  -2.31 se  0.65 t +0.53 since 10-29 g1
+m2.0_s0.6              lost   23 of   42 ( 55%) days 22 (losing 12) mean  +1.19% median  -1.30 se  2.25 t +0.53 since 10-19 g4
+conductor_fd           lost  151 of  265 ( 57%) days 28 (losing 15) mean  +0.47% median  -3.25 se  0.90 t +0.52 since 11-16 g3
+conductor_candidate    lost  113 of  204 ( 55%) days 26 (losing 17) mean  +0.78% median  -1.73 se  1.50 t +0.52 since 11-17 g20
+spot_dc12_t12          lost  598 of  921 ( 65%) days 44 (losing 25) mean  +0.11% median  -1.75 se  0.22 t +0.51 since 10-21 g6
+rx_c20_9y              lost   88 of  157 ( 56%) days 28 (losing 14) mean  +0.92% median  -2.93 se  1.83 t +0.50 since 11-12 g2
+conductor              lost  112 of  193 ( 58%) days 32 (losing 15) mean  +0.65% median  -2.93 se  1.30 t +0.50 since 11-09 g9
+conductor_f1           lost  186 of  318 ( 58%) days 27 (losing 14) mean  +0.43% median  -2.80 se  0.86 t +0.50 since 11-17 g22
+st15_c20_9y            lost   86 of  155 ( 55%) days 26 (losing 16) mean  +0.84% median  -1.70 se  1.79 t +0.47 since 11-16 g2
+conductor_f7           lost  149 of  264 ( 56%) days 27 (losing 15) mean  +0.49% median  -2.58 se  1.05 t +0.46 since 11-17 g3
+conductor_f5           lost  291 of  531 ( 55%) days 27 (losing 14) mean  +0.22% median  -2.32 se  0.49 t +0.46 since 11-17 g25
+conductor_f6           lost  155 of  281 ( 55%) days 27 (losing 14) mean  +0.36% median  -1.75 se  0.81 t +0.45 since 11-17 g3
+conductor_alt          lost  140 of  247 ( 57%) days 27 (losing 14) mean  +0.42% median  -3.05 se  0.94 t +0.45 since 11-17 g3
+ts_c20_9y              lost   86 of  156 ( 55%) days 25 (losing 15) mean  +0.77% median  -1.51 se  1.74 t +0.44 since 11-17 g2
+conductor_f4           lost  246 of  460 ( 53%) days 27 (losing 14) mean  +0.21% median  -0.89 se  0.50 t +0.42 since 11-17 g24
+gap5_s0.4              lost   12 of   19 ( 63%) days 11 (losing  7) mean  +0.64% median  -1.71 se  1.53 t +0.41 since 10-19 g35
+conductor_f8           lost  147 of  260 ( 57%) days 27 (losing 15) mean  +0.38% median  -2.97 se  0.93 t +0.41 since 11-17 g3
+conductor_g1           lost  116 of  199 ( 58%) days 25 (losing 15) mean  +0.45% median  -3.39 se  1.09 t +0.41 since 11-17 g3
+fr_c20_9y              lost   94 of  159 ( 59%) days 29 (losing 15) mean  +0.74% median  -3.42 se  1.82 t +0.41 since 11-11 g2
+conductor_rt           lost  135 of  252 ( 54%) days 28 (losing 15) mean  +0.32% median  -2.20 se  0.82 t +0.39 since 11-16 g3
+m1.5_s0.6              lost   25 of   44 ( 57%) days 22 (losing 12) mean  +0.87% median  -2.01 se  2.30 t +0.38 since 10-19 g4
+conductor_sl           lost   99 of  171 ( 58%) days 28 (losing 15) mean  +0.44% median  -3.52 se  1.16 t +0.38 since 11-16 g3
+m2.0_s0.5_d20          lost   21 of   41 ( 51%) days 27 (losing 13) mean  +0.56% median  -0.42 se  1.48 t +0.38 since 10-21 g4
+n01_release            lost   14 of   24 ( 58%) days 17 (losing 10) mean  +0.32% median  -0.77 se  0.84 t +0.37 since 11-11 g40
+t28_d46                lost  138 of  227 ( 61%) days 38 (losing 22) mean  +0.23% median  -2.81 se  0.62 t +0.37 since 10-29 g17
+t28_bidpile            lost  127 of  216 ( 59%) days 38 (losing 22) mean  +0.22% median  -2.68 se  0.60 t +0.37 since 10-29 g1
+conductor_m            lost  140 of  247 ( 57%) days 27 (losing 14) mean  +0.34% median  -3.25 se  0.93 t +0.36 since 11-17 g3
+conductor_f2           lost  140 of  247 ( 57%) days 27 (losing 14) mean  +0.34% median  -3.25 se  0.93 t +0.36 since 11-17 g3
+conductor_alpha        lost   20 of   37 ( 54%) days  7 (losing  3) mean  +0.67% median  -5.62 se  1.93 t +0.35 since 12-16 g10
+p02_top1               lost  266 of  520 ( 51%) days 27 (losing 15) mean  +0.08% median  -0.52 se  0.24 t +0.34 since 11-16 g48
+conductor_v1           lost   92 of  169 ( 54%) days 25 (losing 12) mean  +0.59% median  -2.46 se  1.75 t +0.34 since 11-17 g2
+c20_9t                 lost   99 of  221 ( 45%) days 35 (losing 17) mean  +0.34% median  +2.81 se  1.11 t +0.31 since 11-02 g2
+RAW                    lost  189 of  324 ( 58%) days 44 (losing 25) mean  +0.35% median  -2.11 se  1.14 t +0.31 since 10-19 g2
+spot_dual_lvl          lost  148 of  262 ( 56%) days 42 (losing 27) mean  +0.25% median  -1.52 se  0.84 t +0.30 since 10-23 g1
+conductor_xs           lost  141 of  248 ( 57%) days 28 (losing 15) mean  +0.27% median  -3.32 se  0.92 t +0.30 since 11-16 g3
+c20_8x                 lost  138 of  230 ( 60%) days 36 (losing 19) mean  +0.44% median  -4.97 se  1.56 t +0.28 since 10-30 g2
+spot_dual_rg           lost  146 of  253 ( 58%) days 42 (losing 24) mean  +0.23% median  -2.77 se  0.92 t +0.25 since 10-23 g1
+t28_all                lost  360 of  581 ( 62%) days 38 (losing 18) mean  +0.07% median  -4.74 se  0.30 t +0.25 since 10-29 g8
+t28_core_fill          lost  345 of  572 ( 60%) days 38 (losing 18) mean  +0.08% median  -6.41 se  0.35 t +0.23 since 10-29 g8
+conductor_g3           lost  112 of  196 ( 57%) days 26 (losing 13) mean  +0.19% median  -3.22 se  0.83 t +0.23 since 11-17 g26
+m2.5_s0.5              lost   31 of   55 ( 56%) days 28 (losing 16) mean  +0.31% median  -2.28 se  1.59 t +0.20 since 10-19 g4
+conductor_cy           lost   34 of   67 ( 51%) days  9 (losing  5) mean  +0.21% median  -1.75 se  1.15 t +0.18 since 12-14 g3
+t28_dur20              lost  118 of  193 ( 61%) days 38 (losing 21) mean  +0.10% median  -2.76 se  0.57 t +0.18 since 10-29 g1
+c20_9h                 lost  106 of  202 ( 52%) days 33 (losing 15) mean  +0.22% median  -3.67 se  1.33 t +0.17 since 11-04 g2
+gap3_s0.4              lost   19 of   27 ( 70%) days 13 (losing  8) mean  +0.24% median  -1.72 se  1.56 t +0.15 since 10-19 g13
+m2.5_s0.4              lost   46 of   77 ( 60%) days 32 (losing 17) mean  +0.14% median  -1.67 se  0.97 t +0.15 since 10-19 g4
+edge_gate_only         lost   49 of   98 ( 50%) days 34 (losing 19) mean  +0.12% median  +0.60 se  1.40 t +0.08 since 10-28 g5
+spot_dc12_t12_nolock   lost  602 of  920 ( 65%) days 44 (losing 25) mean  +0.02% median  -1.84 se  0.21 t +0.08 since 10-21 g6
+straddle_spike         lost   87 of  144 ( 60%) days 24 (losing 15) mean  +0.03% median  -3.69 se  1.12 t +0.02 since 10-19 g59
+n02_relax              lost  227 of  505 ( 45%) days 31 (losing 15) mean  +0.00% median  +0.35 se  0.17 t +0.02 since 11-11 g42
+fade_switch            lost 1058 of 2100 ( 50%) days 45 (losing 23) mean  -0.00% median  -0.13 se  0.16 t -0.01 since 10-21 g31
+conductor_c9s          lost   34 of   67 ( 51%) days  9 (losing  6) mean  -0.03% median  -1.75 se  1.17 t -0.03 since 12-14 g3
+m2.0_s0.4              lost   52 of   86 ( 60%) days 33 (losing 18) mean  -0.04% median  -1.71 se  0.92 t -0.04 since 10-19 g4
+fade3x                 lost    7 of   11 ( 64%) days  6 (losing  3) mean  -0.29% median -12.65 se  6.07 t -0.05 since 11-17 g30
+m2.0_s0.5_ivinterp     lost   39 of   64 ( 61%) days 28 (losing 16) mean  -0.09% median  -2.37 se  1.56 t -0.06 since 10-19 g4
+m2.0_s0.5              lost   39 of   64 ( 61%) days 28 (losing 16) mean  -0.09% median  -2.37 se  1.56 t -0.06 since 10-19 g4
+t28_core               lost  123 of  194 ( 63%) days 38 (losing 24) mean  -0.05% median  -3.16 se  0.61 t -0.07 since 10-29 g17
+m1.5_s0.4              lost   53 of   86 ( 62%) days 33 (losing 18) mean  -0.09% median  -1.75 se  0.94 t -0.09 since 10-19 g4
+spot_dual              lost  157 of  269 ( 58%) days 43 (losing 25) mean  -0.12% median  -2.87 se  0.95 t -0.12 since 10-22 g1
+c20_9e                 lost  111 of  229 ( 48%) days 33 (losing 17) mean  -0.15% median  +0.47 se  1.04 t -0.14 since 11-04 g2
+noise_brk              lost   11 of   26 ( 42%) days 11 (losing  4) mean  -0.45% median  +1.75 se  3.05 t -0.15 since 12-02 g12
+thr_hw                 lost   41 of   92 ( 45%) days  6 (losing  3) mean  -0.13% median  +1.66 se  0.84 t -0.15 since 11-16 g63
+m1.5_s0.4_r003         lost   23 of   37 ( 62%) days 22 (losing 14) mean  -0.23% median  -2.28 se  1.34 t -0.17 since 11-09 g4
+edge_breakout          lost  119 of  198 ( 60%) days 38 (losing 21) mean  -0.15% median  -9.47 se  0.81 t -0.18 since 10-28 g29
+m1.5_s0.5              lost   40 of   65 ( 62%) days 28 (losing 16) mean  -0.31% median  -2.45 se  1.65 t -0.19 since 10-19 g4
+futures_only           lost  300 of  499 ( 60%) days 46 (losing 23) mean  -0.08% median  -1.15 se  0.39 t -0.19 since 10-19 g33
+n01_ctl_flow           lost  309 of  592 ( 52%) days 31 (losing 16) mean  -0.05% median  -0.59 se  0.19 t -0.26 since 11-11 g39
+p02_ctl_mom            lost  460 of  872 ( 53%) days 31 (losing 16) mean  -0.05% median  -0.79 se  0.18 t -0.27 since 11-11 g47
+n06_lead               lost   51 of   83 ( 61%) days 24 (losing 14) mean  -0.15% median  -1.11 se  0.54 t -0.27 since 11-11 g44
+spot_dc12_t12_1130     lost  553 of  837 ( 66%) days 44 (losing 25) mean  -0.05% median  -1.72 se  0.19 t -0.28 since 10-21 g6
+s01_transmit           lost  222 of  431 ( 52%) days 31 (losing 15) mean  -0.07% median  -0.11 se  0.22 t -0.33 since 11-11 g55
+m2.0_s0.5_bookexit     lost   38 of   65 ( 58%) days 28 (losing 17) mean  -0.26% median  -0.65 se  0.74 t -0.34 since 10-19 g4
+conductor_p1           lost   99 of  188 ( 53%) days  9 (losing  5) mean  -0.17% median  -1.58 se  0.49 t -0.34 since 12-14 g28
+conductor_g2           lost  110 of  189 ( 58%) days 25 (losing 15) mean  -0.45% median  -3.61 se  1.30 t -0.35 since 11-17 g3
+ch_break               lost   46 of   92 ( 50%) days 21 (losing 10) mean  -0.44% median  -0.28 se  1.25 t -0.36 since 11-19 g19
+conductor_s17          lost   12 of   22 ( 55%) days  5 (losing  2) mean  -0.85% median  -2.04 se  2.23 t -0.38 since 12-18 g9
+m2.0_s0.5_novol        lost   79 of  130 ( 61%) days 39 (losing 21) mean  -0.33% median  -1.78 se  0.78 t -0.42 since 10-19 g36
+conductor_fl           lost   40 of   71 ( 56%) days  9 (losing  5) mean  -0.33% median  -1.76 se  0.78 t -0.43 since 12-14 g3
+conductor_d1           lost  189 of  335 ( 56%) days 28 (losing 16) mean  -0.31% median  -3.05 se  0.73 t -0.43 since 11-16 g21
+premium_momentum       lost  468 of  783 ( 60%) days 46 (losing 32) mean  -0.27% median  -2.37 se  0.55 t -0.48 since 10-19 g50
+conductor_nd           lost  159 of  262 ( 61%) days 17 (losing  8) mean  -0.33% median  -1.05 se  0.63 t -0.52 since 11-25 g11
+spot_dc12_t12_first    lost 1109 of 1740 ( 64%) days 43 (losing 25) mean  -0.08% median  -1.53 se  0.13 t -0.62 since 10-22 g15
+s03_recruit            lost 1754 of 2957 ( 59%) days 31 (losing 19) mean  -0.03% median  -0.38 se  0.05 t -0.62 since 11-11 g56
+spot_pb45              lost   72 of  149 ( 48%) days 43 (losing 23) mean  -1.53% median  +5.21 se  1.85 t -0.83 since 10-22 g16
+ec_noise_brk           lost   11 of   18 ( 61%) days  7 (losing  4) mean  -3.18% median  -7.06 se  3.07 t -1.03 since 12-14 g12
+spot_dc12_t12_first_r003 lost  763 of 1187 ( 64%) days 31 (losing 20) mean  -0.15% median  -1.54 se  0.14 t -1.08 since 11-09 g15
+t28_fwd                lost  161 of  272 ( 59%) days 38 (losing 22) mean  -0.60% median  -1.29 se  0.55 t -1.09 since 10-29 g61
+n01_absorb             lost   35 of   50 ( 70%) days 26 (losing 18) mean  -1.04% median  -2.11 se  0.81 t -1.29 since 11-11 g38
+random_entry           lost  164 of  256 ( 64%) days 46 (losing 27) mean  -0.86% median  -2.34 se  0.62 t -1.39 since 10-19 g51
+n06_ctl_breadth        lost 1171 of 2262 ( 52%) days 31 (losing 20) mean  -0.26% median  -0.68 se  0.16 t -1.63 since 11-11 g43
+n01_ctl_price_ind      lost 1014 of 1850 ( 55%) days 31 (losing 19) mean  -0.27% median  -1.17 se  0.13 t -2.14 since 11-11 g14
+n01_ctl_price          lost 1013 of 1842 ( 55%) days 31 (losing 21) mean  -0.29% median  -1.20 se  0.13 t -2.26 since 11-11 g14
+thr_sis                lost   49 of   95 ( 52%) days  6 (losing  5) mean  -2.16% median  -2.21 se  0.79 t -2.72 since 11-16 g64
+NOT RANKED (under 10 trades or 5 days)
+conductor_fo           lost    8 of    9 ( 89%) days  6 (losing  6) mean  -7.94% median  -8.23 se  1.27 t -6.23 since 11-19
+conductor_p4           lost    2 of    6 ( 33%) days  1 (losing  0) mean  +2.48% median  +3.49 se  0.00 t +8386984144381898.00 since 12-24
+conductor_pf           lost    2 of    4 ( 50%) days  1 (losing  0) mean  +0.39% median  +0.28 se  0.00 t  +inf since 12-24
+conductor_pp           lost    2 of    4 ( 50%) days  1 (losing  0) mean  +7.27% median  +9.03 se  0.00 t  +inf since 12-24
+conductor_y23          lost    2 of    4 ( 50%) days  1 (losing  0) mean  +5.16% median  +4.81 se  0.00 t  +inf since 12-24
+fade20                 lost    2 of    3 ( 67%) days  3 (losing  2) mean  -6.26% median  -9.77 se  3.75 t -1.67 since 11-19
+fade60                 lost    7 of    7 (100%) days  6 (losing  6) mean  -8.99% median  -8.23 se  1.12 t -8.00 since 11-19
+fade60x                lost    1 of    3 ( 33%) days  3 (losing  1) mean +13.89% median  +3.19 se 19.17 t +0.72 since 12-08
+gap3_s0.4_r002         lost    3 of    5 ( 60%) days  3 (losing  1) mean  +4.78% median  -1.95 se  4.71 t +1.02 since 11-09
+itm_vw                 lost    9 of   21 ( 43%) days  3 (losing  2) mean  +0.45% median  +2.52 se  5.71 t +0.08 since 12-08
+spot_dc12_t12_first_r002 lost    9 of   16 ( 56%) days  2 (losing  1) mean  +0.13% median  -1.24 se  0.05 t +2.54 since 11-09
+spot_orb45_r002        lost    3 of    6 ( 50%) days  6 (losing  3) mean +10.95% median  -0.69 se 17.73 t +0.62 since 11-17
+summit_turn            lost   11 of   18 ( 61%) days  4 (losing  3) mean  -0.66% median  -7.67 se  2.73 t -0.24 since 12-21
+trial_entry            lost   10 of   17 ( 59%) days  4 (losing  2) mean  -1.40% median  -9.44 se  2.85 t -0.49 since 12-21
+trial_plan_pressure    lost   10 of   17 ( 59%) days  4 (losing  2) mean  -1.40% median  -9.44 se  2.85 t -0.49 since 12-21
+trial_summit           lost   10 of   17 ( 59%) days  4 (losing  2) mean  -1.40% median  -9.44 se  2.85 t -0.49 since 12-21

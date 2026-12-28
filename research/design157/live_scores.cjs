@@ -13,7 +13,7 @@ const K=25600;
 const clock=i=>new Date(Date.UTC(2026,11,22,10,0,i)).toISOString().slice(0,19).replace('T',' ');
 function make(i){
   const s=snap(i);
-  return Object.assign(s,{now:clock(i),champion:'demo',lot_size:65,book:{capital:100000},trades:[],
+  return Object.assign(s,{now:clock(i),health:{lag_s:.2},champion:'demo',lot_size:65,book:{capital:100000},trades:[],
     fut_age:.1,greek_age_s:.2,fut_depth_age_s:.3,fut_bid:K,fut_ask:K+.1,
     fut_book:{ttq:1000+Math.floor(i)*65,imb_o:0,imb_q:0,sbo:8,sso:8},chain_stamp_s:s.published_s-i%90,
     chain_expiry:s.w0,pressure:{chain_age:i%90},
@@ -71,9 +71,39 @@ for(let i=0;i<21;i++) {
   s.chain[i][1]-=2100;
   const batch=flow.prepare(s);
   const r=batch('CE',{strike:K-100}).position;
-  near(r.value,100*Math.tanh(.20));near(r.quality,1);
+  // docs/183 E-02. A call OI fall of 2,100 on 105,000 with that contract's premium flat or not
+  // published is the positioning proxy at half weight: 10 x 0.5 x 0.02 = 0.10. The old proxy
+  // (every change in full, 0.20) is kept in the record and checked separately.
+  near(r.value,100*Math.tanh(.10));near(r.quality,1);
+  assert.equal(r.facts.record.oi_proxy_value,+(100*Math.tanh(.20)).toFixed(2));
+  const sides=Object.fromEntries(r.facts.tables[1].rows.map(x=>[x[0],x]));
+  near(sides.CE[7],-1050);near(sides.PE[7],0);near(sides.CE[4],-2100);near(sides.CE[6],0);
+  assert.deepEqual([r.facts.record.oi_confirmed,r.facts.record.oi_half,r.facts.record.oi_set_aside],[0,1,0]);
   near(batch('CE',{strike:K+50}).position.value,r.value);
   near(batch('PE',{strike:K}).position.value,-r.value);
+  // The aggregate takes exactly the row's points: 12 x quality x value / 100.
+  const total=engine.assess({position:r},false,true);
+  near(total.net,12*Math.tanh(.10));near(total.p,12*Math.tanh(.10));near(total.n,0);
+}
+// One explicit case for each weight at the five strikes that carry a premium.
+for(const h of make(0).heroes.filter(h=>h.rr==='CE')){
+  const at=(h.strike-(K-500))/50;
+  // Weight 1: premium and residual IV both up while call OI falls, as covering would move them.
+  let s=warm(90);s.chain[at][1]-=2100;
+  Object.assign(s.heroes.find(x=>x.id===h.id),{depth_bid:102,bid:102,ask:102.1,iv:16});
+  let r=read(s).position;
+  near(r.value,100*Math.tanh(.20));near(r.facts.tables[1].rows[0][7],-2100);
+  assert.deepEqual([r.facts.record.oi_confirmed,r.facts.record.oi_half,r.facts.record.oi_set_aside],[1,0,0]);
+  near(engine.assess({position:r},false,true).net,12*Math.tanh(.20));
+  near(read(s,'PE').position.value,-r.value);
+  // Weight 0: premium and residual IV both down. The change is set aside, never flipped.
+  s=warm(90);s.chain[at][1]-=2100;
+  Object.assign(s.heroes.find(x=>x.id===h.id),{depth_bid:98,bid:98,ask:98.1,iv:14});
+  r=read(s).position;
+  assert.equal(r.value,0);near(r.facts.tables[1].rows[0][7],0);
+  assert.deepEqual([r.facts.record.oi_confirmed,r.facts.record.oi_half,r.facts.record.oi_set_aside],[0,0,1]);
+  assert.equal(r.facts.record.oi_proxy_value,+(100*Math.tanh(.20)).toFixed(2));
+  near(engine.assess({position:r},false,true).net,0);
 }
 {
   const s=warm(90);
@@ -89,7 +119,14 @@ for(let i=0;i<21;i++) {
   const s=warm(90);
   s.chain[0][1]+=2100;s.chain.at(-1)[2]+=2100;
   const r=read(s).position;
-  near(r.value,0);near(r.overlap,6*Math.tanh(.4));
+  // Calls +2,100 and puts +2,100, both at half weight: -0.01 and +0.01 of their own OI.
+  // They cancel in the value. Overlap = 12 x min x 100 x tanh(10 x 0.02) / 0.02 / 100 = 6 tanh(0.2).
+  // With every change in full (the old proxy) it was 6 tanh(0.4).
+  near(r.value,0);near(r.overlap,6*Math.tanh(.2));
+  near(r.facts.tables[1].rows[0][7],1050);near(r.facts.tables[1].rows[1][7],1050);
+  assert.equal(r.facts.record.oi_proxy_value,0);
+  const total=engine.assess({position:r},false,true);
+  near(total.net,0);near(total.p,6*Math.tanh(.2));near(total.n,6*Math.tanh(.2));
   const back=make(91);
   back.chain_stamp_s-=50;back.pressure.chain_age+=50;
   assert.equal(read(back).position.value,null);
@@ -141,13 +178,20 @@ for(const k of keys){
   near(r.quality,.0125);
   near(zones(3,[k],103,'PE').value,-r.value);
   assert.equal(zones(4,[k],103,'CE',{reconnects:1}).value,null);
-  assert.equal(zones(5,[k],103).value,null);
+  // docs/183 C-01 and E-02 (insight-levels.js). The reconnect publication itself reads nothing.
+  // Until docs/184 the next look read nothing either, because the whole record was wiped. The
+  // dated, completed defence now stays: same value, a little older, so never a higher quality.
+  const next=zones(5,[k],103);
+  near(next.value,r.value);assert.ok(next.quality>0&&next.quality<=r.quality);
 }
 {
   levels.reset();let r;
   [104,104,100,103].forEach((px,i)=>r=zones(i,keys,px));
   near(r.value,0);near(r.quality,.10);assert.ok(r.overlap>0);
-  assert.equal(zones(9,keys,103).value,null);
+  // A six-second silence is an unobserved interval, not a new session (docs/183 C-01). Until
+  // docs/184 it wiped the record. The completed tests stay, older, with both sides still shown.
+  const late=zones(9,keys,103);
+  near(late.value,0);assert.ok(late.quality>0&&late.quality<=r.quality);assert.ok(late.overlap>0&&late.overlap<=r.overlap);
 }
 {
   // Unusual non-round pivot 103. The confirmation at 75s must receive no credit.
@@ -210,6 +254,7 @@ for(let i=0;i<10000;i++){
   assert.equal(prepared,91);
   const t=make(90).published_s;
   const pos={rr:'CE',key:'NIFTY|OPT|2026-12-22|25600|CE',qty:650,strike:K,
+    id:make(90).heroes.find(h=>h.rr==='CE' && h.strike===K).id,
     trigger_t:t+.2,t_in:t+.5,src:'demo'};
   const held=send(91,{pos}), frozen=JSON.stringify(held.reviews[0].entry);
   assert.equal(held.reviews[0].entry.split.length,6);

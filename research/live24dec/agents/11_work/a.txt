@@ -1,0 +1,77 @@
+A1 line
+0.20: far 271, 160 lost, +0.04 | near 267, 142 lost, +1.26 | gap -1.21 (-3.60 to +1.09)
+0.25: far 221, 131 lost, -0.25 | near 317, 171 lost, +1.27 | gap -1.52 (-3.97 to +0.97)
+0.30: far 179, 110 lost, -0.93 | near 359, 192 lost, +1.43 | gap -2.35 (-4.79 to +0.15)
+0.35: far 139, 89 lost, -1.48 | near 399, 213 lost, +1.39 | gap -2.87 (-5.45 to -0.15)
+0.40: far 109, 70 lost, -2.07 | near 429, 232 lost, +1.34 | gap -3.41 (-6.14 to -0.39)
+0.45: far 88, 60 lost, -3.67 | near 450, 242 lost, +1.49 | gap -5.16 (-7.73 to -2.54)
+0.50: far 61, 42 lost, -3.86 | near 477, 260 lost, +1.22 | gap -5.08 (-7.95 to -2.00)
+0.55: far 48, 33 lost, -4.40 | near 490, 269 lost, +1.14 | gap -5.54 (-8.52 to -2.59)
+0.60: far 38, 26 lost, -4.36 | near 500, 276 lost, +1.03 | gap -5.39 (-8.57 to -1.89)
+0.65: far 27, 18 lost, -3.91 | near 511, 284 lost, +0.89 | gap -4.80 (-8.55 to -0.70)
+0.70: far 23, 16 lost, -4.12 | near 515, 286 lost, +0.86 | gap -4.98 (-9.11 to -0.39)
+0.75: far 20, 16 lost, -6.59 | near 518, 286 lost, +0.92 | gap -7.51 (-11.02 to -3.38)
+0.80: far 18, 14 lost, -6.16 | near 520, 288 lost, +0.88 | gap -7.04 (-10.88 to -2.26)
+0.85: far 14, 11 lost, -7.17 | near 524, 291 lost, +0.85 | gap -8.02 (-11.27 to -4.17)
+0.90: far 13, 10 lost, -6.91 | near 525, 292 lost, +0.83 | gap -7.74 (-11.39 to -3.56)
+equal tenths:
+  -0.25 to -0.01: 53, 25 lost, +2.27
+  -0.01 to +0.05: 54, 32 lost, +0.17
+  +0.05 to +0.11: 54, 25 lost, +2.62
+  +0.11 to +0.16: 54, 29 lost, +1.72
+  +0.16 to +0.20: 54, 32 lost, -0.16
+  +0.20 to +0.26: 53, 33 lost, -0.10
+  +0.26 to +0.32: 54, 23 lost, +3.47
+  +0.32 to +0.40: 54, 33 lost, +0.78
+  +0.41 to +0.53: 54, 32 lost, +0.32
+  +0.53 to +2.23: 54, 38 lost, -4.62
+A2
+2024H2: far 4, 2 lost, +3.89 | near 31, 13 lost, +3.05 | gap +0.84 (-15.30 to +19.05)
+2025H1: far 24, 19 lost, -5.30 | near 111, 64 lost, +0.78 | gap -6.08 (-10.99 to -0.57)
+2025H2 far 2 lost 0 mean +1.95 | near 137 mean +2.38
+2026H1: far 23, 17 lost, -5.37 | near 117, 67 lost, +0.15 | gap -5.52 (-10.00 to -0.83)
+2026H2: far 8, 4 lost, -0.53 | near 81, 43 lost, +0.72 | gap -1.25 (-9.61 to +7.26)
+calls: far 27, 19 lost, -5.17 | near 243, 130 lost, +1.39 | gap -6.56 (-10.24 to -2.63)
+puts: far 34, 23 lost, -2.82 | near 234, 130 lost, +1.04 | gap -3.86 (-8.14 to +0.86)
+expiry day: far 11, 10 lost, -8.88 | near 99, 61 lost, +0.40 | gap -9.27 (-13.49 to -4.51)
+other day: far 50, 32 lost, -2.76 | near 378, 199 lost, +1.44 | gap -4.19 (-7.56 to -0.67)
+fill path: far 61, 42 lost, -3.86 | near 477, 260 lost, +1.22 | gap -5.08 (-7.99 to -1.94)
+fill pess: far 61, 43 lost, -4.15 | near 478, 285 lost, -0.07 | gap -4.08 (-6.86 to -1.03)
+fill opt: far 61, 42 lost, -3.86 | near 477, 260 lost, +1.22 | gap -5.08 (-8.08 to -2.09)
+A3
+far without 5 worst: far 56, 37 lost, -3.27 | near 477, 260 lost, +1.22 | gap -4.49 (-7.50 to -1.08)
+near without 5 best: far 61, 42 lost, -3.86 | near 472, 260 lost, +0.75 | gap -4.61 (-7.55 to -1.61)
+both: far 56, 37 lost, -3.27 | near 472, 260 lost, +0.75 | gap -4.02 (-7.04 to -0.70)
+far without 5 worst, near without 5 worst too: far 56, 37 lost, -3.27 | near 472, 255 lost, +1.35 | gap -4.62 (-7.77 to -1.32)
+far net sorted [-10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5
+ -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5
+ -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5 -10.5
+ -10.5 -10.5 -10.5 -10.5 -10.5 -10.4   1.6   2.2   3.    4.2   4.4   5.9
+   6.3   6.9   7.    7.2  10.2  10.4  13.6  14.   16.4  16.4  20.8  22.9
+  30.7]
+exit reasons far Counter({'STOP': 42, 'BOOK': 12, 'LOCK': 6, 'TIME': 1}) near Counter({'STOP': 255, 'BOOK': 112, 'LOCK': 102, 'TIME': 8})
+days in far 61
+A4
+opening range narrow (cuts [0.36 0.51]) far 0 lost 0 mean +nan | near 181 mean +0.94
+opening range middle (cuts [0.36 0.51]) far 0 lost 0 mean +nan | near 178 mean +1.62
+opening range wide (cuts [0.36 0.51]): far 61, 42 lost, -3.86 | near 118, 63 lost, +1.04 | gap -4.90 (-8.45 to -1.19)
+first minute 10:00: far 20, 13 lost, -1.89 | near 46, 26 lost, +0.55 | gap -2.44 (-9.21 to +4.81)
+10:01-10:30: far 23, 16 lost, -4.00 | near 190, 106 lost, +0.49 | gap -4.50 (-8.99 to +0.35)
+10:30-12:00: far 10, 8 lost, -6.67 | near 118, 65 lost, +1.43 | gap -8.11 (-13.41 to -1.80)
+from 12:00: far 8, 5 lost, -4.84 | near 123, 63 lost, +2.40 | gap -7.24 (-13.15 to -1.07)
+top 61 by range width (>= 0.78): far 61, 44 lost, -3.92 | near 477, 258 lost, +1.23 | gap -5.15 (-7.93 to -2.09)
+top 61 by range edge vs open (>= 0.55): far 61, 41 lost, -3.54 | near 477, 261 lost, +1.18 | gap -4.72 (-7.68 to -1.65)
+top 61 by distance in range widths (>= 0.92): far 61, 41 lost, -2.87 | near 477, 261 lost, +1.10 | gap -3.97 (-7.06 to -0.66)
+regression, 0.5 line after width, clock, premium, expiry, side: -4.51 (-8.31 to -0.67)
+regression, distance, per 0.1 % after width, clock, premium, expiry, side: -0.69 (-1.29 to -0.07)
+A6
+t by line [-1.01 -1.24 -1.85 -2.09 -2.28 -3.18 -2.68 -2.63 -2.3  -1.74 -1.68 -2.37
+ -2.11 -2.13 -1.98]
+p at 0.5 one-sided 0.0034, two-sided about 0.0068, best of 15 lines 0.0036, x20 checks: 0.14 / 0.07
+A7 pair, one position, two years
+path as is trades 1460 lost 868 mean -0.09 losing days 263 of 469 mean day -0.26
+path rule trades 1399 lost 826 mean +0.07 losing days 254 of 469 mean day +0.31
+pess as is trades 1471 lost 914 mean -0.81 losing days 281 of 469 mean day -2.44
+pess rule trades 1410 lost 871 mean -0.67 losing days 270 of 469 mean day -1.85
+opt as is trades 1460 lost 859 mean +0.10 losing days 260 of 469 mean day +0.33
+opt rule trades 1399 lost 817 mean +0.27 losing days 251 of 469 mean day +0.90

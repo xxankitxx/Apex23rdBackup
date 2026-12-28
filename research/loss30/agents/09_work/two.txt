@@ -1,0 +1,112 @@
+
+ sq -1.58 (785, lost 69%)
+  panic>1: refused -2.07 (238, lost 71%) (-3.92,-0.25) odd +0.27 even -3.98 | kept -1.37 (547, lost 68%)
+  panic>2: refused -3.91 (122, lost 76%) (-6.27,-1.43) odd -0.91 even -6.06 | kept -1.16 (663, lost 68%)
+  panic>3: refused -4.18 (89, lost 78%) (-6.94,-1.32) odd -1.01 even -6.67 | kept -1.25 (696, lost 68%)
+  limit-1: per signal -1.35 filled 643 avg -1.64; missed avg as bought +3.16
+  limit-2: per signal -0.87 filled 504 avg -1.36; missed avg as bought +1.57
+  limit-4: per signal -0.90 filled 294 avg -2.40; missed avg as bought +1.25
+  proof 1m: -1.58>-1.47 odd +0.01 even +0.21 changed 251: -3.18>-2.82 winners cut 67 losers 184
+  proof 2m: -1.58>-1.42 odd -0.10 even +0.43 changed 186: -4.16>-3.45 winners cut 43 losers 143
+  proof 3m: -1.58>-1.40 odd +0.13 even +0.23 changed 134: -5.45>-4.40 winners cut 27 losers 107
+
+ rv +0.08 (411, lost 55%)
+  panic>1: refused -4.73 (44, lost 70%) (-7.34,-2.16) odd -5.02 even -4.42 | kept +0.65 (367, lost 53%)
+  panic>2: refused -12.54 (11, lost 100%) (-13.64,-10.53) odd -11.89 even -13.67 | kept +0.42 (400, lost 53%)
+  panic>3: refused -11.98 (7, lost 100%) (-13.69,-8.74) odd -10.68 even -13.72 | kept +0.29 (404, lost 54%)
+  limit-1: per signal -0.45 filled 272 avg -0.68; missed avg as bought +3.51
+  limit-2: per signal -0.74 filled 179 avg -1.69; missed avg as bought +2.97
+  limit-4: per signal -0.18 filled 69 avg -1.07; missed avg as bought +1.11
+  proof 1m: +0.08>-0.18 odd -0.56 even +0.10 changed 164: -1.25>-1.91 winners cut 70 losers 94
+  proof 2m: +0.08>-0.07 odd -0.41 even +0.18 changed 116: -2.23>-2.73 winners cut 46 losers 70
+  proof 3m: +0.08>-0.29 odd -0.52 even -0.18 changed 92: -1.63>-3.28 winners cut 40 losers 52
+
+ nb -0.26 (919, lost 43%)
+  panic>1: refused +0.63 (211, lost 38%) (-1.19,+2.68) odd -0.48 even +1.63 | kept -0.53 (708, lost 44%)
+  panic>2: refused -0.85 (100, lost 40%) (-3.23,+2.04) odd -2.68 even +0.97 | kept -0.19 (819, lost 43%)
+  panic>3: refused -0.51 (55, lost 42%) (-4.41,+4.08) odd -3.26 even +2.55 | kept -0.25 (864, lost 43%)
+  limit-1: per signal -0.58 filled 731 avg -0.72; missed avg as bought +5.40
+  limit-2: per signal -0.31 filled 581 avg -0.49; missed avg as bought +3.57
+  limit-4: per signal -0.41 filled 323 avg -1.17; missed avg as bought +2.38
+  proof 1m: -0.26>-0.48 odd +0.04 even -0.46 changed 318: -2.20>-2.82 winners cut 156 losers 162
+  proof 2m: -0.26>-0.38 odd -0.11 even -0.12 changed 223: -3.26>-3.73 winners cut 98 losers 125
+  proof 3m: -0.26>-0.49 odd -0.48 even +0.04 changed 174: -3.20>-4.39 winners cut 76 losers 98
+
+ ch -0.15 (1277, lost 46%)
+  panic>1: refused +0.85 (305, lost 40%) (-0.62,+2.45) odd +0.50 even +1.26 | kept -0.47 (972, lost 48%)
+  panic>2: refused +0.89 (166, lost 38%) (-1.21,+3.10) odd +0.62 even +1.19 | kept -0.31 (1111, lost 47%)
+  panic>3: refused +0.73 (83, lost 41%) (-2.29,+4.35) odd -1.06 even +2.66 | kept -0.21 (1194, lost 47%)
+  limit-1: per signal -0.37 filled 1081 avg -0.44; missed avg as bought +6.96
+  limit-2: per signal -0.40 filled 887 avg -0.58; missed avg as bought +5.37
+  limit-4: per signal -0.33 filled 523 avg -0.80; missed avg as bought +3.06
+  proof 1m: -0.15>-0.19 odd -0.05 even -0.02 changed 388: -3.20>-3.32 winners cut 153 losers 235
+  proof 2m: -0.15>-0.26 odd -0.13 even -0.09 changed 273: -3.93>-4.43 winners cut 103 losers 170
+  proof 3m: -0.15>-0.24 odd -0.21 even +0.03 changed 209: -4.29>-4.84 winners cut 72 losers 137
+
+ iv +0.76 (954, lost 52%)
+  panic>1: refused +0.78 (568, lost 53%) (-1.02,+2.74) odd +2.31 even -0.34 | kept +0.73 (386, lost 52%)
+  panic>2: refused +0.85 (470, lost 53%) (-1.26,+2.93) odd +2.96 even -0.67 | kept +0.67 (484, lost 52%)
+  panic>3: refused +1.61 (353, lost 52%) (-0.91,+4.32) odd +3.89 even -0.16 | kept +0.26 (601, lost 52%)
+  limit-1: per signal -0.29 filled 842 avg -0.32; missed avg as bought +16.43
+  limit-2: per signal -0.30 filled 772 avg -0.37; missed avg as bought +14.06
+  limit-4: per signal -0.39 filled 625 avg -0.59; missed avg as bought +10.92
+  proof 1m: +0.76>+0.64 odd -0.22 even -0.05 changed 129: -4.05>-4.96 winners cut 49 losers 80
+  proof 2m: +0.76>+0.74 odd -0.05 even +0.00 changed 64: -5.12>-5.45 winners cut 22 losers 42
+  proof 3m: +0.76>+0.69 odd -0.13 even -0.02 changed 42: -4.62>-6.14 winners cut 16 losers 26
+
+ rnd -0.67 (9122, lost 57%)
+  panic>1: refused -0.77 (1823, lost 57%) (-1.46,-0.08) odd -0.83 even -0.72 | kept -0.65 (7299, lost 57%)
+  panic>2: refused -1.27 (792, lost 58%) (-2.40,-0.02) odd -2.19 even -0.43 | kept -0.62 (8330, lost 57%)
+  panic>3: refused -2.43 (406, lost 61%) (-3.76,-1.11) odd -3.27 even -1.66 | kept -0.59 (8716, lost 57%)
+  limit-1: per signal -0.72 filled 6827 avg -0.96; missed avg as bought +3.14
+  limit-2: per signal -0.53 filled 5112 avg -0.95; missed avg as bought +2.22
+  limit-4: per signal -0.35 filled 2756 avg -1.17; missed avg as bought +1.26
+  proof 1m: -0.67>-0.55 odd +0.29 even -0.04 changed 3265: -2.77>-2.43 winners cut 1200 losers 2065
+  proof 2m: -0.67>-0.53 odd +0.28 even +0.01 changed 2257: -3.90>-3.31 winners cut 756 losers 1501
+  proof 3m: -0.67>-0.56 odd +0.22 even +0.02 changed 1802: -4.51>-3.91 winners cut 565 losers 1237
+sq_expand 1 PANIC >1% day gain +1.05 odd -0.07 even +2.16
+sq_expand 1 PANIC >2% day gain +1.06 odd +0.26 even +1.87
+sq_expand 1 PANIC >3% day gain +0.83 odd +0.23 even +1.42
+sq_expand 3 LIMIT -1% day gain +0.43 odd +0.21 even +0.64
+sq_expand 3 LIMIT -2% day gain +1.23 odd +1.12 even +1.33
+sq_expand 3 LIMIT -4% day gain +1.24 odd +1.17 even +1.31
+sq_expand 4 PROOF 60s day gain +0.29 odd +0.16 even +0.42
+sq_expand 4 PROOF 120s day gain +0.39 odd -0.01 even +0.79
+sq_expand 4 PROOF 180s day gain +0.34 odd +0.22 even +0.46
+rev_fbreak 1 PANIC >1% day gain +0.42 odd +0.45 even +0.39
+rev_fbreak 1 PANIC >2% day gain +0.29 odd +0.36 even +0.22
+rev_fbreak 1 PANIC >3% day gain +0.18 odd +0.18 even +0.17
+rev_fbreak 3 LIMIT -1% day gain -0.53 odd -0.36 even -0.70
+rev_fbreak 3 LIMIT -2% day gain -0.79 odd -1.06 even -0.51
+rev_fbreak 3 LIMIT -4% day gain -0.29 odd -0.91 even +0.32
+rev_fbreak 4 PROOF 60s day gain -0.24 odd -0.57 even +0.09
+rev_fbreak 4 PROOF 120s day gain -0.13 odd -0.42 even +0.16
+rev_fbreak 4 PROOF 180s day gain -0.31 odd -0.50 even -0.11
+noise_brk 1 PANIC >1% day gain -0.21 odd +0.27 even -0.68
+noise_brk 1 PANIC >2% day gain +0.18 odd +0.50 even -0.15
+noise_brk 1 PANIC >3% day gain +0.05 odd +0.34 even -0.23
+noise_brk 3 LIMIT -1% day gain -0.58 odd -0.67 even -0.49
+noise_brk 3 LIMIT -2% day gain -0.06 odd -0.16 even +0.05
+noise_brk 3 LIMIT -4% day gain -0.28 odd -0.40 even -0.16
+noise_brk 4 PROOF 60s day gain -0.37 odd +0.14 even -0.87
+noise_brk 4 PROOF 120s day gain -0.22 odd -0.16 even -0.28
+noise_brk 4 PROOF 180s day gain -0.47 odd -0.92 even -0.02
+ch_break 1 PANIC >1% day gain -0.14 odd +0.08 even -0.36
+ch_break 1 PANIC >2% day gain -0.16 odd -0.12 even -0.21
+ch_break 1 PANIC >3% day gain -0.02 odd +0.25 even -0.29
+ch_break 3 LIMIT -1% day gain -0.33 odd -0.59 even -0.07
+ch_break 3 LIMIT -2% day gain -0.34 odd +0.41 even -1.08
+ch_break 3 LIMIT -4% day gain +0.14 odd +0.79 even -0.52
+ch_break 4 PROOF 60s day gain +0.18 odd +0.35 even +0.01
+ch_break 4 PROOF 120s day gain -0.02 odd +0.02 even -0.07
+ch_break 4 PROOF 180s day gain -0.00 odd -0.24 even +0.24
+itm_vw 1 PANIC >1% day gain -2.40 odd -3.87 even -0.93
+itm_vw 1 PANIC >2% day gain -2.40 odd -4.15 even -0.65
+itm_vw 1 PANIC >3% day gain -2.23 odd -3.73 even -0.72
+itm_vw 3 LIMIT -1% day gain -3.30 odd -4.39 even -2.21
+itm_vw 3 LIMIT -2% day gain -3.38 odd -4.36 even -2.41
+itm_vw 3 LIMIT -4% day gain -3.54 odd -4.24 even -2.85
+itm_vw 4 PROOF 60s day gain -0.45 odd -0.12 even -0.77
+itm_vw 4 PROOF 120s day gain +0.02 odd +0.07 even -0.03
+itm_vw 4 PROOF 180s day gain -0.17 odd -0.25 even -0.10
+[waited 129 s, ran 27 s, 102 MB]

@@ -1,0 +1,13 @@
+last weights {'pr': np.float64(0.13), 'ps': np.float64(-0.07), 'l2': np.float64(-0.03), 'm10': np.float64(-0.04), 'tod': np.float64(-0.03), 'first': np.float64(0.08), 'w': np.float64(-0.22), 'o': np.float64(-0.11), 'hs': np.float64(0.01), 'ho': np.float64(-0.15), 'min': np.float64(-0.11), 'sl': np.float64(0.06)} mean -0.45
+does the prediction rank trades? all [-0.029  0.001] FOUR [0.007 0.892]
+b                 0        1        2        3        4
+size        2582.00  2582.00  2582.00  2582.00  2582.00
+mean          -0.16    -0.48    -0.43    -0.41    -0.44
+<lambda_0>     0.58     0.61     0.61     0.60     0.58
+7m MIRROR (after the fact) | a today | PAIR: last30 day +9.03->+6.73, lost 48/102->19/42, losing days 11->6; odd day +13.20->+10.03, lost 19/47->8/20, losing days 4->1; even day +4.87->+3.43, lost 29/55->11/22, losing days 7->5; early16 day +5.25->+1.48, lost 17/41->7/16, losing days 6->3;
+     gain range (np.float64(-6.6), np.float64(1.95)), without best day -3.06, changed 62 trades on 29 days | gone 87: lost 40, won 47, avg +2.09 | new 2, avg +4.12 | random drop of the same share does as well 0.10
+7m MIRROR (after the fact) | b last 60 min | PAIR: last30 day +9.03->+7.93, lost 48/102->13/35, losing days 11->6; odd day +13.20->+13.32, lost 19/47->5/19, losing days 4->1; even day +4.87->+2.53, lost 29/55->8/16, losing days 7->5; early16 day +5.25->+2.50, lost 17/41->6/15, losing days 6->3;
+     gain range (np.float64(-5.27), np.float64(3.01)), without best day -1.79, changed 69 trades on 29 days | gone 94: lost 47, won 47, avg +1.24 | new 1, avg -11.69 | random drop of the same share does as well 0.02
+7m MIRROR (after the fact) | c clearly winning side refused | PAIR: last30 day +9.03->+9.18, lost 48/102->43/94, losing days 11->8; odd day +13.20->+14.00, lost 19/47->17/45, losing days 4->3; even day +4.87->+4.37, lost 29/55->26/49, losing days 7->5; early16 day +5.25->+4.10, lost 17/41->13/33, losing days 6->6;
+     gain range (np.float64(-1.29), np.float64(1.61)), without best day -0.23, changed 8 trades on 7 days | gone 16: lost 9, won 7, avg +1.24 | new 0, avg +0.00 | random drop of the same share does as well 0.26
+[waited 0 s, ran 99 s, 408 MB]

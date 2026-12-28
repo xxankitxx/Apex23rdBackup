@@ -1,0 +1,126 @@
+[
+ {
+  "E": {
+   "level": 2,
+   "slice_us": 56.3,
+   "cycles": 83,
+   "cycle_work_ms_median": 110.75,
+   "cycle_work_ms_max": 230.97,
+   "cycles_over_95ms": 66,
+   "stall_max_ms": 8.976,
+   "stall_top3_ms": [
+    8.359,
+    8.432,
+    8.976
+   ],
+   "stalls_over_1ms": 208,
+   "stalls_over_5ms": 20,
+   "start_late_max_ms": 0.006,
+   "level_after": 0
+  },
+  "B1": {
+   "n": 448,
+   "work_ms": 0.481,
+   "work_p99_ms": 1.123,
+   "work_max_ms": 1.538,
+   "max_after_1s_ms": 102.537,
+   "max_ms": 102.537,
+   "p99_ms": 47.919,
+   "over5": 372,
+   "over20": 40
+  },
+  "B2": {
+   "n": 202,
+   "work_ms": 2.329,
+   "work_p99_ms": 5.591,
+   "work_max_ms": 33.17,
+   "max_after_1s_ms": 60.493,
+   "max_ms": 60.493,
+   "p99_ms": 48.118,
+   "over5": 177,
+   "over20": 26
+  },
+  "cls": "ABOVE_NORMAL_PRIORITY_CLASS",
+  "cpu_s": 9.8,
+  "log": [
+   "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"
+  ],
+  "G": {
+   "n": 575,
+   "work_ms": 1.239,
+   "work_p99_ms": 2.927,
+   "work_max_ms": 5.971,
+   "max_after_1s_ms": 9.469,
+   "max_ms": 9.469,
+   "p99_ms": 2.739,
+   "over5": 2,
+   "over20": 0
+  },
+  "competitors": 0,
+  "boost": "1",
+  "rep": 1,
+  "machine_cpu_pct": 41.8
+ },
+ {
+  "E": {
+   "level": 0,
+   "slice_us": 36.1,
+   "cycles": 97,
+   "cycle_work_ms_median": 65.16,
+   "cycle_work_ms_max": 140.41,
+   "cycles_over_95ms": 18,
+   "stall_max_ms": 10.528,
+   "stall_top3_ms": [
+    6.748,
+    7.277,
+    10.528
+   ],
+   "stalls_over_1ms": 90,
+   "stalls_over_5ms": 12,
+   "start_late_max_ms": 0.022,
+   "level_after": 0
+  },
+  "B1": {
+   "n": 478,
+   "work_ms": 0.205,
+   "work_p99_ms": 0.72,
+   "work_max_ms": 1.192,
+   "max_after_1s_ms": 119.655,
+   "max_ms": 119.655,
+   "p99_ms": 45.398,
+   "over5": 244,
+   "over20": 28
+  },
+  "B2": {
+   "n": 204,
+   "work_ms": 1.901,
+   "work_p99_ms": 5.42,
+   "work_max_ms": 8.817,
+   "max_after_1s_ms": 73.983,
+   "max_ms": 73.983,
+   "p99_ms": 51.941,
+   "over5": 88,
+   "over20": 20
+  },
+  "cls": "ABOVE_NORMAL_PRIORITY_CLASS",
+  "cpu_s": 6.58,
+  "log": [
+   "engine scheduling unchanged by request"
+  ],
+  "G": {
+   "n": 596,
+   "work_ms": 1.596,
+   "work_p99_ms": 4.208,
+   "work_max_ms": 6.703,
+   "max_after_1s_ms": 6.341,
+   "max_ms": 6.341,
+   "p99_ms": 3.831,
+   "over5": 4,
+   "over20": 0
+  },
+  "competitors": 0,
+  "boost": "0",
+  "rep": 1,
+  "machine_cpu_pct": 35.1
+ }
+]

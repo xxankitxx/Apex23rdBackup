@@ -1,0 +1,61 @@
+/* Price row under the clock. Labels and prices keep their slots as the
+   strike rolls, the held badge changes, or only one leg goes quiet. */
+.bar .quote-strip {
+  grid-template-columns: 1.1fr .84fr repeat(2, 1fr);
+  color: var(--ink);
+  background: #0b1b27;
+  font-variant-numeric: tabular-nums;
+}
+.bar .quote-strip > span {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 12px;
+  align-items: baseline;
+  justify-content: center;
+  justify-items: center;
+  padding: 3px 5px 5px;
+}
+.bar .quote-strip small {
+  color: var(--ink-2);
+  font: 600 13px/20px var(--txt);
+  white-space: nowrap;
+}
+.bar .quote-strip b {
+  font: 700 23px/26px var(--num);
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.bar .quote-strip > span > span {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font: 600 14px/18px var(--num);
+  white-space: nowrap;
+}
+#topFut { color: var(--beacon); }
+.bar .quote-strip small em {
+  margin-left: 3px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--deep);
+  font: 700 12px/1.2 var(--txt);
+  letter-spacing: .02em;
+}
+.bar .quote-strip > .q-stale > :is(#topFut,#topCE,#topPE,span),
+body.stale .bar .quote-strip > span > :is(#topFut,#topCE,#topPE) { color: var(--beacon); }
+@media (max-width: 960px) {
+  .bar .quote-strip { padding: 0; }
+  .bar .quote-strip > span { column-gap: 6px; }
+  .bar .quote-strip b { font-size: 19px; }
+  .bar .quote-strip small { font-size: 12px; }
+  .bar .quote-strip > span > span { font-size: 13px; }
+}
+@media (max-width: 810px) {
+  .bar .quote-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .bar .quote-strip > span:nth-child(3) { border-left: 0; }
+  .bar .quote-strip > span:nth-child(n+3) { border-top: 1px solid var(--hair); }
+}
+@media (max-width: 460px) {
+  .bar .quote-strip > span { grid-template-columns: 1fr; padding-inline: 1px; }
+  .bar .quote-strip > span > span { font-size: 12px; }
+}

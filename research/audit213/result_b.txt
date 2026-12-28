@@ -1,0 +1,404 @@
+
+
+################ bridge ################
+
+--- [B] bridge-1 research/audits/doc210/live_bridge.py:330  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: The comparison switches itself off 12 seconds after launch when the worker has not finished loading: "Worker heartbeat missing". The start is a race against a fixed 12 s limit.
+  FAILURE_SCENARIO: The engine starts the worker and allows 12 s for its first heartbeat (line 330, birth = Popen time). The worker writes that heartbeat only inside its loop (live_worker.py 155), after importing the whole engine library at line 146 (871 modules). Tonight (laptop on mains, other agents running) that took 5.1 to 15.1 s of worker CPU; wall 5.3, 5.5, 8.2, 9.0, 9.0, 18.8, 19.1, 78.2, 150.6 s and one start stopped at 12.5 s before any beat: five of ten starts over 12 s. The worker runs below normal priority while engine, feed, gateway, Forecast Lab and browser all start. When it loses, the engine log says "SHADOW 24 stopped comparing: Worker heartbeat missing", the page shows Starting and later Interrupted, and there is no comparison for the whole day (it never restarts). The live engine and the live account are not affected. On a quiet morning it probably passes (24 Dec: supervisor and engine start lines share one second); the margin is the fault.
+  PROOF: py -3.13 -B research/audit213/bridge/e3_start_race.py a real (real worker, steps begin 4 s after start as in the 24 Dec engine log, then 10 a second) -> "ENGINE LOG at 12.5 s: SHADOW 24 stopped comparing: Worker heartbeat missing" / "RESULT real: steps offered 81, frames sent 80, frames read 0 ... first heartbeat None" (run/e3_real.txt). Same script at 03:54 in a quieter minute: "first worker heartbeat at 8.2 s (worker CPU so far 7.6 s) ... frames sent 597, frames read 597, paused False" (run/e3_real_2.txt). e1b_worker_stages.py at normal priority: "import live_session (apex engine library) CPU 7.94 s wall 8.49 s / TOTAL before the first heartbeat CPU 8.77 s wall 9.36 s". e1_init.py g1: "FIRST HEARTBEAT after 78.24 s wall", worker cpu 10.55 s. e7_paths.py case 3: never beat, 11 s -> not stopped; 12.1 s -> "Worker heartbeat missing". Fix proof: e5_fix_check.py (same timeline, fixed after_step): "first worker heartbeat at 18.8 s ... steps offered 1985, frames sent 1839, frames read 1839, most frames waiting 4, paused False ... final report: status Stopped | sent 1839 | consumed 1839". On the patched copy (bridge/copy/): unittest test_transport + test_live_session "Ran 19 tests OK"; without the helper line 3 of them fail; check_bridge on the copy exit 0 "Worker exited cleanly. Final state Stopped. Ring released."
+  FIX: live_bridge.py after_step. OLD:
+        handoff = time.perf_counter_ns()
+        if started >= self.check_at:
+            self.check_at = started + 1.
+            if self.proc.poll() is not None:
+                self.fail(4)
+            elif time.monotonic_ns() - (get(self.buf, HEART) or self.birth) > 12_000_000_000:
+                self.fail(6)
+        if not self.paused and not ok:
+NEW:
+        handoff = time.perf_counter_ns()
+        beat = get(self.buf, HEART)
+        if started >= self.check_at:
+            self.check_at = started + 1.
+            if self.proc.poll() is not None:
+                self.fail(4)
+            elif time.monotonic_ns() - (beat or self.birth) > (12_000_000_000 if beat else 300_000_000_000):
+                self.fail(6)
+        if not self.paused and not self.seq and not beat:
+            # The worker is still loading the engine library. Nothing has been
+            # sent, so nothing is lost: the first frame carries the whole state.
+            eng.__dict__.pop("_shadow24_faults", None)
+            return
+        if not self.paused and not ok:
+Two companion edits, both run on the copy. (1) test_live_session.py, helper link(): after `link.log = lambda *_: None` add `B.put(link.buf, B.HEART, B.time.monotonic_ns())  # a worker that is up`. (2) check_bridge.py: import `from .live_bridge import Link, shared_memory, get, HEART`, and before `link.after_step(e, True, time.perf_counter())` add:
+            ready = time.monotonic() + 300
+            while not get(link.buf, HEART) and time.monotonic() < ready:
+                time.sleep(.05)  # the worker is up
+Cost of the fix: one more header read a step (about 4 us). A start after 09:15 is already marked partial by the worker.
+  V.EVIDENCE: I made it happen with the real worker on port 9497. Held for the first 13 s, it was stopped at 12.2 s with 'Worker heartbeat missing', 110 frames sent, 0 read (bridge_v/run/s13.txt). In process, no beat at 11.5 s passes and at 12.5 s stops. An undisturbed start took 10.7 s to the first beat (limit 12 s). Another took about 18 s after I released it. Wall-clock, other agents running. The worker beats only at live_worker.py 155, after the engine import at 146.
+  V.FIX_NOTE: Tried on a copy with the real worker. First beat at 31.5 s, then 105 sent, 105 read, status Stopped. Still stops at 301 s if there is never a beat, and proc.poll still catches a dead worker. The two companion edits are needed. With them 19 tests pass on the copy and check_bridge exits clean. A start after 09:15 is marked 'Late start' by live_session.py. It does not touch the accounts.
+
+--- [B] bridge-2 research/audits/doc210/live_bridge.py:219  verdict=CONFIRMED fix_ok=False trade=False
+  SUMMARY: One stall of the worker ends the comparison for the rest of the day and nothing restarts it: 160 unread frames (16 s at 10 steps a second) or 12 s without a heartbeat.
+  FAILURE_SCENARIO: The worker runs below normal priority (line 305). When other work fills the processors (tonight other agents; on 10 and 13 Nov parallel jobs; a virus scan, a nightly job, a research run) it falls behind. At 160 unread frames the engine marks "Comparison buffer full" (219-221); at 12 s without a beat "Worker heartbeat missing" (330). `paused` is set once and never cleared (only `self.paused = False` in __init__), so the owner has no comparison from that moment to the close. It says so in the engine log and the page turns Interrupted. The engine is not affected.
+  PROOF: py -3.13 -B research/audit213/bridge/e3_start_race.py b nobeat (12 s rule switched off in the script only): "first worker heartbeat at 19.1 s ... read frame 2 at 19.8 s; frames waiting 144 ... ENGINE LOG at 57.2 s: SHADOW 24 stopped comparing: Comparison buffer full / frames sent 439, frames read 279" = 7.3 frames a second read against 10 offered (run/e3_nobeat.txt). When it gets processor time the worker keeps up: e4_worker_pace.py "340 frames, worker CPU 2.69 s = 8 ms CPU a frame, 10.5 frames a second read, most waiting 4". e7_paths.py case 5: 160 unread accepted, 161st -> "Comparison buffer full"; case 1: 1,000 further calls stay stopped, one log line.
+  FIX: No small fix: stopping instead of dropping frames is the design. The owner should know that any heavy job on the laptop during the session can end the comparison for the day. Smallest mitigation, not run by me: line 21 `SLOTS = 160` -> `SLOTS = 256` (25.6 s of room, mapping 128 MiB; the assert on line 27 allows 256 at most). A real cure is a worker restart that starts a new, partial session; that is new code.
+  V.EVIDENCE: Real worker held for 14 s while tracking: stopped after about 12 s with 'Worker heartbeat missing', and still stopped after release (run/stall.txt). In process: the 161st unread frame gives 'Comparison buffer full', and it stays stopped after the reader has caught up. Milder than stated: a worker allowed to run only 20 % of the time kept up, 1,481 of 1,481 frames (flat fixture books). So 'any heavy job can end it' is too strong. It needs a near-total stall.
+  V.FIX_NOTE: Do not apply SLOTS = 256. It breaks test_invalid_slot_never_acknowledged (ValueError: byte must be in range(0, 256)) and makes the invalid-slot check in read_one meaningless. It also does not help a full stall, because the 12 s heartbeat rule fires before 160 frames (16 s) fill. Leave the code as it is and tell the owner about the limit.
+
+--- [B] bridge-3 research/audits/doc210/live_bridge.py:22  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: After an engine restart later in the day the first frame can be larger than one 512 KiB slot, so the comparison cannot come back: "Live input capture failed (ValueError in send:234)".
+  FAILURE_SCENARIO: On first sight of a book the capture sends every closed trade it has (line 158 `count = before[0] if before else 0`, line 178). After a mid-session engine restart (it happened on 24 Dec at 12:50; the supervisor also restarts a hung engine) the first frame carries all closed trades of the 46 tracked books plus the 204,800-byte quote table. Limit 524,264 bytes. With the real trades of 22 Dec (832 trades, 590,853 bytes) it does not fit; 24 Dec end of day (383 trades, 300,469 bytes + 25,735 start + 204,800 table = 531,004) does not fit either. Line 233 raises, the engine logs "SHADOW 24 stopped comparing: Live input capture failed (ValueError in send:234)" and the rest of the day has no comparison. Restart only; a normal 09:00 start has no trades. Results after a restart are marked incomplete anyway.
+  PROOF: py -3.13 -B research/audit213/bridge/e13_stride.py (real closed trades read from data/paper/2026-12-22.json and 2026-12-24.json, read only): "slot 512 KiB ... 2026-12-22: 832 trades -> sent=False paused=True detail='ValueError in send:234'"; "slot 1024 KiB, mapping 160 MiB made in 1.9 ms | 2026-12-22: 832 trades -> sent=True paused=False | read back 832 trades, restored flag True". e8_real_trades.py: 22 Dec 832 trades = 590,853 bytes, 23 Dec 368 = 288,315, 24 Dec 383 = 300,469. e11_real_step.py: first frame of the real engine 25,735 bytes of JSON. e7_paths.py case 10: 46 books x 6 fabricated trades -> same error.
+  FIX: live_bridge.py line 22. OLD: `STRIDE = 512 * 1024`  NEW: `STRIDE = 1024 * 1024`. Both sides read the constant from the same module. The mapping becomes 160 MiB of commit (pages are touched only when used; made in 2 to 5 ms). Tried in-process only (e13: sent and read back); not run with the real worker. Update the "512 KiB" words in docs 211 and 213.
+  V.EVIDENCE: With the 832 real trades of 22 Dec the first frame is 596,918 bytes of JSON plus the 204,800-byte table, against a limit of 524,264. Result: 'ValueError in send:234', in process and with the real worker (run/trades_now.txt). 24 Dec (383 trades) fits with the small test fixture, but with the live registry and Greeks it is at least 529,584 bytes by arithmetic, so it would not fit. 23 Dec fits.
+  V.FIX_NOTE: STRIDE = 1024 * 1024 worked on a copy with the real worker: 125 sent, 125 read. 19 tests and check_bridge pass. The mapping grows to 160 MiB. The gain is small: after such a restart 21 of 24 pairs were still blocked with 'Order 1: missing entry frame' (net.py 69-70), because the old trades have no entry frame. It restores the stream and the untraded pairs, not full results. Low priority. Update the 512 KiB and 80 MiB words in docs 211 and 213.
+
+--- [B] bridge-4 apex/engine_main.py:4255  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: The handoff is extra work on the engine thread in every loop, 2 to 13 times the 0.10 ms median stated in docs/213, and the engine's own "tick time" log line cannot show it. Owner's rule: no extra work in the engine's step, step time measured first.
+  FAILURE_SCENARIO: Every loop the engine thread builds a JSON row, walks 46 tracked books and copies the 204,800-byte quote table into shared memory (after_step -> send). Measured tonight with the live registry (137 instruments, 84 options): 0.25 to 0.66 ms CPU a call back to back, 0.61 to 1.30 ms when the caches were flushed between calls (live steps are 100 ms apart, so the cold figure is the nearer one). The engine's median tick on 24 Dec was 2 ms. `_loop_stat(self.loop_ms)` runs at line 4252, before the hook at 4255, so the minute line "tick time last minute: p50 ..." leaves the handoff out; only the worker's report shows a peak, and only while the worker lives. The 100 ms cadence is not at risk (the sleep absorbs it, line 4269); the next step starts late only when step plus handoff pass 95 ms. This is a deviation from the owner's rule and an optimistic figure in the doc, not a hang.
+  PROOF: py -3.13 -B research/audit213/bridge/e2_step_cost.py 6000 (CPU by Windows thread cycle time, calibrated). Run 03:22 (run/e2_global.txt): "back to back: plain n=3600 CPU us mean 497.4 p50 454.1 p99 1178.3 | greeks mean 846.9 | greeks+forecast mean 1106.1 | ALL: CPU mean 663.0 us a call"; "2 ms apart, 8 MiB touched between: plain mean 1069.5, greeks 1564.3, greeks+forecast 1886.2 | ALL: CPU mean 1299.4 us a call; wall max 37009 us". Run 03:52 (run/e2_global_b.txt): warm mean 246.1 us (plain p50 140.9), cold mean 614.4 us (plain p50 518.6). e2b_breakdown.py: capture 209 us (loop over 46 books 99 us, orjson 15 us), table copy 105 us. e14_holding.py: flat 200 us, 46 books holding 226 us, holding and owned 291 us. ChatGPT's own benchmark rerun tonight: p50 0.235 to 0.28 ms, p99 0.95 to 1.51 ms, max 2.86 ms. docs/213 tables: medians 0.10 to 0.15 ms.
+  FIX: No code fix is needed for safety. To honour "measured": either accept the figures above, or make the engine log show it by moving the block `if comparison is not None and not comparison.paused: ... log(f"SHADOW 24 handoff disabled: ...")` (lines 4253-4260) up to just before `self.loop_ms = (time.perf_counter() - t0) * 1000` (line 4248), so tick time includes the handoff. Not run by me; it changes what the tick-time line counts, nothing else. Correct the 0.10 ms claim in docs/213.
+  V.EVIDENCE: Confirmed on the facts, not on the size. after_step does run on the engine thread every loop, and _loop_stat (line 4252) runs before it (4255), so the tick-time line leaves it out. My CPU figures by thread cycles, 137 instruments and 84 options, no forecast rows: warm median 0.06 and 0.11 ms, cold median 0.18 and 0.23 ms, cold p99 0.9 ms, over two runs (run/v3a.txt, v3b.txt). That is about 1 to 2 times the 0.10 ms in docs/213. I did not reproduce '2 to 13 times'. No danger to the 100 ms cadence.
+  V.FIX_NOTE: Optional, not needed for safety. By reading only, not run: moving the block above line 4248 changes only what loop_ms and the over-300 ms diagnostics count. Tick-time figures would then not compare exactly with earlier days. In docs/213 say the median is for a warm static test and that a cold step costs about 0.2 ms or more.
+
+--- [C] bridge-5 research/audits/doc210/live_worker.py:193  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: When the comparison stops, the worker prints a 12-line Python traceback into the engine's console (it inherits the engine's output). In the launcher window it reads like an engine crash.
+  FAILURE_SCENARIO: Any stop (buffer full, heartbeat missing, failed step, engine killed) ends in `raise` at line 193 after the Interrupted report is saved. The traceback goes to the inherited stderr, that is the launcher window, between the engine's own lines: "Traceback (most recent call last): ... RuntimeError: Comparison buffer full". The owner sees a traceback during the session although the engine is healthy.
+  PROOF: py -3.13 -B research/audit213/bridge/e10_init_many.py console (run/e10_global.txt): after the engine marks a fault the worker printed "Traceback (most recent call last): / File \"<frozen runpy>\" ... / File ...live_worker.py, line 162, in serve / raise RuntimeError(ring.ERROR[failure]) / RuntimeError: Comparison buffer full", exit code 1.
+  FIX: live_worker.py 189-193. OLD last line of the except block: `        raise`  NEW:
+        print(f"SHADOW 24 worker stopped: {type(exc).__name__}: {exc}. Details in {archive.path / 'worker_error.txt'}", flush=True)
+        raise SystemExit(1)
+Not run by me. The traceback is already kept in worker_error.txt.
+  V.EVIDENCE: In my stall run and my oversize run the worker printed a full Python traceback, ending 'RuntimeError: Worker heartbeat missing' and 'RuntimeError: Live input capture failed', to the parent's console. run_apex.py spawn() does not redirect output, so it lands in the launcher window.
+  V.FIX_NOTE: Run on a copy with the real worker: one plain line, exit code 1, worker_error.txt still written, report still Interrupted.
+
+--- [C] bridge-6 research/audits/doc210/live_bridge.py:353  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: close() can end with TimeoutExpired after 9 s and a log line holding the whole worker command line; the last report on disk then says "Tracking" for ever.
+  FAILURE_SCENARIO: At stop the engine waits 7 s for the worker, terminates it and waits 2 s more (350-353). On a busy laptop the below-normal worker had not finished dying after those 2 s, so `self.proc.wait(timeout=2)` raised. Engine main catches it and logs "SHADOW 24 shutdown: TimeoutExpired: Command '[...python.exe', '-B', '-m', 'research.audits.doc210.live_worker', 'wnsm_...', ...]' timed out after 2 seconds". The engine exits about 9 s later than before (the supervisor allows 180 s, so the books are safe). The worker was killed before its final save, so comparison.json keeps status Tracking with fewer steps than sent.
+  PROOF: run/e3_nobeat.txt: "close() took 9.04 s wall, raised TimeoutExpired: Command '[...live_worker', 'wnsm_d738b672', '17132', ...]' timed out after 2 seconds, worker code None" and "final report: status Tracking | steps 294 | sent 439 | consumed 294". No process was left afterwards (process list checked). With a frozen worker (e1_init.py v1 hang): "CLOSE wall 7.01 s | raised None | worker returncode 1", mapping released.
+  FIX: live_bridge.py close(). OLD:
+            except subprocess.TimeoutExpired:
+                self.proc.terminate()
+                self.proc.wait(timeout=2)
+NEW:
+            except subprocess.TimeoutExpired:
+                self.proc.terminate()
+                try:
+                    self.proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    self.log("SHADOW 24 worker was slow to stop and was terminated; its last report may say Tracking")
+Not run by me.
+  V.EVIDENCE: Shown by the code and by a stub process that does not die within 2 s of terminate: close() raises TimeoutExpired with the whole command line in the message. The shared memory is still released by the finally block. I did not get a real worker to miss the 2 s. A held worker started from .venv closed in 7.0 s with code 1, no Python left behind, and its last report stayed on 'Tracking'.
+  V.FIX_NOTE: Run on a copy with the stub: no exception, one plain log line, memory released. It does not correct the 'Tracking' status on disk. That is cosmetic, because the page belongs to a finished session.
+
+--- [C] bridge-7 apex/gateway.py:247  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: With APEX_SHADOW24=0 the /shadow-24 page says "No current report yet. Checking every 10 seconds" and reloads for ever; it does not say the comparison is switched off.
+  FAILURE_SCENARIO: The owner starts with APEX_SHADOW24=0 and opens the link from the dashboard. The page says today's comparison is unavailable, to check the engine log for SHADOW 24, and refreshes every 10 s all day. Nothing tells him it was switched off on purpose.
+  PROOF: py -3.13 -B research/audit213/bridge/e6_gateway.py (run/e6_gateway.txt): "APEX_SHADOW24=0 (switched off), good report on disk -> 200 UNAVAILABLE page".
+  FIX: gateway.py 246-250. OLD:
+    except (OSError, ValueError):
+        page = ('<title>Shadow books</title><meta http-equiv="refresh" content="10">'
+NEW:
+    except (OSError, ValueError):
+        page = ('<title>Shadow books</title><h2>The comparison is switched off</h2>'
+                '<p>This session was started with APEX_SHADOW24=0.</p>'
+                if os.environ.get("APEX_SHADOW24") == "0" else
+                '<title>Shadow books</title><meta http-equiv="refresh" content="10">'
+(the three following string lines and the closing bracket stay). Not run by me.
+  V.EVIDENCE: I called live_shadow_comparison() with a good report on disk. Without the switch it serves the report. With APEX_SHADOW24=0 it returns 'Today's comparison is unavailable ... No current report yet. Checking every 10 seconds' with a 10 s refresh (run/v7.txt).
+  V.FIX_NOTE: By reading only, not run. The conditional expression takes in the following strings correctly because adjacent strings join first. Every existing check that looks for 'unavailable' runs without the switch, so none should break. Very low priority.
+
+CHECKED OK:
+  - No path found by which Shadow 24 can stop, hang or badly slow the live engine or change a trade: after_step (live_bridge.py 322-344) has no lock, wait, join or file write; one non-blocking process poll a second; one log line when it stops. Read line by line, then run 30,000 calls (e7 case 11).
+  - Link.__init__ does not wait for the worker and did not hang: 13.4, 13.7, 14.3, 14.4, 18.2, 30.2, 34.3 ms wall in 7 runs, at most one 15.6 ms CPU tick (e1_init.py, e10_init_many.py). It creates an 83,886,592-byte mapping and starts the worker with sys.executable.
+  - Both ways of starting work. Global Python 3.13: worker = one python.exe + conhost. .venv: redirector python.exe + real python.exe + conhost. All at BELOW_NORMAL (nice 16384). Environment = the engine's plus three thread caps of 1 (e1 g1, e1 v1, e9 venv). psutil and .venv are not needed by live_bridge or the worker (grep of live_bridge, live_worker, live_session, isolated, display, net, live_evidence, observations, rules: no psutil).
+  - Start that fails: python.exe missing, access denied or no memory -> Link raises, the mapping is given back, engine main logs "SHADOW 24 unavailable, primary engine continues". A worker that exits at once -> "Comparison service exited" at the first check (e15_start_fail.py).
+  - A frame from a REAL engine step passes the capture: real apex.engine_main.Engine in sim mode on port 9487, private folder, copy of the live instrument list, hand-filled table, 171 books, 25 steps -> 25 of 25 frames accepted, first 25,735 bytes of JSON then 1,208 to 7,587 (e11_real_step.py). ChatGPT had run zero engine steps.
+  - End to end with real engine steps and the real worker: 150 frames sent = 150 read, most waiting 4, 24 pairs, comparable True, no issue on any pair, close 0.57 s (e12_end_to_end.py).
+  - Nothing grows on the engine side: 30,000 calls, live objects 61,034 -> 61,081, RSS 95.6 -> 95.6 MiB (e7 case 11). Capture keeps a fixed list of 46 books; the fault set is bounded by the number of distinct fault names.
+  - "paused" never comes back on: only `self.paused = False` in Producer.__init__; 1,000 further calls after a stop send nothing and log nothing (e7 case 1). The engine loop skips the call once paused (engine_main.py 4255); if called it costs 1.2 us.
+  - Every ending is said with its reason (e7_paths.py): worker gone -> "Comparison service exited"; beat 12.1 s old -> "Worker heartbeat missing"; failed step after frames -> "Native step failed"; ring full at the 161st unread frame -> "Comparison buffer full"; capture error -> "Live input capture failed (ValueError in encode:96)"; a tracked book's rule raised -> "Native book or signal error (exit n01_ctl_flow)". A pre-day start retry does not stop it (ChatGPT's test passes).
+  - Registry change mid-session: the next frame carries registry and Greeks again, not stopped (e7 case 8). Frames have no clock rule: they flow after 15:30 until the loop ends; at stop the worker drains and writes Stopped or Closed (e5, e12).
+  - The two 'one error ends the day' rules would not have fired in December: data/logs/engine.log has 0 'faulted:' lines and 0 'Traceback' lines in 18 live sessions (1 to 24 Dec).
+  - close() does not hang shutdown: 0.32 to 0.74 s with a healthy worker (e1, e3, e5, e12); 7.01 s with a frozen worker tree, then killed, mapping released (e1 v1 hang). Bounded at 9 s; the supervisor allows 180 s.
+  - Engine killed hard: worker python gone after 1.29 s (global) and 1.40 s (.venv), mapping freed after 0.88 and 0.99 s, report on disk says Interrupted "Live engine stopped without a final marker". Terminating the .venv redirector kills the real engine process in 0.05 s (e9_kill.py). Nothing left behind.
+  - Names: the ring name is random for each launch (wnsm_xxxxxxxx) and is handed to the worker on its command line, so a test cannot reach the live ring. Folder = <engine data folder>/shadow24 for port 8780, shadow24_<port> otherwise (live_worker.py 45-46, gateway.py 234). Other agents' workers on ports 9482 and 9488 ran at the same time as mine without a clash.
+  - My runs wrote only under research/audit213/bridge/. Live data/paper, data/learning, data/logs and data/instruments.json still carry 24 Dec times; no shadow24 folder exists in data/ now.
+  - tests/ never mentions Shadow 24 (grep for doc210, shadow24, SHADOW24, live_bridge, shadow-24: 0 files). test_transport run directly with its own data folder writes no file, only the empty folders learning, logs and paper that importing apex.config makes.
+  - Marks in engine_main.py when Shadow 24 is off: _fault (891) is one getattr, on an exception only; lines 1359 and 2925 are one attribute store each a step; the loop does one `is not None` test. When stopped the mapping and the dead worker's handle stay until close(), nothing else.
+  - Gateway route /shadow-24, 21 cases (e6_gateway.py): no folder, no pointer, empty pointer, report not written yet, three path escapes, absolute path, yesterday's date, upper-case token, non-ASCII bytes, 1 MiB of junk, directories in place of files, off switch, old launch, bad APEX_SHADOW24_AFTER. Always status 200, never raises, nothing is served from outside shadow24_<port>/<today>/<32 hex>/comparison.html. Cache-Control no-store.
+  - shadow24.js: the fetch has a 4 s timeout and a catch; a missing table keeps the last snapshot and says "Refresh failed"; it stops when the status is not Tracking or Starting. The ids and functions it needs (refresh, status, summary, period, empty, byId, pairs, update, checkAge) are all in display.py (grep).
+  - Ring logic read by hand and exercised: a slot is reused only when no frame is unread (slot 0) or it is the next free one; HEAD is published after all bytes; the reader moves TAIL after its copies. ChatGPT's wrap test passes; 1,839, 597 and 398 frames were sent and read without a gap (e5, e3, e4).
+  - ChatGPT's own transport checks tonight: unittest research.audits.doc210.test_transport 5 of 5 OK; check_bridge passed ("One sample. 24 pairs. All 24 controls matched. Gateway read OK. Worker exited cleanly. Ring released."); benchmark_handoff --transport validated 2,400 messages; benchmark_handoff static 1,200 sends. check_bridge and the benchmark set their own port 18781 and a temporary folder whatever APEX_PORT says.
+  - No source of a non-Exception in after_step inside the engine: SIGINT is ignored in engine main (4374) and the worker has its own hidden console. A KeyboardInterrupt forced inside the capture is not contained (e7 case 9), but nothing can raise one there.
+  - Leftovers after my work: no python of mine in the process list, apex_table_v1_p9487 and apex_state_v1_p9487 not held, no file outside research/audit213/bridge/ and research/audit213/bridge.md.
+
+NOT CHECKED:
+  - The real 09:00 start on a quiet laptop (engine, feed, gateway, Forecast Lab and browser starting together). All wall-clock start times were taken with ten other agents running; needs one supervised start, or the bridge-1 fix which removes the race.
+  - A held position's fields that the engine changes in place are not resent: the capture resends a book only when trade count, pending entry time, entry time, pending-exit flag, owner or takeover change (live_bridge.py 147-156). conductor.py 1043 sets pos["unresolved"] in place. Whether the worker's copy then gives a wrong control result was not traced; needs the worker auditor or a test with an unresolved account position.
+  - The fixes for bridge-3 (1 MiB slot), bridge-5, bridge-6 and bridge-7 were not run with the real worker or gateway; only bridge-1 was run (e5 and the patched copy). bridge-2's SLOTS = 256 was not run.
+  - check_page (browser), check_priority, verify (71 tests) and diagnose_handoff were not run: outside the transport or covered by other auditors.
+  - Worker cost on real market data and real trades: only fabricated flat books (8 ms CPU a frame) and 150 real-engine steps on a static table were measured.
+  - Whether the worker's 'SHADOW 24 tracking 24 paper pairs' line appears in the real launcher window: seen only with output redirected to a file.
+  - An engine left running across midnight: by reading, the worker raises 'Different session date' (live_session.py 136-137) and the comparison ends. Not run; a session never spans midnight.
+  - The idle-laptop cost of the engine library import: tonight 5.1 to 15.1 s of CPU for the same work, so the laptop's speed itself moved by a factor of three during the audit.
+
+VERIFIER NEW:
+  - Severity C, research/audits/doc210/net.py 69-70: after any engine restart during the day, a pair whose original had already closed a trade is unusable to the close ('Order 1: missing entry frame'), even when the first frame fits. With the real 22 Dec trades 21 of 24 pairs were blocked. This looks like the design. The report only says 'Full-day results are incomplete'. The owner should know that a mid-session restart ends the useful comparison for the pairs that had already traded.
+
+
+################ worker ################
+
+--- [B] W1 research/audits/doc210/live_bridge.py:330  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: The engine gives the worker 12 s from launch to its first heartbeat. The worker beats only after it has imported apex.engine_main (live_worker.py 146, 155). A slower start is read as a dead worker. Shadow 24 is then off for the whole session. There is no retry. It is announced: one engine log line and an Interrupted page.
+  FAILURE_SCENARIO: 09:00 start. Engine, feed, gateway and Forecast Lab load together. The worker runs at BELOW_NORMAL priority and needs 4.6 to 16.2 s of CPU before its first heartbeat (5.5 s of 7.4 s of imports is SciPy via apex.engine.quantview). If the first heartbeat comes later than 12 s after launch while the engine is stepping, after_step calls fail(6). The owner sees 'SHADOW 24 stopped comparing: Worker heartbeat missing' in the engine log and an Interrupted page. He loses the day's comparison of the 24 books. The live account is not touched. Tonight 3 of 13 real starts took over 12 s and 3 more over 10 s (machine loaded by other agents). The same 12 s rule also ends the comparison if the worker gets no CPU for 12 s later in the day (stall1 run); the fix does not change that.
+  PROOF: Run: APEX_PORT=9488 py -3.13 -B -X utf8 research/audit213/worker/drive.py --race --suspend 6 --tag race_slow. The real worker is held back 6 s after launch; the stand-in engine calls Link.after_step 10 times a second from launch, as the engine does. Output (result_race_slow.json): engine_stopped_comparing_at_s 12.71, fault 6, engine_log 'SHADOW 24 stopped comparing: Worker heartbeat missing', worker_first_heartbeat_s 20.9, worker_exit 1, frames_sent 127. Without any hold, 13 real starts took 5.1 to 29.2 s wall-clock to the first heartbeat (4.6 to 16.2 s CPU): 29.2, 23.6 and 14.5 s were over the limit. Those runs did not trip only because my harness, like check_bridge.py, did not step during the start. Fix tested on a copy (research/audit213/worker/fixcopy): drive.py --copy --race --suspend 14 gave first heartbeat at 15.7 s, fault 0, engine_log empty, 41 frames sent, 41 consumed, exit 0 (result_race_fixed.json). On the copy ChatGPT's verify --parallel-accounts says 'Ran 76 tests in 1.301s / OK' and check_bridge says 'One sample. 24 pairs. All 24 controls matched. Gateway read OK.' Without the two companion edits 3 tests and check_bridge fail on 'link.seq == 1' (seen).
+  FIX: File research/audits/doc210/live_bridge.py, Link.after_step. Two replacements.
+(1) OLD:
+        if started >= self.check_at:
+            self.check_at = started + 1.
+            if self.proc.poll() is not None:
+                self.fail(4)
+            elif time.monotonic_ns() - (get(self.buf, HEART) or self.birth) > 12_000_000_000:
+                self.fail(6)
+NEW:
+        beat = get(self.buf, HEART)
+        if started >= self.check_at:
+            self.check_at = started + 1.
+            if self.proc.poll() is not None:
+                self.fail(4)
+            elif time.monotonic_ns() - (beat or self.birth) > (12_000_000_000 if beat else 90_000_000_000):
+                self.fail(6)
+(2) OLD:
+        elif not self.paused:
+            # Live loop retains a minimum 5 ms sleep on its 100 ms cadence.
+NEW:
+        elif not self.paused and beat:
+            # Nothing is queued while the worker is still loading: its first frame carries the whole state.
+            # Live loop retains a minimum 5 ms sleep on its 100 ms cadence.
+Companion edits, needed or ChatGPT's own checks fail:
+(3) research/audits/doc210/test_live_session.py, LiveSessionTests.link(). OLD:
+        link.birth = B.time.monotonic_ns()
+NEW:
+        link.birth = B.time.monotonic_ns()
+        B.put(link.buf, B.HEART, link.birth)   # a worker that has reached its loop
+(4) research/audits/doc210/check_bridge.py. OLD:
+        from .live_bridge import Link, shared_memory
+NEW:
+        from .live_bridge import HEART, Link, get, shared_memory
+OLD:
+            e.day = t.date().isoformat()
+            link.after_step(e, True, time.perf_counter())
+NEW:
+            e.day = t.date().isoformat()
+            ready = time.monotonic() + 90
+            while not get(link.buf, HEART) and time.monotonic() < ready:
+                time.sleep(.05)
+            link.after_step(e, True, time.perf_counter())
+Cost on the engine thread: one 8-byte read of the ring header per step instead of one per second (not measured separately). Exact texts: research/audit213/worker/fix2_live_bridge_after_step.txt, fix2_test_fixture.txt, fix2_check_bridge.txt. Patched files: research/audit213/worker/fixcopy/research/audits/doc210/.
+  V.EVIDENCE: Own harness (research/audit213/worker_v/v.py, port 9498, real worker). Worker held 14 s while the engine stand-in stepped from launch: stopped at 12.13 s with 'Worker heartbeat missing', 120 frames sent, worker exit 1, report Interrupted (r_orig_race_14.json). Held 8 s (first beat 9.29 s): no fault. Likelihood is lower than the auditor's figures suggest: at 04:12, with little other load, a start needed 1.1 to 1.9 s CPU and beat after 1.3 to 2.0 s wall-clock. The risk is a cold or loaded start. The check first runs after the engine's first completed step, so a slow engine start also gives the worker time.
+  V.FIX_NOTE: With the fix, held 14 s: first beat 15.4 s, no fault, 60 frames sent and taken. Both edits are needed: a longer limit alone would fill the 160-slot ring in 16 s. Companion edits are needed: without them 3 of 76 tests and check_bridge fail; with them 76 OK and check_bridge OK. Side effect, only on a start in market hours: a request or trade made while the worker loads marks the first frame 'restored', so the page says full-day results are incomplete (mid.py: original False, fixed True). That is honest. No effect on trading.
+
+--- [B] W2 research/audits/doc210/live_worker.py:32  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: The worker's own _write (lines 32-42) tries os.replace 6 times in 75 ms and then raises. One short lock on comparison.json, comparison.html or current.txt kills the worker. It does not use apex/fsutil.replace, which is the owner's rule for file writes. The report left on disk still says Tracking.
+  FAILURE_SCENARIO: Any program holds comparison.json or comparison.html open for more than 75 ms while the worker saves (every 5 s and on every close): Defender, the search indexer, a backup tool, a script or editor reading the file. os.replace is refused. _write raises PermissionError. The save in the except block is refused too. The worker exits with code 1. Engine log: 'SHADOW 24 stopped comparing: Comparison service exited'. The report on disk stays at 'Tracking', never 'Interrupted', so the page shows the last figures with only the stale warning. comparison.json.tmp is left behind. The comparison is off for the rest of the day. The live account is not touched. apex/fsutil.py records 1,726 refused swaps of one dashboard file on 12 Nov and locks of over a second.
+  PROOF: Run: APEX_PORT=9488 py -3.13 -B -X utf8 research/audit213/worker/drive.py --frames 20 --lock 0.6 --tag lock1. A plain reader opened comparison.json and held it 0.66 s across one 5-second save. Output (lock1.log, result_lock1.json): worker_exit 1; worker_error_tail "PermissionError: [WinError 5] Access is denied: '...comparison.json.tmp' -> '...comparison.json'"; engine_log 'SHADOW 24 stopped comparing: Comparison service exited'; fault 4; status_left_on_disk 'Tracking'; files_left comparison.html, comparison.json, comparison.json.tmp, worker_error.txt; sent 109, consumed 98. Fix tested on the copy: drive.py --copy --frames 20 --lock 0.6 --tag lock_fixed: reader_held_s 0.63, fault 0, engine_log empty, worker alive, sent 121, consumed 121, close returncode 0, files_left comparison.html and comparison.json only.
+  FIX: File research/audits/doc210/live_worker.py. OLD:
+def _write(path, data):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(data)
+    for attempt in range(6):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(.015)
+NEW:
+def _write(path, data):
+    from apex import fsutil  # only after serve() has redirected APEX_DATA
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(data)
+    # A scanner, the indexer or a reader of the page can hold the target. Wait like every
+    # other writer. A refused snapshot is rewritten at the next save.
+    return fsutil.replace(str(tmp), str(path), budget_s=fsutil.DEFAULT_BUDGET_S, must=False)
+The worker can now wait up to 3 s per file (heartbeat limit 12 s, ring 16 s). Exact text: research/audit213/worker/fix1_live_worker_write.txt.
+  V.EVIDENCE: comparison.json held open 0.6 s across a save: worker exit 1, PermissionError WinError 5, report left at 'Tracking', comparison.json.tmp left behind (r_orig_lock_0.6.json). current.txt held open 1 s at the start: worker exit 1 before its first heartbeat (r_orig_pointer_1.json).
+  V.FIX_NOTE: Works: the patched worker survived 0.6 s and 4 s holds on comparison.json and a 1 s hold on current.txt. Make one change: must=False should not cover current.txt. It is written once, and when held 6 s the write was refused silently and the worker stopped with the wrong reason 'Superseded by a new engine session' (r_copy_pointer_6.json). Use def _write(path, data, must=False), pass must=must to fsutil.replace, and call _write(self.current, self.owner, must=True) in Archive.__init__. This variant was not run. By reading: a final save refused for the full 3 s would still leave 'Tracking' on disk; rare. No effect on trading.
+
+--- [C] W3 research/audits/doc210/live_worker.py:113  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: Every worker start leaves its private settings folder data/shadow24[_port]/state/<session>/ behind: copies of bench.json (114,868 bytes) and expiry_switch.json (8,042 bytes) and three empty folders. Nothing removes them.
+  FAILURE_SCENARIO: Each engine start adds about 123 KB under data/shadow24/state. They pile up day after day and travel with every commit or backup of data/. No effect on trading or on the comparison.
+  PROOF: After 13 worker starts on port 9488, find data/shadow24_9488 -type f listed 13 bench.json and 13 expiry_switch.json under state/ (03:46). On the patched copy (drive.py --copy --frames 20 --tag tidy_fixed) data/shadow24_9488/state is empty after the close and the archive still holds comparison.json, comparison.html and current.txt; close returncode 0.
+  FIX: File research/audits/doc210/live_worker.py, end of serve(). OLD:
+        save(f"{type(exc).__name__} · {exc}")
+        raise
+NEW:
+        save(f"{type(exc).__name__} · {exc}")
+        raise
+    finally:
+        shutil.rmtree(private, ignore_errors=True)  # private settings folder, not a record
+Exact text: research/audit213/worker/fix3_live_worker_tidy.txt.
+  V.EVIDENCE: All 5 original runs that got past start-up left state/<session>/learning/bench.json (114868 bytes) and expiry_switch.json (8042 bytes). git check-ignore shows no rule for data/shadow24, so they would go into commits.
+  V.FIX_NOTE: With the fix no state files were left after a normal close, nor after the worker's own error exit. The folder name is a fresh uuid, so only the worker's own folder is removed. A killed or terminated worker still leaves its folder. No effect on trading.
+
+--- [C] W4 research/audits/doc210/live_worker.py:3  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: Unused import: 'from datetime import datetime' is never used in live_worker.py.
+  FAILURE_SCENARIO: None at run time. Untidy only.
+  PROOF: AST scan of live_worker, live_session, live_evidence, isolated, observations, net, rules and display: the only unused import is live_worker {'datetime': 3}. With the line removed on the copy the worker runs and ChatGPT's 76 tests pass.
+  FIX: File research/audits/doc210/live_worker.py. OLD:
+from datetime import datetime
+from multiprocessing import shared_memory
+NEW:
+from multiprocessing import shared_memory
+  V.EVIDENCE: grep finds 'datetime' once in live_worker.py, the import on line 3.
+  V.FIX_NOTE: With the line removed on my copy the worker ran, the 76 tests passed and check_bridge passed.
+
+CHECKED OK:
+  - No live file is written by the worker. How: an audit hook inside the real worker (research/audit213/worker/hook/sitecustomize.py) logged every write-open, rename, mkdir and delete in a quiet run (31 frames) and a busy run (301 frames with proposals on every frame). Every write is under data/shadow24_9488/: current.txt, <day>/<session>/comparison.json and .html (and .tmp), decisions.jsonl, worker_error.txt, state/<session>/learning/bench.json and expiry_switch.json, empty state/<session>/paper and logs.
+  - data/ and logs/ are unchanged by a worker day. How: a listing of all 37,977 files (name, size, time) before and after a run showed only additions under data/shadow24_9488/. After my clean-up the listing equals the 03:12 listing: 0 lines differ.
+  - Shared memory is private to the pair. How: the hook wrapped CreateFileMapping and OpenFileMapping. The worker opened exactly one mapping, the engine's ring wnsm_<random>, 83,890,176 bytes. It opened no live name (apex_table, apex_state).
+  - The worker opens no socket, starts no subprocess, opens no database and plays no sound. How: audit hook events in both runs.
+  - Live files are only read: data/learning/bench.json and expiry_switch.json (copied once at start) and data/learning/day_levels.json (4 reads). The secrets folder is not read. How: audit hook, names only.
+  - Private fills cannot write forecast links into the baseline (docs/210 claim). How: research/audit213/worker/feedback_check.py on p02_clock, p05_adaptive, n01_ctl_flow, spot_dc12_t12_first, spot_dc12_t12_1130. A private entry and fill made 0 forecast-link calls, changed no fire counter, did not touch the weather object or the baseline book. The same fill through the baseline's own context made 1 link call, changed fires and touched weather 388 times, so the test can see a leak.
+  - The engine reads nothing back from the worker's folder. How: grep of apex/ and run_apex.py: only gateway.py reads data/shadow24*/current.txt and comparison.html to serve the page.
+  - Priority and thread limits are as documented. How: psutil on the real worker: priority class BELOW_NORMAL (16384) with py -3.13 and with .venv (shim and real interpreter); OPENBLAS, OMP and MKL thread limits of 1 are in its environment; one Python thread; the live priority boost in host_perf is not applied to it.
+  - No spin while idle. How: psutil over 15 to 20 s with no frames: 0.5 to 2.1 % of one CPU, 0 write calls, 0 bytes written.
+  - No orphan when the engine dies. How: killed only the stand-in engine's python process. The worker left by itself after 1.7 s (py -3.13) and 1.0 s (.venv, shim gone too) and wrote 'Interrupted: Live engine stopped without a final marker'.
+  - Clean close leaves nothing. How: return code 0 in 0.4 to 0.6 s, final status Stopped or Closed, and reopening the ring by name gives FileNotFoundError. All 14 rings of my recorded runs were checked at the end: none held. No python of mine is left.
+  - Outside market hours the worker behaves. How: frames stamped 08:50 and then 15:45 were processed normally, the report carried 'Outside market hours. Market coverage is unverified.', and the close after 15:40 wrote 'Closed'.
+  - The worker keeps up with 10 frames a second. How: 400 paced frames cost 7.1 ms CPU each with a peak backlog of 1 frame; bursts ran at 138 and 175 frames per wall-clock second.
+  - No memory growth on quiet frames. How: 3,000 frames in a row: resident memory flat at 251.5 MB from frame 750 to frame 3,000.
+  - A starved worker never blocks the engine. How: worker suspended 18 s while frames kept coming: the engine marked fault 6 after 11.2 s with 112 frames queued, and after_step then cost 0.012 ms median. The worker later drained the queue, wrote Interrupted and left; the ring was released.
+  - Rules T, R, D match docs/210 section 2. How: research/audit213/worker/rules_fees_check.py, 17 hand-worked cases including the document's own examples; book counts 14, 6 and 4.
+  - Unknown input leaves the original decision. How: 4 unknown cases return 'unknown' and veto() answers False for Evidence and LiveEvidence (3 books each).
+  - Fees are charged once. How: a gross signal trade of 975 units from 100 to 110 gives fees 297.09 and net 9,452.91 by hand and in NetLedger; an account trade keeps its own net -1,251.49 and fees 276.49.
+  - ChatGPT's own checks pass. How: with APEX_PORT=9488, 'verify --parallel-accounts' ended 'Ran 76 tests in 12.656s / OK / Offline startup only. 171 originals, 24 private, 0 steps. Parallel accounts requested = True.' and 'verify' ended 'Ran 76 tests in 11.084s / OK / Offline startup only. 166 originals, 24 private, 0 steps. Parallel accounts requested = False.' Both exit 0. Both set port 18781 and a temp folder themselves.
+  - ChatGPT's fill, exit and ledger tests write nothing into data/ or logs/. How: 52 tests (test_isolated, test_live_session, test_net, test_live_evidence, test_observations) under the audit hook: one temp file in the system Temp folder only.
+  - My runs left nothing behind. How: data/shadow24_9488 (17 sessions, made only by my runs) removed; no file in research/audits/doc210 changed since 03:10; nothing in apex/ or tests/ changed by me.
+
+NOT CHECKED:
+  - CPU per frame with open positions, real signals, fills and exits in the worker. My frames are constructed; a tape or live session was not allowed.
+  - Whether the 24 controls match the originals on real fills. Only ChatGPT's unit tests and its one-sample check_bridge cover it.
+  - Ring full (fault 1) with the real worker. The 12 s heartbeat limit tripped first in my stall run.
+  - Worker start-up at a real 09:00 launch with engine, feed, gateway and Lab starting together, and with a cold file cache after a boot. Tonight's times are under other agents' load with a warm cache.
+  - A full minute without frames. I ran 15 and 20 s.
+  - A backward clock step (live_session.py 142-143 raises and stops the worker) and a laptop sleep longer than 12 s.
+  - Process number reuse after the engine dies. live_worker.py 17-29 reopens the engine by number every second; a reused number would keep the worker waiting.
+  - A lock on the .tmp file itself. tmp.write_bytes is unguarded before and after the W2 fix.
+  - A whole day (about 225,000 frames) of memory and of decisions.jsonl growth with real trades.
+  - A same-day engine restart: whether the books the worker rebuilds from config always equal the engine's reloaded books.
+  - The extra cost of the W1 fix on the engine thread (one 8-byte header read per step). Not measured separately.
+  - The page text and the gateway route, the second half of display.py, and live_evidence's 250 ms sampling beyond ChatGPT's tests.
+  - test_policy_parity, test_forecast_coverage and test_display were not read line by line. They pass inside verify's 76 tests.
+
+VERIFIER NEW:
+
+
+################ sched ################
+
+--- [B] sched-1 apex/host_perf.py:65  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: The two off switches are compared with exactly "0". Typed on one line in cmd.exe the value is "0 " (trailing space), so APEX_THREAD_BOOST and APEX_SHADOW24 both stay ON. Same rule at apex/engine_main.py:4386, apex/gateway.py:238, run_apex.py:1054.
+  FAILURE_SCENARIO: Owner wants the old behaviour and types in cmd: set APEX_SHADOW24=0 && set APEX_THREAD_BOOST=0 && ApexOptions.cmd start (or leaves a space after the 0). cmd stores '0 '. The engine still builds the Shadow 24 link and runs the handoff on the engine thread all day, thread +2 stays on, and the preflight prints PASS instead of the NOTE. Owner believes both are off. The words off, false, no, 00 and ' 0' also leave it on. Only the log lines ('SHADOW 24 paper comparison starting', 'verified base 12') show it.
+  PROOF: research/audit213/sched/trailing_space.cmd run with cmd /c printed: APEX_THREAD_BOOST = '0 ' | APEX_SHADOW24 = '0 ' / thread boost switched off: False | shadow 24 switched off: False. research/audit213/sched/switch_words.out: '0' -> level 0 'unchanged by request'; 'off','false','no','OFF',' 0','00','1' -> level 2 'verified base 12'. With .strip() on a copy (host_perf_fix_copy.py, fix_copy_test.out) '0 ' gives level 0 in both Pythons.
+  FIX: apex/host_perf.py:65 old: if os.environ.get("APEX_THREAD_BOOST") == "0":  new: if os.environ.get("APEX_THREAD_BOOST", "").strip() == "0":
+apex/engine_main.py:4386 old: os.environ.get("APEX_SHADOW24", "1") != "0":  new: os.environ.get("APEX_SHADOW24", "1").strip() != "0":
+apex/gateway.py:238 old: if (os.environ.get("APEX_SHADOW24") == "0" or  new: if (os.environ.get("APEX_SHADOW24", "").strip() == "0" or
+run_apex.py:1054 old: if os.environ.get("APEX_SHADOW24", "1") == "0":  new: if os.environ.get("APEX_SHADOW24", "1").strip() == "0":
+Keep the check in step: research/audits/doc210/check_priority.py:93 old: os.environ.get("APEX_THREAD_BOOST") != "0"  new: os.environ.get("APEX_THREAD_BOOST", "").strip() != "0"
+  V.EVIDENCE: My own v1.cmd: set APEX_SHADOW24=0 && set APEX_THREAD_BOOST=0 && python stores '0 '. Real live_dispatch still gave thread level 2. The real conditions, cut from the sources, gave engine_main 4386 True (link built), run_apex 1054 False (no NOTE), gateway 238 False. With set "X=0" all of them switch off. It needs a space left after the 0, so I would rate it C.
+  V.FIX_NOTE: .strip() at the four places is the smallest change. Defaults stay the same (unset = on). No trading effect. The check_priority.py line is optional.
+
+--- [B] sched-2 requirements-win313.txt:18  verdict=CONFIRMED fix_ok=True trade=True
+  SUMMARY: The two ways of starting are not the same software. Of the 44 packages both Pythons have, 35 differ in version. .venv was built 28 Dec 02:03-02:06 and has never held a broker socket or run a session. Three of 53 numeric test items give different bytes.
+  FAILURE_SCENARIO: Owner starts with ApexOptions.cmd (.venv): feed runs python-engineio 4.15.3 / python-socketio 5.20.0 / requests 2.34.2, engine runs numpy 2.5.5 / pandas 3.1.2 / scipy 1.18.1 / scikit-learn 1.10.0, gateway runs fastapi 0.168.4 / starlette 1.11.2 / uvicorn 0.58.0. Owner starts with py -3.13: 4.14.0 / 5.17.0 / 2.32.5, 2.4.3 / 3.0.1 / 1.17.1 / 1.9.1, 0.136.3 / 1.3.1 / 0.49.0, the set that ran every live day. Any difference in behaviour first shows at the 09:00 connect or in the first engine steps. I found no failure; I could not run a session or a replay to rule one out. A trade difference between the two ways is possible and not shown.
+  PROOF: research/audit213/sched/pkgs_py313.json and pkgs_venv.json (importlib.metadata in each Python). .venv/pyvenv.cfg dated 28 Dec 02:03. docs/213 line 123: online preflight failed, not redone. numeric_parity.py (fixed inputs, sha256 of float64 bytes, both Pythons): 50 of 53 identical (Black-76 price, implied vol, Greeks, SVI fit, ema/rma/sma/wma/sd/slope/rsi, corrcoef, median, percentiles, pandas ewm/rolling mean/std). Differ: pandas rolling(30).corr all 3,971 values, largest relative 6.5e-9; np.polyfit degree 2, 1.5e-12; np.linalg.lstsq, 1.3e-15 absolute (numeric_diff.py). Engine uses those shapes at apex/engine/indicators.py:1636 and :1515. Socket code: engineio differs in 19 lines of HTTP-session handling not used with transports="websocket"; socketio client.py identical (diff files in my folder).
+  FIX: No code change. The owner picks one way for today. The way that ran on 24 Dec is: py -3.13 run_apex.py preflight, then py -3.13 run_apex.py live. To make both ways the same software later, pin requirements-win313.txt to the set that ran live (line 18 numpy==2.5.5 -> numpy==2.4.3, line 21 pandas==3.1.2 -> pandas==3.0.1, line 28 python-engineio==4.15.3 -> python-engineio==4.14.0, line 29 python-socketio==5.20.0 -> python-socketio==5.17.0, line 31 requests==2.34.2 -> requests==2.32.5, and the other 29) and rebuild .venv. That needs package installs and the owner's word.
+  V.EVIDENCE: The version difference is a fact: my count is 44 common packages, 35 differ (engineio 4.14.0/4.15.3, numpy 2.4.3/2.5.5, pandas 3.0.1/3.1.2, sklearn 1.9.1/1.10.0). My inputs: ewm and rolling std identical, rolling corr differs up to 2e-10 relative, polyfit degree 1 up to 1.2e-10. No failure and no trade difference was shown. The two engine lines named are indicator-panel readings. The real Engine.IO read loop works in both Pythons (v5.py).
+  V.FIX_NOTE: Advice only, no code. Using py -3.13 today is the lower-risk way, since it is the set that ran live. Re-pinning needs installs and the owner's word. Treat 'changes trading' as unproven.
+
+--- [B] sched-3 research/audits/doc210/live_worker.py:46  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: A comparison run with a private port writes data/shadow24_<port>/ inside the live data folder. Git does not ignore it. It trips the test fence.
+  FAILURE_SCENARIO: Any check or test of the comparison with its own port and the default data folder writes D:\ApexOptions\data\shadow24_<port>\<day>\<run>\comparison.html, comparison.json, worker_error.txt. A pytest session running at the same moment ends with an ERROR from the conftest fence although every test passed. The folders stay behind and a commit of everything not ignored takes them. data/shadow24_9488 holds five run folders from 03:19 to 03:35 today. It is not mine (my port is 9489) and I did not remove it.
+  PROOF: research/audit213/sched/pytest_install.out: 'the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfff...\comparison.html, ...comparison.json, ...worker_error.tx' then '17 passed, 1 error'. Rerun with APEX_DATA in my folder (pytest_install_own_data.out): 17 passed, exit 0. git check-ignore data/shadow24_9488 prints nothing. No data/shadow24_9489 exists.
+  FIX: .gitignore, after the line data/replay/ add the line: data/shadow24_*/   (the live folder data/shadow24/ stays tracked). Whoever runs on port 9488 removes data/shadow24_9488 when done. Checks with a private port should also set APEX_DATA to their own folder.
+  V.EVIDENCE: With a copy of the conftest and a private data folder, a test that opens live_worker.Archive on port 9499 passed and then errored: 'touched the LIVE data tree: ...shadow24_9499\current.txt'. git check-ignore on data/shadow24_9499/... returns 1 (not ignored). data/shadow24_9488 no longer exists as of 03:57. It only happens when a run uses its own port with the default data folder.
+  V.FIX_NOTE: data/shadow24_*/ in .gitignore ignores the port folders and leaves data/shadow24/ tracked (checked with git check-ignore). It cures only the commit half. The fence error needs a private APEX_DATA for such runs. Nothing left to remove.
+
+--- [C] sched-4 apex/host_perf.py:31  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: ensure_live_priority needs psutil for two kernel32 calls, while the same file already uses ctypes for the thread level. In .venv a failed psutil import leaves feed and engine at NORMAL class all day.
+  FAILURE_SCENARIO: Started through .venv, the real interpreter begins at NORMAL because the venv redirector does not pass the ABOVE_NORMAL flag on. If psutil cannot import there, the process stays NORMAL, the thread boost is refused, and the only sign is two WARNING lines in feed.log and engine.log. The 10 Nov protection against other load is lost for that session. psutil 7.2.2 is installed in both Pythons today, so this does not happen today.
+  PROOF: research/audit213/sched/dispatch_cases_venv.out, row 'no_psutil flag=ABOVE': class NORMAL->NORMAL level 0/0/0, log ['WARNING: apex.engine_main priority unverified (ModuleNotFoundError)', 'WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL']. Same case with py -3.13: class ABOVE_NORMAL kept, level 0/2/0. Replacement tried on a copy (host_perf_fix_copy.py, fix_copy_test.out): .venv no_psutil -> NORMAL -> ABOVE_NORMAL, level 2, same log lines; HIGH and BELOW_NORMAL still left alone with the same WARNING.
+  FIX: apex/host_perf.py lines 30-42. Old block: from '    try:\n        import psutil' to '        log(f"WARNING: {module} priority unverified ({type(exc).__name__})")' (full text in research/audit213/sched/fix_S4_old.txt). New block (full text in fix_S4_new.txt):
+    try:
+        k = C.WinDLL("kernel32", use_last_error=True)
+        k.GetCurrentProcess.restype = W.HANDLE
+        proc = W.HANDLE(k.GetCurrentProcess())
+        if k.GetPriorityClass(proc) == 0x20:  # NORMAL_PRIORITY_CLASS
+            k.SetPriorityClass(proc, 0x8000)  # ABOVE_NORMAL_PRIORITY_CLASS
+        names = {0x20: "NORMAL", 0x40: "IDLE", 0x80: "HIGH", 0x100: "REALTIME", 0x4000: "BELOW_NORMAL", 0x8000: "ABOVE_NORMAL"}
+        effective = names.get(k.GetPriorityClass(proc), "UNKNOWN") + "_PRIORITY_CLASS"
+        if effective != "ABOVE_NORMAL_PRIORITY_CLASS":
+            log(f"WARNING: {module} priority {effective}, expected ABOVE_NORMAL_PRIORITY_CLASS")
+        else:
+            log(f"{module} priority verified: {effective}")
+    except Exception as exc:
+        log(f"WARNING: {module} priority unverified ({type(exc).__name__})")
+Not needed for today.
+  V.EVIDENCE: v4.py with psutil blocked: .venv started with the ABOVE_NORMAL flag is NORMAL -> NORMAL, thread 0, two WARNING lines; py -3.13 keeps ABOVE_NORMAL and thread 2. psutil 7.2.2 is installed in both, so it does not happen today. One correction: the preflight also prints a WARN (offline check fails), so the log lines are not the only sign.
+  V.FIX_NOTE: I ran the exact replacement block in both Pythons: with and without psutil it gives ABOVE_NORMAL and thread 2, same log lines, HIGH and BELOW_NORMAL left alone. Optional, not needed for today. No trading effect.
+
+--- [C] sched-5 apex/feed_breeze.py:234  verdict=CONFIRMED fix_ok=False trade=False
+  SUMMARY: The same live test is written three times, and the engine's boost hangs on a feed setting. Works; untidy.
+  FAILURE_SCENARIO: feed_breeze.py:234 and :242 repeat os.name == "nt" and APEX_LAUNCH_MODE == "live", which live_dispatch already checks at host_perf.py:53. engine_main.py:4394 enters live_dispatch only when config.FEED_SYNC_DISPATCH is True: with that feed setting off the engine thread gets no boost and no log line says so. FEED_SYNC_DISPATCH is True today, so nothing is lost today.
+  PROOF: Read of apex/feed_breeze.py 231-243, apex/host_perf.py 53-55, apex/engine_main.py 4394-4399. One-line probe (in my notes): with APEX_LAUNCH_MODE '', 'replay', 'check' install_sync_dispatch returns True, read loop not wrapped, _receive_packet replaced. engine_main_probe.out prints FEED_SYNC_DISPATCH True.
+  FIX: Optional and not tried by me, leave until after the session. apex/engine_main.py:4394 old: if mode == "live" and config.FEED_SYNC_DISPATCH:  new: if mode == "live":
+apex/feed_breeze.py:234 old: if callable(reader) and os.name == "nt" and os.environ.get("APEX_LAUNCH_MODE") == "live":  new: if callable(reader):
+apex/feed_breeze.py:242 old: elif os.name == "nt" and os.environ.get("APEX_LAUNCH_MODE") == "live":  new: else:
+  V.EVIDENCE: Real engine_main.main() with stub objects: FEED_SYNC_DISPATCH True gives level 2; False gives level 0 and no scheduling log line. feed_breeze 234 and 242 repeat the test in host_perf 53. Tidiness only, no fault today. docs/213 line 35 states the link to synchronous dispatch as intended.
+  V.FIX_NOTE: Do not take the engine_main half: it would raise the engine alone when the feed loop is not raised, against the stated design of matching both. The feed half works in live, replay and check (1,000 messages in order), but it also wraps the loop outside live for no gain. Leave as is.
+
+--- [C] sched-6 research/audits/doc210/check_priority.py:49  verdict=CONFIRMED fix_ok=True trade=False
+  SUMMARY: ChatGPT's Windows check never ran the real Engine.IO read loop through the wrap. It replaces the method itself with a stub. docs/213 says only the network read was stubbed.
+  FAILURE_SCENARIO: Line 49 sets engineio.Client._read_loop_websocket = stub before install_sync_dispatch(), so the wrap is proven around a stub only. A fault in how the real loop behaves inside the wrap (thread start, PING/PONG, drop, reconnect) would pass this check. My test shows there is no such fault, so this is a gap in their proof and not a defect in the feed.
+  PROOF: research/audits/doc210/check_priority.py lines 39-51. My research/audit213/sched/wrap_test.py replaces only websocket.create_connection and runs the feed's own connect_stream(): 38 of 38 checks pass with py -3.13 (engineio 4.14.0) and with .venv (4.15.3); wrap_test_py313.out, wrap_test_venv.out.
+  FIX: No production change. If the check is kept, stub websocket.create_connection instead of the method, as wrap_test.py does.
+  V.EVIDENCE: check_priority.py line 49 sets engineio.Client._read_loop_websocket = stub before install, so the real method never runs; docs/213 line 98 says only the network read was stubbed. My v5.py ran the real method through the wrap with a stub socket in both Pythons: 1,000 messages in order on one thread at level 2, 10 of 10 PINGs answered, clean end on a drop. No feed defect.
+  V.FIX_NOTE: No production change. Correcting the sentence in docs/213 or the check is optional.
+
+CHECKED OK:
+  - Feed read-loop wrap on the real classes, both Pythons. research/audit213/sched/wrap_test.py drives feed_breeze.connect_stream() with only websocket.create_connection replaced by a stub socket and the network blocked. 38 of 38 checks pass with py -3.13 (engineio 4.14.0, socketio 5.17.0) and with .venv (4.15.3, 5.20.0).
+  - The class the broker SDK uses: SocketEventBreeze creates socketio.Client(); its .eio is engineio.client.Client in both Pythons; _read_loop_websocket(self) and _receive_packet(self, pkt) are defined on that class (versions.py).
+  - Tick order and thread: 3,000 stock events arrive in order on engineio's own read_loop_task at thread level 2; every server PING gets a PONG; the SDK's join is sent (wrap_test).
+  - Reconnect: after a server drop the library reconnects on the same client with a new read thread at level 2 and 2,000 ticks in order; the feed's own drop_stream then connect_stream with a new client also works; the old read thread ends.
+  - Wrap applied once: engineio.Client._read_loop_websocket and _receive_packet are the same function objects after four install_sync_dispatch() calls and after reconnects.
+  - A failing log() inside live_dispatch: read loop still runs, 3,000 ticks, level 2. A failing kernel32 setup: read loop still runs at level 0 and 'websocket scheduling unavailable (OSError)' is logged.
+  - Wrap is installed before the first connect: BreezeFeed.run() calls build(), hook(), then connect() (apex/feed_breeze.py 824-826). Outside live mode the read loop is not wrapped (probe with APEX_LAUNCH_MODE '', replay, check).
+  - feed_breeze.py since 25 Dec: diff against the 23 Dec 21:08 copy (research/ui30/build/before_mend_1720) is two hunks, 15 lines: the wrap and ensure_live_priority in main(). Subscription code identical. universe.py (18 Oct), feed_core.py and table.py (23 Dec), config.py (25 Dec) and the engine's display_atm / display_held lines are unchanged. No new subscriptions.
+  - Windows constants and calls: ABOVE_NORMAL_PRIORITY_CLASS 0x8000, THREAD_PRIORITY_HIGHEST 2, pseudo handles, affinity mask. 23 start conditions in each Python (dispatch_cases_*.out): ABOVE_NORMAL verified and left; NORMAL raised; HIGH, BELOW_NORMAL, IDLE left with a WARNING and no thread boost; 2 or 3 CPUs no boost with a plain log line, 4 CPUs boost; thread level already +1 left alone with a WARNING.
+  - Thread level restored on every exit path: 0 after a normal exit and after Boom, SystemExit, KeyboardInterrupt, StopIteration and GeneratorExit. Each exception came out as the same object, so the context manager neither swallows nor changes it.
+  - Engine side: the real apex.engine_main.main() run with stub Table, StateBlob and Engine and APEX_SHADOW24=0, both Pythons: level 0 before, 2 inside eng.run(), 0 after; an exception from run() leaves main() unchanged; both log lines present (engine_main_probe.out).
+  - No inheritance: a thread started from the +2 thread starts at level 0; a child process started from it is NORMAL class, level 0; with the worker's flag it is BELOW_NORMAL (inherit_probe.py, both Pythons).
+  - psutil 7.2.2 imports in py -3.13 and in .venv. In .venv the real interpreter starts NORMAL under an ABOVE_NORMAL redirector and ensure_live_priority raises it (NORMAL -> ABOVE_NORMAL in every .venv case).
+  - Launcher: spawn(), spawn_flags() and child_env() in run_apex.py are identical to the 25 Dec copy and spawn_flags to git HEAD: ABOVE_NORMAL for feed and engine in live mode only; gateway and helpers get no flag; the comparison worker gets BELOW_NORMAL (live_bridge.py:305). All restart paths (run_apex.py 564, 569, 588, 600) use the same spawn().
+  - The switches do not block a start: APEX_THREAD_BOOST and APEX_SHADOW24 are not in LIVE_OVERRIDES (run_apex.py 102-103).
+  - APEX_THREAD_BOOST=0 (exact): level 0 in engine and websocket roles, log 'unchanged by request' (dispatch_cases, wrap_test c6).
+  - tests/test_ops_10nov.py: 10 passed. tests/test_slow_clock_25dec.py: 11 passed. tests/test_install.py: 17 passed (plus the fence error of finding sched-3; 17 passed clean with APEX_DATA in my folder). All with APEX_PORT 9489, py -3.13 -B, no cache.
+  - py -3.13 -B -m research.audits.doc210.check_priority: passes. Same with .venv/Scripts/python.exe: passes. Five roles each, 10,000 messages for the feed role.
+  - Clean-up: no Python process of mine left (command-line check 03:55), no shared memory held, no data/shadow24_9489, root logs/ files still dated 24 Dec, no new .pyc or .pytest_cache in the project, my scratch data and logs folders removed.
+
+NOT CHECKED:
+  - A real connect at the broker with either Python. Needs today's session token and an online preflight, both forbidden to me. .venv's socket libraries have never connected live.
+  - Whether the full engine makes the same decisions under the two library sets. I compared 53 pure numeric items; a proof needs one replay in each Python.
+  - A quiet machine. Every stall figure was taken with other agents loading the laptop 24 to 100 %. Battery against mains also not compared.
+  - The real engine's step time with and without the boost. My rig is a stand-in thread doing 80 ms in every 100 ms, not the engine.
+  - The real gateway and the browser page during a session with the boost on. I measured only a normal-class stand-in process.
+  - A fully saturated machine for the BELOW_NORMAL comparison worker. At 76 to 87 % load it still got a whole CPU.
+  - A console frozen by a mouse selection while the read thread writes its one log line at connect. The feed's main thread logs at the same moment, so the feed would hang there with or without the wrap; not reproduced.
+  - Whether %TEMP%\apex-tests-3cldakrt (03:32, 41 files) is the leftover of my test_ops_10nov run. 53 such folders exist from many runs. I cannot prove it is mine, so I left it.
+  - Why default threads wait so long for the GIL beyond the timer-tick effect I measured. Not part of ChatGPT's change.
+
+VERIFIER NEW:
+  - Minor, no fault shown: data/forecast_lab/brain.joblib was saved by scikit-learn 1.9.1; loading it in .venv (1.10.0) raises InconsistentVersionWarning. It loads, and its drift forecasts on 200 made-up inputs were identical in both Pythons (difference 0).

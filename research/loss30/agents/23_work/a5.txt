@@ -1,0 +1,55 @@
+471 2024-11-14 2026-10-16 {'apex_edge': 951, 'edge_gate_only': 953, 'edge_gate_trail': 984, 'edge_bracket_only': 2464, 'edge_breakout': 2483, 'spot_pb45': 1292, 'spot_dc12_t12': 7454, 'spot_dual': 2498, 'orb': 569, 'orbfade': 360, 'Leader copy': 1065}
+{'apex_edge': np.float64(-0.71), 'edge_gate_only': np.float64(-0.88), 'edge_gate_trail': np.float64(-0.67), 'edge_bracket_only': np.float64(-1.02), 'edge_breakout': np.float64(-1.22), 'spot_pb45': np.float64(0.04), 'spot_dc12_t12': np.float64(-0.51), 'spot_dual': np.float64(-0.24), 'orb': np.float64(0.31), 'orbfade': np.float64(1.19), 'Leader copy': np.float64(-0.88)}
+== as rebuilt
+PAIR one account                               losing days 263 of 471 | day -0.22 (odd -0.83 even +0.38, 1st half -1.04 2nd +0.59) | Rs  -105155 per lakh fresh | bad day (1 in 10) -25.9 worst -52.4
+Pullback alone                                 losing days 236 of 471 | day -1.27 (odd -1.46 even -1.08, 1st half -2.58 2nd +0.04) | Rs  -597165 per lakh fresh | bad day (1 in 10) -21.8 worst -47.8
+Opening range alone                            losing days 249 of 471 | day +0.35 (odd -0.68 even +1.39, 1st half +0.96 2nd -0.25) | Rs   166740 per lakh fresh | bad day (1 in 10) -14.5 worst -23.8
+A two accounts                                 losing days 253 of 471 | day -0.46 (odd -1.07 even +0.16, 1st half -0.81 2nd -0.10) | Rs  -215212 per lakh fresh | bad day (1 in 10) -14.7 worst -30.0
+pair + idle                                    losing days 263 of 471 | day -0.11 (odd -0.41 even +0.19, 1st half -0.52 2nd +0.29) | Rs   -52577 per lakh fresh | bad day (1 in 10) -13.0 worst -26.2
+pair + edge_gate_only                          losing days 258 of 471 | day -0.91 (odd -0.68 even -1.14, 1st half -0.94 2nd -0.88) | Rs  -429935 per lakh fresh | bad day (1 in 10) -21.8 worst -53.9
+pair + edge_gate_trail                         losing days 265 of 471 | day -0.79 (odd -0.83 even -0.75, 1st half -1.27 2nd -0.32) | Rs  -372948 per lakh fresh | bad day (1 in 10) -20.6 worst -45.6
+pair + edge_bracket_only                       losing days 296 of 471 | day -2.49 (odd -3.36 even -1.63, 1st half -3.52 2nd -1.47) | Rs -1174212 per lakh fresh | bad day (1 in 10) -27.3 worst -50.8
+pair + edge_breakout                           losing days 295 of 471 | day -3.30 (odd -2.25 even -4.35, 1st half -4.98 2nd -1.63) | Rs -1554548 per lakh fresh | bad day (1 in 10) -24.6 worst -53.2
+pair + spot_pb45                               losing days 263 of 471 | day +0.01 (odd -1.01 even +1.04, 1st half +0.54 2nd -0.51) | Rs     4978 per lakh fresh | bad day (1 in 10) -26.5 worst -55.3
+pair + spot_dc12_t12                           losing days 318 of 471 | day -3.95 (odd -3.40 even -4.50, 1st half -4.53 2nd -3.36) | Rs -1858496 per lakh fresh | bad day (1 in 10) -25.0 worst -58.1
+pair + spot_dual                               losing days 274 of 471 | day -0.66 (odd -0.14 even -1.18, 1st half -0.16 2nd -1.15) | Rs  -309966 per lakh fresh | bad day (1 in 10) -27.8 worst -58.1
+pair + orbfade                                 losing days 259 of 471 | day +0.34 (odd +0.59 even +0.09, 1st half -0.52 2nd +1.20) | Rs   161021 per lakh fresh | bad day (1 in 10) -15.3 worst -27.5
+pair + Leader copy                             losing days 275 of 471 | day -1.16 (odd -1.12 even -1.20, 1st half -2.13 2nd -0.19) | Rs  -545051 per lakh fresh | bad day (1 in 10) -22.4 worst -50.0
+Pullback|Opening|Leader copy                   losing days 271 of 471 | day -1.00 (odd -1.18 even -0.82, 1st half -1.62 2nd -0.39) | Rs  -471791 per lakh fresh | bad day (1 in 10) -15.0 worst -35.5
+G Pullback|gate_only                           losing days 233 of 471 | day -1.44 (odd -1.00 even -1.87, 1st half -1.72 2nd -1.15) | Rs  -675940 per lakh fresh | bad day (1 in 10) -20.0 worst -52.0
+G Pullback|gate_trail                          losing days 243 of 471 | day -1.31 (odd -1.15 even -1.48, 1st half -2.04 2nd -0.59) | Rs  -618953 per lakh fresh | bad day (1 in 10) -19.3 worst -45.0
+G Pullback|breakout                            losing days 289 of 471 | day -3.82 (odd -2.57 even -5.08, 1st half -5.75 2nd -1.91) | Rs -1800553 per lakh fresh | bad day (1 in 10) -23.5 worst -52.8
+Pullback|Opening|12-min|Leader                 losing days 320 of 471 | day -2.67 (odd -2.38 even -2.96, 1st half -3.22 2nd -2.12) | Rs -1256802 per lakh fresh | bad day (1 in 10) -18.3 worst -39.4
+                   apex_edge  edge_gate_only  edge_gate_trail  edge_bracket_only  edge_breakout  spot_pb45  spot_dc12_t12  spot_dual   orb  orbfade  Leader copy
+apex_edge               1.00            0.48             0.65               0.64           0.24       0.32           0.09       0.32  0.01    -0.11         0.13
+edge_gate_only          0.48            1.00             0.77               0.31           0.07       0.38           0.03       0.41  0.01    -0.16         0.07
+edge_gate_trail         0.65            0.77             1.00               0.45           0.13       0.25           0.02       0.27  0.01    -0.13         0.11
+edge_bracket_only       0.64            0.31             0.45               1.00           0.02       0.32           0.22       0.49  0.06    -0.18         0.29
+edge_breakout           0.24            0.07             0.13               0.02           1.00       0.06           0.17       0.05  0.12    -0.07         0.02
+spot_pb45               0.32            0.38             0.25               0.32           0.06       1.00           0.09       0.74  0.05    -0.19         0.00
+spot_dc12_t12           0.09            0.03             0.02               0.22           0.17       0.09           1.00       0.38  0.09    -0.04         0.17
+spot_dual               0.32            0.41             0.27               0.49           0.05       0.74           0.38       1.00  0.12    -0.22         0.16
+orb                     0.01            0.01             0.01               0.06           0.12       0.05           0.09       0.12  1.00    -0.06         0.04
+orbfade                -0.11           -0.16            -0.13              -0.18          -0.07      -0.19          -0.04      -0.22 -0.06     1.00        -0.10
+Leader copy             0.13            0.07             0.11               0.29           0.02       0.00           0.17       0.16  0.04    -0.10         1.00
+== Pullback +1.4 % a trade (the known harshness)
+PAIR one account                               losing days 244 of 471 | day +2.54 (odd +1.99 even +3.10, 1st half +2.02 2nd +3.06) | Rs  1197622 per lakh fresh | bad day (1 in 10) -23.3 worst -47.7
+Pullback alone                                 losing days 219 of 471 | day +1.56 (odd +1.47 even +1.65, 1st half +0.52 2nd +2.58) | Rs   732759 per lakh fresh | bad day (1 in 10) -18.3 worst -42.7
+Opening range alone                            losing days 249 of 471 | day +0.35 (odd -0.68 even +1.39, 1st half +0.96 2nd -0.25) | Rs   166740 per lakh fresh | bad day (1 in 10) -14.5 worst -23.8
+A two accounts                                 losing days 233 of 471 | day +0.95 (odd +0.39 even +1.52, 1st half +0.74 2nd +1.17) | Rs   449750 per lakh fresh | bad day (1 in 10) -12.8 worst -27.5
+pair + idle                                    losing days 244 of 471 | day +1.27 (odd +1.00 even +1.55, 1st half +1.01 2nd +1.53) | Rs   598811 per lakh fresh | bad day (1 in 10) -11.6 worst -23.9
+pair + edge_gate_only                          losing days 252 of 471 | day +0.47 (odd +0.72 even +0.22, 1st half +0.58 2nd +0.36) | Rs   221453 per lakh fresh | bad day (1 in 10) -19.9 worst -51.6
+pair + edge_gate_trail                         losing days 257 of 471 | day +0.59 (odd +0.57 even +0.61, 1st half +0.26 2nd +0.92) | Rs   278440 per lakh fresh | bad day (1 in 10) -18.6 worst -43.5
+pair + edge_bracket_only                       losing days 284 of 471 | day -1.11 (odd -1.95 even -0.27, 1st half -1.99 2nd -0.24) | Rs  -522823 per lakh fresh | bad day (1 in 10) -26.1 worst -49.2
+pair + edge_breakout                           losing days 284 of 471 | day -1.92 (odd -0.84 even -3.00, 1st half -3.45 2nd -0.39) | Rs  -903159 per lakh fresh | bad day (1 in 10) -23.6 worst -50.8
+pair + spot_pb45                               losing days 256 of 471 | day +1.39 (odd +0.39 even +2.40, 1st half +2.07 2nd +0.72) | Rs   656367 per lakh fresh | bad day (1 in 10) -24.9 worst -53.5
+pair + spot_dc12_t12                           losing days 305 of 471 | day -2.56 (odd -1.99 even -3.14, 1st half -3.00 2nd -2.12) | Rs -1207107 per lakh fresh | bad day (1 in 10) -23.5 worst -56.1
+pair + spot_dual                               losing days 265 of 471 | day +0.72 (odd +1.27 even +0.18, 1st half +1.37 2nd +0.08) | Rs   341422 per lakh fresh | bad day (1 in 10) -26.9 worst -56.1
+pair + orbfade                                 losing days 243 of 471 | day +1.72 (odd +2.00 even +1.45, 1st half +1.01 2nd +2.43) | Rs   812410 per lakh fresh | bad day (1 in 10) -14.2 worst -26.1
+pair + Leader copy                             losing days 259 of 471 | day +0.23 (odd +0.29 even +0.16, 1st half -0.60 2nd +1.05) | Rs   106337 per lakh fresh | bad day (1 in 10) -21.5 worst -45.3
+Pullback|Opening|Leader copy                   losing days 250 of 471 | day -0.06 (odd -0.21 even +0.09, 1st half -0.58 2nd +0.46) | Rs   -28482 per lakh fresh | bad day (1 in 10) -14.4 worst -33.4
+G Pullback|gate_only                           losing days 222 of 471 | day -0.02 (odd +0.46 even -0.51, 1st half -0.16 2nd +0.12) | Rs   -10978 per lakh fresh | bad day (1 in 10) -18.6 worst -49.5
+G Pullback|gate_trail                          losing days 232 of 471 | day +0.10 (odd +0.31 even -0.12, 1st half -0.48 2nd +0.68) | Rs    46009 per lakh fresh | bad day (1 in 10) -16.8 worst -42.4
+G Pullback|breakout                            losing days 278 of 471 | day -2.41 (odd -1.11 even -3.72, 1st half -4.20 2nd -0.63) | Rs -1135590 per lakh fresh | bad day (1 in 10) -21.2 worst -50.4
+Pullback|Opening|12-min|Leader                 losing days 306 of 471 | day -1.96 (odd -1.65 even -2.28, 1st half -2.44 2nd -1.48) | Rs  -924321 per lakh fresh | bad day (1 in 10) -17.7 worst -37.9
+[waited 96 s, ran 13 s, 109 MB]

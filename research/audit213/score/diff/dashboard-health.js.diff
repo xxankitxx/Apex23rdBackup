@@ -1,0 +1,71 @@
+--- research/audit213/score/base/dashboard-health.js	2026-12-28 03:08:12.075338800 +0530
++++ /dev/fd/63	2026-12-28 03:08:12.000000000 +0530
+@@ -48,9 +48,9 @@
+   }
+   function modules(){
+     const requirements=[['app.js',window.ApexPeers],['insights.js',window.ApexInsights],
+       ['held.js',window.showHeldEvidence],['insight-model.js',window.ApexEvidence],
+-      ['insight-levels.js',window.ApexLevels],['insight-stocks.js',window.ApexStocks],
++      ['insight-levels.js',window.ApexLevels],['insight-extremes.js',window.ApexExtremes],['insight-stocks.js',window.ApexStocks],
+       ['insight-flows.js',window.ApexFlows],['panel-state.js',window.PanelState],['session-panel.js',window.SessionPanel],['panels.js',window.syncTradePanels]];
+     const missing=requirements.filter(([,v])=>!v).map(([n])=>n);
+     for(const name of ['style','panel-state','insights','twins','session-panel']){
+       const sheet=document.querySelector('link[href="/static/'+name+'.css"]');
+@@ -85,9 +85,9 @@
+       points:r.id==='sellers'&&!r.quality?'no data':r.id==='sellers'&&typeof r.value==='number'&&Math.abs(r.value)<.005?window.heldSellerWord?.(r)||'quiet':sig(r.quality?r.points:null),prior:sig(prior?.[i])}));
+     const word=window.ApexEvidence?.gradeWord||(g=>g);
+     // Mirrors insights.js exactly: a thin covered budget is stated in words, with no headline number.
+     const thin=finite(window.ApexEvidence?.THIN)?window.ApexEvidence.THIN:25;
+-    const headline=!a?'':a.score!=null?word(a.grade):a.coverage>=thin?'Points so far · no score yet':
++    const headline=!a?'':a.score!=null?a.grade:a.coverage>=thin?'Points so far · no score yet':
+       a.coverage>0?'Too little evidence · '+sig(a.net)+' on '+(finite(a.coverage)?Number(a.coverage.toFixed(1)):'—')+' of 100 points':'Awaiting inputs';
+     const amount=!a||!a.coverage?'':a.score!=null?sig(a.score):a.coverage>=thin?sig(a.net):'';
+     const contract=a?(a.strike??'—')+' '+(a.side==='CE'?'CALL':a.side==='PE'?'PUT':'—')+' · '+(p?.mark_stale?'Held · stale mark':p?'Held':'Estimate')+' · '+(a.qty??'—')+' units':'';
+     current={expected,headline,amount,contract,publication:s,end,id,label,day:dayKey,mode:s.mode,receipt,age,t,clock:s.now.slice(11),holding:!!p,
+@@ -255,8 +255,13 @@
+     // The card says what its number is: now, before (an earlier total, dated there: at the sale, or this trade's own last
+     // one) or none. Before and none are not compared, unless the held trade has a current score: then it must be on show.
+     const says=part('.lc')?.getAttribute?.('data-shows')||'', due=mine&&c.holding&&v.state==='live'&&finite(v.total);
+     const earlier=says==='before'&&!due&&shown(call);
++    // Only an explicit, visible flat-card wait can be healthy. A missing number for a trade is still a fault.
++    const wait=part('.lc')?.dataset?.waiting;
++    const planned=folded && !c.holding && !c.closed && !expired && !problem && says==='none' && shown(call) &&
++      (wait==='open' && c.publication.now?.slice(11,16)<'09:15' ||
++       wait==='answers' && mine && (v.state==='waiting' || v.state==='live' && v.answered<(window.ApexEvidence?.CALL?.min??3)));
+     const want=!mine||!due&&(says==='before'||says==='none')?null:{none:v.answered<(window.ApexEvidence?.CALL?.min??3),badge:v.word,value:v.shown,
+       count:v.answered+' of '+v.possible,leg:v.strike+' '+(v.side==='CE'?'CALL':'PUT')};
+     const callParts=['[data-live="word"]','[data-live="total"]','[data-live="leg"]'].map(part);
+     // docs/194 row 179: the heading must carry the complete name of the book that holds the trade (book-names.js).
+@@ -283,9 +288,9 @@
+       window.ApexPeers?.matches?.(c.publication)===true && peerParts.length>0 && peerParts.every(shown));
+     const inside=focus&&(painted||peerShown)?visibleArea():()=>null;
+     const onScreen=painted && (folded?callParts.every(n=>inside(n)===true):scoreParts.every(n=>inside(n)===true));
+     const peerOnScreen=peerShown && inside(peer)===true && peerParts.every(n=>inside(n)===true);
+-    const statusText=!focus?'tab hidden':wrong?(nameRight?'WRONG CALL ON SCREEN':'WRONG BOOK NAME ON SCREEN'):reason||(!painted?earlier?(c.holding?'earlier score shown, dated':'last trade on the card'):'waiting for score display':
++    const statusText=!focus?'tab hidden':wrong?(nameRight?'WRONG CALL ON SCREEN':'WRONG BOOK NAME ON SCREEN'):reason||(!painted?planned?(wait==='open'?'market not open yet':'waiting for the first answers'):earlier?(c.holding?'earlier score shown, dated':'last trade on the card'):'waiting for score display':
+       !heldShown?'held changes unavailable':onScreen===false?'scores below or above viewport':
+       folded?(want.none?'no call yet · '+want.count+' readings':'total and call shown')+' · six rows folded':'score rows rendered');
+     if(!problem&&focus&&!hidden&&(wrong||!painted||!heldShown))health=statusText;
+     // K4-5: "Peers complete" in plain words. The states are the strip's own (app.js): complete, partial, paused, unavailable, inactive.
+@@ -297,9 +302,9 @@
+     const observation=observer?.error||(!observer||observer.day!==c.day?'Observer waiting':
+       observer.at>c.t?'Observer ahead':staleObserver?'Observer stale':observer.paused?'Observer paused':'');
+     status.textContent=[c.clock+' IST','data '+(age===null?'age not known':age.toFixed(1)+' s old'),
+       health,peerStatus,observation].filter(Boolean).join(' · ');
+-    main.dataset.warning=String(!!problem||wrong||!!observation||(!hidden&&!painted&&!earlier)||c.holding&&(!peerShown&&!peerFolded||peers!=='complete'));
++    main.dataset.warning=String(!!problem||wrong||!!observation||(!hidden&&!painted&&!earlier&&!planned)||c.holding&&(!peerShown&&!peerFolded||peers!=='complete'));
+     lines.push((expired?'Last report · ':'')+c.label+' · '+statusText+' · '+(inDom?'text verified':folded?'six rows folded, not drawn':'text unavailable')+
+       ' · scores in viewport '+String(onScreen)+' · peers in viewport '+String(peerOnScreen));
+     lines.push('Source '+clock(c.t)+' · six rows read by the '+(c.source==='Observer'?'observer':'tab')+' · tab receipt '+clock(c.receipt)+' · render check '+clock(now)+' IST');
+     // docs/183 V-01. The newer parts of the reading, counted from the page
+@@ -341,9 +346,9 @@
+         if(c.qualified&&r.grade!==sec){r.grade=sec;r.qualified++;r.firstGrade??=c.t;r.gradeCheck??=now;}
+         }
+         if(r.gap!=null)r.recovered=c.t;
+       }
+-      if(eligible&&!painted){r.gap??=sec;r.longest=Math.max(r.longest,sec-r.gap+1);}
++      if(eligible&&!painted&&!planned){r.gap??=sec;r.longest=Math.max(r.longest,sec-r.gap+1);}
+       else r.gap=null;
+       // docs/194 rows 45 and 160: how long a word stood on the card before the next one, the shortest for this trade.
+       // Looked at about once a second, and only while it stayed in sight: a word out of sight is not measured across the gap.
+       const said=focus&&shown(call)&&shown(callParts[0])?txt(callParts[0]):'';

@@ -1,0 +1,140 @@
+== account
+pair: days 31 | after cost: LOST 10 won 20 idle 1 | trades 98 lost 44 won 54 | sum rule 394.7 ask/bid 379.1 | 1L rule 1,451,417 real 844,255 maxdd -49.7% | rule-lost days 10
+30 Nov on: days 18 | after cost: LOST 6 won 11 idle 1 | trades 55 lost 29 won 26 | sum rule 165.9 ask/bid 159.8 | 1L rule 251,595 real 199,908 maxdd -21.5% | rule-lost days 6
+9-27 Nov: days 13 | after cost: LOST 4 won 9 idle 0 | trades 43 lost 15 won 28 | sum rule 228.9 ask/bid 219.3 | 1L rule 576,886 real 422,321 maxdd -49.7% | rule-lost days 4
+Dec: days 17 | after cost: LOST 6 won 10 idle 1 | trades 54 lost 29 won 25 | sum rule 157.9 ask/bid 151.9 | 1L rule 233,097 real 186,434 maxdd -21.5% | rule-lost days 6
+apex_edge alone: days 31 | after cost: LOST 6 won 19 idle 6 | trades 76 lost 34 won 42 | sum rule 290.7 ask/bid 272.3 | 1L rule 958,905 real 591,156 maxdd -13.1% | rule-lost days 6
+apex_edge alone from 30 Nov: days 18 | after cost: LOST 4 won 8 idle 6 | trades 40 lost 22 won 18 | sum rule 78.6 ask/bid 69.1 | 1L rule 153,903 real 127,077 maxdd -13.1% | rule-lost days 5
+spot_orb45 alone: days 31 | after cost: LOST 12 won 16 idle 3 | trades 32 lost 14 won 18 | sum rule 73.6 ask/bid 77.9 | 1L rule 87,022 real 87,432 maxdd -75.4% | rule-lost days 11
+spot_orb45 alone from 30 Nov: days 18 | after cost: LOST 8 won 8 idle 2 | trades 18 lost 9 won 9 | sum rule 68.2 ask/bid 72.8 | 1L rule 133,350 real 134,723 maxdd -23.9% | rule-lost days 8
+traded costs: rule-ask/bid mean 0.1595256538331603 fees % 0.29602293173160366 spread mean/median 0.21938049097574763 0.23753894862591735
+== day table
+2026-11-12 -33.5%  rule -37.1% ['OC-37.1']
+2026-12-16 -21.4%  rule -21.5% ['PC-10.1', 'PU-3.1', 'OU-9.9']
+2026-12-01 -18.6%  rule -20.2% ['OU-20.2']
+2026-12-10 -17.9%  rule -19.2% ['PC-10.1', 'OU-10.1']
+2026-11-13 -13.6%  rule -10.8% ['PU-9.6', 'PC+20.6', 'OU-18.2']
+2026-11-16 -12.4%  rule -12.0% ['OU-12.0']
+2026-12-21 -9.7%  rule -10.6% ['OU-10.6']
+2026-11-09 -8.6%  rule -10.6% ['PU-10.6']
+2026-12-22 -8.2%  rule -1.6% ['PU+20.4', 'PU-10.3', 'PU-10.2', 'PC-10.4', 'OU-12.0', 'PC-9.6', 'PU+19.5', 'PC+19.2']
+2026-12-23 -5.3%  rule -6.8% ['PC+20.2', 'PC-10.8', 'OU-9.9', 'OC+6.7', 'PC-9.6']
+2026-12-03 +0.0%  rule +0.0% []
+2026-12-14 +2.4%  rule +5.3% ['PU+20.9', 'PU-10.3', 'PC-2.9']
+2026-12-09 +2.4%  rule +3.0% ['OU+3.0']
+2026-12-07 +3.7%  rule +6.7% ['PC+19.6', 'OU-10.8']
+2026-12-02 +4.3%  rule +4.9% ['OU+4.9']
+2026-11-18 +7.0%  rule +8.6% ['PC-10.9', 'PU+8.7', 'OU+7.0', 'PU+7.4', 'PC-2.5']
+2026-11-30 +7.2%  rule +7.9% ['OC+7.9']
+2026-12-04 +7.3%  rule +6.2% ['PC-9.8', 'OU+21.8', 'PU-11.9', 'OC-12.4', 'PC+21.4', 'PC+3.1']
+2026-12-17 +8.9%  rule +10.1% ['PU+19.8', 'PU-10.2', 'OC+8.5', 'PC-5.6']
+2026-12-15 +10.0%  rule +16.4% ['PU-9.7', 'PU+20.9', 'PU-10.4', 'PU+19.0']
+2026-12-11 +14.2%  rule +18.9% ['PC-10.2', 'PU+7.3', 'OC+15.8', 'PC+6.6']
+2026-11-26 +15.8%  rule +21.8% ['PU+20.8', 'PU-10.0', 'OC+7.5', 'PU-6.1', 'PU+10.9']
+2026-11-11 +16.8%  rule +20.4% ['PC+1.8', 'PC+3.2', 'OU+14.6']
+2026-11-19 +16.8%  rule +21.9% ['PU-10.0', 'OC+12.9', 'PC+20.0']
+2026-12-18 +24.1%  rule +28.2% ['PU-10.1', 'OC+12.6', 'PC+19.9', 'PU+5.5']
+2026-11-17 +27.9%  rule +32.6% ['PU-9.8', 'PC+21.9', 'PC+20.5']
+2026-11-27 +28.7%  rule +35.9% ['PU+2.7', 'OU+17.6', 'PU-9.4', 'PC+0.1', 'PU+11.7', 'PC+11.1']
+2026-11-25 +38.0%  rule +47.6% ['PC+20.2', 'PC-0.1', 'OC+34.3', 'PU+19.9', 'OU-23.7']
+2026-11-23 +39.5%  rule +42.3% ['PU+19.9', 'PU-9.9', 'PU+19.1', 'OU+10.6']
+2026-11-20 +71.4%  rule +77.8% ['PC+19.8', 'PC+19.8', 'OC+23.9']
+2026-12-08 +119.1%  rule +123.3% ['PC+21.3', 'OC+92.6', 'PC-9.8', 'PU+20.6', 'PU-12.1']
+without best 1 385,280 worst 1 removed 1,269,737
+without best 2 224,755 worst 2 removed 1,615,857
+without best 3 161,121 worst 3 removed 1,986,213
+without best 5 90,713 worst 5 removed 2,801,788
+30 Nov on, without best 0 199,908
+30 Nov on, without best 1 91,229
+30 Nov on, without best 2 73,536
+30 Nov on, without best 3 64,381
+30 Nov on, without best 5 53,784
+top trades [('12-08', 92.645), ('11-25', 34.297), ('11-20', 23.882), ('11-17', 21.946), ('12-04', 21.838), ('12-04', 21.439)] bottom [('12-08', -12.135), ('12-04', -12.357), ('11-13', -18.159), ('12-01', -20.219), ('11-25', -23.666), ('11-12', -37.058)]
+sum without best 1 trades 302.086 1L real 444,513
+sum without best 2 trades 267.789 1L real 340,674
+sum without best 3 trades 243.907 1L real 276,228
+sum without best 5 trades 200.123 1L real 193,156
+== breakdown of account trades
+-- ACC 98 lost 44 mean 4.027867346938776
+exit BOOK: 14t lost 0 sum +277 ; LOCK: 3t lost 0 sum +26 ; STOP: 34t lost 34 sum -362 ; TARGET: 24t lost 0 sum +485 ; TIME: 23t lost 10 sum -31
+side CE: 45t lost 16 sum +351 ; PE: 53t lost 28 sum +43
+dte 0: 26t lost 13 sum +180 ; 1: 8t lost 5 sum +2 ; 3: 3t lost 0 sum +63 ; 4: 26t lost 9 sum +109 ; 5: 17t lost 9 sum -12 ; 6: 18t lost 8 sum +52
+hour a<10: 36t lost 18 sum +145 ; b10-12: 40t lost 20 sum +145 ; c12+: 22t lost 6 sum +105
+prem 150-200: 39t lost 16 sum +179 ; 200+: 28t lost 14 sum +17 ; <150: 31t lost 14 sum +199
+medians {'prem': 175.363, 'iv': 15.374, 'spread': 0.238, 'rng': 0.645, 'fromopen': 0.218, 'm15': 0.071, 'tod': 54.917}
+-- P nov 36 lost 12 mean 5.892944444444445
+exit STOP: 8t lost 8 sum -80 ; TARGET: 12t lost 0 sum +243 ; TIME: 16t lost 4 sum +50
+side CE: 17t lost 3 sum +173 ; PE: 19t lost 9 sum +39
+dte 0: 7t lost 3 sum +51 ; 1: 1t lost 0 sum +1 ; 3: 3t lost 0 sum +60 ; 4: 9t lost 3 sum +37 ; 5: 9t lost 4 sum +19 ; 6: 7t lost 2 sum +44
+hour a<10: 18t lost 8 sum +84 ; b10-12: 9t lost 2 sum +70 ; c12+: 9t lost 2 sum +57
+prem 150-200: 14t lost 4 sum +94 ; 200+: 18t lost 7 sum +66 ; <150: 4t lost 1 sum +53
+medians {'prem': 198.238, 'iv': 16.387, 'spread': 0.215, 'rng': 0.669, 'fromopen': 0.12, 'm15': 0.001, 'tod': 44.933}
+-- P dec 40 lost 22 mean 1.9640250000000001
+exit STOP: 19t lost 19 sum -197 ; TARGET: 13t lost 0 sum +263 ; TIME: 8t lost 3 sum +13
+side CE: 19t lost 11 sum +32 ; PE: 21t lost 11 sum +46
+dte 0: 16t lost 9 sum +47 ; 1: 4t lost 2 sum +27 ; 4: 10t lost 4 sum +22 ; 5: 4t lost 3 sum -6 ; 6: 6t lost 4 sum -11
+hour a<10: 18t lost 10 sum +60 ; b10-12: 14t lost 10 sum -35 ; c12+: 8t lost 2 sum +54
+prem 150-200: 16t lost 7 sum +69 ; 200+: 4t lost 4 sum -33 ; <150: 20t lost 11 sum +43
+medians {'prem': 150.388, 'iv': 15.749, 'spread': 0.244, 'rng': 0.675, 'fromopen': 0.203, 'm15': 0.024, 'tod': 49.083}
+-- O nov 15 lost 5 mean 0.8913333333333338
+exit BOOK: 7t lost 0 sum +129 ; LOCK: 3t lost 0 sum +26 ; STOP: 1t lost 1 sum -51 ; TIME: 4t lost 4 sum -91
+side CE: 8t lost 2 sum +17 ; PE: 7t lost 3 sum -4
+dte 0: 2t lost 0 sum +29 ; 1: 2t lost 1 sum -4 ; 3: 1t lost 0 sum +24 ; 4: 4t lost 2 sum -38 ; 5: 3t lost 1 sum -22 ; 6: 3t lost 1 sum +25
+hour b10-12: 11t lost 3 sum +34 ; c12+: 4t lost 2 sum -20
+prem 150-200: 6t lost 3 sum -43 ; 200+: 5t lost 2 sum -4 ; <150: 4t lost 0 sum +61
+medians {'prem': 185.85, 'iv': 16.751, 'spread': 0.233, 'rng': 0.67, 'fromopen': 0.331, 'm15': 0.134, 'tod': 82.783}
+-- O dec 17 lost 9 mean 3.543176470588235
+exit BOOK: 8t lost 0 sum +166 ; STOP: 9t lost 9 sum -106
+side CE: 6t lost 1 sum +124 ; PE: 11t lost 8 sum -64
+dte 0: 3t lost 2 sum +60 ; 1: 3t lost 3 sum -31 ; 4: 4t lost 1 sum +38 ; 5: 2t lost 1 sum -2 ; 6: 5t lost 2 sum -5
+hour b10-12: 14t lost 8 sum +48 ; c12+: 3t lost 1 sum +13
+prem 150-200: 7t lost 4 sum +3 ; 200+: 4t lost 2 sum -12 ; <150: 6t lost 3 sum +69
+medians {'prem': 168.525, 'iv': 14.894, 'spread': 0.246, 'rng': 0.533, 'fromopen': 0.263, 'm15': 0.157, 'tod': 61.85}
+nov {'rng': 1.24, 'iv': 18.89, 'eff': 0.15, 'path': 4.77} median {'rng': 1.12, 'iv': 16.39, 'eff': 0.09, 'path': 4.67}
+dec {'rng': 1.0, 'iv': 16.11, 'eff': 0.12, 'path': 4.19} median {'rng': 0.93, 'iv': 14.33, 'eff': 0.11, 'path': 4.15}
+== is December luck? apex_edge own trades
+to 22 Dec nov n 36 won 24 dec n 36 won 16 gap win,mean (np.float64(0.2222222222222222), np.float64(3.76)) permute one/two-sided win, mean [0.0069  0.01345 0.0407  0.0793 ] bootstrap [0.0076 0.0151 0.0435 0.0828] 95% of gap [[0.08, 0.05], [0.37, 7.66]]
+to 23 Dec nov n 36 won 24 dec n 40 won 18 gap win,mean (np.float64(0.21666666666666662), np.float64(3.9289194444444444)) permute one/two-sided win, mean [0.00505 0.01085 0.0305  0.0576 ] bootstrap [0.00685 0.01275 0.0324  0.0619 ] 95% of gap [[0.08, 0.37], [0.36, 7.76]]
+== overlap
+missed because holding: [('11-12', 'P', '10:10:21', 1.0, 'held', 'O', -37.1, 'same side'), ('11-13', 'O', '10:35:02', -50.6, 'held', 'P', 20.6, 'same side'), ('11-16', 'P', '11:05:13', 1.4, 'held', 'O', -12.0, 'same side'), ('11-17', 'O', '10:08:15', 18.3, 'held', 'P', 20.5, 'same side'), ('11-20', 'P', '11:05:13', 20.0, 'held', 'O', 23.9, 'same side'), ('11-25', 'P', '13:30:03', -7.7, 'held', 'O', -23.7, 'same side'), ('11-25', 'P', '14:23:05', 6.2, 'held', 'O', -23.7, 'OPPOSITE'), ('12-14', 'O', '10:02:57', -9.7, 'held', 'P', 20.9, 'same side'), ('12-22', 'P', '10:04:40', -11.4, 'held', 'O', -12.0, 'same side'), ('12-23', 'P', '10:47:55', 1.9, 'held', 'O', -9.9, 'same side')]
+overlaps 10 same side 9 both lost 2 both won 2
+days both traded 23 both lost 4 P lost O won 1 P won O lost 5 both won 13 corr 0.30729977280600346 rank 0.5424901185770752 only P 2 only O 5 neither ['2026-12-03']
+first trades same side 10 of 23
+O trades within 15 min of a P trade entry same side 4 of 32
+== Opening range with today's -10 % stop on its older trades
+2026-11-11 13:11:07 was 14.627 becomes -10.4
+2026-11-12 10:00:01 was -37.058 becomes -10.0
+2026-11-13 10:35:02 was -50.601 becomes -10.1
+2026-11-13 14:04:02 was -18.159 becomes -10.0
+2026-11-16 10:46:48 was -12.007 becomes -10.4
+2026-11-17 10:08:15 was 18.339 becomes -11.6
+2026-11-20 10:37:47 was 23.882 becomes -10.5
+2026-11-23 10:51:49 was 10.64 becomes -10.6
+2026-11-25 13:06:53 was -23.666 becomes -10.1
+2026-11-30 11:20:16 was 7.936 becomes -10.0
+2026-12-01 10:01:58 was -20.219 becomes -10.4
+pair, today's stop throughout: days 31 | after cost: LOST 12 won 18 idle 1 | trades 102 lost 49 won 53 | sum rule 376.3 ask/bid 368.1 | 1L rule 1,394,745 real 869,255 maxdd -30.7% | rule-lost days 12
+days [('11-11', 16.8, -5.5), ('11-12', -33.5, -9.7), ('11-13', -13.6, -5.2), ('11-16', -12.4, -6.3), ('11-20', 71.4, 50.7), ('11-23', 39.5, 15.1), ('11-25', 38.0, 60.9), ('11-30', 7.2, -9.5), ('12-01', -18.6, -9.2)]
+== next 20 sessions
+all 31 {'below': 0.089, 'half': 0.018, 'p': [74531, 192618, 378342, 766735, 2193831], 'dd_mid': -37.8, 'dd_bad5': -66.4, 'dd_bad25': -49.0, 'everbelow80': 0.344, 'lossdays': 6.5, 'ld90': [3, 10]}
+all 31 nested {'below': 0.141, 'half': 0.043, 'p': [54790, 163270, 375335, 905949, 3777985], 'dd_mid': -36.1, 'dd_bad5': -71.9, 'dd_bad25': -50.4, 'everbelow80': 0.353, 'lossdays': 6.5, 'ld90': [2, 11]}
+30 Nov on (18) {'below': 0.22, 'half': 0.049, 'p': [50308, 108763, 202175, 408812, 1213941], 'dd_mid': -37.7, 'dd_bad5': -66.3, 'dd_bad25': -49.3, 'everbelow80': 0.464, 'lossdays': 6.6, 'ld90': [3, 10]}
+30 Nov on nested {'below': 0.309, 'half': 0.118, 'p': [31237, 83020, 177308, 464308, 2716125], 'dd_mid': -36.9, 'dd_bad5': -75.1, 'dd_bad25': -52.6, 'everbelow80': 0.468, 'lossdays': 6.7, 'ld90': [2, 12]}
+30 Nov on without 8 Dec {'below': 0.571, 'half': 0.151, 'p': [35758, 61444, 90965, 130683, 214293], 'dd_mid': -42.1, 'dd_bad5': -70.6, 'dd_bad25': -54.7, 'everbelow80': 0.649, 'lossdays': 7.1, 'ld90': [4, 11]}
+30 Nov on without 8 Dec nested {'below': 0.541, 'half': 0.232, 'p': [23241, 52665, 92509, 154609, 316975], 'dd_mid': -41.3, 'dd_bad5': -79.2, 'dd_bad25': -59.1, 'everbelow80': 0.599, 'lossdays': 7.1, 'ld90': [2, 12]}
+all without best 2 {'below': 0.233, 'half': 0.055, 'p': [47932, 104627, 176763, 296188, 611706], 'dd_mid': -40.8, 'dd_bad5': -71.1, 'dd_bad25': -52.8, 'everbelow80': 0.463, 'lossdays': 6.9, 'ld90': [3, 10]}
+all, today's stop {'below': 0.052, 'half': 0.004, 'p': [98317, 214886, 384563, 733329, 2004315], 'dd_mid': -28.4, 'dd_bad5': -51.8, 'dd_bad25': -36.7, 'everbelow80': 0.237, 'lossdays': 7.7, 'ld90': [4, 11]}
+all, today's stop nested {'below': 0.101, 'half': 0.021, 'p': [71548, 177275, 362889, 826668, 3164613], 'dd_mid': -27.7, 'dd_bad5': -56.9, 'dd_bad25': -38.3, 'everbelow80': 0.261, 'lossdays': 7.7, 'ld90': [3, 12]}
+all, extra 0.5 cost {'below': 0.137, 'half': 0.034, 'p': [58991, 149472, 292327, 579563, 1610969], 'dd_mid': -41.2, 'dd_bad5': -69.7, 'dd_bad25': -52.8, 'everbelow80': 0.409, 'lossdays': 6.4, 'ld90': [3, 10]}
+30Nov, extra .5 {'below': 0.333, 'half': 0.101, 'p': [39086, 81242, 147687, 297932, 884636], 'dd_mid': -43.6, 'dd_bad5': -71.2, 'dd_bad25': -55.4, 'everbelow80': 0.571, 'lossdays': 6.7, 'ld90': [3, 10]}
+== facts
+prevloss  n98 rho +0.13 p 0.249 Holm 1.00 halves +0.29/+0.06 median 0.00 low half lost 34/69 mean +2.7 high half lost 10/29 mean +6.7
+z         n98 rho +0.11 p 0.302 Holm 1.00 halves +0.01/+0.16 median -0.09 low half lost 25/49 mean +1.9 high half lost 19/49 mean +5.8
+fromopen  n98 rho +0.06 p 0.512 Holm 1.00 halves +0.16/-0.00 median 0.22 low half lost 25/49 mean +1.3 high half lost 19/49 mean +6.5
+spread    n98 rho -0.05 p 0.567 Holm 1.00 halves +0.04/-0.11 median 0.24 low half lost 22/49 mean +3.6 high half lost 22/49 mean +4.2
+prem      n98 rho -0.04 p 0.700 Holm 1.00 halves -0.10/-0.03 median 175.36 low half lost 20/49 mean +6.7 high half lost 24/49 mean +1.1
+tod       n98 rho +0.03 p 0.715 Holm 1.00 halves -0.05/+0.13 median 54.92 low half lost 26/49 mean +3.2 high half lost 18/49 mean +4.5
+dte       n98 rho -0.03 p 0.725 Holm 1.00 halves -0.06/+0.03 median 4.00 low half lost 27/63 mean +5.4 high half lost 17/35 mean +1.1
+iv        n98 rho -0.03 p 0.751 Holm 1.00 halves -0.06/-0.13 median 15.37 low half lost 21/49 mean +3.0 high half lost 23/49 mean +4.7
+m15       n91 rho -0.01 p 0.855 Holm 1.00 halves -0.03/+0.00 median 0.07 low half lost 22/46 mean +2.5 high half lost 21/45 mean +4.0
+rng       n98 rho +0.01 p 0.931 Holm 1.00 halves -0.04/+0.04 median 0.65 low half lost 23/49 mean +5.0 high half lost 21/49 mean +2.8

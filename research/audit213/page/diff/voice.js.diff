@@ -1,0 +1,8 @@
+179c179
+<   return !h ? "" : (what ? `<p class="v-record"><small>WHAT THE BOOK DOES</small>${vesc(what)}</p>` : "") + (h.record ? `<p class="v-record"><small>SOURCE HISTORY</small>${vesc(h.record)}</p>` :
+---
+>   return !h ? "" : (what ? `<p class="v-record"><small>WHAT THE BOOK DOES</small>${vesc(what)}</p>` : "") + (h.record ? `<p class="v-record"><small>SOURCE HISTORY</small>${vesc(plainVoice(h.record))}</p>` :
+222c222
+<     ? `${d.won_net || 0} won · ${d.lost_net || 0} lost after charges, ${typeof d.net_rs === "number" && isFinite(d.net_rs) ? inr(d.net_rs) : "cash unknown"}${d.estimated ? " est." : ""} · rule prices ${inr(d.pnl_rs)}`
+---
+>     ? `${d.won_net || 0} won · ${d.lost_net || 0} lost after charges, ${typeof d.net_rs === "number" && isFinite(d.net_rs) ? inr(d.net_rs) : "cash unknown"}${d.estimated ? " est." : ""} · signal prices ${inr(d.pnl_rs)}`

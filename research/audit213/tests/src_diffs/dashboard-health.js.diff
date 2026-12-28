@@ -1,0 +1,35 @@
+--- before:research/ui30/break/K2/copy13/static/dashboard-health.js
++++ now:apex/static/dashboard-health.js
+@@ -51,3 +51,3 @@
+       ['held.js',window.showHeldEvidence],['insight-model.js',window.ApexEvidence],
+-      ['insight-levels.js',window.ApexLevels],['insight-stocks.js',window.ApexStocks],
++      ['insight-levels.js',window.ApexLevels],['insight-extremes.js',window.ApexExtremes],['insight-stocks.js',window.ApexStocks],
+       ['insight-flows.js',window.ApexFlows],['panel-state.js',window.PanelState],['session-panel.js',window.SessionPanel],['panels.js',window.syncTradePanels]];
+@@ -88,3 +88,3 @@
+     const thin=finite(window.ApexEvidence?.THIN)?window.ApexEvidence.THIN:25;
+-    const headline=!a?'':a.score!=null?word(a.grade):a.coverage>=thin?'Points so far · no score yet':
++    const headline=!a?'':a.score!=null?a.grade:a.coverage>=thin?'Points so far · no score yet':
+       a.coverage>0?'Too little evidence · '+sig(a.net)+' on '+(finite(a.coverage)?Number(a.coverage.toFixed(1)):'—')+' of 100 points':'Awaiting inputs';
+@@ -258,2 +258,7 @@
+     const earlier=says==='before'&&!due&&shown(call);
++    // Only an explicit, visible flat-card wait can be healthy. A missing number for a trade is still a fault.
++    const wait=part('.lc')?.dataset?.waiting;
++    const planned=folded && !c.holding && !c.closed && !expired && !problem && says==='none' && shown(call) &&
++      (wait==='open' && c.publication.now?.slice(11,16)<'09:15' ||
++       wait==='answers' && mine && (v.state==='waiting' || v.state==='live' && v.answered<(window.ApexEvidence?.CALL?.min??3)));
+     const want=!mine||!due&&(says==='before'||says==='none')?null:{none:v.answered<(window.ApexEvidence?.CALL?.min??3),badge:v.word,value:v.shown,
+@@ -286,3 +291,3 @@
+     const peerOnScreen=peerShown && inside(peer)===true && peerParts.every(n=>inside(n)===true);
+-    const statusText=!focus?'tab hidden':wrong?(nameRight?'WRONG CALL ON SCREEN':'WRONG BOOK NAME ON SCREEN'):reason||(!painted?earlier?(c.holding?'earlier score shown, dated':'last trade on the card'):'waiting for score display':
++    const statusText=!focus?'tab hidden':wrong?(nameRight?'WRONG CALL ON SCREEN':'WRONG BOOK NAME ON SCREEN'):reason||(!painted?planned?(wait==='open'?'market not open yet':'waiting for the first answers'):earlier?(c.holding?'earlier score shown, dated':'last trade on the card'):'waiting for score display':
+       !heldShown?'held changes unavailable':onScreen===false?'scores below or above viewport':
+@@ -300,3 +305,3 @@
+       health,peerStatus,observation].filter(Boolean).join(' · ');
+-    main.dataset.warning=String(!!problem||wrong||!!observation||(!hidden&&!painted&&!earlier)||c.holding&&(!peerShown&&!peerFolded||peers!=='complete'));
++    main.dataset.warning=String(!!problem||wrong||!!observation||(!hidden&&!painted&&!earlier&&!planned)||c.holding&&(!peerShown&&!peerFolded||peers!=='complete'));
+     lines.push((expired?'Last report · ':'')+c.label+' · '+statusText+' · '+(inDom?'text verified':folded?'six rows folded, not drawn':'text unavailable')+
+@@ -344,3 +349,3 @@
+       }
+-      if(eligible&&!painted){r.gap??=sec;r.longest=Math.max(r.longest,sec-r.gap+1);}
++      if(eligible&&!painted&&!planned){r.gap??=sec;r.longest=Math.max(r.longest,sec-r.gap+1);}
+       else r.gap=null;

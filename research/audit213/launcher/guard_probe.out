@@ -1,0 +1,8 @@
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+requests 2.32.5 | guard installed True | default timeout 15 | explicit timeout kept 60 | order-like POST blocked True
+engineio ? | _receive_packet True | _read_loop_websocket True | _trigger_event True | packet.MESSAGE True
+_trigger_event signature: (self, event, *args, **kwargs)
+D:\ApexOptions\.venv\Scripts\python.exe
+requests 2.34.2 | guard installed True | default timeout 15 | explicit timeout kept 60 | order-like POST blocked True
+engineio ? | _receive_packet True | _read_loop_websocket True | _trigger_event True | packet.MESSAGE True
+_trigger_event signature: (self, event, *args, **kwargs)

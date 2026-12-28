@@ -1,0 +1,41 @@
+✔ C1 a profit lock of 0 is not listed; a real one is (294.7784ms)
+✔ B1 a stale mark after the decision does not hide the reading before it (103.6022ms)
+✔ B1 a stale mark before the decision is still a gap, and is named (28.9941ms)
+✔ B2 a late closed row after a silence that began after the sale keeps the close reading (28.205ms)
+✔ B2 a silence that began before the sale is still a publication break (50.6395ms)
+✔ E3 a sale before the first paused publication is not behind a break (55.8362ms)
+✖ B3 a restored record without a split needs a grade its net and coverage allow (63.6376ms)
+✔ B3 the extras of a restored record are checked (146.2223ms)
+✔ B7 a Pressure row without a coherent delay is not an exact decision (127.262ms)
+✔ B6 a recorded decision the closed row did not confirm is kept as superseded, also after a reload (115.272ms)
+✔ C4 a pending exit with an unusable time is still said, and Pressure is not called armed (40.6562ms)
+✔ C2 a published holding limit is listed before the flatten time, and nothing when absent (54.7793ms)
+✔ C8 each peer row carries the instance actually reported (16.6689ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1257.7877
+
+✖ failing tests:
+
+test at tests\ideas186_model.cjs:64:1
+✖ B3 a restored record without a split needs a grade its net and coverage allow (63.6376ms)
+  AssertionError [ERR_ASSERTION]: an honest legacy record without a split still loads
+      at TestContext.<anonymous> (D:\ApexOptions\research\audit213\score_v\tree1\tests\ideas186_model.cjs:69:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

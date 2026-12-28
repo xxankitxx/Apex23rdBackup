@@ -1,0 +1,92 @@
+L30 P2 base trades 98 lost 46 avg 3.57 days 29 losing 9 day avg 10.90 without best day 7.72
+L30 L3 base trades 211 lost 114 avg 1.27 days 30 losing 17 day avg 14.90 without best day 0.26
+L30 C5 base trades 176 lost 99 avg 0.01 days 28 losing 16 day avg 3.98 without best day -5.57
+L30 ('P2', 'late', 5, 'pool') new/changed 2 on 2 days lost 2 avg -5.36  day gain -0.38 (-1.13 to +0.00) odd -0.74 even +0.00 no best -0.40 better 0 worse 2
+L30 ('P2', 'late', 5, 'random') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+L30 ('P2', 'late', 5, 'others') new/changed 228 on 28 days lost 146 avg -0.32  day gain -7.49 (-18.20 to +2.57) odd -9.56 even -5.28 no best -10.87 better 13 worse 15
+L30 ('P2', 'late', 15, 'pool') new/changed 4 on 4 days lost 3 avg -13.83  day gain -1.72 (-4.69 to +0.29) odd -0.74 even -2.77 no best -2.02 better 1 worse 3
+L30 ('P2', 'late', 15, 'random') new/changed 1 on 1 days lost 0 avg 1.45  day gain +0.04 (+0.00 to +0.13) odd +0.08 even +0.00 no best +0.00 better 1 worse 0
+L30 ('P2', 'late', 15, 'others') new/changed 265 on 28 days lost 179 avg -0.93  day gain -16.03 (-26.13 to -6.05) odd -15.07 even -17.05 no best -19.71 better 6 worse 22
+L30 ('P2', 'late', 30, 'pool') new/changed 4 on 4 days lost 3 avg -13.83  day gain -1.72 (-4.69 to +0.29) odd -0.74 even -2.77 no best -2.02 better 1 worse 3
+L30 ('P2', 'late', 30, 'random') new/changed 1 on 1 days lost 0 avg 1.45  day gain +0.04 (+0.00 to +0.13) odd +0.08 even +0.00 no best +0.00 better 1 worse 0
+L30 ('P2', 'late', 30, 'others') new/changed 274 on 29 days lost 186 avg -1.13  day gain -18.45 (-28.78 to -8.23) odd -17.10 even -19.89 no best -22.21 better 7 worse 22
+L30 ('L3', 'late', 5, 'pool') new/changed 10 on 6 days lost 7 avg -0.07  day gain -1.32 (-3.52 to +0.66) odd -1.69 even -0.95 no best -1.91 better 2 worse 4
+L30 ('L3', 'late', 5, 'random') new/changed 1 on 1 days lost 1 avg -4.11  day gain -0.07 (-0.21 to +0.00) odd -0.14 even +0.00 no best -0.07 better 0 worse 1
+L30 ('L3', 'late', 5, 'others') new/changed 433 on 30 days lost 284 avg -0.61  day gain -8.84 (-21.94 to +4.30) odd -18.00 even +0.33 no best -11.78 better 13 worse 17
+L30 ('L3', 'late', 15, 'pool') new/changed 13 on 8 days lost 8 avg -1.92  day gain -1.90 (-4.61 to +0.28) odd -1.25 even -2.56 no best -2.51 better 3 worse 5
+L30 ('L3', 'late', 15, 'random') new/changed 2 on 2 days lost 1 avg -1.33  day gain -0.04 (-0.18 to +0.07) odd -0.07 even +0.00 no best -0.07 better 1 worse 1
+L30 ('L3', 'late', 15, 'others') new/changed 483 on 30 days lost 329 avg -0.99  day gain -26.04 (-39.40 to -13.31) odd -28.80 even -23.28 no best -29.43 better 5 worse 25
+L30 ('L3', 'late', 30, 'pool') new/changed 14 on 9 days lost 9 avg -2.15  day gain -2.07 (-4.81 to +0.18) odd -1.25 even -2.88 no best -2.68 better 3 worse 6
+L30 ('L3', 'late', 30, 'random') new/changed 2 on 2 days lost 1 avg -1.33  day gain -0.04 (-0.18 to +0.07) odd -0.07 even +0.00 no best -0.07 better 1 worse 1
+L30 ('L3', 'late', 30, 'others') new/changed 472 on 30 days lost 326 avg -1.10  day gain -26.08 (-39.36 to -13.42) odd -28.35 even -23.82 no best -29.47 better 4 worse 26
+L30 ('P2', 'switch', 'any', 'pool') new/changed 1 on 1 days lost 0 avg 6.20 cut 1 at -18.31, uncut same trades -24.38 day gain +0.73 (+0.00 to +2.18) odd +1.40 even +0.00 no best +0.00 better 1 worse 0
+L30 ('P2', 'switch', 'any', 'random') new/changed 10 on 9 days lost 7 avg -1.66 cut 10 at -4.05, uncut same trades -3.62 day gain -1.20 (-5.01 to +2.38) odd -4.68 even +2.52 no best -2.24 better 3 worse 6
+L30 ('P2', 'switch', 'losing', 'pool') new/changed 1 on 1 days lost 0 avg 6.20 cut 1 at -18.31, uncut same trades -24.38 day gain +0.73 (+0.00 to +2.18) odd +1.40 even +0.00 no best +0.00 better 1 worse 0
+L30 ('P2', 'switch', 'losing', 'random') new/changed 8 on 8 days lost 5 avg -0.51 cut 8 at -8.82, uncut same trades -11.78 day gain +0.74 (-1.60 to +3.41) odd -0.93 even +2.52 no best -0.22 better 4 worse 4
+L30 ('L3', 'switch', 'any', 'pool') new/changed 8 on 7 days lost 3 avg 3.19 cut 8 at -3.16, uncut same trades -10.16 day gain +2.39 (-0.11 to +5.16) odd +2.88 even +1.89 no best +1.11 better 5 worse 2
+L30 ('L3', 'switch', 'any', 'random') new/changed 16 on 13 days lost 9 avg -0.21 cut 16 at -2.49, uncut same trades -5.77 day gain +1.20 (-2.84 to +5.22) odd +2.69 even -0.30 no best -0.12 better 7 worse 6
+L30 ('L3', 'switch', 'losing', 'pool') new/changed 5 on 5 days lost 0 avg 8.38 cut 5 at -8.11, uncut same trades -17.05 day gain +3.75 (+0.94 to +7.30) odd +5.61 even +1.89 no best +1.87 better 5 worse 0
+L30 ('L3', 'switch', 'losing', 'random') new/changed 10 on 9 days lost 5 avg 0.19 cut 10 at -8.86, uncut same trades -13.71 day gain +2.38 (-0.43 to +5.55) odd +4.26 even +0.50 no best +1.11 better 5 worse 4
+L30 ('C5', 'last', None, 'pool') new/changed 8 on 7 days lost 4 avg 1.93  day gain -0.09 (-0.98 to +0.78) odd +0.79 even -0.96 no best -0.43 better 3 worse 4
+L30 ('C5', 'first', None, 'pool') new/changed 70 on 21 days lost 7 avg 5.93  day gain -6.12 (-18.89 to +3.76) odd +5.93 even -18.17 no best -7.45 better 14 worse 7
+E16 P2 base trades 35 lost 11 avg 3.12 days 13 losing 5 day avg 4.85 without best day 3.35
+E16 L3 base trades 51 lost 20 avg 3.10 days 13 losing 4 day avg 6.34 without best day 4.94
+E16 C5 base trades 47 lost 26 avg 2.09 days 8 losing 4 day avg 7.59 without best day 1.12
+E16 ('P2', 'late', 5, 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('P2', 'late', 5, 'random') new/changed 1 on 1 days lost 1 avg -4.30  day gain -0.17 (-0.52 to +0.00) odd -0.32 even +0.00 no best -0.19 better 0 worse 1
+E16 ('P2', 'late', 5, 'others') new/changed 36 on 11 days lost 23 avg 0.50  day gain +1.87 (-5.29 to +9.89) odd +2.64 even +0.97 no best -1.69 better 5 worse 6
+E16 ('P2', 'late', 15, 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('P2', 'late', 15, 'random') new/changed 1 on 1 days lost 1 avg -4.30  day gain -0.17 (-0.52 to +0.00) odd -0.32 even +0.00 no best -0.19 better 0 worse 1
+E16 ('P2', 'late', 15, 'others') new/changed 46 on 12 days lost 33 avg -0.39  day gain -0.74 (-8.41 to +7.84) odd +0.46 even -2.14 no best -4.51 better 4 worse 8
+E16 ('P2', 'late', 30, 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('P2', 'late', 30, 'random') new/changed 1 on 1 days lost 1 avg -4.30  day gain -0.17 (-0.52 to +0.00) odd -0.32 even +0.00 no best -0.19 better 0 worse 1
+E16 ('P2', 'late', 30, 'others') new/changed 56 on 12 days lost 38 avg -0.57  day gain -1.46 (-9.64 to +7.41) odd +0.09 even -3.26 no best -5.29 better 4 worse 8
+E16 ('L3', 'late', 5, 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('L3', 'late', 5, 'random') new/changed 1 on 1 days lost 1 avg -4.30  day gain -0.17 (-0.52 to +0.00) odd -0.32 even +0.00 no best -0.19 better 0 worse 1
+E16 ('L3', 'late', 5, 'others') new/changed 46 on 12 days lost 28 avg 0.84  day gain +2.53 (-5.42 to +10.87) odd +4.95 even -0.29 no best -0.97 better 6 worse 6
+E16 ('L3', 'late', 15, 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('L3', 'late', 15, 'random') new/changed 1 on 1 days lost 1 avg -4.30  day gain -0.17 (-0.52 to +0.00) odd -0.32 even +0.00 no best -0.19 better 0 worse 1
+E16 ('L3', 'late', 15, 'others') new/changed 57 on 13 days lost 39 avg -0.05  day gain +0.34 (-7.85 to +9.20) odd +3.54 even -3.40 no best -3.35 better 4 worse 9
+E16 ('L3', 'late', 30, 'pool') new/changed 1 on 1 days lost 1 avg -4.62  day gain -0.44 (-1.31 to +0.00) odd +0.00 even -0.95 no best -0.47 better 0 worse 1
+E16 ('L3', 'late', 30, 'random') new/changed 1 on 1 days lost 1 avg -4.30  day gain -0.17 (-0.52 to +0.00) odd -0.32 even +0.00 no best -0.19 better 0 worse 1
+E16 ('L3', 'late', 30, 'others') new/changed 64 on 13 days lost 45 avg -0.69  day gain -1.85 (-9.88 to +7.20) odd +0.44 even -4.52 no best -5.72 better 4 worse 9
+E16 ('P2', 'switch', 'any', 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('P2', 'switch', 'any', 'random') new/changed 10 on 6 days lost 4 avg -0.20 cut 10 at -0.47, uncut same trades -0.41 day gain +1.74 (-5.10 to +8.77) odd +9.61 even -7.43 no best -1.44 better 4 worse 2
+E16 ('P2', 'switch', 'losing', 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('P2', 'switch', 'losing', 'random') new/changed 6 on 5 days lost 3 avg -0.73 cut 6 at -5.72, uncut same trades -7.94 day gain +1.45 (-4.26 to +7.37) odd +6.12 even -4.00 no best -1.76 better 3 worse 2
+E16 ('L3', 'switch', 'any', 'pool') new/changed 1 on 1 days lost 1 avg -5.14 cut 1 at 4.22, uncut same trades 1.95 day gain -0.29 (-0.86 to +0.00) odd +0.00 even -0.62 no best -0.31 better 0 worse 1
+E16 ('L3', 'switch', 'any', 'random') new/changed 11 on 6 days lost 4 avg 0.24 cut 11 at 0.73, uncut same trades 0.35 day gain +2.59 (-4.69 to +10.01) odd +11.17 even -7.43 no best -0.53 better 4 worse 2
+E16 ('L3', 'switch', 'losing', 'pool') new/changed 0 on 0 days lost 0   day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+E16 ('L3', 'switch', 'losing', 'random') new/changed 6 on 5 days lost 3 avg -0.73 cut 6 at -5.72, uncut same trades -7.94 day gain +1.47 (-4.25 to +7.37) odd +6.16 even -4.00 no best -1.74 better 3 worse 2
+E16 ('C5', 'last', None, 'pool') new/changed 1 on 1 days lost 1 avg -2.82  day gain -0.80 (-2.39 to +0.00) odd +0.00 even -1.59 no best -0.91 better 0 worse 1
+E16 ('C5', 'first', None, 'pool') new/changed 21 on 7 days lost 1 avg 6.10  day gain -11.91 (-29.59 to +3.31) odd +4.44 even -28.25 no best -16.14 better 3 worse 4
+last changed 8 old avg 4.09 new 1.93 losers saved 0 winners lost 3 minutes median 1.6
+  control random_entry, same shift: change per trade 0.92, trades 164
+first changed 66 old avg 8.17 new 6.69 losers saved 13 winners lost 1 minutes median -3.7
+  control random_entry, same shift: change per trade 2.45, trades 164
+cost gate conductor_m 0.3 refused 24 lost 13 winners lost 11 avg -0.44 luck 0.47 day gain -1.02 (-8.23 to +5.18) odd -2.37 even +0.44 no best -3.19 better 3 worse 3
+cost gate conductor_m 0.5 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_m 0.8 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_d1 0.3 refused 23 lost 13 winners lost 10 avg -0.53 luck 0.56 day gain -0.90 (-7.99 to +4.88) odd +0.57 even -2.37 no best -2.98 better 3 worse 2
+cost gate conductor_d1 0.5 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_d1 0.8 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_f4 0.3 refused 44 lost 23 winners lost 21 avg -0.64 luck 0.43 day gain -0.19 (-8.95 to +8.31) odd -1.05 even +0.73 no best -3.88 better 5 worse 4
+cost gate conductor_f4 0.5 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_f4 0.8 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_f5 0.3 refused 65 lost 33 winners lost 32 avg 0.08 luck 0.59 day gain -1.85 (-8.74 to +2.59) odd -4.69 even +1.21 no best -2.65 better 4 worse 3
+cost gate conductor_f5 0.5 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate conductor_f5 0.8 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate random_entry 0.3 refused 6 lost 3 winners lost 3 avg 10.84 luck 0.96 day gain -2.16 (-7.67 to +1.31) odd +0.36 even -4.67 no best -2.67 better 3 worse 2
+cost gate random_entry 0.5 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+cost gate random_entry 0.8 refused 0 lost 0 winners lost 0  luck nan day gain +0.00 (+0.00 to +0.00) odd +0.00 even +0.00 no best +0.00 better 0 worse 0
+random_entry 164 avg -0.68
+conductor_d1 ['thr_sis', 'thr_hw'] added 87 on 6 days, lost 46 avg -1.98 without best two -2.98 before costs -1.45 | random entries as good or better: 0.88
+conductor_fd ['fade20', 'fade60', 'orbfade'] added 18 on 15 days, lost 12 avg 0.11 without best two -4.49 before costs 0.58 | random entries as good or better: 0.30
+conductor_f1 ['spot_dc12_t12'] added 72 on 9 days, lost 47 avg 0.66 without best two -0.60 before costs 1.19 | random entries as good or better: 0.15
+conductor_f2 ['orbfade'] added none
+conductor_f3 ['t28_fill'] added 94 on 13 days, lost 55 avg 0.23 without best two -0.41 before costs 0.76 | random entries as good or better: 0.20
+conductor_f4 ['n02_ctl_mr'] added 216 on 17 days, lost 120 avg -0.36 without best two -0.54 before costs 0.17 | random entries as good or better: 0.32
+conductor_f5 ['p02_top1'] added 286 on 11 days, lost 152 avg -0.36 without best two -0.56 before costs 0.16 | random entries as good or better: 0.29
+conductor_f6 ['n02_relax'] added 35 on 11 days, lost 18 avg -0.41 without best two -1.00 before costs 0.11 | random entries as good or better: 0.39
+conductor_rt ['c20_9t'] added 28 on 6 days, lost 12 avg 1.39 without best two -1.85 before costs 1.92 | random entries as good or better: 0.16
+conductor_candidate ['lvl_trail_re'] added 40 on 12 days, lost 24 avg 1.07 without best two -0.43 before costs 1.63 | random entries as good or better: 0.15

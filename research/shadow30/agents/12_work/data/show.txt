@@ -1,0 +1,177 @@
+
+## 1 strongest
+n01_absorb         0.05 n 49>0 avg -1.85>+nan ctl +0.00 pnan | day -3.1>+0.0 gain +3.1(+0.8,+5.2) o+3.3 e+2.9 nb+2.6 | early n3 avg +7.89 gain+3.5 | wl 13.0 up 0
+n01_absorb          0.2 n 49>3 avg -1.85>-4.56 ctl -1.76 p0.85 | day -3.1>-0.5 gain +2.6(+0.5,+4.6) o+2.7 e+2.6 nb+2.1 | early n3 avg +7.89 gain+3.5 | wl 13.0 up 0
+n01_absorb          0.5 n 49>21 avg -1.85>-1.36 ctl -1.69 p0.47 | day -3.1>-1.0 gain +2.1(+1.1,+3.4) o+1.0 e+3.3 nb+1.6 | early n11 avg +0.18 gain+2.1 | wl 6.0 up 4
+n01_ctl_flow       0.05 n 575>32 avg -0.53>+0.44 ctl -0.53 p0.2 | day -11.0>+0.5 gain +11.5(+5.6,+17.1) o+9.2 e+13.8 nb+9.8 | early n19 avg -0.20 gain+18.6 | wl 248.0 up 9
+n01_ctl_flow        0.2 n 575>130 avg -0.53>-0.30 ctl -0.56 p0.33 | day -11.0>-1.6 gain +9.4(+4.2,+14.3) o+8.1 e+10.8 nb+8.5 | early n69 avg -1.22 gain+14.0 | wl 207.0 up 12
+n01_ctl_flow        0.5 n 575>347 avg -0.53>-0.19 ctl -0.55 p0.02 | day -11.0>-2.9 gain +8.1(+2.8,+13.8) o+2.5 e+13.6 nb+6.3 | early n178 avg -1.05 gain+7.3 | wl 98.0 up 12
+n01_ctl_price      0.05 n 1762>68 avg -0.77>-1.19 ctl -0.83 p0.72 | day -36.2>-2.7 gain +33.6(+24.6,+42.5) o+35.4 e+31.8 nb+31.5 | early n75 avg -1.00 gain+49.0 | wl 748.0 up 7
+n01_ctl_price       0.2 n 1762>299 avg -0.77>-0.69 ctl -0.75 p0.47 | day -36.2>-6.7 gain +29.5(+21.1,+38.3) o+31.1 e+28.0 nb+26.9 | early n323 avg -1.43 gain+30.9 | wl 648.0 up 9
+n01_ctl_price       0.5 n 1762>802 avg -0.77>-0.89 ctl -0.78 p0.72 | day -36.2>-20.2 gain +16.1(+10.2,+22.4) o+10.4 e+21.8 nb+13.9 | early n705 avg -0.88 gain+21.0 | wl 445.0 up 5
+n01_ctl_price_ind  0.05 n 1770>68 avg -0.75>-1.19 ctl -0.74 p0.73 | day -35.8>-2.7 gain +33.1(+24.9,+42.0) o+34.9 e+31.4 nb+31.0 | early n75 avg -1.00 gain+49.0 | wl 755.0 up 7
+n01_ctl_price_ind   0.2 n 1770>298 avg -0.75>-0.69 ctl -0.69 p0.55 | day -35.8>-6.7 gain +29.1(+21.2,+37.5) o+30.6 e+27.6 nb+26.5 | early n323 avg -1.43 gain+30.9 | wl 655.0 up 9
+n01_ctl_price_ind   0.5 n 1770>807 avg -0.75>-0.88 ctl -0.76 p0.77 | day -35.8>-20.2 gain +15.7(+9.9,+22.2) o+10.3 e+21.0 nb+13.4 | early n705 avg -0.88 gain+21.0 | wl 449.0 up 4
+n01_release        0.05 n 23>0 avg -0.36>+nan ctl +0.00 pnan | day -0.3>+0.0 gain +0.3(-0.7,+1.4) o+0.6 e-0.0 nb-0.0 | early n1 avg +3.60 gain-1.3 | wl 8.0 up 0
+n01_release         0.2 n 23>0 avg -0.36>+nan ctl +0.00 pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n6 avg -1.22 gain-2.0 | wl 8.0 up 0
+n01_release         0.5 n 23>0 avg -0.36>+nan ctl +0.00 pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n11 avg +3.92 gain+0.9 | wl 8.0 up 0
+n02_ctl_mr         0.05 n 1957>96 avg -0.37>-0.68 ctl -0.35 p0.8 | day -22.8>-2.0 gain +20.7(+13.3,+27.2) o+19.7 e+21.8 nb+19.7 | early n93 avg -1.14 gain+8.3 | wl 856.0 up 10
+n02_ctl_mr          0.2 n 1957>342 avg -0.37>-0.39 ctl -0.32 p0.65 | day -22.8>-3.2 gain +19.6(+11.6,+26.9) o+12.9 e+26.2 nb+17.4 | early n362 avg -0.71 gain-0.1 | wl 744.0 up 10
+n02_ctl_mr          0.5 n 1957>955 avg -0.37>-0.33 ctl -0.36 p0.38 | day -22.8>-11.4 gain +11.4(+4.6,+17.3) o+9.3 e+13.4 nb+10.3 | early n727 avg -0.70 gain-8.8 | wl 455.0 up 6
+n02_relax          0.05 n 479>12 avg -0.47>-1.39 ctl -0.70 p0.82 | day -7.2>-0.5 gain +6.7(+2.7,+10.5) o+11.7 e+1.8 nb+5.6 | early n20 avg -0.13 gain+14.2 | wl 225.0 up 4
+n02_relax           0.2 n 479>85 avg -0.47>-0.26 ctl -0.55 p0.22 | day -7.2>-0.7 gain +6.5(+3.4,+9.8) o+9.2 e+3.9 nb+5.8 | early n81 avg -0.91 gain+9.4 | wl 182.0 up 11
+n02_relax           0.5 n 479>224 avg -0.47>-0.24 ctl -0.47 p0.1 | day -7.2>-1.9 gain +5.4(+2.9,+7.8) o+6.0 e+4.8 nb+4.7 | early n193 avg -0.65 gain+5.8 | wl 109.0 up 14
+n06_ctl_breadth    0.05 n 2180>183 avg -0.75>-1.17 ctl -0.75 p0.87 | day -38.5>-6.4 gain +32.1(+21.7,+41.7) o+25.3 e+38.9 nb+30.2 | early n247 avg -0.25 gain+41.7 | wl 940.0 up 8
+n06_ctl_breadth     0.2 n 2180>575 avg -0.75>-0.95 ctl -0.73 p0.8 | day -38.5>-16.7 gain +21.8(+9.7,+32.0) o+15.6 e+28.1 nb+19.7 | early n653 avg -0.57 gain+29.5 | wl 757.0 up 7
+n06_ctl_breadth     0.5 n 2180>1281 avg -0.75>-0.73 ctl -0.74 p0.48 | day -38.5>-26.7 gain +11.8(+1.1,+20.7) o+10.5 e+13.1 nb+9.4 | early n971 avg -0.45 gain+24.6 | wl 427.0 up 4
+n06_lead           0.05 n 81>0 avg -0.71>+nan ctl +0.00 pnan | day -1.9>+0.0 gain +1.9(-0.3,+4.3) o+4.2 e-0.4 nb+1.3 | early n4 avg -0.23 gain+5.3 | wl 28.0 up 0
+n06_lead            0.2 n 81>20 avg -0.71>-0.82 ctl -0.76 p0.52 | day -1.9>-0.6 gain +1.4(-0.6,+3.2) o+2.2 e+0.5 nb+0.8 | early n9 avg -0.74 gain+4.9 | wl 20.0 up 5
+n06_lead            0.5 n 81>43 avg -0.71>-0.62 ctl -0.83 p0.33 | day -1.9>-0.9 gain +1.0(-0.6,+2.6) o+0.2 e+1.8 nb+0.5 | early n22 avg -2.04 gain+2.4 | wl 14.0 up 8
+
+## 2 longer
+n01_absorb            1 n 49>49 avg -1.85>-0.86 ctl +0.18 pnan | day -3.1>-1.4 gain +1.7(-0.4,+3.7) o+3.2 e+0.2 nb+1.2 | early n33 avg -1.00 gain+0.1 | wl nan up 8
+n01_absorb           15 n 49>46 avg -1.85>-3.67 ctl +2.56 pnan | day -3.1>-5.7 gain -2.6(-5.3,+0.1) o-2.0 e-3.2 nb-3.2 | early n32 avg -3.80 gain-5.5 | wl nan up 6
+n01_absorb           30 n 49>45 avg -1.85>-6.02 ctl +2.87 pnan | day -3.1>-9.0 gain -5.9(-9.1,-2.9) o-3.9 e-7.9 nb-6.5 | early n31 avg -3.75 gain-4.9 | wl nan up 2
+n01_absorb            5 n 49>49 avg -1.85>-1.96 ctl +0.90 pnan | day -3.1>-3.2 gain -0.1(-1.8,+1.5) o-1.6 e+1.4 nb-0.4 | early n33 avg -2.16 gain-2.4 | wl nan up 7
+n01_ctl_flow          1 n 575>563 avg -0.53>-0.36 ctl -0.49 pnan | day -11.0>-6.7 gain +4.3(-0.6,+9.3) o+1.3 e+7.2 nb+2.5 | early n345 avg -0.23 gain+12.3 | wl nan up 10
+n01_ctl_flow         15 n 575>360 avg -0.53>-0.74 ctl -0.24 pnan | day -11.0>-10.9 gain +0.0(-10.3,+9.8) o+0.7 e-0.6 nb-2.3 | early n205 avg -1.37 gain-1.3 | wl nan up 12
+n01_ctl_flow         30 n 575>296 avg -0.53>-0.02 ctl -0.11 pnan | day -11.0>-0.8 gain +10.1(-3.2,+24.4) o-2.0 e+22.3 nb+5.1 | early n172 avg -0.52 gain+5.2 | wl nan up 12
+n01_ctl_flow          5 n 575>482 avg -0.53>-0.63 ctl -0.13 pnan | day -11.0>-10.6 gain +0.4(-7.0,+7.9) o+0.0 e+0.7 nb-1.9 | early n268 avg +0.62 gain+25.8 | wl nan up 9
+n01_ctl_price         1 n 1762>1599 avg -0.77>-0.47 ctl -0.54 pnan | day -36.2>-21.1 gain +15.1(+5.4,+25.4) o+5.8 e+24.4 nb+11.7 | early n1567 avg -0.63 gain+5.6 | wl nan up 4
+n01_ctl_price        15 n 1762>608 avg -0.77>-0.15 ctl -1.16 pnan | day -36.2>-11.3 gain +24.9(+13.8,+35.2) o+27.1 e+22.7 nb+21.8 | early n432 avg +0.39 gain+53.1 | wl nan up 9
+n01_ctl_price        30 n 1762>434 avg -0.77>+0.04 ctl -0.94 pnan | day -36.2>-8.1 gain +28.1(+14.6,+43.1) o+24.7 e+31.6 nb+24.6 | early n311 avg -0.29 gain+35.7 | wl nan up 9
+n01_ctl_price         5 n 1762>1022 avg -0.77>-0.46 ctl -0.71 pnan | day -36.2>-16.8 gain +19.5(+11.7,+27.4) o+14.3 e+24.7 nb+16.9 | early n785 avg -1.01 gain+18.2 | wl nan up 7
+n01_ctl_price_ind     1 n 1770>1607 avg -0.75>-0.47 ctl -0.45 pnan | day -35.8>-20.9 gain +14.9(+4.5,+25.9) o+5.2 e+24.7 nb+11.6 | early n1567 avg -0.63 gain+5.6 | wl nan up 4
+n01_ctl_price_ind    15 n 1770>610 avg -0.75>-0.08 ctl -0.44 pnan | day -35.8>-10.0 gain +25.8(+15.2,+36.4) o+27.7 e+24.0 nb+22.8 | early n432 avg +0.39 gain+53.1 | wl nan up 9
+n01_ctl_price_ind    30 n 1770>436 avg -0.75>+0.07 ctl -0.89 pnan | day -35.8>-7.9 gain +27.9(+13.1,+42.3) o+25.6 e+30.2 nb+24.4 | early n311 avg -0.29 gain+35.7 | wl nan up 9
+n01_ctl_price_ind     5 n 1770>1026 avg -0.75>-0.46 ctl -0.63 pnan | day -35.8>-16.6 gain +19.3(+11.3,+28.0) o+13.8 e+24.8 nb+16.4 | early n785 avg -1.01 gain+18.2 | wl nan up 7
+n01_release           1 n 23>23 avg -0.36>-0.66 ctl -0.88 pnan | day -0.3>-0.5 gain -0.2(-1.2,+0.8) o-0.1 e-0.4 nb-0.5 | early n25 avg -0.82 gain-2.8 | wl nan up 7
+n01_release          15 n 23>23 avg -0.36>-0.25 ctl -1.59 pnan | day -0.3>-0.4 gain -0.1(-1.9,+1.7) o-2.9 e+2.6 nb-0.6 | early n24 avg -0.77 gain-3.6 | wl nan up 6
+n01_release          30 n 23>23 avg -0.36>-2.47 ctl -1.68 pnan | day -0.3>-1.9 gain -1.6(-4.4,+1.4) o-3.4 e+0.2 nb-2.6 | early n24 avg -4.16 gain-8.5 | wl nan up 5
+n01_release           5 n 23>23 avg -0.36>-0.54 ctl -1.22 pnan | day -0.3>-0.6 gain -0.2(-2.0,+1.6) o-1.5 e+1.0 nb-1.1 | early n25 avg -2.16 gain-5.4 | wl nan up 6
+n02_ctl_mr            1 n 1957>1710 avg -0.37>-0.17 ctl -0.50 pnan | day -22.8>-5.0 gain +17.8(+3.6,+36.5) o+6.9 e+28.7 nb+9.7 | early n1459 avg -0.52 gain-25.8 | wl nan up 6
+n02_ctl_mr           15 n 1957>604 avg -0.37>-0.04 ctl -0.62 pnan | day -22.8>-5.0 gain +17.7(+3.6,+34.2) o+10.8 e+24.6 nb+11.1 | early n433 avg +0.12 gain+9.6 | wl nan up 7
+n02_ctl_mr           30 n 1957>437 avg -0.37>-0.57 ctl -0.96 pnan | day -22.8>-14.1 gain +8.7(-3.5,+20.4) o+9.2 e+8.2 nb+5.7 | early n297 avg +1.20 gain+21.9 | wl nan up 11
+n02_ctl_mr            5 n 1957>1011 avg -0.37>-0.14 ctl -0.72 pnan | day -22.8>-11.6 gain +11.1(+2.1,+20.0) o+3.2 e+19.0 nb+8.2 | early n769 avg -0.76 gain-5.8 | wl nan up 8
+n02_relax             1 n 479>466 avg -0.47>-0.49 ctl -0.52 pnan | day -7.2>-7.5 gain -0.2(-4.5,+3.7) o+1.8 e-2.2 nb-0.9 | early n449 avg -0.82 gain-7.9 | wl nan up 7
+n02_relax            15 n 479>289 avg -0.47>-1.13 ctl -1.35 pnan | day -7.2>-11.4 gain -4.1(-12.3,+3.8) o+0.0 e-8.3 nb-5.6 | early n240 avg -2.54 gain-19.7 | wl nan up 11
+n02_relax            30 n 479>244 avg -0.47>-1.07 ctl -1.86 pnan | day -7.2>-7.1 gain +0.1(-12.4,+14.6) o+10.6 e-10.4 nb-5.6 | early n194 avg -1.93 gain-7.6 | wl nan up 12
+n02_relax             5 n 479>383 avg -0.47>-0.90 ctl -0.84 pnan | day -7.2>-9.6 gain -2.4(-11.6,+8.9) o-6.7 e+2.0 nb-7.6 | early n331 avg -1.32 gain-11.9 | wl nan up 9
+n06_ctl_breadth       1 n 2180>2008 avg -0.75>-0.53 ctl -0.33 pnan | day -38.5>-28.7 gain +9.8(+0.6,+17.9) o+3.6 e+15.9 nb+8.1 | early n1969 avg -0.60 gain-5.8 | wl nan up 5
+n06_ctl_breadth      15 n 2180>679 avg -0.75>-0.87 ctl -0.66 pnan | day -38.5>-19.9 gain +18.6(+5.2,+32.5) o+0.7 e+36.6 nb+15.2 | early n482 avg -0.93 gain+17.1 | wl nan up 10
+n06_ctl_breadth      30 n 2180>486 avg -0.75>-0.09 ctl -0.04 pnan | day -38.5>-9.8 gain +28.7(+14.3,+43.8) o+21.3 e+36.0 nb+25.2 | early n313 avg +0.81 gain+64.7 | wl nan up 7
+n06_ctl_breadth       5 n 2180>1211 avg -0.75>-0.82 ctl -0.16 pnan | day -38.5>-30.0 gain +8.5(-3.0,+19.2) o+2.9 e+14.1 nb+6.1 | early n901 avg -0.93 gain+17.4 | wl nan up 6
+n06_lead              1 n 81>80 avg -0.71>+0.05 ctl -0.70 pnan | day -1.9>+0.1 gain +2.0(+0.5,+3.7) o+2.8 e+1.3 nb+1.6 | early n63 avg -0.69 gain+2.7 | wl nan up 14
+n06_lead             15 n 81>64 avg -0.71>-2.64 ctl -1.65 pnan | day -1.9>-5.7 gain -3.8(-7.0,-0.6) o-0.5 e-7.0 nb-4.5 | early n54 avg +1.72 gain+12.0 | wl nan up 6
+n06_lead             30 n 81>61 avg -0.71>-3.61 ctl -2.15 pnan | day -1.9>-7.6 gain -5.7(-8.6,-3.0) o-5.2 e-6.2 nb-6.5 | early n50 avg +2.06 gain+12.7 | wl nan up 6
+n06_lead              5 n 81>72 avg -0.71>-1.41 ctl -0.94 pnan | day -1.9>-3.5 gain -1.6(-3.1,-0.1) o-1.8 e-1.4 nb-1.9 | early n57 avg -0.17 gain+4.8 | wl nan up 8
+
+## 3 other side
+n01_absorb            - n 49>43 avg -1.85>+0.52 ctl +nan pnan | day -3.1>+0.7 gain +3.8(+0.8,+6.7) o+3.5 e+4.0 nb+3.0 | early n33 avg -0.22 gain+1.6 | wl nan up 14
+n01_ctl_flow          - n 575>486 avg -0.53>-0.63 ctl +nan pnan | day -11.0>-9.8 gain +1.2(-8.3,+11.3) o+4.4 e-2.0 nb-1.2 | early n321 avg -0.43 gain+10.0 | wl nan up 9
+n01_ctl_price         - n 1762>1483 avg -0.77>-0.49 ctl +nan pnan | day -36.2>-22.5 gain +13.8(-1.3,+28.5) o+14.6 e+12.9 nb+9.5 | early n1305 avg -0.37 gain+20.9 | wl nan up 5
+n01_ctl_price_ind     - n 1770>1490 avg -0.75>-0.51 ctl +nan pnan | day -35.8>-23.3 gain +12.6(-3.4,+27.4) o+13.3 e+11.8 nb+8.2 | early n1305 avg -0.37 gain+20.9 | wl nan up 5
+n01_release           - n 23>20 avg -0.36>-0.68 ctl +nan pnan | day -0.3>-0.5 gain -0.2(-2.4,+1.9) o+0.0 e-0.4 nb-0.7 | early n26 avg -1.57 gain-4.1 | wl nan up 7
+n02_ctl_mr            - n 1957>1649 avg -0.37>-0.76 ctl +nan pnan | day -22.8>-34.0 gain -11.2(-22.8,+0.5) o-18.4 e-4.0 nb-14.4 | early n1474 avg -0.68 gain-29.1 | wl nan up 3
+n02_relax             - n 479>413 avg -0.47>-0.67 ctl +nan pnan | day -7.2>-8.7 gain -1.5(-7.8,+5.1) o+2.1 e-5.1 nb-3.5 | early n464 avg -0.54 gain-0.0 | wl nan up 6
+n06_ctl_breadth       - n 2180>1823 avg -0.75>-0.55 ctl +nan pnan | day -38.5>-25.9 gain +12.6(-7.3,+32.4) o-6.9 e+32.0 nb+7.0 | early n1416 avg -0.53 gain+13.8 | wl nan up 7
+n06_lead              - n 81>75 avg -0.71>-0.94 ctl +nan pnan | day -1.9>-2.3 gain -0.4(-5.2,+4.3) o+5.3 e-6.1 nb-1.5 | early n60 avg +0.49 gain+6.6 | wl nan up 9
+
+## 4 agree
+NEW_agree           120 n 0>2388 avg +nan>-0.66 ctl -0.67 pnan | day +0.0>-45.5 gain -45.5(-53.4,-37.1) o-44.1 e-46.8 nb-47.9 | early n1426 avg -0.87 gain-54.3 | wl nan up 3
+NEW_agree            30 n 0>1502 avg +nan>-0.87 ctl -0.54 pnan | day +0.0>-34.7 gain -34.7(-42.9,-27.0) o-34.2 e-35.2 nb-37.0 | early n905 avg -0.79 gain-34.3 | wl nan up 2
+NEW_agree            60 n 0>2004 avg +nan>-0.68 ctl -0.64 pnan | day +0.0>-38.4 gain -38.4(-47.3,-29.7) o-39.8 e-37.0 nb-41.7 | early n1218 avg -0.88 gain-48.7 | wl nan up 2
+
+## 5 wait
+n01_absorb          120 n 49>22 avg -1.85>-1.78 ctl -0.16 pnan | day -3.1>-1.3 gain +1.8(+0.1,+3.5) o+2.7 e+0.9 nb+1.3 | early n20 avg -3.82 gain-2.5 | wl 13.0 up 6
+n01_absorb           30 n 49>22 avg -1.85>-1.39 ctl +0.38 pnan | day -3.1>-1.0 gain +2.1(-0.1,+4.2) o+4.5 e-0.3 nb+1.5 | early n13 avg -2.02 gain+0.6 | wl 13.0 up 5
+n01_absorb           60 n 49>21 avg -1.85>-2.01 ctl +0.58 pnan | day -3.1>-1.4 gain +1.7(-0.5,+3.7) o+2.8 e+0.6 nb+1.2 | early n16 avg +0.54 gain+2.7 | wl 13.0 up 4
+n01_ctl_flow        120 n 575>284 avg -0.53>-1.25 ctl -0.47 pnan | day -11.0>-11.3 gain -0.4(-8.7,+7.5) o-2.2 e+1.5 nb-2.5 | early n199 avg -1.12 gain+5.9 | wl 260.0 up 6
+n01_ctl_flow         30 n 575>302 avg -0.53>-0.53 ctl -0.52 pnan | day -11.0>-5.6 gain +5.4(-1.2,+12.0) o+10.3 e+0.4 nb+3.3 | early n197 avg -0.99 gain+7.1 | wl 260.0 up 11
+n01_ctl_flow         60 n 575>290 avg -0.53>-0.97 ctl -0.21 pnan | day -11.0>-8.5 gain +2.5(-6.5,+10.4) o+2.9 e+2.1 nb-0.8 | early n179 avg -1.07 gain+8.1 | wl 260.0 up 7
+n01_ctl_price       120 n 1762>777 avg -0.77>-1.18 ctl -0.76 pnan | day -36.2>-26.4 gain +9.8(+0.9,+19.0) o+13.5 e+6.2 nb+7.3 | early n918 avg -0.82 gain+16.6 | wl 773.0 up 5
+n01_ctl_price        30 n 1762>737 avg -0.77>-0.60 ctl -0.64 pnan | day -36.2>-9.7 gain +26.5(+12.4,+46.1) o+12.4 e+40.6 nb+17.0 | early n978 avg -0.40 gain+26.4 | wl 773.0 up 6
+n01_ctl_price        60 n 1762>782 avg -0.77>-0.97 ctl -0.64 pnan | day -36.2>-20.5 gain +15.7(+6.5,+24.9) o+19.3 e+12.2 nb+12.7 | early n989 avg -0.46 gain+24.4 | wl 773.0 up 6
+n01_ctl_price_ind   120 n 1770>780 avg -0.75>-1.15 ctl -0.42 pnan | day -35.8>-26.0 gain +9.8(+0.7,+19.7) o+13.2 e+6.5 nb+7.3 | early n918 avg -0.82 gain+16.6 | wl 780.0 up 5
+n01_ctl_price_ind    30 n 1770>738 avg -0.75>-0.59 ctl -0.69 pnan | day -35.8>-9.8 gain +26.0(+11.7,+44.1) o+12.0 e+40.0 nb+16.8 | early n978 avg -0.40 gain+26.4 | wl 780.0 up 6
+n01_ctl_price_ind    60 n 1770>787 avg -0.75>-0.96 ctl -0.87 pnan | day -35.8>-20.5 gain +15.3(+6.1,+25.4) o+19.0 e+11.7 nb+12.3 | early n989 avg -0.46 gain+24.4 | wl 780.0 up 7
+n01_release         120 n 23>12 avg -0.36>+1.57 ctl -2.26 pnan | day -0.3>+0.6 gain +0.9(-0.8,+2.8) o+0.4 e+1.5 nb+0.0 | early n14 avg -1.44 gain-2.8 | wl 8.0 up 5
+n01_release          30 n 23>10 avg -0.36>+2.53 ctl +0.44 pnan | day -0.3>+0.8 gain +1.1(-0.3,+2.8) o+1.1 e+1.2 nb+0.4 | early n8 avg +0.32 gain-1.6 | wl 8.0 up 5
+n01_release          60 n 23>10 avg -0.36>+0.08 ctl -0.01 pnan | day -0.3>+0.0 gain +0.3(-1.5,+2.4) o+0.5 e+0.1 nb-0.7 | early n10 avg +1.61 gain-0.8 | wl 8.0 up 4
+n02_ctl_mr          120 n 1957>927 avg -0.37>-0.76 ctl -0.72 pnan | day -22.8>-20.7 gain +2.0(-8.9,+13.3) o-0.4 e+4.4 nb+0.2 | early n969 avg -0.51 gain-15.9 | wl 895.0 up 3
+n02_ctl_mr           30 n 1957>826 avg -0.37>-0.32 ctl -0.71 pnan | day -22.8>-7.4 gain +15.4(+6.6,+24.0) o+15.1 e+15.6 nb+12.3 | early n911 avg -0.61 gain-17.6 | wl 895.0 up 9
+n02_ctl_mr           60 n 1957>884 avg -0.37>-0.33 ctl -0.75 pnan | day -22.8>-12.1 gain +10.7(+1.9,+18.4) o+8.2 e+13.1 nb+9.1 | early n994 avg -0.48 gain-10.5 | wl 895.0 up 3
+n02_relax           120 n 479>244 avg -0.47>-0.60 ctl -0.65 pnan | day -7.2>-4.8 gain +2.5(-2.0,+7.0) o+5.5 e-0.5 nb+0.9 | early n225 avg -0.73 gain+4.4 | wl 230.0 up 9
+n02_relax            30 n 479>226 avg -0.47>-0.69 ctl -0.51 pnan | day -7.2>-4.8 gain +2.4(-3.2,+8.0) o+6.1 e-1.2 nb+0.8 | early n228 avg -0.80 gain+2.5 | wl 230.0 up 10
+n02_relax            60 n 479>239 avg -0.47>-0.32 ctl -0.87 pnan | day -7.2>-2.5 gain +4.7(-1.0,+10.1) o+7.0 e+2.4 nb+3.6 | early n228 avg -0.42 gain+7.5 | wl 230.0 up 8
+n06_ctl_breadth     120 n 2180>976 avg -0.75>-0.72 ctl -0.66 pnan | day -38.5>-22.3 gain +16.2(+1.4,+28.8) o+5.9 e+26.5 nb+13.8 | early n1195 avg -0.91 gain-3.4 | wl 1025.0 up 4
+n06_ctl_breadth      30 n 2180>1090 avg -0.75>-0.67 ctl -0.41 pnan | day -38.5>-22.3 gain +16.2(+2.7,+29.0) o+3.7 e+28.7 nb+12.0 | early n1191 avg -0.82 gain-0.8 | wl 1028.0 up 4
+n06_ctl_breadth      60 n 2180>1054 avg -0.75>-0.99 ctl -0.84 pnan | day -38.5>-30.6 gain +7.9(-5.6,+19.4) o+0.8 e+14.9 nb+5.9 | early n1132 avg -0.57 gain+27.9 | wl 1028.0 up 2
+n06_lead            120 n 81>47 avg -0.71>-1.17 ctl -0.07 pnan | day -1.9>-1.9 gain +0.0(-3.0,+3.0) o+1.9 e-1.8 nb-0.5 | early n34 avg -0.36 gain+4.5 | wl 28.0 up 7
+n06_lead             30 n 81>50 avg -0.71>-0.54 ctl +0.41 pnan | day -1.9>-0.8 gain +1.1(-1.3,+3.6) o+2.9 e-0.8 nb+0.4 | early n41 avg +0.03 gain+6.0 | wl 28.0 up 10
+n06_lead             60 n 81>50 avg -0.71>-0.39 ctl +0.52 pnan | day -1.9>-0.6 gain +1.3(-1.2,+3.8) o+2.8 e-0.3 nb+0.5 | early n34 avg +0.62 gain+6.3 | wl 28.0 up 9
+
+## 6 cheap
+n01_absorb          120 n 49>7 avg -1.85>-2.11 ctl -1.11 p0.62 | day -3.1>-0.6 gain +2.5(+1.4,+3.6) o+2.2 e+2.8 nb+2.1 | early n9 avg -3.42 gain+0.3 | wl 11.0 up 1
+n01_absorb           50 n 49>0 avg -1.85>+nan ctl +0.00 pnan | day -3.1>+0.0 gain +3.1(+0.9,+5.1) o+3.3 e+2.9 nb+2.6 | early n4 avg -4.44 gain+1.2 | wl 13.0 up 0
+n01_absorb           80 n 49>4 avg -1.85>+5.40 ctl -1.08 p0.03 | day -3.1>+0.6 gain +3.7(+2.3,+5.2) o+3.3 e+4.1 nb+3.2 | early n6 avg -6.65 gain-0.3 | wl 11.0 up 1
+n01_ctl_flow        120 n 575>94 avg -0.53>-0.17 ctl -0.42 p0.33 | day -11.0>-1.7 gain +9.3(+4.8,+14.2) o+10.4 e+8.1 nb+8.3 | early n96 avg -0.86 gain+12.2 | wl 214.0 up 3
+n01_ctl_flow         50 n 575>2 avg -0.53>+5.24 ctl -0.74 p0.15 | day -11.0>+0.3 gain +11.3(+6.0,+16.7) o+12.4 e+10.3 nb+10.4 | early n22 avg -0.32 gain+18.2 | wl 259.0 up 1
+n01_ctl_flow         80 n 575>33 avg -0.53>+1.99 ctl -0.50 p0.02 | day -11.0>+1.4 gain +12.4(+7.5,+17.2) o+12.0 e+12.8 nb+11.6 | early n61 avg -0.44 gain+16.6 | wl 242.0 up 3
+n01_ctl_price       120 n 1762>276 avg -0.77>-0.79 ctl -0.74 p0.58 | day -36.2>-8.0 gain +28.3(+22.1,+35.0) o+32.3 e+24.2 nb+26.7 | early n456 avg -1.17 gain+26.0 | wl 648.0 up 3
+n01_ctl_price        50 n 1762>14 avg -0.77>-10.67 ctl -0.69 p1.0 | day -36.2>-3.4 gain +32.8(+24.3,+41.2) o+37.3 e+28.3 nb+31.0 | early n105 avg -0.61 gain+47.1 | wl 768.0 up 1
+n01_ctl_price        80 n 1762>85 avg -0.77>-1.74 ctl -0.93 p0.9 | day -36.2>-5.0 gain +31.3(+23.2,+39.2) o+32.3 e+30.2 nb+29.8 | early n300 avg -1.02 gain+36.5 | wl 735.0 up 2
+n01_ctl_price_ind   120 n 1770>277 avg -0.75>-0.75 ctl -0.81 p0.48 | day -35.8>-7.9 gain +27.9(+21.9,+33.9) o+31.9 e+24.0 nb+26.3 | early n456 avg -1.17 gain+26.0 | wl 654.0 up 3
+n01_ctl_price_ind    50 n 1770>14 avg -0.75>-10.67 ctl -0.80 p1.0 | day -35.8>-3.4 gain +32.4(+23.1,+41.1) o+36.8 e+27.9 nb+30.5 | early n105 avg -0.61 gain+47.1 | wl 775.0 up 1
+n01_ctl_price_ind    80 n 1770>86 avg -0.75>-1.61 ctl -0.84 p0.9 | day -35.8>-4.9 gain +30.9(+22.8,+38.7) o+31.9 e+30.0 nb+29.4 | early n300 avg -1.02 gain+36.5 | wl 741.0 up 2
+n01_release         120 n 23>3 avg -0.36>-3.78 ctl -0.13 p0.92 | day -0.3>-0.4 gain -0.1(-1.1,+1.0) o+0.2 e-0.3 nb-0.4 | early n9 avg +1.84 gain-0.6 | wl 8.0 up 0
+n01_release          50 n 23>0 avg -0.36>+nan ctl +0.00 pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n2 avg -10.87 gain-2.9 | wl 8.0 up 0
+n01_release          80 n 23>0 avg -0.36>+nan ctl +0.00 pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n5 avg +3.41 gain-0.4 | wl 8.0 up 0
+n02_ctl_mr          120 n 1957>296 avg -0.37>+0.10 ctl -0.37 p0.0 | day -22.8>-1.9 gain +20.8(+13.1,+27.9) o+18.4 e+23.3 nb+19.4 | early n511 avg -0.40 gain+25.3 | wl 746.0 up 3
+n02_ctl_mr           50 n 1957>12 avg -0.37>-3.43 ctl -0.26 p0.98 | day -22.8>-1.6 gain +21.1(+11.8,+29.2) o+21.1 e+21.1 nb+19.7 | early n116 avg +1.12 gain+20.6 | wl 890.0 up 0
+n02_ctl_mr           80 n 1957>101 avg -0.37>+0.23 ctl -0.36 p0.02 | day -22.8>-0.3 gain +22.5(+14.7,+30.0) o+18.4 e+26.6 nb+21.2 | early n336 avg -0.12 gain+38.4 | wl 843.0 up 2
+n02_relax           120 n 479>65 avg -0.47>-0.53 ctl -0.42 p0.58 | day -7.2>-1.0 gain +6.2(+2.6,+9.6) o+7.6 e+4.9 nb+5.3 | early n125 avg +0.49 gain+17.1 | wl 194.0 up 3
+n02_relax            50 n 479>2 avg -0.47>+6.54 ctl -0.16 p0.0 | day -7.2>+0.5 gain +7.7(+3.9,+11.6) o+11.9 e+3.5 nb+6.6 | early n41 avg +2.64 gain+21.5 | wl 228.0 up 1
+n02_relax            80 n 479>20 avg -0.47>-0.60 ctl -0.34 p0.65 | day -7.2>-0.4 gain +6.8(+3.2,+10.5) o+9.8 e+3.8 nb+5.7 | early n87 avg +1.29 gain+23.4 | wl 218.0 up 2
+n06_ctl_breadth     120 n 2180>345 avg -0.75>-1.29 ctl -0.70 p0.98 | day -38.5>-12.2 gain +26.3(+14.8,+36.7) o+22.4 e+30.3 nb+24.5 | early n513 avg -1.45 gain+18.1 | wl 867.0 up 1
+n06_ctl_breadth      50 n 2180>17 avg -0.75>-0.21 ctl -0.69 p0.37 | day -38.5>-0.7 gain +37.8(+26.2,+48.6) o+33.3 e+42.2 nb+34.9 | early n141 avg -0.57 gain+37.9 | wl 1019.0 up 1
+n06_ctl_breadth      80 n 2180>119 avg -0.75>-1.44 ctl -0.56 p0.93 | day -38.5>-5.5 gain +33.0(+23.9,+41.5) o+30.4 e+35.6 nb+31.4 | early n335 avg -1.52 gain+28.1 | wl 973.0 up 1
+n06_lead            120 n 81>4 avg -0.71>-2.75 ctl -0.46 p0.82 | day -1.9>-0.3 gain +1.6(-0.4,+3.6) o+4.2 e-1.1 nb+1.0 | early n14 avg -0.08 gain+5.0 | wl 27.0 up 1
+n06_lead             50 n 81>0 avg -0.71>+nan ctl +0.00 pnan | day -1.9>+0.0 gain +1.9(-0.6,+4.3) o+4.2 e-0.4 nb+1.3 | early n0 avg +nan gain+5.3 | wl 28.0 up 0
+n06_lead             80 n 81>0 avg -0.71>+nan ctl +0.00 pnan | day -1.9>+0.0 gain +1.9(-0.5,+4.3) o+4.2 e-0.4 nb+1.3 | early n7 avg +0.60 gain+5.5 | wl 28.0 up 0
+
+## 7 strong+long
+n01_absorb           15 n 49>3 avg -1.85>-4.79 ctl +0.47 pnan | day -3.1>-0.5 gain +2.6(+0.5,+4.8) o+3.1 e+2.1 nb+2.1 | early n3 avg +12.29 gain+4.3 | wl 13.0 up 1
+n01_absorb           30 n 49>3 avg -1.85>-10.57 ctl -0.10 pnan | day -3.1>-1.1 gain +2.0(+0.0,+4.0) o+2.0 e+2.1 nb+1.5 | early n2 avg +15.49 gain+4.0 | wl 13.0 up 0
+n01_absorb            5 n 49>3 avg -1.85>-3.09 ctl +1.40 pnan | day -3.1>-0.3 gain +2.8(+0.6,+4.8) o+2.7 e+2.9 nb+2.2 | early n3 avg +5.21 gain+3.0 | wl 13.0 up 0
+n01_ctl_flow         15 n 575>115 avg -0.53>+0.67 ctl +0.02 pnan | day -11.0>+1.0 gain +12.0(+5.4,+19.1) o+9.6 e+14.4 nb+10.3 | early n59 avg +0.35 gain+19.7 | wl 216.0 up 13
+n01_ctl_flow         30 n 575>106 avg -0.53>+0.14 ctl +2.34 pnan | day -11.0>-0.2 gain +10.8(+2.3,+20.3) o+8.7 e+12.8 nb+8.2 | early n56 avg -1.93 gain+10.8 | wl 220.0 up 11
+n01_ctl_flow          5 n 575>124 avg -0.53>-0.12 ctl -0.39 pnan | day -11.0>-1.4 gain +9.6(+3.6,+14.7) o+7.5 e+11.6 nb+8.3 | early n67 avg -0.59 gain+16.9 | wl 210.0 up 12
+n01_ctl_price        15 n 1762>196 avg -0.77>-0.89 ctl -0.49 pnan | day -36.2>-7.7 gain +28.6(+20.8,+36.8) o+27.9 e+29.2 nb+26.6 | early n181 avg -2.64 gain+28.1 | wl 689.0 up 9
+n01_ctl_price        30 n 1762>177 avg -0.77>-1.42 ctl -0.22 pnan | day -36.2>-10.5 gain +25.8(+16.1,+35.1) o+26.0 e+25.5 nb+23.7 | early n145 avg -0.50 gain+48.9 | wl 701.0 up 8
+n01_ctl_price         5 n 1762>242 avg -0.77>+0.23 ctl -1.00 pnan | day -36.2>+0.4 gain +36.7(+28.5,+45.1) o+35.2 e+38.2 nb+34.2 | early n245 avg -2.63 gain+22.3 | wl 671.0 up 15
+n01_ctl_price_ind    15 n 1770>195 avg -0.75>-0.83 ctl -0.32 pnan | day -35.8>-7.5 gain +28.3(+20.1,+36.4) o+27.5 e+29.2 nb+26.3 | early n181 avg -2.64 gain+28.1 | wl 696.0 up 9
+n01_ctl_price_ind    30 n 1770>176 avg -0.75>-1.37 ctl +0.17 pnan | day -35.8>-10.3 gain +25.5(+16.1,+34.9) o+25.5 e+25.5 nb+23.4 | early n145 avg -0.50 gain+48.9 | wl 708.0 up 8
+n01_ctl_price_ind     5 n 1770>241 avg -0.75>+0.25 ctl -0.43 pnan | day -35.8>+0.6 gain +36.4(+28.1,+45.9) o+34.7 e+38.1 nb+34.0 | early n245 avg -2.63 gain+22.3 | wl 678.0 up 15
+n01_release          15 n 23>0 avg -0.36>+nan ctl +nan pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n6 avg -2.34 gain-2.5 | wl 8.0 up 0
+n01_release          30 n 23>0 avg -0.36>+nan ctl +nan pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n6 avg -5.26 gain-3.5 | wl 8.0 up 0
+n01_release           5 n 23>0 avg -0.36>+nan ctl +nan pnan | day -0.3>+0.0 gain +0.3(-0.8,+1.4) o+0.6 e-0.0 nb-0.0 | early n6 avg -4.51 gain-3.3 | wl 8.0 up 0
+n02_ctl_mr           15 n 1957>223 avg -0.37>-1.61 ctl -1.22 pnan | day -22.8>-8.7 gain +14.0(+1.8,+27.4) o+6.9 e+21.1 nb+9.2 | early n193 avg -3.30 gain-15.1 | wl 788.0 up 10
+n02_ctl_mr           30 n 1957>187 avg -0.37>-1.74 ctl -1.25 pnan | day -22.8>-8.2 gain +14.5(+2.0,+27.6) o+9.8 e+19.2 nb+10.5 | early n164 avg -3.83 gain-13.4 | wl 808.0 up 10
+n02_ctl_mr            5 n 1957>276 avg -0.37>-0.24 ctl -0.70 pnan | day -22.8>+0.9 gain +23.7(+12.1,+37.5) o+13.3 e+34.0 nb+17.4 | early n254 avg -2.43 gain-9.0 | wl 767.0 up 12
+n02_relax            15 n 479>77 avg -0.47>-1.67 ctl -0.93 pnan | day -7.2>-5.2 gain +2.0(-2.5,+6.6) o+6.7 e-2.6 nb+0.4 | early n68 avg -5.43 gain-4.0 | wl 188.0 up 9
+n02_relax            30 n 479>69 avg -0.47>-0.19 ctl -2.57 pnan | day -7.2>-1.6 gain +5.7(-1.2,+12.9) o+10.2 e+1.1 nb+2.8 | early n63 avg -5.41 gain-3.6 | wl 194.0 up 10
+n02_relax             5 n 479>83 avg -0.47>-1.23 ctl -0.98 pnan | day -7.2>-3.6 gain +3.6(-1.2,+8.5) o+8.3 e-1.0 nb+2.5 | early n76 avg -2.45 gain+5.0 | wl 183.0 up 11
+n06_ctl_breadth      15 n 2180>359 avg -0.75>+0.26 ctl +0.16 pnan | day -38.5>-3.2 gain +35.3(+22.4,+48.7) o+20.5 e+50.1 nb+31.1 | early n294 avg -0.32 gain+36.8 | wl 861.0 up 14
+n06_ctl_breadth      30 n 2180>281 avg -0.75>+0.77 ctl +0.97 pnan | day -38.5>+5.3 gain +43.8(+26.5,+62.5) o+23.2 e+64.3 nb+37.2 | early n219 avg -2.39 gain+34.1 | wl 893.0 up 13
+n06_ctl_breadth       5 n 2180>472 avg -0.75>-1.03 ctl -0.17 pnan | day -38.5>-16.2 gain +22.3(+12.6,+30.9) o+14.3 e+30.3 nb+20.9 | early n480 avg -0.58 gain+33.1 | wl 810.0 up 6
+n06_lead             15 n 81>19 avg -0.71>-0.13 ctl -0.49 pnan | day -1.9>-0.0 gain +1.9(-1.2,+5.1) o+4.0 e-0.2 nb+0.8 | early n9 avg +6.63 gain+8.9 | wl 21.0 up 4
+n06_lead             30 n 81>19 avg -0.71>+1.51 ctl -0.48 pnan | day -1.9>+1.0 gain +2.9(-1.5,+8.2) o+4.2 e+1.6 nb+1.1 | early n8 avg +4.65 gain+8.2 | wl 21.0 up 4
+n06_lead              5 n 81>19 avg -0.71>-1.04 ctl -1.78 pnan | day -1.9>-0.7 gain +1.2(-1.0,+3.6) o+2.2 e+0.2 nb+0.6 | early n9 avg +2.52 gain+6.7 | wl 21.0 up 4
+
+## 8 no early sale
+n01_absorb            - n 49>49 avg -1.85>-1.75 ctl +0.27 pnan | day -3.1>-2.9 gain +0.2(-0.6,+0.9) o+0.7 e-0.4 nb-0.1 | early n33 avg -1.29 gain-0.5 | wl nan up 6
+n01_release           - n 23>23 avg -0.36>-0.88 ctl -0.83 pnan | day -0.3>-0.7 gain -0.4(-1.1,+0.2) o-0.3 e-0.5 nb-0.5 | early n24 avg +2.30 gain+1.4 | wl nan up 8
+n02_relax             - n 479>477 avg -0.47>-0.44 ctl -0.62 pnan | day -7.2>-6.8 gain +0.5(-1.5,+2.4) o-0.3 e+1.2 nb-0.0 | early n463 avg -0.54 gain+0.0 | wl nan up 7
+n06_lead              - n 81>79 avg -0.71>-0.65 ctl -0.43 pnan | day -1.9>-1.6 gain +0.3(-0.8,+1.3) o-1.1 e+1.6 nb-0.1 | early n60 avg -1.36 gain+0.0 | wl nan up 10
+done

@@ -1,0 +1,21 @@
+474 days 2024-11-14 2026-10-16
+{'sq_expand': -2.69, 'rev_fbreak': 0.13, 'noise_brk': -0.55, 'ch_break': -1.09, 'itm_vw': 2.88, 'apex_edge': -1.26, 'orb_right': 0.44, 't28_core': -1.58, 'c20_9y': -2.72, 'spot_dc12_t12': -6.77, 'lvl_trail': -2.98, 'futures_only': -9.85}
+pair -0.35 (np.float64(-2.07), np.float64(1.41)) losing days 262
+
+ a FOUR ['apex_edge', 'orb_right', 'c20_9y', 'noise_brk'] coin toss {'day': np.float64(-1.02), 'odd': np.float64(-0.13), 'even': np.float64(-1.92), 'first': np.float64(-1.48), 'second': np.float64(-0.57), 'losing': 283}
+1 HEDGE {'day': np.float64(0.2), 'odd': np.float64(0.18), 'even': np.float64(0.22), 'first': np.float64(0.33), 'second': np.float64(0.06), 'losing': 273} | on the pair 0.55 (np.float64(-0.89), np.float64(1.91)) | on coin toss 1.22 (np.float64(0.15), np.float64(2.27)) | shuffled -0.46 [-0.77  0.04] as good 0.02 | money {'orb_right': 96, 'noise_brk': 2, 'apex_edge': 0, 'c20_9y': 0}
+2 THOMPSON {'day': np.float64(-0.23), 'odd': np.float64(-0.2), 'even': np.float64(-0.25), 'first': np.float64(-0.34), 'second': np.float64(-0.11), 'losing': 273} | on the pair 0.12 (np.float64(-1.26), np.float64(1.44)) | on coin toss 0.8 (np.float64(-0.11), np.float64(1.69)) | shuffled -0.59 [-0.88 -0.27] as good 0.01 | money {'orb_right': 81, 'noise_brk': 12, 'apex_edge': 4, 'c20_9y': 1}
+3 FIXED SHARE {'day': np.float64(-0.96), 'odd': np.float64(-0.14), 'even': np.float64(-1.79), 'first': np.float64(-1.41), 'second': np.float64(-0.52), 'losing': 285} | on the pair -0.61 (np.float64(-1.94), np.float64(0.72)) | on coin toss 0.06 (np.float64(-0.01), np.float64(0.13)) | shuffled -0.99 [-1.02 -0.94] as good 0.21 | money {'orb_right': 26, 'noise_brk': 25, 'apex_edge': 25, 'c20_9y': 23}
+
+ c ALL ['sq_expand', 'rev_fbreak', 'noise_brk', 'ch_break', 'itm_vw', 'apex_edge', 'orb_right', 't28_core', 'c20_9y', 'spot_dc12_t12', 'lvl_trail', 'futures_only'] coin toss {'day': np.float64(-2.17), 'odd': np.float64(-1.25), 'even': np.float64(-3.09), 'first': np.float64(-2.89), 'second': np.float64(-1.45), 'losing': 318}
+1 HEDGE {'day': np.float64(1.09), 'odd': np.float64(1.22), 'even': np.float64(0.96), 'first': np.float64(-0.34), 'second': np.float64(2.53), 'losing': 275} | on the pair 1.44 (np.float64(-1.37), np.float64(4.71)) | on coin toss 3.26 (np.float64(1.11), np.float64(5.87)) | shuffled 0.86 [0.31 1.43] as good 0.26 | money {'itm_vw': 79, 'orb_right': 9, 'rev_fbreak': 3, 't28_core': 1}
+2 THOMPSON {'day': np.float64(0.63), 'odd': np.float64(0.98), 'even': np.float64(0.27), 'first': np.float64(-0.73), 'second': np.float64(1.98), 'losing': 272} | on the pair 0.98 (np.float64(-1.52), np.float64(3.75)) | on coin toss 2.8 (np.float64(1.02), np.float64(4.91)) | shuffled 0.58 [0.12 1.13] as good 0.43 | money {'itm_vw': 68, 'orb_right': 15, 'rev_fbreak': 4, 'ch_break': 3}
+3 FIXED SHARE {'day': np.float64(-1.87), 'odd': np.float64(-0.98), 'even': np.float64(-2.76), 'first': np.float64(-2.48), 'second': np.float64(-1.25), 'losing': 316} | on the pair -1.52 (np.float64(-3.03), np.float64(-0.01)) | on coin toss 0.3 (np.float64(0.19), np.float64(0.42)) | shuffled -1.9 [-1.95 -1.85] as good 0.16 | money {'orb_right': 9, 'rev_fbreak': 9, 'itm_vw': 8, 'noise_brk': 8}
+8 STAY 1.0 {'day': np.float64(1.63), 'odd': np.float64(2.3), 'even': np.float64(0.96), 'first': np.float64(-0.04), 'second': np.float64(3.29), 'losing': 70} on apex 2.89 (np.float64(-0.24), np.float64(6.46)) moves [('2024-12-02', 't28_core'), ('2024-12-19', 'itm_vw')]
+8 STAY 1.64 {'day': np.float64(0.12), 'odd': np.float64(0.13), 'even': np.float64(0.1), 'first': np.float64(0.17), 'second': np.float64(0.07), 'losing': 257} on apex 1.38 (np.float64(-0.43), np.float64(3.13)) moves [('2024-12-17', 'orb_right')]
+8 STAY 2.33 {'day': np.float64(-0.11), 'odd': np.float64(0.15), 'even': np.float64(-0.37), 'first': np.float64(-0.29), 'second': np.float64(0.07), 'losing': 258} on apex 1.15 (np.float64(-0.66), np.float64(2.88)) moves [('2024-12-24', 'orb_right')]
+rank carry 1 0.031 (np.float64(0.01), np.float64(0.06))
+rank carry 5 0.068 (np.float64(0.04), np.float64(0.09))
+rank carry 20 0.078 (np.float64(0.05), np.float64(0.1))
+rank carry 60 0.107 (np.float64(0.08), np.float64(0.13))
+[waited 33 s, ran 206 s, 395 MB]

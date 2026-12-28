@@ -1,0 +1,8 @@
+APEX_THREAD_BOOST='0'      -> thread level inside, log: 0 ['engine scheduling unchanged by request']
+APEX_THREAD_BOOST='off'    -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+APEX_THREAD_BOOST='false'  -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+APEX_THREAD_BOOST='no'     -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+APEX_THREAD_BOOST='OFF'    -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+APEX_THREAD_BOOST=' 0'     -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+APEX_THREAD_BOOST='00'     -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+APEX_THREAD_BOOST='1'      -> thread level inside, log: 2 ['engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']

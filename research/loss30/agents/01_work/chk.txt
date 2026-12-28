@@ -1,0 +1,45 @@
+apex_edge bins [-99, -6, -3, -1, 0, 1, 2, 3, 5, 99]
+ two years [[50.0, 121.0, 160.0, 99.0, 85.0, 72.0, 60.0, 59.0, 50.0], [66.0, 61.0, 57.0, 59.0, 66.0, 62.0, 68.0, 54.0, 66.0], [-1.59, -0.58, 0.8, -0.33, -2.25, -2.06, -3.5, 0.49, -1.29]]
+ 46 days   [[2.0, 10.0, 36.0, 6.0, 8.0, 3.0, 2.0, 5.0, 3.0], [50.0, 20.0, 42.0, 33.0, 62.0, 67.0, 100.0, 80.0, 0.0], [4.47, 8.81, 1.48, 6.93, 2.01, -6.71, -6.05, -2.75, 19.7]]
+edge_bracket_only bins [-99, -6, -3, -1, 0, 1, 2, 3, 5, 99]
+ two years [[63.0, 155.0, 218.0, 142.0, 120.0, 102.0, 77.0, 74.0, 57.0], [67.0, 59.0, 59.0, 58.0, 66.0, 60.0, 64.0, 54.0, 61.0], [-2.57, 0.23, -0.19, -0.37, -2.24, -1.96, -2.14, 0.32, -0.4]]
+ 46 days   [[3.0, 19.0, 47.0, 10.0, 12.0, 4.0, 5.0, 8.0, 3.0], [67.0, 42.0, 47.0, 50.0, 67.0, 75.0, 80.0, 88.0, 0.0], [-0.87, 4.96, 0.83, 2.9, 0.11, -7.64, -6.12, -5.59, 19.7]]
+spot_pb45 bins [-99, -6, -3, -1, 0, 1, 2, 3, 5, 99]
+ two years [[147.0, 206.0, 255.0, 149.0, 139.0, 116.0, 100.0, 85.0, 97.0], [43.0, 46.0, 51.0, 57.0, 50.0, 48.0, 50.0, 44.0, 46.0], [1.98, 2.01, -1.25, -1.44, 0.1, -0.61, -1.81, 0.69, 0.06]]
+ 46 days   [[17.0, 32.0, 49.0, 15.0, 13.0, 6.0, 6.0, 8.0, 4.0], [24.0, 44.0, 59.0, 47.0, 54.0, 50.0, 50.0, 75.0, 25.0], [0.86, -2.86, -3.37, 3.42, -5.41, -0.85, 1.5, -6.04, -2.66]]
+                  size  <lambda_0>  mean
+tm         bad                          
+(0, 30]    False   104          63 -0.30
+           True     83          66 -1.48
+(30, 60]   False    89          55  1.50
+           True     43          65 -2.57
+(60, 120]  False    77          60 -1.20
+           True     72          65 -2.33
+(120, 400] False   160          60 -0.40
+           True    129          60 -1.27
+        size        mean      
+bad    False True  False True 
+q                             
+2024Q4    38    24  0.35 -8.41
+2025Q1    83    48 -0.87 -3.05
+2025Q2    51    38 -0.03 -2.42
+2025Q3    43    39 -2.83  0.25
+2025Q4    46    39 -2.38 -0.19
+2026Q1    61    44 -0.48 -0.63
+2026Q2    55    51  4.67 -0.13
+2026Q3    33    31  1.06 -3.29
+2026Q4    20    13 -1.24  0.73
+refused minus kept, pullbacks only, two years -1.6 90% range [-3.15 -0.11]
+ALL BOOKS distinct 27247 have an earlier visit to the level 20121
+ordinary days, all books last30 dearer than 0 dear minus cheap -0.29 [-0.56 -0.01] days dear worse 16 of 24
+ordinary days, all books last30 dearer than 2 % dear minus cheap -0.45 [-0.82 -0.05] days dear worse 16 of 24
+ordinary days, all books early16 dearer than 0 dear minus cheap -0.65 [-1.37 -0.08] days dear worse 9 of 12
+ordinary days, all books early16 dearer than 2 % dear minus cheap -1.09 [-2.17  0.18] days dear worse 10 of 12
+last30 {'pool': 'apex_edge>orb_right', 'days': 30, 'losing_days': 11, 'no_trade_days': 0, 'trades': 102, 'lost': 48, 'avg_trade': np.float64(2.9), 'avg_day': np.float64(9.03), 'day_range90': (np.float64(3.1), np.float64(15.6)), 'mid_day': np.float64(5.3), 'worst_day': np.float64(-22.3), 'without_best3': np.float64(3.64), 'rs_fresh_lakh_each_day': 271041, 'lakh_growing': 8.21}
+last30 with check A {'pool': 'apex_edge>orb_right', 'days': 30, 'losing_days': 10, 'no_trade_days': 0, 'trades': 87, 'lost': 36, 'avg_trade': np.float64(3.87), 'avg_day': np.float64(10.63), 'day_range90': (np.float64(5.0), np.float64(16.4)), 'mid_day': np.float64(7.0), 'worst_day': np.float64(-19.4), 'without_best3': np.float64(6.42), 'rs_fresh_lakh_each_day': 318884, 'lakh_growing': 13.82}
+{'gain': np.float64(1.59), 'range90': (np.float64(-1.58), np.float64(4.6)), 'without_best': np.float64(0.83)}
+early16 {'pool': 'apex_edge>orb_right', 'days': 16, 'losing_days': 6, 'no_trade_days': 0, 'trades': 41, 'lost': 17, 'avg_trade': np.float64(2.48), 'avg_day': np.float64(5.25), 'day_range90': (np.float64(-0.0), np.float64(10.5)), 'mid_day': np.float64(6.9), 'worst_day': np.float64(-20.7), 'without_best3': np.float64(1.55), 'rs_fresh_lakh_each_day': 83936, 'lakh_growing': 2.0}
+early16 with check A {'pool': 'apex_edge>orb_right', 'days': 16, 'losing_days': 8, 'no_trade_days': 0, 'trades': 36, 'lost': 16, 'avg_trade': np.float64(1.42), 'avg_day': np.float64(2.42), 'day_range90': (np.float64(-2.9), np.float64(7.8)), 'mid_day': np.float64(0.4), 'worst_day': np.float64(-20.7), 'without_best3': np.float64(-1.87), 'rs_fresh_lakh_each_day': 38702, 'lakh_growing': 1.28}
+{'gain': np.float64(-2.83), 'range90': (np.float64(-5.51), np.float64(-0.61)), 'without_best': np.float64(-3.02)}
+1890 63
+[waited 29 s, ran 38 s, 422 MB]

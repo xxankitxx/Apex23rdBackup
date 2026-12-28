@@ -1,0 +1,147 @@
+{
+ "tag": "stall1",
+ "args": {
+  "frames": 30,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 0,
+  "hook": false,
+  "race": false,
+  "suspend": 0.0,
+  "stall": 18.0,
+  "t0": "11:00",
+  "jump": "",
+  "lock": 0.0,
+  "busy": false,
+  "tag": "stall1",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:41:56",
+ "worker_pid": 13808,
+ "shm": "wnsm_f8768709",
+ "startup": {
+  "wall_s": 14.47,
+  "cpu_s": 12.94,
+  "rss_mb": 77.7,
+  "threads": 7,
+  "nice": "16384",
+  "cmdline": [
+   "-B",
+   "-m",
+   "research.audits.doc210.live_worker",
+   "wnsm_f8768709"
+  ],
+  "n_procs": 2
+ },
+ "first_frame": {
+  "wall_s": 0.02,
+  "cpu_s": 0.25,
+  "rss_mb": 121.6
+ },
+ "paced": {
+  "frames": 30,
+  "rate_hz": 10.0,
+  "send_wall_s": 2.92,
+  "drain_wall_s": 2.93,
+  "worker_cpu_s": 0.688,
+  "cpu_ms_per_frame": 22.917,
+  "cpu_pct_of_one_core": 23.5,
+  "peak_backlog_frames": 5,
+  "rss_mb": 211.5,
+  "paused": false,
+  "sender_ms_median": 1.2727,
+  "sender_ms_max": 2.5833
+ },
+ "report_after_paced": {
+  "status": "Tracking",
+  "asof": "11:00:00",
+  "steps": 1,
+  "sent": 5,
+  "consumed": 1,
+  "gaps": 0,
+  "issues": [],
+  "input_warning": "",
+  "coverage": [
+   "Late start. Compare the observed period only."
+  ],
+  "comparable": true,
+  "lag_ms": 0.0
+ },
+ "worker_env": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "APEX_LAUNCH_MODE": "live",
+  "APEX_SUMMIT_LIVE": "entry_plan_pressure",
+  "APEX_PORT": "9488"
+ },
+ "worker_affinity_cpus": 16,
+ "worker_ionice": "2",
+ "stall": {
+  "worker_suspended_s": 18.0,
+  "engine_stopped_comparing_at_s_and_backlog": [
+   11.2,
+   112
+  ],
+  "fault": 6,
+  "error": "Worker heartbeat missing",
+  "engine_log": [
+   "SHADOW 24 stopped comparing: Worker heartbeat missing"
+  ],
+  "frames_sent": 143,
+  "consumed": 143,
+  "worker_exit": 1,
+  "after_step_ms_once_stopped_median": 0.012,
+  "report_on_disk": {
+   "status": "Interrupted",
+   "asof": "11:00:14",
+   "steps": 143,
+   "sent": 143,
+   "consumed": 143,
+   "gaps": 0,
+   "issues": [
+    "RuntimeError \u00b7 Worker heartbeat missing"
+   ],
+   "input_warning": "",
+   "coverage": [
+    "Late start. Compare the observed period only."
+   ],
+   "comparable": false,
+   "lag_ms": 0.0
+  }
+ },
+ "final": {
+  "sent": 143,
+  "consumed": 143,
+  "fault": 6,
+  "paused": true,
+  "detail": "",
+  "logs": [
+   "SHADOW 24 stopped comparing: Worker heartbeat missing"
+  ]
+ },
+ "close": {
+  "wall_s": 0.04,
+  "returncode": 1,
+  "ring_released": true,
+  "report": {
+   "status": "Interrupted",
+   "asof": "11:00:14",
+   "steps": 143,
+   "sent": 143,
+   "consumed": 143,
+   "gaps": 0,
+   "issues": [
+    "RuntimeError \u00b7 Worker heartbeat missing"
+   ],
+   "input_warning": "",
+   "coverage": [
+    "Late start. Compare the observed period only."
+   ],
+   "comparable": false,
+   "lag_ms": 0.0
+  }
+ }
+}

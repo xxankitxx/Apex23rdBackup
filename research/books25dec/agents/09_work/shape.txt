@@ -1,0 +1,28 @@
+537 3438 check ret=stored 537
+== BOOK mean ret 1.14 net -.5: 0.64
+BOOK 123 mean 17.3 best 17.8 | after sale: went 10 higher 92/123 75%, mean 15:00 less sale -2.1 median -3.5
+LOCK 108 mean 13.3 best 25.9 | after sale: went 10 higher 82/108 76%, mean 15:00 less sale -4.6 median -5.6
+STOP 297 mean -10.0 best 5.6 | after sale: went 10 higher 216/297 73%, mean 15:00 less sale -2.0 median -9.9
+TIME 9 mean 2.2 best 12.6 | after sale: went 10 higher 0/9 0%, mean 15:00 less sale +0.3 median +0.1
++5 reached in trade 363/537 68% lost 135/363 37% avg end +6.2 | free: 5 more before 5 less 217/363 60% 10 more before 10 less 204/363 56% 15:00 avg +4.1 med -0.1
++10 reached in trade 269/537 50% lost 65/269 24% avg end +10.3 | free: 5 more before 5 less 139/269 52% 10 more before 10 less 145/269 54% 15:00 avg +7.0 med +4.6
++18 reached in trade 161/537 30% lost 0/161 0% avg end +17.7 | free: 5 more before 5 less 71/161 44% 10 more before 10 less 76/161 47% 15:00 avg +17.8 med +16.6
+by first level distance
+15 25 72 level hit 39/72 54% mean at hit 10.5 all 1.71 lost 31/72 43%
+25 40 126 level hit 45/126 36% mean at hit 16.7 all 0.75 lost 74/126 59%
+40 60 111 level hit 23/111 21% mean at hit 20.7 all 0.49 lost 64/111 58%
+60 115 228 level hit 16/228 7% mean at hit 30.6 all 1.50 lost 133/228 58%
+handback mean 11.5
+== CONTROL mean ret -0.25 net -.5: -0.75
+BOOK 951 mean 13.5 best 14.1 | after sale: went 10 higher 575/951 60%, mean 15:00 less sale -4.6 median -3.6
+LOCK 329 mean 15.4 best 28.3 | after sale: went 10 higher 233/329 71%, mean 15:00 less sale +2.1 median -3.4
+STOP 1920 mean -10.0 best 4.7 | after sale: went 10 higher 1234/1920 64%, mean 15:00 less sale -1.0 median -1.4
+TIME 238 mean 2.0 best 8.8 | after sale: went 10 higher 0/238 0%, mean 15:00 less sale -0.2 median -0.1
++5 reached in trade 2126/3438 62% lost 783/2126 37% avg end +5.2 | free: 5 more before 5 less 1057/2126 50% 10 more before 10 less 966/2126 45% 15:00 avg +3.8 med +1.9
++10 reached in trade 1262/3438 37% lost 282/1262 22% avg end +10.6 | free: 5 more before 5 less 663/1262 53% 10 more before 10 less 592/1262 47% 15:00 avg +10.1 med +7.1
++18 reached in trade 563/3438 16% lost 0/563 0% avg end +19.7 | free: 5 more before 5 less 319/563 57% 10 more before 10 less 307/563 55% 15:00 avg +18.7 med +14.7
+by first level distance
+15 25 1073 level hit 479/1073 45% mean at hit 10.0 all -0.40 lost 560/1073 52%
+25 40 961 level hit 298/961 31% mean at hit 13.9 all -0.53 lost 574/961 60%
+40 60 614 level hit 118/614 19% mean at hit 20.4 all 0.31 lost 380/614 62%
+60 115 790 level hit 56/790 7% mean at hit 26.3 all -0.12 lost 512/790 65%

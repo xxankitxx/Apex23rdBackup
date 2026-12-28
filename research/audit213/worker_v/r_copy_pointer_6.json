@@ -1,0 +1,30 @@
+{
+ "which": "copy",
+ "mode": "pointer",
+ "hold": 6.0,
+ "first_beat": null,
+ "stopped_at": null,
+ "fault": null,
+ "sent": 0,
+ "taken": 0,
+ "lock_at": 0,
+ "exit_before_close": 1,
+ "log": [],
+ "returncode": 1,
+ "files": [
+  "2026-12-28/3494c629/comparison.html 7899",
+  "2026-12-28/3494c629/comparison.json 351",
+  "2026-12-28/3494c629/worker_error.txt 263",
+  "current.txt 3",
+  "current.txt.tmp 43"
+ ],
+ "report": {
+  "status": "Interrupted",
+  "issues": [
+   "RuntimeError \u00b7 Superseded by a new engine session"
+  ],
+  "steps": 0,
+  "sent": 0
+ },
+ "err": "ast):\n  File \"D:\\ApexOptions\\research\\audit213\\worker_v\\copy\\research\\audits\\doc210\\live_worker.py\", line 147, in serve\n    raise RuntimeError(\"Superseded by a new engine session\")\nRuntimeError: Superseded by a new engine session\n"
+}

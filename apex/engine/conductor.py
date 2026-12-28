@@ -34,6 +34,7 @@ import re
 from datetime import datetime
 
 from .. import config
+from ..book_names import short as _short_name
 from . import avwap, paper, rules, summit
 
 _SCALAR_TYPES = frozenset((int, float, str, bool, type(None)))
@@ -52,6 +53,26 @@ def _copy_position(source):
         if type(v) not in _SCALAR_TYPES:
             snapshot[k] = copy.deepcopy(v, memo)
     return copy.deepcopy(source, memo)
+
+
+EXIT_FILL_KEYS = ("fill_entry", "fill_exit", "fill_in", "fill_out", "fees_rs", "net_rs")
+PATH_EVERY_S = 60.0     # 23 Dec: one "path" line a minute in the account's journal while it holds (from config.PAIR_FROM)
+RISK_WAIT_S = 15.0                                # 24 Dec: no Nifty and no future price for this long before the account leaves a trade
+
+
+def exit_fill(day, trade):
+    """23 Dec (docs/187): what an account's "exit" journal row says about its own order-book fill. Only the row
+    written when the account left WITH its source carried these, so a take-over, a no-underlying exit, the late take
+    and every exit of an account that manages its own exits could not be re-priced from the journal. From
+    config.PAIR_FROM every exit row of a true-fill trade carries them; an earlier day's journal is unchanged.
+    Every exit row also says the best price of the hold: the last "path" line can be a minute old at the sale."""
+    if not config.pair_on(day):
+        return {}
+    best = trade.get("best_prem")
+    row = {"best_prem": round(float(best), 2) if best is not None else None}
+    if trade.get("true_fill"):
+        row.update((k, trade.get(k)) for k in EXIT_FILL_KEYS)
+    return row
 
 
 POOL = os.environ.get("APEX_POOL_FILE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -308,6 +329,16 @@ def tier_of(e):
         return 1
 
 
+def _torn_tail(path):
+    """True when the file exists and its last line has no end (its writer was killed in the middle of it)."""
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(-1, os.SEEK_END)
+            return fh.read(1) != b"\n"
+    except OSError:                                     # no file yet, or an empty one
+        return False
+
+
 class Conductor:
     def __init__(self, day, book_order, pool=None, pool_path=POOL, asof=None, log_dir=None, name=BOOK, **kw):
         self.day = day
@@ -374,7 +405,14 @@ class Conductor:
 
     REFUSED_MAX = 200
 
-    NOT_TAKEN = ("rule_block", "occupied", "pending")     # log events that are a pool signal the account did not take
+    # log events that are a pool signal the account did not take. 25 Dec: also a signal it took and then gave up
+    # (no price in time, not affordable); that one used to leave the screen without a line.
+    NOT_TAKEN = ("rule_block", "occupied", "pending", "release", "unaffordable")
+    # why it was given up (paper.try_fill_entry, _await_fill, _open) in plain words for the list; the first match wins
+    GIVEN_UP = (("unaffordable", "the money was not enough for one lot"), ("kill switch", "the kill switch was on"),
+                ("data gap", "market data was interrupted"), ("engine", "the engine was too slow to buy in time"),
+                ("no print", "no new price came in time"),
+                ("restarted", "the engine restarted while it waited for a price"))
 
     def _note_refused(self, row):
         """one signal the account did not take into the day's list (display only, never raises): time, book, side,
@@ -387,6 +425,8 @@ class Conductor:
                 why = f"account already in a trade (via {row.get('by') or 'another book'})"
             elif row.get("event") == "pending":
                 why = f"account was buying another signal (of {row.get('by') or 'another book'})"
+            elif row.get("event") in ("release", "unaffordable"):
+                why = next((plain for mark, plain in self.GIVEN_UP if mark in str(why)), why)
             new = {"time": row.get("time"), "t": row.get("t"), "book": row.get("book"),
                    "side": key[-1] if key and key[-1] in ("CE", "PE") else None,
                    "strike": key[-2] if len(key) >= 2 else None, "why": str(why or "")[:200]}
@@ -424,9 +464,41 @@ class Conductor:
                "event": event}
         row.update(kw)
         self.events += 1
+        # Presentation counters since startup. Count actual policy events, not feature flags.
+        if event in ("entry_model", "entry_declined", "opposing_turn", "management", "pressure_unfilled",
+                     "pressure_expired", "pressure_superseded", "entry", "exit", "rule_block", "occupied", "pending",
+                     "lost_priority", "release", "unaffordable", "owner"):
+            counters = self.__dict__.setdefault("_ui_activity", {})
+
+            def count(label):
+                counters[label] = counters.get(label, 0) + 1
+
+            if event == "management":
+                count("plan_owned" if kw.get("plan") in ("premium", "structure") else "source_owned")
+            else:
+                count(event)
+            if event == "entry_model":
+                reading, status = kw.get("reading") or {}, kw.get("status")
+                fallback = reading.get("action") in ("fallback", "error")
+                if fallback:
+                    count("fallback")
+                if status == "eligible":
+                    count("entry_eligible")
+                    if fallback:
+                        count("entry_eligible_fallback")
+                    if reading.get("protected_override"):
+                        count("entry_protected_override")
+                elif status == "blocked upstream":
+                    count("entry_blocked")
+                elif status == "not evaluated by Summit":
+                    count("entry_displaced")
+            elif event == "opposing_turn" and kw.get("losing") and kw.get("agreed"):
+                count("pressure_armed")
+            elif event == "exit" and kw.get("reason") == "SUMMIT opposing pressure":
+                count("pressure_filled")
         if event in self.NOT_TAKEN:
             self._note_refused(row)
-        if event not in ("flat", "summit"):      # 16 Dec: "summit" is the check's own record, not an event to show
+        if event not in ("flat", "summit", "path"):   # 16 Dec: "summit" is the check's own record, not an event to show
             self.recent.append({k: row.get(k) for k in ("time", "event", "book", "key", "why", "reason", "ret_pct")})
         if self.log_dir:
             self._rows.append(json.dumps(row, default=str))
@@ -455,21 +527,34 @@ class Conductor:
         rows, self._rows = self._rows, []
         if not rows or not self.log_dir:
             return
+        size = None
         try:
             path = os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl")
             batch = "\n".join(rows) + "\n"
+            if not self.__dict__.get("_tail_seen"):     # 24 Dec: a process killed inside a write leaves half a line;
+                if _torn_tail(path):                    # this start's first row must not be glued to it
+                    batch = "\n" + batch
+                self._tail_seen = True
             if self._keep_log_open:
                 fh = self._log_handle
                 if fh is None or fh.closed or fh.name != path:
                     self._close_handle()
                     fh = self._log_handle = open(path, "a", encoding="utf-8")
+                size = os.fstat(fh.fileno()).st_size
                 fh.write(batch)
                 fh.flush()   # one visible append per step, never defer the audit trail
             else:
                 with open(path, "a", encoding="utf-8") as fh:
+                    size = os.fstat(fh.fileno()).st_size
                     fh.write(batch)
         except OSError:
             self._close_handle()
+            self._tail_seen = False                     # look at the file's end again before the next append
+            if size is not None:                        # 24 Dec: closing can still write what the failed flush left, and
+                try:                                    # these rows are written again: take the first attempt back
+                    os.truncate(path, size)
+                except OSError:
+                    pass                                # it stays; the next append starts on its own line
             self._rows = (rows + self._rows)[-2000:]    # a locked file: the rows wait for the next step's append
 
     def _standing_reason(self, ctx, text):
@@ -487,7 +572,7 @@ class Conductor:
         Whatever the step logs is written in one append when it ends (see _flush)."""
         self._in_step = True
         try:
-            if not config.SUMMIT_LIVE_PARALLEL or self.name not in config.SUMMIT_LIVE_BOOKS:
+            if not config.SUMMIT_LIVE_PARALLEL or self.name not in config.live_books(self.day):
                 return self._step(cb, books, ctx)
             before, closed = cb.pos, len(cb.trades)
             result = self._step(cb, books, ctx)
@@ -497,6 +582,9 @@ class Conductor:
                 cb.pos["live_buy"] = _live_depth(self.name, cb.pos, ctx, "buy")
             for i in range(closed, len(cb.trades)):
                 t = cb.trades[i]
+                if t.get("pressure_at") is not None and t.get("reason") != "SUMMIT opposing pressure":
+                    self._log(ctx, "pressure_superseded", book=t.get("src"), key=t.get("key"),
+                              reason=t.get("reason"), signal=t["pressure_at"])
                 t["live_sell"] = _live_depth(self.name, t, ctx, "sell")
             return result
         finally:
@@ -507,7 +595,7 @@ class Conductor:
         now = ctx["now_s"]
         fired = self._fired(books, now)
         if _since(self.day, "2026-11-18"):
-            waiting = cb.ctl.pop("takeover_wait", [])
+            waiting = cb.ctl.pop("takeover_wait", ())
             for m, pe in waiting:
                 if ctx.get("risk_only"):
                     continue
@@ -520,7 +608,8 @@ class Conductor:
                     fired.append((m, dict(pe, filled=True)))
                 else:
                     self._log(ctx, "takeover_cancelled", book=m["book"], why="replacement did not fill on this step; original position retained")
-            fired.sort(key=lambda pair: self.members.index(pair[0]))
+            if fired:
+                fired.sort(key=lambda pair: self.members.index(pair[0]))
         # the register is read only on a step with a trigger: reading it costs a file stat, and 22 accounts step on
         # every tick (16 Nov: measured 4 ms a tick when every account read it on every step)
         reg = rules.register_rules() if fired else None
@@ -535,6 +624,8 @@ class Conductor:
         if cb.pos:
             held_by, since = cb.pos.get("src"), cb.pos.get("time_in")
             exited = self._follow(cb, books, ctx)
+            if not ctx.get("risk_only"):
+                self._risk_since = None
             if exited is None and ctx.get("risk_only"):
                 exited = self._risk_exit(cb, books, ctx, held_by)                # 16 Nov (review): no underlying price
             if exited is None:
@@ -544,6 +635,9 @@ class Conductor:
             if exited is None:
                 for m, pe in fired:
                     self._log(ctx, "occupied", book=m["book"], rule=m.get("rule"), key=pe.get("key"), by=held_by, since=since)
+                mark = getattr(self, "_path_mark", None)       # 23 Dec: the held trade's path, one line a minute
+                if (mark is None or mark[0] != cb.pos.get("t_in") or now - mark[1] >= PATH_EVERY_S) and config.pair_on(self.day):
+                    self._path(cb, ctx)
                 return None
             fired = [(m, pe) for m, pe in fired if m["book"] != held_by]   # the book that just closed cannot re-fire this step
         # B. an owner's entry is pending its first print
@@ -580,7 +674,7 @@ class Conductor:
                 continue                               # checked BEFORE the filler was let go: never asked a second time
             msg = self._check(m, pe, cb, books, ctx, reg)
             if msg:
-                self._log(ctx, "rule_block", book=m["book"], rule=m.get("rule"), key=pe.get("key"), why=msg)
+                self._log(ctx, "rule_block", book=m["book"], rule=m.get("rule"), key=pe.get("key"), trigger=pe.get("t"), why=msg)
             else:
                 eligible.append((m, pe))
         if chosen is not None:                         # the trigger the filler was let go for takes the account
@@ -590,7 +684,7 @@ class Conductor:
             return exited
         m, pe = eligible[0]
         for m2, pe2 in eligible[1:]:
-            self._log(ctx, "lost_priority", book=m2["book"], rule=m2.get("rule"), key=pe2.get("key"), to=m["book"])
+            self._log(ctx, "lost_priority", book=m2["book"], rule=m2.get("rule"), key=pe2.get("key"), trigger=pe2.get("t"), to=m["book"])
         own = {"book": m["book"], "rule": m.get("rule"), "standing": m.get("standing"), "t": pe["t"],
                "time": pe.get("time"), "key": pe["key"], "why": pe.get("why"), "tier": tier_of(m)}
         cb.ctl["owner"] = own
@@ -599,6 +693,38 @@ class Conductor:
         if (chosen is not None or pe.get("filled")) and _since(self.day, "2026-11-18"):
             return self._await_fill(cb, books, ctx, own) or exited or ("owner", own)
         return exited or ("owner", own)
+
+    def _path(self, cb, ctx):
+        """23 Dec (docs/187): where the held trade stands, once a minute, into the account's journal (event "path"),
+        so an exit rule can later be studied on the account's own minute-by-minute record instead of a rebuilt tape.
+        bid = what the whole position could be sold for on the visible order book now (bid_basis "sweep"), else the
+        best bid ("top"). ret_pct is on the rule's entry price at the last trade; acct_pct is on the account's own
+        purchase price at that bid. A record only: it decides nothing, it never raises, and it is written with the
+        step's other rows in the journal's one append."""
+        pos = cb.pos
+        now = ctx.get("now_s")
+        self._path_mark = (pos.get("t_in"), now)
+        try:
+            o = (ctx.get("by_key") or {}).get(pos["key"]) or {}
+            entry = float(pos["entry"])
+            last = o.get("ltp") or pos.get("last")
+            top = o.get("bid")
+            from .summit_entry import visible_bid
+            bid = visible_bid(ctx, o, pos.get("qty", 0)) if o else None
+            basis = "sweep" if bid is not None else ("top" if top else None)
+            if bid is None:
+                bid = top or None
+            best = pos.get("best_prem")
+            row = {"book": pos.get("src"), "key": pos["key"], "bid": round(float(bid), 2) if bid else None,
+                   "bid_basis": basis, "last": round(float(last), 2) if last else None,
+                   "best_prem": round(float(best), 2) if best else None,
+                   "ret_pct": round(100.0 * (float(last) / entry - 1.0), 2) if last and entry > 0 else None,
+                   "held_s": round(now - float(pos["t_in"]), 1), "age": o.get("age")}
+            if pos.get("true_fill") and bid and pos.get("fill_entry"):
+                row["acct_pct"] = round(100.0 * (float(bid) / float(pos["fill_entry"]) - 1.0), 2)
+            self._log(ctx, "path", **row)
+        except Exception:                               # noqa: BLE001  (a record: never a reason to stop the step)
+            pass
 
     def _check(self, m, pe, cb, books, ctx, reg):
         """Every yes/no the account applies to one pool trigger: None = eligible, else the refusal text. The owner's
@@ -718,7 +844,11 @@ class Conductor:
             self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], key=pos["key"], why="no fresh full-size quote on the held option")
             return None, None
         if _since(self.day, "2026-11-18"):
-            available = cb.capital + (px - pos["entry"]) * pos["qty"]
+            available = cb.capital + (px - pos.get("fill_entry", pos["entry"])) * pos["qty"]
+            if pos.get("true_fill"):                   # 23 Dec: the sale and the next purchase both pay charges
+                from .summit_entry import fees as _fees
+                available -= (float(pos.get("buy_fee") or 0.0) + _fees(pos["qty"], px * pos["qty"], False, self.day)
+                              + _fees(config.LOT_SIZE, float(source["entry"]) * config.LOT_SIZE, True, self.day))
             if available < float(source["entry"]) * config.LOT_SIZE:
                 self._log(ctx, "takeover_skipped", book=held_by, to=m["book"], why="replacement unaffordable after sale")
                 return None, None
@@ -727,7 +857,7 @@ class Conductor:
         self._log(ctx, "takeover", book=held_by, to=m["book"], key=pos["key"], exit=px, pnl_rs=closed["pnl_rs"],
                   ret_pct=closed["ret_pct"])
         self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=px, reason=closed["reason"],
-                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital, **exit_fill(self.day, closed))
         self.reason = f"flat after the take-over of {held_by} by {m['book']}"
         return ("exit", closed), ok[0]
 
@@ -760,14 +890,22 @@ class Conductor:
         if src is None or src.p.get("council") or pos.get("unresolved"):
             return None
         px, o = self._sale_price(ctx, pos)
+        # 24 Dec: one engine step without a price (every restart begins with one) sold a sound trade at once while its
+        # book kept it. The state must now last RISK_WAIT_S. The trade's own premium stop still sells during the wait.
+        now = ctx["now_s"]
+        if getattr(self, "_risk_since", None) is None:                          # cleared by every step that has prices
+            self._risk_since = now
         if px is None:
+            return None
+        stop = src.p.get("prem_hard_stop") or src.p.get("prem_stop") or 0.0
+        if config.live_fixes(self.day) and now - self._risk_since < RISK_WAIT_S and not (stop and px <= pos["entry"] * (1.0 - stop / 100.0)):
             return None
         # the filler is not stepped in this state, so an exit of its own that was already waiting for its print cannot
         # fill here and must not pin the account for the whole outage (16 Nov, two verifiers)
         pos.pop("pending", None)
         closed = paper.close_trade(cb, ctx, px, "NO-UNDERLYING trade of a book that is not stepped: closed", o)
         self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=px, reason=closed["reason"],
-                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital, **exit_fill(self.day, closed))
         self.reason = f"flat: left {held_by}'s trade, no underlying price"
         return ("exit", closed)
 
@@ -810,39 +948,60 @@ class Conductor:
         spos = src.pos if src is not None else None
         if spos and (spos.get("trigger_t") == own["t"] or (spos.get("trigger_t") is None and spos.get("t_in") == own["t"])):
             cb.ctl.pop("owner", None)
+            cb.ctl.pop("_restored_owner", None)
             pos = self._open(cb, spos, ctx, own)
             if pos is None:
-                self._log(ctx, "unaffordable", book=own["book"], rule=own.get("rule"), key=own["key"],
+                self._log(ctx, "unaffordable", book=own["book"], rule=own.get("rule"), key=own["key"], trigger=own["t"],
                           why=cb.blocked, capital=cb.capital)
                 self.reason = f"flat: {cb.blocked}"
                 return None
-            self._log(ctx, "entry", book=own["book"], rule=own.get("rule"), key=pos["key"], entry=pos["entry"],
+            self._log(ctx, "entry", book=own["book"], rule=own.get("rule"), key=pos["key"], trigger=own["t"], entry=pos["entry"],
                       lots=pos["lots"], why=pos.get("why"), fill_delay_s=pos.get("fill_delay_s"))
             self.reason = f"holding via {own['book']}"
             return ("entry", pos)
         cb.ctl.pop("owner", None)                      # lapsed or rejected: release at once
-        why = (src.blocked if src is not None else "") or "entry lapsed"
-        self._log(ctx, "release", book=own["book"], rule=own.get("rule"), key=own["key"], why=why)
+        restored = cb.ctl.pop("_restored_owner", None) is own
+        why = ("restarted without the source's pending request" if restored else
+               (src.blocked if src is not None else "") or "entry lapsed")
+        self._log(ctx, "release", book=own["book"], rule=own.get("rule"), key=own["key"], trigger=own["t"], why=why)
         self.reason = f"flat: {own['book']} {why}"
         return None
 
     def _open(self, cb, spos, ctx, own):
         px = float(spos["entry"])
-        lots = config.all_in_lots(cb.capital, px)   # all-in on every trade (owner), the Conductor's own capital
-        if lots < 1:
-            cb.blocked = f"premium ₹{px:.1f} unaffordable"
-            return None
+        from . import truefill
+        true = truefill.active(self.day)
+        quote = (ctx.get("by_key") or {}).get(spos["key"])
+        if true:
+            # 23 Dec (docs/179 F-01): the account's own all-in order at order-book prices, charges paid from its cash
+            fill_why = []
+            order = truefill.buy(ctx, quote, spos, cb.capital, self.day, fill_why)
+            if order is None:
+                cb.blocked = f"premium ₹{px:.1f} unaffordable"
+                return None
+            qty, fill_px, buy_fee, basis = order
+            lots = qty // config.LOT_SIZE
+        else:
+            lots = config.all_in_lots(cb.capital, px)   # all-in on every trade (owner), the Conductor's own capital
+            if lots < 1:
+                cb.blocked = f"premium ₹{px:.1f} unaffordable"
+                return None
+            qty = lots * config.LOT_SIZE
         pos = _copy_position(spos)
         pos.pop("pending", None)
-        qty = lots * config.LOT_SIZE
         pos.update({"lots": lots, "qty": qty, "slices": config.slices(qty, self.day),
                     "src": own["book"], "rule": own.get("rule"), "standing": own.get("standing"),
                     "tier": int(own.get("tier") or 1)})
+        if true:
+            # "entry" stays the source's price: every rule, stop and display that reads it is unchanged. Only the
+            # account's quantity and its capital use the fill.
+            pos.update({"fill_entry": fill_px, "true_fill": True, "fill_in": basis, "buy_fee": round(buy_fee, 2)})
+            if basis != truefill.SWEEP:      # docs/181 section 2: a weaker basis carries its reason and the quote's age
+                pos.update({"fill_in_why": "; ".join(fill_why) or None, "fill_in_age": (quote or {}).get("age")})
         # A separate same-size mark for the account, never copied at the source's size.
-        from .summit_entry import visible_fill
-        quote = (ctx.get("by_key") or {}).get(pos["key"])
-        pos["depth_buy"] = visible_fill(ctx, quote, qty, buy=True) if quote else None
-        if config.SUMMIT_LIVE_PARALLEL and self.name in config.SUMMIT_LIVE_BOOKS:
+        from .summit_net import depth_mark
+        pos["depth_buy"] = depth_mark(ctx, quote, pos, buy=True)
+        if config.SUMMIT_LIVE_PARALLEL and self.name in config.live_books(self.day):
             from . import summit_net
             pos["funded"] = summit_net.buy(cb, ctx, quote, pos)
         cb.pos = pos
@@ -857,7 +1016,8 @@ class Conductor:
         if spos and spos.get("t_in") == pos["t_in"] and spos.get("key") == pos["key"]:
             for k in ("last", "peak_pts", "best_prem", "peak_t", "worst_pts", "best", "trail", "best_spot", "peak_bid", "stale_exit", "rules",
                       "earned_floor_pct", "earned_floor_kind", "earned_floor_peak", "earned_floor_reason",
-                      "gt_peak", "gt_peak_raw", "gt_peak_t"):
+                      "gt_peak", "gt_peak_raw", "gt_peak_t", "lock_floor", "lock_armed", "lock_armed_at",
+                      "stop_spot", "target_spot"):
                 if k in spos:
                     pos[k] = spos[k]
             pos["pending"] = copy.deepcopy(spos["pending"]) if spos.get("pending") else None
@@ -906,7 +1066,9 @@ class Conductor:
             closed["exit_quote_age"], closed["time_out"], closed["t_out"] = t.get("exit_quote_age"), t.get("time_out"), t.get("t_out")
             closed["hold_s"] = (t.get("t_out") or ctx["now_s"]) - pos["t_in"]
         self._log(ctx, "exit", book=pos.get("src"), rule=pos.get("rule"), key=pos["key"], exit=px, reason=reason,
-                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital,
+                  **dict({k: closed.get(k) for k in EXIT_FILL_KEYS} if closed.get("true_fill") else {},
+                         **exit_fill(self.day, closed)))
         self.reason = f"flat after {pos.get('src')} {reason}"
         return ("exit", closed)
 
@@ -961,10 +1123,30 @@ def v4_books(day):
     return REGIME_V4_BOOKS + ((REGIME_NOISE_BOOK,) if str(day) >= REGIME_NOISE_FROM else ())
 
 
-def account_books(day):
-    """the books the LIVE account trades on a session day, for the screens that mark "one of the account's own books":
+def summit_books(day):
+    """the books of the summit account (the live account until 23 Dec; conductor_y23 and the trial accounts after):
     the four, and from config.SUMMIT_FROM the filler too (16 Dec, review: a filler trade read as an outsider's)."""
     return v4_books(day) + ((summit.FILL,) if str(day) >= summit.FROM else ())
+
+
+def account_books(day):
+    """the books the LIVE account trades on a session day, for the screens that mark "one of the account's own books":
+    from config.PAIR_FROM the pair (Pullback, Opening range); the summit account's books before it."""
+    return tuple(config.PAIR_BOOKS) if config.pair_on(day) else summit_books(day)
+
+
+# 23 Dec evening (owner: "change the live conductor"; docs/187, research/live23dec): the PAIR accounts. policy -> its
+# books, in the same-step order (the first wins; never pool.json's return figures, where Opening range is ahead).
+#   "pair" the live account from config.PAIR_FROM: Pullback then Opening range, no refusals, source-managed exits
+#   "pf"   conductor_pf: the pair + the early profit floor (config.PAIR_FLOOR_ARM_PCT / PAIR_FLOOR_PCT)
+#   "p4"   conductor_p4: the pair, then the Leader and the Breakout; a book rests after its own second losing trade
+#   "pp"   conductor_pp: the pair, Opening-range trades managed on Pullback's premium plan
+#   "pl"   conductor_pl: the pair, no Opening-range trade once Nifty is config.PAIR_LATE_PCT % from its open that way
+PAIR_POLICIES = {"pair": tuple(config.PAIR_BOOKS), "pf": tuple(config.PAIR_BOOKS), "p4": tuple(config.PAIR_P4_BOOKS),
+                 "pp": tuple(config.PAIR_BOOKS), "pl": tuple(config.PAIR_BOOKS)}
+PAIR_PLAN_SRC, PAIR_PLAN_BOOK = "spot_orb45", "apex_edge"      # "pp": this book's trades, on that book's exit numbers
+PAIR_LATE_SRC = "spot_orb45"                                  # "pl": the only book its rule reads
+PAIR_NAMES = {b: _short_name(b) for b in ("apex_edge", "spot_orb45", "ts_c20_9y", "noise_brk")}     # words only
 
 
 ONLY_POOL = {"fadeonly": ("fade20", "fade60"), "normal_duo": ("t28_fwd", "t28_fill"),
@@ -1474,6 +1656,18 @@ def shadow_members(policy, members, order, day, name):
         return {"book": b, "rule": None, "standing": "low", "ret_per_trade": 0.0, "from": day, "shadow": True, "tier": 2,
                 "bench": False, "note": f"{name}: {doc}"}
     ms = list(members)
+    if policy in PAIR_POLICIES:                         # 23 Dec: the listed books in the listed order, nothing else
+        if not config.pair_on(day):
+            return []                                   # an earlier day: these accounts did not exist, they never trade
+        out = []
+        for b in PAIR_POLICIES[policy]:
+            if b not in order:
+                continue
+            base = next((m for m in ms if m.get("book") == b), None) or {}
+            out.append({"book": b, "rule": None, "standing": "full", "tier": 1, "bench": False, "from": config.PAIR_FROM,
+                        "ret_per_trade": base.get("ret_per_trade", 0.0), "ret_basis": base.get("ret_basis"),
+                        "note": f"{name}: the pair account's book {len(out) + 1} of its order, no rule (docs/187)"})
+        return out
     if policy == "regime":
         if day < REGIME_FROM:
             return []
@@ -1569,8 +1763,10 @@ class AdaptiveConductor(Conductor):
     def __init__(self, day, book_order, policy, name, **kw):
         super().__init__(day, book_order, name=name, **kw)
         if policy not in ("sidelock", "whipsaw", "prexp", "fade", "fadeonly", "normal_duo", "regime", "xswitch", "rtfirst", "v1", "main", "candidate", "avwap") + tuple(GUARDS) + tuple(SHADOW_FILLERS) \
-                + tuple(LEADER_SWAP) + tuple(REGIME_SHADOW) + tuple(SUMMIT_POLICIES):
+                + tuple(LEADER_SWAP) + tuple(REGIME_SHADOW) + tuple(SUMMIT_POLICIES) + tuple(PAIR_POLICIES):
             raise ValueError(f"unknown shadow Conductor policy {policy!r}")
+        if policy in PAIR_POLICIES and not isinstance(self, PairConductor):
+            raise ValueError(f"policy {policy!r} is a PairConductor's")     # this class would apply its own rules to it
         self.policy = policy
         self.members = shadow_members(policy, self.members, self.order, day, name)
         if policy in ("v1", "normal_duo", "regime"):     # independent frozen shadow, no inherited live-pool guards
@@ -1652,7 +1848,7 @@ class AdaptiveConductor(Conductor):
         closed = paper.close_trade(cb, ctx, bid, "SUMMIT take: +3 % from minute 5 on a trade entered from 14:00", o)
         closed["summit_take"] = True
         self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=bid, reason=closed["reason"],
-                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital)
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital, **exit_fill(self.day, closed))
         self.reason = f"flat after the summit take on {held_by}'s trade"
         return ("exit", closed)
 
@@ -1750,6 +1946,183 @@ class AdaptiveConductor(Conductor):
         return None
 
 
+class PairConductor(AdaptiveConductor):
+    """23 Dec evening (owner: "change the live conductor"; docs/187, research/live23dec). A PLAIN FOLLOWER: the
+    account takes the first signal of its books while it is flat, in the listed order on a same-step tie, and leaves
+    when the source book's own trade leaves. It refuses nothing: no at-the-money line, no bench, no register rule, no
+    guard, no account admission, no entry model, no account exit of its own. What stays is the mechanics every
+    account has: one position at a time, the wait for the source's own fill, no entry in a data blackout, the
+    order-book purchase the cash can pay for (truefill.buy).
+    policy "pair" = the live account from config.PAIR_FROM. The shadows differ in ONE thing each:
+      "pf"  sells when the option's best price has been config.PAIR_FLOOR_ARM_PCT % over the entry and the bid for
+            the whole position is back at config.PAIR_FLOOR_PCT % over it or less;
+      "p4"  also takes the Leader's and the Breakout's signals (after the pair), and a book gives it no further trade
+            that day once config.PAIR_P4_MAX_LOSSES of the account's trades from that book have lost;
+      "pp"  manages an Opening-range trade itself on Pullback's premium numbers (target, stop, hold clock);
+      "pl"  leaves an Opening-range signal alone when Nifty is already config.PAIR_LATE_PCT % or more from its open in
+            the trade's direction (24 Dec, docs/189). With no reading of the open or of Nifty it takes the trade.
+    Before config.PAIR_FROM these accounts have no books and never trade."""
+
+    def __init__(self, day, book_order, policy, name, **kw):
+        if policy not in PAIR_POLICIES:
+            raise ValueError(f"unknown pair policy {policy!r}")
+        super().__init__(day, book_order, policy, name, **kw)
+        self.guards = []                                # the pool file's guards are the summit account's, not this one's
+        self.regime_mode = False
+
+    def describe(self):
+        if not self.members:
+            return [f"PAIR account {self.name}: no books before {config.PAIR_FROM}; it does not trade today"]
+        ranks = ("first", "second", "third", "fourth")
+        books = ", ".join(f"{PAIR_NAMES.get(m['book'], m['book'])} ({m['book']}) {ranks[i] if i < len(ranks) else i + 1}"
+                          for i, m in enumerate(self.members))
+        out = [f"PAIR: {books}; no refusals; each trade leaves with its source book (docs/187, research/live23dec)"]
+        missing = [b for b in PAIR_POLICIES[self.policy] if b not in self.order]
+        if missing:
+            out.append("PAIR: NOT A BOOK OF THIS ENGINE: " + ", ".join(missing) + "; the account trades without it")
+        if self.policy == "pf":
+            out.append(f"PAIR floor: sells at +{config.PAIR_FLOOR_PCT:g} % once the option has been +{config.PAIR_FLOOR_ARM_PCT:g} %")
+        elif self.policy == "p4":
+            out.append(f"PAIR rest: a book gives no more trades today after {config.PAIR_P4_MAX_LOSSES} losing account trades of its own")
+        elif self.policy == "pp":
+            out.append(f"PAIR plan: {PAIR_PLAN_SRC} trades are managed on {PAIR_PLAN_BOOK}'s premium target, stop and hold clock")
+        elif self.policy == "pl":
+            out.append(f"PAIR late: no {PAIR_LATE_SRC} trade once Nifty is {config.PAIR_LATE_PCT:g} % or more from its open that way")
+        return out
+
+    def step(self, cb, books, ctx):
+        """"pf": the step on which the floor arms is reported as a change, so the engine saves the books at once. The
+        best price is otherwise saved up to 20 s later, and a restart in between would forget that the floor was
+        armed. Once a trade; it decides nothing."""
+        res = super().step(cb, books, ctx)
+        if self.policy == "pf" and res is None and cb.pos and not cb.pos.get("pair_floor_armed"):
+            best, entry = cb.pos.get("best_prem"), cb.pos.get("entry")
+            if best and entry and best >= entry * (1.0 + float(config.PAIR_FLOOR_ARM_PCT) / 100.0):
+                cb.pos["pair_floor_armed"] = ctx.get("now_s")
+                return ("armed", cb.pos)
+        return res
+
+    def _check(self, m, pe, cb, books, ctx, reg):
+        """No line, no bench, no rule, no guard: only this account's own policy (p4's rest; None for the others)."""
+        return self.admit(m, pe, cb, books, ctx)
+
+    def admit(self, m, pe, cb, books, ctx):
+        if self.policy == "p4":
+            return pair_rest(m.get("book"), cb.trades)
+        if self.policy == "pl":
+            return pair_late(m.get("book"), pe.get("key"), index_move(ctx))
+        return None
+
+    def _open(self, cb, spos, ctx, own):
+        p = super()._open(cb, spos, ctx, own)
+        if p is not None:
+            p["plan_day"] = self.day
+            p["exit_plan"] = "premium" if self.policy == "pp" and p.get("src") == PAIR_PLAN_SRC else "source"
+            p["source_instance"] = p["src"]
+            if self.policy == "pl":                     # evidence: how far Nifty had moved, or None when not readable
+                p["index_move_pct"] = index_move(ctx)
+            self._log(ctx, "management", book=p["src"], key=p["key"], plan=p["exit_plan"], instance=p["src"],
+                      policy=self.policy, **({"index_move_pct": p["index_move_pct"]} if self.policy == "pl" else {}))
+        return p
+
+    def _follow(self, cb, books, ctx):
+        pos = cb.pos
+        if pos.get("exit_plan") != "premium":
+            return super()._follow(cb, books, ctx)      # the source book's own exit is the account's exit
+        if ctx.get("risk_only"):
+            return None                                 # no underlying price: the base account's risk exit runs
+        # as ManagedSummit._follow: paper's own quote checks, pending-exit machinery and clock, on the ACCOUNT's
+        # position with Pullback's exit numbers. The Opening-range book keeps its own position and its own exits.
+        original = cb.p
+        try:
+            cb.p = config.VARIANTS[PAIR_PLAN_BOOK]
+            closed = paper.check_exit(cb, ctx)
+        finally:
+            cb.p = original
+        if closed is None:
+            return None
+        self._log(ctx, "exit", book=closed.get("src"), rule=closed.get("rule"), key=closed["key"], exit=closed["exit"],
+                  reason=closed["reason"], pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital,
+                  plan="premium", **exit_fill(self.day, closed))
+        self.reason = f"flat after {closed.get('src')} {closed['reason']}"
+        return ("exit", closed)
+
+    def _own_exit(self, cb, books, ctx, held_by):
+        """"pf" only: the early profit floor. Armed once the position's best premium (the source book's own running
+        best, copied every step) has been PAIR_FLOOR_ARM_PCT % over the entry; then the account sells the first time
+        the bid for its WHOLE position on the visible order book is at PAIR_FLOOR_PCT % over the entry or less. Only
+        on a fresh, untorn quote; never in a blackout, on an unresolved position or while the source's own exit is
+        already waiting for its print. The numbers are read from config at use. The source keeps its own position."""
+        if self.policy != "pf":
+            return None
+        pos = cb.pos
+        if not pos or pos.get("pending") or pos.get("unresolved") or (ctx.get("blackout") or {}).get("on"):
+            return None
+        try:                                            # a reading that cannot be taken is "not now", never a fault
+            entry = float(pos["entry"])
+            arm, keep = float(config.PAIR_FLOOR_ARM_PCT), float(config.PAIR_FLOOR_PCT)
+            best = pos.get("best_prem")
+            if best is None or entry <= 0 or float(best) < entry * (1.0 + arm / 100.0):
+                return None                             # not armed: nothing else is read on this step
+            line = entry * (1.0 + keep / 100.0)
+            o = (ctx.get("by_key") or {}).get(pos["key"])
+            if o is None or o.get("age") is None or not 0 <= float(o["age"]) <= config.EXIT_QUOTE_STALE_S:
+                return None
+            top, ask = float(o.get("bid") or 0.0), float(o.get("ask") or 0.0)
+            if not 0 < top <= ask < float("inf"):       # a torn quote is not a price to sell at
+                return None
+            from .summit_entry import visible_bid
+            bid = visible_bid(ctx, o, pos["qty"])       # what the whole position gets, never the best bid alone
+            if bid is None or bid > line:
+                return None
+        except (TypeError, ValueError, KeyError):
+            return None
+        pos["exit_basis"] = "visible_bid_vwap"
+        closed = paper.close_trade(cb, ctx, bid, f"FLOOR (+{keep:g} % after +{arm:g} %)", o)
+        closed["pair_floor"] = True
+        self._log(ctx, "exit", book=held_by, rule=pos.get("rule"), key=pos["key"], exit=bid, reason=closed["reason"],
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital,
+                  **exit_fill(self.day, closed))
+        self.reason = f"flat after the profit floor on {held_by}'s trade"
+        return ("exit", closed)
+
+
+def index_move(ctx):
+    """Nifty's move from today's open in %, or None when it cannot be read. The open is the exchange's own, sent with every
+    index packet, so a late start or a restart does not change it."""
+    try:
+        i = (ctx.get("_eng") or {}).get("spot_id")
+        sp = ctx.get("spot")
+        if i is None or sp is None:
+            return None
+        op, sp = float(ctx["_m"].snap["open"][i]), float(sp)
+    except (TypeError, ValueError, KeyError, IndexError, AttributeError):
+        return None
+    if not (math.isfinite(op) and math.isfinite(sp) and op > 0 and sp > 0):
+        return None
+    return round(100.0 * (sp / op - 1.0), 3)
+
+
+def pair_late(book, key, move):
+    """conductor_pl's one rule: None, or why an Opening-range signal is left alone. move = index_move()."""
+    side = str(key or "").rsplit("|", 1)[-1]
+    if book != PAIR_LATE_SRC or move is None or side not in ("CE", "PE"):
+        return None
+    way = move if side == "CE" else -move
+    if way >= config.PAIR_LATE_PCT:
+        return f"late: Nifty is already {way:.2f} % from its open in this direction (limit {config.PAIR_LATE_PCT:g} %)"
+    return None
+
+
+def pair_rest(book, trades):
+    """conductor_p4's one rule, for the engine and the offline twin: None, or why `book` gives the account no trade
+    now. trades = the account's closed trades today (a recovery adjustment is not a trade)."""
+    lost = sum(1 for t in trades or () if t.get("src") == book and not t.get("adjustment") and (t.get("pnl_rs") or 0) < 0)
+    if lost >= config.PAIR_P4_MAX_LOSSES:
+        return f"rest: {PAIR_NAMES.get(book, book)} has lost {lost} of this account's trades today; no more from it today"
+    return None
+
+
 AVWAP_LEADER = REGIME_V4_LEAD    # the account's leader: the one book the shadow rule reads
 
 
@@ -1765,11 +2138,14 @@ def _live_depth(book, trade, ctx, kind):
     """Record visible levels only at the fill. Missing data never changes a trade."""
     event = dict(book=book, kind=kind, tin=trade.get("t_in"), key=trade.get("key"), t=ctx.get("now_s"))
     try:
+        from .summit_entry import evidence_row
         opt = ctx["by_key"][trade["key"]]
+        i = evidence_row(opt, trade["key"])
+        if i is None:
+            return dict(event, error="quote identity unavailable")
         snap = ctx.get("entry_snap")
         if snap is None:
             snap = ctx["_m"].snap
-        i = opt["id"]
         px, qty = ("apx", "aq") if kind == "buy" else ("bpx", "bq")
         levels = []
         for x, y in zip(snap[px][i][:5], snap[qty][i][:5]):
@@ -1787,18 +2163,32 @@ def _live_depth(book, trade, ctx, kind):
     return event
 
 
+Y23 = "conductor_y23"            # 23 Dec: the live account exactly as it traded on 23 Dec, a shadow from PAIR_FROM
+Y23_FEATURES = "entry_plan_pressure"
+
+
 def comparison_conductor(day, book_order, name, params):
     """Use the same policy factory during startup and the read-only preflight."""
     if ((config.SUMMIT_COMPARISON or config.SUMMIT_LIVE_PARALLEL)
             and name.startswith("trial_") and name != "trial_summit"):
         from .summit_policy import ManagedSummit
         return ManagedSummit(day, book_order, name, name[6:])
+    if name == Y23:
+        from .summit_policy import ManagedSummit
+        c = ManagedSummit(day, book_order, name, Y23_FEATURES)
+        if not config.pair_on(day):                     # an earlier day: the live account itself is this account
+            c.members, c.reason = [], "pool empty"
+        return c
+    if params["shadow_policy"] in PAIR_POLICIES:
+        return PairConductor(day, book_order, params["shadow_policy"], name)
     return AdaptiveConductor(day, book_order, params["shadow_policy"], name)
 
 
 def live_conductor(day, book_order, **kw):
     """The live account ("conductor") of a session day: conductor_summit from config.SUMMIT_FROM (15 Dec, owner),
-    the plain Conductor before it."""
+    the plain Conductor before it. From config.PAIR_FROM (23 Dec, owner) the pair account, a PairConductor."""
+    if config.pair_on(day) and str(day) >= summit.FROM:
+        return PairConductor(day, book_order, "pair", BOOK, **kw)
     if str(day) >= summit.FROM:
         if config.SUMMIT_FEATURES:
             from .summit_policy import ManagedSummit
@@ -1880,6 +2270,10 @@ def offline_admit(policy):
             "fadeonly": lambda trig, m, t, taken, books: None, "xswitch": xswitch,
             "rtfirst": lambda trig, m, t, taken, books: None, "v1": lambda trig, m, t, taken, books: None,
             "main": lambda trig, m, t, taken, books: None, "candidate": lambda trig, m, t, taken, books: None,
+            # 23 Dec: the pair accounts' admission. The floor (pf) and the premium plan (pp) are exits, not admissions,
+            # and saved trades do not hold Nifty's open (pl): the offline twin gives those three the plain pair's trades.
+            **{k: (lambda trig, m, t, taken, books: None) for k in PAIR_POLICIES if k != "p4"},
+            "p4": lambda trig, m, t, taken, books: pair_rest(m.get("book"), taken),
             **{f: (lambda trig, m, t, taken, books: None) for f in tuple(SHADOW_FILLERS) + tuple(LEADER_SWAP)},
             **{g: (lambda trig, m, t, taken, books, rid=rid: None if tier_of(m) != 1 else rules.check_rule(
                 rid, dict(t.get("weather_trig") or {}, **rules.derived(t.get("weather_trig"))), {}, None))

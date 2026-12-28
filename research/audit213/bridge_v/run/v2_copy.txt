@@ -1,0 +1,12 @@
+D:\ApexOptions\research\audit213\bridge_v\copy\research\audits\doc210\live_bridge.py stride 1048576
+no beat age 11.5 -> [] seq 0
+no beat age 12.5 -> [] seq 0
+no beat age 299 -> [] seq 0
+no beat age 301 -> ['SHADOW 24 stopped comparing: Worker heartbeat missing'] seq 0
+unread stop at call 161 ['SHADOW 24 stopped comparing: Comparison buffer full']
+after the reader caught up: seq 160 paused True
+2026-12-22 tracked 46 trades 832 json 596918 table 204800 limit 1048552 sent 1 
+2026-12-23 tracked 46 trades 368 json 294380 table 204800 limit 1048552 sent 1 
+2026-12-24 tracked 46 trades 383 json 306532 table 204800 limit 1048552 sent 1 
+released
+close ok ['SHADOW 24 worker was slow to stop and was terminated; its last report may say Tracking']

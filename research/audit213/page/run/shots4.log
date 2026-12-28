@@ -1,0 +1,24 @@
+picture D:\ApexOptions\research\audit213\page\pics\vixprev_held_m8_1366x768.png  small-in-view 0 (all shown 0)  cut 2  overlap 4  docW 1366/1366  card 18,85,1330,376  folds at 1065
+  header: Paper · live Nifty 25,361.60 −164.40 (−0.64%) FutH 25,515.80L 25,393.00 VIX 13.18 −1.39 Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact Writer
+  daypnl: +₹26,077 today | cap: ₹1,26,077 | health: Live
+picture D:\ApexOptions\research\audit213\page\pics\vixprev_held_m8_1536x830.png  small-in-view 0 (all shown 0)  cut 2  overlap 4  docW 1536/1536  card 18,85,1500,376  folds at 1065
+  header: Paper · live Nifty 25,359.00 −167.00 (−0.65%) FutH 25,515.80L 25,393.00 VIX 13.18 −1.39 Trade Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact 
+  daypnl: +₹27,130 today | cap: ₹1,27,130 | health: Live
+picture D:\ApexOptions\research\audit213\page\pics\vixprev_held_m8_1280x720.png  small-in-view 0 (all shown 0)  cut 2  overlap 4  docW 1280/1280  card 18,85,1244,376  folds at 1061
+  header: Paper · live Nifty 25,359.80 −166.30 (−0.65%) FutH 25,515.80L 25,393.00 VIX 13.18 −1.39 Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact Writer pressu
+  daypnl: +₹27,403 today | cap: ₹1,27,403 | health: Live
+eval {
+ "hook": 663,
+ "vixchg": "−1.39",
+ "vixchgShown": true
+}
+page errors: [
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087087896",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/favicon.ico",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087157229",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087219785",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087281792",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087343139",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087407536"
+]
+network >=400 / failed: ["404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087087896","404 http://127.0.0.1:8885/favicon.ico","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087157229","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087219785","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087281792","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087343139","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087407536"]

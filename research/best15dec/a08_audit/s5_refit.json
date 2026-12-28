@@ -1,0 +1,221 @@
+{
+ "grid": 280,
+ "choose on first 18, read last 18": {
+  "chosen": [
+   10,
+   0,
+   60
+  ],
+  "line": 15.194186701227293,
+  "chosen_money_on_its_own_half": 17404109,
+  "rank_of_15_60_30_on_training_half": 44,
+  "unseen": {
+   "four": {
+    "end": 12813991,
+    "lost": 53,
+    "trades": 130,
+    "fall": -60.9,
+    "costs": 6030952
+   },
+   "chosen": {
+    "end": 16372802,
+    "lost": 41,
+    "trades": 111,
+    "fall": -59.5,
+    "costs": 6620798
+   },
+   "BG_as_published": {
+    "end": 40451558,
+    "lost": 42,
+    "trades": 116,
+    "fall": -59.5,
+    "costs": 9929968
+   },
+   "BG_15_60_30_line_from_training_half": {
+    "end": 42214137,
+    "lost": 40,
+    "trades": 114,
+    "fall": -59.5,
+    "costs": 10053902
+   }
+  },
+  "refused_unseen": [
+   14,
+   10,
+   2
+  ],
+  "rank_of_chosen_on_unseen_half_of_280": 185,
+  "training_top10_on_unseen_median": 15388582,
+  "training_top10_settings": [
+   [
+    10,
+    15,
+    60
+   ],
+   [
+    10,
+    0,
+    60
+   ],
+   [
+    30,
+    15,
+    60
+   ],
+   [
+    30,
+    0,
+    60
+   ],
+   [
+    25,
+    15,
+    60
+   ],
+   [
+    25,
+    0,
+    60
+   ],
+   [
+    15,
+    15,
+    60
+   ],
+   [
+    15,
+    0,
+    60
+   ],
+   [
+    20,
+    15,
+    60
+   ],
+   [
+    20,
+    0,
+    60
+   ]
+  ],
+  "settings_beating_four_on_unseen_of_280": 228,
+  "median_setting_on_unseen": 19254990,
+  "best_setting_on_unseen": [
+   43715803,
+   [
+    40,
+    60,
+    45
+   ]
+  ]
+ },
+ "choose on last 18, read first 18": {
+  "chosen": [
+   40,
+   45,
+   30
+  ],
+  "line": 17.847795790509164,
+  "chosen_money_on_its_own_half": 50667511,
+  "rank_of_15_60_30_on_training_half": 44,
+  "unseen": {
+   "four": {
+    "end": 2588253,
+    "lost": 62,
+    "trades": 127,
+    "fall": -66.5,
+    "costs": 1290622
+   },
+   "chosen": {
+    "end": 7617749,
+    "lost": 44,
+    "trades": 104,
+    "fall": -46.4,
+    "costs": 4616439
+   },
+   "BG_as_published": {
+    "end": 9314389,
+    "lost": 52,
+    "trades": 117,
+    "fall": -54.6,
+    "costs": 5126034
+   },
+   "BG_15_60_30_line_from_training_half": {
+    "end": 8287886,
+    "lost": 55,
+    "trades": 120,
+    "fall": -54.6,
+    "costs": 4512836
+   }
+  },
+  "refused_unseen": [
+   24,
+   13,
+   3
+  ],
+  "rank_of_chosen_on_unseen_half_of_280": 100,
+  "training_top10_on_unseen_median": 7358929,
+  "training_top10_settings": [
+   [
+    40,
+    60,
+    45
+   ],
+   [
+    40,
+    60,
+    30
+   ],
+   [
+    40,
+    60,
+    15
+   ],
+   [
+    40,
+    60,
+    0
+   ],
+   [
+    40,
+    45,
+    45
+   ],
+   [
+    40,
+    45,
+    30
+   ],
+   [
+    40,
+    30,
+    45
+   ],
+   [
+    40,
+    30,
+    30
+   ],
+   [
+    40,
+    15,
+    45
+   ],
+   [
+    40,
+    15,
+    30
+   ]
+  ],
+  "settings_beating_four_on_unseen_of_280": 264,
+  "median_setting_on_unseen": 6353502,
+  "best_setting_on_unseen": [
+   15868178,
+   [
+    30,
+    15,
+    60
+   ]
+  ]
+ }
+}

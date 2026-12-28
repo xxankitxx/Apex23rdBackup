@@ -1,0 +1,7 @@
+research/audits/doc210/test_live_session.py, LiveSessionTests.link()
+OLD
+        link.birth = B.time.monotonic_ns()
+
+NEW
+        link.birth = B.time.monotonic_ns()
+        B.put(link.buf, B.HEART, link.birth)   # a worker that has reached its loop

@@ -1,0 +1,15 @@
+FAIL the live card: the trade in its money line, the day in the line of the day, never in one sentence 
+  Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'BOOKED TODAY'
+  - 'TODAY'
+  
+FAIL a fall larger than the best is ALL, never more than the gain (23 Dec 10:22: best +14,987, result −10,194) 
+  Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'BOOKED TODAY'
+  - 'TODAY'
+  
+FAILED 14 giveback cases

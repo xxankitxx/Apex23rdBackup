@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from apex import config  # noqa: E402
 
-MINUTES = 375
+MINUTES = config.CONTINUOUS_MINUTES   # 375; the one definition is in config
 _ANN = (252 * 22500) ** 0.5 * 100
 
 

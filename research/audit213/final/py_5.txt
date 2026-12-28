@@ -1,0 +1,34 @@
+ok   0    17s tests/test171_ipc.py: 9 passed in 10.68s
+ok   0    16s tests/test172_encode.py: 11 passed in 10.75s
+ok   0    15s tests/test173_avwap.py: 3 passed in 10.78s
+ok   0    14s tests/test173_save.py: 4 passed in 9.24s
+ok   0    17s tests/test174_host.py: 17 passed in 11.92s
+ok   0    18s tests/test174_writes.py: 6 passed in 12.29s
+ok   0    24s tests/test175_publish.py: 3 passed in 19.20s
+ok   0    14s tests/test176_market.py: 5 passed in 10.08s
+ok   0    13s tests/test176_serialcheck.py: 6 passed in 8.60s
+ok   0    11s tests/test_awake_24dec.py: 2 passed in 6.83s
+ok   0    13s tests/test_c13_team.py: 12 passed in 8.75s
+ok   0    13s tests/test_c5_cmt_entry.py: 5 passed, 2 warnings in 8.84s
+ok   0    12s tests/test_cas.py: 10 passed in 8.65s
+ok   0   123s tests/test_core.py: 29 passed in 118.64s (0:01:58)
+ok   0    15s tests/test_doc65_16nov.py: 45 passed in 10.81s
+ok   0    19s tests/test_feed_24dec.py: 9 passed in 14.29s
+ok   0    20s tests/test_forecast_lab_speed_23dec.py: 3 passed in 15.62s
+ok   0    34s tests/test_gen2.py: 29 passed in 28.96s
+ok   0    34s tests/test_ideas184_surfaces.py: 20 passed in 29.61s
+ok   0    13s tests/test_leaders_13dec.py: 8 passed in 9.00s
+ok   0    17s tests/test_mem_brk_16dec.py: 13 passed in 12.79s
+ok   0    13s tests/test_normal_duo.py: 8 passed in 9.43s
+ok   0    21s tests/test_page_25dec.py: 16 passed in 16.46s
+ok   0    56s tests/test_pending_completion.py: 11 passed in 51.95s
+ok   0    14s tests/test_profit_retention_20nov.py: 10 passed in 9.44s
+ok   0    22s tests/test_readiness_166.py: 22 passed in 16.93s
+ok   0    27s tests/test_revisit_7dec.py: 10 passed in 22.35s
+ok   0    20s tests/test_session_evidence_168.py: 9 passed in 15.68s
+ok   0    13s tests/test_speed_21dec.py: 8 passed in 8.64s
+ok   0    79s tests/test_summit_live_21dec.py: 5 passed in 75.80s (0:01:15)
+ok   0     7s tests/test_truefill_23dec.py: 14 passed in 5.06s
+ok   0    16s tests/test_weather_v3.py: 5 passed in 13.14s
+ok   0     7s tests/test_wp5.py: 1 passed, 8 skipped in 5.41s
+done

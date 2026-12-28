@@ -1,0 +1,562 @@
+--- a/apex/engine_main.py
++++ b/apex/engine_main.py
+@@ -326,13 +326,22 @@
+         log(f"registry v{v}: {len(self.items)} instruments, weekly {self.w0}, next {self.w1}")
+ 
+     # ── day lifecycle ──────────────────────────────────────────────────────
++    def _account_logs(self, keep_open):
++        accounts = (getattr(self, "shadow_conductors", None) or {}).values()
++        for account in (getattr(self, "conductor", None), *accounts):
++            if isinstance(account, conductor_mod.Conductor):
++                account.keep_log_open(keep_open)
++
+     def start_day(self, day):
+         """15 Nov (review): a day that fails to start is NOT a started day. The body sets self.day first and can raise
+         later (the photograph check: "refusing to run"); the next step then saw the day as started and carried on, with
+         books but with no ledger and no commentary. Now the day and its books are dropped and the start is retried
+         every START_RETRY_S; until it succeeds the step raises DayNotStarted and nothing trades."""
+         try:
++            self._account_logs(False)
+             self._start_day(day)
++            if self.mode == "live":
++                self._account_logs(True)
+         except Exception as e:
+             self.day, self.books = None, {}
+             self._start_fail = (day, time.monotonic() + START_RETRY_S, f"{type(e).__name__}: {e}")
+@@ -574,6 +583,7 @@
+                 return
+             n = k[1] + 1
+         self._end_try = (self.day, n, now + END_DAY_RETRY_S)
++        self._safe("account logs", lambda: self._account_logs(False))
+         try:
+             paper.save_books(self.books, self.day, full=True)    # 10 Nov: the day's last file never comes from the cache
+             paper.write_trades_csv(self.books[self.champion], self.day)
+@@ -874,6 +884,7 @@
+         self._safe("maybe_arm", lambda: self.maybe_arm(ctx))
+         self._lap("pre-books")
+         self.run_books(ctx)
++        self._trigger_stats = ctx.pop("_step_cache", {}).get("counts", (0, 0))
+         self._lap("books")
+         try:
+             self.ledger.update(ctx, self.books[self.champion], getattr(self, "last_reason", ""), ctx["regime"])
+@@ -2205,6 +2216,9 @@
+         changed = False
+         pri_changed = False
+         ctx["_entry_clock"] = paper.entry_clock(ctx["now_dt"], ctx.get("w0"))
++        # The book loop uses one immutable market snapshot. Share only its
++        # derived inputs. A different forward-as-spot view needs its own cache.
++        ctx["_step_cache"] = {"counts": [0, 0]}
+         fctx = None
+         pc, ph = time.perf_counter, self._ph
+         tb = pc()
+@@ -2223,6 +2237,7 @@
+                     fo = ctx.get("fwd_over") or {"spot": None, "spot_hi": None, "spot_lo": None, "spot_age": None,
+                                                  "pb": {"ok": False}}
+                     fctx = dict(ctx, **fo)
++                    fctx["_step_cache"] = {"counts": ctx["_step_cache"]["counts"]}
+                 bctx = fctx
+             if b.p.get("council"):                     # 30 Oct (D-145): council strategy books (apex/engine/council)
+                 try:
+@@ -2605,6 +2620,38 @@
+               if (prefix is None or k.startswith(prefix)) and (skip is None or not k.startswith(skip))]
+         return sorted(it, key=lambda kv: -kv[1])[:n]
+ 
++    def _tail_sample(self, lp, ms, ph):
++        """Attribute a missed 100 ms budget on the same step, not by minute maxima.
++
++        CPU is the main thread only and can be coarse on Windows. The difference
++        from elapsed time includes waiting on I/O, scheduling and other threads.
++        """
++        exclusive = {k: v for k, v in ph.items()
++                     if k.startswith("step:") or k in ("publish", "warm save")}
++        exclusive["unattributed"] = max(0.0, ms / 1000 - sum(exclusive.values()))
++        top = max(exclusive, key=exclusive.get)
++        tail = lp.setdefault("tail", {"over100": 0, "over300_by_phase": {}, "worst": []})
++        tail["over100"] += 1
++        if ms <= 300.0:
++            return
++        counts = tail["over300_by_phase"]
++        counts[top] = counts.get(top, 0) + 1
++        worst = tail["worst"]
++        if len(worst) >= 5 and worst[-1]["ms"] >= ms:
++            return
++        cpu = getattr(self, "_thread_ms", None)
++        n, reused = getattr(self, "_trigger_stats", (0, 0))
++        row = {"mkt": self.now_dt.strftime("%H:%M:%S.%f")[:-3], "ms": round(ms, 2),
++               "thread_cpu_ms": round(cpu, 2) if cpu is not None else None,
++               "photos": n, "reused": reused,
++               "feed_updates_during_tick": getattr(self, "_feed_updates", None),
++               "torn_rows": getattr(self.t, "last_torn", None),
++               "phases_ms": {k: round(v * 1000, 2) for k, v in self._top_phases(exclusive, 4)},
++               "details_ms": {k: round(v * 1000, 2) for k, v in self._top_phases(ph, 5, skip="step:")}}
++        worst.append(row)
++        worst.sort(key=lambda x: -x["ms"])
++        del worst[5:]
++
+     def _loop_stat(self, ms):
+         """The engine's own account of its time. Every tick: its phases (step laps, _safe calls, books, save, publish)
+         are added to the minute. A tick over SLOW_TICK_MS is logged at once with its largest phases. Each minute: one
+@@ -2627,6 +2674,11 @@
+             acc[k] = acc.get(k, 0.0) + v
+             if v > mx.get(k, 0.0):
+                 mx[k] = v
++        if live and ms > 100.0:
++            try:
++                self._tail_sample(lp, ms, ph)
++            except Exception:
++                self._fault("slow tick diagnostics")
+         if ms > self.SLOW_TICK_MS:
+             lp["slow"] += 1
+             now = time.monotonic()
+@@ -2684,6 +2736,8 @@
+                    "ph": {k: [round(1000.0 * v / n, 3), round(1000.0 * lp["mx"].get(k, 0.0), 2)]
+                           for k, v in self._top_phases(lp["ph"], 40)},
+                    "save": st}
++            if live:
++                rec["tail"] = lp.get("tail", {"over100": 0, "over300_by_phase": {}, "worst": []})
+             _append_jsonl(os.path.join(config.LOG_DIR, f"perf_{self.day}.jsonl"), rec)
+ 
+     def _tape_decision(self, ctx):
+@@ -2941,6 +2995,10 @@
+                     time.sleep(0.0002)
+                 last_vt = int(self.t.c("now_ns"))
+             t0 = time.perf_counter()
++            if self.mode == "live":
++                cpu0 = time.thread_time()
++                msgs0 = int(self.t.c("msgs"))
++                self._trigger_stats = (0, 0)
+             ok = self.tick()
+             if lock:
+                 self.t.set("eng_vt_ns", last_vt)
+@@ -2949,6 +3007,9 @@
+                     continue
+                 time.sleep(0.5)
+             self.loop_ms = (time.perf_counter() - t0) * 1000
++            if self.mode == "live" and self.loop_ms > 300.0:
++                self._thread_ms = (time.thread_time() - cpu0) * 1000
++                self._feed_updates = int(self.t.c("msgs")) - msgs0
+             self._loop_stat(self.loop_ms)
+             if int(self.t.c("feed_state")) == 7 and self.mode != "live":   # replay finished
+                 break
+@@ -2998,6 +3059,7 @@
+                     log("end_day at stop: " + traceback.format_exc())
+             else:
+                 log(f"stop: day {self.day} left open (the session is not over; a restart continues it)")
++        self._safe("stop: account logs", lambda: self._account_logs(False))
+         self._safe("stop: publish", self.publish)
+         log(f"stopped ({time.perf_counter() - t0:.1f} s after the stop request)")
+ 
+--- a/apex/engine/weather.py
++++ b/apex/engine/weather.py
+@@ -624,6 +624,23 @@
+     return ce, pe
+ 
+ 
++_QUOTE_INPUTS = ("key", "id", "strike", "rr", "expiry", "ltp", "bid", "ask",
++                 "iv", "delta", "gamma", "theta_min", "age")
++
++
++def _quote_cache(ctx, d, opt):
++    """Only supplied by run_books. Require the same step, direction and option inputs."""
++    cache = ctx.get("_step_cache")
++    if cache is None:
++        return None
++    o = opt or {}
++    key = (ctx.get("now_s"), d, ctx.get("spot"), *(o.get(k) for k in _QUOTE_INPUTS))
++    try:
++        return cache.setdefault(key, {})
++    except TypeError:  # unusual non-scalar input; retain the uncached path
++        return None
++
++
+ def photo(ctx, d, opt=None, book=None, why=None):
+     """The photograph at a trigger: the base for this second plus what depends on the direction d (+1 call, -1 put),
+     on the contract and on the book's own day. Reads only ctx (built from data that had arrived by this step) and
+@@ -679,28 +696,33 @@
+     out["theta_ratio"] = _r(be / s15, 3) if be is not None and s15 else None
+     # 8 VIX
+     out["vix"], out["vix_chg_open"], out["vix_chg15"] = b.get("vix"), b.get("vix_chg_open"), b.get("vix_chg15")
++    shared = _quote_cache(ctx, d, opt)
++    counts = (ctx.get("_step_cache") or {}).get("counts")
++    if counts is not None:
++        counts[0] += 1
++        counts[1] += shared is not None and "v3" in shared
+     try:
+-        _photo_v2(out, ctx, d, opt, book, b, dv, sp)
++        _photo_v2(out, ctx, d, opt, book, b, dv, sp, shared)
+     except Exception:                                  # an observer: never stops the entry
+         out["v2_error"] = True
+     try:
+-        _photo_v3(out, ctx, d, opt, book, b, sp, why)
++        _photo_v3(out, ctx, d, opt, book, b, sp, why, shared)
+     except Exception:
+         out["v3_error"] = True
+     try:                                               # 9 Nov (v4): items 69-104, each block guarded on its own
+         from .weather4 import photo_v4
+-        photo_v4(out, ctx, d, opt, book, b, sp)
++        photo_v4(out, ctx, d, opt, book, b, sp, shared)
+     except Exception:
+         out["v4_error"] = "photo_v4"
+     try:                                               # 10 Nov (v5, docs/38): ten instrumentation items, each guarded
+         from .weather5 import photo_v5
+-        photo_v5(out, ctx, d, opt, book, b, sp)
++        photo_v5(out, ctx, d, opt, book, b, sp, shared)
+     except Exception:
+         out["v5_error"] = "photo_v5"
+     return out
+ 
+ 
+-def _photo_v2(out, ctx, d, opt, book, b, dv, sp):
++def _market_v2(out, ctx, d, opt, b, dv, sp):
+     from datetime import date, datetime, timedelta
+     now = ctx.get("now_dt")
+     # A calendar
+@@ -793,6 +815,16 @@
+     out["theta_be15"] = _r(15 * out["theta_be"], 2) if out.get("theta_be") is not None else None
+     # H VIX
+     out["vix_chg5"], out["vix_chg30"] = b.get("vix_chg5"), b.get("vix_chg30")
++
++
++def _photo_v2(out, ctx, d, opt, book, b, dv, sp, shared=None):
++    if shared is not None and "v2" in shared:
++        out.update(shared["v2"])
++    else:
++        _market_v2(out, ctx, d, opt, b, dv, sp)
++        if shared is not None:
++            shared["v2"] = out.copy()
++    t = ctx.get("now_s")
+     # J the book's own day
+     trades = list(getattr(book, "trades", None) or []) if book is not None else []
+     out["n_today"] = len(trades) if book is not None else None
+@@ -828,7 +860,7 @@
+     return x if np.isfinite(x) else None
+ 
+ 
+-def _photo_v3(out, ctx, d, opt, book, b, sp, why):
++def _market_v3(out, ctx, d, opt, b, sp):
+     """v3 (8 Nov): the rest of docs/27 at the trigger, in the trade's direction d. Every input is a per-second view
+     the engine built this step from data already arrived (ctx), or a history stamped by arrival (ohist, oi_hist).
+     Each block is guarded on its own so a missing input leaves its fields None, never 0 and never the whole photo."""
+@@ -1075,6 +1107,22 @@
+     out["force_verdict"], out["force_rho"], out["force_pi"] = fv.get("verdict"), _r(fv.get("rho"), 3), _r(fv.get("pi"), 3)
+     out["force_with"] = (fv.get("dir") == d) if fv.get("dir") else None
+     out["force_level_dist"] = _r((fv["level"] - ltp_f) * d, 1) if fv.get("level") is not None and ltp_f else None
++
++
++def _photo_v3(out, ctx, d, opt, book, b, sp, why, shared=None):
++    # Items 1–62 in this block are independent of book order. In particular,
++    # solve the premium barriers only once per contract. Never cache a failure.
++    if shared is None:
++        _market_v3(out, ctx, d, opt, b, sp)
++    elif "v3" in shared:
++        out.update(shared["v3"])
++    else:
++        values = {}
++        try:
++            _market_v3(values, ctx, d, opt, b, sp)
++        finally:
++            out.update(values)
++        shared["v3"] = values
+     # J: the trigger and agreement (63, 67)
+     ctl = getattr(book, "ctl", None) or {}
+     out["trig_str"], out["trig_unit"] = ctl.get("trig_str"), ctl.get("trig_unit")
+--- a/apex/engine/weather4.py
++++ b/apex/engine/weather4.py
+@@ -268,12 +268,26 @@
+ 
+ 
+ # ── the photograph's part: in the trade's direction, the contract, the books ────────────────────────────────
+-def photo_v4(out, ctx, d, opt, book, b, sp):
++def photo_v4(out, ctx, d, opt, book, b, sp, shared=None):
+     W = ctx.get("_wx")
+     t = ctx.get("now_s")
+     b4 = base4(W, t) if W is not None and t is not None else {}
+     errs = list(b4.get("errors") or [])
+-    for fn in (_p_structure, _p_cross, _p_option, _p_chain, _p_flow, _p_books, _p_own):
++    market_fields = (_p_structure, _p_cross, _p_option, _p_chain, _p_flow)
++    if shared is not None and "v4" in shared:
++        out.update(shared["v4"])
++    else:
++        values = {} if shared is not None else out
++        for fn in market_fields:
++            try:
++                fn(values, ctx, d, opt or {}, book, b, b4, sp, t)
++            except Exception:
++                errs.append(fn.__name__)
++        if shared is not None:
++            out.update(values)
++            if not errs:
++                shared["v4"] = values
++    for fn in (_p_books, _p_own):
+         try:
+             fn(out, ctx, d, opt or {}, book, b, b4, sp, t)
+         except Exception:                           # noqa: BLE001  (an observer: never stops the entry)
+@@ -565,49 +579,99 @@
+     return s if s in ("CE", "PE") else None
+ 
+ 
++def _peer_totals(ctx, books, include_generated, side):
++    """Count each closed trade once. A close inside this loop changes the key immediately.
++
++    Books append trades during the step. Keep the original iteration order for equal
++    exit times, including when removing the requesting book from the last five.
++    """
++    cache = ctx.get("_step_cache")
++    if cache is not None:
++        key = ("peers", side, include_generated)
++        # In a book loop the registry, quote set and parameters are fixed.
++        # Only opens, closes and replacement trade lists change these totals.
++        stamp = tuple((name, id(bk.trades), len(bk.trades),
++                       (bk.pos.get("key"), bk.pos.get("entry")) if bk.pos else None)
++                      for name, bk in books.items())
++        hit = cache.get(key)
++        if hit and hit[0] == stamp:
++            return hit[1]
++    counts, families = {}, {}
++    by_key = ctx.get("by_key") or {}
++    held = other = winning = 0
++    n = wins = 0
++    same = []
++    for name, bk in books.items():
++        params = getattr(bk, "p", None) or {}
++        if not include_generated and (params.get("gen") or params.get("twin")):
++            continue
++        pos = getattr(bk, "pos", None)
++        family = families.setdefault(str(name).split("_")[0], [0, 0])
++        family[0] += 1
++        family[1] += bool(pos)
++        own_held = own_other = own_winning = False
++        if pos:
++            ps = _side_of(pos.get("key"))
++            own_held = ps == side
++            own_other = bool(ps and ps != side)
++            if own_held:
++                mid = _mid(by_key.get(pos.get("key")) or {})
++                own_winning = bool(mid and pos.get("entry") and mid > float(pos["entry"]))
++            held += own_held
++            other += own_other
++            winning += own_winning
++        own_n = own_wins = 0
++        for tr in getattr(bk, "trades", None) or ():
++            pnl, exit_t = tr.get("pnl_rs"), tr.get("t_out")
++            if pnl is None or exit_t is None:
++                continue
++            won = bool(pnl > 0)
++            own_n += 1
++            own_wins += won
++            if (tr.get("rr") or _side_of(tr.get("key"))) == side:
++                same.append((exit_t, name, won))
++        counts[name] = (own_n, own_wins, bool(pos), own_held, own_other, own_winning)
++        n += own_n
++        wins += own_wins
++    same.sort(key=lambda row: row[0])
++    result = (n, wins, counts, same, families, held, other, winning)
++    if cache is not None:
++        cache[key] = (stamp, result)
++    return result
++
++
+ def _p_books(out, ctx, d, o, book, b, b4, sp, t):
+     side = "CE" if d > 0 else "PE"
+     books = ctx.get("_books")
+     if books:
+         me = getattr(book, "name", None)
+         fam = str(me).split("_")[0] if me else None
+-        by_key = ctx.get("by_key") or {}
+-        hs = ho = win = fn = fbusy = 0
+-        closed = []
+-        for name, bk in books.items():
+-            if name == me:
+-                continue
+-            bp, mp = (getattr(bk, "p", None) or {}), (getattr(book, "p", None) or {})
+-            if (bp.get("gen") or bp.get("twin")) and not (mp.get("gen") or mp.get("twin")):
+-                continue          # 9 Nov (docs/37): the second-generation books are not among "the books around" an
+-                                  # older book, so items 100-101 keep the meaning they had when the rules were frozen
+-            in_fam = fam is not None and str(name).split("_")[0] == fam
+-            fn += 1 if in_fam else 0
+-            p = getattr(bk, "pos", None)
+-            if p:
+-                fbusy += 1 if in_fam else 0
+-                ps = _side_of(p.get("key"))
+-                if ps == side:
+-                    hs += 1
+-                    cur = _mid(by_key.get(p.get("key")) or {})
+-                    win += 1 if cur and p.get("entry") and cur > float(p["entry"]) else 0
+-                elif ps:
+-                    ho += 1
+-            for tr in getattr(bk, "trades", None) or ():
+-                if tr.get("pnl_rs") is not None and tr.get("t_out") is not None:
+-                    closed.append(tr)
++        mp = getattr(book, "p", None) or {}
++        include_generated = bool(mp.get("gen") or mp.get("twin"))
++        total, wins, counts, same, families, hs, ho, win = _peer_totals(ctx, books, include_generated, side)
++        own, own_wins, busy, held, other, winning = counts.get(me, (0, 0, 0, 0, 0, 0))
++        hs, ho, win = hs - held, ho - other, win - winning
++        fn, fbusy = families.get(fam, (0, 0))
++        if me in counts and fam is not None:
++            fn, fbusy = fn - 1, fbusy - busy
+         # 100 other books' positions; the family's busy and free members (docs/35 §7: an absent vote is not a veto)
+         out["held_same"], out["held_other"] = hs, ho
+         out["held_same_winning"] = _r(win / hs, 3) if hs else None
+         out["fam_n"], out["fam_busy"], out["fam_free"] = fn, fbusy, fn - fbusy
+         # 101 other books' results today
+-        out["all_n_today"] = len(closed)
+-        out["all_win_today"] = _r(sum(1 for x in closed if x["pnl_rs"] > 0) / len(closed), 3) if closed else None
+-        same = sorted((x for x in closed if (x.get("rr") or _side_of(x.get("key"))) == side), key=lambda x: x["t_out"])
+-        if same and t is not None:
+-            out["all_last_same_s"] = _r(t - same[-1]["t_out"], 1)
+-            out["all_last_same_won"] = bool(same[-1]["pnl_rs"] > 0)
+-            out["all_last5_same_win"] = sum(1 for x in same[-5:] if x["pnl_rs"] > 0) if len(same) >= 5 else None
++        n = total - own
++        out["all_n_today"] = n
++        out["all_win_today"] = _r((wins - own_wins) / n, 3) if n else None
++        last = []
++        for row in reversed(same):
++            if row[1] != me:
++                last.append(row)
++                if len(last) == 5:
++                    break
++        if last and t is not None:
++            out["all_last_same_s"] = _r(t - last[0][0], 1)
++            out["all_last_same_won"] = last[0][2]
++            out["all_last5_same_win"] = sum(row[2] for row in last) if len(last) == 5 else None
+     # 102 trigger density: seconds with a trigger (any book, taken or not) before this one
+     W = ctx.get("_wx")
+     if W is not None and t is not None:
+--- a/apex/engine/weather5.py
++++ b/apex/engine/weather5.py
+@@ -47,12 +47,26 @@
+             del log[:ATM_LOG_MAX // 2]
+ 
+ 
+-def photo_v5(out, ctx, d, opt, book, b, sp):
++def photo_v5(out, ctx, d, opt, book, b, sp, shared=None):
+     t = ctx.get("now_s")
+     errs, miss = [], {}
+     for fn in (_p_engine, _p_save, _p_sync, _p_cover, _p_sign, _p_resp, _p_opp, _p_path, _p_fill, _p_lineage):
+         try:
+-            fn(out, ctx, d, opt or {}, book, t, miss)
++            # The saver, request log and book lineage can change between triggers.
++            if shared is None or fn in (_p_save, _p_opp, _p_lineage):
++                fn(out, ctx, d, opt or {}, book, t, miss)
++            elif fn in shared:
++                values, missing = shared[fn]
++                out.update(values)
++                miss.update(missing)
++            else:
++                values, missing = {}, {}
++                try:
++                    fn(values, ctx, d, opt or {}, book, t, missing)
++                finally:
++                    out.update(values)
++                    miss.update(missing)
++                shared[fn] = (values, missing)
+         except Exception:                           # noqa: BLE001  (an observer: never stops the entry)
+             errs.append(fn.__name__)
+     if errs:
+--- a/apex/engine/indpanel.py
++++ b/apex/engine/indpanel.py
+@@ -179,8 +179,11 @@
+ def write_json(path, obj):
+     os.makedirs(os.path.dirname(path), exist_ok=True)
+     tmp = f"{path}.{os.getpid()}.tmp"
++    # The live panel writers share the engine's interpreter. Encode in one
++    # pass instead of calling TextIO.write for every key, value and delimiter.
++    payload = json.dumps(obj, separators=(",", ":"), allow_nan=False, default=lambda o: None)
+     with open(tmp, "w", encoding="utf-8") as f:
+-        json.dump(obj, f, separators=(",", ":"), allow_nan=False, default=lambda o: None)
++        f.write(payload)
+     return fsutil.replace(tmp, path, budget_s=fsutil.SNAPSHOT_BUDGET_S, must=False)   # 13 Dec: never hold the engine's step 3 s on a locked file
+ 
+ 
+--- a/apex/engine/conductor.py
++++ b/apex/engine/conductor.py
+@@ -35,6 +35,24 @@
+ 
+ from .. import config
+ from . import avwap, paper, rules, summit
++
++_SCALAR_TYPES = frozenset((int, float, str, bool, type(None)))
++
++
++def _copy_position(source):
++    """Deep-copy a fill without recursively visiting hundreds of immutable fields per account."""
++    photo = source.get("weather_trig")
++    if type(photo) is not dict or not all(type(k) is str for k in photo):
++        return copy.deepcopy(source)
++    # Each account gets a separate dict. Deep-copy nested evidence with the
++    # same memo as the rest of the position to retain any internal aliases.
++    snapshot = photo.copy()
++    memo = {id(photo): snapshot}
++    for k, v in photo.items():
++        if type(v) not in _SCALAR_TYPES:
++            snapshot[k] = copy.deepcopy(v, memo)
++    return copy.deepcopy(source, memo)
++
+ 
+ POOL = os.environ.get("APEX_POOL_FILE") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                                         "rules", "pool.json")   # APEX_POOL_FILE: a test / smoke pool
+@@ -302,6 +320,8 @@
+         self.members = sorted(ents, key=lambda e: priority_key(e, self.order))
+         self.guards = active_guards(self.pool, day, self.asof)   # 16 Nov: live guards, one more rule for a whole tier
+         self._rows, self._in_step = [], False          # 16 Nov (review): the step's log rows, written in one append
++        self._keep_log_open = False
++        self._log_handle = None
+         self.reason = "pool empty" if not self.members else "flat: no eligible trigger"
+         self.log_dir = log_dir if log_dir is not None else config.PAPER_DIR
+         self._reason_t = None
+@@ -413,6 +433,22 @@
+             if not self._in_step:                       # a row logged outside a step is written at once
+                 self._flush()
+ 
++    def _close_handle(self):
++        fh, self._log_handle = self._log_handle, None
++        if fh is not None:
++            try:
++                fh.close()
++            except OSError:
++                pass
++
++    def keep_log_open(self, enabled):
++        """Only the running live engine owns a file for the session. Other callers keep one-shot appends."""
++        self._keep_log_open = enabled
++        if not enabled:
++            self._close_handle()
++            if self._rows:  # last chance to write a batch retried after a sharing violation
++                self._flush()
++
+     def _flush(self):
+         """Write this step's rows in ONE append. 16 Nov (review): a family trigger makes each of 22 accounts log five
+         rows or more on the step that starts the entry's wait for its print; one file open a row cost 0.9 to 2 s there."""
+@@ -420,9 +456,20 @@
+         if not rows or not self.log_dir:
+             return
+         try:
+-            with open(os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl"), "a", encoding="utf-8") as fh:
+-                fh.write("\n".join(rows) + "\n")
++            path = os.path.join(self.log_dir, f"{self.name}_{self.day}.jsonl")
++            batch = "\n".join(rows) + "\n"
++            if self._keep_log_open:
++                fh = self._log_handle
++                if fh is None or fh.closed or fh.name != path:
++                    self._close_handle()
++                    fh = self._log_handle = open(path, "a", encoding="utf-8")
++                fh.write(batch)
++                fh.flush()   # one visible append per step, never defer the audit trail
++            else:
++                with open(path, "a", encoding="utf-8") as fh:
++                    fh.write(batch)
+         except OSError:
++            self._close_handle()
+             self._rows = (rows + self._rows)[-2000:]    # a locked file: the rows wait for the next step's append
+ 
+     def _standing_reason(self, ctx, text):
+@@ -775,7 +822,7 @@
+         if lots < 1:
+             cb.blocked = f"premium ₹{px:.1f} unaffordable"
+             return None
+-        pos = copy.deepcopy(spos)
++        pos = _copy_position(spos)
+         pos.pop("pending", None)
+         qty = lots * config.LOT_SIZE
+         pos.update({"lots": lots, "qty": qty, "slices": -(-qty // config.FREEZE_QTY),

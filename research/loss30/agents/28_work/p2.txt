@@ -1,0 +1,69 @@
+B, first moment of each state, dearer>0: in 80 -1.88 out 243 0.57 (-5.8, 0.7)
+B, first moment of each state, dearer>1: in 48 -1.37 out 275 0.19 (-5.4, 2.4)
+B, same time of day and same give-back, dearer>0: -1.68 0.6 (-4.4, 0.1) odd/even dates [np.float32(-3.14), np.float32(-1.72)] 30/16 [np.float32(-2.04), np.float32(-3.03)]
+B, same time of day and same give-back, dearer>1: -3.11 0.64 (-6.1, -1.4) odd/even dates [np.float32(-4.53), np.float32(-3.15)] 30/16 [np.float32(-3.31), np.float32(-4.97)]
+dead zone: Pullback refused by B, day/ cost
+           day      t_in  rr   strike   cost     dl     z       how
+2   2026-10-28  12:17:08  CE  22600.0  19.93   0.27 -0.26       WON
+6   2026-10-29  10:58:29  CE  22800.0   1.30   1.58 -1.46       WON
+8   2026-10-30  09:48:06  CE  22900.0  20.18   1.00 -0.35       WON
+12  2026-11-02  09:25:07  CE  23150.0  19.41   9.88 -0.24       WON
+13  2026-11-02  13:20:32  PE  23350.0  19.69   1.83 -1.33       WON
+17  2026-11-06  10:36:17  CE  24600.0 -10.32   2.98 -2.60  SMALL_UP
+19  2026-11-06  14:09:00  CE  24750.0  19.94   6.98 -0.37       WON
+24  2026-11-13  09:30:42  PE  25200.0 -10.11   0.73 -1.89      UP_5
+30  2026-11-18  09:25:44  CE  25300.0 -11.80   4.52 -1.13  STRAIGHT
+34  2026-11-19  09:36:40  PE  25200.0 -10.74   1.29 -0.96  SMALL_UP
+42  2026-11-25  09:25:43  CE  25700.0  19.74  10.62 -0.75       WON
+43  2026-11-25  09:38:27  CE  25700.0  -0.58   3.65 -3.25     UP_10
+47  2026-11-26  09:30:32  PE  25850.0  19.76   0.87 -0.38       WON
+57  2026-12-04  10:06:48  PE  25650.0 -12.92   0.65 -2.40      UP_5
+60  2026-12-07  09:25:05  CE  25650.0  19.78   3.15 -1.11       WON
+70  2026-12-14  10:09:49  PE  26000.0 -10.70   1.35  0.20  STRAIGHT
+77  2026-12-16  10:02:50  PE  25850.0  -3.50   0.86 -2.40      UP_5
+80  2026-12-17  11:01:38  CE  25550.0  -6.07   0.72  0.08  SMALL_UP
+81  2026-12-18  09:50:12  PE  25700.0 -10.76   4.91 -0.70  SMALL_UP
+93  2026-12-23  09:55:37  CE  25400.0 -11.22   0.84 -2.74      UP_5
+95  2026-12-23  14:43:04  CE  25500.0 -10.40   3.27 -0.03  SMALL_UP
+98  2026-12-24  11:45:59  CE  25350.0  -1.78   2.82 -0.16      UP_5
+A refused
+           day      t_in  rr   strike   cost    dl     z       how
+3   2026-10-28  13:18:32  CE  22700.0 -10.13 -1.61 -1.89  SMALL_UP
+16  2026-11-05  10:06:48  CE  24300.0   1.95 -1.52 -2.19       WON
+17  2026-11-06  10:36:17  CE  24600.0 -10.32  2.98 -2.60  SMALL_UP
+18  2026-11-06  11:12:06  PE  24700.0   1.61 -5.29 -3.09       WON
+20  2026-11-09  09:44:44  PE  25050.0 -11.49 -0.96 -1.77  STRAIGHT
+24  2026-11-13  09:30:42  PE  25200.0 -10.11  0.73 -1.89      UP_5
+40  2026-11-23  09:37:06  PE  25800.0  -8.69 -0.52 -1.55  SMALL_UP
+43  2026-11-25  09:38:27  CE  25700.0  -0.58  3.65 -3.25     UP_10
+45  2026-11-25  13:30:03  PE  25800.0  -7.40 -5.31 -2.11     UP_10
+56  2026-12-04  09:34:27  CE  25600.0 -10.56 -1.05 -1.70  SMALL_UP
+57  2026-12-04  10:06:48  PE  25650.0 -12.92  0.65 -2.40      UP_5
+59  2026-12-04  13:47:14  CE  25750.0   2.85 -1.69 -1.67       WON
+62  2026-12-08  10:29:57  CE  26050.0 -10.38  5.34 -1.73  SMALL_UP
+69  2026-12-14  09:43:50  PE  26050.0  20.38 -0.38 -1.61       WON
+71  2026-12-14  10:21:36  CE  25850.0  -3.29 -2.56 -1.59     UP_10
+76  2026-12-16  09:25:01  CE  25800.0 -10.15 -1.79 -2.57      UP_5
+77  2026-12-16  10:02:50  PE  25850.0  -3.50  0.86 -2.40      UP_5
+90  2026-12-22  14:19:31  PE  25400.0  17.84   NaN -1.83       WON
+93  2026-12-23  09:55:37  CE  25400.0 -11.22  0.84 -2.74      UP_5
+A N=20 gap>=3: useless passes [8.1, 16.8] %; passes if as good as recorded 91.4 %, if as good as two years 25.2 %
+B N=20 gap>=3: useless passes [7.7, 17.0] %; passes if as good as recorded 13.8 %, if as good as two years 30.9 %
+A N=20 gap>=4: useless passes [6.9, 9.7] %; passes if as good as recorded 90.6 %, if as good as two years 16.7 %
+B N=20 gap>=4: useless passes [6.6, 10.1] %; passes if as good as recorded 11.7 %, if as good as two years 20.9 %
+A N=20 gap>=5: useless passes [4.6, 5.1] %; passes if as good as recorded 88.3 %, if as good as two years 9.3 %
+B N=20 gap>=5: useless passes [4.5, 5.6] %; passes if as good as recorded 9.1 %, if as good as two years 12.5 %
+A N=30 gap>=3: useless passes [4.3, 11.9] %; passes if as good as recorded 95.4 %, if as good as two years 20.8 %
+B N=30 gap>=3: useless passes [4.4, 12.1] %; passes if as good as recorded 9.3 %, if as good as two years 28.0 %
+A N=30 gap>=4: useless passes [3.6, 5.8] %; passes if as good as recorded 95.1 %, if as good as two years 11.4 %
+B N=30 gap>=4: useless passes [3.4, 6.0] %; passes if as good as recorded 7.7 %, if as good as two years 16.1 %
+A N=30 gap>=5: useless passes [2.0, 2.3] %; passes if as good as recorded 93.0 %, if as good as two years 5.1 %
+B N=30 gap>=5: useless passes [2.0, 2.4] %; passes if as good as recorded 5.5 %, if as good as two years 7.9 %
+A N=40 gap>=3: useless passes [2.6, 8.7] %; passes if as good as recorded 97.5 %, if as good as two years 17.5 %
+B N=40 gap>=3: useless passes [2.4, 9.4] %; passes if as good as recorded 6.6 %, if as good as two years 24.5 %
+A N=40 gap>=4: useless passes [2.0, 3.3] %; passes if as good as recorded 97.1 %, if as good as two years 8.3 %
+B N=40 gap>=4: useless passes [2.0, 3.6] %; passes if as good as recorded 5.4 %, if as good as two years 12.2 %
+A N=40 gap>=5: useless passes [1.0, 1.1] %; passes if as good as recorded 96.2 %, if as good as two years 2.9 %
+B N=40 gap>=5: useless passes [1.1, 1.2] %; passes if as good as recorded 3.2 %, if as good as two years 5.1 %
+rows 12972
+[waited 0 s, ran 173 s, 399 MB]

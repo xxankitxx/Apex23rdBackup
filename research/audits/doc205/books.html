@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexOptions · What would change each book?</title>
+<style>
+:root{--ink:#172d43;--dim:#475e71;--line:#d5e0e5;--teal:#006957;--red:#a02b33;--ice:#e1f3ef}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#f4f7f8;font-variant-numeric:tabular-nums}header{background:#102c42;color:white;padding:23px clamp(15px,4vw,64px)}header p{color:#d7e5ec}header small{color:#7fd6c4}main{padding:16px clamp(15px,4vw,64px) 52px;max-width:1600px;margin:auto}
+small{font-size:11px;letter-spacing:1.4px;font-weight:700;color:var(--teal);text-transform:uppercase}h1,h2,h3{letter-spacing:-.025em;margin:4px 0}h1{font-size:clamp(22px,3vw,34px)}h2{font-size:24px;overflow-wrap:anywhere}h3{margin-top:25px;font-size:19px}p{color:var(--dim);margin:4px 0 9px}.bar,.grid,.twins{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin-top:12px}.bar{background:white;padding:12px;border-bottom:2px solid var(--line);margin:0 0 20px;align-items:end}label{display:flex;flex-direction:column;gap:4px;color:var(--dim);font-size:13px;font-weight:650;flex:1;min-width:155px}
+select,input,button{font:inherit;background:white;border:1px solid #b6c7cf;padding:8px;color:var(--ink);border-radius:5px}button{cursor:pointer}button:hover{background:var(--ice)}:focus-visible{outline:3px solid #ce8413}#count{padding:6px}.badge{display:inline-block;background:#fce8c0;color:#784612;font-size:13px;padding:4px 11px;font-weight:650;border-radius:4px}.badge.good{color:var(--teal);background:var(--ice)}
+.card,.box{background:white;flex:1;min-width:220px;border:1px solid var(--line);padding:12px 15px;border-radius:6px}.box{min-width:min(400px,100%);padding:17px}.card b{display:block;font-size:23px;margin-top:6px}.card p{font-size:13px}.panel{overflow:auto;max-height:420px;border-radius:6px;border:1px solid var(--line);background:white;margin-top:12px}
+table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap}th,td{text-align:right;padding:10px 11px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:white;font-weight:650;z-index:1}th,th:first-child{background:#183449;color:white;position:sticky;top:0;z-index:2}th:first-child{z-index:3}#tests tr[data-key]{cursor:pointer}#tests tbody tr:hover td,#tests .pick td{background:var(--ice)}.gain{color:var(--teal)}.loss{color:var(--red)}.fine{font-size:13px}#method{border-left:3px solid var(--teal);padding:8px 13px;margin-top:17px}code{overflow-wrap:anywhere}#empty{padding:20px}#why{margin-top:16px}
+@media(max-width:640px){.grid .card{min-width:145px}.card b{font-size:18px}.card{padding:9px}label{min-width:100%}th,td{padding:8px}header{padding:15px}.bar{gap:7px}}
+</style>
+<header><small>ApexOptions &nbsp; / &nbsp; Book review &nbsp; / &nbsp; December 2026</small><h1>Which changes helped each book?</h1>
+<p>171 original books · 46 recorded dates · One known defective date excluded from comparisons</p></header>
+<main>
+<div class="bar"><label>Search name or family<input id="search" placeholder="Try Leader, ORB or Summit"></label>
+<label>Evidence<select id="filter"><option value="">All books</option><option>repeated improvement</option><option>failed later checks</option><option>no candidate qualified</option><option>insufficient priced dates</option><option>no priced entries</option></select></label>
+<label>Book<select id="choose"></select></label><button id="prev" aria-label="Previous book">←</button><button id="next" aria-label="Next book">→</button><span id="count"></span></div>
+<div id="empty" hidden>No matching book. Clear the search or change the evidence filter.</div>
+<section id="body">
+<small id="family"></small><h2 id="book"></h2><span id="badge" class="badge"></span>
+<p id="note"></p><div class="grid" id="cards"></div><p class="fine" id="audit"></p>
+<p class="fine" id="method">Each alternative reprices the original orders for this book from ₹1,00,000 daily, using the maximum affordable lots. A full sweep uses five or fewer levels. A touch assumes execution at the best quote. All modeled net results deduct charges. The original signal books report gross amounts. No new signals are invented after a refusal or sale. No live settings changed.</p>
+<h3>Changes to the same orders</h3><p class="fine">Select a row to see its largest effects. Each comparison uses its own matched dates. Positive net changes helped. Negative changes in losses or red days helped. A star marks the rule nominated on the first 22 dates.</p>
+<div id="tests" class="panel"></div><p class="fine">The last row separately tests a rule informed by earlier outcomes within each source and regime. It did not compete for nomination.</p>
+<h3 id="rule"></h3><p id="meaning"></p><div id="counter" class="panel"></div>
+<h3>What the book bought in each regime</h3><p class="fine">Regime at trigger, with each original trade repriced for its full quantity. Excluding the best day tests whether one exceptional session carried a result. Small samples cannot establish a reliable rule.</p><div id="regime" class="panel"></div>
+<h3>What to test in the engine next</h3><div id="why" class="twins"></div>
+<p style="margin-top:22px" class="fine">A repeated improvement met the predefined checks on later dates. This is historical evidence across related books, with no untouched holdout. A causal rerun is needed to measure new signals, changed source state and the order in which competing trades are taken.</p>
+</section></main>
+<script>
+const data=/*PAYLOAD*/;
+const titles={trend_conflict:'Opposing trend',failed_thrust:'Reversed thrust',premium_refusal:'Premium lag',spread_toll:'Wide spread',unconfirmed_recovery:'Weak recovery',failed_followthrough:'Earlier sale',past_weakness:'Prior regime losses'};
+const $=k=>document.getElementById(k),txt=(k,v)=>$(k).textContent=v,html=(k,v)=>$(k).innerHTML=v;
+const e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const gap=x=>x==null||x==='',fmt=x=>Math.abs(+x).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sign=(x,inv=false)=>x==0?'':(x>0)!==inv?'gain':'loss';
+function money(x){return gap(x)?'—':'<span class="'+sign(x)+'">'+(+x<0?'−':'')+'₹'+fmt(x)+'</span>'}
+const ch=x=>gap(x)?'—':'<span class="'+sign(x,true)+'">'+(+x>0?'+':'')+e(x)+'</span>';
+const tr=(cells,k)=>'<tr '+(k?'data-key="'+k+'" tabindex="0"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+const tbl=(heads,rows)=>'<table><thead><tr>'+heads.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+const card=(k,v,s)=>'<div class="card"><small>'+e(k)+'</small><b>'+v+'</b><p>'+e(s)+'</p></div>';
+let list=[],name='conductor',key='';
+function select(k){
+ key=k;const z=data.books[name],row=z.rules[k].all;
+ txt('rule',titles[k]);txt('meaning',data.labels[k]+'. '+(+row.days?'Across '+row.days+' dates, '+row.changed+' changed. '+row.refusedWin+' winning trades were refused and '+row.avoidedLoss+' losses were avoided at entry. '+row.lost20+' baseline winners of at least 20% were lost.':'There are no priced dates.'));
+ const log=z.changes[k];html('counter',log.length?tbl(['Date','Start IST','Contract','Reason','Regime','Source','Original','Changed','Net change'],log.map(t=>tr([e(t[0]),e(t[1]),e(t[2].split('|').slice(-2).join(' ')),e(t[3]),e(t[4]),e(t[8]),money(t[5]),money(t[6]),money(t[7])]))):'<p style="padding:12px">No changed orders on the comparable dates.</p>');
+ document.querySelectorAll('#tests tbody tr').forEach(t=>t.classList.toggle('pick',t.dataset.key===k))
+}
+function render(){
+ const z=data.books[name],m=z.meta,a=z.native,sel=m.selected;
+ $('choose').value=name;txt('count',(list.indexOf(name)+1)+' / '+list.length);txt('book',name);txt('family',m.family);
+ txt('badge',m.verdict+(sel?' · '+titles[sel]:''));$('badge').classList.toggle('good',m.verdict==='repeated improvement'&&+z.rules[sel].later.net>0);
+ const base=z.rules.trend_conflict.all;
+ if(sel){const r=z.rules[sel];html('note','The nominated rule finished at '+money(r.all.net)+' overall and '+money(r.later.net)+' on later dates. '+(+r.later.net<0?'The later account still lost money. ':'')+'A positive change measures improvement against the repriced baseline.')}
+ else txt('note','No individual rule earned a nomination. An absence of evidence does not prove the book is optimal.');
+ html('audit',z.checked?z.checked[1]+' of '+z.checked[0]+' original account trades matched on quantity, prices and net on shared dates. Net difference from repricing was '+money(z.checked[2])+'. Compare policy changes against the repriced baseline only.':'Original source amounts are gross. The independent comparison uses depth and fees, reruns the cash balance and excludes unpriced dates.');
+ html('cards',card(a.basis==='account_after_fees'?'Native account net':'Native source gross',money(a.basis==='account_after_fees'?a.net:a.sourceGross),a.datesUsed+' dates · '+a.closes+' closes')+
+ card('Repriced baseline',money(base.base),base.days+' dates · '+(base.baseTouch||0)+' touch legs')+
+ card('Earlier net change',money(m.early_delta),sel?m.early_changed+' dates affected':'No nomination')+
+ card('Later net change',money(m.later_delta),sel?m.later_changed+' dates affected':'No nomination'));
+ html('tests',tbl(['Change','Dates','Repriced net','Net change','First 22 Δ','Later 23 Δ','Stricter Δ','Trades','Δ losses','Δ red days','Lost ≥20%','Gained ≥20%','Extra cost Δ'],Object.entries(titles).map(([k,v])=>{
+   const r=z.rules[k],t=r.all;
+   return tr([v+(k===sel?' ★':''),t.days,money(t.net),money(t.delta),money(r.early.delta),money(r.later.delta),money(r.strict.delta),t.trades??'—',ch(t.lossChange),ch(t.redChange),t.lost20??'—',t.added20??'—',money(t.stressDelta)],k)})));
+ document.querySelectorAll('#tests tbody tr').forEach(t=>{t.onclick=()=>select(t.dataset.key);t.onkeydown=ev=>{if(ev.key==='Enter')t.click()}});
+ html('regime',z.regimes.length?tbl(['Trigger regime','Dates','Trades','Wins','Losses','Net','Excluding best day','Stricter net','≥20%','Full sweeps'],z.regimes.map(t=>tr([e(t.regime),t.dates,t.trades,t.wins,t.losses,money(t.net),money(t.excludingBest),money(t.strictNet),t.runners,t.sweepBoth]))):'<p style="padding:12px">No priced trades with an observed regime.</p>');
+ html('why','<div class="box"><small>Current mechanism</small><p>'+e(m.mechanic)+'</p><code>'+e(m.code)+'</code></div><div class="box"><small>Untested proposal</small><p>'+e(m.change)+'</p><b>Risk</b><p>'+e(m.risk)+'</p><b>How to check it</b><p>'+e(m.check)+'</p></div>');
+ select(sel||key||'past_weakness')
+}
+function filter(){
+ const q=$('search').value.trim().toLowerCase(),test=$('filter').value;
+ list=Object.keys(data.books).sort().filter(k=>{const x=data.books[k].meta;return(!test||test===x.verdict)&&[k,x.family,x.mechanic].join(' ').toLowerCase().includes(q)});
+ html('choose',list.map(k=>'<option value="'+e(k)+'">'+e(k)+'</option>').join(''));
+ $('body').hidden=!list.length;$('empty').hidden=!!list.length;
+ if(!list.length){txt('count','0 / 0');return}
+ if(!list.includes(name))name=list[0];render()
+}
+$('search').oninput=filter;$('filter').onchange=filter;$('choose').onchange=()=>{name=$('choose').value;render()};
+for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{if(list.length){name=list[(list.indexOf(name)+step+list.length)%list.length];render()}};
+filter()
+</script></html>

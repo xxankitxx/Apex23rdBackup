@@ -1,0 +1,27 @@
+A search in/out [any] 2w@10:00 built first18   all  86/195    Rs 43,76,91,742 | live 28/52  Rs 1,70,583 | last18 45/102    Rs 48,43,018 | first18   Rs 88,12,148 | cost Rs 1,76,48,720 | b/w [13, 17] L18 [3, 9] | drop W44 L37 new W11 L8
+A search in/out+order 2w@10:00 built first18   all  86/195    Rs 43,76,91,742 | live 28/52  Rs 1,70,583 | last18 45/102    Rs 48,43,018 | first18   Rs 88,12,148 | cost Rs 1,76,48,720 | b/w [13, 17] L18 [3, 9] | drop W44 L37 new W11 L8
+A search order-only 2w@10:00 built first18     all 115/257    Rs 33,91,32,844 | live 31/65  Rs 2,83,326 | last18 53/130  Rs 1,28,13,991 | first18   Rs 25,88,253 | cost Rs 1,42,99,346 | b/w [0, 0] L18 [0, 0] | drop W0 L0 new W0 L0
+A search in/out [drop at most one] 2w@10:00 bu all  93/218    Rs 72,51,33,940 | live 28/55  Rs 2,25,427 | last18 48/114  Rs 1,08,06,264 | first18   Rs 65,31,500 | cost Rs 1,77,45,360 | b/w [18, 11] L18 [6, 5] | drop W27 L25 new W10 L3
+A search in/out [any, big days left out of the all  86/195    Rs 43,76,91,742 | live 28/52  Rs 1,70,583 | last18 45/102    Rs 48,43,018 | first18   Rs 88,12,148 | cost Rs 1,76,48,720 | b/w [13, 17] L18 [3, 9] | drop W44 L37 new W11 L8
+2w@10:00 80 s
+A search in/out [any] 2w@12:00 built first18   all 101/227  Rs 1,05,20,03,855 | live 29/56  Rs 1,89,144 | last18 51/119  Rs 1,11,45,704 | first18   Rs 91,83,095 | cost Rs 1,87,65,048 | b/w [16, 12] L18 [4, 6] | drop W24 L20 new W8 L6
+A search in/out+order 2w@12:00 built first18   all 101/227  Rs 1,05,20,03,855 | live 29/56  Rs 1,89,144 | last18 51/119  Rs 1,11,45,704 | first18   Rs 91,83,095 | cost Rs 1,87,65,048 | b/w [16, 12] L18 [4, 6] | drop W24 L20 new W8 L6
+A search order-only 2w@12:00 built first18     all 115/257    Rs 33,91,32,844 | live 31/65  Rs 2,83,326 | last18 53/130  Rs 1,28,13,991 | first18   Rs 25,88,253 | cost Rs 1,42,99,346 | b/w [0, 0] L18 [0, 0] | drop W0 L0 new W0 L0
+A search in/out [drop at most one] 2w@12:00 bu all 101/227  Rs 1,05,20,03,855 | live 29/56  Rs 1,89,144 | last18 51/119  Rs 1,11,45,704 | first18   Rs 91,83,095 | cost Rs 1,87,65,048 | b/w [16, 12] L18 [4, 6] | drop W24 L20 new W8 L6
+A search in/out [any, big days left out of the all  92/203    Rs 30,19,76,072 | live 28/53  Rs 1,29,971 | last18 46/104    Rs 32,74,509 | first18   Rs 90,40,368 | cost Rs 1,65,37,432 | b/w [15, 17] L18 [5, 10] | drop W44 L35 new W13 L12
+2w@12:00 143 s
+A search in/out [any] 3w built first18         all  91/213    Rs 92,67,54,904 | live 28/54  Rs 2,21,066 | last18 47/111    Rs 99,28,978 | first18   Rs 90,96,374 | cost Rs 1,88,07,871 | b/w [20, 10] L18 [6, 6] | drop W31 L28 new W11 L4
+A search in/out+order 3w built first18         all  91/213    Rs 92,67,54,904 | live 28/54  Rs 2,21,066 | last18 47/111    Rs 99,28,978 | first18   Rs 90,96,374 | cost Rs 1,88,07,871 | b/w [20, 10] L18 [6, 6] | drop W31 L28 new W11 L4
+A search order-only 3w built first18           all 115/257    Rs 33,91,32,844 | live 31/65  Rs 2,83,326 | last18 53/130  Rs 1,28,13,991 | first18   Rs 25,88,253 | cost Rs 1,42,99,346 | b/w [0, 0] L18 [0, 0] | drop W0 L0 new W0 L0
+A search in/out [drop at most one] 3w built fi all  91/215  Rs 1,13,62,44,980 | live 27/55  Rs 2,84,723 | last18 46/113  Rs 1,33,96,390 | first18   Rs 82,65,537 | cost Rs 1,94,83,142 | b/w [21, 9] L18 [7, 5] | drop W28 L26 new W10 L2
+A search in/out [any, big days left out of the all  52/124     Rs 3,85,85,642 | live 14/30  Rs 2,49,987 | last18 23/ 60    Rs 19,38,450 | first18   Rs 19,32,935 | cost   Rs 84,14,110 | b/w [19, 17] L18 [6, 12] | drop W91 L74 new W21 L11
+3w 239 s
+A search in/out [any] 4w built first18         all  92/210  Rs 1,34,38,47,105 | live 29/52  Rs 1,27,336 | last18 47/108    Rs 69,85,522 | first18 Rs 1,86,39,133 | cost Rs 2,07,05,230 | b/w [15, 14] L18 [3, 9] | drop W37 L32 new W13 L9
+A search in/out+order 4w built first18         all  92/210  Rs 1,34,38,47,105 | live 29/52  Rs 1,27,336 | last18 47/108    Rs 69,85,522 | first18 Rs 1,86,39,133 | cost Rs 2,07,05,230 | b/w [15, 14] L18 [3, 9] | drop W37 L32 new W13 L9
+A search order-only 4w built first18           all 115/257    Rs 33,91,32,844 | live 31/65  Rs 2,83,326 | last18 53/130  Rs 1,28,13,991 | first18   Rs 25,88,253 | cost Rs 1,42,99,346 | b/w [0, 0] L18 [0, 0] | drop W0 L0 new W0 L0
+A search in/out [drop at most one] 4w built fi all  97/222  Rs 1,53,54,74,180 | live 28/55  Rs 2,11,556 | last18 49/116  Rs 1,16,31,055 | first18 Rs 1,28,52,160 | cost Rs 2,01,91,111 | b/w [20, 10] L18 [6, 6] | drop W27 L22 new W10 L4
+A search in/out [any, big days left out of the all  88/195    Rs 43,32,51,309 | live 28/51  Rs 1,14,713 | last18 44/ 98    Rs 29,34,939 | first18 Rs 1,44,37,299 | cost Rs 1,79,40,580 | b/w [15, 17] L18 [4, 11] | drop W51 L40 new W16 L13
+4w 381 s
+A search in/out [any] 6w built first18         all  79/200 Rs 12,42,50,09,924 | live 25/49  Rs 2,49,071 | last18 41/105  Rs 2,33,05,017 | first18 Rs 5,20,31,746 | cost Rs 2,64,85,044 | b/w [24, 10] L18 [9, 7] | drop W38 L43 new W17 L7
+A search in/out+order 6w built first18         all  79/200 Rs 12,42,50,09,924 | live 25/49  Rs 2,49,071 | last18 41/105  Rs 2,33,05,017 | first18 Rs 5,20,31,746 | cost Rs 2,64,85,044 | b/w [24, 10] L18 [9, 7] | drop W38 L43 new W17 L7
+A search order-only 6w built first18           all 115/257    Rs 33,91,32,844 | live 31/65  Rs 2,83,326 | last18 53/130  Rs 1,28,13,991 | first18   Rs 25,88,253 | cost Rs 1,42,99,346 | b/w [0, 0] L18 [0, 0] | drop W0 L0 new W0 L0

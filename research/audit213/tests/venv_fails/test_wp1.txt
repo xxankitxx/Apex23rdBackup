@@ -1,0 +1,10 @@
+interpreter D:\ApexOptions\.venv numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py
+.........X....E                                                          [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_engineio_messages_dispatched_in_order_on_the_read_thread _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\a2e697cbec5e47bbaeda77b6ffe07b00\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\a2e697cbec5e47bbaeda77b6ffe07b00\comparison.json, D:\ApexOptions\data\shadow24_9488\2026-12-28\a2e697cbec5e47bbaeda77b6ffe07b00\worker_error.txt
+---------------------------- Captured stdout call -----------------------------
+2026-12-28 03:40:54 FEED engineio: messages dispatched in the read loop, in order (D-106)
+=========================== short test summary info ===========================
+ERROR tests/test_wp1.py::test_engineio_messages_dispatched_in_order_on_the_read_thread
+13 passed, 1 xpassed, 1 error in 13.23s

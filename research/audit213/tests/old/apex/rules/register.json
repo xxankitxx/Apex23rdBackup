@@ -1,0 +1,584 @@
+{
+ "about": "Apex Conductor rule register (docs/28 §6, docs/31). Every rule is frozen on its date: test days are the trading days AFTER first_test_day - 1, never earlier. A rule is never edited; a change is a new rule with a new id and a new date. Evidence of the freeze date: the git commit that added the rule. Entry conditions are evaluated at the TRIGGER second (the last completed virtual second before the trigger, docs/28 §16a) on data that had ARRIVED by then (recv_ns), never on exchange time.",
+ "definitions": {
+  "expiry_day": "the nearest weekly Nifty expiry is today (the engine's dte0 / D.dte0).",
+  "normal_day": "not an expiry_day.",
+  "trade_direction": "d = +1 for a call (CE), -1 for a put (PE).",
+  "spot_1hz": "the engine's trusted in-session 1-Hz Nifty spot (engine_main spot_hist feed: in session, spot age <= SPOT_STALE_S, the D-132 guard applied).",
+  "ER60": "trend efficiency of the last 60 minutes: m_k = the last spot_1hz sample at or before t - 60*k seconds, k = 0..60; ER60 = |m_0 - m_60| / sum_{k=1..60} |m_{k-1} - m_k|; DIR60 = sign(m_0 - m_60). Undefined (rule blocks the entry) if any m_k has no sample within 5 s before its mark, if the sum is 0, or before 10:15:00.",
+  "BREADTH_DIR": "share of heavyweight index weight moving with the trade: for each of the domino's heavyweight stocks i (universe weight w_i = wn > 0, ltp > 0 now and 300 s ago), c_i = ltp_i(t) / ltp_i(t - 300 s) - 1; BREADTH_DIR = sum of w_i with sign(c_i) = d divided by sum of w_i over stocks with a finite c_i (c_i = 0 counts in the denominator only). Undefined (rule blocks the entry) with fewer than 2 stocks or a zero denominator.",
+  "family": "assigned per trade from what the trade carries (docs/28 §16a): ep_type, with council trades split by their signal prefix into COUNCIL-EXP / COUNCIL-NORM, x day type."
+ },
+ "rules": [
+  {
+   "id": "R-001",
+   "name": "Spot retest on expiry days: entries end 11:30",
+   "kind": "entry",
+   "family": "SPOT-RETEST x expiry_day",
+   "condition": "on an expiry_day, no entry with a trigger time at or after 11:30:00 (spot_expiry_end = (11, 30)).",
+   "restricted_book": "spot_dc12_t12_1130",
+   "free_book": "spot_dc12_t12",
+   "frozen": "2026-10-21",
+   "first_test_day": "2026-10-21",
+   "source": "existing variant (config.py, D-131 / council m28 'R3'), first live day 21 Oct; seeded per B14 with its original date, not re-dated",
+   "reason": "config.py: m28 'R3': expiry day entries end 11:30"
+  },
+  {
+   "id": "R-002",
+   "name": "Normal days: trend followers only after a trending last hour",
+   "kind": "entry",
+   "family": "SPOT-BREAKOUT, SPOT-RETEST, SPOT-RETEST-FILL, SPOT-PULLBACK, ORB, the domino types (CO-FIRST, FORMING, BASKET-LED, FUTURES-LED), FOLLOW, COUNCIL-NORM; each x normal_day",
+   "condition": "on a normal_day, enter only if ER60 >= 0.35 and DIR60 = d at the trigger second; otherwise (including before 10:15 and whenever ER60 is undefined) no entry.",
+   "restricted_book": "each family's representative with this condition added (spot_dc12_t12, spot_dc12_t12_first, spot_pb45, spot_orb45, m1.5_s0.4, gap3_s0.4, fade_switch, c20_9x)",
+   "free_book": "the same representative without it",
+   "frozen": "2026-11-07",
+   "first_test_day": "2026-11-09",
+   "source": "hand-written (docs/28 §13 stage 4); 0.35 is the regime's own DIRECTIONAL efficiency threshold (regime.py), used unchanged",
+   "reason": "a trend-following entry on a normal day needs a trend behind it"
+  },
+  {
+   "id": "R-003",
+   "name": "Breakout and impulse families only with breadth >= 60 %",
+   "kind": "entry",
+   "family": "SPOT-BREAKOUT, ORB, SPOT-PULLBACK (the 45-min impulse), the domino types (CO-FIRST, FORMING, BASKET-LED, FUTURES-LED); both day types",
+   "condition": "enter only if BREADTH_DIR >= 0.60 at the trigger second; otherwise (including undefined) no entry.",
+   "restricted_book": "each family's representative with this condition added (spot_dc12_t12_first, spot_orb45, spot_pb45, m1.5_s0.4, gap3_s0.4)",
+   "free_book": "the same representative without it",
+   "frozen": "2026-11-07",
+   "first_test_day": "2026-11-09",
+   "source": "hand-written (docs/28 §13 stage 4); 60 % is the regime's own DIRECTIONAL breadth threshold (regime.py), measured here in the TRADE's direction rather than the futures' 5-min direction",
+   "reason": "a breakout the big stocks do not join is a futures-only move"
+  },
+  {
+   "id": "R-004",
+   "name": "Council books on normal days: mornings only",
+   "kind": "entry",
+   "family": "COUNCIL-NORM x normal_day",
+   "condition": "on a normal_day, no council entry with a trigger time at or after 12:00:00.",
+   "restricted_book": "c20_9x with this condition added (representative; reported for every council book)",
+   "free_book": "c20_9x",
+   "frozen": "2026-11-07",
+   "first_test_day": "2026-11-09",
+   "source": "hand-written (docs/28 §13 stage 4)",
+   "reason": "council normal-day signals are cleanest while the morning trend is forming"
+  },
+  {
+   "id": "R-005",
+   "name": "Long-hold families: no entry in the last 45 minutes",
+   "kind": "entry",
+   "family": "families whose MEDIAN hold on the live record 19 Oct - 6 Nov exceeds 15 min, fixed today: ORB only (median 24.9 min, 14 trades). Not included, on the same numbers: SPOT-PULLBACK 14.0 min, COUNCIL-NORM 11.7 min, COUNCIL-EXP 7.6 min, all others under 5 min",
+   "condition": "no entry with a trigger time at or after 14:30:00 (LAST_ENTRY 15:15 minus 45 min); both day types.",
+   "restricted_book": "spot_orb45 with this condition added",
+   "free_book": "spot_orb45",
+   "frozen": "2026-11-07",
+   "first_test_day": "2026-11-09",
+   "source": "hand-written (docs/28 §13 stage 4); membership measured from hold times only (no win / loss used), frozen now",
+   "reason": "a trade that needs 15+ minutes has no room after 14:30 before the flatten",
+   "note": "close to empty on the record so far: the ORB book made no entry after 14:30 between 19 Oct and 6 Nov"
+  },
+  {
+   "id": "R-006",
+   "name": "Spot dual: no trend entry in range mode",
+   "kind": "entry",
+   "family": "spot dual",
+   "condition": "as coded in the variant: range_gate=True (no entry while the day state is in range mode)",
+   "restricted_book": "spot_dual_rg",
+   "free_book": "spot_dual",
+   "frozen": "2026-10-22",
+   "first_test_day": "2026-10-23",
+   "source": "existing variant, seeded per B14 (config.py, 22 Oct)",
+   "reason": "see config.py VARIANTS['spot_dual_rg'] comment"
+  },
+  {
+   "id": "R-007",
+   "name": "Pullback: no impulse measured across a data gap",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: pb_gap_block_s=120 (no pullback entry if the last 45 min had a data gap >= 120 s)",
+   "restricted_book": "t28_gap",
+   "free_book": "lvl_trail_re",
+   "frozen": "2026-10-28",
+   "first_test_day": "2026-10-29",
+   "source": "existing variant, seeded per B14 (config.py, 28 Oct evening review)",
+   "reason": "config.py: '01: no pullback measured across a data gap'"
+  },
+  {
+   "id": "R-008",
+   "name": "Pullback: the impulse must take >= 20 min",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: pb_min_impulse_s=1200",
+   "restricted_book": "t28_dur20",
+   "free_book": "lvl_trail_re",
+   "frozen": "2026-10-28",
+   "first_test_day": "2026-10-29",
+   "source": "existing variant, seeded per B14 (config.py, 28 Oct evening review)",
+   "reason": "config.py: '05: impulse must take >= 20 min'"
+  },
+  {
+   "id": "R-009",
+   "name": "Domino m2.0_s0.5: trend filter",
+   "kind": "entry",
+   "family": "domino",
+   "condition": "as coded in the variant: trend=True",
+   "restricted_book": "m2.0_s0.5_trend",
+   "free_book": "m2.0_s0.5",
+   "frozen": "2026-10-19",
+   "first_test_day": "2026-10-21",
+   "source": "existing variant, seeded per B14 (config.py D-114, 19 Oct afternoon)",
+   "reason": "see config.py D-114 comment"
+  },
+  {
+   "id": "R-010",
+   "name": "Domino m2.0_s0.5: no volume term",
+   "kind": "entry",
+   "family": "domino",
+   "condition": "as coded in the variant: novol=True",
+   "restricted_book": "m2.0_s0.5_novol",
+   "free_book": "m2.0_s0.5",
+   "frozen": "2026-10-19",
+   "first_test_day": "2026-10-19",
+   "source": "existing variant, seeded per B14 (config.py, 19 Oct)",
+   "reason": "see config.py comment at VARIANTS['m2.0_s0.5_novol']"
+  },
+  {
+   "id": "R-011",
+   "name": "Spot dual levels: edge gate",
+   "kind": "entry",
+   "family": "spot dual",
+   "condition": "as coded in the variant: gt_min=EDGE_GT_MIN",
+   "restricted_book": "edge_gate_only",
+   "free_book": "spot_dual_lvl",
+   "frozen": "2026-10-27",
+   "first_test_day": "2026-10-28",
+   "source": "existing variant, seeded per B14 (config.py, 27 Oct)",
+   "reason": "see config.py comment at VARIANTS['edge_gate_only']"
+  },
+  {
+   "id": "R-012",
+   "name": "Pullback (gap book): skip if the contract's IV fell >= 2 % in 15 min",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: iv_fall_rel15=-2.0",
+   "restricted_book": "t28_ivfall",
+   "free_book": "t28_gap",
+   "frozen": "2026-10-28",
+   "first_test_day": "2026-10-29",
+   "source": "existing variant, seeded per B14 (config.py, 28 Oct night, round 2)",
+   "reason": "config.py: 'R2-03'"
+  },
+  {
+   "id": "R-013",
+   "name": "Pullback (gap book): skip a late chase into a bid pile",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: skip_bid_pile=True, bid_pile_lookback_s=30, bid_pile_max=0.007",
+   "restricted_book": "t28_bidpile",
+   "free_book": "t28_gap",
+   "frozen": "2026-10-28",
+   "first_test_day": "2026-10-29",
+   "source": "existing variant, seeded per B14 (config.py, 28 Oct night, round 2)",
+   "reason": "config.py: 'R2-06: late chase'"
+  },
+  {
+   "id": "R-014",
+   "name": "Pullback (gap book): veto when the pullback did not cheapen the option",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: entry_hi5_veto_pct=2.0",
+   "restricted_book": "t28_nohigh",
+   "free_book": "t28_gap",
+   "frozen": "2026-10-29",
+   "first_test_day": "2026-10-30",
+   "source": "existing variant, seeded per B14 (config.py, 29 Oct night, round 3)",
+   "reason": "config.py: 'R3-01'"
+  },
+  {
+   "id": "R-015",
+   "name": "Pullback (gap book): +10 % needs more than the 15-min range",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: req_move_veto=True, req_move_k=1.0",
+   "restricted_book": "t28_req",
+   "free_book": "t28_gap",
+   "frozen": "2026-10-29",
+   "first_test_day": "2026-10-30",
+   "source": "existing variant, seeded per B14 (config.py, 29 Oct night, round 3)",
+   "reason": "config.py: 'R3-03 / PCE 11.3'"
+  },
+  {
+   "id": "R-016",
+   "name": "Pullback (gap book): both R-014 and R-015",
+   "kind": "entry",
+   "family": "SPOT-PULLBACK",
+   "condition": "as coded in the variant: entry_hi5_veto_pct=2.0, req_move_veto=True, req_move_k=1.0",
+   "restricted_book": "t28_cheap",
+   "free_book": "t28_gap",
+   "frozen": "2026-10-29",
+   "first_test_day": "2026-10-30",
+   "source": "existing variant, seeded per B14 (config.py, 29 Oct night, round 3)",
+   "reason": "config.py: 'both'"
+  },
+  {
+   "id": "R-017",
+   "name": "Council: c20_9x + stale-impulse pullback veto (normal days, 660 s)",
+   "kind": "entry",
+   "family": "COUNCIL",
+   "condition": "as coded in the variant: council='c20_9s' (docs/22)",
+   "restricted_book": "c20_9s",
+   "free_book": "c20_9x",
+   "frozen": "2026-11-03",
+   "first_test_day": "2026-11-04",
+   "source": "existing variant, seeded per B14 (config.py, 1-3 Nov)",
+   "reason": "config.py: 3 Nov night (owner)"
+  },
+  {
+   "id": "R-018",
+   "name": "Council: c20_9x + IV-rich and OI-wall entry vetoes",
+   "kind": "entry",
+   "family": "COUNCIL",
+   "condition": "as coded in the variant: council='c20_9y' (docs/23)",
+   "restricted_book": "c20_9y",
+   "free_book": "c20_9x",
+   "frozen": "2026-11-04",
+   "first_test_day": "2026-11-05",
+   "source": "existing variant, seeded per B14 (config.py D-148, 3-4 Nov)",
+   "reason": "config.py: 4 Nov night (owner), panel C12"
+  },
+  {
+   "id": "R-019",
+   "name": "BOOK:c20_9y: agree_same >= 7",
+   "kind": "entry",
+   "family": "BOOK:c20_9y",
+   "factor": "agree_same",
+   "op": ">=",
+   "line": 7.0,
+   "condition": "enter only if weather_trig.agree_same >= 7 at the trigger second (docs/27, apex/engine/weather.py); a missing value blocks the entry",
+   "restricted_book": "c20_9y family vote (SHADOW: not in the pool, logged only)",
+   "free_book": "c20_9y",
+   "frozen": "2026-11-09",
+   "first_test_day": "2026-11-09",
+   "source": "10-agent rule team, 8-9 Nov (found by searching the past; pre-registered, shadow; frozen before the 9 Nov open)",
+   "reason": "rule team 9 Nov (data/replay/batch/v3_cards_2026-11-08/team/TEAM_REPORT.md): 12 of 12 trades with one earlier council sibling silent lost on the 14 replayed days (1 on the held-out days); full-width shuffle test does not beat luck, so it is frozen here as a pre-registered hypothesis and judged on live days only",
+   "shadow": true
+  },
+  {
+   "id": "R-020",
+   "name": "BOOK:c20_9s: agree_same >= 6",
+   "kind": "entry",
+   "family": "BOOK:c20_9s",
+   "factor": "agree_same",
+   "op": ">=",
+   "line": 6.0,
+   "condition": "enter only if weather_trig.agree_same >= 6 at the trigger second (docs/27, apex/engine/weather.py); a missing value blocks the entry",
+   "restricted_book": "c20_9s family vote (SHADOW: not in the pool, logged only)",
+   "free_book": "c20_9s",
+   "frozen": "2026-11-09",
+   "first_test_day": "2026-11-09",
+   "source": "10-agent rule team, 8-9 Nov (found by searching the past; pre-registered, shadow; frozen before the 9 Nov open)",
+   "reason": "rule team 9 Nov (data/replay/batch/v3_cards_2026-11-08/team/TEAM_REPORT.md): 10 of 10 such trades lost on the 10 discovery days, 2 of 2 on the held-out days; shares 8 triggers with c20_9y; full-width shuffle test does not beat luck, so it is frozen here as a pre-registered hypothesis and judged on live days only",
+   "shadow": true
+  },
+  {
+   "id": "R-021",
+   "name": "c20 siblings: normal days only",
+   "kind": "entry",
+   "family": "BOOK:c20_9s, c20_9v, c20_9x, c20_9t",
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": ">=",
+      "line": 0.5
+     }
+    ]
+   ],
+   "condition": "no entry on an expiry day (weather_trig.expiry_day true at the trigger second). On an expiry day these four books are c20_9y WITHOUT its IV-rich veto, so in the pool they re-took the trades the leader had refused.",
+   "restricted_book": "c20_9s / c20_9v / c20_9x / c20_9t as pool members from 17 Nov",
+   "free_book": "the same books unrestricted (the pool until 16 Nov)",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov, agent a08 (docs/65); a structural fault of the pool, read from the books' code, then measured",
+   "reason": "13 discovery sessions: on the 4 expiry days the account copied 11 trades from a sibling while c20_9y was flat: 8 losers, 3 winners, sum -109.6 %; without them the account is +125.7 % (3 expiry days better, 0 worse). On normal days the siblings add 7 trades, 5 winners, +41.1 %, so they stay there. In-sample; no sealed session is an expiry day."
+  },
+  {
+   "id": "R-022",
+   "name": "idle-time filler: futures on the trade's side of VWAP",
+   "kind": "entry",
+   "family": "BOOK:lvl_trail_re (the t28 / lvl family)",
+   "allow_all": [
+    {
+     "factor": "vwap_side_with",
+     "op": ">=",
+     "line": 0.5
+    }
+   ],
+   "condition": "enter only if weather_trig.vwap_side_with is true at the trigger second (the futures are above the session VWAP for a call, below it for a put); a missing value blocks the entry.",
+   "restricted_book": "lvl_trail_re as the pool's tier-2 filler from 17 Nov",
+   "free_book": "lvl_trail_re",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov, agent a10 and the main session (docs/65)",
+   "reason": "13 discovery sessions, lvl_trail_re's own trades: on the VWAP side 63 trades, mean +5.0 %, 57 % winners, on all 13 days; on the other side 37 trades, mean +0.7 %, 46 % winners. As the filler behind the main family with take-over: account +1,509.7 % against +935.5 %, better on 12 days, worse on 1; the same result for t28_dur20 and t28_gap in its place, so it does not rest on the choice of variant. Still positive when the filler is bought at the ask and sold at the bid. In-sample; the six sealed sessions decide."
+  },
+  {
+   "id": "R-023",
+   "name": "guard: room to the nearest level, normal days",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": "<",
+      "line": 0.5
+     },
+     {
+      "factor": "room_lvl_x",
+      "op": "<",
+      "line": 0.6
+     }
+    ]
+   ],
+   "condition": "on a normal day, no entry when the nearer of the day's extreme ahead and the next floor pivot ahead is closer than 0.6 of the index move the option needs for +10 % (room_lvl_x, worked out by rules.derived from premium, delta, dist_hi / dist_lo, piv_next_ahead). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g1",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a03",
+   "reason": "13 discovery sessions, c20_9y: blocks 9 of 88 trades on 6 days, 8 losers, 1 winner, sum -74.5 %, shuffle p 0.012; account +49.5 %, better on 5 days, worse on 2. The day's-extreme half keeps its sign on four earlier years of the 1-minute pattern; the pivot half does not. Found among 293 conditions."
+  },
+  {
+   "id": "R-024",
+   "name": "guard: room to the day's extreme, every day",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "room_ext_x",
+      "op": "<",
+      "line": 0.5
+     }
+    ]
+   ],
+   "condition": "no entry when the day's own high (for a call) or low (for a put) ahead of the trade is closer than half the index move the option needs for +10 % (room_ext_x). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g2",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a03",
+   "reason": "13 discovery sessions, c20_9y: blocks 11 of 88 on 4 days, 7 losers, 4 winners, sum -63.2 %, shuffle p 0.001; account +147 %, of which +121 is one day (19 Oct). Ten of the eleven are expiry-day breakouts bought at the day's extreme; no sealed session is an expiry day. Found among 348 conditions.",
+   "caution": "the replay's verdict is not the live verdict: on the c20 family's matched trades of 9 to 13 Nov the live record refuses 8 and the replay refuses 1 of those (docs/65 section 2c). Shadow only, whatever a replay says."
+  },
+  {
+   "id": "R-025",
+   "name": "guard: no put after VIX fell",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "delta",
+      "op": "<",
+      "line": 0.0
+     },
+     {
+      "factor": "vix_chg5",
+      "op": "<",
+      "line": -0.0199
+     }
+    ]
+   ],
+   "condition": "no PUT (photograph delta below zero) when India VIX fell 0.02 or more over the last five minutes (vix_chg5 <= -0.02). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g3",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a06",
+   "reason": "13 discovery sessions, c20_9y: blocks 20 of 88 on 10 days, 16 losers, 4 winners, sum -131.5 %, shuffle p 0.001; account +253.5 %, better on 9 days, worse on 3. But 16 of 2,051 volatility conditions clear the same bar and shuffled data give 17.4: in-sample it cannot be told from the best of a chance search."
+  },
+  {
+   "id": "R-026",
+   "name": "guard: the option's own premium has been quiet",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "prem_rv5",
+      "op": "<",
+      "line": 1.3401
+     }
+    ]
+   ],
+   "condition": "no entry when the standard deviation of the premium's 10-second changes over the last five minutes is 1.34 % or less (prem_rv5 <= 1.34). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g4",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a01",
+   "reason": "13 discovery sessions, c20_9y: blocks 22 of 88 on 8 days, 17 losers, 5 winners, sum -102 %, shuffle p 0.006; account +87.6 %, better on 6 days, worse on 2; it would have refused the 16 Nov loser (1.25). Every blocked trade is on a normal day. From a blind grid of 856 cuts where shuffled data give a median of 5 such vetoes and the real data gave 4."
+  },
+  {
+   "id": "R-027",
+   "name": "guard: the regime filter is unsure, normal days",
+   "kind": "entry",
+   "family": "ACCOUNT: main family",
+   "shadow": true,
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": "<",
+      "line": 0.5
+     },
+     {
+      "factor": "hmm_p",
+      "op": "<",
+      "line": 0.8
+     }
+    ]
+   ],
+   "condition": "on a normal day, no entry when the hidden-regime filter's confidence in its current state is under 0.8 (hmm_p < 0.8). An unknown item never blocks.",
+   "restricted_book": "the live pool's main family (tier 1), as the shadow account named below: conductor_g5",
+   "free_book": "the live account",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen at 17:40 on 16 Nov, before any sealed session had been seen; agent a02",
+   "reason": "13 discovery sessions, c20_9y: blocks 12 of 88 on 7 days, 9 losers, 3 winners, sum -50.6 %, shuffle p 0.030; account +20.5 %, better on 6 days, worse on 1; it would have refused the 16 Nov loser (0.60). All of the effect is the six losers of 11 to 16 Nov. Found among 1,162 conditions where noise clears the same bar 6.9 times.",
+   "withdrawn": "2026-11-16: withdrawn before any test day (docs/65 section 2c). hmm_p is built from 60-second bars that start when the engine starts, so live and replay give the same verdict on only 67 % of matched trades of 9 to 13 Nov; the account conductor_g5 was removed."
+  },
+  {
+   "id": "R-028",
+   "name": "shadow filler: quiet retest in the contract's last two sessions",
+   "kind": "entry",
+   "family": "BOOK:spot_dc12_t12 (the spot breakout-retest family)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "rv_ratio",
+     "op": "<",
+     "line": 1.0
+    }
+   ],
+   "block_any": [
+    [
+     {
+      "factor": "expiry_day",
+      "op": "<",
+      "line": 0.5
+     },
+     {
+      "factor": "day_before_expiry",
+      "op": "<",
+      "line": 0.5
+     }
+    ]
+   ],
+   "condition": "enter only when the last minute's realised volatility is below the last fifteen minutes' (rv_ratio < 1: a quiet retest; a missing value refuses), and only on an expiry day or the session before one.",
+   "restricted_book": "spot_dc12_t12 as a second filler (tier 2) of the shadow account conductor_f1",
+   "free_book": "spot_dc12_t12",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a11",
+   "reason": "13 discovery sessions, the book's own trades: quiet retests 142 trades, 46 % winners, +320 %; the others 118 trades, 32 % winners, -49 % (shuffle p 0.003, holds in both halves). In the last two sessions of the contract: 84 trades, 55 % winners. Behind the new pool with take-over: account +88.9 %, better on 5 days, worse on 2; 39 trades, 18 winners. The account gain cannot be told from zero on 13 days, and its recorded fills are 0.5 % better than the ask. Shadow.",
+   "caution": "the replay's verdict is not the live verdict: rv_ratio puts 19 % of matched trades of 9 to 13 Nov on the other side of a cut at its median (docs/65 section 2c). Shadow only, whatever a replay says."
+  },
+  {
+   "id": "R-029",
+   "name": "shadow filler: only when the account has been idle 30 minutes",
+   "kind": "entry",
+   "family": "BOOK:orbfade (the opening-range fade)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "acct_idle_min",
+     "op": ">=",
+     "line": 30.0
+    }
+   ],
+   "condition": "enter only when the account has held nothing for 30 minutes or more (acct_idle_min: minutes since the account's last exit, or since 09:15 when it has not traded today).",
+   "restricted_book": "orbfade as a second filler (tier 2) of the shadow account conductor_f2",
+   "free_book": "orbfade",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a13",
+   "reason": "13 discovery sessions: 2 trades taken behind the new pool, both winners (+4.2 % on 4 Nov, +45.1 % on 16 Nov), account +50.8 %. Two trades are no evidence; the book trades once a day at most. Two years of history say the opening-range fade pays only for breaks between 10:45 and 11:45, which this book does not trade. Shadow."
+  },
+  {
+   "id": "R-030",
+   "name": "shadow filler: the 30-second fade only while range mode is on",
+   "kind": "entry",
+   "family": "BOOK:n02_ctl_mr (plain mean reversion)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "range_on",
+     "op": ">=",
+     "line": 0.5
+    }
+   ],
+   "condition": "enter only while the day's range mode is on (range_on: a day leg of 100 points or more with 61.8 % of it given back, off again at a new session extreme; apex/engine/daystate.py). A missing value refuses.",
+   "restricted_book": "n02_ctl_mr as a second filler (tier 2) of the shadow account conductor_f4",
+   "free_book": "n02_ctl_mr",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a14",
+   "reason": "13 discovery sessions: behind the new pool with take-over, account +259 %, better on 7 days, worse on 3, but +212 of it is one day (19 Oct); 224 trades, 127 winners. The book's fills are at the last traded price: bought at the ask and sold at the bid its 980 trades fall from +175 % to +44 %, and to -70 % after charges. 472 earlier sessions do not confirm it (range mode on: -0.27 futures points a trade). The best of 880 scenario cells. Shadow.",
+   "caution": "the replay's verdict is not the live verdict: range_on agrees on 87 % of matched trades of 9 to 13 Nov (docs/65 section 2c). Shadow only, whatever a replay says."
+  },
+  {
+   "id": "R-031",
+   "name": "shadow filler: the relaxation fade only after 13:30",
+   "kind": "entry",
+   "family": "BOOK:n02_relax (transient-impact relaxation)",
+   "shadow": true,
+   "allow_all": [
+    {
+     "factor": "mins_open",
+     "op": ">=",
+     "line": 255.0
+    }
+   ],
+   "condition": "enter only from 13:30 on (mins_open >= 255). A missing value refuses.",
+   "restricted_book": "n02_relax as a second filler (tier 2) of the shadow account conductor_f6",
+   "free_book": "n02_relax",
+   "frozen": "2026-11-16",
+   "first_test_day": "2026-11-17",
+   "source": "20-agent investigation of 16 Nov (docs/65): frozen on 16 Nov before any sealed session had been seen; agent a14",
+   "reason": "13 discovery sessions: behind the new pool with take-over, account +146.7 %, better on 8 days, worse on 3; 49 trades, 33 winners; two expiry-day afternoons (27 Oct, 9 Nov) carry +147 of it. The book as a whole loses (-37 % on 252 trades, -101 % at the quotes): a losing book rescued by a clock cut. Shadow."
+  },
+  {
+   "id": "R-032",
+   "name": "Live guard: veto counter-expansion trap entries on normal days",
+   "kind": "entry",
+   "family": "ALL x normal_day",
+   "block_any": [
+    [
+     {
+      "factor": "breadth_dir",
+      "op": "<",
+      "line": 0.35
+     },
+     {
+      "factor": "fmv300",
+      "op": "<",
+      "line": -15.0
+     }
+    ]
+   ],
+   "condition": "on a normal day, veto any entry where breadth_dir < 0.35 and 5-minute forward velocity fmv300 < -15.0 (market in active opposite expansion flush).",
+   "restricted_book": "adv_expand with this guard condition added",
+   "free_book": "the same representative without it",
+   "frozen": "2026-11-22",
+   "first_test_day": "2026-11-23",
+   "source": "100-agent council (DOC 85/86): eliminates counter-trend entrapment",
+   "reason": "Prevents buying into an opposite-direction explosive move."
+  }
+ ]
+}

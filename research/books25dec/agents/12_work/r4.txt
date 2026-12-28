@@ -1,0 +1,12 @@
+== Pullback+bracket live book trades 99 days 34 record mean 3.01, copy 2.86, same side 98%
+  bid    changed   24 gain   -27.0 (odd -15.4, even -11.7) at bid -22.7 | stop became winner 0, winner became loser 1 | deeper by >1: 8 better by >1: 1 worst -16.4 vs -13.1
+  two    changed   36 gain    -7.5 (odd +9.8, even -17.4) at bid -7.8 | stop became winner 1, winner became loser 0 | deeper by >1: 11 better by >1: 2 worst -14.9 vs -13.1
+  three  changed   35 gain   -20.4 (odd +7.7, even -28.1) at bid -20.1 | stop became winner 1, winner became loser 0 | deeper by >1: 13 better by >1: 2 worst -16.4 vs -13.1
+== Pullback+bracket with sisters trades 427 days 39 record mean 0.13, copy 0.15, same side 99%
+  bid    changed  105 gain   -14.0 (odd -2.9, even -11.1) at bid -15.9 | stop became winner 2, winner became loser 1 | deeper by >1: 23 better by >1: 11 worst -16.4 vs -14.2
+  two    changed  208 gain   +17.5 (odd +16.9, even +0.6) at bid +10.2 | stop became winner 5, winner became loser 0 | deeper by >1: 43 better by >1: 17 worst -19.9 vs -14.2
+  three  changed  214 gain   +52.1 (odd +16.2, even +35.9) at bid +47.6 | stop became winner 8, winner became loser 0 | deeper by >1: 56 better by >1: 16 worst -20.5 vs -14.2
+== ft_prem10 live book trades 1272 days 42 record mean -0.23, copy -0.21, same side 97%
+  bid    changed  284 gain   -36.3 (odd -17.3, even -19.0) at bid -41.8 | stop became winner 1, winner became loser 0 | deeper by >1: 39 better by >1: 17 worst -17.0 vs -17.0
+  two    changed  570 gain  -129.2 (odd -51.7, even -77.6) at bid -142.0 | stop became winner 4, winner became loser 0 | deeper by >1: 103 better by >1: 34 worst -20.6 vs -17.0
+  three  changed  580 gain  -134.2 (odd -44.6, even -89.6) at bid -144.6 | stop became winner 12, winner became loser 0 | deeper by >1: 163 better by >1: 38 worst -22.6 vs -17.0

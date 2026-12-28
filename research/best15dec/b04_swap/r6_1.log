@@ -1,0 +1,37 @@
+tp8_cheap100                       L 75/233 (-4) x0.118 f18 x0.61 l18 x0.19 live x0.36 costs x0.75 nobig x0.78 fall -39 big 31/44 ref [1, 0, 0] days [2, 3, 31] ----
+tp12_cheap100                      L 75/233 (-4) x0.408 f18 x0.94 l18 x0.43 live x0.63 costs x0.86 nobig x1.75 fall -39 big 31/44 ref [1, 0, 0] days [2, 3, 31] ----
+futx10_cheap100                    L 81/225 (+2) x0.268 f18 x0.25 l18 x1.05 live x1.00 costs x0.87 nobig x0.60 fall -47 big 41/44 ref [1, 0, 2] days [0, 3, 33] ----
+futx20_cheap100                    L 79/227 (+0) x1.000 f18 x1.00 l18 x1.00 live x1.00 costs x1.00 nobig x1.00 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] ----
+tpd5m3_dear200                     L 79/235 (+0) x0.286 f18 x0.54 l18 x0.52 live x0.93 costs x0.89 nobig x0.28 fall -43 big 39/44 ref [1, 2, 0] days [1, 6, 29] ----
+tpd5m5_dear200                     L 81/234 (+2) x0.341 f18 x0.53 l18 x0.65 live x1.00 costs x0.90 nobig x0.34 fall -44 big 39/44 ref [1, 3, 0] days [2, 5, 29] ----
+tpd10m3_dear200                    L 79/234 (+0) x0.524 f18 x0.71 l18 x0.74 live x1.01 costs x0.93 nobig x0.53 fall -41 big 40/44 ref [0, 2, 0] days [1, 5, 30] ----
+tpd3m3_dear200                     L 79/237 (+0) x0.172 f18 x0.50 l18 x0.35 live x0.89 costs x0.84 nobig x0.17 fall -48 big 39/44 ref [2, 2, 0] days [1, 7, 28] ----
+tp8_dear200                        L 82/233 (+3) x0.335 f18 x0.57 l18 x0.58 live x1.04 costs x0.90 nobig x0.34 fall -43 big 39/44 ref [1, 3, 0] days [2, 4, 30] ----
+tp12_dear200                       L 82/230 (+3) x0.508 f18 x0.65 l18 x0.78 live x1.06 costs x0.94 nobig x0.51 fall -42 big 39/44 ref [1, 2, 0] days [1, 3, 32] ----
+futx10_dear200                     L106/233 (+27) x0.118 f18 x0.83 l18 x0.14 live x0.92 costs x0.81 nobig x0.12 fall -48 big 41/44 ref [5, 2, 0] days [2, 8, 26] ----
+futx20_dear200                     L 94/229 (+15) x0.103 f18 x0.86 l18 x0.12 live x1.02 costs x0.81 nobig x0.10 fall -48 big 40/44 ref [2, 5, 0] days [2, 6, 28] ----
+tpd5m3_stretch100                  L 73/236 (-6) x0.588 f18 x0.74 l18 x0.79 live x0.88 costs x0.93 nobig x0.35 fall -46 big 39/44 ref [1, 4, 0] days [3, 4, 29] ----
+tpd5m5_stretch100                  L 77/235 (-2) x0.410 f18 x0.49 l18 x0.83 live x0.91 costs x0.90 nobig x0.24 fall -46 big 38/44 ref [2, 4, 0] days [2, 5, 29] ----
+tpd10m3_stretch100                 L 76/235 (-3) x0.382 f18 x0.81 l18 x0.47 live x0.85 costs x0.89 nobig x0.41 fall -46 big 36/44 ref [1, 3, 0] days [2, 5, 29] ----
+tpd3m3_stretch100                  L 72/239 (-7) x0.391 f18 x0.81 l18 x0.48 live x1.04 costs x0.88 nobig x0.30 fall -45 big 35/44 ref [1, 4, 0] days [5, 4, 27] ----
+tp8_stretch100                     L 79/238 (+0) x0.181 f18 x0.36 l18 x0.50 live x0.90 costs x0.83 nobig x0.14 fall -44 big 33/44 ref [2, 3, 0] days [3, 7, 26] ----
+tp12_stretch100                    L 78/229 (-1) x0.287 f18 x0.47 l18 x0.61 live x1.14 costs x0.87 nobig x0.20 fall -44 big 33/44 ref [1, 2, 0] days [2, 5, 29] ----
+futx10_stretch100                  L107/235 (+28) x0.139 f18 x0.65 l18 x0.21 live x0.96 costs x0.81 nobig x0.14 fall -39 big 40/44 ref [9, 4, 1] days [5, 7, 24] ----
+futx20_stretch100                  L 93/226 (+14) x0.119 f18 x0.66 l18 x0.18 live x1.11 costs x0.82 nobig x0.12 fall -45 big 41/44 ref [8, 6, 2] days [3, 5, 28] ----
+tpd5m3_stretch200                  L 76/229 (-3) x0.549 f18 x0.98 l18 x0.56 live x1.03 costs x0.94 nobig x0.55 fall -44 big 42/44 ref [1, 2, 0] days [1, 0, 35] ----
+tpd5m5_stretch200                  L 77/229 (-2) x0.577 f18 x0.97 l18 x0.59 live x1.05 costs x0.94 nobig x0.58 fall -44 big 42/44 ref [1, 2, 0] days [1, 0, 35] ----
+tpd10m3_stretch200                 L 76/229 (-3) x0.648 f18 x0.98 l18 x0.66 live x0.98 costs x0.95 nobig x0.65 fall -44 big 41/44 ref [1, 2, 0] days [1, 0, 35] ----
+tpd3m3_stretch200                  L 75/229 (-4) x0.487 f18 x0.87 l18 x0.56 live x1.25 costs x0.92 nobig x0.49 fall -44 big 40/44 ref [1, 2, 0] days [1, 0, 35] ----
+tp8_stretch200                     L 78/231 (-1) x0.319 f18 x0.73 l18 x0.43 live x0.97 costs x0.89 nobig x0.32 fall -44 big 39/44 ref [1, 1, 0] days [1, 2, 33] ----
+tp12_stretch200                    L 78/223 (-1) x0.229 f18 x0.70 l18 x0.32 live x1.04 costs x0.86 nobig x0.23 fall -44 big 39/44 ref [0, 1, 0] days [0, 1, 35] ----
+futx10_stretch200                  L 87/227 (+8) x0.359 f18 x0.80 l18 x0.45 live x1.07 costs x0.91 nobig x0.36 fall -44 big 43/44 ref [6, 1, 1] days [2, 2, 32] ----
+futx20_stretch200                  L 85/223 (+6) x0.226 f18 x0.82 l18 x0.28 live x1.05 costs x0.86 nobig x0.23 fall -45 big 42/44 ref [6, 4, 2] days [0, 3, 33] ----
+tpd5m3_against50                   L 77/229 (-2) x0.150 f18 x0.45 l18 x0.34 live x0.46 costs x0.81 nobig x0.23 fall -44 big 40/44 ref [1, 1, 0] days [1, 1, 34] ----
+tpd5m5_against50                   L 79/229 (+0) x0.145 f18 x0.43 l18 x0.34 live x0.47 costs x0.80 nobig x0.23 fall -44 big 40/44 ref [0, 1, 0] days [1, 1, 34] ----
+tpd10m3_against50                  L 79/228 (+0) x0.206 f18 x0.52 l18 x0.40 live x0.47 costs x0.85 nobig x0.26 fall -44 big 41/44 ref [0, 1, 0] days [0, 1, 35] ----
+tpd3m3_against50                   L 77/232 (-2) x0.058 f18 x0.29 l18 x0.20 live x0.36 costs x0.71 nobig x0.14 fall -40 big 37/44 ref [2, 0, 0] days [1, 3, 32] ----
+tp8_against50                      L 77/231 (-2) x0.073 f18 x0.35 l18 x0.20 live x0.35 costs x0.73 nobig x0.22 fall -40 big 34/44 ref [1, 0, 0] days [2, 2, 32] ----
+tp12_against50                     L 77/230 (-2) x0.233 f18 x0.79 l18 x0.29 live x0.50 costs x0.83 nobig x0.65 fall -39 big 35/44 ref [0, 0, 0] days [1, 1, 34] ----
+futx10_against50                   L 92/227 (+13) x0.153 f18 x0.29 l18 x0.53 live x0.86 costs x0.83 nobig x0.15 fall -59 big 43/44 ref [2, 1, 1] days [2, 8, 26] ----
+futx20_against50                   L 85/228 (+6) x0.547 f18 x0.72 l18 x0.76 live x1.00 costs x0.94 nobig x0.55 fall -44 big 43/44 ref [1, 2, 0] days [1, 4, 31] ----
+secs 31 of 36

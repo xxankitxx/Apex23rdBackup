@@ -1,0 +1,91 @@
+{
+  "18": {
+    "minutes": 164,
+    "steps": 93349,
+    "over300": 372,
+    "over1000": 2,
+    "max_ms": 1524.86
+  },
+  "21": {
+    "minutes": 164,
+    "steps": 93132,
+    "over300": 128,
+    "over1000": 0,
+    "max_ms": 796.7,
+    "phase_counts": {
+      "step:books": 59,
+      "step:one-hz": 57,
+      "step:pre-books": 4,
+      "publish": 5,
+      "step:pressure-gex": 3
+    },
+    "records": [
+      {
+        "mkt": "09:59:35.061",
+        "ms": 431.36,
+        "thread_cpu_ms": 421.88,
+        "photos": 19,
+        "reused": 18,
+        "feed_updates_during_tick": 93,
+        "torn_rows": 0,
+        "phases_ms": {
+          "step:books": 351.38,
+          "step:pre-books": 29.4,
+          "publish": 23.26,
+          "step:market": 12.16
+        },
+        "details_ms": {
+          "save books (trade)": 146.72,
+          "book:c20_8x": 83.34,
+          "conductor": 37.36,
+          "publish": 23.26,
+          "pred": 15.75
+        }
+      },
+      {
+        "mkt": "10:03:03.019",
+        "ms": 796.7,
+        "thread_cpu_ms": 750.0,
+        "photos": 0,
+        "reused": 0,
+        "feed_updates_during_tick": 148,
+        "torn_rows": 0,
+        "phases_ms": {
+          "step:books": 536.44,
+          "step:pre-books": 77.47,
+          "step:one-hz": 54.01,
+          "publish": 40.07
+        },
+        "details_ms": {
+          "save books (trade)": 425.42,
+          "conductor": 45.43,
+          "publish": 40.07,
+          "strike levels": 32.51,
+          "commentary": 29.66
+        }
+      },
+      {
+        "mkt": "10:28:25.019",
+        "ms": 691.81,
+        "thread_cpu_ms": 640.62,
+        "photos": 0,
+        "reused": 0,
+        "feed_updates_during_tick": 153,
+        "torn_rows": 0,
+        "phases_ms": {
+          "step:books": 544.19,
+          "publish": 107.12,
+          "step:pre-books": 14.83,
+          "step:market": 8.36
+        },
+        "details_ms": {
+          "save books (trade)": 363.23,
+          "publish": 107.12,
+          "conductor": 102.77,
+          "commentary": 24.56,
+          "voice": 8.71
+        }
+      }
+    ]
+  }
+}

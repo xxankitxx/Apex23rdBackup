@@ -1,0 +1,13 @@
+python D:\ApexOptions\.venv\Scripts\python.exe | base C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe | my pid 18116
+INIT wall 13.7 ms | process CPU 15.6 ms | thread CPU 15.6 ms
+mapping wnsm_0921d374 bytes 83886592 | worker Popen pid 10464
+FIRST HEARTBEAT after 5.51 s wall (the engine drops the comparison at 12 s)
+  [at first heartbeat] pid 10464 python.exe nice 16384 rss 4.1 MiB cpu 0.05 s exe D:\ApexOptions\.venv\Scripts\python.exe
+  [at first heartbeat] pid 7756 conhost.exe nice 16384 rss 7.7 MiB cpu 0.03 s exe C:\Windows\System32\conhost.exe
+  [at first heartbeat] pid 17932 python.exe nice 16384 rss 75.1 MiB cpu 5.11 s exe C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+files: ['shadow24_9487\\2026-12-28\\0e2b62c3ffbc42c1a589b6284a31059c\\comparison.html', 'shadow24_9487\\2026-12-28\\0e2b62c3ffbc42c1a589b6284a31059c\\comparison.json', 'shadow24_9487\\current.txt']
+worker tree suspended (it cannot see STOP)
+CLOSE wall 7.01 s | raised None | worker returncode 1
+  [still alive 1 s after close] pid 7756 conhost.exe nice 16384 rss 7.7 MiB cpu 0.03 s exe C:\Windows\System32\conhost.exe
+mapping released
+files: ['shadow24_9487\\2026-12-28\\0e2b62c3ffbc42c1a589b6284a31059c\\comparison.html', 'shadow24_9487\\2026-12-28\\0e2b62c3ffbc42c1a589b6284a31059c\\comparison.json', 'shadow24_9487\\current.txt']

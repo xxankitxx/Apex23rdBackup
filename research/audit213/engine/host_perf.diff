@@ -1,0 +1,95 @@
+--- research/ui30/build/before_mend_1720/apex/host_perf.py	2026-12-24 16:54:52.611197500 +0530
++++ apex/host_perf.py	2026-12-28 02:54:26.930461000 +0530
+@@ -15,6 +15,92 @@
+ 
+ 
+ SAMPLE_S = 5.0
++
++
++def ensure_live_priority(module, log):
++    """Reapply the supervisor's existing policy inside the Windows interpreter.
++
++    A venv redirector may receive ABOVE_NORMAL yet run its child at NORMAL.
++    Run once, before entering the live feed or engine loop. Never raise the
++    priority of the supervisor, comparison worker or dashboard.
++    """
++    if (os.name != "nt" or os.environ.get("APEX_LAUNCH_MODE") != "live"
++            or module not in ("apex.feed_breeze", "apex.engine_main")):
++        return
++    try:
++        import psutil
++        process = psutil.Process()
++        before = process.nice()
++        if before == psutil.NORMAL_PRIORITY_CLASS:
++            process.nice(psutil.ABOVE_NORMAL_PRIORITY_CLASS)
++        effective = process.nice()
++        if effective != psutil.ABOVE_NORMAL_PRIORITY_CLASS:
++            log(f"WARNING: {module} priority {effective.name}, expected ABOVE_NORMAL_PRIORITY_CLASS")
++        else:
++            log(f"{module} priority verified: {effective.name}")
++    except Exception as exc:
++        log(f"WARNING: {module} priority unverified ({type(exc).__name__})")
++
++
++@contextmanager
++def live_dispatch(role, log):
++    """Protect only the two matching live loops, once per thread lifetime.
++
++    The real venv interpreter has already verified its process class. Use
++    base 12 (10 + 2) on the reader and decision thread, never the worker.
++    No realtime class, affinity constraint or change to system timer policy.
++    """
++    if (os.name != "nt" or os.environ.get("APEX_LAUNCH_MODE") != "live"
++            or role not in ("engine", "websocket")):
++        yield
++        return
++
++    def record(message, warning=True):
++        try:
++            prefix = "WARNING: " if warning else ""
++            log(f"{prefix}{role} scheduling {message}")
++        except Exception:
++            pass  # Diagnostics cannot terminate either live loop.
++
++    if os.environ.get("APEX_THREAD_BOOST") == "0":
++        record("unchanged by request", warning=False)
++        yield
++        return
++
++    changed = False
++    try:
++        k = C.WinDLL("kernel32", use_last_error=True)
++        k.GetCurrentThread.restype = k.GetCurrentProcess.restype = W.HANDLE
++        thread = W.HANDLE(k.GetCurrentThread())
++        proc = W.HANDLE(k.GetCurrentProcess())
++        allowed, system = C.c_size_t(), C.c_size_t()
++        if k.GetPriorityClass(proc) != 0x8000:  # ABOVE_NORMAL_PRIORITY_CLASS
++            record("unchanged, process class is not ABOVE_NORMAL")
++        elif k.GetThreadPriority(thread) != 0:
++            record("unchanged, thread level is not default")
++        elif not k.GetProcessAffinityMask(proc, C.byref(allowed), C.byref(system)):
++            record("unchanged, CPU eligibility unavailable")
++        elif allowed.value.bit_count() < 4:
++            record("unchanged, fewer than four eligible logical CPUs", warning=False)
++        else:
++            changed = bool(k.SetThreadPriority(thread, 2))  # THREAD_PRIORITY_HIGHEST
++            if not changed or k.GetThreadPriority(thread) != 2:
++                record("could not verify base 12")
++            else:
++                record("verified base 12 (ABOVE_NORMAL, thread +2)", warning=False)
++    except Exception as exc:
++        record(f"unavailable ({type(exc).__name__})")
++    try:
++        yield
++    finally:
++        if changed:
++            try:
++                if not k.SetThreadPriority(thread, 0):
++                    record("could not restore original thread level")
++            except Exception as exc:
++                record(f"restore failed ({type(exc).__name__})")
++
++
+ _PATHS = {
+     "actual_mhz": r"\Processor Information(_Total)\Actual Frequency",
+     "perf_pct": r"\Processor Information(_Total)\% Processor Performance",

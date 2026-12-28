@@ -37,6 +37,7 @@ class DayState:
         self.give = None                     # 7 Nov (8.3): share of the day's leg given back (observer)
         self.last = None
         self.close = None                    # last trusted print before the index freezes for the auction (D-132)
+        self.cash_hi = self.cash_lo = None
         self._cash_end = config.mins(config.session_clock(day)["cas_start"])   # 15:30 from 7 Dec 2026, 15:15 before
         self.prior = prior or {}             # {"day", "hi", "lo", "close"} of the previous recorded session
 
@@ -50,6 +51,8 @@ class DayState:
         self.last = sp
         if hm is None or hm < self._cash_end:
             self.close = sp
+            self.cash_hi = sp if self.cash_hi is None else max(self.cash_hi, sp)      # 24 Dec: tomorrow's levels: no
+            self.cash_lo = sp if self.cash_lo is None else min(self.cash_lo, sp)      # closing-auction prices in them
         if not self.or_late and t - self.t0 <= config.OR_WINDOW_S:
             self.or_hi = sp if self.or_hi is None else max(self.or_hi, sp)
             self.or_lo = sp if self.or_lo is None else min(self.or_lo, sp)
@@ -105,7 +108,7 @@ class DayState:
     # ── persistence ──────────────────────────────────────────────────────────
     def dump(self):
         return {k: getattr(self, k) for k in ("day", "hi", "lo", "t_hi", "t_lo", "range_on", "range_since", "or_hi",
-                                               "or_lo", "t0", "or_late", "give", "last", "close", "prior")}
+                                               "or_lo", "t0", "or_late", "give", "last", "close", "prior", "cash_hi", "cash_lo")}
 
     @classmethod
     def load(cls, st):
@@ -144,7 +147,9 @@ def save_day(ds):
             d = json.load(open(p, encoding="utf-8"))
         except Exception:
             d = {}
-        d[ds.day] = {"hi": round(ds.hi, 2), "lo": round(ds.lo, 2), "close": round(ds.close, 2)}
+        fix = config.live_fixes(ds.day) and ds.cash_hi is not None
+        hi, lo = (ds.cash_hi, ds.cash_lo) if fix else (ds.hi, ds.lo)
+        d[ds.day] = {"hi": round(hi, 2), "lo": round(lo, 2), "close": round(ds.close, 2)}
         os.makedirs(os.path.dirname(p), exist_ok=True)
         tmp = p + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:

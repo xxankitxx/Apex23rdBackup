@@ -1,0 +1,177 @@
+survivors day gain 216 by agent {'03': 8, '05': 3, '06': 2, '10': 1, '11': 2, '12': 68, '13': 51, '16': 81} by kind {'idea': 216}
+old book lost more than 5 a day in 204 | new book average day still negative 177
+{'family:s03': 17, 's03_recruit': 16, 'n01_ctl_price_ind': 15, 'n01_ctl_price': 15, 'family:n06': 12, 'family:n01': 11, 'n06_ctl_breadth': 10, 's01_transmit': 10, 'n02_ctl_mr': 9, 'p05_adaptive': 8, 'p02_clock': 8, 'n01_ctl_flow': 8, 'family:dc12': 8, 'spot_dc12_t12_first': 8, 'family:s01': 6, 'n02_relax': 6, 'p02_ctl_mom': 5, 'family:prem_mom': 5, 'n01_absorb': 5, 'family:n02': 4, 'family:dc12 (first run, families not merged)': 4, 't28_gap': 4, 'p02_top1': 4, 'family:p02': 4, 'family:p05': 3}
+survivors whose changed book has a positive day
+     ag            idea      setting                                          book  chdays    gain  oldday  newday  share   alpha      p   pmax
+10   12   7 strong+long            5                                 n01_ctl_price      30  36.673 -36.252   0.422  0.085   3.375  0.000  0.000
+11   12   7 strong+long            5                             n01_ctl_price_ind      30  36.411 -35.816   0.595  0.081   3.250  0.000  0.000
+34   16              D1     c_expiry                                   family:fade      24  18.110 -16.271   1.839  0.405   9.284  0.000  0.004
+52   12         6 cheap           80                                    n01_absorb      23   3.696  -3.101   0.595  0.379   1.805  0.000  0.045
+53   12         6 cheap           80                                  n01_ctl_flow      30  12.387 -10.986   1.401  0.204   3.754  0.000  0.046
+64   12   7 strong+long           30                               n06_ctl_breadth      30  43.757 -38.500   5.258  0.000  -4.540  0.000  0.063
+71   16              E2         none                                    family:s03      30  40.486 -40.010   0.475  0.000 -15.275  0.000  0.100
+84   16              E1           10                                    family:n01      30  36.506 -35.501   1.005  0.452   8.921  0.001  0.248
+86   12         6 cheap           50                                  n01_ctl_flow      30  11.336 -10.986   0.350  0.050   0.980  0.001  0.303
+87   16              E2           40  family:dc12 (first run, families not merged)      29  29.361 -23.297   6.064  0.607  14.942  0.001  0.313
+92   16              E2         none                                    family:n01      30  39.013 -35.501   3.513  0.275   2.411  0.001  0.342
+94   16              E2           40                                   family:dc12      29  26.055 -23.191   2.864  0.563  11.737  0.001  0.368
+97   16              E2           40                                    family:s03      30  47.889 -40.010   7.879  0.000  -9.846  0.003  0.400
+98   12         6 cheap           50                                     n02_relax      30   7.697  -7.247   0.450  0.054   0.886  0.001  0.407
+100  16              E3           25                                    family:n06      30  41.183 -38.126   3.058  0.000 -10.521  0.001  0.441
+101  12     1 strongest         0.05                                  n01_ctl_flow      30  11.457 -10.986   0.470  0.043   0.822  0.002  0.447
+108  13         5 FLOOR         0.10                                     p02_clock      30  17.903 -16.789   1.115  0.171   2.206  0.003  0.486
+120  11   6 bigger jump           20                                   fade_switch      30  14.915 -14.859   0.056  0.022   0.505  0.002  0.605
+126  16              E1           60                                    family:n06      30  55.802 -38.126  17.677  0.315   8.483  0.003  0.676
+127  16              E2           20                                    family:n01      30  36.951 -35.501   1.451  0.466  10.230  0.006  0.694
+133  12   7 strong+long            5                                    n02_ctl_mr      30  23.668 -22.752   0.917  0.456   7.894  0.005  0.770
+140  16              E2         none  family:dc12 (first run, families not merged)      29  25.987 -23.297   2.690  0.702  11.897  0.003  0.800
+145  16              E3           25                                    family:n01      30  47.814 -35.501  12.313  0.155  -3.217  0.006  0.823
+148  16              E2         none                                   family:dc12      29  25.880 -23.191   2.690  0.663  10.751  0.004  0.835
+150  16              D1     c_expiry                                family:ft_prem      23  13.839 -13.074   0.765  0.138   2.661  0.004  0.858
+157  12   7 strong+long           15                                  n01_ctl_flow      30  12.011 -10.986   1.024  0.120   1.187  0.006  0.895
+170  16              E3           15                                   family:fade      30  20.163 -16.271   3.892  0.983  15.447  0.010  0.970
+175  13        2 STRONG       top50%                                      p02_top1      25   8.966  -8.458   0.508  0.171   1.334  0.012  0.982
+176  16              E1           60                                    family:s03      30  73.660 -40.010  33.650  0.631  28.467  0.015  0.982
+179  05     7 ask again       10 min                                       t28_gap      15   1.803   1.480   3.282  0.940   1.906  0.015  0.992
+183  16              D1     c_expiry                             family:adv_expand      18   8.724  -6.642   2.082  0.616   6.535  0.013  0.994
+185  05     7 ask again        2 min                                       t28_gap      15   2.342   1.480   3.821  0.913   2.581  0.011  0.995
+194  06     6_two_exits       tt8+ts                                       t28_gap      26   4.762  -3.114   1.648  0.942   4.037  0.013  0.997
+201  05  6 two together  room1+high2                                       t28_gap      15   2.441   1.480   3.921  0.921   2.615  0.017  0.999
+203  16              E2           20                                family:futures      25   9.654  -1.122   8.532  1.000   7.110  0.015  0.999
+206  16              E3           25                                    family:p02      30  29.772 -24.579   5.194  0.705   3.311  0.018  0.999
+207  16              E1           60  family:dual (first run, families not merged)      29  25.767  -0.460  25.307  1.000  13.715  0.016  0.999
+209  16              E4            4                               family:prem_mom      30  18.390 -17.033   1.358  0.000  -2.560  0.016  0.999
+on all four lists 7
+   ('13', '6 TREND', '5min', 's03_recruit') -17.0
+   ('16', 'D1', 'c_expiry', 'family:n06') -7.6
+   ('16', 'D1', 'c_expiry', 'family:prem_mom') -6.1
+   ('13', '3 AGREE', '120s', 's03_recruit') -13.1
+   ('12', '6 cheap', '80', 'n06_ctl_breadth') -5.5
+   ('13', '6 TREND', '15min', 's03_recruit') -19.8
+   ('13', '6 TREND', '30min', 's03_recruit') -18.6
+NAMED LEADS
+rows with blanks: 3 [('09', '8 ITM-HOLD', '2', 'itm_vw'), ('09', '8 ITM-HOLD', '3', 'itm_vw'), ('09', '8 ITM-HOLD', '5', 'itm_vw')]
+kind  control  existing  idea  reference   All
+ag                                            
+01          0         0    32          0    32
+02          0         0    22          0    22
+03          0         0    36          0    36
+04          0         8    35          0    43
+05          0         0    23          0    23
+06          0         2    53          0    55
+07          0         0    24          0    24
+08          0         9    27          0    36
+09          0         0    24          0    24
+10         15         0    69          0    84
+11          4         0    29          2    35
+12          0         0   166          0   166
+13          0         0   120          5   125
+14         19        22    24          0    65
+15          3         0   115          0   118
+16          0         0   502          0   502
+All        41        41  1301          7  1390
+no change 25 exact copies 35
+{'01': 3, '03': 1, '06': 1, '07': 1, '09': 2, '11': 1, '12': 10, '14': 4, '15': 8, '16': 4}
+used in the luck check 1286 of which changed on 10+ days 1084
+ideas (agent+idea+setting ignoring book) 435
+groups moving together: corr .9 1016  .7 592  .5 259
+spread of settings equals 16.3 separate directions (30 days allow under 29)
+  07 | H | c20_9y + refuse impulse older than 11 min | c20_9y: gain +1.76 odd +4.40 even -0.88 days 11 score 1.38; alone 0.084; best of all this good by luck 1.00
+  08 | 9 fx on ordinary days only | as built | c20_9y: gain +3.10 odd +5.20 even +1.00 days 18 score 1.14; alone 0.124; best of all this good by luck 1.00
+  14 | N2_switch | losing | rebuilt_L3: gain +3.75 odd +5.61 even +1.89 days 5 score 1.81; alone 0.050; best of all this good by luck 1.00
+  10 | 1 trend | >=20 | futures_only: gain +3.66 odd +1.43 even +5.89 days 30 score 1.57; alone 0.056; best of all this good by luck 1.00
+  10 | 1 trend | >=20 | m2.0_s0.4: gain +2.69 odd +0.72 even +4.65 days 7 score 1.51; alone 0.081; best of all this good by luck 1.00
+  10 | 5 exit shape | 12/6 | futures_only: gain +2.88 odd +2.11 even +3.66 days 30 score 1.16; alone 0.117; best of all this good by luck 1.00
+  02 | I8 | 40/20 | spot_ft_prem10: gain +13.50 odd +30.55 even -3.55 days 29 score 1.31; alone 0.098; best of all this good by luck 1.00
+  05 | 2 room | k 1 | t28_gap: gain +1.62 odd +1.80 even +1.44 days 12 score 1.59; alone 0.054; best of all this good by luck 1.00
+  05 | 6 two together | room1+high2 | t28_gap: gain +2.44 odd +1.80 even +3.08 days 15 score 2.26; alone 0.010; best of all this good by luck 0.91
+  06 | 1_exit_same_entries | tt8 | t28_gap: gain +3.84 odd +5.52 even +2.17 days 19 score 2.05; alone 0.024; best of all this good by luck 0.97
+  06 | 1_exit_same_entries | mh15 | t28_gap: gain +1.76 odd +0.43 even +3.09 days 18 score 1.17; alone 0.115; best of all this good by luck 1.00
+  06 | 6_two_exits | tt8+ts | t28_gap: gain +4.76 odd +7.52 even +2.00 days 26 score 2.31; alone 0.013; best of all this good by luck 0.89
+  06 | 0_existing_entry_check | t28_ivfall | t28_gap: gain +2.47 odd +3.60 even +1.34 days 17 score 1.20; alone 0.116; best of all this good by luck 1.00
+  06 | 2_swing_rule_fillers | on | t28_fill: gain +3.20 odd +4.72 even +1.69 days 22 score 1.26; alone 0.099; best of all this good by luck 1.00
+  09 | 5 CH-RENT | 1.5 | ch_break: gain +4.98 odd +3.28 even +6.68 days 20 score 2.02; alone 0.023; best of all this good by luck 0.98
+  09 | 3 FB-MORE | 10 min old | rev_fbreak: gain -1.32 odd +0.00 even -2.65 days 4 score -1.16; alone 0.881; best of all this good by luck 1.00
+  12 | 2 longer | 1 | n06_lead: gain +2.05 odd +2.83 even +1.27 days 23 score 2.07; alone 0.018; best of all this good by luck 0.97
+  13 | 8 RUN | 20 | s01_ctl_cash: gain +4.71 odd +4.23 even +5.19 days 28 score 1.15; alone 0.127; best of all this good by luck 1.00
+  15 | D no late Opening range | pl 0.5 | conductor_pl: gain +0.14 odd -1.23 even +1.50 days 9 score 0.08; alone 0.495; best of all this good by luck 1.00
+  04 | A | A2 | lvl_trail: gain +1.49 odd +2.04 even +0.95 days 20 score 1.05; alone 0.136; best of all this good by luck 1.00
+  01 | A | full | spot_pb45: gain +8.03 odd +7.28 even +8.78 days 30 score 1.72; alone 0.040; best of all this good by luck 1.00
+
+PICK AND CHECK day gain
+    ag    n                                    odd_pick   odd  then_even  typical_even                                   even_pick   even  then_odd  typical_odd
+0   01   29                B|bracket|spot_dc12_t12_firs  20.6       -1.0          -3.2                       C|1|edge_bracket_only   18.4      -6.3          0.3
+1   02   19                     I8|40/20|spot_ft_prem10  30.6       -3.5           1.0                     I8|20/20|spot_ft_prem10   11.1      20.9         -0.8
+2   03   33     2 quiet spell|60 min|spot_dc12_t12_firs  24.9       10.0          -6.4        4 trend hour|0.45|spot_dc12_t12_firs   15.1      19.4          3.2
+3   04   26                         C|C30|spot_dual_lvl   6.6        0.7           0.3          T|book as built: lvl|spot_dual_lvl    3.0      -0.8          0.3
+4   05   16                          2 room|k 1|t28_gap   1.8        1.4           2.8            8 opposite sid|structure|t28_gap    5.6      -8.7         -2.3
+5   06   46          4_filler_brack|f15/7|t28_core_fill   7.8       -0.6           2.0             2_swing_rule_f|on|t28_core_fill    5.1       1.7          0.2
+6   07    8                 H|c20_9y + refuse im|c20_9y   4.4       -0.9          -1.1                          A|9t normal|c20_9y    0.9      -0.0          0.8
+7   08    9              9 fx on ordina|as built|c20_9y   5.2        1.0          -2.1                    8 small target|10|c20_9y    2.3      -5.2         -1.2
+8   09   15           7 ADV-BOX|<=48 & <=.65|adv_expand   8.3        5.3           1.0                   6 ADV-REPEAT|0|adv_expand   12.3       5.5          3.0
+9   10   49             8 wait to hold|15s|futures_only   4.4       -4.8          -0.8                   1 trend|>=20|futures_only    5.9       1.4          0.7
+10  11   21  3 same gate|partner check|premium_momentum  24.0        4.0          -0.9              5 wider bracke|w24|fade_switch   63.1      -7.4          3.0
+11  12  156                    6 cheap|50|n01_ctl_price  37.3       28.3           5.5            7 strong+long|30|n06_ctl_breadth   64.3      23.3          5.8
+12  13  120                   7 CONFIRM|8pt|s03_recruit  34.7       23.9           6.2                   1 HOLD|30min|p05_adaptive   43.0       8.2          4.1
+13  14   16          AUDIT_existing|as_run|conductor_g4   6.1       -1.1          -0.4    AUDIT_existing|as_run|conductor_candidat   18.6       3.9         -0.8
+14  15   98           G rest after 2|rest2|conductor_f8   9.2       -9.9          -4.4  E one third bo|third book sq_expa|pair+3rd    6.4      -0.5         -5.0
+15  16  423                    E1|30|family:dc12 (first  44.6       12.1           5.5                            E1|60|family:s03  120.2      27.1          2.6
+picked avg +20.81 median +10.17 -> other half avg +4.60 median +1.21; positive 18 of 32; typical setting +0.59; kept 22%; correlation odd/even over settings 0.48
+
+PICK AND CHECK beyond trading less
+    ag    n                                    odd_pick   odd  then_even  typical_even                                   even_pick  even  then_odd  typical_odd
+0   01   29                         B|bracket|spot_dual   7.1        6.5          -5.1                         B|bracket|lvl_trail   9.8       5.2         -0.6
+1   02   19                     I8|20/10|spot_ft_prem10   9.9       -4.7          -1.3                       I3|newbest|spot_orb45   4.9      -2.2         -1.6
+2   03   33     1 wider trail|20 pts|spot_dc12_t12_firs  18.7       -3.1          -7.1       3 longer range|day|spot_dc12_t12_firs   7.3       0.7         -4.2
+3   04   26                              A|A2|lvl_trail   2.9        0.3          -0.2                             B|B25|lvl_trail   2.0      -1.0         -0.7
+4   05   16          6 two together|room1+high2|t28_gap   2.7        2.5           0.9                   7 ask again|2 min|t28_gap   3.4       1.7         -0.7
+5   06   46                  6_two_exits|tt8+ts|t28_gap   6.2        1.9          -0.3         4_filler_brack|ftrail|t28_core_fill   4.1       4.2          0.7
+6   07    8                 H|c20_9y + refuse im|c20_9y   4.7       -0.7          -1.1                          A|9t normal|c20_9y   0.6      -0.3          0.6
+7   08    9              9 fx on ordina|as built|c20_9y   5.7        0.6          -2.1                     8 small target|7|c20_9y   1.9       0.0         -0.2
+8   09   15                   7 ADV-BOX|<=60|adv_expand   5.4       -3.4           1.2                   6 ADV-REPEAT|0|adv_expand   8.8      -1.7         -1.0
+9   10   49             8 wait to hold|15s|futures_only   2.9       -3.4          -0.2                   1 trend|>=20|futures_only   5.0       1.2         -0.1
+10  11   21  3 same gate|partner check|premium_momentum   5.3       -6.5          -8.0              5 wider bracke|w24|fade_switch  26.9     -15.5         -8.9
+11  12  156                   6 cheap|120|n01_ctl_price  21.6       10.4          -0.4                  6 cheap|80|n06_ctl_breadth  19.2      20.9         -2.2
+12  13  120                    6 TREND|5min|s03_recruit  21.8       27.3          -0.4                    6 TREND|5min|s03_recruit  27.3      21.8         -1.1
+13  14   16          AUDIT_existing|as_run|conductor_g4   6.7       -2.2           0.7             AUDIT_existing|as_run|conductor   7.2      -5.5         -1.5
+14  15   98  E one third bo|third book rev_fbr|pair+3rd   7.5        0.7          -5.8  E one third bo|third book sq_expa|pair+3rd   5.4      -0.4         -5.2
+15  16  423                      D1|c_expiry|family:n06  35.3       35.2          -0.8                            E1|60|family:s03  49.2       7.7         -3.6
+picked avg +10.85 median +6.46 -> other half avg +3.07 median +0.44; positive 18 of 32; typical setting -1.88; kept 28%; correlation odd/even over settings 0.42
+
+PICK AND CHECK average day of the changed book itself
+    ag    n                              odd_pick   odd  then_even  typical_even                                   even_pick  even  then_odd  typical_odd
+0   01   29                        E|15|apex_edge  18.3        2.1          -1.9                       C|1|edge_bracket_only  24.9       5.4          6.9
+1   02   19                        I7|far|orbfade   6.3        3.5          -1.4                       I3|newbest|spot_orb45   4.1      -0.1         -0.1
+2   03   33   3 longer range|60 min|spot_dc12_t12   0.2       -6.4          -3.3        4 trend hour|0.45|spot_dc12_t12_firs   4.5      -5.8         -8.4
+3   04   26                   C|C30|spot_dual_lvl   8.7       -7.9          -5.6                              A|A2|lvl_trail  -2.3       2.3          1.9
+4   05   16                    2 room|k 1|t28_gap  15.5       -9.3          -7.9            8 opposite sid|structure|t28_gap  -5.1       5.0         11.4
+5   06   46            2_swing_rule_f|on|t28_fill   8.2       -0.7          -4.8                3_filler_with_|both|t28_fill   1.7       3.8          0.3
+6   07    8           H|c20_9y + refuse im|c20_9y   4.4       15.2          15.0                          A|9t normal|c20_9y  17.0      -0.0          0.8
+7   08    9        9 fx on ordina|as built|c20_9y   5.2       17.1          16.0                    8 small target|10|c20_9y  24.6      -2.6         -0.9
+8   09   15            1 SQ-FAIL|edge-5|sq_expand   2.7        1.3           3.7                   6 ADV-REPEAT|0|adv_expand  12.0      -7.5         -4.6
+9   10   49       8 wait to hold|15s|futures_only   3.8       -2.9           0.6              5 exit shape|half|futures_only   6.9      -1.0         -1.4
+10  11   21       7 fade after t|60 turn20|fade60   1.5        1.4          -0.5         5 wider bracke|w24|fade_switch_r002  59.4     -17.3         -8.9
+11  12  156            6 cheap|50|n06_ctl_breadth   3.5       -5.0          -3.2            7 strong+long|30|n06_ctl_breadth  17.1      -6.6         -5.6
+12  13  120                 1 HOLD|5min|p02_clock   7.4      -17.1          -5.4                   1 HOLD|30min|p05_adaptive  31.1     -13.8         -4.8
+13  14   16    AUDIT_existing|as_run|conductor_g4   0.6        5.2           6.4    AUDIT_existing|as_run|conductor_candidat  24.9      -1.5         -6.3
+14  15   98  B Leader and B|p4 rest1|conductor_p4  17.8        5.2           7.6  E one third bo|third book sq_expa|pair+3rd  18.5       9.4          4.7
+15  16  423                 E1|60|family:straddle  26.7      -21.0          -2.0                            E1|60|family:s03  82.0     -14.7         -7.5
+picked avg +14.13 median +7.81 -> other half avg -2.01 median -0.84; positive 13 of 32; typical setting -0.28; kept -14%; correlation odd/even over settings 0.38
+
+PICK AND CHECK day gain, only books that did not lose/gain over 5 a day
+    ag    n                             odd_pick   odd  then_even  typical_even                                 even_pick  even  then_odd  typical_odd
+0   01    8              B|bracket|spot_dc12_t12  12.8       -2.2          -1.4                       B|bracket|lvl_trail  16.1       5.8          1.2
+1   02   13                       I7|far|orbfade   3.8        2.6           0.2                     I3|newbest|spot_orb45   6.7      -1.9         -1.4
+2   03   18  3 longer range|60 min|spot_dc12_t12   5.6      -13.9         -11.2        7b failed rete|3 pts|spot_dc12_t12  -4.3      -3.8         -2.8
+3   04   26                  C|C30|spot_dual_lvl   6.6        0.7           0.3        T|book as built: lvl|spot_dual_lvl   3.0      -0.8          0.3
+4   05   16                   2 room|k 1|t28_gap   1.8        1.4           2.8          8 opposite sid|structure|t28_gap   5.6      -8.7         -2.3
+5   06   22           6_two_exits|tt8+ts|t28_gap   7.5        2.0           2.0              6_two_exits|tt8+mh15|t28_gap   4.6       0.6          0.6
+6   09    9               5 CH-RENT|1.5|ch_break   3.3        6.7          -0.2                    5 CH-RENT|1.5|ch_break   6.7       3.3         -0.1
+7   10   49      8 wait to hold|15s|futures_only   4.4       -4.8          -0.8                 1 trend|>=20|futures_only   5.9       1.4          0.7
+8   11   10  5 wider bracke|w36|fade_switch_r002   4.2       -1.2          -3.6       5 wider bracke|w24|fade_switch_r002  56.0      -4.1          0.0
+9   12   53              3 other side|-|n06_lead   5.3       -6.1           0.1           7b strongest 1|5|NEW_n02_ctl_mr  14.9     -11.3          0.6
+10  13   30            1 HOLD|30min|s01_ctl_cash   5.8       -9.6           2.2              2 STRONG|top25%|s01_ctl_cash   8.0      -2.2          0.2
+11  14   16   AUDIT_existing|as_run|conductor_g4   6.1       -1.1          -0.4  AUDIT_existing|as_run|conductor_candidat  18.6       3.9         -0.8
+12  15    1    G rest after 2|rest2|conductor_f8   9.2       -9.9          -9.9         G rest after 2|rest2|conductor_f8  -9.9       9.2          9.2
+13  16  181                E1|60|family:straddle  30.1      -18.2           1.7                        E1|60|family:swing  60.5       0.8         -0.4
+picked avg +10.67 median +5.98 -> other half avg -2.19 median -1.16; positive 12 of 28; typical setting -0.47; kept -21%; correlation odd/even over settings -0.04

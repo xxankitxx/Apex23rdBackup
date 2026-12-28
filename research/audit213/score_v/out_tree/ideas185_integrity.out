@@ -1,0 +1,31 @@
+✔ exact lag decides whether the first observation was within two seconds (323.2758ms)
+✔ a closed publication can settle a previously held contract without scoring another quote (112.9154ms)
+✔ future pending and sale timestamps do not freeze a false decision or sale (36.9528ms)
+✔ a pressure signal is earlier than the earliest eligible quote (37.0086ms)
+✔ a break cannot make a pre-break reading explain a later decision (30.3347ms)
+✔ regressing a clock hides later stages, even following an interruption (23.9582ms)
+✔ exit commentary keeps the correct second within a fractional publication (10.7838ms)
+✔ stale marks cannot stand in for a decision and a close (33.6305ms)
+✔ peer-only amendments retain the alternate peers and observation identity (25.2143ms)
+✔ an expiry mismatch blocks the comparison even when the position and alignment agree (9.8512ms)
+✔ the paragraph distinguishes OI proxies and ambiguous chronology without adding a vote (15.783ms)
+✔ the source Council clock, stop and bid floor never leak into a Plan override (18.356ms)
+✔ reject invalid restored fill lag (43.2098ms)
+✔ reject invalid restored fill factor sum (34.7519ms)
+✔ reject invalid restored fill score (44.6737ms)
+✔ reject invalid restored fill grade (38.9512ms)
+✔ reject invalid restored fill coverage (37.4448ms)
+✔ reject invalid restored decision age (36.7742ms)
+✔ reject invalid restored decision future (49.323ms)
+✔ reject invalid restored close future (28.146ms)
+✔ reject invalid restored close false time (70.7853ms)
+✔ reject invalid restored close gap (32.2277ms)
+✔ equally strong totals with a different explanation are distinguished on a non-ATM card (114.688ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1357.0998

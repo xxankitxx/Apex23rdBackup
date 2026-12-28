@@ -1,0 +1,65 @@
+rows 43396 distinct 27325
+G apex_edge 30 refuse iv_rise>=-.06 ref=45 days=21 lost=22 won=23 ref_avg=2.6 kept_avg=4.59 g=(-8.0, 3.4) day=-2.99 odd=-3.01 even=-2.98 nobest=-3.76 ld=7>5 luck=17.0
+G apex_edge 30 refuse own IV not falling ref=28 days=17 lost=14 won=14 ref_avg=5.0 kept_avg=2.48 g=(-2.2, 6.9) day=-4.22 odd=-2.31 even=-6.12 nobest=-4.98 ld=7>9 luck=80.0
+G apex_edge 16 refuse iv_rise>=-.06 ref=15 days=9 lost=7 won=8 ref_avg=0.84 kept_avg=2.11 g=(-10.3, 8.0) day=-0.45 odd=3.58 even=-4.48 nobest=-1.32 ld=5>2 luck=34.5
+G apex_edge 16 refuse own IV not falling ref=5 days=5 lost=2 won=3 ref_avg=3.84 kept_avg=0.57 g=(-10.5, 16.5) day=-0.93 odd=-0.31 even=-1.54 nobest=-1.83 ld=5>4 luck=64.0
+G c20_9y 30 refuse iv_rise>=-.06 ref=86 days=22 lost=52 won=34 ref_avg=-0.36 kept_avg=1.84 g=(-8.5, 3.9) day=0.95 odd=7.94 even=-6.04 nobest=-2.17 ld=14>14 luck=8.0
+G c20_9y 30 refuse own IV not falling ref=111 days=24 lost=65 won=46 ref_avg=0.63 kept_avg=0.63 g=(-4.1, 3.8) day=-7.3 odd=-4.51 even=-10.09 nobest=-9.9 ld=14>11 luck=48.0
+G c20_9y 16 refuse iv_rise>=-.06 ref=11 days=4 lost=7 won=4 ref_avg=-2.21 kept_avg=18.6 g=(-70.7, -3.4) day=2.13 odd=6.55 even=-2.3 nobest=-0.88 ld=2>0 luck=8.0
+G c20_9y 16 refuse own IV not falling ref=13 days=3 lost=7 won=6 ref_avg=4.35 kept_avg=11.32 g=(-24.6, 13.6) day=-2.47 odd=-2.95 even=-2.0 nobest=-2.64 ld=2>2 luck=24.5
+G spot_orb45 30 refuse iv_rise>=-.06 ref=23 days=20 lost=11 won=12 ref_avg=-2.38 kept_avg=12.69 g=(-36.7, 5.8) day=1.88 odd=1.63 even=2.14 nobest=-0.14 ld=11>3 luck=7.0
+G spot_orb45 30 refuse own IV not falling ref=22 days=20 lost=10 won=12 ref_avg=-2.88 kept_avg=12.28 g=(-35.2, 0.9) day=1.9 odd=2.35 even=1.45 nobest=-0.12 ld=11>3 luck=8.0
+G spot_orb45 16 refuse iv_rise>=-.06 ref=8 days=6 lost=2 won=6 ref_avg=0.03 kept_avg=15.41 g=(-29.6, -6.0) day=0.73 odd=-2.05 even=3.52 nobest=-3.32 ld=2>0 luck=15.0
+G spot_orb45 16 refuse own IV not falling ref=11 days=8 lost=2 won=9 ref_avg=1.4 kept_avg=23.17 g=(-37.0, -6.2) day=-0.22 odd=0.98 even=-1.41 nobest=-3.96 ld=2>0 luck=0.0
+G orbfade 30 refuse iv_rise>=-.06 ref=14 days=14 lost=7 won=7 ref_avg=-1.81 kept_avg=9.59 g=(-22.5, -0.0) day=0.84 odd=0.03 even=1.65 nobest=0.34 ld=10>3 luck=2.5
+G orbfade 30 refuse own IV not falling ref=8 days=8 lost=3 won=5 ref_avg=0.8 kept_avg=3.22 g=(-11.2, 6.0) day=-0.21 odd=-0.09 even=-0.33 nobest=-0.54 ld=10>7 luck=41.0
+G sq_expand 30 refuse iv_rise>=-.06 ref=30 days=20 lost=18 won=12 ref_avg=0.75 kept_avg=3.35 g=(-10.3, 6.3) day=-0.88 odd=-2.25 even=0.49 nobest=-1.85 ld=15>9 luck=24.0
+G sq_expand 30 refuse own IV not falling ref=48 days=21 lost=27 won=21 ref_avg=0.6 kept_avg=7.85 g=(-17.6, 4.6) day=-1.94 odd=1.96 even=-5.85 nobest=-2.95 ld=15>6 luck=14.0
+G random_entry 30 refuse iv_rise>=-.06 ref=98 days=30 lost=66 won=32 ref_avg=-1.05 kept_avg=-0.12 g=(-4.6, 2.5) day=3.63 odd=3.52 even=3.73 nobest=3.16 ld=19>15 luck=26.5
+G random_entry 30 refuse own IV not falling ref=95 days=28 lost=64 won=31 ref_avg=-0.34 kept_avg=-1.13 g=(-1.5, 3.1) day=1.12 odd=3.28 even=-1.05 nobest=-0.5 ld=19>16 luck=64.5
+G random_entry 16 refuse iv_rise>=-.06 ref=51 days=15 lost=36 won=15 ref_avg=-2.18 kept_avg=-2.42 g=(-0.7, 1.3) day=5.87 odd=9.69 even=2.04 nobest=4.39 ld=13>11 luck=66.5
+G random_entry 16 refuse own IV not falling ref=43 days=15 lost=30 won=13 ref_avg=-2.86 kept_avg=-1.7 g=(-3.3, 1.3) day=6.85 odd=9.86 even=3.84 nobest=5.61 ld=13>10 luck=19.5
+G spot_dc12_t12 30 refuse iv_rise>=-.06 ref=363 days=29 lost=248 won=115 ref_avg=-0.36 kept_avg=-0.31 g=(-0.8, 0.8) day=4.44 odd=9.79 even=-0.91 nobest=3.48 ld=20>19 luck=52.0
+G spot_dc12_t12 30 refuse own IV not falling ref=304 days=29 lost=212 won=92 ref_avg=-0.49 kept_avg=-0.18 g=(-1.1, 0.6) day=5.06 odd=4.91 even=5.2 nobest=3.98 ld=20>20 luck=40.0
+G spot_dc12_t12 16 refuse iv_rise>=-.06 ref=212 days=15 lost=141 won=71 ref_avg=-0.37 kept_avg=-0.45 g=(-1.8, 2.1) day=6.6 odd=8.08 even=5.12 nobest=4.83 ld=10>10 luck=30.0
+G spot_dc12_t12 16 refuse own IV not falling ref=173 days=15 lost=116 won=57 ref_avg=-0.76 kept_avg=0.0 g=(-2.0, 0.3) day=6.67 odd=8.62 even=4.72 nobest=3.59 ld=10>8 luck=14.5
+G spot_pb45 30 refuse iv_rise>=-.06 ref=58 days=25 lost=34 won=24 ref_avg=-3.34 kept_avg=0.02 g=(-8.8, 3.1) day=6.52 odd=6.19 even=6.86 nobest=4.98 ld=20>10 luck=16.5
+G spot_pb45 30 refuse own IV not falling ref=21 days=15 lost=10 won=11 ref_avg=3.92 kept_avg=-3.53 g=(-1.6, 15.5) day=-2.71 odd=-3.36 even=-2.06 nobest=-3.93 ld=20>20 luck=93.5
+G spot_pb45 16 refuse iv_rise>=-.06 ref=31 days=13 lost=16 won=15 ref_avg=-4.26 kept_avg=0.45 g=(-20.4, 8.5) day=4.91 odd=-3.6 even=13.43 nobest=-0.69 ld=7>6 luck=19.0
+G spot_pb45 16 refuse own IV not falling ref=14 days=9 lost=7 won=7 ref_avg=-1.98 kept_avg=-2.58 g=(-16.1, 12.1) day=1.8 odd=7.42 even=-3.82 nobest=-0.42 ld=7>5 luck=26.5
+G edge_bracket_only 30 refuse iv_rise>=-.06 ref=99 days=25 lost=60 won=39 ref_avg=-0.38 kept_avg=2.35 g=(-6.0, 0.6) day=4.7 odd=7.77 even=1.62 nobest=2.33 ld=16>10 luck=7.0
+G edge_bracket_only 30 refuse own IV not falling ref=89 days=20 lost=55 won=34 ref_avg=0.54 kept_avg=1.34 g=(-3.2, 1.9) day=0.52 odd=-0.11 even=1.15 nobest=-1.6 ld=16>14 luck=44.5
+G edge_bracket_only 16 refuse iv_rise>=-.06 ref=27 days=10 lost=16 won=11 ref_avg=-0.66 kept_avg=1.7 g=(-8.4, 3.5) day=0.95 odd=7.49 even=-5.59 nobest=-0.93 ld=5>4 luck=17.5
+G edge_bracket_only 16 refuse own IV not falling ref=16 days=7 lost=10 won=6 ref_avg=-0.6 kept_avg=0.91 g=(-7.1, 10.4) day=-0.73 odd=2.97 even=-4.44 nobest=-3.94 ld=5>6 luck=49.5
+G t28_gap 30 refuse iv_rise>=-.06 ref=95 days=25 lost=55 won=40 ref_avg=-0.31 kept_avg=-0.21 g=(-3.0, 2.6) day=1.74 odd=2.29 even=1.19 nobest=-0.68 ld=22>13 luck=60.0
+G t28_gap 30 refuse own IV not falling ref=85 days=20 lost=51 won=34 ref_avg=0.84 kept_avg=-1.22 g=(-0.6, 5.1) day=-0.86 odd=0.41 even=-2.12 nobest=-1.89 ld=22>18 luck=84.5
+G t28_gap 16 refuse iv_rise>=-.06 ref=20 days=9 lost=10 won=10 ref_avg=1.61 kept_avg=-0.06 g=(-1.5, 5.9) day=-1.6 odd=2.09 even=-5.29 nobest=-2.37 ld=5>4 luck=75.0
+G t28_gap 16 refuse own IV not falling ref=15 days=7 lost=8 won=7 ref_avg=0.99 kept_avg=0.64 g=(-2.9, 5.8) day=-0.84 odd=1.53 even=-3.21 nobest=-1.86 ld=5>5 luck=59.5
+G t28_all 30 refuse iv_rise>=-.06 ref=262 days=29 lost=163 won=99 ref_avg=-0.41 kept_avg=-0.69 g=(-1.3, 1.8) day=5.69 odd=12.42 even=-1.04 nobest=3.4 ld=20>18 luck=63.0
+G t28_all 30 refuse own IV not falling ref=233 days=29 lost=146 won=87 ref_avg=-0.23 kept_avg=-0.86 g=(-0.9, 2.2) day=4.09 odd=7.93 even=0.24 nobest=3.01 ld=20>20 luck=74.5
+G t28_all 16 refuse iv_rise>=-.06 ref=91 days=9 lost=54 won=37 ref_avg=-0.55 kept_avg=0.02 g=(-3.4, 1.6) day=4.76 odd=6.18 even=3.34 nobest=2.64 ld=5>5 luck=26.5
+G t28_all 16 refuse own IV not falling ref=71 days=9 lost=44 won=27 ref_avg=-0.79 kept_avg=0.1 g=(-2.8, 1.0) day=3.23 odd=6.67 even=-0.22 nobest=1.45 ld=5>5 luck=35.5
+G adv_expand 30 refuse iv_rise>=-.06 ref=175 days=23 lost=106 won=69 ref_avg=-2.12 kept_avg=2.61 g=(-6.8, -2.2) day=13.49 odd=18.17 even=8.81 nobest=10.94 ld=16>10 luck=9.0
+G adv_expand 30 refuse own IV not falling ref=231 days=23 lost=132 won=99 ref_avg=-0.6 kept_avg=1.71 g=(-6.9, 2.5) day=12.86 odd=15.29 even=10.43 nobest=8.93 ld=16>12 luck=8.0
+G spot_ft_prem10 30 refuse iv_rise>=-.06 ref=576 days=29 lost=298 won=278 ref_avg=-0.63 kept_avg=0.16 g=(-2.4, 0.7) day=20.65 odd=23.89 even=17.4 nobest=16.46 ld=19>15 luck=5.0
+G spot_ft_prem10 30 refuse own IV not falling ref=686 days=29 lost=349 won=337 ref_avg=-0.41 kept_avg=-0.13 g=(-1.7, 1.0) day=15.18 odd=26.15 even=4.21 nobest=13.0 ld=19>16 luck=29.0
+G spot_ft_prem10 16 refuse iv_rise>=-.06 ref=257 days=13 lost=134 won=123 ref_avg=-0.71 kept_avg=1.78 g=(-3.9, -1.2) day=12.69 odd=26.22 even=-0.84 nobest=9.32 ld=6>4 luck=3.5
+G spot_ft_prem10 16 refuse own IV not falling ref=293 days=13 lost=144 won=149 ref_avg=-0.16 kept_avg=0.99 g=(-2.5, -0.0) day=5.36 odd=17.49 even=-6.77 nobest=2.39 ld=6>5 luck=24.5
+G futures_only 30 refuse iv_rise>=-.06 ref=184 days=29 lost=112 won=72 ref_avg=-0.36 kept_avg=1.58 g=(-4.8, 0.2) day=2.53 odd=3.27 even=1.79 nobest=1.56 ld=17>11 luck=11.0
+G futures_only 30 refuse own IV not falling ref=129 days=30 lost=89 won=40 ref_avg=-0.23 kept_avg=0.42 g=(-2.0, 1.0) day=1.22 odd=1.28 even=1.17 nobest=0.35 ld=17>15 luck=32.5
+G futures_only 16 refuse iv_rise>=-.06 ref=160 days=15 lost=97 won=63 ref_avg=-0.74 kept_avg=0.72 g=(-3.1, 0.2) day=4.33 odd=18.16 even=-9.5 nobest=1.42 ld=10>7 luck=18.0
+G futures_only 16 refuse own IV not falling ref=108 days=14 lost=63 won=45 ref_avg=-0.01 kept_avg=-0.98 g=(-0.3, 2.6) day=-3.15 odd=10.4 even=-16.7 nobest=-5.44 ld=10>11 luck=91.0
+G m1.5_s0.4 30 refuse iv_rise>=-.06 ref=29 days=18 lost=21 won=8 ref_avg=-2.37 kept_avg=10.34 g=(-26.9, -1.3) day=2.75 odd=3.19 even=2.31 nobest=2.22 ld=13>2 luck=3.0
+G m1.5_s0.4 30 refuse own IV not falling ref=32 days=19 lost=22 won=10 ref_avg=-0.7 kept_avg=2.73 g=(-10.2, 3.5) day=1.21 odd=3.04 even=-0.63 nobest=0.65 ld=13>1 luck=25.0
+G m1.5_s0.4 16 refuse iv_rise>=-.06 ref=18 days=12 lost=6 won=12 ref_avg=1.94 kept_avg=0.32 g=(-7.5, 8.4) day=-2.49 odd=-1.18 even=-3.8 nobest=-3.52 ld=6>4 luck=63.0
+G m1.5_s0.4 16 refuse own IV not falling ref=23 days=12 lost=10 won=13 ref_avg=1.34 kept_avg=6.02 g=(-8.1, 3.9) day=-2.23 odd=1.71 even=-6.18 nobest=-3.24 ld=6>0 luck=33.0
+G ALL ord 30 iv_rise ref=11648 days=24 lost=6840 won=4808 ref_avg=-0.62 kept_avg=-0.39 g=(-0.4, -0.0) day=40.31 odd=28.85 even=51.77 nobest=28.79 ld=24>21 luck=0.0
+G ALL ord 30 own IV ref=8710 days=24 lost=5240 won=3470 ref_avg=-0.7 kept_avg=-0.4 g=(-0.5, -0.1) day=23.96 odd=31.73 even=16.19 nobest=20.71 ld=24>21 luck=0.0
+G ALL ord 16 iv_rise ref=2335 days=12 lost=1378 won=957 ref_avg=-0.49 kept_avg=0.75 g=(-2.0, -0.5) day=136.95 odd=79.73 even=194.17 nobest=65.55 ld=9>6 luck=0.0
+G ALL ord 16 own IV ref=1787 days=12 lost=1045 won=742 ref_avg=-0.26 kept_avg=0.02 g=(-0.8, 0.2) day=-14.24 odd=23.42 even=-51.89 nobest=-21.45 ld=9>9 luck=5.0
+G ALL exp 30 iv_rise ref=3077 days=6 lost=1608 won=1469 ref_avg=0.28 kept_avg=0.49 g=(-1.3, 0.8) day=-1114.33 odd=2633.59 even=-4862.25 nobest=-2514.89 ld=5>4 luck=0.0
+G ALL exp 30 own IV ref=3575 days=6 lost=1881 won=1694 ref_avg=0.43 kept_avg=0.3 g=(-0.6, 0.9) day=-2418.49 odd=6.61 even=-4843.6 nobest=-2533.88 ld=5>5 luck=65.0
+G ALL exp 16 iv_rise ref=458 days=3 lost=262 won=196 ref_avg=-1.03 kept_avg=0.23 g=(-3.2, 0.6) day=55.57 odd=111.97 even=-0.82 nobest=-0.17 ld=2>2 luck=0.0
+G ALL exp 16 own IV ref=538 days=3 lost=301 won=237 ref_avg=-0.15 kept_avg=-1.47 g=(-0.1, 2.6) day=-7.89 odd=-12.04 even=-3.75 nobest=-8.92 ld=2>3 luck=90.0
+do the two readings agree 0.17
+[waited 0 s, ran 9 s, 145 MB]

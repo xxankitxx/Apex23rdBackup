@@ -1,0 +1,60 @@
+Leader on expiry days by day
+             n  lost  straight    avg     day
+day                                          
+2026-11-17   9     4         0  20.29  352.01
+2026-11-23  21    15         4  -4.58  -70.40
+2026-12-01  16     7         1   8.10  125.76
+2026-12-08  17     8         2   3.45    9.70
+2026-12-15  19    10         1  -2.20  -48.47
+2026-12-22  16    11         6  -4.50  -65.06
+without its best two trades each {'2026-11-17': np.float64(10.63), '2026-11-23': np.float64(-8.1), '2026-12-01': np.float64(0.59), '2026-12-08': np.float64(-6.04), '2026-12-15': np.float64(-6.83), '2026-12-22': np.float64(-11.24)}
+best trades [['2026-12-08', 92.5, 60], ['2026-12-01', 73.3, 169], ['2026-12-22', 67.5, 315], ['2026-11-17', 66.6, 229], ['2026-12-08', 56.8, 157], ['2026-12-01', 48.2, 11], ['2026-12-01', 45.6, 197], ['2026-12-15', 44.0, 10]]
+pullback expiry/normal
+       size  <lambda_0>  mean
+E                            
+False    54          25  3.12
+True     22          11  4.12
+
+LEADER worst five straight, expiry
+12-22 13:46:14-13:46:50 25350CE paid 28.15 -19.9% STRAIGHT [COUNCIL SL] up60s 25.1% over10min 46.1% spread 0.36 best 0.5% at 0.0m | bid%/Nifty after 10s -6.8/-0 30s -13.2/-4 60s -14.7/-9 180s -21.8/-12 | best bid next hour +291% | one-way 0.64 range/usual 1.51 | 19 books
+12-22 11:20:08-11:25:12 25450PE paid 75.4 -16.6% STRAIGHT [COUNCIL SL] up60s 11.1% over10min 36.3% spread 0.27 best 0.7% at 0.0m | bid%/Nifty after 10s -2.9/-1 30s -2.5/-0 60s -4.4/+1 180s -3.4/+0 | best bid next hour +73% | one-way 0.83 range/usual 1.08 | 21 books
+12-22 10:26:33-10:29:19 25400CE paid 84.85 -16.0% STRAIGHT [COUNCIL SL] up60s 11.3% over10min 17.3% spread 0.24 best -0.2% at 0.0m | bid%/Nifty after 10s -3.4/+0 30s -3.3/-1 60s -9.6/-6 180s -16.0/-18 | best bid next hour +13% | one-way 0.67 range/usual 1.09 | 20 books
+12-08 09:54:39-09:58:03 26000PE paid 73.45 -16.0% STRAIGHT [COUNCIL SL] up60s 13.8% over10min 11.4% spread 0.34 best 0.0% at 0.0m | bid%/Nifty after 10s -2.3/+0 30s -6.0/-6 60s -9.6/-9 180s -9.8/-10 | best bid next hour -0% | one-way 0.81 range/usual 0.67 | 20 books
+12-22 09:56:23-09:57:26 25400CE paid 85.2 -15.6% STRAIGHT [COUNCIL SL] up60s 14.9% over10min 14.0% spread 0.23 best 0.1% at 0.0m | bid%/Nifty after 10s -2.9/-3 30s -2.2/-1 60s -13.9/-20 180s -12.1/-16 | best bid next hour +14% | one-way 0.76 range/usual 1.20 | 23 books
+
+LEADER worst five dear, expiry
+12-01 14:21:13-14:22:30 25900PE paid 41.8 -21.1% SMALL_UP [COUNCIL SL] up60s 19.9% over10min 42.2% spread 0.36 best 1.4% at 0.0m | bid%/Nifty after 10s -1.4/+1 30s -9.3/-6 60s -12.7/-10 180s -37.3/-24 | best bid next hour +1% | one-way 0.56 range/usual 0.82 | 19 books
+12-22 13:46:14-13:46:50 25350CE paid 28.15 -19.9% STRAIGHT [COUNCIL SL] up60s 25.1% over10min 46.1% spread 0.36 best 0.5% at 0.0m | bid%/Nifty after 10s -6.8/-0 30s -13.2/-4 60s -14.7/-9 180s -21.8/-12 | best bid next hour +291% | one-way 0.64 range/usual 1.51 | 19 books
+11-23 14:34:36-14:36:20 25450PE paid 46.65 -19.6% SMALL_UP [COUNCIL SL] up60s 7.8% over10min 22.1% spread 0.32 best 4.3% at 0.6m | bid%/Nifty after 10s -6.9/-1 30s +1.4/+2 60s +0.2/-1 180s -16.0/-12 | best bid next hour +158% | one-way 0.80 range/usual 2.23 | 10 books
+12-15 10:52:18-10:55:44 25850CE paid 84.0 -18.6% UP_5 [COUNCIL SL] up60s 22.8% over10min 29.3% spread 0.24 best 9.9% at 0.7m | bid%/Nifty after 10s -3.6/+0 30s -1.6/+0 60s -2.4/+4 180s -11.1/-8 | best bid next hour +12% | one-way 0.41 range/usual 1.17 | 19 books
+11-23 12:55:23-12:56:43 25500PE paid 75.95 -18.4% SMALL_UP [COUNCIL SL] up60s 15.4% over10min 24.5% spread 0.26 best 4.9% at 0.1m | bid%/Nifty after 10s +2.5/+1 30s -4.1/-1 60s -7.6/-7 180s -11.4/-9 | best bid next hour +21% | one-way 0.86 range/usual 2.16 | 19 books
+
+LEADER five give-backs, expiry
+11-17 10:17:29-10:27:04 25350CE paid 85.2 -0.8% UP_10 [COUNCIL BE_LOCK] up60s 18.8% over10min 24.3% spread 0.29 best 22.2% at 5.0m | bid%/Nifty after 10s -3.0/-2 30s +0.3/-1 60s +15.3/+11 180s +4.4/-3 | best bid next hour +36% | one-way 0.83 range/usual 0.68 | 20 books
+12-15 13:43:05-13:49:04 26000PE paid 53.5 -1.4% UP_10 [COUNCIL BE_LOCK] up60s 6.1% over10min 34.1% spread 0.28 best 20.9% at 5.3m | bid%/Nifty after 10s -1.8/-0 30s -6.0/-1 60s -4.0/-2 180s -5.8/-8 | best bid next hour +48% | one-way 0.11 range/usual 0.89 | 20 books
+11-23 14:18:08-14:19:07 25400CE paid 68.5 -0.3% UP_10 [COUNCIL BE_LOCK] up60s 27.0% over10min 30.6% spread 0.29 best 20.4% at 0.6m | bid%/Nifty after 10s -2.9/+0 30s +2.6/+2 60s -2.7/+2 180s +15.3/+15 | best bid next hour +36% | one-way 0.83 range/usual 2.23 | 18 books
+11-17 11:56:06-12:05:27 25450CE paid 72.5 -2.0% UP_10 [COUNCIL BE_LOCK] up60s 39.1% over10min 38.8% spread 0.28 best 19.7% at 4.3m | bid%/Nifty after 10s -6.1/-3 30s -3.3/+1 60s +1.0/+2 180s +0.6/+2 | best bid next hour +19% | one-way 0.92 range/usual 0.89 | 21 books
+11-17 09:25:50-09:38:34 25400PE paid 110.05 -0.9% UP_10 [COUNCIL BE_LOCK] up60s 9.6% over10min 13.6% spread 0.27 best 19.3% at 11.3m | bid%/Nifty after 10s -7.7/-9 30s -7.2/-12 60s -8.4/-12 180s -10.7/-18 | best bid next hour +19% | one-way 0.38 range/usual 0.75 | 20 books
+
+LEADER best five, expiry
+12-08 10:15:05-10:29:08 25950CE paid 99.9 +92.5% WON [COUNCIL PREM_TRAIL] up60s 23.8% over10min 30.3% spread 0.15 best 110.5% at 12.1m | bid%/Nifty after 10s +5.6/+8 30s +16.0/+18 60s +32.8/+37 180s +33.0/+38 | best bid next hour +109% | one-way 0.94 range/usual 0.70 | 49 books
+12-01 12:04:42-12:16:38 25850CE paid 81.95 +73.3% WON [COUNCIL PREM_TRAIL] up60s 7.1% over10min 13.5% spread 0.24 best 90.1% at 11.7m | bid%/Nifty after 10s -2.0/+1 30s -1.3/+0 60s +4.1/+10 180s +4.8/+12 | best bid next hour +142% | one-way 0.57 range/usual 0.89 | 19 books
+12-22 14:30:41-14:36:15 25350CE paid 46.15 +67.5% WON [COUNCIL PREM_TRAIL] up60s 31.1% over10min 70.6% spread 0.43 best 87.7% at 5.3m | bid%/Nifty after 10s +5.5/+2 30s +21.3/+16 60s +39.7/+20 180s +28.1/+14 | best bid next hour +146% | one-way 0.53 range/usual 1.50 | 19 books
+11-17 13:04:22-13:09:30 25450PE paid 50.0 +66.6% WON [COUNCIL PREM_TRAIL] up60s 19.5% over10min 32.5% spread 0.20 best 79.8% at 4.8m | bid%/Nifty after 10s +3.9/+1 30s -3.0/+2 60s +9.6/+11 180s +30.9/+27 | best bid next hour +135% | one-way 0.65 range/usual 0.97 | 19 books
+12-08 11:52:55-12:05:29 26150PE paid 76.8 +56.8% WON [COUNCIL PREM_TRAIL] up60s 8.7% over10min 22.6% spread 0.26 best 73.2% at 12.2m | bid%/Nifty after 10s +1.6/+7 30s -3.2/+10 60s +2.2/+11 180s +12.5/+22 | best bid next hour +95% | one-way 0.81 range/usual 1.11 | 20 books
+
+LEADER worst five other days
+12-21 09:59:36-10:03:03 25600CE paid 102.5 -16.2% STRAIGHT [COUNCIL SL] up60s -9.5% over10min -3.1% spread 0.29 best 0.2% at 0.0m | bid%/Nifty after 10s -1.0/+0 30s -4.6/-2 60s -3.0/-2 180s -9.7/-12 | best bid next hour +4% | one-way 0.76 range/usual 1.04 | 19 books
+12-24 11:05:42-11:13:22 25400PE paid 159.9 -16.0% SMALL_UP [COUNCIL SL] up60s 2.1% over10min -3.5% spread 0.12 best 2.1% at 0.6m | bid%/Nifty after 10s -0.0/+3 30s +1.2/+8 60s -1.1/+2 180s -10.9/-24 | best bid next hour +2% | one-way 0.78 range/usual 1.07 | 19 books
+12-07 10:25:30-11:02:05 25800PE paid 127.25 -15.9% UP_5 [COUNCIL SL] up60s -0.7% over10min -9.8% spread 0.24 best 5.2% at 6.6m | bid%/Nifty after 10s -0.4/+2 30s -1.4/+1 60s -5.9/-6 180s -1.3/+3 | best bid next hour +5% | one-way 0.20 range/usual 0.54 | 18 books
+11-16 10:03:41-10:23:52 25300CE paid 111.1 -15.8% SMALL_UP [COUNCIL SL] up60s 4.0% over10min -8.4% spread 0.23 best 4.5% at 3.3m | bid%/Nifty after 10s -1.5/+1 30s -2.5/+1 60s -5.3/-0 180s +2.8/+13 | best bid next hour +4% | one-way 0.66 range/usual 0.83 | 18 books
+12-04 14:37:41-15:07:23 25800PE paid 156.1 -15.4% STRAIGHT [COUNCIL FWD_TRAIL] up60s -0.1% over10min -8.6% spread 0.22 best 0.1% at 3.8m | bid%/Nifty after 10s -1.8/-1 30s -1.2/-2 60s -4.2/-6 180s -2.1/+1 | best bid next hour +9% | one-way 0.14 range/usual 1.31 | 17 books
+
+PAIR losers on one-way starts after 10:00 / two-way
+                size  <lambda_0>  mean
+book       k                          
+apex_edge  0.0    19           9  2.36
+           1.0    22          10  2.72
+spot_orb45 0.0    17           9 -4.26
+           1.0    15           5  8.80
+[waited 39 s, ran 14 s, 183 MB]

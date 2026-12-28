@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 176, in serve
+    save()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 135, in save
+    archive.store(report)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 61, in store
+    _write(self.path / "comparison.json", ring.dumps(report))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 37, in _write
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\\fe4e6b10e20945a6b92046874c83ef8f\\comparison.json.tmp' -> 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\\fe4e6b10e20945a6b92046874c83ef8f\\comparison.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 207, in main
+    serve(shm, int(parent), Path(root), int(port))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 192, in serve
+    save(f"{type(exc).__name__} · {exc}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 135, in save
+    archive.store(report)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 61, in store
+    _write(self.path / "comparison.json", ring.dumps(report))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 37, in _write
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\\fe4e6b10e20945a6b92046874c83ef8f\\comparison.json.tmp' -> 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\\fe4e6b10e20945a6b92046874c83ef8f\\comparison.json'
+worker up after 15.9 s, first report status: Starting
+file held 2.23 s | worker exit code: 1
+engine side: paused True | engine log: ['SHADOW 24 stopped comparing: Comparison service exited']
+report now says: Starting | worker_error.txt last line: PermissionError: [WinError 5] Access is denied: 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\
+worker still running: False

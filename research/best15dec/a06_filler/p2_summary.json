@@ -1,0 +1,5545 @@
+{
+ "plain_BG": {
+  "all36": {
+   "end_rs": 3869237074,
+   "trades": 233,
+   "lost": 94,
+   "fall": -59.5
+  },
+  "live10": {
+   "end_rs": 647404,
+   "trades": 56,
+   "lost": 23,
+   "fall": -59.2
+  },
+  "first18": {
+   "end_rs": 9314389,
+   "trades": 117,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 40451558,
+   "trades": 116,
+   "lost": 42,
+   "fall": -59.5
+  },
+  "no_big_days": {
+   "end_rs": 73580577,
+   "trades": 212,
+   "lost": 90,
+   "fall": -59.5
+  },
+  "real_costs": {
+   "end_rs": 22294437,
+   "trades": 233,
+   "lost": 104,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 370066,
+   "trades": 56,
+   "lost": 25,
+   "fall": -64.2
+  },
+  "refused": [
+   27,
+   8,
+   0
+  ],
+  "days": [
+   13,
+   4,
+   19
+  ],
+  "fill_all36": {
+   "trades": 0,
+   "lost": 0,
+   "big_wins_20pct": 0,
+   "big_losses_20pct": 0,
+   "sum_pct": 0,
+   "days": 0
+  },
+  "fill_first18": {
+   "trades": 0,
+   "lost": 0,
+   "big_wins_20pct": 0,
+   "big_losses_20pct": 0,
+   "sum_pct": 0,
+   "days": 0
+  },
+  "fill_last18": {
+   "trades": 0,
+   "lost": 0,
+   "big_wins_20pct": 0,
+   "big_losses_20pct": 0,
+   "sum_pct": 0,
+   "days": 0
+  },
+  "fill_live10": {
+   "trades": 0,
+   "lost": 0,
+   "big_wins_20pct": 0,
+   "big_losses_20pct": 0,
+   "sum_pct": 0,
+   "days": 0
+  }
+ },
+ "days_with_window": {
+  "a": 20,
+  "b": 9,
+  "c": 12
+ },
+ "modes": {
+  "a_same": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 107,
+   "more_money": 44,
+   "more_costs": 41,
+   "more_live": 11,
+   "more_first18": 85,
+   "more_last18": 9,
+   "more_both_halves": 5,
+   "more_no_big": 41,
+   "all_checks": 3,
+   "all_checks_no_more_losers": [
+    "m2.0_s0.5_bookexit",
+    "spot_pb45",
+    "spot_pb45_r002"
+   ],
+   "filler_trades": 2748,
+   "filler_lost": 1563,
+   "filler_big_wins": 90,
+   "filler_big_losses": 26,
+   "rank_link_first18_to_last18": -0.03,
+   "top5_on_first18": [
+    {
+     "book": "spot_pb45",
+     "first18_x": 3.63,
+     "last18_x": 3.02,
+     "all36_x": 10.97,
+     "costs_x": 1.3,
+     "live_x": 2.08,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 46.1,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 5,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 123.6,
+      "days": 2
+     },
+     "acct_lost": 91,
+     "acct_trades": 239
+    },
+    {
+     "book": "p02_ctl_mom",
+     "first18_x": 2.61,
+     "last18_x": 0.65,
+     "all36_x": 1.7,
+     "costs_x": 0.99,
+     "live_x": 0.9,
+     "fill_first18": {
+      "trades": 38,
+      "lost": 14,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.9,
+      "days": 9
+     },
+     "fill_last18": {
+      "trades": 34,
+      "lost": 16,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 26.0,
+      "days": 6
+     },
+     "acct_lost": 121,
+     "acct_trades": 299
+    },
+    {
+     "book": "spot_dual",
+     "first18_x": 2.53,
+     "last18_x": 0.54,
+     "all36_x": 1.38,
+     "costs_x": 1.05,
+     "live_x": 0.42,
+     "fill_first18": {
+      "trades": 12,
+      "lost": 7,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 29.0,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 12,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.4,
+      "days": 4
+     },
+     "acct_lost": 108,
+     "acct_trades": 253
+    },
+    {
+     "book": "t28_tt8",
+     "first18_x": 2.38,
+     "last18_x": 0.61,
+     "all36_x": 1.45,
+     "costs_x": 1.04,
+     "live_x": 0.72,
+     "fill_first18": {
+      "trades": 12,
+      "lost": 6,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.1,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 13,
+      "lost": 10,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -46.8,
+      "days": 4
+     },
+     "acct_lost": 109,
+     "acct_trades": 257
+    },
+    {
+     "book": "lvl_trail_rx_c10",
+     "first18_x": 2.3,
+     "last18_x": 0.6,
+     "all36_x": 1.38,
+     "costs_x": 1.04,
+     "live_x": 0.72,
+     "fill_first18": {
+      "trades": 12,
+      "lost": 6,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 18.3,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 12,
+      "lost": 9,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -48.0,
+      "days": 4
+     },
+     "acct_lost": 108,
+     "acct_trades": 257
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "spot_pb45",
+     "last18_x": 3.02,
+     "first18_x": 3.63,
+     "all36_x": 10.97,
+     "costs_x": 1.3,
+     "live_x": 2.08,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 123.6,
+      "days": 2
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 46.1,
+      "days": 2
+     },
+     "acct_lost": 91,
+     "acct_trades": 239
+    },
+    {
+     "book": "spot_pb45_r002",
+     "last18_x": 3.02,
+     "first18_x": 2.72,
+     "all36_x": 8.22,
+     "costs_x": 1.26,
+     "live_x": 2.08,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 123.6,
+      "days": 2
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 23.4,
+      "days": 1
+     },
+     "acct_lost": 92,
+     "acct_trades": 240
+    },
+    {
+     "book": "spot_ft_prem10",
+     "last18_x": 1.61,
+     "first18_x": 0.39,
+     "all36_x": 0.63,
+     "costs_x": 0.88,
+     "live_x": 1.22,
+     "fill_last18": {
+      "trades": 42,
+      "lost": 17,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 88.7,
+      "days": 7
+     },
+     "fill_first18": {
+      "trades": 38,
+      "lost": 20,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -29.1,
+      "days": 7
+     },
+     "acct_lost": 129,
+     "acct_trades": 306
+    },
+    {
+     "book": "p02_top1",
+     "last18_x": 1.07,
+     "first18_x": 1.48,
+     "all36_x": 1.59,
+     "costs_x": 1.01,
+     "live_x": 0.96,
+     "fill_last18": {
+      "trades": 27,
+      "lost": 15,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -19.6,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 18,
+      "lost": 6,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 42.1,
+      "days": 4
+     },
+     "acct_lost": 112,
+     "acct_trades": 275
+    },
+    {
+     "book": "s01_transmit",
+     "last18_x": 1.04,
+     "first18_x": 1.05,
+     "all36_x": 1.09,
+     "costs_x": 0.99,
+     "live_x": 1.06,
+     "fill_last18": {
+      "trades": 16,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 5.4,
+      "days": 5
+     },
+     "fill_first18": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 4.8,
+      "days": 1
+     },
+     "acct_lost": 102,
+     "acct_trades": 250
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "spot_pb45",
+     "all36_x": 10.97,
+     "first18_x": 3.63,
+     "last18_x": 3.02,
+     "live_x": 2.08,
+     "nobig_x": 10.98,
+     "costs_x": 1.3,
+     "fill": {
+      "trades": 8,
+      "lost": 0,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 0,
+      "sum_pct": 169.7,
+      "days": 4
+     },
+     "acct": [
+      91,
+      239
+     ]
+    },
+    {
+     "book": "spot_pb45_r002",
+     "all36_x": 8.22,
+     "first18_x": 2.72,
+     "last18_x": 3.02,
+     "live_x": 2.08,
+     "nobig_x": 8.23,
+     "costs_x": 1.26,
+     "fill": {
+      "trades": 7,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 147.0,
+      "days": 3
+     },
+     "acct": [
+      92,
+      240
+     ]
+    },
+    {
+     "book": "spot_dc12_t12_1130",
+     "all36_x": 2.13,
+     "first18_x": 2.27,
+     "last18_x": 0.94,
+     "live_x": 1.08,
+     "nobig_x": 2.13,
+     "costs_x": 1.09,
+     "fill": {
+      "trades": 17,
+      "lost": 10,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 7.7,
+      "days": 10
+     },
+     "acct": [
+      103,
+      249
+     ]
+    },
+    {
+     "book": "p02_ctl_mom",
+     "all36_x": 1.7,
+     "first18_x": 2.61,
+     "last18_x": 0.65,
+     "live_x": 0.9,
+     "nobig_x": 1.62,
+     "costs_x": 0.99,
+     "fill": {
+      "trades": 72,
+      "lost": 30,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 94.9,
+      "days": 15
+     },
+     "acct": [
+      121,
+      299
+     ]
+    },
+    {
+     "book": "p02_top1",
+     "all36_x": 1.59,
+     "first18_x": 1.48,
+     "last18_x": 1.07,
+     "live_x": 0.96,
+     "nobig_x": 1.64,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 45,
+      "lost": 21,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 22.5,
+      "days": 10
+     },
+     "acct": [
+      112,
+      275
+     ]
+    },
+    {
+     "book": "t28_core_fill",
+     "all36_x": 1.57,
+     "first18_x": 2.22,
+     "last18_x": 0.7,
+     "live_x": 0.83,
+     "nobig_x": 1.57,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 19,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -9.9,
+      "days": 5
+     },
+     "acct": [
+      105,
+      251
+     ]
+    },
+    {
+     "book": "p02_clock",
+     "all36_x": 1.56,
+     "first18_x": 2.11,
+     "last18_x": 0.74,
+     "live_x": 0.77,
+     "nobig_x": 1.81,
+     "costs_x": 0.95,
+     "fill": {
+      "trades": 85,
+      "lost": 38,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 45.5,
+      "days": 13
+     },
+     "acct": [
+      128,
+      312
+     ]
+    },
+    {
+     "book": "t28_tt8",
+     "all36_x": 1.45,
+     "first18_x": 2.38,
+     "last18_x": 0.61,
+     "live_x": 0.72,
+     "nobig_x": 1.52,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 25,
+      "lost": 16,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -14.7,
+      "days": 7
+     },
+     "acct": [
+      109,
+      257
+     ]
+    }
+   ]
+  },
+  "b": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 110,
+   "more_money": 35,
+   "more_costs": 32,
+   "more_live": 10,
+   "more_first18": 39,
+   "more_last18": 8,
+   "more_both_halves": 1,
+   "more_no_big": 33,
+   "all_checks": 0,
+   "all_checks_no_more_losers": [],
+   "filler_trades": 689,
+   "filler_lost": 483,
+   "filler_big_wins": 46,
+   "filler_big_losses": 2,
+   "rank_link_first18_to_last18": 0.13,
+   "top5_on_first18": [
+    {
+     "book": "t28_nohigh",
+     "first18_x": 1.71,
+     "last18_x": 0.93,
+     "all36_x": 1.6,
+     "costs_x": 1.05,
+     "live_x": 0.94,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 51.5,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -6.5,
+      "days": 2
+     },
+     "acct_lost": 95,
+     "acct_trades": 238
+    },
+    {
+     "book": "lvl_trail_re",
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "all36_x": 1.42,
+     "costs_x": 1.04,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 42.1,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.4,
+      "days": 2
+     },
+     "acct_lost": 96,
+     "acct_trades": 238
+    },
+    {
+     "book": "t28_bidpile",
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "all36_x": 1.42,
+     "costs_x": 1.04,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 42.1,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.4,
+      "days": 2
+     },
+     "acct_lost": 96,
+     "acct_trades": 238
+    },
+    {
+     "book": "t28_gap",
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "all36_x": 1.42,
+     "costs_x": 1.04,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 42.1,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.4,
+      "days": 2
+     },
+     "acct_lost": 96,
+     "acct_trades": 238
+    },
+    {
+     "book": "t28_gap_ts",
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "all36_x": 1.42,
+     "costs_x": 1.04,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 42.1,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.4,
+      "days": 2
+     },
+     "acct_lost": 96,
+     "acct_trades": 238
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "n01_ctl_price",
+     "last18_x": 1.11,
+     "first18_x": 0.39,
+     "all36_x": 0.44,
+     "costs_x": 0.89,
+     "live_x": 1.22,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 11.5,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 9,
+      "lost": 4,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -6.8,
+      "days": 6
+     },
+     "acct_lost": 104,
+     "acct_trades": 249
+    },
+    {
+     "book": "n01_ctl_price_ind",
+     "last18_x": 1.11,
+     "first18_x": 0.39,
+     "all36_x": 0.44,
+     "costs_x": 0.89,
+     "live_x": 1.22,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 11.5,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 9,
+      "lost": 4,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -6.8,
+      "days": 6
+     },
+     "acct_lost": 104,
+     "acct_trades": 249
+    },
+    {
+     "book": "p02_top1",
+     "last18_x": 1.06,
+     "first18_x": 0.97,
+     "all36_x": 1.03,
+     "costs_x": 1.0,
+     "live_x": 1.03,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 6.5,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 4,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -1.9,
+      "days": 3
+     },
+     "acct_lost": 97,
+     "acct_trades": 240
+    },
+    {
+     "book": "p02_clock",
+     "last18_x": 1.06,
+     "first18_x": 0.84,
+     "all36_x": 0.88,
+     "costs_x": 0.98,
+     "live_x": 1.05,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 5.9,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -0.3,
+      "days": 4
+     },
+     "acct_lost": 99,
+     "acct_trades": 242
+    },
+    {
+     "book": "n02_ctl_mr",
+     "last18_x": 0.97,
+     "first18_x": 0.56,
+     "all36_x": 0.55,
+     "costs_x": 0.89,
+     "live_x": 0.93,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -2.6,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 9,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.5,
+      "days": 6
+     },
+     "acct_lost": 103,
+     "acct_trades": 249
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "t28_nohigh",
+     "all36_x": 1.6,
+     "first18_x": 1.71,
+     "last18_x": 0.93,
+     "live_x": 0.94,
+     "nobig_x": 1.59,
+     "costs_x": 1.05,
+     "fill": {
+      "trades": 5,
+      "lost": 2,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 44.9,
+      "days": 4
+     },
+     "acct": [
+      95,
+      238
+     ]
+    },
+    {
+     "book": "edge_breakout",
+     "all36_x": 1.52,
+     "first18_x": 1.52,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.51,
+     "costs_x": 1.05,
+     "fill": {
+      "trades": 4,
+      "lost": 1,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 36.9,
+      "days": 3
+     },
+     "acct": [
+      93,
+      236
+     ]
+    },
+    {
+     "book": "lvl_trail_re",
+     "all36_x": 1.42,
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "live_x": 0.92,
+     "nobig_x": 1.41,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 33.7,
+      "days": 4
+     },
+     "acct": [
+      96,
+      238
+     ]
+    },
+    {
+     "book": "t28_bidpile",
+     "all36_x": 1.42,
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "live_x": 0.92,
+     "nobig_x": 1.41,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 33.7,
+      "days": 4
+     },
+     "acct": [
+      96,
+      238
+     ]
+    },
+    {
+     "book": "t28_gap",
+     "all36_x": 1.42,
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "live_x": 0.92,
+     "nobig_x": 1.41,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 33.7,
+      "days": 4
+     },
+     "acct": [
+      96,
+      238
+     ]
+    },
+    {
+     "book": "t28_gap_ts",
+     "all36_x": 1.42,
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "live_x": 0.92,
+     "nobig_x": 1.41,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 33.7,
+      "days": 4
+     },
+     "acct": [
+      96,
+      238
+     ]
+    },
+    {
+     "book": "t28_ts",
+     "all36_x": 1.42,
+     "first18_x": 1.55,
+     "last18_x": 0.92,
+     "live_x": 0.92,
+     "nobig_x": 1.41,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 33.7,
+      "days": 4
+     },
+     "acct": [
+      96,
+      238
+     ]
+    },
+    {
+     "book": "m2.0_s0.5_d20",
+     "all36_x": 1.41,
+     "first18_x": 1.41,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.4,
+     "costs_x": 1.05,
+     "fill": {
+      "trades": 2,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 59.0,
+      "days": 2
+     },
+     "acct": [
+      96,
+      236
+     ]
+    }
+   ]
+  },
+  "c30_any": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 91,
+   "more_money": 30,
+   "more_costs": 24,
+   "more_live": 30,
+   "more_first18": 13,
+   "more_last18": 29,
+   "more_both_halves": 4,
+   "more_no_big": 30,
+   "all_checks": 3,
+   "all_checks_no_more_losers": [
+    "t28_fwd"
+   ],
+   "filler_trades": 1069,
+   "filler_lost": 680,
+   "filler_big_wins": 17,
+   "filler_big_losses": 2,
+   "rank_link_first18_to_last18": -0.21,
+   "top5_on_first18": [
+    {
+     "book": "fade_switch",
+     "first18_x": 1.57,
+     "last18_x": 0.96,
+     "all36_x": 1.5,
+     "costs_x": 0.97,
+     "live_x": 1.01,
+     "fill_first18": {
+      "trades": 35,
+      "lost": 12,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 52.0,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 22,
+      "lost": 13,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -2.8,
+      "days": 8
+     },
+     "acct_lost": 119,
+     "acct_trades": 289
+    },
+    {
+     "book": "spot_ft_prem10",
+     "first18_x": 1.49,
+     "last18_x": 1.06,
+     "all36_x": 1.57,
+     "costs_x": 1.04,
+     "live_x": 1.3,
+     "fill_first18": {
+      "trades": 11,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 45.7,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 8,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.3,
+      "days": 6
+     },
+     "acct_lost": 99,
+     "acct_trades": 249
+    },
+    {
+     "book": "fade_switch_r002",
+     "first18_x": 1.18,
+     "last18_x": 1.0,
+     "all36_x": 1.18,
+     "costs_x": 0.97,
+     "live_x": 1.07,
+     "fill_first18": {
+      "trades": 16,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 11.4,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 22,
+      "lost": 13,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 1.7,
+      "days": 8
+     },
+     "acct_lost": 115,
+     "acct_trades": 271
+    },
+    {
+     "book": "adv_expand",
+     "first18_x": 1.08,
+     "last18_x": 0.76,
+     "all36_x": 0.81,
+     "costs_x": 0.97,
+     "live_x": 0.75,
+     "fill_first18": {
+      "trades": 5,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 16.4,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 9,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -26.6,
+      "days": 7
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "c20_9s",
+     "first18_x": 1.05,
+     "last18_x": 1.92,
+     "all36_x": 2.0,
+     "costs_x": 1.09,
+     "live_x": 1.61,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.4,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 8,
+      "lost": 4,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.1,
+      "days": 6
+     },
+     "acct_lost": 96,
+     "acct_trades": 239
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "c20_9x_r004",
+     "last18_x": 1.92,
+     "first18_x": 0.94,
+     "all36_x": 1.81,
+     "costs_x": 1.06,
+     "live_x": 1.67,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.5,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -18.2,
+      "days": 2
+     },
+     "acct_lost": 95,
+     "acct_trades": 235
+    },
+    {
+     "book": "c20_9s",
+     "last18_x": 1.92,
+     "first18_x": 1.05,
+     "all36_x": 2.0,
+     "costs_x": 1.09,
+     "live_x": 1.61,
+     "fill_last18": {
+      "trades": 8,
+      "lost": 4,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.1,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.4,
+      "days": 3
+     },
+     "acct_lost": 96,
+     "acct_trades": 239
+    },
+    {
+     "book": "pgb_c20_9y",
+     "last18_x": 1.47,
+     "first18_x": 0.8,
+     "all36_x": 1.18,
+     "costs_x": 1.02,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 44.6,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    },
+    {
+     "book": "c20_9e",
+     "last18_x": 1.45,
+     "first18_x": 0.8,
+     "all36_x": 1.17,
+     "costs_x": 1.01,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    },
+    {
+     "book": "c20_9h",
+     "last18_x": 1.45,
+     "first18_x": 0.8,
+     "all36_x": 1.17,
+     "costs_x": 1.01,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "c20_9s",
+     "all36_x": 2.0,
+     "first18_x": 1.05,
+     "last18_x": 1.92,
+     "live_x": 1.61,
+     "nobig_x": 1.99,
+     "costs_x": 1.09,
+     "fill": {
+      "trades": 11,
+      "lost": 6,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 63.7,
+      "days": 9
+     },
+     "acct": [
+      96,
+      239
+     ]
+    },
+    {
+     "book": "c20_9x_r004",
+     "all36_x": 1.81,
+     "first18_x": 0.94,
+     "last18_x": 1.92,
+     "live_x": 1.67,
+     "nobig_x": 1.81,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 6
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "spot_ft_prem10",
+     "all36_x": 1.57,
+     "first18_x": 1.49,
+     "last18_x": 1.06,
+     "live_x": 1.3,
+     "nobig_x": 1.56,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 19,
+      "lost": 6,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 70.0,
+      "days": 8
+     },
+     "acct": [
+      99,
+      249
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.54,
+     "first18_x": 1.07,
+     "last18_x": 1.45,
+     "live_x": 1.05,
+     "nobig_x": 1.55,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 5,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.3,
+      "days": 5
+     },
+     "acct": [
+      93,
+      236
+     ]
+    },
+    {
+     "book": "fade_switch",
+     "all36_x": 1.5,
+     "first18_x": 1.57,
+     "last18_x": 0.96,
+     "live_x": 1.01,
+     "nobig_x": 1.49,
+     "costs_x": 0.97,
+     "fill": {
+      "trades": 57,
+      "lost": 25,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 49.3,
+      "days": 12
+     },
+     "acct": [
+      119,
+      289
+     ]
+    },
+    {
+     "book": "c20_9v",
+     "all36_x": 1.4,
+     "first18_x": 0.98,
+     "last18_x": 1.43,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 16,
+      "lost": 10,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 26.9,
+      "days": 12
+     },
+     "acct": [
+      100,
+      244
+     ]
+    },
+    {
+     "book": "c20_9t",
+     "all36_x": 1.39,
+     "first18_x": 0.97,
+     "last18_x": 1.44,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 16,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 27.7,
+      "days": 12
+     },
+     "acct": [
+      100,
+      245
+     ]
+    },
+    {
+     "book": "rev_fbreak",
+     "all36_x": 1.21,
+     "first18_x": 1.0,
+     "last18_x": 1.21,
+     "live_x": 1.21,
+     "nobig_x": 1.21,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 21.0,
+      "days": 1
+     },
+     "acct": [
+      94,
+      234
+     ]
+    }
+   ]
+  },
+  "c15_any": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 72,
+   "more_money": 29,
+   "more_costs": 21,
+   "more_live": 26,
+   "more_first18": 15,
+   "more_last18": 28,
+   "more_both_halves": 5,
+   "more_no_big": 28,
+   "all_checks": 2,
+   "all_checks_no_more_losers": [
+    "c20_9s",
+    "t28_fwd"
+   ],
+   "filler_trades": 805,
+   "filler_lost": 521,
+   "filler_big_wins": 16,
+   "filler_big_losses": 2,
+   "rank_link_first18_to_last18": -0.17,
+   "top5_on_first18": [
+    {
+     "book": "fade_switch",
+     "first18_x": 1.34,
+     "last18_x": 1.04,
+     "all36_x": 1.39,
+     "costs_x": 1.0,
+     "live_x": 1.0,
+     "fill_first18": {
+      "trades": 21,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.1,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 13,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 4.5,
+      "days": 8
+     },
+     "acct_lost": 109,
+     "acct_trades": 267
+    },
+    {
+     "book": "spot_ft_prem10",
+     "first18_x": 1.12,
+     "last18_x": 0.79,
+     "all36_x": 0.89,
+     "costs_x": 0.98,
+     "live_x": 0.98,
+     "fill_first18": {
+      "trades": 5,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 16.4,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 4,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.4,
+      "days": 4
+     },
+     "acct_lost": 98,
+     "acct_trades": 240
+    },
+    {
+     "book": "p02_clock",
+     "first18_x": 1.08,
+     "last18_x": 0.9,
+     "all36_x": 0.98,
+     "costs_x": 0.98,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 8.0,
+      "days": 1
+     },
+     "fill_last18": {
+      "trades": 11,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -9.8,
+      "days": 5
+     },
+     "acct_lost": 103,
+     "acct_trades": 247
+    },
+    {
+     "book": "fade_switch_r002",
+     "first18_x": 1.06,
+     "last18_x": 1.06,
+     "all36_x": 1.12,
+     "costs_x": 0.97,
+     "live_x": 1.02,
+     "fill_first18": {
+      "trades": 14,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 11.4,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 11,
+      "lost": 6,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 6.0,
+      "days": 8
+     },
+     "acct_lost": 107,
+     "acct_trades": 258
+    },
+    {
+     "book": "adv_expand",
+     "first18_x": 1.06,
+     "last18_x": 0.93,
+     "all36_x": 0.98,
+     "costs_x": 1.0,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 8.4,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -7.6,
+      "days": 6
+     },
+     "acct_lost": 99,
+     "acct_trades": 242
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "c20_9s",
+     "last18_x": 2.08,
+     "first18_x": 1.05,
+     "all36_x": 2.18,
+     "costs_x": 1.1,
+     "live_x": 1.75,
+     "fill_last18": {
+      "trades": 7,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 76.0,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.4,
+      "days": 3
+     },
+     "acct_lost": 95,
+     "acct_trades": 238
+    },
+    {
+     "book": "c20_9x_r004",
+     "last18_x": 1.92,
+     "first18_x": 0.94,
+     "all36_x": 1.81,
+     "costs_x": 1.06,
+     "live_x": 1.67,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.5,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -18.2,
+      "days": 2
+     },
+     "acct_lost": 95,
+     "acct_trades": 235
+    },
+    {
+     "book": "pgb_c20_9y",
+     "last18_x": 1.47,
+     "first18_x": 0.8,
+     "all36_x": 1.18,
+     "costs_x": 1.02,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 44.6,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    },
+    {
+     "book": "c20_9e",
+     "last18_x": 1.45,
+     "first18_x": 0.8,
+     "all36_x": 1.17,
+     "costs_x": 1.01,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    },
+    {
+     "book": "c20_9h",
+     "last18_x": 1.45,
+     "first18_x": 0.8,
+     "all36_x": 1.17,
+     "costs_x": 1.01,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "c20_9s",
+     "all36_x": 2.18,
+     "first18_x": 1.05,
+     "last18_x": 2.08,
+     "live_x": 1.75,
+     "nobig_x": 2.16,
+     "costs_x": 1.1,
+     "fill": {
+      "trades": 10,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 71.6,
+      "days": 9
+     },
+     "acct": [
+      95,
+      238
+     ]
+    },
+    {
+     "book": "c20_9x_r004",
+     "all36_x": 1.81,
+     "first18_x": 0.94,
+     "last18_x": 1.92,
+     "live_x": 1.67,
+     "nobig_x": 1.81,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 6
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "c20_9v",
+     "all36_x": 1.4,
+     "first18_x": 0.98,
+     "last18_x": 1.43,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 16,
+      "lost": 10,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 26.9,
+      "days": 12
+     },
+     "acct": [
+      100,
+      244
+     ]
+    },
+    {
+     "book": "c20_9t",
+     "all36_x": 1.39,
+     "first18_x": 0.97,
+     "last18_x": 1.44,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 16,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 27.7,
+      "days": 12
+     },
+     "acct": [
+      100,
+      245
+     ]
+    },
+    {
+     "book": "fade_switch",
+     "all36_x": 1.39,
+     "first18_x": 1.34,
+     "last18_x": 1.04,
+     "live_x": 1.0,
+     "nobig_x": 1.39,
+     "costs_x": 1.0,
+     "fill": {
+      "trades": 34,
+      "lost": 15,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 36.6,
+      "days": 12
+     },
+     "acct": [
+      109,
+      267
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.36,
+     "first18_x": 1.07,
+     "last18_x": 1.27,
+     "live_x": 1.05,
+     "nobig_x": 1.36,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 4,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 23.1,
+      "days": 4
+     },
+     "acct": [
+      94,
+      236
+     ]
+    },
+    {
+     "book": "pgb_c20_9y",
+     "all36_x": 1.18,
+     "first18_x": 0.8,
+     "last18_x": 1.47,
+     "live_x": 1.38,
+     "nobig_x": 1.18,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 16,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 9.0,
+      "days": 12
+     },
+     "acct": [
+      102,
+      244
+     ]
+    },
+    {
+     "book": "c20_9e",
+     "all36_x": 1.17,
+     "first18_x": 0.8,
+     "last18_x": 1.45,
+     "live_x": 1.38,
+     "nobig_x": 1.17,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 16,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 7.7,
+      "days": 12
+     },
+     "acct": [
+      102,
+      244
+     ]
+    }
+   ]
+  },
+  "c60_any": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 95,
+   "more_money": 46,
+   "more_costs": 25,
+   "more_live": 44,
+   "more_first18": 19,
+   "more_last18": 45,
+   "more_both_halves": 8,
+   "more_no_big": 46,
+   "all_checks": 3,
+   "all_checks_no_more_losers": [],
+   "filler_trades": 1432,
+   "filler_lost": 855,
+   "filler_big_wins": 17,
+   "filler_big_losses": 2,
+   "rank_link_first18_to_last18": -0.01,
+   "top5_on_first18": [
+    {
+     "book": "spot_ft_prem10",
+     "first18_x": 1.77,
+     "last18_x": 1.04,
+     "all36_x": 1.84,
+     "costs_x": 1.05,
+     "live_x": 1.43,
+     "fill_first18": {
+      "trades": 16,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 62.9,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 18,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 27.8,
+      "days": 7
+     },
+     "acct_lost": 105,
+     "acct_trades": 263
+    },
+    {
+     "book": "fade_switch_r002",
+     "first18_x": 1.63,
+     "last18_x": 1.19,
+     "all36_x": 1.94,
+     "costs_x": 1.0,
+     "live_x": 1.24,
+     "fill_first18": {
+      "trades": 29,
+      "lost": 11,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.6,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 33,
+      "lost": 18,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 4.2,
+      "days": 8
+     },
+     "acct_lost": 122,
+     "acct_trades": 294
+    },
+    {
+     "book": "fade_switch",
+     "first18_x": 1.62,
+     "last18_x": 1.15,
+     "all36_x": 1.87,
+     "costs_x": 0.99,
+     "live_x": 1.2,
+     "fill_first18": {
+      "trades": 42,
+      "lost": 14,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 64.8,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 36,
+      "lost": 18,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 16.8,
+      "days": 8
+     },
+     "acct_lost": 126,
+     "acct_trades": 310
+    },
+    {
+     "book": "s03_recruit",
+     "first18_x": 1.36,
+     "last18_x": 0.85,
+     "all36_x": 1.15,
+     "costs_x": 0.91,
+     "live_x": 0.82,
+     "fill_first18": {
+      "trades": 43,
+      "lost": 22,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 5.9,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 54,
+      "lost": 35,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -12.1,
+      "days": 8
+     },
+     "acct_lost": 148,
+     "acct_trades": 326
+    },
+    {
+     "book": "t28_fwd",
+     "first18_x": 1.19,
+     "last18_x": 1.22,
+     "all36_x": 1.44,
+     "costs_x": 1.04,
+     "live_x": 0.88,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -0.2,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 6,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 25.4,
+      "days": 5
+     },
+     "acct_lost": 95,
+     "acct_trades": 238
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "c20_9x_r004",
+     "last18_x": 1.92,
+     "first18_x": 0.94,
+     "all36_x": 1.81,
+     "costs_x": 1.06,
+     "live_x": 1.67,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.5,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -18.2,
+      "days": 2
+     },
+     "acct_lost": 95,
+     "acct_trades": 235
+    },
+    {
+     "book": "pgb_c20_9y",
+     "last18_x": 1.47,
+     "first18_x": 0.87,
+     "all36_x": 1.29,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 44.6,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "c20_9e",
+     "last18_x": 1.45,
+     "first18_x": 0.87,
+     "all36_x": 1.27,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "c20_9h",
+     "last18_x": 1.45,
+     "first18_x": 0.87,
+     "all36_x": 1.27,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "c20_9x",
+     "last18_x": 1.45,
+     "first18_x": 0.87,
+     "all36_x": 1.27,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "fade_switch_r002",
+     "all36_x": 1.94,
+     "first18_x": 1.63,
+     "last18_x": 1.19,
+     "live_x": 1.24,
+     "nobig_x": 1.92,
+     "costs_x": 1.0,
+     "fill": {
+      "trades": 62,
+      "lost": 29,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 54.8,
+      "days": 12
+     },
+     "acct": [
+      122,
+      294
+     ]
+    },
+    {
+     "book": "fade_switch",
+     "all36_x": 1.87,
+     "first18_x": 1.62,
+     "last18_x": 1.15,
+     "live_x": 1.2,
+     "nobig_x": 1.86,
+     "costs_x": 0.99,
+     "fill": {
+      "trades": 78,
+      "lost": 32,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 81.6,
+      "days": 12
+     },
+     "acct": [
+      126,
+      310
+     ]
+    },
+    {
+     "book": "spot_ft_prem10",
+     "all36_x": 1.84,
+     "first18_x": 1.77,
+     "last18_x": 1.04,
+     "live_x": 1.43,
+     "nobig_x": 1.83,
+     "costs_x": 1.05,
+     "fill": {
+      "trades": 34,
+      "lost": 13,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 90.7,
+      "days": 10
+     },
+     "acct": [
+      105,
+      263
+     ]
+    },
+    {
+     "book": "c20_9x_r004",
+     "all36_x": 1.81,
+     "first18_x": 0.94,
+     "last18_x": 1.92,
+     "live_x": 1.67,
+     "nobig_x": 1.81,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 6
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "c20_9v",
+     "all36_x": 1.66,
+     "first18_x": 1.16,
+     "last18_x": 1.43,
+     "live_x": 1.38,
+     "nobig_x": 1.64,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 17,
+      "lost": 10,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 40.7,
+      "days": 12
+     },
+     "acct": [
+      100,
+      245
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.44,
+     "first18_x": 1.19,
+     "last18_x": 1.22,
+     "live_x": 0.88,
+     "nobig_x": 1.44,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 9,
+      "lost": 4,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 25.2,
+      "days": 7
+     },
+     "acct": [
+      95,
+      238
+     ]
+    },
+    {
+     "book": "c20_9t",
+     "all36_x": 1.4,
+     "first18_x": 0.97,
+     "last18_x": 1.44,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 17,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.9,
+      "days": 12
+     },
+     "acct": [
+      100,
+      246
+     ]
+    },
+    {
+     "book": "pgb_c20_9y",
+     "all36_x": 1.29,
+     "first18_x": 0.87,
+     "last18_x": 1.47,
+     "live_x": 1.38,
+     "nobig_x": 1.28,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 17,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 22.8,
+      "days": 12
+     },
+     "acct": [
+      102,
+      245
+     ]
+    }
+   ]
+  },
+  "c30_same": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 91,
+   "more_money": 27,
+   "more_costs": 23,
+   "more_live": 29,
+   "more_first18": 8,
+   "more_last18": 27,
+   "more_both_halves": 3,
+   "more_no_big": 26,
+   "all_checks": 2,
+   "all_checks_no_more_losers": [
+    "c20_9s",
+    "t28_fwd"
+   ],
+   "filler_trades": 765,
+   "filler_lost": 501,
+   "filler_big_wins": 17,
+   "filler_big_losses": 2,
+   "rank_link_first18_to_last18": -0.2,
+   "top5_on_first18": [
+    {
+     "book": "s03_recruit",
+     "first18_x": 1.06,
+     "last18_x": 1.13,
+     "all36_x": 1.19,
+     "costs_x": 0.96,
+     "live_x": 1.04,
+     "fill_first18": {
+      "trades": 21,
+      "lost": 9,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 5.9,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 24,
+      "lost": 13,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 8.6,
+      "days": 8
+     },
+     "acct_lost": 115,
+     "acct_trades": 277
+    },
+    {
+     "book": "fade_switch",
+     "first18_x": 1.05,
+     "last18_x": 0.95,
+     "all36_x": 1.0,
+     "costs_x": 0.95,
+     "live_x": 1.02,
+     "fill_first18": {
+      "trades": 14,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 1.7,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 16,
+      "lost": 10,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.1,
+      "days": 8
+     },
+     "acct_lost": 111,
+     "acct_trades": 263
+    },
+    {
+     "book": "c20_9s",
+     "first18_x": 1.05,
+     "last18_x": 2.08,
+     "all36_x": 2.18,
+     "costs_x": 1.1,
+     "live_x": 1.75,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.4,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 7,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 76.0,
+      "days": 6
+     },
+     "acct_lost": 95,
+     "acct_trades": 238
+    },
+    {
+     "book": "n02_relax",
+     "first18_x": 0.99,
+     "last18_x": 1.03,
+     "all36_x": 1.02,
+     "costs_x": 1.0,
+     "live_x": 0.99,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 0.0,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 3.4,
+      "days": 2
+     },
+     "acct_lost": 96,
+     "acct_trades": 239
+    },
+    {
+     "book": "c20_9v",
+     "first18_x": 0.98,
+     "last18_x": 1.43,
+     "all36_x": 1.4,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_first18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -14.0,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 40.9,
+      "days": 8
+     },
+     "acct_lost": 100,
+     "acct_trades": 244
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "c20_9s",
+     "last18_x": 2.08,
+     "first18_x": 1.05,
+     "all36_x": 2.18,
+     "costs_x": 1.1,
+     "live_x": 1.75,
+     "fill_last18": {
+      "trades": 7,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 76.0,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.4,
+      "days": 3
+     },
+     "acct_lost": 95,
+     "acct_trades": 238
+    },
+    {
+     "book": "c20_9x_r004",
+     "last18_x": 1.92,
+     "first18_x": 0.94,
+     "all36_x": 1.81,
+     "costs_x": 1.06,
+     "live_x": 1.67,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.5,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -18.2,
+      "days": 2
+     },
+     "acct_lost": 95,
+     "acct_trades": 235
+    },
+    {
+     "book": "pgb_c20_9y",
+     "last18_x": 1.47,
+     "first18_x": 0.8,
+     "all36_x": 1.18,
+     "costs_x": 1.02,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 44.6,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    },
+    {
+     "book": "c20_9e",
+     "last18_x": 1.45,
+     "first18_x": 0.8,
+     "all36_x": 1.17,
+     "costs_x": 1.01,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    },
+    {
+     "book": "c20_9h",
+     "last18_x": 1.45,
+     "first18_x": 0.8,
+     "all36_x": 1.17,
+     "costs_x": 1.01,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 244
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "c20_9s",
+     "all36_x": 2.18,
+     "first18_x": 1.05,
+     "last18_x": 2.08,
+     "live_x": 1.75,
+     "nobig_x": 2.16,
+     "costs_x": 1.1,
+     "fill": {
+      "trades": 10,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 71.6,
+      "days": 9
+     },
+     "acct": [
+      95,
+      238
+     ]
+    },
+    {
+     "book": "c20_9x_r004",
+     "all36_x": 1.81,
+     "first18_x": 0.94,
+     "last18_x": 1.92,
+     "live_x": 1.67,
+     "nobig_x": 1.81,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 6
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.54,
+     "first18_x": 1.07,
+     "last18_x": 1.45,
+     "live_x": 1.05,
+     "nobig_x": 1.55,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 5,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.3,
+      "days": 5
+     },
+     "acct": [
+      93,
+      236
+     ]
+    },
+    {
+     "book": "c20_9v",
+     "all36_x": 1.4,
+     "first18_x": 0.98,
+     "last18_x": 1.43,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 16,
+      "lost": 10,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 26.9,
+      "days": 12
+     },
+     "acct": [
+      100,
+      244
+     ]
+    },
+    {
+     "book": "c20_9t",
+     "all36_x": 1.39,
+     "first18_x": 0.97,
+     "last18_x": 1.44,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 16,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 27.7,
+      "days": 12
+     },
+     "acct": [
+      100,
+      245
+     ]
+    },
+    {
+     "book": "rev_fbreak",
+     "all36_x": 1.21,
+     "first18_x": 1.0,
+     "last18_x": 1.21,
+     "live_x": 1.21,
+     "nobig_x": 1.21,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 21.0,
+      "days": 1
+     },
+     "acct": [
+      94,
+      234
+     ]
+    },
+    {
+     "book": "s03_recruit",
+     "all36_x": 1.19,
+     "first18_x": 1.06,
+     "last18_x": 1.13,
+     "live_x": 1.04,
+     "nobig_x": 1.19,
+     "costs_x": 0.96,
+     "fill": {
+      "trades": 45,
+      "lost": 22,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 14.5,
+      "days": 12
+     },
+     "acct": [
+      115,
+      277
+     ]
+    },
+    {
+     "book": "pgb_c20_9y",
+     "all36_x": 1.18,
+     "first18_x": 0.8,
+     "last18_x": 1.47,
+     "live_x": 1.38,
+     "nobig_x": 1.18,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 16,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 9.0,
+      "days": 12
+     },
+     "acct": [
+      102,
+      244
+     ]
+    }
+   ]
+  },
+  "c60_same": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 94,
+   "more_money": 33,
+   "more_costs": 25,
+   "more_live": 31,
+   "more_first18": 17,
+   "more_last18": 32,
+   "more_both_halves": 4,
+   "more_no_big": 34,
+   "all_checks": 2,
+   "all_checks_no_more_losers": [],
+   "filler_trades": 1030,
+   "filler_lost": 646,
+   "filler_big_wins": 17,
+   "filler_big_losses": 2,
+   "rank_link_first18_to_last18": -0.11,
+   "top5_on_first18": [
+    {
+     "book": "c20_9v",
+     "first18_x": 1.16,
+     "last18_x": 1.43,
+     "all36_x": 1.66,
+     "costs_x": 1.06,
+     "live_x": 1.38,
+     "fill_first18": {
+      "trades": 6,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -0.2,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 40.9,
+      "days": 8
+     },
+     "acct_lost": 100,
+     "acct_trades": 245
+    },
+    {
+     "book": "n02_ctl_mr",
+     "first18_x": 1.14,
+     "last18_x": 0.87,
+     "all36_x": 1.0,
+     "costs_x": 0.92,
+     "live_x": 0.92,
+     "fill_first18": {
+      "trades": 25,
+      "lost": 11,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 13.0,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 33,
+      "lost": 20,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -5.0,
+      "days": 8
+     },
+     "acct_lost": 124,
+     "acct_trades": 288
+    },
+    {
+     "book": "spot_dc12_t12",
+     "first18_x": 1.12,
+     "last18_x": 0.9,
+     "all36_x": 1.01,
+     "costs_x": 0.97,
+     "live_x": 0.94,
+     "fill_first18": {
+      "trades": 8,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -14.6,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 14,
+      "lost": 10,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.1,
+      "days": 6
+     },
+     "acct_lost": 110,
+     "acct_trades": 254
+    },
+    {
+     "book": "spot_dc12_t12_1130",
+     "first18_x": 1.12,
+     "last18_x": 0.9,
+     "all36_x": 1.01,
+     "costs_x": 0.97,
+     "live_x": 0.94,
+     "fill_first18": {
+      "trades": 8,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -14.6,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 14,
+      "lost": 10,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.1,
+      "days": 6
+     },
+     "acct_lost": 110,
+     "acct_trades": 254
+    },
+    {
+     "book": "spot_dc12_t12_nolock",
+     "first18_x": 1.12,
+     "last18_x": 0.9,
+     "all36_x": 1.01,
+     "costs_x": 0.97,
+     "live_x": 0.94,
+     "fill_first18": {
+      "trades": 8,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -14.6,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 14,
+      "lost": 10,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -8.1,
+      "days": 6
+     },
+     "acct_lost": 110,
+     "acct_trades": 254
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "c20_9x_r004",
+     "last18_x": 1.92,
+     "first18_x": 0.94,
+     "all36_x": 1.81,
+     "costs_x": 1.06,
+     "live_x": 1.67,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.5,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -18.2,
+      "days": 2
+     },
+     "acct_lost": 95,
+     "acct_trades": 235
+    },
+    {
+     "book": "c20_9s",
+     "last18_x": 1.92,
+     "first18_x": 1.05,
+     "all36_x": 2.0,
+     "costs_x": 1.09,
+     "live_x": 1.61,
+     "fill_last18": {
+      "trades": 8,
+      "lost": 4,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 68.1,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.4,
+      "days": 3
+     },
+     "acct_lost": 96,
+     "acct_trades": 239
+    },
+    {
+     "book": "pgb_c20_9y",
+     "last18_x": 1.47,
+     "first18_x": 0.87,
+     "all36_x": 1.29,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 44.6,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "c20_9e",
+     "last18_x": 1.45,
+     "first18_x": 0.87,
+     "all36_x": 1.27,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "c20_9h",
+     "last18_x": 1.45,
+     "first18_x": 0.87,
+     "all36_x": 1.27,
+     "costs_x": 1.03,
+     "live_x": 1.38,
+     "fill_last18": {
+      "trades": 11,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.8,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "c20_9s",
+     "all36_x": 2.0,
+     "first18_x": 1.05,
+     "last18_x": 1.92,
+     "live_x": 1.61,
+     "nobig_x": 1.99,
+     "costs_x": 1.09,
+     "fill": {
+      "trades": 11,
+      "lost": 6,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 63.7,
+      "days": 9
+     },
+     "acct": [
+      96,
+      239
+     ]
+    },
+    {
+     "book": "c20_9x_r004",
+     "all36_x": 1.81,
+     "first18_x": 0.94,
+     "last18_x": 1.92,
+     "live_x": 1.67,
+     "nobig_x": 1.81,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 6
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "c20_9v",
+     "all36_x": 1.66,
+     "first18_x": 1.16,
+     "last18_x": 1.43,
+     "live_x": 1.38,
+     "nobig_x": 1.64,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 17,
+      "lost": 10,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 40.7,
+      "days": 12
+     },
+     "acct": [
+      100,
+      245
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.43,
+     "first18_x": 1.07,
+     "last18_x": 1.34,
+     "live_x": 0.97,
+     "nobig_x": 1.43,
+     "costs_x": 1.05,
+     "fill": {
+      "trades": 7,
+      "lost": 3,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.8,
+      "days": 6
+     },
+     "acct": [
+      95,
+      238
+     ]
+    },
+    {
+     "book": "c20_9t",
+     "all36_x": 1.4,
+     "first18_x": 0.97,
+     "last18_x": 1.44,
+     "live_x": 1.38,
+     "nobig_x": 1.4,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 17,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.9,
+      "days": 12
+     },
+     "acct": [
+      100,
+      246
+     ]
+    },
+    {
+     "book": "pgb_c20_9y",
+     "all36_x": 1.29,
+     "first18_x": 0.87,
+     "last18_x": 1.47,
+     "live_x": 1.38,
+     "nobig_x": 1.28,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 17,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 22.8,
+      "days": 12
+     },
+     "acct": [
+      102,
+      245
+     ]
+    },
+    {
+     "book": "c20_9e",
+     "all36_x": 1.27,
+     "first18_x": 0.87,
+     "last18_x": 1.45,
+     "live_x": 1.38,
+     "nobig_x": 1.27,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 17,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 21.5,
+      "days": 12
+     },
+     "acct": [
+      102,
+      245
+     ]
+    },
+    {
+     "book": "c20_9h",
+     "all36_x": 1.27,
+     "first18_x": 0.87,
+     "last18_x": 1.45,
+     "live_x": 1.38,
+     "nobig_x": 1.27,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 17,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 21.5,
+      "days": 12
+     },
+     "acct": [
+      102,
+      245
+     ]
+    }
+   ]
+  },
+  "a_any": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 111,
+   "more_money": 19,
+   "more_costs": 17,
+   "more_live": 14,
+   "more_first18": 81,
+   "more_last18": 9,
+   "more_both_halves": 2,
+   "more_no_big": 23,
+   "all_checks": 1,
+   "all_checks_no_more_losers": [
+    "fade3x"
+   ],
+   "filler_trades": 4308,
+   "filler_lost": 2513,
+   "filler_big_wins": 193,
+   "filler_big_losses": 27,
+   "rank_link_first18_to_last18": -0.35,
+   "top5_on_first18": [
+    {
+     "book": "p02_ctl_mom",
+     "first18_x": 3.0,
+     "last18_x": 0.18,
+     "all36_x": 0.56,
+     "costs_x": 0.82,
+     "live_x": 0.46,
+     "fill_first18": {
+      "trades": 62,
+      "lost": 23,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 94.5,
+      "days": 10
+     },
+     "fill_last18": {
+      "trades": 52,
+      "lost": 33,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -71.8,
+      "days": 9
+     },
+     "acct_lost": 147,
+     "acct_trades": 339
+    },
+    {
+     "book": "spot_dual",
+     "first18_x": 2.19,
+     "last18_x": 0.13,
+     "all36_x": 0.28,
+     "costs_x": 0.82,
+     "live_x": 0.22,
+     "fill_first18": {
+      "trades": 15,
+      "lost": 9,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 15.2,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 26,
+      "lost": 19,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 1,
+      "sum_pct": -60.4,
+      "days": 6
+     },
+     "acct_lost": 118,
+     "acct_trades": 266
+    },
+    {
+     "book": "t28_tt8",
+     "first18_x": 2.18,
+     "last18_x": 0.2,
+     "all36_x": 0.44,
+     "costs_x": 0.87,
+     "live_x": 0.31,
+     "fill_first18": {
+      "trades": 15,
+      "lost": 8,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 23.9,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 28,
+      "lost": 20,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 0,
+      "sum_pct": -9.0,
+      "days": 5
+     },
+     "acct_lost": 119,
+     "acct_trades": 269
+    },
+    {
+     "book": "p02_top1",
+     "first18_x": 2.15,
+     "last18_x": 0.29,
+     "all36_x": 0.62,
+     "costs_x": 0.85,
+     "live_x": 0.39,
+     "fill_first18": {
+      "trades": 20,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 46.5,
+      "days": 5
+     },
+     "fill_last18": {
+      "trades": 48,
+      "lost": 26,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -13.4,
+      "days": 7
+     },
+     "acct_lost": 124,
+     "acct_trades": 295
+    },
+    {
+     "book": "lvl_trail_rx_c10",
+     "first18_x": 1.99,
+     "last18_x": 0.22,
+     "all36_x": 0.44,
+     "costs_x": 0.88,
+     "live_x": 0.39,
+     "fill_first18": {
+      "trades": 15,
+      "lost": 8,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 4.5,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 26,
+      "lost": 19,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 0,
+      "sum_pct": -21.6,
+      "days": 5
+     },
+     "acct_lost": 118,
+     "acct_trades": 268
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "spot_pb45_r002",
+     "last18_x": 3.26,
+     "first18_x": 0.59,
+     "all36_x": 1.93,
+     "costs_x": 1.12,
+     "live_x": 2.08,
+     "fill_last18": {
+      "trades": 6,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 132.5,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 1,
+      "sum_pct": -38.7,
+      "days": 1
+     },
+     "acct_lost": 93,
+     "acct_trades": 239
+    },
+    {
+     "book": "spot_pb45",
+     "last18_x": 2.31,
+     "first18_x": 0.78,
+     "all36_x": 1.82,
+     "costs_x": 1.12,
+     "live_x": 1.62,
+     "fill_last18": {
+      "trades": 8,
+      "lost": 2,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 1,
+      "sum_pct": 101.4,
+      "days": 5
+     },
+     "fill_first18": {
+      "trades": 4,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 1,
+      "sum_pct": -15.9,
+      "days": 2
+     },
+     "acct_lost": 94,
+     "acct_trades": 240
+    },
+    {
+     "book": "p02_clock",
+     "last18_x": 1.19,
+     "first18_x": 1.41,
+     "all36_x": 1.67,
+     "costs_x": 0.89,
+     "live_x": 1.06,
+     "fill_last18": {
+      "trades": 100,
+      "lost": 45,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 90.1,
+      "days": 9
+     },
+     "fill_first18": {
+      "trades": 55,
+      "lost": 22,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 38.3,
+      "days": 7
+     },
+     "acct_lost": 158,
+     "acct_trades": 379
+    },
+    {
+     "book": "s01_transmit",
+     "last18_x": 1.18,
+     "first18_x": 0.9,
+     "all36_x": 1.07,
+     "costs_x": 0.97,
+     "live_x": 1.22,
+     "fill_last18": {
+      "trades": 26,
+      "lost": 12,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 10.7,
+      "days": 7
+     },
+     "fill_first18": {
+      "trades": 9,
+      "lost": 6,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -9.9,
+      "days": 3
+     },
+     "acct_lost": 111,
+     "acct_trades": 267
+    },
+    {
+     "book": "m2.0_s0.5_bookexit",
+     "last18_x": 1.08,
+     "first18_x": 1.0,
+     "all36_x": 1.08,
+     "costs_x": 1.0,
+     "live_x": 1.11,
+     "fill_last18": {
+      "trades": 5,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 6.0,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 0.7,
+      "days": 2
+     },
+     "acct_lost": 98,
+     "acct_trades": 240
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "spot_pb45_r002",
+     "all36_x": 1.93,
+     "first18_x": 0.59,
+     "last18_x": 3.26,
+     "live_x": 2.08,
+     "nobig_x": 1.77,
+     "costs_x": 1.12,
+     "fill": {
+      "trades": 9,
+      "lost": 1,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 1,
+      "sum_pct": 93.8,
+      "days": 4
+     },
+     "acct": [
+      93,
+      239
+     ]
+    },
+    {
+     "book": "spot_pb45",
+     "all36_x": 1.82,
+     "first18_x": 0.78,
+     "last18_x": 2.31,
+     "live_x": 1.62,
+     "nobig_x": 1.67,
+     "costs_x": 1.12,
+     "fill": {
+      "trades": 12,
+      "lost": 3,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 2,
+      "sum_pct": 85.4,
+      "days": 7
+     },
+     "acct": [
+      94,
+      240
+     ]
+    },
+    {
+     "book": "p02_clock",
+     "all36_x": 1.67,
+     "first18_x": 1.41,
+     "last18_x": 1.19,
+     "live_x": 1.06,
+     "nobig_x": 2.01,
+     "costs_x": 0.89,
+     "fill": {
+      "trades": 155,
+      "lost": 67,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 128.4,
+      "days": 16
+     },
+     "acct": [
+      158,
+      379
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.43,
+     "first18_x": 1.51,
+     "last18_x": 0.94,
+     "live_x": 0.98,
+     "nobig_x": 1.21,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 35,
+      "lost": 16,
+      "big_wins_20pct": 5,
+      "big_losses_20pct": 0,
+      "sum_pct": 105.6,
+      "days": 13
+     },
+     "acct": [
+      108,
+      264
+     ]
+    },
+    {
+     "book": "fade3x",
+     "all36_x": 1.41,
+     "first18_x": 1.34,
+     "last18_x": 1.05,
+     "live_x": 1.05,
+     "nobig_x": 1.41,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 2,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 59.3,
+      "days": 2
+     },
+     "acct": [
+      94,
+      234
+     ]
+    },
+    {
+     "book": "fade60x",
+     "all36_x": 1.25,
+     "first18_x": 1.0,
+     "last18_x": 1.25,
+     "live_x": 1.25,
+     "nobig_x": 1.25,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 51.1,
+      "days": 1
+     },
+     "acct": [
+      94,
+      233
+     ]
+    },
+    {
+     "book": "ch_break",
+     "all36_x": 1.16,
+     "first18_x": 1.47,
+     "last18_x": 0.79,
+     "live_x": 0.8,
+     "nobig_x": 1.16,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 6,
+      "lost": 4,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 45.9,
+      "days": 3
+     },
+     "acct": [
+      97,
+      236
+     ]
+    },
+    {
+     "book": "rev_fbreak",
+     "all36_x": 1.12,
+     "first18_x": 0.94,
+     "last18_x": 1.2,
+     "live_x": 1.2,
+     "nobig_x": 1.11,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 2,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 20.8,
+      "days": 2
+     },
+     "acct": [
+      94,
+      233
+     ]
+    }
+   ]
+  },
+  "a_other": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 107,
+   "more_money": 14,
+   "more_costs": 8,
+   "more_live": 14,
+   "more_first18": 17,
+   "more_last18": 13,
+   "more_both_halves": 3,
+   "more_no_big": 15,
+   "all_checks": 1,
+   "all_checks_no_more_losers": [
+    "thr_sis"
+   ],
+   "filler_trades": 2024,
+   "filler_lost": 1206,
+   "filler_big_wins": 125,
+   "filler_big_losses": 6,
+   "rank_link_first18_to_last18": 0.23,
+   "top5_on_first18": [
+    {
+     "book": "n01_ctl_price",
+     "first18_x": 3.2,
+     "last18_x": 0.75,
+     "all36_x": 2.39,
+     "costs_x": 1.01,
+     "live_x": 1.11,
+     "fill_first18": {
+      "trades": 58,
+      "lost": 31,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.7,
+      "days": 11
+     },
+     "fill_last18": {
+      "trades": 50,
+      "lost": 20,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 9
+     },
+     "acct_lost": 138,
+     "acct_trades": 328
+    },
+    {
+     "book": "n01_ctl_price_ind",
+     "first18_x": 3.2,
+     "last18_x": 0.75,
+     "all36_x": 2.39,
+     "costs_x": 1.01,
+     "live_x": 1.11,
+     "fill_first18": {
+      "trades": 58,
+      "lost": 31,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -4.7,
+      "days": 11
+     },
+     "fill_last18": {
+      "trades": 50,
+      "lost": 20,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 50.3,
+      "days": 9
+     },
+     "acct_lost": 138,
+     "acct_trades": 328
+    },
+    {
+     "book": "p02_ctl_mom",
+     "first18_x": 1.55,
+     "last18_x": 0.26,
+     "all36_x": 0.4,
+     "costs_x": 0.84,
+     "live_x": 0.57,
+     "fill_first18": {
+      "trades": 23,
+      "lost": 12,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 7.7,
+      "days": 7
+     },
+     "fill_last18": {
+      "trades": 33,
+      "lost": 22,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -54.3,
+      "days": 9
+     },
+     "acct_lost": 126,
+     "acct_trades": 284
+    },
+    {
+     "book": "s03_recruit",
+     "first18_x": 1.41,
+     "last18_x": 0.28,
+     "all36_x": 0.4,
+     "costs_x": 0.73,
+     "live_x": 0.52,
+     "fill_first18": {
+      "trades": 54,
+      "lost": 31,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -6.7,
+      "days": 10
+     },
+     "fill_last18": {
+      "trades": 75,
+      "lost": 42,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 8.3,
+      "days": 9
+     },
+     "acct_lost": 162,
+     "acct_trades": 347
+    },
+    {
+     "book": "p02_top1",
+     "first18_x": 1.34,
+     "last18_x": 0.35,
+     "all36_x": 0.47,
+     "costs_x": 0.85,
+     "live_x": 0.5,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -3.6,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 28,
+      "lost": 15,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 2.5,
+      "days": 5
+     },
+     "acct_lost": 108,
+     "acct_trades": 258
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "fade_switch_r002",
+     "last18_x": 1.61,
+     "first18_x": 0.54,
+     "all36_x": 0.88,
+     "costs_x": 0.94,
+     "live_x": 1.57,
+     "fill_last18": {
+      "trades": 31,
+      "lost": 12,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 62.6,
+      "days": 8
+     },
+     "fill_first18": {
+      "trades": 33,
+      "lost": 19,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -68.3,
+      "days": 8
+     },
+     "acct_lost": 123,
+     "acct_trades": 293
+    },
+    {
+     "book": "fade_switch",
+     "last18_x": 1.47,
+     "first18_x": 0.75,
+     "all36_x": 1.11,
+     "costs_x": 0.95,
+     "live_x": 1.4,
+     "fill_last18": {
+      "trades": 35,
+      "lost": 14,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 54.1,
+      "days": 9
+     },
+     "fill_first18": {
+      "trades": 40,
+      "lost": 22,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -56.3,
+      "days": 10
+     },
+     "acct_lost": 127,
+     "acct_trades": 302
+    },
+    {
+     "book": "fx_c20_9y",
+     "last18_x": 1.16,
+     "first18_x": 0.82,
+     "all36_x": 0.95,
+     "costs_x": 0.99,
+     "live_x": 1.06,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 15.0,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 2,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -24.7,
+      "days": 1
+     },
+     "acct_lost": 95,
+     "acct_trades": 236
+    },
+    {
+     "book": "t28_fwd",
+     "last18_x": 1.09,
+     "first18_x": 1.01,
+     "all36_x": 1.11,
+     "costs_x": 0.99,
+     "live_x": 0.97,
+     "fill_last18": {
+      "trades": 8,
+      "lost": 4,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 53.6,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 6,
+      "lost": 3,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 2.8,
+      "days": 4
+     },
+     "acct_lost": 100,
+     "acct_trades": 244
+    },
+    {
+     "book": "itm_vw",
+     "last18_x": 1.05,
+     "first18_x": 1.0,
+     "all36_x": 1.05,
+     "costs_x": 1.01,
+     "live_x": 1.05,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 10.8,
+      "days": 1
+     },
+     "fill_first18": {
+      "trades": 0,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 0,
+      "days": 0
+     },
+     "acct_lost": 95,
+     "acct_trades": 235
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "n01_ctl_price",
+     "all36_x": 2.39,
+     "first18_x": 3.2,
+     "last18_x": 0.75,
+     "live_x": 1.11,
+     "nobig_x": 2.84,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 108,
+      "lost": 51,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 45.6,
+      "days": 20
+     },
+     "acct": [
+      138,
+      328
+     ]
+    },
+    {
+     "book": "n01_ctl_price_ind",
+     "all36_x": 2.39,
+     "first18_x": 3.2,
+     "last18_x": 0.75,
+     "live_x": 1.11,
+     "nobig_x": 2.84,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 108,
+      "lost": 51,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 45.6,
+      "days": 20
+     },
+     "acct": [
+      138,
+      328
+     ]
+    },
+    {
+     "book": "thr_sis",
+     "all36_x": 1.5,
+     "first18_x": 1.44,
+     "last18_x": 1.04,
+     "live_x": 1.04,
+     "nobig_x": 1.5,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 20.6,
+      "days": 2
+     },
+     "acct": [
+      94,
+      236
+     ]
+    },
+    {
+     "book": "fade3x",
+     "all36_x": 1.34,
+     "first18_x": 1.34,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.34,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.4,
+      "days": 1
+     },
+     "acct": [
+      94,
+      234
+     ]
+    },
+    {
+     "book": "n06_lead",
+     "all36_x": 1.26,
+     "first18_x": 1.17,
+     "last18_x": 1.08,
+     "live_x": 1.0,
+     "nobig_x": 1.26,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 4,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.0,
+      "days": 3
+     },
+     "acct": [
+      94,
+      237
+     ]
+    },
+    {
+     "book": "t28_fwd",
+     "all36_x": 1.11,
+     "first18_x": 1.01,
+     "last18_x": 1.09,
+     "live_x": 0.97,
+     "nobig_x": 0.94,
+     "costs_x": 0.99,
+     "fill": {
+      "trades": 14,
+      "lost": 7,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 56.4,
+      "days": 8
+     },
+     "acct": [
+      100,
+      244
+     ]
+    },
+    {
+     "book": "fade_switch",
+     "all36_x": 1.11,
+     "first18_x": 0.75,
+     "last18_x": 1.47,
+     "live_x": 1.4,
+     "nobig_x": 1.13,
+     "costs_x": 0.95,
+     "fill": {
+      "trades": 75,
+      "lost": 36,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": -2.2,
+      "days": 19
+     },
+     "acct": [
+      127,
+      302
+     ]
+    },
+    {
+     "book": "spot_pb45_r002",
+     "all36_x": 1.09,
+     "first18_x": 1.0,
+     "last18_x": 1.08,
+     "live_x": 1.0,
+     "nobig_x": 1.0,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 8.9,
+      "days": 1
+     },
+     "acct": [
+      94,
+      234
+     ]
+    }
+   ]
+  },
+  "ab": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 112,
+   "more_money": 23,
+   "more_costs": 21,
+   "more_live": 10,
+   "more_first18": 68,
+   "more_last18": 8,
+   "more_both_halves": 5,
+   "more_no_big": 27,
+   "all_checks": 5,
+   "all_checks_no_more_losers": [
+    "fade60x",
+    "rev_fbreak",
+    "spot_pb45",
+    "spot_pb45_r002"
+   ],
+   "filler_trades": 4266,
+   "filler_lost": 2444,
+   "filler_big_wins": 146,
+   "filler_big_losses": 26,
+   "rank_link_first18_to_last18": -0.05,
+   "top5_on_first18": [
+    {
+     "book": "spot_pb45",
+     "first18_x": 3.63,
+     "last18_x": 3.61,
+     "all36_x": 13.08,
+     "costs_x": 1.32,
+     "live_x": 2.46,
+     "fill_first18": {
+      "trades": 3,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 46.1,
+      "days": 2
+     },
+     "fill_last18": {
+      "trades": 6,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 142.9,
+      "days": 3
+     },
+     "acct_lost": 91,
+     "acct_trades": 240
+    },
+    {
+     "book": "t28_bidpile",
+     "first18_x": 2.7,
+     "last18_x": 0.4,
+     "all36_x": 1.08,
+     "costs_x": 0.98,
+     "live_x": 0.5,
+     "fill_first18": {
+      "trades": 17,
+      "lost": 8,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 35.1,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 20,
+      "lost": 15,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -39.2,
+      "days": 4
+     },
+     "acct_lost": 115,
+     "acct_trades": 268
+    },
+    {
+     "book": "t28_gap_ts",
+     "first18_x": 2.7,
+     "last18_x": 0.37,
+     "all36_x": 0.99,
+     "costs_x": 0.97,
+     "live_x": 0.46,
+     "fill_first18": {
+      "trades": 17,
+      "lost": 8,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 35.1,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 21,
+      "lost": 16,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -47.6,
+      "days": 4
+     },
+     "acct_lost": 116,
+     "acct_trades": 269
+    },
+    {
+     "book": "t28_ts",
+     "first18_x": 2.7,
+     "last18_x": 0.37,
+     "all36_x": 0.99,
+     "costs_x": 0.97,
+     "live_x": 0.46,
+     "fill_first18": {
+      "trades": 17,
+      "lost": 8,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 35.1,
+      "days": 4
+     },
+     "fill_last18": {
+      "trades": 21,
+      "lost": 16,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -47.6,
+      "days": 4
+     },
+     "acct_lost": 116,
+     "acct_trades": 269
+    },
+    {
+     "book": "spot_dual",
+     "first18_x": 2.48,
+     "last18_x": 0.3,
+     "all36_x": 0.76,
+     "costs_x": 0.96,
+     "live_x": 0.28,
+     "fill_first18": {
+      "trades": 17,
+      "lost": 10,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 20.5,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 22,
+      "lost": 16,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": -27.7,
+      "days": 4
+     },
+     "acct_lost": 118,
+     "acct_trades": 268
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "spot_pb45",
+     "last18_x": 3.61,
+     "first18_x": 3.63,
+     "all36_x": 13.08,
+     "costs_x": 1.32,
+     "live_x": 2.46,
+     "fill_last18": {
+      "trades": 6,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 142.9,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 3,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 46.1,
+      "days": 2
+     },
+     "acct_lost": 91,
+     "acct_trades": 240
+    },
+    {
+     "book": "spot_pb45_r002",
+     "last18_x": 3.61,
+     "first18_x": 2.72,
+     "all36_x": 9.81,
+     "costs_x": 1.28,
+     "live_x": 2.46,
+     "fill_last18": {
+      "trades": 6,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 142.9,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 23.4,
+      "days": 1
+     },
+     "acct_lost": 92,
+     "acct_trades": 241
+    },
+    {
+     "book": "p02_clock",
+     "last18_x": 1.18,
+     "first18_x": 0.84,
+     "all36_x": 0.99,
+     "costs_x": 0.84,
+     "live_x": 1.32,
+     "fill_last18": {
+      "trades": 90,
+      "lost": 40,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 72.6,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 57,
+      "lost": 27,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -3.9,
+      "days": 8
+     },
+     "acct_lost": 160,
+     "acct_trades": 378
+    },
+    {
+     "book": "p02_ctl_mom",
+     "last18_x": 1.14,
+     "first18_x": 0.55,
+     "all36_x": 0.63,
+     "costs_x": 0.84,
+     "live_x": 0.94,
+     "fill_last18": {
+      "trades": 50,
+      "lost": 24,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 40.3,
+      "days": 6
+     },
+     "fill_first18": {
+      "trades": 57,
+      "lost": 26,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 31.9,
+      "days": 10
+     },
+     "acct_lost": 144,
+     "acct_trades": 334
+    },
+    {
+     "book": "spot_ft_prem10",
+     "last18_x": 1.08,
+     "first18_x": 0.72,
+     "all36_x": 0.77,
+     "costs_x": 0.92,
+     "live_x": 0.92,
+     "fill_last18": {
+      "trades": 50,
+      "lost": 22,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 72.7,
+      "days": 7
+     },
+     "fill_first18": {
+      "trades": 57,
+      "lost": 28,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 2.3,
+      "days": 9
+     },
+     "acct_lost": 142,
+     "acct_trades": 335
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "spot_pb45",
+     "all36_x": 13.08,
+     "first18_x": 3.63,
+     "last18_x": 3.61,
+     "live_x": 2.46,
+     "nobig_x": 13.1,
+     "costs_x": 1.32,
+     "fill": {
+      "trades": 9,
+      "lost": 0,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 0,
+      "sum_pct": 189.1,
+      "days": 5
+     },
+     "acct": [
+      91,
+      240
+     ]
+    },
+    {
+     "book": "spot_pb45_r002",
+     "all36_x": 9.81,
+     "first18_x": 2.72,
+     "last18_x": 3.61,
+     "live_x": 2.46,
+     "nobig_x": 9.82,
+     "costs_x": 1.28,
+     "fill": {
+      "trades": 8,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 166.3,
+      "days": 4
+     },
+     "acct": [
+      92,
+      241
+     ]
+    },
+    {
+     "book": "p02_top1",
+     "all36_x": 1.46,
+     "first18_x": 1.64,
+     "last18_x": 0.89,
+     "live_x": 0.81,
+     "nobig_x": 1.51,
+     "costs_x": 0.98,
+     "fill": {
+      "trades": 70,
+      "lost": 33,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 34.9,
+      "days": 11
+     },
+     "acct": [
+      125,
+      301
+     ]
+    },
+    {
+     "book": "edge_breakout",
+     "all36_x": 1.45,
+     "first18_x": 1.52,
+     "last18_x": 0.95,
+     "live_x": 1.0,
+     "nobig_x": 1.44,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 5,
+      "lost": 2,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 32.0,
+      "days": 4
+     },
+     "acct": [
+      94,
+      237
+     ]
+    },
+    {
+     "book": "thr_hw",
+     "all36_x": 1.35,
+     "first18_x": 1.35,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.34,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 34.5,
+      "days": 1
+     },
+     "acct": [
+      94,
+      234
+     ]
+    },
+    {
+     "book": "rev_fbreak",
+     "all36_x": 1.34,
+     "first18_x": 1.12,
+     "last18_x": 1.2,
+     "live_x": 1.2,
+     "nobig_x": 1.32,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 4,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 34.2,
+      "days": 4
+     },
+     "acct": [
+      94,
+      235
+     ]
+    },
+    {
+     "book": "fade60x",
+     "all36_x": 1.32,
+     "first18_x": 1.12,
+     "last18_x": 1.18,
+     "live_x": 1.25,
+     "nobig_x": 1.32,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 57.3,
+      "days": 3
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "gap3_s0.4",
+     "all36_x": 1.2,
+     "first18_x": 1.2,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.2,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 19.3,
+      "days": 1
+     },
+     "acct": [
+      95,
+      236
+     ]
+    }
+   ]
+  },
+  "abc": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 112,
+   "more_money": 24,
+   "more_costs": 16,
+   "more_live": 12,
+   "more_first18": 69,
+   "more_last18": 8,
+   "more_both_halves": 6,
+   "more_no_big": 26,
+   "all_checks": 5,
+   "all_checks_no_more_losers": [
+    "fade60x",
+    "rev_fbreak",
+    "spot_pb45",
+    "spot_pb45_r002"
+   ],
+   "filler_trades": 5678,
+   "filler_lost": 3317,
+   "filler_big_wins": 163,
+   "filler_big_losses": 28,
+   "rank_link_first18_to_last18": 0.1,
+   "top5_on_first18": [
+    {
+     "book": "spot_pb45",
+     "first18_x": 2.95,
+     "last18_x": 3.06,
+     "all36_x": 9.03,
+     "costs_x": 1.26,
+     "live_x": 2.1,
+     "fill_first18": {
+      "trades": 4,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 1,
+      "sum_pct": 25.3,
+      "days": 3
+     },
+     "fill_last18": {
+      "trades": 7,
+      "lost": 1,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 127.9,
+      "days": 4
+     },
+     "acct_lost": 93,
+     "acct_trades": 242
+    },
+    {
+     "book": "t28_bidpile",
+     "first18_x": 2.42,
+     "last18_x": 0.36,
+     "all36_x": 0.87,
+     "costs_x": 0.96,
+     "live_x": 0.45,
+     "fill_first18": {
+      "trades": 18,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.7,
+      "days": 5
+     },
+     "fill_last18": {
+      "trades": 21,
+      "lost": 16,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -49.2,
+      "days": 5
+     },
+     "acct_lost": 117,
+     "acct_trades": 270
+    },
+    {
+     "book": "t28_gap_ts",
+     "first18_x": 2.42,
+     "last18_x": 0.36,
+     "all36_x": 0.87,
+     "costs_x": 0.96,
+     "live_x": 0.45,
+     "fill_first18": {
+      "trades": 18,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.7,
+      "days": 5
+     },
+     "fill_last18": {
+      "trades": 22,
+      "lost": 17,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -49.8,
+      "days": 5
+     },
+     "acct_lost": 118,
+     "acct_trades": 271
+    },
+    {
+     "book": "t28_ts",
+     "first18_x": 2.42,
+     "last18_x": 0.36,
+     "all36_x": 0.87,
+     "costs_x": 0.96,
+     "live_x": 0.45,
+     "fill_first18": {
+      "trades": 18,
+      "lost": 9,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 24.7,
+      "days": 5
+     },
+     "fill_last18": {
+      "trades": 22,
+      "lost": 17,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": -49.8,
+      "days": 5
+     },
+     "acct_lost": 118,
+     "acct_trades": 271
+    },
+    {
+     "book": "n02_relax",
+     "first18_x": 2.31,
+     "last18_x": 0.51,
+     "all36_x": 1.19,
+     "costs_x": 0.96,
+     "live_x": 0.47,
+     "fill_first18": {
+      "trades": 41,
+      "lost": 16,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 34.8,
+      "days": 13
+     },
+     "fill_last18": {
+      "trades": 33,
+      "lost": 15,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -15.7,
+      "days": 11
+     },
+     "acct_lost": 126,
+     "acct_trades": 307
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "spot_pb45_r002",
+     "last18_x": 3.61,
+     "first18_x": 2.72,
+     "all36_x": 9.81,
+     "costs_x": 1.28,
+     "live_x": 2.46,
+     "fill_last18": {
+      "trades": 6,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 142.9,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 2,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 23.4,
+      "days": 1
+     },
+     "acct_lost": 92,
+     "acct_trades": 241
+    },
+    {
+     "book": "spot_pb45",
+     "last18_x": 3.06,
+     "first18_x": 2.95,
+     "all36_x": 9.03,
+     "costs_x": 1.26,
+     "live_x": 2.1,
+     "fill_last18": {
+      "trades": 7,
+      "lost": 1,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 127.9,
+      "days": 4
+     },
+     "fill_first18": {
+      "trades": 4,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 1,
+      "sum_pct": 25.3,
+      "days": 3
+     },
+     "acct_lost": 93,
+     "acct_trades": 242
+    },
+    {
+     "book": "spot_ft_prem10",
+     "last18_x": 1.14,
+     "first18_x": 1.05,
+     "all36_x": 1.19,
+     "costs_x": 0.95,
+     "live_x": 1.17,
+     "fill_last18": {
+      "trades": 58,
+      "lost": 25,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 96.9,
+      "days": 12
+     },
+     "fill_first18": {
+      "trades": 69,
+      "lost": 32,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 43.3,
+      "days": 10
+     },
+     "acct_lost": 148,
+     "acct_trades": 352
+    },
+    {
+     "book": "n01_release",
+     "last18_x": 1.11,
+     "first18_x": 1.0,
+     "all36_x": 1.11,
+     "costs_x": 1.01,
+     "live_x": 1.11,
+     "fill_last18": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 10.8,
+      "days": 3
+     },
+     "fill_first18": {
+      "trades": 0,
+      "lost": 0,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 0,
+      "days": 0
+     },
+     "acct_lost": 95,
+     "acct_trades": 236
+    },
+    {
+     "book": "p02_clock",
+     "last18_x": 1.07,
+     "first18_x": 0.87,
+     "all36_x": 0.93,
+     "costs_x": 0.81,
+     "live_x": 1.22,
+     "fill_last18": {
+      "trades": 105,
+      "lost": 51,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 63.3,
+      "days": 10
+     },
+     "fill_first18": {
+      "trades": 60,
+      "lost": 29,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -0.1,
+      "days": 9
+     },
+     "acct_lost": 173,
+     "acct_trades": 396
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "spot_pb45_r002",
+     "all36_x": 9.81,
+     "first18_x": 2.72,
+     "last18_x": 3.61,
+     "live_x": 2.46,
+     "nobig_x": 9.82,
+     "costs_x": 1.28,
+     "fill": {
+      "trades": 8,
+      "lost": 0,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 166.3,
+      "days": 4
+     },
+     "acct": [
+      92,
+      241
+     ]
+    },
+    {
+     "book": "spot_pb45",
+     "all36_x": 9.03,
+     "first18_x": 2.95,
+     "last18_x": 3.06,
+     "live_x": 2.1,
+     "nobig_x": 9.02,
+     "costs_x": 1.26,
+     "fill": {
+      "trades": 11,
+      "lost": 2,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 1,
+      "sum_pct": 153.1,
+      "days": 7
+     },
+     "acct": [
+      93,
+      242
+     ]
+    },
+    {
+     "book": "rev_fbreak",
+     "all36_x": 1.62,
+     "first18_x": 1.12,
+     "last18_x": 1.45,
+     "live_x": 1.46,
+     "nobig_x": 1.6,
+     "costs_x": 1.06,
+     "fill": {
+      "trades": 5,
+      "lost": 1,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 55.3,
+      "days": 5
+     },
+     "acct": [
+      94,
+      236
+     ]
+    },
+    {
+     "book": "p02_top1",
+     "all36_x": 1.48,
+     "first18_x": 1.61,
+     "last18_x": 0.92,
+     "live_x": 0.84,
+     "nobig_x": 1.53,
+     "costs_x": 0.98,
+     "fill": {
+      "trades": 73,
+      "lost": 35,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 36.5,
+      "days": 13
+     },
+     "acct": [
+      127,
+      304
+     ]
+    },
+    {
+     "book": "thr_hw",
+     "all36_x": 1.35,
+     "first18_x": 1.35,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.34,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 34.5,
+      "days": 1
+     },
+     "acct": [
+      94,
+      234
+     ]
+    },
+    {
+     "book": "fade60x",
+     "all36_x": 1.32,
+     "first18_x": 1.12,
+     "last18_x": 1.18,
+     "live_x": 1.25,
+     "nobig_x": 1.32,
+     "costs_x": 1.04,
+     "fill": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 57.3,
+      "days": 3
+     },
+     "acct": [
+      95,
+      235
+     ]
+    },
+    {
+     "book": "edge_breakout",
+     "all36_x": 1.21,
+     "first18_x": 1.36,
+     "last18_x": 0.89,
+     "live_x": 1.04,
+     "nobig_x": 1.2,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 8,
+      "lost": 4,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": 15.1,
+      "days": 7
+     },
+     "acct": [
+      96,
+      240
+     ]
+    },
+    {
+     "book": "gap3_s0.4",
+     "all36_x": 1.2,
+     "first18_x": 1.2,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.2,
+     "costs_x": 1.02,
+     "fill": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 19.3,
+      "days": 1
+     },
+     "acct": [
+      95,
+      236
+     ]
+    }
+   ]
+  },
+  "always": {
+   "fillers_tried": 116,
+   "fillers_that_traded": 113,
+   "more_money": 13,
+   "more_costs": 8,
+   "more_live": 30,
+   "more_first18": 30,
+   "more_last18": 17,
+   "more_both_halves": 2,
+   "more_no_big": 14,
+   "all_checks": 1,
+   "all_checks_no_more_losers": [],
+   "filler_trades": 15832,
+   "filler_lost": 9131,
+   "filler_big_wins": 379,
+   "filler_big_losses": 71,
+   "rank_link_first18_to_last18": 0.58,
+   "top5_on_first18": [
+    {
+     "book": "ch_break",
+     "first18_x": 3.16,
+     "last18_x": 0.22,
+     "all36_x": 0.69,
+     "costs_x": 0.96,
+     "live_x": 0.42,
+     "fill_first18": {
+      "trades": 36,
+      "lost": 20,
+      "big_wins_20pct": 6,
+      "big_losses_20pct": 0,
+      "sum_pct": 168.9,
+      "days": 13
+     },
+     "fill_last18": {
+      "trades": 43,
+      "lost": 27,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": -84.6,
+      "days": 14
+     },
+     "acct_lost": 122,
+     "acct_trades": 276
+    },
+    {
+     "book": "p05_adaptive",
+     "first18_x": 2.94,
+     "last18_x": 0.16,
+     "all36_x": 0.49,
+     "costs_x": 0.36,
+     "live_x": 1.94,
+     "fill_first18": {
+      "trades": 160,
+      "lost": 78,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 58.6,
+      "days": 13
+     },
+     "fill_last18": {
+      "trades": 361,
+      "lost": 185,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 27.6,
+      "days": 18
+     },
+     "acct_lost": 332,
+     "acct_trades": 693
+    },
+    {
+     "book": "p02_top1",
+     "first18_x": 2.5,
+     "last18_x": 0.57,
+     "all36_x": 1.42,
+     "costs_x": 0.8,
+     "live_x": 1.06,
+     "fill_first18": {
+      "trades": 65,
+      "lost": 28,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 63.9,
+      "days": 10
+     },
+     "fill_last18": {
+      "trades": 151,
+      "lost": 82,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 35.4,
+      "days": 16
+     },
+     "acct_lost": 190,
+     "acct_trades": 424
+    },
+    {
+     "book": "spot_dc12_t12_1130",
+     "first18_x": 1.51,
+     "last18_x": 0.06,
+     "all36_x": 0.09,
+     "costs_x": 0.27,
+     "live_x": 0.4,
+     "fill_first18": {
+      "trades": 178,
+      "lost": 117,
+      "big_wins_20pct": 4,
+      "big_losses_20pct": 0,
+      "sum_pct": 70.1,
+      "days": 18
+     },
+     "fill_last18": {
+      "trades": 148,
+      "lost": 109,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -158.5,
+      "days": 17
+     },
+     "acct_lost": 293,
+     "acct_trades": 499
+    },
+    {
+     "book": "m1.5_s0.4",
+     "first18_x": 1.41,
+     "last18_x": 0.39,
+     "all36_x": 0.55,
+     "costs_x": 0.9,
+     "live_x": 0.73,
+     "fill_first18": {
+      "trades": 14,
+      "lost": 6,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 16.0,
+      "days": 7
+     },
+     "fill_last18": {
+      "trades": 14,
+      "lost": 11,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 1,
+      "sum_pct": -60.3,
+      "days": 11
+     },
+     "acct_lost": 108,
+     "acct_trades": 255
+    }
+   ],
+   "top5_on_last18": [
+    {
+     "book": "sq_expand",
+     "last18_x": 1.5,
+     "first18_x": 0.12,
+     "all36_x": 0.17,
+     "costs_x": 0.65,
+     "live_x": 1.18,
+     "fill_last18": {
+      "trades": 28,
+      "lost": 13,
+      "big_wins_20pct": 5,
+      "big_losses_20pct": 0,
+      "sum_pct": 130.0,
+      "days": 14
+     },
+     "fill_first18": {
+      "trades": 27,
+      "lost": 21,
+      "big_wins_20pct": 2,
+      "big_losses_20pct": 0,
+      "sum_pct": -40.1,
+      "days": 15
+     },
+     "acct_lost": 118,
+     "acct_trades": 264
+    },
+    {
+     "book": "n02_relax",
+     "last18_x": 1.39,
+     "first18_x": 0.53,
+     "all36_x": 0.74,
+     "costs_x": 0.48,
+     "live_x": 1.55,
+     "fill_last18": {
+      "trades": 162,
+      "lost": 80,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -17.9,
+      "days": 18
+     },
+     "fill_first18": {
+      "trades": 160,
+      "lost": 66,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 29.1,
+      "days": 18
+     },
+     "acct_lost": 225,
+     "acct_trades": 530
+    },
+    {
+     "book": "pm_c20_9y",
+     "last18_x": 1.38,
+     "first18_x": 0.8,
+     "all36_x": 1.11,
+     "costs_x": 1.01,
+     "live_x": 1.3,
+     "fill_last18": {
+      "trades": 13,
+      "lost": 7,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 58.6,
+      "days": 9
+     },
+     "fill_first18": {
+      "trades": 5,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 102,
+     "acct_trades": 245
+    },
+    {
+     "book": "n01_release",
+     "last18_x": 1.33,
+     "first18_x": 0.94,
+     "all36_x": 1.24,
+     "costs_x": 1.0,
+     "live_x": 1.4,
+     "fill_last18": {
+      "trades": 13,
+      "lost": 7,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 19.1,
+      "days": 9
+     },
+     "fill_first18": {
+      "trades": 7,
+      "lost": 5,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -6.2,
+      "days": 5
+     },
+     "acct_lost": 105,
+     "acct_trades": 252
+    },
+    {
+     "book": "c20_9x_r004",
+     "last18_x": 1.32,
+     "first18_x": 0.76,
+     "all36_x": 1.0,
+     "costs_x": 1.0,
+     "live_x": 1.83,
+     "fill_last18": {
+      "trades": 10,
+      "lost": 6,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 29.2,
+      "days": 7
+     },
+     "fill_first18": {
+      "trades": 4,
+      "lost": 4,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": -35.6,
+      "days": 4
+     },
+     "acct_lost": 98,
+     "acct_trades": 239
+    }
+   ],
+   "top8_all36": [
+    {
+     "book": "fade3x",
+     "all36_x": 1.88,
+     "first18_x": 1.47,
+     "last18_x": 1.28,
+     "live_x": 0.86,
+     "nobig_x": 1.88,
+     "costs_x": 1.08,
+     "fill": {
+      "trades": 6,
+      "lost": 2,
+      "big_wins_20pct": 3,
+      "big_losses_20pct": 0,
+      "sum_pct": 104.6,
+      "days": 5
+     },
+     "acct": [
+      95,
+      236
+     ]
+    },
+    {
+     "book": "p02_top1",
+     "all36_x": 1.42,
+     "first18_x": 2.5,
+     "last18_x": 0.57,
+     "live_x": 1.06,
+     "nobig_x": 0.92,
+     "costs_x": 0.8,
+     "fill": {
+      "trades": 216,
+      "lost": 110,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 99.2,
+      "days": 26
+     },
+     "acct": [
+      190,
+      424
+     ]
+    },
+    {
+     "book": "fade60x",
+     "all36_x": 1.25,
+     "first18_x": 1.0,
+     "last18_x": 1.25,
+     "live_x": 1.25,
+     "nobig_x": 1.25,
+     "costs_x": 1.03,
+     "fill": {
+      "trades": 1,
+      "lost": 0,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 51.1,
+      "days": 1
+     },
+     "acct": [
+      94,
+      233
+     ]
+    },
+    {
+     "book": "n01_release",
+     "all36_x": 1.24,
+     "first18_x": 0.94,
+     "last18_x": 1.33,
+     "live_x": 1.4,
+     "nobig_x": 1.3,
+     "costs_x": 1.0,
+     "fill": {
+      "trades": 20,
+      "lost": 12,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 13.0,
+      "days": 14
+     },
+     "acct": [
+      105,
+      252
+     ]
+    },
+    {
+     "book": "gap3_s0.4_r002",
+     "all36_x": 1.11,
+     "first18_x": 1.11,
+     "last18_x": 1.0,
+     "live_x": 1.0,
+     "nobig_x": 1.12,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 3,
+      "lost": 1,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 12.4,
+      "days": 1
+     },
+     "acct": [
+      95,
+      236
+     ]
+    },
+    {
+     "book": "pm_c20_9y",
+     "all36_x": 1.11,
+     "first18_x": 0.8,
+     "last18_x": 1.38,
+     "live_x": 1.3,
+     "nobig_x": 1.12,
+     "costs_x": 1.01,
+     "fill": {
+      "trades": 18,
+      "lost": 12,
+      "big_wins_20pct": 1,
+      "big_losses_20pct": 0,
+      "sum_pct": 23.0,
+      "days": 13
+     },
+     "acct": [
+      102,
+      245
+     ]
+    },
+    {
+     "book": "m1.5_s0.6",
+     "all36_x": 1.09,
+     "first18_x": 1.32,
+     "last18_x": 0.83,
+     "live_x": 0.99,
+     "nobig_x": 1.19,
+     "costs_x": 0.99,
+     "fill": {
+      "trades": 15,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 11.0,
+      "days": 10
+     },
+     "acct": [
+      101,
+      246
+     ]
+    },
+    {
+     "book": "m2.0_s0.6",
+     "all36_x": 1.09,
+     "first18_x": 1.32,
+     "last18_x": 0.83,
+     "live_x": 0.99,
+     "nobig_x": 1.19,
+     "costs_x": 0.99,
+     "fill": {
+      "trades": 15,
+      "lost": 8,
+      "big_wins_20pct": 0,
+      "big_losses_20pct": 0,
+      "sum_pct": 11.0,
+      "days": 10
+     },
+     "acct": [
+      101,
+      246
+     ]
+    }
+   ]
+  }
+ }
+}

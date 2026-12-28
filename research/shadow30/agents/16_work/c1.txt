@@ -1,0 +1,35 @@
+           day      t     to  pts  pre30rng  day_so_far  right                                                                            paid8  wrong
+0   2026-11-23  09:16  09:36 -400       384          83      2                                                              adv_expand prem_mom      7
+1   2026-11-25  12:22  13:17 -273        74         328     13                                                        dc12 ft_prem leader swing      9
+2   2026-12-03  09:17  10:07 -222       167          60      8                                                                                      12
+3   2026-12-04  10:05  10:10  203       203         219      8                                                                                      11
+4   2026-11-26  09:47  10:47  202       140         140     13                                                      adv_expand ft_prem prem_mom     13
+5   2026-12-15  09:23  09:58 -201       326          72     12                                              adv_expand ft_prem leader n06 swing     10
+6   2026-12-11  12:12  12:57  198        30         202     14                                         ch_break dc12 ft_prem orb prem_mom swing      8
+7   2026-11-25  10:09  11:09  194        76         171     13                                                           dc12 ft_prem orb swing      9
+8   2026-11-20  11:51  12:41  180        47         215     13                                               dc12 ft_prem leader prem_mom swing      8
+9   2026-11-19  09:33  10:03  172       159         146     11                                                           ch_break ft_prem swing     10
+10  2026-12-16  09:16  09:46 -171       407          79     13                                           adv_expand ch_break dc12 ft_prem swing      9
+11  2026-11-20  09:16  09:56  167       332          54     10                                                                           leader     10
+12  2026-12-01  09:31  10:31 -162       316         138     12                                      adv_expand fade leader n01 n06 prem_mom s01     15
+13  2026-12-04  10:00  10:05 -158        86         110     10                                         adv_expand fade ft_prem orb p02 prem_mom     11
+14  2026-12-17  09:56  10:51  156       108         120     14                                                                    ft_prem swing     13
+15  2026-12-11  09:16  09:31  156       197          48      1                                                                                       8
+16  2026-12-04  10:12  10:47  155       224         224     14                                                                ft_prem n06 swing     13
+17  2026-12-22  09:16  09:31 -154       265          72      1                                                                           itm_vw      3
+18  2026-11-27  10:10  11:00 -154        68         105     10                                                                      ft_prem orb     13
+19  2026-12-24  09:31  10:21 -154       180          74     13                                           adv_expand ch_break dc12 ft_prem swing     12
+20  2026-11-18  09:17  09:42 -153       375          86      9                                                                            swing      9
+21  2026-11-23  11:17  12:02 -152       144         473     13                                     adv_expand dc12 ft_prem leader n06 p02 swing     14
+22  2026-11-12  09:16  10:01  147       368          81      2                                                                                       8
+23  2026-12-09  09:47  10:47 -147        86         122     11                                                                    ft_prem swing     12
+24  2026-12-23  09:46  10:26 -146        97         117     13                                            adv_expand dc12 ft_prem orbfade swing     12
+25  2026-11-26  14:16  14:46  145        94         241     12                                                               adv_expand ft_prem      7
+26  2026-12-18  09:45  10:45  143       161         161     13                                                                    ft_prem swing     10
+27  2026-12-22  11:46  12:41 -140        43         237     12                       dc12 ft_prem n01 n02 n06 prem_mom sq_expand straddle swing      7
+28  2026-12-08  10:12  10:27  140        56         120     13                        dc12 ft_prem futures leader n01 n06 p02 prem_mom straddle      7
+29  2026-12-01  12:02  12:27  138        35         211     15  adv_expand dc12 fade ft_prem leader n01 n02 n06 p02 prem_mom s03 straddle swing      8
+                  _ft_prem  _swing  _adv_expand  _dc12  _prem_mom  _leader  _n06  _p02  _ch_break  _orb  _n01  _fade  _straddle  _n02  _orbfade  _s01  _itm_vw  _futures  _s03  _sq_expand  _p05  _fbreak  _noise  _summit_turn
+right_side_early        21      18           16     22         19        9    25    28         10     4    26     26          5    23         2    20        1         2    24           1    16        0       0             0
+made8                   21      17           11     11          9        8     7     4          4     4     4      3          3     2         1     1        1         1     1           1     0        0       0             0
+wrong_side              11      14            7     15          9        2    28    28          4     0    29     28          2    30         8    23        1         1    26           1    23        4       2             2

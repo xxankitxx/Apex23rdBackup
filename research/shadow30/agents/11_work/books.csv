@@ -1,0 +1,11 @@
+book,main_cause,verdict,change,evidence
+straddle_spike,expiry-day decay counted 3.84 times too fast; buys after the jump; big stops,FIX,use the wall-clock decay on expiry day inside straddle_watch.py only; expect no profit from it,"rebuilt with the right clock: 74 trades -0.85 % each (old clock 77, +1.54 %); 16 earlier days 52 trades -1.60 % (old -3.17 %)"
+futures_only,costs; no knowledge of side; skips its partner's market check,FIX,same market-state check as m2.0_s0.5 (paper.py:1270); then 40 trades instead of 236,"+0.07 % after costs, -0.35 % without best two; 85 % of trades would be refused to its partner (docs/191)"
+random_entry,costs plus chance; side is not random (buys with the last minute),NEW VERSION,replace by a nightly matched-random calculation per book,"164 trades in 30 days, -0.68 %; too few and different exits from the live books"
+premium_momentum,loses before costs; buys after the premium has jumped; skips its partner's market check,RETIRE,none; its question goes to the matched-random table,"428 trades -0.87 % after and -0.40 % before costs; 26 of 30 losing days; earlier 330 trades -0.37 %"
+fade_switch,costs and too many trades; does not know the side,RETIRE,none,"1,271 trades: zero before costs, -0.33 % after; earlier 829 trades -0.86 %; same as random entries with the same exit (-0.54 % against -0.55 %)"
+fade_switch_r002,near copy of fade_switch,RETIRE,none,"885 of its 929 buys are fade_switch's buys; -0.17 % after costs"
+fade20,buys against a move that keeps running,TOO FEW,none,"3 trades, 2 lost; two years 252 trades -0.07 % (random -0.9 %) with a simple exit"
+fade60,buys against a move that keeps running,TOO FEW,none,"7 trades, all lost; two years 314 trades -0.49 %"
+fade60x,one winner makes the record,TOO FEW,none; all 3 buys are also in fade3x,"3 trades (+52.0, +2.9, -13.2 %); two years on expiry days 72 trades -1.76 %"
+fade3x,three winners in eleven,TOO FEW,none,"11 trades, 7 lost, -0.76 %; -9.57 % without its best two; two-year expiry-day fades -1.8 to -2.7 %"

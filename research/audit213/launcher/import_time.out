@@ -1,0 +1,6 @@
+run 1 system:   9.5 s, exit 0 
+run 1 .venv :   5.6 s, exit 0 
+run 2 system:   9.9 s, exit 0 
+run 2 .venv :   6.6 s, exit 0 
+run 3 system:  14.4 s, exit 0 
+run 3 .venv :  10.2 s, exit 0 

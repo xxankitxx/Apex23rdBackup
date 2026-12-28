@@ -1,0 +1,88 @@
+--- before:research/ui30/build/before_mend_1720/run_apex.py
++++ now:run_apex.py
+@@ -442,2 +442,5 @@
+     os.environ["APEX_DATA"] = data_dir
++    if mode == "live":
++        # A previous launch's same-day report must not impersonate this run.
++        os.environ["APEX_SHADOW24_AFTER"] = str(time.time())
+     from apex import config
+@@ -810,2 +813,12 @@
+             ".yml", ".yaml", ".toml", ".env", ".ps1", ".bat", ".csv", ".ipynb")
++# said before the look, so that a start which is reading files does not seem to hang (25 Dec)
++SCAN_NOTICE = "  looking through the project's text files for stray credentials, this can take a minute or two ..."
++
++
++# 25 Dec: the pattern alone reads about 1 MB a second on the throttled laptop and the project
++# holds 1 GB of text, so the start stood still 11 to 13 minutes. Every match holds one of these
++# six words, so only the places where one stands are tried. Same answers, in the same order.
++KEYWORDS = ("api_key", "apikey", "api_secret", "apisecret", "session_token", "sessiontoken")
++# the case-blind pattern also takes these four letters for i, s and k: such a text goes the plain way
++KEY_ODD = ("\u0130", "\u0131", "\u017f", "\u212a")
+ 
+@@ -814,3 +827,21 @@
+     """The values in text that look like a real credential (not a doc stand-in)."""
+-    return [m.group(2) for m in KEYLIKE.finditer(text) if not PLACEHOLDER.search(m.group(2))]
++    low = text.lower()
++    if len(low) != len(text) or any(c in text for c in KEY_ODD):
++        return [m.group(2) for m in KEYLIKE.finditer(text) if not PLACEHOLDER.search(m.group(2))]
++    at = set()
++    for word in KEYWORDS:
++        i = low.find(word)
++        while i >= 0:
++            at.add(i)
++            i = low.find(word, i + 1)
++    out, end = [], 0
++    for i in sorted(at):
++        if i < end:                 # inside the match before: the pattern never starts a match there
++            continue
++        m = KEYLIKE.match(text, i)
++        if m:
++            end = m.end()
++            if not PLACEHOLDER.search(m.group(2)):
++                out.append(m.group(2))
++    return out
+ 
+@@ -929,3 +960,3 @@
+     "app.js", "style.css", "held.js", "twins.css", "dashboard-health.js", "insights.css", "insights.js",
+-    "insight-model.js", "insight-flows.js", "insight-levels.js", "insight-stocks.js",
++    "insight-model.js", "insight-flows.js", "insight-levels.js", "insight-stocks.js", "insight-extremes.js",
+     "session-panel.js", "session-panel.css",
+@@ -1012,2 +1043,30 @@
+     check("configuration self-check", not probs, "; ".join(probs) if probs else "")
++    if os.name == "nt":
++        try:
++            import psutil
++            psutil.Process().nice()  # read only, no priority change during preflight
++            check("Windows process priority support", True)
++        except Exception as exc:
++            if offline:
++                check("Windows process priority support", False, type(exc).__name__)
++            else:
++                print("  [WARN] Windows priority checks unavailable. Check the psutil installation.")
++    if os.environ.get("APEX_SHADOW24", "1") == "0":
++        print("  [NOTE] Shadow 24 comparison disabled by APEX_SHADOW24=0")
++    else:
++        try:
++            from research.audits.doc210 import live_worker, live_session, display
++            if sys.version_info < (3, 13) or len(live_session.PROFILES) != 24:
++                raise RuntimeError("Requires Python 3.13+ and 24 profiles")
++            if set(live_session.PROFILES).difference(config.VARIANTS) or not config.FILL_NEXT_PRINT:
++                raise RuntimeError("Missing original book definitions or next-print mode")
++            if not os.path.getsize(os.path.join(config.STATIC_DIR, "shadow24.js")):
++                raise RuntimeError("Missing comparison refresh script")
++            print("  [PASS] Shadow 24 paper comparison modules available. Check /shadow-24 after launch.")
++        except Exception as exc:
++            # An unavailable comparison must never block the primary trading process.
++            if offline:
++                check("Shadow 24 comparison installation", False, str(exc))
++            else:
++                print(f"  [WARN] Shadow 24 comparison unavailable: {exc}")
+     # wsproto: the gateway's websocket backend (uvicorn ws="wsproto"); truststore: Windows-store
+@@ -1061,2 +1120,3 @@
+         # Asset, roster and observer checks above are shared with online preflight.
++        print(SCAN_NOTICE, flush=True)
+         leaks = scan_credentials(ROOT)
+@@ -1077,2 +1137,3 @@
+     check("weekly expiries", len(w) == 2, f"{w[0]} and {w[1]}" if len(w) == 2 else "")
++    print(SCAN_NOTICE, flush=True)
+     leaks = scan_credentials(ROOT)

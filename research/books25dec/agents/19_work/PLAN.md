@@ -1,0 +1,12 @@
+# Agent 19 plan. Written 24 Dec 2026 before any account result of mine. Nothing may be added after looking.
+Question: what would the live PAIR ACCOUNT (Pullback first, Opening range second, one position, Rs 1,00,000 fresh each day, all-in whole lots of 65, charges) gain from the surviving leads.
+Rules: L1 Opening range only: once the option has been +10 % over the buy, sell when the bid is +3 % or less. Pullback untouched.
+L2 neighbours: arm 8, 10, 12 x floor 1, 3, 5 (nine settings, L1 is the middle one). L3: no Opening range trade when Nifty is 0.5 % or more from its open that way, read at the signal. L4 = L1 + L3. Eleven settings in all.
+LIVE: all taped days on which the two books' own records exist; a second view from 9 Nov. Pullback = its recorded trades, sold at the recorded second. Opening range = its recorded entries with TODAY'S exits re-run every second (old trades ran without the -10 % stop).
+ Buy = ask one second after the recorded fill; sale = bid one second after the sign. The arm is read on the last price, the floor on the bid, as conductor_pf does. A signal while the account is busy is skipped; an earlier sale can let a new signal in, and that is counted.
+TWO YEARS: live23dec/M's stored signals (out2/hist.jsonl, 471 sessions), all of them, so freed time can be used. Costs 0.51 %. Main fill: a stop, lock or floor is filled at the LOWER of its line and the next second's price. (A rebuilt minute touches its low for one second only; selling at the next second would flatter every stop and floor.) The next-second fill is shown beside it to size that flattery. Harsh view: in the minute where the floor first could arm, or a minute holding both, the low counts after the high.
+CALIBRATION: the same live entries played on true seconds and on seconds rebuilt from minute bars (load_rec deg). The difference in the L1 change is the flattery.
+MEASURES: losing trades, losing days, sum of day results in rupees, worst day, wins over +15 % cut, with and without 8 Dec, halves, odd/even days, 95 % ranges by drawing whole days 10,000 times.
+CHANCE: sign-flip of whole-day changes, (a) one rule, (b) best of my eleven, (c) allowing for 45 + 11 = 56 tries.
+VERDICT: L1 earns a place on money only if the two-year range is above zero after (c). If not, it can only be offered as "fewer losing trades at about the same money", and then the cost range must be stated.
+SUCCESS TEST: draw N sessions from the two years and from the live days; how many Opening range trades until the money question can be settled 80 times in 100.

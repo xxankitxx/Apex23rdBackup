@@ -1,0 +1,18 @@
+bridge file D:\ApexOptions\research\audits\doc210\live_bridge.py python C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+  LOG    1.0s SHADOW 24 stopped comparing: Live input capture failed (ValueError in send:234)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 207, in main
+    serve(shm, int(parent), Path(root), int(port))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 162, in serve
+    raise RuntimeError(ring.ERROR[failure])
+RuntimeError: Live input capture failed
+RESULT natural: sent 0 read 0 paused True fault Live input capture failed beat None tracking None
+close 0.00s err None code 1
+survivors []
+report Interrupted steps 0 sent 0 issues ['RuntimeError · Live input capture failed'] books with an issue 0

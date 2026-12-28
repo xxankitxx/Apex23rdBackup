@@ -1,0 +1,26 @@
+52c52
+<       ['insight-levels.js',window.ApexLevels],['insight-stocks.js',window.ApexStocks],
+---
+>       ['insight-levels.js',window.ApexLevels],['insight-extremes.js',window.ApexExtremes],['insight-stocks.js',window.ApexStocks],
+89c89
+<     const headline=!a?'':a.score!=null?word(a.grade):a.coverage>=thin?'Points so far · no score yet':
+---
+>     const headline=!a?'':a.score!=null?a.grade:a.coverage>=thin?'Points so far · no score yet':
+258a259,263
+>     // Only an explicit, visible flat-card wait can be healthy. A missing number for a trade is still a fault.
+>     const wait=part('.lc')?.dataset?.waiting;
+>     const planned=folded && !c.holding && !c.closed && !expired && !problem && says==='none' && shown(call) &&
+>       (wait==='open' && c.publication.now?.slice(11,16)<'09:15' ||
+>        wait==='answers' && mine && (v.state==='waiting' || v.state==='live' && v.answered<(window.ApexEvidence?.CALL?.min??3)));
+287c292
+<     const statusText=!focus?'tab hidden':wrong?(nameRight?'WRONG CALL ON SCREEN':'WRONG BOOK NAME ON SCREEN'):reason||(!painted?earlier?(c.holding?'earlier score shown, dated':'last trade on the card'):'waiting for score display':
+---
+>     const statusText=!focus?'tab hidden':wrong?(nameRight?'WRONG CALL ON SCREEN':'WRONG BOOK NAME ON SCREEN'):reason||(!painted?planned?(wait==='open'?'market not open yet':'waiting for the first answers'):earlier?(c.holding?'earlier score shown, dated':'last trade on the card'):'waiting for score display':
+301c306
+<     main.dataset.warning=String(!!problem||wrong||!!observation||(!hidden&&!painted&&!earlier)||c.holding&&(!peerShown&&!peerFolded||peers!=='complete'));
+---
+>     main.dataset.warning=String(!!problem||wrong||!!observation||(!hidden&&!painted&&!earlier&&!planned)||c.holding&&(!peerShown&&!peerFolded||peers!=='complete'));
+345c350
+<       if(eligible&&!painted){r.gap??=sec;r.longest=Math.max(r.longest,sec-r.gap+1);}
+---
+>       if(eligible&&!painted&&!planned){r.gap??=sec;r.longest=Math.max(r.longest,sec-r.gap+1);}

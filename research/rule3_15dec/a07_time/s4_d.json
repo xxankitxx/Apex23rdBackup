@@ -1,0 +1,344 @@
+{
+ "leave_out": {
+  "none": {
+   "four": 338999804.74657923,
+   "rule3": 1487984759.861828,
+   "before13": 2327002772.4546576,
+   "expiry_only": 1035032771.5384494
+  },
+  "2026-11-06": {
+   "four": 194146844.25094733,
+   "rule3": 1262930537.9917068,
+   "before13": 1331999297.3409605,
+   "expiry_only": 592768324.5738786
+  },
+  "2026-12-11": {
+   "four": 281140989.17447275,
+   "rule3": 1402965076.2415879,
+   "before13": 1929841410.229439,
+   "expiry_only": 858378480.2939538
+  },
+  "2026-11-06,2026-12-11": {
+   "four": 161010817.92249736,
+   "rule3": 1190769883.0772269,
+   "before13": 1104660223.3711731,
+   "expiry_only": 491597548.99144024
+  },
+  "2026-10-27,2026-11-17": {
+   "four": 6530753.36703932,
+   "rule3": 28481198.28971264,
+   "before13": 44399071.856933355,
+   "expiry_only": 19941006.670165334
+  },
+  "2026-10-27,2026-11-17,2026-11-06,2026-12-11": {
+   "four": 3101836.4215966878,
+   "rule3": 22792271.851285413,
+   "before13": 21076850.10758122,
+   "expiry_only": 9471149.390665533
+  }
+ },
+ "days": [
+  {
+   "day": "2026-10-21",
+   "expiry": false,
+   "four": -32.58,
+   "rule3": -25.35,
+   "before13": -26.82,
+   "expiry_only": -32.58
+  },
+  {
+   "day": "2026-10-22",
+   "expiry": false,
+   "four": -14.85,
+   "rule3": -14.73,
+   "before13": -18.33,
+   "expiry_only": -14.85
+  },
+  {
+   "day": "2026-10-23",
+   "expiry": false,
+   "four": 97.57,
+   "rule3": 107.79,
+   "before13": 113.16,
+   "expiry_only": 97.57
+  },
+  {
+   "day": "2026-10-26",
+   "expiry": false,
+   "four": 195.37,
+   "rule3": 208.9,
+   "before13": 198.92,
+   "expiry_only": 195.37
+  },
+  {
+   "day": "2026-10-27",
+   "expiry": true,
+   "four": 1061.05,
+   "rule3": 1068.44,
+   "before13": 1072.14,
+   "expiry_only": 1061.05
+  },
+  {
+   "day": "2026-10-28",
+   "expiry": false,
+   "four": 20.05,
+   "rule3": 20.08,
+   "before13": 20.13,
+   "expiry_only": 20.05
+  },
+  {
+   "day": "2026-10-29",
+   "expiry": false,
+   "four": 47.12,
+   "rule3": 47.13,
+   "before13": 47.14,
+   "expiry_only": 47.12
+  },
+  {
+   "day": "2026-10-30",
+   "expiry": false,
+   "four": -2.28,
+   "rule3": -2.29,
+   "before13": -2.3,
+   "expiry_only": -2.28
+  },
+  {
+   "day": "2026-11-02",
+   "expiry": false,
+   "four": -30.71,
+   "rule3": -5.66,
+   "before13": -5.67,
+   "expiry_only": -30.71
+  },
+  {
+   "day": "2026-11-03",
+   "expiry": true,
+   "four": -21.62,
+   "rule3": -21.61,
+   "before13": -21.61,
+   "expiry_only": -21.62
+  },
+  {
+   "day": "2026-11-04",
+   "expiry": false,
+   "four": -8.5,
+   "rule3": 6.55,
+   "before13": 6.52,
+   "expiry_only": -8.5
+  },
+  {
+   "day": "2026-11-05",
+   "expiry": false,
+   "four": 5.95,
+   "rule3": 5.98,
+   "before13": 5.96,
+   "expiry_only": 5.95
+  },
+  {
+   "day": "2026-11-06",
+   "expiry": false,
+   "four": 74.61,
+   "rule3": 17.82,
+   "before13": 74.7,
+   "expiry_only": 74.61
+  },
+  {
+   "day": "2026-11-09",
+   "expiry": true,
+   "four": -24.81,
+   "rule3": 3.01,
+   "before13": 2.99,
+   "expiry_only": 2.98
+  },
+  {
+   "day": "2026-11-11",
+   "expiry": false,
+   "four": -3.36,
+   "rule3": -3.34,
+   "before13": -3.34,
+   "expiry_only": -3.35
+  },
+  {
+   "day": "2026-11-12",
+   "expiry": false,
+   "four": 6.98,
+   "rule3": 7.0,
+   "before13": 7.01,
+   "expiry_only": 7.0
+  },
+  {
+   "day": "2026-11-13",
+   "expiry": false,
+   "four": -17.37,
+   "rule3": -17.37,
+   "before13": -17.38,
+   "expiry_only": -17.37
+  },
+  {
+   "day": "2026-11-16",
+   "expiry": false,
+   "four": -34.72,
+   "rule3": -34.76,
+   "before13": -34.75,
+   "expiry_only": -34.75
+  },
+  {
+   "day": "2026-11-17",
+   "expiry": true,
+   "four": 347.08,
+   "rule3": 347.13,
+   "before13": 347.14,
+   "expiry_only": 347.05
+  },
+  {
+   "day": "2026-11-18",
+   "expiry": false,
+   "four": 16.83,
+   "rule3": 30.24,
+   "before13": 30.24,
+   "expiry_only": 16.84
+  },
+  {
+   "day": "2026-11-19",
+   "expiry": false,
+   "four": 111.9,
+   "rule3": 111.92,
+   "before13": 111.9,
+   "expiry_only": 111.88
+  },
+  {
+   "day": "2026-11-20",
+   "expiry": false,
+   "four": 95.17,
+   "rule3": 95.18,
+   "before13": 95.18,
+   "expiry_only": 95.18
+  },
+  {
+   "day": "2026-11-23",
+   "expiry": true,
+   "four": 24.09,
+   "rule3": 65.66,
+   "before13": 65.66,
+   "expiry_only": 65.66
+  },
+  {
+   "day": "2026-11-25",
+   "expiry": false,
+   "four": 18.37,
+   "rule3": 51.6,
+   "before13": 51.6,
+   "expiry_only": 18.38
+  },
+  {
+   "day": "2026-11-26",
+   "expiry": false,
+   "four": 34.92,
+   "rule3": 34.93,
+   "before13": 34.93,
+   "expiry_only": 34.93
+  },
+  {
+   "day": "2026-11-27",
+   "expiry": false,
+   "four": 11.87,
+   "rule3": 10.25,
+   "before13": 10.25,
+   "expiry_only": 11.87
+  },
+  {
+   "day": "2026-11-30",
+   "expiry": false,
+   "four": 11.37,
+   "rule3": -0.44,
+   "before13": -0.43,
+   "expiry_only": 11.38
+  },
+  {
+   "day": "2026-12-01",
+   "expiry": true,
+   "four": 53.47,
+   "rule3": 156.26,
+   "before13": 154.31,
+   "expiry_only": 156.26
+  },
+  {
+   "day": "2026-12-02",
+   "expiry": false,
+   "four": 12.16,
+   "rule3": 12.16,
+   "before13": 12.16,
+   "expiry_only": 12.16
+  },
+  {
+   "day": "2026-12-03",
+   "expiry": false,
+   "four": -15.81,
+   "rule3": -15.81,
+   "before13": -15.81,
+   "expiry_only": -15.81
+  },
+  {
+   "day": "2026-12-04",
+   "expiry": false,
+   "four": -3.72,
+   "rule3": -3.72,
+   "before13": -3.72,
+   "expiry_only": -3.72
+  },
+  {
+   "day": "2026-12-07",
+   "expiry": false,
+   "four": 3.07,
+   "rule3": 3.07,
+   "before13": 3.07,
+   "expiry_only": 3.07
+  },
+  {
+   "day": "2026-12-08",
+   "expiry": true,
+   "four": 80.52,
+   "rule3": 80.52,
+   "before13": 80.52,
+   "expiry_only": 80.52
+  },
+  {
+   "day": "2026-12-09",
+   "expiry": false,
+   "four": -9.22,
+   "rule3": -10.25,
+   "before13": -10.25,
+   "expiry_only": -9.22
+  },
+  {
+   "day": "2026-12-10",
+   "expiry": false,
+   "four": -13.57,
+   "rule3": -13.57,
+   "before13": -13.57,
+   "expiry_only": -13.57
+  },
+  {
+   "day": "2026-12-11",
+   "expiry": false,
+   "four": 20.58,
+   "rule3": 6.06,
+   "before13": 20.58,
+   "expiry_only": 20.58
+  }
+ ],
+ "real_days_better_worse": {
+  "rule3": [
+   11,
+   5
+  ],
+  "before13": [
+   11,
+   4
+  ],
+  "expiry_only": [
+   3,
+   0
+  ]
+ }
+}

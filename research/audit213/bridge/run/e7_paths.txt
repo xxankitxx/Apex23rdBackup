@@ -1,0 +1,30 @@
+1 worker process gone (poll() returns 1):
+   paused=True frames=0 fault='Comparison service exited' detail='' log=['SHADOW 24 stopped comparing: Comparison service exited']
+   1,000 more calls: paused=True frames=0 fault='Comparison service exited' detail='' log=['SHADOW 24 stopped comparing: Comparison service exited'] (one log line, never switched back on)
+2 worker alive, last heartbeat 12.1 s old:
+   paused=True frames=0 fault='Worker heartbeat missing' detail='' log=['SHADOW 24 stopped comparing: Worker heartbeat missing']
+3 worker alive, never beat, 11 s after start, then 12.1 s:
+   11 s: paused=False frames=1 fault=None detail='' log=[]
+   12.1 s: paused=True frames=1 fault='Worker heartbeat missing' detail='' log=['SHADOW 24 stopped comparing: Worker heartbeat missing']
+4 one failed step (tick returned False) after frames were sent:
+   paused=True frames=1 fault='Native step failed' detail='' log=['SHADOW 24 stopped comparing: Native step failed']
+5 ring full: 160 unread frames, then one more:
+   after 160: paused=False frames=160 fault=None detail='' log=[]
+   161st: paused=True frames=160 fault='Comparison buffer full' detail='' log=['SHADOW 24 stopped comparing: Comparison buffer full']
+6 an exception inside the capture (context of another step):
+   paused=True frames=0 fault='Live input capture failed' detail='ValueError in encode:96' log=['SHADOW 24 stopped comparing: Live input capture failed (ValueError in encode:96)']
+7 one tracked book's rule raised in the step (engine._fault('exit n01_ctl_flow')):
+   paused=True frames=0 fault='Native book or signal error' detail='exit n01_ctl_flow' log=['SHADOW 24 stopped comparing: Native book or signal error (exit n01_ctl_flow)']
+8 registry version changes mid-session:
+   plain frame keys: ['ctx', 'day', 'dropped', 'errors', 'fwd', 'fwd_time', 'gen', 'guess', 'pred', 'quote_ns', 'torn', 'updates', 'version']
+   frame after the change carries: ['greek', 'registry'] paused=False frames=3 fault=None detail='' log=[]
+9 a non-Exception raised inside the capture (KeyboardInterrupt):
+   NOT contained by live_bridge or by the engine loop's `except Exception`: KeyboardInterrupt | paused False
+10 first frame after an engine restart: how many closed trades fit in one 512 KiB slot?
+   46 tracked books x 2 trades =   92 trades: json 130769 bytes + 204800 table; limit 524264; paused=False frames=1 fault=None detail='' log=[]
+   46 tracked books x 4 trades =  184 trades: json 255429 bytes + 204800 table; limit 524264; paused=False frames=1 fault=None detail='' log=[]
+   46 tracked books x 6 trades =  276 trades: json None bytes + 204800 table; limit 524264; paused=True frames=0 fault='Live input capture failed' detail='ValueError in send:234' log
+   46 tracked books x 8 trades =  368 trades: json None bytes + 204800 table; limit 524264; paused=True frames=0 fault='Live input capture failed' detail='ValueError in send:234' log
+   46 tracked books x 12 trades =  552 trades: json None bytes + 204800 table; limit 524264; paused=True frames=0 fault='Live input capture failed' detail='ValueError in send:234' log
+11 growth over 30,000 calls (reader keeps up):
+   objects 61034 -> 61081, RSS 95.6 -> 95.6 MiB, paused=False frames=30000 fault=None det

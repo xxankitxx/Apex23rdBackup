@@ -1,0 +1,21 @@
+✔ C1 a profit lock of 0 is not listed; a real one is (295.1144ms)
+✔ B1 a stale mark after the decision does not hide the reading before it (100.0148ms)
+✔ B1 a stale mark before the decision is still a gap, and is named (40.9711ms)
+✔ B2 a late closed row after a silence that began after the sale keeps the close reading (21.5579ms)
+✔ B2 a silence that began before the sale is still a publication break (31.3604ms)
+✔ E3 a sale before the first paused publication is not behind a break (46.436ms)
+✔ B3 a restored record without a split needs a grade its net and coverage allow (100.6899ms)
+✔ B3 the extras of a restored record are checked (97.4142ms)
+✔ B7 a Pressure row without a coherent delay is not an exact decision (55.1627ms)
+✔ B6 a recorded decision the closed row did not confirm is kept as superseded, also after a reload (55.5141ms)
+✔ C4 a pending exit with an unusable time is still said, and Pressure is not called armed (12.5756ms)
+✔ C2 a published holding limit is listed before the flatten time, and nothing when absent (39.8333ms)
+✔ C8 each peer row carries the instance actually reported (16.5147ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1009.4173

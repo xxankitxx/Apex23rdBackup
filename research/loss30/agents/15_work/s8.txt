@@ -1,0 +1,15 @@
+(1312, 10)
+                    0           1           2
+day        2024-11-18  2024-11-18  2024-11-18
+b                  48          97         138
+side               CE          PE          CE
+ret          3.371808    -15.0935   23.178915
+day_state     BETWEEN     BETWEEN     BETWEEN
+sw_state      BETWEEN     BETWEEN     BETWEEN
+near_d          False       False        True
+near_s          False       False        True
+gap_s       26.615844  419.883249   16.459856
+gap_d       26.615844   55.871159   16.459856
+near_d {False: 924, True: 386}
+near_s {False: 1182, True: 129}
+[waited 47 s, ran 8 s, 93 MB]

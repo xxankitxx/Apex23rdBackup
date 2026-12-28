@@ -1,0 +1,17 @@
+instant touch only 103 34 trigger -9.29 sold at bid -9.05, 1 min -8.11 5 min -8.00 10 min -8.56; back above the buy price within 10 min 34%; under limit by 5 more pts 57%
+other last-price stops 1305 42 trigger -9.48 sold at bid -9.51, 1 min -9.68 5 min -9.31 10 min -9.02; back above the buy price within 10 min 35%; under limit by 5 more pts 63%
+back over by 1 pt in 3 s 321 34 trigger -8.44 sold at bid -8.00, 1 min -6.80 5 min -6.31 10 min -6.07; back above the buy price within 10 min 67%; under limit by 5 more pts 67%
+max spread at any stop 2.03 spread>1%: 1
+overshoot over 1 / 2 / 5 pts 500 174 16 sum of all overshoot 1355.0 gap 1459.0 wait sum 24.0 worst waits [5.0, 5.0, 4.8, 4.2, 3.7] best [-6.6, -5.4, -4.0, -3.8, -3.4]
+Leader expiry wait sum 27.9 without 5 worst 8.9
+                                 fam  trades  under12  days  expiry  sum_net  beyond  was5  was10
+0                        A spot_pb45     150       54    32      10  -1253.0  -605.0    32     13
+1                     B spot_dual x4     354       64    35      18  -1154.0  -386.0    31     13
+2               C 12-min breakout x6    2924       61     9      61   -923.0  -191.0    15      4
+3                   D fade_switch x2    2146       47     9      47   -730.0  -166.0     9      1
+4  E signal books (future 12/10) x13   11197      175     7     174  -2970.0  -870.0    53     14
+5                 F premium_momentum     758       81    11      78  -1629.0  -657.0    29     14
+6         G domino books (future 12)     769       55     9      55   -982.0  -322.0    16      8
+7                     Z random_entry     250       11     7      11   -182.0   -50.0     6      1
+all 487 37 -2872.1950000000006 437
+2026-11-06 rebuilt [('CE', 24600.0, 187.63, -12.45, -11.0), ('PE', 24700.0, 206.74, -27.47, -9.98), ('CE', 24750.0, 187.31, 16.46, 16.46)] record [('24600|CE', 187.8, -11.8, -9.8), ('24700|PE', 206.8, -27.4, -8.9), ('24750|CE', 184.65, 18.1, 18.1)]

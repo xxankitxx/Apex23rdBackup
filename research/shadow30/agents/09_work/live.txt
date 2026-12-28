@@ -1,0 +1,64 @@
+1 SQ-FAIL
+  edge-5: trades 60>60 lost 34>41 | avg +2.05>+0.84 | losing days 15>19 | day +5.77>+2.39 gain -3.39 (-10.65, 2.88) odd -0.17 even -6.87 halves -7.88/+0.76 no best day -4.41 days +15 -6
+      changed 35 on 21 days; losers made smaller 25, winners cut 7, winners turned to losses 7; changed avg -4.21 > -6.28
+  middle: trades 60>60 lost 34>38 | avg +2.05>+0.52 | losing days 15>17 | day +5.77>+1.72 gain -4.06 (-10.08, 1.16) odd -1.16 even -7.20 halves -7.01/-1.33 no best day -4.76 days +8 -4
+      changed 17 on 12 days; losers made smaller 12, winners cut 4, winners turned to losses 4; changed avg -3.09 > -8.49
+  far edge: trades 60>60 lost 34>34 | avg +2.05>+2.20 | losing days 15>15 | day +5.77>+6.11 gain +0.34 (0.04, 0.72) odd +0.32 even +0.35 halves +0.00/+0.65 no best day +0.18 days +3 -0
+      changed 3 on 3 days; losers made smaller 3, winners cut 0, winners turned to losses 0; changed avg -14.43 > -11.51
+  control random_entry edge-5: trades 164>164 lost 107>114 | avg -0.68>-0.33 | losing days 19>18 | day -3.48>-1.43 gain +2.05 (-0.09, 3.97) odd +3.61 even +0.50 halves +1.03/+3.08 no best day +1.44 days +21 -7
+  control random_entry middle: trades 164>164 lost 107>108 | avg -0.68>-0.58 | losing days 19>19 | day -3.48>-3.09 gain +0.39 (-0.04, 0.86) odd +0.36 even +0.42 halves +0.36/+0.43 no best day +0.22 days +7 -2
+  control random_entry far edge: trades 164>164 lost 107>107 | avg -0.68>-0.64 | losing days 19>19 | day -3.48>-3.36 gain +0.12 (0.02, 0.25) odd +0.20 even +0.04 halves +0.00/+0.24 no best day +0.06 days +3 -0
+5 CH-RENT
+             size  mean    sum
+g                             
+(0.0, 1.1]     37 -2.15 -79.63
+(1.1, 1.25]    10 -3.54 -35.38
+(1.25, 1.5]    12 -3.10 -37.16
+(1.5, 2.0]     14  3.14  43.97
+(2.0, 3.0]      9  1.01   9.08
+(3.0, 99.0]    11  1.60  17.61
+  5 CH-RENT 1.25: trades 93>46 lost 46>19 | avg -0.88>+0.73 | losing days 12>8 | day -3.65>+1.40 gain +4.65 (-1.25, 10.53) odd +6.43 even +2.69 halves +11.68/-1.74 no best day +2.63 days +13 -7
+      dropped 47: losers 27 winners 20 (of them +15 % or more: 2), their avg -2.45 on 20 days | same number at random: day gain +1.84, as good or better 13 %
+  5 CH-RENT 1.5: trades 93>35 lost 46>12 | avg -0.88>+2.11 | losing days 12>7 | day -3.65>+4.85 gain +7.11 (1.53, 12.92) odd +6.29 even +8.02 halves +14.47/+0.43 no best day +5.22 days +14 -6
+      dropped 58: losers 34 winners 24 (of them +15 % or more: 2), their avg -2.68 on 20 days | same number at random: day gain +2.31, as good or better 2 %
+  5 CH-RENT 2.0: trades 93>20 lost 46>6 | avg -0.88>+1.33 | losing days 12>6 | day -3.65>+2.05 gain +4.83 (-1.84, 11.79) odd +6.20 even +3.31 halves +11.74/-1.46 no best day +2.86 days +12 -8
+      dropped 73: losers 40 winners 33 (of them +15 % or more: 4), their avg -1.48 on 20 days | same number at random: day gain +2.87, as good or better 18 %
+6 ADV-REPEAT
+  6 ADV-REPEAT 0: trades 326>132 lost 180>73 | avg +0.07>+1.15 | losing days 16>14 | day -8.66>+2.95 gain +11.61 (0.83, 22.02) odd +15.41 even +7.46 halves +15.08/+8.43 no best day +7.80 days +17 -6
+      dropped 194: losers 107 winners 87 (of them +15 % or more: 24), their avg -0.66 on 23 days | same number at random: day gain +7.49, as good or better 26 %
+  6 ADV-REPEAT 5: trades 326>130 lost 180>73 | avg +0.07>+1.02 | losing days 16>14 | day -8.66>+1.91 gain +10.57 (0.35, 20.13) odd +13.49 even +7.39 halves +13.03/+8.32 no best day +7.74 days +17 -6
+      dropped 196: losers 107 winners 89 (of them +15 % or more: 24), their avg -0.56 on 23 days | same number at random: day gain +7.58, as good or better 31 %
+  6 ADV-REPEAT 10: trades 326>125 lost 180>71 | avg +0.07>+0.77 | losing days 16>14 | day -8.66>-0.37 gain +8.30 (-1.46, 18.19) odd +10.90 even +5.46 halves +14.79/+2.35 no best day +4.32 days +16 -7
+      dropped 201: losers 109 winners 92 (of them +15 % or more: 25), their avg -0.36 on 23 days | same number at random: day gain +7.95, as good or better 45 %
+6 control on ch_break-like random_entry (same rule):
+  random_entry 0: trades 164>112 lost 107>70 | avg -0.68>-0.71 | losing days 19>20 | day -3.48>-2.49 gain +0.99 (-3.51, 4.64) odd +0.37 even +1.60 halves +0.39/+1.59 no best day -0.04 days +13 -6
+  random_entry 5: trades 164>111 lost 107>69 | avg -0.68>-0.61 | losing days 19>20 | day -3.48>-2.17 gain +1.31 (-3.4, 5.23) odd +1.02 even +1.60 halves +0.39/+2.23 no best day -0.04 days +13 -6
+  random_entry 10: trades 164>110 lost 107>68 | avg -0.68>-0.54 | losing days 19>20 | day -3.48>-1.90 gain +1.58 (-3.3, 5.73) odd +1.57 even +1.60 halves +0.39/+2.78 no best day -0.04 days +13 -6
+7 ADV-BOX
+  7 ADV-BOX <=60: trades 326>249 lost 180>131 | avg +0.07>+0.17 | losing days 16>17 | day -8.66>-5.94 gain +2.72 (-4.43, 8.98) odd -2.89 even +8.84 halves +3.41/+2.08 no best day +1.43 days +15 -6
+      dropped 77: losers 49 winners 28 (of them +15 % or more: 10), their avg -0.24 on 21 days | same number at random: day gain +3.60, as good or better 53 %
+  7 ADV-BOX <=48: trades 326>211 lost 180>109 | avg +0.07>+0.45 | losing days 16>16 | day -8.66>-2.98 gain +5.69 (-0.56, 12.3) odd +1.21 even +10.58 halves +7.24/+4.26 no best day +3.45 days +13 -9
+      dropped 115: losers 71 winners 44 (of them +15 % or more: 14), their avg -0.62 on 22 days | same number at random: day gain +5.22, as good or better 44 %
+  7 ADV-BOX <=48 & <=.65: trades 326>105 lost 180>56 | avg +0.07>+0.36 | losing days 16>16 | day -8.66>+0.23 gain +8.90 (-0.63, 17.5) odd +6.65 even +11.34 halves +7.25/+10.41 no best day +6.97 days +15 -8
+      dropped 221: losers 124 winners 97 (of them +15 % or more: 26), their avg -0.07 on 23 days | same number at random: day gain +7.69, as good or better 39 %
+
+adv_expand: sum 23.2 mean 0.07 sd 18.6 half variance 1.72 mean log*100 -1.23 trades/day 14.2
+expiry 113 trades 5 days avg 2.15 before costs 2.76 day avg 12.5 without best 2 -0.35
+other 213 trades 18 days avg -1.03 before costs -0.53 day avg -14.5 without best 2 -1.53
+          size  mean     sum
+nth                         
+(0, 3]      69  1.57  108.45
+(3, 6]      69 -2.20 -151.72
+(6, 10]     85  2.40  204.13
+(10, 15]    56 -3.70 -207.30
+(15, 40]    47  1.48   69.67
+after a loss 0.89 170 after a win -0.58 133
+              day  rr   strike     cost
+48056  2026-12-22  PE  25450.0  161.438
+33629  2026-12-08  CE  25950.0  119.750
+33635  2026-12-08  PE  26150.0   97.540
+36889  2026-12-11  CE  25700.0   70.590
+18001  2026-11-23  PE  25900.0   63.612
+entries under the 70 threshold: 10 <ArrowStringArray>
+['2026-11-23']
+Length: 1, dtype: str

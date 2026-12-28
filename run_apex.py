@@ -88,13 +88,50 @@ def replay_run_dir(path, stamp=None):
 
 
 def live_policy_defaults(env):
-    """Activate the owner's four live paper ledgers, never for replay or sim.
+    """Activate the owner's live paper ledgers and comparison, never for replay or sim.
 
     An explicit feature or comparison selection takes precedence. Setting
-    APEX_SUMMIT_LIVE=0 restores the prior standalone Summit launch.
+    APEX_SUMMIT_LIVE=0 restores the prior standalone Summit launch, up to 23 Dec; from 24 Dec it only leaves out
+    conductor_y23 (a live start then also needs
+    APEX_ALLOW_OVERRIDES=1, see live_policy_gate).
     """
+    # Owner requested both on 28 Dec after Doc 214. Keep explicit session
+    # overrides and the individual components' strict opt-in checks.
+    env.setdefault("APEX_SHADOW24", "1")
+    env.setdefault("APEX_THREAD_BOOST", "1")
     if "APEX_SUMMIT_FEATURES" not in env and "APEX_SUMMIT_COMPARISON" not in env:
         env.setdefault("APEX_SUMMIT_LIVE", "entry_plan_pressure")
+
+
+LIVE_OVERRIDES = ("APEX_SUMMIT_FEATURES", "APEX_SUMMIT_COMPARISON", "APEX_RULE_TODAY", "APEX_VETO_OFF",
+                  "APEX_SUMMIT_FROM", "APEX_SUMMIT_DIR", "APEX_PAIR_FROM")
+LIVE_POLICY = "entry_plan_pressure"
+
+
+def live_overrides(env):
+    """Environment settings that would change which account trades live, or under which rules (docs/179 F-17).
+
+    These exist for replays and research. Left set in a shell they silently change a live session, so a live start
+    stops on any of them unless APEX_ALLOW_OVERRIDES=1 says the owner means it. Returns [(name, value)]."""
+    found = [(k, env[k]) for k in LIVE_OVERRIDES if env.get(k) not in (None, "")]
+    if env.get("APEX_SUMMIT_LIVE", LIVE_POLICY) != LIVE_POLICY:
+        found.append(("APEX_SUMMIT_LIVE", env["APEX_SUMMIT_LIVE"]))
+    return found
+
+
+def live_policy_gate(env):
+    """True when the live start may go on. Prints the policy in force, or the settings that stopped it."""
+    found = live_overrides(env)
+    if not found:
+        print(f"  [OK]   Live policy: {LIVE_POLICY} (launcher default, no override set)")
+        return True
+    listed = ", ".join(f"{k}={v}" for k, v in found)
+    if env.get("APEX_ALLOW_OVERRIDES") == "1":
+        print(f"  [WARN] LIVE POLICY OVERRIDDEN by {listed} (APEX_ALLOW_OVERRIDES=1)")
+        return True
+    print(f"  [STOP] These settings would change the live account or its rules: {listed}.\n"
+          "         They are meant for replays. Clear them, or set APEX_ALLOW_OVERRIDES=1 if you mean it.")
+    return False
 
 
 def child_env(mode, data_dir=None):
@@ -102,6 +139,7 @@ def child_env(mode, data_dir=None):
     if mode == "live":
         live_policy_defaults(env)
     env["APEX_DATA"] = data_dir or data_dir_for(mode)
+    env["APEX_LAUNCH_MODE"] = mode
     env["PYTHONUNBUFFERED"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
     # 13 Nov: one math-library thread per process, as the replays run. numpy's OpenBLAS pool otherwise spins on
@@ -170,8 +208,10 @@ def busy_python(own_pids=(), run=None):
             rows = parse_wmic_processes(r.stdout)
         except Exception:
             return None
+    # The engine's own comparison worker is part of the system, not a stray heavy job.
     return [(pid, cmd[:160]) for pid, cmd in rows
-            if pid not in own_pids and pid != os.getpid() and "run_apex" not in cmd]
+            if pid not in own_pids and pid != os.getpid() and "run_apex" not in cmd
+            and "doc210.live_worker" not in cmd]
 
 
 def spawn(module, args, mode, data_dir=None):
@@ -383,9 +423,32 @@ def calendar_warning(config, now):
     return ""
 
 
+def _sample_host(stop, log_dir, now_ist):
+    """Load optional Windows counters and do all their I/O on the sampler thread."""
+    try:
+        if stop.is_set():
+            return
+        from apex import host_perf
+        host_perf.record(stop, log_dir, now_ist)
+    except Exception:
+        pass
+
+
+def _stop_host(stop):
+    """Signal only. Never wait for a provider or log disk before stopping the children."""
+    if stop is not None:
+        try:
+            stop.set()
+        except Exception:
+            pass
+
+
 def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, helpers=None, stay_open=False):
     data_dir = data_dir or data_dir_for(mode)
     os.environ["APEX_DATA"] = data_dir
+    if mode == "live":
+        # A previous launch's same-day report must not impersonate this run.
+        os.environ["APEX_SHADOW24_AFTER"] = str(time.time())
     from apex import config
     from apex.table import StateBlob, Table
     if mode == "live" and not config.is_trading_day(config.now_ist().date()):
@@ -472,7 +535,24 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
     restarts = 0
     login_wait = {}                              # 13 Nov: state while the feed waits for a fresh session token
     eng = {"n": 0, "last": 0.0, "due": None, "spawned_ns": time.time_ns()}   # 15 Nov: the engine's restarts and its start
+    host_stop = None
+    awake = None
     try:
+        if mode == "live":
+            try:                                # 23 Dec: this thread lives as long as the session (apex/awake.py)
+                from apex import awake
+                say("standby is blocked while this window runs" if awake.hold() else
+                    "Windows refused the keep-awake request: keep the laptop from sleeping")
+            except Exception:
+                pass
+        if mode == "live" and sys.platform == "win32":
+            try:
+                import threading
+                host_stop = threading.Event()
+                threading.Thread(target=_sample_host, args=(host_stop, config.LOG_DIR, config.now_ist),
+                                 name="host-perf", daemon=True).start()
+            except Exception:
+                _stop_host(host_stop)           # even if start failed after launching the thread
         while True:
             time.sleep(1.0)
             if comp is not None:
@@ -502,8 +582,9 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
                 # owner saves a fresh one, so wait for the credentials file to change (stat only, never read here).
                 if login_wait.get("m0", "unset") == "unset":
                     login_wait["m0"] = feed_cred["m"]            # as it stood when the refused feed was started
-                    say("FEED login refused: save a fresh session token in the secrets file; the feed restarts by itself "
-                        "when the file changes (checked every 10 s)")
+                    say("FEED login refused: today's session token is expired or wrong. Leave this window open. In a second "
+                        "window, in this folder, run:  py -3.13 run_apex.py session" + (f" --profile {feed_args[0]}" if feed_args and feed_args[0] else "")
+                        + "  and paste the new value. The feed starts again by itself within about 10 s")
                 if time.time() - login_wait.get("t", 0.0) >= 10.0:
                     login_wait["t"] = time.time()
                     if cred_mtime() != login_wait["m0"]:
@@ -570,7 +651,10 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
     except KeyboardInterrupt:
         say("stop requested (Ctrl+C) — the feed stops first, then the engine saves the books; please wait")
     finally:
+        _stop_host(host_stop)
         t.set("stop", 1)
+        if awake is not None:
+            awake.release()                     # never raises
         if comp is not None:
             comp.request_stop()                 # 13 Dec: the helpers are asked now (returns at once) ...
         # the feed first, then the engine on its OWN deadline: the engine saves the books and
@@ -587,6 +671,23 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
         except Exception:
             pass
         print(f"stopped. Paper books: {os.path.join(data_dir, 'paper')}", flush=True)
+        if mode == "live":
+            scorecard_after_close(data_dir)
+
+
+def scorecard_after_close(data_dir, run=None):
+    """23 Dec (docs/187): after a live session has stopped, write the day's scorecard (every account side by side,
+    losers first, after charges) to data/conductor/scorecards/. Read-only on the journals; a failure here is only
+    printed, it never changes how the session ended."""
+    try:
+        r = (run or subprocess.run)([sys.executable, "-B", "-m", "apex.conductor.scorecard", "--data", data_dir],
+                                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                    timeout=120)
+        line = next((x for x in (r.stdout or "").splitlines() if x.strip() and not x.startswith("#")), "")
+        print("scorecard: " + (line.strip() or f"not written (exit code {r.returncode})"), flush=True)
+        print(f"scorecard folder: {os.path.join(data_dir, 'conductor', 'scorecards')}", flush=True)
+    except Exception as e:
+        print(f"scorecard not written: {type(e).__name__} {e}", flush=True)
 
 
 def port_busy(port):
@@ -601,6 +702,34 @@ def port_busy(port):
 
 
 # ── session ────────────────────────────────────────────────────────────────
+def clock_error(run=subprocess.run):
+    """24 Dec: seconds the laptop clock is slow (+) or fast (-) against Windows' own time server; None when it cannot
+    be asked. After a restart that day the clock ran 1.9 s slow for the rest of the session."""
+    try:
+        r = run(["w32tm", "/stripchart", "/computer:time.windows.com", "/samples:1", "/dataonly"],
+                capture_output=True, text=True, timeout=6)
+        m = re.search(r",\s*([+-]\d+\.\d+)s", r.stdout or "")
+        return float(m.group(1)) if m else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def laptop_note(error=clock_error, battery=None, out=print):
+    """Two warnings before a session. They never stop the start."""
+    if battery is None:
+        from apex.host_perf import on_battery as battery
+    off, left = error(), battery()
+    if off is None:
+        out("  [NOTE] The laptop clock could not be checked (no answer from the time server).")
+    elif abs(off) >= 1.0:
+        out(f"  [WARN] THE LAPTOP CLOCK IS {abs(off):.1f} s {'SLOW' if off > 0 else 'FAST'}. Open Windows Settings, Time & language, "
+            "Date & time, and press Sync now. A larger error can stop trades from filling.")
+    else:
+        out(f"  [PASS] Laptop clock (off by {abs(off):.1f} s)")
+    if left is not None:
+        out(f"  [WARN] THE LAPTOP IS ON BATTERY{f' ({left}% left)' if left >= 0 else ''}. Plug the charger in before the session.")
+
+
 def config_gate(validate=None, env=None, out=print):
     """True when a live session may start. 15 Nov (review): config.validate() ran only in the optional `preflight`
     command, so `live` could start on a mistyped parameter or an unreadable pool file. `live` now runs it first and
@@ -665,9 +794,13 @@ def cmd_session(profile):
     os.makedirs(config.SECRETS_DIR, exist_ok=True)
     from apex import fsutil
     fsutil.write_text(path, json.dumps(c), fsync=True)
-    next_step = (r".\ApexOptions.cmd start" if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile
-                 else "python run_apex.py preflight" + (f" --profile {profile}" if profile else ""))
-    print(f"Saved to {path}. Keep the session local. Next run {next_step}")
+    more = f" --profile {profile}" if profile else ""
+    next_step = (r"run .\ApexOptions.cmd start (it checks first, then starts)"
+                 if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile
+                 else f"run py -3.13 run_apex.py preflight{more} (the start-up check), then py -3.13 run_apex.py live{more}")
+    print(f"Saved to {path}. Keep the session local.\n"
+          "  If ApexOptions is already open and waiting for a new token: nothing more to do, it reconnects by itself "
+          f"within about 10 seconds.\n  If it is not started yet: {next_step}")
 
 
 # ── preflight ──────────────────────────────────────────────────────────────
@@ -684,11 +817,39 @@ SCAN_ALLOW = {("docs/07_COUNCIL_REPORT.md", "abc/def=ghi.jkl"),
               ("agent-skills/skills/security-and-hardening/references/hardening-patterns.md", "process.env.STRIPE_API_KEY;")}
 SCAN_EXT = (".py", ".md", ".json", ".js", ".html", ".txt", ".cfg", ".ini",
             ".yml", ".yaml", ".toml", ".env", ".ps1", ".bat", ".csv", ".ipynb")
+# said before the look, so that a start which is reading files does not seem to hang (25 Dec)
+SCAN_NOTICE = "  looking through the project's text files for stray credentials, this can take a minute or two ..."
+
+
+# 25 Dec: the pattern alone reads about 1 MB a second on the throttled laptop and the project
+# holds 1 GB of text, so the start stood still 11 to 13 minutes. Every match holds one of these
+# six words, so only the places where one stands are tried. Same answers, in the same order.
+KEYWORDS = ("api_key", "apikey", "api_secret", "apisecret", "session_token", "sessiontoken")
+# the case-blind pattern also takes these four letters for i, s and k: such a text goes the plain way
+KEY_ODD = ("\u0130", "\u0131", "\u017f", "\u212a")
 
 
 def credential_hits(text):
     """The values in text that look like a real credential (not a doc stand-in)."""
-    return [m.group(2) for m in KEYLIKE.finditer(text) if not PLACEHOLDER.search(m.group(2))]
+    low = text.lower()
+    if len(low) != len(text) or any(c in text for c in KEY_ODD):
+        return [m.group(2) for m in KEYLIKE.finditer(text) if not PLACEHOLDER.search(m.group(2))]
+    at = set()
+    for word in KEYWORDS:
+        i = low.find(word)
+        while i >= 0:
+            at.add(i)
+            i = low.find(word, i + 1)
+    out, end = [], 0
+    for i in sorted(at):
+        if i < end:                 # inside the match before: the pattern never starts a match there
+            continue
+        m = KEYLIKE.match(text, i)
+        if m:
+            end = m.end()
+            if not PLACEHOLDER.search(m.group(2)):
+                out.append(m.group(2))
+    return out
 
 
 def scan_credentials(root=ROOT):
@@ -752,17 +913,44 @@ def gitignore_note(root=ROOT):
     return f"secrets/ and data/ are kept in git (the owner's choice); logs/ ignored: {logs}"
 
 
+def saved_champion(config, learning):
+    """The champion in the learning file, read only. 24 Dec: a missing or unreadable file stopped the live start here,
+    although the engine itself recovers from it (learning.load_state puts the owner's account back and keeps the bad
+    file). The check now goes on with the account the engine will use, and says so."""
+    try:
+        with open(learning.STATE, encoding="utf-8-sig") as stream:
+            return json.load(stream)["champion"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        owner = (getattr(config, "CHAMPION_OWNER", None) or (config.CHAMPION_DEFAULT,))[0]
+        print(f"  [WARN] The learning file {learning.STATE} could not be read ({type(e).__name__}). The engine starts "
+              f"with the owner's account, {owner}.")
+        return owner
+
+
+def summit_preflight_shape(day):
+    """Build the day's accounts and check their shape only: no saved books, no model history (they belong to the
+    day the engine actually starts on)."""
+    from apex import config
+    from apex.engine import conductor, learning, summit_readiness
+    champion = saved_champion(config, learning)
+    order = list(config.VARIANTS)
+    lead = conductor.live_conductor(day, order)
+    parallel = {name: conductor.comparison_conductor(day, order, name, config.VARIANTS[name])
+                for name in config.live_books(day)[1:]}
+    summit_readiness.check_accounts(champion, order, lead, parallel)
+
+
 def summit_preflight(day):
     """Construct the live policies without opening the engine, journals or a feed."""
     from apex import config
     from apex.engine import conductor, learning, summit_odds
     from apex.engine import paper, summit_readiness
-    with open(learning.STATE, encoding="utf-8-sig") as stream:
-        champion = json.load(stream)["champion"]
+    champion = saved_champion(config, learning)
     order = list(config.VARIANTS)
     lead = conductor.live_conductor(day, order)
+    # 23 Dec: from config.PAIR_FROM the required accounts are the pair, its four shadows and the three trial accounts
     parallel = {name: conductor.comparison_conductor(day, order, name, config.VARIANTS[name])
-                for name in config.SUMMIT_LIVE_BOOKS[1:]}
+                for name in config.live_books(day)[1:]}
     summit_readiness.check_accounts(champion, order, lead, parallel)
     summit_readiness.check_restored(day, paper.load_books(day, strict=True), (m["book"] for m in lead.members))
     model = summit_odds.load()
@@ -774,26 +962,69 @@ def summit_preflight(day):
             raise ValueError("Missing source history")
 
 
+DASHBOARD_ASSETS = {
+    "app.js", "style.css", "held.js", "twins.css", "dashboard-health.js", "insights.css", "insights.js",
+    "insight-model.js", "insight-flows.js", "insight-levels.js", "insight-stocks.js", "insight-extremes.js",
+    "sr-history.js", "sr-view.js", "sr-view.css", "sr-paper-view.js", "sr-paper.css", "quotes.css", "trade-history.css",
+    "session-panel.js", "session-panel.css",
+    # 25 Dec 2026: one screen, one score (docs/188)
+    "book-names.js", "panel-state.js", "panel-state.css", "live-card.js", "live-card.css", "score-trail.js", "score-trail.css",
+    "folds.js", "commentary.js", "voice.js", "panels.js",
+}
+
+
 def missing_dashboard_files(folder):
-    """Check startup assets in the shipped page. Live JSON is created later by the workers."""
+    """Verify actual local links, even when an error handler removes a failed asset."""
     from html.parser import HTMLParser
-    missing = []
+    referenced = set()
 
     class Assets(HTMLParser):
         def handle_starttag(self, tag, attrs):
             attrs = dict(attrs)
-            if tag not in ("script", "link") or attrs.get("onerror") == "this.remove()":
-                return  # held.js and twins.css are optional extensions
-            url = attrs.get("src") or attrs.get("href") or ""
-            path = urllib.parse.urlsplit(url).path
-            if path.startswith("/static/") and not os.path.isfile(os.path.join(folder, path[8:])):
-                missing.append(path)
+            if tag not in ("script", "link"):
+                return
+            url = attrs.get("src" if tag == "script" else "href") or ""
+            parts = urllib.parse.urlsplit(url)
+            if not parts.netloc and not parts.scheme and parts.path.startswith("/static/"):
+                referenced.add(parts.path[8:])
 
     parser = Assets()
     with open(os.path.join(folder, "index.html"), encoding="utf-8") as page:
         parser.feed(page.read())
     parser.close()
-    return missing
+    missing = {"/static/" + name for name in DASHBOARD_ASSETS - referenced}
+    # The Node observer alone loads the pricing and paper-account code.
+    for name in referenced | {"insight-research.js", "sr-paper.js"}:
+        path = os.path.join(folder, name)
+        if not os.path.isfile(path) or not os.path.getsize(path):
+            missing.add("/static/" + name)
+    return sorted(missing)
+
+
+def dashboard_check(config, *, runtime=True):
+    """Separate UI readiness from trading configuration. Never open a feed."""
+    issues = []
+    try:
+        missing = missing_dashboard_files(config.STATIC_DIR)
+        if missing:
+            issues.append("missing, empty or unlinked dashboard files " + ", ".join(missing))
+    except Exception as exc:
+        issues.append("dashboard files could not be verified (" + type(exc).__name__ + ")")
+    try:
+        from apex.breadth_live import roster
+        if len(roster()) != 50:
+            issues.append("Nifty roster incomplete")
+    except Exception as exc:
+        issues.append("Nifty roster unavailable (" + type(exc).__name__ + ")")
+    if runtime:
+        try:
+            from apex.evidence_recorder import Recorder
+            node, reason = Recorder.runtime()
+            if not node:
+                issues.append(reason + ". Session journal unavailable")
+        except Exception as exc:
+            issues.append("Session observer unavailable (" + type(exc).__name__ + ")")
+    return issues
 
 
 def cmd_preflight(profile, *, offline=False):
@@ -806,8 +1037,49 @@ def cmd_preflight(profile, *, offline=False):
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}{(' — ' + note) if note else ''}")
 
     print("ApexOptions installation check (offline)\n" if offline else "ApexOptions preflight (paper mode)\n")
+    ui_issues = dashboard_check(config)
+    if offline:
+        check("dashboard files, Nifty 50 roster and session observer", not ui_issues, " / ".join(ui_issues))
+    elif ui_issues:
+        print("  [WARN] DASHBOARD DEGRADED — " + " / ".join(ui_issues))
+    else:
+        print("  [PASS] Dashboard assets, Nifty 50 roster and Node.js. Live delivery still unverified.")
+    if not offline:
+        laptop_note()
     probs = config.validate()
     check("configuration self-check", not probs, "; ".join(probs) if probs else "")
+    if os.name == "nt":
+        try:
+            import psutil
+            psutil.Process().nice()  # read only, no priority change during preflight
+            check("Windows process priority support", True)
+        except Exception as exc:
+            if offline:
+                check("Windows process priority support", False, type(exc).__name__)
+            else:
+                print("  [WARN] Windows priority checks unavailable. Check the psutil installation.")
+    shadow_on = os.environ.get("APEX_SHADOW24", "").strip() == "1"
+    if os.name == "nt" and os.environ.get("APEX_THREAD_BOOST", "").strip() == "1":
+        print("  [NOTE] Thread boost requested for engine and WebSocket reader. Verify both in the startup logs.")
+    if not shadow_on and not offline:
+        print("  [NOTE] Shadow 24 comparison is off. Setting APEX_SHADOW24=1 before the start turns it on for a session.")
+    else:
+        try:
+            from research.audits.doc210 import live_worker, live_session, display
+            if sys.version_info < (3, 13) or len(live_session.PROFILES) != 24:
+                raise RuntimeError("Requires Python 3.13+ and 24 profiles")
+            if set(live_session.PROFILES).difference(config.VARIANTS) or not config.FILL_NEXT_PRINT:
+                raise RuntimeError("Missing original book definitions or next-print mode")
+            if not os.path.getsize(os.path.join(config.STATIC_DIR, "shadow24.js")):
+                raise RuntimeError("Missing comparison refresh script")
+            print("  [PASS] Shadow 24 paper comparison modules available. "
+                  + ("Check /shadow-24 after launch." if shadow_on else "Off unless APEX_SHADOW24=1 is set."))
+        except Exception as exc:
+            # An unavailable comparison must never block the primary trading process.
+            if offline:
+                check("Shadow 24 comparison installation", False, str(exc))
+            else:
+                print(f"  [WARN] Shadow 24 comparison unavailable: {exc}")
     # wsproto: the gateway's websocket backend (uvicorn ws="wsproto"); truststore: Windows-store
     # TLS trust for the live stream.  Both are in requirements.txt; a missing one is a real FAIL
     # (an earlier version printed PASS for a missing truststore, which hid the problem).
@@ -825,12 +1097,23 @@ def cmd_preflight(profile, *, offline=False):
             check(f"python package {mod}", False, f"{type(e).__name__} — reinstall from requirements.txt")
     now = config.now_ist()
     if config.SUMMIT_LIVE_PARALLEL:
-        label = "four Summit paper accounts, next-print fills and net probability model"
+        today = now.date().isoformat()
+        pair = config.pair_on(today)             # 23 Dec: the live account is the pair from config.PAIR_FROM
+        label = ("pair account, its comparison accounts, next-print fills and net probability model" if pair
+                 else "four Summit paper accounts, next-print fills and net probability model")
         try:
-            summit_preflight(now.date().isoformat())
-            check(label, True, "lead = Advanced Entry + Exits + Pressure")
+            summit_preflight(today)
+            check(label, True, "lead = Pullback first, Opening range second, no refusals" if pair
+                  else "lead = Advanced Entry + Exits + Pressure")
         except Exception as e:
             check(label, False, f"{type(e).__name__} {e}")
+        if not pair:
+            # the shape the account takes on its first pair day, built now, so a fault shows the evening before
+            try:
+                summit_preflight_shape(config.PAIR_FROM)
+                check(f"pair account from {config.PAIR_FROM}", True, "Pullback first, Opening range second; with its comparison accounts")
+            except Exception as e:
+                check(f"pair account from {config.PAIR_FROM}", False, f"{type(e).__name__} {e}")
     else:
         print("  [NOTE] Four-account mode is off. Check APEX_SUMMIT_* overrides.")
     if offline:
@@ -845,16 +1128,8 @@ def cmd_preflight(profile, *, offline=False):
         if not config.SUMMIT_LIVE_PARALLEL:
             check("default four-account setup", False, "check APEX_SUMMIT_* overrides")
         check("paper trading only", config.PAPER_ONLY)
-        try:
-            from apex.breadth_live import roster
-            check("Nifty 50 symbols and weights", len(roster()) == 50)
-        except Exception as e:
-            check("Nifty 50 symbols and weights", False, type(e).__name__)
-        try:
-            missing = missing_dashboard_files(config.STATIC_DIR)
-            check("dashboard files", not missing, ", ".join(missing))
-        except (OSError, ValueError) as e:
-            check("dashboard files", False, str(e))
+        # Asset, roster and observer checks above are shared with online preflight.
+        print(SCAN_NOTICE, flush=True)
         leaks = scan_credentials(ROOT)
         check("no credential-shaped strings outside secrets/", not leaks, ", ".join(leaks))
         ok = all(res)
@@ -871,6 +1146,7 @@ def cmd_preflight(profile, *, offline=False):
           "" if trading else f"{now.date()} is an NSE holiday / not a trading day — live would get no market data")
     w = config.weekly_expiries(now, 2)
     check("weekly expiries", len(w) == 2, f"{w[0]} and {w[1]}" if len(w) == 2 else "")
+    print(SCAN_NOTICE, flush=True)
     leaks = scan_credentials(ROOT)
     check("no credential-shaped strings outside secrets/", not leaks, ", ".join(leaks))
     print(f"  [NOTE] {gitignore_note(ROOT)}")       # 16 Nov: a note, no longer a GO / NO-GO line (gitignore_note)
@@ -921,7 +1197,7 @@ def cmd_preflight(profile, *, offline=False):
                 if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile:
                     note += r" — run .\ApexOptions.cmd session"
                 else:
-                    note += " — run python run_apex.py session" + (f" --profile {profile}" if profile else "")
+                    note += " — run py -3.13 run_apex.py session" + (f" --profile {profile}" if profile else "")
             else:
                 note = f"{type(e).__name__} during Breeze login. Verify connectivity and the security master."
             check("Breeze session valid today", False, note)
@@ -993,7 +1269,11 @@ def cmd_preflight(profile, *, offline=False):
         check("credentials file", False, str(e))
     ok = all(res)
     go = ("GO — preflight passed" if os.environ.get("APEX_WINDOWS_LAUNCHER") == "1" and not profile
-          else "GO — start with:  python run_apex.py live" + (f" --profile {profile}" if profile else ""))
+          else "GO — start with:  py -3.13 run_apex.py live" + (f" --profile {profile}" if profile else ""))
+    if ok and ui_issues:
+        go = "Paper feed checks passed. DASHBOARD DEGRADED — see warnings above"
+    if ok and not config.SUMMIT_LIVE_PARALLEL:
+        go += " · Four-account mode OFF"
     print("\n  " + (go if ok else "NO-GO — fix the FAIL lines above"))
     return ok
 
@@ -1083,8 +1363,16 @@ def main():
             sys.exit(f"--dir {a.dir}: no such folder")
         cmd_report(a.mode, a.dir or None)
     elif a.cmd == "live":
+        if not live_policy_gate(os.environ):     # 23 Dec (docs/179 F-17): no silent change of the live account
+            sys.exit(2)
         if not config_gate():                    # 15 Nov: the self-check at every live start, not only in preflight
             sys.exit(2)
+        from apex import config
+        issues = dashboard_check(config, runtime=False)
+        if issues:
+            print("  [WARN] DASHBOARD DEGRADED — " + " / ".join(issues))
+        laptop_note()
+        print("  [NOTE] Live launch checks configuration. Confirm active feed, observer and page status on LIVE.")
         supervise("live", [a.profile] if a.profile else [], 1.0, not a.no_browser, helpers=helpers, stay_open=a.stay_open)
     elif a.cmd == "sim":
         args = ["--speed", str(a.speed), "--days", str(a.days), "--seed", str(a.seed)] + (["--record"] if a.record else [])

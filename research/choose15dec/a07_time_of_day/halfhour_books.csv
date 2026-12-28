@@ -1,0 +1,1561 @@
+book,family,half_hour,first18_trades,first18_lost,first18_avg_pct,last18_trades,last18_lost,last18_avg_pct,live10_trades,live10_lost,live10_avg_pct
+adv_expand,other shadow book,09:15-09:30,22,13,-0.93,21,12,-0.05,12,8,-1.8
+adv_expand,other shadow book,09:30-10:00,28,15,2.01,35,16,0.46,16,8,-1.64
+adv_expand,other shadow book,10:00-10:30,16,9,0.33,15,10,3.72,8,5,9.8
+adv_expand,other shadow book,10:30-11:00,17,6,2.22,16,7,-0.33,8,3,-1.1
+adv_expand,other shadow book,11:00-11:30,24,15,0.76,21,14,-4.22,11,8,-5.34
+adv_expand,other shadow book,11:30-12:00,21,12,-3.12,21,8,15.06,12,5,15.46
+adv_expand,other shadow book,12:00-12:30,23,9,1.77,23,14,-2.12,14,8,-2.03
+adv_expand,other shadow book,12:30-13:00,25,17,-0.53,25,13,3.05,14,7,-0.01
+adv_expand,other shadow book,13:00-13:30,22,11,2.2,19,9,0.82,8,3,6.65
+adv_expand,other shadow book,13:30-14:00,21,11,-1.95,26,18,-3.25,11,8,-4.48
+adv_expand,other shadow book,14:00-14:30,25,16,-1.73,21,15,-2.3,11,7,-2.67
+adv_expand,other shadow book,14:30-15:00,16,8,-2.11,18,11,-2.99,10,7,-4.33
+adv_expand,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+apex_edge,Pullback family,09:15-09:30,6,2,7.98,5,1,13.9,1,0,19.62
+apex_edge,Pullback family,09:30-10:00,12,7,0.46,14,6,4.27,3,2,0.47
+apex_edge,Pullback family,10:00-10:30,3,0,7.76,5,3,1.56,3,3,-10.67
+apex_edge,Pullback family,10:30-11:00,8,5,-0.25,2,0,13.95,2,0,13.95
+apex_edge,Pullback family,11:00-11:30,5,3,-5.44,1,0,20.31,0,0,
+apex_edge,Pullback family,11:30-12:00,2,2,-10.04,2,2,-10.45,0,0,
+apex_edge,Pullback family,12:00-12:30,1,0,9.43,2,0,10.57,0,0,
+apex_edge,Pullback family,12:30-13:00,4,1,3.94,1,0,11.0,0,0,
+apex_edge,Pullback family,13:00-13:30,5,2,6.51,2,0,13.74,0,0,
+apex_edge,Pullback family,13:30-14:00,1,0,9.16,5,2,3.09,3,1,4.15
+apex_edge,Pullback family,14:00-14:30,4,1,6.57,1,0,5.7,0,0,
+apex_edge,Pullback family,14:30-15:00,0,0,,2,1,2.23,1,0,6.57
+apex_edge,Pullback family,15:00-15:30,0,0,,0,0,,0,0,
+c20_8x,other shadow book,09:15-09:30,3,1,-2.14,4,0,17.4,1,0,48.81
+c20_8x,other shadow book,09:30-10:00,13,7,8.84,10,5,1.93,5,2,-2.55
+c20_8x,other shadow book,10:00-10:30,9,5,0.59,15,10,1.17,7,4,6.56
+c20_8x,other shadow book,10:30-11:00,10,5,0.13,10,7,-4.66,4,2,-2.22
+c20_8x,other shadow book,11:00-11:30,12,5,11.66,9,5,-4.32,3,2,-10.06
+c20_8x,other shadow book,11:30-12:00,7,5,-5.21,9,4,15.18,5,3,18.44
+c20_8x,other shadow book,12:00-12:30,8,3,3.29,14,10,0.58,9,7,1.37
+c20_8x,other shadow book,12:30-13:00,8,3,10.57,10,3,8.92,5,1,19.59
+c20_8x,other shadow book,13:00-13:30,12,4,4.29,10,5,5.54,5,3,-5.23
+c20_8x,other shadow book,13:30-14:00,10,6,-3.91,9,6,-1.4,4,3,-5.84
+c20_8x,other shadow book,14:00-14:30,13,7,2.77,11,6,-5.28,6,3,-7.01
+c20_8x,other shadow book,14:30-15:00,6,3,-4.12,5,3,-4.63,3,2,-6.55
+c20_8x,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+c20_9e,Leader family,09:15-09:30,3,1,1.69,6,1,8.41,2,0,17.25
+c20_9e,Leader family,09:30-10:00,13,4,16.13,14,6,-2.71,7,3,-4.82
+c20_9e,Leader family,10:00-10:30,11,5,1.34,17,10,-2.27,8,3,0.75
+c20_9e,Leader family,10:30-11:00,11,4,1.46,12,6,-0.25,6,2,1.82
+c20_9e,Leader family,11:00-11:30,12,5,9.23,11,4,2.57,4,3,0.44
+c20_9e,Leader family,11:30-12:00,7,4,-2.37,11,6,4.5,6,4,7.22
+c20_9e,Leader family,12:00-12:30,11,3,2.21,17,10,-2.03,9,7,-3.23
+c20_9e,Leader family,12:30-13:00,9,3,7.59,12,5,-1.49,7,2,2.73
+c20_9e,Leader family,13:00-13:30,13,5,2.96,11,3,2.3,5,1,3.56
+c20_9e,Leader family,13:30-14:00,8,6,-2.0,12,4,1.33,5,2,1.29
+c20_9e,Leader family,14:00-14:30,12,6,2.94,11,6,-1.96,6,4,-8.16
+c20_9e,Leader family,14:30-15:00,6,2,7.77,4,3,-6.57,2,2,-11.39
+c20_9e,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9h,Leader family,09:15-09:30,3,1,0.41,4,0,19.57,1,0,48.81
+c20_9h,Leader family,09:30-10:00,13,7,12.87,11,6,-2.29,6,3,-4.17
+c20_9h,Leader family,10:00-10:30,9,5,0.43,15,10,2.17,7,4,9.87
+c20_9h,Leader family,10:30-11:00,10,5,0.91,10,6,-2.69,4,1,2.12
+c20_9h,Leader family,11:00-11:30,11,5,8.23,9,5,-2.25,3,2,-7.76
+c20_9h,Leader family,11:30-12:00,7,4,-1.91,9,4,9.41,5,3,10.47
+c20_9h,Leader family,12:00-12:30,9,4,2.26,16,10,-3.51,10,7,-5.14
+c20_9h,Leader family,12:30-13:00,8,3,10.63,10,4,-0.05,5,1,7.3
+c20_9h,Leader family,13:00-13:30,12,4,6.59,10,3,9.04,5,1,3.98
+c20_9h,Leader family,13:30-14:00,8,4,3.46,9,4,1.79,4,1,6.38
+c20_9h,Leader family,14:00-14:30,11,7,1.75,11,5,-1.07,6,2,-1.0
+c20_9h,Leader family,14:30-15:00,5,3,-6.08,4,3,-4.9,2,2,-11.39
+c20_9h,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9s,Leader family,09:15-09:30,3,1,-3.11,4,1,16.3,1,0,48.81
+c20_9s,Leader family,09:30-10:00,12,6,14.86,10,5,2.34,5,2,-1.29
+c20_9s,Leader family,10:00-10:30,9,5,0.05,14,10,2.55,6,3,13.55
+c20_9s,Leader family,10:30-11:00,9,4,1.68,7,5,-5.83,3,1,-1.39
+c20_9s,Leader family,11:00-11:30,10,4,9.65,10,6,-2.71,3,2,-10.06
+c20_9s,Leader family,11:30-12:00,7,4,6.18,7,3,21.15,4,2,26.26
+c20_9s,Leader family,12:00-12:30,7,3,5.23,12,8,0.76,7,5,1.57
+c20_9s,Leader family,12:30-13:00,6,1,21.26,9,4,2.69,5,1,10.88
+c20_9s,Leader family,13:00-13:30,8,1,16.81,10,5,6.64,4,2,-1.73
+c20_9s,Leader family,13:30-14:00,7,4,1.77,7,3,6.77,3,1,8.7
+c20_9s,Leader family,14:00-14:30,10,7,2.79,11,7,-5.95,6,4,-7.9
+c20_9s,Leader family,14:30-15:00,3,1,21.28,2,1,-1.76,0,0,
+c20_9s,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9t,Leader family,09:15-09:30,3,1,-1.53,4,0,7.6,1,0,8.0
+c20_9t,Leader family,09:30-10:00,11,3,10.22,12,5,-0.23,7,3,-3.19
+c20_9t,Leader family,10:00-10:30,9,2,1.52,15,9,2.29,7,4,9.03
+c20_9t,Leader family,10:30-11:00,10,3,0.46,11,4,-2.19,5,1,1.25
+c20_9t,Leader family,11:00-11:30,12,4,2.19,10,4,-2.2,4,2,-6.41
+c20_9t,Leader family,11:30-12:00,8,3,6.4,9,5,14.36,5,3,18.27
+c20_9t,Leader family,12:00-12:30,10,5,-1.5,16,8,-1.88,10,6,-3.91
+c20_9t,Leader family,12:30-13:00,8,2,7.05,11,5,-2.13,6,2,2.42
+c20_9t,Leader family,13:00-13:30,10,1,7.1,10,4,5.5,4,1,1.52
+c20_9t,Leader family,13:30-14:00,8,3,-2.33,10,4,3.83,4,2,3.91
+c20_9t,Leader family,14:00-14:30,13,7,-3.83,9,4,-0.75,5,2,-3.65
+c20_9t,Leader family,14:30-15:00,6,2,13.41,5,4,-6.66,3,3,-12.83
+c20_9t,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9v,Leader family,09:15-09:30,3,1,-3.11,4,1,16.3,1,0,48.81
+c20_9v,Leader family,09:30-10:00,12,6,9.48,10,5,2.34,5,2,-1.29
+c20_9v,Leader family,10:00-10:30,9,4,1.48,15,11,1.61,7,4,9.97
+c20_9v,Leader family,10:30-11:00,10,4,2.89,10,6,-2.88,5,2,-1.33
+c20_9v,Leader family,11:00-11:30,12,5,7.63,9,6,-4.51,3,2,-10.06
+c20_9v,Leader family,11:30-12:00,7,3,7.98,9,5,14.33,5,3,18.27
+c20_9v,Leader family,12:00-12:30,8,3,4.56,13,8,0.87,8,6,0.34
+c20_9v,Leader family,12:30-13:00,8,3,13.45,10,4,3.3,5,1,10.88
+c20_9v,Leader family,13:00-13:30,9,2,14.37,10,4,9.29,5,2,1.72
+c20_9v,Leader family,13:30-14:00,7,3,3.15,9,4,4.6,4,1,7.48
+c20_9v,Leader family,14:00-14:30,10,6,3.66,12,7,-5.05,6,4,-7.9
+c20_9v,Leader family,14:30-15:00,4,1,17.97,4,3,-6.57,2,2,-11.39
+c20_9v,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9x,Leader family,09:15-09:30,3,1,-3.11,4,1,16.3,1,0,48.81
+c20_9x,Leader family,09:30-10:00,12,6,14.86,10,5,2.34,5,2,-1.29
+c20_9x,Leader family,10:00-10:30,9,5,0.05,15,11,1.35,7,4,9.41
+c20_9x,Leader family,10:30-11:00,10,5,1.24,9,5,-2.14,4,1,0.11
+c20_9x,Leader family,11:00-11:30,11,5,7.46,9,6,-4.51,3,2,-10.06
+c20_9x,Leader family,11:30-12:00,7,4,6.18,9,5,14.33,5,3,18.27
+c20_9x,Leader family,12:00-12:30,8,4,2.8,13,8,0.87,8,6,0.34
+c20_9x,Leader family,12:30-13:00,8,3,13.45,10,4,2.94,5,1,10.88
+c20_9x,Leader family,13:00-13:30,9,2,14.05,10,4,8.87,5,2,0.9
+c20_9x,Leader family,13:30-14:00,7,4,1.77,9,4,4.86,4,1,7.48
+c20_9x,Leader family,14:00-14:30,10,7,2.79,11,7,-5.95,6,4,-7.9
+c20_9x,Leader family,14:30-15:00,4,2,15.55,4,3,-6.57,2,2,-11.39
+c20_9x,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9x_r002,Leader family,09:15-09:30,3,1,-3.11,4,1,16.3,1,0,48.81
+c20_9x_r002,Leader family,09:30-10:00,5,4,-6.06,7,3,6.11,3,1,0.24
+c20_9x_r002,Leader family,10:00-10:30,5,2,4.24,8,6,5.04,3,1,29.31
+c20_9x_r002,Leader family,10:30-11:00,3,1,3.79,6,4,-5.59,3,1,-1.39
+c20_9x_r002,Leader family,11:00-11:30,3,0,5.42,7,5,-5.65,3,2,-10.06
+c20_9x_r002,Leader family,11:30-12:00,6,3,7.65,5,2,16.99,2,1,20.99
+c20_9x_r002,Leader family,12:00-12:30,3,2,1.0,5,4,3.41,4,3,6.42
+c20_9x_r002,Leader family,12:30-13:00,4,0,22.45,7,3,3.62,3,0,18.52
+c20_9x_r002,Leader family,13:00-13:30,4,0,22.94,6,3,11.83,3,2,-4.63
+c20_9x_r002,Leader family,13:30-14:00,4,2,-0.9,4,1,12.66,2,0,16.27
+c20_9x_r002,Leader family,14:00-14:30,4,4,-12.49,10,6,-6.3,6,4,-7.9
+c20_9x_r002,Leader family,14:30-15:00,2,1,31.52,1,0,1.22,0,0,
+c20_9x_r002,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9x_r004,Leader family,09:15-09:30,3,1,-3.11,4,1,16.3,1,0,48.81
+c20_9x_r004,Leader family,09:30-10:00,12,6,14.86,10,5,2.34,5,2,-1.29
+c20_9x_r004,Leader family,10:00-10:30,9,5,0.05,15,11,1.35,7,4,9.41
+c20_9x_r004,Leader family,10:30-11:00,10,5,1.24,9,5,-2.14,4,1,0.11
+c20_9x_r004,Leader family,11:00-11:30,11,5,7.46,9,6,-4.51,3,2,-10.06
+c20_9x_r004,Leader family,11:30-12:00,7,4,6.18,9,5,14.33,5,3,18.27
+c20_9x_r004,Leader family,12:00-12:30,3,2,1.0,5,4,3.41,4,3,6.42
+c20_9x_r004,Leader family,12:30-13:00,4,0,22.45,7,3,3.62,3,0,18.52
+c20_9x_r004,Leader family,13:00-13:30,4,0,22.94,6,3,11.83,3,2,-4.63
+c20_9x_r004,Leader family,13:30-14:00,4,2,-0.9,4,1,12.66,2,0,16.27
+c20_9x_r004,Leader family,14:00-14:30,4,4,-12.49,10,6,-6.3,6,4,-7.9
+c20_9x_r004,Leader family,14:30-15:00,2,1,31.52,1,0,1.22,0,0,
+c20_9x_r004,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+c20_9y,Leader family,10:00-10:30,9,5,0.05,15,11,1.35,7,4,9.41
+c20_9y,Leader family,10:30-11:00,9,4,1.79,8,5,-2.98,3,1,-1.39
+c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+c20_9y,Leader family,11:30-12:00,7,3,8.04,9,5,14.33,5,3,18.27
+c20_9y,Leader family,12:00-12:30,8,3,4.54,10,6,1.5,6,4,3.76
+c20_9y,Leader family,12:30-13:00,8,3,13.45,9,4,2.51,4,1,11.92
+c20_9y,Leader family,13:00-13:30,8,2,12.88,10,4,8.87,5,2,0.9
+c20_9y,Leader family,13:30-14:00,5,2,6.0,9,4,4.86,4,1,7.48
+c20_9y,Leader family,14:00-14:30,9,6,6.51,9,6,-5.45,6,4,-7.9
+c20_9y,Leader family,14:30-15:00,3,1,26.28,4,4,-10.82,2,2,-11.39
+c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+ch_break,other shadow book,09:15-09:30,3,1,4.24,5,3,-3.1,3,1,1.01
+ch_break,other shadow book,09:30-10:00,18,12,3.47,15,7,0.41,6,2,1.08
+ch_break,other shadow book,10:00-10:30,9,4,4.56,15,8,-3.74,5,2,-2.08
+ch_break,other shadow book,10:30-11:00,6,4,8.42,6,5,-8.15,4,3,-5.88
+ch_break,other shadow book,11:00-11:30,4,2,13.93,4,3,-4.02,3,2,-3.12
+ch_break,other shadow book,11:30-12:00,3,2,9.57,2,0,24.65,1,0,5.05
+ch_break,other shadow book,12:00-12:30,3,1,7.16,5,3,3.52,4,2,5.82
+ch_break,other shadow book,12:30-13:00,2,1,2.87,4,3,-1.24,1,1,-6.14
+ch_break,other shadow book,13:00-13:30,5,2,11.98,5,5,-8.89,1,1,-9.78
+ch_break,other shadow book,13:30-14:00,5,4,0.47,5,3,-1.98,1,1,-5.99
+ch_break,other shadow book,14:00-14:30,3,3,-7.8,5,3,-4.42,1,0,7.95
+ch_break,other shadow book,14:30-15:00,3,2,-0.68,3,1,3.79,1,0,8.93
+ch_break,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+edge_bracket_only,Pullback family,09:15-09:30,6,2,7.98,5,1,13.9,1,0,19.62
+edge_bracket_only,Pullback family,09:30-10:00,14,9,-1.18,17,8,3.58,5,4,-3.68
+edge_bracket_only,Pullback family,10:00-10:30,10,4,2.67,12,9,-2.65,9,8,-6.78
+edge_bracket_only,Pullback family,10:30-11:00,14,9,0.19,9,3,7.8,6,2,6.5
+edge_bracket_only,Pullback family,11:00-11:30,11,7,-2.47,11,6,2.13,4,2,2.04
+edge_bracket_only,Pullback family,11:30-12:00,12,10,-4.54,8,3,9.22,4,1,12.85
+edge_bracket_only,Pullback family,12:00-12:30,7,3,5.39,10,6,-0.12,6,4,-0.3
+edge_bracket_only,Pullback family,12:30-13:00,11,3,8.08,9,4,5.6,3,1,10.35
+edge_bracket_only,Pullback family,13:00-13:30,11,5,5.95,8,4,3.82,3,3,-10.13
+edge_bracket_only,Pullback family,13:30-14:00,12,9,-3.55,12,7,0.58,5,2,4.99
+edge_bracket_only,Pullback family,14:00-14:30,13,8,0.69,14,11,-6.23,9,8,-9.02
+edge_bracket_only,Pullback family,14:30-15:00,5,2,6.61,4,3,-4.18,2,1,-1.87
+edge_bracket_only,Pullback family,15:00-15:30,0,0,,0,0,,0,0,
+edge_breakout,Pullback family,09:15-09:30,5,2,1.13,4,2,2.11,0,0,
+edge_breakout,Pullback family,09:30-10:00,28,17,1.66,30,19,-0.17,14,10,-2.76
+edge_breakout,Pullback family,10:00-10:30,12,8,-2.13,12,7,-0.29,5,2,2.97
+edge_breakout,Pullback family,10:30-11:00,10,8,-7.35,6,3,1.44,2,1,6.52
+edge_breakout,Pullback family,11:00-11:30,5,0,17.98,4,3,-5.92,3,3,-10.21
+edge_breakout,Pullback family,11:30-12:00,7,4,0.01,4,2,4.9,1,1,-5.91
+edge_breakout,Pullback family,12:00-12:30,4,3,-3.87,1,1,-2.48,0,0,
+edge_breakout,Pullback family,12:30-13:00,6,4,-4.53,4,1,6.3,1,0,3.71
+edge_breakout,Pullback family,13:00-13:30,4,2,0.59,5,4,-7.5,1,0,3.62
+edge_breakout,Pullback family,13:30-14:00,4,3,-7.17,3,1,-0.12,1,1,-12.13
+edge_breakout,Pullback family,14:00-14:30,5,5,-9.12,3,1,7.25,1,0,12.33
+edge_breakout,Pullback family,14:30-15:00,3,3,-6.79,5,3,-4.7,1,1,-10.04
+edge_breakout,Pullback family,15:00-15:30,1,1,-5.16,1,1,-0.19,0,0,
+edge_gate_only,Pullback family,09:15-09:30,6,1,3.54,5,2,5.72,1,0,15.28
+edge_gate_only,Pullback family,09:30-10:00,12,7,0.45,16,8,-1.63,5,5,-11.12
+edge_gate_only,Pullback family,10:00-10:30,3,1,1.87,7,4,4.13,3,3,-13.47
+edge_gate_only,Pullback family,10:30-11:00,9,5,1.66,2,1,-3.1,2,1,-3.1
+edge_gate_only,Pullback family,11:00-11:30,3,1,-0.85,1,0,6.23,0,0,
+edge_gate_only,Pullback family,11:30-12:00,1,1,-1.35,2,1,4.2,0,0,
+edge_gate_only,Pullback family,12:00-12:30,0,0,,1,0,25.49,0,0,
+edge_gate_only,Pullback family,12:30-13:00,4,1,1.29,0,0,,0,0,
+edge_gate_only,Pullback family,13:00-13:30,4,1,12.9,2,1,5.04,0,0,
+edge_gate_only,Pullback family,13:30-14:00,1,0,3.89,5,3,-3.12,3,2,-5.82
+edge_gate_only,Pullback family,14:00-14:30,3,1,3.15,0,0,,0,0,
+edge_gate_only,Pullback family,14:30-15:00,0,0,,2,1,2.45,1,0,7.02
+edge_gate_only,Pullback family,15:00-15:30,0,0,,0,0,,0,0,
+edge_gate_trail,Pullback family,09:15-09:30,6,1,5.81,5,2,5.98,1,0,15.28
+edge_gate_trail,Pullback family,09:30-10:00,12,7,2.68,16,9,-0.2,5,5,-5.85
+edge_gate_trail,Pullback family,10:00-10:30,3,1,2.81,7,4,6.34,3,3,-8.31
+edge_gate_trail,Pullback family,10:30-11:00,9,5,3.03,2,1,2.43,2,1,2.43
+edge_gate_trail,Pullback family,11:00-11:30,4,3,-4.56,1,0,6.23,0,0,
+edge_gate_trail,Pullback family,11:30-12:00,2,2,-5.66,2,2,-10.45,0,0,
+edge_gate_trail,Pullback family,12:00-12:30,1,0,6.1,2,0,14.08,0,0,
+edge_gate_trail,Pullback family,12:30-13:00,4,1,1.95,1,0,0.27,0,0,
+edge_gate_trail,Pullback family,13:00-13:30,5,1,10.35,2,1,5.04,0,0,
+edge_gate_trail,Pullback family,13:30-14:00,1,0,3.89,5,3,-0.91,3,2,-1.97
+edge_gate_trail,Pullback family,14:00-14:30,4,2,4.69,1,0,5.99,0,0,
+edge_gate_trail,Pullback family,14:30-15:00,0,0,,2,1,2.45,1,0,7.02
+edge_gate_trail,Pullback family,15:00-15:30,0,0,,0,0,,0,0,
+fade20,Fade family,09:15-09:30,0,0,,0,0,,0,0,
+fade20,Fade family,09:30-10:00,3,3,-8.19,1,1,-8.87,0,0,
+fade20,Fade family,10:00-10:30,3,2,-5.82,1,0,1.23,1,0,1.23
+fade20,Fade family,10:30-11:00,0,0,,0,0,,0,0,
+fade20,Fade family,11:00-11:30,1,1,-7.85,0,0,,0,0,
+fade20,Fade family,11:30-12:00,1,1,-9.17,0,0,,0,0,
+fade20,Fade family,12:00-12:30,1,0,5.03,0,0,,0,0,
+fade20,Fade family,12:30-13:00,1,0,32.2,1,1,-10.23,0,0,
+fade20,Fade family,13:00-13:30,0,0,,0,0,,0,0,
+fade20,Fade family,13:30-14:00,1,1,-14.71,0,0,,0,0,
+fade20,Fade family,14:00-14:30,0,0,,0,0,,0,0,
+fade20,Fade family,14:30-15:00,0,0,,0,0,,0,0,
+fade20,Fade family,15:00-15:30,0,0,,0,0,,0,0,
+fade3x,Fade family,09:15-09:30,0,0,,0,0,,0,0,
+fade3x,Fade family,09:30-10:00,3,2,2.36,5,3,3.5,2,1,0.25
+fade3x,Fade family,10:00-10:30,0,0,,2,1,10.41,1,0,26.87
+fade3x,Fade family,10:30-11:00,0,0,,0,0,,0,0,
+fade3x,Fade family,11:00-11:30,0,0,,0,0,,0,0,
+fade3x,Fade family,11:30-12:00,1,0,32.41,0,0,,0,0,
+fade3x,Fade family,12:00-12:30,0,0,,0,0,,0,0,
+fade3x,Fade family,12:30-13:00,0,0,,0,0,,0,0,
+fade3x,Fade family,13:00-13:30,0,0,,0,0,,0,0,
+fade3x,Fade family,13:30-14:00,0,0,,0,0,,0,0,
+fade3x,Fade family,14:00-14:30,1,0,11.6,0,0,,0,0,
+fade3x,Fade family,14:30-15:00,0,0,,0,0,,0,0,
+fade3x,Fade family,15:00-15:30,0,0,,0,0,,0,0,
+fade60,Fade family,09:15-09:30,0,0,,0,0,,0,0,
+fade60,Fade family,09:30-10:00,0,0,,0,0,,0,0,
+fade60,Fade family,10:00-10:30,6,4,-5.56,0,0,,0,0,
+fade60,Fade family,10:30-11:00,0,0,,2,2,-10.9,0,0,
+fade60,Fade family,11:00-11:30,1,1,-11.35,2,2,-8.47,1,1,-10.65
+fade60,Fade family,11:30-12:00,2,2,-7.87,0,0,,0,0,
+fade60,Fade family,12:00-12:30,0,0,,1,1,-9.33,0,0,
+fade60,Fade family,12:30-13:00,3,2,5.8,2,2,-7.47,1,1,-8.16
+fade60,Fade family,13:00-13:30,0,0,,0,0,,0,0,
+fade60,Fade family,13:30-14:00,1,1,-11.7,0,0,,0,0,
+fade60,Fade family,14:00-14:30,1,1,-0.67,0,0,,0,0,
+fade60,Fade family,14:30-15:00,0,0,,0,0,,0,0,
+fade60,Fade family,15:00-15:30,0,0,,0,0,,0,0,
+fade60x,Fade family,09:15-09:30,0,0,,0,0,,0,0,
+fade60x,Fade family,09:30-10:00,0,0,,0,0,,0,0,
+fade60x,Fade family,10:00-10:30,0,0,,2,1,22.54,1,0,51.11
+fade60x,Fade family,10:30-11:00,0,0,,0,0,,0,0,
+fade60x,Fade family,11:00-11:30,0,0,,0,0,,0,0,
+fade60x,Fade family,11:30-12:00,0,0,,0,0,,0,0,
+fade60x,Fade family,12:00-12:30,0,0,,0,0,,0,0,
+fade60x,Fade family,12:30-13:00,0,0,,0,0,,0,0,
+fade60x,Fade family,13:00-13:30,0,0,,0,0,,0,0,
+fade60x,Fade family,13:30-14:00,0,0,,0,0,,0,0,
+fade60x,Fade family,14:00-14:30,1,0,12.26,0,0,,0,0,
+fade60x,Fade family,14:30-15:00,0,0,,0,0,,0,0,
+fade60x,Fade family,15:00-15:30,0,0,,0,0,,0,0,
+fade_switch,Fade family,09:15-09:30,14,10,-2.75,12,5,0.5,5,1,1.4
+fade_switch,Fade family,09:30-10:00,162,89,-0.53,148,74,-0.0,62,30,-0.12
+fade_switch,Fade family,10:00-10:30,124,59,0.26,110,53,-0.21,55,26,0.19
+fade_switch,Fade family,10:30-11:00,97,52,-0.29,68,30,0.99,37,15,1.01
+fade_switch,Fade family,11:00-11:30,67,25,0.61,61,28,1.29,21,11,1.18
+fade_switch,Fade family,11:30-12:00,75,39,0.16,46,27,-1.09,23,13,-0.74
+fade_switch,Fade family,12:00-12:30,72,43,-1.48,62,32,0.34,35,19,0.17
+fade_switch,Fade family,12:30-13:00,73,35,0.04,73,28,1.01,34,9,2.19
+fade_switch,Fade family,13:00-13:30,74,39,-1.19,66,26,1.58,25,11,1.96
+fade_switch,Fade family,13:30-14:00,82,43,0.31,59,29,0.2,23,10,1.51
+fade_switch,Fade family,14:00-14:30,60,30,-0.49,65,43,-1.22,27,17,-0.4
+fade_switch,Fade family,14:30-15:00,50,24,0.01,45,24,0.05,21,15,-1.69
+fade_switch,Fade family,15:00-15:30,14,11,-2.09,12,5,0.53,6,3,1.31
+fade_switch_r002,Fade family,09:15-09:30,3,2,-4.77,2,0,7.2,1,0,8.61
+fade_switch_r002,Fade family,09:30-10:00,63,37,-0.95,68,34,0.61,31,15,0.13
+fade_switch_r002,Fade family,10:00-10:30,66,35,0.05,62,34,-0.39,30,17,0.14
+fade_switch_r002,Fade family,10:30-11:00,58,32,-0.05,49,18,1.7,27,9,1.87
+fade_switch_r002,Fade family,11:00-11:30,47,19,0.43,51,22,1.48,19,10,1.24
+fade_switch_r002,Fade family,11:30-12:00,55,29,0.18,38,20,-0.92,17,8,-0.38
+fade_switch_r002,Fade family,12:00-12:30,53,31,-1.5,55,26,0.73,32,16,0.54
+fade_switch_r002,Fade family,12:30-13:00,54,28,-0.21,54,23,0.77,28,10,1.59
+fade_switch_r002,Fade family,13:00-13:30,58,33,-1.61,55,18,2.3,21,7,2.88
+fade_switch_r002,Fade family,13:30-14:00,63,31,0.53,42,19,0.81,19,7,2.25
+fade_switch_r002,Fade family,14:00-14:30,53,27,-0.5,49,32,-1.62,23,14,-0.44
+fade_switch_r002,Fade family,14:30-15:00,35,18,-0.43,37,21,-0.28,19,14,-1.9
+fade_switch_r002,Fade family,15:00-15:30,13,8,-1.25,11,4,0.66,5,2,1.77
+fr_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+fr_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+fr_c20_9y,Leader family,10:00-10:30,9,5,0.05,15,11,1.35,7,4,9.41
+fr_c20_9y,Leader family,10:30-11:00,9,4,1.79,8,6,-3.44,3,2,-2.62
+fr_c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+fr_c20_9y,Leader family,11:30-12:00,7,3,9.11,9,5,14.33,5,3,18.27
+fr_c20_9y,Leader family,12:00-12:30,8,3,4.54,10,6,1.5,6,4,3.76
+fr_c20_9y,Leader family,12:30-13:00,8,3,13.99,9,4,2.51,4,1,11.92
+fr_c20_9y,Leader family,13:00-13:30,8,2,12.88,10,4,8.72,5,2,0.59
+fr_c20_9y,Leader family,13:30-14:00,5,2,6.74,9,5,4.23,4,2,6.07
+fr_c20_9y,Leader family,14:00-14:30,9,6,6.24,9,6,-4.38,6,4,-7.53
+fr_c20_9y,Leader family,14:30-15:00,3,1,20.49,4,4,-10.82,2,2,-11.39
+fr_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+fx_c20_9y,Leader family,09:15-09:30,5,2,-0.06,5,0,17.49,1,0,54.4
+fx_c20_9y,Leader family,09:30-10:00,19,7,7.4,18,5,1.91,7,2,0.83
+fx_c20_9y,Leader family,10:00-10:30,13,3,3.61,23,6,2.03,12,2,4.12
+fx_c20_9y,Leader family,10:30-11:00,15,5,0.73,15,6,-1.57,7,3,-0.8
+fx_c20_9y,Leader family,11:00-11:30,16,7,3.47,14,4,0.55,3,2,-7.99
+fx_c20_9y,Leader family,11:30-12:00,10,4,-0.67,14,3,3.75,8,3,-0.54
+fx_c20_9y,Leader family,12:00-12:30,17,5,0.77,14,7,0.33,9,5,2.15
+fx_c20_9y,Leader family,12:30-13:00,11,1,6.27,19,6,-1.07,12,3,-0.03
+fx_c20_9y,Leader family,13:00-13:30,16,5,2.41,20,4,2.86,5,1,0.04
+fx_c20_9y,Leader family,13:30-14:00,8,3,2.57,17,6,-1.73,6,2,-1.7
+fx_c20_9y,Leader family,14:00-14:30,10,5,-0.13,20,7,-0.11,10,5,-2.48
+fx_c20_9y,Leader family,14:30-15:00,6,2,6.13,5,3,-5.5,2,2,-11.39
+fx_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+gap3_s0.4,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+gap3_s0.4,other shadow book,09:30-10:00,0,0,,1,1,-2.98,1,1,-2.98
+gap3_s0.4,other shadow book,10:00-10:30,2,1,2.72,3,2,6.75,2,1,11.27
+gap3_s0.4,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+gap3_s0.4,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+gap3_s0.4,other shadow book,11:30-12:00,2,0,5.18,0,0,,0,0,
+gap3_s0.4,other shadow book,12:00-12:30,1,1,-7.44,0,0,,0,0,
+gap3_s0.4,other shadow book,12:30-13:00,0,0,,0,0,,0,0,
+gap3_s0.4,other shadow book,13:00-13:30,1,1,-2.11,2,2,-5.3,1,1,-7.1
+gap3_s0.4,other shadow book,13:30-14:00,2,1,-3.02,0,0,,0,0,
+gap3_s0.4,other shadow book,14:00-14:30,1,1,-0.57,0,0,,0,0,
+gap3_s0.4,other shadow book,14:30-15:00,1,0,4.27,0,0,,0,0,
+gap3_s0.4,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,10:00-10:30,1,0,11.53,1,0,24.26,1,0,24.26
+gap3_s0.4_r002,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,11:00-11:30,1,0,16.81,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,11:30-12:00,1,0,3.06,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,12:00-12:30,1,1,-7.44,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,12:30-13:00,0,0,,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,13:00-13:30,0,0,,1,1,-7.1,1,1,-7.1
+gap3_s0.4_r002,other shadow book,13:30-14:00,0,0,,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,14:00-14:30,1,1,-0.57,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,14:30-15:00,1,0,4.27,0,0,,0,0,
+gap3_s0.4_r002,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,09:30-10:00,0,0,,1,1,-2.98,1,1,-2.98
+gap3_s0.4_r003,other shadow book,10:00-10:30,2,1,2.72,3,2,6.75,2,1,11.27
+gap3_s0.4_r003,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+gap3_s0.4_r003,other shadow book,11:30-12:00,2,0,5.18,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,12:00-12:30,1,1,-7.44,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,12:30-13:00,0,0,,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,13:00-13:30,1,1,-2.11,2,2,-5.3,1,1,-7.1
+gap3_s0.4_r003,other shadow book,13:30-14:00,2,1,-3.02,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,14:00-14:30,1,1,-0.57,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,14:30-15:00,1,0,4.27,0,0,,0,0,
+gap3_s0.4_r003,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+gap5_s0.4,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+gap5_s0.4,other shadow book,09:30-10:00,0,0,,1,1,-1.84,1,1,-1.84
+gap5_s0.4,other shadow book,10:00-10:30,2,1,6.01,3,2,6.38,2,1,10.71
+gap5_s0.4,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+gap5_s0.4,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.83,1,1,-4.83
+gap5_s0.4,other shadow book,11:30-12:00,1,0,7.36,0,0,,0,0,
+gap5_s0.4,other shadow book,12:00-12:30,0,0,,0,0,,0,0,
+gap5_s0.4,other shadow book,12:30-13:00,0,0,,0,0,,0,0,
+gap5_s0.4,other shadow book,13:00-13:30,1,1,-2.11,1,1,-7.1,1,1,-7.1
+gap5_s0.4,other shadow book,13:30-14:00,1,1,-0.93,0,0,,0,0,
+gap5_s0.4,other shadow book,14:00-14:30,1,1,-1.28,0,0,,0,0,
+gap5_s0.4,other shadow book,14:30-15:00,1,0,4.27,0,0,,0,0,
+gap5_s0.4,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+itm_vw,other shadow book,09:15-09:30,0,0,,2,1,-6.22,2,1,-6.22
+itm_vw,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+itm_vw,other shadow book,10:00-10:30,0,0,,0,0,,0,0,
+itm_vw,other shadow book,10:30-11:00,0,0,,1,0,19.66,1,0,19.66
+itm_vw,other shadow book,11:00-11:30,0,0,,0,0,,0,0,
+itm_vw,other shadow book,11:30-12:00,0,0,,0,0,,0,0,
+itm_vw,other shadow book,12:00-12:30,0,0,,0,0,,0,0,
+itm_vw,other shadow book,12:30-13:00,0,0,,0,0,,0,0,
+itm_vw,other shadow book,13:00-13:30,0,0,,3,2,-9.35,3,2,-9.35
+itm_vw,other shadow book,13:30-14:00,0,0,,2,1,-4.42,2,1,-4.42
+itm_vw,other shadow book,14:00-14:30,0,0,,0,0,,0,0,
+itm_vw,other shadow book,14:30-15:00,0,0,,0,0,,0,0,
+itm_vw,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lvl_trail,other shadow book,09:15-09:30,6,1,5.81,5,2,5.98,1,0,15.28
+lvl_trail,other shadow book,09:30-10:00,14,9,1.51,21,14,-1.25,8,8,-5.59
+lvl_trail,other shadow book,10:00-10:30,10,4,0.77,15,11,0.24,10,9,-6.53
+lvl_trail,other shadow book,10:30-11:00,14,9,1.2,9,5,0.45,6,4,-0.73
+lvl_trail,other shadow book,11:00-11:30,13,7,2.17,12,8,-2.53,5,4,-3.37
+lvl_trail,other shadow book,11:30-12:00,12,8,0.42,10,6,3.5,4,2,9.44
+lvl_trail,other shadow book,12:00-12:30,7,3,2.16,9,6,-1.37,4,4,-7.14
+lvl_trail,other shadow book,12:30-13:00,13,5,3.89,8,3,2.6,2,0,15.41
+lvl_trail,other shadow book,13:00-13:30,9,3,6.46,12,9,0.82,5,4,-4.36
+lvl_trail,other shadow book,13:30-14:00,11,7,-2.93,14,10,-2.75,6,4,-0.71
+lvl_trail,other shadow book,14:00-14:30,14,9,1.05,13,8,-1.72,9,6,-4.04
+lvl_trail,other shadow book,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+lvl_trail,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lvl_trail_be,other shadow book,09:15-09:30,6,1,5.81,5,2,4.53,1,0,15.28
+lvl_trail_be,other shadow book,09:30-10:00,14,9,1.51,21,14,-0.73,8,8,-5.59
+lvl_trail_be,other shadow book,10:00-10:30,10,4,0.77,15,11,0.89,10,9,-5.55
+lvl_trail_be,other shadow book,10:30-11:00,15,7,2.24,9,5,1.46,6,4,0.78
+lvl_trail_be,other shadow book,11:00-11:30,14,7,2.29,12,8,-2.53,5,4,-3.37
+lvl_trail_be,other shadow book,11:30-12:00,12,9,1.2,10,5,4.69,4,2,9.44
+lvl_trail_be,other shadow book,12:00-12:30,7,3,2.16,9,6,-1.54,4,4,-7.14
+lvl_trail_be,other shadow book,12:30-13:00,13,6,0.65,8,3,2.6,2,0,15.41
+lvl_trail_be,other shadow book,13:00-13:30,10,4,4.79,12,9,0.82,5,4,-4.36
+lvl_trail_be,other shadow book,13:30-14:00,11,7,-2.05,15,9,-1.15,6,3,1.07
+lvl_trail_be,other shadow book,14:00-14:30,14,8,1.78,13,8,-1.02,9,6,-3.62
+lvl_trail_be,other shadow book,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+lvl_trail_be,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lvl_trail_re,other shadow book,09:15-09:30,6,1,5.81,5,2,5.98,1,0,15.28
+lvl_trail_re,other shadow book,09:30-10:00,14,9,1.51,18,11,-0.73,7,7,-5.59
+lvl_trail_re,other shadow book,10:00-10:30,10,4,0.77,14,10,0.39,10,9,-6.65
+lvl_trail_re,other shadow book,10:30-11:00,14,9,1.2,9,5,0.45,6,4,-0.73
+lvl_trail_re,other shadow book,11:00-11:30,11,5,3.03,12,8,-2.23,5,4,-2.38
+lvl_trail_re,other shadow book,11:30-12:00,10,7,0.71,10,6,4.72,4,2,10.91
+lvl_trail_re,other shadow book,12:00-12:30,5,2,3.11,11,6,3.59,6,4,3.88
+lvl_trail_re,other shadow book,12:30-13:00,11,3,6.45,6,2,3.46,1,0,24.55
+lvl_trail_re,other shadow book,13:00-13:30,9,3,6.53,12,8,5.34,4,3,-3.03
+lvl_trail_re,other shadow book,13:30-14:00,6,3,0.1,14,10,-3.03,6,4,-1.54
+lvl_trail_re,other shadow book,14:00-14:30,13,8,2.58,13,8,-1.72,9,6,-4.04
+lvl_trail_re,other shadow book,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+lvl_trail_re,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lvl_trail_rx,other shadow book,09:15-09:30,6,1,5.81,5,2,5.98,1,0,15.28
+lvl_trail_rx,other shadow book,09:30-10:00,14,9,1.51,18,11,-0.77,7,7,-5.71
+lvl_trail_rx,other shadow book,10:00-10:30,10,4,0.77,12,9,-2.49,9,8,-6.51
+lvl_trail_rx,other shadow book,10:30-11:00,14,9,1.2,9,5,0.45,6,4,-0.73
+lvl_trail_rx,other shadow book,11:00-11:30,11,5,3.03,11,7,-1.81,5,4,-2.38
+lvl_trail_rx,other shadow book,11:30-12:00,10,7,0.71,10,6,4.72,4,2,10.91
+lvl_trail_rx,other shadow book,12:00-12:30,5,2,3.11,9,5,4.67,5,3,5.19
+lvl_trail_rx,other shadow book,12:30-13:00,11,3,6.45,6,2,3.46,1,0,24.55
+lvl_trail_rx,other shadow book,13:00-13:30,8,3,6.39,10,6,7.33,4,3,-3.03
+lvl_trail_rx,other shadow book,13:30-14:00,6,2,1.27,13,9,-2.92,6,4,-1.54
+lvl_trail_rx,other shadow book,14:00-14:30,13,8,2.25,13,8,-1.72,9,6,-4.04
+lvl_trail_rx,other shadow book,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+lvl_trail_rx,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lvl_trail_rx_be,other shadow book,09:15-09:30,6,1,5.81,5,2,4.53,1,0,15.28
+lvl_trail_rx_be,other shadow book,09:30-10:00,14,9,1.51,18,11,-0.16,7,7,-5.71
+lvl_trail_rx_be,other shadow book,10:00-10:30,10,4,0.77,12,9,-1.68,9,8,-5.43
+lvl_trail_rx_be,other shadow book,10:30-11:00,15,7,2.24,9,5,1.46,6,4,0.78
+lvl_trail_rx_be,other shadow book,11:00-11:30,12,5,3.1,11,7,-1.81,5,4,-2.38
+lvl_trail_rx_be,other shadow book,11:30-12:00,10,8,1.66,10,5,5.9,4,2,10.91
+lvl_trail_rx_be,other shadow book,12:00-12:30,5,2,3.11,9,5,4.5,5,3,5.19
+lvl_trail_rx_be,other shadow book,12:30-13:00,11,4,2.27,6,2,3.46,1,0,24.55
+lvl_trail_rx_be,other shadow book,13:00-13:30,10,4,4.85,10,6,7.33,4,3,-3.03
+lvl_trail_rx_be,other shadow book,13:30-14:00,5,2,0.74,14,8,-1.19,6,3,0.25
+lvl_trail_rx_be,other shadow book,14:00-14:30,13,7,3.03,13,8,-1.02,9,6,-3.62
+lvl_trail_rx_be,other shadow book,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+lvl_trail_rx_be,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lvl_trail_rx_c10,other shadow book,09:15-09:30,6,1,5.81,5,2,5.98,1,0,15.28
+lvl_trail_rx_c10,other shadow book,09:30-10:00,14,9,1.51,18,11,-0.77,7,7,-5.71
+lvl_trail_rx_c10,other shadow book,10:00-10:30,10,4,0.77,12,9,-2.48,9,8,-6.49
+lvl_trail_rx_c10,other shadow book,10:30-11:00,14,9,1.2,9,5,0.45,6,4,-0.73
+lvl_trail_rx_c10,other shadow book,11:00-11:30,11,5,3.03,11,7,-2.26,5,4,-3.37
+lvl_trail_rx_c10,other shadow book,11:30-12:00,10,7,0.71,10,6,3.62,4,2,8.17
+lvl_trail_rx_c10,other shadow book,12:00-12:30,6,2,3.07,9,5,4.67,5,3,5.19
+lvl_trail_rx_c10,other shadow book,12:30-13:00,11,3,6.58,6,2,3.05,1,0,24.55
+lvl_trail_rx_c10,other shadow book,13:00-13:30,8,3,6.31,9,6,3.39,4,3,-3.03
+lvl_trail_rx_c10,other shadow book,13:30-14:00,6,2,1.11,13,9,-2.74,6,4,-0.97
+lvl_trail_rx_c10,other shadow book,14:00-14:30,13,8,2.25,13,8,-1.72,9,6,-4.04
+lvl_trail_rx_c10,other shadow book,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+lvl_trail_rx_c10,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+lw_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+lw_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+lw_c20_9y,Leader family,10:00-10:30,9,5,0.05,15,11,1.35,7,4,9.41
+lw_c20_9y,Leader family,10:30-11:00,9,4,1.79,8,5,-2.98,3,1,-1.39
+lw_c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+lw_c20_9y,Leader family,11:30-12:00,7,3,8.04,9,5,14.33,5,3,18.27
+lw_c20_9y,Leader family,12:00-12:30,8,3,4.54,10,6,1.5,6,4,3.76
+lw_c20_9y,Leader family,12:30-13:00,8,3,13.45,9,4,2.51,4,1,11.92
+lw_c20_9y,Leader family,13:00-13:30,8,2,12.88,10,4,8.87,5,2,0.9
+lw_c20_9y,Leader family,13:30-14:00,5,2,6.0,9,4,4.86,4,1,7.48
+lw_c20_9y,Leader family,14:00-14:30,9,6,6.51,9,6,-5.45,6,4,-7.9
+lw_c20_9y,Leader family,14:30-15:00,3,1,26.28,4,4,-10.82,2,2,-11.39
+lw_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+m1.5_s0.4,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m1.5_s0.4,other shadow book,09:30-10:00,0,0,,3,3,-3.38,1,1,-2.98
+m1.5_s0.4,other shadow book,10:00-10:30,5,2,4.95,5,2,13.85,3,1,21.83
+m1.5_s0.4,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m1.5_s0.4,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m1.5_s0.4,other shadow book,11:30-12:00,2,0,9.4,2,0,3.7,0,0,
+m1.5_s0.4,other shadow book,12:00-12:30,5,4,-5.87,2,2,-15.04,1,1,-16.98
+m1.5_s0.4,other shadow book,12:30-13:00,1,0,9.91,4,3,-3.29,1,1,-1.67
+m1.5_s0.4,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.37,1,1,-7.1
+m1.5_s0.4,other shadow book,13:30-14:00,4,1,1.71,0,0,,0,0,
+m1.5_s0.4,other shadow book,14:00-14:30,4,2,2.46,1,1,-24.3,1,1,-24.3
+m1.5_s0.4,other shadow book,14:30-15:00,1,0,1.82,4,2,1.72,2,0,6.82
+m1.5_s0.4,other shadow book,15:00-15:30,2,2,-6.65,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,10:00-10:30,1,0,23.54,3,0,24.42,2,0,33.6
+m1.5_s0.4_r002,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,11:00-11:30,1,0,16.81,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,11:30-12:00,1,0,11.5,2,0,3.7,0,0,
+m1.5_s0.4_r002,other shadow book,12:00-12:30,3,3,-8.52,2,2,-15.04,1,1,-16.98
+m1.5_s0.4_r002,other shadow book,12:30-13:00,1,0,9.91,1,1,-1.67,1,1,-1.67
+m1.5_s0.4_r002,other shadow book,13:00-13:30,0,0,,2,2,-9.11,1,1,-7.1
+m1.5_s0.4_r002,other shadow book,13:30-14:00,0,0,,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,14:00-14:30,1,1,-0.57,1,1,-24.3,1,1,-24.3
+m1.5_s0.4_r002,other shadow book,14:30-15:00,1,0,1.82,0,0,,0,0,
+m1.5_s0.4_r002,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+m1.5_s0.4_r003,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m1.5_s0.4_r003,other shadow book,09:30-10:00,0,0,,3,3,-3.38,1,1,-2.98
+m1.5_s0.4_r003,other shadow book,10:00-10:30,5,2,4.95,5,2,13.85,3,1,21.83
+m1.5_s0.4_r003,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m1.5_s0.4_r003,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m1.5_s0.4_r003,other shadow book,11:30-12:00,2,0,9.4,2,0,3.7,0,0,
+m1.5_s0.4_r003,other shadow book,12:00-12:30,5,4,-5.87,2,2,-15.04,1,1,-16.98
+m1.5_s0.4_r003,other shadow book,12:30-13:00,1,0,9.91,4,3,-3.29,1,1,-1.67
+m1.5_s0.4_r003,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.37,1,1,-7.1
+m1.5_s0.4_r003,other shadow book,13:30-14:00,4,1,1.71,0,0,,0,0,
+m1.5_s0.4_r003,other shadow book,14:00-14:30,4,2,2.46,1,1,-24.3,1,1,-24.3
+m1.5_s0.4_r003,other shadow book,14:30-15:00,1,0,1.82,4,2,1.72,2,0,6.82
+m1.5_s0.4_r003,other shadow book,15:00-15:30,2,2,-6.65,0,0,,0,0,
+m1.5_s0.5,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m1.5_s0.5,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m1.5_s0.5,other shadow book,10:00-10:30,5,2,5.83,3,1,21.83,3,1,21.83
+m1.5_s0.5,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m1.5_s0.5,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m1.5_s0.5,other shadow book,11:30-12:00,2,0,9.4,2,0,4.23,0,0,
+m1.5_s0.5,other shadow book,12:00-12:30,3,2,-4.97,1,1,-16.98,1,1,-16.98
+m1.5_s0.5,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m1.5_s0.5,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.73,1,1,-7.1
+m1.5_s0.5,other shadow book,13:30-14:00,3,1,-0.91,0,0,,0,0,
+m1.5_s0.5,other shadow book,14:00-14:30,3,2,0.65,1,1,-24.3,1,1,-24.3
+m1.5_s0.5,other shadow book,14:30-15:00,1,0,1.82,4,2,1.62,2,0,6.82
+m1.5_s0.5,other shadow book,15:00-15:30,2,2,-6.32,0,0,,0,0,
+m1.5_s0.6,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m1.5_s0.6,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m1.5_s0.6,other shadow book,10:00-10:30,4,1,8.63,3,1,19.68,3,1,19.68
+m1.5_s0.6,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+m1.5_s0.6,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m1.5_s0.6,other shadow book,11:30-12:00,2,0,8.04,1,0,4.4,0,0,
+m1.5_s0.6,other shadow book,12:00-12:30,3,2,-4.94,1,1,-16.98,1,1,-16.98
+m1.5_s0.6,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m1.5_s0.6,other shadow book,13:00-13:30,1,1,-2.11,3,3,-6.53,1,1,-7.1
+m1.5_s0.6,other shadow book,13:30-14:00,3,2,-2.09,0,0,,0,0,
+m1.5_s0.6,other shadow book,14:00-14:30,2,1,4.68,0,0,,0,0,
+m1.5_s0.6,other shadow book,14:30-15:00,1,0,1.82,4,2,1.75,2,0,6.82
+m1.5_s0.6,other shadow book,15:00-15:30,1,1,-5.86,0,0,,0,0,
+m2.0_s0.4,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.4,other shadow book,09:30-10:00,0,0,,3,3,-3.38,1,1,-2.98
+m2.0_s0.4,other shadow book,10:00-10:30,5,2,4.95,5,2,13.85,3,1,21.83
+m2.0_s0.4,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m2.0_s0.4,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.0_s0.4,other shadow book,11:30-12:00,2,0,9.4,2,0,3.7,0,0,
+m2.0_s0.4,other shadow book,12:00-12:30,5,4,-5.87,2,2,-15.04,1,1,-16.98
+m2.0_s0.4,other shadow book,12:30-13:00,1,0,9.91,4,3,-3.29,1,1,-1.67
+m2.0_s0.4,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.37,1,1,-7.1
+m2.0_s0.4,other shadow book,13:30-14:00,4,1,1.71,0,0,,0,0,
+m2.0_s0.4,other shadow book,14:00-14:30,4,2,2.46,1,1,-24.3,1,1,-24.3
+m2.0_s0.4,other shadow book,14:30-15:00,1,0,1.82,4,2,1.72,2,0,6.82
+m2.0_s0.4,other shadow book,15:00-15:30,2,2,-6.65,0,0,,0,0,
+m2.0_s0.5,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.5,other shadow book,10:00-10:30,5,2,5.83,3,1,21.83,3,1,21.83
+m2.0_s0.5,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m2.0_s0.5,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.0_s0.5,other shadow book,11:30-12:00,2,0,9.4,2,0,4.23,0,0,
+m2.0_s0.5,other shadow book,12:00-12:30,3,2,-4.97,1,1,-16.98,1,1,-16.98
+m2.0_s0.5,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m2.0_s0.5,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.73,1,1,-7.1
+m2.0_s0.5,other shadow book,13:30-14:00,3,1,-0.91,0,0,,0,0,
+m2.0_s0.5,other shadow book,14:00-14:30,3,2,0.65,1,1,-24.3,1,1,-24.3
+m2.0_s0.5,other shadow book,14:30-15:00,1,0,1.82,4,2,1.62,2,0,6.82
+m2.0_s0.5,other shadow book,15:00-15:30,2,2,-6.32,0,0,,0,0,
+m2.0_s0.5_bookexit,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5_bookexit,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.5_bookexit,other shadow book,10:00-10:30,6,2,1.91,3,1,7.88,3,1,7.88
+m2.0_s0.5_bookexit,other shadow book,10:30-11:00,1,1,-2.01,0,0,,0,0,
+m2.0_s0.5_bookexit,other shadow book,11:00-11:30,1,1,-9.69,1,0,1.15,1,0,1.15
+m2.0_s0.5_bookexit,other shadow book,11:30-12:00,2,0,6.33,2,1,-0.08,0,0,
+m2.0_s0.5_bookexit,other shadow book,12:00-12:30,3,2,-3.53,1,1,-9.7,1,1,-9.7
+m2.0_s0.5_bookexit,other shadow book,12:30-13:00,1,0,9.91,1,1,-1.35,0,0,
+m2.0_s0.5_bookexit,other shadow book,13:00-13:30,1,1,-0.55,4,4,-3.84,1,1,-7.1
+m2.0_s0.5_bookexit,other shadow book,13:30-14:00,3,3,-0.83,0,0,,0,0,
+m2.0_s0.5_bookexit,other shadow book,14:00-14:30,3,1,5.38,1,0,7.93,1,0,7.93
+m2.0_s0.5_bookexit,other shadow book,14:30-15:00,1,0,1.82,4,2,0.2,2,0,1.65
+m2.0_s0.5_bookexit,other shadow book,15:00-15:30,2,2,-3.39,0,0,,0,0,
+m2.0_s0.5_d20,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5_d20,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.5_d20,other shadow book,10:00-10:30,5,2,2.98,2,1,37.21,2,1,37.21
+m2.0_s0.5_d20,other shadow book,10:30-11:00,1,1,-4.3,0,0,,0,0,
+m2.0_s0.5_d20,other shadow book,11:00-11:30,1,0,15.26,1,1,-6.68,1,1,-6.68
+m2.0_s0.5_d20,other shadow book,11:30-12:00,2,0,7.52,2,0,0.69,0,0,
+m2.0_s0.5_d20,other shadow book,12:00-12:30,3,3,-11.44,1,1,-18.71,1,1,-18.71
+m2.0_s0.5_d20,other shadow book,12:30-13:00,1,0,0.17,1,1,-6.92,0,0,
+m2.0_s0.5_d20,other shadow book,13:00-13:30,1,1,-2.35,4,3,-9.36,1,1,-31.7
+m2.0_s0.5_d20,other shadow book,13:30-14:00,3,0,3.78,0,0,,0,0,
+m2.0_s0.5_d20,other shadow book,14:00-14:30,2,0,37.36,1,1,-48.86,1,1,-48.86
+m2.0_s0.5_d20,other shadow book,14:30-15:00,1,1,-3.03,3,1,1.3,2,0,4.82
+m2.0_s0.5_d20,other shadow book,15:00-15:30,2,2,-7.07,0,0,,0,0,
+m2.0_s0.5_ivinterp,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5_ivinterp,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.5_ivinterp,other shadow book,10:00-10:30,5,2,5.83,3,1,21.83,3,1,21.83
+m2.0_s0.5_ivinterp,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m2.0_s0.5_ivinterp,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.0_s0.5_ivinterp,other shadow book,11:30-12:00,2,0,9.4,2,0,4.23,0,0,
+m2.0_s0.5_ivinterp,other shadow book,12:00-12:30,3,2,-4.97,1,1,-16.98,1,1,-16.98
+m2.0_s0.5_ivinterp,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m2.0_s0.5_ivinterp,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.73,1,1,-7.1
+m2.0_s0.5_ivinterp,other shadow book,13:30-14:00,3,1,-0.91,0,0,,0,0,
+m2.0_s0.5_ivinterp,other shadow book,14:00-14:30,4,2,3.29,1,1,-24.3,1,1,-24.3
+m2.0_s0.5_ivinterp,other shadow book,14:30-15:00,1,0,1.82,4,2,1.62,2,0,6.82
+m2.0_s0.5_ivinterp,other shadow book,15:00-15:30,2,2,-6.32,0,0,,0,0,
+m2.0_s0.5_novol,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5_novol,other shadow book,09:30-10:00,7,4,0.46,10,6,-0.86,3,2,-3.21
+m2.0_s0.5_novol,other shadow book,10:00-10:30,8,4,2.42,6,2,13.36,4,1,19.1
+m2.0_s0.5_novol,other shadow book,10:30-11:00,3,3,-3.35,1,1,-2.65,0,0,
+m2.0_s0.5_novol,other shadow book,11:00-11:30,1,0,16.81,2,1,-1.89,1,1,-4.91
+m2.0_s0.5_novol,other shadow book,11:30-12:00,3,1,4.94,4,2,1.89,2,2,-4.58
+m2.0_s0.5_novol,other shadow book,12:00-12:30,7,5,-4.89,3,3,-11.32,1,1,-16.98
+m2.0_s0.5_novol,other shadow book,12:30-13:00,2,0,8.53,6,5,-1.62,1,1,-2.32
+m2.0_s0.5_novol,other shadow book,13:00-13:30,1,1,-0.9,5,5,-5.35,1,1,-7.1
+m2.0_s0.5_novol,other shadow book,13:30-14:00,5,2,1.85,0,0,,0,0,
+m2.0_s0.5_novol,other shadow book,14:00-14:30,4,2,0.51,2,2,-19.98,1,1,-24.3
+m2.0_s0.5_novol,other shadow book,14:30-15:00,1,0,1.82,4,2,1.68,2,0,6.82
+m2.0_s0.5_novol,other shadow book,15:00-15:30,2,2,-5.86,0,0,,0,0,
+m2.0_s0.5_trend,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5_trend,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.5_trend,other shadow book,10:00-10:30,5,2,2.51,3,1,21.83,3,1,21.83
+m2.0_s0.5_trend,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+m2.0_s0.5_trend,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.0_s0.5_trend,other shadow book,11:30-12:00,2,0,9.4,1,0,1.75,0,0,
+m2.0_s0.5_trend,other shadow book,12:00-12:30,2,1,-2.49,1,1,-16.98,1,1,-16.98
+m2.0_s0.5_trend,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m2.0_s0.5_trend,other shadow book,13:00-13:30,1,1,-0.9,3,3,-6.6,0,0,
+m2.0_s0.5_trend,other shadow book,13:30-14:00,2,1,-2.74,0,0,,0,0,
+m2.0_s0.5_trend,other shadow book,14:00-14:30,3,2,0.65,0,0,,0,0,
+m2.0_s0.5_trend,other shadow book,14:30-15:00,1,0,1.82,3,1,3.79,2,0,6.82
+m2.0_s0.5_trend,other shadow book,15:00-15:30,1,1,-5.86,0,0,,0,0,
+m2.0_s0.5_tvfast,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.5_tvfast,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.5_tvfast,other shadow book,10:00-10:30,6,3,0.82,3,0,23.29,3,0,23.29
+m2.0_s0.5_tvfast,other shadow book,10:30-11:00,1,1,-1.08,0,0,,0,0,
+m2.0_s0.5_tvfast,other shadow book,11:00-11:30,1,1,-8.35,1,1,-3.61,1,1,-3.61
+m2.0_s0.5_tvfast,other shadow book,11:30-12:00,2,1,6.69,2,1,-2.83,0,0,
+m2.0_s0.5_tvfast,other shadow book,12:00-12:30,3,2,-2.56,1,1,-7.08,1,1,-7.08
+m2.0_s0.5_tvfast,other shadow book,12:30-13:00,1,0,6.41,1,1,-4.62,0,0,
+m2.0_s0.5_tvfast,other shadow book,13:00-13:30,1,1,-0.9,4,4,-3.14,1,1,-7.1
+m2.0_s0.5_tvfast,other shadow book,13:30-14:00,4,4,-2.74,0,0,,0,0,
+m2.0_s0.5_tvfast,other shadow book,14:00-14:30,3,1,7.49,1,1,-15.95,1,1,-15.95
+m2.0_s0.5_tvfast,other shadow book,14:30-15:00,1,0,11.6,4,3,-1.61,2,1,0.53
+m2.0_s0.5_tvfast,other shadow book,15:00-15:30,2,2,-2.67,0,0,,0,0,
+m2.0_s0.6,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.0_s0.6,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.0_s0.6,other shadow book,10:00-10:30,4,1,8.63,3,1,19.68,3,1,19.68
+m2.0_s0.6,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+m2.0_s0.6,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.0_s0.6,other shadow book,11:30-12:00,2,0,8.04,1,0,4.4,0,0,
+m2.0_s0.6,other shadow book,12:00-12:30,3,2,-4.94,1,1,-16.98,1,1,-16.98
+m2.0_s0.6,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m2.0_s0.6,other shadow book,13:00-13:30,1,1,-2.11,3,3,-6.53,1,1,-7.1
+m2.0_s0.6,other shadow book,13:30-14:00,3,2,-2.09,0,0,,0,0,
+m2.0_s0.6,other shadow book,14:00-14:30,2,1,4.68,0,0,,0,0,
+m2.0_s0.6,other shadow book,14:30-15:00,1,0,1.82,4,2,1.75,2,0,6.82
+m2.0_s0.6,other shadow book,15:00-15:30,1,1,-5.86,0,0,,0,0,
+m2.5_s0.4,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.5_s0.4,other shadow book,09:30-10:00,0,0,,2,2,-3.58,0,0,
+m2.5_s0.4,other shadow book,10:00-10:30,5,2,4.95,5,2,13.85,3,1,21.83
+m2.5_s0.4,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m2.5_s0.4,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.5_s0.4,other shadow book,11:30-12:00,2,0,9.4,2,0,3.7,0,0,
+m2.5_s0.4,other shadow book,12:00-12:30,5,4,-5.87,2,2,-15.04,1,1,-16.98
+m2.5_s0.4,other shadow book,12:30-13:00,1,0,9.91,4,3,-3.29,1,1,-1.67
+m2.5_s0.4,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.37,1,1,-7.1
+m2.5_s0.4,other shadow book,13:30-14:00,4,1,1.71,0,0,,0,0,
+m2.5_s0.4,other shadow book,14:00-14:30,4,2,2.46,1,1,-24.3,1,1,-24.3
+m2.5_s0.4,other shadow book,14:30-15:00,1,0,1.82,4,2,1.72,2,0,6.82
+m2.5_s0.4,other shadow book,15:00-15:30,2,2,-6.65,0,0,,0,0,
+m2.5_s0.5,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.5_s0.5,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.5_s0.5,other shadow book,10:00-10:30,5,2,5.83,3,1,21.83,3,1,21.83
+m2.5_s0.5,other shadow book,10:30-11:00,1,1,-2.64,0,0,,0,0,
+m2.5_s0.5,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.5_s0.5,other shadow book,11:30-12:00,2,0,9.4,2,0,4.23,0,0,
+m2.5_s0.5,other shadow book,12:00-12:30,3,2,-4.97,1,1,-16.98,1,1,-16.98
+m2.5_s0.5,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m2.5_s0.5,other shadow book,13:00-13:30,1,1,-0.9,4,4,-6.73,1,1,-7.1
+m2.5_s0.5,other shadow book,13:30-14:00,3,1,-0.91,0,0,,0,0,
+m2.5_s0.5,other shadow book,14:00-14:30,3,2,0.65,1,1,-24.3,1,1,-24.3
+m2.5_s0.5,other shadow book,14:30-15:00,1,0,1.82,4,2,1.62,2,0,6.82
+m2.5_s0.5,other shadow book,15:00-15:30,2,2,-6.32,0,0,,0,0,
+m2.5_s0.6,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+m2.5_s0.6,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+m2.5_s0.6,other shadow book,10:00-10:30,4,1,8.63,3,1,19.68,3,1,19.68
+m2.5_s0.6,other shadow book,10:30-11:00,0,0,,0,0,,0,0,
+m2.5_s0.6,other shadow book,11:00-11:30,1,0,16.81,1,1,-4.91,1,1,-4.91
+m2.5_s0.6,other shadow book,11:30-12:00,2,0,8.04,1,0,4.4,0,0,
+m2.5_s0.6,other shadow book,12:00-12:30,3,2,-4.94,1,1,-16.98,1,1,-16.98
+m2.5_s0.6,other shadow book,12:30-13:00,1,0,9.91,1,1,-4.88,0,0,
+m2.5_s0.6,other shadow book,13:00-13:30,1,1,-2.11,3,3,-6.53,1,1,-7.1
+m2.5_s0.6,other shadow book,13:30-14:00,3,2,-2.09,0,0,,0,0,
+m2.5_s0.6,other shadow book,14:00-14:30,2,1,4.68,0,0,,0,0,
+m2.5_s0.6,other shadow book,14:30-15:00,1,0,1.82,4,2,1.75,2,0,6.82
+m2.5_s0.6,other shadow book,15:00-15:30,1,1,-5.86,0,0,,0,0,
+n01_absorb,other shadow book,09:15-09:30,0,0,,3,2,-3.27,0,0,
+n01_absorb,other shadow book,09:30-10:00,4,2,0.72,3,2,-1.67,1,1,-4.09
+n01_absorb,other shadow book,10:00-10:30,1,1,-3.44,1,1,-2.66,1,1,-2.66
+n01_absorb,other shadow book,10:30-11:00,3,2,-1.48,1,1,-5.44,1,1,-5.44
+n01_absorb,other shadow book,11:00-11:30,2,2,-1.1,3,1,2.03,2,1,2.09
+n01_absorb,other shadow book,11:30-12:00,5,2,-0.63,1,1,-4.88,0,0,
+n01_absorb,other shadow book,12:00-12:30,1,0,10.3,5,5,-3.19,0,0,
+n01_absorb,other shadow book,12:30-13:00,2,2,-4.9,1,1,-17.41,1,1,-17.41
+n01_absorb,other shadow book,13:00-13:30,4,4,-4.87,1,0,0.15,0,0,
+n01_absorb,other shadow book,13:30-14:00,2,1,-0.14,2,1,1.73,2,1,1.73
+n01_absorb,other shadow book,14:00-14:30,3,3,-6.64,4,2,0.53,1,1,-3.46
+n01_absorb,other shadow book,14:30-15:00,5,3,3.11,0,0,,0,0,
+n01_absorb,other shadow book,15:00-15:30,2,0,10.53,3,1,-0.1,1,0,2.07
+n01_ctl_flow,other shadow book,09:15-09:30,10,5,-0.83,18,7,0.81,7,2,1.66
+n01_ctl_flow,other shadow book,09:30-10:00,29,19,-1.65,37,19,0.28,15,8,-0.53
+n01_ctl_flow,other shadow book,10:00-10:30,33,16,0.94,30,15,0.13,17,6,2.04
+n01_ctl_flow,other shadow book,10:30-11:00,21,12,-0.51,19,9,-0.06,7,3,0.66
+n01_ctl_flow,other shadow book,11:00-11:30,24,14,0.42,25,16,-1.17,12,9,-2.02
+n01_ctl_flow,other shadow book,11:30-12:00,33,19,-0.71,22,9,1.37,11,5,-0.05
+n01_ctl_flow,other shadow book,12:00-12:30,28,14,-0.77,33,16,0.74,20,8,2.12
+n01_ctl_flow,other shadow book,12:30-13:00,25,14,0.3,24,12,-0.21,10,2,2.42
+n01_ctl_flow,other shadow book,13:00-13:30,27,16,-0.62,33,15,-0.43,20,9,-0.86
+n01_ctl_flow,other shadow book,13:30-14:00,30,19,-0.73,20,13,-1.34,12,8,-2.4
+n01_ctl_flow,other shadow book,14:00-14:30,23,13,-1.95,31,17,0.19,17,10,-1.63
+n01_ctl_flow,other shadow book,14:30-15:00,25,20,-2.15,20,10,0.37,11,5,0.28
+n01_ctl_flow,other shadow book,15:00-15:30,13,8,-0.51,20,9,0.8,12,5,0.83
+n01_ctl_price,other shadow book,09:15-09:30,38,19,0.08,39,28,-2.05,18,12,-1.48
+n01_ctl_price,other shadow book,09:30-10:00,150,87,-0.17,142,91,-1.03,57,38,-1.71
+n01_ctl_price,other shadow book,10:00-10:30,141,71,0.18,143,79,-0.31,76,43,-0.93
+n01_ctl_price,other shadow book,10:30-11:00,108,50,0.81,96,56,-0.98,50,26,-0.8
+n01_ctl_price,other shadow book,11:00-11:30,107,57,-0.64,95,57,-0.82,42,22,0.6
+n01_ctl_price,other shadow book,11:30-12:00,93,52,-0.45,74,37,0.6,38,20,1.15
+n01_ctl_price,other shadow book,12:00-12:30,100,61,-0.53,94,52,-0.52,49,24,0.14
+n01_ctl_price,other shadow book,12:30-13:00,83,44,0.32,72,38,-0.1,33,21,-1.15
+n01_ctl_price,other shadow book,13:00-13:30,90,53,-1.25,103,53,0.2,48,28,-0.65
+n01_ctl_price,other shadow book,13:30-14:00,94,50,-0.27,78,35,1.08,33,19,0.42
+n01_ctl_price,other shadow book,14:00-14:30,91,47,0.01,97,51,-0.45,41,23,-1.63
+n01_ctl_price,other shadow book,14:30-15:00,68,38,-0.54,63,31,-0.61,33,15,0.93
+n01_ctl_price,other shadow book,15:00-15:30,31,15,-0.23,33,21,-0.53,18,11,-0.04
+n01_ctl_price_ind,other shadow book,09:15-09:30,38,19,0.08,40,28,-1.92,19,12,-1.25
+n01_ctl_price_ind,other shadow book,09:30-10:00,151,88,-0.17,142,91,-1.03,57,38,-1.71
+n01_ctl_price_ind,other shadow book,10:00-10:30,141,71,0.18,143,79,-0.31,76,43,-0.93
+n01_ctl_price_ind,other shadow book,10:30-11:00,108,50,0.81,96,56,-0.98,50,26,-0.8
+n01_ctl_price_ind,other shadow book,11:00-11:30,107,57,-0.64,95,57,-0.82,42,22,0.6
+n01_ctl_price_ind,other shadow book,11:30-12:00,94,53,-0.49,74,37,0.6,38,20,1.15
+n01_ctl_price_ind,other shadow book,12:00-12:30,100,61,-0.53,94,52,-0.52,49,24,0.14
+n01_ctl_price_ind,other shadow book,12:30-13:00,83,44,0.32,72,38,-0.1,33,21,-1.15
+n01_ctl_price_ind,other shadow book,13:00-13:30,90,53,-1.25,104,53,0.24,49,28,-0.55
+n01_ctl_price_ind,other shadow book,13:30-14:00,94,50,-0.27,78,35,1.08,33,19,0.42
+n01_ctl_price_ind,other shadow book,14:00-14:30,91,47,0.01,97,51,-0.45,41,23,-1.63
+n01_ctl_price_ind,other shadow book,14:30-15:00,68,38,-0.54,63,31,-0.61,33,15,0.93
+n01_ctl_price_ind,other shadow book,15:00-15:30,31,15,-0.24,33,21,-0.53,18,11,-0.04
+n01_release,other shadow book,09:15-09:30,1,1,-2.57,0,0,,0,0,
+n01_release,other shadow book,09:30-10:00,1,0,7.83,4,3,1.58,3,2,2.34
+n01_release,other shadow book,10:00-10:30,3,2,-0.54,1,1,-3.66,0,0,
+n01_release,other shadow book,10:30-11:00,0,0,,2,0,5.2,1,0,5.99
+n01_release,other shadow book,11:00-11:30,0,0,,1,1,-3.5,1,1,-3.5
+n01_release,other shadow book,11:30-12:00,2,1,2.65,0,0,,0,0,
+n01_release,other shadow book,12:00-12:30,1,1,-1.85,1,0,0.56,1,0,0.56
+n01_release,other shadow book,12:30-13:00,1,0,3.83,2,1,-0.06,2,1,-0.06
+n01_release,other shadow book,13:00-13:30,1,1,-2.4,1,1,-0.83,1,1,-0.83
+n01_release,other shadow book,13:30-14:00,1,1,-3.81,1,0,10.92,1,0,10.92
+n01_release,other shadow book,14:00-14:30,2,1,1.11,1,0,1.12,0,0,
+n01_release,other shadow book,14:30-15:00,0,0,,1,1,-1.17,0,0,
+n01_release,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+n02_ctl_mr,other shadow book,09:15-09:30,43,21,0.21,41,23,-0.2,18,10,-0.42
+n02_ctl_mr,other shadow book,09:30-10:00,172,94,-0.34,154,82,0.0,64,31,0.29
+n02_ctl_mr,other shadow book,10:00-10:30,155,76,0.09,164,98,-0.61,85,55,-1.07
+n02_ctl_mr,other shadow book,10:30-11:00,112,58,0.09,102,62,-0.45,56,33,-0.18
+n02_ctl_mr,other shadow book,11:00-11:30,115,62,-0.03,101,60,-0.62,39,22,-0.66
+n02_ctl_mr,other shadow book,11:30-12:00,106,54,-0.08,75,33,0.56,32,11,1.65
+n02_ctl_mr,other shadow book,12:00-12:30,108,48,0.62,113,57,0.1,62,27,0.47
+n02_ctl_mr,other shadow book,12:30-13:00,94,49,0.35,83,38,0.31,38,14,1.03
+n02_ctl_mr,other shadow book,13:00-13:30,102,55,-0.08,120,61,0.29,59,30,0.19
+n02_ctl_mr,other shadow book,13:30-14:00,113,55,0.13,87,38,1.33,37,18,1.89
+n02_ctl_mr,other shadow book,14:00-14:30,105,51,-0.14,105,60,-0.34,50,26,-0.13
+n02_ctl_mr,other shadow book,14:30-15:00,76,32,1.09,55,31,-0.55,27,14,-0.18
+n02_ctl_mr,other shadow book,15:00-15:30,33,16,-0.13,35,19,0.15,16,10,-0.46
+n02_relax,other shadow book,09:15-09:30,8,4,-0.12,16,7,-0.2,7,4,-1.29
+n02_relax,other shadow book,09:30-10:00,40,21,-0.12,39,17,0.02,16,8,-0.68
+n02_relax,other shadow book,10:00-10:30,37,21,-1.09,43,24,-0.86,25,17,-1.94
+n02_relax,other shadow book,10:30-11:00,25,12,-0.39,19,9,-0.15,6,2,0.38
+n02_relax,other shadow book,11:00-11:30,22,8,0.78,19,9,-0.02,12,7,-0.19
+n02_relax,other shadow book,11:30-12:00,31,14,-0.66,17,6,0.23,10,4,0.26
+n02_relax,other shadow book,12:00-12:30,21,8,0.32,20,13,-1.54,10,7,-2.53
+n02_relax,other shadow book,12:30-13:00,14,8,-0.95,20,8,0.94,9,4,1.17
+n02_relax,other shadow book,13:00-13:30,27,12,-0.18,25,10,0.92,15,7,1.2
+n02_relax,other shadow book,13:30-14:00,28,7,0.55,12,3,1.82,11,3,1.74
+n02_relax,other shadow book,14:00-14:30,30,10,0.95,22,7,0.41,14,4,1.22
+n02_relax,other shadow book,14:30-15:00,20,8,0.2,13,8,-2.07,7,5,-3.97
+n02_relax,other shadow book,15:00-15:30,5,0,1.75,12,7,-0.66,6,3,-0.24
+n06_ctl_breadth,other shadow book,09:15-09:30,26,13,-0.86,30,8,2.82,16,3,4.34
+n06_ctl_breadth,other shadow book,09:30-10:00,140,70,-0.22,127,63,0.11,60,31,0.3
+n06_ctl_breadth,other shadow book,10:00-10:30,131,65,-0.09,146,78,-0.11,73,36,0.61
+n06_ctl_breadth,other shadow book,10:30-11:00,120,53,0.66,98,47,0.39,54,23,0.95
+n06_ctl_breadth,other shadow book,11:00-11:30,119,57,-0.31,117,66,-0.95,57,36,-1.56
+n06_ctl_breadth,other shadow book,11:30-12:00,108,59,-0.29,92,49,-0.26,42,21,-0.1
+n06_ctl_breadth,other shadow book,12:00-12:30,124,63,-0.45,117,60,0.1,67,33,0.27
+n06_ctl_breadth,other shadow book,12:30-13:00,106,57,-0.79,104,51,-0.06,51,25,-0.25
+n06_ctl_breadth,other shadow book,13:00-13:30,111,57,0.11,127,56,0.51,69,32,-0.12
+n06_ctl_breadth,other shadow book,13:30-14:00,111,52,0.28,101,59,-1.37,54,28,-1.14
+n06_ctl_breadth,other shadow book,14:00-14:30,112,50,0.13,123,72,-0.63,61,33,-0.58
+n06_ctl_breadth,other shadow book,14:30-15:00,92,61,-1.82,84,36,0.82,44,23,-0.53
+n06_ctl_breadth,other shadow book,15:00-15:30,44,28,-1.13,53,27,-0.09,32,15,0.23
+n06_lead,other shadow book,09:15-09:30,2,1,4.87,5,1,2.94,1,0,2.36
+n06_lead,other shadow book,09:30-10:00,14,8,0.13,11,6,1.2,2,1,0.99
+n06_lead,other shadow book,10:00-10:30,8,5,-0.41,10,3,3.18,3,1,2.96
+n06_lead,other shadow book,10:30-11:00,1,0,6.6,6,4,-0.8,4,3,-3.27
+n06_lead,other shadow book,11:00-11:30,3,2,-1.49,6,3,1.5,3,1,2.25
+n06_lead,other shadow book,11:30-12:00,5,4,1.14,1,0,6.79,1,0,6.79
+n06_lead,other shadow book,12:00-12:30,4,2,0.79,2,2,-4.36,1,1,-4.65
+n06_lead,other shadow book,12:30-13:00,0,0,,1,1,-4.5,0,0,
+n06_lead,other shadow book,13:00-13:30,4,3,-0.06,2,2,-2.33,1,1,-2.0
+n06_lead,other shadow book,13:30-14:00,3,2,0.23,7,7,-4.51,2,2,-5.33
+n06_lead,other shadow book,14:00-14:30,0,0,,4,3,-0.72,0,0,
+n06_lead,other shadow book,14:30-15:00,1,1,-3.32,1,0,0.49,0,0,
+n06_lead,other shadow book,15:00-15:30,2,1,-1.45,3,1,-0.79,0,0,
+noise_brk,Breakout book,09:15-09:30,9,4,1.04,4,0,8.66,3,0,8.25
+noise_brk,Breakout book,09:30-10:00,7,6,-7.49,3,2,-3.61,2,1,-3.63
+noise_brk,Breakout book,10:00-10:30,6,3,1.7,4,1,1.03,3,1,-0.14
+noise_brk,Breakout book,10:30-11:00,3,2,-6.58,1,0,4.59,1,0,4.59
+noise_brk,Breakout book,11:00-11:30,2,2,-11.04,2,0,4.52,1,0,7.17
+noise_brk,Breakout book,11:30-12:00,0,0,,3,2,-1.53,1,0,10.71
+noise_brk,Breakout book,12:00-12:30,3,3,-8.92,2,0,9.36,0,0,
+noise_brk,Breakout book,12:30-13:00,1,1,-8.64,3,2,-8.77,1,1,-14.56
+noise_brk,Breakout book,13:00-13:30,3,1,26.62,2,1,19.3,0,0,
+noise_brk,Breakout book,13:30-14:00,2,1,3.93,1,1,-13.97,0,0,
+noise_brk,Breakout book,14:00-14:30,2,2,-9.78,1,0,13.69,1,0,13.69
+noise_brk,Breakout book,14:30-15:00,0,0,,2,0,4.67,1,0,4.91
+noise_brk,Breakout book,15:00-15:30,0,0,,0,0,,0,0,
+orbfade,Fade family,09:15-09:30,0,0,,0,0,,0,0,
+orbfade,Fade family,09:30-10:00,14,10,-0.81,13,7,1.0,7,4,1.48
+orbfade,Fade family,10:00-10:30,1,1,-5.22,1,1,-10.85,1,1,-10.85
+orbfade,Fade family,10:30-11:00,0,0,,0,0,,0,0,
+orbfade,Fade family,11:00-11:30,0,0,,0,0,,0,0,
+orbfade,Fade family,11:30-12:00,0,0,,0,0,,0,0,
+orbfade,Fade family,12:00-12:30,0,0,,0,0,,0,0,
+orbfade,Fade family,12:30-13:00,0,0,,0,0,,0,0,
+orbfade,Fade family,13:00-13:30,0,0,,0,0,,0,0,
+orbfade,Fade family,13:30-14:00,0,0,,0,0,,0,0,
+orbfade,Fade family,14:00-14:30,0,0,,0,0,,0,0,
+orbfade,Fade family,14:30-15:00,0,0,,0,0,,0,0,
+orbfade,Fade family,15:00-15:30,0,0,,0,0,,0,0,
+p02_clock,Forecast family,09:15-09:30,16,3,1.96,26,7,1.28,11,2,3.79
+p02_clock,Forecast family,09:30-10:00,69,31,0.16,97,47,-0.08,43,23,-0.07
+p02_clock,Forecast family,10:00-10:30,41,23,-0.38,86,39,0.3,45,21,0.3
+p02_clock,Forecast family,10:30-11:00,41,20,-0.2,61,28,0.74,36,15,1.03
+p02_clock,Forecast family,11:00-11:30,39,26,-1.22,69,36,0.28,33,18,0.15
+p02_clock,Forecast family,11:30-12:00,23,12,0.16,50,33,-1.0,30,23,-1.97
+p02_clock,Forecast family,12:00-12:30,32,18,-0.28,73,34,0.26,45,21,0.69
+p02_clock,Forecast family,12:30-13:00,28,10,1.56,59,28,0.82,37,16,0.99
+p02_clock,Forecast family,13:00-13:30,40,19,-0.47,71,32,0.53,45,22,0.25
+p02_clock,Forecast family,13:30-14:00,30,14,0.67,66,33,0.35,38,20,0.07
+p02_clock,Forecast family,14:00-14:30,46,24,-0.36,79,45,-0.71,45,28,-0.74
+p02_clock,Forecast family,14:30-15:00,25,14,-1.08,43,21,1.06,29,15,1.16
+p02_clock,Forecast family,15:00-15:30,7,4,0.31,19,12,-0.72,14,8,-0.63
+p02_ctl_mom,Forecast family,09:15-09:30,18,11,-1.16,26,15,-0.56,10,5,0.69
+p02_ctl_mom,Forecast family,09:30-10:00,68,40,-0.83,98,47,0.32,40,21,-0.2
+p02_ctl_mom,Forecast family,10:00-10:30,53,27,0.4,77,31,1.14,42,15,1.56
+p02_ctl_mom,Forecast family,10:30-11:00,30,12,1.54,40,22,-0.3,20,13,-1.05
+p02_ctl_mom,Forecast family,11:00-11:30,33,16,0.11,41,21,0.04,15,8,0.81
+p02_ctl_mom,Forecast family,11:30-12:00,28,13,0.62,24,14,-1.36,10,6,-1.69
+p02_ctl_mom,Forecast family,12:00-12:30,31,20,-0.98,44,24,0.12,26,12,1.16
+p02_ctl_mom,Forecast family,12:30-13:00,28,18,-1.47,41,17,1.49,19,7,2.17
+p02_ctl_mom,Forecast family,13:00-13:30,35,18,0.54,46,28,-0.8,20,12,-1.0
+p02_ctl_mom,Forecast family,13:30-14:00,35,21,-0.57,34,17,0.38,11,5,0.45
+p02_ctl_mom,Forecast family,14:00-14:30,40,16,1.29,41,23,-0.19,15,9,0.36
+p02_ctl_mom,Forecast family,14:30-15:00,24,7,1.69,25,6,2.5,13,2,2.86
+p02_ctl_mom,Forecast family,15:00-15:30,6,3,-0.96,6,4,-0.5,4,2,1.37
+p02_top1,Forecast family,09:15-09:30,8,3,0.79,15,7,-0.05,10,5,-0.08
+p02_top1,Forecast family,09:30-10:00,26,12,0.3,55,30,-0.27,28,18,-1.35
+p02_top1,Forecast family,10:00-10:30,10,4,1.51,40,17,1.47,27,11,1.9
+p02_top1,Forecast family,10:30-11:00,9,5,-0.43,25,14,-0.38,22,12,-0.12
+p02_top1,Forecast family,11:00-11:30,9,7,-3.06,31,14,0.92,23,11,0.42
+p02_top1,Forecast family,11:30-12:00,14,9,-1.06,19,11,-0.65,17,11,-1.15
+p02_top1,Forecast family,12:00-12:30,11,4,1.0,28,14,0.39,25,12,0.74
+p02_top1,Forecast family,12:30-13:00,6,2,2.54,17,8,0.44,15,6,1.05
+p02_top1,Forecast family,13:00-13:30,8,2,2.34,37,20,1.12,30,16,1.43
+p02_top1,Forecast family,13:30-14:00,10,2,3.31,31,16,0.37,25,12,0.99
+p02_top1,Forecast family,14:00-14:30,13,5,1.55,37,19,0.39,30,15,0.83
+p02_top1,Forecast family,14:30-15:00,7,2,3.24,16,9,-0.1,13,8,-0.38
+p02_top1,Forecast family,15:00-15:30,1,1,-1.87,7,4,-0.45,7,4,-0.45
+p05_adaptive,Forecast family,09:15-09:30,17,4,2.63,24,7,1.59,12,1,3.37
+p05_adaptive,Forecast family,09:30-10:00,75,34,0.36,99,50,-0.65,49,26,-1.12
+p05_adaptive,Forecast family,10:00-10:30,37,17,0.14,112,49,0.67,66,27,1.04
+p05_adaptive,Forecast family,10:30-11:00,32,16,-0.41,90,41,0.13,59,30,-0.12
+p05_adaptive,Forecast family,11:00-11:30,36,22,-0.61,91,45,0.29,55,24,0.44
+p05_adaptive,Forecast family,11:30-12:00,24,13,0.19,71,40,-0.73,47,26,-0.69
+p05_adaptive,Forecast family,12:00-12:30,33,17,-0.33,84,43,0.0,50,23,0.52
+p05_adaptive,Forecast family,12:30-13:00,17,10,-0.15,65,38,-0.26,42,19,0.48
+p05_adaptive,Forecast family,13:00-13:30,25,11,-0.1,87,39,0.82,59,27,0.64
+p05_adaptive,Forecast family,13:30-14:00,36,17,-0.13,75,42,0.13,53,29,0.31
+p05_adaptive,Forecast family,14:00-14:30,29,14,0.47,76,33,0.33,48,21,0.03
+p05_adaptive,Forecast family,14:30-15:00,19,12,-0.32,55,26,0.16,39,20,0.28
+p05_adaptive,Forecast family,15:00-15:30,7,5,-1.51,34,14,0.46,24,10,0.58
+pgb_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+pgb_c20_9y,Leader family,09:30-10:00,12,6,15.12,8,3,6.72,4,1,2.94
+pgb_c20_9y,Leader family,10:00-10:30,9,5,0.16,15,11,1.35,7,4,9.41
+pgb_c20_9y,Leader family,10:30-11:00,9,4,2.03,8,5,-2.83,3,1,-1.39
+pgb_c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+pgb_c20_9y,Leader family,11:30-12:00,7,3,8.04,9,5,14.33,5,3,18.27
+pgb_c20_9y,Leader family,12:00-12:30,8,3,4.77,10,6,1.5,6,4,3.76
+pgb_c20_9y,Leader family,12:30-13:00,8,3,13.45,9,4,2.91,4,1,11.92
+pgb_c20_9y,Leader family,13:00-13:30,8,2,13.25,10,4,8.87,5,2,0.9
+pgb_c20_9y,Leader family,13:30-14:00,5,2,6.0,9,4,4.86,4,1,7.48
+pgb_c20_9y,Leader family,14:00-14:30,9,5,7.48,9,6,-5.45,6,4,-7.9
+pgb_c20_9y,Leader family,14:30-15:00,3,1,26.28,4,4,-10.82,2,2,-11.39
+pgb_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+pm_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+pm_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+pm_c20_9y,Leader family,10:00-10:30,9,5,0.05,15,11,1.35,7,4,9.41
+pm_c20_9y,Leader family,10:30-11:00,9,4,1.79,8,5,-2.98,3,1,-1.39
+pm_c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+pm_c20_9y,Leader family,11:30-12:00,7,3,8.04,9,5,14.33,5,3,18.27
+pm_c20_9y,Leader family,12:00-12:30,8,3,4.54,10,6,1.5,6,4,3.76
+pm_c20_9y,Leader family,12:30-13:00,8,3,13.45,9,4,2.51,4,1,11.92
+pm_c20_9y,Leader family,13:00-13:30,8,2,12.88,10,4,8.87,5,2,0.9
+pm_c20_9y,Leader family,13:30-14:00,2,1,9.87,5,3,-1.38,2,1,-1.3
+pm_c20_9y,Leader family,14:00-14:30,7,4,10.47,1,1,-2.46,0,0,
+pm_c20_9y,Leader family,14:30-15:00,2,1,-0.43,3,3,-9.17,2,2,-11.39
+pm_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+rev_fbreak,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+rev_fbreak,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+rev_fbreak,other shadow book,10:00-10:30,1,1,-2.59,4,4,-13.09,1,1,-12.44
+rev_fbreak,other shadow book,10:30-11:00,1,0,13.89,2,1,3.33,1,0,20.68
+rev_fbreak,other shadow book,11:00-11:30,1,1,-13.16,0,0,,0,0,
+rev_fbreak,other shadow book,11:30-12:00,1,0,0.67,0,0,,0,0,
+rev_fbreak,other shadow book,12:00-12:30,2,0,14.73,1,0,20.12,1,0,20.12
+rev_fbreak,other shadow book,12:30-13:00,2,2,-8.45,3,2,-1.87,2,1,4.04
+rev_fbreak,other shadow book,13:00-13:30,3,3,-10.88,2,1,7.33,0,0,
+rev_fbreak,other shadow book,13:30-14:00,0,0,,2,2,-13.15,0,0,
+rev_fbreak,other shadow book,14:00-14:30,3,1,5.83,1,0,20.59,1,0,20.59
+rev_fbreak,other shadow book,14:30-15:00,0,0,,0,0,,0,0,
+rev_fbreak,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+rx_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+rx_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+rx_c20_9y,Leader family,10:00-10:30,10,5,1.69,15,11,1.35,7,4,9.41
+rx_c20_9y,Leader family,10:30-11:00,9,4,1.79,8,5,-2.98,3,1,-1.39
+rx_c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+rx_c20_9y,Leader family,11:30-12:00,7,3,8.04,9,5,14.33,5,3,18.27
+rx_c20_9y,Leader family,12:00-12:30,8,3,4.54,10,6,1.5,6,4,3.76
+rx_c20_9y,Leader family,12:30-13:00,8,3,13.45,9,4,2.51,4,1,11.92
+rx_c20_9y,Leader family,13:00-13:30,8,2,12.88,10,4,8.87,5,2,0.9
+rx_c20_9y,Leader family,13:30-14:00,5,2,6.0,9,4,4.86,4,1,7.48
+rx_c20_9y,Leader family,14:00-14:30,9,6,6.51,9,6,-5.45,6,4,-7.9
+rx_c20_9y,Leader family,14:30-15:00,3,1,26.28,4,4,-10.82,2,2,-11.39
+rx_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+s01_ctl_cash,other shadow book,09:15-09:30,10,3,2.12,17,8,0.0,6,2,1.68
+s01_ctl_cash,other shadow book,09:30-10:00,41,21,-0.27,51,18,0.76,11,3,1.38
+s01_ctl_cash,other shadow book,10:00-10:30,29,9,1.46,36,14,0.91,22,6,1.73
+s01_ctl_cash,other shadow book,10:30-11:00,8,6,-2.05,11,5,-0.69,8,4,-1.09
+s01_ctl_cash,other shadow book,11:00-11:30,5,3,-2.28,16,8,0.95,9,5,-0.16
+s01_ctl_cash,other shadow book,11:30-12:00,12,6,-1.14,1,1,-9.69,1,1,-9.69
+s01_ctl_cash,other shadow book,12:00-12:30,9,3,1.97,11,7,-2.78,7,5,-4.66
+s01_ctl_cash,other shadow book,12:30-13:00,9,4,1.02,8,3,1.79,3,2,-0.33
+s01_ctl_cash,other shadow book,13:00-13:30,9,3,3.75,9,4,2.25,5,2,2.41
+s01_ctl_cash,other shadow book,13:30-14:00,10,3,1.42,6,3,0.2,1,1,-3.9
+s01_ctl_cash,other shadow book,14:00-14:30,7,3,0.93,7,2,0.5,2,1,-3.21
+s01_ctl_cash,other shadow book,14:30-15:00,4,3,-1.0,6,3,1.93,3,2,1.87
+s01_ctl_cash,other shadow book,15:00-15:30,2,1,-0.28,3,2,-2.42,3,2,-2.42
+s01_ctl_sfut,other shadow book,09:15-09:30,12,5,1.01,18,7,0.27,7,2,1.02
+s01_ctl_sfut,other shadow book,09:30-10:00,53,27,-0.42,57,22,0.41,16,6,0.78
+s01_ctl_sfut,other shadow book,10:00-10:30,34,18,-0.09,32,13,0.47,22,6,1.48
+s01_ctl_sfut,other shadow book,10:30-11:00,11,9,-2.73,9,4,-1.05,7,3,-0.59
+s01_ctl_sfut,other shadow book,11:00-11:30,5,5,-7.04,17,8,0.03,10,5,0.22
+s01_ctl_sfut,other shadow book,11:30-12:00,13,8,-1.1,4,2,-0.06,2,2,-5.32
+s01_ctl_sfut,other shadow book,12:00-12:30,8,4,-1.26,8,6,-2.29,4,4,-5.03
+s01_ctl_sfut,other shadow book,12:30-13:00,5,3,0.77,8,1,2.78,3,0,2.56
+s01_ctl_sfut,other shadow book,13:00-13:30,11,5,-0.64,10,4,4.22,5,2,6.07
+s01_ctl_sfut,other shadow book,13:30-14:00,14,9,-2.22,7,3,0.17,1,0,2.63
+s01_ctl_sfut,other shadow book,14:00-14:30,7,5,-0.81,9,3,0.49,2,1,-2.88
+s01_ctl_sfut,other shadow book,14:30-15:00,5,1,1.12,7,2,2.88,3,1,4.32
+s01_ctl_sfut,other shadow book,15:00-15:30,2,1,-2.52,4,3,-2.58,2,2,-4.57
+s01_transmit,other shadow book,09:15-09:30,27,16,-0.25,23,14,-0.0,11,8,-1.16
+s01_transmit,other shadow book,09:30-10:00,61,32,0.04,73,36,0.44,27,16,-0.27
+s01_transmit,other shadow book,10:00-10:30,39,22,-0.28,51,27,-0.16,29,16,0.18
+s01_transmit,other shadow book,10:30-11:00,16,7,0.09,28,18,-0.75,15,11,-1.65
+s01_transmit,other shadow book,11:00-11:30,5,3,-2.25,25,10,1.36,10,4,1.24
+s01_transmit,other shadow book,11:30-12:00,3,2,-4.11,7,3,1.14,3,2,-0.58
+s01_transmit,other shadow book,12:00-12:30,8,4,0.06,9,4,0.9,4,2,0.99
+s01_transmit,other shadow book,12:30-13:00,7,0,3.72,12,7,-0.22,4,3,-0.21
+s01_transmit,other shadow book,13:00-13:30,4,3,-2.21,8,3,3.67,3,1,5.9
+s01_transmit,other shadow book,13:30-14:00,8,5,0.05,13,8,-2.2,5,2,-3.88
+s01_transmit,other shadow book,14:00-14:30,11,8,-1.26,15,7,1.53,7,2,1.95
+s01_transmit,other shadow book,14:30-15:00,7,3,0.81,11,4,1.04,2,0,6.32
+s01_transmit,other shadow book,15:00-15:30,4,1,0.09,14,7,-0.44,6,5,-1.92
+s03_recruit,other shadow book,09:15-09:30,5,4,-1.41,19,15,-0.41,13,9,0.3
+s03_recruit,other shadow book,09:30-10:00,97,63,-0.22,125,76,-0.51,68,42,-0.35
+s03_recruit,other shadow book,10:00-10:30,139,70,0.14,153,98,-0.45,84,54,-0.22
+s03_recruit,other shadow book,10:30-11:00,136,72,0.46,163,101,-0.31,91,57,-0.26
+s03_recruit,other shadow book,11:00-11:30,145,79,0.3,155,96,-0.3,88,55,-0.12
+s03_recruit,other shadow book,11:30-12:00,141,77,0.33,156,94,-0.09,88,54,-0.25
+s03_recruit,other shadow book,12:00-12:30,151,87,-0.15,150,84,0.25,79,47,0.39
+s03_recruit,other shadow book,12:30-13:00,154,90,-0.12,147,93,-0.16,83,55,-0.49
+s03_recruit,other shadow book,13:00-13:30,160,99,0.02,169,108,-0.22,89,57,-0.15
+s03_recruit,other shadow book,13:30-14:00,135,68,0.58,148,88,0.28,95,57,0.26
+s03_recruit,other shadow book,14:00-14:30,163,103,-0.11,155,94,0.09,87,53,0.23
+s03_recruit,other shadow book,14:30-15:00,138,72,-0.04,135,81,-0.1,74,41,0.01
+s03_recruit,other shadow book,15:00-15:30,53,31,-0.47,64,36,0.16,42,25,-0.07
+spot_dc12_t12,other shadow book,09:15-09:30,5,3,-1.08,4,2,1.77,0,0,
+spot_dc12_t12,other shadow book,09:30-10:00,46,33,0.4,45,28,-0.66,20,15,-1.39
+spot_dc12_t12,other shadow book,10:00-10:30,34,27,-0.97,44,30,-0.68,22,16,-0.78
+spot_dc12_t12,other shadow book,10:30-11:00,32,20,-0.09,36,22,-0.12,17,12,-0.87
+spot_dc12_t12,other shadow book,11:00-11:30,36,20,-0.02,35,26,-1.96,17,12,-1.53
+spot_dc12_t12,other shadow book,11:30-12:00,34,23,0.39,32,18,2.81,13,8,2.37
+spot_dc12_t12,other shadow book,12:00-12:30,33,21,0.54,27,23,-2.91,11,8,-2.48
+spot_dc12_t12,other shadow book,12:30-13:00,29,17,1.41,33,22,0.6,14,7,2.74
+spot_dc12_t12,other shadow book,13:00-13:30,30,16,1.93,32,22,0.04,13,11,-3.14
+spot_dc12_t12,other shadow book,13:30-14:00,42,33,-0.69,26,18,-1.68,13,9,-1.35
+spot_dc12_t12,other shadow book,14:00-14:30,31,20,1.44,37,26,-0.54,21,16,-1.1
+spot_dc12_t12,other shadow book,14:30-15:00,18,11,-1.26,19,16,-2.03,8,8,-2.89
+spot_dc12_t12,other shadow book,15:00-15:30,12,7,1.28,12,7,1.06,6,4,-0.48
+spot_dc12_t12_1130,other shadow book,09:15-09:30,5,3,-1.08,4,2,1.77,0,0,
+spot_dc12_t12_1130,other shadow book,09:30-10:00,46,33,0.4,45,28,-0.66,20,15,-1.39
+spot_dc12_t12_1130,other shadow book,10:00-10:30,34,27,-0.97,44,30,-0.68,22,16,-0.78
+spot_dc12_t12_1130,other shadow book,10:30-11:00,32,20,-0.09,36,22,-0.12,17,12,-0.87
+spot_dc12_t12_1130,other shadow book,11:00-11:30,36,20,-0.02,35,26,-1.96,17,12,-1.53
+spot_dc12_t12_1130,other shadow book,11:30-12:00,24,17,0.06,24,15,-0.58,9,6,-0.77
+spot_dc12_t12_1130,other shadow book,12:00-12:30,28,18,0.81,21,17,-2.3,8,5,-1.19
+spot_dc12_t12_1130,other shadow book,12:30-13:00,24,15,0.34,27,19,-0.3,12,7,0.63
+spot_dc12_t12_1130,other shadow book,13:00-13:30,27,15,1.55,22,14,0.61,8,7,-1.86
+spot_dc12_t12_1130,other shadow book,13:30-14:00,33,27,0.12,17,11,0.56,9,6,0.28
+spot_dc12_t12_1130,other shadow book,14:00-14:30,26,17,0.81,27,20,-0.83,14,12,-1.26
+spot_dc12_t12_1130,other shadow book,14:30-15:00,16,10,-0.87,18,15,-1.9,7,7,-2.68
+spot_dc12_t12_1130,other shadow book,15:00-15:30,12,7,1.28,12,7,1.06,6,4,-0.48
+spot_dc12_t12_first,other shadow book,09:15-09:30,13,7,-0.65,13,7,0.11,6,4,-1.57
+spot_dc12_t12_first,other shadow book,09:30-10:00,97,68,-0.29,82,55,-0.71,36,26,-1.13
+spot_dc12_t12_first,other shadow book,10:00-10:30,76,39,0.83,77,46,1.07,44,23,2.09
+spot_dc12_t12_first,other shadow book,10:30-11:00,62,42,-0.48,65,39,-0.15,32,21,-0.81
+spot_dc12_t12_first,other shadow book,11:00-11:30,59,37,-0.59,66,47,-1.14,37,30,-2.24
+spot_dc12_t12_first,other shadow book,11:30-12:00,73,51,-0.72,59,40,0.6,33,26,-1.05
+spot_dc12_t12_first,other shadow book,12:00-12:30,60,36,-0.25,51,31,0.52,27,13,2.32
+spot_dc12_t12_first,other shadow book,12:30-13:00,68,42,0.27,68,42,-0.32,31,17,0.66
+spot_dc12_t12_first,other shadow book,13:00-13:30,63,38,0.94,63,45,-0.18,28,23,-1.39
+spot_dc12_t12_first,other shadow book,13:30-14:00,63,44,-0.38,55,39,-0.7,23,17,-1.86
+spot_dc12_t12_first,other shadow book,14:00-14:30,62,38,1.43,61,35,-0.41,34,24,-2.73
+spot_dc12_t12_first,other shadow book,14:30-15:00,47,28,0.29,50,30,0.07,21,10,1.57
+spot_dc12_t12_first,other shadow book,15:00-15:30,31,20,-0.38,26,18,0.27,16,12,-0.88
+spot_dc12_t12_first_r003,other shadow book,09:15-09:30,12,8,-2.38,12,6,0.27,5,3,-1.33
+spot_dc12_t12_first_r003,other shadow book,09:30-10:00,90,63,-0.22,76,49,-0.41,32,22,-0.62
+spot_dc12_t12_first_r003,other shadow book,10:00-10:30,76,40,0.79,74,45,0.88,42,23,1.61
+spot_dc12_t12_first_r003,other shadow book,10:30-11:00,60,42,-0.5,62,39,-0.35,30,20,-0.83
+spot_dc12_t12_first_r003,other shadow book,11:00-11:30,58,38,-0.92,64,47,-1.3,35,28,-2.19
+spot_dc12_t12_first_r003,other shadow book,11:30-12:00,71,49,-0.69,57,38,0.68,31,24,-1.06
+spot_dc12_t12_first_r003,other shadow book,12:00-12:30,58,35,-0.31,49,30,0.19,28,15,1.56
+spot_dc12_t12_first_r003,other shadow book,12:30-13:00,64,40,0.3,67,43,-0.3,31,18,0.6
+spot_dc12_t12_first_r003,other shadow book,13:00-13:30,61,37,0.81,59,41,0.04,26,21,-1.17
+spot_dc12_t12_first_r003,other shadow book,13:30-14:00,58,40,-0.25,55,39,-1.07,24,18,-2.3
+spot_dc12_t12_first_r003,other shadow book,14:00-14:30,61,36,1.44,58,33,-0.41,32,22,-2.71
+spot_dc12_t12_first_r003,other shadow book,14:30-15:00,46,28,0.03,50,30,-0.06,21,10,1.45
+spot_dc12_t12_first_r003,other shadow book,15:00-15:30,29,20,-0.44,26,18,0.19,16,12,-1.02
+spot_dc12_t12_nolock,other shadow book,09:15-09:30,5,3,-1.08,4,2,1.77,0,0,
+spot_dc12_t12_nolock,other shadow book,09:30-10:00,46,33,0.4,45,28,-0.66,20,15,-1.39
+spot_dc12_t12_nolock,other shadow book,10:00-10:30,34,27,-0.97,44,30,-0.68,22,16,-0.78
+spot_dc12_t12_nolock,other shadow book,10:30-11:00,32,20,-0.09,36,22,-0.12,17,12,-0.87
+spot_dc12_t12_nolock,other shadow book,11:00-11:30,36,20,-0.02,35,26,-1.96,17,12,-1.53
+spot_dc12_t12_nolock,other shadow book,11:30-12:00,34,23,0.42,32,18,2.79,13,8,2.34
+spot_dc12_t12_nolock,other shadow book,12:00-12:30,33,21,0.54,27,23,-2.91,11,8,-2.48
+spot_dc12_t12_nolock,other shadow book,12:30-13:00,29,17,3.29,33,22,0.57,14,7,2.65
+spot_dc12_t12_nolock,other shadow book,13:00-13:30,30,16,1.93,32,23,-0.17,13,12,-3.65
+spot_dc12_t12_nolock,other shadow book,13:30-14:00,42,33,-0.81,26,18,-1.89,13,9,-1.35
+spot_dc12_t12_nolock,other shadow book,14:00-14:30,31,20,1.2,37,28,-0.94,21,18,-1.81
+spot_dc12_t12_nolock,other shadow book,14:30-15:00,18,11,-1.26,18,15,-1.9,7,7,-2.68
+spot_dc12_t12_nolock,other shadow book,15:00-15:30,12,7,1.28,12,7,1.06,6,4,-0.48
+spot_dc12_t12_r002,other shadow book,09:15-09:30,2,0,3.64,1,1,-4.3,0,0,
+spot_dc12_t12_r002,other shadow book,09:30-10:00,3,3,-6.23,10,7,-0.26,4,4,-3.73
+spot_dc12_t12_r002,other shadow book,10:00-10:30,5,3,-0.48,8,7,-3.44,6,6,-4.11
+spot_dc12_t12_r002,other shadow book,10:30-11:00,4,3,-0.16,9,4,1.5,5,3,0.85
+spot_dc12_t12_r002,other shadow book,11:00-11:30,8,4,2.1,10,7,-2.45,4,3,-2.62
+spot_dc12_t12_r002,other shadow book,11:30-12:00,12,7,2.24,8,3,12.98,4,2,9.44
+spot_dc12_t12_r002,other shadow book,12:00-12:30,10,6,-0.19,9,8,-3.55,3,3,-5.91
+spot_dc12_t12_r002,other shadow book,12:30-13:00,6,3,4.91,10,5,4.64,4,1,11.29
+spot_dc12_t12_r002,other shadow book,13:00-13:30,3,1,5.42,11,8,-0.87,5,4,-5.17
+spot_dc12_t12_r002,other shadow book,13:30-14:00,10,7,-3.51,10,7,-4.43,5,3,-2.24
+spot_dc12_t12_r002,other shadow book,14:00-14:30,7,4,3.7,10,6,0.25,7,4,-0.79
+spot_dc12_t12_r002,other shadow book,14:30-15:00,2,1,-4.37,1,1,-4.33,1,1,-4.33
+spot_dc12_t12_r002,other shadow book,15:00-15:30,0,0,,1,0,2.31,1,0,2.31
+spot_dual,other shadow book,09:15-09:30,6,2,-0.02,5,2,2.23,1,0,7.29
+spot_dual,other shadow book,09:30-10:00,13,8,0.39,21,13,-0.5,8,8,-12.6
+spot_dual,other shadow book,10:00-10:30,10,5,-0.7,14,9,-0.82,10,8,-3.55
+spot_dual,other shadow book,10:30-11:00,13,7,6.98,9,5,-1.03,6,4,-2.68
+spot_dual,other shadow book,11:00-11:30,12,5,2.88,13,9,-3.76,5,4,-5.45
+spot_dual,other shadow book,11:30-12:00,11,7,-0.3,11,4,10.4,4,2,9.44
+spot_dual,other shadow book,12:00-12:30,8,5,0.35,8,7,-1.7,4,4,-10.0
+spot_dual,other shadow book,12:30-13:00,12,6,4.56,6,3,4.69,2,0,15.41
+spot_dual,other shadow book,13:00-13:30,6,3,1.28,12,9,-1.17,5,4,-5.17
+spot_dual,other shadow book,13:30-14:00,12,8,-6.18,14,9,-3.48,6,4,-3.85
+spot_dual,other shadow book,14:00-14:30,12,5,5.19,13,8,-1.84,9,5,-1.68
+spot_dual,other shadow book,14:30-15:00,2,1,-4.37,4,3,-1.44,3,2,-1.21
+spot_dual,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+spot_dual_lvl,other shadow book,09:15-09:30,6,1,3.54,5,2,5.72,1,0,15.28
+spot_dual_lvl,other shadow book,09:30-10:00,14,9,-0.4,21,13,-3.01,8,8,-10.63
+spot_dual_lvl,other shadow book,10:00-10:30,10,4,-0.35,15,9,2.38,10,7,-3.32
+spot_dual_lvl,other shadow book,10:30-11:00,14,9,0.22,9,5,-0.78,6,4,-2.58
+spot_dual_lvl,other shadow book,11:00-11:30,11,5,1.61,12,8,-3.24,5,4,-5.05
+spot_dual_lvl,other shadow book,11:30-12:00,11,7,0.91,10,5,6.43,4,2,9.44
+spot_dual_lvl,other shadow book,12:00-12:30,5,3,-0.96,8,6,-3.31,4,4,-10.0
+spot_dual_lvl,other shadow book,12:30-13:00,12,4,5.38,6,2,5.01,2,0,15.41
+spot_dual_lvl,other shadow book,13:00-13:30,7,2,9.69,12,9,0.48,5,4,-5.17
+spot_dual_lvl,other shadow book,13:30-14:00,11,7,-4.65,13,9,-4.64,6,4,-3.79
+spot_dual_lvl,other shadow book,14:00-14:30,12,7,2.02,12,7,-0.59,9,5,-1.68
+spot_dual_lvl,other shadow book,14:30-15:00,2,1,-4.37,4,3,-1.44,3,2,-1.21
+spot_dual_lvl,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+spot_dual_rg,other shadow book,09:15-09:30,6,2,-0.02,5,2,2.23,1,0,7.29
+spot_dual_rg,other shadow book,09:30-10:00,13,8,0.39,21,13,-0.5,8,8,-12.6
+spot_dual_rg,other shadow book,10:00-10:30,10,5,-0.7,14,9,-0.82,10,8,-3.55
+spot_dual_rg,other shadow book,10:30-11:00,13,7,6.98,9,5,-1.03,6,4,-2.68
+spot_dual_rg,other shadow book,11:00-11:30,11,5,1.07,12,8,-3.39,5,4,-5.45
+spot_dual_rg,other shadow book,11:30-12:00,11,7,-0.3,10,3,12.32,4,2,9.44
+spot_dual_rg,other shadow book,12:00-12:30,5,3,-0.96,8,7,-1.7,4,4,-10.0
+spot_dual_rg,other shadow book,12:30-13:00,11,5,5.85,6,3,4.69,2,0,15.41
+spot_dual_rg,other shadow book,13:00-13:30,5,2,5.72,12,9,-1.17,5,4,-5.17
+spot_dual_rg,other shadow book,13:30-14:00,11,7,-5.07,13,9,-4.67,6,4,-3.85
+spot_dual_rg,other shadow book,14:00-14:30,11,5,4.23,12,7,-0.59,9,5,-1.68
+spot_dual_rg,other shadow book,14:30-15:00,2,1,-4.37,4,3,-1.44,3,2,-1.21
+spot_dual_rg,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+spot_ft_prem10,other shadow book,09:15-09:30,12,9,-5.43,14,6,1.43,6,3,-0.28
+spot_ft_prem10,other shadow book,09:30-10:00,58,27,0.73,51,26,0.04,20,11,-0.76
+spot_ft_prem10,other shadow book,10:00-10:30,54,23,1.74,67,32,0.63,43,17,2.48
+spot_ft_prem10,other shadow book,10:30-11:00,45,24,-0.66,42,23,-0.76,24,15,-2.4
+spot_ft_prem10,other shadow book,11:00-11:30,39,15,2.79,42,24,-1.34,14,9,-2.71
+spot_ft_prem10,other shadow book,11:30-12:00,46,20,1.48,32,10,4.22,16,7,1.78
+spot_ft_prem10,other shadow book,12:00-12:30,46,20,1.39,45,21,0.87,29,11,2.59
+spot_ft_prem10,other shadow book,12:30-13:00,45,21,0.88,48,24,0.2,22,8,3.06
+spot_ft_prem10,other shadow book,13:00-13:30,53,21,2.62,38,18,1.6,16,8,1.57
+spot_ft_prem10,other shadow book,13:30-14:00,58,28,0.52,44,24,-0.67,14,9,-2.73
+spot_ft_prem10,other shadow book,14:00-14:30,45,21,1.33,60,35,-1.52,29,19,-3.06
+spot_ft_prem10,other shadow book,14:30-15:00,39,17,1.36,40,23,-1.07,21,11,0.5
+spot_ft_prem10,other shadow book,15:00-15:30,12,6,-0.82,14,12,-4.76,7,7,-8.1
+spot_orb45,Opening-range family,09:15-09:30,0,0,,0,0,,0,0,
+spot_orb45,Opening-range family,09:30-10:00,0,0,,0,0,,0,0,
+spot_orb45,Opening-range family,10:00-10:30,12,3,5.74,11,3,13.89,6,3,12.66
+spot_orb45,Opening-range family,10:30-11:00,3,2,-11.41,4,1,7.11,2,1,-3.59
+spot_orb45,Opening-range family,11:00-11:30,1,0,38.94,1,0,7.94,1,0,7.94
+spot_orb45,Opening-range family,11:30-12:00,0,0,,0,0,,0,0,
+spot_orb45,Opening-range family,12:00-12:30,0,0,,1,0,15.85,1,0,15.85
+spot_orb45,Opening-range family,12:30-13:00,3,0,21.93,1,0,8.39,0,0,
+spot_orb45,Opening-range family,13:00-13:30,1,1,-20.13,1,1,-20.21,0,0,
+spot_orb45,Opening-range family,13:30-14:00,0,0,,0,0,,0,0,
+spot_orb45,Opening-range family,14:00-14:30,2,1,-5.45,0,0,,0,0,
+spot_orb45,Opening-range family,14:30-15:00,0,0,,0,0,,0,0,
+spot_orb45,Opening-range family,15:00-15:30,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,09:15-09:30,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,09:30-10:00,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,10:00-10:30,2,0,15.8,3,1,29.85,2,1,36.21
+spot_orb45_r002,Opening-range family,10:30-11:00,1,0,5.83,1,0,11.72,0,0,
+spot_orb45_r002,Opening-range family,11:00-11:30,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,11:30-12:00,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,12:00-12:30,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,12:30-13:00,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,13:00-13:30,1,1,-20.13,1,1,-20.21,0,0,
+spot_orb45_r002,Opening-range family,13:30-14:00,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,14:00-14:30,1,0,9.57,0,0,,0,0,
+spot_orb45_r002,Opening-range family,14:30-15:00,0,0,,0,0,,0,0,
+spot_orb45_r002,Opening-range family,15:00-15:30,0,0,,0,0,,0,0,
+spot_orb45_r003,Opening-range family,09:15-09:30,0,0,,0,0,,0,0,
+spot_orb45_r003,Opening-range family,09:30-10:00,0,0,,0,0,,0,0,
+spot_orb45_r003,Opening-range family,10:00-10:30,11,3,4.46,11,3,13.89,6,3,12.66
+spot_orb45_r003,Opening-range family,10:30-11:00,2,1,-7.07,3,1,5.58,2,1,-3.59
+spot_orb45_r003,Opening-range family,11:00-11:30,1,0,38.94,1,0,7.94,1,0,7.94
+spot_orb45_r003,Opening-range family,11:30-12:00,0,0,,0,0,,0,0,
+spot_orb45_r003,Opening-range family,12:00-12:30,0,0,,1,0,15.85,1,0,15.85
+spot_orb45_r003,Opening-range family,12:30-13:00,3,0,21.93,1,0,8.39,0,0,
+spot_orb45_r003,Opening-range family,13:00-13:30,1,1,-20.13,1,1,-20.21,0,0,
+spot_orb45_r003,Opening-range family,13:30-14:00,0,0,,0,0,,0,0,
+spot_orb45_r003,Opening-range family,14:00-14:30,2,1,-5.45,0,0,,0,0,
+spot_orb45_r003,Opening-range family,14:30-15:00,0,0,,0,0,,0,0,
+spot_orb45_r003,Opening-range family,15:00-15:30,0,0,,0,0,,0,0,
+spot_orb45_r005,Opening-range family,09:15-09:30,0,0,,0,0,,0,0,
+spot_orb45_r005,Opening-range family,09:30-10:00,0,0,,0,0,,0,0,
+spot_orb45_r005,Opening-range family,10:00-10:30,12,3,5.74,11,3,13.89,6,3,12.66
+spot_orb45_r005,Opening-range family,10:30-11:00,3,2,-11.41,4,1,7.11,2,1,-3.59
+spot_orb45_r005,Opening-range family,11:00-11:30,1,0,38.94,1,0,7.94,1,0,7.94
+spot_orb45_r005,Opening-range family,11:30-12:00,0,0,,0,0,,0,0,
+spot_orb45_r005,Opening-range family,12:00-12:30,0,0,,1,0,15.85,1,0,15.85
+spot_orb45_r005,Opening-range family,12:30-13:00,3,0,21.93,1,0,8.39,0,0,
+spot_orb45_r005,Opening-range family,13:00-13:30,1,1,-20.13,1,1,-20.21,0,0,
+spot_orb45_r005,Opening-range family,13:30-14:00,0,0,,0,0,,0,0,
+spot_orb45_r005,Opening-range family,14:00-14:30,2,1,-5.45,0,0,,0,0,
+spot_orb45_r005,Opening-range family,14:30-15:00,0,0,,0,0,,0,0,
+spot_orb45_r005,Opening-range family,15:00-15:30,0,0,,0,0,,0,0,
+spot_pb45,other shadow book,09:15-09:30,4,2,-1.86,5,1,5.43,1,0,7.29
+spot_pb45,other shadow book,09:30-10:00,10,5,2.37,11,6,-0.71,4,4,-21.47
+spot_pb45,other shadow book,10:00-10:30,7,3,-2.73,6,2,2.66,4,2,-2.7
+spot_pb45,other shadow book,10:30-11:00,11,5,5.24,2,1,-5.74,1,1,-20.35
+spot_pb45,other shadow book,11:00-11:30,4,1,4.42,8,5,-4.2,3,2,-6.31
+spot_pb45,other shadow book,11:30-12:00,2,2,-38.67,3,1,3.51,0,0,
+spot_pb45,other shadow book,12:00-12:30,4,2,5.39,2,1,8.31,1,1,-22.26
+spot_pb45,other shadow book,12:30-13:00,8,5,-1.86,3,1,6.16,2,1,-2.26
+spot_pb45,other shadow book,13:00-13:30,3,2,-2.85,5,2,-1.69,3,1,-2.14
+spot_pb45,other shadow book,13:30-14:00,5,2,-4.05,6,3,-9.85,2,1,-1.53
+spot_pb45,other shadow book,14:00-14:30,8,3,-3.79,5,2,-0.32,3,1,2.52
+spot_pb45,other shadow book,14:30-15:00,1,0,2.9,3,2,-0.47,2,1,0.34
+spot_pb45,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+spot_pb45_r002,other shadow book,09:15-09:30,0,0,,1,0,11.73,0,0,
+spot_pb45_r002,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+spot_pb45_r002,other shadow book,10:00-10:30,2,1,-7.26,0,0,,0,0,
+spot_pb45_r002,other shadow book,10:30-11:00,2,1,-16.9,1,0,8.88,0,0,
+spot_pb45_r002,other shadow book,11:00-11:30,0,0,,4,2,-2.16,2,1,-1.09
+spot_pb45_r002,other shadow book,11:30-12:00,1,1,-62.09,0,0,,0,0,
+spot_pb45_r002,other shadow book,12:00-12:30,1,0,13.95,0,0,,0,0,
+spot_pb45_r002,other shadow book,12:30-13:00,1,1,-36.79,3,1,6.16,2,1,-2.26
+spot_pb45_r002,other shadow book,13:00-13:30,0,0,,3,1,-2.14,3,1,-2.14
+spot_pb45_r002,other shadow book,13:30-14:00,2,0,10.48,1,1,-63.48,0,0,
+spot_pb45_r002,other shadow book,14:00-14:30,1,1,-68.92,2,0,12.4,1,0,17.13
+spot_pb45_r002,other shadow book,14:30-15:00,1,0,2.9,0,0,,0,0,
+spot_pb45_r002,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+sq_expand,other shadow book,09:15-09:30,0,0,,0,0,,0,0,
+sq_expand,other shadow book,09:30-10:00,0,0,,0,0,,0,0,
+sq_expand,other shadow book,10:00-10:30,3,2,-2.05,8,5,2.28,3,2,8.76
+sq_expand,other shadow book,10:30-11:00,6,6,-9.69,9,4,2.28,4,2,3.83
+sq_expand,other shadow book,11:00-11:30,5,4,-7.85,7,4,0.15,4,3,-6.02
+sq_expand,other shadow book,11:30-12:00,7,5,-1.99,3,0,39.01,1,0,81.62
+sq_expand,other shadow book,12:00-12:30,2,1,18.97,5,4,-0.91,2,1,11.06
+sq_expand,other shadow book,12:30-13:00,5,4,4.93,2,1,-6.79,1,0,1.64
+sq_expand,other shadow book,13:00-13:30,2,0,25.39,5,3,1.11,2,2,-14.47
+sq_expand,other shadow book,13:30-14:00,5,4,-1.5,5,2,2.8,3,1,7.92
+sq_expand,other shadow book,14:00-14:30,3,2,-0.45,0,0,,0,0,
+sq_expand,other shadow book,14:30-15:00,0,0,,0,0,,0,0,
+sq_expand,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+st15_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,20.78,1,0,48.81
+st15_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+st15_c20_9y,Leader family,10:00-10:30,9,5,1.66,15,10,1.75,7,3,10.27
+st15_c20_9y,Leader family,10:30-11:00,10,5,1.38,9,6,-3.81,4,2,-3.66
+st15_c20_9y,Leader family,11:00-11:30,9,4,9.24,8,5,-3.1,3,2,-10.06
+st15_c20_9y,Leader family,11:30-12:00,7,3,7.09,9,4,8.35,5,3,6.38
+st15_c20_9y,Leader family,12:00-12:30,8,3,4.88,10,6,0.36,6,4,3.76
+st15_c20_9y,Leader family,12:30-13:00,9,1,15.05,10,4,5.52,4,1,13.66
+st15_c20_9y,Leader family,13:00-13:30,8,3,11.96,10,3,9.32,6,2,0.31
+st15_c20_9y,Leader family,13:30-14:00,7,3,4.21,10,5,3.11,5,2,5.73
+st15_c20_9y,Leader family,14:00-14:30,9,6,5.25,11,7,-5.17,7,5,-8.59
+st15_c20_9y,Leader family,14:30-15:00,5,2,15.96,4,4,-7.95,2,2,-5.65
+st15_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+straddle_spike,other shadow book,09:15-09:30,1,1,-0.85,0,0,,0,0,
+straddle_spike,other shadow book,09:30-10:00,1,1,-8.18,3,1,-2.94,2,1,-6.35
+straddle_spike,other shadow book,10:00-10:30,5,3,-0.54,9,6,3.38,6,4,7.93
+straddle_spike,other shadow book,10:30-11:00,4,1,5.85,0,0,,0,0,
+straddle_spike,other shadow book,11:00-11:30,3,3,-12.79,6,2,0.34,1,0,5.5
+straddle_spike,other shadow book,11:30-12:00,5,4,-4.4,5,2,5.53,2,1,7.35
+straddle_spike,other shadow book,12:00-12:30,8,6,-3.02,9,7,1.91,6,4,5.94
+straddle_spike,other shadow book,12:30-13:00,5,2,15.22,3,0,19.02,2,0,8.69
+straddle_spike,other shadow book,13:00-13:30,7,6,-10.81,5,3,-3.42,4,3,-7.34
+straddle_spike,other shadow book,13:30-14:00,7,7,-9.88,4,2,0.03,2,1,-8.21
+straddle_spike,other shadow book,14:00-14:30,6,4,-4.16,4,4,-17.36,3,3,-21.13
+straddle_spike,other shadow book,14:30-15:00,2,0,7.1,3,0,11.55,3,0,11.55
+straddle_spike,other shadow book,15:00-15:30,1,0,5.47,0,0,,0,0,
+t28_all,t28 family,09:15-09:30,4,2,-0.46,4,2,2.78,0,0,
+t28_all,t28 family,09:30-10:00,33,23,-1.91,37,22,0.47,17,12,-0.53
+t28_all,t28 family,10:00-10:30,35,18,0.93,28,21,-1.31,18,13,-2.57
+t28_all,t28 family,10:30-11:00,26,19,-0.83,25,15,0.07,12,8,-1.02
+t28_all,t28 family,11:00-11:30,23,11,3.59,24,17,-2.37,9,8,-4.54
+t28_all,t28 family,11:30-12:00,23,11,3.7,22,11,3.71,10,5,5.82
+t28_all,t28 family,12:00-12:30,16,7,2.93,35,23,0.15,19,14,-0.53
+t28_all,t28 family,12:30-13:00,24,12,3.35,23,12,1.44,7,3,5.09
+t28_all,t28 family,13:00-13:30,13,5,3.9,33,23,0.92,12,9,-1.58
+t28_all,t28 family,13:30-14:00,23,11,1.52,22,13,-0.53,12,7,-0.03
+t28_all,t28 family,14:00-14:30,26,17,0.99,31,22,-1.36,18,15,-3.93
+t28_all,t28 family,14:30-15:00,7,5,-3.08,7,5,-0.84,5,3,0.78
+t28_all,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_bidpile,t28 family,09:15-09:30,5,1,4.58,5,2,5.98,1,0,15.28
+t28_bidpile,t28 family,09:30-10:00,13,9,1.15,16,10,-1.29,6,6,-6.49
+t28_bidpile,t28 family,10:00-10:30,9,4,-0.43,15,11,0.02,10,9,-6.65
+t28_bidpile,t28 family,10:30-11:00,13,8,2.02,9,5,0.45,6,4,-0.73
+t28_bidpile,t28 family,11:00-11:30,8,3,3.54,12,8,-2.23,5,4,-2.38
+t28_bidpile,t28 family,11:30-12:00,10,7,0.71,10,6,4.72,4,2,10.91
+t28_bidpile,t28 family,12:00-12:30,5,2,3.11,8,5,-0.49,3,3,-6.7
+t28_bidpile,t28 family,12:30-13:00,11,3,6.45,6,2,3.46,1,0,24.55
+t28_bidpile,t28 family,13:00-13:30,9,3,6.53,12,8,5.34,4,3,-3.03
+t28_bidpile,t28 family,13:30-14:00,6,3,0.1,14,10,-3.03,6,4,-1.54
+t28_bidpile,t28 family,14:00-14:30,12,7,3.54,13,8,-1.72,9,6,-4.04
+t28_bidpile,t28 family,14:30-15:00,5,2,0.47,3,2,-1.8,2,1,-1.64
+t28_bidpile,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_cheap,t28 family,09:15-09:30,5,1,4.58,4,1,8.55,1,0,15.28
+t28_cheap,t28 family,09:30-10:00,12,8,1.56,18,11,-0.73,7,7,-5.59
+t28_cheap,t28 family,10:00-10:30,9,3,2.1,13,9,0.21,9,8,-7.69
+t28_cheap,t28 family,10:30-11:00,12,8,1.6,9,6,-0.13,6,4,-1.22
+t28_cheap,t28 family,11:00-11:30,10,6,1.68,8,5,-1.04,3,2,1.35
+t28_cheap,t28 family,11:30-12:00,6,5,-2.3,7,4,3.41,2,1,9.64
+t28_cheap,t28 family,12:00-12:30,6,3,2.07,11,6,3.59,6,4,3.88
+t28_cheap,t28 family,12:30-13:00,9,3,7.2,5,1,6.06,1,0,24.55
+t28_cheap,t28 family,13:00-13:30,8,2,8.6,8,6,-2.3,4,3,-3.03
+t28_cheap,t28 family,13:30-14:00,5,2,1.84,10,7,-3.39,4,3,-3.85
+t28_cheap,t28 family,14:00-14:30,9,5,1.22,9,6,-4.03,7,5,-4.53
+t28_cheap,t28 family,14:30-15:00,4,2,-1.65,2,1,-1.64,2,1,-1.64
+t28_cheap,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_cheapK,t28 family,09:15-09:30,5,2,4.42,5,2,5.78,1,0,15.28
+t28_cheapK,t28 family,09:30-10:00,12,8,1.46,18,11,-0.79,7,7,-6.17
+t28_cheapK,t28 family,10:00-10:30,11,4,1.33,12,7,0.97,8,7,-7.63
+t28_cheapK,t28 family,10:30-11:00,13,8,1.99,9,5,0.2,6,4,-0.72
+t28_cheapK,t28 family,11:00-11:30,10,4,4.7,11,7,-1.26,5,4,-2.25
+t28_cheapK,t28 family,11:30-12:00,10,7,2.26,10,6,4.0,4,2,7.62
+t28_cheapK,t28 family,12:00-12:30,6,1,2.88,11,6,4.22,6,4,5.16
+t28_cheapK,t28 family,12:30-13:00,10,2,6.2,6,2,4.56,1,0,29.86
+t28_cheapK,t28 family,13:00-13:30,9,3,7.32,10,7,2.07,4,3,-2.91
+t28_cheapK,t28 family,13:30-14:00,6,3,0.67,12,8,-2.27,6,4,-0.67
+t28_cheapK,t28 family,14:00-14:30,12,8,0.22,12,6,-1.61,9,5,-4.06
+t28_cheapK,t28 family,14:30-15:00,4,2,-1.25,3,2,-1.8,2,1,-1.64
+t28_cheapK,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_core,t28 family,09:15-09:30,2,0,3.57,1,1,-4.3,0,0,
+t28_core,t28 family,09:30-10:00,7,6,-5.56,11,7,-0.33,5,5,-3.92
+t28_core,t28 family,10:00-10:30,9,4,0.33,13,10,-0.5,10,9,-6.78
+t28_core,t28 family,10:30-11:00,10,5,7.49,9,5,0.29,6,4,-0.98
+t28_core,t28 family,11:00-11:30,10,3,6.56,11,7,-1.4,5,4,-2.45
+t28_core,t28 family,11:30-12:00,10,7,0.72,10,6,4.71,4,2,10.91
+t28_core,t28 family,12:00-12:30,5,2,3.92,11,6,3.83,6,4,3.94
+t28_core,t28 family,12:30-13:00,10,4,6.41,6,2,3.5,1,0,24.55
+t28_core,t28 family,13:00-13:30,6,2,4.64,12,8,5.47,4,3,-3.03
+t28_core,t28 family,13:30-14:00,8,4,-0.75,13,10,-4.02,6,4,-1.17
+t28_core,t28 family,14:00-14:30,11,7,3.8,13,8,-1.63,9,6,-3.98
+t28_core,t28 family,14:30-15:00,4,2,-3.55,3,2,-1.23,2,1,-0.65
+t28_core,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_core_fill,t28 family,09:15-09:30,4,2,-1.8,4,2,1.96,0,0,
+t28_core_fill,t28 family,09:30-10:00,32,22,-1.87,36,21,0.45,17,12,-0.64
+t28_core_fill,t28 family,10:00-10:30,35,18,0.74,28,21,-1.36,18,13,-2.65
+t28_core_fill,t28 family,10:30-11:00,26,18,-0.44,25,14,0.38,12,7,0.16
+t28_core_fill,t28 family,11:00-11:30,22,9,4.76,23,16,-2.21,9,8,-4.54
+t28_core_fill,t28 family,11:30-12:00,22,10,3.04,23,10,4.59,10,4,7.08
+t28_core_fill,t28 family,12:00-12:30,16,7,2.8,26,14,1.6,16,10,1.53
+t28_core_fill,t28 family,12:30-13:00,24,12,3.39,24,12,1.57,8,4,3.42
+t28_core_fill,t28 family,13:00-13:30,13,5,3.43,30,20,1.65,13,8,0.03
+t28_core_fill,t28 family,13:30-14:00,23,11,1.33,18,11,-1.28,8,5,-1.48
+t28_core_fill,t28 family,14:00-14:30,24,17,-0.26,31,20,-1.22,18,13,-3.33
+t28_core_fill,t28 family,14:30-15:00,7,5,-2.89,7,5,-2.22,6,4,-2.19
+t28_core_fill,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_d46,t28 family,09:15-09:30,6,1,6.54,5,3,2.14,1,1,-9.44
+t28_d46,t28 family,09:30-10:00,14,9,-1.64,18,11,-1.11,7,7,-5.68
+t28_d46,t28 family,10:00-10:30,10,4,1.68,14,10,0.81,10,9,-6.78
+t28_d46,t28 family,10:30-11:00,15,10,1.68,9,5,0.29,6,4,-0.98
+t28_d46,t28 family,11:00-11:30,12,5,3.81,12,8,-2.16,5,4,-2.45
+t28_d46,t28 family,11:30-12:00,10,7,0.72,10,6,4.71,4,2,10.91
+t28_d46,t28 family,12:00-12:30,5,2,3.92,11,6,3.83,6,4,3.94
+t28_d46,t28 family,12:30-13:00,11,4,5.99,6,2,3.5,1,0,24.55
+t28_d46,t28 family,13:00-13:30,9,3,6.81,12,8,5.47,4,3,-3.03
+t28_d46,t28 family,13:30-14:00,7,4,-1.31,15,10,-1.71,6,4,-1.17
+t28_d46,t28 family,14:00-14:30,13,9,1.69,13,8,-1.63,9,6,-3.98
+t28_d46,t28 family,14:30-15:00,4,2,-3.55,3,2,-1.23,2,1,-0.65
+t28_d46,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_d46_fill,t28 family,09:15-09:30,8,3,3.11,7,4,1.78,1,1,-9.44
+t28_d46_fill,t28 family,09:30-10:00,37,23,-0.98,33,19,0.0,16,12,-1.61
+t28_d46_fill,t28 family,10:00-10:30,31,14,1.88,28,20,-1.83,18,13,-2.65
+t28_d46_fill,t28 family,10:30-11:00,29,21,-1.51,27,14,1.12,12,7,0.16
+t28_d46_fill,t28 family,11:00-11:30,26,13,2.73,24,18,-3.33,9,8,-4.54
+t28_d46_fill,t28 family,11:30-12:00,20,9,3.22,23,12,3.36,10,4,7.08
+t28_d46_fill,t28 family,12:00-12:30,16,8,1.77,26,14,1.6,16,10,1.53
+t28_d46_fill,t28 family,12:30-13:00,24,10,4.26,24,12,1.56,8,4,3.42
+t28_d46_fill,t28 family,13:00-13:30,17,6,5.18,32,22,1.23,13,8,0.03
+t28_d46_fill,t28 family,13:30-14:00,16,8,0.94,20,11,0.18,8,5,-1.48
+t28_d46_fill,t28 family,14:00-14:30,27,20,-1.22,29,18,-0.81,18,13,-3.33
+t28_d46_fill,t28 family,14:30-15:00,6,4,-2.24,7,5,-2.22,6,4,-2.19
+t28_d46_fill,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_dur20,t28 family,09:15-09:30,2,0,3.57,1,1,-4.3,0,0,
+t28_dur20,t28 family,09:30-10:00,8,6,1.94,11,7,0.42,5,5,-3.84
+t28_dur20,t28 family,10:00-10:30,9,4,0.01,13,10,-0.83,10,9,-6.65
+t28_dur20,t28 family,10:30-11:00,10,5,6.43,9,5,0.45,6,4,-0.73
+t28_dur20,t28 family,11:00-11:30,11,5,3.11,11,7,-1.49,5,4,-2.38
+t28_dur20,t28 family,11:30-12:00,10,7,0.71,10,6,4.72,4,2,10.91
+t28_dur20,t28 family,12:00-12:30,5,2,3.11,11,6,3.59,6,4,3.88
+t28_dur20,t28 family,12:30-13:00,10,3,6.93,6,2,3.46,1,0,24.55
+t28_dur20,t28 family,13:00-13:30,6,2,5.31,12,8,5.34,4,3,-3.03
+t28_dur20,t28 family,13:30-14:00,7,3,0.64,13,10,-4.17,6,4,-1.54
+t28_dur20,t28 family,14:00-14:30,11,6,4.67,13,8,-1.72,9,6,-4.04
+t28_dur20,t28 family,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+t28_dur20,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_fill,t28 family,09:15-09:30,8,2,4.37,7,4,1.43,1,1,-0.11
+t28_fill,t28 family,09:30-10:00,35,23,-0.85,38,21,0.68,19,13,-1.28
+t28_fill,t28 family,10:00-10:30,29,13,1.73,26,20,-2.41,16,13,-4.2
+t28_fill,t28 family,10:30-11:00,27,20,-1.32,26,13,1.44,12,6,1.56
+t28_fill,t28 family,11:00-11:30,28,14,1.34,25,18,-2.72,10,8,-3.9
+t28_fill,t28 family,11:30-12:00,24,13,1.61,24,12,3.1,11,7,3.24
+t28_fill,t28 family,12:00-12:30,15,7,2.97,27,15,1.94,14,7,3.94
+t28_fill,t28 family,12:30-13:00,22,8,1.46,23,14,0.31,7,5,2.56
+t28_fill,t28 family,13:00-13:30,19,10,1.6,32,18,2.6,12,6,0.86
+t28_fill,t28 family,13:30-14:00,17,9,0.48,19,11,-0.58,9,6,-1.96
+t28_fill,t28 family,14:00-14:30,24,10,4.26,30,20,-1.0,18,14,-3.69
+t28_fill,t28 family,14:30-15:00,6,3,-1.92,8,6,-4.27,4,3,-5.12
+t28_fill,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_fwd,t28 family,09:15-09:30,6,3,3.03,2,1,-5.03,1,1,-10.12
+t28_fwd,t28 family,09:30-10:00,14,10,-2.29,22,18,-3.93,9,7,-5.06
+t28_fwd,t28 family,10:00-10:30,10,4,1.08,14,11,-4.24,9,8,-5.44
+t28_fwd,t28 family,10:30-11:00,17,9,0.39,12,5,1.35,7,3,2.17
+t28_fwd,t28 family,11:00-11:30,14,10,-0.14,15,8,1.76,7,4,-0.15
+t28_fwd,t28 family,11:30-12:00,10,6,1.81,12,6,3.0,4,3,1.97
+t28_fwd,t28 family,12:00-12:30,8,4,0.97,14,7,-0.84,6,1,0.63
+t28_fwd,t28 family,12:30-13:00,11,5,-1.22,10,6,-1.34,4,3,0.1
+t28_fwd,t28 family,13:00-13:30,12,5,1.4,10,7,-2.87,6,5,-4.99
+t28_fwd,t28 family,13:30-14:00,11,5,1.93,14,5,3.32,8,4,-0.7
+t28_fwd,t28 family,14:00-14:30,15,8,-1.79,12,7,0.14,8,6,-3.0
+t28_fwd,t28 family,14:30-15:00,7,2,3.66,7,5,-2.88,3,2,-6.66
+t28_fwd,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_gap,t28 family,09:15-09:30,5,1,4.58,5,2,5.98,1,0,15.28
+t28_gap,t28 family,09:30-10:00,13,9,1.15,18,11,-0.73,7,7,-5.59
+t28_gap,t28 family,10:00-10:30,11,4,1.13,14,10,0.39,10,9,-6.65
+t28_gap,t28 family,10:30-11:00,13,8,2.02,9,5,0.45,6,4,-0.73
+t28_gap,t28 family,11:00-11:30,10,4,4.34,12,8,-2.23,5,4,-2.38
+t28_gap,t28 family,11:30-12:00,10,7,0.71,10,6,4.72,4,2,10.91
+t28_gap,t28 family,12:00-12:30,5,2,3.11,11,6,3.59,6,4,3.88
+t28_gap,t28 family,12:30-13:00,11,3,6.45,6,2,3.46,1,0,24.55
+t28_gap,t28 family,13:00-13:30,9,3,6.53,12,8,5.34,4,3,-3.03
+t28_gap,t28 family,13:30-14:00,6,3,0.1,14,10,-3.03,6,4,-1.54
+t28_gap,t28 family,14:00-14:30,13,8,2.58,13,8,-1.72,9,6,-4.04
+t28_gap,t28 family,14:30-15:00,4,2,-1.65,3,2,-1.8,2,1,-1.64
+t28_gap,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_gap_ts,t28 family,09:15-09:30,5,1,4.58,5,2,5.98,1,0,15.28
+t28_gap_ts,t28 family,09:30-10:00,13,9,1.64,18,11,-0.73,7,7,-5.59
+t28_gap_ts,t28 family,10:00-10:30,11,4,2.0,14,10,0.66,10,9,-6.27
+t28_gap_ts,t28 family,10:30-11:00,13,8,2.32,9,5,0.45,6,4,-0.73
+t28_gap_ts,t28 family,11:00-11:30,10,4,4.34,12,8,-2.23,5,4,-2.38
+t28_gap_ts,t28 family,11:30-12:00,10,7,0.71,10,6,4.74,4,2,10.91
+t28_gap_ts,t28 family,12:00-12:30,5,2,3.11,11,6,3.59,6,4,3.88
+t28_gap_ts,t28 family,12:30-13:00,11,4,5.63,6,2,3.46,1,0,24.55
+t28_gap_ts,t28 family,13:00-13:30,9,3,6.85,12,8,5.34,4,3,-3.03
+t28_gap_ts,t28 family,13:30-14:00,6,3,0.1,14,10,-2.43,6,4,-1.54
+t28_gap_ts,t28 family,14:00-14:30,13,8,4.05,13,9,-1.59,9,7,-3.85
+t28_gap_ts,t28 family,14:30-15:00,5,2,0.02,3,2,0.67,2,1,2.06
+t28_gap_ts,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_ivfall,t28 family,09:15-09:30,5,1,4.58,5,2,5.98,1,0,15.28
+t28_ivfall,t28 family,09:30-10:00,5,3,-0.67,14,10,-2.75,5,5,-6.74
+t28_ivfall,t28 family,10:00-10:30,7,2,2.13,9,6,1.12,7,6,-6.59
+t28_ivfall,t28 family,10:30-11:00,12,6,4.32,6,2,2.74,4,2,1.29
+t28_ivfall,t28 family,11:00-11:30,8,4,2.49,9,7,-4.02,5,4,-3.37
+t28_ivfall,t28 family,11:30-12:00,4,2,1.7,7,4,4.1,2,0,25.37
+t28_ivfall,t28 family,12:00-12:30,6,3,2.07,11,6,3.59,6,4,3.88
+t28_ivfall,t28 family,12:30-13:00,10,2,8.09,4,1,5.98,1,0,24.55
+t28_ivfall,t28 family,13:00-13:30,8,3,6.4,11,8,1.98,4,3,-3.03
+t28_ivfall,t28 family,13:30-14:00,3,2,-3.34,9,6,-2.6,3,2,-1.62
+t28_ivfall,t28 family,14:00-14:30,11,7,0.2,12,6,-0.53,8,5,-3.79
+t28_ivfall,t28 family,14:30-15:00,4,2,-1.65,2,2,-6.21,1,1,-10.3
+t28_ivfall,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_mh15,t28 family,09:15-09:30,5,1,4.58,5,2,5.98,1,0,15.28
+t28_mh15,t28 family,09:30-10:00,13,9,-0.48,18,12,-0.75,7,7,-5.59
+t28_mh15,t28 family,10:00-10:30,11,4,2.06,14,10,-2.21,10,9,-6.65
+t28_mh15,t28 family,10:30-11:00,14,7,1.81,10,5,1.12,6,3,2.16
+t28_mh15,t28 family,11:00-11:30,11,3,6.01,12,8,-0.86,5,4,-0.44
+t28_mh15,t28 family,11:30-12:00,10,7,0.71,10,5,6.92,4,2,10.91
+t28_mh15,t28 family,12:00-12:30,5,2,3.58,11,7,2.79,6,4,3.88
+t28_mh15,t28 family,12:30-13:00,11,3,5.65,6,2,4.44,1,0,24.55
+t28_mh15,t28 family,13:00-13:30,10,5,1.54,12,8,4.45,4,3,-3.03
+t28_mh15,t28 family,13:30-14:00,9,5,0.16,15,9,-1.85,6,3,1.18
+t28_mh15,t28 family,14:00-14:30,12,6,3.45,13,9,-1.96,9,7,-3.96
+t28_mh15,t28 family,14:30-15:00,5,2,0.67,3,2,-0.36,2,1,-0.17
+t28_mh15,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_nohigh,t28 family,09:15-09:30,5,1,4.58,4,1,8.55,1,0,15.28
+t28_nohigh,t28 family,09:30-10:00,12,8,1.56,18,11,-0.73,7,7,-5.59
+t28_nohigh,t28 family,10:00-10:30,10,4,0.84,13,9,0.21,9,8,-7.69
+t28_nohigh,t28 family,10:30-11:00,14,9,1.11,9,6,-0.13,6,4,-1.22
+t28_nohigh,t28 family,11:00-11:30,10,6,1.68,10,7,-2.88,4,3,-1.54
+t28_nohigh,t28 family,11:30-12:00,6,5,-2.3,7,4,3.41,2,1,9.64
+t28_nohigh,t28 family,12:00-12:30,6,3,2.07,11,6,3.59,6,4,3.88
+t28_nohigh,t28 family,12:30-13:00,11,3,6.45,6,2,3.46,1,0,24.55
+t28_nohigh,t28 family,13:00-13:30,9,3,6.53,10,6,7.33,4,3,-3.03
+t28_nohigh,t28 family,13:30-14:00,6,3,0.1,11,7,-1.59,5,3,0.2
+t28_nohigh,t28 family,14:00-14:30,12,7,3.55,12,7,-2.91,9,6,-4.04
+t28_nohigh,t28 family,14:30-15:00,4,2,-1.65,4,3,-4.27,2,1,-1.64
+t28_nohigh,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_req,t28 family,09:15-09:30,5,1,4.58,5,2,5.98,1,0,15.28
+t28_req,t28 family,09:30-10:00,13,9,1.15,18,11,-0.73,7,7,-5.59
+t28_req,t28 family,10:00-10:30,10,3,2.29,14,10,0.39,10,9,-6.65
+t28_req,t28 family,10:30-11:00,11,7,2.72,9,5,0.45,6,4,-0.73
+t28_req,t28 family,11:00-11:30,10,4,4.34,10,6,-0.62,4,3,-0.43
+t28_req,t28 family,11:30-12:00,10,7,0.71,10,6,4.72,4,2,10.91
+t28_req,t28 family,12:00-12:30,5,2,3.11,11,6,3.59,6,4,3.88
+t28_req,t28 family,12:30-13:00,9,3,7.2,5,1,6.06,1,0,24.55
+t28_req,t28 family,13:00-13:30,8,2,8.6,9,7,-3.18,4,3,-3.03
+t28_req,t28 family,13:30-14:00,5,2,1.84,12,9,-4.52,5,4,-5.12
+t28_req,t28 family,14:00-14:30,10,6,-0.52,10,7,-2.38,7,5,-4.53
+t28_req,t28 family,14:30-15:00,4,2,-1.65,2,1,-1.64,2,1,-1.64
+t28_req,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_st20,t28 family,09:15-09:30,5,1,3.49,5,2,5.78,1,0,15.28
+t28_st20,t28 family,09:30-10:00,13,9,0.7,17,10,-1.16,6,5,-5.71
+t28_st20,t28 family,10:00-10:30,11,4,3.18,12,8,0.77,8,7,-7.84
+t28_st20,t28 family,10:30-11:00,13,7,2.57,9,4,-0.52,6,4,-3.42
+t28_st20,t28 family,11:00-11:30,10,3,4.13,11,6,0.53,5,4,-3.28
+t28_st20,t28 family,11:30-12:00,11,8,-0.81,10,6,3.03,4,2,7.31
+t28_st20,t28 family,12:00-12:30,5,1,4.38,9,5,4.88,4,3,8.49
+t28_st20,t28 family,12:30-13:00,11,3,6.77,6,2,1.74,1,0,20.95
+t28_st20,t28 family,13:00-13:30,9,3,10.43,10,6,1.7,4,3,-6.83
+t28_st20,t28 family,13:30-14:00,6,3,-1.73,13,7,2.87,5,3,0.19
+t28_st20,t28 family,14:00-14:30,13,8,1.63,12,7,-2.22,9,6,-4.97
+t28_st20,t28 family,14:30-15:00,4,2,0.64,3,2,-1.8,2,1,-1.64
+t28_st20,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_ts,t28 family,09:15-09:30,6,1,5.81,5,2,5.98,1,0,15.28
+t28_ts,t28 family,09:30-10:00,14,9,1.96,18,11,-0.73,7,7,-5.59
+t28_ts,t28 family,10:00-10:30,10,4,1.73,14,10,0.66,10,9,-6.27
+t28_ts,t28 family,10:30-11:00,14,9,2.03,9,5,0.45,6,4,-0.73
+t28_ts,t28 family,11:00-11:30,11,5,3.83,12,8,-2.23,5,4,-2.38
+t28_ts,t28 family,11:30-12:00,10,7,0.71,10,6,4.74,4,2,10.91
+t28_ts,t28 family,12:00-12:30,5,2,3.11,11,6,3.59,6,4,3.88
+t28_ts,t28 family,12:30-13:00,11,4,5.63,6,2,3.46,1,0,24.55
+t28_ts,t28 family,13:00-13:30,9,3,6.85,12,8,5.34,4,3,-3.03
+t28_ts,t28 family,13:30-14:00,6,3,0.1,14,10,-2.43,6,4,-1.54
+t28_ts,t28 family,14:00-14:30,13,8,4.05,13,9,-1.59,9,7,-3.85
+t28_ts,t28 family,14:30-15:00,5,2,0.02,3,2,0.67,2,1,2.06
+t28_ts,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+t28_tt8,t28 family,09:15-09:30,5,1,2.05,5,2,5.03,1,0,15.28
+t28_tt8,t28 family,09:30-10:00,13,9,-2.51,18,10,-0.24,7,7,-5.59
+t28_tt8,t28 family,10:00-10:30,11,4,1.5,14,9,-0.95,10,8,-5.09
+t28_tt8,t28 family,10:30-11:00,14,5,2.04,9,3,2.07,6,2,2.34
+t28_tt8,t28 family,11:00-11:30,11,3,4.43,12,8,-2.18,5,4,-3.74
+t28_tt8,t28 family,11:30-12:00,10,6,2.99,10,5,6.4,4,2,10.91
+t28_tt8,t28 family,12:00-12:30,5,2,3.33,11,6,3.67,6,4,3.88
+t28_tt8,t28 family,12:30-13:00,11,3,2.13,6,2,3.94,1,0,24.55
+t28_tt8,t28 family,13:00-13:30,10,4,1.69,11,7,6.54,4,3,-3.03
+t28_tt8,t28 family,13:30-14:00,7,2,2.31,15,8,0.05,6,3,2.15
+t28_tt8,t28 family,14:00-14:30,13,7,2.66,13,4,1.83,9,4,-1.05
+t28_tt8,t28 family,14:30-15:00,5,2,1.25,3,2,-2.79,2,1,-3.14
+t28_tt8,t28 family,15:00-15:30,0,0,,0,0,,0,0,
+thr_hw,other shadow book,09:15-09:30,7,4,-2.63,6,2,8.03,4,1,5.99
+thr_hw,other shadow book,09:30-10:00,5,3,5.07,6,5,-8.83,4,4,-13.88
+thr_hw,other shadow book,10:00-10:30,5,1,9.4,5,3,-2.31,3,1,3.24
+thr_hw,other shadow book,10:30-11:00,5,3,0.3,4,1,0.55,2,0,6.3
+thr_hw,other shadow book,11:00-11:30,3,2,0.24,3,1,-1.57,2,0,5.24
+thr_hw,other shadow book,11:30-12:00,5,4,-1.55,2,1,-6.61,1,0,1.67
+thr_hw,other shadow book,12:00-12:30,5,4,-4.45,4,0,20.26,3,0,14.54
+thr_hw,other shadow book,12:30-13:00,5,1,21.22,4,3,-7.86,3,2,-6.59
+thr_hw,other shadow book,13:00-13:30,2,1,1.86,3,1,2.49,2,1,-3.16
+thr_hw,other shadow book,13:30-14:00,6,5,-9.53,0,0,,0,0,
+thr_hw,other shadow book,14:00-14:30,5,2,14.47,3,1,-2.01,3,1,-2.01
+thr_hw,other shadow book,14:30-15:00,0,0,,4,3,-6.12,2,1,-4.04
+thr_hw,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+thr_sis,other shadow book,09:15-09:30,6,4,-2.79,6,4,-6.65,4,2,-4.53
+thr_sis,other shadow book,09:30-10:00,5,2,16.65,5,1,5.63,3,1,7.46
+thr_sis,other shadow book,10:00-10:30,6,4,-3.53,5,4,-6.69,3,2,-5.87
+thr_sis,other shadow book,10:30-11:00,5,2,3.1,4,2,-1.05,2,1,-0.35
+thr_sis,other shadow book,11:00-11:30,4,3,-4.2,3,2,-8.53,2,1,-6.34
+thr_sis,other shadow book,11:30-12:00,4,2,15.82,2,0,48.37,1,0,8.34
+thr_sis,other shadow book,12:00-12:30,5,3,-4.43,2,1,3.59,2,1,3.59
+thr_sis,other shadow book,12:30-13:00,4,2,11.46,5,3,-5.93,4,2,-4.12
+thr_sis,other shadow book,13:00-13:30,3,0,23.79,3,1,-0.79,2,0,5.28
+thr_sis,other shadow book,13:30-14:00,4,2,4.0,1,1,-15.37,0,0,
+thr_sis,other shadow book,14:00-14:30,4,3,11.23,5,3,0.11,3,1,9.78
+thr_sis,other shadow book,14:30-15:00,3,1,3.89,3,1,0.46,2,1,-4.52
+thr_sis,other shadow book,15:00-15:30,0,0,,0,0,,0,0,
+tp_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,26.89,1,0,67.14
+tp_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+tp_c20_9y,Leader family,10:00-10:30,9,5,0.05,15,11,-0.91,7,4,4.56
+tp_c20_9y,Leader family,10:30-11:00,9,4,1.79,8,5,-2.98,3,1,-1.39
+tp_c20_9y,Leader family,11:00-11:30,9,4,8.31,8,5,-3.1,3,2,-10.06
+tp_c20_9y,Leader family,11:30-12:00,7,3,8.41,9,5,15.06,5,3,19.57
+tp_c20_9y,Leader family,12:00-12:30,8,3,4.54,12,7,-0.82,8,5,-0.29
+tp_c20_9y,Leader family,12:30-13:00,8,3,15.91,9,4,2.51,4,1,11.92
+tp_c20_9y,Leader family,13:00-13:30,8,2,17.39,10,4,8.25,5,2,0.9
+tp_c20_9y,Leader family,13:30-14:00,5,2,6.0,9,4,4.86,4,1,7.48
+tp_c20_9y,Leader family,14:00-14:30,9,6,6.51,9,6,-5.45,6,4,-7.9
+tp_c20_9y,Leader family,14:30-15:00,3,1,19.26,4,4,-10.82,2,2,-11.39
+tp_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,
+ts_c20_9y,Leader family,09:15-09:30,3,1,-3.11,3,1,26.89,1,0,67.14
+ts_c20_9y,Leader family,09:30-10:00,12,6,14.86,8,3,6.72,4,1,2.94
+ts_c20_9y,Leader family,10:00-10:30,9,5,1.66,15,10,-0.51,7,3,5.42
+ts_c20_9y,Leader family,10:30-11:00,10,5,1.38,9,6,-3.81,4,2,-3.66
+ts_c20_9y,Leader family,11:00-11:30,9,4,9.24,8,5,-3.1,3,2,-10.06
+ts_c20_9y,Leader family,11:30-12:00,7,3,7.45,9,4,9.08,5,3,7.69
+ts_c20_9y,Leader family,12:00-12:30,8,3,4.88,12,7,-1.77,8,5,-0.29
+ts_c20_9y,Leader family,12:30-13:00,9,1,17.23,10,4,5.52,4,1,13.66
+ts_c20_9y,Leader family,13:00-13:30,8,3,16.47,10,3,8.7,6,2,0.31
+ts_c20_9y,Leader family,13:30-14:00,7,3,4.21,10,5,3.11,5,2,5.73
+ts_c20_9y,Leader family,14:00-14:30,9,6,5.25,11,7,-5.17,7,5,-8.59
+ts_c20_9y,Leader family,14:30-15:00,5,2,11.74,4,4,-7.95,2,2,-5.65
+ts_c20_9y,Leader family,15:00-15:30,0,0,,0,0,,0,0,

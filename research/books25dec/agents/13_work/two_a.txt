@@ -1,0 +1,65 @@
+## rec 45 days, skipped 0 []
+  after apex_edge  STOP         46/28d 5m -2.05 random +0.17 diff (-6.31,+1.15) 10m -2.59 random +0.31 diff (-7.24,+0.82) 30m -5.50 random -0.08 diff (-11.65,+1.52)
+  after apex_edge  TARGET       38/26d 5m -0.91 random +0.96 diff (-7.17,+3.23) 10m -3.22 random +1.83 diff (-11.61,+0.85) 30m -2.17 random +4.10 diff (-16.98,+5.20)
+  after apex_edge  TIME         39/21d 5m -0.77 random +0.27 diff (-3.05,+0.82) 10m -0.79 random +0.54 diff (-3.72,+0.86) 30m +1.55 random +1.57 diff (-5.11,+5.09)
+  C1 apex_edge                          36/ 21d own  +3.91 gain -1.67 (-4.73,+1.19) odd -3.76 even +0.42 first half -0.01 second -3.75 | better 15 worse 21 losers->win 4 win->lose 10 | no best 5 -138
+  C2 apex_edge                          46/ 28d own -10.51 gain -0.55 (-1.78,+0.57) odd -1.54 even +0.63 first half -0.78 second -0.23 | better 20 worse 26 losers->win 0 win->lose 0 | no best 5 -50
+  C3 apex_edge                          38/ 26d own +19.49 gain -0.35 (-1.83,+1.35) odd -0.26 even -0.44 first half +0.87 second -1.58 | better 12 worse 26 losers->win 0 win->lose 0 | no best 5 -66
+  after spot_orb45 BOOK         20/19d 5m -0.70 random +0.84 diff (-4.16,+1.03) 10m +1.66 random +1.68 diff (-4.70,+4.94) 30m +1.44 random +5.26 diff (-12.55,+3.88)
+  after spot_orb45 LOCK          7/6d 5m -8.92 random +0.31 diff (-15.41,-1.69) 10m -11.86 random +0.66 diff (-19.11,-6.48) 30m -24.25 random +3.13 diff (-48.75,-4.54)
+  after spot_orb45 STOP         23/21d 5m +3.27 random +1.02 diff (-0.72,+5.71) 10m +4.68 random +2.01 diff (-2.21,+8.18) 30m +8.27 random +4.22 diff (-5.98,+16.35)
+  C2 spot_orb45                         23/ 21d own -10.52 gain +0.15 (-1.86,+2.25) odd +0.68 even -0.26 first half -0.32 second +0.66 | better 12 worse 11 losers->win 0 win->lose 0 | no best 5 -22
+  C5 spot_orb45                         23/ 21d own -10.52 gain +5.99 (-1.43,+14.02) odd +5.27 even +6.54 first half +5.62 second +6.39 | better 11 worse 12 losers->win 10 win->lose 0 | no best 5 -12
+      C5 ends by {'STOP': 12, 'BOOK': 7, 'LOCK': 3, 'TIME': 1}
+  C4 breakout                         1676/ 45d own  -0.57 gain +1.04 (+0.38,+1.77) odd +0.97 even +1.12 first half +1.38 second +0.71 | better 825 worse 847 losers->win 318 win->lose 159 | no best 5 +1158
+  C4 a buy every 15 min               1887/ 45d own  -0.59 gain +0.46 (+0.03,+1.01) odd +0.26 even +0.66 first half +0.37 second +0.53 | better 884 worse 997 losers->win 329 win->lose 170 | no best 5 +245
+## deg 45 days, skipped 0 []
+  after apex_edge  STOP         55/34d 5m -0.54 random +0.32 diff (-3.38,+1.29) 10m -2.50 random +0.59 diff (-6.64,+0.01) 30m -5.56 random +0.82 diff (-10.98,-2.26)
+  after apex_edge  TARGET       36/26d 5m -1.09 random +0.96 diff (-7.47,+3.06) 10m -1.38 random +1.83 diff (-11.43,+3.37) 30m -0.75 random +4.34 diff (-16.51,+6.93)
+  after apex_edge  TIME         38/19d 5m -0.54 random +0.39 diff (-3.65,+1.61) 10m -0.33 random +0.80 diff (-3.83,+1.66) 30m +2.70 random +2.38 diff (-5.10,+5.25)
+  C1 apex_edge                          36/ 19d own  +3.23 gain -0.33 (-3.66,+2.82) odd -2.61 even +1.95 first half +1.86 second -3.39 | better 17 worse 19 losers->win 7 win->lose 10 | no best 5 -92
+  C2 apex_edge                          55/ 34d own -10.51 gain -0.09 (-1.15,+0.97) odd -0.35 even +0.18 first half -0.78 second +0.74 | better 26 worse 29 losers->win 0 win->lose 0 | no best 5 -30
+  C3 apex_edge                          36/ 26d own +19.50 gain +0.99 (-0.80,+3.10) odd +1.21 even +0.74 first half +1.95 second -0.21 | better 16 worse 20 losers->win 0 win->lose 0 | no best 5 -33
+  after spot_orb45 BOOK         21/20d 5m -0.58 random +0.82 diff (-6.94,+4.04) 10m +1.97 random +1.60 diff (-6.75,+8.04) 30m +1.29 random +4.99 diff (-13.16,+5.58)
+  after spot_orb45 STOP         25/23d 5m +3.52 random +0.92 diff (-0.13,+5.64) 10m +5.86 random +1.83 diff (-0.10,+8.51) 30m +1.17 random +4.23 diff (-13.57,+4.85)
+  C2 spot_orb45                         25/ 23d own -10.52 gain +0.74 (-1.03,+2.46) odd +1.13 even +0.37 first half +0.49 second +1.00 | better 15 worse 10 losers->win 0 win->lose 0 | no best 5 -7
+  C5 spot_orb45                         25/ 23d own -10.52 gain +4.59 (-2.01,+12.43) odd +5.59 even +3.67 first half +4.34 second +4.87 | better 11 worse 14 losers->win 10 win->lose 0 | no best 5 -38
+      C5 ends by {'STOP': 14, 'BOOK': 6, 'LOCK': 4, 'TIME': 1}
+  C4 breakout                         1673/ 45d own  +0.26 gain +0.59 (-0.01,+1.21) odd +0.64 even +0.53 first half +1.05 second +0.13 | better 795 worse 877 losers->win 307 win->lose 183 | no best 5 +520
+  C4 a buy every 15 min               1887/ 45d own  -0.21 gain +0.08 (-0.31,+0.47) odd +0.09 even +0.07 first half +0.08 second +0.08 | better 857 worse 1029 losers->win 320 win->lose 176 | no best 5 -430
+## drt 45 days, skipped 0 []
+  after apex_edge  STOP         55/34d 5m -0.63 random +0.31 diff (-3.41,+1.25) 10m -2.17 random +0.59 diff (-6.39,+0.46) 30m -5.97 random +0.83 diff (-11.12,-2.77)
+  after apex_edge  TARGET       36/26d 5m -1.12 random +0.95 diff (-7.57,+2.94) 10m -1.15 random +1.82 diff (-10.98,+3.68) 30m -1.16 random +4.36 diff (-17.06,+5.95)
+  after apex_edge  TIME         38/19d 5m -0.50 random +0.39 diff (-3.71,+1.73) 10m -0.32 random +0.79 diff (-3.76,+1.62) 30m +2.79 random +2.36 diff (-5.05,+5.27)
+  C1 apex_edge                          36/ 19d own  +3.23 gain -0.35 (-3.59,+2.64) odd -2.53 even +1.83 first half +1.76 second -3.31 | better 17 worse 19 losers->win 7 win->lose 10 | no best 5 -93
+  C2 apex_edge                          55/ 34d own -10.51 gain -0.08 (-1.12,+1.01) odd -0.35 even +0.21 first half -0.81 second +0.81 | better 26 worse 29 losers->win 0 win->lose 0 | no best 5 -29
+  C3 apex_edge                          36/ 26d own +19.50 gain +0.74 (-0.74,+2.70) odd +1.01 even +0.45 first half +1.88 second -0.67 | better 12 worse 24 losers->win 0 win->lose 0 | no best 5 -35
+  after spot_orb45 BOOK         21/20d 5m -1.10 random +0.81 diff (-7.50,+3.25) 10m +2.05 random +1.59 diff (-6.75,+8.45) 30m +1.06 random +4.98 diff (-13.75,+5.32)
+  after spot_orb45 STOP         25/23d 5m +3.83 random +0.91 diff (+0.12,+5.83) 10m +5.61 random +1.85 diff (-0.24,+8.39) 30m +1.57 random +4.27 diff (-12.85,+5.21)
+  C2 spot_orb45                         25/ 23d own -10.52 gain +0.76 (-1.10,+2.52) odd +1.24 even +0.32 first half +0.59 second +0.95 | better 15 worse 10 losers->win 0 win->lose 0 | no best 5 -6
+  C5 spot_orb45                         25/ 23d own -10.52 gain +4.58 (-2.03,+12.05) odd +5.50 even +3.73 first half +4.33 second +4.85 | better 11 worse 14 losers->win 10 win->lose 0 | no best 5 -38
+      C5 ends by {'STOP': 14, 'BOOK': 6, 'LOCK': 4, 'TIME': 1}
+  C4 breakout                         1676/ 45d own  -0.57 gain +1.04 (+0.34,+1.77) odd +0.97 even +1.12 first half +1.38 second +0.71 | better 825 worse 847 losers->win 318 win->lose 159 | no best 5 +1158
+  C4 a buy every 15 min               1887/ 45d own  -0.59 gain +0.46 (+0.02,+1.01) odd +0.26 even +0.66 first half +0.37 second +0.53 | better 884 worse 997 losers->win 329 win->lose 170 | no best 5 +245
+## hist 471 days, skipped 1 []
+  after apex_edge  STOP        514/281d 5m -0.64 random +0.09 diff (-1.83,+0.34) 10m -0.16 random +0.17 diff (-1.74,+1.10) 30m -0.35 random +0.47 diff (-3.05,+1.46)
+  after apex_edge  TARGET      202/149d 5m +1.51 random +0.47 diff (-0.55,+2.68) 10m +1.61 random +0.92 diff (-1.30,+2.68) 30m +1.01 random +2.81 diff (-4.19,+1.11)
+  after apex_edge  TIME        234/172d 5m -0.29 random +0.26 diff (-1.23,+0.18) 10m -0.27 random +0.49 diff (-1.75,+0.39) 30m -1.68 random +1.38 diff (-4.61,-0.93)
+  C1 apex_edge                         220/165d own  +3.60 gain -1.46 (-2.65,-0.27) odd -1.90 even -1.02 first half -1.06 second -1.78 | better 89 worse 131 losers->win 18 win->lose 56 | no best 5 -429
+  C2 apex_edge                         514/281d own -10.52 gain -0.23 (-0.62,+0.17) odd -0.34 even -0.11 first half -0.11 second -0.42 | better 242 worse 272 losers->win 0 win->lose 0 | no best 5 -146
+  C3 apex_edge                         202/149d own +19.50 gain +0.86 (+0.04,+1.70) odd +0.62 even +1.14 first half +0.86 second +0.87 | better 96 worse 106 losers->win 0 win->lose 0 | no best 5 +78D:\ApexOptions\research\books25dec\agents\13_work\two_a.py:19: RuntimeWarning: Mean of empty slice
+  print(f"  after {bk:11}{w:11}{len(g):4}/{g.day.nunique()}d",' '.join(f"{a}m {np.nanmean(f[:,k]):+5.2f} random {np.nanmean(c[:,k]):+5.2f} diff ({ci((f-c)[:,k][~np.isnan(f[:,k])],g.day.values[~np.isnan(f[:,k])])[0]:+.2f},{ci((f-c)[:,k][~np.isnan(f[:,k])],g.day.values[~np.isnan(f[:,k])])[1]:+.2f})" for k,a in enumerate((5,10,30))))
+D:\ApexOptions\research\books25dec\agents\13_work\two_a.py:19: RuntimeWarning: Mean of empty slice
+  print(f"  after {bk:11}{w:11}{len(g):4}/{g.day.nunique()}d",' '.join(f"{a}m {np.nanmean(f[:,k]):+5.2f} random {np.nanmean(c[:,k]):+5.2f} diff ({ci((f-c)[:,k][~np.isnan(f[:,k])],g.day.values[~np.isnan(f[:,k])])[0]:+.2f},{ci((f-c)[:,k][~np.isnan(f[:,k])],g.day.values[~np.isnan(f[:,k])])[1]:+.2f})" for k,a in enumerate((5,10,30))))
+D:\ApexOptions\research\books25dec\agents\13_work\two_a.py:19: RuntimeWarning: Mean of empty slice
+  print(f"  after {bk:11}{w:11}{len(g):4}/{g.day.nunique()}d",' '.join(f"{a}m {np.nanmean(f[:,k]):+5.2f} random {np.nanmean(c[:,k]):+5.2f} diff ({ci((f-c)[:,k][~np.isnan(f[:,k])],g.day.values[~np.isnan(f[:,k])])[0]:+.2f},{ci((f-c)[:,k][~np.isnan(f[:,k])],g.day.values[~np.isnan(f[:,k])])[1]:+.2f})" for k,a in enumerate((5,10,30))))
+
+  after spot_orb45 BOOK        128/122d 5m +0.58 random +0.70 diff (-1.65,+1.59) 10m +0.35 random +1.46 diff (-3.01,+1.06) 30m +0.38 random +4.80 diff (-7.34,-1.39)
+  after spot_orb45 LOCK        113/109d 5m +0.54 random +0.63 diff (-1.87,+1.88) 10m +0.27 random +1.29 diff (-3.11,+1.17) 30m -2.00 random +4.44 diff (-9.73,-2.96)
+  after spot_orb45 STOP        320/276d 5m +0.26 random +0.35 diff (-1.14,+1.07) 10m +1.14 random +0.71 diff (-1.16,+2.01) 30m +0.84 random +1.76 diff (-3.12,+1.50)
+  after spot_orb45 TIME          9/9d 5m  +nan random +0.45 diff (+nan,+nan) 10m  +nan random +0.86 diff (+nan,+nan) 30m  +nan random +2.37 diff (+nan,+nan)
+  C2 spot_orb45                        320/276d own -10.52 gain +0.07 (-0.40,+0.55) odd -0.05 even +0.20 first half -0.12 second +0.25 | better 165 worse 155 losers->win 0 win->lose 0 | no best 5 -1
+  C5 spot_orb45                        320/276d own -10.52 gain +0.48 (-1.39,+2.40) odd -1.10 even +2.17 first half +0.41 second +0.54 | better 96 worse 224 losers->win 90 win->lose 0 | no best 5 -128
+      C5 ends by {'STOP': 218, 'BOOK': 50, 'LOCK': 32, 'TIME': 15, 'STOP-RANGE': 5}
+  C4 breakout                        15672/471d own  -0.30 gain -0.06 (-0.24,+0.12) odd -0.11 even -0.01 first half -0.10 second -0.02 | better 7003 worse 8666 losers->win 2376 win->lose 1449 | no best 5 -1912
+  C4 a buy every 15 min              19737/471d own  -0.59 gain -0.00 (-0.13,+0.13) odd -0.02 even +0.01 first half -0.15 second +0.14 | better 9320 worse 10411 losers->win 3244 win->lose 1598 | no best 5 -961

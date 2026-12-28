@@ -1,0 +1,35 @@
+2y orbfade small gap trades 170 lost 106 avg -0.53 | large gap trades 190 lost 97 avg +3.17 | by half (2y) large [np.float64(3.46), np.float64(2.89)]
+2y rev_fbreak small gap trades 181 lost 111 avg -1.48 | large gap trades 230 lost 113 avg +1.30 | by half (2y) large [np.float64(-0.03), np.float64(2.22)]
+2y fade20 small gap trades 288 lost 169 avg +0.05 | large gap trades 362 lost 217 avg +0.37 | by half (2y) large [np.float64(0.22), np.float64(0.52)]
+2y apex_edge small gap trades 444 lost 266 avg +0.15 | large gap trades 474 lost 299 avg -1.22 | by half (2y) large [np.float64(-2.48), np.float64(0.31)]
+2y orb_right small gap trades 243 lost 134 avg +0.79 | large gap trades 294 lost 168 avg +0.50 | by half (2y) large [np.float64(1.86), np.float64(-0.74)]
+2y random small gap trades 1067 lost 658 avg -0.65 | large gap trades 1197 lost 747 avg -1.05 | by half (2y) large [np.float64(-0.72), np.float64(-1.35)]
+2y fade12 small gap trades 3694 lost 2255 avg -0.37 | large gap trades 3948 lost 2448 avg -0.47 | by half (2y) large [np.float64(-0.22), np.float64(-0.71)]
+live 46 orbfade small gap trades 16 lost 7 avg +3.56 | large gap trades 6 lost 3 avg -0.93 | by half (2y) large [np.float64(-0.93)]
+live 46 rev_fbreak small gap trades 18 lost 10 avg +3.04 | large gap trades 9 lost 6 avg -2.26 | by half (2y) large [np.float64(-2.26)]
+live 46 fade20 small gap trades 2 lost 1 avg -4.79 | large gap trades 1 lost 1 avg -10.06 | by half (2y) large [np.float64(-10.06)]
+live 46 fade_switch small gap trades 1069 lost 559 avg -0.55 | large gap trades 1031 lost 546 avg -0.52 | by half (2y) large [np.float64(-0.52)]
+live 46 n02_relax small gap trades 256 lost 131 avg -0.32 | large gap trades 249 lost 135 avg -0.64 | by half (2y) large [np.float64(-0.64)]
+live 46 apex_edge small gap trades 60 lost 31 avg +1.61 | large gap trades 39 lost 15 avg +4.92 | by half (2y) large [np.float64(4.92)]
+live 46 orb_right small gap trades 30 lost 11 avg +2.66 | large gap trades 21 lost 12 avg +0.35 | by half (2y) large [np.float64(0.35)]
+live 46 random_entry small gap trades 145 lost 104 avg -2.00 | large gap trades 105 lost 61 avg -0.16 | by half (2y) large [np.float64(-0.16)]
+2y failed-break books added every day: losing days 269->268 of 474 day -0.35->+1.43 gain +1.78 (+0.36 to +3.15) odd/even +2.45/+1.12 halves +2.14/+1.42 w/o best +1.59 changed days 322 | same number of days at random as good 2%
+2y added on large-gap days: losing days 269->267 of 474 day -0.35->+1.39 gain +1.75 (+0.72 to +2.88) odd/even +2.22/+1.28 halves +2.35/+1.15 w/o best +1.61 changed days 171 | same number of days at random as good 3%
+2y added on small-gap days: losing days 269->270 of 474 day -0.35->-0.32 gain +0.03 (-0.87 to +0.92) odd/even +0.23/-0.16 halves -0.21/+0.27 w/o best -0.16 changed days 151 | same number of days at random as good 97%
+30 days failed-break books added every day: losing days 11->11 of 30 day +9.03->+15.17 gain +6.14 (-0.90 to +13.44) odd/even +12.12/+0.15 halves +4.69/+7.58 w/o best +4.45 changed days 19 | same number of days at random as good 3%
+30 days added on large-gap days: losing days 11->11 of 30 day +9.03->+10.03 gain +0.99 (-2.42 to +4.88) odd/even +0.22/+1.76 halves +3.23/-1.25 w/o best -0.83 changed days 6 | same number of days at random as good 71%
+30 days added on small-gap days: losing days 11->11 of 30 day +9.03->+14.18 gain +5.15 (-0.82 to +11.18) odd/even +11.90/-1.61 halves +1.46/+8.83 w/o best +3.43 changed days 13 | same number of days at random as good 29%
+early16 failed-break books added every day: losing days 6->6 of 16 day +5.25->+5.25 gain +0.00 (+0.00 to +0.00) odd/even +0.00/+0.00 halves +0.00/+0.00 w/o best +0.00 changed days 0 | same number of days at random as good 100%
+early16 added on large-gap days: losing days 6->6 of 16 day +5.25->+5.25 gain +0.00 (+0.00 to +0.00) odd/even +0.00/+0.00 halves +0.00/+0.00 w/o best +0.00 changed days 0 | same number of days at random as good 100%
+early16 added on small-gap days: losing days 6->6 of 16 day +5.25->+5.25 gain +0.00 (+0.00 to +0.00) odd/even +0.00/+0.00 halves +0.00/+0.00 w/o best +0.00 changed days 0 | same number of days at random as good 100%
+
+Index only, move in the bought direction, hundredths of a percent (1 = about 2.4 Nifty points)
+2022-24 (never used) orbfade 30 min large gap trades 182 lost 93 avg +0.43 | small gap trades 187 lost 95 avg +2.05 | difference -1.6 (-5.2 to +2.1)
+2022-24 (never used) orbfade 60 min large gap trades 182 lost 96 avg +1.26 | small gap trades 187 lost 89 avg +1.41 | difference -0.2 (-4.5 to +4.3)
+2022-24 (never used) rev_fbreak 30 min large gap trades 185 lost 101 avg -2.56 | small gap trades 170 lost 90 avg -0.63 | difference -1.0 (-3.6 to +1.7)
+2022-24 (never used) rev_fbreak 60 min large gap trades 185 lost 104 avg -5.01 | small gap trades 170 lost 93 avg -2.07 | difference -1.9 (-5.7 to +1.8)
+2024-26 orbfade 30 min large gap trades 195 lost 86 avg +3.49 | small gap trades 173 lost 93 avg -1.46 | difference +4.9 (+1.4 to +8.4)
+2024-26 orbfade 60 min large gap trades 195 lost 81 avg +5.43 | small gap trades 173 lost 96 avg -1.95 | difference +7.4 (+2.8 to +12.0)
+2024-26 rev_fbreak 30 min large gap trades 212 lost 102 avg +2.17 | small gap trades 166 lost 82 avg +1.85 | difference +0.2 (-2.3 to +2.8)
+2024-26 rev_fbreak 60 min large gap trades 212 lost 91 avg +2.20 | small gap trades 166 lost 83 avg +2.06 | difference -0.4 (-4.0 to +3.1)
+[waited 56 s, ran 52 s, 370 MB]

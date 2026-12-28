@@ -1,0 +1,56 @@
+✔ exact lag decides whether the first observation was within two seconds (368.6436ms)
+✔ a closed publication can settle a previously held contract without scoring another quote (163.204ms)
+✔ future pending and sale timestamps do not freeze a false decision or sale (33.3115ms)
+✔ a pressure signal is earlier than the earliest eligible quote (38.7255ms)
+✔ a break cannot make a pre-break reading explain a later decision (24.5688ms)
+✔ regressing a clock hides later stages, even following an interruption (22.0846ms)
+✔ exit commentary keeps the correct second within a fractional publication (9.4802ms)
+✔ stale marks cannot stand in for a decision and a close (33.5961ms)
+✔ peer-only amendments retain the alternate peers and observation identity (32.6806ms)
+✔ an expiry mismatch blocks the comparison even when the position and alignment agree (8.0309ms)
+✔ the paragraph distinguishes OI proxies and ambiguous chronology without adding a vote (22.3374ms)
+✔ the source Council clock, stop and bid floor never leak into a Plan override (20.4964ms)
+✔ reject invalid restored fill lag (61.632ms)
+✔ reject invalid restored fill factor sum (33.2226ms)
+✔ reject invalid restored fill score (30.7214ms)
+✔ reject invalid restored fill grade (39.6321ms)
+✔ reject invalid restored fill coverage (62.8661ms)
+✔ reject invalid restored decision age (39.529ms)
+✔ reject invalid restored decision future (38.8872ms)
+✔ reject invalid restored close future (31.0237ms)
+✔ reject invalid restored close false time (30.54ms)
+✔ reject invalid restored close gap (32.0596ms)
+✖ equally strong totals with a different explanation are distinguished on a non-ATM card (101.9753ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1448.6904
+
+✖ failing tests:
+
+test at tests\ideas185_integrity.cjs:117:1
+✖ equally strong totals with a different explanation are distinguished on a non-ATM card (101.9753ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (D:\ApexOptions\research\audit213\score_v\tree1\tests\ideas185_integrity.cjs:131:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

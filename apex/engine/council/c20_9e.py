@@ -21,10 +21,12 @@ class _XTMixin:
         fl, kind = super()._floor(e, g, dte0)
         if dte0:
             pk = e * (1 + g)                          # g is the peak gain as a fraction of entry
-            if pk - e >= XT["ARM"]:
+            if pk - e >= XT["ARM"] - 1e-6:            # 24 Dec: an exact +5.00 is held as 4.99999 and never armed
                 tf = pk - XT["GIVE"]
                 if fl is None or tf > fl:
                     fl, kind = tf, "EXP_TRAIL"
+        if fl is not None and getattr(self, "_active_pos", None) is not None:      # 24 Dec: the record keeps the lock in force
+            self._active_pos["earned_floor_val"], self._active_pos["earned_floor_kind"] = fl, kind
         return fl, kind
 
 

@@ -1,0 +1,12 @@
+ok strict publication boundaries and millisecond fidelity, frozen at 15:00
+ok high/low use unrounded S/R, independent of scaling, position direction and total grade
+ok zero confirmed score counts, missing confidence does not; first exact tie wins
+ok exact publication prices only; missing legs are never borrowed or derived
+ok pause, gaps, stale and out-of-order data cannot create an extreme
+ok malformed or forged publications do not change saved records
+ok JSON restore after close preserves event prices, without aliases or future data
+ok impossible record counts, clocks and market sessions fail validation
+ok no rollover leakage, including late publications from yesterday
+ok impossible calendar dates and reversed contract dates are rejected
+ok post-close reload cannot accept an older in-window observation
+{ passed: 11, failed: 0 }

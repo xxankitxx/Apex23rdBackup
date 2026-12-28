@@ -1,0 +1,2 @@
+system exit codes 0,1,2,3 come back as [0, 1, 2, 3] | an uncaught error comes back as 1
+.venv exit codes 0,1,2,3 come back as [0, 1, 2, 3] | an uncaught error comes back as 1

@@ -1,0 +1,132 @@
+{
+ "vw": 1536,
+ "vh": 830,
+ "docW": 1536,
+ "docH": 1645,
+ "small": [],
+ "cut": [
+  {
+   "at": "main > #liveCard > div.lc > p.lc-sr",
+   "text": "market closed, Pullback after a strong Nifty move, 25350 CALL",
+   "sw": 379,
+   "cw": 1,
+   "sh": 20,
+   "ch": 1
+  }
+ ],
+ "overlap": [
+  {
+   "a": "25,327.05",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "H 25,515.80",
+   "bAt": "header.bar > div.bar-top > #t-spot > #hdrange",
+   "w": 51,
+   "h": 4
+  },
+  {
+   "a": "25,327.05",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "L 25,328.00",
+   "bAt": "div.bar-top > #t-spot > #hdrange > span",
+   "w": 28,
+   "h": 4
+  },
+  {
+   "a": "market closed, Pullback after a strong N",
+   "aAt": "main > #liveCard > div.lc > p.lc-sr",
+   "b": "Pullback after a strong Nifty move",
+   "bAt": "#liveCard > div.lc > div.lc-head > h2.lc-name",
+   "w": 379,
+   "h": 17
+  }
+ ],
+ "texts": {
+  "mode": "Paper · live",
+  "spot": "25,327.05",
+  "spotsub": "−199.65 (−0.78%)",
+  "hdrange": "FutH 25,515.80L 25,328.00",
+  "vix": "13.18",
+  "vixsub": "HIDDEN: +0.03vs first",
+  "vixchg": "HIDDEN: ",
+  "clock": "15:46:14",
+  "phase": "closed",
+  "clocksub": "HIDDEN: session over",
+  "caplabel": "HIDDEN: Paper capital",
+  "cap": "₹1,18,631",
+  "daypnl": "+₹18,631 today",
+  "health": "Session over",
+  "feed": "Session over",
+  "strip": "",
+  "stale": "HIDDEN: ",
+  "laptopalert": "HIDDEN: ",
+  "tradeflash": "HIDDEN: ",
+  "liveCard": "market closed, Pullback after a strong Nifty move, 25350 CALL Pullback after a strong Nifty move ■ MARKET CLOSED Final 25350 CALL Bought 11:45 · sold 12:15 TOTAL SCORE – NOT KEPT −100 0 +100 No line was kept TODAY AFTER CHARGES +₹18,631 2 won · 2 lost Last trade −₹2,054 Day best +₹34,149 ▼ ₹15,518 No buying until the next session SOLD −₹2,054 · 25350 CALL · time limit · 30 min · best-price estimate Not proven · sells nothing",
+  "liveTiles": "Market evidence – Option forecast – Market push – Day direction – Other books – Option chart – Option holding up – Past patterns – Next 2 minutes –",
+  "liveSmall": "LAST TRADE −₹2,05425350 CALL FUTURES LEVELS Market reading ended MARKET Market reading ended",
+  "sessionTrades": "TODAY'S PAPER TRADES 4 trades · 2 won · 2 lost · +₹18,631 after charges BOUGHT → SOLD BOOK OPTION RESULT WHY IT SOLD 11:45 → 12:15 30m 00s Pullback after a strong Nifty move 25350 CALL −₹2,054 best-price estimate Time limit 11:06 → 11:10 3m 56s Pullback after a strong Nifty move 25400 PUT −₹13,464 Stop 10:00 → 10:26 26m 35s Break of the first 45 minutes' range 25450 PUT +₹13,338 best-price estimate Profit lock 09:28 → 09:45 16m 57s Pullback after a strong Nifty move 25500 PUT +₹20,810 best-price estimate Target reached",
+  "tstats": "4 trades · 2 won · 2 lost · +₹18,631 after charges",
+  "lights": "Chart for calls ✗ AGAINST since 10:15 Chart for puts ✓ WITH since 10:15 Nifty, next 2 min ○ waiting Average price rule · old 15m call below ○ waiting Futures ○ waiting 5m bounce ○ waiting 1m hold ○ waiting",
+  "oneRemark": "12:15:59 LAST TRADE 25350 CALL · −₹2,054 after charges",
+  "liveAccounts": "Paper accounts · 0/1 loaded All-in · gross P&L on closed trades Pair · Pullback first, Opening range second Unavailable —",
+  "peerBooks": "",
+  "header": "Paper · live Nifty 25,327.05 −199.65 (−0.78%) FutH 25,515.80L 25,328.00 VIX 13.18 Trade Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this · paused Details · the six rows · paused Compare eight premiums · paused Entry review System and events Details · the points and every sentence · paused Where the points came from · paused How the six-row score works · paused All-in comparison & runner targets · paused Support & resistance · 30 minutes · paus"
+ },
+ "links": [
+  {
+   "t": "Trade",
+   "shown": true,
+   "x": 600,
+   "w": 51
+  },
+  {
+   "t": "Trades",
+   "shown": true,
+   "x": 655,
+   "w": 58
+  },
+  {
+   "t": "Accounts",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Scores",
+   "shown": true,
+   "x": 717,
+   "w": 59
+  },
+  {
+   "t": "Decision",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Forecast",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Panels\nLive books\nThe six mark",
+   "shown": true,
+   "x": 780,
+   "w": 82
+  },
+  {
+   "t": "Tab muted",
+   "shown": true,
+   "x": 1435,
+   "w": 83
+  }
+ ],
+ "firstFold": 1256,
+ "cardBox": [
+  18,
+  85,
+  1500,
+  376
+ ],
+ "secondsAfterReady": 15.9
+}

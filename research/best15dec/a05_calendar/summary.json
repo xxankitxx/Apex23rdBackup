@@ -1,0 +1,11128 @@
+{
+ "study": "a05 calendar on top of B + G, 15 Dec 2026",
+ "conductor": "today's four unless stated",
+ "counts": {
+  "variants_on_the_four": 353,
+  "distinct_outcomes": 233,
+  "identical_to_plain_BG": 53,
+  "more_money_than_BG": 118,
+  "no_worse_than_BG_on_all36_live10_first18_last18_nobig_real": 34,
+  "runs_on_other_conductors": 12,
+  "placebo_draws": 90
+ },
+ "days_per_band": {
+  "exp": 7,
+  "d1": 5,
+  "d34": 10,
+  "d57": 14
+ },
+ "days_per_dte": {
+  "0": 7,
+  "1": 5,
+  "3": 2,
+  "4": 8,
+  "5": 8,
+  "6": 6
+ },
+ "baselines": {
+  "four": {
+   "name": "four",
+   "cond": "four",
+   "lost": 115,
+   "trades": 257,
+   "all36": 339132844,
+   "live10": 283326,
+   "live_lost": 31,
+   "live_trades": 65,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big": 6162329,
+   "real": 14299346,
+   "fall": -66.5,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    4,
+    13
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  "BG": {
+   "name": "BG",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  }
+ },
+ "saved_cards": [
+  {
+   "name": "C3_B15_before_11",
+   "cond": "four",
+   "lost": 91,
+   "trades": 231,
+   "all36": 5753616060,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11776944,
+   "last18": 47582627,
+   "no_big": 108959710,
+   "real": 23342166,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    4,
+    0
+   ],
+   "refused": [
+    32,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "C1_breakout_off_6_days_out",
+   "cond": "four",
+   "lost": 88,
+   "trades": 223,
+   "all36": 7474081965,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 14714106,
+   "last18": 49477215,
+   "no_big": 141091794,
+   "real": 24465785,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    31,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "C1_C3_together",
+   "cond": "four",
+   "lost": 85,
+   "trades": 221,
+   "all36": 11110434981,
+   "live10": 627147,
+   "live_lost": 21,
+   "live_trades": 51,
+   "first18": 18595572,
+   "last18": 58115347,
+   "no_big": 208547546,
+   "real": 25513514,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    4
+   ],
+   "vs_bg": [
+    8,
+    2
+   ],
+   "refused": [
+    36,
+    19,
+    0
+   ]
+  },
+  {
+   "name": "C2t_slow_decay_leader_breakout",
+   "cond": "four",
+   "lost": 82,
+   "trades": 215,
+   "all36": 10459142534,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 20766371,
+   "last18": 49070393,
+   "no_big": 196589671,
+   "real": 25483873,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    36,
+    24,
+    1
+   ]
+  },
+  {
+   "name": "C5_leader_no_entry_after_14",
+   "cond": "four",
+   "lost": 86,
+   "trades": 220,
+   "all36": 5303691860,
+   "live10": 947207,
+   "live_lost": 20,
+   "live_trades": 52,
+   "first18": 7523707,
+   "last18": 68695189,
+   "no_big": 133905670,
+   "real": 22960361,
+   "fall": -54.7,
+   "vs_four": [
+    17,
+    6
+   ],
+   "vs_bg": [
+    6,
+    3
+   ],
+   "refused": [
+    36,
+    13,
+    1
+   ]
+  },
+  {
+   "name": "X_BG_off_on_expiry_days",
+   "cond": "four",
+   "lost": 100,
+   "trades": 237,
+   "all36": 1267181606,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 6801417,
+   "last18": 18124504,
+   "no_big": 24132652,
+   "real": 19213068,
+   "fall": -59.5,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    22,
+    8,
+    0
+   ]
+  }
+ ],
+ "half_checks": [
+  {
+   "family": "Breakout off N+ days from expiry",
+   "settings": 5,
+   "chosen_on_first18": "BG+dte>=6 refused [brk]",
+   "its_last18": 49477215,
+   "BG_last18": 40451558,
+   "chosen_on_last18": "BG+dte>=6 refused [brk]",
+   "its_first18": 14714106,
+   "BG_first18": 9314389
+  },
+  {
+   "family": "Leader+Breakout off when decay slower than a line",
+   "settings": 8,
+   "chosen_on_first18": "BG+theta>-0.020 refused [lead+brk]",
+   "its_last18": 49070393,
+   "BG_last18": 40451558,
+   "chosen_on_last18": "BG+theta>-0.020 refused [lead+brk]",
+   "its_first18": 20766371,
+   "BG_first18": 9314389
+  },
+  {
+   "family": "every book off when decay slower than a line",
+   "settings": 8,
+   "chosen_on_first18": "BG+theta>-0.022 refused [all]",
+   "its_last18": 24409532,
+   "BG_last18": 40451558,
+   "chosen_on_last18": "BG+theta>-0.016 refused [all]",
+   "its_first18": 9314389,
+   "BG_first18": 9314389
+  },
+  {
+   "family": "B line before 11:00",
+   "settings": 8,
+   "chosen_on_first18": "B line 15.00 in the morning (else 14.53)",
+   "its_last18": 47582627,
+   "BG_last18": 40451558,
+   "chosen_on_last18": "B line 17.00 in the morning (else 14.53)",
+   "its_first18": 7462376,
+   "BG_first18": 9314389
+  },
+  {
+   "family": "B line by days-to-expiry band",
+   "settings": 36,
+   "chosen_on_first18": "B line 15.00 on d34 (else 14.53)",
+   "its_last18": 41224779,
+   "BG_last18": 40451558,
+   "chosen_on_last18": "B line 12.83 on d34 (else 14.53)",
+   "its_first18": 9289839,
+   "BG_first18": 9314389
+  },
+  {
+   "family": "rest minutes by band",
+   "settings": 40,
+   "chosen_on_first18": "Leader rest 120 min on exp (else 60)",
+   "its_last18": 7036895,
+   "BG_last18": 40451558,
+   "chosen_on_last18": "Leader rest 75 min on exp (else 60)",
+   "its_first18": 7012206,
+   "BG_first18": 9314389
+  }
+ ],
+ "placebo": {
+  "breakout_off_6_random_other_days": {
+   "placebo_breakout_6_random_days": {
+    "draws": 45,
+    "all36_median": 3082246283,
+    "all36_max": 6884744681,
+    "all36_min": 1499704905,
+    "beat_plain_BG_3869237074": 8,
+    "beat_C1_7474 cr": 0,
+    "real_median": 21805732,
+    "real_beat_C1_2.45cr": 0,
+    "real_beat_BG": 11
+   }
+  },
+  "six_random_leader_trades_refused": {
+   "draws": 45,
+   "pool": 42,
+   "all36_median": 3258411493,
+   "all36_max": 6068046202,
+   "beat_plain_BG": 10,
+   "beat_C3_575cr": 2,
+   "real_median": 21726594,
+   "real_beat_C3_2.33cr": 2
+  }
+ },
+ "other_conductors": [
+  {
+   "name": "no rule",
+   "cond": "c9s",
+   "lost": 111,
+   "trades": 250,
+   "all36": 382517432,
+   "live10": 343071,
+   "live_lost": 26,
+   "live_trades": 59,
+   "first18": 3159987,
+   "last18": 11820843,
+   "no_big": 7868862,
+   "real": 15276109,
+   "fall": -60.4,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    5,
+    11
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "plain B+G",
+   "cond": "c9s",
+   "lost": 95,
+   "trades": 230,
+   "all36": 1792043227,
+   "live10": 545010,
+   "live_lost": 23,
+   "live_trades": 54,
+   "first18": 7577625,
+   "last18": 22974189,
+   "no_big": 36120391,
+   "real": 20557430,
+   "fall": -60.4,
+   "vs_four": [
+    11,
+    5
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    20,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "C1 BG + Breakout off 6 days out",
+   "cond": "c9s",
+   "lost": 89,
+   "trades": 220,
+   "all36": 3461083501,
+   "live10": 465755,
+   "live_lost": 22,
+   "live_trades": 50,
+   "first18": 11967001,
+   "last18": 28083335,
+   "no_big": 69529523,
+   "real": 22484440,
+   "fall": -60.4,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    24,
+    15,
+    1
+   ]
+  },
+  {
+   "name": "C3 G + B line 15 before 11:00",
+   "cond": "c9s",
+   "lost": 93,
+   "trades": 229,
+   "all36": 2318512655,
+   "live10": 545010,
+   "live_lost": 23,
+   "live_trades": 54,
+   "first18": 9572118,
+   "last18": 23568348,
+   "no_big": 46815335,
+   "real": 21259712,
+   "fall": -59.6,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    3,
+    0
+   ],
+   "refused": [
+    24,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "C1+C3",
+   "cond": "c9s",
+   "lost": 87,
+   "trades": 219,
+   "all36": 4477564100,
+   "live10": 465755,
+   "live_lost": 22,
+   "live_trades": 50,
+   "first18": 15116814,
+   "last18": 28863296,
+   "no_big": 89958705,
+   "real": 23186722,
+   "fall": -60.3,
+   "vs_four": [
+    16,
+    6
+   ],
+   "vs_bg": [
+    7,
+    2
+   ],
+   "refused": [
+    28,
+    15,
+    1
+   ]
+  },
+  {
+   "name": "C5 BG + lead book no entry after 14:00",
+   "cond": "c9s",
+   "lost": 87,
+   "trades": 217,
+   "all36": 2642995930,
+   "live10": 791451,
+   "live_lost": 20,
+   "live_trades": 50,
+   "first18": 5292829,
+   "last18": 48720046,
+   "no_big": 80718464,
+   "real": 21377388,
+   "fall": -60.4,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    7,
+    2
+   ],
+   "refused": [
+    30,
+    10,
+    2
+   ]
+  },
+  {
+   "name": "no rule",
+   "cond": "cxe",
+   "lost": 108,
+   "trades": 245,
+   "all36": 953745449,
+   "live10": 410947,
+   "live_lost": 26,
+   "live_trades": 59,
+   "first18": 4671981,
+   "last18": 19941042,
+   "no_big": 18273500,
+   "real": 18327472,
+   "fall": -60.4,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    5,
+    11
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "plain B+G",
+   "cond": "cxe",
+   "lost": 93,
+   "trades": 227,
+   "all36": 3954831953,
+   "live10": 625922,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 11229427,
+   "last18": 34316208,
+   "no_big": 74598506,
+   "real": 22862733,
+   "fall": -60.4,
+   "vs_four": [
+    11,
+    5
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    19,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "C1 BG + Breakout off 6 days out",
+   "cond": "cxe",
+   "lost": 87,
+   "trades": 217,
+   "all36": 7623940986,
+   "live10": 533635,
+   "live_lost": 22,
+   "live_trades": 51,
+   "first18": 17701803,
+   "last18": 41981902,
+   "no_big": 143033818,
+   "real": 24813738,
+   "fall": -60.4,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    23,
+    15,
+    1
+   ]
+  },
+  {
+   "name": "C3 G + B line 15 before 11:00",
+   "cond": "cxe",
+   "lost": 91,
+   "trades": 226,
+   "all36": 5119058261,
+   "live10": 625922,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 14193173,
+   "last18": 35093667,
+   "no_big": 96932971,
+   "real": 23565015,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    3,
+    0
+   ],
+   "refused": [
+    23,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "C1+C3",
+   "cond": "cxe",
+   "lost": 85,
+   "trades": 216,
+   "all36": 9863525760,
+   "live10": 533635,
+   "live_lost": 22,
+   "live_trades": 51,
+   "first18": 22363356,
+   "last18": 42922413,
+   "no_big": 185969608,
+   "real": 25516019,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    6
+   ],
+   "vs_bg": [
+    7,
+    2
+   ],
+   "refused": [
+    27,
+    15,
+    1
+   ]
+  },
+  {
+   "name": "C5 BG + lead book no entry after 14:00",
+   "cond": "cxe",
+   "lost": 86,
+   "trades": 217,
+   "all36": 5573260008,
+   "live10": 903637,
+   "live_lost": 20,
+   "live_trades": 51,
+   "first18": 8889114,
+   "last18": 61074758,
+   "no_big": 140500804,
+   "real": 23496945,
+   "fall": -60.4,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    6,
+    2
+   ],
+   "refused": [
+    27,
+    9,
+    2
+   ]
+  },
+  {
+   "name": "no rule",
+   "cond": "clock",
+   "lost": 115,
+   "trades": 289,
+   "all36": 2158491061,
+   "live10": 768187,
+   "live_lost": 27,
+   "live_trades": 67,
+   "first18": 8011480,
+   "last18": 25893525,
+   "no_big": 94906460,
+   "real": 18790855,
+   "fall": -60.3,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    8,
+    11
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "plain B+G",
+   "cond": "clock",
+   "lost": 97,
+   "trades": 252,
+   "all36": 2741860782,
+   "live10": 734134,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 12786241,
+   "last18": 20603525,
+   "no_big": 126214051,
+   "real": 21102230,
+   "fall": -60.3,
+   "vs_four": [
+    11,
+    8
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    24,
+    20,
+    2
+   ]
+  },
+  {
+   "name": "C1 BG + Breakout off 6 days out",
+   "cond": "clock",
+   "lost": 91,
+   "trades": 242,
+   "all36": 5156536839,
+   "live10": 615970,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 19665462,
+   "last18": 25176087,
+   "no_big": 236332791,
+   "real": 22992558,
+   "fall": -60.3,
+   "vs_four": [
+    13,
+    9
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    28,
+    29,
+    2
+   ]
+  },
+  {
+   "name": "C3 G + B line 15 before 11:00",
+   "cond": "clock",
+   "lost": 95,
+   "trades": 250,
+   "all36": 3821732136,
+   "live10": 838121,
+   "live_lost": 22,
+   "live_trades": 56,
+   "first18": 16158585,
+   "last18": 22717894,
+   "no_big": 175604552,
+   "real": 21988731,
+   "fall": -59.6,
+   "vs_four": [
+    13,
+    7
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    27,
+    21,
+    2
+   ]
+  },
+  {
+   "name": "C1+C3",
+   "cond": "clock",
+   "lost": 89,
+   "trades": 240,
+   "all36": 7182130607,
+   "live10": 713217,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 24835172,
+   "last18": 27766262,
+   "no_big": 330741235,
+   "real": 23879058,
+   "fall": -60.3,
+   "vs_four": [
+    15,
+    8
+   ],
+   "vs_bg": [
+    7,
+    3
+   ],
+   "refused": [
+    31,
+    30,
+    2
+   ]
+  },
+  {
+   "name": "C5 BG + lead book no entry after 14:00",
+   "cond": "clock",
+   "lost": 89,
+   "trades": 239,
+   "all36": 4040071734,
+   "live10": 1061207,
+   "live_lost": 20,
+   "live_trades": 53,
+   "first18": 8921669,
+   "last18": 44053842,
+   "no_big": 282460763,
+   "real": 21025394,
+   "fall": -60.3,
+   "vs_four": [
+    17,
+    6
+   ],
+   "vs_bg": [
+    7,
+    2
+   ],
+   "refused": [
+    34,
+    24,
+    3
+   ]
+  }
+ ],
+ "describe": {
+  "four|exp|ALL": {
+   "n": 79,
+   "lost": 35,
+   "mean": 8.64,
+   "median": 1.64,
+   "big20": 19,
+   "sum": 682.2
+  },
+  "four|exp|ts_c20_9y": {
+   "n": 67,
+   "lost": 33,
+   "mean": 7.07,
+   "median": 0.43,
+   "big20": 15,
+   "sum": 473.7
+  },
+  "four|exp|spot_orb45": {
+   "n": 7,
+   "lost": 1,
+   "mean": 19.46,
+   "median": 11.72,
+   "big20": 1,
+   "sum": 136.2
+  },
+  "four|exp|apex_edge": {
+   "n": 5,
+   "lost": 1,
+   "mean": 14.48,
+   "median": 20.63,
+   "big20": 3,
+   "sum": 72.4
+  },
+  "four|d1|ALL": {
+   "n": 30,
+   "lost": 14,
+   "mean": 3.39,
+   "median": 0.58,
+   "big20": 2,
+   "sum": 101.8
+  },
+  "four|d1|ts_c20_9y": {
+   "n": 9,
+   "lost": 3,
+   "mean": 14.6,
+   "median": 0.8,
+   "big20": 2,
+   "sum": 131.4
+  },
+  "four|d1|spot_orb45": {
+   "n": 4,
+   "lost": 3,
+   "mean": -7.83,
+   "median": -15.47,
+   "big20": 0,
+   "sum": -31.3
+  },
+  "four|d1|apex_edge": {
+   "n": 4,
+   "lost": 1,
+   "mean": 10.97,
+   "median": 16.84,
+   "big20": 0,
+   "sum": 43.9
+  },
+  "four|d1|noise_brk": {
+   "n": 13,
+   "lost": 7,
+   "mean": -3.24,
+   "median": -0.7,
+   "big20": 0,
+   "sum": -42.1
+  },
+  "four|d34|ALL": {
+   "n": 60,
+   "lost": 21,
+   "mean": 6.19,
+   "median": 3.47,
+   "big20": 11,
+   "sum": 371.7
+  },
+  "four|d34|ts_c20_9y": {
+   "n": 19,
+   "lost": 8,
+   "mean": 4.53,
+   "median": 2.55,
+   "big20": 1,
+   "sum": 86.0
+  },
+  "four|d34|spot_orb45": {
+   "n": 10,
+   "lost": 3,
+   "mean": 8.61,
+   "median": 14.48,
+   "big20": 4,
+   "sum": 86.1
+  },
+  "four|d34|apex_edge": {
+   "n": 18,
+   "lost": 5,
+   "mean": 6.52,
+   "median": 6.92,
+   "big20": 4,
+   "sum": 117.3
+  },
+  "four|d34|noise_brk": {
+   "n": 13,
+   "lost": 5,
+   "mean": 6.32,
+   "median": 1.42,
+   "big20": 2,
+   "sum": 82.2
+  },
+  "four|d57|ALL": {
+   "n": 88,
+   "lost": 45,
+   "mean": 0.71,
+   "median": -0.49,
+   "big20": 4,
+   "sum": 62.7
+  },
+  "four|d57|ts_c20_9y": {
+   "n": 34,
+   "lost": 19,
+   "mean": -0.05,
+   "median": -2.25,
+   "big20": 2,
+   "sum": -1.7
+  },
+  "four|d57|spot_orb45": {
+   "n": 8,
+   "lost": 2,
+   "mean": 4.2,
+   "median": 8.24,
+   "big20": 0,
+   "sum": 33.6
+  },
+  "four|d57|apex_edge": {
+   "n": 21,
+   "lost": 11,
+   "mean": 1.57,
+   "median": -1.58,
+   "big20": 2,
+   "sum": 33.0
+  },
+  "four|d57|noise_brk": {
+   "n": 25,
+   "lost": 13,
+   "mean": -0.09,
+   "median": -0.07,
+   "big20": 0,
+   "sum": -2.1
+  },
+  "BG|exp|ALL": {
+   "n": 75,
+   "lost": 29,
+   "mean": 10.7,
+   "median": 3.21,
+   "big20": 20,
+   "sum": 802.2
+  },
+  "BG|exp|ts_c20_9y": {
+   "n": 63,
+   "lost": 27,
+   "mean": 9.42,
+   "median": 1.64,
+   "big20": 16,
+   "sum": 593.7
+  },
+  "BG|exp|spot_orb45": {
+   "n": 7,
+   "lost": 1,
+   "mean": 19.46,
+   "median": 11.72,
+   "big20": 1,
+   "sum": 136.2
+  },
+  "BG|exp|apex_edge": {
+   "n": 5,
+   "lost": 1,
+   "mean": 14.48,
+   "median": 20.63,
+   "big20": 3,
+   "sum": 72.4
+  },
+  "BG|d1|ALL": {
+   "n": 29,
+   "lost": 12,
+   "mean": 5.94,
+   "median": 1.52,
+   "big20": 3,
+   "sum": 172.3
+  },
+  "BG|d1|ts_c20_9y": {
+   "n": 9,
+   "lost": 2,
+   "mean": 20.69,
+   "median": 18.24,
+   "big20": 3,
+   "sum": 186.2
+  },
+  "BG|d1|spot_orb45": {
+   "n": 4,
+   "lost": 3,
+   "mean": -7.83,
+   "median": -15.47,
+   "big20": 0,
+   "sum": -31.3
+  },
+  "BG|d1|apex_edge": {
+   "n": 4,
+   "lost": 1,
+   "mean": 10.97,
+   "median": 16.84,
+   "big20": 0,
+   "sum": 43.9
+  },
+  "BG|d1|noise_brk": {
+   "n": 12,
+   "lost": 6,
+   "mean": -2.21,
+   "median": 0.41,
+   "big20": 0,
+   "sum": -26.5
+  },
+  "BG|d34|ALL": {
+   "n": 55,
+   "lost": 19,
+   "mean": 6.77,
+   "median": 4.42,
+   "big20": 12,
+   "sum": 372.2
+  },
+  "BG|d34|ts_c20_9y": {
+   "n": 11,
+   "lost": 4,
+   "mean": 7.2,
+   "median": 2.96,
+   "big20": 1,
+   "sum": 79.2
+  },
+  "BG|d34|spot_orb45": {
+   "n": 10,
+   "lost": 3,
+   "mean": 8.61,
+   "median": 14.48,
+   "big20": 4,
+   "sum": 86.1
+  },
+  "BG|d34|apex_edge": {
+   "n": 20,
+   "lost": 6,
+   "mean": 6.43,
+   "median": 6.92,
+   "big20": 5,
+   "sum": 128.5
+  },
+  "BG|d34|noise_brk": {
+   "n": 14,
+   "lost": 6,
+   "mean": 5.6,
+   "median": 1.27,
+   "big20": 2,
+   "sum": 78.4
+  },
+  "BG|d57|ALL": {
+   "n": 74,
+   "lost": 34,
+   "mean": 1.63,
+   "median": 1.02,
+   "big20": 4,
+   "sum": 120.8
+  },
+  "BG|d57|ts_c20_9y": {
+   "n": 22,
+   "lost": 10,
+   "mean": 2.33,
+   "median": 1.02,
+   "big20": 2,
+   "sum": 51.3
+  },
+  "BG|d57|spot_orb45": {
+   "n": 8,
+   "lost": 2,
+   "mean": 4.2,
+   "median": 8.24,
+   "big20": 0,
+   "sum": 33.6
+  },
+  "BG|d57|apex_edge": {
+   "n": 21,
+   "lost": 11,
+   "mean": 1.18,
+   "median": -2.11,
+   "big20": 2,
+   "sum": 24.8
+  },
+  "BG|d57|noise_brk": {
+   "n": 23,
+   "lost": 11,
+   "mean": 0.48,
+   "median": 0.24,
+   "big20": 0,
+   "sum": 11.1
+  },
+  "ref|exp|B": [],
+  "ref|exp|G: Leader": [
+   -8.9,
+   -6.2,
+   -0.8
+  ],
+  "ref|exp|G: a family": [
+   -12.3,
+   -14.9
+  ],
+  "ref|d1|B": [],
+  "ref|d1|G: Leader": [],
+  "ref|d1|G: a family": [
+   -14.2,
+   -15.6
+  ],
+  "ref|d34|B": [
+   -3.5,
+   -2.3,
+   3.4,
+   17.0,
+   -7.5,
+   5.1,
+   -3.6,
+   -6.3,
+   0.2
+  ],
+  "ref|d34|G: Leader": [],
+  "ref|d34|G: a family": [],
+  "ref|d57|B": [
+   -12.2,
+   -1.7,
+   -8.1,
+   -2.5,
+   3.1,
+   0.3,
+   -3.5,
+   -12.7,
+   -6.6,
+   -8.2,
+   -0.9,
+   6.6,
+   -4.2,
+   7.0
+  ],
+  "ref|d57|G: Leader": [],
+  "ref|d57|G: a family": [
+   -1.6,
+   -8.0,
+   -1.5,
+   -4.2,
+   -9.0
+  ],
+  "theta|-9|-0.2": [
+   75,
+   29,
+   10.7
+  ],
+  "theta|-0.2|-0.08": [
+   22,
+   9,
+   6.56
+  ],
+  "theta|-0.08|-0.04": [
+   8,
+   3,
+   5.7
+  ],
+  "theta|-0.04|-0.03": [
+   12,
+   2,
+   12.88
+  ],
+  "theta|-0.03|-0.025": [
+   41,
+   16,
+   5.14
+  ],
+  "theta|-0.025|-0.02": [
+   40,
+   18,
+   2.98
+  ],
+  "theta|-0.02|-0.015": [
+   35,
+   17,
+   -0.26
+  ]
+ },
+ "everything_tried": [
+  {
+   "name": "C1+C3 + Pullback no entry 11-12",
+   "cond": "four",
+   "lost": 81,
+   "trades": 218,
+   "all36": 17621033654,
+   "live10": 627147,
+   "live_lost": 21,
+   "live_trades": 51,
+   "first18": 25580362,
+   "last18": 66985575,
+   "no_big": 332820077,
+   "real": 26775087,
+   "fall": -60.2,
+   "vs_four": [
+    20,
+    5
+   ],
+   "vs_bg": [
+    11,
+    3
+   ],
+   "refused": [
+    41,
+    19,
+    1
+   ]
+  },
+  {
+   "name": "C2t+C3",
+   "cond": "four",
+   "lost": 79,
+   "trades": 213,
+   "all36": 15550285118,
+   "live10": 690194,
+   "live_lost": 20,
+   "live_trades": 49,
+   "first18": 26250164,
+   "last18": 57615026,
+   "no_big": 292807462,
+   "real": 26531602,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    4
+   ],
+   "vs_bg": [
+    8,
+    2
+   ],
+   "refused": [
+    41,
+    25,
+    1
+   ]
+  },
+  {
+   "name": "C2+C3",
+   "cond": "four",
+   "lost": 80,
+   "trades": 212,
+   "all36": 11699483933,
+   "live10": 690194,
+   "live_lost": 20,
+   "live_trades": 49,
+   "first18": 19969217,
+   "last18": 57006883,
+   "no_big": 221909320,
+   "real": 25773615,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    4
+   ],
+   "vs_bg": [
+    8,
+    2
+   ],
+   "refused": [
+    41,
+    27,
+    2
+   ]
+  },
+  {
+   "name": "C1+C3",
+   "cond": "four",
+   "lost": 85,
+   "trades": 221,
+   "all36": 11110434981,
+   "live10": 627147,
+   "live_lost": 21,
+   "live_trades": 51,
+   "first18": 18595572,
+   "last18": 58115347,
+   "no_big": 208547546,
+   "real": 25513514,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    4
+   ],
+   "vs_bg": [
+    8,
+    2
+   ],
+   "refused": [
+    36,
+    19,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [lead+brk]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 215,
+   "all36": 10459142534,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 20766371,
+   "last18": 49070393,
+   "no_big": 196589671,
+   "real": 25483873,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    36,
+    24,
+    1
+   ]
+  },
+  {
+   "name": "C2t BG + Leader, Breakout off when theta > -0.020",
+   "cond": "four",
+   "lost": 82,
+   "trades": 215,
+   "all36": 10459142534,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 20766371,
+   "last18": 49070393,
+   "no_big": 196589671,
+   "real": 25483873,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    36,
+    24,
+    1
+   ]
+  },
+  {
+   "name": "C1 + Leader no entry after 14:00",
+   "cond": "four",
+   "lost": 80,
+   "trades": 210,
+   "all36": 10248065993,
+   "live10": 795442,
+   "live_lost": 19,
+   "live_trades": 48,
+   "first18": 11887174,
+   "last18": 83894945,
+   "no_big": 255845469,
+   "real": 25092174,
+   "fall": -54.7,
+   "vs_four": [
+    18,
+    6
+   ],
+   "vs_bg": [
+    8,
+    4
+   ],
+   "refused": [
+    40,
+    23,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [lead+brk]",
+   "cond": "four",
+   "lost": 80,
+   "trades": 211,
+   "all36": 9817791850,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 19709630,
+   "last18": 48540246,
+   "no_big": 185311109,
+   "real": 25102566,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    6,
+    2
+   ],
+   "refused": [
+    40,
+    26,
+    2
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [brk]",
+   "cond": "four",
+   "lost": 87,
+   "trades": 222,
+   "all36": 8275691607,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 16291302,
+   "last18": 49477215,
+   "no_big": 157127398,
+   "real": 24504582,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    5,
+    2
+   ],
+   "refused": [
+    32,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "C3 + Leader no entry after 14:00",
+   "cond": "four",
+   "lost": 83,
+   "trades": 218,
+   "all36": 7886625214,
+   "live10": 1092410,
+   "live_lost": 19,
+   "live_trades": 51,
+   "first18": 9510962,
+   "last18": 80891848,
+   "no_big": 198704018,
+   "real": 24008090,
+   "fall": -51.4,
+   "vs_four": [
+    19,
+    5
+   ],
+   "vs_bg": [
+    10,
+    3
+   ],
+   "refused": [
+    41,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [lead+brk]",
+   "cond": "four",
+   "lost": 83,
+   "trades": 214,
+   "all36": 7870064489,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 15801078,
+   "last18": 48540246,
+   "no_big": 148275311,
+   "real": 24725886,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    36,
+    26,
+    2
+   ]
+  },
+  {
+   "name": "C2 BG + Leader and Breakout off 6 days out",
+   "cond": "four",
+   "lost": 83,
+   "trades": 214,
+   "all36": 7870064489,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 15801078,
+   "last18": 48540246,
+   "no_big": 148275311,
+   "real": 24725886,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    36,
+    26,
+    2
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [brk]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 223,
+   "all36": 7474081965,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 14714106,
+   "last18": 49477215,
+   "no_big": 141091794,
+   "real": 24465785,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    31,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [brk]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 223,
+   "all36": 7474081965,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 14714106,
+   "last18": 49477215,
+   "no_big": 141091794,
+   "real": 24465785,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    31,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [brk]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 223,
+   "all36": 7474081965,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 14714106,
+   "last18": 49477215,
+   "no_big": 141091794,
+   "real": 24465785,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    31,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "C1 BG + Breakout off 6 days out",
+   "cond": "four",
+   "lost": 88,
+   "trades": 223,
+   "all36": 7474081965,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 14714106,
+   "last18": 49477215,
+   "no_big": 141091794,
+   "real": 24465785,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    31,
+    18,
+    0
+   ]
+  },
+  {
+   "name": "C1 + B off on d34",
+   "cond": "four",
+   "lost": 90,
+   "trades": 228,
+   "all36": 7473011467,
+   "live10": 492828,
+   "live_lost": 23,
+   "live_trades": 54,
+   "first18": 14682529,
+   "last18": 49510222,
+   "no_big": 140593501,
+   "real": 24327296,
+   "fall": -58.4,
+   "vs_four": [
+    13,
+    2
+   ],
+   "vs_bg": [
+    7,
+    5
+   ],
+   "refused": [
+    26,
+    14,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [notlead]",
+   "cond": "four",
+   "lost": 79,
+   "trades": 203,
+   "all36": 7338339615,
+   "live10": 638684,
+   "live_lost": 20,
+   "live_trades": 48,
+   "first18": 23805560,
+   "last18": 30010095,
+   "no_big": 138754598,
+   "real": 24725765,
+   "fall": -54.7,
+   "vs_four": [
+    18,
+    6
+   ],
+   "vs_bg": [
+    8,
+    4
+   ],
+   "refused": [
+    45,
+    29,
+    3
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [lead+brk]",
+   "cond": "four",
+   "lost": 83,
+   "trades": 213,
+   "all36": 7208441582,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 14472364,
+   "last18": 48540246,
+   "no_big": 137120648,
+   "real": 24544414,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    3
+   ],
+   "refused": [
+    37,
+    27,
+    2
+   ]
+  },
+  {
+   "name": "C1 morning only (before 11)",
+   "cond": "four",
+   "lost": 90,
+   "trades": 226,
+   "all36": 7032488994,
+   "live10": 606633,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 12504242,
+   "last18": 54778345,
+   "no_big": 132859985,
+   "real": 24247448,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    31,
+    16,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [notlead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 213,
+   "all36": 6689516770,
+   "live10": 518165,
+   "live_lost": 22,
+   "live_trades": 50,
+   "first18": 15195347,
+   "last18": 42892227,
+   "no_big": 126206940,
+   "real": 24167382,
+   "fall": -61.3,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    37,
+    22,
+    2
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [notlead]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 209,
+   "all36": 6498053272,
+   "live10": 638684,
+   "live_lost": 20,
+   "live_trades": 48,
+   "first18": 17251408,
+   "last18": 36558916,
+   "no_big": 123275888,
+   "real": 24022347,
+   "fall": -54.7,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    6,
+    3
+   ],
+   "refused": [
+    40,
+    24,
+    3
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [lead+brk]",
+   "cond": "four",
+   "lost": 76,
+   "trades": 199,
+   "all36": 6274073372,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 13098290,
+   "last18": 46614277,
+   "no_big": 118643692,
+   "real": 24282520,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    8
+   ],
+   "vs_bg": [
+    7,
+    5
+   ],
+   "refused": [
+    46,
+    34,
+    2
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [lead+brk]",
+   "cond": "four",
+   "lost": 76,
+   "trades": 199,
+   "all36": 6274073372,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 13098290,
+   "last18": 46614277,
+   "no_big": 118643692,
+   "real": 24282520,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    8
+   ],
+   "vs_bg": [
+    7,
+    5
+   ],
+   "refused": [
+    46,
+    34,
+    2
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [lead+brk]",
+   "cond": "four",
+   "lost": 76,
+   "trades": 199,
+   "all36": 6274073372,
+   "live10": 600893,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 13098290,
+   "last18": 46614277,
+   "no_big": 118643692,
+   "real": 24282520,
+   "fall": -60.2,
+   "vs_four": [
+    16,
+    8
+   ],
+   "vs_bg": [
+    7,
+    5
+   ],
+   "refused": [
+    46,
+    34,
+    2
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [all]",
+   "cond": "four",
+   "lost": 77,
+   "trades": 202,
+   "all36": 6247027610,
+   "live10": 554740,
+   "live_lost": 21,
+   "live_trades": 48,
+   "first18": 17291015,
+   "last18": 35180835,
+   "no_big": 118430109,
+   "real": 24139925,
+   "fall": -61.3,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    44,
+    29,
+    5
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 [pull]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 230,
+   "all36": 6245320578,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 13039622,
+   "last18": 46601277,
+   "no_big": 117965791,
+   "real": 23591615,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    4,
+    1
+   ],
+   "refused": [
+    32,
+    8,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [lead+brk]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 227,
+   "all36": 6244314577,
+   "live10": 679062,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 18127754,
+   "last18": 33603555,
+   "no_big": 118231018,
+   "real": 23525793,
+   "fall": -60.8,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    29,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [all]",
+   "cond": "four",
+   "lost": 87,
+   "trades": 221,
+   "all36": 6241770654,
+   "live10": 641678,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 15167771,
+   "last18": 40088397,
+   "no_big": 119164499,
+   "real": 23419353,
+   "fall": -60.8,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    32,
+    19,
+    1
+   ]
+  },
+  {
+   "name": "BG + no entry 12-13 [brk]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 227,
+   "all36": 6073916047,
+   "live10": 757280,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11784962,
+   "last18": 50407563,
+   "no_big": 114301016,
+   "real": 23292965,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    4
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    28,
+    11,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 on d57 [all]",
+   "cond": "four",
+   "lost": 89,
+   "trades": 226,
+   "all36": 5970064337,
+   "live10": 595580,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 13750055,
+   "last18": 42265270,
+   "no_big": 111949704,
+   "real": 23494257,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    5,
+    1
+   ],
+   "refused": [
+    32,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [notlead]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 224,
+   "all36": 5791277164,
+   "live10": 576827,
+   "live_lost": 23,
+   "live_trades": 54,
+   "first18": 12649687,
+   "last18": 44568041,
+   "no_big": 110074720,
+   "real": 23205110,
+   "fall": -60.8,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    30,
+    16,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.00 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 91,
+   "trades": 231,
+   "all36": 5753616060,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11776944,
+   "last18": 47582627,
+   "no_big": 108959710,
+   "real": 23342166,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    4,
+    0
+   ],
+   "refused": [
+    32,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "C3 G + B line 15 before 11:00",
+   "cond": "four",
+   "lost": 91,
+   "trades": 231,
+   "all36": 5753616060,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11776944,
+   "last18": 47582627,
+   "no_big": 108959710,
+   "real": 23342166,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    4,
+    0
+   ],
+   "refused": [
+    32,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [brk]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 216,
+   "all36": 5753122639,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 11325467,
+   "last18": 49477215,
+   "no_big": 109272119,
+   "real": 23754264,
+   "fall": -61.8,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    6,
+    4
+   ],
+   "refused": [
+    35,
+    22,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [brk]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 216,
+   "all36": 5753122639,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 11325467,
+   "last18": 49477215,
+   "no_big": 109272119,
+   "real": 23754264,
+   "fall": -61.8,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    6,
+    4
+   ],
+   "refused": [
+    35,
+    22,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [brk]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 216,
+   "all36": 5753122639,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 11325467,
+   "last18": 49477215,
+   "no_big": 109272119,
+   "real": 23754264,
+   "fall": -61.8,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    6,
+    4
+   ],
+   "refused": [
+    35,
+    22,
+    0
+   ]
+  },
+  {
+   "name": "Breakout off 5 and 6 days out",
+   "cond": "four",
+   "lost": 85,
+   "trades": 216,
+   "all36": 5753122639,
+   "live10": 558120,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 11325467,
+   "last18": 49477215,
+   "no_big": 109272119,
+   "real": 23754264,
+   "fall": -61.8,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    6,
+    4
+   ],
+   "refused": [
+    35,
+    22,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [orb]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 230,
+   "all36": 5699223465,
+   "live10": 727049,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 12231138,
+   "last18": 45377083,
+   "no_big": 108234300,
+   "real": 23113518,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    30,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [notlead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 212,
+   "all36": 5593856941,
+   "live10": 518165,
+   "live_lost": 22,
+   "live_trades": 50,
+   "first18": 15195347,
+   "last18": 35838921,
+   "no_big": 105544792,
+   "real": 23706964,
+   "fall": -61.3,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    37,
+    23,
+    2
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [lead+brk]",
+   "cond": "four",
+   "lost": 70,
+   "trades": 187,
+   "all36": 5513901773,
+   "live10": 709778,
+   "live_lost": 19,
+   "live_trades": 47,
+   "first18": 13020532,
+   "last18": 41253986,
+   "no_big": 104266381,
+   "real": 23727728,
+   "fall": -60.2,
+   "vs_four": [
+    19,
+    8
+   ],
+   "vs_bg": [
+    12,
+    8
+   ],
+   "refused": [
+    54,
+    44,
+    4
+   ]
+  },
+  {
+   "name": "B line 15.50 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 91,
+   "trades": 230,
+   "all36": 5475819867,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11207287,
+   "last18": 47582627,
+   "no_big": 103919382,
+   "real": 23240918,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    4,
+    0
+   ],
+   "refused": [
+    32,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [brk]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 208,
+   "all36": 5465881051,
+   "live10": 574308,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 12181438,
+   "last18": 43807264,
+   "no_big": 103365458,
+   "real": 23546507,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    6
+   ],
+   "vs_bg": [
+    9,
+    6
+   ],
+   "refused": [
+    39,
+    25,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [lead+brk]",
+   "cond": "four",
+   "lost": 70,
+   "trades": 186,
+   "all36": 5452961635,
+   "live10": 709778,
+   "live_lost": 19,
+   "live_trades": 47,
+   "first18": 13020532,
+   "last18": 40785028,
+   "no_big": 103083104,
+   "real": 23724936,
+   "fall": -60.2,
+   "vs_four": [
+    19,
+    8
+   ],
+   "vs_bg": [
+    12,
+    8
+   ],
+   "refused": [
+    54,
+    45,
+    4
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [lead]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 222,
+   "all36": 5445284159,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 13367797,
+   "last18": 39687825,
+   "no_big": 102764778,
+   "real": 23308445,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    1
+   ],
+   "refused": [
+    35,
+    15,
+    2
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 [pull]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 5426017677,
+   "live10": 637836,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 12988154,
+   "last18": 40709111,
+   "no_big": 102358326,
+   "real": 23505896,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    29,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [lead]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 225,
+   "all36": 5418569013,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 13156387,
+   "last18": 40135892,
+   "no_big": 103117718,
+   "real": 23312524,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    32,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [brk]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 207,
+   "all36": 5405582138,
+   "live10": 574308,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 12181438,
+   "last18": 43277287,
+   "no_big": 102226521,
+   "real": 23543714,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    6
+   ],
+   "vs_bg": [
+    9,
+    6
+   ],
+   "refused": [
+    39,
+    26,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [brk]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 5332652756,
+   "live10": 598586,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 13914710,
+   "last18": 37314746,
+   "no_big": 100713758,
+   "real": 23104394,
+   "fall": -60.8,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    27,
+    12,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 [lead]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 220,
+   "all36": 5303691860,
+   "live10": 947207,
+   "live_lost": 20,
+   "live_trades": 52,
+   "first18": 7523707,
+   "last18": 68695189,
+   "no_big": 133905670,
+   "real": 22960361,
+   "fall": -54.7,
+   "vs_four": [
+    17,
+    6
+   ],
+   "vs_bg": [
+    6,
+    3
+   ],
+   "refused": [
+    36,
+    13,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [orb]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 228,
+   "all36": 5255996921,
+   "live10": 700568,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 9339291,
+   "last18": 54776457,
+   "no_big": 99368482,
+   "real": 23266958,
+   "fall": -56.2,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    30,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [orb]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 228,
+   "all36": 5255996921,
+   "live10": 700568,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 9339291,
+   "last18": 54776457,
+   "no_big": 99368482,
+   "real": 23266958,
+   "fall": -56.2,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    30,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [brk]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 207,
+   "all36": 5164355457,
+   "live10": 533631,
+   "live_lost": 21,
+   "live_trades": 48,
+   "first18": 10490384,
+   "last18": 47947251,
+   "no_big": 97311748,
+   "real": 23638881,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    8
+   ],
+   "vs_bg": [
+    8,
+    6
+   ],
+   "refused": [
+    39,
+    28,
+    0
+   ]
+  },
+  {
+   "name": "B on d57 all day, on d34 only in the afternoon",
+   "cond": "four",
+   "lost": 94,
+   "trades": 236,
+   "all36": 5151792954,
+   "live10": 705459,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 9289839,
+   "last18": 54031814,
+   "no_big": 98212652,
+   "real": 22957737,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    1
+   ],
+   "vs_bg": [
+    4,
+    1
+   ],
+   "refused": [
+    24,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [pull]",
+   "cond": "four",
+   "lost": 89,
+   "trades": 223,
+   "all36": 5127280591,
+   "live10": 718199,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 16403162,
+   "last18": 30475222,
+   "no_big": 97383386,
+   "real": 23426096,
+   "fall": -57.2,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    5,
+    3
+   ],
+   "refused": [
+    36,
+    15,
+    2
+   ]
+  },
+  {
+   "name": "BG + no entry 9-10 [brk]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 216,
+   "all36": 5126326255,
+   "live10": 588725,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 12038544,
+   "last18": 41462958,
+   "no_big": 96673548,
+   "real": 23460514,
+   "fall": -64.1,
+   "vs_four": [
+    20,
+    6
+   ],
+   "vs_bg": [
+    10,
+    6
+   ],
+   "refused": [
+    36,
+    19,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [lead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 216,
+   "all36": 5005065280,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 12776274,
+   "last18": 38123102,
+   "no_big": 94508848,
+   "real": 23238716,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    5,
+    3
+   ],
+   "refused": [
+    38,
+    19,
+    2
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [lead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 216,
+   "all36": 5005065280,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 12776274,
+   "last18": 38123102,
+   "no_big": 94508848,
+   "real": 23238716,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    5,
+    3
+   ],
+   "refused": [
+    38,
+    19,
+    2
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [lead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 216,
+   "all36": 5005065280,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 12776274,
+   "last18": 38123102,
+   "no_big": 94508848,
+   "real": 23238716,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    5,
+    3
+   ],
+   "refused": [
+    38,
+    19,
+    2
+   ]
+  },
+  {
+   "name": "B line 15.00 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 232,
+   "all36": 4988540450,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11776944,
+   "last18": 41224779,
+   "no_big": 94526311,
+   "real": 22939229,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    4
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    30,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.022 refused [all]",
+   "cond": "four",
+   "lost": 70,
+   "trades": 185,
+   "all36": 4976878800,
+   "live10": 684464,
+   "live_lost": 19,
+   "live_trades": 46,
+   "first18": 19893677,
+   "last18": 24409532,
+   "no_big": 94600039,
+   "real": 24178905,
+   "fall": -54.7,
+   "vs_four": [
+    16,
+    8
+   ],
+   "vs_bg": [
+    7,
+    6
+   ],
+   "refused": [
+    58,
+    40,
+    8
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [orb]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 4862519938,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9339291,
+   "last18": 50676045,
+   "no_big": 91929807,
+   "real": 23039559,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    2,
+    0
+   ],
+   "refused": [
+    29,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [lead]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 224,
+   "all36": 4826587162,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 11849523,
+   "last18": 39687825,
+   "no_big": 90887945,
+   "real": 22970561,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    32,
+    15,
+    2
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [pull]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 228,
+   "all36": 4810373511,
+   "live10": 718199,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 12595744,
+   "last18": 37095322,
+   "no_big": 91346745,
+   "real": 23028837,
+   "fall": -56.6,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    32,
+    10,
+    2
+   ]
+  },
+  {
+   "name": "B line 15.50 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 4799406084,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 11329689,
+   "last18": 41224779,
+   "no_big": 90023952,
+   "real": 23059054,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    4
+   ],
+   "vs_bg": [
+    4,
+    1
+   ],
+   "refused": [
+    30,
+    12,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [pull]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 4772118191,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11488683,
+   "last18": 40451558,
+   "no_big": 90479411,
+   "real": 22860563,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    30,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [pull]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 4772118191,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11488683,
+   "last18": 40451558,
+   "no_big": 90479411,
+   "real": 22860563,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    30,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "B only in the midday+afternoon",
+   "cond": "four",
+   "lost": 94,
+   "trades": 234,
+   "all36": 4743174921,
+   "live10": 676290,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8990949,
+   "last18": 51389083,
+   "no_big": 89481914,
+   "real": 22365488,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    2
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    23,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.020 refused [orb]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 229,
+   "all36": 4722947878,
+   "live10": 627348,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 9339291,
+   "last18": 49222571,
+   "no_big": 89290950,
+   "real": 22991134,
+   "fall": -60.7,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [orb]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 229,
+   "all36": 4722947878,
+   "live10": 627348,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 9339291,
+   "last18": 49222571,
+   "no_big": 89290950,
+   "real": 22991134,
+   "fall": -60.7,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [all]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 4592377555,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11055763,
+   "last18": 40451558,
+   "no_big": 86362977,
+   "real": 22514205,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [pull]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 4592377555,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11055763,
+   "last18": 40451558,
+   "no_big": 86362977,
+   "real": 22514205,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [notlead]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 4592377555,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11055763,
+   "last18": 40451558,
+   "no_big": 86362977,
+   "real": 22514205,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [lead]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 230,
+   "all36": 4535882899,
+   "live10": 730191,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 12149732,
+   "last18": 36427581,
+   "no_big": 86086281,
+   "real": 22715836,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    29,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 on exp [all]",
+   "cond": "four",
+   "lost": 89,
+   "trades": 225,
+   "all36": 4510907777,
+   "live10": 947207,
+   "live_lost": 20,
+   "live_trades": 52,
+   "first18": 6253275,
+   "last18": 70241198,
+   "no_big": 125290537,
+   "real": 22385257,
+   "fall": -54.7,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    4,
+    1
+   ],
+   "refused": [
+    33,
+    11,
+    1
+   ]
+  },
+  {
+   "name": "B line 15.81 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 89,
+   "trades": 229,
+   "all36": 4504334188,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11273938,
+   "last18": 38885660,
+   "no_big": 85678943,
+   "real": 22760707,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    31,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B only in the afternoon",
+   "cond": "four",
+   "lost": 96,
+   "trades": 239,
+   "all36": 4429910790,
+   "live10": 605970,
+   "live_lost": 25,
+   "live_trades": 59,
+   "first18": 9294236,
+   "last18": 46387277,
+   "no_big": 83688734,
+   "real": 22090004,
+   "fall": -63.7,
+   "vs_four": [
+    11,
+    2
+   ],
+   "vs_bg": [
+    5,
+    3
+   ],
+   "refused": [
+    21,
+    3,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [lead]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 223,
+   "all36": 4420593696,
+   "live10": 702027,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 10853863,
+   "last18": 39687825,
+   "no_big": 84226729,
+   "real": 22789089,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    33,
+    16,
+    2
+   ]
+  },
+  {
+   "name": "B line 16.00 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 90,
+   "trades": 230,
+   "all36": 4398321910,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11273938,
+   "last18": 37990623,
+   "no_big": 83770403,
+   "real": 22677421,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.75 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 233,
+   "all36": 4380168520,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 10296400,
+   "last18": 41430800,
+   "no_big": 82889494,
+   "real": 22660106,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    2,
+    0
+   ],
+   "refused": [
+    30,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 17.00 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 90,
+   "trades": 229,
+   "all36": 4363327100,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 11185002,
+   "last18": 37990623,
+   "no_big": 82614921,
+   "real": 22682404,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    29,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [lead]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 213,
+   "all36": 4346684763,
+   "live10": 808308,
+   "live_lost": 21,
+   "live_trades": 53,
+   "first18": 10883060,
+   "last18": 38859471,
+   "no_big": 82950889,
+   "real": 22836500,
+   "fall": -59.5,
+   "vs_four": [
+    18,
+    8
+   ],
+   "vs_bg": [
+    8,
+    5
+   ],
+   "refused": [
+    42,
+    25,
+    3
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [lead]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 213,
+   "all36": 4346684763,
+   "live10": 808308,
+   "live_lost": 21,
+   "live_trades": 53,
+   "first18": 10883060,
+   "last18": 38859471,
+   "no_big": 82950889,
+   "real": 22836500,
+   "fall": -59.5,
+   "vs_four": [
+    18,
+    8
+   ],
+   "vs_bg": [
+    8,
+    5
+   ],
+   "refused": [
+    42,
+    25,
+    3
+   ]
+  },
+  {
+   "name": "B line 16.00 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 89,
+   "trades": 227,
+   "all36": 4342318334,
+   "live10": 638294,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 11169961,
+   "last18": 37846778,
+   "no_big": 82361112,
+   "real": 22718744,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    31,
+    11,
+    0
+   ]
+  },
+  {
+   "name": "B line 12.83 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 236,
+   "all36": 4335520523,
+   "live10": 595622,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 9289839,
+   "last18": 45474570,
+   "no_big": 82646381,
+   "real": 22481282,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    1
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    24,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B line 13.09 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 236,
+   "all36": 4335520523,
+   "live10": 595622,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 9289839,
+   "last18": 45474570,
+   "no_big": 82646381,
+   "real": 22481282,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    1
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    24,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [notlead]",
+   "cond": "four",
+   "lost": 72,
+   "trades": 188,
+   "all36": 4286136751,
+   "live10": 638684,
+   "live_lost": 20,
+   "live_trades": 48,
+   "first18": 14605254,
+   "last18": 28552096,
+   "no_big": 80656109,
+   "real": 23542395,
+   "fall": -58.1,
+   "vs_four": [
+    15,
+    9
+   ],
+   "vs_bg": [
+    7,
+    7
+   ],
+   "refused": [
+    57,
+    37,
+    4
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 on d57 [all]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 227,
+   "all36": 4276123390,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 10311291,
+   "last18": 40438136,
+   "no_big": 81753056,
+   "real": 22675685,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    32,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "B line 13.50 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 236,
+   "all36": 4237082012,
+   "live10": 705459,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 9289839,
+   "last18": 44419197,
+   "no_big": 80791043,
+   "real": 22442707,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    2
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    24,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "B on d57 all day, on d34 only in the midday",
+   "cond": "four",
+   "lost": 96,
+   "trades": 236,
+   "all36": 4227172034,
+   "live10": 650687,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 8986289,
+   "last18": 45804663,
+   "no_big": 80642418,
+   "real": 22470982,
+   "fall": -57.7,
+   "vs_four": [
+    11,
+    2
+   ],
+   "vs_bg": [
+    2,
+    3
+   ],
+   "refused": [
+    22,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [lead]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 212,
+   "all36": 4134603304,
+   "live10": 808308,
+   "live_lost": 21,
+   "live_trades": 53,
+   "first18": 10350665,
+   "last18": 38859471,
+   "no_big": 78596218,
+   "real": 22735047,
+   "fall": -59.5,
+   "vs_four": [
+    18,
+    9
+   ],
+   "vs_bg": [
+    8,
+    6
+   ],
+   "refused": [
+    42,
+    27,
+    3
+   ]
+  },
+  {
+   "name": "BG + no entry 12-13 [pull]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 230,
+   "all36": 4129271572,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9975017,
+   "last18": 40309602,
+   "no_big": 77689562,
+   "real": 22499598,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    1,
+    2
+   ],
+   "refused": [
+    29,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [pull]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 216,
+   "all36": 4117781603,
+   "live10": 718199,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 14994329,
+   "last18": 26895207,
+   "no_big": 78122871,
+   "real": 22894323,
+   "fall": -57.2,
+   "vs_four": [
+    13,
+    8
+   ],
+   "vs_bg": [
+    5,
+    5
+   ],
+   "refused": [
+    41,
+    17,
+    3
+   ]
+  },
+  {
+   "name": "B line 17.00 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 90,
+   "trades": 229,
+   "all36": 4113304770,
+   "live10": 838585,
+   "live_lost": 21,
+   "live_trades": 54,
+   "first18": 7462376,
+   "last18": 53691213,
+   "no_big": 77384162,
+   "real": 22404000,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    4
+   ],
+   "vs_bg": [
+    5,
+    2
+   ],
+   "refused": [
+    34,
+    12,
+    1
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 on exp [all]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 219,
+   "all36": 4107587453,
+   "live10": 392130,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 18570599,
+   "last18": 21530224,
+   "no_big": 67885105,
+   "real": 21973745,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    5
+   ],
+   "vs_bg": [
+    4,
+    3
+   ],
+   "refused": [
+    34,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG + no entry 10-11 [lead]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 218,
+   "all36": 4105644757,
+   "live10": 509611,
+   "live_lost": 21,
+   "live_trades": 48,
+   "first18": 12362486,
+   "last18": 32347449,
+   "no_big": 110323206,
+   "real": 22466841,
+   "fall": -59.5,
+   "vs_four": [
+    16,
+    8
+   ],
+   "vs_bg": [
+    6,
+    7
+   ],
+   "refused": [
+    34,
+    19,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.019 refused [pull]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 231,
+   "all36": 4101930220,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9874671,
+   "last18": 40451558,
+   "no_big": 77490727,
+   "real": 22418985,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    29,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B line 13.95 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 235,
+   "all36": 4098681067,
+   "live10": 705459,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 8986289,
+   "last18": 44419197,
+   "no_big": 78101281,
+   "real": 22383608,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    3
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    24,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.50 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 231,
+   "all36": 4050915423,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9522588,
+   "last18": 41430800,
+   "no_big": 77448165,
+   "real": 22455912,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    2,
+    0
+   ],
+   "refused": [
+    30,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 45 min on exp (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 232,
+   "all36": 4005665423,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9643959,
+   "last18": 40451558,
+   "no_big": 75979217,
+   "real": 22377581,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    27,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 [all]",
+   "cond": "four",
+   "lost": 83,
+   "trades": 211,
+   "all36": 4000136829,
+   "live10": 783404,
+   "live_lost": 20,
+   "live_trades": 50,
+   "first18": 7027783,
+   "last18": 55336321,
+   "no_big": 109642395,
+   "real": 22146365,
+   "fall": -51.4,
+   "vs_four": [
+    19,
+    8
+   ],
+   "vs_bg": [
+    9,
+    7
+   ],
+   "refused": [
+    42,
+    19,
+    3
+   ]
+  },
+  {
+   "name": "B line 17.01 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 231,
+   "all36": 3985788928,
+   "live10": 670486,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 9240835,
+   "last18": 42006384,
+   "no_big": 75659644,
+   "real": 22416155,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    28,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 30 min on exp (else 60)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 233,
+   "all36": 3975196039,
+   "live10": 639780,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 9643959,
+   "last18": 40149500,
+   "no_big": 75400171,
+   "real": 22333673,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    26,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.62 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 3962490290,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 41430800,
+   "no_big": 75319200,
+   "real": 22377723,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    29,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.75 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 3962490290,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 41430800,
+   "no_big": 75319200,
+   "real": 22377723,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    29,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.00 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 3962490290,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 41430800,
+   "no_big": 75319200,
+   "real": 22377723,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    29,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.26 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 3962490290,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 41430800,
+   "no_big": 75319200,
+   "real": 22377723,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    29,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 75 min on d57 (else 60)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 3955569672,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9522588,
+   "last18": 40451558,
+   "no_big": 75718817,
+   "real": 22372626,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.50 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 232,
+   "all36": 3955569672,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9522588,
+   "last18": 40451558,
+   "no_big": 75718817,
+   "real": 22372626,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "C1 after 11 only",
+   "cond": "four",
+   "lost": 92,
+   "trades": 230,
+   "all36": 3926285109,
+   "live10": 595580,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 10463573,
+   "last18": 36531457,
+   "no_big": 74189864,
+   "real": 22711155,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    27,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 90 min on d57 (else 60)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 231,
+   "all36": 3918122177,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9431734,
+   "last18": 40451558,
+   "no_big": 74696341,
+   "real": 22374402,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    28,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 120 min on d57 (else 60)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 231,
+   "all36": 3918122177,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9431734,
+   "last18": 40451558,
+   "no_big": 74696341,
+   "real": 22374402,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    28,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B line 13.50 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3900962695,
+   "live10": 676290,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8990949,
+   "last18": 42248831,
+   "no_big": 73590918,
+   "real": 21850458,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    3
+   ],
+   "vs_bg": [
+    1,
+    2
+   ],
+   "refused": [
+    23,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.00 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3900962695,
+   "live10": 676290,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8990949,
+   "last18": 42248831,
+   "no_big": 73590918,
+   "real": 21850458,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    3
+   ],
+   "vs_bg": [
+    1,
+    2
+   ],
+   "refused": [
+    23,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.00 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3898550418,
+   "live10": 676290,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8986289,
+   "last18": 42248831,
+   "no_big": 74291111,
+   "real": 22281286,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    3
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    24,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.00 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 234,
+   "all36": 3879775076,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40554801,
+   "no_big": 74005817,
+   "real": 22276316,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.25 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 234,
+   "all36": 3879775076,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40554801,
+   "no_big": 74005817,
+   "real": 22276316,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    0
+   ],
+   "refused": [
+    28,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 16.00 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 91,
+   "trades": 230,
+   "all36": 3875264666,
+   "live10": 727237,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 8152127,
+   "last18": 46295741,
+   "no_big": 72815111,
+   "real": 22230434,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    4,
+    2
+   ],
+   "refused": [
+    32,
+    11,
+    1
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [all]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [lead]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [orb]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [pull]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [brk]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [notlead]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.016 refused [lead+brk]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [lead]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [orb]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [brk]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.018 refused [lead+brk]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.75 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.00 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.50 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 16.00 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.75 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.00 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.50 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 16.00 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 0 min on exp (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 15 min on exp (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 45 min on exp (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 0 min on d1 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 30 min on d1 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 45 min on d1 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 75 min on d1 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 90 min on d1 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 120 min on d1 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 45 min on d1 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 60 min on d1 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 0 min on d34 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 30 min on d34 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 45 min on d34 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 75 min on d34 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 90 min on d34 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 120 min on d34 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 0 min on d34 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 15 min on d34 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 45 min on d34 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 60 min on d34 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 0 min on d57 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 30 min on d57 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "Leader rest 45 min on d57 (else 60)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B only on [d34+d57], G everywhere",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [exp+d1+d57], B everywhere",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp+d34+d57], G everywhere",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B only on [d1+d34+d57], G everywhere",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.75 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.00 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B for family books, all day",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B for family books in the morning, Leader else",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B for family books in the midday, Leader else",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B for family books in the afternoon, Leader else",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3869237074,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 40451558,
+   "no_big": 73580577,
+   "real": 22294437,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    0
+   ],
+   "refused": [
+    27,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B only on [d57], G everywhere",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3866309303,
+   "live10": 573171,
+   "live_lost": 24,
+   "live_trades": 58,
+   "first18": 9289839,
+   "last18": 40517592,
+   "no_big": 73710532,
+   "real": 22155948,
+   "fall": -57.7,
+   "vs_four": [
+    10,
+    1
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    22,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp+d57], G everywhere",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3866309303,
+   "live10": 573171,
+   "live_lost": 24,
+   "live_trades": 58,
+   "first18": 9289839,
+   "last18": 40517592,
+   "no_big": 73710532,
+   "real": 22155948,
+   "fall": -57.7,
+   "vs_four": [
+    10,
+    1
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    22,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [d1+d57], G everywhere",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3866309303,
+   "live10": 573171,
+   "live_lost": 24,
+   "live_trades": 58,
+   "first18": 9289839,
+   "last18": 40517592,
+   "no_big": 73710532,
+   "real": 22155948,
+   "fall": -57.7,
+   "vs_four": [
+    10,
+    1
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    22,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp+d1+d57], G everywhere",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3866309303,
+   "live10": 573171,
+   "live_lost": 24,
+   "live_trades": 58,
+   "first18": 9289839,
+   "last18": 40517592,
+   "no_big": 73710532,
+   "real": 22155948,
+   "fall": -57.7,
+   "vs_four": [
+    10,
+    1
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    22,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [exp+d1+d57]",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3866309303,
+   "live10": 573171,
+   "live_lost": 24,
+   "live_trades": 58,
+   "first18": 9289839,
+   "last18": 40517592,
+   "no_big": 73710532,
+   "real": 22155948,
+   "fall": -57.7,
+   "vs_four": [
+    10,
+    1
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    22,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B line 16.42 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 232,
+   "all36": 3838359818,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9240835,
+   "last18": 40451558,
+   "no_big": 72854413,
+   "real": 22299420,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    27,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B line 16.67 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 232,
+   "all36": 3838359818,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9240835,
+   "last18": 40451558,
+   "no_big": 72854413,
+   "real": 22299420,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    27,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [notlead]",
+   "cond": "four",
+   "lost": 73,
+   "trades": 189,
+   "all36": 3836910312,
+   "live10": 638684,
+   "live_lost": 20,
+   "live_trades": 48,
+   "first18": 13073665,
+   "last18": 28552096,
+   "no_big": 72493471,
+   "real": 23255959,
+   "fall": -58.1,
+   "vs_four": [
+    15,
+    9
+   ],
+   "vs_bg": [
+    6,
+    7
+   ],
+   "refused": [
+    56,
+    37,
+    4
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [notlead]",
+   "cond": "four",
+   "lost": 73,
+   "trades": 189,
+   "all36": 3836910312,
+   "live10": 638684,
+   "live_lost": 20,
+   "live_trades": 48,
+   "first18": 13073665,
+   "last18": 28552096,
+   "no_big": 72493471,
+   "real": 23255959,
+   "fall": -58.1,
+   "vs_four": [
+    15,
+    9
+   ],
+   "vs_bg": [
+    6,
+    7
+   ],
+   "refused": [
+    56,
+    37,
+    4
+   ]
+  },
+  {
+   "name": "B line 14.75 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 234,
+   "all36": 3797448229,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 10296400,
+   "last18": 35896128,
+   "no_big": 71818830,
+   "real": 22257169,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    28,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [orb]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 223,
+   "all36": 3769637852,
+   "live10": 783160,
+   "live_lost": 21,
+   "live_trades": 53,
+   "first18": 8673079,
+   "last18": 42652946,
+   "no_big": 70116168,
+   "real": 22088607,
+   "fall": -56.2,
+   "vs_four": [
+    16,
+    7
+   ],
+   "vs_bg": [
+    7,
+    5
+   ],
+   "refused": [
+    33,
+    15,
+    1
+   ]
+  },
+  {
+   "name": "B line 14.25 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 96,
+   "trades": 237,
+   "all36": 3754881658,
+   "live10": 622714,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 9344072,
+   "last18": 39133508,
+   "no_big": 71393216,
+   "real": 22383779,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    26,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.25 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 96,
+   "trades": 236,
+   "all36": 3744855404,
+   "live10": 622714,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 9344072,
+   "last18": 39028276,
+   "no_big": 71000548,
+   "real": 22401899,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    2
+   ],
+   "refused": [
+    25,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.30 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3733162869,
+   "live10": 622714,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 9314389,
+   "last18": 39028276,
+   "no_big": 71000538,
+   "real": 22181974,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    26,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.25 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3732865204,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8986289,
+   "last18": 40451558,
+   "no_big": 71132501,
+   "real": 22182645,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.33 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3732865204,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8986289,
+   "last18": 40451558,
+   "no_big": 71132501,
+   "real": 22182645,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.25 in the morning (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3732865204,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8986289,
+   "last18": 40451558,
+   "no_big": 71132501,
+   "real": 22182645,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 16.00 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 231,
+   "all36": 3722042546,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 8787649,
+   "last18": 41224779,
+   "no_big": 71042038,
+   "real": 21903594,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    30,
+    12,
+    1
+   ]
+  },
+  {
+   "name": "B line 14.12 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 97,
+   "trades": 237,
+   "all36": 3689582280,
+   "live10": 622714,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 9180434,
+   "last18": 39133508,
+   "no_big": 69030574,
+   "real": 21700292,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    1,
+    3
+   ],
+   "refused": [
+    24,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [pull]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 217,
+   "all36": 3685293744,
+   "live10": 718199,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 13419860,
+   "last18": 26895207,
+   "no_big": 70149117,
+   "real": 22607888,
+   "fall": -57.2,
+   "vs_four": [
+    13,
+    8
+   ],
+   "vs_bg": [
+    4,
+    5
+   ],
+   "refused": [
+    40,
+    17,
+    3
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [pull]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 217,
+   "all36": 3685293744,
+   "live10": 718199,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 13419860,
+   "last18": 26895207,
+   "no_big": 70149117,
+   "real": 22607888,
+   "fall": -57.2,
+   "vs_four": [
+    13,
+    8
+   ],
+   "vs_bg": [
+    4,
+    5
+   ],
+   "refused": [
+    40,
+    17,
+    3
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [brk]",
+   "cond": "four",
+   "lost": 79,
+   "trades": 203,
+   "all36": 3661452311,
+   "live10": 574308,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 9703534,
+   "last18": 36720932,
+   "no_big": 69498882,
+   "real": 22405551,
+   "fall": -60.2,
+   "vs_four": [
+    17,
+    8
+   ],
+   "vs_bg": [
+    9,
+    8
+   ],
+   "refused": [
+    41,
+    27,
+    2
+   ]
+  },
+  {
+   "name": "Leader rest 75 min on exp (else 60)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 231,
+   "all36": 3641228916,
+   "live10": 659972,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 7012206,
+   "last18": 50585260,
+   "no_big": 91947718,
+   "real": 22016735,
+   "fall": -58.6,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    8,
+    1
+   ]
+  },
+  {
+   "name": "Breakout off on exactly 4 days out",
+   "cond": "four",
+   "lost": 90,
+   "trades": 224,
+   "all36": 3638871457,
+   "live10": 666547,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 10027390,
+   "last18": 35436698,
+   "no_big": 69397079,
+   "real": 22083887,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    3
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    31,
+    12,
+    1
+   ]
+  },
+  {
+   "name": "family-twice rest 45 min on d57 (else 30)",
+   "cond": "four",
+   "lost": 93,
+   "trades": 231,
+   "all36": 3623890330,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8723998,
+   "last18": 40451558,
+   "no_big": 68814455,
+   "real": 22191154,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    4
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    29,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B only in the morning+afternoon",
+   "cond": "four",
+   "lost": 96,
+   "trades": 239,
+   "all36": 3621776212,
+   "live10": 582219,
+   "live_lost": 25,
+   "live_trades": 60,
+   "first18": 9629321,
+   "last18": 36621944,
+   "no_big": 69024516,
+   "real": 21999576,
+   "fall": -65.3,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    4,
+    1
+   ],
+   "refused": [
+    25,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 15 min on d57 (else 30)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 234,
+   "all36": 3618166560,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8711576,
+   "last18": 40451558,
+   "no_big": 68061173,
+   "real": 21831033,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    5
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.021 refused [all]",
+   "cond": "four",
+   "lost": 74,
+   "trades": 192,
+   "all36": 3616272807,
+   "live10": 684464,
+   "live_lost": 19,
+   "live_trades": 46,
+   "first18": 11830052,
+   "last18": 29685917,
+   "no_big": 68478473,
+   "real": 22883111,
+   "fall": -54.7,
+   "vs_four": [
+    14,
+    7
+   ],
+   "vs_bg": [
+    4,
+    6
+   ],
+   "refused": [
+    51,
+    36,
+    8
+   ]
+  },
+  {
+   "name": "B line 13.50 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3613706189,
+   "live10": 581153,
+   "live_lost": 25,
+   "live_trades": 59,
+   "first18": 9629321,
+   "last18": 36542800,
+   "no_big": 68868935,
+   "real": 22018953,
+   "fall": -65.3,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    3,
+    1
+   ],
+   "refused": [
+    25,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "B only in the midday",
+   "cond": "four",
+   "lost": 101,
+   "trades": 243,
+   "all36": 3584222896,
+   "live10": 601816,
+   "live_lost": 27,
+   "live_trades": 62,
+   "first18": 8287886,
+   "last18": 42111285,
+   "no_big": 68488952,
+   "real": 21674543,
+   "fall": -54.7,
+   "vs_four": [
+    9,
+    1
+   ],
+   "vs_bg": [
+    4,
+    6
+   ],
+   "refused": [
+    15,
+    3,
+    0
+   ]
+  },
+  {
+   "name": "B line 13.31 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 95,
+   "trades": 236,
+   "all36": 3565742470,
+   "live10": 595622,
+   "live_lost": 23,
+   "live_trades": 57,
+   "first18": 9289839,
+   "last18": 37379363,
+   "no_big": 67992342,
+   "real": 21966252,
+   "fall": -57.7,
+   "vs_four": [
+    12,
+    2
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    24,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 on d34 [all]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 227,
+   "all36": 3558160061,
+   "live10": 535913,
+   "live_lost": 23,
+   "live_trades": 54,
+   "first18": 10835191,
+   "last18": 31969341,
+   "no_big": 67567398,
+   "real": 22086160,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    2,
+    3
+   ],
+   "refused": [
+    31,
+    12,
+    2
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [lead+brk]",
+   "cond": "four",
+   "lost": 68,
+   "trades": 181,
+   "all36": 3512441696,
+   "live10": 709778,
+   "live_lost": 19,
+   "live_trades": 47,
+   "first18": 9862842,
+   "last18": 34668339,
+   "no_big": 66244335,
+   "real": 22485319,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    10
+   ],
+   "vs_bg": [
+    12,
+    10
+   ],
+   "refused": [
+    56,
+    48,
+    5
+   ]
+  },
+  {
+   "name": "Leader rest 0 min on exp (else 60)",
+   "cond": "four",
+   "lost": 96,
+   "trades": 235,
+   "all36": 3498133279,
+   "live10": 639780,
+   "live_lost": 24,
+   "live_trades": 57,
+   "first18": 8486036,
+   "last18": 40149500,
+   "no_big": 66551886,
+   "real": 22004849,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    4
+   ],
+   "vs_bg": [
+    0,
+    2
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.50 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 232,
+   "all36": 3476130283,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9425110,
+   "last18": 35896128,
+   "no_big": 65315330,
+   "real": 22195859,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    27,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 on d34 [all]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 227,
+   "all36": 3467245160,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8185495,
+   "last18": 41253915,
+   "no_big": 64997431,
+   "real": 22314193,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    33,
+    10,
+    1
+   ]
+  },
+  {
+   "name": "B line 16.00 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 231,
+   "all36": 3444778276,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9339671,
+   "last18": 35896128,
+   "no_big": 64697303,
+   "real": 22197635,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    1,
+    2
+   ],
+   "refused": [
+    27,
+    11,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.67 on d34 (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3435393895,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 35896128,
+   "no_big": 65344421,
+   "real": 21974786,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    27,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B line 14.75 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3435393895,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 35896128,
+   "no_big": 65344421,
+   "real": 21974786,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    27,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "B line 15.00 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 233,
+   "all36": 3435393895,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 9314389,
+   "last18": 35896128,
+   "no_big": 65344421,
+   "real": 21974786,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    27,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 on d1 [all]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 231,
+   "all36": 3374055177,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 8122465,
+   "last18": 40451558,
+   "no_big": 63763442,
+   "real": 21928466,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    0,
+    2
+   ],
+   "refused": [
+    27,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [brk]",
+   "cond": "four",
+   "lost": 90,
+   "trades": 224,
+   "all36": 3371621871,
+   "live10": 623123,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 8374608,
+   "last18": 39201166,
+   "no_big": 63562803,
+   "real": 22354682,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    31,
+    14,
+    0
+   ]
+  },
+  {
+   "name": "Breakout off on exactly 1 day out",
+   "cond": "four",
+   "lost": 90,
+   "trades": 224,
+   "all36": 3371621871,
+   "live10": 623123,
+   "live_lost": 22,
+   "live_trades": 52,
+   "first18": 8374608,
+   "last18": 39201166,
+   "no_big": 63562803,
+   "real": 22354682,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    31,
+    14,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 10-11 [brk]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 228,
+   "all36": 3365407230,
+   "live10": 635369,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 6376499,
+   "last18": 51385430,
+   "no_big": 63881534,
+   "real": 22243422,
+   "fall": -60.5,
+   "vs_four": [
+    15,
+    7
+   ],
+   "vs_bg": [
+    4,
+    3
+   ],
+   "refused": [
+    29,
+    13,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=6 refused [all]",
+   "cond": "four",
+   "lost": 77,
+   "trades": 196,
+   "all36": 3363370254,
+   "live10": 554740,
+   "live_lost": 21,
+   "live_trades": 48,
+   "first18": 11256996,
+   "last18": 29099493,
+   "no_big": 63524189,
+   "real": 22564078,
+   "fall": -61.3,
+   "vs_four": [
+    14,
+    7
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    47,
+    34,
+    7
+   ]
+  },
+  {
+   "name": "B only on d57 and only in the afternoon",
+   "cond": "four",
+   "lost": 98,
+   "trades": 241,
+   "all36": 3324507848,
+   "live10": 495967,
+   "live_lost": 26,
+   "live_trades": 60,
+   "first18": 9294236,
+   "last18": 34769190,
+   "no_big": 62812300,
+   "real": 21288214,
+   "fall": -63.7,
+   "vs_four": [
+    9,
+    2
+   ],
+   "vs_bg": [
+    4,
+    5
+   ],
+   "refused": [
+    19,
+    2,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 0 min on d57 (else 30)",
+   "cond": "four",
+   "lost": 97,
+   "trades": 236,
+   "all36": 3292476448,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 7927153,
+   "last18": 40451558,
+   "no_big": 62272914,
+   "real": 21614065,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    2
+   ],
+   "refused": [
+    21,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [exp+d1], B everywhere",
+   "cond": "four",
+   "lost": 97,
+   "trades": 236,
+   "all36": 3292476448,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 7927153,
+   "last18": 40451558,
+   "no_big": 62272914,
+   "real": 21614065,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    2
+   ],
+   "refused": [
+    21,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [exp+d1+d34], B everywhere",
+   "cond": "four",
+   "lost": 97,
+   "trades": 236,
+   "all36": 3292476448,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 7927153,
+   "last18": 40451558,
+   "no_big": 62272914,
+   "real": 21614065,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    2
+   ],
+   "refused": [
+    21,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [brk]",
+   "cond": "four",
+   "lost": 75,
+   "trades": 194,
+   "all36": 3286921759,
+   "live10": 549598,
+   "live_lost": 20,
+   "live_trades": 46,
+   "first18": 8989293,
+   "last18": 35565852,
+   "no_big": 61728671,
+   "real": 22290167,
+   "fall": -60.2,
+   "vs_four": [
+    19,
+    9
+   ],
+   "vs_bg": [
+    11,
+    10
+   ],
+   "refused": [
+    45,
+    33,
+    2
+   ]
+  },
+  {
+   "name": "Breakout off every day",
+   "cond": "four",
+   "lost": 75,
+   "trades": 194,
+   "all36": 3286921759,
+   "live10": 549598,
+   "live_lost": 20,
+   "live_trades": 46,
+   "first18": 8989293,
+   "last18": 35565852,
+   "no_big": 61728671,
+   "real": 22290167,
+   "fall": -60.2,
+   "vs_four": [
+    19,
+    9
+   ],
+   "vs_bg": [
+    11,
+    10
+   ],
+   "refused": [
+    45,
+    33,
+    2
+   ]
+  },
+  {
+   "name": "B only on d57 and only in the midday",
+   "cond": "four",
+   "lost": 101,
+   "trades": 245,
+   "all36": 3277879366,
+   "live10": 531155,
+   "live_lost": 27,
+   "live_trades": 63,
+   "first18": 8566993,
+   "last18": 37256246,
+   "no_big": 62708092,
+   "real": 21359509,
+   "fall": -53.9,
+   "vs_four": [
+    8,
+    0
+   ],
+   "vs_bg": [
+    5,
+    6
+   ],
+   "refused": [
+    15,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [notlead]",
+   "cond": "four",
+   "lost": 64,
+   "trades": 169,
+   "all36": 3275727949,
+   "live10": 519698,
+   "live_lost": 18,
+   "live_trades": 41,
+   "first18": 13259433,
+   "last18": 24035675,
+   "no_big": 62083857,
+   "real": 22949684,
+   "fall": -52.5,
+   "vs_four": [
+    17,
+    11
+   ],
+   "vs_bg": [
+    8,
+    10
+   ],
+   "refused": [
+    66,
+    49,
+    5
+   ]
+  },
+  {
+   "name": "BG + no entry 14-16 [brk]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 231,
+   "all36": 3259258029,
+   "live10": 570707,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 9314389,
+   "last18": 34067515,
+   "no_big": 61980739,
+   "real": 21894079,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    0,
+    2
+   ],
+   "refused": [
+    27,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [lead]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 229,
+   "all36": 3199772145,
+   "live10": 741115,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 7555060,
+   "last18": 41224779,
+   "no_big": 60820872,
+   "real": 21750983,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    3,
+    3
+   ],
+   "refused": [
+    31,
+    16,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [notlead]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 213,
+   "all36": 3198945728,
+   "live10": 540700,
+   "live_lost": 21,
+   "live_trades": 49,
+   "first18": 9148267,
+   "last18": 34065724,
+   "no_big": 60667596,
+   "real": 22097645,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    2,
+    3
+   ],
+   "refused": [
+    37,
+    20,
+    1
+   ]
+  },
+  {
+   "name": "B on d57 all day, on d34 only in the morning",
+   "cond": "four",
+   "lost": 96,
+   "trades": 238,
+   "all36": 3162956783,
+   "live10": 554373,
+   "live_lost": 24,
+   "live_trades": 59,
+   "first18": 9629321,
+   "last18": 31981311,
+   "no_big": 60116295,
+   "real": 21634692,
+   "fall": -59.5,
+   "vs_four": [
+    11,
+    3
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    25,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "B for all books in the morning, Leader else",
+   "cond": "four",
+   "lost": 85,
+   "trades": 211,
+   "all36": 3114166235,
+   "live10": 792143,
+   "live_lost": 19,
+   "live_trades": 48,
+   "first18": 11157806,
+   "last18": 27256922,
+   "no_big": 58438339,
+   "real": 22048766,
+   "fall": -54.7,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    5,
+    4
+   ],
+   "refused": [
+    39,
+    21,
+    3
+   ]
+  },
+  {
+   "name": "B line 13.50 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 99,
+   "trades": 239,
+   "all36": 3110764775,
+   "live10": 554883,
+   "live_lost": 26,
+   "live_trades": 60,
+   "first18": 8712870,
+   "last18": 34766756,
+   "no_big": 58506108,
+   "real": 21387739,
+   "fall": -58.7,
+   "vs_four": [
+    11,
+    4
+   ],
+   "vs_bg": [
+    1,
+    3
+   ],
+   "refused": [
+    21,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 [lead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 213,
+   "all36": 3100210582,
+   "live10": 405474,
+   "live_lost": 20,
+   "live_trades": 49,
+   "first18": 15202747,
+   "last18": 19844196,
+   "no_big": 51269721,
+   "real": 21299698,
+   "fall": -59.5,
+   "vs_four": [
+    18,
+    8
+   ],
+   "vs_bg": [
+    6,
+    7
+   ],
+   "refused": [
+    37,
+    19,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [orb]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 227,
+   "all36": 3076889533,
+   "live10": 539667,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 10896167,
+   "last18": 27461094,
+   "no_big": 58156418,
+   "real": 21588416,
+   "fall": -62.9,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    2,
+    6
+   ],
+   "refused": [
+    32,
+    11,
+    4
+   ]
+  },
+  {
+   "name": "B line 17.00 in the midday (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 226,
+   "all36": 3060039080,
+   "live10": 670486,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 7989627,
+   "last18": 37269253,
+   "no_big": 57418626,
+   "real": 21781179,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    8
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    30,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "B line 14.00 in the afternoon (else 14.53)",
+   "cond": "four",
+   "lost": 98,
+   "trades": 237,
+   "all36": 3047163738,
+   "live10": 543550,
+   "live_lost": 25,
+   "live_trades": 58,
+   "first18": 8712870,
+   "last18": 34054421,
+   "no_big": 57311171,
+   "real": 21378275,
+   "fall": -59.5,
+   "vs_four": [
+    11,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    22,
+    7,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 60 min on d57 (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 231,
+   "all36": 3043836817,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 7328278,
+   "last18": 40451558,
+   "no_big": 58087018,
+   "real": 21698105,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    5
+   ],
+   "vs_bg": [
+    1,
+    2
+   ],
+   "refused": [
+    26,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [pull]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 230,
+   "all36": 3039774610,
+   "live10": 541110,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 8754034,
+   "last18": 33816472,
+   "no_big": 57519987,
+   "real": 21693629,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    28,
+    11,
+    0
+   ]
+  },
+  {
+   "name": "B line 23.42 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 91,
+   "trades": 230,
+   "all36": 3025948395,
+   "live10": 657096,
+   "live_lost": 21,
+   "live_trades": 54,
+   "first18": 9314389,
+   "last18": 31360554,
+   "no_big": 74588207,
+   "real": 21577124,
+   "fall": -59.6,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    33,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "B line 14.00 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 98,
+   "trades": 238,
+   "all36": 3010394473,
+   "live10": 543550,
+   "live_lost": 25,
+   "live_trades": 58,
+   "first18": 8585401,
+   "last18": 34149750,
+   "no_big": 57732462,
+   "real": 21322404,
+   "fall": -59.5,
+   "vs_four": [
+    11,
+    4
+   ],
+   "vs_bg": [
+    1,
+    3
+   ],
+   "refused": [
+    22,
+    6,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [orb]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 217,
+   "all36": 2998123822,
+   "live10": 651798,
+   "live_lost": 20,
+   "live_trades": 51,
+   "first18": 10146872,
+   "last18": 28885754,
+   "no_big": 55785829,
+   "real": 21382586,
+   "fall": -59.9,
+   "vs_four": [
+    17,
+    8
+   ],
+   "vs_bg": [
+    9,
+    11
+   ],
+   "refused": [
+    38,
+    18,
+    5
+   ]
+  },
+  {
+   "name": "B only in the morning+midday",
+   "cond": "four",
+   "lost": 101,
+   "trades": 242,
+   "all36": 2967429282,
+   "live10": 577432,
+   "live_lost": 27,
+   "live_trades": 62,
+   "first18": 8712870,
+   "last18": 33166544,
+   "no_big": 55814546,
+   "real": 21210415,
+   "fall": -55.8,
+   "vs_four": [
+    10,
+    3
+   ],
+   "vs_bg": [
+    2,
+    5
+   ],
+   "refused": [
+    19,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "Breakout off on exactly 5 days out",
+   "cond": "four",
+   "lost": 91,
+   "trades": 226,
+   "all36": 2951923628,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 7107161,
+   "last18": 40451558,
+   "no_big": 55874548,
+   "real": 21764190,
+   "fall": -64.7,
+   "vs_four": [
+    13,
+    6
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    31,
+    12,
+    0
+   ]
+  },
+  {
+   "name": "B line 17.44 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 229,
+   "all36": 2942437098,
+   "live10": 670486,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 6822559,
+   "last18": 42006384,
+   "no_big": 55402007,
+   "real": 21545384,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    4
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "B line 17.49 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 229,
+   "all36": 2942437098,
+   "live10": 670486,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 6822559,
+   "last18": 42006384,
+   "no_big": 55402007,
+   "real": 21545384,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    4
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "B line 17.90 on d1 (else 14.53)",
+   "cond": "four",
+   "lost": 92,
+   "trades": 229,
+   "all36": 2942437098,
+   "live10": 670486,
+   "live_lost": 22,
+   "live_trades": 55,
+   "first18": 6822559,
+   "last18": 42006384,
+   "no_big": 55402007,
+   "real": 21545384,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    4
+   ],
+   "vs_bg": [
+    2,
+    1
+   ],
+   "refused": [
+    29,
+    9,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [pull]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 214,
+   "all36": 2933704082,
+   "live10": 602385,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 12779174,
+   "last18": 22487053,
+   "no_big": 55513096,
+   "real": 22077876,
+   "fall": -57.2,
+   "vs_four": [
+    14,
+    9
+   ],
+   "vs_bg": [
+    4,
+    8
+   ],
+   "refused": [
+    41,
+    20,
+    3
+   ]
+  },
+  {
+   "name": "B only on d57 and only in the morning",
+   "cond": "four",
+   "lost": 102,
+   "trades": 246,
+   "all36": 2800602014,
+   "live10": 443896,
+   "live_lost": 28,
+   "live_trades": 63,
+   "first18": 8694582,
+   "last18": 31317372,
+   "no_big": 53076327,
+   "real": 20950891,
+   "fall": -61.3,
+   "vs_four": [
+    7,
+    1
+   ],
+   "vs_bg": [
+    5,
+    7
+   ],
+   "refused": [
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 [all]",
+   "cond": "four",
+   "lost": 77,
+   "trades": 203,
+   "all36": 2774453621,
+   "live10": 328449,
+   "live_lost": 20,
+   "live_trades": 47,
+   "first18": 12145656,
+   "last18": 22216676,
+   "no_big": 45254946,
+   "real": 20919941,
+   "fall": -59.5,
+   "vs_four": [
+    20,
+    10
+   ],
+   "vs_bg": [
+    12,
+    9
+   ],
+   "refused": [
+    45,
+    21,
+    3
+   ]
+  },
+  {
+   "name": "B only on [d34], G everywhere",
+   "cond": "four",
+   "lost": 100,
+   "trades": 241,
+   "all36": 2759871411,
+   "live10": 497859,
+   "live_lost": 27,
+   "live_trades": 61,
+   "first18": 8585401,
+   "last18": 31303228,
+   "no_big": 52930490,
+   "real": 21051629,
+   "fall": -62.9,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    19,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp+d34], G everywhere",
+   "cond": "four",
+   "lost": 100,
+   "trades": 241,
+   "all36": 2759871411,
+   "live10": 497859,
+   "live_lost": 27,
+   "live_trades": 61,
+   "first18": 8585401,
+   "last18": 31303228,
+   "no_big": 52930490,
+   "real": 21051629,
+   "fall": -62.9,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    19,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [d1+d34], G everywhere",
+   "cond": "four",
+   "lost": 100,
+   "trades": 241,
+   "all36": 2759871411,
+   "live10": 497859,
+   "live_lost": 27,
+   "live_trades": 61,
+   "first18": 8585401,
+   "last18": 31303228,
+   "no_big": 52930490,
+   "real": 21051629,
+   "fall": -62.9,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    19,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp+d1+d34], G everywhere",
+   "cond": "four",
+   "lost": 100,
+   "trades": 241,
+   "all36": 2759871411,
+   "live10": 497859,
+   "live_lost": 27,
+   "live_trades": 61,
+   "first18": 8585401,
+   "last18": 31303228,
+   "no_big": 52930490,
+   "real": 21051629,
+   "fall": -62.9,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    19,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B only on [none], G everywhere",
+   "cond": "four",
+   "lost": 102,
+   "trades": 246,
+   "all36": 2759138345,
+   "live10": 443896,
+   "live_lost": 28,
+   "live_trades": 63,
+   "first18": 8566993,
+   "last18": 31317372,
+   "no_big": 52995298,
+   "real": 20913140,
+   "fall": -61.3,
+   "vs_four": [
+    7,
+    1
+   ],
+   "vs_bg": [
+    5,
+    7
+   ],
+   "refused": [
+    14,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp], G everywhere",
+   "cond": "four",
+   "lost": 102,
+   "trades": 246,
+   "all36": 2759138345,
+   "live10": 443896,
+   "live_lost": 28,
+   "live_trades": 63,
+   "first18": 8566993,
+   "last18": 31317372,
+   "no_big": 52995298,
+   "real": 20913140,
+   "fall": -61.3,
+   "vs_four": [
+    7,
+    1
+   ],
+   "vs_bg": [
+    5,
+    7
+   ],
+   "refused": [
+    14,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B only on [d1], G everywhere",
+   "cond": "four",
+   "lost": 102,
+   "trades": 246,
+   "all36": 2759138345,
+   "live10": 443896,
+   "live_lost": 28,
+   "live_trades": 63,
+   "first18": 8566993,
+   "last18": 31317372,
+   "no_big": 52995298,
+   "real": 20913140,
+   "fall": -61.3,
+   "vs_four": [
+    7,
+    1
+   ],
+   "vs_bg": [
+    5,
+    7
+   ],
+   "refused": [
+    14,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B only on [exp+d1], G everywhere",
+   "cond": "four",
+   "lost": 102,
+   "trades": 246,
+   "all36": 2759138345,
+   "live10": 443896,
+   "live_lost": 28,
+   "live_trades": 63,
+   "first18": 8566993,
+   "last18": 31317372,
+   "no_big": 52995298,
+   "real": 20913140,
+   "fall": -61.3,
+   "vs_four": [
+    7,
+    1
+   ],
+   "vs_bg": [
+    5,
+    7
+   ],
+   "refused": [
+    14,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B for all books in the midday, Leader else",
+   "cond": "four",
+   "lost": 91,
+   "trades": 223,
+   "all36": 2610275491,
+   "live10": 654255,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 10592523,
+   "last18": 24058948,
+   "no_big": 49277271,
+   "real": 21439031,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    8
+   ],
+   "vs_bg": [
+    6,
+    4
+   ],
+   "refused": [
+    33,
+    13,
+    3
+   ]
+  },
+  {
+   "name": "B line 24.72 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 87,
+   "trades": 222,
+   "all36": 2582743693,
+   "live10": 745291,
+   "live_lost": 18,
+   "live_trades": 48,
+   "first18": 9314389,
+   "last18": 26534077,
+   "no_big": 85008987,
+   "real": 20606357,
+   "fall": -59.1,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    1,
+    1
+   ],
+   "refused": [
+    35,
+    12,
+    3
+   ]
+  },
+  {
+   "name": "B line 13.50 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 100,
+   "trades": 240,
+   "all36": 2580042739,
+   "live10": 467351,
+   "live_lost": 27,
+   "live_trades": 60,
+   "first18": 8585401,
+   "last18": 29264327,
+   "no_big": 49480998,
+   "real": 20903619,
+   "fall": -65.3,
+   "vs_four": [
+    10,
+    5
+   ],
+   "vs_bg": [
+    1,
+    4
+   ],
+   "refused": [
+    19,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "B line 13.83 on d57 (else 14.53)",
+   "cond": "four",
+   "lost": 100,
+   "trades": 240,
+   "all36": 2580042739,
+   "live10": 467351,
+   "live_lost": 27,
+   "live_trades": 60,
+   "first18": 8585401,
+   "last18": 29264327,
+   "no_big": 49480998,
+   "real": 20903619,
+   "fall": -65.3,
+   "vs_four": [
+    10,
+    5
+   ],
+   "vs_bg": [
+    1,
+    4
+   ],
+   "refused": [
+    19,
+    5,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [orb]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 226,
+   "all36": 2547115230,
+   "live10": 700568,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 6573709,
+   "last18": 38030084,
+   "no_big": 48504701,
+   "real": 21277415,
+   "fall": -56.2,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    4,
+    4
+   ],
+   "refused": [
+    30,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [orb]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 226,
+   "all36": 2547115230,
+   "live10": 700568,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 6573709,
+   "last18": 38030084,
+   "no_big": 48504701,
+   "real": 21277415,
+   "fall": -56.2,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    4,
+    4
+   ],
+   "refused": [
+    30,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [orb]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 226,
+   "all36": 2547115230,
+   "live10": 700568,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 6573709,
+   "last18": 38030084,
+   "no_big": 48504701,
+   "real": 21277415,
+   "fall": -56.2,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    4,
+    4
+   ],
+   "refused": [
+    30,
+    14,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [brk]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 220,
+   "all36": 2463952440,
+   "live10": 666547,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 7984947,
+   "last18": 30061864,
+   "no_big": 46874527,
+   "real": 20945724,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    5
+   ],
+   "vs_bg": [
+    3,
+    4
+   ],
+   "refused": [
+    33,
+    13,
+    2
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 [brk]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 230,
+   "all36": 2382612157,
+   "live10": 594335,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 6066888,
+   "last18": 38241562,
+   "no_big": 45216800,
+   "real": 21012365,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    28,
+    10,
+    0
+   ]
+  },
+  {
+   "name": "B only in the morning",
+   "cond": "four",
+   "lost": 102,
+   "trades": 246,
+   "all36": 2289714732,
+   "live10": 428461,
+   "live_lost": 28,
+   "live_trades": 64,
+   "first18": 9006757,
+   "last18": 24793091,
+   "no_big": 43264577,
+   "real": 20429635,
+   "fall": -62.9,
+   "vs_four": [
+    8,
+    3
+   ],
+   "vs_bg": [
+    4,
+    6
+   ],
+   "refused": [
+    18,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [pull]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 203,
+   "all36": 2168606868,
+   "live10": 601186,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 11798380,
+   "last18": 17918028,
+   "no_big": 40953063,
+   "real": 21556842,
+   "fall": -67.1,
+   "vs_four": [
+    13,
+    11
+   ],
+   "vs_bg": [
+    7,
+    10
+   ],
+   "refused": [
+    46,
+    24,
+    6
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [orb]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 220,
+   "all36": 2084125907,
+   "live10": 582700,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 7682810,
+   "last18": 26430834,
+   "no_big": 39244119,
+   "real": 20661248,
+   "fall": -59.9,
+   "vs_four": [
+    15,
+    7
+   ],
+   "vs_bg": [
+    6,
+    9
+   ],
+   "refused": [
+    34,
+    17,
+    4
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [orb]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 220,
+   "all36": 2084125907,
+   "live10": 582700,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 7682810,
+   "last18": 26430834,
+   "no_big": 39244119,
+   "real": 20661248,
+   "fall": -59.9,
+   "vs_four": [
+    15,
+    7
+   ],
+   "vs_bg": [
+    6,
+    9
+   ],
+   "refused": [
+    34,
+    17,
+    4
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [orb]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 220,
+   "all36": 2023373653,
+   "live10": 582700,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 7682810,
+   "last18": 25752965,
+   "no_big": 38106293,
+   "real": 20571394,
+   "fall": -59.9,
+   "vs_four": [
+    15,
+    7
+   ],
+   "vs_bg": [
+    6,
+    10
+   ],
+   "refused": [
+    35,
+    17,
+    5
+   ]
+  },
+  {
+   "name": "B + G only on [exp+d1+d34]",
+   "cond": "four",
+   "lost": 105,
+   "trades": 247,
+   "all36": 2014168683,
+   "live10": 506653,
+   "live_lost": 29,
+   "live_trades": 64,
+   "first18": 6905801,
+   "last18": 28574518,
+   "no_big": 38208880,
+   "real": 20439833,
+   "fall": -62.4,
+   "vs_four": [
+    7,
+    3
+   ],
+   "vs_bg": [
+    1,
+    6
+   ],
+   "refused": [
+    12,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [exp+d1]",
+   "cond": "four",
+   "lost": 107,
+   "trades": 252,
+   "all36": 2012802924,
+   "live10": 452417,
+   "live_lost": 30,
+   "live_trades": 66,
+   "first18": 6887000,
+   "last18": 28509274,
+   "no_big": 37829868,
+   "real": 20301344,
+   "fall": -60.9,
+   "vs_four": [
+    4,
+    0
+   ],
+   "vs_bg": [
+    4,
+    9
+   ],
+   "refused": [
+    7,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [lead+brk]",
+   "cond": "four",
+   "lost": 86,
+   "trades": 215,
+   "all36": 1999958712,
+   "live10": 762665,
+   "live_lost": 21,
+   "live_trades": 53,
+   "first18": 6475286,
+   "last18": 30098602,
+   "no_big": 37865150,
+   "real": 20380546,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    5,
+    5
+   ],
+   "refused": [
+    37,
+    22,
+    3
+   ]
+  },
+  {
+   "name": "B + G only on [exp+d57]",
+   "cond": "four",
+   "lost": 98,
+   "trades": 239,
+   "all36": 1992499991,
+   "live10": 573171,
+   "live_lost": 24,
+   "live_trades": 58,
+   "first18": 4789284,
+   "last18": 40517592,
+   "no_big": 37559065,
+   "real": 20379181,
+   "fall": -58.4,
+   "vs_four": [
+    9,
+    1
+   ],
+   "vs_bg": [
+    3,
+    4
+   ],
+   "refused": [
+    20,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 0 min on d1 (else 30)",
+   "cond": "four",
+   "lost": 96,
+   "trades": 234,
+   "all36": 1991691286,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4796313,
+   "last18": 40451558,
+   "no_big": 37715754,
+   "real": 20517671,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "family-twice rest 15 min on d1 (else 30)",
+   "cond": "four",
+   "lost": 96,
+   "trades": 234,
+   "all36": 1991691286,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4796313,
+   "last18": 40451558,
+   "no_big": 37715754,
+   "real": 20517671,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [exp+d57], B everywhere",
+   "cond": "four",
+   "lost": 96,
+   "trades": 234,
+   "all36": 1991691286,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4796313,
+   "last18": 40451558,
+   "no_big": 37715754,
+   "real": 20517671,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [exp+d34+d57], B everywhere",
+   "cond": "four",
+   "lost": 96,
+   "trades": 234,
+   "all36": 1991691286,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4796313,
+   "last18": 40451558,
+   "no_big": 37715754,
+   "real": 20517671,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [exp+d34+d57]",
+   "cond": "four",
+   "lost": 96,
+   "trades": 234,
+   "all36": 1991691286,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4796313,
+   "last18": 40451558,
+   "no_big": 37715754,
+   "real": 20517671,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    4
+   ],
+   "vs_bg": [
+    0,
+    1
+   ],
+   "refused": [
+    25,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+theta>-0.025 refused [all]",
+   "cond": "four",
+   "lost": 59,
+   "trades": 158,
+   "all36": 1895719659,
+   "live10": 684464,
+   "live_lost": 19,
+   "live_trades": 46,
+   "first18": 8986067,
+   "last18": 20646377,
+   "no_big": 35985223,
+   "real": 21712528,
+   "fall": -55.8,
+   "vs_four": [
+    14,
+    10
+   ],
+   "vs_bg": [
+    5,
+    9
+   ],
+   "refused": [
+    76,
+    59,
+    10
+   ]
+  },
+  {
+   "name": "BG + no entry 11-12 on d1 [all]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 230,
+   "all36": 1841232002,
+   "live10": 622314,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 4576506,
+   "last18": 39200520,
+   "no_big": 34938506,
+   "real": 20307687,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    1,
+    3
+   ],
+   "refused": [
+    27,
+    11,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 13-14 [pull]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 227,
+   "all36": 1790690970,
+   "live10": 615229,
+   "live_lost": 21,
+   "live_trades": 53,
+   "first18": 7413487,
+   "last18": 23656842,
+   "no_big": 33860321,
+   "real": 20396520,
+   "fall": -54.7,
+   "vs_four": [
+    12,
+    9
+   ],
+   "vs_bg": [
+    1,
+    6
+   ],
+   "refused": [
+    29,
+    13,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [lead+brk]",
+   "cond": "four",
+   "lost": 69,
+   "trades": 180,
+   "all36": 1771231992,
+   "live10": 597045,
+   "live_lost": 19,
+   "live_trades": 44,
+   "first18": 3689560,
+   "last18": 46745849,
+   "no_big": 32563990,
+   "real": 20167202,
+   "fall": -60.2,
+   "vs_four": [
+    18,
+    10
+   ],
+   "vs_bg": [
+    9,
+    8
+   ],
+   "refused": [
+    55,
+    46,
+    5
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [pull]",
+   "cond": "four",
+   "lost": 89,
+   "trades": 215,
+   "all36": 1770617757,
+   "live10": 542211,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 9220195,
+   "last18": 18726085,
+   "no_big": 33300275,
+   "real": 20680422,
+   "fall": -64.9,
+   "vs_four": [
+    13,
+    8
+   ],
+   "vs_bg": [
+    4,
+    6
+   ],
+   "refused": [
+    33,
+    18,
+    5
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [pull]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 201,
+   "all36": 1747732460,
+   "live10": 601186,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 9510411,
+   "last18": 17918028,
+   "no_big": 33127105,
+   "real": 21122836,
+   "fall": -67.1,
+   "vs_four": [
+    13,
+    11
+   ],
+   "vs_bg": [
+    7,
+    10
+   ],
+   "refused": [
+    46,
+    26,
+    6
+   ]
+  },
+  {
+   "name": "BG + no entry 13-14 [brk]",
+   "cond": "four",
+   "lost": 93,
+   "trades": 230,
+   "all36": 1729592536,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 6090984,
+   "last18": 27594142,
+   "no_big": 32684715,
+   "real": 19873594,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    6
+   ],
+   "vs_bg": [
+    1,
+    3
+   ],
+   "refused": [
+    27,
+    10,
+    2
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [pull]",
+   "cond": "four",
+   "lost": 81,
+   "trades": 199,
+   "all36": 1720893938,
+   "live10": 601186,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 13553930,
+   "last18": 12361870,
+   "no_big": 32708294,
+   "real": 21430095,
+   "fall": -67.1,
+   "vs_four": [
+    13,
+    12
+   ],
+   "vs_bg": [
+    8,
+    11
+   ],
+   "refused": [
+    46,
+    27,
+    8
+   ]
+  },
+  {
+   "name": "BG+dte>=5 refused [all]",
+   "cond": "four",
+   "lost": 60,
+   "trades": 159,
+   "all36": 1696717839,
+   "live10": 684464,
+   "live_lost": 19,
+   "live_trades": 46,
+   "first18": 8043928,
+   "last18": 20646377,
+   "no_big": 32062655,
+   "real": 21426093,
+   "fall": -55.8,
+   "vs_four": [
+    14,
+    10
+   ],
+   "vs_bg": [
+    4,
+    9
+   ],
+   "refused": [
+    75,
+    59,
+    10
+   ]
+  },
+  {
+   "name": "BG+band d57 refused [all]",
+   "cond": "four",
+   "lost": 60,
+   "trades": 159,
+   "all36": 1696717839,
+   "live10": 684464,
+   "live_lost": 19,
+   "live_trades": 46,
+   "first18": 8043928,
+   "last18": 20646377,
+   "no_big": 32062655,
+   "real": 21426093,
+   "fall": -55.8,
+   "vs_four": [
+    14,
+    10
+   ],
+   "vs_bg": [
+    4,
+    9
+   ],
+   "refused": [
+    75,
+    59,
+    10
+   ]
+  },
+  {
+   "name": "G only on [exp], B everywhere",
+   "cond": "four",
+   "lost": 99,
+   "trades": 237,
+   "all36": 1694565230,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4082425,
+   "last18": 40451558,
+   "no_big": 31789304,
+   "real": 19561987,
+   "fall": -61.3,
+   "vs_four": [
+    11,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    19,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [exp+d34], B everywhere",
+   "cond": "four",
+   "lost": 99,
+   "trades": 237,
+   "all36": 1694565230,
+   "live10": 647404,
+   "live_lost": 23,
+   "live_trades": 56,
+   "first18": 4082425,
+   "last18": 40451558,
+   "no_big": 31789304,
+   "real": 19561987,
+   "fall": -61.3,
+   "vs_four": [
+    11,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    19,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 9-10 [pull]",
+   "cond": "four",
+   "lost": 89,
+   "trades": 217,
+   "all36": 1600109588,
+   "live10": 519884,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 8592594,
+   "last18": 18151608,
+   "no_big": 44956689,
+   "real": 20029633,
+   "fall": -56.6,
+   "vs_four": [
+    14,
+    12
+   ],
+   "vs_bg": [
+    7,
+    10
+   ],
+   "refused": [
+    35,
+    16,
+    6
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [notlead]",
+   "cond": "four",
+   "lost": 60,
+   "trades": 157,
+   "all36": 1564356710,
+   "live10": 440529,
+   "live_lost": 17,
+   "live_trades": 40,
+   "first18": 12784183,
+   "last18": 11930273,
+   "no_big": 29520479,
+   "real": 20780223,
+   "fall": -51.9,
+   "vs_four": [
+    16,
+    11
+   ],
+   "vs_bg": [
+    9,
+    12
+   ],
+   "refused": [
+    73,
+    52,
+    12
+   ]
+  },
+  {
+   "name": "B for all books in the afternoon, Leader else",
+   "cond": "four",
+   "lost": 92,
+   "trades": 223,
+   "all36": 1562675672,
+   "live10": 438936,
+   "live_lost": 23,
+   "live_trades": 53,
+   "first18": 11354528,
+   "last18": 13498375,
+   "no_big": 29684614,
+   "real": 19917090,
+   "fall": -59.5,
+   "vs_four": [
+    13,
+    7
+   ],
+   "vs_bg": [
+    2,
+    6
+   ],
+   "refused": [
+    32,
+    16,
+    2
+   ]
+  },
+  {
+   "name": "BG + no entry 10-11 [pull]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 224,
+   "all36": 1476359103,
+   "live10": 559199,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 5933713,
+   "last18": 24230415,
+   "no_big": 27663182,
+   "real": 20113037,
+   "fall": -65.3,
+   "vs_four": [
+    12,
+    8
+   ],
+   "vs_bg": [
+    3,
+    6
+   ],
+   "refused": [
+    30,
+    14,
+    2
+   ]
+  },
+  {
+   "name": "family-twice rest 60 min on exp (else 30)",
+   "cond": "four",
+   "lost": 94,
+   "trades": 228,
+   "all36": 1405491090,
+   "live10": 413489,
+   "live_lost": 23,
+   "live_trades": 55,
+   "first18": 8655819,
+   "last18": 15825340,
+   "no_big": 26830734,
+   "real": 19408301,
+   "fall": -59.5,
+   "vs_four": [
+    12,
+    5
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    27,
+    11,
+    2
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [pull]",
+   "cond": "four",
+   "lost": 80,
+   "trades": 196,
+   "all36": 1349194138,
+   "live10": 511707,
+   "live_lost": 21,
+   "live_trades": 51,
+   "first18": 12711783,
+   "last18": 10331764,
+   "no_big": 25534546,
+   "real": 20833149,
+   "fall": -67.1,
+   "vs_four": [
+    13,
+    14
+   ],
+   "vs_bg": [
+    8,
+    14
+   ],
+   "refused": [
+    47,
+    30,
+    8
+   ]
+  },
+  {
+   "name": "G only on [d1+d57], B everywhere",
+   "cond": "four",
+   "lost": 100,
+   "trades": 237,
+   "all36": 1267181606,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 6801417,
+   "last18": 18124504,
+   "no_big": 24132652,
+   "real": 19213068,
+   "fall": -59.5,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    22,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [d1+d34+d57], B everywhere",
+   "cond": "four",
+   "lost": 100,
+   "trades": 237,
+   "all36": 1267181606,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 6801417,
+   "last18": 18124504,
+   "no_big": 24132652,
+   "real": 19213068,
+   "fall": -59.5,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    22,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [d1+d34+d57]",
+   "cond": "four",
+   "lost": 100,
+   "trades": 237,
+   "all36": 1267181606,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 6801417,
+   "last18": 18124504,
+   "no_big": 24132652,
+   "real": 19213068,
+   "fall": -59.5,
+   "vs_four": [
+    10,
+    4
+   ],
+   "vs_bg": [
+    0,
+    3
+   ],
+   "refused": [
+    22,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [d1+d57]",
+   "cond": "four",
+   "lost": 102,
+   "trades": 242,
+   "all36": 1266381405,
+   "live10": 346162,
+   "live_lost": 25,
+   "live_trades": 57,
+   "first18": 6783832,
+   "last18": 18227753,
+   "no_big": 24056553,
+   "real": 19074579,
+   "fall": -58.2,
+   "vs_four": [
+    7,
+    1
+   ],
+   "vs_bg": [
+    3,
+    6
+   ],
+   "refused": [
+    17,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [all]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 204,
+   "all36": 1217314002,
+   "live10": 557047,
+   "live_lost": 20,
+   "live_trades": 47,
+   "first18": 3366783,
+   "last18": 35240655,
+   "no_big": 22553565,
+   "real": 17790231,
+   "fall": -59.5,
+   "vs_four": [
+    14,
+    7
+   ],
+   "vs_bg": [
+    1,
+    4
+   ],
+   "refused": [
+    42,
+    25,
+    4
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [notlead]",
+   "cond": "four",
+   "lost": 60,
+   "trades": 153,
+   "all36": 1192114709,
+   "live10": 420327,
+   "live_lost": 17,
+   "live_trades": 39,
+   "first18": 10334885,
+   "last18": 11227893,
+   "no_big": 22542303,
+   "real": 20215528,
+   "fall": -51.9,
+   "vs_four": [
+    16,
+    11
+   ],
+   "vs_bg": [
+    9,
+    12
+   ],
+   "refused": [
+    74,
+    56,
+    12
+   ]
+  },
+  {
+   "name": "G only on [d1], B everywhere",
+   "cond": "four",
+   "lost": 103,
+   "trades": 240,
+   "all36": 1078418807,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 5788334,
+   "last18": 18124504,
+   "no_big": 20184679,
+   "real": 18532696,
+   "fall": -59.5,
+   "vs_four": [
+    9,
+    4
+   ],
+   "vs_bg": [
+    0,
+    5
+   ],
+   "refused": [
+    16,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [d1+d34], B everywhere",
+   "cond": "four",
+   "lost": 103,
+   "trades": 240,
+   "all36": 1078418807,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 5788334,
+   "last18": 18124504,
+   "no_big": 20184679,
+   "real": 18532696,
+   "fall": -59.5,
+   "vs_four": [
+    9,
+    4
+   ],
+   "vs_bg": [
+    0,
+    5
+   ],
+   "refused": [
+    16,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [lead+brk]",
+   "cond": "four",
+   "lost": 87,
+   "trades": 214,
+   "all36": 1066855636,
+   "live10": 644843,
+   "live_lost": 21,
+   "live_trades": 50,
+   "first18": 2564342,
+   "last18": 40567203,
+   "no_big": 19485811,
+   "real": 16940474,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    2,
+    3
+   ],
+   "refused": [
+    36,
+    20,
+    3
+   ]
+  },
+  {
+   "name": "B + G only on [exp+d34]",
+   "cond": "four",
+   "lost": 107,
+   "trades": 248,
+   "all36": 1037203963,
+   "live10": 506653,
+   "live_lost": 29,
+   "live_trades": 64,
+   "first18": 3556838,
+   "last18": 28574518,
+   "no_big": 19572275,
+   "real": 18270922,
+   "fall": -62.4,
+   "vs_four": [
+    6,
+    3
+   ],
+   "vs_bg": [
+    1,
+    7
+   ],
+   "refused": [
+    10,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [exp]",
+   "cond": "four",
+   "lost": 109,
+   "trades": 253,
+   "all36": 1035316447,
+   "live10": 452417,
+   "live_lost": 30,
+   "live_trades": 66,
+   "first18": 3544397,
+   "last18": 28509274,
+   "no_big": 19838346,
+   "real": 18065379,
+   "fall": -62.1,
+   "vs_four": [
+    3,
+    0
+   ],
+   "vs_bg": [
+    4,
+    10
+   ],
+   "refused": [
+    5,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B line 27.25 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 83,
+   "trades": 214,
+   "all36": 979030313,
+   "live10": 465872,
+   "live_lost": 15,
+   "live_trades": 44,
+   "first18": 11567979,
+   "last18": 8025307,
+   "no_big": 65548907,
+   "real": 17342761,
+   "fall": -59.1,
+   "vs_four": [
+    14,
+    6
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    43,
+    16,
+    7
+   ]
+  },
+  {
+   "name": "Leader rest 90 min on exp (else 60)",
+   "cond": "four",
+   "lost": 90,
+   "trades": 224,
+   "all36": 978784569,
+   "live10": 285481,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 5905792,
+   "last18": 16160018,
+   "no_big": 39468860,
+   "real": 17462315,
+   "fall": -58.6,
+   "vs_four": [
+    13,
+    6
+   ],
+   "vs_bg": [
+    2,
+    3
+   ],
+   "refused": [
+    30,
+    9,
+    5
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [lead+brk]",
+   "cond": "four",
+   "lost": 61,
+   "trades": 162,
+   "all36": 971054166,
+   "live10": 698221,
+   "live_lost": 17,
+   "live_trades": 41,
+   "first18": 2721495,
+   "last18": 34761487,
+   "no_big": 18079988,
+   "real": 17586637,
+   "fall": -60.2,
+   "vs_four": [
+    20,
+    12
+   ],
+   "vs_bg": [
+    14,
+    13
+   ],
+   "refused": [
+    65,
+    60,
+    8
+   ]
+  },
+  {
+   "name": "four+theta>-0.022 refused [all]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 199,
+   "all36": 901538392,
+   "live10": 421227,
+   "live_lost": 22,
+   "live_trades": 50,
+   "first18": 6997867,
+   "last18": 12596725,
+   "no_big": 17076262,
+   "real": 19187438,
+   "fall": -57.6,
+   "vs_four": [
+    9,
+    5
+   ],
+   "vs_bg": [
+    10,
+    14
+   ],
+   "refused": [
+    43,
+    33,
+    8
+   ]
+  },
+  {
+   "name": "B line 28.22 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 82,
+   "trades": 208,
+   "all36": 886000029,
+   "live10": 401191,
+   "live_lost": 15,
+   "live_trades": 41,
+   "first18": 11771380,
+   "last18": 7137995,
+   "no_big": 50595280,
+   "real": 17443617,
+   "fall": -59.1,
+   "vs_four": [
+    15,
+    6
+   ],
+   "vs_bg": [
+    3,
+    2
+   ],
+   "refused": [
+    45,
+    21,
+    7
+   ]
+  },
+  {
+   "name": "Leader rest 120 min on exp (else 60)",
+   "cond": "four",
+   "lost": 89,
+   "trades": 218,
+   "all36": 790159661,
+   "live10": 168455,
+   "live_lost": 22,
+   "live_trades": 49,
+   "first18": 10913792,
+   "last18": 7036895,
+   "no_big": 42729696,
+   "real": 16713954,
+   "fall": -59.1,
+   "vs_four": [
+    12,
+    9
+   ],
+   "vs_bg": [
+    1,
+    6
+   ],
+   "refused": [
+    33,
+    14,
+    6
+   ]
+  },
+  {
+   "name": "four + Breakout off 6 days out (no B, no G)",
+   "cond": "four",
+   "lost": 108,
+   "trades": 247,
+   "all36": 760803123,
+   "live10": 231401,
+   "live_lost": 30,
+   "live_trades": 61,
+   "first18": 4746650,
+   "last18": 15643161,
+   "no_big": 14431509,
+   "real": 17717171,
+   "fall": -63.8,
+   "vs_four": [
+    4,
+    2
+   ],
+   "vs_bg": [
+    8,
+    13
+   ],
+   "refused": [
+    7,
+    9,
+    0
+   ]
+  },
+  {
+   "name": "four+theta>-0.020 refused [all]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 219,
+   "all36": 713280555,
+   "live10": 268630,
+   "live_lost": 25,
+   "live_trades": 52,
+   "first18": 5422582,
+   "last18": 12839149,
+   "no_big": 13556781,
+   "real": 18105869,
+   "fall": -65.4,
+   "vs_four": [
+    5,
+    1
+   ],
+   "vs_bg": [
+    8,
+    13
+   ],
+   "refused": [
+    27,
+    22,
+    5
+   ]
+  },
+  {
+   "name": "four+theta>-0.022 refused [lead]",
+   "cond": "four",
+   "lost": 101,
+   "trades": 238,
+   "all36": 700559902,
+   "live10": 390349,
+   "live_lost": 25,
+   "live_trades": 57,
+   "first18": 3710465,
+   "last18": 18401413,
+   "no_big": 13086705,
+   "real": 17494976,
+   "fall": -59.5,
+   "vs_four": [
+    8,
+    1
+   ],
+   "vs_bg": [
+    8,
+    11
+   ],
+   "refused": [
+    14,
+    9,
+    2
+   ]
+  },
+  {
+   "name": "B for all books, all day",
+   "cond": "four",
+   "lost": 78,
+   "trades": 188,
+   "all36": 688260659,
+   "live10": 542341,
+   "live_lost": 18,
+   "live_trades": 43,
+   "first18": 11151348,
+   "last18": 6022176,
+   "no_big": 13140863,
+   "real": 18105379,
+   "fall": -46.7,
+   "vs_four": [
+    12,
+    8
+   ],
+   "vs_bg": [
+    5,
+    9
+   ],
+   "refused": [
+    51,
+    34,
+    10
+   ]
+  },
+  {
+   "name": "BG + no entry 9-10 [lead]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 224,
+   "all36": 675387363,
+   "live10": 363751,
+   "live_lost": 22,
+   "live_trades": 53,
+   "first18": 3949892,
+   "last18": 16521149,
+   "no_big": 16771087,
+   "real": 15980491,
+   "fall": -60.6,
+   "vs_four": [
+    15,
+    8
+   ],
+   "vs_bg": [
+    4,
+    6
+   ],
+   "refused": [
+    38,
+    19,
+    4
+   ]
+  },
+  {
+   "name": "B + G only on [d1+d34]",
+   "cond": "four",
+   "lost": 111,
+   "trades": 251,
+   "all36": 659850640,
+   "live10": 309710,
+   "live_lost": 30,
+   "live_trades": 63,
+   "first18": 5042322,
+   "last18": 12793529,
+   "no_big": 12501204,
+   "real": 17358465,
+   "fall": -62.4,
+   "vs_four": [
+    4,
+    3
+   ],
+   "vs_bg": [
+    1,
+    9
+   ],
+   "refused": [
+    7,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [d1]",
+   "cond": "four",
+   "lost": 113,
+   "trades": 256,
+   "all36": 659721830,
+   "live10": 283326,
+   "live_lost": 31,
+   "live_trades": 65,
+   "first18": 5031428,
+   "last18": 12813991,
+   "no_big": 12481779,
+   "real": 17219976,
+   "fall": -60.9,
+   "vs_four": [
+    1,
+    0
+   ],
+   "vs_bg": [
+    4,
+    12
+   ],
+   "refused": [
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [d57]",
+   "cond": "four",
+   "lost": 104,
+   "trades": 243,
+   "all36": 652403069,
+   "live10": 346162,
+   "live_lost": 25,
+   "live_trades": 57,
+   "first18": 3495696,
+   "last18": 18227753,
+   "no_big": 12235390,
+   "real": 17274104,
+   "fall": -63.2,
+   "vs_four": [
+    6,
+    1
+   ],
+   "vs_bg": [
+    3,
+    7
+   ],
+   "refused": [
+    15,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "G only on [d57], B everywhere",
+   "cond": "four",
+   "lost": 102,
+   "trades": 238,
+   "all36": 651964177,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 3500262,
+   "last18": 18124504,
+   "no_big": 12203205,
+   "real": 17432307,
+   "fall": -63.1,
+   "vs_four": [
+    9,
+    4
+   ],
+   "vs_bg": [
+    0,
+    4
+   ],
+   "refused": [
+    20,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [d34+d57], B everywhere",
+   "cond": "four",
+   "lost": 102,
+   "trades": 238,
+   "all36": 651964177,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 3500262,
+   "last18": 18124504,
+   "no_big": 12203205,
+   "real": 17432307,
+   "fall": -63.1,
+   "vs_four": [
+    9,
+    4
+   ],
+   "vs_bg": [
+    0,
+    4
+   ],
+   "refused": [
+    20,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [d34+d57]",
+   "cond": "four",
+   "lost": 102,
+   "trades": 238,
+   "all36": 651964177,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 3500262,
+   "last18": 18124504,
+   "no_big": 12203205,
+   "real": 17432307,
+   "fall": -63.1,
+   "vs_four": [
+    9,
+    4
+   ],
+   "vs_bg": [
+    0,
+    4
+   ],
+   "refused": [
+    20,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [notlead]",
+   "cond": "four",
+   "lost": 58,
+   "trades": 146,
+   "all36": 641641409,
+   "live10": 420327,
+   "live_lost": 17,
+   "live_trades": 39,
+   "first18": 11734052,
+   "last18": 5299386,
+   "no_big": 12166571,
+   "real": 18815396,
+   "fall": -51.9,
+   "vs_four": [
+    16,
+    12
+   ],
+   "vs_bg": [
+    10,
+    13
+   ],
+   "refused": [
+    77,
+    58,
+    17
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [lead]",
+   "cond": "four",
+   "lost": 84,
+   "trades": 207,
+   "all36": 641297294,
+   "live10": 727539,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 1583668,
+   "last18": 39451517,
+   "no_big": 12480872,
+   "real": 15635841,
+   "fall": -59.5,
+   "vs_four": [
+    18,
+    8
+   ],
+   "vs_bg": [
+    7,
+    5
+   ],
+   "refused": [
+    40,
+    25,
+    5
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [notlead]",
+   "cond": "four",
+   "lost": 79,
+   "trades": 190,
+   "all36": 627270888,
+   "live10": 436824,
+   "live_lost": 20,
+   "live_trades": 47,
+   "first18": 8105427,
+   "last18": 7548636,
+   "no_big": 11778735,
+   "real": 17603165,
+   "fall": -54.9,
+   "vs_four": [
+    14,
+    7
+   ],
+   "vs_bg": [
+    4,
+    6
+   ],
+   "refused": [
+    48,
+    29,
+    13
+   ]
+  },
+  {
+   "name": "G only on [none], B everywhere",
+   "cond": "four",
+   "lost": 105,
+   "trades": 241,
+   "all36": 555584499,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 2982784,
+   "last18": 18124504,
+   "no_big": 10428881,
+   "real": 16024859,
+   "fall": -66.4,
+   "vs_four": [
+    8,
+    4
+   ],
+   "vs_bg": [
+    0,
+    6
+   ],
+   "refused": [
+    14,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "G only on [d34], B everywhere",
+   "cond": "four",
+   "lost": 105,
+   "trades": 241,
+   "all36": 555584499,
+   "live10": 396517,
+   "live_lost": 24,
+   "live_trades": 55,
+   "first18": 2982784,
+   "last18": 18124504,
+   "no_big": 10428881,
+   "real": 16024859,
+   "fall": -66.4,
+   "vs_four": [
+    8,
+    4
+   ],
+   "vs_bg": [
+    0,
+    6
+   ],
+   "refused": [
+    14,
+    8,
+    0
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [notlead]",
+   "cond": "four",
+   "lost": 49,
+   "trades": 126,
+   "all36": 550900946,
+   "live10": 353386,
+   "live_lost": 15,
+   "live_trades": 32,
+   "first18": 11967895,
+   "last18": 4460830,
+   "no_big": 10459076,
+   "real": 18432101,
+   "fall": -46.7,
+   "vs_four": [
+    18,
+    14
+   ],
+   "vs_bg": [
+    12,
+    16
+   ],
+   "refused": [
+    87,
+    70,
+    18
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [lead]",
+   "cond": "four",
+   "lost": 82,
+   "trades": 203,
+   "all36": 548753879,
+   "live10": 833353,
+   "live_lost": 20,
+   "live_trades": 51,
+   "first18": 1330402,
+   "last18": 40212293,
+   "no_big": 9362780,
+   "real": 15124681,
+   "fall": -59.5,
+   "vs_four": [
+    20,
+    10
+   ],
+   "vs_bg": [
+    10,
+    8
+   ],
+   "refused": [
+    44,
+    33,
+    6
+   ]
+  },
+  {
+   "name": "four+theta>-0.020 refused [lead]",
+   "cond": "four",
+   "lost": 105,
+   "trades": 244,
+   "all36": 547193272,
+   "live10": 342031,
+   "live_lost": 26,
+   "live_trades": 58,
+   "first18": 3651270,
+   "last18": 14630091,
+   "no_big": 10355063,
+   "real": 16919690,
+   "fall": -62.1,
+   "vs_four": [
+    5,
+    1
+   ],
+   "vs_bg": [
+    7,
+    13
+   ],
+   "refused": [
+    10,
+    7,
+    1
+   ]
+  },
+  {
+   "name": "BG+band d1+d57 refused [all]",
+   "cond": "four",
+   "lost": 48,
+   "trades": 130,
+   "all36": 544055223,
+   "live10": 593152,
+   "live_lost": 16,
+   "live_trades": 37,
+   "first18": 2961827,
+   "last18": 17999323,
+   "no_big": 10469408,
+   "real": 17019897,
+   "fall": -52.1,
+   "vs_four": [
+    15,
+    13
+   ],
+   "vs_bg": [
+    5,
+    13
+   ],
+   "refused": [
+    90,
+    76,
+    14
+   ]
+  },
+  {
+   "name": "BG+band d1 refused [lead]",
+   "cond": "four",
+   "lost": 94,
+   "trades": 224,
+   "all36": 496737676,
+   "live10": 670482,
+   "live_lost": 22,
+   "live_trades": 54,
+   "first18": 1158629,
+   "last18": 41861691,
+   "no_big": 8677449,
+   "real": 14295089,
+   "fall": -59.5,
+   "vs_four": [
+    15,
+    5
+   ],
+   "vs_bg": [
+    2,
+    2
+   ],
+   "refused": [
+    29,
+    14,
+    3
+   ]
+  },
+  {
+   "name": "BG+theta>-0.030 refused [all]",
+   "cond": "four",
+   "lost": 43,
+   "trades": 118,
+   "all36": 462578447,
+   "live10": 553053,
+   "live_lost": 15,
+   "live_trades": 37,
+   "first18": 5254507,
+   "last18": 8600840,
+   "no_big": 8836449,
+   "real": 17838267,
+   "fall": -46.7,
+   "vs_four": [
+    15,
+    12
+   ],
+   "vs_bg": [
+    6,
+    15
+   ],
+   "refused": [
+    99,
+    82,
+    22
+   ]
+  },
+  {
+   "name": "BG + no entry 13-14 [lead]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 217,
+   "all36": 408635951,
+   "live10": 679423,
+   "live_lost": 21,
+   "live_trades": 52,
+   "first18": 2795330,
+   "last18": 14304564,
+   "no_big": 36426681,
+   "real": 14468772,
+   "fall": -64.7,
+   "vs_four": [
+    15,
+    10
+   ],
+   "vs_bg": [
+    3,
+    7
+   ],
+   "refused": [
+    31,
+    15,
+    7
+   ]
+  },
+  {
+   "name": "four+dte>=6 refused [all]",
+   "cond": "four",
+   "lost": 92,
+   "trades": 213,
+   "all36": 386418186,
+   "live10": 268630,
+   "live_lost": 25,
+   "live_trades": 52,
+   "first18": 3552636,
+   "last18": 10605076,
+   "no_big": 7218176,
+   "real": 16528557,
+   "fall": -65.3,
+   "vs_four": [
+    3,
+    3
+   ],
+   "vs_bg": [
+    6,
+    15
+   ],
+   "refused": [
+    30,
+    27,
+    7
+   ]
+  },
+  {
+   "name": "B line 29.44 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 79,
+   "trades": 199,
+   "all36": 362792688,
+   "live10": 276225,
+   "live_lost": 13,
+   "live_trades": 34,
+   "first18": 7180250,
+   "last18": 4788964,
+   "no_big": 45605731,
+   "real": 14436910,
+   "fall": -59.1,
+   "vs_four": [
+    14,
+    7
+   ],
+   "vs_bg": [
+    2,
+    3
+   ],
+   "refused": [
+    48,
+    25,
+    11
+   ]
+  },
+  {
+   "name": "BG+dte>=4 refused [all]",
+   "cond": "four",
+   "lost": 43,
+   "trades": 114,
+   "all36": 345953239,
+   "live10": 527560,
+   "live_lost": 15,
+   "live_trades": 36,
+   "first18": 4170183,
+   "last18": 8115807,
+   "no_big": 6562118,
+   "real": 17296224,
+   "fall": -46.7,
+   "vs_four": [
+    15,
+    12
+   ],
+   "vs_bg": [
+    6,
+    15
+   ],
+   "refused": [
+    100,
+    86,
+    22
+   ]
+  },
+  {
+   "name": "B + G only on [d34]",
+   "cond": "four",
+   "lost": 113,
+   "trades": 252,
+   "all36": 339435778,
+   "live10": 309710,
+   "live_lost": 30,
+   "live_trades": 63,
+   "first18": 2595205,
+   "last18": 12793529,
+   "no_big": 6447731,
+   "real": 14685784,
+   "fall": -66.4,
+   "vs_four": [
+    3,
+    3
+   ],
+   "vs_bg": [
+    1,
+    10
+   ],
+   "refused": [
+    5,
+    4,
+    0
+   ]
+  },
+  {
+   "name": "four+theta>-0.018 refused [all]",
+   "cond": "four",
+   "lost": 115,
+   "trades": 257,
+   "all36": 339132844,
+   "live10": 283326,
+   "live_lost": 31,
+   "live_trades": 65,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big": 6162329,
+   "real": 14299346,
+   "fall": -66.5,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    4,
+    13
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "four+theta>-0.018 refused [lead]",
+   "cond": "four",
+   "lost": 115,
+   "trades": 257,
+   "all36": 339132844,
+   "live10": 283326,
+   "live_lost": 31,
+   "live_trades": 65,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big": 6162329,
+   "real": 14299346,
+   "fall": -66.5,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    4,
+    13
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "B + G only on [none]",
+   "cond": "four",
+   "lost": 115,
+   "trades": 257,
+   "all36": 339132844,
+   "live10": 283326,
+   "live_lost": 31,
+   "live_trades": 65,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big": 6162329,
+   "real": 14299346,
+   "fall": -66.5,
+   "vs_four": [
+    0,
+    0
+   ],
+   "vs_bg": [
+    4,
+    13
+   ],
+   "refused": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "BG + no entry 12-13 [lead]",
+   "cond": "four",
+   "lost": 91,
+   "trades": 214,
+   "all36": 288603792,
+   "live10": 270079,
+   "live_lost": 22,
+   "live_trades": 49,
+   "first18": 2042678,
+   "last18": 13731362,
+   "no_big": 23970494,
+   "real": 12929269,
+   "fall": -54.7,
+   "vs_four": [
+    16,
+    10
+   ],
+   "vs_bg": [
+    5,
+    9
+   ],
+   "refused": [
+    36,
+    18,
+    6
+   ]
+  },
+  {
+   "name": "four+dte>=5 refused [all]",
+   "cond": "four",
+   "lost": 70,
+   "trades": 169,
+   "all36": 286042323,
+   "live10": 362993,
+   "live_lost": 21,
+   "live_trades": 47,
+   "first18": 3018761,
+   "last18": 9278166,
+   "no_big": 5383762,
+   "real": 16429469,
+   "fall": -64.6,
+   "vs_four": [
+    7,
+    7
+   ],
+   "vs_bg": [
+    7,
+    16
+   ],
+   "refused": [
+    63,
+    55,
+    10
+   ]
+  },
+  {
+   "name": "BG + no entry 9-10 [all]",
+   "cond": "four",
+   "lost": 73,
+   "trades": 181,
+   "all36": 263792167,
+   "live10": 250407,
+   "live_lost": 20,
+   "live_trades": 46,
+   "first18": 6078758,
+   "last18": 4174440,
+   "no_big": 8429721,
+   "real": 14550787,
+   "fall": -60.1,
+   "vs_four": [
+    17,
+    19
+   ],
+   "vs_bg": [
+    13,
+    20
+   ],
+   "refused": [
+    61,
+    39,
+    15
+   ]
+  },
+  {
+   "name": "BG+band d34 refused [all]",
+   "cond": "four",
+   "lost": 75,
+   "trades": 178,
+   "all36": 230892597,
+   "live10": 496276,
+   "live_lost": 19,
+   "live_trades": 46,
+   "first18": 2981785,
+   "last18": 7560697,
+   "no_big": 4337204,
+   "real": 13948566,
+   "fall": -54.9,
+   "vs_four": [
+    13,
+    8
+   ],
+   "vs_bg": [
+    2,
+    8
+   ],
+   "refused": [
+    56,
+    40,
+    18
+   ]
+  },
+  {
+   "name": "BG + no entry 12-13 [all]",
+   "cond": "four",
+   "lost": 88,
+   "trades": 199,
+   "all36": 148123371,
+   "live10": 272422,
+   "live_lost": 21,
+   "live_trades": 47,
+   "first18": 1933157,
+   "last18": 7412741,
+   "no_big": 12293828,
+   "real": 11022048,
+   "fall": -59.1,
+   "vs_four": [
+    15,
+    14
+   ],
+   "vs_bg": [
+    9,
+    14
+   ],
+   "refused": [
+    39,
+    29,
+    10
+   ]
+  },
+  {
+   "name": "B line 32.72 on exp (else 14.53)",
+   "cond": "four",
+   "lost": 78,
+   "trades": 193,
+   "all36": 121510943,
+   "live10": 276225,
+   "live_lost": 13,
+   "live_trades": 34,
+   "first18": 2795911,
+   "last18": 4138054,
+   "no_big": 34675724,
+   "real": 9602656,
+   "fall": -59.0,
+   "vs_four": [
+    14,
+    7
+   ],
+   "vs_bg": [
+    2,
+    4
+   ],
+   "refused": [
+    49,
+    28,
+    14
+   ]
+  },
+  {
+   "name": "BG + no entry 13-14 [all]",
+   "cond": "four",
+   "lost": 85,
+   "trades": 204,
+   "all36": 110369489,
+   "live10": 635090,
+   "live_lost": 20,
+   "live_trades": 50,
+   "first18": 1333408,
+   "last18": 8015736,
+   "no_big": 9769511,
+   "real": 10456941,
+   "fall": -64.7,
+   "vs_four": [
+    15,
+    14
+   ],
+   "vs_bg": [
+    6,
+    13
+   ],
+   "refused": [
+    35,
+    25,
+    10
+   ]
+  },
+  {
+   "name": "BG+dte>=3 refused [all]",
+   "cond": "four",
+   "lost": 41,
+   "trades": 104,
+   "all36": 93874535,
+   "live10": 527560,
+   "live_lost": 15,
+   "live_trades": 36,
+   "first18": 2387347,
+   "last18": 3855057,
+   "no_big": 1796078,
+   "real": 13394631,
+   "fall": -49.4,
+   "vs_four": [
+    14,
+    14
+   ],
+   "vs_bg": [
+    6,
+    17
+   ],
+   "refused": [
+    104,
+    91,
+    28
+   ]
+  },
+  {
+   "name": "BG + no entry 10-11 [all]",
+   "cond": "four",
+   "lost": 78,
+   "trades": 177,
+   "all36": 85386335,
+   "live10": 195007,
+   "live_lost": 15,
+   "live_trades": 34,
+   "first18": 2459566,
+   "last18": 3385536,
+   "no_big": 3248480,
+   "real": 9616404,
+   "fall": -67.0,
+   "vs_four": [
+    15,
+    18
+   ],
+   "vs_bg": [
+    11,
+    20
+   ],
+   "refused": [
+    55,
+    49,
+    11
+   ]
+  },
+  {
+   "name": "BG+dte>=1 refused [all]",
+   "cond": "four",
+   "lost": 29,
+   "trades": 75,
+   "all36": 31285771,
+   "live10": 450018,
+   "live_lost": 12,
+   "live_trades": 27,
+   "first18": 915571,
+   "last18": 3345970,
+   "no_big": 625281,
+   "real": 9952915,
+   "fall": -46.7,
+   "vs_four": [
+    15,
+    17
+   ],
+   "vs_bg": [
+    7,
+    21
+   ],
+   "refused": [
+    119,
+    108,
+    32
+   ]
+  }
+ ]
+}

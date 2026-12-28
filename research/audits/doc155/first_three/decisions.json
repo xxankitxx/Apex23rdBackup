@@ -1,0 +1,559 @@
+{
+  "through": "10:31:46.784",
+  "trades": [
+    {
+      "src": "noise_brk",
+      "entry_model": {
+        "version": "entry-v1",
+        "at": 1797825059.0932827,
+        "veto": false,
+        "action": "fallback",
+        "delta": -0.523,
+        "gamma": 0.00168,
+        "theta_min": -0.1005,
+        "vega": 5.99,
+        "iv": 15.81,
+        "future": 25669.55,
+        "bid": 102.3,
+        "ask": 102.6,
+        "opposite": "NIFTY|OPT|2026-12-22|25650|CE",
+        "units": 910,
+        "buy": 102.61785714285715,
+        "sell": 102.3,
+        "depth_age": 1.5220952033996582,
+        "fee_pts": 0.29455110193241757,
+        "friction": 0.6124082447895678,
+        "break_even_points": 1.7425575127608666,
+        "target_points": 7.54236828083543,
+        "peer_returns": {
+          "bank": -0.0009167808704693137,
+          "fin": -0.0007977104311134298,
+          "basket": -0.0006426924369349242
+        },
+        "against": 3,
+        "backing": 0,
+        "15": {
+          "t": 1797825044.0268867,
+          "push": -7.099999999998545,
+          "own": -3.75,
+          "sold": -3.200000000000003,
+          "opposite": 2.3500000000000085,
+          "cover": 2.799999999999997,
+          "iv_change": 0.030000000000001137
+        },
+        "60": {
+          "t": 1797824999.0034027,
+          "push": -2.4500000000007276,
+          "own": -4.5,
+          "sold": -3.8500000000000085,
+          "opposite": 1.5,
+          "cover": 1.9500000000000028,
+          "iv_change": -0.09999999999999964
+        },
+        "protected": false,
+        "paths": 1,
+        "group": "both",
+        "why": "insufficient completed three-minute paths"
+      },
+      "time_in": "09:21:00",
+      "time_out": "09:29:20",
+      "entry": 102.2,
+      "exit": 113.95,
+      "why": "COUNCIL NOISE BREAK down: 25633 outside 25667-25885",
+      "reason": "COUNCIL RAMP_LOCK",
+      "peak_pts": 27.200000000000003,
+      "peak_bid": 129.45,
+      "fill_delay_s": 1.01,
+      "exit_trigger_px": 114.2,
+      "exit_fill_delay_s": 1.01,
+      "rules": {
+        "book": "council",
+        "mode": "normal",
+        "sl_pct": 15.0,
+        "sl_px": 86.87,
+        "hold_s": 5400,
+        "held_s": 499.0,
+        "clock_left_s": 4901.0,
+        "flat_at": "15:20",
+        "peak_bid": 129.45,
+        "peak_pct": 26.66,
+        "fwd_best": null,
+        "fwd_now": 25608.25,
+        "trail_pts": 37.16,
+        "trail_px": null,
+        "trail_give": null,
+        "floor_px": 114.92,
+        "floor_kind": "RAMP_LOCK",
+        "be_arm_pct": 8.0,
+        "gb_arm_pct": null,
+        "pt_arm_pct": null,
+        "pt_armed": false,
+        "pt_peak": null,
+        "pt_trail_px": null,
+        "pt_give_pct": null
+      },
+      "exit_plan": "source",
+      "live_buy": {
+        "book": "conductor",
+        "kind": "buy",
+        "tin": 1797825060.0990975,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "t": 1797825060.0990975,
+        "age": 0.7181831,
+        "bid": 101.85,
+        "ask": 102.1,
+        "levels": [
+          [
+            102.1,
+            260
+          ],
+          [
+            102.15,
+            130
+          ],
+          [
+            102.2,
+            975
+          ],
+          [
+            102.25,
+            1820
+          ],
+          [
+            102.3,
+            1885
+          ]
+        ],
+        "quote_ns": 1797825059383786800,
+        "depth_ns": 1797825059167552600,
+        "depth_age": 0.931545
+      },
+      "live_sell": {
+        "book": "conductor",
+        "kind": "sell",
+        "tin": 1797825060.0990975,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "t": 1797825560.0174077,
+        "age": 0.2847626,
+        "bid": 113.95,
+        "ask": 114.25,
+        "levels": [
+          [
+            113.95,
+            390
+          ],
+          [
+            113.9,
+            1430
+          ],
+          [
+            113.85,
+            1495
+          ],
+          [
+            113.8,
+            1950
+          ],
+          [
+            113.75,
+            2535
+          ]
+        ],
+        "quote_ns": 1797825559754109300,
+        "depth_ns": 1797825559759508500,
+        "depth_age": 0.2578993
+      }
+    },
+    {
+      "src": "ts_c20_9y",
+      "entry_model": {
+        "version": "entry-v1",
+        "at": 1797827375.0610964,
+        "veto": false,
+        "action": "keep",
+        "delta": 0.556,
+        "gamma": 0.00181,
+        "theta_min": -0.0933,
+        "vega": 5.88,
+        "iv": 14.63,
+        "future": 25655.85,
+        "bid": 102.35,
+        "ask": 102.6,
+        "opposite": "NIFTY|OPT|2026-12-22|25600|PE",
+        "units": 1040,
+        "buy": 102.6,
+        "sell": 102.321875,
+        "depth_age": 1.3798527717590332,
+        "fee_pts": 0.28810155147836536,
+        "friction": 0.566226551478354,
+        "break_even_points": 1.5180593080961007,
+        "target_points": 6.9785132566476635,
+        "peer_returns": {
+          "bank": -0.0008805326671320612,
+          "fin": -0.0011613122128418807,
+          "basket": -0.0008819721562884076
+        },
+        "against": 3,
+        "backing": 0,
+        "15": {
+          "t": 1797827360.086349,
+          "push": 1.5999999999985448,
+          "own": 4.549999999999997,
+          "sold": 5.099999999999994,
+          "opposite": -3.299999999999997,
+          "cover": -2.8499999999999943,
+          "iv_change": 0.0600000000000005
+        },
+        "60": {
+          "t": 1797827315.0413666,
+          "push": -22.75,
+          "own": -9.800000000000011,
+          "sold": -9.25,
+          "opposite": 7.349999999999994,
+          "cover": 7.75,
+          "iv_change": 0.07000000000000028
+        },
+        "protected": true,
+        "paths": 13,
+        "group": "both",
+        "reached": 3,
+        "cleared": 9,
+        "reach_rate": 0.23076923076923078,
+        "clear_rate": 0.6923076923076923,
+        "median_favorable": 2.5499999999992724,
+        "iv_quartiles": [
+          -0.25,
+          -0.17999999999999972,
+          0.05000000000000071
+        ],
+        "points_by_iv": [
+          9.553119353572297,
+          8.834343980400883,
+          6.461055945540342
+        ],
+        "why": "runner safeguard: premium expansion, opposing retreat or peer support"
+      },
+      "time_in": "09:59:36",
+      "time_out": "10:03:03",
+      "entry": 102.0,
+      "exit": 86.1,
+      "why": "COUNCIL NORM pb v=+31",
+      "reason": "COUNCIL SL",
+      "peak_pts": 0.20000000000000284,
+      "peak_bid": 102.2,
+      "fill_delay_s": 0.94,
+      "exit_trigger_px": 86.95,
+      "exit_fill_delay_s": 1.0,
+      "rules": {
+        "book": "council",
+        "mode": "normal",
+        "sl_pct": 15.0,
+        "sl_px": 86.7,
+        "hold_s": 5400,
+        "held_s": 206.0,
+        "clock_left_s": 5194.0,
+        "flat_at": "15:20",
+        "peak_bid": 102.2,
+        "peak_pct": 0.2,
+        "fwd_best": null,
+        "fwd_now": 25604.18,
+        "trail_pts": 40.0,
+        "trail_px": null,
+        "trail_give": null,
+        "floor_px": null,
+        "floor_kind": null,
+        "be_arm_pct": 8.0,
+        "gb_arm_pct": null,
+        "pt_arm_pct": null,
+        "pt_armed": false,
+        "pt_peak": null,
+        "pt_trail_px": null,
+        "pt_give_pct": null
+      },
+      "exit_plan": "source",
+      "live_buy": {
+        "book": "conductor",
+        "kind": "buy",
+        "tin": 1797827376.0014372,
+        "key": "NIFTY|OPT|2026-12-22|25600|CE",
+        "t": 1797827376.0014372,
+        "age": 0.275652,
+        "bid": 102.2,
+        "ask": 102.5,
+        "levels": [
+          [
+            102.5,
+            2275
+          ],
+          [
+            102.55,
+            2080
+          ],
+          [
+            102.6,
+            8125
+          ],
+          [
+            102.65,
+            780
+          ],
+          [
+            102.7,
+            1235
+          ]
+        ],
+        "quote_ns": 1797827375737621900,
+        "depth_ns": 1797827375266818600,
+        "depth_age": 0.7346187
+      },
+      "live_sell": {
+        "book": "conductor",
+        "kind": "sell",
+        "tin": 1797827376.0014372,
+        "key": "NIFTY|OPT|2026-12-22|25600|CE",
+        "t": 1797827583.0199018,
+        "age": 0.2636343,
+        "bid": 86.7,
+        "ask": 86.95,
+        "levels": [
+          [
+            86.7,
+            910
+          ],
+          [
+            86.65,
+            1755
+          ],
+          [
+            86.6,
+            2600
+          ],
+          [
+            86.55,
+            1625
+          ],
+          [
+            86.5,
+            3575
+          ]
+        ],
+        "quote_ns": 1797827582861038200,
+        "depth_ns": 1797827582017269100,
+        "depth_age": 1.0026329
+      }
+    },
+    {
+      "src": "spot_orb45",
+      "entry_model": {
+        "version": "entry-v1",
+        "at": 1797827987.9636598,
+        "veto": false,
+        "action": "keep",
+        "delta": -0.607,
+        "gamma": 0.00174,
+        "theta_min": -0.0927,
+        "vega": 5.7,
+        "iv": 14.93,
+        "future": 25627.45,
+        "bid": 121.9,
+        "ask": 122.15,
+        "opposite": "NIFTY|OPT|2026-12-22|25650|CE",
+        "units": 715,
+        "buy": 122.15,
+        "sell": 121.83181818181818,
+        "depth_age": 0.9258265495300293,
+        "fee_pts": 0.35500446503216776,
+        "friction": 0.673186283213995,
+        "break_even_points": 1.5636886768239064,
+        "target_points": 7.523140581147881,
+        "peer_returns": {
+          "bank": 0.00023035621591005473,
+          "fin": 0.00025241414851417954,
+          "basket": 0.00014067944768211615
+        },
+        "against": 0,
+        "backing": 3,
+        "15": {
+          "t": 1797827972.0009289,
+          "push": 3.599999999998545,
+          "own": 5.5,
+          "sold": 6.050000000000011,
+          "opposite": -3.049999999999997,
+          "cover": -2.6999999999999957,
+          "iv_change": 0.049999999999998934
+        },
+        "60": {
+          "t": 1797827927.0665534,
+          "push": 6.099999999998545,
+          "own": 6.800000000000011,
+          "sold": 7.3500000000000085,
+          "opposite": -3.799999999999997,
+          "cover": -3.5500000000000043,
+          "iv_change": 0.019999999999999574
+        },
+        "protected": true,
+        "paths": 9,
+        "group": "direction",
+        "reached": 5,
+        "cleared": 5,
+        "reach_rate": 0.5555555555555556,
+        "clear_rate": 0.5555555555555556,
+        "median_favorable": 4.700000000000728,
+        "iv_quartiles": [
+          -0.1899999999999995,
+          -0.0600000000000005,
+          0.17999999999999972
+        ],
+        "points_by_iv": [
+          9.26540166722589,
+          8.074247064402629,
+          5.864683779957426
+        ],
+        "why": "runner safeguard: premium expansion, opposing retreat or peer support"
+      },
+      "time_in": "10:09:48",
+      "time_out": "10:31:46",
+      "entry": 123.4,
+      "exit": 110.3,
+      "why": "spot 25580.5 broke the opening range low 25581.2",
+      "reason": "STOP (premium -10.6 %, hard stop -10 %)",
+      "peak_pts": 21.900000000000006,
+      "peak_bid": null,
+      "fill_delay_s": 0.26,
+      "exit_trigger_px": 110.65,
+      "exit_fill_delay_s": 0.84,
+      "rules": null,
+      "exit_plan": "source",
+      "live_buy": {
+        "book": "conductor",
+        "kind": "buy",
+        "tin": 1797827988.2196772,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "t": 1797827988.2196772,
+        "age": 0.2345911,
+        "bid": 121.9,
+        "ask": 122.15,
+        "levels": [
+          [
+            122.15,
+            1105
+          ],
+          [
+            122.2,
+            2275
+          ],
+          [
+            122.25,
+            2275
+          ],
+          [
+            122.3,
+            1690
+          ],
+          [
+            122.35,
+            1235
+          ]
+        ],
+        "quote_ns": 1797827988029819600,
+        "depth_ns": 1797827987037833200,
+        "depth_age": 1.181844
+      },
+      "live_sell": {
+        "book": "conductor",
+        "kind": "sell",
+        "tin": 1797827988.2196772,
+        "key": "NIFTY|OPT|2026-12-22|25650|PE",
+        "t": 1797829306.7841754,
+        "age": 0.0452176,
+        "bid": 110.3,
+        "ask": 110.6,
+        "levels": [
+          [
+            110.3,
+            585
+          ],
+          [
+            110.25,
+            1430
+          ],
+          [
+            110.2,
+            2145
+          ],
+          [
+            110.15,
+            1235
+          ],
+          [
+            110.1,
+            1170
+          ]
+        ],
+        "quote_ns": 1797829306761609000,
+        "depth_ns": 1797829306773617000,
+        "depth_age": 0.0105586
+      }
+    }
+  ],
+  "events": [
+    {
+      "t": 1797825060.0990975,
+      "time": "09:21:00",
+      "event": "management",
+      "book": "noise_brk",
+      "key": "NIFTY|OPT|2026-12-22|25650|PE",
+      "plan": "source",
+      "instance": "noise_brk",
+      "features": [
+        "entry",
+        "plan",
+        "pressure"
+      ]
+    },
+    {
+      "t": 1797827376.0014372,
+      "time": "09:59:36",
+      "event": "management",
+      "book": "ts_c20_9y",
+      "key": "NIFTY|OPT|2026-12-22|25600|CE",
+      "plan": "source",
+      "instance": "ts_c20_9y",
+      "features": [
+        "entry",
+        "plan",
+        "pressure"
+      ]
+    },
+    {
+      "t": 1797827988.2196772,
+      "time": "10:09:48",
+      "event": "management",
+      "book": "spot_orb45",
+      "key": "NIFTY|OPT|2026-12-22|25650|PE",
+      "plan": "source",
+      "instance": "spot_orb45",
+      "features": [
+        "entry",
+        "plan",
+        "pressure"
+      ]
+    },
+    {
+      "t": 1797828161.0328,
+      "time": "10:12:41",
+      "event": "opposing_turn",
+      "book": "spot_orb45",
+      "key": "NIFTY|OPT|2026-12-22|25650|PE",
+      "signal": "NIFTY|OPT|2026-12-22|25550|CE",
+      "losing": false,
+      "bid": 123.1,
+      "paid": 122.15,
+      "agreed": false,
+      "bank": -0.00014672356806477715,
+      "fin": -0.00016654365810520044,
+      "basket": -9.48454497950691e-05,
+      "coverage": 1.0
+    }
+  ]
+}

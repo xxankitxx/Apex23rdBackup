@@ -1,0 +1,26 @@
+start	C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe	17944
+os.mkdir	('D:\\ApexOptions\\research\\audit213\\worker\\doc210', 511, -1)
+os.mkdir	('D:\\ApexOptions\\research\\audit213\\worker\\doc210\\tests', 511, -1)
+os.mkdir	('D:\\ApexOptions\\data\\ticks', 511, -1)
+os.mkdir	('D:\\ApexOptions\\research\\audit213\\worker\\doc210\\tests\\paper', 511, -1)
+os.mkdir	('D:\\ApexOptions\\research\\audit213\\worker\\doc210\\tests\\learning', 511, -1)
+os.mkdir	('D:\\ApexOptions\\research\\audit213\\worker\\doc210\\tests\\logs', 511, -1)
+os.mkdir	('D:\\ApexOptions\\secrets', 511, -1)
+WRITE	c:\users\ankitm~1\appdata\local\temp\3bj9v4tv	None	34178
+os.remove	('C:\\Users\\ANKITM~1\\AppData\\Local\\Temp\\3bj9v4tv', -1)
+tempfile.mkdtemp	('C:\\Users\\ANKITM~1\\AppData\\Local\\Temp\\tmp0p5vk790',)
+os.mkdir	('C:\\Users\\ANKITM~1\\AppData\\Local\\Temp\\tmp0p5vk790', 448, -1)
+shutil.rmtree	('C:\\Users\\ANKITM~1\\AppData\\Local\\Temp\\tmp0p5vk790', None)
+os.rmdir	('C:\\Users\\ANKITM~1\\AppData\\Local\\Temp\\tmp0p5vk790', -1)
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json

@@ -1,0 +1,4167 @@
+{
+ "plain_BG": {
+  "all36": {
+   "end_rs": 3869237074,
+   "trades": 233,
+   "lost": 94,
+   "fall": -59.5
+  },
+  "live10": {
+   "end_rs": 647404,
+   "trades": 56,
+   "lost": 23,
+   "fall": -59.2
+  },
+  "first18": {
+   "end_rs": 9314389,
+   "trades": 117,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 40451558,
+   "trades": 116,
+   "lost": 42,
+   "fall": -59.5
+  },
+  "no_big_days": {
+   "end_rs": 73580577,
+   "trades": 212,
+   "lost": 90,
+   "fall": -59.5
+  },
+  "real_costs": {
+   "end_rs": 22294437,
+   "trades": 233,
+   "lost": 104,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 370066,
+   "trades": 56,
+   "lost": 25,
+   "fall": -64.2
+  },
+  "refused_losers_small_big": [
+   27,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   13,
+   4,
+   19
+  ],
+  "fill_all36": {},
+  "fill_first18": {},
+  "fill_last18": {},
+  "fill_live10": {}
+ },
+ "BG": {
+  "all36": {
+   "end_rs": 3869237074,
+   "trades": 233,
+   "lost": 94,
+   "fall": -59.5
+  },
+  "live10": {
+   "end_rs": 647404,
+   "trades": 56,
+   "lost": 23,
+   "fall": -59.2
+  },
+  "first18": {
+   "end_rs": 9314389,
+   "trades": 117,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 40451558,
+   "trades": 116,
+   "lost": 42,
+   "fall": -59.5
+  },
+  "no_big_days": {
+   "end_rs": 73580577,
+   "trades": 212,
+   "lost": 90,
+   "fall": -59.5
+  },
+  "real_costs": {
+   "end_rs": 22294437,
+   "trades": 233,
+   "lost": 104,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 370066,
+   "trades": 56,
+   "lost": 25,
+   "fall": -64.2
+  },
+  "refused_losers_small_big": [
+   27,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   13,
+   4,
+   19
+  ],
+  "fill_all36": {},
+  "fill_first18": {},
+  "fill_last18": {},
+  "fill_live10": {},
+  "days_better_worse_same_vs_BG": [
+   0,
+   0,
+   36
+  ],
+  "filler_trades": []
+ },
+ "pb45_a_same": {
+  "all36": {
+   "end_rs": 42426638885,
+   "trades": 239,
+   "lost": 91,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 1344347,
+   "trades": 58,
+   "lost": 22,
+   "fall": -43.9
+  },
+  "first18": {
+   "end_rs": 33825569,
+   "trades": 119,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 122274784,
+   "trades": 120,
+   "lost": 41,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 808017550,
+   "trades": 218,
+   "lost": 87,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 28900133,
+   "trades": 239,
+   "lost": 100,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 752203,
+   "trades": 58,
+   "lost": 24,
+   "fall": -49.7
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   4,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 8,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 169.7,
+    "days": 4
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 5,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 123.6,
+    "days": 2
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 82.8,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   0,
+   32
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_ab": {
+  "all36": {
+   "end_rs": 50627245299,
+   "trades": 240,
+   "lost": 91,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 1592530,
+   "trades": 59,
+   "lost": 22,
+   "fall": -44.0
+  },
+  "first18": {
+   "end_rs": 33825569,
+   "trades": 119,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 145890993,
+   "trades": 121,
+   "lost": 41,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 964192836,
+   "trades": 219,
+   "lost": 87,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 29355275,
+   "trades": 240,
+   "lost": 100,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 889416,
+   "trades": 59,
+   "lost": 24,
+   "fall": -49.7
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   4,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 189.1,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 142.9,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 102.1,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   5,
+   0,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "11:17",
+    "out": "11:23",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 19.3,
+    "reason": "LOCK (126.25 fell 10.9 % from best 141.65; armed +18 % at 11:21:03)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_other": {
+  "all36": {
+   "end_rs": 2985407348,
+   "trades": 236,
+   "lost": 96,
+   "fall": -59.5
+  },
+  "live10": {
+   "end_rs": 505220,
+   "trades": 57,
+   "lost": 24,
+   "fall": -59.3
+  },
+  "first18": {
+   "end_rs": 9314389,
+   "trades": 117,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 30936654,
+   "trades": 119,
+   "lost": 44,
+   "fall": -59.5
+  },
+  "no_big_days": {
+   "end_rs": 52071830,
+   "trades": 214,
+   "lost": 92,
+   "fall": -59.5
+  },
+  "real_costs": {
+   "end_rs": 21667383,
+   "trades": 236,
+   "lost": 106,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 285045,
+   "trades": 57,
+   "lost": 26,
+   "fall": -64.1
+  },
+  "refused_losers_small_big": [
+   27,
+   7,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   5,
+   17
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.2,
+    "days": 3
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 0,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 0,
+    "days": 0
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.2,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 1,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.3,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   1,
+   2,
+   33
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-17",
+    "time": "10:32",
+    "out": "11:00",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 8.9,
+    "reason": "LOCK (122.60 fell 10.1 % from best 136.35; armed +18 % at 10:57:01)"
+   },
+   {
+    "day": "2026-11-18",
+    "time": "11:33",
+    "out": "12:30",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -8.8,
+    "reason": "STOP (impulse origin 25216.0)"
+   },
+   {
+    "day": "2026-12-07",
+    "time": "12:25",
+    "out": "12:34",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -22.3,
+    "reason": "STOP (impulse origin 25758.5)"
+   }
+  ]
+ },
+ "pb45_a_any": {
+  "all36": {
+   "end_rs": 7055468871,
+   "trades": 240,
+   "lost": 94,
+   "fall": -85.1
+  },
+  "live10": {
+   "end_rs": 1048142,
+   "trades": 59,
+   "lost": 23,
+   "fall": -43.9
+  },
+  "first18": {
+   "end_rs": 7292363,
+   "trades": 117,
+   "lost": 51,
+   "fall": -85.1
+  },
+  "last18": {
+   "end_rs": 93295551,
+   "trades": 123,
+   "lost": 43,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 123238029,
+   "trades": 218,
+   "lost": 90,
+   "fall": -86.6
+  },
+  "real_costs": {
+   "end_rs": 25022204,
+   "trades": 240,
+   "lost": 102,
+   "fall": -43.2
+  },
+  "real_costs_live10": {
+   "end_rs": 581588,
+   "trades": 59,
+   "lost": 25,
+   "fall": -49.5
+  },
+  "refused_losers_small_big": [
+   26,
+   7,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   6,
+   16
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 12,
+    "lost": 3,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 2,
+    "sum_pct": 85.4,
+    "days": 7
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": -15.9,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 8,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 1,
+    "sum_pct": 101.4,
+    "days": 5
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 60.5,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   3,
+   29
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:57",
+    "out": "13:17",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -62.1,
+    "reason": "STOP (impulse origin 24860.7)"
+   },
+   {
+    "day": "2026-11-17",
+    "time": "10:32",
+    "out": "11:00",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 8.9,
+    "reason": "LOCK (122.60 fell 10.1 % from best 136.35; armed +18 % at 10:57:01)"
+   },
+   {
+    "day": "2026-11-18",
+    "time": "11:33",
+    "out": "12:30",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -8.8,
+    "reason": "STOP (impulse origin 25216.0)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-07",
+    "time": "12:25",
+    "out": "12:34",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -22.3,
+    "reason": "STOP (impulse origin 25758.5)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_same_x2": {
+  "all36": {
+   "end_rs": 50627245299,
+   "trades": 240,
+   "lost": 91,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 1592530,
+   "trades": 59,
+   "lost": 22,
+   "fall": -44.0
+  },
+  "first18": {
+   "end_rs": 33825569,
+   "trades": 119,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 145890993,
+   "trades": 121,
+   "lost": 41,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 964192836,
+   "trades": 219,
+   "lost": 87,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 29355275,
+   "trades": 240,
+   "lost": 100,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 889416,
+   "trades": 59,
+   "lost": 24,
+   "fall": -49.7
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   4,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 189.1,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 142.9,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 102.1,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   5,
+   0,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "11:17",
+    "out": "11:23",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 19.3,
+    "reason": "LOCK (126.25 fell 10.9 % from best 141.65; armed +18 % at 11:21:03)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "c9s_c15": {
+  "all36": {
+   "end_rs": 8416571982,
+   "trades": 238,
+   "lost": 95,
+   "fall": -57.9
+  },
+  "live10": {
+   "end_rs": 1132811,
+   "trades": 59,
+   "lost": 24,
+   "fall": -57.7
+  },
+  "first18": {
+   "end_rs": 9759776,
+   "trades": 119,
+   "lost": 53,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 84142046,
+   "trades": 119,
+   "lost": 42,
+   "fall": -57.8
+  },
+  "no_big_days": {
+   "end_rs": 158668960,
+   "trades": 217,
+   "lost": 91,
+   "fall": -59.2
+  },
+  "real_costs": {
+   "end_rs": 24466106,
+   "trades": 238,
+   "lost": 105,
+   "fall": -44.8
+  },
+  "real_costs_live10": {
+   "end_rs": 618203,
+   "trades": 59,
+   "lost": 26,
+   "fall": -63.3
+  },
+  "refused_losers_small_big": [
+   26,
+   7,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   13,
+   3,
+   19
+  ],
+  "fill_all36": {
+   "c20_9s": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 71.6,
+    "days": 9
+   }
+  },
+  "fill_first18": {
+   "c20_9s": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -4.4,
+    "days": 3
+   }
+  },
+  "fill_last18": {
+   "c20_9s": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 76.0,
+    "days": 6
+   }
+  },
+  "fill_live10": {
+   "c20_9s": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 62.5,
+    "days": 5
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   5,
+   4,
+   27
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-21",
+    "time": "09:46",
+    "out": "09:51",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -12.2,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-10-22",
+    "time": "14:02",
+    "out": "14:47",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.8,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-11-05",
+    "time": "10:16",
+    "out": "11:20",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": -6.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "11:09",
+    "out": "12:08",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.5,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-12-03",
+    "time": "13:34",
+    "out": "13:57",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-04",
+    "time": "12:05",
+    "out": "12:11",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 5.1,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-09",
+    "time": "11:59",
+    "out": "12:10",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-10",
+    "time": "13:25",
+    "out": "13:36",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 7.0,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "10:02",
+    "out": "10:14",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.3,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "11:50",
+    "out": "13:02",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 69.7,
+    "reason": "COUNCIL FWD_TRAIL"
+   }
+  ]
+ },
+ "c9s_c30same": {
+  "all36": {
+   "end_rs": 8416571982,
+   "trades": 238,
+   "lost": 95,
+   "fall": -57.9
+  },
+  "live10": {
+   "end_rs": 1132811,
+   "trades": 59,
+   "lost": 24,
+   "fall": -57.7
+  },
+  "first18": {
+   "end_rs": 9759776,
+   "trades": 119,
+   "lost": 53,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 84142046,
+   "trades": 119,
+   "lost": 42,
+   "fall": -57.8
+  },
+  "no_big_days": {
+   "end_rs": 158668960,
+   "trades": 217,
+   "lost": 91,
+   "fall": -59.2
+  },
+  "real_costs": {
+   "end_rs": 24466106,
+   "trades": 238,
+   "lost": 105,
+   "fall": -44.8
+  },
+  "real_costs_live10": {
+   "end_rs": 618203,
+   "trades": 59,
+   "lost": 26,
+   "fall": -63.3
+  },
+  "refused_losers_small_big": [
+   26,
+   7,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   13,
+   3,
+   19
+  ],
+  "fill_all36": {
+   "c20_9s": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 71.6,
+    "days": 9
+   }
+  },
+  "fill_first18": {
+   "c20_9s": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -4.4,
+    "days": 3
+   }
+  },
+  "fill_last18": {
+   "c20_9s": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 76.0,
+    "days": 6
+   }
+  },
+  "fill_live10": {
+   "c20_9s": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 62.5,
+    "days": 5
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   5,
+   4,
+   27
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-21",
+    "time": "09:46",
+    "out": "09:51",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -12.2,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-10-22",
+    "time": "14:02",
+    "out": "14:47",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.8,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-11-05",
+    "time": "10:16",
+    "out": "11:20",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": -6.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "11:09",
+    "out": "12:08",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.5,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-12-03",
+    "time": "13:34",
+    "out": "13:57",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-04",
+    "time": "12:05",
+    "out": "12:11",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 5.1,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-09",
+    "time": "11:59",
+    "out": "12:10",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-10",
+    "time": "13:25",
+    "out": "13:36",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 7.0,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "10:02",
+    "out": "10:14",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.3,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "11:50",
+    "out": "13:02",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 69.7,
+    "reason": "COUNCIL FWD_TRAIL"
+   }
+  ]
+ },
+ "t28fwd_c30": {
+  "all36": {
+   "end_rs": 5976283001,
+   "trades": 236,
+   "lost": 93,
+   "fall": -57.6
+  },
+  "live10": {
+   "end_rs": 678117,
+   "trades": 57,
+   "lost": 23,
+   "fall": -57.4
+  },
+  "first18": {
+   "end_rs": 9950041,
+   "trades": 118,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 58676171,
+   "trades": 118,
+   "lost": 41,
+   "fall": -57.6
+  },
+  "no_big_days": {
+   "end_rs": 113902960,
+   "trades": 215,
+   "lost": 89,
+   "fall": -59.2
+  },
+  "real_costs": {
+   "end_rs": 23583704,
+   "trades": 236,
+   "lost": 103,
+   "fall": -42.1
+  },
+  "real_costs_live10": {
+   "end_rs": 382957,
+   "trades": 57,
+   "lost": 25,
+   "fall": -62.8
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   13,
+   4,
+   19
+  ],
+  "fill_all36": {
+   "t28_fwd": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 32.3,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "t28_fwd": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -3.2,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "t28_fwd": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 35.6,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "t28_fwd": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 4.7,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   5,
+   0,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-21",
+    "time": "09:49",
+    "out": "09:53",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": -9.9,
+    "reason": "STOP (premium -10.2 %, hard stop -10 %)"
+   },
+   {
+    "day": "2026-11-05",
+    "time": "10:25",
+    "out": "10:49",
+    "book": "t28_fwd",
+    "side": "PE",
+    "ret_pct": 6.7,
+    "reason": "STALL_LOCK (kept +7.3 % of a +13.3 % peak gain after 256 s stall, 30-s average)"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "11:20",
+    "out": "11:38",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": 9.2,
+    "reason": "STALL_LOCK (kept +8.7 % of a +15.8 % peak gain after 341 s stall, 30-s average)"
+   },
+   {
+    "day": "2026-11-20",
+    "time": "14:05",
+    "out": "14:25",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": 21.6,
+    "reason": "TRAIL (kept +21.2 % of a +26.5 % peak gain, 30-s average) (locked +18 % at 14:08:18)"
+   },
+   {
+    "day": "2026-12-09",
+    "time": "12:04",
+    "out": "12:45",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": 4.7,
+    "reason": "STALL_LOCK (kept +5.4 % of a +9.9 % peak gain after 175 s stall, 30-s average)"
+   }
+  ]
+ },
+ "fade3x_always": {
+  "all36": {
+   "end_rs": 7272076212,
+   "trades": 236,
+   "lost": 95,
+   "fall": -59.5
+  },
+  "live10": {
+   "end_rs": 555377,
+   "trades": 57,
+   "lost": 24,
+   "fall": -59.3
+  },
+  "first18": {
+   "end_rs": 13705663,
+   "trades": 118,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 51710807,
+   "trades": 118,
+   "lost": 43,
+   "fall": -59.5
+  },
+  "no_big_days": {
+   "end_rs": 138405370,
+   "trades": 215,
+   "lost": 91,
+   "fall": -59.5
+  },
+  "real_costs": {
+   "end_rs": 24130069,
+   "trades": 236,
+   "lost": 105,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 316132,
+   "trades": 57,
+   "lost": 26,
+   "fall": -64.0
+  },
+  "refused_losers_small_big": [
+   28,
+   9,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   5,
+   17
+  ],
+  "fill_all36": {
+   "fade3x": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 104.6,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "fade3x": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.6,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "fade3x": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 77.0,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "fade3x": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.4,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   1,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-03",
+    "time": "09:47",
+    "out": "10:14",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": -4.8,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:38",
+    "out": "11:45",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 32.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "09:36",
+    "out": "09:39",
+    "book": "fade3x",
+    "side": "CE",
+    "ret_pct": 49.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "09:31",
+    "out": "09:37",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "09:32",
+    "out": "09:44",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": -14.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "10:27",
+    "out": "10:49",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 26.9,
+    "reason": "COUNCIL FWD_TRAIL"
+   }
+  ]
+ },
+ "pb45_ab+c9s_c15": {
+  "all36": {
+   "end_rs": 110100213787,
+   "trades": 245,
+   "lost": 92,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 2836094,
+   "trades": 62,
+   "lost": 23,
+   "fall": -41.7
+  },
+  "first18": {
+   "end_rs": 35433305,
+   "trades": 121,
+   "lost": 51,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 302999396,
+   "trades": 124,
+   "lost": 41,
+   "fall": -41.7
+  },
+  "no_big_days": {
+   "end_rs": 2071087411,
+   "trades": 224,
+   "lost": 88,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 31526945,
+   "trades": 245,
+   "lost": 101,
+   "fall": -44.8
+  },
+  "real_costs_live10": {
+   "end_rs": 1523274,
+   "trades": 62,
+   "lost": 25,
+   "fall": -48.6
+  },
+  "refused_losers_small_big": [
+   25,
+   7,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   3,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 189.1,
+    "days": 5
+   },
+   "c20_9s": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 71.6,
+    "days": 9
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   },
+   "c20_9s": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -4.4,
+    "days": 3
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 142.9,
+    "days": 3
+   },
+   "c20_9s": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 76.0,
+    "days": 6
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 102.1,
+    "days": 2
+   },
+   "c20_9s": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 62.5,
+    "days": 5
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   10,
+   4,
+   22
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-21",
+    "time": "09:46",
+    "out": "09:51",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -12.2,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-10-22",
+    "time": "14:02",
+    "out": "14:47",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.8,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-05",
+    "time": "10:16",
+    "out": "11:20",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": -6.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "11:09",
+    "out": "12:08",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.5,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "11:17",
+    "out": "11:23",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 19.3,
+    "reason": "LOCK (126.25 fell 10.9 % from best 141.65; armed +18 % at 11:21:03)"
+   },
+   {
+    "day": "2026-12-03",
+    "time": "13:34",
+    "out": "13:57",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-04",
+    "time": "12:05",
+    "out": "12:11",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 5.1,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   },
+   {
+    "day": "2026-12-09",
+    "time": "11:59",
+    "out": "12:10",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-10",
+    "time": "13:25",
+    "out": "13:36",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 7.0,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "10:02",
+    "out": "10:14",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.3,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "11:50",
+    "out": "13:02",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 69.7,
+    "reason": "COUNCIL FWD_TRAIL"
+   }
+  ]
+ },
+ "pb45_ab+fade3x": {
+  "all36": {
+   "end_rs": 95160163548,
+   "trades": 243,
+   "lost": 92,
+   "fall": -54.8
+  },
+  "live10": {
+   "end_rs": 1387263,
+   "trades": 60,
+   "lost": 23,
+   "fall": -44.0
+  },
+  "first18": {
+   "end_rs": 49779838,
+   "trades": 120,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 186372110,
+   "trades": 123,
+   "lost": 42,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 1806508194,
+   "trades": 222,
+   "lost": 88,
+   "fall": -59.4
+  },
+  "real_costs": {
+   "end_rs": 31190907,
+   "trades": 243,
+   "lost": 101,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 753754,
+   "trades": 60,
+   "lost": 25,
+   "fall": -49.6
+  },
+  "refused_losers_small_big": [
+   27,
+   9,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   15,
+   4,
+   17
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 189.1,
+    "days": 5
+   },
+   "fade3x": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 104.6,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   },
+   "fade3x": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.6,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 142.9,
+    "days": 3
+   },
+   "fade3x": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 77.0,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 102.1,
+    "days": 2
+   },
+   "fade3x": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.4,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   6,
+   0,
+   30
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-03",
+    "time": "09:47",
+    "out": "10:14",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": -4.8,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:38",
+    "out": "11:45",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 32.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "09:36",
+    "out": "09:39",
+    "book": "fade3x",
+    "side": "CE",
+    "ret_pct": 49.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "09:31",
+    "out": "09:37",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "11:17",
+    "out": "11:23",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 19.3,
+    "reason": "LOCK (126.25 fell 10.9 % from best 141.65; armed +18 % at 11:21:03)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "09:32",
+    "out": "09:44",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": -14.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "10:27",
+    "out": "10:49",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 26.9,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_ab+t28fwd_c30": {
+  "all36": {
+   "end_rs": 78196786232,
+   "trades": 243,
+   "lost": 90,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 1667563,
+   "trades": 60,
+   "lost": 22,
+   "fall": -41.3
+  },
+  "first18": {
+   "end_rs": 36134047,
+   "trades": 120,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 211580010,
+   "trades": 123,
+   "lost": 40,
+   "fall": -41.4
+  },
+  "no_big_days": {
+   "end_rs": 1482552819,
+   "trades": 222,
+   "lost": 86,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 30644542,
+   "trades": 243,
+   "lost": 99,
+   "fall": -42.1
+  },
+  "real_costs_live10": {
+   "end_rs": 920977,
+   "trades": 60,
+   "lost": 24,
+   "fall": -47.9
+  },
+  "refused_losers_small_big": [
+   25,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   4,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 189.1,
+    "days": 5
+   },
+   "t28_fwd": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 32.3,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   },
+   "t28_fwd": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -3.2,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 142.9,
+    "days": 3
+   },
+   "t28_fwd": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 35.6,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 102.1,
+    "days": 2
+   },
+   "t28_fwd": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 4.7,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   10,
+   0,
+   26
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-21",
+    "time": "09:49",
+    "out": "09:53",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": -9.9,
+    "reason": "STOP (premium -10.2 %, hard stop -10 %)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-05",
+    "time": "10:25",
+    "out": "10:49",
+    "book": "t28_fwd",
+    "side": "PE",
+    "ret_pct": 6.7,
+    "reason": "STALL_LOCK (kept +7.3 % of a +13.3 % peak gain after 256 s stall, 30-s average)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "11:20",
+    "out": "11:38",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": 9.2,
+    "reason": "STALL_LOCK (kept +8.7 % of a +15.8 % peak gain after 341 s stall, 30-s average)"
+   },
+   {
+    "day": "2026-11-20",
+    "time": "14:05",
+    "out": "14:25",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": 21.6,
+    "reason": "TRAIL (kept +21.2 % of a +26.5 % peak gain, 30-s average) (locked +18 % at 14:08:18)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "11:17",
+    "out": "11:23",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 19.3,
+    "reason": "LOCK (126.25 fell 10.9 % from best 141.65; armed +18 % at 11:21:03)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   },
+   {
+    "day": "2026-12-09",
+    "time": "12:04",
+    "out": "12:45",
+    "book": "t28_fwd",
+    "side": "CE",
+    "ret_pct": 4.7,
+    "reason": "STALL_LOCK (kept +5.4 % of a +9.9 % peak gain after 175 s stall, 30-s average)"
+   }
+  ]
+ },
+ "pb45_ab+c9s_c15+fade3x": {
+  "all36": {
+   "end_rs": 206909764008,
+   "trades": 248,
+   "lost": 93,
+   "fall": -54.8
+  },
+  "live10": {
+   "end_rs": 2440780,
+   "trades": 63,
+   "lost": 24,
+   "fall": -41.6
+  },
+  "first18": {
+   "end_rs": 52135594,
+   "trades": 122,
+   "lost": 51,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 386960764,
+   "trades": 126,
+   "lost": 42,
+   "fall": -41.7
+  },
+  "no_big_days": {
+   "end_rs": 3906579891,
+   "trades": 227,
+   "lost": 89,
+   "fall": -59.4
+  },
+  "real_costs": {
+   "end_rs": 33362577,
+   "trades": 248,
+   "lost": 102,
+   "fall": -44.8
+  },
+  "real_costs_live10": {
+   "end_rs": 1289298,
+   "trades": 63,
+   "lost": 26,
+   "fall": -48.6
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   15,
+   3,
+   17
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 189.1,
+    "days": 5
+   },
+   "c20_9s": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 71.6,
+    "days": 9
+   },
+   "fade3x": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 104.6,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.1,
+    "days": 2
+   },
+   "c20_9s": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -4.4,
+    "days": 3
+   },
+   "fade3x": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.6,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 142.9,
+    "days": 3
+   },
+   "c20_9s": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 76.0,
+    "days": 6
+   },
+   "fade3x": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 77.0,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 102.1,
+    "days": 2
+   },
+   "c20_9s": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 62.5,
+    "days": 5
+   },
+   "fade3x": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.4,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   11,
+   4,
+   21
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-21",
+    "time": "09:46",
+    "out": "09:51",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -12.2,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-10-22",
+    "time": "14:02",
+    "out": "14:47",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.8,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-11-03",
+    "time": "09:47",
+    "out": "10:14",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": -4.8,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-05",
+    "time": "10:16",
+    "out": "11:20",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": -6.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:38",
+    "out": "11:45",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 32.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "11:09",
+    "out": "12:08",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 13.5,
+    "reason": "COUNCIL RAMP_LOCK"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "09:36",
+    "out": "09:39",
+    "book": "fade3x",
+    "side": "CE",
+    "ret_pct": 49.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "09:31",
+    "out": "09:37",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "11:17",
+    "out": "11:23",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 19.3,
+    "reason": "LOCK (126.25 fell 10.9 % from best 141.65; armed +18 % at 11:21:03)"
+   },
+   {
+    "day": "2026-12-03",
+    "time": "13:34",
+    "out": "13:57",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.4,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-04",
+    "time": "12:05",
+    "out": "12:11",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 5.1,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "09:32",
+    "out": "09:44",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": -14.0,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "10:27",
+    "out": "10:49",
+    "book": "fade3x",
+    "side": "PE",
+    "ret_pct": 26.9,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   },
+   {
+    "day": "2026-12-09",
+    "time": "11:59",
+    "out": "12:10",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.6,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-10",
+    "time": "13:25",
+    "out": "13:36",
+    "book": "c20_9s",
+    "side": "PE",
+    "ret_pct": 7.0,
+    "reason": "COUNCIL STALL_LOCK"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "10:02",
+    "out": "10:14",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": -6.3,
+    "reason": "COUNCIL FWD_TRAIL"
+   },
+   {
+    "day": "2026-12-11",
+    "time": "11:50",
+    "out": "13:02",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 69.7,
+    "reason": "COUNCIL FWD_TRAIL"
+   }
+  ]
+ },
+ "pb45_a_same_w15": {
+  "all36": {
+   "end_rs": 6108695854,
+   "trades": 236,
+   "lost": 94,
+   "fall": -59.5
+  },
+  "live10": {
+   "end_rs": 647404,
+   "trades": 56,
+   "lost": 23,
+   "fall": -59.2
+  },
+  "first18": {
+   "end_rs": 10150306,
+   "trades": 118,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 58692525,
+   "trades": 118,
+   "lost": 42,
+   "fall": -59.5
+  },
+  "no_big_days": {
+   "end_rs": 116527855,
+   "trades": 215,
+   "lost": 90,
+   "fall": -59.5
+  },
+  "real_costs": {
+   "end_rs": 23454949,
+   "trades": 236,
+   "lost": 104,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 370066,
+   "trades": 56,
+   "lost": 25,
+   "fall": -64.2
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   13,
+   4,
+   19
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 49.8,
+    "days": 2
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 9.0,
+    "days": 1
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 40.8,
+    "days": 1
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 0,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 0,
+    "days": 0
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   2,
+   0,
+   34
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   }
+  ]
+ },
+ "pb45_a_same_w30": {
+  "all36": {
+   "end_rs": 7307530872,
+   "trades": 236,
+   "lost": 93,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 772841,
+   "trades": 56,
+   "lost": 22,
+   "fall": -51.4
+  },
+  "first18": {
+   "end_rs": 10150306,
+   "trades": 118,
+   "lost": 52,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 70211841,
+   "trades": 118,
+   "lost": 41,
+   "fall": -51.5
+  },
+  "no_big_days": {
+   "end_rs": 139393841,
+   "trades": 215,
+   "lost": 89,
+   "fall": -59.2
+  },
+  "real_costs": {
+   "end_rs": 23932665,
+   "trades": 236,
+   "lost": 103,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 440909,
+   "trades": 56,
+   "lost": 24,
+   "fall": -57.3
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   4,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 66.9,
+    "days": 3
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 9.0,
+    "days": 1
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 57.9,
+    "days": 2
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.1,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   3,
+   0,
+   33
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_same_w45": {
+  "all36": {
+   "end_rs": 14417310245,
+   "trades": 236,
+   "lost": 92,
+   "fall": -54.7
+  },
+  "live10": {
+   "end_rs": 1143117,
+   "trades": 57,
+   "lost": 22,
+   "fall": -43.9
+  },
+  "first18": {
+   "end_rs": 13545630,
+   "trades": 117,
+   "lost": 51,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 103777181,
+   "trades": 119,
+   "lost": 41,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 274441001,
+   "trades": 215,
+   "lost": 88,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 25882176,
+   "trades": 236,
+   "lost": 101,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 643809,
+   "trades": 57,
+   "lost": 24,
+   "fall": -49.6
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   4,
+   18
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 137.4,
+    "days": 4
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 31.7,
+    "days": 2
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 105.7,
+    "days": 2
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 64.9,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   0,
+   32
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_same_w75": {
+  "all36": {
+   "end_rs": 17906857454,
+   "trades": 236,
+   "lost": 91,
+   "fall": -54.8
+  },
+  "live10": {
+   "end_rs": 1057684,
+   "trades": 59,
+   "lost": 23,
+   "fall": -43.9
+  },
+  "first18": {
+   "end_rs": 38798200,
+   "trades": 120,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 44928908,
+   "trades": 116,
+   "lost": 41,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 341758486,
+   "trades": 215,
+   "lost": 87,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 26699715,
+   "trades": 236,
+   "lost": 100,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 585480,
+   "trades": 59,
+   "lost": 25,
+   "fall": -49.7
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   5,
+   17
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 2,
+    "sum_pct": 97.9,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 60.9,
+    "days": 3
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": 37.0,
+    "days": 2
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 61.3,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   1,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-03",
+    "time": "13:48",
+    "out": "13:51",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 14.7,
+    "reason": "LOCK (92.30 fell 10.7 % from best 103.40; armed +18 % at 13:50:50)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:08",
+    "out": "11:16",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -24.2,
+    "reason": "STOP (impulse origin 25628.2)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "11:06",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -21.5,
+    "reason": "STOP (impulse origin 26128.7)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_same_w90": {
+  "all36": {
+   "end_rs": 21091399526,
+   "trades": 237,
+   "lost": 91,
+   "fall": -54.8
+  },
+  "live10": {
+   "end_rs": 1057684,
+   "trades": 59,
+   "lost": 23,
+   "fall": -43.9
+  },
+  "first18": {
+   "end_rs": 38798200,
+   "trades": 120,
+   "lost": 50,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 52919023,
+   "trades": 117,
+   "lost": 41,
+   "fall": -44.0
+  },
+  "no_big_days": {
+   "end_rs": 402499088,
+   "trades": 216,
+   "lost": 87,
+   "fall": -59.3
+  },
+  "real_costs": {
+   "end_rs": 27116006,
+   "trades": 237,
+   "lost": 100,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 585480,
+   "trades": 59,
+   "lost": 25,
+   "fall": -49.7
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   15,
+   4,
+   17
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 10,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 2,
+    "sum_pct": 115.7,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 60.9,
+    "days": 3
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": 54.8,
+    "days": 2
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 61.3,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   1,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-03",
+    "time": "13:48",
+    "out": "13:51",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 14.7,
+    "reason": "LOCK (92.30 fell 10.7 % from best 103.40; armed +18 % at 13:50:50)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:08",
+    "out": "11:16",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -24.2,
+    "reason": "STOP (impulse origin 25628.2)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "11:06",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -21.5,
+    "reason": "STOP (impulse origin 26128.7)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_same_w120": {
+  "all36": {
+   "end_rs": 12366924458,
+   "trades": 239,
+   "lost": 93,
+   "fall": -62.8
+  },
+  "live10": {
+   "end_rs": 704110,
+   "trades": 60,
+   "lost": 24,
+   "fall": -62.6
+  },
+  "first18": {
+   "end_rs": 34196407,
+   "trades": 121,
+   "lost": 51,
+   "fall": -54.6
+  },
+  "last18": {
+   "end_rs": 35205129,
+   "trades": 118,
+   "lost": 42,
+   "fall": -62.8
+  },
+  "no_big_days": {
+   "end_rs": 235519135,
+   "trades": 218,
+   "lost": 89,
+   "fall": -62.8
+  },
+  "real_costs": {
+   "end_rs": 25939347,
+   "trades": 239,
+   "lost": 102,
+   "fall": -42.9
+  },
+  "real_costs_live10": {
+   "end_rs": 388951,
+   "trades": 60,
+   "lost": 26,
+   "fall": -66.6
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   15,
+   4,
+   17
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 12,
+    "lost": 4,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 3,
+    "sum_pct": 70.4,
+    "days": 5
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 49.0,
+    "days": 3
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 3,
+    "sum_pct": 21.3,
+    "days": 2
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": 27.8,
+    "days": 1
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   4,
+   1,
+   31
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-11-03",
+    "time": "13:48",
+    "out": "13:51",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 14.7,
+    "reason": "LOCK (92.30 fell 10.7 % from best 103.40; armed +18 % at 13:50:50)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "12:22",
+    "out": "12:27",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -11.9,
+    "reason": "STOP (impulse origin 23805.4)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:08",
+    "out": "11:16",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -24.2,
+    "reason": "STOP (impulse origin 25628.2)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "11:06",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -21.5,
+    "reason": "STOP (impulse origin 26128.7)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:18",
+    "out": "13:20",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -33.5,
+    "reason": "STOP (impulse origin 25987.0)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ },
+ "pb45_a_same_w180": {
+  "all36": {
+   "end_rs": 448209794,
+   "trades": 240,
+   "lost": 96,
+   "fall": -85.1
+  },
+  "live10": {
+   "end_rs": 592934,
+   "trades": 60,
+   "lost": 24,
+   "fall": -62.5
+  },
+  "first18": {
+   "end_rs": 1201331,
+   "trades": 121,
+   "lost": 54,
+   "fall": -85.0
+  },
+  "last18": {
+   "end_rs": 36405542,
+   "trades": 119,
+   "lost": 42,
+   "fall": -62.8
+  },
+  "no_big_days": {
+   "end_rs": 43047886,
+   "trades": 219,
+   "lost": 91,
+   "fall": -86.6
+  },
+  "real_costs": {
+   "end_rs": 14574463,
+   "trades": 240,
+   "lost": 104,
+   "fall": -85.7
+  },
+  "real_costs_live10": {
+   "end_rs": 327280,
+   "trades": 60,
+   "lost": 26,
+   "fall": -66.8
+  },
+  "refused_losers_small_big": [
+   26,
+   8,
+   0
+  ],
+  "days_better_worse_same_vs_four": [
+   14,
+   7,
+   15
+  ],
+  "fill_all36": {
+   "spot_pb45": {
+    "trades": 18,
+    "lost": 7,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 5,
+    "sum_pct": -44.8,
+    "days": 8
+   }
+  },
+  "fill_first18": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": -98.3,
+    "days": 5
+   }
+  },
+  "fill_last18": {
+   "spot_pb45": {
+    "trades": 9,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 3,
+    "sum_pct": 53.6,
+    "days": 3
+   }
+  },
+  "fill_live10": {
+   "spot_pb45": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": 37.0,
+    "days": 2
+   }
+  },
+  "days_better_worse_same_vs_BG": [
+   3,
+   5,
+   28
+  ],
+  "filler_trades": [
+   {
+    "day": "2026-10-27",
+    "time": "14:27",
+    "out": "14:37",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -68.9,
+    "reason": "STOP (impulse origin 22714.2)"
+   },
+   {
+    "day": "2026-10-30",
+    "time": "12:31",
+    "out": "13:30",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -19.3,
+    "reason": "STOP (impulse origin 23048.0)"
+   },
+   {
+    "day": "2026-11-03",
+    "time": "13:48",
+    "out": "13:51",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 14.7,
+    "reason": "LOCK (92.30 fell 10.7 % from best 103.40; armed +18 % at 13:50:50)"
+   },
+   {
+    "day": "2026-11-03",
+    "time": "14:36",
+    "out": "14:46",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 2.9,
+    "reason": "LOCK (54.95 fell 12.9 % from best 63.10; armed +18 % at 14:45:41)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "11:17",
+    "out": "12:19",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 22.7,
+    "reason": "LOCK (240.60 fell 10.2 % from best 268.00; armed +18 % at 11:34:29)"
+   },
+   {
+    "day": "2026-11-04",
+    "time": "12:22",
+    "out": "12:27",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -11.9,
+    "reason": "STOP (impulse origin 23805.4)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:00",
+    "out": "10:29",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.0,
+    "reason": "LOCK (164.60 fell 10.6 % from best 184.20; armed +18 % at 10:27:12)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "10:51",
+    "out": "11:12",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 14.5,
+    "reason": "LOCK (159.55 fell 11.4 % from best 180.00; armed +18 % at 11:04:36)"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:57",
+    "out": "13:17",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -62.1,
+    "reason": "STOP (impulse origin 24860.7)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:08",
+    "out": "11:16",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -24.2,
+    "reason": "STOP (impulse origin 25628.2)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:20",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (146.70 fell 10.5 % from best 164.00; armed +18 % at 11:24:51)"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "12:45",
+    "out": "12:56",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 23.0,
+    "reason": "LOCK (140.55 fell 10.5 % from best 157.00; armed +18 % at 12:48:06)"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "13:29",
+    "out": "13:46",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 9.2,
+    "reason": "LOCK (105.80 fell 10.1 % from best 117.65; armed +18 % at 13:45:10)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "11:06",
+    "out": "11:28",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": -21.5,
+    "reason": "STOP (impulse origin 26128.7)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "12:42",
+    "out": "13:02",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 47.8,
+    "reason": "LOCK (110.70 fell 10.1 % from best 123.10; armed +18 % at 12:58:50)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:04",
+    "out": "13:08",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.8,
+    "reason": "LOCK (98.15 fell 10.7 % from best 109.85; armed +18 % at 13:07:05)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "13:18",
+    "out": "13:20",
+    "book": "spot_pb45",
+    "side": "CE",
+    "ret_pct": -33.5,
+    "reason": "STOP (impulse origin 25987.0)"
+   },
+   {
+    "day": "2026-12-08",
+    "time": "14:28",
+    "out": "14:36",
+    "book": "spot_pb45",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "reason": "LOCK (67.00 fell 11.0 % from best 75.30; armed +18 % at 14:34:56)"
+   }
+  ]
+ }
+}

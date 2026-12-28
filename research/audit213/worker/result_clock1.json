@@ -1,0 +1,120 @@
+{
+ "tag": "clock1",
+ "args": {
+  "frames": 60,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 0,
+  "hook": false,
+  "race": false,
+  "suspend": 0.0,
+  "stall": 0.0,
+  "t0": "08:50",
+  "jump": "15:45",
+  "lock": 0.0,
+  "busy": false,
+  "tag": "clock1",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:43:07",
+ "worker_pid": 17772,
+ "shm": "wnsm_51dd1748",
+ "startup": {
+  "wall_s": 11.77,
+  "cpu_s": 10.62,
+  "rss_mb": 77.9,
+  "threads": 7,
+  "nice": "16384",
+  "cmdline": [
+   "-B",
+   "-m",
+   "research.audits.doc210.live_worker",
+   "wnsm_51dd1748"
+  ],
+  "n_procs": 2
+ },
+ "first_frame": {
+  "wall_s": 0.01,
+  "cpu_s": 0.3,
+  "rss_mb": 205.2
+ },
+ "paced": {
+  "frames": 60,
+  "rate_hz": 10.0,
+  "send_wall_s": 5.91,
+  "drain_wall_s": 5.93,
+  "worker_cpu_s": 0.297,
+  "cpu_ms_per_frame": 4.948,
+  "cpu_pct_of_one_core": 5.0,
+  "peak_backlog_frames": 1,
+  "rss_mb": 206.4,
+  "paused": false,
+  "sender_ms_median": 0.3719,
+  "sender_ms_max": 1.9786
+ },
+ "report_after_paced": {
+  "status": "Tracking",
+  "asof": "08:50:04",
+  "steps": 49,
+  "sent": 49,
+  "consumed": 49,
+  "gaps": 0,
+  "issues": [],
+  "input_warning": "Outside market hours. Market coverage is unverified.",
+  "coverage": [],
+  "comparable": true,
+  "lag_ms": 0.0
+ },
+ "report_after_jump": {
+  "status": "Tracking",
+  "asof": "15:45:03",
+  "steps": 94,
+  "sent": 94,
+  "consumed": 94,
+  "gaps": 0,
+  "issues": [],
+  "input_warning": "Outside market hours. Market coverage is unverified.",
+  "coverage": [],
+  "comparable": true,
+  "lag_ms": 0.0
+ },
+ "final": {
+  "sent": 121,
+  "consumed": 121,
+  "fault": 0,
+  "paused": false,
+  "detail": "",
+  "logs": [],
+  "rss_mb": 206.6,
+  "total_cpu_s": 11.69,
+  "io": {
+   "read_count": 1554,
+   "write_count": 36,
+   "read_bytes": 15657208,
+   "write_bytes": 245017,
+   "other_count": 37805,
+   "other_bytes": 929596
+  },
+  "threads": 7
+ },
+ "close": {
+  "wall_s": 0.63,
+  "returncode": 0,
+  "ring_released": true,
+  "report": {
+   "status": "Closed",
+   "asof": "15:45:05",
+   "steps": 121,
+   "sent": 121,
+   "consumed": 121,
+   "gaps": 0,
+   "issues": [],
+   "input_warning": "Outside market hours. Market coverage is unverified.",
+   "coverage": [],
+   "comparable": true,
+   "lag_ms": 0.0
+  }
+ }
+}

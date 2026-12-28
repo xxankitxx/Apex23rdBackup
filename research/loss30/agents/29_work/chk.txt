@@ -1,0 +1,40 @@
+2026-11-12 2026-11-26 2026-11-27 2026-12-10 2026-12-11 2026-12-24
+
+[beyond] 3167 settings 30 days | best 7.87 13 | 4 LEAN | 0.5 | s03_recruit avg +23.70 | best by luck mid 3.06/3.01 95% 4.08/3.45 (recomputed-in-draw mid 4.12 95% 5.51) | luck as good 0.0000/0.0000/0.000 | like 294/257 separate tries
+    single p<.05: 361 (by luck about 158) | pass 10 % limit 103 | pass whole-family 5 %: 23 | below: average -1.57, share positive 47%
+103 neighbour 44 old>-2 5 old<-5 78
+59 53 5 13
+      ag     idea              setting               book   old    new  score    p   avg  pass10  pmax
+280   07        A  other top20% >=1.36             c20_9y  8.06  12.38   3.28  0.0  4.42    True  0.76
+2938  27        A                  300          orb_right  0.21   0.87   3.03  0.0  0.85    True  0.95
+3069  28        C               A or B  edge_bracket_only  2.52  10.30   2.97  0.0  6.70    True  0.97
+690   12  7 clock                   bl        st15_c20_9y  7.55  11.41   2.93  0.0  3.77    True  0.98
+710   12  7 clock                   bl          ts_c20_9y  7.23  11.31   2.90  0.0  3.80    True  0.98
+      ag         idea              setting               book    old    new  score    p    avg  pass10  pmax
+1095  13      3 BURST                  6.0        s03_recruit -40.30   5.84   6.82  0.0  24.89    True  0.00
+953   12  9 stretched               either       t28_d46_fill  -5.35   0.79   3.96  0.0   5.85    True  0.17
+404   11            3                  8.0        fade_switch -14.86   3.36   3.84  0.0   9.60    True  0.24
+2983  27            H                   60        s03_recruit -37.82   7.24   3.70  0.0  23.44    True  0.34
+1096  13      3 BURST                  8.0        s03_recruit -40.30   8.20   3.70  0.0  16.07    True  0.35
+858   12  9 stretched                avg10       t28_d46_fill  -5.35   0.86   3.29  0.0   5.94    True  0.76
+280   07            A  other top20% >=1.36             c20_9y   8.06  12.38   3.28  0.0   4.42    True  0.76
+1007  13      3 BURST                  6.0       p05_adaptive -16.94   2.81   3.17  0.0   3.81    True  0.86
+2938  27            A                  300          orb_right   0.21   0.87   3.03  0.0   0.85    True  0.95
+3069  28            C               A or B  edge_bracket_only   2.52  10.30   2.97  0.0   6.70    True  0.97
+690   12      7 clock                   bl        st15_c20_9y   7.55  11.41   2.93  0.0   3.77    True  0.98
+710   12      7 clock                   bl          ts_c20_9y   7.23  11.31   2.90  0.0   3.80    True  0.98
+635   12      7 clock                   bl       conductor_f4  -3.34   3.04   2.83  0.0   5.73    True  0.99
+07 A other top20% >=1.36 c20_9y new day 12.38 no3 -4.3 without best 3 -6.06
+11 3 8.0 fade_switch new day 3.36 no3 0.63 without best 3 -1.26
+12 7 clock bl conductor_f4 new day 3.04 no3 -8.1 without best 3 -10.19
+12 7 clock bl st15_c20_9y new day 11.41 no3 -6.65 without best 3 -7.55
+12 7 clock bl ts_c20_9y new day 11.31 no3 -6.23 without best 3 -8.17
+12 9 stretched avg10 t28_d46_fill new day 0.86 no3 1.87 without best 3 -8.15
+12 9 stretched either t28_d46_fill new day 0.79 no3 1.8 without best 3 -7.18
+13 3 BURST 6.0 p05_adaptive new day 2.81 no3 2.11 without best 3 0.71
+13 3 BURST 6.0 s03_recruit new day 5.84 no3 1.71 without best 3 -2.06
+13 3 BURST 8.0 s03_recruit new day 8.2 no3 0.69 without best 3 -1.68
+27 A 300 orb_right new day 0.87 no3 1.09 without best 3 -0.59
+27 H 60 s03_recruit new day 7.24 no3 0.33 without best 3 -5.56
+28 C A or B edge_bracket_only new day 10.3 no3 9.1 without best 3 2.81
+[waited 0 s, ran 5 s, 220 MB]

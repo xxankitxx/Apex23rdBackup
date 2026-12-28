@@ -1,0 +1,35 @@
+idea,setting,book,changed30,days,gain30,odd,even,wo_best,changed16,gain16,p_random,random_entry
+1 run-up dear,prem60>=4.72,apex_edge,8 (5L/3W) avg 0.7,4,0.01,1.98,-1.95,-1.01,0 (0L/0W) avg nan,0.0,0.25,41: 1.24 vs -1.71
+1 run-up dear,vs_avg10>=8.14,apex_edge,17 (9L/8W) avg 3.0,5,-1.74,-0.75,-2.73,-2.97,1 (1L/0W) avg -11.7,0.66,0.47,33: -2.33 vs -1.06
+1 run-up dear,pos10>=0.9,apex_edge,6 (3L/3W) avg 4.6,4,-1.23,0.42,-2.88,-1.66,0 (0L/0W) avg nan,0.0,0.66,40: -1.84 vs -1.11
+2 fill dear,slip>=0.30,apex_edge,22 (10L/12W) avg 4.9,13,-2.8,-0.94,-4.66,-3.39,7 (4L/3W) avg -2.7,1.46,0.59,34: 1.65 vs -1.68
+2 fill dear,spread>=0.26,apex_edge,26 (14L/12W) avg 1.5,15,-1.06,-2.74,0.62,-1.62,4 (2L/2W) avg 4.3,-0.69,0.15,51: -1.33 vs -1.20
+2 fill dear,iv_rise>=0.07,apex_edge,15 (8L/7W) avg 2.6,9,-1.31,-1.95,-0.67,-1.86,3 (2L/1W) avg -1.0,0.29,0.43,43: -1.31 vs -1.21
+3 dear for the level,>1%,apex_edge,7 (4L/3W) avg 4.8,7,-0.81,0.51,-2.13,-1.32,3 (1L/2W) avg 9.7,-1.67,0.51,30: -1.54 vs -1.18
+3 dear for the level,>2%,apex_edge,3 (2L/1W) avg 2.7,3,-0.1,0.79,-0.98,-0.47,2 (1L/1W) avg 4.8,-0.53,0.43,12: -3.67 vs -1.10
+3 dear for the level,>4%,apex_edge,2 (2L/0W) avg -5.5,2,0.39,0.79,0.0,0.04,1 (0L/1W) avg 19.9,-1.25,0.2,2: -2.95 vs -1.21
+6 never-up cut,60s,apex_edge,3 (2L/1W) avg -7.5->-7.0,3,0.28,0.57,0.0,0.07,0 (0L/0W) avg nan->nan,0.0,,
+6 never-up cut,120s,apex_edge,1 (0L/1W) avg 0.2->-4.5,1,0.0,0.0,0.0,0.0,2 (2L/0W) avg -10.9->-6.0,0.68,,
+6 never-up cut,180s,apex_edge,1 (1L/0W) avg -6.7->-4.7,1,0.08,0.0,0.17,0.0,2 (2L/0W) avg -10.9->-6.2,0.66,,
+7 stop from price paid,one,apex_edge,23 (9L/14W) avg 7.1->5.1,15,-1.67,-1.19,-2.16,-2.07,5 (4L/1W) avg -4.5->-4.1,0.13,,
+1 run-up dear,prem60>=4.72,orb_right,22 (12L/10W) avg -1.7,19,0.14,-0.93,1.21,-0.44,11 (5L/6W) avg 0.7,-0.03,0.17,
+1 run-up dear,vs_avg10>=8.14,orb_right,22 (12L/10W) avg -1.6,20,0.18,-0.19,0.55,-0.4,12 (4L/8W) avg 5.5,-2.96,0.17,
+1 run-up dear,pos10>=0.9,orb_right,29 (15L/14W) avg -0.2,27,-1.31,-3.04,0.42,-1.94,19 (7L/12W) avg 4.9,-3.64,0.48,
+2 fill dear,slip>=0.30,orb_right,9 (5L/4W) avg -1.3,9,-0.35,-0.5,-0.21,-0.75,4 (2L/2W) avg 1.5,-0.22,0.54,
+2 fill dear,spread>=0.26,orb_right,11 (9L/2W) avg -7.5,11,2.23,2.4,2.06,1.73,5 (3L/2W) avg -4.2,1.6,0.01,
+3 dear for the level,>1%,orb_right,6 (3L/3W) avg -1.5,6,-0.42,0.0,-0.85,-0.81,3 (1L/2W) avg 4.3,-0.9,0.56,
+3 dear for the level,>2%,orb_right,2 (2L/0W) avg -10.9,2,0.36,0.0,0.71,0.0,1 (1L/0W) avg -10.2,0.56,0.18,
+3 dear for the level,>4%,orb_right,1 (1L/0W) avg -10.1,1,0.36,0.0,0.71,0.0,0 (0L/0W) avg nan,0.0,0.34,
+6 never-up cut,60s,orb_right,3 (2L/1W) avg -5.4->-5.4,3,-0.18,0.0,-0.35,-0.44,2 (1L/1W) avg 1.6->-7.2,-1.04,,
+6 never-up cut,120s,orb_right,2 (1L/1W) avg 3.6->-8.3,2,-0.94,-1.88,0.0,-0.97,0 (0L/0W) avg nan->nan,0.0,,
+6 never-up cut,180s,orb_right,1 (1L/0W) avg -11.3->-8.4,1,0.0,0.0,0.0,0.0,0 (0L/0W) avg nan->nan,0.0,,
+7 stop from price paid,one,orb_right,7 (7L/0W) avg -10.4->-8.2,6,0.85,1.7,0.0,-0.05,4 (4L/0W) avg -10.4->-2.7,1.95,,
+4 booking level too near,<5%,orb_right,1 (0L/1W) avg 4.2,1,-0.14,-0.28,0.0,-0.14,0 (0L/0W) avg nan,0.0,0.52,
+4 booking level too near,<8%,orb_right,8 (2L/6W) avg 2.4,8,-0.67,-0.4,-0.94,-1.11,2 (2L/0W) avg -12.0,1.83,0.67,
+4 booking level too near,<10%,orb_right,11 (3L/8W) avg 2.6,11,-0.87,-0.84,-0.91,-1.32,6 (2L/4W) avg 3.7,0.17,0.63,
+5 target out of reach,>1.5,apex_edge,18 (6L/12W) avg 7.2,9,-4.84,-5.07,-4.6,-5.47,7 (2L/5W) avg 4.5,-0.41,0.94,
+5 target out of reach,>2,apex_edge,4 (0L/4W) avg 11.5,3,-2.09,-4.19,0.0,-2.17,2 (0L/2W) avg 11.2,-0.15,0.93,
+5 target out of reach,>3,apex_edge,0 (0L/0W) avg nan,0,0.0,0.0,0.0,0.0,0 (0L/0W) avg nan,0.0,,
+8 falling knife back,z<-1.0,apex_edge,23 (14L/9W) avg 1.7,16,-1.26,-1.34,-1.18,-2.1,9 (4L/5W) avg 0.1,0.36,0.23,9: -2.68 vs -1.17
+8 falling knife back,z<-1.5,apex_edge,14 (11L/3W) avg -3.4,9,1.92,1.85,1.98,1.19,5 (3L/2W) avg -5.7,2.03,0.03,1: 2.87 vs -1.24
+8 falling knife back,z<-2.0,apex_edge,6 (6L/0W) avg -7.6,4,1.78,1.85,1.71,1.29,3 (1L/2W) avg -2.3,0.58,0.02,0: nan vs -1.23

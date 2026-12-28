@@ -1,0 +1,14 @@
+only trades bought after the fact is known
+measure: day
+30 days odd/even (43, 30) E +0.13 (chance as good 29%) | T -0.14 (chance as good 67%) | Y +0.34 (chance as good 6%) | G +0.00 (chance as good 52%) | R15 +0.22 (chance as good 13%) | R45 +0.32 (chance as good 8%) | V -0.15 (chance as good 76%) | W45 +0.22 (chance as good 17%)
+early16 / 30 days (16, 46) E -0.20 (chance as good 76%) | T +0.20 (chance as good 28%) | Y +0.11 (chance as good 33%) | G -0.24 (chance as good 82%) | R15 +0.46 (chance as good 6%) | R45 +0.63 (chance as good 1%) | V +nan (chance as good 0%) | W45 -0.00 (chance as good 53%)
+2y odd/even (14, 474) E +0.74 (chance as good 0%) | T +0.51 (chance as good 6%) | Y +0.89 (chance as good 0%) | G +0.20 (chance as good 29%) | R15 +0.05 (chance as good 45%) | R45 -0.05 (chance as good 57%) | V -0.14 (chance as good 70%) | W45 +0.10 (chance as good 36%)
+2y halves (14, 474) E +0.86 (chance as good 0%) | T +0.07 (chance as good 45%) | Y +0.42 (chance as good 10%) | G +0.13 (chance as good 35%) | R15 +0.35 (chance as good 13%) | R45 +0.11 (chance as good 35%) | V -0.06 (chance as good 56%) | W45 -0.17 (chance as good 70%)
+2y / 46 live days (13, 520) E +0.14 (chance as good 36%) | T -0.17 (chance as good 70%) | Y +0.21 (chance as good 26%) | G -0.10 (chance as good 60%) | R15 -0.23 (chance as good 69%) | R45 +0.43 (chance as good 10%) | V +0.14 (chance as good 34%) | W45 +0.41 (chance as good 12%)
+measure: trade
+30 days odd/even (43, 30) E +0.00 (chance as good 50%) | T +0.07 (chance as good 38%) | Y +0.21 (chance as good 23%) | G -0.07 (chance as good 58%) | R15 +0.04 (chance as good 43%) | R45 +0.28 (chance as good 13%) | V +0.02 (chance as good 50%) | W45 +0.36 (chance as good 4%)
+early16 / 30 days (16, 46) E -0.33 (chance as good 80%) | T +0.56 (chance as good 8%) | Y +0.24 (chance as good 21%) | G +0.64 (chance as good 2%) | R15 +0.59 (chance as good 5%) | R45 +0.82 (chance as good 0%) | V +nan (chance as good 0%) | W45 +0.01 (chance as good 42%)
+2y odd/even (14, 474) E -0.19 (chance as good 72%) | T +0.31 (chance as good 15%) | Y +0.61 (chance as good 2%) | G +0.74 (chance as good 2%) | R15 +0.27 (chance as good 22%) | R45 +0.45 (chance as good 8%) | V -0.24 (chance as good 78%) | W45 -0.40 (chance as good 92%)
+2y halves (14, 474) E -0.24 (chance as good 78%) | T +0.40 (chance as good 7%) | Y +0.76 (chance as good 0%) | G +0.17 (chance as good 24%) | R15 +0.50 (chance as good 5%) | R45 +0.14 (chance as good 39%) | V -0.46 (chance as good 94%) | W45 -0.20 (chance as good 75%)
+2y / 46 live days (13, 520) E +0.26 (chance as good 24%) | T -0.73 (chance as good 99%) | Y +0.45 (chance as good 10%) | G -0.24 (chance as good 74%) | R15 -0.32 (chance as good 83%) | R45 +0.37 (chance as good 14%) | V +0.50 (chance as good 7%) | W45 +0.60 (chance as good 4%)
+[waited 15 s, ran 224 s, 358 MB]

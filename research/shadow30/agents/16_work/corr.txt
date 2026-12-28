@@ -1,0 +1,38 @@
+books with 20+ days 90 effective by day results 6.4 ceiling if all independent on 30 days 22.2
+families 19 effective 10.1 ceiling 11.7
+fam         adv_expand  ch_break  dc12  fade  ft_prem  futures  leader  n01  n02  n06  orb  orbfade  p02  p05  prem_mom  s01  s03  sq_expand  swing
+fam                                                                                                                                                
+adv_expand         1.0       0.1   0.1   0.4      0.1      0.5     0.1  0.0  0.5 -0.5  0.2      0.2 -0.2 -0.4       0.3 -0.4  0.3        0.2   -0.1
+ch_break           0.1       1.0  -0.1  -0.2      0.2      0.1     0.3  0.1 -0.0  0.1  0.0      0.0  0.2  0.1       0.1  0.1 -0.3        0.2   -0.4
+dc12               0.1      -0.1   1.0  -0.1      0.4      0.3     0.2 -0.2  0.1 -0.1  0.0     -0.0  0.0  0.0       0.6 -0.1  0.1        0.1    0.4
+fade               0.4      -0.2  -0.1   1.0     -0.0      0.2     0.1  0.0  0.3 -0.3  0.4      0.1 -0.1 -0.1       0.1  0.0  0.4        0.3    0.0
+ft_prem            0.1       0.2   0.4  -0.0      1.0      0.1     0.1  0.2  0.2 -0.2 -0.0      0.1 -0.2  0.1       0.0 -0.0  0.3        0.2    0.2
+futures            0.5       0.1   0.3   0.2      0.1      1.0    -0.2  0.1  0.4 -0.6  0.4     -0.1  0.1 -0.2       0.5 -0.1 -0.1        0.1   -0.0
+leader             0.1       0.3   0.2   0.1      0.1     -0.2     1.0 -0.1 -0.2  0.1  0.2      0.1  0.0  0.1       0.1  0.2  0.1        0.5   -0.1
+n01                0.0       0.1  -0.2   0.0      0.2      0.1    -0.1  1.0  0.3 -0.4  0.0      0.0 -0.2 -0.2      -0.3 -0.1  0.2        0.0   -0.1
+n02                0.5      -0.0   0.1   0.3      0.2      0.4    -0.2  0.3  1.0 -0.5  0.3      0.1 -0.0 -0.1       0.1 -0.3  0.5        0.2    0.1
+n06               -0.5       0.1  -0.1  -0.3     -0.2     -0.6     0.1 -0.4 -0.5  1.0 -0.5     -0.1  0.1  0.2      -0.1  0.3 -0.2       -0.2   -0.1
+orb                0.2       0.0   0.0   0.4     -0.0      0.4     0.2  0.0  0.3 -0.5  1.0     -0.2  0.4 -0.0       0.1  0.4 -0.0        0.3    0.1
+orbfade            0.2       0.0  -0.0   0.1      0.1     -0.1     0.1  0.0  0.1 -0.1 -0.2      1.0  0.1 -0.3      -0.1  0.2 -0.0       -0.0   -0.0
+p02               -0.2       0.2   0.0  -0.1     -0.2      0.1     0.0 -0.2 -0.0  0.1  0.4      0.1  1.0  0.2       0.2  0.3 -0.1        0.1   -0.1
+p05               -0.4       0.1   0.0  -0.1      0.1     -0.2     0.1 -0.2 -0.1  0.2 -0.0     -0.3  0.2  1.0      -0.0  0.1  0.0        0.1   -0.1
+prem_mom           0.3       0.1   0.6   0.1      0.0      0.5     0.1 -0.3  0.1 -0.1  0.1     -0.1  0.2 -0.0       1.0 -0.1  0.1        0.2    0.1
+s01               -0.4       0.1  -0.1   0.0     -0.0     -0.1     0.2 -0.1 -0.3  0.3  0.4      0.2  0.3  0.1      -0.1  1.0 -0.2        0.2    0.2
+s03                0.3      -0.3   0.1   0.4      0.3     -0.1     0.1  0.2  0.5 -0.2 -0.0     -0.0 -0.1  0.0       0.1 -0.2  1.0        0.3    0.2
+sq_expand          0.2       0.2   0.1   0.3      0.2      0.1     0.5  0.0  0.2 -0.2  0.3     -0.0  0.1  0.1       0.2  0.2  0.3        1.0    0.1
+swing             -0.1      -0.4   0.4   0.0      0.2     -0.0    -0.1 -0.1  0.1 -0.1  0.1     -0.0 -0.1 -0.1       0.1  0.2  0.2        0.1    1.0
+entry groups (80% same buys, similar count) 51 of 121
+  23 spot_dual spot_dual_rg spot_dual_lvl edge_bracket_only lvl_trail lvl_trail_re lvl_trail_rx lvl_trail_rx_c10 lvl_trail_rx_be lvl_trail_be t28_gap t28_dur20 t28_ts t28_gap_ts t28_ivfall t28_bidpile t28_st20 t28_nohigh t28_mh15 t28_tt8 t28_req t28_cheap spot_dc12_t12_r002
+  20 c20_8x c20_9x c20_9t c20_9v c20_9e c20_9h c20_9s c20_9y c20_9x_r004 fx_c20_9y fr_c20_9y rx_c20_9y RAW tp_c20_9y pgb_c20_9y pm_c20_9y st15_c20_9y lw_c20_9y c20_9x_r002 ts_c20_9y
+  15 m1.5_s0.4 m1.5_s0.5 m1.5_s0.6 m2.0_s0.4 m2.0_s0.5 m2.0_s0.6 m2.5_s0.4 m2.5_s0.5 m2.5_s0.6 m2.0_s0.5_bookexit m2.0_s0.5_ivinterp m2.0_s0.5_trend m2.0_s0.5_d20 m2.0_s0.5_tvfast m1.5_s0.4_r003
+  3 spot_dc12_t12 spot_dc12_t12_1130 spot_dc12_t12_nolock
+  3 spot_orb45 spot_orb45_r003 spot_orb45_r005
+  3 apex_edge edge_gate_only edge_gate_trail
+  3 t28_core_fill t28_all t28_d46_fill
+  3 gap3_s0.4 gap5_s0.4 gap3_s0.4_r003
+  2 spot_dc12_t12_first spot_dc12_t12_first_r003
+  2 fade_switch fade_switch_r002
+  2 n01_ctl_price n01_ctl_price_ind
+  2 t28_d46 t28_core
+  2 noise_brk ec_noise_brk
+different families sharing 40%+ of buys [(0.95, 'spot_dc12_t12_nolock', 'spot_dc12_t12_r002'), (0.95, 'spot_dc12_t12', 'spot_dc12_t12_r002'), (0.86, 'p02_ctl_mom', 'gap3_s0.4_r003'), (0.86, 'p02_ctl_mom', 'gap3_s0.4'), (0.83, 'spot_ft_prem10', 'spot_orb45_r002'), (0.83, 'spot_dc12_t12_first', 'spot_orb45_r002'), (0.83, 's01_ctl_sfut', 'gap5_s0.4'), (0.83, 's01_ctl_cash', 'gap5_s0.4'), (0.83, 'p02_ctl_mom', 'gap5_s0.4'), (0.71, 's01_ctl_cash', 'gap3_s0.4_r003'), (0.71, 's01_ctl_cash', 'gap3_s0.4'), (0.69, 'spot_ft_prem10', 'm1.5_s0.4_r002'), (0.69, 'p02_ctl_mom', 'm1.5_s0.4_r002'), (0.67, 'spot_ft_prem10', 'gap5_s0.4'), (0.67, 'spot_dc12_t12_first_r003', 'spot_orb45_r002'), (0.64, 'spot_dc12_t12_nolock', 'edge_breakout'), (0.64, 'spot_dc12_t12_1130', 'edge_breakout'), (0.64, 'spot_dc12_t12', 'edge_breakout'), (0.64, 'p02_ctl_mom', 'm1.5_s0.4_r003'), (0.63, 'spot_dc12_t12', 'spot_dual_rg'), (0.62, 'spot_dc12_t12_nolock', 'spot_dual_rg'), (0.62, 'p02_ctl_mom', 'm2.0_s0.4'), (0.62, 'p02_ctl_mom', 'm1.5_s0.4'), (0.61, 'spot_dc12_t12', 'spot_dual_lvl'), (0.61, 'spot_dc12_t12', 'spot_dual')]

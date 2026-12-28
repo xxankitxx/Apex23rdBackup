@@ -11,10 +11,12 @@ Every cut point below was chosen on the discovery days (to 20 Nov 2026) and then
 """
 import datetime as _dt
 
+from ... import book_names
+
 DESK = "stat"
 TITLE = "The base record"
 
-BOOKS = {"ts_c20_9y": "Leader", "apex_edge": "Pullback", "spot_orb45": "Opening range", "noise_brk": "Breakout"}
+BOOKS = {b: book_names.short(b) for b in ("ts_c20_9y", "apex_edge", "spot_orb45", "noise_brk")}      # the four counted books
 ALIAS = {"c20_9y": "ts_c20_9y", "ec_noise_brk": "noise_brk"}
 
 # frozen cut points (discovery days only)

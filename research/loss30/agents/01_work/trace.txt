@@ -1,0 +1,77 @@
+== STRAIGHT
+12-08 14:12:26 edge_bracket_only 25950 CE RETEST ask70.7 net-12.5 best0.0@0.0m hold0.3 | ltp% -300,-60,-20,-5: -21.9 -25.5 -0.4 3.5 | bid% 5,15,30,60,120,300: -3.3 -9.6 -16.4 -22.0 -24.3 -13.4 | Nifty our way -300,-60,-10 | +10,60,120,300: 19 25 -5 -7 -16 -21 -12  iv0.44
+12-24 10:59:16 edge_breakout 25350 PE RETEST ask146.8 net-12.0 best0.1@0.0m hold5.0 | ltp% -300,-60,-20,-5: -8.8 -1.1 -1.9 -0.8 | bid% 5,15,30,60,120,300: -1.1 -0.9 -0.6 -0.9 -7.1 -9.9 | Nifty our way -300,-60,-10 | +10,60,120,300: 15 -1 -1 3 2 -11 -18  iv0.00
+11-18 09:25:44 apex_edge 25300 CE PULLBACK ask205.2 net-11.8 best-0.2@0.0m hold1.4 | ltp% -300,-60,-20,-5: -2.2 5.4 2.8 0.2 | bid% 5,15,30,60,120,300: -1.2 -2.9 -6.1 -5.9 -11.3 -9.9 | Nifty our way -300,-60,-10 | +10,60,120,300: 1 -14 -6 -7 -18 -42 -38 | R88 f0.50 leg1.0 iv0.01
+12-22 13:03:01 edge_bracket_only 25250 CE RETEST ask63.9 net-11.7 best0.6@0.0m hold0.7 | ltp% -300,-60,-20,-5: -17.8 -3.1 2.6 5.3 | bid% 5,15,30,60,120,300: -0.1 -6.1 -5.5 -3.3 -9.2 -10.7 | Nifty our way -300,-60,-10 | +10,60,120,300: 21 7 -1 -2 -1 -9 -12  iv-0.11
+12-21 09:27:17 edge_breakout 25700 PE RETEST ask161.3 net-11.3 best0.2@0.1m hold2.1 | ltp% -300,-60,-20,-5: -26.0 -7.9 -3.1 -0.4 | bid% 5,15,30,60,120,300: -0.1 -1.6 -4.4 -1.2 -8.8 -18.9 | Nifty our way -300,-60,-10 | +10,60,120,300: 62 17 2 0 2 -16 -39  iv-0.11
+12-18 11:47:49 edge_breakout 25750 CE RETEST ask148.2 net-11.1 best0.7@0.4m hold3.6 | ltp% -300,-60,-20,-5: -5.4 -0.1 3.5 1.8 | bid% 5,15,30,60,120,300: -0.7 -1.0 0.0 -2.0 -1.8 -15.3 | Nifty our way -300,-60,-10 | +10,60,120,300: 6 -1 -5 0 -2 -2 -45  iv-0.11
+== STRAIGHT live
+11-18 09:25:44 apex_edge 25300 CE PULLBACK ask205.2 net-11.8 best-0.2@0.0m hold1.4 | ltp% -300,-60,-20,-5: -2.2 5.4 2.8 0.2 | bid% 5,15,30,60,120,300: -1.2 -2.9 -6.1 -5.9 -11.3 -9.9 | Nifty our way -300,-60,-10 | +10,60,120,300: 1 -14 -6 -7 -18 -42 -38 | R88 f0.50 leg1.0 iv0.01
+11-26 11:54:14 apex_edge 26000 PE PULLBACK ask232.5 net-6.7 best0.3@10.9m hold30.0 | ltp% -300,-60,-20,-5: 6.3 3.8 0.6 0.3 | bid% 5,15,30,60,120,300: -1.1 -1.7 -1.4 -1.6 -3.0 -6.5 | Nifty our way -300,-60,-10 | +10,60,120,300: -23 -10 0 -5 -7 -11 -25 | R93 f0.51 leg4.0 iv-0.11
+12-11 10:14:46 apex_edge 25700 CE PULLBACK ask171.8 net-10.8 best0.8@5.9m hold10.2 | ltp% -300,-60,-20,-5: 9.9 7.4 2.0 1.0 | bid% 5,15,30,60,120,300: -1.2 -1.1 -2.1 -5.3 -6.8 -2.0 | Nifty our way -300,-60,-10 | +10,60,120,300: -37 -19 -3 -2 -17 -26 -8 | R89 f0.50 leg1.0 iv-0.00
+12-14 10:09:49 apex_edge 26000 PE PULLBACK ask150.1 net-10.7 best0.2@0.0m hold1.9 | ltp% -300,-60,-20,-5: 5.3 -0.5 -0.3 -0.0 | bid% 5,15,30,60,120,300: -1.5 -2.0 -3.1 -1.8 -9.6 -0.5 | Nifty our way -300,-60,-10 | +10,60,120,300: -18 -1 -1 -5 -4 -21 -1 | R68 f0.50 leg1.0 iv0.01
+12-15 09:38:08 apex_edge 26000 PE RETEST ask124.4 net-10.8 best0.0@0.0m hold1.6 | ltp% -300,-60,-20,-5: -18.8 -12.9 -4.6 1.4 | bid% 5,15,30,60,120,300: -4.0 -3.5 -3.3 -6.6 -8.7 -1.7 | Nifty our way -300,-60,-10 | +10,60,120,300: 32 16 2 -2 -16 -15 -1  iv0.47
+12-24 11:06:54 apex_edge 25400 PE PULLBACK ask154.1 net-10.4 best0.1@0.0m hold3.9 | ltp% -300,-60,-20,-5: 5.0 4.5 4.9 0.5 | bid% 5,15,30,60,120,300: -0.7 -0.7 -1.9 -5.0 -7.6 -9.7 | Nifty our way -300,-60,-10 | +10,60,120,300: -12 -9 -8 -3 -8 -15 -20 | R61 f0.50 leg2.0 iv0.01
+== DEAR lost
+12-15 12:27:23 edge_bracket_only 25900 CE RETEST ask77.4 net-13.5 best11.0@0.7m hold1.5 | ltp% -300,-60,-20,-5: -41.3 -39.9 -26.9 -10.9 | bid% 5,15,30,60,120,300: -6.4 -7.7 -4.5 -8.9 -26.4 -14.3 | Nifty our way -300,-60,-10 | +10,60,120,300: 32 37 9 -1 -2 -12 -5  iv1.85
+12-08 14:29:24 edge_bracket_only 25950 CE RETEST ask62.1 net-13.1 best17.9@1.0m hold2.0 | ltp% -300,-60,-20,-5: -39.4 -27.4 -6.7 -5.1 | bid% 5,15,30,60,120,300: -1.9 4.5 2.7 16.7 -12.6 -10.4 | Nifty our way -300,-60,-10 | +10,60,120,300: 23 18 -1 5 11 -1 -4  iv0.98
+12-15 14:40:39 edge_bracket_only 25950 PE RETEST ask23.4 net-11.2 best4.1@0.3m hold1.0 | ltp% -300,-60,-20,-5: -39.6 -27.6 -14.1 2.1 | bid% 5,15,30,60,120,300: 0.4 -7.1 -7.5 -8.4 -13.5 4.3 | Nifty our way -300,-60,-10 | +10,60,120,300: 17 10 2 -2 -1 -3 5  iv0.50
+12-08 13:19:55 edge_bracket_only 26050 PE RETEST ask73.2 net-10.9 best9.1@0.1m hold0.4 | ltp% -300,-60,-20,-5: -47.4 -23.7 -16.7 3.5 | bid% 5,15,30,60,120,300: 11.7 -0.8 -7.7 -14.1 -13.3 -25.2 | Nifty our way -300,-60,-10 | +10,60,120,300: 45 26 2 2 -16 -12 -18  iv1.79
+12-08 14:12:26 edge_bracket_only 25950 CE RETEST ask70.7 net-12.5 best0.0@0.0m hold0.3 | ltp% -300,-60,-20,-5: -21.9 -25.5 -0.4 3.5 | bid% 5,15,30,60,120,300: -3.3 -9.6 -16.4 -22.0 -24.3 -13.4 | Nifty our way -300,-60,-10 | +10,60,120,300: 19 25 -5 -7 -16 -21 -12  iv0.44
+12-08 13:43:16 edge_bracket_only 25950 CE RETEST ask83.2 net-10.5 best4.4@0.3m hold2.2 | ltp% -300,-60,-20,-5: -23.3 -21.8 -9.1 1.9 | bid% 5,15,30,60,120,300: -1.3 -1.9 0.9 -5.8 -0.9 -22.2 | Nifty our way -300,-60,-10 | +10,60,120,300: 16 17 2 5 -2 4 -18  iv-0.26
+== DEAR live lost
+12-15 09:27:10 apex_edge 26050 PE RETEST ask129.7 net-11.5 best3.0@0.1m hold1.0 | ltp% -300,-60,-20,-5: -54.2 -15.2 -5.9 -4.0 | bid% 5,15,30,60,120,300: -1.5 0.7 -2.5 -9.6 -1.7 4.8 | Nifty our way -300,-60,-10 | +10,60,120,300: 95 17 3 4 -9 0 13  iv2.40
+12-15 09:38:08 apex_edge 26000 PE RETEST ask124.4 net-10.8 best0.0@0.0m hold1.6 | ltp% -300,-60,-20,-5: -18.8 -12.9 -4.6 1.4 | bid% 5,15,30,60,120,300: -4.0 -3.5 -3.3 -6.6 -8.7 -1.7 | Nifty our way -300,-60,-10 | +10,60,120,300: 32 16 2 -2 -16 -15 -1  iv0.47
+12-22 10:04:40 apex_edge 25500 PE RETEST ask92.7 net-9.1 best4.1@0.4m hold2.0 | ltp% -300,-60,-20,-5: -2.0 -10.5 3.7 1.8 | bid% 5,15,30,60,120,300: -1.6 -0.1 0.8 1.6 -9.3 -2.5 | Nifty our way -300,-60,-10 | +10,60,120,300: 6 14 -2 1 2 -14 -3  iv-0.17
+12-22 09:56:35 apex_edge 25400 CE RETEST ask82.8 net-11.9 best1.5@0.3m hold0.7 | ltp% -300,-60,-20,-5: -8.0 -10.1 -0.9 1.2 | bid% 5,15,30,60,120,300: -1.4 -4.8 -5.7 -7.4 -8.0 -7.7 | Nifty our way -300,-60,-10 | +10,60,120,300: 12 12 -4 0 -13 -9 -9  iv-0.04
+12-22 09:32:04 apex_edge 25550 PE RETEST ask126.2 net-11.0 best6.2@1.5m hold2.8 | ltp% -300,-60,-20,-5: -28.2 -6.3 -3.3 0.5 | bid% 5,15,30,60,120,300: 2.5 0.1 -0.2 1.2 3.0 -7.6 | Nifty our way -300,-60,-10 | +10,60,120,300: 43 13 4 1 0 3 -6  iv0.61
+12-23 14:43:04 apex_edge 25500 CE PULLBACK ask145.4 net-10.4 best2.4@2.8m hold12.8 | ltp% -300,-60,-20,-5: 6.4 0.4 -1.0 -0.4 | bid% 5,15,30,60,120,300: 0.8 0.8 0.2 -1.2 1.8 -3.4 | Nifty our way -300,-60,-10 | +10,60,120,300: -15 -7 0 2 2 4 -5 | R107 f0.49 leg7.0 iv0.08
+== DEAR live won
+12-22 14:41:22 apex_edge 25400 CE RETEST ask52.0 net18.8 best18.8@0.5m hold0.5 | ltp% -300,-60,-20,-5: -42.6 -8.6 1.6 5.0 | bid% 5,15,30,60,120,300: 9.3 5.2 16.7 6.5 5.3 -3.2 | Nifty our way -300,-60,-10 | +10,60,120,300: 19 5 -4 3 4 3 -2  iv0.08
+12-08 09:32:05 apex_edge 25850 CE RETEST ask126.5 net20.7 best21.2@17.1m hold17.2 | ltp% -300,-60,-20,-5: -9.3 -8.1 0.7 3.0 | bid% 5,15,30,60,120,300: 1.5 1.8 0.7 -1.2 8.3 6.9 | Nifty our way -300,-60,-10 | +10,60,120,300: 14 12 -3 2 -4 9 9  iv-0.40
+11-23 09:27:26 apex_edge 25850 PE RETEST ask208.3 net20.6 best19.5@4.8m hold4.8 | ltp% -300,-60,-20,-5: -51.0 -9.7 -3.8 0.5 | bid% 5,15,30,60,120,300: -2.6 -2.3 -6.7 -0.3 6.5 18.5 | Nifty our way -300,-60,-10 | +10,60,120,300: 134 32 -2 0 -2 14 49  iv-0.64
+11-17 09:50:42 apex_edge 25300 CE RETEST ask97.2 net20.4 best20.5@26.5m hold26.5 | ltp% -300,-60,-20,-5: -5.0 -4.2 -0.4 1.4 | bid% 5,15,30,60,120,300: -1.0 1.5 4.7 5.6 -0.8 5.1 | Nifty our way -300,-60,-10 | +10,60,120,300: 8 5 0 -4 7 -4 6  iv-0.12
+12-15 09:47:09 apex_edge 26000 PE RETEST ask137.1 net17.6 best19.0@6.1m hold6.3 | ltp% -300,-60,-20,-5: -9.3 -3.7 -3.1 2.6 | bid% 5,15,30,60,120,300: 0.6 4.0 1.5 -5.3 -1.9 5.4 | Nifty our way -300,-60,-10 | +10,60,120,300: 20 8 1 1 -14 -6 9  iv-0.15
+12-15 09:30:58 apex_edge 26050 PE RETEST ask133.6 net19.8 best20.9@7.0m hold7.0 | ltp% -300,-60,-20,-5: -18.8 -4.1 -4.4 -5.1 | bid% 5,15,30,60,120,300: -2.2 1.0 -2.7 -1.8 0.3 2.5 | Nifty our way -300,-60,-10 | +10,60,120,300: 29 5 6 1 1 3 13  iv2.03
+== BACK live
+12-08 13:37:36 apex_edge 26050 PE RETEST ask68.7 net-17.9 best13.4@4.1m hold5.1 | ltp% -300,-60,-20,-5: -8.2 11.4 14.3 -0.2 | bid% 5,15,30,60,120,300: 1.7 6.4 1.6 -0.4 -0.4 -4.2 | Nifty our way -300,-60,-10 | +10,60,120,300: 13 -4 -3 -2 -5 -5 -2  iv-0.06
+11-27 11:38:55 apex_edge 25750 PE PULLBACK ask184.3 net-11.1 best12.4@6.2m hold23.1 | ltp% -300,-60,-20,-5: 12.0 3.3 1.8 2.2 | bid% 5,15,30,60,120,300: -0.1 1.5 1.2 2.4 3.7 6.6 | Nifty our way -300,-60,-10 | +10,60,120,300: -31 -7 -4 1 -1 10 23 | R94 f0.51 leg3.0 iv-0.13
+12-22 10:50:36 apex_edge 25400 CE RETEST ask75.4 net-10.1 best15.5@11.8m hold14.0 | ltp% -300,-60,-20,-5: -9.4 9.7 1.7 -1.3 | bid% 5,15,30,60,120,300: -0.5 1.8 2.3 9.5 11.4 5.2 | Nifty our way -300,-60,-10 | +10,60,120,300: 10 -11 -3 2 8 12 8  iv-0.22
+11-17 09:35:05 apex_edge 25400 PE RETEST ask113.3 net-10.1 best14.5@2.0m hold4.7 | ltp% -300,-60,-20,-5: -10.0 2.5 4.3 2.6 | bid% 5,15,30,60,120,300: 0.2 -0.0 0.6 2.5 13.5 -17.6 | Nifty our way -300,-60,-10 | +10,60,120,300: 16 -3 -5 -4 -2 13 -25  iv0.61
+11-25 13:30:03 apex_edge 25800 PE PULLBACK ask254.3 net-7.4 best11.2@7.4m hold30.0 | ltp% -300,-60,-20,-5: 9.8 7.2 5.5 2.5 | bid% 5,15,30,60,120,300: 0.4 0.4 0.1 -4.4 -5.6 3.3 | Nifty our way -300,-60,-10 | +10,60,120,300: -30 -22 -16 4 -18 -26 4 | R149 f0.52 leg4.0 iv-0.13
+12-14 10:21:36 apex_edge 25850 CE PULLBACK ask137.1 net-3.3 best15.5@8.6m hold30.0 | ltp% -300,-60,-20,-5: 16.3 5.7 4.8 0.8 | bid% 5,15,30,60,120,300: -0.6 0.3 -0.3 -0.2 -0.1 -0.1 | Nifty our way -300,-60,-10 | +10,60,120,300: -28 -11 -5 0 0 2 -1 | R69 f0.49 leg1.0 iv-0.01
+11-25 09:38:27 apex_edge 25700 CE PULLBACK ask268.3 net-0.6 best11.0@18.8m hold30.0 | ltp% -300,-60,-20,-5: 6.0 8.3 4.1 0.6 | bid% 5,15,30,60,120,300: -0.6 0.4 1.3 0.3 4.6 1.1 | Nifty our way -300,-60,-10 | +10,60,120,300: -38 -38 -5 2 5 24 8 | R171 f0.34 leg1.0 iv-0.02
+== table
+apex_edge 76 lost 36 straight 6 small 14 back 16 dear 24 dear lost 12 | dear among pullbacks 7 lost 3 3.8 | among breakouts 17 lost 9 3.59 not dear 5.91 | ask >1% over signal 4 lost 3 -2.94 | paid above 10-min avg 22 pullbacks above avg 1
+edge_bracket_only 197 lost 114 straight 18 small 47 back 49 dear 89 dear lost 56 | dear among pullbacks 8 lost 4 2.02 | among breakouts 81 lost 52 -0.26 not dear 5.08 | ask >1% over signal 12 lost 8 -0.73 | paid above 10-min avg 118 pullbacks above avg 1
+edge_breakout 149 lost 86 straight 11 small 41 back 34 dear 45 dear lost 29 | dear among pullbacks 0 lost 0 nan | among breakouts 45 lost 29 -0.04 not dear -0.14 | ask >1% over signal 4 lost 3 -2.96 | paid above 10-min avg 144 pullbacks above avg 0
+edge_gate_only 77 lost 40 straight 6 small 20 back 14 dear 24 dear lost 15 | dear among pullbacks 7 lost 4 -6.04 | among breakouts 17 lost 11 -0.35 not dear -0.57 | ask >1% over signal 3 lost 2 -1.93 | paid above 10-min avg 25 pullbacks above avg 1
+edge_gate_trail 79 lost 44 straight 6 small 22 back 16 dear 24 dear lost 15 | dear among pullbacks 7 lost 4 -3.39 | among breakouts 17 lost 11 -0.35 not dear -0.29 | ask >1% over signal 3 lost 2 -1.93 | paid above 10-min avg 25 pullbacks above avg 1
+spot_pb45 99 lost 49 straight 5 small 15 back 29 dear 14 dear lost 6 | dear among pullbacks 14 lost 6 -4.5 | among breakouts 0 lost 0  not dear  | ask >1% over signal 2 lost 1 -19.31 | paid above 10-min avg 1 pullbacks above avg 1
+spot_pb45_r002 23 lost 5 straight 0 small 2 back 3 dear 6 dear lost 2 | dear among pullbacks 6 lost 2 -6.8 | among breakouts 0 lost 0  not dear  | ask >1% over signal 2 lost 1 -19.31 | paid above 10-min avg 0 pullbacks above avg 0
+time to first -5% etc: hold of straight/small losers median 3.715
+reasons reason  cost 
+STOP    True     27
+TARGE   False    26
+TIME    False    14
+        True      9
+dtype: int64
+live pullbacks dearer than at the same Nifty level:
+              day  minute  rr   strike  dear_lvl  lvl_min   cost       how
+1509   2026-11-13      15  PE  25200.0      0.73    11.35 -10.11      UP_5
+5051   2026-11-18      10  CE  25300.0      4.52    10.20 -11.80  STRAIGHT
+6308   2026-11-19      21  PE  25200.0      1.29    15.68 -10.74  SMALL_UP
+12371  2026-11-25      10  CE  25700.0     10.62    10.43  19.74       WON
+12372  2026-11-25      23  CE  25700.0      3.65    11.17  -0.58     UP_10
+14296  2026-11-26      15  PE  25850.0      0.87     7.93  19.76       WON
+22302  2026-12-04      51  PE  25650.0      0.65     3.43 -12.92      UP_5
+23701  2026-12-07      10  CE  25650.0      3.15     7.03  19.78       WON
+30710  2026-12-14      54  PE  26000.0      1.35     9.78 -10.70  STRAIGHT
+34585  2026-12-16      47  PE  25850.0      0.86    25.48  -3.50      UP_5
+35856  2026-12-17     106  CE  25550.0      0.72    21.28  -6.07  SMALL_UP
+37163  2026-12-18      35  PE  25700.0      4.91    34.53 -10.76  SMALL_UP
+42191  2026-12-23      40  CE  25400.0      0.84    10.58 -11.22      UP_5
+42193  2026-12-23     328  CE  25500.0      3.27    26.25 -10.40  SMALL_UP
+43407  2026-12-24     150  CE  25350.0      2.82    33.68  -1.78      UP_5
+after buy: Nifty kept falling: bid low within 60s {'SMALL_UP': -1.1, 'STRAIGHT': -5.1, 'UP_10': -1.0, 'UP_5': -1.4, 'WON': -1.8}
+[waited 25 s, ran 20 s, 117 MB]

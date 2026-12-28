@@ -1,0 +1,230 @@
+{
+ "34 other days | after own loss": {
+  "trades": 27672,
+  "lost": 15298,
+  "lost_pct": 55.3,
+  "avg_ret_pct": 0.09
+ },
+ "34 other days | other trades": {
+  "trades": 13239,
+  "lost": 7132,
+  "lost_pct": 53.9,
+  "avg_ret_pct": 1.14
+ },
+ "against day's move | after own loss": {
+  "trades": 13608,
+  "lost": 7607,
+  "lost_pct": 55.9,
+  "avg_ret_pct": 0.25
+ },
+ "against day's move | other trades": {
+  "trades": 6030,
+  "lost": 3352,
+  "lost_pct": 55.6,
+  "avg_ret_pct": 0.89
+ },
+ "all | after own loss": {
+  "trades": 29655,
+  "lost": 16316,
+  "lost_pct": 55.0,
+  "avg_ret_pct": 0.21
+ },
+ "all | other trades": {
+  "trades": 14522,
+  "lost": 7697,
+  "lost_pct": 53.0,
+  "avg_ret_pct": 1.5
+ },
+ "big two days | after own loss": {
+  "trades": 1983,
+  "lost": 1018,
+  "lost_pct": 51.3,
+  "avg_ret_pct": 1.97
+ },
+ "big two days | other trades": {
+  "trades": 1283,
+  "lost": 565,
+  "lost_pct": 44.0,
+  "avg_ret_pct": 5.23
+ },
+ "expiry | after own loss": {
+  "trades": 9440,
+  "lost": 5099,
+  "lost_pct": 54.0,
+  "avg_ret_pct": 0.78
+ },
+ "expiry | other trades": {
+  "trades": 4203,
+  "lost": 2200,
+  "lost_pct": 52.3,
+  "avg_ret_pct": 2.12
+ },
+ "hour 09 | after own loss": {
+  "trades": 2743,
+  "lost": 1559,
+  "lost_pct": 56.8,
+  "avg_ret_pct": -0.24
+ },
+ "hour 09 | other trades": {
+  "trades": 4141,
+  "lost": 2177,
+  "lost_pct": 52.6,
+  "avg_ret_pct": 1.44
+ },
+ "hour 10 | after own loss": {
+  "trades": 6467,
+  "lost": 3541,
+  "lost_pct": 54.8,
+  "avg_ret_pct": -0.18
+ },
+ "hour 10 | other trades": {
+  "trades": 2418,
+  "lost": 1270,
+  "lost_pct": 52.5,
+  "avg_ret_pct": 2.23
+ },
+ "hour 11 | after own loss": {
+  "trades": 5277,
+  "lost": 2903,
+  "lost_pct": 55.0,
+  "avg_ret_pct": 0.79
+ },
+ "hour 11 | other trades": {
+  "trades": 1869,
+  "lost": 1029,
+  "lost_pct": 55.1,
+  "avg_ret_pct": 1.41
+ },
+ "hour 12 | after own loss": {
+  "trades": 4925,
+  "lost": 2631,
+  "lost_pct": 53.4,
+  "avg_ret_pct": 0.57
+ },
+ "hour 12 | other trades": {
+  "trades": 2030,
+  "lost": 998,
+  "lost_pct": 49.2,
+  "avg_ret_pct": 2.06
+ },
+ "hour 13 | after own loss": {
+  "trades": 5032,
+  "lost": 2804,
+  "lost_pct": 55.7,
+  "avg_ret_pct": 0.25
+ },
+ "hour 13 | other trades": {
+  "trades": 2217,
+  "lost": 1114,
+  "lost_pct": 50.2,
+  "avg_ret_pct": 2.0
+ },
+ "hour 14 | after own loss": {
+  "trades": 4512,
+  "lost": 2488,
+  "lost_pct": 55.1,
+  "avg_ret_pct": -0.03
+ },
+ "hour 14 | other trades": {
+  "trades": 1668,
+  "lost": 987,
+  "lost_pct": 59.2,
+  "avg_ret_pct": -0.29
+ },
+ "hour 15 | after own loss": {
+  "trades": 699,
+  "lost": 390,
+  "lost_pct": 55.8,
+  "avg_ret_pct": -0.02
+ },
+ "hour 15 | other trades": {
+  "trades": 179,
+  "lost": 122,
+  "lost_pct": 68.2,
+  "avg_ret_pct": -1.81
+ },
+ "other day | after own loss": {
+  "trades": 20215,
+  "lost": 11217,
+  "lost_pct": 55.5,
+  "avg_ret_pct": -0.05
+ },
+ "other day | other trades": {
+  "trades": 10319,
+  "lost": 5497,
+  "lost_pct": 53.3,
+  "avg_ret_pct": 1.25
+ },
+ "part afternoon | after own loss": {
+  "trades": 7599,
+  "lost": 4239,
+  "lost_pct": 55.8,
+  "avg_ret_pct": -0.14
+ },
+ "part afternoon | other trades": {
+  "trades": 2942,
+  "lost": 1671,
+  "lost_pct": 56.8,
+  "avg_ret_pct": -0.13
+ },
+ "part midday | after own loss": {
+  "trades": 12846,
+  "lost": 6977,
+  "lost_pct": 54.3,
+  "avg_ret_pct": 0.72
+ },
+ "part midday | other trades": {
+  "trades": 5021,
+  "lost": 2579,
+  "lost_pct": 51.4,
+  "avg_ret_pct": 2.16
+ },
+ "part morning | after own loss": {
+  "trades": 9210,
+  "lost": 5100,
+  "lost_pct": 55.4,
+  "avg_ret_pct": -0.2
+ },
+ "part morning | other trades": {
+  "trades": 6559,
+  "lost": 3447,
+  "lost_pct": 52.6,
+  "avg_ret_pct": 1.73
+ },
+ "range er<0.5 | after own loss": {
+  "trades": 13431,
+  "lost": 7380,
+  "lost_pct": 54.9,
+  "avg_ret_pct": 0.15
+ },
+ "range er<0.5 | other trades": {
+  "trades": 7375,
+  "lost": 3992,
+  "lost_pct": 54.1,
+  "avg_ret_pct": 1.6
+ },
+ "trending er>=0.5 | after own loss": {
+  "trades": 16224,
+  "lost": 8936,
+  "lost_pct": 55.1,
+  "avg_ret_pct": 0.26
+ },
+ "trending er>=0.5 | other trades": {
+  "trades": 7147,
+  "lost": 3705,
+  "lost_pct": 51.8,
+  "avg_ret_pct": 1.41
+ },
+ "with day's move | after own loss": {
+  "trades": 16047,
+  "lost": 8709,
+  "lost_pct": 54.3,
+  "avg_ret_pct": 0.18
+ },
+ "with day's move | other trades": {
+  "trades": 8492,
+  "lost": 4345,
+  "lost_pct": 51.2,
+  "avg_ret_pct": 1.94
+ }
+}

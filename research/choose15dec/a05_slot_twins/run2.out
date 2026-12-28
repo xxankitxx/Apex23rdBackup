@@ -1,0 +1,98 @@
+FOUR today                                           L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+so_far agrees with K.board
+intraday ahead slots=LOP back-to-today margin0 8 s
+intraday ahead slots=LOP back-to-today margin5 15 s
+intraday ahead slots=LOP sticky margin0 21 s
+intraday ahead slots=LOP sticky margin5 28 s
+intraday ahead slots=L back-to-today margin0 49 s
+intraday ahead slots=L back-to-today margin5 55 s
+intraday ahead slots=L sticky margin0 60 s
+intraday ahead slots=L sticky margin5 66 s
+intraday ahead slots=O back-to-today margin0 79 s
+intraday ahead slots=O back-to-today margin5 80 s
+intraday ahead slots=O sticky margin0 81 s
+intraday ahead slots=O sticky margin5 81 s
+intraday ahead slots=P back-to-today margin0 84 s
+intraday ahead slots=P back-to-today margin5 86 s
+intraday ahead slots=P sticky margin0 88 s
+intraday ahead slots=P sticky margin5 89 s
+intraday done 92 s
+clock L 660 145 s
+clock P 660 163 s
+clock L 720 217 s
+clock L 600 273 s
+clock L 780 343 s
+FOUR today                                           L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+
+== intraday: all
+intraday ahead slots=LOP back-to-today margin0       L157/333 all       Rs 45,48,526 | live L45/88   Rs 81,582 | first18   Rs 5,11,067 | last18     Rs 8,88,245 | costs     Rs 1,57,034 | nobig  Rs 14,84,673 | +10 -25
+intraday ahead slots=LOP back-to-today margin5       L155/333 all       Rs 41,01,888 | live L46/88   Rs 65,066 | first18   Rs 4,14,038 | last18     Rs 9,64,737 | costs     Rs 1,44,816 | nobig   Rs 9,09,312 | +13 -23
+intraday ahead slots=LOP sticky margin0              L171/361 all       Rs 17,38,059 | live L49/94   Rs 49,489 | first18   Rs 3,51,518 | last18     Rs 4,85,444 | costs       Rs 56,498 | nobig   Rs 8,38,742 | +13 -23
+intraday ahead slots=LOP sticky margin5              L170/363 all       Rs 18,24,041 | live L49/94   Rs 44,536 | first18   Rs 3,57,355 | last18     Rs 4,99,857 | costs       Rs 53,944 | nobig   Rs 7,95,816 | +13 -23
+intraday ahead slots=LOP back-to-today margin0 in-pr L154/323 all       Rs 37,51,460 | live L44/89 Rs 1,09,805 | first18   Rs 4,03,768 | last18     Rs 9,23,011 | costs     Rs 1,51,021 | nobig  Rs 12,21,094 | +14 -22
+intraday BEHIND slots=LOP (control)                  L143/311 all       Rs 78,60,711 | live L34/76 Rs 2,97,064 | first18   Rs 2,70,037 | last18    Rs 28,95,328 | costs     Rs 3,49,935 | nobig  Rs 15,18,229 | +14 -22
+intraday ahead slots=L back-to-today margin0         L111/275 all     Rs 4,49,62,072 | live L29/68 Rs 2,66,862 | first18   Rs 7,67,355 | last18    Rs 56,91,589 | costs    Rs 56,83,626 | nobig Rs 1,37,30,579 | +19 -17
+intraday ahead slots=L back-to-today margin5         L110/277 all     Rs 4,31,40,721 | live L30/68 Rs 2,08,365 | first18   Rs 8,98,766 | last18    Rs 46,15,407 | costs    Rs 57,86,205 | nobig Rs 1,27,59,719 | +18 -16
+intraday ahead slots=L sticky margin0                L113/285 all     Rs 2,53,58,826 | live L30/71 Rs 2,16,262 | first18   Rs 4,18,234 | last18    Rs 58,77,389 | costs    Rs 18,53,574 | nobig Rs 1,05,93,737 | +20 -14
+intraday ahead slots=L sticky margin5                L111/286 all     Rs 2,94,16,341 | live L30/71 Rs 1,88,836 | first18   Rs 5,02,649 | last18    Rs 57,15,903 | costs    Rs 25,36,501 | nobig Rs 1,08,78,281 | +19 -15
+intraday ahead slots=L back-to-today margin0 in-prof L112/271 all     Rs 3,40,49,466 | live L30/70 Rs 2,75,734 | first18   Rs 7,36,682 | last18    Rs 44,76,310 | costs    Rs 35,95,319 | nobig Rs 1,02,17,631 | +19 -14
+intraday BEHIND slots=L (control)                    L112/267 all     Rs 2,02,30,417 | live L29/63 Rs 1,46,378 | first18  Rs 10,65,364 | last18    Rs 18,45,539 | costs    Rs 19,60,042 | nobig  Rs 38,12,186 | +18 -13
+intraday ahead slots=O back-to-today margin0         L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+intraday ahead slots=O back-to-today margin5         L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+intraday ahead slots=O sticky margin0                L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+intraday ahead slots=O sticky margin5                L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+intraday ahead slots=O back-to-today margin0 in-prof L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+intraday BEHIND slots=O (control)                    L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+intraday ahead slots=P back-to-today margin0         L157/306 all     Rs 2,67,23,895 | live L45/82   Rs 81,790 | first18  Rs 12,19,529 | last18    Rs 21,53,893 | costs    Rs 53,02,845 | nobig   Rs 5,09,042 | +8 -24
+intraday ahead slots=P back-to-today margin5         L154/304 all     Rs 3,08,34,505 | live L45/82   Rs 81,790 | first18  Rs 11,08,733 | last18    Rs 27,20,673 | costs    Rs 59,76,033 | nobig   Rs 5,19,023 | +9 -22
+intraday ahead slots=P sticky margin0                L168/320 all     Rs 1,09,95,116 | live L49/86   Rs 53,379 | first18   Rs 9,84,167 | last18    Rs 10,94,487 | costs    Rs 23,19,068 | nobig   Rs 2,64,795 | +14 -20
+intraday ahead slots=P sticky margin5                L168/322 all     Rs 1,17,35,210 | live L49/86   Rs 53,379 | first18   Rs 8,71,076 | last18    Rs 13,13,316 | costs    Rs 22,01,490 | nobig   Rs 2,71,802 | +16 -19
+intraday ahead slots=P back-to-today margin0 in-prof L155/301 all     Rs 2,20,56,634 | live L43/81 Rs 1,08,161 | first18   Rs 6,29,504 | last18    Rs 34,45,264 | costs    Rs 27,86,523 | nobig   Rs 3,89,959 | +12 -21
+intraday BEHIND slots=P (control)                    L146/299 all    Rs 10,06,05,131 | live L34/74 Rs 5,62,436 | first18   Rs 6,35,789 | last18  Rs 1,54,02,190 | costs    Rs 73,20,469 | nobig  Rs 19,35,867 | +15 -20
+
+== clock: top 15 by first 18 (the honest choice)
+clock L fx_c20_9y before 11:00 then c20_9s           L113/287 all  Rs 2,70,97,21,448 | live L25/65 Rs 9,80,825 | first18  Rs 80,11,480 | last18  Rs 3,24,93,823 | costs  Rs 1,93,64,552 | nobig Rs 11,91,38,236 | +19 -15
+clock P apex_edge before 11:00 then edge_gate_only   L109/250 all    Rs 80,67,39,144 | live L32/66 Rs 2,39,454 | first18  Rs 54,35,304 | last18  Rs 1,44,33,690 | costs  Rs 1,83,39,807 | nobig Rs 1,52,89,919 | +15 -10
+clock L fx_c20_9y before 11:00 then ts_c20_9y        L118/294 all    Rs 86,15,85,003 | live L31/72 Rs 4,30,483 | first18  Rs 52,52,051 | last18  Rs 1,58,80,759 | costs  Rs 1,56,07,897 | nobig Rs 3,53,76,190 | +17 -10
+clock L fx_c20_9y before 11:00 then tp_c20_9y        L115/283 all  Rs 1,13,17,11,570 | live L28/67 Rs 6,47,898 | first18  Rs 52,26,467 | last18  Rs 2,08,67,162 | costs  Rs 1,73,96,856 | nobig Rs 4,67,38,632 | +17 -15
+clock L ts_c20_9y before 12:00 then c20_9s           L110/252 all    Rs 67,59,91,415 | live L27/61 Rs 3,55,658 | first18  Rs 50,17,157 | last18  Rs 1,31,33,339 | costs  Rs 1,73,43,512 | nobig Rs 1,34,79,542 | +17 -12
+clock L st15_c20_9y before 12:00 then c20_9s         L110/252 all    Rs 57,78,52,364 | live L27/61 Rs 3,14,094 | first18  Rs 50,17,157 | last18  Rs 1,12,28,715 | costs  Rs 1,67,25,620 | nobig Rs 1,15,22,122 | +17 -13
+clock L fx_c20_9y before 11:00 then c20_9v           L119/294 all    Rs 77,76,96,249 | live L29/69 Rs 5,80,123 | first18  Rs 48,12,742 | last18  Rs 1,53,46,114 | costs  Rs 1,63,63,082 | nobig Rs 3,39,36,388 | +15 -17
+clock L fx_c20_9y before 12:00 then c20_9s           L115/308 all  Rs 1,18,20,16,976 | live L26/70 Rs 5,10,426 | first18  Rs 48,03,233 | last18  Rs 2,38,89,662 | costs  Rs 1,69,27,578 | nobig Rs 4,12,43,883 | +22 -13
+clock L pgb_c20_9y before 12:00 then c20_9s          L112/252 all    Rs 45,98,88,152 | live L28/61 Rs 2,76,287 | first18  Rs 47,42,656 | last18    Rs 94,45,112 | costs  Rs 1,62,85,939 | nobig  Rs 91,81,261 | +19 -14
+clock L tp_c20_9y before 12:00 then c20_9s           L112/252 all    Rs 51,08,98,719 | live L28/61 Rs 3,25,384 | first18  Rs 45,52,914 | last18  Rs 1,08,90,065 | costs  Rs 1,67,64,029 | nobig Rs 1,01,16,549 | +17 -14
+clock P edge_bracket_only before 11:00 then edge_gat L126/274 all    Rs 28,99,92,879 | live L38/73 Rs 1,19,107 | first18  Rs 43,96,230 | last18    Rs 64,29,944 | costs  Rs 1,50,87,975 | nobig  Rs 52,97,654 | +16 -16
+clock P apex_edge before 11:00 then edge_gate_trail  L117/261 all    Rs 48,45,62,866 | live L32/66 Rs 2,55,724 | first18  Rs 42,41,571 | last18  Rs 1,11,15,209 | costs  Rs 1,63,73,877 | nobig  Rs 91,15,962 | +18 -10
+clock L fx_c20_9y before 11:00 then pgb_c20_9y       L115/283 all    Rs 91,10,82,006 | live L28/67 Rs 6,22,301 | first18  Rs 42,24,989 | last18  Rs 2,05,31,255 | costs  Rs 1,59,54,619 | nobig Rs 4,04,15,029 | +18 -14
+clock L fx_c20_9y before 11:00 then st15_c20_9y      L118/294 all    Rs 66,38,60,454 | live L31/72 Rs 4,13,632 | first18  Rs 40,64,523 | last18  Rs 1,56,67,455 | costs  Rs 1,39,68,486 | nobig Rs 2,91,26,053 | +16 -11
+clock L ts_c20_9y before 11:00 then c20_9s           L111/251 all    Rs 59,85,22,983 | live L26/60 Rs 3,55,668 | first18  Rs 40,08,646 | last18  Rs 1,44,93,665 | costs  Rs 1,67,65,295 | nobig Rs 1,21,57,006 | +15 -15
+
+== clock: top 15 by all 36 (hindsight)
+clock L fx_c20_9y before 11:00 then c20_9s           L113/287 all  Rs 2,70,97,21,448 | live L25/65 Rs 9,80,825 | first18  Rs 80,11,480 | last18  Rs 3,24,93,823 | costs  Rs 1,93,64,552 | nobig Rs 11,91,38,236 | +19 -15
+clock L fx_c20_9y before 12:00 then c20_9s           L115/308 all  Rs 1,18,20,16,976 | live L26/70 Rs 5,10,426 | first18  Rs 48,03,233 | last18  Rs 2,38,89,662 | costs  Rs 1,69,27,578 | nobig Rs 4,12,43,883 | +22 -13
+clock L fx_c20_9y before 11:00 then tp_c20_9y        L115/283 all  Rs 1,13,17,11,570 | live L28/67 Rs 6,47,898 | first18  Rs 52,26,467 | last18  Rs 2,08,67,162 | costs  Rs 1,73,96,856 | nobig Rs 4,67,38,632 | +17 -15
+clock L fx_c20_9y before 11:00 then pgb_c20_9y       L115/283 all    Rs 91,10,82,006 | live L28/67 Rs 6,22,301 | first18  Rs 42,24,989 | last18  Rs 2,05,31,255 | costs  Rs 1,59,54,619 | nobig Rs 4,04,15,029 | +18 -14
+clock L fx_c20_9y before 11:00 then c20_9x_r004      L108/270 all    Rs 86,60,89,210 | live L24/61 Rs 8,71,219 | first18  Rs 32,81,520 | last18  Rs 2,53,64,161 | costs  Rs 1,46,49,154 | nobig Rs 3,78,41,301 | +16 -17
+clock L fx_c20_9y before 11:00 then ts_c20_9y        L118/294 all    Rs 86,15,85,003 | live L31/72 Rs 4,30,483 | first18  Rs 52,52,051 | last18  Rs 1,58,80,759 | costs  Rs 1,56,07,897 | nobig Rs 3,53,76,190 | +17 -10
+clock P apex_edge before 11:00 then edge_gate_only   L109/250 all    Rs 80,67,39,144 | live L32/66 Rs 2,39,454 | first18  Rs 54,35,304 | last18  Rs 1,44,33,690 | costs  Rs 1,83,39,807 | nobig Rs 1,52,89,919 | +15 -10
+clock L fx_c20_9y before 11:00 then c20_9v           L119/294 all    Rs 77,76,96,249 | live L29/69 Rs 5,80,123 | first18  Rs 48,12,742 | last18  Rs 1,53,46,114 | costs  Rs 1,63,63,082 | nobig Rs 3,39,36,388 | +15 -17
+clock L ts_c20_9y before 12:00 then c20_9s           L110/252 all    Rs 67,59,91,415 | live L27/61 Rs 3,55,658 | first18  Rs 50,17,157 | last18  Rs 1,31,33,339 | costs  Rs 1,73,43,512 | nobig Rs 1,34,79,542 | +17 -12
+clock L fx_c20_9y before 11:00 then st15_c20_9y      L118/294 all    Rs 66,38,60,454 | live L31/72 Rs 4,13,632 | first18  Rs 40,64,523 | last18  Rs 1,56,67,455 | costs  Rs 1,39,68,486 | nobig Rs 2,91,26,053 | +16 -11
+clock L ts_c20_9y before 13:00 then c20_9s           L110/254 all    Rs 64,20,48,266 | live L28/61 Rs 3,63,523 | first18  Rs 36,35,163 | last18  Rs 1,72,33,061 | costs  Rs 1,71,77,360 | nobig Rs 1,15,14,845 | +19 -8
+clock L ts_c20_9y before 11:00 then c20_9s           L111/251 all    Rs 59,85,22,983 | live L26/60 Rs 3,55,668 | first18  Rs 40,08,646 | last18  Rs 1,44,93,665 | costs  Rs 1,67,65,295 | nobig Rs 1,21,57,006 | +15 -15
+clock L fx_c20_9y before 12:00 then ts_c20_9y        L120/313 all    Rs 59,51,95,317 | live L30/74 Rs 3,84,005 | first18  Rs 24,89,752 | last18  Rs 2,33,34,810 | costs  Rs 1,24,90,731 | nobig Rs 1,96,48,939 | +15 -12
+clock L tp_c20_9y before 11:00 then c20_9s           L111/250 all    Rs 59,45,15,029 | live L26/59 Rs 4,24,997 | first18  Rs 34,19,853 | last18  Rs 1,68,95,354 | costs  Rs 1,66,59,251 | nobig Rs 1,21,41,933 | +16 -16
+clock L st15_c20_9y before 12:00 then c20_9s         L110/252 all    Rs 57,78,52,364 | live L27/61 Rs 3,14,094 | first18  Rs 50,17,157 | last18  Rs 1,12,28,715 | costs  Rs 1,67,25,620 | nobig Rs 1,15,22,122 | +17 -13
+
+== clock: top 8 by live
+clock L fx_c20_9y before 11:00 then c20_9s           L113/287 all  Rs 2,70,97,21,448 | live L25/65 Rs 9,80,825 | first18  Rs 80,11,480 | last18  Rs 3,24,93,823 | costs  Rs 1,93,64,552 | nobig Rs 11,91,38,236 | +19 -15
+clock L fx_c20_9y before 11:00 then c20_9x_r004      L108/270 all    Rs 86,60,89,210 | live L24/61 Rs 8,71,219 | first18  Rs 32,81,520 | last18  Rs 2,53,64,161 | costs  Rs 1,46,49,154 | nobig Rs 3,78,41,301 | +16 -17
+clock L fx_c20_9y before 11:00 then tp_c20_9y        L115/283 all  Rs 1,13,17,11,570 | live L28/67 Rs 6,47,898 | first18  Rs 52,26,467 | last18  Rs 2,08,67,162 | costs  Rs 1,73,96,856 | nobig Rs 4,67,38,632 | +17 -15
+clock L fx_c20_9y before 11:00 then pgb_c20_9y       L115/283 all    Rs 91,10,82,006 | live L28/67 Rs 6,22,301 | first18  Rs 42,24,989 | last18  Rs 2,05,31,255 | costs  Rs 1,59,54,619 | nobig Rs 4,04,15,029 | +18 -14
+clock L fx_c20_9y before 11:00 then c20_9v           L119/294 all    Rs 77,76,96,249 | live L29/69 Rs 5,80,123 | first18  Rs 48,12,742 | last18  Rs 1,53,46,114 | costs  Rs 1,63,63,082 | nobig Rs 3,39,36,388 | +15 -17
+clock L fx_c20_9y before 12:00 then c20_9x_r004      L108/291 all    Rs 55,69,58,465 | live L24/65 Rs 5,45,065 | first18  Rs 20,10,452 | last18  Rs 2,69,43,200 | costs  Rs 1,22,26,095 | nobig Rs 1,92,80,655 | +18 -16
+clock L fx_c20_9y before 12:00 then c20_9s           L115/308 all  Rs 1,18,20,16,976 | live L26/70 Rs 5,10,426 | first18  Rs 48,03,233 | last18  Rs 2,38,89,662 | costs  Rs 1,69,27,578 | nobig Rs 4,12,43,883 | +22 -13
+clock L fx_c20_9y before 11:00 then ts_c20_9y        L118/294 all    Rs 86,15,85,003 | live L31/72 Rs 4,30,483 | first18  Rs 52,52,051 | last18  Rs 1,58,80,759 | costs  Rs 1,56,07,897 | nobig Rs 3,53,76,190 | +17 -10
+intraday 24 beat four all36: 0 live: 2 last18: 1 first18: 0
+clock 244 beat four all36: 38 live: 74 last18: 46 first18: 44
+total 343 s

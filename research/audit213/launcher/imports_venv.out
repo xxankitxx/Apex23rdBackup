@@ -1,0 +1,20 @@
+D:\ApexOptions\.venv\Scripts\python.exe
+files parsed 217 unparsable []
+third-party names: 17
+  found   breeze_connect         used in   3 file(s), e.g. apex/breadth_live.py
+  found   engineio               used in   2 file(s), e.g. apex/breadth_live.py
+  found   fastapi                used in   2 file(s), e.g. apex/gateway.py
+  found   joblib                 used in   2 file(s), e.g. apex/forecast_lab/brain.py
+  found   numpy                  used in 106 file(s), e.g. apex/audio.py
+  found   orjson                 used in   1 file(s), e.g. research/audits/doc210/live_bridge.py
+  found   pandas                 used in   4 file(s), e.g. apex/engine/indicators.py
+  found   psutil                 used in   6 file(s), e.g. apex/host_perf.py
+  found   pygame                 used in   1 file(s), e.g. apex/audio.py
+  found   requests               used in   2 file(s), e.g. apex/feed_breeze.py
+  found   scipy                  used in   4 file(s), e.g. apex/fastlab.py
+  found   sklearn                used in   1 file(s), e.g. apex/engine/winchance.py
+  found   socketio               used in   1 file(s), e.g. apex/breadth_live.py
+  found   starlette              used in   1 file(s), e.g. apex/gateway.py
+  found   truststore             used in   2 file(s), e.g. apex/breadth_live.py
+  found   uvicorn                used in   2 file(s), e.g. apex/gateway.py
+  found   websocket              used in   1 file(s), e.g. apex/feed_breeze.py

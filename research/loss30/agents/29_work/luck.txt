@@ -1,0 +1,213 @@
+usable 6179 10+ 3167
+groups moving together .9/.7/.5: [2225, 1085, 420]
+
+[GAIN all] 3167 settings 30 days | best 14.43 13 | 3 BURST | 4.0 | s03_recruit avg +38.40 | best by luck mid 3.03/2.89 95% 4.11/3.37 (recomputed-in-draw mid 4.05 95% 5.39) | luck as good 0.0000/0.0000/0.000 | like 270/191 separate tries
+    single p<.05: 857 (by luck about 158) | pass 10 % limit 657 | pass whole-family 5 %: 175 | below: average +0.92, share positive 67%
+      ag     idea setting         book     chg  chdays     old     new  share   alpha    gain   score    p     avg  pass10  pmax
+1094  13  3 BURST     4.0  s03_recruit  2394.0      30 -40.297  -1.892  0.376  17.378  38.405  14.431  0.0  38.405    True   0.0
+1098  13   4 LEAN     0.6  s03_recruit  1759.0      30 -40.297 -16.273  0.656  16.286  24.024  12.830  0.0  24.024    True   0.0
+2979  27        G   15:00  s03_recruit    28.0      30 -37.817   1.201  0.016   1.934  39.017  12.067  0.0  39.017    True   0.0
+2977  27        F      60  s03_recruit   160.0      30 -37.817  -0.710  0.031   0.787  37.107  11.810  0.0  37.107    True   0.0
+2978  27        G     120  s03_recruit    87.0      30 -37.817   0.379  0.016   1.112  38.196  11.698  0.0  38.196    True   0.0
+2976  27        F   15:00  s03_recruit    26.0      30 -37.817   0.128  0.012   0.650  37.945  11.605  0.0  37.945    True   0.0
+2980  27        G      60  s03_recruit   170.0      30 -37.817  -0.312  0.013   0.271  37.505  11.561  0.0  37.505    True   0.0
+
+[GAIN capped 10 all] 3165 settings 30 days | best 84.52 13 | 4 LEAN | 0.6 | s03_recruit avg +9.84 | best by luck mid 3.06/3.09 95% 4.03/3.65 (recomputed-in-draw mid 3.97 95% 5.59) | luck as good 0.0000/0.0000/0.000 | like 289/318 separate tries
+    single p<.05: 1022 (by luck about 158) | pass 10 % limit 815 | pass whole-family 5 %: 144 | below: average +0.74, share positive 73%
+      ag       idea setting         book     chg  chdays     old     new  share   alpha    gain   score    p    avg  pass10  pmax
+1097  13     4 LEAN     0.6  s03_recruit  1759.0      30 -40.297 -16.273  0.656  16.286  24.024  84.516  0.0  9.839    True   0.0
+1094  13    3 BURST     6.0  s03_recruit  2663.0      30 -40.297   5.836  0.398  24.895  46.133  38.474  0.0  9.747    True   0.0
+1100  13  5 TICKING     0.6  s03_recruit  1965.0      30 -40.297 -10.444  0.382   8.318  29.853  25.092  0.0  9.533    True   0.0
+1099  13  5 TICKING     0.3  s03_recruit  1569.0      30 -40.297 -16.475  0.556  10.137  23.822  16.091  0.0  9.031    True   0.0
+1095  13    3 BURST     8.0  s03_recruit  2767.0      30 -40.297   8.199  0.220  16.075  48.496  14.000  0.0  9.333    True   0.0
+2977  27          G   15:00  s03_recruit    28.0      30 -37.817   1.201  0.016   1.934  39.017  13.582  0.0  9.192    True   0.0
+2975  27          F      60  s03_recruit   160.0      30 -37.817  -0.710  0.031   0.787  37.107  13.360  0.0  9.151    True   0.0
+
+[BEYOND TRADING LESS all] 3167 settings 30 days | best 7.87 13 | 4 LEAN | 0.5 | s03_recruit avg +23.70 | best by luck mid 3.06/3.01 95% 4.08/3.45 (recomputed-in-draw mid 4.12 95% 5.51) | luck as good 0.0000/0.0000/0.000 | like 294/257 separate tries
+    single p<.05: 361 (by luck about 158) | pass 10 % limit 103 | pass whole-family 5 %: 23 | below: average -1.57, share positive 47%
+      ag                            idea      setting                           book     chg  chdays     old     new  share   alpha    gain  score    p     avg  pass10  pmax
+1097  13                          4 LEAN          0.5                    s03_recruit  1357.0      30 -40.297 -21.833  0.958  23.703  18.464  7.870  0.0  23.703    True   0.0
+1098  13                          4 LEAN          0.6                    s03_recruit  1759.0      30 -40.297 -16.273  0.656  16.286  24.024  7.449  0.0  16.286    True   0.0
+1099  13                          4 LEAN          0.7                    s03_recruit  2133.0      30 -40.297  -8.291  0.521  18.141  32.006  7.098  0.0  18.141    True   0.0
+1095  13                         3 BURST          6.0                    s03_recruit  2663.0      30 -40.297   5.836  0.398  24.895  46.133  6.818  0.0  24.895    True   0.0
+2230  18             8 cheaper neighbour   0.5% other  11 Fades and comparison books   402.0      24  -7.968  -6.740  0.984   1.191   1.228  6.790  0.0   1.191    True   0.0
+1379  18  8b cheaper, only deeper strike   0.5% other                            ALL  2007.0      24  -5.658  -5.282  0.982   0.295   0.376  6.558  0.0   0.295    True   0.0
+2228  18             8 cheaper neighbour  0.25% other  11 Fades and comparison books   635.0      24  -7.968  -6.461  0.983   1.477   1.507  6.531  0.0   1.477    True   0.0
+
+[MAKES MONEY all] 3167 settings 30 days | best 3.28 24 | 3 follow-up: failed break by yesterday range | only after a quiet yesterday 30 days | pair + orbfade+rev_fbreak avg +14.01 | best by luck mid 2.84/2.75 95% 3.93/3.36 (recomputed-in-draw mid 3.38 95% 4.98) | luck as good 0.2288/0.3811/0.545 | like 170/136 separate tries
+    single p<.05: 96 (by luck about 158) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -4.75, share positive 21%
+      ag                                          idea                               setting                         book   chg  chdays    old     new  share  alpha   gain  score      p     avg  pass10   pmax
+2717  24  3 follow-up: failed break by yesterday range  only after a quiet yesterday 30 days    pair + orbfade+rev_fbreak  11.0      11  9.035  14.014  0.723  6.196  4.980  3.282  0.001  14.014   False  0.381
+1     01                                             A                        dearer than 0%                    apex_edge  15.0      13  7.692   9.501  0.762  3.268  1.809  3.254  0.002   9.501   False  0.402
+5     01                                             F                       stop/origin<0.6                    apex_edge  17.0      12  7.692   6.619  0.362  3.553 -1.072  3.234  0.002   6.619   False  0.417
+3060  28                                             C                                A or B                    apex_edge  24.0      16  7.692  10.270  0.818  3.413  2.579  3.215  0.002  10.270   False  0.430
+3163  28                                          pair                              dearer>0                         pair  13.0      13  9.035  10.630  0.808  3.086  1.595  3.084  0.002  10.630   False  0.534
+2477  19                                    other side                                   2.0                    apex_edge  21.0      14  7.692   8.248  0.788  1.993  0.557  2.992  0.002   8.248   False  0.605
+2718  24                                 4 G follow-up       added on small-gap days 30 days  pair + orbfade + rev_fbreak  13.0      13  9.035  14.180  0.788  5.148  5.146  2.946  0.002  14.180   False  0.642
+
+[MAKES MONEY capped 10 all] 3159 settings 30 days | best 3.40 28 | C | A or B | apex_edge avg +3.99 | best by luck mid 2.99/2.95 95% 4.01/3.66 (recomputed-in-draw mid 3.23 95% 4.81) | luck as good 0.2287/0.5289/0.402 | like 246/224 separate tries
+    single p<.05: 51 (by luck about 158) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.76, share positive 10%
+      ag                          idea             setting        book   chg  chdays    old     new  share  alpha   gain  score      p    avg  pass10   pmax
+3052  28                             C              A or B   apex_edge  24.0      16  7.692  10.270  0.818  3.413  2.579  3.399  0.001  3.988   False  0.529
+1     01                             A      dearer than 0%   apex_edge  15.0      13  7.692   9.501  0.762  3.268  1.809  3.355  0.001  4.010   False  0.556
+2691  24  4 follow-up: added every day  rev_fbreak 30 days   pair plus  14.0      14  9.035  14.043  0.907  4.567  5.008  3.262  0.002  4.515   False  0.615
+2631  21               F1 filler plain               plain  rev_fbreak  23.0      14  9.034  14.043  0.907  4.568  5.009  3.262  0.002  4.515   False  0.615
+3050  28                             B           dearer>-3   apex_edge  46.0      19  7.692   5.239  0.343  2.506 -2.452  3.012  0.002  2.521   False  0.768
+0     01                             A     dearer than -3%   apex_edge  46.0      19  7.692   5.239  0.343  2.505 -2.453  3.012  0.002  2.521   False  0.768
+5     01                             F     stop/origin<0.6   apex_edge  17.0      12  7.692   6.619  0.362  3.553 -1.072  2.963  0.003  3.580   False  0.797
+
+[GAIN no3] 3167 settings 27 days | best 17.60 13 | 3 BURST | 6.0 | s03_recruit avg +43.65 | best by luck mid 2.98/2.88 95% 4.07/3.36 (recomputed-in-draw mid 4.07 95% 5.45) | luck as good 0.0000/0.0000/0.000 | like 225/177 separate tries
+    single p<.05: 932 (by luck about 158) | pass 10 % limit 701 | pass whole-family 5 %: 183 | below: average +1.10, share positive 69%
+      ag       idea setting         book     chg  chdays     old     new  share   alpha    gain   score    p     avg  pass10  pmax
+1095  13    3 BURST     6.0  s03_recruit  2663.0      30 -40.297   5.836  0.398  24.895  46.133  17.597  0.0  43.646    True   0.0
+1096  13    3 BURST     8.0  s03_recruit  2767.0      30 -40.297   8.199  0.220  16.075  48.496  17.291  0.0  42.621    True   0.0
+1099  13     4 LEAN     0.7  s03_recruit  2133.0      30 -40.297  -8.291  0.521  18.141  32.006  16.620  0.0  29.450    True   0.0
+1094  13    3 BURST     4.0  s03_recruit  2394.0      30 -40.297  -1.892  0.376  17.378  38.405  15.343  0.0  40.203    True   0.0
+1098  13     4 LEAN     0.6  s03_recruit  1759.0      30 -40.297 -16.273  0.656  16.286  24.024  13.201  0.0  23.664    True   0.0
+1102  13  5 TICKING     0.6  s03_recruit  1965.0      30 -40.297 -10.444  0.382   8.318  29.853  12.380  0.0  28.647    True   0.0
+2979  27          G   15:00  s03_recruit    28.0      30 -37.817   1.201  0.016   1.934  39.017  12.021  0.0  40.378    True   0.0
+
+[GAIN capped 10 no3] 3163 settings 27 days | best 178.90 13 | 4 LEAN | 0.6 | s03_recruit avg +9.94 | best by luck mid 3.01/3.06 95% 4.01/3.61 (recomputed-in-draw mid 4.06 95% 5.72) | luck as good 0.0000/0.0000/0.000 | like 244/273 separate tries
+    single p<.05: 1032 (by luck about 158) | pass 10 % limit 822 | pass whole-family 5 %: 145 | below: average +0.80, share positive 73%
+      ag             idea   setting                                                            book     chg  chdays     old     new  share   alpha    gain    score    p    avg  pass10  pmax
+1095  13           4 LEAN       0.6                                                     s03_recruit  1759.0      30 -40.297 -16.273  0.656  16.286  24.024  178.898  0.0  9.940    True   0.0
+1088  13            1 CAP       0.1                                                     s03_recruit  1368.0      30 -40.297 -23.501  0.480  -1.919  16.796   36.328  0.0  9.555    True   0.0
+1098  13        5 TICKING       0.6                                                     s03_recruit  1965.0      30 -40.297 -10.444  0.382   8.318  29.853   22.484  0.0  9.489    True   0.0
+1097  13        5 TICKING       0.3                                                     s03_recruit  1569.0      30 -40.297 -16.475  0.556  10.137  23.822   17.727  0.0  9.286    True   0.0
+1094  13           4 LEAN       0.5                                                     s03_recruit  1357.0      30 -40.297 -21.833  0.958  23.703  18.464   17.679  0.0  9.083    True   0.0
+2427  18  7c limit always  3% other  13 Transmission, recruit, probability books s01, s03, p02, p05  5628.0      24 -10.833  -1.167  0.112   0.130   9.666   12.616  0.0  8.126    True   0.0
+2973  27                F        60                                                     s03_recruit   160.0      30 -37.817  -0.710  0.031   0.787  37.107   12.500  0.0  9.259    True   0.0
+
+[BEYOND TRADING LESS no3] 3167 settings 27 days | best 9.38 13 | 4 LEAN | 0.7 | s03_recruit avg +15.88 | best by luck mid 3.01/2.99 95% 4.03/3.43 (recomputed-in-draw mid 4.14 95% 5.47) | luck as good 0.0000/0.0000/0.000 | like 241/231 separate tries
+    single p<.05: 354 (by luck about 158) | pass 10 % limit 106 | pass whole-family 5 %: 28 | below: average -1.63, share positive 47%
+      ag                            idea     setting                           book     chg  chdays     old     new  share   alpha    gain  score    p     avg  pass10  pmax
+1099  13                          4 LEAN         0.7                    s03_recruit  2133.0      30 -40.297  -8.291  0.521  18.141  32.006  9.380  0.0  15.885    True   0.0
+1097  13                          4 LEAN         0.5                    s03_recruit  1357.0      30 -40.297 -21.833  0.958  23.703  18.464  9.361  0.0  25.343    True   0.0
+1095  13                         3 BURST         6.0                    s03_recruit  2663.0      30 -40.297   5.836  0.398  24.895  46.133  9.044  0.0  23.359    True   0.0
+1096  13                         3 BURST         8.0                    s03_recruit  2767.0      30 -40.297   8.199  0.220  16.075  48.496  8.670  0.0  13.010    True   0.0
+2230  18             8 cheaper neighbour  0.5% other  11 Fades and comparison books   402.0      24  -7.968  -6.740  0.984   1.191   1.228  7.469  0.0   1.324    True   0.0
+1098  13                          4 LEAN         0.6                    s03_recruit  1759.0      30 -40.297 -16.273  0.656  16.286  24.024  7.441  0.0  16.029    True   0.0
+1379  18  8b cheaper, only deeper strike  0.5% other                            ALL  2007.0      24  -5.658  -5.282  0.982   0.295   0.376  7.162  0.0   0.328    True   0.0
+
+[MAKES MONEY no3] 3167 settings 27 days | best 3.10 24 | 3 follow-up: failed break by yesterday range | only after a quiet yesterday 30 days | pair + orbfade+rev_fbreak avg +14.40 | best by luck mid 2.80/2.73 95% 3.86/3.33 (recomputed-in-draw mid 3.50 95% 5.11) | luck as good 0.2987/0.5388/0.704 | like 146/123 separate tries
+    single p<.05: 63 (by luck about 158) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -6.02, share positive 14%
+      ag                                          idea                               setting                         book   chg  chdays    old     new  share  alpha   gain  score      p     avg  pass10   pmax
+2717  24  3 follow-up: failed break by yesterday range  only after a quiet yesterday 30 days    pair + orbfade+rev_fbreak  11.0      11  9.035  14.014  0.723  6.196  4.980  3.096  0.002  14.396   False  0.539
+1     01                                             A                        dearer than 0%                    apex_edge  15.0      13  7.692   9.501  0.762  3.268  1.809  2.952  0.004   9.244   False  0.649
+5     01                                             F                       stop/origin<0.6                    apex_edge  17.0      12  7.692   6.619  0.362  3.553 -1.072  2.903  0.004   6.043   False  0.686
+3163  28                                          pair                              dearer>0                         pair  13.0      13  9.035  10.630  0.808  3.086  1.595  2.862  0.003  10.636   False  0.715
+3060  28                                             C                                A or B                    apex_edge  24.0      16  7.692  10.270  0.818  3.413  2.579  2.802  0.005   9.647   False  0.757
+2718  24                                 4 G follow-up       added on small-gap days 30 days  pair + orbfade + rev_fbreak  13.0      13  9.035  14.180  0.788  5.148  5.146  2.769  0.005  14.580   False  0.779
+3164  28                                          pair                                A or B                         pair  16.0      16  9.035  11.030  0.833  3.041  1.995  2.587  0.007  10.674   False  0.880
+
+[MAKES MONEY capped 10 no3] 3156 settings 27 days | best 3.10 24 | 4 follow-up: added every day | rev_fbreak 30 days | pair plus avg +4.58 | best by luck mid 2.96/2.92 95% 4.02/3.62 (recomputed-in-draw mid 3.27 95% 4.85) | luck as good 0.3971/0.7238/0.592 | like 214/194 separate tries
+    single p<.05: 33 (by luck about 158) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -3.03, share positive 9%
+      ag                          idea             setting        book   chg  chdays    old     new  share  alpha   gain  score      p    avg  pass10   pmax
+2690  24  4 follow-up: added every day  rev_fbreak 30 days   pair plus  14.0      14  9.035  14.043  0.907  4.567  5.008  3.101  0.003  4.584   False  0.724
+2630  21               F1 filler plain               plain  rev_fbreak  23.0      14  9.034  14.043  0.907  4.568  5.009  3.101  0.003  4.584   False  0.724
+1     01                             A      dearer than 0%   apex_edge  15.0      13  7.692   9.501  0.762  3.268  1.809  2.987  0.004  3.886   False  0.791
+3049  28                             C              A or B   apex_edge  24.0      16  7.692  10.270  0.818  3.413  2.579  2.939  0.004  3.690   False  0.815
+2631  21                F1 filler hand                hand  rev_fbreak  19.0      14  9.034  12.223  0.898  3.133  3.189  2.664  0.008  4.015   False  0.926
+5     01                             F     stop/origin<0.6   apex_edge  17.0      12  7.692   6.619  0.362  3.553 -1.072  2.594  0.008  3.408   False  0.943
+3047  28                             B           dearer>-3   apex_edge  46.0      19  7.692   5.239  0.343  2.506 -2.452  2.553  0.007  2.232   False  0.954
+
+GAIN survivors 657 | old loses >5 a day 556 | old loses >2 635 | new still negative 585 | by agent {'02': 5, '03': 8, '05': 11, '06': 4, '07': 1, '11': 11, '12': 93, '13': 60, '15': 1, '16': 1, '18': 384, '19': 5, '21': 4, '22': 1, '27': 45, '28': 23}
+{'12 Order-flow and breadth books n01, n02, n06': 79, '13 Transmission, recruit, probability books s01, s03, p02, p05': 76, 'ALL': 54, '11 Fades and comparison books': 54, 's03_recruit': 38, '03 12-minute breakout books': 33, 'n06_ctl_breadth': 30, '02 Opening range and its relatives': 18, 'p05_adaptive': 16, 'fade_switch': 15, '09 Expansion, false-break, channel and noise breakouts, expiry-day book': 15, '05 t28 books, part 1: entry conditions': 13, 'p02_clock': 13, 'n01_ctl_price': 13, '06 t28 books, part 2: exits and fillers': 12}
+pass gain and beyond trading less, with and without 3 days 95
+    ('18', '7 limit when dear local', '3% other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+    ('18', '8 cheaper neighbour', '0.25% other', '09 Expansion, false-break, channel and noise breakouts, expiry-day book') 
+    ('13', '4 LEAN', '0.5', 's03_recruit') 
+    ('13', '3 BURST', '4.0', 's03_recruit') 
+    ('18', '8b cheaper, only deeper strike', '0.25% other', '03 12-minute breakout books') 
+    ('18', '8b cheaper, only deeper strike', '1.0% other', '03 12-minute breakout books') 
+    ('12', '9 stretched', 'either', 't28_d46_fill') 
+    ('18', '8 cheaper neighbour', '0.25% other', '06 t28 books, part 2: exits and fillers') 
+    ('18', '8 cheaper neighbour', '0.25% other', '12 Order-flow and breadth books n01, n02, n06') 
+    ('18', '7 limit when dear local', '1% other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+    ('13', '4 LEAN', '0.7', 's03_recruit') 
+    ('18', '7 limit when dear smile', '1% other', '03 12-minute breakout books') 
+    ('13', '4 LEAN', '0.6', 's03_recruit') 
+    ('18', '7 limit when dear smile', '1% other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+    ('18', '8 cheaper neighbour', '0.5% other', '09 Expansion, false-break, channel and noise breakouts, expiry-day book') 
+    ('27', 'H', '60', 's03_recruit') 
+    ('18', '6 wait when dear smile', '120s other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+    ('11', '3', '8.0', 'premium_momentum') 
+    ('12', '9 stretched', 'spread', 'n02_ctl_mr') 
+    ('18', '8 cheaper neighbour', '0.5% other', '06 t28 books, part 2: exits and fillers') 
+    ('18', '8 cheaper neighbour', '0.5% other', '12 Order-flow and breadth books n01, n02, n06') 
+    ('12', '9 stretched', 'either', 'n02_ctl_mr') 
+    ('18', '8 neighbour strike, bought 1 s later', 'last30', 'p05_adaptive') 
+    ('18', '8 cheaper neighbour', '0.25% other', '03 12-minute breakout books') 
+    ('12', '6 fast', '0.5', 'n06_ctl_breadth') 
+    ('12', '9 stretched', 'either', 'premium_momentum') 
+    ('18', '8 cheaper neighbour', '0.25% other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+    ('18', '8 cheaper neighbour', '1.0% other', '05 t28 books, part 1: entry conditions') 
+    ('18', '8 cheaper neighbour', '1.0% other', '02 Opening range and its relatives') 
+    ('12', '6 fast', '0.1', 'n06_ctl_breadth') 
+    ('18', '8b cheaper, only deeper strike', '1.0% other', '11 Fades and comparison books') 
+    ('28', 'D', 'ordinary over180>1', 'spot_dc12_t12') 
+    ('18', '11 ask out of line by .5%: buy 1 s later', 'last30', 'p05_adaptive') 
+    ('18', '8b cheaper, only deeper strike', '0.5% other', '05 t28 books, part 1: entry conditions') 
+    ('18', '1-5 refuse dear local', 'top20% other', '03 12-minute breakout books') 
+    ('18', '8 cheaper neighbour', '0.5% other', '03 12-minute breakout books') 
+    ('18', '8b cheaper, only deeper strike', '0.25% other', 'ALL') 
+    ('18', '8b cheaper, only deeper strike', '1.0% other', 'ALL') 
+    ('18', '1-5 refuse dear smile', 'top10% other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+    ('18', '1-5 refuse dear local', 'top20% other', '13 Transmission, recruit, probability books s01, s03, p02, p05') 
+survivors with new>0
+      ag                           idea                    setting                             book     chg  chdays     old     new  share   alpha    gain   score    p     avg  pass10   pmax
+2979  27                              G                      15:00                      s03_recruit    28.0      30 -37.817   1.201  0.016   1.934  39.017  12.067  0.0  39.017    True  0.000
+2978  27                              G                        120                      s03_recruit    87.0      30 -37.817   0.379  0.016   1.112  38.196  11.698  0.0  38.196    True  0.000
+2976  27                              F                      15:00                      s03_recruit    26.0      30 -37.817   0.128  0.012   0.650  37.945  11.605  0.0  37.945    True  0.000
+2975  27                              F                        120                      s03_recruit    83.0      30 -37.817   0.074  0.009   0.483  37.891  11.551  0.0  37.891    True  0.000
+1095  13                        3 BURST                        6.0                      s03_recruit  2663.0      30 -40.297   5.836  0.398  24.895  46.133   9.218  0.0  46.133    True  0.000
+2982  27                              H                      15:00                      s03_recruit    25.0      30 -37.817   2.797  0.090   3.455  40.614   7.183  0.0  40.614    True  0.000
+2981  27                              H                        120                      s03_recruit    73.0      30 -37.817   0.201  0.198   6.814  38.018   6.563  0.0  38.018    True  0.000
+1096  13                        3 BURST                        8.0                      s03_recruit  2767.0      30 -40.297   8.199  0.220  16.075  48.496   5.995  0.0  48.496    True  0.000
+2983  27                              H                         60                      s03_recruit   138.0      30 -37.817   7.239  0.463  23.436  45.056   5.707  0.0  45.056    True  0.001
+95    03       1 best parts of the scan  sign_out_share300 fifth 1              spot_dc12_t12_first   925.0      29 -19.937   2.875  0.257   8.075  22.812   5.425  0.0  22.812    True  0.002
+2932  27                              G                         60                  n06_ctl_breadth   170.0      30 -36.309   0.679  0.003   0.767  36.988   5.320  0.0  36.988    True  0.002
+2931  27                              G                      15:00                  n06_ctl_breadth    28.0      30 -36.309   0.595  0.000   0.513  36.904   5.274  0.0  36.904    True  0.003
+2928  27                              F                      15:00                  n06_ctl_breadth    28.0      30 -36.309   0.458  0.000   0.380  36.767   5.250  0.0  36.767    True  0.003
+2930  27                              G                        120                  n06_ctl_breadth    85.0      30 -36.309   0.225  0.000   0.151  36.533   5.228  0.0  36.533    True  0.003
+93    03       1 best parts of the scan   force_level_dist fifth 4              spot_dc12_t12_first  1088.0      29 -19.937   1.253  0.171   5.147  21.190   5.218  0.0  21.190    True  0.003
+2929  27                              F                         60                  n06_ctl_breadth   163.0      30 -36.309   0.073  0.000  -0.057  36.382   5.168  0.0  36.382    True  0.003
+1007  13                        3 BURST                        6.0                     p05_adaptive  1537.0      30 -16.941   2.812  0.058   3.812  19.753   5.153  0.0  19.753    True  0.003
+404   11                              3                        8.0                      fade_switch  1125.0      30 -14.859   3.355  0.371   9.604  18.214   5.091  0.0  18.214    True  0.004
+97    03       1 best parts of the scan        kyle_lambda fifth 1              spot_dc12_t12_first   933.0      29 -19.937   2.737  0.207   7.084  22.674   5.045  0.0  22.674    True  0.004
+1135  13  3 BURST pooled forecast books                        5.0  p02_clock+p02_top1+p05_adaptive  3037.0      30 -32.959   7.730  0.000   5.095  40.689   4.982  0.0  40.689    True  0.005
+1008  13                        3 BURST                        8.0                     p05_adaptive  1562.0      30 -16.941   1.730  0.060   2.813  18.671   4.921  0.0  18.671    True  0.006
+1134  13  3 BURST pooled forecast books                        4.0  p02_clock+p02_top1+p05_adaptive  2950.0      30 -32.959   4.747  0.051   4.502  37.706   4.763  0.0  37.706    True  0.009
+1138  13  3 BURST pooled forecast books                        8.0  p02_clock+p02_top1+p05_adaptive  3153.0      30 -32.959   7.297  0.012   4.788  40.257   4.483  0.0  40.257    True  0.022
+2973  27                              E                      15:00                      s03_recruit    29.0      30 -37.817   1.555  0.000  -9.961  39.371   4.444  0.0  39.371    True  0.025
+1136  13  3 BURST pooled forecast books                        6.0  p02_clock+p02_top1+p05_adaptive  3090.0      30 -32.959  10.350  0.000   6.485  43.309   4.410  0.0  43.309    True  0.027
+
+books not losing over 2 a day 1114
+
+[GAIN calm books] 1114 settings 30 days | best 3.48 07 | A | other top20% >=1.36 | c20_9y avg +4.32 | best by luck mid 2.76/2.66 95% 3.82/3.16 (recomputed-in-draw mid 3.72 95% 5.13) | luck as good 0.1128/0.1423/0.628 | like 139/109 separate tries
+    single p<.05: 66 (by luck about 56) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.43, share positive 41%
+      ag                                            idea              setting                                                  book   chg  chdays    old     new  share  alpha   gain  score      p    avg  pass10   pmax
+120   07                                               A  other top20% >=1.36                                                c20_9y  12.0      10  8.058  12.381  0.983  4.420  4.322  3.479  0.001  4.322   False  0.142
+643   18                        7 limit when dear ivjump             2% other                          10 Futures-led episode books  40.0      10 -1.201  -0.812  0.893  0.269  0.389  2.830  0.005  0.389   False  0.663
+710   21   C1 average trade (all 113 books, copies kept)        size 1 step 1                                             apex_edge  43.0      24  1.958   7.692  0.978  5.018  5.734  2.822  0.004  5.734   False  0.672
+717   21  C3 without best 3 (all 113 books, copies kept)        size 1 step 1                                             apex_edge  57.0      24  1.958   7.692  0.978  5.018  5.734  2.822  0.004  5.734   False  0.672
+720   21      C4 steadiness (all 113 books, copies kept)        size 1 step 1                                             apex_edge  60.0      24  1.958   7.692  0.978  5.018  5.734  2.822  0.004  5.734   False  0.672
+713   21     C2 losing days (all 113 books, copies kept)        size 1 step 1                                             apex_edge  68.0      23  1.958   7.692  0.978  5.018  5.733  2.822  0.004  5.733   False  0.672
+615   18                             8 cheaper neighbour           0.5% other  01 Pullback family: gate, bracket and trail versions  56.0      20 -1.202  -0.997  0.996  0.207  0.205  2.722  0.006  0.205   False  0.771
+1087  28                                               C               A or B                                     edge_bracket_only  41.0      22  2.516  10.298  0.964  6.704  7.782  2.716  0.007  7.782   False  0.777
+642   18                        7 limit when dear ivjump             1% other                          10 Futures-led episode books  40.0      10 -1.201  -0.979  0.957  0.175  0.222  2.695  0.007  0.222   False  0.796
+613   18                             8 cheaper neighbour          0.25% other  01 Pullback family: gate, bracket and trail versions  93.0      21 -1.202  -0.960  0.994  0.245  0.242  2.606  0.007  0.242   False  0.867
+
+[GAIN calm books no3] 1114 settings 27 days | best 3.56 07 | A | other top20% >=1.36 | c20_9y avg +4.80 | best by luck mid 2.73/2.67 95% 3.80/3.17 (recomputed-in-draw mid 3.71 95% 5.15) | luck as good 0.0890/0.1449/0.579 | like 124/106 separate tries
+    single p<.05: 104 (by luck about 56) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.11, share positive 47%
+     ag                                      idea              setting                          book   chg  chdays    old     new  share  alpha   gain  score      p    avg  pass10   pmax
+120  07                                         A  other top20% >=1.36                        c20_9y  12.0      10  8.058  12.381  0.983  4.420  4.322  3.556  0.001  4.803   False  0.145
+318  12                                   7 clock                 turn                  conductor_ts  94.0      17  6.144   1.110  0.403  0.011 -5.035  3.258  0.001  6.239   False  0.320
+643  18                  7 limit when dear ivjump             2% other  10 Futures-led episode books  40.0      10 -1.201  -0.812  0.893  0.269  0.389  2.869  0.005  0.432   False  0.684
+658  18  11 ask out of line by .5%: buy 1 s later               last30                        c20_9y  31.0      15  8.058   8.996  0.999  0.829  0.938  2.818  0.006  0.295   False  0.731
+291  12                                   7 clock                   bl                     ts_c20_9y  21.0      15  7.232  11.308  0.955  3.800  4.076  2.818  0.004  3.023   False  0.731
+281  12                                   7 clock                   bl                   st15_c20_9y  21.0      15  7.552  11.414  0.947  3.773  3.862  2.813  0.004  3.015   False  0.737
+
+[GAIN, all usable incl few changed days] 6179 settings 30 days | best 14.43 13 | 3 BURST | 4.0 | s03_recruit avg +38.40 | best by luck mid 3.12/2.89 95% 4.27/3.37 (recomputed-in-draw mid 4.16 95% 5.37) | luck as good 0.0000/0.0000/0.000 | like 341/192 separate tries
+    single p<.05: 1072 (by luck about 309) | pass 10 % limit 492 | pass whole-family 5 %: 162 | below: average +0.45, share positive 62%
+[waited 0 s, ran 29 s, 315 MB]

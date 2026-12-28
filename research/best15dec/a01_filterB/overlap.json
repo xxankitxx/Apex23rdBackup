@@ -1,0 +1,20 @@
+{
+ "iv<14.53": " 17 trades, 11 lost,  6 small wins,  0 wins 20%+, avg  -2.3%",
+ "iv 14.53-15.5": "  9 trades,  5 lost,  4 small wins,  0 wins 20%+, avg  -0.7%",
+ "iv 15.5-18": " 26 trades, 10 lost, 12 small wins,  4 wins 20%+, avg  +6.4%",
+ "iv 18-25": " 22 trades,  9 lost,  7 small wins,  6 wins 20%+, avg +13.6%",
+ "iv 25+": " 48 trades, 19 lost, 17 small wins, 12 wins 20%+, avg  +9.4%",
+ "dte>=3": " 50 trades, 25 lost, 22 small wins,  3 wins 20%+, avg  +1.8%",
+ "dte 1-3": "  9 trades,  2 lost,  4 small wins,  3 wins 20%+, avg +20.7%",
+ "dte<1 (expiry day)": " 63 trades, 27 lost, 20 small wins, 16 wins 20%+, avg  +9.4%",
+ "dte>=3 & iv<14.53": " 17 trades, 11 lost,  6 small wins,  0 wins 20%+, avg  -2.3%",
+ "dte>=3 & iv 14.53-15.5": "  9 trades,  5 lost,  4 small wins,  0 wins 20%+, avg  -0.7%",
+ "dte>=3 & iv>=15.5": " 24 trades,  9 lost, 12 small wins,  3 wins 20%+, avg  +5.7%",
+ "dte<3 & iv<15.5": "  0 trades,  0 lost,  0 small wins,  0 wins 20%+, avg  +0.0%",
+ "theta>-0.026 (slow decay)": " 36 trades, 19 lost, 15 small wins,  2 wins 20%+, avg  +0.6%",
+ "theta>-0.026 & iv<14.53": " 11 trades,  8 lost,  3 small wins,  0 wins 20%+, avg  -4.2%",
+ "theta>-0.026 & iv>=14.53": " 25 trades, 11 lost, 12 small wins,  2 wins 20%+, avg  +2.7%",
+ "theta<=-0.026 & iv<14.53": "  6 trades,  3 lost,  3 small wins,  0 wins 20%+, avg  +1.2%",
+ "corr iv~dte": -0.7975739547404225,
+ "corr iv~theta": -0.5165301929540679
+}

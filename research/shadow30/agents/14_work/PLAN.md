@@ -1,0 +1,14 @@
+# Agent 14 plan, written before any idea result was seen (24 Dec night)
+Question: how do the accounts CHOOSE, and does the choosing add anything over the books they copy?
+AUDIT (existing accounts as they ran; not my ideas, no setting chosen by me). Sources: account journals conductor_*.jsonl (owner, occupied, rule_block, lost_priority, takeover), matched to the source book's own trade of the same contract within 10 s.
+ A1 every refusal rule (sl, wp60, g1 g2 g3 g4, xs, filler rules, bench): what the refused trades then made against the taken ones of the same days, and against refusing the same number at random (10,000 draws inside the same account's admitted + refused signals).
+ A2 occupied: what the missed signals made against the taken.
+ A3 pool: each account against conductor_m (the pool with no refusal) on common days; how many trades are identical; constant-pool rebuild over all 30 days.
+ A4 fillers d1 fd f1-f6: the added trades against random_entry trades put in the same idle time.
+NEW IDEAS (each judged with Q.judge on odd/even, early 16, control; two-year bench only where trades are not twins or minute-scale)
+ Bases rebuilt with one position from the books' own trades: P2 = apex_edge > spot_orb45 ; L3 = c20_9y > spot_orb45 > apex_edge ; C5 = c20_9y > 9s > 9v > 9x > 9t.
+ N1 LATE JOIN (added trades). A signal is lost only because the account was busy. Reason: being busy says nothing about the signal; if the account is free again and the option costs no more than the book paid, it gets the same trade at a fair price. Settings: signal at most 5 / 15 / 30 minutes old. Leaves with the book. Control: same rule joining open random_entry trades, and open trades of every non-pool book.
+ N2 SWITCH. While holding, a pool book signals the OTHER side: sell and take the new one. Reason: two bets on opposite sides cannot both be right and the newer one knows more. Settings: always / only when the held option can be sold under its entry. (3 Dec lead on 4-10 cases; same idea on new days.) Control: opposite signals of random_entry.
+ N3 LAST TWIN OUT / FIRST TWIN OUT (C5 only). Several pool books hold the same contract with different exits; the account copies the one that won the tie. Reason: which exit rules is an accident of the tie. Settings: leave when the last / the first twin leaves. Control: random_entry trades held longer / shorter by the same minutes.
+ N4 COST GATE. Refuse a signal when the quoted spread at the buy is over 0.3 / 0.5 / 0.8 % of the price. Reason: cost is certain, the edge is not. On conductor_m, d1, f4, f5. Control: random_entry, and dropping the same number at random.
+Not tried because settled: pauses and rests after losses, choosing by past record, following the day's leader, joining agreement of the four, leader priority take-over (docs 132, 135, 137, 140; live-record study 23 Dec).

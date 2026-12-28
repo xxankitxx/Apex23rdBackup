@@ -1,0 +1,141 @@
+{
+"breeze_connect": [
+true,
+[
+"apex/breadth_live.py",
+"apex/feed_breeze.py",
+"run_apex.py"
+],
+3
+],
+"engineio": [
+true,
+[
+"apex/breadth_live.py",
+"apex/feed_breeze.py"
+],
+2
+],
+"fastapi": [
+true,
+[
+"apex/gateway.py",
+"apex/preview_server.py"
+],
+2
+],
+"joblib": [
+true,
+[
+"apex/forecast_lab/brain.py",
+"apex/forecast_lab/tape.py"
+],
+2
+],
+"numpy": [
+true,
+[
+"apex/audio.py",
+"apex/conductor/book_cards.py",
+"apex/conductor/clock_norms.py",
+"apex/conductor/score.py"
+],
+106
+],
+"orjson": [
+true,
+[
+"research/audits/doc210/live_bridge.py"
+],
+1
+],
+"pandas": [
+true,
+[
+"apex/engine/indicators.py",
+"apex/engine/phases.py",
+"apex/engine/setups.py",
+"apex/fastlab.py"
+],
+4
+],
+"psutil": [
+true,
+[
+"apex/host_perf.py",
+"research/audits/doc210/benchmark_handoff.py",
+"research/audits/doc210/check_bridge.py",
+"research/audits/doc210/check_priority.py"
+],
+6
+],
+"pygame": [
+true,
+[
+"apex/audio.py"
+],
+1
+],
+"requests": [
+true,
+[
+"apex/feed_breeze.py",
+"apex/interlock.py"
+],
+2
+],
+"scipy": [
+true,
+[
+"apex/fastlab.py",
+"apex/forecast_lab/core.py",
+"apex/quant/greeks_hi.py",
+"apex/quant/hawkes.py"
+],
+4
+],
+"sklearn": [
+true,
+[
+"apex/engine/winchance.py"
+],
+1
+],
+"socketio": [
+true,
+[
+"apex/breadth_live.py"
+],
+1
+],
+"starlette": [
+true,
+[
+"apex/gateway.py"
+],
+1
+],
+"truststore": [
+true,
+[
+"apex/breadth_live.py",
+"apex/feed_breeze.py"
+],
+2
+],
+"uvicorn": [
+true,
+[
+"apex/gateway.py",
+"apex/preview_server.py"
+],
+2
+],
+"websocket": [
+true,
+[
+"apex/feed_breeze.py"
+],
+1
+]
+}

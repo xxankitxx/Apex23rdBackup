@@ -1,0 +1,10 @@
+nobeat: worker started. Steps begin 4.0 s later, 10 a second (the 24 Dec engine log timing).
+  first worker heartbeat at 19.1 s (worker CPU so far 15.1 s)
+  worker read frame 1 at 19.1 s
+SHADOW 24 tracking 24 paper pairs. Session dea57452. http://127.0.0.1:9487/shadow-24
+  worker finished frame 1 (built its 24 pairs) and read frame 2 at 19.8 s; frames waiting 144; worker CPU so far 15.5 s
+  ENGINE LOG at  57.2 s: SHADOW 24 stopped comparing: Comparison buffer full
+RESULT nobeat: steps offered 440, frames sent 439, frames read 279, most frames waiting 160, paused True at 57.2 s, fault Comparison buffer full, first heartbeat 19.1 s, frame 1 read 19.1 s, frame 2 read 19.8 s
+  worker exit code after the stop: None
+close() took 9.04 s wall, raised TimeoutExpired: Command '['C:\\Users\\Ankit Madhogaria\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', '-B', '-m', 'research.audits.doc210.live_worker', 'wnsm_d738b672', '17132', 'D:\\ApexOptions\\research\\audit213\\bridge\\run\\doc210\\e3_b', '9487']' timed out after 2 seconds, worker code None
+final report: status Tracking | steps 294 | sent 439 | consumed 294 | issues ['The comparison is more than three seconds behind the engine.'] | max_capture_us 33266.0

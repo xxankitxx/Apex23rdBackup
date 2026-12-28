@@ -1,0 +1,19 @@
+   2w@12:00 09:15-12:00 ch_break 8519284 base 2588253 68 s
+   2w@12:00 12:00-15:30 n02_ctl_mr 9446472 base 2588253 133 s
+B search four+1 last 2w@12:00 built first18    all 506/1032    Rs 71,32,23,359 | live 150/294  Rs 1,41,935 | last18 262/528    Rs 24,25,954 | first18 Rs 2,83,02,919 | cost      Rs 45,129 | b/w [20, 16] L18 [7, 11] | drop W27 L24 new W411 L415
+B search four+1 first 2w@12:00 built first18   all 506/1032    Rs 71,32,23,359 | live 150/294  Rs 1,41,935 | last18 262/528    Rs 24,25,954 | first18 Rs 2,83,02,919 | cost      Rs 45,129 | b/w [20, 16] L18 [7, 11] | drop W27 L24 new W411 L415
+   4w 09:15-10:00 ch_break 4561445 base 2588253 198 s
+   4w 10:00-12:00 ch_break 8014289 base 2588253 264 s
+   4w 12:00-13:30 n02_ctl_mr 10701128 base 2588253 342 s
+   4w 13:30-15:30 p02_ctl_mom 6433602 base 2588253 420 s
+B search four+1 last 4w built first18          all 371/788  Rs 3,94,60,46,397 | live 112/235  Rs 2,52,971 | last18 200/418    Rs 47,64,364 | first18 Rs 7,89,12,443 | cost Rs 1,04,20,786 | b/w [24, 12] L18 [11, 7] | drop W31 L27 new W306 L283
+B search four+1 first 4w built first18         all 371/788  Rs 3,94,60,46,397 | live 112/235  Rs 2,52,971 | last18 200/418    Rs 47,64,364 | first18 Rs 7,89,12,443 | cost Rs 1,04,20,786 | b/w [24, 12] L18 [11, 7] | drop W31 L27 new W306 L283
+   6w 09:15-10:00 ch_break 4561445 base 2588253 511 s
+   6w 10:00-11:00 spot_pb45 10775317 base 2588253 568 s
+   6w 11:00-12:00 spot_ft_prem10 10185945 base 2588253 620 s
+   6w 12:00-13:30 n02_ctl_mr 10701128 base 2588253 681 s
+   6w 13:30-14:30 m2.0_s0.5_d20 5209083 base 2588253 736 s
+   6w 14:30-15:30 p02_ctl_mom 4408474 base 2588253 771 s
+B search four+1 last 6w built first18          all 324/724 Rs 52,98,05,59,014 | live 87/188  Rs 1,07,088 | last18 164/360    Rs 69,08,848 | first18 Rs 73,65,86,037 | cost Rs 1,87,39,085 | b/w [23, 13] L18 [8, 10] | drop W33 L40 new W291 L249
+B search four+1 first 6w built first18         all 319/708 Rs 39,66,17,56,836 | live 85/182    Rs 82,242 | last18 161/354    Rs 49,22,058 | first18 Rs 77,86,61,116 | cost Rs 1,84,03,424 | b/w [23, 13] L18 [8, 10] | drop W41 L44 new W288 L248
+done 785 s

@@ -1,0 +1,19 @@
+BASE: 861 trades, 361 lost (42%), avg win +9.0, avg loss -12.6, mean -0.03 (95% -0.92 to +0.91), sum -23, halves -204/+181, losing days 152 of 304, sum w/o best 5 -410
+   exits {'STALL': (367, 9.9), 'LOCK': (129, 3.6), 'SL': (195, -15.4), 'TRAIL': (139, -9.0), 'TIME': (31, 4.1)}
+   random same side+hold: mean +0.48; ours minus random -0.51 (95% -1.36 to +0.40; widened -1.58 to +0.63)
+E1: 848 trades, 351 lost (41%), avg win +9.8, avg loss -12.6, mean +0.54 (95% -0.57 to +1.70), sum +455, halves +150/+305, losing days 155 of 304, sum w/o best 5 -2
+   exits {'LOCK': (455, 8.0), 'SL': (189, -15.4), 'TRAIL': (152, -5.8), 'TIME': (52, 11.7)}
+   random same side+hold: mean +0.98; ours minus random -0.44 (95% -1.48 to +0.69; widened -1.77 to +0.95)
+   vs base: day-sum diff +478 (widened -94 to +1143), halves +355/+124; same entries 838: losers->winners 0, winners->losers 0, base winners' change +332, base losers' change +0
+E2: 1710 trades, 1148 lost (67%), avg win +7.5, avg loss -3.9, mean -0.14 (95% -0.52 to +0.28), sum -236, halves -270/+34, losing days 161 of 304, sum w/o best 5 -623
+   exits {'STALL': (326, 10.3), 'LOCK': (116, 3.5), 'BACK': (1214, -3.1), 'TRAIL': (28, -1.8), 'SL': (21, -15.4), 'TIME': (5, 27.2)}
+   random same side+hold: mean -0.06; ours minus random -0.08 (95% -0.43 to +0.31; widened -0.52 to +0.43)
+   vs base: day-sum diff -213 (widened -816 to +382), halves -66/-147; same entries 861: losers->winners 23, winners->losers 225, base winners' change -2989, base losers' change +2921
+E3: 1710 trades, 1148 lost (67%), avg win +8.0, avg loss -3.9, mean +0.03 (95% -0.44 to +0.56), sum +54, halves -61/+115, losing days 176 of 304, sum w/o best 5 -409
+   exits {'LOCK': (394, 8.3), 'BACK': (1229, -3.0), 'TRAIL': (42, 3.5), 'SL': (21, -15.4), 'TIME': (24, 26.7)}
+   random same side+hold: mean +0.08; ours minus random -0.05 (95% -0.50 to +0.44; widened -0.60 to +0.56)
+   vs base: day-sum diff +78 (widened -769 to +890), halves +143/-66; same entries 861: losers->winners 23, winners->losers 225, base winners' change -2737, base losers' change +2921
+E4: 1710 trades, 1340 lost (78%), avg win +15.2, avg loss -4.0, mean +0.19 (95% -0.55 to +1.06), sum +321, halves -341/+662, losing days 201 of 304, sum w/o best 5 -612
+   exits {'BACK': (1599, -2.3), 'TIME': (84, 52.4), 'SL': (27, -15.4)}
+   random same side+hold: mean +2.59; ours minus random -2.40 (95% -2.85 to -1.96; widened -2.98 to -1.83)
+   vs base: day-sum diff +344 (widened -1129 to +1949), halves -137/+481; same entries 861: losers->winners 31, winners->losers 343, base winners' change -2694, base losers' change +3037

@@ -11,6 +11,14 @@ about a millisecond per smile, deterministic.
 """
 import numpy as np
 
+# Pre-expand the same row-major meshgrid offsets. Only the span and centre
+# change between fits. Keep zoom * span together before applying each offset.
+_M_OFFSETS = np.tile(np.linspace(-1.0, 1.0, 15), 15)
+_ZOOMS = tuple((z, np.repeat(np.exp(z * 2.0 * np.linspace(-1.5, 1.5, 15)), 15))
+               for z in (1.0, 0.25, 0.06))
+_RIDGE = 1e-12 * np.eye(3)[None]
+
+
 
 def svi_w(p, k):
     a, b, rho, m, s = p
@@ -23,8 +31,12 @@ def _solve(k, w, M, S):
     y = (k[None, :] - M[:, None]) / S[:, None]                    # (G, n)
     z = np.sqrt(y * y + 1.0)
     X = np.stack([np.ones_like(y), y, z], axis=2)                 # (G, n, 3)
-    A = np.einsum("gni,gnj->gij", X, X) + 1e-12 * np.eye(3)[None]
-    rhs = np.einsum("gni,n->gi", X, w)
+    # Put the 225 independent grid points next to each other for both
+    # contractions. Each accumulator still visits the quotes in input order.
+    # Keep X in its original layout for the residuals and tie breaking.
+    grid = X.transpose(1, 2, 0).copy()                            # (n, 3, G)
+    A = np.einsum("nig,njg->gij", grid, grid) + _RIDGE
+    rhs = np.einsum("nig,n->gi", grid, w)
     sol = np.linalg.solve(A, rhs[..., None])[..., 0]              # (G, 3): a, d, c
     a, d, c = sol[:, 0], sol[:, 1], sol[:, 2]
     sse = np.sum((np.einsum("gni,gi->gn", X, sol) - w[None, :]) ** 2, axis=1)
@@ -46,10 +58,9 @@ def fit(strikes, iv, F, T, prev=None):
     span = max(float(np.ptp(k)), 1e-4)
     mc, sc = 0.0, span / 2
     best = None
-    for zoom in (1.0, 0.25, 0.06):                                # coarse-to-fine around the best (m, s)
-        Mg = mc + zoom * span * np.linspace(-1.0, 1.0, 15)
-        Sg = np.clip(sc * np.exp(zoom * 2.0 * np.linspace(-1.5, 1.5, 15)), 1e-4, 1.0)
-        M, S = (x.ravel() for x in np.meshgrid(Mg, Sg))
+    for zoom, factors in _ZOOMS:
+        M = mc + zoom * span * _M_OFFSETS
+        S = np.clip(sc * factors, 1e-4, 1.0)
         a, d, c, sse = _solve(k, w, M, S)
         g = int(np.argmin(sse))
         if not np.isfinite(sse[g]):

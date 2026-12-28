@@ -1,0 +1,4223 @@
+[
+ {
+  "name": "rule 3 side that lost, family, 20m",
+  "lost": 111,
+  "trades": 250,
+  "all36": 434561860,
+  "live10": 250254,
+  "first18": 2865052,
+  "last18": 14792434,
+  "no_big_days": 8162327,
+  "real_costs": 14840412,
+  "fall": -69.8,
+  "better": 16,
+  "worse": 7,
+  "ref_losers": 6,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 20
+  }
+ },
+ {
+  "name": "loser against open, family, 20m",
+  "lost": 114,
+  "trades": 256,
+  "all36": 372578598,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 12813991,
+  "no_big_days": 7002298,
+  "real_costs": 14832765,
+  "fall": -63.2,
+  "better": 8,
+  "worse": 3,
+  "ref_losers": 1,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against open",
+  "kw": {
+   "minutes": 20,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 20m",
+  "lost": 112,
+  "trades": 251,
+  "all36": 396008982,
+  "live10": 250254,
+  "first18": 2611208,
+  "last18": 14792434,
+  "no_big_days": 7257462,
+  "real_costs": 14201228,
+  "fall": -72.5,
+  "better": 20,
+  "worse": 7,
+  "ref_losers": 5,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 20,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 20m",
+  "lost": 114,
+  "trades": 256,
+  "all36": 372578598,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 12813991,
+  "no_big_days": 7002298,
+  "real_costs": 14832765,
+  "fall": -63.2,
+  "better": 8,
+  "worse": 3,
+  "ref_losers": 1,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 20,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 20m",
+  "lost": 112,
+  "trades": 251,
+  "all36": 396008982,
+  "live10": 250254,
+  "first18": 2611208,
+  "last18": 14792434,
+  "no_big_days": 7257462,
+  "real_costs": 14201228,
+  "fall": -72.5,
+  "better": 20,
+  "worse": 7,
+  "ref_losers": 5,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 20,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 20m",
+  "lost": 114,
+  "trades": 256,
+  "all36": 372578598,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 12813991,
+  "no_big_days": 7002298,
+  "real_costs": 14832765,
+  "fall": -63.2,
+  "better": 8,
+  "worse": 3,
+  "ref_losers": 1,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 20,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 20m",
+  "lost": 113,
+  "trades": 252,
+  "all36": 322609145,
+  "live10": 250254,
+  "first18": 2127581,
+  "last18": 14792434,
+  "no_big_days": 6126439,
+  "real_costs": 13985330,
+  "fall": -72.5,
+  "better": 12,
+  "worse": 7,
+  "ref_losers": 3,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 20,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 20m",
+  "lost": 114,
+  "trades": 256,
+  "all36": 372578598,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 12813991,
+  "no_big_days": 7002298,
+  "real_costs": 14832765,
+  "fall": -63.2,
+  "better": 8,
+  "worse": 3,
+  "ref_losers": 1,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 20,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 20m",
+  "lost": 112,
+  "trades": 252,
+  "all36": 344789512,
+  "live10": 250254,
+  "first18": 2336049,
+  "last18": 14389480,
+  "no_big_days": 6384756,
+  "real_costs": 14353385,
+  "fall": -69.8,
+  "better": 12,
+  "worse": 7,
+  "ref_losers": 3,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 20,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 20m",
+  "lost": 114,
+  "trades": 255,
+  "all36": 428093769,
+  "live10": 283326,
+  "first18": 3178450,
+  "last18": 13169911,
+  "no_big_days": 8098159,
+  "real_costs": 14768112,
+  "fall": -66.5,
+  "better": 18,
+  "worse": 7,
+  "ref_losers": 3,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 1.5,
+  "group": "F PE",
+  "kw": {
+   "minutes": 20,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 30m",
+  "lost": 107,
+  "trades": 245,
+  "all36": 710878830,
+  "live10": 218771,
+  "first18": 3914325,
+  "last18": 17720454,
+  "no_big_days": 13493494,
+  "real_costs": 16773830,
+  "fall": -60.9,
+  "better": 19,
+  "worse": 7,
+  "ref_losers": 8,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 30
+  }
+ },
+ {
+  "name": "loser against open, family, 30m",
+  "lost": 112,
+  "trades": 254,
+  "all36": 497348828,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 17072362,
+  "no_big_days": 9359683,
+  "real_costs": 15550252,
+  "fall": -63.2,
+  "better": 9,
+  "worse": 3,
+  "ref_losers": 2,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against open",
+  "kw": {
+   "minutes": 30,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 30m",
+  "lost": 110,
+  "trades": 248,
+  "all36": 506231641,
+  "live10": 218771,
+  "first18": 3567871,
+  "last18": 13828920,
+  "no_big_days": 9577504,
+  "real_costs": 15789475,
+  "fall": -62.4,
+  "better": 19,
+  "worse": 8,
+  "ref_losers": 7,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 30,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 30m",
+  "lost": 111,
+  "trades": 253,
+  "all36": 588784035,
+  "live10": 283326,
+  "first18": 3364932,
+  "last18": 17072362,
+  "no_big_days": 11244140,
+  "real_costs": 16660644,
+  "fall": -60.9,
+  "better": 13,
+  "worse": 3,
+  "ref_losers": 3,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 30,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 30m",
+  "lost": 110,
+  "trades": 248,
+  "all36": 506231641,
+  "live10": 218771,
+  "first18": 3567871,
+  "last18": 13828920,
+  "no_big_days": 9577504,
+  "real_costs": 15789475,
+  "fall": -62.4,
+  "better": 19,
+  "worse": 8,
+  "ref_losers": 7,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 30,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 30m",
+  "lost": 112,
+  "trades": 254,
+  "all36": 497348828,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 17072362,
+  "no_big_days": 9359683,
+  "real_costs": 15550252,
+  "fall": -63.2,
+  "better": 9,
+  "worse": 3,
+  "ref_losers": 2,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 30,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 30m",
+  "lost": 111,
+  "trades": 249,
+  "all36": 412929685,
+  "live10": 218771,
+  "first18": 2911849,
+  "last18": 13828920,
+  "no_big_days": 7919702,
+  "real_costs": 15573645,
+  "fall": -62.4,
+  "better": 11,
+  "worse": 7,
+  "ref_losers": 5,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 30,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 30m",
+  "lost": 112,
+  "trades": 254,
+  "all36": 497348828,
+  "live10": 283326,
+  "first18": 2843596,
+  "last18": 17072362,
+  "no_big_days": 9359683,
+  "real_costs": 15550252,
+  "fall": -63.2,
+  "better": 9,
+  "worse": 3,
+  "ref_losers": 2,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 30,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 30m",
+  "lost": 109,
+  "trades": 248,
+  "all36": 473030433,
+  "live10": 218771,
+  "first18": 2568255,
+  "last18": 17978803,
+  "no_big_days": 8798066,
+  "real_costs": 15662977,
+  "fall": -66.8,
+  "better": 10,
+  "worse": 6,
+  "ref_losers": 5,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 30,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 30m",
+  "lost": 113,
+  "trades": 254,
+  "all36": 532411797,
+  "live10": 283326,
+  "first18": 3952074,
+  "last18": 13169911,
+  "no_big_days": 10063954,
+  "real_costs": 15730868,
+  "fall": -62.1,
+  "better": 21,
+  "worse": 5,
+  "ref_losers": 4,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 1.5,
+  "group": "F PE",
+  "kw": {
+   "minutes": 30,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 40m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 738800889,
+  "live10": 213448,
+  "first18": 4302924,
+  "last18": 16754131,
+  "no_big_days": 14101979,
+  "real_costs": 17026371,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 8,
+  "ref_losers": 9,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 40
+  }
+ },
+ {
+  "name": "loser against open, family, 40m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 1072130418,
+  "live10": 280492,
+  "first18": 6195802,
+  "last18": 16877794,
+  "no_big_days": 20351917,
+  "real_costs": 18391818,
+  "fall": -62.1,
+  "better": 11,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.9,
+  "group": "F against open",
+  "kw": {
+   "minutes": 40,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 40m",
+  "lost": 109,
+  "trades": 245,
+  "all36": 479487889,
+  "live10": 202723,
+  "first18": 3919170,
+  "last18": 11948993,
+  "no_big_days": 9085870,
+  "real_costs": 15796513,
+  "fall": -63.3,
+  "better": 18,
+  "worse": 10,
+  "ref_losers": 8,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 40,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 40m",
+  "lost": 110,
+  "trades": 254,
+  "all36": 1284536390,
+  "live10": 283326,
+  "first18": 7337671,
+  "last18": 17072362,
+  "no_big_days": 24440817,
+  "real_costs": 19026525,
+  "fall": -60.9,
+  "better": 14,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 40,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 40m",
+  "lost": 107,
+  "trades": 243,
+  "all36": 505159011,
+  "live10": 213448,
+  "first18": 3919170,
+  "last18": 12588359,
+  "no_big_days": 9572018,
+  "real_costs": 15972911,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 10,
+  "ref_losers": 9,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 40,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 40m",
+  "lost": 111,
+  "trades": 254,
+  "all36": 1017650135,
+  "live10": 266637,
+  "first18": 6195802,
+  "last18": 16020632,
+  "no_big_days": 19319932,
+  "real_costs": 18215420,
+  "fall": -63.3,
+  "better": 11,
+  "worse": 2,
+  "ref_losers": 3,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 6.6,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 40,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 40m",
+  "lost": 108,
+  "trades": 244,
+  "all36": 412017285,
+  "live10": 213448,
+  "first18": 3196425,
+  "last18": 12588359,
+  "no_big_days": 7776159,
+  "real_costs": 15807984,
+  "fall": -61.3,
+  "better": 12,
+  "worse": 7,
+  "ref_losers": 7,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 40,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 40m",
+  "lost": 111,
+  "trades": 255,
+  "all36": 1084471234,
+  "live10": 283326,
+  "first18": 6195802,
+  "last18": 17072362,
+  "no_big_days": 20589086,
+  "real_costs": 18353701,
+  "fall": -62.1,
+  "better": 11,
+  "worse": 1,
+  "ref_losers": 3,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 40,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 40m",
+  "lost": 106,
+  "trades": 245,
+  "all36": 975661593,
+  "live10": 213448,
+  "first18": 5598816,
+  "last18": 16997976,
+  "no_big_days": 18330544,
+  "real_costs": 18473946,
+  "fall": -61.3,
+  "better": 13,
+  "worse": 6,
+  "ref_losers": 7,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 40,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 40m",
+  "lost": 112,
+  "trades": 252,
+  "all36": 528363233,
+  "live10": 266637,
+  "first18": 4346705,
+  "last18": 11871676,
+  "no_big_days": 10052817,
+  "real_costs": 15812274,
+  "fall": -63.3,
+  "better": 21,
+  "worse": 6,
+  "ref_losers": 5,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 12.4,
+  "group": "F PE",
+  "kw": {
+   "minutes": 40,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 45m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 738800889,
+  "live10": 213448,
+  "first18": 4302924,
+  "last18": 16754131,
+  "no_big_days": 14101979,
+  "real_costs": 17026371,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 8,
+  "ref_losers": 9,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 45
+  }
+ },
+ {
+  "name": "loser against open, family, 45m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 1072130418,
+  "live10": 280492,
+  "first18": 6195802,
+  "last18": 16877794,
+  "no_big_days": 20351917,
+  "real_costs": 18391818,
+  "fall": -62.1,
+  "better": 11,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.9,
+  "group": "F against open",
+  "kw": {
+   "minutes": 45,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 45m",
+  "lost": 109,
+  "trades": 243,
+  "all36": 337987510,
+  "live10": 202723,
+  "first18": 3919170,
+  "last18": 8410832,
+  "no_big_days": 6411286,
+  "real_costs": 14762875,
+  "fall": -63.3,
+  "better": 17,
+  "worse": 11,
+  "ref_losers": 9,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 45,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 45m",
+  "lost": 110,
+  "trades": 254,
+  "all36": 1284536390,
+  "live10": 283326,
+  "first18": 7337671,
+  "last18": 17072362,
+  "no_big_days": 24440817,
+  "real_costs": 19026525,
+  "fall": -60.9,
+  "better": 14,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 45,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 45m",
+  "lost": 107,
+  "trades": 241,
+  "all36": 356080839,
+  "live10": 213448,
+  "first18": 3919170,
+  "last18": 8860918,
+  "no_big_days": 6752773,
+  "real_costs": 14939273,
+  "fall": -61.3,
+  "better": 17,
+  "worse": 11,
+  "ref_losers": 10,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 45,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 45m",
+  "lost": 111,
+  "trades": 254,
+  "all36": 1017650135,
+  "live10": 266637,
+  "first18": 6195802,
+  "last18": 16020632,
+  "no_big_days": 19319932,
+  "real_costs": 18215420,
+  "fall": -63.3,
+  "better": 11,
+  "worse": 2,
+  "ref_losers": 3,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 6.6,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 45,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 45m",
+  "lost": 108,
+  "trades": 242,
+  "all36": 290423652,
+  "live10": 213448,
+  "first18": 3196425,
+  "last18": 8860918,
+  "no_big_days": 5491217,
+  "real_costs": 14774346,
+  "fall": -61.3,
+  "better": 11,
+  "worse": 8,
+  "ref_losers": 8,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 45,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 45m",
+  "lost": 111,
+  "trades": 255,
+  "all36": 1084471234,
+  "live10": 283326,
+  "first18": 6195802,
+  "last18": 17072362,
+  "no_big_days": 20589086,
+  "real_costs": 18353701,
+  "fall": -62.1,
+  "better": 11,
+  "worse": 1,
+  "ref_losers": 3,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -8.9,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 45,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 45m",
+  "lost": 106,
+  "trades": 245,
+  "all36": 975661593,
+  "live10": 213448,
+  "first18": 5598816,
+  "last18": 16997976,
+  "no_big_days": 18330544,
+  "real_costs": 18473946,
+  "fall": -61.3,
+  "better": 13,
+  "worse": 6,
+  "ref_losers": 7,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 45,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 45m",
+  "lost": 112,
+  "trades": 250,
+  "all36": 372441644,
+  "live10": 266637,
+  "first18": 4346705,
+  "last18": 8376733,
+  "no_big_days": 7087110,
+  "real_costs": 14778636,
+  "fall": -63.3,
+  "better": 18,
+  "worse": 7,
+  "ref_losers": 6,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 42.1,
+  "group": "F PE",
+  "kw": {
+   "minutes": 45,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 50m",
+  "lost": 103,
+  "trades": 239,
+  "all36": 876073449,
+  "live10": 213448,
+  "first18": 5102869,
+  "last18": 16754131,
+  "no_big_days": 16597611,
+  "real_costs": 17491909,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 9,
+  "ref_losers": 10,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 50
+  }
+ },
+ {
+  "name": "loser against open, family, 50m",
+  "lost": 109,
+  "trades": 251,
+  "all36": 939236764,
+  "live10": 280492,
+  "first18": 5427636,
+  "last18": 16877794,
+  "no_big_days": 17868524,
+  "real_costs": 18064613,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 3,
+  "ref_losers": 4,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 14.2,
+  "group": "F against open",
+  "kw": {
+   "minutes": 50,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 50m",
+  "lost": 106,
+  "trades": 242,
+  "all36": 726210065,
+  "live10": 202723,
+  "first18": 4646465,
+  "last18": 15269366,
+  "no_big_days": 13662224,
+  "real_costs": 16976123,
+  "fall": -63.3,
+  "better": 20,
+  "worse": 8,
+  "ref_losers": 11,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 50,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 50m",
+  "lost": 110,
+  "trades": 253,
+  "all36": 1125021661,
+  "live10": 283326,
+  "first18": 6428269,
+  "last18": 17072362,
+  "no_big_days": 21417739,
+  "real_costs": 18699319,
+  "fall": -60.9,
+  "better": 14,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 14.2,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 50,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 50m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 765084706,
+  "live10": 213448,
+  "first18": 4646465,
+  "last18": 16085294,
+  "no_big_days": 14390439,
+  "real_costs": 17152521,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 8,
+  "ref_losers": 12,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 50,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 50m",
+  "lost": 111,
+  "trades": 253,
+  "all36": 891512484,
+  "live10": 266637,
+  "first18": 5427636,
+  "last18": 16020632,
+  "no_big_days": 16962343,
+  "real_costs": 17888214,
+  "fall": -63.3,
+  "better": 10,
+  "worse": 3,
+  "ref_losers": 3,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 14.2,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 50,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 50m",
+  "lost": 105,
+  "trades": 241,
+  "all36": 622980617,
+  "live10": 213448,
+  "first18": 3785101,
+  "last18": 16085294,
+  "no_big_days": 11822240,
+  "real_costs": 17005009,
+  "fall": -61.3,
+  "better": 10,
+  "worse": 9,
+  "ref_losers": 10,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 50,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 50m",
+  "lost": 111,
+  "trades": 254,
+  "all36": 950048468,
+  "live10": 283326,
+  "first18": 5427636,
+  "last18": 17072362,
+  "no_big_days": 18078133,
+  "real_costs": 18026496,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 2,
+  "ref_losers": 3,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 14.2,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 50,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 50m",
+  "lost": 105,
+  "trades": 243,
+  "all36": 1012174532,
+  "live10": 213448,
+  "first18": 5808799,
+  "last18": 16997976,
+  "no_big_days": 19135517,
+  "real_costs": 18559562,
+  "fall": -61.3,
+  "better": 12,
+  "worse": 6,
+  "ref_losers": 8,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 50,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 50m",
+  "lost": 110,
+  "trades": 250,
+  "all36": 674801410,
+  "live10": 266637,
+  "first18": 4346705,
+  "last18": 15159434,
+  "no_big_days": 12813916,
+  "real_costs": 16431508,
+  "fall": -63.3,
+  "better": 21,
+  "worse": 6,
+  "ref_losers": 7,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 12.4,
+  "group": "F PE",
+  "kw": {
+   "minutes": 50,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 55m",
+  "lost": 102,
+  "trades": 240,
+  "all36": 1335266026,
+  "live10": 356601,
+  "first18": 4657603,
+  "last18": 27974087,
+  "no_big_days": 25103596,
+  "real_costs": 18840874,
+  "fall": -61.3,
+  "better": 21,
+  "worse": 7,
+  "ref_losers": 12,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 55
+  }
+ },
+ {
+  "name": "loser against open, family, 55m",
+  "lost": 107,
+  "trades": 250,
+  "all36": 1023536490,
+  "live10": 443896,
+  "first18": 3544397,
+  "last18": 28184745,
+  "no_big_days": 19613221,
+  "real_costs": 18103495,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 6,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "F against open",
+  "kw": {
+   "minutes": 55,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 55m",
+  "lost": 106,
+  "trades": 242,
+  "all36": 726210065,
+  "live10": 202723,
+  "first18": 4646465,
+  "last18": 15269366,
+  "no_big_days": 13662224,
+  "real_costs": 16976123,
+  "fall": -63.3,
+  "better": 20,
+  "worse": 8,
+  "ref_losers": 11,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 55,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 55m",
+  "lost": 109,
+  "trades": 253,
+  "all36": 1217841107,
+  "live10": 452385,
+  "first18": 4200153,
+  "last18": 28286360,
+  "no_big_days": 23089903,
+  "real_costs": 18834119,
+  "fall": -60.9,
+  "better": 15,
+  "worse": 4,
+  "ref_losers": 5,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -6.2,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 55,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 55m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 765084706,
+  "live10": 213448,
+  "first18": 4646465,
+  "last18": 16085294,
+  "no_big_days": 14390439,
+  "real_costs": 17152521,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 8,
+  "ref_losers": 12,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 55,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 55m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 971524696,
+  "live10": 421766,
+  "first18": 3544397,
+  "last18": 26753839,
+  "no_big_days": 18619391,
+  "real_costs": 17927097,
+  "fall": -63.3,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 5,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 6.6,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 55,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 55m",
+  "lost": 105,
+  "trades": 241,
+  "all36": 622980617,
+  "live10": 213448,
+  "first18": 3785101,
+  "last18": 16085294,
+  "no_big_days": 11822240,
+  "real_costs": 17005009,
+  "fall": -61.3,
+  "better": 10,
+  "worse": 9,
+  "ref_losers": 10,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 55,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 55m",
+  "lost": 109,
+  "trades": 253,
+  "all36": 1035316447,
+  "live10": 452417,
+  "first18": 3544397,
+  "last18": 28509274,
+  "no_big_days": 19838346,
+  "real_costs": 18065379,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 3,
+  "ref_losers": 5,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 55,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 55m",
+  "lost": 103,
+  "trades": 242,
+  "all36": 1103681159,
+  "live10": 356601,
+  "first18": 3795062,
+  "last18": 28373844,
+  "no_big_days": 20831643,
+  "real_costs": 18722377,
+  "fall": -61.3,
+  "better": 12,
+  "worse": 8,
+  "ref_losers": 10,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 55,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 55m",
+  "lost": 110,
+  "trades": 250,
+  "all36": 674801410,
+  "live10": 266637,
+  "first18": 4346705,
+  "last18": 15159434,
+  "no_big_days": 12813916,
+  "real_costs": 16431508,
+  "fall": -63.3,
+  "better": 21,
+  "worse": 6,
+  "ref_losers": 7,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 12.4,
+  "group": "F PE",
+  "kw": {
+   "minutes": 55,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 60m",
+  "lost": 101,
+  "trades": 239,
+  "all36": 1488434108,
+  "live10": 356601,
+  "first18": 4657603,
+  "last18": 31094188,
+  "no_big_days": 28049841,
+  "real_costs": 19120885,
+  "fall": -61.3,
+  "better": 22,
+  "worse": 7,
+  "ref_losers": 13,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 60
+  }
+ },
+ {
+  "name": "loser against open, family, 60m",
+  "lost": 107,
+  "trades": 250,
+  "all36": 1023536490,
+  "live10": 443896,
+  "first18": 3544397,
+  "last18": 28184745,
+  "no_big_days": 19613221,
+  "real_costs": 18103495,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 6,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "F against open",
+  "kw": {
+   "minutes": 60,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 60m",
+  "lost": 105,
+  "trades": 241,
+  "all36": 809416664,
+  "live10": 202723,
+  "first18": 4646465,
+  "last18": 16934045,
+  "no_big_days": 15270136,
+  "real_costs": 17256134,
+  "fall": -63.3,
+  "better": 20,
+  "worse": 9,
+  "ref_losers": 12,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 60,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 60m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 1179981191,
+  "live10": 428474,
+  "first18": 4200153,
+  "last18": 27399848,
+  "no_big_days": 22374656,
+  "real_costs": 18779380,
+  "fall": -60.9,
+  "better": 15,
+  "worse": 4,
+  "ref_losers": 5,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 3.2,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 60,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 60m",
+  "lost": 103,
+  "trades": 239,
+  "all36": 852747672,
+  "live10": 213448,
+  "first18": 4646465,
+  "last18": 17840060,
+  "no_big_days": 16086676,
+  "real_costs": 17432532,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 9,
+  "ref_losers": 13,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 60,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 60m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 971524696,
+  "live10": 421766,
+  "first18": 3544397,
+  "last18": 26753839,
+  "no_big_days": 18619391,
+  "real_costs": 17927097,
+  "fall": -63.3,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 5,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 6.6,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 60,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 60m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 694446022,
+  "live10": 213448,
+  "first18": 3785101,
+  "last18": 17840060,
+  "no_big_days": 13083903,
+  "real_costs": 17285020,
+  "fall": -61.3,
+  "better": 12,
+  "worse": 8,
+  "ref_losers": 11,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 60,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 60m",
+  "lost": 109,
+  "trades": 253,
+  "all36": 1035316447,
+  "live10": 452417,
+  "first18": 3544397,
+  "last18": 28509274,
+  "no_big_days": 19838346,
+  "real_costs": 18065379,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 3,
+  "ref_losers": 5,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 60,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 60m",
+  "lost": 103,
+  "trades": 242,
+  "all36": 1103681159,
+  "live10": 356601,
+  "first18": 3795062,
+  "last18": 28373844,
+  "no_big_days": 20831643,
+  "real_costs": 18722377,
+  "fall": -61.3,
+  "better": 12,
+  "worse": 8,
+  "ref_losers": 10,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 60,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 60m",
+  "lost": 109,
+  "trades": 249,
+  "all36": 752075765,
+  "live10": 266637,
+  "first18": 4346705,
+  "last18": 16811078,
+  "no_big_days": 14193846,
+  "real_costs": 16711519,
+  "fall": -63.3,
+  "better": 21,
+  "worse": 6,
+  "ref_losers": 8,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 12.4,
+  "group": "F PE",
+  "kw": {
+   "minutes": 60,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 65m",
+  "lost": 99,
+  "trades": 235,
+  "all36": 972125851,
+  "live10": 363855,
+  "first18": 3572967,
+  "last18": 26477004,
+  "no_big_days": 24428441,
+  "real_costs": 17564131,
+  "fall": -60.5,
+  "better": 20,
+  "worse": 10,
+  "ref_losers": 15,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 65
+  }
+ },
+ {
+  "name": "loser against open, family, 65m",
+  "lost": 106,
+  "trades": 247,
+  "all36": 656121525,
+  "live10": 443896,
+  "first18": 2724636,
+  "last18": 23494550,
+  "no_big_days": 16643014,
+  "real_costs": 15519874,
+  "fall": -62.1,
+  "better": 13,
+  "worse": 5,
+  "ref_losers": 7,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 33.1,
+  "group": "F against open",
+  "kw": {
+   "minutes": 65,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 65m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 826638755,
+  "live10": 206460,
+  "first18": 4646465,
+  "last18": 17291792,
+  "no_big_days": 15594925,
+  "real_costs": 17332911,
+  "fall": -62.5,
+  "better": 21,
+  "worse": 9,
+  "ref_losers": 13,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 65,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 65m",
+  "lost": 109,
+  "trades": 251,
+  "all36": 983802288,
+  "live10": 428474,
+  "first18": 4200153,
+  "last18": 22858730,
+  "no_big_days": 18664845,
+  "real_costs": 18310401,
+  "fall": -60.9,
+  "better": 13,
+  "worse": 5,
+  "ref_losers": 5,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 65,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 65m",
+  "lost": 101,
+  "trades": 236,
+  "all36": 668320838,
+  "live10": 218775,
+  "first18": 3566987,
+  "last18": 18217925,
+  "no_big_days": 16873692,
+  "real_costs": 16290258,
+  "fall": -60.5,
+  "better": 18,
+  "worse": 10,
+  "ref_losers": 15,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 65,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 65m",
+  "lost": 109,
+  "trades": 251,
+  "all36": 810023381,
+  "live10": 421766,
+  "first18": 3544397,
+  "last18": 22302531,
+  "no_big_days": 15520064,
+  "real_costs": 17458119,
+  "fall": -63.3,
+  "better": 9,
+  "worse": 5,
+  "ref_losers": 5,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 65,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 65m",
+  "lost": 102,
+  "trades": 237,
+  "all36": 544479595,
+  "live10": 218775,
+  "first18": 2905440,
+  "last18": 18217925,
+  "no_big_days": 13894863,
+  "real_costs": 15991178,
+  "fall": -60.5,
+  "better": 15,
+  "worse": 10,
+  "ref_losers": 13,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 65,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 65m",
+  "lost": 108,
+  "trades": 251,
+  "all36": 795128413,
+  "live10": 460610,
+  "first18": 2665180,
+  "last18": 29115454,
+  "no_big_days": 20261626,
+  "real_costs": 15893205,
+  "fall": -62.1,
+  "better": 15,
+  "worse": 7,
+  "ref_losers": 6,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 33.1,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 65,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 65m",
+  "lost": 102,
+  "trades": 241,
+  "all36": 1127166569,
+  "live10": 363855,
+  "first18": 3795062,
+  "last18": 28976098,
+  "no_big_days": 21273013,
+  "real_costs": 18799153,
+  "fall": -60.5,
+  "better": 13,
+  "worse": 8,
+  "ref_losers": 11,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 65,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 65m",
+  "lost": 108,
+  "trades": 246,
+  "all36": 480984295,
+  "live10": 266637,
+  "first18": 3335376,
+  "last18": 14023316,
+  "no_big_days": 11990408,
+  "real_costs": 14235817,
+  "fall": -63.3,
+  "better": 17,
+  "worse": 9,
+  "ref_losers": 9,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 33.1,
+  "group": "F PE",
+  "kw": {
+   "minutes": 65,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 70m",
+  "lost": 99,
+  "trades": 235,
+  "all36": 979064794,
+  "live10": 364072,
+  "first18": 3572967,
+  "last18": 26657519,
+  "no_big_days": 24594448,
+  "real_costs": 17582916,
+  "fall": -60.5,
+  "better": 20,
+  "worse": 10,
+  "ref_losers": 15,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 70
+  }
+ },
+ {
+  "name": "loser against open, family, 70m",
+  "lost": 106,
+  "trades": 247,
+  "all36": 656121525,
+  "live10": 443896,
+  "first18": 2724636,
+  "last18": 23494550,
+  "no_big_days": 16643014,
+  "real_costs": 15519874,
+  "fall": -62.1,
+  "better": 13,
+  "worse": 5,
+  "ref_losers": 7,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 33.1,
+  "group": "F against open",
+  "kw": {
+   "minutes": 70,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 70m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 832538730,
+  "live10": 206558,
+  "first18": 4646465,
+  "last18": 17414090,
+  "no_big_days": 15702227,
+  "real_costs": 17351696,
+  "fall": -62.5,
+  "better": 21,
+  "worse": 9,
+  "ref_losers": 13,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 70,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 70m",
+  "lost": 109,
+  "trades": 251,
+  "all36": 983802288,
+  "live10": 428474,
+  "first18": 4200153,
+  "last18": 22858730,
+  "no_big_days": 18664845,
+  "real_costs": 18310401,
+  "fall": -60.9,
+  "better": 13,
+  "worse": 5,
+  "ref_losers": 5,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 70,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 70m",
+  "lost": 101,
+  "trades": 236,
+  "all36": 673098181,
+  "live10": 218872,
+  "first18": 3566987,
+  "last18": 18344327,
+  "no_big_days": 16994057,
+  "real_costs": 16309043,
+  "fall": -60.5,
+  "better": 18,
+  "worse": 10,
+  "ref_losers": 15,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 70,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 70m",
+  "lost": 109,
+  "trades": 251,
+  "all36": 810023381,
+  "live10": 421766,
+  "first18": 3544397,
+  "last18": 22302531,
+  "no_big_days": 15520064,
+  "real_costs": 17458119,
+  "fall": -63.3,
+  "better": 9,
+  "worse": 5,
+  "ref_losers": 5,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 70,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 70m",
+  "lost": 102,
+  "trades": 237,
+  "all36": 548365360,
+  "live10": 218872,
+  "first18": 2905440,
+  "last18": 18344327,
+  "no_big_days": 13996731,
+  "real_costs": 16009964,
+  "fall": -60.5,
+  "better": 15,
+  "worse": 10,
+  "ref_losers": 13,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 70,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 70m",
+  "lost": 108,
+  "trades": 251,
+  "all36": 795128413,
+  "live10": 460610,
+  "first18": 2665180,
+  "last18": 29115454,
+  "no_big_days": 20261626,
+  "real_costs": 15893205,
+  "fall": -62.1,
+  "better": 15,
+  "worse": 7,
+  "ref_losers": 6,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 33.1,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 70,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 70m",
+  "lost": 102,
+  "trades": 241,
+  "all36": 1135215970,
+  "live10": 364072,
+  "first18": 3795062,
+  "last18": 29191911,
+  "no_big_days": 21423725,
+  "real_costs": 18817938,
+  "fall": -60.5,
+  "better": 13,
+  "worse": 8,
+  "ref_losers": 11,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 70,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 70m",
+  "lost": 108,
+  "trades": 246,
+  "all36": 480984295,
+  "live10": 266637,
+  "first18": 3335376,
+  "last18": 14023316,
+  "no_big_days": 11990408,
+  "real_costs": 14235817,
+  "fall": -63.3,
+  "better": 17,
+  "worse": 9,
+  "ref_losers": 9,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 33.1,
+  "group": "F PE",
+  "kw": {
+   "minutes": 70,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 75m",
+  "lost": 97,
+  "trades": 235,
+  "all36": 1318679906,
+  "live10": 364072,
+  "first18": 3930532,
+  "last18": 32666194,
+  "no_big_days": 33353900,
+  "real_costs": 18652444,
+  "fall": -60.5,
+  "better": 16,
+  "worse": 12,
+  "ref_losers": 16,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 75
+  }
+ },
+ {
+  "name": "loser against open, family, 75m",
+  "lost": 105,
+  "trades": 247,
+  "all36": 803258040,
+  "live10": 443896,
+  "first18": 2724636,
+  "last18": 28788069,
+  "no_big_days": 20351911,
+  "real_costs": 16028749,
+  "fall": -62.1,
+  "better": 14,
+  "worse": 5,
+  "ref_losers": 8,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 33.1,
+  "group": "F against open",
+  "kw": {
+   "minutes": 75,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 75m",
+  "lost": 102,
+  "trades": 239,
+  "all36": 956075296,
+  "live10": 217244,
+  "first18": 5111050,
+  "last18": 18178685,
+  "no_big_days": 18100435,
+  "real_costs": 17818554,
+  "fall": -60.9,
+  "better": 21,
+  "worse": 7,
+  "ref_losers": 14,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 75,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 75m",
+  "lost": 108,
+  "trades": 251,
+  "all36": 1204447658,
+  "live10": 428474,
+  "first18": 4200153,
+  "last18": 27999453,
+  "no_big_days": 22844632,
+  "real_costs": 18819276,
+  "fall": -60.9,
+  "better": 14,
+  "worse": 5,
+  "ref_losers": 6,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 75,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 75m",
+  "lost": 100,
+  "trades": 236,
+  "all36": 739660566,
+  "live10": 218872,
+  "first18": 3919216,
+  "last18": 18344327,
+  "no_big_days": 18570381,
+  "real_costs": 16906738,
+  "fall": -60.5,
+  "better": 16,
+  "worse": 12,
+  "ref_losers": 15,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 75,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 75m",
+  "lost": 107,
+  "trades": 250,
+  "all36": 1035178798,
+  "live10": 442966,
+  "first18": 3544397,
+  "last18": 28521868,
+  "no_big_days": 19834358,
+  "real_costs": 18095811,
+  "fall": -62.1,
+  "better": 9,
+  "worse": 5,
+  "ref_losers": 7,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 75,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 75m",
+  "lost": 102,
+  "trades": 237,
+  "all36": 548365360,
+  "live10": 218872,
+  "first18": 2905440,
+  "last18": 18344327,
+  "no_big_days": 13996731,
+  "real_costs": 16009964,
+  "fall": -60.5,
+  "better": 15,
+  "worse": 10,
+  "ref_losers": 13,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 75,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 75m",
+  "lost": 107,
+  "trades": 251,
+  "all36": 973386310,
+  "live10": 460610,
+  "first18": 2665180,
+  "last18": 35665228,
+  "no_big_days": 24806003,
+  "real_costs": 16402080,
+  "fall": -62.1,
+  "better": 14,
+  "worse": 7,
+  "ref_losers": 7,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 33.1,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 75,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 75m",
+  "lost": 101,
+  "trades": 241,
+  "all36": 1389726806,
+  "live10": 364072,
+  "first18": 3795062,
+  "last18": 35805512,
+  "no_big_days": 26292658,
+  "real_costs": 19326813,
+  "fall": -60.5,
+  "better": 13,
+  "worse": 8,
+  "ref_losers": 12,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 75,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 75m",
+  "lost": 106,
+  "trades": 245,
+  "all36": 551753787,
+  "live10": 278084,
+  "first18": 3666243,
+  "last18": 14638151,
+  "no_big_days": 13966229,
+  "real_costs": 15417351,
+  "fall": -62.1,
+  "better": 16,
+  "worse": 11,
+  "ref_losers": 10,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 33.1,
+  "group": "F PE",
+  "kw": {
+   "minutes": 75,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 80m",
+  "lost": 96,
+  "trades": 229,
+  "all36": 655462814,
+  "live10": 241463,
+  "first18": 3893937,
+  "last18": 16371629,
+  "no_big_days": 16543597,
+  "real_costs": 16635785,
+  "fall": -60.5,
+  "better": 18,
+  "worse": 12,
+  "ref_losers": 16,
+  "ref_winners": 12,
+  "ref_best_winner_pct": 48.3,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 80
+  }
+ },
+ {
+  "name": "loser against open, family, 80m",
+  "lost": 104,
+  "trades": 242,
+  "all36": 582698713,
+  "live10": 443896,
+  "first18": 2698883,
+  "last18": 21092205,
+  "no_big_days": 14887936,
+  "real_costs": 15128959,
+  "fall": -62.4,
+  "better": 12,
+  "worse": 9,
+  "ref_losers": 8,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 33.1,
+  "group": "F against open",
+  "kw": {
+   "minutes": 80,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 80m",
+  "lost": 102,
+  "trades": 238,
+  "all36": 655104162,
+  "live10": 149982,
+  "first18": 5111050,
+  "last18": 12459413,
+  "no_big_days": 12405274,
+  "real_costs": 16700974,
+  "fall": -60.9,
+  "better": 21,
+  "worse": 8,
+  "ref_losers": 14,
+  "ref_winners": 10,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with open",
+  "kw": {
+   "minutes": 80,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 80m",
+  "lost": 107,
+  "trades": 247,
+  "all36": 882076087,
+  "live10": 428474,
+  "first18": 4200153,
+  "last18": 20514677,
+  "no_big_days": 16755646,
+  "real_costs": 17918422,
+  "fall": -60.9,
+  "better": 14,
+  "worse": 5,
+  "ref_losers": 6,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 80,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 80m",
+  "lost": 100,
+  "trades": 234,
+  "all36": 502289698,
+  "live10": 150027,
+  "first18": 3883742,
+  "last18": 12574248,
+  "no_big_days": 12672460,
+  "real_costs": 15792932,
+  "fall": -60.5,
+  "better": 19,
+  "worse": 11,
+  "ref_losers": 15,
+  "ref_winners": 11,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 80,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 80m",
+  "lost": 106,
+  "trades": 245,
+  "all36": 751742852,
+  "live10": 442966,
+  "first18": 3513567,
+  "last18": 20900231,
+  "no_big_days": 14540163,
+  "real_costs": 17203926,
+  "fall": -62.5,
+  "better": 12,
+  "worse": 6,
+  "ref_losers": 7,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 19.9,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 80,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 80m",
+  "lost": 102,
+  "trades": 236,
+  "all36": 375750050,
+  "live10": 150027,
+  "first18": 2905440,
+  "last18": 12574248,
+  "no_big_days": 9591076,
+  "real_costs": 14892384,
+  "fall": -60.5,
+  "better": 15,
+  "worse": 11,
+  "ref_losers": 13,
+  "ref_winners": 10,
+  "ref_best_winner_pct": 48.3,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 80,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 80m",
+  "lost": 106,
+  "trades": 246,
+  "all36": 488470759,
+  "live10": 326135,
+  "first18": 2665180,
+  "last18": 17904586,
+  "no_big_days": 12438720,
+  "real_costs": 14383646,
+  "fall": -62.1,
+  "better": 15,
+  "worse": 7,
+  "ref_losers": 7,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 45.9,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 80,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 80m",
+  "lost": 100,
+  "trades": 237,
+  "all36": 1017750157,
+  "live10": 364072,
+  "first18": 3795062,
+  "last18": 26198424,
+  "no_big_days": 19228058,
+  "real_costs": 18425959,
+  "fall": -60.5,
+  "better": 13,
+  "worse": 8,
+  "ref_losers": 12,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "F CE",
+  "kw": {
+   "minutes": 80,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 80m",
+  "lost": 106,
+  "trades": 243,
+  "all36": 374727980,
+  "live10": 188368,
+  "first18": 3633200,
+  "last18": 10032439,
+  "no_big_days": 9568459,
+  "real_costs": 14302651,
+  "fall": -62.5,
+  "better": 15,
+  "worse": 12,
+  "ref_losers": 10,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 45.9,
+  "group": "F PE",
+  "kw": {
+   "minutes": 80,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 90m",
+  "lost": 95,
+  "trades": 227,
+  "all36": 351343907,
+  "live10": 156986,
+  "first18": 3282866,
+  "last18": 10412023,
+  "no_big_days": 14163245,
+  "real_costs": 13081567,
+  "fall": -60.5,
+  "better": 16,
+  "worse": 13,
+  "ref_losers": 17,
+  "ref_winners": 15,
+  "ref_best_winner_pct": 62.5,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 90
+  }
+ },
+ {
+  "name": "loser against open, family, 90m",
+  "lost": 103,
+  "trades": 241,
+  "all36": 507147358,
+  "live10": 292706,
+  "first18": 3691595,
+  "last18": 13411155,
+  "no_big_days": 20623904,
+  "real_costs": 14593750,
+  "fall": -62.5,
+  "better": 15,
+  "worse": 8,
+  "ref_losers": 9,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 59.1,
+  "group": "F against open",
+  "kw": {
+   "minutes": 90,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 90m",
+  "lost": 102,
+  "trades": 237,
+  "all36": 403005612,
+  "live10": 149982,
+  "first18": 3145560,
+  "last18": 12459413,
+  "no_big_days": 7612522,
+  "real_costs": 14865769,
+  "fall": -69.9,
+  "better": 19,
+  "worse": 12,
+  "ref_losers": 14,
+  "ref_winners": 11,
+  "ref_best_winner_pct": 62.5,
+  "group": "F with open",
+  "kw": {
+   "minutes": 90,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 90m",
+  "lost": 106,
+  "trades": 246,
+  "all36": 753323787,
+  "live10": 281734,
+  "first18": 5639172,
+  "last18": 13047084,
+  "no_big_days": 14342492,
+  "real_costs": 17258269,
+  "fall": -60.9,
+  "better": 14,
+  "worse": 4,
+  "ref_losers": 7,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 62.5,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 90,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 90m",
+  "lost": 100,
+  "trades": 233,
+  "all36": 315842147,
+  "live10": 150027,
+  "first18": 2442939,
+  "last18": 12574248,
+  "no_big_days": 12672460,
+  "real_costs": 12686568,
+  "fall": -60.5,
+  "better": 18,
+  "worse": 11,
+  "ref_losers": 15,
+  "ref_winners": 12,
+  "ref_best_winner_pct": 59.1,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 90,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 90m",
+  "lost": 105,
+  "trades": 245,
+  "all36": 1043740516,
+  "live10": 293044,
+  "first18": 7668725,
+  "last18": 13290311,
+  "no_big_days": 20021997,
+  "real_costs": 18210925,
+  "fall": -62.5,
+  "better": 13,
+  "worse": 5,
+  "ref_losers": 8,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 57.2,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 90,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 90m",
+  "lost": 102,
+  "trades": 234,
+  "all36": 145615837,
+  "live10": 150027,
+  "first18": 1127202,
+  "last18": 12574248,
+  "no_big_days": 5744600,
+  "real_costs": 10728835,
+  "fall": -69.8,
+  "better": 13,
+  "worse": 13,
+  "ref_losers": 13,
+  "ref_winners": 12,
+  "ref_best_winner_pct": 62.5,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 90,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 90m",
+  "lost": 105,
+  "trades": 246,
+  "all36": 677792340,
+  "live10": 203396,
+  "first18": 5811317,
+  "last18": 11393318,
+  "no_big_days": 17153391,
+  "real_costs": 16410801,
+  "fall": -62.1,
+  "better": 15,
+  "worse": 8,
+  "ref_losers": 8,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 57.2,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 90,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 90m",
+  "lost": 99,
+  "trades": 237,
+  "all36": 1411747120,
+  "live10": 228902,
+  "first18": 8270973,
+  "last18": 16660298,
+  "no_big_days": 26685398,
+  "real_costs": 19310936,
+  "fall": -60.5,
+  "better": 14,
+  "worse": 6,
+  "ref_losers": 13,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 57.2,
+  "group": "F CE",
+  "kw": {
+   "minutes": 90,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 90m",
+  "lost": 106,
+  "trades": 241,
+  "all36": 144854768,
+  "live10": 188368,
+  "first18": 1406309,
+  "last18": 10032439,
+  "no_big_days": 5883392,
+  "real_costs": 10110126,
+  "fall": -72.1,
+  "better": 14,
+  "worse": 15,
+  "ref_losers": 10,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 62.5,
+  "group": "F PE",
+  "kw": {
+   "minutes": 90,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "rule 3 side that lost, family, 105m",
+  "lost": 94,
+  "trades": 218,
+  "all36": 273449218,
+  "live10": 167317,
+  "first18": 2469348,
+  "last18": 10771844,
+  "no_big_days": 11017953,
+  "real_costs": 12723017,
+  "fall": -61.6,
+  "better": 12,
+  "worse": 19,
+  "ref_losers": 21,
+  "ref_winners": 20,
+  "ref_best_winner_pct": 62.5,
+  "group": "F rule3",
+  "kw": {
+   "minutes": 105
+  }
+ },
+ {
+  "name": "loser against open, family, 105m",
+  "lost": 103,
+  "trades": 236,
+  "all36": 323617461,
+  "live10": 208014,
+  "first18": 3233976,
+  "last18": 9781822,
+  "no_big_days": 13183730,
+  "real_costs": 12398114,
+  "fall": -62.4,
+  "better": 14,
+  "worse": 11,
+  "ref_losers": 10,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 59.1,
+  "group": "F against open",
+  "kw": {
+   "minutes": 105,
+   "loser_dir": [
+    "open",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with open, family, 105m",
+  "lost": 101,
+  "trades": 231,
+  "all36": 257752194,
+  "live10": 143852,
+  "first18": 2940043,
+  "last18": 8545925,
+  "no_big_days": 4834916,
+  "real_costs": 13679094,
+  "fall": -71.7,
+  "better": 15,
+  "worse": 14,
+  "ref_losers": 15,
+  "ref_winners": 16,
+  "ref_best_winner_pct": 62.5,
+  "group": "F with open",
+  "kw": {
+   "minutes": 105,
+   "loser_dir": [
+    "open",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against t30, family, 105m",
+  "lost": 105,
+  "trades": 241,
+  "all36": 500042984,
+  "live10": 209970,
+  "first18": 4937919,
+  "last18": 9897918,
+  "no_big_days": 9499530,
+  "real_costs": 15342935,
+  "fall": -60.9,
+  "better": 17,
+  "worse": 6,
+  "ref_losers": 9,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 62.5,
+  "group": "F against t30",
+  "kw": {
+   "minutes": 105,
+   "loser_dir": [
+    "t30",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with t30, family, 105m",
+  "lost": 99,
+  "trades": 227,
+  "all36": 202636649,
+  "live10": 145247,
+  "first18": 2290790,
+  "last18": 8624270,
+  "no_big_days": 8055074,
+  "real_costs": 11517878,
+  "fall": -61.6,
+  "better": 15,
+  "worse": 17,
+  "ref_losers": 16,
+  "ref_winners": 17,
+  "ref_best_winner_pct": 59.1,
+  "group": "F with t30",
+  "kw": {
+   "minutes": 105,
+   "loser_dir": [
+    "t30",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "loser against prev, family, 105m",
+  "lost": 105,
+  "trades": 240,
+  "all36": 666265765,
+  "live10": 206239,
+  "first18": 6714623,
+  "last18": 9692999,
+  "no_big_days": 12564748,
+  "real_costs": 16957789,
+  "fall": -62.5,
+  "better": 13,
+  "worse": 5,
+  "ref_losers": 8,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 57.2,
+  "group": "F against prev",
+  "kw": {
+   "minutes": 105,
+   "loser_dir": [
+    "prev",
+    "against"
+   ]
+  }
+ },
+ {
+  "name": "loser with prev, family, 105m",
+  "lost": 101,
+  "trades": 228,
+  "all36": 93508815,
+  "live10": 145247,
+  "first18": 1058932,
+  "last18": 8624270,
+  "no_big_days": 3748717,
+  "real_costs": 9607677,
+  "fall": -71.6,
+  "better": 10,
+  "worse": 19,
+  "ref_losers": 14,
+  "ref_winners": 17,
+  "ref_best_winner_pct": 62.5,
+  "group": "F with prev",
+  "kw": {
+   "minutes": 105,
+   "loser_dir": [
+    "prev",
+    "with"
+   ]
+  }
+ },
+ {
+  "name": "index wrong side of loser entry by 10+, family, 105m",
+  "lost": 105,
+  "trades": 242,
+  "all36": 560470805,
+  "live10": 194543,
+  "first18": 5136682,
+  "last18": 10664798,
+  "no_big_days": 14199658,
+  "real_costs": 15023569,
+  "fall": -62.1,
+  "better": 17,
+  "worse": 9,
+  "ref_losers": 9,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 57.2,
+  "group": "F level-10",
+  "kw": {
+   "minutes": 105,
+   "level": "wrong",
+   "buf": -10
+  }
+ },
+ {
+  "name": "after CE loss, family, 105m",
+  "lost": 99,
+  "trades": 230,
+  "all36": 816592219,
+  "live10": 167317,
+  "first18": 6748835,
+  "last18": 11816683,
+  "no_big_days": 15564512,
+  "real_costs": 17350831,
+  "fall": -61.6,
+  "better": 18,
+  "worse": 10,
+  "ref_losers": 14,
+  "ref_winners": 13,
+  "ref_best_winner_pct": 57.2,
+  "group": "F CE",
+  "kw": {
+   "minutes": 105,
+   "lost_side": "CE"
+  }
+ },
+ {
+  "name": "after PE loss, family, 105m",
+  "lost": 105,
+  "trades": 237,
+  "all36": 102473015,
+  "live10": 188429,
+  "first18": 1413524,
+  "last18": 7075111,
+  "no_big_days": 4150092,
+  "real_costs": 9162693,
+  "fall": -71.8,
+  "better": 13,
+  "worse": 16,
+  "ref_losers": 11,
+  "ref_winners": 12,
+  "ref_best_winner_pct": 62.5,
+  "group": "F PE",
+  "kw": {
+   "minutes": 105,
+   "lost_side": "PE"
+  }
+ },
+ {
+  "name": "two-speed open: against 45m, with 10m",
+  "lost": 106,
+  "trades": 249,
+  "all36": 1498859207,
+  "live10": 280492,
+  "first18": 8662065,
+  "last18": 16877794,
+  "no_big_days": 28435035,
+  "real_costs": 19292009,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 5,
+  "ref_losers": 7,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.9,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 45,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed open: against 45m, with 15m",
+  "lost": 106,
+  "trades": 247,
+  "all36": 1780088348,
+  "live10": 247420,
+  "first18": 9264011,
+  "last18": 18729819,
+  "no_big_days": 33635967,
+  "real_costs": 19729055,
+  "fall": -61.3,
+  "better": 23,
+  "worse": 6,
+  "ref_losers": 8,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 13.7,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 45,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed open: against 45m, with 20m",
+  "lost": 106,
+  "trades": 246,
+  "all36": 1199804428,
+  "live10": 247420,
+  "first18": 6245293,
+  "last18": 18729819,
+  "no_big_days": 22675391,
+  "real_costs": 18553380,
+  "fall": -61.3,
+  "better": 21,
+  "worse": 7,
+  "ref_losers": 8,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 45,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed open: against 45m, with 30m",
+  "lost": 104,
+  "trades": 243,
+  "all36": 1535001085,
+  "live10": 213665,
+  "first18": 8544204,
+  "last18": 17518804,
+  "no_big_days": 29004340,
+  "real_costs": 19216562,
+  "fall": -61.3,
+  "better": 19,
+  "worse": 8,
+  "ref_losers": 10,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 45,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed open: against 45m, with 45m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 738800889,
+  "live10": 213448,
+  "first18": 4302924,
+  "last18": 16754131,
+  "no_big_days": 14101979,
+  "real_costs": 17026371,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 8,
+  "ref_losers": 9,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 45,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed open: against 60m, with 10m",
+  "lost": 104,
+  "trades": 247,
+  "all36": 1431427792,
+  "live10": 443896,
+  "first18": 4956155,
+  "last18": 28184745,
+  "no_big_days": 26807844,
+  "real_costs": 19143511,
+  "fall": -61.3,
+  "better": 21,
+  "worse": 5,
+  "ref_losers": 9,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 60,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed open: against 60m, with 15m",
+  "lost": 104,
+  "trades": 245,
+  "all36": 1699470386,
+  "live10": 391132,
+  "first18": 5298731,
+  "last18": 31284140,
+  "no_big_days": 32276352,
+  "real_costs": 19580557,
+  "fall": -61.3,
+  "better": 23,
+  "worse": 7,
+  "ref_losers": 10,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 13.7,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 60,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed open: against 60m, with 20m",
+  "lost": 104,
+  "trades": 244,
+  "all36": 1145750148,
+  "live10": 391132,
+  "first18": 3573178,
+  "last18": 31284140,
+  "no_big_days": 21751659,
+  "real_costs": 18163653,
+  "fall": -62.4,
+  "better": 20,
+  "worse": 7,
+  "ref_losers": 10,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 60,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed open: against 60m, with 30m",
+  "lost": 103,
+  "trades": 242,
+  "all36": 1178556586,
+  "live10": 359347,
+  "first18": 3930633,
+  "last18": 29247154,
+  "no_big_days": 22283551,
+  "real_costs": 18385113,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 9,
+  "ref_losers": 11,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 60,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed open: against 60m, with 45m",
+  "lost": 103,
+  "trades": 241,
+  "all36": 1126831017,
+  "live10": 356601,
+  "first18": 3930633,
+  "last18": 27974087,
+  "no_big_days": 21299789,
+  "real_costs": 18295957,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 9,
+  "ref_losers": 11,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 60,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed open: against 75m, with 10m",
+  "lost": 102,
+  "trades": 244,
+  "all36": 1122302583,
+  "live10": 443896,
+  "first18": 3806616,
+  "last18": 28788069,
+  "no_big_days": 28114182,
+  "real_costs": 17783339,
+  "fall": -61.3,
+  "better": 19,
+  "worse": 9,
+  "ref_losers": 11,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 33.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 75,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed open: against 75m, with 15m",
+  "lost": 102,
+  "trades": 242,
+  "all36": 1330788568,
+  "live10": 391132,
+  "first18": 4063997,
+  "last18": 31984645,
+  "no_big_days": 33834315,
+  "real_costs": 18264960,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 8,
+  "ref_losers": 12,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 33.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 75,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed open: against 75m, with 20m",
+  "lost": 102,
+  "trades": 241,
+  "all36": 898242913,
+  "live10": 391132,
+  "first18": 2744263,
+  "last18": 31984645,
+  "no_big_days": 22628110,
+  "real_costs": 16194592,
+  "fall": -62.4,
+  "better": 16,
+  "worse": 10,
+  "ref_losers": 12,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 75,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed open: against 75m, with 30m",
+  "lost": 101,
+  "trades": 239,
+  "all36": 923720202,
+  "live10": 359347,
+  "first18": 3020321,
+  "last18": 29912361,
+  "no_big_days": 23241505,
+  "real_costs": 16475397,
+  "fall": -61.3,
+  "better": 16,
+  "worse": 12,
+  "ref_losers": 13,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 75,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed open: against 75m, with 45m",
+  "lost": 101,
+  "trades": 238,
+  "all36": 883175378,
+  "live10": 356601,
+  "first18": 3020321,
+  "last18": 28605474,
+  "no_big_days": 22227599,
+  "real_costs": 16386240,
+  "fall": -61.3,
+  "better": 16,
+  "worse": 12,
+  "ref_losers": 13,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 75,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed open: against 90m, with 10m",
+  "lost": 100,
+  "trades": 238,
+  "all36": 709527799,
+  "live10": 292706,
+  "first18": 5165337,
+  "last18": 13411155,
+  "no_big_days": 28498852,
+  "real_costs": 15669750,
+  "fall": -61.3,
+  "better": 17,
+  "worse": 10,
+  "ref_losers": 12,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 59.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 90,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed open: against 90m, with 15m",
+  "lost": 100,
+  "trades": 236,
+  "all36": 843292907,
+  "live10": 258220,
+  "first18": 5529009,
+  "last18": 14892326,
+  "no_big_days": 33834490,
+  "real_costs": 16118476,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 10,
+  "ref_losers": 13,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 59.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 90,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed open: against 90m, with 20m",
+  "lost": 100,
+  "trades": 235,
+  "all36": 568279000,
+  "live10": 258220,
+  "first18": 3727466,
+  "last18": 14892326,
+  "no_big_days": 22885510,
+  "real_costs": 14205149,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 11,
+  "ref_losers": 13,
+  "ref_winners": 10,
+  "ref_best_winner_pct": 59.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 90,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed open: against 90m, with 30m",
+  "lost": 99,
+  "trades": 233,
+  "all36": 584243335,
+  "live10": 228099,
+  "first18": 4098954,
+  "last18": 13929865,
+  "no_big_days": 23463363,
+  "real_costs": 14730388,
+  "fall": -61.3,
+  "better": 19,
+  "worse": 11,
+  "ref_losers": 14,
+  "ref_winners": 11,
+  "ref_best_winner_pct": 59.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 90,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed open: against 90m, with 45m",
+  "lost": 99,
+  "trades": 232,
+  "all36": 558610820,
+  "live10": 225057,
+  "first18": 4098954,
+  "last18": 13308387,
+  "no_big_days": 22432860,
+  "real_costs": 14641231,
+  "fall": -61.3,
+  "better": 19,
+  "worse": 11,
+  "ref_losers": 14,
+  "ref_winners": 12,
+  "ref_best_winner_pct": 59.1,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "open",
+   "against_min": 90,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed t30: against 45m, with 10m",
+  "lost": 108,
+  "trades": 252,
+  "all36": 1516110411,
+  "live10": 283326,
+  "first18": 8662065,
+  "last18": 17072362,
+  "no_big_days": 28762801,
+  "real_costs": 19253892,
+  "fall": -60.9,
+  "better": 20,
+  "worse": 4,
+  "ref_losers": 6,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -5.6,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 45,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed t30: against 45m, with 15m",
+  "lost": 108,
+  "trades": 250,
+  "all36": 1800577385,
+  "live10": 250254,
+  "first18": 9264011,
+  "last18": 18943975,
+  "no_big_days": 34022629,
+  "real_costs": 19690938,
+  "fall": -60.9,
+  "better": 23,
+  "worse": 5,
+  "ref_losers": 7,
+  "ref_winners": 3,
+  "ref_best_winner_pct": 13.7,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 45,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed t30: against 45m, with 20m",
+  "lost": 108,
+  "trades": 249,
+  "all36": 1213615957,
+  "live10": 250254,
+  "first18": 6245293,
+  "last18": 18943975,
+  "no_big_days": 22934611,
+  "real_costs": 18515263,
+  "fall": -60.9,
+  "better": 21,
+  "worse": 6,
+  "ref_losers": 7,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 45,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed t30: against 45m, with 30m",
+  "lost": 106,
+  "trades": 246,
+  "all36": 1552673057,
+  "live10": 218771,
+  "first18": 8544204,
+  "last18": 17720454,
+  "no_big_days": 29338248,
+  "real_costs": 19178445,
+  "fall": -60.9,
+  "better": 19,
+  "worse": 7,
+  "ref_losers": 9,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 45,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed t30: against 45m, with 45m",
+  "lost": 104,
+  "trades": 240,
+  "all36": 738800889,
+  "live10": 213448,
+  "first18": 4302924,
+  "last18": 16754131,
+  "no_big_days": 14101979,
+  "real_costs": 17026371,
+  "fall": -61.3,
+  "better": 18,
+  "worse": 8,
+  "ref_losers": 9,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 45,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed t30: against 60m, with 10m",
+  "lost": 107,
+  "trades": 250,
+  "all36": 1392224976,
+  "live10": 428474,
+  "first18": 4956155,
+  "last18": 27399848,
+  "no_big_days": 26073734,
+  "real_costs": 19006747,
+  "fall": -60.9,
+  "better": 21,
+  "worse": 4,
+  "ref_losers": 7,
+  "ref_winners": 1,
+  "ref_best_winner_pct": 3.2,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 60,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed t30: against 60m, with 15m",
+  "lost": 107,
+  "trades": 248,
+  "all36": 1652925205,
+  "live10": 377124,
+  "first18": 5298731,
+  "last18": 30423586,
+  "no_big_days": 31388345,
+  "real_costs": 19443793,
+  "fall": -60.9,
+  "better": 23,
+  "worse": 6,
+  "ref_losers": 8,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 13.7,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 60,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed t30: against 60m, with 20m",
+  "lost": 107,
+  "trades": 247,
+  "all36": 1114368954,
+  "live10": 377124,
+  "first18": 3573178,
+  "last18": 30423586,
+  "no_big_days": 21152649,
+  "real_costs": 18026889,
+  "fall": -62.4,
+  "better": 20,
+  "worse": 6,
+  "ref_losers": 8,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 60,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed t30: against 60m, with 30m",
+  "lost": 106,
+  "trades": 245,
+  "all36": 1146286416,
+  "live10": 353331,
+  "first18": 3930633,
+  "last18": 28445545,
+  "no_big_days": 21670068,
+  "real_costs": 18248349,
+  "fall": -60.9,
+  "better": 20,
+  "worse": 8,
+  "ref_losers": 9,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 60,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed t30: against 60m, with 45m",
+  "lost": 103,
+  "trades": 241,
+  "all36": 1126831017,
+  "live10": 356601,
+  "first18": 3930633,
+  "last18": 27974087,
+  "no_big_days": 21299789,
+  "real_costs": 18295957,
+  "fall": -61.3,
+  "better": 20,
+  "worse": 9,
+  "ref_losers": 11,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 60,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed t30: against 75m, with 10m",
+  "lost": 106,
+  "trades": 249,
+  "all36": 1421057120,
+  "live10": 428474,
+  "first18": 4956155,
+  "last18": 27999453,
+  "no_big_days": 26624668,
+  "real_costs": 19046644,
+  "fall": -60.9,
+  "better": 20,
+  "worse": 5,
+  "ref_losers": 8,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 19.9,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 75,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed t30: against 75m, with 15m",
+  "lost": 106,
+  "trades": 247,
+  "all36": 1687164883,
+  "live10": 377124,
+  "first18": 5298731,
+  "last18": 31108874,
+  "no_big_days": 32038472,
+  "real_costs": 19483689,
+  "fall": -60.9,
+  "better": 22,
+  "worse": 7,
+  "ref_losers": 9,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 19.9,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 75,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed t30: against 75m, with 20m",
+  "lost": 106,
+  "trades": 246,
+  "all36": 1137435986,
+  "live10": 377124,
+  "first18": 3573178,
+  "last18": 31108874,
+  "no_big_days": 21597392,
+  "real_costs": 18066785,
+  "fall": -62.4,
+  "better": 20,
+  "worse": 7,
+  "ref_losers": 9,
+  "ref_winners": 6,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 75,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed t30: against 75m, with 30m",
+  "lost": 105,
+  "trades": 244,
+  "all36": 1170031723,
+  "live10": 353331,
+  "first18": 3930633,
+  "last18": 29088980,
+  "no_big_days": 22114268,
+  "real_costs": 18288246,
+  "fall": -60.9,
+  "better": 19,
+  "worse": 9,
+  "ref_losers": 10,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 75,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed t30: against 75m, with 45m",
+  "lost": 102,
+  "trades": 240,
+  "all36": 1150199802,
+  "live10": 356601,
+  "first18": 3930633,
+  "last18": 28605474,
+  "no_big_days": 21740554,
+  "real_costs": 18335853,
+  "fall": -61.3,
+  "better": 19,
+  "worse": 10,
+  "ref_losers": 12,
+  "ref_winners": 7,
+  "ref_best_winner_pct": 48.3,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 75,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "two-speed t30: against 90m, with 10m",
+  "lost": 104,
+  "trades": 244,
+  "all36": 889204341,
+  "live10": 281734,
+  "first18": 6654644,
+  "last18": 13047084,
+  "no_big_days": 16713113,
+  "real_costs": 17485636,
+  "fall": -60.9,
+  "better": 21,
+  "worse": 4,
+  "ref_losers": 9,
+  "ref_winners": 5,
+  "ref_best_winner_pct": 62.5,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 90,
+   "with_min": 10
+  }
+ },
+ {
+  "name": "two-speed t30: against 90m, with 15m",
+  "lost": 104,
+  "trades": 242,
+  "all36": 1055761471,
+  "live10": 248662,
+  "first18": 7118165,
+  "last18": 14489252,
+  "no_big_days": 19903606,
+  "real_costs": 17922682,
+  "fall": -60.9,
+  "better": 23,
+  "worse": 6,
+  "ref_losers": 10,
+  "ref_winners": 8,
+  "ref_best_winner_pct": 62.5,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 90,
+   "with_min": 15
+  }
+ },
+ {
+  "name": "two-speed t30: against 90m, with 20m",
+  "lost": 104,
+  "trades": 241,
+  "all36": 711693997,
+  "live10": 248662,
+  "first18": 4799079,
+  "last18": 14489252,
+  "no_big_days": 13412283,
+  "real_costs": 16751050,
+  "fall": -60.9,
+  "better": 21,
+  "worse": 7,
+  "ref_losers": 10,
+  "ref_winners": 9,
+  "ref_best_winner_pct": 62.5,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 90,
+   "with_min": 20
+  }
+ },
+ {
+  "name": "two-speed t30: against 90m, with 30m",
+  "lost": 103,
+  "trades": 239,
+  "all36": 731765564,
+  "live10": 229535,
+  "first18": 5277505,
+  "last18": 13540001,
+  "no_big_days": 13851059,
+  "real_costs": 16859334,
+  "fall": -60.9,
+  "better": 19,
+  "worse": 7,
+  "ref_losers": 11,
+  "ref_winners": 10,
+  "ref_best_winner_pct": 62.5,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 90,
+   "with_min": 30
+  }
+ },
+ {
+  "name": "two-speed t30: against 90m, with 45m",
+  "lost": 100,
+  "trades": 235,
+  "all36": 719357146,
+  "live10": 225057,
+  "first18": 5277505,
+  "last18": 13308387,
+  "no_big_days": 13616263,
+  "real_costs": 16906942,
+  "fall": -61.3,
+  "better": 19,
+  "worse": 8,
+  "ref_losers": 13,
+  "ref_winners": 10,
+  "ref_best_winner_pct": 62.5,
+  "group": "T two-speed",
+  "kw": {
+   "two_speed": "t30",
+   "against_min": 90,
+   "with_min": 45
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 20+, 45m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 1072130418,
+  "live10": 280492,
+  "first18": 6195802,
+  "last18": 16877794,
+  "no_big_days": 20351917,
+  "real_costs": 18391818,
+  "fall": -62.1,
+  "better": 11,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.9,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 45,
+   "buf": -20
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 10+, 45m",
+  "lost": 109,
+  "trades": 252,
+  "all36": 1072130418,
+  "live10": 280492,
+  "first18": 6195802,
+  "last18": 16877794,
+  "no_big_days": 20351917,
+  "real_costs": 18391818,
+  "fall": -62.1,
+  "better": 11,
+  "worse": 2,
+  "ref_losers": 4,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.9,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 45,
+   "buf": -10
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 0+, 45m",
+  "lost": 109,
+  "trades": 250,
+  "all36": 987894541,
+  "live10": 241840,
+  "first18": 6195802,
+  "last18": 15544072,
+  "no_big_days": 18760187,
+  "real_costs": 18232549,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 4,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 7.0,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 45,
+   "buf": 0
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 20+, 60m",
+  "lost": 107,
+  "trades": 250,
+  "all36": 1023536490,
+  "live10": 443896,
+  "first18": 3544397,
+  "last18": 28184745,
+  "no_big_days": 19613221,
+  "real_costs": 18103495,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 6,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 60,
+   "buf": -20
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 10+, 60m",
+  "lost": 107,
+  "trades": 250,
+  "all36": 1023536490,
+  "live10": 443896,
+  "first18": 3544397,
+  "last18": 28184745,
+  "no_big_days": 19613221,
+  "real_costs": 18103495,
+  "fall": -62.1,
+  "better": 10,
+  "worse": 4,
+  "ref_losers": 6,
+  "ref_winners": 0,
+  "ref_best_winner_pct": -0.8,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 60,
+   "buf": -10
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 0+, 60m",
+  "lost": 107,
+  "trades": 248,
+  "all36": 943114915,
+  "live10": 407869,
+  "first18": 3544397,
+  "last18": 25955057,
+  "no_big_days": 18065230,
+  "real_costs": 17944226,
+  "fall": -62.1,
+  "better": 9,
+  "worse": 6,
+  "ref_losers": 6,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 7.0,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 60,
+   "buf": 0
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 20+, 75m",
+  "lost": 104,
+  "trades": 246,
+  "all36": 820349539,
+  "live10": 456590,
+  "first18": 2724636,
+  "last18": 29400639,
+  "no_big_days": 20786302,
+  "real_costs": 16105526,
+  "fall": -62.1,
+  "better": 15,
+  "worse": 5,
+  "ref_losers": 9,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 33.1,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 75,
+   "buf": -20
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 10+, 75m",
+  "lost": 104,
+  "trades": 246,
+  "all36": 820349539,
+  "live10": 456590,
+  "first18": 2724636,
+  "last18": 29400639,
+  "no_big_days": 20786302,
+  "real_costs": 16105526,
+  "fall": -62.1,
+  "better": 15,
+  "worse": 5,
+  "ref_losers": 9,
+  "ref_winners": 2,
+  "ref_best_winner_pct": 33.1,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 75,
+   "buf": -10
+  }
+ },
+ {
+  "name": "against open OR index wrong side by 0+, 75m",
+  "lost": 104,
+  "trades": 244,
+  "all36": 755891765,
+  "live10": 414740,
+  "first18": 2724636,
+  "last18": 27097045,
+  "no_big_days": 19141672,
+  "real_costs": 15946257,
+  "fall": -62.1,
+  "better": 14,
+  "worse": 7,
+  "ref_losers": 9,
+  "ref_winners": 4,
+  "ref_best_winner_pct": 33.1,
+  "group": "U union",
+  "kw": {
+   "union": true,
+   "minutes": 75,
+   "buf": 0
+  }
+ }
+]

@@ -1,0 +1,51 @@
+today        live lost 23/47 +3.81 (no 8 Dec +1.84) | two years lost 302/537 +0.73 | control lost 2027 -0.79
+lock 12/6    live lost 20/47 +2.28 (no 8 Dec +1.39) | two years lost 256/537 +0.79 | control lost 1867 -0.81
+lock 12/8    live lost 20/47 +3.17 (no 8 Dec +1.19) | two years lost 257/537 +0.94 | control lost 1869 -0.79
+lock 12/10   live lost 20/47 +3.80 (no 8 Dec +1.83) | two years lost 260/537 +0.93 | control lost 1892 -0.73
+lock 12/12   live lost 21/47 +4.48 (no 8 Dec +2.53) | two years lost 286/537 +0.99 | control lost 1991 -0.74
+lock 12/15   live lost 24/47 +4.00 (no 8 Dec +2.04) | two years lost 312/537 +0.80 | control lost 2079 -0.78
+lock 15/6    live lost 21/47 +2.43 (no 8 Dec +1.54) | two years lost 285/537 +0.82 | control lost 1961 -0.80
+lock 15/8    live lost 21/47 +3.41 (no 8 Dec +1.43) | two years lost 286/537 +0.93 | control lost 1963 -0.83
+lock 15/10   live lost 21/47 +3.55 (no 8 Dec +1.57) | two years lost 286/537 +0.80 | control lost 1963 -0.77
+lock 15/12   live lost 21/47 +4.28 (no 8 Dec +2.32) | two years lost 288/537 +0.82 | control lost 1974 -0.78
+lock 15/15   live lost 24/47 +3.87 (no 8 Dec +1.90) | two years lost 308/537 +0.65 | control lost 2057 -0.82
+lock 18/6    live lost 23/47 +2.14 (no 8 Dec +1.25) | two years lost 302/537 +0.81 | control lost 2027 -0.85
+lock 18/8    live lost 23/47 +3.88 (no 8 Dec +1.91) | two years lost 302/537 +0.84 | control lost 2027 -0.84
+lock 18/10   live lost 23/47 +3.81 (no 8 Dec +1.84) | two years lost 302/537 +0.73 | control lost 2027 -0.79
+lock 18/12   live lost 23/47 +4.06 (no 8 Dec +2.09) | two years lost 302/537 +0.69 | control lost 2028 -0.81
+lock 18/15   live lost 23/47 +3.87 (no 8 Dec +1.90) | two years lost 308/537 +0.53 | control lost 2042 -0.82
+lock 22/6    live lost 25/47 +1.54 (no 8 Dec +0.63) | two years lost 325/537 +0.61 | control lost 2076 -0.84
+lock 22/8    live lost 25/47 +2.94 (no 8 Dec +0.95) | two years lost 325/537 +0.61 | control lost 2076 -0.79
+lock 22/10   live lost 25/47 +3.05 (no 8 Dec +1.06) | two years lost 325/537 +0.46 | control lost 2076 -0.80
+lock 22/12   live lost 25/47 +3.33 (no 8 Dec +1.35) | two years lost 325/537 +0.45 | control lost 2077 -0.82
+lock 22/15   live lost 25/47 +3.33 (no 8 Dec +1.35) | two years lost 325/537 +0.44 | control lost 2078 -0.80
+lock 26/6    live lost 25/47 +2.12 (no 8 Dec +1.23) | two years lost 338/537 +0.47 | control lost 2112 -0.91
+lock 26/8    live lost 25/47 +3.15 (no 8 Dec +1.16) | two years lost 338/537 +0.46 | control lost 2112 -0.90
+lock 26/10   live lost 25/47 +3.09 (no 8 Dec +1.10) | two years lost 338/537 +0.26 | control lost 2112 -0.90
+lock 26/12   live lost 25/47 +3.33 (no 8 Dec +1.35) | two years lost 338/537 +0.26 | control lost 2112 -0.90
+lock 26/15   live lost 25/47 +3.33 (no 8 Dec +1.35) | two years lost 338/537 +0.25 | control lost 2112 -0.87
+no lock      live lost 25/47 +3.33 (no 8 Dec +1.35) | two years lost 361/537 -0.16 | control lost 2172 -0.76
+stop 6       live lost 33/47 -0.60 (no 8 Dec -0.48) | two years lost 372/537 +0.13 | control lost 2419 -0.77
+stop 8       live lost 25/47 +4.01 (no 8 Dec +2.05) | two years lost 341/537 +0.23 | control lost 2214 -0.83
+stop 10      live lost 23/47 +3.81 (no 8 Dec +1.84) | two years lost 302/537 +0.73 | control lost 2027 -0.79
+stop 12      live lost 21/47 +4.05 (no 8 Dec +2.08) | two years lost 280/537 +0.56 | control lost 1876 -0.65
+stop 15      live lost 19/47 +3.98 (no 8 Dec +2.01) | two years lost 262/537 +0.20 | control lost 1714 -0.61
+stop 20      live lost 16/47 +4.33 (no 8 Dec +2.37) | two years lost 220/537 +0.94 | control lost 1513 -0.31
+stop 25      live lost 15/47 +3.76 (no 8 Dec +1.79) | two years lost 206/537 +0.30 | control lost 1393 -0.16
+stop 99      live lost 11/47 +5.21 (no 8 Dec +3.27) | two years lost 165/537 -0.15 | control lost 1210 -0.59
+--- give-backs, today ladder
+live +5 32 lost 9 [('11-02', '10:26:15', '23250 CE', np.float32(9.5), -10.4), ('11-13', '10:35:02', '25200 CE', np.float32(7.9), -10.7), ('11-20', '10:37:47', '25500 CE', np.float32(16.2), -9.9), ('11-23', '10:51:49', '25650 PE', np.float32(10.6), -11.3), ('11-25', '13:06:53', '25750 PE', np.float32(9.8), -10.8), ('12-01', '10:01:58', '26050 PE', np.float32(10.4), -9.5), ('12-16', '12:21:25', '25750 PE', np.float32(8.8), -10.6), ('12-21', '10:09:48', '25650 PE', np.float32(17.4), -11.1), ('12-23', '10:22:22', '25450 PE', np.float32(12.9), -10.5)]
+live +10 24 lost 5 [('11-20', '10:37:47', '25500 CE', np.float32(16.2), -9.9), ('11-23', '10:51:49', '25650 PE', np.float32(10.6), -11.3), ('12-01', '10:01:58', '26050 PE', np.float32(10.4), -9.5), ('12-21', '10:09:48', '25650 PE', np.float32(17.4), -11.1), ('12-23', '10:22:22', '25450 PE', np.float32(12.9), -10.5)]
+live +18 10 lost 0 []
+BOOK 21 mean +19.1 best +19.3 handback 0.2
+LOCK 3 mean +8.6 best +21.2 handback 12.6
+STOP 23 mean -10.8 best +5.2 handback 16.0
+mean best 12.5 handback 8.7
+two years by price of the option
+0 80 40 expiry share 95% stopped 57% stopped within 5 min 48% Nifty points at the stop 7 mean +1.46 lost 57%
+80 120 136 expiry share 40% stopped 54% stopped within 5 min 17% Nifty points at the stop 12 mean +1.80 lost 56%
+120 160 171 expiry share 7% stopped 54% stopped within 5 min 9% Nifty points at the stop 18 mean +0.89 lost 54%
+160 220 131 expiry share 3% stopped 54% stopped within 5 min 15% Nifty points at the stop 25 mean +0.38 lost 55%
+220 900 59 expiry share 3% stopped 63% stopped within 5 min 10% Nifty points at the stop 38 mean -2.84 lost 66%
+N1 5 live changes [(-6.7, '10-27', '10:00:35'), (-5.7, '12-18', '10:47:26'), (-5.2, '10-26', '10:06:31'), (-4.8, '11-19', '10:00:02'), (-4.6, '12-08', '10:09:01'), (-4.4, '11-06', '10:28:45')] [(1.0, '11-27', '10:25:17'), (15.1, '10-29', '10:02:56'), (20.5, '10-23', '10:00:05'), (22.9, '10-28', '12:10:29'), (24.0, '12-11', '12:20:20'), (36.3, '11-05', '12:36:39')]
+two years: without its 5 best -53.0 of 104 top [22. 27. 32. 34. 42.]

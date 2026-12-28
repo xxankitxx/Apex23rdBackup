@@ -1,0 +1,18 @@
+--- before:research/ui30/agents/47_work/run/8847/apex/static/insight-research.js
++++ now:apex/static/insight-research.js
+@@ -393,3 +393,4 @@
+     const cand={k,q:a?.qty??null,coverage:price(a?.coverage),net:a?.coverage?price(a.net):null,
+-      flow:price(a?.rows?.[2]?.value),grade:a?.score==null?null:a.grade,confirmed:a?.pending===false,
++      flow:price(a?.rows?.[2]?.value),grade:a?.score==null?null:(a.strictGrade??a.grade),confirmed:a?.pending===false &&
++        (a.rows?.[0]?.setup ? a.rows[0].setup.qualified===true : a.rows?.[0]?.confirmation!==-1),
+       wing:price(a?.rows?.[5]?.value),rank:null,stress:stress.observed?.[ix]?stress.losses[ix]:null,
+@@ -488,3 +489,3 @@
+     if(a.score==null)return fail('Combined grade withheld');
+-    if(!cand.confirmed || a.grade!=='Well supported')return fail('Confirmation or support incomplete');
++    if(!cand.confirmed || (a.strictGrade??a.grade)!=='Well supported')return fail('Confirmation or support incomplete');
+     if(!positive(cand.adverse))return fail('No positive adverse-IV room');
+@@ -1007,3 +1008,3 @@
+       strongestAny:best(books.flatMap(r=>r.strongest?[r.strongest]:[])),
+-      tracked:!!book,models:models(m,cost),gate:'Top bid only'};
++      tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?'Verified bid':'Top bid only'};
+   }

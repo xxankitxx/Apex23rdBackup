@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 152, in serve
+    raise RuntimeError("Live engine stopped without a final marker")
+RuntimeError: Live engine stopped without a final marker

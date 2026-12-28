@@ -1,0 +1,28 @@
+{
+  "quote_audit": {
+    "buy": {
+      "snapshot": "09:59:00.007",
+      "quote": "09:58:59.835",
+      "bid": 99.5,
+      "ask": 99.75,
+      "journal": 99.75,
+      "matches": true
+    },
+    "sell": {
+      "snapshot": "10:28:25.019",
+      "quote": "10:28:24.827",
+      "bid": 132.1,
+      "ask": 132.45,
+      "journal": 132.1,
+      "matches": true
+    }
+  },
+  "repriced": {
+    "qty": 1105,
+    "entry": 99.75,
+    "exit": 132.1,
+    "charges": 377.17523580449995,
+    "pnl": 35369.5747641955,
+    "capital": 146617.92476419552
+  }
+}

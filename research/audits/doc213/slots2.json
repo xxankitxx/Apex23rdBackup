@@ -1,0 +1,172 @@
+{
+  "stats": {
+    "copies": 4800,
+    "control": false,
+    "warm": false,
+    "sleep_ms": 1.0,
+    "ideal": null,
+    "prefer": null,
+    "timer": false,
+    "boost": null,
+    "qos": false,
+    "changing": true,
+    "verified_frames": 4800,
+    "prepare_us": [
+      62.2,
+      200.9
+    ],
+    "publish_us": [
+      15.9,
+      49.51
+    ],
+    "start_cpu": {
+      "2": 642,
+      "0": 2065,
+      "6": 2045,
+      "4": 46,
+      "14": 2
+    },
+    "max_wake_ms": 22.94,
+    "peak_backlog": 7,
+    "gc": 3,
+    "switches": 480,
+    "cpu_moves": 125,
+    "peer_pauses_over_3ms": 64,
+    "milliseconds": [
+      0.08025,
+      0.1638,
+      0.25273,
+      1.65709,
+      19.1746
+    ],
+    "cycles": [
+      176347.0,
+      442983.0,
+      4856967.0
+    ],
+    "over_1ms": 8,
+    "over_5ms": 3
+  },
+  "slow": [
+    {
+      "index": 1,
+      "ms": 2.0462,
+      "preparation": 1.6451,
+      "publication": 0.4011,
+      "cycles": 4176058,
+      "switches": 2,
+      "reason": "0x80000000",
+      "cpu": [
+        2,
+        6
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 986,
+      "ms": 15.0406,
+      "preparation": 15.0035,
+      "publication": 0.0371,
+      "cycles": 320218,
+      "switches": 4,
+      "reason": "0x80000000",
+      "cpu": [
+        6,
+        0
+      ],
+      "gc": false,
+      "peer_gap_ms": 15.0406
+    },
+    {
+      "index": 1894,
+      "ms": 1.5592,
+      "preparation": 1.5303,
+      "publication": 0.0289,
+      "cycles": 324971,
+      "switches": 7,
+      "reason": "0x80000000",
+      "cpu": [
+        6,
+        0
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 2315,
+      "ms": 1.1086,
+      "preparation": 0.0319,
+      "publication": 1.0767,
+      "cycles": 107447,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        6,
+        6
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 3207,
+      "ms": 19.1746,
+      "preparation": 18.8229,
+      "publication": 0.3517,
+      "cycles": 319317,
+      "switches": 3,
+      "reason": "0x80000000",
+      "cpu": [
+        6,
+        6
+      ],
+      "gc": false,
+      "peer_gap_ms": 19.1746
+    },
+    {
+      "index": 3861,
+      "ms": 2.298,
+      "preparation": 2.275,
+      "publication": 0.023,
+      "cycles": 4856967,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        0,
+        0
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4338,
+      "ms": 16.1227,
+      "preparation": 16.09,
+      "publication": 0.0327,
+      "cycles": 224742,
+      "switches": 4,
+      "reason": "0x80000000",
+      "cpu": [
+        6,
+        0
+      ],
+      "gc": false,
+      "peer_gap_ms": 16.1227
+    },
+    {
+      "index": 4585,
+      "ms": 1.2233,
+      "preparation": 1.184,
+      "publication": 0.0393,
+      "cycles": 481729,
+      "switches": 4,
+      "reason": "0x80000000",
+      "cpu": [
+        0,
+        0
+      ],
+      "gc": false,
+      "peer_gap_ms": 1.2233
+    }
+  ]
+}

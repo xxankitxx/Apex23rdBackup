@@ -33,7 +33,7 @@ from .. import config
 
 LOOK = 5                    # sessions before today
 BAND = 40.0                 # points
-NBAR = 390                  # capacity through 15:45, without extending the session
+from ..config import FO_BAR_CAPACITY as NBAR
 STALE_DAYS = 5              # the newest earlier session may be this many calendar days back (a long weekend is 4)
 BARS_PATH = os.path.join(config.LEARN_DIR, "avwap_bars.json")
 REC_PATH = os.path.join(config.LEARN_DIR, "avwap.json")
@@ -66,27 +66,35 @@ def levels(prior, today, b):
         return None
     expiry = _contract(today[0])
     S = [s for s in list(prior)[-LOOK:] if _contract(s[0]) == expiry] + [today]
-    hs, ls, ps, vs, marks = [], [], [], [], []
+    hs, ls, cs, vs = [], [], [], []
     for s in S:
         n = b if s is today else len(s[1])
         h, l, c, v = (np.asarray(x, dtype=float)[:n] for x in s[1:5])
-        hs.append(h); ls.append(l); ps.append((h + l + c) / 3.0); vs.append(v)
-        marks += [(s[0], k) for k in range(n)]
-    h, l, p, v = (np.concatenate(x) for x in (hs, ls, ps, vs))
-    px = float(np.asarray(today[3], dtype=float)[b - 1])
+        hs.append(h); ls.append(l); cs.append(c); vs.append(v)
+    px = float(cs[-1][b - 1])
     if not math.isfinite(px):
         return None
-    v = np.where(np.isfinite(v) & (v > 0) & np.isfinite(p), v, 0.0)
-    p = np.nan_to_num(p)
+    h, l, c, v = (np.concatenate(x) for x in (hs, ls, cs, vs))
+    p = (h + l + c) / 3.0
+    valid = np.isfinite(p)
+    v[~(np.isfinite(v) & (v > 0) & valid)] = 0.0
+    p[~valid] = 0.0  # Invalid prices have zero weight. Keep full slices for identical sum order.
     hh, ll = np.where(np.isfinite(h), h, -np.inf), np.where(np.isfinite(l), l, np.inf)
-    if not np.isfinite(hh).any() or not np.isfinite(ll).any():
+    ah, al = int(np.argmax(hh)), int(np.argmin(ll))
+    if not math.isfinite(hh[ah]) or not math.isfinite(ll[al]):
         return None
+
+    def mark(i):
+        # Resolve only the two winning indices, preserving gaps and first ties.
+        for session, highs in zip(S, hs):
+            if i < len(highs):
+                return session[0], i
+            i -= len(highs)
 
     def av(a):
         w = v[a:].sum()
         return float((p[a:] * v[a:]).sum() / w) if w > 0 else None
-    ah, al = int(np.argmax(hh)), int(np.argmin(ll))
-    return {"px": px, "hi": av(ah), "lo": av(al), "hi_at": marks[ah], "lo_at": marks[al], "hi_px": float(hh[ah]), "lo_px": float(ll[al]),
+    return {"px": px, "hi": av(ah), "lo": av(al), "hi_at": mark(ah), "lo_at": mark(al), "hi_px": float(hh[ah]), "lo_px": float(ll[al]),
             "n_prior": len(S) - 1, "last_prior": S[-2][0] if len(S) > 1 else None}
 
 
@@ -198,6 +206,9 @@ class Live:
     """Today's one-minute bars of the future from the engine's 1 Hz feed, and the reading at any second."""
 
     def __init__(self, day, t_open=None, prior=None, path=None, persist=True):
+        self.keep_open = False
+        self._journal = None
+        self.journal_errors = 0
         self.day = str(day)
         self.t_open = float(t_open if t_open is not None else t_open_of(day))
         self.prior = list(prior) if prior is not None else load_prior(day)
@@ -225,10 +236,32 @@ class Live:
         if self.path:
             f3 = lambda x: None if not math.isfinite(x) else round(float(x), 2)
             try:
-                with open(self.path, "a", encoding="utf-8") as f:
-                    f.write(json.dumps({"b": b, "h": f3(self.h[b]), "l": f3(self.l[b]), "c": f3(self.c[b]), "v": float(self.v[b]), "cv": self._base}) + "\n")
+                line = json.dumps({"b": b, "h": f3(self.h[b]), "l": f3(self.l[b]), "c": f3(self.c[b]), "v": float(self.v[b]), "cv": self._base}) + "\n"
+                if self.keep_open:
+                    # On Windows opening and closing the same file on each
+                    # rollover can block the trading thread. Keep a single
+                    # append handle. Flush every bar before returning as before.
+                    f = self._journal
+                    if f is None or f.closed or f.name != self.path:
+                        self.close_journal()
+                        f = self._journal = open(self.path, "a", encoding="utf-8")
+                    f.write(line)
+                    f.flush()
+                else:
+                    with open(self.path, "a", encoding="utf-8") as f:
+                        f.write(line)
             except OSError:
-                pass
+                self.close_journal()
+                self.journal_errors += 1
+
+    def close_journal(self):
+        """Release only the append handle. Never close the unfinished price bar."""
+        f, self._journal = self._journal, None
+        if f is not None:
+            try:
+                f.close()
+            except OSError:
+                self.journal_errors += 1
 
     def update(self, now_s, px, cv=None):
         """one second: the future's price and its cumulative volume for the day."""
@@ -294,12 +327,19 @@ def record(k, rec=None):
     return out
 
 
+@lru_cache(maxsize=128)
+def _anchor_day(day):
+    if len(day) == 10 and day[4] == day[7] == "-":
+        return datetime.fromisoformat(day).timetuple()
+    return time.strptime(day, '%Y-%m-%d')
+
+
 def card(live, now_s, side=None, t_in=None):
     """What the trade card shows. side/t_in of the held trade, if any: its gap is read at the entry's minute."""
     lv = live.read(now_s)
     if lv is None:
         return None
-    lab = lambda at: f"{time.strftime('%d %b', time.strptime(at[0], '%Y-%m-%d')).lstrip('0')} {(555 + at[1]) // 60:02d}:{(555 + at[1]) % 60:02d}"
+    lab = lambda at: f"{time.strftime('%d %b', _anchor_day(at[0])).lstrip('0')} {(555 + at[1]) // 60:02d}:{(555 + at[1]) % 60:02d}"
     out = {"px": round(lv["px"], 1), "hi": None if lv["hi"] is None else round(lv["hi"], 1), "lo": None if lv["lo"] is None else round(lv["lo"], 1),
            "hi_at": lab(lv["hi_at"]), "lo_at": lab(lv["lo_at"]), "hi_px": round(lv["hi_px"], 1), "lo_px": round(lv["lo_px"], 1),
            "n_prior": lv["n_prior"], "stale": stale(lv, live.day), "band_pts": BAND}

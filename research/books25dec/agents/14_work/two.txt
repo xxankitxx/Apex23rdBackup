@@ -1,0 +1,72 @@
+
+ brk A trades 7873 days 473 per day 16.6 average after 0.51: -1.07, before -0.56
+  by number of the day: 1-1 +0.24(473) 2-2 -0.50(473) 3-3 +0.02(473) 4-5 -0.28(946) 6-10 -0.76(2334) 11-99 -1.98(3174)
+  R1   5 refused   531 (won 132, lost 399) refused avg -2.14 kept -0.99 change +0.08 [-0.02,+0.18] halves +0.08 +0.07
+  R1  15 refused  1602 (won 460, lost 1142) refused avg -1.67 kept -0.92 change +0.15 [-0.03,+0.35] halves +0.14 +0.16
+  R1  30 refused  2633 (won 779, lost 1854) refused avg -1.63 kept -0.79 change +0.28 [+0.02,+0.57] halves +0.24 +0.31
+  R1  60 refused  3866 (won 1143, lost 2723) refused avg -1.51 kept -0.64 change +0.43 [-0.01,+0.90] halves +0.28 +0.56
+  R2   1 refused  7400 (won 2220, lost 5180) refused avg -1.16 kept +0.24 change +1.31 [-0.11,+2.80] halves +2.48 +0.14
+  R2   2 refused  6927 (won 2069, lost 4858) refused avg -1.20 kept -0.13 change +0.94 [-0.00,+1.87] halves +1.56 +0.32
+  R2   3 refused  6454 (won 1942, lost 4512) refused avg -1.29 kept -0.08 change +0.99 [+0.15,+1.86] halves +1.56 +0.42
+  R2   5 refused  5508 (won 1649, lost 3859) refused avg -1.46 kept -0.16 change +0.91 [+0.21,+1.68] halves +0.92 +0.90
+  R2  10 refused  3174 (won 940, lost 2234) refused avg -1.98 kept -0.46 change +0.61 [+0.27,+0.95] halves +0.63 +0.59
+  R4   5 refused  1514 (won 496, lost 1018) refused avg -0.31 kept -1.25 change -0.18 [-0.44,+0.04] halves -0.20 -0.17
+  R4  15 refused  2305 (won 725, lost 1580) refused avg -0.96 kept -1.12 change -0.05 [-0.37,+0.25] halves +0.11 -0.21
+  R4  30 refused  2827 (won 840, lost 1987) refused avg -1.42 kept -0.88 change +0.20 [-0.12,+0.51] halves +0.27 +0.12
+  R5   2 refused  6139 (won 1816, lost 4323) refused avg -1.51 kept +0.48 change +1.55 [+0.66,+2.51] halves +1.75 +1.34
+  R5   3 refused  4877 (won 1438, lost 3439) refused avg -1.61 kept -0.20 change +0.87 [+0.32,+1.45] halves +1.10 +0.62
+  R5   5 refused  2465 (won 730, lost 1735) refused avg -1.55 kept -0.86 change +0.22 [-0.07,+0.49] halves +0.31 +0.09
+
+ brk B trades 8600 days 473 per day 18.2 average after 0.51: -1.48, before -0.97
+  by number of the day: 1-1 -0.66(473) 2-2 -1.17(473) 3-3 -1.45(473) 4-5 -1.29(940) 6-10 -1.20(2202) 11-99 -1.82(4039)
+  R1   5 refused   635 (won 247, lost 388) refused avg -2.73 kept -1.38 change +0.10 [+0.05,+0.16] halves +0.12 +0.07
+  R1  15 refused  1554 (won 626, lost 928) refused avg -2.46 kept -1.27 change +0.22 [+0.13,+0.31] halves +0.21 +0.21
+  R1  30 refused  2667 (won 1159, lost 1508) refused avg -1.82 kept -1.33 change +0.15 [+0.01,+0.28] halves +0.20 +0.09
+  R1  60 refused  3961 (won 1761, lost 2200) refused avg -1.60 kept -1.38 change +0.10 [-0.11,+0.30] halves +0.16 +0.02
+  R2   1 refused  8127 (won 3638, lost 4489) refused avg -1.53 kept -0.66 change +0.82 [-0.07,+1.71] halves +1.41 +0.21
+  R2   2 refused  7654 (won 3417, lost 4237) refused avg -1.55 kept -0.91 change +0.57 [-0.05,+1.20] halves +1.16 -0.05
+  R2   3 refused  7181 (won 3203, lost 3978) refused avg -1.56 kept -1.09 change +0.39 [-0.09,+0.88] halves +0.72 +0.04
+  R2   5 refused  6241 (won 2771, lost 3470) refused avg -1.60 kept -1.17 change +0.31 [-0.05,+0.65] halves +0.54 +0.05
+  R2  10 refused  4039 (won 1749, lost 2290) refused avg -1.82 kept -1.18 change +0.30 [+0.09,+0.50] halves +0.35 +0.22
+  R4   5 refused  1312 (won 602, lost 710) refused avg -1.25 kept -1.52 change -0.04 [-0.13,+0.05] halves -0.09 +0.01
+  R4  15 refused  2261 (won 1022, lost 1239) refused avg -1.40 kept -1.51 change -0.03 [-0.16,+0.10] halves -0.09 +0.03
+  R4  30 refused  2952 (won 1309, lost 1643) refused avg -1.59 kept -1.42 change +0.06 [-0.09,+0.21] halves +0.02 +0.09
+  R5   2 refused  6175 (won 2725, lost 3450) refused avg -1.66 kept -1.03 change +0.45 [+0.09,+0.80] halves +0.78 +0.10
+  R5   3 refused  4299 (won 1850, lost 2449) refused avg -1.88 kept -1.08 change +0.40 [+0.18,+0.61] halves +0.50 +0.26
+  R5   5 refused  1517 (won 629, lost 888) refused avg -2.20 kept -1.33 change +0.15 [+0.05,+0.25] halves +0.24 +0.04
+
+ coin A trades 7806 days 473 per day 16.5 average after 0.51: -0.42, before +0.09
+  by number of the day: 1-1 -0.57(473) 2-2 +1.67(473) 3-3 -0.62(473) 4-5 +0.50(946) 6-10 -1.05(2346) 11-99 -0.50(3095)
+  R1   5 refused  1071 (won 345, lost 726) refused avg +0.10 kept -0.51 change -0.08 [-0.33,+0.14] halves -0.11 -0.06
+  R1  15 refused  2040 (won 679, lost 1361) refused avg -0.27 kept -0.48 change -0.05 [-0.33,+0.23] halves +0.03 -0.13
+  R1  30 refused  2917 (won 948, lost 1969) refused avg -0.45 kept -0.41 change +0.02 [-0.31,+0.35] halves +0.27 -0.23
+  R1  60 refused  3990 (won 1286, lost 2704) refused avg -0.37 kept -0.48 change -0.06 [-0.50,+0.39] halves +0.00 -0.12
+  R2   1 refused  7333 (won 2330, lost 5003) refused avg -0.41 kept -0.57 change -0.15 [-1.51,+1.43] halves +0.36 -0.66
+  R2   2 refused  6860 (won 2168, lost 4692) refused avg -0.56 kept +0.55 change +0.97 [-0.16,+2.10] halves +1.39 +0.55
+  R2   3 refused  6387 (won 2020, lost 4367) refused avg -0.55 kept +0.16 change +0.58 [-0.33,+1.43] halves +0.77 +0.38
+  R2   5 refused  5441 (won 1723, lost 3718) refused avg -0.73 kept +0.29 change +0.72 [+0.01,+1.40] halves +1.14 +0.29
+  R2  10 refused  3095 (won 1001, lost 2094) refused avg -0.50 kept -0.38 change +0.05 [-0.37,+0.43] halves +0.17 -0.07
+  R4   5 refused  1032 (won 323, lost 709) refused avg -0.61 kept -0.40 change +0.03 [-0.15,+0.20] halves -0.07 +0.12
+  R4  15 refused  1855 (won 566, lost 1289) refused avg -0.27 kept -0.47 change -0.05 [-0.33,+0.20] halves -0.31 +0.22
+  R4  30 refused  2488 (won 782, lost 1706) refused avg -0.60 kept -0.34 change +0.08 [-0.21,+0.40] halves -0.03 +0.19
+  R5   2 refused  6118 (won 1944, lost 4174) refused avg -0.49 kept -0.19 change +0.23 [-0.51,+0.94] halves +0.51 -0.03
+  R5   3 refused  4804 (won 1537, lost 3267) refused avg -0.48 kept -0.34 change +0.09 [-0.46,+0.62] halves +0.28 -0.10
+  R5   5 refused  2118 (won 669, lost 1449) refused avg -0.73 kept -0.31 change +0.12 [-0.27,+0.41] halves +0.38 -0.15
+
+ coin B trades 7859 days 473 per day 16.6 average after 0.51: -0.99, before -0.48
+  by number of the day: 1-1 -0.28(473) 2-2 -1.46(473) 3-3 -0.66(473) 4-5 -1.27(945) 6-10 -0.92(2139) 11-99 -1.05(3356)
+  R1   5 refused   881 (won 416, lost 465) refused avg -1.07 kept -0.98 change +0.01 [-0.07,+0.09] halves +0.04 -0.02
+  R1  15 refused  1804 (won 861, lost 943) refused avg -0.97 kept -1.00 change -0.01 [-0.12,+0.11] halves -0.00 -0.01
+  R1  30 refused  2695 (won 1307, lost 1388) refused avg -0.81 kept -1.09 change -0.09 [-0.26,+0.07] halves -0.02 -0.18
+  R1  60 refused  3685 (won 1743, lost 1942) refused avg -1.06 kept -0.93 change +0.06 [-0.14,+0.26] halves +0.09 +0.03
+  R2   1 refused  7386 (won 3497, lost 3889) refused avg -1.04 kept -0.28 change +0.72 [-0.15,+1.54] halves +0.43 +1.00
+  R2   2 refused  6913 (won 3283, lost 3630) refused avg -1.01 kept -0.87 change +0.12 [-0.52,+0.75] halves -0.42 +0.66
+  R2   3 refused  6440 (won 3050, lost 3390) refused avg -1.04 kept -0.80 change +0.19 [-0.26,+0.63] halves -0.11 +0.49
+  R2   5 refused  5495 (won 2613, lost 2882) refused avg -1.00 kept -0.99 change +0.01 [-0.32,+0.36] halves +0.03 -0.02
+  R2  10 refused  3356 (won 1589, lost 1767) refused avg -1.05 kept -0.96 change +0.04 [-0.15,+0.21] halves +0.10 -0.03
+  R4   5 refused   899 (won 438, lost 461) refused avg -0.77 kept -1.02 change -0.03 [-0.11,+0.05] halves -0.02 -0.04
+  R4  15 refused  1715 (won 816, lost 899) refused avg -0.98 kept -1.00 change -0.00 [-0.13,+0.12] halves +0.09 -0.11
+  R4  30 refused  2303 (won 1084, lost 1219) refused avg -1.08 kept -0.96 change +0.03 [-0.11,+0.17] halves +0.15 -0.09
+  R5   2 refused  5405 (won 2559, lost 2846) refused avg -1.04 kept -0.90 change +0.09 [-0.26,+0.40] halves +0.17 +0.01
+  R5   3 refused  3405 (won 1603, lost 1802) refused avg -1.09 kept -0.92 change +0.07 [-0.14,+0.25] halves +0.09 +0.05
+  R5   5 refused  1081 (won 506, lost 575) refused avg -1.15 kept -0.97 change +0.02 [-0.05,+0.10] halves -0.02 +0.07

@@ -22,7 +22,7 @@ import math
 import numpy as np
 import pandas as pd
 
-NB = 375
+from ..config import CONTINUOUS_MINUTES as NB
 WARM_DAYS = 2                 # earlier sessions put in front of today's bars so the long averages are warm at 09:15
 NEAR, WIDE = 175.0, 525.0     # option strikes "around the money", in points from the future
 
@@ -150,7 +150,13 @@ class Table:
     def __init__(self, cols, d0, pri=None):
         self.n = len(cols["c"])
         self.d0 = int(d0)
+        if not 0 <= self.d0 <= self.n:
+            raise ValueError("Invalid start of current indicator session")
         for k, v in cols.items():
+            if k != "oisg":
+                expected = self.n - self.d0 if k == "oim" else self.n
+                if v is not None and len(v) != expected:
+                    raise ValueError(f"Indicator column {k} has {len(v)} rows, expected {expected}")
             if k != "oim":
                 setattr(self, k, pd.Series(np.asarray(v, float)))
         self.oim = cols.get("oim")              # [today's bars, option columns] open interest, and its sides
@@ -1887,18 +1893,19 @@ class Book:
     """Today's minute table, built once a minute; the same class is driven by the engine (second by second) and by
     the research tool (a whole recorded day at once)."""
 
-    def __init__(self, day, prior=None):
+    def __init__(self, day, prior=None, capacity=NB):
         self.day = str(day)
         self.prior = list(prior or [])                 # [(day, h, l, c, v)] oldest first
-        n = NB * 60 + 1
+        self.capacity = int(capacity)
+        n = self.capacity * 60 + 1
         self.sec = {k: np.full(n, np.nan) for k in SEC_COLS}
-        self.rows = [None] * NB                         # per finished minute: the bar dict (with option sums)
-        self.oim = [None] * NB
+        self.rows = [None] * self.capacity              # per finished minute: the bar dict (with option sums)
+        self.oim = [None] * self.capacity
         self.oisg = None
         self.nb = 0                                     # finished minutes
         self._sign = 0.0
         self._ost = {}
-        self._vw = np.full(NB, np.nan)
+        self._vw = np.full(self.capacity, np.nan)
 
     def second(self, i, px, cv, bq, aq):
         if 0 <= i < len(self.sec["px"]):
@@ -1907,7 +1914,7 @@ class Book:
     def close(self, b, L=None, vw=None, i0=None, i1=None):
         """finish minute b (its 60 seconds are in). L = the council LiveDay for the option sums, read at row i1 (the
         minute's last second unless the caller knows the newest row written is earlier) against row i0."""
-        if not (0 <= b < NB):
+        if not (0 <= b < self.capacity):
             return
         row, self._sign = minute_bar(self.sec["px"], self.sec["cv"], self.sec["bq"], self.sec["aq"], b, self._sign)
         if row is None:
@@ -1932,18 +1939,36 @@ class Book:
         today starts, levels of the earlier sessions, the side of each open-interest column). Plain numpy, so the
         engine can hand it to the worker process without touching pandas."""
         nb = self.nb if nb is None else nb
+        if not 0 <= nb <= self.capacity:
+            raise ValueError("Indicator minute outside session buffer")
         pri = self.prior[-WARM_DAYS:]
         keys = ("o", "h", "l", "c", "v", "dv", "act", "bq", "aq", "burst", "bdir", "vw") + OPT_COLS
         cols = {k: [] for k in keys}
         day, tb = [], []
+        d0 = 0
         for di, p in enumerate(pri):
+            # AVWAP reserves space through 15:45. Padding is not elapsed time.
+            # Keep gaps inside a day and any real later closes, and use exactly
+            # the same span for prices, option placeholders and minute labels.
+            price = dict(zip(("h", "l", "c", "v"), p[1:5], strict=True))
+            span = len(price["c"])
+            if any(len(a) != span for a in price.values()):
+                raise ValueError(f"Inconsistent prior indicator bars for {p[0]}")
+            if span > NB:
+                extra = np.flatnonzero(np.isfinite(price["c"][NB:]))
+                span = NB + (int(extra[-1]) + 1 if extra.size else 0)
+            # The placeholders are never changed. Each output column gets an
+            # independent allocation below, including for an empty session.
+            missing = np.full(span, np.nan)
             for k in keys:
-                cols[k].append({"h": p[1], "l": p[2], "c": p[3], "v": p[4]}.get(k, np.full(NB, np.nan)))
-            day.append(np.full(NB, di))
-            tb.append(np.arange(NB))
-        d0 = NB * len(pri)
+                cols[k].append(price[k][:span] if k in price else missing)
+            day.append(np.full(span, di))
+            tb.append(np.arange(span))
+            d0 += span
+        rows = [self.rows[b] or {} for b in range(nb)]
+        nan = np.nan
         for k in keys:
-            cols[k].append(np.array([(self.rows[b] or {}).get(k, np.nan) for b in range(nb)], float))
+            cols[k].append(np.array([row.get(k, nan) for row in rows], float))
         day.append(np.full(nb, len(pri)))
         tb.append(np.arange(nb))
         C = {k: np.concatenate(v) for k, v in cols.items()}

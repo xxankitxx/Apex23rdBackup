@@ -1,0 +1,108 @@
+[
+ {
+  "round": 0,
+  "idea": "Table of alpha's 79 losers / 148 winners / 44 wins of 20 %+ on 300+ crowd readings (scan1.py); 48,919 one-reading splits looked at on paper, none counted as a result until run through the toolkit.",
+  "variants": 48919,
+  "why_moved_on": "gave the leads for rounds 1-4"
+ },
+ {
+  "round": 1,
+  "idea": "Other books' same-side trades that finished in the last 30/60 min won too often: alpha is late. All books / Leader / with Pullback / with Breakout.",
+  "variants": 50,
+  "passed": 22,
+  "passed_strict": 14,
+  "best": {
+   "name": "r1 wr60_all_s>=0.67 LN",
+   "lost": 70,
+   "trades": 219,
+   "x": 4.377,
+   "ref": [
+    11,
+    5,
+    0
+   ],
+   "strict": true
+  },
+  "why_moved_on": "60-minute form passed at once; 30-minute form failed, so checked neighbours next"
+ },
+ {
+  "round": 2,
+  "idea": "Neighbours of round 1: look-back 40-120 min and whole day, lines 0.62-0.72, minimum counts, which books.",
+  "variants": 37,
+  "passed": 31,
+  "passed_strict": 27,
+  "best": {
+   "name": "r2 wr60_all_s>=0.67 LN min40",
+   "lost": 70,
+   "trades": 220,
+   "x": 4.6,
+   "ref": [
+    11,
+    4,
+    0
+   ],
+   "strict": true
+  },
+  "why_moved_on": "Leader + Breakout passes the strict bar at every window 40-120 and every line 0.63-0.72; moved to other readings"
+ },
+ {
+  "round": 3,
+  "idea": "Books standing on the OPPOSITE side right now (sisters, t28, all), and net same-minus-opposite.",
+  "variants": 27,
+  "passed": 5,
+  "passed_strict": 5,
+  "best": {
+   "name": "r3 in_all_o>=8 L",
+   "lost": 74,
+   "trades": 219,
+   "x": 1.13,
+   "ref": [
+    5,
+    3,
+    0
+   ],
+   "strict": true
+  },
+  "why_moved_on": "mostly worse than alpha; only weak passes on the Leader (x1.06-1.13); dropped"
+ },
+ {
+  "round": 4,
+  "idea": "Per-book readings: Pullback vs same-side losses in the last 15 min and t28 results; Breakout vs the fade books' same-side results; forecast-book losses.",
+  "variants": 22,
+  "passed": 19,
+  "passed_strict": 12,
+  "best": {
+   "name": "r4 wr60_fade_s>=0.43 N",
+   "lost": 67,
+   "trades": 211,
+   "x": 2.456,
+   "ref": [
+    15,
+    8,
+    0
+   ],
+   "strict": true
+  },
+  "why_moved_on": "three more passing rules (B, C, D)"
+ },
+ {
+  "round": 5,
+  "idea": "The rules together (A+B, A+C, A+D, A+B+C, ...) and each one's neighbouring settings inside the set.",
+  "variants": 17,
+  "passed": 17,
+  "passed_strict": 17,
+  "best": {
+   "name": "r5 A+B+C-0.5",
+   "lost": 55,
+   "trades": 197,
+   "x": 10.066,
+   "ref": [
+    32,
+    20,
+    0
+   ],
+   "strict": true
+  },
+  "why_moved_on": "all 17 pass strict; stopped"
+ }
+]

@@ -1,0 +1,77 @@
+sq_expand first 2026-11-17 days 25
+rev_fbreak first 2026-11-18 days 18
+apex_edge first 2026-10-28 days 34
+orb_right first 2026-10-19 days 44
+t28_fill first 2026-10-29 days 38
+ts_c20_9y first 2026-11-17 days 25
+c20_9x_r002 first 2026-11-09 days 7
+m2.0_s0.5_trend first 2026-10-21 days 24
+apex_edge 1-15 (205, 5.59, 1) 16-30 (26, 1.23, 6) odd (148, 3.39, 3) even (83, 2.03, 4) early16 (26, 1.14, 5)
+apex_edge>orb_right 1-15 (243, 6.89, 4) 16-30 (28, 1.19, 7) odd (198, 4.64, 4) even (73, 1.77, 7) early16 (84, 2.0, 6)
+apex_edge>sq_expand 1-15 (399, 21.73, 3) 16-30 (5, 0.69, 8) odd (160, 2.97, 5) even (244, 5.01, 6) early16 (26, 1.14, 5)
+apex_edge>orb_right>rev_fbreak 1-15 (294, 9.16, 3) 16-30 (128, 2.9, 5) odd (348, 14.93, 2) even (73, 1.78, 6) early16 (84, 2.0, 6)
+apex_edge>orb_right>sq_expand>rev_fbreak 1-15 (546, 49.0, 3) 16-30 (72, 1.28, 7) odd (336, 10.26, 5) even (282, 6.11, 5) early16 (84, 2.0, 6)
+c20_9y 1-15 (384, 1.97, 6) 16-30 (-143, 0.1, 8) odd (0, 0.39, 8) even (242, 0.52, 6) early16 (114, 2.27, 2)
+random_entry 1-15 (-78, 0.39, 11) 16-30 (-27, 0.38, 8) odd (-61, 0.37, 11) even (-43, 0.4, 8) early16 (-178, 0.11, 13)
+1 median group: growing 0.264 share ending above 1 lakh 0.1379 share above x8.21 0.0
+2 median group: growing 0.035 share ending above 1 lakh 0.0537 share above x8.21 0.0016
+3 median group: growing 0.009 share ending above 1 lakh 0.0272 share above x8.21 0.00079
+== k=4 splits
+1-15 -> 16-30 fresh t28_fill>t28_nohigh>ts_c20_9y>sq_expand chosen (1530, 11.15, 7) judged (-298, 0.01, 10)
+1-15 -> 16-30 grow apex_edge>ts_c20_9y>sq_expand>fade3x chosen (1249, 87.93, 4) judged (-274, 0.02, 13)
+16-30 -> 1-15 fresh fade_switch>adv_expand>random_entry>itm_vw chosen (1431, 5.24, 10) judged (-449, 0.0, 12)
+16-30 -> 1-15 grow futures_only>ch_break>rev_fbreak>spot_pb45_r002 chosen (511, 38.33, 4) judged (-250, 0.04, 12)
+odd -> even fresh n06_ctl_breadth>p02_clock>random_entry>ts_c20_9y chosen (1277, 0.0, 14) judged (-620, 0.0, 13)
+odd -> even grow apex_edge>orb_right>rev_fbreak>orbfade chosen (380, 18.92, 3) judged (75, 1.45, 8)
+even -> odd fresh t28_fill>t28_nohigh>c20_9v>sq_expand chosen (1222, 0.95, 8) judged (-78, 0.08, 10)
+even -> odd grow edge_breakout>sq_expand>orbfade>m2.0_s0.5_trend chosen (417, 14.78, 4) judged (-60, 0.27, 9)
+early16 -> last30 fresh premium_momentum>t28_st20>c20_8x>spot_pb45_r002 chosen (992, 0.26, 11) judged (-430, 0.0, 22)
+early16 -> last30 grow c20_9y>orb_right>spot_pb45_r002>m2.0_s0.5_trend chosen (362, 12.94, 6) judged (162, 0.36, 18)
+== best n trades a day, hindsight
+1 fresh 1407940 median day 35.7 log10 grow 4.74 wo3 fresh 1036750
+2 fresh 2988429 median day 71.5 log10 grow 8.22 wo3 fresh 2070813
+3 fresh 4628938 median day 105.7 log10 grow 10.85 wo3 fresh 3132688
+5 fresh 8710278 median day 188.8 log10 grow 15.11 wo3 fresh 5508013
+10 fresh 24889563 median day 359.2 log10 grow 22.73 wo3 fresh 12845272
+BEST
+             day      time        book  rr   strike   cost  how  peak_bid  t_peak  after10  prem60  vs_avg10  spread_pct  dear_n  dip60                    reason  mins
+95   2026-12-11  11:41:25   sq_expand  CE  25650.0  80.88  WON     94.70   86.40     5.57    4.66      4.28        0.26     1.0  -1.84              COUNCIL TIME  90.0
+37   2026-11-25  10:18:45   orb_right  CE  25750.0  34.27  NaN       NaN     NaN      NaN     NaN       NaN         NaN     NaN    NaN                      BOOK  43.6
+56   2026-11-30  12:29:37   sq_expand  CE  25900.0  34.08  WON     45.69   51.67     2.40    2.30      3.45        0.27     1.0  -0.90              COUNCIL TIME  90.0
+11   2026-11-17  11:44:14   sq_expand  CE  25400.0  33.40  WON     38.98   13.67    14.03    2.05      4.62        0.30     1.0   0.12              COUNCIL TIME  15.0
+22   2026-11-19  13:21:17   sq_expand  CE  25350.0  33.21  WON     54.38   76.30     2.20    5.11      4.08        0.25     1.0  -4.23         COUNCIL FWD_TRAIL  84.7
+10   2026-11-17  11:08:08   sq_expand  CE  25400.0  26.07  WON     42.01   12.67     6.01    8.50      9.79        0.31     3.0  -4.93              COUNCIL TIME  15.0
+55   2026-11-30  10:57:55   sq_expand  CE  25800.0  22.76  WON     28.89   73.30     4.63    3.03      4.80        0.22     0.0  -0.44              COUNCIL TIME  90.0
+129  2026-12-21  13:00:28  rev_fbreak  CE  25550.0  21.73  WON     22.03    8.08     3.02    2.90     -3.52        0.12     0.0  -1.90                COUNCIL TP   8.1
+73   2026-12-04  13:31:17   apex_edge  CE  25700.0  21.25  WON     22.05   10.72     0.53   -3.12     -3.11        0.20     0.0  -2.55  TARGET (premium +21.4 %)  10.8
+148  2026-12-24  09:28:57   apex_edge  PE  25500.0  20.98  WON     21.37   16.93     8.05   -6.13     -8.28        0.26     1.0  -4.81  TARGET (premium +21.0 %)  17.0
+WORST STRAIGHT
+             day      time        book  rr   strike   cost       how  peak_bid  t_peak  after10  prem60  vs_avg10  spread_pct  dear_n  dip60                  reason  mins
+108  2026-12-15  11:58:57   sq_expand  PE  25900.0 -17.63  STRAIGHT      0.00    0.00    12.68    4.79     10.17        0.25     2.0 -10.07              COUNCIL SL   1.5
+77   2026-12-07  10:37:16   sq_expand  CE  25750.0 -15.40  STRAIGHT      0.38    0.02     7.07    1.70      7.05        0.25     0.0  -8.67              COUNCIL SL   9.0
+119  2026-12-17  12:00:45  rev_fbreak  PE  25700.0 -13.84  STRAIGHT      0.44    0.12     8.52    3.00     -1.21        0.22     0.0  -2.38              COUNCIL SL   5.6
+102  2026-12-14  11:57:49  rev_fbreak  CE  25850.0 -12.14  STRAIGHT     -0.09    0.05     2.29   -1.76     -5.42        0.28     1.0  -6.33              COUNCIL SL   6.5
+72   2026-12-04  12:04:49   sq_expand  CE  25700.0 -11.95  STRAIGHT      0.39    0.07    12.00    4.72      6.50        0.26     1.0  -5.59       COUNCIL FWD_TRAIL   4.3
+12   2026-11-18  09:25:44   apex_edge  CE  25300.0 -11.80  STRAIGHT     -0.20    0.00     7.87   -5.13     -1.40        0.24     0.0  -5.90  STOP (premium -10.9 %)   1.5
+WORST DEAR
+             day      time       book  rr   strike   cost       how  peak_bid  t_peak  after10  prem60  vs_avg10  spread_pct  dear_n  dip60                  reason  mins
+108  2026-12-15  11:58:57  sq_expand  PE  25900.0 -17.63  STRAIGHT      0.00    0.00    12.68    4.79     10.17        0.25     2.0 -10.07              COUNCIL SL   1.5
+33   2026-11-23  12:24:15  sq_expand  PE  25550.0 -14.28      UP_5      6.00    5.40    31.63    4.09     10.60        0.27     3.0  -4.79       COUNCIL FWD_TRAIL   9.8
+135  2026-12-22  09:56:35  apex_edge  CE  25400.0 -11.89  SMALL_UP      1.53    0.30     8.46    9.53      9.93        0.30     4.0 -13.76  STOP (premium -10.4 %)   0.7
+104  2026-12-15  09:27:10  apex_edge  PE  26050.0 -11.52  SMALL_UP      3.03    0.13    44.33   17.14     51.43        0.23     4.0  -9.44  STOP (premium -10.6 %)   1.0
+143  2026-12-23  09:55:37  apex_edge  CE  25400.0 -11.22      UP_5      8.24    2.70     0.58   -5.18     -9.32        0.23     2.0  -0.34  STOP (premium -10.8 %)  11.6
+GAVE BACK
+             day      time       book  rr   strike  cost    how  peak_bid  t_peak  after10  prem60  vs_avg10  spread_pct  dear_n  dip60      reason  mins
+109  2026-12-15  13:42:04  sq_expand  PE  26000.0 -1.53  UP_10     28.97    6.30     9.61   24.57     31.42        0.29     3.0 -10.44  COUNCIL BE   7.6
+130  2026-12-21  13:33:30  sq_expand  PE  25600.0 -2.13  UP_10     21.33   24.98     8.54    8.30      6.32        0.25     1.0  -5.87  COUNCIL BE  30.5
+60   2026-12-01  11:21:30  sq_expand  PE  25950.0 -1.72  UP_10     19.54    8.80    12.61   13.85     16.61        0.32     4.0  -0.63  COUNCIL BE  11.5
+9    2026-11-17  10:48:10  sq_expand  CE  25350.0 -0.42  UP_10     16.50    9.02    28.19    4.04      8.50        0.24     1.0  -2.91  COUNCIL BE  13.2
+32   2026-11-23  11:58:04  sq_expand  PE  25600.0 -1.00  UP_10     15.98    7.75     3.50   11.90      9.82        0.25     4.0  -1.78  COUNCIL BE  10.0
+{'WON': 66, 'SMALL_UP': 20, 'UP_5': 19, 'UP_10': 14, 'STRAIGHT': 9} by book             size  <lambda_0>  mean     sum
+book                                      
+apex_edge     69          32  4.15  286.51
+orb_right     25          10  1.79   44.69
+rev_fbreak    14           6  6.77   94.75
+sq_expand     45          24  3.35  150.93
+best days {'2026-11-25': 141.4, '2026-11-17': 117.8, '2026-11-30': 97.6, '2026-12-11': 59.6, '2026-11-19': 56.7} share of sum from best 3 0.58
+[waited 114 s, ran 60 s, 386 MB]

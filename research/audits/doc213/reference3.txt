@@ -1,0 +1,5 @@
+Validated 2400 messages, 15 full ring cycles.
+Sender probe: apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS
+Peak items pending 11 sender ms p50/p95/p99/max [0.19605  1.20589  2.089003 3.4638  ]
+Median / p99 sender CPU cycles [ 419865.5        4496579.13999999] GC events 1
+Top 4 (copy, wall ms, cycles, GC, first slot visit, Greeks, forecasts): [(1951, 3.4638, 6952494, False, False, True, True), (1921, 2.9476, 6346771, False, False, True, True), (1969, 2.9111, 5486130, False, False, True, False), (1906, 2.7693, 5474514, False, False, True, False)]

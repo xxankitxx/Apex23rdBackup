@@ -1,0 +1,304 @@
+bars with a missing price, by day: {'2026-10-23': 65, '2026-10-27': 6, '2026-10-28': 5, '2026-11-02': 1, '2026-11-06': 1, '2026-11-11': 1, '2026-11-13': 52, '2026-12-03': 17, '2026-12-09': 6}
+TODAY'S FOUR: first18 Rs 25,88,253 | last18 Rs 1,28,13,991 L53/130 | live Rs 2,83,326 L31/65 | all36 Rs 33,91,32,844 L115/257 | costs Rs 1,42,99,346 | costs live Rs 1,40,162 | nobig Rs 61,62,329
+
+TALLY {"rules": 385, "beat_four_first18": 208, "of_those_beat_last18": 116, "of_those_beat_live10": 112, "of_those_beat_both": 77, "of_those_beat_both_and_costs": 67, "any_beat_last18": 203, "any_beat_live10": 209, "lost_first18_beat_last18": 87, "lost_first18": 177}
+
+BEST 3 IN EACH FAMILY BY THE FIRST 18 DAYS ONLY (kinds seen on at least 8 of the 36 days and 4 of the first 18: 322 rules)
+account    leader_only       | after the account's first trade of the day WON (rest of the day)                     | days 21 (9/12/7) | first18    Rs 82,43,735 | last18    Rs 78,74,475 L42/101 | live  Rs 2,69,169 L26/53 | all36    Rs 66,47,33,845 L89/203 | costs  Rs 1,74,56,288 | nobig Rs 1,56,08,809 | +17 -15
+account    leader_only       | while the account's last trade was a LOSS                                            | days 35 (18/17/10) | first18    Rs 77,76,559 | last18    Rs 24,15,667 L50/106 | live  Rs 1,34,642 L29/54 | all36    Rs 19,35,92,492 L99/213 | costs  Rs 1,45,10,502 | nobig   Rs 36,36,014 | +14 -17
+account    leader_only       | while the account's last trade was a WIN                                             | days 33 (17/16/8) | first18    Rs 71,36,720 | last18    Rs 36,96,011 L43/95 | live  Rs 2,34,033 L27/51 | all36    Rs 27,08,64,833 L92/199 | costs  Rs 1,55,76,166 | nobig   Rs 75,54,525 | +15 -15
+board      c20_9s_lead       | any moment: over 55 % of books with a finished trade are in profit (good day for eve | days 25 (13/12/5) | first18    Rs 49,86,464 | last18    Rs 83,53,811 L53/128 | live  Rs 2,14,082 L31/66 | all36    Rs 42,78,67,802 L115/257 | costs  Rs 1,55,90,851 | nobig   Rs 86,98,555 | +14 -15
+board      leader_only       | any moment: under 35 % of books with a finished trade are in profit (bad day for eve | days 27 (12/15/10) | first18    Rs 46,70,282 | last18    Rs 33,12,940 L51/116 | live  Rs 1,87,581 L28/58 | all36    Rs 15,90,33,815 L106/229 | costs  Rs 1,32,10,061 | nobig   Rs 34,08,305 | +14 -16
+board      four+fade3x       | any moment: over 55 % of books with a finished trade are in profit (good day for eve | days 25 (13/12/5) | first18    Rs 42,52,666 | last18  Rs 1,46,66,117 L53/131 | live  Rs 3,14,575 L31/66 | all36    Rs 63,81,40,380 L115/260 | costs  Rs 1,68,24,711 | nobig Rs 1,23,15,762 | +11 -3
+day        leader_only       | not expiry day                                                                       | days 29 (15/14/8) | first18  Rs 1,03,08,666 | last18    Rs 15,17,335 L39/81 | live  Rs 1,66,446 L25/45 | all36    Rs 16,13,65,998 L73/158 | costs  Rs 1,49,01,099 | nobig   Rs 30,63,740 | +18 -16
+day        leader_only       | big gap (over 104 pts either way; first-18 median)                                   | days 15 (8/7/4) | first18  Rs 1,01,84,145 | last18    Rs 27,22,942 L50/109 | live  Rs 1,44,515 L30/54 | all36    Rs 28,33,17,365 L94/210 | costs  Rs 1,58,33,846 | nobig   Rs 54,09,103 | +16 -10
+day        leader_only       | big gap, not expiry day                                                              | days 13 (7/6/4) | first18  Rs 1,01,84,145 | last18    Rs 36,44,395 L50/111 | live  Rs 1,44,515 L30/54 | all36    Rs 37,93,78,001 L94/212 | costs  Rs 1,65,67,072 | nobig   Rs 72,40,500 | +16 -9
+morning15  leader_only       | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 94,15,260 | last18  Rs 1,92,52,601 L48/119 | live  Rs 3,55,889 L28/58 | all36  Rs 1,85,93,42,420 L97/225 | costs  Rs 2,06,17,633 | nobig Rs 3,50,41,388 | +18 -8
+morning15  leader_only       | after 15 min: move so far continues the gap                                          | days 19 (9/10/4) | first18    Rs 84,85,731 | last18    Rs 27,62,215 L44/100 | live  Rs 1,69,085 L29/59 | all36    Rs 24,02,27,190 L92/206 | costs  Rs 1,47,07,265 | nobig   Rs 53,62,657 | +14 -14
+morning15  orb+pullback      | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 70,85,753 | last18  Rs 1,92,71,130 L38/99 | live  Rs 2,29,197 L24/47 | all36  Rs 1,40,04,30,880 L74/187 | costs  Rs 1,89,91,887 | nobig Rs 2,60,68,431 | +18 -9
+morning30  orb+pullback      | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18  Rs 1,01,43,067 | last18  Rs 3,20,25,531 L35/99 | live  Rs 3,67,693 L22/49 | all36  Rs 3,32,86,30,742 L71/189 | costs  Rs 2,15,31,792 | nobig Rs 6,28,51,115 | +20 -8
+morning30  leader_only       | after 30 min: move so far continues the gap                                          | days 16 (8/8/4) | first18    Rs 91,90,987 | last18    Rs 77,05,498 L46/113 | live  Rs 1,77,760 L28/57 | all36    Rs 72,41,40,208 L95/221 | costs  Rs 1,73,03,467 | nobig Rs 1,61,71,387 | +14 -13
+morning30  leader_only       | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18    Rs 81,94,985 | last18    Rs 69,47,081 L46/109 | live  Rs 2,07,744 L28/53 | all36    Rs 58,34,81,892 L96/219 | costs  Rs 1,75,01,386 | nobig Rs 1,10,50,427 | +17 -11
+morning45  leader_only       | after 45 min: move so far continues the gap                                          | days 16 (7/9/5) | first18    Rs 93,22,924 | last18    Rs 76,03,987 L46/109 | live  Rs 1,77,425 L28/57 | all36    Rs 72,85,83,564 L97/222 | costs  Rs 1,75,06,490 | nobig Rs 1,62,73,015 | +19 -11
+morning45  orb+pullback      | after 45 min: move so far continues the gap                                          | days 16 (7/9/5) | first18    Rs 73,64,902 | last18    Rs 82,99,029 L39/97 | live  Rs 3,44,098 L23/48 | all36    Rs 63,67,49,021 L83/199 | costs  Rs 1,67,42,679 | nobig Rs 3,21,13,661 | +21 -9
+morning45  leader_only       | after 45 min: sideways morning (index back within 30 % of its range from the open)   | days 11 (4/7/4) | first18    Rs 70,68,276 | last18  Rs 1,42,56,867 L46/113 | live  Rs 3,26,402 L28/59 | all36  Rs 1,03,01,58,296 L99/229 | costs  Rs 1,85,88,014 | nobig Rs 1,95,03,719 | +20 -9
+range_now  three_no_breakout | any moment after 09:45: day's range so far under 0.85 x typical for that minute (qui | days 21 (11/10/7) | first18    Rs 44,84,255 | last18  Rs 1,28,13,991 L53/130 | live  Rs 2,83,326 L31/65 | all36    Rs 58,78,09,364 L112/254 | costs  Rs 1,68,20,438 | nobig Rs 1,10,92,505 | +12 -7
+range_now  leader_only       | any moment after 09:45: day's range so far under 0.85 x typical for that minute (qui | days 21 (11/10/7) | first18    Rs 38,84,129 | last18    Rs 64,33,636 L51/121 | live  Rs 1,53,606 L30/59 | all36    Rs 25,73,89,254 L107/237 | costs  Rs 1,29,19,488 | nobig   Rs 59,75,701 | +16 -11
+range_now  c20_9s_lead       | any moment after 09:45: day's range so far under 0.85 x typical for that minute (qui | days 21 (11/10/7) | first18    Rs 38,63,969 | last18  Rs 1,56,80,972 L50/126 | live  Rs 3,22,557 L28/62 | all36    Rs 62,33,95,675 L112/255 | costs  Rs 1,75,32,957 | nobig Rs 1,31,42,549 | +16 -11
+trend_now  leader_only       | any moment after 09:45: sideways (index within 30 % of the day's range from the open | days 21 (12/9/6) | first18    Rs 67,30,035 | last18  Rs 1,72,86,260 L47/118 | live  Rs 3,45,632 L27/57 | all36  Rs 1,19,91,15,474 L104/237 | costs  Rs 1,85,63,202 | nobig Rs 2,48,79,928 | +20 -9
+trend_now  orb+pullback      | any moment after 09:45: trending (index over 60 % of the day's range away from the o | days 23 (13/10/4) | first18    Rs 52,62,919 | last18  Rs 1,70,00,234 L39/107 | live  Rs 2,70,316 L27/59 | all36    Rs 91,74,54,449 L87/212 | costs  Rs 1,71,79,580 | nobig Rs 2,27,03,539 | +21 -9
+trend_now  three_no_breakout | any moment after 09:45: trending (index over 60 % of the day's range away from the o | days 23 (13/10/4) | first18    Rs 40,24,939 | last18    Rs 91,29,946 L51/123 | live  Rs 2,92,511 L30/63 | all36    Rs 37,69,65,215 L105/240 | costs  Rs 1,54,54,501 | nobig   Rs 70,38,698 | +14 -9
+
+TOP 15 BY THE FIRST 18 (eligible kinds)
+day        leader_only       | not expiry day                                                                       | days 29 (15/14/8) | first18  Rs 1,03,08,666 | last18    Rs 15,17,335 L39/81 | live  Rs 1,66,446 L25/45 | all36    Rs 16,13,65,998 L73/158 | costs  Rs 1,49,01,099 | nobig   Rs 30,63,740 | +18 -16
+day        leader_only       | big gap (over 104 pts either way; first-18 median)                                   | days 15 (8/7/4) | first18  Rs 1,01,84,145 | last18    Rs 27,22,942 L50/109 | live  Rs 1,44,515 L30/54 | all36    Rs 28,33,17,365 L94/210 | costs  Rs 1,58,33,846 | nobig   Rs 54,09,103 | +16 -10
+day        leader_only       | big gap, not expiry day                                                              | days 13 (7/6/4) | first18  Rs 1,01,84,145 | last18    Rs 36,44,395 L50/111 | live  Rs 1,44,515 L30/54 | all36    Rs 37,93,78,001 L94/212 | costs  Rs 1,65,67,072 | nobig   Rs 72,40,500 | +16 -9
+morning30  orb+pullback      | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18  Rs 1,01,43,067 | last18  Rs 3,20,25,531 L35/99 | live  Rs 3,67,693 L22/49 | all36  Rs 3,32,86,30,742 L71/189 | costs  Rs 2,15,31,792 | nobig Rs 6,28,51,115 | +20 -8
+morning15  leader_only       | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 94,15,260 | last18  Rs 1,92,52,601 L48/119 | live  Rs 3,55,889 L28/58 | all36  Rs 1,85,93,42,420 L97/225 | costs  Rs 2,06,17,633 | nobig Rs 3,50,41,388 | +18 -8
+morning45  leader_only       | after 45 min: move so far continues the gap                                          | days 16 (7/9/5) | first18    Rs 93,22,924 | last18    Rs 76,03,987 L46/109 | live  Rs 1,77,425 L28/57 | all36    Rs 72,85,83,564 L97/222 | costs  Rs 1,75,06,490 | nobig Rs 1,62,73,015 | +19 -11
+morning30  leader_only       | after 30 min: move so far continues the gap                                          | days 16 (8/8/4) | first18    Rs 91,90,987 | last18    Rs 77,05,498 L46/113 | live  Rs 1,77,760 L28/57 | all36    Rs 72,41,40,208 L95/221 | costs  Rs 1,73,03,467 | nobig Rs 1,61,71,387 | +14 -13
+day        leader_only       | gap up                                                                               | days 13 (7/6/3) | first18    Rs 87,81,404 | last18    Rs 56,97,465 L49/117 | live  Rs 1,69,553 L29/59 | all36    Rs 51,44,03,977 L96/220 | costs  Rs 1,63,50,088 | nobig Rs 1,15,52,731 | +15 -10
+morning15  leader_only       | after 15 min: move so far continues the gap                                          | days 19 (9/10/4) | first18    Rs 84,85,731 | last18    Rs 27,62,215 L44/100 | live  Rs 1,69,085 L29/59 | all36    Rs 24,02,27,190 L92/206 | costs  Rs 1,47,07,265 | nobig   Rs 53,62,657 | +14 -14
+account    leader_only       | after the account's first trade of the day WON (rest of the day)                     | days 21 (9/12/7) | first18    Rs 82,43,735 | last18    Rs 78,74,475 L42/101 | live  Rs 2,69,169 L26/53 | all36    Rs 66,47,33,845 L89/203 | costs  Rs 1,74,56,288 | nobig Rs 1,56,08,809 | +17 -15
+day        orb+pullback      | big gap (over 104 pts either way; first-18 median)                                   | days 15 (8/7/4) | first18    Rs 82,05,354 | last18  Rs 2,09,19,965 L39/103 | live  Rs 2,82,543 L26/54 | all36  Rs 1,75,83,70,209 L83/202 | costs  Rs 2,00,97,016 | nobig Rs 3,35,17,141 | +19 -9
+morning30  leader_only       | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18    Rs 81,94,985 | last18    Rs 69,47,081 L46/109 | live  Rs 2,07,744 L28/53 | all36    Rs 58,34,81,892 L96/219 | costs  Rs 1,75,01,386 | nobig Rs 1,10,50,427 | +17 -11
+day        orb+pullback      | gap up                                                                               | days 13 (7/6/3) | first18    Rs 79,07,622 | last18    Rs 94,53,812 L34/95 | live  Rs 4,16,248 L22/50 | all36    Rs 78,13,98,005 L82/202 | costs  Rs 1,70,40,226 | nobig Rs 5,20,76,019 | +21 -6
+account    leader_only       | while the account's last trade was a LOSS                                            | days 35 (18/17/10) | first18    Rs 77,76,559 | last18    Rs 24,15,667 L50/106 | live  Rs 1,34,642 L29/54 | all36    Rs 19,35,92,492 L99/213 | costs  Rs 1,45,10,502 | nobig   Rs 36,36,014 | +14 -17
+morning45  orb+pullback      | after 45 min: move so far continues the gap                                          | days 16 (7/9/5) | first18    Rs 73,64,902 | last18    Rs 82,99,029 L39/97 | live  Rs 3,44,098 L23/48 | all36    Rs 63,67,49,021 L83/199 | costs  Rs 1,67,42,679 | nobig Rs 3,21,13,661 | +21 -9
+
+TOP 8 BY THE FIRST 18, THIN KINDS INCLUDED (fewer than 8 days: proves nothing)
+day        leader_only       | not expiry day                                                                       | days 29 (15/14/8) | first18  Rs 1,03,08,666 | last18    Rs 15,17,335 L39/81 | live  Rs 1,66,446 L25/45 | all36    Rs 16,13,65,998 L73/158 | costs  Rs 1,49,01,099 | nobig   Rs 30,63,740 | +18 -16
+day        leader_only       | big gap (over 104 pts either way; first-18 median)                                   | days 15 (8/7/4) | first18  Rs 1,01,84,145 | last18    Rs 27,22,942 L50/109 | live  Rs 1,44,515 L30/54 | all36    Rs 28,33,17,365 L94/210 | costs  Rs 1,58,33,846 | nobig   Rs 54,09,103 | +16 -10
+day        leader_only       | big gap, not expiry day                                                              | days 13 (7/6/4) | first18  Rs 1,01,84,145 | last18    Rs 36,44,395 L50/111 | live  Rs 1,44,515 L30/54 | all36    Rs 37,93,78,001 L94/212 | costs  Rs 1,65,67,072 | nobig   Rs 72,40,500 | +16 -9
+morning30  orb+pullback      | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18  Rs 1,01,43,067 | last18  Rs 3,20,25,531 L35/99 | live  Rs 3,67,693 L22/49 | all36  Rs 3,32,86,30,742 L71/189 | costs  Rs 2,15,31,792 | nobig Rs 6,28,51,115 | +20 -8
+morning15  leader_only       | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 94,15,260 | last18  Rs 1,92,52,601 L48/119 | live  Rs 3,55,889 L28/58 | all36  Rs 1,85,93,42,420 L97/225 | costs  Rs 2,06,17,633 | nobig Rs 3,50,41,388 | +18 -8
+morning45  leader_only       | after 45 min: move so far continues the gap                                          | days 16 (7/9/5) | first18    Rs 93,22,924 | last18    Rs 76,03,987 L46/109 | live  Rs 1,77,425 L28/57 | all36    Rs 72,85,83,564 L97/222 | costs  Rs 1,75,06,490 | nobig Rs 1,62,73,015 | +19 -11
+morning30  leader_only       | after 30 min: move so far continues the gap                                          | days 16 (8/8/4) | first18    Rs 91,90,987 | last18    Rs 77,05,498 L46/113 | live  Rs 1,77,760 L28/57 | all36    Rs 72,41,40,208 L95/221 | costs  Rs 1,73,03,467 | nobig Rs 1,61,71,387 | +14 -13
+day        leader_only       | gap up                                                                               | days 13 (7/6/3) | first18    Rs 87,81,404 | last18    Rs 56,97,465 L49/117 | live  Rs 1,69,553 L29/59 | all36    Rs 51,44,03,977 L96/220 | costs  Rs 1,63,50,088 | nobig Rs 1,15,52,731 | +15 -10
+
+HINDSIGHT ONLY: best on all 36 days
+account    four+p02_clock    | after the account's first trade of the day WON (rest of the day)                     | days 21 (9/12/7) | first18    Rs 44,60,776 | last18 Rs 11,31,65,651 L199/447 | live Rs 13,96,750 L119/254 | all36  Rs 5,17,06,99,972 L311/676 | costs    Rs 97,71,581 | nobig Rs 12,07,42,685 | +14 -13
+day        four+p02_clock    | expiry or the day before (0-1 days left)                                             | days 12 (6/6/4) | first18    Rs 30,64,163 | last18 Rs 15,90,59,350 L155/373 | live Rs 11,60,075 L101/218 | all36  Rs 4,98,72,78,248 L286/638 | costs  Rs 1,02,22,507 | nobig Rs 9,72,44,802 | +16 -8
+day        four+p02_clock    | gap up                                                                               | days 13 (7/6/3) | first18    Rs 63,85,105 | last18  Rs 5,77,93,760 L137/327 | live  Rs 4,28,468 L75/158 | all36  Rs 3,77,51,97,039 L235/535 | costs  Rs 1,49,50,589 | nobig Rs 6,00,69,752 | +13 -4
+account    four+p02_clock    | while the account is UP on the day                                                   | days 30 (14/16/8) | first18    Rs 23,26,849 | last18 Rs 15,65,57,569 L208/470 | live Rs 12,57,484 L122/256 | all36  Rs 3,74,33,79,844 L303/658 | costs    Rs 92,58,384 | nobig Rs 6,67,72,051 | +16 -14
+morning30  orb+pullback      | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18  Rs 1,01,43,067 | last18  Rs 3,20,25,531 L35/99 | live  Rs 3,67,693 L22/49 | all36  Rs 3,32,86,30,742 L71/189 | costs  Rs 2,15,31,792 | nobig Rs 6,28,51,115 | +20 -8
+day        four+p02_clock    | expiry day                                                                           | days  7 (3/4/2) | first18    Rs 21,66,682 | last18 Rs 13,71,53,781 L124/312 | live Rs 10,18,414 L70/157 | all36  Rs 3,04,08,49,476 L240/546 | costs  Rs 1,10,99,936 | nobig Rs 5,90,22,254 | +14 -7
+morning15  four+p02_clock    | after 15 min: trending morning (index sits over 60 % of its range away from the open | days 14 (8/6/4) | first18    Rs 44,19,342 | last18  Rs 6,09,76,394 L131/298 | live  Rs 5,41,324 L81/161 | all36  Rs 2,76,00,04,418 L247/533 | costs  Rs 1,13,98,244 | nobig Rs 6,45,35,807 | +14 -10
+day        four+p02_clock    | Tuesday                                                                              | days  5 (2/3/2) | first18    Rs 39,02,859 | last18  Rs 5,91,51,616 L104/254 | live Rs 10,18,414 L70/157 | all36  Rs 2,36,24,33,709 L196/447 | costs  Rs 1,33,45,101 | nobig Rs 4,57,45,337 | +15 -7
+
+HINDSIGHT ONLY: best on the last 18
+day        four+p02_clock    | expiry or the day before (0-1 days left)                                             | days 12 (6/6/4) | first18    Rs 30,64,163 | last18 Rs 15,90,59,350 L155/373 | live Rs 11,60,075 L101/218 | all36  Rs 4,98,72,78,248 L286/638 | costs  Rs 1,02,22,507 | nobig Rs 9,72,44,802 | +16 -8
+account    four+p02_clock    | while the account is UP on the day                                                   | days 30 (14/16/8) | first18    Rs 23,26,849 | last18 Rs 15,65,57,569 L208/470 | live Rs 12,57,484 L122/256 | all36  Rs 3,74,33,79,844 L303/658 | costs    Rs 92,58,384 | nobig Rs 6,67,72,051 | +16 -14
+day        four+p02_clock    | expiry day                                                                           | days  7 (3/4/2) | first18    Rs 21,66,682 | last18 Rs 13,71,53,781 L124/312 | live Rs 10,18,414 L70/157 | all36  Rs 3,04,08,49,476 L240/546 | costs  Rs 1,10,99,936 | nobig Rs 5,90,22,254 | +14 -7
+account    four+p02_clock    | after the account's first trade of the day WON (rest of the day)                     | days 21 (9/12/7) | first18    Rs 44,60,776 | last18 Rs 11,31,65,651 L199/447 | live Rs 13,96,750 L119/254 | all36  Rs 5,17,06,99,972 L311/676 | costs    Rs 97,71,581 | nobig Rs 12,07,42,685 | +14 -13
+morning15  four+p02_clock    | after 15 min: move so far goes against the gap                                       | days 17 (9/8/6) | first18    Rs 10,71,441 | last18  Rs 9,87,38,534 L157/359 | live  Rs 8,52,713 L106/215 | all36  Rs 1,08,09,30,279 L282/586 | costs    Rs 72,58,332 | nobig Rs 2,47,57,780 | +15 -12
+morning45  four+p02_clock    | after 45 min: move so far goes against the gap                                       | days 20 (11/9/5) | first18     Rs 9,52,062 | last18  Rs 7,56,53,111 L141/327 | live  Rs 8,39,840 L82/175 | all36    Rs 73,58,72,710 L259/540 | costs    Rs 72,35,412 | nobig Rs 1,91,18,132 | +16 -11
+morning30  four+p02_clock    | after 30 min: index within 76 pts of the open                                        | days 19 (10/9/5) | first18    Rs 11,19,558 | last18  Rs 6,70,70,368 L146/326 | live Rs 14,83,964 L99/208 | all36    Rs 77,09,01,524 L268/548 | costs    Rs 69,92,083 | nobig Rs 1,35,68,072 | +19 -6
+morning15  four+p02_clock    | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 24,93,642 | last18  Rs 6,09,76,394 L131/298 | live  Rs 5,41,324 L81/161 | all36  Rs 1,55,65,87,305 L255/545 | costs  Rs 1,06,01,500 | nobig Rs 2,94,58,901 | +10 -11
+
+HINDSIGHT ONLY: best on the live 10
+morning30  four+p02_clock    | after 30 min: index within 76 pts of the open                                        | days 19 (10/9/5) | first18    Rs 11,19,558 | last18  Rs 6,70,70,368 L146/326 | live Rs 14,83,964 L99/208 | all36    Rs 77,09,01,524 L268/548 | costs    Rs 69,92,083 | nobig Rs 1,35,68,072 | +19 -6
+account    four+p02_clock    | after the account's first trade of the day WON (rest of the day)                     | days 21 (9/12/7) | first18    Rs 44,60,776 | last18 Rs 11,31,65,651 L199/447 | live Rs 13,96,750 L119/254 | all36  Rs 5,17,06,99,972 L311/676 | costs    Rs 97,71,581 | nobig Rs 12,07,42,685 | +14 -13
+account    four+p02_clock    | while the account is UP on the day                                                   | days 30 (14/16/8) | first18    Rs 23,26,849 | last18 Rs 15,65,57,569 L208/470 | live Rs 12,57,484 L122/256 | all36  Rs 3,74,33,79,844 L303/658 | costs    Rs 92,58,384 | nobig Rs 6,67,72,051 | +16 -14
+day        four+p02_clock    | small gap (up to 104 pts)                                                            | days 21 (10/11/6) | first18     Rs 7,93,677 | last18  Rs 4,00,06,347 L180/392 | live Rs 12,44,621 L118/242 | all36    Rs 32,37,03,052 L330/668 | costs     Rs 4,53,049 | nobig   Rs 61,00,537 | +13 -15
+day        four+p02_clock    | expiry or the day before (0-1 days left)                                             | days 12 (6/6/4) | first18    Rs 30,64,163 | last18 Rs 15,90,59,350 L155/373 | live Rs 11,60,075 L101/218 | all36  Rs 4,98,72,78,248 L286/638 | costs  Rs 1,02,22,507 | nobig Rs 9,72,44,802 | +16 -8
+morning45  four+p02_clock    | after 45 min: index within 83 pts of the open                                        | days 20 (10/10/7) | first18     Rs 4,81,944 | last18  Rs 3,68,26,291 L163/348 | live Rs 10,94,337 L120/247 | all36    Rs 18,11,79,007 L302/593 | costs     Rs 5,50,334 | nobig   Rs 43,02,351 | +14 -16
+day        four+p02_clock    | expiry day                                                                           | days  7 (3/4/2) | first18    Rs 21,66,682 | last18 Rs 13,71,53,781 L124/312 | live Rs 10,18,414 L70/157 | all36  Rs 3,04,08,49,476 L240/546 | costs  Rs 1,10,99,936 | nobig Rs 5,90,22,254 | +14 -7
+day        four+p02_clock    | Tuesday                                                                              | days  5 (2/3/2) | first18    Rs 39,02,859 | last18  Rs 5,91,51,616 L104/254 | live Rs 10,18,414 L70/157 | all36  Rs 2,36,24,33,709 L196/447 | costs  Rs 1,33,45,101 | nobig Rs 4,57,45,337 | +15 -7
+
+RULES THAT BEAT THE FOUR ON FIRST 18, LAST 18 AND LIVE 10 (eligible kinds), by first 18
+morning30  orb+pullback      | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18  Rs 1,01,43,067 | last18  Rs 3,20,25,531 L35/99 | live  Rs 3,67,693 L22/49 | all36  Rs 3,32,86,30,742 L71/189 | costs  Rs 2,15,31,792 | nobig Rs 6,28,51,115 | +20 -8
+morning15  leader_only       | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 94,15,260 | last18  Rs 1,92,52,601 L48/119 | live  Rs 3,55,889 L28/58 | all36  Rs 1,85,93,42,420 L97/225 | costs  Rs 2,06,17,633 | nobig Rs 3,50,41,388 | +18 -8
+morning45  leader_only       | after 45 min: sideways morning (index back within 30 % of its range from the open)   | days 11 (4/7/4) | first18    Rs 70,68,276 | last18  Rs 1,42,56,867 L46/113 | live  Rs 3,26,402 L28/59 | all36  Rs 1,03,01,58,296 L99/229 | costs  Rs 1,85,88,014 | nobig Rs 1,95,03,719 | +20 -9
+morning30  no_leader         | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18    Rs 69,96,732 | last18  Rs 2,54,72,107 L39/108 | live  Rs 3,41,966 L25/56 | all36  Rs 1,82,47,52,822 L85/209 | costs  Rs 1,99,68,834 | nobig Rs 3,44,41,126 | +15 -11
+trend_now  leader_only       | any moment after 09:45: sideways (index within 30 % of the day's range from the open | days 21 (12/9/6) | first18    Rs 67,30,035 | last18  Rs 1,72,86,260 L47/118 | live  Rs 3,45,632 L27/57 | all36  Rs 1,19,91,15,474 L104/237 | costs  Rs 1,85,63,202 | nobig Rs 2,48,79,928 | +20 -9
+day        orb+pullback      | Wednesday                                                                            | days  8 (4/4/2) | first18    Rs 66,35,859 | last18  Rs 2,00,95,739 L43/111 | live  Rs 2,92,212 L25/54 | all36  Rs 1,37,00,12,437 L91/222 | costs  Rs 1,96,16,813 | nobig Rs 2,54,74,415 | +21 -4
+day        c20_9s_lead       | big gap, not expiry day                                                              | days 13 (7/6/4) | first18    Rs 66,11,452 | last18  Rs 1,68,80,384 L51/126 | live  Rs 3,56,724 L30/64 | all36  Rs 1,14,21,28,563 L111/252 | costs  Rs 1,87,54,736 | nobig Rs 2,16,25,258 | +20 -5
+morning15  leader_only       | after 15 min: trending morning (index sits over 60 % of its range away from the open | days 14 (8/6/4) | first18    Rs 63,94,059 | last18  Rs 1,92,52,601 L48/119 | live  Rs 3,55,889 L28/58 | all36  Rs 1,26,24,28,935 L99/226 | costs  Rs 1,92,77,692 | nobig Rs 2,98,08,527 | +18 -11
+day        four+p02_clock    | gap up                                                                               | days 13 (7/6/3) | first18    Rs 63,85,105 | last18  Rs 5,77,93,760 L137/327 | live  Rs 4,28,468 L75/158 | all36  Rs 3,77,51,97,039 L235/535 | costs  Rs 1,49,50,589 | nobig Rs 6,00,69,752 | +13 -4
+day        no_leader         | big gap (over 104 pts either way; first-18 median)                                   | days 15 (8/7/4) | first18    Rs 55,16,517 | last18  Rs 1,98,31,131 L42/112 | live  Rs 3,35,625 L28/61 | all36  Rs 1,11,99,66,222 L97/225 | costs  Rs 1,84,94,237 | nobig Rs 2,09,49,771 | +21 -6
+day        orb+pullback      | 4 or more days left                                                                  | days 22 (11/11/6) | first18    Rs 53,35,875 | last18  Rs 1,69,20,895 L37/96 | live  Rs 4,26,713 L20/46 | all36    Rs 92,72,06,981 L79/193 | costs  Rs 1,90,26,686 | nobig Rs 1,73,58,667 | +22 -10
+day        c20_9s_lead       | not expiry day                                                                       | days 29 (15/14/8) | first18    Rs 46,71,981 | last18  Rs 1,99,41,042 L47/120 | live  Rs 4,10,947 L26/59 | all36    Rs 95,37,45,449 L108/245 | costs  Rs 1,83,27,472 | nobig Rs 1,82,73,500 | +16 -13
+day        no_leader         | very big gap (over 143 pts; first-18 top third)                                      | days 10 (5/5/2) | first18    Rs 45,63,681 | last18  Rs 2,07,10,759 L42/112 | live  Rs 3,50,455 L28/61 | all36    Rs 96,76,67,480 L99/229 | costs  Rs 1,83,01,911 | nobig Rs 1,82,24,240 | +14 -5
+morning45  four+p02_clock    | after 45 min: index more than 83 pts from the open (first-18 median)                 | days 16 (8/8/3) | first18    Rs 45,47,366 | last18  Rs 3,04,79,841 L118/277 | live  Rs 2,90,509 L49/102 | all36  Rs 1,42,38,51,710 L214/476 | costs  Rs 1,23,84,929 | nobig Rs 2,31,89,535 | +14 -8
+morning45  four+p02_clock    | after 45 min: trending morning (index sits over 60 % of its range away from the open | days 15 (7/8/3) | first18    Rs 45,47,366 | last18  Rs 3,76,97,431 L127/300 | live  Rs 3,67,829 L58/125 | all36  Rs 1,76,07,54,532 L223/499 | costs  Rs 1,25,35,526 | nobig Rs 2,86,84,888 | +14 -8
+morning45  three_no_breakout | after 45 min: sideways morning (index back within 30 % of its range from the open)   | days 11 (4/7/4) | first18    Rs 44,98,120 | last18  Rs 1,71,50,150 L51/127 | live  Rs 3,14,100 L30/64 | all36    Rs 78,98,23,209 L109/252 | costs  Rs 1,75,82,772 | nobig Rs 1,49,62,088 | +19 -6
+day        orb+pullback      | very big gap (over 143 pts; first-18 top third)                                      | days 10 (5/5/2) | first18    Rs 44,62,365 | last18  Rs 2,18,91,013 L41/109 | live  Rs 2,98,575 L28/60 | all36  Rs 1,00,06,81,624 L93/219 | costs  Rs 1,84,91,723 | nobig Rs 1,91,88,973 | +13 -5
+account    four+p02_clock    | after the account's first trade of the day WON (rest of the day)                     | days 21 (9/12/7) | first18    Rs 44,60,776 | last18 Rs 11,31,65,651 L199/447 | live Rs 13,96,750 L119/254 | all36  Rs 5,17,06,99,972 L311/676 | costs    Rs 97,71,581 | nobig Rs 12,07,42,685 | +14 -13
+morning45  orb+pullback      | after 45 min: sideways morning (index back within 30 % of its range from the open)   | days 11 (4/7/4) | first18    Rs 44,43,000 | last18  Rs 2,23,71,135 L38/103 | live  Rs 4,27,022 L19/45 | all36  Rs 1,02,06,08,034 L92/223 | costs  Rs 1,82,95,096 | nobig Rs 1,91,25,195 | +20 -7
+morning15  four+p02_clock    | after 15 min: trending morning (index sits over 60 % of its range away from the open | days 14 (8/6/4) | first18    Rs 44,19,342 | last18  Rs 6,09,76,394 L131/298 | live  Rs 5,41,324 L81/161 | all36  Rs 2,76,00,04,418 L247/533 | costs  Rs 1,13,98,244 | nobig Rs 6,45,35,807 | +14 -10
+day        no_leader         | big gap, not expiry day                                                              | days 13 (7/6/4) | first18    Rs 42,87,461 | last18  Rs 1,54,35,207 L48/121 | live  Rs 3,35,625 L28/61 | all36    Rs 67,73,69,451 L105/238 | costs  Rs 1,72,77,148 | nobig Rs 1,28,16,097 | +20 -7
+morning15  four+fade3x       | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 42,52,666 | last18  Rs 2,75,29,081 L52/131 | live  Rs 3,14,575 L31/66 | all36  Rs 1,19,76,08,152 L114/260 | costs  Rs 1,85,72,166 | nobig Rs 2,31,04,219 | +14 -3
+morning30  four+fade3x       | after 30 min: move so far continues the gap                                          | days 16 (8/8/4) | first18    Rs 42,52,666 | last18  Rs 1,34,81,966 L53/130 | live  Rs 2,97,525 L31/65 | all36    Rs 58,62,33,392 L115/259 | costs  Rs 1,66,45,497 | nobig Rs 1,13,19,650 | +11 -3
+board      four+fade3x       | any moment: over 55 % of books with a finished trade are in profit (good day for eve | days 25 (13/12/5) | first18    Rs 42,52,666 | last18  Rs 1,46,66,117 L53/131 | live  Rs 3,14,575 L31/66 | all36    Rs 63,81,40,380 L115/260 | costs  Rs 1,68,24,711 | nobig Rs 1,23,15,762 | +11 -3
+morning15  c20_9s_lead       | after 15 min: move so far continues the gap                                          | days 19 (9/10/4) | first18    Rs 42,30,322 | last18  Rs 1,57,13,644 L52/126 | live  Rs 3,43,562 L30/64 | all36    Rs 68,23,66,277 L111/251 | costs  Rs 1,73,01,965 | nobig Rs 1,24,29,142 | +12 -10
+
+SAVED rule1_day_leader_only | leader_only       | not expiry day                                                                       | days 29 (15/14/8) | first18  Rs 1,03,08,666 | last18    Rs 15,17,335 L39/81 | live  Rs 1,66,446 L25/45 | all36    Rs 16,13,65,998 L73/158 | costs  Rs 1,49,01,099 | nobig   Rs 30,63,740 | +18 -16
+   real costs live10 Rs 1,11,798 | deepest fall -54.7 (four -66.5)
+   2026-10-21 repl KIND rule    54.25% L2/3 {'ts_c20_9y': 3} | four   -32.58% (10 trades)
+   2026-10-22 repl KIND rule    -4.35% L1/2 {'ts_c20_9y': 2} | four   -14.85% (5 trades)
+   2026-10-23 repl KIND rule    61.72% L1/4 {'ts_c20_9y': 4} | four    97.57% (8 trades)
+   2026-10-26 repl KIND rule   230.20% L0/4 {'ts_c20_9y': 4} | four   195.37% (10 trades)
+   2026-10-27 repl      rule  1072.74% L1/12 {'apex_edge': 1, 'spot_orb45': 2, 'ts_c20_9y': 9} | four  1061.05% (12 trades)
+   2026-10-28 repl KIND rule    34.81% L3/5 {'ts_c20_9y': 5} | four    20.05% (7 trades)
+   2026-10-29 repl KIND rule    59.67% L1/3 {'ts_c20_9y': 3} | four    47.12% (6 trades)
+   2026-10-30 repl KIND rule    -1.68% L1/1 {'ts_c20_9y': 1} | four    -2.28% (4 trades)
+   2026-11-02 repl KIND rule   -13.53% L1/2 {'ts_c20_9y': 2} | four   -30.71% (8 trades)
+   2026-11-03 repl      rule   -21.61% L3/6 {'ts_c20_9y': 6} | four   -21.62% (6 trades)
+   2026-11-04 repl KIND rule   -28.51% L4/5 {'ts_c20_9y': 5} | four    -8.50% (7 trades)
+   2026-11-05 repl KIND rule    -3.50% L1/1 {'ts_c20_9y': 1} | four     5.95% (4 trades)
+   2026-11-06 repl KIND rule    98.34% L0/3 {'ts_c20_9y': 3} | four    74.61% (6 trades)
+   2026-11-09 repl      rule   -24.83% L9/14 {'ts_c20_9y': 13, 'spot_orb45': 1} | four   -24.81% (14 trades)
+   2026-11-11 repl KIND rule     0.07% L1/3 {'ts_c20_9y': 3} | four    -3.36% (5 trades)
+   2026-11-12 repl KIND rule    -5.34% L2/4 {'ts_c20_9y': 4} | four     6.98% (6 trades)
+   2026-11-13 repl KIND rule   -17.17% L2/4 {'ts_c20_9y': 4} | four   -17.37% (6 trades)
+   2026-11-16 repl KIND rule    -3.63% L1/1 {'ts_c20_9y': 1} | four   -34.72% (3 trades)
+   2026-11-17 repl      rule   347.25% L3/9 {'ts_c20_9y': 8, 'spot_orb45': 1} | four   347.08% (9 trades)
+   2026-11-18 repl KIND rule   -16.41% L3/4 {'ts_c20_9y': 4} | four    16.83% (9 trades)
+   2026-11-19 repl KIND rule    16.96% L0/1 {'ts_c20_9y': 1} | four   111.90% (6 trades)
+   2026-11-20 repl KIND rule    -7.27% L1/1 {'ts_c20_9y': 1} | four    95.17% (5 trades)
+   2026-11-25 repl KIND rule    33.90% L1/5 {'ts_c20_9y': 5} | four    18.37% (9 trades)
+   2026-11-26 repl KIND rule    21.49% L0/3 {'ts_c20_9y': 3} | four    34.92% (6 trades)
+   2026-11-27 repl KIND rule    14.74% L0/1 {'ts_c20_9y': 1} | four    11.87% (9 trades)
+   2026-11-30 live KIND rule     0.00% L0/0 {} | four    11.37% (5 trades)
+   2026-12-02 live KIND rule    -7.99% L1/2 {'ts_c20_9y': 2} | four    12.16% (4 trades)
+   2026-12-03 live KIND rule   -15.80% L2/2 {'ts_c20_9y': 2} | four   -15.81% (2 trades)
+   2026-12-04 live KIND rule    -9.83% L2/4 {'ts_c20_9y': 4} | four    -3.72% (6 trades)
+   2026-12-07 live KIND rule    -3.36% L1/2 {'ts_c20_9y': 2} | four     3.07% (4 trades)
+   2026-12-08 live      rule    80.51% L7/13 {'apex_edge': 3, 'ts_c20_9y': 9, 'spot_orb45': 1} | four    80.52% (13 trades)
+   2026-12-09 live KIND rule   -13.31% L4/5 {'ts_c20_9y': 5} | four    -9.22% (9 trades)
+   2026-12-10 live KIND rule    18.78% L0/2 {'ts_c20_9y': 2} | four   -13.57% (3 trades)
+   2026-12-11 live KIND rule   -13.46% L2/2 {'ts_c20_9y': 2} | four    20.58% (6 trades)
+       2026-12-02 10:19:03 10:35:07 ts_c20_9y PE 25700.0 2.76 % money 152707621
+       2026-12-02 10:55:33 11:19:53 ts_c20_9y PE 25650.0 -10.46 % money 136733221
+       2026-12-03 13:34:28 13:49:29 ts_c20_9y CE 25650.0 -3.52 % money 131924852
+       2026-12-03 14:00:24 14:02:56 ts_c20_9y PE 25750.0 -12.74 % money 115123054
+       2026-12-04 10:24:05 10:26:20 ts_c20_9y CE 25700.0 -12.93 % money 100240186
+       2026-12-04 12:05:14 12:11:39 ts_c20_9y PE 25800.0 5.13 % money 105385368
+       2026-12-04 13:23:35 13:38:36 ts_c20_9y CE 25700.0 2.2 % money 107701487
+       2026-12-04 14:37:41 14:52:56 ts_c20_9y PE 25800.0 -3.62 % money 103803496
+       2026-12-07 10:25:30 10:40:31 ts_c20_9y PE 25800.0 0.35 % money 104171432
+       2026-12-07 11:31:27 11:46:28 ts_c20_9y CE 25750.0 -3.7 % money 100318592
+       2026-12-09 11:59:19 12:10:34 ts_c20_9y CE 25950.0 -6.59 % money 169153368
+       2026-12-09 12:24:52 12:39:24 ts_c20_9y PE 26050.0 -8.25 % money 155200676
+       2026-12-09 12:47:48 13:02:49 ts_c20_9y CE 25950.0 -0.92 % money 153777527
+       2026-12-09 13:15:00 13:36:51 ts_c20_9y PE 26000.0 6.57 % money 163874042
+       2026-12-09 13:50:48 14:06:02 ts_c20_9y PE 26000.0 -4.2 % money 156986850
+       2026-12-10 09:44:04 10:00:49 ts_c20_9y PE 26000.0 11.04 % money 174318138
+       2026-12-10 13:25:30 13:36:23 ts_c20_9y PE 25900.0 6.97 % money 186467990
+       2026-12-11 10:02:21 10:14:53 ts_c20_9y CE 25700.0 -6.26 % money 174804650
+       2026-12-11 14:41:30 14:49:34 ts_c20_9y PE 26000.0 -7.69 % money 161365998
+
+SAVED rule2_day_leader_only | leader_only       | big gap (over 104 pts either way; first-18 median)                                   | days 15 (8/7/4) | first18  Rs 1,01,84,145 | last18    Rs 27,22,942 L50/109 | live  Rs 1,44,515 L30/54 | all36    Rs 28,33,17,365 L94/210 | costs  Rs 1,58,33,846 | nobig   Rs 54,09,103 | +16 -10
+   real costs live10 Rs 89,088 | deepest fall -63.8 (four -66.5)
+   2026-10-21 repl KIND rule    54.25% L2/3 {'ts_c20_9y': 3} | four   -32.58% (10 trades)
+   2026-10-22 repl KIND rule    -4.35% L1/2 {'ts_c20_9y': 2} | four   -14.85% (5 trades)
+   2026-10-23 repl      rule   113.89% L2/8 {'apex_edge': 4, 'ts_c20_9y': 4} | four    97.57% (8 trades)
+   2026-10-26 repl      rule   208.70% L3/10 {'noise_brk': 3, 'apex_edge': 2, 'ts_c20_9y': 4, 'spot_orb45': 1} | four   195.37% (10 trades)
+   2026-10-27 repl      rule  1072.86% L1/12 {'apex_edge': 1, 'spot_orb45': 2, 'ts_c20_9y': 9} | four  1061.05% (12 trades)
+   2026-10-28 repl      rule    20.10% L4/7 {'noise_brk': 3, 'ts_c20_9y': 4} | four    20.05% (7 trades)
+   2026-10-29 repl      rule    47.16% L1/6 {'apex_edge': 3, 'spot_orb45': 1, 'noise_brk': 2} | four    47.12% (6 trades)
+   2026-10-30 repl      rule    -2.30% L3/4 {'ts_c20_9y': 1, 'spot_orb45': 2, 'apex_edge': 1} | four    -2.28% (4 trades)
+   2026-11-02 repl KIND rule   -13.53% L1/2 {'ts_c20_9y': 2} | four   -30.71% (8 trades)
+   2026-11-03 repl KIND rule   -21.62% L3/6 {'ts_c20_9y': 6} | four   -21.62% (6 trades)
+   2026-11-04 repl      rule    -8.53% L5/7 {'noise_brk': 3, 'ts_c20_9y': 3, 'apex_edge': 1} | four    -8.50% (7 trades)
+   2026-11-05 repl KIND rule    -3.50% L1/1 {'ts_c20_9y': 1} | four     5.95% (4 trades)
+   2026-11-06 repl KIND rule    98.33% L0/3 {'ts_c20_9y': 3} | four    74.61% (6 trades)
+   2026-11-09 repl      rule   -24.82% L9/14 {'ts_c20_9y': 13, 'spot_orb45': 1} | four   -24.81% (14 trades)
+   2026-11-11 repl KIND rule     0.06% L1/3 {'ts_c20_9y': 3} | four    -3.36% (5 trades)
+   2026-11-12 repl      rule     7.02% L2/6 {'noise_brk': 2, 'apex_edge': 1, 'ts_c20_9y': 3} | four     6.98% (6 trades)
+   2026-11-13 repl KIND rule   -17.17% L2/4 {'ts_c20_9y': 4} | four   -17.37% (6 trades)
+   2026-11-16 repl      rule   -34.76% L3/3 {'noise_brk': 1, 'ts_c20_9y': 1, 'spot_orb45': 1} | four   -34.72% (3 trades)
+   2026-11-17 repl      rule   347.24% L3/9 {'ts_c20_9y': 8, 'spot_orb45': 1} | four   347.08% (9 trades)
+   2026-11-18 repl      rule    16.85% L4/9 {'apex_edge': 5, 'ts_c20_9y': 3, 'spot_orb45': 1} | four    16.83% (9 trades)
+   2026-11-20 repl KIND rule    -7.27% L1/1 {'ts_c20_9y': 1} | four    95.17% (5 trades)
+   2026-11-23 repl KIND rule    -7.33% L6/10 {'ts_c20_9y': 10} | four    24.09% (12 trades)
+   2026-11-25 repl KIND rule    33.91% L1/5 {'ts_c20_9y': 5} | four    18.37% (9 trades)
+   2026-11-26 repl      rule    34.93% L2/6 {'apex_edge': 4, 'spot_orb45': 1, 'ts_c20_9y': 1} | four    34.92% (6 trades)
+   2026-11-30 live KIND rule     0.00% L0/0 {} | four    11.37% (5 trades)
+   2026-12-02 live KIND rule    -7.99% L1/2 {'ts_c20_9y': 2} | four    12.16% (4 trades)
+   2026-12-03 live KIND rule   -15.81% L2/2 {'ts_c20_9y': 2} | four   -15.81% (2 trades)
+   2026-12-11 live KIND rule   -13.46% L2/2 {'ts_c20_9y': 2} | four    20.58% (6 trades)
+
+SAVED rule3_day_leader_only | leader_only       | big gap, not expiry day                                                              | days 13 (7/6/4) | first18  Rs 1,01,84,145 | last18    Rs 36,44,395 L50/111 | live  Rs 1,44,515 L30/54 | all36    Rs 37,93,78,001 L94/212 | costs  Rs 1,65,67,072 | nobig   Rs 72,40,500 | +16 -9
+   real costs live10 Rs 89,088 | deepest fall -63.8 (four -66.5)
+   2026-10-21 repl KIND rule    54.25% L2/3 {'ts_c20_9y': 3} | four   -32.58% (10 trades)
+   2026-10-22 repl KIND rule    -4.35% L1/2 {'ts_c20_9y': 2} | four   -14.85% (5 trades)
+   2026-10-23 repl      rule   113.89% L2/8 {'apex_edge': 4, 'ts_c20_9y': 4} | four    97.57% (8 trades)
+   2026-10-26 repl      rule   208.70% L3/10 {'noise_brk': 3, 'apex_edge': 2, 'ts_c20_9y': 4, 'spot_orb45': 1} | four   195.37% (10 trades)
+   2026-10-27 repl      rule  1072.86% L1/12 {'apex_edge': 1, 'spot_orb45': 2, 'ts_c20_9y': 9} | four  1061.05% (12 trades)
+   2026-10-28 repl      rule    20.10% L4/7 {'noise_brk': 3, 'ts_c20_9y': 4} | four    20.05% (7 trades)
+   2026-10-29 repl      rule    47.16% L1/6 {'apex_edge': 3, 'spot_orb45': 1, 'noise_brk': 2} | four    47.12% (6 trades)
+   2026-10-30 repl      rule    -2.30% L3/4 {'ts_c20_9y': 1, 'spot_orb45': 2, 'apex_edge': 1} | four    -2.28% (4 trades)
+   2026-11-02 repl KIND rule   -13.53% L1/2 {'ts_c20_9y': 2} | four   -30.71% (8 trades)
+   2026-11-04 repl      rule    -8.53% L5/7 {'noise_brk': 3, 'ts_c20_9y': 3, 'apex_edge': 1} | four    -8.50% (7 trades)
+   2026-11-05 repl KIND rule    -3.50% L1/1 {'ts_c20_9y': 1} | four     5.95% (4 trades)
+   2026-11-06 repl KIND rule    98.33% L0/3 {'ts_c20_9y': 3} | four    74.61% (6 trades)
+   2026-11-09 repl      rule   -24.82% L9/14 {'ts_c20_9y': 13, 'spot_orb45': 1} | four   -24.81% (14 trades)
+   2026-11-11 repl KIND rule     0.06% L1/3 {'ts_c20_9y': 3} | four    -3.36% (5 trades)
+   2026-11-12 repl      rule     7.02% L2/6 {'noise_brk': 2, 'apex_edge': 1, 'ts_c20_9y': 3} | four     6.98% (6 trades)
+   2026-11-13 repl KIND rule   -17.17% L2/4 {'ts_c20_9y': 4} | four   -17.37% (6 trades)
+   2026-11-16 repl      rule   -34.76% L3/3 {'noise_brk': 1, 'ts_c20_9y': 1, 'spot_orb45': 1} | four   -34.72% (3 trades)
+   2026-11-17 repl      rule   347.24% L3/9 {'ts_c20_9y': 8, 'spot_orb45': 1} | four   347.08% (9 trades)
+   2026-11-18 repl      rule    16.85% L4/9 {'apex_edge': 5, 'ts_c20_9y': 3, 'spot_orb45': 1} | four    16.83% (9 trades)
+   2026-11-20 repl KIND rule    -7.27% L1/1 {'ts_c20_9y': 1} | four    95.17% (5 trades)
+   2026-11-25 repl KIND rule    33.90% L1/5 {'ts_c20_9y': 5} | four    18.37% (9 trades)
+   2026-11-26 repl      rule    34.93% L2/6 {'apex_edge': 4, 'spot_orb45': 1, 'ts_c20_9y': 1} | four    34.92% (6 trades)
+   2026-11-30 live KIND rule     0.00% L0/0 {} | four    11.37% (5 trades)
+   2026-12-02 live KIND rule    -7.99% L1/2 {'ts_c20_9y': 2} | four    12.16% (4 trades)
+   2026-12-03 live KIND rule   -15.81% L2/2 {'ts_c20_9y': 2} | four   -15.81% (2 trades)
+   2026-12-11 live KIND rule   -13.46% L2/2 {'ts_c20_9y': 2} | four    20.58% (6 trades)
+
+SAVED rule4_morning30_orb_pullback | orb+pullback      | after 30 min: index more than 76 pts from the open (first-18 median)                 | days 17 (8/9/5) | first18  Rs 1,01,43,067 | last18  Rs 3,20,25,531 L35/99 | live  Rs 3,67,693 L22/49 | all36  Rs 3,32,86,30,742 L71/189 | costs  Rs 2,15,31,792 | nobig Rs 6,28,51,115 | +20 -8
+   real costs live10 Rs 2,26,666 | deepest fall -53.2 (four -66.5)
+   2026-10-21 repl KIND rule   -14.53% L4/6 {'noise_brk': 1, 'apex_edge': 4, 'spot_orb45': 1} | four   -32.58% (10 trades)
+   2026-10-22 repl      rule   -17.78% L4/5 {'noise_brk': 1, 'apex_edge': 2, 'spot_orb45': 1, 'ts_c20_9y': 1} | four   -14.85% (5 trades)
+   2026-10-23 repl      rule   113.25% L2/8 {'apex_edge': 4, 'ts_c20_9y': 4} | four    97.57% (8 trades)
+   2026-10-26 repl      rule   203.94% L3/10 {'noise_brk': 3, 'apex_edge': 2, 'ts_c20_9y': 4, 'spot_orb45': 1} | four   195.37% (10 trades)
+   2026-10-27 repl      rule  1067.71% L1/12 {'apex_edge': 1, 'spot_orb45': 2, 'ts_c20_9y': 9} | four  1061.05% (12 trades)
+   2026-10-29 repl      rule    47.13% L1/6 {'apex_edge': 3, 'spot_orb45': 1, 'noise_brk': 2} | four    47.12% (6 trades)
+   2026-10-30 repl      rule    -2.31% L3/4 {'ts_c20_9y': 1, 'spot_orb45': 2, 'apex_edge': 1} | four    -2.28% (4 trades)
+   2026-11-02 repl KIND rule   -11.77% L2/4 {'noise_brk': 1, 'spot_orb45': 2, 'apex_edge': 1} | four   -30.71% (8 trades)
+   2026-11-03 repl KIND rule    12.71% L0/2 {'ts_c20_9y': 1, 'spot_orb45': 1} | four   -21.62% (6 trades)
+   2026-11-04 repl KIND rule    12.41% L2/3 {'noise_brk': 2, 'apex_edge': 1} | four    -8.50% (7 trades)
+   2026-11-05 repl      rule     5.96% L2/4 {'apex_edge': 1, 'noise_brk': 1, 'ts_c20_9y': 1, 'spot_orb45': 1} | four     5.95% (4 trades)
+   2026-11-06 repl KIND rule    32.40% L0/2 {'spot_orb45': 1, 'apex_edge': 1} | four    74.61% (6 trades)
+   2026-11-09 repl KIND rule    -0.97% L1/3 {'ts_c20_9y': 2, 'spot_orb45': 1} | four   -24.81% (14 trades)
+   2026-11-11 repl KIND rule    16.28% L1/3 {'noise_brk': 1, 'apex_edge': 1, 'spot_orb45': 1} | four    -3.36% (5 trades)
+   2026-11-12 repl KIND rule    13.51% L0/2 {'noise_brk': 1, 'apex_edge': 1} | four     6.98% (6 trades)
+   2026-11-16 repl      rule   -34.76% L3/3 {'noise_brk': 1, 'ts_c20_9y': 1, 'spot_orb45': 1} | four   -34.72% (3 trades)
+   2026-11-17 repl      rule   347.28% L3/9 {'ts_c20_9y': 8, 'spot_orb45': 1} | four   347.08% (9 trades)
+   2026-11-18 repl      rule    16.85% L4/9 {'apex_edge': 5, 'ts_c20_9y': 3, 'spot_orb45': 1} | four    16.83% (9 trades)
+   2026-11-19 repl      rule   111.91% L1/6 {'apex_edge': 2, 'spot_orb45': 1, 'ts_c20_9y': 1, 'noise_brk': 2} | four   111.90% (6 trades)
+   2026-11-20 repl KIND rule    79.40% L0/3 {'apex_edge': 2, 'spot_orb45': 1} | four    95.17% (5 trades)
+   2026-11-23 repl KIND rule   117.01% L0/5 {'ts_c20_9y': 2, 'apex_edge': 2, 'spot_orb45': 1} | four    24.09% (12 trades)
+   2026-11-25 repl KIND rule    41.84% L1/4 {'noise_brk': 1, 'spot_orb45': 2, 'apex_edge': 1} | four    18.37% (9 trades)
+   2026-11-26 repl KIND rule    26.71% L2/5 {'apex_edge': 4, 'spot_orb45': 1} | four    34.92% (6 trades)
+   2026-11-30 live KIND rule    20.20% L0/2 {'noise_brk': 1, 'spot_orb45': 1} | four    11.37% (5 trades)
+   2026-12-02 live KIND rule    10.10% L0/1 {'noise_brk': 1} | four    12.16% (4 trades)
+   2026-12-07 live KIND rule     6.65% L1/2 {'apex_edge': 1, 'spot_orb45': 1} | four     3.07% (4 trades)
+   2026-12-09 live KIND rule    16.24% L0/3 {'noise_brk': 2, 'spot_orb45': 1} | four    -9.22% (9 trades)
+   2026-12-11 live KIND rule    18.87% L1/4 {'apex_edge': 3, 'spot_orb45': 1} | four    20.58% (6 trades)
+       2026-11-30 None None noise_brk CE 25800.0 11.36 % money 979201127
+       2026-11-30 11:20:16 12:14:33 spot_orb45 CE 25800.0 7.94 % money 1056910122
+       2026-12-02 09:21:01 10:17:57 noise_brk PE 25750.0 10.1 % money 1785916637
+       2026-12-07 09:25:05 09:46:44 apex_edge CE 25650.0 19.62 % money 1731841362
+       2026-12-07 10:16:51 10:19:14 spot_orb45 PE 25800.0 -10.84 % money 1544038315
+       2026-12-09 09:21:00 09:32:28 noise_brk CE 25950.0 3.29 % money 2878974262
+       2026-12-09 09:36:00 09:53:57 noise_brk CE 26000.0 9.31 % money 3146863360
+       2026-12-09 10:33:24 10:45:41 spot_orb45 PE 26000.0 2.96 % money 3239859237
+       2026-12-11 10:14:46 10:24:55 apex_edge CE 25700.0 -10.24 % money 2513565845
+       2026-12-11 10:58:26 11:28:26 apex_edge PE 25750.0 7.27 % money 2696224506
+       2026-12-11 12:20:20 12:36:54 spot_orb45 CE 25750.0 15.85 % money 3123573623
+       2026-12-11 14:30:37 15:00:00 apex_edge CE 25900.0 6.56 % money 3328630742
+
+SAVED rule5_morning15_leader_only | leader_only       | after 15 min: index more than 58 pts from the open (first-18 median)                 | days 14 (8/6/4) | first18    Rs 94,15,260 | last18  Rs 1,92,52,601 L48/119 | live  Rs 3,55,889 L28/58 | all36  Rs 1,85,93,42,420 L97/225 | costs  Rs 2,06,17,633 | nobig Rs 3,50,41,388 | +18 -8
+   real costs live10 Rs 2,02,009 | deepest fall -57.6 (four -66.5)
+   2026-10-21 repl KIND rule    54.48% L2/4 {'noise_brk': 1, 'ts_c20_9y': 3} | four   -32.58% (10 trades)
+   2026-10-22 repl      rule   -16.10% L4/5 {'noise_brk': 1, 'apex_edge': 2, 'spot_orb45': 1, 'ts_c20_9y': 1} | four   -14.85% (5 trades)
+   2026-10-23 repl      rule   114.33% L2/8 {'apex_edge': 4, 'ts_c20_9y': 4} | four    97.57% (8 trades)
+   2026-10-26 repl      rule   206.45% L3/10 {'noise_brk': 3, 'apex_edge': 2, 'ts_c20_9y': 4, 'spot_orb45': 1} | four   195.37% (10 trades)
+   2026-10-27 repl      rule  1072.79% L1/12 {'apex_edge': 1, 'spot_orb45': 2, 'ts_c20_9y': 9} | four  1061.05% (12 trades)
+   2026-10-28 repl      rule    20.09% L4/7 {'noise_brk': 3, 'ts_c20_9y': 4} | four    20.05% (7 trades)
+   2026-10-29 repl KIND rule    59.68% L1/3 {'ts_c20_9y': 3} | four    47.12% (6 trades)
+   2026-11-02 repl KIND rule    -0.59% L1/3 {'noise_brk': 1, 'ts_c20_9y': 2} | four   -30.71% (8 trades)
+   2026-11-03 repl KIND rule   -21.62% L3/6 {'ts_c20_9y': 6} | four   -21.62% (6 trades)
+   2026-11-04 repl KIND rule   -28.56% L5/6 {'noise_brk': 1, 'ts_c20_9y': 5} | four    -8.50% (7 trades)
+   2026-11-06 repl KIND rule    98.31% L0/3 {'ts_c20_9y': 3} | four    74.61% (6 trades)
+   2026-11-09 repl KIND rule   -28.97% L9/13 {'ts_c20_9y': 13} | four   -24.81% (14 trades)
+   2026-11-11 repl      rule    -3.33% L2/5 {'noise_brk': 1, 'apex_edge': 1, 'ts_c20_9y': 3} | four    -3.36% (5 trades)
+   2026-11-12 repl KIND rule    16.25% L1/4 {'noise_brk': 1, 'ts_c20_9y': 3} | four     6.98% (6 trades)
+   2026-11-13 repl      rule   -17.39% L3/6 {'noise_brk': 1, 'ts_c20_9y': 3, 'apex_edge': 1, 'spot_orb45': 1} | four   -17.37% (6 trades)
+   2026-11-16 repl      rule   -34.76% L3/3 {'noise_brk': 1, 'ts_c20_9y': 1, 'spot_orb45': 1} | four   -34.72% (3 trades)
+   2026-11-17 repl      rule   347.24% L3/9 {'ts_c20_9y': 8, 'spot_orb45': 1} | four   347.08% (9 trades)
+   2026-11-18 repl      rule    16.85% L4/9 {'apex_edge': 5, 'ts_c20_9y': 3, 'spot_orb45': 1} | four    16.83% (9 trades)
+   2026-11-19 repl      rule   111.91% L1/6 {'apex_edge': 2, 'spot_orb45': 1, 'ts_c20_9y': 1, 'noise_brk': 2} | four   111.90% (6 trades)
+   2026-11-20 repl      rule    95.19% L1/5 {'apex_edge': 2, 'spot_orb45': 1, 'noise_brk': 1, 'ts_c20_9y': 1} | four    95.17% (5 trades)
+   2026-11-23 repl KIND rule    11.08% L6/11 {'ts_c20_9y': 10, 'apex_edge': 1} | four    24.09% (12 trades)
+   2026-11-25 repl KIND rule    47.16% L1/6 {'noise_brk': 1, 'ts_c20_9y': 5} | four    18.37% (9 trades)
+   2026-11-26 repl      rule    34.93% L2/6 {'apex_edge': 4, 'spot_orb45': 1, 'ts_c20_9y': 1} | four    34.92% (6 trades)
+   2026-11-30 live KIND rule    11.36% L0/1 {'noise_brk': 1} | four    11.37% (5 trades)
+   2026-12-01 live KIND rule    67.35% L6/12 {'ts_c20_9y': 12} | four    53.47% (13 trades)
+   2026-12-02 live KIND rule     1.31% L1/3 {'noise_brk': 1, 'ts_c20_9y': 2} | four    12.16% (4 trades)
+   2026-12-10 live KIND rule    18.78% L0/2 {'ts_c20_9y': 2} | four   -13.57% (3 trades)
+done 4 s

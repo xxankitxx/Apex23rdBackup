@@ -1,0 +1,42 @@
+{('5 lag strike', 'two in'): 10}
+real 122 rebuilt 132 same trade within 5 s 61 | avg real 0.24 rebuilt 1.24
+                                       size  mean         sum  <lambda_0>
+l30   idea          setting     side                                     
+False 2 room        0.75        False    29 -0.81  -23.620001          18
+                    1.0         False    30 -0.11   -3.310000          17
+                    1.25        False    31  1.13   34.950001          17
+      3 not at high 1.0         False    31  1.13   34.950001          17
+                    2.0         False    31  0.96   29.809999          17
+                    4.0         False    21  1.28   26.950001          10
+      5 lag strike  lag         False    29  0.36   10.310000          14
+                    nearest     False    28  0.72   20.080000          16
+                    two in      False    28  1.84   51.480000          13
+      6 two         room1+high2 False    30 -0.28   -8.460000          17
+      7 ask again   high 10m    False    30  1.20   36.070000          16
+                                True      1 -1.12   -1.120000           1
+                    high 2m     False    30  1.20   36.070000          16
+                                True      1 -1.12   -1.120000           1
+                    high 5m     False    30  1.20   36.070000          16
+                                True      1 -1.12   -1.120000           1
+      base                      False    31  1.13   34.950001          17
+True  2 room        0.75        False    87  0.91   79.309998          55
+                    1.0         False   100  1.36  135.770004          63
+                    1.25        False   101  1.27  128.270004          63
+      3 not at high 1.0         False   101  1.27  128.270004          63
+                    2.0         False    97  1.60  154.979996          60
+                    4.0         False    90  2.74  246.830002          52
+      5 lag strike  lag         False   100  1.10  110.209999          64
+                    nearest     False   100 -0.38  -38.029999          66
+                    two in      False   101  1.00  101.349998          63
+      6 two         room1+high2 False    96  1.73  166.289993          59
+      7 ask again   high 10m    False    96  1.65  158.380005          59
+                                True      5 -0.38   -1.880000           4
+                    high 2m     False    96  1.65  158.380005          59
+                                True      5 -0.38   -1.880000           4
+                    high 5m     False    96  1.65  158.380005          59
+                                True      5 -0.38   -1.880000           4
+      base                      False   101  1.27  128.270004          63
+
+real	2m12.525s
+user	0m0.078s
+sys	0m0.249s

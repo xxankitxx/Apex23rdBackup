@@ -1,0 +1,8 @@
+interpreter D:\ApexOptions\.venv numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py
+..........E                                                              [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\c156099006274f18a6a1bc453851e0cf\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\c156099006274f18a6a1bc453851e0cf\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_live_path_15nov.py::test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid
+10 passed, 1 error in 16.34s

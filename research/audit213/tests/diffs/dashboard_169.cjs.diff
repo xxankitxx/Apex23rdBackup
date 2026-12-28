@@ -1,0 +1,60 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/dashboard_169.cjs
++++ now:tests/dashboard_169.cjs
+@@ -31,4 +31,5 @@
+ function model(isObserver=false){
+   const w={evidenceObserver:isObserver},factor={quality:1,value:85,detail:'known input',pending:false};
++  new Function('window',source('insight-extremes.js'))(w);
+   w.ApexStocks=()=>factor;
+   w.ApexLevels=(_s,rr)=>({structure:factor,anchor:{...factor,
+@@ -172,5 +173,5 @@
+     {book:'trial_summit',instance:'trial_summit',state:'for',rr:'CE',strike:25000}]};
+   w.ApexPeers.show(s);assert.equal(peer.dataset.state,'complete');
+-  for(const label of ['1','In favour · 1','Against · 1','Neutral · 2','pending','4/4'])assert(peer.innerHTML.includes(label));
++  for(const label of ['1','In favour · 1','Against · 1','Neutral · 2','pending','4 of 4 other books read'])assert(peer.innerHTML.includes(label));
+   assert(!peer.innerHTML.includes('trial_summit'));
+   const members=[pos.src,...expected].map(book=>({book}));
+@@ -182,12 +183,12 @@
+   assert.equal(w.ApexPeers.flatStatus(s),null);
+   show({expected:undefined});
+-  assert.equal(peer.dataset.state,'complete');assert.match(peer.innerHTML,/4\/4 matched to roster/);
++  assert.equal(peer.dataset.state,'complete');assert.match(peer.innerHTML,/4 of 4 other books read · list not confirmed/);
+   assert(!peer.innerHTML.includes('trial_summit'));
+   show({expected:undefined,rows:a.rows.slice(1)});
+-  assert.match(peer.innerHTML,/3\/4 matched to roster.*Unavailable · 1.*Opening range/);
++  assert.match(peer.innerHTML,/3 of 4 other books read · list not confirmed.*Unavailable · 1.*Opening range/);
+   show({expected:undefined},{members:undefined});
+   assert.equal(peer.dataset.state,'unavailable');
+   show({expected:expected.slice(1)});
+-  assert.match(peer.innerHTML,/3\/4 verified.*Unavailable · 1.*Opening range/);
++  assert.match(peer.innerHTML,/3 of 4 other books read.*Unavailable · 1.*Opening range/);
+   for(const change of [{instance:'trial_entry'},{pending:true},{strike:25050.5}]){
+     show({rows:[{...a.rows[0],...change},...a.rows.slice(1)]});
+@@ -205,6 +206,6 @@
+   assert.match(peer.innerHTML,/Unavailable · 1.*Breakout/);
+   w.ApexPeers.show({...s,pos:{...pos,t_in:103}});assert.equal(peer.dataset.state,'unavailable');
+-  w.ApexPeers.show({...s,pos:null});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Conductor books · no trade on</span>');   // docs/194 rows 35, 105, 177: one line, not an empty place
+-  w.ApexPeers.show({...s,champion:'trial_entry'});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Conductor books · not compared now</span>');
++  w.ApexPeers.show({...s,pos:null});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Live books · no trade on</span>');   // docs/194 rows 35, 105, 177: one line, not an empty place
++  w.ApexPeers.show({...s,champion:'trial_entry'});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Live books · not compared now</span>');
+ });
+ test('a prior wider book view or desk card cannot survive a close, resize or re-entry',()=>{
+@@ -260,5 +261,5 @@
+   dom.get('heldcard').querySelectorAll=()=>cells;
+   w.DashboardHealth.report(s,f);
+-  assert.match(status.textContent,/Peers complete/);
++  assert.match(status.textContent,/other books compared/);
+   assert.match(dom.get('proofBody').textContent,/six numeric 1\/1/);
+   w.DashboardHealth.receive('171.1',{day:'2026-12-23',at:99,analysis:{counts:{expected:3,n:2,paused:1}}},'', 'running');
+@@ -275,9 +276,9 @@
+   }
+   peerParts[5].hidden=true;dom.events.proofDetailstoggle();
+-  assert.doesNotMatch(status.textContent,/Peers complete/);
++  assert.doesNotMatch(status.textContent,/other books compared/);assert.match(status.textContent,/other books not compared/);
+   peerParts[5].hidden=false;w.ApexPeers.matches=()=>false;dom.events.proofDetailstoggle();
+-  assert.doesNotMatch(status.textContent,/Peers complete/);
++  assert.doesNotMatch(status.textContent,/other books compared/);assert.match(status.textContent,/other books not compared/);
+   w.ApexPeers.matches=()=>true;dom.events.proofDetailstoggle();
+-  assert.match(status.textContent,/Peers complete/);
++  assert.match(status.textContent,/other books compared/);
+   dom.get('held 2 span').hidden=true;dom.events.proofDetailstoggle();
+   assert.match(status.textContent,/held changes unavailable/);

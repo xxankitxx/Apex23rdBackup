@@ -1,0 +1,106 @@
+== L30 236
+all FO                                         {'days': 30, 'losing_days': 17, 'trades': 236, 'lost': 145, 'avg': np.float64(0.07), 'mid': np.float64(-1.1), 'avg_without_best2': np.float64(-0.35), 'day_avg': np.float64(-0.45)} gross 0.38
+m2.0_s0.4 episodes 34 of which also in FO 32
+  FO trade in same episode                     {'days': 19, 'losing_days': 12, 'trades': 32, 'lost': 21, 'avg': np.float64(-0.23), 'mid': np.float64(-2.65), 'avg_without_best2': np.float64(-2.44), 'day_avg': np.float64(-1.04)} gross -0.08
+m2.0_s0.5 episodes 23 of which also in FO 22
+  FO trade in same episode                     {'days': 15, 'losing_days': 8, 'trades': 22, 'lost': 13, 'avg': np.float64(1.71), 'mid': np.float64(-1.17), 'avg_without_best2': np.float64(-1.41), 'day_avg': np.float64(1.79)} gross 1.99
+m2.0_s0.5_novol episodes 57 of which also in FO 50
+  FO trade in same episode                     {'days': 25, 'losing_days': 18, 'trades': 50, 'lost': 33, 'avg': np.float64(-0.7), 'mid': np.float64(-2.65), 'avg_without_best2': np.float64(-2.24), 'day_avg': np.float64(-1.99)} gross -0.52
+q_S        (-0.01, 0.1]  (0.1, 0.2]  (0.2, 0.3]  (0.3, 0.4]  (0.4, 0.5]  (0.5, 0.6]  (0.6, 1.0]
+gate                                                                                           
+block                57          37          30          19          14           8           9
+ok                    7           2           6           5           3           9           7
+other way            12           2           3           1           2           1           2
+q_S_novol  (-0.01, 0.1]  (0.1, 0.2]  (0.2, 0.3]  (0.3, 0.4]  (0.4, 0.5]  (0.5, 0.6]  (0.6, 0.8]  (0.8, 1.0]
+gate                                                                                                       
+block                 0           1           6          19          18          29          64          37
+ok                    1           0           2           2           0           5          17          12
+other way             0           1           1           1           5           2           8           5
+ok, not in S4                                  {'days': 14, 'losing_days': 11, 'trades': 16, 'lost': 13, 'avg': np.float64(-4.19), 'mid': np.float64(-3.62), 'avg_without_best2': np.float64(-5.12), 'day_avg': np.float64(-4.71)} gross -3.84
+   S 0-0.2                                     {'days': 7, 'losing_days': 6, 'trades': 9, 'lost': 8, 'avg': np.float64(-3.96), 'mid': np.float64(-4.03), 'avg_without_best2': np.float64(-5.46), 'day_avg': np.float64(-4.95)} gross -3.44
+   S 0.2-0.3                                   {'days': 4, 'losing_days': 4, 'trades': 4, 'lost': 4, 'avg': np.float64(-6.65), 'mid': np.float64(-4.12), 'avg_without_best2': np.float64(-12.22), 'day_avg': np.float64(-6.65)} gross -6.63
+   S 0.3-0.4                                   {'days': 3, 'losing_days': 1, 'trades': 3, 'lost': 1, 'avg': np.float64(-1.59), 'mid': np.float64(0.01), 'avg_without_best2': np.float64(-6.41), 'day_avg': np.float64(-1.59)} gross -1.32
+   S 0.4-1.01                                  {'trades': 0} gross 0.00
+   S_novol 0-0.4                               {'days': 4, 'losing_days': 3, 'trades': 4, 'lost': 3, 'avg': np.float64(-2.65), 'mid': np.float64(-3.41), 'avg_without_best2': np.float64(-6.46), 'day_avg': np.float64(-2.65)} gross -1.78
+   S_novol 0.4-0.6                             {'days': 3, 'losing_days': 1, 'trades': 3, 'lost': 1, 'avg': np.float64(-2.5), 'mid': np.float64(0.01), 'avg_without_best2': np.float64(-9.13), 'day_avg': np.float64(-2.49)} gross -2.09
+   S_novol 0.6-0.8                             {'days': 6, 'losing_days': 6, 'trades': 7, 'lost': 7, 'avg': np.float64(-5.5), 'mid': np.float64(-4.03), 'avg_without_best2': np.float64(-7.26), 'day_avg': np.float64(-6.39)} gross -5.56
+   S_novol 0.8-1.01                            {'days': 2, 'losing_days': 2, 'trades': 2, 'lost': 2, 'avg': np.float64(-5.25), 'mid': np.float64(-5.25), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(-5.25)} gross -4.57
+block, not in S4                               {'days': 29, 'losing_days': 13, 'trades': 165, 'lost': 96, 'avg': np.float64(0.54), 'mid': np.float64(-0.49), 'avg_without_best2': np.float64(0.02), 'day_avg': np.float64(2.08)} gross 0.90
+   S 0-0.2                                     {'days': 24, 'losing_days': 12, 'trades': 91, 'lost': 53, 'avg': np.float64(0.89), 'mid': np.float64(-0.61), 'avg_without_best2': np.float64(-0.06), 'day_avg': np.float64(2.6)} gross 1.19
+   S 0.2-0.3                                   {'days': 15, 'losing_days': 8, 'trades': 25, 'lost': 15, 'avg': np.float64(0.02), 'mid': np.float64(-1.54), 'avg_without_best2': np.float64(-1.6), 'day_avg': np.float64(0.09)} gross 0.38
+   S 0.3-0.4                                   {'days': 13, 'losing_days': 7, 'trades': 22, 'lost': 12, 'avg': np.float64(0.05), 'mid': np.float64(-0.22), 'avg_without_best2': np.float64(-1.27), 'day_avg': np.float64(0.03)} gross 0.28
+   S 0.4-1.01                                  {'days': 17, 'losing_days': 9, 'trades': 27, 'lost': 16, 'avg': np.float64(0.24), 'mid': np.float64(-0.47), 'avg_without_best2': np.float64(-1.07), 'day_avg': np.float64(0.38)} gross 0.89
+   S_novol 0-0.4                               {'days': 13, 'losing_days': 7, 'trades': 22, 'lost': 13, 'avg': np.float64(-0.76), 'mid': np.float64(-1.28), 'avg_without_best2': np.float64(-1.84), 'day_avg': np.float64(-1.37)} gross -0.61
+   S_novol 0.4-0.6                             {'days': 21, 'losing_days': 10, 'trades': 45, 'lost': 27, 'avg': np.float64(2.01), 'mid': np.float64(-0.48), 'avg_without_best2': np.float64(0.1), 'day_avg': np.float64(3.99)} gross 2.34
+   S_novol 0.6-0.8                             {'days': 22, 'losing_days': 12, 'trades': 61, 'lost': 36, 'avg': np.float64(-0.13), 'mid': np.float64(-0.47), 'avg_without_best2': np.float64(-0.96), 'day_avg': np.float64(-0.05)} gross 0.36
+   S_novol 0.8-1.01                            {'days': 19, 'losing_days': 10, 'trades': 37, 'lost': 20, 'avg': np.float64(0.63), 'mid': np.float64(-0.48), 'avg_without_best2': np.float64(-0.52), 'day_avg': np.float64(1.06)} gross 0.92
+other way, not in S4                           {'days': 12, 'losing_days': 7, 'trades': 23, 'lost': 15, 'avg': np.float64(0.05), 'mid': np.float64(-2.04), 'avg_without_best2': np.float64(-1.87), 'day_avg': np.float64(-0.21)} gross 0.28
+   S 0-0.2                                     {'days': 10, 'losing_days': 7, 'trades': 14, 'lost': 11, 'avg': np.float64(-0.78), 'mid': np.float64(-2.55), 'avg_without_best2': np.float64(-3.86), 'day_avg': np.float64(-1.32)} gross -0.40
+   S 0.2-0.3                                   {'days': 2, 'losing_days': 2, 'trades': 2, 'lost': 2, 'avg': np.float64(-3.33), 'mid': np.float64(-3.33), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(-3.33)} gross -3.65
+   S 0.3-0.4                                   {'days': 2, 'losing_days': 0, 'trades': 2, 'lost': 0, 'avg': np.float64(1.6), 'mid': np.float64(1.6), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(1.6)} gross 1.97
+   S 0.4-1.01                                  {'days': 3, 'losing_days': 1, 'trades': 5, 'lost': 2, 'avg': np.float64(3.08), 'mid': np.float64(0.27), 'avg_without_best2': np.float64(-4.96), 'day_avg': np.float64(5.04)} gross 3.07
+   S_novol 0-0.4                               {'days': 2, 'losing_days': 1, 'trades': 2, 'lost': 1, 'avg': np.float64(-3.2), 'mid': np.float64(-3.2), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(-3.2)} gross -3.14
+   S_novol 0.4-0.6                             {'days': 6, 'losing_days': 6, 'trades': 8, 'lost': 8, 'avg': np.float64(-3.3), 'mid': np.float64(-2.55), 'avg_without_best2': np.float64(-3.91), 'day_avg': np.float64(-4.35)} gross -2.95
+   S_novol 0.6-0.8                             {'days': 5, 'losing_days': 1, 'trades': 8, 'lost': 3, 'avg': np.float64(5.27), 'mid': np.float64(1.6), 'avg_without_best2': np.float64(0.29), 'day_avg': np.float64(8.05)} gross 5.63
+   S_novol 0.8-1.01                            {'days': 3, 'losing_days': 2, 'trades': 5, 'lost': 3, 'avg': np.float64(-1.66), 'mid': np.float64(-2.58), 'avg_without_best2': np.float64(-6.91), 'day_avg': np.float64(-2.86)} gross -1.74
+regimes blocked
+  BREAKOUT                                     {'days': 10, 'losing_days': 3, 'trades': 16, 'lost': 6, 'avg': np.float64(5.86), 'mid': np.float64(2.37), 'avg_without_best2': np.float64(2.13), 'day_avg': np.float64(9.85)} gross 6.04
+  COMPRESSION                                  {'days': 18, 'losing_days': 9, 'trades': 37, 'lost': 21, 'avg': np.float64(1.57), 'mid': np.float64(-1.04), 'avg_without_best2': np.float64(-0.65), 'day_avg': np.float64(2.92)} gross 1.95
+  DIRECTIONAL                                  {'days': 24, 'losing_days': 20, 'trades': 46, 'lost': 35, 'avg': np.float64(-2.79), 'mid': np.float64(-2.68), 'avg_without_best2': np.float64(-3.66), 'day_avg': np.float64(-5.38)} gross -2.49
+  EXHAUSTION                                   {'days': 10, 'losing_days': 6, 'trades': 14, 'lost': 9, 'avg': np.float64(1.28), 'mid': np.float64(-0.48), 'avg_without_best2': np.float64(-1.44), 'day_avg': np.float64(1.8)} gross 1.40
+  RANGE                                        {'days': 27, 'losing_days': 17, 'trades': 70, 'lost': 42, 'avg': np.float64(-0.68), 'mid': np.float64(-0.91), 'avg_without_best2': np.float64(-1.31), 'day_avg': np.float64(-1.6)} gross -0.32
+  UNCERTAIN                                    {'days': 21, 'losing_days': 12, 'trades': 37, 'lost': 21, 'avg': np.float64(1.1), 'mid': np.float64(-0.4), 'avg_without_best2': np.float64(-0.02), 'day_avg': np.float64(2.04)} gross 1.51
+  WARMING                                      {'days': 13, 'losing_days': 10, 'trades': 16, 'lost': 11, 'avg': np.float64(-1.18), 'mid': np.float64(-1.42), 'avg_without_best2': np.float64(-2.91), 'day_avg': np.float64(-1.45)} gross -1.02
+== E16 199
+all FO                                         {'days': 15, 'losing_days': 10, 'trades': 199, 'lost': 118, 'avg': np.float64(-0.45), 'mid': np.float64(-1.94), 'avg_without_best2': np.float64(-0.8), 'day_avg': np.float64(-2.93)} gross -0.08
+m2.0_s0.4 episodes 24 of which also in FO 21
+  FO trade in same episode                     {'days': 11, 'losing_days': 7, 'trades': 21, 'lost': 10, 'avg': np.float64(1.34), 'mid': np.float64(0.48), 'avg_without_best2': np.float64(-1.08), 'day_avg': np.float64(2.78)} gross 1.13
+m2.0_s0.5 episodes 21 of which also in FO 19
+  FO trade in same episode                     {'days': 10, 'losing_days': 6, 'trades': 19, 'lost': 9, 'avg': np.float64(1.73), 'mid': np.float64(0.48), 'avg_without_best2': np.float64(-0.93), 'day_avg': np.float64(3.51)} gross 1.47
+m2.0_s0.5_novol episodes 41 of which also in FO 35
+  FO trade in same episode                     {'days': 12, 'losing_days': 8, 'trades': 35, 'lost': 19, 'avg': np.float64(0.17), 'mid': np.float64(-1.94), 'avg_without_best2': np.float64(-1.3), 'day_avg': np.float64(0.63)} gross 0.14
+q_S        (-0.01, 0.1]  (0.1, 0.2]  (0.2, 0.3]  (0.3, 0.4]  (0.4, 0.5]  (0.5, 0.6]  (0.6, 1.0]
+gate                                                                                           
+block                55          29          32          14           7           6          12
+ok                    2           5           5           3           3           3           6
+other way             4           2           2           3           5           1           0
+q_S_novol  (-0.01, 0.1]  (0.1, 0.2]  (0.2, 0.3]  (0.3, 0.4]  (0.4, 0.5]  (0.5, 0.6]  (0.6, 0.8]  (0.8, 1.0]
+gate                                                                                                       
+block                 3           4           9          15          19          16          52          37
+ok                    0           0           0           3           0           2           9          13
+other way             0           0           0           1           4           1           7           4
+ok, not in S4                                  {'days': 6, 'losing_days': 3, 'trades': 11, 'lost': 5, 'avg': np.float64(-0.28), 'mid': np.float64(0.2), 'avg_without_best2': np.float64(-1.75), 'day_avg': np.float64(-0.63)} gross -0.07
+   S 0-0.2                                     {'days': 4, 'losing_days': 2, 'trades': 7, 'lost': 3, 'avg': np.float64(-0.97), 'mid': np.float64(0.2), 'avg_without_best2': np.float64(-2.34), 'day_avg': np.float64(-1.67)} gross -1.29
+   S 0.2-0.3                                   {'days': 2, 'losing_days': 1, 'trades': 3, 'lost': 2, 'avg': np.float64(-0.58), 'mid': np.float64(-4.08), 'avg_without_best2': np.float64(-4.94), 'day_avg': np.float64(-1.05)} gross 0.37
+   S 0.3-0.4                                   {'days': 1, 'losing_days': 0, 'trades': 1, 'lost': 0, 'avg': np.float64(5.48), 'mid': np.float64(5.48), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(5.48)} gross 7.14
+   S 0.4-1.01                                  {'trades': 0} gross 0.00
+   S_novol 0-0.4                               {'days': 2, 'losing_days': 1, 'trades': 2, 'lost': 1, 'avg': np.float64(-0.76), 'mid': np.float64(-0.76), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(-0.76)} gross -0.44
+   S_novol 0.4-0.6                             {'days': 3, 'losing_days': 1, 'trades': 3, 'lost': 1, 'avg': np.float64(1.3), 'mid': np.float64(0.2), 'avg_without_best2': np.float64(-3.58), 'day_avg': np.float64(1.3)} gross 0.50
+   S_novol 0.6-0.8                             {'days': 3, 'losing_days': 2, 'trades': 6, 'lost': 3, 'avg': np.float64(-0.9), 'mid': np.float64(-1.4), 'avg_without_best2': np.float64(-3.32), 'day_avg': np.float64(-1.92)} gross -0.24
+   S_novol 0.8-1.01                            {'trades': 0} gross 0.00
+block, not in S4                               {'days': 15, 'losing_days': 8, 'trades': 150, 'lost': 90, 'avg': np.float64(-0.44), 'mid': np.float64(-2.06), 'avg_without_best2': np.float64(-0.84), 'day_avg': np.float64(-3.79)} gross -0.02
+   S 0-0.2                                     {'days': 13, 'losing_days': 9, 'trades': 79, 'lost': 48, 'avg': np.float64(-0.34), 'mid': np.float64(-2.35), 'avg_without_best2': np.float64(-0.92), 'day_avg': np.float64(-2.85)} gross 0.10
+   S 0.2-0.3                                   {'days': 13, 'losing_days': 9, 'trades': 31, 'lost': 19, 'avg': np.float64(-1.64), 'mid': np.float64(-1.2), 'avg_without_best2': np.float64(-2.29), 'day_avg': np.float64(-3.87)} gross -1.11
+   S 0.3-0.4                                   {'days': 9, 'losing_days': 4, 'trades': 16, 'lost': 8, 'avg': np.float64(0.9), 'mid': np.float64(0.17), 'avg_without_best2': np.float64(-0.45), 'day_avg': np.float64(1.54)} gross 1.19
+   S 0.4-1.01                                  {'days': 10, 'losing_days': 7, 'trades': 24, 'lost': 15, 'avg': np.float64(-0.1), 'mid': np.float64(-3.0), 'avg_without_best2': np.float64(-2.34), 'day_avg': np.float64(0.79)} gross 0.20
+   S_novol 0-0.4                               {'days': 12, 'losing_days': 5, 'trades': 28, 'lost': 14, 'avg': np.float64(0.57), 'mid': np.float64(-0.01), 'avg_without_best2': np.float64(-0.54), 'day_avg': np.float64(1.34)} gross 1.05
+   S_novol 0.4-0.6                             {'days': 12, 'losing_days': 11, 'trades': 35, 'lost': 27, 'avg': np.float64(-2.74), 'mid': np.float64(-3.99), 'avg_without_best2': np.float64(-3.3), 'day_avg': np.float64(-7.58)} gross -2.43
+   S_novol 0.6-0.8                             {'days': 14, 'losing_days': 10, 'trades': 50, 'lost': 34, 'avg': np.float64(-1.28), 'mid': np.float64(-1.53), 'avg_without_best2': np.float64(-2.11), 'day_avg': np.float64(-4.78)} gross -0.74
+   S_novol 0.8-1.01                            {'days': 15, 'losing_days': 6, 'trades': 37, 'lost': 15, 'avg': np.float64(2.11), 'mid': np.float64(1.27), 'avg_without_best2': np.float64(0.82), 'day_avg': np.float64(5.56)} gross 2.44
+other way, not in S4                           {'days': 8, 'losing_days': 7, 'trades': 17, 'lost': 13, 'avg': np.float64(-2.93), 'mid': np.float64(-3.48), 'avg_without_best2': np.float64(-3.79), 'day_avg': np.float64(-6.13)} gross -2.17
+   S 0-0.2                                     {'days': 4, 'losing_days': 3, 'trades': 6, 'lost': 3, 'avg': np.float64(0.26), 'mid': np.float64(-0.3), 'avg_without_best2': np.float64(-1.36), 'day_avg': np.float64(0.37)} gross 1.82
+   S 0.2-0.3                                   {'days': 2, 'losing_days': 2, 'trades': 2, 'lost': 2, 'avg': np.float64(-6.88), 'mid': np.float64(-6.88), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(-6.88)} gross -6.06
+   S 0.3-0.4                                   {'days': 3, 'losing_days': 3, 'trades': 3, 'lost': 3, 'avg': np.float64(-5.13), 'mid': np.float64(-4.59), 'avg_without_best2': np.float64(-7.12), 'day_avg': np.float64(-5.13)} gross -4.59
+   S 0.4-1.01                                  {'days': 4, 'losing_days': 3, 'trades': 6, 'lost': 5, 'avg': np.float64(-3.71), 'mid': np.float64(-5.09), 'avg_without_best2': np.float64(-5.83), 'day_avg': np.float64(-5.42)} gross -3.65
+   S_novol 0-0.4                               {'days': 1, 'losing_days': 0, 'trades': 1, 'lost': 0, 'avg': np.float64(2.62), 'mid': np.float64(2.62), 'avg_without_best2': np.float64(0.0), 'day_avg': np.float64(2.62)} gross 3.05
+   S_novol 0.4-0.6                             {'days': 4, 'losing_days': 3, 'trades': 5, 'lost': 4, 'avg': np.float64(-1.2), 'mid': np.float64(-1.34), 'avg_without_best2': np.float64(-3.21), 'day_avg': np.float64(-1.49)} gross -0.46
+   S_novol 0.6-0.8                             {'days': 4, 'losing_days': 3, 'trades': 7, 'lost': 5, 'avg': np.float64(-2.82), 'mid': np.float64(-3.48), 'avg_without_best2': np.float64(-4.53), 'day_avg': np.float64(-4.78)} gross -2.50
+   S_novol 0.8-1.01                            {'days': 4, 'losing_days': 4, 'trades': 4, 'lost': 4, 'avg': np.float64(-6.7), 'mid': np.float64(-6.36), 'avg_without_best2': np.float64(-10.06), 'day_avg': np.float64(-6.7)} gross -5.01
+regimes blocked
+  BREAKOUT                                     {'days': 7, 'losing_days': 7, 'trades': 16, 'lost': 12, 'avg': np.float64(-3.59), 'mid': np.float64(-4.59), 'avg_without_best2': np.float64(-4.24), 'day_avg': np.float64(-8.03)} gross -3.03
+  COMPRESSION                                  {'days': 10, 'losing_days': 6, 'trades': 18, 'lost': 11, 'avg': np.float64(0.37), 'mid': np.float64(-2.62), 'avg_without_best2': np.float64(-2.51), 'day_avg': np.float64(0.37)} gross 0.21
+  DIRECTIONAL                                  {'days': 12, 'losing_days': 7, 'trades': 28, 'lost': 14, 'avg': np.float64(0.08), 'mid': np.float64(0.47), 'avg_without_best2': np.float64(-0.85), 'day_avg': np.float64(0.08)} gross 0.48
+  EXHAUSTION                                   {'days': 10, 'losing_days': 8, 'trades': 21, 'lost': 12, 'avg': np.float64(0.39), 'mid': np.float64(-0.88), 'avg_without_best2': np.float64(-0.89), 'day_avg': np.float64(0.8)} gross 0.62
+  RANGE                                        {'days': 14, 'losing_days': 6, 'trades': 61, 'lost': 34, 'avg': np.float64(-0.03), 'mid': np.float64(-1.89), 'avg_without_best2': np.float64(-0.77), 'day_avg': np.float64(-0.04)} gross 0.41
+  UNCERTAIN                                    {'days': 13, 'losing_days': 9, 'trades': 39, 'lost': 24, 'avg': np.float64(-0.21), 'mid': np.float64(-2.19), 'avg_without_best2': np.float64(-1.56), 'day_avg': np.float64(-0.37)} gross 0.26
+  WARMING                                      {'days': 8, 'losing_days': 6, 'trades': 16, 'lost': 11, 'avg': np.float64(-2.51), 'mid': np.float64(-3.19), 'avg_without_best2': np.float64(-3.26), 'day_avg': np.float64(-4.95)} gross -2.10

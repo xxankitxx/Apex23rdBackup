@@ -1,0 +1,34 @@
+ok   0    15s tests/test171_challenge.py: 19 passed in 8.71s
+ok   0    16s tests/test172_continuity.py: 2 passed in 10.80s
+ok   0    15s tests/test172_retry.py: 5 passed in 10.55s
+ok   0    23s tests/test173_pressure.py: 10 passed in 17.16s
+ok   0    25s tests/test174_clocks.py: 8 passed in 19.54s
+ok   0    17s tests/test174_safety.py: 6 passed in 11.43s
+ok   0    15s tests/test175_parity.py: 6 passed in 10.12s
+ok   0    24s tests/test176_dispatch.py: 11 passed in 19.16s
+ok   0    17s tests/test176_revisions.py: 2 passed in 12.14s
+ok   0    12s tests/test_avwap202.py: 5 passed in 7.74s
+ok   0    13s tests/test_c11_buyer_edge.py: 9 passed in 8.61s
+ok   0    13s tests/test_c4.py: 13 passed in 8.66s
+ok   0    12s tests/test_c7_pullback.py: 9 passed in 8.91s
+ok   0    13s tests/test_conditions_3dec.py: 6 passed in 9.28s
+ok   0    13s tests/test_doc194_near_forecast_25dec.py: 1 passed in 8.88s
+ok   0    21s tests/test_fastlab_15nov.py: 6 passed, 1 warning in 15.98s
+ok   0    17s tests/test_forecast_lab_honesty.py: 12 passed in 12.78s
+ok   0    28s tests/test_forecast_repairs.py: 23 passed in 24.48s
+ok   0    41s tests/test_ideas184_avwap_producer.py: 5 passed in 36.82s
+ok   0    16s tests/test_itm_vw_5dec.py: 3 passed in 12.16s
+ok   0    32s tests/test_live_pick_17dec.py: 11 passed in 27.73s
+ok   0    13s tests/test_nightly_resume_23dec.py: 6 passed in 9.60s
+ok   0    13s tests/test_owner.py: 5 passed in 8.84s
+ok   0    57s tests/test_pair_remarks_25dec.py: 46 passed in 52.84s
+ok   0    12s tests/test_preregistry.py: 15 passed in 7.89s
+ok   0    14s tests/test_ranges.py: 6 passed in 10.27s
+ok   0    19s tests/test_review_165.py: 15 passed in 14.31s
+ok   0    12s tests/test_score.py: 6 passed in 8.71s
+ok   0    12s tests/test_sim_reset.py: 1 passed in 8.24s
+ok   0    30s tests/test_summit_entry_21dec.py: 23 passed in 25.09s
+ok   0    26s tests/test_tradecard_13dec.py: 10 passed in 20.55s
+ok   0    48s tests/test_weather.py: 10 passed in 42.26s
+ok   0    57s tests/test_wp3.py: 7 passed in 52.36s
+done

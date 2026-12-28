@@ -68,6 +68,13 @@ def _erf_pos(a):
 INV_SQRT2 = 1.0 / SQRT2
 
 
+def _flat_doubles(a):
+    # Unaligned float64 buffers can expose '=d', which memoryview cannot index.
+    flat = a.ravel()
+    view = memoryview(flat)
+    return view if view.format == 'd' else flat.tolist()
+
+
 def implied_vol(price, F, K, T, is_call, iters=40):
     """Black-76 implied volatility via safeguarded Newton-Raphson + bisection bracket [0.005, 5.0].
     T may be scalar or broadcastable to price. Rows below intrinsic + 0.05 or non-positive/non-finite
@@ -75,44 +82,51 @@ def implied_vol(price, F, K, T, is_call, iters=40):
     price = np.asarray(price, dtype=float)
     K = np.asarray(K, dtype=float)
     is_call = np.asarray(is_call, dtype=bool)
-    F = np.broadcast_to(np.asarray(F, dtype=float), price.shape)
+    F = np.asarray(F, dtype=float)
+    if F.shape != price.shape:
+        F = np.broadcast_to(F, price.shape)
     intrinsic = np.where(is_call, np.maximum(F - K, 0), np.maximum(K - F, 0))
     valid = (price > intrinsic + 0.05) & (price > 0) & np.isfinite(price)
     out = np.full(price.shape, np.nan)
     if not valid.any():
         return out
-    T_arr = np.broadcast_to(np.asarray(T, dtype=float), price.shape)
-    p_flat = price.ravel()
-    F_flat = F.ravel()
-    K_flat = K.ravel()
-    T_flat = T_arr.ravel()
-    c_flat = is_call.ravel()
-    out_flat = out.ravel()
+    T_arr = np.asarray(T, dtype=float)
+    if T_arr.shape != price.shape:
+        T_arr = np.broadcast_to(T_arr, price.shape)
+    # Typed views return Python doubles and bools directly, without creating
+    # five NumPy scalar objects for every valid row in the solve.
+    p_flat = _flat_doubles(price)
+    F_flat = _flat_doubles(F)
+    K_flat = _flat_doubles(K)
+    T_flat = _flat_doubles(T_arr)
+    c_flat = memoryview(is_call.ravel())
+    out_flat = memoryview(out.ravel())
     math_sqrt = math.sqrt
     math_log = math.log
     math_exp = math.exp
     math_erfc = math.erfc
     math_isfinite = math.isfinite
-    n_iter = max(1, int(iters))
+    iterations = range(max(1, int(iters)))
     inv_sqrt2 = INV_SQRT2
     inv_sqrt_2pi = INV_SQRT_2PI
-    for idx in np.flatnonzero(valid.ravel()):
-        pv = float(p_flat[idx])
-        Fv = float(F_flat[idx])
-        Kv = float(K_flat[idx])
-        Tv = float(T_flat[idx])
+    for idx in memoryview(np.flatnonzero(valid)):
+        pv = p_flat[idx]
+        Fv = F_flat[idx]
+        Kv = K_flat[idx]
+        Tv = T_flat[idx]
         if Fv <= 0.0 or Kv <= 0.0 or not (math_isfinite(Fv) and math_isfinite(Kv) and math_isfinite(Tv)):
             continue
         sqrtT = math_sqrt(Tv if Tv > 1e-8 else 1e-8)
         lnFK = math_log(Fv / Kv)
-        is_c = bool(c_flat[idx])
+        is_c = c_flat[idx]
+        vega_scale = Fv * sqrtT * inv_sqrt_2pi
         lo = 0.005
         hi = 5.0
         # Brenner-Subrahmanyam ATM-like seed clamped well inside [lo, hi]
         sig = 2.506628274631 * (pv / Fv) / sqrtT if abs(lnFK) < 0.05 else 0.25
         if sig <= lo or sig >= hi or not math_isfinite(sig):
             sig = 0.25
-        for _ in range(n_iter):
+        for _ in iterations:
             s = sig if sig > 1e-4 else 1e-4
             sT = s * sqrtT
             d1 = (lnFK + 0.5 * sT * sT) / sT
@@ -128,7 +142,7 @@ def implied_vol(price, F, K, T, is_call, iters=40):
             if -1e-7 <= diff <= 1e-7 or (hi - lo) <= 1e-7:
                 lo = hi = sig
                 break
-            vega = Fv * sqrtT * inv_sqrt_2pi * math_exp(-0.5 * d1 * d1)
+            vega = vega_scale * math_exp(-0.5 * d1 * d1)
             if vega > 1e-12:
                 cand = sig - diff / vega
                 if lo < cand < hi:
@@ -152,15 +166,18 @@ def greeks(F, K, T, sig, is_call):
     sqT = np.sqrt(np.maximum(T, 1e-8))         # math.sqrt(max(T, 1e-8)), per row when T is an array
     d1 = (np.log(F / K) + 0.5 * s * s * T) / (s * sqT)
     pdf = npdf(d1)
-    delta = np.where(is_call, ncdf(d1), ncdf(d1) - 1.0)
+    cdf = ncdf(d1)
+    delta = np.where(is_call, cdf, cdf - 1.0)
     gamma = pdf / (F * s * sqT)
-    theta_year = -(F * pdf * s) / (2 * sqT)
+    f_pdf = F * pdf
+    theta_year = -(f_pdf * s) / (2 * sqT)
     theta_min = theta_year / 365.0 / 375.0
-    vega = F * pdf * sqT / 100.0
+    vega = f_pdf * sqT / 100.0
     itm = np.where(is_call, F > K, K > F)
     delta = np.where(bad & itm, np.where(is_call, 0.99, -0.99), np.where(bad, np.nan, delta))
+    missing = np.where(itm[bad], 0.0, np.nan)
     for arr in (gamma, theta_min, vega):
-        arr[bad] = np.where(itm[bad], 0.0, np.nan)
+        arr[bad] = missing
     return {"delta": delta, "gamma": gamma, "theta_min": theta_min, "vega": vega}
 
 

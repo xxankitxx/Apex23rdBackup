@@ -1,0 +1,49 @@
+--- before:research/ui30/build/before_mend_1720/apex/option_swings.py
++++ now:apex/option_swings.py
+@@ -138,2 +138,6 @@
+         line = (prior[0]*prior[1]+turnover)/(prior[1]+qty) if prior else None
++        # Weighted equal prices can differ by a floating-point ulp. Equality
++        # can never satisfy a strict under/over or a full-minute hold.
++        if line is not None and abs(px-line) <= 1e-9:
++            line = px
+         hi = lo = px
+@@ -273,3 +277,3 @@
+                 nxt = bars[b]
+-                return dict(t=clock(b), ref=ref, follow=bool(nxt[idx][2] > 0 and nxt[3] > final[3]),
++                return dict(t=clock(b), ref=ref, follow=bool(nxt[8] and nxt[idx][2] > 0 and nxt[3] > final[3]),
+                             held=all(bars[m][idx][2] > 0 for m in range(b+1, end)), grid=b % 5 == 0)
+@@ -303,4 +307,34 @@
+                                  one=bars[b][7] if b < end else None)
++                if r["follow"] is False:
++                    idx = 10 if r["ref"] == "prior" else 11
++                    out["miss1"] = ("no traded volume" if not bars[b][8] else
++                                    "did not stay above" if bars[b][idx][2] <= 0 else "no higher close")
++                # Both references can independently qualify on the SAME candle.
++                # Which one the live premium still holds is only known to the
++                # consumer. Never combine one line's bounce with another's hold.
++                if r["follow"] and r["held"]:
++                    ref, idx = ("today", 11) if r["ref"] == "prior" else ("prior", 10)
++                    other = test(b, ref, idx)
++                    if other and other["follow"] and other["held"]:
++                        out["c5_alt"] = dict(out["c5"], ref=ref)
+             elif span >= 6:
+                 out["c5"] = False
++            # Keep the actual chart rejection separate from any rolling
++            # attempt. This is computed once per closed minute, off-engine.
++            end5 = end//5*5
++            if end5-5 >= end-span and not chart:
++                def rejection(idx):
++                    first, last = bars[end5-5], bars[end5-1]
++                    if first[idx] is None:
++                        return "line missing"
++                    if not last[4] > first[9]:
++                        return "no traded volume"
++                    if first[idx][0] <= 0:
++                        return "opened on or below"
++                    if all(bars[m][idx][2] > 0 for m in range(end5-5, end5)):
++                        return "never touched"
++                    if last[idx][1] <= 0:
++                        return "no reclaim"
++                    return "no higher close"
++                out["miss5"] = [clock(end5), rejection(10), rejection(11)]
+         out["bounce"] = found if found else (False if span >= 6 else None)

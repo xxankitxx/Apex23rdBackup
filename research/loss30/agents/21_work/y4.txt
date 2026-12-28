@@ -1,0 +1,50 @@
+                  by  size  step   day  losing  random_same_trades  random_losing  luck_day  luck_losing       growing
+0   C1 average trade     1     1 -0.83     161               -0.38            174     0.676        0.124  6.702569e-05
+1     C2 losing days     1     1 -0.62     148               -0.72            174     0.455        0.002  1.289183e-04
+2  C3 without best 3     1     1  0.45     178               -0.05            168     0.336        0.850  2.731199e-01
+3      C4 steadiness     1     1 -1.14     157               -0.50            173     0.729        0.068  3.068466e-07
+4     C5 total money     1     1  0.38     101               -1.09            172     0.065        0.000  4.343043e-09
+5   C1 average trade     2     5  0.10     240               -0.72            232     0.254        0.832  1.008374e-07
+6     C2 losing days     2     5 -0.21     228                0.05            228     0.575        0.510  4.259891e-10
+7  C3 without best 3     2     5 -0.34     242               -1.28            234     0.294        0.845  1.174319e-10
+8      C4 steadiness     2     5  0.08     242               -1.06            233     0.222        0.838  7.893496e-11
+9     C5 total money     2     5  2.80     225               -2.13            241     0.003        0.045  4.972060e-15
+apex_edge>orb_right {'days': 471, 'losing_days': 263, 'idle': 3, 'trades': 1458, 'lost': 869, 'avg_trade': np.float64(-0.11), 'avg_day': np.float64(-0.22), 'mid': np.float64(-3.85), 'worst': np.float64(-52.4), 'no_best3': np.float64(-0.9), 'growing': 0.0} halves -1.04 0.59 odd/even -0.83 0.38
+orb_right>apex_edge {'days': 471, 'losing_days': 263, 'idle': 3, 'trades': 1458, 'lost': 869, 'avg_trade': np.float64(-0.11), 'avg_day': np.float64(-0.22), 'mid': np.float64(-3.85), 'worst': np.float64(-52.4), 'no_best3': np.float64(-0.9), 'growing': 0.0} halves -1.04 0.59 odd/even -0.83 0.38
+apex_edge {'days': 471, 'losing_days': 236, 'idle': 89, 'trades': 951, 'lost': 591, 'avg_trade': np.float64(-0.71), 'avg_day': np.float64(-1.27), 'mid': np.float64(-0.0), 'worst': np.float64(-47.8), 'no_best3': np.float64(-1.86), 'growing': 0.0} halves -2.58 0.04 odd/even -1.46 -1.08
+orb_right {'days': 471, 'losing_days': 249, 'idle': 21, 'trades': 569, 'lost': 326, 'avg_trade': np.float64(0.31), 'avg_day': np.float64(0.35), 'mid': np.float64(-3.51), 'worst': np.float64(-23.8), 'no_best3': np.float64(0.04), 'growing': 0.035} halves 0.96 -0.25 odd/even -0.68 1.39
+orbfade {'days': 471, 'losing_days': 203, 'idle': 111, 'trades': 360, 'lost': 203, 'avg_trade': np.float64(1.42), 'avg_day': np.float64(1.09), 'mid': np.float64(0.0), 'worst': np.float64(-16.0), 'no_best3': np.float64(0.76), 'growing': 4.047} halves 0.58 1.6 odd/even 2.07 0.1
+apex_edge>orbfade {'days': 471, 'losing_days': 253, 'idle': 24, 'trades': 1155, 'lost': 696, 'avg_trade': np.float64(-0.01), 'avg_day': np.float64(-0.01), 'mid': np.float64(-3.08), 'worst': np.float64(-52.7), 'no_best3': np.float64(-0.51), 'growing': 0.0} halves -1.43 1.4 odd/even 0.57 -0.6
+orbfade>apex_edge {'days': 471, 'losing_days': 253, 'idle': 24, 'trades': 1155, 'lost': 696, 'avg_trade': np.float64(-0.01), 'avg_day': np.float64(-0.01), 'mid': np.float64(-3.08), 'worst': np.float64(-52.7), 'no_best3': np.float64(-0.51), 'growing': 0.0} halves -1.43 1.4 odd/even 0.57 -0.6
+orb_right>orbfade {'days': 471, 'losing_days': 254, 'idle': 9, 'trades': 814, 'lost': 456, 'avg_trade': np.float64(1.0), 'avg_day': np.float64(1.82), 'mid': np.float64(-2.95), 'worst': np.float64(-31.4), 'no_best3': np.float64(1.34), 'growing': 1.322} halves 1.97 1.66 odd/even 1.85 1.78
+spot_pb45>itm_vw {'days': 471, 'losing_days': 243, 'idle': 43, 'trades': 1982, 'lost': 990, 'avg_trade': np.float64(0.51), 'avg_day': np.float64(4.73), 'mid': np.float64(-3.33), 'worst': np.float64(-86.2), 'no_best3': np.float64(1.5), 'growing': 0.0} halves 7.46 2.02 odd/even 11.39 -1.95
+itm_vw {'days': 471, 'losing_days': 57, 'idle': 371, 'trades': 947, 'lost': 496, 'avg_trade': np.float64(0.62), 'avg_day': np.float64(2.56), 'mid': np.float64(0.0), 'worst': np.float64(-86.7), 'no_best3': np.float64(-0.37), 'growing': 0.0} halves 1.81 3.31 odd/even 8.61 -3.51
+false_break {'days': 471, 'losing_days': 134, 'idle': 205, 'trades': 410, 'lost': 223, 'avg_trade': np.float64(0.11), 'avg_day': np.float64(0.16), 'mid': np.float64(0.0), 'worst': np.float64(-37.0), 'no_best3': np.float64(-0.31), 'growing': 0.092} halves -0.18 0.5 odd/even 0.04 0.27
+orbfade 360 1.42 lost 203 random time and side -0.34 difference range [0.47 3.06] without best 5 0.76
+day   2024Q4  2025Q1  2025Q2  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+size   24.00   48.00   47.00   46.00   46.00   43.00   47.00    50.0    9.00
+mean    1.74   -0.99    1.75    1.17    3.21    1.55   -0.41     4.5   -4.18
+              day  cost  peak_bid  hold_min              reason       how
+2668   2026-11-16  44.3      65.8      72.4    COUNCIL GIVEBACK       WON
+5412   2026-11-18  -8.6       2.8       2.6   COUNCIL FWD_TRAIL  SMALL_UP
+6542   2026-11-19  -9.8       3.3       3.1   COUNCIL FWD_TRAIL  SMALL_UP
+7928   2026-11-20  -1.7      14.8       4.6   COUNCIL FWD_TRAIL     UP_10
+12861  2026-11-25   2.8       8.0      18.9  COUNCIL STALL_LOCK       WON
+14686  2026-11-26  15.2      27.7      32.4  COUNCIL STALL_LOCK       WON
+16207  2026-11-27   4.6       9.4       7.8  COUNCIL STALL_LOCK       WON
+17238  2026-11-30   5.2      12.8      26.3  COUNCIL STALL_LOCK       WON
+20504  2026-12-02  -7.0       4.5      23.7   COUNCIL FWD_TRAIL  SMALL_UP
+21236  2026-12-03  -9.4       2.5       2.4   COUNCIL FWD_TRAIL  SMALL_UP
+22712  2026-12-04 -12.5       1.1       1.3   COUNCIL FWD_TRAIL  SMALL_UP
+23985  2026-12-07   0.4       9.1       6.7     COUNCIL BE_LOCK       WON
+27595  2026-12-09  -3.7       6.2       8.0   COUNCIL FWD_TRAIL      UP_5
+28654  2026-12-10  29.5      44.5      33.9   COUNCIL FWD_TRAIL       WON
+29870  2026-12-11  -8.4       5.5      10.0   COUNCIL FWD_TRAIL      UP_5
+31180  2026-12-14   3.3      22.5       8.4  COUNCIL STALL_LOCK       WON
+34841  2026-12-16  -9.4       0.7       2.8   COUNCIL FWD_TRAIL  STRAIGHT
+36198  2026-12-17   6.0      16.8       9.0  COUNCIL STALL_LOCK       WON
+37442  2026-12-18  14.4      27.9      24.1  COUNCIL STALL_LOCK       WON
+38536  2026-12-21   2.4      10.3      23.1     COUNCIL BE_LOCK       WON
+42463  2026-12-23   9.4      19.7       7.2  COUNCIL STALL_LOCK       WON
+43626  2026-12-24 -15.5      -0.1      15.4   COUNCIL FWD_TRAIL  STRAIGHT
+[waited 114 s, ran 96 s, 135 MB]

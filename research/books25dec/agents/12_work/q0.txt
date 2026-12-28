@@ -1,0 +1,245 @@
+                                                                 n  books        net      mn
+rk                                                                                          
+TRAIL                                                         8422     87  -1.205138 -22.706
+STOP                                                          7046    100  -5.691340 -49.371
+TARGET                                                        5691     17   4.283889  -1.847
+HOLD-LIMIT                                                    2660     19  -0.446186 -21.656
+COUNCIL FWD_TRAIL                                             2578     69  -4.050810 -17.254
+RECRUITMENT REVERSED (breadth #)                              2539      1  -1.217600 -20.686
+COUNCIL SL                                                    2099     70 -16.253987 -22.516
+STOP (premium # %, hard stop # %)                             1648     68 -11.070593 -20.729
+STOP (premium)                                                1518      6  -6.084082 -15.583
+TARGET (premium)                                              1382      6   5.534980   0.415
+COUNCIL BE_LOCK                                               1339     65   1.981699  -5.689
+FORECAST GONE (edge # below #)                                1334      5  -0.135503  -6.732
+STOP (premium # %)                                            1259     42 -10.863076 -17.577
+STOP (filler premium # %)                                     1076     28  -7.698729  -9.931
+TARGET (premium # %)                                          1033     42  14.061517   5.238
+LOCK (# fell # % from best #; armed # % at #)                  959     73  13.386650   3.576
+TARGET (filler premium # %)                                    829     27   9.955934   7.620
+COUNCIL STALL_LOCK                                             750     58   6.853880   0.790
+BOOK at # # (best # could not break it)                        532     50   1.909914  -5.077
+TRAIL (locked # % at #)                                        530     39  19.206315   3.536
+TIME (max hold # min)                                          458     43   2.297618  -8.665
+COUNCIL STALL                                                  364     31  -2.039157  -4.713
+STOP (impulse origin #)                                        363     57 -15.556006 -63.031
+COUNCIL TIME                                                   323     54  27.236746  -7.541
+TRAIL (kept # % of a # % peak gain, #-s average) (locked # %   253     31  17.966636   7.600
+TIME (# book flatten)                                          246     60  -0.692443 -58.365
+REVERSAL (stock futures now # pts the other way)               225      1  -1.232471 -10.291
+BOOK at OR LOW # (best # could not break it)                   202     31   2.324614  -4.355
+BOOK at # # (best # could not break it) (locked # % at #)      188     53  17.999766   7.866
+BOOK at DAY HIGH # (best # could not break it)                 182     34   5.052769  -8.732
+EARLY_CUSHION (was # %, now # %, #-s average)                  172     26  -1.279151  -8.233
+BOOK at DAY LOW # (best # could not break it)                  170     31   2.065447 -11.036
+BOOK at # #                                                    167     36   7.560922   2.445
+FORECAST EXIT (edge # below # after a gain of # %)             164      1   6.827970  -0.174
+COUNCIL GIVEBACK                                               161     48  25.694211   8.186
+COUNCIL RENT_TRAIL                                             140     24   6.179936 -11.107
+COUNCIL BE                                                     130     24   0.431692  -1.862
+COUNCIL RAMP_LOCK                                              122     57  19.702680  10.987
+COUNCIL PREM_TRAIL                                             112     39  68.295750  56.329
+COUNCIL TP                                                     106     33  58.512538  18.849
+COUNCIL EXP_TRAIL                                              103      1   5.717408  -4.538
+TIME (expiry day, max hold # min)                               96     24  12.356083  -8.073
+BOOK at OR HIGH # (best # could not break it)                   90     31  -0.847133  -4.390
+TIME (no progress: best # % in # min)                           82      3  -3.662707  -9.251
+THESIS-VOID (synchrony flipped)                                 68     10  -0.726235 -16.459
+BOOK at # # (locked # % at #)                                   61     27  53.292197  17.829
+STALL_LOCK (kept # % of a # % peak gain after # s stall, #-s    61     21   3.492770  -0.068
+COUNCIL HALF_LOCK                                               56      1  11.224643   1.149
+BOOK at PDC # (best # could not break it)                       55     27   5.269545  -8.659
+BOOK at DAY HIGH # (best # could not break it) (locked # % a    51     29  15.012608  11.953
+BREAKEVEN (was # %, now # %, #-s average)                       37      6  -0.426703  -2.737
+TRAIL (kept # % of a # % peak gain, #-s average)                36      1   4.873167  -0.815
+THESIS (price beyond the zone the signal rested on)             33      2  -3.080455 -14.077
+BOOK (sellers refilled on the held contract)                    31      1  -1.084355 -10.213
+BOOK at PDC # (best # could not break it) (locked # % at #)     31     28  23.364677   8.930
+BOOK at PDH #                                                   29     29  12.086000  12.086
+COVERAGE (only #% of heavyweight weight is fresh)               28      1  -0.910679  -7.053
+STOP (futures: spot quote # s old)                              28      4  -4.511821 -10.719
+BOOK at PDH # (best # could not break it)                       26     24  -1.482154  -2.264
+BOOK at PDL # (best # could not break it)                       26     23   2.243538  -2.088
+FRAGMENT (bank # % in # s, against the trade)                   24      1  -2.387833  -5.921
+TAKEOVER by ts_c#_#y                                            24      8   1.813458  -4.968
+TIME (council forced flat)                                      23     13  26.027609  -7.439
+TIME (# flatten)                                                22     10   3.041727  -0.658
+BOOK at PDL # (locked # % at #)                                 21     21  17.126000  17.126
+REBUILD (transient impact # pts, beyond its #-pt peak)          20      2  -2.877300 -10.504
+FRAGMENT (energy # % in # s, against the trade)                 19      1  -0.818789  -7.109
+TARGET (#) (locked # % at #)                                    17      5  44.499471  24.817
+COUNCIL LVL_BOOK                                                13      3   8.997769   5.420
+BOOK at DAY LOW # (best # could not break it) (locked # % at    10      9  17.576000  13.123
+170
+                             n  days    net  below12     mn      s12
+book                                                                
+conductor_d1               335    28  -0.82       91 -22.52 -1417.20
+premium_momentum           758    45  -0.71       81 -48.07 -1629.03
+c20_8x                     230    36  -0.07       78 -21.84 -1244.74
+RAW                        304    43   0.10       76 -27.79 -1228.66
+adv_expand                 326    23   0.10       74 -19.50 -1140.69
+fx_c20_9y                  261    29  -0.06       72 -22.52 -1152.03
+n06_ctl_breadth           2262    31  -0.77       68 -43.48 -1202.01
+c20_9v                     211    35   0.61       67 -21.84 -1058.00
+c20_9x                     212    36   0.42       67 -21.84 -1058.00
+c20_9h                     202    33  -0.29       66 -21.84 -1041.39
+c20_9t                     221    35  -0.17       65 -21.84 -1034.91
+spot_dual                  270    43  -0.67       61 -31.08 -1106.61
+conductor_f4               460    27  -0.29       61 -25.06  -962.81
+conductor_f7               264    27  -0.02       59 -22.52  -920.32
+conductor_f8               260    27  -0.12       58 -22.52  -898.19
+conductor_v1               169    25   0.08       58 -22.52  -925.80
+c20_9e                     229    33  -0.66       57 -21.84  -907.30
+c20_9x_r004                145    27   0.82       57 -21.84  -901.53
+conductor_ts               262    26   0.48       57 -22.52  -892.65
+c20_9s                     180    33   0.91       57 -21.84  -897.50
+conductor_f1               318    27  -0.08       56 -22.52  -877.03
+conductor_rt               252    28  -0.18       55 -22.52  -860.09
+conductor_xs               248    28  -0.23       55 -22.52  -860.09
+conductor_fd               265    28  -0.03       55 -22.52  -858.80
+conductor_f5               531    27  -0.28       55 -22.52  -857.28
+c20_9y                     175    32   1.07       55 -22.52  -867.85
+conductor_alt              247    27  -0.08       54 -22.52  -844.64
+conductor_f2               247    27  -0.17       54 -22.52  -844.64
+conductor_f6               281    27  -0.14       54 -22.52  -844.64
+conductor_m                247    27  -0.17       54 -22.52  -844.64
+conductor_f3               339    27   0.05       54 -22.52  -843.26
+spot_pb45                  150    43  -2.10       54 -63.03 -1253.26
+spot_dual_rg               254    42  -0.32       53 -31.08  -961.77
+fr_c20_9y                  159    29   0.23       52 -22.52  -822.94
+rx_c20_9y                  157    28   0.41       52 -22.52  -822.94
+conductor_candidate        204    26   0.27       51 -22.52  -807.18
+tp_c20_9y                  152    26   0.57       51 -22.52  -813.49
+pgb_c20_9y                 150    26   0.71       50 -22.52  -797.16
+lw_c20_9y                  150    26   0.67       50 -22.52  -797.16
+n01_ctl_price_ind         1851    31  -0.78       49 -43.68  -824.46
+conductor_g4               168    22   0.21       49 -22.52  -772.79
+conductor_g1               199    25  -0.06       49 -22.52  -772.64
+n01_ctl_price             1843    31  -0.80       49 -43.68  -824.46
+ts_c20_9y                  156    25   0.26       48 -22.52  -765.51
+conductor_wp60             220    28   0.18       47 -21.84  -736.70
+fade_switch               2100    45  -0.51       47 -26.34  -729.56
+st15_c20_9y                155    26   0.33       47 -22.52  -749.19
+spot_ft_prem10            1272    42  -0.23       47 -17.58  -616.02
+spot_dual_lvl              263    42  -0.30       46 -31.08  -828.45
+c20_9x_r002                114     7   1.33       46 -21.84  -736.23
+conductor_g3               196    26  -0.32       44 -21.84  -684.66
+thr_sis                     95     6  -2.67       44 -17.56  -676.58
+conductor_g2               189    25  -0.96       42 -22.52  -657.69
+conductor                  193    32   0.13       42 -22.52  -648.27
+pm_c20_9y                  128    26   1.01       40 -17.85  -622.38
+spot_dc12_t12_first       1740    43  -0.59       37 -22.58  -565.38
+straddle_spike             138    23  -0.22       37 -29.70  -643.94
+conductor_sl               171    28  -0.07       33 -22.52  -520.84
+spot_dc12_t12_first_r003  1187    31  -0.66       31 -22.71  -487.31
+fade_switch_r002          1028    32  -0.29       31 -26.34  -485.48
+thr_hw                      92     6  -0.64       31 -19.48  -488.81
+conductor_rg               143    23   0.23       29 -20.73  -445.52
+edge_gate_only              99    34  -0.50       23 -31.08  -431.48
+n02_ctl_mr                2060    31  -0.39       21 -25.06  -330.84
+spot_dc12_t12_nolock       920    44  -0.49       18 -20.09  -261.27
+spot_dc12_t12              921    44  -0.40       17 -20.09  -245.70
+conductor_cy                67     9  -0.27       17 -17.92  -260.49
+conductor_c9s               67     9  -0.51       17 -17.92  -262.26
+ch_break                    93    21  -0.93       17 -18.86  -241.26
+conductor_p1               188     9  -0.60       17 -17.92  -258.74
+conductor_fl                71     9  -0.81       17 -17.92  -263.88
+edge_bracket_only          247    39   0.96       13 -13.89  -163.31
+n01_ctl_flow               592    31  -0.56       12 -24.09  -213.85
+t28_st20                   220    38  -0.21       12 -13.05  -148.56
+rev_fbreak                  27    18   1.21       12 -14.53  -164.33
+random_entry               250    45  -1.32       11 -35.82  -181.65
+sq_expand                   60    25   1.99       11 -17.80  -165.95
+spot_dc12_t12_r002         139    16   0.99       11 -20.09  -159.37
+spot_orb45                  47    39   3.50       10 -58.36  -279.78
+t28_fwd                    272    38  -1.11        9 -12.85  -111.81
+conductor_cxe               47     7   0.83        9 -17.92  -137.46
+conductor_four              47     7   0.64        9 -17.92  -137.46
+itm_vw                      21     3  -0.06        9 -18.51  -149.30
+futures_only               435    45  -0.34        8 -24.81  -130.11
+spot_orb45_r005             33    29   2.06        8 -51.11  -190.18
+conductor_av                66    14   2.66        8 -16.23  -115.13
+conductor_alpha             37     7   0.22        8 -17.92  -120.93
+t28_cheapK                 216    38   0.13        8 -13.50  -100.24
+t28_nohigh                 214    38   0.32        7 -14.69   -88.99
+t28_cheap                  195    36   0.18        7 -14.69   -88.99
+lvl_trail_re               230    39  -0.13        6 -13.08   -74.30
+t28_bidpile                217    38  -0.33        6 -13.08   -74.30
+t28_gap                    224    38  -0.14        6 -13.08   -74.30
+spot_orb45_r003             29    25   3.22        6 -51.11  -165.12
+s01_ctl_sfut               250    30  -0.37        6 -15.12   -80.72
+lvl_trail_rx               226    39  -0.05        6 -13.08   -74.30
+fade3x                      11     6  -0.80        6 -17.31   -91.62
+lvl_trail                  245    39  -0.10        6 -12.53   -73.75
+t28_d46                    228    38  -0.32        6 -13.81   -75.88
+t28_ts                     227    38   0.06        6 -13.08   -74.30
+t28_req                    206    36   0.16        6 -13.08   -74.30
+t28_gap_ts                 226    38   0.01        6 -13.08   -74.30
+trial_plan_pressure         17     4  -1.99        5 -16.43   -78.92
+trial_summit                17     4  -1.99        5 -16.43   -78.92
+m2.0_s0.5_novol             98    38  -0.26        5 -24.81   -87.46
+conductor_s17               22     5  -1.42        5 -16.43   -78.92
+t28_tt8                    223    38   0.35        5 -13.08   -62.28
+trial_entry                 17     4  -1.99        5 -16.43   -78.92
+s03_recruit               2957    31  -0.54        5 -20.69   -75.18
+lvl_trail_be               245    39   0.13        5 -12.53   -61.73
+lvl_trail_rx_be            226    39   0.19        5 -13.08   -62.28
+lvl_trail_rx_c10           227    39   0.11        5 -12.43   -61.21
+t28_ivfall                 169    35   0.42        5 -12.43   -61.21
+t28_mh15                   228    38   0.24        5 -13.08   -62.28
+t28_core                   195    38  -0.61        5 -13.81   -63.68
+spot_pb45_r002              25     7   3.19        5 -63.03  -193.11
+t28_d46_fill               574    38  -0.23        5 -13.08   -62.07
+noise_brk                   26    11  -0.96        5 -16.23   -72.20
+t28_dur20                  194    38  -0.46        5 -13.08   -62.28
+m2.0_s0.5_d20               41    27   0.05        4 -49.37  -120.04
+t28_all                    582    38  -0.45        4 -13.08   -49.86
+n02_relax                  505    31  -0.51        4 -19.76   -69.23
+t28_core_fill              573    38  -0.45        4 -13.08   -49.86
+t28_fill                   569    38   0.07        4 -13.08   -49.86
+s01_transmit               431    31  -0.58        4 -23.36   -76.70
+s01_ctl_cash               241    29  -0.13        3 -20.76   -46.73
+ec_noise_brk                18     7  -3.69        3 -16.23   -43.44
+m1.5_s0.4_r002              15     8   0.91        3 -24.81   -57.53
+edge_gate_trail            102    34   0.67        3 -12.64   -37.08
+edge_breakout              198    38  -0.66        3 -14.96   -39.74
+n01_absorb                  50    26  -1.55        3 -17.92   -46.41
+m1.5_s0.4_r003              37    22  -0.74        3 -24.81   -57.53
+m2.0_s0.4                   58    32   0.12        3 -24.81   -57.53
+m1.5_s0.5                   44    27   0.95        3 -24.81   -54.39
+m2.0_s0.5_ivinterp          44    27   0.95        3 -24.81   -54.39
+m2.0_s0.5                   44    27   0.95        3 -24.81   -54.39
+m2.5_s0.5                   44    27   0.95        3 -24.81   -54.39
+m2.5_s0.4                   57    31   0.19        3 -24.81   -57.53
+spot_orb45_r002              6     6  10.44        3 -24.18   -57.44
+m1.5_s0.4                   58    32   0.12        3 -24.81   -57.53
+apex_edge                   99    34   3.01        2 -12.64   -25.07
+summit_turn                 19     4  -1.27        2 -14.71   -27.01
+p02_top1                   520    27  -0.43        2 -15.58   -28.22
+m1.5_s0.6                   33    21   2.26        2 -17.49   -29.53
+m2.5_s0.6                   33    21   2.26        2 -17.49   -29.53
+m2.0_s0.6                   33    21   2.26        2 -17.49   -29.53
+conductor_nd               262    17  -0.78        1 -12.06   -12.06
+conductor_fo                 9     6  -8.45        1 -14.16   -14.16
+m2.0_s0.5_tvfast            45    27   0.19        1 -16.46   -16.46
+n06_lead                    83    24  -0.66        1 -16.52   -16.52
+m2.0_s0.5_trend             33    24   3.00        1 -17.49   -17.49
+fade60                       7     6  -9.50        1 -14.16   -14.16
+fade60x                      3     3  13.38        1 -13.16   -13.16
+conductor_p4                 6     1   2.41        1 -15.83   -15.83
+spot_dc12_t12_first_r002    16     2  -0.38        1 -12.18   -12.18
+spot_dc12_t12_1130         837    44  -0.56        1 -12.53   -12.53
+p02_clock                 1227    31  -0.40        1 -13.33   -13.33
+orbfade                     22    22   2.35        1 -15.22   -15.22
+n01_release                 24    17  -0.19        0  -8.52     0.00
+m2.0_s0.5_bookexit          45    27  -0.42        0 -10.21     0.00
+gap5_s0.4                   12    10   1.11        0  -7.61     0.00
+gap3_s0.4_r003              10     8   1.13        0  -7.61     0.00
+conductor_y23                4     1   4.63        0 -10.60     0.00
+conductor_pf                 4     1  -0.05        0 -10.60     0.00
+conductor_pp                 4     1   6.72        0 -10.60     0.00
+fade20                       3     3  -6.77        0 -10.74     0.00
+gap3_s0.4_r002               5     3   4.27        0  -7.61     0.00
+gap3_s0.4                   15    12   1.58        0  -7.61     0.00
+p05_adaptive              1596    31  -0.36        0 -10.83     0.00
+p02_ctl_mom                872    31  -0.56        0 -10.20     0.00

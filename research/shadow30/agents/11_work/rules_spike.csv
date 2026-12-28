@@ -1,0 +1,181 @@
+idea,setting,book,day,old_day_pct,new_day_pct,changed_trades
+1 spike clock,filter,straddle_spike,2026-11-12,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-13,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-16,-22.952,-22.952,0
+1 spike clock,filter,straddle_spike,2026-11-17,-15.233,-11.625,7
+1 spike clock,filter,straddle_spike,2026-11-18,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-19,-6.799,-6.799,0
+1 spike clock,filter,straddle_spike,2026-11-20,-2.454,-2.454,0
+1 spike clock,filter,straddle_spike,2026-11-23,-35.076,0.0,5
+1 spike clock,filter,straddle_spike,2026-11-25,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-26,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-27,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-11-30,-13.73,-13.73,0
+1 spike clock,filter,straddle_spike,2026-12-01,-43.434,0.0,12
+1 spike clock,filter,straddle_spike,2026-12-02,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-03,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-04,-0.9,-0.9,0
+1 spike clock,filter,straddle_spike,2026-12-07,11.64,11.64,0
+1 spike clock,filter,straddle_spike,2026-12-08,4.365,-22.105,10
+1 spike clock,filter,straddle_spike,2026-12-09,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-10,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-11,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-14,3.07,3.07,0
+1 spike clock,filter,straddle_spike,2026-12-15,12.258,-33.82,13
+1 spike clock,filter,straddle_spike,2026-12-16,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-17,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-18,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-21,-6.976,-6.976,0
+1 spike clock,filter,straddle_spike,2026-12-22,21.988,175.713,13
+1 spike clock,filter,straddle_spike,2026-12-23,0.0,0.0,0
+1 spike clock,filter,straddle_spike,2026-12-24,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-12,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-13,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-16,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-17,101.029,23.996,10
+1 spike clock,rebuild,straddle_spike,2026-11-18,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-19,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-20,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-23,3.257,-57.02,8
+1 spike clock,rebuild,straddle_spike,2026-11-25,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-26,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-27,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-11-30,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-01,-47.129,-59.594,9
+1 spike clock,rebuild,straddle_spike,2026-12-02,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-03,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-04,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-07,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-08,-25.675,4.6,10
+1 spike clock,rebuild,straddle_spike,2026-12-09,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-10,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-11,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-14,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-15,-22.441,-58.053,12
+1 spike clock,rebuild,straddle_spike,2026-12-16,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-17,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-18,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-21,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-22,3.604,-10.969,9
+1 spike clock,rebuild,straddle_spike,2026-12-23,0.0,0.0,0
+1 spike clock,rebuild,straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-17,101.029,245.787,8
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-23,3.257,-21.189,8
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-01,-47.129,-55.906,14
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-08,-25.675,-0.702,14
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-15,-22.441,-48.162,16
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-22,3.604,60.852,17
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"20 pts, old clock",straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-17,101.029,203.171,8
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-23,3.257,-34.223,8
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-01,-47.129,-64.531,14
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-08,-25.675,-79.341,14
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-15,-22.441,33.207,16
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-22,3.604,152.216,17
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"30 pts, old clock",straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-17,101.029,211.465,8
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-23,3.257,-84.275,9
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-01,-47.129,-54.852,14
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-08,-25.675,-21.699,14
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-15,-22.441,-83.402,16
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-22,3.604,77.498,17
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"20 pts, right clock",straddle_spike,2026-12-24,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-12,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-13,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-16,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-17,101.029,141.861,8
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-18,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-19,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-20,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-23,3.257,-82.054,8
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-25,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-26,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-27,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-11-30,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-01,-47.129,-67.395,14
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-02,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-03,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-04,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-07,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-08,-25.675,-85.691,14
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-09,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-10,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-11,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-14,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-15,-22.441,-30.878,16
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-16,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-17,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-18,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-21,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-22,3.604,235.049,17
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-23,0.0,0.0,0
+2 spike room,"30 pts, right clock",straddle_spike,2026-12-24,0.0,0.0,0

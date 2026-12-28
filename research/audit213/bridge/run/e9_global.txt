@@ -1,0 +1,8 @@
+  fake engine: python C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe | base C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe | my pid 3136
+  fake engine: FIRST HEARTBEAT after 8.99 s wall (the engine drops the comparison at 12 s)
+  fake engine: WAITING-TO-BE-KILLED 3136 wnsm_f2f04c3d 5436 9020
+  Popen pid 3136 (global); real engine pid 3136; worker tree [5436, 9020]; mapping wnsm_f2f04c3d
+  tree under the Popen handle: [(3136, 'python.exe'), (5436, 'python.exe'), (9020, 'conhost.exe')]
+  terminate() sent to pid 3136
+RESULT global: real engine process gone after 0.052492299990262836 s; worker python gone after 1.2908075999876019 s; mapping freed after 0.8813102999993134 s (None = still there at 40 s)
+  report left on disk: status Interrupted | issues ['RuntimeError · Live engine stopped without a final marker']

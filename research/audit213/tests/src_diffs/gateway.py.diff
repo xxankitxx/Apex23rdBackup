@@ -1,0 +1,29 @@
+--- before:research/ui30/build/before_mend_1720/apex/gateway.py
++++ now:apex/gateway.py
+@@ -227,2 +227,26 @@
+     return Response(_index_html(), media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-store"})
++
++
++@app.get("/shadow-24")
++def live_shadow_comparison():
++    """Only serve the current day's separately written paper comparison."""
++    from pathlib import Path
++    directory = "shadow24" if config.PORT == 8780 else f"shadow24_{config.PORT}"
++    root = Path(config.DATA_DIR) / directory
++    try:
++        pointer = root / "current.txt"
++        if (os.environ.get("APEX_SHADOW24") == "0" or
++                pointer.stat().st_mtime < float(os.environ.get("APEX_SHADOW24_AFTER", "0"))):
++            raise ValueError("not this launch")
++        current = pointer.read_text(encoding="ascii")
++        if not re.fullmatch(config.now_ist().date().isoformat() + "/[0-9a-f]{32}", current):
++            raise ValueError("not today's comparison")
++        page = (root / current / "comparison.html").read_bytes()
++        page = page.replace(b"<!-- live-refresh -->", b'<script src="/static/shadow24.js"></script>')
++    except (OSError, ValueError):
++        page = ('<title>Shadow books</title><meta http-equiv="refresh" content="10">'
++                "<h2>Today's comparison is unavailable</h2>"
++                "<p>No current report yet. Checking every 10 seconds. If this persists, "
++                "check the engine log for SHADOW 24.</p>")
++    return Response(page, media_type="text/html", headers={"Cache-Control": "no-store"})
+ 

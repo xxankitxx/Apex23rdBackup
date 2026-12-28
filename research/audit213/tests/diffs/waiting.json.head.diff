@@ -1,0 +1,46 @@
+--- HEAD
++++ now:tests/fixtures/voice/waiting.json
+@@ -11,4 +11,5 @@
+  },
+  "recent": [],
++ "avwap": null,
+  "trigger": {
+   "mode": "normal",
+@@ -52,4 +53,37 @@
+   "From here I fired within 10 minutes about 1 time in 10 (normal days 19 Oct to 11 Nov; slower in the last week)."
+  ],
++ "now": {
++  "score": 0,
++  "side": null,
++  "readings": [
++   {
++    "key": "band",
++    "name": "Usual range for this time of day",
++    "dir": 0,
++    "text": "25,000 is inside 24,438 to 25,096"
++   },
++   {
++    "key": "range",
++    "name": "First 45 minutes' range",
++    "dir": 0,
++    "text": "forming until 10:00"
++   },
++   {
++    "key": "move",
++    "name": "Last 20 minutes",
++    "dir": 0,
++    "text": "+0 points (20 needed)"
++   },
++   {
++    "key": "avg",
++    "name": "Against today's average",
++    "dir": 0,
++    "text": "+0 points from 25,000 (10 needed)"
++   }
++  ],
++  "expiry": false,
++  "record": null,
++  "buy": null
++ },
+  "commentary": "I am flat. I need a 40-pt move of the forward in 20 min to a new 20-min high or low. The forward has moved +0 pts and sits 0 pts under its high. 20-min range 0 pts. From here I fired within 10 minutes about 1 time in 10 (normal days 19 Oct to 11 Nov; slower in the last week). The trigger and book-readiness indicators show which conditions are still missing. A market move without an eligible pool trigger does not become an order, and a ready setup still needs a valid contract and an eligible fill. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary."
+ }

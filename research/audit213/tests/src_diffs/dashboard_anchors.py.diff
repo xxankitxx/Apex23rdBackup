@@ -1,0 +1,35 @@
+--- before:research/ui30/build/before_mend_1720/apex/dashboard_anchors.py
++++ now:apex/dashboard_anchors.py
+@@ -277,3 +277,3 @@
+ 
+-    def view(self, now, active, far, future, expiry, future_exp):
++    def view(self, now, active, far, future, expiry, future_exp, *, marks=None):
+         end = int((now-self.open)//60)
+@@ -304,3 +304,3 @@
+         future_lines["earlier"] = earlier
+-        options = {}
++        options, exact = {}, {}
+         for k,v in active.items():
+@@ -309,3 +309,11 @@
+             p,q = self.closes[a].get(k), self.closes[b].get(k)
+-            options[k[len(expiry)+1:]] = [blend(v),blend(p,v),blend(q,p,v)]
++            key = k[len(expiry)+1:]
++            levels = options[key] = [blend(v),blend(p,v),blend(q,p,v)]
++            # Preserve display rounding and the existing location score. Only
++            # send extra precision at a displayed tie with a current mark.
++            mark = marks.get(key) if marks else None
++            if mark and mark[0] in levels[:2]:
++                prior = (p[0]*p[1]+v[0]*v[1])/(p[1]+v[1]) if p else None
++                if levels[0] != v[0] or levels[1] != prior:
++                    exact[key] = [v[0], prior]
+         # Keep both weeks near the close, including the next-week rows absent from a
+@@ -342,3 +350,3 @@
+         return dict(day=self.day, made=now, previous=a, second=b, expiry=expiry,
+-                    future=future_lines, options=options, earlier=carried)
++                    future=future_lines, options=options, earlier=carried, exactLines=exact)
+ 
+@@ -443,3 +451,3 @@
+         obs = observations(self.items,snap,now,stable,samples,marks,opened=self.open,wide=wide)
+-        result = self.view(now,*obs)
++        result = self.view(now,*obs,marks=marks)
+         if result is not None:

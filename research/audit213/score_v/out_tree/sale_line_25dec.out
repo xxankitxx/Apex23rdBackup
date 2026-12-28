@@ -1,0 +1,8 @@
+ok   lower bids not read: unknown, not short
+ok   the whole position: money after charges, units, age, eight words at most
+ok   an unread second keeps the last full sale with its age; amber after 3 s; withheld after 10 s
+ok   truly short: units covered, no money invented
+ok   another fill, contract, quantity or a sale never inherits the money
+ok   a purchase priced at the top quote is marked approximate
+ok   end to end: the observer's own published sale of the worked example feeds the line
+7 of 7

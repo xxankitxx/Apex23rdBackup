@@ -1,0 +1,32 @@
+2026-11-09 trades 12 lines 4186637 quotes 460363 parts 1 27s | part 1 ends early: EOFError
+2026-11-11 trades 4 lines 5071923 quotes 425259 parts 4 20s 
+2026-11-12 trades 3 lines 4008779 quotes 329188 parts 5 17s 
+2026-11-13 trades 3 lines 3778863 quotes 306508 parts 1 14s 
+2026-11-16 trades 1 lines 4740620 quotes 332901 parts 1 28s 
+2026-11-17 trades 10 lines 4550601 quotes 567687 parts 1 22s 
+2026-11-18 trades 6 lines 4573513 quotes 497097 parts 1 18s 
+2026-11-19 trades 1 lines 4191586 quotes 277623 parts 3 15s 
+2026-11-20 trades 4 lines 4562377 quotes 393102 parts 1 23s 
+2026-11-23 trades 30 lines 4858291 quotes 680254 parts 1 27s 
+2026-11-25 trades 10 lines 5223942 quotes 501639 parts 1 22s | part 1: registry lacks ['NIFTY|OPT|2026-12-01|26000|PE']
+2026-11-26 trades 7 lines 4098188 quotes 410817 parts 1 15s 
+2026-11-27 trades 5 lines 4370271 quotes 392513 parts 1 19s 
+2026-11-30 trades 1 lines 4591116 quotes 290699 parts 1 20s 
+2026-12-01 trades 1 lines 4647372 quotes 287324 parts 1 17s 
+2026-12-02 trades 3 lines 4265152 quotes 322457 parts 1 15s 
+2026-12-03 trades 2 lines 3727386 quotes 301191 parts 2 13s | part 1 ends early: EOFError
+2026-12-04 trades 6 lines 4049033 quotes 390382 parts 1 15s 
+2026-12-07 trades 4 lines 4123657 quotes 378193 parts 1 19s 
+2026-12-08 trades 13 lines 4683982 quotes 636374 parts 1 40s 
+2026-12-09 trades 9 lines 3889854 quotes 431122 parts 2 54s | part 1 ends early: EOFError
+2026-12-10 trades 3 lines 4132157 quotes 396365 parts 1 50s 
+2026-12-11 trades 6 lines 4495771 quotes 488772 parts 1 40s 
+2026-12-14 trades 6 lines 4106050 quotes 428055 parts 1 51s 
+2026-12-15 trades 15 lines 4154954 quotes 492123 parts 1 54s 
+2026-12-16 trades 1 lines 4520825 quotes 323327 parts 1 59s 
+2026-12-17 trades 5 lines 4389298 quotes 423134 parts 1 67s 
+2026-12-18 trades 5 lines 4060157 quotes 418267 parts 1 37s 
+2026-12-21 trades 3 lines 4470726 quotes 345900 parts 1 62s 
+2026-12-22 trades 6 lines 4465129 quotes 447889 parts 1 53s 
+2026-12-23 trades 4 lines 4107549 quotes 440206 parts 1 31s 
+DONE

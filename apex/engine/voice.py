@@ -16,7 +16,7 @@ from collections import deque
 
 import numpy as np
 
-from .. import config
+from .. import book_names, config
 
 # "How close am I": chance the trigger fires within 5 / 10 / 15 minutes from each phase and progress bucket.
 # R12 pilot (4 to 6 Nov, every second counted, so the seconds are dependent): a rough guide, not a forecast.
@@ -32,22 +32,9 @@ P_FIRE = {
 P_FIRE_NOTE = "normal days 19 Oct to 11 Nov; slower in the last week"
 
 # 2 Dec (owner: "I don't understand fully well which book gave that trade"): each pool book in plain words.
-BOOK_WORDS = {
-    "ts_c20_9y": ("Leader", "buys a pullback inside a strong 20-minute move"),
-    "c20_9y": ("Leader (plain exits)", "buys a pullback inside a strong 20-minute move"),
-    "spot_orb45": ("Opening-range book", "buys a break of the first 45 minutes' high or low"),
-    "apex_edge": ("Pullback book", "buys a pullback to a level after an impulse"),
-    "noise_brk": ("Breakout book", "buys when Nifty leaves its usual range for the time of day"),
-    "spot_pb45": ("Filler book", "buys an index pullback; in the account only in the hour after a losing Leader trade on that side"),
-    "ec_noise_brk": ("Breakout book (early cut)", "the Breakout book, sold if 7 % under its entry in the first 3 minutes"),
-    "mem_brk": ("Memory-break book", "in the first five minutes, buys an option that closes back over the top of yesterday's fall on five times the volume"),
-    "itm_vw": ("ITM VWAP book", "on expiry days, buys when the in-the-money call, put and the future are on one side of their VWAPs"),
-}
-
-
+# 25 Dec: the words are in the one table, apex/book_names.py.
 def book_words(name):
-    w = BOOK_WORDS.get(name or "")
-    return {"book": name, "name": w[0] if w else (name or "unknown book"), "what": w[1] if w else ""}
+    return {"book": name, "name": book_names.name(name), "short": book_names.short(name), "what": book_names.what(name)}
 
 
 MODES = ("WAITING", "IMPULSE", "ARMED", "ZONE", "PENDING", "HOLDING", "EXITING", "CLOSED", "STOOD_DOWN", "PAUSED", "OFF")
@@ -68,6 +55,26 @@ def _fin(x):
         return False
 
 
+def _cash(x):
+    """a finite number of rupees, else None (never a bool or text)."""
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else None
+
+
+def _sold_line(t):
+    """the card's line for the trade just closed. docs/186 A4: a true-fill account trade's exit and percent are the
+    RULE's figures, so they are named as such and the account's cash result follows. Other trades: as before."""
+    ret = _f(t.get("ret_pct")) or 0.0
+    if not t.get("true_fill"):
+        return (f"I sold at {t.get('exit'):.2f} ({ret:+.1f} %) at {t.get('time_out')}, "
+                f"{_reason_words(t.get('reason'))}.")
+    net = _cash(t.get("net_rs"))
+    whole = 0 if net is None else int(abs(net) + 0.5)       # whole rupees, as everywhere on the page (25 Dec)
+    acct = ("Account cash result unknown" if net is None else
+            f"Account {'−' if net < 0 and whole else '+'}₹{whole:,} after charges")
+    return (f"Rule exit {t.get('exit'):.2f} ({ret:+.1f} % at rule prices) at {t.get('time_out')}, "
+            f"{_reason_words(t.get('reason'))}. {acct}.")
+
+
 def _clock(t_open, i):
     return time.strftime("%H:%M", time.localtime(t_open + i)) if _fin(t_open) else None
 
@@ -79,7 +86,8 @@ def _mins(s):
 
 
 EXIT_WORDS = {"SL": "my premium stop", "FWD_TRAIL": "my forward trail", "FLOOR": "my profit floor",
-              "PREM_TRAIL": "my premium trail", "CLOCK": "the hold clock"}
+              "PREM_TRAIL": "my premium trail", "CLOCK": "the hold clock", "TARGET": "my target",
+              "LOCK": "my profit lock", "SPOT_STOP": "my Nifty stop", "SPOT_TARGET": "my Nifty target"}
 
 
 def _hm(m):
@@ -108,6 +116,17 @@ def _odds_words(p):
     return "rarely"
 
 
+def _managed_quote_status(quote, key):
+    """A stale bid may be labelled as old. An invalid bid cannot be shown."""
+    from .summit_entry import finite
+    if not quote or not key or quote.get("key") != key:
+        return "no_bid"
+    age, bid, ask = quote.get("age"), quote.get("bid"), quote.get("ask")
+    if not finite(age) or age < 0 or not finite(bid) or bid <= 0 or not finite(ask) or ask < bid:
+        return "no_bid"
+    return "old" if age > config.EXIT_QUOTE_STALE_S else None
+
+
 class Voice:
     def __init__(self):
         self.v = None
@@ -130,6 +149,9 @@ class Voice:
             return None, None
         from .conductor import BOOK
         day = getattr(c, "day", None)
+        if getattr(c, "policy", None) in ("summit", "pair"):     # 24 Dec: the pair follows both books on every kind of day
+            # One council adapter cannot represent the full pool.
+            return (c.members[0]["book"] if c.members else None), None
         regime_mode = getattr(c, "regime_mode", False) or (getattr(c, "name", None) == BOOK and day and day >= "2026-11-21")
         dte0 = getattr(eng, "dte0", False)
         if not dte0:
@@ -375,10 +397,93 @@ class Voice:
             return None
 
     # ── the held position ──────────────────────────────────────────────────────
+    def _council_snapshot(self, eng, pos):
+        """Display the actual adapter's fixed levels on the fill step.
+        Its first held tick supplies clocks and dynamic trails later."""
+        src = pos.get("src")
+        if pos.get("exit_plan") != "source" or src not in ("ts_c20_9y", "noise_brk"):
+            return pos
+        ad = self._adapter(eng, src)
+        params = getattr(getattr(ad, "strat", None), "p", None) or {}
+        rules = dict(pos.get("rules") or {})
+        expiry = getattr(getattr(ad, "D", None), "dte0", None)
+        if expiry is not None:
+            rules.setdefault("mode", "expiry" if expiry else "normal")
+            rules.setdefault("flat_at", "15:00" if expiry else "15:20")
+        if params.get("sl"):
+            rules.setdefault("sl_pct", 100*params["sl"])
+            rules.setdefault("sl_px", pos["entry"]*(1-params["sl"]))
+        if src == "ts_c20_9y" and rules.get("mode") == "expiry" and params.get("tp"):
+            rules["tp_pct"] = 100*params["tp"]
+        return dict(pos, rules=rules)
+
+    @staticmethod
+    def _paper_ladder(ctx, pos, now, params):
+        """Mirror paper.check_exit's active manager. No distance from a bid
+        to a last-print or spot threshold, and no guessed forced-flat time."""
+        e = float(pos["entry"])
+        held = max(0.0, now - float(pos["t_in"]))
+        day = ctx.get("now_dt") or pos.get("plan_day")
+        trading_day = day.date().isoformat() if hasattr(day, "date") else str(day)
+        expiry = str(pos.get("expiry")) == trading_day and day is not None
+        times = [config.flatten_at(day, expiring=expiry)]
+        if params.get("pb_flatten"):
+            times.append(tuple(params["pb_flatten"]))
+        timers = [t for t in (params.get("max_hold_s"), params.get("dte0_max_hold_s") if expiry else 0)
+                  if t and t > 0]
+        r = dict(flat_at="%02d:%02d" % min(times), held_s=held,
+                 clock_left_s=max(0.0, min(timers)-held) if timers else None,
+                 peak_pct=100 * (pos["peak_pts"]/e) if _fin(pos.get("peak_pts")) else None)
+        levels = []
+
+        def level(kind, label, basis, value):
+            if _fin(value) and float(value) > 0:
+                levels.append(dict(kind=kind, label=label, price_basis=basis, px=_f(value, 2)))
+
+        target, stop = params.get("prem_tgt"), params.get("prem_stop")
+        if pos.get("fill"):
+            target, stop = params.get("fill_tgt", 10.), params.get("fill_stop", 7.)
+        if target:
+            level("TARGET", f"premium target +{target:g} %", "print", e*(1+target/100))
+        else:
+            pb, orb = pos.get("pb") or {}, pos.get("orb") or {}
+            side = pos.get("dir") or (1 if pos.get("rr") == "CE" else -1)
+            floor = pos.get("stop_spot")
+            goal = pos.get("target_spot")
+            if orb:
+                floor = orb.get("stop")
+                if goal is None and _fin(pos.get("spot_in")):
+                    goal = next((v for v, _ in (pos.get("lv_ahead") or [])
+                                 if (v-pos["spot_in"])*side >= params.get("orb_gap", 15.)), None)
+            elif pb:
+                floor = pb.get("origin")
+                if _fin(pb.get("ext_px")) and _fin(pb.get("rng")):
+                    goal = pb["ext_px"] + side*params.get("pb_ext", 1.)*pb["rng"]
+            level("SPOT_STOP", "stop on Nifty", "spot", floor)
+            level("SPOT_TARGET", "target on Nifty", "spot", goal)
+        stops = [s for s in (stop, params.get("prem_hard_stop")) if s and s > 0]
+        if stops:
+            stop = min(stops)
+            level("SL", f"premium stop -{stop:g} %", "print", e*(1-stop/100))
+        if params.get("lock_pct") and params.get("lock_trail_pct"):
+            if pos.get("lock_armed"):
+                level("LOCK", "profit lock", "print", pos.get("lock_floor"))
+            else:
+                # Display only. Match the live card's upward paisa rounding.
+                # The fresh-price comparison and arming stay in paper.py.
+                trigger = math.ceil(e * (1 + params["lock_pct"] / 100) * 100 - 1e-6) / 100
+                level("LOCK_ARM", "profit lock starts here", "print", trigger)
+        return r, levels
+
     def _hold(self, ctx, pos, now):
         r = pos.get("rules") or {}
         policy = (pos.get("conviction") or {}).get("execution_policy") or {}
-        if not r and policy.get("source") == "apex_edge":
+        manager = {"premium": "apex_edge", "structure": "spot_pb45"}.get(pos.get("exit_plan"), pos.get("src"))
+        managed = pos.get("exit_plan") is not None
+        paper_policy = managed and manager in ("spot_orb45", "apex_edge", "spot_pb45")
+        if paper_policy:
+            r, paper_levels = self._paper_ladder(ctx, pos, now, config.VARIANTS[manager])
+        elif not r and policy.get("source") == "apex_edge":
             e = float(pos["entry"])
             stop = policy.get("premium_stop_pct")
             held = max(0.0, now - float(pos["t_in"]))
@@ -391,22 +496,52 @@ class Voice:
         age = o.get("age")
         # 15 Nov (review): the held price can be old (a feed gap, a stale quote). The card says so and never calls an
         # old price "now"; a sale needs a fresh quote (paper.request_exit waits for one).
-        if (ctx.get("blackout") or {}).get("on"):
-            stale = "gap"
+        if managed:
+            stale = _managed_quote_status(o, pos.get("key"))
+            if stale == "no_bid":
+                bid = None
         elif not bid:
             stale = "no_bid"
         elif _fin(age) and float(age) > config.EXIT_QUOTE_STALE_S:
             stale = "old"
         else:
             stale = None
-        pk = (pos.get("key"), pos.get("t_in"))
+        if (ctx.get("blackout") or {}).get("on"):
+            stale = "gap"
+        pk = (pos.get("key"), pos.get("t_in"), pos.get("src"), pos.get("exit_plan"))
         if self._level_pk != pk:                 # a new position never inherits the last one's level
             self._level_pk, self._level = pk, (None, None, 0.0)
         e = float(pos["entry"])
-        dl = abs(o.get("delta") or 0.5)
+        dl = abs(float(o["delta"])) if _fin(o.get("delta")) else 0.5
         ret = 100.0 * (bid / e - 1.0) if bid else None
+        # docs/186 A4: a true-fill account paid fill_entry, not the rule's entry `e` (display only)
+        paid = _cash(pos.get("fill_entry")) if pos.get("true_fill") else None
+        paid = paid if paid and paid > 0 else None
         ex = []
-        if policy.get("source") == "apex_edge" and policy.get("premium_target_pct") is not None:
+        if paper_policy:
+            ex.extend(paper_levels)
+            ltp, spot = _cash(o.get("ltp")), _cash(ctx.get("spot"))
+            up = 1 if pos.get("rr") == "CE" else -1
+            for x in ex:                             # 25 Dec: how far each is, so the card can warn before the sale (words only)
+                k = x["kind"]
+                if k in ("TARGET", "SL", "LOCK") and ltp:
+                    x["away_px"] = _f(x["px"] - ltp if k == "TARGET" else ltp - x["px"], 2)
+                elif k in ("SPOT_STOP", "SPOT_TARGET") and spot:
+                    x["away_spot"] = _f((spot - x["px"]) * up if k == "SPOT_STOP" else (x["px"] - spot) * up)
+        elif managed and manager == "ts_c20_9y" and r.get("mode") == "expiry" and r.get("tp_pct"):
+            target = r["tp_pct"]
+            ex.append(dict(kind="TARGET", label=f"expiry target +{target:g} %", price_basis="bid",
+                           px=_f(e * (1+target/100), 2)))
+        elif managed and manager == "ts_c20_9y" and r.get("mode") == "normal":
+            from .council.c20_9y_st15 import ST
+            peak = r.get("peak_bid")
+            if _fin(peak) and peak / e - 1 >= ST["PK"]:
+                label = "stall test cleared by peak bid"
+            else:
+                label = (f"stall check from {ST['AFTER']/60:g} min if peak below +{100*ST['PK']:g}% "
+                         f"and bid within ±{100*ST['BAND']:g}%")
+            ex.append(dict(kind="STALL_CHECK", label=label))
+        elif policy.get("source") == "apex_edge" and policy.get("premium_target_pct") is not None:
             target = float(policy["premium_target_pct"])
             ex.append({"kind": "TARGET", "label": f"premium target +{target:g} %",
                        "px": e * (1 + target / 100)})
@@ -426,12 +561,18 @@ class Voice:
             ex.append({"kind": "PREM_TRAIL", "label": f"premium trail {r.get('pt_give_pct') or 8:.0f} % off the peak",
                        "px": _f(r["pt_trail_px"], 2), "away_px": _f(bid - r["pt_trail_px"], 2) if bid else None})
         if _fin(r.get("clock_left_s")):
-            ex.append({"kind": "CLOCK", "label": "hold clock", "left_s": int(max(0, r["clock_left_s"]))})
-        ex.append({"kind": "TIME", "label": "forced flat", "at": r.get("flat_at") or "15:20"})
-        near = [x for x in ex if x.get("away_px") is not None]
-        nearest = min(near, key=lambda x: x["away_px"]) if near else None
+            ex.append({"kind": "CLOCK", "label": "time limit", "left_s": int(max(0, r["clock_left_s"]))})
+        if r.get("flat_at") or not managed:
+            ex.append({"kind": "TIME", "label": "sold at the latest", "at": r.get("flat_at") or "15:20"})
+        for row in ex:
+            if "px" in row:
+                row.setdefault("price_basis", "bid")
+        def gap(x):                              # in rupees of premium; a Nifty level's distance goes through the option's delta
+            return x["away_px"] if x.get("away_px") is not None else x["away_spot"] * dl
+        near = [x for x in ex if x.get("away_px") is not None or x.get("away_spot") is not None]
+        nearest = min(near, key=gap) if near else None
         pending = bool(pos.get("pending"))
-        near_px = nearest is not None and nearest["away_px"] <= 0.04 * e
+        near_px = nearest is not None and gap(nearest) <= 0.04 * e
         near_clock = bool(_fin(r.get("clock_left_s")) and r["clock_left_s"] < 300)
         # the exit that is actually close: a price exit within 4 % of the entry, else the clock when it has under
         # 5 minutes left (15 Nov review: the clock used to be announced under the nearest price exit's name)
@@ -440,7 +581,7 @@ class Voice:
             cand = "EXITING"
         elif near_px or near_clock:
             cand = "NEAR"
-        elif _fin(r.get("floor_px")) and r["floor_px"] >= e:
+        elif _fin(r.get("floor_px")) and r["floor_px"] >= (paid or e):   # docs/186 A4: a true fill's floor vs the price PAID
             cand = "PROTECTED"
         else:
             cand = "HOLD"
@@ -464,7 +605,15 @@ class Voice:
         if held_s is None and pos.get("t_in") is not None:
             held_s = max(0.0, now - float(pos["t_in"]))
         exit_pending = bool(pos.get("pending"))
-        return {"key": pos.get("key"), "rr": pos.get("rr"), "strike": pos.get("strike"), "lots": pos.get("lots"),
+        true_fill = {}
+        if pos.get("true_fill"):                 # docs/186 A4: keys only on a true-fill position; others unchanged
+            true_fill["true_fill"] = True
+            if paid:
+                true_fill.update(fill_entry=_f(paid, 2), acct_ret_pct=_f(100.0 * (bid / paid - 1.0)) if bid else None)
+        return {**true_fill, "key": pos.get("key"), "rr": pos.get("rr"), "strike": pos.get("strike"), "lots": pos.get("lots"),
+                "exit_plan": pos.get("exit_plan"), "manager": manager, "mark_basis": "top bid",
+                "trigger_t": pos.get("trigger_t"), "fill_t": pos.get("t_in"),
+                "entry_provenance": (pos.get("conviction") or {}).get("provenance"),
                 "entry": _f(e, 2), "bid": _f(bid, 2), "ret_pct": _f(ret), "peak_pct": _f(r.get("peak_pct")),
                 "since": pos.get("time_in"), "src": pos.get("src"), "from": book_words(pos.get("src")),
                 "record": self._record(pos), "why": pos.get("why"), "held_s": _f(held_s, 0) if _fin(held_s) else None,
@@ -496,19 +645,27 @@ class Voice:
         head = (f"I hold {h['lots']} lots of the {h['strike']:.0f} {h['rr']} ({side}), "
                 f"{h['ret_pct']:+.1f} % {when}" if h["ret_pct"] is not None else
                 f"I hold {h['lots']} lots of the {h['strike']:.0f} {h['rr']}")
+        if h.get("true_fill") and h["ret_pct"] is not None:   # docs/186 A4: the percent is on the RULE entry
+            head = (f"I hold {h['lots']} lots of the {h['strike']:.0f} {h['rr']} ({side}), "
+                    f"{h['ret_pct']:+.1f} % on the rule entry {when}")
+            if h.get("acct_ret_pct") is not None:
+                head += (f" · account {h['acct_ret_pct']:+.1f} % at the "
+                         f"{'last' if stale else 'top'} bid before charges")
         if h["peak_pct"] is not None:
-            head += f", best {h['peak_pct']:+.1f} %"
+            # 23 Dec (docs/187 B1): the best point is measured on the RULE entry; after the account clause it read as the account's
+            head += (f", rule best {h['peak_pct']:+.1f} %" if h.get("true_fill") and h["ret_pct"] is not None
+                     else f", best {h['peak_pct']:+.1f} %")
         head += "."
         fr = h.get("from") or {}
         if fr.get("book"):
-            head += f" The {fr['name'].lower()} ({fr['book']}) gave this trade" + (f": it {fr['what']}." if fr.get("what") else ".")
+            head += f" {fr['name']} gave this trade." + (f" {fr['what']}" if fr.get("what") else "")
         lines = []
         firsts = []
         for x in h["exits"]:
             if x["kind"] == "SL":
-                firsts.append(f"bid {x['px']:.2f} ({x.get('label') or 'configured premium stop'})")
+                firsts.append(f"{x.get('price_basis', 'bid')} {x['px']:.2f} ({x.get('label') or 'configured premium stop'})")
             elif x["kind"] == "TARGET":
-                firsts.append(f"premium {x['px']:.2f} ({x['label']})")
+                firsts.append(f"{x.get('price_basis', 'premium')} {x['px']:.2f} ({x['label']})")
             elif x["kind"] == "FWD_TRAIL":
                 firsts.append(f"forward back to {x['fwd_level']:,.0f}" +
                               (f" ({x['away_fwd']:.0f} pts away)" if x.get("away_fwd") is not None else ""))
@@ -597,15 +754,57 @@ class Voice:
             lines.append(f"From here I fired within 10 minutes {_odds_words(p)} ({P_FIRE_NOTE}).")
         return head, lines[:4]
 
+    def _unchanged(self, eng, ctx, cb, second):
+        # Throttle price prose, never a same-second ownership or exit transition.
+        pos = cb.pos or {}
+        owner = cb.ctl.get("owner") or {}
+        turn = eng.books.get("summit_turn")
+        quote_status = None
+        if pos.get("exit_plan"):
+            q = (ctx.get("by_key") or {}).get(pos.get("key"))
+            quote_status = _managed_quote_status(q, pos.get("key"))
+        key = (second, id(cb), id(cb.pos), quote_status, pos.get("key"), pos.get("t_in"), pos.get("src"),
+               pos.get("exit_plan"), bool(pos.get("pending")), bool(pos.get("unresolved")),
+               pos.get("pressure_at"), bool(pos.get("pressure_waiting")), len(cb.trades),
+               owner.get("book"), owner.get("t"), owner.get("key"), ctx.get("kill"),
+               bool((ctx.get("blackout") or {}).get("on")), getattr(eng.conductor, "events", 0),
+               bool(turn and turn.pos), bool(turn and turn.ctl.get("pending_entry")))
+        if self._last_i == key:
+            return True
+        self._last_i = key
+        return False
+
+    @staticmethod
+    def _source_status(name, book, cb, now, expiry):
+        """Source state only. Idle is not permission to trade."""
+        from . import summit
+        state, detail = "idle", "No current trigger. Admission is checked on a signal."
+        if book is None:
+            state, detail = "missing", "Source book unavailable"
+        elif book.pos:
+            state, detail = "holding", "Source holds its own position"
+        elif book.ctl.get("pending_entry"):
+            state, detail = "pending", "Source awaits a print. Account acceptance is separate."
+        elif name == summit.BRK and expiry:
+            state, detail = "inactive", "Breakout is inactive on expiry"
+        elif name == summit.FILL and "filler" in summit.rules_for("summit", cb.day):
+            sides = sorted({t["rr"] for t in cb.trades if not t.get("adjustment")
+                            and t.get("rr") in ("CE", "PE") and summit.fam(t.get("src")) == "Leader"
+                            and summit.loss(t) and _fin(t.get("t_out"))
+                            and 0 <= now-float(t["t_out"]) < 60*summit.P["filler_min"]})
+            if not sides:
+                state, detail = "inactive", "No same-side Leader loss or scratch in the last hour"
+            else:
+                detail = "Filler window open for " + " and ".join(sides) + ". Other checks still apply."
+        return dict(book=name, state=state, ready=False, veto=None, text=detail)
+
     def _view_non_council(self, eng, ctx, cb, now, name):
         """Render truthful live status when the lead pool book is non-council (ad is None),
         so the Conductor card never claims 'The Conductor is not running.' while trading."""
         from datetime import datetime
         c = getattr(eng, "conductor", None)
-        i = int(now)
-        if self._last_i == i:
+        if self._unchanged(eng, ctx, cb, int(now)):
             return self.v
-        self._last_i = i
         self.v = None
         now_dt = ctx.get("now_dt") or getattr(eng, "now_dt", None)
         if now_dt is None:
@@ -616,8 +815,11 @@ class Voice:
                "recent": list(getattr(c, "recent", ()) or ())[-5:]}
         out["avwap"] = self._avwap(eng, cb.pos, now)
         if cb.pos:
-            h = self._hold(ctx, cb.pos, now)
+            h = self._hold(ctx, self._council_snapshot(eng, cb.pos), now)
             h["cond"] = self._conditions(eng, cb.pos, now=now)
+            turn = eng.books.get("summit_turn")
+            h["turn_status"] = ("unavailable" if turn is None else "busy" if turn.pos
+                                else "pending" if turn.ctl.get("pending_entry") else "idle")
             out["hold"] = h
             out["mode"] = "EXITING" if h["level"] == "EXITING" else "HOLDING"
             out["headline"], out["lines"] = self._say_hold(h)
@@ -626,8 +828,8 @@ class Voice:
             own = cb.ctl["owner"]
             self._level = (None, None, 0.0)
             out["mode"] = "PENDING"
-            out["headline"] = (f"My trigger fired at {own.get('time') or ''} from the {book_words(own.get('book'))['name'].lower()} "
-                               f"({own.get('book')}). I am buying at the next print.")
+            out["headline"] = (f"My trigger fired at {own.get('time') or ''} from {book_names.short(own.get('book'))}. "
+                               f"The order awaits an eligible print and can still lapse.")
             out["lines"] = [str(own.get("why") or "")]
         else:
             self._level = (None, None, 0.0)
@@ -654,7 +856,8 @@ class Voice:
             else:
                 pb = (ctx.get("pb") or getattr(eng, "_pb_view", None) or {})
                 day = ctx.get("day") or {}
-                dte0 = bool(getattr(eng, "dte0", False))
+                dte0 = (str(ctx.get("w0")) == str(getattr(c, "day", "")) if ctx.get("w0") else
+                        bool(getattr(eng, "dte0", False)))
                 books = []
                 for m in (c.members if c is not None else ()):
                     bn = m["book"]
@@ -664,11 +867,15 @@ class Voice:
                         row.update(ready=False, text="not running")
                     elif b.pos or b.ctl.get("pending_entry"):
                         row.update(ready=False, text="holding its own copy")
+                    if getattr(c, "policy", None) == "summit":
+                        row = self._source_status(bn, b, cb, now, dte0)
                     books.append(row)
                 mode = "WAITING"
                 lines = []
                 sp = ctx.get("spot")
-                if pb.get("ok") and pb.get("rng"):
+                if getattr(c, "policy", None) == "summit":
+                    head = f"Summit is flat. Monitoring {len(books)} source books for an eligible trigger."
+                elif pb.get("ok") and pb.get("rng"):
                     imp_pts = pb.get("rng") or 0.0
                     d_imp = pb.get("d") or 1
                     side_word = "CALL" if d_imp > 0 else "PUT"
@@ -693,12 +900,16 @@ class Voice:
                 t = self._closed[1]
                 out["closed"] = {"exit": t.get("exit"), "ret_pct": _f(t.get("ret_pct")), "reason": t.get("reason"),
                                  "time": t.get("time_out")}
-                out["lines"].insert(0, f"I sold at {t.get('exit'):.2f} ({_f(t.get('ret_pct')) or 0.0:+.1f} %) at {t.get('time_out')}, "
-                                       f"{_reason_words(t.get('reason'))}.")
+                if t.get("true_fill"):           # docs/186 A4: the account's own result beside the rule figure
+                    out["closed"].update(true_fill=True, net_rs=_cash(t.get("net_rs")))
+                out["lines"].insert(0, _sold_line(t))
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
         out["now"] = self._side_now(eng, ctx, cb)
-        from .decision_commentary import paragraph
-        if config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
+        from .decision_commentary import is_pair, paragraph
+        if is_pair(c):                           # 24 Dec: the pair account's own short words (headline, lines, commentary)
+            from .decision_commentary import pair_commentary
+            pair_commentary(out, eng, ctx, cb, c, now)
+        elif config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
             from .decision_commentary import summit_commentary
             summit_commentary(out, cb.pos, ctx, c)
         else:
@@ -708,6 +919,16 @@ class Voice:
 
     # ── once a second ──────────────────────────────────────────────────────────
     def view(self, eng, ctx):
+        from .decision_commentary import is_pair, pair_plain
+        if not is_pair(getattr(eng, "conductor", None)):
+            return self._view(eng, ctx)
+        try:
+            return self._view(eng, ctx)
+        except Exception:                        # 24 Dec: the pair's card degrades to one plain line, and the fault still
+            self.v = pair_plain(eng)             # reaches engine._safe, which logs it and carries on with the step
+            raise
+
+    def _view(self, eng, ctx):
         from . import conductor as conductor_mod
         now = float(ctx.get("now_s") or time.time())
         cb = eng.books.get(conductor_mod.BOOK) if getattr(eng, "books", None) else None
@@ -715,16 +936,18 @@ class Voice:
         name, ad = self._lead(eng)
         if cb is None or c is None or not getattr(c, "members", None):
             self.v = {"v": 1, "mode": "OFF", "headline": "The Conductor is not running.", "lines": []}
-            from .decision_commentary import paragraph
+            from .decision_commentary import is_pair, pair_plain, paragraph
+            if is_pair(c):
+                self.v = dict(pair_plain(None), headline="The account is not running.", commentary="The account is not running.")
+                return self.v
             self.v["commentary"] = paragraph(self.v)
             return self.v
         if ad is None:
             return self._view_non_council(eng, ctx, cb, now, name)
         D, s = ad.D, ad.strat
         i = int(now - D.t_open)
-        if self._last_i == i:
+        if self._unchanged(eng, ctx, cb, i):
             return self.v
-        self._last_i = i
         self.v = None                            # 15 Nov (review): a fault below leaves NO card for this second, never
         #                                          the last second's card with its old time (engine._safe logs the fault)
         out = {"v": 1, "t": now, "time": time.strftime("%H:%M:%S", time.localtime(now)), "lead": name,
@@ -743,8 +966,8 @@ class Voice:
             own = cb.ctl["owner"]
             self._level = (None, None, 0.0)
             out["mode"] = "PENDING"
-            out["headline"] = (f"My trigger fired at {own.get('time') or ''} from the {book_words(own.get('book'))['name'].lower()} "
-                               f"({own.get('book')}). I am buying at the next print.")
+            out["headline"] = (f"My trigger fired at {own.get('time') or ''} from {book_names.short(own.get('book'))}. "
+                               f"I am buying at the next print.")
             out["lines"] = [str(own.get("why") or "")]
         else:
             self._level = (None, None, 0.0)
@@ -803,8 +1026,9 @@ class Voice:
                 t = self._closed[1]
                 out["closed"] = {"exit": t.get("exit"), "ret_pct": _f(t.get("ret_pct")), "reason": t.get("reason"),
                                  "time": t.get("time_out")}
-                out["lines"].insert(0, f"I sold at {t.get('exit'):.2f} ({_f(t.get('ret_pct')) or 0.0:+.1f} %) at {t.get('time_out')}, "
-                                       f"{_reason_words(t.get('reason'))}.")
+                if t.get("true_fill"):           # docs/186 A4: the account's own result beside the rule figure
+                    out["closed"].update(true_fill=True, net_rs=_cash(t.get("net_rs")))
+                out["lines"].insert(0, _sold_line(t))
         out["lines"] = [x for x in out.get("lines") or [] if x][:5]
         out["now"] = self._side_now(eng, ctx, cb, D, i)
         from .decision_commentary import paragraph
@@ -820,7 +1044,15 @@ class Voice:
     def _day(cb):
         ts = [t for t in cb.trades if not t.get("adjustment")]
         w = sum(1 for t in ts if (t.get("pnl_rs") or 0) > 0)
-        return {"trades": len(ts), "won": w, "pnl_rs": round(sum(t.get("pnl_rs") or 0 for t in ts))}
+        out = {"trades": len(ts), "won": w, "pnl_rs": round(sum(t.get("pnl_rs") or 0 for t in ts))}
+        # docs/184 (183 C-02): on a true-fill day the account's cash moved by net_rs, not pnl_rs. The three keys above
+        # stay as they were (rule prices); these are added beside them for the card. Display only.
+        from . import paper
+        a = paper._account_totals(cb.trades)
+        if a is not None:
+            out.update(net_rs=a["net_rs"], won_net=a["wins"], lost_net=a["losses"], net_trades=a["trades"],
+                       estimated=a["estimated"])
+        return out
 
 
 def _reason_words(r):

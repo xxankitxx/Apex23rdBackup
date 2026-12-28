@@ -1,0 +1,11 @@
+ok S/R · one print stamped a second earlier does not erase a held level
+ok S/R · a stamp one second ahead of the laptop is not a gap
+ok S/R · eight seconds without a trade, quotes still arriving, is not a gap
+ok S/R control · a silent quote, a counted gap and a real rewind still restart the watch
+ok S/R · the map of the nearest levels is the same for a call and a put; only the sentence is the side’s own, and the card words it alike
+ok S/R · LEVEL_HISTORY_REPAIR false: an ordinary late print erases the level, as before
+ok OI · a repeated broker chain is no reading, not a covered zero
+ok OI · twenty minutes of change is not scored as one 100 s step
+ok OI control · a moving centre alone and equal offsetting changes give no direction
+ok OI · REPEATED_OI_POLL_REPAIR false: counted as before, but the row states the true age, never "fresh"
+ok Sellers · a zero from two disagreeing methods is not called quiet

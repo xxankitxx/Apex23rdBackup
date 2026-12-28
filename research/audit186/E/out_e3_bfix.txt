@@ -1,0 +1,45 @@
+fixture position {"key":"NIFTY|OPT|2026-12-24|25000|CE","t_in":101.2,"trigger_t":101,"rr":"CE","strike":25000,"src":"ts_c20_9y","qty":975}
+
+(i) closed row with t_out exactly at the session-end second, arriving on a DONE/CLOSED publication
+i-a  held 199.5 | DONE@200 flat + row t_out=200            -> fill reading@198 age - lag 96.8 | decision NONE | close reading@199.5 age 0.5
+i-b  same, phase CLOSED only (feed still LIVE)             -> fill reading@198 age - lag 96.8 | decision NONE | close reading@199.5 age 0.5
+i-c  last held reading AT 200 | DONE@200.5 row t_out=200   -> fill reading@199 age - lag 97.8 | decision NONE | close reading@200 age 0
+i-d  only reading 194 (6 s before) | DONE@200 row=200      -> fill reading@193 age - lag 91.8 | decision NONE | close GAP (last held reading 6 s before the sale)
+i-e  same publication repeated 3x (gateway re-sends)       -> fill reading@199 age - lag 97.8 | decision NONE | close reading@199.5 age 0.5
+
+(ii) still open on the last live publication; closed row only on a terminal publication
+ii-a held 199.5 | DONE@200.5 flat + row t_out=200.2        -> fill reading@199 age - lag 97.8 | decision NONE | close reading@199.5 age 0.7
+ii-b DONE@200.5 STILL HELD | DONE@201 flat + row 200.2     -> fill reading@199 age - lag 97.8 | decision NONE | close GAP (publication break before sale)
+ii-b live control: held 199.5 | LIVE flat@200.5 + row 200.2 -> fill reading@199 age - lag 97.8 | decision NONE | close reading@199.5 age 0.7
+ii-c DONE@200.5 flat, NO row | DONE@201 flat + row 200.2   -> fill reading@199 age - lag 97.8 | decision NONE | close GAP (publication break before sale)
+ii-d terminal publications never carry the row             -> fill reading@199 age - lag 97.8 | decision NONE | close NONE
+ii-e feed DEAD (not DONE), phase CAS-MATCH, flat + row     -> fill reading@199 age - lag 97.8 | decision NONE | close NONE
+ii-e   ...then a CLOSED publication @202                   -> fill reading@199 age - lag 97.8 | decision NONE | close GAP (publication break before sale)
+ii-e   ...or the feed comes back LIVE @201                 -> fill reading@199 age - lag 97.8 | decision NONE | close GAP (publication break before sale)
+
+(iii) the day rolls before the closed row is seen; and what reset("session") does to an unsettled held trade
+iii-a day 1, held, unsettled                               -> fill reading@198 age - lag 96.8 | decision NONE | close NONE
+iii-a first publication of 2026-12-24 (flat, new list)     -> NO STAGE RECORD AT ALL
+     scope changed: true | day-1 stages left in sessionStorage: [["[\"NIFTY|OPT|2026-12-24|25000|CE\",101.2,\"ts_c20_9y\",101]",{"first":{"at":198,"clock":"10:03:18","split":[[12.75,0,15],[17,0,20],[2
+iii-b day 2 publication that still lists the old row       -> NO STAGE RECORD AT ALL
+     review() for that row -> stages: null
+iii-c one publication with conductor.fault set (held)      -> fill reading@200 age - lag 98.8 | decision NONE | close NONE
+iii-c fault clears, still held @200.5                      -> fill reading@198 age - lag 96.8 | decision NONE | close NONE
+iii-c sale 201, row @201.5                                 -> fill reading@198 age - lag 96.8 | decision NONE | close reading@200.5 age 0.5
+iii-d fault publication, then the sale with NO held reading after -> fill reading@198 age - lag 96.8 | decision NONE | close GAP (no held reading of this trade)
+iii-e the closed row arrives ON the publication whose scope changed -> NO STAGE RECORD AT ALL
+iii-e   ...and the scope then returns                      -> fill reading@198 age - lag 96.8 | decision NONE | close GAP (no held reading of this trade)
+
+(iv) expiry-day contract cut-off: sale at "15:25" (t=150), the session continues to 200
+iv-a normal live close at the cut-off                      -> fill reading@148 age - lag 46.8 | decision NONE | close reading@149.6 age 0.4
+iv-a ...session runs on flat, then CLOSED                  -> fill reading@148 age - lag 46.8 | decision NONE | close reading@149.6 age 0.4
+iv-b HYPOTHETICAL: w0 moves to the next expiry afterwards  -> NO STAGE RECORD AT ALL
+iv-c HYPOTHETICAL: w0 moves ON the publication with the row -> NO STAGE RECORD AT ALL
+
+(v) t_out one second AFTER the last published_s
+v-a flat@200, row t_out=201                                -> fill reading@198 age - lag 96.8 | decision NONE | close NONE
+v-a ...same publication re-sent                            -> fill reading@198 age - lag 96.8 | decision NONE | close NONE
+v-b terminal@200, row t_out=201 (last publication ever)    -> fill reading@198 age - lag 96.8 | decision NONE | close NONE
+v-c a later publication @201 arrives                       -> fill reading@198 age - lag 96.8 | decision NONE | close reading@199.5 age 1.5
+v-d next publication only @206 (silence > 4.5 s)           -> fill reading@198 age - lag 96.8 | decision NONE | close GAP (publication break before sale)
+v-e row usable only after 900 s parked                     -> fill reading@198 age - lag 96.8 | decision NONE | close NONE

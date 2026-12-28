@@ -1,0 +1,918 @@
+{
+ "ends": {
+  "four": 339132844,
+  "rule3": 1488434108,
+  "pause": 830336918,
+  "both": 425015685
+ },
+ "days": [
+  {
+   "day": "2026-10-21",
+   "four": -32.58,
+   "rule3": -25.35,
+   "pause": -21.96,
+   "both": -21.96,
+   "both_over_rule3": 1.0454,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-22",
+   "four": -14.85,
+   "rule3": -14.73,
+   "pause": -14.09,
+   "both": -14.09,
+   "both_over_rule3": 1.0075,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-23",
+   "four": 97.57,
+   "rule3": 107.79,
+   "pause": 101.38,
+   "both": 101.38,
+   "both_over_rule3": 0.9692,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-26",
+   "four": 195.37,
+   "rule3": 208.9,
+   "pause": 34.56,
+   "both": 34.56,
+   "both_over_rule3": 0.4356,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-27",
+   "four": 1061.05,
+   "rule3": 1068.44,
+   "pause": 1059.93,
+   "both": 1059.93,
+   "both_over_rule3": 0.9927,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-28",
+   "four": 20.05,
+   "rule3": 20.08,
+   "pause": 20.14,
+   "both": 20.14,
+   "both_over_rule3": 1.0005,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-29",
+   "four": 47.12,
+   "rule3": 47.13,
+   "pause": 47.08,
+   "both": 47.08,
+   "both_over_rule3": 0.9997,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-10-30",
+   "four": -2.28,
+   "rule3": -2.29,
+   "pause": -29.65,
+   "both": -29.65,
+   "both_over_rule3": 0.72,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-11-02",
+   "four": -30.71,
+   "rule3": -5.66,
+   "pause": 34.49,
+   "both": -21.16,
+   "both_over_rule3": 0.8357,
+   "both_over_pause": 0.5862
+  },
+  {
+   "day": "2026-11-03",
+   "four": -21.62,
+   "rule3": -21.61,
+   "pause": -21.6,
+   "both": -21.62,
+   "both_over_rule3": 0.9999,
+   "both_over_pause": 0.9997
+  },
+  {
+   "day": "2026-11-04",
+   "four": -8.5,
+   "rule3": 6.55,
+   "pause": -15.56,
+   "both": -10.53,
+   "both_over_rule3": 0.8397,
+   "both_over_pause": 1.0596
+  },
+  {
+   "day": "2026-11-05",
+   "four": 5.95,
+   "rule3": 5.98,
+   "pause": 5.97,
+   "both": 5.92,
+   "both_over_rule3": 0.9994,
+   "both_over_pause": 0.9995
+  },
+  {
+   "day": "2026-11-06",
+   "four": 74.61,
+   "rule3": 17.82,
+   "pause": 74.53,
+   "both": 17.77,
+   "both_over_rule3": 0.9996,
+   "both_over_pause": 0.6748
+  },
+  {
+   "day": "2026-11-09",
+   "four": -24.81,
+   "rule3": 3.01,
+   "pause": -6.2,
+   "both": 2.96,
+   "both_over_rule3": 0.9995,
+   "both_over_pause": 1.0977
+  },
+  {
+   "day": "2026-11-11",
+   "four": -3.36,
+   "rule3": -3.34,
+   "pause": -3.31,
+   "both": -3.36,
+   "both_over_rule3": 0.9998,
+   "both_over_pause": 0.9995
+  },
+  {
+   "day": "2026-11-12",
+   "four": 6.98,
+   "rule3": 7.0,
+   "pause": 7.0,
+   "both": 6.99,
+   "both_over_rule3": 0.9999,
+   "both_over_pause": 0.9999
+  },
+  {
+   "day": "2026-11-13",
+   "four": -17.37,
+   "rule3": -17.37,
+   "pause": -17.37,
+   "both": -17.29,
+   "both_over_rule3": 1.001,
+   "both_over_pause": 1.001
+  },
+  {
+   "day": "2026-11-16",
+   "four": -34.72,
+   "rule3": -34.76,
+   "pause": -16.82,
+   "both": -16.8,
+   "both_over_rule3": 1.2753,
+   "both_over_pause": 1.0002
+  },
+  {
+   "day": "2026-11-17",
+   "four": 347.08,
+   "rule3": 347.13,
+   "pause": 346.98,
+   "both": 346.4,
+   "both_over_rule3": 0.9984,
+   "both_over_pause": 0.9987
+  },
+  {
+   "day": "2026-11-18",
+   "four": 16.83,
+   "rule3": 30.24,
+   "pause": 16.83,
+   "both": 30.19,
+   "both_over_rule3": 0.9996,
+   "both_over_pause": 1.1144
+  },
+  {
+   "day": "2026-11-19",
+   "four": 111.9,
+   "rule3": 111.92,
+   "pause": 111.87,
+   "both": 111.84,
+   "both_over_rule3": 0.9996,
+   "both_over_pause": 0.9999
+  },
+  {
+   "day": "2026-11-20",
+   "four": 95.17,
+   "rule3": 95.18,
+   "pause": 95.18,
+   "both": 95.14,
+   "both_over_rule3": 0.9998,
+   "both_over_pause": 0.9998
+  },
+  {
+   "day": "2026-11-23",
+   "four": 24.09,
+   "rule3": 65.66,
+   "pause": 65.66,
+   "both": 65.66,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-11-25",
+   "four": 18.37,
+   "rule3": 51.6,
+   "pause": 18.38,
+   "both": 51.6,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 1.2806
+  },
+  {
+   "day": "2026-11-26",
+   "four": 34.92,
+   "rule3": 34.93,
+   "pause": 34.93,
+   "both": 34.93,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-11-27",
+   "four": 11.87,
+   "rule3": 10.25,
+   "pause": 11.87,
+   "both": 10.25,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 0.9855
+  },
+  {
+   "day": "2026-11-30",
+   "four": 11.37,
+   "rule3": -0.44,
+   "pause": 11.38,
+   "both": -0.44,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 0.8939
+  },
+  {
+   "day": "2026-12-01",
+   "four": 53.47,
+   "rule3": 156.26,
+   "pause": 154.31,
+   "both": 156.26,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 1.0077
+  },
+  {
+   "day": "2026-12-08",
+   "four": 80.52,
+   "rule3": 80.52,
+   "pause": 81.87,
+   "both": 81.87,
+   "both_over_rule3": 1.0075,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-12-09",
+   "four": -9.22,
+   "rule3": -10.25,
+   "pause": -10.25,
+   "both": -10.25,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 1.0
+  },
+  {
+   "day": "2026-12-11",
+   "four": 20.58,
+   "rule3": 6.06,
+   "pause": 20.58,
+   "both": 6.06,
+   "both_over_rule3": 1.0,
+   "both_over_pause": 0.8796
+  }
+ ],
+ "trades": {
+  "2026-10-21": [
+   {
+    "which": "only rule3",
+    "book": "noise_brk",
+    "side": "PE",
+    "in": "13:42",
+    "out": "13:58",
+    "ret_pct": -7.1
+   },
+   {
+    "which": "only both",
+    "book": "noise_brk",
+    "side": "PE",
+    "in": "14:10",
+    "out": "14:59",
+    "ret_pct": -4.2
+   },
+   {
+    "which": "only rule3",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "in": "14:34",
+    "out": "14:59",
+    "ret_pct": -1.7
+   }
+  ],
+  "2026-10-23": [],
+  "2026-10-26": [
+   {
+    "which": "only rule3",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "in": "09:49",
+    "out": "10:01",
+    "ret_pct": 91.0
+   },
+   {
+    "which": "only rule3",
+    "book": "spot_orb45",
+    "side": "CE",
+    "in": "10:06",
+    "out": "10:08",
+    "ret_pct": 19.8
+   }
+  ],
+  "2026-10-30": [
+   {
+    "which": "only rule3",
+    "book": "spot_orb45",
+    "side": "CE",
+    "in": "11:13",
+    "out": "11:58",
+    "ret_pct": 38.9
+   }
+  ],
+  "2026-11-02": [
+   {
+    "which": "only rule3",
+    "book": "apex_edge",
+    "side": "PE",
+    "in": "13:20",
+    "out": "13:32",
+    "ret_pct": 19.7
+   }
+  ],
+  "2026-11-04": [
+   {
+    "which": "only rule3",
+    "book": "apex_edge",
+    "side": "PE",
+    "in": "10:50",
+    "out": "10:59",
+    "ret_pct": 19.2
+   }
+  ],
+  "2026-11-16": [
+   {
+    "which": "only rule3",
+    "book": "spot_orb45",
+    "side": "PE",
+    "in": "10:46",
+    "out": "11:05",
+    "ret_pct": -20.1
+   },
+   {
+    "which": "only both",
+    "book": "apex_edge",
+    "side": "PE",
+    "in": "11:05",
+    "out": "11:35",
+    "ret_pct": 1.8
+   }
+  ]
+ },
+ "refused_both": [
+  {
+   "day": "2026-10-21",
+   "time": "12:31",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -8.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:41",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -7.1,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:57",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": 3.2,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-26",
+   "time": "09:49",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": 91.0,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-26",
+   "time": "09:57",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -8.3,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-26",
+   "time": "10:06",
+   "book": "spot_orb45",
+   "side": "CE",
+   "ret_pct": 19.8,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-30",
+   "time": "11:13",
+   "book": "spot_orb45",
+   "side": "CE",
+   "ret_pct": 38.9,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "11:22",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -13.0,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "12:11",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -15.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "13:20",
+   "book": "apex_edge",
+   "side": "PE",
+   "ret_pct": 19.7,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "09:39",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -5.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:05",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -9.0,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:50",
+   "book": "apex_edge",
+   "side": "PE",
+   "ret_pct": 19.2,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:54",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -11.1,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-06",
+   "time": "13:11",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 48.3,
+   "rule": "count rest: loss 2, 60 min"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "09:45",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -8.9,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "10:20",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -6.2,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-16",
+   "time": "10:46",
+   "book": "spot_orb45",
+   "side": "PE",
+   "ret_pct": -20.1,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-18",
+   "time": "12:11",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -10.3,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-23",
+   "time": "10:16",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -12.3,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-25",
+   "time": "10:14",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 4.5,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-27",
+   "time": "12:58",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": 1.5,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-30",
+   "time": "10:23",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 7.0,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-30",
+   "time": "10:40",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 4.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "11:38",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -14.9,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "13:07",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.8,
+   "rule": "count rest: loss 2, 60 min"
+  },
+  {
+   "day": "2026-12-08",
+   "time": "14:04",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -14.8,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "12:47",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.9,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-12-11",
+   "time": "14:02",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 13.7,
+   "rule": "count rest: loss 1, 60 min"
+  }
+ ],
+ "refused_pause": [
+  {
+   "day": "2026-10-21",
+   "time": "12:31",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -8.6,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:41",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -7.1,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:57",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": 3.2,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-26",
+   "time": "09:49",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": 91.0,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-26",
+   "time": "09:57",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -8.3,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-26",
+   "time": "10:06",
+   "book": "spot_orb45",
+   "side": "CE",
+   "ret_pct": 19.8,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-10-30",
+   "time": "11:13",
+   "book": "spot_orb45",
+   "side": "CE",
+   "ret_pct": 38.9,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "12:02",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -14.2,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "12:11",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -15.6,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:05",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -9.0,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:50",
+   "book": "apex_edge",
+   "side": "PE",
+   "ret_pct": 19.2,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:54",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -11.1,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "10:20",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -6.2,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-16",
+   "time": "10:46",
+   "book": "spot_orb45",
+   "side": "PE",
+   "ret_pct": -20.1,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-11-23",
+   "time": "10:16",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -12.3,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "11:38",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -14.9,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-12-08",
+   "time": "14:04",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -14.8,
+   "rule": "account pause: 2 losses in a row"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "12:47",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.9,
+   "rule": "account pause: 2 losses in a row"
+  }
+ ],
+ "refused_rule3": [
+  {
+   "day": "2026-10-21",
+   "time": "12:31",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -8.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "14:09",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -4.2,
+   "rule": "count rest: loss 2, 60 min"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "11:22",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -13.0,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "12:11",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -15.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "09:39",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -5.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:05",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -9.0,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-06",
+   "time": "13:11",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 48.3,
+   "rule": "count rest: loss 2, 60 min"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "09:45",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -8.9,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "10:20",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -6.2,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-18",
+   "time": "12:11",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -10.3,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-23",
+   "time": "10:16",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -12.3,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-25",
+   "time": "10:14",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 4.5,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-27",
+   "time": "12:58",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": 1.5,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-30",
+   "time": "10:23",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 7.0,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-11-30",
+   "time": "10:40",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 4.6,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "11:38",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -14.9,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "13:07",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.8,
+   "rule": "count rest: loss 2, 60 min"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "12:47",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.9,
+   "rule": "count rest: loss 1, 60 min"
+  },
+  {
+   "day": "2026-12-11",
+   "time": "14:02",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": 13.7,
+   "rule": "count rest: loss 1, 60 min"
+  }
+ ]
+}

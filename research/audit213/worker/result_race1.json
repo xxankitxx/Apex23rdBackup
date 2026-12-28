@@ -1,0 +1,34 @@
+{
+ "tag": "race1",
+ "args": {
+  "frames": 300,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 0,
+  "hook": false,
+  "race": true,
+  "lock": 0.0,
+  "busy": false,
+  "tag": "race1",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:35:02",
+ "worker_pid": 18552,
+ "shm": "wnsm_8b297fa4",
+ "race": {
+  "worker_first_heartbeat_s": 10.71,
+  "engine_stopped_comparing_at_s": null,
+  "fault": 0,
+  "error": null,
+  "frames_sent": 149,
+  "consumed": 149,
+  "engine_log": [],
+  "worker_exit": null
+ },
+ "close": {
+  "wall_s": 0.86,
+  "returncode": 0
+ }
+}

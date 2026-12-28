@@ -1,0 +1,73 @@
+tests/dashboard_169.cjs | now 26 Dec 12:19 28181b 2e9d7e567f | newest copy 26 Dec 00:34 27912b 6f588c91e3 research/ui30/break/mend_card2/copy2/tests/dashboard_169.cjs | copies 20 identical-to-now 0
+      diff +11 -10
+tests/doc194_missing_cases_25dec.cjs | now 26 Dec 13:10 8266b 469ebec4a7 | newest copy 26 Dec 00:34 8197b bca8ff8425 research/ui30/break/mend_card2/copy2/tests/doc194_missing_cases_25dec.cjs | copies 9 identical-to-now 0
+      diff +4 -3
+tests/fixtures/voice/armed.json | now 26 Dec 10:36 3187b 459a3b8380 | HEAD 2309b 486f47e6f4 | newest copy 25 Dec 23:00 3187b 459a3b8380 research/ui30/break/mend_page/run/prev/tests/fixtures/voice/armed.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +42 -0
+tests/fixtures/voice/holding.json | now 26 Dec 10:36 3308b 07acf009e3 | HEAD 2279b 847ed48ede | newest copy 25 Dec 23:00 3308b 07acf009e3 research/ui30/break/mend_page/run/prev/tests/fixtures/voice/holding.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +30 -7
+tests/fixtures/voice/holding_gap.json | now 26 Dec 10:36 3038b 447d5ee03b | HEAD 2015b 75a19e64e8 | newest copy 25 Dec 23:00 3038b 447d5ee03b research/ui30/break/mend_page/run/prev/tests/fixtures/voice/holding_gap.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +30 -7
+tests/fixtures/voice/holding_stale.json | now 26 Dec 10:36 2999b 51b4edd675 | HEAD 1976b 0e7aac9f56 | newest copy 25 Dec 23:00 2999b 51b4edd675 research/ui30/break/mend_page/run/prev/tests/fixtures/voice/holding_stale.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +30 -7
+tests/fixtures/voice/impulse.json | now 26 Dec 10:36 3093b b97bedf62b | HEAD 2216b 74e7e64d1a | newest copy 25 Dec 23:00 3093b b97bedf62b research/ui30/break/mend_page/run/prev/tests/fixtures/voice/impulse.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +42 -0
+tests/fixtures/voice/waiting.json | now 26 Dec 10:36 2596b b1b0dedfbf | HEAD 1878b e284e7fe40 | newest copy 25 Dec 23:00 2596b b1b0dedfbf research/ui30/break/mend_page/run/prev/tests/fixtures/voice/waiting.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +34 -0
+tests/fixtures/voice/zone.json | now 26 Dec 10:36 3031b 66e4e57341 | HEAD 2154b 946d0d7ad6 | newest copy 25 Dec 23:00 3031b 66e4e57341 research/ui30/break/mend_page/run/prev/tests/fixtures/voice/zone.json | copies 7 identical-to-now 4
+      diff +0 -0
+      vs HEAD +42 -0
+tests/giveback_195.cjs | now 26 Dec 10:43 10805b b8802e3672 | newest copy 26 Dec 00:34 10777b 8ce2c9bfb6 research/ui30/break/mend_card2/copy2/tests/giveback_195.cjs | copies 8 identical-to-now 0
+      diff +4 -4
+tests/grades201.cjs | now 26 Dec 13:12 3552b 5495dd1060 | NO OLDER COPY (new file)
+tests/health_card_25dec.cjs | now 26 Dec 10:41 6924b 6a7d37a3b1 | newest copy 26 Dec 00:34 6391b e0fae4c3da research/ui30/break/mend_card2/copy2/tests/health_card_25dec.cjs | copies 11 identical-to-now 0
+      diff +9 -0
+tests/ideas182_model.cjs | now 26 Dec 13:10 13378b b3c811c657 | newest copy 26 Dec 00:34 13358b e937ba12e6 research/ui30/break/mend_card2/copy2/tests/ideas182_model.cjs | copies 13 identical-to-now 0
+      diff +1 -1
+tests/ideas184_accounts.cjs | now 26 Dec 10:43 32621b 0c6732cf42 | newest copy 26 Dec 00:34 32595b b25aa49141 research/ui30/break/mend_card2/copy2/tests/ideas184_accounts.cjs | copies 17 identical-to-now 0
+      diff +34 -34
+tests/ideas184_levels.cjs | now 26 Dec 13:52 31298b be01dece4a | newest copy 26 Dec 00:34 27392b 80c2202e80 research/ui30/break/mend_card2/copy2/tests/ideas184_levels.cjs | copies 14 identical-to-now 0
+      diff +66 -0
+tests/ideas184_model.cjs | now 26 Dec 10:43 26790b f1d3f8ca81 | newest copy 26 Dec 00:34 26786b 8c90d59859 research/ui30/break/mend_card2/copy2/tests/ideas184_model.cjs | copies 13 identical-to-now 0
+      diff +2 -2
+tests/ideas184_surfaces.cjs | now 26 Dec 10:41 5860b 0bc8bc3138 | newest copy 26 Dec 00:34 5839b 105f9bbe16 research/ui30/break/mend_card2/copy2/tests/ideas184_surfaces.cjs | copies 14 identical-to-now 0
+      diff +7 -7
+tests/ideas186_accounts.cjs | now 26 Dec 10:43 8033b d09583549f | newest copy 26 Dec 00:34 8057b 61577889ff research/ui30/break/mend_card2/copy2/tests/ideas186_accounts.cjs | copies 14 identical-to-now 0
+      diff +5 -5
+tests/ideas186_model.cjs | now 26 Dec 13:10 9509b e370a37095 | newest copy 26 Dec 00:34 9185b 8932364a54 research/ui30/break/mend_card2/copy2/tests/ideas186_model.cjs | copies 12 identical-to-now 0
+      diff +7 -3
+tests/js/forecast_headline_test.js | now 26 Dec 10:55 1611b 9bbdcab26f | HEAD 1597b cdd078ea97 | newest copy 25 Dec 23:00 1597b cdd078ea97 research/ui30/break/mend_page/run/prev/tests/js/forecast_headline_test.js | copies 5 identical-to-now 0
+      diff +2 -2
+      vs HEAD +2 -2
+tests/js/lab_payload_contract_test.js | now 26 Dec 10:46 19098b 06afcc0ef0 | HEAD 18023b 49342a290a | newest copy 25 Dec 23:00 19081b a47a042bf1 research/ui30/break/mend_page/run/prev/tests/js/lab_payload_contract_test.js | copies 6 identical-to-now 0
+      diff +3 -3
+      vs HEAD +11 -5
+tests/live187_panel.cjs | now 26 Dec 13:15 33958b c85d664c31 | newest copy 26 Dec 00:34 33948b e695fbc769 research/ui30/break/mend_card2/copy2/tests/live187_panel.cjs | copies 17 identical-to-now 0
+      diff +3 -3
+tests/live_view_25dec.cjs | now 26 Dec 10:32 17485b 879aad7149 | newest copy 26 Dec 00:34 16193b 084a77537d research/ui30/break/mend_card2/copy2/tests/live_view_25dec.cjs | copies 12 identical-to-now 0
+      diff +18 -0
+tests/mend_25dec.cjs | now 26 Dec 10:41 32195b 29cc9640a8 | newest copy 26 Dec 00:45 31862b c14d31c585 research/ui30/break/mend_card2/copy/tests/mend_25dec.cjs | copies 9 identical-to-now 0
+      diff +3 -0
+tests/mend_page2_25dec.cjs | now 26 Dec 10:45 36035b 66af82384b | newest copy 26 Dec 00:34 25740b 215abdb630 research/ui30/break/mend_card2/copy2/tests/mend_page2_25dec.cjs | copies 7 identical-to-now 0
+      diff +117 -25
+tests/observer187.cjs | now 26 Dec 13:51 16743b 38d1e2bb2a | newest copy 26 Dec 00:34 14107b a240db26e7 research/ui30/break/mend_card2/copy2/tests/observer187.cjs | copies 15 identical-to-now 0
+      diff +47 -4
+tests/observer_24dec.cjs | now 26 Dec 13:10 12892b 38e49d8a71 | newest copy 26 Dec 00:34 12889b febfcb04f6 research/ui30/break/mend_card2/copy2/tests/observer_24dec.cjs | copies 14 identical-to-now 0
+      diff +1 -1
+tests/page188_cost.cjs | now 26 Dec 10:43 15354b 3c285a6cee | newest copy 26 Dec 00:34 15344b ed442a6edd research/ui30/break/mend_card2/copy2/tests/page188_cost.cjs | copies 13 identical-to-now 0
+      diff +1 -1
+tests/peer171.cjs | now 26 Dec 10:41 7656b ff0ea838eb | newest copy 26 Dec 00:34 7641b 910ddaedd8 research/ui30/break/mend_card2/copy2/tests/peer171.cjs | copies 15 identical-to-now 0
+      diff +3 -3
+tests/test172_probes.py | now 26 Dec 10:39 6377b 81d9c15a60 | newest copy 22 Dec 17:37 6010b 44226176be research/ui30/build/before_mend_1720/tests/test172_probes.py | copies 1 identical-to-now 0
+      diff +9 -0
+tests/test_avwap202.py | now 26 Dec 13:52 1920b a37a0b58a5 | NO OLDER COPY (new file)
+tests/test_forecast_repairs.py | now 26 Dec 10:56 28819b 86cf9be1ff | HEAD 28313b ce736598f7 | no research copy; using HEAD
+      diff +1 -1
+tests/trade_view_25dec.cjs | now 26 Dec 10:41 10232b bb3be587bd | newest copy 26 Dec 00:34 10007b 60e3674f3a research/ui30/break/mend_card2/copy2/tests/trade_view_25dec.cjs | copies 14 identical-to-now 0
+      diff +2 -0

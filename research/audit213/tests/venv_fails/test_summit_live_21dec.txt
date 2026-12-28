@@ -1,0 +1,226 @@
+ModuleNotFoundError: No module named 'pytest'
+
+______________________ test_paper_feed_integration[keep] ______________________
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-809/test_paper_feed_integration_ke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024455381260>
+scenario = 'keep'
+
+    @pytest.mark.parametrize("scenario",["fallback","decline","keep","expiry"])
+    def test_paper_feed_integration(tmp_path,monkeypatch,scenario):
+        for key in list(os.environ):
+            if key.startswith("APEX_"):
+                monkeypatch.delenv(key)
+        env=run_apex.child_env("live",str(tmp_path))
+        env.update(APEX_RESEARCH=str(tmp_path/"research"),APEX_PORT="32764")
+>       subprocess.run([sys.executable,"-B","-c",
+            "import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])",scenario],
+            cwd=ROOT,env=env,check=True,timeout=90)
+
+tests\test_summit_live_21dec.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = False, timeout = 90, check = True
+popenargs = (['D:\\ApexOptions\\.venv\\Scripts\\python.exe', '-B', '-c', 'import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])', 'keep'],)
+kwargs = {'cwd': WindowsPath('D:/ApexOptions'), 'env': {'AI_AGENT': 'claude-code_2-1-358_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['D:\\ApexOptions\\.venv\\Scripts\\python.exe', '-B', '-c', 'import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])', 'keep']' returned non-zero exit status 1.
+
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:577: CalledProcessError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+    import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])
+
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "D:\ApexOptions\tests\test_summit_live_21dec.py", line 8, in <module>
+
+    import pytest
+
+ModuleNotFoundError: No module named 'pytest'
+
+_____________________ test_paper_feed_integration[expiry] _____________________
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-809/test_paper_feed_integration_ex0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000024455380F30>
+scenario = 'expiry'
+
+    @pytest.mark.parametrize("scenario",["fallback","decline","keep","expiry"])
+    def test_paper_feed_integration(tmp_path,monkeypatch,scenario):
+        for key in list(os.environ):
+            if key.startswith("APEX_"):
+                monkeypatch.delenv(key)
+        env=run_apex.child_env("live",str(tmp_path))
+        env.update(APEX_RESEARCH=str(tmp_path/"research"),APEX_PORT="32764")
+>       subprocess.run([sys.executable,"-B","-c",
+            "import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])",scenario],
+            cwd=ROOT,env=env,check=True,timeout=90)
+
+tests\test_summit_live_21dec.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+input = None, capture_output = False, timeout = 90, check = True
+popenargs = (['D:\\ApexOptions\\.venv\\Scripts\\python.exe', '-B', '-c', 'import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])', 'expiry'],)
+kwargs = {'cwd': WindowsPath('D:/ApexOptions'), 'env': {'AI_AGENT': 'claude-code_2-1-358_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANTHROPIC_BASE_URL': 'https://api.anthropic.com', 'API_TIMEOUT_MS': '900000', ...}}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['D:\\ApexOptions\\.venv\\Scripts\\python.exe', '-B', '-c', 'import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])', 'expiry']' returned non-zero exit status 1.
+
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:577: CalledProcessError
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+    import sys; from tests.test_summit_live_21dec import exercise; exercise(sys.argv[1])
+
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "D:\ApexOptions\tests\test_summit_live_21dec.py", line 8, in <module>
+
+    import pytest
+
+ModuleNotFoundError: No module named 'pytest'
+
+=========================== short test summary info ===========================
+FAILED tests/test_summit_live_21dec.py::test_paper_feed_integration[fallback]
+FAILED tests/test_summit_live_21dec.py::test_paper_feed_integration[decline]
+FAILED tests/test_summit_live_21dec.py::test_paper_feed_integration[keep] - s...
+FAILED tests/test_summit_live_21dec.py::test_paper_feed_integration[expiry]
+4 failed, 1 passed in 16.54s

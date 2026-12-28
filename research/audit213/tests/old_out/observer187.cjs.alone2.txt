@@ -1,0 +1,14 @@
+FAIL rows, journal and snapshot are the same as before the change for the same publications The expression evaluated to a falsy value:
+
+  assert.ok(full.every((r,i)=>Object.keys(r).slice(0,Object.keys(rb[i]).length).join()===Object.keys(rb[i]).join()))
+
+PASS worker log: start, session, a failure with its place, the end; never a publication
+PASS a publication that takes over a second is logged once with where the time went
+PASS a reader holding the snapshot delays the swap, it does not fail it
+PASS the next publication replaces a swap that is still waiting, with one row a second
+PASS refused for a whole second, or for another reason, is still a counted failure
+PASS a swap still waiting when the input closes gets a last try
+PASS restart in the session carries on; the next morning starts clean with yesterday's files present
+PASS the snapshot interval: one second unless set; set, the row is still every second and a trade is never delayed
+PASS on a real disk the day record is one open file: every row whole, the counted size exact
+{ passed: 9, failed: 1 }

@@ -1,0 +1,69 @@
+2048 combinations
+(none)                                         L115/257 all    Rs 33,91,32,844 live Rs 2,83,326 f18  Rs 25,88,253 l18 Rs 1,28,13,991 nobig Rs 61,62,329 cost Rs 1,42,99,346 fall -66.5 +0/-0 ref L0 W0 big36
+-- top 6 by all36
+L>L O>L P>L P>B B>L B>B                        L 93/229 all  Rs 3,53,51,19,682 live Rs 5,63,853 f18  Rs 58,49,355 l18 Rs 5,87,38,818 nobig Rs 6,75,51,440 cost Rs 2,16,65,733 fall -53.6 +23/-8 ref L23 W11 big37
+L>L O>L P>L P>B B>B                            L 95/231 all  Rs 3,38,92,88,414 live Rs 5,63,853 f18  Rs 56,08,839 l18 Rs 5,87,38,818 nobig Rs 6,37,07,554 cost Rs 2,14,65,161 fall -53.6 +21/-10 ref L21 W10 big37
+L>L O>L P>L P>B B>L B>P B>B                    L 93/228 all  Rs 3,36,93,11,633 live Rs 4,89,084 f18  Rs 64,35,155 l18 Rs 5,08,83,932 nobig Rs 6,40,48,905 cost Rs 2,17,52,992 fall -54.4 +24/-8 ref L25 W14 big37
+L>L L>B O>L P>L P>B B>L B>B                    L 93/228 all  Rs 3,19,30,57,286 live Rs 5,12,279 f18  Rs 58,49,355 l18 Rs 5,30,57,151 nobig Rs 6,10,20,643 cost Rs 2,14,24,739 fall -53.6 +23/-9 ref L23 W12 big37
+L>L O>L P>L P>B B>P B>B                        L 95/230 all  Rs 3,13,99,81,793 live Rs 4,89,084 f18  Rs 59,98,059 l18 Rs 5,08,83,932 nobig Rs 5,94,48,852 cost Rs 2,16,26,428 fall -54.7 +22/-10 ref L23 W13 big37
+L>L O>L P>L P>B B>L B>P                        L 99/239 all  Rs 3,06,35,12,100 live Rs 7,15,290 f18  Rs 51,84,520 l18 Rs 5,74,82,631 nobig Rs 5,74,37,879 cost Rs 2,12,44,076 fall -61.7 +22/-10 ref L17 W8 big37
+-- top 6 by first18
+L>L P>L P>B B>L B>P B>B                        L 95/231 all  Rs 2,56,61,96,600 live Rs 3,70,725 f18  Rs 64,35,155 l18 Rs 3,87,71,731 nobig Rs 4,88,04,884 cost Rs 2,10,63,499 fall -54.4 +23/-7 ref L22 W12 big37
+L>L L>B P>L P>B B>L B>P B>B                    L 95/230 all  Rs 2,31,78,85,112 live Rs 3,30,165 f18  Rs 64,35,155 l18 Rs 3,50,24,751 nobig Rs 4,40,86,573 cost Rs 2,08,22,505 fall -54.4 +23/-8 ref L22 W13 big37
+L>L O>L P>L P>B B>L B>P B>B                    L 93/228 all  Rs 3,36,93,11,633 live Rs 4,89,084 f18  Rs 64,35,155 l18 Rs 5,08,83,932 nobig Rs 6,40,48,905 cost Rs 2,17,52,992 fall -54.4 +24/-8 ref L25 W14 big37
+L>L L>B O>L P>L P>B B>L B>P B>B                L 93/227 all  Rs 3,04,32,92,222 live Rs 4,44,458 f18  Rs 64,35,155 l18 Rs 4,59,61,953 nobig Rs 5,78,48,331 cost Rs 2,15,11,998 fall -54.4 +24/-9 ref L25 W15 big37
+L>L L>O P>L P>B B>L B>P B>B                    L 95/229 all  Rs 2,17,14,61,814 live Rs 3,70,725 f18  Rs 60,83,791 l18 Rs 3,47,04,002 nobig Rs 4,09,12,945 cost Rs 2,06,77,112 fall -54.4 +22/-7 ref L22 W14 big37
+L>L L>O L>B P>L P>B B>L B>P B>B                L 95/228 all  Rs 1,96,13,47,013 live Rs 3,30,165 f18  Rs 60,83,791 l18 Rs 3,13,45,036 nobig Rs 3,69,61,887 cost Rs 2,04,36,118 fall -54.4 +22/-8 ref L22 W15 big37
+-- top 6 by last18
+L>L O>L P>L P>B B>B                            L 95/231 all  Rs 3,38,92,88,414 live Rs 5,63,853 f18  Rs 56,08,839 l18 Rs 5,87,38,818 nobig Rs 6,37,07,554 cost Rs 2,14,65,161 fall -53.6 +21/-10 ref L21 W10 big37
+L>L O>L O>P P>L P>B B>B                        L 95/230 all  Rs 2,83,33,62,601 live Rs 5,63,853 f18  Rs 46,89,183 l18 Rs 5,87,38,818 nobig Rs 5,38,61,302 cost Rs 2,10,01,695 fall -58.5 +22/-11 ref L21 W11 big37
+L>L O>L P>L P>B B>L B>B                        L 93/229 all  Rs 3,53,51,19,682 live Rs 5,63,853 f18  Rs 58,49,355 l18 Rs 5,87,38,818 nobig Rs 6,75,51,440 cost Rs 2,16,65,733 fall -53.6 +23/-8 ref L23 W11 big37
+L>L O>L O>P P>L P>B B>L B>B                    L 93/228 all  Rs 2,95,48,66,478 live Rs 5,63,853 f18  Rs 48,90,557 l18 Rs 5,87,38,818 nobig Rs 5,64,64,273 cost Rs 2,12,02,267 fall -56.8 +24/-8 ref L23 W12 big37
+L>L O>L P>L P>B                                L100/240 all  Rs 2,66,13,26,898 live Rs 7,26,743 f18  Rs 44,35,989 l18 Rs 5,83,86,781 nobig Rs 4,98,35,413 cost Rs 2,10,14,346 fall -61.7 +20/-8 ref L15 W5 big37
+L>L O>L O>P P>L P>B                            L100/239 all  Rs 2,22,42,18,812 live Rs 7,26,743 f18  Rs 37,06,975 l18 Rs 5,83,86,781 nobig Rs 4,15,26,330 cost Rs 2,02,06,430 fall -67.9 +18/-11 ref L15 W6 big37
+-- top 6 by no_big_days
+L>L O>L P>L P>B B>L B>B                        L 93/229 all  Rs 3,53,51,19,682 live Rs 5,63,853 f18  Rs 58,49,355 l18 Rs 5,87,38,818 nobig Rs 6,75,51,440 cost Rs 2,16,65,733 fall -53.6 +23/-8 ref L23 W11 big37
+L>L O>L P>L P>B B>L B>P B>B                    L 93/228 all  Rs 3,36,93,11,633 live Rs 4,89,084 f18  Rs 64,35,155 l18 Rs 5,08,83,932 nobig Rs 6,40,48,905 cost Rs 2,17,52,992 fall -54.4 +24/-8 ref L25 W14 big37
+L>L O>L P>L P>B B>B                            L 95/231 all  Rs 3,38,92,88,414 live Rs 5,63,853 f18  Rs 56,08,839 l18 Rs 5,87,38,818 nobig Rs 6,37,07,554 cost Rs 2,14,65,161 fall -53.6 +21/-10 ref L21 W10 big37
+L>L L>B O>L P>L P>B B>L B>B                    L 93/228 all  Rs 3,19,30,57,286 live Rs 5,12,279 f18  Rs 58,49,355 l18 Rs 5,30,57,151 nobig Rs 6,10,20,643 cost Rs 2,14,24,739 fall -53.6 +23/-9 ref L23 W12 big37
+L>L O>L P>L P>B B>P B>B                        L 95/230 all  Rs 3,13,99,81,793 live Rs 4,89,084 f18  Rs 59,98,059 l18 Rs 5,08,83,932 nobig Rs 5,94,48,852 cost Rs 2,16,26,428 fall -54.7 +22/-10 ref L23 W13 big37
+L>L L>B O>L P>L P>B B>L B>P B>B                L 93/227 all  Rs 3,04,32,92,222 live Rs 4,44,458 f18  Rs 64,35,155 l18 Rs 4,59,61,953 nobig Rs 5,78,48,331 cost Rs 2,15,11,998 fall -54.4 +24/-9 ref L25 W15 big37
+-- top 6 by real_costs
+L>L O>L P>L P>B B>L B>P B>B                    L 93/228 all  Rs 3,36,93,11,633 live Rs 4,89,084 f18  Rs 64,35,155 l18 Rs 5,08,83,932 nobig Rs 6,40,48,905 cost Rs 2,17,52,992 fall -54.4 +24/-8 ref L25 W14 big37
+L>L O>L P>L P>B B>L B>B                        L 93/229 all  Rs 3,53,51,19,682 live Rs 5,63,853 f18  Rs 58,49,355 l18 Rs 5,87,38,818 nobig Rs 6,75,51,440 cost Rs 2,16,65,733 fall -53.6 +23/-8 ref L23 W11 big37
+L>L O>L P>L P>B B>P B>B                        L 95/230 all  Rs 3,13,99,81,793 live Rs 4,89,084 f18  Rs 59,98,059 l18 Rs 5,08,83,932 nobig Rs 5,94,48,852 cost Rs 2,16,26,428 fall -54.7 +22/-10 ref L23 W13 big37
+L>L L>B O>L P>L P>B B>L B>P B>B                L 93/227 all  Rs 3,04,32,92,222 live Rs 4,44,458 f18  Rs 64,35,155 l18 Rs 4,59,61,953 nobig Rs 5,78,48,331 cost Rs 2,15,11,998 fall -54.4 +24/-9 ref L25 W15 big37
+L>L O>L P>L P>B B>B                            L 95/231 all  Rs 3,38,92,88,414 live Rs 5,63,853 f18  Rs 56,08,839 l18 Rs 5,87,38,818 nobig Rs 6,37,07,554 cost Rs 2,14,65,161 fall -53.6 +21/-10 ref L21 W10 big37
+L>L L>B O>L P>L P>B B>L B>B                    L 93/228 all  Rs 3,19,30,57,286 live Rs 5,12,279 f18  Rs 58,49,355 l18 Rs 5,30,57,151 nobig Rs 6,10,20,643 cost Rs 2,14,24,739 fall -53.6 +23/-9 ref L23 W12 big37
+-- top 6 by live10
+L>L O>L P>L                                    L102/242 all  Rs 1,86,21,05,848 live Rs 7,26,743 f18  Rs 39,13,490 l18 Rs 4,63,16,791 nobig Rs 3,53,02,863 cost Rs 1,95,83,614 fall -61.7 +16/-12 ref L13 W5 big37
+L>L L>O O>L P>L                                L102/240 all  Rs 1,57,56,83,745 live Rs 7,26,743 f18  Rs 36,99,146 l18 Rs 4,14,52,825 nobig Rs 2,95,13,508 cost Rs 1,91,50,763 fall -61.7 +17/-10 ref L13 W7 big37
+L>L O>L O>P P>L                                L102/241 all  Rs 1,55,86,70,333 live Rs 7,26,743 f18  Rs 32,74,991 l18 Rs 4,63,16,791 nobig Rs 2,90,61,683 cost Rs 1,86,45,528 fall -67.9 +18/-9 ref L13 W6 big37
+L>L L>O O>L O>P P>L                            L102/239 all  Rs 1,31,73,67,665 live Rs 7,26,743 f18  Rs 30,91,873 l18 Rs 4,14,52,825 nobig Rs 2,47,39,433 cost Rs 1,81,75,472 fall -67.9 +17/-10 ref L13 W8 big37
+L>L O>L P>L P>B                                L100/240 all  Rs 2,66,13,26,898 live Rs 7,26,743 f18  Rs 44,35,989 l18 Rs 5,83,86,781 nobig Rs 4,98,35,413 cost Rs 2,10,14,346 fall -61.7 +20/-8 ref L15 W5 big37
+L>L L>O O>L P>L P>B                            L100/238 all  Rs 2,25,07,47,035 live Rs 7,26,743 f18  Rs 41,91,443 l18 Rs 5,22,51,304 nobig Rs 4,22,63,849 cost Rs 2,06,27,959 fall -61.7 +20/-9 ref L15 W7 big37
+-- fewest losers with no winner refused
+L>L P>B                                        L104/247 all  Rs 1,76,63,97,902 live Rs 4,43,896 f18  Rs 43,51,518 l18 Rs 3,94,58,170 nobig Rs 3,32,51,486 cost Rs 1,98,15,972 fall -62.1 +17/-4 ref L9 W0 big37
+L>L                                            L106/249 all  Rs 1,14,10,08,418 live Rs 4,43,896 f18  Rs 35,44,397 l18 Rs 3,13,17,372 nobig Rs 2,18,05,109 cost Rs 1,83,83,506 fall -62.1 +10/-3 ref L7 W0 big37
+P>B                                            L113/255 all    Rs 52,50,43,694 live Rs 2,83,326 f18  Rs 31,79,341 l18 Rs 1,61,38,396 nobig Rs 99,35,862 cost Rs 1,62,31,567 fall -66.5 +13/-5 ref L2 W0 big36
+(none)                                         L115/257 all    Rs 33,91,32,844 live Rs 2,83,326 f18  Rs 25,88,253 l18 Rs 1,28,13,991 nobig Rs 61,62,329 cost Rs 1,42,99,346 fall -66.5 +0/-0 ref L0 W0 big36
+-- each cell switched on vs off, over the 1,024 settings of the other ten: share of settings where ON has more money (all / first18 / last18 / no big days / live), median money ratio, average change in losers and trades
+loss of L rests L: all 1.00 f18 1.00 l18 1.00 nobig 1.00 live 1.00 cost 1.00 | ratio x4.55 | losers -10.50 trades -8.38 (winners +2.12)
+loss of L rests O: all 0.00 f18 0.00 l18 0.00 nobig 0.00 live 0.00 cost 0.00 | ratio x0.84 | losers +0.25 trades -2.38 (winners -2.62)
+loss of L rests P: all 0.00 f18 0.00 l18 0.00 nobig 0.00 live 0.00 cost 0.00 | ratio x0.68 | losers +1.12 trades -1.25 (winners -2.38)
+loss of L rests B: all 0.12 f18 0.00 l18 0.12 nobig 0.13 live 0.00 cost 0.15 | ratio x0.90 | losers -0.25 trades -1.12 (winners -0.88)
+loss of O rests L: all 1.00 f18 0.00 l18 1.00 nobig 1.00 live 1.00 cost 1.00 | ratio x1.31 | losers -2.00 trades -3.00 (winners -1.00)
+loss of O rests P: all 0.00 f18 0.00 l18 0.00 nobig 0.00 live 0.00 cost 0.00 | ratio x0.84 | losers +0.00 trades -1.00 (winners -1.00)
+loss of P rests L: all 1.00 f18 1.00 l18 1.00 nobig 1.00 live 1.00 cost 1.00 | ratio x1.20 | losers -2.00 trades -4.00 (winners -2.00)
+loss of P rests B: all 1.00 f18 1.00 l18 1.00 nobig 1.00 live 0.00 cost 1.00 | ratio x1.67 | losers -2.00 trades -1.00 (winners +1.00)
+loss of B rests L: all 0.56 f18 0.56 l18 0.00 nobig 0.56 live 0.00 cost 0.56 | ratio x1.04 | losers -1.75 trades -2.25 (winners -0.50)
+loss of B rests P: all 0.50 f18 1.00 l18 0.00 nobig 0.51 live 0.00 cost 0.91 | ratio x1.05 | losers +0.00 trades -0.50 (winners -0.50)
+loss of B rests B: all 0.93 f18 0.92 l18 0.34 nobig 0.92 live 0.00 cost 0.98 | ratio x1.12 | losers -5.38 trades -10.38 (winners -5.00)
+-- chosen on first18: best = L>L P>L P>B B>L B>P B>B; its rank on last18: 295 of 2048; top-20 median rank on last18: 219; base rank on last18: 1373; rule3-side rank: 637
+    L>L P>L P>B B>L B>P B>B                        L 95/231 all  Rs 2,56,61,96,600 live Rs 3,70,725 f18  Rs 64,35,155 l18 Rs 3,87,71,731 nobig Rs 4,88,04,884 cost Rs 2,10,63,499 fall -54.4 +23/-7 ref L22 W12 big37
+-- chosen on last18: best = L>L O>L P>L P>B B>B; its rank on first18: 35 of 2048; top-20 median rank on first18: 195; base rank on first18: 1461; rule3-side rank: 177
+    L>L O>L P>L P>B B>B                            L 95/231 all  Rs 3,38,92,88,414 live Rs 5,63,853 f18  Rs 56,08,839 l18 Rs 5,87,38,818 nobig Rs 6,37,07,554 cost Rs 2,14,65,161 fall -53.6 +21/-10 ref L21 W10 big37
+-- chosen on no_big_days: best = L>L O>L P>L P>B B>L B>B; its rank on all36: 1 of 2048; top-20 median rank on all36: 11; base rank on all36: 1435; rule3-side rank: 378
+    L>L O>L P>L P>B B>L B>B                        L 93/229 all  Rs 3,53,51,19,682 live Rs 5,63,853 f18  Rs 58,49,355 l18 Rs 5,87,38,818 nobig Rs 6,75,51,440 cost Rs 2,16,65,733 fall -53.6 +23/-8 ref L23 W11 big37
+-- chosen on live10: best = L>L O>L P>L; its rank on first18: 483 of 2048; top-20 median rank on first18: 647; base rank on first18: 1461; rule3-side rank: 177
+    L>L O>L P>L                                    L102/242 all  Rs 1,86,21,05,848 live Rs 7,26,743 f18  Rs 39,13,490 l18 Rs 4,63,16,791 nobig Rs 3,53,02,863 cost Rs 1,95,83,614 fall -61.7 +16/-12 ref L13 W5 big37

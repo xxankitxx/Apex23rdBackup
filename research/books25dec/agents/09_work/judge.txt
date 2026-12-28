@@ -1,0 +1,138 @@
+base equals stored: 330 of 537
+
+== LIVE 47 trades 39 days | base lost 23 mean +3.81 sum +179
+N1 5.00  changed   21 lost 23->23 | losers saved   0 winners lost   0 winners cut  15 grown   6 | gain a trade +1.52 (-0.97 to +4.96) sum +72 | on losers +0 winners +72 | odd +3.27 even -0.15
+N1 10.00 changed   21 lost 23->24 | losers saved   0 winners lost   1 winners cut  15 grown   5 | gain a trade +1.04 (-1.61 to +4.51) sum +49 | on losers +0 winners +49 | odd +2.69 even -0.55
+N1 15.00 changed   21 lost 23->24 | losers saved   0 winners lost   1 winners cut  15 grown   5 | gain a trade +0.49 (-2.35 to +4.27) sum +23 | on losers +0 winners +23 | odd +2.07 even -1.02
+N2 0.33  changed   12 lost 23->27 | losers saved   0 winners lost   4 winners cut   0 grown   0 | gain a trade +0.19 (-1.72 to +1.66) sum +9 | on losers +55 winners -46 | odd -0.67 even +1.03
+N2 0.50  changed    5 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.75 (+0.00 to +1.60) sum +35 | on losers +35 winners +0 | odd +0.00 even +1.47
+N2 0.67  changed    3 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.49 (+0.00 to +1.24) sum +23 | on losers +23 winners +0 | odd +0.00 even +0.96
+N3 0.15  changed   15 lost 23->22 | losers saved   3 winners lost   2 winners cut   5 grown   1 | gain a trade -0.96 (-4.12 to +1.77) sum -45 | on losers +72 winners -117 | odd +0.00 even -1.87
+N3 0.25  changed    7 lost 23->22 | losers saved   1 winners lost   0 winners cut   3 grown   0 | gain a trade -0.28 (-1.91 to +1.16) sum -13 | on losers +36 winners -49 | odd +0.22 even -0.76
+N3 0.35  changed    2 lost 23->23 | losers saved   0 winners lost   0 winners cut   1 grown   0 | gain a trade -0.16 (-1.52 to +0.75) sum -8 | on losers +10 winners -17 | odd +0.00 even -0.32
+N4 10.00 changed    8 lost 23->25 | losers saved   1 winners lost   3 winners cut   3 grown   0 | gain a trade -1.60 (-4.25 to +0.59) sum -75 | on losers +23 winners -98 | odd -1.42 even -1.78
+N4 20.00 changed    1 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.21 (+0.00 to +0.83) sum +10 | on losers +10 winners +0 | odd +0.43 even +0.00
+N4 30.00 changed    1 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.21 (+0.00 to +0.85) sum +10 | on losers +10 winners +0 | odd +0.43 even +0.00
+N5 25.00 changed    5 lost 23->25 | losers saved   0 winners lost   2 winners cut   1 grown   2 | gain a trade -0.24 (-2.39 to +1.44) sum -11 | on losers +0 winners -11 | odd -0.98 even +0.47
+N5 40.00 changed   13 lost 23->27 | losers saved   0 winners lost   4 winners cut   3 grown   6 | gain a trade -0.70 (-3.29 to +1.72) sum -33 | on losers +0 winners -33 | odd -0.58 even -0.82
+N5 60.00 changed   15 lost 23->27 | losers saved   0 winners lost   4 winners cut   3 grown   8 | gain a trade +0.36 (-2.88 to +3.53) sum +17 | on losers +0 winners +17 | odd +1.36 even -0.60
+N1 odd picks N1 5.00 even gives -0.15 | even picks N1 5.00 odd gives +3.27
+N2 odd picks N2 0.50 even gives +1.47 | even picks N2 0.50 odd gives +0.00
+N3 odd picks N3 0.25 even gives -0.76 | even picks N3 0.35 odd gives +0.00
+N4 odd picks N4 20.00 even gives +0.00 | even picks N4 20.00 odd gives +0.43
+N5 odd picks N5 60.00 even gives -0.60 | even picks N5 25.00 odd gives -0.98
+
+== LIVE without 8 Dec 46 trades 38 days | base lost 23 mean +1.84 sum +85
+N1 5.00  changed   20 lost 23->23 | losers saved   0 winners lost   0 winners cut  14 grown   6 | gain a trade +1.66 (-0.85 to +5.23) sum +76 | on losers +0 winners +76 | odd +2.29 even +1.03
+N1 10.00 changed   20 lost 23->24 | losers saved   0 winners lost   1 winners cut  14 grown   5 | gain a trade +1.16 (-1.54 to +4.79) sum +53 | on losers +0 winners +53 | odd +1.83 even +0.49
+N1 15.00 changed   20 lost 23->24 | losers saved   0 winners lost   1 winners cut  14 grown   5 | gain a trade +0.60 (-2.33 to +4.50) sum +28 | on losers +0 winners +28 | odd +1.42 even -0.21
+N2 0.33  changed   12 lost 23->27 | losers saved   0 winners lost   4 winners cut   0 grown   0 | gain a trade +0.20 (-1.87 to +1.69) sum +9 | on losers +55 winners -46 | odd +0.16 even +0.23
+N2 0.50  changed    5 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.77 (+0.12 to +1.63) sum +35 | on losers +35 winners +0 | odd +0.71 even +0.83
+N2 0.67  changed    3 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.50 (+0.00 to +1.31) sum +23 | on losers +23 winners +0 | odd +0.71 even +0.29
+N3 0.15  changed   15 lost 23->22 | losers saved   3 winners lost   2 winners cut   5 grown   1 | gain a trade -0.98 (-4.15 to +1.78) sum -45 | on losers +72 winners -117 | odd +0.69 even -2.64
+N3 0.25  changed    7 lost 23->22 | losers saved   1 winners lost   0 winners cut   3 grown   0 | gain a trade -0.28 (-1.95 to +1.27) sum -13 | on losers +36 winners -49 | odd +0.81 even -1.38
+N3 0.35  changed    2 lost 23->23 | losers saved   0 winners lost   0 winners cut   1 grown   0 | gain a trade -0.17 (-1.52 to +0.78) sum -8 | on losers +10 winners -17 | odd +0.41 even -0.74
+N4 10.00 changed    8 lost 23->25 | losers saved   1 winners lost   3 winners cut   3 grown   0 | gain a trade -1.64 (-4.38 to +0.56) sum -75 | on losers +23 winners -98 | odd +0.24 even -3.52
+N4 20.00 changed    1 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.22 (+0.00 to +0.87) sum +10 | on losers +10 winners +0 | odd +0.43 even +0.00
+N4 30.00 changed    1 lost 23->23 | losers saved   0 winners lost   0 winners cut   0 grown   0 | gain a trade +0.22 (+0.00 to +0.89) sum +10 | on losers +10 winners +0 | odd +0.43 even +0.00
+N5 25.00 changed    5 lost 23->25 | losers saved   0 winners lost   2 winners cut   1 grown   2 | gain a trade -0.25 (-2.27 to +1.60) sum -11 | on losers +0 winners -11 | odd +0.14 even -0.63
+N5 40.00 changed   13 lost 23->27 | losers saved   0 winners lost   4 winners cut   3 grown   6 | gain a trade -0.72 (-3.57 to +1.75) sum -33 | on losers +0 winners -33 | odd +0.59 even -2.02
+N5 60.00 changed   15 lost 23->27 | losers saved   0 winners lost   4 winners cut   3 grown   8 | gain a trade +0.37 (-2.80 to +3.83) sum +17 | on losers +0 winners +17 | odd +1.71 even -0.97
+N1 odd picks N1 5.00 even gives +1.03 | even picks N1 5.00 odd gives +2.29
+N2 odd picks N2 0.50 even gives +0.83 | even picks N2 0.50 odd gives +0.71
+N3 odd picks N3 0.25 even gives -1.38 | even picks N3 0.35 odd gives +0.41
+N4 odd picks N4 20.00 even gives +0.00 | even picks N4 20.00 odd gives +0.43
+N5 odd picks N5 60.00 even gives -0.97 | even picks N5 25.00 odd gives +0.14
+
+== TWO YEARS 537 trades 429 days | base lost 302 mean +0.73 sum +391
+N1 5.00  changed  119 lost 302->304 | losers saved   0 winners lost   2 winners cut  82 grown  35 | gain a trade +0.19 (-0.24 to +0.70) sum +104 | on losers +0 winners +104 | odd +0.24 even +0.15
+N1 10.00 changed  123 lost 302->308 | losers saved   0 winners lost   6 winners cut  75 grown  42 | gain a trade +0.28 (-0.27 to +0.92) sum +150 | on losers +0 winners +150 | odd +0.41 even +0.14
+N1 15.00 changed  122 lost 302->314 | losers saved   0 winners lost  12 winners cut  67 grown  43 | gain a trade +0.27 (-0.37 to +1.00) sum +146 | on losers +0 winners +146 | odd +0.50 even +0.04
+N2 0.33  changed  130 lost 302->315 | losers saved  11 winners lost  24 winners cut  25 grown   1 | gain a trade -0.04 (-0.64 to +0.53) sum -22 | on losers +580 winners -602 | odd +0.02 even -0.11
+N2 0.50  changed   72 lost 302->308 | losers saved   7 winners lost  13 winners cut  13 grown   0 | gain a trade -0.02 (-0.42 to +0.38) sum -9 | on losers +300 winners -309 | odd -0.12 even +0.09
+N2 0.67  changed   43 lost 302->306 | losers saved   5 winners lost   9 winners cut   9 grown   0 | gain a trade -0.17 (-0.52 to +0.14) sum -92 | on losers +138 winners -229 | odd -0.34 even +0.01
+N3 0.15  changed  214 lost 302->260 | losers saved  60 winners lost  18 winners cut  75 grown  32 | gain a trade -0.14 (-1.06 to +0.77) sum -74 | on losers +1033 winners -1107 | odd +0.49 even -0.78
+N3 0.25  changed   88 lost 302->288 | losers saved  23 winners lost   9 winners cut  24 grown  12 | gain a trade +0.11 (-0.46 to +0.64) sum +60 | on losers +454 winners -394 | odd +0.33 even -0.11
+N3 0.35  changed   31 lost 302->294 | losers saved  10 winners lost   2 winners cut   8 grown   2 | gain a trade +0.14 (-0.17 to +0.44) sum +78 | on losers +187 winners -110 | odd +0.46 even -0.19
+N4 10.00 changed  143 lost 302->272 | losers saved  43 winners lost  13 winners cut  57 grown   9 | gain a trade -0.02 (-0.77 to +0.70) sum -9 | on losers +775 winners -784 | odd +0.12 even -0.16
+N4 20.00 changed   70 lost 302->286 | losers saved  23 winners lost   7 winners cut  24 grown   7 | gain a trade +0.18 (-0.31 to +0.64) sum +94 | on losers +386 winners -292 | odd +0.33 even +0.01
+N4 30.00 changed   48 lost 302->292 | losers saved  13 winners lost   3 winners cut  19 grown   2 | gain a trade +0.16 (-0.22 to +0.52) sum +85 | on losers +276 winners -192 | odd +0.40 even -0.09
+N5 25.00 changed   39 lost 302->319 | losers saved   0 winners lost  17 winners cut   7 grown  15 | gain a trade -0.19 (-0.65 to +0.31) sum -103 | on losers +0 winners -103 | odd +0.13 even -0.53
+N5 40.00 changed   83 lost 302->323 | losers saved   0 winners lost  21 winners cut  27 grown  35 | gain a trade -0.16 (-0.78 to +0.50) sum -84 | on losers +0 winners -84 | odd +0.14 even -0.46
+N5 60.00 changed  106 lost 302->325 | losers saved   0 winners lost  23 winners cut  40 grown  43 | gain a trade -0.06 (-0.77 to +0.69) sum -34 | on losers +0 winners -34 | odd +0.26 even -0.40
+N1 odd picks N1 15.00 even gives +0.04 | even picks N1 5.00 odd gives +0.24
+N2 odd picks N2 0.33 even gives -0.11 | even picks N2 0.50 odd gives -0.12
+N3 odd picks N3 0.15 even gives -0.78 | even picks N3 0.25 odd gives +0.33
+N4 odd picks N4 30.00 even gives -0.09 | even picks N4 20.00 odd gives +0.33
+N5 odd picks N5 60.00 even gives -0.40 | even picks N5 60.00 odd gives +0.26
+
+== CONTROL 3438 trades 421 days | base lost 2027 mean -0.79 sum -2727
+N1 5.00  changed  916 lost 2027->2047 | losers saved   1 winners lost  21 winners cut 672 grown 221 | gain a trade -0.04 (-0.23 to +0.17) sum -121 | on losers +1 winners -123 | odd -0.03 even -0.04
+N1 10.00 changed  948 lost 2027->2116 | losers saved   0 winners lost  89 winners cut 602 grown 255 | gain a trade -0.04 (-0.37 to +0.41) sum -155 | on losers -3 winners -152 | odd -0.03 even -0.06
+N1 15.00 changed  948 lost 2027->2190 | losers saved   1 winners lost 164 winners cut 492 grown 290 | gain a trade -0.09 (-0.46 to +0.36) sum -300 | on losers +8 winners -308 | odd -0.01 even -0.17
+N2 0.33  changed  224 lost 2027->2074 | losers saved  10 winners lost  57 winners cut  12 grown   0 | gain a trade -0.04 (-0.16 to +0.07) sum -131 | on losers +767 winners -898 | odd -0.11 even +0.03
+N2 0.50  changed  132 lost 2027->2055 | losers saved   7 winners lost  35 winners cut  10 grown   0 | gain a trade -0.03 (-0.12 to +0.07) sum -90 | on losers +458 winners -548 | odd -0.08 even +0.03
+N2 0.67  changed   70 lost 2027->2038 | losers saved   8 winners lost  19 winners cut   6 grown   0 | gain a trade -0.01 (-0.07 to +0.05) sum -34 | on losers +266 winners -300 | odd -0.05 even +0.03
+N3 0.15  changed  973 lost 2027->1896 | losers saved 265 winners lost 134 winners cut 293 grown  69 | gain a trade +0.11 (-0.24 to +0.46) sum +383 | on losers +4989 winners -4606 | odd +0.16 even +0.06
+N3 0.25  changed  348 lost 2027->2007 | losers saved  72 winners lost  52 winners cut  81 grown  44 | gain a trade +0.04 (-0.16 to +0.23) sum +153 | on losers +1640 winners -1488 | odd +0.04 even +0.05
+N3 0.35  changed  114 lost 2027->2011 | losers saved  24 winners lost   8 winners cut  25 grown   9 | gain a trade +0.07 (-0.02 to +0.16) sum +227 | on losers +528 winners -301 | odd +0.13 even +0.00
+N4 10.00 changed  784 lost 2027->1887 | losers saved 227 winners lost  87 winners cut 288 grown  58 | gain a trade +0.03 (-0.32 to +0.36) sum +119 | on losers +4030 winners -3912 | odd +0.10 even -0.04
+N4 20.00 changed  422 lost 2027->1974 | losers saved 118 winners lost  65 winners cut 135 grown  26 | gain a trade -0.01 (-0.25 to +0.24) sum -21 | on losers +2149 winners -2170 | odd +0.09 even -0.10
+N4 30.00 changed  250 lost 2027->1991 | losers saved  69 winners lost  33 winners cut  79 grown  21 | gain a trade +0.07 (-0.11 to +0.25) sum +247 | on losers +1302 winners -1055 | odd +0.11 even +0.03
+N5 25.00 changed  477 lost 2027->2181 | losers saved   2 winners lost 156 winners cut 100 grown 219 | gain a trade -0.15 (-0.42 to +0.14) sum -518 | on losers +15 winners -533 | odd +0.03 even -0.34
+N5 40.00 changed  773 lost 2027->2248 | losers saved   2 winners lost 223 winners cut 202 grown 346 | gain a trade -0.14 (-0.54 to +0.27) sum -486 | on losers +15 winners -502 | odd +0.01 even -0.29
+N5 60.00 changed  891 lost 2027->2260 | losers saved   0 winners lost 233 winners cut 287 grown 369 | gain a trade -0.14 (-0.67 to +0.41) sum -488 | on losers -20 winners -468 | odd -0.07 even -0.22
+N1 odd picks N1 15.00 even gives -0.17 | even picks N1 5.00 odd gives -0.03
+N2 odd picks N2 0.67 even gives +0.03 | even picks N2 0.33 odd gives -0.11
+N3 odd picks N3 0.15 even gives +0.06 | even picks N3 0.15 odd gives +0.16
+N4 odd picks N4 30.00 even gives +0.03 | even picks N4 30.00 odd gives +0.11
+N5 odd picks N5 25.00 even gives -0.34 | even picks N5 60.00 odd gives -0.07
+
+live trades
+10-23 10:00:05 22700 PE rec +15.7 | best +15.3 today ladder +16.7 BOOK 8m | N1_5.00:+37.1 N1_10.00:+37.1 N1_15.00:+37.1 N3_0.15:+5.4 N5_60.00:+37.1
+10-26 10:06:31 22650 CE rec +19.5 | best +16.8 today ladder +19.4 BOOK 2m | N1_5.00:+14.2 N1_10.00:+12.1 N1_15.00:+11.6 N5_40.00:+5.8 N5_60.00:+5.8
+10-27 10:00:35 22700 CE rec +18.7 | best +19.4 today ladder +21.8 BOOK 3m | N1_5.00:+15.1 N1_10.00:+12.3 N1_15.00:+12.3 N5_40.00:+12.3 N5_60.00:+12.3
+10-27 14:15:02 22700 PE rec +7.5 | best +19.8 today ladder +7.7 LOCK 1m | 
+10-28 10:06:35 22600 PE rec +10.3 | best +10.3 today ladder +9.8 BOOK 15m | N1_5.00:+7.5 N1_10.00:+5.1 N1_15.00:+3.0 N5_40.00:-10.6 N5_60.00:-10.6
+10-28 12:10:29 22600 CE rec +14.2 | best +12.4 today ladder +12.0 BOOK 35m | N1_5.00:+34.9 N1_10.00:+34.9 N1_15.00:+34.9 N5_40.00:+34.9 N5_60.00:+34.9
+10-29 10:02:56 22750 CE rec +15.5 | best +15.7 today ladder +14.8 BOOK 15m | N1_5.00:+29.9 N1_10.00:+29.9 N1_15.00:+29.9 N3_0.15:+5.4 N5_40.00:+29.9 N5_60.00:+29.9
+10-30 10:16:34 22950 PE rec -30.7 | best +3.7 today ladder -10.8 STOP 5m | N2_0.33:-4.1 N2_0.50:-4.1 N2_0.67:-4.1
+10-30 11:13:21 22950 CE rec +39.1 | best +38.3 today ladder +36.0 BOOK 45m | N1_5.00:+32.1 N1_10.00:+31.9 N1_15.00:+29.1 N3_0.15:-0.6
+11-02 10:26:15 23250 CE rec +6.8 | best +9.5 today ladder -10.4 STOP 68m | N2_0.33:-5.3 N3_0.15:-0.7 N3_0.25:-5.3 N4_10.00:-0.4 N4_20.00:-0.4 N4_30.00:-0.4
+11-02 13:13:13 23250 PE rec -57.9 | best +0.0 today ladder -12.1 STOP 1m | 
+11-03 10:00:31 23550 CE rec +11.7 | best -0.6 today ladder -10.2 STOP 1m | 
+11-05 12:36:39 24400 CE rec +21.6 | best +22.9 today ladder +21.9 BOOK 56m | N1_5.00:+58.2 N1_10.00:+58.2 N1_15.00:+58.2 N4_10.00:+4.8
+11-06 10:28:45 24600 CE rec +11.7 | best +11.1 today ladder +10.6 BOOK 1m | N1_5.00:+6.2 N1_10.00:+6.3 N1_15.00:+4.6 N5_40.00:-10.2 N5_60.00:-10.2
+11-11 13:11:07 25350 PE rec +14.6 | best -0.3 today ladder -10.4 STOP 8m | 
+11-12 10:00:01 25350 CE rec -37.1 | best +1.7 today ladder -10.6 STOP 10m | 
+11-13 10:35:02 25200 CE rec -50.6 | best +7.9 today ladder -10.7 STOP 25m | N2_0.33:-1.1
+11-13 14:04:02 25150 PE rec -18.2 | best +4.0 today ladder -10.6 STOP 27m | 
+11-16 10:46:48 25300 PE rec -12.0 | best +4.5 today ladder -10.3 STOP 13m | 
+11-17 10:08:15 25300 CE rec +18.3 | best -0.0 today ladder -11.7 STOP 1m | 
+11-18 12:30:11 25250 PE rec +7.0 | best +20.1 today ladder +6.6 LOCK 41m | N3_0.15:-3.8 N4_10.00:-0.3
+11-19 10:00:02 25250 CE rec +12.9 | best +12.2 today ladder +12.9 BOOK 2m | N1_5.00:+8.1 N1_10.00:+6.2 N1_15.00:+3.9 N5_25.00:-10.7 N5_40.00:-10.7 N5_60.00:-10.7
+11-20 10:37:47 25500 CE rec +23.9 | best +16.2 today ladder -9.9 STOP 27m | N2_0.33:-4.3 N2_0.50:-4.3 N3_0.15:-4.3
+11-23 10:51:49 25650 PE rec +10.6 | best +10.6 today ladder -11.3 STOP 6m | 
+11-25 10:18:50 25750 CE rec +34.3 | best +34.2 today ladder +34.3 BOOK 44m | N1_5.00:+33.8 N1_10.00:+33.8 N1_15.00:+33.8 N3_0.15:+2.5 N3_0.25:+10.7 N4_10.00:+5.1
+11-25 13:06:53 25750 PE rec -23.7 | best +9.8 today ladder -10.8 STOP 22m | N2_0.33:-4.1 N2_0.50:-4.1 N3_0.15:+1.4 N3_0.25:-2.2
+11-26 10:18:20 25850 CE rec +7.5 | best +7.2 today ladder +6.9 BOOK 11m | N1_5.00:+5.7 N1_10.00:+3.1 N1_15.00:+2.3 N2_0.33:-3.1 N5_25.00:+22.5 N5_40.00:+22.5 N5_60.00:+22.5
+11-27 10:25:17 25850 PE rec +17.6 | best +19.0 today ladder +18.7 BOOK 34m | N1_5.00:+19.7 N1_10.00:+17.5 N1_15.00:+17.5 N3_0.15:+7.9 N3_0.25:+6.5 N3_0.35:+1.6 N4_10.00:-0.5
+11-30 11:20:16 25800 CE rec +7.9 | best +0.2 today ladder -10.1 STOP 23m | 
+12-01 10:01:58 26050 PE rec -20.2 | best +10.4 today ladder -9.5 STOP 11m | N3_0.15:+1.5 N3_0.25:-1.2
+12-02 10:00:17 25700 PE rec +4.9 | best +5.1 today ladder +4.8 BOOK 12m | N1_5.00:+3.7 N1_10.00:+3.4 N1_15.00:+1.0 N2_0.33:-1.9 N5_40.00:+8.5 N5_60.00:+8.5
+12-04 10:03:13 25650 PE rec +21.8 | best +23.9 today ladder +22.8 BOOK 2m | N1_5.00:+21.7 N1_10.00:+21.7 N1_15.00:+21.7 N3_0.15:+11.8 N3_0.25:+10.0
+12-04 10:10:01 25650 CE rec -12.4 | best +2.0 today ladder -11.5 STOP 2m | 
+12-07 10:16:51 25800 PE rec -10.8 | best +0.3 today ladder -11.5 STOP 2m | 
+12-08 10:09:01 25900 CE rec +92.6 | best +94.4 today ladder +94.4 BOOK 17m | N1_5.00:+89.8 N1_10.00:+89.8 N1_15.00:+89.8
+12-09 10:33:24 26000 PE rec +3.0 | best +3.6 today ladder +3.2 BOOK 12m | N1_5.00:+2.1 N1_10.00:-1.1 N1_15.00:-8.6 N5_25.00:-10.8 N5_40.00:-10.8 N5_60.00:-10.8
+12-10 10:43:23 25950 PE rec -10.1 | best -0.2 today ladder -10.4 STOP 11m | 
+12-11 12:20:20 25750 CE rec +15.8 | best +15.5 today ladder +15.3 BOOK 17m | N1_5.00:+39.3 N1_10.00:+39.3 N1_15.00:+39.3 N2_0.33:-3.4 N4_10.00:+1.3 N5_60.00:+39.3
+12-14 10:02:57 26000 PE rec -9.7 | best +2.5 today ladder -10.6 STOP 2m | 
+12-16 12:21:25 25750 PE rec -9.9 | best +8.8 today ladder -10.6 STOP 42m | N2_0.33:-5.6 N3_0.15:-4.2
+12-17 10:34:51 25550 CE rec +8.5 | best +8.2 today ladder +6.9 BOOK 13m | N1_5.00:+4.1 N1_10.00:+3.4 N1_15.00:+0.0 N2_0.33:-3.7 N5_25.00:+18.1 N5_40.00:+18.1 N5_60.00:+23.5
+12-18 10:47:26 25700 CE rec +12.6 | best +12.2 today ladder +11.3 BOOK 1m | N1_5.00:+5.6 N1_10.00:+3.1 N1_15.00:+1.7 N5_25.00:+10.8 N5_40.00:+10.8 N5_60.00:+10.8
+12-21 10:09:48 25650 PE rec -10.6 | best +17.4 today ladder -11.1 STOP 22m | N2_0.33:-3.3 N2_0.50:-3.3 N2_0.67:-3.3 N3_0.15:-1.5
+12-22 10:04:16 25500 PE rec -12.0 | best -0.4 today ladder -12.0 STOP 2m | 
+12-23 10:22:22 25450 PE rec -9.9 | best +12.9 today ladder -10.5 STOP 36m | N2_0.33:-2.0 N2_0.50:-2.0 N2_0.67:-2.0 N3_0.15:+6.7 N3_0.25:+3.0 N3_0.35:-1.0 N4_10.00:+2.1
+12-23 14:16:55 25500 CE rec +6.7 | best +7.2 today ladder +6.6 BOOK 3m | N1_5.00:+3.8 N1_10.00:+1.8 N1_15.00:+1.1 N5_40.00:+7.6 N5_60.00:+7.6
+12-24 10:00:13 25450 PE rec +11.3 | best +23.6 today ladder +11.5 LOCK 27m | N3_0.15:+16.0 N4_10.00:-0.1

@@ -1,0 +1,16 @@
+last message before the drop 6.03367280960083 s after 14:48:00; first after 31.67826747894287 s after 14:50:00 (laptop clock)
+NIFTY spot exchange time: last before 14:48:07 first after 14:50:33
+stock/stock future 46 contracts | no lost second with a price: [] | lost seconds with a price, median 47.0 | overlap seconds 2127 inside 1986 inside with neighbour seconds 2119 | worst miss 0.084 %
+index future 3 contracts | no lost second with a price: ['FINNIFTY|FUT'] | lost seconds with a price, median 51.0 | overlap seconds 89 inside 88 inside with neighbour seconds 89 | worst miss 0.004 %
+index/VIX 4 contracts | no lost second with a price: [] | lost seconds with a price, median 145.0 | overlap seconds 397 inside 397 inside with neighbour seconds 397 | worst miss 0.000 %
+option 68 contracts | no lost second with a price: ['NIFTY|OPT|2026-12-29|24700|CE'] | lost seconds with a price, median 93.5 | overlap seconds 4381 inside 3979 inside with neighbour seconds 4371 | worst miss 1.724 %
+tape seconds in the overlap for which the broker had no row, by kind {'EQ': 376, 'FUT': 381, 'SPOT': 99, 'OPT': 568}
+files 121 rows in lost seconds 9001 | tape prices with an exchange time inside the lost seconds: 48
+('BANKNIFTY|SPOT', 145, 124, np.int64(124), np.int64(124), 0.0, np.float64(35.349999999998545))
+('INDIAVIX|SPOT', 40, 25, np.int64(25), np.int64(25), 0.0, np.float64(0.049999999999998934))
+('NIFTY|FUT', 72, 53, np.int64(52), np.int64(53), np.float64(0.3945240067858129), np.float64(17.599999999998545))
+('NIFTY|OPT|2026-12-29|25300|CE', 137, 114, np.int64(89), np.int64(114), np.float64(38.02281368821293), np.float64(5.699999999999989))
+('NIFTY|OPT|2026-12-29|25300|PE', 136, 114, np.int64(89), np.int64(114), np.float64(78.85657959585974), np.float64(7.549999999999997))
+('NIFTY|OPT|2026-12-29|25350|CE', 140, 120, np.int64(116), np.int64(120), np.float64(27.497708524290687), np.float64(5.1499999999999915))
+('NIFTY|OPT|2026-12-29|25350|PE', 134, 116, np.int64(108), np.int64(116), np.float64(25.178346621906115), np.float64(8.5))
+('NIFTY|SPOT', 145, 124, np.int64(124), np.int64(124), 0.0, np.float64(10.950000000000728))

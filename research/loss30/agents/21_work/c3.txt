@@ -1,0 +1,21 @@
+                   by  size  step    day  losing  random_same_trades  random_losing  luck_day  luck_losing
+0    C1 average trade     1     1   0.15      16                0.30             14     0.521        0.828
+1      C2 losing days     1     1   5.11      10                0.78             14     0.080        0.095
+2   C3 without best 3     1     1   2.50      11                0.34             14     0.271        0.152
+3       C4 steadiness     1     1   4.62      11                0.47             14     0.112        0.158
+4      C5 total money     1     1   6.61      14               -1.78             16     0.102        0.273
+5    C1 average trade     2     1   7.25      14                0.52             17     0.088        0.205
+6      C2 losing days     2     1   0.92      16                0.11             17     0.438        0.448
+7   C3 without best 3     2     1   5.68      16                0.39             16     0.136        0.514
+8       C4 steadiness     2     1   8.33      13                1.48             16     0.037        0.159
+9      C5 total money     2     1 -10.25      20              -10.12             21     0.509        0.440
+10   C1 average trade     2     5   6.46      13                0.29             17     0.069        0.102
+11     C2 losing days     2     5   3.86      16                0.86             16     0.228        0.511
+12  C3 without best 3     2     5   8.27      12                0.48             17     0.036        0.060
+13      C4 steadiness     2     5   9.03      11                0.69             16     0.037        0.029
+14     C5 total money     2     5 -18.30      23              -11.40             21     0.941        0.851
+odd->even 26 few trades vs next day result 0.68 | average trade then vs later 0.02 | steadiness vs later average trade -0.05
+even->odd 25 few trades vs next day result 0.83 | average trade then vs later 0.14 | steadiness vs later average trade 0.06
+early->last 15 few trades vs next day result 0.83 | average trade then vs later 0.54 | steadiness vs later average trade 0.34
+last->early 30 few trades vs next day result 0.53 | average trade then vs later 0.2 | steadiness vs later average trade 0.35
+[waited 105 s, ran 27 s, 145 MB]

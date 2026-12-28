@@ -1,0 +1,11 @@
+258a259,265
+> /* Give large inner details a remembered height. Keep summaries, anchors and status checks in layout. */
+> @media screen {
+>   #folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live]) {
+>     content-visibility:auto;
+>     contain-intrinsic-block-size:auto 240px;
+>   }
+> }
+279a287,288
+> .shadow24-link { color: var(--ink-2); font: 600 var(--fs-sm)/1.4 var(--txt); text-underline-offset: 3px; }
+> .shadow24-link:hover, .shadow24-link:focus-visible { color: var(--ink); }

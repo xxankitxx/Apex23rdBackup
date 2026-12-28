@@ -1,0 +1,8 @@
+book,trades,lost,straight,gave_back,dear_lost,why_straight,why_dear,entry_check_today,best_change,effect,verdict
+spot_pb45,99,49,5,29,6,"index stop is far away, so the option can fall 15 to 50 %","14 dear, none bought above its 10-minute average except 1",none,none,last night's exits failed over two years,KEEP
+apex_edge,76,36,6,16,12,5 of 6: Nifty kept falling through the 50 % level; 1 expiry breakout bought at the top second,17 of 24 dear buys are expiry-day breakouts,"gamma/theta gate only, no price check",count check A (dearer than at the same Nifty level),"30 days: 15 refused, 12 losers, +1.8 a day; 16 early: 5 of 6 were winners, -3.9; two years +1.3 a day",KEEP
+edge_gate_only,77,40,6,14,15,same buys as apex_edge,same buys as apex_edge,gamma/theta gate only,none,not tested apart,KEEP
+edge_bracket_only,197,114,18,49,56,breakouts that turned back at once,81 of 89 dear buys are expiry-day breakouts,none,none (I fails),"I over 10 %: +1.2 a day, -0.1 without best day",KEEP
+edge_breakout,149,86,11,34,29,breakout turned back,buys fresh highs by design,gamma/theta gate only,none,not tested,STOP
+edge_gate_trail,79,44,6,16,15,same buys as edge_gate_only,same,gamma/theta gate only,none,not tested,STOP
+spot_pb45_r002,23,5,0,3,2,none,6 dear,rule R-002 only,none,not tested,STOP

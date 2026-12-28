@@ -16,6 +16,7 @@ state.v<n>.<day>.json before it is first overwritten. Every save copies the prev
 data/forecast_lab/use_brain.json ({"use": false, "why": "..."}) runs the lab without the trained models (read every
 60 s). APEX_LAB_STOP_AT=HH:MM (or 'none') moves the stop time, for drills only."""
 import json
+import math
 import os
 import shutil
 import sys
@@ -34,7 +35,7 @@ import numpy as np  # noqa: E402
 from .. import fsutil
 from .. import config  # noqa: E402
 from ..table import CTRL_BYTES, CTRL_DTYPE, MAGIC, ROW_DTYPE, TABLE_BYTES, clean  # noqa: E402
-from .core import STATE_VERSION, Lab  # noqa: E402
+from .core import H, STATE_VERSION, Lab  # noqa: E402
 
 DEFAULT_PORT = 8780
 OUT_DIR = os.path.join(config.STATIC_DIR, "live")
@@ -241,8 +242,17 @@ def write_atomic(path, text, budget_s=fsutil.SNAPSHOT_BUDGET_S):
 
 
 def dumps_payload(obj):
-    """The payload as JSON, NaN and infinities as null (table.clean), so one bad number never stops the file."""
-    return json.dumps(clean(obj), separators=(",", ":"), default=str, allow_nan=False)
+    """The payload as JSON, NaN and infinities as null (table.clean), so one bad number never stops the file. The
+    cleaning walk costs more than the encoding, so it runs only when the encoder meets such a number (23 Dec)."""
+    try:
+        return json.dumps(obj, separators=(",", ":"), default=_scalar, allow_nan=False)
+    except ValueError:
+        return json.dumps(clean(obj), separators=(",", ":"), default=str, allow_nan=False)
+
+
+def _scalar(o):
+    """json default for the uncleaned payload: the values table.clean would have given."""
+    return clean(o) if isinstance(o, (np.floating, np.integer)) else str(o)
 
 
 def error_payload(why, t, last_ok_t, errors, runner=None):
@@ -631,19 +641,76 @@ def copy_aside(path, ver, day, today):
         return f"old state could not be copied to {os.path.basename(dst)}: {type(e).__name__}"
 
 
+def valid_checkpoint(lab, raw):
+    # Validate using the actual loader in a disposable instance. Never load
+    # a candidate onto the running model. Invalid JSON must not rotate backups.
+    try:
+        probe = Lab(state=None, brain=getattr(lab, "brain", None))
+        return bool(probe.load(json.loads(raw), bounds=True)[0])
+    except Exception:
+        return False
+
+
 def save_state(lab, path=None, prev=None):
     """Copy the current file to state.prev.json, then write the new state atomically. Returns True on success."""
     path = path or STATE
     prev = prev or PREV
+    try:
+        candidate = lab.to_json()
+        # Never turn invalid learned statistics into omitted legacy fields.
+        if any(candidate.get(k) is not None and not math.isfinite(float(candidate[k]))
+               for k in ("_b_sxx","_b_sxy","iv_res","iv_beta")):
+            raise ValueError("invalid volatility state")
+        payload = json.dumps(clean(candidate), allow_nan=False, default=_plain)
+        if not valid_checkpoint(lab, payload):
+            raise ValueError("invalid learning state")
+    except (TypeError, ValueError, OverflowError):
+        _W.fails += 1
+        _W.last_err = "state validation failed, preserved both checkpoints"
+        return False
     if os.path.exists(path):
         try:
-            tmp = f"{prev}.{threading.get_ident()}.tmp"
-            shutil.copyfile(path, tmp)
-            fsutil.replace(tmp, prev)
+            with open(path, "rb") as f:
+                old = f.read()
+            if valid_checkpoint(lab, old):
+                tmp = f"{prev}.{threading.get_ident()}.tmp"
+                with open(tmp, "wb") as f:
+                    f.write(old)
+                fsutil.replace(tmp, prev)
         except OSError as e:
             _W.fails += 1
             _W.last_err = f"state.prev.json: {type(e).__name__}"
-    return write_atomic(path, json.dumps(clean(lab.to_json()), allow_nan=False, default=_plain), fsutil.DEFAULT_BUDGET_S)
+    return write_atomic(path, payload, fsutil.DEFAULT_BUDGET_S)
+
+
+def save_day_record(state, directory=None, today=None):
+    """data/forecast_lab/days/<day>.json from a saved state's own score sums (core.read_days format). 23 Dec: the reader,
+    the nightly parity check and the "forward days" conditions were built in November, the writer never was, so the Lab
+    could not count one live day. Called at the close, and at the next start for a day whose close was missed. A fuller
+    record of the same day is never replaced. Returns a line for the log, or None when there is nothing to keep."""
+    s = state if isinstance(state, dict) else {}
+    day, score = s.get("day"), s.get("score")
+    try:
+        n = float((score or {}).get("n")[0])
+        when = datetime.strptime(str(day), "%Y-%m-%d").date()
+    except (TypeError, ValueError, IndexError):
+        return None
+    today = today or datetime.now(config.IST).date()
+    if n <= 0 or when > today or not config.is_trading_day(when):
+        return None
+    folder = directory or os.path.join(STATE_DIR, "days")
+    path = os.path.join(folder, f"{when.isoformat()}.json")
+    old = read_json(path)
+    try:
+        if isinstance(old, dict) and old.get("forward") is not False and float(old["score"]["n"][0]) >= n:
+            return None
+    except (KeyError, TypeError, ValueError, IndexError):
+        pass                                              # an unreadable record is written again
+    os.makedirs(folder, exist_ok=True)
+    rec = clean(dict(day=when.isoformat(), H=list(H), forward=True, source="live", restarts=s.get("restarts"),
+                     vol_basis=s.get("vol_basis"), score=score))
+    ok = write_atomic(path, json.dumps(rec, allow_nan=False, default=_plain), fsutil.DEFAULT_BUDGET_S)
+    return f"daily record of {when.isoformat()} " + (f"written ({n:.0f} checks at 1 minute)" if ok else f"NOT written: {_W.last_err}")
 
 
 def save_morning_state(lab, now=None, directory=None):
@@ -748,6 +815,12 @@ def main():
                 log(f"learning state saved ({why})" if ok else f"learning state NOT saved ({why}): {_W.last_err}")
             except Exception as e:
                 log.error(e)
+            try:
+                line = save_day_record(lab.to_json())
+                if line:
+                    log(line)
+            except Exception as e:
+                log.error(e)
 
     handler = None
     last_ok_t = None
@@ -779,6 +852,12 @@ def main():
         br = Brain(BRAIN) if use else None
         brain_txt = (f"through {br.meta.get('trained_through')} ({br.meta.get('sessions')} sessions, {br.meta.get('hash')})"
                      if br is not None and br.ok else (f"off: {off_why}" if not use else f"none ({br.why})"))
+        try:
+            line = save_day_record(read_json(STATE))       # a day whose close was missed (the process was killed)
+            if line:
+                log(line)
+        except Exception as e:
+            log.error(e)
         lab0 = Lab(state=None, brain=br)
         learning, notes, keep = pick_state(lab0, ((STATE, "state.json"), (PREV, "state.prev.json"), (WARM, "state_warm.json")))
         for n in notes:

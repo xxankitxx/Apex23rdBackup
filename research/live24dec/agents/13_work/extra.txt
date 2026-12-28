@@ -1,0 +1,16 @@
+idea2 kept without best three 36.7; as-is same trades from the real fill 749.1; the wait itself costs a trade 6.6
+sold inside the first minute 13 sum -107.3
+idea3 kept without best three 58.1
+idea3 refused days 12 {'2026-11-06': 80.7, '2026-11-09': -0.8, '2026-11-17': 26.7, '2026-11-18': -3.3, '2026-11-20': -12.8, '2026-11-23': -44.6, '2026-12-02': 16.4, '2026-12-08': -25.6, '2026-12-11': -6.3, '2026-12-14': -12.2, '2026-12-15': -43.6, '2026-12-22': -41.4}
+c20_9y days up 16 down 16 best [('2026-11-17', 178.19800000000004), ('2026-12-01', 122.64399999999999), ('2026-11-06', 84.624)] worst [('2026-11-23', -96.59000000000002), ('2026-12-22', -82.42300000000006), ('2026-12-15', -44.662)]
+  mean 1.07, by-day 95% -2.02 to 4.67
+  losers never +5: 54 losers once +10: 16 of 98 median low -13.5
+ts_c20_9y days up 9 down 16 best [('2026-11-17', 178.09900000000002), ('2026-12-01', 131.428), ('2026-11-25', 23.581999999999997)] worst [('2026-11-23', -96.59000000000002), ('2026-12-22', -78.02700000000006), ('2026-12-21', -31.494)]
+  mean 0.26, by-day 95% -2.85 to 3.96
+  losers never +5: 52 losers once +10: 14 of 89 median low -13.4
+expiry changed 7 better 4 worse 3 sum -2.5 without the largest 31.4
+other changed 16 better 8 worse 8 sum -74.8 without the largest -5.4
+c20_9y 2026-11-01 n 91 touched 36 winners cut 7 net change -129.0 sum before +325.8
+c20_9y 2026-12-02 n 84 touched 41 winners cut 5 net change +65.1 sum before -49.3
+ts_c20_9y 2026-11-01 n 67 touched 27 winners cut 5 net change -88.7 sum before +270.3
+ts_c20_9y 2026-12-02 n 89 touched 41 winners cut 4 net change +58.7 sum before -149.6

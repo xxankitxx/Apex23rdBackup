@@ -112,7 +112,7 @@ def test_older_session_and_first_level_size():
 
 
 @pytest.mark.parametrize("stamp,expected", [
-    (NOW - 120., 120.), (NOW, 0.), (NOW + 1., 0.), (NOW + 3., None),
+    (NOW - 120., 120.), (NOW, 0.), (NOW + 1., None), (NOW + 3., None),
     (0., None), (np.nan, None), (np.inf, None)
 ])
 def test_last_trade_clock_independent_of_recent_quote(stamp, expected):
@@ -133,3 +133,20 @@ def test_missing_greek_timestamp(stamp):
     attach_quotes(state, snap, NOW, 0, .25, EXPIRY, stamp)
     assert state["greek_age_s"] is None
     json.dumps(state, allow_nan=False)
+
+
+@pytest.mark.parametrize("stamp", [NOW - 2, NOW + .5, NOW + 2])
+def test_dashboard_disallows_pre_session_and_future_prints_until_observable(stamp):
+    state, snap = fixture()
+    snap["ltt"] = stamp
+    before = snap.tobytes()
+    attach_quotes(state, snap, NOW, 0, .25, EXPIRY, open_epoch=NOW - 1)
+    assert state["eq"][0]["age_s"] is state["fut_trade_age_s"] is None
+    assert state["fut_age"] == .25 and snap.tobytes() == before
+    attach_quotes(state, snap, NOW + 2, 0, 2.25, EXPIRY, open_epoch=NOW - 1)
+    if stamp < NOW - 1:
+        assert state["eq"][0]["age_s"] is state["fut_trade_age_s"] is None
+    else:
+        assert state["eq"][0]["age_s"] == 2.6
+        assert state["fut_trade_age_s"] == NOW + 2 - stamp
+    assert snap.tobytes() == before

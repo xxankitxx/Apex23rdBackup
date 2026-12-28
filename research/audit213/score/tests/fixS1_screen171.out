@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 1798000200
+
+    at valid (D:\ApexOptions\research\audit213\score\tree\tests\screen171.cjs:44:12)
+    at async run (D:\ApexOptions\research\audit213\score\tree\tests\screen171.cjs:46:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 1798000200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

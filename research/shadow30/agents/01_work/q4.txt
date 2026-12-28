@@ -1,0 +1,45 @@
+    size  mean  median
+w                     
+16    21  1.51    1.17
+30    90  0.60   -1.49
+apex only     size  mean  median
+w                     
+16     6  3.36    6.07
+30    26 -8.69   -6.22
+taped30 identical random buys: bracket minus 12-point trail/lock -0.02 a trade (-0.54 to +0.50) 1113
+early16 identical random buys: bracket minus 12-point trail/lock +0.07 a trade (-0.75 to +0.84) 609
+twoyear identical random buys: bracket minus 12-point trail/lock +0.09 a trade (-0.20 to +0.37) 4181
+exit lead on the same buys, any 30 earlier sessions: middle +14, 5-95% -155 to +139, best +185; >=+205 0 of 442, >=+298 0
+apex_edge 3.41 share of 30-session stretches at or above: 0.2 %; with 0.94 added for the rebuild 2.3 %
+   record avg 90% range +1.88 to +5.17; without best 3 days +1.75; first 15 / last 15 sessions +6.06 / +1.37
+spot_pb45 -1.95 share of 30-session stretches at or above: 69.2 %; with 0.94 added for the rebuild 78.1 %
+   record avg 90% range -4.93 to +1.01; without best 3 days -3.66; first 15 / last 15 sessions -0.02 / -3.49
+edge_gate_only -0.42 share of 30-session stretches at or above: 33.0 %; with 0.94 added for the rebuild 55.0 %
+   record avg 90% range -3.00 to +2.20; without best 3 days -2.16; first 15 / last 15 sessions +3.08 / -3.05
+spot_pb45_r002 25 in spot_pb45 identical trades 25 same buy 25
+edge_gate_trail 102 in edge_gate_only identical trades 65 same buy 99
+edge_breakout 198 in edge_bracket_only identical trades 19 same buy 19
+apex_edge 99 in edge_bracket_only identical trades 96 same buy 96
+apex_edge early buys on 25 Nov, 10 and 14 Dec [19.7, -0.6, -10.5, 20.4, -10.7, -3.3]
+edge_gate_only 24 Dec power cut [-10.6]
+edge_gate_only early buys on 25 Nov, 10 and 14 Dec [19.0, 8.0, -23.2, 5.6, -13.8, 8.9]
+edge_gate_trail 24 Dec power cut [-10.0]
+edge_gate_trail early buys on 25 Nov, 10 and 14 Dec [19.0, 8.0, -10.5, 5.6, -10.7, 8.9]
+edge_bracket_only early buys on 25 Nov, 10 and 14 Dec [19.7, -0.6, -10.5, 20.4, -10.7, -3.3]
+edge_breakout early buys on 25 Nov, 10 and 14 Dec [-9.4, -10.8, 19.9, -11.2, 19.9, -10.5, -10.5, -10.7, -11.4]
+spot_pb45 24 Dec power cut [-10.6]
+spot_pb45 early buys on 25 Nov, 10 and 14 Dec [9.8, 48.6, -23.2, 9.3, -13.8, -9.9]
+spot_pb45_r002 early buys on 25 Nov, 10 and 14 Dec []
+2026-11-23 09:27:26 apex_edge 25850 PE ask 204.5 best bid 247.25 after 5 min sold bid 247.25 09:32:11 Nifty 25704 -> 25656 net +20.6 TARGET (premium +20.2 %) | bid 10 min later 245.7
+2026-11-23 09:27:26 edge_gate_only 25850 PE ask 204.5 best bid 208.8 after 0 min sold bid 196.25 09:27:44 Nifty 25704 -> 25716 net -4.3 TRAIL | bid 10 min later 237.7
+2026-12-11 10:58:26 apex_edge 25750 PE ask 171.95 best bid 195.6 after 18 min sold bid 184.95 11:28:26 Nifty 25681 -> 25654 net +7.3 TIME (max hold 30 min) | bid 10 min later 179.6
+2026-12-11 10:58:26 spot_pb45 25750 PE ask 171.95 best bid 195.6 after 18 min sold bid 137.35 12:19:17 Nifty 25681 -> 25734 net -20.4 STOP (impulse origin 25732.2) | bid 10 min later 118.15
+2026-12-17 11:01:38 apex_edge 25550 CE ask 188.85 best bid 197.2 after 5 min sold bid 177.95 11:31:39 Nifty 25573 -> 25555 net -6.1 TIME (max hold 30 min) | bid 10 min later 187.0
+2026-12-17 11:01:38 edge_gate_only 25550 CE ask 188.85 best bid 238.85 after 68 min sold bid 234.8 12:10:53 Nifty 25573 -> 25646 net +24.0 BOOK at PDC 25652.2 (best 25655.5 could not br | bid 10 min later 217.9
+2026-11-25 09:38:27 apex_edge 25700 CE ask 268.3 best bid 297.6 after 19 min sold bid 267.55 10:08:27 Nifty 25737 -> 25740 net -0.6 TIME (max hold 30 min) | bid 10 min later 287.75
+2026-11-25 09:38:27 spot_pb45 25700 CE ask 268.3 best bid 399.5 after 85 min sold bid 399.5 11:03:30 Nifty 25737 -> 25913 net +48.6 TARGET (25913.2) (locked +18 % at 10:38:55) | bid 10 min later 397.65
+2026-11-17 13:38:22 spot_pb45 25450 PE ask 59.35 best bid 62.25 after 0 min sold bid 22.6 14:06:28 Nifty 25407 -> 25462 net -62.2 STOP (impulse origin 25463.7) | bid 10 min later 25.75
+2026-12-01 12:39:20 spot_pb45 25900 CE ask 83.5 best bid 93.05 after 3 min sold bid 39.05 13:02:51 Nifty 25949 -> 25880 net -53.5 STOP (impulse origin 25879.4) | bid 10 min later 64.55
+2026-12-08 13:18:19 spot_pb45 25950 CE ask 95.0 best bid 96.45 after 0 min sold bid 62.95 13:20:01 Nifty 26032 -> 25986 net -34.0 STOP (impulse origin 25987.0) | bid 10 min later 76.25
+2026-12-16 09:40:23 edge_breakout 25850 PE ask 221.55 best bid 258.45 after 6 min sold bid 208.9 10:10:23 Nifty 25754 -> 25768 net -6.0 TIME (max hold 30 min) | bid 10 min later 203.5
+2026-11-19 09:51:20 edge_breakout 25250 CE ask 154.6 best bid 178.4 after 10 min sold bid 154.0 10:21:20 Nifty 25273 -> 25269 net -0.7 TIME (max hold 30 min) | bid 10 min later 144.4

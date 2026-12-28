@@ -1,0 +1,28 @@
+FAIL H-03 an exact observer answer for a non-ATM strike never strips the tab’s detail
+D:\ApexOptions\research\audit213\score_v\tree1\tests\ideas184_model.cjs:16
+  try{fn();cases++;}catch(e){console.error('FAIL',name);throw e;}
+                                                        ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(chosen.pack)
+
+    at D:\ApexOptions\research\audit213\score_v\tree1\tests\ideas184_model.cjs:400:50
+    at test (D:\ApexOptions\research\audit213\score_v\tree1\tests\ideas184_model.cjs:16:7)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\score_v\tree1\tests\ideas184_model.cjs:387:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

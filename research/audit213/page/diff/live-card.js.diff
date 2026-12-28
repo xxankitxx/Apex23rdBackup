@@ -1,0 +1,27 @@
+83c83
+<       leg(o) ? 'best score now' : shut || pre ? '' : early ? 'waiting for the first answers' : 'waiting for a candidate';
+---
+>       leg(o) ? 'best score now' : shut || pre ? '' : 'waiting for the first answers';
+105a106
+>     m.waiting = pre ? 'open' : early ? 'answers' : '';
+160c161,162
+<     m.paidTip = !k0 || typeof k0.est !== 'boolean' ? '' : k0.est ? 'PAID is an estimate: not the order book’s prices for the whole quantity.' : 'PAID: the order book’s prices for the whole quantity.';
+---
+>     const paidBy = {sweep: 'PAID: the order book’s prices for the whole quantity.', touch: 'PAID is an estimate: the best offer at the purchase. The full quantity may cost more.', ltp: 'PAID is an estimate: the last traded price. No buy quote was available.'};
+>     m.paidTip = !k0 || typeof k0.est !== 'boolean' ? '' : paidBy[k0.basis] || (k0.est ? 'PAID is an estimate: not the order book’s prices for the whole quantity.' : 'PAID: the order book’s prices for the whole quantity.');
+173c175
+<     m.fresh = shut || done ? 'Final' : bad ? 'OLD' : pause ? 'PAUSED' : blank || early && !pre && vs !== 'live' ? 'WAITING' : tGone ? 'AGE UNKNOWN' : aged || tTag ? ago(Math.max(aged ? sAge : 0, tTag ? tAge : 0)) + ' old' : 'Live';
+---
+>     m.fresh = shut || done ? 'Final' : bad ? 'OLD' : pause && !early ? 'PAUSED' : blank || early && !pre && vs !== 'live' ? 'WAITING' : tGone ? 'AGE UNKNOWN' : aged || tTag ? ago(Math.max(aged ? sAge : 0, tTag ? tAge : 0)) + ' old' : 'Live';
+192c194
+<       !held ? { label: 'LAST TRADE', text: r && num(r.rs) ? rs(r.rs) : blank ? 'Waiting' : 'None yet today', more: r ? leg(r) : '', tone: sign(r?.rs), tip: r ? txt(r.text) + ' · ' + txt(r.detail) : '' } : { label: 'TODAY' + dayBack(t).replace('Day best', ' · BEST'), text: day1, more: won(t), tone: sign(t?.today?.rs), tip: dayBack(t) ? `Closed trades only, after charges. The best total was at ${txt(t.dayBestAt).slice(0, 5)}. The trade held now is not in it.` : '' },
+---
+>       !held ? { label: 'LAST TRADE', text: r && num(r.rs) ? rs(r.rs) : blank ? 'Waiting' : 'None yet today', more: r ? leg(r) : '', tone: sign(r?.rs), tip: r ? txt(r.text) + ' · ' + txt(r.detail) : '' } : { label: 'BOOKED TODAY' + dayBack(t).replace('Day best', ' · BEST'), text: day1, more: won(t), tone: sign(t?.today?.rs), tip: dayBack(t) ? `Closed trades only, after charges. The best total was at ${txt(t.dayBestAt).slice(0, 5)}. The trade held now is not in it.` : '' },
+292c294
+<       data(card, 'status', m.status); data(card, 'near', m.near); data(card, 'pane', m.pane); data(card, 'low', m.rail ? 'rail' : 'waits'); data(card, 'shows', m.shows);
+---
+>       data(card, 'status', m.status); data(card, 'near', m.near); data(card, 'pane', m.pane); data(card, 'low', m.rail ? 'rail' : 'waits'); data(card, 'shows', m.shows); data(card, 'waiting', m.waiting);
+350c352
+<       if (st === 'flat' && /not open yet/.test(txt(t?.why))) first = false; else if (st !== 'flat' || v && !v.held && num(v.total) && enough(v) && state(v.state) === 'live') first = true;
+---
+>       if (st === 'flat' && /not open yet/.test(txt(t?.why))) first = false; else if (st !== 'flat' || v && !v.held && num(v.total) && enough(v) && (state(v.state) === 'live' || state(v.state) === 'paused' && num(at) && clock(at) >= '09:15')) first = true;

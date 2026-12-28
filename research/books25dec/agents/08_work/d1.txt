@@ -1,0 +1,51 @@
+
+apex_edge: losers 19 winners 50
+Nifty 5 off its best           losers 19/19 winners 47/50 | bid at the sign  +5.4, average end  +7.7 | sign before the final best in winners 46
+Nifty 10 off its best          losers 19/19 winners 44/50 | bid at the sign  +4.1, average end  +7.1 | sign before the final best in winners 40
+Nifty back at buying level     losers 19/19 winners 23/50 | bid at the sign  +1.0, average end  +3.3 | sign before the final best in winners 20
+no new best for 60 s           losers 18/19 winners 43/50 | bid at the sign  +3.9, average end  +7.2 | sign before the final best in winners 41
+no new best for 180 s          losers 15/19 winners 37/50 | bid at the sign  +3.5, average end  +6.8 | sign before the final best in winners 31
+3 points lost in 10 s          losers 18/19 winners 38/50 | bid at the sign  +4.2, average end  +7.0 | sign before the final best in winners 34
+sellers 60 % of size           losers 17/19 winners 45/50 | bid at the sign  +5.1, average end  +7.9 | sign before the final best in winners 43
+future gives up 3 points       losers 14/19 winners 37/50 | bid at the sign  +4.9, average end  +8.2 | sign before the final best in winners 34
+premium 3 under same Nifty     losers  9/19 winners 17/50 | bid at the sign  +3.5, average end  +6.6 | sign before the final best in winners 13
+lower high and lower low (6)   losers 11/19 winners 26/50 | bid at the sign  +4.5, average end  +6.1 | sign before the final best in winners 17
+first sign after +5 in losers: {'Nifty 5 off its best': 11, 'sellers 60 % of size': 6, 'future gives up 3 points': 1, 'Nifty back at buying level': 1}
+first sign after +5 in winners: {'Nifty 5 off its best': 28, 'sellers 60 % of size': 15, 'none': 1, 'future gives up 3 points': 2, '3 points lost in 10 s': 3, 'Nifty back at buying level': 1}
+
+others same exits: losers 44 winners 53
+Nifty 5 off its best           losers 44/44 winners 37/53 | bid at the sign  +4.9, average end  +2.1 | sign before the final best in winners 34
+Nifty 10 off its best          losers 44/44 winners 25/53 | bid at the sign  +1.0, average end  -1.1 | sign before the final best in winners 20
+Nifty back at buying level     losers 43/44 winners 24/53 | bid at the sign  +0.5, average end  -1.0 | sign before the final best in winners 19
+no new best for 60 s           losers 38/44 winners 33/53 | bid at the sign  +3.5, average end  +2.1 | sign before the final best in winners 29
+no new best for 180 s          losers 24/44 winners 22/53 | bid at the sign  +2.7, average end  +1.8 | sign before the final best in winners 17
+3 points lost in 10 s          losers 42/44 winners 38/53 | bid at the sign  +4.7, average end  +3.0 | sign before the final best in winners 35
+sellers 60 % of size           losers 40/44 winners 42/53 | bid at the sign  +5.8, average end  +3.9 | sign before the final best in winners 39
+future gives up 3 points       losers 30/44 winners 28/53 | bid at the sign  +4.8, average end  +2.6 | sign before the final best in winners 23
+premium 3 under same Nifty     losers 27/44 winners 24/53 | bid at the sign  +1.5, average end  +1.4 | sign before the final best in winners 18
+lower high and lower low (6)   losers 22/44 winners 15/53 | bid at the sign  +2.6, average end  +0.1 | sign before the final best in winners 12
+first sign after +5 in losers: {'Nifty 5 off its best': 13, '3 points lost in 10 s': 16, 'Nifty back at buying level': 7, 'sellers 60 % of size': 5, 'future gives up 3 points': 3}
+first sign after +5 in winners: {'no new best for 60 s': 3, 'sellers 60 % of size': 19, '3 points lost in 10 s': 11, 'Nifty 5 off its best': 4, 'future gives up 3 points': 3, 'none': 5, 'Nifty back at buying level': 8}
+
+same entries pb45 / bracket 94 days 31 | pb45 mean -2.15 lost 50 | bracket mean 0.54 lost 52 | real -2.19 0.5
+bracket minus pb45: sum 253 odd 19 even 234 days better/worse 19 12
+hold (np.float64(28.840000000000003), np.float64(17.465))
+apex_edge          trades 99 net +3.01 | up5 69 lost 19 | up10 53 lost 7 | up20 18 lost 0
+edge_bracket_only  trades 247 net +0.96 | up5 163 lost 61 | up10 123 lost 27 | up20 53 lost 0
+spot_pb45          trades 150 net -2.10 | up5 122 lost 46 | up10 94 lost 19 | up20 58 lost 0
+edge_gate_only     trades 99 net -0.50 | up5 68 lost 19 | up10 48 lost 7 | up20 16 lost 0
+spot_dual_lvl      trades 263 net -0.30 | up5 176 lost 65 | up10 115 lost 21 | up20 46 lost 0
+t28_fill           trades 569 net +0.07 | up5 334 lost 106 | up10 161 lost 12 | up20 30 lost 0
+t28_gap            trades 224 net -0.14 | up5 140 lost 50 | up10 91 lost 16 | up20 35 lost 0
+t28_cheap          trades 195 net +0.18 | up5 123 lost 44 | up10 80 lost 13 | up20 34 lost 0
+              day      t_in  rr   strike   entry  peak_bid   t_peak     net  hold_min                         reason
+43486  2026-12-18  12:25:12  PE  25800.0  142.70    17.309   62.850 -21.778    123.05  STOP (impulse origin 25784.8)
+4841   2026-11-06  11:12:06  PE  24700.0  206.80    17.118   52.400 -27.879    120.33  STOP (impulse origin 24702.0)
+5960   2026-11-11  09:25:33  CE  25300.0  270.15    17.065   19.667 -15.890    225.58  STOP (impulse origin 25267.9)
+583    2026-10-22  13:56:49  PE  22750.0  174.15    16.566    9.800 -17.248     47.62  STOP (impulse origin 22701.3)
+37065  2026-12-14  10:21:36  CE  25850.0  136.95    15.480    8.583  -9.893     32.71  STOP (impulse origin 25879.1)
+28381  2026-12-04  13:47:14  CE  25750.0  147.65    14.392    7.750 -13.243     41.47  STOP (impulse origin 25671.5)
+37067  2026-12-14  12:30:25  PE  25950.0  154.90    13.654  104.533  -9.387    149.58      TIME (15:00 book flatten)
+3452   2026-11-03  12:33:13  PE  23750.0  106.60    13.274    3.383 -32.968     43.26  STOP (impulse origin 23704.3)
+stops 36 mean rule -10.2315 worse than -11: 3 sum past -10 -8.334
+hand check 158.15 152.65 [('R1 lower high+low', 6, 283), ('R1 lower high+low', 10, 283), ('R1 lower high+low', 15, None), ('R2 flash', 20, 175), ('R2 flash', 45, 200), ('R2 flash', 90, 245), ('R3 premium fails', 3, 720), ('R3 premium fails', 5, None), ('R3 premium fails', 7, None), ('R4 sellers size', 0.4, 267), ('R4 sellers size', 0.33, 350), ('R4 sellers size', 0.25, None), ('R5 future first', 3, 303), ('R5 future first', 5, 364), ('R5 future first', 8, None)]

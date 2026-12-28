@@ -1,0 +1,10 @@
+.............E
+=================================== ERRORS ====================================
+__ ERROR at teardown of test_the_heavy_old_book_is_off_and_nothing_names_it ___
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\82bea719730b4081812611aa5e85ce65\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_fade_14nov.py::test_the_heavy_old_book_is_off_and_nothing_names_it
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+13 passed, 1 error in 80.30s (0:01:20)
+exit=1
+Mon Dec 28 03:28:27 IST 2026

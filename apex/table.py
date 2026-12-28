@@ -11,6 +11,7 @@ and feed health. A second segment carries the engine's JSON state for the
 gateway (single writer, seq-stamped).
 """
 import json
+import math
 import struct
 import time
 from multiprocessing import shared_memory
@@ -33,6 +34,7 @@ ROW_DTYPE = np.dtype([
     ("depth_ns", "i8"),
     ("bpx", "f8", 5), ("bq", "f8", 5), ("bo", "f8", 5),
     ("apx", "f8", 5), ("aq", "f8", 5), ("ao", "f8", 5),
+    ("oi_recv_ns", "i8"),    # last valid OI-bearing quote, independent of the last trade
 ])
 
 CTRL_DTYPE = np.dtype([
@@ -43,7 +45,7 @@ CTRL_DTYPE = np.dtype([
     ("feed_hb_ns", "i8"),      # feed heartbeat (wall)
     ("engine_hb_ns", "i8"),
     ("gateway_hb_ns", "i8"),
-    ("feed_state", "i8"),      # 0 init, 1 connecting, 2 live, 3 reconnecting, 4 dead, 5 sim, 6 replay, 7 done
+    ("feed_state", "i8"),      # 0 init, 1 connecting, 2 live, 3 reconnecting, 4 dead, 5 sim, 6 replay, 7 done, 8 login refused
     ("msgs", "u8"),
     ("reconnects", "i8"),
     ("hot_p50_us", "f8"), ("hot_p99_us", "f8"), ("hot_max_us", "f8"),
@@ -59,13 +61,15 @@ CTRL_DTYPE = np.dtype([
                                #   message (the 19 Oct lag), 0 not live / not yet known
     # Appended within the existing 4096-byte control area. No row or legacy field moves.
     ("rec_state", "i8"), ("rec_dropped", "i8"), ("rec_backlog", "i8"), ("packet_errors", "i8"),
+    # Published by the engine only. Dashboard subscriptions never feed back into selection.
+    ("display_atm", "i8"), ("display_held", "i8"),
 ])
 # 7 Nov (review 1.1): who writes what. One writer per FIELD: the feed (gseq, reg_version, feed_hb_ns, feed_state, msgs,
 # reconnects, hot_*, msgs_per_s, vix*, chain_*, rest_today, feed_sync; now_ns in sim / replay), the engine
 # (engine_hb_ns, eng_vt_ns), the gateway (gateway_hb_ns), the supervisor / replay driver (speed, stop, lockstep, and
 # now_ns in a fast replay). Every field is 8-byte aligned, so each store is a single atomic write on x86-64.
 
-MAGIC = 0xA9E0_0001
+MAGIC = 0xA9E0_0002  # OI timestamp appended to every row. Refuse a mixed-version table.
 CTRL_BYTES = 4096
 TABLE_BYTES = CTRL_BYTES + config.MAX_ROWS * ROW_DTYPE.itemsize
 
@@ -77,7 +81,7 @@ def copy_rows(rows):
     return rows.copy()
 
 FEED_STATES = {0: "INIT", 1: "CONNECTING", 2: "LIVE", 3: "RECONNECTING",
-               4: "DEAD", 5: "SIM", 6: "REPLAY", 7: "DONE"}
+               4: "DEAD", 5: "SIM", 6: "REPLAY", 7: "DONE", 8: "LOGIN"}
 
 
 def _open(name: str, size: int, create: bool):
@@ -108,6 +112,9 @@ class Table:
         self.last_torn = 0
         self.shm = _open(name, TABLE_BYTES, create)
         buf = self.shm.buf
+        if len(buf) < TABLE_BYTES or (not create and int.from_bytes(buf[:8], "little") != MAGIC):
+            self.shm.close()
+            raise RuntimeError("Shared table version mismatch. Check all components before starting.")
         self.ctrl = np.ndarray((1,), dtype=CTRL_DTYPE, buffer=buf[:CTRL_DTYPE.itemsize])[0:1]
         self.rows = np.ndarray((config.MAX_ROWS,), dtype=ROW_DTYPE, buffer=buf[CTRL_BYTES:TABLE_BYTES])
         # T02: one view per column, made once (rows[name] builds a new view on every access: ~0.5 us,
@@ -144,8 +151,13 @@ class Table:
         c["recv_ns"][i] = recv_ns
         c["ticks"][i] += 1
         c["seq"][i] += 1                  # even: stable
-        self.ctrl["gseq"] += 1
-        self.ctrl["msgs"] += 1
+        # Both uint64 fields have a single writer. Advance the sole cell
+        # directly, avoiding a NumPy array operation and field copy-back
+        # per counter. Keep the order after the row becomes stable.
+        gseq = self.ctrl["gseq"]
+        gseq[0] = (int(gseq[0]) + 1) & 0xffffffffffffffff
+        msgs = self.ctrl["msgs"]
+        msgs[0] = (int(msgs[0]) + 1) & 0xffffffffffffffff
 
     # ── reader side ────────────────────────────────────────────────────────
     def snapshot(self) -> np.ndarray:
@@ -160,12 +172,28 @@ class Table:
         bad = np.nonzero((s0 != s1) | ((s0 & 1) == 1) | ((s1 & 1) == 1))[0]
         tries = 0
         t_end = time.perf_counter() + self.SNAP_RETRY_S
+        if bad.size:
+            # A structured fancy-index assignment loops over every field.
+            # Copy the numeric row as one block inside the same sequence checks.
+            seq = self.rows["seq"]
+            source, target = self.rows, snap
+            if source.dtype == ROW_DTYPE:
+                packed = np.dtype(("V", ROW_DTYPE.itemsize))
+                source, target = source.view(packed), target.view(packed)
         while bad.size and (tries < 3 or time.perf_counter() < t_end):
             time.sleep(0)                       # let the writer finish its row
             tries += 1
-            before = self.rows["seq"][bad].copy()
-            snap[bad] = self.rows[bad]
-            after = self.rows["seq"][bad]
+            if bad.size == 1:
+                i = bad[0]
+                stamp = int(seq[i])
+                if not stamp & 1:
+                    target[i] = source[i]
+                    if int(seq[i]) == stamp:
+                        bad = bad[:0]
+                continue
+            before = seq[bad]
+            target[bad] = source[bad]
+            after = seq[bad]
             bad = bad[(before != after) | ((before & 1) == 1) | ((after & 1) == 1)]
         self.last_torn = int(bad.size)
         if bad.size:
@@ -201,6 +229,7 @@ class StateBlob:
         if len(data) > config.STATE_BYTES - self.HDR.size - 16:
             return
         seq, _ = self.HDR.unpack_from(self.shm.buf, 0)
+        seq &= ~1  # Retry an interrupted odd write from the last committed sequence.
         self.HDR.pack_into(self.shm.buf, 0, seq + 1, 0)            # odd = writing
         self.shm.buf[self.HDR.size:self.HDR.size + len(data)] = data
         self.HDR.pack_into(self.shm.buf, 0, seq + 2, len(data))
@@ -213,12 +242,23 @@ class StateBlob:
         so a large part that changes slowly is encoded once a second instead of at every publish."""
         data = dumps_part(obj)
         if raw:
-            extra = ",".join(f"{json.dumps(k)}:{v}" for k, v in raw.items())
-            data = data[:-1] + ("," if len(data) > 2 else "") + extra + "}"
+            # Keep the cached strings intact until the final join. Building
+            # key/value strings and then concatenating copies each large part
+            # several times. Finish encoding before touching the seqlock.
+            parts = [data[:-1], "," if len(data) > 2 else ""]
+            for key, value in raw.items():
+                if len(parts) > 2:
+                    parts.append(",")
+                parts.extend((json.dumps(key), ":", f"{value}"))
+            parts.append("}")
+            data = "".join(parts)
+            del parts
         data = data.encode()
-        if len(data) > config.STATE_BYTES - self.HDR.size - 16:
+        self.last_state_oversize = len(data) > config.STATE_BYTES - self.HDR.size - 16
+        if self.last_state_oversize:
             return
         seq, _ = self.HDR.unpack_from(self.shm.buf, 0)
+        seq &= ~1  # Retry an interrupted odd write from the last committed sequence.
         self.HDR.pack_into(self.shm.buf, 0, seq + 1, 0)            # odd = writing
         self.shm.buf[self.HDR.size:self.HDR.size + len(data)] = data
         self.HDR.pack_into(self.shm.buf, 0, seq + 2, len(data))
@@ -269,6 +309,13 @@ def _default(o):
 
 def clean(obj):
     """Replace NaN/inf with None recursively so json(allow_nan=False) never fails."""
+    # These exact builtins dominate large states. Preserve custom and NumPy
+    # scalar behavior in the original isinstance paths below.
+    kind = type(obj)
+    if kind is float:
+        return obj if math.isfinite(obj) else None
+    if obj is None or kind is int or kind is str or kind is bool:
+        return obj
     if isinstance(obj, float):
         return obj if obj == obj and obj not in (float("inf"), float("-inf")) else None
     if isinstance(obj, dict):

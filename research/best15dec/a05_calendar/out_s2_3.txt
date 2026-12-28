@@ -1,0 +1,10 @@
+BG+band d1+d57 refused [lead+brk]             69/180    177.12 cr live   5.97 L f18    36.90 L l18    4.67 cr nobig    3.26 cr real    2.02 cr fall -60.2 4:18/10 bg:9/8 ref [55, 46, 5]
+four+theta>-0.018 refused [all]              115/257     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig    61.62 L real    1.43 cr fall -66.5 4:0/0 bg:4/13 ref [0, 0, 0]
+four+theta>-0.018 refused [lead]             115/257     33.91 cr live   2.83 L f18    25.88 L l18    1.28 cr nobig    61.62 L real    1.43 cr fall -66.5 4:0/0 bg:4/13 ref [0, 0, 0]
+four+theta>-0.020 refused [all]               92/219     71.33 cr live   2.69 L f18    54.23 L l18    1.28 cr nobig    1.36 cr real    1.81 cr fall -65.4 4:5/1 bg:8/13 ref [27, 22, 5]
+four+theta>-0.020 refused [lead]             105/244     54.72 cr live   3.42 L f18    36.51 L l18    1.46 cr nobig    1.04 cr real    1.69 cr fall -62.1 4:5/1 bg:7/13 ref [10, 7, 1]
+four+theta>-0.022 refused [all]               82/199     90.15 cr live   4.21 L f18    69.98 L l18    1.26 cr nobig    1.71 cr real    1.92 cr fall -57.6 4:9/5 bg:10/14 ref [43, 33, 8]
+four+theta>-0.022 refused [lead]             101/238     70.06 cr live   3.90 L f18    37.10 L l18    1.84 cr nobig    1.31 cr real    1.75 cr fall -59.5 4:8/1 bg:8/11 ref [14, 9, 2]
+four+dte>=6 refused [all]                     92/213     38.64 cr live   2.69 L f18    35.53 L l18    1.06 cr nobig    72.18 L real    1.65 cr fall -65.3 4:3/3 bg:6/15 ref [30, 27, 7]
+four+dte>=5 refused [all]                     70/169     28.60 cr live   3.63 L f18    30.19 L l18    92.78 L nobig    53.84 L real    1.64 cr fall -64.6 4:7/7 bg:7/16 ref [63, 55, 10]
+9 of 129 variants 7 s

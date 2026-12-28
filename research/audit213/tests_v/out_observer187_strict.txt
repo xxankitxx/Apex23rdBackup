@@ -1,0 +1,13 @@
+PASS 202 · sampled and unsampled flat seconds retain both signed AVWAP setups and held retains its own
+     row 0 keys as saved: at,w0,day,build,evidenceSchema,gatewayBuild,worker,sequence,received,stream,recovery,gaps,ageRejected,reordered,seqResets,detailFailures,snapshotFailures,inputRejected,restoreFailures,recorder,contract,trade,quoteClock,gradeVersion,reading,detail,votes,dials,other,halted,skipped,prices,levels,rules,call,input,proof,otherProof
+FAIL rows, journal and snapshot are the same as before the change for the same publications added fields stand after the old ones
+PASS worker log: start, session, a failure with its place, the end; never a publication
+PASS a publication that takes over a second is logged once with where the time went
+PASS a reader holding the snapshot delays the swap, it does not fail it
+PASS the next publication replaces a swap that is still waiting, with one row a second
+PASS refused for a whole second, or for another reason, is still a counted failure
+PASS a swap still waiting when the input closes gets a last try
+PASS restart in the session carries on; the next morning starts clean with yesterday's files present
+PASS the snapshot interval: one second unless set; set, the row is still every second and a trade is never delayed
+PASS on a real disk the day record is one open file: every row whole, the counted size exact
+{ passed: 10, failed: 1 }

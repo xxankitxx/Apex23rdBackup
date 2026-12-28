@@ -30,6 +30,21 @@ STALE_X = 3.0            # a map older than this many chain polls gives no verdi
 MIN_STRIKES = 6          # fewer usable strikes than this -> no verdict
 
 
+def _gamma(F, ks, T, iv):
+    """Only the gamma component of greeks.greeks, in the same arithmetic order."""
+    # Keep the original invalid-IV treatment and any strict error behavior
+    # (even an unused delta or theta can raise under np.errstate).
+    errors = np.geterr()
+    if (iv.dtype != np.float64 or not np.isfinite(iv).all() or errors["under"] != "ignore"
+            or any(mode not in ("ignore", "warn") for mode in errors.values())):
+        return greeks.greeks(F, ks, T, iv, np.ones_like(ks, dtype=bool))["gamma"]
+    ks = np.asarray(ks, dtype=float)
+    T = np.asarray(T, dtype=float)
+    sqT = np.sqrt(np.maximum(T, 1e-8))
+    d1 = (np.log(F / ks) + 0.5 * iv * iv * T) / (iv * sqT)
+    return greeks.npdf(d1) / (F * iv * sqT)
+
+
 class GexMap:
     def __init__(self):
         self.key = None            # (chain version, rounded spot) of the last computation
@@ -41,19 +56,42 @@ class GexMap:
     # ── pure computation ────────────────────────────────────────────────────
     @staticmethod
     def _net_at(F_hyp, ks, ce_oi, pe_oi, T, iv, F_ref):
-        """Net signed gamma exposure if the futures were at F_hyp (strikes/IV/OI held fixed)."""
-        gm = greeks.greeks(F_hyp, ks, T, iv, np.ones_like(ks, dtype=bool))["gamma"]
-        gm = np.nan_to_num(gm, nan=0.0)
-        return float(np.sum(gm * (ce_oi - pe_oi)) * F_hyp * F_hyp * 0.01)
+        """Net signed gamma exposure at one price or the entire grid (strike/IV/OI held fixed)."""
+        # A contiguous strike row per hypothetical price keeps each reduction and
+        # the subsequent multiplications in the same order as the scalar scan.
+        grid = np.atleast_1d(F_hyp)
+        vols = np.broadcast_to(iv, (len(grid), len(ks)))  # greeks indexes by the invalid-IV mask
+        gm = _gamma(grid[:, None], ks, T, vols)
+        gm = np.nan_to_num(gm, copy=False, nan=0.0)
+        net = np.sum(gm * (ce_oi - pe_oi), axis=1) * grid * grid * 0.01
+        return float(net[0]) if np.ndim(F_hyp) == 0 else net
+
+    @staticmethod
+    def _payoffs(ks, ce, pe):
+        # One row per settlement strike. Bound the temporary arrays for dense
+        # chains and keep call and put sums separate, including at exact ties.
+        pay = np.empty(len(ks))
+        for i in range(0, len(ks), 64):
+            s = ks[i:i + 64, None]
+            pay[i:i + 64] = (np.sum(ce * np.maximum(s - ks, 0), axis=1)
+                             + np.sum(pe * np.maximum(ks - s, 0), axis=1))
+        return pay
 
     def compute(self, oi, expiry_iso, now_dt, F, iv_by_strike, atm_iv):
         """oi = {"25200": {"call": n, "put": n}}; F = futures/forward; returns the view dict."""
         if not oi or not F or not np.isfinite(F) or not atm_iv:
             return {"ok": False, "why": "no chain / forward / IV yet"}
         T = greeks.years_to_expiry(expiry_iso, now_dt)
-        ks = np.array(sorted(float(k) for k in oi))
-        ce = np.array([float(oi[str(int(k))].get("call", 0.0) or 0.0) for k in ks])
-        pe = np.array([float(oi[str(int(k))].get("put", 0.0) or 0.0) for k in ks])
+        # Resolve each canonical strike once, before converting to NumPy.
+        # Still parse every call before any puts, including out-of-band rows.
+        strikes = sorted(map(float, oi))
+        keys, calls = [], []
+        for k in strikes:
+            key = str(int(k))
+            keys.append(key)
+            calls.append(float(oi[key].get("call", 0.0) or 0.0))
+        ks, ce = np.array(strikes), np.array(calls)
+        pe = np.array([float(oi[key].get("put", 0.0) or 0.0) for key in keys])
         keep = (np.abs(ks - F) <= 20 * config.STRIKE_STEP) & ((ce + pe) > 0)
         if keep.sum() < MIN_STRIKES:
             return {"ok": False, "why": "too few strikes with open interest"}
@@ -61,7 +99,7 @@ class GexMap:
         iv = np.array([iv_by_strike.get(float(k)) or atm_iv for k in ks], dtype=float)
         iv = np.where(np.isfinite(iv) & (iv > 0.01), iv, atm_iv)
 
-        gm = np.nan_to_num(greeks.greeks(F, ks, T, iv, np.ones_like(ks, dtype=bool))["gamma"], nan=0.0)
+        gm = np.nan_to_num(_gamma(F, ks, T, iv), copy=False, nan=0.0)
         scale = F * F * 0.01
         cg, pg = gm * ce * scale, gm * pe * scale          # positive magnitudes
         net_k = cg - pg
@@ -82,7 +120,7 @@ class GexMap:
 
         # flip: scan hypothetical futures prices, take the sign change nearest the current price
         grid = F * (1.0 + np.linspace(-GRID_PCT, GRID_PCT, GRID_N))
-        tot = np.array([self._net_at(x, ks, ce, pe, T, iv, F) for x in grid])
+        tot = self._net_at(grid, ks, ce, pe, T, iv, F)
         flip = None
         sc = np.where(np.sign(tot[:-1]) * np.sign(tot[1:]) < 0)[0]
         if sc.size:
@@ -91,7 +129,7 @@ class GexMap:
             flip = float(x0 - y0 * (x1 - x0) / (y1 - y0))
 
         # max pain: strike where the total intrinsic paid to option holders is smallest
-        pay = [float(np.sum(ce * np.maximum(s - ks, 0)) + np.sum(pe * np.maximum(ks - s, 0))) for s in ks]
+        pay = self._payoffs(ks, ce, pe)
         pain = float(ks[int(np.argmin(pay))])
 
         if abs(balance) < 0.10:

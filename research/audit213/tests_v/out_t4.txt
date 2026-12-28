@@ -1,0 +1,2 @@
+project folder as it is: found research\audits\doc210\live_bridge.py
+same tree without research/audits/doc210: SHADOW 24 unavailable, primary engine continues: ModuleNotFoundError: No module named 'research.audits.doc210'

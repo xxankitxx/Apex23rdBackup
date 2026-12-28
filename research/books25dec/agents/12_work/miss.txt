@@ -1,0 +1,5 @@
+12458 trades checked, limit passed 3 s running without a sale 6 distinct 3
+          day            book       key   entry  first  held   low   ret                                   reason        t_in  secs_under
+0  2026-12-01      spot_orb45  26050|PE  123.40    639   834 -19.4 -20.2  STOP (premium -20.2 %, hard stop -20 %)  1796099519         126
+4  2026-12-01       fx_c20_9y  26000|PE   85.85    104   110 -16.1 -14.4                               COUNCIL SL  1796109007           3
+5  2026-12-08  spot_ft_prem10  25950|CE   67.25      9    16 -12.3  -7.6                   STOP (premium -10.8 %)  1796720349           5

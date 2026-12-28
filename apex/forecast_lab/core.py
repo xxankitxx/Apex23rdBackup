@@ -92,7 +92,11 @@ DAYS_REFRESH_S = 600.0                      # the daily record (data/forecast_la
 def b76(F, K, T, sig, call):
     T = np.maximum(T, 1e-9)
     sT = np.maximum(sig * np.sqrt(T), 1e-6)
-    d1 = (np.log(F / K) + 0.5 * sT * sT) / sT
+    return _b76_price(F, K, sT, np.log(F / K), call)
+
+
+def _b76_price(F, K, sT, log_fk, call):
+    d1 = (log_fk + 0.5 * sT * sT) / sT
     c = F * ndtr(d1) - K * ndtr(d1 - sT)
     return np.where(call, c, c - F + K)
 
@@ -106,7 +110,8 @@ def b76_greeks(F, K, T, sig, call):
     d1 = (np.log(F / K) + 0.5 * s * s * T) / (s * sq)
     d2 = d1 - s * sq
     pdf = np.exp(-0.5 * d1 * d1) / SQ2PI
-    delta = np.where(call, ndtr(d1), ndtr(d1) - 1.0)
+    cdf = ndtr(d1)
+    delta = np.where(call, cdf, cdf - 1.0)
     gamma = pdf / (F * s * sq)
     vega1 = F * pdf * sq                     # per 1.00 of volatility
     theta_min = -(F * pdf * s) / (2.0 * sq) / (SPY / 60.0)
@@ -274,6 +279,7 @@ class Lab:
         self.fm = np.full(RING, np.nan)
         self.n = 0
         self.last_t = None
+        self.f_seen = np.nan                                     # the last price of the future, for display
         self.day = None
         self.vol = {120: None, 600: None, 1800: None}            # per-second variance clocks
         self.vwap_pv = self.vwap_v = 0.0
@@ -569,8 +575,18 @@ class Lab:
         self.last_t = t
         self.engine = inp.get("engine")
         self.f_age = inp.get("fage")              # seconds since the futures quote arrived (live runner only)
-        F = self._fut(inp, t)
         s = sod(t)
+        # 23 Dec: only a live price inside the session is learned from. Before 09:15 the future's price is an auction
+        # print or yesterday's last trade (one 28,195 print at 09:00:00 on 21 Dec made every range that day useless and
+        # the saved learning unloadable); a quote older than STALE_FUT_S (a feed outage, a holiday) stands still and
+        # taught the lab that nothing moves.
+        if s < OPEN_S:
+            self.f_seen = float(inp.get("fl") or np.nan)                     # shown only
+            return self.last
+        if self.f_age is not None and not self.f_age <= STALE_FUT_S:
+            self._gap(t)
+            return self.last
+        F = self._fut(inp, t)
         in_session = OPEN_S <= s < CLOSE_S
         if F is not None and in_session:
             if int(t) % ORIGIN_EVERY == 0:
@@ -597,6 +613,7 @@ class Lab:
         self.ft[:] = np.nan
         self.fm[:] = np.nan
         self.n = 0
+        self.f_seen = np.nan
         self.vol = {120: None, 600: None, 1800: None}
         self.vwap_pv = self.vwap_v = 0.0
         self.last_ttq = None
@@ -634,6 +651,13 @@ class Lab:
         self._saved_score = self._saved_frozen = self._saved_restarts = None
 
     # ── the future ─────────────────────────────────────────────────────────────────────────────────────────────
+    def _gap(self, t):
+        """A second without a usable futures price: its place in the history is kept, empty, so look-backs stay aligned and
+        nothing that spans it is scored or counted as a move."""
+        k = self.n % RING
+        self.ft[k], self.fm[k] = t, np.nan
+        self.n += 1
+
     def _fut(self, inp, t):
         fb, fa = float(inp.get("fb") or np.nan), float(inp.get("fa") or np.nan)
         fl = float(inp.get("fl") or np.nan)
@@ -644,6 +668,7 @@ class Lab:
         k = self.n % RING
         prev = self.fm[(self.n - 1) % RING] if self.n else np.nan
         self.ft[k], self.fm[k] = t, F
+        self.f_seen = F
         self.n += 1
         # variance clocks from 5-s increments
         if self.n > 5:
@@ -870,6 +895,11 @@ class Lab:
                     continue                                              # a gap: censored, nothing learned
                 y = Fh - o["F"]
                 s = o["sig"][j]
+                # Censor invalid observations before any coefficient or score mutates.
+                if not (np.isfinite(s) and s > 0 and np.isfinite(y) and np.isfinite(o["x"]).all()
+                        and np.isfinite(o["m"][:,j]).all()
+                        and np.isfinite([o["lo80"][j], o["hi80"][j]]).all()):
+                    continue
                 # learn: expert coefficients on the standardised move, expert weights on CRPS, variance scale, band
                 z = float(np.clip(y / s, -4.0, 4.0))
                 w_ov = OVERLAP[h]
@@ -1098,7 +1128,8 @@ class Lab:
             full = tag != "atm"
             cols = np.arange(len(grid)) if full else np.array(hidx, int)
             P = b76(c["Fs"] + dF[:, cols], K, Tg[cols], np.maximum(iv0 + dIV[:, cols], 0.01), call)
-            P = P + (mid0 - float(b76(c["Fs"], K, c["T"], iv0, call)))      # anchor the model to the quoted mid
+            anchor = mid0 - float(b76(c["Fs"], K, c["T"], iv0, call))        # one quoted mid per contract
+            P = P + anchor
             Ph = P[:, hidx] if full else P
             q = np.percentile(Ph, (10, 25, 50, 75, 90), axis=0)
             # learned corrections: bias (in band widths) and band scale, per horizon
@@ -1109,16 +1140,15 @@ class Lab:
             bid_h = Ph - hs0
             ev = (bid_h / a0 - 1.0).mean(0) * 100.0
             pp = (bid_h > a0).mean(0)
-            decay_only = b76(c["Fs"], K, T_of(hs), iv0, call) + (mid0 - float(b76(c["Fs"], K, c["T"], iv0, call)))
-            decay_iv = b76(c["Fs"], K, T_of(hs), np.maximum(iv0 + iv_drift * hs, 0.01), call) \
-                + (mid0 - float(b76(c["Fs"], K, c["T"], iv0, call)))
+            Th = T_of(hs)
+            decay_only = b76(c["Fs"], K, Th, iv0, call) + anchor
+            decay_iv = b76(c["Fs"], K, Th, np.maximum(iv0 + iv_drift * hs, 0.01), call) + anchor
             # break-even move of the future for buying now at the ask and selling at the bid after h
             grid_dF = np.arange(-200.0, 200.5, 1.0)
             be = []
             for h in hs:
                 val = b76(c["Fs"] + grid_dF, K, float(T_of(h)),
-                          np.maximum(iv0 + iv_drift * h + beta * grid_dF, 0.01), call) \
-                    + (mid0 - float(b76(c["Fs"], K, c["T"], iv0, call))) - hs0
+                          np.maximum(iv0 + iv_drift * h + beta * grid_dF, 0.01), call) + anchor - hs0
                 okk = val >= a0
                 if call:
                     i = np.argmax(okk) if okk.any() else None
@@ -1150,16 +1180,14 @@ class Lab:
                 s5 = float(fp["sd"][H5])
                 step = max(5.0, round(s5 / 5.0) * 5.0)
                 moves = [-2 * step, -step, 0.0, step, 2 * step]
-                anchor = mid0 - float(b76(c["Fs"], K, c["T"], iv0, call))
                 cells = []
                 for h in (60, 300, 900, 1800):
                     if h > close_left:
                         continue
-                    row = []
-                    for dm in moves:
-                        val = float(b76(c["Fs"] + dm, K, float(T_of(h)), max(iv0 + iv_drift * h + beta * dm, 0.01), call)) + anchor - hs0
-                        row.append([round(val, 2), round((val / a0 - 1.0) * 100.0, 1)])
-                    cells.append(dict(h=h, row=row))
+                    Th0 = float(T_of(h))
+                    dm = np.array(moves)
+                    vals = (b76(c["Fs"] + dm, K, Th0, np.maximum(iv0 + iv_drift * h + beta * dm, 0.01), call) + anchor - hs0).tolist()
+                    cells.append(dict(h=h, row=[[round(v, 2), round((v / a0 - 1.0) * 100.0, 1)] for v in vals]))
                 whatif = dict(moves=moves, cells=cells)
             out.append(dict(k=k, rr=rr, tag=tag, strike=K, side="CE" if call else "PE", bid=b0, ask=a0, mid=mid0,
                             iv=iv0, greeks=gk, hs=[int(h) for h in hs], q=q.T.tolist(), ev=ev.tolist(), pp=pp.tolist(),
@@ -1287,6 +1315,10 @@ class Lab:
                 mid, bid, _ = q
                 j = H.index(h)
                 q10, _, q50, _, q90 = k["q"][i]
+                if not (np.isfinite([mid, bid, q10, q50, q90, k["mid"], k["ask"], k["pp"][i],
+                                     k["dec"][i], k["dmu"][i], k["odw"]]).all()
+                        and q10 <= q50 <= q90 and mid > 0 and k["mid"] > 0):
+                    continue
                 cov = q10 <= mid <= q90
                 sc["on"][j] += 1
                 sc["ocov"][j] += 1.0 if cov else 0.0
@@ -1422,12 +1454,15 @@ class Lab:
         ok = np.isfinite(price) & np.isfinite(F) & (price > intr + 1e-6) & (price < (F if call else K))
         sq = np.sqrt(T)
         sig = np.clip(np.sqrt(2.0 * math.pi / T) * np.where(ok, price, 1.0) / F, 0.02, 2.5)
+        # The forward, strike and time are constant for all iterations on each quote.
+        # Keep the distinct price and vega expressions for d1, including their rounding.
+        log_fk = np.log(F / K)
         for _ in range(iters):
-            model = b76(F, K, T, sig, call)
-            d1 = (np.log(F / K) + 0.5 * sig * sig * T) / (sig * sq)
+            model = _b76_price(F, K, np.maximum(sig * sq, 1e-6), log_fk, call)
+            d1 = (log_fk + 0.5 * sig * sig * T) / (sig * sq)
             vega = F * np.exp(-0.5 * d1 * d1) / SQ2PI * sq
             sig = np.clip(sig - (model - price) / np.maximum(vega, 1e-8), 0.01, 3.0)
-        err = np.abs(b76(F, K, T, sig, call) - price)
+        err = np.abs(_b76_price(F, K, np.maximum(sig * sq, 1e-6), log_fk, call) - price)
         return np.where(ok & (err < np.maximum(1e-3 * price, 0.02)), sig, np.nan)
 
     def _measured_decay(self, strike, rr, window=1800, min_blocks=10):
@@ -1464,33 +1499,50 @@ class Lab:
         out = cache[key] = self._measured_decay_calc(strike, rr, qa, qb, lo, min_blocks, cache, (strike,) + ck)
         return out
 
+    @staticmethod
+    def _paired_quotes(qa, qb, lo):
+        """Match call and put samples inside the window, keeping the last quote per rounded stamp."""
+        # A complete pair of ordered histories is already joined when every timestamp agrees
+        # and adjacent samples are far enough apart to remain distinct at one decimal place.
+        if len(qa) == len(qb) and qa and qa[0][0] >= lo:
+            prev = -math.inf
+            for a, b in zip(qa, qb):
+                t = a[0]
+                if type(t) is not float or type(b[0]) is not float or t != b[0] or t <= prev + 0.5:
+                    break
+                prev = t
+            else:
+                return qa, qb
+        ta = {round(x[0], 1): x for x in qa if x[0] >= lo}
+        tb = {round(x[0], 1): x for x in qb if x[0] >= lo}
+        ts = sorted(set(ta) & set(tb))
+        return [ta[s] for s in ts], [tb[s] for s in ts]
+
     def _measured_decay_calc(self, strike, rr, qa, qb, lo, min_blocks, cache, ivkey):
         c = self.chain
         got = cache.get(ivkey)
         if got is None:
-            ta = {round(x[0], 1): x for x in qa if x[0] >= lo}
-            tb = {round(x[0], 1): x for x in qb if x[0] >= lo}
-            ts = sorted(set(ta) & set(tb))
-            if len(ts) < 30:
+            calls, puts = self._paired_quotes(qa, qb, lo)
+            if len(calls) < 30:
                 got = cache[ivkey] = (None,)
             else:
-                t_ = np.array([ta[s][0] for s in ts], float)
-                mc = np.array([ta[s][1] for s in ts], float)
-                mp = np.array([tb[s][1] for s in ts], float)
-                Fs = np.array([ta[s][2] for s in ts], float)
+                t_ = np.array([x[0] for x in calls], float)
+                mc = np.array([x[1] for x in calls], float)
+                mp = np.array([x[1] for x in puts], float)
+                Fs = np.array([x[2] for x in calls], float)
                 T_ = np.maximum(c["T"] + (c["t"] - t_) / SPY, 1e-9)              # calendar time at each stamp
                 with np.errstate(all="ignore"):
                     iv_c = self._iv_steps(mc, Fs, strike, T_, True)        # one solve per strike, both rights
                     iv_p = self._iv_steps(mp, Fs, strike, T_, False)
-                got = cache[ivkey] = (ts, t_, mc, mp, Fs, T_, iv_c, iv_p)
+                got = cache[ivkey] = (t_, mc, mp, Fs, T_, iv_c, iv_p)
         if got[0] is None:
             return None
-        ts, t_, mc, mp, Fs, T_, iv_c, iv_p = got
+        t_, mc, mp, Fs, T_, iv_c, iv_p = got
         m = mc if rr == 0 else mp
         otm_call = strike >= Fs
         iv = np.where(otm_call, iv_c, iv_p)
         iv = np.where(np.isfinite(iv), iv, np.where(otm_call, iv_p, iv_c))
-        g = b76_greeks(Fs, strike, T_, np.where(np.isfinite(iv), iv, 0.15), np.full(len(ts), rr == 0))
+        g = b76_greeks(Fs, strike, T_, np.where(np.isfinite(iv), iv, 0.15), np.full(len(t_), rr == 0))
         dt = np.diff(t_)
         dF = np.diff(Fs)
         dm = np.diff(m)
@@ -1505,10 +1557,13 @@ class Lab:
         pay = float(gpay.sum()) / tot * 60.0
         blk = ((t0 - t0[0]) // 60.0).astype(int)
         rates = []
-        for b in np.unique(blk):
-            sel = blk == b
-            if sel.sum() >= 6:
-                rates.append(float(res[sel].sum()) / float(dt[sel].sum()) * 60.0)
+        # Sorted quote times put each minute in a contiguous run. Sum each run in its original
+        # order, including the last partial minute if it has at least six observations.
+        start = 0
+        for end in (np.flatnonzero(blk[1:] != blk[:-1]) + 1).tolist() + [len(blk)]:
+            if end - start >= 6:
+                rates.append(float(res[start:end].sum()) / float(dt[start:end].sum()) * 60.0)
+            start = end
         se = float(np.std(rates, ddof=1) / math.sqrt(len(rates))) if len(rates) >= min_blocks else None
         ok = se is not None and se <= abs(value)
         return dict(value=value, se=se, n=int(good.sum()), blocks=len(rates), gamma_pay=pay, ok=bool(ok))
@@ -1549,8 +1604,9 @@ class Lab:
             return []
         t0 = float(self.ft[(self.n - 1) % RING]) - float(s)
         lo = max(0, self.n - RING, self.n - int(s))
-        return [float(self.fm[k % RING]) for k in range(lo, self.n, step)
-                if self.ft[k % RING] >= t0 and np.isfinite(self.fm[k % RING])]
+        idx = np.fromiter(range(lo, self.n, step), dtype=np.intp) % RING
+        mids = self.fm[idx]
+        return mids[(self.ft[idx] >= t0) & np.isfinite(mids)].tolist()
 
     SIS_LOOK_S = 10              # R09 sweet spot: look back 5 to 15 s, horizon 5 to 60 s, the two sisters equal weight
 
@@ -1694,20 +1750,16 @@ class Lab:
         if t is None:
             return dict(ok=False, why="no data yet")
         now = datetime.fromtimestamp(t, config.IST)
-        F = self.fm[(self.n - 1) % RING] if self.n else np.nan
+        F = self.f_seen
         warm = self.n < 600 or self.fpath is None
         out = dict(v=VERSION, ok=True, t=t, day=now.date().isoformat(), now=now.strftime("%H:%M:%S"), warm=warm,
                    F=r1(F, 2), hi=r1(self.hi, 2), lo=r1(self.lo, 2),
                    vwap=r1(self.vwap_pv / self.vwap_v, 2) if self.vwap_v > 0 else None, lean_sd=LEAN_SD,
                    why=("warming up: the forecaster needs 10 minutes of quotes" if warm else None))
         # history for the chart: the future every 15 s, last 30 minutes
-        hist = []
-        lo = max(0, self.n - 1800)
-        for kk in range(lo, self.n, 15):
-            j = kk % RING
-            if np.isfinite(self.fm[j]):
-                hist.append([round(float(self.ft[j]) - t, 0), round(float(self.fm[j]), 2)])
-        out["hist"] = hist
+        jj = np.arange(max(0, self.n - 1800), self.n, 15) % RING
+        jj = jj[np.isfinite(self.fm[jj])]
+        out["hist"] = [[a, round(b, 2)] for a, b in zip(np.rint(self.ft[jj] - t).tolist(), self.fm[jj].tolist())]
         fp = self.fpath
         if fp is not None and t - fp["t"] > 30:
             fp = None
@@ -1794,8 +1846,16 @@ class Lab:
             sim = None
         if sim is not None and not warm:
             opts = []
-            for o in sim["opts"]:
-                hist = [[round(a - t, 0), round(b, 2)] for a, b, _, _, _ in list(self.opt_hist.get((o["strike"], o["rr"]), []))[::3]]
+            keep = getattr(self, "_opt_rows", None)              # the rows of one simulation do not change until the next:
+            if keep is None or keep[0] is not sim:               # only the clock-dependent fields are redone each second
+                keep = self._opt_rows = (sim, {})
+            for i_, o in enumerate(sim["opts"]):
+                hq = list(self.opt_hist.get((o["strike"], o["rr"]), []))[::3]
+                hist = [[a, round(q[1], 2)] for a, q in zip(np.rint(np.array([q[0] for q in hq], float) - t).tolist(), hq)]
+                row = keep[1].get(i_)
+                if row is not None:
+                    opts.append(dict(row, hist=hist, old=self._old_for(o["strike"], o["rr"]), sim_age=round(t - sim["t"], 0)))
+                    continue
                 path = []
                 for i, h in enumerate(o["hs"]):
                     q = o["q"][i]
@@ -1809,6 +1869,7 @@ class Lab:
                                  attr={k: r1(v, 2) for k, v in (o["attr"] or {}).items()} or None, hist=hist,
                                  whatif=o.get("whatif"),
                                  old=self._old_for(o["strike"], o["rr"]), sim_age=round(t - sim["t"], 0)))
+                keep[1][i_] = opts[-1]
             opts.sort(key=lambda o: o["tag"] != "held")         # the account's contract first (stable otherwise)
             out["options"] = opts
         out["score"] = self._score_view()
@@ -2498,8 +2559,8 @@ def commentary(p):
         say["doing"].append(txt + (" Earned." if rec5 else " Not earned."))
     nd = int(en.get("days") or 0)
     if nd < BUY_MIN_DAYS:
-        say["doing"].append(f"Forward days on record: {nd}. Direction and buy claims need {BUY_MIN_DAYS}, so they cannot "
-                            f"appear yet. That is the honest state, not a fault.")
+        say["doing"].append(f"Forward days on record: {nd}. Direction and buy claims need {BUY_MIN_DAYS}, so none "
+                            f"is made.")
     br = p.get("brain") or {}
     if br.get("ok"):
         say["doing"].append(f"Trained models: fitted through {br.get('trained_through')} on {br.get('sessions')} sessions.")
@@ -2513,10 +2574,13 @@ def commentary(p):
 # Four short rows a trader can read at a glance, built only from the numbers above: how far Nifty usually moves next,
 # which way it leans for the next two minutes (with how often that lean has been right), what the held trade or a
 # fresh buy needs, and whether movement is paying for time decay. The full commentary stays below it, unchanged.
-# Measured out of sample (data/forecast_lab/walk_forward.json, 11 sessions 27 Oct - 11 Nov, models fitted only on
-# earlier days): the strongest fifth of leans were right this often. Beyond 5 minutes the lean is a coin toss.
-PAST_LEAN_HIT = {60: 0.67, 120: 0.60, 180: 0.59, 300: 0.55}
-PAST_RANGE_CAUGHT = 0.80                       # the same test: the 80 % futures ranges caught 77-82 % on unseen days
+# Measured 23 Dec on 26 recorded days, 17 Nov - 23 Dec, each from the learning saved that morning with the trained models
+# off, as it runs now (research/live23dec/I/analyse.py): every lean the page would have stated (0.15 sd or more), right by
+# day. 1 minute 66 % (no day of 26 at or under half), 2 minutes 61 % (2 of 25), 3 minutes 54 % (7 of 23), 5 minutes 46 %
+# (7 of 12). A 2-minute lean moved 2.5 points its way, 1.5 if acted on 5 seconds later.
+PAST_LEAN_HIT = {60: 0.66, 120: 0.61}
+PAST_LEAN_DAYS = 26
+PAST_RANGE_CAUGHT = 0.80                       # the same 26 days: the 80 % ranges caught 80-81 % at every horizon
 PLAIN_LEAN_H = 120                             # the lean is stated for 2 minutes (1 minute when 2 is past the close)
 
 
@@ -2583,7 +2647,7 @@ def _plain_rows(p):
         mins = "2 minutes" if hl == 120 else "1 minute"
         sc = next((s for s in ((p.get("score") or {}).get("fut") or []) if s.get("h") == hl), {})
         dn = (sc.get("dir_n") or 0) * ORIGIN_EVERY / float(hl)
-        today = (f" Today such leans were right {_pc(sc.get('dir_hit'))} of the time ({dn:.0f} checks)."
+        today = (f" Today such leans were right {_pc(sc.get('dir_hit'))} of the time ({dn:.0f} checks, tiny moves left out)."
                  if dn >= RANGE_MIN_CHECKS and sc.get("dir_hit") is not None else "")
         past = PAST_LEAN_HIT.get(hl)
         if abs(z) < LEAN_SD:
@@ -2596,9 +2660,9 @@ def _plain_rows(p):
             txt = txt[0].upper() + txt[1:]
             tone = "good" if word == "up" else "bad"
             head.append(f"{size.lower()} lean {word} for the next {mins}")
-        note = (f"On earlier days its strongest leans were right about {past * 100:.0f} % of the time." if past else "")
+        note = (f"On {PAST_LEAN_DAYS} recorded days such leans were right {past * 100:.0f} % of the time, for about 2 points." if past else "")
         # 78 entries: the Conductor's trades 27 Oct - 11 Nov, lean rebuilt out of sample (docs/54_WHY_QUIET_12NOV.md)
-        note += today + (" Beyond 5 minutes it is a coin toss. A hint, not a trade signal: on 78 past Conductor "
+        note += today + (" Beyond 2 minutes it is a coin toss. A hint, not a trade signal: on 78 past Conductor "
                          "entries, its agreement did not improve them.")
         rows.append(dict(k="way", title="Which way", text=txt, note=note.strip(), tone=tone))
 
@@ -2702,13 +2766,14 @@ def _lean_of(p):
 
 
 def _conf(p, h):
-    """'high' / 'medium' / 'low' from today's hit rate of the lean at h, or 'untested today'."""
+    """Today's count for the lean at h ('8 of 12 right today'), or 'untested today'. Until 23 Dec this said high / medium
+    / low; on the recorded days leans made under 'high' did no better than those made while it was still untested."""
     sc = next((s for s in ((p.get("score") or {}).get("fut") or []) if s.get("h") == h), {})
     dn = (sc.get("dir_n") or 0) * ORIGIN_EVERY / float(h or 120)
     hit = sc.get("dir_hit")
     if hit is None or dn < RANGE_MIN_CHECKS:
         return "untested today"
-    return "high" if hit >= 0.60 else "medium" if hit >= 0.55 else "low"
+    return f"{hit * dn:.0f} of {dn:.0f} right today"
 
 
 def verdict(p):

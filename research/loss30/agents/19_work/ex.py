@@ -1,0 +1,5 @@
+import glob,pickle; from c import *; from f import SET
+O=[x for f in glob.glob(W+'f[0-3].pkl') for x in pickle.load(open(f,'rb'))]; R=[x for x in O if x['src']=='real' and x['cost']<=0 and x['day'] in set(L.L30)]
+T=pd.DataFrame([dict(b=x['books'].split('|'),c=x['cost'],dte0=x['dte0'],r=x['reason'],ag=x['nif_end'],day=x['day']) for x in R]); NO={'premium_momentum','futures_only','straddle_spike','random_entry','spot_pb45','spot_dual','spot_dual_rg','spot_dual_lvl','edge_gate_only','n01_ctl_price','n01_ctl_flow','n01_absorb','n06_ctl_breadth','n02_ctl_mr','fade_switch','spot_dc12_t12_first','spot_dc12_t12','spot_dc12_t12_nolock'}
+T['nostop']=T.b.map(lambda v:all(k in NO or k.startswith(('m1','m2','spot_dc12','gap','n0','s0','fade_switch','spot_dual','spot_pb45')) for k in v)); T['big']=T.c<=-16
+print(len(T),T.groupby(['nostop','dte0']).c.agg(['size','mean','min']).round(1)); print('losers of 16 % or more after +5:',T.big.sum(),'in books without an option stop',(T.big&T.nostop).sum(),'on expiry days',(T.big&T.dte0).sum()); print('Nifty not against',(T.ag>=0).sum(),T[T.ag>=0].c.mean(),'against',T[T.ag<0].c.mean()); print(T.day.nunique())

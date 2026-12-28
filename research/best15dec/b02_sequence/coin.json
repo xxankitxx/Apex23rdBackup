@@ -1,0 +1,481 @@
+{
+ "A_leader_puts_stop_14": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "L": 5
+   },
+   "L_W_G": [
+    5,
+    0,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 74,
+   "trades": 222,
+   "lost_change": -5,
+   "end_rs": 296057821977,
+   "x": 1.68,
+   "x_first18": 1.311,
+   "x_last18": 1.282,
+   "x_live": 1.258,
+   "x_nobig": 1.681,
+   "x_costs": 1.04,
+   "fall": -43.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    6,
+    0,
+    0
+   ],
+   "days_better_worse_same": [
+    5,
+    0,
+    31
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 4,
+  "chance_passes_strict": 2,
+  "chance_as_much_money": 1,
+  "chance_as_few_losers": 1,
+  "chance_both": 0,
+  "chance_median_x": 0.562,
+  "chance_best_x": 1.744,
+  "chance_fewest_lost": 74
+ },
+ "B_breakout_no_cheaper_reentry": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "B": 6
+   },
+   "L_W_G": [
+    5,
+    1,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 74,
+   "trades": 221,
+   "lost_change": -5,
+   "end_rs": 315646108419,
+   "x": 1.792,
+   "x_first18": 1.496,
+   "x_last18": 1.198,
+   "x_live": 1.187,
+   "x_nobig": 1.799,
+   "x_costs": 1.05,
+   "fall": -38.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    5,
+    3,
+    0
+   ],
+   "days_better_worse_same": [
+    5,
+    0,
+    31
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 16,
+  "chance_passes_strict": 6,
+  "chance_as_much_money": 2,
+  "chance_as_few_losers": 1,
+  "chance_both": 1,
+  "chance_median_x": 0.808,
+  "chance_best_x": 2.048,
+  "chance_fewest_lost": 74
+ },
+ "C_stale_after_win_50_90": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "P": 4,
+    "L": 4,
+    "B": 1,
+    "O": 1
+   },
+   "L_W_G": [
+    8,
+    2,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 70,
+   "trades": 216,
+   "lost_change": -9,
+   "end_rs": 344786025697,
+   "x": 1.957,
+   "x_first18": 1.601,
+   "x_last18": 1.218,
+   "x_live": 1.046,
+   "x_nobig": 1.991,
+   "x_costs": 1.052,
+   "fall": -43.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    11,
+    3,
+    0
+   ],
+   "days_better_worse_same": [
+    8,
+    2,
+    26
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 3,
+  "chance_passes_strict": 1,
+  "chance_as_much_money": 0,
+  "chance_as_few_losers": 0,
+  "chance_both": 0,
+  "chance_median_x": 0.436,
+  "chance_best_x": 1.229,
+  "chance_fewest_lost": 71
+ },
+ "D_breakout_off_1145_1300": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "B": 8
+   },
+   "L_W_G": [
+    5,
+    3,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 75,
+   "trades": 221,
+   "lost_change": -4,
+   "end_rs": 276525247040,
+   "x": 1.57,
+   "x_first18": 1.265,
+   "x_last18": 1.239,
+   "x_live": 1.17,
+   "x_nobig": 1.582,
+   "x_costs": 1.036,
+   "fall": -43.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    6,
+    3,
+    0
+   ],
+   "days_better_worse_same": [
+    4,
+    2,
+    30
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 16,
+  "chance_passes_strict": 7,
+  "chance_as_much_money": 2,
+  "chance_as_few_losers": 4,
+  "chance_both": 1,
+  "chance_median_x": 0.822,
+  "chance_best_x": 1.623,
+  "chance_fewest_lost": 74
+ },
+ "E_pullback_off_11_12": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "P": 5
+   },
+   "L_W_G": [
+    4,
+    1,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 76,
+   "trades": 224,
+   "lost_change": -3,
+   "end_rs": 244313237758,
+   "x": 1.387,
+   "x_first18": 1.203,
+   "x_last18": 1.152,
+   "x_live": 1.0,
+   "x_nobig": 1.4,
+   "x_costs": 1.023,
+   "fall": -43.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    4,
+    1,
+    0
+   ],
+   "days_better_worse_same": [
+    3,
+    2,
+    31
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 9,
+  "chance_passes_strict": 2,
+  "chance_as_much_money": 1,
+  "chance_as_few_losers": 4,
+  "chance_both": 1,
+  "chance_median_x": 0.759,
+  "chance_best_x": 1.549,
+  "chance_fewest_lost": 74
+ },
+ "F_leader_no_dearer_reentry_after_win": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "L": 2
+   },
+   "L_W_G": [
+    2,
+    0,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 78,
+   "trades": 226,
+   "lost_change": -1,
+   "end_rs": 258564747805,
+   "x": 1.468,
+   "x_first18": 1.295,
+   "x_last18": 1.133,
+   "x_live": 1.139,
+   "x_nobig": 1.471,
+   "x_costs": 1.029,
+   "fall": -43.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    2,
+    1,
+    0
+   ],
+   "days_better_worse_same": [
+    2,
+    0,
+    34
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 13,
+  "chance_passes_strict": 8,
+  "chance_as_much_money": 0,
+  "chance_as_few_losers": 24,
+  "chance_both": 0,
+  "chance_median_x": 0.868,
+  "chance_best_x": 1.346,
+  "chance_fewest_lost": 76
+ },
+ "G_pullback_stale_after_win_40_120": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "P": 5
+   },
+   "L_W_G": [
+    5,
+    0,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 74,
+   "trades": 223,
+   "lost_change": -5,
+   "end_rs": 273143188747,
+   "x": 1.55,
+   "x_first18": 1.312,
+   "x_last18": 1.178,
+   "x_live": 1.0,
+   "x_nobig": 1.557,
+   "x_costs": 1.032,
+   "fall": -43.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    6,
+    0,
+    0
+   ],
+   "days_better_worse_same": [
+    5,
+    0,
+    31
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 9,
+  "chance_passes_strict": 2,
+  "chance_as_much_money": 0,
+  "chance_as_few_losers": 0,
+  "chance_both": 0,
+  "chance_median_x": 0.864,
+  "chance_best_x": 1.425,
+  "chance_fewest_lost": 76
+ },
+ "combo_AB": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "B": 6,
+    "L": 5
+   },
+   "L_W_G": [
+    10,
+    1,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 69,
+   "trades": 216,
+   "lost_change": -10,
+   "end_rs": 530461729905,
+   "x": 3.011,
+   "x_first18": 1.96,
+   "x_last18": 1.535,
+   "x_live": 1.493,
+   "x_nobig": 3.034,
+   "x_costs": 1.091,
+   "fall": -38.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    11,
+    3,
+    0
+   ],
+   "days_better_worse_same": [
+    9,
+    0,
+    27
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 6,
+  "chance_passes_strict": 3,
+  "chance_as_much_money": 0,
+  "chance_as_few_losers": 0,
+  "chance_both": 0,
+  "chance_median_x": 0.454,
+  "chance_best_x": 1.517,
+  "chance_fewest_lost": 74
+ },
+ "combo_ABC": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "P": 4,
+    "B": 7,
+    "L": 8,
+    "O": 1
+   },
+   "L_W_G": [
+    17,
+    3,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 61,
+   "trades": 205,
+   "lost_change": -18,
+   "end_rs": 823546148729,
+   "x": 4.674,
+   "x_first18": 2.489,
+   "x_last18": 1.87,
+   "x_live": 1.571,
+   "x_nobig": 4.746,
+   "x_costs": 1.12,
+   "fall": -38.9,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    21,
+    7,
+    1
+   ],
+   "days_better_worse_same": [
+    16,
+    2,
+    18
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 2,
+  "chance_passes_strict": 1,
+  "chance_as_much_money": 0,
+  "chance_as_few_losers": 0,
+  "chance_both": 0,
+  "chance_median_x": 0.221,
+  "chance_best_x": 2.632,
+  "chance_fewest_lost": 69
+ },
+ "combo_ABDE": {
+  "rule_touches_first_hand": {
+   "per_book": {
+    "B": 14,
+    "P": 5,
+    "L": 5
+   },
+   "L_W_G": [
+    19,
+    5,
+    0
+   ]
+  },
+  "rule": {
+   "lost": 61,
+   "trades": 206,
+   "lost_change": -18,
+   "end_rs": 1327351801849,
+   "x": 7.534,
+   "x_first18": 3.035,
+   "x_last18": 2.479,
+   "x_live": 1.748,
+   "x_nobig": 7.578,
+   "x_costs": 1.157,
+   "fall": -37.7,
+   "big_wins": 44,
+   "refused_L_W_G": [
+    22,
+    7,
+    0
+   ],
+   "days_better_worse_same": [
+    16,
+    3,
+    17
+   ],
+   "passes": true,
+   "strict": true
+  },
+  "draws": 40,
+  "chance_passes": 1,
+  "chance_passes_strict": 1,
+  "chance_as_much_money": 0,
+  "chance_as_few_losers": 0,
+  "chance_both": 0,
+  "chance_median_x": 0.307,
+  "chance_best_x": 1.616,
+  "chance_fewest_lost": 68
+ }
+}

@@ -125,7 +125,10 @@ for (const c of man) run(c.name);
 {
   const S = run("flat"), t = visible(S.els.labplain);
   ok(/How far/.test(t) && /Which way/.test(t) && /If you buy now/.test(t) && /Decay/.test(t), `flat: plain card rows missing: ${t}`);
-  ok(t.indexOf(P.flat.plain.head) > 0 && t.indexOf(P.flat.plain.verdict.word) < t.indexOf(P.flat.plain.head), "flat: the read and headline are not at the top");
+  // docs/194 row 40 (25 Dec): the forecaster's own order (here WAIT) is not printed any more; its label, confidence and reason are.
+  ok(t.indexOf(P.flat.plain.head) > 0 && t.indexOf("Forecaster's read") >= 0 && t.indexOf("Forecaster's read") < t.indexOf(P.flat.plain.head), "flat: the read and headline are not at the top");
+  ok(P.flat.plain.verdict.word === "WAIT" && !/WAIT/.test(S.els.labplain.children[0].children[0].innerHTML) && /confidence/.test(S.els.labplain.children[0].children[0].innerHTML), "flat: the forecaster's own WAIT is printed");
+  ok(t.indexOf(P.flat.plain.verdict.why) > 0, "flat: the forecaster's reason is not printed");
   ok(/Where Nifty may be/.test(t) && /Commentary/.test(t) && /Where each option may be/.test(t) && /to buy/.test(t), `flat: ladder, commentary or option board missing: ${t}`);
   ok((S.els.labplain.children[2].innerHTML.match(/class="fx-opt /g) || []).length === P.flat.plain.board.length, "flat: one card per forecast option");
   ok(/Which way, 2 min/.test(visible(S.els.labglance)), "flat: glance has no plain direction chip");
@@ -174,10 +177,13 @@ for (const name of ["flat", "held", "unearned_horizons"]) {
   ok(S.t.LAB.sel === "25150CE", `held: chart shows ${S.t.LAB.sel}, expected the held 25150CE`);
   const wi = visible(S.els.labwhatif);
   ok(/from your entry at ₹230\.5/.test(wi), "held: what-if is not framed from the entry");
-  ok(wi.indexOf("25,150 CE") >= 0 && (wi.indexOf("25,250 PE") < 0 || wi.indexOf("25,150 CE") < wi.indexOf("25,250 PE")), "held: the held what-if is not first");
+  ok(wi.indexOf("25,150 CALL") >= 0 && (wi.indexOf("25,250 PUT") < 0 || wi.indexOf("25,150 CALL") < wi.indexOf("25,250 PUT")), "held: the held what-if is not first");
   ok(/entry ₹230\.5/.test(S.els.labopt.innerHTML) && !/buy price now/.test(S.els.labopt.innerHTML), "held: the held fan should draw the entry, not the buy price");
   ok(/from your entry/.test(visible(S.els.labnext)), "held: the Next row has no P&L from the entry");
-  ok(/Forecaster's read/.test(visible(S.els.labglance)) && /HOLD|PROTECT GAINS|WATCH|UNDER PRESSURE/.test(visible(S.els.labglance)), "held: the read chip should give a holding read");
+  // docs/194 row 40 (25 Dec): one voice gives the order. The chip gives the first part of the forecaster's reason, not HOLD and the like.
+  ok(/Forecaster's read/.test(visible(S.els.labglance)) && !/\b(HOLD|PROTECT GAINS|WATCH|UNDER PRESSURE)\b/.test(visible(S.els.labglance)), "held: the read chip prints an order of its own");
+  ok(visible(S.els.labglance).indexOf(P.held.plain.verdict.why.split(/[,:;]|\.(?:\s|$)/)[0].trim()) >= 0, "held: the read chip should give the first part of the reason");
+  ok(!/<b>(HOLD|PROTECT GAINS|WATCH|UNDER PRESSURE)<\/b>/.test(S.els.labplain.children[0].children[0].innerHTML) && visible(S.els.labplain).indexOf(P.held.plain.verdict.why) > 0, "held: the plain card prints the forecaster's order, or not its reason");
   // a stored 'open' preference wins next time
   const S2 = sandbox({ now: C.held.now, body: C.held.body, storage: { "apex.labdetail.holding": "1" } }); S2.t.labTake(P.held);
   ok(S2.els.labdetail.open === true, "held: the viewer's stored choice is not applied");
@@ -226,8 +232,8 @@ for (const name of ["stale", "previous_day", "ok_false"]) {
   ok(S.errors.length === 0, `held last: ${S.errors.join(" | ")}`);
   ok(S.t.LAB.sel === "25100CE", `held last: chart shows ${S.t.LAB.sel}, expected 25100CE`);
   const wi = visible(S.els.labwhatif), nx = visible(S.els.labnext);
-  ok(wi.indexOf("25,100 CE") >= 0 && wi.indexOf("25,100 CE") < (wi.indexOf("25,250 PE") < 0 ? Infinity : wi.indexOf("25,250 PE")), "held last: the held what-if is not first");
-  ok(nx.indexOf("25,100 CE · held") >= 0 && nx.indexOf("25,100 CE · held") < nx.indexOf("25,250 PE"), "held last: the held Next row is not first");
+  ok(wi.indexOf("25,100 CALL") >= 0 && wi.indexOf("25,100 CALL") < (wi.indexOf("25,250 PUT") < 0 ? Infinity : wi.indexOf("25,250 PUT")), "held last: the held what-if is not first");
+  ok(nx.indexOf("25,100 CALL · held") >= 0 && nx.indexOf("25,100 CALL · held") < nx.indexOf("25,250 PUT"), "held last: the held Next row is not first");
 }
 // the futures quote is old: the strip shows no forecast chips
 {

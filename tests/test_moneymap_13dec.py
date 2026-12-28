@@ -111,8 +111,10 @@ def test_wired_as_a_picture_only():
     eng, js, html, css = rd("apex", "engine_main.py"), rd("apex", "static", "panels.js"), rd("apex", "static", "index.html"), rd("apex", "static", "style.css")
     assert "self._moneymap_feed(now_s, L, ip.live)" in eng and "def _moneymap_feed" in eng
     assert 'get("money_map"' in js and "renderMoney" in js and "not a signal" in js
-    assert 'id="mmap"' in html and "\r\n" in open(os.path.join(root, "apex", "static", "index.html"), newline="").read()
-    assert css.count('"mmap') == 6 and ".mmap { grid-area: mmap;" in css
+    assert html.count('id="mmap"') == 1
+    panel = html.split('id="mmap"', 1)[1].split("</section>", 1)[0]
+    assert 'id="mmaphint"' in panel and 'id="mmapbody"' in panel and "display only" in panel
+    assert ".mmap {" in css and html.index('id="fold-money"') < html.index('id="mmap"')      # 25 Dec: in a closed fold
     # nothing that decides a trade reads the module: only the engine's display feed and the preview import it
     users = []
     for d, _, fs in os.walk(os.path.join(root, "apex")):

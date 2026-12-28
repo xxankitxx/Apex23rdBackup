@@ -114,18 +114,12 @@ def test_live_feed_makes_one_event_and_follows_it():
     assert rv.minute(39, L) == []                                         # a minute is read once
 
 
-def test_panel_is_wired_at_the_top():
+def test_panel_is_wired():
     from apex import gateway
     assert gateway._LIVE_RE.match("premium_hold.json") and gateway._LIVE_RE.match("premium_hold_8790.json")
     html = open(os.path.join(ROOT, "apex", "static", "index.html"), encoding="utf-8").read()
-    assert 0 < html.index('id="phold"') < html.index('id="posband"')      # the first panel in main
-    css = open(os.path.join(ROOT, "apex", "static", "style.css"), encoding="utf-8").read()
-    for block in re.findall(r"grid-template-areas:\s*((?:\"[^\"]*\"\s*)+)", css):
-        if '"pos' in block:
-            rows = re.findall(r'"([^"]*)"', block)
-            # 10 Dec (owner): "the premium dear panel should go below WHO AGREES WITH THE TRADE": third row now
-            # 13 Dec (owner: "Yes, move it up"): the trade card sits directly under the band, the rest keep their order
-            assert [r.split()[0] for r in rows[:4]] == ["pos", "tcard", "agree", "phold"], rows[:4]
+    # 25 Dec (docs/188): one screen; this panel sits in the closed fold "Before a trade", whose title shows its side
+    assert 0 < html.index('id="fold-before"') < html.index('id="phold"') < html.index('id="fold-remarks"')
     js = open(os.path.join(ROOT, "apex", "static", "panels.js"), encoding="utf-8").read()
     assert 'get("premium_hold"' in js and "renderHold" in js
     eng = open(os.path.join(ROOT, "apex", "engine_main.py"), encoding="utf-8").read()

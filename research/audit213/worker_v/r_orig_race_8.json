@@ -1,0 +1,28 @@
+{
+ "which": "orig",
+ "mode": "race",
+ "hold": 8.0,
+ "cpu_to_beat": 1.14,
+ "first_beat": 9.29,
+ "stopped_at": null,
+ "fault": null,
+ "sent": 152,
+ "taken": 152,
+ "lock_at": 0,
+ "exit_before_close": null,
+ "log": [],
+ "returncode": 0,
+ "files": [
+  "2026-12-28/d732875b/comparison.html 29032",
+  "2026-12-28/d732875b/comparison.json 8946",
+  "current.txt 43",
+  "state/d732875b94eb4752ad0d9c2c1e814159/learning/bench.json 114868",
+  "state/d732875b94eb4752ad0d9c2c1e814159/learning/expiry_switch.json 8042"
+ ],
+ "report": {
+  "status": "Stopped",
+  "issues": [],
+  "steps": 152,
+  "sent": 152
+ }
+}

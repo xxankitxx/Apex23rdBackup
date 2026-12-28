@@ -1,0 +1,358 @@
+features 158 s
+
+ALL SIGNALS by other FAMILIES holding the SAME side
+                                     first18                            last18                            live10
+0            n   5511 lost   2918 win 0.471 avg   0.57   n   5232 lost   2961 win 0.434 avg   -0.4   n   2744 lost   1562 win 0.431 avg  -0.56
+1            n   6203 lost   3367 win 0.457 avg   0.57   n   6994 lost   3907 win 0.441 avg   0.35   n   3835 lost   2152 win 0.439 avg   0.42
+2            n   4643 lost   2333 win 0.498 avg   2.11   n   5581 lost   3044 win 0.455 avg   0.87   n   2684 lost   1594 win 0.406 avg  -0.54
+3            n   3269 lost   1745 win 0.466 avg   0.87   n   3346 lost   1935 win 0.422 avg  -0.48   n   1386 lost    832 win   0.4 avg  -0.91
+4+           n   1693 lost    895 win 0.471 avg   0.92   n   1705 lost    908 win 0.467 avg   2.08   n    794 lost    418 win 0.474 avg   4.46
+
+ALL SIGNALS by other FAMILIES holding the OPPOSITE side
+                                     first18                            last18                            live10
+0            n   7122 lost   3747 win 0.474 avg   1.31   n   7400 lost   4151 win 0.439 avg   0.32   n   3752 lost   2180 win 0.419 avg   0.09
+1            n   6806 lost   3445 win 0.494 avg   1.17   n   7869 lost   4383 win 0.443 avg   0.68   n   4300 lost   2499 win 0.419 avg   0.16
+2            n   3729 lost   2069 win 0.445 avg   0.46   n   4139 lost   2276 win  0.45 avg   0.12   n   2056 lost   1138 win 0.446 avg  -0.03
+3            n   2354 lost   1274 win 0.459 avg   1.01   n   2285 lost   1311 win 0.426 avg  -0.47   n    913 lost    535 win 0.414 avg  -0.61
+4+           n   1308 lost    723 win 0.447 avg  -0.35   n   1165 lost    634 win 0.456 avg    0.1   n    422 lost    206 win 0.512 avg   1.25
+
+ALL SIGNALS by NET families (same - opposite)
+                                     first18                            last18                            live10
+<=-3         n   2365 lost   1218 win 0.485 avg   0.89   n   2145 lost   1201 win  0.44 avg  -0.24   n    843 lost    449 win 0.467 avg   0.21
+-2           n   2243 lost   1319 win 0.412 avg  -0.37   n   2236 lost   1207 win  0.46 avg  -0.18   n   1077 lost    569 win 0.472 avg   0.15
+-1           n   2847 lost   1582 win 0.444 avg   0.33   n   3294 lost   1887 win 0.427 avg  -0.05   n   1823 lost   1077 win 0.409 avg   -0.5
+0            n   3763 lost   1924 win 0.489 avg   0.98   n   4121 lost   2314 win 0.438 avg   0.44   n   2374 lost   1340 win 0.436 avg   0.28
+1            n   3852 lost   1944 win 0.495 avg   1.73   n   4210 lost   2358 win  0.44 avg   0.47   n   2163 lost   1308 win 0.395 avg  -0.64
+2            n   2893 lost   1464 win 0.494 avg   2.03   n   3615 lost   1972 win 0.454 avg   0.65   n   1697 lost    999 win 0.411 avg  -0.37
+3+           n   3356 lost   1807 win 0.462 avg   0.73   n   3237 lost   1816 win 0.439 avg   0.67   n   1466 lost    816 win 0.443 avg   1.93
+
+ALL SIGNALS by other BOOKS holding the same side
+                                     first18                            last18                            live10
+0            n   1867 lost    978 win 0.476 avg   0.77   n   1884 lost   1038 win 0.449 avg  -0.58   n   1004 lost    559 win 0.443 avg  -0.78
+1..4         n   6975 lost   3666 win 0.474 avg   0.81   n   8603 lost   4778 win 0.445 avg  -0.04   n   4648 lost   2632 win 0.434 avg  -0.14
+5..19        n   7543 lost   4222 win  0.44 avg   0.22   n   7887 lost   4478 win 0.432 avg   0.53   n   3860 lost   2167 win 0.439 avg   0.58
+20..39       n   4303 lost   2126 win 0.506 avg   2.19   n   4060 lost   2287 win 0.437 avg   0.96   n   1723 lost   1102 win  0.36 avg   0.01
+40+          n    631 lost    266 win 0.578 avg   4.37   n    424 lost    174 win  0.59 avg   1.21   n    208 lost     98 win 0.529 avg   0.55
+
+ALL SIGNALS by other BOOKS holding the opposite side
+                                     first18                            last18                            live10
+0            n   3117 lost   1634 win 0.476 avg   1.14   n   3786 lost   2177 win 0.425 avg   0.65   n   1942 lost   1201 win 0.382 avg   0.51
+1..4         n   9022 lost   4667 win 0.483 avg   1.21   n  10939 lost   6093 win 0.443 avg   0.49   n   5697 lost   3251 win 0.429 avg  -0.05
+5..19        n   6150 lost   3121 win 0.493 avg   1.49   n   5631 lost   3098 win  0.45 avg   0.02   n   2819 lost   1590 win 0.436 avg  -0.01
+20..39       n   2592 lost   1539 win 0.406 avg  -0.79   n   2248 lost   1220 win 0.457 avg  -0.08   n    853 lost    432 win 0.494 avg   0.58
+40+          n    438 lost    297 win 0.322 avg  -1.75   n    254 lost    167 win 0.343 avg  -2.07   n    132 lost     84 win 0.364 avg  -1.66
+
+ALL SIGNALS by NET books holding (same - opposite)
+                                     first18                            last18                            live10
+<=-20        n   2218 lost   1335 win 0.398 avg  -0.98   n   1794 lost    993 win 0.446 avg  -0.19   n    744 lost    383 win 0.485 avg   0.49
+-19..-5      n   3138 lost   1687 win 0.462 avg   0.66   n   3037 lost   1709 win 0.437 avg  -0.71   n   1407 lost    796 win 0.434 avg  -0.85
+-4..-1       n   2830 lost   1454 win 0.486 avg   0.98   n   3523 lost   1884 win 0.465 avg   0.43   n   1936 lost   1102 win 0.431 avg  -0.26
+0            n   1132 lost    633 win 0.441 avg  -0.35   n   1200 lost    686 win 0.428 avg   0.12   n    699 lost    414 win 0.408 avg  -1.06
+1..4         n   3561 lost   1801 win 0.494 avg   1.61   n   4572 lost   2600 win 0.431 avg  -0.34   n   2669 lost   1477 win 0.447 avg   0.19
+5..19        n   4732 lost   2551 win 0.461 avg    1.1   n   5329 lost   3040 win  0.43 avg   0.97   n   2478 lost   1438 win  0.42 avg   0.89
+20..39       n   3226 lost   1604 win 0.503 avg   1.62   n   3023 lost   1694 win  0.44 avg   1.24   n   1336 lost    869 win  0.35 avg    0.0
+40+          n    482 lost    193 win   0.6 avg   5.09   n    380 lost    149 win 0.608 avg   1.78   n    174 lost     79 win 0.546 avg   1.63
+
+ALL SIGNALS by other families that SIGNALLED the same side in the last 1 min
+                                     first18                            last18                            live10
+0            n   9060 lost   4934 win 0.455 avg   0.55   n   8605 lost   4757 win 0.447 avg   0.04   n   4336 lost   2435 win 0.438 avg  -0.09
+1            n   7335 lost   3788 win 0.484 avg   0.89   n   7929 lost   4438 win  0.44 avg   0.57   n   3944 lost   2250 win  0.43 avg   0.49
+2            n   3351 lost   1718 win 0.487 avg    1.4   n   4181 lost   2393 win 0.428 avg   -0.5   n   1932 lost   1147 win 0.406 avg  -1.66
+3            n   1241 lost    644 win 0.481 avg   3.76   n   1599 lost    831 win  0.48 avg   3.13   n    948 lost    526 win 0.445 avg   3.37
+4+           n    332 lost    174 win 0.476 avg  -0.04   n    544 lost    336 win 0.382 avg  -1.09   n    283 lost    200 win 0.293 avg  -2.06
+
+ALL SIGNALS by NET families signalling in the last 1 min
+                                     first18                            last18                            live10
+<=-3         n    361 lost    221 win 0.388 avg  -1.84   n    436 lost    249 win 0.429 avg  -0.88   n    205 lost    136 win 0.337 avg  -2.52
+-2           n   1376 lost    739 win 0.463 avg   1.64   n   1529 lost    864 win 0.435 avg  -0.39   n    706 lost    421 win 0.404 avg  -0.89
+-1           n   4700 lost   2402 win 0.489 avg   0.96   n   4674 lost   2615 win 0.441 avg   0.21   n   2242 lost   1230 win 0.451 avg   0.39
+0            n   7864 lost   4285 win 0.455 avg   0.41   n   8135 lost   4567 win 0.439 avg   0.08   n   4205 lost   2423 win 0.424 avg  -0.49
+1            n   4678 lost   2377 win 0.492 avg    1.3   n   5331 lost   2994 win 0.438 avg   0.27   n   2653 lost   1555 win 0.414 avg   0.18
+2            n   1710 lost    922 win 0.461 avg   1.99   n   2017 lost   1031 win 0.489 avg   1.85   n    990 lost    512 win 0.483 avg   1.49
+3+           n    630 lost    312 win 0.505 avg   3.28   n    736 lost    435 win 0.409 avg   1.92   n    442 lost    281 win 0.364 avg   2.98
+
+ALL SIGNALS by other families that SIGNALLED the same side in the last 5 min
+                                     first18                            last18                            live10
+0            n   1510 lost    865 win 0.427 avg  -0.44   n   1262 lost    752 win 0.404 avg  -0.32   n    766 lost    461 win 0.398 avg   -0.4
+1            n   4735 lost   2552 win 0.461 avg   0.16   n   4109 lost   2266 win 0.449 avg   0.37   n   2276 lost   1257 win 0.448 avg   0.55
+2            n   6523 lost   3494 win 0.464 avg    0.8   n   6728 lost   3712 win 0.448 avg   0.37   n   3342 lost   1846 win 0.448 avg   0.03
+3            n   4648 lost   2419 win  0.48 avg   1.27   n   5962 lost   3385 win 0.432 avg   0.05   n   2901 lost   1682 win  0.42 avg  -0.33
+4+           n   3903 lost   1928 win 0.506 avg   2.47   n   4797 lost   2640 win  0.45 avg   0.68   n   2158 lost   1312 win 0.392 avg   0.38
+
+ALL SIGNALS by NET families signalling in the last 5 min
+                                     first18                            last18                            live10
+<=-3         n    819 lost    472 win 0.424 avg  -1.09   n    949 lost    487 win 0.487 avg   1.16   n    439 lost    229 win 0.478 avg   0.88
+-2           n   1787 lost   1016 win 0.431 avg   -0.4   n   2004 lost   1182 win  0.41 avg  -0.65   n   1003 lost    595 win 0.407 avg  -1.07
+-1           n   4232 lost   2286 win  0.46 avg   0.37   n   4389 lost   2498 win 0.431 avg  -0.53   n   2121 lost   1225 win 0.422 avg  -0.67
+0            n   5727 lost   3057 win 0.466 avg   1.13   n   5821 lost   3364 win 0.422 avg   0.21   n   2928 lost   1694 win 0.421 avg   0.12
+1            n   4504 lost   2350 win 0.478 avg   0.65   n   4988 lost   2701 win 0.459 avg   0.48   n   2638 lost   1499 win 0.432 avg   0.06
+2            n   2693 lost   1316 win 0.511 avg   2.94   n   3154 lost   1624 win 0.485 avg   1.28   n   1512 lost    849 win 0.438 avg   0.38
+3+           n   1557 lost    761 win 0.511 avg   2.36   n   1553 lost    899 win 0.421 avg   1.36   n    802 lost    467 win 0.418 avg   2.44
+
+ALL SIGNALS by other families that SIGNALLED the same side in the last 15 min
+                                     first18                            last18                            live10
+0            n    162 lost     89 win 0.451 avg   0.27   n    132 lost     72 win 0.455 avg   0.86   n     87 lost     49 win 0.437 avg   0.06
+1            n   1300 lost    690 win 0.469 avg   0.19   n    958 lost    557 win 0.419 avg   0.07   n    654 lost    374 win 0.428 avg   0.13
+2            n   4289 lost   2305 win 0.463 avg   0.03   n   3648 lost   2046 win 0.439 avg   0.15   n   2243 lost   1242 win 0.446 avg   0.17
+3            n   5805 lost   3163 win 0.455 avg   0.17   n   6345 lost   3485 win 0.451 avg   0.35   n   3201 lost   1751 win 0.453 avg   0.04
+4+           n   9763 lost   5011 win 0.487 avg    2.0   n  11775 lost   6595 win  0.44 avg   0.36   n   5258 lost   3142 win 0.402 avg   0.06
+
+ALL SIGNALS by NET families signalling in the last 15 min
+                                     first18                            last18                            live10
+<=-3         n   1335 lost    764 win 0.428 avg  -0.96   n   1322 lost    736 win 0.443 avg   0.02   n    628 lost    341 win 0.457 avg    0.4
+-2           n   2023 lost   1121 win 0.446 avg   0.19   n   2330 lost   1357 win 0.418 avg  -0.08   n   1151 lost    691 win   0.4 avg  -1.15
+-1           n   3150 lost   1652 win 0.476 avg    0.4   n   4058 lost   2250 win 0.446 avg  -0.04   n   2172 lost   1222 win 0.437 avg  -0.27
+0            n   5407 lost   2831 win 0.476 avg   1.03   n   5381 lost   2857 win 0.469 avg   0.58   n   2847 lost   1548 win 0.456 avg   0.05
+1            n   4278 lost   2284 win 0.466 avg   1.86   n   4818 lost   2710 win 0.438 avg   0.35   n   2450 lost   1445 win  0.41 avg  -0.11
+2            n   3121 lost   1544 win 0.505 avg   2.02   n   2855 lost   1626 win  0.43 avg  -0.03   n   1245 lost    773 win 0.379 avg   -0.8
+3+           n   2005 lost   1062 win  0.47 avg   0.35   n   2094 lost   1219 win 0.418 avg   1.36   n    950 lost    538 win 0.434 avg   3.92
+
+NON-CONTROL SIGNALS by net families holding
+                                     first18                            last18                            live10
+<=-3         n   1337 lost    694 win 0.481 avg   1.67   n   1235 lost    703 win 0.431 avg  -0.06   n    471 lost    258 win 0.452 avg   0.81
+-2           n   1530 lost    918 win   0.4 avg  -0.24   n   1501 lost    842 win 0.439 avg  -0.62   n    718 lost    392 win 0.454 avg  -0.32
+-1           n   2045 lost   1143 win 0.441 avg   0.59   n   2432 lost   1399 win 0.425 avg   0.17   n   1364 lost    808 win 0.408 avg  -0.37
+0            n   2988 lost   1536 win 0.486 avg   1.25   n   3400 lost   1932 win 0.432 avg    0.6   n   1966 lost   1139 win 0.421 avg   0.36
+1            n   3068 lost   1546 win 0.496 avg   2.14   n   3468 lost   1972 win 0.431 avg    0.6   n   1782 lost   1110 win 0.377 avg  -0.73
+2            n   2249 lost   1112 win 0.506 avg   2.69   n   2941 lost   1640 win 0.442 avg    0.8   n   1368 lost    825 win 0.397 avg  -0.37
+3+           n   2378 lost   1306 win 0.451 avg    1.0   n   2363 lost   1352 win 0.428 avg   0.91   n   1101 lost    632 win 0.426 avg   2.48
+
+OTHER BOOKS' SIGNALS: one of today's four holds the same side on paper
+                                     first18                            last18                            live10
+no           n  14887 lost   8087 win 0.457 avg   0.66   n  16685 lost   9511 win  0.43 avg   -0.1   n   8949 lost   5080 win 0.432 avg  -0.19
+yes          n   6225 lost   3074 win 0.506 avg   1.62   n   5975 lost   3156 win 0.472 avg   1.36   n   2401 lost   1437 win 0.401 avg   0.97
+
+OTHER BOOKS' SIGNALS: one of today's four holds the OPPOSITE side on paper
+                                     first18                            last18                            live10
+no           n  17329 lost   9014 win  0.48 avg   1.15   n  19527 lost  10915 win 0.441 avg   0.41   n  10206 lost   5918 win  0.42 avg   0.08
+yes          n   3783 lost   2147 win 0.432 avg  -0.02   n   3133 lost   1752 win 0.441 avg  -0.52   n   1144 lost    599 win 0.476 avg  -0.16
+
+ALL SIGNALS by net FINE families holding
+                                     first18                            last18                            live10
+<=-3         n   4762 lost   2562 win 0.462 avg   0.35   n   4364 lost   2422 win 0.445 avg  -0.49   n   1945 lost   1058 win 0.456 avg  -0.28
+-2           n   1394 lost    726 win 0.479 avg   1.13   n   1598 lost    853 win 0.466 avg   0.21   n    828 lost    484 win 0.415 avg   -0.7
+-1           n   1725 lost    942 win 0.454 avg   0.75   n   2050 lost   1118 win 0.455 avg   0.15   n   1190 lost    679 win 0.429 avg  -0.76
+0            n   2054 lost   1080 win 0.474 avg    1.0   n   2065 lost   1136 win  0.45 avg   0.63   n   1133 lost    582 win 0.486 avg   1.36
+1            n   1910 lost   1074 win 0.438 avg   0.16   n   2409 lost   1371 win 0.431 avg  -0.15   n   1316 lost    768 win 0.416 avg   -0.2
+2            n   1923 lost    947 win 0.508 avg   1.76   n   2191 lost   1242 win 0.433 avg   0.12   n   1260 lost    766 win 0.392 avg  -0.59
+3+           n   7551 lost   3927 win  0.48 avg    1.4   n   8181 lost   4613 win 0.436 avg   0.91   n   3771 lost   2221 win 0.411 avg   0.64
+5+           n   4013 lost   2120 win 0.472 avg   1.37   n   4176 lost   2327 win 0.443 avg   1.28   n   1806 lost   1057 win 0.415 avg   1.76
+
+signals of the Fade family by net families holding
+                                     first18                            last18                            live10
+<=0          n    950 lost    492 win 0.482 avg  -0.35   n    839 lost    425 win 0.493 avg   0.21   n    386 lost    182 win 0.528 avg   1.05
+1            n    221 lost    129 win 0.416 avg  -0.32   n    179 lost     75 win 0.581 avg   1.19   n     96 lost     43 win 0.552 avg   0.23
+2+           n    460 lost    240 win 0.478 avg  -0.41   n    415 lost    197 win 0.525 avg   0.35   n    179 lost     92 win 0.486 avg   0.14
+
+signals of the Forecast family by net families holding
+                                     first18                            last18                            live10
+<=0          n    626 lost    319 win  0.49 avg   -0.1   n   1428 lost    699 win 0.511 avg   0.31   n    863 lost    415 win 0.519 avg    0.5
+1            n    243 lost    110 win 0.547 avg   0.33   n    432 lost    199 win 0.539 avg   0.23   n    271 lost    130 win  0.52 avg   0.02
+2+           n    516 lost    261 win 0.494 avg    0.2   n    803 lost    416 win 0.482 avg   0.07   n    437 lost    228 win 0.478 avg   0.22
+
+signals of the Leader family by net families holding
+                                     first18                            last18                            live10
+<=0          n    812 lost    390 win  0.52 avg   4.43   n    802 lost    395 win 0.507 avg   0.93   n    456 lost    230 win 0.496 avg   0.06
+1            n    354 lost    150 win 0.576 avg   6.97   n    484 lost    267 win 0.448 avg   2.05   n    194 lost     95 win  0.51 avg   0.39
+2+           n    534 lost    190 win 0.644 avg   9.72   n    685 lost    367 win 0.464 avg   3.76   n    306 lost    139 win 0.546 avg   9.62
+
+signals of the Opening range family by net families holding
+                                     first18                            last18                            live10
+<=0          n     11 lost      4 win 0.636 avg   1.39   n     16 lost      9 win 0.438 avg   21.0   n     16 lost      9 win 0.438 avg   21.0
+1            n     24 lost      9 win 0.625 avg   1.89   n      9 lost      0 win   1.0 avg  13.47   n      0 lost      0 win  None avg   None
+2+           n     34 lost      8 win 0.765 avg   8.57   n     36 lost      8 win 0.778 avg   5.33   n     16 lost      4 win  0.75 avg   0.88
+
+signals of the Pullback family by net families holding
+                                     first18                            last18                            live10
+<=0          n    194 lost     96 win 0.505 avg   2.61   n    125 lost     67 win 0.464 avg   1.04   n     42 lost     29 win  0.31 avg  -2.52
+1            n     70 lost     43 win 0.386 avg   -1.4   n     82 lost     49 win 0.402 avg   0.11   n     34 lost     26 win 0.235 avg  -6.14
+2+           n    104 lost     57 win 0.452 avg   0.59   n    125 lost     56 win 0.552 avg   4.15   n     54 lost     28 win 0.481 avg   2.74
+
+signals of the control family by net families holding
+                                     first18                            last18                            live10
+<=0          n   3318 lost   1752 win 0.472 avg  -0.27   n   3228 lost   1733 win 0.463 avg  -0.23   n   1598 lost    838 win 0.476 avg  -0.16
+1            n    784 lost    398 win 0.492 avg   0.11   n    742 lost    386 win  0.48 avg  -0.12   n    381 lost    198 win  0.48 avg  -0.22
+2+           n   1622 lost    853 win 0.474 avg  -0.07   n   1548 lost    796 win 0.486 avg    0.0   n    694 lost    358 win 0.484 avg  -0.03
+
+signals of the other family by net families holding
+                                     first18                            last18                            live10
+<=0          n   4112 lost   2396 win 0.417 avg   0.02   n   4195 lost   2589 win 0.383 avg  -0.23   n   2188 lost   1356 win  0.38 avg  -0.25
+1            n   1543 lost    800 win 0.482 avg   2.12   n   1569 lost    941 win   0.4 avg   0.21   n    839 lost    553 win 0.341 avg  -0.47
+2+           n   2065 lost   1180 win 0.429 avg   0.64   n   2058 lost   1224 win 0.405 avg   0.18   n    914 lost    578 win 0.368 avg  -0.45
+
+signals of the t28 family by net families holding
+                                     first18                            last18                            live10
+<=0          n   1195 lost    594 win 0.503 avg   2.52   n   1163 lost    692 win 0.405 avg   0.52   n    568 lost    376 win 0.338 avg  -0.34
+1            n    613 lost    305 win 0.502 avg   1.42   n    713 lost    441 win 0.381 avg   0.43   n    348 lost    263 win 0.244 avg  -2.29
+2+           n    914 lost    482 win 0.473 avg   1.79   n   1182 lost    724 win 0.387 avg   0.54   n    563 lost    388 win 0.311 avg  -1.04
+
+THE FOUR'S OWN ACCOUNT TRADES by net families holding   (lost/trades, average result %)
+<=-3         first18:   7/ 12 avg   6.54   last18:   1/  5 avg   3.61   live10:   0/  0 avg   None
+-2           first18:   5/  8 avg  -0.95   last18:   4/  7 avg  -1.36   live10:   0/  1 avg    9.3
+-1           first18:   6/ 12 avg   0.84   last18:  10/ 18 avg   1.39   live10:   8/ 13 avg  -1.75
+0            first18:  20/ 37 avg   1.07   last18:  10/ 28 avg   6.55   live10:   7/ 18 avg   6.44
+1            first18:  10/ 28 avg   8.33   last18:  16/ 36 avg    5.2   live10:   9/ 16 avg  -1.56
+2            first18:   6/ 14 avg  11.56   last18:   6/ 20 avg  12.43   live10:   4/ 10 avg  11.49
+3+           first18:   8/ 16 avg   1.19   last18:   6/ 16 avg   1.97   live10:   3/  7 avg   2.35
+
+THE FOUR'S OWN ACCOUNT TRADES by families holding the same side   (lost/trades, average result %)
+0            first18:  20/ 37 avg   1.94   last18:   7/ 19 avg   2.29   live10:   3/ 10 avg   4.36
+1            first18:  20/ 38 avg   3.03   last18:  20/ 47 avg   6.22   live10:  11/ 24 avg    5.3
+2            first18:  10/ 30 avg  11.28   last18:  18/ 39 avg   4.77   live10:  12/ 19 avg   -2.8
+3            first18:   6/ 11 avg   3.33   last18:   5/ 19 avg    8.4   live10:   3/  9 avg   8.75
+4+           first18:   6/ 11 avg   -2.5   last18:   3/  6 avg   0.43   live10:   2/  3 avg   4.27
+
+THE FOUR'S OWN ACCOUNT TRADES by families holding the opposite side   (lost/trades, average result %)
+0            first18:  21/ 51 avg   6.26   last18:  14/ 45 avg   6.77   live10:   6/ 20 avg   6.01
+1            first18:  22/ 42 avg   2.14   last18:  26/ 56 avg    6.2   live10:  18/ 34 avg   3.95
+2            first18:  11/ 19 avg   1.41   last18:  10/ 21 avg   0.67   live10:   6/ 10 avg  -3.55
+3            first18:   6/ 11 avg   8.07   last18:   2/  6 avg   3.28   live10:   1/  1 avg -10.08
+4+           first18:   2/  4 avg   2.34   last18:   1/  2 avg  -0.67   live10:   0/  0 avg   None
+
+THE FOUR'S OWN ACCOUNT TRADES by net books holding   (lost/trades, average result %)
+<=-20        first18:   4/  4 avg  -4.72   last18:   1/  2 avg  -0.67   live10:   0/  0 avg   None
+-19..-5      first18:   9/ 14 avg   3.56   last18:   5/ 10 avg   3.95   live10:   4/  4 avg  -5.32
+-4..-1       first18:  11/ 23 avg   5.31   last18:  11/ 25 avg   1.95   live10:   4/ 11 avg   2.08
+0            first18:   6/ 12 avg  -0.52   last18:   3/  7 avg   4.39   live10:   1/  2 avg  -6.15
+1..4         first18:  17/ 41 avg   7.48   last18:  21/ 47 avg   5.02   live10:  14/ 30 avg   4.77
+5..19        first18:  12/ 24 avg   0.26   last18:   8/ 26 avg   7.28   live10:   4/ 10 avg   2.13
+20..39       first18:   2/  8 avg  10.22   last18:   4/ 12 avg  11.56   live10:   4/  8 avg   6.92
+40+          first18:   1/  1 avg  -7.11   last18:   0/  1 avg   2.44   live10:   0/  0 avg   None
+
+THE FOUR'S OWN ACCOUNT TRADES by net families signalling in the last 5 min   (lost/trades, average result %)
+<=-3         first18:   1/  2 avg   -6.9   last18:   0/  1 avg  30.07   live10:   0/  1 avg  30.07
+-2           first18:   5/  8 avg   -3.8   last18:   6/ 11 avg  -0.45   live10:   4/  6 avg   -7.1
+-1           first18:  13/ 24 avg   5.19   last18:  14/ 24 avg   0.41   live10:   5/ 10 avg  -1.17
+0            first18:  20/ 42 avg   3.36   last18:  15/ 40 avg   7.74   live10:   8/ 18 avg   9.49
+1            first18:  13/ 27 avg   6.61   last18:   8/ 27 avg   8.23   live10:   7/ 18 avg   3.72
+2            first18:  10/ 17 avg   3.89   last18:   7/ 20 avg   5.16   live10:   4/  7 avg  -0.12
+3+           first18:   0/  7 avg   9.72   last18:   3/  7 avg   2.05   live10:   3/  5 avg  -0.76
+
+THE FOUR'S OWN ACCOUNT TRADES by net families signalling in the last 15 min   (lost/trades, average result %)
+<=-3         first18:   0/  0 avg   None   last18:   0/  2 avg  16.57   live10:   0/  2 avg  16.57
+-2           first18:   5/ 10 avg   6.89   last18:   7/ 12 avg   8.36   live10:   4/  6 avg    0.3
+-1           first18:  10/ 16 avg   2.88   last18:   9/ 15 avg  -3.36   live10:   5/  8 avg  -2.63
+0            first18:  24/ 43 avg   -1.0   last18:   7/ 36 avg   7.71   live10:   4/ 20 avg   5.75
+1            first18:  12/ 31 avg    8.1   last18:  19/ 39 avg   4.22   live10:  11/ 19 avg   3.22
+2            first18:   9/ 22 avg   9.68   last18:   7/ 19 avg   9.26   live10:   4/  7 avg   7.28
+3+           first18:   2/  5 avg  -0.37   last18:   4/  7 avg  -2.46   live10:   3/  3 avg -10.66
+
+THE FOUR'S OWN ACCOUNT TRADES by another of the four holds the opposite side on paper   (lost/trades, average result %)
+no           first18:  60/125 avg   4.33   last18:  52/128 avg   5.35   live10:  31/ 65 avg   3.21
+yes          first18:   2/  2 avg  -3.64   last18:   1/  2 avg  -0.67   live10:   0/  0 avg   None
+veto if net families <= -1           | first18: losers  18 winners  14 sum%    80.9 | last18: losers  15 winners  15 sum%    33.6 | live10: losers   8 winners   6 sum%   -13.5
+veto if net families <= -2           | first18: losers  12 winners   8 sum%    70.8 | last18: losers   5 winners   7 sum%     8.6 | live10: losers   0 winners   1 sum%     9.3
+veto if net families <= 0            | first18: losers  38 winners  31 sum%   120.5 | last18: losers  25 winners  33 sum%   216.9 | live10: losers  15 winners  17 sum%   102.5
+veto if no family agrees             | first18: losers  20 winners  17 sum%    71.8 | last18: losers   7 winners  12 sum%    43.5 | live10: losers   3 winners   7 sum%    43.6
+veto if opp families >= 2            | first18: losers  19 winners  15 sum%   125.0 | last18: losers  13 winners  16 sum%    32.5 | live10: losers   7 winners   4 sum%   -45.5
+veto if net books <= -5              | first18: losers  13 winners   5 sum%    30.9 | last18: losers   6 winners   6 sum%    38.2 | live10: losers   4 winners   0 sum%   -21.3
+veto if net books <= -20             | first18: losers   4 winners   0 sum%   -18.9 | last18: losers   1 winners   1 sum%    -1.3 | live10: losers   0 winners   0 sum%     0.0
+veto if net books <= 0               | first18: losers  30 winners  23 sum%   146.7 | last18: losers  20 winners  24 sum%   117.6 | live10: losers   9 winners   8 sum%   -10.7
+veto if net recent fam 5m <= -1      | first18: losers  19 winners  15 sum%    80.4 | last18: losers  20 winners  16 sum%    35.0 | live10: losers   9 winners   8 sum%   -24.2
+veto if net recent fam 15m <= -1     | first18: losers  15 winners  11 sum%   115.0 | last18: losers  16 winners  13 sum%    83.1 | live10: losers   9 winners   7 sum%    13.9
+veto if net fine families <= -2      | first18: losers  16 winners   9 sum%    65.8 | last18: losers   8 winners   9 sum%    37.3 | live10: losers   2 winners   1 sum%    -4.5
+A_same_K1                                    all36            Rs 18,084  2481 L1344 fall  -98.8 | live     Rs 65,953  703 L380 | last18        Rs 88,716 | costs        Rs 7,197 | days +13 -23 | H1       Rs 27,824 L654/1184 | added 2421 L1319 avg -0.02 | four missed 158
+A_net_K1                                     all36         Rs 14,45,523  2064 L1082 fall  -87.5 | live     Rs 53,785  597 L307 | last18      Rs 3,20,906 | costs        Rs 2,415 | days +10 -26 | H1     Rs 4,31,903 L503/944 | added 1914 L1018 avg 0.02 | four missed 130
+A_clean_K1                                   all36         Rs 10,17,771  1644 L 879 fall  -95.0 | live   Rs 1,65,471  505 L260 | last18     Rs 10,17,849 | costs        Rs 2,941 | days +12 -24 | H1       Rs 99,295 L415/761 | added 1475 L803 avg -0.05 | four missed 114
+A_same_K2                                    all36          Rs 5,19,247  1805 L 967 fall  -95.3 | live     Rs 33,304  491 L270 | last18        Rs 68,690 | costs        Rs 2,426 | days +12 -24 | H1     Rs 7,96,176 L445/828 | added 1629 L892 avg -0.06 | four missed 99
+A_net_K2                                     all36       Rs 1,05,21,078  1475 L 774 fall  -91.2 | live     Rs 79,964  415 L225 | last18     Rs 17,16,947 | costs        Rs 2,911 | days +14 -22 | H1     Rs 6,05,440 L374/704 | added 1281 L690 avg 0.05 | four missed 80
+A_clean_K2                                   all36         Rs 22,14,353  1222 L 657 fall  -96.5 | live     Rs 69,356  363 L196 | last18     Rs 12,97,586 | costs        Rs 3,987 | days +13 -23 | H1     Rs 1,72,625 L315/564 | added 1026 L569 avg -0.06 | four missed 78
+A_same_K3                                    all36       Rs 3,23,14,031  1106 L 556 fall  -89.6 | live     Rs 90,699  287 L140 | last18     Rs 36,05,655 | costs        Rs 4,432 | days +15 -21 | H1     Rs 8,75,168 L289/550 | added 894 L464 avg -0.15 | four missed 55
+A_net_K3                                     all36       Rs 1,39,56,925   895 L 469 fall  -92.6 | live   Rs 2,88,474  232 L112 | last18     Rs 53,01,193 | costs        Rs 9,719 | days +14 -22 | H1     Rs 2,61,678 L245/453 | added 670 L367 avg -0.4 | four missed 41
+A_clean_K3                                   all36       Rs 3,39,11,405   825 L 431 fall  -91.0 | live   Rs 3,13,155  218 L107 | last18     Rs 87,88,141 | costs       Rs 20,035 | days +15 -21 | H1     Rs 3,79,851 L224/412 | added 599 L330 avg -0.38 | four missed 39
+A_same_K4                                    all36       Rs 3,00,37,591   574 L 287 fall  -93.7 | live   Rs 2,75,786  129 L 60 | last18     Rs 50,49,178 | costs     Rs 1,30,942 | days +13 -23 | H1     Rs 5,85,301 L160/295 | added 325 L175 avg -0.57 | four missed 17
+A_net_K4                                     all36       Rs 3,70,81,096   491 L 243 fall  -93.7 | live   Rs 2,68,756  111 L 52 | last18     Rs 53,44,314 | costs     Rs 3,67,045 | days +14 -21 | H1     Rs 6,77,412 L135/253 | added 242 L132 avg -0.74 | four missed 15
+A_clean_K4                                   all36       Rs 4,93,19,741   483 L 239 fall  -93.4 | live   Rs 3,21,744  110 L 51 | last18     Rs 68,61,463 | costs     Rs 5,18,007 | days +15 -20 | H1     Rs 7,01,186 L133/249 | added 233 L128 avg -0.75 | four missed 14
+A_same_K5                                    all36      Rs 35,08,27,527   327 L 153 fall  -66.6 | live   Rs 2,50,911   81 L 41 | last18   Rs 1,29,05,735 | costs  Rs 1,14,85,518 | days +16 -13 | H1    Rs 26,46,639 L82/161 | added 73 L41 avg -0.13 | four missed 3
+A_net_K5                                     all36      Rs 41,63,43,531   316 L 146 fall  -62.0 | live   Rs 2,72,653   78 L 39 | last18   Rs 1,42,10,223 | costs  Rs 1,21,61,009 | days +16 -14 | H1    Rs 28,45,055 L79/156 | added 62 L34 avg 0.05 | four missed 3
+A_clean_K5                                   all36      Rs 41,63,43,531   316 L 146 fall  -62.0 | live   Rs 2,72,653   78 L 39 | last18   Rs 1,42,10,223 | costs  Rs 1,21,61,009 | days +16 -14 | H1    Rs 28,45,055 L79/156 | added 62 L34 avg 0.05 | four missed 3
+A_same_fine_K1                               all36            Rs 18,012  2525 L1380 fall  -99.2 | live     Rs 35,091  666 L371 | last18        Rs 21,860 | costs        Rs 2,621 | days +12 -24 | H1       Rs 77,819 L647/1181 | added 2433 L1339 avg -0.04 | four missed 173
+A_net_fine_K1                                all36            Rs 20,122  2069 L1106 fall  -99.1 | live     Rs 17,619  556 L303 | last18        Rs 17,609 | costs        Rs 2,678 | days +11 -25 | H1     Rs 1,86,535 L514/967 | added 1947 L1048 avg -0.08 | four missed 150
+A_clean_fine_K1                              all36       Rs 1,86,67,191  1182 L 605 fall  -85.4 | live   Rs 2,77,707  366 L182 | last18     Rs 18,52,484 | costs        Rs 2,832 | days +17 -19 | H1     Rs 9,77,867 L283/545 | added 991 L519 avg 0.15 | four missed 85
+A_same_fine_K2                               all36             Rs 2,562  1437 L 806 fall  -98.4 | live      Rs 9,461  413 L229 | last18         Rs 4,778 | costs        Rs 2,034 | days +11 -25 | H1       Rs 10,609 L576/1034 | added 2050 L1148 avg -0.25 | four missed 148
+A_net_fine_K2                                all36         Rs 15,11,670  1677 L 888 fall  -90.4 | live     Rs 33,248  454 L246 | last18      Rs 2,73,501 | costs        Rs 2,274 | days +15 -21 | H1     Rs 5,56,781 L434/805 | added 1520 L816 avg 0.13 | four missed 119
+A_clean_fine_K2                              all36         Rs 24,49,568  1007 L 536 fall  -82.9 | live   Rs 1,51,997  297 L153 | last18      Rs 9,50,733 | costs        Rs 3,625 | days +16 -20 | H1     Rs 2,55,217 L257/472 | added 803 L440 avg 0.12 | four missed 70
+A_same_fine_K3                               all36          Rs 1,12,467  1862 L 999 fall  -96.3 | live      Rs 9,562  451 L250 | last18      Rs 1,02,265 | costs        Rs 2,769 | days +12 -24 | H1     Rs 1,16,052 L493/905 | added 1716 L932 avg -0.05 | four missed 130
+A_net_fine_K3                                all36          Rs 1,40,251  1386 L 757 fall  -90.1 | live     Rs 89,746  372 L195 | last18      Rs 1,40,271 | costs        Rs 2,836 | days +11 -25 | H1     Rs 1,02,818 L368/660 | added 1216 L675 avg -0.1 | four missed 110
+A_clean_fine_K3                              all36       Rs 2,13,54,698   875 L 466 fall  -82.3 | live   Rs 1,85,709  253 L132 | last18     Rs 20,43,185 | costs       Rs 12,618 | days +15 -21 | H1    Rs 10,12,763 L224/409 | added 660 L369 avg -0.03 | four missed 57
+A_same_fine_K4                               all36         Rs 12,19,147  1533 L 830 fall  -92.5 | live   Rs 1,61,539  365 L199 | last18      Rs 4,48,108 | costs        Rs 3,099 | days +13 -23 | H1     Rs 2,69,731 L429/789 | added 1360 L751 avg 0.03 | four missed 102
+A_net_fine_K4                                all36         Rs 22,01,057  1077 L 600 fall  -81.5 | live   Rs 2,56,552  275 L143 | last18      Rs 3,63,432 | costs        Rs 3,224 | days +16 -20 | H1     Rs 6,15,496 L304/537 | added 879 L511 avg -0.22 | four missed 77
+A_clean_fine_K4                              all36       Rs 2,62,86,265   769 L 414 fall  -76.0 | live   Rs 2,22,808  213 L112 | last18     Rs 16,63,669 | costs       Rs 17,364 | days +17 -19 | H1    Rs 15,17,000 L205/375 | added 544 L313 avg -0.17 | four missed 50
+A_same_fine_K5                               all36         Rs 15,88,757  1252 L 674 fall  -91.5 | live     Rs 51,572  296 L166 | last18      Rs 2,25,470 | costs        Rs 4,323 | days +11 -25 | H1     Rs 7,13,272 L344/642 | added 1058 L590 avg -0.28 | four missed 72
+A_net_fine_K5                                all36         Rs 43,67,076   854 L 458 fall  -86.5 | live     Rs 74,689  220 L125 | last18      Rs 6,78,052 | costs        Rs 8,304 | days +12 -24 | H1     Rs 6,33,911 L223/417 | added 638 L364 avg -0.46 | four missed 50
+A_clean_fine_K5                              all36       Rs 5,18,39,532   677 L 348 fall  -83.7 | live   Rs 1,44,710  178 L 96 | last18     Rs 37,26,899 | costs       Rs 62,962 | days +18 -18 | H1    Rs 13,61,472 L170/328 | added 446 L245 avg -0.11 | four missed 32
+A_net_fine_K6                                all36       Rs 1,64,30,023   652 L 341 fall  -90.2 | live   Rs 1,07,443  165 L 87 | last18     Rs 28,16,782 | costs       Rs 30,824 | days +11 -25 | H1     Rs 5,70,246 L183/342 | added 417 L236 avg -0.44 | four missed 30
+A_net_fine_K8                                all36      Rs 10,65,07,783   392 L 183 fall  -90.3 | live   Rs 2,59,351   85 L 40 | last18   Rs 1,06,90,623 | costs    Rs 47,20,857 | days +17 -16 | H1     Rs 9,71,375 L108/209 | added 140 L70 avg -0.01 | four missed 7
+B_netbooks_N1                                all36          Rs 4,33,125  2214 L1149 fall  -97.8 | live     Rs 21,015  625 L337 | last18        Rs 42,088 | costs        Rs 3,403 | days +13 -23 | H1    Rs 10,97,727 L551/1063 | added 2108 L1098 avg 0.15 | four missed 167
+B_netbooks_N3                                all36          Rs 1,26,657  1756 L 960 fall  -97.7 | live     Rs 17,768  351 L199 | last18      Rs 1,49,751 | costs        Rs 3,201 | days +11 -25 | H1       Rs 83,828 L488/863 | added 1601 L890 avg -0.09 | four missed 122
+B_netbooks_N5                                all36         Rs 20,14,182  1450 L 790 fall  -88.7 | live     Rs 87,624  366 L208 | last18      Rs 2,98,835 | costs        Rs 2,714 | days +13 -23 | H1     Rs 6,60,327 L386/709 | added 1269 L706 avg 0.08 | four missed 97
+B_netbooks_N10                               all36       Rs 3,52,12,888   969 L 504 fall  -83.4 | live   Rs 1,66,177  233 L124 | last18     Rs 10,88,748 | costs        Rs 7,662 | days +14 -22 | H1    Rs 31,65,268 L259/507 | added 749 L404 avg 0.11 | four missed 44
+B_netbooks_N15                               all36       Rs 9,58,00,584   765 L 383 fall  -79.2 | live   Rs 1,94,429  180 L 94 | last18     Rs 40,73,876 | costs       Rs 46,878 | days +12 -24 | H1    Rs 22,87,264 L213/421 | added 534 L280 avg 0.14 | four missed 35
+B_netbooks_N20                               all36       Rs 5,05,85,756   663 L 334 fall  -79.1 | live   Rs 1,55,409  152 L 78 | last18     Rs 28,95,299 | costs       Rs 78,947 | days +14 -22 | H1    Rs 17,06,911 L190/373 | added 424 L226 avg 0.01 | four missed 23
+B_netbooks_N30                               all36      Rs 32,67,23,886   483 L 225 fall  -76.8 | live   Rs 2,48,460  109 L 54 | last18   Rs 1,10,21,892 | costs    Rs 66,80,409 | days +16 -15 | H1    Rs 28,63,207 L129/266 | added 234 L114 avg 0.48 | four missed 10
+B_netbooks_N40                               all36      Rs 37,37,49,091   323 L 148 fall  -72.7 | live   Rs 3,09,999   81 L 39 | last18   Rs 1,24,42,896 | costs  Rs 1,34,20,036 | days +17 -10 | H1    Rs 29,38,779 L79/164 | added 67 L34 avg 0.36 | four missed 3
+B_netbooks_N50                               all36      Rs 40,17,96,744   279 L 126 fall  -67.5 | live   Rs 2,47,316   69 L 34 | last18   Rs 1,26,08,587 | costs  Rs 1,45,95,975 | days +17 -7 | H1    Rs 30,90,941 L67/138 | added 22 L11 avg 1.21 | four missed 0
+C_four_same                                  all36    Rs 2,46,41,22,719   613 L 289 fall  -62.4 | live   Rs 3,77,865  110 L 57 | last18   Rs 1,45,36,715 | costs    Rs 94,36,104 | days +17 -16 | H1  Rs 1,64,29,856 L171/362 | added 371 L181 avg 0.78 | four missed 18
+C_leader_same                                all36    Rs 1,06,90,90,822   420 L 198 fall  -67.1 | live   Rs 4,54,000   93 L 47 | last18     Rs 66,51,955 | costs  Rs 1,48,44,638 | days +17 -14 | H1  Rs 1,56,28,627 L103/226 | added 168 L84 avg 1.3 | four missed 8
+C_four_same_noopp                            all36    Rs 1,97,66,79,017   602 L 287 fall  -62.4 | live   Rs 3,77,865  110 L 57 | last18   Rs 1,25,33,255 | costs    Rs 91,78,835 | days +16 -17 | H1  Rs 1,53,23,520 L167/354 | added 359 L178 avg 0.76 | four missed 18
+C_four_same_and_net_K1                       all36    Rs 1,59,73,49,887   588 L 270 fall  -68.6 | live   Rs 3,45,434  111 L 56 | last18     Rs 87,49,865 | costs    Rs 88,32,796 | days +17 -16 | H1  Rs 1,77,20,629 L155/342 | added 344 L160 avg 0.7 | four missed 16
+C_four_same_and_net_K2                       all36      Rs 47,75,58,250   554 L 263 fall  -73.3 | live   Rs 2,03,035  106 L 55 | last18     Rs 56,10,609 | costs    Rs 59,88,510 | days +14 -19 | H1    Rs 82,56,231 L150/318 | added 309 L153 avg 0.32 | four missed 16
+C_four_same_and_net_K3                       all36      Rs 26,45,86,325   463 L 224 fall  -71.8 | live   Rs 2,92,566   94 L 45 | last18   Rs 1,15,03,590 | costs    Rs 58,46,747 | days +10 -21 | H1    Rs 22,32,050 L132/263 | added 211 L109 avg 0.17 | four missed 8
+D_recent1m_K1                                all36             Rs 2,159  1413 L 775 fall  -99.6 | live     Rs 22,764  651 L350 | last18        Rs 17,593 | costs        Rs 2,104 | days +9 -27 | H1       Rs 10,563 L568/1028 | added 2209 L1212 avg -0.22 | four missed 153
+D_recentnet1m_K1                             all36          Rs 1,38,396  1916 L1042 fall  -97.4 | live   Rs 1,15,171  521 L277 | last18      Rs 1,12,454 | costs        Rs 2,723 | days +14 -22 | H1     Rs 1,27,950 L495/910 | added 1768 L977 avg -0.09 | four missed 128
+D_recent1m_K2                                all36          Rs 2,92,091  1308 L 679 fall  -97.6 | live   Rs 1,32,468  356 L173 | last18      Rs 6,18,872 | costs        Rs 2,494 | days +13 -23 | H1       Rs 50,373 L321/603 | added 1125 L594 avg 0.03 | four missed 86
+D_recentnet1m_K2                             all36         Rs 35,89,753   878 L 447 fall  -95.7 | live   Rs 3,92,653  250 L114 | last18     Rs 27,55,497 | costs        Rs 9,579 | days +15 -21 | H1     Rs 1,29,533 L221/414 | added 651 L347 avg -0.19 | four missed 41
+D_recent1m_K3                                all36       Rs 5,82,37,181   568 L 287 fall  -83.7 | live     Rs 78,917  164 L 87 | last18     Rs 29,81,889 | costs     Rs 2,09,914 | days +14 -22 | H1    Rs 18,96,861 L131/256 | added 332 L185 avg -0.29 | four missed 27
+D_recentnet1m_K3                             all36      Rs 13,28,11,306   419 L 200 fall  -71.1 | live   Rs 2,26,276  125 L 61 | last18     Rs 45,95,140 | costs    Rs 58,70,446 | days +18 -17 | H1    Rs 28,21,798 L93/193 | added 171 L91 avg -0.28 | four missed 12
+D_recent1m_K4                                all36       Rs 8,25,71,242   336 L 158 fall  -74.7 | live   Rs 1,52,601   93 L 46 | last18     Rs 46,77,577 | costs    Rs 70,27,820 | days +11 -20 | H1    Rs 17,18,238 L80/158 | added 86 L47 avg -0.67 | four missed 9
+D_recentnet1m_K4                             all36      Rs 14,90,20,804   284 L 132 fall  -71.6 | live   Rs 1,41,272   73 L 38 | last18     Rs 55,49,243 | costs  Rs 1,16,96,579 | days +12 -9 | H1    Rs 26,07,854 L69/140 | added 31 L19 avg -1.96 | four missed 4
+D_recentfine1m_K3                            all36       Rs 1,70,21,325   648 L 327 fall  -82.4 | live   Rs 1,66,648  177 L 88 | last18     Rs 18,78,348 | costs       Rs 32,421 | days +14 -22 | H1     Rs 8,78,596 L157/309 | added 429 L234 avg -0.35 | four missed 45
+D_recentfine1m_K5                            all36       Rs 9,87,66,775   355 L 165 fall  -72.3 | live     Rs 94,927  102 L 52 | last18     Rs 40,30,251 | costs    Rs 69,68,158 | days +17 -14 | H1    Rs 23,90,370 L80/164 | added 104 L53 avg 0.06 | four missed 8
+D_recentfine1m_K7                            all36      Rs 26,25,05,301   272 L 125 fall  -69.1 | live   Rs 1,93,909   69 L 35 | last18     Rs 78,21,289 | costs  Rs 1,43,83,003 | days +14 -8 | H1    Rs 32,65,992 L66/135 | added 17 L11 avg -1.33 | four missed 2
+D_recent5m_K1                                all36             Rs 2,919   955 L 533 fall  -99.4 | live     Rs 18,480  781 L424 | last18         Rs 6,293 | costs        Rs 2,483 | days +10 -26 | H1        Rs 3,618 L501/898 | added 2637 L1465 avg -0.24 | four missed 177
+D_recentnet5m_K1                             all36            Rs 43,489  2006 L1063 fall  -99.2 | live     Rs 10,619  554 L291 | last18        Rs 28,887 | costs        Rs 2,739 | days +18 -18 | H1     Rs 1,36,517 L509/965 | added 1868 L996 avg 0.01 | four missed 134
+D_recent5m_K2                                all36          Rs 4,32,872  2275 L1189 fall  -89.3 | live   Rs 1,46,394  617 L310 | last18      Rs 2,16,149 | costs        Rs 3,444 | days +15 -21 | H1     Rs 2,01,771 L580/1087 | added 2154 L1138 avg 0.04 | four missed 154
+D_recentnet5m_K2                             all36         Rs 25,66,787  1146 L 596 fall  -93.4 | live     Rs 30,008  317 L171 | last18      Rs 2,00,510 | costs        Rs 2,650 | days +13 -23 | H1    Rs 12,33,669 L268/512 | added 950 L506 avg -0.01 | four missed 73
+D_recent5m_K3                                all36          Rs 5,01,915  1532 L 805 fall  -95.4 | live     Rs 38,643  401 L206 | last18      Rs 3,04,373 | costs        Rs 4,071 | days +16 -20 | H1     Rs 1,64,451 L371/702 | added 1355 L731 avg -0.14 | four missed 103
+D_recentnet5m_K3                             all36       Rs 8,24,62,082   565 L 288 fall  -89.1 | live     Rs 58,078  156 L 83 | last18     Rs 24,20,169 | costs    Rs 31,28,630 | days +13 -23 | H1    Rs 33,56,251 L139/264 | added 324 L182 avg -0.35 | four missed 20
+D_recent5m_K4                                all36         Rs 10,18,399   788 L 412 fall  -93.8 | live     Rs 23,901  201 L110 | last18        Rs 85,859 | costs        Rs 4,508 | days +13 -23 | H1    Rs 11,91,520 L186/356 | added 573 L314 avg -0.28 | four missed 53
+D_recentnet5m_K4                             all36      Rs 33,52,30,482   350 L 166 fall  -69.3 | live   Rs 2,14,069   90 L 46 | last18     Rs 70,83,990 | costs  Rs 1,41,00,570 | days +13 -10 | H1    Rs 46,28,256 L79/165 | added 95 L52 avg 0.25 | four missed 3
+D_recentfine5m_K3                            all36          Rs 7,84,830  1288 L 666 fall  -87.7 | live     Rs 75,310  330 L173 | last18      Rs 6,51,558 | costs        Rs 2,607 | days +14 -22 | H1     Rs 1,24,716 L339/658 | added 1099 L580 avg -0.04 | four missed 86
+D_recentfine5m_K5                            all36         Rs 49,85,879   688 L 367 fall  -89.3 | live     Rs 76,529  175 L 97 | last18      Rs 4,16,989 | costs        Rs 6,998 | days +15 -21 | H1    Rs 11,31,619 L176/328 | added 460 L267 avg -0.34 | four missed 34
+D_recentfine5m_K7                            all36       Rs 7,28,32,790   423 L 211 fall  -78.7 | live   Rs 1,04,875  114 L 61 | last18     Rs 22,87,107 | costs    Rs 44,68,064 | days +11 -19 | H1    Rs 31,05,760 L104/205 | added 173 L100 avg -0.36 | four missed 8
+D_recent15m_K1                               all36             Rs 7,281  1288 L 700 fall  -99.4 | live     Rs 26,001  811 L440 | last18        Rs 27,603 | costs        Rs 2,542 | days +15 -21 | H1        Rs 4,424 L533/968 | added 2723 L1484 avg -0.16 | four missed 183
+D_recentnet15m_K1                            all36          Rs 5,19,617  1887 L1001 fall  -96.1 | live     Rs 21,811  507 L270 | last18      Rs 1,79,381 | costs        Rs 2,570 | days +15 -21 | H1     Rs 2,83,277 L485/911 | added 1726 L929 avg -0.02 | four missed 115
+D_recent15m_K2                               all36             Rs 2,822  1611 L 871 fall  -99.4 | live      Rs 9,777  603 L313 | last18        Rs 20,798 | costs        Rs 2,659 | days +11 -25 | H1        Rs 8,412 L577/1073 | added 2672 L1448 avg -0.18 | four missed 170
+D_recentnet15m_K2                            all36         Rs 70,07,165  1145 L 602 fall  -95.5 | live     Rs 47,113  275 L159 | last18      Rs 4,47,708 | costs        Rs 5,286 | days +12 -24 | H1    Rs 15,41,720 L304/582 | added 946 L514 avg -0.09 | four missed 73
+D_recent15m_K3                               all36            Rs 32,628  2232 L1214 fall  -98.7 | live     Rs 68,729  626 L332 | last18        Rs 75,687 | costs        Rs 2,607 | days +12 -24 | H1       Rs 24,925 L545/978 | added 2111 L1161 avg -0.07 | four missed 160
+D_recentnet15m_K3                            all36       Rs 5,12,56,225   601 L 311 fall  -83.9 | live   Rs 1,81,276  149 L 74 | last18     Rs 39,26,882 | costs     Rs 1,31,894 | days +11 -23 | H1    Rs 12,61,339 L159/294 | added 365 L204 avg -0.01 | four missed 27
+D_recent15m_K4                               all36          Rs 6,15,292  1452 L 784 fall  -98.2 | live      Rs 8,964  313 L181 | last18        Rs 53,398 | costs        Rs 3,572 | days +11 -25 | H1    Rs 11,62,091 L349/675 | added 1279 L710 avg -0.09 | four missed 104
+D_recentnet15m_K4                            all36    Rs 1,01,92,75,584   329 L 156 fall  -66.7 | live   Rs 7,79,952   83 L 37 | last18   Rs 2,60,35,592 | costs  Rs 1,39,66,785 | days +15 -12 | H1    Rs 38,32,061 L86/164 | added 75 L44 avg 0.67 | four missed 7
+D_recentfine15m_K3                           all36         Rs 45,34,330  1410 L 752 fall  -93.1 | live     Rs 70,230  355 L193 | last18      Rs 5,25,747 | costs        Rs 6,624 | days +14 -22 | H1     Rs 8,58,514 L380/715 | added 1229 L669 avg 0.16 | four missed 92
+D_recentfine15m_K5                           all36       Rs 2,92,07,201   911 L 467 fall  -89.7 | live     Rs 62,469  210 L117 | last18      Rs 5,93,994 | costs       Rs 12,958 | days +14 -22 | H1    Rs 47,85,555 L246/488 | added 690 L367 avg 0.33 | four missed 46
+D_recentfine15m_K7                           all36       Rs 3,91,23,081   588 L 308 fall  -78.4 | live   Rs 1,76,138  131 L 68 | last18     Rs 31,87,061 | costs     Rs 1,02,637 | days +17 -15 | H1    Rs 12,14,715 L160/301 | added 348 L202 avg -0.32 | four missed 21
+E_hold_net_K2_and_recent5m                   all36       Rs 1,02,07,281  1450 L 755 fall  -90.5 | live     Rs 82,327  405 L219 | last18     Rs 13,99,340 | costs        Rs 3,204 | days +15 -21 | H1     Rs 7,10,210 L361/688 | added 1254 L670 avg 0.06 | four missed 80
+E_hold_net_K2_and_recent15m                  all36       Rs 1,06,56,961  1473 L 773 fall  -91.1 | live     Rs 79,288  414 L225 | last18     Rs 17,14,370 | costs        Rs 2,910 | days +14 -22 | H1     Rs 6,15,174 L373/703 | added 1279 L689 avg 0.05 | four missed 80
+E_hold_net_K3_and_recent5m                   all36       Rs 1,68,11,540   884 L 459 fall  -92.8 | live   Rs 3,10,909  228 L109 | last18     Rs 57,42,072 | costs        Rs 9,781 | days +14 -22 | H1     Rs 2,86,966 L238/444 | added 658 L357 avg -0.39 | four missed 42
+E_hold_net_K3_and_recent15m                  all36       Rs 1,39,56,925   895 L 469 fall  -92.6 | live   Rs 2,88,474  232 L112 | last18     Rs 53,01,193 | costs        Rs 9,719 | days +14 -22 | H1     Rs 2,61,678 L245/453 | added 670 L367 avg -0.4 | four missed 41
+A_net_K2_noctl                               all36         Rs 17,43,867  1140 L 607 fall  -95.4 | live     Rs 61,218  338 L181 | last18      Rs 7,92,770 | costs        Rs 3,542 | days +15 -21 | H1     Rs 2,15,138 L291/535 | added 945 L518 avg -0.08 | four missed 78
+A_net_K3_noctl                               all36       Rs 1,42,01,172   728 L 385 fall  -94.2 | live   Rs 1,54,834  187 L 95 | last18     Rs 43,63,717 | costs       Rs 20,304 | days +12 -24 | H1     Rs 3,19,583 L196/355 | added 500 L284 avg -0.59 | four missed 39
+A_net_K4_noctl                               all36      Rs 11,96,68,398   420 L 197 fall  -86.7 | live   Rs 2,96,953   99 L 49 | last18     Rs 81,91,922 | costs    Rs 68,23,940 | days +16 -18 | H1    Rs 14,29,371 L105/212 | added 170 L87 avg -0.51 | four missed 12
+A_clean_K3_noctl                             all36       Rs 2,68,80,046   672 L 356 fall  -94.0 | live   Rs 1,83,977  175 L 91 | last18     Rs 63,47,205 | costs       Rs 44,651 | days +16 -20 | H1     Rs 4,15,059 L178/326 | added 443 L256 avg -0.63 | four missed 38
+B_netbooks_N20_noctl                         all36       Rs 3,15,74,175   603 L 305 fall  -83.3 | live   Rs 1,60,434  151 L 78 | last18     Rs 28,47,430 | costs       Rs 88,975 | days +13 -23 | H1    Rs 10,80,916 L168/325 | added 363 L197 avg -0.21 | four missed 21
+C_four_same_noctl                            all36      Rs 51,98,88,846   543 L 256 fall  -67.0 | live   Rs 3,03,564  107 L 53 | last18     Rs 77,42,999 | costs    Rs 63,83,105 | days +14 -19 | H1    Rs 64,64,710 L149/312 | added 300 L147 avg 0.46 | four missed 17
+D_recentnet5m_K3_noctl                       all36      Rs 10,96,75,129   470 L 235 fall  -87.9 | live     Rs 51,084  129 L 70 | last18     Rs 22,79,200 | costs    Rs 72,43,933 | days +15 -21 | H1    Rs 47,16,642 L109/217 | added 229 L128 avg -0.4 | four missed 19
+TODAY'S FOUR                                 all36      Rs 33,91,32,844   257 L 115 fall  -66.5 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,28,13,991 | costs  Rs 1,42,99,346 | days +0 -0 | H1 Rs 25,88,253 L62/127 | H1 no 27 Oct Rs 2,20,231
+
+CHOSEN ON THE FIRST 18 DAYS ONLY (best first-18 money in each group)
+  group A        -> A_net_K5                                     all36      Rs 41,63,43,531   316 L 146 fall  -62.0 | live   Rs 2,72,653   78 L 39 | last18   Rs 1,42,10,223 | costs  Rs 1,21,61,009 | days +16 -14 | H1 Rs 28,45,055
+  group A_fine   -> A_clean_fine_K4                              all36       Rs 2,62,86,265   769 L 414 fall  -76.0 | live   Rs 2,22,808  213 L112 | last18     Rs 16,63,669 | costs       Rs 17,364 | days +17 -19 | H1 Rs 15,17,000
+  group B        -> B_netbooks_N10                               all36       Rs 3,52,12,888   969 L 504 fall  -83.4 | live   Rs 1,66,177  233 L124 | last18     Rs 10,88,748 | costs        Rs 7,662 | days +14 -22 | H1 Rs 31,65,268
+  group C        -> C_four_same_and_net_K1                       all36    Rs 1,59,73,49,887   588 L 270 fall  -68.6 | live   Rs 3,45,434  111 L 56 | last18     Rs 87,49,865 | costs    Rs 88,32,796 | days +17 -16 | H1 Rs 1,77,20,629
+  group D        -> D_recentfine15m_K5                           all36       Rs 2,92,07,201   911 L 467 fall  -89.7 | live     Rs 62,469  210 L117 | last18      Rs 5,93,994 | costs       Rs 12,958 | days +14 -22 | H1 Rs 47,85,555
+  group E        -> E_hold_net_K2_and_recent5m                   all36       Rs 1,02,07,281  1450 L 755 fall  -90.5 | live     Rs 82,327  405 L219 | last18     Rs 13,99,340 | costs        Rs 3,204 | days +15 -21 | H1 Rs 7,10,210
+  group A_noctl  -> A_net_K4_noctl                               all36      Rs 11,96,68,398   420 L 197 fall  -86.7 | live   Rs 2,96,953   99 L 49 | last18     Rs 81,91,922 | costs    Rs 68,23,940 | days +16 -18 | H1 Rs 14,29,371
+  group B_noctl  -> B_netbooks_N20_noctl                         all36       Rs 3,15,74,175   603 L 305 fall  -83.3 | live   Rs 1,60,434  151 L 78 | last18     Rs 28,47,430 | costs       Rs 88,975 | days +13 -23 | H1 Rs 10,80,916
+  group C_noctl  -> C_four_same_noctl                            all36      Rs 51,98,88,846   543 L 256 fall  -67.0 | live   Rs 3,03,564  107 L 53 | last18     Rs 77,42,999 | costs    Rs 63,83,105 | days +14 -19 | H1 Rs 64,64,710
+  group D_noctl  -> D_recentnet5m_K3_noctl                       all36      Rs 10,96,75,129   470 L 235 fall  -87.9 | live     Rs 51,084  129 L 70 | last18     Rs 22,79,200 | costs    Rs 72,43,933 | days +15 -21 | H1 Rs 47,16,642
+saved ['C_four_same_and_net_K1', 'C_four_same', 'C_leader_same'] | done 417 s

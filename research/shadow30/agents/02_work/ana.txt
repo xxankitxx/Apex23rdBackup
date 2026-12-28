@@ -1,0 +1,176 @@
+two-year days 471
+recorded L30 {'days': 28, 'losing_days': 11, 'trades': 32, 'lost': 14, 'avg': 1.86, 'mid': 5.44, 'best': 92.8, 'worst': -51.3, 'avg_without_best2': -2.22, 'day_avg': 2.06, 'was10_lost': 4, 'was10': 17} before costs(book price) 2.2
+recorded E16 {'days': 11, 'losing_days': 2, 'trades': 15, 'lost': 2, 'avg': 7.21, 'mid': 11.96, 'best': 36.0, 'worst': -58.3, 'avg_without_best2': 3.96, 'day_avg': 8.74, 'was10_lost': 0, 'was10': 13} before costs(book price) 7.89
+fault trades [['2026-11-25', 'PE', -24.381], ['2026-12-01', 'PE', -19.363], ['2026-12-10', 'PE', -10.442], ['2026-12-14', 'PE', -10.47]]
+L30 without the 3 false breaks {'days': 26, 'losing_days': 9, 'trades': 29, 'lost': 11, 'avg': 3.92, 'mid': 6.6, 'best': 92.8, 'worst': -51.3, 'avg_without_best2': -0.46, 'day_avg': 4.62, 'was10_lost': 3, 'was10': 16}
+also without 8 Dec {'days': 25, 'losing_days': 9, 'trades': 28, 'lost': 11, 'avg': 0.75, 'mid': 6.48, 'best': 33.3, 'worst': -51.3, 'avg_without_best2': -1.43, 'day_avg': 1.09, 'was10_lost': 3, 'was10': 15}
+L30 without 8 Dec {'days': 27, 'losing_days': 11, 'trades': 31, 'lost': 14, 'avg': -1.07, 'mid': 4.52, 'best': 33.3, 'worst': -51.3, 'avg_without_best2': -3.15, 'day_avg': -1.3, 'was10_lost': 4, 'was10': 16}
+best [22.763 24.672 33.342 92.758] sum 59.462999999999994 without best1,2,3 [-1.07, -2.22, -3.15]
+rebuilt L30 used {'days': 29, 'losing_days': 16, 'trades': 33, 'lost': 18, 'avg': 1.72, 'mid': -9.87, 'best': 94.4, 'worst': -12.1, 'avg_without_best2': -2.32, 'day_avg': 1.8, 'was10_lost': 4, 'was10': 13}
+rebuilt L30 right {'days': 29, 'losing_days': 16, 'trades': 32, 'lost': 17, 'avg': -0.32, 'mid': -9.41, 'best': 34.3, 'worst': -12.0, 'avg_without_best2': -2.1, 'day_avg': -0.37, 'was10_lost': 4, 'was10': 13}
+rebuilt E16 used {'days': 15, 'losing_days': 5, 'trades': 19, 'lost': 7, 'avg': 4.62, 'mid': 7.51, 'best': 36.0, 'worst': -11.5, 'avg_without_best2': 1.76, 'day_avg': 5.64, 'was10_lost': 0, 'was10': 12}
+rebuilt E16 right {'days': 15, 'losing_days': 4, 'trades': 19, 'lost': 6, 'avg': 5.83, 'mid': 7.78, 'best': 36.0, 'worst': -11.5, 'avg_without_best2': 3.11, 'day_avg': 7.31, 'was10_lost': 0, 'was10': 13}
+used, no 8 Dec {'days': 28, 'losing_days': 16, 'trades': 32, 'lost': 18, 'avg': -1.18, 'mid': -9.89, 'best': 34.3, 'worst': -12.1, 'avg_without_best2': -3.02, 'day_avg': -1.51, 'was10_lost': 4, 'was10': 12}
+
+## I1 right [spot_orb45] old = range the engine used, new = 1-s tape range
+  L30: trades 33>32 lost 18>17 avg +1.72>-0.32 | gain -2.10 lo -8.92 hi +2.38 odd +1.10 even -5.30 h1 +0.98 h2 -5.18 nobest -2.93 up 7 dn 5 lossd (16, 16) | changed 27
+  E16: trades 19>19 lost 7>6 avg +4.62>+5.83 | gain +1.57 lo +0.01 hi +4.62 odd +3.05 even +0.09 h1 +3.05 h2 +0.09 nobest +0.05 up 3 dn 0 lossd (5, 4) | changed 6
+
+## I1 b5 [spot_orb45] 
+  L30: trades 32>32 lost 17>17 avg -0.32>-0.56 | gain -0.17 lo -3.24 hi +3.25 odd -1.98 even +1.64 h1 +0.54 h2 -0.89 nobest -1.34 up 9 dn 18 lossd (16, 16) | changed 62
+  E16: trades 19>19 lost 6>9 avg +5.83>+2.75 | gain -3.78 lo -9.41 hi +0.92 odd -5.85 even -1.71 h1 -7.30 h2 -0.25 nobest -5.33 up 4 dn 9 lossd (4, 5) | changed 34
+  2yr: trades 569>544 lost 326>333 avg +0.31>-0.51 | gain -0.98 lo -1.71 hi -0.22 odd -0.90 even -1.06 h1 -1.05 h2 -0.91 nobest -1.11 up 165 dn 259 lossd (249, 264)
+
+## I1 b10 [spot_orb45] 
+  L30: trades 32>31 lost 17>20 avg -0.32>-3.27 | gain -3.08 lo -6.17 hi -0.13 odd -5.44 even -0.72 h1 -1.52 h2 -4.64 nobest -3.90 up 8 dn 21 lossd (16, 18) | changed 63
+  E16: trades 19>18 lost 6>8 avg +5.83>+3.10 | gain -3.75 lo -9.22 hi +1.86 odd -4.40 even -3.10 h1 -8.91 h2 +1.41 nobest -5.72 up 3 dn 11 lossd (4, 7) | changed 35
+  2yr: trades 569>517 lost 326>318 avg +0.31>-0.47 | gain -0.88 lo -1.92 hi +0.14 odd -0.07 even -1.70 h1 -1.34 h2 -0.43 nobest -1.02 up 192 dn 254 lossd (249, 257)
+2yr base card {'days': 450, 'losing_days': 249, 'trades': 569, 'lost': 326, 'avg': 0.31, 'mid': -9.04, 'best': 43.6, 'worst': -18.9, 'avg_without_best2': 0.16, 'day_avg': 0.37, 'was10_lost': 71, 'was10': 277}
+
+I2 every print, live to 13 Nov
+  22 22 3.5764982354042534 4.5502715084135055 gain +1.28 lo -0.01 hi +2.75 odd +1.38 even +1.18 h1 +2.62 h2 -0.06 nobest +0.62 up 7 dn 4 lossd (6, 6) days changed ['2026-10-22', '2026-10-26', '2026-10-27', '2026-10-28', '2026-10-29', '2026-11-02', '2026-11-06', '2026-11-09', '2026-11-11', '2026-11-12', '2026-11-13']
+  2yr second>every print {'days': 453, 'losing_days': 245, 'trades': 577, 'lost': 324, 'avg': 0.66, 'mid': -8.53, 'best': 52.0, 'worst': -18.9, 'avg_without_best2': 0.5, 'day_avg': 0.84, 'was10_lost': 67, 'was10': 282} {'days': 450, 'losing_days': 249, 'trades': 569, 'lost': 326, 'avg': 0.31, 'mid': -9.04, 'best': 43.6, 'worst': -18.9, 'avg_without_best2': 0.16, 'day_avg': 0.37, 'was10_lost': 71, 'was10': 277} gain -0.45 lo -0.91 hi +0.02 odd -0.30 even -0.60 h1 -1.14 h2 +0.23 nobest -0.52 up 81 dn 122 lossd (245, 249)
+  2yr edge missed by the smooth path: hi [nan nan nan] lo [nan nan nan]
+
+## I3 recross [spot_orb45] 
+  L30: trades 32>46 lost 17>23 avg -0.32>+0.62 | gain +1.14 lo -1.10 hi +3.51 odd -1.29 even +3.58 h1 +3.37 h2 -1.08 nobest +0.51 up 8 dn 6 lossd (16, 11) | changed 14
+     added 14 lost 6 avg +2.76 without best +1.28
+  E16: trades 19>25 lost 6>9 avg +5.83>+4.55 | gain +0.15 lo -2.87 hi +3.12 odd +0.19 even +0.11 h1 +0.76 h2 -0.46 nobest -0.98 up 3 dn 2 lossd (4, 3) | changed 6
+     added 6 lost 3 avg +0.50 without best -3.20
+     control same day/side random second: +2.16 (n 400)
+  2yr: trades 569>825 lost 326>476 avg +0.31>+0.12 | gain -0.09 lo -0.74 hi +0.58 odd -0.69 even +0.51 h1 +0.14 h2 -0.32 nobest -0.19 up 98 dn 135 lossd (249, 210)
+     added 256 lost 150 avg -0.29; control +0.39
+
+## I3 newbest [spot_orb45] 
+  L30: trades 32>45 lost 17>24 avg -0.32>+1.54 | gain +2.39 lo -1.75 hi +7.71 odd -1.88 even +6.67 h1 +1.61 h2 +3.17 nobest -0.45 up 6 dn 7 lossd (16, 12) | changed 13
+     added 13 lost 7 avg +6.12 without best -1.24
+  E16: trades 19>23 lost 6>8 avg +5.83>+5.16 | gain +0.54 lo -1.61 hi +2.73 odd +3.22 even -2.14 h1 +2.10 h2 -1.02 nobest -0.55 up 2 dn 2 lossd (4, 3) | changed 4
+     added 4 lost 2 avg +1.98 without best -3.44
+     control same day/side random second: +1.01 (n 340)
+  2yr: trades 569>778 lost 326>452 avg +0.31>+0.25 | gain +0.05 lo -0.55 hi +0.70 odd +0.47 even -0.38 h1 +0.13 h2 -0.04 nobest -0.05 up 79 dn 116 lossd (249, 210)
+     added 209 lost 126 avg +0.11; control +0.55
+
+## I3 wait5 [spot_orb45] 
+  L30: trades 32>36 lost 17>20 avg -0.32>+1.50 | gain +1.90 lo -1.64 hi +7.67 odd -1.30 even +5.11 h1 -1.30 h2 +5.11 nobest -1.02 up 1 dn 3 lossd (16, 15) | changed 4
+     added 4 lost 3 avg +16.06 without best -10.79
+  E16: trades 19>21 lost 6>8 avg +5.83>+4.29 | gain -1.37 lo -2.82 hi +0.00 odd -2.74 even +0.00 h1 -1.28 h2 -1.46 nobest -1.46 up 0 dn 2 lossd (4, 4) | changed 2
+     added 2 lost 2 avg -10.36 without best -11.10
+     control same day/side random second: +2.40 (n 120)
+  2yr: trades 569>619 lost 326>358 avg +0.31>+0.19 | gain -0.09 lo -0.41 hi +0.22 odd +0.21 even -0.39 h1 -0.49 h2 +0.31 nobest -0.17 up 18 dn 30 lossd (249, 244)
+     added 50 lost 32 avg -1.17; control -0.20
+
+## I4 in10 [spot_orb45] 
+  L30: trades 32>49 lost 17>27 avg -0.32>-0.22 | gain -0.10 lo -2.92 hi +3.02 odd -0.83 even +0.63 h1 +1.84 h2 -2.04 nobest -1.35 up 6 dn 10 lossd (16, 12) | changed 17
+     added 17 lost 10 avg -0.04 without best -2.04
+  E16: trades 19>25 lost 6>12 avg +5.83>+1.95 | gain -3.50 lo -5.78 hi -1.33 odd -4.09 even -2.92 h1 -1.20 h2 -5.81 nobest -3.74 up 0 dn 5 lossd (4, 4) | changed 6
+     added 6 lost 6 avg -10.32 without best -10.81
+     control same day/side random second: +0.83 (n 460)
+  2yr: trades 569>883 lost 326>525 avg +0.31>-0.29 | gain -0.79 lo -1.47 hi -0.08 odd -0.31 even -1.26 h1 -0.44 h2 -1.13 nobest -0.88 up 98 dn 174 lossd (249, 221)
+     added 314 lost 198 avg -1.31; control -0.26
+
+## I4 mid [spot_orb45] 
+  L30: trades 32>39 lost 17>21 avg -0.32>-0.31 | gain -0.02 lo -1.21 hi +1.16 odd +1.18 even -1.21 h1 -0.63 h2 +0.60 nobest -0.43 up 3 dn 4 lossd (16, 15) | changed 7
+     added 7 lost 4 avg -0.28 without best -2.41
+  E16: trades 19>23 lost 6>8 avg +5.83>+4.99 | gain +0.33 lo -1.21 hi +2.00 odd +0.42 even +0.25 h1 -1.21 h2 +1.88 nobest -0.51 up 2 dn 1 lossd (4, 4) | changed 4
+     added 4 lost 2 avg +1.00 without best -3.07
+     control same day/side random second: +2.97 (n 220)
+  2yr: trades 569>764 lost 326>436 avg +0.31>+0.24 | gain -0.03 lo -0.60 hi +0.57 odd +0.48 even -0.54 h1 +0.03 h2 -0.09 nobest -0.13 up 70 dn 101 lossd (249, 236)
+     added 195 lost 109 avg +0.24; control +1.66
+
+## I4 now [spot_orb45] 
+  L30: trades 32>49 lost 17>28 avg -0.32>-0.80 | gain -0.94 lo -3.60 hi +2.17 odd -0.90 even -0.97 h1 +0.20 h2 -2.07 nobest -2.21 up 5 dn 11 lossd (16, 13) | changed 17
+     added 17 lost 11 avg -1.71 without best -3.81
+  E16: trades 19>25 lost 6>12 avg +5.83>+1.95 | gain -3.50 lo -5.96 hi -1.45 odd -4.09 even -2.92 h1 -1.20 h2 -5.81 nobest -3.74 up 0 dn 5 lossd (4, 4) | changed 6
+     added 6 lost 6 avg -10.32 without best -10.81
+     control same day/side random second: -0.03 (n 460)
+  2yr: trades 569>890 lost 326>526 avg +0.31>-0.19 | gain -0.62 lo -1.33 hi +0.10 odd -0.00 even -1.24 h1 -0.53 h2 -0.72 nobest -0.71 up 101 dn 175 lossd (249, 217)
+     added 321 lost 199 avg -1.01; control -0.42
+
+## I5 10 [spot_orb45] 
+  L30: trades 32>44 lost 17>26 avg -0.32>-1.66 | gain -2.32 lo -4.75 hi +0.16 odd -4.07 even -0.57 h1 -3.39 h2 -1.25 nobest -2.96 up 3 dn 9 lossd (16, 20) | changed 12
+     added 12 lost 9 avg -5.26 without best -7.06
+  E16: trades 19>26 lost 6>8 avg +5.83>+6.73 | gain +4.67 lo -0.35 hi +9.95 odd +2.87 even +6.47 h1 +3.28 h2 +6.05 nobest +2.86 up 5 dn 2 lossd (4, 4) | changed 7
+     added 7 lost 2 avg +9.17 without best +5.91
+     control same day/side random second: -0.55 (n 380)
+  2yr: trades 569>683 lost 326>403 avg +0.31>+0.00 | gain -0.40 lo -1.01 hi +0.28 odd -0.07 even -0.74 h1 -0.65 h2 -0.15 nobest -0.57 up 37 dn 74 lossd (249, 270)
+     added 114 lost 77 avg -1.52; control -1.15
+
+## I5 20 [spot_orb45] 
+  L30: trades 32>43 lost 17>25 avg -0.32>-1.50 | gain -2.04 lo -4.08 hi -0.01 odd -1.81 even -2.28 h1 -4.78 h2 +0.69 nobest -2.65 up 3 dn 8 lossd (16, 20) | changed 11
+     added 11 lost 8 avg -4.93 without best -6.78
+  E16: trades 19>24 lost 6>6 avg +5.83>+8.16 | gain +6.21 lo +2.28 hi +10.99 odd +5.76 even +6.65 h1 +4.75 h2 +7.66 nobest +4.39 up 5 dn 0 lossd (4, 4) | changed 5
+     added 5 lost 0 avg +17.04 without best +13.75
+     control same day/side random second: +0.89 (n 320)
+  2yr: trades 569>674 lost 326>395 avg +0.31>+0.16 | gain -0.17 lo -0.81 hi +0.49 odd -0.55 even +0.20 h1 -0.63 h2 +0.28 nobest -0.32 up 36 dn 67 lossd (249, 272)
+     added 105 lost 69 avg -0.66; control +0.10
+
+## I5 30 [spot_orb45] 
+  L30: trades 32>43 lost 17>23 avg -0.32>-0.81 | gain -0.96 lo -2.83 hi +0.88 odd -2.16 even +0.24 h1 -2.07 h2 +0.15 nobest -1.39 up 5 dn 6 lossd (16, 19) | changed 11
+     added 11 lost 6 avg -2.24 without best -3.45
+  E16: trades 19>24 lost 6>7 avg +5.83>+6.77 | gain +3.80 lo +0.08 hi +7.86 odd +4.13 even +3.46 h1 +1.23 h2 +6.36 nobest +2.16 up 4 dn 1 lossd (4, 4) | changed 5
+     added 5 lost 1 avg +10.37 without best +6.56
+     control same day/side random second: +0.20 (n 320)
+  2yr: trades 569>661 lost 326>389 avg +0.31>-0.13 | gain -0.62 lo -1.09 hi -0.12 odd -0.55 even -0.69 h1 -0.62 h2 -0.61 nobest -0.72 up 29 dn 61 lossd (249, 264)
+     added 92 lost 63 avg -2.79; control +0.45
+dropped winners/losers L30 199 212 winners +10 257
+
+## I6 30min [spot_ft_prem10] same number dropped at random gains (L30, E16; mean, 95%) [(9.01, 17.38), (3.48, 16.63)]
+  L30: trades 890>479 lost 449>237 avg -0.35>-0.17 | gain +10.69 lo -0.95 hi +23.04 odd +15.81 even +5.57 h1 -1.94 h2 +23.31 nobest +7.19 up 18 dn 11 lossd (19, 20) | changed 411
+  E16: trades 382>205 lost 184>98 avg +0.11>+0.28 | gain -0.13 lo -11.60 hi +10.58 odd +15.90 even -16.16 h1 -5.91 h2 +5.66 nobest -3.01 up 6 dn 7 lossd (6, 9) | changed 177
+  2yr: trades 13000>9504 lost 6474>4766 avg -0.32>-0.39 | gain +0.66 lo -2.46 hi +3.80 odd -1.23 even +2.56 h1 -0.38 h2 +1.70 nobest +0.36 up 244 dn 226 lossd (325, 317)
+dropped winners/losers L30 258 270 winners +10 329
+
+## I6 60min [spot_ft_prem10] same number dropped at random gains (L30, E16; mean, 95%) [(10.19, 18.39), (2.93, 15.4)]
+  L30: trades 890>362 lost 449>179 avg -0.35>-0.16 | gain +13.16 lo -0.24 hi +28.28 odd +17.92 even +8.39 h1 +0.43 h2 +25.88 nobest +8.59 up 20 dn 9 lossd (19, 20) | changed 528
+  E16: trades 382>155 lost 184>73 avg +0.11>+0.46 | gain +0.97 lo -14.25 hi +15.96 odd +21.72 even -19.77 h1 -12.09 h2 +14.03 nobest -3.50 up 6 dn 7 lossd (6, 8) | changed 227
+  2yr: trades 13000>7191 lost 6474>3576 avg -0.32>-0.29 | gain +3.70 lo +0.11 hi +7.30 odd +4.12 even +3.27 h1 +2.88 h2 +4.51 nobest +3.34 up 288 dn 183 lossd (325, 312)
+dropped winners/losers L30 339 341 winners +10 419
+
+## I6 day [spot_ft_prem10] same number dropped at random gains (L30, E16; mean, 95%) [(12.29, 19.46), (1.62, 12.22)]
+  L30: trades 890>210 lost 449>108 avg -0.35>-0.58 | gain +11.09 lo -2.15 hi +23.50 odd +13.95 even +8.22 h1 -2.88 h2 +25.06 nobest +7.45 up 20 dn 9 lossd (19, 22) | changed 680
+  E16: trades 382>85 lost 184>38 avg +0.11>+0.74 | gain +3.58 lo -18.99 hi +21.81 odd +25.80 even -18.64 h1 -9.76 h2 +16.92 nobest -2.11 up 8 dn 5 lossd (6, 7) | changed 297
+  2yr: trades 13000>4163 lost 6474>2112 avg -0.32>-0.51 | gain +3.80 lo -0.64 hi +8.16 odd +3.38 even +4.23 h1 +3.21 h2 +4.39 nobest +3.45 up 308 dn 163 lossd (325, 315)
+2yr 720 book {'days': 471, 'losing_days': 325, 'trades': 13000, 'lost': 6474, 'avg': -0.32, 'mid': 0.36, 'best': 31.6, 'worst': -26.9, 'avg_without_best2': -0.33, 'day_avg': -8.18, 'was10_lost': 0, 'was10': 0} random side -0.77
+2yr 1800 book {'days': 471, 'losing_days': 317, 'trades': 9504, 'lost': 4766, 'avg': -0.39, 'mid': -0.25, 'best': 31.7, 'worst': -25.8, 'avg_without_best2': -0.39, 'day_avg': -7.52, 'was10_lost': 0, 'was10': 0} random side -0.67
+2yr 3600 book {'days': 471, 'losing_days': 312, 'trades': 7191, 'lost': 3576, 'avg': -0.29, 'mid': 0.78, 'best': 31.6, 'worst': -27.4, 'avg_without_best2': -0.3, 'day_avg': -4.49, 'was10_lost': 0, 'was10': 0} random side -0.88
+2yr 20000 book {'days': 471, 'losing_days': 315, 'trades': 4163, 'lost': 2112, 'avg': -0.51, 'mid': -1.69, 'best': 29.3, 'worst': -25.8, 'avg_without_best2': -0.53, 'day_avg': -4.38, 'was10_lost': 0, 'was10': 0} random side -0.68
+
+I8 10/10 L30 {'days': 29, 'losing_days': 21, 'trades': 826, 'lost': 427, 'avg': -0.59, 'mid': -7.75, 'best': 27.2, 'worst': -18.5, 'avg_without_best2': -0.65, 'day_avg': -20.8, 'was10_lost': 0, 'was10': 0} random_entry L30/E16 -1.16 -2.45
+I8 20/10 L30 {'days': 29, 'losing_days': 23, 'trades': 482, 'lost': 320, 'avg': -0.61, 'mid': -10.29, 'best': 30.5, 'worst': -17.1, 'avg_without_best2': -0.73, 'day_avg': -11.67, 'was10_lost': 0, 'was10': 0} random_entry L30/E16 -0.8 -3.6
+
+## I8 20/10 [spot_ft_prem10] 
+  L30: trades 826>482 lost 427>320 avg -0.59>-0.61 | gain +8.83 lo -2.79 hi +20.92 odd +16.67 even +0.98 h1 +17.44 h2 +0.21 nobest +5.58 up 15 dn 14 lossd (21, 23) | changed 836
+  E16: trades 352>215 lost 168>137 avg +0.25>+0.33 | gain +4.52 lo -13.47 hi +31.56 odd -7.89 even +16.93 h1 +23.03 h2 -14.00 nobest -8.71 up 6 dn 7 lossd (7, 8) | changed 363
+  2yr: trades 13000>8152 lost 6474>5290 avg -0.32>-0.19 | gain +6.04 lo +1.45 hi +10.78 odd +8.03 even +4.04 h1 +8.82 h2 +3.27 nobest +4.62 up 262 dn 208 lossd (325, 299)
+   2yr random side -0.57 10/10 -0.77
+I8 20/20 L30 {'days': 29, 'losing_days': 20, 'trades': 304, 'lost': 156, 'avg': -0.32, 'mid': -2.01, 'best': 31.0, 'worst': -35.3, 'avg_without_best2': -0.53, 'day_avg': -4.21, 'was10_lost': 0, 'was10': 0} random_entry L30/E16 3.07 -2.53
+
+## I8 20/20 [spot_ft_prem10] 
+  L30: trades 826>304 lost 427>156 avg -0.59>-0.32 | gain +16.03 lo -3.01 hi +37.15 odd +20.95 even +11.12 h1 +34.78 h2 -2.72 nobest +7.01 up 13 dn 16 lossd (21, 20) | changed 1124
+  E16: trades 352>129 lost 168>59 avg +0.25>+1.54 | gain -0.03 lo -23.77 hi +22.78 odd +7.82 even -7.88 h1 +3.56 h2 -3.62 nobest -6.86 up 6 dn 7 lossd (7, 5) | changed 481
+  2yr: trades 13000>5003 lost 6474>2494 avg -0.32>-0.04 | gain +5.58 lo +0.07 hi +11.45 odd +2.39 even +8.79 h1 +8.24 h2 +2.94 nobest +4.54 up 256 dn 215 lossd (325, 300)
+   2yr random side -1.04 10/10 -0.77
+I8 40/20 L30 {'days': 29, 'losing_days': 17, 'trades': 207, 'lost': 129, 'avg': 0.82, 'mid': -20.17, 'best': 48.7, 'worst': -24.6, 'avg_without_best2': 0.36, 'day_avg': -6.83, 'was10_lost': 0, 'was10': 0} random_entry L30/E16 3.58 -1.75
+
+## I8 40/20 [spot_ft_prem10] 
+  L30: trades 826>207 lost 427>129 avg -0.59>+0.82 | gain +13.50 lo -3.19 hi +30.44 odd +30.55 even -3.55 h1 +28.86 h2 -1.85 nobest +7.86 up 16 dn 13 lossd (21, 17) | changed 1031
+  E16: trades 352>76 lost 168>46 avg +0.25>+2.39 | gain +8.48 lo -20.63 hi +44.65 odd +14.06 even +2.90 h1 +1.10 h2 +15.86 nobest -7.18 up 4 dn 9 lossd (7, 9) | changed 428
+  2yr: trades 13000>2981 lost 6474>1867 avg -0.32>+0.48 | gain +13.32 lo +4.47 hi +23.98 odd +0.21 even +26.48 h1 +16.98 h2 +9.67 nobest +8.70 up 266 dn 205 lossd (325, 284)
+   2yr random side -1.3 10/10 -0.77
+
+
+## I7 mid [orbfade] 
+  L30: trades 22>22 lost 10>14 avg +2.34>+0.32 | gain -1.48 lo -3.83 hi +0.84 odd -1.40 even -1.55 h1 -3.63 h2 +0.67 nobest -2.08 up 8 dn 14 lossd (10, 14) | changed 44
+   early rebuilt {'days': 11, 'losing_days': 7, 'trades': 11, 'lost': 7, 'avg': -1.25, 'mid': -10.25, 'best': 18.6, 'worst': -11.0, 'avg_without_best2': -5.42, 'day_avg': -1.25, 'was10_lost': 0, 'was10': 0}
+   control random side/time live -1.57 360 | 2yr {'days': 360, 'losing_days': 203, 'trades': 360, 'lost': 203, 'avg': 1.42, 'mid': -9.39, 'best': 59.0, 'worst': -16.0, 'avg_without_best2': 1.13, 'day_avg': 1.42, 'was10_lost': 0, 'was10': 0} control -0.34
+
+## I7 far [orbfade] 
+  L30: trades 22>22 lost 10>15 avg +2.34>+6.65 | gain +3.16 lo -1.13 hi +7.70 odd +3.75 even +2.57 h1 -1.80 h2 +8.12 nobest +1.79 up 9 dn 13 lossd (10, 15) | changed 44
+   early rebuilt {'days': 11, 'losing_days': 8, 'trades': 11, 'lost': 8, 'avg': -0.26, 'mid': -10.29, 'best': 31.4, 'worst': -11.1, 'avg_without_best2': -7.13, 'day_avg': -0.26, 'was10_lost': 0, 'was10': 0}
+   control random side/time live -2.82 360 | 2yr {'days': 360, 'losing_days': 259, 'trades': 360, 'lost': 259, 'avg': 1.19, 'mid': -10.2, 'best': 128.1, 'worst': -16.0, 'avg_without_best2': 0.61, 'day_avg': 1.19, 'was10_lost': 0, 'was10': 0} control -0.1
+
+## I7 60min [orbfade] 
+  L30: trades 22>22 lost 10>15 avg +2.34>+4.01 | gain +1.23 lo -2.22 hi +5.07 odd +0.46 even +1.99 h1 -0.47 h2 +2.93 nobest +0.13 up 9 dn 13 lossd (10, 15) | changed 44
+   early rebuilt {'days': 11, 'losing_days': 9, 'trades': 11, 'lost': 9, 'avg': -4.49, 'mid': -10.53, 'best': 39.3, 'worst': -11.2, 'avg_without_best2': -10.48, 'day_avg': -4.49, 'was10_lost': 0, 'was10': 0}
+   control random side/time live -0.67 360 | 2yr {'days': 360, 'losing_days': 235, 'trades': 360, 'lost': 235, 'avg': 0.59, 'mid': -9.42, 'best': 94.2, 'worst': -15.8, 'avg_without_best2': 0.12, 'day_avg': 0.59, 'was10_lost': 0, 'was10': 0} control -0.55
+660 rows 22.0 settings

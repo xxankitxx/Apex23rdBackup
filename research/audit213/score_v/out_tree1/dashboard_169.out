@@ -1,0 +1,31 @@
+OK AVWAP timing describes the current completed window and its variable history requirement
+OK dated cash file, stale source, partial candles and metadata fallback remain distinct
+OK AVWAP clock ordering remains consistent around each boundary
+OK time-stamped chart data can survive a changed position, never a stale or mismatched source
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+undefined !== 100
+
+    at D:\ApexOptions\research\audit213\score_v\tree1\tests\dashboard_169.cjs:99:25
+    at test (D:\ApexOptions\research\audit213\score_v\tree1\tests\dashboard_169.cjs:11:24)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\score_v\tree1\tests\dashboard_169.cjs:87:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: 100,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

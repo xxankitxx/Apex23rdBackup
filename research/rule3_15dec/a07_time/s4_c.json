@@ -1,0 +1,36 @@
+{
+ "n": 300,
+ "p_keep": 0.7894736842105263,
+ "all36": {
+  "placebo_median": 1300041495.0,
+  "placebo_p10": 750744877.5,
+  "placebo_p90": 2010532358.4,
+  "placebo_max": 3977296500.0,
+  "before_13": 2327175785,
+  "share_of_placebos_at_or_above_before_13": 0.04666666666666667
+ },
+ "first18": {
+  "placebo_median": 4355038.0,
+  "placebo_p10": 3620471.2,
+  "placebo_p90": 6904221.0,
+  "placebo_max": 15014555.0,
+  "before_13": 6454161,
+  "share_of_placebos_at_or_above_before_13": 0.13666666666666666
+ },
+ "last18": {
+  "placebo_median": 29919722.0,
+  "placebo_p10": 17354180.1,
+  "placebo_p90": 34009588.1,
+  "placebo_max": 39535851.0,
+  "before_13": 35079672,
+  "share_of_placebos_at_or_above_before_13": 0.08666666666666667
+ },
+ "live10": {
+  "placebo_median": 356601.0,
+  "placebo_p10": 213643.3,
+  "placebo_p90": 405123.0,
+  "placebo_max": 443896.0,
+  "before_13": 395409,
+  "share_of_placebos_at_or_above_before_13": 0.16333333333333333
+ }
+}

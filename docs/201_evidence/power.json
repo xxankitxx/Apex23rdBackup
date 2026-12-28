@@ -1,0 +1,50 @@
+[
+  {
+    "IST": "2026-12-24 11:16:34.376",
+    "Id": 105,
+    "ProviderName": "Microsoft-Windows-Kernel-Power",
+    "RecordId": 196006
+  },
+  {
+    "IST": "2026-12-24 12:33:26.803",
+    "Id": 524,
+    "ProviderName": "Microsoft-Windows-Kernel-Power",
+    "RecordId": 196008
+  },
+  {
+    "IST": "2026-12-24 12:33:35.125",
+    "Id": 1074,
+    "ProviderName": "User32",
+    "RecordId": 196010
+  },
+  {
+    "IST": "2026-12-24 12:33:35.847",
+    "Id": 6006,
+    "ProviderName": "EventLog",
+    "RecordId": 196012
+  },
+  {
+    "IST": "2026-12-24 12:33:40.699",
+    "Id": 109,
+    "ProviderName": "Microsoft-Windows-Kernel-Power",
+    "RecordId": 196024
+  },
+  {
+    "IST": "2026-12-24 12:33:42.112",
+    "Id": 13,
+    "ProviderName": "Microsoft-Windows-Kernel-General",
+    "RecordId": 196026
+  },
+  {
+    "IST": "2026-12-24 12:49:01.000",
+    "Id": 12,
+    "ProviderName": "Microsoft-Windows-Kernel-General",
+    "RecordId": 196027
+  },
+  {
+    "IST": "2026-12-24 12:49:10.071",
+    "Id": 6005,
+    "ProviderName": "EventLog",
+    "RecordId": 196020
+  }
+]

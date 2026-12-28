@@ -1,0 +1,7 @@
+held 50 ms | as it stands: written after 64 ms (file now b'new')
+held 50 ms | mended      : written after 79 ms (file now b'new')
+held 300 ms | as it stands: PermissionError raised: the worker's serve() would end here after 79 ms (file now b'old')
+held 300 ms | mended      : written after 323 ms (file now b'new')
+held 1500 ms | as it stands: PermissionError raised: the worker's serve() would end here after 80 ms (file now b'old')
+held 1500 ms | mended      : written after 1527 ms (file now b'new')
+held 3500 ms | mended      : PermissionError raised: the worker's serve() would end here after 2943 ms (file now b'old')

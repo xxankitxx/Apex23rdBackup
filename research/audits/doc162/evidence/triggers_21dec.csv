@@ -1,0 +1,8 @@
+﻿time,source,contract,status,action,paths,target,recovered,support,opposition,reason,upstream
+09:20:59,noise_brk,NIFTY|OPT|2026-12-22|25650|PE,eligible,fallback,1,,,0,3,insufficient completed three-minute paths,
+09:58:59,noise_brk,NIFTY|OPT|2026-12-22|25650|PE,blocked upstream,keep,7,3,4,3,0,"runner safeguard: premium expansion, opposing retreat or peer support","summit: Breakout back into a contract at 98.95, under the 113.95 the account last sold it at"
+09:59:35,ts_c20_9y,NIFTY|OPT|2026-12-22|25600|CE,eligible,keep,13,3,9,0,3,"runner safeguard: premium expansion, opposing retreat or peer support",
+10:09:47,spot_orb45,NIFTY|OPT|2026-12-22|25650|PE,eligible,keep,9,5,5,3,0,"runner safeguard: premium expansion, opposing retreat or peer support",
+10:31:47,spot_pb45,NIFTY|OPT|2026-12-22|25700|PE,blocked upstream,keep,6,2,4,0,3,insufficient joint evidence to reject,summit: the filler trades only within 60 min after a losing Leader trade on that side
+11:01:59,noise_brk,NIFTY|OPT|2026-12-22|25650|PE,blocked upstream,keep,19,5,12,3,0,"runner safeguard: premium expansion, opposing retreat or peer support","summit: Breakout back into a contract at 95.05, under the 110.30 the account last sold it at"
+11:11:39,ts_c20_9y,NIFTY|OPT|2026-12-22|25600|CE,blocked upstream,keep,15,4,9,1,2,"runner safeguard: premium expansion, opposing retreat or peer support",regime: same side after the leader's losing trade (CE; free after its next trade on the other side)

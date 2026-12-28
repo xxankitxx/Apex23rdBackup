@@ -1,0 +1,7 @@
+..................E                                                      [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_the_card_says_when_the_record_is_long_enough_to_judge _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.json, D:\ApexOptions\data\shadow24_9488\current.txt, D:\ApexOptions\data\shadow24_9488\state\96e3dfffd5004aaab74599c999d920a1\learning\bench.json, D:\ApexOptions\data\shadow24_9488\state\96e3dfffd5004aaab74599c999d920a1\learning\expiry_switch.json
+=========================== short test summary info ===========================
+ERROR tests/test_scorecard_24dec.py::test_the_card_says_when_the_record_is_long_enough_to_judge
+18 passed, 1 error in 10.17s

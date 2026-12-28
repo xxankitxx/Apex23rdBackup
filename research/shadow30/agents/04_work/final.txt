@@ -1,0 +1,26 @@
+1290 43.0
+              day           book          t_in  rr   strike   cost                                                    reason
+18366  2026-11-25  spot_dual_lvl  1.795594e+09  PE  25800.0  7.327  BOOK at OR LOW 25675.8 (best 25679.6 could not break it)
+19300  2026-11-25      lvl_trail  1.795594e+09  PE  25800.0  7.327  BOOK at OR LOW 25675.8 (best 25679.6 could not break it)
+held through fault 2026-11-13 Empty DataFrame
+Columns: [book, cost, reason]
+Index: []
+held through fault 2026-12-24                    book    cost                                   reason
+49698         spot_dual -10.617            STOP (impulse origin 25296.0)
+49701      spot_dual_rg -10.617            STOP (impulse origin 25296.0)
+49704     spot_dual_lvl -10.617            STOP (impulse origin 25296.0)
+50324         lvl_trail -10.040  STOP (premium -10.1 %, hard stop -10 %)
+50327      lvl_trail_re -10.040  STOP (premium -10.1 %, hard stop -10 %)
+50330      lvl_trail_rx -10.040  STOP (premium -10.1 %, hard stop -10 %)
+50333  lvl_trail_rx_c10 -10.040  STOP (premium -10.1 %, hard stop -10 %)
+50336   lvl_trail_rx_be -10.040  STOP (premium -10.1 %, hard stop -10 %)
+50339      lvl_trail_be -10.040  STOP (premium -10.1 %, hard stop -10 %)
+spot_dual before costs -0.02 losers 118 never +3: 44 was +10: 18 expiry n 118 avg 1.15 | other n 76 avg -3.25 best2 sum 95 of -111; best day 102 2026-11-25 sum odd -44 even -67
+spot_dual_rg before costs 0.22 losers 113 never +3: 44 was +10: 17 expiry n 118 avg 1.15 | other n 70 avg -2.83 best2 sum 95 of -62; best day 102 2026-11-25 sum odd 3 even -65
+spot_dual_lvl before costs 0.30 losers 113 never +3: 50 was +10: 14 expiry n 120 avg 0.84 | other n 72 avg -2.08 best2 sum 90 of -49; best day 101 2026-11-25 sum odd 36 even -85
+lvl_trail before costs 0.41 losers 122 never +3: 56 was +10: 14 expiry n 119 avg 0.59 | other n 78 avg -1.26 best2 sum 90 of -28; best day 101 2026-11-25 sum odd 12 even -40
+lvl_trail_re before costs 0.28 losers 113 never +3: 51 was +10: 14 expiry n 106 avg 0.47 | other n 78 avg -1.26 best2 sum 77 of -49; best day 101 2026-11-25 sum odd 9 even -57
+lvl_trail_rx before costs 0.38 losers 110 never +3: 49 was +10: 13 expiry n 102 avg 0.68 | other n 78 avg -1.26 best2 sum 77 of -29; best day 101 2026-11-25 sum odd 12 even -41
+lvl_trail_rx_c10 before costs 0.57 losers 109 never +3: 50 was +10: 13 expiry n 103 avg 1.00 | other n 78 avg -1.26 best2 sum 81 of 4; best day 101 2026-11-25 sum odd 51 even -47
+lvl_trail_rx_be before costs 0.57 losers 110 never +3: 49 was +10: 14 expiry n 102 avg 0.71 | other n 78 avg -0.87 best2 sum 77 of 4; best day 93 2026-11-25 sum odd 48 even -43
+lvl_trail_be before costs 0.58 losers 122 never +3: 56 was +10: 15 expiry n 119 avg 0.62 | other n 78 avg -0.87 best2 sum 90 of 6; best day 93 2026-11-25 sum odd 48 even -42

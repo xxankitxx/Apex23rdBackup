@@ -1,0 +1,9 @@
+A next minute NOT traded
+   25 Dec file: {'c5': {'t': '09:20', 'ref': 'today', 'follow': True, 'held': True, 'looks': 300, 'one': 60}}
+   today's    : {'c5': {'t': '09:20', 'ref': 'today', 'follow': False, 'held': True, 'looks': 300, 'one': 60}, 'miss1': 'no traded volume'}
+B next minute traded
+   25 Dec file: {'c5': {'t': '09:20', 'ref': 'today', 'follow': True, 'held': True, 'looks': 300, 'one': 60}}
+   today's    : {'c5': {'t': '09:20', 'ref': 'today', 'follow': True, 'held': True, 'looks': 300, 'one': 60}}
+C traded, both lines at 100
+   25 Dec file: {'c5': {'t': '09:20', 'ref': 'prior', 'follow': True, 'held': True, 'looks': 300, 'one': 60}}
+   today's    : {'c5': {'t': '09:20', 'ref': 'prior', 'follow': True, 'held': True, 'looks': 300, 'one': 60}, 'c5_alt': {'t': '09:20', 'ref': 'today', 'follow': True, 'held': True, 'looks': 300, 'one': 60}}

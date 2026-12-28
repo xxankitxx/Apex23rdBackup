@@ -66,6 +66,21 @@ def closed(now):
     return now>=START and (now.weekday()>=5 or now.hour>=16 or now.hour<4)
 
 
+# Keep the original frozen research start and ASOF above unchanged. This is a
+# separate operational constraint, never a timer or an instruction to resume.
+NOT_BEFORE = dt.datetime(2026, 12, 24, 16, tzinfo=IST)
+
+
+def permitted(now, base=None):
+    now = now.astimezone(IST)
+    return now >= NOT_BEFORE and closed(now) and not ((base or BASE) / "pause").exists()
+
+
+def require_window():
+    if not permitted(dt.datetime.now(IST)):
+        raise RuntimeError("Study paused, embargoed or outside the authorised after-close window")
+
+
 def tape_files(ticks):
     # Match the replay reader's base names and numbered restarts. Stress-test
     # suffixes and unrelated captures cannot establish that a session exists.
@@ -101,28 +116,57 @@ def inventory():
 
 
 def run():
-    if not closed(dt.datetime.now(IST)):
-        raise RuntimeError("Start at or after 16:00 IST on 21 December, outside trading hours")
+    require_window()
+    # Set our lease first. If nightly won a simultaneous start, back off.
+    # This also covers seed creation and aggregate checks without a worker.
+    before = sys.path[:]
+    try:
+        sys.path.insert(0, str(ROOT / "research"))
+        import nightly_all as maintenance
+    finally:
+        sys.path[:] = before
+    lease = maintenance.Lock(str(ROOT / "data" / "summit_comparison.lock"))
+    if not lease.acquire():
+        raise RuntimeError("A research comparison is already active")
+    try:
+        for key in ("nightly.lock", "forecast_lab/live.lock"):
+            if maintenance.lock_held(str(ROOT / "data" / key)):
+                raise RuntimeError("Defer comparison until maintenance and live Forecast Lab have stopped")
+        _drive()
+    finally:
+        lease.release()
+
+
+def _drive():
+    require_window()
     import afterclose,psutil
     psutil.Process().nice(psutil.IDLE_PRIORITY_CLASS)
     afterclose.check_orphans(sys.modules[__name__])
+    require_window()
     freeze()
+    require_window()
     queue=inventory()
+    require_window()
     trials=experiments()
     import results156
+    require_window()
     results156.publish()
     batch.log("driver pid "+str(os.getpid()))
     ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
     try:
         _,done=score.run_paths()
-        queue=[d for d in queue if d not in done or trials.needs_work(d)]
+        queue = [d for d in queue if d not in done or not (done[d] / "bookcheck.json").is_file()
+                 or trials.needs_work(d)]
         if not afterclose.drive(sys.modules[__name__],trials,queue):
             batch.log("after-close queue paused after active dates drained")
             return
         for day,p in score.run_paths()[1].items():
+            require_window()
             bookcheck.collect(p,day)
         from report151 import report
+        require_window()
         report()
+        require_window()
         trials.finalize()
         batch.log("verified and reported")
     finally:
@@ -132,6 +176,7 @@ def run():
 def main():
     if sys.argv[1:] not in (["--freeze"],["--go"],["--report"]):
         raise SystemExit("Choose --freeze, --go, or --report")
+    require_window()
     import msvcrt
     BASE.mkdir(exist_ok=True,parents=True)
     with (BASE/"driver.lock").open("a+b") as fp:
@@ -143,7 +188,7 @@ def main():
             except OSError:
                 # The single historical worker finishes its current tape before
                 # releasing this very same lock. Never start a parallel batch.
-                if sys.argv[1]!="--go" or not closed(dt.datetime.now(IST)):
+                if sys.argv[1]!="--go" or not permitted(dt.datetime.now(IST)):
                     raise
                 import psutil
                 if not any(any(Path(a).name=="history.py" and "doc151" in a

@@ -1,0 +1,95 @@
+"""Static join of extrema to the last recorded receipt as of each observation.
+Run from repository root, after grades.cjs.txt. Uses no project imports or state transitions."""
+from pathlib import Path
+from datetime import datetime,timezone,timedelta
+from decimal import Decimal
+import gzip,hashlib,json
+base=Path('docs/200_evidence')
+grades=json.loads((base/'grades.json').read_text(encoding='utf8'))
+ist=timezone(timedelta(hours=5,minutes=30))
+def clock(t):return datetime.fromtimestamp(int(t*1000)//1000,ist).strftime('%H:%M:%S')+'.%03d'%(int(t*1000)%1000)
+def ns(t):return int(Decimal(str(t))*10**9)
+tokens={'4.1!NIFTY 50':'spot','4.1!58875':'fut'}
+out={}
+def complete(g,rec):
+    rec['gzipEOF']='ok'
+    try:
+        for b in g:
+            if b.endswith(b'\n'):
+                yield b
+            else:rec['tail']='incomplete final record excluded'
+    except EOFError:
+        rec['gzipEOF']='truncated, complete records only'
+for day,stats in grades['data'].items():
+    data=out[day]={'files':{},'points':{},'reasons':{},'gaps':[]}
+    points=data['points']
+    src=Path('data/evidence')/(day+'.jsonl')
+    assert hashlib.sha256(src.read_bytes()).hexdigest()==stats['file']
+    observed=[]
+    for i,b in enumerate(src.open('rb'),1):
+        x=json.loads(b)
+        t=x['at']
+        if not 33300<(t+19800)%86400<54000:continue
+        d=x['detail'][4]
+        why='paused' if x['halted'] else 'unmeasured' if not d[1] else 'eligible'
+        data['reasons'][why]=data['reasons'].get(why,0)+1
+        if why!='eligible':continue
+        assert x['day']==day and x['w0']=='2026-12-29' and x['contract'][1] in ['PE','CE']
+        c=1 if x['contract'][1]=='CE' else -1
+        assert d[0]==15 and 0<d[1]<=1 and abs(d[2])<=100 and abs(.15*d[1]*d[2]-d[3])<1e-8
+        if observed and t-observed[-1]['at']>10:
+            data['gaps'].append([clock(observed[-1]['at']),clock(t),round(t-observed[-1]['at'],3)])
+        observed.append(dict(at=t,time=clock(t),line=i,side=x['contract'][1],quality=d[1],score=c*d[2],points=c*d[3],
+                             observerFut=x['votes'][4].get('fut') if x.get('votes') else None,
+                             grade=x['reading'][3],net=x['reading'][0],coverage=x['reading'][1],sequence=x['sequence']))
+    assert len(observed)==stats['eligible']==stats['uniqueTime']
+    for name,op in [('peak',max),('trough',min),('weightedHigh',max),('weightedLow',min)]:
+        key='points' if name.startswith('weighted') else 'score'
+        p=points[name]=op(observed,key=lambda r:r[key]).copy()
+        ties=[r['time'] for r in observed if r[key]==p[key]]
+        p['ties']=ties
+        if key=='score':
+            assert p['line']==stats[name]['line'] and p['score']==stats[name]['score'] and len(ties)==stats[name]['ties']
+    data['span']=[observed[0]['time'],observed[-1]['time']]
+    near={k:{'spot':[],'fut':[]} for k in points}
+    tt={k:ns(x['at']) for k,x in points.items()}
+    for f in sorted(Path('data/ticks').glob(day+'*.jsonl.gz')):
+        with f.open('rb') as raw:
+            sha=hashlib.file_digest(raw,'sha256').hexdigest()
+        rec=data['files'][f.name]={'sha256':sha,'registries':0}
+        with gzip.open(f,'rb') as g:
+            for ln,b in enumerate(complete(g,rec),1):
+                if ln==1:rec["startIST"]=clock(json.loads(b)["t"]/1e9)
+                if b'"k":"reg"' in b:
+                    reg=json.loads(b)['d']
+                    for token,sym in tokens.items():
+                        matched=[r for r in reg if r['token']==token]
+                        assert len(matched)==1 and matched[0]['key']=='NIFTY|'+sym.upper()
+                        if sym=='fut':assert matched[0]['expiry']=='2026-12-29'
+                    rec['registries']+=1
+                    continue
+                if b'"4.1!NIFTY 50"' not in b and b'"4.1!58875"' not in b:continue
+                r=json.loads(b)
+                if r['k']!='p' or r['d'][0] not in tokens:continue
+                d=r['d'];t=r['t']
+                assert len(d) in (21,23) and rec['registries']
+                for name,at in tt.items():
+                    if at-15*10**9<=t<=at and d[2]>0:
+                        near[name][tokens[d[0]]].append(dict(source=f.name,line=ln,receipt=t,price=d[2],exchange=d[-2]))
+            rec['records']=ln
+            rec['lastCompleteIST']=clock(json.loads(b)['t']/1e9)
+            rec['secondsPastLastExtremum']=round((json.loads(b)['t']-max(tt.values()))/1e9,2)
+            assert rec['registries']>0
+    for name,bySym in near.items():
+        for sym,quotes in bySym.items():
+            quotes.sort(key=lambda q:(q['receipt'],q['line']))
+            assert quotes
+            q=quotes[-1].copy()
+            t=tt[name]
+            q['age_ms']=round((t-q['receipt'])/1e6,4)
+            q['exchangeAge_ms']=round((t-ns(q['exchange']))/1e6,4)
+            q['receiptIST']=clock(q['receipt']/1e9)
+            q['olderThanMaxStamp_s']=max(r['exchange'] for r in quotes)-q['exchange']
+            q['trailing_250ms_prices']=sorted(set(r['price'] for r in quotes if t-r['receipt']<=250_000_000))
+            points[name][sym]=q
+print(json.dumps(out,indent=2))

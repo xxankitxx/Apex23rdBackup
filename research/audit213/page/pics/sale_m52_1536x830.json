@@ -1,0 +1,140 @@
+{
+ "vw": 1536,
+ "vh": 830,
+ "docW": 1536,
+ "docH": 1518,
+ "small": [],
+ "cut": [
+  {
+   "at": "main > #liveCard > div.lc",
+   "text": "sold, Break of the first 45 minutes' range, 25450 PUT Break of the fir",
+   "sw": 2268,
+   "cw": 1498,
+   "sh": 374,
+   "ch": 374
+  },
+  {
+   "at": "main > #liveCard > div.lc > p.lc-sr",
+   "text": "sold, Break of the first 45 minutes' range, 25450 PUT",
+   "sw": 316,
+   "cw": 1,
+   "sh": 20,
+   "ch": 1
+  }
+ ],
+ "overlap": [
+  {
+   "a": "25,342.55",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "H 25,515.80",
+   "bAt": "header.bar > div.bar-top > #t-spot > #hdrange",
+   "w": 51,
+   "h": 4
+  },
+  {
+   "a": "25,342.55",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "L 25,360.00",
+   "bAt": "div.bar-top > #t-spot > #hdrange > span",
+   "w": 30,
+   "h": 4
+  },
+  {
+   "a": "sold, Break of the first 45 minutes' ran",
+   "aAt": "main > #liveCard > div.lc > p.lc-sr",
+   "b": "Break of the first 45 minutes' range",
+   "bAt": "#liveCard > div.lc > div.lc-head > h2.lc-name",
+   "w": 316,
+   "h": 17
+  }
+ ],
+ "texts": {
+  "mode": "Paper · live",
+  "spot": "25,342.55",
+  "spotsub": "−183.45 (−0.72%)",
+  "hdrange": "FutH 25,515.80L 25,360.00",
+  "vix": "13.36",
+  "vixsub": "HIDDEN: −0.02vs first ▼ −0.07 5m",
+  "vixchg": "HIDDEN: ",
+  "clock": "10:27:08",
+  "phase": "buys until 14:45",
+  "clocksub": "HIDDEN: ",
+  "caplabel": "HIDDEN: Paper capital",
+  "cap": "₹1,34,149",
+  "daypnl": "+₹34,149 today",
+  "health": "Live",
+  "feed": "Live",
+  "strip": "",
+  "stale": "HIDDEN: ",
+  "laptopalert": "HIDDEN: ",
+  "tradeflash": "HIDDEN: ",
+  "liveCard": "sold, Break of the first 45 minutes' range, 25450 PUT Break of the first 45 minutes' range ■ SOLD Final 25450 PUT 12 lots · expires 29 Dec Bought 10:00 · sold 10:26 TOTAL SCORE ▲ FOR 35 − ▼ AGAINST 9 = +26 AT THE SALE 7 of 9 answered −100 0 +100 Final −31 since 10:20 +80 −80 bought 10:00 high +66 · low +20 last 10:26 RESULT AFTER CHARGES +₹13,338 +11.4 % best +₹28,119 ▼ ₹14,781 Today +₹34,149 · 2 won · 0 lost Pullback after a strong Nifty move still collecting enough Nifty prices to start. Break of the first 45 minutes' range the high and low of the first minutes were not recorded today, so it cannot trade. SOLD +₹13,338 · 25450 PUT · profit lock · 27 min · best-price estimate Not proven · sells nothing",
+  "liveTiles": "Market evidence ● 0 Option forecast ▲ +2 Market push ▼ −9 Day direction ▲ +14 Other books ▲ +5 Option chart ▲ +14 Option holding up – no answer Past patterns ● 0 Next 2 minutes – no answer",
+  "liveSmall": "BEST SCORE NOW, NOT BOUGHT +64 25350 PUTTAKE FUTURES LEVELS · NOW 25,386 ▲ 14 to 25,400 · ▼ 21 to 25,365 MARKET FOR 25350 PUT 8% of Nifty for it · 88% againstNo clear buyer or seller",
+  "sessionTrades": "TODAY'S PAPER TRADES 2 trades · 2 won · 0 lost · +₹34,149 after charges BOUGHT → SOLD BOOK OPTION RESULT WHY IT SOLD 10:00 → 10:26 26m 35s Break of the first 45 minutes' range 25450 PUT +₹13,338 best-price estimate Profit lock 09:28 → 09:45 16m 57s Pullback after a strong Nifty move 25500 PUT +₹20,810 best-price estimate Target reached",
+  "tstats": "2 trades · 2 won · 0 lost · +₹34,149 after charges",
+  "lights": "Chart for calls ✗ AGAINST Chart for puts ✓ WITH Nifty, next 2 min ○ waiting Average price rule · 25350 PUT 15m call below ○ waiting Futures ○ waiting 5m bounce ○ waiting 1m hold ○ waiting",
+  "oneRemark": "10:26:48 LAST TRADE 25450 PUT · +₹13,338 after charges",
+  "liveAccounts": "Paper accounts · 0/1 loaded All-in · gross P&L on closed trades Pair · Pullback first, Opening range second Unavailable —",
+  "peerBooks": "",
+  "header": "Paper · live Nifty 25,342.55 −183.45 (−0.72%) FutH 25,515.80L 25,360.00 VIX 13.36 Trade Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact Writer"
+ },
+ "links": [
+  {
+   "t": "Trade",
+   "shown": true,
+   "x": 598,
+   "w": 51
+  },
+  {
+   "t": "Trades",
+   "shown": true,
+   "x": 653,
+   "w": 58
+  },
+  {
+   "t": "Accounts",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Scores",
+   "shown": true,
+   "x": 715,
+   "w": 59
+  },
+  {
+   "t": "Decision",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Forecast",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Panels\nLive books\nThe six mark",
+   "shown": true,
+   "x": 778,
+   "w": 82
+  },
+  {
+   "t": "Tab muted",
+   "shown": true,
+   "x": 1435,
+   "w": 83
+  }
+ ],
+ "firstFold": 1129,
+ "cardBox": [
+  18,
+  85,
+  1500,
+  376
+ ],
+ "secondsAfterReady": 58.7
+}

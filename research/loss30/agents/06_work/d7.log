@@ -1,0 +1,34 @@
+last30 t28_bidpile refused 25 days 6 gain 3.35 (1.10 to 5.91) beats random same kind 96% without fault days 3.53 new day avg -0.86 losing days 23>20
+last30 t28_core_fill refused 94 days 24 gain 8.59 (4.80 to 12.82) beats random same kind 100% without fault days 9.66 new day avg 0.55 losing days 18>15
+last30 t28_d46_fill refused 87 days 22 gain 8.88 (5.42 to 12.54) beats random same kind 100% without fault days 10.62 new day avg 3.54 losing days 20>13
+last30 t28_fill refused 75 days 23 gain 5.44 (0.78 to 9.99) beats random same kind 98% without fault days 6.96 new day avg 6.01 losing days 16>10
+last30 t28_fwd refused 20 days 5 gain 4.31 (1.25 to 8.15) beats random same kind 100% without fault days 4.01 new day avg -2.47 losing days 18>16
+last30 t28_gap_ts refused 27 days 6 gain 3.35 (1.03 to 5.88) beats random same kind 96% without fault days 3.58 new day avg 0.71 losing days 21>18
+last30 t28_ivfall refused 20 days 6 gain 1.03 (-0.38 to 2.59) beats random same kind 79% without fault days 0.67 new day avg 1.35 losing days 17>15
+last30 t28_mh15 refused 27 days 6 gain 3.35 (1.13 to 5.99) beats random same kind 95% without fault days 3.58 new day avg 1.53 losing days 21>18
+last30 t28_st20 refused 25 days 6 gain 3.62 (1.12 to 6.36) beats random same kind 93% without fault days 3.67 new day avg 0.05 losing days 23>21
+last30 t28_ts refused 27 days 6 gain 3.35 (1.10 to 5.90) beats random same kind 95% without fault days 3.58 new day avg 0.71 losing days 21>18
+last30 t28_tt8 refused 28 days 6 gain 3.36 (0.90 to 6.22) beats random same kind 96% without fault days 3.45 new day avg 4.06 losing days 18>16
+early16 t28_bidpile refused 1 days 1 gain -0.06 (-0.19 to 0.00) beats random same kind 30% without fault days -0.06 new day avg 1.78 losing days 5>5
+early16 t28_core_fill refused 27 days 7 gain 5.15 (0.08 to 11.00) beats random same kind 98% without fault days 5.15 new day avg -0.02 losing days 5>6
+early16 t28_d46_fill refused 27 days 8 gain 4.36 (-0.85 to 10.16) beats random same kind 96% without fault days 4.36 new day avg 0.88 losing days 5>5
+early16 t28_fill refused 16 days 7 gain 0.87 (-1.93 to 3.84) beats random same kind 66% without fault days 0.87 new day avg 0.03 losing days 6>6
+early16 t28_fwd refused 2 days 2 gain 0.31 (0.00 to 0.67) beats random same kind 43% without fault days 0.31 new day avg -4.20 losing days 7>7
+early16 t28_gap_ts refused 1 days 1 gain -0.06 (-0.19 to 0.00) beats random same kind 33% without fault days -0.06 new day avg 2.76 losing days 4>4
+early16 t28_ivfall refused 1 days 1 gain -0.07 (-0.20 to 0.00) beats random same kind 37% without fault days -0.07 new day avg 3.43 losing days 5>5
+early16 t28_mh15 refused 1 days 1 gain -0.06 (-0.19 to 0.00) beats random same kind 33% without fault days -0.06 new day avg 3.51 losing days 4>4
+early16 t28_st20 refused 1 days 1 gain -0.05 (-0.15 to 0.00) beats random same kind 31% without fault days -0.05 new day avg 1.09 losing days 4>4
+early16 t28_ts refused 1 days 1 gain -0.06 (-0.19 to 0.00) beats random same kind 29% without fault days -0.06 new day avg 3.63 losing days 4>4
+early16 t28_tt8 refused 1 days 1 gain -0.06 (-0.19 to 0.00) beats random same kind 33% without fault days -0.06 new day avg 1.34 losing days 4>4
+ret lost 200 rose 10 pct after sale: 64
+all books expiry lost 3126 rose 10 pct after sale: 62
+fill lost 323 rose 10 pct after sale: 25
+all books other days lost 10155 rose 10 pct after sale: 24
+distinct 1224 lost 729 {'SMALL_UP': 289, 'UP_5': 219, 'STRAIGHT': 180, 'UP_10': 41}
+      count  mean   std   min   50%   90%   max
+kind                                           
+fill  541.0  0.02  0.55 -3.34  0.11  0.42  2.92
+pb    371.0 -0.04  0.56 -2.53  0.05  0.55  1.29
+ret   312.0 -0.06  1.31 -6.40  0.07  1.06  6.06
+5198 {'1_stretch': 6, '1_stretch_CONTROL': 6, '1_stretch_both_hindsight': 1, '2_break_price': 6, '3_level_lost': 3, '3_level_lost_CONTROL': 3, '4_filler_yields': 1, '5_failed_retest_book': 3, '6_chop': 3, '7_old_extreme': 3, '7_old_extreme_CONTROL': 3, '8_real_run': 6}
+[waited 15 s, ran 174 s, 168 MB]

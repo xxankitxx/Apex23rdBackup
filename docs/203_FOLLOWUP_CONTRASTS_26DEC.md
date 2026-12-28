@@ -1,0 +1,9 @@
+# 203 · Follow-up on the four-book result
+
+26 December, after the 46-date scan. Exploratory by design. I had seen the regime averages, the two-loss effect and the dates of the outliers before specifying these comparisons. No claim of a fresh test set.
+
+1. Rebuild the pair and the four-source account with and without the two-loss rule. Require exact agreement with the earlier research implementation on funded daily results. Remove Breakout alone from the four-book account, retaining the same two-loss rule and the same account priority. Then apply the loss rule only to Leader and allow only Leader's aligned trend signals as additions to the pair. Compare allowing aligned trend without the loss rule. This isolates membership, trigger direction and loss memory.
+2. Test restricting the change to Opening Range in RANGE and EXHAUSTION, the two states in which its archive average was negative on at least five dates. Include RANGE alone. Examine displacement separately. A variant which makes money by cancelling a subsequently profitable trade is still charged that opportunity cost.
+3. Separately measure adding Leader only in RANGE, and only in WARMING. Its historical RANGE result changes sign between order streams. WARMING can mean insufficient observations at the start of a session. It cannot safely stand in for a market regime. Treat these as diagnostics, even if positive.
+4. Compare on matched dates. Require a known trigger regime for state-specific rules. Charge one day's actual modeled cash, preserve the one concurrent position and all-in whole lots, and repeat at 25 basis points adverse each side. Include tests excluding 17 November and 8 December together, and December and uninterrupted-tape subsamples. Report the two order streams separately, avoid independent replication claims, and do not promote any change.
+

@@ -1,0 +1,37 @@
+== ApexOptions.cmd check (.venv) 03:24:34
+No broken requirements found.
+ApexOptions installation check (offline)
+
+  [PASS] dashboard files, Nifty 50 roster and session observer
+  [PASS] configuration self-check
+  [PASS] Windows process priority support
+  [PASS] Shadow 24 paper comparison modules available. Check /shadow-24 after launch.
+  [PASS] python package numpy
+  [PASS] python package scipy
+  [PASS] python package pandas
+  [PASS] python package sklearn
+  [PASS] python package joblib
+  [PASS] python package fastapi
+  [PASS] python package uvicorn
+  [PASS] python package wsproto
+  [PASS] Breeze SDK installed
+  [PASS] python package truststore
+  [PASS] python package websocket
+  [PASS] python package socketio
+  [PASS] python package engineio
+  [PASS] pair account, its comparison accounts, next-print fills and net probability model — lead = Pullback first, Opening range second, no refusals
+  [PASS] apex.feed_breeze
+  [PASS] apex.engine_main
+  [PASS] apex.gateway
+  [PASS] apex.breadth_live
+  [PASS] apex.forecast_lab.live
+  [PASS] apex.engine.indworker
+pygame 2.6.1 (SDL 2.28.4, Python 3.13.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+  [PASS] pygame
+  [PASS] paper trading only
+  looking through the project's text files for stray credentials, this can take a minute or two ...
+  [PASS] no credential-shaped strings outside secrets/
+
+  Installation OK. Offline only. Run preflight before using live data.
+exit 0 03:28:04

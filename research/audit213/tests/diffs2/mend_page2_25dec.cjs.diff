@@ -1,0 +1,42 @@
+--- before:research/ui30/break/mend_page/root/tests/mend_page2_25dec.cjs
++++ now:tests/mend_page2_25dec.cjs
+@@ -29,3 +29,3 @@
+   P.show({...s,pos:null,published_s:103});
+-  A.equal(target.hidden,false);A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Conductor books · no trade on</span>');A.equal(P.matches(s),false);
++  A.equal(target.hidden,false);A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Live books · no trade on</span>');A.equal(P.matches(s),false);
+ });
+@@ -34,7 +34,7 @@
+   for(const patch of [{blackout:{on:true}},{phase:'CLOSED'},{feed:'RECONNECTING'},{health:{lag_s:6}},{champion:'trial_entry'}]){
+-    P.show({...s,...patch});A.equal(target.hidden,false,JSON.stringify(patch));A.equal(target.innerHTML,'<span>Conductor books · not compared now</span>',JSON.stringify(patch));A.equal(target.dataset.state,'inactive');
++    P.show({...s,...patch});A.equal(target.hidden,false,JSON.stringify(patch));A.equal(target.innerHTML,'<span>Live books · not compared now</span>',JSON.stringify(patch));A.equal(target.dataset.state,'inactive');
+   }
+-  P.hide();A.equal(target.innerHTML,'<span>Conductor books · waiting for data</span>');      // the page has no publication yet
+-  w.setS({...s,pos:null});P.hide();A.equal(target.innerHTML,'<span>Conductor books · no trade on</span>');
+-  w.setS(s);P.hide();A.equal(target.innerHTML,'<span>Conductor books · not compared now</span>');
++  P.hide();A.equal(target.innerHTML,'<span>Live books · waiting for data</span>');      // the page has no publication yet
++  w.setS({...s,pos:null});P.hide();A.equal(target.innerHTML,'<span>Live books · no trade on</span>');
++  w.setS(s);P.hide();A.equal(target.innerHTML,'<span>Live books · not compared now</span>');
+ });
+@@ -42,4 +42,4 @@
+   const {target,P}=strip(),s=snapshot(),flat={...s,pos:null};
+-  P.show(flat);P.pause(flat);A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Conductor books · no trade on</span>');
+-  P.show({...s,blackout:{on:true}});P.pause({...s,blackout:{on:true}});A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Conductor books · not compared now</span>');
++  P.show(flat);P.pause(flat);A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Live books · no trade on</span>');
++  P.show({...s,blackout:{on:true}});P.pause({...s,blackout:{on:true}});A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Live books · not compared now</span>');
+   P.show(s);P.pause(s);A.equal(target.dataset.state,'paused');A.match(target.innerHTML,/In favour/);A.equal(P.matches(s),false);
+@@ -50,6 +50,6 @@
+   P.show({...s,conductor:{...s.conductor,alignment:{...s.conductor.alignment,t_in:99}}});
+-  A.equal(target.dataset.state,'unavailable');A.equal(target.innerHTML,'<span>Conductor books · unavailable: the list is for another trade</span>');
+-  P.show({...s,conductor:{...s.conductor,alignment:null}});A.equal(target.innerHTML,'<span>Conductor books · unavailable: no list of books sent</span>');
+-  P.show({...s,conductor:{...s.conductor,members:[{book:srcBook}]}});A.equal(target.innerHTML,'<span>Conductor books · unavailable: the book list does not match</span>');
+-  delete w.ApexEvidence;P.show(s);A.equal(target.dataset.state,'unavailable');A.equal(target.innerHTML,'<span>Conductor books · Current positions unavailable</span>');
++  A.equal(target.dataset.state,'unavailable');A.equal(target.innerHTML,'<span>Live books · unavailable: the list is for another trade</span>');
++  P.show({...s,conductor:{...s.conductor,alignment:null}});A.equal(target.innerHTML,'<span>Live books · unavailable: no list of books sent</span>');
++  P.show({...s,conductor:{...s.conductor,members:[{book:srcBook}]}});A.equal(target.innerHTML,'<span>Live books · unavailable: the book list does not match</span>');
++  delete w.ApexEvidence;P.show(s);A.equal(target.dataset.state,'unavailable');A.equal(target.innerHTML,'<span>Live books · Current positions unavailable</span>');
+ });
+@@ -273,3 +273,3 @@
+   A.equal(el.h,'<small>If Nifty moves · in 5 min</small><span>−20<b class="down">−₹1055</b></span><span>−10<b class="down">−₹543</b></span><span>flat<b class="down">−₹25</b></span><span>+10<b class="up">+₹501</b></span><span>+20<b class="up">+₹1033</b></span>');
+-  A.match(el.attrs.title,/25150 CE \(100 units\).*bid now \(₹241\.65\).*charges are not/);
++  A.match(el.attrs.title,/25150 CALL \(100 units\).*bid now \(₹241\.65\).*charges are not/);
+   mk({})({options:[{...held,tag:'buy'}]});A.equal(el.h,'<small>If Nifty moves</small><span>shown while a trade is on</span>');A.equal(el.attrs.title,'');

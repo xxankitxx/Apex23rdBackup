@@ -1,0 +1,109 @@
+﻿day,account,n,mode,issue
+2026-10-19,conductor,2,depth,insufficient sell levels
+2026-10-19,trial_clock,2,depth,insufficient sell levels
+2026-10-19,trial_plan,2,depth,insufficient sell levels
+2026-10-19,trial_pressure,2,depth,insufficient sell levels
+2026-10-19,trial_clock_plan,2,depth,insufficient sell levels
+2026-10-19,trial_clock_pressure,2,depth,insufficient sell levels
+2026-10-19,trial_plan_pressure,2,depth,insufficient sell levels
+2026-10-19,trial_clock_plan_pressure,2,depth,insufficient sell levels
+2026-10-21,conductor,5,depth,depth top mismatch buy
+2026-10-21,trial_clock,5,depth,depth top mismatch buy
+2026-10-21,trial_plan,5,depth,depth top mismatch buy
+2026-10-21,trial_pressure,5,depth,depth top mismatch buy
+2026-10-21,trial_clock_plan,5,depth,depth top mismatch buy
+2026-10-21,trial_clock_pressure,5,depth,depth top mismatch buy
+2026-10-21,trial_plan_pressure,5,depth,depth top mismatch buy
+2026-10-21,trial_clock_plan_pressure,5,depth,depth top mismatch buy
+2026-10-22,trial_plan,5,depth,depth top mismatch sell
+2026-10-22,trial_clock_plan,5,depth,depth top mismatch sell
+2026-10-22,trial_plan_pressure,5,depth,depth top mismatch sell
+2026-10-22,trial_clock_plan_pressure,5,depth,depth top mismatch sell
+2026-10-23,conductor,3,depth,depth top mismatch buy
+2026-10-23,trial_clock,3,depth,depth top mismatch buy
+2026-10-23,trial_plan,3,depth,depth top mismatch buy
+2026-10-23,trial_pressure,3,depth,depth top mismatch buy
+2026-10-23,trial_clock_plan,3,depth,depth top mismatch buy
+2026-10-23,trial_clock_pressure,3,depth,depth top mismatch buy
+2026-10-23,trial_plan_pressure,3,depth,depth top mismatch buy
+2026-10-23,trial_clock_plan_pressure,3,depth,depth top mismatch buy
+2026-10-27,conductor,13,depth,insufficient buy levels
+2026-10-27,trial_clock,12,depth,insufficient buy levels
+2026-10-27,trial_plan,13,depth,insufficient buy levels
+2026-10-27,trial_pressure,13,depth,insufficient buy levels
+2026-10-27,trial_clock_plan,12,depth,insufficient buy levels
+2026-10-27,trial_clock_pressure,12,depth,insufficient buy levels
+2026-10-27,trial_plan_pressure,13,depth,insufficient buy levels
+2026-10-27,trial_clock_plan_pressure,12,depth,insufficient buy levels
+2026-10-28,conductor,7,depth,depth top mismatch buy
+2026-10-28,trial_clock,7,depth,depth top mismatch buy
+2026-10-28,trial_plan,7,depth,depth top mismatch buy
+2026-10-28,trial_pressure,7,depth,depth top mismatch buy
+2026-10-28,trial_clock_plan,7,depth,depth top mismatch buy
+2026-10-28,trial_clock_pressure,7,depth,depth top mismatch buy
+2026-10-28,trial_plan_pressure,7,depth,depth top mismatch buy
+2026-10-28,trial_clock_plan_pressure,7,depth,depth top mismatch buy
+2026-11-03,conductor,2,depth,missing buy depth
+2026-11-03,trial_clock,2,depth,missing buy depth
+2026-11-03,trial_plan,2,depth,missing buy depth
+2026-11-03,trial_pressure,2,depth,missing buy depth
+2026-11-03,trial_clock_plan,2,depth,missing buy depth
+2026-11-03,trial_clock_pressure,2,depth,missing buy depth
+2026-11-03,trial_plan_pressure,2,depth,missing buy depth
+2026-11-03,trial_clock_plan_pressure,2,depth,missing buy depth
+2026-11-09,conductor,7,depth,missing buy depth
+2026-11-09,trial_clock,7,depth,missing buy depth
+2026-11-09,trial_plan,7,depth,missing buy depth
+2026-11-09,trial_pressure,7,depth,missing buy depth
+2026-11-09,trial_clock_plan,7,depth,missing buy depth
+2026-11-09,trial_clock_pressure,7,depth,missing buy depth
+2026-11-09,trial_plan_pressure,7,depth,missing buy depth
+2026-11-09,trial_clock_plan_pressure,7,depth,missing buy depth
+2026-11-12,conductor,5,depth,depth top mismatch buy
+2026-11-12,trial_clock,5,depth,depth top mismatch buy
+2026-11-12,trial_plan,5,depth,depth top mismatch buy
+2026-11-12,trial_pressure,5,depth,depth top mismatch buy
+2026-11-12,trial_clock_plan,5,depth,depth top mismatch buy
+2026-11-12,trial_clock_pressure,5,depth,depth top mismatch buy
+2026-11-12,trial_plan_pressure,5,depth,depth top mismatch buy
+2026-11-12,trial_clock_plan_pressure,5,depth,depth top mismatch buy
+2026-11-23,conductor,6,depth,depth top mismatch buy
+2026-11-23,trial_clock,6,depth,depth top mismatch buy
+2026-11-23,trial_plan,6,depth,depth top mismatch buy
+2026-11-23,trial_pressure,6,depth,depth top mismatch buy
+2026-11-23,trial_clock_plan,6,depth,depth top mismatch buy
+2026-11-23,trial_clock_pressure,6,depth,depth top mismatch buy
+2026-11-23,trial_plan_pressure,6,depth,depth top mismatch buy
+2026-11-23,trial_clock_plan_pressure,6,depth,depth top mismatch buy
+2026-12-01,conductor,1,depth,insufficient sell levels
+2026-12-01,trial_clock,1,depth,insufficient sell levels
+2026-12-01,trial_plan,1,depth,insufficient sell levels
+2026-12-01,trial_pressure,1,depth,insufficient sell levels
+2026-12-01,trial_clock_plan,1,depth,insufficient sell levels
+2026-12-01,trial_clock_pressure,1,depth,insufficient sell levels
+2026-12-01,trial_plan_pressure,1,depth,insufficient sell levels
+2026-12-01,trial_clock_plan_pressure,1,depth,insufficient sell levels
+2026-12-03,conductor,1,depth,missing buy depth
+2026-12-03,trial_clock,1,depth,missing buy depth
+2026-12-03,trial_plan,1,depth,missing buy depth
+2026-12-03,trial_pressure,1,depth,missing buy depth
+2026-12-03,trial_clock_plan,1,depth,missing buy depth
+2026-12-03,trial_clock_pressure,1,depth,missing buy depth
+2026-12-03,trial_plan_pressure,1,depth,missing buy depth
+2026-12-03,trial_clock_plan_pressure,1,depth,missing buy depth
+2026-12-08,conductor,7,depth,insufficient buy levels
+2026-12-08,trial_clock,6,depth,insufficient buy levels
+2026-12-08,trial_plan,7,depth,insufficient buy levels
+2026-12-08,trial_pressure,7,depth,insufficient buy levels
+2026-12-08,trial_clock_plan,6,depth,insufficient buy levels
+2026-12-08,trial_clock_pressure,6,depth,insufficient buy levels
+2026-12-08,trial_plan_pressure,7,depth,insufficient buy levels
+2026-12-08,trial_clock_plan_pressure,6,depth,insufficient buy levels
+2026-12-11,conductor,2,depth,depth top mismatch sell
+2026-12-11,trial_clock,2,depth,depth top mismatch sell
+2026-12-11,trial_plan,2,depth,depth top mismatch sell
+2026-12-11,trial_pressure,2,depth,depth top mismatch sell
+2026-12-11,trial_clock_plan,2,depth,depth top mismatch sell
+2026-12-11,trial_clock_pressure,2,depth,depth top mismatch sell
+2026-12-11,trial_plan_pressure,2,depth,depth top mismatch sell
+2026-12-11,trial_clock_plan_pressure,2,depth,depth top mismatch sell

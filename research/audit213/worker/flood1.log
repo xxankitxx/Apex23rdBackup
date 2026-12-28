@@ -1,0 +1,5 @@
+worker pid 16232 ring wnsm_21766c5a
+startup {'wall_s': 23.64, 'cpu_s': 16.2, 'rss_mb': 77.4, 'threads': 7, 'nice': '16384', 'cmdline': ['-B', '-m', 'research.audits.doc210.live_worker', 'wnsm_21766c5a'], 'n_procs': 2}
+first_frame {'wall_s': 0.02, 'cpu_s': 0.2, 'rss_mb': 85.0}
+SHADOW 24 tracking 24 paper pairs. Session 82bea719. http://127.0.0.1:9488/shadow-24
+exit=124 03:31:01

@@ -1,0 +1,12 @@
+2026-12-28 03:43:52 ENGINE registry v3: 137 instruments, weekly 2026-12-29, next 2027-01-05
+engine built in 0.0 s wall; items 137, options 84
+worker ready after 9.0 s; now 150 real engine steps, 10 a second
+2026-12-28 03:44:04 mkt=10:00:00 ENGINE LIVE PAPER champion=conductor conductor=pair parallel=['trial_summit', 'trial_plan_pressure', 'trial_entry', 'conductor_y23', 'conductor_pf', 'conductor_p4', 'conductor_pp', 'conductor_pl']
+2026-12-28 03:44:04 mkt=10:00:00 ENGINE CONDUCTOR pool as of 2026-12-28: 2 pair(s) · apex_edge+free/full · spot_orb45+free/full
+2026-12-28 03:44:04 mkt=10:00:00 ENGINE CONDUCTOR PAIR: Pullback (apex_edge) first, Opening range (spot_orb45) second; no refusals; each trade leaves with its source book (docs/187, research/live23dec)
+2026-12-28 03:44:04 mkt=10:00:00 ENGINE FORECAST artefact for 2026-12-28: chronological: artefact 503e615a291e trained through 2026-11-11 · recorded as published 2026-11-11 16:36:35 IST, before the open of 2026-12-28
+2026-12-28 03:44:05 mkt=10:00:00 ENGINE mem_brk: no trade possible today: no nightly fall-levels file
+SHADOW 24 tracking 24 paper pairs. Session 015b8953. http://127.0.0.1:9487/shadow-24
+RESULT end to end: frames sent 150, read 150, most waiting 4, paused=False fault=None, worker alive=True
+close 0.57 s, raised None, worker code 0
+final report: status Stopped | steps 150 | sent 150 | consumed 150 | pairs 24 | comparable True | issues [] | pairs with an issue 0 []

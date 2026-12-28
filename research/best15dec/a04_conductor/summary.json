@@ -1,0 +1,1100 @@
+{
+ "finalists": {
+  "four_BG": {
+   "all36": {
+    "lost": 94,
+    "trades": 233,
+    "end_rs": 3869237074,
+    "deepest_fall_pct": -59.5
+   },
+   "live10": {
+    "lost": 23,
+    "trades": 56,
+    "end_rs": 647404,
+    "deepest_fall_pct": -59.2
+   },
+   "first18": {
+    "lost": 52,
+    "trades": 117,
+    "end_rs": 9314389,
+    "deepest_fall_pct": -54.6
+   },
+   "last18": {
+    "lost": 42,
+    "trades": 116,
+    "end_rs": 40451558,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 90,
+    "trades": 212,
+    "end_rs": 73580577,
+    "deepest_fall_pct": -59.5
+   },
+   "real_costs": {
+    "lost": 104,
+    "trades": 233,
+    "end_rs": 22294437,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 25,
+    "trades": 56,
+    "end_rs": 370066,
+    "deepest_fall_pct": -64.2
+   },
+   "refused_losers_smallwin_bigwin": [
+    27,
+    8,
+    0
+   ],
+   "days_better_worse_same_vs_four": [
+    13,
+    4,
+    19
+   ],
+   "vs_four_BG": {
+    "trades_added": 0,
+    "trades_dropped": 0,
+    "days_better": 0,
+    "days_worse": 0
+   },
+   "how": "Today's four + filter B + rule G (the yardstick)"
+  },
+  "four_fade3x_BG": {
+   "all36": {
+    "lost": 95,
+    "trades": 236,
+    "end_rs": 7272076212,
+    "deepest_fall_pct": -59.5
+   },
+   "live10": {
+    "lost": 24,
+    "trades": 57,
+    "end_rs": 555377,
+    "deepest_fall_pct": -59.3
+   },
+   "first18": {
+    "lost": 52,
+    "trades": 118,
+    "end_rs": 13705663,
+    "deepest_fall_pct": -54.6
+   },
+   "last18": {
+    "lost": 43,
+    "trades": 118,
+    "end_rs": 51710807,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 91,
+    "trades": 215,
+    "end_rs": 138405370,
+    "deepest_fall_pct": -59.5
+   },
+   "real_costs": {
+    "lost": 105,
+    "trades": 236,
+    "end_rs": 24130069,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 26,
+    "trades": 57,
+    "end_rs": 316132,
+    "deepest_fall_pct": -64.0
+   },
+   "refused_losers_smallwin_bigwin": [
+    28,
+    9,
+    0
+   ],
+   "days_better_worse_same_vs_four": [
+    14,
+    5,
+    17
+   ],
+   "vs_four_BG": {
+    "trades_added": 7,
+    "trades_dropped": 4,
+    "days_better": 4,
+    "days_worse": 1
+   },
+   "how": "Today's four + fade3x as an extra book + B + G",
+   "extra_book_trades": [
+    {
+     "day": "2026-11-03",
+     "in": "09:47",
+     "out": "10:14",
+     "side": "PE",
+     "ret_pct": -4.76,
+     "pnl_rs": -531219
+    },
+    {
+     "day": "2026-11-09",
+     "in": "11:38",
+     "out": "11:45",
+     "side": "PE",
+     "ret_pct": 32.41,
+     "pnl_rs": 4806126
+    },
+    {
+     "day": "2026-11-23",
+     "in": "09:36",
+     "out": "09:39",
+     "side": "CE",
+     "ret_pct": 49.61,
+     "pnl_rs": 236912305
+    },
+    {
+     "day": "2026-12-01",
+     "in": "09:31",
+     "out": "09:37",
+     "side": "PE",
+     "ret_pct": 14.49,
+     "pnl_rs": 349641792
+    },
+    {
+     "day": "2026-12-08",
+     "in": "09:32",
+     "out": "09:44",
+     "side": "PE",
+     "ret_pct": -13.98,
+     "pnl_rs": -772979776
+    },
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:49",
+     "side": "PE",
+     "ret_pct": 26.87,
+     "pnl_rs": 2078458564
+    }
+   ]
+  },
+  "four_fade60x_BG": {
+   "all36": {
+    "lost": 94,
+    "trades": 233,
+    "end_rs": 4847015986,
+    "deepest_fall_pct": -59.5
+   },
+   "live10": {
+    "lost": 23,
+    "trades": 56,
+    "end_rs": 809228,
+    "deepest_fall_pct": -59.3
+   },
+   "first18": {
+    "lost": 52,
+    "trades": 117,
+    "end_rs": 9314389,
+    "deepest_fall_pct": -54.6
+   },
+   "last18": {
+    "lost": 42,
+    "trades": 116,
+    "end_rs": 50677956,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 90,
+    "trades": 212,
+    "end_rs": 92174207,
+    "deepest_fall_pct": -59.5
+   },
+   "real_costs": {
+    "lost": 104,
+    "trades": 233,
+    "end_rs": 23052019,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 25,
+    "trades": 56,
+    "end_rs": 463265,
+    "deepest_fall_pct": -64.2
+   },
+   "refused_losers_smallwin_bigwin": [
+    28,
+    9,
+    0
+   ],
+   "days_better_worse_same_vs_four": [
+    14,
+    4,
+    18
+   ],
+   "vs_four_BG": {
+    "trades_added": 1,
+    "trades_dropped": 1,
+    "days_better": 1,
+    "days_worse": 0
+   },
+   "how": "Today's four + fade60x as an extra book + B + G",
+   "extra_book_trades": [
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:42",
+     "side": "PE",
+     "ret_pct": 51.11,
+     "pnl_rs": 2212503722
+    }
+   ]
+  },
+  "four_fade60x_BGx": {
+   "all36": {
+    "lost": 95,
+    "trades": 235,
+    "end_rs": 5114029531,
+    "deepest_fall_pct": -59.5
+   },
+   "live10": {
+    "lost": 23,
+    "trades": 56,
+    "end_rs": 809228,
+    "deepest_fall_pct": -59.3
+   },
+   "first18": {
+    "lost": 52,
+    "trades": 118,
+    "end_rs": 10458442,
+    "deepest_fall_pct": -54.6
+   },
+   "last18": {
+    "lost": 43,
+    "trades": 117,
+    "end_rs": 47589589,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 91,
+    "trades": 214,
+    "end_rs": 96921908,
+    "deepest_fall_pct": -59.5
+   },
+   "real_costs": {
+    "lost": 105,
+    "trades": 235,
+    "end_rs": 23156791,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 25,
+    "trades": 56,
+    "end_rs": 463265,
+    "deepest_fall_pct": -64.2
+   },
+   "refused_losers_smallwin_bigwin": [
+    26,
+    8,
+    0
+   ],
+   "days_better_worse_same_vs_four": [
+    14,
+    4,
+    18
+   ],
+   "vs_four_BG": {
+    "trades_added": 3,
+    "trades_dropped": 1,
+    "days_better": 2,
+    "days_worse": 1
+   },
+   "how": "Today's four + fade60x extra + B + G, part 2 of G not counting / not resting the extra book",
+   "extra_book_trades": [
+    {
+     "day": "2026-11-09",
+     "in": "14:18",
+     "out": "14:20",
+     "side": "PE",
+     "ret_pct": 12.26,
+     "pnl_rs": 2117811
+    },
+    {
+     "day": "2026-11-23",
+     "in": "10:16",
+     "out": "10:17",
+     "side": "CE",
+     "ret_pct": -6.04,
+     "pnl_rs": -17935918
+    },
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:42",
+     "side": "PE",
+     "ret_pct": 51.11,
+     "pnl_rs": 2334387484
+    }
+   ]
+  },
+  "three_fade3x_BG": {
+   "all36": {
+    "lost": 76,
+    "trades": 197,
+    "end_rs": 6180554852,
+    "deepest_fall_pct": -60.2
+   },
+   "live10": {
+    "lost": 21,
+    "trades": 47,
+    "end_rs": 464666,
+    "deepest_fall_pct": -59.9
+   },
+   "first18": {
+    "lost": 39,
+    "trades": 96,
+    "end_rs": 13232174,
+    "deepest_fall_pct": -50.7
+   },
+   "last18": {
+    "lost": 37,
+    "trades": 101,
+    "end_rs": 45475759,
+    "deepest_fall_pct": -60.2
+   },
+   "no_big_days": {
+    "lost": 72,
+    "trades": 176,
+    "end_rs": 116638198,
+    "deepest_fall_pct": -60.2
+   },
+   "real_costs": {
+    "lost": 85,
+    "trades": 197,
+    "end_rs": 24125799,
+    "deepest_fall_pct": -26.1
+   },
+   "real_costs_live10": {
+    "lost": 23,
+    "trades": 47,
+    "end_rs": 295541,
+    "deepest_fall_pct": -63.4
+   },
+   "refused_losers_smallwin_bigwin": [
+    21,
+    11,
+    0
+   ],
+   "days_better_worse_same_vs_four": [
+    20,
+    10,
+    6
+   ],
+   "vs_four_BG": {
+    "trades_added": 19,
+    "trades_dropped": 55,
+    "days_better": 15,
+    "days_worse": 11
+   },
+   "how": "ts_c20_9y + Opening range + Pullback (no Breakout) + fade3x extra + B + G",
+   "extra_book_trades": [
+    {
+     "day": "2026-11-03",
+     "in": "09:47",
+     "out": "10:14",
+     "side": "PE",
+     "ret_pct": -4.76,
+     "pnl_rs": -572214
+    },
+    {
+     "day": "2026-11-09",
+     "in": "11:38",
+     "out": "11:45",
+     "side": "PE",
+     "ret_pct": 32.41,
+     "pnl_rs": 4310982
+    },
+    {
+     "day": "2026-11-23",
+     "in": "09:36",
+     "out": "09:39",
+     "side": "CE",
+     "ret_pct": 49.61,
+     "pnl_rs": 136729044
+    },
+    {
+     "day": "2026-12-01",
+     "in": "09:31",
+     "out": "09:37",
+     "side": "PE",
+     "ret_pct": 14.49,
+     "pnl_rs": 341113809
+    },
+    {
+     "day": "2026-12-08",
+     "in": "09:32",
+     "out": "09:44",
+     "side": "PE",
+     "ret_pct": -13.98,
+     "pnl_rs": -649040727
+    },
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:49",
+     "side": "PE",
+     "ret_pct": 26.87,
+     "pnl_rs": 1745200730
+    }
+   ]
+  },
+  "cxe_three_BG": {
+   "all36": {
+    "lost": 73,
+    "trades": 188,
+    "end_rs": 5481722705,
+    "deepest_fall_pct": -60.2
+   },
+   "live10": {
+    "lost": 20,
+    "trades": 45,
+    "end_rs": 524105,
+    "deepest_fall_pct": -59.9
+   },
+   "first18": {
+    "lost": 36,
+    "trades": 91,
+    "end_rs": 17679832,
+    "deepest_fall_pct": -53.1
+   },
+   "last18": {
+    "lost": 37,
+    "trades": 97,
+    "end_rs": 30127761,
+    "deepest_fall_pct": -60.2
+   },
+   "no_big_days": {
+    "lost": 69,
+    "trades": 167,
+    "end_rs": 103549645,
+    "deepest_fall_pct": -60.2
+   },
+   "real_costs": {
+    "lost": 80,
+    "trades": 188,
+    "end_rs": 23980334,
+    "deepest_fall_pct": -26.1
+   },
+   "real_costs_live10": {
+    "lost": 21,
+    "trades": 45,
+    "end_rs": 329685,
+    "deepest_fall_pct": -63.6
+   },
+   "refused_losers_smallwin_bigwin": [
+    13,
+    7,
+    1
+   ],
+   "days_better_worse_same_vs_four": [
+    21,
+    11,
+    4
+   ],
+   "vs_four_BG": {
+    "trades_added": 21,
+    "trades_dropped": 66,
+    "days_better": 11,
+    "days_worse": 14
+   },
+   "how": "Leader by kind of day (ts_c20_9y expiry days, c20_9s others) + Opening range + Pullback, no Breakout, + B + G"
+  },
+  "cxe_three_fade3x_BG": {
+   "all36": {
+    "lost": 74,
+    "trades": 191,
+    "end_rs": 10304338467,
+    "deepest_fall_pct": -60.2
+   },
+   "live10": {
+    "lost": 21,
+    "trades": 46,
+    "end_rs": 440645,
+    "deepest_fall_pct": -60.0
+   },
+   "first18": {
+    "lost": 36,
+    "trades": 92,
+    "end_rs": 26019169,
+    "deepest_fall_pct": -53.1
+   },
+   "last18": {
+    "lost": 38,
+    "trades": 99,
+    "end_rs": 38563727,
+    "deepest_fall_pct": -60.2
+   },
+   "no_big_days": {
+    "lost": 70,
+    "trades": 170,
+    "end_rs": 194579353,
+    "deepest_fall_pct": -60.2
+   },
+   "real_costs": {
+    "lost": 81,
+    "trades": 191,
+    "end_rs": 25815966,
+    "deepest_fall_pct": -26.1
+   },
+   "real_costs_live10": {
+    "lost": 22,
+    "trades": 46,
+    "end_rs": 283748,
+    "deepest_fall_pct": -63.4
+   },
+   "refused_losers_smallwin_bigwin": [
+    14,
+    8,
+    1
+   ],
+   "days_better_worse_same_vs_four": [
+    22,
+    12,
+    2
+   ],
+   "vs_four_BG": {
+    "trades_added": 28,
+    "trades_dropped": 70,
+    "days_better": 15,
+    "days_worse": 15
+   },
+   "how": "Leader by kind of day + Opening range + Pullback, no Breakout, + fade3x extra + B + G",
+   "extra_book_trades": [
+    {
+     "day": "2026-11-03",
+     "in": "09:47",
+     "out": "10:14",
+     "side": "PE",
+     "ret_pct": -4.76,
+     "pnl_rs": -1074151
+    },
+    {
+     "day": "2026-11-09",
+     "in": "11:38",
+     "out": "11:45",
+     "side": "PE",
+     "ret_pct": 32.41,
+     "pnl_rs": 7411014
+    },
+    {
+     "day": "2026-11-23",
+     "in": "09:36",
+     "out": "09:39",
+     "side": "CE",
+     "ret_pct": 49.61,
+     "pnl_rs": 268889865
+    },
+    {
+     "day": "2026-12-01",
+     "in": "09:31",
+     "out": "09:37",
+     "side": "PE",
+     "ret_pct": 14.49,
+     "pnl_rs": 591570551
+    },
+    {
+     "day": "2026-12-08",
+     "in": "09:32",
+     "out": "09:44",
+     "side": "PE",
+     "ret_pct": -13.98,
+     "pnl_rs": -1082092599
+    },
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:49",
+     "side": "PE",
+     "ret_pct": 26.87,
+     "pnl_rs": 2909632089
+    }
+   ]
+  },
+  "cxe_four_fade3x_BG": {
+   "all36": {
+    "lost": 94,
+    "trades": 230,
+    "end_rs": 7431408450,
+    "deepest_fall_pct": -60.4
+   },
+   "live10": {
+    "lost": 24,
+    "trades": 56,
+    "end_rs": 530495,
+    "deepest_fall_pct": -59.3
+   },
+   "first18": {
+    "lost": 50,
+    "trades": 114,
+    "end_rs": 16520011,
+    "deepest_fall_pct": -60.3
+   },
+   "last18": {
+    "lost": 44,
+    "trades": 116,
+    "end_rs": 43830522,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 90,
+    "trades": 209,
+    "end_rs": 141439808,
+    "deepest_fall_pct": -64.4
+   },
+   "real_costs": {
+    "lost": 102,
+    "trades": 230,
+    "end_rs": 24698365,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 25,
+    "trades": 56,
+    "end_rs": 304714,
+    "deepest_fall_pct": -64.1
+   },
+   "refused_losers_smallwin_bigwin": [
+    20,
+    7,
+    1
+   ],
+   "days_better_worse_same_vs_four": [
+    21,
+    10,
+    4
+   ],
+   "vs_four_BG": {
+    "trades_added": 17,
+    "trades_dropped": 20,
+    "days_better": 9,
+    "days_worse": 6
+   },
+   "how": "Leader by kind of day + the other three + fade3x extra + B + G",
+   "extra_book_trades": [
+    {
+     "day": "2026-11-03",
+     "in": "09:47",
+     "out": "10:14",
+     "side": "PE",
+     "ret_pct": -4.76,
+     "pnl_rs": -611143
+    },
+    {
+     "day": "2026-11-09",
+     "in": "11:38",
+     "out": "11:45",
+     "side": "PE",
+     "ret_pct": 32.41,
+     "pnl_rs": 5061771
+    },
+    {
+     "day": "2026-11-23",
+     "in": "09:36",
+     "out": "09:39",
+     "side": "CE",
+     "ret_pct": 49.61,
+     "pnl_rs": 285574562
+    },
+    {
+     "day": "2026-12-01",
+     "in": "09:31",
+     "out": "09:37",
+     "side": "PE",
+     "ret_pct": 14.49,
+     "pnl_rs": 371663828
+    },
+    {
+     "day": "2026-12-08",
+     "in": "09:32",
+     "out": "09:44",
+     "side": "PE",
+     "ret_pct": -13.98,
+     "pnl_rs": -789915565
+    },
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:49",
+     "side": "PE",
+     "ret_pct": 26.87,
+     "pnl_rs": 2123998695
+    }
+   ]
+  },
+  "clock_fx_ts_11_BG": {
+   "all36": {
+    "lost": 96,
+    "trades": 254,
+    "end_rs": 4189333054,
+    "deepest_fall_pct": -61.1
+   },
+   "live10": {
+    "lost": 23,
+    "trades": 59,
+    "end_rs": 871644,
+    "deepest_fall_pct": -59.4
+   },
+   "first18": {
+    "lost": 53,
+    "trades": 125,
+    "end_rs": 12810747,
+    "deepest_fall_pct": -61.1
+   },
+   "last18": {
+    "lost": 43,
+    "trades": 129,
+    "end_rs": 31509138,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 90,
+    "trades": 229,
+    "end_rs": 181120065,
+    "deepest_fall_pct": -65.1
+   },
+   "real_costs": {
+    "lost": 103,
+    "trades": 254,
+    "end_rs": 21847662,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 24,
+    "trades": 59,
+    "end_rs": 475615,
+    "deepest_fall_pct": -64.2
+   },
+   "refused_losers_smallwin_bigwin": [
+    29,
+    23,
+    1
+   ],
+   "days_better_worse_same_vs_four": [
+    19,
+    9,
+    8
+   ],
+   "vs_four_BG": {
+    "trades_added": 33,
+    "trades_dropped": 12,
+    "days_better": 5,
+    "days_worse": 6
+   },
+   "how": "Leader by the clock: fx_c20_9y before 11:00, ts_c20_9y after, + the other three + B + G"
+  },
+  "clock_fx_ts_fade3x_BG": {
+   "all36": {
+    "lost": 100,
+    "trades": 258,
+    "end_rs": 4224774283,
+    "deepest_fall_pct": -68.2
+   },
+   "live10": {
+    "lost": 24,
+    "trades": 59,
+    "end_rs": 648243,
+    "deepest_fall_pct": -59.3
+   },
+   "first18": {
+    "lost": 54,
+    "trades": 126,
+    "end_rs": 14555922,
+    "deepest_fall_pct": -61.1
+   },
+   "last18": {
+    "lost": 46,
+    "trades": 132,
+    "end_rs": 27549998,
+    "deepest_fall_pct": -59.5
+   },
+   "no_big_days": {
+    "lost": 93,
+    "trades": 233,
+    "end_rs": 259112845,
+    "deepest_fall_pct": -65.1
+   },
+   "real_costs": {
+    "lost": 107,
+    "trades": 258,
+    "end_rs": 22146854,
+    "deepest_fall_pct": -42.9
+   },
+   "real_costs_live10": {
+    "lost": 25,
+    "trades": 59,
+    "end_rs": 351668,
+    "deepest_fall_pct": -64.2
+   },
+   "refused_losers_smallwin_bigwin": [
+    28,
+    22,
+    1
+   ],
+   "days_better_worse_same_vs_four": [
+    19,
+    9,
+    8
+   ],
+   "vs_four_BG": {
+    "trades_added": 41,
+    "trades_dropped": 16,
+    "days_better": 6,
+    "days_worse": 5
+   },
+   "how": "Leader by the clock (fx before 11:00, ts after) + the other three + fade3x extra + B + G",
+   "extra_book_trades": [
+    {
+     "day": "2026-11-03",
+     "in": "09:47",
+     "out": "10:14",
+     "side": "PE",
+     "ret_pct": -4.76,
+     "pnl_rs": -314873
+    },
+    {
+     "day": "2026-11-09",
+     "in": "11:38",
+     "out": "11:45",
+     "side": "PE",
+     "ret_pct": 32.41,
+     "pnl_rs": 6014385
+    },
+    {
+     "day": "2026-11-17",
+     "in": "09:49",
+     "out": "10:08",
+     "side": "PE",
+     "ret_pct": -16.73,
+     "pnl_rs": -2843386
+    },
+    {
+     "day": "2026-11-23",
+     "in": "09:36",
+     "out": "09:39",
+     "side": "CE",
+     "ret_pct": 49.61,
+     "pnl_rs": 157439090
+    },
+    {
+     "day": "2026-11-23",
+     "in": "10:16",
+     "out": "10:17",
+     "side": "CE",
+     "ret_pct": -6.04,
+     "pnl_rs": -29159130
+    },
+    {
+     "day": "2026-12-08",
+     "in": "09:32",
+     "out": "09:44",
+     "side": "PE",
+     "ret_pct": -13.98,
+     "pnl_rs": -462862875
+    },
+    {
+     "day": "2026-12-08",
+     "in": "10:27",
+     "out": "10:49",
+     "side": "PE",
+     "ret_pct": 26.87,
+     "pnl_rs": 1244589528
+    }
+   ]
+  }
+ },
+ "leave_one_extra_trade_out": {
+  "four_fade3x_BG": [
+   {
+    "left_out": "2026-11-03 09:47",
+    "its_ret_pct": -4.76,
+    "all36": 6608366800,
+    "first18": 12455037,
+    "last18": 51710807,
+    "live10": 555377,
+    "real_costs": 23913951
+   },
+   {
+    "left_out": "2026-11-09 11:38",
+    "its_ret_pct": 32.41,
+    "all36": 5439146304,
+    "first18": 10251628,
+    "last18": 51710807,
+    "live10": 555377,
+    "real_costs": 23328158
+   },
+   {
+    "left_out": "2026-11-23 09:36",
+    "its_ret_pct": 49.61,
+    "all36": 4860734331,
+    "first18": 13705663,
+    "last18": 34529607,
+    "live10": 555377,
+    "real_costs": 22925258
+   },
+   {
+    "left_out": "2026-12-01 09:31",
+    "its_ret_pct": 14.49,
+    "all36": 6351942751,
+    "first18": 13705663,
+    "last18": 45173276,
+    "live10": 487592,
+    "real_costs": 23795526
+   },
+   {
+    "left_out": "2026-12-08 09:32",
+    "its_ret_pct": -13.98,
+    "all36": 10256877882,
+    "first18": 13705663,
+    "last18": 72941412,
+    "live10": 780485,
+    "real_costs": 25007147
+   },
+   {
+    "left_out": "2026-12-08 10:27",
+    "its_ret_pct": 26.87,
+    "all36": 6914353736,
+    "first18": 13705663,
+    "last18": 49167409,
+    "live10": 529969,
+    "real_costs": 23974741
+   }
+  ],
+  "four_fade60x_BGx": [
+   {
+    "left_out": "2026-11-09 14:18",
+    "its_ret_pct": 12.26,
+    "all36": 4554342343,
+    "first18": 9314389,
+    "last18": 47589589,
+    "live10": 809228,
+    "real_costs": 22877176
+   },
+   {
+    "left_out": "2026-11-23 10:16",
+    "its_ret_pct": -6.04,
+    "all36": 5442660304,
+    "first18": 10458442,
+    "last18": 50677956,
+    "live10": 809228,
+    "real_costs": 23331634
+   },
+   {
+    "left_out": "2026-12-08 10:27",
+    "its_ret_pct": 51.11,
+    "all36": 4082390813,
+    "first18": 10458442,
+    "last18": 37990603,
+    "live10": 647404,
+    "real_costs": 22399209
+   }
+  ]
+ },
+ "half_checks": {
+  "L: top 10 on first18, beat four+B+G on last18": [
+   0,
+   10,
+   "L|c20_9s|B0|bg",
+   0.5
+  ],
+  "L: top 10 on last18, beat four+B+G on first18": [
+   0,
+   10,
+   "L|ts_c20_9y|B1|bg",
+   1.0
+  ],
+  "L: pools": 36,
+  "L: beat four+B+G on all36 money": 0,
+  "L: fewer losers AND more money": 0,
+  "L: beat on first18, last18, live, real costs together": [],
+  "X: top 10 on first18, beat four+B+G on last18": [
+   0,
+   10,
+   "X|tp_c20_9y|c20_9s|B1|bg",
+   0.85
+  ],
+  "X: top 10 on last18, beat four+B+G on first18": [
+   0,
+   10,
+   "X|fr_c20_9y|fx_c20_9y|B1|bg",
+   0.56
+  ],
+  "X: pools": 306,
+  "X: beat four+B+G on all36 money": 2,
+  "X: fewer losers AND more money": 2,
+  "X: beat on first18, last18, live, real costs together": [],
+  "C: top 10 on first18, beat four+B+G on last18": [
+   0,
+   10,
+   "C|c20_9e|tp_c20_9y|11.0|B1|bg",
+   0.25
+  ],
+  "C: top 10 on last18, beat four+B+G on first18": [
+   0,
+   10,
+   "C|fr_c20_9y|ts_c20_9y|11.0|B1|bg",
+   0.88
+  ],
+  "C: pools": 93,
+  "C: beat four+B+G on all36 money": 1,
+  "C: fewer losers AND more money": 0,
+  "C: beat on first18, last18, live, real costs together": [],
+  "C2: top 10 on first18, beat four+B+G on last18": [
+   0,
+   10,
+   "C|st15_c20_9y|c20_9x|11.0|B1|bg",
+   0.58
+  ],
+  "C2: top 10 on last18, beat four+B+G on first18": [
+   0,
+   10,
+   "C|fr_c20_9y|st15_c20_9y|11.0|B1|bg",
+   0.69
+  ],
+  "C2: pools": 213,
+  "C2: beat four+B+G on all36 money": 0,
+  "C2: fewer losers AND more money": 0,
+  "C2: beat on first18, last18, live, real costs together": [],
+  "E: top 10 on first18, beat four+B+G on last18": [
+   0,
+   10,
+   "E|c20_9s|p02_top1|bg",
+   0.25
+  ],
+  "E: top 10 on last18, beat four+B+G on first18": [
+   3,
+   10,
+   "E|ts_c20_9y|p02_clock|x2",
+   0.62
+  ],
+  "E: pools": 468,
+  "E: beat four+B+G on all36 money": 16,
+  "E: fewer losers AND more money": 11,
+  "E: beat on first18, last18, live, real costs together": [
+   "E|ts_c20_9y|fade60x|x2"
+  ],
+  "F: top 10 on first18, beat four+B+G on last18": [
+   2,
+   10,
+   "F|ch_break|bg",
+   0.22
+  ],
+  "F: top 10 on last18, beat four+B+G on first18": [
+   2,
+   10,
+   "F|p02_clock|x2",
+   0.27
+  ],
+  "F: pools": 198,
+  "F: beat four+B+G on all36 money": 22,
+  "F: fewer losers AND more money": 0,
+  "F: beat on first18, last18, live, real costs together": [
+   "F|fade60x|x2"
+  ]
+ },
+ "variants_tried": 1422,
+ "all_rows": "rows_L/X/C/C2/E/F/Z.json (one row per pool: [lost, trades, end_rs, deepest fall] per window)",
+ "name_key": "L|lead|B1 with Breakout / B0 without|rule ; X|expiry-day book|other-day book|B1/B0|rule ; C|morning book|afternoon book|cut hour|B1/B0|rule ; E|lead|extra book|rule (three books, no Breakout) ; F|extra|rule (four + extra) ; XE|expiry book|other book|extra|rule. rule: bg = B + G, x2 = part 2 of G neither counts nor rests the extra book, x1 = does not count it but rests it, plain = no rule"
+}

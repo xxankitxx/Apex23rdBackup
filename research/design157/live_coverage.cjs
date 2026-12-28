@@ -50,16 +50,32 @@ assert.equal(partial.scope,'49/50 scored');
 assert.ok(Math.abs(partial.quality-.60*(1-roster[48][2]/100))<1e-8);
 const fallback=report(60);
 fallback.stocks[0][3]=null;
-assert.equal(update(60,fallback).scope,'49/50 scored'); // cannot splice a different source
+const paired=update(60,fallback);
+assert.equal(paired.scope,'50/50 scored');
+assert.ok(Math.abs(paired.quality-.60)<1e-9); // one name gets exactly one weight
+assert.ok(paired.items.some(x=>x.startsWith('Primary at both')));
+const opposite=snap(60);
+opposite.eq[0].ltp=100.5; // higher than the old candle (100), lower than the old primary (101)
+assert.ok(w.ApexStocks(opposite,'CE').detail.includes('49 support and 1 oppose'));
+opposite.eq[0].id=1001;
+assert.equal(w.ApexStocks(opposite,'CE').scope,'49/50 scored');
+opposite.eq[0].id=0; opposite.eq[0].age_s=11; // a stock price may be ten seconds old (was five)
+assert.equal(w.ApexStocks(opposite,'CE').scope,'49/50 scored');
 const duplicate=report(60);
 duplicate.stocks[49]=duplicate.stocks[0];
 assert.equal(update(60,duplicate).scope,'14/50 fresh');
 assert.equal(update(60,report(61)).scope,'14/50 fresh');
-assert.equal(update(60,report(55)).scope,'14/50 fresh'); // old observer cannot score its stale candles
+assert.equal(update(60,report(49)).scope,'14/50 scored'); // candles 11.4 s old by their own stamp: fresh primary pairs only
 const reset=report(60);reset.stream='reconnected';
-assert.equal(update(60,reset).value,null);
+assert.equal(update(60,reset).scope,'50/50 scored'); // candles of the same name and weight date cross a candle reconnect
+const noPrimary={...snap(60),eq:[]};
+assert.equal(w.ApexStocks(noPrimary,'CE').scope,'50/50 scored'); // the candles alone still pair across that reconnect
 w.niftyBreadth=[report(61),report(60)];
 assert.equal(w.ApexStocks(snap(60),'CE').scope,'50/50 scored');
+// A new main-feed connection no longer clears the separate candle history.
+const again=w.ApexStocks({...snap(60),reconnects:1},'CE');
+assert.equal(again.scope,'50/50 scored');
+assert.ok(!again.items.some(x=>x.startsWith('Primary at both')));
 const reading=()=>w.ApexLevels(snap(60),'CE',{}).anchor.forStrike(25500);
 const show=()=>reading().items.join(' ');
 const matrix=reading().matrix;

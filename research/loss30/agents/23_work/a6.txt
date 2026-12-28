@@ -1,0 +1,52 @@
+orbfade trades
+2026-11-16 10:02:00 11:14:24 PE 25350 44.3 WON peak 65.8 COUNCIL GIVEBACK
+2026-11-18 9:55:00 9:57:34 CE 25200 -8.6 SMALL_UP peak 2.8 COUNCIL FWD_TRAIL
+2026-11-19 10:03:00 10:06:07 PE 25300 -9.8 SMALL_UP peak 3.3 COUNCIL FWD_TRAIL
+2026-11-20 10:01:00 10:05:36 PE 25500 -1.7 UP_10 peak 14.8 COUNCIL FWD_TRAIL
+2026-11-25 9:46:00 10:04:56 PE 25850 2.8 WON peak 8.0 COUNCIL STALL_LOCK
+2026-11-26 9:57:00 10:29:27 CE 25700 15.2 WON peak 27.7 COUNCIL STALL_LOCK
+2026-11-27 10:10:00 10:17:46 CE 25750 4.6 WON peak 9.4 COUNCIL STALL_LOCK
+2026-11-30 9:46:00 10:12:18 PE 25900 5.2 WON peak 12.8 COUNCIL STALL_LOCK
+2026-12-02 9:46:00 10:09:40 CE 25650 -7.0 SMALL_UP peak 4.5 COUNCIL FWD_TRAIL
+2026-12-03 9:55:00 9:57:26 CE 25750 -9.4 SMALL_UP peak 2.5 COUNCIL FWD_TRAIL
+2026-12-04 10:19:01 10:20:17 CE 25500 -12.5 SMALL_UP peak 1.1 COUNCIL FWD_TRAIL
+2026-12-07 9:52:00 9:58:41 PE 25850 0.4 WON peak 9.1 COUNCIL BE_LOCK
+2026-12-09 9:46:00 9:54:01 PE 26100 -3.7 UP_5 peak 6.2 COUNCIL FWD_TRAIL
+2026-12-10 9:46:00 10:19:55 PE 26100 29.5 WON peak 44.5 COUNCIL FWD_TRAIL
+2026-12-11 9:46:00 9:56:00 PE 25750 -8.4 UP_5 peak 5.5 COUNCIL FWD_TRAIL
+2026-12-14 9:53:00 10:01:23 CE 25850 3.3 WON peak 22.5 COUNCIL STALL_LOCK
+2026-12-16 9:50:00 9:52:46 CE 25800 -9.4 STRAIGHT peak 0.7 COUNCIL FWD_TRAIL
+2026-12-17 9:48:01 9:57:03 CE 25450 6.0 WON peak 16.8 COUNCIL STALL_LOCK
+2026-12-18 9:51:00 10:15:05 CE 25550 14.4 WON peak 27.9 COUNCIL STALL_LOCK
+2026-12-21 10:25:00 10:48:07 CE 25550 2.4 WON peak 10.3 COUNCIL BE_LOCK
+2026-12-23 10:06:01 10:13:11 PE 25550 9.4 WON peak 19.7 COUNCIL STALL_LOCK
+2026-12-24 10:00:00 10:15:26 CE 25400 -15.5 STRAIGHT peak -0.1 COUNCIL FWD_TRAIL
+blocked in the pair as one account
+2026-10-28 apex_edge 12:32:08 12:58:59 CE 22600 19.9
+2026-11-12 apex_edge 10:25:21 10:55:21 CE 25300 0.2
+2026-11-13 orb_right 10:50:01 11:13:30 CE 25200 -11.3
+2026-11-17 orb_right 10:23:14 10:24:16 CE 25300 -11.7
+2026-12-14 orb_right 10:17:57 10:20:18 PE 26000 -10.6
+2026-12-22 apex_edge 10:19:40 10:21:38 PE 25500 -9.1
+2026-12-23 apex_edge 11:02:55 11:32:55 PE 25450 1.0
+pair one                   lost 11 day +9.03 odd +13.20 even +4.87 worst -22.3 grow x8.21 | without orbfade best day +9.68
+pair|orbfade               lost 11 day +5.37 odd +7.87 even +2.88 worst -15.8 grow x4.04 | without orbfade best day +4.96
+Pullback|Opening|orbfade   lost 12 day +3.07 odd +5.11 even +1.04 worst -11.0 grow x2.29 | without orbfade best day +2.78
+three books one account    lost 13 day +10.94 odd +15.17 even +6.71 worst -22.3 grow x11.42 | without orbfade best day +9.75
+pair|idle                  lost 11 day +4.52 odd +6.60 even +2.43 worst -11.1 grow x3.27 | without orbfade best day +4.84
+random single buys on the same days as the partner: as good as orbfade 0.0 %
+2026-12-16 -22.3 [('apex_edge', '9:40:01', '9:52:33', 'CE', 25800, -10.1, 'UP_5'), ('apex_edge', '10:17:50', '10:47:50', 'PE', 25850, -3.5, 'UP_5'), ('orb_right', '12:36:25', '13:18:44', 'PE', 25750, -10.3, None)] Leader 8.6
+2026-11-03 -20.7 [('apex_edge', '9:43:11', '9:55:13', 'CE', 23500, -11.7, 'UP_5'), ('orb_right', '10:15:31', '10:16:56', 'CE', 23550, -10.2, None)] Leader 0.0
+2026-11-30 -11.2 [('orb_right', '11:35:19', '12:00:47', 'CE', 25800, -11.2, None)] Leader 0.0
+2026-12-21 -11.1 [('orb_right', '10:24:48', '10:46:46', 'PE', 25650, -11.1, None)] Leader -28.9
+2026-11-12 -10.8 [('orb_right', '10:15:03', '10:25:28', 'CE', 25350, -10.8, None)] Leader 3.6
+2026-10-19 -10.8 [('orb_right', '12:19:14', '12:22:56', 'PE', 23150, -10.8, None)] Leader 0.0
+apex_edge minutes held a day 39
+orb_right minutes held a day 17
+c20_9y minutes held a day 59
+orbfade minutes held a day 11
+sq_expand minutes held a day 53
+apex_edge c20_9y 17 % of the time the other is also in; same side 61 % of that
+orb_right c20_9y 17 % of the time the other is also in; same side 100 % of that
+apex_edge orb_right 2 % of the time the other is also in; same side 100 % of that
+[waited 90 s, ran 50 s, 348 MB]

@@ -5,11 +5,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {chromium}=require('playwright');
 const {market,trade,sideWatch,anchorReport}=require('./live_model.cjs');
 const {report,snap}=require('./live_coverage.cjs');
+if(process.env.APEX_SYNTHETIC_ONLY==='1')
+  assert.equal(process.argv.length,3,'Synthetic-only UI validation accepts just the fixture directory');
 const dir=path.resolve(process.argv[2]);
 const read=k=>JSON.parse(fs.readFileSync(path.join(dir,k+'.json'),'utf8'));
 const app=path.resolve(__dirname,'../../apex/static');
 const widths=[320,360,390,540,719,720,768,820,821,900,1024,1249,1250,1366,1440,1600,1920];
 const flat=read('flat'), held=read('entry');
+const originalHolding=structuredClone(held);
 assert.equal(held.conductor.alignment.src,held.pos.src);
 const marks=held.conductor.alignment.rows;
 Object.assign(marks[0],{rr:'CE',strike:25250,state:'for'});
@@ -24,9 +27,21 @@ Object.assign(marks[3],{pending:true});
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',x=>{if(/TypeError|ReferenceError|SyntaxError|Market evidence unavailable/.test(x.text())) errors.push(x.text().slice(0,250));});
-  let base=app,coverage=false,watching=false;
+  let base=app,coverage=false,watching=false,session=null;
   await page.route('**/*',r=>{
     const u=new URL(r.request().url()), key=u.pathname==='/'?'index.html':u.pathname.replace(/^\/static\//,'');
+    if(session && u.hostname==='fixture.test' && u.pathname==='/api/evidence')return r.fulfill({json:session,headers:{'X-Apex-Build':'171.1'}});
+    if(base===app && u.hostname==='fixture.test' && key==='live/indicators.json') {
+      return r.fulfill({json:{ok:true,t:'10:22',nb:67,count:{n:127,off:51},
+        hist:{bull:Array(97).fill(1),side:Array(97).fill(1),bear:Array(97).fill(1)},breaches:[{t:'10:52'}]}});
+    }
+    // The archived HTML is only a geometry baseline. It predates the mmSide fix.
+    if(base===app && u.hostname==='fixture.test' && key==='live/money_map.json') {
+      const leg={pnl_cr:2,collected_cr:23,near_oi_chg30:1,itm_cr:7,px:30,oi:100000};
+      return r.fulfill({json:{ok:true,day:'2026-12-22',expiry:'2026-12-22',t:'09:27',F:25250,
+        ref_min:12,f30:4,gap:0,maxpain:25250,step_cr_100:8,call:leg,put:leg,n_quoted:1,n_strikes:1,
+        book_from:'2026-12-21',rows:[{k:25250,c:leg,p:leg,atm:true}]}});
+    }
     if(coverage && u.hostname==='fixture.test' && key==='live/nifty_breadth.json') return r.fulfill({json:report(0)});
     if(watching && u.hostname==='fixture.test' && key==='live/side_watch.json') return r.fulfill({json:sideWatch});
     const f=path.resolve(base,key);
@@ -44,17 +59,40 @@ Object.assign(marks[3],{pending:true});
     const r=document.querySelector(q).getBoundingClientRect();
     return [Math.round(r.width),Math.round(r.height)];
   }));
-  const widthsOK=async()=>{const bad=await page.evaluate(()=>['.bar','.jumps','#pos','#liveAccounts','#liveEvidence','#insFactors','#insWatch','#peerBooks','body']
+  const widthsOK=async()=>{const bad=await page.evaluate(()=>['.bar','.jumps','#pos','#liveAccounts','#liveEvidence','#insFactors','#insWatch','#peerBooks','#heldcard','body']
      .filter(q=>{const n=document.querySelector(q);return n&&n.scrollWidth>n.clientWidth+1;}));
      assert.deepEqual(bad,[],`overflow at ${page.viewportSize().width}px in ${bad}`);};
   const prior=new Map();
-  if(fs.existsSync(path.join(dir,'before','index.html'))){
+  assert.ok(fs.existsSync(path.join(dir,'before','index.html')),'Missing original layout fixture');
+  {
     base=path.join(dir,'before');await page.goto('http://fixture.test/');await paint(held);
     for(const width of widths){await view(width);prior.set(width,await dimensions());}
   }
+  assert.equal(prior.size,17,'Every baseline width is required');
   base=app;await view(1440);await page.goto('http://fixture.test/');
   await paint(flat);assert.equal(await get('#peerBooks').isVisible(),false);
+  await get('#mmapbody tbody tr').first().waitFor({timeout:2500});
+  await get('#indchint .pn-stale').first().waitFor({timeout:2500});
+  assert.match(await get('#indchint').innerText(),/timing mismatch/);
+  assert.match(await get('#indbbody').innerText(),/67 closed minutes.*97 history rows/);
+  assert.doesNotMatch(await get('#indbbody').innerText(),/10:52/);
+  assert.match(await get('#liveJump option[value=peerBooks]').textContent(),/flat/);
+  assert.equal((await get('#mmapbody').innerText()).match(/in 12 min/g)?.length,3);
+  assert.equal(await get('#insFactors details:visible').count(),6);
+  assert.equal(await get('#heldcard').isVisible(),false);
+  await get('#marketEvidence > summary').click();
+  await get('#jumpScores').click();
+  assert.equal(await get('#insFactors details:visible').count(),6);
+  // First validate the untouched four-account state. Only then exercise
+  // intentionally varied peer positions. Keep the critical comparison independent.
+  await paint(originalHolding);
+  await get('#peerBooks').waitFor({state:'visible',timeout:2400});
+  assert.match(await get('#peerBooks').innerText(),/Source/);
+  assert.equal(await get('#heldcard small').count(),6);
+  assert.equal(await get('.summitAccount').count(),4);
   await paint(held);
+  assert.match(await get('#heldcard').innerText(),/Entry unavailable/);
+  assert.equal(await get('#heldcard small').count(),6);
   assert.equal(await get('.summitAccount').count(),4);
   const list=await get('#peerBooks').innerText();
   for(const word of ['Breakout','Leader','Opening range','Filler','pending','Pullback','25250 CE','25200 PE']) assert.ok(list.includes(word),word);
@@ -72,6 +110,9 @@ Object.assign(marks[3],{pending:true});
   Object.assign(flagged.conductor.parallel[1],{trades:2,depth_priced:2,depth_net:-145.5,funded_net:-152.75});
   await paint(flagged);
   assert.match(await get('#pbtag').innerText(),/STALE MARK/);
+  assert.match(await get('#insHeadline').innerText(),/stale mark/i);
+  assert.match(await get('#heldcard').innerText(),/stale mark/i);
+  assert.doesNotMatch(await get('#insReadout').innerText(),/Combined score/);
   assert.match(await get('.summitHealth').innerText(),/Pressure source occupied/i);
   assert.match(await get('.summitAccount').first().innerText(),/1\/2 priced/);
   assert.match(await get('.summitAccount').nth(1).innerText(),/Depth net est/);
@@ -79,6 +120,8 @@ Object.assign(marks[3],{pending:true});
   assert.match(await get('.summitAccount').nth(1).innerText(),/All-in net est/);
   await paint(held);
   assert.doesNotMatch(await get('#pbtag').innerText(),/STALE MARK/);
+  assert.doesNotMatch(await get('#insHeadline').innerText(),/stale mark/i);
+  assert.doesNotMatch(await get('#heldcard').innerText(),/stale mark/i);
   for (const w of widths) {
     await view(w);await widthsOK();
     if(prior.has(w)) {
@@ -97,7 +140,10 @@ Object.assign(marks[3],{pending:true});
     assert.ok(gap>=0 && gap<45,'target occluded '+gap+' at '+w);
   }
   await hop('view'); assert.equal(await get('#liveEvidence').isVisible(),false);
-  await hop('view'); assert.equal(await get('#liveEvidence').isVisible(),true);
+  assert.equal(await get('#heldcard').isVisible(),false);
+  await get('#jumpScores').click();
+  assert.equal(await get('#liveEvidence').isVisible(),true);
+  assert.equal(await get('#heldcard').isVisible(),true);
   const put=structuredClone(held);
   put.pos.rr=put.conductor.alignment.rr='PE';
   put.conductor.alignment.key=put.pos.key=put.pos.key.replace(/CE$/,'PE');
@@ -135,6 +181,7 @@ Object.assign(marks[3],{pending:true});
   current.conductor.alignment.rows[0].strike=24950;current.conductor.alignment.rows[1].strike=25000;
   const publish=async s=>page.evaluate(s=>window.ApexInsights.update(s),s);
   await publish(current);
+  assert.match(await get('#heldcard').innerText(),/pre-trigger → now/);
   assert.match(await get('#insReadout').innerText(),/8\/8.*Nifty futures.*24900 CE/);
   await hop('insReview');
   assert.match(await get('#insHistory').innerText(),/Well supported/);
@@ -152,10 +199,16 @@ Object.assign(marks[3],{pending:true});
     await get('#liveEvidence').evaluate(n=>n.scrollIntoView({block:'center'}));await settled();await widthsOK();
     await get('#liveEvidence').screenshot({path:path.join(dir,'evidence-'+width+'.png'),animations:'disabled'});
   }
+  // Screen captures can take longer than the stale-state limit. Supply a
+  // fresh constructed publication before navigating. The no-data timeout
+  // and duplicate timestamp tests below still use the real browser clock.
+  await publish({...current,published_s:1091.5});
+  assert.equal(await get('#liveJump option[value="insWatch"]').isDisabled(),false);
   await view(1440);await hop('insWatch');assert.match(await get('#insAnchors').innerText(),/09:15/);
   const exited={...market(92),conductor:policy};
   exited.trades=[{...current.pos,pnl_rs:-600,time_out:'09:36:02'}];
   await publish(exited);
+  assert.equal(await get('#heldcard').isVisible(),false);
   assert.match(await get('#insHistory').innerText(),/Loss[\s\S]+Well supported/);
   assert.equal(await get('#peerBooks').isVisible(),false);
   await publish({...exited,feed:'DONE',phase:'CLOSED'});
@@ -189,6 +242,12 @@ Object.assign(marks[3],{pending:true});
   });
   await publish(stocks(0));
   assert.match(await get('#insStocks').innerText(),/50\/50 fresh/);
+  assert.match(await get('#insReadout').innerText(),/Observed points/);
+  assert.match(await get('#insReadout').innerText(),/Grade withheld/);
+  assert.match(await get('#insRequirements').innerText(),/more coverage pts/);
+  assert.match(await get('#insRequirements').innerText(),/Top bid/);
+  assert.match(await get('#insHeadline').innerText(),/Call .*pts observed.*Put .*pts observed/s);
+  assert.match(await get('#insWatchStatus').innerText(),/AVWAP/);
   const result=await page.evaluate(({stream,reports})=>{
     const times=[];
     stream.forEach((s,i)=>{
@@ -200,7 +259,7 @@ Object.assign(marks[3],{pending:true});
   console.log('50 names, levels, flows, OI, IV, anchors and ledger, browser median/p95 ms',result[45],result[86]);
   const ledger=get('#insLedgerBody .ins-ledger');
   assert.equal(await ledger.locator('tbody tr').count(),6);
-  assert.match(await get('#insReadout').innerText(),/7\/7 peers.*21\/21 strikes.*10\/10 IV legs/);
+  assert.match(await get('#insReadout').innerText(),/7\/7 other premiums matched.*21\/21 strikes.*10\/10 IV legs/);
   await ledger.locator('caption').evaluate(n=>n.insertAdjacentText('afterbegin','SYNTHETIC EXAMPLE · '));
   await ledger.screenshot({path:path.join(dir,'ledger.png'),animations:'disabled'});
   assert.match(await get('#insHeadline').innerText(),/50\/50 scored/);
@@ -215,6 +274,17 @@ Object.assign(marks[3],{pending:true});
   assert.equal(await swings.locator('tbody tr').count(),8);
   assert.equal(await swings.locator('tbody td small').count(),16);
   assert.match(await swings.innerText(),/8\/8 with a confirmed swing/);
+  assert.equal(await get('#insPositioning tbody tr').count(),6);
+  await page.evaluate(()=>{document.getElementById('insBasket').open=true;});
+  await get('#insBasketRows table').waitFor({timeout:2500});
+  assert.equal(await get('#insBasketRows tbody tr').count(),8);
+  assert.equal(await get('#insBasketRows button').count(),8);
+  await get('#insBasketRows button[data-rr="PE"][data-k="25700"]').evaluate(b=>b.click());
+  assert.match(await get('#insReadout').innerText(),/25700 PE/);
+  await get('#insBasketRows button[data-rr="CE"][data-k="25600"]').evaluate(b=>b.click());
+  assert.match(await get('#insReadout').innerText(),/25600 CE/);
+  await view(320); await widthsOK(); await view(1440);
+  await page.evaluate(()=>{document.getElementById('insBasket').open=false;});
   // Change the bid without changing grade or coverage and verify the final
   // message of a burst reaches the screen, even if no more updates follow.
   await page.evaluate(({s,b})=>{
@@ -355,6 +425,35 @@ Object.assign(marks[3],{pending:true});
     console.log('Stress updates, median/p95 ms',durations.length,durations[Math.floor(durations.length*.5)],durations[Math.floor(durations.length*.95)]);
     }
   }
+  // No service is running. Serve constructed snapshots through the same browser endpoint.
+  const fixture=require('./live_session.cjs');
+  async function sessionPage(packet,s){
+    session=packet;
+    await page.goto('http://fixture.test/');
+    const wait=page.waitForResponse(r=>r.url().endsWith('/api/evidence'),{timeout:4000});
+    await page.evaluate(x=>window.ApexInsights.update(x),s);
+    await (await wait).finished();
+    await page.evaluate(x=>window.ApexInsights.update(x),s);
+    await page.waitForTimeout(300);
+    await page.evaluate(x=>window.ApexInsights.update(x),s);
+    assert.match(await get('#insHeadline').innerText(),/Observer/);
+  }
+  await sessionPage(fixture.start,fixture.flat);
+  const sections=['Room','Zones','Queue','Risk','Breadth','Health'];
+  await page.evaluate(keys=>{for(const id of keys)document.querySelector('#session'+id).open=true;},sections);
+  for(const id of sections)await get('#session'+id+' table').first().waitFor({timeout:2000});
+  for(const w of widths){await view(w);await widthsOK();}
+  assert.doesNotMatch(await get('#sessionEvidence').innerText(),/NaN|undefined|Infinity/);
+  await sessionPage(fixture.opened,fixture.held);
+  if(!await get('#sessionRoom').evaluate(n=>n.open))await get('#sessionRoom summary').click();
+  // Details render on the asynchronous toggle event. Check the painted
+  // header after it exists. Chrome may uppercase the header through CSS.
+  await get('#sessionRoom th').filter({hasText:/Pre-trigger/i}).first().waitFor({state:'visible',timeout:2500});
+  assert.match(await get('#sessionRoom').innerText(),/Pre-trigger/i);
+  await sessionPage(fixture.closed,fixture.end);
+  if(!await get('#insReview').evaluate(n=>n.open))await get('#insReview summary').click();
+  await get('#insHistory').getByText(/Session observer/i).first().waitFor({state:'visible',timeout:2500});
+  assert.match(await get('#insReview').innerText(),/Session observer/i);
   assert.deepEqual(errors,[]);
   console.log('PASS', widths.length,'widths, ',prior.size,'baseline comparisons, side changes, stale, freeze, review, menu and restoration.');
  } finally {await browser.close();}

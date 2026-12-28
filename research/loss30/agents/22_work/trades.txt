@@ -1,0 +1,56 @@
+== STRAIGHT
+2026-12-22 13:46:14 c20_9y 25350CE ask 28.50 -19.9% held 1m peak +0.5 | bid after: 5s +0.0 15s -12.8 30s -13.2 60s -14.7 120s -20.7 300s +61.8 600s +49.8 | prem60 +25.1 dear_n 3 | prev -15.5(STRAIGHT) n 11 side won 0.33 other 0.53 hold same 9 other 0
+2026-12-22 11:20:08 c20_9y 25450PE ask 75.35 -16.6% held 5m peak +0.7 | bid after: 5s -1.1 15s -4.0 30s -2.5 60s -4.4 120s -6.9 300s -15.1 600s -9.4 | prem60 +11.1 dear_n 4 | prev +3.1(WON) n 7 side won 0.45 other 0.28 hold same 5 other 0
+2026-12-21 09:59:36 c20_9y 25600CE ask 102.50 -16.2% held 3m peak +0.2 | bid after: 5s -0.8 15s -1.8 30s -4.6 60s -3.0 120s -7.7 300s -14.9 600s -15.2 | prem60 -9.5 dear_n 2 | prev +8.5(WON) n 1 side won 0.41 other 0.41 hold same 0 other 2
+2026-12-22 10:26:33 c20_9y 25400CE ask 84.85 -16.0% held 3m peak -0.2 | bid after: 5s -1.1 15s -2.0 30s -3.3 60s -9.6 120s -10.0 300s -22.9 600s -27.7 | prem60 +11.3 dear_n 3 | prev -15.6(STRAIGHT) n 5 side won 0.30 other 0.34 hold same 2 other 0
+2026-12-08 09:54:39 c20_9y 26000PE ask 73.65 -16.0% held 3m peak +0.0 | bid after: 5s -1.4 15s -2.4 30s -6.0 60s -9.6 120s -11.1 300s -14.5 600s -13.8 | prem60 +13.8 dear_n 5 | prev +5.6(WON) n 2 side won 0.45 other 0.33 hold same 1 other 1
+== DEAR
+2026-12-01 14:21:13 c20_9y 25900PE ask 41.80 -21.1% held 1m peak +1.4 | bid after: 5s +0.0 15s -1.1 30s -9.3 60s -12.7 120s -23.3 300s -43.3 600s -66.9 | prem60 +19.9 dear_n 3 | prev +3.6(WON) n 16 side won 0.47 other 0.43 hold same 1 other 0
+2026-12-22 13:46:14 c20_9y 25350CE ask 28.50 -19.9% held 1m peak +0.5 | bid after: 5s +0.0 15s -12.8 30s -13.2 60s -14.7 120s -20.7 300s +61.8 600s +49.8 | prem60 +25.1 dear_n 3 | prev -15.5(STRAIGHT) n 11 side won 0.33 other 0.53 hold same 9 other 0
+2026-11-23 14:34:36 c20_9y 25450PE ask 46.65 -19.6% held 2m peak +4.3 | bid after: 5s -3.9 15s -4.2 30s +1.4 60s +0.2 120s -21.3 300s +5.7 600s +7.9 | prem60 +7.8 dear_n 4 | prev -0.3(UP_10) n 21 side won 0.49 other 0.40 hold same 2 other 1
+2026-12-15 10:52:18 c20_9y 25850CE ask 86.65 -18.6% held 3m peak +9.9 | bid after: 5s -1.4 15s -6.3 30s -1.6 60s -2.4 120s -9.6 300s -27.6 600s -40.6 | prem60 +22.8 dear_n 3 | prev -13.5(UP_5) n 8 side won 0.42 other 0.44 hold same 4 other 1
+2026-11-23 12:55:23 c20_9y 25500PE ask 75.85 -18.4% held 1m peak +4.9 | bid after: 5s +1.3 15s +1.7 30s -4.1 60s -7.6 120s -12.3 300s -10.3 600s -12.7 | prem60 +15.4 dear_n 4 | prev -16.9(SMALL_UP) n 17 side won 0.50 other 0.39 hold same 3 other 0
+== GAVE BACK 5%+
+2026-12-15 10:52:18 c20_9y 25850CE ask 86.65 -18.6% held 3m peak +9.9 | bid after: 5s -1.4 15s -6.3 30s -1.6 60s -2.4 120s -9.6 300s -27.6 600s -40.6 | prem60 +22.8 dear_n 3 | prev -13.5(UP_5) n 8 side won 0.42 other 0.44 hold same 4 other 1
+2026-12-08 13:37:36 apex_edge 26050PE ask 72.60 -17.9% held 5m peak +13.4 | bid after: 5s -3.9 15s +0.6 30s -3.9 60s -5.9 120s -5.8 300s -9.4 600s -6.2 | prem60 -5.8 dear_n 1 | prev +18.6(WON) n 4 side won 0.43 other 0.46 hold same 3 other 0
+2026-12-14 12:12:00 noise_brk 25850PE ask 127.55 -17.9% held 16m peak +6.1 | bid after: 5s -2.1 15s -0.0 30s -3.2 60s +0.9 120s -4.9 300s -1.4 600s -2.8 | prem60 +9.3 dear_n 4 | prev +4.7(WON) n 1 side won 0.50 other 0.45 hold same 5 other 0
+2026-12-01 11:00:11 c20_9y 25950PE ask 93.90 -16.5% held 12m peak +5.3 | bid after: 5s -3.2 15s -0.9 30s -0.1 60s -7.4 120s -9.4 300s -9.1 600s -1.5 | prem60 +8.1 dear_n 2 | prev -11.8(UP_5) n 6 side won 0.46 other 0.36 hold same 3 other 1
+2026-12-08 12:20:14 c20_9y 26050PE ask 68.15 -16.4% held 5m peak +7.5 | bid after: 5s -2.3 15s -4.5 30s -9.5 60s +2.6 120s -5.2 300s -13.6 600s -32.6 | prem60 +17.9 dear_n 4 | prev -16.3(SMALL_UP) n 9 side won 0.43 other 0.44 hold same 1 other 1
+== BEST WINNERS
+2026-12-08 10:15:05 c20_9y 25950CE ask 100.55 +92.5% held 14m peak +110.5 | bid after: 5s +9.3 15s +5.1 30s +16.0 60s +32.8 120s +24.9 300s +32.9 600s +63.9 | prem60 +23.8 dear_n 4 | prev -16.0(STRAIGHT) n 3 side won 0.36 other 0.32 hold same 4 other 1
+2026-12-01 12:04:42 c20_9y 25850CE ask 81.95 +73.3% held 12m peak +90.1 | bid after: 5s -1.8 15s -3.4 30s -1.3 60s +4.1 120s +8.9 300s +28.2 600s +36.1 | prem60 +7.1 dear_n 3 | prev -15.2(STRAIGHT) n 9 side won 0.40 other 0.42 hold same 7 other 0
+2026-12-11 11:50:43 c20_9y 25650CE ask 179.85 +68.3% held 72m peak +85.1 | bid after: 5s +0.7 15s -0.2 30s +1.1 60s +1.4 120s +1.8 300s +2.7 600s +1.9 | prem60 -0.4 dear_n 0 | prev -6.6(UP_5) n 2 side won 0.31 other 0.30 hold same 2 other 1
+2026-12-22 14:30:41 c20_9y 25350CE ask 45.35 +67.5% held 6m peak +87.7 | bid after: 5s +0.7 15s -2.1 30s +21.3 60s +39.7 120s +39.0 300s +77.2 600s +125.6 | prem60 +31.1 dear_n 4 | prev +6.0(WON) n 15 side won 0.37 other 0.53 hold same 3 other 1
+2026-11-17 13:04:22 c20_9y 25450PE ask 50.00 +66.6% held 5m peak +79.8 | bid after: 5s +1.3 15s +5.7 30s -3.0 60s +9.6 120s +20.5 300s +74.8 600s +78.6 | prem60 +19.5 dear_n 3 | prev +17.4(WON) n 7 side won 0.41 other 0.54 hold same 6 other 0
+== days: pair against the most likely HEDGE pick (FOUR, 2 books)
+2026-11-12 weights {'apex_edge': np.float64(0.13), 'orb_right': np.float64(0.13), 'c20_9y': np.float64(0.74), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair -10.8 pick +3.8
+2026-11-13 weights {'apex_edge': np.float64(0.13), 'orb_right': np.float64(0.1), 'c20_9y': np.float64(0.76), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair -3.8 pick -24.0
+2026-11-16 weights {'apex_edge': np.float64(0.23), 'orb_right': np.float64(0.11), 'c20_9y': np.float64(0.66), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair -9.6 pick -15.2
+2026-11-17 weights {'apex_edge': np.float64(0.28), 'orb_right': np.float64(0.11), 'c20_9y': np.float64(0.61), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +30.1 pick +352.0
+2026-11-18 weights {'apex_edge': np.float64(0.08), 'orb_right': np.float64(0.04), 'c20_9y': np.float64(0.88), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +3.1 pick -29.6
+2026-11-19 weights {'apex_edge': np.float64(0.09), 'orb_right': np.float64(0.05), 'c20_9y': np.float64(0.86), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +20.6 pick +24.2
+2026-11-20 weights {'apex_edge': np.float64(0.08), 'orb_right': np.float64(0.05), 'c20_9y': np.float64(0.86), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +52.9 pick +30.7
+2026-11-23 weights {'apex_edge': np.float64(0.15), 'orb_right': np.float64(0.05), 'c20_9y': np.float64(0.8), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +16.5 pick -67.4
+2026-11-25 weights {'apex_edge': np.float64(0.25), 'orb_right': np.float64(0.07), 'c20_9y': np.float64(0.68), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +87.4 pick +23.1
+2026-11-26 weights {'apex_edge': np.float64(0.29), 'orb_right': np.float64(0.08), 'c20_9y': np.float64(0.63), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +17.8 pick +26.8
+2026-11-27 weights {'apex_edge': np.float64(0.28), 'orb_right': np.float64(0.07), 'c20_9y': np.float64(0.65), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +32.5 pick +28.9
+2026-11-30 weights {'apex_edge': np.float64(0.27), 'orb_right': np.float64(0.08), 'c20_9y': np.float64(0.65), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair -11.2 pick +0.0
+2026-12-01 weights {'apex_edge': np.float64(0.27), 'orb_right': np.float64(0.07), 'c20_9y': np.float64(0.65), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +7.0 pick +125.8
+2026-12-02 weights {'apex_edge': np.float64(0.16), 'orb_right': np.float64(0.05), 'c20_9y': np.float64(0.79), 'noise_brk': np.float64(0.0)} pick ['c20_9y', 'apex_edge'] pair +4.8 pick +15.6
+2026-12-03 weights {'apex_edge': np.float64(0.09), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.74), 'noise_brk': np.float64(0.15)} pick ['c20_9y', 'noise_brk'] pair +5.9 pick -6.8
+2026-12-04 weights {'apex_edge': np.float64(0.09), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.73), 'noise_brk': np.float64(0.15)} pick ['c20_9y', 'noise_brk'] pair -7.1 pick -14.3
+2026-12-07 weights {'apex_edge': np.float64(0.1), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.71), 'noise_brk': np.float64(0.17)} pick ['c20_9y', 'noise_brk'] pair +8.6 pick -27.1
+2026-12-08 weights {'apex_edge': np.float64(0.13), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.65), 'noise_brk': np.float64(0.19)} pick ['c20_9y', 'noise_brk'] pair -5.3 pick +9.7
+2026-12-09 weights {'apex_edge': np.float64(0.13), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.67), 'noise_brk': np.float64(0.18)} pick ['c20_9y', 'noise_brk'] pair +4.2 pick -20.3
+2026-12-10 weights {'apex_edge': np.float64(0.15), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.62), 'noise_brk': np.float64(0.2)} pick ['c20_9y', 'noise_brk'] pair -0.3 pick +17.8
+2026-12-11 weights {'apex_edge': np.float64(0.13), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.66), 'noise_brk': np.float64(0.19)} pick ['c20_9y', 'noise_brk'] pair +17.8 pick +86.3
+2026-12-14 weights {'apex_edge': np.float64(0.1), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.72), 'noise_brk': np.float64(0.15)} pick ['c20_9y', 'noise_brk'] pair +4.0 pick -22.5
+2026-12-15 weights {'apex_edge': np.float64(0.11), 'orb_right': np.float64(0.02), 'c20_9y': np.float64(0.73), 'noise_brk': np.float64(0.14)} pick ['c20_9y', 'noise_brk'] pair +11.3 pick -48.5
+2026-12-16 weights {'apex_edge': np.float64(0.15), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.64), 'noise_brk': np.float64(0.18)} pick ['c20_9y', 'noise_brk'] pair -22.3 pick -12.2
+2026-12-17 weights {'apex_edge': np.float64(0.14), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.68), 'noise_brk': np.float64(0.16)} pick ['c20_9y', 'noise_brk'] pair +6.7 pick -32.8
+2026-12-18 weights {'apex_edge': np.float64(0.14), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.7), 'noise_brk': np.float64(0.13)} pick ['c20_9y', 'apex_edge'] pair +18.7 pick +11.6
+2026-12-21 weights {'apex_edge': np.float64(0.15), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.7), 'noise_brk': np.float64(0.12)} pick ['c20_9y', 'apex_edge'] pair -11.1 pick -28.9
+2026-12-22 weights {'apex_edge': np.float64(0.16), 'orb_right': np.float64(0.03), 'c20_9y': np.float64(0.61), 'noise_brk': np.float64(0.19)} pick ['c20_9y', 'noise_brk'] pair -7.7 pick -65.1
+2026-12-23 weights {'apex_edge': np.float64(0.21), 'orb_right': np.float64(0.04), 'c20_9y': np.float64(0.5), 'noise_brk': np.float64(0.25)} pick ['c20_9y', 'noise_brk'] pair -7.9 pick -30.8
+2026-12-24 weights {'apex_edge': np.float64(0.22), 'orb_right': np.float64(0.04), 'c20_9y': np.float64(0.53), 'noise_brk': np.float64(0.22)} pick ['c20_9y', 'apex_edge'] pair +18.2 pick -0.2
+[waited 0 s, ran 28 s, 359 MB]

@@ -1,0 +1,92 @@
+[
+ {
+  "day": "2026-10-28",
+  "book": "ts_c20_9y",
+  "side": "PE",
+  "t_in": 1793174331.0,
+  "sold_pct": -5.8,
+  "own_pct": -3.4,
+  "own_hold_min": 15
+ },
+ {
+  "day": "2026-10-28",
+  "book": "ts_c20_9y",
+  "side": "CE",
+  "t_in": 1793175726.0,
+  "sold_pct": -5.6,
+  "own_pct": -3.8,
+  "own_hold_min": 16
+ },
+ {
+  "day": "2026-10-28",
+  "book": "ts_c20_9y",
+  "side": "PE",
+  "t_in": 1793178889.0,
+  "sold_pct": -1.9,
+  "own_pct": -2.1,
+  "own_hold_min": 15
+ },
+ {
+  "day": "2026-11-05",
+  "book": "spot_orb45",
+  "side": "CE",
+  "t_in": 1793862404.8,
+  "sold_pct": -1.7,
+  "own_pct": 21.0,
+  "own_hold_min": 56
+ },
+ {
+  "day": "2026-11-13",
+  "book": "spot_orb45",
+  "side": "PE",
+  "t_in": 1794558839.2,
+  "sold_pct": -3.3,
+  "own_pct": -20.5,
+  "own_hold_min": 51
+ },
+ {
+  "day": "2026-11-19",
+  "book": "noise_brk",
+  "side": "CE",
+  "t_in": 1795068120.0,
+  "sold_pct": -0.1,
+  "own_pct": -3.8,
+  "own_hold_min": 38
+ },
+ {
+  "day": "2026-11-26",
+  "book": "apex_edge",
+  "side": "PE",
+  "t_in": 1795674252.3,
+  "sold_pct": -6.6,
+  "own_pct": -9.7,
+  "own_hold_min": 21
+ },
+ {
+  "day": "2026-11-30",
+  "book": "noise_brk",
+  "side": "CE",
+  "t_in": 1796015460.0,
+  "sold_pct": -2.1,
+  "own_pct": 4.6,
+  "own_hold_min": 27
+ },
+ {
+  "day": "2026-12-02",
+  "book": "ts_c20_9y",
+  "side": "PE",
+  "t_in": 1796189133.0932152,
+  "sold_pct": -6.5,
+  "own_pct": -10.5,
+  "own_hold_min": 24
+ },
+ {
+  "day": "2026-12-11",
+  "book": "noise_brk",
+  "side": "CE",
+  "t_in": 1796974080.0897982,
+  "sold_pct": -8.4,
+  "own_pct": -14.6,
+  "own_hold_min": 52
+ }
+]

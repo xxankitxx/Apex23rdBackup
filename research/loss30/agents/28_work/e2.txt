@@ -1,0 +1,23 @@
+23/24's stored fades by exit: {'60min': {'size': 360, 'mean': 0.59}, 'far': {'size': 360, 'mean': 1.19}, 'mid': {'size': 360, 'mean': 1.42}}
+same day 359 same side 334 same minute (2 min) 229 theirs 1.35 mine mid -0.08 mine real -0.16
+two-year pair day -0.17 losing 263
+two years fade real                added 327 lost 144 avg -0.22 losing days 263>268 gain -0.76 (np.float64(-1.85), np.float64(0.35)) odd -1.37 even -0.15 halves -0.65 -0.88 without best 5 -1.47 best 1 -0.98
+two years follow real              added 327 lost 137 avg -0.78 losing days 263>269 gain -0.67 (np.float64(-1.49), np.float64(0.15)) odd -0.74 even -0.61 halves +0.13 -1.48 without best 5 -1.13 best 1 -0.80
+   random side and time: [-0.27, -0.65, -0.67, -1.67, 0.62, -0.37]
+two years fade br                  added 327 lost 204 avg -0.72 losing days 263>276 gain -0.95 (np.float64(-1.92), np.float64(-0.01)) odd -0.58 even -1.32 halves -0.98 -0.91 without best 5 -1.39 best 1 -1.04
+two years follow br                added 327 lost 210 avg -0.96 losing days 263>272 gain -0.67 (np.float64(-1.52), np.float64(0.16)) odd -0.10 even -1.25 halves +0.36 -1.70 without best 5 -1.03 best 1 -0.76
+   random side and time: [0.03, -1.22, -0.81, -1.54, 0.0, -0.09]
+two years fade mid                 added 327 lost 204 avg +0.10 losing days 263>274 gain -0.26 (np.float64(-1.4), np.float64(0.9)) odd -0.20 even -0.31 halves -0.29 -0.22 without best 5 -0.86 best 1 -0.40
+two years follow mid               added 327 lost 206 avg -0.99 losing days 263>272 gain -0.74 (np.float64(-1.03), np.float64(-0.44)) odd -0.36 even -1.11 halves -0.56 -0.91 without best 5 -0.90 best 1 -0.78
+   random side and time: [0.16, -0.76, -0.29, -1.21, 0.51, -0.52]
+two years their own trades         added 304 lost 165 avg +2.10 losing days 263>256 gain +1.42 (np.float64(0.19), np.float64(2.64)) odd +1.86 even +0.97 halves +1.45 +1.38 without best 5 +0.83 best 1 +1.29
+recorded 22 mine same day 22 same side 21 recorded avg 2.34 mine 1.53 link 0.33
+last30 rebuilt fades 24 lost 12 avg 0.56 with +20/-10 -0.8
+last30 pair + rebuilt fade         added 15 lost 8 avg +2.59 losing days 11>16 gain +1.33 (np.float64(-3.79), np.float64(7.19)) odd -4.81 even +7.47 without best 5 -4.77 best 1 -1.09
+last30 rebuilt, +20/-10            added 15 lost 10 avg -1.50 losing days 11>15 gain -0.79 (np.float64(-4.27), np.float64(2.76)) odd -6.35 even +4.76 without best 5 -5.10 best 1 -2.22
+last30 pair + RECORDED fade cost   added 15 lost 8 avg +3.40 losing days 11>13 gain +1.90 (np.float64(-2.57), np.float64(7.04)) odd +1.97 even +1.84 without best 5 -4.08 best 1 +0.07
+last30 pair + RECORDED fade cost1  added 15 lost 8 avg +3.23 losing days 11>14 gain +1.91 (np.float64(-2.58), np.float64(7.02)) odd +2.01 even +1.81 without best 5 -4.09 best 1 +0.09
+early16 rebuilt fades 11 lost 5 avg 0.06 with +20/-10 -3.13
+early16 pair + rebuilt fade        added 9 lost 5 avg -0.74 losing days 6>6 gain -1.65 (np.float64(-6.52), np.float64(3.96)) odd -4.05 even +0.75 without best 5 -7.47 best 1 -3.78
+early16 rebuilt, +20/-10           added 9 lost 7 avg -3.84 losing days 6>7 gain -2.74 (np.float64(-7.79), np.float64(3.07)) odd -3.62 even -1.87 without best 5 -8.84 best 1 -5.09
+[waited 0 s, ran 15 s, 444 MB]

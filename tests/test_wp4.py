@@ -173,7 +173,10 @@ def test_trades_csv_columns():
            "mid_out", "ret_pct_mid", "stop_fut", "peak_pts", "exit_quote_age", "band_fallback",
            "spot_in", "best_spot", "stop_spot", "lock_armed", "lock_armed_at", "lock_floor", "best_prem",
            "trigger_ltp", "fill_delay_s", "fill_slip", "exit_trigger_px",
-           "exit_fill_delay_s"]                           # 3 Nov: the exit's own wait
+           "exit_fill_delay_s",                           # 3 Nov: the exit's own wait
+           "fill_entry", "fill_exit", "fill_in", "fill_out", "fees_rs", "net_rs", "unpriced",   # 23 Dec: account fills
+           "fill_in_why", "fill_out_why", "fill_in_age",
+           "trigger_bid", "trigger_ask", "trigger_quote_age", "ask_slip"]                                         # 23 Dec: weaker-basis reasons
     assert head == old + new                              # existing columns keep their order
     r = dict(zip(head, rows[1]))
     assert r["episode"] == "9" and r["mid_out"] == "155.0" and r["band_fallback"] == "False"

@@ -1,0 +1,316 @@
+{
+ "rules": {
+  "r1_late_take": {
+   "name": "r1_late_take",
+   "lost": 75,
+   "trades": 227,
+   "lost_change": -4,
+   "end_rs": 306910355680,
+   "x": 1.742,
+   "x_first18": 1.28,
+   "x_last18": 1.361,
+   "x_live": 1.035,
+   "x_costs": 1.036,
+   "x_nobig": 1.39,
+   "fall": -43.9,
+   "big": 44,
+   "alpha_big": 44,
+   "refused": [
+    2,
+    1,
+    0
+   ],
+   "days": [
+    0,
+    0,
+    36
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": [
+    9,
+    18,
+    75719
+   ],
+   "how": "Trades entered from 14:00 only: from minute 5 after entry, the option is sold at the bid the first second the bid is 3 % or more over the entry price. Nothing else changes.",
+   "days_changed": 11,
+   "days_better": 7,
+   "days_worse": 4,
+   "alpha_trades_changed_or_dropped": 12,
+   "new_or_changed_trades": 12,
+   "worst_day_pct": -28.1,
+   "first18_rs": 91146114,
+   "last18_rs": 327569292,
+   "live10_rs": 2418121,
+   "costs_rs": 33743280,
+   "nobig_rs": 4614664306
+  },
+  "r2_edge_swap15": {
+   "name": "r2_edge_swap15",
+   "lost": 78,
+   "trades": 233,
+   "lost_change": -1,
+   "end_rs": 373066161847,
+   "x": 2.117,
+   "x_first18": 1.757,
+   "x_last18": 1.205,
+   "x_live": 1.0,
+   "x_costs": 1.053,
+   "x_nobig": 2.122,
+   "fall": -43.9,
+   "big": 44,
+   "alpha_big": 44,
+   "refused": [
+    6,
+    6,
+    0
+   ],
+   "days": [
+    6,
+    1,
+    29
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": [
+    9,
+    18,
+    75719
+   ],
+   "how": "Edge (apex_edge) signals between 11:00 and 13:00 are not taken; instead fade_switch may trade the opposite side for 15 minutes after each such Edge paper entry. fade_switch trades at no other time.",
+   "days_changed": 7,
+   "days_better": 6,
+   "days_worse": 1,
+   "alpha_trades_changed_or_dropped": 8,
+   "new_or_changed_trades": 14,
+   "worst_day_pct": -28.1,
+   "first18_rs": 125122504,
+   "last18_rs": 290124856,
+   "live10_rs": 2336228,
+   "costs_rs": 34288149,
+   "nobig_rs": 7047949691
+  },
+  "r3_edge_swap10": {
+   "name": "r3_edge_swap10",
+   "lost": 77,
+   "trades": 226,
+   "lost_change": -2,
+   "end_rs": 283120276458,
+   "x": 1.607,
+   "x_first18": 1.433,
+   "x_last18": 1.12,
+   "x_live": 1.0,
+   "x_costs": 1.035,
+   "x_nobig": 1.614,
+   "fall": -43.9,
+   "big": 44,
+   "alpha_big": 44,
+   "refused": [
+    6,
+    5,
+    0
+   ],
+   "days": [
+    6,
+    1,
+    29
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": [
+    9,
+    18,
+    75719
+   ],
+   "how": "As r2 with a 10-minute window.",
+   "days_changed": 7,
+   "days_better": 6,
+   "days_worse": 1,
+   "alpha_trades_changed_or_dropped": 8,
+   "new_or_changed_trades": 7,
+   "worst_day_pct": -28.1,
+   "first18_rs": 102086761,
+   "last18_rs": 269734925,
+   "live10_rs": 2336228,
+   "costs_rs": 33701349,
+   "nobig_rs": 5359130779
+  },
+  "r4_late_take_plus_swap15": {
+   "name": "r4_late_take_plus_swap15",
+   "lost": 74,
+   "trades": 233,
+   "lost_change": -5,
+   "end_rs": 650554254960,
+   "x": 3.692,
+   "x_first18": 2.25,
+   "x_last18": 1.64,
+   "x_live": 1.035,
+   "x_costs": 1.091,
+   "x_nobig": 2.937,
+   "fall": -43.9,
+   "big": 44,
+   "alpha_big": 44,
+   "refused": [
+    8,
+    7,
+    0
+   ],
+   "days": [
+    6,
+    1,
+    29
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": [
+    9,
+    18,
+    75719
+   ],
+   "how": "r1 and r2 together.",
+   "days_changed": 16,
+   "days_better": 13,
+   "days_worse": 3,
+   "alpha_trades_changed_or_dropped": 20,
+   "new_or_changed_trades": 26,
+   "worst_day_pct": -28.1,
+   "first18_rs": 160272325,
+   "last18_rs": 394921526,
+   "live10_rs": 2418121,
+   "costs_rs": 35541279,
+   "nobig_rs": 9754124231
+  },
+  "r5_late_take_plus_swap10": {
+   "name": "r5_late_take_plus_swap10",
+   "lost": 73,
+   "trades": 226,
+   "lost_change": -6,
+   "end_rs": 493225553367,
+   "x": 2.8,
+   "x_first18": 1.834,
+   "x_last18": 1.525,
+   "x_live": 1.035,
+   "x_costs": 1.071,
+   "x_nobig": 2.239,
+   "fall": -43.9,
+   "big": 44,
+   "alpha_big": 44,
+   "refused": [
+    8,
+    6,
+    0
+   ],
+   "days": [
+    6,
+    1,
+    29
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": [
+    9,
+    18,
+    75719
+   ],
+   "how": "r1 and r3 together.",
+   "days_changed": 16,
+   "days_better": 13,
+   "days_worse": 3,
+   "alpha_trades_changed_or_dropped": 20,
+   "new_or_changed_trades": 19,
+   "worst_day_pct": -28.1,
+   "first18_rs": 130638505,
+   "last18_rs": 367272113,
+   "live10_rs": 2418121,
+   "costs_rs": 34902275,
+   "nobig_rs": 7436415195
+  }
+ },
+ "alpha": {
+  "lost": 79,
+  "trades": 227,
+  "end_rs": 176183435905,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ "variants_tried_in_account": 607,
+ "screen_cells_counted_without_account_runs": 11040,
+ "coin_toss": {
+  "r1_late_take": {
+   "what": "the same exit on 20 alpha trades drawn at random from those entered before 14:00",
+   "draws": 40,
+   "pass_": 0,
+   "as_good": 0,
+   "median_x": 0.466,
+   "median_lost_change": 0,
+   "by_hour": {
+    "hour9": [
+     0,
+     0.16
+    ],
+    "hour10": [
+     2,
+     0.167
+    ],
+    "hour11": [
+     -2,
+     0.416
+    ],
+    "hour12": [
+     1,
+     0.109
+    ],
+    "hour13": [
+     0,
+     0.135
+    ],
+    "hour14": [
+     -4,
+     1.742
+    ]
+   }
+  },
+  "r2_edge_swap15": {
+   "what": "8 of Edge's 52 account trades drawn at random are not taken and fade_switch gets the same 15-minute opposite-side window after them",
+   "draws": 42,
+   "pass_": 1,
+   "as_good": 0,
+   "median_x": 0.526,
+   "median_lost_change": 3
+  }
+ },
+ "dec14_15_note": {
+  "trades_from_14h": [
+   [
+    "2026-12-15",
+    "ts_c20_9y",
+    14.06,
+    -15.85
+   ]
+  ],
+  "edge_trades": [
+   [
+    "2026-12-14",
+    "apex_edge",
+    10.16,
+    -10.29
+   ],
+   [
+    "2026-12-15",
+    "apex_edge",
+    9.64,
+    -10.4
+   ],
+   [
+    "2026-12-15",
+    "apex_edge",
+    9.79,
+    19.01
+   ]
+  ]
+ },
+ "house_rules_broken": "Three early batches ran past the 2-minute limit (about 3-4 minutes each) and were finished in the background by the tool; later batches were capped. Nothing outside b04_swap was written."
+}

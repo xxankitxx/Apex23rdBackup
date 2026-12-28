@@ -1,0 +1,10 @@
+book,main_cause,verdict,change,evidence
+spot_dual,"Entries carry no edge: other-day pullbacks -3.25 % a trade, expiry-day breakouts +1.15 %; no limit on the option, 37 sales at the impulse start average -16.6 %",RETIRE,"Stop running it; keep its settings in config.py because apex_edge is built from them","Exact copy: all 194 trades are also in spot_pb45 (76 of 76, other days) or spot_dc12_t12 (118 of 118, expiry days); early days 76 of 76 too"
+spot_dual_rg,"Same as spot_dual; the range gate refused only 6 of 194 trades",KEEP,"None; it is the plain-sale comparison for spot_dual_lvl","Gate refused 6 trades on 4 days (5 lost, sum -48.9); early days 10 trades on 2 days (6 lost, sum -45.8). Too few to call the gate good"
+spot_dual_lvl,"Same buys; the level sale changes 46 trades, 23 better and 23 worse",KEEP,"None","Two years: level sale -0.15 a day; its real-price version beats only 57 % of randomly moved levels; parent settings of apex_edge"
+lvl_trail,"Same buys; the -10 % stop shortens the big losses but turned 8 winners into losers and no loser into a winner",KEEP,"None","Same buy, 48 sold differently: sum -5.8 points; two years -0.53 % a trade against -0.57 % for spot_dual_lvl's sales"
+lvl_trail_re,"Same buys less the ones its re-buy rules refuse",KEEP,"None; it is the base the t28 books are compared with","163 of 184 buys shared with lvl_trail; day gain -1.12 on 30 days, +2.28 on 10 early days: chance"
+lvl_trail_rx,"Copy of lvl_trail_re",RETIRE,"Stop running it","178 of 180 buys shared with lvl_trail_re, no shared trade sold differently; differs on 3 days"
+lvl_trail_rx_c10,"Copy of lvl_trail_rx",RETIRE,"Stop running it","170 of 181 buys shared; differs on 5 days; day gain +1.20 is one day, +0.16 without it"
+lvl_trail_rx_be,"Copy of lvl_trail_rx with the +8/+2 floor",RETIRE,"Stop running it","The floor changes 12 of 180 trades; the same 12 as in lvl_trail_be; two years +0.0 a day"
+lvl_trail_be,"Copy of lvl_trail with the +8/+2 floor",RETIRE,"Stop running it","The floor changes 12 of 197 trades on 10 days; two years -0.02 a day on 170 changed trades"

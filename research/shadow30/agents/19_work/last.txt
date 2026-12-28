@@ -1,0 +1,110 @@
+exact copies
+   01 E | 30 | apex_edge =  01 E | 15 | apex_edge
+   01 E | 60 | apex_edge =  01 E | 15 | apex_edge
+   01 E | 60 | edge_bracket_only =  01 E | 30 | edge_bracket_only
+   03 7a failed break (never fires | 6 pts | spot_dc12_t12 =  03 7a failed break (nev | 10 pts | spot_dc12_t12
+   06 8_fwd_index_confirms | index>=50% | t28_fwd =  06 8_fwd_index_confirms | index 50-78% | t28_fwd
+   07 C | 90 min | c20_9y =  07 C | 45 min | c20_9y
+   09 8 ITM-HOLD | 3 | itm_vw =  09 8 ITM-HOLD | 2 | itm_vw
+   09 8 ITM-HOLD | 5 | itm_vw =  09 8 ITM-HOLD | 2 | itm_vw
+   11 7 fade after turn | 20 turn35 | fade20 =  11 7 fade after turn | 20 turn20 | fade20
+   12 1 strongest | 0.2 | n01_release =  12 1 strongest | 0.05 | n01_release
+   12 1 strongest | 0.5 | n01_release =  12 1 strongest | 0.05 | n01_release
+   12 6 cheap | 50 | n01_absorb =  12 1 strongest | 0.05 | n01_absorb
+   12 6 cheap | 50 | n01_release =  12 1 strongest | 0.05 | n01_release
+   12 6 cheap | 50 | n06_lead =  12 1 strongest | 0.05 | n06_lead
+   12 6 cheap | 80 | n01_release =  12 1 strongest | 0.05 | n01_release
+   12 6 cheap | 80 | n06_lead =  12 1 strongest | 0.05 | n06_lead
+   12 7 strong+long | 15 | n01_release =  12 1 strongest | 0.05 | n01_release
+   12 7 strong+long | 30 | n01_release =  12 1 strongest | 0.05 | n01_release
+   12 7 strong+long | 5 | n01_release =  12 1 strongest | 0.05 | n01_release
+   14 N1_late_join | 30 | rebuilt_P2 =  14 N1_late_join | 15 | rebuilt_P2
+   14 N1_late_join | 30_control_random | rebuilt_L3 =  14 N1_late_join | 15_control_random | rebuilt_L3
+   14 N1_late_join | 30_control_random | rebuilt_P2 =  14 N1_late_join | 15_control_random | rebuilt_P2
+   14 N2_switch | losing | rebuilt_P2 =  14 N2_switch | any | rebuilt_P2
+   15 E one third book | third book c20_9x | pair+3rd =  15 E one third book | third book RAW | pair+3rd
+   15 E one third book | third book m2.0_s0.4 | pair+3rd =  15 E one third book | third book m1.5_s0.4 | pair+3rd
+   15 E one third book | third book m2.0_s0.5 | pair+3rd =  15 E one third book | third book m1.5_s0.5 | pair+3rd
+   15 E one third book | third book m2.0_s0.5_ivinterp | pair+3rd =  15 E one third book | third book m1.5_s0.5 | pair+3rd
+   15 E one third book | third book m2.5_s0.5 | pair+3rd =  15 E one third book | third book m1.5_s0.5 | pair+3rd
+   15 E one third book | third book t28_gap | pair+3rd =  15 E one third book | third book lvl_trail_re | pair+3rd
+   15 E one third book | third book t28_ts | pair+3rd =  15 E one third book | third book t28_gap_ts | pair+3rd
+   15 G rest after 2nd loser | rest2 | conductor_four =  15 G rest after 2nd los | rest2 | conductor_cxe
+   16 A1 | 2 | family:itm_vw =  16 A1 | 1 | family:itm_vw
+   16 A1 | 3 | family:noise =  16 A1 | 2 | family:noise
+   16 A1 | slow1 | family:straddle =  16 A1 | 3 | family:straddle
+   16 E4 | 3 | family:orbfade =  16 E4 | 2 | family:orbfade
+no change {('05', '3 not at high'): 1, ('08', '0 existing version'): 1, ('14', 'AUDIT_existing_account_vs_conductor_m'): 2, ('14', 'N1_late_join'): 1, ('14', 'N4_cost_gate'): 10, ('16', 'A1'): 8, ('16', 'D1'): 2}
+
+[CALM BOOKS (old average day within 5 %), day gain, all] 452 settings, 30 days. best score 4.05 = 12 | 6 cheap | 80 | n01_absorb (gain +3.7); (sign-flip score 3.29); best by luck: middle 2.63 (resampled) 2.57 (sign flip), 95 % 3.70 3.09; chance of as good 0.021 / 0.013; like 101 / 88 independent tries
+   largest plain gain +30.7 = 16 | E1 | 60 | family:swing; by luck middle 24.5, 95 % 52.8; chance 0.320
+   one-setting p<.05: 25 expected if nothing works about 23 | survivors 10 %: 1  20 %: 2 | resampled only 1 sign only 4
+     ag          idea setting        book   chg  chdays   gain  share  alpha  score      p  pass10   pmax
+208  12       6 cheap      80  n01_absorb  45.0      23  3.696  0.379  1.805  4.049  0.000    True  0.021
+205  12       6 cheap     120  n01_absorb  42.0      20  2.510  0.731  1.702  3.534  0.001   False  0.079
+176  12   1 strongest     0.5  n01_absorb  28.0      18  2.137  0.700  1.234  3.114  0.004   False  0.272
+76   05   7 ask again  10 min     t28_gap  34.0      15  1.803  0.940  1.906  2.398  0.015   False  0.913
+77   05   7 ask again   2 min     t28_gap  30.0      15  2.342  0.913  2.581  2.365  0.011   False  0.928
+171  12   1 strongest    0.05  n01_absorb  49.0      25  3.101  0.000  0.000  2.330  0.011   False  0.944
+99   06   6_two_exits  tt8+ts     t28_gap  52.0      26  4.762  0.942  4.037  2.309  0.013   False  0.950
+131  10  5 exit shape    12/6   m2.0_s0.4  19.0      16  0.803  0.883  0.665  2.263  0.015   False  0.966
+
+[CALM capped, all] 452 settings, 30 days. best score 4.48 = 12 | 6 cheap | 80 | n01_absorb (gain +3.2); (sign-flip score 3.50); best by luck: middle 2.67 (resampled) 2.76 (sign flip), 95 % 3.55 3.39; chance of as good 0.002 / 0.029; like 111 / 140 independent tries
+   one-setting p<.05: 37 expected if nothing works about 23 | survivors 10 %: 3  20 %: 7 | resampled only 7 sign only 6
+
+[CALM BOOKS (old average day within 5 %), day gain, without two days] 452 settings, 28 days. best score 3.98 = 12 | 1 strongest | 0.5 | n01_absorb (gain +1.6); (sign-flip score 3.22); best by luck: middle 2.62 (resampled) 2.56 (sign flip), 95 % 3.68 3.07; chance of as good 0.024 / 0.022; like 96 / 85 independent tries
+   largest plain gain +26.4 = 16 | E1 | 60 | family:dual (first run, families not merged); by luck middle 21.1, 95 % 43.5; chance 0.306
+   one-setting p<.05: 27 expected if nothing works about 23 | survivors 10 %: 4  20 %: 4 | resampled only 4 sign only 4
+     ag          idea setting                                          book    chg  chdays    gain  share   alpha  score      p  pass10   pmax
+176  12   1 strongest     0.5                                    n01_absorb   28.0      18   2.137  0.700   1.234  3.982  0.000    True  0.024
+131  10  5 exit shape    12/6                                     m2.0_s0.4   19.0      16   0.803  0.883   0.665  3.637  0.000    True  0.062
+208  12       6 cheap      80                                    n01_absorb   45.0      23   3.696  0.379   1.805  3.609  0.000    True  0.069
+205  12       6 cheap     120                                    n01_absorb   42.0      20   2.510  0.731   1.702  3.585  0.001    True  0.073
+132  10  5 exit shape    12/6                                     m2.0_s0.5   15.0      13   0.446  0.897   0.497  2.843  0.004   False  0.538
+76   05   7 ask again  10 min                                       t28_gap   34.0      15   1.803  0.940   1.906  2.295  0.019   False  0.959
+99   06   6_two_exits  tt8+ts                                       t28_gap   52.0      26   4.762  0.942   4.037  2.293  0.015   False  0.960
+331  16            E1      60  family:dual (first run, families not merged)  212.0      29  25.767  1.000  13.715  2.141  0.022   False  0.990
+
+[CALM capped, without two days] 452 settings, 28 days. best score 4.01 = 12 | 6 cheap | 80 | n01_absorb (gain +2.8); (sign-flip score 3.23); best by luck: middle 2.65 (resampled) 2.75 (sign flip), 95 % 3.56 3.37; chance of as good 0.012 / 0.093; like 104 / 131 independent tries
+   one-setting p<.05: 42 expected if nothing works about 23 | survivors 10 %: 4  20 %: 5 | resampled only 8 sign only 4
+
+[AGENTS 01-11, 14, 15 only] 385 settings, 30 days. best score 3.96 = 03 | 4 trend hour | 0.45 | spot_dc12_t12_first (gain +17.2); (sign-flip score 3.25); best by luck: middle 2.53 (resampled) 2.51 (sign flip), 95 % 3.52 3.06; chance of as good 0.015 / 0.018; like 80 / 77 independent tries
+   largest plain gain +27.8 = 11 | 5 wider bracket | w24 | fade_switch; by luck middle 19.5, 95 % 37.4; chance 0.163
+   one-setting p<.05: 25 expected if nothing works about 19 | survivors 10 %: 2  20 %: 5 | resampled only 8 sign only 3
+     ag              idea      setting                 book     chg  chdays    gain  share  alpha  score      p  pass10   pmax
+68   03      4 trend hour         0.45  spot_dc12_t12_first   883.0      23  17.235  0.289  4.668  3.964  0.000    True  0.018
+67   03      4 trend hour         0.35  spot_dc12_t12_first   892.0      23  16.414  0.303  4.163  3.863  0.000    True  0.024
+265  11     6 bigger jump           15          fade_switch  1214.0      30  14.751  0.140  2.463  3.333  0.001   False  0.122
+66   03      4 trend hour         0.25  spot_dc12_t12_first   864.0      23  13.818  0.320  1.643  3.188  0.002   False  0.187
+267  11     6 bigger jump           20          fade_switch  1263.0      30  14.915  0.022  0.505  3.040  0.002   False  0.275
+65   03    3 longer range          day  spot_dc12_t12_first  1007.0      29  17.353  0.224  3.991  2.899  0.003   False  0.387
+59   03     2 quiet spell       60 min  spot_dc12_t12_first  1077.0      29  17.454  0.016 -0.030  2.748  0.005   False  0.533
+63   03    3 longer range       60 min  spot_dc12_t12_first   935.0      29  13.058  0.433  3.436  2.603  0.007   False  0.674
+118  05       7 ask again       10 min              t28_gap    34.0      15   1.803  0.940  1.906  2.398  0.014   False  0.851
+149  06  4_filler_bracket       ftrail        t28_core_fill   169.0      23   4.761  0.918  4.151  2.376  0.012   False  0.865
+119  05       7 ask again        2 min              t28_gap    30.0      15   2.342  0.913  2.581  2.365  0.011   False  0.872
+57   03     2 quiet spell       40 min  spot_dc12_t12_first  1052.0      29  15.352  0.000 -2.704  2.317  0.012   False  0.900
+51   03     1 wider trail       20 pts  spot_dc12_t12_first  1144.0      29  12.928  0.865  7.808  2.311  0.015   False  0.903
+163  06       6_two_exits       tt8+ts              t28_gap    52.0      26   4.762  0.942  4.037  2.309  0.013   False  0.904
+220  10      5 exit shape         12/6            m2.0_s0.4    19.0      16   0.803  0.883  0.665  2.263  0.015   False  0.926
+115  05    6 two together  room1+high2              t28_gap    20.0      15   2.441  0.921  2.615  2.259  0.016   False  0.928
+apex_edge avg 3.41 score 3.34 alone, spread redone in each draw 0.0001 sign flip 0.0004 range 90 % [1.85 5.19] days up 20 of 24 10-day thirds [np.float64(6.68), np.float64(2.26), np.float64(1.16)]
+edge_bracket_only avg 0.98 score 1.67 alone, spread redone in each draw 0.039 sign flip 0.0714 range 90 % [-0.02  1.96] days up 15 of 29 10-day thirds [np.float64(3.38), np.float64(-0.82), np.float64(0.47)]
+edge_gate_only avg -0.42 score -0.26 alone, spread redone in each draw 0.58 sign flip 0.5981 range 90 % [-3.05  2.21] days up 11 of 24 10-day thirds [np.float64(2.33), np.float64(-3.11), np.float64(-1.74)]
+spot_orb45 avg 1.86 score 0.43 alone, spread redone in each draw 0.3382 sign flip 0.3386 range 90 % [-4.9   9.27] days up 17 of 28 10-day thirds [np.float64(-2.71), np.float64(9.53), np.float64(-0.33)]
+c20_9y avg 0.63 score 0.34 alone, spread redone in each draw 0.3546 sign flip 0.3733 range 90 % [-2.22  3.88] days up 14 of 28 10-day thirds [np.float64(0.59), np.float64(3.37), np.float64(-1.81)]
+apex early 23 1.28 days 10
+design: how much days move together
+               sd                deff            
+             0.25   0.50   0.75  0.25  0.50  0.75
+c                                                
+(0.6, 1.6]  11.77  13.53  15.54  0.51  0.59  0.98
+(1.6, 4.5]  10.58  13.22  18.43  0.67  0.95  1.21
+(4.5, 9.0]  11.45  12.40  18.83  0.56  0.76  1.27
+one-trade spread 12 {1: [890, 1157, 1780], 3: [297, 386, 593], 6: [148, 193, 297]}
+one-trade spread 14 {1: [1211, 1575, 2423], 3: [404, 525, 808], 6: [202, 262, 404]}
+checked by drawing days: m1.5_s0.4 {300: 0.73, 870: 0.99, 1100: 1.0}
+checked by drawing days: spot_orb45 {1000: 0.38, 3500: 0.81}
+checked by drawing days: apex_edge {100: 0.59, 193: 0.84, 300: 0.95}
+checked by drawing days: t28_gap {80: 0.84, 150: 0.97, 250: 1.0}
+checked by drawing days: c20_9y {150: 0.33, 300: 0.56, 632: 0.82}

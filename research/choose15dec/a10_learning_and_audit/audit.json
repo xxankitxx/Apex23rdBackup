@@ -1,0 +1,226 @@
+{
+ "a_standings": {
+  "2026-11-17": {
+   "trades": 1484,
+   "moments": 267,
+   "membership_or_count_mismatch": 0,
+   "value_mismatch": 0,
+   "max_ret_pct_vs_prices": 0.0005,
+   "edge_exact_now_excluded": true,
+   "trigger_after_exit": 0,
+   "trigger_after_fill": 0
+  },
+  "2026-12-08": {
+   "trades": 2068,
+   "moments": 290,
+   "membership_or_count_mismatch": 0,
+   "value_mismatch": 0,
+   "max_ret_pct_vs_prices": 0.0005,
+   "edge_exact_now_excluded": true,
+   "trigger_after_exit": 0,
+   "trigger_after_fill": 0
+  },
+  "2026-10-27": {
+   "trades": 1782,
+   "moments": 279,
+   "membership_or_count_mismatch": 0,
+   "value_mismatch": 0,
+   "max_ret_pct_vs_prices": 0.0005,
+   "edge_exact_now_excluded": true,
+   "trigger_after_exit": 0,
+   "trigger_after_fill": 0
+  },
+  "2026-12-04": {
+   "trades": 1376,
+   "moments": 263,
+   "membership_or_count_mismatch": 0,
+   "value_mismatch": 0,
+   "max_ret_pct_vs_prices": 0.0005,
+   "edge_exact_now_excluded": true,
+   "trigger_after_exit": 0,
+   "trigger_after_fill": 0
+  }
+ },
+ "b_account": {
+  "2026-12-03": {
+   "real_trades": 2,
+   "kit_trades": 2,
+   "same": 2,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": -15.81,
+   "kit_day_pct": -15.81,
+   "real_capital_end": 84939.5
+  },
+  "2026-12-04": {
+   "real_trades": 6,
+   "kit_trades": 6,
+   "same": 6,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": -3.72,
+   "kit_day_pct": -3.72,
+   "real_capital_end": 97062.0
+  },
+  "2026-12-07": {
+   "real_trades": 4,
+   "kit_trades": 4,
+   "same": 4,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": 3.07,
+   "kit_day_pct": 3.07,
+   "real_capital_end": 103006.25
+  },
+  "2026-12-08": {
+   "real_trades": 13,
+   "kit_trades": 13,
+   "same": 13,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": 80.52,
+   "kit_day_pct": 80.52,
+   "real_capital_end": 177226.5
+  },
+  "2026-12-09": {
+   "real_trades": 9,
+   "kit_trades": 9,
+   "same": 9,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": -9.22,
+   "kit_day_pct": -9.22,
+   "real_capital_end": 92281.25
+  },
+  "2026-12-10": {
+   "real_trades": 3,
+   "kit_trades": 3,
+   "same": 3,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": -13.57,
+   "kit_day_pct": -13.57,
+   "real_capital_end": 88222.0
+  },
+  "2026-12-11": {
+   "real_trades": 6,
+   "kit_trades": 6,
+   "same": 6,
+   "only_kit": [],
+   "only_real": [],
+   "real_day_pct": 20.58,
+   "kit_day_pct": 20.58,
+   "real_capital_end": 119103.5
+  }
+ },
+ "check": {
+  "all36": {
+   "end_rs": 339132844,
+   "trades": 257,
+   "lost": 115,
+   "won": 142,
+   "up_days": 22,
+   "down_days": 14,
+   "worst_day_pct": -34.7,
+   "deepest_fall_pct": -66.5
+  },
+  "live10": {
+   "end_rs": 283326,
+   "trades": 65,
+   "lost": 31,
+   "won": 34,
+   "up_days": 6,
+   "down_days": 4,
+   "worst_day_pct": -14.9,
+   "deepest_fall_pct": -60.1
+  },
+  "ok": true
+ },
+ "c_walk": {
+  "independent_end": 339132844,
+  "mismatching_rows": 0,
+  "rows": 257,
+  "trades_skipped_by_walk": 0
+ },
+ "d_splits": {
+  "first18": {
+   "hand": [
+    2588253,
+    127,
+    62
+   ],
+   "kit": [
+    2588253,
+    127,
+    62
+   ],
+   "same": true
+  },
+  "last18": {
+   "hand": [
+    12813991,
+    130,
+    53
+   ],
+   "kit": [
+    12813991,
+    130,
+    53
+   ],
+   "same": true
+  },
+  "live10": {
+   "hand": [
+    283326,
+    65,
+    31
+   ],
+   "kit": [
+    283326,
+    65,
+    31
+   ],
+   "same": true
+  },
+  "no_big_days": {
+   "hand": [
+    6162329,
+    236,
+    111
+   ],
+   "kit": [
+    6162329,
+    236,
+    111
+   ],
+   "same": true
+  },
+  "real_costs": {
+   "hand": [
+    14299346,
+    257,
+    126
+   ],
+   "kit": [
+    14299346,
+    257,
+    126
+   ],
+   "same": true
+  },
+  "real_costs_live10": {
+   "hand": [
+    140162,
+    65,
+    33
+   ],
+   "kit": [
+    140162,
+    65,
+    33
+   ],
+   "same": true
+  },
+  "largest_real_cost_stake": 2499998
+ }
+}

@@ -115,7 +115,15 @@ class DataGuard:
         return (not self.on) or (self.fresh_since is not None and not self.bad_print)
 
     def view(self, now_s):
-        return {"on": self.on, "why": self.reason if self.on else "", "settling_s": round(self.settling(now_s), 1),
+        # Presentation only. Preserve the blackout guard, counters and all risk rules.
+        opening = None
+        if self.gaps:
+            start, end, reason = self.gaps[0]
+            seconds = (start+19800) % 86400 - config.mins(config.MARKET_OPEN)*60
+            if 0 <= seconds < 1 and reason.startswith("feed stale: futures quote") and end-start <= RESUME_S+3:
+                opening = round(end-start,1)
+        return {"opening_pause_s": opening, "outages_today": len(self.gaps)-int(opening is not None),
+                "on": self.on, "why": self.reason if self.on else "", "settling_s": round(self.settling(now_s), 1),
                 "exits_ok": self.exits_ok(),
                 "for_s": round(now_s - self.since, 1) if (self.on and self.since) else 0.0,
                 "resume_in": (round(max(0.0, RESUME_S - (now_s - self.fresh_since)), 1)

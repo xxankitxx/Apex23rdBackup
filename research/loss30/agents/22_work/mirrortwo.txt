@@ -1,0 +1,13 @@
+last weights {'pr': np.float64(0.0), 'ps': np.float64(-0.41), 'l2': np.float64(0.28), 'm10': np.float64(0.27), 'tod': np.float64(-0.09), 'first': np.float64(-0.08), 'w': np.float64(-0.02), 'o': np.float64(0.22), 'hs': np.float64(0.11), 'ho': np.float64(0.11), 'min': np.float64(-0.65), 'sl': np.float64(-0.27)} mean -1.36
+does the prediction rank trades? all [0.056 0.   ] FOUR [0.022 0.302]
+b                 0        1        2        3        4
+size        2058.00  2058.00  2058.00  2058.00  2058.00
+mean          -1.45    -1.12    -0.56    -0.53     0.10
+<lambda_0>     0.64     0.66     0.65     0.65     0.64
+7m MIRROR (after the fact) | a today | PAIR: all day -0.35->+0.09, lost 871/1463->472/781, losing days 262->236; odd day -0.95->-0.20, lost 454/751->250/407, losing days 140->122; even day +0.25->+0.38, lost 417/712->222/374, losing days 122->114; first day -1.34->-0.55, lost 480/774->277/439, losing days 136->128; second day +0.64->+0.73, lost 391/689->195/342, losing days 126->108;
+     gain range (np.float64(-0.71), np.float64(1.57)), without best day +0.36, changed 688 trades on 344 days | gone 685: lost 402, won 283, avg -0.31 | new 3, avg -10.51 | random drop of the same share does as well 0.19
+7m MIRROR (after the fact) | b last 60 min | PAIR: all day -0.35->-0.25, lost 871/1463->454/754, losing days 262->236; odd day -0.95->-0.06, lost 454/751->232/385, losing days 140->114; even day +0.25->-0.44, lost 417/712->222/369, losing days 122->122; first day -1.34->-1.12, lost 480/774->271/428, losing days 136->130; second day +0.64->+0.62, lost 391/689->183/326, losing days 126->106;
+     gain range (np.float64(-1.2), np.float64(1.37)), without best day +0.02, changed 715 trades on 346 days | gone 712: lost 420, won 292, avg -0.10 | new 3, avg -10.51 | random drop of the same share does as well 0.42
+7m MIRROR (after the fact) | c clearly winning side refused | PAIR: all day -0.35->-0.36, lost 871/1463->740/1227, losing days 262->265; odd day -0.95->-0.98, lost 454/751->383/624, losing days 140->139; even day +0.25->+0.27, lost 417/712->357/603, losing days 122->126; first day -1.34->-1.62, lost 480/774->421/667, losing days 136->140; second day +0.64->+0.90, lost 391/689->319/560, losing days 126->125;
+     gain range (np.float64(-0.69), np.float64(0.62)), without best day -0.06, changed 240 trades on 165 days | gone 238: lost 133, won 105, avg +0.16 | new 2, avg -5.87 | random drop of the same share does as well 0.53
+[waited 0 s, ran 78 s, 415 MB]

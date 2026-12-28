@@ -1,0 +1,35 @@
+ok   0    17s tests/test171_accounts.py: 23 passed in 10.30s
+ok   0    28s tests/test171_perf.py: 12 passed in 22.03s
+ok   0    21s tests/test172_held.py: 2 passed in 16.31s
+ok   0    18s tests/test173_full_audit.py: 2 passed in 12.18s
+ok   0    25s tests/test173_windows.py: 11 passed in 19.36s
+ok   0    24s tests/test174_panels.py: 16 passed in 17.28s
+ok   0    23s tests/test175_faults.py: 6 passed in 18.25s
+ok   0    13s tests/test175_save.py: 8 passed in 8.59s
+ok   0    22s tests/test176_panelcost.py: 12 passed in 18.08s
+ok   0    12s tests/test_169_anchor_integrity.py: 5 passed in 7.88s
+ok   0    19s tests/test_breadth_observer.py: 11 passed in 14.64s
+ok   0    12s tests/test_c20_9e.py: 5 passed in 8.55s
+ok   0    15s tests/test_c5_fills_lock.py: 14 passed in 10.98s
+ok   0    13s tests/test_chop_mathematics.py: 5 passed in 8.72s
+ok   0    13s tests/test_dashboard_evidence.py: 32 passed in 8.78s
+ok   0    13s tests/test_exit_rail_24dec.py: 2 passed in 8.66s
+ok   0    21s tests/test_forecast_lab_dash.py: 4 passed in 16.41s
+ok   0    16s tests/test_forecast_lifecycle.py: 3 passed in 11.72s
+ok   0    12s tests/test_hold_twins.py: 4 passed in 8.44s
+ok   0    15s tests/test_ideas186_swings.py: 4 passed in 10.66s
+ok   0    19s tests/test_live_alignment.py: 14 passed in 14.49s
+ok   0    13s tests/test_missed.py: 18 passed in 8.96s
+ok   0    11s tests/test_ops169_research.py: 4 passed in 7.09s
+ok   0   104s tests/test_pair_engine_24dec.py: 8 passed in 99.31s (0:01:39)
+ok   0    18s tests/test_pred.py: 8 passed in 13.72s
+ok   0    17s tests/test_quant_passage.py: 8 passed in 12.64s
+ok   0    13s tests/test_replay_batch.py: 3 passed in 9.48s
+ok   0    13s tests/test_run_apex_create_retry.py: 4 passed in 8.64s
+ok   0    16s tests/test_sidewatch_16dec.py: 8 passed in 11.81s
+ok   0    30s tests/test_step_time_23dec.py: 7 passed in 25.15s
+ok   0    29s tests/test_thrust_14nov.py: 9 passed in 24.65s
+ok   0    19s tests/test_ui_layout.py: 14 passed in 14.97s
+ok   0    27s tests/test_winchance_12dec.py: 9 passed in 22.08s
+ok   0    19s tests/test_xswitch_15nov.py: 7 passed in 14.73s
+done

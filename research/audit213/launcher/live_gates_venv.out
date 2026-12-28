@@ -1,0 +1,10 @@
+python: D:\ApexOptions\.venv\Scripts\python.exe
+  [OK]   Live policy: entry_plan_pressure (launcher default, no override set)
+live_policy_gate -> True
+config_gate -> True
+dashboard_check(runtime=False) -> []
+dashboard_check(runtime=True) -> []
+trading day: True | port in this probe: 9483
+start at 09:00 -> auto close armed: True | close 15:45 | launcher ends 5.0 min later | helpers wanted: (True, None)
+spawn flags: feed 32768 engine 32768 gateway 0
+child env: {'APEX_SUMMIT_LIVE': 'entry_plan_pressure', 'APEX_LAUNCH_MODE': 'live', 'APEX_DATA': 'D:\\ApexOptions\\data', 'OMP_NUM_THREADS': '1', 'PYTHONUTF8': '1', 'PYTHONNOUSERSITE': '1', 'APEX_SHADOW24': None, 'APEX_THREAD_BOOST': None, 'APEX_HELPERS': None, 'APEX_AUTO_CLOSE': None, 'APEX_PORT': '9483'}

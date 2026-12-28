@@ -1,0 +1,22 @@
+days 450 book 537 control 3438 net = -0.509 + 0.9959 x rule replay equals stored on 537
+halves split at 2025-11-10
+line 0.30 far 213, 126 lost, -0.37 | near 324, 176 lost, +1.28
+line 0.35 far 169, 105 lost, -0.86 | near 368, 197 lost, +1.31
+line 0.40 far 135, 88 lost, -2.31 | near 402, 214 lost, +1.61
+line 0.45 far 103, 66 lost, -2.46 | near 434, 236 lost, +1.36
+line 0.50 far 79, 53 lost, -3.59 | near 458, 249 lost, +1.35
+line 0.55 far 59, 40 lost, -3.66 | near 478, 262 lost, +1.16
+line 0.60 far 45, 32 lost, -5.05 | near 492, 270 lost, +1.15
+line 0.70 far 30, 21 lost, -4.62 | near 507, 281 lost, +0.94
+line 0.80 far 20, 16 lost, -6.59 | near 517, 286 lost, +0.91
+2024H2 far 7, 5 lost, -2.26 | near 28, 10 lost, +4.50
+2025H1 far 31, 22 lost, -4.15 | near 104, 61 lost, +0.85
+2025H2 far 5, 2 lost, +2.02 | near 134, 71 lost, +2.38
+2026H1 far 28, 19 lost, -4.43 | near 112, 65 lost, +0.16
+2026H2 far 8, 5 lost, -3.11 | near 80, 42 lost, +0.86
+calls far 34, 24 lost, -5.35 | near 235, 125 lost, +1.58
+puts far 45, 29 lost, -2.25 | near 223, 124 lost, +1.12
+E1 winners smaller 120 larger 1 of 235 | losers smaller loss 252 worse 2 of 302
+E2 winners smaller 74 larger 48 of 235 | losers smaller loss 0 worse 0 of 302
+E3 winners smaller 22 larger 8 of 235 | losers smaller loss 21 worse 0 of 302
+E4 winners smaller 59 larger 1 of 235 | losers smaller loss 65 worse 0 of 302

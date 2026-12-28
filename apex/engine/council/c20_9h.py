@@ -17,6 +17,8 @@ class _HLMixin:
             hf = e * (1 + HL["KEEP"] * g)
             if fl is None or hf > fl:
                 fl, kind = hf, "HALF_LOCK"
+        if fl is not None and getattr(self, "_active_pos", None) is not None:      # 24 Dec: the record keeps the lock in force
+            self._active_pos["earned_floor_val"], self._active_pos["earned_floor_kind"] = fl, kind
         return fl, kind
 
 

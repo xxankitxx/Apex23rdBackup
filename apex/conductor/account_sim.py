@@ -60,7 +60,7 @@ def _exit_in_flight(src, when):
         return False
 
 
-def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None, bench=None, guards=()):
+def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None, bench=None, guards=(), no_delta=False):
     """One day of the Conductor from the pool books' saved trades. Returns the day's record.
     price_at (16 Nov): price_at(held_trade, when) -> the held option's price at epoch second `when`, or None; with it
     a tier-1 trigger takes the account over from a tier-2 trade, as the engine does.
@@ -83,7 +83,9 @@ def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None
         """closed: the account's trades already CLOSED at this second (default: all taken so far; at a take-over the
         held trade is still open and is left out, as the engine's own list of closed trades leaves it out)."""
         closed = taken if closed is None else closed
-        msg = cond.delta_block(t.get("weather_trig"), t)   # 16 Nov: the owner's at-or-in-the-money rule, as the engine
+        # 16 Nov: the owner's at-or-in-the-money rule, as the engine. 23 Dec: not for a pair account (no_delta), which
+        # refuses nothing (conductor.PairConductor._check).
+        msg = None if no_delta else cond.delta_block(t.get("weather_trig"), t)
         if not msg and cond.benched_member(m) and bench is not None:
             k = (day, m["book"], cond._expiry_of(t) == day)     # the day is in the key: one dict may serve many days
             if k not in bench:
@@ -211,13 +213,22 @@ def simulate_day(day, books, members, order, reg=None, admit=None, price_at=None
             "occupied_min": round(occupied_s / 60.0, 1), "counts": counts, "log": log}
 
 
+def live_policy(day):
+    """The live account's policy on `day` when the caller names none: the pair from config.PAIR_FROM (24 Dec), else
+    None = the pool and the "regime" admission as before. 16 to 23 Dec stay an approximation (the Summit account's
+    own entry rules need the research grid: policy="summit")."""
+    return "pair" if config.pair_on(day) else None
+
+
 def simulate(days_books, pool, asof="", order=None, policy=None, price_at=None, bench=None):
     """{day: record} over several days; the pool as of each day (asof='all': every entry on every day).
     policy: a shadow Conductor's policy (conductor_sl "sidelock", conductor_xs "xswitch", ...): its admit rule AND
-    its own pool (the extra or replacement books), so the result is that shadow account's, not the live one's."""
-    out = {}
+    its own pool (the extra or replacement books), so the result is that shadow account's, not the live one's.
+    None: the live account of each day (live_policy). Prices are the source books' own, before charges."""
+    out, asked = {}, policy
     for day in sorted(days_books):
         books = days_books[day]
+        policy = asked or live_policy(day)
         order_ = order or {n: i for i, n in enumerate(books)}
         members = sorted(cond.active_entries(pool, day, asof), key=lambda e: cond.priority_key(e, order_))
         if policy:                             # 15 Nov (review): the shadow account's own pool, as the engine builds it
@@ -231,7 +242,9 @@ def simulate(days_books, pool, asof="", order=None, policy=None, price_at=None, 
                                 admit=admit_cb,
                                 price_at=(lambda held, when, day=day: price_at(day, held, when)) if price_at else None,
                                 bench=bench,
-                                guards=() if policy in ("v1", "normal_duo", "regime") else cond.active_guards(pool, day, asof))
+                                guards=() if policy in ("v1", "normal_duo", "regime") or policy in cond.PAIR_POLICIES
+                                else cond.active_guards(pool, day, asof),
+                                no_delta=policy in cond.PAIR_POLICIES)
         out[day]["pool_n"] = len(members)
     return out
 

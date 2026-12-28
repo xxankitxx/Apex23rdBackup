@@ -1,0 +1,48 @@
+worker pid 15248 ring wnsm_39b13fdf
+startup {'wall_s': 7.14, 'cpu_s': 6.61, 'rss_mb': 77.7, 'threads': 7, 'nice': '16384', 'cmdline': ['-B', '-m', 'research.audits.doc210.live_worker', 'wnsm_39b13fdf'], 'n_procs': 2}
+first_frame {'wall_s': 0.03, 'cpu_s': 0.28, 'rss_mb': 209.5}
+SHADOW 24 tracking 24 paper pairs. Session 4d41d5b2. http://127.0.0.1:9488/shadow-24
+paced {'frames': 20, 'rate_hz': 10.0, 'send_wall_s': 1.9, 'drain_wall_s': 1.91, 'worker_cpu_s': 0.156, 'cpu_ms_per_frame': 7.812, 'cpu_pct_of_one_core': 8.2, 'peak_backlog_frames': 1, 'rss_mb': 210.6, 'paused': False, 'sender_ms_median': 0.3846, 'sender_ms_max': 1.316}
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 176, in serve
+    save()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 135, in save
+    archive.store(report)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 61, in store
+    _write(self.path / "comparison.json", ring.dumps(report))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 37, in _write
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\4d41d5b25fc54939ad4e68ff7999fb3a\\comparison.json.tmp' -> 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\4d41d5b25fc54939ad4e68ff7999fb3a\\comparison.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 207, in main
+    serve(shm, int(parent), Path(root), int(port))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 192, in serve
+    save(f"{type(exc).__name__} · {exc}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 135, in save
+    archive.store(report)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 61, in store
+    _write(self.path / "comparison.json", ring.dumps(report))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 37, in _write
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\4d41d5b25fc54939ad4e68ff7999fb3a\\comparison.json.tmp' -> 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\4d41d5b25fc54939ad4e68ff7999fb3a\\comparison.json'
+lock {'reader_held_s': 0.66, 'engine_log': ['SHADOW 24 stopped comparing: Comparison service exited'], 'fault': 4, 'error': 'Comparison service exited', 'worker_exit': 1, 'worker_error_tail': "\nPermissionError: [WinError 5] Access is denied: 'D:\\\\ApexOptions\\\\data\\\\shadow24_9488\\\\2026-12-28\\\\4d41d5b25fc54939ad4e68ff7999fb3a\\\\comparison.json.tmp' -> 'D:\\\\ApexOptions\\\\data\\\\shadow24_9488\\\\2026-12-28\\\\4d41d5b25fc54939ad4e68ff7999fb3a\\\\comparison.json'\n", 'status_left_on_disk': 'Tracking', 'files_left': ['comparison.html', 'comparison.json', 'comparison.json.tmp', 'worker_error.txt']}
+final {'sent': 109, 'consumed': 98, 'fault': 4, 'paused': True, 'detail': '', 'logs': ['SHADOW 24 stopped comparing: Comparison service exited']}
+close {'wall_s': 0.0, 'returncode': 1}
+exit=0

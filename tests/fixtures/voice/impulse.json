@@ -10,6 +10,7 @@
   "pnl_rs": 0
  },
  "recent": [],
+ "avwap": null,
  "trigger": {
   "mode": "normal",
   "pb_entry": true,
@@ -70,5 +71,46 @@
  "lines": [
   "From here I fired within 10 minutes about 2 times in 10 (normal days 19 Oct to 11 Nov; slower in the last week)."
  ],
+ "now": {
+  "score": 2,
+  "side": "CE",
+  "readings": [
+   {
+    "key": "band",
+    "name": "Usual range for this time of day",
+    "dir": 0,
+    "text": "25,041 is inside 24,449 to 25,085"
+   },
+   {
+    "key": "range",
+    "name": "First 45 minutes' range",
+    "dir": 0,
+    "text": "forming until 10:00"
+   },
+   {
+    "key": "move",
+    "name": "Last 20 minutes",
+    "dir": 1,
+    "text": "+41 points (20 needed)"
+   },
+   {
+    "key": "avg",
+    "name": "Against today's average",
+    "dir": 1,
+    "text": "+35 points from 25,006 (10 needed)"
+   }
+  ],
+  "expiry": false,
+  "record": {
+   "n": 795,
+   "won_pct": 35,
+   "mean": 0.3,
+   "days": 46,
+   "to": "2026-12-24",
+   "base_won_pct": 34,
+   "base_mean": -0.3
+  },
+  "buy": null
+ },
  "commentary": "An impulse is printing: forward +40 pts in 20 min. I do not buy the breakout. I wait for a pullback of about 20 pts, then a 5-pt turn back. From here I fired within 10 minutes about 2 times in 10 (normal days 19 Oct to 11 Nov; slower in the last week). The trigger and book-readiness indicators show which conditions are still missing. A market move without an eligible pool trigger does not become an order, and a ready setup still needs a valid contract and an eligible fill. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary."
 }

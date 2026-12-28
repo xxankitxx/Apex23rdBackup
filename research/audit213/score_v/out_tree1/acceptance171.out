@@ -1,0 +1,31 @@
+FAIL exact observer reply supplies the held pre-trigger record in the first paint Expected values to be strictly equal:
+
+undefined !== 102
+     at D:\ApexOptions\research\audit213\score_v\tree1\tests\acceptance171.cjs:50:10
+PASS a richer current tab retains its grade and still gets a matching pre-trigger record
+PASS wrong account and invalid lead cannot supply a held record
+PASS stale position or adjustment withdraws scores and peers until a fresh publication
+PASS stale mark with fresh peers keeps six readings, withdraws grade and reports the true render
+PASS a stale peer comparison cannot clear six local factors or earn agreement
+PASS a delayed earlier trigger cannot supply the next trade or cross a blackout
+PASS the four accounts cannot exchange entry journals
+PASS off-band CE and PE never inherit the ATM bid
+FAIL a failed detail write leaves the atomic clock usable with explicitly unknown journal size Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 1798000200
+     at D:\ApexOptions\research\audit213\score_v\tree1\tests\acceptance171.cjs:163:10
+FAIL failed detail log cannot bypass startup clock, publication identity or session guards Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 1798000200
+     at D:\ApexOptions\research\audit213\score_v\tree1\tests\acceptance171.cjs:188:10
+FAIL unknown bytes with ambiguous evidence rejected, exact same-clock recovery succeeds Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 1798000200
+     at D:\ApexOptions\research\audit213\score_v\tree1\tests\acceptance171.cjs:198:12
+8/12 acceptance cases

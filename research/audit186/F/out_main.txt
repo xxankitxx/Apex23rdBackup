@@ -1,0 +1,101 @@
+######## A. The clean shock as specified: futures, spot, premiums (delta-consistent, IV unchanged), stocks in proportion,
+######## quotes re-centred with the same sizes, volume rate unchanged, OI unchanged. Call reading at the ATM strike.
+
+== Clean shock  (X +20)
+  t      fut     atm  strike |   AVWAP  Stocks   Queue      OI     S/R Sellers |   net   cover  score  grade                  | moved with the shock (sum of row changes x sign)
+    -1s 25009.8 25000  25000 |   +0.00   -0.97   +0.00   +0.00   -0.00   +0.00 |  -0.97   96.5   -1.0  Mixed                  | (before)
+    +5s 25031.0 25000  25000 |   +8.75  +11.74   +0.00   +0.00   +1.50   +0.00 | +21.99   89.7  +22.0  Mixed                  |   +8.8  +12.7   +0.0   +0.0   +1.5   +0.0  total +23.0
+         why: S/R q 0.90→0.45 [8/8 fresh · 6 tested · Fut tested]
+   +30s 25030.0 25000  25000 |   +8.50  +11.67   +0.00   +0.00   +1.42   +0.00 | +21.59   89.9  +21.6  Mixed                  |   +8.5  +12.6   +0.0   +0.0   +1.4   +0.0  total +22.6
+         why: S/R q 0.90→0.46 [8/8 fresh · 6 tested · Fut tested]
+   +60s 25030.0 25000  25000 |   +8.50  +11.61   +0.00   +0.00   +1.33   +0.00 | +21.45   87.7  +21.4  Mixed                  |   +8.5  +12.6   +0.0   +0.0   +1.3   +0.0  total +22.4
+         why: S/R q 0.90→0.31 [8/8 fresh · 6 tested · Fut tested]
+  +120s 25030.0 25000  25000 |   +8.50   +4.31   +0.00   +0.00   +1.47   +0.00 | +14.28   89.9  +14.3  Mixed                  |   +8.5   +5.3   +0.0   +0.0   +1.5   +0.0  total +15.2
+         why: S/R q 0.90→0.46 [8/8 fresh · 8 tested · Fut tested]
+  window 0..120s: largest move with the shock +24.1 at +15s · largest against -0.1 at +0s · lowest coverage 87.6 at +88s (before 96.5)
+  per row max with / max against: AVWAP +10.0/+0.0 · Stocks +12.8/+0.0 · Queue +0.0/+0.0 · OI +0.0/+0.0 · S/R +2.6/-0.1 · Sellers +0.0/+0.0
+  grades seen (seconds): Mixed 121 · seconds with no score 0 · pending always true
+
+== Clean shock  (X +50)
+  t      fut     atm  strike |   AVWAP  Stocks   Queue      OI     S/R Sellers |   net   cover  score  grade                  | moved with the shock (sum of row changes x sign)
+    -1s 25009.8 25000  25000 |   +0.00   -0.97   +0.00   +0.00   -0.00   +0.00 |  -0.97   96.5   -1.0  Mixed                  | (before)
+    +5s 25061.0 25050  25050 |  +11.00  +11.74   +0.00   +0.00   +0.72   +0.00 | +23.46   82.0  +23.5  Mixed                  |  +11.0  +12.7   +0.0   +0.0   +0.7   +0.0  total +24.4
+         why: Queue q 1.00→0.90 [5/7 other premiums] · S/R q 0.90→0.40 [8/8 fresh · 4 tested · Fut tested] · Sellers q 0.75→0.25 [5/10 IV legs]
+   +30s 25060.0 25050  25050 |  +11.00  +11.67   +0.00   +0.00   +0.72   +0.00 | +23.39   85.0  +23.4  Mixed                  |  +11.0  +12.6   +0.0   +0.0   +0.7   +0.0  total +24.4
+         why: S/R q 0.90→0.40 [8/8 fresh · 4 tested · Fut tested] · Sellers q 0.75→0.25 [5/10 IV legs]
+   +60s 25060.0 25050  25050 |  +11.00  +11.61   +0.00   +0.00   +0.67   +0.00 | +23.28   85.0  +23.3  Mixed                  |  +11.0  +12.6   +0.0   +0.0   +0.7   +0.0  total +24.3
+         why: S/R q 0.90→0.40 [8/8 fresh · 4 tested · Fut tested] · Sellers q 0.75→0.25 [5/10 IV legs]
+  +120s 25060.0 25050  25050 |  +11.00   +5.57   +0.00   +0.00   +0.26   +0.00 | +16.83   90.1  +16.8  Mixed                  |  +11.0   +6.5   +0.0   +0.0   +0.3   +0.0  total +17.8
+         why: S/R q 0.90→0.47 [8/8 fresh · 6 tested · Fut tested]
+  window 0..120s: largest move with the shock +29.3 at +62s · largest against -0.1 at +0s · lowest coverage 82.0 at +11s (before 96.5)
+  per row max with / max against: AVWAP +11.0/+0.0 · Stocks +17.6/+0.0 · Queue +0.0/+0.0 · OI +0.0/+0.0 · S/R +1.8/-0.1 · Sellers +0.0/+0.0
+  grades seen (seconds): Mixed 121 · seconds with no score 0 · pending always true
+
+== Clean shock  (X +100)
+  t      fut     atm  strike |   AVWAP  Stocks   Queue      OI     S/R Sellers |   net   cover  score  grade                  | moved with the shock (sum of row changes x sign)
+    -1s 25009.8 25000  25000 |   +0.00   -0.97   +0.00   +0.00   -0.00   +0.00 |  -0.97   96.5   -1.0  Mixed                  | (before)
+    +5s 25111.0 25100  25100 |  +11.00  +11.74   +0.00   +0.00   +0.39   +0.00 | +23.13   66.1    —    Insufficient evidence  |  +11.0  +12.7   +0.0   +0.0   +0.4   +0.0  total +24.1
+         why: Queue q 1.00→0.45 [4/7 other premiums] · S/R q 0.90→0.37 [8/8 fresh · 3 tested · Fut tested] · Sellers q 0.75→0.00 [IV reference unavailable]
+   +30s 25110.0 25100  25100 |  +11.00  +11.67   +0.00   +0.00   +0.34   +0.00 | +23.02   82.6  +23.0  Mixed                  |  +11.0  +12.6   +0.0   +0.0   +0.3   +0.0  total +24.0
+         why: S/R q 0.90→0.37 [8/8 fresh · 3 tested · Fut tested] · Sellers q 0.75→0.00 [IV reference unavailable]
+   +60s 25110.0 25100  25100 |  +11.00  +11.61   +0.00   +0.00   +0.34   +0.00 | +22.96   82.6  +23.0  Mixed                  |  +11.0  +12.6   +0.0   +0.0   +0.3   +0.0  total +23.9
+         why: S/R q 0.90→0.37 [8/8 fresh · 3 tested · Fut tested] · Sellers q 0.75→0.00 [IV reference unavailable]
+  +120s 25110.0 25100  25100 |  +11.00   +5.39   +0.00   +0.00   -0.03   +0.00 | +16.36   89.3  +16.4  Mixed                  |  +11.0   +6.4   +0.0   +0.0   -0.0   +0.0  total +17.3
+         why: S/R q 0.90→0.42 [8/8 fresh · 5 tested · Fut tested]
+  window 0..120s: largest move with the shock +29.5 at +62s · largest against -0.1 at +0s · lowest coverage 66.1 at +10s (before 96.5)
+  per row max with / max against: AVWAP +11.0/+0.0 · Stocks +18.2/+0.0 · Queue +0.0/+0.0 · OI +0.0/+0.0 · S/R +1.0/-0.1 · Sellers +0.0/+0.0
+  grades seen (seconds): Mixed 113 · Insufficient evidence 8 · seconds with no score 8 · pending always true
+
+== Clean shock  (X -20)
+  t      fut     atm  strike |   AVWAP  Stocks   Queue      OI     S/R Sellers |   net   cover  score  grade                  | moved with the shock (sum of row changes x sign)
+    -1s 25009.8 25000  25000 |   +0.00   -0.97   +0.00   +0.00   -0.00   +0.00 |  -0.97   96.5   -1.0  Mixed                  | (before)
+    +5s 24991.0 25000  25000 |   -7.75  -12.26   +0.00   +0.00   -1.55   +0.00 | -21.57   89.7  -21.6  Mixed                  |   +7.8  +11.3   +0.0   +0.0   +1.6   +0.0  total +20.6
+         why: S/R q 0.90→0.45 [8/8 fresh · 6 tested · Fut tested]
+   +30s 24990.0 25000  25000 |   -8.00  -12.33   +0.00   +0.00   -1.48   +0.00 | -21.81   89.7  -21.8  Mixed                  |   +8.0  +11.4   +0.0   +0.0   +1.5   +0.0  total +20.8
+         why: S/R q 0.90→0.45 [8/8 fresh · 6 tested · Fut tested]
+   +60s 24990.0 25000  25000 |   -8.00  -12.39   +0.00   +0.00   -1.34   +0.00 | -21.73   89.9  -21.7  Mixed                  |   +8.0  +11.4   +0.0   +0.0   +1.3   +0.0  total +20.8
+         why: S/R q 0.90→0.46 [8/8 fresh · 6 tested · Fut tested]
+  +120s 24990.0 25000  25000 |   -8.00   -2.79   +0.00   +0.00   -1.43   +0.00 | -12.22   87.9  -12.2  Mixed                  |   +8.0   +1.8   +0.0   +0.0   +1.4   +0.0  total +11.2
+         why: S/R q 0.90→0.33 [8/8 fresh · 7 tested · Fut tested]
+  window 0..120s: largest move with the shock +22.7 at +48s · largest against +0.1 at +0s · lowest coverage 87.7 at +92s (before 96.5)
+  per row max with / max against: AVWAP +10.0/+0.0 · Stocks +11.5/-0.0 · Queue +0.0/+0.0 · OI +0.0/+0.0 · S/R +2.6/+0.1 · Sellers +0.0/+0.0
+  grades seen (seconds): Mixed 121 · seconds with no score 0 · pending always true
+
+== Clean shock  (X -50)
+  t      fut     atm  strike |   AVWAP  Stocks   Queue      OI     S/R Sellers |   net   cover  score  grade                  | moved with the shock (sum of row changes x sign)
+    -1s 25009.8 25000  25000 |   +0.00   -0.97   +0.00   +0.00   -0.00   +0.00 |  -0.97   96.5   -1.0  Mixed                  | (before)
+    +5s 24961.0 24950  24950 |  -11.00  -12.26   +0.00   +0.00   -0.76   +0.00 | -24.02   82.4  -24.0  Mixed                  |  +11.0  +11.3   +0.0   +0.0   +0.8   +0.0  total +23.1
+         why: Queue q 1.00→0.90 [5/7 other premiums] · S/R q 0.90→0.42 [8/8 fresh · 5 tested · Fut tested] · Sellers q 0.75→0.25 [5/10 IV legs]
+   +30s 24960.0 24950  24950 |  -11.00  -12.33   +0.00   +0.00   -0.71   +0.00 | -24.04   85.4  -24.0  Mixed                  |  +11.0  +11.4   +0.0   +0.0   +0.7   +0.0  total +23.1
+         why: S/R q 0.90→0.42 [8/8 fresh · 5 tested · Fut tested] · Sellers q 0.75→0.25 [5/10 IV legs]
+   +60s 24960.0 24950  24950 |  -11.00  -12.39   +0.00   +0.00   -0.70   +0.00 | -24.09   85.3  -24.1  Mixed                  |  +11.0  +11.4   +0.0   +0.0   +0.7   +0.0  total +23.1
+         why: S/R q 0.90→0.42 [8/8 fresh · 5 tested · Fut tested] · Sellers q 0.75→0.25 [5/10 IV legs]
+  +120s 24960.0 24950  24950 |  -11.00   -4.24   +0.00   +0.00   -0.61   +0.00 | -15.85   89.3  -15.8  Mixed                  |  +11.0   +3.3   +0.0   +0.0   +0.6   +0.0  total +14.9
+         why: S/R q 0.90→0.42 [8/8 fresh · 6 tested · Fut tested]
+  window 0..120s: largest move with the shock +27.3 at +62s · largest against +0.1 at +0s · lowest coverage 82.4 at +11s (before 96.5)
+  per row max with / max against: AVWAP +11.0/+0.0 · Stocks +15.6/-0.0 · Queue +0.0/+0.0 · OI +0.0/+0.0 · S/R +1.7/+0.1 · Sellers +0.0/+0.0
+  grades seen (seconds): Mixed 121 · seconds with no score 0 · pending always true
+
+== Clean shock  (X -100)
+  t      fut     atm  strike |   AVWAP  Stocks   Queue      OI     S/R Sellers |   net   cover  score  grade                  | moved with the shock (sum of row changes x sign)
+    -1s 25009.8 25000  25000 |   +0.00   -0.97   +0.00   +0.00   -0.00   +0.00 |  -0.97   96.5   -1.0  Mixed                  | (before)
+    +5s 24911.0 24900  24900 |  -11.00  -12.26   +0.00   +0.00   -0.37   +0.00 | -23.63   77.0  -23.6  Mixed                  |  +11.0  +11.3   +0.0   +0.0   +0.4   +0.0  total +22.7
+         why: Queue q 1.00→0.80 [3/7 other premiums] · S/R q 0.90→0.40 [8/8 fresh · 4 tested · Fut tested] · Sellers q 0.75→0.00 [IV reference unavailable]
+   +30s 24910.0 24900  24900 |  -11.00  -12.33   +0.00   +0.00   -0.37   +0.00 | -23.69   83.0  -23.7  Mixed                  |  +11.0  +11.4   +0.0   +0.0   +0.4   +0.0  total +22.7
+         why: S/R q 0.90→0.40 [8/8 fresh · 4 tested · Fut tested] · Sellers q 0.75→0.00 [IV reference unavailable]
+   +60s 24910.0 24900  24900 |  -11.00  -12.39   +0.00   +0.00   -0.21   +0.00 | -23.59   83.3  -23.6  Mixed                  |  +11.0  +11.4   +0.0   +0.0   +0.2   +0.0  total +22.6
+         why: S/R q 0.90→0.42 [8/8 fresh · 5 tested · Fut tested] · Sellers q 0.75→0.00 [IV reference unavailable]
+  +120s 24910.0 24900  24900 |  -11.00   -4.55   +0.00   +0.00   -0.14   +0.00 | -15.69   89.3  -15.7  Mixed                  |  +11.0   +3.6   +0.0   +0.0   +0.1   +0.0  total +14.7
+         why: S/R q 0.90→0.42 [8/8 fresh · 5 tested · Fut tested]
+  window 0..120s: largest move with the shock +27.0 at +62s · largest against +0.1 at +0s · lowest coverage 77.0 at +10s (before 96.5)
+  per row max with / max against: AVWAP +11.0/+0.0 · Stocks +15.8/-0.0 · Queue +0.0/+0.0 · OI +0.0/+0.0 · S/R +1.0/+0.1 · Sellers +0.0/+0.0
+  grades seen (seconds): Mixed 121 · seconds with no score 0 · pending always true
+
+######## Table: points moved WITH the shock at +30 s, by row (call reading; a down shock counts falling points as "with")
+  X         AVWAP  Stocks   Queue      OI     S/R Sellers   total   | peak total in 0..120s | lowest coverage
+    +20      +8.5   +12.6    +0.0    +0.0    +1.4    +0.0   +22.6   | +23.0 at +5s, peak +24.1 at +15s | 87.6
+    +50     +11.0   +12.6    +0.0    +0.0    +0.7    +0.0   +24.4   | +24.4 at +5s, peak +29.3 at +62s | 82.0
+   +100     +11.0   +12.6    +0.0    +0.0    +0.3    +0.0   +24.0   | +24.1 at +5s, peak +29.5 at +62s | 66.1
+    -20      +8.0   +11.4    +0.0    +0.0    +1.5    +0.0   +20.8   | +20.6 at +5s, peak +22.7 at +48s | 87.7
+    -50     +11.0   +11.4    +0.0    +0.0    +0.7    +0.0   +23.1   | +23.1 at +5s, peak +27.3 at +62s | 82.4
+   -100     +11.0   +11.4    +0.0    +0.0    +0.4    +0.0   +22.7   | +22.7 at +5s, peak +27.0 at +62s | 77.0

@@ -1,0 +1,18 @@
+python: C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+plain      flag=ABOVE  boost=None  -> ["ABOVE_NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=NORMAL boost=None  -> ["NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=HIGH   boost=None  -> ["HIGH", "HIGH", 0, 0, ["WARNING: apex.engine_main priority HIGH_PRIORITY_CLASS, expected ABOVE_NORMAL_PRIORITY_CLASS", "WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL"]]
+plain      flag=BELOW  boost=None  -> ["BELOW_NORMAL", "BELOW_NORMAL", 0, 0, ["WARNING: apex.engine_main priority BELOW_NORMAL_PRIORITY_CLASS, expected ABOVE_NORMAL_PRIORITY_CLASS", "WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL"]]
+no_psutil  flag=ABOVE  boost=None  -> ["ABOVE_NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=ABOVE  boost='0'   -> ["ABOVE_NORMAL", "ABOVE_NORMAL", 0, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling unchanged by request"]]
+plain      flag=ABOVE  boost='0 '  -> ["ABOVE_NORMAL", "ABOVE_NORMAL", 0, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling unchanged by request"]]
+plain      flag=ABOVE  boost='1'   -> ["ABOVE_NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+python: D:\ApexOptions\.venv\Scripts\python.exe
+plain      flag=ABOVE  boost=None  -> ["NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=NORMAL boost=None  -> ["NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=HIGH   boost=None  -> ["NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=BELOW  boost=None  -> ["BELOW_NORMAL", "BELOW_NORMAL", 0, 0, ["WARNING: apex.engine_main priority BELOW_NORMAL_PRIORITY_CLASS, expected ABOVE_NORMAL_PRIORITY_CLASS", "WARNING: engine scheduling unchanged, process class is not ABOVE_NORMAL"]]
+no_psutil  flag=ABOVE  boost=None  -> ["NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]
+plain      flag=ABOVE  boost='0'   -> ["NORMAL", "ABOVE_NORMAL", 0, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling unchanged by request"]]
+plain      flag=ABOVE  boost='0 '  -> ["NORMAL", "ABOVE_NORMAL", 0, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling unchanged by request"]]
+plain      flag=ABOVE  boost='1'   -> ["NORMAL", "ABOVE_NORMAL", 2, 0, ["apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS", "engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)"]]

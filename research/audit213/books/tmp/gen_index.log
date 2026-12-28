@@ -1,0 +1,3 @@
+D:\ApexOptions\research\ui30\build\B6_work\mk.py:12: DeprecationWarning: 'count' is passed as positional argument
+  unhide=lambda t:re.sub(r'(<section[^>]*?) hidden(?=[ >])',r'\1',t,1)
+before 207 after 250 lost [] dupes set() added ['comparison', 'fig-chart', 'fig-evidence', 'fig-forecast', 'fig-ideas', 'fig-prices', 'fig-straddle', 'fig-system', 'fold-before', 'fold-books', 'fold-chart', 'fold-evidence', 'fold-forecast', 'fold-ideas', 'fold-ind', 'fold-money', 'fold-prices', 'fold-remarks', 'fold-straddle', 'fold-system', 'fold-trade', 'folds', 'hdrange', 'heavy', 'ideas', 'insSignal', 'labif', 'ladder', 'lights', 'liveCard', 'liveSmall', 'liveTiles', 'marketPrices', 'oimap', 'oldring', 'oneRemark', 'srDay', 'straddle', 'strip', 'tape', 'trace', 'vixchg', 'vortex']

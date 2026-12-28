@@ -1,0 +1,23 @@
+2026-10-19 too few closes 1
+2026-10-21 too few closes 2
+2026-10-22 too few closes 3
+2026-10-23 too few closes 4
+2026-10-26 too few closes 5
+2026-10-27 too few closes 6
+2026-10-28 too few closes 7
+2026-10-29 too few closes 8
+2026-10-30 too few closes 9
+2026-11-02 too few closes 10
+missed {(20, 'plain'): 0, (20, 'turn20'): 1, (60, 'plain'): 0, (60, 'turn20'): 0, (60, 'turn35'): 0}
+fade20 plain  30        all     trades    4 days   4 lost 75% avg -2.63 (-10.83 to +5.97)
+fade20 plain  30        expiry  trades    2 days   2 lost 50% avg +5.41 (-10.84 to +21.66)
+fade20 plain  30        normal  trades    2 days   2 lost 100% avg -10.67 (-10.82 to -10.52)
+fade60 plain  30        all     trades   11 days  10 lost 64% avg -2.38 (-7.73 to +3.70)
+fade60 plain  30        expiry  trades    4 days   4 lost 50% avg +4.43 (-10.58 to +19.30)
+fade60 plain  30        normal  trades    7 days   6 lost 71% avg -6.27 (-10.12 to -1.63)
+fade60 turn20 30        all     trades    2 days   2 lost 0% avg +21.29 (+20.59 to +21.99)
+fade60 turn20 30        expiry  trades    2 days   2 lost 0% avg +21.29 (+20.59 to +21.99)
+20 turn20 3/4 avg -2.63 losing days 3/4 -> 0/0 avg None losing days None/None | day gain 2.63 (-5.97 to 10.83) odd 10.67 even -5.41 halves -5.57/10.83 better/worse 3/1 w/o best -0.11
+20 turn35 3/4 avg -2.63 losing days 3/4 -> 0/0 avg None losing days None/None | day gain 2.63 (-5.97 to 10.83) odd 10.67 even -5.41 halves -5.57/10.83 better/worse 3/1 w/o best -0.11
+60 turn20 7/11 avg -2.38 losing days 7/10 -> 0/2 avg 21.29 losing days 0/2 | day gain 6.87 (-0.0 to 13.7) odd 4.24 even 9.5 halves 10.22/3.52 better/worse 8/2 w/o best 3.99
+60 turn35 7/11 avg -2.38 losing days 7/10 -> 1/1 avg -10.93 losing days 1/1 | day gain 1.52 (-6.7 to 8.53) odd 4.24 even -1.2 halves 10.22/-7.18 better/worse 7/3 w/o best 0.49

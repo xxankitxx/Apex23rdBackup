@@ -1,0 +1,100 @@
+=== 2026-12-22  today's pool: simulated account ===
+TAKE ts_c20_9y   09:28:45 -> 09:30:22  NIFTY|OPT|2026-12-22|25500|PE  ret -15.491  net -14.44  running -15.491 %
+TAKE apex_edge   09:32:04 -> 09:34:53  NIFTY|OPT|2026-12-22|25550|PE  ret -10.302  net -10.658  running -24.197 %
+TAKE ts_c20_9y   09:43:28 -> 09:52:05  NIFTY|OPT|2026-12-22|25500|PE  ret -16.552  net -16.675  running -36.744 %
+TAKE ts_c20_9y   09:56:23 -> 09:57:26  NIFTY|OPT|2026-12-22|25400|CE  ret -15.793  net -15.61  running -46.734 %
+TAKE spot_orb45  10:04:16 -> 10:05:47  NIFTY|OPT|2026-12-22|25500|PE  ret -12.028  net -11.667  running -53.141 %
+TAKE ts_c20_9y   10:26:33 -> 10:29:19  NIFTY|OPT|2026-12-22|25400|CE  ret -15.085  net -15.969  running -60.210 %
+TAKE ts_c20_9y   10:46:26 -> 10:49:20  NIFTY|OPT|2026-12-22|25400|CE  ret +2.997  net 3.425  running -59.017 %
+TAKE apex_edge   10:50:36 -> 11:04:35  NIFTY|OPT|2026-12-22|25400|CE  ret -9.622  net -10.146  running -62.960 %
+TAKE ts_c20_9y   11:20:08 -> 11:25:12  NIFTY|OPT|2026-12-22|25450|PE  ret -15.920  net -16.313  running -68.857 %
+TAKE ts_c20_9y   13:17:09 -> 13:23:42  NIFTY|OPT|2026-12-22|25250|CE  ret +18.515  net 18.157  running -63.091 %
+TAKE ts_c20_9y   13:28:43 -> 13:30:02  NIFTY|OPT|2026-12-22|25300|CE  ret -13.575  net -14.286  running -68.101 %
+TAKE ts_c20_9y   13:33:08 -> 13:34:13  NIFTY|OPT|2026-12-22|25300|CE  ret -15.195  net -15.736  running -72.948 %
+TAKE ts_c20_9y   13:46:14 -> 13:46:50  NIFTY|OPT|2026-12-22|25350|CE  ret -21.329  net -19.716  running -78.718 %
+TAKE ts_c20_9y   13:50:42 -> 13:51:27  NIFTY|OPT|2026-12-22|25350|CE  ret +6.042  net 6.042  running -77.432 %
+TAKE ts_c20_9y   13:53:05 -> 13:54:00  NIFTY|OPT|2026-12-22|25350|CE  ret -14.240  net -14.823  running -80.646 %
+TAKE ts_c20_9y   14:15:50 -> 14:22:06  NIFTY|OPT|2026-12-22|25400|PE  ret +5.868  net 4.535  running -79.510 %
+TAKE ts_c20_9y   14:30:41 -> 14:35:34  NIFTY|OPT|2026-12-22|25350|CE  ret +72.088  net 70.098  running -64.740 %
+TAKE ts_c20_9y   14:37:37 -> 14:38:05  NIFTY|OPT|2026-12-22|25400|CE  ret -17.407  net -17.039  running -70.877 %
+TAKE apex_edge   14:41:22 -> 14:41:54  NIFTY|OPT|2026-12-22|25400|CE  ret +19.212  net 19.057  running -65.282 %
+MISS apex_edge   09:30:01 -> 09:31:49  NIFTY|OPT|2026-12-22|25550|PE  ret +20.375
+MISS ts_c20_9y   09:32:14 -> 09:35:07  NIFTY|OPT|2026-12-22|25500|PE  ret -14.790
+MISS apex_edge   09:44:01 -> 09:46:00  NIFTY|OPT|2026-12-22|25500|PE  ret -10.179
+MISS apex_edge   09:56:35 -> 09:57:16  NIFTY|OPT|2026-12-22|25400|CE  ret -10.417
+MISS apex_edge   10:04:40 -> 10:06:38  NIFTY|OPT|2026-12-22|25500|PE  ret -11.392
+MISS apex_edge   14:19:31 -> 14:20:10  NIFTY|OPT|2026-12-22|25400|PE  ret +19.495
+--- raw rows (wf_cache.json = days.jsonl) ---
+RAW  ts_c20_9y   09:28:45 -> 09:30:22  NIFTY|OPT|2026-12-22|25500|PE  entry 79.4 exit 67.1 ret -15.491
+RAW  ts_c20_9y   09:32:14 -> 09:35:07  NIFTY|OPT|2026-12-22|25500|PE  entry 90.6 exit 77.2 ret -14.790
+RAW  ts_c20_9y   09:43:28 -> 09:52:05  NIFTY|OPT|2026-12-22|25500|PE  entry 94.55 exit 78.9 ret -16.552
+RAW  ts_c20_9y   09:56:23 -> 09:57:26  NIFTY|OPT|2026-12-22|25400|CE  entry 84.85 exit 71.45 ret -15.793
+RAW  ts_c20_9y   10:26:33 -> 10:29:19  NIFTY|OPT|2026-12-22|25400|CE  entry 84.85 exit 72.05 ret -15.085
+RAW  ts_c20_9y   10:46:26 -> 10:49:20  NIFTY|OPT|2026-12-22|25400|CE  entry 81.75 exit 84.2 ret +2.997
+RAW  ts_c20_9y   11:20:08 -> 11:25:12  NIFTY|OPT|2026-12-22|25450|PE  entry 74.75 exit 62.85 ret -15.920
+RAW  ts_c20_9y   13:17:09 -> 13:23:42  NIFTY|OPT|2026-12-22|25250|CE  entry 55.9 exit 66.25 ret +18.515
+RAW  ts_c20_9y   13:28:43 -> 13:30:02  NIFTY|OPT|2026-12-22|25300|CE  entry 48.25 exit 41.7 ret -13.575
+RAW  ts_c20_9y   13:33:08 -> 13:34:13  NIFTY|OPT|2026-12-22|25300|CE  entry 58.9 exit 49.95 ret -15.195
+RAW  ts_c20_9y   13:46:14 -> 13:46:50  NIFTY|OPT|2026-12-22|25350|CE  entry 28.6 exit 22.5 ret -21.329
+RAW  ts_c20_9y   13:50:42 -> 13:51:27  NIFTY|OPT|2026-12-22|25350|CE  entry 40.55 exit 43.0 ret +6.042
+RAW  ts_c20_9y   13:53:05 -> 13:54:00  NIFTY|OPT|2026-12-22|25350|CE  entry 46.7 exit 40.05 ret -14.240
+RAW  ts_c20_9y   14:15:50 -> 14:22:06  NIFTY|OPT|2026-12-22|25400|PE  entry 41.75 exit 44.2 ret +5.868
+RAW  ts_c20_9y   14:30:41 -> 14:35:34  NIFTY|OPT|2026-12-22|25350|CE  entry 45.5 exit 78.3 ret +72.088
+RAW  ts_c20_9y   14:37:37 -> 14:38:05  NIFTY|OPT|2026-12-22|25400|CE  entry 42.8 exit 35.35 ret -17.407
+RAW  spot_orb45  10:04:16 -> 10:05:47  NIFTY|OPT|2026-12-22|25500|PE  entry 99.35 exit 87.4 ret -12.028
+RAW  apex_edge   09:30:01 -> 09:31:49  NIFTY|OPT|2026-12-22|25550|PE  entry 104.05 exit 125.25 ret +20.375
+RAW  apex_edge   09:32:04 -> 09:34:53  NIFTY|OPT|2026-12-22|25550|PE  entry 125.7 exit 112.75 ret -10.302
+RAW  apex_edge   09:44:01 -> 09:46:00  NIFTY|OPT|2026-12-22|25500|PE  entry 92.35 exit 82.95 ret -10.179
+RAW  apex_edge   09:56:35 -> 09:57:16  NIFTY|OPT|2026-12-22|25400|CE  entry 81.6 exit 73.1 ret -10.417
+RAW  apex_edge   10:04:40 -> 10:06:38  NIFTY|OPT|2026-12-22|25500|PE  entry 93.05 exit 82.45 ret -11.392
+RAW  apex_edge   10:50:36 -> 11:04:35  NIFTY|OPT|2026-12-22|25400|CE  entry 75.35 exit 68.1 ret -9.622
+RAW  apex_edge   14:19:31 -> 14:20:10  NIFTY|OPT|2026-12-22|25400|PE  entry 41.55 exit 49.65 ret +19.495
+RAW  apex_edge   14:41:22 -> 14:41:54  NIFTY|OPT|2026-12-22|25400|CE  entry 52.05 exit 62.05 ret +19.212
+=== 2026-12-08  today's pool: simulated account ===
+TAKE apex_edge   09:32:05 -> 09:49:15  NIFTY|OPT|2026-12-08|25850|CE  ret +21.330  net 21.019  running +21.330 %
+TAKE ts_c20_9y   09:54:39 -> 09:58:03  NIFTY|OPT|2026-12-08|26000|PE  ret -15.589  net -15.18  running +2.416 %
+TAKE spot_orb45  10:09:01 -> 10:26:02  NIFTY|OPT|2026-12-08|25900|CE  ret +92.645  net 94.968  running +97.299 %
+TAKE apex_edge   10:29:57 -> 10:33:29  NIFTY|OPT|2026-12-08|26050|CE  ret -9.845  net -10.08  running +77.875 %
+TAKE ts_c20_9y   10:39:14 -> 10:43:06  NIFTY|OPT|2026-12-08|26150|PE  ret +3.408  net 1.775  running +83.937 %
+TAKE ts_c20_9y   10:49:19 -> 10:56:30  NIFTY|OPT|2026-12-08|26050|CE  ret +3.072  net 2.673  running +89.587 %
+TAKE ts_c20_9y   11:28:22 -> 11:37:12  NIFTY|OPT|2026-12-08|26100|CE  ret -15.520  net -15.455  running +60.163 %
+TAKE ts_c20_9y   11:52:55 -> 12:03:21  NIFTY|OPT|2026-12-08|26150|PE  ret +63.355  net 66.602  running +161.635 %
+TAKE ts_c20_9y   12:04:22 -> 12:05:46  NIFTY|OPT|2026-12-08|26100|PE  ret -15.813  net -17.387  running +120.263 %
+TAKE ts_c20_9y   12:09:44 -> 12:10:47  NIFTY|OPT|2026-12-08|26050|PE  ret -15.963  net -15.571  running +85.102 %
+TAKE ts_c20_9y   12:20:14 -> 12:25:30  NIFTY|OPT|2026-12-08|26050|PE  ret -15.237  net -15.982  running +56.898 %
+TAKE ts_c20_9y   12:59:07 -> 13:02:51  NIFTY|OPT|2026-12-08|26050|PE  ret +8.905  net 8.766  running +70.870 %
+TAKE ts_c20_9y   13:13:25 -> 13:13:44  NIFTY|OPT|2026-12-08|26000|CE  ret +2.808  net 2.628  running +75.668 %
+TAKE ts_c20_9y   13:28:31 -> 13:29:04  NIFTY|OPT|2026-12-08|26000|CE  ret -15.931  net -16.624  running +47.682 %
+TAKE apex_edge   13:37:36 -> 13:42:42  NIFTY|OPT|2026-12-08|26050|PE  ret -12.135  net -10.197  running +29.761 %
+TAKE ts_c20_9y   13:43:02 -> 13:45:26  NIFTY|OPT|2026-12-08|26000|CE  ret +2.457  net 1.096  running +32.949 %
+TAKE ts_c20_9y   14:04:51 -> 14:05:29  NIFTY|OPT|2026-12-08|26000|PE  ret -14.819  net -15.861  running +13.248 %
+TAKE ts_c20_9y   14:19:04 -> 14:19:57  NIFTY|OPT|2026-12-08|26000|PE  ret +3.085  net 2.692  running +16.741 %
+TAKE ts_c20_9y   14:20:58 -> 14:22:29  NIFTY|OPT|2026-12-08|26000|PE  ret -16.748  net -16.992  running -2.811 %
+TAKE ts_c20_9y   14:29:15 -> 14:30:05  NIFTY|OPT|2026-12-08|26000|CE  ret -2.083  net -2.647  running -4.835 %
+MISS ts_c20_9y   09:33:44 -> 09:48:44  NIFTY|OPT|2026-12-08|25900|CE  ret +5.059
+MISS ts_c20_9y   10:15:05 -> 10:24:54  NIFTY|OPT|2026-12-08|25950|CE  ret +59.130
+MISS apex_edge   10:39:43 -> 10:41:54  NIFTY|OPT|2026-12-08|26200|PE  ret +20.628
+--- raw rows (wf_cache.json = days.jsonl) ---
+RAW  ts_c20_9y   09:33:44 -> 09:48:44  NIFTY|OPT|2026-12-08|25900|CE  entry 96.85 exit 101.75 ret +5.059
+RAW  ts_c20_9y   09:54:39 -> 09:58:03  NIFTY|OPT|2026-12-08|26000|PE  entry 73.45 exit 62.0 ret -15.589
+RAW  ts_c20_9y   10:15:05 -> 10:24:54  NIFTY|OPT|2026-12-08|25950|CE  entry 99.95 exit 159.05 ret +59.130
+RAW  ts_c20_9y   10:39:14 -> 10:43:06  NIFTY|OPT|2026-12-08|26150|PE  entry 95.35 exit 98.6 ret +3.408
+RAW  ts_c20_9y   10:49:19 -> 10:56:30  NIFTY|OPT|2026-12-08|26050|CE  entry 87.9 exit 90.6 ret +3.072
+RAW  ts_c20_9y   11:28:22 -> 11:37:12  NIFTY|OPT|2026-12-08|26100|CE  entry 82.15 exit 69.4 ret -15.520
+RAW  ts_c20_9y   11:52:55 -> 12:03:21  NIFTY|OPT|2026-12-08|26150|PE  entry 77.5 exit 126.6 ret +63.355
+RAW  ts_c20_9y   12:04:22 -> 12:05:46  NIFTY|OPT|2026-12-08|26100|PE  entry 90.75 exit 76.4 ret -15.813
+RAW  ts_c20_9y   12:09:44 -> 12:10:47  NIFTY|OPT|2026-12-08|26050|PE  entry 69.85 exit 58.7 ret -15.963
+RAW  ts_c20_9y   12:20:14 -> 12:25:30  NIFTY|OPT|2026-12-08|26050|PE  entry 67.6 exit 57.3 ret -15.237
+RAW  ts_c20_9y   12:59:07 -> 13:02:51  NIFTY|OPT|2026-12-08|26050|PE  entry 56.15 exit 61.15 ret +8.905
+RAW  ts_c20_9y   13:13:25 -> 13:13:44  NIFTY|OPT|2026-12-08|26000|CE  entry 83.7 exit 86.05 ret +2.808
+RAW  ts_c20_9y   13:28:31 -> 13:29:04  NIFTY|OPT|2026-12-08|26000|CE  entry 57.75 exit 48.55 ret -15.931
+RAW  ts_c20_9y   13:43:02 -> 13:45:26  NIFTY|OPT|2026-12-08|26000|CE  entry 40.7 exit 41.7 ret +2.457
+RAW  ts_c20_9y   14:04:51 -> 14:05:29  NIFTY|OPT|2026-12-08|26000|PE  entry 40.15 exit 34.2 ret -14.819
+RAW  ts_c20_9y   14:19:04 -> 14:19:57  NIFTY|OPT|2026-12-08|26000|PE  entry 38.9 exit 40.1 ret +3.085
+RAW  ts_c20_9y   14:20:58 -> 14:22:29  NIFTY|OPT|2026-12-08|26000|PE  entry 51.05 exit 42.5 ret -16.748
+RAW  ts_c20_9y   14:29:15 -> 14:30:05  NIFTY|OPT|2026-12-08|26000|CE  entry 26.4 exit 25.85 ret -2.083
+RAW  spot_orb45  10:09:01 -> 10:26:02  NIFTY|OPT|2026-12-08|25900|CE  entry 117.6 exit 226.55 ret +92.645
+RAW  apex_edge   09:32:05 -> 09:49:15  NIFTY|OPT|2026-12-08|25850|CE  entry 126.35 exit 153.3 ret +21.330
+RAW  apex_edge   10:29:57 -> 10:33:29  NIFTY|OPT|2026-12-08|26050|CE  entry 106.65 exit 96.15 ret -9.845
+RAW  apex_edge   10:39:43 -> 10:41:54  NIFTY|OPT|2026-12-08|26200|PE  entry 122.65 exit 147.95 ret +20.628
+RAW  apex_edge   13:37:36 -> 13:42:42  NIFTY|OPT|2026-12-08|26050|PE  entry 68.4 exit 60.1 ret -12.135

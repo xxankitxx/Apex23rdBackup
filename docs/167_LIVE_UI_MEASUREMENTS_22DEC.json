@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Asia/Kolkata",
+  "note": "Probe timestamps with Z are UTC. Times in the Markdown are IST. Publication counts describe probe observations, never broker tick counts. Paired oldTotal and newTotal fields are mean covered points, not a sum. First probe distribution = min, p10, median, p90, max. A usable side passes the selected flow/bid condition. Full refers to complete input budget quality. No per-trade payloads.",
+  "baseline": "c988723",
+  "first_cold_probe": {
+    "began": "2026-12-22T04:57:23.811Z",
+    "ended": "2026-12-22T05:02:23.984Z",
+    "n": 398,
+    "stale": 0,
+    "checks": 796,
+    "score": 0,
+    "ready": 343,
+    "highest": 67.39325000000001,
+    "first": {
+      "anchor": 0,
+      "flow": 10,
+      "structure": 18,
+      "sellers": 60,
+      "stocks": 61,
+      "position": 80
+    },
+    "total": {
+      "anchor": 764,
+      "flow": 700,
+      "structure": 568,
+      "sellers": 534,
+      "stocks": 548,
+      "position": 502
+    },
+    "errors": 6,
+    "samples": {
+      "CE": {
+        "n": 398,
+        "usable": 177,
+        "qualified": 0,
+        "covered": 0,
+        "all": 182,
+        "factors": {
+          "anchor": {
+            "n": 382,
+            "full": 0,
+            "meanPoints": 6.769
+          },
+          "stocks": {
+            "n": 274,
+            "full": 0,
+            "meanPoints": 3.827
+          },
+          "flow": {
+            "n": 350,
+            "full": 0,
+            "meanPoints": 25.003
+          },
+          "position": {
+            "n": 251,
+            "full": 233,
+            "meanPoints": 7.537
+          },
+          "structure": {
+            "n": 284,
+            "full": 0,
+            "meanPoints": 0.604
+          },
+          "sellers": {
+            "n": 267,
+            "full": 266,
+            "meanPoints": 5.362
+          }
+        },
+        "distribution": [
+          0,
+          31.22,
+          56.89,
+          63.43,
+          67.39
+        ],
+        "states": {
+          "partial_noDepth": 221,
+          "partial_depth": 177
+        }
+      },
+      "PE": {
+        "n": 398,
+        "usable": 166,
+        "qualified": 0,
+        "covered": 0,
+        "all": 182,
+        "factors": {
+          "anchor": {
+            "n": 382,
+            "full": 0,
+            "meanPoints": 6.769
+          },
+          "stocks": {
+            "n": 274,
+            "full": 0,
+            "meanPoints": 3.827
+          },
+          "flow": {
+            "n": 350,
+            "full": 0,
+            "meanPoints": 25.003
+          },
+          "position": {
+            "n": 251,
+            "full": 233,
+            "meanPoints": 7.537
+          },
+          "structure": {
+            "n": 284,
+            "full": 0,
+            "meanPoints": 0.604
+          },
+          "sellers": {
+            "n": 267,
+            "full": 266,
+            "meanPoints": 5.362
+          }
+        },
+        "distribution": [
+          0,
+          31.22,
+          56.89,
+          63.43,
+          67.39
+        ],
+        "states": {
+          "partial_noDepth": 232,
+          "partial_depth": 166
+        }
+      }
+    }
+  },
+  "paired_initial_fix": {
+    "start": "2026-12-22T05:04:39.468Z",
+    "pubs": 363,
+    "errors": 0,
+    "skipped": 0,
+    "polls": 152,
+    "pollErrors": 3,
+    "checks": 726,
+    "matched": 508,
+    "improved": 210,
+    "worse": 214,
+    "same": 302,
+    "anchorBetter": 0,
+    "anchorWorse": 0,
+    "gradeBefore": 0,
+    "gradeAfter": 0,
+    "oldTotal": 44.18874500459134,
+    "newTotal": 43.1632739302112,
+    "maxBefore": 60.3828,
+    "maxAfter": 61.21920000000001,
+    "missingQuotes": {
+      "CE1": 117,
+      "CE2": 363,
+      "PE-1": 117
+    },
+    "reasons": {
+      "short_depth": 413,
+      "short_ready": 313
+    },
+    "flat": 363,
+    "held": 0,
+    "maxGap": 1.3073081970214844,
+    "end": "2026-12-22T05:08:09.864Z"
+  },
+  "paired_after_fix_inconclusive": {
+    "generations": 4,
+    "transitions": 3,
+    "empty": 35,
+    "states": {
+      "Candle feed disconnected": 6,
+      "Connecting to 1-second candles": 29
+    },
+    "start": "2026-12-22T05:10:32.745Z",
+    "pubs": 24,
+    "errors": 0,
+    "skipped": 0,
+    "polls": 35,
+    "pollErrors": 5,
+    "checks": 48,
+    "matched": 0,
+    "improved": 0,
+    "worse": 0,
+    "same": 48,
+    "anchorBetter": 0,
+    "anchorWorse": 0,
+    "gradeBefore": 0,
+    "gradeAfter": 0,
+    "oldTotal": 7.125000000000001,
+    "newTotal": 7.125000000000001,
+    "maxBefore": 28.500000000000007,
+    "maxAfter": 28.500000000000007,
+    "missingQuotes": {
+      "CE2": 24
+    },
+    "reasons": {
+      "short_depth": 44,
+      "short_ready": 4
+    },
+    "flat": 24,
+    "held": 0,
+    "maxGap": 0.8629570007324219,
+    "end": "2026-12-22T05:14:03.632Z"
+  },
+  "engine_minutes": [
+    {
+      "mkt": "10:39",
+      "n": 477,
+      "p50": 66.66,
+      "p95": 224.28,
+      "max": 600.77,
+      "over300": 11,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:40",
+      "n": 490,
+      "p50": 61.91,
+      "p95": 225.57,
+      "max": 519.45,
+      "over300": 8,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:41",
+      "n": 534,
+      "p50": 41.16,
+      "p95": 178.98,
+      "max": 308.56,
+      "over300": 2,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:42",
+      "n": 532,
+      "p50": 45.7,
+      "p95": 184.86,
+      "max": 497.58,
+      "over300": 3,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:43",
+      "n": 525,
+      "p50": 53.3,
+      "p95": 184.96,
+      "max": 381.24,
+      "over300": 5,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:44",
+      "n": 525,
+      "p50": 55.81,
+      "p95": 184.39,
+      "max": 357.67,
+      "over300": 6,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:45",
+      "n": 475,
+      "p50": 58.25,
+      "p95": 247.55,
+      "max": 781.15,
+      "over300": 10,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:46",
+      "n": 494,
+      "p50": 51.42,
+      "p95": 203.25,
+      "max": 502.52,
+      "over300": 10,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:47",
+      "n": 487,
+      "p50": 47.32,
+      "p95": 229.77,
+      "max": 435.02,
+      "over300": 9,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:48",
+      "n": 467,
+      "p50": 63.16,
+      "p95": 255.84,
+      "max": 786.06,
+      "over300": 13,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:49",
+      "n": 499,
+      "p50": 51.67,
+      "p95": 240.2,
+      "max": 383.07,
+      "over300": 5,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:50",
+      "n": 490,
+      "p50": 51.41,
+      "p95": 243.42,
+      "max": 471.63,
+      "over300": 10,
+      "over1000": 0
+    },
+    {
+      "mkt": "10:51",
+      "n": 516,
+      "p50": 51.48,
+      "p95": 196.01,
+      "max": 512.41,
+      "over300": 4,
+      "over1000": 0
+    }
+  ]
+}

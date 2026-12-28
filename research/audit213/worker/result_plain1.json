@@ -1,0 +1,98 @@
+{
+ "tag": "plain1",
+ "args": {
+  "frames": 600,
+  "rate": 10.0,
+  "burst": 150,
+  "idle": 20.0,
+  "hook": false,
+  "busy": false,
+  "tag": "plain1",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:22:24",
+ "worker_pid": 3404,
+ "shm": "wnsm_2f806cdb",
+ "startup": {
+  "wall_s": 29.19,
+  "cpu_s": 15.11,
+  "rss_mb": 77.9,
+  "threads": 7,
+  "nice": "16384",
+  "cmdline": [
+   "-B",
+   "-m",
+   "research.audits.doc210.live_worker",
+   "wnsm_2f806cdb"
+  ],
+  "n_procs": 2
+ },
+ "idle_before": {
+  "wall_s": 20.01,
+  "cpu_s": 0.0938,
+  "cpu_pct_of_one_core": 0.47
+ },
+ "first_frame": {
+  "wall_s": 2.06,
+  "cpu_s": 0.02,
+  "rss_mb": 78.4
+ },
+ "paced": {
+  "frames": 600,
+  "rate_hz": 10.0,
+  "send_wall_s": 59.91,
+  "drain_wall_s": 59.92,
+  "worker_cpu_s": 7.328,
+  "cpu_ms_per_frame": 12.214,
+  "cpu_pct_of_one_core": 12.2,
+  "peak_backlog_frames": 39,
+  "rss_mb": 226.5,
+  "paused": false,
+  "sender_ms_median": 0.8937,
+  "sender_ms_max": 28.2395
+ },
+ "burst": {
+  "frames": 150,
+  "fill_wall_s": 0.6,
+  "backlog_after_fill": 65,
+  "drain_wall_s": 1.08,
+  "worker_cpu_s": 1.016,
+  "cpu_ms_per_frame": 6.771,
+  "frames_per_wall_s": 138.3,
+  "frames_per_cpu_s": 147.7,
+  "paused": false
+ },
+ "idle_after": {
+  "wall_s": 20.0,
+  "cpu_s": 0.4219,
+  "write_calls": 0,
+  "write_bytes": 0,
+  "threads": 4,
+  "nice": "16384",
+  "cpu_pct_of_one_core": 2.11
+ },
+ "final": {
+  "sent": 751,
+  "consumed": 751,
+  "fault": 0,
+  "paused": false,
+  "detail": "",
+  "logs": [],
+  "rss_mb": 248.0,
+  "total_cpu_s": 23.98,
+  "io": {
+   "read_count": 1710,
+   "write_count": 31,
+   "read_bytes": 15675440,
+   "write_bytes": 584685,
+   "other_count": 38674,
+   "other_bytes": 958808
+  },
+  "threads": 4
+ },
+ "close": {
+  "wall_s": 0.77,
+  "returncode": 0
+ }
+}

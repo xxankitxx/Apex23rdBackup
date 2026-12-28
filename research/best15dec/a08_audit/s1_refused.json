@@ -1,0 +1,284 @@
+{
+ "ref": [
+  {
+   "day": "2026-10-21",
+   "time": "09:46",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -12.2,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:03",
+   "book": "apex_edge",
+   "side": "CE",
+   "ret_pct": -1.6,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:13",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -8.0,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "13:16",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -1.5,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "14:09",
+   "book": "noise_brk",
+   "side": "PE",
+   "ret_pct": -4.2,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-10-21",
+   "time": "14:34",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -1.7,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-10-22",
+   "time": "13:04",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -8.1,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-10-22",
+   "time": "14:02",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -2.5,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-10-22",
+   "time": "14:40",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": 3.1,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "12:02",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -14.2,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-11-02",
+   "time": "12:11",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -15.6,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-11-04",
+   "time": "10:05",
+   "book": "noise_brk",
+   "side": "CE",
+   "ret_pct": -9.0,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-11-05",
+   "time": "10:16",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -3.5,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-05",
+   "time": "10:50",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -2.3,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "09:45",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -8.9,
+   "rule": "G: Leader rests on the side that lost"
+  },
+  {
+   "day": "2026-11-09",
+   "time": "10:20",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -6.2,
+   "rule": "G: Leader rests on the side that lost"
+  },
+  {
+   "day": "2026-11-13",
+   "time": "12:36",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": 3.4,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-18",
+   "time": "11:33",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": 0.3,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-19",
+   "time": "10:59",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": 17.0,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-20",
+   "time": "13:59",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -7.5,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-11-23",
+   "time": "10:16",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -12.3,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "11:38",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -14.9,
+   "rule": "G: a family lost twice running, all rest"
+  },
+  {
+   "day": "2026-12-01",
+   "time": "13:07",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.8,
+   "rule": "G: Leader rests on the side that lost"
+  },
+  {
+   "day": "2026-12-03",
+   "time": "13:34",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -3.5,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-03",
+   "time": "14:00",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -12.7,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-04",
+   "time": "12:05",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": 5.1,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-04",
+   "time": "14:37",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -3.6,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "11:59",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -6.6,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "12:24",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -8.2,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "12:47",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -0.9,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "13:14",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": 6.6,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-09",
+   "time": "13:50",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": -4.2,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-10",
+   "time": "13:25",
+   "book": "ts_c20_9y",
+   "side": "PE",
+   "ret_pct": 7.0,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-11",
+   "time": "10:02",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": -6.3,
+   "rule": "B: iv under 14.53"
+  },
+  {
+   "day": "2026-12-11",
+   "time": "11:50",
+   "book": "ts_c20_9y",
+   "side": "CE",
+   "ret_pct": 0.2,
+   "rule": "B: iv under 14.53"
+  }
+ ]
+}

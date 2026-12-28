@@ -3,8 +3,8 @@ leader books wrt the trade taken"). The day's three best books, and where each s
 
 DISPLAY ONLY. Nothing here is read by any book, entry, exit or the account.
 
-"Top" = the highest profit so far TODAY: the sum of the book's closed trades' returns (the same figure the "same
-ticks" table shows as its day) plus the open trade's return when it holds one. Ties go to the book with fewer losers,
+"Top" = the highest profit so far TODAY AFTER COSTS (24 Dec: bought at the offer, sold at the bid, charges off; on the
+last traded price the wrong book was first on 33 of 45 days): the sum of the book's closed trades' returns plus the open trade's return when it holds one. Ties go to the book with fewer losers,
 then by name. A book that has not traded today ranks after every book that has.
 "Standing" = with (holding the same side as the account's trade), against (holding the other side) or flat.
 
@@ -12,7 +12,10 @@ top_books() is pure: plain rows in, plain data out, no file, no clock, never rai
 that touches the engine: it reads each book's `pos` and `trades` (apex/engine/paper.py Book) into those plain rows on
 the engine's own thread, keeping each book's closed-trade sums until its number of trades changes."""
 
-NAMES = {"ts_c20_9y": "Leader", "apex_edge": "Pullback", "spot_orb45": "Opening range", "noise_brk": "Breakout"}
+from ... import book_names
+from ..truefill import after_costs
+
+NAMES = {b: book_names.short(b) for b in ("ts_c20_9y", "apex_edge", "spot_orb45", "noise_brk")}     # the four of 13 Dec
 NOT_A_VOICE = ("futures_only", "random_entry", "premium_momentum", "RAW", "edge_clock", "summit_turn")
 LEADER_MARK = "c20_9"       # the Leader family as report 128 counts it (research/books12dec/report_pdf.py fam())
 _SIDES = {"CE": "CE", "C": "CE", "CALL": "CE", "PE": "PE", "P": "PE", "PUT": "PE"}
@@ -121,7 +124,7 @@ def _one(r, t_side, now_s):
         if held is None and now_s is not None and _num(pos.get("t_in")) is not None:
             held = max(0.0, (now_s - _num(pos.get("t_in"))) / 60.0)
         opn = _open(pos)
-    name = r.get("name") or NAMES.get(key) or key
+    name = r.get("name") or book_names.name(key)
     return {"rank": None, "key": key, "name": str(name), "family": family_of(key),
             "day_pnl_pct": _day(r) + 0.0, "trades": n, "lost": lost, "won": won,
             "stance": stance, "side": side, "since": since,
@@ -189,7 +192,7 @@ def _note(top, counted, traded, want, scope, t_side):
         return "%d %s ranked." % (counted, what)
     if not traded:
         return "None of the %d %s has traded today yet, so there is no top book to show." % (counted, what)
-    s = "The %d other %s with the most profit so far today, of %d (open trades counted at the last price)" % (len(top), what, counted)
+    s = "The %d other %s with the most profit after costs so far today, of %d (open trades counted at the last price)" % (len(top), what, counted)
     if traded < len(top):
         s = ("Only %d of the %d %s %s traded today; the rest shown have not traded" %
              (traded, counted, what, "has" if traded == 1 else "have"))
@@ -204,10 +207,12 @@ def _note(top, counted, traded, want, scope, t_side):
 
 
 # ── the engine's side ────────────────────────────────────────────────────────────────────────────────────────────────
-def _closed(trades):
+def _closed(trades, day=None):
     pnl, lost, won = 0.0, 0, 0
     for t in trades:
-        r = _num(t.get("ret_pct")) or 0.0
+        r = _num(after_costs(t, day)) if day else None
+        if r is None:                            # no saved quote: the rule price
+            r = _num(t.get("ret_pct")) or 0.0
         pnl += r
         if r > 0:
             won += 1
@@ -243,7 +248,8 @@ def from_engine(engine, now_s=None, cache=None):
     try:
         books = getattr(engine, "books", None) or {}
         champ = getattr(engine, "champion", None)
-        acct = _account_books(str(getattr(engine, "day", "")))
+        day = str(getattr(engine, "day", ""))
+        acct = _account_books(day)
         for name, b in list(books.items()):
             try:
                 tr = getattr(b, "trades", None) or ()
@@ -252,7 +258,7 @@ def from_engine(engine, now_s=None, cache=None):
                     if name == champ or not is_voice(name):
                         hit = (len(tr), None)
                     else:
-                        row = dict(_closed(tr), key=name, is_account=name in acct, pos=None)
+                        row = dict(_closed(tr, day), key=name, is_account=name in acct, pos=None)
                         row["_k"] = _rank_key(row)
                         hit = (len(tr), row)
                     if cache is not None:

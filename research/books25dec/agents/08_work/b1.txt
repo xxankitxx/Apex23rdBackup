@@ -1,0 +1,88 @@
+
+== apex_edge: 99 trades 34 days, mean +3.10, up5 69
+R1 lower high+low      6 sold early  37 on 25d better  18 | losers saved  8 winners lost  7 winners cut 17 | lost 46->45 | sum gain   -85.9 (odd -11 even -75) mean +3.10->+2.23 | same waits at random -79, rule better in 0.43
+R1 lower high+low     10 sold early  27 on 20d better  15 | losers saved  6 winners lost  8 winners cut 11 | lost 46->48 | sum gain   -62.0 (odd -20 even -42) mean +3.10->+2.47 | same waits at random -51, rule better in 0.39
+R1 lower high+low     15 sold early  22 on 19d better  12 | losers saved  2 winners lost  6 winners cut  9 | lost 46->50 | sum gain   -61.1 (odd -10 even -51) mean +3.10->+2.48 | same waits at random -27, rule better in 0.14
+   chosen on odd 15: even days -50.9 | chosen on even 10: odd days -19.5
+R2 flash              20 sold early  44 on 25d better  16 | losers saved  8 winners lost  1 winners cut 28 | lost 46->39 | sum gain  -155.7 (odd -72 even -83) mean +3.10->+1.53 | same waits at random -118, rule better in 0.22
+R2 flash              45 sold early  37 on 24d better  13 | losers saved  4 winners lost  1 winners cut 24 | lost 46->43 | sum gain  -183.9 (odd -86 even -98) mean +3.10->+1.24 | same waits at random -96, rule better in 0.04
+R2 flash              90 sold early  28 on 21d better  11 | losers saved  3 winners lost  4 winners cut 17 | lost 46->47 | sum gain  -189.3 (odd -50 even -139) mean +3.10->+1.19 | same waits at random -74, rule better in 0.01
+   chosen on odd 90: even days -139.5 | chosen on even 20: odd days -72.4
+R3 premium fails       3 sold early  26 on 20d better  12 | losers saved  4 winners lost  4 winners cut 13 | lost 46->46 | sum gain   -92.1 (odd -12 even -80) mean +3.10->+2.17 | same waits at random -44, rule better in 0.11
+R3 premium fails       5 sold early   8 on  8d better   5 | losers saved  4 winners lost  1 winners cut  3 | lost 46->43 | sum gain    -7.6 (odd -10 even +2) mean +3.10->+3.02 | same waits at random -13, rule better in 0.57
+R3 premium fails       7 sold early   3 on  3d better   3 | losers saved  2 winners lost  0 winners cut  0 | lost 46->44 | sum gain   +23.5 (odd +0 even +23) mean +3.10->+3.34 | same waits at random -3, rule better in 0.99
+   chosen on odd 7: even days +23.2 | chosen on even 7: odd days +0.3
+R4 sellers size      0.4 sold early  58 on 31d better  23 | losers saved 10 winners lost  6 winners cut 35 | lost 46->42 | sum gain  -221.7 (odd -79 even -142) mean +3.10->+0.86 | same waits at random -172, rule better in 0.14
+R4 sellers size     0.33 sold early  33 on 25d better  19 | losers saved  6 winners lost  5 winners cut 14 | lost 46->45 | sum gain   -29.7 (odd +5 even -34) mean +3.10->+2.80 | same waits at random -69, rule better in 0.81
+R4 sellers size     0.25 sold early   4 on  4d better   2 | losers saved  0 winners lost  0 winners cut  1 | lost 46->46 | sum gain    -0.9 (odd +0 even -1) mean +3.10->+3.09 | same waits at random -8, rule better in 0.61
+   chosen on odd 0.33: even days -34.3 | chosen on even 0.25: odd days +0.0
+R5 future first        3 sold early  51 on 30d better  22 | losers saved 10 winners lost  5 winners cut 29 | lost 46->41 | sum gain  -177.1 (odd -44 even -133) mean +3.10->+1.31 | same waits at random -131, rule better in 0.16
+R5 future first        5 sold early  31 on 24d better  16 | losers saved  4 winners lost  4 winners cut 15 | lost 46->46 | sum gain  -107.5 (odd -25 even -83) mean +3.10->+2.01 | same waits at random -71, rule better in 0.21
+R5 future first        8 sold early  14 on 11d better   8 | losers saved  2 winners lost  1 winners cut  6 | lost 46->45 | sum gain    -5.1 (odd +10 even -15) mean +3.10->+3.05 | same waits at random -22, rule better in 0.72
+   chosen on odd 8: even days -15.4 | chosen on even 8: odd days +10.3
+
+== others same exits: 151 trades 27 days, mean -0.38, up5 97
+R1 lower high+low      6 sold early  36 on 19d better  22 | losers saved 13 winners lost  3 winners cut 14 | lost 98->88 | sum gain   +72.2 (odd +41 even +32) mean -0.38->+0.10 | same waits at random +19, rule better in 0.87
+R1 lower high+low     10 sold early  21 on 15d better  14 | losers saved  2 winners lost  4 winners cut  7 | lost 98->100 | sum gain    +1.2 (odd +25 even -23) mean -0.38->-0.37 | same waits at random +5, rule better in 0.45
+R1 lower high+low     15 sold early  13 on 12d better   8 | losers saved  1 winners lost  4 winners cut  5 | lost 98->101 | sum gain   -21.7 (odd +7 even -29) mean -0.38->-0.53 | same waits at random -1, rule better in 0.14
+   chosen on odd 6: even days +31.6 | chosen on even 6: odd days +40.6
+R2 flash              20 sold early  72 on 16d better  40 | losers saved 33 winners lost  1 winners cut 32 | lost 98->66 | sum gain  +145.7 (odd +70 even +75) mean -0.38->+0.58 | same waits at random +66, rule better in 0.89
+R2 flash              45 sold early  56 on 13d better  34 | losers saved 24 winners lost  1 winners cut 22 | lost 98->75 | sum gain  +129.1 (odd +52 even +77) mean -0.38->+0.47 | same waits at random +56, rule better in 0.88
+R2 flash              90 sold early  40 on 12d better  25 | losers saved 16 winners lost  2 winners cut 15 | lost 98->84 | sum gain   +98.7 (odd +60 even +39) mean -0.38->+0.27 | same waits at random +33, rule better in 0.89
+   chosen on odd 20: even days +75.3 | chosen on even 45: odd days +51.7
+R3 premium fails       3 sold early  50 on 16d better  29 | losers saved 17 winners lost  9 winners cut 21 | lost 98->90 | sum gain   +13.2 (odd +25 even -11) mean -0.38->-0.29 | same waits at random +35, rule better in 0.37
+R3 premium fails       5 sold early  20 on  7d better  12 | losers saved  7 winners lost  2 winners cut  8 | lost 98->93 | sum gain   +34.2 (odd +39 even -5) mean -0.38->-0.16 | same waits at random +12, rule better in 0.71
+R3 premium fails       7 sold early   8 on  4d better   7 | losers saved  3 winners lost  0 winners cut  1 | lost 98->95 | sum gain   +43.6 (odd +31 even +12) mean -0.38->-0.09 | same waits at random +7, rule better in 0.91
+   chosen on odd 5: even days -5.1 | chosen on even 7: odd days +31.5
+R4 sellers size      0.4 sold early  72 on 20d better  45 | losers saved 32 winners lost  4 winners cut 27 | lost 98->70 | sum gain  +194.1 (odd +136 even +58) mean -0.38->+0.90 | same waits at random +64, rule better in 0.98
+R4 sellers size     0.33 sold early  31 on 16d better  16 | losers saved 12 winners lost  2 winners cut 15 | lost 98->88 | sum gain   +89.4 (odd +76 even +13) mean -0.38->+0.21 | same waits at random +14, rule better in 0.95
+R4 sellers size     0.25 sold early   5 on  5d better   2 | losers saved  1 winners lost  0 winners cut  3 | lost 98->97 | sum gain    +1.2 (odd +1 even +0) mean -0.38->-0.37 | same waits at random -0, rule better in 0.68
+   chosen on odd 0.4: even days +58.5 | chosen on even 0.4: odd days +135.6
+R5 future first        3 sold early  58 on 20d better  34 | losers saved 24 winners lost  3 winners cut 24 | lost 98->77 | sum gain  +106.6 (odd +110 even -3) mean -0.38->+0.32 | same waits at random +40, rule better in 0.85
+R5 future first        5 sold early  40 on 19d better  24 | losers saved 11 winners lost  3 winners cut 16 | lost 98->90 | sum gain   +80.6 (odd +110 even -29) mean -0.38->+0.15 | same waits at random +17, rule better in 0.90
+R5 future first        8 sold early  15 on 11d better  10 | losers saved  6 winners lost  3 winners cut  5 | lost 98->95 | sum gain   +24.6 (odd +48 even -24) mean -0.38->-0.22 | same waits at random +3, rule better in 0.81
+   chosen on odd 3: even days -3.2 | chosen on even 3: odd days +109.8
+
+== pb45: 150 trades 43 days, mean -1.96, up5 122
+R1 lower high+low      6 sold early  99 on 41d better  58 | losers saved 30 winners lost 15 winners cut 41 | lost 74->59 | sum gain  +422.8 (odd +201 even +222) mean -1.96->+0.86 | same waits at random +247, rule better in 0.97
+R1 lower high+low     10 sold early  72 on 40d better  40 | losers saved 14 winners lost 15 winners cut 32 | lost 74->75 | sum gain  +238.3 (odd +111 even +127) mean -1.96->-0.37 | same waits at random +165, rule better in 0.78
+R1 lower high+low     15 sold early  58 on 36d better  35 | losers saved  5 winners lost 12 winners cut 22 | lost 74->81 | sum gain  +182.6 (odd +35 even +148) mean -1.96->-0.74 | same waits at random +109, rule better in 0.80
+   chosen on odd 6: even days +222.2 | chosen on even 6: odd days +200.6
+R2 flash              20 sold early  98 on 39d better  47 | losers saved 28 winners lost  5 winners cut 50 | lost 74->51 | sum gain  +363.4 (odd +189 even +175) mean -1.96->+0.47 | same waits at random +262, rule better in 0.86
+R2 flash              45 sold early  85 on 37d better  44 | losers saved 20 winners lost  4 winners cut 41 | lost 74->58 | sum gain  +265.4 (odd +209 even +57) mean -1.96->-0.19 | same waits at random +232, rule better in 0.63
+R2 flash              90 sold early  68 on 35d better  36 | losers saved 16 winners lost  5 winners cut 32 | lost 74->63 | sum gain  +241.5 (odd +209 even +33) mean -1.96->-0.35 | same waits at random +169, rule better in 0.77
+   chosen on odd 45: even days +56.7 | chosen on even 20: odd days +188.8
+R3 premium fails       3 sold early  82 on 40d better  48 | losers saved 10 winners lost 13 winners cut 34 | lost 74->77 | sum gain  +201.0 (odd +49 even +152) mean -1.96->-0.62 | same waits at random +174, rule better in 0.62
+R3 premium fails       5 sold early  32 on 24d better  16 | losers saved  4 winners lost 12 winners cut 16 | lost 74->82 | sum gain    +5.4 (odd -6 even +12) mean -1.96->-1.92 | same waits at random +45, rule better in 0.28
+R3 premium fails       7 sold early  14 on 12d better   3 | losers saved  0 winners lost  7 winners cut 10 | lost 74->81 | sum gain  -115.3 (odd -103 even -13) mean -1.96->-2.72 | same waits at random +20, rule better in 0.00
+   chosen on odd 3: even days +152.2 | chosen on even 3: odd days +48.8
+R4 sellers size      0.4 sold early 114 on 42d better  59 | losers saved 35 winners lost 11 winners cut 55 | lost 74->50 | sum gain  +306.4 (odd +208 even +99) mean -1.96->+0.09 | same waits at random +338, rule better in 0.33
+R4 sellers size     0.33 sold early  73 on 39d better  41 | losers saved 18 winners lost  7 winners cut 32 | lost 74->63 | sum gain  +215.2 (odd +32 even +183) mean -1.96->-0.52 | same waits at random +161, rule better in 0.71
+R4 sellers size     0.25 sold early  12 on 12d better   7 | losers saved  3 winners lost  0 winners cut  5 | lost 74->71 | sum gain   +83.0 (odd +31 even +52) mean -1.96->-1.40 | same waits at random +17, rule better in 0.93
+   chosen on odd 0.4: even days +98.7 | chosen on even 0.33: odd days +31.8
+R5 future first        3 sold early 105 on 42d better  55 | losers saved 23 winners lost  9 winners cut 50 | lost 74->60 | sum gain  +289.0 (odd +176 even +113) mean -1.96->-0.03 | same waits at random +287, rule better in 0.51
+R5 future first        5 sold early  79 on 39d better  43 | losers saved 18 winners lost  8 winners cut 36 | lost 74->64 | sum gain  +261.0 (odd +115 even +145) mean -1.96->-0.22 | same waits at random +182, rule better in 0.79
+R5 future first        8 sold early  50 on 34d better  30 | losers saved 10 winners lost  8 winners cut 20 | lost 74->72 | sum gain   +86.6 (odd +70 even +16) mean -1.96->-1.38 | same waits at random +87, rule better in 0.50
+   chosen on odd 3: even days +112.9 | chosen on even 5: odd days +115.5
+
+== t28 family distinct: 1706 trades 38 days, mean +0.14, up5 1002
+R1 lower high+low      6 sold early 347 on 38d better 207 | losers saved 92 winners lost 35 winners cut 133 | lost 1002->945 | sum gain  +156.7 (odd +92 even +65) mean +0.14->+0.23 | same waits at random +22, rule better in 0.90
+R1 lower high+low     10 sold early 186 on 31d better 110 | losers saved 39 winners lost 39 winners cut 73 | lost 1002->1002 | sum gain   -68.3 (odd -7 even -62) mean +0.14->+0.10 | same waits at random +7, rule better in 0.14
+R1 lower high+low     15 sold early 108 on 27d better  66 | losers saved 20 winners lost 26 winners cut 39 | lost 1002->1008 | sum gain   -40.2 (odd -39 even -1) mean +0.14->+0.12 | same waits at random +2, rule better in 0.17
+   chosen on odd 6: even days +64.9 | chosen on even 6: odd days +91.8
+R2 flash              20 sold early 479 on 37d better 265 | losers saved 128 winners lost  7 winners cut 211 | lost 1002->881 | sum gain   +20.1 (odd -79 even +100) mean +0.14->+0.15 | same waits at random -15, rule better in 0.60
+R2 flash              45 sold early 333 on 34d better 193 | losers saved 89 winners lost  5 winners cut 140 | lost 1002->918 | sum gain  +201.2 (odd +81 even +121) mean +0.14->+0.26 | same waits at random +28, rule better in 0.93
+R2 flash              90 sold early 208 on 32d better 119 | losers saved 56 winners lost  6 winners cut 88 | lost 1002->952 | sum gain    -5.1 (odd -47 even +42) mean +0.14->+0.14 | same waits at random +22, rule better in 0.38
+   chosen on odd 45: even days +120.5 | chosen on even 45: odd days +80.7
+R3 premium fails       3 sold early 286 on 38d better 171 | losers saved 64 winners lost 24 winners cut 111 | lost 1002->962 | sum gain  -266.1 (odd -143 even -123) mean +0.14->-0.02 | same waits at random +18, rule better in 0.00
+R3 premium fails       5 sold early  74 on 26d better  47 | losers saved 13 winners lost  9 winners cut 25 | lost 1002->998 | sum gain   -61.6 (odd +24 even -86) mean +0.14->+0.10 | same waits at random +4, rule better in 0.09
+R3 premium fails       7 sold early  11 on  9d better   7 | losers saved  1 winners lost  1 winners cut  2 | lost 1002->1002 | sum gain   +27.7 (odd +18 even +10) mean +0.14->+0.16 | same waits at random +0, rule better in 0.94
+   chosen on odd 5: even days -85.9 | chosen on even 7: odd days +17.9
+R4 sellers size      0.4 sold early 655 on 38d better 358 | losers saved 183 winners lost 27 winners cut 292 | lost 1002->846 | sum gain   +49.5 (odd -113 even +162) mean +0.14->+0.17 | same waits at random +48, rule better in 0.51
+R4 sellers size     0.33 sold early 279 on 38d better 161 | losers saved 56 winners lost 15 winners cut 118 | lost 1002->961 | sum gain   +82.0 (odd -64 even +146) mean +0.14->+0.19 | same waits at random +20, rule better in 0.73
+R4 sellers size     0.25 sold early  33 on 18d better  21 | losers saved  3 winners lost  1 winners cut 11 | lost 1002->1000 | sum gain   +46.8 (odd +6 even +41) mean +0.14->+0.17 | same waits at random +1, rule better in 0.95
+   chosen on odd 0.25: even days +40.9 | chosen on even 0.4: odd days -112.7
+R5 future first        3 sold early 491 on 38d better 257 | losers saved 136 winners lost 28 winners cut 233 | lost 1002->894 | sum gain   +94.3 (odd +0 even +94) mean +0.14->+0.19 | same waits at random +27, rule better in 0.71
+R5 future first        5 sold early 277 on 37d better 150 | losers saved 54 winners lost 16 winners cut 123 | lost 1002->964 | sum gain   +76.2 (odd +5 even +71) mean +0.14->+0.18 | same waits at random +15, rule better in 0.73
+R5 future first        8 sold early 113 on 28d better  68 | losers saved 24 winners lost 16 winners cut 44 | lost 1002->994 | sum gain   -28.0 (odd -31 even +3) mean +0.14->+0.12 | same waits at random +3, rule better in 0.27
+   chosen on odd 5: even days +70.9 | chosen on even 3: odd days +0.0

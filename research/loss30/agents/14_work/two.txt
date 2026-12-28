@@ -1,0 +1,14 @@
+two years 955 trades 383 days avg -0.67
+knife z<-1.0: refused 521 on 273 days, lost 336 won 185 avg -1.32 | kept avg +0.12 lost 59% | day gain +1.72 (+0.41 to +3.09) odd +2.28 even +1.16 | random refusals this bad 0.04
+knife z<-1.5: refused 357 on 219 days, lost 235 won 122 avg -1.51 | kept avg -0.16 lost 60% | day gain +1.37 (+0.32 to +2.44) odd +1.52 even +1.23 | random refusals this bad 0.06
+knife z<-2.0: refused 207 on 142 days, lost 138 won 69 avg -1.80 | kept avg -0.36 lost 61% | day gain +0.85 (+0.05 to +1.61) odd +0.73 even +0.97 | random refusals this bad 0.07
+        size  mean  size_kept  mean_kept
+y                                       
+2024H2    46 -3.09         41      -0.83
+2025H1   121 -2.22        179      -0.28
+2025H2    65 -1.72        132      -1.05
+2026H1    91  0.66        165       0.82
+2026H2    34 -2.29         81      -0.15
+ORB run-up>=4.72 two years: refused 318 avg 1.71 lost 165 kept 251 -1.47
+recorded z against z from Nifty seconds: corr 0.74 below -1.5: engine 19 mine 17 both 10 mine avg refused -2.16 kept 3.96
+[waited 181 s, ran 199 s, 158 MB]

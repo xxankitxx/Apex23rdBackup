@@ -1,0 +1,4 @@
+book trades 537 control buys 3438 days 450
+BOOK as is lost 302 of 537 avg +0.63 -> plan lost 306 avg +0.59 | change -0.04 (-0.66 to +0.55) halves -0.17 +0.09 odd +0.33 even -0.43 | losers to winners 26, winners to losers 30
+CONTROL any late buy, same exits as is lost 2027 of 3438 avg -0.75 -> plan lost 2154 avg -1.12 | change -0.36 (-0.64 to -0.08) halves -0.64 -0.08 odd -0.16 even -0.57 | losers to winners 151, winners to losers 278
+PAIR days 469 trades 1460 lost 868 -> 1448 lost 864 | day -0.26 -> -0.25 | change +0.02 (-0.66 to +0.71) halves +0.01 +0.03 odd -0.21 even +0.24 without best day -0.05 | losing days 263 -> 263 | Rs on 1 lakh a day +7868

@@ -1,0 +1,16 @@
+3c3
+< .lc, .lc-tiles, .lc-small { --lc-pad:20px; --lc-total:92px; --lc-rs:50px; --lc-name:28px; --lc-body:190px; --lc-t:14px; --lc-tile:86px; --lc-pts:25px; color:var(--ink); font:500 var(--lc-t)/20px var(--txt); font-variant-numeric:tabular-nums; }
+---
+> .lc, .lc-tiles, .lc-small { --lc-pad:20px; --lc-total:78px; --lc-rs:50px; --lc-name:28px; --lc-body:190px; --lc-t:14px; --lc-tile:86px; --lc-pts:25px; color:var(--ink); font:500 var(--lc-t)/20px var(--txt); font-variant-numeric:tabular-nums; }
+86c86
+<   .lc, .lc-tiles, .lc-small { --lc-pad:26px; --lc-total:128px; --lc-rs:68px; --lc-name:38px; --lc-body:240px; --lc-t:16px; --lc-tile:102px; --lc-pts:32px; }
+---
+>   .lc, .lc-tiles, .lc-small { --lc-pad:26px; --lc-total:108px; --lc-rs:68px; --lc-name:38px; --lc-body:240px; --lc-t:16px; --lc-tile:102px; --lc-pts:32px; }
+98a99,105
+> @media (min-width:700px) and (max-width:880px) {
+>   .lc { --lc-total:58px; }
+>   .lc-big { gap:8px; }
+>   .lc-word { font-size:15px; padding-inline:6px; }
+>   .lc-cap, .lc-sum { gap:4px; }
+>   .lc-sum { font-size:12px; }
+> }

@@ -1,0 +1,26 @@
+2026-12-02 09:21:01 PE ret 10.1 | prev close 25893.3 live open implied 25800.8 recorded [(1, 25836.4), (6, 25803.4), (31, 25745.0)] | true band 25762-25968 reading 25698 -> trade with true open: True
+2026-12-02 11:33:00 PE ret 10.7 | prev close 25893.3 live open implied 25801.0 recorded [(1, 25836.4), (6, 25803.4), (31, 25745.0)] | true band 25687-26043 reading 25646 -> trade with true open: True
+2026-12-04 10:04:00 PE ret 2.5 | prev close 25690.45 live open implied 25677.5 recorded [(1, 25707.5), (6, 25673.7), (31, 25655.2)] | true band 25592-25806 reading 25574 -> trade with true open: True
+2026-12-09 09:21:00 CE ret 3.3 | prev close 25930.73 live open implied 25937.8 recorded [(2, 26019.7), (7, 26045.2), (32, 25996.3)] | true band 25866-26085 reading 26013 -> trade with true open: False
+2026-12-09 09:36:00 CE ret 9.3 | prev close 25930.73 live open implied 25937.9 recorded [(2, 26019.7), (7, 26045.2), (32, 25996.3)] | true band 25845-26106 reading 26029 -> trade with true open: False
+2026-12-09 10:01:00 CE ret -9.9 | prev close 25930.73 live open implied 25938.0 recorded [(2, 26019.7), (7, 26045.2), (32, 25996.3)] | true band 25828-26123 reading 26046 -> trade with true open: False
+2026-12-11 12:58:00 CE ret -14.6 | prev close 25764.24 live open implied 25633.0 recorded [(0, 25628.2), (5, 25646.9), (30, 25617.6)] | true band 25477-25916 reading 25929 -> trade with true open: True
+2026-12-11 14:03:01 CE ret 13.7 | prev close 25764.24 live open implied 25633.3 recorded [(0, 25628.2), (5, 25646.9), (30, 25617.6)] | true band 25461-25932 reading 25936 -> trade with true open: True
+2026-12-11 14:36:00 CE ret 4.9 | prev close 25764.24 live open implied 25632.8 recorded [(0, 25628.2), (5, 25646.9), (30, 25617.6)] | true band 25480-25913 reading 25920 -> trade with true open: True
+2026-12-14 12:12:00 PE ret -15.7 | prev close 25955.01 live open implied 25989.4 recorded [(1, 26060.7), (6, 26091.0), (31, 26093.2)] | true band 25813-26204 reading 25811 -> trade with true open: True
+2026-12-16 09:46:00 PE ret -8.6 | prev close 25919.66 live open implied 25860.2 recorded [(0, 25861.8), (5, 25889.8), (30, 25859.5)] | true band 25773-26009 reading 25756 -> trade with true open: True
+2026-12-16 09:59:00 PE ret -11.0 | prev close 25919.66 live open implied 25860.4 recorded [(0, 25861.8), (5, 25889.8), (30, 25859.5)] | true band 25782-25999 reading 25778 -> trade with true open: True
+2026-12-16 12:13:00 PE ret 1.9 | prev close 25919.66 live open implied 25860.4 recorded [(0, 25861.8), (5, 25889.8), (30, 25859.5)] | true band 25739-26042 reading 25737 -> trade with true open: True
+2026-12-17 09:21:00 PE ret -13.2 | prev close 25702.75 live open implied 25595.9 recorded [(1, 25627.7), (6, 25599.0), (31, 25551.4)] | true band 25570-25761 reading 25532 -> trade with true open: True
+2026-12-17 09:33:00 PE ret -13.6 | prev close 25702.75 live open implied 25595.7 recorded [(1, 25627.7), (6, 25599.0), (31, 25551.4)] | true band 25561-25770 reading 25515 -> trade with true open: True
+2026-12-17 09:53:00 PE ret -9.0 | prev close 25702.75 live open implied 25596.4 recorded [(1, 25627.7), (6, 25599.0), (31, 25551.4)] | true band 25538-25793 reading 25501 -> trade with true open: True
+2026-12-18 09:21:00 PE ret 1.5 | prev close 25682.1 live open implied 25709.2 recorded [(1, 25731.2), (6, 25716.7), (31, 25677.1)] | true band 25619-25794 reading 25603 -> trade with true open: True
+2026-12-21 09:21:00 PE ret 11.5 | prev close 25820.92 live open implied 25730.6 recorded [(1, 25766.1), (6, 25716.2), (31, 25703.9)] | true band 25702-25885 reading 25633 -> trade with true open: True
+2026-12-21 09:59:00 PE ret 32.8 | prev close 25820.92 live open implied 25730.4 recorded [(1, 25766.1), (6, 25716.2), (31, 25703.9)] | true band 25676-25912 reading 25629 -> trade with true open: True
+2026-12-21 11:02:00 PE ret 1.6 | prev close 25820.92 live open implied 25729.7 recorded [(1, 25766.1), (6, 25716.2), (31, 25703.9)] | true band 25667-25920 reading 25629 -> trade with true open: True
+2026-12-23 09:24:01 CE ret -11.3 | prev close 25426.89 live open implied 25409.6 recorded [(2, 25443.7), (7, 25429.8), (32, 25446.3)] | true band 25369-25501 reading 25493 -> trade with true open: False
+2026-12-23 14:25:01 CE ret -9.8 | prev close 25426.89 live open implied 25410.1 recorded [(2, 25443.7), (7, 25429.8), (32, 25446.3)] | true band 25303-25568 reading 25560 -> trade with true open: False
+2026-12-23 14:39:01 CE ret -12.6 | prev close 25426.89 live open implied 25409.6 recorded [(2, 25443.7), (7, 25429.8), (32, 25446.3)] | true band 25316-25554 reading 25540 -> trade with true open: False
+2026-12-24 09:58:00 PE ret 4.5 | prev close 25498.91 live open implied 25490.9 recorded None | true band nan-nan reading 25402 -> trade with true open: ?
+2026-12-24 10:09:00 PE ret 5.0 | prev close 25498.91 live open implied 25490.8 recorded None | true band nan-nan reading 25402 -> trade with true open: ?
+2026-12-24 11:28:00 PE ret 4.0 | prev close 25498.91 live open implied 25490.2 recorded None | true band nan-nan reading 25399 -> trade with true open: ?

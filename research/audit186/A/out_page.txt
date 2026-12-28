@@ -1,0 +1,230 @@
+
+=== WORKED EXAMPLE (engine-produced wire)
+  ANNOUNCE: Sold 15 × 25000 CE at 98.83. TEST. Account −₹1,576.25 after charges. Rule price +₹5,850 before charges.
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid for premium · ₹67.59 buy charge · ₹97,730.09 debited</span><b class="rs down">−₹1,576.25</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:00:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>1 trade today, 0 won · 1 lost after charges</span> <span class="sp">Last: TEST −₹1,576.25 after charges at 10:00:00</span></div>
+  HEADLINE: <span class="down">−₹1,576.25 today · after charges</span><br><span class="mist">rule price +₹5,850 · before charges</span>
+  SUMMARY: <span class="tsum">1 trades · 0 won · 1 lost · <span class="down">−₹1,576.25</span> after charges · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash ✓</span> · <span class="mist">rule prices +₹5,850 before charges</span></span>
+  ROWS: <tr class="t r-TEST loss ce"> <td>10:00:00<small>→ 10:00:00</small></td><td class="r">59s</td><td class="bk" title="spot_pb45">spot_pb45<small>spot_pb45</small></td><td class="ct">25000 CE</td> <td class="r">15 lots<small>975 qty</small></td><td class="r">₹97,663<small>paid</small></td><td class="r">100.17<small>→ 98.83</small><small>rule 97.00 → 103.00</small></td> <td class="r rs down">−₹1,576.25<small>after charges · buy order book · sell order book</small><small><span class="ret">rule price +₹5,850 · +6.00 pts · +6.2% · before charges</span></small></td> <td class="why" title="TEST exit">TEST exit</td><td class="r">₹98,424</td>
+  BAR: <div class="book champ " title="Rule prices ₹5,850 before charges"><span class="n">Conductor (pool account) · after charges</span> <span class="track"><i style="left:0%;width:50%;background:#123456"></i></span> <span class="v down">−₹1,576</span></div>
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 0 won · 1 lost <strong class="down">-₹1,576.25</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ₹5,850.00 before charges · cash reconciles</small><small title="Summit loss checks use the rule result. Cash includes the account’s fills and charges.">1 rule gain → cash loss</small><small title="Clos
+  CUE: loss
+  HEADER LINE: <span>All-in · P&amp;L after charges at order-book prices, closed trades</span>
+
+=== OPEN, last price 99 {
+ "pospnl": "+₹1,950",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"down\">−₹1,205</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹98,795",
+ "daypnl": "<span class=\"down\">−₹1,205 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "FRESH ENTRY [hud-live-tag neutral]",
+ "hudmsg": "Monitoring position.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN, last price 100.2 {
+ "pospnl": "+₹3,120",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"down\">−₹35</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹99,965",
+ "daypnl": "<span class=\"down\">−₹35 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "FRESH ENTRY [hud-live-tag neutral]",
+ "hudmsg": "Monitoring position.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN, last price 101.5 {
+ "pospnl": "+₹4,388",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"up\">+₹1,232</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹1,01,232",
+ "daypnl": "<span class=\"up\">+₹1,232 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "POSITIVE (+4.6%) [hud-live-tag cyan]",
+ "hudmsg": "Open gain +4.6% (peak +4.6%). Monitoring — no early cushion armed by strategy.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN, last price 103 {
+ "pospnl": "+₹5,850",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"up\">+₹2,695</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹1,02,695",
+ "daypnl": "<span class=\"up\">+₹2,695 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "POSITIVE (+6.2%) [hud-live-tag cyan]",
+ "hudmsg": "Open gain +6.2% (peak +6.2%). Monitoring — no early cushion armed by strategy.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN, last price 105 {
+ "pospnl": "+₹7,800",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"up\">+₹4,645</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹1,04,645",
+ "daypnl": "<span class=\"up\">+₹4,645 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "GAINING (+8.2%) [hud-live-tag cyan]",
+ "hudmsg": "Open gain +8.2% (peak +8.2%). Monitoring — no breakeven floor armed by strategy.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN, last price 120 {
+ "pospnl": "+₹22,425",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"up\">+₹19,270</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹1,19,270",
+ "daypnl": "<span class=\"up\">+₹19,270 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "IN PROFIT (+23.7%) [hud-live-tag green]",
+ "hudmsg": "Open gain +23.7% (peak +23.7%). Monitoring — no strategy floor armed.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN at 103 bought at TOP QUOTE {
+ "pospnl": "+₹5,850",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"up\">+₹2,857</span> · paid 100.00 · buy top quote · estimated · sale charges still to come",
+ "cap": "₹1,02,857",
+ "daypnl": "<span class=\"up\">+₹2,857 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "POSITIVE (+6.2%) [hud-live-tag cyan]",
+ "hudmsg": "Open gain +6.2% (peak +6.2%). Monitoring — no early cushion armed by strategy.",
+ "deployed": "Capital deployed</span><b>₹97,568</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN at 103, buy_fee missing {
+ "pospnl": "+₹5,850",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account mark unavailable · check purchase and fees",
+ "cap": "—",
+ "daypnl": "<span class=\"\">Open result unavailable</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "POSITIVE (+6.2%) [hud-live-tag cyan]",
+ "hudmsg": "Open gain +6.2% (peak +6.2%). Monitoring — no early cushion armed by strategy.",
+ "deployed": "Capital deployed</span><b>—</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN at 103, fill_entry string {
+ "pospnl": "+₹5,850",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account mark unavailable · check purchase and fees",
+ "cap": "—",
+ "daypnl": "<span class=\"\">Open result unavailable</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "POSITIVE (+6.2%) [hud-live-tag cyan]",
+ "hudmsg": "Open gain +6.2% (peak +6.2%). Monitoring — no early cushion armed by strategy.",
+ "deployed": "Capital deployed</span><b>—</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== OPEN at 99, capital_exact absent, capital rounded {
+ "pospnl": "+₹1,950",
+ "pbtag": "RULE GAIN ▲",
+ "posacct": "Account <span class=\"down\">−₹1,205</span> · paid 100.17 · buy order book · sale charges still to come",
+ "cap": "₹97,219",
+ "daypnl": "<span class=\"down\">−₹1,205 open · on price paid</span><br><span class=\"mist\">₹0 booked</span>",
+ "bandClass": "t-up",
+ "state": "profit",
+ "hudtag": "FRESH ENTRY [hud-live-tag neutral]",
+ "hudmsg": "Monitoring position.",
+ "deployed": "Capital deployed</span><b>₹97,730</b>",
+ "basis": "<small class=\"pb-basis\">Rule price 97.00 · last price · before costs</small>"
+}
+
+=== TRUE ZERO NET
+  ANNOUNCE: Sold 15 × 25000 CE at 98.83. TEST. Account ₹0.00 after charges. Rule price +₹276 before charges.
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs ">₹0.00</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹276 · +0.28 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>1 trade today, 0 won · 0 lost after charges</span> <span class="sp">Last: TEST ₹0.00 after charges at 10:01:00</span></div>
+  HEADLINE: <span class="">₹0.00 today · after charges</span><br><span class="mist">rule price +₹5,850 · before charges</span>
+  SUMMARY: <span class="tsum">1 trades · 0 won · 0 lost · <span class="">₹0.00</span> after charges · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash ✓</span> · <span class="mist">rule prices +₹5,850 before charges</span></span>
+  ROWS: <tr class="t r-TEST ce"> <td>10:00:00<small>→ 10:01:00</small></td><td class="r">59s</td><td class="bk" title="c20_9y">c20_9y<small>c20_9y</small></td><td class="ct">25000 CE</td> <td class="r">15 lots<small>975 qty</small></td><td class="r">₹97,663<small>paid</small></td><td class="r">100.17<small>→ 98.83</small><small>rule 97.00 → 103.00</small></td> <td class="r rs ">₹0.00<small>after charges · buy order book · sell order book</small><small><span class="ret">rule price +₹276 · +0.28 pts · +6.2% · before charges</span></small></td> <td class="why" title="TEST exit">TEST exit</td><td class="r">₹1,00,000</td>
+  BAR: <div class="book champ " title="Rule prices ₹5,850 before charges"><span class="n">Conductor (pool account) · after charges</span> <span class="track"><i style="left:50%;width:0%;background:#123456"></i></span> <span class="v ">₹0</span></div>
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 0 won · 0 lost <strong class="">₹0.00</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ₹276.25 before charges · cash reconciles</small></div><div class="summitAccount"> <b>Original Summit</b> <div><span data-state="Unavailable" title="">Unavailable</span> <strong class="">—</strong>
+
+=== NET MISSING (rule +5,850)
+  ANNOUNCE: Sold 15 × 25000 CE at 98.83. TEST. Account — after charges. Rule price +₹5,850 before charges.
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs ">—</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>1 trade today, 0 won · 0 lost after charges</span> <span class="sp">Last: TEST — after charges at 10:01:00</span></div>
+  HEADLINE: <span class="">— today · after charges</span><br><span class="mist">rule price +₹5,850 · before charges</span>
+  SUMMARY: <span class="tsum">1 trades · 0 won · 0 lost · <span class="">—</span> after charges · 1 unknown · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash check —</span> · <span class="mist">rule prices +₹5,850 before charges</span></span>
+  ROWS: <tr class="t r-TEST ce"> <td>10:00:00<small>→ 10:01:00</small></td><td class="r">59s</td><td class="bk" title="c20_9y">c20_9y<small>c20_9y</small></td><td class="ct">25000 CE</td> <td class="r">15 lots<small>975 qty</small></td><td class="r">₹97,663<small>paid</small></td><td class="r">100.17<small>→ 98.83</small><small>rule 97.00 → 103.00</small></td> <td class="r rs ">—<small>after charges · buy order book · sell order book</small><small><span class="ret">rule price +₹5,850 · +6.00 pts · +6.2% · before charges</span></small></td> <td class="why" title="TEST exit">TEST exit</td><td class="r">₹98,424</td>
+  BAR: <div class="book champ " title="Rule prices ₹5,850 before charges"><span class="n">Conductor (pool account) · rule prices · cash unknown</span> <span class="track"><i style="left:50%;width:50%;background:#123456"></i></span> <span class="v up">₹5,850</span></div>
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 0 won · 1 lost <strong class="down">-₹1,576.25</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small class="down">Fill evidence incomplete · pricing unverified</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ₹5,850.00 before charges · cash reconciles</small></div><div class="summitAccount"> <b>Original Summit</b> <div><span data-state
+
+=== NET is a STRING
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs ">—</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  ROWS: <tr class="t r-TEST ce"> <td>10:00:00<small>→ 10:01:00</small></td><td class="r">59s</td><td class="bk" title="c20_9y">c20_9y<small>c20_9y</small></td><td class="ct">25000 CE</td> <td class="r">15 lots<small>975 qty</small></td><td class="r">₹97,663<small>paid</small></td><td class="r">100.17<small>→ 98.83</small><small>rule 97.00 → 103.00</small></td> <td class="r rs ">—<small>after charges · buy order book · sell order book</small><small><span class="ret">rule price +₹5,850 · +6.00 pts · +6.2% · before charges</span></small></td> <td class="why" title="TEST exit">TEST exit</td><td class="r">₹98,424</td>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>1 trade today, 0 won · 1 lost after charges</span> <span class="sp">Last: TEST — after charges at 10:01:00</span></div>
+
+=== NET NaN->null on wire, fees missing
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs down">−₹1,576.25</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 0 won · 1 lost <strong class="down">-₹1,576.25</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small class="down">Fill evidence incomplete · pricing unverified</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ₹5,850.00 before charges · cash reconciles</small></div><div class="summitAccount"> <b>Original Summit</b> <div><span data-state
+  SUMMARY: <span class="tsum">1 trades · 0 won · 1 lost · <span class="down">−₹1,576.25</span> after charges · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash ✓</span> · <span class="mist">rule prices +₹5,850 before charges</span></span>
+
+=== fill_entry missing
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · Paid amount unavailable</span><b class="rs down">−₹1,576.25</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  ROWS: <tr class="t r-TEST loss ce"> <td>10:00:00<small>→ 10:01:00</small></td><td class="r">59s</td><td class="bk" title="c20_9y">c20_9y<small>c20_9y</small></td><td class="ct">25000 CE</td> <td class="r">15 lots<small>975 qty</small></td><td class="r">₹94,575</td><td class="r">—<small>→ 98.83</small><small>rule 97.00 → 103.00</small></td> <td class="r rs down">−₹1,576.25<small>after charges · buy order book · sell order book</small><small><span class="ret">rule price +₹5,850 · +6.00 pts · +6.2% · before charges</span></small></td> <td class="why" title="TEST exit">TEST exit</td><td class="r">₹98,424</td>
+  ANNOUNCE: Sold 15 × 25000 CE at 98.83. TEST. Account −₹1,576.25 after charges. Rule price +₹5,850 before charges.
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 0 won · 1 lost <strong class="down">-₹1,576.25</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small class="down">Fill evidence incomplete · pricing unverified</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ₹5,850.00 before charges · cash reconciles</small></div><div class="summitAccount"> <b>Original Summit</b> <div><span data-state
+
+=== TINY LOSS -0.30
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs down">−₹0.30</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price +₹5,850 · +6.00 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>1 trade today, 0 won · 1 lost after charges</span> <span class="sp">Last: TEST −₹0.30 after charges at 10:01:00</span></div>
+  HEADLINE: <span class="down">−₹0.30 today · after charges</span><br><span class="mist">rule price +₹5,850 · before charges</span>
+  SUMMARY: <span class="tsum">1 trades · 0 won · 1 lost · <span class="down">−₹0.30</span> after charges · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash ✓</span> · <span class="mist">rule prices +₹5,850 before charges</span></span>
+  BAR: <div class="book champ " title="Rule prices ₹5,850 before charges"><span class="n">Conductor (pool account) · after charges</span> <span class="track"><i style="left:35%;width:15%;background:#123456"></i></span> <span class="v down">−₹0</span></div>
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 0 won · 1 lost <strong class="down">-₹0.30</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ₹5,850.00 before charges · cash reconciles</small></div><div class="summitAccount"> <b>Original Summit</b> <div><span data-state="Unavailable" title="">Unavailable</span> <strong class="">—</strong>
+
+=== TINY GAIN +0.30 (rule loss)
+  RECEIPT: <div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">TEST</span> <span>25000 CE · 15 lots · 975 qty · ₹97,663 paid</span><b class="rs up">+₹0.30</b> <span>after charges · buy order book · sell order book</span><span class="mist">rule price −₹100 · −0.10 pts · before charges</span><span class="mist">10:00:00 → 10:01:00 (59s held)</span> <span class="mist">TEST exit</span></div>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>1 trade today, 1 won · 0 lost after charges</span> <span class="sp">Last: TEST +₹0.30 after charges at 10:01:00</span></div>
+  HEADLINE: <span class="up">₹0.30 today · after charges</span><br><span class="mist">rule price +₹5,850 · before charges</span>
+  SUMMARY: <span class="tsum">1 trades · 1 won · 0 lost · <span class="up">+₹0.30</span> after charges · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash ✓</span> · <span class="mist">rule prices +₹5,850 before charges</span></span>
+  BAR: <div class="book champ " title="Rule prices ₹5,850 before charges"><span class="n">Conductor (pool account) · after charges</span> <span class="track"><i style="left:50%;width:15%;background:#123456"></i></span> <span class="v up">₹0</span></div>
+  CARD: summitPrimary"> <b>Advanced Entry + Exits + Pressure</b> <div><span data-state="Flat" title="">Flat</span> · 1 closed · 1 won · 0 lost <strong class="up">₹0.30</strong></div><small class="" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only, kinder than a real order of that size. Unpriced: no fresh quote, the source book's print was used.">Legs · 2 order book · 0 top quote · 0 unpriced</small><small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices -₹100.00 before charges · cash reconciles</small><small title="Summit loss checks use the rule result. Cash includes the account’s fills and charges.">1 rule loss → cash gain</small></div><div class="summitAc
+
+=== CARD: inactive true-fill day
+  summitPrimary"> <b>Advanced Entry</b> <div><span data-state="Unavailable" title="">Unavailable</span> <strong class="">—</strong>
+  HEADER: <span>All-in · gross P&amp;L on closed trades</span>
+
+=== CARD: active, empty, basis net_order_book
+  summitPrimary"> <b>Advanced Entry</b> <div><span data-state="Flat" title="">Flat</span> · 0 closed <strong class="">₹0.00</strong>
+  HEADER: <span>All-in · P&amp;L after charges at order-book prices, closed trades</span>
+
+=== CARD: holding, open bought sweep, buy_fee missing (publisher says net_order_book)
+  summitPrimary"> <b>Advanced Entry</b> <div><span data-state="Holding" title="">Holding</span> · 0 closed <strong class="">₹0.00</strong>
+  HEADER: <span>All-in · P&amp;L after charges at order-book prices, closed trades</span>
+
+=== CUE flat <= account after charges ₹-0.00 (buy order book · sell order book) · capital ₹1,00,000
+
+=== CUE flat <= account after charges ₹+0.00 (buy order book · sell order book) · capital ₹1,00,000
+
+=== CUE win <= account after charges ₹+900.00 (buy order book · sell order book) · capital ₹99,324
+
+=== CUE unknown <= account after charges unknown (buy order book · sell order book) · capital ₹98,424
+
+=== CUE win <= account after charges ₹+12.50 estimated (buy no quote (rule price) · sell no quote (rule price)) · capital ₹98,424
+
+=== 30 CLOSES, 25 PUBLISHED
+  SUMMARY: <span class="tsum">30 trades · 0 won · 30 lost · <span class="down">−₹47,287.50</span> after charges · <span title="Opening cash + closes after charges + recovery adjustments = closing cash">cash ✓</span> · <span class="mist">rule prices +₹1,75,500 before charges</span> · newest 25 shown</span>
+  FLAT: <div class="pb-flat"><span class="lbl">FLAT</span><span>₹98,424 ready</span> <span>30 trades today, 0 won · 30 lost after charges</span> <span class="sp">Last: TEST −₹1,576.25 after charges at 10:01:00</span></div>

@@ -1,0 +1,25 @@
+expiry trades 109 unmatched 2
+30 {'False': (60, np.float64(-0.09), np.float64(0.21), 34, 6), 'True': (14, np.float64(5.02), np.float64(5.32), 9, 4)}
+1a filter 30 53/89 avg 0.27 losing days 9/14 -> 19/29 avg 1.03 losing days 9/12 | day gain 11.66 (-5.1 to 33.05) odd 11.22 even 12.11 halves 11.73/11.6 better/worse 4/2 w/o best 0.74 | winners lost 26 losers dropped 34
+   random drop of the same number [-2.74  5.36 17.72]
+early {'False': (29, np.float64(-1.87), np.float64(-1.57), 20, 3), 'True': (4, np.float64(8.28), np.float64(8.58), 2, 2)}
+1a filter early 33/49 avg -1.14 losing days 5/9 -> 13/20 avg -0.07 losing days 4/8 | day gain 5.88 (-12.77 to 24.52) odd 1.54 even 11.29 halves -14.36/22.07 better/worse 2/1 w/o best -1.54 | winners lost 9 losers dropped 20
+   random drop of the same number [-4.22  2.61 14.7 ]
+1 spike clock rebuild 30 40/77 avg 1.54 losing days 3/6 -> 43/74 avg -0.85 losing days 4/6 | day gain -28.28 (-52.26 to -5.71) odd -41.7 even -14.86 halves -49.93/-6.64 better/worse 1/5 w/o best -39.99
+1 spike clock rebuild early 44/57 avg -3.17 losing days 4/4 -> 34/52 avg -1.6 losing days 2/4 | day gain 43.32 (-13.44 to 95.17) odd -13.99 even 100.62 halves 40.31/46.32 better/worse 2/2 w/o best 22.4
+2 spike room 20 pts, old clock 30 40/77 avg 1.54 losing days 3/6 -> 27/53 avg 5.57 losing days 4/6 | day gain 28.01 (-8.82 to 72.59) odd 36.75 even 19.26 halves 37.18/18.83 better/worse 3/3 w/o best 4.66
+2 spike room 20 pts, old clock early 44/57 avg -3.17 losing days 4/4 -> 33/48 avg -6.31 losing days 4/4 | day gain -19.77 (-27.61 to -13.69) odd -11.7 even -27.84 halves -19.65/-19.89 better/worse 0/4 w/o best -23.79
+2 spike room 30 pts, old clock 30 40/77 avg 1.54 losing days 3/6 -> 20/40 avg 9.51 losing days 3/6 | day gain 32.98 (-14.62 to 83.92) odd 46.8 even 19.16 halves 15.75/50.2 better/worse 3/3 w/o best 9.85
+2 spike room 30 pts, old clock early 44/57 avg -3.17 losing days 4/4 -> 22/35 avg -3.23 losing days 4/4 | day gain -2.99 (-20.14 to 15.85) odd -5.81 even -0.18 halves -9.2/3.21 better/worse 2/2 w/o best -12.28
+2 spike room 20 pts, right clock 30 40/77 avg 1.54 losing days 3/6 -> 34/54 avg 1.7 losing days 4/6 | day gain 5.35 (-39.3 to 52.8) odd 13.92 even -3.22 halves 5.06/5.64 better/worse 3/3 w/o best -15.67
+2 spike room 20 pts, right clock early 44/57 avg -3.17 losing days 4/4 -> 26/41 avg -4.21 losing days 3/4 | day gain 2.83 (-14.84 to 29.16) odd -16.53 even 22.2 halves -5.91/11.58 better/worse 1/3 w/o best -11.8
+2 spike room 30 pts, right clock 30 40/77 avg 1.54 losing days 3/6 -> 22/41 avg 4.61 losing days 4/6 | day gain 16.37 (-44.36 to 94.82) odd 4.04 even 28.71 halves -21.58/54.33 better/worse 2/4 w/o best -26.64
+2 spike room 30 pts, right clock early 44/57 avg -3.17 losing days 4/4 -> 18/29 avg -5.39 losing days 3/4 | day gain 2.93 (-20.62 to 41.72) odd -22.03 even 27.9 halves -13.66/19.53 better/worse 1/3 w/o best -17.39
+wrong day   2026-10-19  2026-10-27  2026-11-03  2026-11-09  2026-11-17  2026-11-23  2026-12-01  2026-12-08  2026-12-15  2026-12-22
+size        15.0        15.0        10.0        17.0         8.0         8.0        14.0        14.0        16.0        17.0
+sum        -68.0       -29.9       -73.3        -9.2        80.1         5.7       -42.2         7.6         5.0        62.1
+right day   2026-10-19  2026-10-27  2026-11-03  2026-11-09  2026-11-17  2026-11-23  2026-12-01  2026-12-08  2026-12-15  2026-12-22
+size        15.0        13.0        10.0        14.0        11.0         9.0        11.0        11.0        16.0        16.0
+sum       -126.0        67.1      -102.2        78.2        42.6       -72.4       -69.1        43.8       -49.9        42.4
+random on expiry days 30 {'b12': -0.36000001430511475, 'w24': -2.509999990463257, 'w36': -0.4000000059604645, 'tr12': -1.8600000143051147, 'tr20': -0.5899999737739563, 'tr30': 11.449999809265137} 240
+random on expiry days early {'b12': -0.7400000095367432, 'w24': -3.1700000762939453, 'w36': -4.75, 'tr12': -2.490000009536743, 'tr20': -6.090000152587891, 'tr30': -9.579999923706055} 120

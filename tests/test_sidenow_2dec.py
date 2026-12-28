@@ -52,9 +52,9 @@ def test_the_counted_record_is_read_by_agreement_and_day_kind(tmp_path):
 
 
 def test_the_voice_names_the_book_in_plain_words():
-    assert voice.book_words("noise_brk")["name"] == "Breakout book" and "usual range" in voice.book_words("noise_brk")["what"]
-    assert voice.book_words("xyz") == {"book": "xyz", "name": "xyz", "what": ""}
+    assert voice.book_words("noise_brk")["name"] == "Nifty leaves its usual range for that time" and voice.book_words("noise_brk")["short"] == "Breakout"
+    assert voice.book_words("xyz") == {"book": "xyz", "name": "xyz", "short": "xyz", "what": ""}
     h = {"rr": "PE", "strike": 25650.0, "lots": 7, "ret_pct": 3.2, "peak_pct": 4.0, "exits": [{"kind": "TIME", "at": "15:20"}],
          "floor_arms_pct": None, "level": "HOLD", "nearest": None, "stale": None, "from": voice.book_words("spot_orb45"), "held_s": 125}
     head, _lines = voice.Voice._say_hold(h)
-    assert "The opening-range book (spot_orb45) gave this trade: it buys a break of the first 45 minutes' high or low." in head
+    assert "Break of the first 45 minutes' range gave this trade. Buys the first break of the 09:15 to 10:00 high or low." in head and "spot_orb45" not in head

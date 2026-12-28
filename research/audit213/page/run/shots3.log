@@ -1,0 +1,14 @@
+picture D:\ApexOptions\research\audit213\page\pics\allopen_held_m6_1366x768.png  small-in-view 0 (all shown 0)  cut 2  overlap 3  docW 1366/1366  card 18,85,1330,376  folds at 1065
+  header: Paper · live Nifty 25,362.25 −163.50 (−0.64%) FutH 25,515.80L 25,393.00 VIX 13.18 Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact Writer press
+  daypnl: +₹25,726 today | cap: ₹1,25,726 | health: Live
+eval-file -> D:\ApexOptions\research\audit213\page\pics\allopen_held_eval.json
+page errors: [
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087086492",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/favicon.ico",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087152692",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087216239",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087279125",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087343713",
+ "log.error: Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087406865"
+]
+network >=400 / failed: ["404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087086492","404 http://127.0.0.1:8885/favicon.ico","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087152692","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087216239","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087279125","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087343713","404 http://127.0.0.1:8885/static/live/indicators_8885.json?ts=1798087406865"]

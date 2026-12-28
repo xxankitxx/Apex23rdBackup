@@ -1,0 +1,115 @@
+{
+  "stats": {
+    "copies": 4800,
+    "control": false,
+    "warm": false,
+    "sleep_ms": 1.0,
+    "ideal": null,
+    "prefer": null,
+    "timer": false,
+    "boost": 1,
+    "qos": false,
+    "changing": true,
+    "verified_frames": 4800,
+    "prepare_us": [
+      75.45,
+      239.71
+    ],
+    "publish_us": [
+      20.3,
+      60.21
+    ],
+    "start_cpu": {
+      "1": 2015,
+      "2": 2269,
+      "4": 274,
+      "6": 214,
+      "0": 2,
+      "3": 2,
+      "9": 20,
+      "12": 4
+    },
+    "max_wake_ms": 19.044,
+    "peak_backlog": 6,
+    "gc": 3,
+    "switches": 329,
+    "cpu_moves": 96,
+    "peer_pauses_over_3ms": 42,
+    "milliseconds": [
+      0.0974,
+      0.20392,
+      0.29139,
+      0.79045,
+      16.7432
+    ],
+    "cycles": [
+      215146.0,
+      610791.0,
+      7621952.0
+    ],
+    "over_1ms": 4,
+    "over_5ms": 1
+  },
+  "slow": [
+    {
+      "index": 1,
+      "ms": 1.2334,
+      "preparation": 1.0526,
+      "publication": 0.1808,
+      "cycles": 2623679,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        1,
+        1
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 2551,
+      "ms": 16.7432,
+      "preparation": 16.7003,
+      "publication": 0.0429,
+      "cycles": 344958,
+      "switches": 2,
+      "reason": "0x80000000",
+      "cpu": [
+        1,
+        2
+      ],
+      "gc": false,
+      "peer_gap_ms": 16.7432
+    },
+    {
+      "index": 3861,
+      "ms": 3.6301,
+      "preparation": 3.5875,
+      "publication": 0.0426,
+      "cycles": 7621952,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        1,
+        1
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 3866,
+      "ms": 1.4376,
+      "preparation": 1.4035,
+      "publication": 0.0341,
+      "cycles": 306279,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        1,
+        1
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    }
+  ]
+}

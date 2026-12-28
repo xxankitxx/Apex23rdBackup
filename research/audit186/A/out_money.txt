@@ -1,0 +1,94 @@
+  >> qty 975 slices 1 buy_prem 97662.5 sell_prem 96362.5
+  >> buy fee 67.59051052499998 sell fee 208.65782132500001 sum 276.24833185 round 67.59 208.66 276.25
+  >> engine: fill_entry 100.16666666666667 buy_fee 67.59 fill_exit 98.83333333333333 fees_rs 276.25 net_rs -1576.25 capital 98423.75 pnl_rs 5850.0
+  >> decomp 3087.5 4062.5 276.25 7426.25 gap 7426.25
+  >> open at 99: rule 1950 account -1205.0899999999965
+  >> open at bid sweep (what the size could sell for): -1367.5899999999965
+.  >> OPEN, buy_fee missing -> basis net_order_book estimated False
+  >> CLOSED: net_rs -1508.66 fees_rs 208.66 incomplete 0 reconciled True basis net_order_book
+.  >> None -> wins/losses/flat/unknown 0 0 0 1 net None incomplete 1 rg_cl 0 basis net_unverified
+  >>    exit note:  · account after charges unknown (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account's own result is not known; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': None, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': True}
+.  >> 'x' -> wins/losses/flat/unknown 0 0 0 1 net None incomplete 1 rg_cl 0 basis net_unverified
+  >>    exit note:  · account after charges unknown (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account's own result is not known; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': None, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': True}
+.  >> '-1576.25' -> wins/losses/flat/unknown 0 1 0 0 net -1576.25 incomplete 0 rg_cl 1 basis net_order_book
+  >>    exit note:  · account after charges unknown (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account lost ₹1,576 after charges; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': False}
+.  >> True -> wins/losses/flat/unknown 0 0 0 1 net None incomplete 1 rg_cl 0 basis net_unverified
+  >>    exit note:  · account after charges unknown (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account made ₹1 after charges; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': None, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': True}
+.  >> nan -> wins/losses/flat/unknown 0 0 0 1 net None incomplete 1 rg_cl 0 basis net_unverified
+  >>    exit note:  · account after charges unknown (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account's own result is not known; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': None, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': True}
+.  >> inf -> wins/losses/flat/unknown 0 0 0 1 net None incomplete 1 rg_cl 0 basis net_unverified
+  >>    exit note:  · account after charges unknown (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account's own result is not known; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': None, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': True}
+.  >> -0.0 -> wins/losses/flat/unknown 0 0 1 0 net 0.0 incomplete 0 rg_cl 0 basis net_order_book
+  >>    exit note:  · account after charges ₹-0.00 (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account was flat at ₹0 after charges; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': 0.0, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': False}
+.  >> 0 -> wins/losses/flat/unknown 0 0 1 0 net 0.0 incomplete 0 rg_cl 0 basis net_order_book
+  >>    exit note:  · account after charges ₹+0.00 (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account was flat at ₹0 after charges; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': 0.0, 'won_net': 0, 'lost_net': 0, 'net_trades': 1, 'estimated': False}
+.  >> 0.004 -> wins/losses/flat/unknown 1 0 0 0 net 0.0 incomplete 0 rg_cl 0 basis net_order_book
+  >>    exit note:  · account after charges ₹+0.00 (buy order book · sell order book)
+  >>    review: This trade: best +1 %, closed +6 % (₹5,850, 15 lots); at rule prices; the account made ₹0 after charges; out on TEST.
+  >>    voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': 0.0, 'won_net': 1, 'lost_net': 0, 'net_trades': 1, 'estimated': False}
+.  >> pnl_rs missing: Book.stats RAISES KeyError 'pnl_rs'
+  >>   _variant_part RAISES KeyError 'pnl_rs'
+  >> pnl_rs None: Book.stats RAISES TypeError unsupported operand type(s) for +: 'int' and 'NoneType'
+  >>   voice day: {'trades': 1, 'won': 0, 'pnl_rs': 0, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': True}
+.  >> pnl_pts missing: Book.stats RAISES KeyError 'pnl_pts'
+  >>   _variant_part RAISES KeyError 'pnl_pts'
+  >> pnl_pts None: Book.stats RAISES TypeError '>' not supported between instances of 'NoneType' and 'int'
+  >>   voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': False}
+.  >> rule gain, cash zero -> rg_cl 0 rl_cg 0 | summit.loss(rule) = False | acct W/L/F 0 0 1 incomplete 0
+  >> rule zero, cash loss -> rg_cl 0 rl_cg 0 | summit.loss(rule) = True | acct W/L/F 0 1 0 incomplete 0
+  >> rule gain, cash loss -> rg_cl 1 rl_cg 0 | summit.loss(rule) = False | acct W/L/F 0 1 0 incomplete 0
+  >> rule gain (string net) -> rg_cl 1 rl_cg 0 | summit.loss(rule) = False | acct W/L/F 0 1 0 incomplete 0
+  >> rule gain, cash loss, UNPRICED both legs -> rg_cl 1 rl_cg 0 | summit.loss(rule) = False | acct W/L/F 0 1 0 incomplete 0
+  >> rule gain, cash loss, incomplete (no fill_out) -> rg_cl 1 rl_cg 0 | summit.loss(rule) = False | acct W/L/F 0 1 0 incomplete 1
+  >> pts 0.0 but rs>0 (0.004 pts) -> rg_cl 1 rl_cg 0 | summit.loss(rule) = False | acct W/L/F 0 1 0 incomplete 0
+.  >> setitem -> 10.0
+  >> dict.__setitem__ bypass -> 10.0 (stale if 10.0)
+  >> after touch -> -99.0
+  >> replace row -> -5.0
+  >> plain dict row -> -6.0 cached? (<object object at 0x000001D5DC44E180>,)
+  >> reload -> -6.0 ClosedTrade
+  >> cache hit after reload (same tuple object): True
+  >> after rewrite: new tuple True then hit True
+.  >> sweep open: basis net_order_book est False open_fill_in sweep acct None | fill_entry 100.16666666666667 buy_fee 67.59 qty 975 fill_in_age None
+  >> touch open: basis net_estimated est True open_fill_in touch acct None | fill_entry 100.0 buy_fee 67.52 qty 975 fill_in_age 0.1
+  >> ltp open: basis net_estimated est True open_fill_in ltp acct None | fill_entry 97.0 buy_fee 66.2 qty 975 fill_in_age None
+  >> legacy open pos on true day: net_unverified
+  >> nan fill_entry: net_unverified
+  >> string fill_entry: net_unverified
+  >> list pos: net_unverified
+.  >> adj: basis net_order_book adj_rs -1576.25 day_rs -3152.5 net_rs -1576.25 legs {'sweep': 2, 'touch': 0, 'ltp': 0} truefill.legs {'sweep': 2, 'touch': 0, 'ltp': 0}
+  >> adj exit text: CE 25000 15 lots · 97.00 → 110.00 = +13.00 pts / ₹+12,675 (rule price, before charges) · TEST exit · via x · account after charges ₹-1,576.25 (buy order book · sell order book) · capital ₹96,848
+  >> voice day: {'trades': 1, 'won': 1, 'pnl_rs': 5850, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': False}
+  >> mixed: basis net_unverified legacy_n 1 legacy_rs 130.0 reconciled False residual -130.0
+  >> mixed voice day: {'trades': 2, 'won': 2, 'pnl_rs': 5980, 'net_rs': -1576.25, 'won_net': 0, 'lost_net': 1, 'net_trades': 1, 'estimated': False}
+  >> adj with no net: adj_rs None day_rs None reconciled None incomplete 0 basis net_unverified
+.  >> legacy keys identical: {'name': 'trial_summit', 'trades': 2, 'wins': 1, 'pnl_pts': 4.0, 'pnl_rs': 3900.0, 'capital': 96848.0, 'win_rate': 50.0, 'open': False}
+  >> row key order: ['name', 'trades', 'wins', 'pnl_pts', 'pnl_rs', 'capital', 'win_rate', 'open', 'acct']
+.  >> 0.0 engine speaker: loss | text:  · account after charges ₹+0.00 (buy order book · sell order book)
+  >> -0.0 engine speaker: loss | text:  · account after charges ₹-0.00 (buy order book · sell order book)
+  >> 0.004 engine speaker: win | text:  · account after charges ₹+0.00 (buy order book · sell order book)
+  >> -0.004 engine speaker: loss | text:  · account after charges ₹-0.00 (buy order book · sell order book)
+  >> None engine speaker: RAISES TypeError | text:  · account after charges unknown (buy order book · sell order book)
+.  >> book: {"name": "conductor", "trades": 1, "wins": 1, "pnl_pts": 6.0, "pnl_rs": 5850.0, "capital": 98424.0, "win_rate": 100.0, "open": false, "acct": {"trades": 1, "wins": 0, "losses": 1, "flat": 0, "unknown": 0, "net_rs": -1576.25, "ref_rs": 5850.0, "fees_rs": 276.25, "legs": {"sweep": 2, "touch": 0, "ltp": 0}, "incomplete": 0, "estimated": false, "unpriced": 0, "rule_gain_cash_loss": 1, "rule_loss_cash_gain": 0, "adj_n": 0, "adj_rs": 0.0, "legacy_n": 0, "legacy_rs": 0.0, "open_rs": 100000.0, "close_rs": 98423.75, "day_rs": -1576.25, "residual_rs": 0.0, "reconciled": true}}
+  >> row keys: ['accounting', 'acct', 'active', 'activity', 'basis', 'book', 'capital_change', 'depth_net', 'depth_priced', 'estimated', 'fault_at', 'fills', 'funded_missing', 'funded_net', 'funded_qty', 'gross', 'holding', 'open_fill_in', 'pending', 'trades', 'true_fills']
+  >> row basis: net_order_book gross -1576.25 fills {'sweep': 2, 'touch': 0, 'ltp': 0}
+  >> event: CE 25000 15 lots · 97.00 → 103.00 = +6.00 pts / ₹+5,850 (rule price, before charges) · TEST exit · via spot_pb45 · account after charges ₹-1,576.25 (buy order book · sell order book) · capital ₹98,424
+  >> trade row: {"time_in": "10:00:00", "time_out": "10:00:00", "t_in": 101.0, "trigger_t": 100.0, "key": "NIFTY|OPT|2026-12-29|25000|CE", "rr": "CE", "strike": 25000.0, "lots": 15, "entry": 97.0, "exit": 103.0, "pnl_pts": 6.0, "pnl_rs": 5850.0, "reason": "TEST exit", "capital_after": 98423.75, "qty": 975, "hold_s": 59.0, "ret_pct": 6.186, "entry_bid": 99.0, "entry_ask": 100.0, "src": "spot_pb45", "t_out": 160.0, "true_fill": true, "fill_entry": 100.16666666666667, "fill_exit": 98.83333333333333, "fill_in": "sweep", "fill_out": "sweep", "buy_fee": 67.59, "fees_rs": 276.25, "net_rs": -1576.25, "unpriced": false}
+.
+20 passed in 9.69s

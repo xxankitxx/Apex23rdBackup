@@ -1,0 +1,1819 @@
+{
+ "alpha": "79 lost of 227, Rs 17,618 crore; 14-15 Dec Rs 75,719 (9 lost of 18)",
+ "toolkit_variants_run": 153,
+ "static_splits_scanned": 48919,
+ "coin_draws": 180,
+ "warning": "lines were found by looking at these same 36 days (in-sample, hindsight); 14-15 Dec was not used to choose anything and each rule touches at most one trade there",
+ "rules": {
+  "crowd_A": {
+   "how": "Leader and Breakout refused when two thirds or more of the other books' same-side paper trades that FINISHED in the last hour won",
+   "lost": 70,
+   "trades": 219,
+   "lost_change": -9,
+   "end_rs": 771229967483,
+   "x": 4.377,
+   "x_first18": 2.156,
+   "x_last18": 2.03,
+   "x_live": 1.449,
+   "x_nobig": 4.375,
+   "x_costs": 1.116,
+   "deepest_fall_pct": -43.9,
+   "refused_losers_small_big": [
+    11,
+    5,
+    0
+   ],
+   "days_better_worse_same": [
+    9,
+    1,
+    26
+   ],
+   "rests_on_trades": 16,
+   "big_wins": [
+    45,
+    44
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": {
+    "lost": 8,
+    "trades": 17,
+    "end_rs": 88670,
+    "refused": [
+     [
+      "2026-12-14",
+      "12:11",
+      "noise_brk",
+      "PE",
+      -15.7,
+      "crowd A: same side already paid"
+     ]
+    ]
+   }
+  },
+  "crowd_B": {
+   "how": "Pullback (apex_edge) refused when 22+ same-side paper trades of other books finished at a loss in the last 15 minutes",
+   "lost": 73,
+   "trades": 222,
+   "lost_change": -6,
+   "end_rs": 313729108744,
+   "x": 1.781,
+   "x_first18": 1.226,
+   "x_last18": 1.447,
+   "x_live": 1.182,
+   "x_nobig": 1.797,
+   "x_costs": 1.038,
+   "deepest_fall_pct": -33.3,
+   "refused_losers_small_big": [
+    10,
+    5,
+    0
+   ],
+   "days_better_worse_same": [
+    7,
+    4,
+    25
+   ],
+   "rests_on_trades": 15,
+   "big_wins": [
+    45,
+    44
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": {
+    "lost": 8,
+    "trades": 17,
+    "end_rs": 100468,
+    "refused": [
+     [
+      "2026-12-15",
+      "09:38",
+      "apex_edge",
+      "PE",
+      -10.4,
+      "crowd B: same side losing now"
+     ]
+    ]
+   }
+  },
+  "crowd_C": {
+   "how": "Breakout refused when the fade books' same-side trades finished in the last hour made money on average (2+ of them)",
+   "lost": 68,
+   "trades": 212,
+   "lost_change": -11,
+   "end_rs": 290594031493,
+   "x": 1.649,
+   "x_first18": 1.157,
+   "x_last18": 1.425,
+   "x_live": 1.075,
+   "x_nobig": 1.646,
+   "x_costs": 1.042,
+   "deepest_fall_pct": -43.0,
+   "refused_losers_small_big": [
+    14,
+    6,
+    0
+   ],
+   "days_better_worse_same": [
+    11,
+    2,
+    23
+   ],
+   "rests_on_trades": 20,
+   "big_wins": [
+    43,
+    44
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": {
+    "lost": 8,
+    "trades": 17,
+    "end_rs": 88670,
+    "refused": [
+     [
+      "2026-12-14",
+      "12:11",
+      "noise_brk",
+      "PE",
+      -15.7,
+      "crowd C: fades paying on this side"
+     ]
+    ]
+   }
+  },
+  "crowd_D": {
+   "how": "Pullback refused when t28 books' same-side trades finished in the last 15 minutes averaged +4 % or more (3+ of them)",
+   "lost": 75,
+   "trades": 224,
+   "lost_change": -4,
+   "end_rs": 283639681591,
+   "x": 1.61,
+   "x_first18": 1.447,
+   "x_last18": 1.112,
+   "x_live": 1.0,
+   "x_nobig": 1.619,
+   "x_costs": 1.032,
+   "deepest_fall_pct": -43.9,
+   "refused_losers_small_big": [
+    4,
+    0,
+    0
+   ],
+   "days_better_worse_same": [
+    4,
+    0,
+    32
+   ],
+   "rests_on_trades": 4,
+   "big_wins": [
+    44,
+    44
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": {
+    "lost": 9,
+    "trades": 18,
+    "end_rs": 75719,
+    "refused": []
+   }
+  },
+  "crowd_AB": {
+   "how": "A and B together",
+   "lost": 64,
+   "trades": 214,
+   "lost_change": -15,
+   "end_rs": 1445133678439,
+   "x": 8.202,
+   "x_first18": 2.782,
+   "x_last18": 2.939,
+   "x_live": 1.713,
+   "x_nobig": 8.2,
+   "x_costs": 1.167,
+   "deepest_fall_pct": -32.6,
+   "refused_losers_small_big": [
+    21,
+    10,
+    0
+   ],
+   "days_better_worse_same": [
+    14,
+    4,
+    18
+   ],
+   "rests_on_trades": 31,
+   "big_wins": [
+    46,
+    44
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": {
+    "lost": 7,
+    "trades": 16,
+    "end_rs": 118190,
+    "refused": [
+     [
+      "2026-12-14",
+      "12:11",
+      "noise_brk",
+      "PE",
+      -15.7,
+      "crowd A: same side already paid"
+     ],
+     [
+      "2026-12-15",
+      "09:38",
+      "apex_edge",
+      "PE",
+      -10.4,
+      "crowd B: same side losing now"
+     ]
+    ]
+   }
+  },
+  "crowd_ABC": {
+   "how": "A, B and C together",
+   "lost": 56,
+   "trades": 200,
+   "lost_change": -23,
+   "end_rs": 1497426211116,
+   "x": 8.499,
+   "x_first18": 2.505,
+   "x_last18": 3.392,
+   "x_live": 1.59,
+   "x_nobig": 8.531,
+   "x_costs": 1.171,
+   "deepest_fall_pct": -31.6,
+   "refused_losers_small_big": [
+    31,
+    17,
+    0
+   ],
+   "days_better_worse_same": [
+    20,
+    4,
+    12
+   ],
+   "rests_on_trades": 48,
+   "big_wins": [
+    45,
+    44
+   ],
+   "passes": true,
+   "strict": true,
+   "dec14_15": {
+    "lost": 7,
+    "trades": 16,
+    "end_rs": 118190,
+    "refused": [
+     [
+      "2026-12-14",
+      "12:11",
+      "noise_brk",
+      "PE",
+      -15.7,
+      "crowd A: same side already paid"
+     ],
+     [
+      "2026-12-15",
+      "09:38",
+      "apex_edge",
+      "PE",
+      -10.4,
+      "crowd B: same side losing now"
+     ]
+    ]
+   }
+  }
+ },
+ "coin_toss": {
+  "crowd_A": {
+   "alpha_trades_refused_by_book": {
+    "noise_brk": 6,
+    "ts_c20_9y": 8
+   },
+   "draws": 50,
+   "chance_passed": 2,
+   "chance_passed_strict": 0,
+   "chance_as_good_money_and_losers": 0,
+   "chance_as_much_money": 0,
+   "chance_best_x": 1.148,
+   "chance_median_x": 0.265,
+   "chance_fewest_lost": 71
+  },
+  "crowd_B": {
+   "alpha_trades_refused_by_book": {
+    "apex_edge": 12
+   },
+   "draws": 42,
+   "chance_passed": 7,
+   "chance_passed_strict": 1,
+   "chance_as_good_money_and_losers": 0,
+   "chance_as_much_money": 0,
+   "chance_best_x": 1.625,
+   "chance_median_x": 0.667,
+   "chance_fewest_lost": 72
+  },
+  "crowd_C": {
+   "alpha_trades_refused_by_book": {
+    "noise_brk": 20
+   },
+   "draws": 44,
+   "chance_passed": 3,
+   "chance_passed_strict": 1,
+   "chance_as_good_money_and_losers": 0,
+   "chance_as_much_money": 1,
+   "chance_best_x": 3.042,
+   "chance_median_x": 0.517,
+   "chance_fewest_lost": 70
+  },
+  "crowd_ABC": {
+   "alpha_trades_refused_by_book": {
+    "apex_edge": 12,
+    "noise_brk": 21,
+    "ts_c20_9y": 8
+   },
+   "draws": 44,
+   "chance_passed": 3,
+   "chance_passed_strict": 1,
+   "chance_as_good_money_and_losers": 0,
+   "chance_as_much_money": 0,
+   "chance_best_x": 3.974,
+   "chance_median_x": 0.163,
+   "chance_fewest_lost": 59
+  }
+ },
+ "neighbours": {
+  "A": [
+   {
+    "round": 2,
+    "name": "r2 wr40_all_s>=0.67 LN",
+    "lost": 72,
+    "trades": 213,
+    "x": 1.371,
+    "f18": 1.184,
+    "l18": 1.156,
+    "live": 1.557,
+    "costs": 1.011,
+    "nobig": 2.22,
+    "fall": -43.9,
+    "big": 42,
+    "ref": [
+     11,
+     11,
+     2
+    ],
+    "days": [
+     6,
+     7,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 241591313560
+   },
+   {
+    "round": 2,
+    "name": "r2 wr45_all_s>=0.67 LN",
+    "lost": 69,
+    "trades": 216,
+    "x": 4.346,
+    "f18": 2.233,
+    "l18": 1.939,
+    "live": 1.849,
+    "costs": 1.108,
+    "nobig": 4.412,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     14,
+     9,
+     1
+    ],
+    "days": [
+     10,
+     4,
+     22
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 765627704945
+   },
+   {
+    "round": 2,
+    "name": "r2 wr50_all_s>=0.67 LN",
+    "lost": 69,
+    "trades": 217,
+    "x": 4.525,
+    "f18": 2.244,
+    "l18": 2.018,
+    "live": 1.849,
+    "costs": 1.118,
+    "nobig": 4.522,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     13,
+     7,
+     1
+    ],
+    "days": [
+     11,
+     2,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 797298129025
+   },
+   {
+    "round": 2,
+    "name": "r2 wr55_all_s>=0.67 LN",
+    "lost": 70,
+    "trades": 217,
+    "x": 3.95,
+    "f18": 2.156,
+    "l18": 1.833,
+    "live": 1.655,
+    "costs": 1.107,
+    "nobig": 3.948,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     12,
+     6,
+     1
+    ],
+    "days": [
+     9,
+     1,
+     26
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 695936141375
+   },
+   {
+    "round": 2,
+    "name": "r2 wr65_all_s>=0.67 LN",
+    "lost": 73,
+    "trades": 220,
+    "x": 2.776,
+    "f18": 1.367,
+    "l18": 2.03,
+    "live": 1.449,
+    "costs": 1.083,
+    "nobig": 2.771,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     8,
+     4,
+     0
+    ],
+    "days": [
+     8,
+     1,
+     27
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 489161157316
+   },
+   {
+    "round": 2,
+    "name": "r2 wr70_all_s>=0.67 LN",
+    "lost": 74,
+    "trades": 221,
+    "x": 2.372,
+    "f18": 1.367,
+    "l18": 1.735,
+    "live": 1.238,
+    "costs": 1.071,
+    "nobig": 2.368,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     7,
+     4,
+     0
+    ],
+    "days": [
+     7,
+     1,
+     28
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 417913772728
+   },
+   {
+    "round": 2,
+    "name": "r2 wr75_all_s>=0.67 LN",
+    "lost": 76,
+    "trades": 223,
+    "x": 1.803,
+    "f18": 1.367,
+    "l18": 1.318,
+    "live": 0.989,
+    "costs": 1.05,
+    "nobig": 1.8,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     4,
+     4,
+     0
+    ],
+    "days": [
+     4,
+     2,
+     30
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 317611704379
+   },
+   {
+    "round": 2,
+    "name": "r2 wr90_all_s>=0.67 LN",
+    "lost": 76,
+    "trades": 223,
+    "x": 1.788,
+    "f18": 1.361,
+    "l18": 1.311,
+    "live": 1.0,
+    "costs": 1.05,
+    "nobig": 1.792,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     3,
+     3,
+     0
+    ],
+    "days": [
+     3,
+     2,
+     31
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 314959569278
+   },
+   {
+    "round": 2,
+    "name": "r2 wr120_all_s>=0.67 LN",
+    "lost": 74,
+    "trades": 222,
+    "x": 2.35,
+    "f18": 1.361,
+    "l18": 1.727,
+    "live": 1.258,
+    "costs": 1.07,
+    "nobig": 2.357,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     5,
+     2,
+     0
+    ],
+    "days": [
+     5,
+     1,
+     30
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 414084703461
+   },
+   {
+    "round": 2,
+    "name": "r2 wr999_all_s>=0.67 LN",
+    "lost": 76,
+    "trades": 224,
+    "x": 1.808,
+    "f18": 1.361,
+    "l18": 1.327,
+    "live": 1.0,
+    "costs": 1.05,
+    "nobig": 1.813,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     3,
+     2,
+     0
+    ],
+    "days": [
+     3,
+     1,
+     32
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 318479871292
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.62 LN",
+    "lost": 68,
+    "trades": 212,
+    "x": 1.37,
+    "f18": 0.908,
+    "l18": 1.507,
+    "live": 1.418,
+    "costs": 1.009,
+    "nobig": 1.369,
+    "fall": -43.9,
+    "big": 42,
+    "ref": [
+     17,
+     8,
+     3
+    ],
+    "days": [
+     10,
+     5,
+     21
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 241427437093
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.63 LN",
+    "lost": 68,
+    "trades": 214,
+    "x": 2.673,
+    "f18": 1.739,
+    "l18": 1.535,
+    "live": 1.418,
+    "costs": 1.058,
+    "nobig": 2.695,
+    "fall": -43.9,
+    "big": 43,
+    "ref": [
+     16,
+     7,
+     3
+    ],
+    "days": [
+     10,
+     3,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 470988154611
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.65 LN",
+    "lost": 70,
+    "trades": 216,
+    "x": 3.798,
+    "f18": 2.156,
+    "l18": 1.758,
+    "live": 1.655,
+    "costs": 1.105,
+    "nobig": 3.85,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     14,
+     7,
+     1
+    ],
+    "days": [
+     8,
+     3,
+     25
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 669119998726
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.66 LN",
+    "lost": 70,
+    "trades": 219,
+    "x": 4.377,
+    "f18": 2.156,
+    "l18": 2.03,
+    "live": 1.449,
+    "costs": 1.116,
+    "nobig": 4.375,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     11,
+     5,
+     0
+    ],
+    "days": [
+     9,
+     1,
+     26
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 771229967483
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.68 LN",
+    "lost": 73,
+    "trades": 220,
+    "x": 2.776,
+    "f18": 1.367,
+    "l18": 2.03,
+    "live": 1.449,
+    "costs": 1.083,
+    "nobig": 2.771,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     8,
+     4,
+     0
+    ],
+    "days": [
+     8,
+     1,
+     27
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 489161157316
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.69 LN",
+    "lost": 74,
+    "trades": 221,
+    "x": 2.081,
+    "f18": 1.361,
+    "l18": 1.531,
+    "live": 1.449,
+    "costs": 1.057,
+    "nobig": 2.087,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     6,
+     2,
+     0
+    ],
+    "days": [
+     6,
+     1,
+     29
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 366685276426
+   },
+   {
+    "round": 2,
+    "name": "r2 wr60_all_s>=0.72 LN",
+    "lost": 76,
+    "trades": 223,
+    "x": 1.591,
+    "f18": 1.233,
+    "l18": 1.291,
+    "live": 1.238,
+    "costs": 1.036,
+    "nobig": 1.595,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     3,
+     2,
+     0
+    ],
+    "days": [
+     3,
+     1,
+     32
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 280368511360
+   }
+  ],
+  "B": [
+   {
+    "round": 4,
+    "name": "r4 l15_all_s>=18 P",
+    "lost": 72,
+    "trades": 215,
+    "x": 1.116,
+    "f18": 1.129,
+    "l18": 0.991,
+    "live": 1.182,
+    "costs": 1.004,
+    "nobig": 1.116,
+    "fall": -33.3,
+    "big": 43,
+    "ref": [
+     12,
+     9,
+     2
+    ],
+    "days": [
+     7,
+     7,
+     22
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 196693725323
+   },
+   {
+    "round": 4,
+    "name": "r4 l15_all_s>=20 P",
+    "lost": 73,
+    "trades": 219,
+    "x": 1.589,
+    "f18": 1.22,
+    "l18": 1.301,
+    "live": 1.182,
+    "costs": 1.031,
+    "nobig": 1.59,
+    "fall": -33.3,
+    "big": 45,
+    "ref": [
+     11,
+     8,
+     0
+    ],
+    "days": [
+     8,
+     5,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 280027141321
+   },
+   {
+    "round": 4,
+    "name": "r4 l15_all_s>=22 P",
+    "lost": 73,
+    "trades": 222,
+    "x": 1.781,
+    "f18": 1.226,
+    "l18": 1.447,
+    "live": 1.182,
+    "costs": 1.038,
+    "nobig": 1.797,
+    "fall": -33.3,
+    "big": 45,
+    "ref": [
+     10,
+     5,
+     0
+    ],
+    "days": [
+     7,
+     4,
+     25
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 313729108744
+   },
+   {
+    "round": 4,
+    "name": "r4 l15_all_s>=24 P",
+    "lost": 76,
+    "trades": 224,
+    "x": 1.308,
+    "f18": 1.095,
+    "l18": 1.19,
+    "live": 1.078,
+    "costs": 1.022,
+    "nobig": 1.315,
+    "fall": -39.5,
+    "big": 45,
+    "ref": [
+     5,
+     4,
+     0
+    ],
+    "days": [
+     4,
+     2,
+     30
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 230365977304
+   },
+   {
+    "round": 4,
+    "name": "r4 l15_all_s>=26 P",
+    "lost": 77,
+    "trades": 225,
+    "x": 1.18,
+    "f18": 1.095,
+    "l18": 1.078,
+    "live": 1.078,
+    "costs": 1.013,
+    "nobig": 1.187,
+    "fall": -39.5,
+    "big": 45,
+    "ref": [
+     4,
+     4,
+     0
+    ],
+    "days": [
+     3,
+     2,
+     31
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 207903987042
+   }
+  ],
+  "C": [
+   {
+    "round": 4,
+    "name": "r4 avg60_fade_s>=-1.0 N",
+    "lost": 67,
+    "trades": 208,
+    "x": 1.683,
+    "f18": 0.962,
+    "l18": 1.748,
+    "live": 1.075,
+    "costs": 1.044,
+    "nobig": 1.69,
+    "fall": -43.0,
+    "big": 43,
+    "ref": [
+     15,
+     10,
+     1
+    ],
+    "days": [
+     11,
+     4,
+     21
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 296455806068
+   },
+   {
+    "round": 4,
+    "name": "r4 avg60_fade_s>=-0.165 N",
+    "lost": 67,
+    "trades": 211,
+    "x": 2.454,
+    "f18": 1.344,
+    "l18": 1.825,
+    "live": 1.075,
+    "costs": 1.077,
+    "nobig": 2.469,
+    "fall": -43.0,
+    "big": 44,
+    "ref": [
+     15,
+     7,
+     0
+    ],
+    "days": [
+     12,
+     2,
+     22
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 432429256921
+   },
+   {
+    "round": 4,
+    "name": "r4 avg60_fade_s>=0.5 N",
+    "lost": 70,
+    "trades": 214,
+    "x": 1.515,
+    "f18": 1.062,
+    "l18": 1.425,
+    "live": 1.075,
+    "costs": 1.034,
+    "nobig": 1.518,
+    "fall": -43.0,
+    "big": 43,
+    "ref": [
+     13,
+     6,
+     0
+    ],
+    "days": [
+     10,
+     2,
+     24
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 266952526410
+   },
+   {
+    "round": 4,
+    "name": "r4 avg60_fade_s>=1.0 N",
+    "lost": 72,
+    "trades": 217,
+    "x": 1.495,
+    "f18": 0.995,
+    "l18": 1.503,
+    "live": 1.175,
+    "costs": 1.023,
+    "nobig": 1.505,
+    "fall": -40.2,
+    "big": 43,
+    "ref": [
+     11,
+     5,
+     0
+    ],
+    "days": [
+     9,
+     2,
+     25
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 263382762226
+   },
+   {
+    "round": 4,
+    "name": "r4 wr60_fade_s>=0.43 N",
+    "lost": 67,
+    "trades": 211,
+    "x": 2.456,
+    "f18": 1.447,
+    "l18": 1.696,
+    "live": 1.175,
+    "costs": 1.077,
+    "nobig": 2.464,
+    "fall": -40.2,
+    "big": 44,
+    "ref": [
+     15,
+     8,
+     0
+    ],
+    "days": [
+     12,
+     3,
+     21
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 432788321523
+   },
+   {
+    "round": 4,
+    "name": "r4 wr60_fade_s>=0.5 N",
+    "lost": 69,
+    "trades": 213,
+    "x": 1.923,
+    "f18": 1.133,
+    "l18": 1.696,
+    "live": 1.175,
+    "costs": 1.056,
+    "nobig": 1.932,
+    "fall": -40.2,
+    "big": 44,
+    "ref": [
+     13,
+     8,
+     0
+    ],
+    "days": [
+     10,
+     3,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 338823561247
+   },
+   {
+    "round": 4,
+    "name": "r4 wr60_fade_s>=0.6 N",
+    "lost": 71,
+    "trades": 217,
+    "x": 1.382,
+    "f18": 0.877,
+    "l18": 1.577,
+    "live": 1.175,
+    "costs": 1.026,
+    "nobig": 1.383,
+    "fall": -40.2,
+    "big": 43,
+    "ref": [
+     11,
+     4,
+     0
+    ],
+    "days": [
+     9,
+     2,
+     25
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 243480166672
+   },
+   {
+    "round": 4,
+    "name": "r4 wr999_fade_s>=0.55 N",
+    "lost": 70,
+    "trades": 212,
+    "x": 0.548,
+    "f18": 0.672,
+    "l18": 0.816,
+    "live": 1.11,
+    "costs": 0.947,
+    "nobig": 0.55,
+    "fall": -40.2,
+    "big": 41,
+    "ref": [
+     11,
+     6,
+     2
+    ],
+    "days": [
+     5,
+     4,
+     27
+    ],
+    "passes": false,
+    "strict": false,
+    "end_rs": 96469343587
+   },
+   {
+    "round": 4,
+    "name": "r4 wr999_fade_s>=0.636 N",
+    "lost": 71,
+    "trades": 217,
+    "x": 1.23,
+    "f18": 0.868,
+    "l18": 1.418,
+    "live": 1.11,
+    "costs": 1.019,
+    "nobig": 1.229,
+    "fall": -40.2,
+    "big": 43,
+    "ref": [
+     10,
+     3,
+     0
+    ],
+    "days": [
+     7,
+     1,
+     28
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 216772098016
+   },
+   {
+    "round": 4,
+    "name": "r4 wr999_fade_s>=0.7 N",
+    "lost": 77,
+    "trades": 224,
+    "x": 0.789,
+    "f18": 0.626,
+    "l18": 1.26,
+    "live": 1.0,
+    "costs": 0.98,
+    "nobig": 0.787,
+    "fall": -43.9,
+    "big": 43,
+    "ref": [
+     3,
+     0,
+     0
+    ],
+    "days": [
+     2,
+     1,
+     33
+    ],
+    "passes": false,
+    "strict": false,
+    "end_rs": 138983337623
+   },
+   {
+    "round": 5,
+    "name": "r5 C fade avg60>=0 N",
+    "lost": 68,
+    "trades": 212,
+    "x": 1.649,
+    "f18": 1.157,
+    "l18": 1.425,
+    "live": 1.075,
+    "costs": 1.042,
+    "nobig": 1.646,
+    "fall": -43.0,
+    "big": 43,
+    "ref": [
+     14,
+     6,
+     0
+    ],
+    "days": [
+     11,
+     2,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 290594031493
+   }
+  ],
+  "D": [
+   {
+    "round": 4,
+    "name": "r4 avg15_t28_s>=3.0 P",
+    "lost": 75,
+    "trades": 223,
+    "x": 1.342,
+    "f18": 1.447,
+    "l18": 0.927,
+    "live": 1.0,
+    "costs": 1.017,
+    "nobig": 1.35,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     4,
+     1,
+     0
+    ],
+    "days": [
+     3,
+     1,
+     32
+    ],
+    "passes": true,
+    "strict": false,
+    "end_rs": 236485519673
+   },
+   {
+    "round": 4,
+    "name": "r4 avg15_t28_s>=4.0 P",
+    "lost": 75,
+    "trades": 224,
+    "x": 1.61,
+    "f18": 1.447,
+    "l18": 1.112,
+    "live": 1.0,
+    "costs": 1.032,
+    "nobig": 1.619,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     4,
+     0,
+     0
+    ],
+    "days": [
+     4,
+     0,
+     32
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 283639681591
+   },
+   {
+    "round": 4,
+    "name": "r4 avg15_t28_s>=5.3 P",
+    "lost": 77,
+    "trades": 226,
+    "x": 1.246,
+    "f18": 1.12,
+    "l18": 1.112,
+    "live": 1.0,
+    "costs": 1.01,
+    "nobig": 1.255,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     3,
+     0,
+     0
+    ],
+    "days": [
+     2,
+     1,
+     33
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 219551718845
+   },
+   {
+    "round": 4,
+    "name": "r4 avg15_t28_s>=6.5 P",
+    "lost": 77,
+    "trades": 226,
+    "x": 1.246,
+    "f18": 1.12,
+    "l18": 1.112,
+    "live": 1.0,
+    "costs": 1.01,
+    "nobig": 1.255,
+    "fall": -43.9,
+    "big": 44,
+    "ref": [
+     3,
+     0,
+     0
+    ],
+    "days": [
+     2,
+     1,
+     33
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 219551718845
+   }
+  ],
+  "sets": [
+   {
+    "round": 5,
+    "name": "r5 C fade avg60>=0 N",
+    "lost": 68,
+    "trades": 212,
+    "x": 1.649,
+    "f18": 1.157,
+    "l18": 1.425,
+    "live": 1.075,
+    "costs": 1.042,
+    "nobig": 1.646,
+    "fall": -43.0,
+    "big": 43,
+    "ref": [
+     14,
+     6,
+     0
+    ],
+    "days": [
+     11,
+     2,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 290594031493
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B",
+    "lost": 64,
+    "trades": 214,
+    "x": 8.202,
+    "f18": 2.782,
+    "l18": 2.939,
+    "live": 1.713,
+    "costs": 1.167,
+    "nobig": 8.2,
+    "fall": -32.6,
+    "big": 46,
+    "ref": [
+     21,
+     10,
+     0
+    ],
+    "days": [
+     14,
+     4,
+     18
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1445133678439
+   },
+   {
+    "round": 5,
+    "name": "r5 A+C",
+    "lost": 63,
+    "trades": 208,
+    "x": 5.161,
+    "f18": 2.248,
+    "l18": 2.294,
+    "live": 1.346,
+    "costs": 1.132,
+    "nobig": 5.161,
+    "fall": -43.0,
+    "big": 44,
+    "ref": [
+     20,
+     10,
+     0
+    ],
+    "days": [
+     15,
+     3,
+     18
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 909222270295
+   },
+   {
+    "round": 5,
+    "name": "r5 A+D",
+    "lost": 66,
+    "trades": 216,
+    "x": 7.044,
+    "f18": 3.118,
+    "l18": 2.259,
+    "live": 1.449,
+    "costs": 1.153,
+    "nobig": 7.059,
+    "fall": -43.9,
+    "big": 45,
+    "ref": [
+     15,
+     5,
+     0
+    ],
+    "days": [
+     12,
+     1,
+     23
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1241053394714
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B+C",
+    "lost": 56,
+    "trades": 200,
+    "x": 8.499,
+    "f18": 2.505,
+    "l18": 3.392,
+    "live": 1.59,
+    "costs": 1.171,
+    "nobig": 8.531,
+    "fall": -31.6,
+    "big": 45,
+    "ref": [
+     31,
+     17,
+     0
+    ],
+    "days": [
+     20,
+     4,
+     12
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1497426211116
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B+D",
+    "lost": 63,
+    "trades": 213,
+    "x": 9.056,
+    "f18": 3.071,
+    "l18": 2.939,
+    "live": 1.713,
+    "costs": 1.173,
+    "nobig": 9.075,
+    "fall": -32.6,
+    "big": 46,
+    "ref": [
+     21,
+     10,
+     0
+    ],
+    "days": [
+     14,
+     4,
+     18
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1595587345948
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B+C+D",
+    "lost": 55,
+    "trades": 199,
+    "x": 9.615,
+    "f18": 2.834,
+    "l18": 3.392,
+    "live": 1.59,
+    "costs": 1.18,
+    "nobig": 9.643,
+    "fall": -31.6,
+    "big": 45,
+    "ref": [
+     31,
+     17,
+     0
+    ],
+    "days": [
+     20,
+     4,
+     12
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1694062678811
+   },
+   {
+    "round": 5,
+    "name": "r5 B+C",
+    "lost": 61,
+    "trades": 204,
+    "x": 2.716,
+    "f18": 1.289,
+    "l18": 2.109,
+    "live": 1.272,
+    "costs": 1.082,
+    "nobig": 2.73,
+    "fall": -50.1,
+    "big": 44,
+    "ref": [
+     25,
+     13,
+     0
+    ],
+    "days": [
+     16,
+     3,
+     17
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 478526463941
+   },
+   {
+    "round": 5,
+    "name": "r5 A(L only)+B+C",
+    "lost": 56,
+    "trades": 200,
+    "x": 6.636,
+    "f18": 2.505,
+    "l18": 2.648,
+    "live": 1.59,
+    "costs": 1.149,
+    "nobig": 6.661,
+    "fall": -31.6,
+    "big": 44,
+    "ref": [
+     31,
+     16,
+     0
+    ],
+    "days": [
+     20,
+     4,
+     12
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1169219977525
+   },
+   {
+    "round": 5,
+    "name": "r5 A0.64+B+C",
+    "lost": 55,
+    "trades": 197,
+    "x": 4.915,
+    "f18": 1.923,
+    "l18": 2.549,
+    "live": 1.552,
+    "costs": 1.121,
+    "nobig": 5.002,
+    "fall": -31.6,
+    "big": 43,
+    "ref": [
+     35,
+     18,
+     3
+    ],
+    "days": [
+     20,
+     6,
+     10
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 865940187565
+   },
+   {
+    "round": 5,
+    "name": "r5 A0.7+B+C",
+    "lost": 59,
+    "trades": 201,
+    "x": 4.159,
+    "f18": 1.589,
+    "l18": 2.619,
+    "live": 1.59,
+    "costs": 1.114,
+    "nobig": 4.169,
+    "fall": -35.3,
+    "big": 44,
+    "ref": [
+     27,
+     15,
+     0
+    ],
+    "days": [
+     18,
+     4,
+     14
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 732795120433
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B20+C",
+    "lost": 56,
+    "trades": 197,
+    "x": 7.616,
+    "f18": 2.502,
+    "l18": 3.041,
+    "live": 1.59,
+    "costs": 1.164,
+    "nobig": 7.655,
+    "fall": -31.6,
+    "big": 45,
+    "ref": [
+     32,
+     20,
+     0
+    ],
+    "days": [
+     21,
+     5,
+     10
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1341792182129
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B24+C",
+    "lost": 60,
+    "trades": 204,
+    "x": 5.772,
+    "f18": 2.105,
+    "l18": 2.742,
+    "live": 1.449,
+    "costs": 1.141,
+    "nobig": 5.777,
+    "fall": -38.6,
+    "big": 45,
+    "ref": [
+     25,
+     14,
+     0
+    ],
+    "days": [
+     18,
+     4,
+     14
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1016928297531
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B+C-0.5",
+    "lost": 55,
+    "trades": 197,
+    "x": 10.066,
+    "f18": 3.098,
+    "l18": 3.249,
+    "live": 1.59,
+    "costs": 1.187,
+    "nobig": 10.065,
+    "fall": -31.6,
+    "big": 45,
+    "ref": [
+     32,
+     20,
+     0
+    ],
+    "days": [
+     21,
+     5,
+     10
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1773537671671
+   },
+   {
+    "round": 5,
+    "name": "r5 A+B+C0.5",
+    "lost": 58,
+    "trades": 202,
+    "x": 7.234,
+    "f18": 2.132,
+    "l18": 3.392,
+    "live": 1.59,
+    "costs": 1.159,
+    "nobig": 7.245,
+    "fall": -31.6,
+    "big": 45,
+    "ref": [
+     30,
+     17,
+     0
+    ],
+    "days": [
+     19,
+     4,
+     13
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1274460824801
+   },
+   {
+    "round": 5,
+    "name": "r5 A w45+B+C",
+    "lost": 56,
+    "trades": 197,
+    "x": 7.148,
+    "f18": 2.199,
+    "l18": 3.243,
+    "live": 2.016,
+    "costs": 1.157,
+    "nobig": 7.282,
+    "fall": -31.6,
+    "big": 44,
+    "ref": [
+     33,
+     21,
+     1
+    ],
+    "days": [
+     21,
+     5,
+     10
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 1259356235306
+   },
+   {
+    "round": 5,
+    "name": "r5 A w75+B+C",
+    "lost": 60,
+    "trades": 202,
+    "x": 4.259,
+    "f18": 1.589,
+    "l18": 2.681,
+    "live": 1.256,
+    "costs": 1.121,
+    "nobig": 4.269,
+    "fall": -35.3,
+    "big": 45,
+    "ref": [
+     26,
+     16,
+     0
+    ],
+    "days": [
+     17,
+     5,
+     14
+    ],
+    "passes": true,
+    "strict": true,
+    "end_rs": 750344915426
+   }
+  ]
+ }
+}

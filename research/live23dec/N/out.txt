@@ -1,0 +1,54 @@
+days 474 first half 2024-11-14 2025-10-30 second 2025-10-31 2026-10-16 no strike 0
+first half (45, 0, 20) trades 248 lost 189 | per trade -0.26 (-7.59 to +10.23) | losing days 158 of 212 | day sum -84, best five +1586
+first half (30, 0, 20) trades 277 lost 218 | per trade -0.51 (-7.78 to +8.98) | losing days 173 of 223 | day sum -127, best five +1855
+first half (45, 0, 10) trades 248 lost 220 | per trade -0.77 (-6.40 to +8.76) | losing days 184 of 212 | day sum -154, best five +1340
+first half (45, 0, 'mid') trades 248 lost 164 | per trade -0.82 (-10.79 to +11.55) | losing days 136 of 212 | day sum -155, best five +2294
+first half (45, 100, 'mid') trades 248 lost 158 | per trade -1.66 (-7.11 to +4.30) | losing days 129 of 212 | day sum -326, best five +937
+first half (30, 100, 10) trades 277 lost 231 | per trade -1.39 (-4.30 to +1.98) | losing days 179 of 223 | day sum -376, best five +653
+first half (45, 100, 10) trades 248 lost 206 | per trade -1.89 (-4.73 to +1.38) | losing days 171 of 212 | day sum -471, best five +565
+first half (15, 100, 10) trades 318 lost 268 | per trade -1.78 (-4.37 to +1.09) | losing days 189 of 236 | day sum -559, best five +626
+first half (30, 0, 10) trades 277 lost 250 | per trade -2.22 (-7.34 to +6.04) | losing days 197 of 223 | day sum -567, best five +1440
+first half (30, 0, 35) trades 274 lost 191 | per trade -2.67 (-10.61 to +7.43) | losing days 152 of 223 | day sum -627, best five +1805
+first half (45, 0, 35) trades 246 lost 165 | per trade -2.69 (-10.40 to +7.52) | losing days 141 of 212 | day sum -661, best five +1556
+first half (45, 100, 20) trades 248 lost 176 | per trade -2.75 (-6.86 to +1.61) | losing days 145 of 212 | day sum -671, best five +655
+first half (15, 100, 20) trades 315 lost 227 | per trade -2.63 (-6.29 to +1.32) | losing days 159 of 236 | day sum -794, best five +704
+first half (15, 0, 10) trades 318 lost 283 | per trade -2.69 (-5.90 to +1.00) | losing days 203 of 236 | day sum -840, best five +934
+first half (15, 0, 20) trades 315 lost 249 | per trade -3.20 (-7.85 to +2.09) | losing days 181 of 236 | day sum -949, best five +1151
+first half (15, 100, 35) trades 299 lost 187 | per trade -3.41 (-7.95 to +1.21) | losing days 141 of 236 | day sum -968, best five +692
+first half (30, 100, 20) trades 277 lost 204 | per trade -4.23 (-7.88 to -0.26) | losing days 159 of 223 | day sum -1124, best five +693
+first half (15, 0, 35) trades 305 lost 206 | per trade -3.75 (-9.55 to +2.51) | losing days 153 of 236 | day sum -1132, best five +1097
+first half (45, 100, 35) trades 246 lost 156 | per trade -5.04 (-9.55 to -0.18) | losing days 131 of 212 | day sum -1165, best five +621
+first half (15, 100, 'mid') trades 317 lost 221 | per trade -3.91 (-7.80 to +0.38) | losing days 152 of 236 | day sum -1195, best five +642
+first half (30, 100, 35) trades 274 lost 177 | per trade -5.02 (-9.59 to -0.06) | losing days 139 of 223 | day sum -1205, best five +672
+first half (30, 100, 'mid') trades 277 lost 191 | per trade -5.39 (-9.79 to -0.59) | losing days 147 of 223 | day sum -1364, best five +672
+first half (30, 0, 'mid') trades 277 lost 196 | per trade -6.48 (-14.70 to +3.49) | losing days 153 of 223 | day sum -1660, best five +1812
+first half (15, 0, 'mid') trades 317 lost 225 | per trade -5.97 (-11.74 to +0.19) | losing days 162 of 236 | day sum -1888, best five +1078
+
+CHOSEN (45, 0, 20)
+second half trades 255 lost 195 | per trade -3.44 (-7.85 to +1.36) | losing days 163 of 220 | day sum -850, best five +804
+
+for the record, all 24 on the second half (not a choice):
+(15, 0, 10) trades 316 lost 285 | per trade -3.65 (-6.27 to -0.68) | losing days 204 of 235 | day sum -1101, best five +688
+(15, 0, 20) trades 315 lost 249 | per trade -2.88 (-7.46 to +2.24) | losing days 179 of 235 | day sum -817, best five +1083
+(15, 0, 35) trades 298 lost 213 | per trade -4.64 (-10.58 to +1.55) | losing days 166 of 235 | day sum -1177, best five +1178
+(15, 0, 'mid') trades 316 lost 240 | per trade -5.68 (-11.47 to +0.64) | losing days 172 of 235 | day sum -1404, best five +1217
+(15, 100, 10) trades 316 lost 272 | per trade -3.19 (-5.43 to -0.72) | losing days 194 of 235 | day sum -959, best five +500
+(15, 100, 20) trades 314 lost 233 | per trade -3.07 (-6.78 to +0.89) | losing days 169 of 235 | day sum -876, best five +739
+(15, 100, 35) trades 291 lost 189 | per trade -3.33 (-8.09 to +1.95) | losing days 150 of 235 | day sum -788, best five +801
+(15, 100, 'mid') trades 316 lost 234 | per trade -4.05 (-8.42 to +0.53) | losing days 165 of 235 | day sum -1088, best five +789
+(30, 0, 10) trades 278 lost 250 | per trade -2.68 (-6.06 to +1.37) | losing days 199 of 227 | day sum -703, best five +845
+(30, 0, 20) trades 277 lost 212 | per trade -0.79 (-6.05 to +4.94) | losing days 166 of 227 | day sum -163, best five +1081
+(30, 0, 35) trades 269 lost 183 | per trade -2.32 (-8.32 to +4.39) | losing days 154 of 227 | day sum -462, best five +1260
+(30, 0, 'mid') trades 278 lost 194 | per trade -2.70 (-9.48 to +4.73) | losing days 153 of 227 | day sum -313, best five +1260
+(30, 100, 10) trades 278 lost 236 | per trade -1.84 (-4.67 to +1.28) | losing days 187 of 227 | day sum -469, best five +623
+(30, 100, 20) trades 277 lost 197 | per trade -1.18 (-5.09 to +3.01) | losing days 153 of 227 | day sum -273, best five +656
+(30, 100, 35) trades 265 lost 169 | per trade -3.20 (-7.94 to +1.83) | losing days 145 of 227 | day sum -724, best five +719
+(30, 100, 'mid') trades 278 lost 187 | per trade -1.71 (-6.49 to +3.51) | losing days 147 of 227 | day sum -292, best five +723
+(45, 0, 10) trades 256 lost 228 | per trade -3.62 (-6.42 to -0.63) | losing days 192 of 220 | day sum -897, best five +601
+(45, 0, 20) trades 255 lost 195 | per trade -3.44 (-7.81 to +1.51) | losing days 163 of 220 | day sum -850, best five +804
+(45, 0, 35) trades 251 lost 170 | per trade -2.65 (-8.61 to +4.08) | losing days 150 of 220 | day sum -582, best five +1141
+(45, 0, 'mid') trades 256 lost 177 | per trade -3.98 (-10.97 to +2.98) | losing days 151 of 220 | day sum -809, best five +1150
+(45, 100, 10) trades 256 lost 218 | per trade -2.79 (-5.38 to +0.17) | losing days 183 of 220 | day sum -684, best five +480
+(45, 100, 20) trades 255 lost 179 | per trade -1.24 (-5.02 to +3.01) | losing days 149 of 220 | day sum -301, best five +593
+(45, 100, 35) trades 246 lost 155 | per trade -2.91 (-7.59 to +2.17) | losing days 140 of 220 | day sum -674, best five +657
+(45, 100, 'mid') trades 256 lost 167 | per trade -2.23 (-7.00 to +2.84) | losing days 141 of 220 | day sum -543, best five +671

@@ -1,0 +1,114 @@
+today's four                                 all36      Rs 33,91,32,844   257 L 115 fall  -66.5 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,28,13,991 | costs  Rs 1,42,99,346 | days +0 -0
+all account-days ready: 11999 13 s
+a 306 variants 29 s 11999 sims
+b 612 variants 51 s 11999 sims
+c 680 variants 55 s 11999 sims
+
+TOP 15 on all 36 days
+c_Lall_windays_N1                            all36    Rs 1,14,13,12,426   236 L 104 fall  -62.6 | live   Rs 2,25,427   55 L 28 | last18   Rs 1,06,34,628 | costs  Rs 1,92,42,028 | days +16 -12 | first18   10,445,969 | nobig   21,977,398 | costs live   126,084
+c_Lall5_windays_N1                           all36      Rs 74,32,22,240   240 L 107 fall  -62.6 | live   Rs 2,25,427   55 L 28 | last18   Rs 1,06,34,628 | costs  Rs 1,81,88,786 | days +12 -12 | first18    6,801,841 | nobig   14,249,785 | costs live   126,084
+c_L1_wintr_N1                                all36      Rs 64,29,43,818   333 L 151 fall  -70.0 | live   Rs 5,97,949   97 L 41 | last18   Rs 1,23,40,969 | costs  Rs 1,44,57,955 | days +19 -14 | first18    5,091,172 | nobig   15,115,712 | costs live   235,723
+c_L3_windays_N1_fam                          all36      Rs 63,95,74,561   616 L 288 fall  -77.1 | live   Rs 6,45,928  280 L130 | last18   Rs 1,68,84,940 | costs    Rs 46,02,726 | days +15 -17 | first18    3,681,810 | nobig   18,926,500 | costs live    46,925
+b_Lall_windays_N1                            all36      Rs 60,64,74,982   272 L 123 fall  -70.4 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,25,96,481 | costs  Rs 1,66,52,561 | days +11 -5 | first18    4,702,642 | nobig   11,565,198 | costs live   140,162
+b_Lall5_windays_N1                           all36      Rs 60,64,74,982   272 L 123 fall  -70.4 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,25,96,481 | costs  Rs 1,66,52,561 | days +11 -5 | first18    4,702,642 | nobig   11,565,198 | costs live   140,162
+b_Lall_windays_N2_fam                        all36      Rs 55,92,48,910   314 L 147 fall  -70.5 | live   Rs 3,63,390   84 L 40 | last18   Rs 1,08,50,701 | costs  Rs 1,54,20,415 | days +15 -16 | first18    5,027,047 | nobig   14,315,595 | costs live   166,534
+b_Lall5_windays_N2_fam                       all36      Rs 52,29,67,079   303 L 141 fall  -70.4 | live   Rs 3,63,390   84 L 40 | last18   Rs 1,08,50,701 | costs  Rs 1,64,05,180 | days +12 -11 | first18    4,702,642 | nobig    9,986,276 | costs live   166,534
+b_Lall_wintr_N2                              all36      Rs 50,02,83,933   271 L 117 fall  -73.0 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,28,13,991 | costs  Rs 1,59,97,739 | days +16 -5 | first18    3,817,069 | nobig    9,448,625 | costs live   140,162
+b_L1_wintr_N1                                all36      Rs 48,21,26,526   357 L 162 fall  -74.4 | live   Rs 8,15,614  102 L 42 | last18   Rs 1,51,58,141 | costs  Rs 1,21,57,574 | days +20 -12 | first18    3,109,309 | nobig   10,646,881 | costs live   289,373
+b_Lall_windays_N2                            all36      Rs 48,02,72,333   285 L 132 fall  -70.5 | live   Rs 2,83,326   65 L 31 | last18     Rs 81,36,626 | costs  Rs 1,61,79,586 | days +13 -10 | first18    5,761,037 | nobig    9,181,755 | costs live   140,162
+c_Lall_sumday_N1                             all36      Rs 47,37,84,595   259 L 118 fall  -72.9 | live   Rs 2,16,019   63 L 31 | last18     Rs 33,98,211 | costs  Rs 1,67,15,128 | days +16 -14 | first18   13,553,359 | nobig   12,229,751 | costs live   115,146
+b_Lall_wintr_N3                              all36      Rs 46,43,14,748   286 L 122 fall  -73.6 | live   Rs 3,01,341   78 L 34 | last18   Rs 1,43,32,524 | costs  Rs 1,41,39,455 | days +16 -9 | first18    3,168,544 | nobig   10,118,090 | costs live   144,904
+c_Lall_wintr_N1                              all36      Rs 45,46,09,380   229 L  99 fall  -70.7 | live   Rs 2,25,427   55 L 28 | last18   Rs 1,08,06,264 | costs  Rs 1,61,01,415 | days +14 -12 | first18    4,095,865 | nobig    8,403,211 | costs live   126,084
+c_L1_comp_N1_fam                             all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+
+TOP 15 on the first 18 days (the honest pick), with what they did after
+a_L5_wintr_N5                                all36         Rs 25,93,547   289 L 124 fall  -95.1 | live     Rs 19,471   54 L 28 | last18        Rs 17,964 | costs     Rs 9,61,340 | days +13 -18 | first18   17,230,425 | nobig      547,216 | costs live    14,841
+a_Lall5_sumday_N2                            all36       Rs 4,62,03,902   212 L 106 fall  -75.3 | live   Rs 1,66,774   53 L 27 | last18      Rs 3,01,477 | costs  Rs 1,10,21,354 | days +14 -17 | first18   15,192,708 | nobig    1,059,793 | costs live    98,482
+c_Lall_sumday_N1                             all36      Rs 47,37,84,595   259 L 118 fall  -72.9 | live   Rs 2,16,019   63 L 31 | last18     Rs 33,98,211 | costs  Rs 1,67,15,128 | days +16 -14 | first18   13,553,359 | nobig   12,229,751 | costs live   115,146
+b_L1_comp_N5                                 all36      Rs 19,64,66,330  1003 L 503 fall  -90.2 | live   Rs 1,76,469  396 L199 | last18     Rs 14,26,413 | costs        Rs 9,639 | days +20 -14 | first18   13,410,230 | nobig    4,764,807 | costs live     6,726
+b_L1_sumday_N5                               all36      Rs 19,64,66,330  1003 L 503 fall  -90.2 | live   Rs 1,76,469  396 L199 | last18     Rs 14,26,413 | costs        Rs 9,639 | days +20 -14 | first18   13,410,230 | nobig    4,764,807 | costs live     6,726
+b_L1_windays_N5                              all36      Rs 19,64,66,330  1003 L 503 fall  -90.2 | live   Rs 1,76,469  396 L199 | last18     Rs 14,26,413 | costs        Rs 9,639 | days +20 -14 | first18   13,410,230 | nobig    4,764,807 | costs live     6,726
+b_L5_comp_N4                                 all36       Rs 2,58,97,411   626 L 319 fall  -88.0 | live     Rs 94,381  276 L146 | last18      Rs 1,91,806 | costs    Rs 19,75,961 | days +12 -15 | first18   12,995,437 | nobig    1,163,111 | costs live    10,445
+b_L5_wintr_N5                                all36       Rs 7,51,45,823   378 L 170 fall  -88.2 | live     Rs 62,492   94 L 45 | last18      Rs 5,83,743 | costs  Rs 1,05,50,430 | days +9 -17 | first18   12,809,437 | nobig    1,676,829 | costs live    28,370
+a_Lall5_comp_N2                              all36       Rs 2,29,39,164   209 L 103 fall  -75.3 | live     Rs 94,075   52 L 27 | last18      Rs 1,81,413 | costs    Rs 87,54,283 | days +11 -20 | first18   12,534,984 | nobig      526,072 | costs live    59,350
+a_Lall5_dropbest_N2                          all36       Rs 2,20,80,650   210 L 104 fall  -75.3 | live     Rs 94,075   52 L 27 | last18      Rs 1,81,413 | costs    Rs 86,36,999 | days +11 -20 | first18   12,067,150 | nobig      508,652 | costs live    59,350
+a_Lall5_dropbest_N3                          all36       Rs 1,43,89,334   216 L 110 fall  -76.4 | live     Rs 94,075   52 L 27 | last18      Rs 1,21,876 | costs    Rs 74,69,921 | days +11 -20 | first18   12,067,150 | nobig      332,934 | costs live    59,350
+c_Lall5_sumday_N1                            all36      Rs 41,53,44,167   254 L 115 fall  -72.9 | live   Rs 2,16,019   63 L 31 | last18     Rs 33,98,211 | costs  Rs 1,68,99,858 | days +13 -14 | first18   11,881,777 | nobig    8,044,362 | costs live   115,146
+a_Lall5_comp_N3                              all36       Rs 2,00,57,207   212 L 106 fall  -75.3 | live     Rs 94,075   52 L 27 | last18      Rs 1,69,339 | costs    Rs 83,56,860 | days +11 -20 | first18   11,805,567 | nobig      459,934 | costs live    59,350
+b_L5_windays_N5                              all36      Rs 24,11,73,155   894 L 452 fall  -90.0 | live   Rs 3,93,556  365 L183 | last18     Rs 20,22,144 | costs       Rs 67,207 | days +11 -17 | first18   11,305,960 | nobig    9,500,609 | costs live    16,523
+b_Lall_sumday_N3_fam                         all36       Rs 1,02,95,460   519 L 264 fall  -95.3 | live   Rs 1,50,401   97 L 50 | last18      Rs 1,04,602 | costs       Rs 68,915 | days +15 -19 | first18   10,945,434 | nobig      385,848 | costs live    58,880
+
+TOP 10 on the 10 live days
+b_L5_windays_N4                              all36      Rs 22,17,30,272   827 L 416 fall  -75.1 | live  Rs 11,29,451  342 L167 | last18     Rs 69,96,568 | costs     Rs 1,02,207 | days +12 -17 | first18    3,015,342 | nobig    8,897,867 | costs live    40,839
+b_L10_dropbest_N4                            all36       Rs 8,84,24,481   603 L 300 fall  -80.5 | live   Rs 8,52,170  321 L156 | last18     Rs 11,74,265 | costs    Rs 52,44,147 | days +11 -13 | first18    7,624,259 | nobig    2,074,694 | costs live    39,039
+b_L1_wintr_N1                                all36      Rs 48,21,26,526   357 L 162 fall  -74.4 | live   Rs 8,15,614  102 L 42 | last18   Rs 1,51,58,141 | costs  Rs 1,21,57,574 | days +20 -12 | first18    3,109,309 | nobig   10,646,881 | costs live   289,373
+c_L1_comp_N1                                 all36      Rs 11,17,24,389   535 L 269 fall  -67.5 | live   Rs 6,73,687  164 L 80 | last18     Rs 44,95,482 | costs     Rs 5,89,050 | days +20 -14 | first18    2,373,466 | nobig    6,038,894 | costs live   136,120
+c_L1_sumday_N1                               all36      Rs 11,17,24,389   535 L 269 fall  -67.5 | live   Rs 6,73,687  164 L 80 | last18     Rs 44,95,482 | costs     Rs 5,89,050 | days +20 -14 | first18    2,373,466 | nobig    6,038,894 | costs live   136,120
+c_L1_windays_N1                              all36      Rs 11,17,24,389   535 L 269 fall  -67.5 | live   Rs 6,73,687  164 L 80 | last18     Rs 44,95,482 | costs     Rs 5,89,050 | days +20 -14 | first18    2,373,466 | nobig    6,038,894 | costs live   136,120
+c_L1_comp_N1_fam                             all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+c_L1_sumday_N1_fam                           all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+c_L1_windays_N1_fam                          all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+c_L3_windays_N1_fam                          all36      Rs 63,95,74,561   616 L 288 fall  -77.1 | live   Rs 6,45,928  280 L130 | last18   Rs 1,68,84,940 | costs    Rs 46,02,726 | days +15 -17 | first18    3,681,810 | nobig   18,926,500 | costs live    46,925
+
+TOP 10 on the last 18
+c_L3_windays_N1_fam                          all36      Rs 63,95,74,561   616 L 288 fall  -77.1 | live   Rs 6,45,928  280 L130 | last18   Rs 1,68,84,940 | costs    Rs 46,02,726 | days +15 -17 | first18    3,681,810 | nobig   18,926,500 | costs live    46,925
+b_L1_wintr_N1                                all36      Rs 48,21,26,526   357 L 162 fall  -74.4 | live   Rs 8,15,614  102 L 42 | last18   Rs 1,51,58,141 | costs  Rs 1,21,57,574 | days +20 -12 | first18    3,109,309 | nobig   10,646,881 | costs live   289,373
+b_Lall_wintr_N3                              all36      Rs 46,43,14,748   286 L 122 fall  -73.6 | live   Rs 3,01,341   78 L 34 | last18   Rs 1,43,32,524 | costs  Rs 1,41,39,455 | days +16 -9 | first18    3,168,544 | nobig   10,118,090 | costs live   144,904
+b_Lall5_wintr_N3                             all36      Rs 29,89,66,937   276 L 121 fall  -73.6 | live   Rs 3,01,341   78 L 34 | last18   Rs 1,43,32,524 | costs  Rs 1,30,68,036 | days +7 -8 | first18    2,043,036 | nobig    5,464,882 | costs live   144,904
+c_L1_comp_N1_fam                             all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+c_L1_sumday_N1_fam                           all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+c_L1_windays_N1_fam                          all36      Rs 44,18,16,574   615 L 310 fall  -81.1 | live   Rs 6,51,002  257 L126 | last18   Rs 1,34,22,524 | costs    Rs 17,03,746 | days +19 -15 | first18    3,228,999 | nobig   10,919,718 | costs live    54,296
+b_L3_wintr_N3_fam                            all36      Rs 41,38,63,329   428 L 196 fall  -70.8 | live   Rs 3,21,647  133 L 61 | last18   Rs 1,30,69,135 | costs  Rs 1,15,80,193 | days +13 -12 | first18    3,087,651 | nobig    6,438,115 | costs live    94,685
+b_Lall_wintr_N1                              all36      Rs 36,82,87,159   265 L 117 fall  -73.0 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,28,13,991 | costs  Rs 1,36,69,538 | days +16 -6 | first18    2,811,818 | nobig    6,986,627 | costs live   140,162
+b_Lall_wintr_N2                              all36      Rs 50,02,83,933   271 L 117 fall  -73.0 | live   Rs 2,83,326   65 L 31 | last18   Rs 1,28,13,991 | costs  Rs 1,59,97,739 | days +16 -5 | first18    3,817,069 | nobig    9,448,625 | costs live   140,162
+
+ {'variants': 680, 'beat_four_all36': 23, 'beat_four_live10': 78, 'beat_four_last18': 8, 'beat_four_first18': 272, 'beat_four_real_costs': 21, 'beat_four_no_big_days': 45, 'beat_four_on_all_six': 0}
+shape a 306 variants; beat four all36 0 live 3 last18 0 
+   first-18 pick: a_L5_wintr_N5                                all36         Rs 25,93,547   289 L 124 fall  -95.1 | live     Rs 19,471   54 L 28 | last18        Rs 17,964 | costs     Rs 9,61,340 | days +13 -18 | first18   17,230,425 | nobig      547,216 | costs live    14,841
+shape b 306 variants; beat four all36 13 live 60 last18 4 
+   first-18 pick: b_L1_comp_N5                                 all36      Rs 19,64,66,330  1003 L 503 fall  -90.2 | live   Rs 1,76,469  396 L199 | last18     Rs 14,26,413 | costs        Rs 9,639 | days +20 -14 | first18   13,410,230 | nobig    4,764,807 | costs live     6,726
+shape c 68 variants; beat four all36 10 live 15 last18 4 
+   first-18 pick: c_Lall_sumday_N1                             all36      Rs 47,37,84,595   259 L 118 fall  -72.9 | live   Rs 2,16,019   63 L 31 | last18     Rs 33,98,211 | costs  Rs 1,67,15,128 | days +16 -14 | first18   13,553,359 | nobig   12,229,751 | costs live   115,146
+
+four first18 {'end_rs': 2588253, 'trades': 127, 'lost': 62, 'won': 65, 'up_days': 8, 'down_days': 10, 'worst_day_pct': -34.7, 'deepest_fall_pct': -66.5} 
+four last18 {'end_rs': 12813991, 'trades': 130, 'lost': 53, 'won': 77, 'up_days': 14, 'down_days': 4, 'worst_day_pct': -15.8, 'deepest_fall_pct': -60.9} 
+four nobig {'end_rs': 6162329, 'trades': 236, 'lost': 111, 'won': 125, 'up_days': 20, 'down_days': 14, 'worst_day_pct': -34.6, 'deepest_fall_pct': -70.1} 
+four costs {'end_rs': 14299346, 'trades': 257, 'lost': 126, 'won': 131, 'up_days': 23, 'down_days': 13, 'worst_day_pct': -39.6, 'deepest_fall_pct': -71.7} 
+four costs live {'end_rs': 140162, 'trades': 65, 'lost': 33, 'won': 32, 'up_days': 5, 'down_days': 5, 'worst_day_pct': -17.2, 'deepest_fall_pct': -66.8}
+
+Does the earlier record point at tomorrow?
+L1_comp {'days': 35, 'top5_next_day_avg_pct': 16.01, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 20}
+L1_sumday {'days': 35, 'top5_next_day_avg_pct': 16.01, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 20}
+L1_wintr {'days': 35, 'top5_next_day_avg_pct': 13.97, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 14}
+L1_windays {'days': 35, 'top5_next_day_avg_pct': 16.01, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 20}
+L2_comp {'days': 34, 'top5_next_day_avg_pct': 25.33, 'all_books_avg_pct': 7.66, 'days_top5_beat_average': 21}
+L2_sumday {'days': 34, 'top5_next_day_avg_pct': 23.34, 'all_books_avg_pct': 7.66, 'days_top5_beat_average': 21}
+L2_wintr {'days': 34, 'top5_next_day_avg_pct': 22.61, 'all_books_avg_pct': 7.66, 'days_top5_beat_average': 24}
+L2_windays {'days': 34, 'top5_next_day_avg_pct': 25.4, 'all_books_avg_pct': 7.66, 'days_top5_beat_average': 21}
+L2_dropbest {'days': 34, 'top5_next_day_avg_pct': 25.85, 'all_books_avg_pct': 7.66, 'days_top5_beat_average': 18}
+L3_comp {'days': 33, 'top5_next_day_avg_pct': 18.75, 'all_books_avg_pct': 6.79, 'days_top5_beat_average': 17}
+L3_sumday {'days': 33, 'top5_next_day_avg_pct': 16.03, 'all_books_avg_pct': 6.79, 'days_top5_beat_average': 18}
+L3_wintr {'days': 33, 'top5_next_day_avg_pct': 15.75, 'all_books_avg_pct': 6.79, 'days_top5_beat_average': 22}
+L3_windays {'days': 33, 'top5_next_day_avg_pct': 19.25, 'all_books_avg_pct': 6.79, 'days_top5_beat_average': 18}
+L3_dropbest {'days': 33, 'top5_next_day_avg_pct': 22.85, 'all_books_avg_pct': 6.79, 'days_top5_beat_average': 19}
+L5_comp {'days': 31, 'top5_next_day_avg_pct': 8.53, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 19}
+L5_sumday {'days': 31, 'top5_next_day_avg_pct': 4.2, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 17}
+L5_wintr {'days': 31, 'top5_next_day_avg_pct': 1.04, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 16}
+L5_windays {'days': 31, 'top5_next_day_avg_pct': 5.87, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 16}
+L5_dropbest {'days': 31, 'top5_next_day_avg_pct': 5.36, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 15}
+L10_comp {'days': 26, 'top5_next_day_avg_pct': 7.74, 'all_books_avg_pct': 4.05, 'days_top5_beat_average': 12}
+L10_sumday {'days': 26, 'top5_next_day_avg_pct': 4.6, 'all_books_avg_pct': 4.05, 'days_top5_beat_average': 12}
+L10_wintr {'days': 26, 'top5_next_day_avg_pct': 2.39, 'all_books_avg_pct': 4.05, 'days_top5_beat_average': 14}
+L10_windays {'days': 26, 'top5_next_day_avg_pct': 5.44, 'all_books_avg_pct': 4.05, 'days_top5_beat_average': 14}
+L10_dropbest {'days': 26, 'top5_next_day_avg_pct': 8.73, 'all_books_avg_pct': 4.05, 'days_top5_beat_average': 16}
+Lall_comp {'days': 35, 'top5_next_day_avg_pct': 30.61, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 21}
+Lall_sumday {'days': 35, 'top5_next_day_avg_pct': 32.83, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 20}
+Lall_wintr {'days': 35, 'top5_next_day_avg_pct': 8.08, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 22}
+Lall_windays {'days': 35, 'top5_next_day_avg_pct': 24.53, 'all_books_avg_pct': 7.55, 'days_top5_beat_average': 24}
+Lall_dropbest {'days': 34, 'top5_next_day_avg_pct': 29.36, 'all_books_avg_pct': 7.66, 'days_top5_beat_average': 19}
+Lall5_comp {'days': 31, 'top5_next_day_avg_pct': 18.89, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 18}
+Lall5_sumday {'days': 31, 'top5_next_day_avg_pct': 18.54, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 17}
+Lall5_wintr {'days': 31, 'top5_next_day_avg_pct': 4.8, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 20}
+Lall5_windays {'days': 31, 'top5_next_day_avg_pct': 10.72, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 21}
+Lall5_dropbest {'days': 31, 'top5_next_day_avg_pct': 17.49, 'all_books_avg_pct': 3.32, 'days_top5_beat_average': 16}
+saved ['b_L1_wintr_N1', 'c_Lall_windays_N1', 'c_Lall5_windays_N1', 'c_L1_wintr_N1', 'a_L5_wintr_N5', 'a_Lall5_sumday_N2', 'c_Lall_sumday_N1', 'b_L5_windays_N4', 'b_L1_comp_N5'] 57 s

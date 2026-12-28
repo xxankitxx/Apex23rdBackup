@@ -1,0 +1,8 @@
+interpreter D:\ApexOptions\.venv numpy 2.5.5 D:\ApexOptions\.venv\Lib\site-packages\numpy\__init__.py
+......E                                                                  [100%]
+=================================== ERRORS ====================================
+_____________ ERROR at teardown of test_the_label_after_the_open ______________
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\c156099006274f18a6a1bc453851e0cf\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\c156099006274f18a6a1bc453851e0cf\comparison.json, D:\ApexOptions\data\shadow24_9488\current.txt, D:\ApexOptions\data\shadow24_9488\state\c156099006274f18a6a1bc453851e0cf\learning\bench.json, D:\ApexOptions\data\shadow24_9488\state\c156099006274f18a6a1bc453851e0cf\learning\expiry_switch.json
+=========================== short test summary info ===========================
+ERROR tests/test_laptop_24dec.py::test_the_label_after_the_open - Failed: the...
+6 passed, 1 error in 6.10s

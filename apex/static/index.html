@@ -6,174 +6,309 @@
 <title>ApexOptions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/static/style.css">
-<link rel="stylesheet" href="/static/twins.css" onerror="this.remove()">
+<link rel="stylesheet" href="/static/panel-state.css">
+<link rel="stylesheet" href="/static/twins.css">
 <link rel="stylesheet" href="/static/insights.css">
+<link rel="stylesheet" href="/static/session-panel.css">
+<link rel="stylesheet" href="/static/live-card.css">
+<link rel="stylesheet" href="/static/score-trail.css">
+<link rel="stylesheet" href="/static/trade-history.css">
+<link rel="stylesheet" href="/static/quotes.css">
+<link rel="stylesheet" href="/static/sr-view.css">
+<link rel="stylesheet" href="/static/sr-paper.css">
 </head>
 <body>
+<!-- 25 Dec 2026: one screen, one score (docs/188). The order below is the same with a trade on and with none:
+     live card, support and resistance, nine tiles, three small cards, today's trades, lights, one remark, accounts, then closed folds. -->
 <header class="bar">
-  <div id="stale" class="stale-banner" role="alert" hidden></div>
-  <div class="mark">
-    <div class="brand"><span class="tri" aria-hidden="true"></span>ApexOptions</div>
-    <div class="brand"><em id="mode">paper</em><button id="snd" aria-pressed="false" title="Game-style cues when the champion buys, sells (win / loss) and when the day is learned. Nothing else makes a sound.">Sound off</button></div>
-  </div>
-
-  <div class="quote" title="Nifty futures: bid/ask midpoint, what the system fills at">
-    <span class="q-name">Nifty futures</span>
-    <b id="fut" class="q-px">—</b>
-    <span id="futchg" class="q-chg"></span>
-    <span id="dayrange" class="q-rng" title="Today's futures high and low"></span>
-  </div>
-
-  <div class="ht ht-spot nodata" id="t-spot" title="Nifty index (spot). The champion book trades on this number.">
-    <span class="lbl">Spot</span>
+  <div class="bar-top">
+  <div class="mark"><span class="tri" aria-hidden="true"></span><em id="mode">paper</em></div>
+  <div class="ht ht-spot nodata" id="t-spot" title="Nifty index (spot).">
+    <span class="lbl">Nifty</span>
     <b class="val" id="spot">—</b>
     <span class="sub" id="spotsub"></span>
+    <span class="hunder" id="hdrange" title="Nifty futures: the high and the low of today. The futures usually stand above the index."></span>
   </div>
-
-  <div class="ht ht-opt ht-ce nodata" id="t-ce" title="This week's at-the-money call: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
-    <span class="lbl"><span class="atmw">ATM </span>CE <span id="cek"></span></span>
-    <b class="val" id="atmce">—</b>
-    <span class="sub" id="cesub"></span>
-    <span class="held-tag" id="ceheld" hidden>HELD</span>
-  </div>
-
-  <div class="ht ht-opt ht-pe nodata" id="t-pe" title="This week's at-the-money put: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
-    <span class="lbl"><span class="atmw">ATM </span>PE <span id="pek"></span></span>
-    <b class="val" id="atmpe">—</b>
-    <span class="sub" id="pesub"></span>
-    <span class="held-tag" id="peheld" hidden>HELD</span>
-  </div>
-
-  <div class="ht ht-vix nodata" id="t-vix" title="India VIX. The tile turns from violet to magenta and pulses as fear rises.">
+  <div class="ht ht-vix nodata" id="t-vix" title="India VIX.">
     <span class="lbl">VIX</span>
     <b class="val" id="vix">—</b>
     <span class="sub" id="vixsub"></span>
+    <span class="hunder" id="vixchg"></span>
   </div>
-
-  <div class="ht ht-iv nodata" id="t-iv" title="Implied volatility of the at-the-money straddle, this week's expiry.">
-    <span class="lbl">ATM IV <span id="ivk"></span></span>
-    <b class="val" id="atmiv">—</b>
-    <span class="sub" id="ivsub"></span>
-  </div>
-
+  <nav class="jumps" aria-label="Dashboard">
+    <span class="links">
+    <a href="#liveCard">Trade</a>
+    <a href="#sessionTrades">Trades</a>
+    <a href="#liveAccounts">Accounts</a>
+    <a href="#marketEvidence" id="jumpScores" aria-controls="marketEvidence">Scores</a>
+    <a href="#voicecard">Decision</a>
+    <a href="#fcsec">Forecast</a>
+    </span>
+    <select id="liveJump" aria-label="Jump to a dashboard panel or change the view" hidden><option value="">Panels</option></select>
+  </nav>
   <div class="ht ht-clock ph-PRE" id="t-clock" title="Engine clock (market time) and the session phase">
     <span class="lbl">Clock</span>
     <b class="val" id="clock">—</b>
     <span class="sub"><span id="phase" class="chip" hidden></span><span id="clocksub"></span></span>
-    <svg class="ring" viewBox="0 0 46 46" aria-hidden="true">
-      <circle class="trk" cx="23" cy="23" r="19"></circle>
-      <circle class="arc" id="ringarc" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"></circle>
-      <text id="ringtxt" x="23" y="23"></text>
-    </svg>
   </div>
-
   <div class="money">
     <span class="m-label" id="caplabel">Paper capital</span>
     <b id="cap">—</b>
     <span id="daypnl"></span>
   </div>
-  <div class="health" id="health" title="feed health">
-    <i id="dot"></i>
-    <span id="feed">—</span>
-    <small id="lat">—</small>
-    <small id="dhealth" class="dhealth"></small>
+  <div class="health" id="health" title="feed health"><i id="dot"></i><span id="feed">—</span></div>
+  <button id="snd" aria-pressed="false" title="Game-style cues when the champion buys, sells (win / loss) and when the day is learned. Nothing else makes a sound.">Sound off</button>
   </div>
-  <nav class="jumps" aria-label="Dashboard">
-    <a href="#posband">Position</a>
-    <a href="#liveAccounts">Accounts</a>
-    <a href="#voicecard">Decision</a>
-    <a href="#fcsec">Forecast</a>
-    <a href="#sessionTrades">Trades</a>
-    <select id="liveJump" aria-label="Jump to a dashboard panel or change the view" hidden><option value="">Panels</option></select>
-  </nav>
+  <div class="quote-strip" role="group" aria-label="Nifty futures and at-the-money premiums. Last traded prices and the Nifty support and resistance score.">
+    <span title="Nifty futures last traded price. Basis is futures minus spot when both feeds have recent packets.">
+      <small>Nifty futures</small><b id="topFut">—</b><span id="topFutInfo">Awaiting price</span>
+    </span>
+    <span><small>ATM strike</small><b id="topStrike">—</b><span id="topExpiry">Expiry pending</span></span>
+    <span title="At-the-money call last traded price. Bid and ask are from the latest received packet, not guaranteed fills.">
+      <small>ATM CE <em id="topCEHeld" hidden>Held</em></small><b id="topCE">—</b><span id="topCEInfo">Awaiting price</span>
+    </span>
+    <span title="At-the-money put last traded price. Bid and ask are from the latest received packet, not guaranteed fills.">
+      <small>ATM PE <em id="topPEHeld" hidden>Held</em></small><b id="topPE">—</b><span id="topPEInfo">Awaiting price</span>
+    </span>
+    <a id="topSRJump" href="#srHistory" data-state="waiting" title="Nifty support and resistance score. Jump to the five most positive and five most negative readings and the daily extremes.">
+      <small>Nifty S/R</small><b id="topSR">—</b><span id="topSRInfo">Awaiting score</span>
+    </a>
+  </div>
+  <!-- always there and always the same height, so nothing moves: the red warning, the laptop's note, then the BOUGHT / SOLD line -->
+  <div class="strip" id="strip">
+    <div id="stale" class="stale-banner" role="alert" hidden></div>
+    <div id="laptopalert" class="laptopalert" role="alert" hidden></div>
+    <div class="tradeflash" id="tradeflash" role="alert" aria-live="assertive" hidden></div>
+  </div>
 </header>
 
 <main>
-  <div class="tradeflash" id="tradeflash" role="alert" aria-live="assertive" hidden></div>
-  <!-- 10 Dec: the account's trade against every other book: which agree, which disagree, which are silent, and the
-       counted win chance as that moves (apex/engine/agree.py, panels.js). Display only. /static/live/agree.json -->
-  <section class="agree" id="agree" hidden aria-label="Who agrees with the trade">
-    <div class="sec-head"><h2>Who agrees with the trade <small>every other book, shadow books included · a counted win chance that moves with them · display only</small></h2><span id="agreehint"></span></div>
+  <section id="liveCard" class="live-card" aria-label="Live trade"></section>
+  <section id="srHistory" tabindex="-1" aria-label="Support and resistance · ranked scores" data-state="waiting">
+    <div class="sr-ledger">
+      <div class="sr-heading">
+        <h2 id="srHistoryTitle">Support &amp; resistance · ranked scores</h2>
+        <span id="srCoverage"></span>
+        <span id="srHistoryState">Waiting for data</span>
+      </div>
+      <div class="sr-pair">
+        <div class="sr-track" data-side="support">
+          <h3>Highest 5 scores · Support (+) <span id="srSupportsCount">0 of 5</span></h3>
+          <table id="srSupports" aria-describedby="srReadingsKey">
+            <caption class="sr-only">Five most positive Nifty scores. Strongest first. Prices belong to the first observation of that score.</caption>
+            <thead><tr>
+              <th scope="col">S/R score</th><th scope="col">Time · IST</th><th scope="col">Nifty spot</th>
+              <th scope="col">Futures</th><th scope="col">Fut. level</th><th scope="col">Strength</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="sr-wait" id="srSupportsWait">Waiting for a positive score.</div>
+        </div>
+        <div class="sr-track" data-side="resistance">
+          <h3>Lowest 5 scores · Resistance (−) <span id="srResistancesCount">0 of 5</span></h3>
+          <table id="srResistances" aria-describedby="srReadingsKey">
+            <caption class="sr-only">Five most negative Nifty scores. Strongest first. Prices belong to the first observation of that score.</caption>
+            <thead><tr>
+              <th scope="col">S/R score</th><th scope="col">Time · IST</th><th scope="col">Nifty spot</th>
+              <th scope="col">Futures</th><th scope="col">Fut. level</th><th scope="col">Strength</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="sr-wait" id="srResistancesWait">Waiting for a negative score.</div>
+        </div>
+      </div>
+      <div id="srHistoryEmpty">Waiting for the first measured S/R score.</div>
+      <div id="srReadingsKey">
+        <span id="srRankClock">09:15 – 15:00 IST</span>
+        <span>First time at each score</span>
+        <span>Strength out of 100</span>
+        <span>— missing, stale or clock ahead</span>
+        <details><summary>How to read</summary>
+          <p>The highest positive and lowest negative Nifty scores are ranked separately, after 09:15 and before 15:00 IST. Each distinct score counts once, with its first timestamp, spot and futures. A zero belongs to neither list. The current score above continues updating after the rankings freeze.</p>
+          <p>The optional futures level and its strength describe the tested support or resistance at that moment. Options can also contribute, even when the futures level is unavailable. The signed score combines futures and option premium evidence from −100 to +100. Coverage shows how much of the 15 available points has evidence. A strong score with little coverage contributes very little. None of these numbers is a win probability.</p>
+          <p>After the 15:30 cash close only verified, unexpired derivatives can update the score. Spot then stays blank. Only observed scores count. Missing data can hide an extreme. Times describe the observations received by the displayed source.</p>
+        </details>
+      </div>
+    </div>
+    <div id="srDay" class="sr-front" role="region" aria-label="Support and resistance · daily high and low">S/R · Waiting for an eligible reading between 09:15 and 15:00 IST</div>
+  </section>
+  <section id="srPaper" aria-label="S/R shadow book">S/R shadow · Waiting for session observer</section>
+  <section id="liveTiles" aria-label="The nine readings"></section>
+  <section id="liveSmall" aria-label="Today, levels and market"></section>
+
+  <section class="trades" id="sessionTrades" aria-label="Today's paper trades">
+    <div class="sec-head"><h2>Today's paper trades</h2><span id="tstats"></span></div>
+    <div class="tt-scroll"><table id="tt"><thead><tr><th scope="col">Bought → sold · IST</th><th scope="col">Book &amp; outcome</th><th scope="col">Contract</th><th scope="col">Buy → sell</th><th scope="col">Observed premium</th><th scope="col" class="r">Result</th><th scope="col">Exit &amp; details</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="lights" class="lights" aria-label="Lights"></section>
+  <section id="oneRemark" class="one-remark" aria-label="Latest remark"></section>
+  <section id="liveAccounts" aria-label="Paper accounts" hidden></section>
+
+  <!-- Closed folds: nothing the owner asked for was deleted. Each title carries one live figure (folds.js, panels.js). -->
+  <div id="folds">
+    <details class="fold" id="fold-trade">
+      <summary><b>About this trade</b><span class="glance" data-glance="agree"></span></summary>
+      <div class="fold-in">
+  <section class="pos is-flat" id="posband" aria-label="Trade details">
+    <button type="button" id="posCall" class="pos-call" aria-label="The call for this option. Opens the scores." hidden></button>
+    <div id="pos"></div>
+    <span id="posann" class="sr-only" aria-live="polite"></span>
+  </section>
+  <section class="voicecard v-wait" id="voicecard" aria-label="What I would do now" aria-live="polite"></section>
+  <section class="tcard" id="tcard" aria-label="Trade card">
+    <div class="sec-head"><h2>Trade card <small id="tcardsub">what the chances are, and what five desks see · a record, not an instruction</small></h2><span id="tcardhint"></span></div>
+    <div id="tcardbody"></div>
+  </section>
+  <section class="agree" id="agree" aria-label="Who agrees with the trade">
+    <div class="sec-head"><h2>Who agrees with the trade <small>every other book, for or against · display only</small></h2><span id="agreehint"></span></div>
     <div id="agreebody"><p class="ph-none">No trade yet today.</p></div>
   </section>
-  <!-- 16 Dec (owner: "displayed somewhere in my UI so that I have an idea to stay away from certain kinds of trades"):
-       the in-the-money put and call against the AVWAP anchored at the previous session's first candle
-       (apex/engine/sidewatch.py, panels.js). The owner's chart rule on the screen. Display only: nothing here trades
-       and no book reads it. /static/live/side_watch.json -->
-  <!-- 7 Dec: an option that costs MORE on the index's return to a level than it did there before (the opposite of
-       decay). apex/engine/revisit.py, panels.js. Display only: nothing here trades. /static/live/premium_hold.json -->
-  <section class="phold" id="phold" aria-label="Premium held up">
-    <div class="sec-head"><h2>Premium held up <small>an option dearer on a return to the same index level, when decay says cheaper · display only</small></h2><span id="pholdhint"></span></div>
-    <div id="pholdbody"><p class="ph-none">Waiting for the session's first minutes.</p></div>
-  </section>
-
-  <section class="pos is-flat" id="posband" aria-label="Paper position">
-    <div id="pos"></div>
-    <div id="liveAccounts" aria-label="Live paper accounts" hidden></div>
-    <div id="liveEvidence" hidden>
-      <div id="peerBooks" role="group" aria-label="Conductor books compared with the trade" hidden></div>
-      <details id="marketEvidence">
-        <summary><span>Market evidence</span><span id="insHeadline"></span></summary>
+  <div class="heldcard" id="heldcard" role="group" aria-label="The six market readings, at entry and now"></div>
+      </div>
+    </details>
+    <details class="fold" id="fold-evidence">
+      <summary><b>Market evidence</b><span class="fig" id="fig-evidence"></span></summary>
+      <div class="fold-in">
+  <div id="liveEvidence" hidden>
+      <div id="peerBooks" role="group" aria-label="Live books compared with the trade" hidden></div>
+            <details id="marketEvidence" open>
+        <summary><span>The six rows (one of the nine readings)</span><span id="insHeadline">Waiting for market data</span></summary>
+        <a class="sr-jump" href="#srDay">S/R daily high and low ↑</a>
         <div id="insContent">
+          <div id="insSignal" role="group" aria-label="Direction, coverage, chart setup and exit depth"></div>
           <div id="insOptions" role="group" aria-label="Compare an option" hidden>
             <button type="button" data-side="CE">Call</button><button type="button" data-side="PE">Put</button>
             <select id="insStrike" aria-label="Option to inspect"></select>
           </div>
-          <div id="insReadout"></div>
+          <!-- 23 Dec (owner: "one total ... hold, take cheaper or stay away"): the one call. Display only: nothing
+               in the engine reads it (insight-model.js CALL, insights.js). The six rows and every sentence are in the fold. -->
+          <div id="insCall" role="group" aria-label="One total and one call"></div>
+          <details id="insHow"><summary>How to read this</summary>
+            <ul>
+              <li><b>Total score</b>: the average of the readings that have something to say, from −100 (against this option) to +100 (for it).</li>
+              <li><b>With a trade on</b>: HOLD is +20 or more, AGAINST is −20 or less, SPLIT is in between. <b>With none</b>: TAKE, STAY AWAY, NO CLEAR LEAD. The word waits 10 seconds near a line; the number never waits.</li>
+              <li>It is not proven to pick winners, and it buys and sells nothing. The trade’s own exit rules decide.</li>
+            </ul>
+          </details>
+          <details id="insDetails"><summary>Details <span>the six rows, the points and every sentence</span></summary>
           <div id="insFactors"></div>
+          <div id="insRequirements"></div>
+          <details id="insBasket"><summary>Compare eight premiums <span>ATM · 2 ITM · 1 OTM per side</span></summary><div id="insBasketRows"></div></details>
+          <div id="insReadout"></div>
+          <div id="sessionEvidence">
+            <div id="sessionPulse"></div>
+            <details id="sessionRoom"><summary>All-in comparison &amp; runner targets</summary><div></div></details>
+            <details id="sessionZones"><summary>Support &amp; resistance · 30 minutes</summary><div></div></details>
+            <details id="sessionBreadth"><summary>Fifty stocks &amp; cash volume anchors</summary><div></div></details>
+            <details id="sessionQueue"><summary>Order events &amp; price impact</summary><div></div></details>
+            <details id="sessionRisk"><summary>Writer pressure · expiries &amp; stress scenarios</summary><div></div></details>
+            <details id="sessionHealth"><summary>Availability &amp; system health</summary><div></div></details>
+          </div>
           <details id="insLedger"><summary>Where the points came from</summary><div id="insLedgerBody"></div></details>
-          <details id="insMethod"><summary>How the score works</summary>
-            <p>Each signed reading contributes its score times its budget and data quality divided by 100. Missing weight stays unused. The interval allows the missing weight to land on either side. A score needs 75 covered points and fresh queue observations with enough visible bid size. Related signals can share the same market move. The score is experimental and has no validated win rate.</p>
-            <p>LIVE AVWAP has 15 points. Eight premiums get one point each across opening and swing levels. Four matched call and put pairs get one point each for the full 15-minute clearance, 5-minute bounce and 1-minute extension. Nifty futures get three points. The selected strike sets the confirmation to explain. It gets no extra vote.</p>
-            <p>Nifty 50 has 20 points weighted by constituent. The latest minute, the preceding four and the preceding ten get 60%, 25% and 15%. Queue change has 30 points split between the selected contract (40%), the other premiums (35%) and futures (25%). Directional credit requires a rise in traded volume. Queue changes cannot identify individual traders or confirm which orders filled.</p>
-            <p>OI has 12 points across up to 21 matched strikes, with same-side changes netted first. Tested price reactions have 15 points across futures (60%) and eight premiums (5% each). The last 8 points compare wing IV at ±50 and ±100 after adjusting for the local smile and the futures move. Neither OI nor IV establishes who is short or covering.</p>
-            <p>Strong support requires the entire interval to reach +35 or more. Strong opposition requires −35 or less. Pending confirmations or material disagreement keep the grade mixed. Support must exceed three times opposition plus unknown weight combined, or vice versa. Conductor books, sister indices and the trade result carry no extra points.</p>
-            <p>Conductor books compare held calls and puts, including different strikes. The source is excluded. Neutral books are flat, including unfilled orders. The separate agreement panel also tracks shadow books and recent activity.</p>
+          <details id="insMethod"><summary>How the six-row score works</summary>
+            <p>Six rows share 100 points: average price lines 15, Nifty 50 stocks 20, queue change 30, open interest 12, tested levels 15, seller pressure 8. Each row gives its reading times its points times how much of its data is fresh. What is missing stays out and is shown as uncovered.</p>
+            <p>The evidence grade needs 75 covered points and verified quote, size and flow inputs. Net votes for the stronger side must exceed the other side by more than three to one. At least 35% of the directional weight must survive each of two separate checks. We remove the strongest source group, then independently test the worst missing evidence. Each margin uses at least 30 points as its denominator. AVWAP and tested levels form one group. Open interest and seller pressure form another. Stocks and queue each stand alone.</p>
+            <p>Well supported means the balance favours this option. Poorly supported means it opposes this option. Neither label confirms a candle, guarantees an exit or estimates a win rate. Check setup and exit depth separately. Each chart reserves half its budget for support and half for resistance. The original strict check remains available below.</p>
+          </details>
           </details>
         </div>
         <details id="insReview"><summary>Entry review</summary><div id="insHistory"></div></details>
       </details>
     </div>
-    <span id="posann" class="sr-only" aria-live="polite"></span>
+  <section class="heavy" id="heavy" aria-label="Heavyweights, last 15 seconds">
+    <div class="sec-head"><h2>Heavyweights, last 15 seconds <small>Engine basket · all fifty are under Fifty stocks, above</small></h2><span id="hwhint">in Nifty points</span></div>
+    <div id="hw" class="hw"></div>
+    <div id="hw2" class="hw2"></div>
   </section>
-
-  <!-- 13 Dec (report 131, section 15): the trade card. Shown only while a trade is held. Five desks read the money map
-       for this trade; beside each reading, what the account's past trades in the same state did. Display only:
-       apex/engine/tradecard, panels.js, /static/live/trade_card.json every 5 seconds. Nothing here trades. -->
-  <section class="tcard" id="tcard" aria-label="Trade card" hidden>
-    <div class="sec-head"><h2>Trade card <small id="tcardsub">what the chances are, and what five desks see · a record, not an instruction</small></h2><span id="tcardhint"></span></div>
-    <div id="tcardbody"></div>
-  </section>
-
-  <!-- 12 Nov: the held-trade card (filled by held.js when it is installed) and the forecast glance row. Both have fixed
-       heights, so the commentary above them never moves. -->
-  <!-- 13 Nov (owner point 4): the Conductor's own voice, "What I would do now" (apex/engine/voice.py, voice.js). -->
-  <section class="voicecard v-wait" id="voicecard" aria-label="What I would do now" aria-live="polite" hidden></section>
-  <section class="heldcard" id="heldcard" aria-label="Held trade" hidden></section>
+      </div>
+    </details>
+    <details class="fold" id="fold-before">
+      <summary><b>Before a trade</b><span class="glance"><span data-glance="side">waiting</span> · held up: <span data-glance="hold">waiting</span></span></summary>
+      <div class="fold-in">
   <section class="swatch" id="swatch" aria-label="Side watch">
-    <div class="sec-head"><h2>Side watch <small>in-the-money put and call against yesterday's anchored VWAP · display only</small></h2><span id="swatchhint"></span></div>
+    <div class="sec-head"><h2>Side watch <small>the call and put charts against yesterday's average-price line · display only</small></h2><span id="swatchhint"></span></div>
     <div id="swatchbody"><p class="ph-none">Waiting for the session's first minute.</p></div>
-    <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels</summary><div id="insAnchors"></div></details>
+    <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels<span id="insWatchStatus"></span></summary><div id="sessionWatch"></div><div id="insAnchors"></div><div id="insPositioning"></div></details>
   </section>
+  <section class="phold" id="phold" aria-label="Premium held up">
+    <div class="sec-head"><h2>Premium held up <small>an option that costs more than last time the index stood here · display only</small></h2><span id="pholdhint"></span></div>
+    <div id="pholdbody"><p class="ph-none">Waiting for the session's first minutes.</p></div>
+  </section>
+      </div>
+    </details>
+    <details class="fold" id="fold-remarks">
+      <summary><b>Remarks</b><span class="glance" data-glance="remark"></span></summary>
+      <div class="fold-in">
+  <section class="cmt" id="cmt" aria-label="Remarks">
+    <header class="cmt-head">
+      <span class="cmt-state" id="cmtstate" data-state="HOLD"><i class="cmt-eye" aria-hidden="true"></i><b id="cmtstatetxt">HOLD</b></span>
+      <span class="cmt-reason" id="cmtreason">—</span>
+      <span class="cmt-grade" id="cmtgrade" title="Entry grade, decided once at entry" hidden><small>entry</small><b id="cmtgradeltr">—</b></span>
+      <span class="cmt-clock" id="cmtclock" aria-hidden="true"></span>
+    </header>
+    <div class="cmt-line" id="cmtline" aria-hidden="true">
+      <i class="tl-fill" id="cmtfill"></i>
+      <i class="tl-mk entry" id="cmtmkentry" title="entry"></i>
+      <i class="tl-mk best" id="cmtmkbest" title="best"></i>
+      <i class="tl-now" id="cmtmknow" title="now"></i>
+      <span class="tl-dots" id="cmtdots"></span>
+    </div>
+    <div class="cmt-line-lab" id="cmtlinelab"><span id="cmtlinel">entry</span><span id="cmtliner">now</span></div>
+    <ol class="cmt-feed" id="cmtfeed" aria-live="polite" aria-relevant="additions"></ol>
+    <!-- 23 Dec (docs/187 item 1): the feed is a fixed window; this button opens it so every remark shows in full -->
+    <button type="button" class="cmt-allbtn" id="cmtall" aria-controls="cmtfeed" aria-expanded="false" hidden>Show all remarks</button>
+    <p class="cmt-more" id="cmtmore" hidden><b id="cmtmoren">0</b> earlier remarks · scroll</p>
+    <div class="cmt-side" id="cmtside">
+      <aside class="cmt-card cmt-entry" id="cmtentry" hidden>
+        <span class="cmt-card-lbl">ENTRY</span>
+        <ul id="cmtentrylines"></ul>
+      </aside>
+      <aside class="cmt-card cmt-vcard" id="cmtvcard" hidden>
+        <span class="cmt-card-lbl">VERDICT</span>
+        <b class="cmt-vcard-state" id="cmtvstate">—</b>
+        <span class="cmt-vcard-since" id="cmtvsince"></span>
+        <div class="cmt-score"><i id="cmtvscore"></i></div>
+        <span class="cmt-vcard-n" id="cmtvn"></span>
+      </aside>
+      <aside class="cmt-card cmt-review" id="cmtreview" hidden>
+        <span class="cmt-card-lbl">LAST TRADE</span>
+        <b class="cmt-review-rs" id="cmtreviewrs">—</b>
+        <span class="cmt-review-ret" id="cmtreviewret"></span>
+        <ul id="cmtreviewlines"></ul>
+      </aside>
+    </div>
+    <span id="cmtann" class="sr-only" aria-live="polite"></span>
+  </section>
+      </div>
+    </details>
+    <details class="fold" id="fold-chart">
+      <summary><b>Futures chart, what the books wait for</b><span class="fig" id="fig-chart"></span></summary>
+      <div class="fold-in">
+  <section class="trace" id="trace" aria-label="Futures, last 5 minutes">
+    <div class="sec-head"><h2>Futures, last 5 minutes</h2><span id="tracehint"></span></div>
+    <canvas id="futline" height="170"></canvas>
+    <p id="futbook" class="small"></p>
+  </section>
+  <section class="vortex" id="vortex" aria-label="What the two live books wait for">
+    <div class="v-stage"><canvas id="tri"></canvas></div>
+    <p id="verdict" class="verdict" aria-live="polite">Waiting for data</p>
+    <p id="regime" class="regime"></p>
+    <p id="episode" class="episode"></p>
+    <ul id="advisors" class="advisors"></ul>
+    <p class="champ" id="champ"></p>
+    <div class="refused" id="refused" hidden></div>
+  </section>
+      </div>
+    </details>
+    <details class="fold" id="fold-forecast">
+      <summary><b>Forecast</b><span class="fig" id="fig-forecast"></span></summary>
+      <div class="fold-in">
   <section class="lab-glance" id="labglance" aria-label="Forecast at a glance"><span class="lab-chip"><small>Forecaster</small><b>waiting</b></span></section>
-
-  <!-- 6 Dec: the indicator count and the indicator breaches (apex/engine/indicators.py, setups.py, panels.js).
-       Display only: nothing here trades. Filled from /static/live/indicators.json once a minute. -->
-  <section class="indc" id="indc" aria-label="Indicator count">
-    <div class="sec-head"><h2>Indicator count <small class="id-note">how many readings lean bullish, bearish or sideways · display only, no book reads it</small></h2><span id="indchint"></span></div>
-    <div id="indcbody"><p class="pn-wait">Waiting for the first finished minute of the session.</p></div>
-  </section>
-  <section class="indb" id="indb" aria-label="Indicator breaches">
-    <div class="sec-head"><h2>Indicator breaches and setups <small class="id-note">each reading that turned, newest first, with what followed such a turn on the recorded days</small></h2><span id="indbhint"></span></div>
-    <div id="indbbody"><p class="pn-wait">Waiting for the first finished minute of the session.</p></div>
-  </section>
-
-  <!-- 11 Nov: the Forecast Lab (apex/forecast_lab, a separate process). Display only: nothing here trades. -->
+  <div id="labif" class="lab-if"></div>
   <section class="forecast" id="fcsec" aria-label="Forecast">
-    <div class="sec-head"><h2>Forecast <small class="id-note">my stand, how far, which way, decay · display only, the Conductor does not read it</small></h2><span id="labhint"></span></div>
-    <p class="small"><a href="#voicecard">Current situation and next action — the account's detailed commentary</a>. The forecast below is a separate, display-only view.</p>
+    <div class="sec-head"><h2>Forecast <small class="id-note">a separate view: how far, which way, time decay · display only, the account does not read it</small></h2><span id="labhint"></span></div>
     <div class="lab-stand" id="labstand" aria-live="polite"></div>   <!-- 13 Nov: my stand (voice.js labStand) -->
     <div class="lab-strip" id="labstrip"></div>
     <!-- 12 Nov evening (owner: "not at all intuitive"): the same numbers in plain words first; the full notes fold below -->
@@ -201,100 +336,29 @@
       <p id="fcfoot" class="small"></p>
     </details>
   </section>
-
-  <!-- live-trade commentary (T09): hidden when flat, the "cmt" grid row only exists while body.cmt-on -->
-  <section class="cmt" id="cmt" aria-label="Live-trade commentary" hidden>
-    <header class="cmt-head">
-      <span class="cmt-state" id="cmtstate" data-state="HOLD"><i class="cmt-eye" aria-hidden="true"></i><b id="cmtstatetxt">HOLD</b></span>
-      <span class="cmt-reason" id="cmtreason">—</span>
-      <span class="cmt-grade" id="cmtgrade" title="Entry grade, decided once at entry" hidden><small>entry</small><b id="cmtgradeltr">—</b></span>
-      <span class="cmt-clock" id="cmtclock" aria-hidden="true"></span>
-    </header>
-    <div class="cmt-line" id="cmtline" aria-hidden="true">
-      <i class="tl-fill" id="cmtfill"></i>
-      <i class="tl-mk entry" id="cmtmkentry" title="entry"></i>
-      <i class="tl-mk best" id="cmtmkbest" title="best"></i>
-      <i class="tl-now" id="cmtmknow" title="now"></i>
-      <span class="tl-dots" id="cmtdots"></span>
-    </div>
-    <div class="cmt-line-lab" id="cmtlinelab"><span id="cmtlinel">entry</span><span id="cmtliner">now</span></div>
-    <ol class="cmt-feed" id="cmtfeed" aria-live="polite" aria-relevant="additions"></ol>
-    <p class="cmt-more" id="cmtmore" hidden><b id="cmtmoren">0</b> earlier remarks · scroll</p>
-    <div class="cmt-side" id="cmtside">
-      <aside class="cmt-card cmt-entry" id="cmtentry" hidden>
-        <span class="cmt-card-lbl">ENTRY</span>
-        <ul id="cmtentrylines"></ul>
-      </aside>
-      <aside class="cmt-card cmt-vcard" id="cmtvcard" hidden>
-        <span class="cmt-card-lbl">VERDICT</span>
-        <b class="cmt-vcard-state" id="cmtvstate">—</b>
-        <span class="cmt-vcard-since" id="cmtvsince"></span>
-        <div class="cmt-score"><i id="cmtvscore"></i></div>
-        <span class="cmt-vcard-n" id="cmtvn"></span>
-      </aside>
-      <aside class="cmt-card cmt-review" id="cmtreview" hidden>
-        <span class="cmt-card-lbl">LAST TRADE</span>
-        <b class="cmt-review-rs" id="cmtreviewrs">—</b>
-        <span class="cmt-review-ret" id="cmtreviewret"></span>
-        <ul id="cmtreviewlines"></ul>
-      </aside>
-    </div>
-    <span id="cmtann" class="sr-only" aria-live="polite"></span>
+      </div>
+    </details>
+    <details class="fold" id="fold-ind">
+      <summary><b>Indicators</b><span class="glance" data-glance="ind"></span></summary>
+      <div class="fold-in">
+  <section class="indc" id="indc" aria-label="Indicator count">
+    <div class="sec-head"><h2>Indicator count <small class="id-note">how many readings lean bullish, bearish or sideways · display only, no book reads it</small></h2><span id="indchint"></span></div>
+    <div id="indcbody"><p class="pn-wait">Waiting for the first finished minute of the session.</p></div>
   </section>
-
-  <section class="vortex" aria-label="Trigger">
-    <div class="v-stage"><canvas id="tri"></canvas></div>
-    <p id="verdict" class="verdict" aria-live="polite">Waiting for data</p>
-    <p id="regime" class="regime"></p>
-    <p id="episode" class="episode"></p>
-    <ul id="advisors" class="advisors"></ul>
-    <p class="champ" id="champ"></p>
-    <div class="refused" id="refused" hidden></div>
+  <section class="indb" id="indb" aria-label="Indicator breaches and setups">
+    <div class="sec-head"><h2>Indicator breaches and setups <small class="id-note">each reading that turned, newest first, with what followed such a turn on the recorded days</small></h2><span id="indbhint"></span></div>
+    <div id="indbbody"><p class="pn-wait">Waiting for the first finished minute of the session.</p></div>
   </section>
-
-  <section class="trace" aria-label="Futures trace">
-    <div class="sec-head"><h2>Futures, last 5 minutes</h2><span id="tracehint"></span></div>
-    <canvas id="futline" height="170"></canvas>
-    <p id="futbook" class="small"></p>
-  </section>
-
-  <!-- 13 Dec: the open-interest money map: rupees standing at each strike, what the writers were paid, who is under
-       water, max pain (apex/engine/moneymap.py, panels.js). A PICTURE ONLY: on 37 taped days this money followed the
-       index and did not lead it (docs/131). Nothing here trades. /static/live/money_map.json -->
-  <section class="mmap" id="mmap" aria-label="Open-interest money map">
+      </div>
+    </details>
+    <details class="fold" id="fold-money">
+      <summary><b>Option money and walls</b><span class="glance" data-glance="money"></span></summary>
+      <div class="fold-in">
+  <section class="mmap" id="mmap" aria-label="OI money map">
     <div class="sec-head"><h2>OI money map <small>rupees standing at each strike · a picture of what has happened, not a forecast · display only</small></h2><span id="mmaphint"></span></div>
     <div id="mmapbody"><p class="ph-none">Waiting for the first open-interest chain of the session.</p></div>
   </section>
-
-  <!-- 6 Dec: every shadow book's trades today, book by book, with its counted record (panels.js). -->
-  <section class="shadow" id="shadow" aria-label="Shadow books">
-    <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><span id="shhint"></span></div>
-    <div id="shbody"><p class="pn-wait">No shadow book has traded yet today.</p></div>
-  </section>
-
-  <section class="ideas" aria-label="Ideas board">
-    <div class="sec-head"><h2>Ideas board <small class="id-note">watching only · never trades</small></h2><span id="idhint"></span></div>
-    <div id="idgrid" class="id-grid"></div>
-    <p id="idfoot" class="small"></p>
-  </section>
-
-  <section class="straddle" aria-label="Straddle watch">
-    <div class="sec-head"><h2>Straddle watch</h2><span id="swhint"></span></div>
-    <div class="sw-top">
-      <div class="sw-chart"><canvas id="swline" height="190"></canvas></div>
-      <div class="sw-legs" id="swlegs"></div>
-    </div>
-    <p id="swstate" class="sw-state"></p>
-    <table id="swt" class="sw-table"><thead><tr><th>Spike</th><th>Leg</th><th class="r">Over theta</th><th class="r">Leg move</th><th class="r">Futures</th><th>Ended</th></tr></thead><tbody></tbody></table>
-  </section>
-
-  <section class="ladder" aria-label="Hero contracts">
-    <div class="sec-head"><h2>Ten hero contracts</h2><span id="expiry"></span></div>
-    <div id="lad" class="lad"></div>
-    <p class="legend">Bar = standing buyers (green, left) against standing sellers (coral, right). A seller side that is <b class="c-DRAIN-FAST">draining</b> or <b class="c-PULLED">pulled</b> is the run you are waiting for.</p>
-  </section>
-
-  <section class="oimap" aria-label="Open interest map">
+  <section class="oimap" id="oimap" aria-label="Where the walls are">
     <div class="sec-head"><h2>Where the walls are</h2><span id="pcr"></span></div>
     <canvas id="oi" height="300"></canvas>
     <p id="force" class="force"></p>
@@ -305,38 +369,120 @@
     <p id="qstate" class="force"></p>
     <p id="qgreeks" class="force"></p>
   </section>
-
-  <section class="heavy" aria-label="Heavyweights">
-    <div class="sec-head"><h2>Heavyweights, last 15 seconds</h2><span id="hwhint">in Nifty points</span></div>
-    <div id="hw" class="hw"></div>
-    <div id="hw2" class="hw2"></div>
+  <section class="ladder" id="ladder" aria-label="Ten hero contracts">
+    <div class="sec-head"><h2>Ten hero contracts</h2><span id="expiry"></span></div>
+    <div id="lad" class="lad"></div>
+    <p class="legend">Green = buyers waiting, coral = sellers waiting. Order counts: buyers, then sellers. <b class="c-DRAIN-FAST">Draining</b> or <b class="c-PULLED">pulled</b> = the queue is shrinking, by trades or cancellations.</p>
   </section>
-
-  <section class="trades" id="sessionTrades" aria-label="Paper trades">
-    <div class="sec-head"><h2>Today's paper trades</h2><span id="tstats"></span></div>
-    <div class="tt-scroll"><table id="tt"><thead><tr><th>In → Out</th><th class="r">Held</th><th>Book</th><th>Contract</th><th class="r">Lots · Qty</th><th class="r">Deployed</th><th class="r">Entry → Exit</th><th class="r">Rupees · pts · return</th><th>Why it closed</th><th class="r">Capital</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </details>
+    <details class="fold" id="fold-straddle">
+      <summary><b>Straddle watch</b><span class="fig" id="fig-straddle"></span></summary>
+      <div class="fold-in">
+  <section class="straddle" id="straddle" aria-label="Straddle watch">
+    <div class="sec-head"><h2>Straddle watch</h2><span id="swhint"></span></div>
+    <div class="sw-top">
+      <div class="sw-chart"><canvas id="swline" height="190"></canvas></div>
+      <div class="sw-legs" id="swlegs"></div>
+    </div>
+    <p id="swstate" class="sw-state"></p>
+    <table id="swt" class="sw-table"><thead><tr><th>Spike</th><th>Leg</th><th class="r">Over theta</th><th class="r">Leg move</th><th class="r">Futures</th><th>Ended</th></tr></thead><tbody></tbody></table>
   </section>
-
-  <section class="books" aria-label="Parallel books">
-    <div class="sec-head"><h2>Ten books, same ticks</h2><span id="lstat"></span></div>
+      </div>
+    </details>
+    <details class="fold" id="fold-books">
+      <summary><b>Other books</b><span class="glance" data-glance="shadow"></span></summary>
+      <div class="fold-in">
+  <section class="shadow" id="shadow" aria-label="Shadow books today">
+    <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><a class="shadow24-link" href="/shadow-24" target="_blank" rel="noopener">Compare 24 after costs ↗</a><span id="shhint"></span></div>
+    <div id="shbody"><p class="pn-wait">No shadow book has traded yet today.</p></div>
+  </section>
+  <section class="books" id="comparison" aria-label="Comparison books">
+    <div class="sec-head"><h2>Comparison books</h2><span id="lstat"></span></div>
     <div id="books"></div>
     <p id="sprt" class="small"></p>
   </section>
-
-  <section class="tape" aria-label="Event tape">
+      </div>
+    </details>
+    <details class="fold" id="fold-ideas">
+      <summary><b>Ideas board</b><span class="fig" id="fig-ideas"></span></summary>
+      <div class="fold-in">
+  <section class="ideas" id="ideas" aria-label="Ideas board">
+    <div class="sec-head"><h2>Ideas board <small class="id-note">watching only · never trades</small></h2><span id="idhint"></span></div>
+    <div id="idgrid" class="id-grid"></div>
+    <p id="idfoot" class="small"></p>
+  </section>
+      </div>
+    </details>
+    <details class="fold" id="fold-prices">
+      <summary><b>Market prices</b><span class="fig" id="fig-prices"></span></summary>
+      <div class="fold-in">
+  <section class="tiles" id="marketPrices" aria-label="Market prices">
+    <div class="ht ht-fut" title="Nifty futures · last traded price">
+      <span class="lbl">Nifty futures</span>
+      <b id="fut" class="val">—</b>
+      <span class="sub"><span id="futchg"></span> <span id="dayrange" class="mist" title="Today's futures high and low"></span></span>
+    </div>
+<div class="ht ht-opt ht-ce nodata" id="t-ce" title="This week's at-the-money call: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
+      <span class="lbl"><span class="atmw">ATM </span>CALL <span id="cek"></span></span>
+    <b class="val" id="atmce">—</b>
+    <span class="sub" id="cesub"></span>
+    <span class="held-tag" id="ceheld" hidden>HELD</span>
+  </div>
+    <div class="ht ht-opt ht-pe nodata" id="t-pe" title="This week's at-the-money put: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
+    <span class="lbl"><span class="atmw">ATM </span>PUT <span id="pek"></span></span>
+    <b class="val" id="atmpe">—</b>
+    <span class="sub" id="pesub"></span>
+    <span class="held-tag" id="peheld" hidden>HELD</span>
+  </div>
+    <div class="ht ht-iv nodata" id="t-iv" title="Implied volatility of the at-the-money straddle, this week's expiry.">
+    <span class="lbl">ATM IV <span id="ivk"></span></span>
+    <b class="val" id="atmiv">—</b>
+    <span class="sub" id="ivsub"></span>
+  </div>
+  </section>
+      </div>
+    </details>
+    <details class="fold" id="fold-system">
+      <summary><b>System and events</b><span class="fig" id="fig-system"></span></summary>
+      <div class="fold-in">
+  <aside id="liveProof" aria-label="System and events: status">
+      <details id="proofDetails">
+        <summary><strong>LIVE · <span id="buildStamp" title="A hash of every code file this system is running, and when the newest was saved. It changes whenever any file changes.">build unknown</span></strong> <span id="proofStatus">Dashboard checks have not started. If this persists, check dashboard-health.js.</span></summary>
+        <div id="proofBody">Waiting for module and market status.</div>
+      </details>
+      <button type="button" id="recoverScores" hidden>Show scores</button>
+    </aside>
+  <p class="small"><small id="lat">—</small> <small id="dhealth" class="dhealth"></small></p>
+  <section class="tape" id="tape" aria-label="Event tape">
     <div class="sec-head"><h2>Event tape</h2></div>
     <ol id="ev"></ol>
   </section>
+      </div>
+    </details>
+  </div>
 </main>
+<svg class="sr-only" id="oldring" viewBox="0 0 46 46" aria-hidden="true"><circle id="ringarc" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"></circle><text id="ringtxt" x="23" y="23"></text></svg>
+<script src="/static/book-names.js"></script>
+<script src="/static/panel-state.js"></script>
 <script src="/static/insight-levels.js" defer></script>
 <script src="/static/insight-stocks.js" defer></script>
 <script src="/static/insight-flows.js" defer></script>
 <script src="/static/insight-model.js" defer></script>
+<script src="/static/insight-extremes.js" defer></script>
+<script src="/static/sr-history.js" defer></script>
+<script src="/static/sr-view.js" defer></script>
+<script src="/static/sr-paper-view.js" defer></script>
+<script src="/static/session-panel.js" defer></script>
 <script src="/static/insights.js" defer></script>
+<script src="/static/dashboard-health.js"></script>
 <script src="/static/app.js"></script>
 <script src="/static/commentary.js"></script>
 <script src="/static/voice.js"></script>
 <script src="/static/panels.js"></script>
-<script src="/static/held.js" defer onerror="this.remove()"></script>
+<script src="/static/held.js" defer></script>
+<script src="/static/score-trail.js" defer></script>
+<script src="/static/live-card.js" defer></script>
+<script src="/static/folds.js" defer></script>
 </body>
 </html>

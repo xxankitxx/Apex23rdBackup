@@ -1,0 +1,133 @@
+{
+ "tag": "flood2",
+ "args": {
+  "frames": 0,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 3000,
+  "hook": false,
+  "race": false,
+  "lock": 0.0,
+  "busy": false,
+  "tag": "flood2",
+  "orphan": true
+ },
+ "cores": 16,
+ "started": "03:32:52",
+ "worker_pid": 10580,
+ "shm": "wnsm_e9674512",
+ "startup": {
+  "wall_s": 8.95,
+  "cpu_s": 8.25,
+  "rss_mb": 77.7,
+  "threads": 7,
+  "nice": "16384",
+  "cmdline": [
+   "-B",
+   "-m",
+   "research.audits.doc210.live_worker",
+   "wnsm_e9674512"
+  ],
+  "n_procs": 2
+ },
+ "first_frame": {
+  "wall_s": 0.02,
+  "cpu_s": 0.28,
+  "rss_mb": 197.2
+ },
+ "flood": {
+  "frames": 3000,
+  "market_minutes": 5.0,
+  "wall_s": 39.0,
+  "worker_cpu_s": 26.88,
+  "cpu_ms_per_frame": 8.958,
+  "rss_mb_at_frame": [
+   [
+    0,
+    199.7,
+    0.0
+   ],
+   [
+    250,
+    243.9,
+    0.95
+   ],
+   [
+    500,
+    249.0,
+    3.02
+   ],
+   [
+    750,
+    251.5,
+    5.53
+   ],
+   [
+    1000,
+    251.5,
+    7.97
+   ],
+   [
+    1250,
+    251.5,
+    10.02
+   ],
+   [
+    1500,
+    251.5,
+    12.12
+   ],
+   [
+    1750,
+    251.5,
+    14.17
+   ],
+   [
+    2000,
+    251.5,
+    16.23
+   ],
+   [
+    2250,
+    251.5,
+    18.64
+   ],
+   [
+    2500,
+    251.5,
+    21.3
+   ],
+   [
+    2750,
+    251.5,
+    23.81
+   ],
+   [
+    3000,
+    251.5,
+    26.88
+   ]
+  ],
+  "paused": false
+ },
+ "final": {
+  "sent": 3001,
+  "consumed": 3001,
+  "fault": 0,
+  "paused": false,
+  "detail": "",
+  "logs": [],
+  "rss_mb": 251.5,
+  "total_cpu_s": 35.42,
+  "io": {
+   "read_count": 1610,
+   "write_count": 46,
+   "read_bytes": 15673416,
+   "write_bytes": 433856,
+   "other_count": 38139,
+   "other_bytes": 940236
+  },
+  "threads": 7
+ }
+}

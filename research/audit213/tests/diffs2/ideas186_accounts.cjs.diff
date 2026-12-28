@@ -1,0 +1,17 @@
+--- before:research/ui30/break/K2/root/tests/ideas186_accounts.cjs
++++ now:tests/ideas186_accounts.cjs
+@@ -32,3 +32,3 @@
+   const o = open(103);                                   // one tick before the worked close books −1,576.25
+-  assert.match(o.acct, /^Paid 100\.17 · buy order book · by the rule's price 97\.00: <span class="up">\+₹5,850<\/span>$/);
++  assert.match(o.acct, /^Paid 100\.17 · buy order book · by the signal price 97\.00: <span class="up">\+₹5,850<\/span>$/);
+   assert.match(o.day, /^<span class="up" title="Open trade \+₹2,695 on the price paid · at last price · closed trades ₹0">\+₹2,695 today<\/span>$/);
+@@ -72,3 +72,3 @@
+   let bar = strip(surfaces(p).bar);
+-  assert.match(bar, /title="Rule prices ₹5,850 before charges"/); assert.match(bar, / · rule prices · cash unknown<\/span>/);
++  assert.match(bar, /title="Signal prices ₹5,850 before charges"/); assert.match(bar, / · signal prices · cash unknown<\/span>/);
+   assert.match(bar, /<span class="track"><\/span> <span class="v ">—<\/span>/);
+@@ -78,3 +78,3 @@
+   bar = strip(surfaces(p).bar);
+-  assert.match(bar, /No rules \(RAW\)<\/span> <span class="track"><i style="left:50%;width:50%;/);
++  assert.match(bar, /No rules<\/span> <span class="track"><i style="left:50%;width:50%;/);
+   // a known account and a source book are drawn as before

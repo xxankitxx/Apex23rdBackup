@@ -128,15 +128,31 @@ class Live:
             if seen.mean() < N["WATCHED"]:                     # 17 Dec: the engine was down for part of this candle (its
                 self.missed += 1                               # rows are empty): half a candle must not set a state
                 continue
+            # Reduce completed rows together, keeping the finite-data gate
+            # separate. A column may contain only NaNs or infinities.
+            prices = getattr(D, "ltp", None)
+            batch = (len(self.prev) >= 8 and type(prices) is np.ndarray
+                     and prices.ndim == 2 and prices.dtype.kind == "f" and len(prices) > e)
+            if batch:
+                block = prices[b * c:e + 1]
+                valid = np.isfinite(block).any(axis=0)
+                lows = np.fmin.reduce(block, axis=0)
+                highs = np.fmax.reduce(block, axis=0)
             for key in self.prev:
                 j = D.col.get(key)
                 if j is None:
                     continue
-                seg = D.ltp[b * c:e + 1, j]
-                ln = self.line(D, e, key)
-                if ln is None or not np.isfinite(seg).any():
-                    continue
-                lo, hi = float(np.nanmin(seg)), float(np.nanmax(seg))
+                if batch:
+                    ln = self.line(D, e, key)
+                    if ln is None or not valid[j]:
+                        continue
+                    lo, hi = float(lows[j]), float(highs[j])
+                else:
+                    seg = D.ltp[b * c:e + 1, j]
+                    ln = self.line(D, e, key)
+                    if ln is None or not np.isfinite(seg).any():
+                        continue
+                    lo, hi = float(np.nanmin(seg)), float(np.nanmax(seg))
                 s = 1 if lo > ln else 0 if hi < ln else None
                 if s is not None:
                     if s != self.st.get(key):

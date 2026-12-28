@@ -1,0 +1,21 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/doc194_missing_cases_25dec.cjs
++++ now:tests/doc194_missing_cases_25dec.cjs
+@@ -22,8 +22,9 @@
+ const six=x=>Object.fromEntries(['anchor','stocks','flow','position','structure','sellers'].map(id=>[id,{value:x,quality:1,detail:id,pending:false}]));
+ 
+-test('7 the AVWAP wait and the six-row grade: held back with ANCHOR_BLOCKS_GRADE true, judged on the points with false',()=>{
++test('7 AVWAP blocks strict confirmation while evidence is graded separately',()=>{
+   const now=model('ANCHOR_BLOCKS_GRADE',true),off=model('ANCHOR_BLOCKS_GRADE',false);
+   const a=now.assess(six(50),true,true),b=off.assess(six(50),true,true);
+-  assert.deepEqual([a.grade,b.grade],['Mixed','Well supported']);assert.deepEqual([a.net,a.coverage],[b.net,b.coverage]);
++  assert.deepEqual([a.strictGrade,b.strictGrade],['Mixed','Well supported']);assert.deepEqual([a.net,a.coverage],[b.net,b.coverage]);
++  assert.deepEqual([a.grade,b.grade],['Well supported','Well supported']);assert.equal(a.pending,true);
+   assert.equal(off.assess(six(-50),true,true).grade,'Poorly supported');assert.equal(now.assess(six(50),true,false).grade,'Well supported');
+   assert.equal(model().SWITCH.ANCHOR_BLOCKS_GRADE,true);          // as it stands until the owner says otherwise
+@@ -43,5 +44,5 @@
+   q.w.ApexInsights.update(heldOf(102));assert.equal(box.hidden,false,'not drawn while live');
+   q.w.ApexInsights.update({...heldOf(103),feed:'DOWN'});assert.equal(box.hidden,false,'hidden by the pause');assert.equal(box.dataset.state,'paused');
+-  q.w.ApexInsights.update({...heldOf(104)});q.w.ApexInsights.update(data(105));assert.equal(box.dataset.state,'inactive');assert.match(box.innerHTML,/^<span>Conductor books · (no trade on|waiting for data)<\/span>$/);      // rows 35, 105, 177 (mended 25 Dec): one line in the strip's place, nothing of the sold trade
++  q.w.ApexInsights.update({...heldOf(104)});q.w.ApexInsights.update(data(105));assert.equal(box.dataset.state,'inactive');assert.match(box.innerHTML,/^<span>Live books · (no trade on|waiting for data)<\/span>$/);      // rows 35, 105, 177 (mended 25 Dec): one line in the strip's place, nothing of the sold trade
+ });
+ test('25 26 35 no style rule hides a panel because the data is old',()=>{

@@ -1,0 +1,389 @@
+{
+ "at": 1798000799,
+ "w0": "2026-12-24",
+ "day": "2026-12-23",
+ "build": "171.1",
+ "evidenceSchema": 185,
+ "gatewayBuild": "abcd1234",
+ "worker": "123",
+ "sequence": 2398,
+ "received": 1798000799,
+ "stream": [
+  0,
+  0,
+  null
+ ],
+ "recovery": {
+  "hard": 1,
+  "soft": 0,
+  "why": "session"
+ },
+ "gaps": 0,
+ "ageRejected": 0,
+ "reordered": 0,
+ "seqResets": 0,
+ "detailFailures": 0,
+ "snapshotFailures": 0,
+ "inputRejected": 0,
+ "restoreFailures": 0,
+ "recorder": {},
+ "contract": [
+  25000,
+  "CE",
+  910
+ ],
+ "trade": null,
+ "quoteClock": {
+  "lag": 0.1,
+  "receivedAge": 0.1,
+  "print": 1798000799,
+  "printAge": 0,
+  "guard": false,
+  "feed": "LIVE"
+ },
+ "gradeVersion": 2,
+ "reading": [
+  2.384202019263206,
+  4.498494375968313,
+  null,
+  "Insufficient evidence",
+  false,
+  true
+ ],
+ "detail": [
+  [
+   15,
+   0,
+   null,
+   null,
+   "Waiting for a fresh AVWAP price snapshot from the current connection."
+  ],
+  [
+   20,
+   0,
+   null,
+   null,
+   "No positive-weight Nifty stocks with fresh cash quotes."
+  ],
+  [
+   30,
+   0,
+   null,
+   null,
+   "Depth unavailable"
+  ],
+  [
+   12,
+   0,
+   null,
+   null,
+   "Chain unavailable"
+  ],
+  [
+   15,
+   0.2998996250645542,
+   53,
+   2.384202019263206,
+   null
+  ],
+  [
+   8,
+   0,
+   null,
+   null,
+   "IV reference unavailable"
+  ]
+ ],
+ "dials": [
+  "Too little to lean · +2.38 on 4.5 covered",
+  "4.5 of 100 covered · missing Queue change 30, Nifty stocks 20",
+  "Exit · top bid shows 975 for 910 units",
+  "AVWAP unavailable"
+ ],
+ "other": {
+  "contract": [
+   25000,
+   "PE",
+   910
+  ],
+  "reading": [
+   -2.384202019263206,
+   4.498494375968313,
+   null,
+   "Insufficient evidence",
+   false,
+   true
+  ],
+  "detail": [
+   [
+    15,
+    0,
+    null,
+    null,
+    "Waiting for a fresh AVWAP price snapshot from the current connection."
+   ],
+   [
+    20,
+    0,
+    null,
+    null,
+    "No positive-weight Nifty stocks with fresh cash quotes."
+   ],
+   [
+    30,
+    0,
+    null,
+    null,
+    "Depth unavailable"
+   ],
+   [
+    12,
+    0,
+    null,
+    null,
+    "Chain unavailable"
+   ],
+   [
+    15,
+    0.2998996250645542,
+    -53,
+    -2.384202019263206,
+    null
+   ],
+   [
+    8,
+    0,
+    null,
+    null,
+    "IV reference unavailable"
+   ]
+  ]
+ },
+ "halted": false,
+ "skipped": 0,
+ "prices": [
+  [
+   "25000|CE",
+   910,
+   null,
+   null,
+   2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "24950|CE",
+   910,
+   null,
+   null,
+   2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "24900|CE",
+   910,
+   null,
+   null,
+   2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "25050|CE",
+   910,
+   null,
+   null,
+   2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "25000|PE",
+   910,
+   null,
+   null,
+   -2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "25050|PE",
+   910,
+   null,
+   null,
+   -2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "25100|PE",
+   910,
+   null,
+   null,
+   -2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ],
+  [
+   "24950|PE",
+   910,
+   null,
+   null,
+   -2.384,
+   4.498,
+   null,
+   null,
+   "Quantity 910 known · order slice limit unavailable for cost estimates"
+  ]
+ ],
+ "levels": [
+  1798000795,
+  56,
+  null,
+  null,
+  "36000/1/1/25000",
+  null,
+  2,
+  36525,
+  null,
+  0,
+  null,
+  25000,
+  null
+ ],
+ "rules": {
+  "v": 4,
+  "sw": [
+   "LEVEL_HISTORY_REPAIR"
+  ]
+ },
+ "call": [
+  4,
+  null,
+  0,
+  6,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "proof": {
+  "v": 1,
+  "gradeVersion": 2,
+  "strictGrade": "Insufficient evidence",
+  "support": {
+   "grade": "Insufficient evidence",
+   "driver": "charts",
+   "without": 0,
+   "adverse": -94.97450161665657,
+   "clear": true,
+   "missing": 92.5
+  },
+  "range": [
+   -90.1157979807368,
+   90.3857076432949
+  ],
+  "direction": "thin",
+  "checks": 207,
+  "overlap": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ratio": -284.1203148528319,
+  "confirmation": null,
+  "counter": false,
+  "avwap": {
+   "v": 1,
+   "state": "unavailable",
+   "qualified": false,
+   "why": "Waiting for a fresh AVWAP price snapshot from the current connection."
+  },
+  "level": [
+   3.001505624031687,
+   7.5
+  ],
+  "gaps": {
+   "missing": 6,
+   "untested": 4.5,
+   "shallow": 0.0015056240316868585
+  },
+  "continuity": {
+   "cause": "start",
+   "at": 36000,
+   "late": 0
+  },
+  "exit": "top"
+ },
+ "otherProof": {
+  "v": 1,
+  "gradeVersion": 2,
+  "strictGrade": "Insufficient evidence",
+  "support": {
+   "grade": "Insufficient evidence",
+   "driver": "charts",
+   "without": 0,
+   "adverse": -94.97450161665657,
+   "clear": true,
+   "missing": 92.5
+  },
+  "range": [
+   -90.3857076432949,
+   90.1157979807368
+  ],
+  "direction": "thin",
+  "checks": 207,
+  "overlap": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "ratio": -284.1203148528319,
+  "confirmation": null,
+  "counter": false,
+  "avwap": {
+   "v": 1,
+   "state": "unavailable",
+   "qualified": false,
+   "why": "Waiting for a fresh AVWAP price snapshot from the current connection."
+  },
+  "level": [
+   7.5,
+   3.001505624031687
+  ],
+  "gaps": {
+   "missing": 6,
+   "untested": 4.5,
+   "shallow": 0.0015056240316868585
+  },
+  "continuity": {
+   "cause": "start",
+   "at": 36000,
+   "late": 0
+  },
+  "exit": "top"
+ }
+}

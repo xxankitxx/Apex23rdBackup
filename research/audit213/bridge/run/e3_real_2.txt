@@ -1,0 +1,8 @@
+real: worker started. Steps begin 4.0 s later, 10 a second (the 24 Dec engine log timing).
+  first worker heartbeat at 8.2 s (worker CPU so far 7.6 s)
+  worker read frame 1 at 8.2 s
+SHADOW 24 tracking 24 paper pairs. Session 9769154f. http://127.0.0.1:9487/shadow-24
+  worker finished frame 1 (built its 24 pairs) and read frame 2 at 8.5 s; frames waiting 25; worker CPU so far 8.0 s
+RESULT real: steps offered 597, frames sent 597, frames read 597, most frames waiting 44, paused False at None s, fault None, first heartbeat 8.2 s, frame 1 read 8.2 s, frame 2 read 8.5 s
+close() took 0.32 s wall, raised None, worker code 0
+final report: status Stopped | steps 597 | sent 597 | consumed 597 | issues [] | max_capture_us 5811.6

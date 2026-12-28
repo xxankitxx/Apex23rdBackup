@@ -1,0 +1,31 @@
+{
+ "which": "orig",
+ "mode": "lock",
+ "hold": 0.6,
+ "cpu_to_beat": 1.52,
+ "first_beat": 1.61,
+ "stopped_at": null,
+ "fault": null,
+ "sent": 119,
+ "taken": 116,
+ "lock_at": 11.42,
+ "exit_before_close": 1,
+ "log": [],
+ "returncode": 1,
+ "files": [
+  "2026-12-28/4ad033a8/comparison.html 28958",
+  "2026-12-28/4ad033a8/comparison.json 8883",
+  "2026-12-28/4ad033a8/comparison.json.tmp 9275",
+  "2026-12-28/4ad033a8/worker_error.txt 966",
+  "current.txt 43",
+  "state/4ad033a8531e49f98b5dd50006fa7feb/learning/bench.json 114868",
+  "state/4ad033a8531e49f98b5dd50006fa7feb/learning/expiry_switch.json 8042"
+ ],
+ "report": {
+  "status": "Tracking",
+  "issues": [],
+  "steps": 66,
+  "sent": 66
+ },
+ "err": "\\\\shadow24_9498\\\\2026-12-28\\\\4ad033a8531e49f98b5dd50006fa7feb\\\\comparison.json.tmp' -> 'D:\\\\ApexOptions\\\\research\\\\audit213\\\\worker_v\\\\data\\\\orig_lock\\\\shadow24_9498\\\\2026-12-28\\\\4ad033a8531e49f98b5dd50006fa7feb\\\\comparison.json'\n"
+}

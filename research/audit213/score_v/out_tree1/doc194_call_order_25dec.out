@@ -1,0 +1,7 @@
+OK   held A to held B with no flat frame, same strike reopened: A's books and desks are not counted
+OK   held A to held B, the other side
+OK   held A to held B, another expiry of the same strike and second
+OK   a flat frame in between clears both on either order
+OK   a desk card: counted at 12.0 s, not at 12.1 s
+OK   the first call saved for fill B carries nothing of fill A
+doc194_call_order: 6 cases passed

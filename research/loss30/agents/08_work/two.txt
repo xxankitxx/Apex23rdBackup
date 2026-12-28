@@ -1,0 +1,48 @@
+days 101
+base       n818 lost 481 avg -1.23 | points a day vs base +0.00 (+0.00 to +0.00) y1 +0.00 y2 +0.00 odd +0.00 even +0.00
+A4         n670 lost 391 avg -0.90 | points a day vs base +3.97 (-0.79 to +8.49) y1 +2.58 y2 +5.33 odd +0.85 even +7.15
+refused A4 272 lost 166 won 106 avg -3.04
+A7         n747 lost 435 avg -1.04 | points a day vs base +2.21 (-1.14 to +5.39) y1 +3.58 y2 +0.86 odd +2.86 even +1.54
+refused A7 124 lost 80 won 44 avg -3.38
+A10        n780 lost 455 avg -1.09 | points a day vs base +1.50 (-1.29 to +3.90) y1 +4.11 y2 -1.07 odd +2.27 even +0.71
+refused A10 57 lost 39 won 18 avg -4.15
+B0         n444 lost 256 avg -1.00 | points a day vs base +5.54 (-1.59 to +12.35) y1 +8.81 y2 +2.33 odd +6.17 even +4.90
+refused B0 640 lost 393 won 247 avg -2.18
+B5         n435 lost 250 avg -0.90 | points a day vs base +6.06 (-0.90 to +13.24) y1 +10.17 y2 +2.03 odd +5.26 even +6.87
+refused B5 654 lost 401 won 253 avg -2.15
+B10        n428 lost 247 avg -1.07 | points a day vs base +5.40 (-1.93 to +12.49) y1 +8.95 y2 +1.92 odd +6.48 even +4.30
+refused B10 675 lost 413 won 262 avg -2.06
+C5         n834 lost 510 avg -1.33 | points a day vs base -1.07 (-2.74 to +0.54) y1 +1.98 y2 -4.06 odd -0.55 even -1.61
+C10        n824 lost 486 avg -1.22 | points a day vs base +0.00 (-1.48 to +1.23) y1 +1.16 y2 -1.13 odd +0.67 even -0.68
+C15        n820 lost 483 avg -1.26 | points a day vs base -0.27 (-0.73 to +0.09) y1 -0.13 y2 -0.41 odd -0.41 even -0.13
+E60        n812 lost 465 avg -1.11 | points a day vs base +0.98 (-1.57 to +3.56) y1 +4.16 y2 -2.14 odd -0.32 even +2.30
+E80        n795 lost 447 avg -1.10 | points a day vs base +1.24 (-2.66 to +5.22) y1 +4.39 y2 -1.85 odd -1.86 even +4.40
+E100       n778 lost 445 avg -1.32 | points a day vs base -0.24 (-5.95 to +5.54) y1 +6.01 y2 -6.37 odd -0.97 even +0.51
+G8         n863 lost 438 avg -1.14 | points a day vs base +0.23 (-4.65 to +5.07) y1 +1.80 y2 -1.31 odd -3.20 even +3.72
+G10        n849 lost 438 avg -1.14 | points a day vs base +0.32 (-4.32 to +5.01) y1 +1.66 y2 -1.00 odd -1.12 even +1.78
+G12        n834 lost 444 avg -0.95 | points a day vs base +2.07 (-1.93 to +5.75) y1 +3.62 y2 +0.54 odd +3.55 even +0.55
+RND base   n777 lost 428 avg -1.41 | points a day vs base +0.00 (+0.00 to +0.00) y1 +0.00 y2 +0.00 odd +0.00 even +0.00
+RND A4     n735 lost 403 avg -1.38 | points a day vs base +0.82 (-1.63 to +3.14) y1 +1.12 y2 +0.53 odd +1.42 even +0.20
+RND A7     n766 lost 423 avg -1.38 | points a day vs base +0.37 (-0.37 to +1.19) y1 +0.12 y2 +0.61 odd +0.41 even +0.33
+RND A10    n772 lost 428 avg -1.46 | points a day vs base -0.30 (-0.55 to -0.08) y1 -0.45 y2 -0.17 odd -0.31 even -0.29
+RND B0     n403 lost 231 avg -1.89 | points a day vs base +3.33 (-2.84 to +9.16) y1 +11.48 y2 -4.66 odd -0.51 even +7.25
+refused RND B0 468 lost 251 won 217 avg -1.18
+RND B5     n393 lost 228 avg -1.99 | points a day vs base +3.13 (-3.03 to +9.02) y1 +11.51 y2 -5.09 odd -0.53 even +6.86
+refused RND B5 480 lost 254 won 226 avg -1.10
+RND B10    n378 lost 219 avg -1.83 | points a day vs base +4.01 (-1.91 to +10.08) y1 +12.30 y2 -4.13 odd +0.58 even +7.50
+refused RND B10 499 lost 267 won 232 avg -1.31
+RND C5     n913 lost 560 avg -1.03 | points a day vs base +1.54 (-5.71 to +8.35) y1 +9.09 y2 -5.87 odd -1.20 even +4.34
+RND C10    n875 lost 533 avg -1.03 | points a day vs base +1.93 (-4.83 to +8.27) y1 +6.99 y2 -3.03 odd +3.23 even +0.61
+RND C15    n854 lost 519 avg -1.05 | points a day vs base +1.98 (-3.78 to +7.78) y1 +6.97 y2 -2.91 odd +2.36 even +1.60
+RND E60    n767 lost 413 avg -1.13 | points a day vs base +2.26 (-0.79 to +5.46) y1 +3.44 y2 +1.11 odd +1.07 even +3.48
+RND E80    n750 lost 408 avg -1.23 | points a day vs base +1.69 (-2.04 to +5.49) y1 +4.43 y2 -0.99 odd +1.02 even +2.38
+RND E100   n740 lost 402 avg -1.38 | points a day vs base +0.75 (-2.94 to +4.51) y1 +2.91 y2 -1.36 odd +0.61 even +0.91
+RND G8     n825 lost 377 avg -1.42 | points a day vs base -0.75 (-4.82 to +3.23) y1 +1.12 y2 -2.59 odd -0.69 even -0.82
+RND G10    n802 lost 400 avg -1.65 | points a day vs base -2.27 (-5.76 to +0.96) y1 -0.33 y2 -4.16 odd -3.06 even -1.45
+RND G12    n792 lost 404 avg -1.52 | points a day vs base -1.02 (-3.75 to +1.70) y1 -0.61 y2 -1.43 odd -0.92 even -1.13
+refused RND A4 53 lost 30 won 23 avg -0.51
+refused RND A7 12 lost 5 won 7 avg -2.54
+refused RND A10 5 lost 0 won 5 avg +6.15
+A4 refused minus base [-3.69 -1.86  0.05] y1 -2.1 y2 -4.25
+A7 refused minus base [-4.97 -2.24  0.54] y1 -2.83 y2 -4.15
+[waited 237 s, ran 110 s, 45 MB]

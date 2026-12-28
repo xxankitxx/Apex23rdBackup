@@ -8,7 +8,7 @@ from collections import deque
 
 from .. import config
 from . import paper, summit
-from .conductor import AdaptiveConductor
+from .conductor import AdaptiveConductor, exit_fill
 
 
 class SpotClock:
@@ -195,7 +195,7 @@ class ManagedSummit(AdaptiveConductor):
                 try:
                     result = markout(ctx, key, reading, t+seconds)
                 except Exception as exc:
-                    result = dict(issue=type(exc).__name__)
+                    result = dict(issue=type(exc).__name__, due=t+seconds, measured_at=now, post_horizon=False)
                 self._log(ctx, "entry_review", book=book, key=key, trigger=t, seconds=seconds, **result)
             self._entry_review = waiting
         cash = cb.capital
@@ -218,7 +218,13 @@ class ManagedSummit(AdaptiveConductor):
             return refused
         reading = self._entry_record(m, pe, cb.capital, ctx, "blocked upstream" if refused else "eligible")
         if not refused and reading["veto"]:
-            self._log(ctx, "entry_declined", book=m["book"], key=pe["key"], trigger=pe["t"], why=reading["why"])
+            # A trigger can be checked again by a handover. Reuse its original
+            # reading and record its veto only once. The refusal still applies.
+            token = (m["book"], pe["key"], pe["t"])
+            declined = self.__dict__.setdefault("_reported_declines", set())
+            if token not in declined:
+                declined.add(token)
+                self._log(ctx, "entry_declined", book=m["book"], key=pe["key"], trigger=pe["t"], why=reading["why"])
             return "Summit entry: " + reading["why"]
         return refused
 
@@ -256,9 +262,12 @@ class ManagedSummit(AdaptiveConductor):
             return self._record(cb, ctx, closed)
 
     def _record(self, cb, ctx, trade):
+        # 23 Dec (docs/187): this row had no rule and none of the account's own fill figures, so a plan or pressure
+        # exit could not be re-priced from the journal. From config.PAIR_FROM it carries them (a day before: unchanged).
+        more = dict(rule=trade.get("rule"), **exit_fill(self.day, trade)) if config.pair_on(self.day) else {}
         self._log(ctx, "exit", book=trade["src"], key=trade["key"], exit=trade["exit"],
                   reason=trade["reason"], pnl_rs=trade["pnl_rs"], ret_pct=trade["ret_pct"],
-                  capital=cb.capital, plan=trade.get("exit_plan"))
+                  capital=cb.capital, plan=trade.get("exit_plan"), **more)
         self.reason = f"flat after {trade['src']} {trade['reason']}"
         return ("exit", trade)
 

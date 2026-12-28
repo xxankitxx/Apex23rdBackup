@@ -1,0 +1,2654 @@
+diff --git a/apex/breadth_live.py b/apex/breadth_live.py
+--- a/apex/breadth_live.py
++++ b/apex/breadth_live.py
+@@ -71,10 +71,18 @@
+         self.latest = {}
+         self.status = "Starting candle feed"
+         self.serial = time.time_ns()
++        self.last_seen = {}
++        self.stats = dict(accepted=0, stale=0, bad=0, duplicate=0, gaps=0)
++        self.sums = {}
++        self.attempts = 0
+ 
+     def reset(self, message):
+         with self.lock:
+             self.latest.clear()
++            if message.startswith("Connecting"):
++                self.attempts += 1
++            # Historical marks are diagnostics only after a disconnect.
++            self.sums.clear()
+             self.status = message
+             self.generation += 1
+             return self.generation
+@@ -92,24 +100,39 @@
+             dt = dt.astimezone(config.IST)
+             t = dt.timestamp()
+             price, volume = float(close), float(vol)
++            if not 0 <= now-t <= MAX_AGE:
++                self.stats["stale"] += 1
++                return False
+             if (dt.date().isoformat() != self.day or not 0 <= now - t <= MAX_AGE
+                     or not (9 * 60 + 15 <= dt.hour * 60 + dt.minute < 15 * 60 + 30)
+                     or not math.isfinite(price) or price <= 0 or not math.isfinite(volume) or volume <= 0):
++                self.stats["bad"] += 1
+                 return False
+         except (ValueError, TypeError, AttributeError, OverflowError):
+             return False
+         with self.lock:
+             if generation != self.generation or (sym in self.latest and self.latest[sym][0] >= t):
+-                return False
+-            self.latest[sym] = (t, price)
++                self.stats["duplicate"] += 1
++                return False
++            last = self.latest.get(sym)
++            if last and t-last[0]>5:
++                self.stats["gaps"] += 1
++            start, cash, size = self.sums.get(sym,(t,0.,0.))
++            self.sums[sym] = (start, cash+volume*price, size+volume)
++            self.stats["accepted"] += 1
++            self.latest[sym] = self.last_seen[sym] = (t, price)
+             self.status = "Streaming"
+         return True
+ 
+     def snapshot(self, now):
+         with self.lock:
+             rows, generation, status = self.latest.copy(), self.generation, self.status
+-        return dict(day=self.day, made=now, asof=ASOF, verified=VERIFIED, status=status,
+-                    stream=f"{self.serial}-{generation}", resolved=len(self.rooms),
++            summary, attempts, sums = self.stats.copy(), self.attempts, self.sums.copy()
++            history = {sym:v[0] for sym,v in self.last_seen.items()}
++        av = {sym:[start,round(cash/size,4),size] for sym,(start,cash,size) in sums.items() if size>0}
++        return dict(day=self.day, made=now, asof=ASOF, verified=VERIFIED, status=status,
++                    stream=f"{self.serial}-{generation}", resolved=len(self.rooms),
++                    stats=summary, attempts=attempts, last_seen=history, av=av,
+                     stocks=[[sym, w, g, *rows.get(sym, (None, None))] for sym, (w, g) in self.weights.items()])
+ 
+ 
+@@ -187,8 +210,9 @@
+     if not master or not all(auth.values()):
+         return None
+     header = json.dumps(dict(day=day, auth=auth, bytes=len(master))).encode() + b"\n"
+-    # Under contention the UI can wait. Keep the market feed's priority intact.
+-    flags = getattr(subprocess, "IDLE_PRIORITY_CLASS", 0) | getattr(subprocess, "CREATE_NO_WINDOW", 0)
++    # Idle was starved for tens of seconds. Keep this process below the
++    # trading services, without starving its I/O behind every normal thread.
++    flags = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+     proc = subprocess.Popen([sys.executable, "-B", "-m", "apex.breadth_live"],
+                             stdin=subprocess.PIPE, creationflags=flags, cwd=config.ROOT)
+ 
+@@ -251,10 +275,13 @@
+     out.parent.mkdir(exist_ok=True)
+     table = helper = current = None
+     due = 0.
++    last_status, sampled_at, last_logged, failures, peak_gap = None, None, 0., 0, 0.
+     try:
+         while parent_open(pipe) and config.now_ist().date().isoformat() == basket.day:
+             if rooms and not reader.is_alive():
+-                raise RuntimeError("Candle reader exited")
++                # Keep option/future anchors alive when the independent client dies.
++                basket.reset("Candle reader stopped")
++                rooms = {}
+             # One read per observer publication. Target a fixed phase of the
+             # wall clock so file writes cannot accumulate into skipped seconds.
+             tick = time.time()
+@@ -273,13 +300,26 @@
+                     due = time.monotonic()+10
+             try:
+                 payload = basket.snapshot(time.time())
+-                payload["anchors"] = current
+-                data = json.dumps(payload, separators=(",", ":"), allow_nan=False)
+-                fsutil.write_text(str(out), data, budget_s=.05, must=False, tmp=f"{out}.{os.getpid()}.tmp")
+-            except (ValueError, OSError):
+-                pass  # an old file expires independently in the browser
+-            wake = int(tick) + 1.8
+-            stop.wait(max(.05, min(1.8, wake-time.time())))
++                if sampled_at is not None:
++                    peak_gap=max(peak_gap,tick-sampled_at)
++                sampled_at=tick
++                payload.update(anchors=current, write_failures=failures, max_gap=round(peak_gap,2))
++                if last_status != payload["status"] or tick-last_logged >= 60:
++                    try:
++                        with (Path(config.LOG_DIR)/"observer.log").open("a",encoding="utf-8") as log:
++                            log.write(json.dumps(dict(at=round(tick,2),status=payload["status"], attempts=payload["attempts"],
++                                                     stats=payload["stats"], populated=len(payload["av"]), writes_failed=failures,
++                                                     max_gap=round(peak_gap,2)))+"\n")
++                    except OSError:
++                        pass
++                    last_status, last_logged=payload["status"],tick
++                data = json.dumps(payload, separators=(",", ":"), allow_nan=False)
++                if fsutil.write_text(str(out), data, budget_s=.05, must=False, tmp=f"{out}.{os.getpid()}.tmp") is False:
++                    failures+=1
++            except (ValueError, OSError):
++                failures+=1
++            wake = int(tick) + 1.30
++            stop.wait(max(.02, min(1.30, wake-time.time())))
+     finally:
+         stop.set()
+         if table is not None:
+diff --git a/apex/config.py b/apex/config.py
+--- a/apex/config.py
++++ b/apex/config.py
+@@ -126,6 +126,14 @@
+ CAS_V2_FROM = date(2026, 12, 7)
+ MARKET_CLOSE = (15, 45)
+ EXPIRY_CLOSE = (15, 30)    # an index contract on its own expiry day stops here (was MARKET_CLOSE before 7 Dec)
++# Real daytime observations and reserved F&O storage have different lengths.
++def _session_minutes(end):
++    return (end[0]-MARKET_OPEN[0])*60 + end[1]-MARKET_OPEN[1]
++
++
++CONTINUOUS_MINUTES = _session_minutes(EXPIRY_CLOSE)
++FO_BAR_CAPACITY = _session_minutes(MARKET_CLOSE)
++
+ SUPPRESS_UNTIL = (9, 25)   # overnight repricing: synchrony meaningless (G1)
+ # 7 Nov 2026 (owner): back to the production clock. The 19 Oct Closing Auction Session test (entries
+ # to 15:29, flatten 15:35) is over; set (15, 29) / (15, 35) and CAS_TEST = True to run it again.
+diff --git a/apex/dashboard_anchors.py b/apex/dashboard_anchors.py
+--- a/apex/dashboard_anchors.py
++++ b/apex/dashboard_anchors.py
+@@ -162,7 +162,8 @@
+ 
+ 
+ class Anchors:
+-    def __init__(self, day, paper=None, learning=None):
++    def __init__(self, day, paper=None, learning=None, *, persist=True):
++        self.persist = persist
+         self.day = day
+         self.prev = prior_day(day)
+         self.older = prior_day(self.prev)
+@@ -187,8 +188,8 @@
+                 self.futures[prior] = pair(saved["future"])
+                 self.methods[prior] = "snapshot"
+             else:
+-                hist = minutes(self.paper / ("avwap_"+prior+".jsonl"),375)
+-                value = average(hist,0,375)
++                hist = minutes(self.paper / ("avwap_"+prior+".jsonl"),config.CONTINUOUS_MINUTES)
++                value = average(hist,0,config.CONTINUOUS_MINUTES)
+                 if value:
+                     self.futures[prior] = value
+                     self.methods[prior] = "1m HLC3 to 15:30"
+@@ -198,12 +199,12 @@
+ 
+     def view(self, now, active, far, future, expiry, future_exp):
+         end = int((now-self.open)//60)
+-        if end < 0 or end > 390:
++        if end < 0 or end > config.FO_BAR_CAPACITY:
+             return None
+         a,b = self.prev,self.older
+         if future_exp != self.month:
+             future = None
+-        if self.end != end and 0 < end <= 390:
++        if self.end != end and 0 < end <= config.FO_BAR_CAPACITY:
+             bars = minutes(self.paper / ("avwap_"+self.day+".jsonl"),end)
+             self.pivots = swings(bars,end)
+             if end-1 in bars:
+@@ -223,7 +224,7 @@
+         # single-front-week nightly summary. Never replace a missing leg with zero.
+         close_h, close_m = config.session_clock(datetime.fromtimestamp(now,config.IST))["close"]
+         left = self.open + ((close_h-9)*60 + close_m-15)*60 - now
+-        if 0 < left <= 35 and now-self.last_save>=5:
++        if self.persist and 0 < left <= 35 and now-self.last_save>=5:
+             path = self.folder / ("observer_close_"+self.day+".json")
+             saved = read(path)
+             if saved.get("day")!=self.day:
+@@ -237,6 +238,60 @@
+         return dict(day=self.day, made=now, previous=a, second=b, expiry=expiry,
+                     future=future_lines, options=options)
+ 
++    def market_context(self, snap, stable, now, expiry):
++        """One previously copied table. Leave stale or torn rows unrepresented."""
++        from math import isfinite
++        markets, depth, interest, terms = {}, {}, {}, {}
++        for it in self.items:
++            i,k,kind = it["id"],it["key"],it["kind"]
++            if not stable[i] or kind not in ("spot","fut","sfut","opt","eq"):
++                continue
++            r=snap[i]
++            received=int(r["recv_ns"])/1e9
++            px,stamp=float(r["ltp"]),float(r["ltt"])
++            if not (now>=received>=now-5 and isfinite(px) and px>0 and stamp>=self.open and 0<=now-stamp<=5):
++                continue
++            if kind=="opt":
++                if not k.startswith("NIFTY|OPT|"):
++                    continue
++                oi=float(r["oi"])
++                if isfinite(oi) and oi>0 and int(oi)==oi:
++                    interest.setdefault(it["expiry"],{})[str(int(it["strike"]))+"|"+it["rr"]]=[int(oi),stamp]
++                name=str(int(it["strike"]))+"|"+it["rr"]
++                bid,ask=float(r["bid"]),float(r["ask"])
++                if 0<bid<=ask and isfinite(ask) and now-received<=3:
++                    terms.setdefault(it["expiry"],{})[name]=[bid,ask,received]
++                if it["expiry"]!=expiry:
++                    continue
++            else:
++                name=k
++                markets[name]=[px,stamp]
++            ds=int(r["depth_ns"])/1e9
++            if not 0 <= now-ds <= 3:
++                continue
++            bid,ask,ttq=float(r["bid"]),float(r["ask"]),float(r["ttq"])
++            if not (0<bid<=ask and all(map(isfinite,(bid,ask,ttq))) and ttq>=0):
++                continue
++            def ladder(p,q,n,side):
++                rows=[]
++                for price,qty,orders in zip(r[p],r[q],r[n]):
++                    if not all(isfinite(v) for v in (price,qty,orders)) or price<=0 or qty<=0 or orders<0:
++                        break
++                    if int(qty)!=qty or int(orders)!=orders or (rows and side*(price-rows[-1][0])<=0):
++                        break
++                    rows.append([float(price),int(qty),int(orders)])
++                return rows
++            buys,sells=ladder("bpx","bq","bo",-1),ladder("apx","aq","ao",1)
++            if not buys or not sells or abs(buys[0][0]-bid)>.011 or abs(sells[0][0]-ask)>.011:
++                continue
++            for book,col in ((buys,"bqty"),(sells,"aqty")):
++                limit=float(r[col])
++                book[0][1]=min(book[0][1],int(limit)) if isfinite(limit) and limit>=1 else 0
++            if not buys[0][1] or not sells[0][1]:
++                continue
++            depth[name]=dict(stamp=ds,received=received,volume=ttq,bids=buys,asks=sells)
++        return dict(markets=markets,depth=depth,oi=interest,monthly=self.month,terms=terms)
++
+     def sample(self, table):
+         v = int(table.c("reg_version"))
+         if v!=self.version:
+@@ -274,4 +329,9 @@
+             result.update(marks=marks, generation=generation)
+             result["swings"] = self.swings.update(now-self.open,obs[3],generation,samples,
+                                                   self.closes[self.prev])
++            result["common"] = self.swings.common(int((now-self.open)//60),result["future"]["pivots"])
++            try:
++                result["context"] = self.market_context(snap,stable,now,obs[3])
++            except (IndexError,TypeError,ValueError,KeyError,OverflowError):
++                result["context"] = None
+         return result
+diff --git a/apex/engine/avwap.py b/apex/engine/avwap.py
+--- a/apex/engine/avwap.py
++++ b/apex/engine/avwap.py
+@@ -33,7 +33,7 @@
+ 
+ LOOK = 5                    # sessions before today
+ BAND = 40.0                 # points
+-NBAR = 390                  # capacity through 15:45, without extending the session
++from ..config import FO_BAR_CAPACITY as NBAR
+ STALE_DAYS = 5              # the newest earlier session may be this many calendar days back (a long weekend is 4)
+ BARS_PATH = os.path.join(config.LEARN_DIR, "avwap_bars.json")
+ REC_PATH = os.path.join(config.LEARN_DIR, "avwap.json")
+diff --git a/apex/engine/conductor.py b/apex/engine/conductor.py
+--- a/apex/engine/conductor.py
++++ b/apex/engine/conductor.py
+@@ -424,6 +424,13 @@
+                "event": event}
+         row.update(kw)
+         self.events += 1
++        # Presentation counters since startup. Count actual policy events, not feature flags.
++        if event in ("entry_model", "entry_declined", "opposing_turn", "management", "pressure_unfilled"):
++            counters = self.__dict__.setdefault("_ui_activity", {})
++            label = ("plan_owned" if kw.get("plan") in ("premium","structure") else "source_owned") if event=="management" else event
++            counters[label] = counters.get(label, 0) + 1
++            if event=="entry_model" and (kw.get("reading") or {}).get("action") in ("fallback","error"):
++                counters["fallback"] = counters.get("fallback",0) + 1
+         if event in self.NOT_TAKEN:
+             self._note_refused(row)
+         if event not in ("flat", "summit"):      # 16 Dec: "summit" is the check's own record, not an event to show
+diff --git a/apex/engine/guard.py b/apex/engine/guard.py
+--- a/apex/engine/guard.py
++++ b/apex/engine/guard.py
+@@ -115,7 +115,15 @@
+         return (not self.on) or (self.fresh_since is not None and not self.bad_print)
+ 
+     def view(self, now_s):
+-        return {"on": self.on, "why": self.reason if self.on else "", "settling_s": round(self.settling(now_s), 1),
++        # Presentation only. Preserve the blackout guard, counters and all risk rules.
++        opening = None
++        if self.gaps:
++            start, end, reason = self.gaps[0]
++            seconds = (start+19800) % 86400 - config.mins(config.MARKET_OPEN)*60
++            if 0 <= seconds < 1 and reason.startswith("feed stale: futures quote") and end-start <= RESUME_S+3:
++                opening = round(end-start,1)
++        return {"opening_pause_s": opening, "outages_today": len(self.gaps)-int(opening is not None),
++                "on": self.on, "why": self.reason if self.on else "", "settling_s": round(self.settling(now_s), 1),
+                 "exits_ok": self.exits_ok(),
+                 "for_s": round(now_s - self.since, 1) if (self.on and self.since) else 0.0,
+                 "resume_in": (round(max(0.0, RESUME_S - (now_s - self.fresh_since)), 1)
+diff --git a/apex/engine/indicators.py b/apex/engine/indicators.py
+--- a/apex/engine/indicators.py
++++ b/apex/engine/indicators.py
+@@ -22,7 +22,7 @@
+ import numpy as np
+ import pandas as pd
+ 
+-NB = 375
++from ..config import CONTINUOUS_MINUTES as NB
+ WARM_DAYS = 2                 # earlier sessions put in front of today's bars so the long averages are warm at 09:15
+ NEAR, WIDE = 175.0, 525.0     # option strikes "around the money", in points from the future
+ 
+diff --git a/apex/engine/indpanel.py b/apex/engine/indpanel.py
+--- a/apex/engine/indpanel.py
++++ b/apex/engine/indpanel.py
+@@ -119,7 +119,12 @@
+         if r["lo"] < net <= r["hi"]:
+             crec = dict(lo=r["lo"], hi=r["hi"], call=dict(n=r["call"].get("n"), w10=r["call"].get("w10")),
+                         put=dict(n=r["put"].get("n"), w10=r["put"].get("w10")))
+-    return dict(ok=True, day=str(day), t=hhmm(nb - 1), nb=int(nb), made=time.time(), phase=_phase_view(T, R, rec),
++    try:
++        phase = _phase_view(T, R, rec)
++        status = "ready" if phase is not None else "insufficient_inputs"
++    except Exception as exc:
++        phase, status = None, "calculation_failed_" + type(exc).__name__
++    return dict(ok=True, day=str(day), t=hhmm(nb - 1), nb=int(nb), made=time.time(), phase=phase, phase_status=status,
+                 count=dict(bull=sum(1 for v in cur if v == 1), bear=sum(1 for v in cur if v == -1),
+                            side=sum(1 for v in cur if v == 0), off=sum(1 for v in cur if v is None), n=len(cur), net=net, rec=crec),
+                 cats=cats, hist=dict(bull=[int(x) for x in bull], bear=[int(x) for x in bear], side=[int(x) for x in side]),
+@@ -138,10 +143,7 @@
+ 
+ def _phase_view(T, R, rec):
+     """the phase the market stands in and the five scores (apex/engine/phases.py), each with its counted record."""
+-    try:
+-        P = PH.compute(T, R)
+-    except Exception:
+-        return None
++    P = PH.compute(T, R)
+     d0 = T.d0
+     ph, pdir = P["phase"][d0:], P["pdir"][d0:]
+     if not len(ph) or ph[-1] != ph[-1]:
+diff --git a/apex/engine/premium_plan.py b/apex/engine/premium_plan.py
+--- a/apex/engine/premium_plan.py
++++ b/apex/engine/premium_plan.py
+@@ -38,14 +38,22 @@
+     w=ctx.get('weather_trig') or ctx.get('weather') or {}
+     e=finite(entry if entry is not None else (opt.get('entry') or opt.get('ask') or opt.get('ltp')))
+     bid=finite(opt.get('bid'))
+-    def feature(k):
+-        return finite(opt[k] if opt.get(k) is not None else w.get(k))
+-    d,g,th,v=(feature(k) for k in ('delta','gamma','theta_min','vega'))
+-    missing=[k for k,val in zip(('entry','bid','delta','gamma','theta_min','vega'),(e,bid,d,g,th,v)) if val is None]
++    # Read only this exact instrument. A weather summary can describe another strike.
++    matched = (ctx.get("entry_greeks") or {}).get(opt["id"]) if opt.get("id") is not None else None
++    matched = matched if isinstance(matched, dict) else {}
++    def feature(k):
++        return finite(opt[k] if opt.get(k) is not None else matched.get(k))
++    d,g,th,v=(feature(k) for k in ('delta','gamma','theta_min','vega'))
++    if v is not None and v <= 0:
++        v=None
++    missing=[k for k,val in zip(('entry','bid','delta','gamma','theta_min','vega'),(e,bid,d,g,th,v)) if val is None]
++    # greeks.theta_min is day theta divided by the trading session. The
++    # scenario uses calendar minutes, like the Summit entry estimates.
++    elapsed_theta = th*375/1440 if th is not None else None
+     horizon=15.0
+     targets={}
+     for target in (10,20,30):
+-        targets[str(target)]={str(iv):required_move(e,bid,d,g,th,v,target,horizon,iv) for iv in (-1.0,0.0,1.0)}
++        targets[str(target)]={str(iv):required_move(e,bid,d,g,elapsed_theta,v,target,horizon,iv) for iv in (-1.0,0.0,1.0)}
+     room=finite(w.get('swing_ahead'))
+     room=room if room is not None and room>0 else None
+     req=targets['20']['0.0']
+@@ -55,7 +63,7 @@
+         adverse=targets['20']['-1.0']
+         commentary=(f'At the paid premium, +20% in {horizon:.0f} minutes needs approximately {req:.1f} favourable '
+                     f'underlying points at unchanged IV, or {adverse:.1f} points if IV falls one percentage point. '
+-                    'This includes current bid friction and local delta, gamma, theta and vega; it is a scenario, not a forecast. ')
++                    'This scenario includes bid friction and local delta, gamma, elapsed theta and vega before fees. ')
+         if room is not None:
+             commentary+=f'The recorded swing ahead is {room:.1f} points away; '
+             commentary+=('the target needs a break beyond it. ' if req>room else 'the local target fits inside that distance, but reaching it is uncertain. ')
+@@ -66,7 +74,7 @@
+         if state:commentary+=f'The straddle state is {state}. '
+         if breadth is not None:commentary+=f'Trade-aligned heavyweight breadth is {100*breadth:.0f}%. '
+         commentary+='Continuation needs fresh directional support and premium response; the strategy still exits under its configured rules. Calibrated target probabilities are unavailable.'
+-    return dict(version=1,horizon_min=horizon,probability_status='unavailable',
++    return dict(version=2,theta_clock="calendar",horizon_min=horizon,probability_status='unavailable',
+                 model='local_delta_gamma_theta_vega_scenario',missing=missing,
+                 required_underlying_points=targets,swing_ahead_points=room,
+                 break_required_for_20=(req>room if req is not None and room is not None else None),
+diff --git a/apex/engine/sidewatch_samples.py b/apex/engine/sidewatch_samples.py
+--- a/apex/engine/sidewatch_samples.py
++++ b/apex/engine/sidewatch_samples.py
+@@ -75,8 +75,13 @@
+                 continue
+             move = float(hi[k] - min(lo[k+1:k+3]) if title == "high" else max(hi[k+1:k+3]) - lo[k])
+             score = (margin + move) / scale * (1 + min(2., vol[k] / base) / 4) / (1 + (n - k - 3) / 15)
+-            if score > rank:
+-                best, rank = k, score
++            previous=values[max(0,k-12):k-2]
++            broke=bool(len(previous) and (values[k]>previous).all())
++            score *= 1.25 if broke else 1.0
++            if score > rank:
++                best, rank = k, score
++                extra = dict(rank=round(float(rank),3), broke=broke, prominence=round(margin,2),
++                             departure=round(move,2))
+         if best is None:
+             continue
+         t = start + best * 60
+@@ -84,7 +89,7 @@
+         turnover = D.avg[end-1, j] * q[-1] - D.avg[t-1, j] * q0
+         if turnover > 0 and q[-1] > q0:
+             out.append(dict(kind=title, t=_clock(t), known=_clock(t + 180),
+-                            line=round(float(turnover / (q[-1] - q0)), 2)))
++                            line=round(float(turnover / (q[-1] - q0)), 2), **extra))
+     return out
+ 
+ 
+diff --git a/apex/engine/summit_entry.py b/apex/engine/summit_entry.py
+--- a/apex/engine/summit_entry.py
++++ b/apex/engine/summit_entry.py
+@@ -17,7 +17,7 @@
+ HISTORY = 90 * 60
+ MIN_PATHS = 6
+ TARGET = .03
+-VERSION = "entry-v1.1"
++VERSION = "entry-v1.2"
+ 
+ 
+ def finite(x):
+diff --git a/apex/engine/summit_net.py b/apex/engine/summit_net.py
+--- a/apex/engine/summit_net.py
++++ b/apex/engine/summit_net.py
+@@ -83,3 +83,41 @@
+                     balance=round(entry["start"] + net, 2))
+     except (KeyError, TypeError, ValueError, AttributeError, IndexError, ArithmeticError):
+         return dict(entry, missing="invalid exit inputs")
++
++
++def dashboard_totals(book):
++    """Display-only closed paper fills after charges and separately priced depth.
++    Compute once per changed account. A missing depth leg never enters the cash ledger.
++    """
++    trades = book.trades
++    if not trades:
++        return None
++    key = (len(trades), id(trades[-1]), book.capital)
++    cached = getattr(book, "_display_costs", None)
++    if cached and cached[0] == key:
++        return cached[1]
++    priced, paper = [], []
++    for trade in trades:
++        if trade.get("adjustment"):
++            continue
++        costed = trade.get("depth_net_estimate")
++        if finite(costed):
++            priced.append(costed)
++        q = trade.get("qty")
++        buy_px, sell_px = trade.get("entry"), trade.get("exit")
++        if not all(finite(x) and x > 0 for x in (q,buy_px,sell_px)) or int(q) != q:
++            continue
++        paper.append(q * (sell_px-buy_px) - fees(int(q),q*buy_px,True,book.day)
++                     - fees(int(q),q*sell_px,False,book.day))
++    latest = trades[-1]
++    pending = None
++    if (not any(latest.get(k) for k in ("adjustment","late_source_exit","unresolved","stale_exit"))
++            and not finite(latest.get("depth_net_estimate")) and latest.get("depth_buy")
++            and latest.get("exit_trigger_t") and latest.get("t_out")):
++        pending = {k:latest.get(k) for k in ("key","t_in","exit_trigger_t","t_out","qty","depth_buy")}
++    out = dict(pending=pending, paper_net=round(sum(paper),2) if len(paper)==len(trades) else None,
++               paper_count=len(paper), depth_subtotal=round(sum(priced),2) if priced else None,
++               depth_count=len(priced))
++    if hasattr(book, "__dict__"):
++        book._display_costs = (key,out)
++    return out
+diff --git a/apex/engine_main.py b/apex/engine_main.py
+--- a/apex/engine_main.py
++++ b/apex/engine_main.py
+@@ -2516,7 +2516,7 @@
+             alignment = self._safe("conductor alignment", lambda: alignment_mod.view(c, self.books, self.day))
+         parallel = []
+         if config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
+-            from .engine.summit_net import balance
++            from .engine.summit_net import balance, dashboard_totals
+             for name in config.SUMMIT_LIVE_BOOKS:
+                 b = self.books.get(name)
+                 active = b is not None and (name == conductor_mod.BOOK or name in self.shadow_conductors)
+@@ -2529,6 +2529,7 @@
+                                      trades=len(b.trades) if active else None,
+                                      funded_net=round(net_cash-config.START_CAPITAL, 2) if net_cash is not None else None,
+                                      funded_missing=funded.get("missing"), funded_qty=funded.get("qty"),
++                                     accounting=dashboard_totals(b) if active else None,
+                                      depth_priced=priced, depth_net=round(sum(marks), 2) if marks and priced==len(marks) else None,
+                                      holding=bool(active and b.pos), pending=bool(active and b.ctl.get("owner")),
+                                      gross=round(b.capital-config.START_CAPITAL, 2) if active else None))
+@@ -2542,7 +2543,7 @@
+             times = getattr(tape, "times", None)
+             span = max(0, int(ctx["now_s"])-times[0]) if times else 0
+             turn = self.books.get("summit_turn")
+-            health = dict(peers=peer_names, tape=tape is not None,
++            health = dict(peers=peer_names, tape=tape is not None, activity=getattr(c, "_ui_activity", None),
+                           turn_busy=bool(turn and turn.pos),
+                           turn_held_s=max(0, int(ctx["now_s"] - turn.pos["t_in"]))
+                           if turn and turn.pos and turn.pos.get("t_in") and ctx.get("now_s") else None,
+@@ -2926,7 +2927,7 @@
+             g = self.greek.get(i, {})
+             heroes.append({
+                 "id": i, "rr": rr, "strike": k, "ttq": fnum(self.m.ttq[i, self.m.k], 0),
+-                "iv": g.get("iv"), "delta": g.get("delta"), "theta": g.get("theta_min"), "vega": g.get("vega"),
++                "iv": g.get("iv"), "delta": g.get("delta"), "theta": g.get("theta_min"), "vega": g.get("vega"), "gamma": g.get("gamma"),
+                 "sb": fnum(self.m.sb[i, self.m.k], 0), "ss": fnum(self.m.ss[i, self.m.k], 0),
+                 "sbo": fnum(self.m.sbo[i, self.m.k], 0), "sso": fnum(self.m.sso[i, self.m.k], 0),
+                 "cls_b": CLS[int(self.flow.cls_b[i])], "cls_s": CLS[int(self.flow.cls_s[i])],
+@@ -3042,6 +3043,7 @@
+             "entry_window": "%02d:%02d-%02d:%02d" % (config.SUPPRESS_UNTIL + config.last_entry(self.now_dt)),
+             "feed": FEED_STATES.get(int(self.t.c("feed_state")), "?"),
+             "health": self._safe("health", lambda: self._health_published(snap), None),
++            "slice_limit": config.freeze_qty(self.day),
+             "hot_p50": fnum(self.t.c("hot_p50_us"), 1), "hot_p99": fnum(self.t.c("hot_p99_us"), 1),
+             "msgs_s": fnum(self.t.c("msgs_per_s"), 0), "rest_today": int(self.t.c("rest_today")),
+             "reconnects": int(self.t.c("reconnects")), "loop_ms": fnum(self.loop_ms, 1),
+diff --git a/apex/evidence_recorder.py b/apex/evidence_recorder.py
+new file mode 100644
+--- /dev/null
++++ b/apex/evidence_recorder.py
+@@ -0,0 +1,127 @@
++"""Read-only consumer of the engine's public state, owned by the live gateway.
++No broker, shared-memory writer, API polling, event-loop I/O or order interface.
++"""
++import json
++import os
++import time
++import shutil
++import subprocess
++import threading
++from pathlib import Path
++
++from . import config
++from .table import StateBlob
++
++
++class BackupAnchors:
++    """Read one nonblocking table snapshot only when the cash file stalls."""
++    def __init__(self):
++        self.path = Path(config.STATIC_DIR) / "live" / "nifty_breadth.json"
++        self.table = self.helper = None
++        self.next_check = 0.
++
++    def close(self):
++        if self.table is not None:
++            self.table.close()
++        self.table = self.helper = None
++
++    def read(self):
++        now = time.time()
++        if now < self.next_check:
++            return None
++        self.next_check = int(now) + 1.15
++        try:
++            recent = 0 <= now-self.path.stat().st_mtime <= 2.5
++        except OSError:
++            recent = False
++        if recent:
++            self.close()
++            return None
++        from .dashboard_anchors import Anchors
++        from .table import Table
++        day = config.now_ist().date().isoformat()
++        if self.table is None:
++            self.table = Table()
++        if self.helper is None or self.helper.day != day:
++            self.helper = Anchors(day, persist=False)
++        a = self.helper.sample(self.table)
++        if a:
++            return json.dumps(dict(day=day, made=time.time(), anchors=a, status="Cash file unavailable",
++                                   stream="backup", stocks=[]),allow_nan=False,separators=(",",":")).encode()
++        return None
++
++
++class Recorder:
++    def __init__(self, log):
++        self.log = log
++        self.done = threading.Event()
++        self.worker = None
++        self.thread = threading.Thread(target=self.run, name="evidence-publications", daemon=True)
++
++    def start(self):
++        self.thread.start()
++
++    def stop(self):
++        self.done.set()
++        self.thread.join(2)
++        proc = self.worker
++        if proc and proc.poll() is None:
++            proc.terminate()
++            proc.wait(timeout=3)
++        self.thread.join(1)
++
++    def run(self):
++        node = shutil.which("node")
++        if not node:
++            self.log("evidence", "Node unavailable. No session journal")
++            return
++        directory = Path(config.DATA_DIR) / "evidence"
++        directory.mkdir(parents=True, exist_ok=True)
++        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
++        while not self.done.is_set():
++            reader = proc = None
++            backup = BackupAnchors()
++            try:
++                # A separate reader sequence keeps browser notifications untouched.
++                reader = StateBlob()
++                with (directory / "worker.log").open("ab") as log:
++                    proc = subprocess.Popen(
++                        [node, "--max-old-space-size=96", str(Path(__file__).with_name("session_evidence.cjs")),
++                         str(directory), str(Path(config.STATIC_DIR) / "live")],
++                        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log, creationflags=flags,
++                        env={k:os.environ[k] for k in ("SystemRoot","WINDIR","TEMP","TMP","PATH") if k in os.environ})
++                    self.worker = proc
++                    self.log("evidence", "Session observer started")
++                    while not self.done.wait(.20) and proc.poll() is None:
++                        sequence, data = reader.read()
++                        if data:
++                            try:
++                                extra = backup.read()
++                            except Exception as error:
++                                self.log("evidence-backup", type(error).__name__)
++                                backup.next_check = time.time()+30
++                                extra = None
++                            if extra:
++                                proc.stdin.write(b"anchors\t" + extra + b"\n")
++                            proc.stdin.write(str(sequence).encode("ascii") + b"\t" + data + b"\n")
++                            proc.stdin.flush()
++            except Exception as exc:
++                self.log("evidence", type(exc).__name__)
++            finally:
++                backup.close()
++                if reader is not None:
++                    reader.close()
++                if proc is not None:
++                    try:
++                        proc.stdin.close()
++                    except OSError:
++                        pass
++                    try:
++                        proc.wait(timeout=1)
++                    except subprocess.TimeoutExpired:
++                        proc.terminate()
++                        proc.wait(timeout=2)
++                self.worker = None
++            if not self.done.is_set():
++                self.log("evidence", "Session observer interrupted. Retrying in 30s")
++                self.done.wait(30)
+diff --git a/apex/feed_breeze.py b/apex/feed_breeze.py
+--- a/apex/feed_breeze.py
++++ b/apex/feed_breeze.py
+@@ -594,6 +594,8 @@
+                 drop_stream(self.breeze)         # never reuse a half-dead client
+                 connect_stream(self.breeze)      # real error text, 15 s wait (SDK: 3 s, one-liner)
+                 self.subscribed.clear()
++                self._depth_center = None
++                self._dashboard_depths = set()
+                 if self.subscribe_all():
+                     self.t.set("feed_state", 2)
+                     if t_down is not None:
+@@ -774,6 +776,62 @@
+         finally:
+             self.shutdown()
+ 
++    def follow_dashboard_depth(self, atm):
++        """Promote existing quotes for the requested eight contracts only.
++        Outside the packet callback. Do not change strike selection, orders, or
++        the regular 30 second band policy, and never tear down an active depth.
++        """
++        if getattr(self, "_depth_center", None) == atm:
++            return
++        if time.monotonic() < getattr(self, "_depth_next", 0.):
++            return
++        self._depth_next = time.monotonic() + 2
++        # An existing quote and its depth share the numeric registry id. Keep
++        # the optional subscriptions separate, without changing the registry,
++        # waking the engine's reindexer or delaying the normal re-centre.
++        if (int(self.t.c("rec_state")) != 1 or int(self.t.c("rec_backlog")) > 0
++                or int(self.t.c("rec_dropped")) > 0 or int(self.t.c("packet_errors")) > 0):
++            self._depth_next = time.monotonic() + 10
++            return
++        extras = getattr(self, "_dashboard_depths", set())
++        missing = set()
++        complete = True
++        for right, rr, direction in (("call","CE",-1), ("put","PE",1)):
++            for j in (-1,0,1,2):
++                k = int(atm + direction*j*config.STRIKE_STEP)
++                key = f"NIFTY|OPT|{self.w0}|{k}|{rr}"
++                idx = self.reg.by_key.get(key)
++                if idx is None:
++                    complete = False
++                    continue
++                row = self.reg.items[idx]
++                if row.get("depth_token"):
++                    continue
++                quote, depth = self.token("NFO", "NIFTY", "options", config.ws_expiry(self.w0),
++                                          str(k), right, True)
++                if (not depth or not quote or quote != row.get("token") or depth==quote
++                        or depth.split("!")[-1] != quote.split("!")[-1]
++                        or self.reg.by_token["fo"].get(depth.split("!")[-1]) != idx):
++                    complete = False
++                    continue
++                if depth not in self.subscribed:
++                    missing.add(depth)
++        if missing:
++            # Never unsubscribe primary data. At most eight optional additions
++            # per connection, excluding ones subsequently taken into the band.
++            extras = extras.difference(it.get("depth_token") for it in self.reg.items)
++            if len(extras | missing)>8:
++                self._depth_next = time.monotonic() + 30
++                return
++            answer = self.breeze.subscribe_feeds(stock_token=sorted(missing))
++            if not isinstance(answer, dict) or answer.get("Error") or answer.get("error"):
++                self._depth_next = time.monotonic() + 30
++                return
++            self.subscribed.update(missing)
++            self._dashboard_depths = extras | missing
++        if complete:
++            self._depth_center = atm
++
+     def maybe_recenter(self):
+         # 7 Nov (review 4.3): runs on the main thread and changes reg.by_token while the read loop reads it. Safe
+         # under the GIL (a new token can miss one packet); do not widen feed.lock to cover it. Live, the table's
+@@ -796,6 +854,12 @@
+             self._recenter_since = None
+             return
+         atm = round(spot / config.STRIKE_STEP) * config.STRIKE_STEP
++        if abs(atm-self.band_center) < config.WEEKLY_BAND * config.STRIKE_STEP:
++            try:
++                self.follow_dashboard_depth(atm)
++            except Exception as exc:
++                self._depth_next = time.monotonic() + 30
++                log(f"Dashboard depth coverage incomplete ({type(exc).__name__})")
+         if abs(atm - self.band_center) < config.RECENTER_STRIKES * config.STRIKE_STEP:
+             self._recenter_since = None
+             return
+diff --git a/apex/forecast_lab/core.py b/apex/forecast_lab/core.py
+--- a/apex/forecast_lab/core.py
++++ b/apex/forecast_lab/core.py
+@@ -870,6 +870,11 @@
+                     continue                                              # a gap: censored, nothing learned
+                 y = Fh - o["F"]
+                 s = o["sig"][j]
++                # Censor invalid observations before any coefficient or score mutates.
++                if not (np.isfinite(s) and s > 0 and np.isfinite(y) and np.isfinite(o["x"]).all()
++                        and np.isfinite(o["m"][:,j]).all()
++                        and np.isfinite([o["lo80"][j], o["hi80"][j]]).all()):
++                    continue
+                 # learn: expert coefficients on the standardised move, expert weights on CRPS, variance scale, band
+                 z = float(np.clip(y / s, -4.0, 4.0))
+                 w_ov = OVERLAP[h]
+@@ -1287,6 +1292,10 @@
+                 mid, bid, _ = q
+                 j = H.index(h)
+                 q10, _, q50, _, q90 = k["q"][i]
++                if not (np.isfinite([mid, bid, q10, q50, q90, k["mid"], k["ask"], k["pp"][i],
++                                     k["dec"][i], k["dmu"][i], k["odw"]]).all()
++                        and q10 <= q50 <= q90 and mid > 0 and k["mid"] > 0):
++                    continue
+                 cov = q10 <= mid <= q90
+                 sc["on"][j] += 1
+                 sc["ocov"][j] += 1.0 if cov else 0.0
+diff --git a/apex/forecast_lab/live.py b/apex/forecast_lab/live.py
+--- a/apex/forecast_lab/live.py
++++ b/apex/forecast_lab/live.py
+@@ -16,6 +16,7 @@
+ data/forecast_lab/use_brain.json ({"use": false, "why": "..."}) runs the lab without the trained models (read every
+ 60 s). APEX_LAB_STOP_AT=HH:MM (or 'none') moves the stop time, for drills only."""
+ import json
++import math
+ import os
+ import shutil
+ import sys
+@@ -631,19 +632,46 @@
+         return f"old state could not be copied to {os.path.basename(dst)}: {type(e).__name__}"
+ 
+ 
++def valid_checkpoint(lab, raw):
++    # Validate using the actual loader in a disposable instance. Never load
++    # a candidate onto the running model. Invalid JSON must not rotate backups.
++    try:
++        probe = Lab(state=None, brain=getattr(lab, "brain", None))
++        return bool(probe.load(json.loads(raw), bounds=True)[0])
++    except Exception:
++        return False
++
++
+ def save_state(lab, path=None, prev=None):
+     """Copy the current file to state.prev.json, then write the new state atomically. Returns True on success."""
+     path = path or STATE
+     prev = prev or PREV
+-    if os.path.exists(path):
+-        try:
+-            tmp = f"{prev}.{threading.get_ident()}.tmp"
+-            shutil.copyfile(path, tmp)
+-            fsutil.replace(tmp, prev)
++    try:
++        candidate = lab.to_json()
++        # Never turn invalid learned statistics into omitted legacy fields.
++        if any(candidate.get(k) is not None and not math.isfinite(float(candidate[k]))
++               for k in ("_b_sxx","_b_sxy","iv_res","iv_beta")):
++            raise ValueError("invalid volatility state")
++        payload = json.dumps(clean(candidate), allow_nan=False, default=_plain)
++        if not valid_checkpoint(lab, payload):
++            raise ValueError("invalid learning state")
++    except (TypeError, ValueError, OverflowError):
++        _W.fails += 1
++        _W.last_err = "state validation failed, preserved both checkpoints"
++        return False
++    if os.path.exists(path):
++        try:
++            with open(path, "rb") as f:
++                old = f.read()
++            if valid_checkpoint(lab, old):
++                tmp = f"{prev}.{threading.get_ident()}.tmp"
++                with open(tmp, "wb") as f:
++                    f.write(old)
++                fsutil.replace(tmp, prev)
+         except OSError as e:
+             _W.fails += 1
+             _W.last_err = f"state.prev.json: {type(e).__name__}"
+-    return write_atomic(path, json.dumps(clean(lab.to_json()), allow_nan=False, default=_plain), fsutil.DEFAULT_BUDGET_S)
++    return write_atomic(path, payload, fsutil.DEFAULT_BUDGET_S)
+ 
+ 
+ def save_morning_state(lab, now=None, directory=None):
+diff --git a/apex/gateway.py b/apex/gateway.py
+--- a/apex/gateway.py
++++ b/apex/gateway.py
+@@ -316,6 +316,19 @@
+     return Response(data, media_type="application/json", headers={"Cache-Control": "no-store"})
+ 
+ 
++@app.get("/api/evidence")
++def evidence():
++    # No upload route. Only the session worker writes this file.
++    try:
++        with open(os.path.join(config.DATA_DIR, "evidence", "current.json"), "rb") as f:
++            data=f.read(1_500_001)
++        if len(data)>1_500_000:
++            return Response(status_code=503)
++        return Response(data,media_type="application/json",headers={"Cache-Control":"no-store"})
++    except OSError:
++        return Response(status_code=404)
++
++
+ app.mount("/static", StaticFiles(directory=config.STATIC_DIR), name="static")
+ 
+ 
+@@ -335,8 +348,22 @@
+                                     "filename": os.path.join(config.LOG_DIR, "gateway.log")}},
+               "loggers": {"uvicorn.error": {"handlers": ["console", "file"], "level": "WARNING", "propagate": False},
+                           "uvicorn": {"handlers": ["console", "file"], "level": "WARNING", "propagate": False}}}
+-    uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning",
+-                ws="wsproto", ws_ping_interval=20, log_config=logcfg)
++    recorder = None
++    _log("start", "Gateway started on configured local port")
++    if os.environ.get("APEX_LAUNCH_MODE") == "live" and int(config.PORT)==8780:
++        try:
++            from .evidence_recorder import Recorder
++            recorder = Recorder(_log)
++            recorder.start()
++        except Exception as exc:
++            _log("evidence", type(exc).__name__)
++    try:
++        uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning",
++                    ws="wsproto", ws_ping_interval=20, log_config=logcfg)
++    finally:
++        if recorder:
++            recorder.stop()
++        _log("stop", "Gateway stopped")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/apex/option_swings.py b/apex/option_swings.py
+--- a/apex/option_swings.py
++++ b/apex/option_swings.py
+@@ -6,6 +6,7 @@
+ """
+ from collections import deque
+ import math
++from .config import FO_BAR_CAPACITY
+ from statistics import median
+ 
+ 
+@@ -35,9 +36,14 @@
+             if margin <= 0:
+                 continue
+             move = max(sign * (value - rows[j][1-column]) for j in (i+1, i+2))
+-            strength = (margin + move) / scale * (1 + min(2., vol[i]/typical)/4) / (1 + (n-i-3)/15)
+-            if strength > rank:
+-                best, rank = i, strength
++            previous = [b[column] for b in rows[max(0,i-12):i-2] if b]
++            broke = bool(previous) and all(sign*(value-x)>0 for x in previous)
++            strength = (margin + move) / scale * (1 + min(2., vol[i]/typical)/4) / (1 + (n-i-3)/15)
++            strength *= 1.25 if broke else 1.0
++            if strength > rank:
++                best, rank = i, strength
++                extra = dict(rank=round(rank,3), broke=broke, prominence=round(margin,2),
++                             departure=round(move,2))
+         if best is None:
+             continue
+         # Subtract the close immediately BEFORE the pivot minute, including
+@@ -47,7 +53,7 @@
+         if qty > 0 and turnover > 0 and math.isfinite(turnover):
+             minute = end - n + best
+             out.append(dict(kind=kind, t=clock(minute), known=clock(minute+3),
+-                            line=round(turnover / qty, 2)))
++                            line=round(turnover / qty, 2), **extra))
+     return out
+ 
+ 
+@@ -140,7 +146,7 @@
+         self.paused = {}
+ 
+     def update(self, elapsed, expiry, generation, samples, previous=None):
+-        if not expiry or elapsed < 0 or elapsed >= 390 * 60:
++        if not expiry or elapsed < 0 or elapsed >= FO_BAR_CAPACITY * 60:
+             self.reset()
+             return None
+         slot = int(elapsed)
+@@ -193,6 +199,30 @@
+         self.tracks = live
+         return self.view(minute)
+ 
++    def common(self, end, pivots):
++        """Premium AVWAP from the futures event, not an extra vote.
++        Cumulative turnover and quantity just before the pivot are mandatory.
++        """
++        result = []
++        for pivot in pivots:
++            hour, minute = map(int, pivot["start"].split(":"))
++            start = hour * 60 + minute - 555
++            if not 0 <= start <= end-3:
++                continue
++            lines = {}
++            for contract, track in self.tracks.items():
++                offset = start-end+len(track.bars)-1
++                if offset < 0:
++                    continue
++                before = track.bars[offset]
++                if not before or not track.bars[-1]:
++                    continue
++                turnover, qty = track.bars[-1][2]-before[2], track.bars[-1][3]-before[3]
++                if qty>0 and turnover>0 and math.isfinite(turnover):
++                    lines[contract.split("|",1)[1]]=round(turnover/qty,2)
++            result.append(dict(**pivot, lines=lines))
++        return result
++
+     def view(self, end):
+         return dict(through=clock(end), rows={key.split("|", 1)[1]: t.reading
+                                               for key, t in self.tracks.items()})
+diff --git a/apex/session_evidence.cjs b/apex/session_evidence.cjs
+new file mode 100644
+--- /dev/null
++++ b/apex/session_evidence.cjs
+@@ -0,0 +1,98 @@
++'use strict';
++// One consumer of the public dashboard stream. No engine import, network or broker.
++// stdin EOF is the lifetime boundary, including when the gateway exits abruptly.
++const fs=require('node:fs'), path=require('node:path');
++function main(dir,live) {
++  const win=global.window={evidenceObserver:true};
++  for(const name of ['levels','stocks','flows','model','research'])
++    require(path.join(__dirname,'static','insight-'+name+'.js'));
++  const calc=win.ApexEvidence.create(), history=win.ApexResearch.create();
++  const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
++  function get(p){
++    try{ if(fs.statSync(p).size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
++    return null;
++  }
++  let restore=get(current), last=0, loaded=0, lastTx='', wrote=0, disk=0;
++  let filename='', failures=0, skipped=0, previousSeq=0, starts=1, capped=false;
++  const budget=128*1024*1024;
++  const lines=require('node:readline').createInterface({input:process.stdin,crlfDelay:Infinity});
++  lines.on('line',line=>{
++    try {
++      const tab=line.indexOf('\t');
++      if(tab<1)return;
++      const seq=Number(line.slice(0,tab)),s=JSON.parse(line.slice(tab+1));
++      if(line.startsWith('anchors\t')){
++        win.niftyBreadth=[s,...(win.niftyBreadth||[])].slice(0,3);
++        return;
++      }
++      const t=s.published_s,sec=Math.floor(t),day=s.now?.slice(0,10),clock=s.now?.slice(11,16);
++      if(s.mode!=='live'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s.now)||
++         !(clock>='09:15'&&clock<(s.fo_close||'15:45'))||!Number.isFinite(t)||t<=last||
++         Math.abs(Date.parse(s.now.replace(' ','T')+'+05:30')/1000-t)>2)return;
++      const age=Date.now()/1000-t;
++      if(age>3||age<-.25){skipped++;previousSeq=seq;return;}
++      if(previousSeq&&seq>previousSeq+2)skipped+=Math.floor((seq-previousSeq)/2)-1;
++      previousSeq=seq;
++      last=t;
++      if(loaded!==sec){
++        loaded=sec;
++        const fresh=get(path.join(live,'nifty_breadth.json'));
++        const old=win.niftyBreadth||[];
++        win.niftyBreadth=fresh?[fresh,...old.filter(b=>b.made!==fresh.made)].sort((a,b)=>b.made-a.made).slice(0,3):old;
++        win.apexSideWatch=get(path.join(live,'side_watch.json'));
++      }
++      if(restore){
++        if(restore.version===1 && day===restore.day && restore.at<=t){
++          calc.merge(s,restore.journal);
++          starts+=(restore.health?.starts||0);
++          if(restore.health?.sequence && seq>restore.health.sequence+2)
++            skipped+=Math.floor((seq-restore.health.sequence)/2)-1;
++          skipped+=restore.health?.skipped||0;
++          failures+=restore.health?.failures||0;
++        }else restore=null;
++      }
++      const f=calc.next(s,'CE',null);
++      const tx=identity(s);
++      if(wrote===sec && lastTx===tx)return;
++      const b=win.niftyBreadth.find(x=>x.day===day&&x.made<=t);
++      const analysis=history.sample(s,f,b,restore?.analysis);
++      restore=null;
++      const journal=calc.journal(), a=f.current;
++      if(filename!==path.join(dir,day+'.jsonl')){
++        filename=path.join(dir,day+'.jsonl');
++        disk=fs.existsSync(filename)?fs.statSync(filename).size:0;
++      }
++      const detail=a.rows.map(r=>[r.budget,r.quality,r.value,r.quality?r.points:null,r.quality?null:r.reason.slice(0,110)]);
++      const observed={at:t,w0:s.w0,day,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
++        contract:[a.strike,a.side,a.qty],trade:s.pos?[s.pos.key,s.pos.t_in,s.pos.trigger_t,s.pos.src]:null,
++        reading:[a.net,a.coverage,a.score,a.grade,a.essential,a.pending],detail,
++        activity:s.conductor?.inputs?.activity,halted:!!analysis.paused,skipped,
++        prices:(analysis.rows||[]).map(r=>[r.k,r.q,r.buy,r.bid,r.net,r.coverage,r.base,r.adverse,r.why]),
++        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at};
++      try{
++        const log=JSON.stringify(observed)+'\n',length=Buffer.byteLength(log);
++        if(disk+length<=budget){fs.appendFileSync(filename,log);disk+=length;}
++        else capped=true;
++      }catch{failures++;}
++      // The candidates already contain both ATM readings. Do not duplicate them.
++      const pack={version:1,day,at:t,tx,journal,analysis,
++        held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
++        health:{failures,skipped,starts,capped,bytes:disk,sequence:seq}};
++      const str=JSON.stringify(pack);
++      if(Buffer.byteLength(str)>1500000)throw Error('snapshot limit');
++      fs.writeFileSync(tmp,str);
++      fs.renameSync(tmp,current);
++      wrote=sec;lastTx=tx;
++    }catch(e){
++      if(++failures<=3||failures%60===0)console.error('Observer failure',failures,e.name);
++    }
++  });
++  lines.on('close',()=>{try{fs.unlinkSync(tmp);}catch{}});
++}
++function identity(s){
++  const p=s.pos;
++  return JSON.stringify([s.mode,s.now.slice(0,10),s.w0,s.atm,s.reconnects,s.blackout?.gaps_today,
++    p?.key,p?.t_in,p?.trigger_t,p?.src,p?.qty,s.trades?.[0]?.t_in,s.book?.capital,s.feed,!!s.blackout?.on]);
++}
++module.exports={identity,main};
++if(require.main===module)main(process.argv[2],process.argv[3]);
+diff --git a/apex/static/app.js b/apex/static/app.js
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -460,7 +460,8 @@
+   const bo = s.blackout || {};
+   put($("feed"), ({ LIVE: "Live", SIM: "Simulated", REPLAY: "Replay", RECONNECTING: "Reconnecting", DEAD: "Feed down", CONNECTING: "Connecting", DONE: "Session over" }[s.feed] || s.feed)
+     + (bo.on ? ` · entries paused (${bo.why || "data gap"}${nil(bo.resume_in) ? "" : `, resume in ${fmt(bo.resume_in, 0)} s`})` : "")
+-    + (bo.gaps_today ? ` · ${bo.gaps_today} gap${bo.gaps_today > 1 ? "s" : ""} today` : ""));
++    + (bo.opening_pause_s ? ` · opening recovery ${bo.opening_pause_s}s` : "")
++    + ((bo.outages_today??bo.gaps_today) ? ` · ${bo.outages_today??bo.gaps_today} gap${(bo.outages_today??bo.gaps_today)>1?"s":""} today` : ""));
+   $("feed").classList.toggle("gap", !!bo.on);
+   $("feed").title = $("feed").textContent;
+   updateDayRange();
+@@ -1980,12 +1981,16 @@
+         "All-in net unavailable") : "";
+     const ledgerNote = row?.funded_missing ? "Missing " + prEsc(row.funded_missing) :
+       (row?.holding && Number.isFinite(row.funded_qty) ? "Est. " + row.funded_qty + " units open" : "");
++    const a = row?.accounting;
++    const priced = a && Number.isFinite(a.depth_subtotal) && a.depth_count<row.trades ?
++      " · priced subset "+accountINR.format(a.depth_subtotal) : "";
++    const cash = a && Number.isFinite(a.paper_net) ? '<small title="Recorded paper quantities and prices less modelled charges. No adjustment for market impact.">Paper less fees '+accountINR.format(a.paper_net)+'</small>' : "";
+     const money = row?.active && Number.isFinite(row.gross) ?
+       accountINR.format(row.gross) : "—";
+     return `<div class="summitAccount${key === "conductor" ? " summitPrimary" : ""}">
+       <b>${label}</b>
+       <div><span data-state="${state}" title="${ledgerNote}">${state}</span>${row?.active ? ` · ${Number(row.trades)} closed` : ""}
+-      <strong class="${row?.active ? tone(row.gross) : ""}">${money}</strong></div>${row?.fault_at ? `<small class="down">Account error this session · check log</small>` : ""}${carried ? `<small title="Closed trades only. Same signal times. Visible asks and bids, maximum affordable lots, estimated fees carried forward. A missing leg breaks coverage.">${[carried,ledgerNote].filter(Boolean).join(" · ")}</small>` : ""}${depth ? `<small title="Same paper quantity at visible depth, less estimated charges. No resizing or capital adjustment.">${depth}</small>` : ""}</div>`;
++      <strong class="${row?.active ? tone(row.gross) : ""}">${money}</strong></div>${cash}${row?.fault_at ? `<small class="down">Account error this session · check log</small>` : ""}${carried ? `<small title="Closed trades only. Same signal times. Visible asks and bids, maximum affordable lots, estimated fees carried forward. A missing leg breaks coverage.">${[carried,ledgerNote].filter(Boolean).join(" · ")}</small>` : ""}${depth ? `<small title="Same paper quantity at visible depth, less estimated charges. No resizing or capital adjustment.">${depth}${priced}</small>` : ""}</div>`;
+   });
+   const count = cd.parallel.filter(r => r.active).length;
+   const x = cd.inputs, n = x?.peers?.length || 0;
+@@ -1993,8 +1998,10 @@
+     ` · building history ${Math.floor(x.history_s / 60)}/${x.required_s / 60} min` : "";
+   const status = !x ? "" : x.paused ? "Feed paused" : !x.tape ? "Entry history unavailable" :
+     `Peer data ${n}/3${n < 2 ? " · entry check needs 2" : ""}${history}${x.turn_busy ? " · Pressure source occupied" + (Number.isFinite(x.turn_held_s) ? " " + Math.floor(x.turn_held_s/60) + "m" : "") : ""}`;
+-  host.hh = `<div class="summitLabel"><b>Paper accounts · ${count}/4 loaded</b>
+-    <span class="summitHealth${x && (x.paused || !x.tape || n<2 || history || x.turn_busy) ? " limited" : ""}" title="${prEsc(x?.peers?.join(", ") || "Waiting for one minute of fresh prices")}. Advanced Entry needs six complete three-minute paths and a one-minute gap. Incomplete data leaves Summit rules in effect. The Pressure source cannot signal again while it holds a position.">${status}</span>
++  const counts=x?.activity;
++  const activity=counts ? ` · Since start · Entry ${counts.entry_declined||0} declined / ${counts.entry_model||0} read · ${counts.fallback||0} fallback · Plan ${counts.plan_owned||0} assigned · Pressure ${counts.opposing_turn||0} signals` : "";
++  host.hh = `<div class="summitLabel"><b>Paper accounts · ${count}/4 loaded</b>
++    <span class="summitHealth${x && (x.paused || !x.tape || n<2 || history || x.turn_busy) ? " limited" : ""}" title="${prEsc(x?.peers?.join(", ") || "Waiting for one minute of fresh prices")}. Advanced Entry needs six complete three-minute paths and a one-minute gap. Incomplete data leaves Summit rules in effect. The Pressure source cannot signal again while it holds a position.">${status}${activity}</span>
+     <span>All-in · gross P&amp;L on closed trades</span></div>
+     <div class="summitGrid">${cards.join("")}</div>`;
+ }
+@@ -2148,7 +2155,7 @@
+ function soundLabel() {
+   const b = $("snd"); if (!b) return;
+   const blocked = sound && !(actx && actx.state === "running");
+-  b.textContent = !sound ? "Sound off" : blocked ? "Sound on · click once to enable" : "Sound on";
++  b.textContent = !sound ? "Browser sound off" : blocked ? "Browser audio · click to enable" : "Browser sound on";
+   b.classList.toggle("snd-blocked", blocked);
+ }
+ function unlockSound() {
+@@ -2656,7 +2663,7 @@
+   }
+   const L = run.learning;
+   if (L && typeof L === "object")
+-    chips.push({ k: "learn", lab: "Learning state", val: L.ok ? `${L.source || "?"}${L.restarts ? ` · ${L.restarts} restarts` : ""}` : "cold start", cls: L.ok ? "" : "down",
++    chips.push({ k: "learn", lab: "Learning state", val: L.ok ? `${L.source==="state.json"?"":"Fallback · "}${L.source || "?"}${L.restarts ? ` · ${L.restarts} restarts` : ""}` : "cold start", cls: L.ok && L.source==="state.json" ? "" : "down",
+       tip: `${L.why || ""}${nil(L.updates) ? "" : ` · ${L.updates} learning steps`}` });
+   const bOn = br.ok === true || run.brain === "on", bWhy = typeof run.brain === "string" && run.brain !== "on" ? run.brain.replace(/^off: /, "") : "";
+   if (br.ok !== undefined || run.brain)
+diff --git a/apex/static/index.html b/apex/static/index.html
+--- a/apex/static/index.html
++++ b/apex/static/index.html
+@@ -10,6 +10,7 @@
+ <link rel="stylesheet" href="/static/style.css">
+ <link rel="stylesheet" href="/static/twins.css" onerror="this.remove()">
+ <link rel="stylesheet" href="/static/insights.css">
++<link rel="stylesheet" href="/static/session-panel.css">
+ </head>
+ <body>
+ <header class="bar">
+@@ -127,10 +128,19 @@
+           <div id="insRequirements"></div>
+           <details id="insBasket"><summary>Compare eight premiums <span>ATM · 2 ITM · 1 OTM per side</span></summary><div id="insBasketRows"></div></details>
+           <div id="insReadout"></div>
++          <div id="sessionEvidence" hidden>
++            <div id="sessionPulse"></div>
++            <details id="sessionRoom"><summary>All-in comparison &amp; runner targets</summary><div></div></details>
++            <details id="sessionZones"><summary>Support &amp; resistance · 30 minutes</summary><div></div></details>
++            <details id="sessionBreadth"><summary>Fifty stocks &amp; cash volume anchors</summary><div></div></details>
++            <details id="sessionQueue"><summary>Order events &amp; price impact</summary><div></div></details>
++            <details id="sessionRisk"><summary>Writer pressure · expiries &amp; stress scenarios</summary><div></div></details>
++            <details id="sessionHealth"><summary>Availability &amp; system health</summary><div></div></details>
++          </div>
+           <details id="insLedger"><summary>Where the points came from</summary><div id="insLedgerBody"></div></details>
+           <details id="insMethod"><summary>How the score works</summary>
+             <p>Each signed reading contributes its score times its budget and data quality divided by 100. Missing weight stays unused. The interval allows the missing weight to land on either side. A score needs 75 covered points and fresh queue observations with enough visible bid size. Related signals can share the same market move. The score is experimental and has no validated win rate.</p>
+-            <p>LIVE AVWAP has 15 points. Eight premiums get one point each across opening and swing levels. Four matched call and put pairs get one point each for the full 15-minute clearance, 5-minute bounce and 1-minute extension. Nifty futures get three points. The selected strike sets the confirmation to explain. It gets no extra vote.</p>
++            <p>LIVE AVWAP has 15 points. Eight premiums get one point each across opening and swing levels. On expiry day a matched call and put both below the same prior session’s lines get no location credit from that shared decline. The 15-minute check still requires yesterday’s anchor. Four matched call and put pairs get one point each for the full 15-minute clearance, 5-minute bounce and 1-minute extension. Nifty futures get three points. The selected strike sets the confirmation to explain. It gets no extra vote.</p>
+             <p>Nifty 50 has 20 points weighted by constituent. The latest minute, the preceding four and the preceding ten get 60%, 25% and 15%. Queue change has 30 points split between the selected contract (40%), the other premiums (35%) and futures (25%). Directional credit requires a rise in traded volume. Queue changes cannot identify individual traders or confirm which orders filled.</p>
+             <p>OI has 12 points across up to 21 matched strikes, with same-side changes netted first. Tested price reactions have 15 points across futures (60%) and eight premiums (5% each). The last 8 points compare wing IV at ±50 and ±100 after adjusting for the local smile and the futures move. Neither OI nor IV establishes who is short or covering.</p>
+             <p>Strong support requires the entire interval to reach +35 or more. Strong opposition requires −35 or less. Pending confirmations or material disagreement keep the grade mixed. Support must exceed three times opposition plus unknown weight combined, or vice versa. Conductor books, sister indices and the trade result carry no extra points.</p>
+@@ -156,7 +166,7 @@
+   <section class="swatch" id="swatch" aria-label="Side watch">
+     <div class="sec-head"><h2>Side watch <small>in-the-money put and call against yesterday's anchored VWAP · display only</small></h2><span id="swatchhint"></span></div>
+     <div id="swatchbody"><p class="ph-none">Waiting for the session's first minute.</p></div>
+-    <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels<span id="insWatchStatus"></span></summary><div id="insAnchors"></div><div id="insPositioning"></div></details>
++    <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels<span id="insWatchStatus"></span></summary><div id="sessionWatch"></div><div id="insAnchors"></div><div id="insPositioning"></div></details>
+   </section>
+   <section class="lab-glance" id="labglance" aria-label="Forecast at a glance"><span class="lab-chip"><small>Forecaster</small><b>waiting</b></span></section>
+ 
+@@ -333,6 +343,7 @@
+ <script src="/static/insight-stocks.js" defer></script>
+ <script src="/static/insight-flows.js" defer></script>
+ <script src="/static/insight-model.js" defer></script>
++<script src="/static/session-panel.js" defer></script>
+ <script src="/static/insights.js" defer></script>
+ <script src="/static/app.js"></script>
+ <script src="/static/commentary.js"></script>
+diff --git a/apex/static/insight-levels.js b/apex/static/insight-levels.js
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -116,7 +116,8 @@
+     if (now === d.t) return d;
+     d.t = now;
+     const future=id==='FUT';
+-    const w = future ? (valid(s.domino?.sigma15) ? Math.max(1.5, Math.min(6, s.domino.sigma15 / 2)) : 3) :
++    const crossChart=id.startsWith("cross:");
++    const w = crossChart ? Math.max(.05,px*.00035) : future ? (valid(s.domino?.sigma15) ? Math.max(1.5, Math.min(6, s.domino.sigma15 / 2)) : 3) :
+       Math.max(.15,Math.min(3,px*.004));
+     function add(level, kind) {
+       if (!valid(level)) return null;
+@@ -155,7 +156,7 @@
+       add(s.fut_lo,"session low");
+       add(s.fut_prev,"previous close");
+     }
+-    const grid=future?100:px<100?5:10;
++    const grid=crossChart?10**Math.floor(Math.log10(px*.005)):future?100:px<100?5:10;
+     add(Math.floor(px/grid)*grid,"round");
+     add(Math.ceil(px/grid)*grid,"round");
+     // Two complete 15-second buckets on each shoulder. A swing becomes
+@@ -223,7 +224,7 @@
+       const lag=s.fut_trade_stamp_s==null ? 0 : Math.floor(s.published_s)-Math.floor(s.fut_trade_stamp_s);
+       d=observe(s,now-lag,s.fut_ltp);
+       account(d,direction,.6);
+-      items.push('Nifty futures '+price(d.px)+' · sampled once a second while the page is open.');
++      items.push('Nifty futures '+price(d.px)+' · sampled at most once per second in this observation stream.');
+       for(const [name,z] of [['Support',d.sup],['Resistance',d.res]]) {
+         items.push(z ? name+' '+price(z.z.p)+' · '+z.z.kind+' · '+z.count+' reactions · '+
+           price(z.distance)+' points away · strength '+z.strength+'/100.' : name+' needs an observed reaction.');
+@@ -261,14 +262,16 @@
+       }
+     }
+     for(const key of desks.keys()) if(!active.has(key))desks.delete(key);
+-    const scope=matched+'/8 tested'+(d?.sup || d?.res?' · Fut':'');
+-    items.push(...tested,available+'/8 fresh premiums. Only a separate retest and departure earn credit. A missing side leaves its weight unused.');
+-    if(!quality)return {...absent('Waiting for a confirmed price retest in the future or options.',items),scope};
++    const zoneView = z=>z?{level:z.z.p,count:z.count,strength:z.strength,distance:z.distance}:null;
++    const reactions=Object.fromEntries([...desks].map(([id,x])=>[id,{price:x.px,support:zoneView(x.sup),resistance:zoneView(x.res)}]));
++    const scope=matched+'/8 tested'+(d?.sup || d?.res?' · Fut':'');
++    items.push(...tested,available+'/8 fresh premiums. Only a separate retest and departure earn credit. A missing side leaves its weight unused.');
++    if(!quality)return {...absent('Waiting for a confirmed price retest in the future or options.',items),scope,reactions};
+     const context=d?'Futures support '+(d.sup?d.sup.strength+'/100':'untested')+' and resistance '+(d.res?d.res.strength+'/100':'untested')+'.':'Futures are unavailable.';
+     const reason=room?'The nearest tested futures '+(direction>0?'resistance':'support')+' is '+price(room.distance)+' points away.':
+       'The next futures barrier is unconfirmed.';
+     return {value:Math.max(-100,Math.min(100,(pos-neg)/quality)),quality:Math.min(1,quality),scope,
+-      overlap:.15*Math.min(pos,neg),detail:context+' '+matched+'/8 premiums have independent reactions.',reason,items};
++      overlap:.15*Math.min(pos,neg),detail:context+' '+matched+'/8 premiums have independent reactions.',reason,items,reactions};
+   }
+ 
+   // One fixed 15-point budget, shared by all candidate strikes in this frame.
+@@ -318,7 +321,15 @@
+     const option=(strike,rr)=>{
+       const key=strike+'|'+rr, px=current(key), lines=a.options?.[key], swing=m.swings?.rows[key];
+       if(!expected || !px || !Array.isArray(lines) || !valid(lines[0])) return null;
+-      const reading=exposure(px,lines.slice(0,3),[swing?.high?.line,swing?.low?.line],.5,rr===side?1:-1);
++      // Expiry can push both premiums below the same prior-session anchor.
++      // Suppress only that shared decline, while keeping the lines visible
++      // and preserving yesterday's reference for the ordered sequence.
++      const peer=(2*s.atm-strike)+'|'+(rr==='CE'?'PE':'CE');
++      const peerPx=current(peer), peerLines=a.options[peer];
++      const location=lines.slice(0,3).map((v,i)=>day===s.w0 && i>0 && valid(v) &&
++        valid(peerPx)&&valid(peerLines?.[0])&&valid(peerLines[i])&&px<v&&peerPx<peerLines[i]?null:v);
++      const reading=exposure(px,location,[swing?.high?.line,swing?.low?.line],.5,rr===side?1:-1);
++      reading.prior=lines[1];
+       const raw=a.swings?.rows?.[key];
+       if(valid(lines[1]) && swing?.minutes>=21 && raw?.timing)
+         reading.timing=raw.timing;
+@@ -381,7 +392,8 @@
+       .map(r=>r.label);
+     const objections=againstPairs.length?` Opposing pairs include ${againstPairs.join(', ')}.`:'';
+     const counts=observed?`Of ${observed}/8 fresh options, ${withSide} support this ${side==='CE'?'call':'put'}, ${against} oppose and ${observed-withSide-against} are balanced.`:'No matching option prices are fresh.';
+-    const common=`AVWAP contributes ${signed(net)} of 15 points. ${counts}${objections} ${futureText}`;
++    const decay=day===s.w0?' Expiry · shared declines under matching prior lines are excluded from location. Yesterday’s reference remains the 15m test.':'';
++    const common=decay+` AVWAP contributes ${signed(net)} of 15 points. ${counts}${objections} ${futureText}`;
+     function fit(k) {
+       const r=byStrike.get(k);
+       let pending=true, reason, leg='';
+@@ -522,6 +534,22 @@
+     };
+     return {anchor:reading, structure:structure(s,side,now,first.source)};
+   }
+-  levels.reset = reset;
++  // Cross-market context reuses the retest algorithm on separate, bounded histories.
++  // It must never mutate the primary S/R budget or increment a vote twice.
++  const cross = new Map();
++  levels.cross=(s,id,t,px)=>{
++    if(!valid(px)||!valid(t)||t>s.published_s||s.published_s-t>5)return null;
++    const token='cross:'+id;
++    const desk=cross.get(token);
++    if(desk)desks.set(token,desk);
++    try{
++      const d=observe(s,Math.floor(t),px,token);
++      if(cross.size>=128 && !cross.has(token))cross.delete(cross.keys().next().value);
++      cross.set(token,d);
++      const zone=z=>z?{level:z.z.p,count:z.count,strength:z.strength}:null;
++      return {price:px,support:zone(d.sup),resistance:zone(d.res)};
++    }finally{desks.delete(token);}
++  };
++  levels.reset = ()=>{cross.clear();reset();};
+   window.ApexLevels = levels;
+ })();
+diff --git a/apex/static/insight-model.js b/apex/static/insight-model.js
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -22,6 +22,7 @@
+       Math.max(0,Math.min(r.overlap,(budget*quality-Math.abs(points))/2)) : 0;
+     return {id,label,budget,value,quality,points,overlap,breakdown:r?.breakdown,
+       levels:id==='position'?r?.levels:undefined,
++      reactions:id==='structure'?r?.reactions:undefined,
+       observer:id==='stocks'?r?.observer:undefined,
+       detail:r?.detail || r?.reason || 'No verified reading.', scope:r?.scope || '', matrix:r?.matrix,
+       reason:r?.reason || '', items:Array.isArray(r?.items) ? r.items.slice(0,60) : []};
+@@ -124,7 +125,7 @@
+       }
+     }
+     function switchSession(s) {
+-      const next='apex.evidence.v4.'+JSON.stringify([s.mode,s.champion,s.now.slice(0,10),
++      const next='apex.evidence.v5.'+JSON.stringify([s.mode,s.champion,s.now.slice(0,10),
+         s.conductor?.policy??null,[...(s.conductor?.features||[])].sort(),!!s.conductor?.fault]);
+       if (scope===next) return;
+       reset(); scope=next; active=''; records.clear();
+@@ -149,7 +150,8 @@
+       const {at,clock,score,grade,coverage,qty}=r;
+       const text=r.text??describe(r);
+       const factors=r.rows.map(({points,quality})=>quality?points:null);
+-      records.set(id,{at,clock,score,grade,text,coverage,qty,factors,split:split(r.rows),lead:t-at});
++      records.set(id,{at,clock,score,grade,text,coverage,qty,factors,split:split(r.rows),lead:t-at,
++        capturedBy:window.evidenceObserver?'observer':'tab'});
+       while (records.size>32) records.delete(records.keys().next().value);
+       if (s.mode==='live') {
+         try { window.sessionStorage.setItem(scope,JSON.stringify([...records])); } catch { /* memory only */ }
+@@ -214,7 +216,26 @@
+       return [...(s.pos && !s.pos.adjustment?[s.pos]:[]),...(s.trades||[]).filter(t=>t && !t.adjustment).slice(0,25)]
+         .map(trade=>({trade,entry:records.get(identity(trade)),held:trade===s.pos}));
+     }
+-    return {next,reset,review};
++    function journal(){ return {scope,entries:[...records]}; }
++    function merge(s,saved){
++      switchSession(s);
++      if(!saved || saved.scope!==scope || !Array.isArray(saved.entries))return;
++      for(const item of saved.entries.slice(-32)){
++        if(!Array.isArray(item))continue;
++        const [key,row]=item;
++        if(typeof key!=='string'||!row||typeof row.text!=='string'||!valid(row.at)||row.at>s.published_s ||
++           !valid(row.lead)||row.lead<0||row.lead>1.25 || !Array.isArray(row.factors) || row.factors.length!==6 ||
++           !Array.isArray(row.split) || row.split.length!==6)continue;
++        let id;
++        try{id=JSON.parse(key);}catch{continue;}
++        if(!Array.isArray(id)||id.length!==4||!valid(id[1])||!valid(id[3])||id[3]>id[1]||
++           Math.abs(id[3]-row.at-row.lead)>1e-5 || id[1]>s.published_s)continue;
++        if(!records.has(key) || (row.capturedBy==='observer' && records.get(key).capturedBy!=='observer'))
++          records.set(key,row);
++      }
++      while(records.size>32)records.delete(records.keys().next().value);
++    }
++    return {next,reset,review,journal,merge};
+   }
+   window.ApexEvidence={create,assess,describe,sig,pct,sideName,split,budgets:Object.freeze(owners.map(x=>x[2]))};
+ })();
+diff --git a/apex/static/insight-research.js b/apex/static/insight-research.js
+new file mode 100644
+--- /dev/null
++++ b/apex/static/insight-research.js
+@@ -0,0 +1,461 @@
++/* Session research. Reads only the already published time slice. All values are
++ * diagnostics. No changes to position size, orders, or the six factor weights. */
++(() => {
++  'use strict';
++  const ok=Number.isFinite, positive=x=>ok(x)&&x>0;
++  const price=x=>ok(x)?+x.toFixed(3):null;
++  const age=(t,u,max)=>positive(u)&&t>=u&&t-u<=max;
++  const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
++  const clip=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
++  const id=(k,rr)=>k+'|'+rr;
++  const contract=(s,h)=>'NIFTY|OPT|'+s.w0+'|'+h.strike+'|'+h.rr;
++  const validQuote=h=>h&&positive(h.bid)&&h.ask>=h.bid&&positive(h.ask)&&ok(h.age_s)&&h.age_s>=0&&h.age_s<=3;
++  const sign=rr=>rr==='CE'?1:-1;
++  const role=(s,h)=>sign(h.rr)*(s.atm-h.strike)/50;
++  const members=s=>(s.heroes||[]).filter(h=>['CE','PE'].includes(h?.rr)&&[-1,0,1,2].includes(role(s,h)) &&
++    (!h.expiry||h.expiry===s.w0)&&(!h.key||h.key===contract(s,h)));
++  const fees=(n,value,buy,slice)=>1.18*(20*Math.ceil(n/slice)+value*.0003563)+value*(buy ? .00003 : .0015);
++  const total=(a,i)=>a.reduce((v,r)=>v+r[i],0);
++
++  function sweep(ladder,n,buy){
++    if(!Array.isArray(ladder)||!Number.isSafeInteger(n)||n<=0)return null;
++    let left=n, money=0, last;
++    for(const row of ladder.slice(0,5)){
++      if(!Array.isArray(row))return null;
++      const [p,q]=row;
++      if(!positive(p)||!Number.isSafeInteger(q)||q<=0||last!=null&&(buy?p<=last:p>=last))return null;
++      const filled=Math.min(left,q);
++      money+=filled*p; left-=filled;last=p;
++      if(!left)return money/n;
++    }
++    return null;
++  }
++
++  function greek(s,h){
++    return validQuote(h)&&ok(s.greek_age_s)&&s.greek_age_s>=0&&s.greek_age_s<=2&&
++      [h.delta,h.gamma,h.theta,h.vega,h.iv].every(ok)&&sign(h.rr)*h.delta>0&&
++      Math.abs(h.delta)<=1&&h.gamma>=0&&h.vega>0&&h.iv>0&&h.theta<=0;
++  }
++  // Integrate the local delta slope only up to |delta|=1.
++  function move(h,x,minutes,iv){
++    // Move along x, stopping gamma as soon as the call/put delta boundary is met.
++    let d=x;
++    if(h.gamma) {
++      const bound=x>0?(h.rr==='CE'?1:0):(h.rr==='CE'?0:-1);
++      if(Math.abs(h.delta+h.gamma*x-bound)>0 && (h.delta+h.gamma*x-bound)*x>0)
++        d=(bound-h.delta)/h.gamma;
++    }
++    return h.delta*d+.5*h.gamma*d*d+(h.delta+h.gamma*d)*(x-d)+
++      h.theta*(375/1440)*minutes+h.vega*iv;
++  }
++  function required(h,cost,minutes,iv){
++    let lo=0,hi=200;
++    const value=x=>move(h,sign(h.rr)*x,minutes,iv);
++    if(value(0)>=cost)return 0;
++    if(value(hi)<cost)return null;
++    for(let i=0;i<15;i++){const m=(lo+hi)/2;if(value(m)>=cost)hi=m;else lo=m;}
++    return Math.ceil(hi*10)/10;
++  }
++  function scenarios(s,byKey,ctx){
++    const at=s.atm;
++    // Positive quantity means hypothetical long. Price to close each leg
++    // at the same side of the spread at both endpoints.
++    const legs={
++      'Short call':[[0,'CE',-1]],'Short put':[[0,'PE',-1]],
++      'Straddle':[[0,'CE',-1],[0,'PE',-1]],
++      'Strangle':[[-1,'PE',-1],[1,'CE',-1]],
++      'Call credit spread':[[0,'CE',-1],[1,'CE',1]],
++      'Put credit spread':[[0,'PE',-1],[-1,'PE',1]],
++      'Iron condor':[[-2,'PE',1],[-1,'PE',-1],[1,'CE',-1],[2,'CE',1]],
++      'Iron butterfly':[[-1,'PE',1],[0,'PE',-1],[0,'CE',-1],[1,'CE',1]],
++      'Call ratio 1×2':[[0,'CE',1],[1,'CE',-2]],
++      'Put ratio 1×2':[[0,'PE',1],[-1,'PE',-2]],
++      'Asymmetric short strangle':[[0,'PE',-1],[2,'CE',-1]],
++      'Delta-hedged straddle':[[0,'CE',-1],[0,'PE',-1]]
++    };
++    const shifts=[-100,-50,50,100], result=[];
++    for(const [name,list] of Object.entries(legs)){
++      const parts=list.map(([step,rr,n])=>[byKey.get(id(at+50*step,rr)),n]);
++      const covered=parts.every(([h])=>greek(s,h));
++      const net=covered?parts.reduce((v,[h,n])=>v+n*h.delta,0):null;
++      const pnl=shifts.map(x=>!covered?null:price(parts.reduce((v,[h,n])=>{
++        const start=n>0?h.bid:h.ask;
++        return v+n*Math.max(-start,move(h,x,5,1));
++      },0)-(name==='Delta-hedged straddle'?x*net:0)));
++      result.push({name,pnl});
++    }
++    // An outright calendar needs a second live maturity. Use only the
++    // short-leg mark with the *observed* matched farther leg over 60s.
++    const losses=shifts.map((x,i)=>result.filter(r=>ok(r.pnl[i])&&r.pnl[i]<0).length);
++    return {at,shifts,result,losses,n:result.filter(r=>ok(r.pnl[0])).length};
++  }
++  function priceCandidate(s,h,a,depth,wall,stress){
++    const k=id(h.strike,h.rr);
++    const cand={k,q:a?.qty??null,coverage:price(a?.coverage),net:a?.coverage?price(a.net):null,
++      flow:price(a?.rows[2]?.value),grade:a?.score==null?null:a.grade,confirmed:a?.pending===false,
++      wing:price(a?.rows[5]?.value),rank:null,stress:stress.n?stress.losses[h.rr==='CE'?2:1]:null};
++    const fail=why=>({...cand,why});
++    if(!a || !validQuote(h)) return fail('Need current quote');
++    if(!positive(s.slice_limit)||!Number.isSafeInteger(a.qty)||!positive(a.qty))return fail('Need all-in quantity');
++    if(!depth?.asks?.[0]||!depth.bids?.[0]||!age(s.published_s,depth.stamp,3) || Math.abs(depth.asks[0][0]-h.ask)>.011 ||
++        Math.abs(depth.bids[0][0]-h.bid)>.011)return fail('Depth missing or changed');
++    const qty=a.qty, held=!!s.pos;
++    const entry=held?s.pos.entry:sweep(depth.asks,qty,true);
++    const exit=sweep(depth.bids,qty,false);
++    if(!positive(entry)||!positive(exit))return fail('Insufficient full-size depth');
++    const debit=entry*qty+fees(qty,entry*qty,true,s.slice_limit);
++    const charge=px=>fees(qty,px*qty,false,s.slice_limit);
++    const net=px=>(px*qty-charge(px)-debit)/debit*100;
++    cand.buy=price(entry);cand.bid=price(exit);cand.friction=price(-net(exit));
++    // A verified full-size exit value and giveback remain useful even when
++    // the model is stale. Only the projections need fresh Greeks.
++    if(!greek(s,h))return fail('Need current Greeks');
++    if(!held && (!positive(s.book?.capital)||debit>s.book.capital+.005))return fail('Full-size sweep plus costs exceeds cash');
++    const tau=5;
++    const pxFor=p=>((debit*(1+p/100)+charge(0))/qty)/(1-1.18*.0003563-.0015);
++    cand.needs=[10,20,30].map(p=>[p,required(h,pxFor(p)-exit,tau,0),required(h,pxFor(p)-exit,tau,-1)]);
++    const near=h.rr==='CE'?wall?.resistance:wall?.support;
++    const ceiling=a.rows[4].reactions?.[k]?.resistance;
++    const travel=near?.distance;
++    if(!positive(travel)||travel>200)return fail('No tested futures barrier in local range');
++    cand.room=price(travel);
++    const project=iv=>{
++      const askRoom=ceiling&&ceiling.level>=exit?ceiling.level:Infinity;
++      return price(net(Math.max(0,Math.min(askRoom,exit+move(h,sign(h.rr)*travel,tau,iv)))));
++    };
++    cand.base=project(0);cand.adverse=project(-1);
++    if(held)return {...cand,why:'Held position'};
++    if(a.score==null)return fail('Combined grade withheld');
++    if(!cand.confirmed || a.grade!=='Well supported')return fail('Confirmation or support incomplete');
++    if(cand.adverse<=0)return fail('No positive adverse-IV room');
++    return {...cand,why:'Eligible for comparison'};
++  }
++  function bookEvents(ctx,previous,events,t){
++    const now=new Map(),rows=[];
++    for(const [k,d] of Object.entries(ctx?.depth||{})){
++      if(!age(t,d.stamp,3)||!d.bids?.length||!d.asks?.length)continue;
++      if(![...d.bids,...d.asks].every(r=>Array.isArray(r)&&positive(r[0])&&positive(r[1])&&
++          Number.isSafeInteger(r[2])&&r[2]>=0))continue;
++      const b=d.bids[0],a=d.asks[0],mid=(b[0]+a[0])/2;
++      if(!positive(b[0])||!positive(a[0])||a[0]<b[0])continue;
++      const old=previous.get(k), q=total(d.bids,1)+total(d.asks,1);
++      if(!positive(q))continue;
++      const skew=(total(d.bids,1)-total(d.asks,1))/q;
++      const orders=[total(d.bids,2),total(d.asks,2)];
++      const entry={k,bid:b[0],ask:a[0],mid,orders,qty:[b[1],a[1]],stamp:d.stamp,volume:d.volume,skew};
++      now.set(k,entry);
++      let pulse=events.get(k);
++      if(old&&old.stamp<d.stamp&&d.stamp-old.stamp<=4&&d.volume>=old.volume){
++        const size=entry.qty.map((n,i)=>n-old.qty[i]);
++        const delta=orders.map((n,i)=>n-old.orders[i]);
++        const side=Math.abs(size[0]/old.qty[0])>=Math.abs(size[1]/old.qty[1])?0:1;
++        const unchanged=(side?old.ask===a[0]:old.bid===b[0]);
++        const large=Math.abs(size[side])>=.5*old.qty[side] && Math.abs(size[side])>=.1*q;
++        const traded=d.volume>old.volume;
++        const mark=side?a[0]:b[0];
++        if(large && unchanged){
++          const kind=size[side]>0?'build':'depletion';
++          const replenished=kind==='build' && pulse?.kind==='depletion' && pulse.side===side &&
++            pulse.mark===mark && t-pulse.at<=10 && (traded||pulse.traded);
++          pulse={at:t,k,side,mark,kind:replenished?'refill after trading':kind,traded,
++            size:size[side],delta:delta[side],move:price(mid-old.mid)};
++          events.set(k,pulse);
++        }
++      }
++      rows.push({k,bid:b[0],ask:a[0],orders,skew:price(100*skew),
++        pulse:pulse&&t-pulse.at<=15?pulse:null});
++    }
++    for(const [k,p] of events)if(!now.has(k)||t-p.at>15)events.delete(k);
++    return {now,rows};
++  }
++
++  function termView(ctx,t,atm,last){
++    const result=[];
++    for(const [expiry,quotes] of Object.entries(ctx?.oi||{})){
++      let dc=0,dp=0,matched=0,ce=0,pe=0,max=null;
++      const base=last?.oi?.[expiry];
++      for(let k=atm-500;k<=atm+500;k+=50){
++        const call=quotes[id(k,'CE')],put=quotes[id(k,'PE')];
++        const a=base?.[id(k,'CE')],b=base?.[id(k,'PE')];
++        if(!call||!put||!age(t,call[1],5)||!age(t,put[1],5)||Math.abs(call[1]-put[1])>5)continue;
++        ce+=call[0];pe+=put[0];
++        if(!a||!b||!age(last.t,a[1],5)||!age(last.t,b[1],5)||Math.abs(a[1]-b[1])>5)continue;
++        matched++;
++        for(const [rr,row,prev] of [['CE',call,a],['PE',put,b]]){
++          const d=row[0]-prev[0];
++          if(rr==='CE')dc+=d;else dp+=d;
++          if(d && (!max||Math.abs(d)>Math.abs(max.d)))max={k,rr,d};
++        }
++      }
++      if(ce&&pe)result.push({expiry,ce,pe,matched,dc:matched?dc:null,dp:matched?dp:null,max});
++    }
++    return result;
++  }
++
++  function termChanges(ctx,s,old){
++    const t=s.published_s, near=s.w0, calendars=[], shifts=[];
++    if(!old || !ctx || !near || !age(t,old.t,63) || t-old.t<60)return {calendars,shifts};
++    // Compare exactly the same strikes across observations. A matched offset
++    // cannot identify a transfer, a participant, or the two legs of a trade.
++    for(const far of new Set([s.w1,ctx.monthly])){
++      if(!far || far<=near)continue;
++      for(const rr of ['CE','PE']){
++        const k=id(s.atm,rr);
++        const quotes=[ctx.terms?.[near]?.[k],ctx.terms?.[far]?.[k],
++          old.terms?.[near]?.[k],old.terms?.[far]?.[k]];
++        if(quotes.every((x,i)=>x&&positive(x[0])&&x[1]>=x[0]&&age(i<2?t:old.t,x[2],3)) &&
++           [0,2].every(i=>Math.abs(quotes[i][2]-quotes[i+1][2])<=2)){
++          const [short,long,oldShort,oldLong]=quotes;
++          calendars.push({far,k,change:price((long[0]-short[1])-(oldLong[0]-oldShort[1]))});
++        }
++        for(let n=-10;n<=10;n++){
++          const key=id(s.atm+50*n,rr);
++          const rows=[ctx.oi?.[near]?.[key],ctx.oi?.[far]?.[key],old.oi?.[near]?.[key],old.oi?.[far]?.[key]];
++          if(!rows.every((x,i)=>x&&positive(x[0])&&age(i<2?t:old.t,x[1],5)))continue;
++          const front=rows[0][0]-rows[2][0],back=rows[1][0]-rows[3][0];
++          if(front<0&&back>0)shifts.push({far,k:key,front,back,overlap:Math.min(-front,back)});
++        }
++      }
++    }
++    shifts.sort((a,b)=>b.overlap-a.overlap);
++    return {calendars,shifts:shifts.slice(0,4)};
++  }
++
++  function contextSources(s,b){
++    const t=s.published_s;
++    const a=b?.anchors;
++    if(b?.day!==s.now.slice(0,10)||!age(t,b.made,3.5)||a?.day!==b.day||!age(t,a.made,3.5)||
++       a.made>b.made||a.expiry!==s.w0||a.generation!==s.reconnects)return {};
++    return {a,c:a.context||{}};
++  }
++
++  function stockContext(s,b,c){
++    const stocks=[],markets=[],seen=new Set();
++    for(const [sym,w,sector,stamp,px] of b?.stocks||[]){
++      if(seen.has(sym)||!positive(w))continue;
++      seen.add(sym);
++      const fresh=age(s.published_s,stamp,5)&&stamp<=b.made&&positive(px);
++      const av=b.av?.[sym];
++      const ref=fresh && av && positive(av[1]) && av[0]<=stamp?av:null;
++      const key='cash:'+sym+':'+b.stream;
++      const zone=fresh?window.ApexLevels.cross(s,key,stamp,px):null;
++      stocks.push({sym,w,sector,px:fresh?px:null,line:ref?.[1]??null,from:ref?.[0]??null,
++        gap:ref?price(100*(px/ref[1]-1)):null,s:zone?.support?.strength??null,r:zone?.resistance?.strength??null});
++    }
++    for(const [k,[px,at]] of Object.entries(c?.markets||{})){
++      if(!k.endsWith('|SPOT')&&!k.endsWith('|FUT'))continue;
++      const z=window.ApexLevels.cross(s,k,at,px);
++      if(z)markets.push({k,...z});
++    }
++    return {stocks,markets};
++  }
++
++  function micro(frame,history){
++    // Estimates use a sampled trade direction proxy. Only print a Roll
++    // spread for negative serial covariance. No synthetic impact coefficient.
++    const r=history.filter(x=>x.t>=frame.t-90&&positive(x.px));
++    const changes=[],pairs=[];
++    for(let i=1;i<r.length;i++){
++      const a=r[i-1],b=r[i];
++      if(b.t-a.t>3||!(b.vol>a.vol))continue;
++      const dx=b.px-a.px;
++      changes.push(dx);
++      if(!positive(a.bid)||!(a.ask>a.bid))continue;
++      const side=b.px>=a.ask?1:b.px<=a.bid?-1:0;
++      if(side)pairs.push([side*(b.vol-a.vol),dx]);
++    }
++    const out={n:changes.length,paired:pairs.length};
++    if(changes.length>=20){
++      const avg=mean(changes);
++      const cov=mean(changes.slice(1).map((x,i)=>(x-avg)*(changes[i]-avg)));
++      if(cov<0)out.roll=price(2*Math.sqrt(-cov));
++    }
++    if(pairs.length>=20){
++      const q=mean(pairs.map(r=>r[0])), y=mean(pairs.map(r=>r[1]));
++      const variance=mean(pairs.map(r=>(r[0]-q)**2));
++      if(variance>0)out.lambda=price(1000*mean(pairs.map(r=>(r[0]-q)*(r[1]-y)))/variance);
++    }
++    return out;
++  }
++  function exits(s,hist,ledger){
++    // Supplemental analysis only. Use the FIRST observed complete book
++    // snapshot at or after the decision, even if its quantity is insufficient.
++    // A missing / stale observation must not be replaced by a better price.
++    const t=s.published_s;
++    for(const name of s.conductor?.parallel||[]){
++      const x=name?.accounting?.pending;
++      if(!name?.active||!x || !Number.isSafeInteger(x.qty)||x.qty<1||!positive(s.slice_limit)||
++          !positive(x.depth_buy)||!positive(x.t_in)||!positive(x.exit_trigger_t)||!positive(x.t_out)||
++          x.exit_trigger_t<x.t_in||x.exit_trigger_t>x.t_out||x.t_out>t)continue;
++      const prefix='NIFTY|OPT|'+s.w0+'|';
++      if(!x.key?.startsWith(prefix))continue;
++      const k=x.key.slice(prefix.length);
++      const id=[name.book,x.key,x.t_in,x.exit_trigger_t].join('#');
++      if(ledger.some(v=>v.id===id))continue;
++      const item={id,book:name.book,k,decision:x.exit_trigger_t,qty:x.qty};
++      const stop=x.exit_trigger_t+5;
++      const option=hist.find(v=>v.t>=x.exit_trigger_t&&v.t<=stop&&
++        age(v.t,v.depth?.[k]?.stamp,3)&&v.depth[k].stamp>=x.exit_trigger_t &&
++        v.depth[k].received>=x.exit_trigger_t&&v.depth[k].received<=v.t);
++      if(!option && t<=stop)continue;
++      if(option){
++        const d=option.depth[k];
++        item.stamp=d.stamp;
++        const px=sweep(d.bids,x.qty,false);
++        if(px){
++          item.price=price(px);
++          item.net=price((px-x.depth_buy)*x.qty-fees(x.qty,px*x.qty,false,s.slice_limit)-
++            fees(x.qty,x.depth_buy*x.qty,true,s.slice_limit));
++        }else item.reason='First observed book too thin';
++      }else item.reason='No qualifying observation within 5s';
++      ledger.push(item);
++      if(ledger.length>24)ledger.shift();
++    }
++    return ledger;
++  }
++
++  function create(){
++    let token=null,prev=new Map(),events=new Map(),hist=[],lastSec=0,series=[],peak=null,counts=null,ledger=[];
++    function sample(s,frame,b,restore){
++      const t=s.published_s,sec=Math.floor(t);
++      const group=[s.mode,s.now.slice(0,10),s.w0,s.champion,s.conductor?.policy].join('|');
++      const key=group+'|'+[s.reconnects,s.blackout?.gaps_today].join('|');
++      if(!counts || counts.group!==group){
++        counts={group,first:sec,last:sec-1,n:0,full:0,complete:0,depth:0,any:0,factors:[0,0,0,0,0,0]};
++        series=[];peak=null;ledger=[];
++        if(restore?.counts?.group===group && restore.counts.last<=sec){
++          counts=restore.counts;series=restore.series||[];peak=restore.peak;ledger=restore.ledger||[];
++        }
++      }
++      if(key!==token||sec<lastSec||sec-lastSec>5){
++        token=key;prev=new Map();events.clear();hist=[];
++      }
++      lastSec=sec;
++      const a=frame.current;
++      const good=ok(s.health?.lag_s)&&s.health.lag_s>=-1&&s.feed==='LIVE'&&!s.blackout?.on&&!s.conductor?.inputs?.paused&&!s.pos?.unresolved&&
++        s.health?.lag_s<=5 && positive(t) && positive(s.atm);
++      if(sec>counts.last){
++        counts.last=sec;counts.n++;
++        if(good){
++          counts.full+=Number(a.score!=null);counts.depth+=Number(a.essential);
++          counts.any+=Number(a.coverage>0);
++          counts.complete+=Number(a.rows.every(r=>r.quality>0));
++          a.rows.forEach((r,i)=>{counts.factors[i]+=Number(r.quality>0);});
++        }
++      }
++      if(!good){token=null;return {counts,series,ledger,paused:true};}
++      const {a:source,c}=contextSources(s,b);
++      const q=bookEvents(c,prev,events,t);prev=q.now;
++      const wall=a.rows[4].reactions?.FUT;
++      const present=source?.context===c&&c;
++      const old=hist.findLast(h=>h.t<=t-60&&t-h.t<=63);
++      const terms=termView(c,t,s.atm,old),matched=termChanges(c,s,old);
++      const market=stockContext(s,b?.day===s.now.slice(0,10)&&age(t,b.made,3.5)?b:null,c);
++      const inputs=(s.heroes||[]).filter(h=>validQuote(h)&&(!h.expiry||h.expiry===s.w0));
++      const byKey=new Map();
++      for(const h of inputs){const k=id(h.strike,h.rr);byKey.set(k,byKey.has(k)?null:h);}
++      const stress=scenarios(s,byKey,c);
++      const list=s.pos?inputs.filter(h=>h.rr===s.pos.rr&&h.strike===s.pos.strike):members(s);
++      const rows=[];
++      for(const h of list){
++        const k=id(h.strike,h.rr);
++        if(!byKey.get(k))continue;
++        if(s.pos && s.pos.key!==contract(s,h))continue;
++        const evalAt=s.pos?a:frame.candidates?.get(contract(s,h));
++        rows.push(priceCandidate(s,h,evalAt,c?.depth?.[k],wall,stress));
++      }
++      if(!s.pos)for(const rr of ['CE','PE'])for(const offset of [2,1,0,-1]){
++        const k=id(s.atm-50*sign(rr)*offset,rr);
++        if(!rows.some(r=>r.k===k))rows.push({k,why:'No unique fresh quote'});
++      }
++      const sorted=rows.filter(r=>r.why==='Eligible for comparison').sort((x,y)=>y.adverse-x.adverse||x.friction-y.friction);
++      sorted.forEach((r,i)=>{r.rank=i+1;});
++      const entry=s.pos;
++      const pointer=entry?[entry.key,entry.t_in,entry.src].join('#'):null;
++      const held=entry?rows[0]:null;
++      const profitable=held && positive(held.bid)&&held.bid>entry.entry;
++      const warnings=[];
++      if(!pointer||pointer!==peak?.key)peak=null;
++      if(entry && held && positive(held.bid)){
++        const entryView=frame.reviews.find(r=>r.held)?.entry;
++        if(!peak||held.bid>peak.price){
++          peak={key:pointer,at:t,price:held.bid,points:a.rows.map(r=>r.quality?r.points:null),
++            first:entryView?.factors??null,net:a.net,coverage:a.coverage};
++        }
++        const lost=peak.points.map((v,i)=>ok(v)&&a.rows[i].quality?v-a.rows[i].points:null);
++        if(profitable && ok(lost[2])&&lost[2]>0 && a.rows[2].points<0)
++          warnings.push('Bid still above entry. Queue support has reversed since the best observed bid.');
++        if(profitable && ok(lost[5]) && lost[5]>0 && a.rows[5].points<=0 && a.rows[3].quality && a.rows[3].points<=0)
++          warnings.push('Possible exhaustion. Wing pressure has faded and open interest no longer supports the position.');
++        if(peak.price>entry.entry && held.bid<peak.price)
++          warnings.push('Full-size bid has given back ₹'+price((peak.price-held.bid)*entry.qty)+' from its observed peak, before charges.');
++      }else if(entry)warnings.push('Current all-in exit value cannot be verified.');
++      const priceKey=pointer||[s.atm,a.side].join('|');
++      const signal=a.rows.map(r=>[r.value,r.quality,r.budget]);
++      const match=old?.signal && old.priceKey===priceKey;
++      const comparison=match?signal.reduce((v,[value,quality,budget],i)=>{
++        const [then,q]=old.signal[i], common=budget*Math.min(q,quality);
++        if(common>0){v.before+=common*then/100;v.after+=common*value/100;v.covered+=common;}
++        return v;
++      },{before:0,after:0,covered:0}):null;
++      if(comparison && comparison.covered>0){
++        comparison.changed=a.net-old.net;
++        comparison.shared=comparison.after-comparison.before;
++        comparison.mix=comparison.changed-comparison.shared;
++      }
++      const point={t,signal,priceKey,net:a.net,px:positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null,
++        vol:s.fut_book?.ttq,bid:s.fut_bid,ask:s.fut_ask,oi:c?.oi,terms:c?.terms,depth:c?.depth,
++        premiums:Object.fromEntries(inputs.map(h=>[id(h.strike,h.rr),[h.bid,h.ask]]))};
++      hist.push(point);
++      while(hist.length && hist[0].t<t-100)hist.shift();
++      exits(s,hist,ledger);
++      const microView=micro(point,hist);
++      const distress=[];
++      for(const [k,v] of Object.entries(c?.oi?.[s.w0]||{})){
++        const before=old?.oi?.[s.w0]?.[k],then=old?.premiums[k],h=byKey.get(k);
++        if(!before||!then||!h||!age(t,v[1],5)||!age(old.t,before[1],5)||v[0]>=before[0]||h.bid<=then[1])continue;
++        distress.push({k,oi:v[0]-before[0],bid:price(h.bid-then[1])});
++      }
++      distress.sort((x,y)=>x.oi-y.oi);
++      const support=wall?.support?.strength??null, resistance=wall?.resistance?.strength??null;
++      const bucket=Math.floor(t/5)*5;
++      const event=entry&&ok(entry.t_in)&&entry.t_in>=bucket&&entry.t_in<=t?entry.t_in:null;
++      if(!series.length||series.at(-1)[0]<bucket)
++        series.push([bucket,support,resistance,event]);
++      else if(event && event>=bucket)series.at(-1)[3]=event;
++      while(series.length&&(series[0][0]<bucket-1800||series.length>361))series.shift();
++      const markers=[...new Set([...series.map(p=>p[3]),...(s.trades||[]).map(p=>p.t_in),event]
++        .filter(p=>ok(p)&&p>=t-1800&&p<=t))];
++      const pivots=[];
++      for(const h of members(s)){
++        const k=id(h.strike,h.rr), px=source?.marks?.[k]?.[0];
++        if(!positive(px)||!age(t,source.marks[k][1],5)||source.marks[k][1]>source.made)continue;
++        const confirmed=a.rows[0].matrix?.swings?.rows?.[k];
++        for(const p of [confirmed?.high,confirmed?.low].filter(Boolean)){
++          if(!ok(p.rank)||!positive(p.line)||!p.known||p.known>s.now.slice(11,16))continue;
++          pivots.push({k,kind:p.kind,known:p.known,t:p.t,level:p.line,gap:price(px-p.line),broke:p.broke,rank:p.rank,
++            order:p.rank/(1+Math.abs(px-p.line)/Math.max(.05,px*.005))});
++        }
++      }
++      pivots.sort((a,b)=>b.order-a.order);
++      const distinct=[];
++      for(const p of pivots){
++        if(!distinct.some(o=>o.k===p.k&&Math.abs(o.level-p.level)<.1))distinct.push(p);
++        if(distinct.length===3)break;
++      }
++      const watch=sorted[0];
++      const opinion=entry?'Tracking '+entry.strike+' '+entry.rr+' at the full paper quantity.':
++        watch?'The strongest eligible five-minute scenario is '+watch.k.replace('|',' ')+'. A move of '+watch.room+
++          ' futures points to the nearest tested barrier gives '+watch.adverse+'% modelled net room with IV down one point.':
++          'No candidate clears the evidence, confirmation and full-size cost tests together. '+
++          (rows.filter(r=>r.room).length?'Inspect the missing conditions by strike.':'The price path or execution evidence is incomplete.');
++      return {counts,comparison,series,markers,ledger,peak,warnings,opinion,market,terms,matched,monthly:c?.monthly,weekly:s.w0,next:s.w1,
++        distress:distress.slice(0,3),micro:microView,pivots:distinct,common:source?.common||[],
++        observer:{status:b?.status,attempts:b?.attempts,made:b?.made,stats:b?.stats,delay:b?.max_gap},
++        books:q.rows.sort((x,y)=>Number(!!y.pulse)-Number(!!x.pulse)),rows,stress,
++        route:present?'independent':'waiting'};
++    }
++    return {sample};
++  }
++  window.ApexResearch={create,move,required,sweep,fees,scenarios,termView,termChanges,priceCandidate,exits};
++})();
+diff --git a/apex/static/insights.js b/apex/static/insights.js
+--- a/apex/static/insights.js
++++ b/apex/static/insights.js
+@@ -165,6 +165,12 @@
+     const a=frame.current;
+     set(el('insLedgerBody'),ledger(model.split(a.rows),a.score));
+   }
++  function entryVerdict(e){
++    if(e.score==null)return 'Insufficient evidence to judge this entry.';
++    if(e.grade==='Well supported')return 'Supported at entry. A subsequent loss does not change that reading.';
++    if(e.grade==='Poorly supported')return 'Opposed at entry. A subsequent win does not resolve that conflict.';
++    return 'Mixed at entry. No decisive confirmation in the captured evidence.';
++  }
+   function history() {
+     if(!review.open || !state) return;
+     const logs=frame?.reviews || (typeof state.now==='string' && Array.isArray(state.trades)
+@@ -173,8 +179,8 @@
+       const closed=Number.isFinite(t.pnl_rs)?`${t.pnl_rs>0?'Win':t.pnl_rs<0?'Loss':'Flat'} · ₹${t.pnl_rs.toLocaleString('en-IN')} gross`:'Result unavailable';
+       return `<article><div><strong>${esc(t.time_in)} · ${esc(t.strike)} ${esc(t.rr)} · ${esc(name(t.src))}</strong>
+         <span>${held?'Holding':esc(closed)}</span></div>`+
+-        (e?`<p>${entryReading(e)} · ${esc(e.clock)} · ${number(e.lead)} s before trigger · estimated ${esc(e.qty??'—')} units</p>
+-          ${commentary(e.text)}${e.split?'<details><summary>Points at entry</summary>'+ledger(e.split,e.score)+'</details>':''}`:'<p>Entry evidence unavailable. No matching pre-trigger observation was captured in this tab.</p>')+'</article>';
++        (e?`<p>${entryReading(e)} · ${e.capturedBy==='observer'?'Session observer':'Tab'} · ${esc(e.clock)} · ${number(e.lead)} s before trigger · estimated ${esc(e.qty??'—')} units</p>
++          <p>${esc(entryVerdict(e))}</p>${commentary(e.text)}${e.split?'<details><summary>Points at entry</summary>'+ledger(e.split,e.score)+'</details>':''}`:'<p>Entry evidence unavailable. No valid matching pre-trigger observation was captured.</p>')+'</article>';
+     }).join('');
+     set(el('insHistory'),(paused?'<p>Last reported closed trades only. Current conditions are unavailable.</p>':'')+
+       `<p>Entry grades use the last matching observation up to 1.25 seconds before the trigger. Estimated all-in quantities use that ask. Results come from the paper book before charges and cannot change a grade.</p>`+
+@@ -278,6 +284,7 @@
+       <div>${balance}<small>Against ${number(a.n)} · In favour ${number(a.p)} · Conflict ${a.conflict==null?'—':pct(a.conflict*100)}</small></div>
+       <div><strong>${pct(a.coverage)} covered</strong><small>${status} · Range ${sig(a.lo)} to ${sig(a.hi)}</small></div></div>
+       ${commentary(a.text)}${atEntry}${context}`);
++    window.SessionPanel?.paint(state,frame);
+     showLedger();
+     history();
+   }
+@@ -288,6 +295,7 @@
+   function pause(message='Feed paused · waiting for fresh evidence') {
+     clearTimeout(queued);queued=null;paintKey='';
+     if (paused===message) return;
++    window.SessionPanel?.clear();
+     paused=message; frame=null; calc?.reset(); peers.hidden=true;
+     heldStrip(null);
+     set(el('insAnchors'),'');
+@@ -315,7 +323,7 @@
+     const available=a.rows.filter(r=>r.quality>0).length;
+     set(el('insHeadline'),`<span>${labels(a)} · ${number(a.coverage)}% covered</span>`+
+       (frame.other?`<span>ATM · ${labels(frame.other)} · ${number(frame.other.coverage)}% covered</span>`:'')+
+-      `<span>${available}/6 factors${count}</span>`);
++      `<span>${available}/6 factors${count} · ${frame.sessionStamp?'Observer '+esc(a.clock):'Tab · '+esc(a.clock)}</span>`);
+     const watchStatus=el('insWatchStatus');
+     if(watchStatus) text(watchStatus,`${a.strike??'—'} ${a.side} · AVWAP ${sig(a.rows[0].value)} · Levels ${sig(a.rows[4].value)}`);
+     expanded();sideDetail();
+@@ -332,7 +340,11 @@
+     try {
+       if (!s) return;
+       state=s; host.hidden=classic;
+-      if(s.mode==='live') window.beginNiftyBreadth?.();
++      if(s.mode==='live'){
++        window.beginNiftyBreadth?.();
++        try { window.SessionPanel?.load(s,calc,()=>{if(state===s && paused)history();}); }
++        catch { window.SessionPanel?.clear(); }
++      }
+       if (s.published_s!==lastStamp) { lastStamp=s.published_s; arrived=performance.now(); }
+       else if (s.mode==='live' && s.feed!=='DONE' && s.phase!=='CLOSED' && performance.now()-arrived>4500) { checkAge(4500); return; }
+       if (s.pos?.unresolved) { pause('Position unresolved · waiting for verified data'); return; }
+@@ -349,6 +361,7 @@
+       }
+       if (strike!=null && !strikes(s).includes(strike)) strike=null;
+       frame=calc.next(s,side,strike);
++      frame=window.SessionPanel?.choose(s,frame,calc)||frame;
+       if (classic) {watch.hidden=true;paintKey='';return;}
+       // Every publication above was scored and journalled. Only combine DOM
+       // paints during a burst of flat, equivalent-status messages. The normal
+@@ -391,6 +404,8 @@
+ 
+   // Preserve the five familiar shortcuts. The dropdown adds direct jumps without a new bar.
+   const links=[['peerBooks','Conductor books'],['heldcard','Held trade · factor changes'],['marketEvidence','LIVE scores'],['insBasket','Compare eight premiums'],['insReview','Entry review'],
++    ['sessionRoom','All-in scenarios'],['sessionZones','Level history'],['sessionBreadth','Cash anchors'],
++    ['sessionQueue','Order events'],['sessionRisk','Writer pressure'],['sessionHealth','Availability'],
+     ['swatch','Side Watch'],['insWatch','Anchor & level detail'],...ids.map((id,i)=>[id,factors[i]])];
+   const visited=new Set(links.map(x=>x[0]));
+   for(const node of document.querySelectorAll('main > section')) {
+diff --git a/apex/static/panels.js b/apex/static/panels.js
+--- a/apex/static/panels.js
++++ b/apex/static/panels.js
+@@ -14,13 +14,25 @@
+ 
+   // a replay or simulator on its own port writes indicators_<port>.json; the live system (8780) the plain name
+   const SUF = location.port && location.port !== "8780" ? "_" + location.port : "";
+-  function get(name, ms, take) {
++  // Reuse the existing requests. Count transport and rendering failures
++  // separately from readiness. A valid JSON file can still be stale.
++  const polls=window.apexPanelPolls=Object.create(null);
++  function get(name, ms, take) {
++    const count=polls[name]={tries:0,received:0,errors:0,last:null,status:"Waiting",stamp:null};
++    function observe(j){
++      count.tries++;
++      count.last=Date.now()/1000;
++      count.stamp=Number.isFinite(j?.made)?j.made:null;
++      count.status=!j?"No response":j.ok===false?"Not ready":"Received";
++      if(j)count.received++;
++      try {take(j);}
++      catch(e){count.errors++;count.status="Render failed";console.warn("panels:",name,e);}
++    }
+     let miss = 0;                                             // 13 Dec: a file that is not there is asked for less often
+     const run = () => {
+       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 4000);
+       fetch(`/static/live/${name}${SUF}.json?ts=${Date.now()}`, { cache: "no-store", signal: ctl.signal })
+-        .then((r) => { miss = r.status === 404 ? miss + 1 : 0; return r.ok ? r.json() : null; }).then((j) => { try { take(j); } catch (e) { console.warn("panels:", name, e); } })
+-        .catch(() => { try { take(null); } catch (e) { /* nothing */ } })
++        .then((r) => { miss = r.status === 404 ? miss + 1 : 0; return r.ok ? r.json() : null; }).then(observe,()=>observe(null))
+         .finally(() => { clearTimeout(tm); setTimeout(run, (name !== "nifty_breadth" && document.visibilityState === "hidden" ? ms * 4 : ms) * (miss > 5 ? 5 : 1)); });
+     };
+     run();
+@@ -54,8 +66,13 @@
+   }
+ 
+   // 6 Dec: the four phases and the five scores of the owner's third document, each with its counted record
+-  function phaseBlock(p) {
+-    if (!p) return '<p class="ic-note">Phase and its five scores unavailable for this minute.</p>';
++  function phaseBlock(p,status) {
++    if (!p) {
++      const text=status==='insufficient_inputs'?'Waiting for enough valid observations.':
++        String(status).startsWith('calculation_failed_')?'Phase calculation failed. Check indicator diagnostics ('+esc(status.slice(19))+').':
++        'No status from this worker.';
++      return '<p class="ic-note">Phase and its five scores unavailable for this minute. '+text+'</p>';
++    }
+     const dirw = p.dir === 1 ? "upward" : p.dir === -1 ? "downward" : "";
+     const steps = ["compression", "pressure building", "breakthrough", "expansion"];
+     const rail = steps.map((s, i) => `<span class="ph-step${p.code === i + 1 ? " on" + (p.dir === 1 ? " up" : p.dir === -1 ? " dn" : "") : ""}">${i + 1} ${esc(s)}</span>`).join(`<i>›</i>`);
+@@ -128,7 +145,7 @@
+         <div class="ic-spark"><small>Bullish minus bearish through the day, now ${sgn(c.net, 0)}</small>${spark(v.hist || {})}</div>
+       </div>
+       ${bar(c.bull, c.side, c.bear)}
+-      ${phaseBlock(v.phase)}
++      ${phaseBlock(v.phase,v.phase_status)}
+       <div class="ic-cats">${(v.cats || []).map((k) => `<div class="ic-cat"><span class="nm">${esc(k.name)}</span>
+         <span class="ct"><span class="up">${k.bull}</span> · ${k.side} · <span class="down">${k.bear}</span></span>${bar(k.bull, k.side, k.bear)}</div>`).join("")}</div>
+       ${note}`;
+diff --git a/apex/static/session-panel.css b/apex/static/session-panel.css
+new file mode 100644
+--- /dev/null
++++ b/apex/static/session-panel.css
+@@ -0,0 +1,22 @@
++/* Compact until expanded. Keep the existing LIVE layout and type scale. */
++#sessionEvidence, #sessionWatch { min-width:0; max-width:100%; overflow-wrap:anywhere; }
++#sessionEvidence[hidden], #sessionEvidence details[hidden] { display:none!important; }
++#sessionEvidence { border-top:1px solid #334358; margin-top:9px; padding-top:6px; }
++#sessionEvidence p, #sessionWatch p { font-size:14px; line-height:1.42; margin:7px 0; }
++#sessionPulse small { display:block; color:#b8c8d8; font-size:12px; }
++#sessionEvidence summary { padding:8px 4px; cursor:pointer; }
++#sessionEvidence details { max-width:100%; min-width:0; border-bottom:1px solid #2c3e50; }
++#sessionEvidence details>div, #sessionWatch { max-height: min(65vh,580px); overflow:auto; scrollbar-gutter:stable; }
++#sessionEvidence svg { width:100%; display:block; background:#101c2a; max-height:240px; }
++.sessionWarn { border-left:3px solid #f5bd67; padding-left:10px; color:#ffd192; }
++.sessionRates { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
++.sessionRates span { font-size:12px; color:#bdcfdd; padding:4px 6px; background:#142435; border-radius:4px; }
++.sessionRates b { color:#9ed7ff; font-variant-numeric:tabular-nums; }
++.sessionTable { overflow:auto; max-width:100%; margin:7px 0; }
++.sessionTable table { width:100%; font-size:13px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
++.sessionTable td,.sessionTable th { white-space:nowrap; text-align:right; padding:5px 8px; border-bottom:1px solid #2c4054; }
++.sessionTable td:first-child,.sessionTable th:first-child { text-align:left; position:sticky; left:0; background:#122131; }
++.sessionTable th { color:#b3c7da; }
++.sessionTable caption { text-align:left; padding:5px 0; color:#96cdf4; }
++@media(max-width:800px){ .sessionRates{grid-template-columns:repeat(3,minmax(0,1fr))} }
++@media(max-width:440px){ .sessionRates{grid-template-columns:repeat(2,minmax(0,1fr))} .sessionTable td,.sessionTable th{padding:5px} }
+diff --git a/apex/static/session-panel.js b/apex/static/session-panel.js
+new file mode 100644
+--- /dev/null
++++ b/apex/static/session-panel.js
+@@ -0,0 +1,223 @@
++// Session evidence is read-only. A missing or late observer can never pause LIVE.
++(() => {
++  'use strict';
++  const el=id=>document.getElementById('session'+id), ok=Number.isFinite;
++  const host=el('Evidence');
++  if(!host)return;
++  const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++  const fmt=(n,places=2)=>ok(n)?String(+n.toFixed(places)):'—';
++  const pct=x=>ok(x)?fmt(x,1)+'%':'—';
++  const clock=t=>ok(t)?new Date((t+19800)*1000).toISOString().slice(11,19):'—';
++  const signed=n=>ok(n)?(n>0?'+':'')+fmt(n):'—';
++  const leg=k=>String(k||'—').replaceAll('|',' ');
++  const note=x=>'<p>'+esc(x)+'</p>';
++  const fill=(e,value)=>{if(e&&e._body!==value){e.innerHTML=value;e._body=value;}};
++  const table=(title,head,rows)=>'<div class="sessionTable" tabindex="0"><table><caption>'+esc(title)+
++    '</caption><thead><tr>'+head.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
++    rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
++  function identity(s){
++  const p=s.pos;
++  return JSON.stringify([s.mode,s.now.slice(0,10),s.w0,s.atm,s.reconnects,s.blackout?.gaps_today,
++    p?.key,p?.t_in,p?.trigger_t,p?.src,p?.qty,s.trades?.[0]?.t_in,s.book?.capital,s.feed,!!s.blackout?.on]);
++}
++
++  let merged=null,mergedAt=0,saved=null,busy=false,due=-Infinity,last=null,fail=false;
++  const same=(s,p)=>p?.version===1 && p.day===s.now.slice(0,10) && ok(p.at) &&
++    p.at<=s.published_s && p.journal?.scope===('apex.evidence.v5.'+JSON.stringify([s.mode,s.champion,
++      p.day,s.conductor?.policy??null,[...(s.conductor?.features||[])].sort(),!!s.conductor?.fault]));
++  function load(s,calc,notify){
++    if(!calc||!s.now)return;
++    if(same(s,saved) && (saved!==merged || s.published_s<mergedAt)){calc.merge(s,saved.journal);merged=saved;mergedAt=s.published_s;}
++    if(busy || performance.now()<due || document.hidden)return;
++    const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),2400);
++    busy=true;due=performance.now()+920;
++    fetch('/api/evidence',{signal:abort.signal,cache:'no-store'}).then(r=>{
++      if(!r.ok)throw Error('No observer');
++      return r.json();
++    }).then(p=>{
++      if(p?.version!==1||!ok(p.at))throw Error('Invalid snapshot');
++      saved=p;fail=false;
++      if(same(s,p) && (s.feed==='DONE'||s.phase==='CLOSED')){calc.merge(s,p.journal);notify();}
++    }).catch(()=>{fail=true;}).finally(()=>{clearTimeout(timeout);busy=false;});
++  }
++  function choose(s,f,calc){
++    try{
++      const p=saved;
++      if(!same(s,p)||identity(s)!==p.tx||p.analysis?.paused!==undefined||!p.analysis?.counts||
++          s.published_s-p.at>2.2||!Array.isArray(p.candidates))return f;
++      const map=new Map(p.candidates);
++      const key=(k,r)=>'NIFTY|OPT|'+s.w0+'|'+k+'|'+r;
++      const a=f.current,other=a.side==='CE'?'PE':'CE';
++      let x=s.pos?p.held:map.get(key(a.strike,a.side));
++      const y=s.pos?null:map.get(key(s.atm,other));
++      if(!x||x.at!==p.at||x.side!==a.side||x.strike!==a.strike||x.qty!==a.qty||
++         !Array.isArray(x.rows)||x.rows.length!==6||(!s.pos&&(!y||y.at!==p.at)))return f;
++      const atm=map.get(key(s.atm,a.side));
++      // Never combine observations across instants. Only use the matching
++      // ATM matrix from the same timestamp. Show its timestamp explicitly.
++      if(!x.rows[0].matrix&&atm?.rows[0].matrix){
++        const matrix={...atm.rows[0].matrix,selected:x.strike+' '+x.side};
++        x={...x,rows:[{...x.rows[0],matrix},...x.rows.slice(1)]};
++      }
++      if(!x.text)x={...x,text:window.ApexEvidence.describe(x)};
++      return {current:x,other:y,reviews:calc.review(s),candidates:s.pos?null:map,
++        sessionStamp:p.at,pack:p};
++    }catch{return f;}
++  }
++  const names=['AVWAP','Nifty 50','Queue','OI','S/R','Wing IV'];
++  function pulse(p,f){
++    const {analysis:d,health:h}=p,c=d.counts,span=c.last-c.first+1;
++    let out='<div class="sessionRates">'+names.map((k,i)=>'<span>'+k+' <b>'+pct(100*c.factors[i]/span)+'</b></span>').join('')+'</div>';
++    const at=clock(p.at);
++    out+='<small>Seconds with evidence since '+clock(c.first)+' IST · '+(p.held?'held':'ATM call')+' · '+c.n+'/'+span+' sampled · full grade '+pct(100*c.full/span)+' · snapshot '+at+'</small>';
++    if(h.failures||h.skipped||h.capped)out+=note(h.skipped+' dashboard publications skipped · '+h.failures+' observer errors'+(h.capped?' · daily recording limit reached':'')+'. See Availability.');
++    if(d.comparison?.covered>0){
++      const m=d.comparison;
++      out+=note((f.pack.held?'Held contract':'ATM call')+' · 1m balance change '+signed(m.changed)+' pts. Shared evidence '+signed(m.shared)+
++        ' pts on '+pct(m.covered)+' common weight. Coverage changes account for '+signed(m.mix)+' pts.');
++    }
++    out+=note(d.opinion);
++    if(d.peak)out+=note('Best observed full-size exit bid ₹'+fmt(d.peak.price)+' at '+clock(d.peak.at)+' IST. Compare entry, peak and now in All-in comparison.');
++    if(d.warnings.length)out+='<div class="sessionWarn">'+d.warnings.map(note).join('')+'</div>';
++    if(d.distress.length)out+=note('Premium up through the prior ask while OI fell · '+d.distress.map(x=>leg(x.k)+' ('+signed(x.oi)+')').join(', ')+'. Covering is possible. The seller is unknown.');
++    return out;
++  }
++  function Room(d,f){
++    const rows=d.rows.slice().sort((a,b)=>(a.rank||99)-(b.rank||99)||a.k.localeCompare(b.k));
++    const needs=(r,i)=>r.needs?fmt(r.needs[i][1],1)+' / '+fmt(r.needs[i][2],1):'—';
++    let out=table('Five-minute scenarios · net % after modelled charges', ['Rank','Contract','Units','Buy ₹','Sell ₹','Room pts','IV flat','IV −1','Reason'],
++      rows.map(r=>[r.rank,leg(r.k),r.q,fmt(r.buy),fmt(r.bid),fmt(r.room),pct(r.base),pct(r.adverse),r.why]));
++    out+=table('Required favourable futures points · flat IV / IV down one point',['Contract','Net +10%','Net +20%','Net +30%'],
++      rows.map(r=>[leg(r.k),...([0,1,2].map(i=>needs(r,i)))]));
++    out+=note('Held rows use entry cost. Flat rows walk the displayed asks and bids at the full estimated quantity. A second observation can differ. Projections apply local delta, capped gamma, elapsed theta and vega to the observed exit bid. Room ends at a tested barrier. Targets ignore barriers and stop at 200 points. These are sensitivities, with no estimated hit probability.');
++    if(d.peak){
++      const before=f.reviews.find(r=>r.held)?.entry?.factors;
++      out+=table('Weighted points at separate observations',['Factor','Pre-trigger','Best bid','Current','From best bid'],
++        f.current.rows.map((r,i)=>{const x=r.quality?r.points:null,y=d.peak.points[i];return [r.label,signed(before?.[i]),signed(y),signed(x),signed(ok(x)&&ok(y)?x-y:null)];}));
++    }
++    if(d.ledger.length)out+=table('Supplementary exits · first observed aligned book within five seconds of decision · no cash carry',
++      ['Account','Decision IST','Contract','Units','Delay s','Sell ₹','Net ₹','Coverage'],
++      d.ledger.slice().reverse().map(v=>[v.book,clock(v.decision),leg(v.k),v.qty,fmt(v.stamp-v.decision),fmt(v.price),signed(v.net),v.reason||'Observed depth estimate']));
++    return out;
++  }
++  function Zones(d,f){
++    const edge=d.series.at(-1)?.[0]??0;
++    const x=t=>Math.round(720*(1-(edge-t)/1800));
++    const path=(col,colour)=>{
++      let p='',last=null;
++      for(const [t,a,b] of d.series){
++        const value=col===1?a:col===2?b:ok(a)&&ok(b)?a-b:null;
++        if(!ok(value)){last=null;continue;}
++        p+=(last!==null&&t-last<=5?'L':'M')+x(t)+' '+(108-value)+'h.5';last=t;
++      }
++      return p?'<path d="'+p+'" stroke="'+colour+'" fill="none" stroke-width="2"/>':'';
++    };
++    const trace='<svg viewBox="0 0 720 216" role="img" aria-label="Support, resistance and their signed difference. Vertical lines mark entries.">'+
++      '<path d="M0 8H720M0 108H720M0 208H720" stroke="#73849a" opacity=".45"/>'+
++      d.markers.filter(t=>t>=edge-1800).map(t=>'<path stroke="#efd188" stroke-dasharray="4 4" d="M'+Math.min(719,x(t))+' 0v216"/>').join('')+
++      path(1,'#60dcb0')+path(2,'#ff8a89')+path(3,'#89beff')+'</svg>';
++    const zone=z=>z?fmt(z.level)+' · '+z.strength+'/100 · '+z.count+'×':'—';
++    return note('Five-second samples · green support · red resistance · blue support minus resistance · gold entry. Scale +100 to −100. Gaps mean no measured reaction.')+trace+
++      note(clock(edge-1800)+' – '+clock(edge)+' IST')+
++      table('Levels · strength · confirmed reactions',['Instrument','Last','Support','Resistance'],
++      [...Object.entries(f.current.rows[4].reactions||{}).map(([k,v])=>({k,...v})),...d.market.markets.filter(r=>r.k!=='NIFTY|FUT')]
++        .map(r=>[leg(r.k),fmt(r.price),zone(r.support),zone(r.resistance)]));
++  }
++  function Breadth(d){
++    const r=d.market.stocks;
++    return note(r.filter(z=>ok(z.px)).length+' fresh independent candles. These averages weight one-second cash closes by reported volume from the first accepted bar in the connection. A reconnect starts a new anchor. Only the separate constituent factor scores returns.')+
++      table('Cash context · one row per symbol',['Name','Sector','Weight','Price','Anchor','From IST','Gap','S','R'],
++        r.slice().sort((a,b)=>b.w-a.w).map(z=>[z.sym,z.sector,fmt(z.w,4),fmt(z.px),fmt(z.line),clock(z.from),pct(z.gap),z.s,z.r]));
++  }
++  function Queue(d){
++    const m=d.micro;
++    return note('The event detector compares unchanged best prices and requires a change of at least half the prior queue and 10% of visible depth. Volume rising alongside depletion is consistent with trading. It cannot distinguish a fill from a cancellation or count people.')+
++      table('Displayed queues · up to five levels · events last 15 seconds',['Contract','Bid / ask','Orders B / A','Size skew','Event','Δ qty','Δ orders','Volume rose','Δ mid'],
++        d.books.map(r=>{const p=r.pulse;return [leg(r.k),fmt(r.bid)+' / '+fmt(r.ask),r.orders.join(' / '),pct(r.skew),
++          p?clock(p.at)+' '+(p.side?'Ask ':'Bid ')+p.kind+' @ '+fmt(p.mark):null,signed(p?.size),signed(p?.delta),p?p.traded?'Yes':'No':null,signed(p?.move)];}))+
++      note('Nifty futures · 90 seconds · Roll spread '+fmt(m.roll,3)+' ('+m.n+' changes) · signed-volume slope '+fmt(m.lambda,3)+' pts / 1,000 units ('+m.paired+' pairs). Sampled proxies require 20 observations and a valid covariance or variance. No score credit.');
++  }
++  function Risk(d){
++    const z=d.stress;
++    const labels=[...new Set([d.weekly,d.next,d.monthly].filter(Boolean))];
++    return note('Matched call and put observations in ±500 points. Changes use the same strike and expiry 60–63 seconds earlier. The next and monthly dates can coincide. Missing legs stay blank.')+
++      table('Open interest by expiry',['Date','Call OI','Put OI','Pairs Δ','Δ CE','Δ PE','Largest change'],
++        labels.map(day=>{const r=d.terms.find(x=>x.expiry===day);return [day,r?.ce,r?.pe,r?.matched,signed(r?.dc),signed(r?.dp),r?.max?r.max.k+' '+r.max.rr+' '+signed(r.max.d):null];}))+
++      (d.matched.shifts.length?table('Opposing OI changes · possible rolls only',['Strike','Further expiry','Front Δ','Further Δ'],
++        d.matched.shifts.map(x=>[leg(x.k),x.far,signed(x.front),signed(x.back)])):note('No matched near decline and further increase observed.'))+
++      (d.matched.calendars.length?table('Short front, long further · change in close-out mark over about a minute',['Strike','Further expiry','₹ per unit'],
++        d.matched.calendars.map(x=>[leg(x.k),x.far,signed(x.change)])):note('Calendar needs two matched, fresh maturities at both endpoints.'))+
++      table('Hypothetical seller P&L · ₹ per unit · five minutes · IV +1 point',
++        ['Structure at '+z.at,...z.shifts.map(x=>signed(x)+' pts')],z.result.map(r=>[r.name,...r.pnl.map(signed)]))+
++      note('Scenario marks omit friction and changes in skew. Credit spreads and the butterfly use 50-point wings. The condor sells ±50 and buys ±100. Ratios buy one ATM and sell two 50 points out. The hedged straddle offsets initial delta once. No inference of actual positions, intent or forced exits.');
++  }
++  function polls(){
++    const stats=Object.entries(window.apexPanelPolls||{});
++    if(!stats.length)return '';
++    return table('Dashboard file requests since this tab opened · delivery only',
++      ['File','Received','Requests','Delivery','Last attempt','Last file time','Status','Render errors'],
++      stats.map(([k,v])=>[k,v.received,v.tries,pct(100*v.received/v.tries),clock(v.last),clock(v.stamp),v.status,v.errors]))+
++      note('Delivery is separate from market freshness. Trade-only panels can be inactive while flat. The agreement file changes on events.');
++  }
++  function Health(d,f,s){
++    if(!d)return note('Observer history unavailable. Showing this tab’s file deliveries only.')+polls();
++    const c=d.counts,span=c.last-c.first+1,h=f.pack.health,o=d.observer,sys=s.conductor?.inputs;
++    const active=Object.entries(sys?.activity||{}).map(([event,count])=>[event,count]);
++    const n=d.market.stocks.filter(r=>ok(r.px)).length;
++    return polls()+note('Observer since '+clock(c.first)+' IST · '+span+' elapsed seconds including gaps. Flat observations follow ATM calls. Held observations follow the actual trade. A small partial reading counts as available. The combined grade still requires 75/100 and full bid evidence.')+
++      table('Seconds of coverage',['Measure','Seconds','Share'],[...names.map((k,i)=>[k,c.factors[i]]),['All six present',c.complete],['Full-size top bid & flow',c.depth],['Qualified score',c.full],['Missing seconds',span-c.n]].map(([k,v])=>[k,v,pct(100*v/span)]))+
++      note('Observer launches '+h.starts+' · skipped publications '+h.skipped+' · observer errors '+h.failures+' · journal '+fmt(h.bytes/1048576,1)+' / 128 MiB. Publication gaps measure observer sampling only. They cannot count lost broker ticks.')+
++      note('Cash stream · '+(o.status||'No status')+' · '+n+'/50 recent · '+(o.attempts??'—')+' connections attempted · largest interval '+fmt(o.delay)+'s · last report '+clock(o.made)+' IST · '+d.route+' anchors.')+
++      (o.stats?table('Candle checks',['Status','Count'],Object.entries(o.stats)):'')+
++      note('Eight premiums with depth · '+d.rows.filter(x=>d.books.some(b=>b.k===x.k)).length+'/'+d.rows.length+
++        ' under review · futures '+(d.books.some(b=>b.k==='NIFTY|FUT')?'present':'missing')+'.')+
++      note('Primary recorder '+(s.health?.rec_state===1?'running':s.health?.rec_state===-1?'stopped':'unverified')+
++        ' · backlog '+fmt(s.health?.rec_backlog,0)+' · dropped '+fmt(s.health?.rec_dropped,0)+
++        ' · packet errors '+fmt(s.health?.packet_errors,0)+'. These counters cannot measure packets never delivered upstream.')+
++      note('Turn book '+(sys?.turn_busy?'occupied for '+fmt(sys.turn_held_s,0)+'s':sys?.turn_busy===false?'flat':'unknown')+
++        ' · entry path history '+fmt(sys?.history_s,0)+' / '+fmt(sys?.required_s,0)+'s · engine step '+fmt(s.loop_ms)+' ms.')+
++      (active.length?table('Conductor events since start',['Event','Count'],active):note('No conductor event counters received.'));
++  }
++  function Watch(d){
++    const keys=d.rows.map(r=>r.k);
++    return (d.pivots.length?table('Nearest prominent option swings · ranked by prominence and proximity',['Contract','Swing','Confirmed','Anchor','Gap','Break'],
++      d.pivots.map(p=>[leg(p.k),p.t+' '+p.kind,p.known,fmt(p.level),signed(p.gap),p.broke?'Yes':'No'])):note('Waiting for a confirmed premium pivot.'))+
++      d.common.map(p=>table('From futures '+p.kind+' at '+p.start+' · confirmed '+p.known,['Contract','Common-time AVWAP'],
++        keys.filter(k=>ok(p.lines[k])).map(k=>[leg(k),fmt(p.lines[k])]))).join('');
++  }
++  const panels={Room,Zones,Breadth,Queue,Risk,Health,Watch};
++  function detail(id){
++    const e=el(id);
++    if(!e||!last||(!last[1].pack&&id!=='Health')||!(id==='Watch'?e.parentElement.open:e.open))return;
++    const [s,f]=last;
++    try{fill(id==='Watch'?e:e.lastElementChild,panels[id](f.pack?.analysis,f,s));}
++    catch{fill(id==='Watch'?e:e.lastElementChild,note('Detail unavailable for this observation.'));}
++  }
++  for(const id of Object.keys(panels)){
++    const e=el(id);
++    (id==='Watch'?e?.parentElement:e)?.addEventListener('toggle',()=>detail(id));
++  }
++  function clear(){
++    last=null;host.hidden=true;fill(el('Watch'),'');
++    for(const id of Object.keys(panels))if(id!=='Watch'&&el(id))el(id).hidden=true;
++  }
++  function paint(s,f){
++    try{
++      if(s.mode!=='live'){clear();return;}
++      if(!f.pack){
++        clear();host.hidden=false;
++        last=[s,f];
++        if(el('Health'))el('Health').hidden=false;
++        detail('Health');
++        fill(el('Pulse'),note('Tab readings only · '+(fail?'session observer unavailable':'waiting for a matching session snapshot')+'. Session history and cross-market comparisons are unavailable.'));
++        return;
++      }
++      host.hidden=false;
++      if(last?.[1].pack===f.pack && last[1].current.side===f.current.side && last[1].current.strike===f.current.strike)return;
++      last=[s,f];
++      fill(el('Pulse'),pulse(f.pack,f));
++      for(const id of Object.keys(panels)){if(el(id))el(id).hidden=false;detail(id);}
++    }catch{clear();}
++  }
++  window.SessionPanel={load,choose,paint,clear};
++})();
+diff --git a/research/design157/live_session.cjs b/research/design157/live_session.cjs
+new file mode 100644
+--- /dev/null
++++ b/research/design157/live_session.cjs
+@@ -0,0 +1,221 @@
++'use strict';
++// Constructed messages only. No broker, tape, HTTP, Python or real writes.
++const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
++const root=path.resolve(__dirname,'../..'),source=file=>fs.readFileSync(path.join(root,'apex',file),'utf8');
++const w={evidenceObserver:true};
++for(const name of ['levels','stocks','flows','model','research'])
++  vm.runInNewContext(source('static/insight-'+name+'.js'),{window:w});
++const {create,move,required,fees,sweep,termChanges,priceCandidate}=w.ApexResearch;
++const day='2026-12-22',front=day,next='2026-12-29';
++const t=Date.parse(day+'T10:00:00+05:30')/1000;
++const key=(strike,rr)=>'NIFTY|OPT|'+front+'|'+strike+'|'+rr;
++const sample=sec=>({
++  now:new Date((t+sec+19800)*1000).toISOString().slice(0,19).replace('T',' '),published_s:t+sec,
++  mode:'live',champion:'conductor',feed:'LIVE',w0:front,w1:next,reconnects:0,
++  blackout:{on:false,gaps_today:0},health:{lag_s:.3},atm:25000,lot_size:65,slice_limit:1755,
++  book:{capital:100000},trades:[],greek_age_s:.1,fut_ltp:25010,fut_trade_age_s:.2,fut_age:.1,
++  heroes:[24900,24950,25000,25050,25100].flatMap(strike=>['CE','PE'].map(rr=>({
++    rr,strike,bid:99,ask:100,iv:15,age_s:.2,bqty:2000,aqty:2000,depth_age_s:.1,depth_bid:99,
++    depth_bqty:2000,ttq:1000+65*sec,sbo:10,sso:10,imb_o:0,imb_q:0,
++    delta:rr==='CE'?.5:-.5,gamma:.004,theta:-.01,vega:3})))
++});
++const s=sample(0),h=s.heroes[4],put=s.heroes[5];
++assert.equal(sweep([[99,65],[98,65]],130,false),98.5);
++assert.equal(sweep([[99,65]],130,false),null);
++assert.equal(sweep([[99,65],[100,65]],130,false),null);
++assert.equal(sweep([[99,65],[99,65]],130,true),null);
++assert.equal(sweep([[99,65],[100,65]],130,true),99.5);
++assert.equal(sweep([[99,0]],1,true),null);
++assert.ok(Math.abs(fees(1756,100000,false,1755)-(1.18*(40+35.63)+150))<.00001);
++assert.equal(move(h,80,5,-1),move(put,-80,5,-1));
++assert.equal(move({...h,gamma:.5},100,0,0),99.75);
++assert.ok(required(h,10,5,-1)>required(h,10,5,0));
++assert.equal(required(h,500,5,0),null);
++const depth={stamp:t-.1,asks:[[100,1200,7]],bids:[[99,1000,9]],volume:100};
++const a={qty:975,coverage:86,grade:'Well supported',score:41,net:41,pending:false,rows:Array.from({length:6},()=>({value:23}))};
++const judge=(d=depth,extra={},model=h)=>priceCandidate(s,model,{...a,...extra},d,{resistance:{distance:60}},{n:0});
++assert.equal(judge().why,'Eligible for comparison');
++assert.equal(judge({...depth,stamp:t+.1}).buy,undefined);
++assert.equal(judge({...depth,bids:[]}).bid,undefined);
++assert.equal(judge({...depth,bids:[[99,200,5]]}).bid,undefined);
++assert.equal(judge(depth,{score:null}).why,'Combined grade withheld');
++assert.equal(judge(depth,{pending:true}).why,'Confirmation or support incomplete');
++assert.equal(judge(depth,{qty:1040},{...h}).needs,undefined);
++assert.equal(judge(depth,{}, {...h,gamma:null}).bid,99);
++assert.equal(judge(depth,{}, {...h,gamma:null}).needs,undefined);
++const terms=(at,v)=>({t:at,monthly:next,
++  terms:{[front]:{'25000|CE':[100+v,101+v,at]},[next]:{'25000|CE':[120,121,at]}},
++  oi:{[front]:{'25000|CE':[200-5*v,at]},[next]:{'25000|CE':[400+v,at]}}});
++let result=termChanges(terms(t,10),s,terms(t-60,0));
++assert.equal(result.calendars.length,1);
++assert.equal(result.calendars[0].change,-10);
++assert.equal(result.shifts[0].overlap,10);
++assert.equal(termChanges(terms(t,10),s,terms(t-50,0)).shifts.length,0);
++assert.equal(termChanges(terms(t+1,10),s,terms(t-60,0)).calendars.length,0);
++assert.equal(termChanges(terms(t,10),{...s,atm:25050},terms(t-60,0)).calendars.length,0);
++const exitCase={...sample(1),conductor:{parallel:[{book:'test',active:true,accounting:{pending:{
++  key:key(25000,'CE'),t_in:t-20,exit_trigger_t:t,t_out:t+.8,qty:975,depth_buy:98
++}}}]}};
++const snap=(stamp,qty)=>({t:t+1,depth:{'25000|CE':{stamp,received:stamp,bids:[[99,qty,1]]}}});
++const quote=w.ApexResearch.exits;
++assert.equal(quote(exitCase,[snap(t-.1,2000)],[]).length,0);
++assert.equal(quote(exitCase,[snap(t-.1,2000),snap(t+.2,2000)],[])[0].price,99);
++assert.equal(quote(exitCase,[snap(t+.1,65),snap(t+.2,2000)],[])[0].price,undefined);
++assert.equal(quote({...exitCase,published_s:t+8},[snap(t+7,2000)],[])[0].net,undefined);
++const position={key:key(25000,'CE'),src:'test',qty:975,strike:25000,rr:'CE',entry:91,trigger_t:t+.5,t_in:t+.8};
++function auxiliary(m){
++  const b=require('./live_avwap.cjs').observer(m);
++  b.anchors.context={...terms(m.published_s,2),markets:{'BANK|SPOT':[51111,m.published_s]},
++    depth:{'25000|CE':{...depth,stamp:m.published_s}}};
++  b.stream='ok';b.stocks=[['EXAMPLE',1,'Example',m.published_s,270]];
++  return b;
++}
++// The front contract on expiration day loses prior-location credit only
++// for the shared decrease. Mirror the same comparison on the put.
++const decay=auxiliary(s);
++for(const k of ['25000|CE','25000|PE']){
++  decay.anchors.options[k]=[90,110,120];
++  decay.anchors.marks[k]=[100,t];
++}
++decay.anchors.swings=null;
++w.niftyBreadth=[decay];
++const pair=w.ApexLevels(s,'CE',{}).anchor.breakdown.pairs[0];
++assert.equal(pair.own.open,.5);assert.equal(pair.opp.open,-.5);
++const hist=create(),calc=w.ApexEvidence.create(),b=auxiliary(s);
++w.niftyBreadth=[b];
++let f=calc.next(s,'CE',null),data=hist.sample(s,f,b);
++assert.equal(data.rows.length,8);assert.equal(data.stress.n,12);
++assert.equal(data.market.markets.length,1);assert.equal(data.market.stocks.length,1);
++assert.equal(data.rows.find(r=>r.k==='25000|CE').bid,99);
++const held={...sample(1),pos:position};
++const after=auxiliary(held);
++after.anchors.context.depth['25000|CE'].bids=[[99,300,1],[98,1000,5]];
++w.niftyBreadth=[after];
++f=calc.next(held,'CE',null);data=hist.sample(held,f,after);
++assert.ok(data.books[0].pulse);assert.equal(data.books[0].pulse.delta,-3);
++assert.ok(data.peak.price>98&&data.peak.price<99);assert.equal(data.markers.length,1);
++assert.equal(data.rows.length,1);assert.equal(f.reviews[0].entry.capturedBy,'observer');
++const restored=w.ApexEvidence.create(),saved=JSON.parse(JSON.stringify(calc.journal()));
++restored.merge(held,saved);
++assert.equal(restored.review(held)[0].entry.at,t);
++assert.equal(restored.review({...held,pos:{...position,trigger_t:t+.4}})[0].entry,undefined);
++assert.equal(restored.review({...held,champion:'wrong'})[0].entry,undefined);
++saved.entries[0][1].lead=-.2;
++restored.merge(held,saved);
++assert.equal(restored.review(held)[0].entry,undefined);
++assert.ok(hist.sample({...sample(5),blackout:{on:true}},f,b).paused);
++assert.equal(hist.sample(sample(7),calc.next(sample(7),'CE',null),b).route,'waiting');
++// Exercise the real reader and serializer with in-memory file and pipe doubles.
++const files=new Map(),events={},boot={exports:{}};
++let now=t;
++const fake={
++  statSync:p=>({size:(files.get(p)||'').length}),readFileSync:p=>files.get(p),
++  existsSync:p=>files.has(p),appendFileSync:(p,x)=>files.set(p,(files.get(p)||'')+x),
++  writeFileSync:(p,x)=>files.set(p,x),renameSync:(src,dst)=>{files.set(dst,files.get(src));files.delete(src);}
++};
++const world={global:{},__dirname:'/',module:boot,process:{stdin:{},pid:123},console,
++  Buffer:{byteLength:x=>x.length},Date:{parse:Date.parse,now:()=>now*1000},
++  require:p=>{
++    if(p==='node:fs')return fake;
++    if(p==='node:path')return path;
++    if(p==='node:readline')return {createInterface:()=>({on:(key,fn)=>{events[key]=fn;}})};
++    vm.runInNewContext(source('static/'+p.replaceAll('\\','/').split('/').at(-1)),{window:world.global.window});
++  }};
++vm.runInNewContext(source('session_evidence.cjs'),world);
++const worker=()=>boot.exports.main('out','public');
++worker();
++const snapshot=()=>JSON.parse(files.get(path.join('out','current.json')));
++function send(seq,m){
++  now=m.published_s;
++  files.set(path.join('public','nifty_breadth.json'),JSON.stringify(auxiliary(m)));
++  events.line(seq+'\t'+JSON.stringify(m));
++}
++send(2,s);
++const start=snapshot();
++assert.equal(start.candidates.length,10);assert.equal(start.analysis.rows.length,8);
++send(4,held);
++const opened=snapshot();
++assert.equal(opened.journal.entries[0][1].at,t);
++assert.equal(opened.health.starts,1);
++worker();
++const end={...sample(2),trades:[{...position,pnl_rs:-3500}]};
++send(8,end);
++assert.equal(snapshot().health.starts,2);
++assert.equal(snapshot().health.skipped,1);
++assert.equal(snapshot().journal.entries[0][1].at,t);
++assert.equal(snapshot().analysis.counts.n,3);
++send(10,{...sample(3),mode:'demo'});
++assert.equal(snapshot().at,t+2);
++assert.equal(files.get(path.join('out',day+'.jsonl')).trim().split('\n').length,3);
++// Minimal DOM doubles check every expandable section, safe fallback and identity.
++const nodes=new Map();
++function node(id){
++  if(!nodes.has(id))nodes.set(id,{open:true,parentElement:{open:true,addEventListener(){}},lastElementChild:{},addEventListener(){}});
++  return nodes.get(id);
++}
++let stashed=null;
++const browser={ApexEvidence:w.ApexEvidence};
++const panel=source('static/session-panel.js').replace('window.SessionPanel={','window.setSnapshot=p=>{saved=p;};window.SessionPanel={');
++vm.runInNewContext(panel,{window:browser,document:{getElementById:node}});
++browser.setSnapshot(start);
++const ui=browser.SessionPanel,m=w.ApexEvidence.create();
++const raw=m.next(s,'CE',null);
++const chosen=ui.choose(s,raw,m);
++assert.equal(chosen.sessionStamp,t);
++ui.paint(s,chosen);
++assert.equal(node('sessionEvidence').hidden,false);
++for(const id of ['Room','Zones','Queue','Breadth','Risk','Health']){
++  const html=node('session'+id).lastElementChild.innerHTML;
++  assert.match(html,/<table>/);
++  assert.doesNotMatch(html,/NaN|undefined|Infinity/);
++}
++assert.equal(ui.choose({...s,reconnects:1},raw,m),raw);
++assert.equal(ui.choose({...s,atm:s.atm+50},raw,m),raw);
++assert.equal(ui.choose({...s,published_s:t+4},raw,m),raw);
++assert.equal(ui.choose({...s,published_s:t-.1},raw,m),raw);
++assert.equal(ui.choose(held,raw,m),raw);
++browser.setSnapshot(opened);
++m.merge(held,opened.journal);
++const review=ui.choose(held,m.next(held,'CE',null),m);
++assert.equal(review.reviews[0].entry.at,t);ui.paint(held,review);
++assert.match(node('sessionRoom').lastElementChild.innerHTML,/Pre-trigger/);
++browser.apexPanelPolls={indicators:{received:2,tries:4,last:t,errors:0,status:'Not ready'}};
++ui.paint(s,raw);
++assert.match(node('sessionHealth').lastElementChild.innerHTML,/50%/);
++assert.equal(node('sessionRoom').hidden,true);
++ui.clear();
++assert.equal(node('sessionEvidence').hidden,true);
++module.exports={flat:s,held,start,opened,end,closed:snapshot()};
++console.log('PASS constructed session observer, expiry, depth, costs, entry, restart, closed result, time and panel contracts.');
++
++// Exercise real serialization and a large six-factor snapshot across a minute boundary.
++// Synthetic quote and candle construction only. All storage is local to this test.
++const {report}=require('./live_coverage.cjs');
++let maxChars=0;
++for(let sec=4;sec<=74;sec++){
++  const m=sample(sec);
++  m.fut_bid=25009.9;m.fut_ask=25010;m.fut_depth_age_s=.1;
++  m.fut_book={ttq:100+65*sec,imb_q:0,imb_o:0,sbo:10,sso:10};
++  m.chain_stamp_s=t+4;m.chain_expiry=front;m.pressure={chain_age:sec-4};
++  m.chain=Array.from({length:21},(_,i)=>[24500+i*50,5000,5000]);
++  const aux=auxiliary(m),cash=report(sec);
++  for(const field of ['asof','verified','stream','stocks','status','resolved'])aux[field]=cash[field];
++  for(const o of m.heroes)aux.anchors.context.depth[o.strike+'|'+o.rr]={...depth,stamp:t+sec};
++  for(let j=0;j<2;j++){
++    now=t+sec+j*.5;m.published_s=now;
++    files.set(path.join('public','nifty_breadth.json'),JSON.stringify(aux));
++    events.line((12+(sec-4)*4+2*j)+'\t'+JSON.stringify(m));
++  }
++  const json=files.get(path.join('out','current.json'));
++  maxChars=Math.max(maxChars,json.length);
++  const packet=JSON.parse(json);
++  assert.equal(packet.at,t+sec);
++  assert.equal(packet.health.failures,0);
++  assert.equal(packet.analysis.market.stocks.length,50);
++  assert.equal(packet.analysis.rows.length,8);
++}
++const thirty=snapshot();
++assert.ok(thirty.analysis.comparison.covered>0);
++assert.ok(thirty.candidates.find(r=>r[0]===key(25000,'CE'))[1].rows[1].quality>0);
++assert.ok(maxChars<500000);
++console.log('PASS 142 synthetic state publications with 50 constituents. Largest observed snapshot in characters',maxChars);
+diff --git a/research/design157/live_ui.cjs b/research/design157/live_ui.cjs
+--- a/research/design157/live_ui.cjs
++++ b/research/design157/live_ui.cjs
+@@ -24,9 +24,10 @@
+   const errors=[];
+   page.on('pageerror',e=>errors.push(String(e)));
+   page.on('console',x=>{if(/TypeError|ReferenceError|SyntaxError|Market evidence unavailable/.test(x.text())) errors.push(x.text().slice(0,250));});
+-  let base=app,coverage=false,watching=false;
+-  await page.route('**/*',r=>{
+-    const u=new URL(r.request().url()), key=u.pathname==='/'?'index.html':u.pathname.replace(/^\/static\//,'');
++  let base=app,coverage=false,watching=false,session=null;
++  await page.route('**/*',r=>{
++    const u=new URL(r.request().url()), key=u.pathname==='/'?'index.html':u.pathname.replace(/^\/static\//,'');
++    if(session && u.hostname==='fixture.test' && u.pathname==='/api/evidence')return r.fulfill({json:session});
+     if(base===app && u.hostname==='fixture.test' && key==='live/indicators.json') {
+       return r.fulfill({json:{ok:true,t:'10:22',nb:67,count:{n:127,off:51},
+         hist:{bull:Array(97).fill(1),side:Array(97).fill(1),bear:Array(97).fill(1)},breaches:[{t:'10:52'}]}});
+@@ -402,6 +403,31 @@
+     console.log('Stress updates, median/p95 ms',durations.length,durations[Math.floor(durations.length*.5)],durations[Math.floor(durations.length*.95)]);
+     }
+   }
++  // No service is running. Serve constructed snapshots through the same browser endpoint.
++  const fixture=require('./live_session.cjs');
++  async function sessionPage(packet,s){
++    session=packet;
++    await page.goto('http://fixture.test/');
++    const wait=page.waitForResponse(r=>r.url().endsWith('/api/evidence'),{timeout:4000});
++    await page.evaluate(x=>window.ApexInsights.update(x),s);
++    await (await wait).finished();
++    await page.evaluate(x=>window.ApexInsights.update(x),s);
++    await page.waitForTimeout(300);
++    await page.evaluate(x=>window.ApexInsights.update(x),s);
++    assert.match(await get('#insHeadline').innerText(),/Observer/);
++  }
++  await sessionPage(fixture.start,fixture.flat);
++  const sections=['Room','Zones','Queue','Risk','Breadth','Health'];
++  await page.evaluate(keys=>{for(const id of keys)document.querySelector('#session'+id).open=true;},sections);
++  for(const id of sections)await get('#session'+id+' table').first().waitFor({timeout:2000});
++  for(const w of widths){await view(w);await widthsOK();}
++  assert.doesNotMatch(await get('#sessionEvidence').innerText(),/NaN|undefined|Infinity/);
++  await sessionPage(fixture.opened,fixture.held);
++  await get('#sessionRoom summary').click();
++  assert.match(await get('#sessionRoom').innerText(),/Pre-trigger/);
++  await sessionPage(fixture.closed,fixture.end);
++  await get('#insReview summary').click();
++  assert.match(await get('#insReview').innerText(),/Session observer/);
+   assert.deepEqual(errors,[]);
+   console.log('PASS', widths.length,'widths, ',prior.size,'baseline comparisons, side changes, stale, freeze, review, menu and restoration.');
+  } finally {await browser.close();}
+diff --git a/run_apex.py b/run_apex.py
+--- a/run_apex.py
++++ b/run_apex.py
+@@ -102,6 +102,7 @@
+     if mode == "live":
+         live_policy_defaults(env)
+     env["APEX_DATA"] = data_dir or data_dir_for(mode)
++    env["APEX_LAUNCH_MODE"] = mode
+     env["PYTHONUNBUFFERED"] = "1"
+     env["PYTHONIOENCODING"] = "utf-8"
+     # 13 Nov: one math-library thread per process, as the replays run. numpy's OpenBLAS pool otherwise spins on
+@@ -806,6 +807,19 @@
+         print(f"  [{'PASS' if ok else 'FAIL'}] {name}{(' — ' + note) if note else ''}")
+ 
+     print("ApexOptions installation check (offline)\n" if offline else "ApexOptions preflight (paper mode)\n")
++    import shutil
++    executable = shutil.which("node")
++    if not executable:
++        print("  [WARN] No Node.js runtime. Live signals still run. Session journal and comparisons unavailable.")
++    else:
++        try:
++            major = subprocess.check_output([executable, "--version"], timeout=3, text=True).lstrip("v").split(".")[0]
++            if int(major) < 20:
++                print("  [WARN] Session observer requires Node.js 20 or later.")
++            else:
++                print("  [PASS] Node.js runtime available for the live session observer")
++        except (ValueError, OSError, subprocess.SubprocessError):
++            print("  [WARN] Session observer runtime could not be checked.")
+     probs = config.validate()
+     check("configuration self-check", not probs, "; ".join(probs) if probs else "")
+     # wsproto: the gateway's websocket backend (uvicorn ws="wsproto"); truststore: Windows-store
+diff --git a/tests/test_session_evidence_168.py b/tests/test_session_evidence_168.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_session_evidence_168.py
+@@ -0,0 +1,138 @@
++"""Offline checks for the display and its observers. No engine, credentials or tape."""
++from datetime import date, datetime
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from apex import config
++from apex.engine import avwap, indicators, guard, summit_net, premium_plan
++
++DAY = "2026-12-22"
++
++
++def test_history_widths_and_labels():
++    assert indicators.NB == config.CONTINUOUS_MINUTES == 375
++    assert avwap.NBAR == config.FO_BAR_CAPACITY == 390
++    earlier = np.full(avwap.NBAR, np.nan)
++    earlier[:375] = np.arange(375) + 25000.
++    prior = [(d, earlier, earlier, earlier, np.zeros(avwap.NBAR)) for d in ("2026-12-18", "2026-12-21")]
++    book = indicators.Book(DAY, prior, capacity=avwap.NBAR)
++    book.rows[0] = dict(o=25111, h=25112, l=25110, c=25111, v=100)
++    C, offset, _, _ = book.cols(78)
++    assert offset == 750
++    assert all(len(a) == offset+78 for a in C.values())
++    assert C["c"][offset] == C["o"][offset] == 25111
++    assert list(C["tb"][offset:]) == list(range(78))
++    earlier[382] = 25001
++    assert book.cols(1)[1] == 766
++
++
++def test_guard_preserves_real_gap_and_seconds():
++    g = guard.DataGuard()
++    t = datetime(2026,12,22,9,15,tzinfo=config.IST).timestamp()
++    g.gaps.extend([(t, t+21, "feed stale: futures quote 401 s old"),
++                   (t+60, t+84, "engine paused 6 s")])
++    info = g.view(t+90)
++    assert info["gaps_today"] == 2 and info["outages_today"] == 1
++    assert info["opening_pause_s"] == 21 and info["gap_s_today"] == 45
++    g.gaps[0] = (t, t+21, "feed not live")
++    assert g.view(t+90)["outages_today"] == 2
++
++
++def test_cost_labels_remain_separate():
++    a = dict(entry=100.,exit=110.,qty=65,depth_net_estimate=544.)
++    b = dict(entry=100.,exit=90.,qty=65,depth_net_estimate=None,
++             depth_buy=100.,exit_trigger_t=11.,t_in=6.,t_out=12.,key="X")
++    book = SimpleNamespace(day=DAY,trades=[a,b],capital=100000.)
++    r = summit_net.dashboard_totals(book)
++    assert r["paper_count"] == 2 and r["paper_net"] < 0
++    assert r["depth_count"] == 1 and r["depth_subtotal"] == 544.
++    assert r["pending"]["key"] == "X"
++    assert summit_net.balance(book.trades) is None
++    assert "funded" not in b and b["depth_net_estimate"] is None
++
++
++def test_exact_greek_row_only():
++    ctx = dict(entry_greeks={7:dict(vega=4.)},weather=dict(vega=123.))
++    opt = dict(id=7,bid=99.,ask=100.,delta=.5,gamma=.003,theta_min=-.025)
++    plan = premium_plan.premium_plan(ctx,opt)
++    assert "vega" not in plan["missing"]
++    assert plan["required_underlying_points"]["20"]["0.0"] == pytest.approx(
++        premium_plan.required_move(100,99,.5,.003,-.025*375/1440,4,20))
++    assert "vega" in premium_plan.premium_plan(ctx,dict(opt,id=8))["missing"]
++
++
++def test_cash_candle_generation_and_weighted_average():
++    from apex.breadth_live import Basket
++    b = Basket(DAY,{"EXAMPLE":(100.,"Example")},{},{"A":"EXAMPLE"})
++    gen = b.reset("Connecting")
++    t = datetime(2026,12,22,10,tzinfo=config.IST).timestamp()
++    for i,p,v in ((0,100,5),(1,110,15)):
++        msg=f"NSE,A,98,120,100,{p},{v},{DAY} 10:00:0{i},1SEC"
++        assert b.receive(msg,gen,t+i+.2)
++        assert not b.receive(msg,gen,t+i+.3)
++    assert b.snapshot(t+2)["av"]["EXAMPLE"] == [t,107.5,20.]
++    b.reset("Lost connection")
++    after = b.snapshot(t+3)
++    assert not after["av"] and after["stocks"][0][-1] is None
++    assert after["last_seen"]["EXAMPLE"] == t+1
++
++
++def test_market_context_excludes_torn_or_inconsistent_books():
++    from apex.table import ROW_DTYPE
++    from apex.dashboard_anchors import Anchors
++    a=Anchors.__new__(Anchors)
++    a.open,a.month=1000.,DAY
++    a.items=[dict(id=0,key=f"NIFTY|OPT|{DAY}|25000|CE",rr="CE",strike=25000,kind="opt",expiry=DAY)]
++    rows=np.zeros(1,dtype=ROW_DTYPE)
++    r=rows[0]
++    r["ltp"],r["ltt"],r["oi"]=101.,1019.,650
++    r["recv_ns"]=r["depth_ns"]=int(1019.5*1e9)
++    r["ask"],r["bid"],r["bqty"],r["aqty"],r["ttq"]=102.,100.,100,75,555
++    for side,p in (("b",100),("a",102)):
++        r[side+"px"][0]=p
++        r[side+"q"][0]=150
++        r[side+"o"][0]=4
++    seen=a.market_context(rows,[True],1020.,DAY)
++    assert seen["depth"]["25000|CE"]["bids"][0] == [100.,100,4]
++    assert seen["terms"][DAY]["25000|CE"][:2] == [100.,102.]
++    assert seen["oi"][DAY]["25000|CE"] == [650,1019.]
++    assert not a.market_context(rows,[False],1020.,DAY)["depth"]
++    r["bid"]=99
++    assert not a.market_context(rows,[True],1020.,DAY)["depth"]
++
++
++@pytest.mark.parametrize("backlog,allow",[(0,True),(1,False)])
++def test_dashboard_depth_only_missing_existing_rows(backlog,allow):
++    from apex.feed_breeze import BreezeFeed
++    feed=BreezeFeed.__new__(BreezeFeed)
++    feed.w0=date.fromisoformat(DAY)
++    feed.t=SimpleNamespace(c=lambda k:{"rec_state":1,"rec_backlog":backlog}.get(k,0))
++    feed.subscribed=set()
++    feed.reg=SimpleNamespace(items=[],by_key={},by_token={"fo":{}})
++    for rr,sign in (("CE",-1),("PE",1)):
++        for j in (-1,0,1,2):
++            i=len(feed.reg.items)
++            feed.reg.by_key[f"NIFTY|OPT|{DAY}|{25000+sign*j*50}|{rr}"]=i
++            feed.reg.by_token["fo"][str(i)]=i
++            feed.reg.items.append(dict(token=f"4.1!{i}",depth_token=f"4.2!{i}" if i!=3 else None))
++    calls=[]
++    feed.token=lambda *a:("4.1!3","4.2!3")
++    feed.breeze=SimpleNamespace(subscribe_feeds=lambda stock_token:calls.append(stock_token) or {"Success":True})
++    feed.follow_dashboard_depth(25000)
++    feed.follow_dashboard_depth(25000)
++    assert calls == ([["4.2!3"]] if allow else [])
++    assert feed.reg.items[3]["depth_token"] is None
++
++
++def test_invalid_learning_snapshot_keeps_both_files(tmp_path):
++    from apex.forecast_lab import core,live
++    lab=core.Lab(options=False)
++    primary,backup=str(tmp_path/"state.json"),str(tmp_path/"previous.json")
++    assert live.save_state(lab,primary,backup)
++    assert live.save_state(lab,primary,backup)
++    copies={p:p.read_bytes() for p in tmp_path.iterdir()}
++    lab.kappa[0]=np.nan
++    assert not live.save_state(lab,primary,backup)
++    assert all(p.read_bytes()==old for p,old in copies.items())

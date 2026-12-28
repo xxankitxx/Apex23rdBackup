@@ -1,0 +1,136 @@
+--- before:research/ui30/break/K2/root/tests/ideas184_accounts.cjs
++++ now:tests/ideas184_accounts.cjs
+@@ -60,3 +60,3 @@
+ const cls = (x) => x > 0 ? 'up' : x < 0 ? 'down' : '';
+-const WORD = { sweep: 'order book', touch: 'top quote', ltp: 'no quote (rule price)' };
++const WORD = { sweep: 'order book', touch: 'best price', ltp: 'no quote (signal price)' };
+ 
+@@ -122,6 +122,6 @@
+   assert.match(o.receipt, /after charges · buy order book · sell order book<\/span>/);
+-  assert.match(o.receipt, /<span class="mist">rule price \+₹5,850 · \+6\.00 pts · before charges<\/span>/);
++  assert.match(o.receipt, /<span class="mist">signal price \+₹5,850 · \+6\.00 pts · before charges<\/span>/);
+   assert.match(o.receipt, /₹97,663 paid/);
+   none(o.receipt, 'rs up', 'deployed', 'estimated');
+-  assert.equal(o.announce, 'Sold 15 × 25000 CE at 98.83. c20_9y. TEST exit. Account −₹1,576 after charges. Rule price +₹5,850 before charges.');
++  assert.equal(o.announce, 'Sold 15 × 25000 CALL at 98.83. c20_9y. TEST exit. Account −₹1,576 after charges. Signal price +₹5,850 before charges.');
+   // flat band: the count and the last result are the account's
+@@ -132,3 +132,3 @@
+   // day headline beside the capital
+-  assert.equal(o.headline, `<span class="down" title="After charges. By the rule's prices, before charges: +₹5,850.">−₹1,576 today</span>`);   // 25 Dec: one figure, the rest in its tooltip
++  assert.equal(o.headline, `<span class="down" title="After charges. By the signal prices, before charges: +₹5,850.">−₹1,576 today</span>`);   // 25 Dec: one figure, the rest in its tooltip
+   assert.match(o.receipt, /^<div class="pb-receipt"><span class="lbl">SOLD<\/span><b class="sold-rs rs down">−₹1,576<\/b><span class="sold-line">25000 CALL · exit rule · 1 min · full-size prices<\/span><\/div>\s*<div class="sold-book">c20_9y<\/div>\s*<details class="sold-more">/);
+@@ -141,5 +141,5 @@
+   assert.match(o.rows[0], /after charges · buy order book · sell order book<br>/);
+-  assert.match(o.rows[0], /rule price \+₹5,850 · \+6\.00 pts · \+6\.2% · before charges/);
++  assert.match(o.rows[0], /signal price \+₹5,850 · \+6\.00 pts · \+6\.2% · before charges/);
+   assert.match(o.rows[0], /15 lots, 975 units · ₹97,663 paid · 100\.17 → 98\.83/);
+-  assert.match(o.rows[0], /rule 97\.00 → 103\.00/);
++  assert.match(o.rows[0], /signal 97\.00 → 103\.00/);
+   assert.match(o.rows[0], /Capital after ₹98,424/);
+@@ -148,7 +148,7 @@
+   assert.match(o.bar, /<span class="v down">−₹1,576<\/span>/); assert.match(o.bar, / · after charges<\/span>/);
+-  assert.match(o.bar, /title="Rule prices ₹5,850 before charges"/);
++  assert.match(o.bar, /title="Signal prices ₹5,850 before charges"/);
+   assert.match(o.card, /1 closed · 1 lost · 0 won/);   // 23 Dec: losers first on the account card (owner's rule)
+   assert.match(o.card, /<strong class="down" title="-₹1,576\.25">-₹1,576<\/strong>/);
+-  assert.match(o.card, /Rule prices ₹5,850 before charges · cash reconciles/);
+-  assert.match(o.card, /Legs · 2 order book · 0 top quote · 0 unpriced/);
++  assert.match(o.card, /Signal prices ₹5,850 before charges · cash reconciles/);
++  assert.match(o.card, /Legs · 2 order book · 0 best price · 0 unpriced/);
+   none(o.card, 'est.');
+@@ -165,4 +165,4 @@
+   assert.match(o.rows[0], /<tr class="t r-TEST loss pe">/);
+-  assert.match(o.receipt, /25000 PE · 15 lots · 975 qty · ₹97,663 paid<\/span><b class="rs down" title="−₹1,576\.25">−₹1,576<\/b>/);
+-  assert.equal(o.announce, 'Sold 15 × 25000 PE at 98.83. c20_9y. TEST exit. Account −₹1,576 after charges. Rule price +₹5,850 before charges.');
++  assert.match(o.receipt, /25000 PUT · 15 lots · 975 qty · ₹97,663 paid<\/span><b class="rs down" title="−₹1,576\.25">−₹1,576<\/b>/);
++  assert.equal(o.announce, 'Sold 15 × 25000 PUT at 98.83. c20_9y. TEST exit. Account −₹1,576 after charges. Signal price +₹5,850 before charges.');
+ });
+@@ -175,3 +175,3 @@
+   assert.match(o.receipt, /₹94,575 deployed<\/span><b class="rs up">\+₹5,850<\/b>\s+<span>\+6\.00 pts · \+6\.2%<\/span>/);
+-  assert.equal(o.announce, 'Sold 15 × 25000 CE at 103.00. c20_9y. TEST exit. +₹5,850.');
++  assert.equal(o.announce, 'Sold 15 × 25000 CALL at 103.00. c20_9y. TEST exit. +₹5,850.');
+   assert.match(o.flat, /1 trade today, 1 won<\/span>/); assert.match(o.flat, /Last: <b>c20_9y<\/b> · 25000 CALL · exit rule · \+₹5,850 at 10:01:00/);
+@@ -185,3 +185,3 @@
+   assert.match(o.cards, /All-in · gross P&amp;L on closed trades/);
+-  for (const [k, text] of Object.entries(o)) if (k !== 'rows') none(String(text).replaceAll('Prices and charges', ''), 'after charges', 'rule price', 'estimated', 'cash ✓', 'lost');
++  for (const [k, text] of Object.entries(o)) if (k !== 'rows') none(String(text).replaceAll('Prices and charges', ''), 'after charges', 'signal price', 'estimated', 'cash ✓', 'lost');
+ });
+@@ -192,4 +192,4 @@
+   const o = surfaces(pub(t, b));
+-  assert.match(o.receipt, /after charges · buy top quote · sell order book · <span class="chip warn" title="the visible levels do not cover the affordable quantity; buy packet age 0\.1 s, quote age unverified">estimated<\/span>/);
+-  assert.match(o.rows[0], /buy top quote · sell order book · <span class="chip warn"[^>]*>estimated<\/span>/);
++  assert.match(o.receipt, /after charges · buy best price · sell order book · <span class="chip warn" title="the visible levels do not cover the affordable quantity; buy packet age 0\.1 s, quote age unverified">estimated<\/span>/);
++  assert.match(o.rows[0], /buy best price · sell order book · <span class="chip warn"[^>]*>estimated<\/span>/);
+   assert.match(o.announce, /Account −₹1,576 after charges, estimated\./);
+@@ -205,8 +205,8 @@
+     book({ acct: acct({ legs: { sweep: 1, touch: 1, ltp: 0 }, estimated: true }) })));
+-  assert.match(o.receipt, /buy order book · sell top quote · <span class="chip warn" title="no order-book frame covers the whole quantity within the timing checks">estimated<\/span>/);
+-  assert.match(o.rows[0], /buy order book · sell top quote/);
++  assert.match(o.receipt, /buy order book · sell best price · <span class="chip warn" title="no order-book frame covers the whole quantity within the timing checks">estimated<\/span>/);
++  assert.match(o.rows[0], /buy order book · sell best price/);
+   o = surfaces(pub(trade({ fill_out: 'ltp', unpriced: true, fill_out_why: 'no quote for the contract' }),
+     book({ acct: acct({ legs: { sweep: 1, touch: 0, ltp: 1 }, estimated: true, unpriced: 1 }) })));
+-  assert.match(o.receipt, /buy order book · sell no quote \(rule price\) · <span class="chip warn" title="no quote for the contract">estimated<\/span>/);
+-  assert.match(o.card, /Legs · 1 order book · 0 top quote · 1 unpriced/);
++  assert.match(o.receipt, /buy order book · sell no quote \(signal price\) · <span class="chip warn" title="no quote for the contract">estimated<\/span>/);
++  assert.match(o.card, /Legs · 1 order book · 0 best price · 1 unpriced/);
+   assert.match(o.summary, /title="1 leg at a best-price estimate\. /);
+@@ -217,3 +217,3 @@
+     book({ acct: acct({ legs: { sweep: 1, touch: 0, ltp: 1 }, estimated: true, unpriced: 1 }) })));
+-  assert.match(o.receipt, /buy no quote \(rule price\) · sell order book · <span class="chip warn"/);
++  assert.match(o.receipt, /buy no quote \(signal price\) · sell order book · <span class="chip warn"/);
+   const unknown = acct({ wins: 0, losses: 0, unknown: 1, net_rs: null, day_rs: null, residual_rs: null, reconciled: null });
+@@ -226,3 +226,3 @@
+   assert.match(o.card, /cash check unknown/);
+-  assert.match(o.bar, / · rule prices · cash unknown<\/span>/);
++  assert.match(o.bar, / · signal prices · cash unknown<\/span>/);
+ });
+@@ -248,3 +248,3 @@
+   const o = surfaces(pub(trade(), b, r));
+-  assert.match(o.card, /<small class="down">Open position bought at the top quote · estimated<\/small>/);
++  assert.match(o.card, /<small class="down">Open position bought at the best offer · estimated<\/small>/);
+   assert.match(o.card, /<strong class="down" title="-₹1,576\.25">-₹1,576<\/strong>/);            // the closed-trade cash itself was all order book
+@@ -267,3 +267,3 @@
+   const band = ui.bandTemplate(p, s.book);
+-  assert.match(band, /account paid <b>100\.17<\/b> \(buy order book\) · rule price <b>97\.00<\/b> vs mid 99\.50 · in at/);
++  assert.match(band, /paper purchase <b>100\.17<\/b> \(buy order book\) · signal price <b>97\.00<\/b> vs mid 99\.50 · in at/);
+   assert.match(band, /<small class="pb-basis">At the last price · the sale charge is still to come<\/small><small class="pb-basis" id="posacct"><\/small>/);
+@@ -272,6 +272,6 @@
+   ui.bindBand();
+-  ui.livePos(99, true);                                                           // last price 99: above the rule price, below the price paid
++  ui.livePos(99, true);                                                           // last price 99: above the signal price, below the price paid
+   assert.equal(ui.el('pospnl').textContent, '−₹1,205');                           // 25 Dec: the account's own money is the big figure
+   assert.match(ui.el('pospts').textContent, /^−1\.24 a unit$/); assert.equal(ui.el('posret').textContent, '−1.2%');
+-  assert.equal(ui.el('posacct').innerHTML, 'Paid 100.17 · buy order book · by the rule\'s price 97.00: <span class="up">+₹1,950</span>');   // docs/186 A1
++  assert.equal(ui.el('posacct').innerHTML, 'Paid 100.17 · buy order book · by the signal price 97.00: <span class="up">+₹1,950</span>');   // docs/186 A1
+   assert.equal(ui.el('cap').textContent, '₹98,795');                              // 100,000 − 1,205.09
+@@ -280,3 +280,3 @@
+   ui.clock.ms+=3100;ui.livePos(99,true);                                           // the colour waits 3 s near break-even
+-  assert.equal(ui.el('pbtag').textContent,'IN LOSS ▼');                      // 23 Dec: the band follows the account's money, not the rule price
++  assert.equal(ui.el('pbtag').textContent,'IN LOSS ▼');                      // 23 Dec: the band follows the account's money, not the signal price
+   for(const bad of [{buy_fee:null},{fill_entry:null},{buy_fee:-1},{fill_entry:0}]){
+@@ -290,3 +290,3 @@
+   const weak = { ...p, fill_in: 'touch', fill_entry: 100, fill_in_why: 'x' };
+-  assert.match(ui.bandTemplate(weak, s.book), /account paid <b>100\.00<\/b> \(buy top quote · estimated\)/);
++  assert.match(ui.bandTemplate(weak, s.book), /paper purchase <b>100\.00<\/b> \(buy best price · estimated\)/);
+   // a source book's / older position: the band it always had
+@@ -297,3 +297,3 @@
+   assert.match(legacy, /Capital deployed<\/span><b>₹94,575<\/b>/);
+-  assert(!legacy.includes('posacct') && !legacy.includes('account paid'));
++  assert(!legacy.includes('posacct') && !legacy.includes('paper purchase'));
+   const ui2 = page(); ui2.lot(65); ui2.set({ ...s, pos: old }); ui2.bindBand(); ui2.E.posacct = null; ui2.livePos(99, true);
+@@ -335,3 +335,3 @@
+       : !Number.isFinite(t.net_rs) ? 'unknown' : t.net_rs > 0 ? 'win' : t.net_rs < 0 ? 'loss' : 'flat', c.event);   // docs/186 A8, A9
+-    if (!t.true_fill) {                                                           // legacy row: rule prices, as before
++    if (!t.true_fill) {                                                           // legacy row: signal prices, as before
+       assert(!a, 'no account aggregate for a book without true fills');
+@@ -339,3 +339,3 @@
+       assert(o.summary.includes(`${c.book.trades} trade${c.book.trades === 1 ? '' : 's'} · ${c.book.wins} won · <span class="${cls(c.book.pnl_rs)}">${s0(c.book.pnl_rs)}</span>`), o.summary);
+-      none(o.receipt + o.summary + o.flat + o.headline, 'after charges', 'rule price');
++      none(o.receipt + o.summary + o.flat + o.headline, 'after charges', 'signal price');
+       return;
+@@ -347,3 +347,3 @@
+     assert(o.receipt.includes(`after charges · ${legs}`), o.receipt);
+-    assert(o.receipt.includes(`rule price ${s0(t.pnl_rs)} · `), o.receipt);
++    assert(o.receipt.includes(`signal price ${s0(t.pnl_rs)} · `), o.receipt);
+     assert.equal(o.receipt.includes('>estimated<'), est);

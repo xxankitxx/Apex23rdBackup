@@ -1,0 +1,106 @@
+{
+  "stats": {
+    "copies": 4800,
+    "control": false,
+    "warm": false,
+    "sleep_ms": 1.0,
+    "ideal": null,
+    "prefer": null,
+    "timer": false,
+    "boost": null,
+    "qos": false,
+    "start_cpu": {
+      "2": 2077,
+      "4": 599,
+      "6": 215,
+      "10": 2,
+      "0": 134,
+      "3": 1754,
+      "11": 14,
+      "12": 3,
+      "8": 2
+    },
+    "max_wake_ms": 25.146,
+    "peak_backlog": 3,
+    "gc": 3,
+    "switches": 559,
+    "cpu_moves": 172,
+    "peer_pauses_over_3ms": 28,
+    "milliseconds": [
+      0.1011,
+      0.2132,
+      0.30061,
+      0.85636,
+      2.6744
+    ],
+    "cycles": [
+      225885.0,
+      557569.0,
+      5659181.0
+    ],
+    "over_1ms": 4,
+    "over_5ms": 0
+  },
+  "slow": [
+    {
+      "index": 1,
+      "ms": 1.2639,
+      "preparation": 1.056,
+      "publication": 0.2079,
+      "cycles": 2672068,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        2,
+        2
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 1060,
+      "ms": 2.2643,
+      "preparation": 2.0019,
+      "publication": 0.2624,
+      "cycles": 557698,
+      "switches": 14,
+      "reason": "0x80000000",
+      "cpu": [
+        2,
+        2
+      ],
+      "gc": false,
+      "peer_gap_ms": 2.2643
+    },
+    {
+      "index": 3861,
+      "ms": 2.6744,
+      "preparation": 2.6377,
+      "publication": 0.0367,
+      "cycles": 5659181,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        3,
+        3
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4045,
+      "ms": 1.017,
+      "preparation": 0.8517,
+      "publication": 0.1653,
+      "cycles": 2253938,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        12,
+        12
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    }
+  ]
+}

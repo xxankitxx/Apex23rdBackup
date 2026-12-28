@@ -1,0 +1,1071 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ApexOptions · Held trade preview · Synthetic</title>
+<style>
+:root{--num:"Segoe UI",system-ui,sans-serif;--txt:var(--num);--line:#204053;--up:#3ddc97;--down:#ff6b5e;--focus:#8beaef;color-scheme:dark}
+*{box-sizing:border-box}body{background:#050e17;color:#d9e6f1;font:400 16px/1.55 var(--txt);margin:0;padding:clamp(10px,2.8vw,46px)}main{max-width:1480px;margin:auto}
+header{margin:0 0 16px;padding:0 0 4px}header small{font-weight:700;color:#ffc979;letter-spacing:.1em;text-transform:uppercase}
+header h1{font-size:clamp(23px,2.6vw,36px);line-height:1.2;letter-spacing:-.025em;margin:10px 0 6px}header p,footer{font-size:14px;color:#a7bdcd;margin:10px 0 16px}
+.selector{display:flex;flex-wrap:wrap;gap:6px}
+.selector button{padding:9px 15px;border-radius:7px;border:1px solid #264759;color:#cae6f6;background:#0d2030;font:600 14px var(--txt);cursor:pointer}
+.selector button[aria-pressed=true]{background:#91e6fb;color:#051622;border-color:#91e6fb}
+.selector button:focus-visible{outline:2px solid #ffcf8d;outline-offset:2px}
+#situation{font-size:15px;max-width:93ch;min-height:3em;color:#c2d9e6;margin-bottom:8px}
+.preview{border-radius:12px;border:1px solid #234357;padding:0 clamp(9px,1.5vw,22px) 14px;background:#0a1925}
+/* Additive to the position card. Keep the position, probability and account styles intact. */
+html.ins-jumping { overflow-anchor:none; }
+#liveJump, #insOptions :is(button,select) {
+  font:600 14px/1.25 var(--txt); color:#c2e6f3; background:#102b3a; border:1px solid #31596d;
+  border-radius:7px; padding:6px; cursor:pointer; color-scheme:dark;
+}
+#liveJump { width:82px; height:30px; padding-block:3px; flex:none; }
+#jumpScores { color:#8ae4ff; background:#123144; }
+#jumpScores:hover, #jumpScores:focus-visible { background:#19445c; }
+.bar .jumps:has(#liveJump:not([hidden])) { flex-wrap:wrap; }
+#liveJump:focus-visible, :is(#liveEvidence,#insWatch) :is(summary,button,select):focus-visible,
+#insWatch:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+#liveEvidence, #insWatch {
+  --muted:#9cb6c8; --accent:#78dcf7;
+  color:#d6e5ee; font:400 15px/1.44 var(--txt); font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere; min-width:0; position:relative; text-align:left;
+}
+#liveEvidence { padding:0 18px; }
+.pos.is-open #liveEvidence { padding:0; margin-top:12px; }
+#liveEvidence [hidden], #liveEvidence[hidden], #insWatch[hidden], #liveJump[hidden] { display:none; }
+#liveEvidence .ins-plus, #insWatch .ins-plus { color:#5ee6ae; }
+#liveEvidence .ins-minus, #insWatch .ins-minus { color:#ff9885; }
+#liveEvidence .ins-quiet, #insWatch .ins-quiet { color:#b7cbd9; }
+#liveEvidence .ins-partial { color:#d3e5f0; }
+.ins-context { color:var(--muted); margin-top:10px; font-size:14px; }
+#peerBooks {
+  display:flex; flex-wrap:wrap; gap:10px 24px; padding:12px 0;
+  border-top:1px solid var(--line); font-size:14px;
+}
+#peerBooks > div { flex:1 1 154px; min-width:0; }
+#peerBooks > div.ins-source { flex:0 1 172px; }
+#peerBooks small { display:block; font:700 12px/1.4 var(--num); text-transform:uppercase; letter-spacing:.065em; margin:0 0 3px; color:var(--accent); }
+#peerBooks i { font-style:normal; color:#607e94; }
+#peerBooks span { display:inline-block; }
+#peerBooks .ins-source strong { font-weight:600; color:#f1f8ff; }
+:is(#liveEvidence,#insWatch) summary { cursor:pointer; list-style:none; font-weight:600; color:#c7e2f1; }
+:is(#liveEvidence,#insWatch) summary::-webkit-details-marker { display:none; }
+:is(#liveEvidence,#insWatch) summary::before {
+  content:'›'; color:var(--accent); font:600 20px/1 var(--txt); display:inline-block; margin-right:9px;
+}
+:is(#liveEvidence,#insWatch) details[open] > summary::before,#insWatch[open] > summary::before { transform:rotate(90deg); }
+#marketEvidence, #insWatch { border-top:1px solid var(--line); }
+#marketEvidence > summary, #insWatch > summary { display:flex; align-items:center; padding:10px 0; }
+#marketEvidence > summary > span:first-child { color:var(--accent); flex:none; margin-right:14px; }
+#insWatchStatus { margin-left:auto; padding-left:12px; color:var(--muted); font-size:14px; }
+#insHeadline { font-size:14px; margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:4px 20px; color:var(--muted); }
+#insHeadline b { font:700 17px var(--num); margin-left:5px; }
+#insContent { padding:4px 0 0; }
+#marketEvidence[open] { padding-bottom:10px; }
+#insOptions { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+#insRequirements { display:flex; flex-wrap:wrap; gap:6px; font:600 13px/1.5 var(--txt); margin:9px 0; }
+#insRequirements span { padding:3px 9px; border-radius:5px; }
+#insRequirements .met { background:#0e3130; color:#7de6ce; }
+#insRequirements .need { background:#372d20; color:#ffcf8d; }
+#insBasket { border-block:1px solid var(--line); margin:10px 0; padding:8px 0; }
+#insBasket summary span { color:#a8bdcb; margin-left:8px; font-size:13px; font-weight:400; }
+#insBasketRows, #insPositioning { max-width:100%; overflow-x:auto; }
+#insBasketRows button { padding:4px 6px; color:#a4e3ff; font:inherit; background:#102839; border:1px solid #365871; border-radius:5px; cursor:pointer; }
+#insBasketRows button[aria-pressed=true] { border-color:#73c6ef; }
+#insBasketRows small { display:inline-block; padding-left:6px; color:#a8bdcb; }
+#insBasketRows table, #insPositioning table { max-width:900px; margin:10px auto; font-variant-numeric:tabular-nums; }
+@media (max-width:560px) {
+  #insBasketRows table, #insPositioning table { table-layout:fixed; font-size:11px; overflow-wrap:anywhere; }
+  #insBasketRows button { padding:2px; }
+  #insBasketRows small { display:block; padding:0; }
+}
+#insOptions button { min-width:60px; }
+#insOptions button[aria-pressed=true] { color:#86e0fc; background:#123a4e; border-color:#4697b8; }
+#insReadout { background:linear-gradient(105deg,rgba(28,65,86,.46),rgba(12,29,44,.55)); padding:16px 18px; border-radius:10px; border:1px solid #274150; }
+.ins-metrics { display:grid; grid-template-columns:1.1fr 1.2fr .85fr; align-items:center; gap:10px 26px; }
+.ins-metrics > div:last-child { text-align:right; }
+.ins-metrics small { display:block; font:400 14px/1.35 var(--txt); color:#b2c9d7; }
+.ins-metrics strong { font:600 19px/1.3 var(--txt); }
+.ins-metrics b { font:700 31px/1.25 var(--num); margin-right:6px; vertical-align:middle; }
+.ins-balance { position:relative; height:7px; border-radius:5px; background:#233b4b; margin:7px 0; }
+.ins-balance::after { content:''; position:absolute; left:50%; top:-3px; width:1px; height:13px; background:#a4bfcd; }
+.ins-balance i { position:absolute; right:50%; background:#ff9885; height:100%; border-radius:3px 0 0 3px; }
+.ins-balance i+i { left:50%; background:#5ee6ae; border-radius:0 3px 3px 0; }
+:is(#liveEvidence,#insWatch) p { margin:8px 0 0; line-height:1.48; max-width:116ch; }
+.ins-diff, .ins-meta { color:#b2c9d7; font-size:14px; }
+.ins-diff { margin-top:10px; border-top:1px solid #2d4554; padding-top:8px; }
+#insFactors { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:10px 0; align-items:start; }
+#insFactors details { border-radius:8px; border:1px solid #284355; background:#0e2130; min-width:0; }
+#insFactors summary { display:grid; grid-template-columns:1fr auto; gap:4px 6px; align-items:center; padding:9px 10px; font-size:14px; }
+#insFactors summary::before { grid-row:1; grid-column:2; margin:0; }
+#insFactors summary span { grid-row:1; grid-column:1; }
+#insFactors summary b { font:700 21px/1.2 var(--num); }
+#insFactors summary small { grid-column:1/-1; font-size:13px; color:var(--muted); }
+#insFactors details[open] { grid-column:1/-1; }
+#insFactors details[open] summary { display:flex; gap:10px; flex-wrap:wrap; }
+#insFactors details[open] summary small { margin-left:auto; }
+#insFactors details > div { padding:0 14px 13px; }
+:is(#liveEvidence,#insWatch) ul { margin:8px 0 0; padding-left:19px; font-size:14px; color:#b7cedc; }
+:is(#liveEvidence,#insWatch) li+li { margin-top:4px; }
+#insReview, #insMethod { border-top:1px solid var(--line); }
+:is(#insReview,#insMethod) > summary { padding:8px 0; font-size:14px; }
+#insHistory, #insMethod p { font-size:14px; padding-bottom:8px; }
+#insHistory article { margin-top:10px; padding:10px 12px; background:#0e2130; border-radius:7px; }
+#insHistory article > div { display:flex; flex-wrap:wrap; gap:5px 16px; justify-content:space-between; color:#cbeaf8; }
+#insWatch { margin-top:12px; }
+.ins-avwap { width:100%; max-width:620px; border-collapse:collapse; margin:12px 0; color:#d6e8f3; font:14px var(--num); }
+.ins-avwap caption { text-align:left; color:#9abaca; padding:0 0 7px; font:500 13px/1.5 "Segoe UI",sans-serif; }
+.ins-avwap :is(th,td) { padding:6px 4px; border-bottom:1px solid #224052; text-align:right; }
+.ins-avwap th:first-child { text-align:left; }
+.ins-avwap thead th { color:var(--muted); font-size:12px; }
+.ins-avwap .ins-focus { background:#153447; color:#a3e4ff; font-weight:700; }
+.ins-ledger { max-width:860px; font-variant-numeric:tabular-nums; margin-inline:auto; }
+.ins-ledger caption small { display:block; font-size:12px; color:#a5bacc; }
+.ins-ledger tbody th { font:500 1em var(--txt); }
+.ins-ledger tfoot { border-top:2px solid #436079; background:#10283a; }
+.ins-ledger td:nth-child(4) { color:#a5bacc; }
+.ins-ledger :is(th,td) { padding:8px 6px; }
+#insLedger { margin-top:8px; }
+.ins-swings caption { color:#b9dfef; font-weight:600; }
+:is(.ins-swings,.ins-contributions) small { display:block; margin-top:3px; font:normal 12px/1.3 "Segoe UI",sans-serif; color:#9cb4c4; letter-spacing:0; }
+.ins-contributions tr:last-child > * { border-top:2px solid #436079; }
+.ins-contributions td[colspan] { color:var(--muted); font-size:.9em; }
+.ins-swings .ins-wait { color:#9cb4c4; font:normal 13px/1.3 "Segoe UI",sans-serif; }
+.ins-swings tr:nth-child(5) > * { border-top:2px solid #436079; }
+.ins-swings .ins-focus th { background:#153447; color:#a3e4ff; }
+@media(max-width:480px) {
+  .ins-avwap { font-size:clamp(10px,3.1vw,13px); }
+  .ins-avwap :is(th,td) { padding:5px 1px; }
+  .ins-ledger { table-layout:fixed; }
+  .ins-ledger thead th { font-size:10px; letter-spacing:0; }
+  .ins-ledger th:first-child { width:27%; white-space:normal; overflow-wrap:anywhere; letter-spacing:0; }
+  .ins-ledger td { white-space:nowrap; letter-spacing:0; }
+  .ins-ledger caption { white-space:normal; }
+  .ins-swings :is(th,td) small { font-size:clamp(10px,2.9vw,12px); }
+}
+#insAnchors { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:8px 0; }
+body.stale #peerBooks,body.stale #insContent,body.stale #insWatch { display:none; }
+@media(max-width:1390px) {
+  #insFactors { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:1570px) {
+  .jumps:has(#liveJump:not([hidden])) a { padding-inline:6px; }
+}
+@media(max-width:1020px) {
+  .ins-metrics { grid-template-columns:1fr 1fr; }
+  .ins-metrics > div:last-child { text-align:left; }
+  .ins-metrics > div:nth-child(2) { grid-column:1/-1; grid-row:2; }
+  #peerBooks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #liveJump { font-size:13px; padding-inline:4px; width:73px; }
+  .jumps:has(#liveJump:not([hidden])) a { padding-inline:4px; font-size:13px; }
+}
+@media(max-width:750px) {
+  #marketEvidence > summary { flex-wrap:wrap; }
+  #insWatch > summary { flex-wrap:wrap; }
+  #insWatchStatus { width:100%; padding:3px 0 0; }
+  #insHeadline { width:100%; gap:4px 12px; margin:3px 0 0; justify-content:flex-start; }
+  #insAnchors { grid-template-columns:minmax(0,1fr); }
+  #insFactors { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #insReadout { padding:12px; }
+  #insFactors summary { padding:8px; }
+  #liveEvidence { padding:0 11px; }
+}
+@media(max-width:540px) {
+  .ins-metrics { grid-template-columns:minmax(0,1fr); gap:5px; }
+  .ins-metrics small { font-size:13px; }
+  .ins-metrics strong { font-size:17px; }
+  #peerBooks { font-size:13px; }
+  #peerBooks span { display:block; }
+  #peerBooks i { display:none; }
+  #insHeadline {font-size:13px;}
+  .jumps:has(#liveJump:not([hidden])) { justify-content:center; }
+}
+@media(max-width:389px), (min-width:720px) and (max-width:820px) {
+  .bar .jumps:has(#liveJump:not([hidden])) {gap:0;justify-content:space-between}
+  .bar .jumps:has(#liveJump:not([hidden])) a {padding-inline:1px;font-size:12px;font-weight:500}
+  #liveJump {width:64px;font-size:12px;font-weight:500;padding:5px 1px}
+}
+@media(max-width:425px), (min-width:821px) and (max-width:945px), (min-width:1250px) and (max-width:1380px) {
+  .bar .jumps:has(#liveJump:not([hidden])) { gap:0; justify-content:space-between; }
+  .bar .jumps:has(#liveJump:not([hidden])) a { padding-inline:2px; font-size:12px; }
+  #liveJump { width:64px; font-size:12px; font-weight:500; padding:5px 1px; }
+}
+@media(max-width:375px) {
+  .bar .jumps:has(#liveJump:not([hidden])) a { padding-inline:0; font-size:11px; }
+  #liveJump { width:58px; font-size:11px; }
+}
+
+
+/* Reserved held row. The two values are contributions of a single factor. */
+#heldcard:not([hidden]) {
+  border-top:1px solid var(--line); padding-inline:0;
+  display:grid; grid-template-columns:1.45fr repeat(6,minmax(0,1fr)); align-items:center;
+  gap:8px; font:500 15px/1.4 var(--num); color:#a8c3d6; font-variant-numeric:tabular-nums;
+}
+#heldcard > div { min-width:0; padding:0 8px; overflow-wrap:anywhere; }
+#heldcard > div + div { border-left:1px solid var(--line); }
+#heldcard strong, #heldcard small { display:block; font:600 14px/1.25 var(--txt); color:#d6e5ee; margin-bottom:5px; }
+#heldcard strong { color:#78dcf7; }
+#heldcard > div:first-child span { font:400 14px/1.35 var(--txt); }
+#heldcard b.up { color:#5ee6ae; }
+#heldcard b.down { color:#ff9885; }
+body.stale #heldcard:not([hidden]) { display:none; }
+@media(max-width:1150px) {
+  body.holding #heldcard:not([hidden]), #heldcard:not([hidden]) {
+    height:auto; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 5px; padding-block:14px;
+  }
+  #heldcard > div:first-child { grid-column:1/-1; }
+}
+@media(max-width:570px) {
+  body.holding #heldcard:not([hidden]), #heldcard:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+
+#liveEvidence{padding:0}#liveJump{display:none}#peerBooks{border-top:none}
+#insWatch{padding-top:6px}.preview [hidden]{display:none!important}
+</style></head><body><main>
+<header>
+<small>ApexOptions &nbsp; / &nbsp; Synthetic preview &nbsp; / &nbsp; Offline</small>
+<h1>Held trade · scores and conductor books</h1>
+<p>These three examples use invented market inputs. The six scores come from the candidate calculation. The peer positions are test cases. No connection to today’s trades.</p>
+<div class="selector" role="group" aria-label="Example"><button>Holding a call</button><button>Holding a put</button><button>Insufficient depth</button></div>
+<p id="situation" aria-live="polite"></p>
+</header>
+<div class="preview"><select hidden id="liveJump" aria-label="Jump"></select>
+    <div id="liveEvidence" hidden>
+      <div id="peerBooks" role="group" aria-label="Conductor books compared with the trade" hidden></div>
+      <div class="heldcard" id="heldcard" role="group" aria-label="Held trade · factor changes" hidden></div>
+      <details id="marketEvidence" open>
+        <summary><span>LIVE scores</span><span id="insHeadline">Waiting for market data</span></summary>
+        <div id="insContent">
+          <div id="insOptions" role="group" aria-label="Compare an option" hidden>
+            <button type="button" data-side="CE">Call</button><button type="button" data-side="PE">Put</button>
+            <select id="insStrike" aria-label="Option to inspect"></select>
+          </div>
+          <div id="insFactors"></div>
+          <div id="insRequirements"></div>
+          <details id="insBasket"><summary>Compare eight premiums <span>ATM · 2 ITM · 1 OTM per side</span></summary><div id="insBasketRows"></div></details>
+          <div id="insReadout"></div>
+          <div id="sessionEvidence" hidden>
+            <div id="sessionPulse"></div>
+            <details id="sessionRoom"><summary>All-in comparison &amp; runner targets</summary><div></div></details>
+            <details id="sessionZones"><summary>Support &amp; resistance · 30 minutes</summary><div></div></details>
+            <details id="sessionBreadth"><summary>Fifty stocks &amp; cash volume anchors</summary><div></div></details>
+            <details id="sessionQueue"><summary>Order events &amp; price impact</summary><div></div></details>
+            <details id="sessionRisk"><summary>Writer pressure · expiries &amp; stress scenarios</summary><div></div></details>
+            <details id="sessionHealth"><summary>Availability &amp; system health</summary><div></div></details>
+          </div>
+          <details id="insLedger"><summary>Where the points came from</summary><div id="insLedgerBody"></div></details>
+          <details id="insMethod"><summary>How the score works</summary>
+            <p>Each signed reading contributes its score times its budget and data quality divided by 100. Missing weight stays unused. The interval allows the missing weight to land on either side. A score needs 75 covered points and fresh queue observations with enough visible bid size. Related signals can share the same market move. The score is experimental and has no validated win rate.</p>
+            <p>LIVE AVWAP has 15 points. Eight premiums get one point each across opening and swing levels. On expiry day a matched call and put both below the same prior session’s lines get no location credit from that shared decline. The 15-minute check still requires yesterday’s anchor. Four matched call and put pairs get one point each for the full 15-minute clearance, 5-minute bounce and 1-minute extension. Nifty futures get three points. The selected strike sets the confirmation to explain. It gets no extra vote.</p>
+            <p>Nifty 50 has 20 points weighted by constituent. The latest minute, the preceding four and the preceding ten get 60%, 25% and 15%. Queue change has 30 points split between the selected contract (40%), the other premiums (35%) and futures (25%). Directional credit requires a rise in traded volume. Queue changes cannot identify individual traders or confirm which orders filled.</p>
+            <p>OI has 12 points across up to 21 matched strikes, with same-side changes netted first. Tested price reactions have 15 points across futures (60%) and eight premiums (5% each). The last 8 points compare wing IV at ±50 and ±100 after adjusting for the local smile and the futures move. Neither OI nor IV establishes who is short or covering.</p>
+            <p>Strong support requires the entire interval to reach +35 or more. Strong opposition requires −35 or less. Pending confirmations or material disagreement keep the grade mixed. Support must exceed three times opposition plus unknown weight combined, or vice versa. Conductor books, sister indices and the trade result carry no extra points.</p>
+            <p>Conductor books compare held calls and puts, including different strikes. The source is excluded. Neutral books are flat, including unfilled orders. The separate agreement panel also tracks shadow books and recent activity.</p>
+          </details>
+        </div>
+        <details id="insReview"><summary>Entry review</summary><div id="insHistory"></div></details>
+      </details>
+    </div>
+    <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels<span id="insWatchStatus"></span></summary><div id="sessionWatch"></div><div id="insAnchors"></div><div id="insPositioning"></div></details>
+</div>
+<footer>Expand any factor to see the calculation. The large numbers are raw readings. The held row shows the weighted contributions at entry and now. The grade is a directional assessment, not a probability. Wing IV change is a proxy for seller pressure. This extract excludes other dashboard panels and the session service.</footer>
+</main><script>'use strict';
+const REF_BOOK = { ts_c20_9y: "Leader", spot_orb45: "Opening range", apex_edge: "Pullback", noise_brk: "Breakout", spot_pb45: "Filler" };
+// The frames below were calculated using constructed inputs in the offline JS evaluator.
+// The LIVE renderer consumes a frozen frame. This page has no engine, broker or data requests.
+const snapshots=[{"s":{"now":"2026-12-21 09:36:01","published_s":1091,"mode":"live","champion":"conductor","feed":"LIVE","reconnects":0,"blackout":{"on":false,"gaps_today":0},"w0":"2026-12-22","evidence":100,"note":"before trigger","atm":25000,"lot_size":65,"book":{"capital":100000},"heroes":[{"rr":"CE","strike":24900,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":24900,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":24950,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":24950,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25000,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25000,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25050,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":18,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25050,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25100,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25100,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000}],"trades":[],"fut_age":0.1,"fut_trade_age_s":0.1,"greek_age_s":0.1,"fut_ltp":25050,"fut_hi":25070,"fut_lo":25030,"fut_prev":25000,"domino":{"sigma15":4},"fut_bid":25050.9,"fut_ask":25051,"fut_depth_age_s":0.1,"fut_book":{"ttq":6915,"imb_q":1,"imb_o":1,"sbo":6,"sso":4},"chain_expiry":"2026-12-22","chain_stamp_s":1090,"pressure":{"chain_age":1},"chain":[[24500,1000,1500],[24550,1000,1500],[24600,1000,1500],[24650,1000,1500],[24700,1000,1500],[24750,1000,1500],[24800,1000,1500],[24850,1000,1500],[24900,1000,1500],[24950,1000,1500],[25000,1000,1500],[25050,1000,1500],[25100,1000,1500],[25150,1000,1500],[25200,1000,1500],[25250,1000,1500],[25300,1000,1500],[25350,1000,1500],[25400,1000,1500],[25450,1000,1500],[25500,1000,1500]],"eq":[],"conductor":{"features":["entry","plan","pressure"],"policy":"summit","alignment":{"src":"ts_c20_9y","rr":"CE","key":"NIFTY|OPT|2026-12-22|24900|CE","t_in":1090.6,"source_instance":"ts_c20_9y","rows":[{"book":"spot_orb45","instance":"spot_orb45","strike":25000,"rr":"CE","state":"for","pending":false},{"book":"apex_edge","instance":"apex_edge","strike":25050,"rr":"PE","state":"against","pending":false},{"book":"noise_brk","instance":"noise_brk","strike":null,"rr":null,"state":"neutral","pending":false},{"book":"spot_pb45","instance":"spot_pb45","strike":null,"rr":null,"state":"neutral","pending":true}]}},"pos":{"t_in":1090.6,"trigger_t":1090.5,"time_in":"09:36:00","rr":"CE","strike":24900,"key":"NIFTY|OPT|2026-12-22|24900|CE","src":"ts_c20_9y","qty":975}},"info":{"current":{"rows":[{"id":"anchor","label":"AVWAP","budget":15,"value":100,"quality":1,"points":15,"overlap":0,"breakdown":{"pairs":[{"label":"ATM","ce":25000,"pe":25000,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1},{"label":"1 ITM","ce":24950,"pe":25050,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1},{"label":"2 ITM","ce":24900,"pe":25100,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1},{"label":"1 OTM","ce":25050,"pe":24950,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1}],"future":{"px":25060,"open":1.5,"swing":1.5,"points":3,"overlap":0,"prior":24995,"capacity":3},"through":"09:36","covered":15,"side":"CE"},"detail":" AVWAP contributes +15 of 15 points. Of 8/8 fresh options, 8 support this call, 0 oppose and 0 are balanced. Nifty futures at 25060.00 are above today's 25000.00 anchor (+3 pts). 24900 CE trades at ₹109.00 against its previous-session line of ₹100.00. It is ₹5.00 above the ₹104.00 AVWAP from the 09:20 swing high.","scope":"8/8 · Fut","matrix":{"day":"2026-12-21","previous":"2026-12-18","second":"2026-12-17","expiry":"2026-12-22","future":"2026-12-29","rows":[["Nifty fut",25000,24995,24990],["25000 CE",101,100,99],["24950 CE",101,100,99],["24900 CE",101,100,99],["25050 CE",101,100,99],["25000 PE",101,100,99],["25050 PE",101,100,99],["25100 PE",101,100,99],["24950 PE",101,100,99]],"selected":"24900 CE","swings":{"through":"09:36","rows":{"25000|CE":{"name":"25000 CE","role":"ATM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24950|CE":{"name":"24950 CE","role":"1 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24900|CE":{"name":"24900 CE","role":"2 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25050|CE":{"name":"25050 CE","role":"1 OTM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25000|PE":{"name":"25000 PE","role":"ATM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25050|PE":{"name":"25050 PE","role":"1 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25100|PE":{"name":"25100 PE","role":"2 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24950|PE":{"name":"24950 PE","role":"1 OTM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}}}}},"reason":"25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.","items":["Session AVWAPs use exchange day averages and volume. A dash means a fresh price or same-contract history is missing.","Futures swing high at 09:22 · AVWAP 25030.00 · confirmed 09:25 · 1m HLC3.","Futures swing low at 09:26 · AVWAP 24975.00 · confirmed 09:29 · 1m HLC3.","4/4 pairs have complete directional tests. 4 show an ordered setup. Only the eight specified contracts and Nifty futures can add points.","Each option has half a point for opening lines and half for distinct swings. Each pair has one point for the whole 15/5/1 sequence. Futures have three points."]},{"id":"stocks","label":"Nifty stocks","budget":20,"value":76.63999999999997,"quality":0.6000000000000003,"points":9.196800000000001,"overlap":1.4016000000000002,"observer":"Streaming","detail":"42 support and 8 oppose over 1m across 50/50 stocks (100% of Nifty weight). HDFCBANK leads support (+1.3 bp). KOTAKBANK is the largest drag (-0.38 bp).","scope":"50/50 scored","reason":"The latest minute, preceding four and preceding ten receive 60%, 25% and 15% of each stock’s weight. Absolute caps are 0.10%, 0.20% and 0.316%. Sector and cumulative returns add no votes.","items":["Streaming · 50/50 mapped · 50 candles · 0 primary quotes. Weights as of 2026-11-25.","50/50 fresh cash names · 0 stale, missing or ambiguous in the configured basket.","1m +9.19 bp on 100% weight · 5m unavailable · 15m unavailable","Since close unavailable. Contributions are signed for the call.","Support (bp) · HDFCBANK +1.3 · ICICIBANK +1.18 · RELIANCE +0.92 · BHARTIARTL +0.65 · LT +0.49 · SBIN +0.47 · AXISBANK +0.41 · INFY +0.4 · M&M +0.32 · ITC +0.3 · ETERNAL +0.27 · TCS +0.26 · SUNPHARMA +0.2 · TITAN +0.19 · MARUTI +0.19 · BSE +0.15 · ADANIPORTS +0.15 · NTPC +0.15 · HCLTECH +0.15 · BEL +0.15 · SHRIRAMFIN +0.14 · TATASTEEL +0.13 · INDIGO +0.13 · HINDALCO +0.13 · JSWSTEEL +0.13 · POWERGRID +0.12 · GRASIM +0.12 · ASIANPAINT +0.12 · BAJAJ-AUTO +0.12 · TECHM +0.12 · BAJAJFINSV +0.11 · TRENT +0.11 · NESTLEIND +0.1 · APOLLOHOSP +0.1 · COALINDIA +0.09 · DRREDDY +0.09 · SBILIFE +0.08 · CIPLA +0.08 · MAXHEALTH +0.08 · JIOFIN +0.07 · HDFCLIFE +0.06 · TMPV +0.06","Against (bp) · KOTAKBANK -0.38 · BAJFINANCE -0.31 · HINDUNILVR -0.19 · ULTRACEMCO -0.15 · EICHERMOT -0.12 · ADANIENT -0.09 · ONGC -0.09 · TATACONSUM -0.08","Sectors (bp) · bank +2.99 · it +0.92 · energy +0.84 · telecom +0.65 · auto +0.56 · infra +0.49 · metals +0.39 · pharma +0.37 · retail +0.31 · power +0.27 · commerce +0.27 · health +0.18 · markets +0.15 · cement -0.15 · transport +0.15 · insurance +0.15 · electronics +0.15 · aviation +0.13 · fmcg +0.13 · materials +0.12 · paints +0.12 · mining +0.09 · diversified -0.09 · finance +0.01","Top three account for 28.42% of absolute movement. Outside them, 39 support and 8 oppose.","Matched weight · last 1m 100% · preceding 4m 0% · preceding 10m 0%."]},{"id":"flow","label":"Queue change","budget":30,"value":96.40275761017986,"quality":1,"points":28.92082728305396,"overlap":0,"detail":"24900CE bid +1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹100.90 before fees.","scope":"7/7 peers","reason":"Supportive queues","items":["Top bid covers 975 of 975 units at ₹100.90 before fees.","24900CE · 6 bid / 4 ask orders · bid +1.00 · order count change +1 / -1","Direction-adjusted queue response · 24900CE +96 · futures +96.","25000CE +96 · 24950CE +96 · 25050CE +96 · 25000PE +96 · 25050PE +96 · 25100PE +96 · 24950PE +96","Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer."]},{"id":"position","label":"Open interest","budget":12,"value":99.9909204262595,"quality":1,"points":11.998910451151142,"overlap":0,"levels":{"above":[{"strike":25050,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":25100,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":25150,"ce":1000,"pe":1500,"sum":2500,"delta":500}],"below":[{"strike":24950,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":24900,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":24850,"ce":1000,"pe":1500,"sum":2500,"delta":500}],"ref":25000,"expiry":"2026-12-22","age":1},"detail":"Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 1s ago · leg timing unknown.","scope":"21/21 strikes","reason":"Supportive OI change","items":["Chain received 1s ago · leg timing unknown · 2026-12-22 expiry · 21/21 strikes matched around 25000.","Call change 0.00%, put change +50.00% of their own starting OI.","Largest change · 24500PE +500.","Positioning proxy only. Relative put additions or call reductions favour calls in this model. Calls and puts are polled separately. OI cannot identify a writer or a roll."]},{"id":"structure","label":"Support & resistance","budget":15,"value":-0.5000000000000012,"quality":0.6,"points":-0.04500000000000011,"overlap":1.44,"reactions":{"FUT":{"price":25050,"support":{"level":25030,"count":8,"strength":32,"distance":20},"resistance":{"level":25070,"count":8,"strength":33,"distance":20}},"25000|CE":{"price":109,"support":null,"resistance":null},"24950|CE":{"price":109,"support":null,"resistance":null},"24900|CE":{"price":109,"support":null,"resistance":null},"25050|CE":{"price":109,"support":null,"resistance":null},"25000|PE":{"price":95,"support":null,"resistance":null},"25050|PE":{"price":95,"support":null,"resistance":null},"25100|PE":{"price":95,"support":null,"resistance":null},"24950|PE":{"price":95,"support":null,"resistance":null}},"detail":"Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions.","scope":"0/8 tested · Fut","reason":"The nearest tested futures resistance is 20.00 points away.","items":["Nifty futures 25050.00 · sampled at most once per second in this observation stream.","Support 25030.00 · session low · 8 reactions · 20.00 points away · strength 32/100.","Resistance 25070.00 · session high · 8 reactions · 20.00 points away · strength 33/100.","Support minus resistance -1 · changes 30s 0","8/8 fresh premiums. Only a separate retest and departure earn credit. A missing side leaves its weight unused."]},{"id":"sellers","label":"Wing IV change","budget":8,"value":49.99999172707319,"quality":1,"points":3.999999338165855,"overlap":0,"detail":"Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.","scope":"10/10 IV legs","reason":"Relative volatility pressure","items":["ATM 25000 · local smile adjusted for a +1.0 point futures move. Common IV change removed 0.00 points.","±50 short strangle · higher / lower strike residual ₹4.24 / ₹0.00 beyond spread uncertainty.","±100 short strangle · higher / lower strike residual ₹0.00 / ₹0.00 beyond spread uncertainty.","Iron condor · difference between the two hypothetical credit spreads ₹+3.98. Same legs, no additional points.","Each distance owns half the budget. Calls and puts at a strike share a single IV estimate. Actual seller holdings, hedges and covering are unknown."]}],"p":71.95813707237096,"n":2.8866000000000005,"net":69.07153707237096,"coverage":86,"lo":55.07153707237096,"hi":83.07153707237096,"conflict":0.07713568416196877,"contested":false,"pending":false,"essential":true,"counter":false,"score":69.07153707237096,"grade":"Well supported","side":"CE","strike":24900,"qty":975,"bidQty":2000,"flowReady":true,"at":1091,"clock":"09:36:01","text":"AVWAP contributes +15 of 15 points. Of 8/8 fresh options, 8 support this call, 0 oppose and 0 are balanced. Nifty futures at 25060.00 are above today's 25000.00 anchor (+3 pts). 24900 CE trades at ₹109.00 against its previous-session line of ₹100.00. It is ₹5.00 above the ₹104.00 AVWAP from the 09:20 swing high. 25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.\nNifty stocks (+9.2 pts) · 42 support and 8 oppose over 1m across 50/50 stocks (100% of Nifty weight). HDFCBANK leads support (+1.3 bp). KOTAKBANK is the largest drag (-0.38 bp). Queue change (+28.92 pts) · 24900CE bid +1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹100.90 before fees. Open interest (+12 pts) · Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 1s ago · leg timing unknown. Support & resistance (-0.05 pts) · Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions. The nearest tested futures resistance is 20.00 points away. Wing IV change (+4 pts) · Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.\nSubstantial offsetting evidence within Nifty stocks, Support & resistance. The evidence still favours this purchase after allowing for missing inputs."},"other":null,"reviews":[{"trade":{"t_in":1090.6,"trigger_t":1090.5,"time_in":"09:36:00","rr":"CE","strike":24900,"key":"NIFTY|OPT|2026-12-22|24900|CE","src":"ts_c20_9y","qty":975},"entry":{"at":1090,"clock":"09:36:00","score":69.07153707237096,"grade":"Well supported","text":"AVWAP contributes +15 of 15 points. Of 8/8 fresh options, 8 support this call, 0 oppose and 0 are balanced. Nifty futures at 25060.00 are above today's 25000.00 anchor (+3 pts). 24900 CE trades at ₹109.00 against its previous-session line of ₹100.00. It is ₹5.00 above the ₹104.00 AVWAP from the 09:20 swing high. 25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.\nNifty stocks (+9.2 pts) · 42 support and 8 oppose over 1m across 50/50 stocks (100% of Nifty weight). HDFCBANK leads support (+1.3 bp). KOTAKBANK is the largest drag (-0.38 bp). Queue change (+28.92 pts) · 24900CE bid +1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹100.90 before fees. Open interest (+12 pts) · Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 0s ago · leg timing unknown. Support & resistance (-0.05 pts) · Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions. The nearest tested futures resistance is 20.00 points away. Wing IV change (+4 pts) · Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.\nSubstantial offsetting evidence within Nifty stocks, Support & resistance. The evidence still favours this purchase after allowing for missing inputs.","coverage":86,"qty":975,"factors":[15,9.196800000000001,28.92082728305396,11.998910451151142,-0.04500000000000011,3.999999338165855],"split":[[15,0,15],[10.598400000000002,1.4016000000000002,12.000000000000007],[28.92082728305396,0,30],[11.998910451151142,0,12],[1.44,1.485,9],[3.999999338165855,0,8]],"lead":0.5,"capturedBy":"tab"},"held":true}],"candidates":null}},{"s":{"now":"2026-12-21 09:36:01","published_s":1091,"mode":"live","champion":"conductor","feed":"LIVE","reconnects":0,"blackout":{"on":false,"gaps_today":0},"w0":"2026-12-22","evidence":100,"note":"before trigger","atm":25000,"lot_size":65,"book":{"capital":100000},"heroes":[{"rr":"CE","strike":24900,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":24900,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":24950,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":24950,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25000,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25000,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25050,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":18,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25050,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25100,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25100,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000}],"trades":[],"fut_age":0.1,"fut_trade_age_s":0.1,"greek_age_s":0.1,"fut_ltp":25050,"fut_hi":25070,"fut_lo":25030,"fut_prev":25000,"domino":{"sigma15":4},"fut_bid":25050.9,"fut_ask":25051,"fut_depth_age_s":0.1,"fut_book":{"ttq":6915,"imb_q":1,"imb_o":1,"sbo":6,"sso":4},"chain_expiry":"2026-12-22","chain_stamp_s":1090,"pressure":{"chain_age":1},"chain":[[24500,1000,1500],[24550,1000,1500],[24600,1000,1500],[24650,1000,1500],[24700,1000,1500],[24750,1000,1500],[24800,1000,1500],[24850,1000,1500],[24900,1000,1500],[24950,1000,1500],[25000,1000,1500],[25050,1000,1500],[25100,1000,1500],[25150,1000,1500],[25200,1000,1500],[25250,1000,1500],[25300,1000,1500],[25350,1000,1500],[25400,1000,1500],[25450,1000,1500],[25500,1000,1500]],"eq":[],"conductor":{"features":["entry","plan","pressure"],"policy":"summit","alignment":{"src":"ts_c20_9y","rr":"PE","key":"NIFTY|OPT|2026-12-22|25100|PE","t_in":1090.6,"source_instance":"ts_c20_9y","rows":[{"book":"spot_orb45","instance":"spot_orb45","strike":25000,"rr":"CE","state":"against","pending":false},{"book":"apex_edge","instance":"apex_edge","strike":25050,"rr":"PE","state":"for","pending":false},{"book":"noise_brk","instance":"noise_brk","strike":null,"rr":null,"state":"neutral","pending":false},{"book":"spot_pb45","instance":"spot_pb45","strike":null,"rr":null,"state":"neutral","pending":true}]}},"pos":{"t_in":1090.6,"trigger_t":1090.5,"time_in":"09:36:00","rr":"PE","strike":25100,"key":"NIFTY|OPT|2026-12-22|25100|PE","src":"ts_c20_9y","qty":975}},"info":{"current":{"rows":[{"id":"anchor","label":"AVWAP","budget":15,"value":-100,"quality":1,"points":-15,"overlap":0,"breakdown":{"pairs":[{"label":"ATM","ce":25000,"pe":25000,"call":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"opp":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"sequence":-1},{"label":"1 ITM","ce":24950,"pe":25050,"call":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"opp":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"sequence":-1},{"label":"2 ITM","ce":24900,"pe":25100,"call":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"opp":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"sequence":-1},{"label":"1 OTM","ce":25050,"pe":24950,"call":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":95,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"opp":{"px":109,"open":-0.5,"swing":-0.5,"points":-1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"sequence":-1}],"future":{"px":25060,"open":-1.5,"swing":-1.5,"points":-3,"overlap":0,"prior":24995,"capacity":3},"through":"09:36","covered":15,"side":"PE"},"detail":" AVWAP contributes -15 of 15 points. Of 8/8 fresh options, 0 support this put, 8 oppose and 0 are balanced. Opposing pairs include ATM, 1 ITM, 2 ITM, 1 OTM. Nifty futures at 25060.00 are above today's 25000.00 anchor (-3 pts). 25100 PE trades at ₹95.00 against its previous-session line of ₹100.00. It is ₹2.00 below the ₹97.00 AVWAP from the 09:25 swing low.","scope":"8/8 · Fut","matrix":{"day":"2026-12-21","previous":"2026-12-18","second":"2026-12-17","expiry":"2026-12-22","future":"2026-12-29","rows":[["Nifty fut",25000,24995,24990],["25000 PE",101,100,99],["25050 PE",101,100,99],["25100 PE",101,100,99],["24950 PE",101,100,99],["25000 CE",101,100,99],["24950 CE",101,100,99],["24900 CE",101,100,99],["25050 CE",101,100,99]],"selected":"25100 PE","swings":{"through":"09:36","rows":{"25000|PE":{"name":"25000 PE","role":"ATM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25050|PE":{"name":"25050 PE","role":"1 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25100|PE":{"name":"25100 PE","role":"2 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24950|PE":{"name":"24950 PE","role":"1 OTM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25000|CE":{"name":"25000 CE","role":"ATM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24950|CE":{"name":"24950 CE","role":"1 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24900|CE":{"name":"24900 CE","role":"2 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25050|CE":{"name":"25050 CE","role":"1 OTM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}}}}},"reason":"25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.","items":["Session AVWAPs use exchange day averages and volume. A dash means a fresh price or same-contract history is missing.","Futures swing high at 09:22 · AVWAP 25030.00 · confirmed 09:25 · 1m HLC3.","Futures swing low at 09:26 · AVWAP 24975.00 · confirmed 09:29 · 1m HLC3.","4/4 pairs have complete directional tests. 4 show an ordered setup. Only the eight specified contracts and Nifty futures can add points.","Each option has half a point for opening lines and half for distinct swings. Each pair has one point for the whole 15/5/1 sequence. Futures have three points."]},{"id":"stocks","label":"Nifty stocks","budget":20,"value":-76.63999999999997,"quality":0.6000000000000003,"points":-9.196800000000001,"overlap":1.4016000000000002,"observer":"Streaming","detail":"8 support and 42 oppose over 1m across 50/50 stocks (100% of Nifty weight). KOTAKBANK leads support (+0.38 bp). HDFCBANK is the largest drag (-1.3 bp).","scope":"50/50 scored","reason":"The latest minute, preceding four and preceding ten receive 60%, 25% and 15% of each stock’s weight. Absolute caps are 0.10%, 0.20% and 0.316%. Sector and cumulative returns add no votes.","items":["Streaming · 50/50 mapped · 50 candles · 0 primary quotes. Weights as of 2026-11-25.","50/50 fresh cash names · 0 stale, missing or ambiguous in the configured basket.","1m -9.19 bp on 100% weight · 5m unavailable · 15m unavailable","Since close unavailable. Contributions are signed for the put.","Support (bp) · KOTAKBANK +0.38 · BAJFINANCE +0.31 · HINDUNILVR +0.19 · ULTRACEMCO +0.15 · EICHERMOT +0.12 · ADANIENT +0.09 · ONGC +0.09 · TATACONSUM +0.08","Against (bp) · HDFCBANK -1.3 · ICICIBANK -1.18 · RELIANCE -0.92 · BHARTIARTL -0.65 · LT -0.49 · SBIN -0.47 · AXISBANK -0.41 · INFY -0.4 · M&M -0.32 · ITC -0.3 · ETERNAL -0.27 · TCS -0.26 · SUNPHARMA -0.2 · TITAN -0.19 · MARUTI -0.19 · BSE -0.15 · ADANIPORTS -0.15 · NTPC -0.15 · HCLTECH -0.15 · BEL -0.15 · SHRIRAMFIN -0.14 · TATASTEEL -0.13 · INDIGO -0.13 · HINDALCO -0.13 · JSWSTEEL -0.13 · POWERGRID -0.12 · GRASIM -0.12 · ASIANPAINT -0.12 · BAJAJ-AUTO -0.12 · TECHM -0.12 · BAJAJFINSV -0.11 · TRENT -0.11 · NESTLEIND -0.1 · APOLLOHOSP -0.1 · COALINDIA -0.09 · DRREDDY -0.09 · SBILIFE -0.08 · CIPLA -0.08 · MAXHEALTH -0.08 · JIOFIN -0.07 · HDFCLIFE -0.06 · TMPV -0.06","Sectors (bp) · bank -2.99 · it -0.92 · energy -0.84 · telecom -0.65 · auto -0.56 · infra -0.49 · metals -0.39 · pharma -0.37 · retail -0.31 · power -0.27 · commerce -0.27 · health -0.18 · markets -0.15 · cement +0.15 · transport -0.15 · insurance -0.15 · electronics -0.15 · aviation -0.13 · fmcg -0.13 · materials -0.12 · paints -0.12 · mining -0.09 · diversified +0.09 · finance -0.01","Top three account for 28.42% of absolute movement. Outside them, 8 support and 39 oppose.","Matched weight · last 1m 100% · preceding 4m 0% · preceding 10m 0%."]},{"id":"flow","label":"Queue change","budget":30,"value":-96.40275761017986,"quality":1,"points":-28.92082728305396,"overlap":0,"detail":"25100PE bid -1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹98.90 before fees.","scope":"7/7 peers","reason":"Opposing queues","items":["Top bid covers 975 of 975 units at ₹98.90 before fees.","25100PE · 4 bid / 6 ask orders · bid -1.00 · order count change -1 / +1","Direction-adjusted queue response · 25100PE -96 · futures -96.","25000CE -96 · 24950CE -96 · 24900CE -96 · 25050CE -96 · 25000PE -96 · 25050PE -96 · 24950PE -96","Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer."]},{"id":"position","label":"Open interest","budget":12,"value":-99.9909204262595,"quality":1,"points":-11.998910451151142,"overlap":0,"levels":{"above":[{"strike":25050,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":25100,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":25150,"ce":1000,"pe":1500,"sum":2500,"delta":500}],"below":[{"strike":24950,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":24900,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":24850,"ce":1000,"pe":1500,"sum":2500,"delta":500}],"ref":25000,"expiry":"2026-12-22","age":1},"detail":"Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 1s ago · leg timing unknown.","scope":"21/21 strikes","reason":"Opposing OI change","items":["Chain received 1s ago · leg timing unknown · 2026-12-22 expiry · 21/21 strikes matched around 25000.","Call change 0.00%, put change +50.00% of their own starting OI.","Largest change · 24500PE +500.","Positioning proxy only. Relative put additions or call reductions favour calls in this model. Calls and puts are polled separately. OI cannot identify a writer or a roll."]},{"id":"structure","label":"Support & resistance","budget":15,"value":0.5000000000000012,"quality":0.6,"points":0.04500000000000011,"overlap":1.44,"reactions":{"FUT":{"price":25050,"support":{"level":25030,"count":8,"strength":32,"distance":20},"resistance":{"level":25070,"count":8,"strength":33,"distance":20}},"25000|CE":{"price":109,"support":null,"resistance":null},"24950|CE":{"price":109,"support":null,"resistance":null},"24900|CE":{"price":109,"support":null,"resistance":null},"25050|CE":{"price":109,"support":null,"resistance":null},"25000|PE":{"price":95,"support":null,"resistance":null},"25050|PE":{"price":95,"support":null,"resistance":null},"25100|PE":{"price":95,"support":null,"resistance":null},"24950|PE":{"price":95,"support":null,"resistance":null}},"detail":"Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions.","scope":"0/8 tested · Fut","reason":"The nearest tested futures support is 20.00 points away.","items":["Nifty futures 25050.00 · sampled at most once per second in this observation stream.","Support 25030.00 · session low · 8 reactions · 20.00 points away · strength 32/100.","Resistance 25070.00 · session high · 8 reactions · 20.00 points away · strength 33/100.","Support minus resistance -1 · changes 30s 0","8/8 fresh premiums. Only a separate retest and departure earn credit. A missing side leaves its weight unused."]},{"id":"sellers","label":"Wing IV change","budget":8,"value":-49.99999172707319,"quality":1,"points":-3.999999338165855,"overlap":0,"detail":"Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.","scope":"10/10 IV legs","reason":"Relative volatility pressure","items":["ATM 25000 · local smile adjusted for a +1.0 point futures move. Common IV change removed 0.00 points.","±50 short strangle · higher / lower strike residual ₹4.24 / ₹0.00 beyond spread uncertainty.","±100 short strangle · higher / lower strike residual ₹0.00 / ₹0.00 beyond spread uncertainty.","Iron condor · difference between the two hypothetical credit spreads ₹+3.98. Same legs, no additional points.","Each distance owns half the budget. Calls and puts at a strike share a single IV estimate. Actual seller holdings, hedges and covering are unknown."]}],"p":2.8866000000000005,"n":71.95813707237096,"net":-69.07153707237096,"coverage":86,"lo":-83.07153707237096,"hi":-55.07153707237096,"conflict":0.07713568416196877,"contested":false,"pending":false,"essential":true,"counter":false,"score":-69.07153707237096,"grade":"Poorly supported","side":"PE","strike":25100,"qty":975,"bidQty":2000,"flowReady":true,"at":1091,"clock":"09:36:01","text":"AVWAP contributes -15 of 15 points. Of 8/8 fresh options, 0 support this put, 8 oppose and 0 are balanced. Opposing pairs include ATM, 1 ITM, 2 ITM, 1 OTM. Nifty futures at 25060.00 are above today's 25000.00 anchor (-3 pts). 25100 PE trades at ₹95.00 against its previous-session line of ₹100.00. It is ₹2.00 below the ₹97.00 AVWAP from the 09:25 swing low. 25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.\nNifty stocks (-9.2 pts) · 8 support and 42 oppose over 1m across 50/50 stocks (100% of Nifty weight). KOTAKBANK leads support (+0.38 bp). HDFCBANK is the largest drag (-1.3 bp). Queue change (-28.92 pts) · 25100PE bid -1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹98.90 before fees. Open interest (-12 pts) · Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 1s ago · leg timing unknown. Support & resistance (+0.05 pts) · Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions. The nearest tested futures support is 20.00 points away. Wing IV change (-4 pts) · Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.\nSubstantial offsetting evidence within Nifty stocks, Support & resistance. Opposition outweighs support even after allowing for missing inputs."},"other":null,"reviews":[{"trade":{"t_in":1090.6,"trigger_t":1090.5,"time_in":"09:36:00","rr":"PE","strike":25100,"key":"NIFTY|OPT|2026-12-22|25100|PE","src":"ts_c20_9y","qty":975},"entry":{"at":1090,"clock":"09:36:00","score":-69.07153707237096,"grade":"Poorly supported","text":"AVWAP contributes -15 of 15 points. Of 8/8 fresh options, 0 support this put, 8 oppose and 0 are balanced. Opposing pairs include ATM, 1 ITM, 2 ITM, 1 OTM. Nifty futures at 25060.00 are above today's 25000.00 anchor (-3 pts). 25100 PE trades at ₹95.00 against its previous-session line of ₹100.00. It is ₹2.00 below the ₹97.00 AVWAP from the 09:25 swing low. 25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.\nNifty stocks (-9.2 pts) · 8 support and 42 oppose over 1m across 50/50 stocks (100% of Nifty weight). KOTAKBANK leads support (+0.38 bp). HDFCBANK is the largest drag (-1.3 bp). Queue change (-28.92 pts) · 25100PE bid -1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹98.90 before fees. Open interest (-12 pts) · Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 0s ago · leg timing unknown. Support & resistance (+0.05 pts) · Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions. The nearest tested futures support is 20.00 points away. Wing IV change (-4 pts) · Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.\nSubstantial offsetting evidence within Nifty stocks, Support & resistance. Opposition outweighs support even after allowing for missing inputs.","coverage":86,"qty":975,"factors":[-15,-9.196800000000001,-28.92082728305396,-11.998910451151142,0.04500000000000011,-3.999999338165855],"split":[[0,15,15],[1.4016000000000002,10.598400000000002,12.000000000000007],[0,28.92082728305396,30],[0,11.998910451151142,12],[1.485,1.44,9],[0,3.999999338165855,8]],"lead":0.5,"capturedBy":"tab"},"held":true}],"candidates":null}},{"s":{"now":"2026-12-21 09:36:01","published_s":1091,"mode":"live","champion":"conductor","feed":"LIVE","reconnects":0,"blackout":{"on":false,"gaps_today":0},"w0":"2026-12-22","evidence":100,"note":"before trigger","atm":25000,"lot_size":65,"book":{"capital":100000},"heroes":[{"rr":"CE","strike":24900,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":1,"aqty":2000},{"rr":"PE","strike":24900,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":24950,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":24950,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25000,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25000,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25050,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":18,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25050,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000},{"rr":"CE","strike":25100,"ask":101,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":100.9,"depth_bqty":2000,"bid":100.9,"imb_q":1,"imb_o":1,"sbo":6,"sso":4,"bqty":2000,"aqty":2000},{"rr":"PE","strike":25100,"ask":99,"ttq":6915,"age_s":0.1,"depth_age_s":0.1,"iv":15,"vega":3,"depth_bid":98.9,"depth_bqty":2000,"bid":98.9,"imb_q":-1,"imb_o":-1,"sbo":4,"sso":6,"bqty":2000,"aqty":2000}],"trades":[],"fut_age":0.1,"fut_trade_age_s":0.1,"greek_age_s":0.1,"fut_ltp":25050,"fut_hi":25070,"fut_lo":25030,"fut_prev":25000,"domino":{"sigma15":4},"fut_bid":25050.9,"fut_ask":25051,"fut_depth_age_s":0.1,"fut_book":{"ttq":6915,"imb_q":1,"imb_o":1,"sbo":6,"sso":4},"chain_expiry":"2026-12-22","chain_stamp_s":1090,"pressure":{"chain_age":1},"chain":[[24500,1000,1500],[24550,1000,1500],[24600,1000,1500],[24650,1000,1500],[24700,1000,1500],[24750,1000,1500],[24800,1000,1500],[24850,1000,1500],[24900,1000,1500],[24950,1000,1500],[25000,1000,1500],[25050,1000,1500],[25100,1000,1500],[25150,1000,1500],[25200,1000,1500],[25250,1000,1500],[25300,1000,1500],[25350,1000,1500],[25400,1000,1500],[25450,1000,1500],[25500,1000,1500]],"eq":[],"conductor":{"features":["entry","plan","pressure"],"policy":"summit","alignment":{"src":"ts_c20_9y","rr":"CE","key":"NIFTY|OPT|2026-12-22|24900|CE","t_in":1090.6,"source_instance":"ts_c20_9y","rows":[{"book":"spot_orb45","instance":"spot_orb45","strike":25000,"rr":"CE","state":"for","pending":false},{"book":"apex_edge","instance":"apex_edge","strike":25050,"rr":"PE","state":"against","pending":false},{"book":"noise_brk","instance":"noise_brk","strike":null,"rr":null,"state":"unavailable","pending":false},{"book":"spot_pb45","instance":"spot_pb45","strike":null,"rr":null,"state":"neutral","pending":true}]}},"pos":{"t_in":1090.6,"trigger_t":1090.5,"time_in":"09:36:00","rr":"CE","strike":24900,"key":"NIFTY|OPT|2026-12-22|24900|CE","src":"ts_c20_9y","qty":975}},"info":{"current":{"rows":[{"id":"anchor","label":"AVWAP","budget":15,"value":60,"quality":1,"points":9,"overlap":3,"breakdown":{"pairs":[{"label":"ATM","ce":25000,"pe":25000,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1},{"label":"1 ITM","ce":24950,"pe":25050,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1},{"label":"2 ITM","ce":24900,"pe":25100,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1},{"label":"1 OTM","ce":25050,"pe":24950,"call":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"put":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"own":{"px":109,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":false,"prior":false,"bounce":true,"follow":true}},"opp":{"px":95,"open":0.5,"swing":0.5,"points":1,"overlap":0,"prior":100,"capacity":1,"timing":{"latest":true,"prior":true,"bounce":false,"follow":false}},"sequence":1}],"future":{"px":24940,"open":-1.5,"swing":-1.5,"points":-3,"overlap":0,"prior":24995,"capacity":3},"through":"09:36","covered":15,"side":"CE"},"detail":" AVWAP contributes +9 of 15 points. Of 8/8 fresh options, 8 support this call, 0 oppose and 0 are balanced. Nifty futures at 24940.00 are below today's 25000.00 anchor (-3 pts). 24900 CE trades at ₹109.00 against its previous-session line of ₹100.00. It is ₹5.00 above the ₹104.00 AVWAP from the 09:20 swing high.","scope":"8/8 · Fut","matrix":{"day":"2026-12-21","previous":"2026-12-18","second":"2026-12-17","expiry":"2026-12-22","future":"2026-12-29","rows":[["Nifty fut",25000,24995,24990],["25000 CE",101,100,99],["24950 CE",101,100,99],["24900 CE",101,100,99],["25050 CE",101,100,99],["25000 PE",101,100,99],["25050 PE",101,100,99],["25100 PE",101,100,99],["24950 PE",101,100,99]],"selected":"24900 CE","swings":{"through":"09:36","rows":{"25000|CE":{"name":"25000 CE","role":"ATM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24950|CE":{"name":"24950 CE","role":"1 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24900|CE":{"name":"24900 CE","role":"2 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25050|CE":{"name":"25050 CE","role":"1 OTM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25000|PE":{"name":"25000 PE","role":"ATM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25050|PE":{"name":"25050 PE","role":"1 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"25100|PE":{"name":"25100 PE","role":"2 ITM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}},"24950|PE":{"name":"24950 PE","role":"1 OTM","minutes":21,"high":{"kind":"high","t":"09:20","known":"09:23","line":104},"low":{"kind":"low","t":"09:25","known":"09:28","line":97}}}}},"reason":"25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m. The options and futures point in opposite directions.","items":["Session AVWAPs use exchange day averages and volume. A dash means a fresh price or same-contract history is missing.","Futures swing high at 09:22 · AVWAP 25030.00 · confirmed 09:25 · 1m HLC3.","Futures swing low at 09:26 · AVWAP 24975.00 · confirmed 09:29 · 1m HLC3.","4/4 pairs have complete directional tests. 4 show an ordered setup. Only the eight specified contracts and Nifty futures can add points.","Each option has half a point for opening lines and half for distinct swings. Each pair has one point for the whole 15/5/1 sequence. Futures have three points."]},{"id":"stocks","label":"Nifty stocks","budget":20,"value":76.63999999999997,"quality":0.6000000000000003,"points":9.196800000000001,"overlap":1.4016000000000002,"observer":"Streaming","detail":"42 support and 8 oppose over 1m across 50/50 stocks (100% of Nifty weight). HDFCBANK leads support (+1.3 bp). KOTAKBANK is the largest drag (-0.38 bp).","scope":"50/50 scored","reason":"The latest minute, preceding four and preceding ten receive 60%, 25% and 15% of each stock’s weight. Absolute caps are 0.10%, 0.20% and 0.316%. Sector and cumulative returns add no votes.","items":["Streaming · 50/50 mapped · 50 candles · 0 primary quotes. Weights as of 2026-11-25.","50/50 fresh cash names · 0 stale, missing or ambiguous in the configured basket.","1m +9.19 bp on 100% weight · 5m unavailable · 15m unavailable","Since close unavailable. Contributions are signed for the call.","Support (bp) · HDFCBANK +1.3 · ICICIBANK +1.18 · RELIANCE +0.92 · BHARTIARTL +0.65 · LT +0.49 · SBIN +0.47 · AXISBANK +0.41 · INFY +0.4 · M&M +0.32 · ITC +0.3 · ETERNAL +0.27 · TCS +0.26 · SUNPHARMA +0.2 · TITAN +0.19 · MARUTI +0.19 · BSE +0.15 · ADANIPORTS +0.15 · NTPC +0.15 · HCLTECH +0.15 · BEL +0.15 · SHRIRAMFIN +0.14 · TATASTEEL +0.13 · INDIGO +0.13 · HINDALCO +0.13 · JSWSTEEL +0.13 · POWERGRID +0.12 · GRASIM +0.12 · ASIANPAINT +0.12 · BAJAJ-AUTO +0.12 · TECHM +0.12 · BAJAJFINSV +0.11 · TRENT +0.11 · NESTLEIND +0.1 · APOLLOHOSP +0.1 · COALINDIA +0.09 · DRREDDY +0.09 · SBILIFE +0.08 · CIPLA +0.08 · MAXHEALTH +0.08 · JIOFIN +0.07 · HDFCLIFE +0.06 · TMPV +0.06","Against (bp) · KOTAKBANK -0.38 · BAJFINANCE -0.31 · HINDUNILVR -0.19 · ULTRACEMCO -0.15 · EICHERMOT -0.12 · ADANIENT -0.09 · ONGC -0.09 · TATACONSUM -0.08","Sectors (bp) · bank +2.99 · it +0.92 · energy +0.84 · telecom +0.65 · auto +0.56 · infra +0.49 · metals +0.39 · pharma +0.37 · retail +0.31 · power +0.27 · commerce +0.27 · health +0.18 · markets +0.15 · cement -0.15 · transport +0.15 · insurance +0.15 · electronics +0.15 · aviation +0.13 · fmcg +0.13 · materials +0.12 · paints +0.12 · mining +0.09 · diversified -0.09 · finance +0.01","Top three account for 28.42% of absolute movement. Outside them, 39 support and 8 oppose.","Matched weight · last 1m 100% · preceding 4m 0% · preceding 10m 0%."]},{"id":"flow","label":"Queue change","budget":30,"value":96.40275761017986,"quality":1,"points":28.92082728305396,"overlap":0,"detail":"24900CE bid +1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers only 1 of 975 units at ₹100.90. Deeper prices unknown.","scope":"7/7 peers","reason":"Supportive queues","items":["Top bid covers only 1 of 975 units at ₹100.90. Deeper prices unknown.","24900CE · 6 bid / 4 ask orders · bid +1.00 · order count change +1 / -1","Direction-adjusted queue response · 24900CE +96 · futures +96.","25000CE +96 · 24950CE +96 · 25050CE +96 · 25000PE +96 · 25050PE +96 · 25100PE +96 · 24950PE +96","Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer."]},{"id":"position","label":"Open interest","budget":12,"value":99.9909204262595,"quality":1,"points":11.998910451151142,"overlap":0,"levels":{"above":[{"strike":25050,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":25100,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":25150,"ce":1000,"pe":1500,"sum":2500,"delta":500}],"below":[{"strike":24950,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":24900,"ce":1000,"pe":1500,"sum":2500,"delta":500},{"strike":24850,"ce":1000,"pe":1500,"sum":2500,"delta":500}],"ref":25000,"expiry":"2026-12-22","age":1},"detail":"Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 1s ago · leg timing unknown.","scope":"21/21 strikes","reason":"Supportive OI change","items":["Chain received 1s ago · leg timing unknown · 2026-12-22 expiry · 21/21 strikes matched around 25000.","Call change 0.00%, put change +50.00% of their own starting OI.","Largest change · 24500PE +500.","Positioning proxy only. Relative put additions or call reductions favour calls in this model. Calls and puts are polled separately. OI cannot identify a writer or a roll."]},{"id":"structure","label":"Support & resistance","budget":15,"value":-0.5000000000000012,"quality":0.6,"points":-0.04500000000000011,"overlap":1.44,"reactions":{"FUT":{"price":25050,"support":{"level":25030,"count":8,"strength":32,"distance":20},"resistance":{"level":25070,"count":8,"strength":33,"distance":20}},"25000|CE":{"price":109,"support":null,"resistance":null},"24950|CE":{"price":109,"support":null,"resistance":null},"24900|CE":{"price":109,"support":null,"resistance":null},"25050|CE":{"price":109,"support":null,"resistance":null},"25000|PE":{"price":95,"support":null,"resistance":null},"25050|PE":{"price":95,"support":null,"resistance":null},"25100|PE":{"price":95,"support":null,"resistance":null},"24950|PE":{"price":95,"support":null,"resistance":null}},"detail":"Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions.","scope":"0/8 tested · Fut","reason":"The nearest tested futures resistance is 20.00 points away.","items":["Nifty futures 25050.00 · sampled at most once per second in this observation stream.","Support 25030.00 · session low · 8 reactions · 20.00 points away · strength 32/100.","Resistance 25070.00 · session high · 8 reactions · 20.00 points away · strength 33/100.","Support minus resistance -1 · changes 30s 0","8/8 fresh premiums. Only a separate retest and departure earn credit. A missing side leaves its weight unused."]},{"id":"sellers","label":"Wing IV change","budget":8,"value":49.99999172707319,"quality":1,"points":3.999999338165855,"overlap":0,"detail":"Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.","scope":"10/10 IV legs","reason":"Relative volatility pressure","items":["ATM 25000 · local smile adjusted for a +1.0 point futures move. Common IV change removed 0.00 points.","±50 short strangle · higher / lower strike residual ₹4.24 / ₹0.00 beyond spread uncertainty.","±100 short strangle · higher / lower strike residual ₹0.00 / ₹0.00 beyond spread uncertainty.","Iron condor · difference between the two hypothetical credit spreads ₹+3.98. Same legs, no additional points.","Each distance owns half the budget. Calls and puts at a strike share a single IV estimate. Actual seller holdings, hedges and covering are unknown."]}],"p":68.95813707237096,"n":5.8866000000000005,"net":63.07153707237096,"coverage":86,"lo":49.07153707237096,"hi":77.07153707237096,"conflict":0.1573016415117596,"contested":false,"pending":true,"essential":false,"counter":false,"score":null,"grade":"Insufficient evidence","side":"CE","strike":24900,"qty":975,"bidQty":1,"flowReady":true,"at":1091,"clock":"09:36:01","text":"Observed balance +63.07 points. The full LIVE score is unavailable. AVWAP contributes +9 of 15 points. Of 8/8 fresh options, 8 support this call, 0 oppose and 0 are balanced. Nifty futures at 24940.00 are below today's 25000.00 anchor (-3 pts). 24900 CE trades at ₹109.00 against its previous-session line of ₹100.00. It is ₹5.00 above the ₹104.00 AVWAP from the 09:20 swing high. 25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m. The options and futures point in opposite directions.\nNifty stocks (+9.2 pts) · 42 support and 8 oppose over 1m across 50/50 stocks (100% of Nifty weight). HDFCBANK leads support (+1.3 bp). KOTAKBANK is the largest drag (-0.38 bp). Queue change (+28.92 pts) · 24900CE bid +1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers only 1 of 975 units at ₹100.90. Deeper prices unknown. Open interest (+12 pts) · Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 1s ago · leg timing unknown. Support & resistance (-0.05 pts) · Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions. The nearest tested futures resistance is 20.00 points away. Wing IV change (+4 pts) · Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.\nSubstantial offsetting evidence within AVWAP, Nifty stocks, Support & resistance. The selected contract still needs fresh order flow and enough verified bid size for the full quantity."},"other":null,"reviews":[{"trade":{"t_in":1090.6,"trigger_t":1090.5,"time_in":"09:36:00","rr":"CE","strike":24900,"key":"NIFTY|OPT|2026-12-22|24900|CE","src":"ts_c20_9y","qty":975},"entry":{"at":1090,"clock":"09:36:00","score":69.07153707237096,"grade":"Well supported","text":"AVWAP contributes +15 of 15 points. Of 8/8 fresh options, 8 support this call, 0 oppose and 0 are balanced. Nifty futures at 25060.00 are above today's 25000.00 anchor (+3 pts). 24900 CE trades at ₹109.00 against its previous-session line of ₹100.00. It is ₹5.00 above the ₹104.00 AVWAP from the 09:20 swing high. 25100 PE held below its prior anchor for a full 15m sample before 24900 CE bounced over 5m and extended for 1m.\nNifty stocks (+9.2 pts) · 42 support and 8 oppose over 1m across 50/50 stocks (100% of Nifty weight). HDFCBANK leads support (+1.3 bp). KOTAKBANK is the largest drag (-0.38 bp). Queue change (+28.92 pts) · 24900CE bid +1.00 over 10s. 7/7 peers matched. Futures matched. Top bid covers 975 of 975 units at ₹100.90 before fees. Open interest (+12 pts) · Across 21/21 strikes over 90s, call OI 0 and put OI +10500. Chain received 0s ago · leg timing unknown. Support & resistance (-0.05 pts) · Futures support 32/100 and resistance 33/100. 0/8 premiums have independent reactions. The nearest tested futures resistance is 20.00 points away. Wing IV change (+4 pts) · Across 10/10 IV legs, relative IV pressure over 60s is stronger at higher strikes. This estimates relative wing repricing. Seller positions are unknown.\nSubstantial offsetting evidence within Nifty stocks, Support & resistance. The evidence still favours this purchase after allowing for missing inputs.","coverage":86,"qty":975,"factors":[15,9.196800000000001,28.92082728305396,11.998910451151142,-0.04500000000000011,3.999999338165855],"split":[[15,0,15],[10.598400000000002,1.4016000000000002,12.000000000000007],[28.92082728305396,0,30],[11.998910451151142,0,12],[1.44,1.485,9],[3.999999338165855,0,8]],"lead":0.5,"capturedBy":"tab"},"held":true}],"candidates":null}}];
+let chosen=snapshots[0];
+// Dashboard only. Each factor owns one slot. Positions, book agreement and P&L never vote.
+(() => {
+  'use strict';
+  const owners = [
+    ['anchor','AVWAP',15], ['stocks','Nifty stocks',20], ['flow','Queue change',30],
+    ['position','Open interest',12], ['structure','Support & resistance',15], ['sellers','Wing IV change',8]
+  ];
+  const valid = Number.isFinite;
+  const split=rows=>rows.map(x=>[Math.max(x.points,0)+x.overlap,Math.max(-x.points,0)+x.overlap,x.budget*x.quality]);
+  const sideName = side => side === 'CE' ? 'call' : 'put';
+  const sig = n => !valid(n) ? '—' : (Number(n.toFixed(2)) > 0 ? '+' : '') + Number(n.toFixed(2));
+  const pct = n => Number(n.toFixed(2)) + '%';
+  const sentence = s => s ? String(s).trim().replace(/([^.!?])$/, '$1.') : '';
+  const weight = (r, i) => {
+    const [id,label,budget] = owners[i];
+    const ok = r && valid(r.value) && Math.abs(r.value) <= 100 && valid(r.quality) && r.quality > 0 && r.quality <= 1;
+    const value = ok ? r.value : null, quality = ok ? r.quality : 0;
+    const points=budget*quality*value/100;
+    // Recover agreement and disagreement inside each of the six budgets.
+    // The sum of their magnitudes cannot exceed its covered allocation.
+    const overlap=ok && valid(r.overlap) ?
+      Math.max(0,Math.min(r.overlap,(budget*quality-Math.abs(points))/2)) : 0;
+    return {id,label,budget,value,quality,points,overlap,breakdown:r?.breakdown,
+      levels:id==='position'?r?.levels:undefined,
+      reactions:id==='structure'?r?.reactions:undefined,
+      observer:id==='stocks'?r?.observer:undefined,
+      detail:r?.detail || r?.reason || 'No verified reading.', scope:r?.scope || '', matrix:r?.matrix,
+      reason:r?.reason || '', items:Array.isArray(r?.items) ? r.items.slice(0,60) : []};
+  };
+
+  // Same thresholds as design 157. Bound the unknown remainder and require robustness
+  // to the worst possible counter-vote. Do not round before comparing thresholds.
+  function assess(raw, essential, pending) {
+    const rows = owners.map(([id],i) => weight(raw[id],i));
+    let p = 0, n = 0, coverage = 0;
+    for (const r of rows) {
+      p += Math.max(0,r.points)+r.overlap; n += Math.max(0,-r.points)+r.overlap;
+      coverage += r.quality*r.budget;
+    }
+    coverage=Math.min(100,coverage);
+    if (Math.abs(coverage-75)<1e-12) coverage=75;
+    const gross=p+n, net=p-n, missing=100-coverage, lo=net-missing, hi=net+missing;
+    const conflict=gross ? 2*Math.min(p,n)/gross : null, contested=gross>=30 && conflict>=.5;
+    const robust=Math.min(p,n)+missing < Math.max(p,n)/3;
+    const available=coverage>=75 && essential === true && rows[2].quality>0;
+    const counter=rows[0].quality>0 && raw.anchor?.confirmation*net<0;
+    const grade=!available ? 'Insufficient evidence' : pending || contested || counter || !robust ? 'Mixed' :
+      lo>=35 ? 'Well supported' : hi<=-35 ? 'Poorly supported' : 'Mixed';
+    return {rows, p, n, net,coverage, lo, hi, conflict, contested, pending, essential,counter,
+      score:available ? net : null, grade};
+  }
+
+  function describe(a) {
+    const {rows,p,n,coverage,score,contested,pending,essential,grade} = a;
+    const anchor=rows[0], flow=rows[2], parts=[];
+    const split=rows.filter(r=>r.overlap>=.5).map(r=>r.label);
+    if (score==null && coverage>0) parts.push(`Observed balance ${sig(a.net)} points. The full LIVE score is unavailable.`);
+    const unavailable=r=>r.label+' unavailable. '+sentence(r.detail==='Unavailable' ? r.reason : r.detail);
+    if (anchor.quality) parts.push(sentence(anchor.detail));
+    else parts.push(unavailable(anchor));
+    if (anchor.quality && (pending || anchor.breakdown)) parts.push(sentence(anchor.reason || 'The chart confirmation sequence is incomplete.'));
+    const overview=parts.join(' ');
+    parts.length=0;
+    for(const r of rows.slice(1)){
+      if(r.quality){
+        parts.push(`${r.label} (${sig(r.points)} pts) · ${sentence(r.detail)}`);
+        if(r.id==='structure' && r.reason)parts.push(sentence(r.reason));
+      }else parts.push(unavailable(r));
+    }
+    const details=parts.join(' ');
+    parts.length=0;
+    if (!p && !n) parts.push(coverage ? 'The available readings show no directional push.' : 'No direction is established yet.');
+    if(split.length)parts.push('Substantial offsetting evidence within '+split.join(', ')+'.');
+    if (contested) parts.push('Both sides carry meaningful evidence. The net score hides some of that disagreement.');
+    if (!essential) {
+      parts.push('The selected contract still needs fresh order flow and enough verified bid size for the full quantity.');
+      if(flow.reason && !flow.quality && flow.reason!==flow.detail)parts.push(sentence(flow.reason));
+    }
+    if (coverage<75) parts.push(`Only ${pct(coverage)} of the evidence budget is covered. The minimum is 75%.`);
+    if(a.counter) parts.push('The selected pair’s sequence points against the combined readings.');
+    else if (score != null && grade==='Mixed' && !pending && !contested) parts.push('The balance or its uncertainty leaves no clear directional grade.');
+    if (grade==='Well supported') parts.push('The evidence still favours this purchase after allowing for missing inputs.');
+    if (grade==='Poorly supported') parts.push('Opposition outweighs support even after allowing for missing inputs.');
+    return [overview,details,parts.filter(Boolean).join(' ')].filter(Boolean).join('\n');
+  }
+
+  function read(fn, s, side, aux) {
+    try { return fn?.(s,side,aux) || {}; }
+    catch { return {}; }  // a malformed factor cannot hide the others
+  }
+  function shared(s, side, stockFrame) {
+    const aux = {sideWatch:window.apexSideWatch};
+    const l=read(window.ApexLevels,s,side,aux);
+    return {anchor:l.anchor, structure:l.structure, stocks:read(window.ApexStocks,s,side,stockFrame)};
+  }
+  function evaluate(s, side, strike, base,display,flows) {
+    const pos=s.pos, lot=s.lot_size, capital=s.book?.capital;
+    const matches=s.heroes?.filter(r=>r?.rr===side && r.strike===strike);
+    const quote=matches?.length===1?matches[0]:null;
+    const qty=pos ? pos.qty : valid(capital) && Number.isSafeInteger(lot) && lot>0 && valid(quote?.ask) && Math.round(quote.ask*100)>0
+      ? Math.floor(Math.round(capital*100)/(lot*Math.round(quote.ask*100)))*lot : null;
+    const f=read(flows,s,side,{strike, qty});
+    const same=!pos || pos.rr===side && pos.key===`NIFTY|OPT|${s.w0}|${strike}|${side}` && (!pos.expiry||pos.expiry===s.w0);
+    const flow=same && f.flow?.strike===strike ? f.flow : {reason:'The selected contract has no matching current quote.'};
+    const essential=!!quote && flow.essential===true && Number.isSafeInteger(qty) && qty>0;
+    const anchor=base.anchor?.forStrike?.(strike,display) || base.anchor;
+    const a=assess({...base, anchor, flow, position:same ? f.position : null, sellers:same ? f.sellers : null},
+                   essential, anchor?.pending!==false || anchor?.value==null);
+    // Unselected candidates are frozen numerically. Format their paragraphs
+    // only if the corresponding trade actually arrives.
+    return {...a,side,strike,qty,bidQty:flow.bidQty,flowReady:flow.ready===true,
+      at:s.published_s,clock:s.now.slice(11),text:display?describe(a):null};
+  }
+
+  // Use the last complete published frame at or before the trigger. A newly opened
+  // tab, disconnected feed, unmatched contract or long gap can never backfill one.
+  const identity = p => JSON.stringify([p.key, p.t_in, p.src, p.trigger_t]);
+  const contract = (s, side, k) => `NIFTY|OPT|${s.w0}|${k}|${side}`;
+  function create() {
+    let scope='', frames=[], records=new Map(), active='', last=0, stream='';
+    function reset() {
+      last=0; frames=[];
+      for (const source of [window.ApexLevels,window.ApexStocks,window.ApexFlows]) {
+        try { source?.reset?.(); } catch { /* advisory only */ }
+      }
+    }
+    function switchSession(s) {
+      const next='apex.evidence.v5.'+JSON.stringify([s.mode,s.champion,s.now.slice(0,10),
+        s.conductor?.policy??null,[...(s.conductor?.features||[])].sort(),!!s.conductor?.fault]);
+      if (scope===next) return;
+      reset(); scope=next; active=''; records.clear();
+      // Reload within this browser tab only. Never mix simulations with the live journal.
+      if (s.mode!=='live') return;
+      try {
+        const saved=JSON.parse(window.sessionStorage.getItem(scope) || '[]');
+        for (const [key,r] of saved.slice(-32)) {
+          if (typeof key==='string' && r && valid(r.at) && typeof r.grade==='string' &&
+              typeof r.text==='string' && (r.score===null || valid(r.score))) records.set(key,r);
+        }
+      } catch { records.clear(); }
+    }
+    function pin(s,p) {
+      const id=identity(p);
+      if (id===active || records.has(id)) return;
+      const t=p.trigger_t;
+      if (!valid(t) || !valid(p.t_in) || t>p.t_in || p.t_in>s.published_s || !p.key) return;
+      const f=frames.findLast(frame=>frame.at<=t && t-frame.at<=1.25 && frame.data.has(p.key));
+      const r=f?.data.get(p.key);
+      if (!r || r.side!==p.rr || r.strike!==p.strike) return;
+      const {at,clock,score,grade,coverage,qty}=r;
+      const text=r.text??describe(r);
+      const factors=r.rows.map(({points,quality})=>quality?points:null);
+      records.set(id,{at,clock,score,grade,text,coverage,qty,factors,split:split(r.rows),lead:t-at,
+        capturedBy:window.evidenceObserver?'observer':'tab'});
+      while (records.size>32) records.delete(records.keys().next().value);
+      if (s.mode==='live') {
+        try { window.sessionStorage.setItem(scope,JSON.stringify([...records])); } catch { /* memory only */ }
+      }
+    }
+    function next(s,side,selected) {
+      switchSession(s);
+      const now=s.published_s, pos=s.pos;
+      if (!valid(now) || now<=0 || s.blackout?.on || s.health?.lag_s>5 || s.conductor?.inputs?.paused ||
+          pos?.unresolved || s.mode==='live' && s.feed!=='LIVE') {
+        reset();
+        const a=assess({},false,true);
+        return {current:{...a,side:pos?.rr||side,strike:pos?.strike??selected??s.atm,
+          text:'Market data unavailable. Waiting for a fresh observation.'},other:null,reviews:review(s)};
+      }
+      const key=[s.w0,s.reconnects,s.blackout?.gaps_today].join('/');
+      if (now<last || now-last>4.5 || key!==stream) { reset(); stream=key; }
+      const fresh=now!==last;
+      last=now;
+      if (pos && !pos.adjustment) { pin(s,pos); active=identity(pos); } else active='';
+      const trades=(s.trades || []).filter(t=>!t.adjustment);
+      if (fresh) for (const t of trades.slice(0,3)) pin(s,t);
+      const focus=pos?.rr || side;
+      const strike=pos?.strike ?? selected ?? s.atm;
+      const stockFrame={};
+      const base=shared(s,focus,stockFrame);
+      // Prepare once for both sides and every possible pre-trigger contract.
+      let flows=window.ApexFlows;
+      try {
+        if(flows?.prepare){
+          const batch=flows.prepare(s);
+          flows=(_,rr,aux)=>batch(rr,aux);
+        }
+      }catch{flows=null;}
+      const current=evaluate(s,focus,strike,base,true,flows);
+      let other=null;
+      if (!pos) {
+        const opp=focus==='CE'?'PE':'CE', otherBase=shared(s,opp,stockFrame);
+        other=evaluate(s,opp,s.atm,otherBase,false,flows);
+        other.text=describe(other);
+        if (fresh) {
+          const data=new Map();
+          for (const h of (s.heroes || []).slice(0,16)) {
+            if (!['CE','PE'].includes(h?.rr) || !valid(h.strike)) continue;
+            const view=h.rr===focus ? current : other;
+            // Only visible readings need a copy of the two anchor tables.
+            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows);
+            data.set(contract(s,h.rr,h.strike),r);
+          }
+          frames.push({at:now,data});
+        }
+      }
+      frames=pos ? [] : frames.filter(f=>now-f.at<=5).slice(-192);
+      const reviews=review(s);
+      // The journal already evaluated the contracts in this publication.
+      // A repeated paint must never borrow a candidate from another instant.
+      const newest=frames.at(-1);
+      return {current,other,reviews,candidates:!pos && newest?.at===now ? newest.data : null};
+    }
+    function review(s) {
+      switchSession(s);
+      return [...(s.pos && !s.pos.adjustment?[s.pos]:[]),...(s.trades||[]).filter(t=>t && !t.adjustment).slice(0,25)]
+        .map(trade=>({trade,entry:records.get(identity(trade)),held:trade===s.pos}));
+    }
+    function journal(){ return {scope,entries:[...records]}; }
+    function merge(s,saved){
+      switchSession(s);
+      if(!saved || saved.scope!==scope || !Array.isArray(saved.entries))return;
+      for(const item of saved.entries.slice(-32)){
+        if(!Array.isArray(item))continue;
+        const [key,row]=item;
+        if(typeof key!=='string'||!row||typeof row.text!=='string'||!valid(row.at)||row.at>s.published_s ||
+           !valid(row.lead)||row.lead<0||row.lead>1.25 || !Array.isArray(row.factors) || row.factors.length!==6 ||
+           !Array.isArray(row.split) || row.split.length!==6)continue;
+        let id;
+        try{id=JSON.parse(key);}catch{continue;}
+        if(!Array.isArray(id)||id.length!==4||!valid(id[1])||!valid(id[3])||id[3]>id[1]||
+           Math.abs(id[3]-row.at-row.lead)>1e-5 || id[1]>s.published_s)continue;
+        if(!records.has(key) || (row.capturedBy==='observer' && records.get(key).capturedBy!=='observer'))
+          records.set(key,row);
+      }
+      while(records.size>32)records.delete(records.keys().next().value);
+    }
+    return {next,reset,review,journal,merge};
+  }
+  window.ApexEvidence={create,assess,describe,sig,pct,sideName,split,budgets:Object.freeze(owners.map(x=>x[2]))};
+})();
+
+
+window.ApexEvidence.create=()=>({next:()=>chosen.info,reset(){},review:()=>chosen.info.reviews});
+// The held strip uses the same frame and pre-trigger record as LIVE. No
+// separate market subscription, clock, storage or forecast is involved.
+(() => {
+  'use strict';
+  const panel=document.getElementById('heldcard');
+  if(!panel) return;
+  const title=document.createElement('strong'), note=document.createElement('span');
+  const intro=document.createElement('div');
+  intro.append(title,note);
+  const cells=Array.from({length:6},()=>{
+    const box=document.createElement('div'), label=document.createElement('small');
+    const prior=document.createElement('span'), current=document.createElement('b');
+    box.append(label,prior,' → ',current);
+    return {box,label,prior,current};
+  });
+  panel.replaceChildren(intro,...cells.map(c=>c.box));
+  const put=(el,value)=>{ if(el.textContent!==value) el.textContent=value; };
+  window.showHeldEvidence=frame=>{
+    const held=frame?.reviews?.find(r=>r.held);
+    const a=frame?.current, p=held?.trade;
+    if(!p || p.unresolved || p.adjustment || !a || a.rows?.length!==cells.length ||
+       !Number.isFinite(a.strike) || a.strike!==p.strike || a.side!==p.rr ||
+       !['CE','PE'].includes(a.side)) {
+      if(!panel.hidden) panel.hidden=true;
+      return;
+    }
+    const prior=held.entry?.factors, hasEntry=Array.isArray(prior)&&prior.length===cells.length&&prior.some(Number.isFinite);
+    const sig=window.ApexEvidence.sig;
+    put(title,`Held · ${a.strike} ${a.side}`);
+    put(note,hasEntry?'Weighted points · pre-trigger → now':'Entry unavailable · current points only');
+    cells.forEach((c,i)=>{
+      const row=a.rows[i], points=row.quality ? row.points : null;
+      put(c.label,row.label);
+      put(c.prior,hasEntry?sig(prior[i]):'—');
+      put(c.current,sig(points));
+      const tone=points>0?'up':points<0?'down':'';
+      if(c.current.className!==tone) c.current.className=tone;
+    });
+    if(panel.hidden) panel.hidden=false;
+  };
+})();
+
+
+((localStorage,performance)=>{
+// Live panel extension. The optional breadth poll belongs to panels.js.
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id), model=window.ApexEvidence;
+  const host=el('liveEvidence'), peers=el('peerBooks'), main=el('marketEvidence'), watch=el('insWatch');
+  const nav=el('liveJump'), choice=el('insStrike'), review=el('insReview');
+  if (!host || !main || !nav) return;
+  const calc=model?.create();
+  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tone=v=>v>0?'plus':v<0?'minus':'quiet';
+  const number=n=>Number.isFinite(n)?Number(n.toFixed(1)):'—';
+  const sig=n=>model.sig(n), pct=n=>model.pct(n);
+  const tag=(n,text=sig(n))=>`<b class="ins-${tone(n)}">${esc(text)}</b>`;
+  const commentary=t=>String(t).split('\n').map(line=>'<p>'+esc(line)+'</p>').join('');
+  const name=k=>typeof REF_BOOK!=='undefined' && Object.hasOwn(REF_BOOK,k) ? REF_BOOK[k] : k;
+  const set=(target,html)=>{ if (target._html!==html) {target.innerHTML=html;target._html=html;} };
+  const text=(target,str)=>{ if(target.textContent!==str) target.textContent=str; };
+  let state=null, frame=null, side='CE', strike=null, paused=false, classic=false, lastScope='';
+  let lastStamp=null, arrived=0, menuKey='';
+  let painted=-Infinity,queued=null,paintKey='';
+  const setting='apex.marketEvidence.hidden';
+  try {classic=localStorage.getItem(setting)==='1';} catch { /* private window */ }
+  function heldStrip(snapshot) {
+    try { window.showHeldEvidence?.(snapshot); }
+    catch (err) {
+      const strip=el('heldcard');
+      if(strip) strip.hidden=true;
+      console.warn('Held evidence unavailable',err);
+    }
+  }
+
+  // Fixed nodes preserve keyboard focus and open disclosures through every tick.
+  const factors=['AVWAP','Nifty 50','Queue change','Open interest','Support & resistance','Wing IV change'];
+  const ids=['insAnchor','insStocks','insFlow','insPosition','insStructure','insSellers'];
+  const cards=ids.map((id,i)=>{
+    const node=document.createElement('details');
+    node.id=id;
+    node.innerHTML=`<summary><span>${factors[i]}</span><b>—</b><small></small></summary><div></div>`;
+    el('insFactors').appendChild(node);
+    node.addEventListener('toggle',()=>{if(node.open && frame) detail(node,frame.current.rows[i]);});
+    return node;
+  });
+
+  function bookRows(s) {
+    const p=s.pos, a=s.conductor?.alignment;
+    peers.hidden=!(s.champion==='conductor' && p);
+    if (peers.hidden) { set(peers,''); return; }
+    if (!a || !['CE','PE'].includes(p.rr) || !p.src || p.unresolved || a.rr!==p.rr ||
+        a.src!==p.src || a.key!==p.key || a.t_in!==p.t_in || !Array.isArray(a.rows) || !a.rows.length) {
+      set(peers,'<span>Conductor books · Current positions unavailable</span>'); return;
+    }
+    const groups={for:[],against:[],neutral:[],unavailable:[]}, seen=new Set([p.src,a.source_instance]);
+    for (const r of a.rows) {
+      if (!r?.book || seen.has(r.book) || seen.has(r.instance)) continue;
+      seen.add(r.book); if(r.instance) seen.add(r.instance);
+      const dir=['CE','PE'].includes(r.rr) ? (r.rr===p.rr?'for':'against') : r.rr==null?'neutral':'unavailable';
+      const key=r.state===dir?dir:'unavailable';
+      const note=key==='unavailable'?'':key==='neutral'?r.pending?' · pending':'':` · ${r.strike>0?esc(r.strike)+' ':''}${r.rr}`;
+      groups[key].push(`<span title="${esc(r.instance||r.book)}">${esc(name(r.book))}${note}</span>`);
+    }
+    const group=(key,label,t)=>`<div><small class="ins-${t}">${label} · ${groups[key].length}</small>
+      <div>${groups[key].join('<i> / </i>')||'—'}</div></div>`;
+    set(peers,`<div class="ins-source"><small>Conductor books</small><strong title="${esc(a.source_instance)}">Source · ${esc(name(p.src))} ${p.rr}</strong></div>`+
+      group('for','In favour','plus')+group('against','Against','minus')+group('neutral','Neutral','quiet')+
+      (groups.unavailable.length?group('unavailable','Unavailable','quiet'):''));
+  }
+
+  function labels(v) {
+    const reading=v.score!=null ? tag(v.score)+' · '+esc(v.grade) :
+      v.coverage>0 ? `<b class="ins-partial">${sig(v.net)} pts</b> observed` : '· Awaiting inputs';
+    return `${esc(v.strike??'—')} ${v.side==='CE'?'Call':'Put'} ${reading}`;
+  }
+  // Old tab journals also contain the six weighted contributions. Only use
+  // the frozen values, never the current balance or the trade result.
+  function entryReading(e) {
+    if(e.score!=null) return tag(e.score)+' '+esc(e.grade);
+    if(!Array.isArray(e.factors) || e.factors.length!==6 || !e.factors.some(Number.isFinite)) return esc(e.grade);
+    const net=e.factors.reduce((sum,p)=>sum+(Number.isFinite(p)?p:0),0);
+    return `<b class="ins-partial">${sig(net)} pts observed</b> · Grade withheld`;
+  }
+  function awaiting(r) {
+    if(r.id==='stocks' && r.reason.startsWith('Waiting for matched')) return 'Need 1m pair';
+    if(r.id==='flow') return r.reason==='Building queue history'?'Need 10s history':'Need matched depth';
+    if(r.id==='position' && r.reason==='One chain only') return 'Need next chain';
+    if(r.id==='structure') return 'Awaiting retest';
+    if(r.id==='sellers' && r.reason==='Need matched wings') return 'Need 1m pair';
+    return 'Unavailable';
+  }
+  function swingTable(m) {
+    if (!m.swings) return '';
+    const cell=p=>p ? `<td>${p.line.toFixed(2)}<small>${esc(p.t)} → ${esc(p.known)}</small></td>`
+      : '<td class="ins-wait">—</td>';
+    const rows=Object.values(m.swings.rows);
+    const body=rows.map(r=>{
+      const pending=r.minutes==null ? 'Waiting for samples' :
+        r.minutes<5 ? `${r.minutes}/5 complete minutes` : 'No confirmed swing';
+      const values=r.high||r.low ? cell(r.high)+cell(r.low) : `<td colspan="2" class="ins-wait">${pending}</td>`;
+      return `<tr${r.name===m.selected?' class="ins-focus"':''}><th scope="row">${esc(r.name)}<small>${esc(r.role)}</small></th>${values}</tr>`;
+    }).join('');
+    const count=rows.filter(r=>r.high||r.low).length;
+    return `<table class="ins-avwap ins-swings"><caption>Option swing AVWAP · ₹ · through ${esc(m.swings.through)} · ${count}/${rows.length} with a confirmed swing`+
+      `<small>Pivot → confirmation · one-second samples can miss brief highs or lows.</small></caption>`+
+      '<thead><tr><th scope="col">Contract</th><th scope="col">From high</th><th scope="col">From low</th></tr></thead>'+
+      `<tbody>${body}</tbody></table>`;
+  }
+  function matrix(m) {
+    if (!m?.rows?.length) return '';
+    const date=d=>esc(String(d).slice(5).split('-').reverse().join('/'));
+    const price=v=>Number.isFinite(v)&&v>0?v.toFixed(2):'—';
+    const body=m.rows.map(([name,...values])=>
+      `<tr${name===m.selected?' class="ins-focus"':''}><th scope="row">${esc(name)}</th>`+
+      values.map(v=>`<td>${price(v)}</td>`).join('')+'</tr>').join('');
+    return `<table class="ins-avwap"><caption>09:15 anchors · Future ${esc(m.future||'—')} · Options ${esc(m.expiry||'—')} · ₹</caption>`+
+      `<thead><tr><th scope="col">Contract</th><th scope="col">Today</th><th scope="col">${date(m.previous)}</th><th scope="col">${date(m.second)}</th></tr></thead><tbody>${body}</tbody></table>`+swingTable(m);
+  }
+  function contributions(r) {
+    const b=r.breakdown;
+    if(!b) return '';
+    const pts=n=>Number.isFinite(n)?`<b class="ins-${tone(n)}">${sig(n)}</b>`:'—';
+    const leg=(k,v)=>`<td>${pts(v?.points)}<small>${k}</small></td>`;
+    const rows=b.pairs.map(p=>{
+      const total=p.call || p.put ? (p.call?.points||0)+(p.put?.points||0)+(p.sequence||0) : null;
+      const focus=r.matrix?.selected===(b.side==='CE'?p.ce:p.pe)+' '+b.side;
+      return `<tr${focus?' class="ins-focus"':''}><th scope="row">${p.label}</th>${leg(p.ce,p.call)}${leg(p.pe,p.put)}`+
+        `<td>${pts(p.sequence)}</td><td>${pts(total)}</td></tr>`;
+    }).join('');
+    const f=b.future;
+    return `<table class="ins-avwap ins-contributions"><caption>AVWAP points for the ${b.side==='CE'?'call':'put'} · ${number(b.covered)} of 15 covered`+
+      `<small>Strike below each reading · 15/5/1 counts once per pair${b.through?' · through '+esc(b.through):''}</small></caption>`+
+      '<thead><tr><th scope="col">Pair</th><th scope="col">Call</th><th scope="col">Put</th><th scope="col">15/5/1</th><th scope="col">Net</th></tr></thead>'+
+      `<tbody>${rows}<tr><th scope="row">Futures</th><td colspan="3">Open ${pts(f?.open)} · Swing ${pts(f?.swing)}</td><td>${pts(f?.points)}</td></tr>`+
+      `<tr><th scope="row">Total</th><td colspan="3">For ${sig(Math.max(0,r.points)+r.overlap)} · Against ${sig(-Math.max(0,-r.points)-r.overlap)}</td><td>${pts(r.points)}</td></tr></tbody></table>`;
+  }
+  function explain(target,r,heading) {
+    // A new mark need not destroy the minute tables, and a changed AVWAP
+    // need not replace the adjacent support and resistance column.
+    set(target,'<div></div><div></div><div></div><div></div>');
+    const [lead,points,charts,items]=target.children;
+    set(lead,heading+`<p>${esc(r.detail)}</p>`+
+      (r.reason && r.reason!==r.detail?`<p>${esc(r.reason)}</p>`:''));
+    set(points,contributions(r));
+    set(charts,matrix(r.matrix));
+    set(items,r.items.length?`<ul>${r.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'');
+  }
+  function detail(card,r) {
+    explain(card.lastElementChild,r,`<div class="ins-meta">${r.quality?`Reading ${sig(r.value)} · Quality ${pct(100*r.quality)} · ${sig(r.points)} of ${r.budget} points`:`Unavailable · ${r.budget} points held back`}</div>`);
+  }
+  function ledger(split,score) {
+    if(!Array.isArray(split) || split.length!==factors.length ||
+       !split.every(row=>Array.isArray(row) && row.length===3 && row.every(Number.isFinite))) return '';
+    const totals=[0,0,0];
+    const line=(name,[p,n,q],cap)=>`<tr><th scope="row">${esc(name)}</th>`+
+      `<td>${q?tag(p):'—'}</td><td>${q?tag(-n):'—'}</td><td>${number(Math.max(0,cap-q))}</td><td>${q?tag(p-n):'—'}</td></tr>`;
+    const body=split.map((row,i)=>{
+      row.forEach((v,j)=>totals[j]+=v);
+      return line(factors[i],row,model.budgets[i]);
+    }).join('');
+    return `<table class="ins-avwap ins-ledger"><caption>${score==null?'Observed balance only · LIVE score withheld':'LIVE score · weighted points'}`+
+      '<small>Opposing readings cancel in the net. Neutral evidence is covered. Missing points stay unused.</small></caption>'+
+      '<thead><tr><th scope="col">Factor</th><th scope="col">For</th><th scope="col">Against</th><th scope="col">Missing</th><th scope="col">Net</th></tr></thead>'+
+      `<tbody>${body}</tbody><tfoot>${line('Total',totals,100)}</tfoot></table>`;
+  }
+  function showLedger() {
+    if(!frame || !el('insLedger').open) return;
+    const a=frame.current;
+    set(el('insLedgerBody'),ledger(model.split(a.rows),a.score));
+  }
+  function entryVerdict(e){
+    if(e.score==null)return 'Insufficient evidence to judge this entry.';
+    if(e.grade==='Well supported')return 'Supported at entry. A subsequent loss does not change that reading.';
+    if(e.grade==='Poorly supported')return 'Opposed at entry. A subsequent win does not resolve that conflict.';
+    return 'Mixed at entry. No decisive confirmation in the captured evidence.';
+  }
+  function history() {
+    if(!review.open || !state) return;
+    const logs=frame?.reviews || (typeof state.now==='string' && Array.isArray(state.trades)
+      ? (calc?.review(state)||[]).filter(r=>!r.held) : []);
+    const html=logs.map(({entry:e,trade:t,held})=>{
+      const closed=Number.isFinite(t.pnl_rs)?`${t.pnl_rs>0?'Win':t.pnl_rs<0?'Loss':'Flat'} · ₹${t.pnl_rs.toLocaleString('en-IN')} gross`:'Result unavailable';
+      return `<article><div><strong>${esc(t.time_in)} · ${esc(t.strike)} ${esc(t.rr)} · ${esc(name(t.src))}</strong>
+        <span>${held?'Holding':esc(closed)}</span></div>`+
+        (e?`<p>${entryReading(e)} · ${e.capturedBy==='observer'?'Session observer':'Tab'} · ${esc(e.clock)} · ${number(e.lead)} s before trigger · estimated ${esc(e.qty??'—')} units</p>
+          <p>${esc(entryVerdict(e))}</p>${commentary(e.text)}${e.split?'<details><summary>Points at entry</summary>'+ledger(e.split,e.score)+'</details>':''}`:'<p>Entry evidence unavailable. No valid matching pre-trigger observation was captured.</p>')+'</article>';
+    }).join('');
+    set(el('insHistory'),(paused?'<p>Last reported closed trades only. Current conditions are unavailable.</p>':'')+
+      `<p>Entry grades use the last matching observation up to 1.25 seconds before the trigger. Estimated all-in quantities use that ask. Results come from the paper book before charges and cannot change a grade.</p>`+
+      (html||'<p>No matching trades reported yet.</p>'));
+  }
+  function changes(a,e) {
+    if (!Array.isArray(e.factors) || e.factors.length!==a.rows.length) return '';
+    const moved=[],lost=[],added=[];
+    a.rows.forEach((r,i)=>{
+      const prior=e.factors[i];
+      if (Number.isFinite(prior) && !r.quality) lost.push(r.label);
+      else if (!Number.isFinite(prior) && r.quality) added.push(r.label);
+      else if (r.quality && Math.abs(r.points-prior)>=.1) moved.push([r.label,r.points-prior]);
+    });
+    moved.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+    const lead=moved[0];
+    const lines=[lead && `Largest change in weighted evidence · ${lead[0]} ${sig(lead[1])} pts`,
+      lost.length && `Now unavailable · ${lost.join(', ')}`, added.length && `New coverage · ${added.join(', ')}`];
+    return lines.filter(Boolean).map(v=>`<div>${esc(v)}</div>`).join('');
+  }
+  function sideDetail() {
+    if(!watch.open || !frame) return;
+    const v=frame.current, parent=el('insAnchors');
+    set(parent,'<div></div><div></div>');
+    [v.rows[0],v.rows[4]].forEach((r,i)=>explain(parent.children[i],r,
+      `<strong>${r.label} · ${esc(v.strike)} ${v.side} ${tag(r.value)}</strong>`));
+    const m=v.rows[3].levels;
+    const group=(label,arr)=>arr.length?arr.map(r=>`<tr><th scope="row">${label} ${r.strike}</th><td>${r.ce}</td><td>${r.pe}</td><td>${sig(r.delta)}</td></tr>`).join('')
+      :`<tr><th scope="row">${label}</th><td colspan="3">No matched strikes</td></tr>`;
+    if(el('insPositioning')) set(el('insPositioning'),m?
+      `<table class="ins-avwap"><caption>Largest combined OI · ${esc(m.expiry)} · reference ${number(m.ref)} at receipt · ${m.age}s old. Up to three per side in the 21-strike band. Change since the last matched update. No writer attribution or added points.</caption>
+      <thead><tr><th>Strike</th><th>Call OI</th><th>Put OI</th><th>Δ total</th></tr></thead>
+      <tbody>${group('Above',m.above)}${group('Below',m.below)}</tbody></table>`:'<p>OI levels unavailable · waiting for a valid current-expiry chain.</p>');
+  }
+  function checks(a) {
+    const enough=a.coverage>=75;
+    const gap=75-a.coverage;
+    const qty=Number.isSafeInteger(a.qty)&&a.qty>0?a.qty:null;
+    const depth=Number.isFinite(a.bidQty)?a.bidQty:null;
+    const size=depth!==null && qty!==null && depth>=qty;
+    const pill=(label,ok)=>`<span class="${ok?'met':'need'}">${esc(label)}</span>`;
+    return pill(enough?'Coverage ≥ 75':`Need ${gap<.01?'<0.01':Number(gap.toFixed(2))} more coverage pts`,enough)+
+      pill(a.flowReady?'10s flow matched':'Need matched 10s flow',a.flowReady)+
+      pill(`Top bid ${depth??'—'} / ${qty??'—'} units`,size)+
+      (a.rows[1].observer && a.rows[1].observer!=='Streaming'?pill(a.rows[1].observer,false):'');
+  }
+  function basketRows() {
+    const target=el('insBasketRows');
+    if(!target || !frame || state.pos || !el('insBasket').open) return;
+    let html='';
+    for(const rr of ['CE','PE']) for(const [offset,role] of [[0,'ATM'],[1,'1 ITM'],[2,'2 ITM'],[-1,'1 OTM']]) {
+      const k=state.atm+(rr==='CE'?-1:1)*offset*50;
+      const a=Number.isFinite(k) && frame.candidates?.get(`NIFTY|OPT|${state.w0}|${k}|${rr}`);
+      const label=`${Number.isFinite(k)?k:'—'} ${rr}`;
+      const selected=frame.current.side===rr && frame.current.strike===k;
+      const name=a?`<button type="button" data-rr="${rr}" data-k="${k}" aria-pressed="${selected}">${label}</button>`:label;
+      html+=`<tr${selected?' class="ins-focus"':''}><th scope="row">${name}<small>${role}</small></th>`+
+        (a?`<td>${a.coverage?tag(a.net):'—'}</td><td>${pct(a.coverage)}</td><td>${a.bidQty??'—'} / ${a.qty??'—'}</td><td>${a.score!=null?esc(a.grade):'Withheld'}</td>`:
+        '<td colspan="4">No matching quote</td>')+'</tr>';
+    }
+    // Keep keyboard focus as prices update.
+    const active=target.contains(document.activeElement)?document.activeElement.dataset:null;
+    set(target,`<table class="ins-avwap"><caption>${esc(state.w0)} · ${esc(frame.current.clock)} · choose a premium to inspect. Same market inputs, contract-specific flow and all-in bid check. Observed points include partial evidence. No profit ranking.</caption>
+      <thead><tr><th>Premium</th><th>Obs. pts</th><th>Covered</th><th>Bid / units</th><th>Grade</th></tr></thead><tbody>${html}</tbody></table>`);
+    if(active?.rr && !target.contains(document.activeElement))
+      Array.from(target.querySelectorAll('button')).find(b=>b.dataset.rr===active.rr && b.dataset.k===active.k)?.focus({preventScroll:true});
+  }
+  function expanded() {
+    if (!main.open || !frame) return;
+    const a=frame.current, e=frame.reviews.find(x=>x.held)?.entry;
+    el('insOptions').hidden=!!state.pos;
+    if(el('insBasket')) {
+      el('insBasket').hidden=!!state.pos;
+      if(state.pos) set(el('insBasketRows'),'');
+      else basketRows();
+    }
+    if(el('insRequirements')) set(el('insRequirements'),checks(a));
+    if (!state.pos) {
+      for(const b of el('insOptions').querySelectorAll('button')) b.setAttribute('aria-pressed',String(side===b.dataset.side));
+      const allowed=strikes(state);
+      const menu='<option value="">Follow ATM</option>'+allowed.map(k=>`<option value="${k}">${k} ${side}</option>`).join('');
+      set(choice,menu);
+      choice.value=strike==null?'':String(strike);
+    }
+    cards.forEach((c,i)=>{
+      const r=a.rows[i], b=c.querySelector('b');
+      text(b,sig(r.value)); b.className='ins-'+tone(r.value);
+      const scope=r.scope ? r.scope+' · ' : '';
+      text(c.querySelector('small'),scope+(r.quality ? `${sig(r.points)} pts · ${number(r.quality*r.budget)}/${r.budget} covered`:awaiting(r)));
+      if(c.open) detail(c,r);
+    });
+    const contract=`${a.strike??'—'} ${a.side} · ${state.pos?'Held':'Estimate'} · ${a.qty??'—'} units`;
+    const balance=`<div class="ins-balance" aria-hidden="true"><i style="width:${a.n/2}%"></i><i style="width:${a.p/2}%"></i></div>`;
+    const atEntry=state.pos?(e?`<div class="ins-diff">Pre-trigger · ${entryReading(e)} · ${esc(e.clock)} · ${e.score!=null && a.score!=null?`Change ${sig(a.score-e.score)} pts`:'Change unavailable'}${changes(a,e)}</div>`:
+      '<div class="ins-diff">Entry evidence unavailable · Current readings only</div>'):'';
+    const result=a.score!=null ? `${tag(a.score)} <strong>${esc(a.grade)}</strong>` :
+      a.coverage>0 ? `<b class="ins-partial">${sig(a.net)}</b><strong>Observed points</strong>` : '<strong>Awaiting inputs</strong>';
+    const status=a.score!=null?'Combined score' : 'Grade withheld';
+    const context=state.pos?'':`<div class="ins-context">${state.pos_pending?'Order pending':'Flat'} · Conductor agreement, trade card and trade commentary appear when a position opens.</div>`;
+    set(el('insReadout'),`<div class="ins-metrics"><div><small>${esc(contract)}</small><div>${result}</div></div>
+      <div>${balance}<small>Against ${number(a.n)} · In favour ${number(a.p)} · Conflict ${a.conflict==null?'—':pct(a.conflict*100)}</small></div>
+      <div><strong>${pct(a.coverage)} covered</strong><small>${status} · Range ${sig(a.lo)} to ${sig(a.hi)}</small></div></div>
+      ${commentary(a.text)}${atEntry}${context}`);
+    window.SessionPanel?.paint(state,frame);
+    showLedger();
+    history();
+  }
+  function strikes(s) {
+    return [...new Set((s.heroes||[]).filter(r=>r?.rr===side && Number.isFinite(r.strike)).map(r=>r.strike))]
+      .sort((a,b)=>a-b).filter(k=>side==='CE'?k<=s.atm+50:k>=s.atm-50);
+  }
+  function pause(message='Feed paused · waiting for fresh evidence') {
+    clearTimeout(queued);queued=null;paintKey='';
+    if (paused===message) return;
+    window.SessionPanel?.clear();
+    paused=message; frame=null; calc?.reset(); peers.hidden=true;
+    heldStrip(null);
+    set(el('insAnchors'),'');
+    for(const id of ['insBasketRows','insPositioning','insRequirements']) if(el(id)) set(el(id),'');
+    set(el('insLedgerBody'),'');
+    for(const card of cards) set(card.lastElementChild,'');
+    set(peers,'');set(el('insHeadline'),esc(message));
+    el('insContent').hidden=true;watch.hidden=true;
+    history();
+    menuKey='';menu();
+  }
+  function checkAge(limit) {
+    if (state?.mode==='live' && state.feed!=='DONE' && state.phase!=='CLOSED' && performance.now()-arrived>limit)
+      pause('State updates paused · waiting for a fresh market snapshot');
+  }
+  function paint() {
+    clearTimeout(queued);queued=null;
+    if(paused || !frame || classic || document.hidden) return;
+    const s=state, a=frame.current;
+    painted=performance.now();
+    bookRows(s);
+    heldStrip(s.pos?frame:null);
+    el('insContent').hidden=false; watch.hidden=false;
+    const count=s.mode==='live' && a.rows[1]?.scope ? ' · Nifty '+esc(a.rows[1].scope) : '';
+    const available=a.rows.filter(r=>r.quality>0).length;
+    set(el('insHeadline'),`<span>${labels(a)} · ${number(a.coverage)}% covered</span>`+
+      (frame.other?`<span>ATM · ${labels(frame.other)} · ${number(frame.other.coverage)}% covered</span>`:'')+
+      `<span>${available}/6 factors${count} · ${frame.sessionStamp?'Observer '+esc(a.clock):'Tab · '+esc(a.clock)}</span>`);
+    const watchStatus=el('insWatchStatus');
+    if(watchStatus) text(watchStatus,`${a.strike??'—'} ${a.side} · AVWAP ${sig(a.rows[0].value)} · Levels ${sig(a.rows[4].value)}`);
+    expanded();sideDetail();
+    const key=[peers.hidden,el('liveAccounts')?.hidden,el('voicecard')?.hidden,!!s.pos].join('/');
+    if(key!==menuKey){menuKey=key;menu();}
+  }
+  function delayedPaint(){
+    try {paint();} catch(err) {
+      pause('Market readings unavailable · invalid input');
+      console.warn('Market evidence unavailable',err);
+    }
+  }
+  function update(s,interactive=false) {
+    try {
+      if (!s) return;
+      state=s; host.hidden=classic;
+      if(s.mode==='live'){
+        window.beginNiftyBreadth?.();
+        try { window.SessionPanel?.load(s,calc,()=>{if(state===s && paused)history();}); }
+        catch { window.SessionPanel?.clear(); }
+      }
+      if (s.published_s!==lastStamp) { lastStamp=s.published_s; arrived=performance.now(); }
+      else if (s.mode==='live' && s.feed!=='DONE' && s.phase!=='CLOSED' && performance.now()-arrived>4500) { checkAge(4500); return; }
+      if (s.pos?.unresolved) { pause('Position unresolved · waiting for verified data'); return; }
+      if (s.feed==='DONE' || s.phase==='CLOSED') { pause('Session closed · entry review available'); history(); return; }
+      if (document.body.classList.contains('stale') || s.blackout?.on || s.health?.lag_s>5 || s.conductor?.inputs?.paused ||
+          s.mode==='live' && s.feed!=='LIVE' || ['DEAD','RECONNECTING','CONNECTING'].includes(s.feed)) {
+        pause(); return;
+      }
+      const scope=[s.now?.slice(0,10),s.mode,s.w0,s.champion].join('/');
+      if (lastScope!==scope) { strike=null; lastScope=scope; calc?.reset(); }
+      paused=false;
+      if (!calc || !Number.isFinite(s.published_s) || s.pos && !['CE','PE'].includes(s.pos.rr)) {
+        pause('Market readings unavailable · waiting for updated data');bookRows(s);return;
+      }
+      if (strike!=null && !strikes(s).includes(strike)) strike=null;
+      frame=calc.next(s,side,strike);
+      frame=window.SessionPanel?.choose(s,frame,calc)||frame;
+      if (classic) {watch.hidden=true;paintKey='';return;}
+      // Every publication above was scored and journalled. Only combine DOM
+      // paints during a burst of flat, equivalent-status messages. The normal
+      // 500 ms cadence, held positions and changes of status paint immediately.
+      const a=frame.current;
+      const key=[scope,s.reconnects,!!s.pos,s.atm,a.side,a.strike,a.grade,frame.other?.grade,a.pending,
+        a.essential,frame.reviews.length,...a.rows.map(r=>r.scope||!!r.quality)].join('/');
+      const wait=240-(performance.now()-painted);
+      if(!interactive && !s.pos && key===paintKey && wait>0) {
+        if(queued==null) queued=setTimeout(delayedPaint,wait);
+        return;
+      }
+      paintKey=key;paint();
+    } catch (err) {
+      pause('Market readings unavailable · invalid input');
+      console.warn('Market evidence unavailable',err);
+    }
+  }
+  function refresh() { if (!paused && state) update(state,true); }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden || !frame || classic) return;
+    checkAge(4500);
+    if(!paused) delayedPaint();
+  });
+  el('insOptions').addEventListener('click',event=>{
+    const rr=event.target.dataset.side;
+    if(rr==='CE'||rr==='PE') {side=rr;strike=null;refresh();}
+  });
+  choice.addEventListener('change',()=>{strike=Number(choice.value)||null;refresh();});
+  main.addEventListener('toggle',expanded);
+  el('insBasket')?.addEventListener('toggle',basketRows);
+  el('insBasketRows')?.addEventListener('click',event=>{
+    const b=event.target.closest('button');
+    if(!b || state?.pos || paused || !frame) return;
+    side=b.dataset.rr; strike=Number(b.dataset.k); refresh();
+  });
+  el('insLedger').addEventListener('toggle',showLedger);
+  review.addEventListener('toggle',history);
+  watch.addEventListener('toggle',sideDetail);
+
+  // Preserve the five familiar shortcuts. The dropdown adds direct jumps without a new bar.
+  const links=[['peerBooks','Conductor books'],['heldcard','Held trade · factor changes'],['marketEvidence','LIVE scores'],['insBasket','Compare eight premiums'],['insReview','Entry review'],
+    ['sessionRoom','All-in scenarios'],['sessionZones','Level history'],['sessionBreadth','Cash anchors'],
+    ['sessionQueue','Order events'],['sessionRisk','Writer pressure'],['sessionHealth','Availability'],
+    ['swatch','Side Watch'],['insWatch','Anchor & level detail'],...ids.map((id,i)=>[id,factors[i]])];
+  const visited=new Set(links.map(x=>x[0]));
+  for(const node of document.querySelectorAll('main > section')) {
+    if(!node.id) node.id='jump-'+node.classList[0];
+    if(!visited.has(node.id)) links.push([node.id,node.getAttribute('aria-label')||node.id]);
+  }
+  const titles=new Map(links);
+  for (const [id,label] of links) nav.add(new Option(label,id));
+  const toggle=new Option('','view');
+  nav.add(toggle);
+  function menu() {
+    toggle.text=classic?'Show market evidence':'Use original view';
+    for(const o of nav.options) {
+      if(!o.value || o===toggle) continue;
+      const target=el(o.value);
+      o.disabled=!target || !!target.closest('[hidden]') || (paused && ids.includes(o.value));
+      const why=classic && target && (host.contains(target)||target===watch)?'original view':
+        !state?.pos && ['peerBooks','heldcard','agree','tcard','cmt'].includes(o.value)?'flat':
+        o.value==='insBasket' && state?.pos?'while flat only':'waiting';
+      const title=titles.get(o.value)+(o.disabled?' · '+why:'');
+      if(o.text!==title) o.text=title;
+    }
+  }
+  nav.addEventListener('pointerdown',menu);
+  nav.addEventListener('focus',menu);
+  function view(original) {
+    classic=original;
+    try {localStorage.setItem(setting,classic?'1':'0');} catch { /* volatile preference */ }
+    host.hidden=classic;watch.hidden=classic||!!paused||!frame;
+    if(classic) heldStrip(null);
+    if(!classic) update(state,true);
+    menu();
+  }
+  function jump(id) {
+    if (id==='view') {view(!classic);return;}
+    if (id==='marketEvidence' && classic) view(false);
+    const node=el(id);
+    if(!node || node.closest('[hidden]')) return;
+    // Chrome can preserve the old scroll anchor as a neighbouring card expands.
+    // Suspend it only for this explicit jump, then restore normal reading behaviour.
+    const root=document.documentElement;
+    root.classList.add('ins-jumping');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('ins-jumping')));
+    if(node.tagName==='DETAILS') node.open=true;
+    if(main.contains(node)) {main.open=true;expanded();}
+    if(node===watch) sideDetail();
+    if(node===review) history();
+    // The header changes height at the tablet breakpoint. Measure after opening
+    // the destination, without waiting for the header's ResizeObserver callback.
+    requestAnimationFrame(()=>{
+      if(node.closest('[hidden]')) return;
+      const focus=node.querySelector(':scope > summary') || node;
+      if(focus===node) node.tabIndex=-1;
+      focus.focus({preventScroll:true});
+      const bar=document.querySelector('header.bar');
+      const align=()=>{
+        const inset=bar && getComputedStyle(bar).position==='sticky' ? bar.getBoundingClientRect().height : 0;
+        const delta=node.getBoundingClientRect().top-inset-12;
+        if(Math.abs(delta)>1) window.scrollBy({top:delta,behavior:'instant'});
+      };
+      align();
+      requestAnimationFrame(()=>{
+        if (document.activeElement===focus && !node.closest('[hidden]')) align();
+      });
+    });
+  }
+  nav.addEventListener('change',()=>{
+    const id=nav.value; nav.selectedIndex=0;
+    jump(id);
+  });
+  el('jumpScores')?.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    jump('marketEvidence');
+  });
+  menu(); nav.hidden=false;
+  window.ApexInsights={update,pause,checkAge};
+  if(typeof S!=='undefined' && S) update(S);
+})();
+
+
+})({getItem:()=>null,setItem(){}},{now:()=>100});
+const demoButtons=document.querySelectorAll('.selector button');
+function show(i){
+  chosen=snapshots[i];
+  demoButtons.forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+  document.getElementById('situation').textContent=[
+    'The Leader holds a call. Opening range holds another call, Pullback holds a put and the two remaining books are flat. One has a pending order.',
+    'The Leader now holds a put in the same constructed market. The same two directional books switch groups. The six factor readings change sign.',
+    'The bid has room for 1 of the 975 units. The qualified grade is withheld. Breakout has no reliable position report, so it leaves Neutral.'
+  ][i];
+  window.ApexInsights.update(chosen.s,true);
+}
+demoButtons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.ApexInsights.update(chosen.s,true);});
+show(0);</script></body></html>

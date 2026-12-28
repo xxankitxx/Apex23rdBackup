@@ -1,0 +1,3202 @@
+{
+  "scope": "22 December 2026. Private constructed tests and local source read-back only. This is not next-session live evidence.",
+  "installation": {
+    "revision": "f65c89a9326f93bc0bb59b011c3a42b6892c6a78883679b5238ded11ff7dab2b",
+    "files": {
+      "apex/breadth_live.py": [
+        "ab255dfff75d0ac245cc7633bf32ca011dc56468cd37e0e3eba3c68fae59cb43",
+        "1f026cebf47e34009d1c1b0ae1f660bad0affa5af954edd9b4b1e103b6c5c44e"
+      ],
+      "apex/config.py": [
+        "4d3cd044c1e13a1270e57bc80cb4ff5f02fd00786134e2c38f9efa9bf8172c39",
+        "efdaf3a7d0a851a634599a83494bc69dffdd06c23014f3370fe527f709995d94"
+      ],
+      "apex/dashboard_anchors.py": [
+        "316750ab4b899ccc0d4f6924a226a88ae710c802e4cbb33467c2ece472fdcaa8",
+        "74f89f9b3f4731150be644a9887ce80c05d0bbc2d7e0a883246f0c886cd6a8f0"
+      ],
+      "apex/engine/agree.py": [
+        "ac810acb075092d7e968f31604cab6d8db4dcd673fa785b6aa1eb71a34730bcd",
+        "65f6994df24e34c6943cc84700f23101016b3cd31a2ba8b87834f1bfb98c81bd"
+      ],
+      "apex/engine/alignment.py": [
+        "ba8c160fea0626b7158e89b996e69830a4cb4a2d2864ac944e982fbb545a304a",
+        "3e1c63ab2684b5fbad2525dbbe3a5745f5298f897a8558499f26f25830b74ccf"
+      ],
+      "apex/engine/avwap.py": [
+        "291f49e21ff7648e7ac41d82b9ca7b604a5c0445dfa068da12102c62b0527b2f",
+        "995443a1da7423d6c97a35b5b33dc590e942fbc42460ee2c05911c83521eff83"
+      ],
+      "apex/engine/conductor.py": [
+        "bb97f47e657fc1e4a57c6ad9d04bc094aa10d0c152f749deea6410811c37b551",
+        "31b3de0de8df0beeb199e324dca2c95332bf64494a3b5c0e9726ce271842980a"
+      ],
+      "apex/engine/decision_commentary.py": [
+        "651a6598c6be934bedc435d6364659876289a2cb2efd9af1f88d880500b632fc",
+        "f6287ded7c697ecb57aad8f2cddf03185964b2f73f193ff1e97492b68184f10a"
+      ],
+      "apex/engine/guard.py": [
+        "87c11b1a3c128d250d04b2cf010a64ce93b1edbe339395695b9d9edd5271f1e0",
+        "93ca507f917043d08e5d447420a37733d3422effce3c84c155e132e92a22f54b"
+      ],
+      "apex/engine/indicators.py": [
+        "b035011dbf1d1ec6a493cfb0074e897d58b170df46e2913cb86a12796cf5d1df",
+        "8c8b49690103b9858ecdd5777d4ac96b7f31d236a874fbe78cf645962f3648ef"
+      ],
+      "apex/engine/indpanel.py": [
+        "7a45d2017de2f9ee3ce0819346ee0a78d3375703e1b547706acb847a88e6b0c7",
+        "18bff439d74de86e53299253458563459cee13ce97efa96a4cb644a0e092991c"
+      ],
+      "apex/engine/paper.py": [
+        "460ca8bfce2f7bacf0dda299e71f7b76f3ecb938104ff8b7a5cfa9b51c543b8b",
+        "d3e903ce722fe141709c6c77c91cefc2b34524a12cc7625eb203b616af380882"
+      ],
+      "apex/engine/premium_plan.py": [
+        "f2a724fa05ac8f1ca2577d56d77fddc510a4a832024c8a2842b8a54cef02719f",
+        "1386c58cfc71caf6828b7924481e1291843376c7ff13d9ab8d737d4a02edb05b"
+      ],
+      "apex/engine/sidewatch_samples.py": [
+        "203ee46948177ec51ed9a26c04905376ada07762591476e684629a05b433e7a8",
+        "6e12e3587f389f8c4e9225d780e6f5b7920ba175a04fd74f21007986d3ddb16c"
+      ],
+      "apex/engine/summit.py": [
+        "6eb2586d33acbf68e9a0c1a0483d6c78511e1e766d4e09677e21cd90db299331",
+        "b901e9a196343aa22a891ba94a48fe759441cb29383dab028c7c6b357460cee1"
+      ],
+      "apex/engine/summit_entry.py": [
+        "da5104e21a2d422fe7a5c161dca9d99d60f156f17c5d67d33fa7375b981194cd",
+        "2cc830d9ec6c210aabf1e87f27d355a62bd9aa71d535e15c9f9dec11726829ab"
+      ],
+      "apex/engine/summit_net.py": [
+        "a4621775f879ffc2fca9aae1dd226bd37d9a9056b5b7ad2c5457118be4521762",
+        "e2a68f1520e8a18dcb99c505ef3d907fd2b9a074dd21cb3c6879268f548e5df3"
+      ],
+      "apex/engine/summit_odds.py": [
+        "16e0db83e7d11cffc3bfbf53fb85b05963288c7d9e33929447152cda55010b80",
+        "6719eaafab41df4560e418911a66f4888958c9ed328d0e6d33287d90846226ee"
+      ],
+      "apex/engine/summit_policy.py": [
+        "bae22805cab2f2c85680ffc1be2685e6ea1e7eb052fde4273550b7c6f1b2abe0",
+        "4db4b928b7d6a6e698753103c49502819274007ff04f92e2a68cc2f76099560d"
+      ],
+      "apex/engine/summit_readiness.py": [
+        "9646db9e13ed178e5edb7853a88a0c2a5ae36afcc4badbfee21cc90790f31e35",
+        "07518f65045393d72c670feab75ad65b0b47d810406e16f65701cf939b8a2274"
+      ],
+      "apex/engine/voice.py": [
+        "2e8c6895cc76e4d2fac6544dcde0a0f5d28eab1e7a3569c439cc1bd2eb8f9aa7",
+        "6cdbbd2f3863e60ea4d378ef3358d74ea5890bdddda84d25633791d704dcf35b"
+      ],
+      "apex/engine_main.py": [
+        "127612a7eed2a563fe997a28682442d63c45938d02e3042e70d9752f0d0e5eaa",
+        "500d004b320a2d083689b0123102523199046411d0ad186a73062eef67072e24"
+      ],
+      "apex/evidence_recorder.py": [
+        null,
+        "8508a9c704eea1e3352b88b0653d0e1f20979a628e16cd3072bb525923fe0b0e"
+      ],
+      "apex/feed_breeze.py": [
+        "c7a77bd0d2fd2a46283a2bc543b35f4c649af6d834a034532d779150851ccde6",
+        "966f31722f0d8c5668fc11992d48ac6e04f34944c15e76457d6e8538b530065b"
+      ],
+      "apex/feed_core.py": [
+        "a5163eab0fcf231e4326eb31673efc45b262951c504255d80111a16150f87343",
+        "4d4ce842f0fadb689e839710d7a3b870dad6fc6db0b8bcdb93d7a3bdf9669975"
+      ],
+      "apex/forecast_lab/core.py": [
+        "ab4fc84e7be168b32a7e54e0f3a7c9688ac0aa0d6f36621413065f8467cc7375",
+        "939e8969cbc0dce3cd8f9194ed92037e51491644ab106ea2810fcff14ff52862"
+      ],
+      "apex/forecast_lab/live.py": [
+        "6e77c504ab3c9cb92a8ca8f670b9eb57783904bed2a44019c1b3a87815003e80",
+        "1e2c6705d3531bef3e65f699eae958c8cc0d9550f125a1d165d717a61422332e"
+      ],
+      "apex/gateway.py": [
+        "19bebf93823dbcc88d1649b528431e22ff629324728ef123f129ef2d3785d2bf",
+        "0e03822f9fce1cc842e162c8c96a087a3c0e27173cd334268491037975d3b7e5"
+      ],
+      "apex/option_swings.py": [
+        "0b8d5f4912c8779845641bb64f1892487bb6183999c47cc7201812307ab081d2",
+        "dc5b3a41305833880b0b680a9ed0038d5cd8639efb7a8605af67d70c6be315bd"
+      ],
+      "apex/session_evidence.cjs": [
+        null,
+        "90a1257179f5b3ee89667e27f2cff4488f60842b4dee11e32e6958aa247ebcea"
+      ],
+      "apex/static/app.js": [
+        "3990574fee9d14a81103052e6acfccdb9a654b26a2fd8752fe566b366a204d2f",
+        "3af51726abe2a7b43931ebe119111496220d152530fd8e68535719d15cbaadc1"
+      ],
+      "apex/static/dashboard-health.js": [
+        null,
+        "26145affe53ffea3a49eebdb433f3795c1213ced8c1ef8eb49a0e384753d1acd"
+      ],
+      "apex/static/index.html": [
+        "16d002f054ce186bd6d00f18a7f5d053036506ce51b1f40ef6f497f4125b8369",
+        "7b6cb58f27603a076e0e2bb5fd49ada3ec6774428d187ab7b6affe4f29561cf4"
+      ],
+      "apex/static/insight-flows.js": [
+        "a46de90224f22519ba41f0207210d9a32c8f6ca54544a45e4a509eb5e9ce3e52",
+        "4f175cd91e08ce2836c6bd95f3d5d60d9448e98228d18eced0f0df3a8782e88e"
+      ],
+      "apex/static/insight-levels.js": [
+        "7a54f4c418818e92e99fc9b5a635066daeccedde5eda2204e1363623482878c9",
+        "42dc0e7ed00682e133516fe38a81304b381b251bc850c2fcfc55473882e2f215"
+      ],
+      "apex/static/insight-model.js": [
+        "470b76d42f3d204da059b5de2202186f19ad97b1fc3566bdb0006e795d4a3ccc",
+        "68d27e5de7a976e0411ac6aa8bc608c5a05f0ed1a759defd93107ef1dd0e70a4"
+      ],
+      "apex/static/insight-research.js": [
+        null,
+        "f517485fdff755e6a28a41fdd8a1f04a23656184a3b23012558ad18c9b4f6f42"
+      ],
+      "apex/static/insight-stocks.js": [
+        "4989fb38e9912df71785294517095eff69c546b0c93ed288b6af2c1c81f563bf",
+        "aac46bd7690ffd3baf5bc14ae103d9f0f645d3a94f1f10fff09b9e5b51b532bf"
+      ],
+      "apex/static/insights.js": [
+        "f48074cb6a5c2d429f969c76ccd441a7799c7f832332ab739270269f582fef4f",
+        "79f74eb65be0b01859cba95ed8fe1127abe24a4c6be6789e74624deddbbc0e35"
+      ],
+      "apex/static/panels.js": [
+        "ca6c931973a398aa9862cbd03345d0c001b7e0c87fe6e9b84fa6ddf82a10c9c8",
+        "4a0bf0db7fe2fb9241313c314ae953ac85ea562a69c17f5ca31b872480ef43a9"
+      ],
+      "apex/static/session-panel.css": [
+        null,
+        "4e40d8d0a8ef765e83827e8418a09ae85fafda7799664e4aeba0fd086414abb9"
+      ],
+      "apex/static/session-panel.js": [
+        null,
+        "9eda206ebd86ebcbfea66c49208c4b7e6e2cedd15bb7558fbdb513f1aadbf033"
+      ],
+      "apex/static/voice.js": [
+        "6d56348bc5823f1683bbabd2db303a4dbaf93bf36120924175a5812458c48df7",
+        "a059b91aade2e03f53539d83d461ea7210d4ca76bb8e8d6248f3e3f0b1c0755f"
+      ],
+      "apex/table.py": [
+        "1cb9c3329a403b299c9f0991fef9060033550ec16c7d04bcf3defa73fe0d097f",
+        "5cd4f0aa06e06594d2fdd234c7dff5e3f40a7f77d7497488b00ed33f3a0b3f73"
+      ],
+      "research/audits/doc151/afterclose.py": [
+        "187234ca80be83f866d7ec87d7cd4684d3fb2f64107cf5edda912645a9ff277b",
+        "70e355fa0e270689266d90bab597bf544f1fbbaf8b870bde3f2af43f95b6daca"
+      ],
+      "research/audits/doc151/run.py": [
+        "73e2424e3275e27bdaa18b09e9b76086f92ac0725ddade96b2c82f3f5faf1925",
+        "8756944f9193d31260f1b5eddef74cf531bab1e6d149623e877207b6b7b100f2"
+      ],
+      "research/audits/doc156/bridge156.py": [
+        "d2f87132a45cfdea1bab69a72ee15463eb2d179793ee2361272f7e460f03ba63",
+        "c60e1d5e776948b5b32217510a791c3b5bbab2f96a46baa3fabfed6c644cf3ed"
+      ],
+      "research/audits/doc156/dated_costs.py": [
+        null,
+        "8eb19083964bda4eeb8d2e3c3455f1e5ac0b11851f558770059da8f74af45c38"
+      ],
+      "research/audits/doc156/results156.py": [
+        "8399ae02afe8a7d2ad348d5a9d8c8857fc651d61bb4d68b04c07a8449483f3eb",
+        "53acaa4a54a11485d8f266b43698fb00745244e79bc54644e175aee3f9016878"
+      ],
+      "research/design157/live_flow_repairs_169.cjs": [
+        null,
+        "b3b158f87a9b8ea47eee8eda00cad26f31cdaffb2084a3ef3301cc8e36cc4192"
+      ],
+      "research/design157/live_model.cjs": [
+        "0fd3040ec787dd483ef87094d90c865314a65a7f64e3923c73f088b69d805f42",
+        "2277b543624a097216687320a0291871bc89ddb77cd89996325cc1643702c185"
+      ],
+      "research/design157/live_scores.cjs": [
+        "a6dce11fa5890f61fd7f63017673d11e8c86b216d76c2c3a9639757e0a750236",
+        "a83ab9a0ebd5695aa243060a951c08caaca54db23bcbffd09a6e1b49996b83d8"
+      ],
+      "research/design157/live_session.cjs": [
+        null,
+        "f8276da3fe60d3f7595227ea5e27704ae2b63fc5d9929b8f062d23b64ee7e7b9"
+      ],
+      "research/design157/live_ui.cjs": [
+        "2da2527d423b7acf5796bb2e6a500ae7c8b982773e95aad969ffaace0849b241",
+        "ada8944b308ca6057a20f290ced8818be8cb6cbfeeb9ca19be3cb6f4038c6041"
+      ],
+      "research/nightly_all.py": [
+        "1adff3d42bb75243f1f41467250f2c45d0d5c900c8bebce1e390b6babede5634",
+        "1aa3959926ff603e5724ab64c46f49e17bb0b3d75e6fbb0a2d392c2f2f49cc5b"
+      ],
+      "run_apex.py": [
+        "9bd2d3154db7c6d62f6ec4d6f9179e0543f1b8f9625ad1f27def3e1d3d80c1bf",
+        "8177f7bceab029364d7ae019d59bd2d779092f00e62982fb260822e318a7cefa"
+      ],
+      "tests/anchor_integrity_169.cjs": [
+        null,
+        "1ded0792fab126ce8167fb6b27111a03d86340b749115e38ee71e439a8745e09"
+      ],
+      "tests/dashboard_169.cjs": [
+        null,
+        "14f91f979c6990ece72580eff581c7cecb352abc26b5cb66439b5b45987be9fc"
+      ],
+      "tests/test_169_anchor_integrity.py": [
+        null,
+        "1aa738bd68cfc795a41cbb8fdf84e1e78dab2721f453638d07dcc2e7073f3f34"
+      ],
+      "tests/test_dashboard_contracts_169.py": [
+        null,
+        "3efcff1c28d1aa5b18bb712db4d0a4b37ccf70c48aa23b08a7092f1069fe1cc6"
+      ],
+      "tests/test_live_alignment.py": [
+        "6bf4c4a14946f84aad66d3690a44491207e76b9a9605e71ffe0be60ae14b9caa",
+        "3a8736a00774adc3bfaa78f516e93e0a1d35910e26e051d38930e4f0f8d1fbbb"
+      ],
+      "tests/test_ops169.py": [
+        null,
+        "68117e6c27f8780a53408cd092216e04f96d2ebb88a5fac7aef607fa876dba0d"
+      ],
+      "tests/test_ops169_research.py": [
+        null,
+        "1ae6bd879af9ae05c6a08ff5fafdaae72518b2bdceec93c71aa98308c25b2710"
+      ],
+      "tests/test_premium_repairs_169.py": [
+        null,
+        "7e946ee611703bdd5e8a3b43314b7e273067905904a31b89f44dd01f3e23b664"
+      ],
+      "tests/test_session_evidence_168.py": [
+        null,
+        "d9e7734756e91074f72c2bf7bd00a4d1c0b2fee0ae0dc8e556b196426a06b85c"
+      ],
+      "tests/test_trading_169.py": [
+        null,
+        "e6bc6e3b08520beb7191240a69e82d426779a3974e752675e3542d5d52c9fc93"
+      ]
+    },
+    "corrected": [
+      "apex/breadth_live.py",
+      "apex/engine_main.py",
+      "apex/session_evidence.cjs",
+      "apex/static/app.js",
+      "apex/static/insight-model.js",
+      "apex/static/insight-research.js",
+      "apex/static/insights.js",
+      "apex/static/session-panel.css",
+      "apex/static/session-panel.js",
+      "apex/table.py",
+      "research/design157/live_flow_repairs_169.cjs",
+      "research/design157/live_ui.cjs",
+      "tests/test_dashboard_contracts_169.py",
+      "tests/test_ops169.py"
+    ],
+    "patches": [
+      "08f3704a8932a7f0e48d0602827d08c123848627ee7824de7639ad12014d537c",
+      "3068e8f1f77e816ee8b60e07c348b0184466bc403fbd93728b45e837edd5f238",
+      "d9fe5a2f09150392ec8519c006d270929ff84091b2a08af999b0039478d4da66"
+    ],
+    "at": "2026-12-22T16:22:06.310549",
+    "verified": 66,
+    "written": 66
+  },
+  "independent_sha256_mismatches": 0,
+  "attempts_requiring_followup": [
+    [
+      "patches / overlay2",
+      "Line endings differed in private assembly. Verified all normalized inputs and exact final hashes in overlay3."
+    ],
+    [
+      "target1 / ipc1 / ipc2",
+      "The test sandbox initially blocked the private Windows asyncio socket pair or mishandled Windows process metadata. A local output encoding error also aborted a run. Restricted the exception to the local pair and the owned Node process, then verified restart."
+    ],
+    [
+      "fallback1 / keep1 / expiry1 / decline1",
+      "The restricted source list initially missed the offline pricing module dependencies and an output encoding failure obscured one exit. The four independent final runs all passed."
+    ],
+    [
+      "geom1 / head1 / panel1",
+      "A non-text browser element, an absent earlier baseline report and a Windows lock on a progress file stopped the original test drivers. Subsequent runs checked the baseline and screen contents explicitly."
+    ],
+    [
+      "legacy1 / legacy2 / legacy3 / legacy4",
+      "Position wrapping, a paused synthetic publication after slow capture, an outdated assertion calling seven premium comparisons peers, and a ledger overflow at 540 px. The rerun retained the stale-data withdrawal test."
+    ],
+    [
+      "legacy5 / legacy6 / legacy7",
+      "The header was uppercased by CSS, a run under contention timed out at 1.5 seconds and disclosure text was checked before toggle completion. The final browser run explicitly waited for visible text and kept the 1.5-second price deadline."
+    ],
+    [
+      "bridge3",
+      "Repeat file-sharing denial during the synthetic gateway read. Bounded observer-only retry. A deliberately held lock still produces a counted error and later recovery."
+    ],
+    [
+      "control1",
+      "The harness incorrectly required exactly three secondary policies in the engine. Legacy policies coexist with the three designated comparison accounts. The control was rerun with the actual four-account membership check."
+    ]
+  ],
+  "browser": {
+    "revision": "f65c89a9326f93bc0bb59b011c3a42b6892c6a78883679b5238ded11ff7dab2b",
+    "widths": [
+      {
+        "w": 320,
+        "before": [
+          [
+            258,
+            2123
+          ],
+          [
+            258,
+            384
+          ]
+        ],
+        "now": [
+          [
+            258,
+            2123
+          ],
+          [
+            258,
+            384
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 360,
+        "before": [
+          [
+            298,
+            1920
+          ],
+          [
+            298,
+            366
+          ]
+        ],
+        "now": [
+          [
+            298,
+            1920
+          ],
+          [
+            298,
+            366
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 390,
+        "before": [
+          [
+            328,
+            1915
+          ],
+          [
+            328,
+            366
+          ]
+        ],
+        "now": [
+          [
+            328,
+            1915
+          ],
+          [
+            328,
+            366
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 540,
+        "before": [
+          [
+            478,
+            1815
+          ],
+          [
+            478,
+            348
+          ]
+        ],
+        "now": [
+          [
+            478,
+            1815
+          ],
+          [
+            478,
+            348
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 719,
+        "before": [
+          [
+            645,
+            1721
+          ],
+          [
+            645,
+            200
+          ]
+        ],
+        "now": [
+          [
+            645,
+            1721
+          ],
+          [
+            645,
+            200
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 720,
+        "before": [
+          [
+            646,
+            1733
+          ],
+          [
+            646,
+            200
+          ]
+        ],
+        "now": [
+          [
+            646,
+            1733
+          ],
+          [
+            646,
+            200
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 768,
+        "before": [
+          [
+            694,
+            1733
+          ],
+          [
+            694,
+            200
+          ]
+        ],
+        "now": [
+          [
+            694,
+            1733
+          ],
+          [
+            694,
+            200
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 820,
+        "before": [
+          [
+            746,
+            1694
+          ],
+          [
+            746,
+            200
+          ]
+        ],
+        "now": [
+          [
+            746,
+            1694
+          ],
+          [
+            746,
+            200
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 821,
+        "before": [
+          [
+            727,
+            1355
+          ],
+          [
+            727,
+            200
+          ]
+        ],
+        "now": [
+          [
+            727,
+            1355
+          ],
+          [
+            727,
+            200
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 900,
+        "before": [
+          [
+            806,
+            1331
+          ],
+          [
+            806,
+            182
+          ]
+        ],
+        "now": [
+          [
+            806,
+            1331
+          ],
+          [
+            806,
+            182
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1024,
+        "before": [
+          [
+            930,
+            1106
+          ],
+          [
+            930,
+            182
+          ]
+        ],
+        "now": [
+          [
+            930,
+            1106
+          ],
+          [
+            930,
+            182
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1249,
+        "before": [
+          [
+            1155,
+            1041
+          ],
+          [
+            1155,
+            126
+          ]
+        ],
+        "now": [
+          [
+            1155,
+            1041
+          ],
+          [
+            1155,
+            126
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1250,
+        "before": [
+          [
+            1156,
+            809
+          ],
+          [
+            1156,
+            126
+          ]
+        ],
+        "now": [
+          [
+            1156,
+            809
+          ],
+          [
+            1156,
+            126
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1366,
+        "before": [
+          [
+            1264,
+            794
+          ],
+          [
+            1264,
+            107
+          ]
+        ],
+        "now": [
+          [
+            1264,
+            794
+          ],
+          [
+            1264,
+            107
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1440,
+        "before": [
+          [
+            1338,
+            796
+          ],
+          [
+            1338,
+            107
+          ]
+        ],
+        "now": [
+          [
+            1338,
+            796
+          ],
+          [
+            1338,
+            107
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1600,
+        "before": [
+          [
+            1498,
+            794
+          ],
+          [
+            1498,
+            107
+          ]
+        ],
+        "now": [
+          [
+            1498,
+            794
+          ],
+          [
+            1498,
+            107
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      },
+      {
+        "w": 1920,
+        "before": [
+          [
+            1818,
+            740
+          ],
+          [
+            1818,
+            107
+          ]
+        ],
+        "now": [
+          [
+            1818,
+            740
+          ],
+          [
+            1818,
+            107
+          ]
+        ],
+        "same": true,
+        "overflow": []
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "synthetic": {
+      "engine": {
+        "headline": "25200 Call · Awaiting inputs · 0% covered\n0/6 factors · Tab · 10:00:25",
+        "peers": "CONDUCTOR BOOKS · 4/4 VERIFIED\nSource · Breakout 25200 CE\nIN FAVOUR · 0\n—\nAGAINST · 0\n—\nNEUTRAL · 4\nLeader / Opening range / Pullback / Filler",
+        "factor": [
+          "—",
+          "—",
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        "held": "Held · 25200 CE\nEntry unavailable · current points only\nAVWAP\n— → —\nNifty stocks\n— → —\nQueue change\n— → —\nOpen interest\n— → —\nSupport & resistance\n— → —\nSeller pressure · wing IV proxy\n— → —",
+        "accounts": 4,
+        "health": "10:00:25 IST · Tab 0.0s · Coverage 0.00/75 · Peers complete · Observer waiting"
+      },
+      "CE": {
+        "headline": "25200 Call +63.4 · Well supported · 86.9% covered\n6/6 factors · Nifty 50/50 scored · Observer 10:01:32",
+        "peers": "CONDUCTOR BOOKS · 4/4 VERIFIED\nSource · Breakout 25200 CE\nIN FAVOUR · 2\nLeader · 25150 CE / Filler · 25200 CE\nAGAINST · 1\nOpening range · 25250 PE\nNEUTRAL · 1\nPullback",
+        "factor": [
+          "+73.33",
+          "+100",
+          "+71.84",
+          "+99.99",
+          "+32.57",
+          "+50"
+        ],
+        "held": "Held · 25200 CE\nWeighted points · pre-trigger → now\nAVWAP\n+12 → +11\nNifty stocks\n+12 → +12\nQueue change\n+26.81 → +21.55\nOpen interest\n+11.43 → +11.43\nSupport & resistance\n+0.86 → +3.42\nSeller pressure · wing IV proxy\n+4 → +4",
+        "accounts": 4,
+        "health": "10:01:32 IST · Observer 0.5s · Well supported · Peers complete"
+      },
+      "CE-mobile": {
+        "headline": "25200 Call +63.4 · Well supported · 86.9% covered\n6/6 factors · Nifty 50/50 scored · Observer 10:01:32",
+        "peers": "CONDUCTOR BOOKS · 4/4 VERIFIED\nSource · Breakout 25200 CE\nIN FAVOUR · 2\nLeader · 25150 CE\nFiller · 25200 CE\nAGAINST · 1\nOpening range · 25250 PE\nNEUTRAL · 1\nPullback",
+        "factor": [
+          "+73.33",
+          "+100",
+          "+71.84",
+          "+99.99",
+          "+32.57",
+          "+50"
+        ],
+        "held": "Held · 25200 CE\nWeighted points · pre-trigger → now\nAVWAP\n+12 → +11\nNifty stocks\n+12 → +12\nQueue change\n+26.81 → +21.55\nOpen interest\n+11.43 → +11.43\nSupport & resistance\n+0.86 → +3.42\nSeller pressure · wing IV proxy\n+4 → +4",
+        "accounts": 4,
+        "health": "10:01:32 IST · Observer 1.0s · Well supported · Peers complete"
+      },
+      "insufficient-bid": {
+        "headline": "25200 Call +63.23 pts observed · 86.9% covered\n6/6 factors · Nifty 50/50 scored · Tab · 10:01:33",
+        "peers": "CONDUCTOR BOOKS · 4/4 VERIFIED\nSource · Breakout 25200 CE\nIN FAVOUR · 2\nLeader · 25150 CE / Filler · 25200 CE\nAGAINST · 1\nOpening range · 25250 PE\nNEUTRAL · 1\nPullback",
+        "factor": [
+          "+80",
+          "+100",
+          "+71.84",
+          "+99.99",
+          "+21.43",
+          "+50"
+        ],
+        "held": "Held · 25200 CE\nWeighted points · pre-trigger → now\nAVWAP\n+12 → +12\nNifty stocks\n+12 → +12\nQueue change\n+26.81 → +21.55\nOpen interest\n+11.43 → +11.43\nSupport & resistance\n+0.86 → +2.25\nSeller pressure · wing IV proxy\n+4 → +4",
+        "accounts": 4,
+        "health": "10:01:33 IST · Tab 0.0s · Insufficient bid size · Peers complete"
+      },
+      "PE": {
+        "headline": "25200 Put -63.4 · Poorly supported · 86.9% covered\n6/6 factors · Nifty 50/50 scored · Observer 10:01:32",
+        "peers": "CONDUCTOR BOOKS · 4/4 VERIFIED\nSource · Breakout 25200 PE\nIN FAVOUR · 2\nOpening range · 25250 PE / Filler · 25200 PE\nAGAINST · 1\nLeader · 25150 CE\nNEUTRAL · 1\nPullback",
+        "factor": [
+          "-73.33",
+          "-100",
+          "-71.84",
+          "-99.99",
+          "-32.57",
+          "-50"
+        ],
+        "held": "Held · 25200 PE\nWeighted points · pre-trigger → now\nAVWAP\n-12 → -11\nNifty stocks\n-12 → -12\nQueue change\n-26.81 → -21.55\nOpen interest\n-11.43 → -11.43\nSupport & resistance\n-0.86 → -3.42\nSeller pressure · wing IV proxy\n-4 → -4",
+        "accounts": 4,
+        "health": "10:01:32 IST · Observer 0.5s · Poorly supported · Peers complete"
+      },
+      "PE-mobile": {
+        "headline": "25200 Put -63.4 · Poorly supported · 86.9% covered\n6/6 factors · Nifty 50/50 scored · Observer 10:01:32",
+        "peers": "CONDUCTOR BOOKS · 4/4 VERIFIED\nSource · Breakout 25200 PE\nIN FAVOUR · 2\nOpening range · 25250 PE\nFiller · 25200 PE\nAGAINST · 1\nLeader · 25150 CE\nNEUTRAL · 1\nPullback",
+        "factor": [
+          "-73.33",
+          "-100",
+          "-71.84",
+          "-99.99",
+          "-32.57",
+          "-50"
+        ],
+        "held": "Held · 25200 PE\nWeighted points · pre-trigger → now\nAVWAP\n-12 → -11\nNifty stocks\n-12 → -12\nQueue change\n-26.81 → -21.55\nOpen interest\n-11.43 → -11.43\nSupport & resistance\n-0.86 → -3.42\nSeller pressure · wing IV proxy\n-4 → -4",
+        "accounts": 4,
+        "health": "10:01:32 IST · Observer 0.5s · Poorly supported · Peers complete"
+      }
+    }
+  },
+  "cashScheduling": [
+    {
+      "priority": "Idle",
+      "busy": 0,
+      "maxGap": 1.0007030999986455,
+      "maxAge": 0.3038674999959767,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 3.8320000167004764,
+      "samples": [
+        0.0038674999959766865,
+        1.0023058999795467,
+        2.002236299973447,
+        3.0021324999979697,
+        4.002432500012219,
+        5.002422299992759,
+        6.003125399991404
+      ],
+      "rss": 28336128
+    },
+    {
+      "priority": "BelowNormal",
+      "busy": 0,
+      "maxGap": 1.0012922000023536,
+      "maxAge": 0.3036909999907948,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 3.1006999779492617,
+      "samples": [
+        0.002228700031992048,
+        1.0023987999884412,
+        2.003690999990795,
+        3.0023010000004433,
+        4.003097700013313,
+        5.0021226000390016,
+        6.002687800035346
+      ],
+      "rss": 28340224
+    },
+    {
+      "priority": "Idle",
+      "busy": 1,
+      "maxGap": 1.0104338999954052,
+      "maxAge": 0.3357070000027306,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 7.592100009787828,
+      "samples": [
+        0.002383400045800954,
+        1.0077624000259675,
+        2.0141562999924645,
+        3.0177313000313006,
+        4.028165200026706,
+        5.029222900047898,
+        6.035707000002731
+      ],
+      "rss": 28524544
+    },
+    {
+      "priority": "BelowNormal",
+      "busy": 1,
+      "maxGap": 1.008605399983935,
+      "maxAge": 0.38281409996561705,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 4.933900025207549,
+      "samples": [
+        0.07256760000018403,
+        1.081172999984119,
+        2.082814099965617,
+        3.0026253999676555,
+        4.002556999970693,
+        5.002422599995043,
+        6.007160999986809
+      ],
+      "rss": 28532736
+    },
+    {
+      "priority": "BelowNormal",
+      "busy": 1,
+      "maxGap": 1.0062878000317141,
+      "maxAge": 0.38250419999239965,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 3.096100001130253,
+      "samples": [
+        0.07225779996952042,
+        1.0762163999606855,
+        2.0825041999923997,
+        3.0023141999845393,
+        4.002985699975397,
+        5.002932899980806,
+        6.003471699950751
+      ],
+      "rss": 28569600
+    },
+    {
+      "priority": "Idle",
+      "busy": 1,
+      "maxGap": 1.0103007000288926,
+      "maxAge": 0.33469820000464096,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 8.198700030334294,
+      "samples": [
+        0.002008899988140911,
+        1.0083861000020988,
+        2.011547199974302,
+        3.021847900003195,
+        4.021829599980265,
+        5.030432100000326,
+        6.034698200004641
+      ],
+      "rss": 28569600
+    },
+    {
+      "priority": "BelowNormal",
+      "busy": 0,
+      "maxGap": 1.0430976999923587,
+      "maxAge": 0.3455272999824956,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 38.6830999632366,
+      "samples": [
+        0.0034980999771505594,
+        1.002429599990137,
+        2.0455272999824956,
+        3.0027965999906883,
+        4.002013400022406,
+        5.00247180002043,
+        6.001903600001242
+      ],
+      "rss": 28569600
+    },
+    {
+      "priority": "Idle",
+      "busy": 0,
+      "maxGap": 1.0007500000065193,
+      "maxAge": 0.30272469996707513,
+      "skipped": 0,
+      "failures": 0,
+      "size": 6687,
+      "maxWorkMs": 2.1708999993279576,
+      "samples": [
+        0.001312799984589219,
+        1.0019746999605559,
+        2.002724699967075,
+        3.002048800000921,
+        4.002074699965306,
+        5.002220199967269,
+        6.002331600000616
+      ],
+      "rss": 28569600
+    }
+  ],
+  "timings": {
+    "control3/timing.json": {
+      "quotes_us": [
+        24576,
+        14.5,
+        19,
+        35.6,
+        989.8
+      ],
+      "depth_us": [
+        8192,
+        20.1,
+        26.4,
+        50.4,
+        641.7
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3297,
+        6347.1,
+        7343.6,
+        8968.9
+      ],
+      "publish_us": [
+        64,
+        968.8,
+        1519.4,
+        5652.9,
+        5652.9
+      ],
+      "burst_gap_us": [
+        63,
+        23329.5,
+        29810.2,
+        34670.4,
+        34670.4
+      ],
+      "rss": 296476672,
+      "peak": 296603648,
+      "accounts": 4,
+      "steps": 320
+    },
+    "change1/timing.json": {
+      "quotes_us": [
+        24576,
+        15.9,
+        31.4,
+        50,
+        468.1
+      ],
+      "depth_us": [
+        8192,
+        22.1,
+        43,
+        56.1,
+        1987.3
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        2993.8,
+        6480,
+        9548.8,
+        12961.6
+      ],
+      "publish_us": [
+        64,
+        979,
+        1991,
+        14877.8,
+        14877.8
+      ],
+      "burst_gap_us": [
+        63,
+        21045,
+        29846.5,
+        64950.3,
+        64950.3
+      ],
+      "rss": 296882176,
+      "peak": 296988672,
+      "accounts": 4,
+      "steps": 320
+    },
+    "change2/timing.json": {
+      "quotes_us": [
+        24576,
+        15.6,
+        21.2,
+        46.8,
+        574.7
+      ],
+      "depth_us": [
+        8192,
+        21.6,
+        29.3,
+        60.6,
+        1263.9
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3119.2,
+        6265.4,
+        7847.2,
+        13918.9
+      ],
+      "publish_us": [
+        64,
+        1020.6,
+        1690.2,
+        6924.4,
+        6924.4
+      ],
+      "burst_gap_us": [
+        63,
+        22138.8,
+        31354.7,
+        44515.2,
+        44515.2
+      ],
+      "rss": 297295872,
+      "peak": 297377792,
+      "accounts": 4,
+      "steps": 320
+    },
+    "control2/timing.json": {
+      "quotes_us": [
+        24576,
+        15.1,
+        22.7,
+        42.1,
+        345.9
+      ],
+      "depth_us": [
+        8192,
+        20.8,
+        31.2,
+        53,
+        464.3
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3330.4,
+        6366.3,
+        9227.9,
+        11438.8
+      ],
+      "publish_us": [
+        64,
+        991.3,
+        1646.1,
+        6667.4,
+        6667.4
+      ],
+      "burst_gap_us": [
+        63,
+        22964.3,
+        33261.5,
+        39080.2,
+        39080.2
+      ],
+      "rss": 296681472,
+      "peak": 296759296,
+      "accounts": 4,
+      "steps": 320
+    },
+    "change3/timing.json": {
+      "quotes_us": [
+        24576,
+        10.7,
+        26.2,
+        36.6,
+        413.7
+      ],
+      "depth_us": [
+        8192,
+        16.3,
+        39.7,
+        56.9,
+        366.2
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3099.3,
+        7505.3,
+        10076.7,
+        14277.5
+      ],
+      "publish_us": [
+        64,
+        975.1,
+        2465.4,
+        6194.6,
+        6194.6
+      ],
+      "burst_gap_us": [
+        63,
+        22049.2,
+        43740.8,
+        58851.4,
+        58851.4
+      ],
+      "rss": 296681472,
+      "peak": 296701952,
+      "accounts": 4,
+      "steps": 320
+    },
+    "control4/timing.json": {
+      "quotes_us": [
+        24576,
+        14.7,
+        18.8,
+        42.6,
+        563.6
+      ],
+      "depth_us": [
+        8192,
+        20.9,
+        26.9,
+        62.1,
+        298.1
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3274.8,
+        8349.8,
+        13012.7,
+        21409.7
+      ],
+      "publish_us": [
+        64,
+        1002.9,
+        2994.2,
+        5912.6,
+        5912.6
+      ],
+      "burst_gap_us": [
+        63,
+        22663.3,
+        51015.3,
+        78016.6,
+        78016.6
+      ],
+      "rss": 296812544,
+      "peak": 296902656,
+      "accounts": 4,
+      "steps": 320
+    },
+    "control5/timing.json": {
+      "quotes_us": [
+        24576,
+        17.7,
+        43.9,
+        63.5,
+        803.7
+      ],
+      "depth_us": [
+        8192,
+        24.7,
+        60.4,
+        78.9,
+        678.9
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3007.6,
+        6022.5,
+        7566.4,
+        9056.7
+      ],
+      "publish_us": [
+        64,
+        950,
+        1394.8,
+        4661.6,
+        4661.6
+      ],
+      "burst_gap_us": [
+        63,
+        21173,
+        28855.7,
+        33529.8,
+        33529.8
+      ],
+      "rss": 297046016,
+      "peak": 297164800,
+      "accounts": 4,
+      "steps": 320
+    },
+    "change4/timing.json": {
+      "quotes_us": [
+        24576,
+        10.8,
+        12.3,
+        29.1,
+        907.7
+      ],
+      "depth_us": [
+        8192,
+        15.9,
+        18,
+        30.5,
+        208.4
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "step_us": [
+        320,
+        3230.8,
+        8250.7,
+        25701,
+        39966.8
+      ],
+      "publish_us": [
+        64,
+        975,
+        2238.9,
+        6591.2,
+        6591.2
+      ],
+      "burst_gap_us": [
+        63,
+        22705,
+        48935.4,
+        170401.8,
+        170401.8
+      ],
+      "rss": 297037824,
+      "peak": 297058304,
+      "accounts": 4,
+      "steps": 320
+    },
+    "tailBase/timing.json": {
+      "quotes_us": [
+        24576,
+        17.1,
+        54.7,
+        117.6,
+        1151
+      ],
+      "depth_us": [
+        8192,
+        23.4,
+        74.9,
+        153,
+        829.2
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          370,
+          10.4438,
+          15.625,
+          false,
+          21.469748
+        ],
+        [
+          375,
+          12.9866,
+          0,
+          false,
+          25.712121
+        ],
+        [
+          430,
+          10.041,
+          15.625,
+          false,
+          21.135841
+        ],
+        [
+          650,
+          12.5884,
+          15.625,
+          false,
+          21.972404
+        ]
+      ],
+      "kcycles": [
+        700,
+        6204.422,
+        12826.391,
+        16498.312,
+        25712.121
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        0,
+        0,
+        15625
+      ],
+      "collections": 2,
+      "step_us": [
+        700,
+        3034,
+        6318.7,
+        8596.1,
+        12986.6
+      ],
+      "publish_us": [
+        140,
+        926.2,
+        1269.2,
+        2288,
+        4984.6
+      ],
+      "burst_gap_us": [
+        139,
+        21711.5,
+        29574.1,
+        33135.9,
+        35403.6
+      ],
+      "rss": 297132032,
+      "peak": 297152512,
+      "accounts": 4,
+      "steps": 700
+    },
+    "tailChange/timing.json": {
+      "quotes_us": [
+        24576,
+        14,
+        38.5,
+        78.1,
+        2691.8
+      ],
+      "depth_us": [
+        8192,
+        21.1,
+        57,
+        100.6,
+        1247.2
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          300,
+          10.5282,
+          0,
+          false,
+          21.871662
+        ],
+        [
+          304,
+          19.5701,
+          15.625,
+          false,
+          38.7835
+        ],
+        [
+          305,
+          27.3348,
+          15.625,
+          false,
+          54.199407
+        ],
+        [
+          306,
+          24.747,
+          15.625,
+          false,
+          50.424843
+        ],
+        [
+          307,
+          30.6632,
+          31.25,
+          false,
+          61.021804
+        ],
+        [
+          308,
+          13.2381,
+          15.625,
+          false,
+          26.601063
+        ],
+        [
+          309,
+          19.8661,
+          15.625,
+          false,
+          37.415982
+        ],
+        [
+          310,
+          19.6248,
+          31.25,
+          false,
+          39.971923
+        ],
+        [
+          313,
+          11.0019,
+          0,
+          false,
+          22.339261
+        ],
+        [
+          316,
+          12.3651,
+          15.625,
+          false,
+          25.637359
+        ],
+        [
+          317,
+          11.7238,
+          15.625,
+          false,
+          22.812556
+        ],
+        [
+          320,
+          19.291,
+          15.625,
+          false,
+          38.658891
+        ],
+        [
+          330,
+          14.0621,
+          15.625,
+          false,
+          28.723622
+        ],
+        [
+          331,
+          13.9366,
+          15.625,
+          false,
+          28.893004
+        ],
+        [
+          335,
+          11.1047,
+          0,
+          false,
+          19.872232
+        ],
+        [
+          340,
+          11.5785,
+          15.625,
+          false,
+          24.422112
+        ],
+        [
+          572,
+          10.3247,
+          0,
+          false,
+          21.788871
+        ],
+        [
+          580,
+          19.6976,
+          15.625,
+          false,
+          35.890269
+        ],
+        [
+          581,
+          50.812,
+          46.875,
+          false,
+          91.273668
+        ],
+        [
+          582,
+          36.4925,
+          31.25,
+          false,
+          71.4705
+        ],
+        [
+          583,
+          21.4786,
+          31.25,
+          false,
+          44.875144
+        ],
+        [
+          584,
+          30.9765,
+          15.625,
+          false,
+          57.916532
+        ],
+        [
+          585,
+          16.8677,
+          15.625,
+          false,
+          34.425176
+        ],
+        [
+          586,
+          22.4334,
+          15.625,
+          false,
+          45.370194
+        ],
+        [
+          587,
+          21.2252,
+          15.625,
+          false,
+          44.067937
+        ],
+        [
+          588,
+          19.0218,
+          31.25,
+          false,
+          39.919124
+        ],
+        [
+          589,
+          21.4167,
+          15.625,
+          false,
+          43.970994
+        ],
+        [
+          590,
+          32.661,
+          46.875,
+          false,
+          62.279924
+        ],
+        [
+          591,
+          14.4011,
+          15.625,
+          false,
+          30.093677
+        ],
+        [
+          592,
+          19.3293,
+          31.25,
+          false,
+          38.82025
+        ],
+        [
+          595,
+          19.0909,
+          15.625,
+          false,
+          38.038178
+        ],
+        [
+          596,
+          11.6281,
+          15.625,
+          false,
+          24.333829
+        ],
+        [
+          597,
+          15.884,
+          15.625,
+          false,
+          33.090182
+        ],
+        [
+          598,
+          27.9558,
+          31.25,
+          false,
+          56.993166
+        ],
+        [
+          599,
+          17.754,
+          31.25,
+          false,
+          36.063667
+        ],
+        [
+          600,
+          24.5707,
+          15.625,
+          false,
+          51.477887
+        ],
+        [
+          601,
+          14.7427,
+          15.625,
+          false,
+          31.03394
+        ],
+        [
+          602,
+          17.2389,
+          15.625,
+          false,
+          34.377449
+        ],
+        [
+          603,
+          13.9511,
+          0,
+          false,
+          28.34093
+        ],
+        [
+          604,
+          17.5519,
+          15.625,
+          false,
+          36.902134
+        ],
+        [
+          605,
+          30.3158,
+          31.25,
+          false,
+          59.99474
+        ],
+        [
+          606,
+          25.8797,
+          31.25,
+          false,
+          52.461235
+        ],
+        [
+          607,
+          14.8341,
+          15.625,
+          false,
+          30.520089
+        ],
+        [
+          608,
+          13.9958,
+          15.625,
+          false,
+          28.692154
+        ],
+        [
+          609,
+          17.5794,
+          15.625,
+          false,
+          36.240019
+        ],
+        [
+          610,
+          43.9033,
+          31.25,
+          false,
+          88.860287
+        ],
+        [
+          613,
+          13.4124,
+          15.625,
+          false,
+          26.333051
+        ],
+        [
+          616,
+          10.7505,
+          15.625,
+          false,
+          21.984017
+        ],
+        [
+          617,
+          20.707,
+          31.25,
+          false,
+          39.689121
+        ],
+        [
+          618,
+          17.4027,
+          0,
+          false,
+          34.825614
+        ],
+        [
+          619,
+          21.0565,
+          15.625,
+          false,
+          41.339659
+        ],
+        [
+          620,
+          30.3003,
+          31.25,
+          false,
+          60.745346
+        ],
+        [
+          621,
+          11.8531,
+          0,
+          false,
+          23.447213
+        ],
+        [
+          622,
+          14.671,
+          15.625,
+          false,
+          28.97812
+        ],
+        [
+          628,
+          12.7244,
+          15.625,
+          false,
+          26.726727
+        ],
+        [
+          630,
+          12.4118,
+          0,
+          false,
+          26.106432
+        ],
+        [
+          631,
+          10.0475,
+          0,
+          false,
+          20.73139
+        ],
+        [
+          634,
+          10.4904,
+          0,
+          false,
+          21.956776
+        ],
+        [
+          639,
+          18.5982,
+          15.625,
+          false,
+          32.277911
+        ],
+        [
+          640,
+          13.6605,
+          15.625,
+          false,
+          27.747245
+        ],
+        [
+          650,
+          22.265,
+          15.625,
+          false,
+          45.893971
+        ],
+        [
+          660,
+          10.908,
+          15.625,
+          false,
+          22.606845
+        ],
+        [
+          661,
+          11.7571,
+          15.625,
+          false,
+          24.422325
+        ],
+        [
+          670,
+          11.0582,
+          15.625,
+          false,
+          21.572813
+        ],
+        [
+          683,
+          10.4967,
+          15.625,
+          false,
+          21.535432
+        ]
+      ],
+      "kcycles": [
+        700,
+        6853.652,
+        32277.911,
+        57916.532,
+        91273.668
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        31250,
+        46875
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "collections": 2,
+      "step_us": [
+        700,
+        3382.9,
+        15884,
+        30300.3,
+        50812
+      ],
+      "publish_us": [
+        140,
+        1031,
+        4387.7,
+        8821.7,
+        9136
+      ],
+      "burst_gap_us": [
+        139,
+        23503.3,
+        118765,
+        149329.4,
+        208433.3
+      ],
+      "rss": 297840640,
+      "peak": 297861120,
+      "accounts": 4,
+      "steps": 700
+    },
+    "tailFinal/timing.json": {
+      "quotes_us": [
+        24576,
+        14.2,
+        39.1,
+        95.8,
+        716.3
+      ],
+      "depth_us": [
+        8192,
+        21.3,
+        58,
+        141.7,
+        934.8
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          320,
+          11.6748,
+          0,
+          false,
+          23.946701
+        ],
+        [
+          325,
+          10.1856,
+          0,
+          false,
+          21.00574
+        ],
+        [
+          326,
+          28.076,
+          15.625,
+          false,
+          56.532325
+        ],
+        [
+          327,
+          28.6944,
+          31.25,
+          false,
+          55.831145
+        ],
+        [
+          328,
+          17.3294,
+          15.625,
+          false,
+          34.466998
+        ],
+        [
+          329,
+          13.633,
+          15.625,
+          false,
+          26.602332
+        ],
+        [
+          330,
+          38.9647,
+          46.875,
+          false,
+          75.050341
+        ],
+        [
+          331,
+          21.4589,
+          15.625,
+          false,
+          44.300676
+        ],
+        [
+          332,
+          10.2262,
+          15.625,
+          false,
+          20.485345
+        ],
+        [
+          333,
+          10.0471,
+          15.625,
+          false,
+          20.515966
+        ],
+        [
+          334,
+          13.9002,
+          15.625,
+          false,
+          27.671637
+        ],
+        [
+          335,
+          10.1727,
+          15.625,
+          false,
+          21.165408
+        ],
+        [
+          336,
+          10.6624,
+          15.625,
+          false,
+          22.380443
+        ],
+        [
+          337,
+          13.618,
+          15.625,
+          false,
+          27.019241
+        ],
+        [
+          338,
+          11.0529,
+          0,
+          false,
+          22.183603
+        ],
+        [
+          339,
+          10.8875,
+          15.625,
+          false,
+          22.481394
+        ],
+        [
+          340,
+          21.492,
+          15.625,
+          false,
+          45.099436
+        ],
+        [
+          341,
+          11.2488,
+          15.625,
+          false,
+          22.949204
+        ],
+        [
+          342,
+          15.0263,
+          15.625,
+          false,
+          31.40692
+        ],
+        [
+          343,
+          11.152,
+          0,
+          false,
+          22.86768
+        ],
+        [
+          346,
+          11.4841,
+          15.625,
+          false,
+          23.083951
+        ],
+        [
+          348,
+          11.5059,
+          15.625,
+          false,
+          23.205178
+        ],
+        [
+          349,
+          14.8456,
+          15.625,
+          false,
+          28.833241
+        ],
+        [
+          350,
+          25.4282,
+          31.25,
+          false,
+          51.425086
+        ],
+        [
+          351,
+          13.4825,
+          0,
+          false,
+          25.856581
+        ],
+        [
+          352,
+          12.0204,
+          15.625,
+          false,
+          24.495188
+        ],
+        [
+          353,
+          15.4452,
+          15.625,
+          false,
+          31.513574
+        ],
+        [
+          355,
+          10.3852,
+          15.625,
+          false,
+          21.430674
+        ],
+        [
+          358,
+          10.4541,
+          0,
+          false,
+          20.855364
+        ],
+        [
+          360,
+          11.4282,
+          15.625,
+          false,
+          23.708889
+        ],
+        [
+          364,
+          10.8351,
+          15.625,
+          false,
+          20.560108
+        ],
+        [
+          370,
+          12.9164,
+          15.625,
+          false,
+          27.132654
+        ],
+        [
+          375,
+          13.2484,
+          15.625,
+          false,
+          23.636659
+        ],
+        [
+          529,
+          10.7222,
+          0,
+          false,
+          17.17204
+        ],
+        [
+          572,
+          11.9264,
+          15.625,
+          false,
+          24.316087
+        ],
+        [
+          666,
+          13.224,
+          15.625,
+          false,
+          26.768122
+        ],
+        [
+          667,
+          37.0563,
+          46.875,
+          false,
+          71.540837
+        ],
+        [
+          668,
+          33.0892,
+          31.25,
+          false,
+          67.547038
+        ],
+        [
+          669,
+          14.8694,
+          15.625,
+          false,
+          28.57135
+        ],
+        [
+          670,
+          22.3786,
+          31.25,
+          false,
+          44.690134
+        ],
+        [
+          672,
+          16.2566,
+          15.625,
+          false,
+          32.279598
+        ],
+        [
+          680,
+          15.6541,
+          15.625,
+          false,
+          31.382206
+        ],
+        [
+          683,
+          19.4698,
+          31.25,
+          false,
+          39.37761
+        ],
+        [
+          685,
+          11.3605,
+          15.625,
+          false,
+          23.579845
+        ],
+        [
+          686,
+          14.1311,
+          15.625,
+          false,
+          24.542709
+        ],
+        [
+          687,
+          13.5653,
+          15.625,
+          false,
+          27.445228
+        ],
+        [
+          688,
+          32.7787,
+          31.25,
+          false,
+          65.57591
+        ],
+        [
+          689,
+          25.5564,
+          15.625,
+          false,
+          52.864205
+        ],
+        [
+          690,
+          38.4644,
+          46.875,
+          false,
+          79.204432
+        ],
+        [
+          691,
+          10.7029,
+          0,
+          false,
+          22.343904
+        ],
+        [
+          694,
+          17.8173,
+          15.625,
+          false,
+          34.158855
+        ]
+      ],
+      "kcycles": [
+        700,
+        6587.751,
+        23205.178,
+        52864.205,
+        79204.432
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        31250,
+        46875
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        0,
+        15625,
+        15625
+      ],
+      "collections": 2,
+      "step_us": [
+        700,
+        3169.9,
+        11428.2,
+        25556.4,
+        38964.7
+      ],
+      "publish_us": [
+        140,
+        1011.8,
+        3765.9,
+        5879.3,
+        7900.6
+      ],
+      "burst_gap_us": [
+        139,
+        21950.6,
+        80797.6,
+        152129,
+        153834.2
+      ],
+      "rss": 297934848,
+      "peak": 297955328,
+      "accounts": 4,
+      "steps": 700
+    },
+    "tailPrior/timing.json": {
+      "quotes_us": [
+        24576,
+        16.8,
+        33.6,
+        55.7,
+        1297.4
+      ],
+      "depth_us": [
+        8192,
+        23.1,
+        46.1,
+        80.1,
+        296.9
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          375,
+          10.9438,
+          15.625,
+          false,
+          19.550361
+        ],
+        [
+          430,
+          14.3092,
+          15.625,
+          false,
+          29.592076
+        ],
+        [
+          440,
+          14.3679,
+          15.625,
+          false,
+          27.279226
+        ],
+        [
+          441,
+          10.1925,
+          15.625,
+          false,
+          20.793063
+        ],
+        [
+          572,
+          11.1452,
+          15.625,
+          false,
+          22.445914
+        ]
+      ],
+      "kcycles": [
+        700,
+        6769.172,
+        14240.582,
+        18084.423,
+        29592.076
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        0,
+        15625,
+        15625
+      ],
+      "collections": 2,
+      "step_us": [
+        700,
+        3284,
+        7065.4,
+        9303.5,
+        14367.9
+      ],
+      "publish_us": [
+        140,
+        1004.6,
+        1788,
+        2582.4,
+        7053.1
+      ],
+      "burst_gap_us": [
+        139,
+        23261.7,
+        35506.6,
+        45098.6,
+        51336.3
+      ],
+      "rss": 297603072,
+      "peak": 297623552,
+      "accounts": 4,
+      "steps": 700
+    },
+    "pinRelease/timing.json": {
+      "quotes_us": [
+        24576,
+        12.4,
+        14.3,
+        39.5,
+        2176.4
+      ],
+      "depth_us": [
+        8192,
+        19.3,
+        22,
+        64.2,
+        14061.8
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          164,
+          11.4203,
+          0,
+          false,
+          8.19414
+        ],
+        [
+          180,
+          10.872,
+          15.625,
+          false,
+          14.06803
+        ],
+        [
+          210,
+          15.0166,
+          15.625,
+          false,
+          18.22677
+        ],
+        [
+          250,
+          10.1542,
+          0,
+          false,
+          14.311125
+        ],
+        [
+          310,
+          10.2692,
+          0,
+          false,
+          14.767314
+        ],
+        [
+          340,
+          10.1268,
+          0,
+          false,
+          15.530592
+        ],
+        [
+          344,
+          16.8642,
+          0,
+          false,
+          7.233391
+        ],
+        [
+          375,
+          12.7973,
+          15.625,
+          false,
+          24.105525
+        ],
+        [
+          383,
+          19.4125,
+          0,
+          false,
+          8.609779
+        ],
+        [
+          390,
+          13.6143,
+          0,
+          false,
+          15.781075
+        ],
+        [
+          401,
+          19.666,
+          15.625,
+          false,
+          8.000257
+        ],
+        [
+          440,
+          12.4089,
+          0,
+          false,
+          16.29197
+        ],
+        [
+          490,
+          10.4394,
+          0,
+          false,
+          15.750242
+        ],
+        [
+          572,
+          10.6354,
+          15.625,
+          false,
+          22.046535
+        ],
+        [
+          595,
+          13.329,
+          0,
+          false,
+          13.195357
+        ],
+        [
+          612,
+          11.536,
+          0,
+          false,
+          8.277139
+        ],
+        [
+          640,
+          13.318,
+          15.625,
+          false,
+          16.54055
+        ],
+        [
+          650,
+          10.7623,
+          15.625,
+          false,
+          22.132913
+        ]
+      ],
+      "kcycles": [
+        700,
+        7324.841,
+        14195.808,
+        17430.969,
+        24105.525
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        0,
+        15625,
+        15625
+      ],
+      "collections": 3,
+      "step_us": [
+        700,
+        3692.6,
+        8637.5,
+        12797.3,
+        19666
+      ],
+      "publish_us": [
+        140,
+        1152.5,
+        2726.7,
+        5293.1,
+        6039.6
+      ],
+      "burst_gap_us": [
+        139,
+        28887.9,
+        35799.8,
+        41247,
+        47154.8
+      ],
+      "rss": 296968192,
+      "peak": 296988672,
+      "accounts": 4,
+      "steps": 700
+    },
+    "pinBase/timing.json": {
+      "quotes_us": [
+        24576,
+        19.3,
+        23.6,
+        68.9,
+        4761.7
+      ],
+      "depth_us": [
+        8192,
+        27.1,
+        33.2,
+        89.8,
+        4102.2
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          210,
+          10.334,
+          15.625,
+          false,
+          19.617313
+        ],
+        [
+          213,
+          17.464,
+          0,
+          false,
+          8.555288
+        ],
+        [
+          240,
+          22.9408,
+          15.625,
+          false,
+          15.71603
+        ],
+        [
+          309,
+          11.1151,
+          0,
+          false,
+          13.170009
+        ],
+        [
+          320,
+          11.5969,
+          15.625,
+          false,
+          18.239443
+        ],
+        [
+          370,
+          11.0022,
+          15.625,
+          false,
+          17.149226
+        ],
+        [
+          375,
+          14.371,
+          15.625,
+          false,
+          21.699744
+        ],
+        [
+          500,
+          10.1298,
+          0,
+          false,
+          14.474382
+        ],
+        [
+          572,
+          10.0461,
+          15.625,
+          false,
+          21.0615
+        ],
+        [
+          630,
+          10.0194,
+          0,
+          false,
+          15.309045
+        ],
+        [
+          650,
+          13.2034,
+          0,
+          false,
+          21.578938
+        ],
+        [
+          678,
+          17.4353,
+          0,
+          false,
+          7.659803
+        ]
+      ],
+      "kcycles": [
+        700,
+        7180.167,
+        14119.776,
+        17821.902,
+        21699.744
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "collections": 3,
+      "step_us": [
+        700,
+        3636.4,
+        8479.6,
+        11002.2,
+        22940.8
+      ],
+      "publish_us": [
+        140,
+        1096.4,
+        2228.6,
+        4804.1,
+        6101.3
+      ],
+      "burst_gap_us": [
+        139,
+        28050.9,
+        35287.8,
+        43909.2,
+        45728.6
+      ],
+      "rss": 297345024,
+      "peak": 297365504,
+      "accounts": 4,
+      "steps": 700
+    },
+    "pinAlt/timing.json": {
+      "quotes_us": [
+        24576,
+        12.3,
+        14.1,
+        36,
+        15980.2
+      ],
+      "depth_us": [
+        8192,
+        18.8,
+        21.9,
+        70.4,
+        2048.2
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          34,
+          10.5942,
+          0,
+          false,
+          14.239735
+        ],
+        [
+          100,
+          12.879,
+          0,
+          false,
+          19.483415
+        ],
+        [
+          160,
+          10.2826,
+          0,
+          false,
+          15.559737
+        ],
+        [
+          210,
+          10.9772,
+          0,
+          false,
+          17.266446
+        ],
+        [
+          351,
+          20.767,
+          31.25,
+          false,
+          8.492984
+        ],
+        [
+          370,
+          23.8549,
+          0,
+          false,
+          19.478128
+        ],
+        [
+          375,
+          24.1366,
+          0,
+          false,
+          24.510391
+        ],
+        [
+          390,
+          10.2049,
+          15.625,
+          false,
+          15.068278
+        ],
+        [
+          420,
+          10.2538,
+          0,
+          false,
+          14.513031
+        ],
+        [
+          430,
+          12.4609,
+          15.625,
+          false,
+          19.092904
+        ],
+        [
+          460,
+          11.7081,
+          15.625,
+          false,
+          15.515806
+        ],
+        [
+          540,
+          13.9864,
+          0,
+          false,
+          18.591725
+        ],
+        [
+          572,
+          14.5665,
+          15.625,
+          false,
+          23.231365
+        ],
+        [
+          585,
+          23.1055,
+          0,
+          false,
+          7.939218
+        ],
+        [
+          694,
+          23.2872,
+          0,
+          false,
+          17.759812
+        ]
+      ],
+      "kcycles": [
+        700,
+        7270.561,
+        14030.861,
+        17759.812,
+        24510.391
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        15625,
+        31250
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        0,
+        15625,
+        15625
+      ],
+      "collections": 3,
+      "step_us": [
+        700,
+        3663.7,
+        8403.6,
+        12879,
+        24136.6
+      ],
+      "publish_us": [
+        140,
+        1131.8,
+        2097.6,
+        4384.4,
+        7348.5
+      ],
+      "burst_gap_us": [
+        139,
+        28503.9,
+        41860.7,
+        46862.1,
+        50056.4
+      ],
+      "rss": 297975808,
+      "peak": 297975808,
+      "accounts": 4,
+      "steps": 700
+    },
+    "pinControl/timing.json": {
+      "quotes_us": [
+        24576,
+        19,
+        21.1,
+        52.8,
+        1379.4
+      ],
+      "depth_us": [
+        8192,
+        26.3,
+        29.4,
+        71.7,
+        1786
+      ],
+      "queue_peak": 128,
+      "drained": 32768,
+      "slow": [
+        [
+          40,
+          21.8204,
+          15.625,
+          false,
+          14.981683
+        ],
+        [
+          170,
+          10.2625,
+          15.625,
+          false,
+          14.735845
+        ],
+        [
+          196,
+          16.1922,
+          0,
+          false,
+          9.30357
+        ],
+        [
+          199,
+          14.1589,
+          15.625,
+          false,
+          13.270331
+        ],
+        [
+          218,
+          10.2047,
+          0,
+          false,
+          7.495699
+        ],
+        [
+          320,
+          12.8671,
+          0,
+          false,
+          17.057566
+        ],
+        [
+          375,
+          11.1498,
+          15.625,
+          false,
+          21.902285
+        ],
+        [
+          430,
+          10.2932,
+          15.625,
+          false,
+          19.727981
+        ],
+        [
+          450,
+          12.0957,
+          0,
+          false,
+          13.804031
+        ],
+        [
+          461,
+          15.0919,
+          15.625,
+          false,
+          8.024961
+        ],
+        [
+          527,
+          13.5636,
+          0,
+          false,
+          8.324447
+        ],
+        [
+          540,
+          26.6853,
+          15.625,
+          false,
+          21.337748
+        ],
+        [
+          562,
+          13.4133,
+          0,
+          false,
+          14.182926
+        ],
+        [
+          572,
+          11.7438,
+          15.625,
+          false,
+          24.307008
+        ],
+        [
+          640,
+          11.536,
+          0,
+          false,
+          15.002592
+        ],
+        [
+          650,
+          11.2458,
+          15.625,
+          false,
+          22.809177
+        ]
+      ],
+      "kcycles": [
+        700,
+        7270.981,
+        14109.426,
+        17057.566,
+        24307.008
+      ],
+      "thread_us": [
+        700,
+        0,
+        15625,
+        15625,
+        15625
+      ],
+      "pubthread_us": [
+        140,
+        0,
+        0,
+        15625,
+        15625
+      ],
+      "collections": 3,
+      "step_us": [
+        700,
+        3578.7,
+        7579,
+        12867.1,
+        26685.3
+      ],
+      "publish_us": [
+        140,
+        1123.1,
+        2362.2,
+        5277.9,
+        20863.2
+      ],
+      "burst_gap_us": [
+        139,
+        27099.9,
+        40979.4,
+        48127,
+        57354.5
+      ],
+      "rss": 297816064,
+      "peak": 297816064,
+      "accounts": 4,
+      "steps": 700
+    }
+  },
+  "timingFormat": "Arrays give n, median, p95, p99 and maximum. *_us values in microseconds. rss, peak in bytes. slow entries are step, wall ms, coarse thread ms, GC-start, million cycles. See Doc 170 for experimental boundaries."
+}

@@ -1,0 +1,13 @@
+2026-10-19 spikes seen 12 (last 12 kept) trades 15 no price 7
+2026-10-27 spikes seen 12 (last 12 kept) trades 15 no price 0
+2026-11-03 spikes seen 12 (last 12 kept) trades 10 no price 0
+2026-11-09 spikes seen 12 (last 12 kept) trades 17 no price 1
+2026-11-17 spikes seen 12 (last 12 kept) trades 8 no price 1
+2026-11-23 spikes seen 12 (last 12 kept) trades 8 no price 0
+2026-12-01 spikes seen 12 (last 12 kept) trades 14 no price 0
+2026-12-08 spikes seen 12 (last 12 kept) trades 14 no price 0
+2026-12-15 spikes seen 12 (last 12 kept) trades 16 no price 0
+2026-12-22 spikes seen 12 (last 12 kept) trades 17 no price 0
+wrong 30 trades 77 {'d12': (np.float64(1.54), 40), 'd20': (np.float64(5.1), 37), 'd30': (np.float64(8.51), 36)}
+wrong early trades 57 {'d12': (np.float64(-3.17), 44), 'd20': (np.float64(-5.16), 39), 'd30': (np.float64(-2.07), 36)}
+recorded expiry trades 109 with a rebuilt buy within a minute 64

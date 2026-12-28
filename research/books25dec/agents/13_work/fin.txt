@@ -1,0 +1,62 @@
+cells 243
+SOLD TOO EARLY (range above zero)
+('Index breakout books', 'index/future stop', 5, 'from buy', 73, 34, np.float64(2.4), np.float64(2.7), [0.6, 5.2], 'both halves')
+('Index breakout books', 'index/future trail', 5, 'from buy', 1926, 44, np.float64(0.5), np.float64(0.7), [0.3, 1.1], 'both halves')
+('Index pullback books', 'index/future trail', 5, 'day', 114, 9, np.float64(3.4), np.float64(2.7), [0.1, 5.2], 'both halves')
+('Index pullback books', 'index/future trail', 5, 'from buy', 114, 9, np.float64(3.4), np.float64(3.8), [0.8, 6.6], 'both halves')
+('Index pullback books', 'premium stop', 5, 'day', 70, 31, np.float64(2.4), np.float64(2.4), [0.1, 4.8], 'both halves')
+('Index pullback books', 'premium stop', 5, 'from buy', 70, 31, np.float64(2.4), np.float64(3.3), [0.4, 6.8], 'both halves')
+('Leader family', 'premium stop', 10, 'from buy', 101, 15, np.float64(4.5), np.float64(5.8), [1.0, 9.9], 'both halves')
+('Pullback exits, test books', 'premium stop', 30, 'from buy', 217, 38, np.float64(2.4), np.float64(4.0), [0.2, 7.7], 'both halves')
+('fade_switch', 'index/future stop', 5, 'from buy', 813, 45, np.float64(0.2), np.float64(0.7), [0.0, 1.5], 'both halves')
+('n01 books', 'index/future stop', 5, 'from buy', 1126, 31, np.float64(0.2), np.float64(0.5), [0.0, 0.9], 'both halves')
+('n01 books', 'target', 30, 'from buy', 897, 31, np.float64(-0.1), np.float64(1.4), [0.1, 2.8], 'both halves')
+('n06 books', 'time limit', 5, 'from buy', 389, 31, np.float64(0.9), np.float64(1.0), [0.1, 2.1], 'both halves')
+('other', 'other: BOOK (sellers refi', 5, 'day', 31, 25, np.float64(4.7), np.float64(4.7), [1.3, 8.9], 'halves differ')
+('other', 'other: BOOK (sellers refi', 5, 'from buy', 31, 25, np.float64(4.7), np.float64(5.9), [1.9, 10.7], 'both halves')
+('other', 'other: BOOK (sellers refi', 10, 'day', 31, 25, np.float64(3.1), np.float64(2.9), [0.3, 5.5], 'both halves')
+('other', 'other: BOOK (sellers refi', 10, 'from buy', 31, 25, np.float64(3.1), np.float64(5.3), [1.6, 9.7], 'both halves')
+('other', 'time limit', 30, 'from buy', 39, 18, np.float64(9.0), np.float64(11.5), [1.9, 19.5], 'both halves')
+('p02 books', 'premium stop', 5, 'from buy', 844, 31, np.float64(0.5), np.float64(1.2), [0.3, 2.0], 'both halves')
+('premium_momentum', 'index/future trail', 5, 'from buy', 412, 43, np.float64(1.4), np.float64(1.5), [0.2, 3.0], 'both halves')
+('random_entry', 'index/future trail', 5, 'day', 116, 42, np.float64(1.9), np.float64(1.5), [0.2, 2.9], 'both halves')
+('random_entry', 'index/future trail', 5, 'from buy', 116, 42, np.float64(1.9), np.float64(1.4), [0.0, 2.7], 'both halves')
+('spot_ft_prem10', 'premium stop', 5, 'from buy', 609, 42, np.float64(0.7), np.float64(1.3), [0.3, 2.3], 'both halves')
+('spot_ft_prem10', 'premium stop', 10, 'from buy', 609, 42, np.float64(0.7), np.float64(1.6), [0.6, 2.5], 'both halves')
+('spot_ft_prem10', 'premium stop', 30, 'from buy', 609, 42, np.float64(1.1), np.float64(2.2), [0.1, 4.2], 'both halves')
+('t28 family', 'premium stop', 10, 'from buy', 607, 37, np.float64(0.8), np.float64(1.4), [0.0, 2.9], 'halves differ')
+('t28 family', 'premium stop', 30, 'from buy', 607, 37, np.float64(1.5), np.float64(2.6), [0.1, 5.8], 'both halves')
+SOLD WELL even against random from the buy on
+('Leader family', 'stall lock', 5, 24, np.float64(-2.0), np.float64(-2.3), [-3.3, -1.4], np.True_)
+('Pullback (live)', 'target', 10, 32, np.float64(-6.3), np.float64(-5.8), [-9.5, -2.1], np.True_)
+('Pullback (live)', 'target', 30, 32, np.float64(-6.5), np.float64(-6.0), [-12.4, -0.1], np.True_)
+('adv_expand', 'other lock/trail', 30, 56, np.float64(-6.0), np.float64(-6.5), [-14.0, -0.1], np.True_)
+('t28 family', 'target', 5, 311, np.float64(-0.8), np.float64(-1.1), [-2.2, -0.1], np.True_)
+('t28 family', 'target', 10, 311, np.float64(-1.0), np.float64(-1.5), [-3.1, -0.2], np.True_)
+live pair, control = random seconds from the buy on
+Opening range (live) end of day 5 5m +0.4 avg +1.1 median +1.0 vs -1.4 diff [-3.4  7.7] 10m -3.1 avg -0.0 median -1.5 vs -2.8 diff [-6.   5.3] 30m +nan avg +nan median +nan vs -8.1 diff [nan nan] hi30 +6
+Opening range (live) index level reached 24 5m -0.9 avg -0.1 median +1.7 vs +0.5 diff [-6.   2.2] 10m +0.5 avg -0.3 median -0.3 vs +0.9 diff [-6.   4.9] 30m -1.9 avg -1.3 median -2.3 vs +2.5 diff [-14.7   4.6] hi30 +15
+Opening range (live) index stop 2 5m +1.1 avg +1.9 median +1.1 vs -0.5 diff [nan nan] 10m -4.5 avg +0.4 median -4.5 vs -1.1 diff [nan nan] 30m +1.6 avg -3.5 median +1.6 vs -3.7 diff [nan nan] hi30 +12
+Opening range (live) premium stop 9 5m +2.3 avg +3.2 median -0.9 vs +0.1 diff [-3.  8.] 10m +8.2 avg +4.0 median +4.9 vs +0.0 diff [-0.8 19. ] 30m +10.3 avg +4.9 median +8.0 vs +0.4 diff [-3.5 25.5] hi30 +20
+Opening range (live) profit lock 7 5m -4.7 avg -2.9 median -1.5 vs -2.5 diff [-7.6  1.4] 10m -9.1 avg -4.9 median -6.5 vs -4.0 diff [-17.9   5.8] 30m -16.8 avg -11.8 median -14.2 vs -7.2 diff [-24.8   4.6] hi30 +9
+Pullback (live) end of day 2 5m -5.3 avg -1.6 median -5.3 vs +0.7 diff [nan nan] 10m -1.9 avg -1.9 median -1.9 vs +0.9 diff [nan nan] 30m +nan avg +nan median +nan vs -1.2 diff [nan nan] hi30 +6
+Pullback (live) premium stop 36 5m +0.6 avg +0.8 median -0.2 vs +0.1 diff [-1.8  3.1] 10m -1.3 avg +0.0 median -4.4 vs +0.5 diff [-5.9  3.4] 30m +1.8 avg -0.4 median -1.0 vs +1.6 diff [-8.3 11.6] hi30 +17
+Pullback (live) target 32 5m -2.9 avg -1.1 median -1.8 vs -0.5 diff [-5.6  0.9] 10m -6.3 avg -3.2 median -4.9 vs -0.5 diff [-9.6 -2. ] 30m -6.5 avg -6.5 median -2.6 vs -0.5 diff [-12.3   0.2] hi30 +13
+Pullback (live) time limit 29 5m -0.8 avg -0.4 median -0.2 vs -0.3 diff [-2.1  1.3] 10m -1.1 avg -0.8 median -1.5 vs -0.6 diff [-2.8  2. ] 30m -0.7 avg -0.8 median -0.1 vs -2.2 diff [-1.5  4.1] hi30 +8
+early
+2026-12-15 apex_edge 0 26050 PE 09:27:10 128.8 best while held 132.70 sold 09:28:13 116.30 -9.705 premium stop | low after 109.15 10m 156.00 30m 229.95
+2026-12-15 apex_edge 0 26000 PE 09:38:08 124.05 best while held 124.05 sold 09:39:46 111.15 -10.399 premium stop | low after 106.70 10m 139.45 30m 180.50
+2026-12-01 spot_orb45 0 26050 PE 10:01:58 123.4 best while held 136.25 sold 10:15:52 98.45 -20.219 premium stop | low after 96.70 10m 138.40 30m 148.90
+2026-12-08 apex_edge 0 25850 CE 09:32:05 126.35 best while held 153.15 sold 09:49:15 153.30 21.33 target | low after 137.20 10m 149.50 30m 223.10
+2026-12-04 spot_orb45 4 25650 CE 10:10:01 197.05 best while held 200.90 sold 10:11:53 172.70 -12.357 premium stop | low after 165.50 10m 217.45 30m 252.65
+2026-12-15 apex_edge 0 26050 PE 09:30:58 132.7 best while held 160.45 sold 09:37:56 160.45 20.912 target | low after 142.15 10m 171.00 30m 233.40
+2026-11-20 spot_orb45 3 25500 CE 10:37:47 135.25 best while held 167.15 sold 11:55:57 167.55 23.882 index level reached | low after 166.75 10m 192.50 30m 240.00
+2026-12-11 spot_orb45 4 25750 CE 12:20:20 165.3 best while held 190.90 sold 12:36:54 191.50 15.85 index level reached | low after 190.90 10m 213.50 30m 254.65
+well
+2026-12-22 apex_edge 0 25400 PE 14:19:31 41.55 best while held 49.70 sold 14:20:10 49.65 19.495 target | low after 40.30 10m 24.75 30m 4.10
+2026-10-27 spot_orb45 0 22700 PE 14:15:02 67.6 best while held 81.00 sold 14:15:50 72.65 7.47 profit lock | low after 49.25 10m 57.30 30m 13.70
+2026-12-22 apex_edge 0 25400 CE 14:41:22 52.05 best while held 61.85 sold 14:41:54 62.05 19.212 target | low after 39.30 10m 41.40 30m 18.15
+2026-12-04 spot_orb45 4 25650 PE 10:03:13 190.95 best while held 236.60 sold 10:05:11 232.65 21.838 index level reached | low after 140.70 10m 142.55 30m 121.25
+2026-10-27 spot_orb45 0 22700 CE 10:00:35 122.2 best while held 143.65 sold 10:01:25 145.00 18.658 index level reached | low after 128.40 10m 135.10 30m 81.10
+2026-12-22 apex_edge 0 25400 CE 10:50:36 75.35 best while held 87.00 sold 11:04:35 68.10 -9.622 premium stop | low after 54.75 10m 53.50 30m 43.35
+max day of two hist 2026-11-06

@@ -48,8 +48,8 @@ def test_a_weekday_holiday_inside_the_window_is_skipped():
 
 
 def test_uncovered_year_and_bad_inputs_give_no_clock():
-    k, tau, why = CK.k_ts(at(2026, 12, 30, 12), "2027-01-05")
-    assert k is None and tau is None and "2027" in why
+    k, tau, why = CK.k_ts(at(2027, 12, 30, 12), "2028-01-04")       # 22 Dec: 2027 has a calendar now
+    assert k is None and tau is None and "2028" in why
     assert CK.k_ts(at(2026, 11, 18, 12), "2026-11-17")[0] is None        # expiry passed
     assert CK.k_ts(at(2026, 11, 17, 15, 45), "2026-11-17")[0] is None    # the expiry session has closed
     assert CK.k_ts(at(2026, 11, 16, 12), "not a date")[0] is None

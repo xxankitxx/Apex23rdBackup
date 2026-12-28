@@ -1,0 +1,87 @@
+I1 +0%      pair         lost 48/102->45/94 avg +2.90->+1.94 losing days 11->13 day +9.03->+5.36 gain -3.68 odd -4.81 even -2.55 nobest -4.17 early +2.40 | changed 196 on 30d; all days: losers saved 11 winners lost 8; random drop as good 0.99
+I1 +0%      four         lost 129/240->124/219 avg +1.09->+0.42 losing days 17->18 day +12.78->+3.60 gain -9.18 odd -10.15 even -8.20 nobest -10.59 early +2.40 | changed 459 on 30d; all days: losers saved 26 winners lost 27; random drop as good 0.99
+I1 +0%      c20_9y       lost 89/156->78/131 avg +0.63->+0.67 losing days 14->16 day +8.06->+3.82 gain -4.24 odd -4.81 even -3.67 nobest -5.47 early -2.63 | changed 287 on 28d; all days: losers saved 19 winners lost 17; random drop as good 0.71
+I1 +0%      random       lost 107/164->80/132 avg -0.68->-0.26 losing days 19->21 day -3.48->-1.26 gain +2.23 odd +2.99 even +1.46 nobest +1.80 early +2.06 | changed 292 on 30d; all days: losers saved 46 winners lost 11; random drop as good 0.17
+I1 +1%      pair         lost 48/102->33/74 avg +2.90->+1.91 losing days 11->12 day +9.03->+4.42 gain -4.61 odd -4.09 even -5.13 nobest -5.16 early +1.35 | changed 176 on 30d; all days: losers saved 28 winners lost 18; random drop as good 0.85
+I1 +1%      four         lost 129/240->101/181 avg +1.09->+0.60 losing days 17->16 day +12.78->+3.98 gain -8.80 odd -9.08 even -8.53 nobest -10.51 early +1.35 | changed 421 on 30d; all days: losers saved 57 winners lost 48; random drop as good 0.84
+I1 +1%      c20_9y       lost 89/156->67/110 avg +0.63->+0.81 losing days 14->15 day +8.06->+3.16 gain -4.90 odd -3.11 even -6.68 nobest -6.08 early -2.79 | changed 266 on 28d; all days: losers saved 34 winners lost 29; random drop as good 0.59
+I1 +1%      random       lost 107/164->66/97 avg -0.68->-1.99 losing days 19->22 day -3.48->-6.34 gain -2.86 odd +1.58 even -7.31 nobest -3.67 early +2.36 | changed 261 on 30d; all days: losers saved 82 winners lost 42; random drop as good 0.97
+I1 +2%      pair         lost 48/102->27/60 avg +2.90->+2.20 losing days 11->8 day +9.03->+4.19 gain -4.85 odd -5.28 even -4.41 nobest -5.54 early -0.08 | changed 162 on 30d; all days: losers saved 40 winners lost 33; random drop as good 0.73
+I1 +2%      four         lost 129/240->86/149 avg +1.09->+1.01 losing days 17->14 day +12.78->+4.04 gain -8.74 odd -5.23 even -12.25 nobest -10.45 early -0.08 | changed 389 on 30d; all days: losers saved 81 winners lost 71; random drop as good 0.67
+I1 +2%      c20_9y       lost 89/156->55/89 avg +0.63->+1.53 losing days 14->10 day +8.06->+3.80 gain -4.26 odd +2.24 even -10.75 nobest -5.42 early -6.17 | changed 245 on 28d; all days: losers saved 51 winners lost 38; random drop as good 0.43
+I1 +2%      random       lost 107/164->39/57 avg -0.68->-1.57 losing days 19->17 day -3.48->-2.87 gain +0.62 odd +4.47 even -3.24 nobest -0.39 early +3.88 | changed 221 on 30d; all days: losers saved 122 winners lost 62; random drop as good 0.75
+I2 5min     pair         lost 48/102->47/100 avg +2.90->+2.87 losing days 11->11 day +9.03->+8.80 gain -0.23 odd -1.23 even +0.76 nobest -0.63 early +0.00 | changed 2 on 2d; all days: losers saved 1 winners lost 1; random drop as good 0.57
+I2ctl 5cheap   pair         lost 48/102->47/101 avg +2.90->+3.05 losing days 11->10 day +9.03->+9.49 gain +0.46 odd +0.00 even +0.92 nobest +0.00 early +0.00 | changed 1 on 1d; all days: losers saved 1 winners lost 0; random drop as good 0.11
+I2 5min     four         lost 129/240->124/231 avg +1.09->+1.29 losing days 17->17 day +12.78->+14.80 gain +2.02 odd +3.44 even +0.61 nobest +0.72 early +0.00 | changed 13 on 6d; all days: losers saved 7 winners lost 4; random drop as good 0.07
+I2ctl 5cheap   four         lost 129/240->127/237 avg +1.09->+1.16 losing days 17->17 day +12.78->+12.87 gain +0.08 odd +0.00 even +0.17 nobest -0.26 early +0.00 | changed 3 on 3d; all days: losers saved 2 winners lost 1; random drop as good 0.46
+I2 5min     c20_9y       lost 89/156->83/148 avg +0.63->+1.24 losing days 14->14 day +8.06->+9.80 gain +1.74 odd +0.66 even +2.82 nobest +1.11 early -1.57 | changed 8 on 4d; all days: losers saved 6 winners lost 3; random drop as good 0.14
+I2ctl 5cheap   c20_9y       lost 89/156->89/156 avg +0.63->+0.63 losing days 14->14 day +8.06->+8.06 gain +0.00 odd +0.00 even +0.00 nobest +0.00 early +0.00 | changed 0 on 0d; all days: losers saved 0 winners lost 0; random drop as good None
+I2 5min     random       lost 107/164->99/154 avg -0.68->-0.55 losing days 19->18 day -3.48->-2.94 gain +0.54 odd +0.81 even +0.26 nobest +0.09 early +0.93 | changed 10 on 7d; all days: losers saved 14 winners lost 4; random drop as good 0.42
+I2ctl 5cheap   random       lost 107/164->107/164 avg -0.68->-0.68 losing days 19->19 day -3.48->-3.48 gain +0.00 odd +0.00 even +0.00 nobest +0.00 early +0.25 | changed 0 on 0d; all days: losers saved 1 winners lost 0; random drop as good None
+I2 15min    pair         lost 48/102->47/99 avg +2.90->+2.72 losing days 11->11 day +9.03->+8.34 gain -0.69 odd -2.15 even +0.76 nobest -1.11 early +0.00 | changed 3 on 2d; all days: losers saved 1 winners lost 2; random drop as good 0.72
+I2ctl 15cheap  pair         lost 48/102->42/95 avg +2.90->+3.59 losing days 11->10 day +9.03->+10.85 gain +1.81 odd +1.77 even +1.85 nobest +1.17 early +1.65 | changed 7 on 6d; all days: losers saved 8 winners lost 1; random drop as good 0.02
+I2 15min    four         lost 129/240->115/219 avg +1.09->+1.80 losing days 17->17 day +12.78->+17.89 gain +5.10 odd +4.60 even +5.61 nobest +3.48 early +0.00 | changed 21 on 9d; all days: losers saved 14 winners lost 7; random drop as good 0.01
+I2ctl 15cheap  four         lost 129/240->122/228 avg +1.09->+1.33 losing days 17->16 day +12.78->+13.25 gain +0.47 odd -0.17 even +1.11 nobest -0.16 early +1.65 | changed 20 on 13d; all days: losers saved 12 winners lost 6; random drop as good 0.32
+I2 15min    c20_9y       lost 89/156->77/140 avg +0.63->+1.88 losing days 14->14 day +8.06->+11.52 gain +3.46 odd +2.51 even +4.41 nobest +2.40 early -2.32 | changed 16 on 6d; all days: losers saved 12 winners lost 6; random drop as good 0.06
+I2ctl 15cheap  c20_9y       lost 89/156->88/154 avg +0.63->+0.73 losing days 14->14 day +8.06->+8.71 gain +0.66 odd -0.03 even +1.35 nobest -0.02 early +0.59 | changed 2 on 2d; all days: losers saved 2 winners lost 1; random drop as good 0.15
+I2 15min    random       lost 107/164->98/152 avg -0.68->-0.51 losing days 19->18 day -3.48->-2.75 gain +0.73 odd +1.20 even +0.26 nobest +0.08 early -0.30 | changed 12 on 8d; all days: losers saved 15 winners lost 8; random drop as good 0.36
+I2ctl 15cheap  random       lost 107/164->105/161 avg -0.68->-1.04 losing days 19->20 day -3.48->-5.16 gain -1.68 odd -3.44 even +0.09 nobest -1.89 early +0.50 | changed 3 on 3d; all days: losers saved 4 winners lost 1; random drop as good 0.97
+I2 30min    pair         lost 48/102->46/98 avg +2.90->+2.87 losing days 11->11 day +9.03->+8.81 gain -0.22 odd -2.15 even +1.70 nobest -1.11 early +0.00 | changed 4 on 2d; all days: losers saved 2 winners lost 2; random drop as good 0.46
+I2ctl 30cheap  pair         lost 48/102->41/94 avg +2.90->+3.73 losing days 11->10 day +9.03->+11.25 gain +2.21 odd +2.58 even +1.85 nobest +1.47 early +3.02 | changed 8 on 6d; all days: losers saved 11 winners lost 2; random drop as good 0.02
+I2 30min    four         lost 129/240->111/211 avg +1.09->+1.75 losing days 17->17 day +12.78->+15.38 gain +2.60 odd -2.21 even +7.40 nobest +0.89 early +0.00 | changed 29 on 10d; all days: losers saved 18 winners lost 11; random drop as good 0.09
+I2ctl 30cheap  four         lost 129/240->124/225 avg +1.09->+0.98 losing days 17->17 day +12.78->+10.37 gain -2.41 odd -5.79 even +0.97 nobest -3.14 early +3.02 | changed 29 on 16d; all days: losers saved 15 winners lost 12; random drop as good 0.71
+I2 30min    c20_9y       lost 89/156->72/132 avg +0.63->+1.85 losing days 14->14 day +8.06->+10.21 gain +2.16 odd -2.85 even +7.16 nobest +0.68 early -1.81 | changed 24 on 7d; all days: losers saved 18 winners lost 9; random drop as good 0.14
+I2ctl 30cheap  c20_9y       lost 89/156->87/151 avg +0.63->+0.71 losing days 14->14 day +8.06->+8.59 gain +0.53 odd -0.22 even +1.28 nobest -0.11 early +0.59 | changed 5 on 3d; all days: losers saved 3 winners lost 3; random drop as good 0.36
+I2 30min    random       lost 107/164->97/151 avg -0.68->-0.48 losing days 19->18 day -3.48->-2.62 gain +0.86 odd +1.19 even +0.53 nobest +0.22 early -0.74 | changed 13 on 9d; all days: losers saved 17 winners lost 9; random drop as good 0.31
+I2ctl 30cheap  random       lost 107/164->103/158 avg -0.68->-1.01 losing days 19->20 day -3.48->-4.92 gain -1.44 odd -2.61 even -0.26 nobest -1.75 early +0.50 | changed 6 on 6d; all days: losers saved 7 winners lost 2; random drop as good 0.94
+I3 5min     pair         lost 48/102->48/102 avg +2.90->+2.90 losing days 11->11 day +9.03->+9.03 gain +0.00 odd +0.00 even +0.00 nobest +0.00 early +0.00 | changed 0 on 0d; all days: losers saved 0 winners lost 0; random drop as good None
+I3ctl 5rnd     pair         lost 48/102->48/103 avg +2.90->+2.93 losing days 11->11 day +9.03->+9.29 gain +0.25 odd +0.51 even +0.00 nobest +0.00 early +0.96 | changed 3 on 1d; all days: losers saved 0 winners lost 0; random drop as good None
+I3 5min     four         lost 129/240->132/244 avg +1.09->+1.03 losing days 17->17 day +12.78->+11.80 gain -0.98 odd -2.63 even +0.67 nobest -1.36 early +0.00 | changed 12 on 4d; all days: losers saved 0 winners lost 1; random drop as good None
+I3ctl 5rnd     four         lost 129/240->129/242 avg +1.09->+1.12 losing days 17->17 day +12.78->+12.99 gain +0.20 odd +0.61 even -0.20 nobest +0.03 early +0.96 | changed 10 on 3d; all days: losers saved 1 winners lost 1; random drop as good None
+I3 10min    pair         lost 48/102->48/102 avg +2.90->+2.90 losing days 11->11 day +9.03->+9.03 gain +0.00 odd +0.00 even +0.00 nobest +0.00 early +0.00 | changed 0 on 0d; all days: losers saved 0 winners lost 0; random drop as good None
+I3ctl 10rnd    pair         lost 48/102->48/103 avg +2.90->+2.93 losing days 11->11 day +9.03->+9.29 gain +0.25 odd +0.51 even +0.00 nobest +0.00 early +0.64 | changed 3 on 1d; all days: losers saved 0 winners lost 1; random drop as good None
+I3 10min    four         lost 129/240->130/243 avg +1.09->+1.11 losing days 17->17 day +12.78->+12.72 gain -0.06 odd -0.79 even +0.67 nobest -0.41 early +0.00 | changed 9 on 3d; all days: losers saved 0 winners lost 0; random drop as good None
+I3ctl 10rnd    four         lost 129/240->129/242 avg +1.09->+1.13 losing days 17->17 day +12.78->+13.09 gain +0.31 odd +0.61 even +0.00 nobest +0.14 early +0.64 | changed 6 on 2d; all days: losers saved 1 winners lost 1; random drop as good None
+I3 15min    pair         lost 48/102->48/102 avg +2.90->+2.90 losing days 11->11 day +9.03->+9.03 gain +0.00 odd +0.00 even +0.00 nobest +0.00 early +0.00 | changed 0 on 0d; all days: losers saved 0 winners lost 0; random drop as good None
+I3ctl 15rnd    pair         lost 48/102->48/103 avg +2.90->+2.93 losing days 11->11 day +9.03->+9.29 gain +0.25 odd +0.51 even +0.00 nobest +0.00 early +0.64 | changed 3 on 1d; all days: losers saved 0 winners lost 1; random drop as good None
+I3 15min    four         lost 129/240->130/242 avg +1.09->+1.08 losing days 17->17 day +12.78->+12.39 gain -0.39 odd -0.79 even +0.00 nobest -0.70 early +0.00 | changed 6 on 2d; all days: losers saved 0 winners lost 0; random drop as good None
+I3ctl 15rnd    four         lost 129/240->129/242 avg +1.09->+1.13 losing days 17->17 day +12.78->+13.09 gain +0.31 odd +0.61 even +0.00 nobest +0.14 early +0.64 | changed 6 on 2d; all days: losers saved 1 winners lost 1; random drop as good None
+
+I2 on real account trades: re-buys of the same contract within M minutes of the own sale, dearer / cheaper
+conductor 5d 2/4 +2.85| 5c 1/2 -1.96| 15d 8/14 -1.19| 15c 7/12 +1.11| 30d 12/19 -2.84| 30c 11/21 +1.91
+conductor_alt 5d 8/13 -4.97| 5c 3/4 -4.53| 15d 24/36 -4.92| 15c 13/21 -1.59| 30d 26/41 -4.48| 30c 17/31 +0.78
+conductor_candidate 5d 9/11 -9.54| 5c 2/5 +7.20| 15d 19/26 -4.56| 15c 4/9 +1.75| 30d 25/40 -1.05| 30c 5/12 +1.97
+conductor_d1 5d 17/28 -4.19| 5c 4/5 -6.55| 15d 37/56 -3.87| 15c 20/35 -2.18| 30d 42/65 -3.84| 30c 27/49 -1.03
+conductor_f1 5d 8/17 -2.21| 5c 4/6 -3.18| 15d 28/45 -3.60| 15c 16/25 -1.65| 30d 33/57 -1.04| 30c 22/37 +0.12
+conductor_f2 5d 8/13 -4.97| 5c 3/4 -4.53| 15d 24/36 -4.92| 15c 13/21 -1.59| 30d 26/41 -4.48| 30c 17/31 +0.78
+conductor_f3 5d 12/18 -5.04| 5c 10/14 -2.30| 15d 31/48 -3.92| 15c 20/32 -1.43| 30d 39/64 -3.01| 30c 26/47 +0.12
+conductor_f4 5d 14/29 -1.89| 5c 33/49 -2.07| 15d 47/80 -2.28| 15c 61/95 -1.48| 30d 54/96 -1.55| 30c 70/115 -0.47
+conductor_f5 5d 45/96 +1.99| 5c 52/97 -0.93| 15d 73/143 +0.62| 15c 78/144 -0.71| 30d 76/153 +0.61| 30c 88/159 -0.70
+conductor_f6 5d 8/13 -4.97| 5c 5/6 -3.52| 15d 25/38 -4.70| 15c 15/24 -1.46| 30d 28/45 -4.10| 30c 21/39 +0.58
+conductor_f7 5d 10/15 -5.19| 5c 3/4 -4.53| 15d 26/42 -3.11| 15c 13/21 -1.59| 30d 29/48 -3.14| 30c 18/32 +0.74
+conductor_f8 5d 8/13 -4.97| 5c 3/5 -2.93| 15d 24/36 -4.92| 15c 14/23 -1.45| 30d 26/41 -4.48| 30c 18/33 +0.73
+conductor_fd 5d 8/13 -4.97| 5c 3/4 -4.53| 15d 24/36 -4.92| 15c 13/21 -1.59| 30d 26/41 -4.48| 30c 17/31 +0.78
+conductor_g1 5d 7/11 -5.59| 5c 2/3 -1.73| 15d 21/30 -6.06| 15c 8/14 +0.05| 30d 23/34 -6.11| 30c 12/22 +1.06
+conductor_g2 5d 5/9 -4.76| 5c 2/3 -1.73| 15d 17/25 -5.69| 15c 11/17 -1.71| 30d 19/29 -5.79| 30c 13/23 +0.91
+conductor_g3 5d 5/9 -4.09| 5c 3/4 -4.53| 15d 13/23 -3.46| 15c 10/13 -7.28| 30d 16/28 -4.25| 30c 12/19 -3.22
+conductor_g4 5d 7/11 -5.59| 5c 3/4 -4.53| 15d 22/29 -7.27| 15c 10/14 -1.99| 30d 24/34 -6.40| 30c 13/22 +1.53
+conductor_m 5d 8/13 -4.97| 5c 3/4 -4.53| 15d 24/36 -4.92| 15c 13/21 -1.59| 30d 26/41 -4.48| 30c 17/31 +0.78
+conductor_nd 5d 9/11 -2.03| 5c 10/13 -2.60| 15d 27/40 -1.53| 15c 21/31 -0.86| 30d 40/57 -1.60| 30c 29/43 -0.92
+conductor_p1 5d 15/35 +2.09| 5c 16/38 +0.31| 15d 26/52 +0.22| 15c 24/51 +0.04| 30d 29/58 +0.45| 30c 30/58 -0.16
+conductor_rg 5d 2/3 +0.73| 5c 1/1 -10.70| 15d 8/12 -2.79| 15c 7/11 -4.72| 30d 9/15 -1.67| 30c 7/14 -0.51
+conductor_rt 5d 8/13 -5.32| 5c 4/5 -4.88| 15d 24/37 -4.13| 15c 14/22 -1.81| 30d 27/43 -3.92| 30c 18/32 +0.55
+conductor_sl 5d 1/3 +1.04| 5c 1/1 -12.91| 15d 5/10 +0.00| 15c 8/12 -4.22| 30d 6/13 +0.39| 30c 9/16 -1.25
+conductor_ts 5d 9/14 -5.62| 5c 3/4 -4.53| 15d 25/38 -4.99| 15c 13/21 -1.59| 30d 27/44 -3.17| 30c 17/31 +0.78
+conductor_v1 5d 7/10 -9.37| 5c 0/0 +0.00| 15d 15/21 -9.31| 15c 2/4 -5.05| 30d 17/28 -3.63| 30c 3/6 -2.45
+conductor_wp60 5d 5/9 -2.82| 5c 3/4 -4.53| 15d 13/24 -2.66| 15c 11/16 -4.46| 30d 16/30 -2.80| 30c 15/25 -0.59
+conductor_xs 5d 8/13 -4.97| 5c 3/4 -4.53| 15d 24/36 -4.92| 15c 13/21 -1.59| 30d 26/41 -4.48| 30c 17/31 +0.78
+
+TWO YEARS pair days 471 day mean -0.35
+5 dearer refused 13 lost 7 avg 1.14 day gain -0.054 halves -0.061 -0.048
+5 cheaper refused 14 lost 7 avg 1.30 day gain -0.061 halves -0.134 +0.012
+15 dearer refused 33 lost 20 avg 0.44 day gain -0.036 halves +0.091 -0.163
+15 cheaper refused 41 lost 19 avg 2.81 day gain -0.328 halves -0.662 +0.006
+30 dearer refused 51 lost 33 avg -1.43 day gain +0.134 halves +0.261 +0.007
+30 cheaper refused 79 lost 42 avg 0.68 day gain -0.209 halves -0.301 -0.118
+7347
+[waited 99 s, ran 20 s, 107 MB]

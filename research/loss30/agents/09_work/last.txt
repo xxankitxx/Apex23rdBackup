@@ -1,0 +1,47 @@
+distinct 577 lost 312 straight 63 days with a straight loser 22 sum -816.0 losers sum -3268.0 winners sum 3276.0
+straight 63 | Nifty against at 60 s >=5 pts 41 any against 55 | -5% in first 60 s 28 | Nifty part mean -10.1 rest -2.4 cost -0.54 | Nifty against or flat at sale 63 | up again 10 %+ after sale 23
+other losers 249 | Nifty against at 60 s >=5 pts 58 any against 115 | -5% in first 60 s 36 | Nifty part mean -6.6 rest -2.7 cost -0.53 | Nifty against or flat at sale 223 | up again 10 %+ after sale 91
+winners 265 | Nifty against at 60 s >=5 pts 21 any against 80 | -5% in first 60 s 9 | Nifty part mean 11.8 rest 1.1 cost -0.54 | Nifty against or flat at sale 7 | up again 10 %+ after sale 93
+checks: refused straight/other losers/winners, avg refused
+panic1      224 on 27d straight  25 other 109 winners  90 avg -1.58 | normal -1.06 (144) expiry -2.52 (80)
+panic2      111 on 20d straight  12 other  61 winners  38 avg -3.25 | normal -4.28 (49) expiry -2.43 (62)
+panic3       66 on 15d straight   6 other  36 winners  24 avg -2.05 | normal -6.16 (19) expiry -0.39 (47)
+cap03       143 on 25d straight  14 other  57 winners  72 avg +1.10 | normal +1.51 (85) expiry +0.50 (58)
+cap06        70 on 18d straight   5 other  33 winners  32 avg -1.46 | normal -1.66 (31) expiry -1.30 (39)
+cap1         35 on 13d straight   1 other  20 winners  14 avg -2.59 | normal -4.94 (9) expiry -1.78 (26)
+near_high   113 on 27d straight   8 other  61 winners  44 avg -1.19 | normal -2.68 (85) expiry +3.36 (28)
+prem60_8    139 on 19d straight  11 other  66 winners  62 avg +0.36 | normal -2.52 (35) expiry +1.33 (104)
+iv05        123 on 25d straight  14 other  64 winners  45 avg -2.59 | normal -2.58 (76) expiry -2.61 (47)
+run40       217 on 26d straight  19 other 110 winners  88 avg -1.51 | normal -2.00 (170) expiry +0.25 (47)
+panic2 range [-5.98  0.03] without its worst day -2.18 worst days {'sum': {'2026-11-23': -153.246, '2026-12-15': -89.977, '2026-11-20': -72.343}, 'size': {'2026-11-23': 16, '2026-12-15': 14, '2026-11-20': 6}}
+random same number as bad 0.00675
+random, same number on the same days: mean 0.1 as bad 0.0085
+adv worst day effect {'2026-11-23': -138.0, '2026-12-15': -61.0, '2026-12-01': -47.0, '2026-12-14': -31.0} exp split {'size': {False: 18, True: 45}, 'mean': {False: -4.52, True: -1.97}}
+2y rnd normal [-99,-2] 310 -0.14 | [-2,-1] 874 -0.54 | [-1,0] 2235 -0.95 | [0,1] 2195 -0.89 | [1,2] 782 +0.14 | [2,3] 209 -1.67 | [3,999] 93 -1.32
+2y rnd expiry [-99,-2] 561 -0.40 | [-2,-1] 316 -1.16 | [-1,0] 418 -0.07 | [0,1] 390 +1.25 | [1,2] 249 -2.04 | [2,3] 177 +1.86 | [3,999] 313 -2.76
+2y sq normal [-99,-2] 26 +5.88 | [-2,-1] 80 -2.18 | [-1,0] 157 -3.00 | [0,1] 181 -0.80 | [1,2] 95 -0.31 | [2,3] 27 -3.16 | [3,999] 23 -7.05
+2y sq expiry [-99,-2] 32 -2.71 | [-2,-1] 18 -6.16 | [-1,0] 26 +1.05 | [0,1] 27 +2.07 | [1,2] 21 +0.63 | [2,3] 6 -3.17 | [3,999] 66 -3.19
+2y rv normal [-99,-2] 39 +1.27 | [-2,-1] 92 -0.20 | [-1,0] 148 +0.86 | [0,1] 88 +0.93 | [1,2] 33 -2.13 | [2,3] 4 -13.51 | [3,999] 7 -11.98
+2y nb normal [-99,-2] 89 -1.81 | [-2,-1] 140 -1.23 | [-1,0] 283 +0.45 | [0,1] 196 -0.87 | [1,2] 111 +1.97 | [2,3] 45 -1.27 | [3,999] 55 -0.51
+2y ch normal [-99,-2] 234 -1.06 | [-2,-1] 201 -0.98 | [-1,0] 273 -0.43 | [0,1] 264 +0.42 | [1,2] 139 +0.80 | [2,3] 83 +1.06 | [3,999] 83 +0.73
+idea
+1 PANIC                       3
+2 PRICE CAP                   3
+3 LIMIT                       3
+4 PROOF                       3
+5 SQ-TRAP (new book alone)    3
+6 NB-TRAP (new book alone)    3
+7 NB-RETEST                   3
+8 ADV-LAG                     3
+Name: setting, dtype: int64 1644 9759
+              trades  lost  straight  gave_back  dear_lost  dear  losing_days  days  cap03  panic2
+book                                                                                              
+adv_expand       326   180        34         74         90   159           16    23     79      63
+ch_break          93    46         7         14         24    46           12    21     27      15
+ec_noise_brk      18    11         5          3          5     6            4     7      3       3
+itm_vw            21     9         1          4          5    12            2     3      6       8
+noise_brk         26    11         5          3          6    10            4    11      6       4
+rev_fbreak        27    16         6          4          1     1            9    18      1       4
+sq_expand         60    34         5         22          9    19           15    25     12      10
+summit_turn       19    12         2          5          4     8            3     4     12       6
+[waited 118 s, ran 13 s, 99 MB]

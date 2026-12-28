@@ -1,0 +1,37 @@
+rows 43396 distinct 27325
+apex_edge 30 n 76 cost 3.41 raw record 3.49 1 s later 3.25 off by >1.5: 7 table lower / higher 3 4 lost 36 36 day 7.69 7.97
+apex_edge 16 n 23 cost 1.28 raw record 1.11 1 s later 1.14 off by >1.5: 3 table lower / higher 0 3 lost 10 11 day 1.6 1.33
+spot_orb45 30 n 32 cost 1.86 raw record 2.04 1 s later 1.85 off by >1.5: 4 table lower / higher 3 1 lost 14 14 day 1.92 2.11
+spot_orb45 16 n 15 cost 7.21 raw record 7.15 1 s later 6.79 off by >1.5: 3 table lower / higher 1 2 lost 2 2 day 6.01 5.92
+c20_9y 30 n 156 cost 0.63 raw record 0.51 1 s later 0.71 off by >1.5: 19 table lower / higher 9 10 lost 89 88 day 8.06 7.61
+c20_9y 16 n 19 cost 6.55 raw record 5.98 1 s later 6.57 off by >1.5: 3 table lower / higher 0 3 lost 10 10 day 7.13 6.47
+all distinct: mean error -0.032 sd 0.77 >1.5 0.048 raw missing 0
+expiry / ordinary -0.052 -0.026
+error against each fact (mean table minus record):
+ z<-1.5 in +0.016 out -0.037 n 2232
+ dl>0 in -0.036 out -0.032 n 3814
+ over180>1.4 ord in -0.078 out -0.023 n 4483
+ over180>1.4 exp in -0.147 out -0.018 n 2929
+ avg10>20 exp in -0.182 out -0.023 n 1553
+ up300>30 exp in -0.177 out -0.026 n 1132
+ iv falling in -0.022 out -0.041 n 12715
+ iv_rise<-.06 in -0.037 out -0.031 n 6750
+ day book a cost costr cost1 slip_pct z dl avg10 div300
+279 2026-10-26 spot_orb45 3991 19.43 16.59 19.090000 0.14 1.92 NaN 8.560000 -0.68
+575 2026-10-30 spot_orb45 8001 36.01 38.01 36.009998 -0.06 0.26 NaN 10.110000 -0.11
+2322 2026-11-18 spot_orb45 12611 6.60 8.77 6.880000 0.13 1.62 NaN 11.100000 0.35
+2877 2026-11-18 apex_edge 20254 -4.40 -2.65 -4.400000 -0.44 -1.21 -1.13 -4.150000 0.19
+7675 2026-12-07 apex_edge 1505 19.78 17.40 19.180000 0.24 -1.11 3.15 -6.920000 0.01
+8087 2026-12-11 spot_orb45 12020 15.26 12.07 15.260000 0.15 0.47 NaN 22.740000 0.50
+9221 2026-12-17 spot_orb45 5691 6.86 9.63 7.070000 0.03 1.33 NaN 9.320000 0.09
+17356 2026-12-08 spot_orb45 4141 92.76 94.67 93.440002 -0.56 0.88 NaN 6.040000 -0.29
+18092 2026-12-08 apex_edge 16656 -17.86 -10.50 -19.790001 -0.15 -0.08 -3.66 12.610000 -1.98
+22747 2026-10-28 apex_edge 6428 -9.29 -10.93 -9.150000 0.66 0.53 -0.17 -1.370000 -0.03
+23055 2026-11-03 apex_edge 1691 -11.69 -13.22 -11.690000 0.61 -0.15 -0.25 23.719999 3.61
+29801 2026-12-15 apex_edge 1858 19.80 17.96 19.799999 -0.19 0.96 NaN 32.299999 1.39
+32084 2026-10-29 spot_orb45 3776 14.82 12.25 14.820000 0.06 0.98 1.13 3.750000 0.13
+32121 2026-10-29 apex_edge 7109 1.30 -0.69 1.300000 0.31 -1.46 1.58 -7.320000 -0.24
+36186 2026-11-23 apex_edge 1646 20.60 18.40 20.600000 1.21 0.04 NaN 65.360001 8.29
+36188 2026-11-23 apex_edge 3582 19.26 17.40 19.260000 -0.06 0.44 -10.07 4.850000 -4.60
+39129 2026-12-04 apex_edge 4008 -12.92 -9.70 -15.500000 -2.53 -2.40 0.65 4.490000 0.20
+[waited 0 s, ran 4 s, 131 MB]

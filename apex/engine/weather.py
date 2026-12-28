@@ -81,6 +81,7 @@ Not available from the recorded data (said plainly, not skipped quietly): nothin
 "vs normal" norms exist only once three earlier days are recorded (norm_days says how many).
 """
 from bisect import bisect_right, insort
+from math import isfinite
 
 import numpy as np
 
@@ -182,6 +183,8 @@ HW_LAG_S = 300.0            # breadth: the heavyweights' change over 5 minutes
 
 
 def _r(x, n=4):
+    if type(x) is float:
+        return round(x, n) if isfinite(x) else None
     return None if x is None or not np.isfinite(x) else round(float(x), n)
 
 
@@ -197,16 +200,27 @@ def er_window(ts, ps, t, window=3600, step=60, tol=TOL_S):
     """(ER, DIR) over the last `window` s on `step`-s marks: |m0 - mN| / sum |m(k-1) - mk|. (None, None) when any
     mark lacks a sample within tol, or the path is flat. R-002 uses window 3600, step 60, and blocks before 10:15."""
     n = int(window // step)
+    return _mark_er(_marks(ts, ps, t, n, step, tol), n)
+
+
+def _marks(ts, ps, t, n, step=60, tol=TOL_S):
+    """Consecutive valid marks, newest first. A hole ends every longer strict window."""
     marks = []
     for k in range(n + 1):
         v = value_at(ts, ps, t - k * step, tol)
         if v is None:
-            return None, None
+            break
         marks.append(v)
+    return marks
+
+
+def _mark_er(marks, n):
+    if len(marks) <= n:
+        return None, None
     path = sum(abs(marks[k - 1] - marks[k]) for k in range(1, n + 1))
     if path <= 0:
         return None, None
-    net = marks[0] - marks[-1]
+    net = marks[0] - marks[n]
     return abs(net) / path, (1 if net > 0 else -1 if net < 0 else 0)
 
 
@@ -240,12 +254,12 @@ def er_day(ts, ps, t, step=60, min_marks=15):
 
 def speed(ts, ps, t, minutes=15, tol=TOL_S):
     """Mean |1-min spot move| over the last `minutes` minutes (pts per minute); None if a mark is missing."""
-    marks = []
-    for k in range(minutes + 1):
-        v = value_at(ts, ps, t - 60 * k, tol)
-        if v is None:
-            return None
-        marks.append(v)
+    return _mark_speed(_marks(ts, ps, t, minutes, tol=tol), minutes)
+
+
+def _mark_speed(marks, minutes):
+    if len(marks) <= minutes:
+        return None
     return sum(abs(marks[k - 1] - marks[k]) for k in range(1, minutes + 1)) / minutes
 
 
@@ -281,6 +295,10 @@ def opening_range(ts, ps, t, minutes, open_s, late_s=600):
 def wmove(ts, arrs, w, t, lag, spot, mask=None, tol=TOL_S):
     """The heavyweights' weighted move over lag s in Nifty points: spot x sum(w_i/100 x return_i), over the
     stocks with a price at both ends (w = Nifty weight in %; mask picks a group)."""
+    return _weighted_move(_move_inputs(ts, arrs, w, t, lag, spot, tol), mask)
+
+
+def _move_inputs(ts, arrs, w, t, lag, spot, tol=TOL_S):
     if not ts or w is None or spot is None:
         return None
     i1, i0 = bisect_right(ts, t) - 1, bisect_right(ts, t - lag) - 1
@@ -288,12 +306,20 @@ def wmove(ts, arrs, w, t, lag, spot, mask=None, tol=TOL_S):
         return None
     with np.errstate(divide="ignore", invalid="ignore"):
         c = arrs[i1] / arrs[i0] - 1.0
-    ok = np.isfinite(c) & (np.asarray(w, float) > 0)
+    w = np.asarray(w, float)
+    return spot, w, c, np.isfinite(c) & (w > 0)
+
+
+def _weighted_move(inputs, mask=None):
+    if inputs is None:
+        return None
+    spot, w, c, ok = inputs
     if mask is not None:
+        ok = ok.copy()
         ok &= mask
     if not ok.any():
         return None
-    return float(spot * np.sum(np.asarray(w, float)[ok] / 100.0 * c[ok]))
+    return float(spot * np.sum(w[ok] / 100.0 * c[ok]))
 
 
 def breadth(ts, arrs, w, t, lag=HW_LAG_S, tol=TOL_S):
@@ -435,7 +461,7 @@ class Weather:
                 v = float(v)
             except (TypeError, ValueError):
                 continue
-            if not np.isfinite(v):
+            if not isfinite(v):
                 continue
             s = self.h.get(k)
             if s is None:
@@ -454,7 +480,9 @@ class Weather:
         if sec == self._base_s:
             return self._base
         t = float(now_s)
-        er60, dir60 = er_window(self.spot_t, self.spot_p, t)
+        # Reuse the same strict marks within this snapshot only. er_day bridges longer gaps.
+        marks = _marks(self.spot_t, self.spot_p, t, 60)
+        er60, dir60 = _mark_er(marks, 60)
         up, dn, n = breadth(self.hw_t, self.hw_a, self.hw_w, t)
         v_now = value_at(self.vix_t, self.vix_p, t, tol=1e9)
         v_15 = value_at(self.vix_t, self.vix_p, t - 900, tol=1e9)
@@ -463,7 +491,7 @@ class Weather:
         v_30 = value_at(self.vix_t, self.vix_p, t - 1800, tol=1e9)
         ts, ps = self.spot_t, self.spot_p
         sp = value_at(ts, ps, t)
-        er30, _d30 = er_window(ts, ps, t, window=1800)
+        er30, _d30 = _mark_er(marks, 30)
         i = bisect_right(ts, t) - 1
         w30 = window(ts, ps, t, 1800)
         hi30, lo30 = (max(w30), min(w30)) if w30 else (None, None)
@@ -492,27 +520,30 @@ class Weather:
                     if bn_now and value_at(self.bn_t, self.bn_p, t - lag) else None) for lag in (60, 300)}
         s60 = value_at(ts, ps, t - 60)
         hw = (self.hw_t, self.hw_a, self.hw_w)
+        move60 = _move_inputs(*hw, t, 60, sp)
+        rv5 = rv(ts, ps, t, 300)
         self._base_v2 = {
             "spot": sp, "first": ps[0] if ts and ts[0] <= t else None, "first_t": ts[0] if ts else None,
             "open_s": open_s, "er30": _r(er30),
             "new_highs": self.nh[i] if i >= 0 else None, "new_lows": self.nl[i] if i >= 0 else None,
             **{f"mv{lag}": _r(change(ts, ps, t, lag), 2) for lag in (5, 10, 30, 60, 120, 300)},
             "accel15": _r(c15 - c15b, 2) if c15 is not None and c15b is not None else None,
-            "hi30": hi30, "lo30": lo30, "rv1": _r(rv(ts, ps, t, 60), 2), "rv5": _r(rv(ts, ps, t, 300), 2),
+            "hi30": hi30, "lo30": lo30, "rv1": _r(rv(ts, ps, t, 60), 2), "rv5": _r(rv5, 2),
             "rv15": _r(rv(ts, ps, t, 900), 2),
             "or15": or15, "or30": or30,
-            **{f"wmove{lag}": _r(wmove(*hw, t, lag, sp), 2) for lag in (10, 30, 60)},
-            **{f"wmove60_{k}": (_r(wmove(*hw, t, 60, sp, mask=m), 2) if m is not None else None) for k, m in grp.items()},
+            **{f"wmove{lag}": _r(wmove(*hw, t, lag, sp), 2) for lag in (10, 30)},
+            "wmove60": _r(_weighted_move(move60), 2),
+            **{f"wmove60_{k}": (_r(_weighted_move(move60, m), 2) if m is not None else None) for k, m in grp.items()},
             "bn60": _r(bn[60], 3), "bn300": _r(bn[300], 3),
             "nifty60": _r(100 * (sp / s60 - 1), 3) if sp and s60 else None,
             "vix_chg5": _r(v_now - v_5, 2) if v_now and v_5 else None,
             "vix_chg30": _r(v_now - v_30, 2) if v_now and v_30 else None}
         self._base = {"er60": _r(er60), "dir60": dir60, "er_day": _r(er_day(self.spot_t, self.spot_p, t)),
-                      "speed15": _r(speed(self.spot_t, self.spot_p, t), 3),
+                      "speed15": _r(_mark_speed(marks, 15), 3),
                       "breadth_up": _r(up), "breadth_dn": _r(dn), "breadth_n": n,
                       "vix": _r(v_now, 2), "vix_chg_open": _r(v_now - v_open, 2) if v_now and v_open else None,
                       "vix_chg15": _r(v_now - v_15, 2) if v_now and v_15 else None,
-                      **self._base_v2, **self._base3(t, ts, ps, sp, open_s, er30, er60)}
+                      **self._base_v2, **self._base3(t, ts, ps, sp, open_s, er30, er60, marks, rv5)}
         self._base_s = sec
         return self._base
 
@@ -527,7 +558,7 @@ class Weather:
             self._orc[minutes] = (ts[0], open_s, ts[0] + 60 * minutes, r)
         return r
 
-    def _base3(self, t, ts, ps, sp, open_s, er30, er60):
+    def _base3(self, t, ts, ps, sp, open_s, er30, er60, marks, rv5):
         """v3 (8 Nov): the direction-free part of the rest of docs/27, every read by value_at / change (bisect on
         the arrival stamp), so nothing stamped after t is seen."""
         S = self._s
@@ -535,14 +566,8 @@ class Weather:
         now_ = lambda k, tol=TOL_S: value_at(*S(k), t, tol)                               # noqa: E731
         out = {}
         out["or45"] = self._orange(ts, ps, t, 45, open_s) if open_s else None
-        marks = []
-        hi_m = bisect_right(ts, t)
-        for k in range(61):
-            x = t - 60 * k
-            hi_m = bisect_right(ts, x, 0, hi_m)
-            marks.append(ps[hi_m - 1] if hi_m > 0 and x - ts[hi_m - 1] <= TOL_S else None)
         rev = None
-        if all(m is not None for m in marks):
+        if len(marks) == 61:
             sg = [1 if x > 0 else -1 for x in (marks[k - 1] - marks[k] for k in range(1, 61)) if x != 0]
             rev = sum(1 for k in range(1, len(sg)) if sg[k] != sg[k - 1])
         out["reversals60"] = rev
@@ -599,7 +624,6 @@ class Weather:
         mi = int((t - open_s) // 60) if open_s is not None else None
         norm = lambda name: (nm[name][mi] if nm and mi is not None and 0 <= mi < len(nm[name]) else None)   # noqa: E731
         out["norm_days"] = nm["n_days"] if nm else None
-        rv5 = rv(ts, ps, t, 300)
         for key, val, nmk in (("range_vs_norm", rng_now, "range"), ("rv5_vs_norm", rv5, "rv5"),
                               ("fut_vol_vs_norm", out["fut_vol60"], "fut_vol"), ("hw_vol_vs_norm", out["hw_vol60"], "hw_vol")):
             ref = norm(nmk)

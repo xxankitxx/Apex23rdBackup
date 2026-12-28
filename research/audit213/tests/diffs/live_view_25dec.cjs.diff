@@ -1,0 +1,25 @@
+--- before:research/ui30/break/mend_card2/copy2/tests/live_view_25dec.cjs
++++ now:tests/live_view_25dec.cjs
+@@ -186,4 +186,22 @@
+   assert.deepEqual([d.q.view().state,d.q.view().word],['old','']);                            // a figure over a minute old has no word
+ });
++test('Doc 197: reload in a flat feed gap restores only the displayed contract of the same day, mode, book, expiry and sales',()=>{
++  const session=memory(),q=page(memory(),false,session);
++  q.w.ApexEvidence.callTotal=(s,a)=>call(a.side==='CE'?15:40,false);
++  const at=(s)=>{const b=page(memory(),false,session);b.w.ApexInsights.update({...data(110),feed:'DOWN',...s});return b.view();};
++  q.w.ApexInsights.update(data(102));const x=q.view();assert.equal(x.side,'PE');
++  const y=at({});assert.deepEqual([y.side,y.strike,y.state,y.at,y.total],['PE',25000,'paused',102,40]);
++  for(const m of [{now:'2026-12-24 09:30:00'},{w0:'2026-12-31'},{champion:'another'},{trades:[{t_out:107}]},{pos}])
++    assert.deepEqual([at(m).total,at(m).strike],[null,m.pos?pos.strike:null]);
++  assert.equal(at({published_s:210}).total,null);
++});
++test('Doc 197: changing strikes with uninterrupted data is not a feed recovery',()=>{
++  const q=page(memory(),false);let k=5;
++  q.w.ApexEvidence.callTotal=(s,a)=>call(k*10,false,k);
++  const at=(t,atm)=>{q.w.ApexInsights.update({...data(t),atm});return q.view();};
++  const v=at(102,25000);assert.equal(v.total,50);
++  for(let t=103;t<=112;t++)assert.equal(at(t,25100).strike,25100);
++  k=4;const x=at(113,25000);assert.deepEqual([x.state,x.at,x.total],['live',113,40]);
++});
+ test('back from a gap: as many answers as before it, or five seconds, before a new total takes the place of the old one',()=>{
+   const q=page(memory(),false);let k=5,total=30;q.w.ApexEvidence.callTotal=()=>call(total,true,k);

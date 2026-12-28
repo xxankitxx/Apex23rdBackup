@@ -1,0 +1,125 @@
+signals 108 | baseline own exits 12 98 +283.0 561,303
+baseline recorded exits 10 98 +327.5 872,862
+
+dip below the trigger ask (best ask seen), winners / losers of buy-at-once: share that dipped 1,2,3,5 %
+30 s won 52 ['63%', '38%', '25%', '8%'] median dip 1.57
+30 s won 15+ 27 ['67%', '48%', '37%', '11%'] median dip 1.98
+30 s lost 46 ['65%', '43%', '30%', '13%'] median dip 1.74
+60 s won 52 ['75%', '50%', '38%', '13%'] median dip 2.07
+60 s won 15+ 27 ['81%', '59%', '56%', '22%'] median dip 3.39
+60 s lost 46 ['74%', '59%', '43%', '33%'] median dip 2.41
+180 s won 52 ['88%', '77%', '63%', '40%'] median dip 4.14
+180 s won 15+ 27 ['93%', '85%', '74%', '52%'] median dip 5.15
+180 s lost 46 ['87%', '76%', '70%', '52%'] median dip 5.53
+
+ask change from the buy moment, all baseline signals, mean / median %
+1 +0.15 +0.00
+5 +0.05 -0.03
+15 +0.30 +0.19
+30 +0.41 +0.09
+60 +0.49 +0.19
+180 +0.00 -0.21
+
+per book, signal by signal at 1 lakh each (sum of net %)
+buy at once | apex_edge n 69 +184.7 | spot_orb45 n 29 +109.9
+limit 1 % lower, 30 s, else skip | apex_edge n 50 +141.5 | spot_orb45 n 17 +165.1
+limit 1 % lower, 60 s, else skip | apex_edge n 56 +217.0 | spot_orb45 n 19 +116.0
+limit 1 % lower, 180 s, else skip | apex_edge n 61 +201.5 | spot_orb45 n 24 +128.5
+limit 2 % lower, 30 s, else skip | apex_edge n 36 +81.8 | spot_orb45 n 12 +125.9
+limit 2 % lower, 60 s, else skip | apex_edge n 43 +130.3 | spot_orb45 n 16 +138.1
+limit 2 % lower, 180 s, else skip | apex_edge n 54 +211.5 | spot_orb45 n 22 +125.6
+limit 3 % lower, 30 s, else skip | apex_edge n 25 +84.7 | spot_orb45 n 6 +22.4
+limit 3 % lower, 60 s, else skip | apex_edge n 33 +104.0 | spot_orb45 n 10 +68.6
+limit 3 % lower, 180 s, else skip | apex_edge n 46 +135.0 | spot_orb45 n 18 +166.5
+limit 5 % lower, 30 s, else skip | apex_edge n 10 +12.7 | spot_orb45 n 1 -5.3
+limit 5 % lower, 60 s, else skip | apex_edge n 20 +29.2 | spot_orb45 n 4 +4.5
+limit 5 % lower, 180 s, else skip | apex_edge n 33 +125.7 | spot_orb45 n 14 +149.0
+limit 1 % lower, 30 s, then buy anyway | apex_edge n 69 +115.2 | spot_orb45 n 29 +117.8
+limit 1 % lower, 60 s, then buy anyway | apex_edge n 68 +198.5 | spot_orb45 n 29 +113.6
+limit 1 % lower, 180 s, then buy anyway | apex_edge n 68 +172.2 | spot_orb45 n 27 +120.3
+limit 2 % lower, 30 s, then buy anyway | apex_edge n 69 +36.8 | spot_orb45 n 29 +120.4
+limit 2 % lower, 60 s, then buy anyway | apex_edge n 67 +121.2 | spot_orb45 n 29 +111.0
+limit 2 % lower, 180 s, then buy anyway | apex_edge n 66 +136.3 | spot_orb45 n 26 +126.0
+limit 3 % lower, 30 s, then buy anyway | apex_edge n 69 +51.2 | spot_orb45 n 29 +121.0
+limit 3 % lower, 60 s, then buy anyway | apex_edge n 67 +108.2 | spot_orb45 n 29 +112.2
+limit 3 % lower, 180 s, then buy anyway | apex_edge n 66 +128.7 | spot_orb45 n 26 +138.2
+limit 5 % lower, 30 s, then buy anyway | apex_edge n 69 +19.9 | spot_orb45 n 29 +104.3
+limit 5 % lower, 60 s, then buy anyway | apex_edge n 67 +99.6 | spot_orb45 n 29 +90.3
+limit 5 % lower, 180 s, then buy anyway | apex_edge n 66 +104.4 | spot_orb45 n 25 +125.4
+wait 5 s, then buy | apex_edge n 69 +183.1 | spot_orb45 n 29 +101.8
+wait 15 s, then buy | apex_edge n 69 +83.6 | spot_orb45 n 29 +87.1
+wait 30 s, then buy | apex_edge n 69 +22.9 | spot_orb45 n 29 +105.0
+rest at the bid, 30 s, else skip | apex_edge n 57 +116.4 | spot_orb45 n 24 +68.2
+rest at the bid, 60 s, else skip | apex_edge n 61 +162.1 | spot_orb45 n 26 +66.4
+rest at the bid, 180 s, else skip | apex_edge n 64 +167.9 | spot_orb45 n 27 +76.0
+rest at the bid, 30 s, then buy anyway | apex_edge n 69 +100.2 | spot_orb45 n 29 +99.7
+rest at the bid, 60 s, then buy anyway | apex_edge n 67 +172.4 | spot_orb45 n 29 +98.9
+rest at the bid, 180 s, then buy anyway | apex_edge n 67 +174.3 | spot_orb45 n 28 +103.9
+rest at the mid, 30 s, else skip | apex_edge n 59 +133.6 | spot_orb45 n 25 +76.5
+rest at the mid, 60 s, else skip | apex_edge n 63 +178.9 | spot_orb45 n 26 +64.2
+rest at the mid, 180 s, else skip | apex_edge n 66 +184.3 | spot_orb45 n 27 +73.7
+rest at the mid, 30 s, then buy anyway | apex_edge n 69 +100.1 | spot_orb45 n 29 +100.5
+rest at the mid, 60 s, then buy anyway | apex_edge n 67 +174.4 | spot_orb45 n 29 +96.8
+rest at the mid, 180 s, then buy anyway | apex_edge n 67 +174.0 | spot_orb45 n 28 +101.7
+
+bootstrap of whole days, 4000 draws: share in which the variant ends above buy at once; and without its own 2 best days (relative)
+limit 1 % lower, 30 s, else skip | x0.81 | 40% | without 2 best days x0.46
+limit 1 % lower, 60 s, else skip | x1.81 | 90% | without 2 best days x1.21
+limit 1 % lower, 180 s, else skip | x1.62 | 89% | without 2 best days x1.08
+limit 2 % lower, 30 s, else skip | x0.38 | 17% | without 2 best days x0.20
+limit 2 % lower, 60 s, else skip | x0.58 | 29% | without 2 best days x0.29
+limit 2 % lower, 180 s, else skip | x0.85 | 44% | without 2 best days x0.56
+limit 3 % lower, 30 s, else skip | x0.20 | 11% | without 2 best days x0.10
+limit 3 % lower, 60 s, else skip | x0.34 | 23% | without 2 best days x0.16
+limit 3 % lower, 180 s, else skip | x0.78 | 42% | without 2 best days x0.37
+limit 5 % lower, 30 s, else skip | x0.17 | 9% | without 2 best days x0.09
+limit 5 % lower, 60 s, else skip | x0.14 | 8% | without 2 best days x0.06
+limit 5 % lower, 180 s, else skip | x0.87 | 45% | without 2 best days x0.39
+limit 1 % lower, 30 s, then buy anyway | x0.64 | 10% | without 2 best days x0.54
+limit 1 % lower, 60 s, then buy anyway | x1.20 | 76% | without 2 best days x0.91
+limit 1 % lower, 180 s, then buy anyway | x0.98 | 49% | without 2 best days x0.74
+limit 2 % lower, 30 s, then buy anyway | x0.28 | 1% | without 2 best days x0.23
+limit 2 % lower, 60 s, then buy anyway | x0.29 | 4% | without 2 best days x0.22
+limit 2 % lower, 180 s, then buy anyway | x0.38 | 10% | without 2 best days x0.29
+limit 3 % lower, 30 s, then buy anyway | x0.32 | 3% | without 2 best days x0.24
+limit 3 % lower, 60 s, then buy anyway | x0.43 | 7% | without 2 best days x0.32
+limit 3 % lower, 180 s, then buy anyway | x0.72 | 27% | without 2 best days x0.53
+limit 5 % lower, 30 s, then buy anyway | x0.21 | 1% | without 2 best days x0.16
+limit 5 % lower, 60 s, then buy anyway | x0.30 | 6% | without 2 best days x0.19
+limit 5 % lower, 180 s, then buy anyway | x0.72 | 34% | without 2 best days x0.43
+wait 5 s, then buy | x0.91 | 36% | without 2 best days x0.75
+wait 15 s, then buy | x0.34 | 2% | without 2 best days x0.26
+wait 30 s, then buy | x0.21 | 1% | without 2 best days x0.16
+rest at the bid, 30 s, else skip | x0.42 | 7% | without 2 best days x0.30
+rest at the bid, 60 s, else skip | x0.58 | 17% | without 2 best days x0.43
+rest at the bid, 180 s, else skip | x0.67 | 22% | without 2 best days x0.52
+rest at the bid, 30 s, then buy anyway | x0.46 | 8% | without 2 best days x0.35
+rest at the bid, 60 s, then buy anyway | x0.82 | 30% | without 2 best days x0.64
+rest at the bid, 180 s, then buy anyway | x0.88 | 38% | without 2 best days x0.69
+rest at the mid, 30 s, else skip | x0.50 | 10% | without 2 best days x0.36
+rest at the mid, 60 s, else skip | x0.63 | 17% | without 2 best days x0.47
+rest at the mid, 180 s, else skip | x0.72 | 23% | without 2 best days x0.59
+rest at the mid, 30 s, then buy anyway | x0.44 | 7% | without 2 best days x0.34
+rest at the mid, 60 s, then buy anyway | x0.78 | 26% | without 2 best days x0.63
+rest at the mid, 180 s, then buy anyway | x0.84 | 32% | without 2 best days x0.68
+best of the variants when none has any real effect (days resampled, means removed): median x3.05, 90th pct x9.85; best seen x1.81, chance of that or better 81 %
+
+random skipping: buy-at-once with the same number of signals dropped at random, 200 runs
+limit 1 % lower, 30 s, else skip: filled 73/108 ends 457,246 losing 9; random middle 316,676 losing 11; beats 71% of random
+limit 1 % lower, 60 s, else skip: filled 83/108 ends 1,017,866 losing 9; random middle 352,739 losing 11; beats 98% of random
+limit 1 % lower, 180 s, else skip: filled 94/108 ends 907,529 losing 10; random middle 409,842 losing 12; beats 90% of random
+limit 2 % lower, 30 s, else skip: filled 53/108 ends 216,086 losing 10; random middle 220,458 losing 10; beats 48% of random
+limit 2 % lower, 60 s, else skip: filled 65/108 ends 326,251 losing 10; random middle 216,767 losing 11; beats 66% of random
+limit 2 % lower, 180 s, else skip: filled 84/108 ends 479,702 losing 11; random middle 384,415 losing 11; beats 64% of random
+limit 3 % lower, 30 s, else skip: filled 34/108 ends 111,982 losing 9; random middle 155,437 losing 9; beats 34% of random
+limit 3 % lower, 60 s, else skip: filled 49/108 ends 191,301 losing 8; random middle 215,582 losing 10; beats 46% of random
+limit 3 % lower, 180 s, else skip: filled 71/108 ends 438,091 losing 9; random middle 257,199 losing 11; beats 77% of random
+limit 5 % lower, 30 s, else skip: filled 11/108 ends 97,929 losing 4; random middle 112,834 losing 4; beats 40% of random
+limit 5 % lower, 60 s, else skip: filled 29/108 ends 78,405 losing 10; random middle 145,680 losing 8; beats 18% of random
+limit 5 % lower, 180 s, else skip: filled 54/108 ends 488,353 losing 9; random middle 206,950 losing 11; beats 86% of random
+rest at the bid, 30 s, else skip: filled 91/108 ends 233,202 losing 12; random middle 431,977 losing 11; beats 16% of random
+rest at the bid, 60 s, else skip: filled 97/108 ends 326,173 losing 12; random middle 461,964 losing 12; beats 24% of random
+rest at the bid, 180 s, else skip: filled 101/108 ends 373,286 losing 12; random middle 503,324 losing 12; beats 23% of random
+rest at the mid, 30 s, else skip: filled 94/108 ends 282,483 losing 11; random middle 457,545 losing 12; beats 20% of random
+rest at the mid, 60 s, else skip: filled 99/108 ends 353,162 losing 11; random middle 481,124 losing 12; beats 18% of random
+rest at the mid, 180 s, else skip: filled 103/108 ends 402,586 losing 11; random middle 523,533 losing 12; beats 22% of random

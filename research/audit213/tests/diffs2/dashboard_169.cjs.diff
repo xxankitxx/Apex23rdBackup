@@ -1,0 +1,32 @@
+--- before:research/ui30/break/K2/root/tests/dashboard_169.cjs
++++ now:tests/dashboard_169.cjs
+@@ -32,2 +32,3 @@
+   const w={evidenceObserver:isObserver},factor={quality:1,value:85,detail:'known input',pending:false};
++  new Function('window',source('insight-extremes.js'))(w);
+   w.ApexStocks=()=>factor;
+@@ -173,3 +174,3 @@
+   w.ApexPeers.show(s);assert.equal(peer.dataset.state,'complete');
+-  for(const label of ['1','In favour · 1','Against · 1','Neutral · 2','pending','4/4'])assert(peer.innerHTML.includes(label));
++  for(const label of ['1','In favour · 1','Against · 1','Neutral · 2','pending','4 of 4 other books read'])assert(peer.innerHTML.includes(label));
+   assert(!peer.innerHTML.includes('trial_summit'));
+@@ -183,6 +184,6 @@
+   show({expected:undefined});
+-  assert.equal(peer.dataset.state,'complete');assert.match(peer.innerHTML,/4\/4 matched to roster/);
++  assert.equal(peer.dataset.state,'complete');assert.match(peer.innerHTML,/4 of 4 other books read · list not confirmed/);
+   assert(!peer.innerHTML.includes('trial_summit'));
+   show({expected:undefined,rows:a.rows.slice(1)});
+-  assert.match(peer.innerHTML,/3\/4 matched to roster.*Unavailable · 1.*Opening range/);
++  assert.match(peer.innerHTML,/3 of 4 other books read · list not confirmed.*Unavailable · 1.*Opening range/);
+   show({expected:undefined},{members:undefined});
+@@ -190,3 +191,3 @@
+   show({expected:expected.slice(1)});
+-  assert.match(peer.innerHTML,/3\/4 verified.*Unavailable · 1.*Opening range/);
++  assert.match(peer.innerHTML,/3 of 4 other books read.*Unavailable · 1.*Opening range/);
+   for(const change of [{instance:'trial_entry'},{pending:true},{strike:25050.5}]){
+@@ -206,4 +207,4 @@
+   w.ApexPeers.show({...s,pos:{...pos,t_in:103}});assert.equal(peer.dataset.state,'unavailable');
+-  w.ApexPeers.show({...s,pos:null});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Conductor books · no trade on</span>');   // docs/194 rows 35, 105, 177: one line, not an empty place
+-  w.ApexPeers.show({...s,champion:'trial_entry'});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Conductor books · not compared now</span>');
++  w.ApexPeers.show({...s,pos:null});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Live books · no trade on</span>');   // docs/194 rows 35, 105, 177: one line, not an empty place
++  w.ApexPeers.show({...s,champion:'trial_entry'});assert.equal(peer.dataset.state,'inactive');assert.equal(peer.innerHTML,'<span>Live books · not compared now</span>');
+ });

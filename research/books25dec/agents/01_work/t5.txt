@@ -1,0 +1,27 @@
+apex_edge 99 ask signal->fill mean -0.23 med +0.00 dearer>0.5%: 8 cheaper: 30 | book price v ask -0.19 | booked under the bid 31 under every bid +-1s 18 | delay<=3 93 net real +2.91 booked +3.01 | delay>2: n 16 moved -0.25
+edge_bracket_only 247 ask signal->fill mean -0.23 med +0.00 dearer>0.5%: 31 cheaper: 66 | book price v ask -0.16 | booked under the bid 70 under every bid +-1s 36 | delay<=3 221 net real +0.87 booked +0.96 | delay>2: n 54 moved -0.23
+spot_pb45 150 ask signal->fill mean -0.28 med +0.00 dearer>0.5%: 13 cheaper: 37 | book price v ask -0.15 | booked under the bid 44 under every bid +-1s 23 | delay<=3 146 net real -2.11 booked -2.10 | delay>2: n 16 moved -0.15
+t28_gap 224 ask signal->fill mean -0.31 med +0.00 dearer>0.5%: 29 cheaper: 72 | book price v ask -0.13 | booked under the bid 53 under every bid +-1s 29 | delay<=3 193 net real -0.08 booked -0.14 | delay>2: n 63 moved -0.26
+          book         day      n        tm  rr        K       e    trig  delay  late          aT          aF          a2          bF  moved  flat  under_bid  under_bid2   real    net
+450  apex_edge  2026-12-08  32083  09:32:05  CE  25850.0  126.35  125.65   1.18   NaN  125.599998  126.550003  127.150002  126.199997   0.76 -0.16      False       False  20.72  20.82
+331  apex_edge  2026-11-26  21195  13:19:19  PE  25950.0  217.60  216.10   4.75  True  215.649994  217.350006  216.149994  216.850006   0.79  0.12      False       False  10.35  10.43
+642  apex_edge  2026-12-22  46624  10:50:36  CE  25400.0   75.35   74.65   0.81   NaN   74.750000   75.400002   75.250000   75.199997   0.87 -0.07      False       False -10.11 -10.13
+127  apex_edge  2026-11-06   4978  14:09:00  CE  24750.0  184.65  185.45   1.41   NaN  184.050003  185.750000  187.050003  185.149994   0.92 -0.59       True       False  19.94  20.45
+696  apex_edge  2026-12-23  49086  09:33:48  CE  25400.0  173.45  170.90   2.00   NaN  171.550003  173.449997  173.649994  173.100006   1.11  0.00      False       False  19.85  19.70
+453  apex_edge  2026-12-08  32086  13:37:36  PE  26050.0   68.40   68.75   1.30   NaN   68.650002   72.599998   70.750000   72.349998   5.75 -5.79       True        True -17.86 -12.64
+          book         day      n        tm  rr        K       e    trig  delay  late          aT          aF          a2          bF  moved  flat  under_bid  under_bid2   real    net
+230  apex_edge  2026-11-18  11948  09:58:04  PE  25350.0  202.45  203.30   4.10  True  203.300003  203.600006  203.699997  203.149994   0.15 -0.56       True        True   7.34   8.18
+232  apex_edge  2026-11-18  11950  14:37:34  CE  25200.0  192.55  192.40   3.81  True  192.899994  192.449997  192.300003  191.899994  -0.23  0.05      False       False  -4.40  -2.98
+331  apex_edge  2026-11-26  21195  13:19:19  PE  25950.0  217.60  216.10   4.75  True  215.649994  217.350006  216.149994  216.850006   0.79  0.12      False       False  10.35  10.43
+348  apex_edge  2026-11-27  22720  12:05:55  CE  25650.0  178.45  181.30   3.36  True  179.000000  178.449997  179.949997  178.050003  -0.31  0.00      False       False  -0.19  -0.40
+350  apex_edge  2026-11-27  22722  13:49:51  CE  25600.0  176.00  179.05   3.59  True  177.050003  176.399994  175.699997  176.000000  -0.37 -0.23      False       False  10.36  10.54
+513  apex_edge  2026-12-11  36481  14:30:37  CE  25900.0  153.85  154.55   4.00  True  154.850006  153.899994  153.350006  153.550003  -0.61 -0.03      False       False   6.82   6.06
+          book         day      n        tm  rr        K       e    trig  delay late          aT          aF          a2          bF  moved  flat  under_bid  under_bid2   real    net
+453  apex_edge  2026-12-08  32086  13:37:36  PE  26050.0   68.40   68.75   1.30  NaN   68.650002   72.599998   70.750000   72.349998   5.75 -5.79       True        True -17.86 -12.64
+347  apex_edge  2026-11-27  22719  11:38:55  PE  25750.0  182.80  186.60   1.77  NaN  186.500000  184.350006  184.699997  183.899994  -1.15 -0.84       True        True -11.15  -9.92
+643  apex_edge  2026-12-22  46625  14:19:31  PE  25400.0   41.55   41.75   0.79  NaN   41.900002   41.900002   42.849998   41.799999   0.00 -0.84       True        True  17.84  18.98
+81   apex_edge  2026-11-03   3567  09:28:11  CE  23500.0  137.65  140.35   0.40  NaN  141.199997  138.750000  138.250000  138.399994  -1.74 -0.79       True        True -11.69 -11.08
+252  apex_edge  2026-11-20  14450  09:26:19  CE  25350.0  157.15  159.70   2.26  NaN  160.199997  158.399994  159.399994  158.000000  -1.12 -0.79       True        True  18.55  19.31
+547  apex_edge  2026-12-15  39199  09:27:10  PE  26050.0  128.80  126.60   1.35  NaN  129.699997  129.699997  130.449997  129.399994   0.00 -0.69       True        True -11.52 -10.22
+548  apex_edge  2026-12-15  39200  09:30:58  PE  26050.0  132.70  133.85   1.54  NaN  133.649994  133.600006  133.149994  133.250000  -0.04 -0.67       True        True  19.80  20.40
+48   apex_edge  2026-10-30   2602  09:57:12  CE  22900.0  170.40  171.45   0.80  NaN  171.500000  171.500000  170.899994  171.050003   0.00 -0.64       True        True -10.94 -10.54

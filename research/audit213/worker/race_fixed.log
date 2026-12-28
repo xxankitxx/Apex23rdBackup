@@ -1,0 +1,4 @@
+worker pid 13124 ring wnsm_46aa670e
+SHADOW 24 tracking 24 paper pairs. Session 93ca4d91. http://127.0.0.1:9488/shadow-24
+race {'worker_first_heartbeat_s': 15.7, 'engine_stopped_comparing_at_s': None, 'fault': 0, 'error': None, 'frames_sent': 41, 'consumed': 41, 'engine_log': [], 'worker_exit': None}
+close {'wall_s': 0.09, 'returncode': 0, 'ring_released': True, 'report': 'NameError("name \'report_now\' is not defined")'}

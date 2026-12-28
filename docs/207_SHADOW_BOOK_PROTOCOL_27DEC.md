@@ -1,0 +1,28 @@
+# 207 · What can be improved inside each book
+
+27 December 2026 IST. Added while the Doc 205 full-engine comparison was running, after viewing preliminary results for the pair and Summit. The tests below were specified before computing their individual book results. The wider sample has been examined in previous research, so the later dates are a chronological check, not untouched data.
+
+**Scope.** Doc 205 tests five changes around the two-source pair. Its original 171 engine books are controls. The additional investigation uses the fresh native orders from those same dates. It reprices each book independently. Source books normally record gross last-trade results. Conductor accounts normally use depth or the best quote and charge fees. Those native results remain separate from the recalculation. Production and the ongoing replay stay unchanged.
+
+**Information available to the tests.** Use the recorded trigger, contract and trigger-time regime. Preserve calls and puts with their own quotes. Rebuild market observations at their original 100 ms times. Respect recorded part order, instrument resets and the native tape cutoffs. The execution clock uses the book’s actual order timestamps. Exclude unreliable dates for that book rather than recording zero on unpriced orders. Report sweeps and optimistic best-quote fallbacks separately. Include the 19 October defect only in raw diagnostic tables.
+
+**Six independent modifications.** The exact definitions are frozen in [shadow_policies.py](../research/audits/doc205/shadow_policies.py).
+
+1. Skip buying against an explicitly opposite DIRECTIONAL or BREAKOUT regime.
+2. Skip a favorable first 30-second futures move when it has fully retraced by the trigger at 60 seconds.
+3. Skip when both halves favor the trade in futures but neither the option bid nor its ask is higher after the minute.
+4. Skip an option whose quoted spread already costs at least 1% of its offer.
+5. After initial weakness in both futures and bid, require a futures turn and recovery of the preceding offer.
+6. Test a sale after two deteriorating net liquidation readings with adverse futures. Check 30 and 60 seconds, 90 and 120, 270 and 300, 540 and 600. Protect any previously observed profitable full-size sale. Require new quote and depth after the decision, sufficient bid quantity within five seconds, and execution before the native exit decision. A pending native exit always takes priority. In the absence of that evidence, keep the original exit.
+
+Each test starts afresh at ₹100,000 for each date. Buy all affordable 65-unit lots after buy charges, recomputing every later purchase from remaining cash. No new clock ban, sizing rule, source substitution or capital sharing. Measure wins, losses, fees, trades, red days, at least 20% net premium winners and the amount helped or hurt. Include an extra 25 bp each way at the original quantities as a sensitivity. Neither an earlier exit nor a skipped trade creates an invented replacement. Later native orders remain fixed. This is a controlled test of the recorded opportunities, not a fresh engine run for each of the six rules. The latter is needed before a deployment conclusion, especially when earlier decisions affect rests, new entries, simultaneous signals or crowd forecasts.
+
+**Selection.** Use the first 22 non-defect dates, in tape-date order, to nominate at most one change per book. A nomination must change at least three dates, improve net and the extra-cost result, reduce losing trades, add no red days and retain the count of 20% winners on those dates. Choose the highest rupee gain, then the label in lexical order on a tie. Evaluate it unchanged on the remaining 23 dates. Show all candidates including negative results. Call it a repeated improvement only if the same requirements hold on later dates, the later gain remains positive without its best date and it improves on the stricter later recordings. Show the number of comparable days. If fewer than half the dates in either period can be priced, leave the book unclassified. These are descriptive screens. Many books share signals and many comparisons are made. No statistical guarantee follows.
+
+**Reasons and limits.** Link each book to its actual logic and a concrete next experiment. Keep a tested rule separate from a code-review hypothesis. A book with no priced opportunities has no measured improvement. A gross winner with no executable bid is unresolved. If the new calculation differs from the native account, report how many orders match and keep the comparison anchored to its own consistently repriced baseline.
+
+### Separate test added after inspecting 31 dates
+
+The differences between Leader and Pullback during COMPRESSION suggested an additional [past-performance check](../research/audits/doc205/shadow_context.py). It has no part in the six-way nomination. Track each book, source and trigger regime separately. Average that day's baseline net returns on premium, limiting each return to ±20% only in this historical score. Give each prior date one vote. Never cap the actual trade result or change exposure.
+
+When there are at least four such earlier dates, at least three quarters lost, and the sum remains negative after dropping the worst, require a favorable 30-second futures move and a current premium bid above the 30-second-old offer. Keep the original decision when either reading is unavailable. Update history only after evaluating the entire date, using original outcomes regardless of whether the candidate took the order. Leave 19 October out of the history. The stricter subset restricts evaluation dates, not prior history. This design was informed by this sample, so even a positive chronological result would be exploratory.

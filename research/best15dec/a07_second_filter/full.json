@@ -1,0 +1,1360 @@
+{
+ "account": [
+  {
+   "name": "today's four",
+   "lost": 115,
+   "trades": 257,
+   "all36_rs": 339132844,
+   "live10": "31/65 Rs 283,326",
+   "first18": "62/127 Rs 2,588,253",
+   "last18": "53/130 Rs 12,813,991",
+   "no_big_days": "111/236 Rs 6,162,329",
+   "real_costs_rs": 14299346,
+   "deepest_fall_pct": -66.5,
+   "days_vs_four_better_worse_same": [
+    0,
+    0,
+    36
+   ],
+   "days_vs_bg_better_worse_same": [
+    4,
+    13,
+    19
+   ],
+   "all_refused_losers_small_big": [
+    0,
+    0,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    0,
+    0,
+    0
+   ],
+   "second_filter_refused": []
+  },
+  {
+   "name": "B + G",
+   "lost": 94,
+   "trades": 233,
+   "all36_rs": 3869237074,
+   "live10": "23/56 Rs 647,404",
+   "first18": "52/117 Rs 9,314,389",
+   "last18": "42/116 Rs 40,451,558",
+   "no_big_days": "90/212 Rs 73,580,577",
+   "real_costs_rs": 22294437,
+   "deepest_fall_pct": -59.5,
+   "days_vs_four_better_worse_same": [
+    13,
+    4,
+    19
+   ],
+   "days_vs_bg_better_worse_same": [
+    0,
+    0,
+    36
+   ],
+   "all_refused_losers_small_big": [
+    27,
+    8,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    0,
+    0,
+    0
+   ],
+   "second_filter_refused": []
+  },
+  {
+   "name": "BG_plus_Opening_range_iv_push_pct_10_under_-0.3715",
+   "lost": 91,
+   "trades": 230,
+   "all36_rs": 6391284654,
+   "live10": "21/53 Rs 854,540",
+   "first18": "51/117 Rs 11,702,138",
+   "last18": "40/113 Rs 53,184,886",
+   "no_big_days": "87/209 Rs 137,536,196",
+   "real_costs_rs": 23304708,
+   "deepest_fall_pct": -62.9,
+   "days_vs_four_better_worse_same": [
+    15,
+    5,
+    16
+   ],
+   "days_vs_bg_better_worse_same": [
+    4,
+    2,
+    30
+   ],
+   "all_refused_losers_small_big": [
+    32,
+    10,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    4,
+    2,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-27",
+     "10:00",
+     "spot_orb45",
+     19.5
+    ],
+    [
+     "2026-10-30",
+     "10:16",
+     "spot_orb45",
+     -20.3
+    ],
+    [
+     "2026-11-16",
+     "10:46",
+     "spot_orb45",
+     -20.1
+    ],
+    [
+     "2026-12-01",
+     "10:01",
+     "spot_orb45",
+     -20.2
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ]
+   ],
+   "how": "cut chosen on first 18"
+  },
+  {
+   "name": "BG_plus_Opening_range_iv_push_pct_10_under_-0.2837",
+   "lost": 90,
+   "trades": 229,
+   "all36_rs": 7168658053,
+   "live10": "20/52 Rs 955,998",
+   "first18": "51/117 Rs 11,702,138",
+   "last18": "39/112 Rs 59,651,899",
+   "no_big_days": "86/208 Rs 154,271,821",
+   "real_costs_rs": 23599217,
+   "deepest_fall_pct": -62.9,
+   "days_vs_four_better_worse_same": [
+    16,
+    5,
+    15
+   ],
+   "days_vs_bg_better_worse_same": [
+    5,
+    2,
+    29
+   ],
+   "all_refused_losers_small_big": [
+    33,
+    10,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    5,
+    2,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-27",
+     "10:00",
+     "spot_orb45",
+     19.5
+    ],
+    [
+     "2026-10-30",
+     "10:16",
+     "spot_orb45",
+     -20.3
+    ],
+    [
+     "2026-11-16",
+     "10:46",
+     "spot_orb45",
+     -20.1
+    ],
+    [
+     "2026-12-01",
+     "10:01",
+     "spot_orb45",
+     -20.2
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-07",
+     "10:16",
+     "spot_orb45",
+     -10.8
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ]
+   ],
+   "how": "cut chosen on last 18"
+  },
+  {
+   "name": "BG_plus_Opening_range_iv_push_pct_10_under_-0.6",
+   "lost": 92,
+   "trades": 232,
+   "all36_rs": 5792899839,
+   "live10": "22/55 Rs 870,364",
+   "first18": "51/117 Rs 10,445,886",
+   "last18": "41/115 Rs 53,995,807",
+   "no_big_days": "88/211 Rs 125,454,415",
+   "real_costs_rs": 23102511,
+   "deepest_fall_pct": -59.5,
+   "days_vs_four_better_worse_same": [
+    14,
+    5,
+    17
+   ],
+   "days_vs_bg_better_worse_same": [
+    2,
+    1,
+    33
+   ],
+   "all_refused_losers_small_big": [
+    30,
+    9,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    2,
+    1,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-27",
+     "10:00",
+     "spot_orb45",
+     19.5
+    ],
+    [
+     "2026-11-16",
+     "10:46",
+     "spot_orb45",
+     -20.1
+    ],
+    [
+     "2026-12-01",
+     "10:01",
+     "spot_orb45",
+     -20.2
+    ]
+   ],
+   "how": "neighbour"
+  },
+  {
+   "name": "BG_plus_Opening_range_iv_push_pct_10_under_-0.15",
+   "lost": 90,
+   "trades": 227,
+   "all36_rs": 6191607276,
+   "live10": "20/52 Rs 955,998",
+   "first18": "51/115 Rs 10,409,720",
+   "last18": "39/112 Rs 57,925,707",
+   "no_big_days": "86/206 Rs 132,915,281",
+   "real_costs_rs": 23329761,
+   "deepest_fall_pct": -62.9,
+   "days_vs_four_better_worse_same": [
+    15,
+    6,
+    15
+   ],
+   "days_vs_bg_better_worse_same": [
+    6,
+    5,
+    25
+   ],
+   "all_refused_losers_small_big": [
+    34,
+    12,
+    2
+   ],
+   "second_filter_refused_losers_small_big": [
+    5,
+    4,
+    2
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-22",
+     "10:17",
+     "spot_orb45",
+     19.2
+    ],
+    [
+     "2026-10-27",
+     "10:00",
+     "spot_orb45",
+     19.5
+    ],
+    [
+     "2026-10-30",
+     "10:16",
+     "spot_orb45",
+     -20.3
+    ],
+    [
+     "2026-11-05",
+     "12:36",
+     "spot_orb45",
+     21.0
+    ],
+    [
+     "2026-11-09",
+     "10:40",
+     "spot_orb45",
+     5.8
+    ],
+    [
+     "2026-11-16",
+     "10:46",
+     "spot_orb45",
+     -20.1
+    ],
+    [
+     "2026-11-20",
+     "10:37",
+     "spot_orb45",
+     23.9
+    ],
+    [
+     "2026-12-01",
+     "10:01",
+     "spot_orb45",
+     -20.2
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-07",
+     "10:16",
+     "spot_orb45",
+     -10.8
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ]
+   ],
+   "how": "neighbour"
+  },
+  {
+   "name": "BG_plus_Opening_range_iv_push_pct_10_under_0",
+   "lost": 90,
+   "trades": 224,
+   "all36_rs": 5303802788,
+   "live10": "20/52 Rs 955,998",
+   "first18": "49/112 Rs 13,083,839",
+   "last18": "41/112 Rs 39,771,694",
+   "no_big_days": "86/203 Rs 113,870,222",
+   "real_costs_rs": 22924204,
+   "deepest_fall_pct": -62.9,
+   "days_vs_four_better_worse_same": [
+    15,
+    6,
+    15
+   ],
+   "days_vs_bg_better_worse_same": [
+    8,
+    6,
+    22
+   ],
+   "all_refused_losers_small_big": [
+    37,
+    14,
+    3
+   ],
+   "second_filter_refused_losers_small_big": [
+    6,
+    6,
+    2
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-21",
+     "10:04",
+     "spot_orb45",
+     9.8
+    ],
+    [
+     "2026-10-22",
+     "10:17",
+     "spot_orb45",
+     19.2
+    ],
+    [
+     "2026-10-27",
+     "10:00",
+     "spot_orb45",
+     19.5
+    ],
+    [
+     "2026-10-30",
+     "10:16",
+     "spot_orb45",
+     -20.3
+    ],
+    [
+     "2026-11-05",
+     "12:36",
+     "spot_orb45",
+     21.0
+    ],
+    [
+     "2026-11-09",
+     "10:40",
+     "spot_orb45",
+     5.8
+    ],
+    [
+     "2026-11-13",
+     "14:03",
+     "spot_orb45",
+     -20.5
+    ],
+    [
+     "2026-11-16",
+     "10:46",
+     "spot_orb45",
+     -20.1
+    ],
+    [
+     "2026-11-18",
+     "12:30",
+     "spot_orb45",
+     8.4
+    ],
+    [
+     "2026-11-20",
+     "10:37",
+     "spot_orb45",
+     23.9
+    ],
+    [
+     "2026-12-01",
+     "10:01",
+     "spot_orb45",
+     -20.2
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-07",
+     "10:16",
+     "spot_orb45",
+     -10.8
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ]
+   ],
+   "how": "neighbour"
+  },
+  {
+   "name": "BG_plus_every_book_fut_way_300_over_54.86",
+   "lost": 90,
+   "trades": 228,
+   "all36_rs": 4517902451,
+   "live10": "22/54 Rs 640,550",
+   "first18": "50/115 Rs 9,927,571",
+   "last18": "40/113 Rs 44,291,459",
+   "no_big_days": "86/207 Rs 85,109,159",
+   "real_costs_rs": 22720643,
+   "deepest_fall_pct": -62.9,
+   "days_vs_four_better_worse_same": [
+    14,
+    5,
+    17
+   ],
+   "days_vs_bg_better_worse_same": [
+    5,
+    2,
+    29
+   ],
+   "all_refused_losers_small_big": [
+    32,
+    10,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    6,
+    1,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     -9.9
+    ],
+    [
+     "2026-11-04",
+     "09:21",
+     "noise_brk",
+     -0.1
+    ],
+    [
+     "2026-11-09",
+     "09:26",
+     "ts_c20_9y",
+     -12.5
+    ],
+    [
+     "2026-11-11",
+     "14:00",
+     "ts_c20_9y",
+     -9.0
+    ],
+    [
+     "2026-11-26",
+     "09:51",
+     "apex_edge",
+     -10.1
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ]
+   ],
+   "how": "cut chosen on first 18"
+  },
+  {
+   "name": "BG_plus_every_book_fut_way_300_over_42.67",
+   "lost": 85,
+   "trades": 215,
+   "all36_rs": 4016813947,
+   "live10": "21/50 Rs 640,797",
+   "first18": "47/106 Rs 7,143,776",
+   "last18": "38/109 Rs 54,761,406",
+   "no_big_days": "81/194 Rs 76,795,454",
+   "real_costs_rs": 22749543,
+   "deepest_fall_pct": -61.8,
+   "days_vs_four_better_worse_same": [
+    16,
+    6,
+    14
+   ],
+   "days_vs_bg_better_worse_same": [
+    8,
+    6,
+    22
+   ],
+   "all_refused_losers_small_big": [
+    39,
+    20,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    12,
+    10,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "09:41",
+     "ts_c20_9y",
+     3.6
+    ],
+    [
+     "2026-10-26",
+     "09:29",
+     "apex_edge",
+     -9.4
+    ],
+    [
+     "2026-11-02",
+     "13:20",
+     "apex_edge",
+     19.7
+    ],
+    [
+     "2026-11-02",
+     "13:20",
+     "ts_c20_9y",
+     16.9
+    ],
+    [
+     "2026-11-04",
+     "09:21",
+     "noise_brk",
+     -0.1
+    ],
+    [
+     "2026-11-04",
+     "10:50",
+     "apex_edge",
+     19.2
+    ],
+    [
+     "2026-11-06",
+     "09:52",
+     "noise_brk",
+     -9.8
+    ],
+    [
+     "2026-11-09",
+     "09:26",
+     "ts_c20_9y",
+     -12.5
+    ],
+    [
+     "2026-11-09",
+     "09:45",
+     "ts_c20_9y",
+     -8.9
+    ],
+    [
+     "2026-11-11",
+     "09:20",
+     "noise_brk",
+     -7.6
+    ],
+    [
+     "2026-11-11",
+     "14:00",
+     "ts_c20_9y",
+     -9.0
+    ],
+    [
+     "2026-11-12",
+     "09:20",
+     "noise_brk",
+     12.1
+    ],
+    [
+     "2026-11-23",
+     "11:08",
+     "ts_c20_9y",
+     -8.6
+    ],
+    [
+     "2026-11-26",
+     "09:51",
+     "apex_edge",
+     -10.1
+    ],
+    [
+     "2026-11-26",
+     "10:18",
+     "spot_orb45",
+     8.1
+    ],
+    [
+     "2026-12-01",
+     "12:16",
+     "ts_c20_9y",
+     5.7
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-09",
+     "09:20",
+     "noise_brk",
+     3.3
+    ],
+    [
+     "2026-12-11",
+     "10:58",
+     "apex_edge",
+     7.3
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ],
+    [
+     "2026-12-11",
+     "12:57",
+     "noise_brk",
+     -14.6
+    ]
+   ],
+   "how": "cut chosen on last 18"
+  },
+  {
+   "name": "BG_plus_every_book_fut_way_300_over_35",
+   "lost": 83,
+   "trades": 207,
+   "all36_rs": 1463329619,
+   "live10": "20/49 Rs 446,271",
+   "first18": "46/103 Rs 4,932,790",
+   "last18": "37/104 Rs 28,948,733",
+   "no_big_days": "79/186 Rs 27,754,712",
+   "real_costs_rs": 19690481,
+   "deepest_fall_pct": -65.2,
+   "days_vs_four_better_worse_same": [
+    13,
+    12,
+    11
+   ],
+   "days_vs_bg_better_worse_same": [
+    8,
+    11,
+    17
+   ],
+   "all_refused_losers_small_big": [
+    45,
+    24,
+    2
+   ],
+   "second_filter_refused_losers_small_big": [
+    16,
+    14,
+    2
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "09:41",
+     "ts_c20_9y",
+     3.6
+    ],
+    [
+     "2026-10-26",
+     "09:29",
+     "apex_edge",
+     -9.4
+    ],
+    [
+     "2026-11-02",
+     "13:20",
+     "apex_edge",
+     19.7
+    ],
+    [
+     "2026-11-02",
+     "13:20",
+     "ts_c20_9y",
+     16.9
+    ],
+    [
+     "2026-11-03",
+     "11:36",
+     "ts_c20_9y",
+     7.4
+    ],
+    [
+     "2026-11-04",
+     "09:21",
+     "noise_brk",
+     -0.1
+    ],
+    [
+     "2026-11-04",
+     "10:05",
+     "noise_brk",
+     -9.0
+    ],
+    [
+     "2026-11-04",
+     "10:34",
+     "ts_c20_9y",
+     -2.7
+    ],
+    [
+     "2026-11-04",
+     "10:50",
+     "apex_edge",
+     19.2
+    ],
+    [
+     "2026-11-06",
+     "09:52",
+     "noise_brk",
+     -9.8
+    ],
+    [
+     "2026-11-06",
+     "13:11",
+     "noise_brk",
+     48.3
+    ],
+    [
+     "2026-11-09",
+     "09:26",
+     "ts_c20_9y",
+     -12.5
+    ],
+    [
+     "2026-11-09",
+     "09:45",
+     "ts_c20_9y",
+     -8.9
+    ],
+    [
+     "2026-11-11",
+     "09:20",
+     "noise_brk",
+     -7.6
+    ],
+    [
+     "2026-11-11",
+     "14:00",
+     "ts_c20_9y",
+     -9.0
+    ],
+    [
+     "2026-11-12",
+     "09:20",
+     "noise_brk",
+     12.1
+    ],
+    [
+     "2026-11-18",
+     "09:57",
+     "apex_edge",
+     7.6
+    ],
+    [
+     "2026-11-19",
+     "09:36",
+     "apex_edge",
+     -9.8
+    ],
+    [
+     "2026-11-23",
+     "09:54",
+     "ts_c20_9y",
+     -14.6
+    ],
+    [
+     "2026-11-26",
+     "09:51",
+     "apex_edge",
+     -10.1
+    ],
+    [
+     "2026-11-26",
+     "10:18",
+     "spot_orb45",
+     8.1
+    ],
+    [
+     "2026-11-26",
+     "13:19",
+     "apex_edge",
+     19.9
+    ],
+    [
+     "2026-11-27",
+     "09:33",
+     "apex_edge",
+     3.5
+    ],
+    [
+     "2026-12-01",
+     "09:26",
+     "ts_c20_9y",
+     67.1
+    ],
+    [
+     "2026-12-01",
+     "12:16",
+     "ts_c20_9y",
+     5.7
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-08",
+     "13:28",
+     "ts_c20_9y",
+     -15.9
+    ],
+    [
+     "2026-12-09",
+     "09:20",
+     "noise_brk",
+     3.3
+    ],
+    [
+     "2026-12-11",
+     "10:58",
+     "apex_edge",
+     7.3
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ],
+    [
+     "2026-12-11",
+     "12:57",
+     "noise_brk",
+     -14.6
+    ]
+   ],
+   "how": "neighbour"
+  },
+  {
+   "name": "BG_plus_every_book_fut_way_300_over_48",
+   "lost": 89,
+   "trades": 222,
+   "all36_rs": 3541400931,
+   "live10": "22/51 Rs 547,366",
+   "first18": "49/112 Rs 9,116,634",
+   "last18": "40/110 Rs 37,816,250",
+   "no_big_days": "85/201 Rs 67,405,203",
+   "real_costs_rs": 22334042,
+   "deepest_fall_pct": -66.5,
+   "days_vs_four_better_worse_same": [
+    15,
+    5,
+    16
+   ],
+   "days_vs_bg_better_worse_same": [
+    6,
+    5,
+    25
+   ],
+   "all_refused_losers_small_big": [
+    33,
+    16,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    7,
+    7,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-10-22",
+     "09:39",
+     "apex_edge",
+     -9.9
+    ],
+    [
+     "2026-10-22",
+     "09:41",
+     "ts_c20_9y",
+     3.6
+    ],
+    [
+     "2026-10-26",
+     "09:29",
+     "apex_edge",
+     -9.4
+    ],
+    [
+     "2026-11-02",
+     "13:20",
+     "apex_edge",
+     19.7
+    ],
+    [
+     "2026-11-02",
+     "13:20",
+     "ts_c20_9y",
+     16.9
+    ],
+    [
+     "2026-11-04",
+     "09:21",
+     "noise_brk",
+     -0.1
+    ],
+    [
+     "2026-11-09",
+     "09:26",
+     "ts_c20_9y",
+     -12.5
+    ],
+    [
+     "2026-11-11",
+     "14:00",
+     "ts_c20_9y",
+     -9.0
+    ],
+    [
+     "2026-11-26",
+     "09:51",
+     "apex_edge",
+     -10.1
+    ],
+    [
+     "2026-12-01",
+     "12:16",
+     "ts_c20_9y",
+     5.7
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ],
+    [
+     "2026-12-09",
+     "09:20",
+     "noise_brk",
+     3.3
+    ],
+    [
+     "2026-12-11",
+     "10:58",
+     "apex_edge",
+     7.3
+    ],
+    [
+     "2026-12-11",
+     "12:20",
+     "spot_orb45",
+     15.8
+    ]
+   ],
+   "how": "neighbour"
+  },
+  {
+   "name": "BG_plus_every_book_fut_way_300_over_65",
+   "lost": 92,
+   "trades": 231,
+   "all36_rs": 4910534986,
+   "live10": "22/55 Rs 741,121",
+   "first18": "52/117 Rs 9,314,389",
+   "last18": "40/114 Rs 51,310,182",
+   "no_big_days": "88/210 Rs 93,402,785",
+   "real_costs_rs": 22902384,
+   "deepest_fall_pct": -59.5,
+   "days_vs_four_better_worse_same": [
+    14,
+    4,
+    18
+   ],
+   "days_vs_bg_better_worse_same": [
+    2,
+    0,
+    34
+   ],
+   "all_refused_losers_small_big": [
+    29,
+    8,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    2,
+    0,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-11-26",
+     "09:51",
+     "apex_edge",
+     -10.1
+    ],
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ]
+   ],
+   "how": "neighbour"
+  },
+  {
+   "name": "BG_plus_every_book_fut_way_300_over_80",
+   "lost": 93,
+   "trades": 232,
+   "all36_rs": 4414788122,
+   "live10": "22/55 Rs 741,121",
+   "first18": "52/117 Rs 9,314,389",
+   "last18": "41/115 Rs 46,152,325",
+   "no_big_days": "89/211 Rs 83,955,669",
+   "real_costs_rs": 22626506,
+   "deepest_fall_pct": -59.5,
+   "days_vs_four_better_worse_same": [
+    13,
+    4,
+    19
+   ],
+   "days_vs_bg_better_worse_same": [
+    1,
+    0,
+    35
+   ],
+   "all_refused_losers_small_big": [
+    28,
+    8,
+    0
+   ],
+   "second_filter_refused_losers_small_big": [
+    1,
+    0,
+    0
+   ],
+   "second_filter_refused": [
+    [
+     "2026-12-04",
+     "10:10",
+     "spot_orb45",
+     -12.4
+    ]
+   ],
+   "how": "neighbour"
+  }
+ ],
+ "other_conductors": [
+  {
+   "conductor": "c9s",
+   "rule": "B + G",
+   "lost": 95,
+   "trades": 230,
+   "all36_rs": 1792043227
+  },
+  {
+   "conductor": "c9s",
+   "rule": "Opening range iv_push_pct_10 -0.3715",
+   "lost": 92,
+   "trades": 227,
+   "all36_rs": 2956742490,
+   "days_vs_its_bg": [
+    4,
+    2,
+    30
+   ],
+   "first18_rs": 9507566,
+   "last18_rs": 30187737
+  },
+  {
+   "conductor": "c9s",
+   "rule": "Opening range iv_push_pct_10 -0.2837",
+   "lost": 91,
+   "trades": 226,
+   "all36_rs": 3316377993,
+   "days_vs_its_bg": [
+    5,
+    2,
+    29
+   ],
+   "first18_rs": 9507566,
+   "last18_rs": 33858381
+  },
+  {
+   "conductor": "c9s",
+   "rule": "every book fut_way_300 54.86",
+   "lost": 92,
+   "trades": 227,
+   "all36_rs": 2086708924,
+   "days_vs_its_bg": [
+    4,
+    2,
+    30
+   ],
+   "first18_rs": 8053916,
+   "last18_rs": 25169997
+  },
+  {
+   "conductor": "c9s",
+   "rule": "every book fut_way_300 42.67",
+   "lost": 86,
+   "trades": 214,
+   "all36_rs": 2262991093,
+   "days_vs_its_bg": [
+    9,
+    5,
+    22
+   ],
+   "first18_rs": 5732717,
+   "last18_rs": 38346865
+  },
+  {
+   "conductor": "cxe",
+   "rule": "B + G",
+   "lost": 93,
+   "trades": 227,
+   "all36_rs": 3954831953
+  },
+  {
+   "conductor": "cxe",
+   "rule": "Opening range iv_push_pct_10 -0.3715",
+   "lost": 90,
+   "trades": 224,
+   "all36_rs": 6518356386,
+   "days_vs_its_bg": [
+    4,
+    2,
+    30
+   ],
+   "first18_rs": 14076296,
+   "last18_rs": 45118815
+  },
+  {
+   "conductor": "cxe",
+   "rule": "Opening range iv_push_pct_10 -0.2837",
+   "lost": 89,
+   "trades": 223,
+   "all36_rs": 7311197074,
+   "days_vs_its_bg": [
+    5,
+    2,
+    29
+   ],
+   "first18_rs": 14076296,
+   "last18_rs": 50607425
+  },
+  {
+   "conductor": "cxe",
+   "rule": "every book fut_way_300 54.86",
+   "lost": 90,
+   "trades": 224,
+   "all36_rs": 4596357565,
+   "days_vs_its_bg": [
+    4,
+    2,
+    30
+   ],
+   "first18_rs": 11913276,
+   "last18_rs": 37584974
+  },
+  {
+   "conductor": "cxe",
+   "rule": "every book fut_way_300 42.67",
+   "lost": 84,
+   "trades": 210,
+   "all36_rs": 4232955459,
+   "days_vs_its_bg": [
+    9,
+    6,
+    21
+   ],
+   "first18_rs": 8486231,
+   "last18_rs": 48613219
+  },
+  {
+   "conductor": "ts_three",
+   "rule": "B + G",
+   "lost": 75,
+   "trades": 194,
+   "all36_rs": 3286921759
+  },
+  {
+   "conductor": "ts_three",
+   "rule": "Opening range iv_push_pct_10 -0.3715",
+   "lost": 72,
+   "trades": 190,
+   "all36_rs": 5176117568,
+   "days_vs_its_bg": [
+    4,
+    3,
+    29
+   ],
+   "first18_rs": 11293851,
+   "last18_rs": 44578427
+  },
+  {
+   "conductor": "ts_three",
+   "rule": "Opening range iv_push_pct_10 -0.2837",
+   "lost": 71,
+   "trades": 189,
+   "all36_rs": 6648299584,
+   "days_vs_its_bg": [
+    6,
+    3,
+    27
+   ],
+   "first18_rs": 12933152,
+   "last18_rs": 49998095
+  },
+  {
+   "conductor": "ts_three",
+   "rule": "every book fut_way_300 54.86",
+   "lost": 71,
+   "trades": 190,
+   "all36_rs": 4971742387,
+   "days_vs_its_bg": [
+    5,
+    1,
+    30
+   ],
+   "first18_rs": 12408894,
+   "last18_rs": 38929508
+  },
+  {
+   "conductor": "ts_three",
+   "rule": "every book fut_way_300 42.67",
+   "lost": 68,
+   "trades": 182,
+   "all36_rs": 4244611684,
+   "days_vs_its_bg": [
+    7,
+    4,
+    25
+   ],
+   "first18_rs": 9714043,
+   "last18_rs": 42640462
+  }
+ ]
+}

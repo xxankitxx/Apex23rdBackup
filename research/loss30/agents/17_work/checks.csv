@@ -1,0 +1,173 @@
+book,family,quote_not_stale_at_signal,first_price_after_signal,price_between_20_and_600,spread_limit,option_runup_limit,index_already_moved_limit,volatility_rise_limit,worth_the_time_decay,rebuy_only_cheaper,price_against_fair_value,price_moved_since_signal_limit,order_against_quantity_shown,late_volatility_warning_refuses,trades30,dear,dear_lost,run60,slip,spread,vol
+RAW,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),169.0,103.0,59.0,96.0,59.0,47.0,45.0
+adv_expand,own council class,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,no,no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),326.0,159.0,90.0,146.0,78.0,88.0,62.0
+apex_edge,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,yes,no,no,no,no,no (recorded only),76.0,24.0,12.0,8.0,22.0,18.0,12.0
+c20_8x,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,no,part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),177.0,110.0,64.0,104.0,63.0,53.0,52.0
+c20_9e,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),202.0,134.0,68.0,126.0,71.0,64.0,58.0
+c20_9h,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),178.0,112.0,56.0,105.0,65.0,50.0,48.0
+c20_9s,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,"yes (11 min, normal days)",yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),157.0,104.0,59.0,96.0,55.0,45.0,45.0
+c20_9t,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),178.0,109.0,54.0,101.0,62.0,49.0,49.0
+c20_9v,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),171.0,103.0,59.0,96.0,59.0,47.0,45.0
+c20_9x,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),169.0,103.0,59.0,96.0,59.0,47.0,45.0
+c20_9x_r002,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),102.0,100.0,56.0,95.0,37.0,43.0,43.0
+c20_9x_r004,leader (older),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (expiry jump only),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),133.0,101.0,57.0,95.0,44.0,45.0,43.0
+c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),156.0,99.0,57.0,92.0,53.0,47.0,42.0
+ch_break,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),yes,"FLAG SET, NEVER READ",no,no,no,no (recorded only),93.0,46.0,24.0,39.0,25.0,18.0,12.0
+conductor,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),177.0,83.0,51.0,78.0,50.0,45.0,52.0
+conductor_alpha,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),37.0,18.0,11.0,16.0,11.0,11.0,9.0
+conductor_alt,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),247.0,125.0,75.0,116.0,73.0,67.0,75.0
+conductor_av,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),66.0,30.0,16.0,24.0,19.0,15.0,15.0
+conductor_c9s,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),67.0,36.0,21.0,32.0,18.0,17.0,14.0
+conductor_candidate,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),204.0,119.0,68.0,99.0,74.0,65.0,54.0
+conductor_cxe,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),47.0,21.0,12.0,17.0,14.0,12.0,8.0
+conductor_cy,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),67.0,37.0,21.0,33.0,19.0,19.0,14.0
+conductor_d1,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),335.0,170.0,100.0,151.0,98.0,91.0,90.0
+conductor_f1,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),318.0,149.0,89.0,121.0,85.0,87.0,92.0
+conductor_f2,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),247.0,126.0,75.0,116.0,72.0,67.0,75.0
+conductor_f3,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),339.0,162.0,96.0,129.0,93.0,92.0,102.0
+conductor_f4,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),460.0,176.0,101.0,121.0,123.0,119.0,111.0
+conductor_f5,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),531.0,238.0,134.0,177.0,154.0,162.0,173.0
+conductor_f6,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),281.0,129.0,76.0,117.0,81.0,72.0,86.0
+conductor_f7,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),264.0,138.0,79.0,127.0,76.0,71.0,79.0
+conductor_f8,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),260.0,126.0,75.0,117.0,72.0,70.0,76.0
+conductor_fd,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),265.0,127.0,76.0,116.0,74.0,67.0,78.0
+conductor_fl,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),71.0,40.0,25.0,35.0,21.0,21.0,16.0
+conductor_fo,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),9.0,1.0,1.0,0.0,3.0,0.0,2.0
+conductor_four,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),47.0,21.0,12.0,17.0,14.0,12.0,8.0
+conductor_g1,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),199.0,110.0,66.0,100.0,68.0,60.0,66.0
+conductor_g2,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),189.0,89.0,51.0,79.0,59.0,50.0,50.0
+conductor_g3,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),196.0,110.0,64.0,99.0,51.0,59.0,67.0
+conductor_g4,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),168.0,116.0,69.0,110.0,54.0,59.0,66.0
+conductor_m,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),247.0,126.0,75.0,116.0,72.0,67.0,75.0
+conductor_nd,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),262.0,46.0,27.0,20.0,42.0,30.0,49.0
+conductor_p1,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),188.0,84.0,48.0,44.0,52.0,63.0,32.0
+conductor_p4,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),6.0,0.0,0.0,0.0,1.0,2.0,0.0
+conductor_pf,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),4.0,1.0,0.0,1.0,1.0,1.0,0.0
+conductor_pl,account,source book,source book,source book,no,no,yes (late Opening-range only),no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),,,0.0,,,,
+conductor_pp,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),4.0,1.0,0.0,1.0,1.0,1.0,0.0
+conductor_rg,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),143.0,60.0,36.0,55.0,38.0,31.0,31.0
+conductor_rt,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),252.0,129.0,72.0,117.0,74.0,69.0,76.0
+conductor_s17,account,source book,source book,source book,no,no,yes (Breakout jump rule),no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),22.0,12.0,7.0,8.0,7.0,7.0,4.0
+conductor_sl,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),171.0,74.0,48.0,62.0,46.0,39.0,43.0
+conductor_ts,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),262.0,139.0,80.0,128.0,78.0,73.0,81.0
+conductor_v1,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),169.0,105.0,59.0,99.0,61.0,49.0,47.0
+conductor_wp60,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),220.0,110.0,66.0,97.0,61.0,61.0,68.0
+conductor_xs,account,source book,source book,source book,no,no,no,no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),248.0,126.0,75.0,116.0,72.0,67.0,75.0
+conductor_y23,account,source book,source book,source book,no,no,yes (Breakout jump rule),no,no,no,yes (entry model),no,"priced from 23 Dec, never refused",no (recorded only),4.0,1.0,0.0,1.0,1.0,1.0,0.0
+ec_noise_brk,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),18.0,6.0,5.0,6.0,3.0,5.0,3.0
+edge_bracket_only,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),197.0,89.0,56.0,36.0,59.0,73.0,50.0
+edge_breakout,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,yes,no,no,no,no,no (recorded only),149.0,45.0,29.0,27.0,27.0,32.0,26.0
+edge_gate_only,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,yes,no,no,no,no,no (recorded only),77.0,24.0,15.0,6.0,22.0,20.0,11.0
+edge_gate_trail,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,yes,no,no,no,no,no (recorded only),79.0,24.0,15.0,6.0,22.0,20.0,11.0
+fade20,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),3.0,0.0,0.0,0.0,1.0,0.0,1.0
+fade3x,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),11.0,2.0,1.0,1.0,3.0,3.0,6.0
+fade60,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),7.0,1.0,1.0,0.0,2.0,0.0,2.0
+fade60x,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),3.0,0.0,0.0,0.0,1.0,0.0,1.0
+fade_switch,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),1271.0,281.0,142.0,195.0,257.0,254.0,248.0
+fade_switch_r002,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),929.0,175.0,84.0,95.0,200.0,206.0,177.0
+fr_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),156.0,99.0,61.0,92.0,53.0,47.0,42.0
+futures_only,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),236.0,89.0,54.0,115.0,37.0,49.0,59.0
+fx_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),258.0,188.0,67.0,177.0,85.0,99.0,83.0
+gap3_s0.4,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),7.0,5.0,3.0,6.0,5.0,2.0,2.0
+gap3_s0.4_r002,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),3.0,3.0,1.0,3.0,3.0,2.0,1.0
+gap3_s0.4_r003,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),7.0,5.0,3.0,6.0,5.0,2.0,2.0
+gap5_s0.4,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),6.0,3.0,2.0,4.0,2.0,2.0,2.0
+itm_vw,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),21.0,12.0,5.0,14.0,6.0,7.0,5.0
+lvl_trail,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),197.0,87.0,56.0,32.0,59.0,77.0,44.0
+lvl_trail_be,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),197.0,87.0,56.0,32.0,59.0,77.0,44.0
+lvl_trail_re,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),184.0,80.0,50.0,28.0,57.0,63.0,44.0
+lvl_trail_rx,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),180.0,78.0,48.0,26.0,55.0,62.0,41.0
+lvl_trail_rx_be,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),180.0,78.0,48.0,26.0,55.0,62.0,41.0
+lvl_trail_rx_c10,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),181.0,80.0,48.0,27.0,55.0,65.0,42.0
+lw_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),150.0,99.0,57.0,92.0,53.0,47.0,42.0
+m1.5_s0.4,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),34.0,24.0,15.0,25.0,8.0,8.0,12.0
+m1.5_s0.4_r002,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),13.0,12.0,6.0,11.0,3.0,7.0,8.0
+m1.5_s0.4_r003,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),33.0,24.0,15.0,25.0,8.0,8.0,12.0
+m1.5_s0.5,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),23.0,18.0,11.0,18.0,7.0,5.0,9.0
+m1.5_s0.6,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),16.0,12.0,8.0,13.0,5.0,2.0,7.0
+m2.0_s0.4,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),34.0,24.0,15.0,25.0,8.0,8.0,12.0
+m2.0_s0.5,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),23.0,18.0,11.0,18.0,7.0,5.0,9.0
+m2.0_s0.5_bookexit,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),23.0,18.0,11.0,18.0,7.0,5.0,9.0
+m2.0_s0.5_d20,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),21.0,17.0,10.0,17.0,7.0,5.0,9.0
+m2.0_s0.5_ivinterp,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),23.0,18.0,11.0,18.0,7.0,5.0,9.0
+m2.0_s0.5_novol,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),57.0,40.0,23.0,42.0,13.0,11.0,19.0
+m2.0_s0.5_trend,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),18.0,14.0,8.0,14.0,5.0,3.0,8.0
+m2.0_s0.5_tvfast,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),23.0,18.0,12.0,18.0,7.0,5.0,9.0
+m2.0_s0.6,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),16.0,12.0,8.0,13.0,5.0,2.0,7.0
+m2.5_s0.4,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),33.0,23.0,14.0,24.0,7.0,8.0,12.0
+m2.5_s0.5,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),23.0,18.0,11.0,18.0,7.0,5.0,9.0
+m2.5_s0.6,futures-led,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (3 x normal 15-s move since the start),yes (1.5 points),no,no,no,no,no,no (recorded only),16.0,12.0,8.0,13.0,5.0,2.0,7.0
+mem_brk,own council class,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,no,no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),,,0.0,,,,
+n01_absorb,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),49.0,11.0,8.0,4.0,4.0,6.0,6.0
+n01_ctl_flow,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),575.0,227.0,120.0,208.0,105.0,116.0,130.0
+n01_ctl_price,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),1762.0,252.0,130.0,8.0,343.0,298.0,332.0
+n01_ctl_price_ind,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),1770.0,251.0,129.0,8.0,342.0,301.0,334.0
+n01_release,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),23.0,9.0,7.0,5.0,4.0,4.0,6.0
+n02_ctl_mr,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),1957.0,272.0,144.0,16.0,370.0,357.0,362.0
+n02_relax,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),479.0,60.0,28.0,11.0,75.0,78.0,96.0
+n06_ctl_breadth,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),2180.0,406.0,222.0,148.0,371.0,403.0,357.0
+n06_lead,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),81.0,15.0,8.0,13.0,14.0,11.0,14.0
+noise_brk,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),26.0,10.0,6.0,8.0,6.0,7.0,7.0
+orbfade,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),22.0,1.0,0.0,0.0,2.0,1.0,6.0
+p02_clock,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,yes (forecast on the ask),no,no,no (recorded only),1226.0,300.0,162.0,163.0,241.0,222.0,302.0
+p02_ctl_mom,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),833.0,405.0,207.0,451.0,168.0,188.0,196.0
+p02_top1,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,yes (forecast on the ask),no,no,no (recorded only),520.0,177.0,88.0,93.0,137.0,133.0,158.0
+p05_adaptive,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,yes (forecast on the ask),no,no,no (recorded only),1589.0,286.0,157.0,133.0,268.0,235.0,357.0
+pgb_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),150.0,99.0,57.0,92.0,53.0,47.0,42.0
+pm_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),128.0,77.0,44.0,70.0,45.0,33.0,32.0
+premium_momentum,straddle/controls,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),428.0,283.0,168.0,217.0,88.0,150.0,120.0
+random_entry,straddle/controls,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),164.0,29.0,15.0,23.0,21.0,25.0,35.0
+rev_fbreak,own council class,yes (5 s),"yes (3 s, 10 s if engine slow)",no,yes (2 %),no,no,no,no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),27.0,1.0,1.0,3.0,1.0,5.0,4.0
+rx_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),157.0,100.0,58.0,93.0,54.0,48.0,43.0
+s01_ctl_cash,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),236.0,141.0,63.0,166.0,65.0,51.0,57.0
+s01_ctl_sfut,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),240.0,145.0,71.0,177.0,42.0,72.0,56.0
+s01_transmit,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),411.0,158.0,93.0,120.0,86.0,82.0,82.0
+s03_recruit,order-flow/forecast,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),2870.0,474.0,304.0,215.0,492.0,492.0,452.0
+spot_dc12_t12,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),593.0,133.0,87.0,59.0,106.0,125.0,96.0
+spot_dc12_t12_1130,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),526.0,87.0,60.0,39.0,81.0,86.0,68.0
+spot_dc12_t12_first,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),1166.0,431.0,272.0,413.0,248.0,221.0,173.0
+spot_dc12_t12_first_r002,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),,,0.0,,,,
+spot_dc12_t12_first_r003,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),1128.0,426.0,270.0,400.0,238.0,233.0,178.0
+spot_dc12_t12_nolock,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),592.0,132.0,91.0,58.0,106.0,125.0,95.0
+spot_dc12_t12_r002,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),132.0,79.0,50.0,32.0,41.0,70.0,46.0
+spot_dual,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),194.0,85.0,53.0,32.0,57.0,76.0,45.0
+spot_dual_lvl,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),192.0,88.0,54.0,33.0,58.0,77.0,45.0
+spot_dual_rg,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),188.0,85.0,53.0,32.0,56.0,75.0,44.0
+spot_ft_prem10,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),890.0,615.0,301.0,570.0,211.0,264.0,292.0
+spot_orb45,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),32.0,20.0,9.0,21.0,9.0,6.0,7.0
+spot_orb45_r002,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),6.0,5.0,3.0,6.0,3.0,2.0,0.0
+spot_orb45_r003,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),28.0,17.0,7.0,18.0,7.0,6.0,6.0
+spot_orb45_r005,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),32.0,20.0,9.0,21.0,9.0,6.0,7.0
+spot_pb45,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),99.0,14.0,6.0,0.0,26.0,23.0,11.0
+spot_pb45_r002,pullback/range/breakout,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,no,no,no,no,no (recorded only),23.0,6.0,2.0,0.0,7.0,13.0,6.0
+sq_expand,own council class,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,no,no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),60.0,19.0,9.0,23.0,11.0,16.0,7.0
+st15_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),155.0,99.0,57.0,92.0,55.0,47.0,44.0
+straddle_spike,straddle/controls,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,yes (150 s after the spike),no,no,no,no,no,no,no (recorded only),89.0,83.0,48.0,70.0,32.0,47.0,63.0
+summit_turn,own council class,yes (5 s),"yes (3 s, 10 s if engine slow)",no,yes (2 %),no,no,no,no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),19.0,8.0,4.0,3.0,12.0,6.0,7.0
+t28_all,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),433.0,166.0,102.0,65.0,104.0,134.0,101.0
+t28_bidpile,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),177.0,75.0,48.0,26.0,55.0,58.0,41.0
+t28_cheap,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,yes (under 98 % of 5-min high),no,no,yes,yes,no,no,no,no (recorded only),160.0,70.0,45.0,21.0,49.0,58.0,37.0
+t28_cheapK,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,"part (picks cheapest strike, expiry)",no,no,no (recorded only),176.0,81.0,50.0,26.0,61.0,60.0,42.0
+t28_core,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),163.0,81.0,51.0,28.0,56.0,67.0,43.0
+t28_core_fill,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),426.0,168.0,103.0,66.0,103.0,135.0,103.0
+t28_d46,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),185.0,83.0,51.0,28.0,60.0,72.0,45.0
+t28_d46_fill,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),426.0,163.0,101.0,63.0,103.0,135.0,100.0
+t28_dur20,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),162.0,79.0,50.0,28.0,52.0,60.0,43.0
+t28_fill,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),431.0,129.0,78.0,53.0,87.0,95.0,99.0
+t28_fwd,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),228.0,84.0,61.0,39.0,50.0,61.0,42.0
+t28_gap,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),184.0,80.0,50.0,28.0,57.0,63.0,44.0
+t28_gap_ts,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),185.0,80.0,51.0,28.0,58.0,63.0,44.0
+t28_ivfall,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),136.0,62.0,38.0,22.0,38.0,53.0,41.0
+t28_mh15,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),186.0,80.0,50.0,28.0,59.0,63.0,44.0
+t28_nohigh,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,yes (under 98 % of 5-min high),no,no,no,yes,no,no,no,no (recorded only),174.0,72.0,45.0,21.0,51.0,61.0,37.0
+t28_req,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,yes,yes,no,no,no,no (recorded only),171.0,80.0,50.0,28.0,56.0,62.0,43.0
+t28_st20,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),180.0,78.0,50.0,25.0,56.0,63.0,41.0
+t28_ts,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),185.0,80.0,51.0,28.0,58.0,63.0,44.0
+t28_tt8,t28/level-trail,yes (15 s),"yes (3 s, 10 s if engine slow)",yes,no,no,no,no,no,yes,no,no,no,no (recorded only),183.0,80.0,48.0,28.0,56.0,64.0,43.0
+thr_hw,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),92.0,41.0,18.0,42.0,27.0,27.0,14.0
+thr_sis,built on the Leader code,yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,SKIPPED (parent has it),no,"FLAG SET, NEVER READ",no,no,no,no (recorded only),95.0,42.0,26.0,43.0,22.0,20.0,17.0
+tp_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),152.0,101.0,58.0,93.0,55.0,47.0,44.0
+trial_entry,account,source book,source book,source book,no,no,yes (Breakout jump rule),no,no,no,yes (entry model),no,"priced from 23 Dec, never refused",no (recorded only),17.0,11.0,6.0,8.0,6.0,6.0,4.0
+trial_plan_pressure,account,source book,source book,source book,no,no,yes (Breakout jump rule),no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),17.0,11.0,6.0,8.0,6.0,6.0,4.0
+trial_summit,account,source book,source book,source book,no,no,yes (Breakout jump rule),no,no,no,no,no,"priced from 23 Dec, never refused",no (recorded only),17.0,11.0,6.0,8.0,6.0,6.0,4.0
+ts_c20_9y,leader (c20_9y),yes (5 s),"yes (3 s, 10 s if engine slow)",no,no,no,no,yes (3.5 over day median; expiry jump),part (after a loss),"FLAG SET, NEVER READ",no,no,no,no (recorded only),156.0,101.0,58.0,93.0,57.0,47.0,46.0

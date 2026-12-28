@@ -1,0 +1,2 @@
+const fs=require('fs');for(const l of fs.readFileSync('D:/ApexOptions/data/logs/host_perf_2026-12-24.jsonl','utf8').split('\n')){if(!l)continue;const r=JSON.parse(l),m=r.metrics,t=r.first_ist.slice(11,16);
+if(/^(09:(1|2|3|4)|10:(0|3)|11:|12:3|12:5|13:0|14:0|15:2)/.test(t))console.log(t,'mhz',Math.round(m.actual_mhz.median),'perf%',Math.round(m.perf_pct.median),'min',Math.round(m.perf_pct.min),'busy',Math.round(m.busy_pct.median),'max',Math.round(m.busy_pct.max),'queue',m.queue.max,'pagesin',Math.round(m.pages_input_s.max),'disk',m.disk_ms.max.toFixed(1),'ac',r.power.ac)}

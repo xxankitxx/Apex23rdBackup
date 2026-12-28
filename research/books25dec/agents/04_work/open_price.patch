@@ -1,0 +1,195 @@
+--- a/apex/engine_main.py
++++ b/apex/engine_main.py
+@@ -1843,6 +1843,7 @@
+                 self.atm_iv = float(v.mean()) if v.size else self.atm_iv
+                 self.fwd = F
+                 self._fwd_t = self.now_s
++                self._fwd_guess = bool(F == ref)    # 25 Dec: no option pair priced it, so this is the index (or future) itself
+                 self.atm = atm
+                 # O-1 observer: IV at F, linear in strike between the bracketing strikes (CE/PE mean)
+                 cj, pj = (ex["ce_j"], ex["pe_j"]) if ex["unique"] else (None, None)
+--- a/apex/engine/paper.py
++++ b/apex/engine/paper.py
+@@ -135,6 +135,7 @@
+                 "pos": self.pos, "trades": self.trades, "fired": sorted(self.fired_episodes),
+                 "last_exit_s": getattr(self, "last_exit_s", None), "swing_last": self.ctl.get("swing_last"),
+                 "pb_done": self.ctl.get("pb_done"), "orb_done": self.ctl.get("orb_done"),
++                "nb": self.ctl.get("nb"),               # 25 Dec: noise_brk: [day, the opening forward, side of the band]
+                 "reentry": self.ctl.get("reentry"),
+                 "owner": self.ctl.get("owner")}      # 8 Nov: the Conductor's pending owner (apex/engine/conductor.py)
+ 
+@@ -152,6 +153,8 @@
+             b.ctl["pb_done"] = d["pb_done"]
+         if d.get("orb_done"):
+             b.ctl["orb_done"] = d["orb_done"]
++        if d.get("nb"):
++            b.ctl["nb"] = d["nb"]
+         if d.get("reentry"):
+             b.ctl["reentry"] = d["reentry"]
+         if d.get("owner"):
+--- a/apex/engine/council/__init__.py
++++ b/apex/engine/council/__init__.py
+@@ -112,7 +112,7 @@
+                 pass
+         F, ft = getattr(eng, "fwd", None), getattr(eng, "_fwd_t", None)
+         self.fwd_fresh[i] = False
+-        if F is not None and ft is not None and np.isfinite(F) and ctx["now_s"] - ft <= 2.0:
++        if F is not None and ft is not None and np.isfinite(F) and ctx["now_s"] - ft <= 2.0 and not getattr(eng, "_fwd_guess", False):
+             self.fwd[i] = float(F)
+             self.fwd_fresh[i] = 0 <= ctx["now_s"] - ft <= 2.0 and not (ctx.get("blackout") or {}).get("on", False)
+         if ctx.get("spot"):
+@@ -335,6 +335,7 @@
+                     return paper.request_exit(book, ctx, hx, o) is not None
+         if book.trades and getattr(self.strat, "ONE_A_DAY", False):   # 17 Dec (mem_brk): one trade a day must also hold
+             self.strat.traded_today = True                             # after a restart, when the strategy is new
++        self.strat.ctl = book.ctl                                   # 25 Dec: what a book must remember across a restart (noise_brk)
+         act = self.strat.on_second(i, D, spos)
+         if spos is not None and book.pos:
+             for k in ("earned_floor_val", "earned_floor_kind", "pb_i", "earned_floor_pct", "earned_floor_peak", "earned_floor_reason"):
+--- a/apex/engine/council/noise_brk.py
++++ b/apex/engine/council/noise_brk.py
+@@ -31,7 +31,7 @@
+ from .thr_d1 import days_to_expiry
+ 
+ PATH = os.path.join(config.LEARN_DIR, "noise_band.json")
+-N = dict(FIRST=5, LAST=344, MIN_DAYS=14, MAX_AGE_DAYS=6)
++N = dict(FIRST=5, LAST=344, MIN_DAYS=14, MAX_AGE_DAYS=6, OPEN_BY=300)   # OPEN_BY: a first forward later than this (s) is not the open
+ 
+ 
+ def band_for(day, path=None):
+@@ -76,9 +76,16 @@
+         self.nb_band, self.nb_why = band_for(D.day, self.BAND)
+         self.nb_open = None                              # the day's first forward
+         self.nb_state = 0                                # +1 above the band, -1 below, 0 inside
++        saved = (getattr(self, "ctl", None) or {}).get("nb")        # 25 Dec: a restart keeps the day's open and side
++        if saved and saved[0] == D.day:
++            self.nb_open, self.nb_state = float(saved[1]), int(saved[2])
+         self.nb_log = []                                 # (row, side, taken)
+         self._mn = None                                  # the minute clock starts again each day
+ 
++    def _nb_save(self, D):
++        if getattr(self, "ctl", None) is not None:
++            self.ctl["nb"] = [D.day, self.nb_open, self.nb_state]
++
+     def on_second(self, i, D, pos):
+         sig = super().on_second(i, D, pos)               # the champion: its own state and, while holding, its exits
+         if getattr(self, "_nb_day", None) != D.day:
+@@ -90,7 +97,11 @@
+         due = self._minute_due(i)                        # every second: a missed minute close is read once, late
+         if np.isfinite(f):
+             if self.nb_open is None:
++                if i > N["OPEN_BY"]:
++                    self.nb_band, self.nb_why = None, "the day's opening forward was not seen"
++                    return sig if pos is not None else None
+                 self.nb_open = float(f)
++                self._nb_save(D)
+             b = (i + 1) // 60 - 1                        # the minute that has just closed
+             if due and N["FIRST"] <= b <= N["LAST"]:
+                 w = float(self.nb_band["prof"][b]); pc = self.nb_band["pc"]
+@@ -100,6 +111,7 @@
+                     edge = "CE" if s > 0 else "PE"
+                     self._nb_line = f"NOISE BREAK {'up' if s > 0 else 'down'}: {f:.0f} outside {dn:.0f}-{up:.0f}"
+                 self.nb_state = s
++                self._nb_save(D)
+         if pos is not None:
+             if edge:
+                 self.nb_log.append((int(i), edge, False))
+--- /dev/null
++++ b/tests/test_open_price_25dec.py
+@@ -0,0 +1,96 @@
++"""25 Dec 2026: the day's opening forward is a true option-pair price, never the index handed back while no pair quotes."""
++import json
++import os
++import sys
++from datetime import datetime, timedelta
++
++import numpy as np
++
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from apex import config, engine_main, greeks  # noqa: E402
++from apex.engine import council, paper  # noqa: E402
++from apex.engine.council import noise_brk  # noqa: E402
++
++DAY, W0 = "2026-12-23", "2026-12-29"
++T0 = datetime(2026, 12, 23, 9, 15, tzinfo=config.IST)
++INDEX, FWD = 25409.6, 25443.7                     # 23 Dec 09:15:00: the index, and the first true forward two seconds later
++
++
++class _Eng:
++    fwd, _fwd_t, _fwd_guess, greek, m = None, None, False, {}, None
++
++
++def _ctx(sec):
++    dt = T0 + timedelta(seconds=sec)
++    return {"now_s": dt.timestamp(), "now_dt": dt, "w0": W0, "spot": INDEX, "fut": FWD, "options": [], "by_key": {},
++            "blackout": {"on": False}}
++
++
++def _band(tmp_path):
++    b = {"prof": [0.002] * 375, "pc": 25426.89, "n_days": 14}
++    p = tmp_path / "band.json"
++    p.write_text(json.dumps({"days": {DAY: b}, "next": None}), encoding="utf-8")
++    return str(p)
++
++
++def _adapter(tmp_path, book):
++    council._DAYS.clear()
++    a = council.Adapter("noise_brk", DAY, W0)
++    a.strat.BAND = _band(tmp_path)
++    a.strat._pick = lambda *x: None                # the signal is what is tested, not the strike
++    return a
++
++
++def _run(a, eng, book, secs, price):
++    for s in secs:
++        c = _ctx(s)
++        eng.fwd, eng._fwd_guess, eng._fwd_t = *price(s), c["now_s"]
++        a.step(eng, book, c)
++
++
++def test_the_index_is_never_taken_as_the_opening_forward(tmp_path):
++    book, eng = paper.Book("noise_brk", config.VARIANTS["noise_brk"], DAY), _Eng()
++    a = _adapter(tmp_path, book)
++    _run(a, eng, book, range(0, 2), lambda s: (INDEX, True))
++    assert not np.isfinite(a.D.fwd[:2]).any() and a.strat.nb_open is None        # nothing to compare with yet
++    _run(a, eng, book, range(2, 10), lambda s: (FWD, False))
++    assert a.strat.nb_open == FWD and a.D.fwd_fresh[2]
++    _run(a, eng, book, range(10, 11), lambda s: (INDEX, True))                    # later in the day: the last true value stays
++    assert a.D.fwd[10] == FWD and not a.D.fwd_fresh[10]
++
++
++def test_a_restart_keeps_the_open_and_the_side(tmp_path):
++    book, eng = paper.Book("noise_brk", config.VARIANTS["noise_brk"], DAY), _Eng()
++    a = _adapter(tmp_path, book)
++    _run(a, eng, book, range(0, 420), lambda s: (FWD if s < 330 else FWD + 100.0, False))
++    assert a.strat.nb_state == 1 and [x[1] for x in a.strat.nb_log] == ["CE"]
++    book2 = paper.Book.from_json(json.loads(json.dumps(book.to_json())))
++    b = _adapter(tmp_path, book2)
++    _run(b, eng, book2, range(9000, 9200), lambda s: (FWD + 100.0, False))
++    assert b.strat.nb_open == FWD and b.strat.nb_state == 1 and b.strat.nb_log == []       # no second buy of the same break
++
++
++def test_a_first_start_after_the_open_does_not_invent_an_open(tmp_path):
++    book, eng = paper.Book("noise_brk", config.VARIANTS["noise_brk"], DAY), _Eng()
++    a = _adapter(tmp_path, book)
++    _run(a, eng, book, range(9000, 9200), lambda s: (FWD, False))
++    assert a.strat.nb_open is None and a.strat.nb_log == [] and "not seen" in a.strat.nb_why
++
++
++def test_the_engine_marks_a_forward_no_pair_priced():
++    from tests import test_wp2
++    rig = test_wp2.Rig("op25", "2026-10-21")
++    rig.warm()
++    live = engine_main.Engine(rig.t, rig.blob, "live")
++    live.load_registry()
++    e = rig.eng if getattr(rig.eng, "fwd", None) else live
++    real = greeks.synthetic_forward
++    try:
++        greeks.synthetic_forward = lambda k, c, p, fallback: fallback
++        e.compute_greeks(25010.0, 25060.0)
++        assert e._fwd_guess is True and e.fwd == 25010.0
++        greeks.synthetic_forward = lambda k, c, p, fallback: fallback + 47.5
++        e.compute_greeks(25010.0, 25060.0)
++        assert e._fwd_guess is False
++    finally:
++        greeks.synthetic_forward = real

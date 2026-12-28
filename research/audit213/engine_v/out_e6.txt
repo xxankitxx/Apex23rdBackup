@@ -1,0 +1,4 @@
+1 switch unset, no report  -> <title>Shadow books</title><meta http-equiv="refresh" content="10"><h2>Today's comparison is unavailable</h2><p>No current report yet. Checking every 10 seconds. If this persists, check the engine log for SHADOW 24.</p>
+2 APEX_SHADOW24=0          -> <title>Shadow books</title><meta http-equiv="refresh" content="10"><h2>Today's comparison is unavailable</h2><p>No current report yet. Checking every 10 seconds. If this persists, check the engine log for SHADOW 24.</p>
+3 APEX_SHADOW24=0, a report on disk -> <title>Shadow books</title><meta http-equiv="refresh" conten
+4 switch unset, a report on disk    -> b'<p>REPORT</p><script src="/static/shadow24.js"></script>'

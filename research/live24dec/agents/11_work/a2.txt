@@ -1,0 +1,13 @@
+cross table, wide = opening range 0.6 % or more of Nifty
+wide far >=0.5 54 lost 36 mean -3.50
+wide near 63 lost 33 mean +1.27
+not wide far >=0.5 7 lost 6 mean -6.62
+not wide near 414 lost 227 mean +1.21
+wide >=0.6 against the rest: far 117, 69 lost, -0.93 | near 421, 233 lost, +1.08 | gap -2.01 (-4.55 to +0.59)
+inside wide only: far 54, 36 lost, -3.50 | near 63, 33 lost, +1.27 | gap -4.77 (-9.25 to -0.26)
+inside widest 61: far 34, 25 lost, -5.04 | near 26, 18 lost, -2.21 | gap -2.83 (-9.12 to +3.01)
+correlation of distance and width 0.58
+rule per year: refused trades and what they made
+2024 4 sum +16 winners refused 2 sum +37
+2025 26 sum -123 winners refused 7 sum +76
+2026 31 sum -128 winners refused 10 sum +92

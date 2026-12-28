@@ -1,0 +1,47 @@
+[
+ {
+  "day": "2026-10-30",
+  "book": "spot_orb45",
+  "side": "PE",
+  "t_in": 1793335594.7,
+  "sold_pct": -5.4,
+  "own_pct": -20.3,
+  "own_hold_min": 40
+ },
+ {
+  "day": "2026-11-02",
+  "book": "noise_brk",
+  "side": "CE",
+  "t_in": 1793598780.0,
+  "sold_pct": -7.7,
+  "own_pct": -13.0,
+  "own_hold_min": 24
+ },
+ {
+  "day": "2026-11-26",
+  "book": "apex_edge",
+  "side": "PE",
+  "t_in": 1795674252.3,
+  "sold_pct": -9.4,
+  "own_pct": -9.7,
+  "own_hold_min": 21
+ },
+ {
+  "day": "2026-12-02",
+  "book": "ts_c20_9y",
+  "side": "PE",
+  "t_in": 1796189133.0932152,
+  "sold_pct": -5.3,
+  "own_pct": -10.5,
+  "own_hold_min": 24
+ },
+ {
+  "day": "2026-12-11",
+  "book": "noise_brk",
+  "side": "CE",
+  "t_in": 1796974080.0897982,
+  "sold_pct": -7.9,
+  "own_pct": -14.6,
+  "own_hold_min": 52
+ }
+]

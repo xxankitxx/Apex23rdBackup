@@ -117,9 +117,19 @@ assert.equal(run(missing).ready,false);
 // websocket messages, ATM shifts, day-to-date deltas, or rolls in place.
 s=warm(89); get(s).oi_chg=999999; s.chain[2][3]=-2000;
 absent(read(s).position);
+// docs/183 E-02. One fall of 1,000 in call OI on 50,000 at the centre strike, once per weight.
+// Weight 1/2: that contract's premium and IV did not move, so the fall is the positioning proxy
+// at half weight. 10 x 0.5 x 1000/50000 = 0.1. Before docs/182 every change counted in full (0.2).
+const weightOf=p=>p.facts.tables[0].rows.find(r=>r[0]===K+'CE')[8];
+const counted=(p,rr)=>p.facts.tables[1].rows.find(r=>r[0]===rr)[7];
 s=frame(90); s.chain[2][1]-=1000;
 const pos=read(s).position;
-near(pos.value,100*Math.tanh(.2));
+near(pos.value,100*Math.tanh(.1));
+assert.equal(weightOf(pos),'\u00d7\u00bd proxy');
+near(counted(pos,'CE'),-500); near(counted(pos,'PE'),0);
+// The old proxy number, every change at full weight, is still computed and kept in the record.
+assert.equal(pos.facts.record.oi_proxy_value,+(100*Math.tanh(.2)).toFixed(2));
+assert.equal(pos.facts.record.oi_proxy_value,19.74);
 near(pos.quality,5/21);
 near(flow(s,'PE').position.value,-pos.value);
 assert.equal(read(s).flow.value,0);
@@ -128,11 +138,29 @@ const same=frame(91); same.chain[2][1]=9876;
 near(read(same).position.value,pos.value);
 same.chain=[];
 absent(read(same).position);
+// Weight 1: the same fall with that call's premium and residual IV both up, as covering would
+// move them. It counts in full and earns the earlier number, now on evidence.
+s=warm(90); s.chain[2][1]-=1000; Object.assign(get(s),{bid:102,depth_bid:102,ask:102.1,iv:16});
+r=read(s).position;
+near(r.value,100*Math.tanh(.2));
+assert.equal(weightOf(r),'\u00d71 confirmed'); near(counted(r,'CE'),-1000);
+assert.equal(r.facts.record.oi_proxy_value,19.74);
+near(flow(s,'PE').position.value,-r.value);
+// Weight 0: premium and residual IV both down, as buyers leaving would move them. Set aside.
+s=warm(90); s.chain[2][1]-=1000; Object.assign(get(s),{bid:98,depth_bid:98,ask:98.1,iv:14});
+r=read(s).position;
+assert.equal(r.value,0);
+assert.equal(weightOf(r),'\u00d70 set aside'); near(counted(r,'CE'),0);
+assert.equal(r.facts.record.oi_proxy_value,19.74);
+near(r.quality,5/21);
 s=warm(90); s.chain[0][1]-=1000; s.chain[1][1]+=1000;
 assert.equal(read(s).position.value,0);
+// A put fall of 1,000 on 40,000 at half weight: 10 x 0.5 x 1000/40000 = 0.125. Old proxy 0.25.
 s=warm(90); s.chain[2][2]-=1000; s.chain.pop();
 r=read(s).position;
-near(r.value,-100*Math.tanh(.25));
+near(r.value,-100*Math.tanh(.125));
+near(counted(r,'PE'),-500); near(counted(r,'CE'),0);
+assert.equal(r.facts.record.oi_proxy_value,-(+(100*Math.tanh(.25)).toFixed(2)));
 near(r.quality,4/21);
 s=warm(90); s.chain[2][1]=0; absent(read(s).position);
 s=warm(90); s.chain.push(s.chain[2]); absent(read(s).position);
@@ -178,11 +206,19 @@ near(read(quiet).sellers.value,r.value);
 for (const change of [
     {published_s:null}, {published_s:start-1}, {published_s:start+500},
     {w0:'2026-12-29'}, {w0:'2026-12-15'}, {health:{lag_s:6}}, {feed:'RECONNECTING'}, {blackout:{on:true}},
-    {now:'2026-12-22 10:10:00'}, {reconnects:1}
+    {now:'2026-12-22 10:10:00'}
   ]) {
   s=warm(91); Object.assign(s,change);
   Object.values(read(s)).forEach(absent);
 }
+// docs/183 C-01. A reconnect is an interruption, not a new session. The queue baseline and the
+// wing IV window are dropped. The two dated REST polls stay (before docs/184 they went as well).
+s=warm(91); s.reconnects=1;
+r=read(s);
+absent(r.flow); absent(r.sellers);
+assert.equal(r.position.value,0); near(r.position.quality,5/21);
+flow.reset();
+absent(read(frame(91)).position);
 flow.reset();
 Object.values(read(frame(500))).forEach(absent);
 

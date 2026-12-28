@@ -1,0 +1,188 @@
+rows with no raw match 0 of 50756
+stop put on 2026-10-30 PE 22950 was -31.2 now -10.8
+stop put on 2026-11-02 CE 23250 was 5.6 now -10.4
+stop put on 2026-11-02 PE 23250 was -58.3 now -12.1
+stop put on 2026-11-03 CE 23550 was 11.8 now -10.2
+stop put on 2026-11-11 PE 25350 was 14.4 now -10.4
+stop put on 2026-11-12 CE 25350 was -37.6 now -10.6
+stop put on 2026-11-13 CE 25200 was -51.3 now -10.7
+stop put on 2026-11-13 PE 25150 was -18.8 now -10.6
+stop put on 2026-11-16 PE 25300 was -13.6 now -10.3
+stop put on 2026-11-17 CE 25300 was 18.4 now -11.7
+stop put on 2026-11-20 CE 25500 was 24.7 now -9.9
+stop put on 2026-11-23 PE 25650 was 10.3 now -11.3
+stop put on 2026-11-25 PE 25750 was -24.4 now -10.8
+stop put on 2026-11-30 CE 25800 was 7.6 now -10.1
+stop put on 2026-12-01 PE 26050 was -19.4 now -9.5
+as traded 30 {'days': 29, 'losing_days': 9, 'trades': 98, 'lost': 46, 'avg': np.float64(3.57), 'mid': np.float64(3.69), 'best': np.float64(92.8), 'worst': np.float64(-37.6), 'avg_without_best2': np.float64(2.34), 'day_avg': np.float64(11.27), 'was10_lost': 10, 'was10': 56} mean day over all sessions 10.90 compounded x9.13 without best day x4.50
+as traded 16 early {'days': 13, 'losing_days': 5, 'trades': 34, 'lost': 11, 'avg': np.float64(2.16), 'mid': np.float64(3.02), 'best': np.float64(20.6), 'worst': np.float64(-58.3), 'avg_without_best2': np.float64(1.02), 'day_avg': np.float64(4.16), 'was10_lost': 0, 'was10': 20} mean day over all sessions 3.38 compounded x1.16 without best day x0.91
+with todays stop 30 {'days': 29, 'losing_days': 10, 'trades': 102, 'lost': 50, 'avg': np.float64(3.51), 'mid': np.float64(1.67), 'best': np.float64(92.8), 'worst': np.float64(-17.9), 'avg_without_best2': np.float64(2.32), 'day_avg': np.float64(11.37), 'was10_lost': 14, 'was10': 59} mean day over all sessions 10.99 compounded x11.41 without best day x5.62
+with todays stop 16 early {'days': 13, 'losing_days': 4, 'trades': 37, 'lost': 15, 'avg': np.float64(3.28), 'mid': np.float64(1.95), 'best': np.float64(36.0), 'worst': np.float64(-12.1), 'avg_without_best2': np.float64(1.86), 'day_avg': np.float64(8.14), 'was10_lost': 3, 'was10': 22} mean day over all sessions 6.61 compounded x2.44 without best day x1.91
+            day        tm        book  rr   strike       cost  peak_bid                                                               reason
+37   2026-11-12  10:00:01  spot_orb45  CE  25350.0 -10.617636     1.690                                            TIME (15:00 book flatten)
+38   2026-11-13  09:30:42   apex_edge  PE  25200.0 -10.106000     5.449                                               STOP (premium -10.1 %)
+39   2026-11-13  10:19:25   apex_edge  CE  25150.0  19.738000    20.334                                             TARGET (premium +20.6 %)
+40   2026-11-13  14:04:02  spot_orb45  PE  25150.0 -10.644821     3.966                                            TIME (15:00 book flatten)
+41   2026-11-16  10:46:48  spot_orb45  PE  25300.0 -10.273753    11.217                                            TIME (15:00 book flatten)
+42   2026-11-16  11:05:13   apex_edge  PE  25350.0   0.751000    17.533                                               TIME (max hold 30 min)
+43   2026-11-17  09:35:05   apex_edge  PE  25400.0 -10.097000    14.481                                               STOP (premium -10.2 %)
+44   2026-11-17  09:42:42   apex_edge  CE  25250.0  20.138000    21.715                                             TARGET (premium +21.9 %)
+45   2026-11-17  09:50:42   apex_edge  CE  25300.0  20.420000    20.472                                             TARGET (premium +20.5 %)
+46   2026-11-18  09:25:44   apex_edge  CE  25300.0 -11.798000    -0.195                                               STOP (premium -10.9 %)
+47   2026-11-18  09:58:04   apex_edge  PE  25350.0   7.338000    17.733                                               TIME (max hold 30 min)
+48   2026-11-18  12:30:11  spot_orb45  PE  25250.0   6.603000    20.128  LOCK (209.80 fell 10.9 % from best 235.35; armed +18 % at 13:08:22)
+49   2026-11-18  13:16:55   apex_edge  PE  25250.0   6.902000    12.420                                               TIME (max hold 30 min)
+50   2026-11-18  14:37:34   apex_edge  CE  25200.0  -4.405000     2.960                                            TIME (15:00 book flatten)
+51   2026-11-19  09:36:40   apex_edge  PE  25200.0 -10.743000     1.224                                               STOP (premium -10.0 %)
+52   2026-11-19  10:00:02  spot_orb45  CE  25250.0  12.948000    13.321                                                BOOK at 25300 25300.0
+53   2026-11-19  10:26:50   apex_edge  CE  25200.0  19.580000    20.154                                             TARGET (premium +20.0 %)
+54   2026-11-20  09:26:19   apex_edge  CE  25350.0  18.545000    19.790                                             TARGET (premium +21.0 %)
+55   2026-11-20  10:20:54   apex_edge  CE  25400.0  19.381000    19.868                                             TARGET (premium +20.2 %)
+56   2026-11-20  10:37:47  spot_orb45  CE  25500.0  -9.907476    23.586                       BOOK at PDH 25595.2 (locked +18 % at 11:54:58)
+57   2026-11-20  11:05:13   apex_edge  CE  25450.0  19.944000    20.203                                             TARGET (premium +20.0 %)
+58   2026-11-23  09:27:26   apex_edge  PE  25850.0  20.605000    19.531                                             TARGET (premium +20.2 %)
+59   2026-11-23  09:37:06   apex_edge  PE  25800.0  -8.686000     1.786                                               STOP (premium -10.2 %)
+60   2026-11-23  09:59:42   apex_edge  PE  25750.0  19.259000    19.750                                             TARGET (premium +20.2 %)
+61   2026-11-23  10:51:49  spot_orb45  PE  25650.0 -11.279229    24.777  LOCK (148.70 fell 10.8 % from best 166.75; armed +18 % at 11:04:27)
+62   2026-11-25  09:25:43   apex_edge  CE  25700.0  19.741000    20.409                                             TARGET (premium +20.2 %)
+63   2026-11-25  09:38:27   apex_edge  CE  25700.0  -0.580000    11.003                                               TIME (max hold 30 min)
+64   2026-11-25  10:18:50  spot_orb45  CE  25750.0  33.342000    33.768                     BOOK at 25900 25900.0 (locked +18 % at 10:55:11)
+65   2026-11-25  12:16:18   apex_edge  PE  26000.0  19.227000    19.973                                             TARGET (premium +20.1 %)
+66   2026-11-25  13:06:53  spot_orb45  PE  25750.0 -10.809616     9.792                                            TIME (15:00 book flatten)
+67   2026-11-25  13:30:03   apex_edge  PE  25800.0  -7.397000    11.250                                               TIME (max hold 30 min)
+68   2026-11-25  14:23:05   apex_edge  CE  25750.0   6.200000     9.681                                               TIME (max hold 30 min)
+69   2026-11-26  09:30:32   apex_edge  PE  25850.0  19.757000    20.483                                             TARGET (premium +20.8 %)
+70   2026-11-26  09:51:13   apex_edge  PE  25850.0 -10.584000     1.572                                               STOP (premium -10.1 %)
+71   2026-11-26  10:18:20  spot_orb45  CE  25850.0   6.925000     7.249                                                BOOK at 25900 25900.0
+72   2026-11-26  11:54:14   apex_edge  PE  26000.0  -6.742000     0.323                                               TIME (max hold 30 min)
+73   2026-11-26  13:19:19   apex_edge  PE  25950.0  10.351000    18.681                                               TIME (max hold 30 min)
+74   2026-11-27  09:33:51   apex_edge  PE  25900.0   2.753000    11.555                                               TIME (max hold 30 min)
+75   2026-11-27  10:25:17  spot_orb45  PE  25850.0  17.776000    18.981                       BOOK at PDL 25734.0 (locked +18 % at 10:55:35)
+76   2026-11-27  11:38:55   apex_edge  PE  25750.0 -11.149000    12.363                                               STOP (premium -10.1 %)
+77   2026-11-27  12:05:55   apex_edge  CE  25650.0  -0.188000     9.835                                               TIME (max hold 30 min)
+78   2026-11-27  12:42:00   apex_edge  PE  25750.0  11.151000    13.381                                               TIME (max hold 30 min)
+79   2026-11-27  13:49:51   apex_edge  CE  25600.0  10.358000    18.153                                               TIME (max hold 30 min)
+80   2026-11-30  11:20:16  spot_orb45  CE  25800.0 -10.109267    19.142  LOCK (157.50 fell 10.5 % from best 175.90; armed +18 % at 12:10:56)
+81   2026-12-01  10:01:58  spot_orb45  PE  26050.0  -9.544043    10.413                              STOP (premium -20.2 %, hard stop -20 %)
+82   2026-12-02  10:00:17  spot_orb45  PE  25700.0   4.523000     4.973                                                BOOK at 25600 25600.0
+83   2026-12-04  09:34:27   apex_edge  CE  25600.0 -10.558000     4.213                                               STOP (premium -10.1 %)
+84   2026-12-04  10:03:13  spot_orb45  PE  25650.0  22.763000    23.907                     BOOK at 25500 25500.0 (locked +18 % at 10:04:06)
+85   2026-12-04  10:06:48   apex_edge  PE  25650.0 -12.915000     7.742                                               STOP (premium -11.9 %)
+86   2026-12-04  10:10:01  spot_orb45  CE  25650.0 -11.485000     1.954                              STOP (premium -12.4 %, hard stop -10 %)
+87   2026-12-04  13:31:17   apex_edge  CE  25700.0  21.246000    22.053                                             TARGET (premium +21.4 %)
+88   2026-12-04  13:47:14   apex_edge  CE  25750.0   2.848000    14.392                                               TIME (max hold 30 min)
+89   2026-12-07  09:25:05   apex_edge  CE  25650.0  19.782000    19.623                                             TARGET (premium +20.1 %)
+90   2026-12-07  10:16:51  spot_orb45  PE  25800.0 -11.498000     0.253                              STOP (premium -10.8 %, hard stop -10 %)
+91   2026-12-08  09:32:05   apex_edge  CE  25850.0  20.719000    21.211                                             TARGET (premium +21.3 %)
+92   2026-12-08  10:09:01  spot_orb45  CE  25900.0  92.758000    92.730                     BOOK at 26100 26100.0 (locked +18 % at 10:15:05)
+93   2026-12-08  10:29:57   apex_edge  CE  26050.0 -10.380000     4.829                                               STOP (premium -10.1 %)
+94   2026-12-08  10:39:43   apex_edge  PE  26200.0  18.579000    20.139                                             TARGET (premium +20.6 %)
+95   2026-12-08  13:37:36   apex_edge  PE  26050.0 -17.862000    13.377                                               STOP (premium -12.1 %)
+96   2026-12-09  10:33:24  spot_orb45  PE  26000.0   2.583000     2.908                                                BOOK at 25900 25900.0
+97   2026-12-10  09:39:15   apex_edge  CE  25900.0 -10.480000     2.270                                               STOP (premium -10.1 %)
+98   2026-12-10  10:43:23  spot_orb45  PE  25950.0 -10.442000    -0.196                              STOP (premium -10.1 %, hard stop -10 %)
+99   2026-12-11  10:14:46   apex_edge  CE  25700.0 -10.774000     0.758                                               STOP (premium -10.2 %)
+100  2026-12-11  10:58:26   apex_edge  PE  25750.0   7.260000    13.260                                               TIME (max hold 30 min)
+101  2026-12-11  12:20:20  spot_orb45  CE  25750.0  15.257000    15.487                                                BOOK at 25800 25800.0
+102  2026-12-11  14:30:37   apex_edge  CE  25900.0   6.815000    18.882                                            TIME (15:00 book flatten)
+103  2026-12-14  09:43:50   apex_edge  PE  26050.0  20.378000    20.608                                             TARGET (premium +20.9 %)
+104  2026-12-14  10:09:49   apex_edge  PE  26000.0 -10.697000     0.166                                               STOP (premium -10.3 %)
+105  2026-12-14  10:21:36   apex_edge  CE  25850.0  -3.291000    15.480                                               TIME (max hold 30 min)
+106  2026-12-15  09:27:10   apex_edge  PE  26050.0 -11.518000     3.028                                               STOP (premium -10.6 %)
+107  2026-12-15  09:30:58   apex_edge  PE  26050.0  19.797000    20.912                                             TARGET (premium +20.9 %)
+108  2026-12-15  09:38:08   apex_edge  PE  26000.0 -10.750000     0.000                                               STOP (premium -10.4 %)
+109  2026-12-15  09:47:09   apex_edge  PE  26000.0  17.613000    19.015                                             TARGET (premium +20.1 %)
+110  2026-12-16  09:25:01   apex_edge  CE  25800.0 -10.147000     7.141                                               STOP (premium -10.1 %)
+111  2026-12-16  10:02:50   apex_edge  PE  25850.0  -3.505000     9.272                                               TIME (max hold 30 min)
+112  2026-12-16  12:21:25  spot_orb45  PE  25750.0 -10.609000     8.753                              STOP (premium -10.1 %, hard stop -10 %)
+113  2026-12-17  09:38:18   apex_edge  PE  25600.0  19.041000    19.780                                             TARGET (premium +20.1 %)
+114  2026-12-17  10:03:30   apex_edge  PE  25600.0 -10.702000     8.115                                               STOP (premium -10.2 %)
+115  2026-12-17  10:34:51  spot_orb45  CE  25550.0   6.863000     8.202                                                BOOK at 25600 25600.0
+116  2026-12-17  11:01:38   apex_edge  CE  25550.0  -6.072000     4.560                                               TIME (max hold 30 min)
+117  2026-12-18  09:50:12   apex_edge  PE  25700.0 -10.765000     4.751                                               STOP (premium -10.1 %)
+118  2026-12-18  10:47:26  spot_orb45  CE  25700.0  11.319000    12.176                                                  BOOK at PDH 25729.6
+119  2026-12-18  11:35:28   apex_edge  CE  25700.0  19.341000    19.876                                             TARGET (premium +20.2 %)
+120  2026-12-18  12:25:12   apex_edge  PE  25800.0   5.246000     6.938                                               TIME (max hold 30 min)
+121  2026-12-21  10:09:48  spot_orb45  PE  25650.0 -11.097000    17.383                              STOP (premium -10.6 %, hard stop -10 %)
+122  2026-12-22  09:30:01   apex_edge  PE  25550.0  18.955000    19.942                                             TARGET (premium +20.4 %)
+123  2026-12-22  09:32:04   apex_edge  PE  25550.0 -11.037000     6.205                                               STOP (premium -10.3 %)
+124  2026-12-22  09:44:01   apex_edge  PE  25500.0 -10.570000     1.678                                               STOP (premium -10.2 %)
+125  2026-12-22  09:56:35   apex_edge  CE  25400.0 -11.887000     1.532                                               STOP (premium -10.4 %)
+126  2026-12-22  10:04:16  spot_orb45  PE  25500.0 -11.967000    -0.403                              STOP (premium -12.0 %, hard stop -10 %)
+127  2026-12-22  10:50:36   apex_edge  CE  25400.0 -10.114000    15.461                                               STOP (premium -10.4 %)
+128  2026-12-22  14:19:31   apex_edge  PE  25400.0  17.838000    19.615                                             TARGET (premium +24.7 %)
+129  2026-12-22  14:41:22   apex_edge  CE  25400.0  18.757000    18.828                                             TARGET (premium +20.2 %)
+130  2026-12-23  09:33:48   apex_edge  CE  25400.0  19.850000    20.150                                             TARGET (premium +20.2 %)
+131  2026-12-23  09:55:37   apex_edge  CE  25400.0 -11.224000     8.236                                               STOP (premium -10.8 %)
+132  2026-12-23  10:22:22  spot_orb45  PE  25450.0 -10.465000    12.927                              STOP (premium -10.0 %, hard stop -10 %)
+133  2026-12-23  14:16:55  spot_orb45  CE  25500.0   6.360000     7.238                                                BOOK at 25500 25500.0
+134  2026-12-23  14:43:04   apex_edge  CE  25500.0 -10.403000     2.406                                               STOP (premium -10.0 %)
+135  2026-12-24  09:28:57   apex_edge  PE  25500.0  20.984000    21.373                                             TARGET (premium +21.0 %)
+136  2026-12-24  10:00:13  spot_orb45  PE  25450.0  11.541000    23.613  LOCK (167.60 fell 10.1 % from best 186.40; armed +18 % at 10:17:51)
+137  2026-12-24  11:06:54   apex_edge  PE  25400.0 -10.362000     0.097                                               STOP (premium -10.1 %)
+138  2026-12-24  11:45:59   apex_edge  CE  25350.0  -1.779000     6.472                                               TIME (max hold 30 min)
+--- A pf 10/3
+conductor_pf               day +10.99->+8.34 gain -2.65 [-6.2,+0.7] odd +0.88 even -6.18 h1 -2.76 h2 -2.54 nobest -3.55 days +6/-12 | lost 50/102->41/105 losing days 10->11 avg +3.51->+2.42 chg 63 on 18d
+  16 early                 day +6.61->+5.67 gain -0.94 [-3.0,+0.2] odd -0.01 even -1.86 h1 -0.10 h2 -1.78 nobest -1.09 days +3/-2 | lost 15/37->15/37 losing days 4->5 avg +3.28->+2.84 chg 10 on 5d
+  from 2 Dec               day +7.93->+5.69 gain -2.24 [-6.8,+1.9] odd -3.40 even -0.93 h1 -0.94 h2 -3.39 nobest -3.26 days +3/-6 | lost 30/57->27/59 losing days 5->4 avg +2.87->+1.96 chg 26 on 9d
+--- C pp
+conductor_pp               day +10.99->+7.35 gain -3.64 [-9.1,+0.7] odd -1.95 even -5.34 h1 -3.93 h2 -3.35 nobest -4.25 days +10/-9 | lost 50/102->52/99 losing days 10->12 avg +3.51->+2.54 chg 37 on 15d
+  16 early                 day +6.61->+5.72 gain -0.89 [-5.4,+3.5] odd -6.28 even +4.51 h1 +2.83 h2 -4.60 nobest -2.34 days +5/-4 | lost 15/37->14/36 losing days 4->5 avg +3.28->+2.58 chg 23 on 9d
+  from 2 Dec               day +7.93->+4.86 gain -3.07 [-12.1,+2.5] odd -6.00 even +0.24 h1 -9.15 h2 +2.34 nobest -3.82 days +9/-5 | lost 30/57->30/55 losing days 5->5 avg +2.87->+2.07 chg 26 on 10d
+--- D pl 0.5
+conductor_pl               day +10.99->+11.13 gain +0.14 [-2.9,+2.8] odd -1.23 even +1.50 h1 -0.24 h2 +0.51 nobest -0.44 days +6/-3 | lost 50/102->45/95 losing days 10->8 avg +3.51->+3.80 chg 11 on 9d
+  16 early                 day +6.61->+3.63 gain -2.98 [-5.9,-0.7] odd -2.43 even -3.53 h1 -4.51 h2 -1.45 nobest -3.18 days +0/-3 | lost 15/37->15/34 losing days 4->4 avg +3.28->+2.20 chg 3 on 3d
+  from 2 Dec               day +7.93->+8.11 gain +0.18 [-2.0,+2.2] odd +0.85 even -0.56 h1 -2.51 h2 +2.58 nobest -0.50 days +3/-2 | lost 30/57->28/53 losing days 5->4 avg +2.87->+3.18 chg 6 on 5d
+--- H pp+pl
+pair                       day +10.99->+7.92 gain -3.07 [-9.1,+2.1] odd -2.03 even -4.11 h1 -2.55 h2 -3.59 nobest -3.76 days +12/-10 | lost 50/102->47/92 losing days 10->10 avg +3.51->+2.86 chg 40 on 20d
+  16 early                 day +6.61->+3.08 gain -3.53 [-8.3,+1.5] odd -8.73 even +1.66 h1 -2.46 h2 -4.61 nobest -5.16 days +3/-6 | lost 15/37->14/34 losing days 4->5 avg +3.28->+1.49 chg 19 on 9d
+  from 2 Dec               day +7.93->+4.49 gain -3.44 [-12.4,+2.7] odd -5.60 even -1.00 h1 -12.10 h2 +4.27 nobest -4.34 days +8/-6 | lost 30/57->28/51 losing days 5->4 avg +2.87->+2.13 chg 26 on 12d
+--- B p4 rest2
+conductor_p4               day +10.99->+5.74 gain -5.26 [-12.5,+2.0] odd +1.26 even -11.78 h1 +0.91 h2 -11.42 nobest -7.52 days +9/-17 | lost 50/102->88/160 losing days 10->13 avg +3.51->+1.50 chg 108 on 26d
+  16 early                 day +6.61->+7.69 gain +1.08 [+0.0,+2.6] odd +2.16 even +0.00 h1 +0.59 h2 +1.57 nobest +0.32 days +2/-0 | lost 15/37->13/33 losing days 4->4 avg +3.28->+4.14 chg 4 on 2d
+  from 2 Dec               day +7.93->-2.57 gain -10.50 [-21.4,+0.9] odd -19.28 even -0.62 h1 -15.66 h2 -5.91 nobest -14.92 days +6/-11 | lost 30/57->56/97 losing days 5->9 avg +2.87->-0.01 chg 76 on 17d
+--- B p4 no rest
+conductor_p4               day +10.99->+12.49 gain +1.50 [-16.8,+22.8] odd +4.62 even -1.62 h1 +23.69 h2 -20.69 nobest -7.54 days +11/-15 | lost 50/102->130/239 losing days 10->17 avg +3.51->+1.21 chg 183 on 26d
+  16 early                 day +6.61->+6.61 gain +0.00 [+0.0,+0.0] odd +0.00 even +0.00 h1 +0.00 h2 +0.00 nobest +0.00 days +0/-0 | lost 15/37->15/37 losing days 4->4 avg +3.28->+3.28 chg 0 on 0d
+  from 2 Dec               day +7.93->-10.74 gain -18.67 [-33.9,-4.4] odd -25.62 even -10.86 h1 -21.23 h2 -16.40 nobest -23.61 days +5/-12 | lost 30/57->81/142 losing days 5->11 avg +2.87->-0.75 chg 119 on 17d
+--- B p4 rest1
+conductor_p4               day +10.99->+11.47 gain +0.48 [-5.8,+7.5] odd +7.92 even -6.96 h1 +3.26 h2 -2.30 nobest -1.65 days +9/-18 | lost 50/102->58/119 losing days 10->14 avg +3.51->+3.15 chg 103 on 27d
+  16 early                 day +6.61->+6.71 gain +0.10 [-3.2,+3.4] odd +0.98 even -0.78 h1 +1.86 h2 -1.67 nobest -0.92 days +2/-2 | lost 15/37->10/27 losing days 4->5 avg +3.28->+4.14 chg 10 on 4d
+  from 2 Dec               day +7.93->+5.99 gain -1.94 [-10.3,+7.8] odd -11.31 even +8.59 h1 -8.11 h2 +3.54 nobest -5.83 days +5/-12 | lost 30/57->37/70 losing days 5->9 avg +2.87->+1.97 chg 67 on 17d
+--- F p4 yields
+conductor_p4               day +10.99->+6.50 gain -4.50 [-10.8,+1.5] odd -1.38 even -7.62 h1 +4.23 h2 -13.22 nobest -5.93 days +8/-18 | lost 50/102->96/174 losing days 10->13 avg +3.51->+1.55 chg 90 on 26d
+  16 early                 day +6.61->+7.69 gain +1.08 [+0.0,+2.6] odd +2.16 even +0.00 h1 +0.59 h2 +1.57 nobest +0.32 days +2/-0 | lost 15/37->13/33 losing days 4->4 avg +3.28->+4.14 chg 4 on 2d
+  from 2 Dec               day +7.93->-3.91 gain -11.84 [-20.6,-3.2] odd -15.36 even -7.87 h1 -15.91 h2 -8.22 nobest -14.76 days +3/-14 | lost 30/57->63/107 losing days 5->9 avg +2.87->-0.06 chg 64 on 17d
+--- F c20_9y yields
+conductor_p4               day +10.99->+11.90 gain +0.90 [-16.9,+22.6] odd -2.97 even +4.77 h1 +21.88 h2 -20.08 nobest -9.02 days +11/-17 | lost 50/102->132/238 losing days 10->18 avg +3.51->+1.18 chg 136 on 28d
+  16 early                 day +6.61->+9.04 gain +2.43 [-0.3,+5.8] odd +3.36 even +1.50 h1 +0.00 h2 +4.86 nobest +0.80 days +2/-1 | lost 15/37->24/54 losing days 4->3 avg +3.28->+3.35 chg 17 on 3d
+  from 2 Dec               day +7.93->-9.23 gain -17.16 [-30.3,-5.2] odd -16.71 even -17.66 h1 -18.57 h2 -15.90 nobest -19.47 days +5/-11 | lost 30/57->77/134 losing days 5->12 avg +2.87->-0.61 chg 77 on 16d
+--- F random yields
+conductor_p4               day +10.99->+5.94 gain -5.06 [-13.6,+3.4] odd -3.13 even -6.98 h1 -5.35 h2 -4.76 nobest -7.55 days +12/-18 | lost 50/102->144/245 losing days 10->14 avg +3.51->+1.05 chg 143 on 30d
+  16 early                 day +6.61->-5.58 gain -12.19 [-18.8,-6.1] odd -15.33 even -9.04 h1 -12.96 h2 -11.41 nobest -13.34 days +3/-12 | lost 15/37->67/109 losing days 4->9 avg +3.28->-0.70 chg 72 on 15d
+  from 2 Dec               day +7.93->+1.96 gain -5.97 [-20.2,+7.5] odd -7.03 even -4.78 h1 -17.78 h2 +4.53 nobest -10.54 days +7/-10 | lost 30/57->85/138 losing days 5->8 avg +2.87->+0.66 chg 81 on 17d
+('A', 'pf 10/3') 0.07 [('09:28:57', '09:35:17', 'apex_edge', 1.9), ('10:00:13', '10:26:48', 'spot_orb45', 11.54), ('11:06:54', '11:10:50', 'apex_edge', -10.36), ('11:45:59', '12:15:59', 'apex_edge', -1.78)]
+('B', 'p4 rest2') 11.93 [('09:28:57', '09:45:54', 'apex_edge', 20.98), ('09:58:00', '10:03:48', 'noise_brk', 4.11), ('10:09:00', '10:14:56', 'noise_brk', 4.07), ('11:05:42', '11:13:22', 'ts_c20_9y', -16.01), ('11:28:00', '11:33:02', 'noise_brk', 3.51), ('11:45:59', '12:15:59', 'apex_edge', -1.78)]
+('C', 'pp') 27.73 [('09:28:57', '09:45:54', 'apex_edge', 20.98), ('10:00:13', '10:19:52', 'spot_orb45', 19.91), ('11:06:54', '11:10:50', 'apex_edge', -10.36), ('11:45:59', '12:15:59', 'apex_edge', -1.78)]
+('D', 'pl 0.5') 18.81 [('09:28:57', '09:45:54', 'apex_edge', 20.98), ('10:00:13', '10:26:48', 'spot_orb45', 11.54), ('11:06:54', '11:10:50', 'apex_edge', -10.36), ('11:45:59', '12:15:59', 'apex_edge', -1.78)]
+('A', 'pf 10/3') | re-priced 30 losers made winners 11 winners made losers 0 winners made smaller 17 gain on losers +134 on winners -216 | gone 0 of them winners 0 sum +0 | added 3 lost 2 sum -21
+('C', 'pp') | re-priced 16 losers made winners 0 winners made losers 4 winners made smaller 9 gain on losers +13 on winners -116 | gone 3 of them winners 1 sum +3 | added 0 lost 0 sum +0
+('D', 'pl 0.5') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 9 of them winners 3 sum -12 | added 2 lost 1 sum -9
+           day        book  rr   strike       cost
+1   2026-11-12  spot_orb45  CE  25350.0 -10.617636
+21  2026-11-20  spot_orb45  CE  25500.0  -9.907476
+25  2026-11-23  spot_orb45  PE  25650.0 -11.279229
+31  2026-11-25  spot_orb45  CE  25750.0  33.342000
+46  2026-12-02  spot_orb45  PE  25700.0   4.523000
+66  2026-12-11  spot_orb45  CE  25750.0  15.257000
+76  2026-12-16  spot_orb45  PE  25750.0 -10.609000
+85  2026-12-21  spot_orb45  PE  25650.0 -11.097000
+94  2026-12-22  spot_orb45  PE  25500.0 -11.967000
+('H', 'pp+pl') | re-priced 12 losers made winners 0 winners made losers 4 winners made smaller 7 gain on losers +6 on winners -101 | gone 12 of them winners 4 sum -9 | added 2 lost 1 sum -9
+('B', 'p4 rest2') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 25 of them winners 16 sum +159 | added 83 lost 47 sum +42
+('B', 'p4 no rest') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 23 of them winners 12 sum +97 | added 160 lost 91 sum +28
+('B', 'p4 rest1') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 43 of them winners 23 sum +132 | added 60 lost 28 sum +150
+('F', 'p4 yields') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 9 of them winners 7 sum +73 | added 81 lost 48 sum -16
+('F', 'c20_9y yields') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 0 of them winners 0 sum +0 | added 136 lost 82 sum -76
+('F', 'random yields') | re-priced 0 losers made winners 0 winners made losers 0 winners made smaller 0 gain on losers +0 on winners +0 | gone 0 of them winners 0 sum +0 | added 143 lost 94 sum -101
+opening range trades on the three wrong-range days [['2026-11-25', 'CE', 33.342], ['2026-11-25', 'PE', -10.809616088867188], ['2026-12-01', 'PE', -9.544042587280273], ['2026-12-10', 'PE', -10.442]]

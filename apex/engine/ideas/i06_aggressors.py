@@ -41,17 +41,15 @@ _NEED = WIN + 40     # rows read per contract (5 min + a little extra for the ti
 
 
 def _recent(hist, key):
-    """The newest _NEED rows of one contract's 1-Hz history, oldest -> newest (a copy), or None.
-    Reads the ring directly so the full hour is not concatenated for every contract (History.table copies
-    IDEAS_HIST_S rows); falls back to History.table if the ring layout is not what we expect."""
-    tab = hist.table(key)          # History.table is a zero-copy view (29 Oct); copy only the rows used
-    return None if tab is None else np.array(tab[-_NEED:])
+    """Read-only view. The classifier immediately packs these rows into its padded array."""
+    tab = hist.table(key)
+    return None if tab is None else tab[-_NEED:]
 
 
-def _classify(X, now):
+def _classify(X, now, ttq_col=7):
     """X: (k, m, ncol) right-aligned histories of k contracts (nan-padded). -> (buy, sell, in1) each (k, m-1):
     aggressive buy / sell qty per second, inside the last WIN s, and a mask for the last WIN1 s. One vectorised pass."""
-    T, ltp, bid, ask, ttq = X[:, :, 0], X[:, :, 1], X[:, :, 2], X[:, :, 3], X[:, :, 7]
+    T, ltp, bid, ask, ttq = X[:, :, 0], X[:, :, 1], X[:, :, 2], X[:, :, 3], X[:, :, ttq_col]
     with np.errstate(invalid="ignore"):
         dv = np.diff(ttq, axis=1)
         dv = np.where(np.isfinite(dv) & (dv > 0), dv, 0.0)
@@ -104,10 +102,15 @@ class Idea:
         acc = {"CE": [0.0, 0.0, 0.0, 0.0], "PE": [0.0, 0.0, 0.0, 0.0]}   # buy5 sell5 buy1 sell1
         if n_ok >= 4:
             m = max(len(t) for t in tabs)
-            X = np.full((n_ok, m, tabs[0].shape[1]), np.nan)
+            # Only time, last, bid, ask and cumulative volume enter the tick rule.
+            X = np.empty((n_ok, m, 5))
             for j, t in enumerate(tabs):
-                X[j, m - len(t):] = t
-            B, S, in1 = _classify(X, now)
+                pad = m - len(t)
+                if pad:
+                    X[j, :pad] = np.nan
+                X[j, pad:, :4] = t[:, :4]
+                X[j, pad:, 4] = t[:, 7]
+            B, S, in1 = _classify(X, now, ttq_col=4)
             b5, s5 = B.sum(axis=1), S.sum(axis=1)
             b1, s1 = (B * in1).sum(axis=1), (S * in1).sum(axis=1)
             for j, rr in enumerate(keys):

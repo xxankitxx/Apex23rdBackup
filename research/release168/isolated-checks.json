@@ -1,0 +1,112 @@
+{
+  "as_of_utc": "2026-12-22 06:15:23 UTC",
+  "candidate": "research/release168/live-evidence.patch",
+  "sha256": "08F3704A8932A7F0E48D0602827D08C123848627EE7824DE7639AD12014D537C",
+  "scope": "V8 in-memory evaluation of synthetic JavaScript suites. No Node runtime on the trading host. No production data, DOM browser, Python, feed, replay or latency test. The Node-style path, fs, vm, performance and assertions are adapters. The session suite supplies fake file, pipe and minimal DOM objects. Assertion counts include loop iterations, not unique test cases.",
+  "harness": "(list,ref=\"delta\")=>{\n let logsOut=[];const files={...load(\"src\"),...load(ref)},logs=[];\n const ob={};let count=0;\n const path=(...a)=>{let s=[];for(let part of a.join('/').split('/')){if(part==='..')s.pop();else if(part&&part!=='.')s.push(part)}return s.join('/')};\n const read=f=>{if(!files[f])throw Error('missing: '+f);return files[f]};\n const check=(x,y)=>{count++;if(!x)throw Error(String(y??x).slice(0,260))};\n Object.assign(check,{ok:check,equal:(x,y,m)=>check(Object.is(x,y),m??x+' != '+y),notEqual:(x,y,m)=>check(!Object.is(x,y),m??x+' == '+y),deepEqual:(x,y,m)=>check(JSON.stringify(x)===JSON.stringify(y),m??JSON.stringify(x)+' vs '+JSON.stringify(y)),match:(s,p)=>check(p.test(s),s+' !~ '+p),doesNotMatch:(s,p)=>check(!p.test(s),s+' =~ '+p)});\n const vm={runInNewContext:(src,ctx={})=>new Function(...Object.keys(ctx),src.endsWith(';assess')?src.replace(/;assess$/, ';return assess'):src)(...Object.values(ctx))};\n function run(file,main=false){\n const module={exports:{}},dir=file.slice(0,file.lastIndexOf('/'));\n const req=p=>({'node:fs':{readFileSync:read},'node:path':{join:path,resolve:path},'node:vm':vm,'node:assert/strict':check}[p]||run(path(dir,p)));\n req.main=main?module:null;\n new Function('require','__dirname','module','global','console','window','performance',read(file).replace(\"global.window = {};\", \"window=global.window = {};\"))(req,dir,module,ob,{log:(...a)=>logs.push(a.join(' '))},ob.window,{now:()=>Date.now()});return module.exports}\n for(const name of list){let n=count;try{run(\"research/design157/live_\"+name+\".cjs\",true);logsOut.push([name,'ok',count-n,logs.splice(0)])}catch(e){logsOut.push([name,count-n,e.stack?.slice(0,590)])}}\ntext(logsOut.map(x=>x.slice(0,3)));}",
+  "results": [
+    {
+      "name": "stocks",
+      "status": "ok",
+      "count": 5762,
+      "logs": [
+        "PASS · Nifty participation, missing data, unobserved weights, sign, timing, session changes and 3,640 bounded-window evaluations"
+      ]
+    },
+    {
+      "name": "avwap",
+      "status": "ok",
+      "count": 146,
+      "logs": [
+        "PASS eight independent contracts, futures, mirrored scores, caps, cancellation, selection, sequence and stale/reconnect guards."
+      ]
+    },
+    {
+      "name": "flows",
+      "status": "ok",
+      "count": 260,
+      "logs": [
+        "PASS translated convex smile, falling wing, no-fill and common queue moves, frozen OI band, receipt reset and subsecond baseline.",
+        "PASS: live queue, size, side, strike, OI, seller residuals, duplicates, missing data, session continuity."
+      ]
+    },
+    {
+      "name": "coverage",
+      "status": "ok",
+      "count": 58,
+      "logs": [
+        "PASS 50 stocks, sign, weights, stale and duplicate coverage, no mixed price sources, both option sides, weekly expiry and confirmed futures anchors."
+      ]
+    },
+    {
+      "name": "model",
+      "status": "ok",
+      "count": 22246,
+      "logs": [
+        "Model agrees with the approved design on 1476 score cases.",
+        "Journal timing, side, source, strike, account, expiry, stale and restart checks passed.",
+        "Integrated synthetic six-factor readings reached 81.363 covered points. Insufficient bid size withheld the score."
+      ]
+    },
+    {
+      "name": "session",
+      "status": "ok",
+      "count": 370,
+      "logs": [
+        "PASS constructed session observer, expiry, depth, costs, entry, restart, closed result, time and panel contracts.",
+        "PASS 142 synthetic state publications with 50 constituents. Largest observed snapshot in characters 102959"
+      ]
+    },
+    {
+      "name": "scores",
+      "status": "ok",
+      "count": 110390,
+      "logs": [
+        "PASS independent contributions, 8 premiums, futures, 21 strikes, 10 IV legs, 50 constituents, 10,000 score invariants, publication reuse and frozen entries."
+      ]
+    },
+    {
+      "name": "levels",
+      "status": "ok",
+      "count": 2421,
+      "logs": [
+        "Side Watch and independent zone checks passed, including 2,500 synthetic observations"
+      ]
+    }
+  ],
+  "files": [
+    "apex/breadth_live.py",
+    "apex/config.py",
+    "apex/dashboard_anchors.py",
+    "apex/engine/avwap.py",
+    "apex/engine/conductor.py",
+    "apex/engine/guard.py",
+    "apex/engine/indicators.py",
+    "apex/engine/indpanel.py",
+    "apex/engine/premium_plan.py",
+    "apex/engine/sidewatch_samples.py",
+    "apex/engine/summit_entry.py",
+    "apex/engine/summit_net.py",
+    "apex/engine_main.py",
+    "apex/evidence_recorder.py",
+    "apex/feed_breeze.py",
+    "apex/forecast_lab/core.py",
+    "apex/forecast_lab/live.py",
+    "apex/gateway.py",
+    "apex/option_swings.py",
+    "apex/session_evidence.cjs",
+    "apex/static/app.js",
+    "apex/static/index.html",
+    "apex/static/insight-levels.js",
+    "apex/static/insight-model.js",
+    "apex/static/insight-research.js",
+    "apex/static/insights.js",
+    "apex/static/panels.js",
+    "apex/static/session-panel.css",
+    "apex/static/session-panel.js",
+    "research/design157/live_session.cjs",
+    "research/design157/live_ui.cjs",
+    "run_apex.py",
+    "tests/test_session_evidence_168.py"
+  ]
+}

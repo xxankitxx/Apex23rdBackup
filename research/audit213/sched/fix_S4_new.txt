@@ -1,0 +1,14 @@
+    try:
+        k = C.WinDLL("kernel32", use_last_error=True)
+        k.GetCurrentProcess.restype = W.HANDLE
+        proc = W.HANDLE(k.GetCurrentProcess())
+        if k.GetPriorityClass(proc) == 0x20:  # NORMAL_PRIORITY_CLASS
+            k.SetPriorityClass(proc, 0x8000)  # ABOVE_NORMAL_PRIORITY_CLASS
+        names = {0x20: "NORMAL", 0x40: "IDLE", 0x80: "HIGH", 0x100: "REALTIME", 0x4000: "BELOW_NORMAL", 0x8000: "ABOVE_NORMAL"}
+        effective = names.get(k.GetPriorityClass(proc), "UNKNOWN") + "_PRIORITY_CLASS"
+        if effective != "ABOVE_NORMAL_PRIORITY_CLASS":
+            log(f"WARNING: {module} priority {effective}, expected ABOVE_NORMAL_PRIORITY_CLASS")
+        else:
+            log(f"{module} priority verified: {effective}")
+    except Exception as exc:
+        log(f"WARNING: {module} priority unverified ({type(exc).__name__})")

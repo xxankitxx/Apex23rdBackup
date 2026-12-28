@@ -1,0 +1,12 @@
+book,main_cause,verdict,change,evidence
+t28_ts,normal-day pullbacks lose from the start; +20 % arm gives back mid-size gains,KEEP,none,"185 trades 116 lost, -0.18 a trade after costs; exit differs from t28_gap on 17 trades; two years +0.13 (-0.19 to +0.42)"
+t28_fill,costs: 257 filler trades make +0.27 before and -0.30 after costs; result rests on 25 Nov and 13 Nov (dead feed),KEEP,none (swing-rule fix of 24 Dec already installed),"avg +0.03; without best day -3.05 % a day; without best two trades -0.14; used by older accounts, so keep as the one filler book"
+t28_core_fill,costs on 272 fillers plus poor pullbacks; same fillers as t28_d46_fill,RETIRE,stop; duplicate,88 % of its fillers are in t28_d46_fill and 75 % in t28_fill; avg -0.43; buys below the 0.52 delta floor
+t28_d46_fill,costs on 251 fillers,RETIRE,stop; duplicate,81 % of its fillers are in t28_fill; avg -0.27; fillers alone lose 3.8 % a day; buys below the 0.52 delta floor
+t28_gap_ts,same as t28_ts,RETIRE,stop; duplicate,"185 trades, 116 lost, same average as t28_ts in the 30 sessions; data-gap rule never separated them"
+t28_ivfall,fewer pullbacks and retests than t28_gap; the rest lose the same way,KEEP,none; entry check is a weak lead,"skipped 60 t28_gap trades (37 losers, 23 winners); day +2.47 (-0.64 to +6.02), early +2.08; better than only 70 % and 87 % of random skips"
+t28_bidpile,same as t28_gap; check almost never acts,RETIRE,stop; duplicate,176 of 177 trades are t28_gap trades; the 8 skipped averaged +5.6 %
+t28_st20,wider 20-point trail lets expiry-day losers run,RETIRE,stop,"same entries: 40 trades worse, 7 better; day -2.89 (-5.22 to -0.89), early -1.99, two years -0.11 a trade; only 6 expiry days"
+t28_fwd,too many expiry retests on a jumpier price; loses before costs,RETIRE,stop once the older accounts that read it are gone; first-minute fault fixed 24 Dec does not explain it,"228 trades: retests -1.04 before costs, -1.65 after; 1, 8, 15 and 22 Dec made -30, -38, -59, -56 %; early also negative"
+t28_mh15,normal-day pullbacks lose from the start,KEEP,none; the 15-minute limit is a lead,"same entries day +1.76 (-0.64 to +4.28), odd +0.43 even +3.09, early +0.76, two years +0.27 (-0.23 to +0.77)"
+t28_tt8,normal-day pullbacks lose from the start,KEEP,none; its lead over t28_gap is not proven,"same entries day +3.84 (+0.90 to +6.83), odd +5.52 even +2.17, but early -0.80 and two years +0.13 (-0.43 to +0.66), second year -0.50"

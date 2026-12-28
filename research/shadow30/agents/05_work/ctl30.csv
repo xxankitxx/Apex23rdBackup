@@ -1,0 +1,635 @@
+set,day,cost,room.75,room1,room1.25,high1,high2,high4
+random_entry,2026-10-21,-5.599,False,False,False,False,False,True
+random_entry,2026-10-21,1.653,True,False,False,True,True,True
+random_entry,2026-10-21,-0.68,False,False,False,False,False,True
+random_entry,2026-10-21,-3.338,False,False,False,False,True,True
+random_entry,2026-10-21,-3.29,False,False,False,False,False,True
+random_entry,2026-10-21,3.418,False,False,False,True,True,True
+random_entry,2026-10-22,-5.192,False,False,False,False,False,True
+random_entry,2026-10-22,-3.576,False,False,False,False,True,True
+random_entry,2026-10-22,-4.183,False,False,False,False,False,True
+random_entry,2026-10-22,9.907,False,False,False,True,True,True
+random_entry,2026-10-22,-5.159,True,False,False,False,False,True
+random_entry,2026-10-22,7.84,True,False,False,False,False,False
+random_entry,2026-10-23,2.412,False,False,False,False,True,True
+random_entry,2026-10-23,-3.966,False,False,False,False,False,False
+random_entry,2026-10-23,7.032,False,False,False,False,False,True
+random_entry,2026-10-23,-0.192,False,False,False,False,False,False
+random_entry,2026-10-23,-6.019,False,False,False,False,True,True
+random_entry,2026-10-26,1.702,False,False,False,False,False,False
+random_entry,2026-10-26,-4.703,False,False,False,False,False,False
+random_entry,2026-10-26,-4.921,False,False,False,False,False,True
+random_entry,2026-10-26,-5.338,False,False,False,True,True,True
+random_entry,2026-10-26,-8.257,True,False,False,True,True,True
+random_entry,2026-10-26,-1.973,False,False,False,False,False,False
+random_entry,2026-10-27,-7.706,False,False,False,False,False,False
+random_entry,2026-10-27,-3.358,False,False,False,False,False,False
+random_entry,2026-10-27,-6.8,False,False,False,False,False,False
+random_entry,2026-10-27,-14.322,False,False,False,False,False,False
+random_entry,2026-10-27,22.256,False,False,False,False,True,True
+random_entry,2026-10-27,-21.218,False,False,False,False,False,False
+random_entry,2026-10-27,-15.972,True,True,True,False,True,True
+random_entry,2026-10-28,-4.184,False,False,False,False,False,True
+random_entry,2026-10-28,-4.7,True,False,False,False,False,True
+random_entry,2026-10-28,-3.286,True,True,True,False,True,True
+random_entry,2026-10-28,-3.077,False,False,False,False,False,True
+random_entry,2026-10-28,5.139,True,False,False,False,True,True
+random_entry,2026-10-29,-4.037,False,False,False,False,True,True
+random_entry,2026-10-29,2.007,True,True,True,False,False,False
+random_entry,2026-10-29,5.684,True,False,False,False,False,True
+random_entry,2026-10-29,0.728,False,False,False,False,True,True
+t28_gap normal,2026-10-29,7.299,True,False,False,False,False,False
+t28_gap normal,2026-10-29,-10.646,False,False,False,False,False,False
+random_entry,2026-10-30,-3.057,False,False,False,False,False,True
+random_entry,2026-10-30,-8.976,False,False,False,False,False,False
+random_entry,2026-10-30,-6.639,False,False,False,True,True,True
+random_entry,2026-10-30,-5.509,False,False,False,True,True,True
+random_entry,2026-10-30,-9.13,True,False,False,False,False,True
+random_entry,2026-10-30,-8.522,False,False,False,True,True,True
+random_entry,2026-10-30,1.044,False,False,False,False,True,True
+random_entry,2026-10-30,-5.748,False,False,False,False,False,True
+t28_gap normal,2026-10-30,10.536,True,False,False,False,False,False
+t28_gap normal,2026-10-30,-10.941,False,False,False,False,False,False
+t28_gap normal,2026-10-30,3.132,True,False,False,False,False,False
+t28_gap normal,2026-10-30,0.973,True,True,False,False,False,False
+t28_gap normal,2026-10-30,-10.91,False,False,False,False,False,False
+random_entry,2026-11-02,-5.695,True,False,False,False,False,False
+random_entry,2026-11-02,1.548,False,False,False,False,False,True
+random_entry,2026-11-02,-7.826,True,False,False,True,True,True
+random_entry,2026-11-02,-4.109,True,False,False,False,False,False
+random_entry,2026-11-02,-3.4,False,False,False,True,True,True
+random_entry,2026-11-02,-1.369,False,False,False,False,False,False
+random_entry,2026-11-02,4.582,False,False,False,False,True,True
+random_entry,2026-11-02,8.418,True,False,False,False,False,True
+random_entry,2026-11-02,15.884,False,False,False,False,False,False
+random_entry,2026-11-02,-7.715,True,True,False,True,True,True
+t28_gap normal,2026-11-02,8.203,False,False,False,False,False,False
+t28_gap normal,2026-11-02,7.398,True,False,False,False,False,False
+t28_gap normal,2026-11-02,-10.675,False,False,False,False,False,False
+t28_gap normal,2026-11-02,18.018,False,False,False,False,False,False
+random_entry,2026-11-03,0.404,False,False,False,False,False,False
+random_entry,2026-11-03,-7.64,False,False,False,False,False,False
+random_entry,2026-11-03,-12.672,False,False,False,False,True,True
+random_entry,2026-11-03,-11.233,True,True,False,False,True,True
+random_entry,2026-11-03,-10.673,True,True,False,False,False,False
+t28_gap expiry,2026-11-03,1.25,False,False,False,False,False,True
+t28_gap expiry,2026-11-03,-6.347,False,False,False,False,False,True
+t28_gap expiry,2026-11-03,-8.501,True,False,False,False,False,True
+t28_gap expiry,2026-11-03,3.509,True,False,False,False,True,True
+t28_gap expiry,2026-11-03,3.074,False,False,False,False,False,False
+t28_gap expiry,2026-11-03,-2.138,True,False,False,False,False,True
+t28_gap expiry,2026-11-03,-6.112,False,False,False,False,False,False
+t28_gap expiry,2026-11-03,14.497,False,False,False,False,False,False
+t28_gap expiry,2026-11-03,2.765,True,False,False,False,False,True
+t28_gap expiry,2026-11-03,-8.951,False,False,False,False,False,False
+t28_gap expiry,2026-11-03,-9.93,True,False,False,False,False,False
+all family retests,2026-11-03,1.25,False,False,False,False,False,True
+all family retests,2026-11-03,-6.347,False,False,False,False,False,True
+all family retests,2026-11-03,-8.501,True,False,False,False,False,True
+all family retests,2026-11-03,3.509,True,False,False,False,True,True
+all family retests,2026-11-03,3.074,False,False,False,False,False,False
+all family retests,2026-11-03,-2.138,True,False,False,False,False,True
+all family retests,2026-11-03,-6.112,False,False,False,False,False,False
+all family retests,2026-11-03,14.497,False,False,False,False,False,False
+all family retests,2026-11-03,2.765,True,False,False,False,False,True
+all family retests,2026-11-03,-8.951,False,False,False,False,False,False
+all family retests,2026-11-03,-9.93,True,False,False,False,False,False
+all family retests,2026-11-03,1.632,True,False,False,False,True,True
+all family retests,2026-11-03,-8.513,False,False,False,False,False,False
+all family retests,2026-11-03,-11.465,False,False,False,False,False,False
+random_entry,2026-11-04,-0.919,True,True,False,False,False,True
+random_entry,2026-11-04,-4.111,True,True,True,True,True,True
+t28_gap normal,2026-11-04,23.769,False,False,False,False,False,False
+random_entry,2026-11-05,-6.062,False,False,False,False,True,True
+random_entry,2026-11-05,0.139,True,False,False,False,False,False
+random_entry,2026-11-05,-1.376,False,False,False,False,False,False
+t28_gap normal,2026-11-05,8.316,False,False,False,False,False,False
+t28_gap normal,2026-11-05,-10.755,True,True,True,False,False,False
+t28_gap normal,2026-11-05,-9.443,True,True,False,False,False,False
+t28_gap normal,2026-11-05,-0.575,True,False,False,False,False,False
+random_entry,2026-11-06,-1.293,False,False,False,False,False,False
+random_entry,2026-11-06,0.243,True,False,False,False,False,True
+random_entry,2026-11-06,-3.894,False,False,False,True,True,True
+random_entry,2026-11-06,4.909,False,False,False,True,True,True
+random_entry,2026-11-06,-4.302,False,False,False,True,True,True
+random_entry,2026-11-06,3.561,False,False,False,False,False,True
+random_entry,2026-11-06,-4.808,False,False,False,False,False,True
+t28_gap normal,2026-11-06,-10.316,False,False,False,False,False,False
+t28_gap normal,2026-11-06,-10.406,False,False,False,False,False,False
+t28_gap normal,2026-11-06,23.364,True,False,False,False,False,False
+t28_gap normal,2026-11-06,21.477,False,False,False,False,False,False
+random_entry,2026-11-09,-14.432,False,False,False,False,False,True
+random_entry,2026-11-09,-8.021,False,False,False,False,False,False
+t28_gap expiry,2026-11-09,-7.053,False,False,False,False,False,False
+t28_gap expiry,2026-11-09,-2.574,False,False,False,False,False,False
+t28_gap expiry,2026-11-09,-1.109,False,False,False,False,False,False
+t28_gap expiry,2026-11-09,-4.854,False,False,False,False,False,False
+t28_gap expiry,2026-11-09,11.962,False,False,False,False,False,False
+all family retests,2026-11-09,-7.053,False,False,False,False,False,False
+all family retests,2026-11-09,-2.574,False,False,False,False,False,False
+all family retests,2026-11-09,-1.109,False,False,False,False,False,False
+all family retests,2026-11-09,-4.854,False,False,False,False,False,False
+all family retests,2026-11-09,11.962,False,False,False,False,False,False
+random_entry,2026-11-11,2.081,False,False,False,True,True,True
+random_entry,2026-11-11,1.9,False,False,False,False,False,False
+random_entry,2026-11-11,8.039,True,True,True,False,True,True
+random_entry,2026-11-11,-4.476,False,False,False,False,True,True
+random_entry,2026-11-11,3.905,True,False,False,False,False,True
+random_entry,2026-11-11,-0.083,True,True,True,False,False,True
+random_entry,2026-11-11,-4.357,True,True,True,True,True,True
+random_entry,2026-11-11,4.549,True,True,True,False,False,True
+random_entry,2026-11-11,-2.902,False,False,False,False,True,True
+random_entry,2026-11-11,8.945,False,False,False,False,False,False
+t28_gap normal,2026-11-11,4.881,False,False,False,False,False,False
+t28_gap normal,2026-11-11,4.613,True,True,False,False,False,False
+t28_gap normal,2026-11-11,3.948,True,False,False,False,False,False
+t28_gap normal,2026-11-11,-9.758,True,False,False,False,False,True
+random_entry,2026-11-12,-3.157,False,False,False,False,True,True
+random_entry,2026-11-12,3.77,True,False,False,False,False,False
+random_entry,2026-11-12,-3.462,True,True,True,False,True,True
+random_entry,2026-11-12,-0.771,True,False,False,True,True,True
+random_entry,2026-11-12,0.071,True,True,True,True,True,True
+random_entry,2026-11-12,-1.224,True,True,True,False,False,True
+random_entry,2026-11-12,-3.48,True,False,False,True,True,True
+random_entry,2026-11-12,1.077,True,True,False,False,False,True
+t28_gap normal,2026-11-12,-10.678,True,True,False,False,False,False
+random_entry,2026-11-13,-3.19,True,False,False,False,False,False
+random_entry,2026-11-13,0.764,False,False,False,False,False,False
+random_entry,2026-11-13,0.081,False,False,False,False,False,True
+random_entry,2026-11-13,11.851,True,False,False,True,True,True
+random_entry,2026-11-13,3.953,False,False,False,False,False,True
+t28_gap normal,2026-11-13,-10.106,False,False,False,False,False,False
+t28_gap normal,2026-11-13,10.593,True,False,False,False,False,False
+random_entry,2026-11-16,-7.089,False,False,False,False,False,True
+random_entry,2026-11-16,7.987,False,False,False,False,False,False
+random_entry,2026-11-16,-8.847,True,True,False,False,True,True
+random_entry,2026-11-16,7.18,False,False,False,False,False,False
+random_entry,2026-11-16,-2.486,True,False,False,True,True,True
+random_entry,2026-11-16,-8.181,False,False,False,True,True,True
+t28_gap normal,2026-11-16,-10.178,False,False,False,False,False,False
+t28_gap normal,2026-11-16,12.902,False,False,False,False,False,False
+t28_gap normal,2026-11-16,-10.725,False,False,False,False,False,False
+t28_gap normal,2026-11-16,2.862,False,False,False,False,False,False
+random_entry,2026-11-17,-12.578,True,False,False,False,False,True
+random_entry,2026-11-17,-0.3,False,False,False,True,True,True
+random_entry,2026-11-17,-8.321,True,False,False,True,True,True
+random_entry,2026-11-17,32.886,True,False,False,False,False,False
+random_entry,2026-11-17,-13.006,False,False,False,False,False,False
+random_entry,2026-11-17,-8.644,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,3.451,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,11.789,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,5.645,True,False,False,False,True,True
+t28_gap expiry,2026-11-17,-2.726,True,False,False,False,False,True
+t28_gap expiry,2026-11-17,26.217,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,-10.916,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,-10.674,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,-12.874,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,-9.476,False,False,False,False,False,False
+t28_gap expiry,2026-11-17,16.661,True,False,False,False,False,False
+all family retests,2026-11-17,3.451,False,False,False,False,False,False
+all family retests,2026-11-17,11.789,False,False,False,False,False,False
+all family retests,2026-11-17,5.645,True,False,False,False,True,True
+all family retests,2026-11-17,-2.726,True,False,False,False,False,True
+all family retests,2026-11-17,26.217,False,False,False,False,False,False
+all family retests,2026-11-17,-10.916,False,False,False,False,False,False
+all family retests,2026-11-17,-10.674,False,False,False,False,False,False
+all family retests,2026-11-17,-12.874,False,False,False,False,False,False
+all family retests,2026-11-17,-9.476,False,False,False,False,False,False
+all family retests,2026-11-17,16.661,True,False,False,False,False,False
+all family retests,2026-11-17,-7.487,False,False,False,False,False,False
+all family retests,2026-11-17,-1.791,False,False,False,False,False,True
+all family retests,2026-11-17,-6.08,False,False,False,False,False,True
+all family retests,2026-11-17,41.326,True,False,False,False,False,False
+all family retests,2026-11-17,8.605,True,False,False,False,False,False
+all family retests,2026-11-17,-7.287,False,False,False,False,False,False
+all family retests,2026-11-17,45.248,True,True,False,False,False,False
+all family retests,2026-11-17,38.986,False,False,False,False,False,False
+all family retests,2026-11-17,-10.069,False,False,False,False,False,True
+random_entry,2026-11-18,-4.434,False,False,False,False,False,True
+random_entry,2026-11-18,5.346,True,False,False,False,False,True
+random_entry,2026-11-18,-0.326,True,True,False,False,True,True
+random_entry,2026-11-18,2.867,False,False,False,False,False,False
+random_entry,2026-11-18,-4.364,True,True,False,False,False,True
+random_entry,2026-11-18,-1.493,True,True,False,False,True,True
+t28_gap normal,2026-11-18,-11.798,False,False,False,False,False,False
+t28_gap normal,2026-11-18,-1.872,False,False,False,False,False,False
+t28_gap normal,2026-11-18,7.539,True,False,False,False,False,False
+t28_gap normal,2026-11-18,-4.405,True,False,False,False,False,False
+random_entry,2026-11-19,-2.053,False,False,False,False,False,False
+random_entry,2026-11-19,2.866,True,False,False,False,True,True
+random_entry,2026-11-19,-3.763,True,False,False,False,True,True
+random_entry,2026-11-19,-5.685,True,False,False,False,False,True
+random_entry,2026-11-19,-5.333,False,False,False,False,True,True
+random_entry,2026-11-19,-3.859,False,False,False,True,True,True
+t28_gap normal,2026-11-19,-10.743,False,False,False,False,False,False
+t28_gap normal,2026-11-19,12.517,False,False,False,False,False,False
+random_entry,2026-11-20,-0.3,False,False,False,False,True,True
+random_entry,2026-11-20,-5.331,False,False,False,False,False,False
+random_entry,2026-11-20,2.402,False,False,False,False,False,False
+random_entry,2026-11-20,-9.722,True,False,False,False,False,False
+random_entry,2026-11-20,4.961,False,False,False,False,False,True
+random_entry,2026-11-20,-1.947,False,False,False,False,True,True
+random_entry,2026-11-20,-8.473,True,True,False,False,True,True
+random_entry,2026-11-20,-2.167,False,False,False,True,True,True
+t28_gap normal,2026-11-20,6.96,False,False,False,False,False,False
+t28_gap normal,2026-11-20,15.501,True,False,False,False,False,False
+t28_gap normal,2026-11-20,4.676,False,False,False,False,False,False
+random_entry,2026-11-23,2.467,False,False,False,False,False,False
+random_entry,2026-11-23,-10.041,True,False,False,False,False,True
+t28_gap expiry,2026-11-23,-4.334,False,False,False,True,True,True
+t28_gap expiry,2026-11-23,-5.874,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,7.26,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-0.636,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-5.776,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-2.96,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-7.929,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-6.311,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-8.054,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,20.227,False,False,False,False,False,True
+t28_gap expiry,2026-11-23,5.256,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,1.606,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,2.807,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,-9.087,True,True,False,False,True,True
+t28_gap expiry,2026-11-23,-0.3,True,True,False,False,True,True
+t28_gap expiry,2026-11-23,6.777,False,False,False,False,False,False
+t28_gap expiry,2026-11-23,22.367,True,False,False,True,True,True
+all family retests,2026-11-23,-4.334,False,False,False,True,True,True
+all family retests,2026-11-23,-5.874,False,False,False,False,False,False
+all family retests,2026-11-23,7.26,False,False,False,False,False,False
+all family retests,2026-11-23,-0.636,False,False,False,False,False,False
+all family retests,2026-11-23,-5.776,False,False,False,False,False,False
+all family retests,2026-11-23,-2.96,False,False,False,False,False,False
+all family retests,2026-11-23,-7.929,False,False,False,False,False,False
+all family retests,2026-11-23,-6.311,False,False,False,False,False,False
+all family retests,2026-11-23,-8.054,False,False,False,False,False,False
+all family retests,2026-11-23,20.227,False,False,False,False,False,True
+all family retests,2026-11-23,5.256,False,False,False,False,False,False
+all family retests,2026-11-23,1.606,False,False,False,False,False,False
+all family retests,2026-11-23,2.807,False,False,False,False,False,False
+all family retests,2026-11-23,-9.087,True,True,False,False,True,True
+all family retests,2026-11-23,-0.3,True,True,False,False,True,True
+all family retests,2026-11-23,6.777,False,False,False,False,False,False
+all family retests,2026-11-23,22.367,True,False,False,True,True,True
+all family retests,2026-11-23,-4.758,False,False,False,False,False,False
+all family retests,2026-11-23,-5.682,False,False,False,False,False,False
+all family retests,2026-11-23,-5.368,True,False,False,False,True,True
+all family retests,2026-11-23,-5.52,True,False,False,False,False,False
+all family retests,2026-11-23,-14.307,True,False,False,False,False,False
+random_entry,2026-11-25,-2.823,True,False,False,False,False,False
+random_entry,2026-11-25,7.298,True,True,True,False,False,True
+random_entry,2026-11-25,1.081,False,False,False,False,True,True
+random_entry,2026-11-25,-3.699,False,False,False,False,False,False
+random_entry,2026-11-25,0.557,True,False,False,False,True,True
+random_entry,2026-11-25,-4.049,True,False,False,False,True,True
+t28_gap normal,2026-11-25,18.986,False,False,False,False,False,True
+t28_gap normal,2026-11-25,7.956,False,False,False,False,False,False
+t28_gap normal,2026-11-25,25.54,True,False,False,False,False,False
+t28_gap normal,2026-11-25,7.327,False,False,False,False,False,False
+t28_gap normal,2026-11-25,9.45,False,False,False,False,False,False
+t28_gap normal,2026-11-25,6.242,True,True,False,False,False,False
+random_entry,2026-11-26,-7.135,False,False,False,False,True,True
+random_entry,2026-11-26,-2.52,False,False,False,False,False,False
+random_entry,2026-11-26,-1.989,True,True,False,True,True,True
+random_entry,2026-11-26,-3.604,False,False,False,False,False,True
+random_entry,2026-11-26,-6.185,True,False,False,False,False,False
+t28_gap normal,2026-11-26,3.036,False,False,False,False,False,False
+t28_gap normal,2026-11-26,-2.739,False,False,False,False,False,False
+t28_gap normal,2026-11-26,-10.794,True,True,True,False,False,False
+t28_gap normal,2026-11-26,-2.855,True,False,False,False,False,False
+t28_gap normal,2026-11-26,-1.841,False,False,False,False,False,False
+random_entry,2026-11-27,-2.776,False,False,False,False,False,True
+random_entry,2026-11-27,1.04,False,False,False,False,False,True
+random_entry,2026-11-27,21.349,True,False,False,False,False,False
+random_entry,2026-11-27,7.372,True,False,False,False,False,False
+random_entry,2026-11-27,-4.774,False,False,False,False,False,False
+t28_gap normal,2026-11-27,-11.529,False,False,False,False,False,False
+t28_gap normal,2026-11-27,-11.149,False,False,False,False,False,False
+t28_gap normal,2026-11-27,2.334,False,False,False,False,False,False
+t28_gap normal,2026-11-27,-0.327,False,False,False,False,False,False
+t28_gap normal,2026-11-27,-10.648,True,False,False,False,False,False
+t28_gap normal,2026-11-27,11.718,True,False,False,False,False,False
+random_entry,2026-11-30,-5.136,False,False,False,False,False,False
+random_entry,2026-11-30,11.237,True,True,False,True,True,True
+random_entry,2026-11-30,13.782,True,True,False,True,True,True
+random_entry,2026-11-30,-6.838,True,False,False,False,False,True
+t28_gap normal,2026-11-30,-11.54,False,False,False,False,False,False
+random_entry,2026-12-01,6.701,False,False,False,False,False,False
+random_entry,2026-12-01,7.781,False,False,False,False,False,False
+random_entry,2026-12-01,-11.95,False,False,False,False,False,False
+random_entry,2026-12-01,8.4,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-3.629,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,0.306,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-9.409,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-5.6,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-8.606,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,3.992,False,False,False,False,False,True
+t28_gap expiry,2026-12-01,-8.298,True,False,False,False,False,True
+t28_gap expiry,2026-12-01,-9.633,True,False,False,True,True,True
+t28_gap expiry,2026-12-01,-4.394,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-9.395,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,27.137,True,False,False,False,False,False
+t28_gap expiry,2026-12-01,43.783,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,10.026,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-3.182,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,24.446,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-11.83,False,False,False,False,False,True
+t28_gap expiry,2026-12-01,-3.191,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-13.456,True,False,False,False,False,False
+t28_gap expiry,2026-12-01,15.348,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-6.472,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-9.552,False,False,False,False,False,False
+t28_gap expiry,2026-12-01,-10.922,False,False,False,False,False,False
+all family retests,2026-12-01,-3.629,False,False,False,False,False,False
+all family retests,2026-12-01,0.306,False,False,False,False,False,False
+all family retests,2026-12-01,-9.409,False,False,False,False,False,False
+all family retests,2026-12-01,-5.6,False,False,False,False,False,False
+all family retests,2026-12-01,-8.606,False,False,False,False,False,False
+all family retests,2026-12-01,3.992,False,False,False,False,False,True
+all family retests,2026-12-01,-8.298,True,False,False,False,False,True
+all family retests,2026-12-01,-9.633,True,False,False,True,True,True
+all family retests,2026-12-01,-4.394,False,False,False,False,False,False
+all family retests,2026-12-01,-9.395,False,False,False,False,False,False
+all family retests,2026-12-01,27.137,True,False,False,False,False,False
+all family retests,2026-12-01,43.783,False,False,False,False,False,False
+all family retests,2026-12-01,10.026,False,False,False,False,False,False
+all family retests,2026-12-01,-3.182,False,False,False,False,False,False
+all family retests,2026-12-01,24.446,False,False,False,False,False,False
+all family retests,2026-12-01,-11.83,False,False,False,False,False,True
+all family retests,2026-12-01,-3.191,False,False,False,False,False,False
+all family retests,2026-12-01,-13.456,True,False,False,False,False,False
+all family retests,2026-12-01,15.348,False,False,False,False,False,False
+all family retests,2026-12-01,-6.472,False,False,False,False,False,False
+all family retests,2026-12-01,-9.552,False,False,False,False,False,False
+all family retests,2026-12-01,-10.922,False,False,False,False,False,False
+all family retests,2026-12-01,0.815,False,False,False,False,False,True
+all family retests,2026-12-01,-8.14,False,False,False,False,False,False
+all family retests,2026-12-01,5.797,False,False,False,False,False,False
+all family retests,2026-12-01,-10.278,False,False,False,False,False,False
+all family retests,2026-12-01,-10.771,False,False,False,False,False,False
+random_entry,2026-12-02,-0.997,True,True,False,False,True,True
+random_entry,2026-12-02,-2.226,True,True,False,False,False,True
+random_entry,2026-12-02,-4.911,True,True,True,False,True,True
+random_entry,2026-12-02,-3.11,True,True,False,True,True,True
+random_entry,2026-12-02,-1.617,True,True,True,False,False,True
+random_entry,2026-12-02,-4.189,True,False,False,False,False,False
+t28_gap normal,2026-12-02,-10.006,True,True,False,False,False,False
+random_entry,2026-12-03,7.983,True,True,True,True,True,True
+random_entry,2026-12-03,-2.288,False,False,False,False,False,False
+random_entry,2026-12-03,-3.541,False,False,False,False,False,True
+random_entry,2026-12-03,-3.503,False,False,False,False,False,True
+random_entry,2026-12-03,0.172,True,False,False,False,False,True
+random_entry,2026-12-03,-0.414,True,True,True,True,True,True
+random_entry,2026-12-03,-7.914,True,False,False,False,False,True
+random_entry,2026-12-03,-5.999,False,False,False,False,True,True
+random_entry,2026-12-04,-4.63,False,False,False,True,True,True
+random_entry,2026-12-04,-2.634,True,True,True,False,False,False
+random_entry,2026-12-04,-2.548,True,False,False,False,True,True
+random_entry,2026-12-04,-4.999,True,False,False,False,False,False
+random_entry,2026-12-04,-5.075,True,False,False,False,False,True
+random_entry,2026-12-04,-7.135,False,False,False,True,True,True
+t28_gap normal,2026-12-04,-10.558,False,False,False,False,False,False
+t28_gap normal,2026-12-04,-12.915,False,False,False,False,False,False
+t28_gap normal,2026-12-04,15.889,True,True,False,False,False,False
+t28_gap normal,2026-12-04,-10.794,False,False,False,False,False,False
+t28_gap normal,2026-12-04,-10.922,True,False,False,False,False,False
+random_entry,2026-12-07,1.102,True,False,False,False,False,True
+random_entry,2026-12-07,-0.682,True,False,False,False,False,True
+random_entry,2026-12-07,-9.574,True,True,False,True,True,True
+random_entry,2026-12-07,-2.495,True,True,False,False,True,True
+random_entry,2026-12-07,-1.536,False,False,False,True,True,True
+random_entry,2026-12-07,14.146,False,False,False,False,False,False
+t28_gap normal,2026-12-07,15.015,False,False,False,False,False,False
+t28_gap normal,2026-12-07,-10.29,False,False,False,False,False,False
+t28_gap normal,2026-12-07,-10.432,False,False,False,False,False,False
+t28_gap normal,2026-12-07,-10.824,False,False,False,False,False,False
+random_entry,2026-12-08,5.219,False,False,False,False,False,True
+random_entry,2026-12-08,-9.075,False,False,False,True,True,True
+random_entry,2026-12-08,-13.593,False,False,False,True,True,True
+random_entry,2026-12-08,-37.059,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-3.303,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-1.118,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-4.871,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-8.08,False,False,False,False,False,True
+t28_gap expiry,2026-12-08,-2.185,False,False,False,False,True,True
+t28_gap expiry,2026-12-08,-3.16,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,12.528,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-0.3,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,18.644,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-9.151,False,False,False,True,True,True
+t28_gap expiry,2026-12-08,31.888,False,False,False,True,True,True
+t28_gap expiry,2026-12-08,-9.464,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-7.275,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,5.102,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-3.106,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-11.637,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-10.51,False,False,False,False,True,True
+t28_gap expiry,2026-12-08,-7.486,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,-12.535,False,False,False,False,False,False
+t28_gap expiry,2026-12-08,7.2,False,False,False,False,False,True
+t28_gap expiry,2026-12-08,4.832,False,False,False,False,False,False
+all family retests,2026-12-08,-3.303,False,False,False,False,False,False
+all family retests,2026-12-08,-1.118,False,False,False,False,False,False
+all family retests,2026-12-08,-4.871,False,False,False,False,False,False
+all family retests,2026-12-08,-8.08,False,False,False,False,False,True
+all family retests,2026-12-08,-2.185,False,False,False,False,True,True
+all family retests,2026-12-08,-3.16,False,False,False,False,False,False
+all family retests,2026-12-08,12.528,False,False,False,False,False,False
+all family retests,2026-12-08,-0.3,False,False,False,False,False,False
+all family retests,2026-12-08,18.644,False,False,False,False,False,False
+all family retests,2026-12-08,-9.151,False,False,False,True,True,True
+all family retests,2026-12-08,31.888,False,False,False,True,True,True
+all family retests,2026-12-08,-9.464,False,False,False,False,False,False
+all family retests,2026-12-08,-7.275,False,False,False,False,False,False
+all family retests,2026-12-08,5.102,False,False,False,False,False,False
+all family retests,2026-12-08,-3.106,False,False,False,False,False,False
+all family retests,2026-12-08,-11.637,False,False,False,False,False,False
+all family retests,2026-12-08,-10.51,False,False,False,False,True,True
+all family retests,2026-12-08,-7.486,False,False,False,False,False,False
+all family retests,2026-12-08,-12.535,False,False,False,False,False,False
+all family retests,2026-12-08,7.2,False,False,False,False,False,True
+all family retests,2026-12-08,4.832,False,False,False,False,False,False
+all family retests,2026-12-08,-4.797,False,False,False,False,False,True
+all family retests,2026-12-08,-7.827,False,False,False,False,False,False
+all family retests,2026-12-08,-7.66,False,False,False,False,False,True
+random_entry,2026-12-09,-4.09,True,True,False,False,True,True
+random_entry,2026-12-09,-3.222,True,True,False,True,True,True
+t28_gap normal,2026-12-09,0.032,False,False,False,False,False,False
+t28_gap normal,2026-12-09,-10.418,True,True,False,False,False,False
+random_entry,2026-12-10,-5.889,False,False,False,True,True,True
+random_entry,2026-12-10,7.906,False,False,False,True,True,True
+random_entry,2026-12-10,0.866,False,False,False,False,False,True
+random_entry,2026-12-10,-2.296,True,True,True,False,False,False
+t28_gap normal,2026-12-10,-10.48,False,False,False,False,False,False
+t28_gap normal,2026-12-10,4.415,True,True,False,False,False,False
+random_entry,2026-12-11,4.471,False,False,False,False,False,False
+random_entry,2026-12-11,2.075,False,False,False,False,False,False
+random_entry,2026-12-11,-1.984,False,False,False,False,True,True
+random_entry,2026-12-11,5.695,False,False,False,True,True,True
+t28_gap normal,2026-12-11,-10.774,True,False,False,False,False,False
+t28_gap normal,2026-12-11,-9.925,False,False,False,False,False,False
+t28_gap normal,2026-12-11,6.75,False,False,False,False,False,False
+random_entry,2026-12-14,2.708,False,False,False,False,False,False
+random_entry,2026-12-14,-5.981,False,False,False,False,False,False
+random_entry,2026-12-14,0.892,True,False,False,False,False,False
+random_entry,2026-12-14,3.785,False,False,False,True,True,True
+t28_gap normal,2026-12-14,5.579,False,False,False,False,False,False
+t28_gap normal,2026-12-14,-10.697,False,False,False,False,False,False
+t28_gap normal,2026-12-14,8.89,False,False,False,False,False,False
+t28_gap normal,2026-12-14,2.478,True,False,False,False,False,False
+t28_gap normal,2026-12-14,-10.413,False,False,False,False,False,False
+t28_gap normal,2026-12-14,13.808,True,False,False,False,False,False
+t28_gap normal,2026-12-14,-10.949,False,False,False,False,False,False
+random_entry,2026-12-15,7.602,False,False,False,False,False,False
+random_entry,2026-12-15,-8.148,False,False,False,False,False,False
+random_entry,2026-12-15,-10.443,False,False,False,True,True,True
+random_entry,2026-12-15,-5.97,False,False,False,False,False,True
+random_entry,2026-12-15,67.444,False,False,False,False,False,True
+t28_gap expiry,2026-12-15,-3.615,False,False,False,True,True,True
+t28_gap expiry,2026-12-15,1.526,False,False,False,False,False,True
+t28_gap expiry,2026-12-15,-6.893,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-6.39,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-4.121,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-5.526,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,7.84,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,26.027,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-11.429,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-8.316,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,32.971,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-0.163,False,False,False,False,False,True
+t28_gap expiry,2026-12-15,2.906,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-12.309,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-10.688,False,False,False,False,False,False
+t28_gap expiry,2026-12-15,-11.221,False,False,False,False,False,False
+all family retests,2026-12-15,-3.615,False,False,False,True,True,True
+all family retests,2026-12-15,1.526,False,False,False,False,False,True
+all family retests,2026-12-15,-6.893,False,False,False,False,False,False
+all family retests,2026-12-15,-6.39,False,False,False,False,False,False
+all family retests,2026-12-15,-4.121,False,False,False,False,False,False
+all family retests,2026-12-15,-5.526,False,False,False,False,False,False
+all family retests,2026-12-15,7.84,False,False,False,False,False,False
+all family retests,2026-12-15,26.027,False,False,False,False,False,False
+all family retests,2026-12-15,-11.429,False,False,False,False,False,False
+all family retests,2026-12-15,-8.316,False,False,False,False,False,False
+all family retests,2026-12-15,32.971,False,False,False,False,False,False
+all family retests,2026-12-15,-0.163,False,False,False,False,False,True
+all family retests,2026-12-15,2.906,False,False,False,False,False,False
+all family retests,2026-12-15,-12.309,False,False,False,False,False,False
+all family retests,2026-12-15,-10.688,False,False,False,False,False,False
+all family retests,2026-12-15,-11.221,False,False,False,False,False,False
+all family retests,2026-12-15,0.859,False,False,False,False,False,True
+all family retests,2026-12-15,-1.965,False,False,False,False,False,False
+all family retests,2026-12-15,-3.146,False,False,False,False,False,False
+all family retests,2026-12-15,37.394,False,False,False,False,False,True
+all family retests,2026-12-15,-10.004,False,False,False,False,False,False
+all family retests,2026-12-15,7.087,False,False,False,False,False,False
+random_entry,2026-12-16,-0.732,True,False,False,True,True,True
+random_entry,2026-12-16,0.196,True,False,False,False,False,True
+random_entry,2026-12-16,-0.574,True,False,False,True,True,True
+random_entry,2026-12-16,2.899,True,True,True,True,True,True
+t28_gap normal,2026-12-16,-6.333,False,False,False,False,False,False
+t28_gap normal,2026-12-16,-10.693,False,False,False,False,False,False
+t28_gap normal,2026-12-16,-10.949,True,True,True,False,False,False
+t28_gap normal,2026-12-16,-2.141,True,True,False,False,False,False
+random_entry,2026-12-17,1.59,True,True,False,False,False,False
+random_entry,2026-12-17,-2.853,True,False,False,True,True,True
+t28_gap normal,2026-12-17,3.464,False,False,False,False,False,False
+t28_gap normal,2026-12-17,-10.702,False,False,False,False,False,False
+t28_gap normal,2026-12-17,24.031,False,False,False,False,False,False
+t28_gap normal,2026-12-17,-10.22,True,True,True,False,False,False
+t28_gap normal,2026-12-17,3.51,True,False,False,False,False,False
+random_entry,2026-12-18,-3.891,False,False,False,False,True,True
+random_entry,2026-12-18,9.988,False,False,False,True,True,True
+random_entry,2026-12-18,5.1,True,False,False,True,True,True
+random_entry,2026-12-18,2.19,False,False,False,False,True,True
+random_entry,2026-12-18,-3.09,True,False,False,False,False,True
+random_entry,2026-12-18,-0.61,True,True,True,False,True,True
+random_entry,2026-12-18,-5.916,True,False,False,False,False,True
+random_entry,2026-12-18,3.032,True,True,True,True,True,True
+random_entry,2026-12-18,7.158,True,True,True,False,True,True
+random_entry,2026-12-18,-3.42,False,False,False,True,True,True
+t28_gap normal,2026-12-18,-10.765,False,False,False,False,False,False
+t28_gap normal,2026-12-18,4.7,True,True,False,False,False,False
+t28_gap normal,2026-12-18,-1.669,True,True,True,False,False,False
+random_entry,2026-12-21,-9.447,False,False,False,False,False,False
+random_entry,2026-12-21,-8.763,False,False,False,False,False,False
+random_entry,2026-12-21,3.239,False,False,False,False,False,False
+random_entry,2026-12-21,4.109,False,False,False,False,False,False
+random_entry,2026-12-21,7.359,True,True,False,True,True,True
+random_entry,2026-12-21,-7.451,False,False,False,False,False,True
+random_entry,2026-12-21,-4.799,False,False,False,False,False,True
+random_entry,2026-12-21,-6.902,True,True,True,False,False,False
+random_entry,2026-12-21,-6.061,True,True,False,False,False,True
+random_entry,2026-12-21,-10.691,False,False,False,True,True,True
+random_entry,2026-12-21,-10.292,False,False,False,True,True,True
+random_entry,2026-12-21,-10.382,False,False,False,False,False,False
+random_entry,2026-12-21,-0.577,False,False,False,False,True,True
+random_entry,2026-12-21,-8.526,True,True,False,False,False,True
+t28_gap normal,2026-12-21,-0.405,False,False,False,False,False,False
+random_entry,2026-12-22,1.343,False,False,False,False,False,True
+random_entry,2026-12-22,-11.106,False,False,False,False,False,False
+random_entry,2026-12-22,8.865,False,False,False,False,False,False
+random_entry,2026-12-22,76.171,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,20.866,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-9.534,False,False,False,False,False,True
+t28_gap expiry,2026-12-22,-9.361,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-7.582,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-4.668,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,16.554,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-10.841,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,22.837,False,False,False,False,False,True
+t28_gap expiry,2026-12-22,0.621,False,False,False,False,False,True
+t28_gap expiry,2026-12-22,4.71,False,False,False,False,False,True
+t28_gap expiry,2026-12-22,-10.8,False,False,False,False,False,True
+t28_gap expiry,2026-12-22,17.128,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-10.811,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,22.287,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-1.527,False,False,False,True,True,True
+t28_gap expiry,2026-12-22,-9.853,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-11.507,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,-5.5,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,14.616,False,False,False,False,False,False
+t28_gap expiry,2026-12-22,5.764,False,False,False,False,False,False
+all family retests,2026-12-22,20.866,False,False,False,False,False,False
+all family retests,2026-12-22,-9.534,False,False,False,False,False,True
+all family retests,2026-12-22,-9.361,False,False,False,False,False,False
+all family retests,2026-12-22,-7.582,False,False,False,False,False,False
+all family retests,2026-12-22,-4.668,False,False,False,False,False,False
+all family retests,2026-12-22,16.554,False,False,False,False,False,False
+all family retests,2026-12-22,-10.841,False,False,False,False,False,False
+all family retests,2026-12-22,22.837,False,False,False,False,False,True
+all family retests,2026-12-22,0.621,False,False,False,False,False,True
+all family retests,2026-12-22,4.71,False,False,False,False,False,True
+all family retests,2026-12-22,-10.8,False,False,False,False,False,True
+all family retests,2026-12-22,17.128,False,False,False,False,False,False
+all family retests,2026-12-22,-10.811,False,False,False,False,False,False
+all family retests,2026-12-22,22.287,False,False,False,False,False,False
+all family retests,2026-12-22,-1.527,False,False,False,True,True,True
+all family retests,2026-12-22,-9.853,False,False,False,False,False,False
+all family retests,2026-12-22,-11.507,False,False,False,False,False,False
+all family retests,2026-12-22,-5.5,False,False,False,False,False,False
+all family retests,2026-12-22,14.616,False,False,False,False,False,False
+all family retests,2026-12-22,5.764,False,False,False,False,False,False
+all family retests,2026-12-22,-8.516,False,False,False,False,False,True
+all family retests,2026-12-22,26.222,False,False,False,False,False,False
+all family retests,2026-12-22,-9.449,False,False,False,False,False,False
+all family retests,2026-12-22,-8.845,False,False,False,False,False,False
+all family retests,2026-12-22,16.456,False,False,False,False,False,True
+all family retests,2026-12-22,5.874,False,False,False,False,False,True
+all family retests,2026-12-22,-11.023,False,False,False,True,True,True
+random_entry,2026-12-23,-5.737,False,False,False,False,False,True
+random_entry,2026-12-23,-4.146,True,True,False,False,True,True
+random_entry,2026-12-23,-5.762,False,False,False,False,False,False
+random_entry,2026-12-23,-5.025,False,False,False,False,False,False
+random_entry,2026-12-23,-4.451,True,False,False,False,False,False
+t28_gap normal,2026-12-23,5.235,False,False,False,False,False,False
+t28_gap normal,2026-12-23,-11.224,False,False,False,False,False,False
+t28_gap normal,2026-12-23,-4.594,True,False,False,False,False,False
+t28_gap normal,2026-12-23,-4.41,False,False,False,False,False,False
+random_entry,2026-12-24,14.122,False,False,False,True,True,True
+random_entry,2026-12-24,-4.355,False,False,False,False,False,True
+random_entry,2026-12-24,-4.716,False,False,False,True,True,True
+random_entry,2026-12-24,-3.101,True,True,True,False,False,True
+random_entry,2026-12-24,-6.624,True,True,False,False,False,True
+t28_gap normal,2026-12-24,20.397,False,False,False,False,False,False
+t28_gap normal,2026-12-24,-10.362,True,False,False,False,False,False
+t28_gap normal,2026-12-24,-10.04,True,True,False,False,False,True

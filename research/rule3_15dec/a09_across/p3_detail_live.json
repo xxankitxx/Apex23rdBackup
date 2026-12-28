@@ -1,0 +1,6120 @@
+{
+ "_base": {
+  "30": {
+   "all36": {
+    "end_rs": 710878830,
+    "trades": 245,
+    "lost": 107,
+    "won": 138,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -60.9
+   },
+   "live10": {
+    "end_rs": 218771,
+    "trades": 63,
+    "lost": 31,
+    "won": 32,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.0,
+    "deepest_fall_pct": -60.1
+   },
+   "first18": {
+    "end_rs": 3914325,
+    "trades": 120,
+    "lost": 56,
+    "won": 64,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -58.7
+   },
+   "last18": {
+    "end_rs": 17720454,
+    "trades": 125,
+    "lost": 51,
+    "won": 74,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 13493494,
+    "trades": 224,
+    "lost": 103,
+    "won": 121,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -34.4,
+    "deepest_fall_pct": -62.7
+   },
+   "real_costs": {
+    "end_rs": 16773830,
+    "trades": 245,
+    "lost": 118,
+    "won": 127,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.3,
+    "deepest_fall_pct": -53.2
+   },
+   "real_costs_live10": {
+    "end_rs": 120665,
+    "trades": 63,
+    "lost": 33,
+    "won": 30,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.3,
+    "deepest_fall_pct": -66.9
+   }
+  },
+  "60": {
+   "all36": {
+    "end_rs": 1488434108,
+    "trades": 239,
+    "lost": 101,
+    "won": 138,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 356601,
+    "trades": 60,
+    "lost": 28,
+    "won": 32,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.5,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 4657603,
+    "trades": 118,
+    "lost": 54,
+    "won": 64,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -53.1
+   },
+   "last18": {
+    "end_rs": 31094188,
+    "trades": 121,
+    "lost": 47,
+    "won": 74,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 28049841,
+    "trades": 218,
+    "lost": 97,
+    "won": 121,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 19120885,
+    "trades": 239,
+    "lost": 112,
+    "won": 127,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 194353,
+    "trades": 60,
+    "lost": 30,
+    "won": 30,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -66.5
+   }
+  },
+  "90": {
+   "all36": {
+    "end_rs": 351343907,
+    "trades": 227,
+    "lost": 95,
+    "won": 132,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 156986,
+    "trades": 57,
+    "lost": 27,
+    "won": 30,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -60.1
+   },
+   "first18": {
+    "end_rs": 3282866,
+    "trades": 114,
+    "lost": 51,
+    "won": 63,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -56.0
+   },
+   "last18": {
+    "end_rs": 10412023,
+    "trades": 113,
+    "lost": 44,
+    "won": 69,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 14163245,
+    "trades": 208,
+    "lost": 91,
+    "won": 117,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -60.5
+   },
+   "real_costs": {
+    "end_rs": 13081567,
+    "trades": 227,
+    "lost": 105,
+    "won": 122,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -36.5,
+    "deepest_fall_pct": -64.7
+   },
+   "real_costs_live10": {
+    "end_rs": 92093,
+    "trades": 57,
+    "lost": 29,
+    "won": 28,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -16.7,
+    "deepest_fall_pct": -64.7
+   }
+  },
+  "120": {
+   "all36": {
+    "end_rs": 448361820,
+    "trades": 219,
+    "lost": 92,
+    "won": 127,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 123335,
+    "trades": 54,
+    "lost": 27,
+    "won": 27,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -14.9,
+    "deepest_fall_pct": -60.0
+   },
+   "first18": {
+    "end_rs": 5543686,
+    "trades": 110,
+    "lost": 49,
+    "won": 61,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -53.1
+   },
+   "last18": {
+    "end_rs": 7842407,
+    "trades": 109,
+    "lost": 43,
+    "won": 66,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 24181277,
+    "trades": 201,
+    "lost": 88,
+    "won": 113,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -61.0
+   },
+   "real_costs": {
+    "end_rs": 14721448,
+    "trades": 219,
+    "lost": 101,
+    "won": 118,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -30.6,
+    "deepest_fall_pct": -52.5
+   },
+   "real_costs_live10": {
+    "end_rs": 75011,
+    "trades": 54,
+    "lost": 28,
+    "won": 26,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -65.0
+   }
+  }
+ },
+ "spot_pb45": {
+  "t1_same_30": {
+   "all36": {
+    "end_rs": 1643728173,
+    "trades": 251,
+    "lost": 105,
+    "won": 146,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -53.9,
+    "deepest_fall_pct": -70.6
+   },
+   "live10": {
+    "end_rs": 378089,
+    "trades": 63,
+    "lost": 29,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.7,
+    "deepest_fall_pct": -52.8
+   },
+   "first18": {
+    "end_rs": 3644923,
+    "trades": 124,
+    "lost": 56,
+    "won": 68,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -53.9,
+    "deepest_fall_pct": -70.6
+   },
+   "last18": {
+    "end_rs": 44030052,
+    "trades": 127,
+    "lost": 49,
+    "won": 78,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -53.2
+   },
+   "no_big_days": {
+    "end_rs": 31098045,
+    "trades": 230,
+    "lost": 101,
+    "won": 129,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -53.6,
+    "deepest_fall_pct": -72.9
+   },
+   "real_costs": {
+    "end_rs": 19286659,
+    "trades": 251,
+    "lost": 115,
+    "won": 136,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -36.0,
+    "deepest_fall_pct": -59.1
+   },
+   "real_costs_live10": {
+    "end_rs": 199284,
+    "trades": 63,
+    "lost": 30,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.4,
+    "deepest_fall_pct": -60.4
+   },
+   "fill_all36": {
+    "trades": 12,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 2,
+    "sum_pct": 99.6,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": 6.3,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 5,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 93.3,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 52.5,
+    "takeovers": 0
+   }
+  },
+  "t1_same_60": {
+   "all36": {
+    "end_rs": 20574860747,
+    "trades": 248,
+    "lost": 98,
+    "won": 150,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -62.5
+   },
+   "live10": {
+    "end_rs": 1025356,
+    "trades": 62,
+    "lost": 26,
+    "won": 36,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -46.4
+   },
+   "first18": {
+    "end_rs": 16167767,
+    "trades": 124,
+    "lost": 53,
+    "won": 71,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -62.5
+   },
+   "last18": {
+    "end_rs": 123762335,
+    "trades": 124,
+    "lost": 45,
+    "won": 79,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -46.6
+   },
+   "no_big_days": {
+    "end_rs": 389215768,
+    "trades": 227,
+    "lost": 94,
+    "won": 133,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -66.3
+   },
+   "real_costs": {
+    "end_rs": 26725332,
+    "trades": 248,
+    "lost": 107,
+    "won": 141,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -37.3
+   },
+   "real_costs_live10": {
+    "end_rs": 548111,
+    "trades": 62,
+    "lost": 27,
+    "won": 35,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.8,
+    "deepest_fall_pct": -53.2
+   },
+   "fill_all36": {
+    "trades": 17,
+    "lost": 3,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 1,
+    "sum_pct": 217.6,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 9,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 1,
+    "sum_pct": 53.2,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 164.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 118.1,
+    "takeovers": 0
+   }
+  },
+  "t1_same_90": {
+   "all36": {
+    "end_rs": 278048938,
+    "trades": 239,
+    "lost": 99,
+    "won": 140,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -36.9,
+    "deepest_fall_pct": -70.2
+   },
+   "live10": {
+    "end_rs": 95219,
+    "trades": 61,
+    "lost": 29,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -37.2,
+    "deepest_fall_pct": -70.7
+   },
+   "first18": {
+    "end_rs": 5510832,
+    "trades": 121,
+    "lost": 52,
+    "won": 69,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -65.1
+   },
+   "last18": {
+    "end_rs": 4910147,
+    "trades": 118,
+    "lost": 47,
+    "won": 71,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -36.9,
+    "deepest_fall_pct": -70.2
+   },
+   "no_big_days": {
+    "end_rs": 11133745,
+    "trades": 220,
+    "lost": 95,
+    "won": 125,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -36.9,
+    "deepest_fall_pct": -70.2
+   },
+   "real_costs": {
+    "end_rs": 14271875,
+    "trades": 239,
+    "lost": 107,
+    "won": 132,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -33.3,
+    "deepest_fall_pct": -56.3
+   },
+   "real_costs_live10": {
+    "end_rs": 53531,
+    "trades": 61,
+    "lost": 29,
+    "won": 32,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -44.8,
+    "deepest_fall_pct": -75.3
+   },
+   "fill_all36": {
+    "trades": 20,
+    "lost": 7,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 4,
+    "sum_pct": 38.9,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 10,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 1,
+    "sum_pct": 67.9,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 10,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -29.0,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -18.5,
+    "takeovers": 0
+   }
+  },
+  "t1_same_120": {
+   "all36": {
+    "end_rs": 589503233,
+    "trades": 231,
+    "lost": 96,
+    "won": 135,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -68.9
+   },
+   "live10": {
+    "end_rs": 137700,
+    "trades": 56,
+    "lost": 27,
+    "won": 29,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -22.8,
+    "deepest_fall_pct": -68.1
+   },
+   "first18": {
+    "end_rs": 8968853,
+    "trades": 120,
+    "lost": 52,
+    "won": 68,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -62.5
+   },
+   "last18": {
+    "end_rs": 6372929,
+    "trades": 111,
+    "lost": 44,
+    "won": 67,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -23.7,
+    "deepest_fall_pct": -68.9
+   },
+   "no_big_days": {
+    "end_rs": 31609649,
+    "trades": 213,
+    "lost": 92,
+    "won": 121,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -68.9
+   },
+   "real_costs": {
+    "end_rs": 15576846,
+    "trades": 231,
+    "lost": 104,
+    "won": 127,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -33.3,
+    "deepest_fall_pct": -59.0
+   },
+   "real_costs_live10": {
+    "end_rs": 80019,
+    "trades": 56,
+    "lost": 27,
+    "won": 29,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -26.0,
+    "deepest_fall_pct": -72.6
+   },
+   "fill_all36": {
+    "trades": 19,
+    "lost": 7,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 3,
+    "sum_pct": 61.9,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 11,
+    "lost": 4,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 1,
+    "sum_pct": 56.1,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 3,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": 5.8,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": 16.0,
+    "takeovers": 0
+   }
+  },
+  "t1_any_30": {
+   "all36": {
+    "end_rs": 328286168,
+    "trades": 247,
+    "lost": 105,
+    "won": 142,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -75.8,
+    "deepest_fall_pct": -92.8
+   },
+   "live10": {
+    "end_rs": 301097,
+    "trades": 62,
+    "lost": 29,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.5,
+    "deepest_fall_pct": -52.8
+   },
+   "first18": {
+    "end_rs": 883914,
+    "trades": 122,
+    "lost": 56,
+    "won": 66,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -75.8,
+    "deepest_fall_pct": -92.8
+   },
+   "last18": {
+    "end_rs": 36217023,
+    "trades": 125,
+    "lost": 49,
+    "won": 76,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -53.2
+   },
+   "no_big_days": {
+    "end_rs": 6250082,
+    "trades": 226,
+    "lost": 101,
+    "won": 125,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -75.3,
+    "deepest_fall_pct": -93.1
+   },
+   "real_costs": {
+    "end_rs": 14811560,
+    "trades": 247,
+    "lost": 113,
+    "won": 134,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -61.7,
+    "deepest_fall_pct": -88.7
+   },
+   "real_costs_live10": {
+    "end_rs": 168570,
+    "trades": 62,
+    "lost": 30,
+    "won": 32,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -16.3,
+    "deepest_fall_pct": -60.4
+   },
+   "fill_all36": {
+    "trades": 16,
+    "lost": 5,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 3,
+    "sum_pct": 46.1,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 9,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 3,
+    "sum_pct": -47.6,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 7,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 93.7,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 61.7,
+    "takeovers": 0
+   }
+  },
+  "t1_any_60": {
+   "all36": {
+    "end_rs": 2462303135,
+    "trades": 250,
+    "lost": 102,
+    "won": 148,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -87.8
+   },
+   "live10": {
+    "end_rs": 1025356,
+    "trades": 62,
+    "lost": 26,
+    "won": 36,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -46.4
+   },
+   "first18": {
+    "end_rs": 1956856,
+    "trades": 125,
+    "lost": 56,
+    "won": 69,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -87.8
+   },
+   "last18": {
+    "end_rs": 121941136,
+    "trades": 125,
+    "lost": 46,
+    "won": 79,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -46.6
+   },
+   "no_big_days": {
+    "end_rs": 41926233,
+    "trades": 228,
+    "lost": 98,
+    "won": 130,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -44.9,
+    "deepest_fall_pct": -88.8
+   },
+   "real_costs": {
+    "end_rs": 21247570,
+    "trades": 250,
+    "lost": 109,
+    "won": 141,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -42.9,
+    "deepest_fall_pct": -75.1
+   },
+   "real_costs_live10": {
+    "end_rs": 548111,
+    "trades": 62,
+    "lost": 27,
+    "won": 35,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.8,
+    "deepest_fall_pct": -53.2
+   },
+   "fill_all36": {
+    "trades": 24,
+    "lost": 8,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 4,
+    "sum_pct": 103.3,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 14,
+    "lost": 7,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 4,
+    "sum_pct": -61.1,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 10,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 164.5,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 118.1,
+    "takeovers": 0
+   }
+  },
+  "t1_any_90": {
+   "all36": {
+    "end_rs": 24047756,
+    "trades": 245,
+    "lost": 105,
+    "won": 140,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -48.7,
+    "deepest_fall_pct": -87.8
+   },
+   "live10": {
+    "end_rs": 53369,
+    "trades": 61,
+    "lost": 30,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -48.8,
+    "deepest_fall_pct": -75.9
+   },
+   "first18": {
+    "end_rs": 844046,
+    "trades": 124,
+    "lost": 55,
+    "won": 69,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -87.8
+   },
+   "last18": {
+    "end_rs": 2771598,
+    "trades": 121,
+    "lost": 50,
+    "won": 71,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -48.7,
+    "deepest_fall_pct": -75.8
+   },
+   "no_big_days": {
+    "end_rs": 1394453,
+    "trades": 224,
+    "lost": 100,
+    "won": 124,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -48.6,
+    "deepest_fall_pct": -88.9
+   },
+   "real_costs": {
+    "end_rs": 6275078,
+    "trades": 245,
+    "lost": 111,
+    "won": 134,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -49.4,
+    "deepest_fall_pct": -90.4
+   },
+   "real_costs_live10": {
+    "end_rs": 29911,
+    "trades": 61,
+    "lost": 30,
+    "won": 31,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -83.4
+   },
+   "fill_all36": {
+    "trades": 33,
+    "lost": 15,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 10,
+    "sum_pct": -118.5,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 17,
+    "lost": 8,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 6,
+    "sum_pct": -72.7,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 16,
+    "lost": 7,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -45.8,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 9,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -42.8,
+    "takeovers": 0
+   }
+  },
+  "t1_any_120": {
+   "all36": {
+    "end_rs": 6458520,
+    "trades": 238,
+    "lost": 105,
+    "won": 133,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -87.0
+   },
+   "live10": {
+    "end_rs": 37886,
+    "trades": 58,
+    "lost": 29,
+    "won": 29,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -42.1,
+    "deepest_fall_pct": -81.5
+   },
+   "first18": {
+    "end_rs": 357062,
+    "trades": 122,
+    "lost": 57,
+    "won": 65,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -87.0
+   },
+   "last18": {
+    "end_rs": 1788054,
+    "trades": 116,
+    "lost": 48,
+    "won": 68,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -43.2,
+    "deepest_fall_pct": -82.5
+   },
+   "no_big_days": {
+    "end_rs": 502558,
+    "trades": 218,
+    "lost": 100,
+    "won": 118,
+    "up_days": 18,
+    "down_days": 16,
+    "worst_day_pct": -44.7,
+    "deepest_fall_pct": -87.9
+   },
+   "real_costs": {
+    "end_rs": 2103209,
+    "trades": 238,
+    "lost": 111,
+    "won": 127,
+    "up_days": 19,
+    "down_days": 17,
+    "worst_day_pct": -49.3,
+    "deepest_fall_pct": -91.2
+   },
+   "real_costs_live10": {
+    "end_rs": 23839,
+    "trades": 58,
+    "lost": 29,
+    "won": 29,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -47.1,
+    "deepest_fall_pct": -87.3
+   },
+   "fill_all36": {
+    "trades": 37,
+    "lost": 19,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 10,
+    "sum_pct": -192.2,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 22,
+    "lost": 12,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 6,
+    "sum_pct": -128.9,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 15,
+    "lost": 7,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -63.3,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 8,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -60.6,
+    "takeovers": 0
+   }
+  },
+  "t1_other_30": {
+   "all36": {
+    "end_rs": 354330374,
+    "trades": 243,
+    "lost": 106,
+    "won": 137,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -44.7,
+    "deepest_fall_pct": -84.6
+   },
+   "live10": {
+    "end_rs": 175039,
+    "trades": 62,
+    "lost": 31,
+    "won": 31,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -60.0
+   },
+   "first18": {
+    "end_rs": 2366476,
+    "trades": 120,
+    "lost": 55,
+    "won": 65,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -44.7,
+    "deepest_fall_pct": -84.6
+   },
+   "last18": {
+    "end_rs": 14589660,
+    "trades": 123,
+    "lost": 51,
+    "won": 72,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 6696119,
+    "trades": 222,
+    "lost": 102,
+    "won": 120,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -44.9,
+    "deepest_fall_pct": -85.9
+   },
+   "real_costs": {
+    "end_rs": 15806244,
+    "trades": 243,
+    "lost": 115,
+    "won": 128,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -35.1,
+    "deepest_fall_pct": -68.6
+   },
+   "real_costs_live10": {
+    "end_rs": 95956,
+    "trades": 62,
+    "lost": 33,
+    "won": 29,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -16.9,
+    "deepest_fall_pct": -66.4
+   },
+   "fill_all36": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -39.0,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -39.4,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 0.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 9.2,
+    "takeovers": 0
+   }
+  },
+  "t1_other_60": {
+   "all36": {
+    "end_rs": 137806526,
+    "trades": 242,
+    "lost": 106,
+    "won": 136,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -77.7,
+    "deepest_fall_pct": -90.6
+   },
+   "live10": {
+    "end_rs": 270225,
+    "trades": 61,
+    "lost": 29,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -19.8,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 563392,
+    "trades": 119,
+    "lost": 57,
+    "won": 62,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -77.7,
+    "deepest_fall_pct": -90.5
+   },
+   "last18": {
+    "end_rs": 23815468,
+    "trades": 123,
+    "lost": 49,
+    "won": 74,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -19.9,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 2322032,
+    "trades": 220,
+    "lost": 102,
+    "won": 118,
+    "up_days": 19,
+    "down_days": 15,
+    "worst_day_pct": -77.6,
+    "deepest_fall_pct": -91.1
+   },
+   "real_costs": {
+    "end_rs": 10791356,
+    "trades": 242,
+    "lost": 115,
+    "won": 127,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -79.6,
+    "deepest_fall_pct": -94.1
+   },
+   "real_costs_live10": {
+    "end_rs": 151398,
+    "trades": 61,
+    "lost": 31,
+    "won": 30,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -23.2,
+    "deepest_fall_pct": -66.0
+   },
+   "fill_all36": {
+    "trades": 8,
+    "lost": 6,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -136.6,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 5,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -114.4,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.2,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 1,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.3,
+    "takeovers": 0
+   }
+  },
+  "t1_other_90": {
+   "all36": {
+    "end_rs": 31129474,
+    "trades": 237,
+    "lost": 103,
+    "won": 134,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -51.5,
+    "deepest_fall_pct": -84.5
+   },
+   "live10": {
+    "end_rs": 71286,
+    "trades": 59,
+    "lost": 29,
+    "won": 30,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -20.1,
+    "deepest_fall_pct": -72.0
+   },
+   "first18": {
+    "end_rs": 643127,
+    "trades": 119,
+    "lost": 55,
+    "won": 64,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -51.5,
+    "deepest_fall_pct": -84.5
+   },
+   "last18": {
+    "end_rs": 4710421,
+    "trades": 118,
+    "lost": 48,
+    "won": 70,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -19.8,
+    "deepest_fall_pct": -73.7
+   },
+   "no_big_days": {
+    "end_rs": 1796598,
+    "trades": 216,
+    "lost": 98,
+    "won": 118,
+    "up_days": 18,
+    "down_days": 16,
+    "worst_day_pct": -51.2,
+    "deepest_fall_pct": -85.8
+   },
+   "real_costs": {
+    "end_rs": 6110927,
+    "trades": 237,
+    "lost": 111,
+    "won": 126,
+    "up_days": 19,
+    "down_days": 17,
+    "worst_day_pct": -55.7,
+    "deepest_fall_pct": -87.8
+   },
+   "real_costs_live10": {
+    "end_rs": 38100,
+    "trades": 59,
+    "lost": 31,
+    "won": 28,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -23.0,
+    "deepest_fall_pct": -79.2
+   },
+   "fill_all36": {
+    "trades": 16,
+    "lost": 10,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 7,
+    "sum_pct": -147.4,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 9,
+    "lost": 6,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 5,
+    "sum_pct": -108.3,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 7,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -39.0,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -46.5,
+    "takeovers": 0
+   }
+  },
+  "t1_other_120": {
+   "all36": {
+    "end_rs": 5539859,
+    "trades": 229,
+    "lost": 103,
+    "won": 126,
+    "up_days": 18,
+    "down_days": 18,
+    "worst_day_pct": -52.4,
+    "deepest_fall_pct": -88.1
+   },
+   "live10": {
+    "end_rs": 26911,
+    "trades": 57,
+    "lost": 30,
+    "won": 27,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -51.0,
+    "deepest_fall_pct": -87.3
+   },
+   "first18": {
+    "end_rs": 318468,
+    "trades": 114,
+    "lost": 55,
+    "won": 59,
+    "up_days": 7,
+    "down_days": 11,
+    "worst_day_pct": -50.4,
+    "deepest_fall_pct": -83.8
+   },
+   "last18": {
+    "end_rs": 1713382,
+    "trades": 115,
+    "lost": 48,
+    "won": 67,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -52.4,
+    "deepest_fall_pct": -88.1
+   },
+   "no_big_days": {
+    "end_rs": 417886,
+    "trades": 209,
+    "lost": 98,
+    "won": 111,
+    "up_days": 16,
+    "down_days": 18,
+    "worst_day_pct": -52.3,
+    "deepest_fall_pct": -88.0
+   },
+   "real_costs": {
+    "end_rs": 1308554,
+    "trades": 229,
+    "lost": 110,
+    "won": 119,
+    "up_days": 17,
+    "down_days": 19,
+    "worst_day_pct": -54.0,
+    "deepest_fall_pct": -90.7
+   },
+   "real_costs_live10": {
+    "end_rs": 17685,
+    "trades": 57,
+    "lost": 31,
+    "won": 26,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -56.2,
+    "deepest_fall_pct": -90.5
+   },
+   "fill_all36": {
+    "trades": 21,
+    "lost": 14,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 8,
+    "sum_pct": -244.1,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 13,
+    "lost": 9,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 5,
+    "sum_pct": -152.7,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 5,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -91.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 3,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -98.8,
+    "takeovers": 0
+   }
+  },
+  "t1_always_60": {
+   "all36": {
+    "end_rs": 34661184,
+    "trades": 263,
+    "lost": 110,
+    "won": 153,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -85.0
+   },
+   "live10": {
+    "end_rs": 128103,
+    "trades": 69,
+    "lost": 32,
+    "won": 37,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -52.8,
+    "deepest_fall_pct": -70.5
+   },
+   "first18": {
+    "end_rs": 492678,
+    "trades": 131,
+    "lost": 58,
+    "won": 73,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -85.0
+   },
+   "last18": {
+    "end_rs": 6862032,
+    "trades": 132,
+    "lost": 52,
+    "won": 80,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -71.8
+   },
+   "no_big_days": {
+    "end_rs": 3840708,
+    "trades": 242,
+    "lost": 106,
+    "won": 136,
+    "up_days": 19,
+    "down_days": 15,
+    "worst_day_pct": -54.0,
+    "deepest_fall_pct": -86.4
+   },
+   "real_costs": {
+    "end_rs": 6757566,
+    "trades": 263,
+    "lost": 118,
+    "won": 145,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -49.3,
+    "deepest_fall_pct": -92.9
+   },
+   "real_costs_live10": {
+    "end_rs": 62735,
+    "trades": 69,
+    "lost": 33,
+    "won": 36,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -56.1,
+    "deepest_fall_pct": -78.2
+   },
+   "fill_all36": {
+    "trades": 57,
+    "lost": 28,
+    "big_wins_20pct": 6,
+    "big_losses_20pct": 13,
+    "sum_pct": -104.4,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 29,
+    "lost": 14,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 6,
+    "sum_pct": -65.6,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 28,
+    "lost": 14,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 7,
+    "sum_pct": -38.8,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 17,
+    "lost": 10,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 6,
+    "sum_pct": -65.1,
+    "takeovers": 0
+   }
+  },
+  "t1_notrest_60": {
+   "all36": {
+    "end_rs": 62483877,
+    "trades": 254,
+    "lost": 107,
+    "won": 147,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -84.5
+   },
+   "live10": {
+    "end_rs": 50980,
+    "trades": 66,
+    "lost": 33,
+    "won": 33,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -52.5,
+    "deepest_fall_pct": -83.3
+   },
+   "first18": {
+    "end_rs": 1838357,
+    "trades": 124,
+    "lost": 55,
+    "won": 69,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -34.4,
+    "deepest_fall_pct": -68.9
+   },
+   "last18": {
+    "end_rs": 3306229,
+    "trades": 130,
+    "lost": 52,
+    "won": 78,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -84.5
+   },
+   "no_big_days": {
+    "end_rs": 6985175,
+    "trades": 233,
+    "lost": 103,
+    "won": 130,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -84.5
+   },
+   "real_costs": {
+    "end_rs": 8904077,
+    "trades": 254,
+    "lost": 118,
+    "won": 136,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -36.9,
+    "deepest_fall_pct": -76.7
+   },
+   "real_costs_live10": {
+    "end_rs": 28943,
+    "trades": 66,
+    "lost": 34,
+    "won": 32,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -56.4,
+    "deepest_fall_pct": -87.8
+   },
+   "fill_all36": {
+    "trades": 37,
+    "lost": 19,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 9,
+    "sum_pct": -86.0,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 15,
+    "lost": 6,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 2,
+    "sum_pct": 51.6,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 22,
+    "lost": 13,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 7,
+    "sum_pct": -137.6,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 13,
+    "lost": 10,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 6,
+    "sum_pct": -167.2,
+    "takeovers": 0
+   }
+  },
+  "t2_same_30": {
+   "all36": {
+    "end_rs": 960176846,
+    "trades": 257,
+    "lost": 113,
+    "won": 144,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -53.9,
+    "deepest_fall_pct": -70.6
+   },
+   "live10": {
+    "end_rs": 252038,
+    "trades": 66,
+    "lost": 33,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.7,
+    "deepest_fall_pct": -61.5
+   },
+   "first18": {
+    "end_rs": 3200430,
+    "trades": 127,
+    "lost": 60,
+    "won": 67,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -53.9,
+    "deepest_fall_pct": -70.6
+   },
+   "last18": {
+    "end_rs": 29299300,
+    "trades": 130,
+    "lost": 53,
+    "won": 77,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -62.1
+   },
+   "no_big_days": {
+    "end_rs": 17739797,
+    "trades": 236,
+    "lost": 109,
+    "won": 127,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -53.7,
+    "deepest_fall_pct": -72.8
+   },
+   "real_costs": {
+    "end_rs": 17988511,
+    "trades": 257,
+    "lost": 124,
+    "won": 133,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -36.3,
+    "deepest_fall_pct": -59.6
+   },
+   "real_costs_live10": {
+    "end_rs": 130595,
+    "trades": 66,
+    "lost": 35,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.4,
+    "deepest_fall_pct": -67.5
+   },
+   "fill_all36": {
+    "trades": 12,
+    "lost": 6,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 2,
+    "sum_pct": 55.7,
+    "takeovers": 5
+   },
+   "fill_first18": {
+    "trades": 7,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 2,
+    "sum_pct": 0.1,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 55.7,
+    "takeovers": 2
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 14.9,
+    "takeovers": 2
+   }
+  },
+  "t2_same_60": {
+   "all36": {
+    "end_rs": 4329632910,
+    "trades": 256,
+    "lost": 107,
+    "won": 149,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -56.9
+   },
+   "live10": {
+    "end_rs": 682702,
+    "trades": 65,
+    "lost": 30,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -56.6
+   },
+   "first18": {
+    "end_rs": 4562579,
+    "trades": 127,
+    "lost": 58,
+    "won": 69,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -56.8
+   },
+   "last18": {
+    "end_rs": 92332166,
+    "trades": 129,
+    "lost": 49,
+    "won": 80,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -56.7
+   },
+   "no_big_days": {
+    "end_rs": 81117768,
+    "trades": 235,
+    "lost": 103,
+    "won": 132,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -61.2
+   },
+   "real_costs": {
+    "end_rs": 22509527,
+    "trades": 256,
+    "lost": 119,
+    "won": 137,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -27.6,
+    "deepest_fall_pct": -43.3
+   },
+   "real_costs_live10": {
+    "end_rs": 357758,
+    "trades": 65,
+    "lost": 32,
+    "won": 33,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -16.8,
+    "deepest_fall_pct": -62.3
+   },
+   "fill_all36": {
+    "trades": 17,
+    "lost": 6,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 1,
+    "sum_pct": 141.3,
+    "takeovers": 7
+   },
+   "fill_first18": {
+    "trades": 9,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 16.8,
+    "takeovers": 4
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 124.5,
+    "takeovers": 3
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 80.5,
+    "takeovers": 2
+   }
+  },
+  "t2_same_90": {
+   "all36": {
+    "end_rs": 289473988,
+    "trades": 247,
+    "lost": 103,
+    "won": 144,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -59.9
+   },
+   "live10": {
+    "end_rs": 108879,
+    "trades": 64,
+    "lost": 31,
+    "won": 33,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -23.3,
+    "deepest_fall_pct": -58.5
+   },
+   "first18": {
+    "end_rs": 4526179,
+    "trades": 124,
+    "lost": 54,
+    "won": 70,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -59.8
+   },
+   "last18": {
+    "end_rs": 6225240,
+    "trades": 123,
+    "lost": 49,
+    "won": 74,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -23.7,
+    "deepest_fall_pct": -59.0
+   },
+   "no_big_days": {
+    "end_rs": 11666995,
+    "trades": 228,
+    "lost": 99,
+    "won": 129,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -64.0
+   },
+   "real_costs": {
+    "end_rs": 13689729,
+    "trades": 247,
+    "lost": 114,
+    "won": 133,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -35.5,
+    "deepest_fall_pct": -58.7
+   },
+   "real_costs_live10": {
+    "end_rs": 58909,
+    "trades": 64,
+    "lost": 33,
+    "won": 31,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -27.1,
+    "deepest_fall_pct": -68.3
+   },
+   "fill_all36": {
+    "trades": 20,
+    "lost": 8,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 4,
+    "sum_pct": 21.2,
+    "takeovers": 6
+   },
+   "fill_first18": {
+    "trades": 10,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 52.5,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -31.3,
+    "takeovers": 3
+   },
+   "fill_live10": {
+    "trades": 7,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -18.5,
+    "takeovers": 2
+   }
+  },
+  "t2_same_120": {
+   "all36": {
+    "end_rs": 412058917,
+    "trades": 238,
+    "lost": 101,
+    "won": 137,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -74.8
+   },
+   "live10": {
+    "end_rs": 93562,
+    "trades": 59,
+    "lost": 31,
+    "won": 28,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -23.5,
+    "deepest_fall_pct": -73.7
+   },
+   "first18": {
+    "end_rs": 8783771,
+    "trades": 121,
+    "lost": 52,
+    "won": 69,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -34.8,
+    "deepest_fall_pct": -56.7
+   },
+   "last18": {
+    "end_rs": 4549162,
+    "trades": 117,
+    "lost": 49,
+    "won": 68,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -23.7,
+    "deepest_fall_pct": -74.7
+   },
+   "no_big_days": {
+    "end_rs": 21910988,
+    "trades": 220,
+    "lost": 97,
+    "won": 123,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -74.8
+   },
+   "real_costs": {
+    "end_rs": 14282817,
+    "trades": 238,
+    "lost": 111,
+    "won": 127,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -33.2,
+    "deepest_fall_pct": -60.3
+   },
+   "real_costs_live10": {
+    "end_rs": 51889,
+    "trades": 59,
+    "lost": 32,
+    "won": 27,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -77.7
+   },
+   "fill_all36": {
+    "trades": 19,
+    "lost": 9,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 3,
+    "sum_pct": 12.4,
+    "takeovers": 7
+   },
+   "fill_first18": {
+    "trades": 11,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 57.6,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 6,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -45.2,
+    "takeovers": 4
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -21.7,
+    "takeovers": 2
+   }
+  },
+  "t2_any_30": {
+   "all36": {
+    "end_rs": 678127146,
+    "trades": 260,
+    "lost": 115,
+    "won": 145,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -53.9,
+    "deepest_fall_pct": -80.9
+   },
+   "live10": {
+    "end_rs": 275936,
+    "trades": 67,
+    "lost": 33,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.4,
+    "deepest_fall_pct": -61.7
+   },
+   "first18": {
+    "end_rs": 2018879,
+    "trades": 130,
+    "lost": 62,
+    "won": 68,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -53.9,
+    "deepest_fall_pct": -80.9
+   },
+   "last18": {
+    "end_rs": 32724748,
+    "trades": 130,
+    "lost": 53,
+    "won": 77,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -62.1
+   },
+   "no_big_days": {
+    "end_rs": 12223482,
+    "trades": 239,
+    "lost": 111,
+    "won": 128,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -53.7,
+    "deepest_fall_pct": -82.8
+   },
+   "real_costs": {
+    "end_rs": 16524268,
+    "trades": 260,
+    "lost": 125,
+    "won": 135,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -36.6,
+    "deepest_fall_pct": -77.7
+   },
+   "real_costs_live10": {
+    "end_rs": 142005,
+    "trades": 67,
+    "lost": 35,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -68.3
+   },
+   "fill_all36": {
+    "trades": 17,
+    "lost": 9,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 3,
+    "sum_pct": 20.3,
+    "takeovers": 9
+   },
+   "fill_first18": {
+    "trades": 10,
+    "lost": 6,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 3,
+    "sum_pct": -37.0,
+    "takeovers": 6
+   },
+   "fill_last18": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 57.3,
+    "takeovers": 3
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 25.4,
+    "takeovers": 3
+   }
+  },
+  "t2_any_60": {
+   "all36": {
+    "end_rs": 1115828396,
+    "trades": 263,
+    "lost": 113,
+    "won": 150,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -77.0
+   },
+   "live10": {
+    "end_rs": 530664,
+    "trades": 66,
+    "lost": 31,
+    "won": 35,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -21.2,
+    "deepest_fall_pct": -56.5
+   },
+   "first18": {
+    "end_rs": 1529841,
+    "trades": 132,
+    "lost": 62,
+    "won": 70,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -77.0
+   },
+   "last18": {
+    "end_rs": 70734229,
+    "trades": 131,
+    "lost": 51,
+    "won": 80,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -21.0,
+    "deepest_fall_pct": -56.7
+   },
+   "no_big_days": {
+    "end_rs": 19200738,
+    "trades": 241,
+    "lost": 109,
+    "won": 132,
+    "up_days": 19,
+    "down_days": 15,
+    "worst_day_pct": -44.9,
+    "deepest_fall_pct": -78.3
+   },
+   "real_costs": {
+    "end_rs": 16439091,
+    "trades": 263,
+    "lost": 124,
+    "won": 139,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -44.5,
+    "deepest_fall_pct": -86.3
+   },
+   "real_costs_live10": {
+    "end_rs": 273301,
+    "trades": 66,
+    "lost": 33,
+    "won": 33,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -24.9,
+    "deepest_fall_pct": -62.2
+   },
+   "fill_all36": {
+    "trades": 25,
+    "lost": 12,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 5,
+    "sum_pct": 28.0,
+    "takeovers": 9
+   },
+   "fill_first18": {
+    "trades": 14,
+    "lost": 8,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 4,
+    "sum_pct": -74.3,
+    "takeovers": 6
+   },
+   "fill_last18": {
+    "trades": 11,
+    "lost": 4,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 1,
+    "sum_pct": 102.3,
+    "takeovers": 3
+   },
+   "fill_live10": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 58.2,
+    "takeovers": 2
+   }
+  },
+  "t2_any_90": {
+   "all36": {
+    "end_rs": 39986667,
+    "trades": 262,
+    "lost": 113,
+    "won": 149,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -74.4
+   },
+   "live10": {
+    "end_rs": 65414,
+    "trades": 67,
+    "lost": 33,
+    "won": 34,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -22.1,
+    "deepest_fall_pct": -68.9
+   },
+   "first18": {
+    "end_rs": 1048981,
+    "trades": 133,
+    "lost": 60,
+    "won": 73,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -74.3
+   },
+   "last18": {
+    "end_rs": 3707253,
+    "trades": 129,
+    "lost": 53,
+    "won": 76,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -23.7,
+    "deepest_fall_pct": -69.8
+   },
+   "no_big_days": {
+    "end_rs": 2293299,
+    "trades": 241,
+    "lost": 108,
+    "won": 133,
+    "up_days": 19,
+    "down_days": 15,
+    "worst_day_pct": -45.2,
+    "deepest_fall_pct": -76.7
+   },
+   "real_costs": {
+    "end_rs": 7121541,
+    "trades": 262,
+    "lost": 123,
+    "won": 139,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -49.5,
+    "deepest_fall_pct": -83.8
+   },
+   "real_costs_live10": {
+    "end_rs": 36028,
+    "trades": 67,
+    "lost": 35,
+    "won": 32,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -27.3,
+    "deepest_fall_pct": -81.0
+   },
+   "fill_all36": {
+    "trades": 36,
+    "lost": 18,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 10,
+    "sum_pct": -132.9,
+    "takeovers": 11
+   },
+   "fill_first18": {
+    "trades": 19,
+    "lost": 9,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 5,
+    "sum_pct": -63.9,
+    "takeovers": 7
+   },
+   "fill_last18": {
+    "trades": 17,
+    "lost": 9,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 5,
+    "sum_pct": -69.0,
+    "takeovers": 4
+   },
+   "fill_live10": {
+    "trades": 10,
+    "lost": 6,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -63.7,
+    "takeovers": 3
+   }
+  },
+  "t2_any_120": {
+   "all36": {
+    "end_rs": 32975766,
+    "trades": 257,
+    "lost": 112,
+    "won": 145,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -45.2,
+    "deepest_fall_pct": -84.7
+   },
+   "live10": {
+    "end_rs": 34740,
+    "trades": 62,
+    "lost": 33,
+    "won": 29,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -83.6
+   },
+   "first18": {
+    "end_rs": 1921710,
+    "trades": 134,
+    "lost": 59,
+    "won": 75,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -45.2,
+    "deepest_fall_pct": -73.8
+   },
+   "last18": {
+    "end_rs": 1681544,
+    "trades": 123,
+    "lost": 53,
+    "won": 70,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -33.2,
+    "deepest_fall_pct": -84.7
+   },
+   "no_big_days": {
+    "end_rs": 2582399,
+    "trades": 237,
+    "lost": 107,
+    "won": 130,
+    "up_days": 19,
+    "down_days": 15,
+    "worst_day_pct": -45.0,
+    "deepest_fall_pct": -84.7
+   },
+   "real_costs": {
+    "end_rs": 6599808,
+    "trades": 257,
+    "lost": 122,
+    "won": 135,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -49.4,
+    "deepest_fall_pct": -81.2
+   },
+   "real_costs_live10": {
+    "end_rs": 20320,
+    "trades": 62,
+    "lost": 34,
+    "won": 28,
+    "up_days": 1,
+    "down_days": 9,
+    "worst_day_pct": -42.7,
+    "deepest_fall_pct": -88.6
+   },
+   "fill_all36": {
+    "trades": 39,
+    "lost": 20,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 9,
+    "sum_pct": -178.0,
+    "takeovers": 14
+   },
+   "fill_first18": {
+    "trades": 24,
+    "lost": 10,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 5,
+    "sum_pct": -65.0,
+    "takeovers": 9
+   },
+   "fill_last18": {
+    "trades": 15,
+    "lost": 10,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -113.0,
+    "takeovers": 5
+   },
+   "fill_live10": {
+    "trades": 8,
+    "lost": 6,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -97.0,
+    "takeovers": 3
+   }
+  },
+  "t2_other_30": {
+   "all36": {
+    "end_rs": 502270988,
+    "trades": 248,
+    "lost": 109,
+    "won": 139,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -38.7,
+    "deepest_fall_pct": -74.0
+   },
+   "live10": {
+    "end_rs": 241752,
+    "trades": 64,
+    "lost": 31,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.0,
+    "deepest_fall_pct": -60.2
+   },
+   "first18": {
+    "end_rs": 2469650,
+    "trades": 123,
+    "lost": 58,
+    "won": 65,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -38.7,
+    "deepest_fall_pct": -73.9
+   },
+   "last18": {
+    "end_rs": 19807896,
+    "trades": 125,
+    "lost": 51,
+    "won": 74,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 9446149,
+    "trades": 227,
+    "lost": 105,
+    "won": 122,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -38.5,
+    "deepest_fall_pct": -76.4
+   },
+   "real_costs": {
+    "end_rs": 14858741,
+    "trades": 248,
+    "lost": 119,
+    "won": 129,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -77.5
+   },
+   "real_costs_live10": {
+    "end_rs": 124583,
+    "trades": 64,
+    "lost": 33,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.2,
+    "deepest_fall_pct": -66.8
+   },
+   "fill_all36": {
+    "trades": 5,
+    "lost": 3,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -35.4,
+    "takeovers": 4
+   },
+   "fill_first18": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -37.1,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 2,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 1.7,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 10.5,
+    "takeovers": 1
+   }
+  },
+  "t2_other_60": {
+   "all36": {
+    "end_rs": 383222084,
+    "trades": 246,
+    "lost": 107,
+    "won": 139,
+    "up_days": 21,
+    "down_days": 15,
+    "worst_day_pct": -43.9,
+    "deepest_fall_pct": -73.9
+   },
+   "live10": {
+    "end_rs": 270225,
+    "trades": 61,
+    "lost": 29,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -19.8,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 1559345,
+    "trades": 123,
+    "lost": 58,
+    "won": 65,
+    "up_days": 9,
+    "down_days": 9,
+    "worst_day_pct": -43.9,
+    "deepest_fall_pct": -73.8
+   },
+   "last18": {
+    "end_rs": 23815468,
+    "trades": 123,
+    "lost": 49,
+    "won": 74,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -19.9,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 6722145,
+    "trades": 224,
+    "lost": 103,
+    "won": 121,
+    "up_days": 19,
+    "down_days": 15,
+    "worst_day_pct": -43.9,
+    "deepest_fall_pct": -75.3
+   },
+   "real_costs": {
+    "end_rs": 13681580,
+    "trades": 246,
+    "lost": 117,
+    "won": 129,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -45.4,
+    "deepest_fall_pct": -84.3
+   },
+   "real_costs_live10": {
+    "end_rs": 151398,
+    "trades": 61,
+    "lost": 31,
+    "won": 30,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -23.2,
+    "deepest_fall_pct": -66.0
+   },
+   "fill_all36": {
+    "trades": 8,
+    "lost": 6,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -113.3,
+    "takeovers": 2
+   },
+   "fill_first18": {
+    "trades": 5,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -91.1,
+    "takeovers": 2
+   },
+   "fill_last18": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.2,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 1,
+    "lost": 1,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 1,
+    "sum_pct": -22.3,
+    "takeovers": 0
+   }
+  },
+  "t2_other_90": {
+   "all36": {
+    "end_rs": 48427829,
+    "trades": 242,
+    "lost": 105,
+    "won": 137,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -74.2
+   },
+   "live10": {
+    "end_rs": 95089,
+    "trades": 60,
+    "lost": 29,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -19.4,
+    "deepest_fall_pct": -72.5
+   },
+   "first18": {
+    "end_rs": 759536,
+    "trades": 123,
+    "lost": 57,
+    "won": 66,
+    "up_days": 7,
+    "down_days": 11,
+    "worst_day_pct": -34.6,
+    "deepest_fall_pct": -74.1
+   },
+   "last18": {
+    "end_rs": 6197167,
+    "trades": 119,
+    "lost": 48,
+    "won": 71,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -19.9,
+    "deepest_fall_pct": -73.7
+   },
+   "no_big_days": {
+    "end_rs": 2850986,
+    "trades": 221,
+    "lost": 100,
+    "won": 121,
+    "up_days": 18,
+    "down_days": 16,
+    "worst_day_pct": -34.1,
+    "deepest_fall_pct": -76.4
+   },
+   "real_costs": {
+    "end_rs": 7211602,
+    "trades": 242,
+    "lost": 114,
+    "won": 128,
+    "up_days": 18,
+    "down_days": 18,
+    "worst_day_pct": -36.5,
+    "deepest_fall_pct": -86.0
+   },
+   "real_costs_live10": {
+    "end_rs": 53225,
+    "trades": 60,
+    "lost": 31,
+    "won": 29,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -21.6,
+    "deepest_fall_pct": -75.4
+   },
+   "fill_all36": {
+    "trades": 16,
+    "lost": 10,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 6,
+    "sum_pct": -154.1,
+    "takeovers": 5
+   },
+   "fill_first18": {
+    "trades": 9,
+    "lost": 6,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -116.4,
+    "takeovers": 4
+   },
+   "fill_last18": {
+    "trades": 7,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -37.8,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 2,
+    "sum_pct": -45.2,
+    "takeovers": 1
+   }
+  },
+  "t2_other_120": {
+   "all36": {
+    "end_rs": 30267673,
+    "trades": 239,
+    "lost": 104,
+    "won": 135,
+    "up_days": 19,
+    "down_days": 17,
+    "worst_day_pct": -37.4,
+    "deepest_fall_pct": -84.4
+   },
+   "live10": {
+    "end_rs": 38793,
+    "trades": 58,
+    "lost": 30,
+    "won": 28,
+    "up_days": 3,
+    "down_days": 7,
+    "worst_day_pct": -35.7,
+    "deepest_fall_pct": -81.8
+   },
+   "first18": {
+    "end_rs": 1317834,
+    "trades": 123,
+    "lost": 56,
+    "won": 67,
+    "up_days": 8,
+    "down_days": 10,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -66.1
+   },
+   "last18": {
+    "end_rs": 2252869,
+    "trades": 116,
+    "lost": 48,
+    "won": 68,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -37.4,
+    "deepest_fall_pct": -84.4
+   },
+   "no_big_days": {
+    "end_rs": 2372186,
+    "trades": 219,
+    "lost": 99,
+    "won": 120,
+    "up_days": 17,
+    "down_days": 17,
+    "worst_day_pct": -37.4,
+    "deepest_fall_pct": -84.4
+   },
+   "real_costs": {
+    "end_rs": 6311051,
+    "trades": 239,
+    "lost": 113,
+    "won": 126,
+    "up_days": 19,
+    "down_days": 17,
+    "worst_day_pct": -36.4,
+    "deepest_fall_pct": -75.6
+   },
+   "real_costs_live10": {
+    "end_rs": 20028,
+    "trades": 58,
+    "lost": 31,
+    "won": 27,
+    "up_days": 1,
+    "down_days": 9,
+    "worst_day_pct": -43.4,
+    "deepest_fall_pct": -88.8
+   },
+   "fill_all36": {
+    "trades": 21,
+    "lost": 12,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 7,
+    "sum_pct": -212.7,
+    "takeovers": 7
+   },
+   "fill_first18": {
+    "trades": 13,
+    "lost": 7,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 4,
+    "sum_pct": -122.6,
+    "takeovers": 6
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 5,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -90.1,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 3,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 3,
+    "sum_pct": -97.5,
+    "takeovers": 1
+   }
+  },
+  "t2_always_60": {
+   "all36": {
+    "end_rs": 132941192,
+    "trades": 292,
+    "lost": 128,
+    "won": 164,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -52.2,
+    "deepest_fall_pct": -80.1
+   },
+   "live10": {
+    "end_rs": 102766,
+    "trades": 75,
+    "lost": 38,
+    "won": 37,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -50.7,
+    "deepest_fall_pct": -79.4
+   },
+   "first18": {
+    "end_rs": 1197772,
+    "trades": 146,
+    "lost": 66,
+    "won": 80,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -45.3,
+    "deepest_fall_pct": -72.2
+   },
+   "last18": {
+    "end_rs": 10792358,
+    "trades": 146,
+    "lost": 62,
+    "won": 84,
+    "up_days": 12,
+    "down_days": 6,
+    "worst_day_pct": -52.2,
+    "deepest_fall_pct": -80.1
+   },
+   "no_big_days": {
+    "end_rs": 5300927,
+    "trades": 268,
+    "lost": 122,
+    "won": 146,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -52.2,
+    "deepest_fall_pct": -80.1
+   },
+   "real_costs": {
+    "end_rs": 10246917,
+    "trades": 292,
+    "lost": 140,
+    "won": 152,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -49.4,
+    "deepest_fall_pct": -86.9
+   },
+   "real_costs_live10": {
+    "end_rs": 53020,
+    "trades": 75,
+    "lost": 40,
+    "won": 35,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -55.5,
+    "deepest_fall_pct": -86.0
+   },
+   "fill_all36": {
+    "trades": 56,
+    "lost": 29,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 11,
+    "sum_pct": -128.9,
+    "takeovers": 19
+   },
+   "fill_first18": {
+    "trades": 28,
+    "lost": 12,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 5,
+    "sum_pct": -56.5,
+    "takeovers": 12
+   },
+   "fill_last18": {
+    "trades": 28,
+    "lost": 17,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 6,
+    "sum_pct": -72.4,
+    "takeovers": 7
+   },
+   "fill_live10": {
+    "trades": 17,
+    "lost": 12,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 6,
+    "sum_pct": -101.5,
+    "takeovers": 4
+   }
+  },
+  "t2_notrest_60": {
+   "all36": {
+    "end_rs": 179702334,
+    "trades": 268,
+    "lost": 116,
+    "won": 152,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -52.2,
+    "deepest_fall_pct": -84.6
+   },
+   "live10": {
+    "end_rs": 70770,
+    "trades": 69,
+    "lost": 35,
+    "won": 34,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -51.0,
+    "deepest_fall_pct": -83.0
+   },
+   "first18": {
+    "end_rs": 3693064,
+    "trades": 132,
+    "lost": 58,
+    "won": 74,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -34.5,
+    "deepest_fall_pct": -55.6
+   },
+   "last18": {
+    "end_rs": 4685055,
+    "trades": 136,
+    "lost": 58,
+    "won": 78,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -52.2,
+    "deepest_fall_pct": -84.6
+   },
+   "no_big_days": {
+    "end_rs": 7988161,
+    "trades": 245,
+    "lost": 110,
+    "won": 135,
+    "up_days": 20,
+    "down_days": 14,
+    "worst_day_pct": -52.2,
+    "deepest_fall_pct": -84.6
+   },
+   "real_costs": {
+    "end_rs": 11995191,
+    "trades": 268,
+    "lost": 128,
+    "won": 140,
+    "up_days": 20,
+    "down_days": 16,
+    "worst_day_pct": -37.0,
+    "deepest_fall_pct": -67.5
+   },
+   "real_costs_live10": {
+    "end_rs": 37513,
+    "trades": 69,
+    "lost": 37,
+    "won": 32,
+    "up_days": 2,
+    "down_days": 8,
+    "worst_day_pct": -54.1,
+    "deepest_fall_pct": -88.1
+   },
+   "fill_all36": {
+    "trades": 31,
+    "lost": 17,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 6,
+    "sum_pct": -156.9,
+    "takeovers": 10
+   },
+   "fill_first18": {
+    "trades": 14,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 1,
+    "sum_pct": 17.8,
+    "takeovers": 6
+   },
+   "fill_last18": {
+    "trades": 17,
+    "lost": 13,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 5,
+    "sum_pct": -174.7,
+    "takeovers": 4
+   },
+   "fill_live10": {
+    "trades": 11,
+    "lost": 9,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 5,
+    "sum_pct": -159.7,
+    "takeovers": 2
+   }
+  }
+ },
+ "thr_hw": {
+  "t1_same_30": {
+   "all36": {
+    "end_rs": 921367443,
+    "trades": 250,
+    "lost": 110,
+    "won": 140,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -42.3,
+    "deepest_fall_pct": -63.3
+   },
+   "live10": {
+    "end_rs": 274047,
+    "trades": 64,
+    "lost": 31,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.2,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 4109065,
+    "trades": 124,
+    "lost": 59,
+    "won": 65,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -42.3,
+    "deepest_fall_pct": -63.3
+   },
+   "last18": {
+    "end_rs": 21877379,
+    "trades": 126,
+    "lost": 51,
+    "won": 75,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 17463814,
+    "trades": 229,
+    "lost": 106,
+    "won": 123,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -41.9,
+    "deepest_fall_pct": -62.9
+   },
+   "real_costs": {
+    "end_rs": 17845025,
+    "trades": 250,
+    "lost": 121,
+    "won": 129,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -33.3,
+    "deepest_fall_pct": -56.0
+   },
+   "real_costs_live10": {
+    "end_rs": 149199,
+    "trades": 64,
+    "lost": 33,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.6,
+    "deepest_fall_pct": -66.9
+   },
+   "fill_all36": {
+    "trades": 7,
+    "lost": 4,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 41.3,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 6,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.8,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 23.5,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 23.5,
+    "takeovers": 0
+   }
+  },
+  "t1_same_60": {
+   "all36": {
+    "end_rs": 4903666409,
+    "trades": 245,
+    "lost": 102,
+    "won": 143,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 448026,
+    "trades": 62,
+    "lost": 28,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 12073412,
+    "trades": 122,
+    "lost": 55,
+    "won": 67,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -57.1
+   },
+   "last18": {
+    "end_rs": 39500342,
+    "trades": 123,
+    "lost": 47,
+    "won": 76,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 93154860,
+    "trades": 224,
+    "lost": 98,
+    "won": 126,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -40.3,
+    "deepest_fall_pct": -61.5
+   },
+   "real_costs": {
+    "end_rs": 22707484,
+    "trades": 245,
+    "lost": 113,
+    "won": 132,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 244105,
+    "trades": 62,
+    "lost": 30,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.0,
+    "deepest_fall_pct": -66.7
+   },
+   "fill_all36": {
+    "trades": 9,
+    "lost": 3,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 120.1,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 94.5,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 25.6,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 25.6,
+    "takeovers": 0
+   }
+  },
+  "t1_same_90": {
+   "all36": {
+    "end_rs": 1443687237,
+    "trades": 234,
+    "lost": 96,
+    "won": 138,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 207208,
+    "trades": 59,
+    "lost": 26,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -60.1
+   },
+   "first18": {
+    "end_rs": 10120012,
+    "trades": 119,
+    "lost": 53,
+    "won": 66,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -59.8
+   },
+   "last18": {
+    "end_rs": 13858148,
+    "trades": 115,
+    "lost": 43,
+    "won": 72,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 57412505,
+    "trades": 215,
+    "lost": 92,
+    "won": 123,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -40.3,
+    "deepest_fall_pct": -64.0
+   },
+   "real_costs": {
+    "end_rs": 19139564,
+    "trades": 234,
+    "lost": 106,
+    "won": 128,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -25.8,
+    "deepest_fall_pct": -41.0
+   },
+   "real_costs_live10": {
+    "end_rs": 119538,
+    "trades": 59,
+    "lost": 28,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.9,
+    "deepest_fall_pct": -64.9
+   },
+   "fill_all36": {
+    "trades": 12,
+    "lost": 4,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 172.9,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 9,
+    "lost": 4,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 145.6,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.3,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.3,
+    "takeovers": 0
+   }
+  },
+  "t1_same_120": {
+   "all36": {
+    "end_rs": 1971909343,
+    "trades": 228,
+    "lost": 94,
+    "won": 134,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 200360,
+    "trades": 57,
+    "lost": 26,
+    "won": 31,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.7,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 14468532,
+    "trades": 116,
+    "lost": 52,
+    "won": 64,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -57.2
+   },
+   "last18": {
+    "end_rs": 13216081,
+    "trades": 112,
+    "lost": 42,
+    "won": 70,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 106272627,
+    "trades": 210,
+    "lost": 90,
+    "won": 120,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -61.6
+   },
+   "real_costs": {
+    "end_rs": 19342512,
+    "trades": 228,
+    "lost": 103,
+    "won": 125,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -29.0,
+    "deepest_fall_pct": -46.3
+   },
+   "real_costs_live10": {
+    "end_rs": 113540,
+    "trades": 57,
+    "lost": 27,
+    "won": 30,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.4,
+    "deepest_fall_pct": -66.1
+   },
+   "fill_all36": {
+    "trades": 14,
+    "lost": 5,
+    "big_wins_20pct": 5,
+    "big_losses_20pct": 0,
+    "sum_pct": 184.7,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 130.9,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 53.8,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 53.8,
+    "takeovers": 0
+   }
+  },
+  "t1_any_30": {
+   "all36": {
+    "end_rs": 2950398632,
+    "trades": 252,
+    "lost": 108,
+    "won": 144,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -60.9
+   },
+   "live10": {
+    "end_rs": 385932,
+    "trades": 66,
+    "lost": 31,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.2,
+    "deepest_fall_pct": -60.5
+   },
+   "first18": {
+    "end_rs": 11040279,
+    "trades": 123,
+    "lost": 56,
+    "won": 67,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -48.2
+   },
+   "last18": {
+    "end_rs": 26161230,
+    "trades": 129,
+    "lost": 52,
+    "won": 77,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 55685520,
+    "trades": 231,
+    "lost": 104,
+    "won": 127,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -60.9
+   },
+   "real_costs": {
+    "end_rs": 21097861,
+    "trades": 252,
+    "lost": 118,
+    "won": 134,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 207757,
+    "trades": 66,
+    "lost": 32,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -16.6,
+    "deepest_fall_pct": -66.9
+   },
+   "fill_all36": {
+    "trades": 11,
+    "lost": 4,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 124.4,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 78.1,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 46.3,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 62.5,
+    "takeovers": 0
+   }
+  },
+  "t1_any_60": {
+   "all36": {
+    "end_rs": 4268139493,
+    "trades": 252,
+    "lost": 106,
+    "won": 146,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 548913,
+    "trades": 66,
+    "lost": 29,
+    "won": 37,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -61.1
+   },
+   "first18": {
+    "end_rs": 10195217,
+    "trades": 124,
+    "lost": 57,
+    "won": 67,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -48.2
+   },
+   "last18": {
+    "end_rs": 40687863,
+    "trades": 128,
+    "lost": 49,
+    "won": 79,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 80219154,
+    "trades": 231,
+    "lost": 102,
+    "won": 129,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 22140740,
+    "trades": 252,
+    "lost": 116,
+    "won": 136,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 289543,
+    "trades": 66,
+    "lost": 30,
+    "won": 36,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.0,
+    "deepest_fall_pct": -66.6
+   },
+   "fill_all36": {
+    "trades": 18,
+    "lost": 8,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 97.2,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 10,
+    "lost": 6,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 61.2,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 36.1,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 7,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 52.3,
+    "takeovers": 0
+   }
+  },
+  "t1_any_90": {
+   "all36": {
+    "end_rs": 1200392270,
+    "trades": 239,
+    "lost": 99,
+    "won": 140,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 250677,
+    "trades": 61,
+    "lost": 26,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -60.0
+   },
+   "first18": {
+    "end_rs": 8446317,
+    "trades": 121,
+    "lost": 55,
+    "won": 66,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -51.5
+   },
+   "last18": {
+    "end_rs": 13827448,
+    "trades": 118,
+    "lost": 44,
+    "won": 74,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 47668357,
+    "trades": 220,
+    "lost": 95,
+    "won": 125,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -60.5
+   },
+   "real_costs": {
+    "end_rs": 17646797,
+    "trades": 239,
+    "lost": 108,
+    "won": 131,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -26.1,
+    "deepest_fall_pct": -45.4
+   },
+   "real_costs_live10": {
+    "end_rs": 137238,
+    "trades": 61,
+    "lost": 27,
+    "won": 34,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.9,
+    "deepest_fall_pct": -65.2
+   },
+   "fill_all36": {
+    "trades": 19,
+    "lost": 8,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 141.7,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 12,
+    "lost": 7,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 112.3,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 7,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 29.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 6,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 45.7,
+    "takeovers": 0
+   }
+  },
+  "t1_any_120": {
+   "all36": {
+    "end_rs": 1767126309,
+    "trades": 233,
+    "lost": 97,
+    "won": 136,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -27.0,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 239445,
+    "trades": 59,
+    "lost": 26,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.7,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 13016220,
+    "trades": 118,
+    "lost": 54,
+    "won": 64,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -27.0,
+    "deepest_fall_pct": -48.2
+   },
+   "last18": {
+    "end_rs": 13193259,
+    "trades": 115,
+    "lost": 43,
+    "won": 72,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 94496302,
+    "trades": 215,
+    "lost": 93,
+    "won": 122,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.8,
+    "deepest_fall_pct": -61.0
+   },
+   "real_costs": {
+    "end_rs": 18509956,
+    "trades": 233,
+    "lost": 105,
+    "won": 128,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -30.6,
+    "deepest_fall_pct": -49.6
+   },
+   "real_costs_live10": {
+    "end_rs": 133982,
+    "trades": 59,
+    "lost": 26,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.4,
+    "deepest_fall_pct": -66.0
+   },
+   "fill_all36": {
+    "trades": 21,
+    "lost": 9,
+    "big_wins_20pct": 5,
+    "big_losses_20pct": 0,
+    "sum_pct": 157.8,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 13,
+    "lost": 8,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 101.9,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 8,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 56.0,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 7,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 72.2,
+    "takeovers": 0
+   }
+  },
+  "t1_other_30": {
+   "all36": {
+    "end_rs": 1458337666,
+    "trades": 250,
+    "lost": 108,
+    "won": 142,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -60.9
+   },
+   "live10": {
+    "end_rs": 307226,
+    "trades": 65,
+    "lost": 31,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.0,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 6737343,
+    "trades": 122,
+    "lost": 56,
+    "won": 66,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -48.2
+   },
+   "last18": {
+    "end_rs": 21186244,
+    "trades": 128,
+    "lost": 52,
+    "won": 76,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 27405307,
+    "trades": 229,
+    "lost": 104,
+    "won": 125,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -60.9
+   },
+   "real_costs": {
+    "end_rs": 18724198,
+    "trades": 250,
+    "lost": 118,
+    "won": 132,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 167084,
+    "trades": 65,
+    "lost": 32,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.3,
+    "deepest_fall_pct": -66.6
+   },
+   "fill_all36": {
+    "trades": 7,
+    "lost": 3,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 43.2,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 3,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 20.4,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 22.8,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 39.1,
+    "takeovers": 0
+   }
+  },
+  "t1_other_60": {
+   "all36": {
+    "end_rs": 1374597191,
+    "trades": 247,
+    "lost": 106,
+    "won": 141,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 434191,
+    "trades": 64,
+    "lost": 29,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.5,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 4172628,
+    "trades": 121,
+    "lost": 57,
+    "won": 64,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -26.7,
+    "deepest_fall_pct": -48.2
+   },
+   "last18": {
+    "end_rs": 32032450,
+    "trades": 126,
+    "lost": 49,
+    "won": 77,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 26220179,
+    "trades": 226,
+    "lost": 102,
+    "won": 124,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -26.5,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 18479068,
+    "trades": 247,
+    "lost": 115,
+    "won": 132,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -48.0
+   },
+   "real_costs_live10": {
+    "end_rs": 229111,
+    "trades": 64,
+    "lost": 30,
+    "won": 34,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -66.4
+   },
+   "fill_all36": {
+    "trades": 11,
+    "lost": 6,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": -11.7,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 5,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -22.2,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 10.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 26.7,
+    "takeovers": 0
+   }
+  },
+  "t1_other_90": {
+   "all36": {
+    "end_rs": 333784182,
+    "trades": 235,
+    "lost": 100,
+    "won": 135,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 194751,
+    "trades": 61,
+    "lost": 28,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -60.1
+   },
+   "first18": {
+    "end_rs": 3024988,
+    "trades": 117,
+    "lost": 54,
+    "won": 63,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -26.6,
+    "deepest_fall_pct": -51.4
+   },
+   "last18": {
+    "end_rs": 10745795,
+    "trades": 118,
+    "lost": 46,
+    "won": 72,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 13318111,
+    "trades": 216,
+    "lost": 96,
+    "won": 120,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.5,
+    "deepest_fall_pct": -60.5
+   },
+   "real_costs": {
+    "end_rs": 12762884,
+    "trades": 235,
+    "lost": 108,
+    "won": 127,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -29.4,
+    "deepest_fall_pct": -62.3
+   },
+   "real_costs_live10": {
+    "end_rs": 103515,
+    "trades": 61,
+    "lost": 29,
+    "won": 32,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -16.7,
+    "deepest_fall_pct": -65.0
+   },
+   "fill_all36": {
+    "trades": 11,
+    "lost": 6,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": -11.7,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 5,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -22.2,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 10.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 26.7,
+    "takeovers": 0
+   }
+  },
+  "t1_other_120": {
+   "all36": {
+    "end_rs": 426360116,
+    "trades": 227,
+    "lost": 97,
+    "won": 130,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -27.0,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 149732,
+    "trades": 58,
+    "lost": 28,
+    "won": 30,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -14.9,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 5115375,
+    "trades": 113,
+    "lost": 52,
+    "won": 61,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -27.0,
+    "deepest_fall_pct": -48.2
+   },
+   "last18": {
+    "end_rs": 8104328,
+    "trades": 114,
+    "lost": 45,
+    "won": 69,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 22587951,
+    "trades": 209,
+    "lost": 93,
+    "won": 116,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -26.9,
+    "deepest_fall_pct": -61.0
+   },
+   "real_costs": {
+    "end_rs": 14253586,
+    "trades": 227,
+    "lost": 104,
+    "won": 123,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -30.6,
+    "deepest_fall_pct": -46.9
+   },
+   "real_costs_live10": {
+    "end_rs": 82498,
+    "trades": 58,
+    "lost": 28,
+    "won": 30,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -65.3
+   },
+   "fill_all36": {
+    "trades": 11,
+    "lost": 6,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": -11.7,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 5,
+    "lost": 4,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -22.2,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 10.4,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 26.7,
+    "takeovers": 0
+   }
+  },
+  "t1_always_60": {
+   "all36": {
+    "end_rs": 3514967845,
+    "trades": 276,
+    "lost": 119,
+    "won": 157,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -25.4,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 426492,
+    "trades": 74,
+    "lost": 32,
+    "won": 42,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 11867978,
+    "trades": 137,
+    "lost": 64,
+    "won": 73,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -25.4,
+    "deepest_fall_pct": -56.2
+   },
+   "last18": {
+    "end_rs": 28824979,
+    "trades": 139,
+    "lost": 55,
+    "won": 84,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 65397090,
+    "trades": 255,
+    "lost": 115,
+    "won": 140,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -25.4,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 20629855,
+    "trades": 276,
+    "lost": 128,
+    "won": 148,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 197834,
+    "trades": 74,
+    "lost": 33,
+    "won": 41,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.3,
+    "deepest_fall_pct": -66.4
+   },
+   "fill_all36": {
+    "trades": 49,
+    "lost": 23,
+    "big_wins_20pct": 7,
+    "big_losses_20pct": 0,
+    "sum_pct": 173.1,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 27,
+    "lost": 14,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 126.1,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 22,
+    "lost": 9,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 47.0,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 16,
+    "lost": 5,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 25.7,
+    "takeovers": 0
+   }
+  },
+  "t1_notrest_60": {
+   "all36": {
+    "end_rs": 2147473913,
+    "trades": 269,
+    "lost": 116,
+    "won": 153,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -30.2,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 358668,
+    "trades": 72,
+    "lost": 32,
+    "won": 40,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -60.9
+   },
+   "first18": {
+    "end_rs": 7223942,
+    "trades": 133,
+    "lost": 62,
+    "won": 71,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -30.2,
+    "deepest_fall_pct": -60.4
+   },
+   "last18": {
+    "end_rs": 28960585,
+    "trades": 136,
+    "lost": 54,
+    "won": 82,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 39908029,
+    "trades": 248,
+    "lost": 112,
+    "won": 136,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -29.8,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 19455873,
+    "trades": 269,
+    "lost": 127,
+    "won": 142,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -35.2,
+    "deepest_fall_pct": -64.2
+   },
+   "real_costs_live10": {
+    "end_rs": 169800,
+    "trades": 72,
+    "lost": 34,
+    "won": 38,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -17.3,
+    "deepest_fall_pct": -66.5
+   },
+   "fill_all36": {
+    "trades": 38,
+    "lost": 18,
+    "big_wins_20pct": 6,
+    "big_losses_20pct": 0,
+    "sum_pct": 135.6,
+    "takeovers": 0
+   },
+   "fill_first18": {
+    "trades": 20,
+    "lost": 10,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 90.7,
+    "takeovers": 0
+   },
+   "fill_last18": {
+    "trades": 18,
+    "lost": 8,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 44.9,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 13,
+    "lost": 5,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 7.3,
+    "takeovers": 0
+   }
+  },
+  "t2_same_30": {
+   "all36": {
+    "end_rs": 936616869,
+    "trades": 253,
+    "lost": 111,
+    "won": 142,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -42.3,
+    "deepest_fall_pct": -63.2
+   },
+   "live10": {
+    "end_rs": 274047,
+    "trades": 64,
+    "lost": 31,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.2,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 4175787,
+    "trades": 127,
+    "lost": 60,
+    "won": 67,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -42.3,
+    "deepest_fall_pct": -63.2
+   },
+   "last18": {
+    "end_rs": 21877379,
+    "trades": 126,
+    "lost": 51,
+    "won": 75,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 17567236,
+    "trades": 232,
+    "lost": 107,
+    "won": 125,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -42.1,
+    "deepest_fall_pct": -63.0
+   },
+   "real_costs": {
+    "end_rs": 17894185,
+    "trades": 253,
+    "lost": 122,
+    "won": 131,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.9,
+    "deepest_fall_pct": -55.6
+   },
+   "real_costs_live10": {
+    "end_rs": 149199,
+    "trades": 64,
+    "lost": 33,
+    "won": 31,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.6,
+    "deepest_fall_pct": -66.9
+   },
+   "fill_all36": {
+    "trades": 8,
+    "lost": 4,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 50.5,
+    "takeovers": 3
+   },
+   "fill_first18": {
+    "trades": 7,
+    "lost": 4,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 27.1,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 23.5,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 1,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 23.5,
+    "takeovers": 0
+   }
+  },
+  "t2_same_60": {
+   "all36": {
+    "end_rs": 3657494273,
+    "trades": 252,
+    "lost": 106,
+    "won": 146,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 448026,
+    "trades": 62,
+    "lost": 28,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 9006182,
+    "trades": 129,
+    "lost": 59,
+    "won": 70,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -57.1
+   },
+   "last18": {
+    "end_rs": 39500342,
+    "trades": 123,
+    "lost": 47,
+    "won": 76,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 68423315,
+    "trades": 231,
+    "lost": 102,
+    "won": 129,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -40.2,
+    "deepest_fall_pct": -61.4
+   },
+   "real_costs": {
+    "end_rs": 22110288,
+    "trades": 252,
+    "lost": 117,
+    "won": 135,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 244105,
+    "trades": 62,
+    "lost": 30,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.0,
+    "deepest_fall_pct": -66.7
+   },
+   "fill_all36": {
+    "trades": 13,
+    "lost": 5,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 130.7,
+    "takeovers": 5
+   },
+   "fill_first18": {
+    "trades": 11,
+    "lost": 5,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 105.1,
+    "takeovers": 5
+   },
+   "fill_last18": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 25.6,
+    "takeovers": 0
+   },
+   "fill_live10": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 25.6,
+    "takeovers": 0
+   }
+  },
+  "t2_same_90": {
+   "all36": {
+    "end_rs": 826605662,
+    "trades": 242,
+    "lost": 102,
+    "won": 140,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 196236,
+    "trades": 60,
+    "lost": 28,
+    "won": 32,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -60.0
+   },
+   "first18": {
+    "end_rs": 6172730,
+    "trades": 126,
+    "lost": 57,
+    "won": 69,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -59.8
+   },
+   "last18": {
+    "end_rs": 13013121,
+    "trades": 116,
+    "lost": 45,
+    "won": 71,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 33186802,
+    "trades": 223,
+    "lost": 98,
+    "won": 125,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -40.2,
+    "deepest_fall_pct": -63.8
+   },
+   "real_costs": {
+    "end_rs": 16862262,
+    "trades": 242,
+    "lost": 112,
+    "won": 130,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -29.3,
+    "deepest_fall_pct": -45.7
+   },
+   "real_costs_live10": {
+    "end_rs": 112853,
+    "trades": 60,
+    "lost": 30,
+    "won": 30,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -16.9,
+    "deepest_fall_pct": -64.6
+   },
+   "fill_all36": {
+    "trades": 15,
+    "lost": 7,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 122.1,
+    "takeovers": 7
+   },
+   "fill_first18": {
+    "trades": 12,
+    "lost": 6,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 97.4,
+    "takeovers": 6
+   },
+   "fill_last18": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 24.7,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 24.7,
+    "takeovers": 1
+   }
+  },
+  "t2_same_120": {
+   "all36": {
+    "end_rs": 904202902,
+    "trades": 235,
+    "lost": 100,
+    "won": 135,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 149670,
+    "trades": 57,
+    "lost": 28,
+    "won": 29,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.7,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 8940928,
+    "trades": 123,
+    "lost": 56,
+    "won": 67,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -40.4,
+    "deepest_fall_pct": -57.2
+   },
+   "last18": {
+    "end_rs": 9801452,
+    "trades": 112,
+    "lost": 44,
+    "won": 68,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 48672175,
+    "trades": 217,
+    "lost": 96,
+    "won": 121,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -40.3,
+    "deepest_fall_pct": -61.6
+   },
+   "real_costs": {
+    "end_rs": 16702156,
+    "trades": 235,
+    "lost": 109,
+    "won": 126,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -30.6,
+    "deepest_fall_pct": -49.5
+   },
+   "real_costs_live10": {
+    "end_rs": 89154,
+    "trades": 57,
+    "lost": 29,
+    "won": 28,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.4,
+    "deepest_fall_pct": -65.3
+   },
+   "fill_all36": {
+    "trades": 16,
+    "lost": 8,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 107.4,
+    "takeovers": 7
+   },
+   "fill_first18": {
+    "trades": 13,
+    "lost": 7,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 82.7,
+    "takeovers": 6
+   },
+   "fill_last18": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 24.7,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 24.7,
+    "takeovers": 1
+   }
+  },
+  "t2_any_30": {
+   "all36": {
+    "end_rs": 1550271903,
+    "trades": 259,
+    "lost": 113,
+    "won": 146,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -60.9
+   },
+   "live10": {
+    "end_rs": 353201,
+    "trades": 66,
+    "lost": 31,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.2,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 6309965,
+    "trades": 130,
+    "lost": 61,
+    "won": 69,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -55.5
+   },
+   "last18": {
+    "end_rs": 24065344,
+    "trades": 129,
+    "lost": 52,
+    "won": 77,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 29349847,
+    "trades": 238,
+    "lost": 109,
+    "won": 129,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -37.8,
+    "deepest_fall_pct": -60.9
+   },
+   "real_costs": {
+    "end_rs": 19619344,
+    "trades": 259,
+    "lost": 124,
+    "won": 135,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 190118,
+    "trades": 66,
+    "lost": 33,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -16.6,
+    "deepest_fall_pct": -66.8
+   },
+   "fill_all36": {
+    "trades": 14,
+    "lost": 6,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 124.2,
+    "takeovers": 6
+   },
+   "fill_first18": {
+    "trades": 10,
+    "lost": 5,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 87.1,
+    "takeovers": 5
+   },
+   "fill_last18": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 37.1,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 3,
+    "lost": 0,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 53.3,
+    "takeovers": 1
+   }
+  },
+  "t2_any_60": {
+   "all36": {
+    "end_rs": 4052682630,
+    "trades": 261,
+    "lost": 109,
+    "won": 152,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 503748,
+    "trades": 66,
+    "lost": 29,
+    "won": 37,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -61.2
+   },
+   "first18": {
+    "end_rs": 10526967,
+    "trades": 133,
+    "lost": 60,
+    "won": 73,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -55.5
+   },
+   "last18": {
+    "end_rs": 37414856,
+    "trades": 128,
+    "lost": 49,
+    "won": 79,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 76139237,
+    "trades": 240,
+    "lost": 105,
+    "won": 135,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 22237650,
+    "trades": 261,
+    "lost": 120,
+    "won": 141,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 262379,
+    "trades": 66,
+    "lost": 31,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.0,
+    "deepest_fall_pct": -66.6
+   },
+   "fill_all36": {
+    "trades": 22,
+    "lost": 8,
+    "big_wins_20pct": 5,
+    "big_losses_20pct": 0,
+    "sum_pct": 152.4,
+    "takeovers": 9
+   },
+   "fill_first18": {
+    "trades": 15,
+    "lost": 6,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 125.5,
+    "takeovers": 8
+   },
+   "fill_last18": {
+    "trades": 7,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 26.9,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 6,
+    "lost": 1,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 43.1,
+    "takeovers": 1
+   }
+  },
+  "t2_any_90": {
+   "all36": {
+    "end_rs": 824246415,
+    "trades": 250,
+    "lost": 105,
+    "won": 145,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 218736,
+    "trades": 62,
+    "lost": 28,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -59.9
+   },
+   "first18": {
+    "end_rs": 6719231,
+    "trades": 131,
+    "lost": 59,
+    "won": 72,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -58.2
+   },
+   "last18": {
+    "end_rs": 11939383,
+    "trades": 119,
+    "lost": 46,
+    "won": 73,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 32983319,
+    "trades": 231,
+    "lost": 101,
+    "won": 130,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -62.4
+   },
+   "real_costs": {
+    "end_rs": 16447908,
+    "trades": 250,
+    "lost": 115,
+    "won": 135,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -29.2,
+    "deepest_fall_pct": -46.3
+   },
+   "real_costs_live10": {
+    "end_rs": 119331,
+    "trades": 62,
+    "lost": 30,
+    "won": 32,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -16.9,
+    "deepest_fall_pct": -64.7
+   },
+   "fill_all36": {
+    "trades": 23,
+    "lost": 10,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 128.0,
+    "takeovers": 11
+   },
+   "fill_first18": {
+    "trades": 17,
+    "lost": 8,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 110.3,
+    "takeovers": 9
+   },
+   "fill_last18": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.7,
+    "takeovers": 2
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 33.9,
+    "takeovers": 2
+   }
+  },
+  "t2_any_120": {
+   "all36": {
+    "end_rs": 917494310,
+    "trades": 243,
+    "lost": 103,
+    "won": 140,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 165722,
+    "trades": 59,
+    "lost": 28,
+    "won": 31,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.7,
+    "deepest_fall_pct": -60.2
+   },
+   "first18": {
+    "end_rs": 9902912,
+    "trades": 128,
+    "lost": 58,
+    "won": 70,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -55.5
+   },
+   "last18": {
+    "end_rs": 9005381,
+    "trades": 115,
+    "lost": 45,
+    "won": 70,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 48816820,
+    "trades": 225,
+    "lost": 99,
+    "won": 126,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -38.0,
+    "deepest_fall_pct": -61.0
+   },
+   "real_costs": {
+    "end_rs": 16288773,
+    "trades": 243,
+    "lost": 112,
+    "won": 131,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -30.6,
+    "deepest_fall_pct": -41.0
+   },
+   "real_costs_live10": {
+    "end_rs": 93774,
+    "trades": 59,
+    "lost": 29,
+    "won": 30,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.4,
+    "deepest_fall_pct": -65.7
+   },
+   "fill_all36": {
+    "trades": 24,
+    "lost": 11,
+    "big_wins_20pct": 4,
+    "big_losses_20pct": 0,
+    "sum_pct": 113.3,
+    "takeovers": 11
+   },
+   "fill_first18": {
+    "trades": 18,
+    "lost": 9,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 95.6,
+    "takeovers": 9
+   },
+   "fill_last18": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.7,
+    "takeovers": 2
+   },
+   "fill_live10": {
+    "trades": 5,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 33.9,
+    "takeovers": 2
+   }
+  },
+  "t2_other_30": {
+   "all36": {
+    "end_rs": 1149132955,
+    "trades": 251,
+    "lost": 109,
+    "won": 142,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -60.9
+   },
+   "live10": {
+    "end_rs": 282185,
+    "trades": 65,
+    "lost": 31,
+    "won": 34,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.0,
+    "deepest_fall_pct": -60.4
+   },
+   "first18": {
+    "end_rs": 5774329,
+    "trades": 123,
+    "lost": 57,
+    "won": 66,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -51.3
+   },
+   "last18": {
+    "end_rs": 19484544,
+    "trades": 128,
+    "lost": 52,
+    "won": 76,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.9
+   },
+   "no_big_days": {
+    "end_rs": 21855494,
+    "trades": 230,
+    "lost": 105,
+    "won": 125,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -32.1,
+    "deepest_fall_pct": -60.9
+   },
+   "real_costs": {
+    "end_rs": 18416810,
+    "trades": 251,
+    "lost": 120,
+    "won": 131,
+    "up_days": 26,
+    "down_days": 10,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -45.0
+   },
+   "real_costs_live10": {
+    "end_rs": 151701,
+    "trades": 65,
+    "lost": 33,
+    "won": 32,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -17.3,
+    "deepest_fall_pct": -66.4
+   },
+   "fill_all36": {
+    "trades": 6,
+    "lost": 2,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 73.6,
+    "takeovers": 3
+   },
+   "fill_first18": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 60.0,
+    "takeovers": 2
+   },
+   "fill_last18": {
+    "trades": 3,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 13.6,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 2,
+    "lost": 0,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 29.9,
+    "takeovers": 1
+   }
+  },
+  "t2_other_60": {
+   "all36": {
+    "end_rs": 1398709850,
+    "trades": 249,
+    "lost": 105,
+    "won": 144,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 401132,
+    "trades": 64,
+    "lost": 29,
+    "won": 35,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.5,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 4617959,
+    "trades": 123,
+    "lost": 56,
+    "won": 67,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -51.3
+   },
+   "last18": {
+    "end_rs": 29460487,
+    "trades": 126,
+    "lost": 49,
+    "won": 77,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 26611771,
+    "trades": 228,
+    "lost": 101,
+    "won": 127,
+    "up_days": 22,
+    "down_days": 12,
+    "worst_day_pct": -31.9,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 18723623,
+    "trades": 249,
+    "lost": 116,
+    "won": 133,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -46.5
+   },
+   "real_costs_live10": {
+    "end_rs": 212234,
+    "trades": 64,
+    "lost": 31,
+    "won": 33,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -66.6
+   },
+   "fill_all36": {
+    "trades": 10,
+    "lost": 4,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 8.0,
+    "takeovers": 4
+   },
+   "fill_first18": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 6.8,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 1.2,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.5,
+    "takeovers": 1
+   }
+  },
+  "t2_other_90": {
+   "all36": {
+    "end_rs": 314560413,
+    "trades": 238,
+    "lost": 100,
+    "won": 138,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -60.5
+   },
+   "live10": {
+    "end_rs": 175546,
+    "trades": 61,
+    "lost": 28,
+    "won": 33,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.3,
+    "deepest_fall_pct": -59.7
+   },
+   "first18": {
+    "end_rs": 3100661,
+    "trades": 120,
+    "lost": 54,
+    "won": 66,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -54.2
+   },
+   "last18": {
+    "end_rs": 9875224,
+    "trades": 118,
+    "lost": 46,
+    "won": 72,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -60.5
+   },
+   "no_big_days": {
+    "end_rs": 12459822,
+    "trades": 219,
+    "lost": 96,
+    "won": 123,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -32.1,
+    "deepest_fall_pct": -60.5
+   },
+   "real_costs": {
+    "end_rs": 12524130,
+    "trades": 238,
+    "lost": 110,
+    "won": 128,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -34.7,
+    "deepest_fall_pct": -65.0
+   },
+   "real_costs_live10": {
+    "end_rs": 94863,
+    "trades": 61,
+    "lost": 30,
+    "won": 31,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -16.7,
+    "deepest_fall_pct": -65.1
+   },
+   "fill_all36": {
+    "trades": 11,
+    "lost": 5,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 0.5,
+    "takeovers": 4
+   },
+   "fill_first18": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": -0.8,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 1.2,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.5,
+    "takeovers": 1
+   }
+  },
+  "t2_other_120": {
+   "all36": {
+    "end_rs": 400922887,
+    "trades": 230,
+    "lost": 97,
+    "won": 133,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -61.0
+   },
+   "live10": {
+    "end_rs": 140167,
+    "trades": 58,
+    "lost": 28,
+    "won": 30,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -14.9,
+    "deepest_fall_pct": -60.3
+   },
+   "first18": {
+    "end_rs": 5230594,
+    "trades": 116,
+    "lost": 52,
+    "won": 64,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -51.2
+   },
+   "last18": {
+    "end_rs": 7451582,
+    "trades": 114,
+    "lost": 45,
+    "won": 69,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.0
+   },
+   "no_big_days": {
+    "end_rs": 21295637,
+    "trades": 212,
+    "lost": 93,
+    "won": 119,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -32.0,
+    "deepest_fall_pct": -61.0
+   },
+   "real_costs": {
+    "end_rs": 14092846,
+    "trades": 230,
+    "lost": 106,
+    "won": 124,
+    "up_days": 24,
+    "down_days": 12,
+    "worst_day_pct": -30.6,
+    "deepest_fall_pct": -48.4
+   },
+   "real_costs_live10": {
+    "end_rs": 78465,
+    "trades": 58,
+    "lost": 29,
+    "won": 29,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.1,
+    "deepest_fall_pct": -66.1
+   },
+   "fill_all36": {
+    "trades": 11,
+    "lost": 5,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 0.5,
+    "takeovers": 4
+   },
+   "fill_first18": {
+    "trades": 6,
+    "lost": 3,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": -0.8,
+    "takeovers": 3
+   },
+   "fill_last18": {
+    "trades": 5,
+    "lost": 2,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 1.2,
+    "takeovers": 1
+   },
+   "fill_live10": {
+    "trades": 4,
+    "lost": 1,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.5,
+    "takeovers": 1
+   }
+  },
+  "t2_always_60": {
+   "all36": {
+    "end_rs": 3295896127,
+    "trades": 286,
+    "lost": 124,
+    "won": 162,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -39.0,
+    "deepest_fall_pct": -62.4
+   },
+   "live10": {
+    "end_rs": 404262,
+    "trades": 73,
+    "lost": 33,
+    "won": 40,
+    "up_days": 6,
+    "down_days": 4,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 8462096,
+    "trades": 146,
+    "lost": 69,
+    "won": 77,
+    "up_days": 11,
+    "down_days": 7,
+    "worst_day_pct": -39.0,
+    "deepest_fall_pct": -62.4
+   },
+   "last18": {
+    "end_rs": 37994451,
+    "trades": 140,
+    "lost": 55,
+    "won": 85,
+    "up_days": 14,
+    "down_days": 4,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 61296009,
+    "trades": 265,
+    "lost": 120,
+    "won": 145,
+    "up_days": 23,
+    "down_days": 11,
+    "worst_day_pct": -38.9,
+    "deepest_fall_pct": -62.2
+   },
+   "real_costs": {
+    "end_rs": 19983430,
+    "trades": 286,
+    "lost": 135,
+    "won": 151,
+    "up_days": 25,
+    "down_days": 11,
+    "worst_day_pct": -32.2,
+    "deepest_fall_pct": -49.2
+   },
+   "real_costs_live10": {
+    "end_rs": 194945,
+    "trades": 73,
+    "lost": 35,
+    "won": 38,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -17.3,
+    "deepest_fall_pct": -66.2
+   },
+   "fill_all36": {
+    "trades": 47,
+    "lost": 23,
+    "big_wins_20pct": 6,
+    "big_losses_20pct": 0,
+    "sum_pct": 153.4,
+    "takeovers": 14
+   },
+   "fill_first18": {
+    "trades": 28,
+    "lost": 15,
+    "big_wins_20pct": 5,
+    "big_losses_20pct": 0,
+    "sum_pct": 121.3,
+    "takeovers": 10
+   },
+   "fill_last18": {
+    "trades": 19,
+    "lost": 8,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 32.1,
+    "takeovers": 4
+   },
+   "fill_live10": {
+    "trades": 13,
+    "lost": 5,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": 17.8,
+    "takeovers": 2
+   }
+  },
+  "t2_notrest_60": {
+   "all36": {
+    "end_rs": 1588719193,
+    "trades": 271,
+    "lost": 117,
+    "won": 154,
+    "up_days": 23,
+    "down_days": 13,
+    "worst_day_pct": -27.4,
+    "deepest_fall_pct": -61.3
+   },
+   "live10": {
+    "end_rs": 323798,
+    "trades": 71,
+    "lost": 33,
+    "won": 38,
+    "up_days": 5,
+    "down_days": 5,
+    "worst_day_pct": -15.6,
+    "deepest_fall_pct": -61.0
+   },
+   "first18": {
+    "end_rs": 4302043,
+    "trades": 134,
+    "lost": 63,
+    "won": 71,
+    "up_days": 10,
+    "down_days": 8,
+    "worst_day_pct": -27.4,
+    "deepest_fall_pct": -60.4
+   },
+   "last18": {
+    "end_rs": 36008266,
+    "trades": 137,
+    "lost": 54,
+    "won": 83,
+    "up_days": 13,
+    "down_days": 5,
+    "worst_day_pct": -15.8,
+    "deepest_fall_pct": -61.3
+   },
+   "no_big_days": {
+    "end_rs": 29483380,
+    "trades": 250,
+    "lost": 113,
+    "won": 137,
+    "up_days": 21,
+    "down_days": 13,
+    "worst_day_pct": -26.8,
+    "deepest_fall_pct": -61.3
+   },
+   "real_costs": {
+    "end_rs": 16802650,
+    "trades": 271,
+    "lost": 128,
+    "won": 143,
+    "up_days": 22,
+    "down_days": 14,
+    "worst_day_pct": -32.8,
+    "deepest_fall_pct": -67.6
+   },
+   "real_costs_live10": {
+    "end_rs": 157967,
+    "trades": 71,
+    "lost": 35,
+    "won": 36,
+    "up_days": 4,
+    "down_days": 6,
+    "worst_day_pct": -17.5,
+    "deepest_fall_pct": -66.5
+   },
+   "fill_all36": {
+    "trades": 32,
+    "lost": 16,
+    "big_wins_20pct": 3,
+    "big_losses_20pct": 0,
+    "sum_pct": 42.6,
+    "takeovers": 7
+   },
+   "fill_first18": {
+    "trades": 16,
+    "lost": 9,
+    "big_wins_20pct": 2,
+    "big_losses_20pct": 0,
+    "sum_pct": 15.7,
+    "takeovers": 4
+   },
+   "fill_last18": {
+    "trades": 16,
+    "lost": 7,
+    "big_wins_20pct": 1,
+    "big_losses_20pct": 0,
+    "sum_pct": 26.9,
+    "takeovers": 3
+   },
+   "fill_live10": {
+    "trades": 11,
+    "lost": 5,
+    "big_wins_20pct": 0,
+    "big_losses_20pct": 0,
+    "sum_pct": -3.6,
+    "takeovers": 1
+   }
+  }
+ }
+}

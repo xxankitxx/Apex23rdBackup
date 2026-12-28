@@ -1,0 +1,64 @@
+[
+ {
+  "round": 1,
+  "idea": "one tape reading at a time (range position, distance from high/low/open, side of running average, moves over 1-60 min, pullback from the 5/15/30-min extreme, window range vs day range), per book group and side",
+  "variants": "16816 quick looks, 521 run in full of 753 candidates (the rest left unrun)",
+  "best": "Breakout refused when the last-15-min range is 58+ points: 66/204, x3.65, strict",
+  "passes": [
+   388,
+   102
+  ],
+  "moved_on": "hundreds pass because Breakout and Edge are weak books; needed to see which hold at neighbouring settings and against chance"
+ },
+ {
+  "round": 2,
+  "idea": "coin toss on the seven leading single rules (40 random draws each)",
+  "variants": 280,
+  "best": "random refusals usually LOSE money (median x0.42-0.84); none of 40 matched the Edge or Breakout-range rules; Leader-call-at-high and Breakout pb30 matched once in 40",
+  "moved_on": "check, not a search"
+ },
+ {
+  "round": 3,
+  "idea": "future moved against the trade over the last 5/10/15/30 min, every book group and side, lines -10 to -40",
+  "variants": 210,
+  "best": "Edge, 15-min move against 15+: 69/215 x2.65; every line 15-40 passes on Edge",
+  "passes": [
+   88,
+   44
+  ],
+  "moved_on": "holds on Edge only; fails on the Leader and on all books together; 30-min version is bad everywhere"
+ },
+ {
+  "round": 4,
+  "idea": "neighbouring settings for the Breakout clusters (15/30-min range, last-minute jump, pullback from 30-min extreme), Leader at the day's extreme, Edge pullback depth",
+  "variants": 62,
+  "best": "Breakout 15-min range 60+: 67/206 x3.67 strict, no win of 20 %+ lost",
+  "passes": [
+   31,
+   21
+  ],
+  "moved_on": "single readings on Breakout are lumpy (range line works 40-65, not 70+); looked for two readings together"
+ },
+ {
+  "round": 5,
+  "idea": "two readings together, every pair, per book and side; kept only pairs that turn away no win of 20 %+ and at least 3 losers per small winner",
+  "variants": "99540 quick looks, 160 run in full",
+  "best": "Breakout: last-minute jump 9+ while 27+ points short of the 15-min extreme: 73/222 x2.09 strict, 6 losers and no winner refused",
+  "passes": [
+   105,
+   56
+  ],
+  "moved_on": "had strict passes with no big win lost on Edge, Breakout and Leader separately; tried them together"
+ },
+ {
+  "round": 6,
+  "idea": "neighbours of the Breakout pair (5x5 grid) and the per-book rules stacked together",
+  "variants": 50,
+  "best": "m5 all three: 65/214 x4.25 strict, no win of 20 %+ lost; m6 with the broad Breakout range rule: 59/197 x7.62",
+  "passes": [
+   40,
+   37
+  ],
+  "moved_on": "final six saved, coin toss on the stacks, 14-15 Dec read last"
+ }
+]

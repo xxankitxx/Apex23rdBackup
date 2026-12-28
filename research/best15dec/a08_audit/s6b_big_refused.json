@@ -1,0 +1,290 @@
+{
+ "conductor_sl": {
+  "big_refused": [
+   {
+    "day": "2026-11-09",
+    "time": "11:33",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 63.7,
+    "rule": "G: Leader rests on the side that lost"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:56",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 19.7,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "12:16",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 19.6,
+    "rule": "G: Leader rests on the side that lost"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "10:59",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 17.0,
+    "rule": "B: iv under 14.53"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "14:00",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "rule": "G: a family lost twice running, all rest"
+   }
+  ],
+  "worst_days": [
+   [
+    0.54,
+    "2026-11-09"
+   ],
+   [
+    0.8,
+    "2026-11-03"
+   ],
+   [
+    0.82,
+    "2026-11-19"
+   ]
+  ]
+ },
+ "conductor_g3": {
+  "big_refused": [
+   {
+    "day": "2026-10-30",
+    "time": "11:13",
+    "book": "spot_orb45",
+    "side": "CE",
+    "ret_pct": 38.9,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:33",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 63.7,
+    "rule": "G: Leader rests on the side that lost"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:56",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 19.7,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "12:16",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 19.6,
+    "rule": "G: Leader rests on the side that lost"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "10:59",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 17.0,
+    "rule": "B: iv under 14.53"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "11:36",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 42.1,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "14:00",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "rule": "G: a family lost twice running, all rest"
+   }
+  ],
+  "worst_days": [
+   [
+    0.42,
+    "2026-11-09"
+   ],
+   [
+    0.72,
+    "2026-10-30"
+   ],
+   [
+    0.8,
+    "2026-11-03"
+   ]
+  ]
+ },
+ "conductor_f4": {
+  "big_refused": [
+   {
+    "day": "2026-10-22",
+    "time": "10:17",
+    "book": "spot_orb45",
+    "side": "CE",
+    "ret_pct": 19.2,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-10-26",
+    "time": "09:49",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 91.0,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-10-26",
+    "time": "10:06",
+    "book": "spot_orb45",
+    "side": "CE",
+    "ret_pct": 19.8,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-10-27",
+    "time": "12:31",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 62.3,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-10-27",
+    "time": "12:52",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 33.1,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-10-27",
+    "time": "13:08",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 59.1,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-10-28",
+    "time": "12:17",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 38.0,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:33",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 63.7,
+    "rule": "G: Leader rests on the side that lost"
+   },
+   {
+    "day": "2026-11-09",
+    "time": "11:56",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 19.7,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-17",
+    "time": "13:29",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 34.0,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-11-19",
+    "time": "10:59",
+    "book": "ts_c20_9y",
+    "side": "CE",
+    "ret_pct": 17.0,
+    "rule": "B: iv under 14.53"
+   },
+   {
+    "day": "2026-11-23",
+    "time": "14:00",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 17.1,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "13:30",
+    "book": "n02_ctl_mr",
+    "side": "CE",
+    "ret_pct": 16.4,
+    "rule": "G: a family lost twice running, all rest"
+   },
+   {
+    "day": "2026-12-01",
+    "time": "13:37",
+    "book": "ts_c20_9y",
+    "side": "PE",
+    "ret_pct": 30.1,
+    "rule": "G: a family lost twice running, all rest"
+   }
+  ],
+  "worst_days": [
+   [
+    0.18,
+    "2026-10-27"
+   ],
+   [
+    0.5,
+    "2026-10-26"
+   ],
+   [
+    0.68,
+    "2026-11-17"
+   ]
+  ]
+ },
+ "conductor_c9s": {
+  "big_refused": [
+   {
+    "day": "2026-12-11",
+    "time": "11:50",
+    "book": "c20_9s",
+    "side": "CE",
+    "ret_pct": 69.7,
+    "rule": "B: iv under 14.53"
+   }
+  ],
+  "worst_days": [
+   [
+    0.85,
+    "2026-11-19"
+   ],
+   [
+    0.88,
+    "2026-10-22"
+   ],
+   [
+    0.88,
+    "2026-12-10"
+   ]
+  ]
+ }
+}

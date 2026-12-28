@@ -1,0 +1,18 @@
+FAIL fill, exit-decision and close readings are written once and never replaced
+D:\ApexOptions\research\audit213\score\tree\tests\ideas182_model.cjs:16
+  try{fn();cases++;}catch(e){console.error('FAIL',name);throw e;}
+                                                        ^
+
+TypeError: Cannot read properties of undefined (reading 'length')
+    at D:\ApexOptions\research\audit213\score\tree\tests\ideas182_model.cjs:155:32
+    at test (D:\ApexOptions\research\audit213\score\tree\tests\ideas182_model.cjs:16:7)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\score\tree\tests\ideas182_model.cjs:118:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.1

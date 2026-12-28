@@ -1,0 +1,28 @@
+== live entries 47 buys 39 days
+8/1   true +1.49 | line -0.18, false gain -1.68 (-3.76 to +0.18) | next -0.16, false gain -1.65 (-3.73 to +0.20) | harsh -2.61, false gain -4.11 (-8.93 to -0.61)
+8/3   true +0.48 | line -0.10, false gain -0.58 (-2.27 to +1.31) | next -0.02, false gain -0.50 (-2.23 to +1.48) | harsh -2.67, false gain -3.15 (-7.91 to +0.27)
+8/5   true +0.64 | line -0.51, false gain -1.16 (-2.89 to +0.76) | next -0.34, false gain -0.98 (-2.71 to +0.93) | harsh -2.82, false gain -3.46 (-8.06 to -0.10)
+10/1  true +0.72 | line +0.62, false gain -0.11 (-1.09 to +0.78) | next +0.62, false gain -0.10 (-1.08 to +0.79) | harsh -1.35, false gain -2.07 (-6.69 to +0.56)
+10/3  true +0.99 | line +0.89, false gain -0.10 (-1.24 to +0.95) | next +0.92, false gain -0.06 (-1.26 to +1.07) | harsh -1.31, false gain -2.29 (-6.98 to +0.53)
+10/5  true +0.85 | line +0.64, false gain -0.21 (-1.72 to +1.13) | next +0.75, false gain -0.10 (-1.60 to +1.24) | harsh -1.60, false gain -2.45 (-7.08 to +0.53)
+12/1  true +0.27 | line +0.31, false gain +0.04 (-0.87 to +0.94) | next +0.32, false gain +0.05 (-0.85 to +0.93) | harsh -1.65, false gain -1.93 (-6.45 to +0.71)
+12/3  true +0.45 | line +0.49, false gain +0.03 (-1.09 to +1.13) | next +0.52, false gain +0.07 (-1.07 to +1.19) | harsh -1.44, false gain -1.89 (-6.40 to +0.84)
+12/5  true +0.44 | line +0.15, false gain -0.29 (-1.71 to +1.02) | next +0.23, false gain -0.21 (-1.52 to +1.01) | harsh -1.81, false gain -2.25 (-6.76 to +0.57)
+10/3+late true +0.99 | line +0.89, false gain -0.10 (-1.24 to +0.95) | next +0.92, false gain -0.06 (-1.26 to +1.07) | harsh -1.31, false gain -2.29 (-6.98 to +0.53)
+ today ladder level: true 3.72, rebuilt line 4.51
+ today ladder level: true 3.72, rebuilt next 4.66
+ losers today/L1: true 24 19 rebuilt 22 17
+== buys every 20 min 347 buys 42 days
+8/1   true +0.14 | line +0.14, false gain +0.00 (-0.18 to +0.17) | next +0.11, false gain -0.03 (-0.22 to +0.15) | harsh -0.14, false gain -0.28 (-0.56 to -0.04)
+8/3   true +0.07 | line +0.02, false gain -0.05 (-0.27 to +0.09) | next -0.01, false gain -0.08 (-0.34 to +0.10) | harsh -0.63, false gain -0.70 (-1.15 to -0.30)
+8/5   true +0.12 | line +0.03, false gain -0.09 (-0.29 to +0.06) | next +0.02, false gain -0.10 (-0.33 to +0.07) | harsh -0.70, false gain -0.82 (-1.32 to -0.41)
+10/1  true +0.17 | line +0.24, false gain +0.07 (-0.02 to +0.19) | next +0.22, false gain +0.05 (-0.05 to +0.18) | harsh -0.03, false gain -0.20 (-0.45 to +0.02)
+10/3  true -0.09 | line -0.04, false gain +0.04 (-0.10 to +0.20) | next -0.05, false gain +0.03 (-0.13 to +0.21) | harsh -0.73, false gain -0.65 (-1.07 to -0.27)
+10/5  true -0.21 | line -0.18, false gain +0.04 (-0.10 to +0.20) | next -0.13, false gain +0.08 (-0.07 to +0.26) | harsh -1.00, false gain -0.78 (-1.23 to -0.39)
+12/1  true -0.03 | line -0.03, false gain +0.00 (-0.12 to +0.12) | next -0.02, false gain +0.01 (-0.09 to +0.13) | harsh -0.21, false gain -0.18 (-0.37 to -0.02)
+12/3  true -0.29 | line -0.37, false gain -0.07 (-0.19 to +0.02) | next -0.34, false gain -0.05 (-0.18 to +0.06) | harsh -0.77, false gain -0.47 (-0.87 to -0.16)
+12/5  true -0.40 | line -0.39, false gain +0.01 (-0.06 to +0.07) | next -0.33, false gain +0.07 (-0.03 to +0.16) | harsh -0.90, false gain -0.50 (-0.88 to -0.20)
+10/3+late true -0.09 | line -0.04, false gain +0.04 (-0.10 to +0.20) | next -0.05, false gain +0.03 (-0.13 to +0.21) | harsh -0.73, false gain -0.65 (-1.07 to -0.27)
+ today ladder level: true 0.05, rebuilt line -0.03
+ today ladder level: true 0.05, rebuilt next 0.24
+ losers today/L1: true 202 175 rebuilt 202 173

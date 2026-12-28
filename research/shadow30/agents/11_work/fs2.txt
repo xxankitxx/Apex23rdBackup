@@ -1,0 +1,81 @@
+REBUILD CHECK rec against same-side rebuild
+                   rec  same  other  rand
+book                                     
+fade_switch      -0.54 -0.51  -0.54 -0.55
+fade_switch_r002 -0.34 -0.32  -0.79 -0.68
+futures_only     -0.17 -0.36  -1.06 -0.49
+premium_momentum -0.64 -1.09  -0.56 -0.49
+random_entry     -1.25 -1.51   0.50 -0.75
+straddle_spike   -0.23 -0.14  -1.52 -0.72
+                   rec  same  other  rand
+book                                     
+fade_switch      -0.33 -0.29  -0.82 -0.61
+fade_switch_r002 -0.17 -0.16  -0.96 -0.63
+futures_only      0.07 -0.07  -1.63 -0.80
+premium_momentum -0.86 -1.14  -0.35 -0.46
+random_entry     -0.71 -0.99   0.10 -0.61
+straddle_spike    0.27  0.86  -1.62 -1.07
+{('fade_switch', 'rec'): 0.86, ('fade_switch_r002', 'rec'): 0.86, ('futures_only', 'rec'): 0.81, ('premium_momentum', 'rec'): 0.76, ('random_entry', 'rec'): 0.8, ('straddle_spike', 'rec'): 0.74}
+Random table, 30 then early
+{'b12': -0.5699999928474426, 'w24': -1.0700000524520874, 'w36': -0.9900000095367432, 'tr12': -1.0399999618530273, 'tr20': -1.4199999570846558, 'tr30': 1.6200000047683716} {'b12': -0.550000011920929, 'w24': -1.0800000429153442, 'w36': -0.9300000071525574, 'tr12': -0.7599999904632568, 'tr20': -1.9600000381469727, 'tr30': -1.0299999713897705}
+4 other side other futures_only [30] 135/236 avg -0.07000000029802322 losing days 16/30 -> 161/235 avg -1.63 losing days 24/30 | day gain -10.86 (-22.62 to 1.52) odd 3.03 even -24.75 halves -4.22/-17.49 better/worse 11/19 w/o best -15.73
+4 other side other futures_only [early] 121/199 avg -0.7200000286102295 losing days 11/15 -> 120/198 avg -0.37 losing days 10/15 | day gain 5.67 (-24.67 to 35.09) odd -11.26 even 25.03 halves 2.21/8.7 better/worse 6/9 w/o best -3.76
+4 other side other random_entry [30] 104/162 avg -0.9900000095367432 losing days 20/30 -> 91/161 avg 0.1 losing days 18/30 | day gain 4.02 (-9.9 to 17.36) odd 8.15 even -0.11 halves -4.35/12.39 better/worse 17/13 w/o best -1.05
+4 other side other random_entry [early] 56/84 avg -2.509999990463257 losing days 11/15 -> 44/84 avg 1.26 losing days 8/15 | day gain 19.31 (1.5 to 37.17) odd 15.63 even 23.53 halves 20.7/18.1 better/worse 11/4 w/o best 12.31
+4 other side other premium_momentum [30] 267/426 avg -1.1399999856948853 losing days 26/30 -> 255/424 avg -0.35 losing days 18/30 | day gain 7.18 (-12.8 to 25.7) odd 7.76 even 6.61 halves 5.58/8.79 better/worse 19/11 w/o best 0.53
+4 other side other premium_momentum [early] 202/330 avg -1.0399999618530273 losing days 12/15 -> 204/330 avg -0.81 losing days 10/15 | day gain 2.94 (-17.64 to 22.23) odd -9.85 even 17.55 halves 6.32/-0.02 better/worse 8/7 w/o best -2.12
+4 other side other fade_switch [30] 655/1271 avg -0.28999999165534973 losing days 23/30 -> 695/1263 avg -0.82 losing days 27/30 | day gain -17.33 (-35.54 to -0.29) odd -5.13 even -29.53 halves -4.43/-30.22 better/worse 14/16 w/o best -21.43
+4 other side other fade_switch [early] 449/828 avg -0.8500000238418579 losing days 14/15 -> 421/818 avg -0.1 losing days 11/15 | day gain 30.19 (-2.66 to 69.72) odd 47.42 even 10.5 halves 40.24/21.4 better/worse 8/7 w/o best 9.5
+4 other side other straddle_spike [30] 50/89 avg 0.8600000143051147 losing days 8/14 -> 54/89 avg -1.62 losing days 8/14 | day gain -6.24 (-37.72 to 24.34) odd 29.8 even -42.29 halves 22.87/-35.35 better/worse 7/7 w/o best -15.94
+4 other side other straddle_spike [early] 30/49 avg -1.9500000476837158 losing days 7/9 -> 31/49 avg -1.35 losing days 8/9 | day gain 2.57 (-5.68 to 10.35) odd 3.32 even 1.64 halves -2.47/6.61 better/worse 6/3 w/o best 0.22
+4 other side other fade_switch_r002 [30] 482/929 avg -0.1599999964237213 losing days 22/30 -> 505/921 avg -0.96 losing days 25/30 | day gain -19.72 (-38.41 to -2.57) odd -5.47 even -33.97 halves -10.41/-29.03 better/worse 16/14 w/o best -22.67
+4 other side other fade_switch_r002 [early] 65/99 avg -1.7599999904632568 losing days 2/2 -> 42/99 avg 0.75 losing days 0/2 | day gain 77.78 (52.39 to 103.17) odd 103.17 even 52.39 halves 103.17/52.39 better/worse 2/0 w/o best 52.39
+4 other side always fade fade_switch [30] 655/1271 avg -0.28999999165534973 losing days 23/30 -> 686/1266 avg -0.43 losing days 24/30 | day gain 0.31 (-13.18 to 13.62) odd 5.67 even -5.05 halves 2.76/-2.14 better/worse 14/16 w/o best -3.86
+4 other side always fade fade_switch [early] 449/828 avg -0.8500000238418579 losing days 14/15 -> 441/828 avg -0.2 losing days 11/15 | day gain 29.38 (3.06 to 70.63) odd 18.67 even 41.62 halves 11.5/45.02 better/worse 9/6 w/o best 8.51
+4 other side always follow fade_switch [30] 655/1271 avg -0.28999999165534973 losing days 23/30 -> 664/1268 avg -0.68 losing days 23/30 | day gain -9.65 (-27.17 to 6.31) odd -4.88 even -14.42 halves 1.56/-20.85 better/worse 15/15 w/o best -12.28
+4 other side always follow fade_switch [early] 449/828 avg -0.8500000238418579 losing days 14/15 -> 429/818 avg -0.76 losing days 13/15 | day gain 1.97 (-13.65 to 18.91) odd 5.34 even -1.88 halves 4.3/-0.07 better/worse 8/7 w/o best -5.44
+    fade_switch ('FADE', False) 955 same -0.44 other -0.59 | wide24 -0.49 o -0.54 | wide36 -0.24 o -0.81
+    fade_switch ('FADE', True) 217 same 0.07 other -1.18 | wide24 0.32 o -1.71 | wide36 -1.77 o 0.78
+    fade_switch ('FOLLOW', False) 732 same -0.66 other -0.43 | wide24 -0.63 o -0.51 | wide36 -1.07 o -0.21
+    fade_switch ('FOLLOW', True) 195 same -0.98 other 0.04 | wide24 0.06 o 0.00 | wide36 -1.63 o 1.74
+5 wider bracket w24 fade_switch [30] 655/1271 avg -0.28999999165534973 losing days 23/30 -> 358/697 avg 0.07 losing days 20/30 | day gain 27.84 (1.17 to 60.24) odd -7.44 even 63.12 halves 8.04/47.64 better/worse 18/12 w/o best 13.8
+5 wider bracket w24 fade_switch [early] 449/828 avg -0.8500000238418579 losing days 14/15 -> 217/425 avg -0.58 losing days 9/15 | day gain 15.52 (2.58 to 29.42) odd 19.05 even 11.49 halves 9.69/20.62 better/worse 10/5 w/o best 11.86
+     mean per half: odd-even day {False: np.float64(0.3), True: np.float64(-1.17)}
+5 wider bracket w36 fade_switch [30] 655/1271 avg -0.28999999165534973 losing days 23/30 -> 237/464 avg -0.44 losing days 18/30 | day gain 5.05 (-13.98 to 21.88) odd 10.02 even 0.09 halves 4.63/5.48 better/worse 18/12 w/o best 2.0
+5 wider bracket w36 fade_switch [early] 449/828 avg -0.8500000238418579 losing days 14/15 -> 151/273 avg -0.51 losing days 12/15 | day gain 22.38 (2.42 to 47.29) odd 12.66 even 33.48 halves 12.4/31.11 better/worse 11/4 w/o best 10.23
+     mean per half: odd-even day {False: np.float64(-0.5), True: np.float64(-0.4)}
+6 bigger jump 15 fade_switch [30] 654/1271 avg -0.33 losing days 22/30 -> 29/57 avg -0.03 losing days 11/22 | day gain 14.75 (7.38 to 21.46) odd 15.51 even 13.99 halves 21.88/7.62 better/worse 23/7 w/o best 13.59
+6 bigger jump 15 fade_switch [early] 451/828 avg -0.86 losing days 12/15 -> 30/52 avg -1.45 losing days 9/14 | day gain 26.82 (13.46 to 39.94) odd 26.15 even 27.59 halves 33.32/21.13 better/worse 12/3 w/o best 22.95
+     random drop same number (day gain 5/50/95): [12.04 14.33 16.74] winners lost 589 losers dropped 625 dropped avg -0.34
+6 bigger jump 20 fade_switch [30] 654/1271 avg -0.33 losing days 22/30 -> 3/8 avg 0.52 losing days 1/4 | day gain 14.91 (7.2 to 22.26) odd 18.37 even 11.46 halves 22.65/7.18 better/worse 22/8 w/o best 13.36
+6 bigger jump 20 fade_switch [early] 451/828 avg -0.86 losing days 12/15 -> 3/6 avg -0.63 losing days 2/4 | day gain 31.17 (18.05 to 44.05) odd 31.27 even 31.06 halves 37.52/25.61 better/worse 12/3 w/o best 26.78
+     random drop same number (day gain 5/50/95): [13.95 14.79 15.68] winners lost 612 losers dropped 651 dropped avg -0.34
+4 other side always fade fade_switch_r002 [30] 482/929 avg -0.1599999964237213 losing days 22/30 -> 494/924 avg -0.4 losing days 24/30 | day gain -3.76 (-13.45 to 5.16) odd 0.31 even -7.83 halves -5.96/-1.57 better/worse 24/6 w/o best -6.75
+4 other side always fade fade_switch_r002 [early] 65/99 avg -1.7599999904632568 losing days 2/2 -> 51/99 avg 1.05 losing days 1/2 | day gain 160.98 (0.44 to 321.51) odd 321.51 even 0.44 halves 321.51/0.44 better/worse 2/0 w/o best 0.44
+4 other side always follow fade_switch_r002 [30] 482/929 avg -0.1599999964237213 losing days 22/30 -> 493/926 avg -0.71 losing days 23/30 | day gain -12.69 (-31.18 to 4.44) odd -5.26 even -20.12 halves -1.8/-23.58 better/worse 17/13 w/o best -15.73
+4 other side always follow fade_switch_r002 [early] 65/99 avg -1.7599999904632568 losing days 2/2 -> 56/99 avg -2.07 losing days 1/2 | day gain 18.65 (-14.27 to 51.57) odd -14.27 even 51.57 halves -14.27/51.57 better/worse 1/1 w/o best -14.27
+    fade_switch_r002 ('FADE', False) 679 same -0.55 other -0.54 | wide24 -0.41 o -0.68 | wide36 0.21 o -1.46
+    fade_switch_r002 ('FADE', True) 167 same 1.03 other -2.27 | wide24 2.34 o -4.30 | wide36 -0.57 o -0.70
+    fade_switch_r002 ('FOLLOW', False) 18 same -0.53 other -0.96 | wide24 -0.48 o -1.19 | wide36 0.30 o -1.98
+    fade_switch_r002 ('FOLLOW', True) 164 same -0.69 other -0.31 | wide24 -0.11 o 0.52 | wide36 -1.96 o 2.40
+5 wider bracket w24 fade_switch_r002 [30] 482/929 avg -0.1599999964237213 losing days 22/30 -> 289/553 avg 0.26 losing days 21/30 | day gain 25.95 (-1.1 to 57.9) odd -4.14 even 56.05 halves 8.71/43.19 better/worse 16/14 w/o best 11.85
+5 wider bracket w24 fade_switch_r002 [early] 65/99 avg -1.7599999904632568 losing days 2/2 -> 34/58 avg -1.02 losing days 2/2 | day gain 17.65 (-2.55 to 37.85) odd 37.85 even -2.55 halves 37.85/-2.55 better/worse 1/1 w/o best -2.55
+     mean per half: odd-even day {False: np.float64(1.19), True: np.float64(-1.11)}
+5 wider bracket w36 fade_switch_r002 [30] 482/929 avg -0.1599999964237213 losing days 22/30 -> 197/379 avg -0.5 losing days 18/30 | day gain 1.52 (-17.52 to 18.41) odd 4.23 even -1.18 halves -1.12/4.16 better/worse 15/15 w/o best -3.19
+5 wider bracket w36 fade_switch_r002 [early] 65/99 avg -1.7599999904632568 losing days 2/2 -> 26/40 avg -2.05 losing days 2/2 | day gain 3.04 (-11.99 to 18.07) odd 18.07 even -11.99 halves 18.07/-11.99 better/worse 1/1 w/o best -11.99
+     mean per half: odd-even day {False: np.float64(-0.76), True: np.float64(-0.52)}
+6 bigger jump 15 fade_switch_r002 [30] 472/929 avg -0.17 losing days 19/30 -> 20/41 avg -0.02 losing days 11/19 | day gain 6.4 (-1.72 to 14.13) odd 7.12 even 5.67 halves 11.26/1.54 better/worse 21/9 w/o best 4.81
+6 bigger jump 15 fade_switch_r002 [early] 66/99 avg -1.98 losing days 2/2 -> 6/6 avg -8.42 losing days 2/2 | day gain 36.23 (27.71 to 44.75) odd 44.75 even 27.71 halves 44.75/27.71 better/worse 2/0 w/o best 27.71
+     random drop same number (day gain 5/50/95): [4.35 6.25 8.48] winners lost 436 losers dropped 452 dropped avg -0.18
+6 bigger jump 20 fade_switch_r002 [30] 472/929 avg -0.17 losing days 19/30 -> 4/7 avg -0.76 losing days 3/5 | day gain 6.24 (-2.41 to 14.35) odd 9.1 even 3.38 halves 11.46/1.02 better/worse 19/11 w/o best 4.56
+6 bigger jump 20 fade_switch_r002 [early] 66/99 avg -1.98 losing days 2/2 -> 2/2 avg -10.11 losing days 1/1 | day gain 47.77 (30.56 to 64.99) odd 64.99 even 30.56 halves 64.99/30.56 better/worse 2/0 w/o best 30.56
+     random drop same number (day gain 5/50/95): [5.63 6.44 7.51] winners lost 454 losers dropped 468 dropped avg -0.17
+3 same gate partner check futures_only [30] 145/236 avg 0.07 losing days 17/30 -> 27/40 avg -0.89 losing days 17/22 | day gain -1.16 (-5.5 to 2.89) odd -1.37 even -0.95 halves 1.65/-3.97 better/worse 14/15 w/o best -2.07
+3 same gate partner check futures_only [early] 118/199 avg -0.45 losing days 10/15 -> 13/27 avg -0.2 losing days 7/11 | day gain 2.48 (-14.88 to 16.17) odd -11.56 even 18.53 halves -1.23/5.72 better/worse 10/5 w/o best -0.02
+     kept avg -0.89 refused avg 0.26 random drop [-1.92  0.26  3.33] winners lost 78
+3 same gate partner check premium_momentum [30] 269/426 avg -0.86 losing days 26/30 -> 118/177 avg -0.72 losing days 21/30 | day gain 14.0 (3.35 to 26.72) odd 24.0 even 3.99 halves 10.34/17.65 better/worse 18/7 w/o best 8.19
+3 same gate partner check premium_momentum [early] 202/330 avg -0.37 losing days 11/15 -> 87/137 avg -1.01 losing days 10/15 | day gain -11.91 (-36.16 to 9.66) odd -14.07 even -9.43 halves -13.65/-10.38 better/worse 9/5 w/o best -15.36
+     kept avg -0.72 refused avg -0.96 random drop [ 4.45 11.54 21.03] winners lost 98
+3 same gate partner check random_entry [30] 107/162 avg -0.71 losing days 20/30 -> 17/27 avg -1.3 losing days 12/20 | day gain 2.51 (-4.18 to 8.48) odd 3.28 even 1.73 halves 3.49/1.52 better/worse 19/11 w/o best 0.94
+3 same gate partner check random_entry [early] 57/84 avg -2.29 losing days 13/15 -> 7/11 avg 0.19 losing days 6/9 | day gain 11.76 (4.06 to 20.18) odd 6.49 even 17.78 halves 16.61/7.52 better/worse 12/3 w/o best 7.99
+     kept avg -1.3 refused avg -0.6 random drop [0.69 2.63 6.01] winners lost 45

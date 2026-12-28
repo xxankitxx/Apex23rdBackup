@@ -1,5 +1,7 @@
 breeze-connect>=1.0.69
 numpy>=1.26
+orjson>=3.10          # compact live paper comparison handoff
+psutil>=7.2.2         # live feed and engine priority check at start (apex/host_perf.py), preflight, shadow worker checks
 scipy>=1.11          # apex/quant (hawkes, greeks_hi), apex/greeks, learning: the model groups are unavailable without it (docs/34 F05)
 fastapi>=0.110
 uvicorn[standard]>=0.29

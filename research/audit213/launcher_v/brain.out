@@ -1,0 +1,4 @@
+C:\Users\x\AppData\Local\Programs\Python\Python313\python.exe scikit-learn 1.9.1 dict warnings: 0
+D:\ApexOptions\.venv\Scripts\python.exe scikit-learn 1.10.0 dict warnings: 14
+    InconsistentVersionWarning: Trying to unpickle estimator HistGradientBoostingRegressor from version 1.9.1 when using version 1.10.0. This might lead to breaking code or
+    InconsistentVersionWarning: Trying to unpickle estimator _BinMapper from version 1.9.1 when using version 1.10.0. This might lead to breaking code or invalid results. U

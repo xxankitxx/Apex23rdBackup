@@ -1,0 +1,81 @@
+copy vs record                         n   old   rec
+src     per     exp                  
+c20_9x  early16 False  19  6.68  5.44
+                True   24  0.45 -0.26
+c20_9y  last30  False  58  0.40 -1.08
+                True   98  0.83  1.64
+thr_hw  last30  False  92 -1.05 -0.56
+thr_sis last30  False  95 -2.88 -2.54 same win/loss 0.9041450777202072
+C5   c20_9x  early16  n24 chg 15 on 2d nobuy 0 | per trade -2.50 (chg -4.00) odd -2.50 even +0.00 noBestDay -2.59 | lost 11->16 L>W 0 W>L 5 | day -26.7 odd -26.7 even +0.0
+C10  c20_9x  early16  n24 chg 9 on 2d nobuy 0 | per trade -3.56 (chg -9.49) odd -3.56 even +0.00 noBestDay -2.82 | lost 11->15 L>W 0 W>L 4 | day -35.7 odd -35.7 even +0.0
+C15  c20_9x  early16  n24 chg 5 on 1d nobuy 0 | per trade -1.75 (chg -8.40) odd -1.75 even +0.00 noBestDay -1.75 | lost 11->13 L>W 0 W>L 2 | day -22.3 odd -22.3 even +0.0
+D3   c20_9x  early16  n43 chg 7 on 3d nobuy 0 | per trade -0.05 (chg -0.31) odd -0.06 even -0.04 noBestDay -0.05 | lost 16->16 L>W 0 W>L 0 | day -0.3 odd -0.5 even -0.2
+D5   c20_9x  early16  n43 chg 7 on 3d nobuy 0 | per trade -0.20 (chg -1.22) odd -0.24 even -0.13 noBestDay -0.20 | lost 16->16 L>W 0 W>L 0 | day -1.0 odd -1.3 even -0.7
+D10  c20_9x  early16  n43 chg 7 on 3d nobuy 0 | per trade -0.00 (chg -0.01) odd +0.08 even -0.16 noBestDay -0.05 | lost 16->16 L>W 0 W>L 0 | day -0.2 odd +0.4 even -0.9
+E60  c20_9x  early16  n24 chg 2 on 1d nobuy 0 | per trade +0.21 (chg +2.53) odd +0.21 even +0.00 noBestDay +0.00 | lost 11->11 L>W 0 W>L 0 | day +1.8 odd +1.8 even +0.0
+E80  c20_9x  early16  n24 chg 3 on 1d nobuy 0 | per trade +0.23 (chg +1.82) odd +0.23 even +0.00 noBestDay +0.00 | lost 11->11 L>W 0 W>L 0 | day +2.0 odd +2.0 even +0.0
+E100 c20_9x  early16  n24 chg 10 on 1d nobuy 0 | per trade -0.26 (chg -0.63) odd -0.26 even +0.00 noBestDay -0.26 | lost 11->13 L>W 0 W>L 2 | day -1.4 odd -1.4 even +0.0
+G8   c20_9x  early16  n24 chg 8 on 2d nobuy 0 | per trade +0.56 (chg +1.67) odd +0.56 even +0.00 noBestDay -0.16 | lost 11->10 L>W 3 W>L 2 | day +16.0 odd +16.0 even +0.0
+G10  c20_9x  early16  n24 chg 4 on 2d nobuy 0 | per trade +0.80 (chg +4.77) odd +0.80 even +0.00 noBestDay +0.22 | lost 11->10 L>W 2 W>L 1 | day +12.7 odd +12.7 even +0.0
+G12  c20_9x  early16  n24 chg 3 on 1d nobuy 0 | per trade +0.22 (chg +1.73) odd +0.22 even +0.00 noBestDay +0.00 | lost 11->11 L>W 1 W>L 1 | day +2.0 odd +2.0 even +0.0
+H60  c20_9x  early16  n43 chg 1 on 1d nobuy 0 | per trade -0.06 (chg -2.63) odd -0.09 even +0.00 noBestDay -0.06 | lost 16->16 L>W 0 W>L 0 | day -0.2 odd -0.4 even +0.0
+H180 c20_9x  early16  n43 chg 1 on 1d nobuy 0 | per trade -0.06 (chg -2.63) odd -0.09 even +0.00 noBestDay -0.06 | lost 16->16 L>W 0 W>L 0 | day -0.2 odd -0.4 even +0.0
+H300 c20_9x  early16  n43 chg 1 on 1d nobuy 0 | per trade -0.06 (chg -2.63) odd -0.09 even +0.00 noBestDay -0.06 | lost 16->16 L>W 0 W>L 0 | day -0.2 odd -0.4 even +0.0
+C5   random  early16  n120 chg 113 on 2d nobuy 0 | per trade -0.70 (chg -0.75) odd -0.70 even +0.00 noBestDay -0.74 | lost 61->75 L>W 19 W>L 33 | day +29.7 odd +29.7 even +0.0
+C10  random  early16  n120 chg 103 on 2d nobuy 0 | per trade -0.57 (chg -0.67) odd -0.57 even +0.00 noBestDay -0.47 | lost 61->78 L>W 14 W>L 31 | day +41.0 odd +41.0 even +0.0
+C15  random  early16  n120 chg 87 on 2d nobuy 0 | per trade -0.27 (chg -0.37) odd -0.27 even +0.00 noBestDay -0.66 | lost 61->74 L>W 12 W>L 25 | day +140.1 odd +140.1 even +0.0
+D3   random  early16  n120 chg 46 on 2d nobuy 0 | per trade +0.08 (chg +0.22) odd +0.08 even +0.00 noBestDay -0.06 | lost 61->61 L>W 0 W>L 0 | day +7.4 odd +7.4 even +0.0
+D5   random  early16  n120 chg 46 on 2d nobuy 0 | per trade +0.21 (chg +0.54) odd +0.21 even +0.00 noBestDay -0.07 | lost 61->60 L>W 1 W>L 0 | day +13.7 odd +13.7 even +0.0
+D10  random  early16  n120 chg 44 on 2d nobuy 0 | per trade -0.22 (chg -0.61) odd -0.22 even +0.00 noBestDay -0.24 | lost 61->60 L>W 1 W>L 0 | day -5.9 odd -5.9 even +0.0
+E60  random  early16  n120 chg 5 on 2d nobuy 0 | per trade -0.04 (chg -0.94) odd -0.04 even +0.00 noBestDay -0.03 | lost 61->62 L>W 0 W>L 1 | day -1.9 odd -1.9 even +0.0
+E80  random  early16  n120 chg 37 on 2d nobuy 0 | per trade +0.41 (chg +1.31) odd +0.41 even +0.00 noBestDay -0.12 | lost 61->61 L>W 1 W>L 1 | day +33.7 odd +33.7 even +0.0
+E100 random  early16  n120 chg 85 on 2d nobuy 0 | per trade +0.14 (chg +0.19) odd +0.14 even +0.00 noBestDay -0.05 | lost 61->63 L>W 1 W>L 3 | day +16.5 odd +16.5 even +0.0
+G8   random  early16  n120 chg 38 on 2d nobuy 0 | per trade -1.41 (chg -4.44) odd -1.41 even +0.00 noBestDay -0.93 | lost 61->50 L>W 12 W>L 1 | day -19.9 odd -19.9 even +0.0
+G10  random  early16  n120 chg 24 on 2d nobuy 0 | per trade -0.44 (chg -2.21) odd -0.44 even +0.00 noBestDay -0.41 | lost 61->55 L>W 7 W>L 1 | day -6.6 odd -6.6 even +0.0
+G12  random  early16  n120 chg 14 on 2d nobuy 0 | per trade -0.44 (chg -3.75) odd -0.44 even +0.00 noBestDay -0.57 | lost 61->60 L>W 2 W>L 1 | day -12.8 odd -12.8 even +0.0
+H60  random  early16  n120 chg 0 on 0d nobuy 0 | per trade +0.00 (chg +0.00) odd +0.00 even +0.00 noBestDay +0.00 | lost 61->61 L>W 0 W>L 0 | day +0.0 odd +0.0 even +0.0
+H180 random  early16  n120 chg 0 on 0d nobuy 0 | per trade +0.00 (chg +0.00) odd +0.00 even +0.00 noBestDay +0.00 | lost 61->61 L>W 0 W>L 0 | day +0.0 odd +0.0 even +0.0
+H300 random  early16  n120 chg 0 on 0d nobuy 0 | per trade +0.00 (chg +0.00) odd +0.00 even +0.00 noBestDay +0.00 | lost 61->61 L>W 0 W>L 0 | day +0.0 odd +0.0 even +0.0
+C5   c20_9y  last30   n98 chg 49 on 6d nobuy 0 | per trade -0.72 (chg -1.45) odd -2.59 even +0.31 noBestDay -1.30 | lost 52->64 L>W 0 W>L 12 | day -42.5 odd -22.9 even -52.3
+C10  c20_9y  last30   n98 chg 28 on 6d nobuy 0 | per trade -0.51 (chg -1.77) odd -2.59 even +0.65 noBestDay -0.71 | lost 52->58 L>W 0 W>L 6 | day -15.6 odd -33.6 even -6.6
+C15  c20_9y  last30   n98 chg 11 on 5d nobuy 0 | per trade -1.10 (chg -9.81) odd -2.46 even -0.35 noBestDay -1.16 | lost 52->56 L>W 0 W>L 4 | day -24.5 odd -30.1 even -21.6
+D3   c20_9y  last30   n156 chg 48 on 12d nobuy 0 | per trade +0.97 (chg +3.14) odd +1.70 even +0.40 noBestDay +0.51 | lost 78->74 L>W 4 W>L 0 | day +4.8 odd +7.8 even +1.8
+D5   c20_9y  last30   n156 chg 49 on 12d nobuy 0 | per trade +0.91 (chg +2.90) odd +1.66 even +0.34 noBestDay +0.47 | lost 78->74 L>W 4 W>L 0 | day +4.3 odd +7.3 even +1.4
+D10  c20_9y  last30   n156 chg 49 on 12d nobuy 0 | per trade +0.78 (chg +2.48) odd +1.52 even +0.21 noBestDay +0.36 | lost 78->74 L>W 4 W>L 0 | day +3.1 odd +6.1 even +0.1
+E60  c20_9y  last30   n98 chg 26 on 6d nobuy 0 | per trade +0.47 (chg +1.76) odd +0.09 even +0.68 noBestDay +0.11 | lost 52->50 L>W 4 W>L 2 | day +2.9 odd -12.4 even +10.5
+E80  c20_9y  last30   n98 chg 45 on 6d nobuy 0 | per trade +0.72 (chg +1.56) odd +0.67 even +0.74 noBestDay -0.12 | lost 52->50 L>W 6 W>L 4 | day -7.2 odd +7.0 even -14.3
+E100 c20_9y  last30   n98 chg 71 on 6d nobuy 0 | per trade -0.33 (chg -0.46) odd +1.11 even -1.13 noBestDay -0.72 | lost 52->55 L>W 6 W>L 9 | day -32.9 odd +9.8 even -54.2
+G8   c20_9y  last30   n98 chg 25 on 6d nobuy 0 | per trade -0.72 (chg -2.84) odd -2.59 even +0.31 noBestDay -1.23 | lost 52->45 L>W 9 W>L 2 | day -28.0 odd -34.2 even -24.9
+G10  c20_9y  last30   n98 chg 14 on 6d nobuy 0 | per trade -0.02 (chg -0.13) odd +0.27 even -0.18 noBestDay -0.49 | lost 52->46 L>W 6 W>L 0 | day -21.8 odd -4.3 even -30.5
+G12  c20_9y  last30   n98 chg 7 on 4d nobuy 0 | per trade +0.00 (chg +0.01) odd -0.53 even +0.30 noBestDay -0.29 | lost 52->49 L>W 3 W>L 0 | day -4.2 odd -15.7 even +1.6
+H60  c20_9y  last30   n156 chg 15 on 5d nobuy 8 | per trade +0.10 (chg +1.08) odd +0.53 even -0.22 noBestDay -0.13 | lost 78->82 L>W 2 W>L 6 | day -3.1 odd +1.4 even -7.5
+H180 c20_9y  last30   n156 chg 15 on 5d nobuy 5 | per trade +0.36 (chg +3.79) odd +1.58 even -0.58 noBestDay -0.33 | lost 78->81 L>W 3 W>L 6 | day -2.6 odd +4.4 even -9.6
+H300 c20_9y  last30   n156 chg 15 on 5d nobuy 3 | per trade +0.16 (chg +1.68) odd +1.58 even -0.94 noBestDay -0.53 | lost 78->81 L>W 3 W>L 6 | day -3.2 odd +4.4 even -10.7
+D3   thr_sis last30   n95 chg 36 on 6d nobuy 0 | per trade -0.18 (chg -0.46) odd -0.11 even -0.28 noBestDay -0.18 | lost 45->45 L>W 0 W>L 0 | day -1.9 odd -1.1 even -3.4
+D5   thr_sis last30   n95 chg 37 on 6d nobuy 0 | per trade +0.71 (chg +1.83) odd +1.45 even -0.44 noBestDay -0.27 | lost 45->44 L>W 1 W>L 0 | day +2.0 odd +5.6 even -5.2
+D10  thr_sis last30   n95 chg 36 on 6d nobuy 0 | per trade +0.81 (chg +2.14) odd +1.71 even -0.59 noBestDay -0.14 | lost 45->43 L>W 2 W>L 0 | day +4.4 odd +9.8 even -6.5
+H60  thr_sis last30   n95 chg 2 on 2d nobuy 2 | per trade +0.11 (chg +5.41) odd +0.19 even -0.01 noBestDay -0.00 | lost 45->46 L>W 0 W>L 1 | day +0.5 odd +0.8 even -0.1
+H180 thr_sis last30   n95 chg 2 on 2d nobuy 2 | per trade +0.11 (chg +5.41) odd +0.19 even -0.01 noBestDay -0.00 | lost 45->46 L>W 0 W>L 1 | day +0.5 odd +0.8 even -0.1
+H300 thr_sis last30   n95 chg 2 on 2d nobuy 2 | per trade +0.11 (chg +5.41) odd +0.19 even -0.01 noBestDay -0.00 | lost 45->46 L>W 0 W>L 1 | day +0.5 odd +0.8 even -0.1
+D3   thr_hw  last30   n92 chg 26 on 6d nobuy 0 | per trade -0.11 (chg -0.38) odd -0.13 even -0.07 noBestDay -0.10 | lost 35->35 L>W 0 W>L 0 | day -1.4 odd -1.4 even -1.4
+D5   thr_hw  last30   n92 chg 25 on 6d nobuy 0 | per trade -0.22 (chg -0.81) odd -0.31 even -0.06 noBestDay -0.21 | lost 35->35 L>W 0 W>L 0 | day -2.7 odd -3.4 even -1.3
+D10  thr_hw  last30   n92 chg 26 on 6d nobuy 0 | per trade -0.29 (chg -1.03) odd -0.37 even -0.14 noBestDay -0.29 | lost 35->35 L>W 0 W>L 0 | day -3.3 odd -3.9 even -2.1
+H60  thr_hw  last30   n92 chg 2 on 2d nobuy 2 | per trade -0.09 (chg -4.08) odd +0.00 even -0.25 noBestDay -0.09 | lost 35->37 L>W 0 W>L 2 | day -1.7 odd +0.0 even -5.0
+H180 thr_hw  last30   n92 chg 2 on 2d nobuy 2 | per trade -0.09 (chg -4.08) odd +0.00 even -0.25 noBestDay -0.09 | lost 35->37 L>W 0 W>L 2 | day -1.7 odd +0.0 even -5.0
+H300 thr_hw  last30   n92 chg 2 on 2d nobuy 2 | per trade -0.09 (chg -4.08) odd +0.00 even -0.25 noBestDay -0.09 | lost 35->37 L>W 0 W>L 2 | day -1.7 odd +0.0 even -5.0
+C5   random  last30   n360 chg 335 on 6d nobuy 0 | per trade +0.49 (chg +0.53) odd +3.06 even -0.79 noBestDay -0.12 | lost 189->258 L>W 36 W>L 105 | day -151.0 odd +100.3 even -276.7
+C10  random  last30   n360 chg 304 on 6d nobuy 0 | per trade +0.86 (chg +1.02) odd +2.27 even +0.15 noBestDay +0.12 | lost 189->252 L>W 26 W>L 89 | day -67.2 odd +62.5 even -132.0
+C15  random  last30   n360 chg 259 on 6d nobuy 0 | per trade +0.81 (chg +1.13) odd +1.38 even +0.52 noBestDay +0.16 | lost 189->245 L>W 19 W>L 75 | day -31.5 odd +30.8 even -62.6
+D3   random  last30   n360 chg 156 on 6d nobuy 0 | per trade -0.01 (chg -0.03) odd -0.01 even -0.02 noBestDay -0.30 | lost 189->185 L>W 4 W>L 0 | day +361.3 odd -0.4 even +542.1
+D5   random  last30   n360 chg 158 on 6d nobuy 0 | per trade -0.07 (chg -0.15) odd +0.13 even -0.16 noBestDay -0.34 | lost 189->183 L>W 6 W>L 0 | day +323.5 odd +0.2 even +485.2
+D10  random  last30   n360 chg 158 on 6d nobuy 0 | per trade -0.23 (chg -0.53) odd -0.08 even -0.31 noBestDay -0.50 | lost 189->182 L>W 7 W>L 0 | day +284.4 odd -0.9 even +427.0
+E60  random  last30   n360 chg 29 on 6d nobuy 0 | per trade -0.25 (chg -3.14) odd -0.32 even -0.22 noBestDay -0.28 | lost 189->188 L>W 2 W>L 1 | day +37.9 odd -0.5 even +57.1
+E80  random  last30   n360 chg 170 on 6d nobuy 0 | per trade -0.62 (chg -1.32) odd +0.26 even -1.07 noBestDay -0.72 | lost 189->192 L>W 7 W>L 10 | day -32.2 odd +3.1 even -49.9
+E100 random  last30   n360 chg 303 on 6d nobuy 0 | per trade -0.51 (chg -0.61) odd +0.47 even -1.00 noBestDay -0.60 | lost 189->193 L>W 14 W>L 18 | day -66.6 odd +4.3 even -102.1
+G8   random  last30   n360 chg 95 on 6d nobuy 0 | per trade +0.22 (chg +0.84) odd +0.33 even +0.17 noBestDay +0.06 | lost 189->160 L>W 35 W>L 6 | day +245.8 odd +3.9 even +366.7
+G10  random  last30   n360 chg 70 on 6d nobuy 0 | per trade +0.27 (chg +1.41) odd +1.13 even -0.15 noBestDay +0.07 | lost 189->170 L>W 24 W>L 5 | day +250.9 odd +7.1 even +372.8
+G12  random  last30   n360 chg 38 on 6d nobuy 0 | per trade -0.02 (chg -0.15) odd +0.73 even -0.39 noBestDay -0.17 | lost 189->183 L>W 11 W>L 5 | day +19.6 odd +4.0 even +27.5
+H60  random  last30   n360 chg 0 on 0d nobuy 0 | per trade +0.00 (chg +0.00) odd +0.00 even +0.00 noBestDay +0.00 | lost 189->189 L>W 0 W>L 0 | day +0.0 odd +0.0 even +0.0
+H180 random  last30   n360 chg 0 on 0d nobuy 0 | per trade +0.00 (chg +0.00) odd +0.00 even +0.00 noBestDay +0.00 | lost 189->189 L>W 0 W>L 0 | day +0.0 odd +0.0 even +0.0
+H300 random  last30   n360 chg 0 on 0d nobuy 0 | per trade +0.00 (chg +0.00) odd +0.00 even +0.00 noBestDay +0.00 | lost 189->189 L>W 0 W>L 0 | day +0.0 odd +0.0 even +0.0
+[waited 148 s, ran 11 s, 91 MB]

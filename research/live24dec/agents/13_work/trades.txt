@@ -1,0 +1,143 @@
+
+===== c20_9y days recorded 34 2026-11-05 2026-12-24 open/no exit 0
+all                                    n 175 days 32 lost  98 | loss avg -11.7 win avg +17.3 | mean +1.07 gross +1.58 sum +187.2 ex best3 -47.6
+expiry                                 n 110 days  7 lost  61 | loss avg -13.2 win avg +20.1 | mean +1.64 gross +2.15 sum +180.5 ex best3 -50.7
+other                                  n  65 days 25 lost  37 | loss avg -9.1 win avg +12.3 | mean +0.10 gross +0.61 sum +6.8 ex best3 -150.0
+from 2026-10 to 2026-11-09             n   4 days  2 lost   1 | loss avg -6.1 win avg +28.2 | mean +19.64 gross +20.15 sum +78.6 ex best3 -6.1
+from 2026-11-09 to 2026-12-02          n  87 days 14 lost  51 | loss avg -10.1 win avg +19.8 | mean +2.31 gross +2.82 sum +200.9 ex best3 +2.8
+from 2026-12-02 to 2027                n  84 days 16 lost  46 | loss avg -13.6 win avg +14.0 | mean -1.10 gross -0.59 sum -92.2 ex best3 -321.0
+oth COUNCIL BE_LOCK                    n   1 days  1 lost   0 | loss avg +0.0 win avg +1.4 | mean +1.45 gross +1.96 sum +1.4 ex best3 +0.0
+oth COUNCIL FWD_TRAIL                  n  38 days 16 lost  31 | loss avg -8.1 win avg +16.9 | mean -3.51 gross -3.00 sum -133.2 ex best3 -225.4
+oth COUNCIL RAMP_LOCK                  n   1 days  1 lost   0 | loss avg +0.0 win avg +16.5 | mean +16.46 gross +16.97 sum +16.5 ex best3 +0.0
+oth COUNCIL SL                         n   5 days  4 lost   5 | loss avg -15.7 win avg +0.0 | mean -15.74 gross -15.23 sum -78.7 ex best3 -32.0
+oth COUNCIL STALL_LOCK                 n  18 days 10 lost   0 | loss avg +0.0 win avg +7.6 | mean +7.64 gross +8.15 sum +137.6 ex best3 +93.8
+oth COUNCIL TIME                       n   1 days  1 lost   1 | loss avg -7.5 win avg +0.0 | mean -7.54 gross -7.03 sum -7.5 ex best3 +0.0
+oth TIME (council forced flat)         n   1 days  1 lost   0 | loss avg +0.0 win avg +70.8 | mean +70.78 gross +71.29 sum +70.8 ex best3 +0.0
+exp COUNCIL BE_LOCK                    n  30 days  6 lost   7 | loss avg -1.3 win avg +2.9 | mean +1.96 gross +2.47 sum +58.7 ex best3 +37.8
+exp COUNCIL FWD_TRAIL                  n  27 days  5 lost  17 | loss avg -11.1 win avg +17.2 | mean -0.62 gross -0.11 sum -16.7 ex best3 -92.0
+exp COUNCIL GIVEBACK                   n   2 days  2 lost   0 | loss avg +0.0 win avg +46.9 | mean +46.93 gross +47.44 sum +93.9 ex best3 +0.0
+exp COUNCIL PREM_TRAIL                 n   6 days  5 lost   0 | loss avg +0.0 win avg +69.0 | mean +69.02 gross +69.53 sum +414.1 ex best3 +182.9
+exp COUNCIL SL                         n  37 days  6 lost  37 | loss avg -16.5 win avg +0.0 | mean -16.47 gross -15.96 sum -609.3 ex best3 -565.9
+exp COUNCIL TIME                       n   8 days  4 lost   0 | loss avg +0.0 win avg +30.0 | mean +29.97 gross +30.48 sum +239.8 ex best3 +113.6
+entry COUNCIL EXP brk                  n 110 days  7 lost  61 | loss avg -13.2 win avg +20.1 | mean +1.64 gross +2.15 sum +180.5 ex best3 -50.7
+entry COUNCIL NORM pb                  n  65 days 25 lost  37 | loss avg -9.1 win avg +12.3 | mean +0.10 gross +0.61 sum +6.8 ex best3 -150.0
+CE                                     n  84 days 27 lost  50 | loss avg -11.1 win avg +21.9 | mean +2.30 gross +2.81 sum +192.9 ex best3 -41.9
+PE                                     n  91 days 28 lost  48 | loss avg -12.3 win avg +13.6 | mean -0.06 gross +0.45 sum -5.6 ex best3 -169.7
+losers median best profit +4.6, median lowest -13.5, median hold 5.0 min | best <3%: 38, 3-8: 34, 8-15: 19, 15+: 7 | lowest above -5: 10, -5..-8: 14, -8..-10: 9, -10..-15: 24, -15 or worse: 41
+winners median best profit +22.7, median lowest -4.4, median hold 9.6 min | best <3%: 0, 3-8: 0, 8-15: 11, 15+: 66 | lowest above -5: 48, -5..-8: 12, -8..-10: 5, -10..-15: 10, -15 or worse: 2
+
+===== ts_c20_9y days recorded 27 2026-11-17 2026-12-24 open/no exit 0
+all                                    n 156 days 25 lost  89 | loss avg -11.0 win avg +15.2 | mean +0.26 gross +0.77 sum +41.2 ex best3 -159.9
+expiry                                 n 100 days  6 lost  55 | loss avg -13.5 win avg +19.3 | mean +1.22 gross +1.73 sum +121.7 ex best3 -79.4
+other                                  n  56 days 19 lost  34 | loss avg -6.8 win avg +6.8 | mean -1.44 gross -0.93 sum -80.5 ex best3 -138.8
+from 2026-10 to 2026-11-09 none
+from 2026-11-09 to 2026-12-02          n  67 days  9 lost  35 | loss avg -10.1 win avg +18.4 | mean +3.52 gross +4.03 sum +236.2 ex best3 +50.7
+from 2026-12-02 to 2027                n  89 days 16 lost  54 | loss avg -11.5 win avg +12.2 | mean -2.19 gross -1.68 sum -195.0 ex best3 -392.0
+oth COUNCIL BE_LOCK                    n   1 days  1 lost   0 | loss avg +0.0 win avg +1.4 | mean +1.45 gross +1.96 sum +1.4 ex best3 +0.0
+oth COUNCIL FWD_TRAIL                  n  20 days 10 lost  18 | loss avg -8.3 win avg +14.7 | mean -6.01 gross -5.50 sum -120.2 ex best3 -147.5
+oth COUNCIL RAMP_LOCK                  n   1 days  1 lost   0 | loss avg +0.0 win avg +16.5 | mean +16.46 gross +16.97 sum +16.5 ex best3 +0.0
+oth COUNCIL SL                         n   3 days  2 lost   3 | loss avg -15.8 win avg +0.0 | mean -15.78 gross -15.27 sum -47.3 ex best3 +0.0
+oth COUNCIL STALL                      n  17 days 11 lost  13 | loss avg -2.6 win avg +1.6 | mean -1.61 gross -1.10 sum -27.3 ex best3 -33.1
+oth COUNCIL STALL_LOCK                 n  14 days 11 lost   0 | loss avg +0.0 win avg +6.9 | mean +6.89 gross +7.40 sum +96.5 ex best3 +54.1
+exp COUNCIL BE_LOCK                    n  31 days  6 lost   7 | loss avg -1.3 win avg +3.0 | mean +2.06 gross +2.57 sum +63.9 ex best3 +43.0
+exp COUNCIL FWD_TRAIL                  n  18 days  4 lost  12 | loss avg -11.9 win avg +18.9 | mean -1.63 gross -1.12 sum -29.4 ex best3 -99.9
+exp COUNCIL SL                         n  36 days  5 lost  36 | loss avg -16.5 win avg +0.0 | mean -16.49 gross -15.98 sum -593.8 ex best3 -550.4
+exp COUNCIL TIME                       n   8 days  4 lost   0 | loss avg +0.0 win avg +30.0 | mean +29.97 gross +30.48 sum +239.8 ex best3 +113.6
+exp COUNCIL TP                         n   7 days  5 lost   0 | loss avg +0.0 win avg +63.0 | mean +63.02 gross +63.53 sum +441.1 ex best3 +240.1
+entry COUNCIL EXP brk                  n 100 days  6 lost  55 | loss avg -13.5 win avg +19.3 | mean +1.22 gross +1.73 sum +121.7 ex best3 -79.4
+entry COUNCIL NORM pb                  n  56 days 19 lost  34 | loss avg -6.8 win avg +6.8 | mean -1.44 gross -0.93 sum -80.5 ex best3 -138.8
+CE                                     n  73 days 21 lost  43 | loss avg -10.3 win avg +15.7 | mean +0.39 gross +0.90 sum +28.2 ex best3 -168.6
+PE                                     n  83 days 23 lost  46 | loss avg -11.6 win avg +14.7 | mean +0.16 gross +0.67 sum +13.0 ex best3 -174.6
+losers median best profit +4.2, median lowest -13.4, median hold 5.6 min | best <3%: 36, 3-8: 33, 8-15: 13, 15+: 7 | lowest above -5: 12, -5..-8: 12, -8..-10: 6, -10..-15: 22, -15 or worse: 37
+winners median best profit +21.5, median lowest -4.4, median hold 9.4 min | best <3%: 0, 3-8: 4, 8-15: 11, 15+: 52 | lowest above -5: 42, -5..-8: 11, -8..-10: 5, -10..-15: 7, -15 or worse: 2
+
+TWINS common days 27 ts trades 156 same entry 148 different result 23
+ts common                              n 156 days 25 lost  89 | loss avg -11.0 win avg +15.2 | mean +0.26 gross +0.77 sum +41.2 ex best3 -159.9
+c20 common                             n 149 days 25 lost  82 | loss avg -12.1 win avg +16.5 | mean +0.77 gross +1.28 sum +115.4 ex best3 -117.8
+('2026-11-17', '13:04:22', 25450.0, 'PE') c20 +62.7 COUNCIL PREM_TRAIL | ts +62.6 COUNCIL TP
+('2026-11-18', '11:33:22', 25200.0, 'CE') c20 -5.8 COUNCIL FWD_TRAIL | ts -0.2 COUNCIL STALL
+('2026-11-25', '12:15:04', 26000.0, 'PE') c20 +13.7 COUNCIL FWD_TRAIL | ts +2.4 COUNCIL STALL
+('2026-11-25', '13:36:50', 25700.0, 'CE') c20 +12.5 COUNCIL STALL_LOCK | ts +1.1 COUNCIL STALL
+('2026-12-01', '09:26:39', 25950.0, 'CE') c20 +48.8 COUNCIL GIVEBACK | ts +67.1 COUNCIL TP
+('2026-12-01', '12:04:42', 25850.0, 'CE') c20 +72.0 COUNCIL PREM_TRAIL | ts +57.2 COUNCIL TP
+('2026-12-02', '10:19:03', 25700.0, 'PE') c20 +12.5 COUNCIL STALL_LOCK | ts +2.8 COUNCIL STALL
+('2026-12-03', '13:34:28', 25650.0, 'CE') c20 -6.4 COUNCIL FWD_TRAIL | ts -3.5 COUNCIL STALL
+('2026-12-04', '13:23:35', 25700.0, 'CE') c20 +11.4 COUNCIL STALL_LOCK | ts +2.2 COUNCIL STALL
+('2026-12-04', '14:37:41', 25800.0, 'PE') c20 -15.1 COUNCIL FWD_TRAIL | ts -3.6 COUNCIL STALL
+('2026-12-07', '10:25:30', 25800.0, 'PE') c20 -15.4 COUNCIL SL | ts +0.4 COUNCIL STALL
+('2026-12-07', '11:31:27', 25750.0, 'CE') c20 -13.7 COUNCIL FWD_TRAIL | ts -3.7 COUNCIL STALL
+('2026-12-08', '10:15:05', 25950.0, 'CE') c20 +93.0 COUNCIL PREM_TRAIL | ts +59.1 COUNCIL TP
+('2026-12-08', '11:52:55', 26150.0, 'PE') c20 +56.8 COUNCIL PREM_TRAIL | ts +63.4 COUNCIL TP
+('2026-12-09', '12:47:48', 25950.0, 'CE') c20 -7.9 COUNCIL FWD_TRAIL | ts -0.9 COUNCIL STALL
+('2026-12-11', '11:50:43', 25650.0, 'CE') c20 +69.7 COUNCIL FWD_TRAIL | ts +0.2 COUNCIL STALL
+('2026-12-14', '11:00:12', 25950.0, 'PE') c20 +5.5 COUNCIL STALL_LOCK | ts -0.7 COUNCIL STALL
+('2026-12-15', '09:25:12', 26050.0, 'PE') c20 +46.1 COUNCIL GIVEBACK | ts +63.1 COUNCIL TP
+('2026-12-17', '13:12:15', 25700.0, 'PE') c20 +4.0 COUNCIL STALL_LOCK | ts -1.7 COUNCIL STALL
+('2026-12-17', '14:22:38', 25650.0, 'CE') c20 -6.3 COUNCIL FWD_TRAIL | ts -3.1 COUNCIL STALL
+('2026-12-18', '12:03:17', 25800.0, 'PE') c20 -7.0 COUNCIL TIME | ts -3.8 COUNCIL STALL
+('2026-12-18', '14:39:16', 25750.0, 'CE') c20 +8.6 COUNCIL STALL_LOCK | ts -2.3 COUNCIL STALL
+('2026-12-22', '14:30:41', 25350.0, 'CE') c20 +67.7 COUNCIL PREM_TRAIL | ts +72.1 COUNCIL TP
+only ts [(('2026-11-25', '12:36:06', 25950.0), 25.5), (('2026-11-25', '14:07:10', 25750.0), 4.9), (('2026-12-01', '12:16:23', 25950.0), 5.7), (('2026-12-02', '10:55:33', 25650.0), -10.5), (('2026-12-03', '14:00:24', 25750.0), -12.7), (('2026-12-08', '12:04:22', 26100.0), -15.8), (('2026-12-09', '13:15:00', 26000.0), 6.6), (('2026-12-09', '13:50:48', 26000.0), -4.2)]
+only c20 [(('2026-11-25', '13:25:20', 25750.0), -7.1)]
+
+last 60 of ts
+2026-12-09   11:59:19 CE 25950.0 218.5 204.1 -6.6 pk +2.8 low -7.4 11m COUNCIL FWD_TRAIL COUNCIL NORM pb v=-14
+2026-12-09   12:24:52 PE 26050.0 217.0 199.1 -8.2 pk +3.5 low -8.4 15m COUNCIL FWD_TRAIL COUNCIL NORM pb v=+4
+2026-12-09   12:47:48 CE 25950.0 212.65 210.7 -0.9 pk +2.5 low -6.0 15m COUNCIL STALL COUNCIL NORM pb v=+14
+2026-12-09   13:15:00 PE 26000.0 205.6 219.1 +6.6 pk +11.6 low -1.6 22m COUNCIL STALL_LOCK COUNCIL NORM pb v=-32
+2026-12-09   13:50:48 PE 26000.0 223.65 214.25 -4.2 pk +5.8 low -6.6 15m COUNCIL STALL COUNCIL NORM pb v=-8
+2026-12-10   09:44:04 PE 26000.0 188.4 209.2 +11.0 pk +20.6 low -2.5 17m COUNCIL STALL_LOCK COUNCIL NORM pb v=-23
+2026-12-10   13:25:30 PE 25900.0 173.6 185.7 +7.0 pk +12.6 low -0.5 11m COUNCIL STALL_LOCK COUNCIL NORM pb v=-17
+2026-12-11   10:02:21 CE 25700.0 182.25 170.85 -6.3 pk +6.9 low -6.9 13m COUNCIL FWD_TRAIL COUNCIL NORM pb v=+3
+2026-12-11   11:50:43 CE 25650.0 179.1 179.5 +0.2 pk +6.4 low -2.7 15m COUNCIL STALL COUNCIL NORM pb v=+19
+2026-12-11   14:41:30 PE 26000.0 173.0 159.7 -7.7 pk +4.1 low -8.5 8m COUNCIL FWD_TRAIL COUNCIL NORM pb v=-23
+2026-12-14   09:44:38 PE 26000.0 138.8 143.8 +3.6 pk +9.9 low -1.7 4m COUNCIL STALL_LOCK COUNCIL NORM pb v=-8
+2026-12-14   10:15:00 CE 25900.0 115.1 117.35 +2.0 pk +15.6 low -2.3 6m COUNCIL BE_LOCK COUNCIL NORM pb v=-3
+2026-12-14   11:00:12 PE 25950.0 129.85 129.0 -0.7 pk +4.3 low -11.4 15m COUNCIL STALL COUNCIL NORM pb v=-15
+2026-12-14   14:24:08 PE 25900.0 121.35 106.55 -12.2 pk +4.9 low -13.0 19m COUNCIL FWD_TRAIL COUNCIL NORM pb v=-22
+2026-12-15 E 09:25:12 PE 26050.0 99.2 161.8 +63.1 pk +61.7 low -6.7 13m COUNCIL TP COUNCIL EXP brk v=-64
+2026-12-15 E 09:47:06 PE 25950.0 103.6 135.95 +31.2 pk +58.1 low -11.0 10m COUNCIL FWD_TRAIL COUNCIL EXP brk v=-20
+2026-12-15 E 10:03:05 CE 25800.0 115.65 99.25 -14.2 pk +1.6 low -15.4 3m COUNCIL SL COUNCIL EXP brk v=+21
+2026-12-15 E 10:07:45 PE 25900.0 109.1 92.4 -15.3 pk +4.2 low -16.4 5m COUNCIL SL COUNCIL EXP brk v=-41
+2026-12-15 E 10:14:21 PE 25900.0 107.85 91.5 -15.2 pk +1.2 low -15.2 2m COUNCIL SL COUNCIL EXP brk v=-23
+2026-12-15 E 10:18:29 CE 25800.0 98.45 99.7 +1.3 pk +16.4 low -0.7 3m COUNCIL BE_LOCK COUNCIL EXP brk v=+20
+2026-12-15 E 10:30:43 PE 25900.0 97.25 84.45 -13.2 pk +8.7 low -13.2 8m COUNCIL FWD_TRAIL COUNCIL EXP brk v=-21
+2026-12-15 E 10:52:18 CE 25850.0 84.1 70.7 -15.9 pk +9.9 low -16.3 3m COUNCIL SL COUNCIL EXP brk v=+21
+2026-12-15 E 10:56:54 PE 25900.0 79.3 82.5 +4.0 pk +25.0 low -4.5 8m COUNCIL BE_LOCK COUNCIL EXP brk v=-25
+2026-12-15 E 11:16:01 CE 25850.0 70.1 72.85 +3.9 pk +16.3 low -4.6 3m COUNCIL BE_LOCK COUNCIL EXP brk v=+20
+2026-12-15 E 11:24:45 CE 25850.0 82.7 83.4 +0.8 pk +17.6 low -15.1 4m COUNCIL BE_LOCK COUNCIL EXP brk v=+20
+2026-12-15 E 12:01:22 CE 25850.0 75.9 63.3 -16.6 pk +4.0 low -16.6 6m COUNCIL SL COUNCIL EXP brk v=+21
+2026-12-15 E 12:18:03 CE 25850.0 84.55 72.0 -14.8 pk +2.5 low -15.7 6m COUNCIL SL COUNCIL EXP brk v=+21
+2026-12-15 E 12:26:48 CE 25900.0 57.55 61.85 +7.5 pk +44.2 low -3.8 2m COUNCIL BE_LOCK COUNCIL EXP brk v=+22
+2026-12-15 E 12:33:04 CE 25950.0 57.95 48.85 -15.7 pk -7.4 low -16.0 0m COUNCIL SL COUNCIL EXP brk v=+23
+2026-12-15 E 12:41:30 PE 26000.0 78.2 79.95 +2.2 pk +16.7 low 0.0 1m COUNCIL BE_LOCK COUNCIL EXP brk v=-30
+2026-12-15 E 13:43:05 PE 26000.0 53.75 53.8 +0.1 pk +20.9 low -8.1 6m COUNCIL BE_LOCK COUNCIL EXP brk v=-20
+2026-12-15 E 14:03:32 PE 26000.0 53.95 45.4 -15.8 pk +3.5 low -16.6 4m COUNCIL SL COUNCIL EXP brk v=-23
+2026-12-15 E 14:15:02 PE 25950.0 28.3 29.6 +4.6 pk +28.3 low -7.6 2m COUNCIL BE_LOCK COUNCIL EXP brk v=-20
+2026-12-16   12:01:09 PE 25850.0 212.3 249.2 +17.4 pk +32.5 low -4.9 42m COUNCIL STALL_LOCK COUNCIL NORM pb v=-5
+2026-12-16   13:26:29 CE 25700.0 205.7 192.4 -6.5 pk +2.8 low -7.0 9m COUNCIL FWD_TRAIL COUNCIL NORM pb v=+11
+2026-12-17   11:22:15 PE 25650.0 177.2 186.4 +5.2 pk +9.6 low -1.2 6m COUNCIL STALL_LOCK COUNCIL NORM pb v=+4
+2026-12-17   13:12:15 PE 25700.0 179.85 176.8 -1.7 pk +1.5 low -4.9 15m COUNCIL STALL COUNCIL NORM pb v=-39
+2026-12-17   14:22:38 CE 25650.0 167.0 161.9 -3.1 pk +7.8 low -4.5 15m COUNCIL STALL COUNCIL NORM pb v=+39
+2026-12-18   10:13:43 CE 25600.0 164.85 171.95 +4.3 pk +9.4 low -5.3 13m COUNCIL STALL_LOCK COUNCIL NORM pb v=+33
+2026-12-18   12:03:17 PE 25800.0 156.45 150.5 -3.8 pk +2.0 low -6.1 15m COUNCIL STALL COUNCIL NORM pb v=-43
+2026-12-18   14:39:16 CE 25750.0 139.9 136.65 -2.3 pk +3.5 low -6.0 15m COUNCIL STALL COUNCIL NORM pb v=+7
+2026-12-21   09:59:36 CE 25600.0 102.0 86.1 -15.6 pk +0.2 low -15.6 3m COUNCIL SL COUNCIL NORM pb v=+31
+2026-12-21   11:11:40 CE 25600.0 98.75 84.05 -14.9 pk +2.4 low -15.0 17m COUNCIL SL COUNCIL NORM pb v=+12
+2026-12-22 E 09:28:45 PE 25500.0 79.4 67.1 -15.5 pk +1.1 low -15.5 2m COUNCIL SL COUNCIL EXP brk v=-20
+2026-12-22 E 09:32:14 PE 25500.0 90.6 77.2 -14.8 pk +6.2 low -16.4 3m COUNCIL SL COUNCIL EXP brk v=-20
+2026-12-22 E 09:43:28 PE 25500.0 94.55 78.9 -16.6 pk +2.2 low -16.6 9m COUNCIL SL COUNCIL EXP brk v=-27
+2026-12-22 E 09:56:23 CE 25400.0 84.85 71.45 -15.8 pk +0.1 low -15.8 1m COUNCIL SL COUNCIL EXP brk v=+20
+2026-12-22 E 10:26:33 CE 25400.0 84.85 72.05 -15.1 pk -0.2 low -16.0 3m COUNCIL SL COUNCIL EXP brk v=+20
+2026-12-22 E 10:46:26 CE 25400.0 81.75 84.2 +3.0 pk +17.7 low -7.0 3m COUNCIL BE_LOCK COUNCIL EXP brk v=+20
+2026-12-22 E 11:20:08 PE 25450.0 74.75 62.85 -15.9 pk +0.7 low -15.9 5m COUNCIL SL COUNCIL EXP brk v=-21
+2026-12-22 E 13:17:09 CE 25250.0 55.9 66.25 +18.5 pk +59.8 low 0.0 7m COUNCIL FWD_TRAIL COUNCIL EXP brk v=+28
+2026-12-22 E 13:28:43 CE 25300.0 48.25 41.7 -13.6 pk +7.5 low -15.4 1m COUNCIL SL COUNCIL EXP brk v=+28
+2026-12-22 E 13:33:08 CE 25300.0 58.9 49.95 -15.2 pk -0.3 low -17.1 1m COUNCIL SL COUNCIL EXP brk v=+21
+2026-12-22 E 13:46:14 CE 25350.0 28.6 22.5 -21.3 pk +0.5 low -21.3 1m COUNCIL SL COUNCIL EXP brk v=+20
+2026-12-22 E 13:50:42 CE 25350.0 40.55 43.0 +6.0 pk +16.5 low -6.0 1m COUNCIL BE_LOCK COUNCIL EXP brk v=+21
+2026-12-22 E 13:53:05 CE 25350.0 46.7 40.05 -14.2 pk +1.7 low -14.9 1m COUNCIL SL COUNCIL EXP brk v=+25
+2026-12-22 E 14:15:50 PE 25400.0 41.75 44.2 +5.9 pk +28.4 low -10.1 6m COUNCIL BE_LOCK COUNCIL EXP brk v=-20
+2026-12-22 E 14:30:41 CE 25350.0 45.5 78.3 +72.1 pk +72.2 low -3.7 5m COUNCIL TP COUNCIL EXP brk v=+21
+2026-12-22 E 14:37:37 CE 25400.0 42.8 35.35 -17.4 pk +0.9 low -17.4 0m COUNCIL SL COUNCIL EXP brk v=+27
+2026-12-24   11:05:42 PE 25400.0 159.9 135.4 -15.3 pk +2.1 low -15.4 8m COUNCIL SL COUNCIL NORM pb v=-13

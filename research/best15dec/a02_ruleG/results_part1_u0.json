@@ -1,0 +1,3242 @@
+[
+{
+"name": "p1_m40_l0_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": null,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l0_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": null,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l20_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 20,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l20_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 20,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l25_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 25,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l25_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 25,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l30_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 30,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l30_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 30,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l35_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 35,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l35_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 35,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l40_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 40,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m40_l40_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 40,
+"lift": 40,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l0_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": null,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l0_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": null,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l20_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 20,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l20_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 20,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l25_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 25,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l25_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 25,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l30_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 30,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l30_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 30,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l35_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 35,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l35_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 35,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l40_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 40,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m50_l40_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 50,
+"lift": 40,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 232,
+"money": 4005665423,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+116,
+9643959
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 75979217,
+"real": 22377581,
+"refused": [
+27,
+10,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l0_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": null,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l0_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": null,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l20_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 20,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l20_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 20,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l25_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 25,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l25_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 25,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l30_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 30,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l30_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 30,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l35_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 35,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l35_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 35,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l40_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 40,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m60_l40_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 60,
+"lift": 40,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 94,
+"trades": 233,
+"money": 3869237074,
+"fall": -59.5,
+"live": [
+23,
+56,
+647404
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+42,
+116,
+40451558
+],
+"no_big": 73580577,
+"real": 22294437,
+"refused": [
+27,
+8,
+0
+],
+"days": [
+13,
+4,
+19
+]
+},
+{
+"name": "p1_m70_l0_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": null,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 92,
+"trades": 230,
+"money": 3037934816,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+51,
+115,
+7162528
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 77327102,
+"real": 21586050,
+"refused": [
+29,
+8,
+1
+],
+"days": [
+15,
+5,
+16
+]
+},
+{
+"name": "p1_m70_l0_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": null,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m70_l20_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 20,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2974362138,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 21507860,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m70_l20_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 20,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m70_l25_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 25,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2974362138,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 21507860,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m70_l25_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 25,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m70_l30_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 30,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2974362138,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 21507860,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m70_l30_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 30,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m70_l35_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 35,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2974362138,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 21507860,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m70_l35_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 35,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m70_l40_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 40,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2974362138,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 21507860,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m70_l40_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 70,
+"lift": 40,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m75_l0_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": null,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 91,
+"trades": 230,
+"money": 3719141044,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+51,
+115,
+7162528
+],
+"last18": [
+40,
+115,
+50585260
+],
+"no_big": 94595197,
+"real": 22094925,
+"refused": [
+30,
+8,
+1
+],
+"days": [
+15,
+5,
+16
+]
+},
+{
+"name": "p1_m75_l0_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": null,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m75_l20_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 20,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 92,
+"trades": 231,
+"money": 3641228916,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+40,
+115,
+50585260
+],
+"no_big": 91947718,
+"real": 22016735,
+"refused": [
+29,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m75_l20_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 20,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m75_l25_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 25,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 92,
+"trades": 231,
+"money": 3641228916,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+40,
+115,
+50585260
+],
+"no_big": 91947718,
+"real": 22016735,
+"refused": [
+29,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m75_l25_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 25,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m75_l30_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 30,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 92,
+"trades": 231,
+"money": 3641228916,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+40,
+115,
+50585260
+],
+"no_big": 91947718,
+"real": 22016735,
+"refused": [
+29,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m75_l30_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 30,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m75_l35_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 35,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 92,
+"trades": 231,
+"money": 3641228916,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+40,
+115,
+50585260
+],
+"no_big": 91947718,
+"real": 22016735,
+"refused": [
+29,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m75_l35_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 35,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m75_l40_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 40,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 92,
+"trades": 231,
+"money": 3641228916,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+40,
+115,
+50585260
+],
+"no_big": 91947718,
+"real": 22016735,
+"refused": [
+29,
+8,
+1
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m75_l40_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 75,
+"lift": 40,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 232,
+"money": 3951561378,
+"fall": -58.6,
+"live": [
+22,
+55,
+659972
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+115,
+41312763
+],
+"no_big": 75145809,
+"real": 22371214,
+"refused": [
+28,
+8,
+0
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m80_l0_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": null,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 90,
+"trades": 224,
+"money": 1850658476,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+51,
+114,
+7102683
+],
+"last18": [
+39,
+110,
+25408826
+],
+"no_big": 46864612,
+"real": 20078266,
+"refused": [
+30,
+10,
+2
+],
+"days": [
+15,
+5,
+16
+]
+},
+{
+"name": "p1_m80_l0_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": null,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 230,
+"money": 2682767881,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+116,
+9229220
+],
+"last18": [
+41,
+114,
+28310962
+],
+"no_big": 50987867,
+"real": 21255409,
+"refused": [
+28,
+9,
+1
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m80_l20_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 20,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 91,
+"trades": 226,
+"money": 1827204506,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+39,
+110,
+25408826
+],
+"no_big": 46164230,
+"real": 19998301,
+"refused": [
+29,
+9,
+2
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m80_l20_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 20,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2707631905,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+114,
+28310962
+],
+"no_big": 51488539,
+"real": 21253634,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m80_l25_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 25,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 91,
+"trades": 226,
+"money": 1827204506,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+39,
+110,
+25408826
+],
+"no_big": 46164230,
+"real": 19998301,
+"refused": [
+29,
+9,
+2
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m80_l25_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 25,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2707631905,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+114,
+28310962
+],
+"no_big": 51488539,
+"real": 21253634,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m80_l30_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 30,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 91,
+"trades": 226,
+"money": 1827204506,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+39,
+110,
+25408826
+],
+"no_big": 46164230,
+"real": 19998301,
+"refused": [
+29,
+9,
+2
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m80_l30_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 30,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2707631905,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+114,
+28310962
+],
+"no_big": 51488539,
+"real": 21253634,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m80_l35_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 35,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 91,
+"trades": 226,
+"money": 1827204506,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+39,
+110,
+25408826
+],
+"no_big": 46164230,
+"real": 19998301,
+"refused": [
+29,
+9,
+2
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m80_l35_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 35,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2707631905,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+114,
+28310962
+],
+"no_big": 51488539,
+"real": 21253634,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+4,
+18
+]
+},
+{
+"name": "p1_m80_l40_gb0_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 40,
+"giveback": false,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 91,
+"trades": 226,
+"money": 1827204506,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+116,
+7012206
+],
+"last18": [
+39,
+110,
+25408826
+],
+"no_big": 46164230,
+"real": 19998301,
+"refused": [
+29,
+9,
+2
+],
+"days": [
+14,
+5,
+17
+]
+},
+{
+"name": "p1_m80_l40_gb1_u0",
+"conductor": "four",
+"p1": {
+"mins": 80,
+"lift": 40,
+"giveback": true,
+"until": null
+},
+"p2": {
+"mins": 30
+},
+"B": true,
+"lost": 93,
+"trades": 231,
+"money": 2707631905,
+"fall": -58.6,
+"live": [
+22,
+54,
+456678
+],
+"first18": [
+52,
+117,
+9314389
+],
+"last18": [
+41,
+114,
+28310962
+],
+"no_big": 51488539,
+"real": 21253634,
+"refused": [
+28,
+8,
+1
+],
+"days": [
+14,
+4,
+18
+]
+}
+]

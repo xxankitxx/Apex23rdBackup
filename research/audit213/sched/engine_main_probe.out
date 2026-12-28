@@ -1,0 +1,6 @@
+raise=False level before 0, in run() 2, after 0 | main() raised None | log ['apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS', 'engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+raise=True level before 0, in run() 2, after 0 | main() raised Boom | log ['apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS', 'engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+FEED_SYNC_DISPATCH True | PAPER_ONLY True | engine.log opened in D:\ApexOptions\research\audit213\sched\data_9489\logs
+raise=False level before 0, in run() 2, after 0 | main() raised None | log ['apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS', 'engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+raise=True level before 0, in run() 2, after 0 | main() raised Boom | log ['apex.engine_main priority verified: ABOVE_NORMAL_PRIORITY_CLASS', 'engine scheduling verified base 12 (ABOVE_NORMAL, thread +2)']
+FEED_SYNC_DISPATCH True | PAPER_ONLY True | engine.log opened in D:\ApexOptions\research\audit213\sched\data_9489\logs

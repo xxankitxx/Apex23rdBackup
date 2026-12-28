@@ -1,0 +1,10 @@
+fill {'end_rs': 42426638885, 'trades': 239, 'lost': 91, 'won': 148, 'up_days': 27, 'down_days': 8, 'worst_day_pct': -34.8, 'deepest_fall_pct': -54.7} [8, 0, 3, 21.21, 4]
+sweep done
+other done
+books done
+placebo 20
+placebo 40
+placebo 60
+placebo 80
+placebo 100
+placebo x median 0.976 max 5.373 real 10.965 paper {'inside': [13, 3, 5.75, 4], 'outside': [113, 56, -1.45, 9]}

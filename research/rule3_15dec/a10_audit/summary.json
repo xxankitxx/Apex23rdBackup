@@ -1,0 +1,2171 @@
+{
+ "agent": "a10 audit",
+ "what": "Audit and honesty checks of rule 3 (60 minutes; side that lost; either side). No new rule proposed.",
+ "variants_tried": {
+  "deterministic": 34,
+  "note": "26 rest lengths (13 x 2 versions), 4 contrasts (rest after a win / after any trade, x 2), 4 one-family versions",
+  "random_placebo_draws": 10145,
+  "placebo_kinds": [
+   "any_side",
+   "fam_side",
+   "near_side",
+   "rest_side",
+   "any_either",
+   "fam_either",
+   "near_either",
+   "rest_either"
+  ]
+ },
+ "code_audit": {
+  "money_walk_recomputed_independently": {
+   "base": [
+    339132844,
+    339132844
+   ],
+   "side": [
+    1488434108,
+    1488434108
+   ],
+   "either": [
+    636047200,
+    636047200
+   ]
+  },
+  "trades_not_matching_paper_table": {
+   "base": 0,
+   "side": 0,
+   "either": 0
+  },
+  "overlapping_trades": {
+   "base": 0,
+   "side": 0,
+   "either": 0
+  },
+  "taken_trades_breaking_rule": {
+   "side": 0,
+   "either": 0
+  },
+  "future_leak_found": false,
+  "scorecard_days_better_worse_is_inflated": "days_better/worse counts days with IDENTICAL trades (whole-lot rounding moves the day % a hair). Honest: side 8 better / 5 worse / 23 same; either 11 better / 12 worse / 13 same.",
+  "dropped_vs_refused": {
+   "side": {
+    "dropped": [
+     16,
+     7
+    ],
+    "new": [
+     2,
+     3
+    ]
+   },
+   "either": {
+    "dropped": [
+     31,
+     26
+    ],
+    "new": [
+     2,
+     9
+    ]
+   }
+  },
+  "refused_by_family": {
+   "side": {
+    "noise_brk": [
+     6,
+     6
+    ],
+    "Leader": [
+     7,
+     0
+    ]
+   },
+   "either": {
+    "Pullback": [
+     1,
+     5
+    ],
+    "noise_brk": [
+     5,
+     6
+    ],
+    "Leader": [
+     23,
+     12
+    ],
+    "Opening range": [
+     0,
+     1
+    ]
+   }
+  },
+  "caveats": [
+   "no cap on lots: Rs 148.8 cr is paper compounding, the real-costs line (0.5 % a side, Rs 25 lakh a trade) is the nearer figure",
+   "noise_brk before 2 Dec is a stand-in book; 12 of the 19 refusals are noise_brk (6 losers, 6 winners)",
+   "the Leader already has a live same-side-after-a-loss rule; rule 3 changes which loss that rule remembers (1 Dec gain is that interaction)"
+  ]
+ },
+ "leave_days_out": {
+  "side": {
+   "ratio_all36": 4.388941190255227,
+   "changed_days": 13,
+   "better": 8,
+   "worse": 5,
+   "leave_two_out_lowest": [
+    {
+     "days": [
+      "2026-11-09",
+      "2026-12-01"
+     ],
+     "base_rs": 293928584,
+     "rule_rs": 563969696,
+     "ratio": 1.919
+    },
+    {
+     "days": [
+      "2026-11-02",
+      "2026-12-01"
+     ],
+     "base_rs": 319227377,
+     "rule_rs": 615744745,
+     "ratio": 1.929
+    },
+    {
+     "days": [
+      "2026-11-23",
+      "2026-12-01"
+     ],
+     "base_rs": 178080025,
+     "rule_rs": 350629657,
+     "ratio": 1.969
+    },
+    {
+     "days": [
+      "2026-11-25",
+      "2026-12-01"
+     ],
+     "base_rs": 186677942,
+     "rule_rs": 383134953,
+     "ratio": 2.052
+    },
+    {
+     "days": [
+      "2026-10-21",
+      "2026-12-01"
+     ],
+     "base_rs": 352028922,
+     "rule_rs": 752936344,
+     "ratio": 2.139
+    },
+    {
+     "days": [
+      "2026-10-23",
+      "2026-12-01"
+     ],
+     "base_rs": 113469736,
+     "rule_rs": 245732441,
+     "ratio": 2.166
+    },
+    {
+     "days": [
+      "2026-11-04",
+      "2026-12-01"
+     ],
+     "base_rs": 241810048,
+     "rule_rs": 545244366,
+     "ratio": 2.255
+    },
+    {
+     "days": [
+      "2026-11-02",
+      "2026-11-09"
+     ],
+     "base_rs": 651870092,
+     "rule_rs": 1531064595,
+     "ratio": 2.349
+    },
+    {
+     "days": [
+      "2026-11-18",
+      "2026-12-01"
+     ],
+     "base_rs": 189090762,
+     "rule_rs": 445942783,
+     "ratio": 2.358
+    },
+    {
+     "days": [
+      "2026-10-22",
+      "2026-12-01"
+     ],
+     "base_rs": 272253732,
+     "rule_rs": 651791345,
+     "ratio": 2.394
+    }
+   ],
+   "leave_two_out_under_today": 0,
+   "drop_best_days": [
+    {
+     "dropped_best_days": 0,
+     "days": [],
+     "ratio": 4.389,
+     "rule_rs": 1488434108,
+     "base_rs": 339132844
+    },
+    {
+     "dropped_best_days": 1,
+     "days": [
+      "2026-12-01"
+     ],
+     "ratio": 2.629,
+     "rule_rs": 580838110,
+     "base_rs": 220972630
+    },
+    {
+     "dropped_best_days": 2,
+     "days": [
+      "2026-12-01",
+      "2026-11-09"
+     ],
+     "ratio": 1.919,
+     "rule_rs": 563969696,
+     "base_rs": 293928584
+    },
+    {
+     "dropped_best_days": 3,
+     "days": [
+      "2026-12-01",
+      "2026-11-09",
+      "2026-11-02"
+     ],
+     "ratio": 1.407,
+     "rule_rs": 597465792,
+     "base_rs": 424754235
+    },
+    {
+     "dropped_best_days": 4,
+     "days": [
+      "2026-12-01",
+      "2026-11-09",
+      "2026-11-02",
+      "2026-11-23"
+     ],
+     "ratio": 1.054,
+     "rule_rs": 360667181,
+     "base_rs": 342288667
+    },
+    {
+     "dropped_best_days": 5,
+     "days": [
+      "2026-12-01",
+      "2026-11-09",
+      "2026-11-02",
+      "2026-11-23",
+      "2026-11-25"
+     ],
+     "ratio": 0.823,
+     "rule_rs": 237903989,
+     "base_rs": 289144432
+    }
+   ],
+   "groups": {
+    "first18": {
+     "better": 4,
+     "worse": 1,
+     "log": 0.485
+    },
+    "replay": {
+     "better": 7,
+     "worse": 2,
+     "log": 1.117
+    },
+    "not expiry": {
+     "better": 5,
+     "worse": 5,
+     "log": 0.262
+    },
+    "expiry": {
+     "better": 3,
+     "worse": 0,
+     "log": 1.117
+    },
+    "last18": {
+     "better": 4,
+     "worse": 4,
+     "log": 0.894
+    },
+    "live": {
+     "better": 1,
+     "worse": 3,
+     "log": 0.262
+    }
+   }
+  },
+  "either": {
+   "ratio_all36": 1.8755104710530484,
+   "changed_days": 23,
+   "better": 12,
+   "worse": 11,
+   "leave_two_out_lowest": [
+    {
+     "days": [
+      "2026-10-21",
+      "2026-11-09"
+     ],
+     "base_rs": 718500851,
+     "rule_rs": 245614758,
+     "ratio": 0.342
+    },
+    {
+     "days": [
+      "2026-10-21",
+      "2026-11-23"
+     ],
+     "base_rs": 435385433,
+     "rule_rs": 190979826,
+     "ratio": 0.439
+    },
+    {
+     "days": [
+      "2026-11-09",
+      "2026-11-23"
+     ],
+     "base_rs": 363539913,
+     "rule_rs": 160174203,
+     "ratio": 0.441
+    },
+    {
+     "days": [
+      "2026-10-21",
+      "2026-11-02"
+     ],
+     "base_rs": 779711059,
+     "rule_rs": 457592469,
+     "ratio": 0.587
+    },
+    {
+     "days": [
+      "2026-11-02",
+      "2026-11-09"
+     ],
+     "base_rs": 651870092,
+     "rule_rs": 383570594,
+     "ratio": 0.588
+    },
+    {
+     "days": [
+      "2026-10-21",
+      "2026-11-25"
+     ],
+     "base_rs": 456398692,
+     "rule_rs": 284768726,
+     "ratio": 0.624
+    },
+    {
+     "days": [
+      "2026-11-09",
+      "2026-11-25"
+     ],
+     "base_rs": 381082030,
+     "rule_rs": 238884179,
+     "ratio": 0.627
+    },
+    {
+     "days": [
+      "2026-10-21",
+      "2026-11-04"
+     ],
+     "base_rs": 590573050,
+     "rule_rs": 372457109,
+     "ratio": 0.631
+    },
+    {
+     "days": [
+      "2026-11-04",
+      "2026-11-09"
+     ],
+     "base_rs": 493174012,
+     "rule_rs": 312702660,
+     "ratio": 0.634
+    },
+    {
+     "days": [
+      "2026-10-21",
+      "2026-11-03"
+     ],
+     "base_rs": 689177806,
+     "rule_rs": 437431770,
+     "ratio": 0.635
+    }
+   ],
+   "leave_two_out_under_today": 71,
+   "drop_best_days": [
+    {
+     "dropped_best_days": 0,
+     "days": [],
+     "ratio": 1.876,
+     "rule_rs": 636047200,
+     "base_rs": 339132844
+    },
+    {
+     "dropped_best_days": 1,
+     "days": [
+      "2026-11-09"
+     ],
+     "ratio": 0.803,
+     "rule_rs": 362176439,
+     "base_rs": 451106449
+    }
+   ],
+   "groups": {
+    "first18": {
+     "better": 7,
+     "worse": 4,
+     "log": 0.457
+    },
+    "replay": {
+     "better": 9,
+     "worse": 8,
+     "log": 0.652
+    },
+    "not expiry": {
+     "better": 8,
+     "worse": 8,
+     "log": 0.427
+    },
+    "expiry": {
+     "better": 4,
+     "worse": 3,
+     "log": 0.183
+    },
+    "last18": {
+     "better": 5,
+     "worse": 7,
+     "log": 0.153
+    },
+    "live": {
+     "better": 3,
+     "worse": 3,
+     "log": -0.042
+    }
+   }
+  }
+ },
+ "placebo": {
+  "any_side": {
+   "kind": "any",
+   "version": "side",
+   "draws": 718,
+   "chance": 0.07265625,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 1488434108,
+    "trades": 239,
+    "lost": 101,
+    "fall": -61.3,
+    "nobig": 28049841,
+    "live": 356601,
+    "h1": 4657603,
+    "h2": 31094188,
+    "costs": 19120885,
+    "ref": 19,
+    "ref_w": 6,
+    "lshare": 0.4225941422594142,
+    "ref_l": 13,
+    "ref_lshare": 0.6842105263157895
+   },
+   "mean_refusals": 19.01949860724234,
+   "draws_with_close_count": 337,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     61156574,
+     146631196,
+     244986832,
+     418858698,
+     912731705
+    ],
+    "nobig": [
+     1798905,
+     4010764,
+     6348879,
+     10037272,
+     21290468
+    ],
+    "live": [
+     143696,
+     218430,
+     276251,
+     326853,
+     465063
+    ],
+    "h1": [
+     716480,
+     1574860,
+     2467708,
+     3731255,
+     6495367
+    ],
+    "h2": [
+     4404440,
+     7015139,
+     10050942,
+     14042182,
+     22876215
+    ],
+    "costs": [
+     7866633,
+     10677851,
+     12812126,
+     15002659,
+     18060488
+    ],
+    "lost": [
+     103,
+     107,
+     109,
+     111,
+     113
+    ],
+    "lshare": [
+     0.42738589211618255,
+     0.43951612903225806,
+     0.44715447154471544,
+     0.4534412955465587,
+     0.46382978723404256
+    ],
+    "ref": [
+     12,
+     16,
+     19,
+     22,
+     26
+    ],
+    "ref_l": [
+     4,
+     7,
+     8,
+     10,
+     13
+    ],
+    "ref_lshare": [
+     0.25,
+     0.375,
+     0.4444444444444444,
+     0.5,
+     0.625
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 98.6,
+    "nobig": 97.6,
+    "live": 81.8,
+    "h1": 85.2,
+    "h2": 99.0,
+    "costs": 98.3
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 98.5,
+    "nobig": 97.9,
+    "live": 81.3,
+    "h1": 87.2,
+    "h2": 99.4,
+    "costs": 98.2
+   },
+   "real_fewer_losers_than_pct": 99.0,
+   "real_lower_loser_share_than_pct": 98.3,
+   "real_fewer_losers_than_pct_close": 99.7,
+   "real_lower_loser_share_than_pct_close": 98.2,
+   "real_refused_loser_share_higher_than_pct": 97.4,
+   "draws_beating_base_pct": 34.7
+  },
+  "fam_side": {
+   "kind": "fam",
+   "version": "side",
+   "draws": 2000,
+   "chance": 0.1421875,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 1488434108,
+    "trades": 239,
+    "lost": 101,
+    "fall": -61.3,
+    "nobig": 28049841,
+    "live": 356601,
+    "h1": 4657603,
+    "h2": 31094188,
+    "costs": 19120885,
+    "ref": 19,
+    "ref_w": 6,
+    "lshare": 0.4225941422594142,
+    "ref_l": 13,
+    "ref_lshare": 0.6842105263157895
+   },
+   "mean_refusals": 22.054,
+   "draws_with_close_count": 726,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     60228313,
+     148823234,
+     282954314,
+     524540467,
+     1199025687
+    ],
+    "nobig": [
+     2742179,
+     5398527,
+     8604516,
+     14361865,
+     30225333
+    ],
+    "live": [
+     157028,
+     231411,
+     294701,
+     369929,
+     547577
+    ],
+    "h1": [
+     753367,
+     1745765,
+     2683778,
+     4229230,
+     7965025
+    ],
+    "h2": [
+     3781743,
+     7121375,
+     10483724,
+     14958578,
+     25778839
+    ],
+    "costs": [
+     7920328,
+     10935903,
+     13324726,
+     15832033,
+     18657930
+    ],
+    "lost": [
+     100,
+     103,
+     105,
+     107,
+     110
+    ],
+    "lshare": [
+     0.4214876033057851,
+     0.4327731092436975,
+     0.4406779661016949,
+     0.4476987447698745,
+     0.4576271186440678
+    ],
+    "ref": [
+     15,
+     19,
+     22,
+     25,
+     30
+    ],
+    "ref_l": [
+     6,
+     9,
+     11,
+     13,
+     16
+    ],
+    "ref_lshare": [
+     0.3333333333333333,
+     0.42105263157894735,
+     0.5,
+     0.56,
+     0.6521739130434783
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 97.0,
+    "nobig": 94.2,
+    "live": 71.5,
+    "h1": 79.1,
+    "h2": 97.5,
+    "costs": 96.6
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 97.4,
+    "nobig": 94.9,
+    "live": 72.7,
+    "h1": 79.6,
+    "h2": 97.9,
+    "costs": 97.0
+   },
+   "real_fewer_losers_than_pct": 85.9,
+   "real_lower_loser_share_than_pct": 93.9,
+   "real_fewer_losers_than_pct_close": 94.5,
+   "real_lower_loser_share_than_pct_close": 95.2,
+   "real_refused_loser_share_higher_than_pct": 97.2,
+   "draws_beating_base_pct": 41.3
+  },
+  "near_side": {
+   "kind": "near",
+   "version": "side",
+   "draws": 1000,
+   "chance": 0.25468750000000007,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 1488434108,
+    "trades": 239,
+    "lost": 101,
+    "fall": -61.3,
+    "nobig": 28049841,
+    "live": 356601,
+    "h1": 4657603,
+    "h2": 31094188,
+    "costs": 19120885,
+    "ref": 19,
+    "ref_w": 6,
+    "lshare": 0.4225941422594142,
+    "ref_l": 13,
+    "ref_lshare": 0.6842105263157895
+   },
+   "mean_refusals": 18.83,
+   "draws_with_close_count": 518,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     106710668,
+     273989131,
+     488080460,
+     848846764,
+     1747926099
+    ],
+    "nobig": [
+     5412662,
+     9381341,
+     14565900,
+     22616563,
+     40405496
+    ],
+    "live": [
+     195449,
+     267082,
+     331966,
+     425497,
+     638320
+    ],
+    "h1": [
+     999061,
+     2488425,
+     3801166,
+     5291363,
+     8676940
+    ],
+    "h2": [
+     5411615,
+     9264464,
+     13177922,
+     19085382,
+     32648198
+    ],
+    "costs": [
+     9611561,
+     13093745,
+     15395835,
+     17402032,
+     19551746
+    ],
+    "lost": [
+     100,
+     103,
+     105,
+     107,
+     110
+    ],
+    "lshare": [
+     0.41700404858299595,
+     0.42738589211618255,
+     0.43333333333333335,
+     0.4403292181069959,
+     0.45041322314049587
+    ],
+    "ref": [
+     13,
+     16,
+     19,
+     21,
+     25
+    ],
+    "ref_l": [
+     6,
+     9,
+     11,
+     12,
+     15
+    ],
+    "ref_lshare": [
+     0.391304347826087,
+     0.5,
+     0.5714285714285714,
+     0.631578947368421,
+     0.7272727272727273
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 92.1,
+    "nobig": 84.7,
+    "live": 58.2,
+    "h1": 65.6,
+    "h2": 94.3,
+    "costs": 92.5
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 92.1,
+    "nobig": 85.7,
+    "live": 57.1,
+    "h1": 66.2,
+    "h2": 93.8,
+    "costs": 92.5
+   },
+   "real_fewer_losers_than_pct": 86.8,
+   "real_lower_loser_share_than_pct": 86.6,
+   "real_fewer_losers_than_pct_close": 89.6,
+   "real_lower_loser_share_than_pct_close": 87.1,
+   "real_refused_loser_share_higher_than_pct": 87.0,
+   "draws_beating_base_pct": 67.2
+  },
+  "rest_side": {
+   "kind": "rest",
+   "version": "side",
+   "draws": 869,
+   "chance": 0.19843750000000002,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 1488434108,
+    "trades": 239,
+    "lost": 101,
+    "fall": -61.3,
+    "nobig": 28049841,
+    "live": 356601,
+    "h1": 4657603,
+    "h2": 31094188,
+    "costs": 19120885,
+    "ref": 19,
+    "ref_w": 6,
+    "lshare": 0.4225941422594142,
+    "ref_l": 13,
+    "ref_lshare": 0.6842105263157895
+   },
+   "mean_refusals": 19.788262370540853,
+   "draws_with_close_count": 325,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     121560337,
+     308398258,
+     545535783,
+     907468764,
+     1615987323
+    ],
+    "nobig": [
+     5534030,
+     9311992,
+     14235862,
+     20839716,
+     36246069
+    ],
+    "live": [
+     193841,
+     247378,
+     303343,
+     390053,
+     572911
+    ],
+    "h1": [
+     991755,
+     2541729,
+     3800087,
+     5250007,
+     8022943
+    ],
+    "h2": [
+     6237742,
+     10614159,
+     14507845,
+     20051292,
+     32648078
+    ],
+    "costs": [
+     9923493,
+     13403899,
+     15878953,
+     17610520,
+     19357704
+    ],
+    "lost": [
+     100,
+     103,
+     105,
+     107,
+     110
+    ],
+    "lshare": [
+     0.4180327868852459,
+     0.4274193548387097,
+     0.4344262295081967,
+     0.4411764705882353,
+     0.45
+    ],
+    "ref": [
+     12,
+     16,
+     20,
+     23,
+     28
+    ],
+    "ref_l": [
+     6,
+     9,
+     11,
+     14,
+     17
+    ],
+    "ref_lshare": [
+     0.4,
+     0.5,
+     0.5806451612903226,
+     0.6363636363636364,
+     0.7307692307692307
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 93.1,
+    "nobig": 89.0,
+    "live": 68.9,
+    "h1": 66.1,
+    "h2": 93.7,
+    "costs": 93.6
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 94.8,
+    "nobig": 92.9,
+    "live": 73.2,
+    "h1": 66.8,
+    "h2": 95.1,
+    "costs": 95.4
+   },
+   "real_fewer_losers_than_pct": 86.0,
+   "real_lower_loser_share_than_pct": 89.0,
+   "real_fewer_losers_than_pct_close": 94.2,
+   "real_lower_loser_share_than_pct_close": 92.6,
+   "real_refused_loser_share_higher_than_pct": 88.1,
+   "draws_beating_base_pct": 70.8
+  },
+  "any_either": {
+   "kind": "any",
+   "version": "either",
+   "draws": 1000,
+   "chance": 0.19843750000000002,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 636047200,
+    "trades": 211,
+    "lost": 86,
+    "fall": -53.2,
+    "nobig": 52644727,
+    "live": 253823,
+    "h1": 4171383,
+    "h2": 14728650,
+    "costs": 15781896,
+    "ref": 53,
+    "ref_w": 24,
+    "lshare": 0.4075829383886256,
+    "ref_l": 29,
+    "ref_lshare": 0.5471698113207547
+   },
+   "mean_refusals": 54.027,
+   "draws_with_close_count": 633,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     18880009,
+     53509958,
+     127598122,
+     287278902,
+     947687035
+    ],
+    "nobig": [
+     1091198,
+     2933015,
+     5874704,
+     11584785,
+     32399935
+    ],
+    "live": [
+     99643,
+     176710,
+     250959,
+     368333,
+     554230
+    ],
+    "h1": [
+     405299,
+     1111157,
+     2049673,
+     3895110,
+     10976809
+    ],
+    "h2": [
+     1517455,
+     3529072,
+     6124811,
+     10186866,
+     21000848
+    ],
+    "costs": [
+     3996018,
+     7851681,
+     10681440,
+     13760443,
+     17975723
+    ],
+    "lost": [
+     90,
+     94,
+     96,
+     99,
+     104
+    ],
+    "lshare": [
+     0.41706161137440756,
+     0.431924882629108,
+     0.4434389140271493,
+     0.4549763033175355,
+     0.4714285714285714
+    ],
+    "ref": [
+     43,
+     49,
+     54,
+     59,
+     65
+    ],
+    "ref_l": [
+     17,
+     21,
+     24,
+     27,
+     32
+    ],
+    "ref_lshare": [
+     0.34615384615384615,
+     0.40350877192982454,
+     0.4489795918367347,
+     0.4897959183673469,
+     0.55
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 89.8,
+    "nobig": 97.4,
+    "live": 50.5,
+    "h1": 76.9,
+    "h2": 87.9,
+    "costs": 86.9
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 88.6,
+    "nobig": 97.2,
+    "live": 47.7,
+    "h1": 75.8,
+    "h2": 86.9,
+    "costs": 85.6
+   },
+   "real_fewer_losers_than_pct": 98.2,
+   "real_lower_loser_share_than_pct": 98.5,
+   "real_fewer_losers_than_pct_close": 98.9,
+   "real_lower_loser_share_than_pct_close": 98.7,
+   "real_refused_loser_share_higher_than_pct": 94.2,
+   "draws_beating_base_pct": 21.5
+  },
+  "fam_either": {
+   "kind": "fam",
+   "version": "either",
+   "draws": 2000,
+   "chance": 0.33906250000000004,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 636047200,
+    "trades": 211,
+    "lost": 86,
+    "fall": -53.2,
+    "nobig": 52644727,
+    "live": 253823,
+    "h1": 4171383,
+    "h2": 14728650,
+    "costs": 15781896,
+    "ref": 53,
+    "ref_w": 24,
+    "lshare": 0.4075829383886256,
+    "ref_l": 29,
+    "ref_lshare": 0.5471698113207547
+   },
+   "mean_refusals": 53.848,
+   "draws_with_close_count": 1381,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     26942866,
+     82264740,
+     180398841,
+     387013015,
+     1145992461
+    ],
+    "nobig": [
+     2289200,
+     5962740,
+     10767277,
+     20500660,
+     52536565
+    ],
+    "live": [
+     145955,
+     228414,
+     314334,
+     440343,
+     709453
+    ],
+    "h1": [
+     589122,
+     1352096,
+     2472751,
+     4506267,
+     10043323
+    ],
+    "h2": [
+     2028901,
+     4188822,
+     7198527,
+     11969104,
+     24202104
+    ],
+    "costs": [
+     5268314,
+     9198200,
+     11845051,
+     14809462,
+     18426427
+    ],
+    "lost": [
+     84,
+     89,
+     92,
+     94,
+     99
+    ],
+    "lshare": [
+     0.4028436018957346,
+     0.4182692307692308,
+     0.4292929292929293,
+     0.4413145539906103,
+     0.45622119815668205
+    ],
+    "ref": [
+     44,
+     49,
+     54,
+     58,
+     65
+    ],
+    "ref_l": [
+     19,
+     23,
+     26,
+     29,
+     33
+    ],
+    "ref_lshare": [
+     0.39215686274509803,
+     0.44642857142857145,
+     0.4888888888888889,
+     0.5217391304347826,
+     0.5740740740740741
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 87.3,
+    "nobig": 95.0,
+    "live": 32.4,
+    "h1": 72.8,
+    "h2": 83.8,
+    "costs": 82.7
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 86.2,
+    "nobig": 95.2,
+    "live": 32.6,
+    "h1": 71.5,
+    "h2": 84.4,
+    "costs": 81.8
+   },
+   "real_fewer_losers_than_pct": 87.2,
+   "real_lower_loser_share_than_pct": 90.3,
+   "real_fewer_losers_than_pct_close": 91.9,
+   "real_lower_loser_share_than_pct_close": 90.9,
+   "real_refused_loser_share_higher_than_pct": 87.8,
+   "draws_beating_base_pct": 29.2
+  },
+  "near_either": {
+   "kind": "near",
+   "version": "either",
+   "draws": 1000,
+   "chance": 0.4515625,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 636047200,
+    "trades": 211,
+    "lost": 86,
+    "fall": -53.2,
+    "nobig": 52644727,
+    "live": 253823,
+    "h1": 4171383,
+    "h2": 14728650,
+    "costs": 15781896,
+    "ref": 53,
+    "ref_w": 24,
+    "lshare": 0.4075829383886256,
+    "ref_l": 29,
+    "ref_lshare": 0.5471698113207547
+   },
+   "mean_refusals": 52.342,
+   "draws_with_close_count": 769,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     37167932,
+     112774830,
+     223814118,
+     485823702,
+     1469320804
+    ],
+    "nobig": [
+     2954680,
+     7220591,
+     13570295,
+     25784172,
+     65370599
+    ],
+    "live": [
+     124385,
+     210620,
+     298422,
+     442686,
+     700275
+    ],
+    "h1": [
+     759780,
+     1713037,
+     3166444,
+     5430281,
+     12628873
+    ],
+    "h2": [
+     2293246,
+     4239597,
+     7077224,
+     12167013,
+     22340602
+    ],
+    "costs": [
+     6682257,
+     10101782,
+     12676667,
+     15403812,
+     18942891
+    ],
+    "lost": [
+     83,
+     87,
+     89,
+     92,
+     96
+    ],
+    "lshare": [
+     0.39436619718309857,
+     0.4084507042253521,
+     0.4186046511627907,
+     0.42857142857142855,
+     0.4429223744292237
+    ],
+    "ref": [
+     43,
+     49,
+     52,
+     56,
+     62
+    ],
+    "ref_l": [
+     19,
+     23,
+     26,
+     28,
+     32
+    ],
+    "ref_lshare": [
+     0.4074074074074074,
+     0.45901639344262296,
+     0.4915254237288136,
+     0.5294117647058824,
+     0.5789473684210527
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 81.0,
+    "nobig": 92.0,
+    "live": 37.7,
+    "h1": 64.1,
+    "h2": 82.6,
+    "costs": 77.8
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 80.5,
+    "nobig": 91.9,
+    "live": 37.8,
+    "h1": 62.8,
+    "h2": 81.8,
+    "costs": 77.0
+   },
+   "real_fewer_losers_than_pct": 76.3,
+   "real_lower_loser_share_than_pct": 75.9,
+   "real_fewer_losers_than_pct_close": 78.0,
+   "real_lower_loser_share_than_pct_close": 76.2,
+   "real_refused_loser_share_higher_than_pct": 83.2,
+   "draws_beating_base_pct": 36.7
+  },
+  "rest_either": {
+   "kind": "rest",
+   "version": "either",
+   "draws": 1558,
+   "chance": 0.3109375,
+   "base": {
+    "end": 339132844,
+    "trades": 257,
+    "lost": 115,
+    "fall": -66.5,
+    "nobig": 6162329,
+    "live": 283326,
+    "h1": 2588253,
+    "h2": 12813991,
+    "costs": 14299346,
+    "ref": 0,
+    "ref_w": 0
+   },
+   "real": {
+    "end": 636047200,
+    "trades": 211,
+    "lost": 86,
+    "fall": -53.2,
+    "nobig": 52644727,
+    "live": 253823,
+    "h1": 4171383,
+    "h2": 14728650,
+    "costs": 15781896,
+    "ref": 53,
+    "ref_w": 24,
+    "lshare": 0.4075829383886256,
+    "ref_l": 29,
+    "ref_lshare": 0.5471698113207547
+   },
+   "mean_refusals": 50.02053915275995,
+   "draws_with_close_count": 960,
+   "placebo_5_25_50_75_95": {
+    "end": [
+     59257076,
+     155210218,
+     321963631,
+     637885636,
+     1600843858
+    ],
+    "nobig": [
+     3964403,
+     9169678,
+     16169986,
+     27870828,
+     62333793
+    ],
+    "live": [
+     146956,
+     216824,
+     284372,
+     368496,
+     536007
+    ],
+    "h1": [
+     872057,
+     1866090,
+     3059760,
+     5201244,
+     10670592
+    ],
+    "h2": [
+     3487771,
+     6421507,
+     9869403,
+     15958574,
+     27934953
+    ],
+    "costs": [
+     7990175,
+     10895429,
+     13441143,
+     16123872,
+     19195065
+    ],
+    "lost": [
+     84,
+     88,
+     90,
+     93,
+     97
+    ],
+    "lshare": [
+     0.39436619718309857,
+     0.40669856459330145,
+     0.4166666666666667,
+     0.4260089686098655,
+     0.4392523364485981
+    ],
+    "ref": [
+     39,
+     45,
+     50,
+     55,
+     61
+    ],
+    "ref_l": [
+     19,
+     24,
+     27,
+     30,
+     35
+    ],
+    "ref_lshare": [
+     0.4444444444444444,
+     0.5,
+     0.5348837209302325,
+     0.5689655172413793,
+     0.6226415094339622
+    ]
+   },
+   "real_beats_pct_of_draws": {
+    "end": 74.9,
+    "nobig": 93.3,
+    "live": 38.3,
+    "h1": 64.3,
+    "h2": 71.2,
+    "costs": 71.4
+   },
+   "real_beats_pct_of_draws_close_count": {
+    "end": 74.4,
+    "nobig": 93.1,
+    "live": 36.5,
+    "h1": 64.5,
+    "h2": 70.0,
+    "costs": 71.5
+   },
+   "real_fewer_losers_than_pct": 83.1,
+   "real_lower_loser_share_than_pct": 73.4,
+   "real_fewer_losers_than_pct_close": 81.9,
+   "real_lower_loser_share_than_pct_close": 70.2,
+   "real_refused_loser_share_higher_than_pct": 59.6,
+   "draws_beating_base_pct": 47.9
+  }
+ },
+ "neighbours": [
+  {
+   "name": "today's four",
+   "lost": 115,
+   "trades": 257,
+   "end_rs": 339132844,
+   "fall": -66.5,
+   "live": 283326,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big_days": 6162329,
+   "real_costs": 14299346,
+   "real_costs_live": 140162,
+   "refused": 0,
+   "refused_losers": 0,
+   "refused_winners": 0
+  },
+  {
+   "name": "rest 15 min, side that lost",
+   "lost": 112,
+   "trades": 252,
+   "end_rs": 562908203,
+   "fall": -60.9,
+   "live": 250254,
+   "first18": 3868977,
+   "last18": 14186527,
+   "no_big_days": 10591735,
+   "real_costs": 16369621,
+   "real_costs_live": 124719,
+   "refused": 7,
+   "refused_losers": 4,
+   "refused_winners": 3
+  },
+  {
+   "name": "rest 30 min, side that lost",
+   "lost": 107,
+   "trades": 245,
+   "end_rs": 710878830,
+   "fall": -60.9,
+   "live": 218771,
+   "first18": 3914325,
+   "last18": 17720454,
+   "no_big_days": 13493494,
+   "real_costs": 16773830,
+   "real_costs_live": 120665,
+   "refused": 13,
+   "refused_losers": 8,
+   "refused_winners": 5
+  },
+  {
+   "name": "rest 45 min, side that lost",
+   "lost": 104,
+   "trades": 240,
+   "end_rs": 738800889,
+   "fall": -61.3,
+   "live": 213448,
+   "first18": 4302924,
+   "last18": 16754131,
+   "no_big_days": 14101979,
+   "real_costs": 17026371,
+   "real_costs_live": 116977,
+   "refused": 16,
+   "refused_losers": 9,
+   "refused_winners": 7
+  },
+  {
+   "name": "rest 50 min, side that lost",
+   "lost": 103,
+   "trades": 239,
+   "end_rs": 876073449,
+   "fall": -61.3,
+   "live": 213448,
+   "first18": 5102869,
+   "last18": 16754131,
+   "no_big_days": 16597611,
+   "real_costs": 17491909,
+   "real_costs_live": 116977,
+   "refused": 17,
+   "refused_losers": 10,
+   "refused_winners": 7
+  },
+  {
+   "name": "rest 55 min, side that lost",
+   "lost": 102,
+   "trades": 240,
+   "end_rs": 1335266026,
+   "fall": -61.3,
+   "live": 356601,
+   "first18": 4657603,
+   "last18": 27974087,
+   "no_big_days": 25103596,
+   "real_costs": 18840874,
+   "real_costs_live": 194353,
+   "refused": 18,
+   "refused_losers": 12,
+   "refused_winners": 6
+  },
+  {
+   "name": "rest 60 min, side that lost",
+   "lost": 101,
+   "trades": 239,
+   "end_rs": 1488434108,
+   "fall": -61.3,
+   "live": 356601,
+   "first18": 4657603,
+   "last18": 31094188,
+   "no_big_days": 28049841,
+   "real_costs": 19120885,
+   "real_costs_live": 194353,
+   "refused": 19,
+   "refused_losers": 13,
+   "refused_winners": 6
+  },
+  {
+   "name": "rest 65 min, side that lost",
+   "lost": 99,
+   "trades": 235,
+   "end_rs": 972125851,
+   "fall": -60.5,
+   "live": 363855,
+   "first18": 3572967,
+   "last18": 26477004,
+   "no_big_days": 24428441,
+   "real_costs": 17564131,
+   "real_costs_live": 200649,
+   "refused": 23,
+   "refused_losers": 15,
+   "refused_winners": 8
+  },
+  {
+   "name": "rest 70 min, side that lost",
+   "lost": 99,
+   "trades": 235,
+   "end_rs": 979064794,
+   "fall": -60.5,
+   "live": 364072,
+   "first18": 3572967,
+   "last18": 26657519,
+   "no_big_days": 24594448,
+   "real_costs": 17582916,
+   "real_costs_live": 202249,
+   "refused": 24,
+   "refused_losers": 15,
+   "refused_winners": 9
+  },
+  {
+   "name": "rest 75 min, side that lost",
+   "lost": 97,
+   "trades": 235,
+   "end_rs": 1318679906,
+   "fall": -60.5,
+   "live": 364072,
+   "first18": 3930532,
+   "last18": 32666194,
+   "no_big_days": 33353900,
+   "real_costs": 18652444,
+   "real_costs_live": 202249,
+   "refused": 25,
+   "refused_losers": 16,
+   "refused_winners": 9
+  },
+  {
+   "name": "rest 90 min, side that lost",
+   "lost": 95,
+   "trades": 227,
+   "end_rs": 351343907,
+   "fall": -60.5,
+   "live": 156986,
+   "first18": 3282866,
+   "last18": 10412023,
+   "no_big_days": 14163245,
+   "real_costs": 13081567,
+   "real_costs_live": 92093,
+   "refused": 32,
+   "refused_losers": 17,
+   "refused_winners": 15
+  },
+  {
+   "name": "rest 120 min, side that lost",
+   "lost": 92,
+   "trades": 219,
+   "end_rs": 448361820,
+   "fall": -61.0,
+   "live": 123335,
+   "first18": 5543686,
+   "last18": 7842407,
+   "no_big_days": 24181277,
+   "real_costs": 14721448,
+   "real_costs_live": 75011,
+   "refused": 46,
+   "refused_losers": 24,
+   "refused_winners": 22
+  },
+  {
+   "name": "rest 180 min, side that lost",
+   "lost": 86,
+   "trades": 209,
+   "end_rs": 403546002,
+   "fall": -55.1,
+   "live": 150469,
+   "first18": 5198930,
+   "last18": 7556202,
+   "no_big_days": 29711165,
+   "real_costs": 14454974,
+   "real_costs_live": 89847,
+   "refused": 55,
+   "refused_losers": 29,
+   "refused_winners": 26
+  },
+  {
+   "name": "rest 400 min, side that lost",
+   "lost": 81,
+   "trades": 195,
+   "end_rs": 120191357,
+   "fall": -53.2,
+   "live": 185930,
+   "first18": 2222751,
+   "last18": 5203907,
+   "no_big_days": 14001301,
+   "real_costs": 10110014,
+   "real_costs_live": 115318,
+   "refused": 62,
+   "refused_losers": 30,
+   "refused_winners": 32
+  },
+  {
+   "name": "rest 15 min, either side",
+   "lost": 101,
+   "trades": 239,
+   "end_rs": 2070664763,
+   "fall": -57.0,
+   "live": 302478,
+   "first18": 10153484,
+   "last18": 19675940,
+   "no_big_days": 46402695,
+   "real_costs": 20319285,
+   "real_costs_live": 166940,
+   "refused": 19,
+   "refused_losers": 10,
+   "refused_winners": 9
+  },
+  {
+   "name": "rest 30 min, either side",
+   "lost": 93,
+   "trades": 230,
+   "end_rs": 2105424517,
+   "fall": -62.9,
+   "live": 155877,
+   "first18": 15216734,
+   "last18": 13341537,
+   "no_big_days": 46831711,
+   "real_costs": 20062085,
+   "real_costs_live": 93566,
+   "refused": 33,
+   "refused_losers": 19,
+   "refused_winners": 14
+  },
+  {
+   "name": "rest 45 min, either side",
+   "lost": 90,
+   "trades": 215,
+   "end_rs": 423849735,
+   "fall": -53.5,
+   "live": 225499,
+   "first18": 3730758,
+   "last18": 10998280,
+   "no_big_days": 35011062,
+   "real_costs": 14199402,
+   "real_costs_live": 130215,
+   "refused": 46,
+   "refused_losers": 25,
+   "refused_winners": 21
+  },
+  {
+   "name": "rest 50 min, either side",
+   "lost": 88,
+   "trades": 212,
+   "end_rs": 446690619,
+   "fall": -53.2,
+   "live": 219304,
+   "first18": 4862297,
+   "last18": 8852861,
+   "no_big_days": 36854830,
+   "real_costs": 15084683,
+   "real_costs_live": 127243,
+   "refused": 49,
+   "refused_losers": 26,
+   "refused_winners": 23
+  },
+  {
+   "name": "rest 55 min, either side",
+   "lost": 87,
+   "trades": 208,
+   "end_rs": 484347721,
+   "fall": -53.2,
+   "live": 253823,
+   "first18": 4515831,
+   "last18": 10377790,
+   "no_big_days": 40089129,
+   "real_costs": 15269780,
+   "real_costs_live": 151534,
+   "refused": 52,
+   "refused_losers": 27,
+   "refused_winners": 25
+  },
+  {
+   "name": "rest 60 min, either side",
+   "lost": 86,
+   "trades": 211,
+   "end_rs": 636047200,
+   "fall": -53.2,
+   "live": 253823,
+   "first18": 4171383,
+   "last18": 14728650,
+   "no_big_days": 52644727,
+   "real_costs": 15781896,
+   "real_costs_live": 151534,
+   "refused": 53,
+   "refused_losers": 29,
+   "refused_winners": 24
+  },
+  {
+   "name": "rest 65 min, either side",
+   "lost": 86,
+   "trades": 204,
+   "end_rs": 356535883,
+   "fall": -53.2,
+   "live": 238346,
+   "first18": 3519114,
+   "last18": 9897980,
+   "no_big_days": 34739310,
+   "real_costs": 14009106,
+   "real_costs_live": 143913,
+   "refused": 59,
+   "refused_losers": 29,
+   "refused_winners": 30
+  },
+  {
+   "name": "rest 70 min, either side",
+   "lost": 84,
+   "trades": 200,
+   "end_rs": 379544265,
+   "fall": -53.2,
+   "live": 303561,
+   "first18": 2973319,
+   "last18": 12475181,
+   "no_big_days": 36753124,
+   "real_costs": 14140640,
+   "real_costs_live": 186810,
+   "refused": 61,
+   "refused_losers": 29,
+   "refused_winners": 32
+  },
+  {
+   "name": "rest 75 min, either side",
+   "lost": 84,
+   "trades": 200,
+   "end_rs": 379544265,
+   "fall": -53.2,
+   "live": 303561,
+   "first18": 2973319,
+   "last18": 12475181,
+   "no_big_days": 36753124,
+   "real_costs": 14140640,
+   "real_costs_live": 186810,
+   "refused": 61,
+   "refused_losers": 29,
+   "refused_winners": 32
+  },
+  {
+   "name": "rest 90 min, either side",
+   "lost": 84,
+   "trades": 195,
+   "end_rs": 127940337,
+   "fall": -64.1,
+   "live": 274909,
+   "first18": 1109795,
+   "last18": 11290319,
+   "no_big_days": 12507733,
+   "real_costs": 10340458,
+   "real_costs_live": 171760,
+   "refused": 63,
+   "refused_losers": 29,
+   "refused_winners": 34
+  },
+  {
+   "name": "rest 120 min, either side",
+   "lost": 77,
+   "trades": 180,
+   "end_rs": 46708678,
+   "fall": -69.0,
+   "live": 268864,
+   "first18": 1051782,
+   "last18": 4310362,
+   "no_big_days": 10576687,
+   "real_costs": 7582925,
+   "real_costs_live": 174334,
+   "refused": 77,
+   "refused_losers": 36,
+   "refused_winners": 41
+  },
+  {
+   "name": "rest 180 min, either side",
+   "lost": 74,
+   "trades": 176,
+   "end_rs": 95991608,
+   "fall": -54.7,
+   "live": 209304,
+   "first18": 1842306,
+   "last18": 4999934,
+   "no_big_days": 23523037,
+   "real_costs": 9789264,
+   "real_costs_live": 136048,
+   "refused": 82,
+   "refused_losers": 42,
+   "refused_winners": 40
+  },
+  {
+   "name": "rest 400 min, either side",
+   "lost": 67,
+   "trades": 161,
+   "end_rs": 29638481,
+   "fall": -56.5,
+   "live": 312430,
+   "first18": 675338,
+   "last18": 4202582,
+   "no_big_days": 10595476,
+   "real_costs": 6720182,
+   "real_costs_live": 211268,
+   "refused": 102,
+   "refused_losers": 52,
+   "refused_winners": 50
+  }
+ ],
+ "contrasts": [
+  {
+   "name": "60 min after a LOSS, same side",
+   "lost": 101,
+   "trades": 239,
+   "end_rs": 1488434108,
+   "fall": -61.3,
+   "live": 356601,
+   "first18": 4657603,
+   "last18": 31094188,
+   "no_big_days": 28049841,
+   "real_costs": 19120885,
+   "real_costs_live": 194353,
+   "refused": 19,
+   "refused_losers": 13,
+   "refused_winners": 6
+  },
+  {
+   "name": "60 min after a WIN, same side",
+   "lost": 90,
+   "trades": 213,
+   "end_rs": 395422911,
+   "fall": -53.5,
+   "live": 418259,
+   "first18": 5471490,
+   "last18": 7010586,
+   "no_big_days": 22395452,
+   "real_costs": 14595430,
+   "real_costs_live": 259180,
+   "refused": 62,
+   "refused_losers": 31,
+   "refused_winners": 31
+  },
+  {
+   "name": "60 min after a ANY, same side",
+   "lost": 83,
+   "trades": 204,
+   "end_rs": 444761717,
+   "fall": -53.5,
+   "live": 686680,
+   "first18": 4783225,
+   "last18": 8981204,
+   "no_big_days": 25123294,
+   "real_costs": 14450109,
+   "real_costs_live": 422036,
+   "refused": 77,
+   "refused_losers": 42,
+   "refused_winners": 35
+  },
+  {
+   "name": "60 min after a LOSS, either side",
+   "lost": 86,
+   "trades": 211,
+   "end_rs": 636047200,
+   "fall": -53.2,
+   "live": 253823,
+   "first18": 4171383,
+   "last18": 14728650,
+   "no_big_days": 52644727,
+   "real_costs": 15781896,
+   "real_costs_live": 151534,
+   "refused": 53,
+   "refused_losers": 29,
+   "refused_winners": 24
+  },
+  {
+   "name": "60 min after a WIN, either side",
+   "lost": 82,
+   "trades": 198,
+   "end_rs": 76021880,
+   "fall": -61.3,
+   "live": 327191,
+   "first18": 1060239,
+   "last18": 6936424,
+   "no_big_days": 6876023,
+   "real_costs": 8843557,
+   "real_costs_live": 206695,
+   "refused": 81,
+   "refused_losers": 42,
+   "refused_winners": 39
+  },
+  {
+   "name": "60 min after a ANY, either side",
+   "lost": 66,
+   "trades": 171,
+   "end_rs": 115770891,
+   "fall": -62.4,
+   "live": 428825,
+   "first18": 2493131,
+   "last18": 4481205,
+   "no_big_days": 12461583,
+   "real_costs": 10516697,
+   "real_costs_live": 301192,
+   "refused": 106,
+   "refused_losers": 51,
+   "refused_winners": 55
+  }
+ ],
+ "one_family": [
+  {
+   "name": "only Leader",
+   "lost": 106,
+   "trades": 249,
+   "end_rs": 1141008418,
+   "fall": -62.1,
+   "live": 443896,
+   "first18": 3544397,
+   "last18": 31317372,
+   "no_big_days": 21805109,
+   "real_costs": 18383506,
+   "real_costs_live": 239467,
+   "refused": 7,
+   "refused_losers": 7,
+   "refused_winners": 0
+  },
+  {
+   "name": "only noise_brk",
+   "lost": 110,
+   "trades": 247,
+   "end_rs": 442386319,
+   "fall": -64.2,
+   "live": 218554,
+   "first18": 3401032,
+   "last18": 12677146,
+   "no_big_days": 8347412,
+   "real_costs": 15351005,
+   "real_costs_live": 114659,
+   "refused": 12,
+   "refused_losers": 6,
+   "refused_winners": 6
+  },
+  {
+   "name": "only Pullback",
+   "lost": 115,
+   "trades": 257,
+   "end_rs": 339132844,
+   "fall": -66.5,
+   "live": 283326,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big_days": 6162329,
+   "real_costs": 14299346,
+   "real_costs_live": 140162,
+   "refused": 0,
+   "refused_losers": 0,
+   "refused_winners": 0
+  },
+  {
+   "name": "only Opening range",
+   "lost": 115,
+   "trades": 257,
+   "end_rs": 339132844,
+   "fall": -66.5,
+   "live": 283326,
+   "first18": 2588253,
+   "last18": 12813991,
+   "no_big_days": 6162329,
+   "real_costs": 14299346,
+   "real_costs_live": 140162,
+   "refused": 0,
+   "refused_losers": 0,
+   "refused_winners": 0
+  }
+ ],
+ "raw_paper_trades": "see raw.json",
+ "files": [
+  "audit1.py/json",
+  "placebo.py + placebo_<kind>_<side|either>.json",
+  "loo.py/json",
+  "raw.py/json",
+  "final.py/json",
+  "a10_*.json (R.save)"
+ ],
+ "house_rules_broken": [
+  "one read-only `git diff --stat apex/` early on (no change made)",
+  "the first placebo run went past 2 minutes (about 3) and was moved to the background by the shell; it finished by itself; later runs were capped at 115 s"
+ ]
+}

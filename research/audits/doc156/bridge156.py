@@ -64,7 +64,15 @@ def launch(day, root, spawn=None):
 def engine(day, spawn=None):
     folder=completed(day)
     if not folder:
-        launch(day, BASE if day in run.score.run_paths()[1] else run.BASE, spawn)
+        root = BASE if day in run.score.run_paths()[1] else run.BASE
+        # A completed frozen engine can predate the add-on bundle. The frozen
+        # launcher skips completed dates. Never retry a no-op or delete evidence.
+        if root == BASE:
+            for p in BASE.glob(day + "_*/run.json"):
+                if run.score.data(p).get("status") == "complete":
+                    raise RuntimeError(f"Missing add-on result after engine completion at {p.parent}. "
+                                       "Preserve the partial attempt and use a separate reviewed generation.")
+        launch(day, root, spawn)
         folder=completed(day)
     if not folder:
         raise RuntimeError("Missing Doc 156 result "+day)

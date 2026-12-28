@@ -1,0 +1,235 @@
+{
+  "settings": {
+    "boost": false,
+    "fixed": false,
+    "reverse": false,
+    "baseline": true,
+    "copies": 3600,
+    "pause": 1.0,
+    "load": 0
+  },
+  "results": {
+    "before": {
+      "all": {
+        "n": 3600,
+        "ms": [
+          0.0992,
+          0.23014,
+          0.591937,
+          1.032195,
+          18.3303
+        ],
+        "prep_us": [
+          72.5,
+          443.31,
+          18278.0
+        ],
+        "publish_us": [
+          22.4,
+          140.12,
+          466.9
+        ],
+        "cycles": [
+          226288.0,
+          1193709.0
+        ],
+        "peak": {
+          "frame": 2218,
+          "greek": 1,
+          "forecast": 0,
+          "total_ns": 18330300,
+          "prep_ns": 18278000,
+          "publish_ns": 43300,
+          "other_ns": 9000,
+          "cycles": 539222,
+          "switches": 2,
+          "bitmap": 2147483648,
+          "cpu_from": 7,
+          "cpu_to": 2,
+          "gc": 0,
+          "first": 0
+        },
+        "over1": 5,
+        "over3": 2,
+        "over3817": 2,
+        "gc": 1
+      },
+      "ordinary": {
+        "n": 2160,
+        "ms": [
+          0.0904,
+          0.178285,
+          0.480115,
+          0.753987,
+          16.0444
+        ],
+        "prep_us": [
+          64.3,
+          306.83,
+          16006.3
+        ],
+        "publish_us": [
+          22.0,
+          145.61,
+          291.4
+        ],
+        "cycles": [
+          208414.0,
+          1042349.0
+        ],
+        "peak": {
+          "frame": 2468,
+          "greek": 0,
+          "forecast": 0,
+          "total_ns": 16044400,
+          "prep_ns": 16006300,
+          "publish_ns": 34500,
+          "other_ns": 3600,
+          "cycles": 292395,
+          "switches": 3,
+          "bitmap": 2147483648,
+          "cpu_from": 7,
+          "cpu_to": 0,
+          "gc": 0,
+          "first": 0
+        },
+        "over1": 2,
+        "over3": 1,
+        "over3817": 1,
+        "gc": 0
+      },
+      "forecast": {
+        "n": 240,
+        "ms": [
+          0.122,
+          0.248055,
+          0.686065,
+          0.947772,
+          0.9564
+        ],
+        "prep_us": [
+          96.2,
+          532.97,
+          874.2
+        ],
+        "publish_us": [
+          22.1,
+          126.69,
+          207.1
+        ],
+        "cycles": [
+          274136.0,
+          1544240.0
+        ],
+        "peak": {
+          "frame": 3171,
+          "greek": 0,
+          "forecast": 1,
+          "total_ns": 956400,
+          "prep_ns": 874200,
+          "publish_ns": 64400,
+          "other_ns": 17800,
+          "cycles": 1893901,
+          "switches": 3,
+          "bitmap": 3221225472,
+          "cpu_from": 14,
+          "cpu_to": 0,
+          "gc": 0,
+          "first": 0
+        },
+        "over1": 0,
+        "over3": 0,
+        "over3817": 0,
+        "gc": 0
+      },
+      "greeks": {
+        "n": 1080,
+        "ms": [
+          0.1314,
+          0.26134,
+          0.777848,
+          1.071351,
+          18.3303
+        ],
+        "prep_us": [
+          103.9,
+          628.79,
+          18278.0
+        ],
+        "publish_us": [
+          23.6,
+          138.83,
+          466.9
+        ],
+        "cycles": [
+          292444.0,
+          1598311.0
+        ],
+        "peak": {
+          "frame": 2218,
+          "greek": 1,
+          "forecast": 0,
+          "total_ns": 18330300,
+          "prep_ns": 18278000,
+          "publish_ns": 43300,
+          "other_ns": 9000,
+          "cycles": 539222,
+          "switches": 2,
+          "bitmap": 2147483648,
+          "cpu_from": 7,
+          "cpu_to": 2,
+          "gc": 0,
+          "first": 0
+        },
+        "over1": 3,
+        "over3": 1,
+        "over3817": 1,
+        "gc": 0
+      },
+      "both": {
+        "n": 119,
+        "ms": [
+          0.1591,
+          0.38057,
+          0.840674,
+          0.891268,
+          0.892
+        ],
+        "prep_us": [
+          130.7,
+          723.17,
+          760.6
+        ],
+        "publish_us": [
+          24.2,
+          115.12,
+          121.2
+        ],
+        "cycles": [
+          347926.0,
+          1851783.0
+        ],
+        "peak": {
+          "frame": 3151,
+          "greek": 1,
+          "forecast": 1,
+          "total_ns": 892000,
+          "prep_ns": 758200,
+          "publish_ns": 116400,
+          "other_ns": 17400,
+          "cycles": 1964041,
+          "switches": 0,
+          "bitmap": 0,
+          "cpu_from": 10,
+          "cpu_to": 10,
+          "gc": 0,
+          "first": 0
+        },
+        "over1": 0,
+        "over3": 0,
+        "over3817": 0,
+        "gc": 0
+      }
+    }
+  }
+}

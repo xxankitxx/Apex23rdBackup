@@ -1,0 +1,60 @@
+-- expiry
+apex_edge  A-2  n    24 days   7 base +1.91 new +4.26 chg +2.34 (-4.03 +6.77) lost 14->12 odd -0.81 even +5.49 rec +2.58
+apex_edge  A-1  n    24 days   7 base +1.91 new +4.60 chg +2.69 (+0.13 +5.13) lost 14->13 odd +0.51 even +4.86 rec +2.58
+apex_edge  Ax   n    24 days   7 base +1.91 new +2.35 chg +0.44 (-0.00 +1.15) lost 14->14 odd +0.51 even +0.37 rec +2.58
+apex_edge  A1   n    24 days   7 base +1.91 new -0.60 chg -2.52 (-4.74 -0.05) lost 14->16 odd -0.18 even -4.86 rec +2.58
+apex_edge  A2   n    24 days   7 base +1.91 new +0.92 chg -1.00 (-4.69 +5.09) lost 14->14 odd +3.81 even -5.80 rec +2.58
+apex_edge  G-1  n    24 days   7 base +1.36 new +2.25 chg +0.89 (+0.50 +1.51) lost 11->10 odd +1.13 even +0.64 rec +2.58
+apex_edge  Gx   n    24 days   7 base +1.36 new +1.92 chg +0.55 (-0.07 +1.47) lost 11->10 odd +1.13 even -0.03 rec +2.58
+apex_edge  G1   n    24 days   7 base +1.36 new +0.68 chg -0.68 (-1.21 -0.20) lost 11->12 odd -0.63 even -0.74 rec +2.58
+-- other
+apex_edge  A-1  n    75 days  27 base +2.62 new +3.18 chg +0.56 (-0.12 +1.59) lost 34->33 odd +0.39 even +0.68 rec +2.81
+apex_edge  A1   n    75 days  27 base +2.62 new +1.66 chg -0.96 (-2.25 +0.17) lost 34->36 odd -1.54 even -0.57 rec +2.81
+-- expiry
+pullback   A-2  n  1202 days   9 base +0.65 new +1.01 chg +0.37 (-0.77 +1.81) lost 750->742 odd +1.28 even -1.49 rec +0.97
+pullback   A-1  n  1202 days   9 base +0.65 new +0.70 chg +0.06 (-0.47 +0.69) lost 750->753 odd +0.36 even -0.56 rec +0.97
+pullback   Ax   n  1202 days   9 base +0.65 new +0.68 chg +0.04 (-0.27 +0.43) lost 750->754 odd +0.20 even -0.31 rec +0.97
+pullback   A1   n  1202 days   9 base +0.65 new +0.87 chg +0.22 (-0.44 +0.74) lost 750->736 odd +0.54 even -0.42 rec +0.97
+pullback   A2   n  1202 days   9 base +0.65 new +1.01 chg +0.36 (-0.75 +1.51) lost 750->712 odd +0.67 even -0.26 rec +0.97
+pullback   G-1  n  1202 days   9 base +0.31 new +0.52 chg +0.22 (-0.00 +0.62) lost 610->608 odd +0.41 even -0.17 rec +0.97
+pullback   Gx   n  1202 days   9 base +0.31 new +0.46 chg +0.16 (-0.03 +0.46) lost 610->611 odd +0.28 even -0.10 rec +0.97
+pullback   G1   n  1201 days   9 base +0.31 new +0.14 chg -0.18 (-0.48 +0.12) lost 609->611 odd -0.12 even -0.29 rec +0.98
+-- other
+pullback   A-1  n  2080 days  35 base +0.05 new +0.13 chg +0.08 (-0.09 +0.29) lost 1214->1219 odd +0.00 even +0.13 rec -0.17
+pullback   A1   n  2080 days  35 base +0.05 new -0.16 chg -0.21 (-0.44 -0.00) lost 1214->1208 odd -0.24 even -0.19 rec -0.17
+-- expiry
+breakout   A-2  n  1037 days   9 base +0.68 new +1.00 chg +0.32 (-0.35 +1.01) lost 649->643 odd +0.38 even +0.17 rec +0.26
+breakout   A-1  n  1037 days   9 base +0.68 new +1.11 chg +0.43 (-0.25 +1.05) lost 649->645 odd +0.41 even +0.49 rec +0.26
+breakout   Ax   n  1037 days   9 base +0.68 new +1.00 chg +0.32 (-0.20 +0.87) lost 649->648 odd +0.23 even +0.53 rec +0.26
+breakout   A1   n  1037 days   9 base +0.68 new +0.95 chg +0.27 (-0.46 +0.81) lost 649->634 odd +0.03 even +0.86 rec +0.26
+breakout   A2   n  1037 days   9 base +0.68 new +1.33 chg +0.65 (-0.30 +1.50) lost 649->603 odd +0.62 even +0.71 rec +0.26
+breakout   G-1  n  1037 days   9 base +0.17 new +0.77 chg +0.60 (+0.14 +1.08) lost 534->518 odd +0.49 even +0.88 rec +0.26
+breakout   Gx   n  1037 days   9 base +0.17 new +0.62 chg +0.45 (+0.13 +0.82) lost 534->520 odd +0.42 even +0.55 rec +0.26
+breakout   G1   n  1036 days   9 base +0.18 new +0.36 chg +0.18 (-0.19 +0.53) lost 533->516 odd +0.15 even +0.27 rec +0.27
+-- other
+breakout   A-1  n  3174 days  35 base -0.52 new -0.58 chg -0.06 (-0.24 +0.09) lost 1937->1953 odd -0.00 even -0.10 rec -0.61
+breakout   A1   n  3174 days  35 base -0.52 new -0.51 chg +0.01 (-0.18 +0.19) lost 1937->1914 odd -0.00 even +0.02 rec -0.61
+-- expiry
+council    A-2  n   723 days   8 base +1.26 new +1.09 chg -0.17 (-0.85 +0.72) lost 444->459 odd -0.58 even +0.99 rec +3.65
+council    A-1  n   723 days   8 base +1.26 new +1.27 chg +0.01 (-1.21 +1.33) lost 444->453 odd -0.65 even +1.87 rec +3.65
+council    Ax   n   723 days   8 base +1.26 new +1.18 chg -0.08 (-1.24 +1.06) lost 444->447 odd -0.61 even +1.39 rec +3.65
+council    A1   n   723 days   8 base +1.26 new +1.22 chg -0.04 (-1.17 +1.17) lost 444->439 odd +0.14 even -0.54 rec +3.65
+council    A2   n   723 days   8 base +1.26 new +1.06 chg -0.20 (-2.25 +1.93) lost 444->430 odd +0.84 even -3.11 rec +3.65
+council    G-1  n   723 days   8 base +1.56 new +0.96 chg -0.60 (-1.64 +0.38) lost 344->370 odd -1.00 even +0.50 rec +3.65
+council    Gx   n   723 days   8 base +1.56 new +1.34 chg -0.22 (-0.94 +0.50) lost 344->355 odd -0.37 even +0.19 rec +3.65
+council    G1   n   723 days   8 base +1.56 new +1.31 chg -0.25 (-1.01 +0.54) lost 344->339 odd -0.49 even +0.41 rec +3.65
+-- other
+council    A-1  n   888 days  30 base +0.73 new +0.72 chg -0.01 (-0.23 +0.32) lost 506->511 odd -0.11 even +0.07 rec +0.50
+council    A1   n   888 days  30 base +0.73 new +0.64 chg -0.09 (-0.46 +0.31) lost 506->502 odd -0.09 even -0.08 rec +0.50
+-- expiry
+random     A-2  n    39 days   9 base -2.18 new -3.85 chg -1.67 (-5.36 +2.66) lost 28->30 odd -1.77 even -1.29 rec -1.46
+random     A-1  n    39 days   9 base -2.18 new -2.40 chg -0.22 (-4.12 +3.61) lost 28->28 odd +0.06 even -1.29 rec -1.46
+random     Ax   n    39 days   9 base -2.18 new -2.29 chg -0.11 (-3.98 +3.61) lost 28->28 odd +0.02 even -0.61 rec -1.46
+random     A1   n    39 days   9 base -2.18 new -1.31 chg +0.87 (-0.94 +2.99) lost 28->26 odd +0.42 even +2.59 rec -1.46
+random     A2   n    39 days   9 base -2.18 new -1.34 chg +0.84 (-1.92 +3.39) lost 28->25 odd +1.54 even -1.87 rec -1.46
+random     G-1  n    39 days   9 base -2.50 new -2.65 chg -0.16 (-2.13 +1.63) lost 26->25 odd +0.43 even -2.45 rec -1.46
+random     Gx   n    39 days   9 base -2.50 new -2.85 chg -0.35 (-2.19 +1.10) lost 26->26 odd +0.10 even -2.11 rec -1.46
+random     G1   n    39 days   9 base -2.50 new -1.64 chg +0.85 (-0.65 +2.61) lost 26->23 odd +0.81 even +1.02 rec -1.46
+-- other
+random     A-1  n   191 days  36 base -0.99 new -0.85 chg +0.15 (-0.54 +0.80) lost 121->122 odd +0.87 even -0.42 rec -1.39
+random     A1   n   191 days  36 base -0.99 new -1.02 chg -0.03 (-0.34 +0.32) lost 121->117 odd -0.08 even +0.02 rec -1.39

@@ -71,7 +71,7 @@ class History:
         r = self._ring(key, len(row))
         a, i = r[0], r[1]
         a[i] = row
-        a[i + self.L] = row
+        a[i + self.L] = a[i]
         r[1] = (i + 1) % self.L
         r[2] = min(r[2] + 1, self.L)
 
@@ -278,18 +278,19 @@ class Board:
             k = int(round(k))
             b, a, ltp = _f(o.get("bid")), _f(o.get("ask")), _f(o.get("ltp"))
             mid = (b + a) / 2 if (b > 0 and a > 0 and a >= b) else ltp
-            r = {"strike": k, "rr": o["rr"], "ltp": ltp, "bid": b, "ask": a, "mid": mid,
-                 "tbq": _f(o.get("tbq")), "tsq": _f(o.get("tsq")), "ttq": _f(o.get("ttq")), "oi": _f(o.get("oi")),
-                 "iv": _f(o.get("iv")), "delta": _f(o.get("delta")), "gamma": _f(o.get("gamma")),
-                 "theta": _f(o.get("theta")), "vega": _f(o.get("vega")), "age": _f(o.get("age"))}
+            # Convert each field once. History keeps NaNs while the card sees None.
+            tbq, tsq, ttq, oi = _f(o.get("tbq")), _f(o.get("tsq")), _f(o.get("ttq")), _f(o.get("oi"))
+            iv, delta, gamma = _f(o.get("iv")), _f(o.get("delta")), _f(o.get("gamma"))
+            theta, vega, age = _f(o.get("theta")), _f(o.get("vega")), _f(o.get("age"))
+            key = (k, o["rr"])
+            r = {"strike": k, "rr": key[1], "ltp": ltp, "bid": b, "ask": a, "mid": mid,
+                 "tbq": tbq, "tsq": tsq, "ttq": ttq, "oi": oi, "iv": iv, "delta": delta, "gamma": gamma,
+                 "theta": theta, "vega": vega, "age": age}
             for kk, vv in r.items():
                 if isinstance(vv, float) and math.isnan(vv):
                     r[kk] = None
-            chain[(k, o["rr"])] = r
-            self.hist.add((k, o["rr"]), [now, ltp, b, a, mid, _f(o.get("tbq")), _f(o.get("tsq")),
-                                         _f(o.get("ttq")), _f(o.get("oi")), _f(o.get("iv")),
-                                         _f(o.get("delta")), _f(o.get("gamma")), _f(o.get("theta")),
-                                         _f(o.get("vega"))])
+            chain[key] = r
+            self.hist.add(key, [now, ltp, b, a, mid, tbq, tsq, ttq, oi, iv, delta, gamma, theta, vega])
         if spot:
             self.hist.add("SPOT", [now, float(spot)])
         if fut:

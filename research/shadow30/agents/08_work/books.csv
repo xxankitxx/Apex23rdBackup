@@ -1,0 +1,12 @@
+book,main_cause,verdict,change,evidence
+fx_c20_9y,"sells at +5 to +8 %; on expiry days that cuts the few big winners and it then bought back at once (code fault, repaired 24 Dec evening)",NEW VERSION,"use the forecast exit on ordinary days only; expiry days exactly like c20_9y","on fx entries shared with c20_9y: ordinary days +1.36 a trade (39 pairs, 15 losers turned, 0 winners lost); expiry -4.14 (47 pairs). The mix against c20_9y: day gain +3.3 (range -1.4 to +8.2). A lead, chosen after seeing the days"
+fr_c20_9y,"holds back sales at a locked profit until the profit is gone",RETIRE,none,"8 of 156 trades differ from c20_9y: 1 better, 7 worse, 5 winners turned into losers; no trade improved from loss to gain"
+rx_c20_9y,"same as c20_9y",RETIRE,none,"156 of 157 trades identical; its one buy-back (22 Dec) lost"
+tp_c20_9y,"same as c20_9y; +60 % target cuts the largest expiry winners",RETIRE,none,"100 of 100 expiry trades are ts_c20_9y's; ordinary days are c20_9y's. Target: 7 trades changed, -1.45 each; two years -2.3 % a day (range -4.3 to -0.4)"
+pgb_c20_9y,"same as c20_9y",RETIRE,none,"147 of 150 trades identical, 3 slightly better; two years -0.02 % a day"
+pm_c20_9y,"c20_9y without expiry buys from 13:30; no trades of its own",RETIRE,none,"all 128 trades are c20_9y's; the 22 it skips made -0.89 each, but day gain -1.9 (odd +3.7, even -7.5); two years +1.4 (range -5.4 to +7.1). Can be worked out from c20_9y's record; also a time-of-day wall"
+thr_sis,"signal has no information: 16 trades a day, half of them stopped or trailed out at a loss",RETIRE,none,"95 trades, -2.16 before costs, 5 of 6 days lost; random times and sides on the same days -0.98 after costs; two-year stand-in -1.15 against random -1.36"
+thr_hw,"signal has no information; costs decide",RETIRE,none,"92 trades, -0.13 before costs, 5 of 6 days lost; random -1.98; two-year stand-in as above"
+st15_c20_9y,"15-minute stall sale removes slow winners",RETIRE,none,"56 of 56 ordinary-day trades are ts_c20_9y's; expiry days are c20_9y's. 17 pairs changed, -3.70 each, 0 losers turned, 4 winners lost; two years -0.3 % a day"
+lw_c20_9y,"same as c20_9y",RETIRE,none,"150 of 150 trades identical"
+ts_c20_9y,"as c20_9y, plus the two exit changes that did not pay",KEEP,none,"several accounts trade it as the Leader, so it must run; on the same 25 days 2.7 % a day behind c20_9y (range -8.0 to +2.3), 17 losing days against 12"

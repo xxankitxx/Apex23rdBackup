@@ -1,0 +1,23 @@
+{
+ "exe": "D:\\ApexOptions\\.venv\\Scripts\\python.exe",
+ "popen_priority_with_ABOVE_NORMAL_flag": "<Priority.ABOVE_NORMAL_PRIORITY_CLASS: 32768>",
+ "real_interpreter_priority": "<Priority.NORMAL_PRIORITY_CLASS: 32>",
+ "real_interpreter_is_popen_pid": false,
+ "popen_pid": 17016,
+ "popen_name": "python.exe",
+ "children_of_popen": [
+  [
+   8904,
+   "python.exe",
+   "C:\\Users\\Ankit Madhogaria\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+  ]
+ ],
+ "driver_got_ctrl_c": true,
+ "popen_alive_after_ctrl_c": true,
+ "popen_returncode_after_ctrl_c": null,
+ "real_pid": 8904,
+ "real_alive_after_ctrl_c": true,
+ "real_heartbeat_age_s_after_ctrl_c": 0.12,
+ "popen_alive_after_terminate": false,
+ "real_alive_after_terminate": false
+}

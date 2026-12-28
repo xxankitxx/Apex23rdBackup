@@ -1,0 +1,15 @@
+# Agent 12, plan. Written 25 Dec before any idea's result was seen.
+Seen before writing: last night's report 12.md, losses.csv, and a1.py (how each trade lost; result by fifths of the dearness columns, no pattern except slip_pct on n06_lead; dip30/60 = what happened AFTER the buy).
+All sales: bid one second after the reason, buys at the ask, 0.30 % charges. Real trades for 30 sessions, last night's rebuilt signals (sig_*.csv) for the early 16. Not repeated: strongest few, longer/shorter hold, other side at the same second, two agree, wait for our way, cheap options, no early sale.
+1 LIMIT ORDER. The code buys at any price. Bid 0.25 / 0.5 / 1.0 % under the seller's price for 30 s, else no trade. Reason: these books live 1 to 2 minutes, so half the cost is the entry price. Danger: only losers come back to us. Sold when the book would have sold.
+2 OVERPAID. Option rise in the last 60 s beyond delta x future's move, over 0.25 / 0.5 / 1.0 % of its price: refuse. Reason: dearness that the future does not explain should come back; dearness it does explain should not.
+3 TRAPPED (added trades). A signal whose future goes 10 points against it within 60 / 120 / 180 s was wrong with real force: buy the OTHER side at that second, 12-point target, 10-point stop, 5 minutes. Control: same rule after random entries.
+4 SELL ON AN OPPOSITE SIGNAL from: breadth or lead / flow / any of the streams. Reason: the signals are right for about a minute, too small to buy on, but an owner already pays the sale cost, so they are free there.
+5 DEAD AFTER N SECONDS. Signal's push is over in a minute: at 20 / 40 / 60 s sell if the future is not above the buy level. For straight losers.
+6 ONLY WHEN THE MARKET IS FAST. Cost is a fixed %, so the last 5 minutes' range x delta / premium must be in the top 1/2, 1/5, 1/10 of earlier days' trades of that book.
+7 USE THE SIGNALS AS A CLOCK FOR OTHER BOOKS. A buy already decided by another book pays its cost anyway: refuse it when, in the last 30 s, breadth-or-lead / flow / fade-or-turn spoke for the other side.
+8 ONE TRY PER SWING. No second buy on the same side within 5 / 10 / 20 min of a loss there. Reason: 16 to 73 trades a day are often the same mistake again.
+Controls: same rule on random seconds (same day, sides, bracket; 3 copies); for filters the same number dropped at random (200 draws); winners lost.
+Results of 1 to 8 seen: all fail. ADDED AFTER SEEING THE DEARNESS TABLE (d.py), marked 'seen first', over the 8-idea limit and reported as such:
+9 STRETCHED ON A NON-EXPIRY DAY. Refuse when the option costs more than X % above its own 10-minute average (X = the top fifth of all books' buys), or its spread is in the top fifth, or either; only when today is not expiry. Reason: away from expiry an option has little gamma, so a stretched price comes back; near expiry stretch is the move itself.
+Checks: early 16, random_entry, live books, and two years of minute bars (call and put every 5 minutes, +20/-10 %, 30 minutes) split by the same reading.

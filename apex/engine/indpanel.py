@@ -11,6 +11,7 @@ port does neither.
 """
 import json
 import math
+from operator import attrgetter
 import os
 import pickle
 import queue
@@ -23,6 +24,7 @@ import numpy as np
 
 from .. import config, fsutil
 from . import avwap, indicators as IND, phases as PH, setups as SU
+from .truefill import after_costs
 
 DEFAULT_PORT = 8780
 REC_PATH = os.path.join(config.LEARN_DIR, "indicators.json")
@@ -73,6 +75,8 @@ def _rec_of(rec, kind, iid, side):
 def build_view(C, d0, P, oisg, day, nb, rec=None):
     """everything the dashboard's indicator panel shows, from the raw columns. Runs in the worker (and in tests)."""
     T = IND.make_table(C, d0, P, oisg)
+    if T.n - T.d0 != nb or not np.array_equal(C["tb"][d0:], np.arange(nb)):
+        raise ValueError("Indicator timestamps disagree with completed minutes")
     R = IND.compute(T)
     E = SU.compute(T)
     rows = IND.panel_rows(T, R)
@@ -117,7 +121,12 @@ def build_view(C, d0, P, oisg, day, nb, rec=None):
         if r["lo"] < net <= r["hi"]:
             crec = dict(lo=r["lo"], hi=r["hi"], call=dict(n=r["call"].get("n"), w10=r["call"].get("w10")),
                         put=dict(n=r["put"].get("n"), w10=r["put"].get("w10")))
-    return dict(ok=True, day=str(day), t=hhmm(nb - 1), nb=int(nb), made=time.time(), phase=_phase_view(T, R, rec),
+    try:
+        phase = _phase_view(T, R, rec)
+        status = "ready" if phase is not None else "insufficient_inputs"
+    except Exception as exc:
+        phase, status = None, "calculation_failed_" + type(exc).__name__
+    return dict(ok=True, day=str(day), t=hhmm(nb - 1), nb=int(nb), made=time.time(), phase=phase, phase_status=status,
                 count=dict(bull=sum(1 for v in cur if v == 1), bear=sum(1 for v in cur if v == -1),
                            side=sum(1 for v in cur if v == 0), off=sum(1 for v in cur if v is None), n=len(cur), net=net, rec=crec),
                 cats=cats, hist=dict(bull=[int(x) for x in bull], bear=[int(x) for x in bear], side=[int(x) for x in side]),
@@ -136,10 +145,7 @@ def _cell(c):
 
 def _phase_view(T, R, rec):
     """the phase the market stands in and the five scores (apex/engine/phases.py), each with its counted record."""
-    try:
-        P = PH.compute(T, R)
-    except Exception:
-        return None
+    P = PH.compute(T, R)
     d0 = T.d0
     ph, pdir = P["phase"][d0:], P["pdir"][d0:]
     if not len(ph) or ph[-1] != ph[-1]:
@@ -177,11 +183,33 @@ def _phase_view(T, R, rec):
 
 
 def write_json(path, obj):
+    payload = json.dumps(obj, separators=(",", ":"), allow_nan=False, default=lambda o: None)
+    return _write_payload(path, payload)
+
+
+def _panel_scalar(value):
+    if isinstance(value, (np.floating, np.integer)):
+        return _clean(value.item())
+    return None
+
+
+def write_panel(path, view):
+    """Panel workers share the engine's interpreter. Encode ordinary dicts and
+    lists directly, falling back to the full cleanup for NaN or infinity.
+    Keep the file write outside the retry so a failed write is never repeated."""
+    try:
+        payload = json.dumps(view, separators=(",", ":"), allow_nan=False, default=_panel_scalar)
+    except ValueError:
+        return write_json(path, _clean(view))
+    return _write_payload(path, payload)
+
+
+write_shadow = write_panel
+
+
+def _write_payload(path, payload):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.{os.getpid()}.tmp"
-    # The live panel writers share the engine's interpreter. Encode in one
-    # pass instead of calling TextIO.write for every key, value and delimiter.
-    payload = json.dumps(obj, separators=(",", ":"), allow_nan=False, default=lambda o: None)
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(payload)
     return fsutil.replace(tmp, path, budget_s=fsutil.SNAPSHOT_BUDGET_S, must=False)   # 13 Dec: never hold the engine's step 3 s on a locked file
@@ -203,7 +231,7 @@ class Panel:
     def __init__(self, day, prior=None, spawn=None, out=None, paper_dir=None):
         self.day = str(day)
         self.t_open = avwap.t_open_of(day)
-        self.book = IND.Book(day, prior if prior is not None else avwap.load_prior(day))
+        self.book = IND.Book(day, prior if prior is not None else avwap.load_prior(day), capacity=avwap.NBAR)
         self.spawn = (int(config.PORT) == DEFAULT_PORT) if spawn is None else bool(spawn)
         self.live = self.spawn         # this run writes the dashboard's files (the live engine, or a replay with a screen)
         self.out = out or os.path.join(LIVE_DIR, live_name("indicators"))
@@ -234,14 +262,14 @@ class Panel:
 
     def second(self, now_s, px, cv, bq, aq):
         i = int(float(now_s) - self.t_open)
-        if 0 <= i <= IND.NB * 60:
+        if 0 <= i <= self.book.capacity * 60:
             self.book.second(i, px, cv, bq, aq)
 
     def tick(self, now_s, L=None, vw=None):
         """once a second: closes the minute that has just finished. Returns the bar closed, or None."""
         i = int(float(now_s) - self.t_open)
         b = i // 60
-        if i < 0 or b > IND.NB:
+        if i < 0 or b > self.book.capacity:
             return None
         if self._b is None:
             self._b = b
@@ -249,9 +277,9 @@ class Panel:
         if b == self._b:
             return None
         done, self._b = self._b, b
-        if not (0 <= done < IND.NB):
+        if not (0 <= done < self.book.capacity):
             return None
-        if L is not None:                     # the newest row the engine has written (the minute's last second may not be in yet)
+        if L is not None and int(getattr(L, "i", done * 60 + 59)) >= done * 60:
             i1 = max(0, min(done * 60 + 59, int(getattr(L, "i", done * 60 + 59))))
             self.book.close(done, L, vw, i0=self._li if self._li >= 0 else -1, i1=i1)
             self._li = i1
@@ -333,33 +361,46 @@ def _rec_book(rec, name):
     return dict(n=int(a["n"]), won=int(a["won"]), sum=round(float(a.get("sum") or 0.0), 1))
 
 
+_TRADE_TOKEN = attrgetter("_change_token")
+
+
 def shadow_view(books, account, prob_rec, accounts=(), now_s=None, max_trades=12, cache=None):
     """every book but the account's own: what it holds, what it did today, and its counted record on live trades
     (data/learning/prob_record.json: all earlier live days). `books` = {name: PaperBook}. `cache` (a dict the caller
-    keeps) holds each book's closed-trade part until its number of trades changes: 34 ms a call without it at the
-    close of 4 Dec (138 books, 1,650 trades), under 1 ms with it."""
+    keeps) holds a book's closed-trade rows until any revision, replacement or reordering.
+    Plain unversioned dictionaries always rebuild."""
     rows = []
     for name, b in books.items():
         if name == account:
             continue
         tr = getattr(b, "trades", None) or ()
-        pos = getattr(b, "pos", None)
+        pos, day = getattr(b, "pos", None), getattr(b, "day", None)
         if not tr and not pos:
             continue
         hit = cache.get(name) if cache is not None else None
-        if hit is None or hit[0] != len(tr):
+        version = None
+        if cache is not None:
+            try:
+                version = (max_trades, tuple(map(_TRADE_TOKEN, tr)))
+            except AttributeError:
+                pass
+        if version is None or hit is None or hit[0] != version:
             pts = [float(t.get("pnl_pts") or 0.0) for t in tr]
-            base = dict(name=name, kind="account" if name in accounts else "book", n=len(tr), won=sum(1 for x in pts if x > 0),
+            net = [after_costs(t, day) if day else None for t in tr]      # 24 Dec: at the offer and the bid, charges off
+            priced = [x for x in net if x is not None]
+            base = dict(net=round(sum(priced), 1) if priced else None, net_n=len(priced), net_lost=sum(1 for x in priced if x <= 0),
+                        name=name, kind=None, n=len(tr), won=sum(1 for x in pts if x > 0),
                         lost=sum(1 for x in pts if x <= 0), pts=round(sum(pts), 1),
-                        pct=round(sum(float(t.get("ret_pct") or 0.0) for t in tr), 1), rec=_rec_book(prob_rec, name),
+                        pct=round(sum(float(t.get("ret_pct") or 0.0) for t in tr), 1), rec=None,
                         last=(tr[-1].get("time_out") if tr else None),
                         trades=[dict(i=t.get("time_in"), o=t.get("time_out"), k=t.get("strike"), rr=t.get("rr"), e=t.get("entry"),
                                      x=t.get("exit"), p=round(float(t.get("pnl_pts") or 0.0), 1), r=round(float(t.get("ret_pct") or 0.0), 1),
-                                     why=t.get("reason"), src=t.get("src")) for t in tr[-max_trades:]][::-1])
-            hit = (len(tr), base)
+                                     why=t.get("reason"), src=t.get("src"), a=None if a is None else round(a, 1))
+                                for t, a in list(zip(tr, net))[-max_trades:]][::-1])
+            hit = (version, base)
             if cache is not None:
                 cache[name] = hit
-        r = dict(hit[1], open=None)
+        r = dict(hit[1], kind="account" if name in accounts else "book", rec=_rec_book(prob_rec, name), open=None)
         if pos:
             last = pos.get("last")
             e = pos.get("entry")
@@ -368,9 +409,12 @@ def shadow_view(books, account, prob_rec, accounts=(), now_s=None, max_trades=12
                              r=round(100.0 * (float(last) / float(e) - 1.0), 1) if (last is not None and e) else None,
                              src=pos.get("src"))
         rows.append(r)
-    rows.sort(key=lambda r: (0 if r["open"] else 1, -(r["pts"])))
-    tot = dict(books=len(rows), open=sum(1 for r in rows if r["open"]), trades=sum(r["n"] for r in rows),
-               won=sum(r["won"] for r in rows), lost=sum(r["lost"] for r in rows),
-               up=sum(1 for r in rows if r["pts"] > 0), down=sum(1 for r in rows if r["pts"] < 0))
+    rows.sort(key=lambda r: (0 if r["open"] else 1, -(r["pct"] if r["net"] is None else r["net"])))
+    full = [r["net_n"] == r["n"] for r in rows]                # 24 Dec: after costs wherever every trade could be priced
+    lost = sum(r["net_lost"] if k else r["lost"] for r, k in zip(rows, full))
+    day_ = [r["net"] if k and r["n"] else r["pct"] for r, k in zip(rows, full)]
+    n_all = sum(r["n"] for r in rows)
+    tot = dict(books=len(rows), open=sum(1 for r in rows if r["open"]), trades=n_all, won=n_all - lost, lost=lost,
+               up=sum(1 for x in day_ if x > 0), down=sum(1 for x in day_ if x < 0))
     return dict(ok=True, made=time.time() if now_s is None else now_s, total=tot, rows=rows,
                 rec_to=((prob_rec or {}).get("days") or [None])[-1], rec_days=len((prob_rec or {}).get("days") or ()))

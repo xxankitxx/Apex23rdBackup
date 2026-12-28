@@ -1,0 +1,16 @@
+ok a candidate is visible with its source but earns no score
+ok one observed retest makes the level demonstrated · calls and puts mirror
+ok rejection keeps counting after the first sample beyond the band
+ok a broken retest lowers strength and raises evidence depth, and is worded and toned as weaker
+ok a stall counts half a failure
+ok a hold fades and leaves the record after 2,700 s
+ok a gap or reconnect restarts rolling inputs and keeps the dated record
+ok room to the next obstacle in the trade direction
+ok missing volatility leaves distances in points only
+ok a swing is unknown until two later 15 s buckets have closed
+ok open-interest walls and peaks are candidates only while the chain is current
+ok AVWAP lines and resting depth become candidates, never scores
+ok a volume node needs five minutes of watched futures volume
+ok premium retests score inside the band · a held strike outside it is shown unscored
+ok missing futures and the cross-market reader keep their contracts
+PASS 15 support and resistance checks · candidates, retests, failures, gaps, room, sources

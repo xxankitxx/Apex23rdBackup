@@ -1,0 +1,7 @@
+..........E                                                              [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\7cbfcb614e524b298edec250617fe3eb\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\7cbfcb614e524b298edec250617fe3eb\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_live_path_15nov.py::test_the_nightly_record_carries_each_trade_at_the_ask_and_the_bid
+10 passed, 1 error in 23.93s

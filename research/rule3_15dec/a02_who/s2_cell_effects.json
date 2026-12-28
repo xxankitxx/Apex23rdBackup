@@ -1,0 +1,123 @@
+{
+ "L>L": {
+  "all36": 1.0,
+  "first18": 1.0,
+  "last18": 1.0,
+  "no_big_days": 1.0,
+  "live10": 1.0,
+  "real_costs": 1.0,
+  "median_money_ratio": 4.553,
+  "d_lost": -10.5,
+  "d_trades": -8.38
+ },
+ "L>O": {
+  "all36": 0.0,
+  "first18": 0.0,
+  "last18": 0.0,
+  "no_big_days": 0.0,
+  "live10": 0.0,
+  "real_costs": 0.0,
+  "median_money_ratio": 0.845,
+  "d_lost": 0.25,
+  "d_trades": -2.38
+ },
+ "L>P": {
+  "all36": 0.0,
+  "first18": 0.0,
+  "last18": 0.0,
+  "no_big_days": 0.0,
+  "live10": 0.0,
+  "real_costs": 0.0,
+  "median_money_ratio": 0.678,
+  "d_lost": 1.12,
+  "d_trades": -1.25
+ },
+ "L>B": {
+  "all36": 0.125,
+  "first18": 0.0,
+  "last18": 0.125,
+  "no_big_days": 0.126953125,
+  "live10": 0.0,
+  "real_costs": 0.15234375,
+  "median_money_ratio": 0.903,
+  "d_lost": -0.25,
+  "d_trades": -1.12
+ },
+ "O>L": {
+  "all36": 1.0,
+  "first18": 0.0,
+  "last18": 1.0,
+  "no_big_days": 1.0,
+  "live10": 1.0,
+  "real_costs": 1.0,
+  "median_money_ratio": 1.313,
+  "d_lost": -2.0,
+  "d_trades": -3.0
+ },
+ "O>P": {
+  "all36": 0.0,
+  "first18": 0.0,
+  "last18": 0.0,
+  "no_big_days": 0.0,
+  "live10": 0.0,
+  "real_costs": 0.0,
+  "median_money_ratio": 0.836,
+  "d_lost": 0.0,
+  "d_trades": -1.0
+ },
+ "P>L": {
+  "all36": 1.0,
+  "first18": 1.0,
+  "last18": 1.0,
+  "no_big_days": 1.0,
+  "live10": 1.0,
+  "real_costs": 1.0,
+  "median_money_ratio": 1.204,
+  "d_lost": -2.0,
+  "d_trades": -4.0
+ },
+ "P>B": {
+  "all36": 1.0,
+  "first18": 1.0,
+  "last18": 1.0,
+  "no_big_days": 1.0,
+  "live10": 0.0,
+  "real_costs": 1.0,
+  "median_money_ratio": 1.672,
+  "d_lost": -2.0,
+  "d_trades": -1.0
+ },
+ "B>L": {
+  "all36": 0.5625,
+  "first18": 0.5625,
+  "last18": 0.0,
+  "no_big_days": 0.5625,
+  "live10": 0.0,
+  "real_costs": 0.5625,
+  "median_money_ratio": 1.042,
+  "d_lost": -1.75,
+  "d_trades": -2.25
+ },
+ "B>P": {
+  "all36": 0.5,
+  "first18": 1.0,
+  "last18": 0.0,
+  "no_big_days": 0.509765625,
+  "live10": 0.0,
+  "real_costs": 0.9140625,
+  "median_money_ratio": 1.046,
+  "d_lost": 0.0,
+  "d_trades": -0.5
+ },
+ "B>B": {
+  "all36": 0.92578125,
+  "first18": 0.921875,
+  "last18": 0.34375,
+  "no_big_days": 0.9228515625,
+  "live10": 0.0,
+  "real_costs": 0.982421875,
+  "median_money_ratio": 1.123,
+  "d_lost": -5.38,
+  "d_trades": -10.38
+ }
+}

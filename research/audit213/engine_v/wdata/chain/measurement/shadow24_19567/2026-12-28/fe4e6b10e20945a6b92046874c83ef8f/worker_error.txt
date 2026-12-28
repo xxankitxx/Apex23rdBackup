@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 176, in serve
+    save()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 135, in save
+    archive.store(report)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 61, in store
+    _write(self.path / "comparison.json", ring.dumps(report))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 37, in _write
+    os.replace(tmp, path)
+    ~~~~~~~~~~^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\\fe4e6b10e20945a6b92046874c83ef8f\\comparison.json.tmp' -> 'D:\\ApexOptions\\research\\audit213\\engine_v\\wdata\\chain\\measurement\\shadow24_19567\\2026-12-28\\fe4e6b10e20945a6b92046874c83ef8f\\comparison.json'

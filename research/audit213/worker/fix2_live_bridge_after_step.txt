@@ -1,0 +1,38 @@
+research/audits/doc210/live_bridge.py, Link.after_step
+OLD
+        if started >= self.check_at:
+            self.check_at = started + 1.
+            if self.proc.poll() is not None:
+                self.fail(4)
+            elif time.monotonic_ns() - (get(self.buf, HEART) or self.birth) > 12_000_000_000:
+                self.fail(6)
+        if not self.paused and not ok:
+            # Native start_day explicitly discards its partial map and retries.
+            # No completed decision has been omitted in this one case.
+            if not self.seq and getattr(eng, "_start_fail", None) and eng.day is None and not eng.books:
+                eng.__dict__.pop("_shadow24_faults", None)
+                return
+            self.fail(3)
+        elif not self.paused:
+            # Live loop retains a minimum 5 ms sleep on its 100 ms cadence.
+            self.send(eng, int((started + .095) * 1e9), started=handoff)
+
+NEW
+        beat = get(self.buf, HEART)
+        if started >= self.check_at:
+            self.check_at = started + 1.
+            if self.proc.poll() is not None:
+                self.fail(4)
+            elif time.monotonic_ns() - (beat or self.birth) > (12_000_000_000 if beat else 90_000_000_000):
+                self.fail(6)
+        if not self.paused and not ok:
+            # Native start_day explicitly discards its partial map and retries.
+            # No completed decision has been omitted in this one case.
+            if not self.seq and getattr(eng, "_start_fail", None) and eng.day is None and not eng.books:
+                eng.__dict__.pop("_shadow24_faults", None)
+                return
+            self.fail(3)
+        elif not self.paused and beat:
+            # Nothing is queued while the worker is still loading: its first frame carries the whole state.
+            # Live loop retains a minimum 5 ms sleep on its 100 ms cadence.
+            self.send(eng, int((started + .095) * 1e9), started=handoff)

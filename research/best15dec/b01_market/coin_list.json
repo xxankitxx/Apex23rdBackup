@@ -1,0 +1,7 @@
+{"Edge mv15<-20": ["Edge","*",[["mv15",null,-20]]],
+ "Edge mv15<-25": ["Edge","*",[["mv15",null,-25]]],
+ "Breakout r15>=58.2": ["Breakout","*",[["r15",58.2,null]]],
+ "Breakout pb30>=37.6": ["Breakout","*",[["pb30",37.6,null]]],
+ "Breakout mv1>=11.1": ["Breakout","*",[["mv1",11.1,null]]],
+ "LeaderCE pos>=0.9": ["Leader","CE",[["pos",0.9,null]]],
+ "Edge mv5<-30": ["Edge","*",[["mv5",null,-30]]]}

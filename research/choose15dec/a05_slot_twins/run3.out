@@ -1,0 +1,206 @@
+hybrid_expiry_ts_else_c20_9s                         L108/245 all    Rs 95,37,45,449 | live L26/59 Rs 4,10,947 | first18  Rs 46,71,981 | last18  Rs 1,99,41,042 | costs  Rs 1,83,27,472 | nobig Rs 1,82,73,500 | +16 -13
+       real_costs_live10 {'end_rs': 230834, 'trades': 59, 'lost': 27, 'won': 32, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -12.2, 'deepest_fall_pct': -62.5}
+       no_big_days {'end_rs': 18273500, 'trades': 224, 'lost': 104, 'won': 120, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.7, 'deepest_fall_pct': -64.2}
+       first18 {'end_rs': 4671981, 'trades': 125, 'lost': 61, 'won': 64, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+fixed_c20_9s_leader                                  L111/250 all    Rs 38,25,17,432 | live L26/59 Rs 3,43,071 | first18  Rs 31,59,987 | last18  Rs 1,18,20,843 | costs  Rs 1,52,76,109 | nobig  Rs 78,68,862 | +15 -18
+       real_costs_live10 {'end_rs': 188140, 'trades': 59, 'lost': 27, 'won': 32, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -12.4, 'deepest_fall_pct': -62.7}
+       no_big_days {'end_rs': 7868862, 'trades': 229, 'lost': 107, 'won': 122, 'up_days': 22, 'down_days': 12, 'worst_day_pct': -42.5, 'deepest_fall_pct': -64.0}
+       first18 {'end_rs': 3159987, 'trades': 126, 'lost': 62, 'won': 64, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+reverse_expiry_c20_9s_else_ts                        L118/262 all    Rs 13,57,75,731 | live L31/65 Rs 2,32,538 | first18  Rs 17,47,387 | last18    Rs 75,89,297 | costs  Rs 1,08,80,146 | nobig  Rs 27,42,224 | +8 -14
+       real_costs_live10 {'end_rs': 125488, 'trades': 65, 'lost': 33, 'won': 32, 'up_days': 5, 'down_days': 5, 'worst_day_pct': -16.4, 'deepest_fall_pct': -66.4}
+       no_big_days {'end_rs': 2742224, 'trades': 241, 'lost': 114, 'won': 127, 'up_days': 19, 'down_days': 15, 'worst_day_pct': -34.1, 'deepest_fall_pct': -77.0}
+       first18 {'end_rs': 1747387, 'trades': 128, 'lost': 63, 'won': 65, 'up_days': 8, 'down_days': 10, 'worst_day_pct': -34.7, 'deepest_fall_pct': -74.9}
+hybrid_expiry_tp_else_c20_9s                         L108/245 all    Rs 95,37,45,449 | live L26/59 Rs 4,10,947 | first18  Rs 46,71,981 | last18  Rs 1,99,41,042 | costs  Rs 1,83,27,472 | nobig Rs 1,82,73,500 | +16 -13
+       real_costs_live10 {'end_rs': 230834, 'trades': 59, 'lost': 27, 'won': 32, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -12.2, 'deepest_fall_pct': -62.5}
+       no_big_days {'end_rs': 18273500, 'trades': 224, 'lost': 104, 'won': 120, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.7, 'deepest_fall_pct': -64.2}
+       first18 {'end_rs': 4671981, 'trades': 125, 'lost': 61, 'won': 64, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_11_then_c20_9s                       L113/287 all  Rs 2,70,97,21,448 | live L25/65 Rs 9,80,825 | first18  Rs 80,11,480 | last18  Rs 3,24,93,823 | costs  Rs 1,93,64,552 | nobig Rs 11,91,38,236 | +19 -15
+       real_costs_live10 {'end_rs': 499546, 'trades': 65, 'lost': 26, 'won': 39, 'up_days': 7, 'down_days': 3, 'worst_day_pct': -11.4, 'deepest_fall_pct': -62.7}
+       no_big_days {'end_rs': 119138236, 'trades': 261, 'lost': 107, 'won': 154, 'up_days': 24, 'down_days': 10, 'worst_day_pct': -42.8, 'deepest_fall_pct': -64.3}
+       first18 {'end_rs': 8011480, 'trades': 142, 'lost': 63, 'won': 79, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_945_then_c20_9s                      L113/264 all    Rs 36,98,29,999 | live L26/60 Rs 3,67,777 | first18  Rs 25,29,064 | last18  Rs 1,42,22,004 | costs  Rs 1,32,16,501 | nobig Rs 1,32,85,374 | +15 -17
+       real_costs_live10 {'end_rs': 200376, 'trades': 60, 'lost': 27, 'won': 33, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -12.3, 'deepest_fall_pct': -62.6}
+       no_big_days {'end_rs': 13285374, 'trades': 242, 'lost': 109, 'won': 133, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.5, 'deepest_fall_pct': -67.2}
+       first18 {'end_rs': 2529064, 'trades': 131, 'lost': 64, 'won': 67, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -63.7}
+clock_fx_before_1000_then_c20_9s                     L113/267 all    Rs 42,98,70,961 | live L26/60 Rs 4,25,452 | first18  Rs 26,00,609 | last18  Rs 1,60,41,800 | costs  Rs 1,35,85,169 | nobig Rs 1,52,94,095 | +16 -16
+       real_costs_live10 {'end_rs': 237831, 'trades': 60, 'lost': 27, 'won': 33, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -12.2, 'deepest_fall_pct': -62.4}
+       no_big_days {'end_rs': 15294095, 'trades': 245, 'lost': 109, 'won': 136, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.7, 'deepest_fall_pct': -66.5}
+       first18 {'end_rs': 2600609, 'trades': 133, 'lost': 64, 'won': 69, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -62.6}
+clock_fx_before_1030_then_c20_9s                     L111/278 all  Rs 1,39,63,30,114 | live L26/65 Rs 7,29,233 | first18  Rs 48,90,410 | last18  Rs 2,77,16,437 | costs  Rs 1,80,49,102 | nobig Rs 4,80,26,353 | +19 -14
+       real_costs_live10 {'end_rs': 378870, 'trades': 65, 'lost': 27, 'won': 38, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -10.6, 'deepest_fall_pct': -62.6}
+       no_big_days {'end_rs': 48026353, 'trades': 254, 'lost': 107, 'won': 147, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.7, 'deepest_fall_pct': -64.3}
+       first18 {'end_rs': 4890410, 'trades': 137, 'lost': 62, 'won': 75, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_1045_then_c20_9s                     L113/284 all  Rs 1,27,98,99,631 | live L25/65 Rs 8,84,664 | first18  Rs 43,63,991 | last18  Rs 2,81,99,562 | costs  Rs 1,68,45,750 | nobig Rs 5,55,87,225 | +18 -16
+       real_costs_live10 {'end_rs': 454208, 'trades': 65, 'lost': 26, 'won': 39, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -11.1, 'deepest_fall_pct': -62.5}
+       no_big_days {'end_rs': 55587225, 'trades': 258, 'lost': 107, 'won': 151, 'up_days': 24, 'down_days': 10, 'worst_day_pct': -42.8, 'deepest_fall_pct': -64.3}
+       first18 {'end_rs': 4363991, 'trades': 140, 'lost': 63, 'won': 77, 'up_days': 12, 'down_days': 6, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_1115_then_c20_9s                     L115/298 all  Rs 2,33,16,33,802 | live L26/67 Rs 8,59,879 | first18  Rs 66,33,002 | last18  Rs 3,38,67,299 | costs  Rs 1,95,47,576 | nobig Rs 10,14,54,111 | +21 -14
+       real_costs_live10 {'end_rs': 443312, 'trades': 67, 'lost': 27, 'won': 40, 'up_days': 7, 'down_days': 3, 'worst_day_pct': -10.9, 'deepest_fall_pct': -62.8}
+       no_big_days {'end_rs': 101454111, 'trades': 272, 'lost': 109, 'won': 163, 'up_days': 24, 'down_days': 10, 'worst_day_pct': -42.8, 'deepest_fall_pct': -64.4}
+       first18 {'end_rs': 6633002, 'trades': 146, 'lost': 64, 'won': 82, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_1130_then_c20_9s                     L116/299 all  Rs 1,41,29,37,580 | live L25/65 Rs 9,92,239 | first18  Rs 34,58,723 | last18  Rs 3,94,43,438 | costs  Rs 1,78,40,115 | nobig Rs 5,41,53,484 | +19 -15
+       real_costs_live10 {'end_rs': 521388, 'trades': 65, 'lost': 26, 'won': 39, 'up_days': 7, 'down_days': 3, 'worst_day_pct': -11.1, 'deepest_fall_pct': -62.5}
+       no_big_days {'end_rs': 54153484, 'trades': 272, 'lost': 110, 'won': 162, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.5, 'deepest_fall_pct': -64.8}
+       first18 {'end_rs': 3458723, 'trades': 146, 'lost': 65, 'won': 81, 'up_days': 10, 'down_days': 8, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.9}
+clock_fx_before_1200_then_c20_9s                     L115/308 all  Rs 1,18,20,16,976 | live L26/70 Rs 5,10,426 | first18  Rs 48,03,233 | last18  Rs 2,38,89,662 | costs  Rs 1,69,27,578 | nobig Rs 4,12,43,883 | +22 -13
+       real_costs_live10 {'end_rs': 255961, 'trades': 70, 'lost': 27, 'won': 43, 'up_days': 7, 'down_days': 3, 'worst_day_pct': -10.5, 'deepest_fall_pct': -62.4}
+       no_big_days {'end_rs': 41243883, 'trades': 279, 'lost': 109, 'won': 170, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.7, 'deepest_fall_pct': -64.2}
+       first18 {'end_rs': 4803233, 'trades': 147, 'lost': 64, 'won': 83, 'up_days': 10, 'down_days': 8, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_1300_then_c20_9s                     L117/319 all    Rs 33,43,29,634 | live L28/71 Rs 3,03,648 | first18  Rs 21,42,288 | last18  Rs 1,53,06,451 | costs  Rs 1,03,16,439 | nobig Rs 1,53,16,098 | +19 -14
+       real_costs_live10 {'end_rs': 152064, 'trades': 71, 'lost': 29, 'won': 42, 'up_days': 7, 'down_days': 3, 'worst_day_pct': -22.4, 'deepest_fall_pct': -68.9}
+       no_big_days {'end_rs': 15316098, 'trades': 287, 'lost': 111, 'won': 176, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.7, 'deepest_fall_pct': -67.1}
+       first18 {'end_rs': 2142288, 'trades': 156, 'lost': 66, 'won': 90, 'up_days': 10, 'down_days': 8, 'worst_day_pct': -42.8, 'deepest_fall_pct': -67.4}
+clock_fx_before_1400_then_c20_9s                     L117/334 all     Rs 7,94,03,933 | live L26/69 Rs 2,21,056 | first18  Rs 10,80,084 | last18    Rs 71,42,539 | costs    Rs 57,70,625 | nobig  Rs 67,36,702 | +16 -17
+       real_costs_live10 {'end_rs': 104933, 'trades': 69, 'lost': 27, 'won': 42, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -21.8, 'deepest_fall_pct': -69.6}
+       no_big_days {'end_rs': 6736702, 'trades': 294, 'lost': 110, 'won': 184, 'up_days': 21, 'down_days': 13, 'worst_day_pct': -42.5, 'deepest_fall_pct': -70.5}
+       first18 {'end_rs': 1080084, 'trades': 165, 'lost': 68, 'won': 97, 'up_days': 8, 'down_days': 10, 'worst_day_pct': -42.8, 'deepest_fall_pct': -69.5}
+clock_fx_before_11_then_c20_9s_expiry_ts             L108/254 all  Rs 1,89,31,87,371 | live L25/61 Rs 8,46,639 | first18  Rs 44,14,809 | last18  Rs 4,17,06,315 | costs  Rs 2,02,62,420 | nobig Rs 3,63,46,181 | +20 -11
+       real_costs_live10 {'end_rs': 456155, 'trades': 61, 'lost': 26, 'won': 35, 'up_days': 7, 'down_days': 3, 'worst_day_pct': -11.1, 'deepest_fall_pct': -62.5}
+       no_big_days {'end_rs': 36346181, 'trades': 233, 'lost': 104, 'won': 129, 'up_days': 23, 'down_days': 11, 'worst_day_pct': -42.6, 'deepest_fall_pct': -64.1}
+       first18 {'end_rs': 4414809, 'trades': 129, 'lost': 62, 'won': 67, 'up_days': 10, 'down_days': 8, 'worst_day_pct': -42.9, 'deepest_fall_pct': -60.3}
+clock_fx_before_11_then_ts                           L118/294 all    Rs 86,15,85,003 | live L31/72 Rs 4,30,483 | first18  Rs 52,52,051 | last18  Rs 1,58,80,759 | costs  Rs 1,56,07,897 | nobig Rs 3,53,76,190 | +17 -10
+       real_costs_live10 {'end_rs': 209142, 'trades': 72, 'lost': 33, 'won': 39, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -17.1, 'deepest_fall_pct': -66.8}
+       no_big_days {'end_rs': 35376190, 'trades': 268, 'lost': 112, 'won': 156, 'up_days': 20, 'down_days': 14, 'worst_day_pct': -42.7, 'deepest_fall_pct': -63.8}
+       first18 {'end_rs': 5252051, 'trades': 143, 'lost': 63, 'won': 80, 'up_days': 8, 'down_days': 10, 'worst_day_pct': -42.9, 'deepest_fall_pct': -59.8}
+clock_ts_before_11_then_c20_9s                       L111/251 all    Rs 59,85,22,983 | live L26/60 Rs 3,55,668 | first18  Rs 40,08,646 | last18  Rs 1,44,93,665 | costs  Rs 1,67,65,295 | nobig Rs 1,21,57,006 | +15 -15
+       real_costs_live10 {'end_rs': 200692, 'trades': 60, 'lost': 28, 'won': 32, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -13.1, 'deepest_fall_pct': -62.8}
+       no_big_days {'end_rs': 12157006, 'trades': 230, 'lost': 107, 'won': 123, 'up_days': 22, 'down_days': 12, 'worst_day_pct': -34.8, 'deepest_fall_pct': -59.0}
+       first18 {'end_rs': 4008646, 'trades': 126, 'lost': 62, 'won': 64, 'up_days': 11, 'down_days': 7, 'worst_day_pct': -34.7, 'deepest_fall_pct': -54.6}
+fixed_fx_leader                                      L116/338 all     Rs 9,64,73,318 | live L28/71 Rs 1,68,227 | first18  Rs 13,37,392 | last18    Rs 69,98,177 | costs    Rs 62,07,862 | nobig Rs 1,01,69,924 | +16 -17
+       real_costs_live10 {'end_rs': 79266, 'trades': 71, 'lost': 29, 'won': 42, 'up_days': 5, 'down_days': 5, 'worst_day_pct': -21.3, 'deepest_fall_pct': -69.1}
+       no_big_days {'end_rs': 10169924, 'trades': 296, 'lost': 109, 'won': 187, 'up_days': 20, 'down_days': 14, 'worst_day_pct': -42.7, 'deepest_fall_pct': -64.4}
+       first18 {'end_rs': 1337392, 'trades': 166, 'lost': 66, 'won': 100, 'up_days': 9, 'down_days': 9, 'worst_day_pct': -42.8, 'deepest_fall_pct': -61.9}
+walkforward_leader_by_day_kind                       L112/246 all    Rs 41,01,80,511 | live L26/59 Rs 4,10,947 | first18  Rs 20,10,179 | last18  Rs 1,99,41,042 | costs  Rs 1,39,54,458 | nobig  Rs 76,86,329 | +14 -14
+       real_costs_live10 {'end_rs': 230834, 'trades': 59, 'lost': 27, 'won': 32, 'up_days': 6, 'down_days': 4, 'worst_day_pct': -12.2, 'deepest_fall_pct': -62.5}
+       no_big_days {'end_rs': 7686329, 'trades': 225, 'lost': 108, 'won': 117, 'up_days': 21, 'down_days': 13, 'worst_day_pct': -42.3, 'deepest_fall_pct': -69.3}
+       first18 {'end_rs': 2010179, 'trades': 126, 'lost': 65, 'won': 61, 'up_days': 9, 'down_days': 9, 'worst_day_pct': -42.8, 'deepest_fall_pct': -66.6}
+FOUR today                                           L115/257 all    Rs 33,91,32,844 | live L31/65 Rs 2,83,326 | first18  Rs 25,88,253 | last18  Rs 1,28,13,991 | costs  Rs 1,42,99,346 | nobig  Rs 61,62,329 | +0 -0
+       four real_costs_live10 {'end_rs': 140162, 'trades': 65, 'lost': 33, 'won': 32, 'up_days': 5, 'down_days': 5, 'worst_day_pct': -17.2, 'deepest_fall_pct': -66.8} 
+       four no_big {'end_rs': 6162329, 'trades': 236, 'lost': 111, 'won': 125, 'up_days': 20, 'down_days': 14, 'worst_day_pct': -34.6, 'deepest_fall_pct': -70.1}
+walk-forward picks: {'10-21': 'ts_c20_9y', '10-22': 'c20_9t', '10-23': 'c20_9s', '10-26': 'ts_c20_9y', '10-27': 'ts_c20_9y', '10-28': 'ts_c20_9y', '10-29': 'fx_c20_9y', '10-30': 'fx_c20_9y', '11-02': 'fx_c20_9y', '11-03': 'ts_c20_9y', '11-04': 'c20_9s', '11-05': 'c20_9s', '11-06': 'c20_9s', '11-09': 'ts_c20_9y', '11-11': 'c20_9s', '11-12': 'c20_9s', '11-13': 'c20_9s', '11-16': 'c20_9s', '11-17': 'ts_c20_9y', '11-18': 'c20_9s', '11-19': 'c20_9s', '11-20': 'c20_9s', '11-23': 'ts_c20_9y', '11-25': 'c20_9s', '11-26': 'c20_9s', '11-27': 'c20_9s', '11-30': 'c20_9s', '12-01': 'ts_c20_9y', '12-02': 'c20_9s', '12-03': 'c20_9s', '12-04': 'c20_9s', '12-07': 'c20_9s', '12-08': 'ts_c20_9y', '12-09': 'c20_9s', '12-10': 'c20_9s', '12-11': 'c20_9s'}
+
+per-day multiple of the account, Leader = ts_c20_9y | c20_9s | tp_c20_9y
+  EXPIRY first18 days  3  ts x     6.93  c20_9s x     4.69  tp x     6.93 | days c20_9s better 0 worse 3 same 0
+  EXPIRY last18  days  4  ts x    15.38  c20_9s x     9.12  tp x    15.38 | days c20_9s better 1 worse 3 same 0
+  EXPIRY live    days  2  ts x     2.77  c20_9s x     2.36  tp x     2.77 | days c20_9s better 0 worse 2 same 0
+  EXPIRY all     days  7  ts x   106.65  c20_9s x    42.75  tp x   106.65 | days c20_9s better 1 worse 6 same 0
+  OTHER  first18 days 15  ts x     4.05  c20_9s x     6.95  tp x     3.30 | days c20_9s better 5 worse 6 same 4
+  OTHER  last18  days 14  ts x     8.53  c20_9s x    13.29  tp x     7.04 | days c20_9s better 7 worse 4 same 3
+  OTHER  live    days  8  ts x     0.99  c20_9s x     1.50  tp x     0.92 | days c20_9s better 5 worse 1 same 2
+  OTHER  all     days 29  ts x    34.51  c20_9s x    92.34  tp x    23.24 | days c20_9s better 12 worse 10 same 7
+
+day by day (multiple): day kind ts c20_9s
+  2026-10-21 Wed     replay ts   -36.2%  c20_9s   -36.2%
+  2026-10-22 Thu     replay ts   -16.6%  c20_9s     3.2%
+  2026-10-23 Fri     replay ts   117.2%  c20_9s    66.9%
+  2026-10-26 Mon     replay ts   209.9%  c20_9s   209.9%
+  2026-10-27 Tue EXP replay ts  1076.9%  c20_9s   961.3%
+  2026-10-28 Wed     replay ts    20.1%  c20_9s    37.8%
+  2026-10-29 Thu     replay ts    47.2%  c20_9s    47.2%
+  2026-10-30 Fri     replay ts    -2.3%  c20_9s    -5.9%
+  2026-11-02 Mon     replay ts   -30.7%  c20_9s    13.6%
+  2026-11-03 Tue EXP replay ts   -21.6%  c20_9s   -32.5%
+  2026-11-04 Wed     replay ts    -8.5%  c20_9s   -15.4%
+  2026-11-05 Thu     replay ts     6.0%  c20_9s     3.2%
+  2026-11-06 Fri     replay ts    74.8%  c20_9s    74.8%
+  2026-11-09 Mon EXP replay ts   -24.8%  c20_9s   -34.6%
+  2026-11-11 Wed     replay ts    -3.3%  c20_9s    19.0%
+  2026-11-12 Thu     replay ts     7.0%  c20_9s    13.7%
+  2026-11-13 Fri     replay ts   -17.4%  c20_9s   -20.1%
+  2026-11-16 Mon     replay ts   -34.8%  c20_9s   -42.9%
+  2026-11-17 Tue EXP replay ts   347.3%  c20_9s   364.8%
+  2026-11-18 Wed     replay ts    16.9%  c20_9s    29.9%
+  2026-11-19 Thu     replay ts   111.9%  c20_9s   105.6%
+  2026-11-20 Fri     replay ts    95.2%  c20_9s   111.0%
+  2026-11-23 Mon EXP replay ts    24.1%  c20_9s   -17.0%
+  2026-11-25 Wed     replay ts    18.4%  c20_9s    11.1%
+  2026-11-26 Thu     replay ts    34.9%  c20_9s    26.8%
+  2026-11-27 Fri     replay ts    11.9%  c20_9s    11.9%
+  2026-11-30 Mon     live   ts    11.4%  c20_9s    11.4%
+  2026-12-01 Tue EXP live   ts    53.5%  c20_9s    36.6%
+  2026-12-02 Wed     live   ts    12.2%  c20_9s    31.1%
+  2026-12-03 Thu     live   ts   -15.8%  c20_9s    -6.4%
+  2026-12-04 Fri     live   ts    -3.7%  c20_9s    11.5%
+  2026-12-07 Mon     live   ts     3.1%  c20_9s    -9.8%
+  2026-12-08 Tue EXP live   ts    80.5%  c20_9s    73.0%
+  2026-12-09 Wed     live   ts    -9.2%  c20_9s    -2.2%
+  2026-12-10 Thu     live   ts   -13.6%  c20_9s    -7.7%
+  2026-12-11 Fri     live   ts    20.6%  c20_9s    20.6%
+
+ordinary days, c20_9s over ts ratio: best [(1.64, '11-02'), (1.24, '10-22'), (1.23, '11-11'), (1.17, '12-02')] worst [(0.92, '11-04'), (0.88, '11-16'), (0.88, '12-07'), (0.77, '10-23')]
+ratio all ordinary days 2.676 without its best day 1.632 without best two 1.318
+
+#### worked: hybrid
+
+live days rule/four: [(1.169, '12-02'), (1.158, '12-04'), (1.111, '12-03'), (1.078, '12-09'), (1.067, '12-10'), (1.0, '12-11'), (1.0, '12-08'), (1.0, '12-01'), (1.0, '11-30'), (0.875, '12-07')]
+  2026-12-02 rule: day +31.1%
+      09:21:01 -> 10:17:57  noise_brk    PE 25750.0   246.00 ->  270.85   +10.1%  COUNCIL STALL_LOCK
+      10:19:03 -> 10:54:31  c20_9s       PE 25700.0   238.75 ->  268.65   +12.5%  COUNCIL STALL_LOCK
+      11:33:00 -> 12:11:06  noise_brk    PE 25700.0   239.90 ->  265.60   +10.7%  COUNCIL STALL_LOCK
+      12:13:22 -> 12:34:55  c20_9s       PE 25650.0   228.30 ->  218.25    -4.4%  COUNCIL FWD_TRAIL
+  2026-12-02 four: day +12.2%
+      09:21:01 -> 10:17:57  noise_brk    PE 25750.0   246.00 ->  270.85   +10.1%  COUNCIL STALL_LOCK
+      10:19:03 -> 10:35:07  ts_c20_9y    PE 25700.0   238.75 ->  245.35    +2.8%  COUNCIL STALL
+      10:55:33 -> 11:19:53  ts_c20_9y    PE 25650.0   244.70 ->  219.10   -10.5%  COUNCIL FWD_TRAIL
+      11:33:00 -> 12:11:06  noise_brk    PE 25700.0   239.90 ->  265.60   +10.7%  COUNCIL STALL_LOCK
+  2026-12-07 rule: day -9.8%
+      09:25:05 -> 09:46:44  apex_edge    CE 25650.0   183.20 ->  219.15   +19.6%  TARGET (premium +20.1 %)
+      10:16:51 -> 10:19:14  spot_orb45   PE 25800.0   158.15 ->  141.00   -10.8%  STOP (premium -10.8 %, hard stop -10 %)
+      12:25:31 -> 12:29:18  c20_9s       PE 25750.0   111.85 ->   94.60   -15.4%  COUNCIL SL
+  2026-12-07 four: day +3.1%
+      09:25:05 -> 09:46:44  apex_edge    CE 25650.0   183.20 ->  219.15   +19.6%  TARGET (premium +20.1 %)
+      10:16:51 -> 10:19:14  spot_orb45   PE 25800.0   158.15 ->  141.00   -10.8%  STOP (premium -10.8 %, hard stop -10 %)
+      10:25:30 -> 10:40:31  ts_c20_9y    PE 25800.0   126.95 ->  127.40    +0.4%  COUNCIL STALL
+      11:31:27 -> 11:46:28  ts_c20_9y    CE 25750.0   112.20 ->  108.05    -3.7%  COUNCIL STALL
+all days rule/four: best [(1.64, '11-02'), (1.24, '10-22'), (1.23, '11-11'), (1.17, '12-02'), (1.16, '12-04')] worst [(0.94, '11-25'), (0.92, '11-04'), (0.88, '11-16'), (0.88, '12-07'), (0.77, '10-23')]
+ratio all days 2.68 without best day 1.63 without best three 1.07 | first18 1.72 last18 1.56 live 1.52 | expiry days 1.0 ordinary days 2.68
+books used (trades, lost, multiple): {'noise_brk': (51, 25, 0.99), 'c20_9s': (49, 23, 9.04), 'spot_orb45': (29, 9, 4.8), 'apex_edge': (49, 18, 11.39), 'ts_c20_9y': (67, 33, 20.23)}
+
+#### worked: clock
+
+live days rule/four: [(1.741, '12-11'), (1.247, '12-01'), (1.233, '12-04'), (1.111, '12-03'), (1.097, '12-07'), (1.078, '12-09'), (1.067, '12-10'), (1.029, '12-02'), (1.0, '11-30'), (0.93, '12-08')]
+  2026-12-11 rule: day +109.9%
+      10:02:21 -> 10:06:34  fx_c20_9y    CE 25700.0   182.25 ->  193.30    +6.1%  FORECAST EXIT (edge -0.069 below -0.058 after a gain of 6.3 %)
+      10:14:46 -> 10:24:55  apex_edge    CE 25700.0   171.40 ->  153.85   -10.2%  STOP (premium -10.2 %)
+      10:58:26 -> 11:28:26  apex_edge    PE 25750.0   172.70 ->  185.25    +7.3%  TIME (max hold 30 min)
+      11:50:43 -> 13:02:55  c20_9s       CE 25650.0   179.10 ->  303.85   +69.7%  COUNCIL FWD_TRAIL
+      14:03:01 -> 14:10:08  noise_brk    CE 25900.0   158.90 ->  180.65   +13.7%  COUNCIL STALL_LOCK
+      14:30:37 -> 15:00:00  apex_edge    CE 25900.0   153.85 ->  163.95    +6.6%  TIME (15:00 book flatten)
+  2026-12-11 four: day +20.6%
+      10:02:21 -> 10:14:53  ts_c20_9y    CE 25700.0   182.25 ->  170.85    -6.3%  COUNCIL FWD_TRAIL
+      10:58:26 -> 11:28:26  apex_edge    PE 25750.0   172.70 ->  185.25    +7.3%  TIME (max hold 30 min)
+      12:20:20 -> 12:36:54  spot_orb45   CE 25750.0   165.30 ->  191.50   +15.8%  BOOK at 25800 25800.0
+      12:58:00 -> 13:50:27  noise_brk    CE 25900.0   161.00 ->  137.55   -14.6%  COUNCIL FWD_TRAIL
+      14:03:01 -> 14:10:08  noise_brk    CE 25900.0   158.90 ->  180.65   +13.7%  COUNCIL STALL_LOCK
+      14:30:37 -> 15:00:00  apex_edge    CE 25900.0   153.85 ->  163.95    +6.6%  TIME (15:00 book flatten)
+  2026-12-08 rule: day +67.9%
+      09:32:05 -> 09:49:15  apex_edge    CE 25850.0   126.35 ->  153.30   +21.3%  TARGET (premium +21.3 %)
+      09:54:39 -> 09:58:03  fx_c20_9y    PE 26000.0    73.45 ->   62.00   -15.6%  COUNCIL SL
+      10:09:01 -> 10:26:02  spot_orb45   CE 25900.0   117.60 ->  226.55   +92.6%  BOOK at 26100 26100.0 (locked +18 % at 10:15:05)
+      10:39:43 -> 10:41:54  apex_edge    PE 26200.0   122.65 ->  147.95   +20.6%  TARGET (premium +20.6 %)
+      11:28:22 -> 11:37:12  c20_9s       CE 26100.0    82.15 ->   69.40   -15.5%  COUNCIL SL
+      11:52:55 -> 12:05:29  c20_9s       PE 26150.0    77.50 ->  121.55   +56.8%  COUNCIL PREM_TRAIL
+      12:09:44 -> 12:10:47  c20_9s       PE 26050.0    69.85 ->   58.70   -16.0%  COUNCIL SL
+      13:13:25 -> 13:13:44  c20_9s       CE 26000.0    83.70 ->   86.05    +2.8%  COUNCIL BE_LOCK
+      13:28:31 -> 13:29:04  c20_9s       CE 26000.0    57.75 ->   48.55   -15.9%  COUNCIL SL
+      13:37:36 -> 13:42:42  apex_edge    PE 26050.0    68.40 ->   60.10   -12.1%  STOP (premium -12.1 %)
+      14:04:51 -> 14:05:29  c20_9s       PE 26000.0    40.15 ->   34.20   -14.8%  COUNCIL SL
+      14:29:15 -> 14:30:05  c20_9s       CE 26000.0    26.40 ->   25.85    -2.1%  COUNCIL BE_LOCK
+  2026-12-08 four: day +80.5%
+      09:32:05 -> 09:49:15  apex_edge    CE 25850.0   126.35 ->  153.30   +21.3%  TARGET (premium +21.3 %)
+      09:54:39 -> 09:58:03  ts_c20_9y    PE 26000.0    73.45 ->   62.00   -15.6%  COUNCIL SL
+      10:09:01 -> 10:26:02  spot_orb45   CE 25900.0   117.60 ->  226.55   +92.6%  BOOK at 26100 26100.0 (locked +18 % at 10:15:05)
+      10:39:43 -> 10:41:54  apex_edge    PE 26200.0   122.65 ->  147.95   +20.6%  TARGET (premium +20.6 %)
+      10:49:19 -> 10:56:30  ts_c20_9y    CE 26050.0    87.90 ->   90.60    +3.1%  COUNCIL BE_LOCK
+      11:28:22 -> 11:37:12  ts_c20_9y    CE 26100.0    82.15 ->   69.40   -15.5%  COUNCIL SL
+      11:52:55 -> 12:03:21  ts_c20_9y    PE 26150.0    77.50 ->  126.60   +63.4%  COUNCIL TP
+      12:04:22 -> 12:05:46  ts_c20_9y    PE 26100.0    90.75 ->   76.40   -15.8%  COUNCIL SL
+      13:13:25 -> 13:13:44  ts_c20_9y    CE 26000.0    83.70 ->   86.05    +2.8%  COUNCIL BE_LOCK
+      13:28:31 -> 13:29:04  ts_c20_9y    CE 26000.0    57.75 ->   48.55   -15.9%  COUNCIL SL
+      13:37:36 -> 13:42:42  apex_edge    PE 26050.0    68.40 ->   60.10   -12.1%  STOP (premium -12.1 %)
+      14:04:51 -> 14:05:29  ts_c20_9y    PE 26000.0    40.15 ->   34.20   -14.8%  COUNCIL SL
+      14:29:15 -> 14:30:05  ts_c20_9y    CE 26000.0    26.40 ->   25.85    -2.1%  COUNCIL BE_LOCK
+all days rule/four: best [(2.86, '11-09'), (1.74, '12-11'), (1.64, '11-02'), (1.25, '12-01'), (1.24, '10-22')] worst [(0.93, '12-08'), (0.88, '11-16'), (0.77, '10-23'), (0.72, '11-17'), (0.6, '10-27')]
+ratio all days 7.53 without best day 2.63 without best three 0.92 | first18 2.92 last18 2.58 live 3.59 | expiry days 1.42 ordinary days 5.31
+books used (trades, lost, multiple): {'noise_brk': (50, 24, 1.15), 'fx_c20_9y': (76, 26, 3.9), 'spot_orb45': (28, 8, 5.35), 'apex_edge': (50, 19, 10.22), 'c20_9s': (83, 36, 112.6)}
+variants in summary.json 792 | total 35 s

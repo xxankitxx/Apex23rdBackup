@@ -1,0 +1,7 @@
+--- before:research/ui30/break/K2/root/tests/trade_view_25dec.cjs
++++ now:tests/trade_view_25dec.cjs
+@@ -74,2 +74,4 @@
+   const g=page();g.set(flat());assert.equal(g.view().buysUntil,'14:45');assert.equal(g.view().buysOpen,true);
++  g.set(flat({now:'2026-12-24 09:16:00',entry_window:'09:25-14:45'}));assert.equal(g.refresh().buysFrom,'09:25');
++  g.set(flat({now:'2026-12-24 09:25:00',entry_window:'09:25-14:45'}));assert.equal(g.refresh().buysFrom,null);
+   g.set(flat({now:'2026-12-24 14:45:00'}));assert.equal(g.refresh().buysOpen,false);

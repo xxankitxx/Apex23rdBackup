@@ -1,0 +1,138 @@
+== chk2.py
+fair control: same waits, but any 5 %-up trade still open at that wait (not only the ones that fired)
+(1, 3) 912 rule -0.68 any open trade -0.29 better by -0.38 rule beats 27 % of draws expiry -1.25 (686) other +1.05 (226)
+(1, 6) 291 rule -0.30 any open trade -0.15 better by -0.15 rule beats 50 % of draws expiry -0.87 (251) other +3.22 (40)
+(1, 10) 96 rule +0.70 any open trade -0.27 better by +0.97 rule beats 75 % of draws expiry +0.71 (95) other -0.51 (1)
+(2, 1) 2252 rule +0.07 any open trade -0.18 better by +0.25 rule beats 85 % of draws expiry -1.01 (758) other +0.61 (1494)
+(2, 2) 1265 rule +0.76 any open trade -0.21 better by +0.98 rule beats 100 % of draws expiry +0.28 (592) other +1.18 (673)
+(2, 4) 425 rule +0.85 any open trade -0.14 better by +0.99 rule beats 97 % of draws expiry +1.33 (374) other -2.66 (51)
+(3, 0) 3372 rule -0.26 any open trade -0.18 better by -0.09 rule beats 40 % of draws expiry -1.17 (1171) other +0.22 (2201)
+(3, 1) 2677 rule -0.18 any open trade -0.22 better by +0.03 rule beats 57 % of draws expiry -0.79 (880) other +0.11 (1797)
+(3, 2) 1862 rule -0.08 any open trade -0.29 better by +0.21 rule beats 75 % of draws expiry -1.10 (572) other +0.38 (1290)
+(4, 0.5) 3299 rule -0.61 any open trade -0.20 better by -0.41 rule beats 2 % of draws expiry -1.03 (1378) other -0.32 (1921)
+(4, 0.25) 2515 rule -0.51 any open trade -0.24 better by -0.27 rule beats 15 % of draws expiry -0.90 (1034) other -0.23 (1481)
+(4, 0) 1959 rule -0.49 any open trade -0.21 better by -0.28 rule beats 10 % of draws expiry -0.80 (777) other -0.29 (1182)
+(5, 3) 1516 rule -0.11 any open trade -0.23 better by +0.12 rule beats 70 % of draws expiry -1.05 (516) other +0.38 (1000)
+(5, 5) 656 rule +0.14 any open trade -0.22 better by +0.36 rule beats 82 % of draws expiry -0.01 (184) other +0.20 (472)
+(5, 8) 258 rule -0.31 any open trade -0.24 better by -0.07 rule beats 40 % of draws expiry -3.37 (72) other +0.88 (186)
+(6, 1) 1306 rule -0.64 any open trade -0.13 better by -0.51 rule beats 5 % of draws expiry -0.70 (1086) other -0.33 (220)
+(6, 2) 310 rule +0.16 any open trade -0.29 better by +0.45 rule beats 67 % of draws expiry +0.39 (293) other -3.92 (17)
+(6, 3) 95 rule +3.10 any open trade -0.10 better by +3.21 rule beats 100 % of draws expiry +3.68 (93) other -23.87 (2)
+other side 2 %, by day
+day   2026-10-21  2026-10-22  2026-10-23  2026-10-26  2026-10-27  2026-10-28  2026-10-29  2026-10-30  2026-11-02  2026-11-03  2026-11-04  2026-11-05  2026-11-06  2026-11-09  2026-11-11  2026-11-12  2026-11-13  2026-11-16  2026-11-17  2026-11-18  2026-11-19  2026-11-20  2026-11-23  2026-11-25  2026-11-26  2026-11-27  2026-11-30  2026-12-01  2026-12-02  2026-12-03  2026-12-04  2026-12-07  2026-12-08  2026-12-09  2026-12-10  2026-12-11  2026-12-14  2026-12-15  2026-12-16  2026-12-17  2026-12-18  2026-12-21  2026-12-22  2026-12-23  2026-12-24
+size         5.0         1.0         7.0         9.0        21.0        12.0         4.0        28.0        17.0        49.0        28.0        25.0        36.0        17.0        19.0        12.0         9.0        24.0        61.0        12.0        10.0        23.0        77.0        43.0        21.0        56.0        38.0        94.0        12.0         2.0        18.0        24.0       100.0        14.0         3.0        18.0        28.0        63.0        11.0        19.0        13.0        31.0       110.0        20.0        21.0
+sum          7.0       -14.0      -108.0        -5.0       129.0       -26.0       -13.0       185.0      -160.0       269.0      -107.0        56.0       -19.0        -7.0       126.0        72.0        13.0        70.0       172.0        40.0        17.0        75.0       -31.0      -229.0        48.0       212.0        50.0      -179.0         5.0       -14.0       183.0       -68.0       -37.0        28.0       -27.0       146.0       -29.0        70.0        -9.0        44.0        76.0        70.0      -219.0         2.0       101.0
+b       RAW  fade_switch_r002  c20_8x  fade_switch  n02_ctl_mr  spot_dual_rg  spot_dual  t28_ivfall  t28_cheapK  adv_expand  t28_tt8  apex_edge  lvl_trail_rx_be  spot_ft_prem10  t28_mh15  t28_fill  t28_cheap  edge_bracket_only  spot_dc12_t12_first  t28_nohigh  spot_dc12_t12  n01_ctl_price  n01_ctl_price_ind  spot_pb45  spot_dual_lvl  spot_dc12_t12_first_r003  t28_st20  lvl_trail_re  lvl_trail_rx  spot_dc12_t12_1130  t28_req  lvl_trail_be  t28_gap  t28_fwd  t28_dur20  t28_d46_fill  t28_ts  t28_gap_ts  spot_dc12_t12_nolock  t28_core_fill  t28_all  lvl_trail_rx_c10  t28_bidpile  lvl_trail  t28_d46  t28_core  edge_breakout  premium_momentum
+size  38.00             48.00   32.00        63.00        59.0         60.00      64.00       35.00       51.00        55.0    46.00      30.00            49.00           77.00     44.00      65.0      44.00              59.00                82.00       48.00          61.00          56.00              56.00      56.00          51.00                     61.00     53.00         49.00         49.00               43.00    45.00         50.00    48.00    51.00      41.00         58.00    49.0        49.0                 63.00           53.0    53.00             50.00        46.00      50.00    42.00     38.00          33.00              46.0
+mean  -4.77             -2.52   -2.31        -1.21        -0.2         -0.13      -0.12       -0.07       -0.01        -0.0     0.02       0.12             0.52            0.71      0.77       0.8       1.06               1.07                 1.23        1.47           1.49           1.49               1.49       1.56           1.58                      1.65      1.66          1.74          1.74                1.76     1.76          1.81     1.97     2.06       2.07          2.12     2.2         2.2                  2.27            2.3     2.32              2.33         2.85       3.01     3.03      3.15           4.37               5.9
+                         n         lost        rest      
+per                     30  early    30 early    30 early
+book                                                     
+apex_edge             54.0   14.0  0.30  0.14  3.12  2.64
+c20_9e               138.0   19.0  0.29  0.16 -1.90  5.13
+edge_gate_only        51.0   16.0  0.27  0.25 -1.26 -2.12
+futures_only         109.0   81.0  0.27  0.11 -0.68 -0.52
+m1.5_s0.4             17.0   14.0  0.35  0.07 -1.93  0.64
+m2.0_s0.4             17.0   14.0  0.35  0.07 -1.93  0.64
+n01_ctl_price        320.0    NaN  0.17   NaN -0.64   NaN
+rev_fbreak            15.0    NaN  0.27   NaN  7.29   NaN
+s01_ctl_sfut          37.0    NaN  0.19   NaN -2.24   NaN
+s03_recruit          166.0    NaN  0.08   NaN  0.75   NaN
+spot_dc12_t12_first  447.0  217.0  0.22  0.19 -0.59 -0.19
+spot_dual            128.0   55.0  0.41  0.44 -0.95 -2.71
+spot_pb45             78.0   43.0  0.36  0.40 -2.63 -4.34
+t28_fwd              130.0   22.0  0.35  0.32 -1.16 -2.68
+t28_gap              112.0   27.0  0.38  0.30 -0.90 -0.77
+thr_hw                63.0    NaN  0.21   NaN  0.96   NaN
+all up5 losers 1591 never +10 0.74 touched within 2 min 0.66
+[waited 37 s, ran 20 s, 296 MB]
+== ldr.py
+from 21 Nov c20_9y real 130 up5 86 lost 31% up10 60 lost 13%
+from 21 Nov c20_9y rebuilt 130 up5 83 lost 29% up10 61 lost 13%
+from 21 Nov c20_9y random 2600 up5 1776 lost 29% up10 1323 lost 14%
+from 21 Nov c20_9x real 142 up5 97 lost 33% up10 67 lost 13%
+from 21 Nov c20_9x rebuilt 142 up5 93 lost 30% up10 65 lost 12%
+from 21 Nov c20_9x random 852 up5 565 lost 31% up10 398 lost 13%
+before c20_9y real 45 up5 36 lost 53% up10 26 lost 35%
+before c20_9y rebuilt 45 up5 34 lost 21% up10 22 lost 5%
+before c20_9y random 900 up5 601 lost 25% up10 410 lost 10%
+before c20_9x real 70 up5 53 lost 51% up10 43 lost 40%
+before c20_9x rebuilt 70 up5 51 lost 16% up10 36 lost 6%
+before c20_9x random 420 up5 281 lost 21% up10 183 lost 9%
+real
+                          n  straight  small     u5    u10
+book                                                      
+apex_edge              76.0     0.079  0.184  0.118  0.092
+c20_9x                169.0     0.112  0.189  0.172  0.095
+c20_9y                156.0     0.115  0.199  0.160  0.096
+edge_bracket_only     197.0     0.091  0.239  0.127  0.122
+edge_breakout         147.0     0.068  0.279  0.129  0.102
+fade_switch          1271.0     0.265  0.225  0.020  0.005
+futures_only          236.0     0.208  0.275  0.110  0.021
+premium_momentum      428.0     0.180  0.294  0.089  0.068
+random_entry          163.0     0.215  0.337  0.092  0.012
+spot_dc12_t12_first  1163.0     0.237  0.335  0.071  0.015
+spot_ft_prem10        890.0     0.158  0.201  0.145  0.000
+random
+                          n  straight  small     u5    u10
+book                                                      
+apex_edge            1520.0     0.145  0.218  0.139  0.097
+c20_9x               1014.0     0.126  0.207  0.141  0.056
+c20_9y               3120.0     0.122  0.193  0.123  0.065
+edge_bracket_only    3940.0     0.150  0.211  0.139  0.106
+edge_breakout        2940.0     0.132  0.214  0.150  0.075
+fade_switch          7626.0     0.281  0.239  0.020  0.003
+futures_only         1416.0     0.295  0.302  0.077  0.018
+premium_momentum     2568.0     0.220  0.274  0.114  0.054
+random_entry          978.0     0.254  0.344  0.067  0.018
+spot_dc12_t12_first  6978.0     0.252  0.317  0.070  0.014
+spot_ft_prem10       5340.0     0.148  0.194  0.149  0.000
+[waited 151 s, ran 7 s, 116 MB]
+== real.py
+2026-12-01 12:39:20 25900 CE 83.5 (2: spot_pb45, spot_pb45_r002) dte0
+   best +11.4% at 12:41:54, Nifty +13, vol +1.9%, other side -10%, big stocks 60 s +10 vs Nifty +9, volume x3.8 | 5 off at 12:42:04, zero at 12:42:29 | sold 13:02:52 -53.5%, Nifty -69, vol -0.3% | STOP (impulse origin 25879.4)
+2026-12-01 14:12:43 25900 CE 48.95 (1: premium_momentum) dte0
+   best +10.8% at 14:13:19, Nifty +6, vol -0.0%, other side -9%, big stocks 60 s +9 vs Nifty +10, volume x0.7 | 5 off at 14:13:24, zero at 14:13:32 | sold 14:17:28 -28.9%, Nifty -9, vol -9.7% | STOP
+2026-12-08 14:28:58 25950 CE 59.5 (1: m2.0_s0.5_d20) dte0
+   best +23.1% at 14:30:26, Nifty +10, vol +9.2%, other side -25%, big stocks 60 s +7 vs Nifty +6, volume x0.7 | 5 off at 14:30:29, zero at 14:31:07 | sold 14:51:25 -49.5%, Nifty -22, vol +7.6% | STOP
+2026-12-08 14:06:41 26000 PE 33.75 (1: premium_momentum) dte0
+   best +10.4% at 14:10:41, Nifty +12, vol +2.6%, other side -12%, big stocks 60 s +12 vs Nifty +8, volume x0.1 | 5 off at 14:10:46, zero at 14:11:05 | sold 14:12:10 -40.2%, Nifty -13, vol -2.3% | STOP
+2026-12-08 14:43:30 25950 CE 50.6 (1: random_entry) dte0
+   best +12.2% at 14:45:09, Nifty +5, vol -2.0%, other side -18%, big stocks 60 s +2 vs Nifty +5, volume x0.4 | 5 off at 14:45:18, zero at 14:45:34 | sold 14:50:36 -37.1%, Nifty -15, vol +6.3% | STOP
+2026-12-08 13:52:00 26000 CE 37.0 (1: premium_momentum) dte0
+   best +15.1% at 13:52:48, Nifty +7, vol +2.4%, other side -10%, big stocks 60 s +12 vs Nifty +10, volume x0.2 | 5 off at 13:52:56, zero at 13:53:17 | sold 14:04:47 -34.8%, Nifty -24, vol +2.8% | STOP
+2026-12-08 13:13:29 26000 CE 91.5 (1: m2.0_s0.5_d20) dte0
+   best +11.0% at 13:13:34, Nifty +8, vol +0.3%, other side -26%, big stocks 60 s +61 vs Nifty +54, volume x3.7 | 5 off at 13:13:36, zero at 13:13:41 | sold 13:18:03 -32.7%, Nifty -31, vol -0.7% | STOP
+2026-12-08 13:21:55 26050 PE 65.15 (1: straddle_spike) dte0
+   best +8.6% at 13:23:33, Nifty +8, vol -3.4%, other side -17%, big stocks 60 s +11 vs Nifty +9, volume x0.9 | 5 off at 13:23:34, zero at 13:23:38 | sold 13:26:58 -21.8%, Nifty -15, vol -3.1% | STOP
+2026-12-15 13:47:11 26000 PE 55.8 (1: premium_momentum) dte0
+   best +16.5% at 13:48:23, Nifty +11, vol -3.8%, other side -17%, big stocks 60 s +14 vs Nifty +9, volume x0.2 | 5 off at 13:48:28, zero at 13:49:05 | sold 14:00:49 -30.2%, Nifty -14, vol +2.3% | STOP
+2026-12-15 14:00:12 25950 CE 36.75 (1: straddle_spike) dte0
+   best +25.2% at 14:01:37, Nifty +8, vol +3.0%, other side -20%, big stocks 60 s +11 vs Nifty +6, volume x0.3 | 5 off at 14:01:38, zero at 14:02:05 | sold 14:12:46 -26.4%, Nifty -9, vol -6.8% | STOP
+2026-12-18 12:25:12 25800 PE 143.2 (3: spot_dual, spot_dual_rg, spot_pb45) dte4
+   best +16.9% at 13:28:04, Nifty +38, vol -0.4%, other side -19%, big stocks 60 s +29 vs Nifty +23, volume x2.2 | 5 off at 13:28:22, zero at 13:32:33 | sold 14:28:16 -21.6%, Nifty -39, vol -4.0% | STOP (impulse origin 25784.8)
+2026-12-22 14:32:15 25450 PE 45.25 (2: n01_ctl_price, n01_ctl_price_ind) dte0
+   best +10.2% at 14:34:40, Nifty +10, vol -10.7%, other side -32%, big stocks 60 s +4 vs Nifty +4, volume x0.5 | 5 off at 14:34:43, zero at 14:34:55 | sold 14:35:32 -33.2%, Nifty -12, vol -1.0% | STOP
+2026-12-22 13:00:31 25250 CE 59.95 (1: premium_momentum) dte0
+   best +14.1% at 13:02:52, Nifty +10, vol -1.8%, other side -18%, big stocks 60 s +8 vs Nifty +12, volume x1.1 | 5 off at 13:03:00, zero at 13:03:19 | sold 13:12:53 -22.6%, Nifty -16, vol +1.1% | STOP
+2026-12-22 13:50:56 25400 PE 37.7 (2: n01_ctl_price, n01_ctl_price_ind) dte0
+   best +10.1% at 13:52:04, Nifty +6, vol -1.2%, other side -11%, big stocks 60 s +5 vs Nifty +7, volume x3.0 | 5 off at 13:52:14, zero at 13:52:24 | sold 13:55:01 -22.2%, Nifty -8, vol -1.8% | STOP
+[waited 8 s, ran 17 s, 210 MB]
+== two2.py 0/6
+79 14825
+[waited 109 s, ran 47 s, 35 MB]
+== two2.py 1/6
+79 14641
+[waited 8 s, ran 54 s, 34 MB]
+== two2.py 2/6
+79 14527
+[waited 0 s, ran 46 s, 34 MB]
+== two2.py 3/6
+79 14621
+[waited 29 s, ran 46 s, 36 MB]
+== two2.py 4/6
+79 14737
+[waited 14 s, ran 42 s, 34 MB]
+== two2.py 5/6
+79 14694
+[waited 40 s, ran 40 s, 34 MB]

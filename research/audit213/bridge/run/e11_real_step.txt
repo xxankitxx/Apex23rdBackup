@@ -1,0 +1,16 @@
+2026-12-28 03:43:09 ENGINE registry v3: 137 instruments, weekly 2026-12-29, next 2027-01-05
+engine built in 0.0 s wall; items 137, options 84
+2026-12-28 03:43:14 mkt=10:00:00 ENGINE LIVE PAPER champion=conductor conductor=pair parallel=['trial_summit', 'trial_plan_pressure', 'trial_entry', 'conductor_y23', 'conductor_pf', 'conductor_p4', 'conductor_pp', 'conductor_pl']
+2026-12-28 03:43:14 mkt=10:00:00 ENGINE CONDUCTOR pool as of 2026-12-28: 2 pair(s) · apex_edge+free/full · spot_orb45+free/full
+2026-12-28 03:43:14 mkt=10:00:00 ENGINE CONDUCTOR PAIR: Pullback (apex_edge) first, Opening range (spot_orb45) second; no refusals; each trade leaves with its source book (docs/187, research/live23dec)
+2026-12-28 03:43:14 mkt=10:00:00 ENGINE FORECAST artefact for 2026-12-28: chronological: artefact 503e615a291e trained through 2026-11-11 · recorded as published 2026-11-11 16:36:35 IST, before the open of 2026-12-28
+2026-12-28 03:43:15 mkt=10:00:00 ENGINE mem_brk: no trade possible today: no nightly fall-levels file
+step 1: ok=True step 5968 ms | books 171 day 2026-12-28 | ctx keys 70 risk_only=None | link paused=False frames=1 detail='' log=[]
+step 2: ok=True step 21 ms | books 171 day 2026-12-28 | ctx keys 70 risk_only=None | link paused=False frames=2 detail='' log=[]
+step 3: ok=True step 17 ms | books 171 day 2026-12-28 | ctx keys 70 risk_only=None | link paused=False frames=3 detail='' log=[]
+RESULT: 25 frames from real engine steps accepted, paused=False, fault=None, detail=''; json sizes first [25735] then min 1208 max 7587
+tracked books: 46 | trades in tracked books: 0
+
+real	0m17.540s
+user	0m0.015s
+sys	0m0.140s

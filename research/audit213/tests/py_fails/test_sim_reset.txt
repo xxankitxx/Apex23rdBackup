@@ -1,0 +1,7 @@
+.E                                                                       [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_each_sim_run_gets_a_fresh_folder_and_continue_resumes_the_latest _
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96e3dfffd5004aaab74599c999d920a1\comparison.json
+=========================== short test summary info ===========================
+ERROR tests/test_sim_reset.py::test_each_sim_run_gets_a_fresh_folder_and_continue_resumes_the_latest
+1 passed, 1 error in 17.33s

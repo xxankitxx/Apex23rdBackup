@@ -1,0 +1,38 @@
+BASE rebuilt L30 {'days': 29, 'losing_days': 22, 'trades': 176, 'lost': 108, 'avg': np.float64(0.14), 'mid': np.float64(-4.21), 'best': np.float64(46.5), 'worst': np.float64(-13.4), 'avg_without_best2': np.float64(-0.33), 'day_avg': np.float64(1.53), 'was10_lost': 11, 'was10': 72}
+1 slow                     10 min        L30 day -0.58 [-2.54,+1.19] odd -1.60 even +0.43 w/o best -1.00 early -4.51 | trades 176->166 avg +0.14->+0.05 lost days 22->20 | out 10 (5 won, avg +1.6) in 0 (0 won, avg +0.0) chg days 10
+1 slow                     20 min        L30 day -0.59 [-4.39,+2.64] odd -3.18 even +2.00 w/o best -1.02 early -7.38 | trades 176->154 avg +0.14->+0.06 lost days 22->19 | out 22 (11 won, avg +0.7) in 0 (0 won, avg +0.0) chg days 16
+1 slow                     30 min        L30 day -0.01 [-5.48,+4.46] odd -4.00 even +3.99 w/o best -0.85 early -8.82 | trades 176->127 avg +0.14->+0.22 lost days 22->16 | out 49 (22 won, avg -0.1) in 0 (0 won, avg +0.0) chg days 20
+2 room                     k 0.75        L30 day -2.10 [-10.44,+4.18] odd -7.82 even +3.63 w/o best -2.98 early -13.01 | trades 176->135 avg +0.14->+0.04 lost days 22->19 | out 43 (17 won, avg -0.0) in 2 (0 won, avg -11.0) chg days 21
+2 room                     k 1           L30 day +1.62 [-0.10,+3.42] odd +1.80 even +1.44 w/o best +1.27 early -5.85 | trades 176->162 avg +0.14->+0.45 lost days 22->20 | out 15 (5 won, avg -3.4) in 1 (0 won, avg -3.4) chg days 12
+2 room                     k 1.25        L30 day +0.72 [+0.03,+1.65] odd +0.79 even +0.66 w/o best +0.34 early -0.11 | trades 176->173 avg +0.14->+0.27 lost days 22->22 | out 3 (0 won, avg -7.4) in 0 (0 won, avg +0.0) chg days 3
+3 not at high              1 %           L30 day +0.00 [+0.00,+0.00] odd +0.00 even +0.00 w/o best +0.00 early +0.00 | trades 176->176 avg +0.14->+0.14 lost days 22->22 | out 0 (0 won, avg +0.0) in 0 (0 won, avg +0.0) chg days 0
+3 not at high              2 %           L30 day +0.73 [+0.00,+1.67] odd +0.00 even +1.45 w/o best +0.39 early -0.47 | trades 176->172 avg +0.14->+0.30 lost days 22->22 | out 5 (1 won, avg -6.0) in 1 (0 won, avg -3.4) chg days 4
+3 not at high              4 %           L30 day +5.49 [+1.26,+11.14] odd +4.78 even +6.20 w/o best +3.38 early -1.39 | trades 176->165 avg +0.14->+0.87 lost days 22->22 | out 19 (3 won, avg -5.5) in 8 (3 won, avg +1.8) chg days 6
+4 strike normal days       0.46          L30 day -1.33 [-3.55,+0.52] odd -2.54 even -0.12 w/o best -1.71 early +4.36 | trades 176->180 avg +0.14->-0.08 lost days 22->21 | out 75 (30 won, avg -1.4) in 79 (29 won, avg -1.8) chg days 23
+4 strike normal days       nearest       L30 day -1.73 [-4.30,+0.20] odd -2.64 even -0.81 w/o best -2.07 early +4.43 | trades 176->179 avg +0.14->-0.13 lost days 22->22 | out 60 (23 won, avg -1.8) in 63 (22 won, avg -2.5) chg days 23
+4 strike normal days       one in        L30 day -0.85 [-1.70,-0.19] odd -1.16 even -0.53 w/o best -0.94 early -0.35 | trades 176->176 avg +0.14->+0.01 lost days 22->22 | out 74 (29 won, avg -1.5) in 74 (30 won, avg -1.8) chg days 23
+5 strike expiry            lag           L30 day -2.53 [-8.89,+2.10] odd -7.94 even +2.88 w/o best -3.29 early -3.07 | trades 176->175 avg +0.14->+0.04 lost days 22->22 | out 58 (21 won, avg +2.2) in 57 (19 won, avg +1.9) chg days 6
+5 strike expiry            nearest       L30 day -7.58 [-20.55,+1.56] odd -14.78 even -0.38 w/o best -9.62 early -2.74 | trades 176->175 avg +0.14->-0.81 lost days 22->22 | out 98 (36 won, avg +1.1) in 97 (32 won, avg -0.6) chg days 6
+5 strike expiry            two in        L30 day -1.11 [-3.15,+0.60] odd -3.05 even +0.82 w/o best -1.39 early +1.68 | trades 176->176 avg +0.14->-0.01 lost days 22->22 | out 45 (13 won, avg -0.5) in 45 (13 won, avg -1.1) chg days 6
+6 two together             slow20+room1  L30 day +0.27 [-4.04,+3.88] odd -1.97 even +2.51 w/o best -0.29 early -13.95 | trades 176->143 avg +0.14->+0.25 lost days 22->18 | out 34 (16 won, avg -0.4) in 1 (0 won, avg -3.4) chg days 19
+6 two together             slow20+high2  L30 day +0.14 [-3.76,+3.56] odd -3.18 even +3.45 w/o best -0.27 early -7.85 | trades 176->150 avg +0.14->+0.24 lost days 22->19 | out 27 (12 won, avg -0.5) in 1 (0 won, avg -3.4) chg days 20
+6 two together             room1+high2   L30 day +2.44 [+0.69,+4.40] odd +1.80 even +3.08 w/o best +2.12 early -6.32 | trades 176->158 avg +0.14->+0.65 lost days 22->20 | out 19 (5 won, avg -4.3) in 1 (0 won, avg -3.4) chg days 15
+7 ask again                2 min         L30 day +2.34 [+0.79,+4.12] odd +0.83 even +3.86 w/o best +1.81 early -2.55 | trades 176->170 avg +0.14->+0.63 lost days 22->21 | out 18 (5 won, avg -3.9) in 12 (5 won, avg +1.0) chg days 15
+7 ask again                5 min         L30 day +1.70 [+0.34,+3.36] odd +0.11 even +3.28 w/o best +1.15 early -2.55 | trades 176->172 avg +0.14->+0.51 lost days 22->21 | out 18 (5 won, avg -3.9) in 14 (5 won, avg -0.5) chg days 15
+7 ask again                10 min        L30 day +1.80 [+0.75,+3.32] odd +0.98 even +2.63 w/o best +1.26 early -2.55 | trades 176->174 avg +0.14->+0.50 lost days 22->22 | out 18 (5 won, avg -3.9) in 16 (6 won, avg -0.5) chg days 15
+8 opposite side of a spike structure     L30 day -1.51 [-9.00,+5.34] odd -8.66 even +5.64 w/o best -3.26 early -17.91 | trades 176->176 avg +0.14->-0.14 lost days 22->21 | out 22 (11 won, avg +0.7) in 22 (7 won, avg -1.6) chg days 16
+8 opposite side of a spike t28 exits     L30 day -2.48 [-8.89,+3.26] odd -8.02 even +3.05 w/o best -3.81 early -16.48 | trades 176->176 avg +0.14->-0.29 lost days 22->20 | out 22 (11 won, avg +0.7) in 22 (7 won, avg -2.7) chg days 16
+L30 slow 10            refused 10/75 lost 5 winners lost 5 refused avg +1.65 kept avg -1.84 | random drop at least as good 0.85
+L30 slow 20            refused 22/75 lost 11 winners lost 11 refused avg +0.69 kept avg -2.24 | random drop at least as good 0.88
+L30 slow 30            refused 49/75 lost 27 winners lost 22 refused avg -0.06 kept avg -3.85 | random drop at least as good 0.94
+L30 room 0.75 normal   refused 27/75 lost 16 winners lost 11 refused avg -1.07 kept avg -1.55 | random drop at least as good 0.59
+L30 room 1 normal      refused 13/75 lost 9 winners lost 4 refused avg -3.10 kept avg -1.02 | random drop at least as good 0.25
+L30 room 1.25 normal   refused 3/75 lost 3 winners lost 0 refused avg -7.35 kept avg -1.13 | random drop at least as good 0.17
+early slow 10          refused 2/26 lost 0 winners lost 2 refused avg +18.02 kept avg +2.30 | random drop at least as good 0.96
+early slow 20          refused 11/26 lost 2 winners lost 9 refused avg +4.85 kept avg +2.53 | random drop at least as good 0.67
+early slow 30          refused 17/26 lost 5 winners lost 12 refused avg +4.04 kept avg +2.51 | random drop at least as good 0.61
+early room 0.75 normal refused 12/26 lost 3 winners lost 9 refused avg +4.70 kept avg +2.50 | random drop at least as good 0.67
+early room 1 normal    refused 5/26 lost 2 winners lost 3 refused avg +0.98 kept avg +4.12 | random drop at least as good 0.32
+early room 1.25 normal refused 2/26 lost 1 winners lost 1 refused avg -1.48 kept avg +3.93 | random drop at least as good 0.35
+L30 same setups 75 {'0.46': -1.91, 'nearest': -1.87, 'band': -1.38, 'one in': -1.69}
+early same setups 26 {'0.46': 4.74, 'nearest': 4.73, 'band': 3.51, 'one in': 3.39}

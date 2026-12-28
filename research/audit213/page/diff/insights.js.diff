@@ -1,0 +1,231 @@
+80a81,147
+>   // One series per source. Prefer the full observer session (it runs with
+>   // the tab closed). Never splice extrema from incompatible chart histories.
+>   let srLocal=window.ApexExtremes?.create(), srSaved=window.ApexExtremes?.create();
+>   let srScope='',srRef=null,srShown='',srData=null;
+>   const srPrice=n=>Number.isFinite(n)?n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):'Unavailable';
+>   function dayLevels(s,a){
+>     const target=el('srDay');
+>     if(!target || !srLocal || typeof s?.now!=='string')return;
+>     const key=[s.mode,s.now.slice(0,10),s.w0].join('/');
+>     if(srScope!==key){
+>       srScope=key;srRef=srData=null;srShown='';
+>       srLocal.reset();srSaved.reset();
+>     }
+>     const t=s.published_s;
+>     if(a)srLocal.observe(s,a);
+>     const x=window.SessionPanel?.dayExtremes?.(s);
+>     if(x && x!==srRef){srSaved.restore(x,s);srRef=x;}
+>     const archive=srSaved.snapshot(), local=srLocal.snapshot();
+>     const use=archive && archive.last<=t;
+>     const r=srData=use?archive:local&&local.last<=t?local:null;
+>     const h=s.now.slice(11,19);
+>     const stage=h>='15:00:00'?'Frozen at 15:00':h<'09:15:00'?'Starts after 09:15':
+>       s.feed==='DONE'||s.phase==='CLOSED'?'Session closed':paused?'Paused':'Today';
+>     // A saved record must not look like continuous monitoring after a restart.
+>     // Clock offset is a diagnostic, never permission to accept an unseen price.
+>     const ahead=s.mode==='live'&&Number.isFinite(s.health?.lag_s)&&s.health.lag_s< -1 &&
+>       Number.isFinite(s.fut_trade_stamp_s)&&s.fut_trade_stamp_s>t;
+>     const active=h>='09:15:00'&&h<'15:00:00'&&s.phase!=='CLOSED'&&s.feed!=='DONE';
+>     const issue=!active?'':s.blackout?.on?'Data guard paused · waiting for fresh inputs':
+>       ahead?'Exchange timestamps ahead · check Windows clock sync. Some prices may be withheld.':
+>       paused?'Monitoring paused · records retained':
+>       r&&t-r.last>5?'No new measured S/R score in over 5 seconds · showing earlier records':'';
+>     const mark=[stage,issue,!!use,r?.first,r?.high.at,r?.low.at,r?.high.value,r?.low.value,
+>       Math.floor(r?.last||0)].join('/');
+>     if(srShown===mark)return;
+>     srShown=mark;
+>     const at=t=>new Date(Math.floor(t*1000)+19800000).toISOString().slice(11,19);
+>     const span=r?(use?'Observer':'This tab only')+' · '+at(r.first)+' – '+at(r.last):'09:15 – 15:00 IST';
+>     const cell=(label,n)=>`<span><small>${label}</small><strong>${n}</strong></span>`;
+>     const row=(name,p)=>`<div class="sr-event">${cell(name,tag(p.value))}${cell('Time · IST',esc(p.clock))}${cell('Nifty spot',srPrice(p.spot))}${cell('Futures',srPrice(p.fut))}</div>`;
+>     set(target,`<div class="sr-head"><strong>Support &amp; resistance · daily high and low</strong><span>${stage} · ${span}</span></div>`+
+>       (issue?'<div class="sr-key"><strong class="ins-need">'+esc(issue)+'</strong></div>':'')+
+>       (r?`<div class="sr-events">${row('Highest',r.high)}${row('Lowest',r.low)}</div>`+
+>         '<div class="sr-key">Nifty direction · + bullish, − bearish · first occurrence · after 09:15 and before 15:00 IST</div>':
+>         `<div class="sr-key">${h>='15:00:00'?'No eligible readings recorded':'Waiting for the first tested level'} · only observed scores count</div>`));
+>   }
+>   function signalSummary(a){
+>     const target=el('insSignal');
+>     if(!target || !a || !model.directionWord)return;
+>     const d=model.dials(a), show=a.coverage>=thin;
+>     const field=(k,val,sub,tone='quiet')=>`<div><small>${esc(k)}</small><strong class="ins-${tone}">${esc(val)}</strong><span>${esc(sub)}</span></div>`;
+>     const range=show&&Number.isFinite(a.directionLo)?'Range '+sig(a.directionLo)+' to '+sig(a.directionHi):'Waiting for coverage';
+>     const depth=a.exitVerdict, exit=depth==='top'?'Top bid covers all':depth==='sweep'?'Full depth shown':depth==='short'?'Depth short':'Full depth unknown';
+>     const verdict=a.score!=null?a.grade:'Withheld';
+>     const v=a.support;
+>     const note=a.score==null?(a.coverage<75?'Needs 75 covered':!a.rows?.[2]?.quality?'Waiting for queue':'Check quote, flow and size'):
+>       verdict==='Mixed'&&v?(!v.clear?'Votes disagree':v.without<35&&v.driver?'Depends on '+v.driver:'Missing evidence matters'):
+>       a.rows?.[0]?.setup?.state==='opposite'?'Opposite setup':a.counter?'Chart conflicts':a.pending?'Setup pending':'';
+>     set(target,field('Direction · '+a.strike+' '+a.side,model.directionWord(a)+(show?'  '+sig(a.net):''),range,
+>       a.direction==='for'?'plus':a.direction==='against'?'minus':'quiet')+
+>       field('Evidence',a.gradeVersion===2?verdict:number(a.coverage)+' of 100',
+>         a.gradeVersion===2?number(a.coverage)+' of 100 covered'+(note?' · '+note:''):'Strict grade · '+verdict,
+>         verdict==='Well supported'?'plus':verdict==='Poorly supported'?'minus':'quiet')+
+>       field('AVWAP setup',model.setupWord(a),model.setupNote(a),
+>         a.counter?'need':a.pending?'quiet':a.rows[0].confirmation===-1?'minus':'plus')+
+>       field('Exit depth',exit,d[2].text.replace(/^Exit · /,''),d[2].tone));
+>   }
+83c150
+<     const reading=v.score!=null ? tag(v.score)+' · '+esc(model.gradeWord(v.grade)) :
+---
+>     const reading=v.score!=null ? tag(v.score)+' · '+esc(v.grade==='Mixed'&&model.directionWord?model.directionWord(v):model.gradeWord(v.grade)) :
+194,197c261,281
+<   try {
+<     for(const m of JSON.parse(sessionStorage.getItem(SHELF)||'[]'))
+<       if(typeof m?.key==='string' && Number.isFinite(m.at) && m.call && m.share && m.lines && typeof m.lines==='object' && Array.isArray(m.rows)) memory.set(m.key,{...m,rows:new Map(m.rows)});
+<   } catch { memory.clear(); }
+---
+>   // Read the shelf only when the first publication supplies the exchange day and account.
+>   const shelfScope=s=>JSON.stringify([s.now?.slice(0,10),s.mode,s.champion,s.w0,s.conductor?.policy]);
+>   let shelfDay=null, lastRead=null, resumed=null;
+>   function restore(s) {
+>     const scope=shelfScope(s);
+>     if(scope===shelfDay) return;
+>     memory.clear(); pick=null; shownAt=awaySince=lastRead=resumed=coldAt=null;
+>     shelfDay=scope; shelved=0;
+>     try {
+>       for(const m of JSON.parse(sessionStorage.getItem(SHELF)||'[]')) {
+>         if(m?.scope!==scope || typeof m.key!=='string' || !Number.isFinite(m.at) ||
+>           !m.call || !m.share || !m.lines || typeof m.lines!=='object' || !Array.isArray(m.rows)) continue;
+>         memory.set(m.key,{...m,rows:new Map(m.rows)});
+>         if(Number.isFinite(m.seen) && m.seen<=s.published_s) lastRead=Math.max(lastRead??0,m.seen);
+>         const a=m.pick;
+>         if(!s.pos && !s.pos_pending && Number.isFinite(a?.strike) && ['CE','PE'].includes(a.side) &&
+>            m.key===model.steadyKey(s,a) && s.published_s>=m.at && s.published_s-m.at<=OLD_S)
+>           pick={side:a.side,strike:a.strike,since:null};
+>       }
+>     } catch { memory.clear(); pick=null; lastRead=null; }
+>   }
+201c285,291
+<     try { sessionStorage.setItem(SHELF,JSON.stringify([...memory.values()].filter(m=>at-m.at<=OLD_S).slice(-3).map(m=>({...m,six:null,due:null,rows:[...m.rows]})))); }
+---
+>     try {
+>       const on=pick && state?memory.get(model.steadyKey(state,pick)):null;
+>       const saved=[...memory.values()].filter(m=>at>=m.at && at-m.at<=OLD_S)
+>         .sort((a,b)=>Number(a===on)-Number(b===on)||a.at-b.at).slice(-3);
+>       sessionStorage.setItem(SHELF,JSON.stringify(saved.map(m=>({...m,scope:shelfDay,
+>         pick:m===on?{strike:pick.strike,side:pick.side}:null,six:null,due:null,rows:[...m.rows]}))));
+>     }
+249c339,340
+<     if(m.seen!=null && at-m.seen>3 && !m.back) m.back={at,n:m.call?.n||0};
+---
+>     if(m.seen!=null && resumed!=null && m.seen<resumed && at-resumed<SETTLE_S && at-m.seen>3 && !m.back)
+>       m.back={at:resumed,n:m.call?.n||0};
+286c377
+<         // basis (row 151): which price PAID is. sweep: the order book's offers for the whole quantity; touch: the best offer; ltp: the rule's price, no quote; null: not said
+---
+>         // basis (row 151): which price PAID is. sweep: the order book's offers for the whole quantity; touch: the best offer; ltp: the signal price, no quote; null: not said
+303a395,397
+>     // Both sides share the publication clock. Time spent looking at a different strike isn't a data gap.
+>     if(lastRead!=null && s.published_s-lastRead>3) resumed=s.published_s;
+>     if(lastRead==null || s.published_s>lastRead || lastRead-s.published_s>5) lastRead=s.published_s;
+392a487,491
+>   function journalWord(e) {
+>     if(e.gradeVersion===2)return e.grade+(e.pending?' · setup pending':e.counter?' · setup opposes':'');
+>     const x=model.recordedDirection?.(e);
+>     return x && e.grade==='Mixed'?model.directionWord(x)+' · strict grade Mixed':model.gradeWord(e.grade);
+>   }
+394c493
+<     if(e.score!=null) return tag(e.score)+' '+esc(model.gradeWord(e.grade));
+---
+>     if(e.score!=null) return tag(e.score)+' '+esc(journalWord(e));
+525a625,634
+>   function levelSummary(r){
+>     if(r.id!=='structure')return '';
+>     const g=r.facts?.gaps, rr=frame?.current?.side;
+>     const budget=g?'<p>Uncovered · prices missing '+number(g.missing)+' · untested '+number(g.untested)+' · limited tests '+number(g.shallow)+' pts</p>':'';
+>     const v=window.ApexExtremes?.view(srData,rr);
+>     if(!v)return budget;
+>     const mark=(label,m)=>`<p><strong>${label} ${tag(m.value)}</strong> · ${esc(m.clock)} IST · spot ${srPrice(m.spot)} · futures ${srPrice(m.fut)} · ${sig(m.points)} pts on ${pct(100*m.quality)} covered</p>`;
+>     return budget+`<div class="ins-meta">Day · ${rr==='PE'?'put view, signs reversed':'call view'} · 09:15 – 15:00 IST</div>`+
+>       mark('High',v.high)+mark('Low',v.low);
+>   }
+527c636
+<     try { explain(card.lastElementChild,r,`<div class="ins-meta">${r.quality?`Reading ${sig(r.value)} · Quality ${pct(100*r.quality)} · ${sig(r.points)} of ${r.budget} points`:`Unavailable · ${r.budget} points held back`}</div>`);
+---
+>     try { explain(card.lastElementChild,r,`<div class="ins-meta">${r.quality?`Reading ${sig(r.value)} · Quality ${pct(100*r.quality)} · ${sig(r.points)} of ${r.budget} points`:`Unavailable · ${r.budget} points held back`}</div>`+levelSummary(r));
+550a660,670
+>     if(e.gradeVersion===2&&e.score!=null){
+>       const reason=e.grade==='Well supported'?'Evidence favoured the option at entry.':
+>         e.grade==='Poorly supported'?'Evidence opposed the option at entry.':'The evidence was mixed at entry.';
+>       return reason+(e.counter?' The chart setup opposed the balance.':e.pending?' The exact chart setup was unconfirmed.':'')+
+>         ' The outcome does not revise this assessment.';
+>     }
+>     const x=e.levelRoom&&model.recordedDirection?.(e);
+>     if(x && (e.grade==='Mixed'||e.score==null) && (x.direction==='for'||x.direction==='against'))
+>       return (x.direction==='for'?'Evidence favoured this option':'Evidence opposed this option')+
+>         ' before entry. '+(e.score==null?'Strict grade unavailable.':'Strict grade Mixed.')+
+>         (e.pending?' The exact chart setup was unconfirmed.':'');
+560c680
+<     const basisWord={sweep:'order book',touch:'top quote',ltp:'no quote'};
+---
+>     const basisWord={sweep:'order book',touch:'best price',ltp:'no quote'};
+569c689
+<         `<span><i>${label}</i> ${esc(x.clock)} · ${x.coverage>=thin||x.score!=null?sig(x.net)+' pts on ':'thin · '}${number(x.coverage)} covered${x.score!=null?' · '+esc(model.gradeWord(x.grade)):''}`+
+---
+>         `<span><i>${label}</i> ${esc(x.clock)} · ${x.coverage>=thin||x.score!=null?sig(x.net)+' pts on ':'thin · '}${number(x.coverage)} covered${x.score!=null?' · '+esc(journalWord(x)):''}`+
+575a696
+>         (st.verified?one('First numeric',st.verified,' · '+secs(st.verified.lag)+' after fill'):'')+
+631c752
+<     const sweep=a.sizeBasis==='sweep';       // since 24 Dec the size check is a sale into all visible bids, not the top bid alone
+---
+>     const sweep=a.sizeBasis==='sweep';       // Strict score needs a verified bid, executable depth stays separate
+637c758
+<       pill(sweep?`Size: visible bids · top bid ${depth??'—'} / ${qty??'—'} units`:`Top bid ${depth??'—'} / ${qty??'—'} units`,size)+
+---
+>       pill(sweep?`Quote · top bid ${depth??'—'} / ${qty??'—'} units`:`Top bid ${depth??'—'} / ${qty??'—'} units`,size)+
+651c772
+<         (a?`<td>${a.coverage>=thin||a.score!=null?tag(a.net):a.coverage?'thin':'—'}</td><td>${covered(a.coverage)}</td><td>${a.bidQty??'—'} / ${a.qty??'—'}</td><td>${a.score!=null?esc(model.gradeWord(a.grade)):'Withheld'}</td>`:
+---
+>         (a?`<td>${a.coverage>=thin||a.score!=null?tag(a.net):a.coverage?'thin':'—'}</td><td>${covered(a.coverage)}</td><td>${a.bidQty??'—'} / ${a.qty??'—'}</td><td>${a.score!=null?esc(a.grade==='Mixed'&&a.direction?model.directionWord(a):model.gradeWord(a.grade)):'Withheld'}</td>`:
+706c827
+<     const result=a.score!=null ? `${tag(a.score)} <strong>${esc(model.gradeWord(a.grade))}</strong>` :
+---
+>     const result=a.score!=null ? `${tag(a.score)} ${a.gradeVersion===2?'Evidence':'Strict grade'} · <strong>${esc(a.grade)}</strong>` :
+712c833
+<       three='<div class="ins-badges ins-dials" role="group" aria-label="Direction, evidence and exit">'+
+---
+>       three='<div class="ins-badges ins-dials" role="group" aria-label="Direction, evidence, exit and chart confirmation">'+
+715c836,844
+<     const status=a.score!=null?'Combined score' : 'Grade withheld';
+---
+>     const status=a.score!=null?'Strict range' : 'Grade withheld';
+>     const bits=model.gradeChecks?.(a)||0;
+>     const missing=['coverage below 75','quote or quantity unverified','queue unavailable','chart setup pending',
+>       'chart opposes the score','conflicting votes','three-to-one test failed','strict range overlaps the −35 to +35 band'];
+>     const reasons=a.gradeVersion===2?
+>       '<div class="ins-meta">'+esc(model.supportText(a) || missing.slice(0,3).filter((_,i)=>bits&(1<<i)).join(' · '))+
+>       '</div><details class="ins-meta"><summary>Original strict check · '+esc(a.strictGrade)+'</summary>'+
+>       (bits?missing.filter((_,i)=>bits&(1<<i)).join(' · '):'All checks passed')+'</details>':
+>       bits?'<div class="ins-meta">Strict grade checks · '+missing.filter((_,i)=>bits&(1<<i)).join(' · ')+'</div>':'';
+726c855
+<       facts('Conductor books, trade card and commentary appear on a fill.',[[state.pos_pending?'Order pending':'Flat']]);
+---
+>       facts('Live books, trade card and commentary appear on a fill.',[[state.pos_pending?'Order pending':'Flat']]);
+729,730c858,859
+<       <div><strong>${covered(a.coverage)} of the points answered</strong><small>${status} · Range ${sig(a.lo)} to ${sig(a.hi)}</small></div></div>
+<       ${three}${commentary(a.text)}${atEntry}${context}`);
+---
+>       <div><strong>${covered(a.coverage)} of the points answered</strong><small>${status} · ${sig(a.lo)} to ${sig(a.hi)}</small></div></div>
+>       ${three}${reasons}${commentary(a.text)}${atEntry}${context}`);
+771c900
+<     if(paused===message && (same||!paintedFor)){ set(el('insHeadline'),esc(headline)); proof(headline); announce(); return; }
+---
+>     if(paused===message && (same||!paintedFor)){ dayLevels(state); set(el('insHeadline'),esc(headline)); proof(headline); announce(); return; }
+774a904,905
+>     if(el('insSignal'))set(el('insSignal'),'');
+>     dayLevels(state);
+820a952
+>     signalSummary(a);
+849a982
+>     dayLevels(s);
+871a1005,1006
+>       if(!srScope || srScope!==[s.mode,s.now?.slice(0,10),s.w0].join('/'))dayLevels(s);
+>       if(s.now && Number.isFinite(s.published_s)) restore(s);
+913a1049
+>       dayLevels(s,own.current);
+967c1103
+<   const links=[['peerBooks','Conductor books'],['heldcard','The six market readings, at entry and now'],['marketEvidence','The six rows (one of the nine readings)'],['liveCard','Live trade and total score'],['insHow','How to read this'],['insDetails','Details · the six rows'],['insBasket','Compare eight premiums'],['insReview','Entry review'],
+---
+>   const links=[['peerBooks','Live books'],['heldcard','The six market readings, at entry and now'],['marketEvidence','The six rows (one of the nine readings)'],['liveCard','Live trade and total score'],['srDay','Support and resistance · daily high and low'],['insHow','How to read this'],['insDetails','Details · the six rows'],['insBasket','Compare eight premiums'],['insReview','Entry review'],

@@ -1,0 +1,19 @@
+apex Nov 36 lost after cost 13 mean rule 5.89 mean after cost 5.28 without best 4.85
+apex Dec 40 lost after cost 22 mean rule 1.96 mean after cost 1.37 without best 0.87
+orb as recorded 32 lost after cost 14 mean rule 2.3 mean after cost 2.08 without best -0.9
+orb today's stop 32 lost after cost 19 mean rule 1.43 mean after cost 1.38 without best -1.62
+orb today's stop to 1 Dec 16 lost after cost 11 mean rule -2.17 mean after cost -2.13 without best -4.49
+orb 2 Dec on 16 lost after cost 8 mean rule 5.03 mean after cost 4.89 without best -1.08
+pair 98 lost after cost 45 mean rule 4.03 mean after cost 3.51 without best 2.58
+today's stop: days 31 | after cost: LOST 12 won 18 idle 1 | trades 102 lost 49 won 53 | sum rule 376.3 ask/bid 368.1 | 1L rule 1,394,745 real 869,255 maxdd -30.7% | rule-lost days 12
+today's stop 30 Nov on: days 18 | after cost: LOST 7 won 10 idle 1 | trades 55 lost 30 won 25 | sum rule 157.8 ask/bid 152.1 | 1L rule 235,642 real 188,363 maxdd -21.5% | rule-lost days 7
+today's stop without best 1 396689 2026-12-08
+today's stop without best 2 246538 2026-11-25
+today's stop without best 3 163576 2026-11-20
+today's stop without best 5 99353 2026-11-17
+today's stop 30 Nov on {'below': 0.246, 'half': 0.054, 'p': [48986, 101143, 187769, 363121, 1051744], 'dd_mid': -37.3, 'dd_bad5': -64.5, 'dd_bad25': -48.8, 'everbelow80': 0.486, 'lossdays': 7.8, 'ld90': [4, 11]}
+   nested {'below': 0.331, 'half': 0.129, 'p': [31774, 77839, 162595, 433197, 2702974], 'dd_mid': -36.6, 'dd_bad5': -73.7, 'dd_bad25': -52.7, 'everbelow80': 0.476, 'lossdays': 7.8, 'ld90': [3, 13]}
+today's stop 30 Nov on w/o 8 Dec {'below': 0.625, 'half': 0.156, 'p': [35611, 58975, 83872, 119224, 194930], 'dd_mid': -42.4, 'dd_bad5': -69.7, 'dd_bad25': -54.4, 'everbelow80': 0.678, 'lossdays': 8.2, 'ld90': [5, 12]}
+   nested {'below': 0.6, 'half': 0.243, 'p': [24328, 50895, 83465, 137677, 280984], 'dd_mid': -41.8, 'dd_bad5': -77.7, 'dd_bad25': -58.5, 'everbelow80': 0.637, 'lossdays': 8.3, 'ld90': [3, 14]}
+today's stop all w/o 8 Dec {'below': 0.101, 'half': 0.009, 'p': [77321, 151334, 245653, 404845, 844212], 'dd_mid': -29.4, 'dd_bad5': -53.7, 'dd_bad25': -38.8, 'everbelow80': 0.281, 'lossdays': 8.0, 'ld90': [4, 12]}
+   nested {'below': 0.165, 'half': 0.031, 'p': [59104, 129766, 244211, 452609, 1270618], 'dd_mid': -29.0, 'dd_bad5': -59.7, 'dd_bad25': -40.5, 'everbelow80': 0.322, 'lossdays': 8.0, 'ld90': [3, 13]}

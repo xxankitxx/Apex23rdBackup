@@ -1,0 +1,29 @@
+LATE triggers: price at each second
+2026-11-17 edge_bracket_only 25400|CE late 6.0 seconds under the limit before the trigger 2 max quote age 0.0 spot flat run 1
+2026-12-01 p02_clock 25850|CE late 4.0 seconds under the limit before the trigger 4 max quote age 0.0 spot flat run 1
+2026-12-07 p02_ctl_mom 25700|CE late 14.0 seconds under the limit before the trigger 2 max quote age 0.0 spot flat run 2
+2026-12-11 p05_adaptive 25950|CE late 32.0 seconds under the limit before the trigger 2 max quote age 0.0 spot flat run 2
+2026-10-23 spot_ft_prem10 22450|CE late 6.0 seconds under the limit before the trigger 3 max quote age 1.0 spot flat run 1
+2026-10-28 spot_ft_prem10 22700|PE late 5.0 seconds under the limit before the trigger 3 max quote age 0.0 spot flat run 1
+2026-10-30 spot_ft_prem10 23000|CE late 27.0 seconds under the limit before the trigger 3 max quote age 0.0 spot flat run 2
+2026-11-17 spot_ft_prem10 25350|CE late 6.0 seconds under the limit before the trigger 1 max quote age 0.0 spot flat run 1
+2026-11-20 spot_ft_prem10 25750|PE late 7.0 seconds under the limit before the trigger 1 max quote age 0.0 spot flat run 2
+2026-11-23 spot_ft_prem10 25600|PE late 8.0 seconds under the limit before the trigger 2 max quote age 4.0 spot flat run 3
+2026-12-15 spot_ft_prem10 25950|PE late 48.0 seconds under the limit before the trigger 1 max quote age 0.0 spot flat run 1
+2026-11-27 t28_fill 25650|CE late 4.0 seconds under the limit before the trigger 2 max quote age 0.0 spot flat run 1
+2026-12-11 t28_fill 25950|CE late 362.0 seconds under the limit before the trigger 1 max quote age 0.0 spot flat run 3
+power cut / feed drop trades in R1: 9 effect on gain 0.9 {'A spot_pb45': 1, 'B spot_dual x4': 4, 'C 12-min breakout x6': 2, 'E signal books (future 12/10) x13': 2}
+A spot_pb45                          gain  +177.7 range -146 to +543 without best day +56.6, days 43
+B spot_dual x4                       gain   +64.3 range -231 to +327 without best day +21.8, days 43
+C 12-min breakout x6                 gain   +40.4 range -97 to +194 without best day -5.7, days 44
+D fade_switch x2                     gain   -63.1 range -139 to +2 without best day -76.8, days 45
+E signal books (future 12/10) x13    gain   +77.8 range -232 to +463 without best day -61.8, days 31
+F premium_momentum                   gain  -185.9 range -918 to +424 without best day -293.4, days 45
+G domino books (future 12)           gain   +26.2 range -205 to +246 without best day -48.5, days 45
+Z random_entry                       gain   +42.1 range +0 to +109 without best day +14.4, days 45
+all six pullback books together, distinct 386 gain 127.3 odd -99.0 losers helped 77 winners killed 25
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\books25dec\agents\12_work\fin.py", line 18, in <module>
+    D=B.day(r.day);k=D.ix[r.key];t=int(r.t_out-(r.exit_fill_delay_s or 0))-D.base;s=(D.spot[t:t+301]-r.stop_spot)*r.dir;b=(D.bid[k]/r.entry-1)*100;j=D.sec(r.t_out)
+                                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer

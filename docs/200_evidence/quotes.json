@@ -1,0 +1,447 @@
+{
+  "2026-12-23": {
+    "files": {
+      "2026-12-23.jsonl.gz": {
+        "sha256": "b553aa52677a1e3ae8448605728746eb3dc4abad8959825518cf2d02f208043b",
+        "registries": 3,
+        "gzipEOF": "ok",
+        "startIST": "08:15:23.053",
+        "records": 4107549,
+        "lastCompleteIST": "15:50:01.268",
+        "secondsPastLastExtremum": 5620.68
+      }
+    },
+    "points": {
+      "peak": {
+        "at": 1798015580.586706,
+        "time": "14:16:20.586",
+        "line": 18138,
+        "side": "CE",
+        "quality": 0.01245190595596247,
+        "score": 54,
+        "points": 0.100860438243296,
+        "observerFut": 25509.6,
+        "grade": "Insufficient evidence",
+        "net": 20.194867868645826,
+        "coverage": 56.18677858933944,
+        "sequence": 79508,
+        "ties": [
+          "14:16:20.586",
+          "14:16:21.089"
+        ],
+        "spot": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 3151491,
+          "receipt": 1798015580496437500,
+          "price": 25463.05,
+          "exchange": 1798015579,
+          "age_ms": 90.2685,
+          "exchangeAge_ms": 1586.706,
+          "receiptIST": "14:16:20.496",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25462.45,
+            25463.05
+          ]
+        },
+        "fut": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 3151357,
+          "receipt": 1798015579937760300,
+          "price": 25509.6,
+          "exchange": 1798015578,
+          "age_ms": 648.9457,
+          "exchangeAge_ms": 2586.706,
+          "receiptIST": "14:16:19.937",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": []
+        }
+      },
+      "trough": {
+        "at": 1797997527.641215,
+        "time": "09:15:27.641",
+        "line": 30,
+        "side": "CE",
+        "quality": 0.012490374598170054,
+        "score": -58,
+        "points": -0.10866625900407949,
+        "observerFut": null,
+        "grade": "Insufficient evidence",
+        "net": -5.10866625900408,
+        "coverage": 7.187355618972551,
+        "sequence": 14226,
+        "ties": [
+          "09:15:27.641"
+        ],
+        "spot": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 91365,
+          "receipt": 1797997527624771700,
+          "price": 25367.45,
+          "exchange": 1797997526,
+          "age_ms": 16.4433,
+          "exchangeAge_ms": 1641.215,
+          "receiptIST": "09:15:27.624",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25366.05,
+            25366.1,
+            25367.45
+          ]
+        },
+        "fut": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 91327,
+          "receipt": 1797997527371952000,
+          "price": 25429,
+          "exchange": 1797997526,
+          "age_ms": 269.263,
+          "exchangeAge_ms": 1641.215,
+          "receiptIST": "09:15:27.371",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": []
+        }
+      },
+      "weightedHigh": {
+        "at": 1797998890.8743982,
+        "time": "09:38:10.874",
+        "line": 1413,
+        "side": "CE",
+        "quality": 0.37130627517828085,
+        "score": 39.2559973701698,
+        "points": 2.1863997242889206,
+        "observerFut": 25434.7,
+        "grade": "Insufficient evidence",
+        "net": -21.045189356677035,
+        "coverage": 82.20211580767422,
+        "sequence": 19110,
+        "ties": [
+          "09:38:10.874"
+        ],
+        "spot": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 322420,
+          "receipt": 1797998890829143800,
+          "price": 25392.1,
+          "exchange": 1797998889,
+          "age_ms": 45.2544,
+          "exchangeAge_ms": 1874.3982,
+          "receiptIST": "09:38:10.829",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25389.45,
+            25392.1
+          ]
+        },
+        "fut": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 322322,
+          "receipt": 1797998890148249900,
+          "price": 25434.7,
+          "exchange": 1797998889,
+          "age_ms": 726.1483,
+          "exchangeAge_ms": 1874.3982,
+          "receiptIST": "09:38:10.148",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": []
+        }
+      },
+      "weightedLow": {
+        "at": 1798005049.1643786,
+        "time": "11:20:49.164",
+        "line": 7602,
+        "side": "CE",
+        "quality": 0.44054168736941196,
+        "score": -24.46989144126841,
+        "points": -1.6170010897924074,
+        "observerFut": null,
+        "grade": "Insufficient evidence",
+        "net": -15.073747645478237,
+        "coverage": 90.44462531054118,
+        "sequence": 41662,
+        "ties": [
+          "11:20:49.164"
+        ],
+        "spot": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 1344093,
+          "receipt": 1798005049149482800,
+          "price": 25362.1,
+          "exchange": 1798005048,
+          "age_ms": 14.8958,
+          "exchangeAge_ms": 1164.3786,
+          "receiptIST": "11:20:49.149",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25362.1,
+            25362.3
+          ]
+        },
+        "fut": {
+          "source": "2026-12-23.jsonl.gz",
+          "line": 1344070,
+          "receipt": 1798005048892749600,
+          "price": 25398.6,
+          "exchange": 1798005047,
+          "age_ms": 271.629,
+          "exchangeAge_ms": 2164.3786,
+          "receiptIST": "11:20:48.892",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": []
+        }
+      }
+    },
+    "reasons": {
+      "paused": 65,
+      "unmeasured": 31,
+      "eligible": 20667
+    },
+    "gaps": [
+      [
+        "09:15:27.641",
+        "09:15:38.487",
+        10.846
+      ],
+      [
+        "10:45:07.034",
+        "10:45:28.520",
+        21.486
+      ],
+      [
+        "13:45:07.091",
+        "13:45:28.701",
+        21.61
+      ],
+      [
+        "14:15:16.028",
+        "14:16:10.448",
+        54.42
+      ]
+    ],
+    "span": [
+      "09:15:25.332",
+      "14:59:59.054"
+    ]
+  },
+  "2026-12-24": {
+    "files": {
+      "2026-12-24.jsonl.gz": {
+        "sha256": "786d6786e33cb8fa4be2a9b42ab01b3ceb481d54b6307db7ec69e762fe7f5caf",
+        "registries": 2,
+        "gzipEOF": "truncated, complete records only",
+        "startIST": "08:51:58.161",
+        "records": 2182516,
+        "lastCompleteIST": "12:33:28.583",
+        "secondsPastLastExtremum": 5591.01
+      },
+      "2026-12-24.p2.jsonl.gz": {
+        "sha256": "8f3bf904a9d95ebd5e74df9defa50267213e3505a5a4bbd7a9275d9093047745",
+        "registries": 3,
+        "gzipEOF": "ok",
+        "startIST": "12:50:28.332",
+        "records": 1790985,
+        "lastCompleteIST": "15:45:58.548",
+        "secondsPastLastExtremum": 17140.98
+      }
+    },
+    "points": {
+      "peak": {
+        "at": 1798085796.4030323,
+        "time": "09:46:36.403",
+        "line": 1912,
+        "side": "CE",
+        "quality": 0.31831196799633266,
+        "score": 61.79323971247754,
+        "points": 2.95042916126218,
+        "observerFut": null,
+        "grade": "Mixed",
+        "net": -20.086782872198413,
+        "coverage": 85.307279519945,
+        "sequence": 12572,
+        "ties": [
+          "09:46:36.403"
+        ],
+        "spot": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 351478,
+          "receipt": 1798085796311624800,
+          "price": 25393.1,
+          "exchange": 1798085796,
+          "age_ms": 91.4075,
+          "exchangeAge_ms": 403.0323,
+          "receiptIST": "09:46:36.311",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25393.1,
+            25394.05
+          ]
+        },
+        "fut": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 351439,
+          "receipt": 1798085796078741500,
+          "price": 25417,
+          "exchange": 1798085795,
+          "age_ms": 324.2908,
+          "exchangeAge_ms": 1403.0323,
+          "receiptIST": "09:46:36.078",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": []
+        }
+      },
+      "trough": {
+        "at": 1798083935.4166033,
+        "time": "09:15:35.416",
+        "line": 38,
+        "side": "CE",
+        "quality": 0.18690360104346754,
+        "score": -41.41406729656863,
+        "points": -1.161065746737777,
+        "observerFut": 25501.5,
+        "grade": "Insufficient evidence",
+        "net": 12.335718515761503,
+        "coverage": 39.80355401565201,
+        "sequence": 5618,
+        "ties": [
+          "09:15:35.416"
+        ],
+        "spot": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 46596,
+          "receipt": 1798083935313302100,
+          "price": 25474.05,
+          "exchange": 1798083935,
+          "age_ms": 103.3012,
+          "exchangeAge_ms": 416.6033,
+          "receiptIST": "09:15:35.313",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25474.05,
+            25474.75
+          ]
+        },
+        "fut": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 46605,
+          "receipt": 1798083935335016200,
+          "price": 25501.5,
+          "exchange": 1798083935,
+          "age_ms": 81.5871,
+          "exchangeAge_ms": 416.6033,
+          "receiptIST": "09:15:35.335",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25501.5
+          ]
+        }
+      },
+      "weightedHigh": {
+        "at": 1798090217.5716822,
+        "time": "11:00:17.571",
+        "line": 6328,
+        "side": "CE",
+        "quality": 0.4026967773544773,
+        "score": 57.39506769343336,
+        "points": 3.466921319428153,
+        "observerFut": null,
+        "grade": "Mixed",
+        "net": -8.814225179591034,
+        "coverage": 88.22645166031717,
+        "sequence": 28396,
+        "ties": [
+          "11:00:17.571",
+          "11:00:18.074"
+        ],
+        "spot": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 1149073,
+          "receipt": 1798090217447314900,
+          "price": 25288.3,
+          "exchange": 1798090217,
+          "age_ms": 124.3673,
+          "exchangeAge_ms": 571.6822,
+          "receiptIST": "11:00:17.447",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25288.3,
+            25288.5
+          ]
+        },
+        "fut": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 1149086,
+          "receipt": 1798090217570271100,
+          "price": 25330,
+          "exchange": 1798090217,
+          "age_ms": 1.4111,
+          "exchangeAge_ms": 571.6822,
+          "receiptIST": "11:00:17.570",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25330
+          ]
+        }
+      },
+      "weightedLow": {
+        "at": 1798084420.0112514,
+        "time": "09:23:40.011",
+        "line": 529,
+        "side": "CE",
+        "quality": 0.5358523659358264,
+        "score": -38.46350667717913,
+        "points": -3.091614158273235,
+        "observerFut": 25468,
+        "grade": "Mixed",
+        "net": -24.433569816159633,
+        "coverage": 84.47688548903739,
+        "sequence": 7496,
+        "ties": [
+          "09:23:40.011"
+        ],
+        "spot": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 131588,
+          "receipt": 1798084420011175400,
+          "price": 25436.6,
+          "exchange": 1798084419,
+          "age_ms": 0.076,
+          "exchangeAge_ms": 1011.2514,
+          "receiptIST": "09:23:40.011",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": [
+            25436.1,
+            25436.6
+          ]
+        },
+        "fut": {
+          "source": "2026-12-24.jsonl.gz",
+          "line": 131552,
+          "receipt": 1798084419718762700,
+          "price": 25468,
+          "exchange": 1798084419,
+          "age_ms": 292.4887,
+          "exchangeAge_ms": 1011.2514,
+          "receiptIST": "09:23:39.718",
+          "olderThanMaxStamp_s": 0,
+          "trailing_250ms_prices": []
+        }
+      }
+    },
+    "reasons": {
+      "paused": 5573,
+      "unmeasured": 2298,
+      "eligible": 11879
+    },
+    "gaps": [
+      [
+        "09:45:05.043",
+        "09:45:26.448",
+        21.406
+      ]
+    ],
+    "span": [
+      "09:15:27.289",
+      "12:33:26.469"
+    ]
+  }
+}

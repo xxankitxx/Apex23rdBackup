@@ -1,0 +1,63 @@
+--- before:research/ui30/break/K2/root/tests/observer187.cjs
++++ now:tests/observer187.cjs
+@@ -81,2 +81,38 @@
+ 
++test('202 · sampled and unsampled flat seconds retain both signed AVWAP setups and held retains its own',()=>{
++  const r=rig();
++  const send=(sec,n,held=false)=>{
++    const now=base+sec+0.1;
++    const a={day,expiry:'2026-12-24',generation:0,previous:'2026-12-22',second:'2026-12-21',
++      made:now,options:{},marks:{FUT:[25015,now]},swings:{through:'10:00',rows:{},days:{}},
++      future:{expiry:'2026-12-29',today:25010,previous:25000,second:24980,earlier:[],pivots:[]}};
++    // 09:30–09:45 below, then 09:50–09:55 bounce. Through 10:00 is the last allowed minute.
++    for(const k of [24900,24950,25000,25050,25100])for(const side of ['CE','PE']){
++      const key=k+'|'+side,up=side==='CE';
++      a.options[key]=up?[101,100,99]:[99,100,101];a.marks[key]=[up?105:95,now];
++      const stages={at:'10:00',span:45,run:up?0:30,bounce:false,c5:false};
++      if(up)stages.c5={t:'09:55',ref:'prior',held:true,follow:true,looks:300,one:60};
++      else Object.assign(stages,{since:'09:30',chart:true,c15:[['10:00',900,60],['09:45',900,60]]});
++      a.swings.days[key]={bars:45,holes:0,seen:45,breaks:0,wicks:0,first:'09:15',sig:[],sig_at:'10:00',stages};
++      a.swings.rows[key]={minutes:45,pivots:[]};
++    }
++    r.pipe.emit('line','anchors\t'+JSON.stringify({day,made:now,stream:'cash',anchors:a}));
++    r.send(n,sec+.1,{fut_age:.1,fut_trade_age_s:.1,book:{capital:100000},lot_size:65,pos:held?pos:null});
++  };
++  try{
++    send(0,2);send(1,4);send(2,6);send(3,8);send(4,10,true);
++    const rows=r.rows(),flat=rows.filter(x=>x.other);
++    assert.ok(flat.some(x=>x.votes)&&flat.some(x=>!x.votes));assert.ok(rows.some(x=>x.trade));
++    for(const x of rows){
++      assert.equal(x.proof.avwap.state,'confirmed',JSON.stringify(x.proof.avwap));
++      assert.equal(x.proof.avwap.qualified,true);assert.equal(x.proof.avwap.prior15,'09:45');
++      if(x.other){
++        assert.equal(x.otherProof.avwap.state,'opposite');
++        assert.equal(x.otherProof.avwap.qualified,false);
++        assert.equal(x.otherProof.avwap.reverse5,'09:55');
++      }
++    }
++  }finally{r.stop();}
++});
++
+ test('rows, journal and snapshot are the same as before the change for the same publications',()=>{
+@@ -86,6 +122,9 @@
+   const b=rig();day1(b);
+-  // docs/194: five fields are added at the end of a row. Nothing that was there changes.
+-  const added=['rules','call','pause','input','vectors'],strip=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!added.includes(k)));
++  // Validate newer fields separately, retaining the full legacy projection byte for byte.
++  const added=['rules','call','pause','input','vectors','proof','otherProof','gradeVersion','quoteClock'],strip=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!added.includes(k)));
+   const ra=a.rows(),full=b.rows(),rb=full.map(strip);
+-  assert.ok(full.every((r,i)=>Object.keys(r).slice(0,Object.keys(rb[i]).length).join()===Object.keys(rb[i]).join()));
++  assert.ok(full.every(r=>r.gradeVersion===2 && r.quoteClock?.lag===.1 && r.quoteClock.feed===(r.at>=base+12?'DONE':'LIVE')));
++  assert.ok(full.every(r=>!r.heldExit||r.trade&&r.heldExit.units===pos.qty&&r.heldExit.paperEntry===pos.entry));
++  assert.ok(full.every(r=>r.proof?.v===1 && r.proof.overlap.length===6 && r.proof.range.length===2 &&
++    (!r.other || r.otherProof?.v===1)),'Doc 198 diagnostics are additive on each side');
+   assert.ok(ra.length>=12,'the stream produced '+ra.length+' rows');
+@@ -103,3 +142,7 @@
+   const size=x=>x.replace(/"bytes":\d+/,'"bytes":0');         // the count of the day's file is larger, nothing else
+-  assert.equal(size(b.stored.get(b.snap)),size(a.stored.get(a.snap)));
++  // The session S/R summary is the only new top-level snapshot field.
++  const projected=JSON.parse(b.stored.get(b.snap));
++  assert.ok(Object.hasOwn(projected,'extremes'));
++  delete projected.extremes;
++  assert.equal(size(JSON.stringify(projected)),size(a.stored.get(a.snap)));
+   a.stop();b.stop();

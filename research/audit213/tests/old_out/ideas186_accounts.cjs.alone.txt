@@ -1,0 +1,31 @@
+FAIL A1: an open account figure says it is valued at the last price, not the bid
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^Paid 100\.17 · buy order book · by the rule's price 97\.00: <span class="up">\+₹5,850<\/span>$/. Input:
+
+'Paid 100.17 · buy order book · by the signal price 97.00: <span class="up">+₹5,850</span>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas186_accounts.cjs:33:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas186_accounts.cjs:29:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas186_accounts.cjs:31:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAIL A7: an account whose cash is unknown shows "—" with no colour and no bar
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /title="Rule prices ₹5,850 before charges"/. Input:
+
+'<div class="book champ " title="Signal prices ₹5,850 before charges"><span class="n">Conductor (pool account) · signal prices · cash unknown</span> <span class="track"></span> <span class="v ">—</span></div>'
+
+    at D:\ApexOptions\research\audit213\tests\old\tests\ideas186_accounts.cjs:73:10
+    at test (D:\ApexOptions\research\audit213\tests\old\tests\ideas186_accounts.cjs:29:36)
+    at Object.<anonymous> (D:\ApexOptions\research\audit213\tests\old\tests\ideas186_accounts.cjs:68:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+FAILED

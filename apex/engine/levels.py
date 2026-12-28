@@ -48,11 +48,26 @@ class Pressure:
         if not self.oi or not spot or spot != spot:
             return []
         atm = round(spot / config.STRIKE_STEP) * config.STRIKE_STEP
+        # Both the dashboard and weather read this grid. Cache only the strike keys,
+        # never the OI values, opening baseline or the rows returned to callers.
+        # Key order matters if two strings denote the same strike. Rebuild on
+        # a spot bucket change, replacement or in-place edits to the grid.
+        width = n * config.STRIKE_STEP
+        keys = tuple(self.oi)
+        cache = getattr(self, "_display_grid", None)
+        if (cache is None or cache[0] is not self.oi or cache[1] != atm
+                or cache[2] != width or cache[3] != keys):
+            grid = [(k, float(k)) for k in sorted(keys, key=float)]
+            selected = [(k, kf) for k, kf in grid if not abs(kf - atm) > width]
+            # Only the native JSON strike strings have immutable numeric meaning.
+            if all(type(k) is str for k in keys):
+                self._display_grid = (self.oi, atm, width, keys, selected)
+            else:
+                self._display_grid = None
+        else:
+            selected = cache[4]
         out = []
-        for k in sorted(self.oi, key=float):
-            kf = float(k)
-            if abs(kf - atm) > n * config.STRIKE_STEP:
-                continue
+        for k, kf in selected:
             v, v0 = self.oi[k], self.oi0.get(k, {})
             ce, pe = float(v.get("call", 0)), float(v.get("put", 0))
             out.append([kf, ce, pe, ce - float(v0.get("call", ce)), pe - float(v0.get("put", pe))])
@@ -86,8 +101,8 @@ class Pressure:
             cache = self._kcache = (self.oi, ks, ce, pe)
         _, ks, ce, pe = cache
         sp = float(spot)
-        wkey = (self.chain_ns, self.version, id(self.oi), atm, int(np.searchsorted(ks, sp, "left")),
-                int(np.searchsorted(ks, sp, "right")))
+        wkey = (self.chain_ns, self.version, id(self.oi), atm, int(ks.searchsorted(sp, "left")),
+                int(ks.searchsorted(sp, "right")))
         if wkey == getattr(self, "_wkey", None):
             return
         self._wkey = wkey
@@ -95,7 +110,8 @@ class Pressure:
         self.walls_up = self._walls(ks, ce, near, lambda k: k > spot)
         self.walls_dn = self._walls(ks, pe, near, lambda k: k < spot)
         n6 = np.abs(ks - atm) <= 6 * config.STRIKE_STEP
-        self.pcr = float(pe[n6].sum() / ce[n6].sum()) if ce[n6].sum() > 0 else None
+        ce_total = ce[n6].sum()
+        self.pcr = float(pe[n6].sum() / ce_total) if ce_total > 0 else None
 
     @staticmethod
     def _ist_date(ns):
@@ -138,15 +154,26 @@ class Pressure:
 
     @staticmethod
     def _walls(ks, oi, near, side):
-        if not near.any():
+        local = oi[near]
+        if not local.size:
             return []
-        q75 = np.percentile(oi[near], 75)
+        # The normal 21-strike window has an integral 75th percentile
+        # (index 15). Select that exact order statistic without interpolation.
+        # Keep the general path for fractional ranks or unusual OI values.
+        if ((local.size - 1) % 4 == 0 and local.dtype in (np.float64, np.int64)
+                and np.isfinite(local).all() and (local >= 0).all()):
+            rank = 3 * (local.size - 1) // 4
+            local.partition(rank)  # boolean indexing above made a private copy
+            q75 = np.float64(local[rank])
+        else:
+            q75 = np.percentile(local, 75)
         out = []
-        for j, k in enumerate(ks):
-            if not near[j] or not side(k):
+        for j in np.flatnonzero(near).tolist():
+            k = ks[j]
+            if not side(k) or not (oi[j] > 0 and oi[j] >= q75):
                 continue
             nb = [oi[x] for x in range(max(0, j - 3), min(len(ks), j + 4)) if x != j]
-            if oi[j] > 0 and oi[j] >= q75 and nb and oi[j] >= 2.0 * np.mean(nb):
+            if nb and oi[j] >= 2.0 * np.mean(nb):
                 out.append((float(k), float(oi[j])))
         return out
 

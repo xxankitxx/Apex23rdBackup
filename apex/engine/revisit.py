@@ -25,9 +25,11 @@ less"), and the extra is at least twice the option's spread. Its KIND reads the 
     both    the other side is dearer too                        -> a move is being priced, no side in it
     alone   the other side is about fair
 Nothing here looks ahead: minute m uses minutes <= m only (tests/test_revisit_7dec.py cuts the day and compares)."""
+import math
+
 import numpy as np
 
-from .. import greeks
+from .. import config, greeks
 
 GAP_MIN, GAP_MAX = 5, 60        # minutes between the two visits
 TOL = 5.0                       # index points: "the same level"
@@ -137,24 +139,53 @@ def scan_sat(m, S, F, T, K, ce, pe, ce_sp=None, pe_sp=None):
 
 
 def _price(F, K, T, iv, call):
+    # Scalar Black-76 with the same NumPy log and CDF as b76_price.
+    # Keep the generic two-sided path for unusual values or FP policies.
+    if (type(call) is bool and type(F) in (float, np.float64) and type(K) is float
+            and type(T) in (float, np.float64) and type(iv) is float
+            and 1.0 <= F <= 1e8 and 1.0 <= K <= 1e8 and 1e-8 <= T <= 10.0
+            and 1e-4 <= iv <= 5.0 and np.geterr()["under"] == "ignore"):
+        sT = iv * math.sqrt(T)
+        d1 = (np.log(F / K) + 0.5 * sT * sT) / sT
+        d2 = d1 - sT
+        if call:
+            return float(F * greeks.ncdf(d1) - K * greeks.ncdf(d2))
+        return float(K * greeks.ncdf(-d2) - F * greeks.ncdf(-d1))
     return float(greeks.b76_price(F, K, T, iv, call))
 
 
-def compare(m, m0, S, F, T, k, p, call):
+def compare(m, m0, S, F, T, k, p, call, *, count_only=False, _iv=None):
     """one option (strike k, minute price array p) now against the visit m0. None when it cannot be priced."""
     p0, p1 = p[m0], p[m]
     if not (np.isfinite(p0) and np.isfinite(p1) and p0 > 0.5 and p1 > 0.5 and np.isfinite(F[m0]) and np.isfinite(F[m])):
         return None
-    iv0 = float(greeks.implied_vol(np.array([p0]), F[m0], np.array([k]), T[m0], call)[0])
+    if _iv is None:
+        _iv = greeks.implied_vol(np.array([p0]), F[m0], np.array([k]), T[m0], call)[0]
+    iv0 = float(_iv)
     if not np.isfinite(iv0):
         return None
     ds = S[m] - S[m0]
     fair = _price(F[m0] + ds, k, T[m], iv0, call)
+    if count_only:  # Older visits only vote on whether this premium beats fair value.
+        return {"extra": float(p1 - fair)}
     mid = _price(F[m], k, T[m], iv0, call)
     same = _price(F[m0] + ds, k, T[m0], iv0, call)           # the first visit's price moved to today's index level
     return {"m0": int(m0), "p0": float(p0), "p1": float(p1), "fair": fair, "extra": float(p1 - fair),
             "basis": float(mid - fair), "vol": float(p1 - mid), "raw": float(p1 - same), "decay": float(fair - same),
             "iv0": iv0}
+
+
+def _visit_ivs(m, refs, F, T, k, p, call):
+    # The solver handles each row independently. Share only the NumPy
+    # setup for complete reference sets, in the same most-recent-first order.
+    if (len(refs) >= 3 and all(type(x) is np.ndarray and x.dtype == float and x.ndim == 1
+                              for x in (p, F, T)) and p.shape == F.shape == T.shape):
+        prices, forwards = p[refs], F[refs]
+        if (np.isfinite(p[m]) and p[m] > 0.5 and np.isfinite(F[m])
+                and (np.isfinite(prices) & (prices > 0.5) & np.isfinite(forwards)).all()):
+            return greeks.implied_vol(prices, forwards, np.full(len(refs), k),
+                                      T[refs], np.full(len(refs), call))
+    return [None] * len(refs)
 
 
 def scan(m, S, F, T, K, ce, pe, ce_sp=None, pe_sp=None):
@@ -164,6 +195,7 @@ def scan(m, S, F, T, K, ce, pe, ce_sp=None, pe_sp=None):
     vs = visits(S, m)[:MAX_REFS]
     if not vs:
         return []
+    minutes = [m0 for m0, _ in vs]
     up, dn = watch(K, S[m])
     out = []
     for call, js in ((True, up), (False, dn)):
@@ -172,8 +204,10 @@ def scan(m, S, F, T, K, ce, pe, ce_sp=None, pe_sp=None):
         for rank, j in enumerate(js):
             k = float(K[j])
             main, beats, refs = None, 0, 0
-            for m0, exc in vs:
-                c = compare(m, m0, S, F, T, k, p[:, j], call)
+            column = p[:, j]
+            ivs = _visit_ivs(m, minutes, F, T, k, column, call)
+            for (m0, exc), iv in zip(vs, ivs, strict=True):
+                c = compare(m, m0, S, F, T, k, column, call, count_only=main is not None, _iv=iv)
                 if c is None:
                     continue
                 refs += 1
@@ -219,7 +253,7 @@ def minute_arrays(spot, fwd, T, bid, ask, nb):
 
 
 # ───────────────────────────────────────────────────────────────── live: one object a day, fed once a minute
-NB = 375                        # minutes 09:15 to 15:30
+NB = config.CONTINUOUS_MINUTES  # minutes 09:15 to 15:30 (375); the one definition is in config
 MAXK = 128
 ACTIVE_MIN = 3                  # an event is "now" while it was held within this many minutes
 YEAR_S = 365.0 * 86400.0
@@ -270,6 +304,7 @@ class Live:
         self.S[m] = _mean(L.spot[i0:i1])
         self.F[m] = _mean(L.fwd[i0:i1])
         self.T[m] = max(self._exp_ts - (L.t_open + i1 - 1), 60.0) / YEAR_S
+        columns, slots = [], []
         for (k, rr), c in L.col.items():
             j = self.slot.get(k)
             if j is None:
@@ -277,15 +312,28 @@ class Live:
                     continue
                 j = self.slot[k] = len(self.slot)
                 self.K[j] = float(k)
-            b, a = L.bid[i0:i1, c].astype(float), L.ask[i0:i1, c].astype(float)
+            columns.append(c)
+            slots.append((j, rr))
+        if columns:
+            # One contiguous row per contract, with the same float64 samples in
+            # the same order as the individual means. Compact partial rows first.
+            b = np.ascontiguousarray(L.bid[i0:i1, columns].T, dtype=float)
+            a = np.ascontiguousarray(L.ask[i0:i1, columns].T, dtype=float)
             ok = np.isfinite(b) & np.isfinite(a) & (b > 0) & (a >= b)
-            if not ok.any():
-                continue
-            mid, spr = float((0.5 * (b + a))[ok].mean()), float((a - b)[ok].mean())
-            if rr == "CE":
-                self.ce[m, j], self.cs[m, j] = mid, spr
-            else:
-                self.pe[m, j], self.ps[m, j] = mid, spr
+            full = ok.all(axis=1)
+            fb, fa = b[full], a[full]
+            mid, spr = np.empty(len(slots)), np.empty(len(slots))
+            mid[full] = (0.5 * (fb + fa)).mean(axis=1)
+            spr[full] = (fa - fb).mean(axis=1)
+            for row in np.flatnonzero(ok.any(axis=1)):
+                if not full[row]:
+                    rb, ra = b[row, ok[row]], a[row, ok[row]]
+                    mid[row], spr[row] = (0.5 * (rb + ra)).mean(), (ra - rb).mean()
+                j, rr = slots[row]
+                if rr == "CE":
+                    self.ce[m, j], self.cs[m, j] = mid[row], spr[row]
+                else:
+                    self.pe[m, j], self.ps[m, j] = mid[row], spr[row]
         oi = getattr(L, "oi", None)
         if oi is not None:
             for (k, rr), c in L.col.items():

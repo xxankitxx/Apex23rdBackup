@@ -1,0 +1,6 @@
+294c294,296
+<       badges.push({text:'Size test for the grade: sweep of visible bids · '+(sized?'met':'not met'),tone:sized?'plus':'need'});
+---
+>       badges.push({text:'Size test for the grade: '+(!sized?'bid unverified':
+>         exit.verdict==='sweep'?'sweep of visible bids · met':
+>         exit.verdict==='top'?'top bid covers all':'bid verified · full exit '+(exit.verdict==='short'?'short':'unknown')),tone:sized?'plus':'need'});

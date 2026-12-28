@@ -1,0 +1,12 @@
+line 0.3: beyond 179 trades, 110 lost, mean -0.93, sum -166 | before 359 trades, 192 lost, mean +1.43, sum +513
+line 0.4: beyond 109 trades, 70 lost, mean -2.07, sum -226 | before 429 trades, 232 lost, mean +1.34, sum +573
+line 0.5: beyond 61 trades, 42 lost, mean -3.86, sum -235 | before 477 trades, 260 lost, mean +1.22, sum +583
+line 0.6: beyond 38 trades, 26 lost, mean -4.36, sum -166 | before 500 trades, 276 lost, mean +1.03, sum +513
+line 0.7: beyond 23 trades, 16 lost, mean -4.12, sum -95 | before 515 trades, 286 lost, mean +0.86, sum +442
+line 0.8: beyond 18 trades, 14 lost, mean -6.16, sum -111 | before 520 trades, 288 lost, mean +0.88, sum +458
+line 1.0: beyond 4 trades, 3 lost, mean -6.28, sum -25 | before 534 trades, 299 lost, mean +0.70, sum +372
+band -9 to 0: 68 trades, 32 lost, mean +3.55
+band 0 to 0.2: 199 trades, 110 lost, mean +0.47
+band 0.2 to 0.4: 162 trades, 90 lost, mean +1.47
+band 0.4 to 0.6: 71 trades, 44 lost, mean -0.84
+band 0.6 to 9: 38 trades, 26 lost, mean -4.36

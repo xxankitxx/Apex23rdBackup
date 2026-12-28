@@ -1,0 +1,427 @@
+{
+  "input": {
+    "2026-12-23": {
+      "sha": "e8c1e18c4e4beb57076ca0655cb55de328ab05a1b106cfb2d0884a7b49f84b61",
+      "lines": 23462
+    },
+    "2026-12-24": {
+      "sha": "ba9bdad86ffa7b2787302735726be31a49e42d07f851fd56c781cf4dd300efac",
+      "lines": 22457
+    }
+  },
+  "formula": "3c470913ac2d6d9a4978bc0555d48de2e8a771e6ecd7b031a1d4c5e400944ebf",
+  "baselineFormula": "3d2a5661277e568a39127b9cd7fd327e0ca941665566c4d98072b0978dedd2a1",
+  "verified": {
+    "readings": 76258,
+    "well": 566,
+    "poor": 267,
+    "mixed": 30073,
+    "insufficient": 45352,
+    "strictWell": 0,
+    "strictPoor": 0,
+    "qualified": 30906,
+    "passRatio": 22613,
+    "passMissing": 1332,
+    "passRemoval": 1280,
+    "strongPending": 831,
+    "strongSetupCleared": 2
+  },
+  "population": {
+    "held": {
+      "all": 8182,
+      "resolved": 0,
+      "selected": 0,
+      "reverse": 0,
+      "uncertain": 0,
+      "numeric": 5370,
+      "clearedNumeric": 0
+    },
+    "flat": {
+      "all": 68076,
+      "resolved": 838,
+      "selected": 419,
+      "reverse": 419,
+      "uncertain": 0,
+      "numeric": 25536,
+      "clearedNumeric": 560
+    },
+    "differentFlags": 0,
+    "checkedSign": 78
+  },
+  "all": {
+    "n": 833,
+    "publications": 726,
+    "graded": {
+      "poor": 267,
+      "well": 566
+    },
+    "roles": {
+      "held": 206,
+      "other": 300,
+      "primary": 327
+    },
+    "reasons": {
+      "need15": 61,
+      "forming15": 42,
+      "need5": 170,
+      "bothBelow": 2
+    }
+  },
+  "pending": {
+    "n": 831,
+    "publications": 724,
+    "graded": {
+      "poor": 267,
+      "well": 564
+    },
+    "roles": {
+      "held": 206,
+      "other": 298,
+      "primary": 327
+    },
+    "reasons": {
+      "need15": 61,
+      "forming15": 42,
+      "need5": 170,
+      "bothBelow": 2
+    }
+  },
+  "byDay": [
+    {
+      "day": 23,
+      "n": 283,
+      "publications": 265,
+      "graded": {
+        "poor": 64,
+        "well": 219
+      },
+      "roles": {
+        "held": 46,
+        "other": 96,
+        "primary": 141
+      },
+      "reasons": {
+        "need15": 11,
+        "forming15": 30,
+        "need5": 38,
+        "bothBelow": 1
+      }
+    },
+    {
+      "day": 24,
+      "n": 548,
+      "publications": 459,
+      "graded": {
+        "poor": 203,
+        "well": 345
+      },
+      "roles": {
+        "held": 160,
+        "other": 202,
+        "primary": 186
+      },
+      "reasons": {
+        "forming15": 12,
+        "need15": 50,
+        "bothBelow": 1,
+        "need5": 132
+      }
+    }
+  ],
+  "buckets": {
+    "held exact": 206,
+    "other unsampled": 243,
+    "primary unsampled": 258,
+    "primary exact": 69,
+    "other other side only": 55
+  },
+  "capacity": {
+    "11": 1,
+    "12": 8,
+    "13": 31,
+    "14": 101,
+    "15": 690
+  },
+  "before0936": 9,
+  "sampled": {
+    "recordedPrimary": 14217,
+    "sequenceSigned": {
+      "-1": 139
+    },
+    "primaryScope": {
+      "flat CE": 6080,
+      "held CE": 3177,
+      "held PE": 4960
+    },
+    "signedTimes": {
+      "23 25400 CE 11:41": 12,
+      "23 25400 CE 11:42": 12,
+      "23 25400 CE 11:43": 12,
+      "23 25400 CE 11:44": 5,
+      "23 25400 CE 12:06": 13,
+      "23 25400 CE 12:07": 11,
+      "23 25400 CE 12:08": 11,
+      "23 25400 CE 12:10": 3,
+      "24 25400 CE 11:31": 12,
+      "24 25400 CE 11:32": 12,
+      "24 25400 CE 11:33": 12,
+      "24 25400 CE 11:34": 11,
+      "24 25400 CE 11:35": 13
+    },
+    "resolvedSamples": 78
+  },
+  "direct": {
+    "n": 275,
+    "publications": 275,
+    "graded": {
+      "poor": 59,
+      "well": 216
+    },
+    "roles": {
+      "held": 206,
+      "primary": 69
+    },
+    "reasons": {
+      "need15": 61,
+      "forming15": 42,
+      "need5": 170,
+      "bothBelow": 2
+    },
+    "held": {
+      "n": 206,
+      "publications": 206,
+      "graded": {
+        "poor": 20,
+        "well": 186
+      },
+      "roles": {
+        "held": 206
+      },
+      "reasons": {
+        "need15": 25,
+        "forming15": 35,
+        "need5": 145,
+        "bothBelow": 1
+      }
+    },
+    "states": {
+      "invalid": 51,
+      "none": 222,
+      "tilt": 2
+    },
+    "availability": {
+      "8/1/0": 269,
+      "8/0/0": 2,
+      "7/1/0": 1,
+      "8/1/unknown": 3
+    },
+    "conflict": {
+      "0": 275
+    },
+    "holes": {
+      "0": 275
+    },
+    "forwardChart": {
+      "0": 275
+    },
+    "basketSetups": {
+      "0": 249,
+      "1": 26
+    },
+    "minutes": 92,
+    "waits5": {
+      "byPair": {
+        "23 25450 PE 10:30": 8,
+        "23 25450 PE 10:45": 7,
+        "23 25500 CE 12:45": 4,
+        "23 25500 CE 13:00": 3,
+        "23 25500 CE 13:15": 4,
+        "23 25450 CE 14:00": 1,
+        "23 25500 CE 14:00": 6,
+        "23 25500 CE 14:15": 2,
+        "23 25550 CE 14:15": 2,
+        "23 25500 CE 15:15": 1,
+        "24 25400 CE 09:45": 2,
+        "24 25450 PE 10:00": 54,
+        "24 25450 PE 10:15": 76
+      },
+      "held": {
+        "23 25450 PE 10:30": 8,
+        "23 25450 PE 10:45": 7,
+        "24 25450 PE 10:00": 54,
+        "24 25450 PE 10:15": 76
+      },
+      "beforeEarliest5": 42,
+      "beforeEarliest1": 42,
+      "sinceLatest": {
+        "0": 32,
+        "1": 42,
+        "2": 17,
+        "3": 18,
+        "4": 6,
+        "5": 6,
+        "6": 5,
+        "7": 7,
+        "8": 1,
+        "9": 5,
+        "10": 9,
+        "11": 3,
+        "12": 12,
+        "13": 1,
+        "14": 6
+      },
+      "rollingInvalid": 33,
+      "perfectLooks": 78
+    },
+    "examples": [
+      {
+        "day": 23,
+        "line": 4559,
+        "IST": "10:30:23",
+        "role": "held",
+        "contract": [
+          25450,
+          "PE"
+        ],
+        "grade": "well",
+        "contribution": 11,
+        "through": "10:30",
+        "candles": "15m 10:15–10:30",
+        "wait": "a 5m chart candle bounce after the 10:30 close",
+        "invalid": null
+      },
+      {
+        "day": 23,
+        "line": 1202,
+        "IST": "09:34:42",
+        "role": "held",
+        "contract": [
+          25400,
+          "CE"
+        ],
+        "grade": "poor",
+        "contribution": -9.8,
+        "through": "09:34",
+        "candles": "5m 09:25–09:30 · 1m 09:30–09:31",
+        "wait": "a 15m chart candle wholly under the line",
+        "invalid": "no 1m follow-through after the 09:30 bounce"
+      },
+      {
+        "day": 23,
+        "line": 2085,
+        "IST": "09:49:15",
+        "role": "primary",
+        "contract": [
+          25500,
+          "CE"
+        ],
+        "grade": "well",
+        "contribution": 10.000000000000002,
+        "through": "09:49",
+        "candles": null,
+        "wait": "chart candle closes 10:00",
+        "invalid": null
+      },
+      {
+        "day": 23,
+        "line": 17261,
+        "IST": "14:01:05",
+        "role": "primary",
+        "contract": [
+          25450,
+          "CE"
+        ],
+        "grade": "well",
+        "contribution": 6,
+        "through": "14:01",
+        "candles": null,
+        "wait": null,
+        "invalid": null
+      },
+      {
+        "day": 24,
+        "line": 2739,
+        "IST": "10:00:23",
+        "role": "held",
+        "contract": [
+          25450,
+          "PE"
+        ],
+        "grade": "well",
+        "contribution": 11,
+        "through": "10:00",
+        "candles": "15m 09:45–10:00",
+        "wait": "a 5m chart candle bounce after the 10:00 close",
+        "invalid": "no 1m follow-through after the 09:59 bounce"
+      }
+    ]
+  },
+  "adjacentOnly": {
+    "forming15": 32,
+    "need15": 122,
+    "need5": 46,
+    "bothBelow": 3
+  },
+  "resolved": [
+    {
+      "day": 23,
+      "line": 10382,
+      "IST": "12:06:51",
+      "role": "other",
+      "contract": [
+        25400,
+        "PE"
+      ],
+      "grade": "well",
+      "contribution": 11.75,
+      "nearby": [
+        [
+          10381,
+          "12:06:50",
+          "25400 CE",
+          -1,
+          -8.75,
+          -3
+        ],
+        [
+          10386,
+          "12:06:55",
+          "25400 CE",
+          -1,
+          -9,
+          -3
+        ]
+      ]
+    },
+    {
+      "day": 23,
+      "line": 10383,
+      "IST": "12:06:52",
+      "role": "other",
+      "contract": [
+        25400,
+        "PE"
+      ],
+      "grade": "well",
+      "contribution": 12,
+      "nearby": [
+        [
+          10381,
+          "12:06:50",
+          "25400 CE",
+          -1,
+          -8.75,
+          -3
+        ],
+        [
+          10386,
+          "12:06:55",
+          "25400 CE",
+          -1,
+          -9,
+          -3
+        ]
+      ]
+    }
+  ]
+}

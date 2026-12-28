@@ -1,0 +1,82 @@
+
+TWO YEARS opt 1460 trades
+apex_edge  1 against the day              yes -0.24 % (177 of 293 lost) | no -0.22 % (380 of 629 lost) | gap -0.02 (-1.81 to +1.85) halves +0.79 -1.00
+apex_edge  2 late, 0.6 % gone             yes +0.09 % (59 of 105 lost) | no -0.27 % (498 of 817 lost) | gap +0.36 (-2.49 to +3.21) halves -0.73 +1.43
+apex_edge  3 same side after a winner     yes -0.22 % (126 of 217 lost) | no -0.23 % (431 of 705 lost) | gap +0.00 (-1.82 to +1.78) halves -0.10 -0.02
+apex_edge  4 same side after a loser      yes +0.01 % (151 of 254 lost) | no -0.31 % (406 of 668 lost) | gap +0.32 (-1.30 to +2.03) halves +2.14 -2.10
+apex_edge  5 second or later of the book  yes -0.21 % (326 of 547 lost) | no -0.24 % (231 of 375 lost) | gap +0.03 (-1.72 to +1.83) halves +1.57 -1.64
+apex_edge  6 from 12:00                   yes +0.55 % (140 of 253 lost) | no -0.52 % (417 of 669 lost) | gap +1.06 (-0.71 to +2.83) halves +3.34 -1.60
+spot_orb45 1 against the day              yes +3.55 % (32 of 68 lost) | no +0.22 % (270 of 470 lost) | gap +3.33 (-0.49 to +7.30) halves +4.50 +2.56
+spot_orb45 2 late, 0.6 % gone             yes -4.36 % (26 of 38 lost) | no +1.03 % (276 of 500 lost) | gap -5.39 (-8.57 to -1.97) halves -7.42 -3.39  <<<
+spot_orb45 3 same side after a winner     yes -1.41 % (60 of 97 lost) | no +1.10 % (242 of 441 lost) | gap -2.50 (-5.28 to +0.42) halves -3.39 -1.65
+spot_orb45 4 same side after a loser      yes -1.19 % (83 of 126 lost) | no +1.21 % (219 of 412 lost) | gap -2.39 (-5.04 to +0.37) halves -3.24 -1.59
+spot_orb45 5 second or later of the book  yes +1.69 % (55 of 108 lost) | no +0.38 % (247 of 430 lost) | gap +1.30 (-1.60 to +4.16) halves +1.88 +0.89
+spot_orb45 6 from 12:00                   yes +1.95 % (68 of 131 lost) | no +0.22 % (234 of 407 lost) | gap +1.73 (-1.02 to +4.70) halves +2.52 +1.21
+spot_orb45 7 broken at 10:00              yes -0.19 % (39 of 66 lost) | no +0.76 % (263 of 472 lost) | gap -0.96 (-4.44 to +2.70) halves -0.93 -1.08
+both       1 against the day              yes +0.48 % (209 of 361 lost) | no -0.03 % (650 of 1099 lost) | gap +0.51 (-1.02 to +2.11) halves +0.93 +0.03
+both       2 late, 0.6 % gone             yes -1.09 % (85 of 143 lost) | no +0.22 % (774 of 1317 lost) | gap -1.32 (-3.61 to +1.09) halves -2.68 +0.10
+both       3 same side after a winner     yes -0.59 % (186 of 314 lost) | no +0.28 % (673 of 1146 lost) | gap -0.87 (-2.38 to +0.61) halves -1.21 -0.55
+both       4 same side after a loser      yes -0.39 % (234 of 380 lost) | no +0.27 % (625 of 1080 lost) | gap -0.66 (-2.11 to +0.88) halves +0.34 -1.90
+both       5 second or later of the book  yes +0.10 % (381 of 655 lost) | no +0.09 % (478 of 805 lost) | gap +0.01 (-1.31 to +1.37) halves +0.64 -0.67
+both       6 from 12:00                   yes +1.03 % (208 of 384 lost) | no -0.24 % (651 of 1076 lost) | gap +1.26 (-0.31 to +2.75) halves +2.99 -0.51
+both       7 broken at 10:00              yes -0.19 % (39 of 66 lost) | no +0.76 % (263 of 472 lost) | gap -0.96 (-4.45 to +2.75) halves -0.93 -1.08
+
+TWO YEARS path 1460 trades
+apex_edge  1 against the day              yes -0.75 % (182 of 293 lost) | no -0.42 % (384 of 629 lost) | gap -0.34 (-2.15 to +1.52) halves +0.43 -1.25
+apex_edge  2 late, 0.6 % gone             yes -0.19 % (60 of 105 lost) | no -0.56 % (506 of 817 lost) | gap +0.37 (-2.51 to +3.29) halves -0.82 +1.52
+apex_edge  3 same side after a winner     yes -0.28 % (125 of 215 lost) | no -0.60 % (441 of 707 lost) | gap +0.32 (-1.40 to +2.08) halves +0.38 +0.06
+apex_edge  4 same side after a loser      yes -0.43 % (156 of 256 lost) | no -0.56 % (410 of 666 lost) | gap +0.13 (-1.42 to +1.71) halves +1.82 -2.00
+apex_edge  5 second or later of the book  yes -0.49 % (331 of 547 lost) | no -0.57 % (235 of 375 lost) | gap +0.08 (-1.60 to +1.77) halves +1.83 -1.77
+apex_edge  6 from 12:00                   yes -0.16 % (146 of 253 lost) | no -0.66 % (420 of 669 lost) | gap +0.50 (-1.28 to +2.29) halves +2.43 -1.84
+spot_orb45 1 against the day              yes +3.55 % (32 of 68 lost) | no +0.22 % (270 of 470 lost) | gap +3.33 (-0.46 to +7.04) halves +4.50 +2.56
+spot_orb45 2 late, 0.6 % gone             yes -4.36 % (26 of 38 lost) | no +1.03 % (276 of 500 lost) | gap -5.39 (-8.66 to -1.95) halves -7.42 -3.39  <<<
+spot_orb45 3 same side after a winner     yes -1.41 % (60 of 97 lost) | no +1.10 % (242 of 441 lost) | gap -2.50 (-5.32 to +0.33) halves -3.39 -1.65
+spot_orb45 4 same side after a loser      yes -1.19 % (83 of 126 lost) | no +1.21 % (219 of 412 lost) | gap -2.39 (-5.23 to +0.56) halves -3.24 -1.59
+spot_orb45 5 second or later of the book  yes +1.69 % (55 of 108 lost) | no +0.38 % (247 of 430 lost) | gap +1.30 (-1.57 to +4.30) halves +1.88 +0.89
+spot_orb45 6 from 12:00                   yes +1.95 % (68 of 131 lost) | no +0.22 % (234 of 407 lost) | gap +1.73 (-1.11 to +4.64) halves +2.52 +1.21
+spot_orb45 7 broken at 10:00              yes -0.19 % (39 of 66 lost) | no +0.76 % (263 of 472 lost) | gap -0.96 (-4.33 to +2.82) halves -0.93 -1.08
+both       1 against the day              yes +0.06 % (214 of 361 lost) | no -0.14 % (654 of 1099 lost) | gap +0.20 (-1.39 to +1.72) halves +0.53 -0.16
+both       2 late, 0.6 % gone             yes -1.30 % (86 of 143 lost) | no +0.04 % (782 of 1317 lost) | gap -1.34 (-3.74 to +1.06) halves -2.79 +0.15
+both       3 same side after a winner     yes -0.63 % (185 of 312 lost) | no +0.05 % (683 of 1148 lost) | gap -0.68 (-2.23 to +0.70) halves -0.90 -0.50
+both       4 same side after a loser      yes -0.68 % (239 of 382 lost) | no +0.12 % (629 of 1078 lost) | gap -0.79 (-2.17 to +0.71) halves +0.09 -1.84
+both       5 second or later of the book  yes -0.13 % (386 of 655 lost) | no -0.06 % (482 of 805 lost) | gap -0.07 (-1.39 to +1.31) halves +0.61 -0.78
+both       6 from 12:00                   yes +0.56 % (214 of 384 lost) | no -0.32 % (654 of 1076 lost) | gap +0.89 (-0.59 to +2.40) halves +2.35 -0.66
+both       7 broken at 10:00              yes -0.19 % (39 of 66 lost) | no +0.76 % (263 of 472 lost) | gap -0.96 (-4.41 to +2.81) halves -0.93 -1.08
+
+TWO YEARS pess 1471 trades
+apex_edge  1 against the day              yes -1.69 % (196 of 300 lost) | no -0.63 % (390 of 632 lost) | gap -1.06 (-2.76 to +0.66) halves -0.14 -2.17
+apex_edge  2 late, 0.6 % gone             yes -0.29 % (61 of 106 lost) | no -1.06 % (525 of 826 lost) | gap +0.77 (-2.28 to +3.65) halves -0.53 +2.06
+apex_edge  3 same side after a winner     yes -0.70 % (118 of 200 lost) | no -1.04 % (468 of 732 lost) | gap +0.34 (-1.50 to +2.04) halves +0.38 +0.10
+apex_edge  4 same side after a loser      yes -0.96 % (177 of 281 lost) | no -0.98 % (409 of 651 lost) | gap +0.02 (-1.59 to +1.69) halves +1.38 -1.62
+apex_edge  5 second or later of the book  yes -1.07 % (347 of 555 lost) | no -0.82 % (239 of 377 lost) | gap -0.25 (-1.90 to +1.43) halves +1.41 -2.01
+apex_edge  6 from 12:00                   yes -0.31 % (148 of 255 lost) | no -1.22 % (438 of 677 lost) | gap +0.91 (-0.93 to +2.68) halves +2.60 -1.18
+spot_orb45 1 against the day              yes +0.07 % (42 of 68 lost) | no -0.62 % (286 of 471 lost) | gap +0.69 (-2.78 to +4.41) halves +0.82 +0.58
+spot_orb45 2 late, 0.6 % gone             yes -4.83 % (27 of 38 lost) | no -0.21 % (301 of 501 lost) | gap -4.62 (-7.82 to -1.20) halves -6.57 -2.67  <<<
+spot_orb45 3 same side after a winner     yes -2.46 % (63 of 96 lost) | no -0.12 % (265 of 443 lost) | gap -2.34 (-5.08 to +0.37) halves -2.18 -2.49
+spot_orb45 4 same side after a loser      yes -2.09 % (89 of 128 lost) | no -0.05 % (239 of 411 lost) | gap -2.04 (-4.64 to +0.82) halves -3.07 -0.94
+spot_orb45 5 second or later of the book  yes -1.12 % (68 of 109 lost) | no -0.38 % (260 of 430 lost) | gap -0.74 (-3.56 to +2.05) halves -0.43 -1.02
+spot_orb45 6 from 12:00                   yes -0.44 % (80 of 131 lost) | no -0.56 % (248 of 408 lost) | gap +0.12 (-2.77 to +2.82) halves +1.37 -0.92
+spot_orb45 7 broken at 10:00              yes -0.19 % (39 of 66 lost) | no -0.58 % (289 of 473 lost) | gap +0.39 (-3.07 to +4.00) halves +1.04 -0.32
+both       1 against the day              yes -1.36 % (238 of 368 lost) | no -0.63 % (676 of 1103 lost) | gap -0.74 (-2.27 to +0.84) halves -0.23 -1.29
+both       2 late, 0.6 % gone             yes -1.49 % (88 of 144 lost) | no -0.74 % (826 of 1327 lost) | gap -0.75 (-3.16 to +1.71) halves -2.21 +0.76
+both       3 same side after a winner     yes -1.27 % (181 of 296 lost) | no -0.69 % (733 of 1175 lost) | gap -0.58 (-2.05 to +0.92) halves -0.47 -0.77
+both       4 same side after a loser      yes -1.31 % (266 of 409 lost) | no -0.62 % (648 of 1062 lost) | gap -0.69 (-1.98 to +0.68) halves -0.05 -1.35
+both       5 second or later of the book  yes -1.08 % (415 of 664 lost) | no -0.59 % (499 of 807 lost) | gap -0.49 (-1.83 to +0.85) halves +0.38 -1.39
+both       6 from 12:00                   yes -0.35 % (228 of 386 lost) | no -0.97 % (686 of 1085 lost) | gap +0.62 (-0.81 to +2.09) halves +2.16 -1.07
+both       7 broken at 10:00              yes -0.19 % (39 of 66 lost) | no -0.58 % (289 of 473 lost) | gap +0.39 (-3.07 to +4.08) halves +1.04 -0.32
+
+LIVE WEEKS 98 trades
+apex_edge  3 same side after a winner     yes -1.50 % (14 of 22 lost) | no +5.44 % (19 of 47 lost) | gap -6.94 (-13.54 to +0.73)
+apex_edge  4 same side after a loser      yes +7.88 % (4 of 14 lost) | no +2.04 % (29 of 55 lost) | gap +5.84 (+0.32 to +12.67)  <<<
+apex_edge  5 second or later of the book  yes +3.22 % (22 of 46 lost) | no +3.23 % (11 of 23 lost) | gap -0.01 (-7.61 to +7.76)
+apex_edge  6 from 12:00                   yes +6.61 % (4 of 15 lost) | no +2.28 % (29 of 54 lost) | gap +4.33 (-3.42 to +10.97)
+spot_orb45 3 same side after a winner     yes +20.82 % (1 of 6 lost) | no -0.86 % (11 of 23 lost) | gap +21.68 (-6.89 to +56.67)
+spot_orb45 4 same side after a loser      yes -0.19 % (4 of 7 lost) | no +4.84 % (8 of 22 lost) | gap -5.02 (-22.40 to +11.78)
+spot_orb45 5 second or later of the book too few 3
+spot_orb45 6 from 12:00                   yes -1.66 % (3 of 7 lost) | no +5.31 % (9 of 22 lost) | gap -6.96 (-23.49 to +7.70)
+spot_orb45 7 broken at 10:00 too few 3
+both       3 same side after a winner     yes +3.28 % (15 of 28 lost) | no +3.37 % (30 of 70 lost) | gap -0.09 (-7.02 to +7.26)
+both       4 same side after a loser      yes +5.19 % (8 of 21 lost) | no +2.84 % (37 of 77 lost) | gap +2.35 (-3.33 to +9.03)
+both       5 second or later of the book  yes +2.47 % (24 of 49 lost) | no +4.21 % (21 of 49 lost) | gap -1.74 (-9.01 to +5.24)
+both       6 from 12:00                   yes +3.98 % (7 of 22 lost) | no +3.16 % (38 of 76 lost) | gap +0.82 (-7.09 to +7.81)
+both 7 broken at 10:00 too few 3

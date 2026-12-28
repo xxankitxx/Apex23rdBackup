@@ -1,0 +1,36 @@
+--- research/audit213/score/base/insight-research.js	2026-12-28 03:08:10.334687000 +0530
++++ /dev/fd/63	2026-12-28 03:08:10.000000000 +0530
+@@ -390,9 +390,10 @@
+         !positive(held.entry)||!positive(held.t_in)||held.t_in>t||
+         held.trigger_t!=null&&(!positive(held.trigger_t)||held.trigger_t>held.t_in)))
+       return {k,why:'Holding identity or fill invalid'};
+     const cand={k,q:a?.qty??null,coverage:price(a?.coverage),net:a?.coverage?price(a.net):null,
+-      flow:price(a?.rows?.[2]?.value),grade:a?.score==null?null:a.grade,confirmed:a?.pending===false,
++      flow:price(a?.rows?.[2]?.value),grade:a?.score==null?null:(a.strictGrade??a.grade),confirmed:a?.pending===false &&
++        (a.rows?.[0]?.setup ? a.rows[0].setup.qualified===true : a.rows?.[0]?.confirmation!==-1),
+       wing:price(a?.rows?.[5]?.value),rank:null,stress:stress.observed?.[ix]?stress.losses[ix]:null,
+       offBand:h.offBand===true};
+     const fail=why=>({...cand,why});
+     if(!Number.isSafeInteger(s.lot_size)||s.lot_size<=0)return fail('Lot size unavailable');
+@@ -485,9 +486,9 @@
+       ceiling.level<=exit+move(h,sign(h.rr)*travel,tau,-1)?'Premium cap ₹'+price(ceiling.level):'Futures barrier';
+     if(held)return {...cand,why:'Held position'};
+     if(cand.topQty<qty)return fail('Sweep available, top bid insufficient');
+     if(a.score==null)return fail('Combined grade withheld');
+-    if(!cand.confirmed || a.grade!=='Well supported')return fail('Confirmation or support incomplete');
++    if(!cand.confirmed || (a.strictGrade??a.grade)!=='Well supported')return fail('Confirmation or support incomplete');
+     if(!positive(cand.adverse))return fail('No positive adverse-IV room');
+     return {...cand,why:'Eligible for comparison'};
+   }
+ 
+@@ -1004,9 +1005,9 @@
+       why:leg?hb.kind==='unknown'?hb.why:null:'Displayed bids do not take the whole quantity'};
+     return {k,qty:units(qty)?qty:null,held:!!p,offBand:h?.offBand===true,exit,result,impact:cost,
+       events:(book?.pulses||[]).slice(0,8),strongest:book?.strongest||null,
+       strongestAny:best(books.flatMap(r=>r.strongest?[r.strongest]:[])),
+-      tracked:!!book,models:models(m,cost),gate:'Top bid only'};
++      tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?'Verified bid':'Top bid only'};
+   }
+   function create(){
+     let token=null,prev=new Map(),events=new Map(),hist=[],lastSec=0,series=[],peak=null,counts=null,ledger=[];
+     let markerTimes=[],revision=0;

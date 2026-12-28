@@ -1,0 +1,190 @@
+21c21
+< const LEG_WORD = { sweep: "order book", touch: "top quote", ltp: "no quote (rule price)" };
+---
+> const LEG_WORD = { sweep: "order book", touch: "best price", ltp: "no quote (signal price)" };
+561c561
+<       `NIFTY ${Math.round(K)} ${rr}, expiry ${s.w0} (this week's at-the-money ${rr === "CE" ? "call" : "put"}). Last traded price from the tick stream; below it the bid / ask, delta and IV.`;
+---
+>       `NIFTY ${Math.round(K)} ${sideWord(rr)}, expiry ${s.w0} (this week's at-the-money ${rr === "CE" ? "call" : "put"}). Last traded price from the tick stream; below it the bid / ask, delta and IV.`;
+641c641
+<   return `<span class="${tone(a.day_rs)}" title="After charges${a.estimated ? ", part of it at a best-price estimate" : ""}. By the rule's prices, before charges: ${sinr(b.pnl_rs)}.">${Number.isFinite(a.day_rs) ? sinr(a.day_rs) : "—"} today</span>`;
+---
+>   return `<span class="${tone(a.day_rs)}" title="After charges${a.estimated ? ", part of it at a best-price estimate" : ""}. By the signal prices, before charges: ${sinr(b.pnl_rs)}.">${Number.isFinite(a.day_rs) ? sinr(a.day_rs) : "—"} today</span>`;
+850c850
+<     $("champ").textContent = `Lead book ${s.champion}: buys a CE when Nifty spot breaks above its ${Math.round(p.spot_dc / 60)}-minute high, a PE below its low; exits ${p.spot_trail} spot points off the best. ` +
+---
+>     $("champ").textContent = `Lead book ${s.champion}: buys a CALL when Nifty spot breaks above its ${Math.round(p.spot_dc / 60)}-minute high, a PUT below its low; exits ${p.spot_trail} spot points off the best. ` +
+1162c1162
+<       <div class="netLabel">Historical net win · top quotes</div>
+---
+>       <div class="netLabel">Historical net win · best bids and offers</div>
+1192c1192
+<       <p>This replay estimate uses top quotes and modelled charges. It assumes full size at those prices. The method changes at 60 seconds, which can move the estimate even on a flat bid. The history comes from Exits + Pressure${w.last ? " through " + prEsc(w.last) : ""}. ${pairLive() ? "The pair account takes other trades" : "Advanced Entry changes which trades qualify"}, so actual outcomes may differ. This estimate never triggers a trade.</p>
+---
+>       <p>This replay estimate uses best bids and offers and modelled charges. It assumes full size at those prices. The method changes at 60 seconds, which can move the estimate even on a flat bid. The history comes from Exits + Pressure${w.last ? " through " + prEsc(w.last) : ""}. ${pairLive() ? "The pair account takes other trades" : "Advanced Entry changes which trades qualify"}, so actual outcomes may differ. This estimate never triggers a trade.</p>
+1325c1325
+<   const fill = pa ? `account paid <b>${fmt(p.fill_entry)}</b> (${pa.legs}${pa.est ? " · estimated" : ""}) · rule price <b>${fmt(p.entry)}</b>${mid === null ? "" : ` vs mid ${fmt(mid)}`} · `
+---
+>   const fill = pa ? `paper purchase <b>${fmt(p.fill_entry)}</b> (${pa.legs}${pa.est ? " · estimated" : ""}) · signal price <b>${fmt(p.entry)}</b>${mid === null ? "" : ` vs mid ${fmt(mid)}`} · `
+1347c1347
+<         <p class="expl-txt" id="explheadroom">${prEsc(ex.headroom || "Distance to the next level is unknown.")}</p>
+---
+>         <p class="expl-txt" id="explheadroom">${prEsc(String(ex.headroom || "Distance to the next level is unknown.").replace(/\b(CE|PE)\b/g, sideWord))}</p>
+1351c1351
+<         <p class="expl-txt" id="explflow">${prEsc(ex.order_flow || "No order flow or breadth reading recorded.")}</p>
+---
+>         <p class="expl-txt" id="explflow">${prEsc(String(ex.order_flow || "No order flow or breadth reading recorded.").replace(/\b(CE|PE)\b/g, sideWord))}</p>
+1451,1452c1451,1452
+<       announce(ra ? `Sold ${t.lots} × ${t.strike} ${t.rr} at ${fmt(t.fill_exit)}. ${bookFull(t.src)}. ${plainWhy(t.reason)}. Account ${sinr(ra.net)} after charges${ra.est ? ", estimated" : ""}. Rule price ${sinr(t.pnl_rs)} before charges.`
+<         : `Sold ${t.lots} × ${t.strike} ${t.rr} at ${fmt(t.exit)}. ${bookFull(t.src)}. ${plainWhy(t.reason)}. ${sinr(t.pnl_rs)}.`);
+---
+>       announce(ra ? `Sold ${t.lots} × ${t.strike} ${sideWord(t.rr)} at ${fmt(t.fill_exit)}. ${bookFull(t.src)}. ${plainWhy(t.reason)}. Account ${sinr(ra.net)} after charges${ra.est ? ", estimated" : ""}. Signal price ${sinr(t.pnl_rs)} before charges.`
+>         : `Sold ${t.lots} × ${t.strike} ${sideWord(t.rr)} at ${fmt(t.exit)}. ${bookFull(t.src)}. ${plainWhy(t.reason)}. ${sinr(t.pnl_rs)}.`);
+1475c1475
+<         <span>${acctTag(ra)}</span><span class="mist">rule price ${sinr(t.pnl_rs)} · ${sgn(t.pnl_pts)} pts · before charges</span>`
+---
+>         <span>${acctTag(ra)}</span><span class="mist">signal price ${sinr(t.pnl_rs)} · ${sgn(t.pnl_pts)} pts · before charges</span>`
+1482c1482
+<         <span>${t.strike} ${t.rr} · ${t.lots} lots · ${qty} qty · ${dep}</span>${res}<span class="mist">${t.time_in} → ${t.time_out} (${dur(hold)} held)</span>
+---
+>         <span>${t.strike} ${sideWord(t.rr)} · ${t.lots} lots · ${qty} qty · ${dep}</span>${res}<span class="mist">${t.time_in} → ${t.time_out} (${dur(hold)} held)</span>
+1518,1519c1518,1519
+<       announce(pa && Number.isFinite(p.fill_entry) ? `Bought for ${bookFull(p.src)}: ${p.lots} lots, ${q} quantity, of ${p.strike} ${p.rr}. Account paid ${fmt(p.fill_entry)}, ${pa.legs}${pa.est ? ", estimated" : ""}. Rule price ${fmt(p.entry)}. ${inr(p.fill_entry * q)} deployed.`
+<         : `Bought for ${bookFull(p.src)}: ${p.lots} lots, ${p.qty || p.lots * LOT} quantity, of ${p.strike} ${p.rr} at ${fmt(p.entry)}, ${inr(p.entry * (p.qty || p.lots * LOT))} deployed.`);
+---
+>       announce(pa && Number.isFinite(p.fill_entry) ? `Bought for ${bookFull(p.src)}: ${p.lots} lots, ${q} quantity, of ${p.strike} ${sideWord(p.rr)}. Paper purchase ${fmt(p.fill_entry)}, ${pa.legs}${pa.est ? ", estimated" : ""}. Signal price ${fmt(p.entry)}. ${inr(p.fill_entry * q)} deployed.`
+>         : `Bought for ${bookFull(p.src)}: ${p.lots} lots, ${p.qty || p.lots * LOT} quantity, of ${p.strike} ${sideWord(p.rr)} at ${fmt(p.entry)}, ${inr(p.entry * (p.qty || p.lots * LOT))} deployed.`);
+1770c1770
+<       ` · by the rule's price ${fmt(p.entry)}: <span class="${tone(rs)}">${sinr(rs)}</span>`;
+---
+>       ` · by the signal price ${fmt(p.entry)}: <span class="${tone(rs)}">${sinr(rs)}</span>`;
+2015c2015
+<   const race = (rr) => { const o = po[rr]; if (!o) return `${rr} —`;
+---
+>   const race = (rr) => { const o = po[rr]; if (!o) return `${sideWord(rr)} —`;
+2018c2018
+<     return `<b class="${rr === "CE" ? "up" : "down"}">${rr}</b> +10% before −10%: 1m <b>${pc(u[0])}</b> 3m <b>${pc(u[1])}</b> 5m <b>${pc(u[2])}</b> 15m <b>${pc(u[4])}</b>, ever <b>${pc(o.ever)}</b>${dk}`; };
+---
+>     return `<b class="${rr === "CE" ? "up" : "down"}">${sideWord(rr)}</b> +10% before −10%: 1m <b>${pc(u[0])}</b> 3m <b>${pc(u[1])}</b> 5m <b>${pc(u[2])}</b> 15m <b>${pc(u[4])}</b>, ever <b>${pc(o.ever)}</b>${dk}`; };
+2021c2021
+<   const fx = (rr) => { const f = fl[rr]; return f ? `${rr} buy/sell excitation <b class="${f.ratio > 1.25 ? "up" : f.ratio < 0.8 ? "down" : ""}">${fmt(f.ratio, 2)}</b>` : `${rr} —`; };
+---
+>   const fx = (rr) => { const f = fl[rr]; return f ? `${sideWord(rr)} buy/sell excitation <b class="${f.ratio > 1.25 ? "up" : f.ratio < 0.8 ? "down" : ""}">${fmt(f.ratio, 2)}</b>` : `${sideWord(rr)} —`; };
+2030c2030
+<   const gl = Object.entries(gk).map(([k, g]) => `<b>${k}</b> Δ ${fmt(g.delta, 2)} · Γ ${fmt(g.gamma * 1e3, 2)}e-3 · θ ${fmt(g.theta_min * 60, 1)}/hr · vega ${fmt(g.vega, 2)}/vol · vanna ${sgn(g.vanna * 100, 2)} Δ%/vol · charm ${sgn(g.charm_min * 6000, 2)} Δ%/hr · vomma ${fmt(g.vomma, 3)} · speed ${sgn(g.speed * 1e6, 2)}e-6`).join("<br>");
+---
+>   const gl = Object.entries(gk).map(([k, g]) => `<b>${prEsc(String(k).replace(/(\d)(CE|PE)$/,(_,n,r)=>n+" "+sideWord(r)))}</b> Δ ${fmt(g.delta, 2)} · Γ ${fmt(g.gamma * 1e3, 2)}e-3 · θ ${fmt(g.theta_min * 60, 1)}/hr · vega ${fmt(g.vega, 2)}/vol · vanna ${sgn(g.vanna * 100, 2)} Δ%/vol · charm ${sgn(g.charm_min * 6000, 2)} Δ%/hr · vomma ${fmt(g.vomma, 3)} · speed ${sgn(g.speed * 1e6, 2)}e-6`).join("<br>");
+2266c2266
+<       <div class="h"><b>${w.K} ${rr}</b><span class="px ${tone(l.chg5)}">${fmt(l.px ?? (rr === "CE" ? w.ce : w.pe), 2)}</span></div>
+---
+>       <div class="h"><b>${w.K} ${rr === "CE" ? "CALL" : "PUT"}</b><span class="px ${tone(l.chg5)}">${fmt(l.px ?? (rr === "CE" ? w.ce : w.pe), 2)}</span></div>
+2415c2415
+<     const rule = ta ? `${acctTag(ta)}<br>rule ${fmt(t.entry)} → ${fmt(t.exit)} · rule price ${sinr(t.pnl_rs)} · ${sgn(t.pnl_pts)} pts · ${sgn(ret, 1)}% · before charges` : `<span class="pts ${tone(t.pnl_pts)}">${sgn(t.pnl_pts)} pts</span> <span class="ret">· ${sgn(ret, 1)}%</span>`;
+---
+>     const rule = ta ? `${acctTag(ta)}<br>signal ${fmt(t.entry)} → ${fmt(t.exit)} · signal price ${sinr(t.pnl_rs)} · ${sgn(t.pnl_pts)} pts · ${sgn(ret, 1)}% · before charges` : `<span class="pts ${tone(t.pnl_pts)}">${sgn(t.pnl_pts)} pts</span> <span class="ret">· ${sgn(ret, 1)}%</span>`;
+2430c2430
+<   const tagOf = (v) => !v.acct ? "" : Number.isFinite(v.acct.day_rs) ? " · after charges" : " · rule prices · cash unknown";
+---
+>   const tagOf = (v) => !v.acct ? "" : Number.isFinite(v.acct.day_rs) ? " · after charges" : " · signal prices · cash unknown";
+2440c2440
+<   const name = (n) => CTRL[n] ? CTRL[n] : n.startsWith("gate:") ? `champion + gate ${ADV[n.slice(5)] || n.slice(5)}` : n === "RAW" ? "No rules (RAW)" : n === "conductor" ? "Conductor (pool account)" : n === "straddle_spike" ? "straddle spike leg" : n === "spot_dual_lvl" ? "dual + range mode + level booking" : n === "spot_dual_rg" ? "dual + range mode" : n === "spot_orb45" ? "opening-range breakout, level booking" : n === "spot_ft_prem10" ? "first touch, ±10 % premium" : n === "spot_dual" ? "dual: retest on expiry day, pullback otherwise" : n === "spot_pb45" ? "pullback of a 45-min impulse" : n === "spot_dc12_t12" ? "spot breakout, retest entry" : n === "spot_dc12_t12_first" ? "spot breakout, first touch (old entry)" : n === "spot_dc12_t12_1130" ? "spot breakout, expiry entries to 11:30" : n === "fade_switch" ? "follow / fade switch" : n.startsWith("gap") ? n.replace(/^gap([\d.]+)_s([\d.]+)$/, (_, g, x) => `basket gap ${g}, ${Math.round(x * 100)}%`)
+---
+>   const name = (n) => CTRL[n] ? CTRL[n] : n.startsWith("gate:") ? `champion + gate ${ADV[n.slice(5)] || n.slice(5)}` : n === "RAW" ? "No rules" : n === "conductor" ? "Conductor (pool account)" : n === "straddle_spike" ? "straddle spike leg" : n === "spot_dual_lvl" ? "dual + range mode + level booking" : n === "spot_dual_rg" ? "dual + range mode" : n === "spot_orb45" ? "opening-range breakout, level booking" : n === "spot_ft_prem10" ? "first touch, ±10 % premium" : n === "spot_dual" ? "dual: retest on expiry day, pullback otherwise" : n === "spot_pb45" ? "pullback of a 45-min impulse" : n === "spot_dc12_t12" ? "spot breakout, retest entry" : n === "spot_dc12_t12_first" ? "spot breakout, first touch (old entry)" : n === "spot_dc12_t12_1130" ? "spot breakout, expiry entries to 11:30" : n === "fade_switch" ? "follow / fade switch" : n.startsWith("gap") ? n.replace(/^gap([\d.]+)_s([\d.]+)$/, (_, g, x) => `basket gap ${g}, ${Math.round(x * 100)}%`)
+2450c2450
+<     const html = `<div class="book ${v.name === s.champion ? "champ" : ""} ${CTRL[v.name] || v.name.startsWith("gate:") ? "ctl" : ""}"${tag ? ` title="Rule prices ${inr(v.pnl_rs)} before charges"` : ""}><span class="n">${typeof window !== "undefined" && window.ApexBooks?.table?.[v.name] ? window.ApexBooks.name(v.name) : name(v.name)}${v.open ? " ●" : ""}${tag}${miss && rs ? ` · ${miss} unreadable` : ""}</span>
+---
+>     const html = `<div class="book ${v.name === s.champion ? "champ" : ""} ${CTRL[v.name] || v.name.startsWith("gate:") ? "ctl" : ""}"${tag ? ` title="Signal prices ${inr(v.pnl_rs)} before charges"` : ""}><span class="n">${typeof window !== "undefined" && window.ApexBooks?.table?.[v.name] ? window.ApexBooks.name(v.name) : name(v.name)}${v.open ? " ●" : ""}${tag}${miss && rs ? ` · ${miss} unreadable` : ""}</span>
+2467c2467
+<   const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "RAW bought", "RAW-EXIT": "RAW sold", SYSTEM: "System", DATA: "Prices", LEARN: "Learned", ARMED: "Armed",
+---
+>   const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "No rules · buy", "RAW-EXIT": "No rules · sell", SYSTEM: "System", DATA: "Prices", LEARN: "Learned", ARMED: "Armed",
+2469c2469
+<   const said = (x) => { const t = window.ApexBooks ? window.ApexBooks.text(x) : x; return typeof t === "string" ? t.replace(/\b(CE|PE)\b/g, sideWord) : t; };      // K5-15: CALL and PUT, not CE and PE
+---
+>   const said = (x) => { const t = window.ApexBooks ? window.ApexBooks.text(x) : x; return typeof t === "string" ? t.replace(/\bRAW\b/g,"No rules").replace(/\b(CE|PE)\b/g, sideWord).replace(/rule price/gi, "signal price").replace(/account paid/gi, "paper purchase").replace(/top quote/gi, "best price") : t; };      // K5-15: CALL and PUT, not CE and PE
+2506c2506
+<   function unavailable(why){ render('<span>Conductor books · '+(why?'unavailable: '+esc(why):'Current positions unavailable')+'</span>','unavailable'); }
+---
+>   function unavailable(why){ render('<span>Live books · '+(why?'unavailable: '+esc(why):'Current positions unavailable')+'</span>','unavailable'); }
+2509c2509
+<     render('<span>Conductor books · '+(!cur?'waiting for data':!cur.pos?'no trade on':'not compared now')+'</span>','inactive');
+---
+>     render('<span>Live books · '+(!cur?'waiting for data':!cur.pos?'no trade on':'not compared now')+'</span>','inactive');
+2539a2540
+>     const legName=rr=>rr==='CE'?'CALL':rr==='PE'?'PUT':rr;
+2541c2542
+<       const note=r.state==='unavailable'?'':r.state==='neutral'?r.pending?' · pending':'':' · '+r.strike+' '+r.rr;
+---
+>       const note=r.state==='unavailable'?'':r.state==='neutral'?r.pending?' · pending':'':' · '+r.strike+' '+legName(r.rr);
+2548,2550c2549,2551
+<     render('<div class="ins-source"><small>Conductor books · '+known+'/'+expected+
+<       (declared?' verified':' matched to roster')+'</small><strong title="'+esc(a.source_instance)+'">Source · '+
+<       esc(name(p.src))+' '+p.strike+' '+p.rr+'</strong></div>'+
+---
+>     render('<div class="ins-source"><small>Live books · '+known+' of '+expected+' other '+(expected===1?'book':'books')+' read'+
+>       (declared?'':' · list not confirmed')+'</small><strong title="'+esc(a.source_instance)+'">Source · '+
+>       esc(name(p.src))+' '+p.strike+' '+esc(legName(p.rr))+'</strong></div>'+
+2627c2628
+<     const bridge = ac ? `<small title="Opening cash + closes after charges + recovery adjustments = closing cash. Rule prices are the source book's prices before charges; the trading rules read those.">Rule prices ${Number.isFinite(ac.ref_rs) ? accountINR.format(ac.ref_rs) : "—"} before charges · ${ac.reconciled === true ? "cash reconciles" : ac.reconciled === false ? "cash off by " + accountINR.format(ac.residual_rs) : "cash check unknown"}${ac.adj_n ? " · " + ac.adj_n + " adjustment" : ""}</small>` : "";
+---
+>     const bridge = ac ? `<small title="Opening cash + closes after charges + recovery adjustments = closing cash. Signal prices are the source book's prices before charges; the trading rules read those.">Signal prices ${Number.isFinite(ac.ref_rs) ? accountINR.format(ac.ref_rs) : "—"} before charges · ${ac.reconciled === true ? "cash reconciles" : ac.reconciled === false ? "cash off by " + accountINR.format(ac.residual_rs) : "cash check unknown"}${ac.adj_n ? " · " + ac.adj_n + " adjustment" : ""}</small>` : "";
+2636,2637c2637,2638
+<       `<small class="down">Open position bought at ${row.open_fill_in === "touch" ? "the top quote" : "no quote (rule price)"} · estimated</small>` : "";
+<     const legs = f ? `<small class="${f.ltp ? "down" : ""}" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Top quote: best ask or bid only; the full order may cost a little more. Unpriced: no fresh quote, the source book's print was used.">Legs · ${f.sweep} order book · ${f.touch} top quote · ${f.ltp} unpriced</small>` : "";
+---
+>       `<small class="down">Open position bought at ${row.open_fill_in === "touch" ? "the best offer" : "no quote (signal price)"} · estimated</small>` : "";
+>     const legs = f ? `<small class="${f.ltp ? "down" : ""}" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Best price: best ask or bid only; the full order may cost a little more. Unpriced: no fresh quote, the source book's print was used.">Legs · ${f.sweep} order book · ${f.touch} best price · ${f.ltp} unpriced</small>` : "";
+2778a2780
+>     v.buysFrom = v.buysUntil && clock < from ? (s.entry_window || ENTRY_WINDOW).split("-")[0] : null;
+2818c2820
+<         detail: `${t.lots} lots · in ${t.time_in} at ${fmt(ac ? t.fill_entry : t.entry)} · out ${t.time_out} at ${fmt(ac ? t.fill_exit : t.exit)} · ${plainWhy(t.reason)}${ac ? ` · charges ${Number.isFinite(t.fees_rs) ? inr(t.fees_rs) : "—"} · ${ac.legs} · rule price ${sinr(t.pnl_rs)} before charges` : ""}` });
+---
+>         detail: `${t.lots} lots · in ${t.time_in} at ${fmt(ac ? t.fill_entry : t.entry)} · out ${t.time_out} at ${fmt(ac ? t.fill_exit : t.exit)} · ${plainWhy(t.reason)}${ac ? ` · charges ${Number.isFinite(t.fees_rs) ? inr(t.fees_rs) : "—"} · ${ac.legs} · signal price ${sinr(t.pnl_rs)} before charges` : ""}` });
+3068c3070
+<   return lead + (hit.length ? ` Raw entry level reached on the ${hit.join(" and the ")}.` : " Raw entry level not reached.");
+---
+>   return lead + (hit.length ? ` Unfiltered entry level reached on the ${hit.join(" and the ")}.` : " Unfiltered entry level not reached.");
+3097c3099
+<         + `<div class="fc-top"><span class="fc-name">${fmt(r.strike, 0)} ${r.side}</span>${prem}<span class="fc-tag">${who}</span></div>`
+---
+>         + `<div class="fc-top"><span class="fc-name">${fmt(r.strike, 0)} ${sideWord(r.side)}</span>${prem}<span class="fc-tag">${who}</span></div>`
+3103c3105
+<         + `<div class="fc-edge">Gain chance minus loss chance: ${sp(r.edge)} · raw entry level ${nil(f.line_in) ? "—" : sp(f.line_in)}${r.above_line ? " · <b>raw entry level reached</b>" : ""}</div>`
+---
+>         + `<div class="fc-edge">Gain chance minus loss chance: ${sp(r.edge)} · unfiltered entry level ${nil(f.line_in) ? "—" : sp(f.line_in)}${r.above_line ? " · <b>unfiltered entry level reached</b>" : ""}</div>`
+3109c3111
+<   const miss = (f.missing || []).filter((m) => m.tag).slice(0, 3).map((m) => `${fmt(m.strike, 0)} ${m.side}: ${m.why}`).join(" · ");
+---
+>   const miss = (f.missing || []).filter((m) => m.tag).slice(0, 3).map((m) => `${fmt(m.strike, 0)} ${sideWord(m.side)}: ${m.why}`).join(" · ");
+3155a3158
+> const labSide = rr => rr === "CE" ? "CALL" : rr === "PE" ? "PUT" : "—";
+3526c3529
+<   labAttr(el, "title", `The forecaster's estimate, not a promise: what ${fmt(o.strike, 0)} ${o.side} (${q} units) would gain or lose against its bid now (${labRs(o.bid, 2)}) if sold at the bid five minutes on, for each move of the Nifty future. Decay and the usual volatility response are in it; charges are not.`);
+---
+>   labAttr(el, "title", `The forecaster's estimate, not a promise: what ${fmt(o.strike, 0)} ${o.side === "CE" ? "CALL" : o.side === "PE" ? "PUT" : "—"} (${q} units) would gain or lose against its bid now (${labRs(o.bid, 2)}) if sold at the bid five minutes on, for each move of the Nifty future. Decay and the usual volatility response are in it; charges are not.`);
+3616c3619
+<   labPut(el, opts.map((o) => `<button type="button" class="lab-tab ${o.side}${key(o) === LAB.sel ? " on" : ""}" data-k="${key(o)}">${fmt(o.strike, 0)} ${o.side} · ${tag[o.tag] || labE(o.tag)}</button>`).join(""));
+---
+>   labPut(el, opts.map((o) => `<button type="button" class="lab-tab ${o.side}${key(o) === LAB.sel ? " on" : ""}" data-k="${key(o)}">${fmt(o.strike, 0)} ${labSide(o.side)} · ${tag[o.tag] || labE(o.tag)}</button>`).join(""));
+3624c3627
+<   put($("labopttitle"), `${fmt(o.strike, 0)} ${o.side} premium${held ? " (held)" : ""}: last 30 minutes and the next 30 (dotted: time decay alone, ${ivTrend ? "calendar clock with the IV trend" : "calendar clock"})`);
+---
+>   put($("labopttitle"), `${fmt(o.strike, 0)} ${labSide(o.side)} premium${held ? " (held)" : ""}: last 30 minutes and the next 30 (dotted: time decay alone, ${ivTrend ? "calendar clock with the IV trend" : "calendar clock"})`);
+3649,3650c3652,3653
+<     const head = held ? `${fmt(o.strike, 0)} ${o.side} · held<br><small>${e ? `entry ${labRs(e)}` : "entry not reported"} · bid ${labRs(o.bid)} · ask ${labRs(o.ask)}</small>`
+<       : `${fmt(o.strike, 0)} ${o.side}<br><small>bid ${labRs(o.bid)} · ask ${labRs(o.ask)} · ${o.side === "CE" ? "call" : "put"} candidate</small>`;
+---
+>     const head = held ? `${fmt(o.strike, 0)} ${labSide(o.side)} · held<br><small>${e ? `entry ${labRs(e)}` : "entry not reported"} · bid ${labRs(o.bid)} · ask ${labRs(o.ask)}</small>`
+>       : `${fmt(o.strike, 0)} ${labSide(o.side)}<br><small>bid ${labRs(o.bid)} · ask ${labRs(o.ask)} · ${o.side === "CE" ? "call" : "put"} candidate</small>`;
+3675c3678
+<   const body = rows.map((x) => ({ cls: `${x.atm ? "atm" : ""} ${x.side}`, cells: [labTd(`${fmt(x.strike, 0)} ${x.side}`), labTd(labRs(x.mid)), labTd(fmt(x.iv, 1)), labTd(fmt(x.trade, 3)), labTd(fmt(x.theta, 3)), labTd(fmt(x.eff, 3)),
+---
+>   const body = rows.map((x) => ({ cls: `${x.atm ? "atm" : ""} ${x.side}`, cells: [labTd(`${fmt(x.strike, 0)} ${labSide(x.side)}`), labTd(labRs(x.mid)), labTd(fmt(x.iv, 1)), labTd(fmt(x.trade, 3)), labTd(fmt(x.theta, 3)), labTd(fmt(x.eff, 3)),
+3730c3733
+<     ? `The entry used here is the rule price ${labRs(hd.entry)}; the account paid ${labRs(paidN)}, so its own result is ${labSRs(hd.entry - paidN)} a unit from these figures, before charges. ` : "";
+---
+>     ? `The entry used here is the signal price ${labRs(hd.entry)}; the paper purchase cost ${labRs(paidN)}, so its own result is ${labSRs(hd.entry - paidN)} a unit from these figures, before charges. ` : "";
+3734c3737
+<     const head = { cells: [labTh(`${fmt(o.strike, 0)} ${o.side}<br><small>${held ? (e ? `from your entry at ${labRs(e)}` : "held · entry not reported") : `bought now at ${labRs(o.ask)}`}</small>`)]
+---
+>     const head = { cells: [labTh(`${fmt(o.strike, 0)} ${labSide(o.side)}<br><small>${held ? (e ? `from your entry at ${labRs(e)}` : "held · entry not reported") : `bought now at ${labRs(o.ask)}`}</small>`)]

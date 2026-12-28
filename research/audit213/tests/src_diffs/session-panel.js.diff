@@ -1,0 +1,43 @@
+--- before:research/ui30/break/K2/copy12/static/session-panel.js
++++ now:apex/static/session-panel.js
+@@ -165,3 +165,12 @@
+     if(x.counter && (!x.rows[0].quality || !x.net))return false;
+-    const grade=x.counter && result.score!==null ? 'Mixed' : result.grade;
++    const strict=x.counter && result.score!==null ? 'Mixed' : result.strictGrade;
++    const grade=x.gradeVersion===2?result.grade:strict;
++    if(x.gradeVersion!==undefined || x.strictGrade!==undefined || x.support!==undefined){
++      const v=x.support,t=result.support;
++      if(x.gradeVersion!==2 || x.strictGrade!==strict || !t || !v || v.grade!==grade ||
++         v.driver!==t.driver || v.clear!==t.clear ||
++         !['without','adverse','missing'].every(k=>sameNumber(v[k],t[k])))return false;
++    }
++    if(x.direction!==undefined && (x.direction!==result.direction ||
++      !sameNumber(x.directionLo,result.directionLo) || !sameNumber(x.directionHi,result.directionHi)))return false;
+     return x.grade===grade && x.contested===result.contested && x.robust===result.robust &&
+@@ -368,3 +377,4 @@
+       lead+=note('Full-quantity exit · '+leg(q.k)+' · '+(q.qty??'—')+' units'+(q.held?' held':' estimated')+(q.offBand?' · outside the ATM band':'')+
+-        ' · '+(word[x?.verdict]||'Not known')+(x?.why?' · '+x.why:'')+' · the grade’s size test stays top bid only.');
++        ' · '+(word[x?.verdict]||'Not known')+(x?.why?' · '+x.why:'')+(q.gate==='Top bid only'?' · the grade’s size test stays top bid only.':
++        ' · A verified bid qualifies the quote. Full exit depth is checked separately.'));
+       if(x&&(x.top||x.sweep))lead+=table('Selling the full quantity now · '+(x.source||'source unknown')+' · '+(x.levels??'—')+' levels · quote '+clock(x.quoteAt),
+@@ -418,2 +428,4 @@
+   }
++  const pollNames={side_watch:'Side watch',trade_card:'Trade card',money_map:'OI money map',premium_hold:'Premium held up',
++    shadow_books:'Shadow books',nifty_breadth:'Nifty 50',indicators:'Indicators',agreement:'Book agreement',forecast_lab:'Forecast Lab',agree:'Book agreement'};
+   function polls(){
+@@ -422,4 +434,4 @@
+     return table('Dashboard file requests since this tab opened · delivery only',
+-      ['File','Received','Requests','Delivery','Last attempt','Last file time','Status','Render errors'],
+-      stats.map(([k,v])=>[k,v.received,v.tries,pct(100*v.received/v.tries),clock(v.last),clock(v.stamp),v.status,v.errors]))+
++      ['Panel','Received','Requests','Delivery','Last attempt','Last file time','Status','Render errors'],
++      stats.map(([k,v])=>[pollNames[k]||k.replaceAll("_"," "),v.received,v.tries,pct(100*v.received/v.tries),clock(v.last),clock(v.stamp),v.status,v.errors]))+
+       note('Delivery is separate from market freshness. Trade-only panels can be inactive while flat. The agreement file changes on events.');
+@@ -555,3 +567,7 @@
+   }
+-  window.SessionPanel={load,choose,paint,clear,backupCharts};
++  function dayExtremes(s){
++    const x=saved?.extremes;
++    return x && same(s,saved) && x.last<=saved.at ? x : null;
++  }
++  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes};
+ })();

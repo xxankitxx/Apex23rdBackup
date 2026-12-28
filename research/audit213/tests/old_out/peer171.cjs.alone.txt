@@ -1,0 +1,65 @@
+128 checks, 16 failures
+trial_summit CE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+trial_summit PE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+trial_plan_pressure CE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+trial_plan_pressure PE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+trial_entry CE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+trial_entry PE trigger frozen through stale and distinct fill The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+unavailable {"feed":"CONNECTING"} The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+unavailable {"blackout":{"on":true}} The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+unavailable {"phase":"CLOSED"} The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+unavailable {"health":{"lag_s":null}} The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+unavailable {"health":{"lag_s":6}} The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+unavailable {"health":{"lag_s":-5.1}} The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+missing score module keeps a fresh strip only The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · waiting for data</span>'
+
+stale position The input did not match the regular expression /^<span>Conductor books · (no trade on|not compared now|waiting for data)<\/span>$/. Input:
+
+'<span>Live books · not compared now</span>'
+
+stale mark leaves independently fresh comparison and DOM repair The input did not match the regular expression /4\/4 verified/. Input:
+
+'<div class="ins-source"><small>Live books · 4 of 4 other books read</small><strong title="ts_c20_9y">Source · Leader 25000 CALL</strong></div><div><small class="ins-plus">In favour · 0</small><div>—</div></div><div><small class="ins-minus">Against · 0</small><div>—</div></div><div><small class="ins-quiet">Neutral · 4</small><div><span title="spot_orb45">Opening range</span><i> / </i><span title="apex_edge">Pullback</span><i> / </i><span title="noise_brk">Breakout</span><i> / </i><span title="spot_pb45">Filler</span></div></div>'
+
+alias across all four accounts The input did not match the regular expression /3\/4 verified.*Unavailable · 1/. Input:
+
+'<div class="ins-source"><small>Live books · 3 of 4 other books read</small><strong title="ts_c20_9y">Source · Leader 25000 CALL</strong></div><div><small class="ins-plus">In favour · 0</small><div>—</div></div><div><small class="ins-minus">Against · 0</small><div>—</div></div><div><small class="ins-quiet">Neutral · 3</small><div><span title="apex_edge">Pullback</span><i> / </i><span title="noise_brk">Breakout</span><i> / </i><span title="spot_pb45">Filler</span></div></div><div><small class="ins-quiet">Unavailable · 1</small><div><span title="conductor">Opening range</span></div></div>'
+

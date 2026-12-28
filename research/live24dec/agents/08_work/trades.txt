@@ -1,0 +1,8 @@
+trades 1159 fields ['advisors', 'band_fallback', 'best', 'best_prem', 'capital_after', 'conviction', 'delta_in', 'delta_out', 'dir', 'dte_in', 'edge_in', 'edge_trig', 'entry', 'entry_ask', 'entry_bid', 'ep_type', 'episode', 'exit', 'exit_ask', 'exit_bid', 'exit_fill_delay_s', 'exit_quote_age', 'exit_trigger_px', 'exit_trigger_t', 'expiry', 'fill_delay_s', 'fill_ev', 'fill_slip', 'fut_in', 'fut_in_ltp', 'fut_out', 'fut_out_ltp', 'gap', 'hold_i', 'hold_s', 'id', 'iv_in', 'iv_out', 'iv_rise_in', 'iv_rise_interp_in', 'key', 'last', 'lots', 'mid_in', 'mid_out', 'peak_pts', 'peak_seen', 'peak_t', 'phase_in', 'phase_out', 'pnl_pts', 'pnl_rs', 'qty', 'reason', 'regime', 'ret_pct', 'ret_pct_mid', 'rr', 'signal', 'signal_trig', 'slices', 'spot_in', 'sr_in', 'stop_fut', 'strike', 't_in', 't_out', 'time_in', 'time_out', 'trade_age_in', 'trade_age_out', 'trail', 'trigger_ltp', 'trigger_t', 'trigger_time', 'tv_since', 'weather_hold', 'weather_trig', 'why', 'worst_pts']
+open across the drop 4
+  ('adv_expand', '13:46:56', '14:48:50', 'CE', 25300, None, 'COUNCIL FWD_TRAIL')
+  ('spot_dc12_t12_first', '14:46:08', '14:50:33', 'PE', 25350, None, 'TRAIL')
+  ('spot_dc12_t12_first_r003', '14:46:08', '14:50:33', 'PE', 25350, None, 'TRAIL')
+  ('spot_ft_prem10', '14:16:26', '15:00:05', 'CE', 25300, None, 'STOP (premium -10.4 %)')
+entries inside []
+entries in the 5 min after 1 [('s03_recruit', '14:54:07', 'PE', 25350)]

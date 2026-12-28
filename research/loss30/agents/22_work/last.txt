@@ -1,0 +1,26 @@
+== PAIR STRAIGHT
+2026-12-22 10:04:17 orb_right 25500PE ask 99.00 -12.0% held 2m peak +nan | bid after: 5s -3.7 15s -2.7 30s -6.3 60s -4.5 120s -7.7 300s -4.1 600s -7.2 | prem60 +nan dear_n - | prev -11.1(ORB) n 1 side won 0.47 other 0.27 hold same 1 other 0
+2026-11-18 09:25:44 apex_edge 25300CE ask 205.25 -11.8% held 1m peak -0.2 | bid after: 5s -1.2 15s -2.9 30s -6.1 60s -5.9 120s -11.3 300s -9.9 600s -9.7 | prem60 -5.1 dear_n 0 | prev +20.4(WON) n 1 side won 0.50 other 0.50 hold same 2 other 0
+2026-11-17 10:08:14 orb_right 25300CE ask 109.35 -11.7% held 1m peak +nan | bid after: 5s +0.0 15s -2.6 30s -4.8 60s -9.8 120s -13.4 300s -5.9 600s +23.3 | prem60 +nan dear_n - | prev -10.3(ORB) n 1 side won 0.54 other 0.56 hold same 3 other 0
+2026-12-04 10:10:01 orb_right 25650CE ask 194.45 -11.5% held 2m peak +nan | bid after: 5s -0.1 15s +3.3 30s -3.0 60s -1.1 120s -9.9 300s -1.6 600s +15.1 | prem60 +nan dear_n - | prev +8.1(ORB) n 2 side won 0.38 other 0.48 hold same 2 other 1
+2026-11-13 10:35:01 orb_right 25200CE ask 185.85 -11.3% held 23m peak +nan | bid after: 5s -2.4 15s -2.8 30s -3.8 60s -5.9 120s -9.2 300s -6.3 600s +0.3 | prem60 +nan dear_n - | prev -10.8(ORB) n 1 side won 0.40 other 0.32 hold same 6 other 1
+2026-11-23 10:51:49 orb_right 25650PE ask 134.80 -11.3% held 6m peak +nan | bid after: 5s +0.4 15s +8.6 30s +4.7 60s +1.3 120s -6.2 300s -3.4 600s +3.0 | prem60 +nan dear_n - | prev -9.9(ORB) n 1 side won 0.47 other 0.40 hold same 1 other 1
+== PAIR DEAR
+2026-12-22 09:56:35 apex_edge 25400CE ask 82.85 -11.9% held 1m peak +1.5 | bid after: 5s -1.4 15s -4.8 30s -5.7 60s -7.4 120s -8.0 300s -7.7 600s -15.3 | prem60 +9.5 dear_n 4 | prev -10.6(SMALL_UP) n 4 side won 0.36 other 0.47 hold same 2 other 0
+2026-12-15 09:27:10 apex_edge 26050PE ask 129.70 -11.5% held 1m peak +3.0 | bid after: 5s -1.5 15s +0.7 30s -2.5 60s -9.6 120s -1.7 300s +4.8 600s +11.2 | prem60 +17.1 dear_n 4 | prev -3.3(UP_10) n 1 side won 0.50 other 0.50 hold same 4 other 0
+2026-12-23 09:55:37 apex_edge 25400CE ask 174.85 -11.2% held 12m peak +8.2 | bid after: 5s +0.5 15s +0.7 30s -0.4 60s +1.7 120s +5.6 300s +2.2 600s -7.3 | prem60 -5.2 dear_n 2 | prev +19.9(WON) n 2 side won 0.30 other 0.38 hold same 2 other 2
+2026-12-22 09:32:04 apex_edge 25550PE ask 126.20 -11.0% held 3m peak +6.2 | bid after: 5s +2.5 15s +0.1 30s -0.2 60s +1.2 120s +3.0 300s -7.6 600s +2.7 | prem60 +6.3 dear_n 3 | prev +19.0(WON) n 2 side won 0.54 other 0.50 hold same 6 other 0
+2026-12-11 10:14:46 apex_edge 25700CE ask 171.85 -10.8% held 10m peak +0.8 | bid after: 5s -1.2 15s -1.1 30s -2.1 60s -5.3 120s -6.8 300s -2.0 600s -8.6 | prem60 -7.2 dear_n 2 | prev -10.5(SMALL_UP) n 1 side won 0.46 other 0.32 hold same 3 other 1
+== PAIR GAVE BACK
+2026-12-08 13:37:36 apex_edge 26050PE ask 72.60 -17.9% held 5m peak +13.4 | bid after: 5s -3.9 15s +0.6 30s -3.9 60s -5.9 120s -5.8 300s -9.4 600s -6.2 | prem60 -5.8 dear_n 1 | prev +18.6(WON) n 4 side won 0.43 other 0.46 hold same 3 other 0
+2026-12-04 10:06:48 apex_edge 25650PE ask 185.10 -12.9% held 1m peak +7.7 | bid after: 5s +0.6 15s +1.9 30s -6.4 60s -14.3 120s -4.7 300s -17.3 600s -21.9 | prem60 -25.5 dear_n 1 | prev -10.6(SMALL_UP) n 2 side won 0.47 other 0.33 hold same 0 other 1
+2026-12-23 09:55:37 apex_edge 25400CE ask 174.85 -11.2% held 12m peak +8.2 | bid after: 5s +0.5 15s +0.7 30s -0.4 60s +1.7 120s +5.6 300s +2.2 600s -7.3 | prem60 -5.2 dear_n 2 | prev +19.9(WON) n 2 side won 0.30 other 0.38 hold same 2 other 2
+2026-11-27 11:38:55 apex_edge 25750PE ask 184.35 -11.1% held 23m peak +12.4 | bid after: 5s -0.1 15s +1.5 30s +1.2 60s +2.4 120s +3.7 300s +6.6 600s +10.1 | prem60 -4.0 dear_n 0 | prev +2.8(WON) n 2 side won 0.44 other 0.33 hold same 1 other 1
+2026-12-22 09:32:04 apex_edge 25550PE ask 126.20 -11.0% held 3m peak +6.2 | bid after: 5s +2.5 15s +0.1 30s -0.2 60s +1.2 120s +3.0 300s -7.6 600s +2.7 | prem60 +6.3 dear_n 3 | prev +19.0(WON) n 2 side won 0.54 other 0.50 hold same 6 other 0
+last30 top pick day 10.36 pair 9.03 better on 11 worse on 19 without best day -9.73 lost/trades 108.0 196.0 losing days 16 worst day -67.4 1 lakh carried on 0.3 pair 8.21
+early16 top pick day 6.58 pair 5.25 better on 2 worse on 0 without best day 0.08 lost/trades 25.0 52.0 losing days 5 worst day -20.7 1 lakh carried on 2.46 pair 2.0
+itm_vw two years 2.88 (np.float64(-0.48), np.float64(6.58)) without best 3 days -0.04 halves 2.46 3.29 days traded 101 losing 57
+orb_right two years 0.44 (np.float64(-0.72), np.float64(1.61)) without best 3 days 0.07 halves 0.82 0.07 days traded 451 losing 254
+apex_edge two years -1.26 (np.float64(-2.62), np.float64(0.15)) without best 3 days -1.77 halves -2.43 -0.09 days traded 382 losing 234
+15855 {'0 COIN TOSS': 3, '1 HEDGE': 5, '2 THOMPSON': 5, '3 FIXED SHARE': 5, '4 LEARNED GATE': 2, '5 WIN-STAY LOSE-SHIFT': 6, '6 FIRST TRADE': 6, '7 LOSING SIDE': 6, '7m MIRROR (after the fact)': 6, '8 STAY UNLESS PROVEN': 6}
+[waited 0 s, ran 21 s, 360 MB]

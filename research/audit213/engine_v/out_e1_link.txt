@@ -1,0 +1,11 @@
+second process pid 14476 | -B -m research.audits.doc210.live_worker wnsm_7867f089 ... | class 16384 | memory 78 MiB | shared buffer 80 MiB
+first heartbeat after 7.0 s (the engine gives up at 12 s) | worker alive True
+after close: exit code 0 | still running: False | fault 0
+left: shadow24_19567 | folders ['2026-12-28', 'state'] | files ['current.txt']
+left: shadow24_19567\2026-12-28 | folders ['79bcf8ad84c84e64b553ca1b729d6a3e'] | files []
+left: shadow24_19567\2026-12-28\79bcf8ad84c84e64b553ca1b729d6a3e | folders [] | files ['comparison.html', 'comparison.json']
+left: shadow24_19567\state | folders ['79bcf8ad84c84e64b553ca1b729d6a3e'] | files []
+left: shadow24_19567\state\79bcf8ad84c84e64b553ca1b729d6a3e | folders ['learning', 'logs', 'paper'] | files []
+left: shadow24_19567\state\79bcf8ad84c84e64b553ca1b729d6a3e\learning | folders [] | files []
+left: shadow24_19567\state\79bcf8ad84c84e64b553ca1b729d6a3e\logs | folders [] | files []
+left: shadow24_19567\state\79bcf8ad84c84e64b553ca1b729d6a3e\paper | folders [] | files []

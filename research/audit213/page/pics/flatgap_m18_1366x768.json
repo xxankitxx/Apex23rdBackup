@@ -1,0 +1,132 @@
+{
+ "vw": 1366,
+ "vh": 768,
+ "docW": 1366,
+ "docH": 1454,
+ "small": [],
+ "cut": [
+  {
+   "at": "main > #liveCard > div.lc > p.lc-sr",
+   "text": "not bought, No trade open, score is paused",
+   "sw": 260,
+   "cw": 1,
+   "sh": 20,
+   "ch": 1
+  }
+ ],
+ "overlap": [
+  {
+   "a": "25,396.55",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "H 25,515.80",
+   "bAt": "header.bar > div.bar-top > #t-spot > #hdrange",
+   "w": 51,
+   "h": 3
+  },
+  {
+   "a": "25,396.55",
+   "aAt": "header.bar > div.bar-top > #t-spot > #spot",
+   "b": "L 25,405.00",
+   "bAt": "div.bar-top > #t-spot > #hdrange > span",
+   "w": 23,
+   "h": 3
+  },
+  {
+   "a": "not bought, No trade open, score is paus",
+   "aAt": "main > #liveCard > div.lc > p.lc-sr",
+   "b": "No trade open",
+   "bAt": "#liveCard > div.lc > div.lc-head > h2.lc-name",
+   "w": 189,
+   "h": 17
+  }
+ ],
+ "texts": {
+  "mode": "Paper · live",
+  "spot": "25,396.55",
+  "spotsub": "−129.45 (−0.51%)",
+  "hdrange": "FutH 25,515.80L 25,405.00",
+  "vix": "13.12",
+  "vixsub": "HIDDEN: −0.04vs first",
+  "vixchg": "HIDDEN: ",
+  "clock": "09:53:30",
+  "phase": "buys paused",
+  "clocksub": "HIDDEN: waiting for clean prices",
+  "caplabel": "HIDDEN: Paper capital",
+  "cap": "₹1,20,810",
+  "daypnl": "+₹20,810 today",
+  "health": "No new data",
+  "feed": "No new data",
+  "strip": "FEED STALE — waiting for market data",
+  "stale": "FEED STALE — waiting for market data",
+  "laptopalert": "HIDDEN: ",
+  "tradeflash": "HIDDEN: ",
+  "liveCard": "not bought, No trade open, score is paused No trade open ○ NOT BOUGHT PAUSED 25400 CALL best score now Not buying now TOTAL SCORE ▲ FOR 26 − ▼ AGAINST 23 = +3 NO CLEAR LEAD 4 of 6 answered paused · 13 s old −100 0 +100 THE OTHER SIDE 25400 PUT 0 8 s old SIGNALS NOT TAKEN TODAY Not buying now prices are stopped or just back TODAY AFTER CHARGES +₹20,810 1 won · 0 lost No money in a trade Pullback after a strong Nifty move still collecting enough Nifty prices to start. Break of the first 45 minutes' range starts at 10:00, when the high and low of the first 45 minutes are known. Not proven · buys nothing",
+  "liveTiles": "Market evidence ▲ +1 13 s old Option forecast ▼ −11 13 s old Market push – after the buy Day direction ▼ −12 13 s old Other books – after the buy Option chart ▲ +25 13 s old Option holding up – Past patterns – after the buy Next 2 minutes –",
+  "liveSmall": "LAST TRADE +₹20,81025500 PUT FUTURES LEVELS · NOW 25,430 ▲ 22 to 25,452 · ▼ 30 to 25,40013 s old MARKET · 13 s old 81% of Nifty for it · 1% againstNo clear buyer or seller",
+  "sessionTrades": "TODAY'S PAPER TRADES 1 trade · 1 won · 0 lost · +₹20,810 after charges BOUGHT → SOLD BOOK OPTION RESULT WHY IT SOLD 09:28 → 09:45 16m 57s Pullback after a strong Nifty move 25500 PUT +₹20,810 best-price estimate Target reached",
+  "tstats": "1 trade · 1 won · 0 lost · +₹20,810 after charges",
+  "lights": "Chart for calls ✓ WITH Chart for puts ✗ AGAINST Nifty, next 2 min ○ waiting Average price rule · 25400 CALL · old 15m put below ✗ no Futures ✗ no 5m bounce ○ waiting 1m hold ○ waiting",
+  "oneRemark": "09:45:54 LAST TRADE 25500 PUT · +₹20,810 after charges",
+  "liveAccounts": "Paper accounts · 0/1 loaded All-in · gross P&L on closed trades Pair · Pullback first, Opening range second Unavailable —",
+  "peerBooks": "",
+  "header": "Paper · live Nifty 25,396.55 −129.45 (−0.51%) FutH 25,515.80L 25,405.00 VIX 13.12 Trades Scores Panels Live books The six market readings, at entry and now The six rows (one of the nine readings) Live trade and total score Support and resistance · daily high and low How to read this Details · the six rows Compare eight premiums Entry review System and events Details · the points and every sentence Where the points came from How the six-row score works All-in comparison & runner targets Support & resistance · 30 minutes Fifty stocks & cash volume anchors Order events & price impact Writer press"
+ },
+ "links": [
+  {
+   "t": "Trade",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Trades",
+   "shown": true,
+   "x": 513,
+   "w": 58
+  },
+  {
+   "t": "Accounts",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Scores",
+   "shown": true,
+   "x": 575,
+   "w": 59
+  },
+  {
+   "t": "Decision",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Forecast",
+   "shown": false,
+   "x": 0,
+   "w": 0
+  },
+  {
+   "t": "Panels\nLive books\nThe six mark",
+   "shown": true,
+   "x": 638,
+   "w": 82
+  },
+  {
+   "t": "Tab muted",
+   "shown": true,
+   "x": 1271,
+   "w": 83
+  }
+ ],
+ "firstFold": 1065,
+ "cardBox": [
+  18,
+  85,
+  1330,
+  376
+ ],
+ "secondsAfterReady": 20.9
+}

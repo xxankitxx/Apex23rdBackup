@@ -8,6 +8,8 @@ VARIANTS, but never invents new numbers (see apex/engine/learning.py).
 import os
 from datetime import date, datetime, timedelta, timezone
 
+from .book_names import name as _book_name       # labels only
+
 IST = timezone(timedelta(hours=5, minutes=30))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -126,6 +128,14 @@ MARKET_OPEN = (9, 15)
 CAS_V2_FROM = date(2026, 12, 7)
 MARKET_CLOSE = (15, 45)
 EXPIRY_CLOSE = (15, 30)    # an index contract on its own expiry day stops here (was MARKET_CLOSE before 7 Dec)
+# Real daytime observations and reserved F&O storage have different lengths.
+def _session_minutes(end):
+    return (end[0]-MARKET_OPEN[0])*60 + end[1]-MARKET_OPEN[1]
+
+
+CONTINUOUS_MINUTES = _session_minutes(EXPIRY_CLOSE)
+FO_BAR_CAPACITY = _session_minutes(MARKET_CLOSE)
+
 SUPPRESS_UNTIL = (9, 25)   # overnight repricing: synchrony meaningless (G1)
 # 7 Nov 2026 (owner): back to the production clock. The 19 Oct Closing Auction Session test (entries
 # to 15:29, flatten 15:35) is over; set (15, 29) / (15, 35) and CAS_TEST = True to run it again.
@@ -171,6 +181,11 @@ START_CAPITAL = 100_000.0  # fresh every trading day [OWNER]
 # Owner 17 Oct: paper trading — slippage and charges ignored. Fills at LTP, gross P&L.
 # Bid/ask at fill are still recorded so a net view can be computed later.
 FILL_AT = "ltp"
+# 23 Dec 2026 (owner: "Start Phase 0", docs/179 F-01 and F-18). From this session a Conductor ACCOUNT (the live one and
+# every shadow and comparison account) books its own whole quantity at order-book prices, less charges, and its capital
+# compounds on that (apex/engine/truefill.py). The source books keep the 17 Oct rule above: their signals, stops and
+# exits are unchanged. Earlier sessions replay as they were recorded.
+TRUE_FILLS_FROM = "2026-12-23"
 # D-126 (council 5 T01, confirmed by the lead on the 19 Oct tape): a fill is priced on the FIRST print of the option that
 # arrives AFTER the trigger, never on the print that was already on the screen when spot moved (that print predates the
 # move: it made the paper buy too cheap and the paper sell too dear — 19 Oct read ₹4.69 L this way and ₹1.79 L honestly).
@@ -714,6 +729,29 @@ VARIANTS["conductor_alpha"] = dict(_G, conductor=True, shadow_policy="alpha", tw
 # SUMMIT_LEVEL_ALL_FROM above). conductor_s17 = the live account exactly as it traded on 17 Dec (neither change; the
 # volatility rule off), a shadow, so the two changes are measured on live days (apex/engine/summit.py "s17").
 VARIANTS["conductor_s17"] = dict(_G, conductor=True, shadow_policy="s17", twin=True, raw_of="c20_9x")
+# 23 Dec evening (owner: "change the live conductor"; docs/187, research/live23dec): from PAIR_FROM the live account
+# ("conductor") is a plain follower of two books, Pullback (apex_edge) first and Opening range (spot_orb45) second.
+# Nothing else and no refusals; each trade leaves when its source book's own trade leaves. Live records only: the
+# account as it was lost on 17 of 30 days, this pair alone on 9. A day before PAIR_FROM is unchanged in every respect.
+# Off: PAIR_FROM = "9999-12-31". APEX_PAIR_FROM lets a test or a replay move the day.
+PAIR_FROM = os.environ.get("APEX_PAIR_FROM") or "2026-12-24"
+PAIR_BOOKS = ("apex_edge", "spot_orb45")                 # the same-step order: the first one wins
+PAIR_P4_BOOKS = PAIR_BOOKS + ("ts_c20_9y", "noise_brk")  # conductor_p4: the pair, then the Leader, then the Breakout
+PAIR_P4_MAX_LOSSES = 2          # conductor_p4: a book gives no more trades that day after this many losing account trades
+PAIR_FLOOR_ARM_PCT = 10.0       # conductor_pf: once the option has been this far over the entry ...
+PAIR_FLOOR_PCT = 3.0            # ... the account sells when its bid is back at this much over the entry or less
+PAIR_LATE_PCT = 0.5             # conductor_pl: no Opening-range trade once Nifty is this far (%) from its open in the trade's direction
+# Shadow accounts beside the pair, each with its own paper capital and true-fill accounting, none of them the champion:
+#   conductor_pf  the pair plus the early profit floor above
+#   conductor_p4  the pair, then ts_c20_9y and noise_brk; each of the four rests after its own second losing trade
+#   conductor_pp  the pair with Opening-range trades managed on Pullback's premium plan (+20 % / -10 % / 30 minutes)
+#   conductor_pl  the pair without late Opening-range trades (24 Dec, owner: "Build the shadow"; docs/189: two earlier
+#                 years, read at the signal as the engine does, 79 such trades of 537, 53 lost, -3.6 % a trade; on the live
+#                 record the refused trades made money, so it stays a shadow. research/live24dec/agents/11.md)
+#   conductor_y23 the live account exactly as it traded on 23 Dec (live launcher only: it needs the Summit inputs;
+#                 registered below, with the trial accounts)
+for _account in ("pf", "p4", "pp", "pl"):
+    VARIANTS["conductor_" + _account] = dict(_G, conductor=True, shadow_policy=_account, twin=True, raw_of="c20_9x")
 # 16 Dec (owner: "Build shadow book"; research/setups16dec): mem_brk = the owner's memory break. An option that fell 30 %
 # or more in the previous session and closes one of today's first five minutes back over that fall's top on 5 x volume
 # is bought; stop -10 %, +10 % locked once +15 % is touched, out after 60 minutes; one trade a day
@@ -763,6 +801,31 @@ if SUMMIT_COMPARISON:
 elif SUMMIT_LIVE_PARALLEL:
     for _account in SUMMIT_LIVE_BOOKS[1:]:
         VARIANTS[_account] = dict(VARIANTS["conductor_s17"], shadow_policy="summit")
+# 23 Dec (docs/187): the pair account's constants and three of its shadows are registered above, after conductor_s17.
+if SUMMIT_LIVE_PARALLEL:
+    VARIANTS["conductor_y23"] = dict(VARIANTS["conductor_s17"], shadow_policy="summit")
+PAIR_SHADOWS = ("conductor_y23", "conductor_pf", "conductor_p4", "conductor_pp", "conductor_pl")
+PAIR_PANEL = ("conductor",) + PAIR_SHADOWS               # the dashboard's account panel from PAIR_FROM, in this order
+# what the page and the reports call each account: the one table (apex/book_names.py)
+PAIR_LABELS = {k: _book_name(k) for k in PAIR_PANEL + ("trial_summit", "trial_plan_pressure", "trial_entry")}
+_PAIR_LIVE_BOOKS = SUMMIT_LIVE_BOOKS + PAIR_SHADOWS
+
+
+def pair_on(day):
+    """True from the session day the live account is the pair (never for a day that is not known yet)."""
+    return bool(day) and str(day) >= PAIR_FROM
+
+
+def live_books(day):
+    """the accounts that must exist in a live session and that keep the order-book evidence of their own fills and
+    the funded ledger: the four of 21 Dec, and from PAIR_FROM the pair's four shadows as well. SUMMIT_LIVE_BOOKS
+    itself is unchanged, so the three trial accounts keep everything they had."""
+    return _PAIR_LIVE_BOOKS if pair_on(day) else SUMMIT_LIVE_BOOKS
+
+
+def panel_books(day):
+    """the accounts of the dashboard's account panel, in its order."""
+    return PAIR_PANEL if pair_on(day) else SUMMIT_LIVE_BOOKS
 CHAMPION_DEFAULT = "c20_9x"  # 1 Nov (owner): back from c20_9t after its 8-day replay; before: c20_9t (31 Oct, never live), t28_gap (29 Oct 11:40), t28_cheap (29 Oct morning), t28_gap (28 Oct evening), lvl_trail_re (28 Oct), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142)
 # D-124 (owner, 20 Oct 16:16: "Apply spot_dc12_t12 thoroughly on my code"): the champion is the owner's choice.
 # learning.load_state applies it ONCE to an existing state (the champion lives in data/learning/state.json,
@@ -862,10 +925,23 @@ NSE_HOLIDAYS = {
     "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26",
     "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24",
     "2026-12-25",
-    "2027-01-26",  # NSE Jan 2027 NIFTY future expires on 25 Jan. Partial 2027 calendar.
+    # 2027, weekday closures. NSE published the list on 22 Dec 2026 (F&O circular FAOP78112, 179/2026). The dates here
+    # come from a search summary of that circular and INDmoney's copy of it, which agree; the PDF itself could not be
+    # opened. BSE's notice 20261222-8 (22 Dec 2026), as a search summary gives it, has the same ten
+    # dates. 29 Oct also has a Muhurat (evening) session, not modelled here.
+    "2027-01-26",  # Republic Day (a Tuesday: that week's and the monthly contract expire on 25 Jan)
+    "2027-03-10",  # Ramzan Id (Id-ul-Fitr)
+    "2027-03-22",  # Holi
+    "2027-03-26",  # Good Friday
+    "2027-04-14",  # Dr. Ambedkar Jayanti
+    "2027-04-15",  # Ram Navami
+    "2027-04-19",  # Mahavir Jayanti
+    "2027-05-17",  # Bakri Id
+    "2027-06-16",  # Muharram
+    "2027-10-29",  # Diwali Laxmi Pujan (Muhurat session that evening)
 }
 # Only a full verified year's schedule can satisfy the coverage check.
-NSE_COMPLETE_CALENDARS = frozenset({2026})
+NSE_COMPLETE_CALENDARS = frozenset({2026, 2027})
 NSE_HOLIDAYS_EXTRA = set()  # add ad-hoc closures here as "YYYY-MM-DD"
 
 _MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -986,6 +1062,19 @@ def rest_expiry(d: date) -> str:
 
 def now_ist() -> datetime:
     return datetime.now(IST)
+
+
+# 24 Dec (docs/191): four fault fixes that change how the live account buys or sells, on by the owner's word. The first
+# session they apply to; an earlier session, and a replay of one, trades exactly as it did.
+#   the option's own stop, target and lock work while the Nifty index is silent or not trusted
+#   the first minute's good index prices are kept, and the price from before 09:15 is not the day's first
+#   the account waits RISK_WAIT_S without prices before it leaves a trade its book still holds
+#   yesterday's high and low leave out the closing auction
+LIVE_FIXES_FROM = "2026-12-28"          # the owner, 24 Dec: "Switch them on". "9999-12-31" turns all four off
+
+
+def live_fixes(day) -> bool:
+    return str(day) >= LIVE_FIXES_FROM
 
 
 def hm(dt: datetime) -> int:

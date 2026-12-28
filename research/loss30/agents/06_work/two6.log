@@ -1,0 +1,53 @@
+474 {'fail': 1775, 'fill': 2096, 'pb': 985, 'ret': 766}
+
+ fill base -1.17 (-1.47 to -0.87) n=2096 lost=1310 halves -1.18 -1.17
+ stretch fifths [-0.83, -1.33, -1.6, -0.8, -1.3] [0.6, 2.0, 3.4, 5.4]
+ stretch refused > 6 -1.15 (-1.87 to -0.42) n=338 lost=211 halves -1.02 -1.32 | kept -1.18
+ stretch refused > 9 -0.29 (-1.44 to +0.85) n=120 lost=69 halves -0.22 -0.40 | kept -1.23
+ stretch refused > 12 +0.31 (-1.61 to +2.26) n=50 lost=27 halves +1.49 -2.20 | kept -1.21
+ break price refused > 0 -1.31 (-1.81 to -0.81) n=806 lost=510 halves -1.48 -1.14 | kept -1.09
+ break price refused > 1 -0.93 (-1.64 to -0.24) n=394 lost=240 halves -1.46 -0.37 | kept -1.23
+ break price refused > 3 -0.97 (-2.59 to +0.77) n=78 lost=48 halves -1.30 -0.32 | kept -1.18
+ run refused < 8 -1.24 (-1.79 to -0.71) n=704 lost=443 halves -1.06 -1.42 | kept -1.14
+ run refused < 12 -1.12 (-1.46 to -0.74) n=1426 lost=887 halves -1.31 -0.93 | kept -1.28
+ run refused < 16 -1.11 (-1.42 to -0.80) n=1785 lost=1108 halves -1.21 -1.00 | kept -1.56
+ chop refused < 15 -0.56 (-1.10 to -0.01) n=555 lost=326 halves -0.31 -0.86 | kept -1.4
+ chop refused < 30 -1.01 (-1.37 to -0.65) n=1235 lost=759 halves -1.08 -0.94 | kept -1.41
+ chop refused < 45 -1.02 (-1.36 to -0.69) n=1529 lost=941 halves -1.11 -0.94 | kept -1.58
+ level lost 5 change +0.22 (+0.08 to +0.37) n=2096 lost=1434 halves +0.12 +0.33 winners lost 142 losers saved 13
+ level lost 10 change +0.09 (-0.02 to +0.18) n=2096 lost=1771 halves +0.11 +0.06 winners lost 59 losers saved 2
+ level lost 15 change +0.05 (-0.00 to +0.10) n=2096 lost=1953 halves +0.04 +0.06 winners lost 18 losers saved 0
+
+ ret base -1.19 (-2.21 to -0.18) n=766 lost=551 halves -0.86 -1.47
+ stretch fifths [-0.74, -2.49, -1.65, -0.53, -0.56] [0.9, 5.1, 9.5, 15.1]
+ stretch refused > 15 -0.73 (-3.30 to +2.11) n=156 lost=113 halves -0.65 -0.80 | kept -1.31
+ stretch refused > 20 -0.42 (-4.43 to +4.05) n=84 lost=61 halves -1.81 +1.10 | kept -1.29
+ stretch refused > 30 -3.47 (-7.63 to +1.37) n=30 lost=22 halves -2.68 -5.05 | kept -1.1
+ break price refused > 0 -0.16 (-1.75 to +1.55) n=268 lost=185 halves -0.22 -0.10 | kept -1.75
+ break price refused > 1 +0.42 (-1.40 to +2.39) n=219 lost=146 halves +0.67 +0.19 | kept -1.84
+ break price refused > 3 +0.77 (-1.85 to +3.49) n=142 lost=98 halves -0.22 +1.92 | kept -1.64
+ run refused < 8 -0.93 (-2.52 to +0.81) n=256 lost=182 halves -0.70 -1.13 | kept -1.33
+ run refused < 12 -1.05 (-2.36 to +0.33) n=516 lost=369 halves -0.22 -1.77 | kept -1.49
+ run refused < 16 -1.08 (-2.17 to +0.06) n=629 lost=455 halves -1.04 -1.10 | kept -1.73
+ chop refused < 15 -2.20 (-3.97 to -0.30) n=241 lost=182 halves -3.91 -0.94 | kept -0.73
+ chop refused < 30 -1.25 (-2.35 to -0.12) n=467 lost=330 halves -0.83 -1.57 | kept -1.11
+ chop refused < 45 -1.26 (-2.33 to -0.14) n=583 lost=415 halves -1.17 -1.33 | kept -0.98
+ level lost 5 change -0.20 (-0.58 to +0.08) n=766 lost=741 halves +0.06 -0.42 winners lost 6 losers saved 0
+ level lost 10 change +0.01 (-0.00 to +0.03) n=766 lost=764 halves +0.00 +0.02 winners lost 0 losers saved 0
+ level lost 15 change +0.00 (+0.00 to +0.00) n=766 lost=766 halves +0.00 +0.00 winners lost 0 losers saved 0
+
+ pb base -0.96 (-1.76 to -0.19) n=985 lost=673 halves -1.26 -0.61
+ old extreme 8 change -0.06 (-0.37 to +0.28) n=985 lost=866 halves -0.04 -0.08 winners lost 1 losers saved 42
+ old extreme 12 change -0.03 (-0.33 to +0.30) n=985 lost=868 halves -0.09 +0.05 winners lost 2 losers saved 42
+ old extreme 16 change +0.00 (-0.27 to +0.29) n=985 lost=888 halves -0.15 +0.20 winners lost 3 losers saved 42
+
+ failed retest, other days
+  f20_10 +0.10 (-0.41 to +0.63) n=1365 lost=789 halves +0.63 -0.42 | random -0.58
+  f10_7 -0.57 (-0.96 to -0.22) n=1365 lost=807 halves +0.06 -1.19 | random -0.66
+  ftrail -0.09 (-0.56 to +0.38) n=1365 lost=802 halves +0.20 -0.36 | random -0.07
+
+ failed retest, expiry day
+  f20_10 -0.72 (-1.83 to +0.31) n=410 lost=275 halves -0.93 -0.55 | random -1.15
+  f10_7 -1.10 (-1.82 to -0.37) n=410 lost=255 halves -0.96 -1.21 | random -1.14
+  ftrail +1.02 (-0.80 to +2.98) n=410 lost=291 halves +1.83 +0.35 | random -0.39
+[waited 150 s, ran 68 s, 113 MB]

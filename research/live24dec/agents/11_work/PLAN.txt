@@ -1,0 +1,21 @@
+Agent 11. Written 24 Dec 2026, about 16:08, before any result of my own was seen (docs/189, late_orb.txt, patterns.txt, docs/129, live23dec/exits read first).
+Book: Opening range (spot_orb45). Two years = live23dec/M/trades_hist2.csv (538 trades, middle fill), 14 Nov 2024 to 16 Oct 2026.
+A. ATTACK ON "NO BUY ONCE NIFTY IS 0.5 % FROM ITS OPEN" (no new rule is searched; 0.5 stays the rule)
+ A1 line moved 0.20 to 0.90 in steps of 0.05, and equal-count tenths. Narrow peak = neighbours lose the effect.
+ A2 each calendar half-year, each side, expiry / other days, all three fill assumptions.
+ A3 without the 5 biggest losers of the refused group; also without the 5 biggest winners of the kept group.
+ A4 volatility / clock: gap again inside thirds of opening-range width, inside clock bands, and in a regression with range width,
+    clock, premium, expiry, side; distance measured in opening-range widths; days resampled.
+ A5 same-side buys at every 20th minute 10:00 to 14:40 whenever Nifty is outside the opening range on that side, same exits,
+    same strike distance: does lateness hurt ANY buyer or only this book?
+ A6 chance: shuffle the distance between trades 10,000 times, take the best of the 15 lines each time; then x about 20 checks.
+ A7 account of the pair with and without the rule (Pullback first, one position). Live record: how many refused, what they made.
+B. FOUR EXITS, each added to the book as it stands, tried once, no settings searched
+ E1 FAILED BREAK: sell when a full minute closes back inside the opening range (today it waits for the far side of the range).
+ E2 LET IT RUN: do not sell at the first price level ahead; stops, the +18 % / 10 % lock and 15:00 stay.
+ E3 ONE HOUR: sell 60 minutes after the buy if still held.
+ E4 FLOOR: once +10 % has been seen, sell when back at +3 % (the rule now in shadow conductor_pf).
+ Control: the A5 buys with the same exit change. PASS only if: mean change above zero with a 98.75 % range (95 % / 4 tries, days
+ resampled) that leaves out zero; both halves of the days above zero; larger than the change on the control buys (same range); and
+ the live record does not point the other way. Report losers cut, winners lost, trades changed.
+ Fill: price of the next second after the trigger for E1, E3, E4 (E4 not better than the +3 % line). Cost as in the stored trades.

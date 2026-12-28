@@ -1,0 +1,19 @@
+truncated end
+2026-12-24.jsonl.gz packets 2182173 time went backwards 0 max back ms 0.0
+08:30 idx n= 4771 min   0.20 p05   0.21 med   0.70 p95   1.11 | all n=   229 p05   0.81 med   0.84 p95   0.86
+09:00 idx n=17995 min   0.20 p05   0.22 med   0.70 p95   1.12 | all n=  7371 p05   0.22 med   0.82 p95 61533.95
+09:30 idx n=17955 min   0.21 p05   0.23 med   0.71 p95   1.13 | all n= 12448 p05   0.24 med   0.85 p95  18.55
+10:00 idx n=17998 min   0.12 p05   0.16 med   0.63 p95   1.06 | all n= 14085 p05   0.24 med   0.88 p95  20.85
+10:30 idx n=17972 min   0.13 p05   0.16 med   0.63 p95   1.05 | all n= 13983 p05   0.25 med   0.92 p95  22.83
+11:00 idx n=17991 min   0.14 p05   0.16 med   0.64 p95   1.06 | all n= 14267 p05   0.26 med   0.92 p95  25.79
+11:30 idx n=17969 min   0.15 p05   0.17 med   0.65 p95   1.07 | all n= 13961 p05   0.29 med   0.97 p95  30.33
+12:00 idx n=17994 min   0.16 p05   0.18 med   0.66 p95   1.07 | all n= 13949 p05   0.29 med   0.99 p95  35.31
+12:30 idx n= 2086 min   0.16 p05   0.18 med   0.62 p95   1.08 | all n=  1611 p05   0.30 med   1.02 p95  43.57
+2026-12-24.p2.jsonl.gz packets 1790699 time went backwards 0 max back ms 0.0
+12:30 idx n= 5665 min  -1.85 p05  -1.83 med  -1.35 p95  -0.93 | all n=  4126 p05  -1.71 med  -1.08 p95  23.55
+13:00 idx n=17996 min  -1.85 p05  -1.83 med  -1.34 p95  -0.93 | all n= 13010 p05  -1.75 med  -1.04 p95  19.82
+13:30 idx n=17972 min  -1.84 p05  -1.83 med  -1.34 p95  -0.92 | all n= 13851 p05  -1.72 med  -1.07 p95  13.07
+14:00 idx n=17996 min  -1.84 p05  -1.82 med  -1.34 p95  -0.92 | all n= 13301 p05  -1.73 med  -1.07 p95  15.59
+14:30 idx n=16515 min  -1.84 p05  -1.81 med  -1.33 p95  -0.91 | all n= 12088 p05  -1.71 med  -1.03 p95  27.80
+15:00 idx n=35970 min  -1.83 p05  -1.77 med  -1.31 p95  -0.87 | all n= 13314 p05  -1.72 med  -1.12 p95   9.07
+15:30 idx n= 9556 min  -1.83 p05  -1.81 med  -1.33 p95  -0.91 | all n=  5984 p05  -1.69 med  -1.02 p95 189.18

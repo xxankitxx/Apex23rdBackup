@@ -1,0 +1,37 @@
+{
+ "tag": "race_slow",
+ "args": {
+  "frames": 300,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 0,
+  "hook": false,
+  "race": true,
+  "suspend": 6.0,
+  "lock": 0.0,
+  "busy": false,
+  "tag": "race_slow",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:36:14",
+ "worker_pid": 18412,
+ "shm": "wnsm_3d576b22",
+ "race": {
+  "worker_first_heartbeat_s": 20.9,
+  "engine_stopped_comparing_at_s": 12.71,
+  "fault": 6,
+  "error": "Worker heartbeat missing",
+  "frames_sent": 127,
+  "consumed": 127,
+  "engine_log": [
+   "SHADOW 24 stopped comparing: Worker heartbeat missing"
+  ],
+  "worker_exit": 1
+ },
+ "close": {
+  "wall_s": 0.04,
+  "returncode": 1
+ }
+}

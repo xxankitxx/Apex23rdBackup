@@ -1,0 +1,75 @@
+ok   0   1.7s acceptance171.cjs: PASS unknown bytes with ambiguous evidence rejected, exact same-clock recovery succeeds | 12/12 acceptance cases
+ok   0   1.2s anchor_integrity_169.cjs: PASS · generations, exact mark age, primary identity, backup roster, coherent history and signed attribution
+ok   0   0.8s anchors171.cjs: ok invalid primary IDs cannot supply standalone or dated fallback prices | 8 generated checks passed
+ok   0   0.7s avwap_lights_25dec.cjs: ok four lights
+ok   0   0.6s call_ages_25dec.cjs: 7 of 7 passed
+ok   0   2.5s challenge171.cjs: PASS a close whose append failed on the last live second is written on a terminal publication | { passed: 20, failed: 0 }
+ok   0   0.8s dashboard_169.cjs: OK a refused broker login is named, not shown as a stopped engine, and clears by itself | 16 dashboard checks passed
+ok   0   0.8s doc194_call_order_25dec.cjs: OK   the first call saved for fill B carries nothing of fill A | doc194_call_order: 6 cases passed
+ok   0   1.3s doc194_missing_cases_25dec.cjs: ok   104 the entry review judges the reading at the purchase, never the result | 10 of 10 pass
+ok   0   1.0s early_reply_25dec.cjs: ok a page that stops does not wait for ever, a failure drops the waiting one, and a clock going back is refused | 8 of 8 passed
+ok   0   1.6s even_price_195.cjs: ok   the recorded seconds of the eight trades: never green while a sale of everything would lose | 11 of 11
+ok   0   1.7s evidence194_25dec.cjs: PASS every row names the version and the switches that made it, paused rows too; a turned switch is written, and the vectors repeat both | { passed: 10, failed: 0 }
+ok   0   0.5s exact_contract_25dec.cjs: ok   option price held up and side watch: another expiry is not used, and an old minute file is not used | 13 of 13 pass
+ok   0   0.4s exit_rail_24dec.cjs: exit clock and opening-range rail: ok
+ok   0   1.2s flows171.cjs: PASS 40 constructed flow, clock, fill and liquidity cases
+ok   0   0.9s giveback_195.cjs: PASS 14 giveback cases
+ok   0   0.5s grades201.cjs: ok the live explanation separates directional margin and setup from win rate | 8 groups passed
+ok   0   0.9s health_card_25dec.cjs: ok   no number on the card: waiting for score display; a card that says "now" is still compared word for word | 15 of 15 passed
+ok   0   0.7s ideas182_avwap.cjs: 15 checks passed, 0 failed | PASS ideas182_avwap
+ok   0   2.0s ideas182_levels.cjs: ok missing futures and the cross-market reader keep their contracts | PASS 15 support and resistance checks · candidates, retests, failures, gaps, room, sources
+ok   0   0.7s ideas182_model.cjs: PASS 8 idea-7 cases: paragraph, three explanations, thin guard, mirror, stages, facts
+ok   0   0.6s ideas182_panels.cjs: PASS 4 research panel cases: queue exit and models, open interest, cost to target, older snapshot
+ok   0   0.8s ideas182_queue.cjs: PASS 39 queue, price-level, full-exit and model cases (ideas182_queue)
+ok   0   6.1s ideas182_stocks.cjs: ok facts stay small, bounded and serialisable in every state | PASS 11 constructed stock cases
+ok   0   3.7s ideas182_writers.cjs: PASS 26 constructed open-interest, seller-template and research cases
+ok   0   0.8s ideas184_accounts.cjs: PASS ideas184_accounts: 12 checks
+ok   0  15.9s ideas184_flows.cjs: PASS 40 doc 184 cases: OI netting and reconciliation, one-contract covering, queue rule shares, interruption (ideas184_flows)
+ok   0   8.9s ideas184_levels.cjs: 19 checks passed, 0 failed | PASS ideas184_levels · chart confirmation, early indication, invalidation, evidence depth, interrupt and reset
+ok   0   1.4s ideas184_model.cjs: PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03 selection
+ok   0   1.5s ideas184_pipeline.cjs: ok after a full loss of history the reading cannot be numeric at once, and says what it waits for | PASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each
+ok   0   3.5s ideas184_research.cjs: PASS 33 volume-budget, shared-event and account-basis cases (ideas184_research)
+ok   0  12.3s ideas184_stocks.cjs: ok facts stay bounded in the fullest state: ten badges, six tables, forty record keys | PASS 15 constructed stock cases for docs/183 C-01 and H-07
+ok   0   0.7s ideas184_surfaces.cjs: PASS 9 smaller-surface cases (ideas184_surfaces)
+ok   0   1.6s ideas185_integrity.cjs: ℹ todo 0 | ℹ duration_ms 1008.8911
+ok   0   1.0s ideas186_accounts.cjs: PASS ideas186_accounts: 7 checks
+ok   0  10.9s ideas186_levels.cjs: ok F2 · after an ATM move the queue reason says so, and every number is unchanged | PASS ideas186_levels · 9 passed · 0 failed
+ok   0   1.4s ideas186_model.cjs: ℹ todo 0 | ℹ duration_ms 844.6769
+ok   0   2.8s ipc171.cjs: { passed: 18, failed: 0 } | Observer failure 1 Error
+ok   0   2.0s lab_payload_contract_test.js: lab payload contract checks passed: 138
+ok   0   0.4s lab_day_25dec.cjs: PASS 2 cases (lab_day_25dec)
+ok   0   0.8s levels_oi_25dec.cjs: ok OI · REPEATED_OI_POLL_REPAIR false: counted as before, but the row states the true age, never "fresh" | ok Sellers · a zero from two disagreeing methods is not called quiet
+ok   0   1.4s live187_panel.cjs: PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, accounts
+ok   0   5.0s live_card_25dec.cjs: PASS 68 live-card cases
+ok   0   2.3s live_events_219.cjs: PASS · weighted stock leaders, changes, continuity and nine live score explanations
+ok   0   0.5s live_transport_221.cjs: PASS · bounded fallback, stale frames, clock offset, feed guard, socket races and retries
+FAIL 1   0.4s live_ui219.cjs:  | Node.js v24.22.1
+ok   0   2.8s live_view_25dec.cjs: ok   what is lent is never written down: the call’s own record keeps this tab’s reading | 23 of 23 passed
+ok   0   1.9s mend_25dec.cjs: PASS 42 cases of the evening of 25 December
+ok   0   0.9s mend_page2_25dec.cjs: PASS 39 cases, the page after the testers
+ok   0   0.8s mend_page_25dec.cjs: PASS 10 cases, the trade figures
+ok   0   1.8s mend_score2_25dec.cjs: PASS 16 cases of the group score, second pass, 25 December
+ok   0   2.1s mend_score_25dec.cjs: PASS 16 cases of the group score, 25 December
+ok   0   0.3s mends_28dec.cjs: ok mends 28 dec
+ok   0   0.5s mends_28dec_evening.cjs: PASS the observer can be started without the paper book, and a bad setting cannot stop the observer | PASS 5 evening mends of 28 Dec
+ok   0   3.1s observer187.cjs: PASS independent S/R paper observer writes its terminal checkpoint and fails closed on a damaged journal | { passed: 12, failed: 0 }
+ok   0   4.5s observer_24dec.cjs: PASS after a restart both the old and the larger call come back whole, and a full day stays inside the limits | { passed: 9, failed: 0 }
+ok   0   1.0s page188_cost.cjs: PASS 18 page cost and pair wording cases
+ok   0   0.5s panels_25dec.cjs: ok no owned file hides on a pause | 12 passed
+ok   0   0.8s peer171.cjs: 128 checks, 0 failures
+ok   0   0.4s plain_reasons_24dec.cjs: plain reasons ok
+ok   0   2.6s sale_line_25dec.cjs: ok   end to end: the observer's own published sale of the worked example feeds the line | 7 of 7
+ok   0   0.8s screen171.cjs: PASS observer response, clock, counters, recovery and asynchronous ordering
+ok   0   0.7s sold_receipt_25dec.cjs:  10 SOLD +₹20,810 25500 PUT · exit rule · 17 min · best-price estimate zz | 12 pass
+ok   0   0.5s sr_adverse_222.cjs: PASS · S/R signed extremes → full-size CE and PE orders, independent charges, stale exits, gaps and terminal risk
+ok   0   0.6s sr_history_222.cjs: PASS 15 S/R history checks
+ok   0   0.5s sr_paper_view_222.cjs: PASS shadow paper display, accounting labels, disclosure stability, freshness, rollover and safe text
+ok   0   0.4s sr_prices_222.cjs: PASS 25 independent S/R quote cases
+ok   0   0.3s sr_view_222.cjs: 
+ok   0   2.6s stocks_queue_25dec.cjs: ok every queue line is eight words or fewer | PASS
+ok   0   1.3s test174_ui.cjs: OK canvas sizing, geometry, stable ordering, tile and book changes | OK 95 changing book frames match fresh output
+ok   0   0.5s thin_call_25dec.cjs: ok   answered but neither way is not support: eight answers with three sides is still thin; four sides is not | ok   an opponent leaving lifts the total: the lift is named; a market move with the same readings is not
+ok   0   0.5s trade_history219.cjs: trade_history219 passed
+ok   0   0.6s trade_view_25dec.cjs: PASS 16 cases
+ok   0   0.4s ui188_glance.cjs: ok pair account: the headline is not repeated, and an empty fold is not shown | 8 passed
+done

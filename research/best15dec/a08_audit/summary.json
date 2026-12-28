@@ -1,0 +1,4125 @@
+{
+ "angle": "audit of B + G; no new rule proposed",
+ "variants_tried": {
+  "new_rules": 0,
+  "settings_in_the_refit_grid": 280,
+  "placebo_draws": {
+   "placebo_any35": 927,
+   "placebo_lead30": 736,
+   "placebo_far23": 1105
+  },
+  "accounts": 33
+ },
+ "1_audit": {
+  "both_pool_paths_give": 3869237074,
+  "ledger_rewalked_independently": 3869237074,
+  "ledger_rows_disagreeing": 0,
+  "iv_reading_rebuilt_from_seconds_before_signal_only": "205 of 205 Leader paper trades identical",
+  "leader_trades_without_a_reading": 0,
+  "findings": [
+   "The B line 14.53 is the 15th percentile of the Leader's IV over ALL 36 days (uses later days); redone from earlier days only it changes little.",
+   "Low IV never happens within 3 days of expiry: filter B only ever acts 3-6 days from expiry.",
+   "Rupee totals come from compounding all the money with no limit on trade size; with 0.5 % a side and Rs 25 lakh a trade the gain is x1.56, not x11.4.",
+   "A refused trade frees the account for later signals of the four books: 8 such trades, 4 lost, worth x1.88 of the x11.4 (two trades: +57 % on 1 Dec, +41 % on 2 Nov)."
+  ],
+  "decomposition": {
+   "log_four": 8.210759473660303,
+   "log_bg": 10.610545298696005,
+   "gone": 32,
+   "gone_log": -1.76964198570309,
+   "new": 8,
+   "new_log": 0.6301438393326124,
+   "new_lost": 4
+  },
+  "iv_far_from_expiry": {
+   "leader_trades_3plus_days_from_expiry": 53,
+   "under_line": {
+    "n": 20,
+    "lost": 13,
+    "mean_ret_pct": -2.31
+   },
+   "over_line": {
+    "n": 33,
+    "lost": 14,
+    "mean_ret_pct": 3.95
+   },
+   "under_line_within_3_days_of_expiry": 0
+  }
+ },
+ "2_placebo": {
+  "placebo_any35": {
+   "what": "35 signals of any book refused by coin flip",
+   "draws": 927,
+   "money_median": 180943727,
+   "money_p5": 30144439,
+   "money_p95": 1018295021,
+   "money_max": 5818232900,
+   "share_of_draws_beating_four_money": 0.282,
+   "draws_with_money_at_or_over_BG": 3,
+   "lost_median": 103,
+   "lost_min": 93,
+   "lost_p5": 97,
+   "draws_with_lost_at_or_under_BG(94)": 2,
+   "refused_losers_median": 16,
+   "refused_losers_max": 24,
+   "costs_median": 11806237,
+   "draws_costs_at_or_over_BG": 2,
+   "live_median": 262760,
+   "draws_live_at_or_over_BG": 13
+  },
+  "placebo_lead30": {
+   "what": "30 Leader signals refused by coin flip",
+   "draws": 736,
+   "money_median": 191263436,
+   "money_p5": 32433087,
+   "money_p95": 1012017589,
+   "money_max": 4058154409,
+   "share_of_draws_beating_four_money": 0.279,
+   "draws_with_money_at_or_over_BG": 1,
+   "lost_median": 103,
+   "lost_min": 95,
+   "lost_p5": 98,
+   "draws_with_lost_at_or_under_BG(94)": 0,
+   "refused_losers_median": 15,
+   "refused_losers_max": 22,
+   "costs_median": 11535817,
+   "draws_costs_at_or_over_BG": 0,
+   "live_median": 291946,
+   "draws_live_at_or_over_BG": 25
+  },
+  "placebo_far23": {
+   "what": "rule G kept; 23 Leader signals 3+ days from expiry refused by coin flip instead of filter B",
+   "draws": 1105,
+   "money_median": 3212021762,
+   "money_p5": 1864658461,
+   "money_p95": 5484897771,
+   "money_max": 8452108575,
+   "share_of_draws_beating_four_money": 1.0,
+   "draws_with_money_at_or_over_BG": 340,
+   "lost_median": 94,
+   "lost_min": 89,
+   "lost_p5": 91,
+   "draws_with_lost_at_or_under_BG(94)": 577,
+   "refused_losers_median": 12,
+   "refused_losers_max": 19,
+   "costs_median": 21558854,
+   "draws_costs_at_or_over_BG": 239,
+   "live_median": 595518,
+   "draws_live_at_or_over_BG": 311
+  }
+ },
+ "3_leave_out": {
+  "one": {
+   "ratio_min": 5.87,
+   "worst": [
+    {
+     "out": "2026-11-02",
+     "bg": 2874042586,
+     "four": 489923192,
+     "ratio": 5.87,
+     "bg_lost": 91,
+     "four_lost": 110
+    },
+    {
+     "out": "2026-12-01",
+     "bg": 1509899662,
+     "four": 220972630,
+     "ratio": 6.83,
+     "bg_lost": 89,
+     "four_lost": 109
+    },
+    {
+     "out": "2026-11-09",
+     "bg": 3757684053,
+     "four": 451106449,
+     "ratio": 8.33,
+     "bg_lost": 88,
+     "four_lost": 106
+    },
+    {
+     "out": "2026-11-23",
+     "bg": 2335625560,
+     "four": 273302188,
+     "ratio": 8.55,
+     "bg_lost": 90,
+     "four_lost": 109
+    },
+    {
+     "out": "2026-12-03",
+     "bg": 3869237074,
+     "four": 402790874,
+     "ratio": 9.61,
+     "bg_lost": 94,
+     "four_lost": 113
+    }
+   ]
+  },
+  "two": {
+   "pairs": 630,
+   "ratio_min": 3.513295355617322,
+   "ratio_p5": 5.869269101198937,
+   "ratio_median": 10.510053200960723,
+   "worst": [
+    [
+     "3.513295355617322",
+     "2026-11-02",
+     "2026-12-01",
+     "1121540061",
+     "319227377"
+    ],
+    [
+     "4.28338137194366",
+     "2026-11-02",
+     "2026-11-09",
+     "2792208209",
+     "651870092"
+    ],
+    [
+     "4.394235522851084",
+     "2026-11-02",
+     "2026-11-23",
+     "1734881096",
+     "394808400"
+    ],
+    [
+     "4.9391396696459156",
+     "2026-11-02",
+     "2026-12-03",
+     "2874042586",
+     "581891337"
+    ],
+    [
+     "4.988866292092231",
+     "2026-11-09",
+     "2026-12-01",
+     "1466370405",
+     "293928584"
+    ]
+   ],
+   "bg_money_min": 73580577
+  },
+  "best_five_removed": [
+   {
+    "day": "2026-11-02",
+    "gain_x": 1.94,
+    "without_it": {
+     "bg": 2874042586,
+     "four": 489923192,
+     "ratio": 5.87
+    },
+    "without_it_and_those_above": {
+     "bg": 2874042586,
+     "four": 489923192,
+     "ratio": 5.87,
+     "bg_lost": 91,
+     "four_lost": 110
+    }
+   },
+   {
+    "day": "2026-12-01",
+    "gain_x": 1.67,
+    "without_it": {
+     "bg": 1509899662,
+     "four": 220972630,
+     "ratio": 6.83
+    },
+    "without_it_and_those_above": {
+     "bg": 1121540061,
+     "four": 319227377,
+     "ratio": 3.51,
+     "bg_lost": 86,
+     "four_lost": 104
+    }
+   },
+   {
+    "day": "2026-11-09",
+    "gain_x": 1.37,
+    "without_it": {
+     "bg": 3757684053,
+     "four": 451106449,
+     "ratio": 8.33
+    },
+    "without_it_and_those_above": {
+     "bg": 1089599919,
+     "four": 424754235,
+     "ratio": 2.57,
+     "bg_lost": 80,
+     "four_lost": 95
+    }
+   },
+   {
+    "day": "2026-11-23",
+    "gain_x": 1.33,
+    "without_it": {
+     "bg": 2335625560,
+     "four": 273302188,
+     "ratio": 8.55
+    },
+    "without_it_and_those_above": {
+     "bg": 657728704,
+     "four": 342288667,
+     "ratio": 1.92,
+     "bg_lost": 76,
+     "four_lost": 89
+    }
+   },
+   {
+    "day": "2026-12-03",
+    "gain_x": 1.19,
+    "without_it": {
+     "bg": 3869237074,
+     "four": 402790874,
+     "ratio": 9.61
+    },
+    "without_it_and_those_above": {
+     "bg": 657728704,
+     "four": 406550586,
+     "ratio": 1.62,
+     "bg_lost": 76,
+     "four_lost": 87
+    }
+   }
+  ]
+ },
+ "4_refit": {
+  "halves": {
+   "grid": 280,
+   "choose on first 18, read last 18": {
+    "chosen": [
+     10,
+     0,
+     60
+    ],
+    "line": 15.194186701227293,
+    "chosen_money_on_its_own_half": 17404109,
+    "rank_of_15_60_30_on_training_half": 44,
+    "unseen": {
+     "four": {
+      "end": 12813991,
+      "lost": 53,
+      "trades": 130,
+      "fall": -60.9,
+      "costs": 6030952
+     },
+     "chosen": {
+      "end": 16372802,
+      "lost": 41,
+      "trades": 111,
+      "fall": -59.5,
+      "costs": 6620798
+     },
+     "BG_as_published": {
+      "end": 40451558,
+      "lost": 42,
+      "trades": 116,
+      "fall": -59.5,
+      "costs": 9929968
+     },
+     "BG_15_60_30_line_from_training_half": {
+      "end": 42214137,
+      "lost": 40,
+      "trades": 114,
+      "fall": -59.5,
+      "costs": 10053902
+     }
+    },
+    "refused_unseen": [
+     14,
+     10,
+     2
+    ],
+    "rank_of_chosen_on_unseen_half_of_280": 185,
+    "training_top10_on_unseen_median": 15388582,
+    "training_top10_settings": [
+     [
+      10,
+      15,
+      60
+     ],
+     [
+      10,
+      0,
+      60
+     ],
+     [
+      30,
+      15,
+      60
+     ],
+     [
+      30,
+      0,
+      60
+     ],
+     [
+      25,
+      15,
+      60
+     ],
+     [
+      25,
+      0,
+      60
+     ],
+     [
+      15,
+      15,
+      60
+     ],
+     [
+      15,
+      0,
+      60
+     ],
+     [
+      20,
+      15,
+      60
+     ],
+     [
+      20,
+      0,
+      60
+     ]
+    ],
+    "settings_beating_four_on_unseen_of_280": 228,
+    "median_setting_on_unseen": 19254990,
+    "best_setting_on_unseen": [
+     43715803,
+     [
+      40,
+      60,
+      45
+     ]
+    ]
+   },
+   "choose on last 18, read first 18": {
+    "chosen": [
+     40,
+     45,
+     30
+    ],
+    "line": 17.847795790509164,
+    "chosen_money_on_its_own_half": 50667511,
+    "rank_of_15_60_30_on_training_half": 44,
+    "unseen": {
+     "four": {
+      "end": 2588253,
+      "lost": 62,
+      "trades": 127,
+      "fall": -66.5,
+      "costs": 1290622
+     },
+     "chosen": {
+      "end": 7617749,
+      "lost": 44,
+      "trades": 104,
+      "fall": -46.4,
+      "costs": 4616439
+     },
+     "BG_as_published": {
+      "end": 9314389,
+      "lost": 52,
+      "trades": 117,
+      "fall": -54.6,
+      "costs": 5126034
+     },
+     "BG_15_60_30_line_from_training_half": {
+      "end": 8287886,
+      "lost": 55,
+      "trades": 120,
+      "fall": -54.6,
+      "costs": 4512836
+     }
+    },
+    "refused_unseen": [
+     24,
+     13,
+     3
+    ],
+    "rank_of_chosen_on_unseen_half_of_280": 100,
+    "training_top10_on_unseen_median": 7358929,
+    "training_top10_settings": [
+     [
+      40,
+      60,
+      45
+     ],
+     [
+      40,
+      60,
+      30
+     ],
+     [
+      40,
+      60,
+      15
+     ],
+     [
+      40,
+      60,
+      0
+     ],
+     [
+      40,
+      45,
+      45
+     ],
+     [
+      40,
+      45,
+      30
+     ],
+     [
+      40,
+      30,
+      45
+     ],
+     [
+      40,
+      30,
+      30
+     ],
+     [
+      40,
+      15,
+      45
+     ],
+     [
+      40,
+      15,
+      30
+     ]
+    ],
+    "settings_beating_four_on_unseen_of_280": 264,
+    "median_setting_on_unseen": 6353502,
+    "best_setting_on_unseen": [
+     15868178,
+     [
+      30,
+      15,
+      60
+     ]
+    ]
+   }
+  },
+  "walk_forward": {
+   "days": 27,
+   "four": {
+    "end": 7323343,
+    "lost": 84,
+    "trades": 187,
+    "fall": -60.9,
+    "costs": 1152875
+   },
+   "BG_as_published": {
+    "end": 34170173,
+    "lost": 68,
+    "trades": 167,
+    "fall": -59.5,
+    "costs": 7559033,
+    "refused": [
+     17,
+     7,
+     0
+    ]
+   },
+   "walk_forward_all_three_chosen": {
+    "end": 16086214,
+    "lost": 66,
+    "trades": 158,
+    "fall": -59.5,
+    "costs": 4831644,
+    "refused": [
+     22,
+     15,
+     1
+    ]
+   },
+   "BG_60_30_line_from_earlier_days_only": {
+    "end": 38531910,
+    "lost": 65,
+    "trades": 163,
+    "fall": -59.5,
+    "costs": 7778167,
+    "refused": [
+     21,
+     10,
+     0
+    ]
+   },
+   "days_better_worse_wf": [
+    "10",
+    "6"
+   ],
+   "live10_wf": {
+    "end": 740981,
+    "lost": 23,
+    "trades": 56,
+    "fall": -59.3,
+    "costs": 423353
+   },
+   "days_better_worse_ex15": [
+    "11",
+    "4"
+   ],
+   "live10_ex15": {
+    "end": 741115,
+    "lost": 22,
+    "trades": 55,
+    "fall": -59.3,
+    "costs": 425350
+   },
+   "days_better_worse_fx": [
+    "10",
+    "4"
+   ],
+   "live10_fx": {
+    "end": 647404,
+    "lost": 23,
+    "trades": 56,
+    "fall": -59.2,
+    "costs": 370066
+   },
+   "live10_four": {
+    "end": 283326,
+    "lost": 31,
+    "trades": 65,
+    "fall": -60.1,
+    "costs": 140162
+   },
+   "picks": [
+    {
+     "day": "2026-11-03",
+     "chosen": [
+      10,
+      0,
+      60
+     ],
+     "line": 14.93,
+     "line_15pct_so_far": 15.24,
+     "rank_of_15_60_30": 56
+    },
+    {
+     "day": "2026-11-04",
+     "chosen": [
+      10,
+      0,
+      60
+     ],
+     "line": 15.2,
+     "line_15pct_so_far": 15.4,
+     "rank_of_15_60_30": 17
+    },
+    {
+     "day": "2026-11-05",
+     "chosen": [
+      15,
+      0,
+      30
+     ],
+     "line": 15.49,
+     "line_15pct_so_far": 15.49,
+     "rank_of_15_60_30": 1
+    },
+    {
+     "day": "2026-11-06",
+     "chosen": [
+      20,
+      0,
+      30
+     ],
+     "line": 15.54,
+     "line_15pct_so_far": 15.31,
+     "rank_of_15_60_30": 16
+    },
+    {
+     "day": "2026-11-09",
+     "chosen": [
+      10,
+      0,
+      30
+     ],
+     "line": 15.04,
+     "line_15pct_so_far": 15.38,
+     "rank_of_15_60_30": 11
+    },
+    {
+     "day": "2026-11-11",
+     "chosen": [
+      10,
+      0,
+      60
+     ],
+     "line": 15.26,
+     "line_15pct_so_far": 15.56,
+     "rank_of_15_60_30": 77
+    },
+    {
+     "day": "2026-11-12",
+     "chosen": [
+      25,
+      0,
+      60
+     ],
+     "line": 16.15,
+     "line_15pct_so_far": 15.57,
+     "rank_of_15_60_30": 81
+    },
+    {
+     "day": "2026-11-13",
+     "chosen": [
+      30,
+      0,
+      60
+     ],
+     "line": 16.27,
+     "line_15pct_so_far": 15.64,
+     "rank_of_15_60_30": 47
+    },
+    {
+     "day": "2026-11-16",
+     "chosen": [
+      10,
+      0,
+      60
+     ],
+     "line": 15.17,
+     "line_15pct_so_far": 15.45,
+     "rank_of_15_60_30": 43
+    },
+    {
+     "day": "2026-11-17",
+     "chosen": [
+      10,
+      0,
+      60
+     ],
+     "line": 15.19,
+     "line_15pct_so_far": 15.48,
+     "rank_of_15_60_30": 44
+    },
+    {
+     "day": "2026-11-18",
+     "chosen": [
+      10,
+      0,
+      60
+     ],
+     "line": 15.25,
+     "line_15pct_so_far": 15.55,
+     "rank_of_15_60_30": 57
+    },
+    {
+     "day": "2026-11-19",
+     "chosen": [
+      30,
+      0,
+      60
+     ],
+     "line": 16.13,
+     "line_15pct_so_far": 15.28,
+     "rank_of_15_60_30": 19
+    },
+    {
+     "day": "2026-11-20",
+     "chosen": [
+      15,
+      0,
+      60
+     ],
+     "line": 15.25,
+     "line_15pct_so_far": 15.25,
+     "rank_of_15_60_30": 21
+    },
+    {
+     "day": "2026-11-23",
+     "chosen": [
+      15,
+      0,
+      60
+     ],
+     "line": 15.18,
+     "line_15pct_so_far": 15.18,
+     "rank_of_15_60_30": 17
+    },
+    {
+     "day": "2026-11-25",
+     "chosen": [
+      25,
+      30,
+      30
+     ],
+     "line": 16.01,
+     "line_15pct_so_far": 15.27,
+     "rank_of_15_60_30": 6
+    },
+    {
+     "day": "2026-11-26",
+     "chosen": [
+      15,
+      30,
+      30
+     ],
+     "line": 15.33,
+     "line_15pct_so_far": 15.33,
+     "rank_of_15_60_30": 7
+    },
+    {
+     "day": "2026-11-27",
+     "chosen": [
+      15,
+      30,
+      30
+     ],
+     "line": 15.36,
+     "line_15pct_so_far": 15.36,
+     "rank_of_15_60_30": 3
+    },
+    {
+     "day": "2026-11-30",
+     "chosen": [
+      15,
+      30,
+      30
+     ],
+     "line": 15.28,
+     "line_15pct_so_far": 15.28,
+     "rank_of_15_60_30": 5
+    },
+    {
+     "day": "2026-12-01",
+     "chosen": [
+      15,
+      30,
+      30
+     ],
+     "line": 15.28,
+     "line_15pct_so_far": 15.28,
+     "rank_of_15_60_30": 5
+    },
+    {
+     "day": "2026-12-02",
+     "chosen": [
+      15,
+      45,
+      30
+     ],
+     "line": 15.5,
+     "line_15pct_so_far": 15.5,
+     "rank_of_15_60_30": 3
+    },
+    {
+     "day": "2026-12-03",
+     "chosen": [
+      15,
+      45,
+      30
+     ],
+     "line": 15.51,
+     "line_15pct_so_far": 15.51,
+     "rank_of_15_60_30": 3
+    },
+    {
+     "day": "2026-12-04",
+     "chosen": [
+      15,
+      45,
+      30
+     ],
+     "line": 15.29,
+     "line_15pct_so_far": 15.29,
+     "rank_of_15_60_30": 3
+    },
+    {
+     "day": "2026-12-07",
+     "chosen": [
+      20,
+      45,
+      30
+     ],
+     "line": 15.53,
+     "line_15pct_so_far": 14.92,
+     "rank_of_15_60_30": 11
+    },
+    {
+     "day": "2026-12-08",
+     "chosen": [
+      20,
+      45,
+      30
+     ],
+     "line": 15.54,
+     "line_15pct_so_far": 14.93,
+     "rank_of_15_60_30": 7
+    },
+    {
+     "day": "2026-12-09",
+     "chosen": [
+      15,
+      45,
+      30
+     ],
+     "line": 15.2,
+     "line_15pct_so_far": 15.2,
+     "rank_of_15_60_30": 3
+    },
+    {
+     "day": "2026-12-10",
+     "chosen": [
+      20,
+      45,
+      30
+     ],
+     "line": 15.33,
+     "line_15pct_so_far": 14.58,
+     "rank_of_15_60_30": 32
+    },
+    {
+     "day": "2026-12-11",
+     "chosen": [
+      20,
+      45,
+      30
+     ],
+     "line": 15.27,
+     "line_15pct_so_far": 14.56,
+     "rank_of_15_60_30": 39
+    }
+   ],
+   "chosen_counts": [
+    [
+     "(10, 0, 60)",
+     6
+    ],
+    [
+     "(15, 30, 30)",
+     4
+    ],
+    [
+     "(15, 45, 30)",
+     4
+    ],
+    [
+     "(20, 45, 30)",
+     4
+    ],
+    [
+     "(30, 0, 60)",
+     2
+    ],
+    [
+     "(15, 0, 60)",
+     2
+    ],
+    [
+     "(15, 0, 30)",
+     1
+    ],
+    [
+     "(20, 0, 30)",
+     1
+    ],
+    [
+     "(10, 0, 30)",
+     1
+    ],
+    [
+     "(25, 0, 60)",
+     1
+    ],
+    [
+     "(25, 30, 30)",
+     1
+    ]
+   ],
+   "wf_gain_by_day_top5": [
+    [
+     "2026-12-01",
+     1.66
+    ],
+    [
+     "2026-12-04",
+     1.35
+    ],
+    [
+     "2026-11-09",
+     1.25
+    ],
+    [
+     "2026-12-03",
+     1.19
+    ],
+    [
+     "2026-12-09",
+     1.15
+    ]
+   ],
+   "wf_loss_days": [
+    [
+     "2026-11-23",
+     0.82
+    ],
+    [
+     "2026-11-19",
+     0.82
+    ],
+    [
+     "2026-11-04",
+     0.84
+    ],
+    [
+     "2026-11-27",
+     0.89
+    ],
+    [
+     "2026-12-10",
+     0.93
+    ]
+   ],
+   "without_wf_best_two_days": {
+    "days_removed": [
+     "2026-12-01",
+     "2026-12-04"
+    ],
+    "four": {
+     "end": 4951532,
+     "lost": 75,
+     "trades": 168,
+     "fall": -60.9,
+     "costs": 928727
+    },
+    "walk_forward": {
+     "end": 4873415,
+     "lost": 59,
+     "trades": 140,
+     "fall": -59.5,
+     "costs": 1285729
+    },
+    "BG_as_published": {
+     "end": 11807820,
+     "lost": 61,
+     "trades": 149,
+     "fall": -59.5,
+     "costs": 3893247
+    }
+   }
+  }
+ },
+ "5_live_and_halves": {
+  "live10": {
+   "four": {
+    "end": 283326,
+    "lost": 31,
+    "trades": 65,
+    "fall": -60.1,
+    "costs_end": 140162,
+    "costs_lost": 33
+   },
+   "B": {
+    "end": 396517,
+    "lost": 24,
+    "trades": 55,
+    "fall": -59.1,
+    "costs_end": 227016,
+    "costs_lost": 26
+   },
+   "G": {
+    "end": 443896,
+    "lost": 28,
+    "trades": 63,
+    "fall": -61.1,
+    "costs_end": 239467,
+    "costs_lost": 30
+   },
+   "BG": {
+    "end": 647404,
+    "lost": 23,
+    "trades": 56,
+    "fall": -59.2,
+    "costs_end": 370066,
+    "costs_lost": 25
+   }
+  },
+  "first18": {
+   "four": {
+    "end": 2588253,
+    "lost": 62,
+    "trades": 127,
+    "fall": -66.5,
+    "costs_end": 1290622,
+    "costs_lost": 69
+   },
+   "B": {
+    "end": 2982784,
+    "lost": 60,
+    "trades": 124,
+    "fall": -66.3,
+    "costs_end": 1565549,
+    "costs_lost": 67
+   },
+   "G": {
+    "end": 8566993,
+    "lost": 55,
+    "trades": 121,
+    "fall": -53.1,
+    "costs_end": 4571935,
+    "costs_lost": 62
+   },
+   "BG": {
+    "end": 9314389,
+    "lost": 52,
+    "trades": 117,
+    "fall": -54.6,
+    "costs_end": 5126034,
+    "costs_lost": 59
+   }
+  },
+  "last18": {
+   "four": {
+    "end": 12813991,
+    "lost": 53,
+    "trades": 130,
+    "fall": -60.9,
+    "costs_end": 6030952,
+    "costs_lost": 57
+   },
+   "B": {
+    "end": 18124504,
+    "lost": 45,
+    "trades": 117,
+    "fall": -59.5,
+    "costs_end": 7234482,
+    "costs_lost": 48
+   },
+   "G": {
+    "end": 31317372,
+    "lost": 47,
+    "trades": 125,
+    "fall": -61.3,
+    "costs_end": 9152919,
+    "costs_lost": 51
+   },
+   "BG": {
+    "end": 40451558,
+    "lost": 42,
+    "trades": 116,
+    "fall": -59.5,
+    "costs_end": 9929968,
+    "costs_lost": 45
+   }
+  },
+  "no_big": {
+   "four": {
+    "end": 6162329,
+    "lost": 111,
+    "trades": 236,
+    "fall": -70.1,
+    "costs_end": 648677,
+    "costs_lost": 122
+   },
+   "B": {
+    "end": 10428881,
+    "lost": 101,
+    "trades": 220,
+    "fall": -69.4,
+    "costs_end": 1161820,
+    "costs_lost": 111
+   },
+   "G": {
+    "end": 52995298,
+    "lost": 98,
+    "trades": 225,
+    "fall": -61.3,
+    "costs_end": 7421961,
+    "costs_lost": 109
+   },
+   "BG": {
+    "end": 73580577,
+    "lost": 90,
+    "trades": 212,
+    "fall": -59.5,
+    "costs_end": 8828151,
+    "costs_lost": 100
+   }
+  },
+  "replay26": {
+   "four": {
+    "end": 123957214,
+    "lost": 84,
+    "trades": 192,
+    "fall": -66.5,
+    "costs_end": 10726193,
+    "costs_lost": 93
+   },
+   "B": {
+    "end": 141204464,
+    "lost": 81,
+    "trades": 186,
+    "fall": -66.4,
+    "costs_end": 11299964,
+    "costs_lost": 89
+   },
+   "G": {
+    "end": 610934916,
+    "lost": 74,
+    "trades": 183,
+    "fall": -53.2,
+    "costs_end": 15749718,
+    "costs_lost": 83
+   },
+   "BG": {
+    "end": 588932844,
+    "lost": 71,
+    "trades": 177,
+    "fall": -54.7,
+    "costs_end": 16017390,
+    "costs_lost": 79
+   }
+  }
+ },
+ "parts": {
+  "B_alone": {
+   "end_rs": 555584499,
+   "trades": 241,
+   "lost": 105,
+   "won": 136,
+   "up_days": 24,
+   "down_days": 11,
+   "worst_day_pct": -34.7,
+   "deepest_fall_pct": -66.4
+  },
+  "G_alone": {
+   "end_rs": 2759138345,
+   "trades": 246,
+   "lost": 102,
+   "won": 144,
+   "up_days": 25,
+   "down_days": 11,
+   "worst_day_pct": -34.8,
+   "deepest_fall_pct": -61.3
+  },
+  "four": {
+   "end_rs": 339132844,
+   "trades": 257,
+   "lost": 115,
+   "won": 142,
+   "up_days": 22,
+   "down_days": 14,
+   "worst_day_pct": -34.7,
+   "deepest_fall_pct": -66.5
+  },
+  "BG": {
+   "end_rs": 3869237074,
+   "trades": 233,
+   "lost": 94,
+   "won": 139,
+   "up_days": 27,
+   "down_days": 8,
+   "worst_day_pct": -34.8,
+   "deepest_fall_pct": -59.5
+  }
+ },
+ "6_accounts": [
+  {
+   "account": "conductor",
+   "policy": null,
+   "base": {
+    "end": 339132844,
+    "lost": 115,
+    "trades": 257,
+    "fall": -66.5,
+    "costs": 14299346
+   },
+   "BG": {
+    "end": 3869237074,
+    "lost": 94,
+    "trades": 233,
+    "fall": -59.5,
+    "costs": 22294437
+   },
+   "G_only": {
+    "end": 2759138345,
+    "lost": 102,
+    "trades": 246,
+    "fall": -61.3,
+    "costs": 20913140
+   },
+   "base_live": {
+    "end": 283326,
+    "lost": 31,
+    "trades": 65,
+    "fall": -60.1,
+    "costs": 140162
+   },
+   "BG_live": {
+    "end": 647404,
+    "lost": 23,
+    "trades": 56,
+    "fall": -59.2,
+    "costs": 370066
+   },
+   "base_last18": {
+    "end": 12813991,
+    "lost": 53,
+    "trades": 130,
+    "fall": -60.9,
+    "costs": 6030952
+   },
+   "BG_last18": {
+    "end": 40451558,
+    "lost": 42,
+    "trades": 116,
+    "fall": -59.5,
+    "costs": 9929968
+   },
+   "base_first18": {
+    "end": 2588253,
+    "lost": 62,
+    "trades": 127,
+    "fall": -66.5,
+    "costs": 1290622
+   },
+   "BG_first18": {
+    "end": 9314389,
+    "lost": 52,
+    "trades": 117,
+    "fall": -54.6,
+    "costs": 5126034
+   },
+   "refused": [
+    27,
+    8,
+    0
+   ],
+   "days": [
+    13,
+    4
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_sl",
+   "policy": "sidelock",
+   "base": {
+    "end": 170405657,
+    "lost": 144,
+    "trades": 314,
+    "fall": -84.3,
+    "costs": 13705468
+   },
+   "BG": {
+    "end": 2029004637,
+    "lost": 105,
+    "trades": 253,
+    "fall": -59.5,
+    "costs": 20623802
+   },
+   "G_only": {
+    "end": 1395129453,
+    "lost": 114,
+    "trades": 269,
+    "fall": -63.0,
+    "costs": 19065429
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 9101927,
+    "lost": 71,
+    "trades": 153,
+    "fall": -54.7,
+    "costs": 4767717
+   },
+   "BG_first18": {
+    "end": 7357161,
+    "lost": 59,
+    "trades": 130,
+    "fall": -56.2,
+    "costs": 4566839
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_wp60",
+   "policy": "whipsaw",
+   "base": {
+    "end": 324995198,
+    "lost": 133,
+    "trades": 298,
+    "fall": -77.0,
+    "costs": 15596051
+   },
+   "BG": {
+    "end": 2541175714,
+    "lost": 101,
+    "trades": 250,
+    "fall": -59.5,
+    "costs": 21031170
+   },
+   "G_only": {
+    "end": 1775511709,
+    "lost": 110,
+    "trades": 266,
+    "fall": -63.0,
+    "costs": 19734219
+   },
+   "base_live": {
+    "end": 194656,
+    "lost": 36,
+    "trades": 77,
+    "fall": -73.4,
+    "costs": 92962
+   },
+   "BG_live": {
+    "end": 571783,
+    "lost": 25,
+    "trades": 60,
+    "fall": -59.4,
+    "costs": 314144
+   },
+   "base_last18": {
+    "end": 2955398,
+    "lost": 67,
+    "trades": 152,
+    "fall": -76.9,
+    "costs": 638975
+   },
+   "BG_last18": {
+    "end": 30773611,
+    "lost": 45,
+    "trades": 122,
+    "fall": -59.5,
+    "costs": 8841564
+   },
+   "base_first18": {
+    "end": 10703609,
+    "lost": 66,
+    "trades": 146,
+    "fall": -54.7,
+    "costs": 5355619
+   },
+   "BG_first18": {
+    "end": 8048674,
+    "lost": 56,
+    "trades": 128,
+    "fall": -56.2,
+    "costs": 4636590
+   },
+   "refused": [
+    36,
+    20,
+    1
+   ],
+   "days": [
+    14,
+    6
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_d1",
+   "policy": "prexp",
+   "base": {
+    "end": 88179680,
+    "lost": 188,
+    "trades": 392,
+    "fall": -84.2,
+    "costs": 8628586
+   },
+   "BG": {
+    "end": 389664084,
+    "lost": 146,
+    "trades": 318,
+    "fall": -69.0,
+    "costs": 15429776
+   },
+   "G_only": {
+    "end": 363470325,
+    "lost": 153,
+    "trades": 333,
+    "fall": -68.7,
+    "costs": 14364814
+   },
+   "base_live": {
+    "end": 103919,
+    "lost": 53,
+    "trades": 108,
+    "fall": -76.4,
+    "costs": 37941
+   },
+   "BG_live": {
+    "end": 241703,
+    "lost": 39,
+    "trades": 81,
+    "fall": -58.8,
+    "costs": 108687
+   },
+   "base_last18": {
+    "end": 1148171,
+    "lost": 91,
+    "trades": 196,
+    "fall": -84.2,
+    "costs": 158018
+   },
+   "BG_last18": {
+    "end": 10999366,
+    "lost": 64,
+    "trades": 152,
+    "fall": -59.5,
+    "costs": 5069428
+   },
+   "base_first18": {
+    "end": 7474440,
+    "lost": 97,
+    "trades": 196,
+    "fall": -59.9,
+    "costs": 1499805
+   },
+   "BG_first18": {
+    "end": 3458734,
+    "lost": 82,
+    "trades": 166,
+    "fall": -68.9,
+    "costs": 1964999
+   },
+   "refused": [
+    55,
+    39,
+    3
+   ],
+   "days": [
+    15,
+    10
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_fd",
+   "policy": "fade",
+   "base": {
+    "end": 66389588,
+    "lost": 163,
+    "trades": 338,
+    "fall": -84.2,
+    "costs": 7879886
+   },
+   "BG": {
+    "end": 1120545615,
+    "lost": 122,
+    "trades": 275,
+    "fall": -59.0,
+    "costs": 18346117
+   },
+   "G_only": {
+    "end": 603537095,
+    "lost": 132,
+    "trades": 292,
+    "fall": -59.6,
+    "costs": 16023364
+   },
+   "base_live": {
+    "end": 150651,
+    "lost": 42,
+    "trades": 86,
+    "fall": -70.0,
+    "costs": 63908
+   },
+   "BG_live": {
+    "end": 418689,
+    "lost": 30,
+    "trades": 66,
+    "fall": -55.7,
+    "costs": 217625
+   },
+   "base_last18": {
+    "end": 1146123,
+    "lost": 81,
+    "trades": 170,
+    "fall": -84.2,
+    "costs": 207326
+   },
+   "BG_last18": {
+    "end": 16973588,
+    "lost": 54,
+    "trades": 132,
+    "fall": -56.0,
+    "costs": 6837855
+   },
+   "base_first18": {
+    "end": 5623936,
+    "lost": 82,
+    "trades": 168,
+    "fall": -57.5,
+    "costs": 1177919
+   },
+   "BG_first18": {
+    "end": 6442299,
+    "lost": 68,
+    "trades": 143,
+    "fall": -58.9,
+    "costs": 3535759
+   },
+   "refused": [
+    47,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_fo",
+   "policy": "fadeonly",
+   "base": {
+    "end": 21792,
+    "lost": 23,
+    "trades": 28,
+    "fall": -78.7,
+    "costs": 17907
+   },
+   "BG": {
+    "end": 21792,
+    "lost": 23,
+    "trades": 28,
+    "fall": -78.7,
+    "costs": 17907
+   },
+   "G_only": {
+    "end": 21792,
+    "lost": 23,
+    "trades": 28,
+    "fall": -78.7,
+    "costs": 17907
+   },
+   "base_live": {
+    "end": 83042,
+    "lost": 2,
+    "trades": 3,
+    "fall": -17.9,
+    "costs": 82783
+   },
+   "BG_live": {
+    "end": 83042,
+    "lost": 2,
+    "trades": 3,
+    "fall": -17.9,
+    "costs": 82783
+   },
+   "base_last18": {
+    "end": 52511,
+    "lost": 8,
+    "trades": 9,
+    "fall": -47.5,
+    "costs": 46984
+   },
+   "BG_last18": {
+    "end": 52511,
+    "lost": 8,
+    "trades": 9,
+    "fall": -47.5,
+    "costs": 46984
+   },
+   "base_first18": {
+    "end": 37564,
+    "lost": 15,
+    "trades": 19,
+    "fall": -63.2,
+    "costs": 31771
+   },
+   "BG_first18": {
+    "end": 37564,
+    "lost": 15,
+    "trades": 19,
+    "fall": -63.2,
+    "costs": 31771
+   },
+   "refused": [
+    0,
+    0,
+    0
+   ],
+   "days": [
+    0,
+    0
+   ],
+   "leader_books": []
+  },
+  {
+   "account": "conductor_xs",
+   "policy": "xswitch",
+   "base": {
+    "end": 12742316,
+    "lost": 144,
+    "trades": 303,
+    "fall": -84.2,
+    "costs": 680698
+   },
+   "BG": {
+    "end": 152057275,
+    "lost": 105,
+    "trades": 242,
+    "fall": -59.5,
+    "costs": 10719905
+   },
+   "G_only": {
+    "end": 102729208,
+    "lost": 114,
+    "trades": 258,
+    "fall": -63.0,
+    "costs": 9266496
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 684623,
+    "lost": 71,
+    "trades": 142,
+    "fall": -54.6,
+    "costs": 166867
+   },
+   "BG_first18": {
+    "end": 553518,
+    "lost": 59,
+    "trades": 119,
+    "fall": -56.0,
+    "costs": 184378
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_rt",
+   "policy": "rtfirst",
+   "base": {
+    "end": 170405657,
+    "lost": 144,
+    "trades": 314,
+    "fall": -84.3,
+    "costs": 13705468
+   },
+   "BG": {
+    "end": 2029004637,
+    "lost": 105,
+    "trades": 253,
+    "fall": -59.5,
+    "costs": 20623802
+   },
+   "G_only": {
+    "end": 1395129453,
+    "lost": 114,
+    "trades": 269,
+    "fall": -63.0,
+    "costs": 19065429
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 9101927,
+    "lost": 71,
+    "trades": 153,
+    "fall": -54.7,
+    "costs": 4767717
+   },
+   "BG_first18": {
+    "end": 7357161,
+    "lost": 59,
+    "trades": 130,
+    "fall": -56.2,
+    "costs": 4566839
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_v1",
+   "policy": "v1",
+   "base": {
+    "end": 10159777,
+    "lost": 118,
+    "trades": 227,
+    "fall": -90.3,
+    "costs": 8020314
+   },
+   "BG": {
+    "end": 58029284,
+    "lost": 57,
+    "trades": 130,
+    "fall": -61.1,
+    "costs": 12004023
+   },
+   "G_only": {
+    "end": 67665114,
+    "lost": 74,
+    "trades": 157,
+    "fall": -65.8,
+    "costs": 12678958
+   },
+   "base_live": {
+    "end": 166144,
+    "lost": 29,
+    "trades": 57,
+    "fall": -70.7,
+    "costs": 93409
+   },
+   "BG_live": {
+    "end": 279897,
+    "lost": 13,
+    "trades": 28,
+    "fall": -55.4,
+    "costs": 217782
+   },
+   "base_last18": {
+    "end": 92480,
+    "lost": 68,
+    "trades": 121,
+    "fall": -89.6,
+    "costs": 26496
+   },
+   "BG_last18": {
+    "end": 681568,
+    "lost": 30,
+    "trades": 61,
+    "fall": -60.8,
+    "costs": 376481
+   },
+   "base_first18": {
+    "end": 11193690,
+    "lost": 50,
+    "trades": 106,
+    "fall": -60.3,
+    "costs": 6217791
+   },
+   "BG_first18": {
+    "end": 8183796,
+    "lost": 27,
+    "trades": 69,
+    "fall": -36.3,
+    "costs": 5101165
+   },
+   "refused": [
+    254,
+    170,
+    25
+   ],
+   "days": [
+    20,
+    8
+   ],
+   "leader_books": [
+    "c20_9s",
+    "c20_9t",
+    "c20_9v",
+    "c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_candidate",
+   "policy": "candidate",
+   "base": {
+    "end": 121557418,
+    "lost": 150,
+    "trades": 296,
+    "fall": -85.7,
+    "costs": 12601206
+   },
+   "BG": {
+    "end": 324605403,
+    "lost": 101,
+    "trades": 221,
+    "fall": -63.2,
+    "costs": 15079067
+   },
+   "G_only": {
+    "end": 172256515,
+    "lost": 123,
+    "trades": 253,
+    "fall": -72.4,
+    "costs": 12895279
+   },
+   "base_live": {
+    "end": 121912,
+    "lost": 39,
+    "trades": 73,
+    "fall": -69.6,
+    "costs": 62710
+   },
+   "BG_live": {
+    "end": 116988,
+    "lost": 24,
+    "trades": 44,
+    "fall": -62.8,
+    "costs": 77929
+   },
+   "base_last18": {
+    "end": 141597,
+    "lost": 84,
+    "trades": 150,
+    "fall": -85.3,
+    "costs": 34322
+   },
+   "BG_last18": {
+    "end": 814174,
+    "lost": 52,
+    "trades": 103,
+    "fall": -63.1,
+    "costs": 291356
+   },
+   "base_first18": {
+    "end": 80805374,
+    "lost": 66,
+    "trades": 146,
+    "fall": -41.9,
+    "costs": 10460611
+   },
+   "BG_first18": {
+    "end": 38945277,
+    "lost": 49,
+    "trades": 118,
+    "fall": -33.3,
+    "costs": 8986673
+   },
+   "refused": [
+    152,
+    85,
+    15
+   ],
+   "days": [
+    18,
+    8
+   ],
+   "leader_books": [
+    "c20_9s",
+    "c20_9t",
+    "c20_9v",
+    "st15_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_m",
+   "policy": "main",
+   "base": {
+    "end": 170405657,
+    "lost": 144,
+    "trades": 314,
+    "fall": -84.3,
+    "costs": 13705468
+   },
+   "BG": {
+    "end": 2029004637,
+    "lost": 105,
+    "trades": 253,
+    "fall": -59.5,
+    "costs": 20623802
+   },
+   "G_only": {
+    "end": 1395129453,
+    "lost": 114,
+    "trades": 269,
+    "fall": -63.0,
+    "costs": 19065429
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 9101927,
+    "lost": 71,
+    "trades": 153,
+    "fall": -54.7,
+    "costs": 4767717
+   },
+   "BG_first18": {
+    "end": 7357161,
+    "lost": 59,
+    "trades": 130,
+    "fall": -56.2,
+    "costs": 4566839
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_g1",
+   "policy": "g1",
+   "base": {
+    "end": 65554491,
+    "lost": 132,
+    "trades": 276,
+    "fall": -84.2,
+    "costs": 9052466
+   },
+   "BG": {
+    "end": 967960516,
+    "lost": 93,
+    "trades": 216,
+    "fall": -56.9,
+    "costs": 18312778
+   },
+   "G_only": {
+    "end": 749145542,
+    "lost": 100,
+    "trades": 230,
+    "fall": -61.4,
+    "costs": 16542455
+   },
+   "base_live": {
+    "end": 149166,
+    "lost": 32,
+    "trades": 66,
+    "fall": -73.0,
+    "costs": 77174
+   },
+   "BG_live": {
+    "end": 513878,
+    "lost": 20,
+    "trades": 48,
+    "fall": -56.6,
+    "costs": 315809
+   },
+   "base_last18": {
+    "end": 905116,
+    "lost": 66,
+    "trades": 138,
+    "fall": -84.1,
+    "costs": 226940
+   },
+   "BG_last18": {
+    "end": 13433548,
+    "lost": 41,
+    "trades": 103,
+    "fall": -56.9,
+    "costs": 6085889
+   },
+   "base_first18": {
+    "end": 7106728,
+    "lost": 66,
+    "trades": 138,
+    "fall": -49.7,
+    "costs": 1948006
+   },
+   "BG_first18": {
+    "end": 6989036,
+    "lost": 52,
+    "trades": 113,
+    "fall": -38.6,
+    "costs": 3883675
+   },
+   "refused": [
+    43,
+    24,
+    2
+   ],
+   "days": [
+    13,
+    6
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_g2",
+   "policy": "g2",
+   "base": {
+    "end": 62811833,
+    "lost": 125,
+    "trades": 267,
+    "fall": -77.2,
+    "costs": 7804268
+   },
+   "BG": {
+    "end": 292196536,
+    "lost": 93,
+    "trades": 214,
+    "fall": -56.2,
+    "costs": 13682186
+   },
+   "G_only": {
+    "end": 205202595,
+    "lost": 101,
+    "trades": 230,
+    "fall": -58.2,
+    "costs": 11747174
+   },
+   "base_live": {
+    "end": 119159,
+    "lost": 30,
+    "trades": 64,
+    "fall": -76.7,
+    "costs": 64202
+   },
+   "BG_live": {
+    "end": 391252,
+    "lost": 18,
+    "trades": 46,
+    "fall": -56.1,
+    "costs": 248653
+   },
+   "base_last18": {
+    "end": 1125811,
+    "lost": 57,
+    "trades": 127,
+    "fall": -77.2,
+    "costs": 311603
+   },
+   "BG_last18": {
+    "end": 4892161,
+    "lost": 39,
+    "trades": 98,
+    "fall": -56.2,
+    "costs": 2536843
+   },
+   "base_first18": {
+    "end": 5457385,
+    "lost": 68,
+    "trades": 140,
+    "fall": -49.0,
+    "costs": 1375613
+   },
+   "BG_first18": {
+    "end": 5823147,
+    "lost": 54,
+    "trades": 116,
+    "fall": -42.0,
+    "costs": 2656901
+   },
+   "refused": [
+    40,
+    21,
+    3
+   ],
+   "days": [
+    12,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_g3",
+   "policy": "g3",
+   "base": {
+    "end": 361553945,
+    "lost": 113,
+    "trades": 260,
+    "fall": -74.8,
+    "costs": 15405047
+   },
+   "BG": {
+    "end": 488115041,
+    "lost": 86,
+    "trades": 214,
+    "fall": -67.1,
+    "costs": 16265667
+   },
+   "G_only": {
+    "end": 364731844,
+    "lost": 91,
+    "trades": 223,
+    "fall": -65.8,
+    "costs": 15312708
+   },
+   "base_live": {
+    "end": 137567,
+    "lost": 32,
+    "trades": 66,
+    "fall": -74.0,
+    "costs": 73658
+   },
+   "BG_live": {
+    "end": 293616,
+    "lost": 24,
+    "trades": 54,
+    "fall": -66.7,
+    "costs": 168633
+   },
+   "base_last18": {
+    "end": 1289997,
+    "lost": 61,
+    "trades": 135,
+    "fall": -74.7,
+    "costs": 339771
+   },
+   "BG_last18": {
+    "end": 4499623,
+    "lost": 43,
+    "trades": 108,
+    "fall": -67.1,
+    "costs": 2112273
+   },
+   "base_first18": {
+    "end": 26933571,
+    "lost": 52,
+    "trades": 125,
+    "fall": -50.9,
+    "costs": 7644918
+   },
+   "BG_first18": {
+    "end": 10505517,
+    "lost": 43,
+    "trades": 106,
+    "fall": -58.1,
+    "costs": 5292069
+   },
+   "refused": [
+    32,
+    18,
+    3
+   ],
+   "days": [
+    14,
+    5
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_g4",
+   "policy": "g4",
+   "base": {
+    "end": 323259866,
+    "lost": 108,
+    "trades": 236,
+    "fall": -84.3,
+    "costs": 16956047
+   },
+   "BG": {
+    "end": 1374504562,
+    "lost": 79,
+    "trades": 190,
+    "fall": -46.7,
+    "costs": 20079467
+   },
+   "G_only": {
+    "end": 2336119299,
+    "lost": 81,
+    "trades": 195,
+    "fall": -46.7,
+    "costs": 21741262
+   },
+   "base_live": {
+    "end": 284486,
+    "lost": 25,
+    "trades": 57,
+    "fall": -63.4,
+    "costs": 161559
+   },
+   "BG_live": {
+    "end": 515643,
+    "lost": 19,
+    "trades": 45,
+    "fall": -46.5,
+    "costs": 325321
+   },
+   "base_last18": {
+    "end": 1121615,
+    "lost": 58,
+    "trades": 122,
+    "fall": -84.0,
+    "costs": 322131
+   },
+   "BG_last18": {
+    "end": 10449992,
+    "lost": 38,
+    "trades": 94,
+    "fall": -46.7,
+    "costs": 5421175
+   },
+   "base_first18": {
+    "end": 28293646,
+    "lost": 50,
+    "trades": 114,
+    "fall": -53.7,
+    "costs": 8718864
+   },
+   "BG_first18": {
+    "end": 12859157,
+    "lost": 41,
+    "trades": 96,
+    "fall": -38.6,
+    "costs": 6070538
+   },
+   "refused": [
+    29,
+    18,
+    2
+   ],
+   "days": [
+    8,
+    6
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f1",
+   "policy": "f1",
+   "base": {
+    "end": 130650236,
+    "lost": 192,
+    "trades": 390,
+    "fall": -84.3,
+    "costs": 9058499
+   },
+   "BG": {
+    "end": 1909669873,
+    "lost": 154,
+    "trades": 330,
+    "fall": -63.9,
+    "costs": 19148087
+   },
+   "G_only": {
+    "end": 1290710358,
+    "lost": 163,
+    "trades": 346,
+    "fall": -67.0,
+    "costs": 17050908
+   },
+   "base_live": {
+    "end": 96045,
+    "lost": 55,
+    "trades": 103,
+    "fall": -73.1,
+    "costs": 39528
+   },
+   "BG_live": {
+    "end": 218573,
+    "lost": 41,
+    "trades": 78,
+    "fall": -63.1,
+    "costs": 96967
+   },
+   "base_last18": {
+    "end": 1027648,
+    "lost": 101,
+    "trades": 203,
+    "fall": -84.3,
+    "costs": 133391
+   },
+   "BG_last18": {
+    "end": 15122680,
+    "lost": 73,
+    "trades": 161,
+    "fall": -63.9,
+    "costs": 6359829
+   },
+   "base_first18": {
+    "end": 12321897,
+    "lost": 91,
+    "trades": 187,
+    "fall": -55.9,
+    "costs": 2284744
+   },
+   "BG_first18": {
+    "end": 12238811,
+    "lost": 81,
+    "trades": 169,
+    "fall": -57.4,
+    "costs": 4980506
+   },
+   "refused": [
+    55,
+    28,
+    3
+   ],
+   "days": [
+    14,
+    8
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f2",
+   "policy": "f2",
+   "base": {
+    "end": 170405657,
+    "lost": 144,
+    "trades": 314,
+    "fall": -84.3,
+    "costs": 13705468
+   },
+   "BG": {
+    "end": 2029004637,
+    "lost": 105,
+    "trades": 253,
+    "fall": -59.5,
+    "costs": 20623802
+   },
+   "G_only": {
+    "end": 1395129453,
+    "lost": 114,
+    "trades": 269,
+    "fall": -63.0,
+    "costs": 19065429
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 9101927,
+    "lost": 71,
+    "trades": 153,
+    "fall": -54.7,
+    "costs": 4767717
+   },
+   "BG_first18": {
+    "end": 7357161,
+    "lost": 59,
+    "trades": 130,
+    "fall": -56.2,
+    "costs": 4566839
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f3",
+   "policy": "f3",
+   "base": {
+    "end": 415790596,
+    "lost": 214,
+    "trades": 445,
+    "fall": -85.0,
+    "costs": 12202042
+   },
+   "BG": {
+    "end": 1040525957,
+    "lost": 182,
+    "trades": 389,
+    "fall": -71.7,
+    "costs": 14024724
+   },
+   "G_only": {
+    "end": 838236933,
+    "lost": 189,
+    "trades": 401,
+    "fall": -68.7,
+    "costs": 12354289
+   },
+   "base_live": {
+    "end": 168962,
+    "lost": 55,
+    "trades": 110,
+    "fall": -76.2,
+    "costs": 57984
+   },
+   "BG_live": {
+    "end": 295533,
+    "lost": 46,
+    "trades": 92,
+    "fall": -71.4,
+    "costs": 117459
+   },
+   "base_last18": {
+    "end": 1621715,
+    "lost": 109,
+    "trades": 223,
+    "fall": -84.9,
+    "costs": 180298
+   },
+   "BG_last18": {
+    "end": 13702647,
+    "lost": 87,
+    "trades": 192,
+    "fall": -71.7,
+    "costs": 4600097
+   },
+   "base_first18": {
+    "end": 24743340,
+    "lost": 105,
+    "trades": 222,
+    "fall": -55.9,
+    "costs": 4598822
+   },
+   "BG_first18": {
+    "end": 7426489,
+    "lost": 95,
+    "trades": 197,
+    "fall": -58.4,
+    "costs": 1409386
+   },
+   "refused": [
+    55,
+    34,
+    3
+   ],
+   "days": [
+    11,
+    13
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f4",
+   "policy": "f4",
+   "base": {
+    "end": 464076329,
+    "lost": 316,
+    "trades": 676,
+    "fall": -84.3,
+    "costs": 4136276
+   },
+   "BG": {
+    "end": 176026719,
+    "lost": 218,
+    "trades": 471,
+    "fall": -58.7,
+    "costs": 3099355
+   },
+   "G_only": {
+    "end": 159451604,
+    "lost": 225,
+    "trades": 487,
+    "fall": -62.3,
+    "costs": 3367483
+   },
+   "base_live": {
+    "end": 150996,
+    "lost": 80,
+    "trades": 168,
+    "fall": -77.2,
+    "costs": 32543
+   },
+   "BG_live": {
+    "end": 319911,
+    "lost": 54,
+    "trades": 122,
+    "fall": -58.5,
+    "costs": 93815
+   },
+   "base_last18": {
+    "end": 1899223,
+    "lost": 145,
+    "trades": 305,
+    "fall": -84.2,
+    "costs": 93068
+   },
+   "BG_last18": {
+    "end": 9218285,
+    "lost": 94,
+    "trades": 213,
+    "fall": -58.7,
+    "costs": 1117000
+   },
+   "base_first18": {
+    "end": 23647629,
+    "lost": 171,
+    "trades": 371,
+    "fall": -44.5,
+    "costs": 621979
+   },
+   "BG_first18": {
+    "end": 1850831,
+    "lost": 124,
+    "trades": 258,
+    "fall": -45.0,
+    "costs": 157488
+   },
+   "refused": [
+    140,
+    130,
+    8
+   ],
+   "days": [
+    12,
+    16
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f5",
+   "policy": "f5",
+   "base": {
+    "end": 284892323,
+    "lost": 272,
+    "trades": 564,
+    "fall": -83.9,
+    "costs": 8846335
+   },
+   "BG": {
+    "end": 2198830937,
+    "lost": 175,
+    "trades": 400,
+    "fall": -56.3,
+    "costs": 16194125
+   },
+   "G_only": {
+    "end": 1426932658,
+    "lost": 184,
+    "trades": 415,
+    "fall": -56.8,
+    "costs": 14594308
+   },
+   "base_live": {
+    "end": 169452,
+    "lost": 115,
+    "trades": 218,
+    "fall": -70.8,
+    "costs": 21583
+   },
+   "BG_live": {
+    "end": 280684,
+    "lost": 55,
+    "trades": 112,
+    "fall": -40.3,
+    "costs": 93385
+   },
+   "base_last18": {
+    "end": 2178333,
+    "lost": 168,
+    "trades": 336,
+    "fall": -83.9,
+    "costs": 75884
+   },
+   "BG_last18": {
+    "end": 10503078,
+    "lost": 91,
+    "trades": 205,
+    "fall": -40.8,
+    "costs": 1572102
+   },
+   "base_first18": {
+    "end": 12815927,
+    "lost": 105,
+    "trades": 228,
+    "fall": -54.7,
+    "costs": 3022586
+   },
+   "BG_first18": {
+    "end": 20361960,
+    "lost": 85,
+    "trades": 195,
+    "fall": -56.2,
+    "costs": 5709622
+   },
+   "refused": [
+    130,
+    104,
+    7
+   ],
+   "days": [
+    13,
+    10
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f6",
+   "policy": "f6",
+   "base": {
+    "end": 194811608,
+    "lost": 163,
+    "trades": 367,
+    "fall": -84.0,
+    "costs": 12833311
+   },
+   "BG": {
+    "end": 2218432633,
+    "lost": 124,
+    "trades": 310,
+    "fall": -59.5,
+    "costs": 19390162
+   },
+   "G_only": {
+    "end": 1571789461,
+    "lost": 131,
+    "trades": 321,
+    "fall": -63.0,
+    "costs": 18178744
+   },
+   "base_live": {
+    "end": 184305,
+    "lost": 44,
+    "trades": 94,
+    "fall": -72.9,
+    "costs": 74230
+   },
+   "BG_live": {
+    "end": 492993,
+    "lost": 33,
+    "trades": 75,
+    "fall": -59.2,
+    "costs": 227135
+   },
+   "base_last18": {
+    "end": 1929841,
+    "lost": 84,
+    "trades": 186,
+    "fall": -83.9,
+    "costs": 301771
+   },
+   "BG_last18": {
+    "end": 26892552,
+    "lost": 58,
+    "trades": 150,
+    "fall": -59.5,
+    "costs": 7852018
+   },
+   "base_first18": {
+    "end": 9747147,
+    "lost": 79,
+    "trades": 181,
+    "fall": -54.7,
+    "costs": 4290344
+   },
+   "BG_first18": {
+    "end": 8065623,
+    "lost": 66,
+    "trades": 160,
+    "fall": -56.2,
+    "costs": 3947488
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    6
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_ts",
+   "policy": "ts",
+   "base": {
+    "end": 170405657,
+    "lost": 144,
+    "trades": 314,
+    "fall": -84.3,
+    "costs": 13705468
+   },
+   "BG": {
+    "end": 2029004637,
+    "lost": 105,
+    "trades": 253,
+    "fall": -59.5,
+    "costs": 20623802
+   },
+   "G_only": {
+    "end": 1395129453,
+    "lost": 114,
+    "trades": 269,
+    "fall": -63.0,
+    "costs": 19065429
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 9101927,
+    "lost": 71,
+    "trades": 153,
+    "fall": -54.7,
+    "costs": 4767717
+   },
+   "BG_first18": {
+    "end": 7357161,
+    "lost": 59,
+    "trades": 130,
+    "fall": -56.2,
+    "costs": 4566839
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_alt",
+   "policy": "alt",
+   "base": {
+    "end": 170405657,
+    "lost": 144,
+    "trades": 314,
+    "fall": -84.3,
+    "costs": 13705468
+   },
+   "BG": {
+    "end": 2029004637,
+    "lost": 105,
+    "trades": 253,
+    "fall": -59.5,
+    "costs": 20623802
+   },
+   "G_only": {
+    "end": 1395129453,
+    "lost": 114,
+    "trades": 269,
+    "fall": -63.0,
+    "costs": 19065429
+   },
+   "base_live": {
+    "end": 176151,
+    "lost": 38,
+    "trades": 81,
+    "fall": -72.9,
+    "costs": 86261
+   },
+   "BG_live": {
+    "end": 497569,
+    "lost": 26,
+    "trades": 61,
+    "fall": -59.3,
+    "costs": 267106
+   },
+   "base_last18": {
+    "end": 1822536,
+    "lost": 73,
+    "trades": 161,
+    "fall": -84.2,
+    "costs": 371229
+   },
+   "BG_last18": {
+    "end": 26858892,
+    "lost": 46,
+    "trades": 123,
+    "fall": -59.5,
+    "costs": 8520530
+   },
+   "base_first18": {
+    "end": 9101927,
+    "lost": 71,
+    "trades": 153,
+    "fall": -54.7,
+    "costs": 4767717
+   },
+   "BG_first18": {
+    "end": 7357161,
+    "lost": 59,
+    "trades": 130,
+    "fall": -56.2,
+    "costs": 4566839
+   },
+   "refused": [
+    45,
+    25,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f7",
+   "policy": "f7",
+   "base": {
+    "end": 68121862,
+    "lost": 170,
+    "trades": 353,
+    "fall": -79.5,
+    "costs": 6789992
+   },
+   "BG": {
+    "end": 270838745,
+    "lost": 135,
+    "trades": 293,
+    "fall": -72.2,
+    "costs": 14063107
+   },
+   "G_only": {
+    "end": 231647422,
+    "lost": 142,
+    "trades": 307,
+    "fall": -71.2,
+    "costs": 11661110
+   },
+   "base_live": {
+    "end": 110436,
+    "lost": 44,
+    "trades": 89,
+    "fall": -72.8,
+    "costs": 51187
+   },
+   "BG_live": {
+    "end": 276329,
+    "lost": 32,
+    "trades": 69,
+    "fall": -59.2,
+    "costs": 144951
+   },
+   "base_last18": {
+    "end": 2493980,
+    "lost": 78,
+    "trades": 172,
+    "fall": -79.4,
+    "costs": 478689
+   },
+   "BG_last18": {
+    "end": 10161419,
+    "lost": 57,
+    "trades": 137,
+    "fall": -67.1,
+    "costs": 5515136
+   },
+   "base_first18": {
+    "end": 2693228,
+    "lost": 92,
+    "trades": 181,
+    "fall": -67.4,
+    "costs": 427202
+   },
+   "BG_first18": {
+    "end": 2597379,
+    "lost": 78,
+    "trades": 156,
+    "fall": -72.1,
+    "costs": 1299831
+   },
+   "refused": [
+    46,
+    26,
+    3
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_f8",
+   "policy": "f8",
+   "base": {
+    "end": 129876280,
+    "lost": 147,
+    "trades": 318,
+    "fall": -84.2,
+    "costs": 12886482
+   },
+   "BG": {
+    "end": 1664522125,
+    "lost": 108,
+    "trades": 258,
+    "fall": -64.8,
+    "costs": 19867343
+   },
+   "G_only": {
+    "end": 1032427827,
+    "lost": 117,
+    "trades": 274,
+    "fall": -67.8,
+    "costs": 18238076
+   },
+   "base_live": {
+    "end": 152471,
+    "lost": 39,
+    "trades": 82,
+    "fall": -76.3,
+    "costs": 74670
+   },
+   "BG_live": {
+    "end": 434428,
+    "lost": 27,
+    "trades": 62,
+    "fall": -64.5,
+    "costs": 231640
+   },
+   "base_last18": {
+    "end": 1586778,
+    "lost": 74,
+    "trades": 162,
+    "fall": -84.2,
+    "costs": 318339
+   },
+   "BG_last18": {
+    "end": 23377306,
+    "lost": 47,
+    "trades": 124,
+    "fall": -64.7,
+    "costs": 8173205
+   },
+   "base_first18": {
+    "end": 7971795,
+    "lost": 73,
+    "trades": 156,
+    "fall": -60.5,
+    "costs": 4296057
+   },
+   "BG_first18": {
+    "end": 6934015,
+    "lost": 61,
+    "trades": 134,
+    "fall": -61.8,
+    "costs": 4157705
+   },
+   "refused": [
+    46,
+    26,
+    1
+   ],
+   "days": [
+    14,
+    7
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_nd",
+   "policy": "normal_duo",
+   "base": {
+    "end": 13950,
+    "lost": 99,
+    "trades": 151,
+    "fall": -90.8,
+    "costs": 9604
+   },
+   "BG": {
+    "end": 47760,
+    "lost": 64,
+    "trades": 103,
+    "fall": -69.0,
+    "costs": 21417
+   },
+   "G_only": {
+    "end": 47760,
+    "lost": 64,
+    "trades": 103,
+    "fall": -69.0,
+    "costs": 21417
+   },
+   "base_live": {
+    "end": 17658,
+    "lost": 66,
+    "trades": 95,
+    "fall": -87.2,
+    "costs": 9582
+   },
+   "BG_live": {
+    "end": 46044,
+    "lost": 43,
+    "trades": 67,
+    "fall": -70.0,
+    "costs": 26667
+   },
+   "base_last18": {
+    "end": 13950,
+    "lost": 99,
+    "trades": 151,
+    "fall": -90.8,
+    "costs": 9604
+   },
+   "BG_last18": {
+    "end": 47760,
+    "lost": 64,
+    "trades": 103,
+    "fall": -69.0,
+    "costs": 21417
+   },
+   "base_first18": {
+    "end": 100000,
+    "lost": 0,
+    "trades": 0,
+    "fall": 0.0,
+    "costs": 100000
+   },
+   "BG_first18": {
+    "end": 100000,
+    "lost": 0,
+    "trades": 0,
+    "fall": 0.0,
+    "costs": 100000
+   },
+   "refused": [
+    40,
+    25,
+    1
+   ],
+   "days": [
+    7,
+    2
+   ],
+   "leader_books": []
+  },
+  {
+   "account": "conductor_rg",
+   "policy": "regime",
+   "base": {
+    "end": 339132844,
+    "lost": 115,
+    "trades": 257,
+    "fall": -66.5,
+    "costs": 14299346
+   },
+   "BG": {
+    "end": 3869237074,
+    "lost": 94,
+    "trades": 233,
+    "fall": -59.5,
+    "costs": 22294437
+   },
+   "G_only": {
+    "end": 2759138345,
+    "lost": 102,
+    "trades": 246,
+    "fall": -61.3,
+    "costs": 20913140
+   },
+   "base_live": {
+    "end": 283326,
+    "lost": 31,
+    "trades": 65,
+    "fall": -60.1,
+    "costs": 140162
+   },
+   "BG_live": {
+    "end": 647404,
+    "lost": 23,
+    "trades": 56,
+    "fall": -59.2,
+    "costs": 370066
+   },
+   "base_last18": {
+    "end": 12813991,
+    "lost": 53,
+    "trades": 130,
+    "fall": -60.9,
+    "costs": 6030952
+   },
+   "BG_last18": {
+    "end": 40451558,
+    "lost": 42,
+    "trades": 116,
+    "fall": -59.5,
+    "costs": 9929968
+   },
+   "base_first18": {
+    "end": 2588253,
+    "lost": 62,
+    "trades": 127,
+    "fall": -66.5,
+    "costs": 1290622
+   },
+   "BG_first18": {
+    "end": 9314389,
+    "lost": 52,
+    "trades": 117,
+    "fall": -54.6,
+    "costs": 5126034
+   },
+   "refused": [
+    27,
+    8,
+    0
+   ],
+   "days": [
+    13,
+    4
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_av",
+   "policy": "avwap",
+   "base": {
+    "end": 23727793,
+    "lost": 69,
+    "trades": 169,
+    "fall": -51.1,
+    "costs": 4696247
+   },
+   "BG": {
+    "end": 44040813,
+    "lost": 63,
+    "trades": 161,
+    "fall": -51.2,
+    "costs": 7187171
+   },
+   "G_only": {
+    "end": 35750067,
+    "lost": 64,
+    "trades": 162,
+    "fall": -51.2,
+    "costs": 6574390
+   },
+   "base_live": {
+    "end": 535399,
+    "lost": 11,
+    "trades": 34,
+    "fall": -32.8,
+    "costs": 363305
+   },
+   "BG_live": {
+    "end": 634892,
+    "lost": 11,
+    "trades": 34,
+    "fall": -32.9,
+    "costs": 437685
+   },
+   "base_last18": {
+    "end": 6009706,
+    "lost": 24,
+    "trades": 78,
+    "fall": -33.3,
+    "costs": 3045742
+   },
+   "BG_last18": {
+    "end": 7147615,
+    "lost": 24,
+    "trades": 78,
+    "fall": -33.2,
+    "costs": 3678575
+   },
+   "base_first18": {
+    "end": 383407,
+    "lost": 45,
+    "trades": 91,
+    "fall": -49.5,
+    "costs": 163555
+   },
+   "BG_first18": {
+    "end": 593149,
+    "lost": 39,
+    "trades": 83,
+    "fall": -47.0,
+    "costs": 279159
+   },
+   "refused": [
+    8,
+    4,
+    0
+   ],
+   "days": [
+    5,
+    2
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_cy",
+   "policy": "cy",
+   "base": {
+    "end": 166821016,
+    "lost": 113,
+    "trades": 248,
+    "fall": -78.2,
+    "costs": 11844741
+   },
+   "BG": {
+    "end": 2280251768,
+    "lost": 92,
+    "trades": 226,
+    "fall": -60.7,
+    "costs": 21025696
+   },
+   "G_only": {
+    "end": 1499754907,
+    "lost": 101,
+    "trades": 238,
+    "fall": -63.7,
+    "costs": 19430252
+   },
+   "base_live": {
+    "end": 214381,
+    "lost": 29,
+    "trades": 62,
+    "fall": -63.8,
+    "costs": 117244
+   },
+   "BG_live": {
+    "end": 543827,
+    "lost": 23,
+    "trades": 55,
+    "fall": -59.4,
+    "costs": 315254
+   },
+   "base_last18": {
+    "end": 9338229,
+    "lost": 52,
+    "trades": 125,
+    "fall": -64.4,
+    "costs": 4978107
+   },
+   "BG_last18": {
+    "end": 33278561,
+    "lost": 42,
+    "trades": 113,
+    "fall": -59.6,
+    "costs": 9505985
+   },
+   "base_first18": {
+    "end": 1741274,
+    "lost": 61,
+    "trades": 123,
+    "fall": -78.1,
+    "costs": 758171
+   },
+   "BG_first18": {
+    "end": 6655769,
+    "lost": 50,
+    "trades": 113,
+    "fall": -60.6,
+    "costs": 4257594
+   },
+   "refused": [
+    25,
+    4,
+    1
+   ],
+   "days": [
+    14,
+    3
+   ],
+   "leader_books": [
+    "c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_p1",
+   "policy": "p1",
+   "base": {
+    "end": 346772254,
+    "lost": 252,
+    "trades": 521,
+    "fall": -69.0,
+    "costs": 7409071
+   },
+   "BG": {
+    "end": 5490118102,
+    "lost": 190,
+    "trades": 424,
+    "fall": -54.7,
+    "costs": 17853389
+   },
+   "G_only": {
+    "end": 4367296283,
+    "lost": 198,
+    "trades": 436,
+    "fall": -53.2,
+    "costs": 16736774
+   },
+   "base_live": {
+    "end": 216909,
+    "lost": 106,
+    "trades": 201,
+    "fall": -58.2,
+    "costs": 31860
+   },
+   "BG_live": {
+    "end": 683950,
+    "lost": 70,
+    "trades": 145,
+    "fall": -36.0,
+    "costs": 162529
+   },
+   "base_last18": {
+    "end": 8962893,
+    "lost": 155,
+    "trades": 315,
+    "fall": -58.9,
+    "costs": 383594
+   },
+   "BG_last18": {
+    "end": 22941260,
+    "lost": 113,
+    "trades": 246,
+    "fall": -37.2,
+    "costs": 1943845
+   },
+   "base_first18": {
+    "end": 3783528,
+    "lost": 97,
+    "trades": 206,
+    "fall": -69.0,
+    "costs": 712414
+   },
+   "BG_first18": {
+    "end": 23291406,
+    "lost": 77,
+    "trades": 178,
+    "fall": -54.6,
+    "costs": 6187442
+   },
+   "refused": [
+    104,
+    71,
+    6
+   ],
+   "days": [
+    14,
+    9
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_fl",
+   "policy": "fl",
+   "base": {
+    "end": 339132844,
+    "lost": 115,
+    "trades": 257,
+    "fall": -66.5,
+    "costs": 14299346
+   },
+   "BG": {
+    "end": 3869237074,
+    "lost": 94,
+    "trades": 233,
+    "fall": -59.5,
+    "costs": 22294437
+   },
+   "G_only": {
+    "end": 2759138345,
+    "lost": 102,
+    "trades": 246,
+    "fall": -61.3,
+    "costs": 20913140
+   },
+   "base_live": {
+    "end": 283326,
+    "lost": 31,
+    "trades": 65,
+    "fall": -60.1,
+    "costs": 140162
+   },
+   "BG_live": {
+    "end": 647404,
+    "lost": 23,
+    "trades": 56,
+    "fall": -59.2,
+    "costs": 370066
+   },
+   "base_last18": {
+    "end": 12813991,
+    "lost": 53,
+    "trades": 130,
+    "fall": -60.9,
+    "costs": 6030952
+   },
+   "BG_last18": {
+    "end": 40451558,
+    "lost": 42,
+    "trades": 116,
+    "fall": -59.5,
+    "costs": 9929968
+   },
+   "base_first18": {
+    "end": 2588253,
+    "lost": 62,
+    "trades": 127,
+    "fall": -66.5,
+    "costs": 1290622
+   },
+   "BG_first18": {
+    "end": 9314389,
+    "lost": 52,
+    "trades": 117,
+    "fall": -54.6,
+    "costs": 5126034
+   },
+   "refused": [
+    27,
+    8,
+    0
+   ],
+   "days": [
+    13,
+    4
+   ],
+   "leader_books": [
+    "ts_c20_9y"
+   ]
+  },
+  {
+   "account": "conductor_c9s",
+   "policy": "c9s",
+   "base": {
+    "end": 382517432,
+    "lost": 111,
+    "trades": 250,
+    "fall": -60.4,
+    "costs": 15276109
+   },
+   "BG": {
+    "end": 1792043227,
+    "lost": 95,
+    "trades": 230,
+    "fall": -60.4,
+    "costs": 20557430
+   },
+   "G_only": {
+    "end": 2336873410,
+    "lost": 98,
+    "trades": 238,
+    "fall": -60.4,
+    "costs": 20814532
+   },
+   "base_live": {
+    "end": 343071,
+    "lost": 26,
+    "trades": 59,
+    "fall": -57.7,
+    "costs": 188140
+   },
+   "BG_live": {
+    "end": 545010,
+    "lost": 23,
+    "trades": 54,
+    "fall": -59.4,
+    "costs": 315584
+   },
+   "base_last18": {
+    "end": 11820843,
+    "lost": 49,
+    "trades": 124,
+    "fall": -57.9,
+    "costs": 5113092
+   },
+   "BG_last18": {
+    "end": 22974189,
+    "lost": 44,
+    "trades": 116,
+    "fall": -59.6,
+    "costs": 7982626
+   },
+   "base_first18": {
+    "end": 3159987,
+    "lost": 62,
+    "trades": 126,
+    "fall": -60.3,
+    "costs": 1943709
+   },
+   "BG_first18": {
+    "end": 7577625,
+    "lost": 51,
+    "trades": 114,
+    "fall": -60.3,
+    "costs": 4781100
+   },
+   "refused": [
+    20,
+    6,
+    1
+   ],
+   "days": [
+    11,
+    5
+   ],
+   "leader_books": [
+    "c20_9s"
+   ]
+  },
+  {
+   "account": "conductor_cxe",
+   "policy": "cxe",
+   "base": {
+    "end": 953745449,
+    "lost": 108,
+    "trades": 245,
+    "fall": -60.4,
+    "costs": 18327472
+   },
+   "BG": {
+    "end": 3954831953,
+    "lost": 93,
+    "trades": 227,
+    "fall": -60.4,
+    "costs": 22862733
+   },
+   "G_only": {
+    "end": 5143761691,
+    "lost": 96,
+    "trades": 235,
+    "fall": -60.4,
+    "costs": 23119835
+   },
+   "base_live": {
+    "end": 410947,
+    "lost": 26,
+    "trades": 59,
+    "fall": -57.4,
+    "costs": 230834
+   },
+   "BG_live": {
+    "end": 625922,
+    "lost": 23,
+    "trades": 55,
+    "fall": -59.3,
+    "costs": 361111
+   },
+   "base_last18": {
+    "end": 19941042,
+    "lost": 47,
+    "trades": 120,
+    "fall": -57.9,
+    "costs": 7662431
+   },
+   "BG_last18": {
+    "end": 34316208,
+    "lost": 43,
+    "trades": 114,
+    "fall": -59.5,
+    "costs": 9596436
+   },
+   "base_first18": {
+    "end": 4671981,
+    "lost": 61,
+    "trades": 125,
+    "fall": -60.3,
+    "costs": 3207535
+   },
+   "BG_first18": {
+    "end": 11229427,
+    "lost": 50,
+    "trades": 113,
+    "fall": -60.3,
+    "costs": 6020263
+   },
+   "refused": [
+    19,
+    6,
+    1
+   ],
+   "days": [
+    11,
+    5
+   ],
+   "leader_books": [
+    "c20_9s",
+    "ts_c20_9y"
+   ]
+  }
+ ],
+ "6b_big_winners_refused_on_sister_accounts": {
+  "conductor_sl": {
+   "big_refused": [
+    {
+     "day": "2026-11-09",
+     "time": "11:33",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 63.7,
+     "rule": "G: Leader rests on the side that lost"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "11:56",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 19.7,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "12:16",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 19.6,
+     "rule": "G: Leader rests on the side that lost"
+    },
+    {
+     "day": "2026-11-19",
+     "time": "10:59",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 17.0,
+     "rule": "B: iv under 14.53"
+    },
+    {
+     "day": "2026-11-23",
+     "time": "14:00",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 17.1,
+     "rule": "G: a family lost twice running, all rest"
+    }
+   ],
+   "worst_days": [
+    [
+     0.54,
+     "2026-11-09"
+    ],
+    [
+     0.8,
+     "2026-11-03"
+    ],
+    [
+     0.82,
+     "2026-11-19"
+    ]
+   ]
+  },
+  "conductor_g3": {
+   "big_refused": [
+    {
+     "day": "2026-10-30",
+     "time": "11:13",
+     "book": "spot_orb45",
+     "side": "CE",
+     "ret_pct": 38.9,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "11:33",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 63.7,
+     "rule": "G: Leader rests on the side that lost"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "11:56",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 19.7,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "12:16",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 19.6,
+     "rule": "G: Leader rests on the side that lost"
+    },
+    {
+     "day": "2026-11-19",
+     "time": "10:59",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 17.0,
+     "rule": "B: iv under 14.53"
+    },
+    {
+     "day": "2026-11-23",
+     "time": "11:36",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 42.1,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-23",
+     "time": "14:00",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 17.1,
+     "rule": "G: a family lost twice running, all rest"
+    }
+   ],
+   "worst_days": [
+    [
+     0.42,
+     "2026-11-09"
+    ],
+    [
+     0.72,
+     "2026-10-30"
+    ],
+    [
+     0.8,
+     "2026-11-03"
+    ]
+   ]
+  },
+  "conductor_f4": {
+   "big_refused": [
+    {
+     "day": "2026-10-22",
+     "time": "10:17",
+     "book": "spot_orb45",
+     "side": "CE",
+     "ret_pct": 19.2,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-10-26",
+     "time": "09:49",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 91.0,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-10-26",
+     "time": "10:06",
+     "book": "spot_orb45",
+     "side": "CE",
+     "ret_pct": 19.8,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-10-27",
+     "time": "12:31",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 62.3,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-10-27",
+     "time": "12:52",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 33.1,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-10-27",
+     "time": "13:08",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 59.1,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-10-28",
+     "time": "12:17",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 38.0,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "11:33",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 63.7,
+     "rule": "G: Leader rests on the side that lost"
+    },
+    {
+     "day": "2026-11-09",
+     "time": "11:56",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 19.7,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-17",
+     "time": "13:29",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 34.0,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-11-19",
+     "time": "10:59",
+     "book": "ts_c20_9y",
+     "side": "CE",
+     "ret_pct": 17.0,
+     "rule": "B: iv under 14.53"
+    },
+    {
+     "day": "2026-11-23",
+     "time": "14:00",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 17.1,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-12-01",
+     "time": "13:30",
+     "book": "n02_ctl_mr",
+     "side": "CE",
+     "ret_pct": 16.4,
+     "rule": "G: a family lost twice running, all rest"
+    },
+    {
+     "day": "2026-12-01",
+     "time": "13:37",
+     "book": "ts_c20_9y",
+     "side": "PE",
+     "ret_pct": 30.1,
+     "rule": "G: a family lost twice running, all rest"
+    }
+   ],
+   "worst_days": [
+    [
+     0.18,
+     "2026-10-27"
+    ],
+    [
+     0.5,
+     "2026-10-26"
+    ],
+    [
+     0.68,
+     "2026-11-17"
+    ]
+   ]
+  },
+  "conductor_c9s": {
+   "big_refused": [
+    {
+     "day": "2026-12-11",
+     "time": "11:50",
+     "book": "c20_9s",
+     "side": "CE",
+     "ret_pct": 69.7,
+     "rule": "B: iv under 14.53"
+    }
+   ],
+   "worst_days": [
+    [
+     0.85,
+     "2026-11-19"
+    ],
+    [
+     0.88,
+     "2026-10-22"
+    ],
+    [
+     0.88,
+     "2026-12-10"
+    ]
+   ]
+  }
+ }
+}

@@ -16,7 +16,7 @@ from apex.engine.trade_conviction import compute_trade_conviction, get_live_hold
 
 def test_config_validate_clean_and_variant_count():
     assert config.validate() == []
-    assert len(config.VARIANTS) == 161      # +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec); +conductor_cxe (15 Dec); +conductor_c9s (13 Dec); +conductor_cy, conductor_p1 (12 Dec); +noise_brk (2 Dec, shadow)
+    assert len(config.VARIANTS) == 165      # +1 conductor_pl (24 Dec, docs/189); +3 conductor_pf, conductor_p4, conductor_pp (23 Dec, docs/187); +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec); +conductor_cxe (15 Dec); +conductor_c9s (13 Dec); +conductor_cy, conductor_p1 (12 Dec); +noise_brk (2 Dec, shadow)
 
 
 def test_conviction_no_false_armed_claims_and_honest_plans():
@@ -33,7 +33,7 @@ def test_conviction_no_false_armed_claims_and_honest_plans():
 
     # Council floor_kind values and floor_px=None safety
     st_be = get_live_holding_status({"entry": 100.0, "rules": {"floor_kind": "BE_LOCK", "floor_px": 102.0}}, 108.0)
-    assert st_be["status_tag"].startswith("BREAKEVEN LOCKED")
+    assert st_be["status_tag"].startswith("BREAKEVEN TRIGGER")
     assert "+2.0%" in st_be["status_tag"]
 
     st_gb = get_live_holding_status({"entry": 100.0, "rules": {"floor_kind": "GIVEBACK", "floor_px": 111.0}}, 115.0)
@@ -204,6 +204,7 @@ const sandbox = {
   Intl, Math, Number, String, Array, Object, JSON, Map, Date, Promise,
   fetch: async () => ({ json: async () => ({ version: 2, items: [{ id: 10, key: "NIFTY|FUT" }] }) }),
   setTimeout, clearTimeout, setInterval, clearInterval,
+  put: () => {},        // 28 Dec: the header strip's writer, defined further down the page than this extract reaches
 };
 vm.createContext(sandbox);
 vm.runInContext(code.slice(0, code.indexOf("function connectTicks()")), sandbox);
@@ -233,7 +234,7 @@ vm.runInContext(`
   assert(!/armed|locked trail/i.test(sNoFl.tag) && !/ratchet armed|early cushion armed|locked trail/i.test(sNoFl.msg), sNoFl.msg);
 
   const sBe = getClientLiveStatus({ entry: 100, rules: { floor_kind: "BE_LOCK", floor_px: 102 } }, 109, 9, 9);
-  assert(sBe.tag.includes("BREAKEVEN LOCKED") && sBe.tag.includes("+2.0%"), sBe.tag);
+  assert(sBe.tag.includes("BREAKEVEN TRIGGER") && sBe.tag.includes("+2.0%"), sBe.tag);
 
   const rm = ratchetMapHtml({ rules: {} }, { params: { prem_stop: 10, prem_tgt: 20 } });
   assert(rm.includes("Stop −10%") && rm.includes("Target +20%") && !rm.includes("4.5") && !rm.includes("15%"), rm);

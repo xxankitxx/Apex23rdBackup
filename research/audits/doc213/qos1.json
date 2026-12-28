@@ -1,0 +1,232 @@
+{
+  "stats": {
+    "copies": 4800,
+    "control": false,
+    "warm": false,
+    "sleep_ms": 1.0,
+    "ideal": null,
+    "prefer": null,
+    "timer": false,
+    "boost": null,
+    "qos": true,
+    "start_cpu": {
+      "2": 3613,
+      "6": 224,
+      "0": 147,
+      "4": 666,
+      "10": 38,
+      "12": 25,
+      "11": 29,
+      "8": 22,
+      "5": 3,
+      "1": 2,
+      "14": 6,
+      "13": 9,
+      "9": 8,
+      "7": 1,
+      "15": 7
+    },
+    "max_wake_ms": 23.224,
+    "peak_backlog": 5,
+    "gc": 3,
+    "switches": 512,
+    "cpu_moves": 183,
+    "peer_pauses_over_3ms": 47,
+    "milliseconds": [
+      0.104,
+      0.27074,
+      0.64951,
+      1.19873,
+      15.8962
+    ],
+    "cycles": [
+      231943.0,
+      1335121.0,
+      3628159.0
+    ],
+    "over_1ms": 12,
+    "over_5ms": 2
+  },
+  "slow": [
+    {
+      "index": 1,
+      "ms": 1.0503,
+      "preparation": 0.8897,
+      "publication": 0.1606,
+      "cycles": 2229982,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        2,
+        2
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 356,
+      "ms": 1.2565,
+      "preparation": 1.2237,
+      "publication": 0.0328,
+      "cycles": 182395,
+      "switches": 1,
+      "reason": "0x80000000",
+      "cpu": [
+        2,
+        2
+      ],
+      "gc": false,
+      "peer_gap_ms": 1.2565
+    },
+    {
+      "index": 2323,
+      "ms": 13.4843,
+      "preparation": 13.4518,
+      "publication": 0.0325,
+      "cycles": 308694,
+      "switches": 1,
+      "reason": "0x80000000",
+      "cpu": [
+        2,
+        4
+      ],
+      "gc": false,
+      "peer_gap_ms": 13.4843
+    },
+    {
+      "index": 2575,
+      "ms": 15.8962,
+      "preparation": 15.8596,
+      "publication": 0.0366,
+      "cycles": 373866,
+      "switches": 1,
+      "reason": "0x80000000",
+      "cpu": [
+        2,
+        4
+      ],
+      "gc": false,
+      "peer_gap_ms": 15.8962
+    },
+    {
+      "index": 2846,
+      "ms": 1.3025,
+      "preparation": 0.895,
+      "publication": 0.4075,
+      "cycles": 348979,
+      "switches": 4,
+      "reason": "0x80000000",
+      "cpu": [
+        4,
+        2
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 3861,
+      "ms": 1.717,
+      "preparation": 1.6917,
+      "publication": 0.0253,
+      "cycles": 3628159,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        2,
+        2
+      ],
+      "gc": true,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4371,
+      "ms": 1.1099,
+      "preparation": 0.9307,
+      "publication": 0.1792,
+      "cycles": 2407046,
+      "switches": 1,
+      "reason": "0x40000000",
+      "cpu": [
+        12,
+        12
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4405,
+      "ms": 1.0228,
+      "preparation": 0.84,
+      "publication": 0.1828,
+      "cycles": 2165478,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        13,
+        13
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4411,
+      "ms": 1.1842,
+      "preparation": 1.0102,
+      "publication": 0.174,
+      "cycles": 2602733,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        13,
+        13
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4441,
+      "ms": 1.0545,
+      "preparation": 0.8993,
+      "publication": 0.1552,
+      "cycles": 2312279,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        11,
+        11
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4471,
+      "ms": 1.1125,
+      "preparation": 0.9077,
+      "publication": 0.2048,
+      "cycles": 2448627,
+      "switches": 0,
+      "reason": "0x0",
+      "cpu": [
+        11,
+        11
+      ],
+      "gc": false,
+      "peer_gap_ms": 0.0
+    },
+    {
+      "index": 4663,
+      "ms": 1.1211,
+      "preparation": 1.0807,
+      "publication": 0.0404,
+      "cycles": 449815,
+      "switches": 1,
+      "reason": "0x80000000",
+      "cpu": [
+        4,
+        6
+      ],
+      "gc": false,
+      "peer_gap_ms": 1.1211
+    }
+  ]
+}

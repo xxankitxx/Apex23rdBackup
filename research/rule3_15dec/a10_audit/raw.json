@@ -1,0 +1,1691 @@
+{
+ "n": 44177,
+ "side": {
+  "all 120 books, 36 days": {
+   "L": {
+    "n": 29655,
+    "win_pct": 45.0,
+    "avg_ret_pct": 0.21
+   },
+   "W": {
+    "n": 5282,
+    "win_pct": 43.4,
+    "avg_ret_pct": 0.91
+   },
+   "O": {
+    "n": 9240,
+    "win_pct": 49.0,
+    "avg_ret_pct": 1.84
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -4.02,
+     -2.05,
+     -0.05
+    ],
+    "ret_gap_points_5_50_95": [
+     -2.07,
+     -1.28,
+     -0.52
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 95.5,
+    "share_of_resamples_loss_group_worse_on_return": 99.5
+   }
+  },
+  "all 120 books, 10 live days": {
+   "L": {
+    "n": 7891,
+    "win_pct": 43.3,
+    "avg_ret_pct": 0.03
+   },
+   "W": {
+    "n": 1294,
+    "win_pct": 38.6,
+    "avg_ret_pct": -0.48
+   },
+   "O": {
+    "n": 2258,
+    "win_pct": 42.8,
+    "avg_ret_pct": 0.58
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -1.65,
+     1.98,
+     5.25
+    ],
+    "ret_gap_points_5_50_95": [
+     -1.22,
+     -0.23,
+     1.03
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 20.2,
+    "share_of_resamples_loss_group_worse_on_return": 61.5
+   }
+  },
+  "all 120 books, 26 replay days": {
+   "L": {
+    "n": 21764,
+    "win_pct": 45.6,
+    "avg_ret_pct": 0.28
+   },
+   "W": {
+    "n": 3988,
+    "win_pct": 45.0,
+    "avg_ret_pct": 1.35
+   },
+   "O": {
+    "n": 6982,
+    "win_pct": 51.0,
+    "avg_ret_pct": 2.25
+   }
+  },
+  "all 120 books, first 18": {
+   "L": {
+    "n": 13858,
+    "win_pct": 46.6,
+    "avg_ret_pct": 0.44
+   },
+   "W": {
+    "n": 2609,
+    "win_pct": 43.4,
+    "avg_ret_pct": 1.13
+   },
+   "O": {
+    "n": 4852,
+    "win_pct": 51.0,
+    "avg_ret_pct": 2.44
+   }
+  },
+  "all 120 books, last 18": {
+   "L": {
+    "n": 15797,
+    "win_pct": 43.6,
+    "avg_ret_pct": 0.01
+   },
+   "W": {
+    "n": 2673,
+    "win_pct": 43.5,
+    "avg_ret_pct": 0.69
+   },
+   "O": {
+    "n": 4388,
+    "win_pct": 46.8,
+    "avg_ret_pct": 1.18
+   }
+  },
+  "all 120, without the 2 big days": {
+   "L": {
+    "n": 27672,
+    "win_pct": 44.7,
+    "avg_ret_pct": 0.09
+   },
+   "W": {
+    "n": 4728,
+    "win_pct": 43.0,
+    "avg_ret_pct": 0.41
+   },
+   "O": {
+    "n": 8511,
+    "win_pct": 47.8,
+    "avg_ret_pct": 1.55
+   }
+  },
+  "today's four, 36 days": {
+   "L": {
+    "n": 91,
+    "win_pct": 45.1,
+    "avg_ret_pct": 0.1
+   },
+   "W": {
+    "n": 76,
+    "win_pct": 46.1,
+    "avg_ret_pct": 3.82
+   },
+   "O": {
+    "n": 238,
+    "win_pct": 60.5,
+    "avg_ret_pct": 5.94
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -21.3,
+     -10.65,
+     -2.05
+    ],
+    "ret_gap_points_5_50_95": [
+     -8.12,
+     -5.13,
+     -1.87
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 97.2,
+    "share_of_resamples_loss_group_worse_on_return": 99.8
+   }
+  },
+  "today's four, 10 live days": {
+   "L": {
+    "n": 22,
+    "win_pct": 63.6,
+    "avg_ret_pct": 1.4
+   },
+   "W": {
+    "n": 19,
+    "win_pct": 42.1,
+    "avg_ret_pct": 1.52
+   },
+   "O": {
+    "n": 52,
+    "win_pct": 57.7,
+    "avg_ret_pct": 4.51
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     1.71,
+     10.42,
+     32.35
+    ],
+    "ret_gap_points_5_50_95": [
+     -7.61,
+     -2.43,
+     6.7
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 2.5,
+    "share_of_resamples_loss_group_worse_on_return": 71.4
+   }
+  },
+  "ts_c20_9y alone, 36 days": {
+   "L": {
+    "n": 66,
+    "win_pct": 45.5,
+    "avg_ret_pct": 0.25
+   },
+   "W": {
+    "n": 45,
+    "win_pct": 42.2,
+    "avg_ret_pct": 6.06
+   },
+   "O": {
+    "n": 94,
+    "win_pct": 58.5,
+    "avg_ret_pct": 7.63
+   }
+  },
+  "spot_orb45 alone, 36 days": {
+   "L": {
+    "n": 0,
+    "win_pct": null,
+    "avg_ret_pct": null
+   },
+   "W": {
+    "n": 0,
+    "win_pct": null,
+    "avg_ret_pct": null
+   },
+   "O": {
+    "n": 41,
+    "win_pct": 70.7,
+    "avg_ret_pct": 7.36
+   }
+  },
+  "apex_edge alone, 36 days": {
+   "L": {
+    "n": 4,
+    "win_pct": 75.0,
+    "avg_ret_pct": 7.53
+   },
+   "W": {
+    "n": 18,
+    "win_pct": 61.1,
+    "avg_ret_pct": 1.34
+   },
+   "O": {
+    "n": 71,
+    "win_pct": 57.7,
+    "avg_ret_pct": 4.45
+   }
+  },
+  "noise_brk alone, 36 days": {
+   "L": {
+    "n": 21,
+    "win_pct": 38.1,
+    "avg_ret_pct": -1.82
+   },
+   "W": {
+    "n": 13,
+    "win_pct": 38.5,
+    "avg_ret_pct": -0.48
+   },
+   "O": {
+    "n": 32,
+    "win_pct": 59.4,
+    "avg_ret_pct": 2.48
+   }
+  },
+  "family Leader, 36 days": {
+   "L": {
+    "n": 1277,
+    "win_pct": 45.8,
+    "avg_ret_pct": -0.07
+   },
+   "W": {
+    "n": 818,
+    "win_pct": 50.1,
+    "avg_ret_pct": 4.95
+   },
+   "O": {
+    "n": 1576,
+    "win_pct": 58.2,
+    "avg_ret_pct": 7.36
+   }
+  },
+  "family Pullback, 36 days": {
+   "L": {
+    "n": 165,
+    "win_pct": 42.4,
+    "avg_ret_pct": 1.64
+   },
+   "W": {
+    "n": 133,
+    "win_pct": 48.9,
+    "avg_ret_pct": 1.45
+   },
+   "O": {
+    "n": 402,
+    "win_pct": 49.0,
+    "avg_ret_pct": 1.65
+   }
+  },
+  "family Opening range, 36 days": {
+   "L": {
+    "n": 0,
+    "win_pct": null,
+    "avg_ret_pct": null
+   },
+   "W": {
+    "n": 0,
+    "win_pct": null,
+    "avg_ret_pct": null
+   },
+   "O": {
+    "n": 130,
+    "win_pct": 70.8,
+    "avg_ret_pct": 7.7
+   }
+  },
+  "family Fade, 36 days": {
+   "L": {
+    "n": 2398,
+    "win_pct": 50.0,
+    "avg_ret_pct": 0.11
+   },
+   "W": {
+    "n": 362,
+    "win_pct": 46.7,
+    "avg_ret_pct": -0.65
+   },
+   "O": {
+    "n": 304,
+    "win_pct": 45.1,
+    "avg_ret_pct": -0.26
+   }
+  },
+  "family Forecast, 36 days": {
+   "L": {
+    "n": 3292,
+    "win_pct": 50.1,
+    "avg_ret_pct": 0.19
+   },
+   "W": {
+    "n": 389,
+    "win_pct": 47.8,
+    "avg_ret_pct": -0.2
+   },
+   "O": {
+    "n": 367,
+    "win_pct": 57.2,
+    "avg_ret_pct": 0.48
+   }
+  },
+  "family t28, 36 days": {
+   "L": {
+    "n": 2500,
+    "win_pct": 42.9,
+    "avg_ret_pct": 1.66
+   },
+   "W": {
+    "n": 1092,
+    "win_pct": 37.8,
+    "avg_ret_pct": 0.37
+   },
+   "O": {
+    "n": 2188,
+    "win_pct": 48.3,
+    "avg_ret_pct": 1.15
+   }
+  },
+  "books_with_10plus_each": {
+   "after_loss_wins_less_often": 56,
+   "after_loss_wins_more_often": 27,
+   "after_loss_lower_avg_return": 33,
+   "after_loss_higher_avg_return": 50
+  },
+  "days": {
+   "after_loss_lower_avg_return_days": 21,
+   "higher_days": 15,
+   "per_day": [
+    {
+     "day": "2026-10-21",
+     "after_loss": {
+      "n": 740,
+      "win_pct": 45.0,
+      "avg_ret_pct": 0.42
+     },
+     "rest": {
+      "n": 448,
+      "win_pct": 51.1,
+      "avg_ret_pct": 5.1
+     }
+    },
+    {
+     "day": "2026-10-22",
+     "after_loss": {
+      "n": 816,
+      "win_pct": 46.8,
+      "avg_ret_pct": 0.19
+     },
+     "rest": {
+      "n": 401,
+      "win_pct": 48.9,
+      "avg_ret_pct": 1.05
+     }
+    },
+    {
+     "day": "2026-10-23",
+     "after_loss": {
+      "n": 609,
+      "win_pct": 49.6,
+      "avg_ret_pct": 0.7
+     },
+     "rest": {
+      "n": 484,
+      "win_pct": 58.9,
+      "avg_ret_pct": 7.46
+     }
+    },
+    {
+     "day": "2026-10-26",
+     "after_loss": {
+      "n": 797,
+      "win_pct": 46.3,
+      "avg_ret_pct": 0.46
+     },
+     "rest": {
+      "n": 452,
+      "win_pct": 51.1,
+      "avg_ret_pct": 6.09
+     }
+    },
+    {
+     "day": "2026-10-27",
+     "after_loss": {
+      "n": 1127,
+      "win_pct": 51.1,
+      "avg_ret_pct": 1.84
+     },
+     "rest": {
+      "n": 655,
+      "win_pct": 57.4,
+      "avg_ret_pct": 5.5
+     }
+    },
+    {
+     "day": "2026-10-28",
+     "after_loss": {
+      "n": 611,
+      "win_pct": 42.4,
+      "avg_ret_pct": -0.6
+     },
+     "rest": {
+      "n": 382,
+      "win_pct": 50.3,
+      "avg_ret_pct": 1.67
+     }
+    },
+    {
+     "day": "2026-10-29",
+     "after_loss": {
+      "n": 589,
+      "win_pct": 43.1,
+      "avg_ret_pct": -0.19
+     },
+     "rest": {
+      "n": 339,
+      "win_pct": 52.5,
+      "avg_ret_pct": 2.97
+     }
+    },
+    {
+     "day": "2026-10-30",
+     "after_loss": {
+      "n": 683,
+      "win_pct": 43.3,
+      "avg_ret_pct": -0.25
+     },
+     "rest": {
+      "n": 389,
+      "win_pct": 37.8,
+      "avg_ret_pct": -1.64
+     }
+    },
+    {
+     "day": "2026-11-02",
+     "after_loss": {
+      "n": 572,
+      "win_pct": 45.3,
+      "avg_ret_pct": 1.19
+     },
+     "rest": {
+      "n": 394,
+      "win_pct": 50.3,
+      "avg_ret_pct": 1.15
+     }
+    },
+    {
+     "day": "2026-11-03",
+     "after_loss": {
+      "n": 831,
+      "win_pct": 49.5,
+      "avg_ret_pct": -0.37
+     },
+     "rest": {
+      "n": 555,
+      "win_pct": 39.6,
+      "avg_ret_pct": -2.53
+     }
+    },
+    {
+     "day": "2026-11-04",
+     "after_loss": {
+      "n": 715,
+      "win_pct": 46.4,
+      "avg_ret_pct": -0.34
+     },
+     "rest": {
+      "n": 273,
+      "win_pct": 45.8,
+      "avg_ret_pct": 1.34
+     }
+    },
+    {
+     "day": "2026-11-05",
+     "after_loss": {
+      "n": 561,
+      "win_pct": 44.2,
+      "avg_ret_pct": -0.08
+     },
+     "rest": {
+      "n": 313,
+      "win_pct": 37.1,
+      "avg_ret_pct": -0.73
+     }
+    },
+    {
+     "day": "2026-11-06",
+     "after_loss": {
+      "n": 947,
+      "win_pct": 47.0,
+      "avg_ret_pct": 0.26
+     },
+     "rest": {
+      "n": 391,
+      "win_pct": 55.2,
+      "avg_ret_pct": 6.3
+     }
+    },
+    {
+     "day": "2026-11-09",
+     "after_loss": {
+      "n": 1776,
+      "win_pct": 49.3,
+      "avg_ret_pct": 1.82
+     },
+     "rest": {
+      "n": 672,
+      "win_pct": 46.9,
+      "avg_ret_pct": 0.9
+     }
+    },
+    {
+     "day": "2026-11-11",
+     "after_loss": {
+      "n": 729,
+      "win_pct": 43.6,
+      "avg_ret_pct": -0.19
+     },
+     "rest": {
+      "n": 369,
+      "win_pct": 57.7,
+      "avg_ret_pct": 1.44
+     }
+    },
+    {
+     "day": "2026-11-12",
+     "after_loss": {
+      "n": 724,
+      "win_pct": 44.8,
+      "avg_ret_pct": -0.19
+     },
+     "rest": {
+      "n": 228,
+      "win_pct": 32.0,
+      "avg_ret_pct": -2.24
+     }
+    },
+    {
+     "day": "2026-11-13",
+     "after_loss": {
+      "n": 458,
+      "win_pct": 43.9,
+      "avg_ret_pct": -0.16
+     },
+     "rest": {
+      "n": 344,
+      "win_pct": 37.5,
+      "avg_ret_pct": -2.0
+     }
+    },
+    {
+     "day": "2026-11-16",
+     "after_loss": {
+      "n": 573,
+      "win_pct": 46.9,
+      "avg_ret_pct": 0.37
+     },
+     "rest": {
+      "n": 372,
+      "win_pct": 45.4,
+      "avg_ret_pct": -1.29
+     }
+    },
+    {
+     "day": "2026-11-17",
+     "after_loss": {
+      "n": 856,
+      "win_pct": 45.4,
+      "avg_ret_pct": 2.14
+     },
+     "rest": {
+      "n": 628,
+      "win_pct": 54.5,
+      "avg_ret_pct": 4.95
+     }
+    },
+    {
+     "day": "2026-11-18",
+     "after_loss": {
+      "n": 670,
+      "win_pct": 48.8,
+      "avg_ret_pct": -0.22
+     },
+     "rest": {
+      "n": 467,
+      "win_pct": 45.2,
+      "avg_ret_pct": 0.16
+     }
+    },
+    {
+     "day": "2026-11-19",
+     "after_loss": {
+      "n": 629,
+      "win_pct": 44.7,
+      "avg_ret_pct": 0.07
+     },
+     "rest": {
+      "n": 338,
+      "win_pct": 55.3,
+      "avg_ret_pct": 1.68
+     }
+    },
+    {
+     "day": "2026-11-20",
+     "after_loss": {
+      "n": 980,
+      "win_pct": 41.8,
+      "avg_ret_pct": -0.23
+     },
+     "rest": {
+      "n": 319,
+      "win_pct": 47.0,
+      "avg_ret_pct": 0.82
+     }
+    },
+    {
+     "day": "2026-11-23",
+     "after_loss": {
+      "n": 1901,
+      "win_pct": 41.8,
+      "avg_ret_pct": -0.61
+     },
+     "rest": {
+      "n": 508,
+      "win_pct": 51.0,
+      "avg_ret_pct": 0.22
+     }
+    },
+    {
+     "day": "2026-11-25",
+     "after_loss": {
+      "n": 1037,
+      "win_pct": 47.0,
+      "avg_ret_pct": 0.18
+     },
+     "rest": {
+      "n": 501,
+      "win_pct": 55.3,
+      "avg_ret_pct": 5.5
+     }
+    },
+    {
+     "day": "2026-11-26",
+     "after_loss": {
+      "n": 966,
+      "win_pct": 41.8,
+      "avg_ret_pct": -0.23
+     },
+     "rest": {
+      "n": 395,
+      "win_pct": 40.3,
+      "avg_ret_pct": -0.94
+     }
+    },
+    {
+     "day": "2026-11-27",
+     "after_loss": {
+      "n": 867,
+      "win_pct": 43.3,
+      "avg_ret_pct": -0.4
+     },
+     "rest": {
+      "n": 353,
+      "win_pct": 46.7,
+      "avg_ret_pct": -0.51
+     }
+    },
+    {
+     "day": "2026-11-30",
+     "after_loss": {
+      "n": 593,
+      "win_pct": 42.8,
+      "avg_ret_pct": -0.55
+     },
+     "rest": {
+      "n": 241,
+      "win_pct": 51.0,
+      "avg_ret_pct": 0.68
+     }
+    },
+    {
+     "day": "2026-12-01",
+     "after_loss": {
+      "n": 1514,
+      "win_pct": 43.4,
+      "avg_ret_pct": 0.79
+     },
+     "rest": {
+      "n": 552,
+      "win_pct": 43.5,
+      "avg_ret_pct": 1.81
+     }
+    },
+    {
+     "day": "2026-12-02",
+     "after_loss": {
+      "n": 540,
+      "win_pct": 42.0,
+      "avg_ret_pct": -0.24
+     },
+     "rest": {
+      "n": 300,
+      "win_pct": 51.0,
+      "avg_ret_pct": -0.4
+     }
+    },
+    {
+     "day": "2026-12-03",
+     "after_loss": {
+      "n": 463,
+      "win_pct": 44.7,
+      "avg_ret_pct": -0.19
+     },
+     "rest": {
+      "n": 147,
+      "win_pct": 42.9,
+      "avg_ret_pct": -1.02
+     }
+    },
+    {
+     "day": "2026-12-04",
+     "after_loss": {
+      "n": 969,
+      "win_pct": 42.4,
+      "avg_ret_pct": -0.44
+     },
+     "rest": {
+      "n": 407,
+      "win_pct": 33.2,
+      "avg_ret_pct": -3.43
+     }
+    },
+    {
+     "day": "2026-12-07",
+     "after_loss": {
+      "n": 622,
+      "win_pct": 47.1,
+      "avg_ret_pct": 0.01
+     },
+     "rest": {
+      "n": 363,
+      "win_pct": 35.3,
+      "avg_ret_pct": -2.9
+     }
+    },
+    {
+     "day": "2026-12-08",
+     "after_loss": {
+      "n": 1435,
+      "win_pct": 44.5,
+      "avg_ret_pct": 0.31
+     },
+     "rest": {
+      "n": 633,
+      "win_pct": 39.7,
+      "avg_ret_pct": 3.02
+     }
+    },
+    {
+     "day": "2026-12-09",
+     "after_loss": {
+      "n": 435,
+      "win_pct": 36.3,
+      "avg_ret_pct": -0.49
+     },
+     "rest": {
+      "n": 297,
+      "win_pct": 35.0,
+      "avg_ret_pct": -1.23
+     }
+    },
+    {
+     "day": "2026-12-10",
+     "after_loss": {
+      "n": 567,
+      "win_pct": 39.3,
+      "avg_ret_pct": -0.4
+     },
+     "rest": {
+      "n": 280,
+      "win_pct": 49.6,
+      "avg_ret_pct": 0.36
+     }
+    },
+    {
+     "day": "2026-12-11",
+     "after_loss": {
+      "n": 753,
+      "win_pct": 46.5,
+      "avg_ret_pct": -0.03
+     },
+     "rest": {
+      "n": 332,
+      "win_pct": 39.5,
+      "avg_ret_pct": 1.84
+     }
+    }
+   ]
+  }
+ },
+ "either": {
+  "all 120 books, 36 days": {
+   "L": {
+    "n": 35271,
+    "win_pct": 45.0,
+    "avg_ret_pct": 0.39
+   },
+   "W": {
+    "n": 3710,
+    "win_pct": 47.2,
+    "avg_ret_pct": 1.29
+   },
+   "O": {
+    "n": 5196,
+    "win_pct": 48.7,
+    "avg_ret_pct": 1.86
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -5.89,
+     -3.19,
+     -0.33
+    ],
+    "ret_gap_points_5_50_95": [
+     -2.32,
+     -1.25,
+     -0.21
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 96.2,
+    "share_of_resamples_loss_group_worse_on_return": 99.5
+   }
+  },
+  "all 120 books, 10 live days": {
+   "L": {
+    "n": 9397,
+    "win_pct": 42.9,
+    "avg_ret_pct": 0.12
+   },
+   "W": {
+    "n": 722,
+    "win_pct": 39.6,
+    "avg_ret_pct": -2.06
+   },
+   "O": {
+    "n": 1324,
+    "win_pct": 43.2,
+    "avg_ret_pct": 0.95
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -3.2,
+     0.78,
+     4.52
+    ],
+    "ret_gap_points_5_50_95": [
+     -0.77,
+     0.2,
+     0.99
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 39.0,
+    "share_of_resamples_loss_group_worse_on_return": 36.2
+   }
+  },
+  "all 120 books, 26 replay days": {
+   "L": {
+    "n": 25874,
+    "win_pct": 45.8,
+    "avg_ret_pct": 0.48
+   },
+   "W": {
+    "n": 2988,
+    "win_pct": 49.0,
+    "avg_ret_pct": 2.1
+   },
+   "O": {
+    "n": 3872,
+    "win_pct": 50.6,
+    "avg_ret_pct": 2.17
+   }
+  },
+  "all 120 books, first 18": {
+   "L": {
+    "n": 16527,
+    "win_pct": 46.4,
+    "avg_ret_pct": 0.62
+   },
+   "W": {
+    "n": 2043,
+    "win_pct": 48.3,
+    "avg_ret_pct": 1.91
+   },
+   "O": {
+    "n": 2749,
+    "win_pct": 50.9,
+    "avg_ret_pct": 2.44
+   }
+  },
+  "all 120 books, last 18": {
+   "L": {
+    "n": 18744,
+    "win_pct": 43.8,
+    "avg_ret_pct": 0.18
+   },
+   "W": {
+    "n": 1667,
+    "win_pct": 45.9,
+    "avg_ret_pct": 0.54
+   },
+   "O": {
+    "n": 2447,
+    "win_pct": 46.2,
+    "avg_ret_pct": 1.2
+   }
+  },
+  "all 120, without the 2 big days": {
+   "L": {
+    "n": 32826,
+    "win_pct": 44.8,
+    "avg_ret_pct": 0.19
+   },
+   "W": {
+    "n": 3209,
+    "win_pct": 46.2,
+    "avg_ret_pct": 0.87
+   },
+   "O": {
+    "n": 4876,
+    "win_pct": 47.1,
+    "avg_ret_pct": 1.76
+   }
+  },
+  "today's four, 36 days": {
+   "L": {
+    "n": 148,
+    "win_pct": 50.0,
+    "avg_ret_pct": 3.27
+   },
+   "W": {
+    "n": 82,
+    "win_pct": 47.6,
+    "avg_ret_pct": 2.05
+   },
+   "O": {
+    "n": 175,
+    "win_pct": 61.1,
+    "avg_ret_pct": 6.07
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -16.67,
+     -6.21,
+     2.86
+    ],
+    "ret_gap_points_5_50_95": [
+     -5.06,
+     -1.4,
+     2.12
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 86.8,
+    "share_of_resamples_loss_group_worse_on_return": 78.8
+   }
+  },
+  "today's four, 10 live days": {
+   "L": {
+    "n": 39,
+    "win_pct": 59.0,
+    "avg_ret_pct": 4.7
+   },
+   "W": {
+    "n": 16,
+    "win_pct": 25.0,
+    "avg_ret_pct": -7.0
+   },
+   "O": {
+    "n": 38,
+    "win_pct": 65.8,
+    "avg_ret_pct": 5.86
+   },
+   "bootstrap_by_day": {
+    "win_gap_points_5_50_95": [
+     -12.67,
+     6.57,
+     18.85
+    ],
+    "ret_gap_points_5_50_95": [
+     -1.09,
+     2.35,
+     4.73
+    ],
+    "share_of_resamples_loss_group_worse_on_wins": 23.0,
+    "share_of_resamples_loss_group_worse_on_return": 7.2
+   }
+  },
+  "ts_c20_9y alone, 36 days": {
+   "L": {
+    "n": 102,
+    "win_pct": 48.0,
+    "avg_ret_pct": 3.7
+   },
+   "W": {
+    "n": 48,
+    "win_pct": 47.9,
+    "avg_ret_pct": 3.19
+   },
+   "O": {
+    "n": 55,
+    "win_pct": 58.2,
+    "avg_ret_pct": 8.66
+   }
+  },
+  "spot_orb45 alone, 36 days": {
+   "L": {
+    "n": 1,
+    "win_pct": 100.0,
+    "avg_ret_pct": 38.94
+   },
+   "W": {
+    "n": 1,
+    "win_pct": 0.0,
+    "avg_ret_pct": -12.36
+   },
+   "O": {
+    "n": 39,
+    "win_pct": 71.8,
+    "avg_ret_pct": 7.05
+   }
+  },
+  "apex_edge alone, 36 days": {
+   "L": {
+    "n": 23,
+    "win_pct": 69.6,
+    "avg_ret_pct": 4.95
+   },
+   "W": {
+    "n": 20,
+    "win_pct": 55.0,
+    "avg_ret_pct": 1.67
+   },
+   "O": {
+    "n": 50,
+    "win_pct": 56.0,
+    "avg_ret_pct": 4.46
+   }
+  },
+  "noise_brk alone, 36 days": {
+   "L": {
+    "n": 22,
+    "win_pct": 36.4,
+    "avg_ret_pct": -2.11
+   },
+   "W": {
+    "n": 13,
+    "win_pct": 38.5,
+    "avg_ret_pct": -0.48
+   },
+   "O": {
+    "n": 31,
+    "win_pct": 61.3,
+    "avg_ret_pct": 2.83
+   }
+  },
+  "family Leader, 36 days": {
+   "L": {
+    "n": 1934,
+    "win_pct": 48.4,
+    "avg_ret_pct": 3.06
+   },
+   "W": {
+    "n": 830,
+    "win_pct": 53.7,
+    "avg_ret_pct": 2.24
+   },
+   "O": {
+    "n": 907,
+    "win_pct": 58.3,
+    "avg_ret_pct": 8.6
+   }
+  },
+  "family Pullback, 36 days": {
+   "L": {
+    "n": 324,
+    "win_pct": 46.3,
+    "avg_ret_pct": 1.57
+   },
+   "W": {
+    "n": 119,
+    "win_pct": 47.1,
+    "avg_ret_pct": 1.93
+   },
+   "O": {
+    "n": 257,
+    "win_pct": 49.0,
+    "avg_ret_pct": 1.51
+   }
+  },
+  "family Opening range, 36 days": {
+   "L": {
+    "n": 3,
+    "win_pct": 100.0,
+    "avg_ret_pct": 38.94
+   },
+   "W": {
+    "n": 3,
+    "win_pct": 0.0,
+    "avg_ret_pct": -12.36
+   },
+   "O": {
+    "n": 124,
+    "win_pct": 71.8,
+    "avg_ret_pct": 7.43
+   }
+  },
+  "family Fade, 36 days": {
+   "L": {
+    "n": 2759,
+    "win_pct": 49.7,
+    "avg_ret_pct": 0.07
+   },
+   "W": {
+    "n": 148,
+    "win_pct": 50.0,
+    "avg_ret_pct": -0.19
+   },
+   "O": {
+    "n": 157,
+    "win_pct": 38.2,
+    "avg_ret_pct": -1.32
+   }
+  },
+  "family Forecast, 36 days": {
+   "L": {
+    "n": 3628,
+    "win_pct": 50.1,
+    "avg_ret_pct": 0.16
+   },
+   "W": {
+    "n": 236,
+    "win_pct": 48.7,
+    "avg_ret_pct": -0.0
+   },
+   "O": {
+    "n": 184,
+    "win_pct": 60.3,
+    "avg_ret_pct": 0.78
+   }
+  },
+  "family t28, 36 days": {
+   "L": {
+    "n": 3811,
+    "win_pct": 43.6,
+    "avg_ret_pct": 1.45
+   },
+   "W": {
+    "n": 835,
+    "win_pct": 41.9,
+    "avg_ret_pct": 1.32
+   },
+   "O": {
+    "n": 1134,
+    "win_pct": 46.9,
+    "avg_ret_pct": 0.39
+   }
+  },
+  "books_with_10plus_each": {
+   "after_loss_wins_less_often": 57,
+   "after_loss_wins_more_often": 29,
+   "after_loss_lower_avg_return": 39,
+   "after_loss_higher_avg_return": 47
+  },
+  "days": {
+   "after_loss_lower_avg_return_days": 19,
+   "higher_days": 17,
+   "per_day": [
+    {
+     "day": "2026-10-21",
+     "after_loss": {
+      "n": 888,
+      "win_pct": 47.9,
+      "avg_ret_pct": 2.05
+     },
+     "rest": {
+      "n": 300,
+      "win_pct": 45.7,
+      "avg_ret_pct": 2.6
+     }
+    },
+    {
+     "day": "2026-10-22",
+     "after_loss": {
+      "n": 931,
+      "win_pct": 47.3,
+      "avg_ret_pct": 0.19
+     },
+     "rest": {
+      "n": 286,
+      "win_pct": 48.3,
+      "avg_ret_pct": 1.39
+     }
+    },
+    {
+     "day": "2026-10-23",
+     "after_loss": {
+      "n": 763,
+      "win_pct": 50.5,
+      "avg_ret_pct": 0.78
+     },
+     "rest": {
+      "n": 330,
+      "win_pct": 61.2,
+      "avg_ret_pct": 10.41
+     }
+    },
+    {
+     "day": "2026-10-26",
+     "after_loss": {
+      "n": 959,
+      "win_pct": 46.0,
+      "avg_ret_pct": 0.76
+     },
+     "rest": {
+      "n": 290,
+      "win_pct": 54.8,
+      "avg_ret_pct": 8.24
+     }
+    },
+    {
+     "day": "2026-10-27",
+     "after_loss": {
+      "n": 1363,
+      "win_pct": 51.1,
+      "avg_ret_pct": 2.98
+     },
+     "rest": {
+      "n": 419,
+      "win_pct": 60.9,
+      "avg_ret_pct": 3.86
+     }
+    },
+    {
+     "day": "2026-10-28",
+     "after_loss": {
+      "n": 753,
+      "win_pct": 42.9,
+      "avg_ret_pct": -0.39
+     },
+     "rest": {
+      "n": 240,
+      "win_pct": 53.3,
+      "avg_ret_pct": 2.36
+     }
+    },
+    {
+     "day": "2026-10-29",
+     "after_loss": {
+      "n": 710,
+      "win_pct": 44.4,
+      "avg_ret_pct": 0.19
+     },
+     "rest": {
+      "n": 218,
+      "win_pct": 53.7,
+      "avg_ret_pct": 3.47
+     }
+    },
+    {
+     "day": "2026-10-30",
+     "after_loss": {
+      "n": 801,
+      "win_pct": 40.9,
+      "avg_ret_pct": -0.55
+     },
+     "rest": {
+      "n": 271,
+      "win_pct": 42.4,
+      "avg_ret_pct": -1.36
+     }
+    },
+    {
+     "day": "2026-11-02",
+     "after_loss": {
+      "n": 700,
+      "win_pct": 45.9,
+      "avg_ret_pct": 1.47
+     },
+     "rest": {
+      "n": 266,
+      "win_pct": 51.1,
+      "avg_ret_pct": 0.39
+     }
+    },
+    {
+     "day": "2026-11-03",
+     "after_loss": {
+      "n": 988,
+      "win_pct": 44.8,
+      "avg_ret_pct": -1.12
+     },
+     "rest": {
+      "n": 398,
+      "win_pct": 47.2,
+      "avg_ret_pct": -1.54
+     }
+    },
+    {
+     "day": "2026-11-04",
+     "after_loss": {
+      "n": 822,
+      "win_pct": 44.9,
+      "avg_ret_pct": -0.67
+     },
+     "rest": {
+      "n": 166,
+      "win_pct": 53.0,
+      "avg_ret_pct": 4.05
+     }
+    },
+    {
+     "day": "2026-11-05",
+     "after_loss": {
+      "n": 703,
+      "win_pct": 45.5,
+      "avg_ret_pct": 0.33
+     },
+     "rest": {
+      "n": 171,
+      "win_pct": 25.7,
+      "avg_ret_pct": -2.98
+     }
+    },
+    {
+     "day": "2026-11-06",
+     "after_loss": {
+      "n": 1091,
+      "win_pct": 46.2,
+      "avg_ret_pct": 0.49
+     },
+     "rest": {
+      "n": 247,
+      "win_pct": 63.6,
+      "avg_ret_pct": 8.79
+     }
+    },
+    {
+     "day": "2026-11-09",
+     "after_loss": {
+      "n": 2114,
+      "win_pct": 48.1,
+      "avg_ret_pct": 1.33
+     },
+     "rest": {
+      "n": 334,
+      "win_pct": 51.8,
+      "avg_ret_pct": 3.06
+     }
+    },
+    {
+     "day": "2026-11-11",
+     "after_loss": {
+      "n": 837,
+      "win_pct": 44.1,
+      "avg_ret_pct": -0.12
+     },
+     "rest": {
+      "n": 261,
+      "win_pct": 62.1,
+      "avg_ret_pct": 1.89
+     }
+    },
+    {
+     "day": "2026-11-12",
+     "after_loss": {
+      "n": 807,
+      "win_pct": 44.1,
+      "avg_ret_pct": -0.29
+     },
+     "rest": {
+      "n": 145,
+      "win_pct": 28.3,
+      "avg_ret_pct": -2.86
+     }
+    },
+    {
+     "day": "2026-11-13",
+     "after_loss": {
+      "n": 560,
+      "win_pct": 45.5,
+      "avg_ret_pct": 0.49
+     },
+     "rest": {
+      "n": 242,
+      "win_pct": 31.0,
+      "avg_ret_pct": -4.28
+     }
+    },
+    {
+     "day": "2026-11-16",
+     "after_loss": {
+      "n": 737,
+      "win_pct": 49.8,
+      "avg_ret_pct": 0.79
+     },
+     "rest": {
+      "n": 208,
+      "win_pct": 34.1,
+      "avg_ret_pct": -4.1
+     }
+    },
+    {
+     "day": "2026-11-17",
+     "after_loss": {
+      "n": 1082,
+      "win_pct": 44.8,
+      "avg_ret_pct": 3.22
+     },
+     "rest": {
+      "n": 402,
+      "win_pct": 61.2,
+      "avg_ret_pct": 3.63
+     }
+    },
+    {
+     "day": "2026-11-18",
+     "after_loss": {
+      "n": 911,
+      "win_pct": 51.5,
+      "avg_ret_pct": 0.4
+     },
+     "rest": {
+      "n": 226,
+      "win_pct": 30.5,
+      "avg_ret_pct": -1.92
+     }
+    },
+    {
+     "day": "2026-11-19",
+     "after_loss": {
+      "n": 782,
+      "win_pct": 49.4,
+      "avg_ret_pct": 0.8
+     },
+     "rest": {
+      "n": 185,
+      "win_pct": 44.3,
+      "avg_ret_pct": -0.08
+     }
+    },
+    {
+     "day": "2026-11-20",
+     "after_loss": {
+      "n": 1090,
+      "win_pct": 40.2,
+      "avg_ret_pct": -0.56
+     },
+     "rest": {
+      "n": 209,
+      "win_pct": 58.4,
+      "avg_ret_pct": 3.08
+     }
+    },
+    {
+     "day": "2026-11-23",
+     "after_loss": {
+      "n": 2167,
+      "win_pct": 42.8,
+      "avg_ret_pct": -0.6
+     },
+     "rest": {
+      "n": 242,
+      "win_pct": 52.1,
+      "avg_ret_pct": 1.02
+     }
+    },
+    {
+     "day": "2026-11-25",
+     "after_loss": {
+      "n": 1202,
+      "win_pct": 48.1,
+      "avg_ret_pct": 0.39
+     },
+     "rest": {
+      "n": 336,
+      "win_pct": 55.4,
+      "avg_ret_pct": 7.35
+     }
+    },
+    {
+     "day": "2026-11-26",
+     "after_loss": {
+      "n": 1129,
+      "win_pct": 39.9,
+      "avg_ret_pct": -0.57
+     },
+     "rest": {
+      "n": 232,
+      "win_pct": 48.3,
+      "avg_ret_pct": 0.21
+     }
+    },
+    {
+     "day": "2026-11-27",
+     "after_loss": {
+      "n": 984,
+      "win_pct": 45.2,
+      "avg_ret_pct": -0.19
+     },
+     "rest": {
+      "n": 236,
+      "win_pct": 40.3,
+      "avg_ret_pct": -1.45
+     }
+    },
+    {
+     "day": "2026-11-30",
+     "after_loss": {
+      "n": 674,
+      "win_pct": 43.5,
+      "avg_ret_pct": -0.43
+     },
+     "rest": {
+      "n": 160,
+      "win_pct": 52.5,
+      "avg_ret_pct": 0.81
+     }
+    },
+    {
+     "day": "2026-12-01",
+     "after_loss": {
+      "n": 1840,
+      "win_pct": 43.5,
+      "avg_ret_pct": 1.07
+     },
+     "rest": {
+      "n": 226,
+      "win_pct": 42.9,
+      "avg_ret_pct": 0.97
+     }
+    },
+    {
+     "day": "2026-12-02",
+     "after_loss": {
+      "n": 624,
+      "win_pct": 43.1,
+      "avg_ret_pct": -0.22
+     },
+     "rest": {
+      "n": 216,
+      "win_pct": 51.4,
+      "avg_ret_pct": -0.5
+     }
+    },
+    {
+     "day": "2026-12-03",
+     "after_loss": {
+      "n": 519,
+      "win_pct": 44.7,
+      "avg_ret_pct": -0.25
+     },
+     "rest": {
+      "n": 91,
+      "win_pct": 41.8,
+      "avg_ret_pct": -1.18
+     }
+    },
+    {
+     "day": "2026-12-04",
+     "after_loss": {
+      "n": 1115,
+      "win_pct": 40.2,
+      "avg_ret_pct": -1.05
+     },
+     "rest": {
+      "n": 261,
+      "win_pct": 37.5,
+      "avg_ret_pct": -2.5
+     }
+    },
+    {
+     "day": "2026-12-07",
+     "after_loss": {
+      "n": 774,
+      "win_pct": 45.5,
+      "avg_ret_pct": -0.48
+     },
+     "rest": {
+      "n": 211,
+      "win_pct": 32.7,
+      "avg_ret_pct": -3.18
+     }
+    },
+    {
+     "day": "2026-12-08",
+     "after_loss": {
+      "n": 1783,
+      "win_pct": 43.9,
+      "avg_ret_pct": 1.15
+     },
+     "rest": {
+      "n": 285,
+      "win_pct": 37.2,
+      "avg_ret_pct": 1.1
+     }
+    },
+    {
+     "day": "2026-12-09",
+     "after_loss": {
+      "n": 552,
+      "win_pct": 36.6,
+      "avg_ret_pct": -0.65
+     },
+     "rest": {
+      "n": 180,
+      "win_pct": 33.3,
+      "avg_ret_pct": -1.22
+     }
+    },
+    {
+     "day": "2026-12-10",
+     "after_loss": {
+      "n": 646,
+      "win_pct": 40.1,
+      "avg_ret_pct": -0.3
+     },
+     "rest": {
+      "n": 201,
+      "win_pct": 51.2,
+      "avg_ret_pct": 0.33
+     }
+    },
+    {
+     "day": "2026-12-11",
+     "after_loss": {
+      "n": 870,
+      "win_pct": 44.7,
+      "avg_ret_pct": -0.25
+     },
+     "rest": {
+      "n": 215,
+      "win_pct": 42.8,
+      "avg_ret_pct": 3.74
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,96 @@
+--- before:research/ui30/break/K2/root/apex/session_evidence.cjs
++++ now:apex/session_evidence.cjs
+@@ -119,5 +119,5 @@
+   const win=global.window={evidenceObserver:true};
+-  for(const name of ['levels','stocks','flows','model','research'])
++  for(const name of ['levels','stocks','flows','model','research','extremes'])
+     require(path.join(__dirname,'static','insight-'+name+'.js'));
+-  const calc=win.ApexEvidence.create(), history=win.ApexResearch.create();
++  const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
+   const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
+@@ -206,3 +206,3 @@
+   // stage references, never serialise the entire journal on a warm tick.
+-  const stageSeen=new Map(), kinds=['fill','first','decision','close'];
++  const stageSeen=new Map(), kinds=['fill','first','verified','decision','close'];
+   let writtenRevision=0, lastAnalysis=null, owed=false, buildChanges=0;
+@@ -253,3 +253,3 @@
+   function startDay(day,now){
+-    session=day;stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
++    session=day;extremes.reset();stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
+     // A regressive first delivery must not discard the recovered watermark.
+@@ -277,3 +277,3 @@
+       // Keep the independently validated fill journal and sequence watermark.
+-      if(!sameGateway){restore.analysis=null;buildChanges++;}
++      if(!sameGateway){restore.analysis=null;restore.extremes=null;buildChanges++;}
+       else if(!recoverable(restore.analysis,day,last)){
+@@ -351,2 +351,3 @@
+         lastAnalysis=restore.analysis;
++      if(restore.extremes && restore.extremes.last<=restore.at && !extremes.restore(restore.extremes,s))restoreFailures++;
+         restore=null;
+@@ -360,2 +361,5 @@
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
++    // Every accepted publication, including a peak between two journal seconds.
++    // No new reads, timers or writes. Persist with the next ordinary snapshot.
++    extremes.observe(s,f.current);
+       // Memory only, and never a reason to lose the row or the snapshot.
+@@ -399,3 +403,14 @@
+       try{kept=record.row(s,f,analysis,b,sec);}catch(e){recordFault(e);}
+-      const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
++      const proof=r=>{
++      const sr=r.rows[4], f=sr.facts;
++      return {v:1,gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,support:r.support,
++        range:[r.directionLo,r.directionHi],direction:r.direction,
++        checks:win.ApexEvidence.gradeChecks(r),overlap:r.rows.map(v=>v.overlap),
++        ratio:Math.max(r.p,r.n)-3*(Math.min(r.p,r.n)+100-r.coverage),
++        confirmation:r.rows[0].confirmation??null,counter:r.counter,
++        avwap:r.rows[0].setup??{v:1,state:'unavailable',qualified:false,why:r.rows[0].reason?.slice(0,100)},
++        level:[sr.remainingFor??null,sr.remainingAgainst??null],gaps:f?.gaps,continuity:f?.continuity,
++        exit:r.exitVerdict??null};
++    };
++    const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
+         recovery:calc.recovery?.(),stages:stageRows.length?stageRows:undefined,
+@@ -406,3 +421,5 @@
+         contract:[a.strike,a.side,a.qty],trade:s.pos?[s.pos.key,s.pos.t_in,s.pos.trigger_t,s.pos.src]:null,
+-        reading:[a.net,a.coverage,a.score,a.grade,a.essential,a.pending],detail,votes,dials:three,
++        quoteClock:{lag:s.health?.lag_s??null,receivedAge:s.fut_age??null,print:s.fut_trade_stamp_s??null,
++          printAge:s.fut_trade_age_s??null,guard:s.blackout?.on===true,feed:s.feed??null},
++        gradeVersion:a.gradeVersion,reading:[a.net,a.coverage,a.score,a.grade,a.essential,a.pending],detail,votes,dials:three,
+         peers:a.context?.peers,
+@@ -419,3 +436,3 @@
+           validUntil:r.validUntil??null}))(analysis.rows[0]):undefined,
+-        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept};
++        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept,proof:proof(a),otherProof:!s.pos&&f.other?proof(f.other):undefined};
+       // Detail and atomic snapshot are separate writes. A failed replacement
+@@ -462,3 +479,3 @@
+       const pack={version:1,build,day,at:t,tx,journal,analysis,evidenceSchema,gatewayBuild,
+-        held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
++        extremes:extremes.snapshot(),held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
+         health:{failures,detailFailures,snapshotFailures,skipped,gaps,ageRejected,reordered,seqResets,
+@@ -596,3 +613,3 @@
+       contract:[a.strike,a.side],call:{version:E().CALL.version,sw:E().turned(),total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
+-      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,essential:a.essential===true,pending:a.pending===true,
++      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,gradeVersion:a.gradeVersion,strictGrade:a.strictGrade,essential:a.essential===true,pending:a.pending===true,
+         rows:a.rows.map(r=>[r.id,r.budget,near(r.quality,4),r.quality?near(r.points):null,r.quality?null:String(r.reason||'').slice(0,110)])},
+@@ -751,2 +768,12 @@
+   }
++  // Intern only the small schema keys. Values, prices and symbol names are
++  // never memoized here. Cap the map even if a future schema adds dynamic keys.
++  const names=new Map();
++  function key(k){
++    const cached=names.get(k);
++    if(cached!==undefined)return cached;
++    const value=JSON.stringify(k)+':';
++    if(names.size<256 && k.length<=48)names.set(k,value);
++    return value;
++  }
+   // Own keys in order, undefined left out, as JSON.stringify does.
+@@ -757,3 +784,3 @@
+       if(v===undefined)continue;
+-      text+=sep+JSON.stringify(k)+':';sep=',';
++      text+=sep+key(k);sep=',';
+       const own=v!==null&&typeof v==='object'?special[k]:undefined;
+@@ -793,3 +820,3 @@
+   const record=r=>keep(r,JSON.stringify);
+-  const stages={fill:record,first:record,decision:record,close:record};
++  const stages={fill:record,first:record,verified:record,decision:record,close:record};
+   const pair=print=>e=>list(e,print);

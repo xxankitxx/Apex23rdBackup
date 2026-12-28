@@ -1,0 +1,60 @@
+partner link odd/even, all 0.73; among the better half on odd -0.02, better half on even 0.14
+partners better than an IDLE account: 30 days 6 of 35, odd 2, even 9, both 1 ['orbfade']
+best partner gain over idle 0.0149 (sq_expand); partners with no edge give as good a best one 93 %
+sq_expand trades 60 lost 34 best [(80.9, '12-11'), (34.4, '12-08'), (34.1, '11-30')] group day 6.92, without its best day 4.99 (idle 4.52), without its best two trades 5.00
+orbfade trades 22 lost 10 best [(44.3, '11-16'), (29.5, '12-10'), (15.2, '11-26')] group day 5.37, without its best day 4.96 (idle 4.52), without its best two trades 4.14
+rev_fbreak trades 27 lost 16 best [(21.7, '12-21'), (21.5, '12-18'), (20.8, '12-09')] group day 5.08, without its best day 4.66 (idle 4.52), without its best two trades 4.36
+c20_9y trades 156 lost 89 best [(92.5, '12-08'), (73.3, '12-01'), (68.3, '12-11')] group day 8.55, without its best day 2.25 (idle 4.52), without its best two trades 5.78
+m1.5_s0.5 trades 23 lost 14 best [(41.7, '12-08'), (24.0, '12-08'), (16.2, '11-17')] group day 4.84, without its best day 4.70 (idle 4.52), without its best two trades 3.75
+STRAIGHT
+       day      book      tin     tout rr  strike    ask   cost  peak_bid  t_peak  after10  prem60  vs_avg10    n60  dip60  iv_rise     reason
+2026-12-22    c20_9y 13:46:14 13:46:50 CE 25350.0  28.15 -19.95      0.52    0.02   151.96   25.06     46.09  11.25 -21.40    -0.19 COUNCIL SL
+2026-12-15 sq_expand 11:58:57 12:00:25 PE 25900.0  60.60 -17.63      0.00    0.00    12.68    4.79     10.17   7.70 -10.07    -0.10 COUNCIL SL
+2026-12-22    c20_9y 11:20:08 11:25:12 PE 25450.0  75.40 -16.56      0.67    0.00    13.00   11.05     36.35   8.90  -4.98     0.20 COUNCIL SL
+2026-12-21    c20_9y 09:59:36 10:03:03 CE 25600.0 102.50 -16.15      0.20    0.00     5.22   -9.53     -3.09 -26.00  -5.85    -0.06 COUNCIL SL
+2026-12-22    c20_9y 10:26:33 10:29:19 CE 25400.0  84.85 -16.03     -0.24    0.00     2.31   11.30     17.27  12.70  -9.37     0.04 COUNCIL SL
+DEAR lost
+       day       book      tin     tout rr  strike    ask   cost  peak_bid  t_peak  after10  prem60  vs_avg10   n60  dip60  iv_rise                                        reason
+2026-11-13 spot_orb45 10:35:02 14:04:01 CE 25200.0 185.85 -51.31      7.87   10.52     6.57    5.33      9.79 17.50  -4.88     0.01 STOP (back through the opening range 25077.6)
+2026-11-25 spot_orb45 13:06:53 15:00:00 PE 25750.0 267.85 -24.38      9.79   10.00     0.12    6.28      8.14 23.85  -1.79    -0.03                     TIME (15:00 book flatten)
+2026-12-01     c20_9y 14:21:13 14:22:30 PE 25900.0  41.80 -21.11      1.44    0.02     8.91   19.86     42.23 10.75 -13.88    -0.07                                    COUNCIL SL
+2026-12-22     c20_9y 13:46:14 13:46:50 CE 25350.0  28.15 -19.95      0.52    0.02   151.96   25.06     46.09 11.25 -21.40    -0.19                                    COUNCIL SL
+2026-11-23     c20_9y 14:34:36 14:36:20 PE 25450.0  46.65 -19.59      4.32    0.55    51.13    7.76     22.09  8.90  -6.54     0.13                                    COUNCIL SL
+GAVE BACK
+       day      book      tin     tout rr  strike   ask  cost  peak_bid  t_peak  after10  prem60  vs_avg10   n60  dip60  iv_rise          reason
+2026-12-15 sq_expand 13:42:04 13:49:43 PE 26000.0 51.90 -1.53     28.97    6.30     9.61   24.57     31.42 18.75 -10.44    -1.08      COUNCIL BE
+2026-11-17    c20_9y 10:17:29 10:27:04 CE 25350.0 85.20 -0.83     22.17    5.05    11.38   18.83     24.33 16.55  -3.83     0.07 COUNCIL BE_LOCK
+2026-12-21 sq_expand 13:33:30 14:03:58 PE 25600.0 81.35 -2.13     21.33   24.98     8.54    8.30      6.32  8.15  -5.87      NaN      COUNCIL BE
+2026-12-15    c20_9y 13:43:05 13:49:04 PE 26000.0 53.50 -1.40     20.93    5.28     5.94    6.13     34.11  4.65  -9.00    -1.12 COUNCIL BE_LOCK
+2026-11-23    c20_9y 14:18:08 14:19:07 CE 25400.0 68.50 -0.30     20.40    0.55    36.06   27.04     30.62 16.45  -3.80    -0.09 COUNCIL BE_LOCK
+would a check on that fact have refused it, and what else goes with it
+n60 <= 0 from STRAIGHT | of the five 1 | refuses 121 on 28 days, lost 59 winners 62 avg 1.92; kept avg 1.60
+n60 <= 0 from DEAR | of the five 0 | refuses 121 on 28 days, lost 59 winners 62 avg 1.92; kept avg 1.60
+prem60 >= 11.05 from STRAIGHT | of the five 3 | refuses 82 on 8 days, lost 47 winners 35 avg 0.92; kept avg 1.95
+prem60 >= 7.76 from DEAR | of the five 3 | refuses 109 on 12 days, lost 64 winners 45 avg 1.87; kept avg 1.63
+vs_avg10 >= 17.27 from STRAIGHT | of the five 3 | refuses 75 on 10 days, lost 42 winners 33 avg 1.53; kept avg 1.76
+vs_avg10 >= 22.09 from DEAR | of the five 3 | refuses 60 on 9 days, lost 31 winners 29 avg 4.04; kept avg 1.22
+iv_rise >= -0.06 from STRAIGHT | of the five 3 | refuses 200 on 30 days, lost 112 winners 88 avg 0.03; kept avg 4.01
+iv_rise >= -0.03 from DEAR | of the five 3 | refuses 176 on 30 days, lost 102 winners 74 avg 0.09; kept avg 3.38
+2026-12-16 NIFTY|OPT|2026-12-22|25800|CE 1501 2253 ask 216.30 bid in 215.80 best bid 231.80 at +75 s sold 195.00 Nifty [25846.4, 25818.9, 25775.8]
+2026-12-16 NIFTY|OPT|2026-12-22|25850|PE 3770 5570 ask 205.90 bid in 205.55 best bid 225.10 at +729 s sold 199.30 Nifty [25762.0, 25779.2, 25788.1]
+2026-12-16 NIFTY|OPT|2026-12-22|25750|PE 12085 14624 ask 204.20 bid in 203.65 best bid 221.15 at +782 s sold 183.70 Nifty [25700.5, 25695.7, 25710.8]
+2026-12-21 NIFTY|OPT|2026-12-22|25650|PE 4188 5506 ask 123.65 bid in 123.30 best bid 144.85 at +837 s sold 110.30 Nifty [25589.8, 25580.9, 25600.0]
+2026-12-21 NIFTY|OPT|2026-12-22|25600|CE 3576 3783 ask 102.50 bid in 102.20 best bid 102.10 at +6 s sold 86.25 Nifty [25642.2, 25616.2, 25592.9]
+2026-12-21 NIFTY|OPT|2026-12-22|25600|CE 7900 8924 ask 98.80 bid in 98.60 best bid 101.10 at +17 s sold 84.05 Nifty [25615.0, 25618.8, 25594.9]
+2026-12-24 NIFTY|OPT|2026-12-29|25400|CE 2700 3626 ask 141.45 bid in 141.15 best bid 140.65 at +0 s sold 120.00 Nifty [25420.7, 25413.5, 25374.8]
+2026-12-10 NIFTY|OPT|2026-12-15|26100|PE 1860 3895 ask 201.25 bid in 200.75 best bid 290.85 at +1442 s sold 261.25 Nifty [25995.9, 26002.2, 25904.9]
+iv_rise inside each book: above -0.06 against below
+apex_edge early16 above n 15 avg 0.84 | below n 7 avg 4.03
+apex_edge last30 above n 45 avg 2.60 | below n 29 avg 4.30
+c20_9y early16 above n 11 avg -2.21 | below n 8 avg 18.60
+c20_9y last30 above n 86 avg -0.36 | below n 53 avg 3.03
+orbfade last30 above n 14 avg -1.81 | below n 7 avg 4.63
+random_entry early16 above n 51 avg -2.18 | below n 24 avg -2.29
+random_entry last30 above n 98 avg -1.05 | below n 28 avg -3.00
+spot_dc12_t12 early16 above n 212 avg -0.37 | below n 81 avg -0.72
+spot_dc12_t12 last30 above n 363 avg -0.36 | below n 151 avg -0.29
+spot_orb45 early16 above n 8 avg 0.03 | below n 7 avg 15.41
+spot_orb45 last30 above n 23 avg -2.38 | below n 7 avg 13.38
+sq_expand last30 above n 30 avg 0.75 | below n 15 avg -2.31
+[waited 139 s, ran 22 s, 350 MB]

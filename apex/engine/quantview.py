@@ -124,6 +124,7 @@ class QuantView:
         out = {"fwd": _f(F, 1), "kv": _f(self.kf.v, 3), "kvt": _f(self.kf.t_stat(), 2), "sig": _f(sig_f, 3),
                "jz": _f(self.rv.jump()[1], 2), "cusum": self.cu.state(), "atm": int(atm), "po": {}, "flow": {},
                "greeks": {}}
+        atm_greeks = {}
         for rr, i in ids.items():
             if i is None:
                 continue
@@ -136,8 +137,12 @@ class QuantView:
             iv = g.get("iv")
             ask = float(snap["ask"][i])
             if iv and ask > 0 and math.isfinite(sig_f) and sig_f > 0:
-                o = passage.premium_outcome(F, float(atm), T, iv / 100.0, rr == "CE", ask, 0.10, 0.10,
-                                            self.kf.v, sig_f)
+                strike, sig = float(atm), iv / 100.0
+                o, calculated = passage._premium_with_greeks(
+                    F, strike, T, sig, rr == "CE", ask, 0.10, 0.10, self.kf.v, sig_f)
+                if (calculated is not None and type(F) is float and type(sig) is float
+                        and 0.0 < sig <= 10.0 and 1.0 <= strike <= 1e9 and 1.0 <= F <= 1e9):
+                    atm_greeks[rr] = (strike, sig, calculated)
                 if o is not None:
                     h5 = float(o["up_by"][2])
                     hist = self.po_hist[rr]
@@ -178,7 +183,14 @@ class QuantView:
             iv = (eng.greek.get(i) or {}).get("iv")
             if not iv:
                 continue
-            g = greeks_hi.all_greeks(F, float(K), T, iv / 100.0, rr == "CE")
+            # The forward and clock are local to this step. Re-read the
+            # strike, side and IV in case the held leg or quote differs.
+            strike, sig = float(K), iv / 100.0
+            prior = atm_greeks.get(rr) if type(rr) is str else None
+            if prior and type(sig) is float and (strike, sig) == prior[:2]:
+                g = prior[2]
+            else:
+                g = greeks_hi.all_greeks(F, strike, T, sig, rr == "CE")
             out["greeks"][f"{int(K)}{rr}"] = {
                 "delta": _f(g["delta"], 3), "gamma": _f(g["gamma"], 5),
                 "theta_min": _f(g["theta"] / YEAR_S * 60, 3),          # premium per calendar minute

@@ -1,0 +1,794 @@
+[
+ {
+  "name": "tp6_lead_exp_pm",
+  "lost": 77,
+  "trades": 228,
+  "lost_change": -2,
+  "end_rs": 1806975992,
+  "x": 0.01,
+  "x_first18": 0.158,
+  "x_last18": 0.064,
+  "x_live": 0.144,
+  "x_costs": 0.557,
+  "x_nobig": 0.073,
+  "fall": -65.3,
+  "big": 30,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   91657
+  ]
+ },
+ {
+  "name": "tp8_lead_exp_pm",
+  "lost": 77,
+  "trades": 228,
+  "lost_change": -2,
+  "end_rs": 2470634695,
+  "x": 0.014,
+  "x_first18": 0.186,
+  "x_last18": 0.075,
+  "x_live": 0.156,
+  "x_costs": 0.587,
+  "x_nobig": 0.09,
+  "fall": -63.0,
+  "big": 30,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   94108
+  ]
+ },
+ {
+  "name": "tp10_lead_exp_pm",
+  "lost": 77,
+  "trades": 228,
+  "lost_change": -2,
+  "end_rs": 4190060013,
+  "x": 0.024,
+  "x_first18": 0.243,
+  "x_last18": 0.098,
+  "x_live": 0.185,
+  "x_costs": 0.634,
+  "x_nobig": 0.129,
+  "fall": -59.7,
+  "big": 30,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   97511
+  ]
+ },
+ {
+  "name": "tp12_lead_exp_pm",
+  "lost": 77,
+  "trades": 228,
+  "lost_change": -2,
+  "end_rs": 6893248668,
+  "x": 0.039,
+  "x_first18": 0.299,
+  "x_last18": 0.131,
+  "x_live": 0.207,
+  "x_costs": 0.679,
+  "x_nobig": 0.175,
+  "fall": -56.9,
+  "big": 30,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   97511
+  ]
+ },
+ {
+  "name": "tp15_lead_exp_pm",
+  "lost": 78,
+  "trades": 228,
+  "lost_change": -1,
+  "end_rs": 9642721806,
+  "x": 0.055,
+  "x_first18": 0.388,
+  "x_last18": 0.141,
+  "x_live": 0.266,
+  "x_costs": 0.713,
+  "x_nobig": 0.28,
+  "fall": -52.3,
+  "big": 32,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   103949
+  ]
+ },
+ {
+  "name": "tp18_lead_exp_pm",
+  "lost": 78,
+  "trades": 228,
+  "lost_change": -1,
+  "end_rs": 15062087097,
+  "x": 0.085,
+  "x_first18": 0.476,
+  "x_last18": 0.178,
+  "x_live": 0.32,
+  "x_costs": 0.761,
+  "x_nobig": 0.285,
+  "fall": -52.3,
+  "big": 42,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   91140
+  ]
+ },
+ {
+  "name": "tp6_brk_all",
+  "lost": 76,
+  "trades": 232,
+  "lost_change": -3,
+  "end_rs": 65919539373,
+  "x": 0.374,
+  "x_first18": 0.461,
+  "x_last18": 0.81,
+  "x_live": 0.871,
+  "x_costs": 0.903,
+  "x_nobig": 0.377,
+  "fall": -44.8,
+  "big": 40,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   3,
+   0
+  ],
+  "days": [
+   1,
+   4,
+   31
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   8,
+   18,
+   94706
+  ]
+ },
+ {
+  "name": "tp8_brk_all",
+  "lost": 80,
+  "trades": 232,
+  "lost_change": 1,
+  "end_rs": 68612901675,
+  "x": 0.389,
+  "x_first18": 0.376,
+  "x_last18": 1.035,
+  "x_live": 1.007,
+  "x_costs": 0.908,
+  "x_nobig": 0.391,
+  "fall": -55.5,
+  "big": 40,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   2,
+   0
+  ],
+  "days": [
+   2,
+   3,
+   31
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp10_brk_all",
+  "lost": 82,
+  "trades": 231,
+  "lost_change": 3,
+  "end_rs": 64545398918,
+  "x": 0.366,
+  "x_first18": 0.349,
+  "x_last18": 1.047,
+  "x_live": 1.013,
+  "x_costs": 0.912,
+  "x_nobig": 0.366,
+  "fall": -54.6,
+  "big": 40,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   2,
+   0
+  ],
+  "days": [
+   1,
+   3,
+   32
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp12_brk_all",
+  "lost": 81,
+  "trades": 229,
+  "lost_change": 2,
+  "end_rs": 96126195106,
+  "x": 0.546,
+  "x_first18": 0.452,
+  "x_last18": 1.208,
+  "x_live": 1.172,
+  "x_costs": 0.938,
+  "x_nobig": 0.547,
+  "fall": -49.6,
+  "big": 40,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   2,
+   0
+  ],
+  "days": [
+   0,
+   3,
+   33
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp15_brk_all",
+  "lost": 81,
+  "trades": 228,
+  "lost_change": 2,
+  "end_rs": 121799220415,
+  "x": 0.691,
+  "x_first18": 0.609,
+  "x_last18": 1.132,
+  "x_live": 1.186,
+  "x_costs": 0.97,
+  "x_nobig": 0.692,
+  "fall": -45.3,
+  "big": 41,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp18_brk_all",
+  "lost": 81,
+  "trades": 228,
+  "lost_change": 2,
+  "end_rs": 138318357583,
+  "x": 0.785,
+  "x_first18": 0.601,
+  "x_last18": 1.305,
+  "x_live": 1.265,
+  "x_costs": 0.979,
+  "x_nobig": 0.785,
+  "fall": -45.3,
+  "big": 42,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   2,
+   34
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp6_edge_far",
+  "lost": 82,
+  "trades": 232,
+  "lost_change": 3,
+  "end_rs": 47395838984,
+  "x": 0.269,
+  "x_first18": 0.553,
+  "x_last18": 0.485,
+  "x_live": 0.859,
+  "x_costs": 0.89,
+  "x_nobig": 0.272,
+  "fall": -51.2,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   3,
+   0,
+   0
+  ],
+  "days": [
+   3,
+   4,
+   29
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp8_edge_far",
+  "lost": 82,
+  "trades": 231,
+  "lost_change": 3,
+  "end_rs": 62565417786,
+  "x": 0.355,
+  "x_first18": 0.561,
+  "x_last18": 0.634,
+  "x_live": 0.911,
+  "x_costs": 0.906,
+  "x_nobig": 0.356,
+  "fall": -48.9,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   2,
+   0,
+   0
+  ],
+  "days": [
+   3,
+   3,
+   30
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp10_edge_far",
+  "lost": 81,
+  "trades": 230,
+  "lost_change": 2,
+  "end_rs": 88277449965,
+  "x": 0.501,
+  "x_first18": 0.613,
+  "x_last18": 0.818,
+  "x_live": 0.962,
+  "x_costs": 0.933,
+  "x_nobig": 0.505,
+  "fall": -46.8,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   0,
+   0
+  ],
+  "days": [
+   2,
+   3,
+   31
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp12_edge_far",
+  "lost": 81,
+  "trades": 229,
+  "lost_change": 2,
+  "end_rs": 115765073839,
+  "x": 0.657,
+  "x_first18": 0.818,
+  "x_last18": 0.801,
+  "x_live": 1.016,
+  "x_costs": 0.955,
+  "x_nobig": 0.658,
+  "fall": -46.1,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   2,
+   2,
+   32
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp15_edge_far",
+  "lost": 79,
+  "trades": 226,
+  "lost_change": 0,
+  "end_rs": 190127741119,
+  "x": 1.079,
+  "x_first18": 1.116,
+  "x_last18": 0.963,
+  "x_live": 1.026,
+  "x_costs": 0.998,
+  "x_nobig": 1.079,
+  "fall": -43.9,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   1,
+   0,
+   35
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp18_edge_far",
+  "lost": 79,
+  "trades": 227,
+  "lost_change": 0,
+  "end_rs": 170742405626,
+  "x": 0.969,
+  "x_first18": 0.962,
+  "x_last18": 1.005,
+  "x_live": 1.073,
+  "x_costs": 0.989,
+  "x_nobig": 0.975,
+  "fall": -43.9,
+  "big": 38,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   0,
+   36
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp6_all_far",
+  "lost": 79,
+  "trades": 239,
+  "lost_change": 0,
+  "end_rs": 57128335605,
+  "x": 0.324,
+  "x_first18": 0.537,
+  "x_last18": 0.605,
+  "x_live": 1.002,
+  "x_costs": 0.892,
+  "x_nobig": 0.325,
+  "fall": -44.7,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   7,
+   0
+  ],
+  "days": [
+   4,
+   5,
+   27
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp8_all_far",
+  "lost": 82,
+  "trades": 235,
+  "lost_change": 3,
+  "end_rs": 55948752317,
+  "x": 0.318,
+  "x_first18": 0.612,
+  "x_last18": 0.523,
+  "x_live": 1.041,
+  "x_costs": 0.886,
+  "x_nobig": 0.317,
+  "fall": -42.6,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   5,
+   0
+  ],
+  "days": [
+   2,
+   5,
+   29
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp10_all_far",
+  "lost": 84,
+  "trades": 234,
+  "lost_change": 5,
+  "end_rs": 66837261295,
+  "x": 0.379,
+  "x_first18": 0.654,
+  "x_last18": 0.578,
+  "x_live": 1.009,
+  "x_costs": 0.91,
+  "x_nobig": 0.382,
+  "fall": -43.5,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   4,
+   0
+  ],
+  "days": [
+   3,
+   3,
+   30
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp12_all_far",
+  "lost": 82,
+  "trades": 232,
+  "lost_change": 3,
+  "end_rs": 132056046937,
+  "x": 0.75,
+  "x_first18": 0.863,
+  "x_last18": 0.867,
+  "x_live": 1.057,
+  "x_costs": 0.962,
+  "x_nobig": 0.749,
+  "fall": -42.3,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   1,
+   3,
+   0
+  ],
+  "days": [
+   3,
+   3,
+   30
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp15_all_far",
+  "lost": 80,
+  "trades": 229,
+  "lost_change": 1,
+  "end_rs": 220334648725,
+  "x": 1.251,
+  "x_first18": 1.136,
+  "x_last18": 1.1,
+  "x_live": 1.144,
+  "x_costs": 1.008,
+  "x_nobig": 1.252,
+  "fall": -41.8,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   1,
+   0
+  ],
+  "days": [
+   2,
+   1,
+   33
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ },
+ {
+  "name": "tp18_all_far",
+  "lost": 80,
+  "trades": 227,
+  "lost_change": 1,
+  "end_rs": 192611848007,
+  "x": 1.093,
+  "x_first18": 0.91,
+  "x_last18": 1.203,
+  "x_live": 1.142,
+  "x_costs": 1.009,
+  "x_nobig": 1.102,
+  "fall": -43.9,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   0,
+   0,
+   0
+  ],
+  "days": [
+   0,
+   1,
+   35
+  ],
+  "passes": false,
+  "strict": false,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ }
+]

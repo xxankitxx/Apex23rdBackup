@@ -1,0 +1,4 @@
+rebuild check on the last training month: rows 1144 saved 1144 outcomes equal True
+both sources: days 18 rows 1872 | reading correlations [0.96, 0.99, 0.99, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.96, 1.0, 1.0, 1.0, 0.99, 0.99, 0.98, 0.99, 0.32, 0.99, 0.99, 1.0, 1.0, 1.0, 0.98, 1.0] | forecast corr 0.97, outcome corr 0.99
+JUDGED, recordings 19 Oct to 23 Dec | days 45 with trades 13 | trades 63 lost 43 | losing days 8 | mean +2.26 (-8.35 to +9.88) | coin toss -3.10, beaten by the rule 0.814 | best trade +252.1 | rank corr 0.0041
+same rule, database days only (record) | days 18 with trades 5 | trades 28 lost 17 | losing days 3 | mean +4.14 (-6.09 to +21.37) | coin toss -6.10, beaten by the rule 0.868 | best trade +252.1 | rank corr 0.0826

@@ -1,0 +1,221 @@
+fixed pools 27 s
+today's four                                               L 115/ 257 all    339,132,844 | live L 31/ 65   283,326 | f18  2,588,253 l18  12,813,991 | noBig   6,162,329 | cost 14,299,346 cl 140,162 | +0 -0 sw 0 | tests 0/6
+
+-- finer margins (all 15 pools on the menu)
+today|signal|with costs|margin 0                           L 161/ 369 all  2,228,880,638 | live L 64/146   792,396 | f18 11,500,427 l18  18,847,469 | noBig  69,657,083 | cost 16,221,745 cl 175,905 | +21 -15 sw 141 | tests 6/6
+today|signal|with costs|margin 5                           L 161/ 357 all  1,829,571,149 | live L 65/143   556,687 | f18  8,213,199 l18  21,761,569 | noBig  39,295,134 | cost 15,971,990 cl 138,077 | +19 -17 sw 92 | tests 5/6
+today|signal|with costs|margin 10                          L 146/ 322 all    474,741,281 | live L 58/132   572,904 | f18  3,016,172 l18  15,325,841 | noBig   8,873,593 | cost 12,978,690 cl 156,878 | +16 -17 sw 63 | tests 5/6
+today|signal|with costs|margin 15                          L 146/ 335 all  1,707,486,211 | live L 62/144   778,217 | f18  3,614,457 l18  46,144,197 | noBig  32,527,503 | cost 16,168,082 cl 188,257 | +18 -16 sw 47 | tests 6/6
+today|signal|with costs|margin 25                          L 139/ 321 all  2,297,582,198 | live L 53/123   931,376 | f18  3,636,934 l18  61,598,067 | noBig  42,965,180 | cost 17,300,626 cl 272,835 | +20 -7 sw 26 | tests 6/6
+today|signal|with costs|margin 35                          L 132/ 306 all  1,934,094,721 | live L 47/110   727,153 | f18  3,999,397 l18  47,145,990 | noBig  36,506,598 | cost 18,035,190 cl 242,446 | +23 -5 sw 21 | tests 6/6
+today|signal|with costs|margin 50                          L 120/ 267 all    295,929,888 | live L 34/ 75   314,568 | f18  2,654,901 l18  10,888,593 | noBig   5,534,940 | cost 14,040,531 cl 145,405 | +18 -10 sw 14 | tests 2/6
+today|signal|with costs|margin 75                          L 118/ 256 all    237,161,559 | live L 33/ 67   246,406 | f18  2,490,119 l18   9,310,377 | noBig   4,461,595 | cost 13,778,489 cl 128,582 | +12 -10 sw 7 | tests 0/6
+today|signal|with costs|margin 100                         L 110/ 248 all    279,816,426 | live L 31/ 65   283,326 | f18  2,136,669 l18  12,813,991 | noBig   5,270,325 | cost 14,156,630 cl 140,162 | +14 -9 sw 3 | tests 0/6
+today|signal|plain|margin 0                                L 247/ 534 all  1,364,992,524 | live L 95/205   609,574 | f18  8,041,292 l18  16,432,722 | noBig  49,211,378 | cost 11,171,844 cl  82,192 | +20 -16 sw 177 | tests 4/6
+today|signal|plain|margin 5                                L 241/ 523 all  2,953,302,411 | live L 98/210   883,032 | f18  8,173,678 l18  35,029,138 | noBig  70,452,088 | cost 13,792,056 cl 106,366 | +20 -15 sw 98 | tests 4/6
+today|signal|plain|margin 10                               L 241/ 511 all  1,112,383,598 | live L 94/201   753,084 | f18  4,066,165 l18  26,767,095 | noBig  27,178,509 | cost  8,745,941 cl  99,360 | +17 -18 sw 68 | tests 4/6
+today|signal|plain|margin 15                               L 200/ 445 all  2,496,173,362 | live L 84/185   698,016 | f18  4,943,951 l18  49,284,902 | noBig  45,669,004 | cost 14,353,093 cl 105,344 | +20 -14 sw 50 | tests 5/6
+today|signal|plain|margin 25                               L 200/ 444 all  2,255,509,799 | live L 81/173   736,249 | f18  4,868,323 l18  45,223,098 | noBig  44,817,761 | cost 14,571,110 cl 132,477 | +22 -9 sw 30 | tests 5/6
+today|signal|plain|margin 35                               L 171/ 379 all  1,937,938,162 | live L 62/135   661,074 | f18  5,057,009 l18  37,185,659 | noBig  41,589,344 | cost 16,044,269 cl 169,697 | +24 -6 sw 21 | tests 6/6
+today|signal|plain|margin 50                               L 142/ 322 all    954,218,154 | live L 50/113   716,418 | f18  3,219,829 l18  28,940,240 | noBig  17,876,233 | cost 15,925,697 cl 231,467 | +19 -6 sw 13 | tests 6/6
+today|signal|plain|margin 75                               L 136/ 301 all    437,016,907 | live L 43/ 96   538,974 | f18  1,805,383 l18  23,688,562 | noBig   8,253,815 | cost 13,869,405 cl 207,741 | +17 -9 sw 10 | tests 5/6
+today|signal|plain|margin 100                              L 142/ 310 all    275,832,084 | live L 38/ 84   389,315 | f18  1,539,995 l18  17,516,295 | noBig   5,330,469 | cost 11,691,720 cl 170,248 | +18 -10 sw 8 | tests 3/6
+today|exit|with costs|margin 0                             L 118/ 280 all  1,977,535,695 | live L 52/123   746,542 | f18  7,319,565 l18  26,016,703 | noBig  44,076,573 | cost 17,734,797 cl 218,416 | +19 -17 sw 85 | tests 6/6
+today|exit|with costs|margin 5                             L 137/ 307 all  1,240,827,973 | live L 54/121   509,955 | f18  4,242,045 l18  28,515,186 | noBig  27,410,722 | cost 15,838,224 cl 163,541 | +17 -18 sw 68 | tests 6/6
+today|exit|with costs|margin 10                            L 133/ 297 all    639,991,804 | live L 54/123   703,691 | f18  1,972,105 l18  31,333,478 | noBig  11,976,829 | cost 13,404,539 cl 213,762 | +17 -17 sw 53 | tests 5/6
+today|exit|with costs|margin 15                            L 134/ 313 all  1,973,376,722 | live L 54/131 1,023,767 | f18  2,423,585 l18  79,439,576 | noBig  38,131,243 | cost 15,782,702 cl 277,773 | +18 -15 sw 41 | tests 6/6
+today|exit|with costs|margin 25                            L 125/ 291 all  1,601,068,117 | live L 49/110   621,524 | f18  3,884,428 l18  40,202,712 | noBig  30,002,474 | cost 17,465,258 cl 201,500 | +21 -6 sw 21 | tests 6/6
+today|exit|with costs|margin 35                            L 121/ 281 all  1,155,680,467 | live L 42/ 97   518,652 | f18  3,808,336 l18  29,608,375 | noBig  21,814,437 | cost 17,048,717 cl 200,259 | +22 -6 sw 20 | tests 6/6
+today|exit|with costs|margin 50                            L 113/ 251 all    403,611,905 | live L 31/ 65   283,326 | f18  3,638,172 l18  10,842,999 | noBig   7,527,394 | cost 15,358,929 cl 140,162 | +19 -7 sw 12 | tests 3/6
+today|exit|with costs|margin 75                            L 109/ 247 all    326,223,548 | live L 31/ 65   283,326 | f18  2,490,119 l18  12,813,991 | noBig   6,124,717 | cost 14,777,885 cl 140,162 | +12 -8 sw 5 | tests 1/6
+today|exit|with costs|margin 100                           L 110/ 248 all    279,816,426 | live L 31/ 65   283,326 | f18  2,136,669 l18  12,813,991 | noBig   5,270,325 | cost 14,156,630 cl 140,162 | +14 -9 sw 3 | tests 0/6
+today|exit|plain|margin 0                                  L 177/ 393 all  1,702,492,321 | live L 66/156 1,141,125 | f18  3,443,412 l18  47,650,253 | noBig  57,161,960 | cost 14,004,800 cl 240,989 | +16 -19 sw 90 | tests 5/6
+today|exit|plain|margin 5                                  L 183/ 402 all  1,698,244,406 | live L 63/145 1,119,486 | f18  2,673,643 l18  61,521,689 | noBig  41,458,230 | cost 13,143,733 cl 261,670 | +14 -20 sw 64 | tests 5/6
+today|exit|plain|margin 10                                 L 198/ 428 all    785,718,091 | live L 72/165 1,244,686 | f18    966,434 l18  79,597,740 | noBig  18,662,515 | cost  9,587,223 cl 236,597 | +16 -17 sw 51 | tests 5/6
+today|exit|plain|margin 15                                 L 150/ 340 all  1,337,958,872 | live L 56/134   944,002 | f18  2,036,708 l18  63,754,568 | noBig  29,210,328 | cost 13,924,304 cl 249,810 | +14 -16 sw 40 | tests 5/6
+today|exit|plain|margin 25                                 L 154/ 355 all  1,913,649,369 | live L 54/128   797,606 | f18  4,118,350 l18  45,081,180 | noBig  40,910,478 | cost 16,176,417 cl 214,837 | +20 -7 sw 23 | tests 6/6
+today|exit|plain|margin 35                                 L 154/ 344 all  1,168,303,228 | live L 54/117   527,456 | f18  3,841,284 l18  29,519,975 | noBig  25,050,679 | cost 15,305,009 cl 157,624 | +21 -10 sw 20 | tests 6/6
+today|exit|plain|margin 50                                 L 133/ 303 all  1,162,922,893 | live L 49/111   689,729 | f18  3,638,172 l18  31,223,505 | noBig  21,687,170 | cost 16,979,235 cl 230,445 | +21 -6 sw 10 | tests 6/6
+today|exit|plain|margin 75                                 L 125/ 276 all    400,037,522 | live L 41/ 88   401,028 | f18  2,490,119 l18  15,705,561 | noBig   7,527,866 | cost 14,728,361 cl 168,579 | +13 -9 sw 8 | tests 6/6
+today|exit|plain|margin 100                                L 123/ 276 all    308,152,082 | live L 31/ 65   283,326 | f18  2,111,527 l18  14,255,489 | noBig   5,894,126 | cost 12,830,285 cl 140,162 | +17 -6 sw 5 | tests 1/6
+
+-- the rule signal|with costs|margin 25 with ONE pool taken off the menu
+without three_no_noise                                     L 138/ 317 all  2,072,864,867 | live L 53/123   931,376 | f18  3,636,934 l18  55,614,846 | noBig  38,695,778 | cost 17,118,717 cl 272,835 | +19 -8 sw 25 | tests 6/6
+without lead_c20_9s                                        L 138/ 320 all  2,492,154,564 | live L 53/123   931,376 | f18  3,946,841 l18  61,598,067 | noBig  46,912,796 | cost 17,571,466 cl 272,835 | +20 -9 sw 26 | tests 6/6
+without lead_c20_9y                                        L 139/ 321 all  2,297,582,198 | live L 53/123   931,376 | f18  3,636,934 l18  61,598,067 | noBig  42,965,180 | cost 17,300,626 cl 272,835 | +20 -7 sw 26 | tests 6/6
+without lead_pgb_c20_9y                                    L 139/ 321 all  2,297,582,198 | live L 53/123   931,376 | f18  3,636,934 l18  61,598,067 | noBig  42,965,180 | cost 17,300,626 cl 272,835 | +20 -7 sw 26 | tests 6/6
+without four+fade3x                                        L 156/ 356 all  1,585,356,616 | live L 53/123   931,376 | f18  3,636,934 l18  42,552,651 | noBig  29,595,414 | cost 15,472,364 cl 272,835 | +19 -8 sw 28 | tests 6/6
+without four+p02_clock                                     L 122/ 280 all    732,089,724 | live L 36/ 82   301,009 | f18  3,636,934 l18  19,626,826 | noBig  13,697,887 | cost 15,358,510 cl 133,009 | +19 -8 sw 27 | tests 5/6
+without four+t28_ts                                        L 138/ 320 all  2,483,786,652 | live L 53/123   931,376 | f18  3,932,837 l18  61,598,067 | noBig  46,025,230 | cost 17,777,895 cl 272,835 | +22 -7 sw 26 | tests 6/6
+without four+c20_9s                                        L 136/ 317 all  3,148,376,116 | live L 53/123   931,376 | f18  4,984,352 l18  61,598,067 | noBig  59,204,335 | cost 18,343,605 cl 272,835 | +23 -6 sw 24 | tests 6/6
+without four+fade_switch_r002                              L 118/ 269 all    841,927,833 | live L 47/103   556,518 | f18  2,905,287 l18  28,269,008 | noBig  15,570,387 | cost 15,945,082 cl 200,909 | +19 -10 sw 23 | tests 6/6
+without leader_only                                        L 138/ 320 all  1,554,660,636 | live L 53/122   869,581 | f18  2,634,010 l18  57,582,364 | noBig  29,343,481 | cost 15,299,590 cl 256,471 | +19 -11 sw 26 | tests 6/6
+without orb+pullback                                       L 143/ 327 all  2,277,765,268 | live L 57/129   922,985 | f18  3,636,934 l18  61,064,960 | noBig  42,596,887 | cost 17,586,669 cl 253,322 | +19 -7 sw 25 | tests 6/6
+without orb_only                                           L 142/ 326 all  1,896,894,584 | live L 53/123   931,376 | f18  3,003,876 l18  61,598,067 | noBig  35,959,158 | cost 16,663,941 cl 272,835 | +19 -8 sw 25 | tests 6/6
+without pullback_only                                      L 141/ 323 all  1,551,751,001 | live L 53/123   931,376 | f18  2,456,800 l18  61,598,067 | noBig  29,023,570 | cost 15,902,724 cl 272,835 | +19 -8 sw 26 | tests 6/6
+without noise_only                                         L 139/ 321 all  2,297,582,198 | live L 53/123   931,376 | f18  3,636,934 l18  61,598,067 | noBig  42,965,180 | cost 17,300,626 cl 272,835 | +20 -7 sw 25 | tests 6/6
+
+-- smaller menus
+only the four and its sub-pools / other Lead|m10           L  82/ 186 all    143,977,302 | live L 24/ 51   236,942 | f18  3,263,701 l18   4,295,373 | noBig   2,750,781 | cost 12,917,614 cl 151,624 | +13 -20 sw 52 | tests 1/6
+only the four and its sub-pools / other Lead|m25           L  91/ 215 all    533,361,145 | live L 26/ 58   285,195 | f18  4,310,474 l18  12,101,808 | noBig  10,136,589 | cost 16,090,052 cl 157,008 | +19 -7 sw 20 | tests 5/6
+only the four and its sub-pools / other Lead|m50           L 104/ 237 all    329,136,886 | live L 31/ 65   283,326 | f18  3,638,172 l18   8,828,490 | noBig   6,134,389 | cost 14,900,223 cl 140,162 | +18 -8 sw 8 | tests 1/6
+only the four and four+one book|m10                        L 241/ 500 all    821,993,802 | live L 90/185   266,745 | f18  3,958,876 l18  20,285,731 | noBig  15,685,983 | cost  8,739,292 cl  44,495 | +18 -15 sw 40 | tests 3/6
+only the four and four+one book|m25                        L 160/ 360 all  2,263,246,367 | live L 57/129   922,985 | f18  3,615,556 l18  61,064,960 | noBig  42,634,892 | cost 17,578,149 cl 253,322 | +14 -3 sw 12 | tests 6/6
+only the four and four+one book|m50                        L 128/ 284 all    398,384,150 | live L 34/ 75   314,568 | f18  2,751,728 l18  14,154,801 | noBig   7,495,795 | cost 14,439,740 cl 145,405 | +7 -6 sw 7 | tests 6/6
+no p02_clock, no fade_switch_r002|m10                      L  95/ 207 all    113,807,737 | live L 29/ 59   227,072 | f18  2,594,734 l18   4,259,951 | noBig   2,143,311 | cost 12,251,129 cl 127,248 | +15 -20 sw 56 | tests 0/6
+no p02_clock, no fade_switch_r002|m25                      L 101/ 229 all    339,573,542 | live L 30/ 63   226,669 | f18  2,905,287 l18  11,407,091 | noBig   6,282,329 | cost 14,533,532 cl 117,177 | +18 -11 sw 23 | tests 3/6
+no p02_clock, no fade_switch_r002|m50                      L 109/ 245 all    267,806,829 | live L 31/ 65   283,326 | f18  2,654,901 l18   9,857,570 | noBig   5,013,399 | cost 14,290,130 cl 140,162 | +16 -8 sw 10 | tests 0/6
+only four and four+p02_clock|m10                           L 227/ 484 all  1,134,128,209 | live L 82/164   512,129 | f18  2,659,256 l18  41,672,275 | noBig  21,213,687 | cost 11,237,765 cl  99,926 | +11 -11 sw 14 | tests 4/6
+only four and four+p02_clock|m25                           L 158/ 355 all  1,065,188,624 | live L 52/110   538,987 | f18  2,572,923 l18  40,435,738 | noBig  19,561,803 | cost 14,621,438 cl 180,282 | +12 -4 sw 3 | tests 6/6
+only four and four+p02_clock|m50                           L 136/ 304 all    459,262,597 | live L 34/ 70   273,316 | f18  2,588,253 l18  17,325,134 | noBig   8,379,973 | cost 14,024,299 cl 138,330 | +2 -1 sw 2 | tests 3/6
+only four, three, leader, orb+pullback, sing|m10           L  79/ 183 all    194,599,579 | live L 22/ 49   304,490 | f18  3,542,987 l18   5,350,408 | noBig   3,726,487 | cost 13,778,672 cl 183,573 | +16 -16 sw 51 | tests 2/6
+only four, three, leader, orb+pullback, sing|m25           L  90/ 214 all    578,712,289 | live L 26/ 58   285,195 | f18  4,676,664 l18  12,101,808 | noBig  10,926,644 | cost 16,310,194 cl 157,008 | +22 -7 sw 19 | tests 5/6
+only four, three, leader, orb+pullback, sing|m50           L 104/ 237 all    329,136,886 | live L 31/ 65   283,326 | f18  3,638,172 l18   8,828,490 | noBig   6,134,389 | cost 14,900,223 cl 140,162 | +18 -8 sw 8 | tests 1/6
+
+-- the main rule, day by day
+  2026-10-21 replay rule   -14.65% (4/6 lost)  four   -32.58% (10 tr)  pools: four x5; leader_only x1
+  2026-10-22 replay rule   -17.81% (4/5 lost)  four   -14.85% (5 tr)  pools: four x3; four+t28_ts x2
+  2026-10-23 replay rule   113.45% (2/8 lost)  four    97.57% (8 tr)  pools: four x8
+  2026-10-26 replay rule   155.10% (2/7 lost)  four   195.37% (10 tr)  pools: four x3; leader_only x4
+  2026-10-27 replay rule  1069.44% (1/12 lost)  four  1061.05% (12 tr)  pools: four x12
+  2026-10-28 replay rule    20.11% (4/7 lost)  four    20.05% (7 tr)  pools: four x3; three_no_noise x4
+  2026-10-29 replay rule    47.13% (1/6 lost)  four    47.12% (6 tr)  pools: four x6
+  2026-10-30 replay rule    -3.00% (5/10 lost)  four    -2.28% (4 tr)  pools: four x2; four+fade_switch_r002 x8
+  2026-11-02 replay rule     1.95% (3/5 lost)  four   -30.71% (8 tr)  pools: four x4; pullback_only x1
+  2026-11-03 replay rule   -12.97% (1/2 lost)  four   -21.62% (6 tr)  pools: four x2
+  2026-11-04 replay rule    -9.36% (5/6 lost)  four    -8.50% (7 tr)  pools: four x6
+  2026-11-05 replay rule     5.95% (2/4 lost)  four     5.95% (4 tr)  pools: four x4
+  2026-11-06 replay rule    74.73% (2/6 lost)  four    74.61% (6 tr)  pools: four x6
+  2026-11-09 replay rule   -37.64% (6/9 lost)  four   -24.81% (14 tr)  pools: four x4; orb+pullback x1; four+c20_9s x4
+  2026-11-11 replay rule   -12.26% (3/5 lost)  four    -3.36% (5 tr)  pools: four x4; lead_c20_9s x1
+  2026-11-12 replay rule     7.01% (2/6 lost)  four     6.98% (6 tr)  pools: four x6
+  2026-11-13 replay rule   -16.50% (6/11 lost)  four   -17.37% (6 tr)  pools: four x5; four+fade_switch_r002 x6
+  2026-11-16 replay rule   -34.75% (3/3 lost)  four   -34.72% (3 tr)  pools: four x3
+  2026-11-17 replay rule   347.23% (3/9 lost)  four   347.08% (9 tr)  pools: four x9
+  2026-11-18 replay rule    16.85% (4/9 lost)  four    16.83% (9 tr)  pools: four x9
+  2026-11-19 replay rule   111.90% (1/6 lost)  four   111.90% (6 tr)  pools: four x6
+  2026-11-20 replay rule    95.17% (1/5 lost)  four    95.17% (5 tr)  pools: four x5
+  2026-11-23 replay rule    55.66% (5/11 lost)  four    24.09% (12 tr)  pools: four x3; four+fade3x x8
+  2026-11-25 replay rule    18.38% (3/9 lost)  four    18.37% (9 tr)  pools: four x3; three_no_noise x6
+  2026-11-26 replay rule    34.93% (2/6 lost)  four    34.92% (6 tr)  pools: four x6
+  2026-11-27 replay rule    25.12% (11/25 lost)  four    11.87% (9 tr)  pools: four x6; four+fade_switch_r002 x19
+  2026-11-30 live   rule    11.38% (1/5 lost)  four    11.37% (5 tr)  pools: four x5
+  2026-12-01 live   rule   200.67% (27/58 lost)  four    53.47% (13 tr)  pools: four x1; four+p02_clock x57
+  2026-12-02 live   rule    12.16% (1/4 lost)  four    12.16% (4 tr)  pools: four x4
+  2026-12-03 live   rule   -15.81% (2/2 lost)  four   -15.81% (2 tr)  pools: four x2
+  2026-12-04 live   rule    67.34% (8/25 lost)  four    -3.72% (6 tr)  pools: four x3; four+fade_switch_r002 x22
+  2026-12-07 live   rule     3.07% (2/4 lost)  four     3.07% (4 tr)  pools: four x4
+  2026-12-08 live   rule    82.09% (3/7 lost)  four    80.52% (13 tr)  pools: four x6; orb+pullback x1
+  2026-12-09 live   rule    -9.22% (5/9 lost)  four    -9.22% (9 tr)  pools: four x9
+  2026-12-10 live   rule   -13.57% (2/3 lost)  four   -13.57% (3 tr)  pools: four x2; leader_only x1
+  2026-12-11 live   rule    20.58% (2/6 lost)  four    20.58% (6 tr)  pools: four x4; four+c20_9s x2
+  rule / four over 36 days: x6.78 ; without its best day (2026-12-01) x3.46 ; without best two x1.99 ; without best three x1.35 ; days above four 20, below 7, same 9
+  best 3 days for the rule: [('2026-12-01', 1.96), ('2026-12-04', 1.74), ('2026-11-02', 1.47)] worst 3: [('2026-11-11', 0.91), ('2026-10-26', 0.86), ('2026-11-09', 0.83)]
+  by pool in use (trades, lost, product of returns): {'four': (173, 72, 1695.16), 'leader_only': (6, 1, 3.5), 'four+t28_ts': (2, 2, 0.83), 'three_no_noise': (10, 5, 1.34), 'four+fade_switch_r002': (55, 22, 2.33), 'pullback_only': (1, 0, 1.2), 'orb+pullback': (2, 1, 0.93), 'four+c20_9s': (6, 3, 0.88), 'lead_c20_9s': (1, 1, 0.92), 'four+fade3x': (8, 5, 0.95), 'four+p02_clock': (57, 27, 1.8)}
+
+  worked day 2026-12-01: rule
+     09:26:39->09:30:44 ts_c20_9y         CE  101.20-> 169.15  +67.1%  pool in use: four
+     09:40:21->09:40:38 p02_clock         CE  137.45-> 130.60   -5.0%  pool in use: four+p02_clock
+     09:43:39->09:57:22 ts_c20_9y         PE  121.35-> 135.00  +11.2%  pool in use: four+p02_clock
+     10:00:27->10:00:46 p02_clock         CE  122.30-> 116.20   -5.0%  pool in use: four+p02_clock
+     10:01:58->10:15:52 spot_orb45        PE  123.40->  98.45  -20.2%  pool in use: four+p02_clock
+     10:16:12->10:16:58 p02_clock         CE  129.40-> 121.75   -5.9%  pool in use: four+p02_clock
+     10:23:08->10:32:32 ts_c20_9y         PE  105.35-> 109.80   +4.2%  pool in use: four+p02_clock
+     10:33:23->10:33:42 p02_clock         CE  111.35-> 119.40   +7.2%  pool in use: four+p02_clock
+     ... and 50 more trades, 23 lost, together x2.135; by book: {'p02_clock': 41, 'ts_c20_9y': 9}
+   the four that day:
+     09:26:39->09:30:44 ts_c20_9y         CE  101.20-> 169.15  +67.1%
+     09:43:39->09:57:22 ts_c20_9y         PE  121.35-> 135.00  +11.2%
+     10:01:58->10:15:52 spot_orb45        PE  123.40->  98.45  -20.2%
+     10:23:08->10:32:32 ts_c20_9y         PE  105.35-> 109.80   +4.2%
+     10:40:00->10:43:38 ts_c20_9y         CE   88.75->  79.30  -10.6%
+     11:00:11->11:12:28 ts_c20_9y         PE   94.45->  78.70  -16.7%
+     11:38:12->11:40:59 ts_c20_9y         CE   83.50->  71.10  -14.9%
+     12:32:30->12:47:30 ts_c20_9y         PE   94.25-> 137.55  +45.9%
+     12:51:19->12:54:26 ts_c20_9y         PE   76.25->  76.80   +0.7%
+     13:07:11->13:14:31 ts_c20_9y         CE   59.15->  58.70   -0.8%
+     13:38:00->13:53:00 ts_c20_9y         PE   68.00->  88.45  +30.1%
+     14:12:26->14:13:35 ts_c20_9y         CE   45.20->  46.65   +3.2%
+     14:21:13->14:22:30 ts_c20_9y         PE   41.65->  33.30  -20.0%
+
+  worked day 2026-12-11: rule
+     10:02:21->10:14:53 ts_c20_9y         CE  182.25-> 170.85   -6.3%  pool in use: four
+     10:58:26->11:28:26 apex_edge         PE  172.70-> 185.25   +7.3%  pool in use: four
+     12:20:20->12:36:54 spot_orb45        CE  165.30-> 191.50  +15.8%  pool in use: four
+     12:58:00->13:50:27 noise_brk         CE  161.00-> 137.55  -14.6%  pool in use: four
+     14:03:01->14:10:08 noise_brk         CE  158.90-> 180.65  +13.7%  pool in use: four+c20_9s
+     14:30:37->15:00:00 apex_edge         CE  153.85-> 163.95   +6.6%  pool in use: four+c20_9s
+   the four that day:
+     10:02:21->10:14:53 ts_c20_9y         CE  182.25-> 170.85   -6.3%
+     10:58:26->11:28:26 apex_edge         PE  172.70-> 185.25   +7.3%
+     12:20:20->12:36:54 spot_orb45        CE  165.30-> 191.50  +15.8%
+     12:58:00->13:50:27 noise_brk         CE  161.00-> 137.55  -14.6%
+     14:03:01->14:10:08 noise_brk         CE  158.90-> 180.65  +13.7%
+     14:30:37->15:00:00 apex_edge         CE  153.85-> 163.95   +6.6%
+
+  worked day 2026-12-04: rule
+     10:03:13->10:05:11 spot_orb45        PE  190.95-> 232.65  +21.8%  pool in use: four
+     10:10:01->10:11:53 spot_orb45        CE  197.05-> 172.70  -12.4%  pool in use: four
+     10:24:05->10:26:20 ts_c20_9y         CE  182.55-> 158.95  -12.9%  pool in use: four
+     11:04:32->11:06:44 fade_switch_r002  CE  166.70-> 179.35   +7.6%  pool in use: four+fade_switch_r002
+     11:08:26->11:09:08 fade_switch_r002  PE  175.70-> 166.90   -5.0%  pool in use: four+fade_switch_r002
+     11:21:12->11:21:15 fade_switch_r002  CE  187.95-> 192.40   +2.4%  pool in use: four+fade_switch_r002
+     11:31:27->11:32:16 fade_switch_r002  PE  188.80-> 197.00   +4.3%  pool in use: four+fade_switch_r002
+     11:36:52->11:39:28 fade_switch_r002  CE  177.80-> 175.95   -1.0%  pool in use: four+fade_switch_r002
+     11:45:33->11:46:29 fade_switch_r002  PE  188.55-> 196.30   +4.1%  pool in use: four+fade_switch_r002
+     12:05:14->12:11:39 ts_c20_9y         PE  178.25-> 187.40   +5.1%  pool in use: four+fade_switch_r002
+     12:16:26->12:18:02 fade_switch_r002  PE  173.35-> 184.65   +6.5%  pool in use: four+fade_switch_r002
+     12:23:30->12:23:58 fade_switch_r002  PE  182.20-> 176.75   -3.0%  pool in use: four+fade_switch_r002
+     12:27:43->12:30:44 fade_switch_r002  PE  187.70-> 183.60   -2.2%  pool in use: four+fade_switch_r002
+     12:33:47->12:34:17 fade_switch_r002  CE  161.70-> 170.15   +5.2%  pool in use: four+fade_switch_r002
+     12:36:34->12:38:58 fade_switch_r002  PE  171.25-> 178.55   +4.3%  pool in use: four+fade_switch_r002
+     12:48:14->12:50:20 fade_switch_r002  CE  186.15-> 195.30   +4.9%  pool in use: four+fade_switch_r002
+     13:09:33->13:11:21 fade_switch_r002  PE  171.00-> 162.25   -5.1%  pool in use: four+fade_switch_r002
+     13:22:24->13:25:25 fade_switch_r002  CE  175.05-> 177.85   +1.6%  pool in use: four+fade_switch_r002
+     13:31:17->13:42:02 apex_edge         CE  170.95-> 207.60  +21.4%  pool in use: four+fade_switch_r002
+     14:00:27->14:03:27 fade_switch_r002  CE  158.85-> 161.80   +1.9%  pool in use: four+fade_switch_r002
+     14:16:00->14:18:27 fade_switch_r002  CE  153.60-> 146.95   -4.3%  pool in use: four+fade_switch_r002
+     14:20:32->14:22:09 fade_switch_r002  PE  151.50-> 161.35   +6.5%  pool in use: four+fade_switch_r002
+     14:23:55->14:26:56 fade_switch_r002  CE  163.80-> 165.65   +1.1%  pool in use: four+fade_switch_r002
+     14:32:58->14:33:41 fade_switch_r002  PE  169.00-> 178.50   +5.6%  pool in use: four+fade_switch_r002
+     14:37:10->14:40:11 fade_switch_r002  PE  153.25-> 154.50   +0.8%  pool in use: four+fade_switch_r002
+   the four that day:
+     10:03:13->10:05:11 spot_orb45        PE  190.95-> 232.65  +21.8%
+     10:10:01->10:11:53 spot_orb45        CE  197.05-> 172.70  -12.4%
+     10:24:05->10:26:20 ts_c20_9y         CE  182.55-> 158.95  -12.9%
+     12:05:14->12:11:39 ts_c20_9y         PE  178.25-> 187.40   +5.1%
+     13:23:35->13:38:36 ts_c20_9y         CE  172.90-> 176.70   +2.2%
+     14:37:41->14:52:56 ts_c20_9y         PE  156.10-> 150.45   -3.6%
+
+  worked day 2026-12-08: rule
+     09:32:05->09:49:15 apex_edge         CE  126.35-> 153.30  +21.3%  pool in use: four
+     09:54:39->09:58:03 ts_c20_9y         PE   73.45->  62.00  -15.6%  pool in use: four
+     10:09:01->10:26:02 spot_orb45        CE  117.60-> 226.55  +92.6%  pool in use: four
+     10:39:43->10:41:54 apex_edge         PE  122.65-> 147.95  +20.6%  pool in use: four
+     10:49:19->10:56:30 ts_c20_9y         CE   87.90->  90.60   +3.1%  pool in use: four
+     11:28:22->11:37:12 ts_c20_9y         CE   82.15->  69.40  -15.5%  pool in use: four
+     13:37:36->13:42:42 apex_edge         PE   68.40->  60.10  -12.1%  pool in use: orb+pullback
+   the four that day:
+     09:32:05->09:49:15 apex_edge         CE  126.35-> 153.30  +21.3%
+     09:54:39->09:58:03 ts_c20_9y         PE   73.45->  62.00  -15.6%
+     10:09:01->10:26:02 spot_orb45        CE  117.60-> 226.55  +92.6%
+     10:39:43->10:41:54 apex_edge         PE  122.65-> 147.95  +20.6%
+     10:49:19->10:56:30 ts_c20_9y         CE   87.90->  90.60   +3.1%
+     11:28:22->11:37:12 ts_c20_9y         CE   82.15->  69.40  -15.5%
+     11:52:55->12:03:21 ts_c20_9y         PE   77.50-> 126.60  +63.4%
+     12:04:22->12:05:46 ts_c20_9y         PE   90.75->  76.40  -15.8%
+     13:13:25->13:13:44 ts_c20_9y         CE   83.70->  86.05   +2.8%
+     13:28:31->13:29:04 ts_c20_9y         CE   57.75->  48.55  -15.9%
+     13:37:36->13:42:42 apex_edge         PE   68.40->  60.10  -12.1%
+     14:04:51->14:05:29 ts_c20_9y         PE   40.15->  34.20  -14.8%
+     14:29:15->14:30:05 ts_c20_9y         CE   26.40->  25.85   -2.1%
+
+  worked day 2026-12-10: rule
+     09:39:15->09:46:54 apex_edge         CE  200.40-> 180.20  -10.1%  pool in use: four
+     10:43:23->10:54:21 spot_orb45        PE  204.60-> 183.85  -10.1%  pool in use: four
+     13:25:30->13:36:23 ts_c20_9y         PE  173.60-> 185.70   +7.0%  pool in use: leader_only
+   the four that day:
+     09:39:15->09:46:54 apex_edge         CE  200.40-> 180.20  -10.1%
+     10:43:23->10:54:21 spot_orb45        PE  204.60-> 183.85  -10.1%
+     13:25:30->13:36:23 ts_c20_9y         PE  173.60-> 185.70   +7.0%
+done 65 s

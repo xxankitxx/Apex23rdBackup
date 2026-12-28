@@ -1,0 +1,160 @@
+J1    20 spot_ft_p 30: lost 386/749->169/327  avg -0.57->-0.45  day +12.98 (+5.8,+19.6) odd +13.50 even +12.46 nobest +11.29 days+21/-8 chg 422: losers 217 winners 205 pts +279 | random drop +11.69, beaten 58% | control/trade -0.08
+J1    20 spot_ft_p 16: lost 162/336->60/146  avg +0.21->+1.78  day +18.31 (+7.9,+29.6) odd +21.37 even +15.25 nobest +14.23 days+9/-4 chg 190: losers 102 winners 88 pts +190 | random drop -4.59, beaten 100% | control/trade -0.47
+J1    20 spot_ft_p 2y: lost 6569/13153->3405/6699  avg -0.34->-0.55  day +1.86 (-1.8,+5.2) odd +2.22 even +1.50 nobest +1.60 days+291/-172 chg 6454: losers 3164 winners 3290 pts +812 | random drop +4.03, beaten 6% | control/trade -0.67
+J1    30 spot_ft_p 30: lost 386/749->280/549  avg -0.57->-0.40  day +9.17 (+4.2,+14.4) odd +12.67 even +5.67 nobest +7.71 days+22/-7 chg 200: losers 106 winners 94 pts +206 | random drop +6.02, beaten 81% | control/trade -1.63
+J1    30 spot_ft_p 16: lost 162/336->104/234  avg +0.21->+0.97  day +9.38 (-3.2,+21.1) odd +7.69 even +11.07 nobest +5.89 days+11/-2 chg 102: losers 58 winners 44 pts +157 | random drop -2.40, beaten 88% | control/trade +1.92
+J1    30 spot_ft_p 2y: lost 6569/13153->4963/9756  avg -0.34->-0.56  day -2.30 (-5.6,+0.6) odd -1.65 even -2.95 nobest -2.55 days+233/-183 chg 3397: losers 1606 winners 1791 pts -946 | random drop +2.15, beaten 0% | control/trade -0.94
+J1    40 spot_ft_p 30: lost 386/749->336/663  avg -0.57->-0.37  day +4.41 (+1.7,+7.2) odd +6.48 even +2.34 nobest +3.65 days+20/-5 chg 86: losers 50 winners 36 pts +179 | random drop +2.36, beaten 77% | control/trade -0.89
+J1    40 spot_ft_p 16: lost 162/336->133/283  avg +0.21->+0.45  day +2.02 (-6.7,+9.6) odd +7.31 even -3.26 nobest +0.33 days+9/-4 chg 53: losers 29 winners 24 pts +57 | random drop -1.33, beaten 72% | control/trade +0.45
+J1    40 spot_ft_p 2y: lost 6569/13153->5720/11324  avg -0.34->-0.48  day -2.68 (-5.5,-0.1) odd -1.63 even -3.72 nobest -2.91 days+175/-151 chg 1829: losers 849 winners 980 pts -958 | random drop +1.09, beaten 0% | control/trade -1.55
+J2    10 orb_right 30: lost 17/32->16/29  avg -0.32->-0.29  day +0.05 (-0.6,+0.8) odd -0.30 even +0.40 nobest -0.33 days+1/-2 chg 3: losers 1 winners 2 pts +2 | random drop +0.13, beaten 42% | control/trade -1.16
+J2    10 orb_right 16: lost 6/19->6/19  avg +5.83->+5.83  day +0.00 (+0.0,+0.0) odd +0.00 even +0.00 nobest +0.00 days+0/-0 chg 0: losers 0 winners 0 pts +0 | control/trade +0.02
+J2    10 orb_right 2y: lost 326/569->290/497  avg +0.31->+0.03  day -0.31 (-0.7,+0.1) odd +0.02 even -0.64 nobest -0.34 days+35/-35 chg 72: losers 36 winners 36 pts -159 | random drop -0.04, beaten 12% | control/trade +0.68
+J2    15 orb_right 30: lost 17/32->11/23  avg -0.32->+1.80  day +1.72 (+0.3,+3.3) odd +0.02 even +3.42 nobest +1.37 days+6/-3 chg 9: losers 6 winners 3 pts +52 | random drop +0.16, beaten 94% | control/trade -1.55
+J2    15 orb_right 16: lost 6/19->5/17  avg +5.83->+6.22  day -0.32 (-2.2,+1.3) odd -1.93 even +1.30 nobest -1.03 days+1/-1 chg 2: losers 1 winners 1 pts -5 | random drop -0.68, beaten 52% | control/trade -2.81
+J2    15 orb_right 2y: lost 326/569->235/407  avg +0.31->-0.02  day -0.36 (-1.0,+0.3) odd -0.12 even -0.61 nobest -0.41 days+85/-69 chg 162: losers 91 winners 71 pts -181 | random drop -0.06, beaten 16% | control/trade +0.44
+J2    20 orb_right 30: lost 17/32->9/19  avg -0.32->+1.90  day +1.50 (-0.4,+3.4) odd +0.02 even +2.98 nobest +1.14 days+8/-5 chg 13: losers 8 winners 5 pts +46 | random drop +0.16, beaten 86% | control/trade -1.84
+J2    20 orb_right 16: lost 6/19->3/13  avg +5.83->+8.14  day -0.17 (-3.4,+3.0) odd -0.60 even +0.27 nobest -1.16 days+3/-3 chg 6: losers 3 winners 3 pts -5 | random drop -2.23, beaten 88% | control/trade -0.62
+J2    20 orb_right 2y: lost 326/569->174/307  avg +0.31->+0.50  day -0.01 (-0.8,+0.7) odd +0.64 even -0.67 nobest -0.06 days+137/-106 chg 262: losers 152 winners 110 pts -19 | random drop -0.15, beaten 63% | control/trade +0.30
+J3   1.5 spot_ft_p 30: lost 386/749->175/354  avg -0.57->-0.20  day +16.01 (+6.7,+26.3) odd +20.34 even +11.67 nobest +12.17 days+20/-8 chg 395: losers 211 winners 184 pts +356 | random drop +11.27, beaten 83% | control/trade -1.73
+J3   1.5 spot_ft_p 16: lost 162/336->80/171  avg +0.21->+0.53  day -3.74 (-23.0,+11.1) odd +12.34 even -19.82 nobest -6.49 days+8/-5 chg 165: losers 82 winners 83 pts +21 | random drop -4.98, beaten 59% | control/trade -3.00
+J3   1.5 spot_ft_p 2y: lost 6569/13153->3673/7054  avg -0.34->-0.80  day -4.20 (-8.3,-0.6) odd -4.24 even -4.16 nobest -4.44 days+274/-190 chg 6099: losers 2896 winners 3203 pts -1185 | random drop +3.89, beaten 0% | control/trade -0.99
+J3   1.5 orb_right 30: lost 17/32->13/24  avg -0.32->-0.52  day -0.06 (-2.0,+1.6) odd -1.68 even +1.56 nobest -0.47 days+4/-4 chg 8: losers 4 winners 4 pts -2 | random drop +0.12, beaten 41% | control/trade -0.48
+J3   1.5 orb_right 16: lost 6/19->5/14  avg +5.83->+5.83  day -1.97 (-4.2,+0.2) odd -2.32 even -1.63 nobest -2.80 days+1/-4 chg 5: losers 1 winners 4 pts -29 | random drop -1.82, beaten 46% | control/trade +0.32
+J3   1.5 orb_right 2y: lost 326/569->192/317  avg +0.31->-0.57  day -0.73 (-1.5,+0.0) odd -0.25 even -1.21 nobest -0.78 days+119/-108 chg 252: losers 134 winners 118 pts -355 | random drop -0.14, beaten 4% | control/trade -0.51
+J3     3 spot_ft_p 30: lost 386/749->259/495  avg -0.57->-0.78  day +3.81 (-2.9,+10.4) odd +9.15 even -1.54 nobest +1.86 days+14/-10 chg 254: losers 127 winners 127 pts +42 | random drop +7.21, beaten 20% | control/trade -3.78
+J3     3 spot_ft_p 16: lost 162/336->126/253  avg +0.21->-0.16  day -12.47 (-34.7,+2.4) odd +2.25 even -27.20 nobest -14.06 days+6/-5 chg 83: losers 36 winners 47 pts -112 | random drop -0.97, beaten 5% | control/trade -11.83
+J3     3 spot_ft_p 2y: lost 6569/13153->4861/9342  avg -0.34->-0.81  day -7.50 (-11.1,-4.4) odd -7.49 even -7.52 nobest -7.76 days+215/-196 chg 3811: losers 1708 winners 2103 pts -3062 | random drop +2.43, beaten 0% | control/trade -1.25
+J3     3 orb_right 30: lost 17/32->16/29  avg -0.32->-0.48  day -0.07 (-0.9,+0.9) odd -0.43 even +0.29 nobest -0.49 days+1/-2 chg 3: losers 1 winners 2 pts -4 | random drop +0.09, beaten 43% | control/trade +6.74
+J3     3 orb_right 16: lost 6/19->6/17  avg +5.83->+5.50  day -1.16 (-2.5,+0.0) odd -2.32 even +0.00 nobest -1.24 days+0/-2 chg 2: losers 0 winners 2 pts -17 | random drop -0.79, beaten 42% | control/trade +2.96
+J3     3 orb_right 2y: lost 326/569->268/438  avg +0.31->-0.95  day -1.24 (-1.9,-0.6) odd -0.80 even -1.69 nobest -1.29 days+54/-69 chg 131: losers 58 winners 73 pts -592 | random drop -0.08, beaten 0% | control/trade -1.56
+J3     5 spot_ft_p 30: lost 386/749->309/596  avg -0.57->-0.67  day +1.64 (-3.2,+6.6) odd +6.83 even -3.54 nobest +0.26 days+10/-7 chg 153: losers 77 winners 76 pts +26 | random drop +4.63, beaten 20% | control/trade -12.39
+J3     5 spot_ft_p 16: lost 162/336->143/295  avg +0.21->+0.11  day -4.48 (-11.4,+1.0) odd +1.81 even -10.77 nobest -5.65 days+5/-6 chg 41: losers 19 winners 22 pts -37 | random drop -1.40, beaten 33% | control/trade -11.57
+J3     5 spot_ft_p 2y: lost 6569/13153->5613/10942  avg -0.34->-0.65  day -7.25 (-10.5,-4.4) odd -8.17 even -6.33 nobest -7.49 days+141/-146 chg 2211: losers 956 winners 1255 pts -2651 | random drop +1.44, beaten 0% | control/trade -1.76
+J3     5 orb_right 30: lost 17/32->17/30  avg -0.32->-0.86  day -0.47 (-1.1,+0.0) odd -0.43 even -0.51 nobest -0.49 days+0/-2 chg 2: losers 0 winners 2 pts -16 | random drop +0.02, beaten 18% | control/trade +12.18
+J3     5 orb_right 16: lost 6/19->6/18  avg +5.83->+5.74  day -0.47 (-1.4,+0.0) odd -0.94 even +0.00 nobest -0.50 days+0/-1 chg 1: losers 0 winners 1 pts -8 | random drop -0.36, beaten 48% | control/trade +2.33
+J3     5 orb_right 2y: lost 326/569->304/511  avg +0.31->-0.48  day -0.89 (-1.3,-0.4) odd -0.65 even -1.12 nobest -0.93 days+21/-35 chg 58: losers 22 winners 36 pts -421 | random drop -0.03, beaten 0% | control/trade -3.50
+J4     5 spot_ft_p 30: lost 386/749->441/749  avg -0.57->-0.43  day +3.29 (-2.3,+8.6) odd +5.43 even +1.16 nobest +2.03 days+18/-11 chg 197: losers 0 winners 55 pts +104 | control/trade +0.63
+J4     5 spot_ft_p 16: lost 162/336->198/336  avg +0.21->-0.15  day -13.22 (-37.4,+3.6) odd -3.35 even -23.09 nobest -16.35 days+7/-6 chg 106: losers 0 winners 36 pts -121 | control/trade +0.21
+J4     5 spot_ft_p 2y: lost 6569/13153->7697/13153  avg -0.34->-0.35  day +0.34 (-1.8,+2.5) odd -0.87 even +1.56 nobest +0.07 days+272/-197 chg 3776: losers 101 winners 1229 pts -84 | control/trade +0.01
+J4     5 orb_right 30: lost 17/32->23/32  avg -0.32->-1.67  day -1.43 (-3.6,+0.5) odd -2.59 even -0.27 nobest -1.84 days+5/-6 chg 12: losers 0 winners 6 pts -43 | control/trade -0.39
+J4     5 orb_right 16: lost 6/19->8/19  avg +5.83->+4.12  day -1.81 (-6.2,+1.7) odd -3.64 even +0.03 nobest -2.51 days+3/-2 chg 5: losers 0 winners 2 pts -33 | control/trade +0.16
+J4     5 orb_right 2y: lost 326/569->365/569  avg +0.31->-0.01  day -0.39 (-1.0,+0.2) odd +0.15 even -0.94 nobest -0.43 days+86/-50 chg 146: losers 6 winners 45 pts -183 | control/trade -0.45
+J4    10 spot_ft_p 30: lost 386/749->406/749  avg -0.57->-0.43  day +3.10 (+0.4,+5.8) odd +2.81 even +3.39 nobest +2.39 days+17/-9 chg 103: losers 0 winners 20 pts +104 | control/trade +0.46
+J4    10 spot_ft_p 16: lost 162/336->176/336  avg +0.21->+0.23  day +1.89 (-4.3,+8.2) odd -4.26 even +8.04 nobest -0.14 days+7/-6 chg 63: losers 0 winners 14 pts +5 | control/trade -0.25
+J4    10 spot_ft_p 2y: lost 6569/13153->6953/13153  avg -0.34->-0.32  day +1.17 (-0.1,+2.6) odd +0.87 even +1.47 nobest +0.98 days+269/-171 chg 1706: losers 10 winners 394 pts +297 | control/trade +0.01
+J4    10 orb_right 30: lost 17/32->23/32  avg -0.32->-2.44  day -2.25 (-4.4,-0.3) odd -3.10 even -1.40 nobest -2.63 days+4/-6 chg 11: losers 0 winners 6 pts -68 | control/trade -0.52
+J4    10 orb_right 16: lost 6/19->8/19  avg +5.83->+3.32  day -2.72 (-7.6,+1.0) odd -4.55 even -0.90 nobest -3.34 days+3/-2 chg 5: losers 0 winners 2 pts -48 | control/trade +0.24
+J4    10 orb_right 2y: lost 326/569->342/569  avg +0.31->+0.29  day -0.01 (-0.3,+0.3) odd +0.12 even -0.15 nobest -0.04 days+51/-18 chg 71: losers 1 winners 17 pts -12 | control/trade -0.17
+J4    15 spot_ft_p 30: lost 386/749->395/749  avg -0.57->-0.49  day +1.83 (-0.3,+4.3) odd +1.41 even +2.26 nobest +0.87 days+15/-8 chg 58: losers 0 winners 9 pts +57 | control/trade +0.19
+J4    15 spot_ft_p 16: lost 162/336->169/336  avg +0.21->+0.16  day -0.38 (-5.7,+4.3) odd -3.48 even +2.72 nobest -1.70 days+8/-4 chg 38: losers 0 winners 7 pts -16 | control/trade -0.89
+J4    15 spot_ft_p 2y: lost 6569/13153->6756/13153  avg -0.34->-0.34  day +0.24 (-0.6,+1.0) odd +0.26 even +0.22 nobest +0.15 days+225/-120 chg 961: losers 0 winners 187 pts -45 | control/trade -0.00
+J4    15 orb_right 30: lost 17/32->20/32  avg -0.32->-1.85  day -1.64 (-3.7,+0.1) odd -1.50 even -1.79 nobest -1.82 days+2/-3 chg 5: losers 0 winners 3 pts -49 | control/trade -0.12
+J4    15 orb_right 16: lost 6/19->7/19  avg +5.83->+5.19  day -0.76 (-3.2,+0.8) odd +0.00 even -1.53 nobest -1.16 days+2/-1 chg 3: losers 0 winners 1 pts -12 | control/trade +0.12
+J4    15 orb_right 2y: lost 326/569->334/569  avg +0.31->+0.28  day -0.02 (-0.2,+0.2) odd +0.07 even -0.11 nobest -0.04 days+35/-10 chg 46: losers 0 winners 8 pts -14 | control/trade -0.07
+J5     5 spot_ft_p 30: lost 386/749->371/690  avg -0.57->-1.12  day -3.81 (-13.1,+5.3) odd +1.70 even -9.33 nobest -5.24 days+13/-15 chg 426: losers 25 winners 64 pts -892
+J5     5 spot_ft_p 16: lost 162/336->149/299  avg +0.21->-0.21  day -14.11 (-44.2,+5.3) odd +0.54 even -28.75 nobest -17.77 days+6/-7 chg 177: losers 6 winners 22 pts -361
+J5     5 orb_right 30: lost 17/32->14/29  avg -0.32->+1.05  day +1.39 (-0.9,+3.6) odd +2.49 even +0.29 nobest +0.54 days+10/-6 chg 18: losers 12 winners 6 pts +40
+J5     5 orb_right 16: lost 6/19->9/17  avg +5.83->+1.61  day -5.39 (-9.6,-1.3) odd -5.33 even -5.46 nobest -6.43 days+1/-7 chg 9: losers 2 winners 7 pts -83
+J5     8 spot_ft_p 30: lost 386/749->381/708  avg -0.57->-1.08  day -4.83 (-15.2,+3.1) odd +1.03 even -10.69 nobest -6.31 days+12/-11 chg 260: losers 17 winners 51 pts -763
+J5     8 spot_ft_p 16: lost 162/336->150/307  avg +0.21->-0.06  day -12.04 (-39.4,+5.5) odd +4.92 even -29.00 nobest -14.55 days+7/-5 chg 103: losers 5 winners 18 pts -309
+J5     8 orb_right 30: lost 17/32->17/31  avg -0.32->-0.38  day -0.02 (-0.4,+0.3) odd -0.09 even +0.05 nobest -0.10 days+3/-2 chg 6: losers 4 winners 2 pts -2
+J5     8 orb_right 16: lost 6/19->9/17  avg +5.83->+1.83  day -5.15 (-9.4,-1.2) odd -5.33 even -4.98 nobest -6.18 days+1/-6 chg 8: losers 2 winners 6 pts -80
+J5    12 spot_ft_p 30: lost 386/749->382/720  avg -0.57->-0.92  day -4.94 (-12.2,+0.6) odd -0.31 even -9.56 nobest -5.81 days+7/-8 chg 146: losers 12 winners 35 pts -529
+J5    12 spot_ft_p 16: lost 162/336->158/320  avg +0.21->-0.12  day -13.05 (-42.2,+3.6) odd +2.32 even -28.42 nobest -15.67 days+5/-4 chg 49: losers 4 winners 13 pts -210
+J5    12 orb_right 30: lost 17/32->17/31  avg -0.32->-0.33  day +0.02 (-0.3,+0.3) odd +0.00 even +0.05 nobest -0.06 days+2/-1 chg 4: losers 3 winners 1 pts -0
+J5    12 orb_right 16: lost 6/19->8/19  avg +5.83->+4.07  day -2.19 (-4.4,-0.0) odd -2.19 even -2.19 nobest -2.33 days+0/-3 chg 4: losers 1 winners 3 pts -33
+J6   150 orb_right 30: lost 17/32->15/32  avg -0.32->+0.81  day +1.20 (-0.1,+2.6) odd -0.02 even +2.43 nobest +0.58 days+6/-5 chg 11: losers 10 winners 1 pts +36 | control/trade +0.11
+J6   150 orb_right 16: lost 6/19->7/19  avg +5.83->+5.33  day -0.71 (-1.8,-0.1) odd -0.20 even -1.23 nobest -0.76 days+0/-4 chg 5: losers 2 winners 3 pts -10 | control/trade +0.33
+J6   150 orb_right 2y: lost 326/569->321/569  avg +0.31->+0.28  day -0.04 (-0.6,+0.5) odd +0.15 even -0.24 nobest -0.17 days+107/-151 chg 300: losers 168 winners 132 pts -15 | control/trade +0.24
+J6   180 orb_right 30: lost 17/32->15/32  avg -0.32->+0.82  day +1.22 (-0.4,+3.4) odd -0.30 even +2.75 nobest +0.29 days+5/-14 chg 20: losers 13 winners 7 pts +36 | control/trade +0.19
+J6   180 orb_right 16: lost 6/19->8/19  avg +5.83->+3.97  day -2.31 (-4.7,-0.3) odd -2.87 even -1.75 nobest -2.48 days+1/-7 chg 11: losers 4 winners 7 pts -35 | control/trade +0.30
+J6   180 orb_right 2y: lost 326/569->317/569  avg +0.31->+0.01  day -0.35 (-1.0,+0.3) odd -0.48 even -0.23 nobest -0.47 days+133/-215 chg 422: losers 236 winners 186 pts -168 | control/trade +0.39
+J6   210 orb_right 30: lost 17/32->14/32  avg -0.32->+2.10  day +2.55 (+0.5,+4.9) odd +1.23 even +3.86 nobest +1.66 days+11/-14 chg 28: losers 16 winners 12 pts +77 | control/trade +0.35
+J6   210 orb_right 16: lost 6/19->8/19  avg +5.83->+3.38  day -2.97 (-5.3,-1.0) odd -3.66 even -2.29 nobest -3.17 days+0/-10 chg 13: losers 5 winners 8 pts -47 | control/trade +0.26
+J6   210 orb_right 2y: lost 326/569->312/569  avg +0.31->+0.18  day -0.15 (-0.9,+0.6) odd -0.22 even -0.07 nobest -0.25 days+167/-234 chg 498: losers 277 winners 221 pts -70 | control/trade +0.41
+J7 30min spot_ft_p 30: lost 386/749->322/616  avg -0.57->-0.69  day +1.67 (-2.7,+6.3) odd +2.22 even +1.11 nobest +0.37 days+12/-11 chg 133: losers 64 winners 69 pts -1 | random drop +3.47, beaten 29%
+J7 30min spot_ft_p 16: lost 162/336->132/275  avg +0.21->+0.14  day -1.65 (-6.8,+2.5) odd +5.15 even -8.46 nobest -2.76 days+7/-4 chg 61: losers 30 winners 31 pts -32 | random drop -1.33, beaten 56%
+J7 30min spot_ft_p 2y: lost 6569/13153->5610/11283  avg -0.34->-0.31  day +1.58 (-0.1,+3.4) odd +0.85 even +2.32 nobest +1.05 days+250/-162 chg 1870: losers 959 winners 911 pts +947 | random drop +1.29, beaten 58%
+J7 60min spot_ft_p 30: lost 386/749->273/524  avg -0.57->-0.67  day +3.44 (-1.9,+8.1) odd +5.57 even +1.32 nobest +2.15 days+14/-10 chg 225: losers 113 winners 112 pts +76 | random drop +6.18, beaten 29%
+J7 60min spot_ft_p 16: lost 162/336->119/250  avg +0.21->+0.21  day -0.03 (-4.6,+4.4) odd +3.73 even -3.79 nobest -1.56 days+6/-6 chg 86: losers 43 winners 43 pts -18 | random drop -1.94, beaten 66%
+J7 60min spot_ft_p 2y: lost 6569/13153->4908/9864  avg -0.34->-0.32  day +3.54 (+1.1,+6.2) odd +3.14 even +3.94 nobest +2.58 days+283/-153 chg 3289: losers 1661 winners 1628 pts +1369 | random drop +2.14, beaten 86%
+J7   day spot_ft_p 30: lost 386/749->190/373  avg -0.57->-0.46  day +10.25 (+3.8,+17.3) odd +10.67 even +9.84 nobest +8.47 days+15/-9 chg 376: losers 196 winners 180 pts +255 | random drop +10.83, beaten 48%
+J7   day spot_ft_p 16: lost 162/336->79/169  avg +0.21->+0.28  day -4.85 (-24.5,+10.3) odd +10.44 even -20.15 nobest -9.55 days+6/-6 chg 167: losers 83 winners 84 pts -23 | random drop -3.92, beaten 52%
+J7   day spot_ft_p 2y: lost 6569/13153->3547/7087  avg -0.34->-0.40  day +3.21 (+0.0,+6.3) odd +1.21 even +5.22 nobest +2.25 days+286/-164 chg 6066: losers 3022 winners 3044 pts +1628 | random drop +4.06, beaten 26%
+J8     5 orb_right 30: lost 17/32->14/28  avg -0.32->+3.68  day +3.75 (-2.0,+10.9) odd -2.20 even +9.70 nobest +0.27 days+14/-15 chg 32: losers 17 winners 15 pts +113 | control/trade +0.74
+J8     5 orb_right 16: lost 6/19->8/17  avg +5.83->+3.78  day -2.70 (-8.9,+3.4) odd +1.95 even -7.35 nobest -4.63 days+5/-10 chg 19: losers 6 winners 13 pts -47 | control/trade +1.77
+J8     5 orb_right 2y: lost 326/569->256/408  avg +0.31->-0.65  day -0.88 (-2.0,+0.2) odd -0.31 even -1.46 nobest -1.03 days+208/-241 chg 569: losers 326 winners 243 pts -438 | control/trade +0.34
+J8    10 orb_right 30: lost 17/32->13/26  avg -0.32->+4.18  day +4.09 (-1.9,+11.7) odd -2.93 even +11.10 nobest +0.62 days+14/-15 chg 32: losers 17 winners 15 pts +119 | control/trade +0.74
+J8    10 orb_right 16: lost 6/19->6/14  avg +5.83->+5.44  day -1.96 (-8.0,+4.0) odd +2.50 even -6.42 nobest -3.84 days+6/-9 chg 19: losers 6 winners 13 pts -35 | control/trade +1.77
+J8    10 orb_right 2y: lost 326/569->204/334  avg +0.31->-0.52  day -0.72 (-2.0,+0.5) odd +0.44 even -1.89 nobest -0.87 days+216/-234 chg 569: losers 326 winners 243 pts -347 | control/trade +0.34
+J8    20 orb_right 30: lost 17/32->8/19  avg -0.32->+2.88  day +2.18 (-1.3,+5.8) odd +0.88 even +3.48 nobest +1.22 days+15/-14 chg 32: losers 17 winners 15 pts +65 | control/trade +0.74
+J8    20 orb_right 16: lost 6/19->5/9  avg +5.83->+0.21  day -6.67 (-12.6,-0.4) odd -5.07 even -8.28 nobest -8.86 days+4/-11 chg 19: losers 6 winners 13 pts -109 | control/trade +1.77
+J8    20 orb_right 2y: lost 326/569->142/236  avg +0.31->-0.33  day -0.50 (-1.8,+0.9) odd +0.66 even -1.67 nobest -0.65 days+210/-240 chg 569: losers 326 winners 243 pts -251 | control/trade +0.34
+{'30': np.float64(0.7391190572586547), '16': np.float64(1.7653116850303359), '2y': np.float64(0.34299964212324713)}
+--- facts
+spot_ft_prem10
+per       16                                          30                                    
+room (0, 12] (12, 18] (18, 25] (25, 30] (30, 60] (0, 12] (12, 18] (18, 25] (25, 30] (30, 60]
+n      28.00    77.00    60.00    65.00    147.0  109.00   214.00   117.00    141.0   306.00
+avg    -0.55     1.06    -1.58    -0.03      0.3   -0.59     0.37    -0.05      0.4    -1.27
+lost   14.00    35.00    33.00    31.00     69.0   55.00   101.00    58.00     65.0   169.00
+per       16              30        
+zero   False   True    False   True 
+n     255.00  127.00  525.00  365.00
+avg     0.28   -0.24   -0.87    0.41
+lost  120.00   64.00  279.00  170.00
+slip per            16                                             30                                  
+slip (-99.0, 0.0] (0.0, 0.5] (0.5, 1.0] (1.0, 99.0] (-99.0, 0.0] (0.0, 0.5] (0.5, 1.0] (1.0, 99.0]
+n          155.00     151.00      42.00       34.00       382.00     377.00      60.00       71.00
+avg         -0.58       0.23       0.19        2.59        -0.87       0.35       0.08       -1.63
+lost        80.00      71.00      20.00       13.00       203.00     179.00      28.00       39.00
+orb_right
+per       16                                           30                           
+room (0, 12] (12, 18] (18, 25] (25, 30] (30, 60] (12, 18] (18, 25] (25, 30] (30, 60]
+n       1.00     2.00     3.00     5.00     8.00      4.0     7.00     5.00    16.00
+avg     5.65    -1.22    -5.14    11.12     6.11     -6.7   -10.52     6.76     3.85
+lost    0.00     1.00     2.00     2.00     2.00      3.0     7.00     1.00     5.00
+random_entry
+per       16                                          30                                    
+room (0, 12] (12, 18] (18, 25] (25, 30] (30, 60] (0, 12] (12, 18] (18, 25] (25, 30] (30, 60]
+n       6.00    10.00    11.00    14.00    42.00     7.0    18.00    26.00    35.00     74.0
+avg   -10.95    -5.18    -1.87    -2.77    -0.26    15.6    -1.21    -2.44    -1.17     -1.3
+lost    5.00     9.00     8.00    10.00    24.00     3.0    10.00    17.00    22.00     53.0
+per      16             30       
+zero  False  True    False  True 
+n     72.00  14.00  139.00  25.00
+avg   -1.18  -7.96   -1.26   2.59
+lost  46.00  12.00   93.00  14.00
+slip per            16                                             30                                  
+slip (-99.0, 0.0] (0.0, 0.5] (0.5, 1.0] (1.0, 99.0] (-99.0, 0.0] (0.0, 0.5] (0.5, 1.0] (1.0, 99.0]
+n           39.00      39.00       5.00        3.00         64.0      85.00       10.0        5.00
+avg         -2.98      -1.96      -5.76        8.46          0.7      -2.51        8.0       -4.54
+lost        29.00      24.00       4.00        1.00         40.0      59.00        5.0        3.00
+ORB by price paid 30 ask   (0, 110]  (110, 150]  (150, 180]  (180, 210]  (210, 999]
+n          3.0        8.00        9.00        8.00        4.00
+avg      -11.2       -7.56        3.32        2.32        8.87
+lost       3.0        7.00        3.00        3.00        1.00
+ORB by price paid 16 ask   (0, 110]  (110, 150]  (150, 180]  (180, 210]  (210, 999]
+n         2.00         4.0        6.00        3.00        4.00
+avg       7.34        -1.2       10.15        4.02        6.98
+lost      0.00         2.0        2.00        1.00        1.00
+ORB by price paid 2y ask   (0, 110]  (110, 150]  (150, 180]  (180, 210]  (210, 999]
+n       133.00       167.0      122.00        76.0       71.00
+avg       1.56         1.6       -0.15        -0.4       -3.53
+lost     78.00        90.0       68.00        41.0       49.00
+{'30': 0.03, '16': 0.11, '2y': 0.01}
+                  n   avg  lost
+    n300                       
+2y  (-99, 10]  2238 -0.50  1128
+    (10, 20]   4463 -0.57  2277
+    (20, 30]   3055 -0.58  1558
+    (30, 40]   1569 -0.00   757
+    (40, 999]  1828  0.52   849
+rec (-99, 10]   165  0.72    76
+    (10, 20]    310 -0.02   154
+    (20, 30]    312 -0.28   155
+    (30, 40]    159 -0.91    84
+    (40, 999]   139 -1.70    79
+[waited 3 s, ran 70 s, 146 MB]
+

@@ -1,0 +1,63 @@
+'use strict';
+// Static, independent row verification. No engine, replay or stateful model initialization.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),A=require('node:assert/strict'),rl=require('node:readline');
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const file='apex/static/insight-model.js';
+global.window={};require(path.resolve(file));const E=window.ApexEvidence;
+const old=JSON.parse(fs.readFileSync('docs/198_evidence/counts.json','utf8'));
+const ids=['anchor','stocks','flow','position','structure','sellers'];
+const labels=['Well supported','Poorly supported','Mixed','Insufficient evidence'];
+const count=()=>({readings:0,well:0,poor:0,mixed:0,insufficient:0,strictWell:0,strictPoor:0,qualified:0,passRatio:0,passMissing:0,passRemoval:0,strongPending:0,strongSetupCleared:0});
+const out={formula:hash(file),all:count(),days:{},held:count(),flat:count(),heldByTrade:{},sentinels:{},checks:0};
+function add(s,b){
+ s.readings++;s[['well','poor','mixed','insufficient'][labels.indexOf(b.grade)]]++;
+ s.strictWell+=+(b.strictGrade===labels[0]);s.strictPoor+=+(b.strictGrade===labels[1]);
+ if(b.score!==null){s.qualified++;s.passRatio+=+b.support.clear;s.passMissing+=+(b.support.adverse>=35);s.passRemoval+=+(b.support.without>=35)}
+ if(labels.indexOf(b.grade)<2)s[b.pending?'strongPending':'strongSetupCleared']++;
+}
+// Independent implementation from the journal's weighted point columns.
+// Enumerate deletion of each group, and all feasible directions of unobserved capacity.
+function independent(x){
+ const p=x.detail.map(v=>v[3]??0),cap=x.detail.map(u=>u[0]*u[1]),C=cap.reduce((a,b)=>a+b,0);
+ if(C<75-1e-12||x.reading[4]!==true||!(cap[2]>0))return labels[3];
+ const sum=v=>v.reduce((a,b)=>a+b,0),net=sum(p),side=Math.sign(net);
+ const support=sum(p.map(x=>Math.max(0,side*x))),opp=sum(p.map(x=>Math.max(0,-side*x)));
+ if(support-3*opp<=1e-9)return labels[2];
+ const abs=sum(p.map(Math.abs)),den=Math.max(30,abs);
+ for(const omit of [[0,4],[1],[2],[3,5]]){
+  const rest=sum(p.filter((_,i)=>!omit.includes(i)));
+  if(side*rest<.35*den)return labels[2];
+ }
+ const missing=sum(cap.map((v,i)=>x.detail[i][0]-v));
+ const saved=Math.max(0,7.5-cap[4]+Math.max(0,-side*p[4]));
+ const unmeasured=missing-saved;
+ if(side*net-unmeasured<.35*Math.max(30,abs+unmeasured))return labels[2];
+ return side>0?labels[0]:labels[1];
+}
+async function day(dd){
+ const date='2026-12-'+dd,p='data/evidence/'+date+'.jsonl',s=out.days[date]={sha:hash(p),lines:0,all:count(),held:count(),flat:count()};
+ A.equal(s.sha,old.days[dd].sha);
+ for await(const l of rl.createInterface({input:fs.createReadStream(p),crlfDelay:Infinity})){
+  const r=JSON.parse(l);s.lines++;A.equal(r.day,date);
+  for(const u of [r,r.other]){
+   if(!u)continue;
+   const [net,C,score,grade,essential,pending]=u.reading;
+   const raw=Object.fromEntries(ids.map((k,i)=>[k,{value:u.detail[i][2],quality:u.detail[i][1]}]));
+   const b=E.assess(raw,essential,pending);
+   A.equal(b.gradeVersion,2);A.equal(b.strictGrade,grade);A.equal(b.grade,independent(u),date+' line '+s.lines);
+   A.equal(b.score===null,score===null);A.ok(Math.abs(b.net-net)<1e-8&&Math.abs(b.coverage-C)<1e-8);
+   if(score!==null)A.ok(Math.abs(b.score-score)<1e-8);
+   for(let i=0;i<6;i++)A.ok(Math.abs((u.detail[i][3]??0)-b.rows[i].points)<1e-8);
+   if(b.grade===labels[0]||b.grade===labels[1]){
+    A.ok(!r.halted);A.ok(b.score!==null);A.equal(b.direction,b.grade===labels[0]?'for':'against');
+    const name=(r.trade?'held ':'flat ')+b.grade;
+    out.sentinels[name]??={date,line:s.lines,at:r.at,side:u.contract[1],net:b.net,grade:b.grade,pending,stress:b.support};
+   }
+   const g=r.trade?'held':'flat';
+   for(const a of [out.all,s.all,out[g],s[g]])add(a,b);
+   if(r.trade)add(out.heldByTrade[date+' '+r.trade[0]+' '+r.trade[1]]??=count(),b);
+   out.checks++;
+  }
+ }
+}
+(async()=>{await day(23);await day(24); A.equal(out.checks,76258);A.equal(out.all.qualified,30906);console.log(JSON.stringify(out,null,2))})().catch(e=>{console.error(e);process.exitCode=1});

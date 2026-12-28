@@ -1,0 +1,15 @@
+--- research/audit213/score/base/insight-flows.js	2026-12-28 03:08:09.618651100 +0530
++++ /dev/fd/63	2026-12-28 03:08:10.000000000 +0530
+@@ -290,9 +290,11 @@
+     // really makes, a sweep of the visible bids. Earlier days keep the top bid.
+     const sized=!!(valid && units(qty) && top);
+     if(!bySweep) badges.push({text:'Size test for the grade: top bid only · '+(full?'met':'not met'),tone:full?'plus':'need'});
+     else {
+-      badges.push({text:'Size test for the grade: sweep of visible bids · '+(sized?'met':'not met'),tone:sized?'plus':'need'});
++      badges.push({text:'Size test for the grade: '+(!sized?'bid unverified':
++        exit.verdict==='sweep'?'sweep of visible bids · met':
++        exit.verdict==='top'?'top bid covers all':'bid verified · full exit '+(exit.verdict==='short'?'short':'unknown')),tone:sized?'plus':'need'});
+       if(sized && exit.verdict!=='top' && exit.verdict!=='sweep') badges.push({text:(exit.verdict==='short'?'Depth short · ':'Depth not read · ')+
+         (sw?`visible bids take ${num(sw.units)} of ${num(qty)}`:`only the top bid is visible, ${num(top.units)} of ${num(qty)}`),tone:'need'});
+     }
+     const strong=track?.strongest||null;

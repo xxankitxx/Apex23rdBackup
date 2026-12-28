@@ -1,0 +1,16 @@
+OLD
+        save(f"{type(exc).__name__} · {exc}")
+        raise
+
+NEW
+        save(f"{type(exc).__name__} · {exc}")
+        raise
+    finally:
+        shutil.rmtree(private, ignore_errors=True)  # private settings folder, not a record
+
+OLD
+from datetime import datetime
+from multiprocessing import shared_memory
+
+NEW
+from multiprocessing import shared_memory

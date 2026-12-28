@@ -1,0 +1,130 @@
+
+PICK day gain: 3161 settings; rank agreement odd/even 0.37; all settings average +0.89
+  best 1% (32): promised +43.10 -> got +42.08 / +31.77 (typical pick +39.91 / +33.94; still positive 100% / 100%; any setting +0.89, 64%) kept 86%; in the best 1% of both halves 23 (by chance 0.3)
+  best 5% (158): promised +22.29 -> got +18.95 / +14.97 (typical pick +12.74 / +13.05; still positive 89% / 90%; any setting +0.89, 64%) kept 76%; in the best 5% of both halves 90 (by chance 7.9)
+  best 10% (316): promised +15.29 -> got +11.52 / +9.46 (typical pick +6.99 / +6.90; still positive 79% / 79%; any setting +0.89, 64%) kept 69%; in the best 10% of both halves 162 (by chance 31.6)
+
+PICK day gain, books not losing over 2 a day: 1114 settings; rank agreement odd/even 0.29; all settings average -2.43
+  best 1% (11): promised +16.40 -> got +2.66 / +0.12 (typical pick -0.01 / -1.73; still positive 36% / 45%; any setting -2.43, 44%) kept 8%; in the best 1% of both halves 2 (by chance 0.1)
+  best 5% (56): promised +9.40 -> got -0.06 / -1.40 (typical pick +1.32 / -1.11; still positive 62% / 41%; any setting -2.43, 44%) kept -8%; in the best 5% of both halves 5 (by chance 2.8)
+  best 10% (111): promised +7.01 -> got -0.90 / -1.02 (typical pick +0.10 / -0.72; still positive 50% / 38%; any setting -2.43, 44%) kept -14%; in the best 10% of both halves 15 (by chance 11.1)
+
+PICK changed book own day: 3161 settings; rank agreement odd/even 0.54; all settings average -4.76
+  best 1% (32): promised +21.81 -> got +7.52 / -2.26 (typical pick +4.93 / -5.17; still positive 78% / 28%; any setting -4.76, 26%) kept 12%; in the best 1% of both halves 2 (by chance 0.3)
+  best 5% (158): promised +13.51 -> got +4.70 / -0.83 (typical pick +4.64 / -2.24; still positive 76% / 43%; any setting -4.76, 26%) kept 14%; in the best 5% of both halves 25 (by chance 7.9)
+  best 10% (316): promised +9.79 -> got +3.35 / -0.60 (typical pick +3.02 / -1.43; still positive 66% / 43%; any setting -4.76, 26%) kept 14%; in the best 10% of both halves 94 (by chance 31.6)
+
+PICK changed book own day, calm: 1114 settings; rank agreement odd/even 0.11; all settings average +0.45
+  best 1% (11): promised +25.07 -> got +6.30 / -1.47 (typical pick +4.85 / -6.06; still positive 82% / 27%; any setting +0.45, 50%) kept 10%; in the best 1% of both halves 1 (by chance 0.1)
+  best 5% (56): promised +17.20 -> got +5.20 / +0.29 (typical pick +4.96 / +0.00; still positive 86% / 52%; any setting +0.45, 50%) kept 16%; in the best 5% of both halves 2 (by chance 2.8)
+  best 10% (111): promised +14.24 -> got +4.82 / +0.07 (typical pick +4.85 / -0.54; still positive 85% / 49%; any setting +0.45, 50%) kept 17%; in the best 10% of both halves 10 (by chance 11.1)
+
+PICK refusals beyond a blind drop: 1062 settings; rank agreement odd/even -0.03; all settings average +0.60
+  best 1% (11): promised +10.87 -> got +2.24 / +1.36 (typical pick +1.36 / +0.80; still positive 73% / 64%; any setting +0.60, 60%) kept 17%; in the best 1% of both halves 1 (by chance 0.1)
+  best 5% (53): promised +7.90 -> got +2.77 / +1.01 (typical pick +1.87 / +0.51; still positive 68% / 60%; any setting +0.60, 60%) kept 24%; in the best 5% of both halves 7 (by chance 2.6)
+  best 10% (106): promised +6.46 -> got +2.27 / +1.34 (typical pick +1.52 / +0.69; still positive 66% / 60%; any setting +0.60, 60%) kept 28%; in the best 10% of both halves 32 (by chance 10.6)
+
+PICK refusals beyond blind, calm: 321 settings; rank agreement odd/even -0.03; all settings average +1.09
+  best 1% (3): promised +10.14 -> got +2.69 / +0.67 (typical pick +1.66 / -0.61; still positive 100% / 33%; any setting +1.09, 63%) kept 17%; in the best 1% of both halves 0 (by chance 0.0)
+  best 5% (16): promised +7.76 -> got +5.13 / +0.55 (typical pick +5.87 / -0.65; still positive 94% / 44%; any setting +1.09, 63%) kept 37%; in the best 5% of both halves 2 (by chance 0.8)
+  best 10% (32): promised +6.75 -> got +3.89 / +1.12 (typical pick +5.36 / +0.40; still positive 81% / 53%; any setting +1.09, 63%) kept 37%; in the best 10% of both halves 6 (by chance 3.2)
+
+PICK beyond a constant share: 3161 settings; rank agreement odd/even 0.35; all settings average -1.59
+  best 1% (32): promised +16.37 -> got +8.63 / +9.51 (typical pick +7.42 / +7.87; still positive 75% / 84%; any setting -1.59, 48%) kept 55%; in the best 1% of both halves 13 (by chance 0.3)
+  best 5% (158): promised +8.56 -> got +4.08 / +1.94 (typical pick +2.61 / +0.46; still positive 73% / 53%; any setting -1.59, 48%) kept 35%; in the best 5% of both halves 44 (by chance 7.9)
+  best 10% (316): promised +6.17 -> got +2.06 / +1.03 (typical pick +1.55 / +0.21; still positive 66% / 52%; any setting -1.59, 48%) kept 25%; in the best 10% of both halves 96 (by chance 31.6)
+
+PICK day gain no3: 3161 settings; rank agreement odd/even 0.45; all settings average +1.07
+  best 1% (32): promised +41.15 -> got +37.31 / +36.24 (typical pick +39.30 / +38.60; still positive 100% / 100%; any setting +1.07, 67%) kept 89%; in the best 1% of both halves 24 (by chance 0.3)
+  best 5% (158): promised +22.18 -> got +19.02 / +18.48 (typical pick +17.41 / +16.63; still positive 96% / 91%; any setting +1.07, 67%) kept 85%; in the best 5% of both halves 111 (by chance 7.9)
+  best 10% (316): promised +15.30 -> got +12.42 / +10.80 (typical pick +8.80 / +8.15; still positive 91% / 81%; any setting +1.07, 67%) kept 76%; in the best 10% of both halves 186 (by chance 31.6)
+
+PICK changed own day no3: 3161 settings; rank agreement odd/even 0.58; all settings average -6.04
+  best 1% (32): promised +16.13 -> got +1.35 / +4.13 (typical pick -0.06 / +4.00; still positive 50% / 81%; any setting -6.04, 21%) kept 17%; in the best 1% of both halves 6 (by chance 0.3)
+  best 5% (158): promised +8.70 -> got +2.22 / +1.44 (typical pick +1.31 / +1.85; still positive 56% / 66%; any setting -6.04, 21%) kept 21%; in the best 5% of both halves 60 (by chance 7.9)
+  best 10% (316): promised +5.84 -> got +0.87 / -0.43 (typical pick +0.20 / -0.31; still positive 52% / 47%; any setting -6.04, 21%) kept 4%; in the best 10% of both halves 122 (by chance 31.6)
+      ag                      idea                    setting                 book     chg  chdays    old    new   gain  p_drop       N  blind_gain  better    odd   even
+1060  28                         G       refuse iv_rise>=-.06       spot_ft_prem10   576.0      29 -15.61   5.04  20.65    0.65   890.0       11.30    9.34   7.61  11.08
+186   12                   7 clock                         bl  conductor_candidate    37.0      19  11.69  16.05   4.35    0.18   204.0       -3.94    8.29   6.10  10.49
+1049  28                         G       refuse iv_rise>=-.06           adv_expand   175.0      23  -6.64   6.85  13.49    0.54   326.0        5.40    8.09  10.19   5.98
+968   28                         C                     A or B    edge_bracket_only    41.0      22   2.52  10.30   7.78    0.21   197.0        0.14    7.64   4.33  10.96
+120   09                   1 PANIC                        >1%           adv_expand   128.0      23  -6.64   5.33  11.97    0.39   326.0        4.35    7.62   4.18  11.06
+949   19                   learned                        1.0  spot_dc12_t12_first   259.0      29 -19.96  -7.64  12.33    0.22  1166.0        4.80    7.53   4.06  10.99
+1057  28                         D       ordinary over180>1.4       spot_ft_prem10   257.0      23 -15.61  -2.82  12.79    0.29   890.0        5.57    7.22   5.22   9.22
+310   12                   7 clock                       turn        edge_breakout    69.0      26  -1.46   6.46   7.91    0.46   149.0        0.90    7.01   6.44   7.58
+36    03  1 best parts of the scan  sign_out_share300 fifth 1        spot_dc12_t12   477.0      29  -7.63   5.53  13.16    0.80   593.0        6.29    6.87   5.32   8.43
+998   28                         G       refuse iv_rise>=-.06               c20_9y    86.0      22   8.06   9.01   0.95    0.55   156.0       -5.82    6.77   7.63   5.92
+205   12                   7 clock                         bl         conductor_v1    28.0      18   5.37  10.54   5.18    0.17   169.0       -1.45    6.63   6.52   6.73
+1050  28                         G  refuse own IV not falling           adv_expand   231.0      23  -6.64   6.22  12.86    0.71   326.0        6.24    6.62   5.21   8.03
+181   12                   7 clock                         bl               c20_9v    27.0      19   6.86  11.43   4.57    0.16   171.0       -2.01    6.58   6.34   6.83
+37    03  1 best parts of the scan  sign_out_share300 fifth 1  spot_dc12_t12_first   925.0      29 -19.94   2.88  22.81    0.79  1166.0       16.30    6.52   3.76   9.27
+174   12                   7 clock                         bl                  RAW    26.0      19   6.61  11.01   4.40    0.15   169.0       -1.94    6.33   6.29   6.38
+39    03  1 best parts of the scan        kyle_lambda fifth 1  spot_dc12_t12_first   933.0      29 -19.94   2.74  22.67    0.80  1166.0       16.42    6.25   6.89   5.62
+578   13                   3 BURST                        4.0          s03_recruit  2394.0      30 -40.30  -1.89  38.40    0.83  2870.0       32.22    6.18   4.06   8.30
+1056  28                         D         ordinary over180>1       spot_ft_prem10   300.0      23 -15.61  -3.12  12.49    0.34   890.0        6.42    6.08   3.73   8.42
+212   12                   7 clock                         bl            fr_c20_9y    21.0      16   7.61  11.68   4.07    0.13   156.0       -1.81    5.88   5.73   6.02
+264   12                   7 clock                         bl            ts_c20_9y    21.0      15   7.23  11.31   4.08    0.13   156.0       -1.77    5.84   6.01   5.68
+
+[BOTH NIGHTS GAIN all] 4245 settings 30 days | best 14.43 13 | 3 BURST | 4.0 | s03_recruit avg +38.40 | best by luck mid 3.10/2.96 95% 4.18/3.42 (recomputed-in-draw mid 4.14 95% 5.52) | luck as good 0.0000/0.0000/0.000 | like 324/228 separate tries
+    single p<.05: 1137 (by luck about 212) | pass 10 % limit 865 | pass whole-family 5 %: 194 | below: average +1.79, share positive 67%
+   pass 865 old loses >5 754 new still neg 761
+
+[BOTH NIGHTS MAKES MONEY all] 4239 settings 30 days | best 3.28 24 | 3 follow-up: failed break by yesterday range | only after a quiet yesterday 30 days | pair + orbfade+rev_fbreak avg +14.01 | best by luck mid 2.97/2.85 95% 4.07/3.44 (recomputed-in-draw mid 3.55 95% 5.10) | luck as good 0.2968/0.4969/0.635 | like 236/173 separate tries
+    single p<.05: 118 (by luck about 212) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -4.59, share positive 24%
+       ag                                          idea                               setting                         book   chg  chdays     old     new   gain  score      p     avg  pass10   pmax
+2711   24  3 follow-up: failed break by yesterday range  only after a quiet yesterday 30 days    pair + orbfade+rev_fbreak  11.0      11   9.035  14.014  4.980  3.282  0.001  14.014   False  0.497
+1      01                                             A                        dearer than 0%                    apex_edge  15.0      13   7.692   9.501  1.809  3.254  0.002   9.501   False  0.521
+5      01                                             F                       stop/origin<0.6                    apex_edge  17.0      12   7.692   6.619 -1.072  3.234  0.002   6.619   False  0.537
+3054   28                                             C                                A or B                    apex_edge  24.0      16   7.692  10.270  2.579  3.215  0.002  10.270   False  0.552
+3157   28                                          pair                              dearer>0                         pair  13.0      13   9.035  10.630  1.595  3.084  0.002  10.630   False  0.660
+2471   19                                    other side                                   2.0                    apex_edge  21.0      14   7.692   8.248  0.557  2.992  0.002   8.248   False  0.730
+3775  N15                              E one third book                 third book rev_fbreak                     pair+3rd  22.0      14  10.994  13.718  2.724  2.974  0.003  13.718   False  0.744
+2712   24                                 4 G follow-up       added on small-gap days 30 days  pair + orbfade + rev_fbreak  13.0      13   9.035  14.180  5.146  2.946  0.002  14.180   False  0.764
+
+[BOTH NIGHTS GAIN calm all] 1562 settings 30 days | best 3.48 07 | A | other top20% >=1.36 | c20_9y avg +4.32 | best by luck mid 2.85/2.75 95% 3.91/3.23 (recomputed-in-draw mid 3.86 95% 5.24) | luck as good 0.1414/0.2063/0.705 | like 174/136 separate tries
+    single p<.05: 77 (by luck about 78) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.43, share positive 40%
+     ag                                            idea              setting                          book   chg  chdays    old     new   gain  score      p    avg  pass10   pmax
+120  07                                               A  other top20% >=1.36                        c20_9y  12.0      10  8.058  12.381  4.322  3.479  0.001  4.322   False  0.206
+643  18                        7 limit when dear ivjump             2% other  10 Futures-led episode books  40.0      10 -1.201  -0.812  0.389  2.830  0.005  0.389   False  0.805
+710  21   C1 average trade (all 113 books, copies kept)        size 1 step 1                     apex_edge  43.0      24  1.958   7.692  5.734  2.822  0.004  5.734   False  0.813
+717  21  C3 without best 3 (all 113 books, copies kept)        size 1 step 1                     apex_edge  57.0      24  1.958   7.692  5.734  2.822  0.004  5.734   False  0.813
+720  21      C4 steadiness (all 113 books, copies kept)        size 1 step 1                     apex_edge  60.0      24  1.958   7.692  5.734  2.822  0.004  5.734   False  0.813
+713  21     C2 losing days (all 113 books, copies kept)        size 1 step 1                     apex_edge  68.0      23  1.958   7.692  5.733  2.822  0.004  5.733   False  0.813
+
+[BOTH NIGHTS GAIN no3] 4245 settings 27 days | best 17.60 13 | 3 BURST | 6.0 | s03_recruit avg +43.65 | best by luck mid 3.05/2.95 95% 4.13/3.41 (recomputed-in-draw mid 4.17 95% 5.56) | luck as good 0.0000/0.0000/0.000 | like 266/210 separate tries
+    single p<.05: 1219 (by luck about 212) | pass 10 % limit 925 | pass whole-family 5 %: 218 | below: average +1.91, share positive 68%
+   pass 925 old loses >5 792 new still neg 807
+
+[BOTH NIGHTS MAKES MONEY no3] 4238 settings 27 days | best 3.10 24 | 3 follow-up: failed break by yesterday range | only after a quiet yesterday 30 days | pair + orbfade+rev_fbreak avg +14.40 | best by luck mid 2.94/2.83 95% 4.00/3.42 (recomputed-in-draw mid 3.68 95% 5.22) | luck as good 0.3851/0.6651/0.781 | like 202/157 separate tries
+    single p<.05: 74 (by luck about 212) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -5.94, share positive 16%
+       ag                                          idea                               setting                         book   chg  chdays     old     new   gain  score      p     avg  pass10   pmax
+2711   24  3 follow-up: failed break by yesterday range  only after a quiet yesterday 30 days    pair + orbfade+rev_fbreak  11.0      11   9.035  14.014  4.980  3.096  0.002  14.396   False  0.665
+1      01                                             A                        dearer than 0%                    apex_edge  15.0      13   7.692   9.501  1.809  2.952  0.004   9.244   False  0.767
+3774  N15                              E one third book                 third book rev_fbreak                     pair+3rd  22.0      14  10.994  13.718  2.724  2.906  0.003  10.663   False  0.797
+5      01                                             F                       stop/origin<0.6                    apex_edge  17.0      12   7.692   6.619 -1.072  2.903  0.004   6.043   False  0.799
+3157   28                                          pair                              dearer>0                         pair  13.0      13   9.035  10.630  1.595  2.862  0.003  10.636   False  0.826
+3054   28                                             C                                A or B                    apex_edge  24.0      16   7.692  10.270  2.579  2.802  0.005   9.647   False  0.859
+2712   24                                 4 G follow-up       added on small-gap days 30 days  pair + orbfade + rev_fbreak  13.0      13   9.035  14.180  5.146  2.769  0.005  14.580   False  0.876
+3158   28                                          pair                                A or B                         pair  16.0      16   9.035  11.030  1.995  2.587  0.007  10.674   False  0.947
+
+[BOTH NIGHTS GAIN calm no3] 1562 settings 27 days | best 3.67 N10 | 5 exit shape | 12/6 | m2.0_s0.4 avg +1.14 | best by luck mid 2.82/2.75 95% 3.91/3.24 (recomputed-in-draw mid 3.85 95% 5.26) | luck as good 0.0866/0.1520/0.597 | like 154/130 separate tries
+    single p<.05: 120 (by luck about 78) | pass 10 % limit 0 | pass whole-family 5 %: 0 | below: average -2.17, share positive 45%
+       ag                                      idea              setting                          book   chg  chdays    old     new   gain  score      p    avg  pass10   pmax
+1246  N10                              5 exit shape                 12/6                     m2.0_s0.4  19.0      16 -1.364  -0.561  0.803  3.668  0.000  1.144   False  0.152
+120    07                                         A  other top20% >=1.36                        c20_9y  12.0      10  8.058  12.381  4.322  3.556  0.001  4.803   False  0.205
+318    12                                   7 clock                 turn                  conductor_ts  94.0      17  6.144   1.110 -5.035  3.258  0.001  6.239   False  0.432
+643    18                  7 limit when dear ivjump             2% other  10 Futures-led episode books  40.0      10 -1.201  -0.812  0.389  2.869  0.005  0.432   False  0.813
+1247  N10                              5 exit shape                 12/6                     m2.0_s0.5  15.0      13  0.439   0.885  0.446  2.857  0.004  0.880   False  0.824
+658    18  11 ask out of line by .5%: buy 1 s later               last30                        c20_9y  31.0      15  8.058   8.996  0.938  2.818  0.006  0.295   False  0.852
+
+PICK both nights gain: 4245 settings; rank agreement odd/even 0.41; all settings average +1.79
+  best 1% (42): promised +48.09 -> got +39.49 / +22.20 (typical pick +37.74 / +24.57; still positive 100% / 90%; any setting +1.79, 64%) kept 64%; in the best 1% of both halves 10 (by chance 0.4)
+  best 5% (212): promised +30.02 -> got +24.52 / +17.88 (typical pick +22.35 / +18.86; still positive 93% / 89%; any setting +1.79, 64%) kept 71%; in the best 5% of both halves 115 (by chance 10.6)
+  best 10% (424): promised +21.75 -> got +17.90 / +12.78 (typical pick +13.69 / +12.27; still positive 89% / 84%; any setting +1.79, 64%) kept 71%; in the best 10% of both halves 250 (by chance 42.4)
+
+PICK both nights own day: 4245 settings; rank agreement odd/even 0.49; all settings average -4.58
+  best 1% (42): promised +26.44 -> got +5.07 / -6.54 (typical pick +4.86 / -7.03; still positive 67% / 21%; any setting -4.58, 28%) kept -3%; in the best 1% of both halves 4 (by chance 0.4)
+  best 5% (212): promised +15.60 -> got +4.25 / -1.74 (typical pick +4.85 / -1.90; still positive 72% / 43%; any setting -4.58, 28%) kept 8%; in the best 5% of both halves 32 (by chance 10.6)
+  best 10% (424): promised +11.51 -> got +3.73 / -1.35 (typical pick +3.72 / -1.60; still positive 66% / 44%; any setting -4.58, 28%) kept 10%; in the best 10% of both halves 125 (by chance 42.4)
+exact same rows both nights 0
+[waited 0 s, ran 17 s, 299 MB]

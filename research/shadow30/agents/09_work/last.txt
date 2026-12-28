@@ -1,0 +1,60 @@
+rules.csv 720 24 settings {30}
+5 random control, two years
+  ch rent 1.25: 1277>886 day gain +1.28; keep as many at random +0.46, as good or better 5 %
+  ch rent 1.5: 1277>641 day gain +1.50; keep as many at random +0.66, as good or better 10 %
+  ch rent 2.0: 1277>355 day gain +1.05; keep as many at random +0.87, as good or better 37 %
+early 16
+  ch rent 1.25: 86>59 day gain +2.48; keep as many at random -1.65, as good or better 19 %
+  ch rent 1.5: 86>42 day gain -3.19; keep as many at random -2.62, as good or better 48 %
+  ch rent 2.0: 86>27 day gain -10.86; keep as many at random -4.19, as good or better 97 %
+kept vs refused, two years, per trade; rent known at the buy
+iv hold 1 day mean 2.88 without best 5 days -1.32 best 5 {'2026-06-23': 260.0, '2025-04-17': 340.0, '2025-02-13': 367.0, '2024-11-28': 429.0, '2026-06-30': 584.0}
+sq base day mean -2.69 without best 5 days -3.56 best 5 {'2026-09-24': 65.0, '2026-02-24': 71.0, '2026-10-08': 74.0, '2025-04-17': 88.0, '2025-02-11': 98.0}
+ch rent 1.5 day mean 0.42 without best 5 days -0.58 best 5 {'2025-12-05': 61.0, '2026-02-20': 70.0, '2026-07-08': 100.0, '2026-06-12': 118.0, '2024-12-13': 119.0}
+      2024Q4  2025Q1  2025Q2  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+size   57.00   92.00   76.00   91.00  114.00  102.00   49.00   38.00   22.00
+mean    1.91   -2.42   -1.17    0.66   -0.44   -0.02    6.46    1.57    5.39
+      2024Q4  2025Q1  2025Q2  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+size   60.00  128.00  125.00  103.00   83.00   93.00  105.00   65.00   23.00
+mean   -2.89   -1.76   -1.88   -1.56   -2.59   -0.08   -1.05   -0.72   -2.98
+sq tape trades also found from minute bars (12 days) 13 of 28
+ec twin buys 17 ec -70.4 noise -52.0
+           day     tin_n  rr   strike  cost_n  cost_e  hold_min_n  hold_min_e
+6   2026-12-17  09:21:00  PE  25600.0   -13.6    -6.9         1.7         1.2
+12  2026-12-21  09:21:00  PE  25650.0    11.1    -7.7         8.3         1.1
+20  2026-12-21  11:02:00  PE  25650.0     1.6    -8.4        17.8         2.3
+24  2026-12-23  09:24:01  CE  25450.0   -11.7    -7.8         7.3         2.4
+ec only:               day       tin  rr   strike  cost
+45575  2026-12-21  11:07:00  PE  25650.0   1.6
+noise since 14 Dec not in ec Empty DataFrame
+Columns: [day, tin, strike, cost]
+Index: []
+       day_move  hour_move  range   mins  dte  entry
+cost                                                
+False     -92.0      -70.0  207.0  225.0  4.0  136.0
+True     -112.0      -44.0  189.0  164.0  4.0  176.0
+rr  cost 
+CE  False     6
+    True      6
+PE  False     5
+    True     10
+dtype: int64
+cost    False  True 
+dte                 
+(0, 1]      5      2
+(1, 4]      1      7
+(4, 9]      5      7
+sq_expand 2026-12-11 11:41:25 25650 CE ask 170.80 best bid 332.55 at 13:07:49 sold 13:11:25 bid 309.45 net +80.9 | Nifty 25681.5 > 25884.6 > 25862.2 | COUNCIL SQ box 24 pts (typical 52) broken, day +67
+sq_expand 2026-12-14 13:26:43 25900 PE ask 118.65 best bid 120.95 at 13:27:23 sold 13:33:42 bid 96.85 net -18.7 | Nifty 25850.1 > 25847.1 > 25876.6 | COUNCIL SQ box 26 pts (typical 47) broken, day -131
+rev_fbreak 2026-12-17 10:37:06 25650 PE ask 185.00 best bid 191.30 at 10:38:51 sold 10:48:53 bid 159.90 net -13.9 | Nifty 25575.4 > 25565.4 > 25613.8 | COUNCIL FBRK high 25607 broken by 6, back inside in 129 s
+adv_expand 2026-12-22 11:36:10 25450 PE ask 67.30 best bid 205.35 at 12:41:19 sold 12:49:53 bid 176.15 net +161.4 | Nifty 25398.2 > 25250.3 > 25279.1 | COUNCIL AEI 70 (Stage 3 Ignition, coil+bnf+hw+break)
+noise_brk 2026-12-17 09:21:00 25600 PE ask 204.25 best bid 204.25 at 09:21:01 sold 09:22:41 bid 177.15 net -13.6 | Nifty 25506.2 > 25505.1 > 25557.7 | COUNCIL NOISE BREAK down: 25532 outside 25538-25761
+noise_brk 2026-12-17 09:33:00 25550 PE ask 192.70 best bid 194.90 at 09:35:46 sold 09:38:17 bid 164.40 net -15.0 | Nifty 25487.4 > 25471.4 > 25522.4 | COUNCIL NOISE BREAK down: 25515 outside 25529-25770
+noise_brk 2026-12-17 09:53:00 25550 PE ask 192.35 best bid 200.80 at 09:55:30 sold 10:02:54 bid 174.30 net -9.7 | Nifty 25476.1 > 25463.2 > 25497.2 | COUNCIL NOISE BREAK down: 25501 outside 25507-25793
+ch_break 2026-12-04 10:02:14 25650 CE ask 201.10 best bid 200.65 at 10:02:14 sold 10:03:07 bid 156.95 net -22.3 | Nifty 25665.3 > 25665.3 > 25602.3 | COUNCIL CH-BREAK new 10-min high, gamma rent 1.13
+sq_expand 2026-12-07 13:15:21 25750 CE ask 110.00 best bid 110.30 at 13:34:43 sold 13:47:58 bid 92.05 net -16.6 | Nifty 25764.8 > 25753.8 > 25744.8 | COUNCIL SQ box 15 pts (typical 43) broken, day +56
+sq_expand 2026-12-24 12:21:42 25400 PE ask 141.85 best bid 153.95 at 12:53:50 sold 13:20:25 bid 125.60 net -11.8 | Nifty 25318.6 > 25298.3 > 25327.2 | COUNCIL SQ box 23 pts (typical 41) broken, day -124
+
+real	4m44.403s
+user	0m0.015s
+sys	0m0.297s

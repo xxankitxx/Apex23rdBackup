@@ -1,0 +1,11 @@
+28 Dec: secrets folder added, on the owner's word
+
+The first push of today left the secrets folder out, because this repository was set up on 26 Dec to keep
+it out. The owner was asked and answered "Add it" (28 Dec, 07:50).
+
+Added: secrets/breeze.json and secrets/breeze.json.prev, as they stood on the laptop (last written on
+24 and 23 Dec). The README and the ignore list no longer say the profile stays local. The launcher's
+preflight note, "secrets/ and data/ are kept in git", is now true here as well.
+No file of the application changed.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

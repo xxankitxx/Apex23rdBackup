@@ -233,4 +233,4 @@ def test_wiring_is_display_only():
             assert "import paper" not in t and ("conductor" not in t or f == "leaders.py") and not re.search(r"(?<![\w.])open\(", t.replace("with open(os.path.join(os.path.dirname", ""))
     html = open(os.path.join(ROOT, "apex", "static", "index.html"), newline="", encoding="utf-8").read()
     css = open(os.path.join(ROOT, "apex", "static", "style.css"), encoding="utf-8").read()
-    assert 'id="tcard"' in html and "\r\n" in html and css.count('"tcard') == 6 and ".tcard { grid-area: tcard;" in css
+    assert 'id="tcard"' in html and "\r\n" in html and ".tcard {" in css and html.index('id="fold-trade"') < html.index('id="tcard"')   # 25 Dec: in a closed fold

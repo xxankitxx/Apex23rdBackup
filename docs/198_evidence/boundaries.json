@@ -1,0 +1,145 @@
+[
+ [
+  "perfect information +35",
+  100,
+  35,
+  35,
+  35,
+  true,
+  false,
+  "Well supported",
+  "Well supported"
+ ],
+ [
+  "just below +35",
+  100,
+  34.999,
+  34.999,
+  34.999,
+  true,
+  false,
+  "Mixed",
+  "No clear side"
+ ],
+ [
+  "perfect information -35",
+  100,
+  -35,
+  -35,
+  -35,
+  true,
+  false,
+  "Poorly supported",
+  "Poorly supported"
+ ],
+ [
+  "coverage 90, bound +35",
+  90,
+  45,
+  35,
+  55,
+  true,
+  false,
+  "Well supported",
+  "Well supported"
+ ],
+ [
+  "coverage 80, exactly three to one",
+  80,
+  60,
+  40,
+  80,
+  false,
+  false,
+  "Mixed",
+  "No clear side"
+ ],
+ [
+  "coverage 80, just over three to one",
+  80,
+  60.00080000000001,
+  40.00080000000001,
+  80.00080000000001,
+  true,
+  false,
+  "Well supported",
+  "Well supported"
+ ],
+ [
+  "coverage 75 unanimous",
+  75,
+  75,
+  50,
+  100,
+  false,
+  false,
+  "Mixed",
+  "No clear side"
+ ],
+ [
+  "just under 75",
+  74.99900000000001,
+  74.99900000000002,
+  49.99800000000003,
+  100.00000000000001,
+  false,
+  false,
+  "Insufficient evidence",
+  "Insufficient evidence"
+ ],
+ [
+  "no queue",
+  70,
+  70,
+  40,
+  100,
+  false,
+  false,
+  "Insufficient evidence",
+  "Insufficient evidence"
+ ],
+ [
+  "essential false",
+  100,
+  100,
+  100,
+  100,
+  true,
+  false,
+  "Insufficient evidence",
+  "Insufficient evidence"
+ ],
+ [
+  "pending",
+  100,
+  100,
+  100,
+  100,
+  true,
+  false,
+  "Mixed",
+  "No clear side"
+ ],
+ [
+  "opposite confirmation",
+  100,
+  100,
+  100,
+  100,
+  true,
+  false,
+  "Mixed",
+  "No clear side"
+ ],
+ [
+  "net 35 with internal opposition",
+  100,
+  35,
+  35,
+  35,
+  false,
+  true,
+  "Mixed",
+  "No clear side"
+ ]
+]

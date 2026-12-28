@@ -1,0 +1,100 @@
+'use strict';
+// Run from D:/ApexOptions. Read only two saved observer journals and the installed pure formula.
+// No stateful calculation, no reconstructed indicators or sequential application events.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),A=require('node:assert/strict'),rl=require('node:readline');
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const file='apex/static/insight-model.js';
+global.window={};require(path.resolve(file));const E=window.ApexEvidence;
+const old=JSON.parse(fs.readFileSync('docs/198_evidence/counts.json','utf8'));
+const ids=['anchor','stocks','flow','position','structure','sellers'];
+const time=t=>new Date(Math.floor(t*1000)+19800000).toISOString().slice(11,23);
+const stats=()=>({N:0,well:0,poor:0,mixed:0,insufficient:0,pending:0,ready:0,maxLo:-1e4,minHi:1e4,bestReady:null,worstReady:null,optimisticLo:null,optimisticHi:null,possibleGradeLo:null,possibleGradeHi:null,readyRaw35:0,net35:0,netMinus35:0,for:0,against:0,open:0,thin:0,guaranteedFor:0,possibleFor:0,guaranteedAgainst:0,possibleAgainst:0,canPassPosBound:0,canPassNegBound:0});
+const labels={'Well supported':'well','Poorly supported':'poor','Mixed':'mixed','Insufficient evidence':'insufficient'};
+const out={module:hash(file),version:'Saved inputs only',data:{},groups:{},all:stats()};
+function count(s,b,lowA,highA,lowF,highF){
+ // Doc 201 exposes the original grade separately. This audit always checks that original rule.
+ s.N++;s[labels[b.strictGrade??b.grade]]++;s[b.pending?'pending':'ready']++;
+ s.maxLo=Math.max(s.maxLo,b.lo);s.minHi=Math.min(s.minHi,b.hi);
+ if(!b.pending){s.bestReady=Math.max(s.bestReady??-1e4,b.net);s.worstReady=Math.min(s.worstReady??1e4,b.net);s.readyRaw35+=+(Math.abs(b.net)>=35);
+ const net5=b.net-b.rows[4].points,rest=Math.max(0,85-b.coverage+15*b.rows[4].quality);
+ s.optimisticLo=Math.max(s.optimisticLo??-1e4,net5+7.5-rest); s.optimisticHi=Math.min(s.optimisticHi??1e4,net5-7.5+rest);
+ if(b.essential===true && b.rows[2].quality>0 && 100-rest>=75-1e-12){
+  s.possibleGradeLo=Math.max(s.possibleGradeLo??-1e4,net5+7.5-rest);
+  s.possibleGradeHi=Math.min(s.possibleGradeHi??1e4,net5-7.5+rest);
+ }
+ }
+ s.net35+=+(b.net>=35);s.netMinus35+=+(b.net<=-35);
+ s[b.direction]++;
+ if(b.coverage>=E.THIN){
+ s.guaranteedFor+=+(b.net-highA>1e-9);s.possibleFor+=+(b.net-lowA>1e-9);
+ s.guaranteedAgainst+=+(b.net+highF< -1e-9);s.possibleAgainst+=+(b.net+lowF< -1e-9);
+ s.canPassPosBound+=+(b.net-lowA>=35);s.canPassNegBound+=+(b.net+lowF<=-35);
+ }
+}
+async function day(dd){
+ const date='2026-12-'+dd,p='data/evidence/'+date+'.jsonl',start=Date.parse(date+'T09:15:00+05:30')/1000,end=Date.parse(date+'T15:00:00+05:30')/1000;
+ const r=out.data[date]={file:hash(p),outer:0,all:stats(),window:stats(),numeric:stats(),matched:0,withSplit:0,peak:null,trough:null,windowPrimary:0,eligible:0,uniqueTime:0,paired:0,unmatchedMirror:0,outOfOrder:0,conflictingAt:0,sampledQuotes:0,flat:0,held:0,allSR:0};
+ A.equal(r.file,old.days[dd].sha);
+ const seen=new Map(); r.afterLastSR={paused:0,unmeasured:0};
+ let previous=0;
+ for await (const line of rl.createInterface({input:fs.createReadStream(p),crlfDelay:Infinity})){
+  const x=JSON.parse(line),t=x.at;
+  r.outer++;
+  A.equal(x.day,date);if(t<previous)r.outOfOrder++;previous=t;
+  const win=t>start&&t<end;
+  if(win){
+   r.windowPrimary++;
+   if(x.halted) r.afterLastSR.paused++;
+   else if(!(x.detail[4][1]>0))r.afterLastSR.unmeasured++;
+   else r.afterLastSR={paused:0,unmeasured:0};
+  }
+  let first=null;
+  for (const [i,u] of [x,x.other].entries()){
+   if(!u)continue;
+   const [net,C,score,grade,essential,pending]=u.reading;
+   const raw=Object.fromEntries(ids.map((id,j)=>[id,{value:u.detail[j][2],quality:u.detail[j][1]}]));
+   const b=E.assess(raw,essential,pending);
+   A.ok(Math.abs(net-b.net)<1e-8&&Math.abs(C-b.coverage)<1e-8);
+   A.ok(score===null?b.score===null:Math.abs(b.score-score)<1e-8);
+   A.equal(grade,b.strictGrade??b.grade);r.matched++;if(i?x.otherProof:x.proof)r.withSplit++;
+   A.equal(b.rows.length,u.detail.length);
+   b.rows.forEach((w,j)=>{A.equal(w.budget,u.detail[j][0]);A.ok(Math.abs(w.points-(u.detail[j][3]??0))<1e-8)});
+   A.ok(Math.abs(b.net-u.detail.reduce((n,v)=>n+(v[3]??0),0))<1e-8);
+   // Bounds for all physically possible allocations of the unobserved S/R weight, holding measured net fixed.
+   const row=b.rows[4],gap=15*(1-row.quality),m=Math.max(0,100-b.coverage-gap);
+   const p0=Math.max(0,row.points),n0=Math.max(0,-row.points);
+   const minAgainst=Math.max(0,gap-(7.5-p0)),maxAgainst=Math.min(gap,7.5-n0);
+   A.ok(maxAgainst>=minAgainst-1e-8);
+   // Probe the two endpoints of the mathematical envelope with the current pure function.
+   for (const a of [minAgainst,maxAgainst]){
+    const split={remainingFor:Math.max(0,gap-a),remainingAgainst:Math.max(0,a)};
+    const probe=E.assess({...raw,structure:{...raw.structure,...split}},essential,pending);
+    A.ok(Math.abs(probe.directionLo-(b.net-m-a))<1e-8);
+    A.ok(Math.abs(probe.directionHi-(b.net+m+gap-a))<1e-8);
+    A.equal(probe.strictGrade??probe.grade,b.strictGrade??b.grade);
+   }
+   const group=x.trade?'held':'flat',masks=['total',group];
+   if(score!=null)masks.push('numeric',group+'Numeric');
+   const groups=[out.all,r.all,...masks.map(k=>out.groups[k]??=stats())];
+   if(win)groups.push(r.window);
+   if(score!=null)groups.push(r.numeric);
+   for(const s of groups)count(s,b,m+minAgainst,m+maxAgainst,m+gap-maxAgainst,m+gap-minAgainst);
+   if(!win||!(row.quality>0)||!Number.isFinite(row.value)||x.halted)continue;
+   const sr=row.value*(u.contract[1]==='PE'?-1:1);r.allSR++;
+   if(i){r.paired++;if(first===null||Math.abs(sr-first)>1e-8)r.unmatchedMirror++;continue}
+   first=sr;r.eligible++;r[group]++;
+   if(seen.has(t)&&seen.get(t)!==sr)r.conflictingAt++;
+   seen.set(t,sr);
+   if(x.votes?.[4]?.fut)r.sampledQuotes++;
+   const q={day:date,line:r.outer,at:t,time:time(t),score:sr,cardSide:u.contract[1],cardValue:row.value,quality:row.quality,points:row.points*(u.contract[1]==='PE'?-1:1),held:!!x.trade,quote:x.votes?.[4]?.fut??null,levelSample:x.levels?.slice(0,4)??null,sequence:x.sequence,worker:x.worker,meta:x.votes?.[4]?.scope,rawSpot:x.spot??null,rawFut:x.fut_ltp??null};
+   if(!r.peak||sr>r.peak.score||sr===r.peak.score&&t<r.peak.at)r.peak=q;
+   if(!r.trough||sr<r.trough.score||sr===r.trough.score&&t<r.trough.at)r.trough=q;
+  }
+ }
+ r.uniqueTime=seen.size;
+ A.equal(r.matched,r.all.N);A.equal(r.withSplit,0);A.equal(r.unmatchedMirror,0);
+ A.equal(r.all.N,r.all.well+r.all.poor+r.all.mixed+r.all.insufficient);
+ A.equal(r.all.N,r.all.for+r.all.against+r.all.open+r.all.thin);
+ for(const k of ['peak','trough'])r[k].ties=[...seen.values()].filter(v=>v===r[k].score).length;
+}
+(async()=>{await day(23);await day(24);A.equal(out.all.N,76258);console.log(JSON.stringify(out,null,2))})().catch(e=>{console.error(e);process.exitCode=1});

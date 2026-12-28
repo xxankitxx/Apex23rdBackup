@@ -1,0 +1,34 @@
+{
+ "which": "orig",
+ "mode": "race",
+ "hold": 14.0,
+ "cpu_to_beat": 1.28,
+ "first_beat": 15.44,
+ "stopped_at": 12.13,
+ "fault": "Worker heartbeat missing",
+ "sent": 120,
+ "taken": 120,
+ "lock_at": 0,
+ "exit_before_close": 1,
+ "log": [
+  "SHADOW 24 stopped comparing: Worker heartbeat missing"
+ ],
+ "returncode": 1,
+ "files": [
+  "2026-12-28/78169f1f/comparison.html 29059",
+  "2026-12-28/78169f1f/comparison.json 8939",
+  "2026-12-28/78169f1f/worker_error.txt 204",
+  "current.txt 43",
+  "state/78169f1f987e4a7c8edc8e79709302cf/learning/bench.json 114868",
+  "state/78169f1f987e4a7c8edc8e79709302cf/learning/expiry_switch.json 8042"
+ ],
+ "report": {
+  "status": "Interrupted",
+  "issues": [
+   "RuntimeError \u00b7 Worker heartbeat missing"
+  ],
+  "steps": 120,
+  "sent": 120
+ },
+ "err": "Traceback (most recent call last):\n  File \"D:\\ApexOptions\\research\\audits\\doc210\\live_worker.py\", line 162, in serve\n    raise RuntimeError(ring.ERROR[failure])\nRuntimeError: Worker heartbeat missing\n"
+}

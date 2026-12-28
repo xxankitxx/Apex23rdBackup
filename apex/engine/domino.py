@@ -92,6 +92,11 @@ class Domino:
             self.session_start_s = now_s
         warm = self.session_start_s is not None and (now_s - self.session_start_s) >= config.WARMUP_S
 
+        # Both learning and scoring use this snapshot's moves. Only the
+        # scales change between the two calculations, never the inputs.
+        mi = self._moves(m, self._index_level(m, fut_id))
+        dv = m.change(m.ttq, 15)[self.eq_ids] if len(self.eq_ids) else np.array([])
+
         # 1 Hz: update the scales (only on real, in-session moves — pre-open zeros would shrink σ)
         if now_s - self.last_1hz >= 1.0 and learn_scales:
             self.last_1hz = now_s
@@ -103,15 +108,12 @@ class Domino:
                 # session data only. 09:00-09:15 pre-open prints are indicative auction prices (SBIN
                 # 962 -> 866 -> 944) and the pre-open ttq is the indicative auction quantity: on 19 Oct
                 # they left BHARTIARTL/SBIN scales ~1.8x realized and the HDFCBANK baseline ~7x off.
-                N = self._index_level(m, fut_id)
-                mi = self._moves(m, N)
                 a = np.abs(mi)
                 ok = np.isfinite(a)
                 self.sig_n[ok] += 1
                 alpha = np.maximum(1.0 / np.maximum(self.sig_n, 1), 1 - math.exp(-math.log(2) / config.SIGMA_HALF_LIFE_S))
                 self.sig = np.where(ok & np.isfinite(self.sig), self.sig + alpha * (a - self.sig),
                                     np.where(ok, np.maximum(a, 0.05), self.sig))
-                dv = m.change(m.ttq, 15)[self.eq_ids]
                 okv = np.isfinite(dv) & (dv >= 0)
                 av = 1 - math.exp(-math.log(2) / 600.0)
                 # council m19: fast start like the price scales, seeded only from a positive 15-s volume
@@ -126,34 +128,33 @@ class Domino:
         self.z, self.r15 = z, r15
         d = 1 if z >= 0 else -1
 
-        N = self._index_level(m, fut_id)
-        mi = self._moves(m, N)
         zi = mi / np.maximum(self.sig, 0.05)
-        dv = m.change(m.ttq, 15)[self.eq_ids] if len(self.eq_ids) else np.array([])
         with np.errstate(divide="ignore", invalid="ignore"):
             act = dv / self.vol15_base
-        act_ok = (act >= config.ACTIVITY_MIN) if warm else np.ones(len(self.eq_ids), bool)
+        act_ok = (act >= config.ACTIVITY_MIN) if warm else None
         fresh = np.isfinite(mi)
-        wtot = self.eq_w[fresh].sum() if fresh.any() else 0.0
-
-        def sync(direction):
-            sel = fresh & (np.sign(mi) == direction) & (np.abs(zi) >= config.RECRUIT_Z) & act_ok
-            return float(self.eq_w[sel].sum() / wtot) if wtot > 0 else 0.0
-
-        S_up, S_dn = sync(1), sync(-1)
-
-        def sync_novol(direction):          # D-100 observer/variant input: the same S without the volume test
-            sel = fresh & (np.sign(mi) == direction) & (np.abs(zi) >= config.RECRUIT_Z)
-            return float(self.eq_w[sel].sum() / wtot) if wtot > 0 else 0.0
-
-        S_up_nv, S_dn_nv = sync_novol(1), sync_novol(-1)
-        Mb = float(np.nansum(mi) * (100.0 / max(wtot, 1e-9))) if wtot > 0 else 0.0
-        if len(self.eq_ids) and fresh.any():
-            contrib = np.where(fresh, mi, 0.0)
-            tot = np.abs(contrib).sum()
-            conc = float(np.abs(contrib).max() / tot) if tot > 0 else 0.0
+        have_fresh = fresh.any()
+        wtot = self.eq_w[fresh].sum() if have_fresh else 0.0
+        if wtot > 0:
+            eligible = fresh & (np.abs(zi) >= config.RECRUIT_Z)
+            up, dn = eligible & (mi > 0), eligible & (mi < 0)
+            # D-100 keeps the same ordered weight sums without the activity gate.
+            S_up_nv = float(self.eq_w[up].sum() / wtot)
+            S_dn_nv = float(self.eq_w[dn].sum() / wtot)
+            if warm:
+                S_up = float(self.eq_w[up & act_ok].sum() / wtot)
+                S_dn = float(self.eq_w[dn & act_ok].sum() / wtot)
+            else:
+                S_up, S_dn = S_up_nv, S_dn_nv
+            Mb = float(np.nansum(mi) * (100.0 / max(wtot, 1e-9)))
         else:
-            conc = 0.0
+            S_up = S_dn = S_up_nv = S_dn_nv = Mb = 0.0
+        conc = 0.0
+        if have_fresh:
+            absolute = np.abs(np.where(fresh, mi, 0.0))
+            tot = absolute.sum()
+            if tot > 0:
+                conc = float(absolute.max() / tot)
 
         self._episode(now_s, z, d, m, fut_id, zi, S_up if d > 0 else S_dn, conc)
         self.state = {
@@ -161,9 +162,9 @@ class Domino:
             "S_up": S_up, "S_dn": S_dn, "S_up_nv": S_up_nv, "S_dn_nv": S_dn_nv, "Mb": Mb, "Mf": r15, "gap": Mb - r15,
             "conc": conc, "coverage": float(wtot), "warm": warm,
             "tiles": [
-                {"sym": self.eq_sym[j], "w": float(self.eq_w[j]),
-                 "m": _f(mi[j]), "z": _f(zi[j]), "act": _f(act[j]) if len(act) else None}
-                for j in range(len(self.eq_ids))
+                {"sym": sym, "w": w, "m": _f(move), "z": _f(score), "act": _f(activity)}
+                for sym, w, move, score, activity in zip(
+                    self.eq_sym, self.eq_w.tolist(), mi.tolist(), zi.tolist(), act.tolist(), strict=True)
             ],
         }
 
@@ -204,7 +205,7 @@ class Domino:
         if ep["fut_cross_t"] is None and abs(z) >= 2.0 and d == ep["dir"]:
             ep["fut_cross_t"] = now_s
         for j, sym in enumerate(self.eq_sym):
-            if sym not in ep["stock_cross"] and np.isfinite(zi[j]) and zi[j] * ep["dir"] >= 2.0:
+            if sym not in ep["stock_cross"] and math.isfinite(zi[j]) and zi[j] * ep["dir"] >= 2.0:
                 ep["stock_cross"][sym] = now_s
                 if ep["first"] is None:
                     ep["first"], ep["first_t"] = sym, now_s

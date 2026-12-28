@@ -1,0 +1,16 @@
+ok C-01 reproduced: a controller that resets on a reconnect leaves the stock row blank for a minute
+ok model · every interruption keeps valid candle pairs; the row is numeric on the first publication after it
+ok interrupt(): a main-feed quote never pairs across it; first numeric 60 s after the first publication behind it
+ok valid same-source endpoints survive an interruption; incompatible ones fail
+ok the future is a main-feed price: no same-minute comparison and no usual gap across an interruption
+ok the usual one-minute move survives an interruption for candles and dies with a reset
+ok how long after a silence the row is numeric again: at once, or at the first matched one-minute endpoint
+ok model · a backwards clock, a new day and another expiry wipe everything; no earlier vote returns
+ok a changed weight or weight date never pairs with the old one, for returns or the usual move
+ok interrupt() is idempotent, counted once and shown; reset() clears the count
+ok H-07 · freshness: what the stock process refused, each name’s age and endpoints, weight per horizon
+ok H-07 · 50 mapped / 50 fresh / 50 matched / 50 scored are four separate facts, on screen and in the record
+ok H-07 · time order is counted against the reverse order and never called a lead
+ok the score itself is unchanged: same value and quality as the docs/182 arithmetic, calls and puts
+ok facts stay bounded in the fullest state: ten badges, six tables, forty record keys
+PASS 15 constructed stock cases for docs/183 C-01 and H-07

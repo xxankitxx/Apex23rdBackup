@@ -1,0 +1,131 @@
+{
+ "variants": 601,
+ "distinct_outcomes": 374,
+ "rank_agreement": 0.102,
+ "chosen_first18": [
+  [
+   "A_total_either_from1_30",
+   5.88,
+   1.04
+  ],
+  [
+   "B_total_either_15-30-60",
+   5.27,
+   0.88
+  ],
+  [
+   "B_row_either_15-60-EOD",
+   5.22,
+   1.39
+  ],
+  [
+   "K_fam2_90_all",
+   5.17,
+   0.79
+  ],
+  [
+   "B_row_either_30-60-EOD",
+   5.1,
+   0.76
+  ],
+  [
+   "J_pause2_60_one_fam",
+   4.96,
+   0.86
+  ],
+  [
+   "B_total_either_15-60-EOD",
+   4.4,
+   1.2
+  ],
+  [
+   "I_paper_row_side_60",
+   4.36,
+   1.53
+  ]
+ ],
+ "chosen_last18": [
+  [
+   "I_paper_total_side_60-0",
+   3.22,
+   2.1
+  ],
+  [
+   "G_row_side_75-0",
+   3.06,
+   2.25
+  ],
+  [
+   "G_total_side_75-0",
+   2.97,
+   2.25
+  ],
+  [
+   "J_side_60+pause2_45_diff_fam",
+   2.91,
+   0.5
+  ],
+  [
+   "J_side_60+pause2_60_diff_fam",
+   2.91,
+   0.37
+  ],
+  [
+   "J_side_60+pause2_45_losers_only",
+   2.91,
+   1.33
+  ],
+  [
+   "J_side_60-0+pause2_45_any",
+   2.89,
+   0.76
+  ],
+  [
+   "I_paper_row_side_60-0",
+   2.77,
+   2.37
+  ]
+ ],
+ "A_total_side_from1_60": {
+  "first18_x": 1.8,
+  "first18_rank": 111,
+  "last18_x": 2.43,
+  "last18_rank": 29
+ },
+ "K_fam2_30_all": {
+  "first18_x": 3.02,
+  "first18_rank": 28,
+  "last18_x": 2.18,
+  "last18_rank": 66
+ },
+ "K_fam2_45_all": {
+  "first18_x": 2.67,
+  "first18_rank": 40,
+  "last18_x": 2.18,
+  "last18_rank": 66
+ },
+ "H_only_Leader_side_60": {
+  "first18_x": 1.37,
+  "first18_rank": 192,
+  "last18_x": 2.44,
+  "last18_rank": 24
+ },
+ "L_Leader_side_60+fam2_30_all": {
+  "first18_x": 3.31,
+  "first18_rank": 17,
+  "last18_x": 2.44,
+  "last18_rank": 24
+ },
+ "G_total_side_60-0": {
+  "first18_x": 2.49,
+  "first18_rank": 53,
+  "last18_x": 2.41,
+  "last18_rank": 42
+ },
+ "E_pause2_30_any": {
+  "first18_x": 1.11,
+  "first18_rank": 252,
+  "last18_x": 2.2,
+  "last18_rank": 62
+ }
+}

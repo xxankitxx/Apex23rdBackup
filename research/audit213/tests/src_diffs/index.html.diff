@@ -1,0 +1,94 @@
+--- before:research/ui30/break/K2/copy16/static/index.html
++++ now:apex/static/index.html
+@@ -72,3 +72,3 @@
+ 
+-  <section class="trades" id="sessionTrades" aria-label="Paper trades">
++  <section class="trades" id="sessionTrades" aria-label="Today's paper trades">
+     <div class="sec-head"><h2>Today's paper trades</h2><span id="tstats"></span></div>
+@@ -99,3 +99,3 @@
+   </section>
+-  <div class="heldcard" id="heldcard" role="group" aria-label="Held trade · factor changes"></div>
++  <div class="heldcard" id="heldcard" role="group" aria-label="The six market readings, at entry and now"></div>
+       </div>
+@@ -109,3 +109,5 @@
+         <summary><span>The six rows (one of the nine readings)</span><span id="insHeadline">Waiting for market data</span></summary>
++        <div id="srDay" role="region" aria-label="Support and resistance · daily high and low"></div>
+         <div id="insContent">
++          <div id="insSignal" role="group" aria-label="Direction, coverage, chart setup and exit depth"></div>
+           <div id="insOptions" role="group" aria-label="Compare an option" hidden>
+@@ -141,3 +143,4 @@
+             <p>Six rows share 100 points: average price lines 15, Nifty 50 stocks 20, queue change 30, open interest 12, tested levels 15, seller pressure 8. Each row gives its reading times its points times how much of its data is fresh. What is missing stays out and is shown as uncovered.</p>
+-            <p>A score needs 75 covered points and visible bids that take the whole quantity. None of the rows has a validated win rate, and related rows can share one market move. The rules row by row, and each change, are in documents 182, 184 and 187.</p>
++            <p>The evidence grade needs 75 covered points and verified quote, size and flow inputs. Net votes for the stronger side must exceed the other side by more than three to one. At least 35% of the directional weight must survive each of two separate checks. We remove the strongest source group, then independently test the worst missing evidence. Each margin uses at least 30 points as its denominator. AVWAP and tested levels form one group. Open interest and seller pressure form another. Stocks and queue each stand alone.</p>
++            <p>Well supported means the balance favours this option. Poorly supported means it opposes this option. Neither label confirms a candle, guarantees an exit or estimates a win rate. Check setup and exit depth separately. Each chart reserves half its budget for support and half for resistance. The original strict check remains available below.</p>
+           </details>
+@@ -148,3 +151,3 @@
+     </div>
+-  <section class="heavy" id="heavy" aria-label="Heavyweights">
++  <section class="heavy" id="heavy" aria-label="Heavyweights, last 15 seconds">
+     <div class="sec-head"><h2>Heavyweights, last 15 seconds <small>Engine basket · all fifty are under Fifty stocks, above</small></h2><span id="hwhint">in Nifty points</span></div>
+@@ -172,3 +175,3 @@
+       <div class="fold-in">
+-  <section class="cmt" id="cmt" aria-label="Live-trade commentary">
++  <section class="cmt" id="cmt" aria-label="Remarks">
+     <header class="cmt-head">
+@@ -217,3 +220,3 @@
+       <div class="fold-in">
+-  <section class="trace" id="trace" aria-label="Futures trace">
++  <section class="trace" id="trace" aria-label="Futures, last 5 minutes">
+     <div class="sec-head"><h2>Futures, last 5 minutes</h2><span id="tracehint"></span></div>
+@@ -222,3 +225,3 @@
+   </section>
+-  <section class="vortex" id="vortex" aria-label="Trigger">
++  <section class="vortex" id="vortex" aria-label="What the two live books wait for">
+     <div class="v-stage"><canvas id="tri"></canvas></div>
+@@ -276,3 +279,3 @@
+   </section>
+-  <section class="indb" id="indb" aria-label="Indicator breaches">
++  <section class="indb" id="indb" aria-label="Indicator breaches and setups">
+     <div class="sec-head"><h2>Indicator breaches and setups <small class="id-note">each reading that turned, newest first, with what followed such a turn on the recorded days</small></h2><span id="indbhint"></span></div>
+@@ -285,3 +288,3 @@
+       <div class="fold-in">
+-  <section class="mmap" id="mmap" aria-label="Open-interest money map">
++  <section class="mmap" id="mmap" aria-label="OI money map">
+     <div class="sec-head"><h2>OI money map <small>rupees standing at each strike · a picture of what has happened, not a forecast · display only</small></h2><span id="mmaphint"></span></div>
+@@ -289,3 +292,3 @@
+   </section>
+-  <section class="oimap" id="oimap" aria-label="Open interest map">
++  <section class="oimap" id="oimap" aria-label="Where the walls are">
+     <div class="sec-head"><h2>Where the walls are</h2><span id="pcr"></span></div>
+@@ -300,3 +303,3 @@
+   </section>
+-  <section class="ladder" id="ladder" aria-label="Hero contracts">
++  <section class="ladder" id="ladder" aria-label="Ten hero contracts">
+     <div class="sec-head"><h2>Ten hero contracts</h2><span id="expiry"></span></div>
+@@ -324,7 +327,7 @@
+       <div class="fold-in">
+-  <section class="shadow" id="shadow" aria-label="Shadow books">
+-    <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><span id="shhint"></span></div>
++  <section class="shadow" id="shadow" aria-label="Shadow books today">
++    <div class="sec-head"><h2>Shadow books today <small class="id-note">every book but the account, each on its own paper money · click a book for its trades</small></h2><a class="shadow24-link" href="/shadow-24" target="_blank" rel="noopener">Compare 24 after costs ↗</a><span id="shhint"></span></div>
+     <div id="shbody"><p class="pn-wait">No shadow book has traded yet today.</p></div>
+   </section>
+-  <section class="books" id="comparison" aria-label="Parallel books">
++  <section class="books" id="comparison" aria-label="Comparison books">
+     <div class="sec-head"><h2>Comparison books</h2><span id="lstat"></span></div>
+@@ -355,3 +358,3 @@
+ <div class="ht ht-opt ht-ce nodata" id="t-ce" title="This week's at-the-money call: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
+-      <span class="lbl"><span class="atmw">ATM </span>CE <span id="cek"></span></span>
++      <span class="lbl"><span class="atmw">ATM </span>CALL <span id="cek"></span></span>
+     <b class="val" id="atmce">—</b>
+@@ -361,3 +364,3 @@
+     <div class="ht ht-opt ht-pe nodata" id="t-pe" title="This week's at-the-money put: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
+-    <span class="lbl"><span class="atmw">ATM </span>PE <span id="pek"></span></span>
++    <span class="lbl"><span class="atmw">ATM </span>PUT <span id="pek"></span></span>
+     <b class="val" id="atmpe">—</b>
+@@ -377,3 +380,3 @@
+       <div class="fold-in">
+-  <aside id="liveProof" aria-label="Dashboard status">
++  <aside id="liveProof" aria-label="System and events: status">
+       <details id="proofDetails">
+@@ -400,2 +403,3 @@
+ <script src="/static/insight-model.js" defer></script>
++<script src="/static/insight-extremes.js" defer></script>
+ <script src="/static/session-panel.js" defer></script>

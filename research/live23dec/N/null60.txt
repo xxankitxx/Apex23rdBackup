@@ -1,0 +1,22 @@
+real: rank corr 0.0257, mean +3.22, trades 526
+shuffled 0: 0.0125 +2.08 378
+shuffled 1: 0.0173 -2.05 456
+shuffled 2: 0.0069 +4.99 401
+shuffled 3: -0.0107 +0.20 482
+shuffled 4: -0.0123 -2.37 265
+shuffled 5: 0.0230 -0.53 294
+shuffled 6: -0.0214 -5.73 268
+shuffled 7: -0.0122 -4.02 303
+shuffled 8: -0.0020 -3.33 321
+shuffled 9: 0.0044 -2.78 365
+shuffled 10: -0.0086 -0.21 270
+shuffled 11: -0.0169 -1.14 355
+shuffled 12: -0.0408 -4.06 349
+shuffled 13: -0.0198 +2.07 300
+shuffled 14: 0.0496 +2.35 411
+shuffled 15: -0.0195 -0.08 375
+shuffled 16: -0.0030 -1.41 320
+shuffled 17: -0.0113 -1.94 366
+shuffled 18: 0.0101 +0.35 279
+shuffled 19: -0.0042 +2.41 326
+real beats shuffled on correlation 19 of 20, on mean 19 of 20

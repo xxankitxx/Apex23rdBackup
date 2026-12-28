@@ -122,6 +122,17 @@ def test_phrasings_format_and_honesty_words():
                 assert re.search(r"\d", ph.format(**slots)), ("a confidence remark must cite a number", t.key, ph)
 
 
+def test_floor_messages_identify_triggers_without_promising_a_fill():
+    f = synthetic()
+    for key in ("conf.lock_armed", "warn.lock_near"):
+        item = cmt_hold._BY_KEY[key]
+        for text in item.phrasings:
+            line = text.format(**item.slots(f))
+            assert not re.search(r"banked|whatever|cannot give|protects|worst case|kept|in your pocket", line, re.I)
+            assert any(x in line for x in ("trigger", "armed", "checks"))
+    assert not cmt_hold._BY_KEY["conf.lock_armed"].when(dict(f, hold_lock_on=False))
+
+
 def test_confidence_honesty_guard():
     """No confidence-tone remark may fire within a quarter trail of the stop, nor when the bid shows a loss while the
     last print shows a gain, nor on stale data."""

@@ -1,0 +1,8 @@
+SHADOW 24 tracking 24 paper pairs. Session eaa17014. http://127.0.0.1:18781/shadow-24
+Worker priority verified. Sampled working set 204.9 MiB.
+One sample. 24 pairs. All 24 controls matched. Gateway read OK.
+Worker 7104 exited cleanly. Final state Stopped. Ring released.
+
+real	0m26.942s
+user	0m0.031s
+sys	0m0.109s

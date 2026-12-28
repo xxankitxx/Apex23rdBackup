@@ -1,0 +1,285 @@
+{
+ "crowd_A": {
+  "how": "Leader and Breakout refused when two thirds or more of the other books' same-side paper trades that FINISHED in the last hour won",
+  "lost": 70,
+  "trades": 219,
+  "lost_change": -9,
+  "end_rs": 771229967483,
+  "x": 4.377,
+  "x_first18": 2.156,
+  "x_last18": 2.03,
+  "x_live": 1.449,
+  "x_nobig": 4.375,
+  "x_costs": 1.116,
+  "deepest_fall_pct": -43.9,
+  "refused_losers_small_big": [
+   11,
+   5,
+   0
+  ],
+  "days_better_worse_same": [
+   9,
+   1,
+   26
+  ],
+  "rests_on_trades": 16,
+  "big_wins": [
+   45,
+   44
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": {
+   "lost": 8,
+   "trades": 17,
+   "end_rs": 88670,
+   "refused": [
+    [
+     "2026-12-14",
+     "12:11",
+     "noise_brk",
+     "PE",
+     -15.7,
+     "crowd A: same side already paid"
+    ]
+   ]
+  }
+ },
+ "crowd_B": {
+  "how": "Pullback (apex_edge) refused when 22+ same-side paper trades of other books finished at a loss in the last 15 minutes",
+  "lost": 73,
+  "trades": 222,
+  "lost_change": -6,
+  "end_rs": 313729108744,
+  "x": 1.781,
+  "x_first18": 1.226,
+  "x_last18": 1.447,
+  "x_live": 1.182,
+  "x_nobig": 1.797,
+  "x_costs": 1.038,
+  "deepest_fall_pct": -33.3,
+  "refused_losers_small_big": [
+   10,
+   5,
+   0
+  ],
+  "days_better_worse_same": [
+   7,
+   4,
+   25
+  ],
+  "rests_on_trades": 15,
+  "big_wins": [
+   45,
+   44
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": {
+   "lost": 8,
+   "trades": 17,
+   "end_rs": 100468,
+   "refused": [
+    [
+     "2026-12-15",
+     "09:38",
+     "apex_edge",
+     "PE",
+     -10.4,
+     "crowd B: same side losing now"
+    ]
+   ]
+  }
+ },
+ "crowd_C": {
+  "how": "Breakout refused when the fade books' same-side trades finished in the last hour made money on average (2+ of them)",
+  "lost": 68,
+  "trades": 212,
+  "lost_change": -11,
+  "end_rs": 290594031493,
+  "x": 1.649,
+  "x_first18": 1.157,
+  "x_last18": 1.425,
+  "x_live": 1.075,
+  "x_nobig": 1.646,
+  "x_costs": 1.042,
+  "deepest_fall_pct": -43.0,
+  "refused_losers_small_big": [
+   14,
+   6,
+   0
+  ],
+  "days_better_worse_same": [
+   11,
+   2,
+   23
+  ],
+  "rests_on_trades": 20,
+  "big_wins": [
+   43,
+   44
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": {
+   "lost": 8,
+   "trades": 17,
+   "end_rs": 88670,
+   "refused": [
+    [
+     "2026-12-14",
+     "12:11",
+     "noise_brk",
+     "PE",
+     -15.7,
+     "crowd C: fades paying on this side"
+    ]
+   ]
+  }
+ },
+ "crowd_D": {
+  "how": "Pullback refused when t28 books' same-side trades finished in the last 15 minutes averaged +4 % or more (3+ of them)",
+  "lost": 75,
+  "trades": 224,
+  "lost_change": -4,
+  "end_rs": 283639681591,
+  "x": 1.61,
+  "x_first18": 1.447,
+  "x_last18": 1.112,
+  "x_live": 1.0,
+  "x_nobig": 1.619,
+  "x_costs": 1.032,
+  "deepest_fall_pct": -43.9,
+  "refused_losers_small_big": [
+   4,
+   0,
+   0
+  ],
+  "days_better_worse_same": [
+   4,
+   0,
+   32
+  ],
+  "rests_on_trades": 4,
+  "big_wins": [
+   44,
+   44
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": {
+   "lost": 9,
+   "trades": 18,
+   "end_rs": 75719,
+   "refused": []
+  }
+ },
+ "crowd_AB": {
+  "how": "A and B together",
+  "lost": 64,
+  "trades": 214,
+  "lost_change": -15,
+  "end_rs": 1445133678439,
+  "x": 8.202,
+  "x_first18": 2.782,
+  "x_last18": 2.939,
+  "x_live": 1.713,
+  "x_nobig": 8.2,
+  "x_costs": 1.167,
+  "deepest_fall_pct": -32.6,
+  "refused_losers_small_big": [
+   21,
+   10,
+   0
+  ],
+  "days_better_worse_same": [
+   14,
+   4,
+   18
+  ],
+  "rests_on_trades": 31,
+  "big_wins": [
+   46,
+   44
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": {
+   "lost": 7,
+   "trades": 16,
+   "end_rs": 118190,
+   "refused": [
+    [
+     "2026-12-14",
+     "12:11",
+     "noise_brk",
+     "PE",
+     -15.7,
+     "crowd A: same side already paid"
+    ],
+    [
+     "2026-12-15",
+     "09:38",
+     "apex_edge",
+     "PE",
+     -10.4,
+     "crowd B: same side losing now"
+    ]
+   ]
+  }
+ },
+ "crowd_ABC": {
+  "how": "A, B and C together",
+  "lost": 56,
+  "trades": 200,
+  "lost_change": -23,
+  "end_rs": 1497426211116,
+  "x": 8.499,
+  "x_first18": 2.505,
+  "x_last18": 3.392,
+  "x_live": 1.59,
+  "x_nobig": 8.531,
+  "x_costs": 1.171,
+  "deepest_fall_pct": -31.6,
+  "refused_losers_small_big": [
+   31,
+   17,
+   0
+  ],
+  "days_better_worse_same": [
+   20,
+   4,
+   12
+  ],
+  "rests_on_trades": 48,
+  "big_wins": [
+   45,
+   44
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": {
+   "lost": 7,
+   "trades": 16,
+   "end_rs": 118190,
+   "refused": [
+    [
+     "2026-12-14",
+     "12:11",
+     "noise_brk",
+     "PE",
+     -15.7,
+     "crowd A: same side already paid"
+    ],
+    [
+     "2026-12-15",
+     "09:38",
+     "apex_edge",
+     "PE",
+     -10.4,
+     "crowd B: same side losing now"
+    ]
+   ]
+  }
+ }
+}

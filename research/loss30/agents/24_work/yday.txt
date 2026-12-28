@@ -1,0 +1,42 @@
+2y first half ch_break: after wide lost 187/411 -0.87 | after quiet lost 142/310 +0.54 | difference -1.41 (-3.01 to +0.21) days 88/72
+2y first half sq_expand: after wide lost 169/236 -2.29 | after quiet lost 141/209 -1.46 | difference -0.83 (-3.20 to +1.60) days 109/97
+2y first half noise_brk: after wide lost 119/291 +0.04 | after quiet lost 101/206 -0.68 | difference +0.72 (-1.30 to +2.76) days 79/72
+2y first half spot_dc12_t12_first: after wide lost 1611/2258 -1.40 | after quiet lost 1374/2016 -0.63 | difference -0.77 (-1.50 to -0.06) days 119/117
+2y first half ch_break+sq_expand+noise_brk+spot_dc12_t12_first+adv_expand: after wide lost 2086/3196 -1.27 | after quiet lost 1758/2741 -0.56 | difference -0.70 (-1.43 to +0.03) days 119/118
+2y first half orbfade+rev_fbreak+fade20: after wide lost 210/384 +1.27 | after quiet lost 206/321 -1.43 | difference +2.70 (+0.99 to +4.36) days 116/102
+2y first half random: after wide lost 357/578 -0.83 | after quiet lost 343/559 -0.80 | difference -0.03 (-1.11 to +1.01) days 119/117
+2y first half apex_edge: after wide lost 197/307 -1.02 | after quiet lost 130/200 -1.37 | difference +0.34 (-1.58 to +2.43) days 106/86
+2y first half orb_right: after wide lost 79/133 -0.08 | after quiet lost 70/130 +2.25 | difference -2.33 (-5.17 to +0.60) days 108/106
+2y second half ch_break: after wide lost 153/320 -0.37 | after quiet lost 108/236 +0.50 | difference -0.88 (-2.83 to +0.95) days 79/78
+2y second half sq_expand: after wide lost 128/172 -2.86 | after quiet lost 104/168 +0.57 | difference -3.44 (-6.22 to -0.71) days 92/92
+2y second half noise_brk: after wide lost 88/206 -0.83 | after quiet lost 87/216 +0.27 | difference -1.10 (-3.13 to +0.86) days 74/81
+2y second half spot_dc12_t12_first: after wide lost 1489/2213 -0.35 | after quiet lost 1370/2040 -0.65 | difference +0.30 (-0.36 to +0.97) days 117/120
+2y second half ch_break+sq_expand+noise_brk+spot_dc12_t12_first+adv_expand: after wide lost 1858/2911 -0.53 | after quiet lost 1669/2660 -0.39 | difference -0.14 (-0.81 to +0.52) days 117/120
+2y second half orbfade+rev_fbreak+fade20: after wide lost 207/398 +1.95 | after quiet lost 190/318 -0.35 | difference +2.30 (+0.66 to +3.93) days 105/104
+2y second half random: after wide lost 348/562 -0.99 | after quiet lost 357/565 -0.82 | difference -0.17 (-1.24 to +0.94) days 117/120
+2y second half apex_edge: after wide lost 141/249 +0.15 | after quiet lost 97/162 +0.24 | difference -0.09 (-2.04 to +1.99) days 98/84
+2y second half orb_right: after wide lost 83/144 -0.10 | after quiet lost 70/130 +0.53 | difference -0.63 (-3.28 to +2.03) days 109/106
+30 days ch_break: after wide lost 27/46 -2.89 | after quiet lost 19/47 +1.10 | difference -3.99 (-8.07 to -0.20) days 8/13
+30 days sq_expand: after wide lost 16/21 -5.51 | after quiet lost 18/39 +6.12 | difference -11.63 (-18.19 to -5.02) days 9/16
+30 days noise_brk: after wide lost 4/7 -4.31 | after quiet lost 7/19 +0.37 | difference -4.68 (-14.96 to +7.24) days 4/7
+30 days spot_dc12_t12_first: after wide lost 246/376 -0.36 | after quiet lost 522/790 -0.46 | difference +0.10 (-0.40 to +0.61) days 9/20
+30 days adv_expand: after wide lost 92/144 -1.78 | after quiet lost 88/182 +1.53 | difference -3.31 (-5.25 to -1.27) days 9/14
+30 days ch_break+sq_expand+noise_brk+spot_dc12_t12_first+adv_expand: after wide lost 385/594 -1.13 | after quiet lost 654/1077 +0.19 | difference -1.32 (-2.10 to -0.61) days 10/20
+30 days orbfade+rev_fbreak+fade20: after wide lost 11/21 +0.31 | after quiet lost 17/31 +1.92 | difference -1.61 (-8.59 to +5.25) days 8/14
+30 days random_entry: after wide lost 39/55 -1.84 | after quiet lost 68/109 -0.09 | difference -1.75 (-4.09 to +0.42) days 10/20
+30 days apex_edge: after wide lost 9/23 +6.62 | after quiet lost 27/53 +2.01 | difference +4.61 (+0.62 to +9.69) days 7/17
+30 days orb_right: after wide lost 6/12 +0.40 | after quiet lost 10/20 -0.50 | difference +0.90 (-5.74 to +8.49) days 10/19
+early16 spot_dc12_t12_first: after wide lost 254/391 -0.09 | after quiet lost 125/183 -0.71 | difference +0.62 (-0.24 to +1.42) days 10/4
+early16 ch_break+sq_expand+noise_brk+spot_dc12_t12_first+adv_expand: after wide lost 254/391 -0.09 | after quiet lost 125/183 -0.71 | difference +0.62 (-0.19 to +1.47) days 10/4
+early16 random_entry: after wide lost 38/51 -3.10 | after quiet lost 20/35 -1.08 | difference -2.01 (-4.90 to +0.84) days 10/5
+early16 apex_edge: after wide lost 5/12 +2.74 | after quiet lost 5/11 -0.31 | difference +3.05 (-3.64 to +12.14) days 6/4
+early16 orb_right: after wide lost 5/13 +3.64 | after quiet lost 2/6 +7.49 | difference -3.85 (-11.89 to +6.04) days 10/5
+
+index only, hundredths of a percent (1 = 2.4 points)
+2022-24 10-minute break n 6724 wrong way 3527 all days -0.33 (-0.41 to -0.00) after wide -0.39 after quiet -0.26 difference -0.11 (-0.51 to +0.29)
+2022-24 orbfade 60 min n 369 wrong way 185 all days +1.34 (-0.89 to +3.58) after wide +3.62 after quiet -1.30 difference +4.92 (+0.57 to +9.37)
+2022-24 orbfade to the middle, 17-point stop n 369 wrong way 228 all days +2.28 (+0.77 to +3.85) after wide +3.30 after quiet +1.11 difference +2.19 (-0.73 to +5.27)
+2024-26 10-minute break n 6624 wrong way 3460 all days -0.24 (-0.35 to +0.09) after wide -0.33 after quiet -0.15 difference -0.17 (-0.60 to +0.29)
+2024-26 orbfade 60 min n 368 wrong way 177 all days +1.96 (-0.32 to +4.28) after wide +6.43 after quiet -2.71 difference +9.14 (+4.63 to +13.73)
+2024-26 orbfade to the middle, 17-point stop n 368 wrong way 237 all days +1.76 (+0.42 to +3.15) after wide +3.86 after quiet -0.43 difference +4.29 (+1.54 to +6.82)
+[waited 51 s, ran 50 s, 390 MB]

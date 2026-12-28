@@ -1,0 +1,20 @@
+PASS first regressive input after restart cannot replace newer evidence
+PASS an invalid date cannot consume a pending same-day restore
+PASS old lower sequence cannot manufacture a gap or reset
+PASS duplicate sequence cannot freshen evidence
+PASS stale publication excluded independently of an unseen sequence
+Observer failure 1 Error
+PASS rename failure preserves file and avoids duplicate detail on same-second retry
+PASS unreadable prior log keeps daily byte limit closed until stat succeeds
+PASS same-second pause retained, attributed separately from recorder loss
+PASS transient lock and detail failure preserve snapshot
+PASS wrong-day counters and missing seconds cannot leak into next session
+PASS generation tag ends the snapshot and pause/recovery bypass the one-second throttle
+PASS partially restored analytics cannot strand the observer
+PASS malformed line or wrong clock is observed, not a missing sequence
+PASS same-second recovery from invalid lag gets a fresh account of availability
+PASS restarted observer does not double log an unchanged transaction in the same second
+PASS near-cap stat failure never reopens a full log
+PASS position, stale mark and resolution changes are retained at one ATM
+PASS future timestamp and old build are never restored
+{ passed: 18, failed: 0 }

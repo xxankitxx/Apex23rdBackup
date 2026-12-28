@@ -13,6 +13,7 @@ Runs as its own process so nothing that thinks shares its interpreter.
 Run via:  python run_apex.py live   (the supervisor starts this module)
 """
 import json
+import math
 import os
 import sys
 
@@ -187,11 +188,8 @@ def connect_stream(breeze, wait_timeout=WS_CONNECT_WAIT_S):
         h.sio.connect(bcfg.LIVE_STREAM_URL, headers=dict(STREAM_HEADERS), auth=auth,
                       transports="websocket", wait_timeout=wait_timeout)
     except Exception as e:
-        try:
-            h.sio.reconnection = False
-            h.sio.disconnect()
-        except Exception:
-            pass
+        breeze.sio_rate_refresh_handler = h
+        drop_stream(breeze)
         why = f"{type(e).__name__}: {str(e)[:160]}"
         if reasons:
             why += f" — server said: {reasons[-1]}"
@@ -230,6 +228,19 @@ def install_sync_dispatch():
         return orig(self, pkt)
 
     cls._receive_packet = _receive_packet
+    # Engine.IO starts a dedicated read thread on each WebSocket connection.
+    # Match the engine thread at loop entry, outside all packet callbacks.
+    reader = getattr(cls, "_read_loop_websocket", None)
+    if callable(reader) and os.name == "nt" and os.environ.get("APEX_LAUNCH_MODE") == "live":
+        from .host_perf import live_dispatch
+
+        def read_socket(self, *args, **kwargs):
+            with live_dispatch("websocket", log):
+                return reader(self, *args, **kwargs)
+
+        cls._read_loop_websocket = read_socket
+    elif os.name == "nt" and os.environ.get("APEX_LAUNCH_MODE") == "live":
+        log("WARNING: websocket scheduling unchanged, read loop hook unavailable")
     cls._apex_sync = True
     log("engineio: messages dispatched in the read loop, in order (D-106)")
     return True
@@ -243,8 +254,14 @@ def drop_stream(breeze):
             h.sio.reconnection = False
             h.sio.disconnect()
         except Exception:
-            pass
+            if getattr(getattr(h, "sio", None), "connected", False):
+                return False
+        # A refused disconnect must never orphan a socket that can still
+        # call the packet handler. Retain it for the next bounded attempt.
+        if getattr(getattr(h, "sio", None), "connected", False):
+            return False
     breeze.sio_rate_refresh_handler = None
+    return True
 
 
 class RestLedger:
@@ -299,6 +316,29 @@ def chain_wait_s(sec_of_day, used, cap=None, base=None):
     if sec_of_day >= end:
         return base
     return max(base, (end - sec_of_day) / left)
+
+
+def _subscription_ok(reply):
+    """Reject explicit SDK failures. A message-only result is also supported.
+
+    This is a local request result, never evidence of quote or depth arrival.
+    """
+    if not isinstance(reply, dict) or not reply or reply.get("Error") or reply.get("error"):
+        return False
+    if any(k in reply and (not reply[k] or str(reply[k]).strip().lower() in {"false", "0", "no"})
+           for k in ("Success", "success")):
+        return False
+    # The installed SDK returns a message-only object on subscription.
+    # A negative message must not consume a slot or advance feed state.
+    message = str(reply.get("message") or reply.get("Message") or "").strip().lower()
+    if any(term in message for term in ("not subscribed", "unsubscribed", "not connected",
+                                         "failed", "rejected", "denied", "error", "exception")):
+        return False
+    if not message and not any(k in reply for k in ("Success", "success", "Status", "status")):
+        return False
+    status = str(reply.get("Status", reply.get("status", ""))).strip().lower()
+    return not ((status.isdecimal() and int(status) >= 400)
+                or status in {"failed", "failure", "error", "rejected"})
 
 
 class BreezeFeed:
@@ -402,9 +442,10 @@ class BreezeFeed:
                 self.breeze.generate_session(api_secret=c["api_secret"], session_token=c["session_token"])
             except Exception as e:                  # 13 Nov: say what to do, not only the SDK's traceback
                 if "session key is expired" in str(e).lower() or "could not authenticate" in str(e).lower():
-                    log("LOGIN REFUSED: the broker says today's session token is expired or wrong. Get a fresh "
-                        "session token from the broker's login page and save it in the secrets file; the feed "
-                        "starts again by itself once the file changes.")
+                    log("LOGIN REFUSED: the broker says today's session token is expired or wrong. Leave this "
+                        "window open. In a second window, in this folder, run:  py -3.13 run_apex.py session"
+                        + (f" --profile {self.profile}" if self.profile else "") +
+                        "  and paste the new session value. The feed starts again by itself within about 10 s.")
                     raise LoginRefused(str(e)) from None
                 raise
             log(f"generate_session: done in {time.monotonic() - t0:.1f} s")
@@ -434,6 +475,11 @@ class BreezeFeed:
                           str(int(strike)) if strike else "", right, depth)
         if not q:
             return None
+        if d:
+            segment, _, token_id = (q if isinstance(q, str) else "").partition(".1!")
+            if not segment.isdecimal() or not token_id.isdecimal() or d != f"{segment}.2!{token_id}":
+                log("Unmatched depth token omitted · retaining primary quote")
+                d = None
         i = self.reg.add(key, kind, sym, q, strike, right,
                          expiry.isoformat() if expiry else "", depth=bool(d), hero=hero,
                          seg="eq" if exch == "NSE" else "fo", depth_token=d, **extra)
@@ -463,7 +509,7 @@ class BreezeFeed:
             if not ok:
                 log(f"{name}: no working code among {universe.INDEX_CODES[name]} — absent today")
         spot = self.rest_spot()
-        if spot <= 0:
+        if not math.isfinite(spot) or spot <= 0:
             raise SystemExit("Could not read Nifty spot by REST — session/market issue.")
         self.band_center = round(spot / config.STRIKE_STEP) * config.STRIKE_STEP
         self.add_options(self.band_center)
@@ -563,9 +609,9 @@ class BreezeFeed:
         for k in range(0, len(toks), 50):
             chunk = toks[k:k + 50]
             r = self.breeze.subscribe_feeds(stock_token=chunk)
-            if not isinstance(r, dict):
+            if not _subscription_ok(r):
                 bad += 1
-                log(f"subscribe rejected: {str(r)[:120]}")
+                log(f"subscribe rejected ({len(chunk)} streams)")
             else:
                 self.subscribed.update(chunk)
         log(f"subscribed {len(self.subscribed)} streams ({bad} rejected batches)")
@@ -591,10 +637,18 @@ class BreezeFeed:
             if int(self.t.c("stop")):
                 return False
             try:
-                drop_stream(self.breeze)         # never reuse a half-dead client
+                if drop_stream(self.breeze) is False:
+                    raise RuntimeError("previous websocket is still connected")
                 connect_stream(self.breeze)      # real error text, 15 s wait (SDK: 3 s, one-liner)
                 self.subscribed.clear()
+                self._depth_center = None
+                self._dashboard_depths = set()
+                self._depth_next = 0.
+                self._band_retry_at = None
                 if self.subscribe_all():
+                    # 23 Dec: silence counts from here. After an outage longer than 30 s the old time was still held,
+                    # so the main loop could tear the new connection down before its first packet.
+                    self.last_msg = time.monotonic()
                     self.t.set("feed_state", 2)
                     if t_down is not None:
                         d = time.monotonic() - t_down
@@ -607,6 +661,10 @@ class BreezeFeed:
             except Exception as e:
                 hint = stream_hint(str(e))
                 log(f"ws connect failed ({attempt}): {e}" + (f" — {hint}" if hint else ""))
+            # A partially joined final socket could keep last_msg fresh
+            # indefinitely and prevent the silence watchdog from retrying.
+            drop_stream(self.breeze)
+            self.subscribed.clear()
             if not self._nap(wait):
                 return False
         self.t.set("feed_state", 4)
@@ -710,6 +768,18 @@ class BreezeFeed:
         write_chain(self.t, payload)
         self.rec.put("chain", time.time_ns(), payload)
 
+    def _note_quiet(self, in_mkt):
+        """23 Dec: log a silent stretch of the whole stream that ended by itself. The tapes hold several of about 10 s
+        a day that no log showed (the 30 s reconnect never came into it). Main loop only, never in the packet path."""
+        idle = time.monotonic() - self.last_msg
+        worst = getattr(self, "_quiet", 0.0)
+        if in_mkt and idle > QUIET_LOG_S:
+            self._quiet = max(worst, idle)
+        elif worst:
+            self._quiet = 0.0
+            log(f"no packets on any stream for about {worst:.0f} s, " +
+                ("then the stream resumed" if idle <= QUIET_LOG_S else "up to the end of market hours"))
+
     def _record_health(self):
         """Sample outside the socket callback. Retain counts across feed restarts."""
         if not hasattr(self, "_rec_base"):
@@ -763,9 +833,12 @@ class BreezeFeed:
                     now = config.now_ist()
                     in_mkt = (config.is_trading_day(now.date())
                               and config.mins(config.MARKET_OPEN) <= config.hm(now) <= config.mins(config.MARKET_CLOSE))
-                    if in_mkt and time.monotonic() - self.last_msg > 30:
-                        log("no packets for 30 s in market hours — reconnecting")
+                    self._note_quiet(in_mkt)
+                    failed = self.t.c("feed_state") == 4
+                    if in_mkt and (failed or time.monotonic() - self.last_msg > 30):
+                        log("retrying failed feed" if failed else "no packets for 30 s in market hours — reconnecting")
                         self.last_msg = time.monotonic()
+                        self._quiet = 0.0               # reconnect() reports this one itself
                         self.reconnect()
                     self.maybe_recenter()
                     time.sleep(0.25)
@@ -774,6 +847,88 @@ class BreezeFeed:
         finally:
             self.shutdown()
 
+    def display_targets(self, now):
+        # Engine publishes one atomic time/strike pair per field. Never infer
+        # the forward ATM from spot, or use an old hint after a stalled engine.
+        def hint(name):
+            stamp, code = divmod(int(self.t.c(name)), 1_000_000)
+            return code if 0 <= now-stamp <= 4 else 0
+
+        atm, code = hint("display_atm"), hint("display_held")
+        if not atm or atm % config.STRIKE_STEP or abs(atm-self.band_center) >= config.WEEKLY_BAND*config.STRIKE_STEP:
+            return None, None
+        strike, put = divmod(code, 2)
+        held = (strike, "PE" if put else "CE") if strike and not strike % config.STRIKE_STEP else None
+        return atm, held
+
+    def follow_dashboard_depth(self, atm, held=None):
+        """Promote existing quotes for the eight roles and exact held contract.
+        Outside the packet callback. Do not change strike selection, orders, or
+        the regular 30 second band policy, and never tear down an active depth.
+        """
+        if getattr(self, "_depth_center", None) == (atm, held):
+            return
+        if time.monotonic() < getattr(self, "_depth_next", 0.):
+            return
+        self._depth_next = time.monotonic() + 2
+        # An existing quote and its depth share the numeric registry id. Keep
+        # the optional subscriptions separate, without changing the registry,
+        # waking the engine's reindexer or delaying the normal re-centre.
+        if (int(self.t.c("rec_state")) != 1 or int(self.t.c("rec_backlog")) > 0
+                or int(self.t.c("rec_dropped")) > 0 or int(self.t.c("packet_errors")) > 0):
+            self._depth_next = time.monotonic() + 10
+            return
+        extras = getattr(self, "_dashboard_depths", set())
+        missing = set()
+        complete = True
+        targets = [(int(atm + d*j*config.STRIKE_STEP), rr)
+                   for rr, d in (("CE", -1), ("PE", 1)) for j in (-1, 0, 1, 2)]
+        if held and held not in targets:
+            targets.insert(0, held)
+        first = None
+        for k, rr in targets:
+            right = "call" if rr == "CE" else "put"
+            key = f"NIFTY|OPT|{self.w0}|{k}|{rr}"
+            idx = self.reg.by_key.get(key)
+            if idx is None:
+                complete = False
+                continue
+            row = self.reg.items[idx]
+            if row.get("depth_token"):
+                continue
+            quote, depth = self.token("NFO", "NIFTY", "options", config.ws_expiry(self.w0),
+                                      str(k), right, True)
+            # The packet reader splits at the first "!". A matching suffix
+            # alone can name a different stream or an unroutable packet.
+            segment, _, token_id = (quote if isinstance(quote, str) else "").partition(".1!")
+            if (not segment.isdecimal() or not token_id.isdecimal() or quote != row.get("token")
+                    or not isinstance(depth, str) or depth != f"{segment}.2!{token_id}"
+                    or self.reg.by_token["fo"].get(token_id) != idx):
+                complete = False
+                continue
+            if depth not in self.subscribed:
+                if (k, rr) == held:
+                    first = depth
+                missing.add(depth)
+        if missing:
+            # Never unsubscribe primary data. At most eight optional additions
+            # per connection, excluding ones subsequently taken into the band.
+            extras = extras.difference(it.get("depth_token") for it in self.reg.items)
+            if len(extras | missing) > 8:
+                complete = False
+                missing = set(sorted(missing, key=lambda x: (x != first, x))[:max(0, 8-len(extras))])
+                self._depth_next = time.monotonic() + 30
+                if not missing:
+                    return
+            answer = self.breeze.subscribe_feeds(stock_token=sorted(missing))
+            if not _subscription_ok(answer):
+                self._depth_next = time.monotonic() + 30
+                return
+            self.subscribed.update(missing)
+            self._dashboard_depths = extras | missing
+        if complete:
+            self._depth_center = (atm, held)
+
     def maybe_recenter(self):
         # 7 Nov (review 4.3): runs on the main thread and changes reg.by_token while the read loop reads it. Safe
         # under the GIL (a new token can miss one packet); do not widen feed.lock to cover it. Live, the table's
@@ -781,12 +936,6 @@ class BreezeFeed:
         if getattr(self, "_reg_retry", False):           # 13 Nov (R13 idea 7): a refused save is retried here
             if not self._save_registry():
                 return
-        i = self.reg.by_key.get("NIFTY|SPOT")
-        if i is None:
-            return
-        spot = float(self.t.rows["ltp"][i])
-        if not spot or spot != spot:
-            return
         now = config.now_ist()
         # D-104 (council m18/m17): re-centre only in the continuous session and only after spot has
         # stayed beyond the threshold for RECENTER_HOLD_S. On 19 Oct the 09:00 pre-open indicative
@@ -795,7 +944,28 @@ class BreezeFeed:
         if not (config.mins(config.MARKET_OPEN) <= config.hm(now) < config.mins(config.MARKET_CLOSE)):
             self._recenter_since = None
             return
+        retry_at = getattr(self, "_band_retry_at", None)
+        if retry_at is not None and time.monotonic() >= retry_at and self.t.c("feed_state") == 2:
+            self._subscribe_band()
+        i = self.reg.by_key.get("NIFTY|SPOT")
+        if i is None:
+            return
+        spot = float(self.t.rows["ltp"][i])
+        if not math.isfinite(spot) or spot <= 0:
+            self._recenter_since = None
+            return
         atm = round(spot / config.STRIKE_STEP) * config.STRIKE_STEP
+        # Only perform optional work when the primary band is stable. Never
+        # put secondary subscription lookup ahead of a required re-centre.
+        if (abs(atm-self.band_center) < config.RECENTER_STRIKES * config.STRIKE_STEP
+                and getattr(self, "_band_retry_at", None) is None and self.t.c("feed_state") == 2):
+            try:
+                display, held = self.display_targets(time.time())
+                if display:
+                    self.follow_dashboard_depth(display, held)
+            except Exception as exc:
+                self._depth_next = time.monotonic() + 30
+                log(f"Dashboard depth coverage incomplete ({type(exc).__name__})")
         if abs(atm - self.band_center) < config.RECENTER_STRIKES * config.STRIKE_STEP:
             self._recenter_since = None
             return
@@ -826,8 +996,19 @@ class BreezeFeed:
             log("registry saved after a refused swap")
         self._reg_retry = False
         self.rec.put("reg", time.time_ns(), [dict(row) for row in self.reg.items])
-        self.subscribe_all()
+        self._subscribe_band()
         return True
+
+    def _subscribe_band(self):
+        # A registry swap and an SDK join are separate operations. Retain
+        # successful batches and retry only missing streams on the main loop.
+        try:
+            if self.subscribe_all():
+                self._band_retry_at = None
+                return
+        except Exception as exc:
+            log(f"Band subscription incomplete ({type(exc).__name__})")
+        self._band_retry_at = time.monotonic() + 30
 
     def shutdown(self):
         try:
@@ -845,6 +1026,7 @@ class BreezeFeed:
             f"{self.rec.lines} lines; {self.bad_packets} bad packets)")
 
 
+QUIET_LOG_S = 5.0                              # 23 Dec: a silence of the whole stream longer than this is logged
 WRITE_CHAIN_FAILS = [0]
 EXIT_LOGIN_REFUSED = 3                         # 13 Nov (R13 idea 8): run_apex.py waits for a new token on this code
 
@@ -882,6 +1064,8 @@ def main():
     signal.signal(signal.SIGINT, signal.SIG_IGN)   # Ctrl+C is the supervisor's: it sets ctrl.stop
     profile = sys.argv[1] if len(sys.argv) > 1 else ""
     LOG = open(os.path.join(config.LOG_DIR, "feed.log"), "a", encoding="utf-8")
+    from .host_perf import ensure_live_priority
+    ensure_live_priority("apex.feed_breeze", log)
     log(f"starting (TLS trust: {install_trust()})")
     t = Table()
     feed = None
@@ -894,10 +1078,12 @@ def main():
             except Exception:
                 pass
     try:
+        if int(t.c("feed_state")) == 8:             # started again with a fresh token: the old refusal is over
+            t.set("feed_state", 0)
         feed = BreezeFeed(t, profile)
         feed.run()
     except LoginRefused:
-        _close_tape(); t.set("feed_state", 4)
+        _close_tape(); t.set("feed_state", 8)       # 23 Dec: its own state, so the page can say what to do
         LOG.flush()
         sys.exit(EXIT_LOGIN_REFUSED)
     except SystemExit as e:

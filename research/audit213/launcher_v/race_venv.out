@@ -1,0 +1,3 @@
+{"tag": "venv", "run": 0, "query_started_s": 0.06, "query_returned_s": 6.67, "engine_imported_s": 11.61, "worker_started_s": 11.94, "others": 11, "heavy_all": 4, "worker_lines_in_warning": 0, "line": ""}
+{"tag": "venv", "run": 1, "query_started_s": 0.06, "query_returned_s": 5.4, "engine_imported_s": 8.82, "worker_started_s": 8.99, "others": 13, "heavy_all": 6, "worker_lines_in_warning": 0, "line": ""}
+{"tag": "venv", "run": 2, "query_started_s": 0.06, "query_returned_s": 4.78, "engine_imported_s": 8.56, "worker_started_s": 8.8, "others": 9, "heavy_all": 4, "worker_lines_in_warning": 0, "line": ""}

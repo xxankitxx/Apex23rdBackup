@@ -93,11 +93,13 @@ class Idea:
             return None, 0
         # overlapping 60-s changes: for each second t, S(t) - S(t-60) (nearest sample at or before t-60)
         j = np.searchsorted(T, T - LAG_S, side="right") - 1
-        m = (j >= 0) & (T - T[np.maximum(j, 0)] >= LAG_S - 2) & (T - T[np.maximum(j, 0)] <= LAG_S + 5)
-        if m.sum() < 10:
-            return None, int(m.sum())
+        lag = T - T[np.maximum(j, 0)]
+        m = (j >= 0) & (lag >= LAG_S - 2) & (lag <= LAG_S + 5)
+        count = int(m.sum())
+        if count < 10:
+            return None, count
         d = S[m] - S[j[m]]
-        return float(np.mean(d * d)), int(m.sum())
+        return float(np.mean(d * d)), count
 
     def _settle(self, raw):
         """hysteresis + persistence -> shown state"""

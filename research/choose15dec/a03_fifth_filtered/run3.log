@@ -1,0 +1,68 @@
+four costs live10 {'end_rs': 140162, 'trades': 65, 'lost': 33, 'won': 32, 'up_days': 5, 'down_days': 5, 'worst_day_pct': -17.2, 'deepest_fall_pct': -66.8} costs all {'end_rs': 14299346, 'trades': 257, 'lost': 126, 'won': 131, 'up_days': 23, 'down_days': 13, 'worst_day_pct': -39.6, 'deepest_fall_pct': -71.7}
+after=11.5                                                 H1     2,972,686 | H2 22,156,070 | all    676,617,185  553 L265 | live  371,957 | cost    7,697,573 | add H1 145 L 76 0.99 blk 16 | add all 317 L159 0.73 blk 28 | d +16 -18
+after=12.5                                                 H1     6,728,626 | H2 41,738,747 | all  2,875,049,277  463 L210 | live  714,699 | cost   17,241,607 | add H1  95 L 45 2.01 blk 12 | add all 220 L103 1.36 blk 20 | d +19 -14
+after=13                                                   H1     4,489,493 | H2 19,508,227 | all    895,544,349  424 L193 | live  534,902 | cost   12,256,846 | add H1  80 L 35 1.56 blk  9 | add all 178 L 84 0.99 blk 15 | d +17 -15
+after=13.5                                                 H1     2,076,501 | H2  8,750,704 | all    186,089,899  385 L184 | live  267,866 | cost    7,973,151 | add H1  65 L 32 1.07 blk  5 | add all 136 L 71 0.39 blk  8 | d +12 -17
+after=14                                                   H1     3,338,678 | H2  5,459,504 | all    186,948,926  343 L165 | live  190,074 | cost    9,713,911 | add H1  39 L 19 1.93 blk  4 | add all  93 L 52 0.07 blk  7 | d +16 -15
+after=11.5 timing=exit                                     H1     3,830,914 | H2 18,348,533 | all    721,476,784  527 L246 | live  199,772 | cost    8,716,027 | add H1 126 L 63 1.16 blk 12 | add all 291 L142 0.66 blk 25 | d +19 -16
+after=12.5 timing=exit                                     H1     6,349,683 | H2 26,054,471 | all  1,700,284,658  453 L203 | live  391,285 | cost   14,488,794 | add H1  92 L 37 3.88 blk 13 | add all 213 L 96 1.95 blk 21 | d +17 -15
+after=13 timing=exit                                       H1     3,967,540 | H2 17,561,139 | all    716,097,774  411 L186 | live  329,421 | cost   11,465,188 | add H1  74 L 32 1.58 blk  7 | add all 163 L 77 0.89 blk 12 | d +17 -15
+after=13.5 timing=exit                                     H1     2,059,494 | H2 10,296,329 | all    216,504,988  378 L180 | live  305,082 | cost    8,563,804 | add H1  57 L 28 1.11 blk  4 | add all 128 L 67 0.5 blk  7 | d +14 -17
+after=14 timing=exit                                       H1     5,445,075 | H2  4,894,608 | all    272,970,936  345 L163 | live  156,261 | cost   11,845,934 | add H1  39 L 15 3.17 blk  4 | add all  93 L 49 0.47 blk  7 | d +14 -16
+fast=5 after=12                                            H1     7,405,752 | H2  9,550,584 | all    724,254,537  277 L124 | live  218,950 | cost   17,512,527 | add H1  20 L  7 10.85 blk  7 | add all  29 L 11 7.13 blk  9 | d +16 -9
+fast=8 after=12                                            H1     4,238,249 | H2  3,858,193 | all    167,429,556  294 L141 | live  152,302 | cost   13,004,555 | add H1  28 L 15 6.01 blk  8 | add all  49 L 28 1.57 blk 12 | d +10 -14
+wins=1 after=12                                            H1     1,380,562 | H2 37,304,444 | all    524,802,508  487 L234 | live  646,153 | cost    7,670,618 | add H1 109 L 62 0.08 blk 12 | add all 240 L123 0.71 blk 17 | d +15 -19
+after=12 quiet=30                                          H1     3,624,148 | H2 14,693,023 | all    548,522,077  399 L189 | live  281,886 | cost   10,297,894 | add H1  75 L 40 2.03 blk 10 | add all 151 L 77 0.91 blk 15 | d +16 -13
+after=12 quiet=60                                          H1     2,195,841 | H2 11,500,107 | all    258,092,265  344 L157 | live  267,346 | cost   10,105,349 | add H1  43 L 20 0.49 blk  7 | add all  90 L 42 -0.0 blk  8 | d +13 -15
+up=20 after=12                                             H1     3,508,188 | H2 32,286,456 | all  1,167,417,262  512 L241 | live  541,773 | cost   10,161,550 | add H1 111 L 59 1.27 blk 15 | add all 274 L135 0.92 blk 26 | d +16 -17
+up=40 after=12                                             H1     5,149,331 | H2 35,630,333 | all  1,879,740,789  446 L202 | live  647,752 | cost   15,741,058 | add H1  72 L 34 2.39 blk 11 | add all 205 L 96 1.37 blk 21 | d +18 -14
+after=12 drop=True                                         H1     1,281,590 | H2 14,489,970 | all    191,563,105  386 L185 | live  518,980 | cost    8,237,686 | add H1  65 L 34 -0.64 blk  8 | add all 139 L 73 -0.02 blk 14 | d +17 -16
+after=12 n_add=2                                           H1     1,838,455 | H2 30,134,053 | all    566,189,319  617 L294 | live  644,785 | cost    2,387,979 | add H1 155 L 79 0.63 blk 16 | add all 388 L192 0.59 blk 34 | d +18 -15
+fam=True after=12                                          H1     2,085,773 | H2 33,767,303 | all    726,266,037  536 L259 | live  781,314 | cost    7,038,813 | add H1 130 L 71 0.78 blk 15 | add all 301 L153 0.76 blk 28 | d +14 -20
+mint=2 after=12                                            H1     3,480,469 | H2 36,480,890 | all  1,308,814,476  518 L244 | live  606,012 | cost   10,147,578 | add H1 119 L 63 1.18 blk 15 | add all 280 L138 0.94 blk 26 | d +16 -18
+prev=5 after=12                                            H1     2,447,112 | H2  3,319,934 | all     83,396,942  422 L202 | live   87,657 | cost    5,748,535 | add H1  66 L 31 1.57 blk 11 | add all 185 L 98 0.13 blk 24 | d +14 -19
+wins=1 fast=3 timing=exit                                  H1    13,450,092 | H2  9,972,808 | all  1,383,164,071  284 L126 | live  190,626 | cost   18,444,144 | add H1  28 L 11 7.52 blk 12 | add all  42 L 18 4.93 blk 16 | d +14 -13
+fast=3 quiet=30 timing=exit                                H1    12,525,773 | H2 12,039,772 | all  1,548,487,124  270 L119 | live  325,511 | cost   19,498,443 | add H1  14 L  5 17.37 blk  9 | add all  23 L  9 10.46 blk 11 | d +16 -8
+fast=3 drop=True timing=exit                               H1     8,263,481 | H2  8,648,677 | all    738,286,360  276 L122 | live  140,560 | cost   17,115,118 | add H1  22 L  7 5.59 blk  9 | add all  31 L 13 2.92 blk 13 | d +14 -11
+up=20 fast=3 timing=exit                                   H1    10,808,203 | H2 15,185,087 | all  1,696,156,443  276 L125 | live  283,326 | cost   19,837,437 | add H1  30 L 13 9.06 blk 13 | add all  34 L 16 8.37 blk 16 | d +15 -8
+fast=3 after=12 timing=exit                                H1     5,218,677 | H2 10,712,859 | all    571,607,027  277 L124 | live  221,622 | cost   16,956,407 | add H1  20 L  9 9.08 blk  7 | add all  27 L 11 6.32 blk  7 | d +15 -7
+fast=3 fam=True timing=exit                                H1    12,039,410 | H2  4,885,401 | all    605,230,389  315 L148 | live  134,840 | cost   14,960,730 | add H1  50 L 22 5.71 blk 16 | add all  79 L 43 2.25 blk 22 | d +12 -17
+fast=3 n_add=2 timing=exit                                 H1    43,838,277 | H2  6,935,810 | all  3,144,426,424  301 L134 | live  192,115 | cost   21,480,517 | add H1  42 L 18 7.9 blk 19 | add all  65 L 31 4.33 blk 26 | d +13 -11
+mint=2 fast=3 timing=exit                                  H1    10,485,894 | H2  6,327,147 | all    684,545,366  298 L140 | live  132,767 | cost   16,739,638 | add H1  43 L 21 6.3 blk 15 | add all  60 L 33 3.25 blk 20 | d +11 -15
+fast=2 timing=exit                                         H1     3,628,370 | H2 15,438,424 | all    573,282,330  273 L121 | live  273,098 | cost   14,080,314 | add H1  22 L  8 4.96 blk  9 | add all  25 L 10 3.97 blk 11 | d +18 -4
+fast=4 timing=exit                                         H1     6,926,351 | H2  7,701,107 | all    551,844,142  294 L135 | live  222,116 | cost   15,771,265 | add H1  38 L 17 6.75 blk 18 | add all  63 L 31 3.46 blk 29 | d +13 -15
+saved A_chosen_on_first18_slow_books_only fast=3 timing=exit                                         H1    11,935,625 | H2  6,986,529 | all    861,554,171  292 L132 | live  172,829 | cost   17,690,635 | add H1  39 L 16 7.37 blk 16 | add all  56 L 26 4.26 blk 22 | d +13 -13
+  day-by-day (live days):
+    2026-10-27 replay trades 15 lost 3 day % 846.06 four % 1061.05 four trades 12 blocked 1 {'spot_dc12_t12_r002': 1, 'p05_adaptive': 3}
+    2026-11-17 replay trades 10 lost 3 day % 501.67 four % 347.08 four trades 9 blocked 0 {'sq_expand': 1}
+    2026-11-30 live trades 11 lost 4 day % -2.77 four % 11.37 four trades 5 blocked 2 {'thr_hw': 7, 'thr_sis': 1}
+    2026-12-01 live trades 14 lost 7 day % 11.46 four % 53.47 four trades 13 blocked 0 {'straddle_spike': 1}
+    2026-12-02 live trades 5 lost 1 day % 12.79 four % 12.16 four trades 4 blocked 0 {'n01_release': 1}
+    2026-12-03 live trades 2 lost 2 day % -15.81 four % -15.81 four trades 2 blocked 0 {}
+    2026-12-04 live trades 7 lost 4 day % -4.9 four % -3.72 four trades 6 blocked 0 {'m2.0_s0.5_novol': 1}
+    2026-12-07 live trades 4 lost 2 day % 3.07 four % 3.07 four trades 4 blocked 0 {}
+    2026-12-08 live trades 13 lost 7 day % 80.52 four % 80.52 four trades 13 blocked 0 {}
+    2026-12-09 live trades 9 lost 5 day % -9.22 four % -9.22 four trades 9 blocked 0 {}
+    2026-12-10 live trades 3 lost 2 day % -13.57 four % -13.57 four trades 3 blocked 0 {}
+    2026-12-11 live trades 6 lost 2 day % 20.58 four % 20.58 four trades 6 blocked 0 {}
+  added books: {'thr_hw': [25, 13], 'thr_sis': [14, 6], 'p05_adaptive': [3, 1], 'fade3x': [3, 1], 'c20_9x_r002': [2, 0], 'edge_gate_only': [2, 0], 'c20_9x_r004': [1, 1], 'spot_dc12_t12_r002': [1, 1], 'n06_lead': [1, 1], 'sq_expand': [1, 0], 'straddle_spike': [1, 1], 'n01_release': [1, 0], 'm2.0_s0.5_novol': [1, 1]}
+  added trades by hour of entry (n, lost, sum ret%): {'09': [10, 4, 17.339999999999996], '10': [13, 8, -20.91], '11': [7, 4, 63.6], '12': [11, 3, 126.41], '13': [10, 6, -35.79], '14': [5, 1, 87.69999999999999]}
+saved B_hindsight_only_after_noon after=12                                                   H1     3,657,922 | H2 35,845,879 | all  1,351,794,429  514 L241 | live  594,754 | cost   10,484,431 | add H1 117 L 61 1.25 blk 15 | add all 276 L135 0.97 blk 26 | d +17 -17
+  day-by-day (live days):
+    2026-10-27 replay trades 12 lost 1 day % 1068.61 four % 1061.05 four trades 12 blocked 0 {}
+    2026-11-17 replay trades 11 lost 4 day % 335.46 four % 347.08 four trades 9 blocked 0 {'fx_c20_9y': 1, 'adv_expand': 1}
+    2026-11-30 live trades 10 lost 4 day % -12.9 four % 11.37 four trades 5 blocked 0 {'spot_ft_prem10': 2, 'thr_hw': 3}
+    2026-12-01 live trades 26 lost 10 day % 241.19 four % 53.47 four trades 13 blocked 0 {'s03_recruit': 1, 'n06_ctl_breadth': 12}
+    2026-12-02 live trades 6 lost 2 day % 11.95 four % 12.16 four trades 4 blocked 0 {'spot_ft_prem10': 2}
+    2026-12-03 live trades 37 lost 18 day % -12.87 four % -15.81 four trades 2 blocked 0 {'n06_ctl_breadth': 35}
+    2026-12-04 live trades 19 lost 6 day % 48.79 four % -3.72 four trades 6 blocked 2 {'fade_switch_r002': 14}
+    2026-12-07 live trades 18 lost 9 day % -3.56 four % 3.07 four trades 4 blocked 0 {'p02_ctl_mom': 5, 'p02_clock': 7, 'n06_ctl_breadth': 2}
+    2026-12-08 live trades 26 lost 15 day % 59.82 four % 80.52 four trades 13 blocked 4 {'spot_ft_prem10': 9, 'adv_expand': 1, 'p02_top1': 2, 'n02_ctl_mr': 2, 'fade_switch': 2}
+    2026-12-09 live trades 9 lost 5 day % -9.22 four % -9.22 four trades 9 blocked 0 {}
+    2026-12-10 live trades 5 lost 4 day % -22.14 four % -13.57 four trades 3 blocked 0 {'fade_switch': 2}
+    2026-12-11 live trades 9 lost 3 day % 27.66 four % 20.58 four trades 6 blocked 0 {'p02_clock': 3}
+  added books: {'n06_ctl_breadth': [64, 30], 'fade_switch_r002': [40, 15], 'p02_clock': [33, 14], 'n02_ctl_mr': [30, 13], 'spot_ft_prem10': [26, 17], 'p02_ctl_mom': [23, 11], 'n01_ctl_price': [11, 6], 'thr_hw': [9, 4], 'thr_sis': [8, 3], 'ch_break': [6, 4], 'adv_expand': [6, 5], 't28_st20': [4, 2], 'fade_switch': [4, 4], 's03_recruit': [3, 1], 'p02_top1': [2, 1], 'edge_breakout': [1, 1], 'edge_bracket_only': [1, 1], 'spot_dual': [1, 0], 'c20_9t': [1, 1], 's01_transmit': [1, 1], 'c20_9v': [1, 1], 'fx_c20_9y': [1, 0]}
+  added trades by hour of entry (n, lost, sum ret%): {'12': [100, 53, 83.36000000000004], '13': [86, 35, 141.67999999999995], '14': [75, 42, 36.82000000000002], '15': [15, 5, 5.140000000000001]}
+saved C_hindsight_after_noon_exit_timing after=12 timing=exit                                       H1     5,355,888 | H2 21,545,265 | all  1,182,038,917  499 L229 | live  293,486 | cost   11,068,625 | add H1 107 L 52 1.7 blk 10 | add all 258 L123 0.93 blk 20 | d +18 -15
+saved D_strict_mix up=20 wins=1 fast=8 fam=True quiet=30                      H1     9,037,102 | H2 13,632,945 | all  1,272,143,350  269 L118 | live  284,733 | cost   18,594,815 | add H1  12 L  3 15.16 blk  5 | add all  18 L  4 11.42 blk  7 | d +15 -8
+done 104 314

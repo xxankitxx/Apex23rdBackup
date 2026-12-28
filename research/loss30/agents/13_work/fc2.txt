@@ -1,0 +1,36 @@
+{'sample': 239892, 'p01_select': 3647, 'p05_adaptive': 3365, 'p02_clock': 2254, 'p02_ctl_mom': 1408, 'p02_top1': 847} 31
+{'sample': 13983}
+up 4 %, edge -9 to -0.05 n 7906 minutes 5829 days 31 losing days 27 lost 53% avg -0.62 (-0.83 -0.40) odd -0.68 even -0.56 nobest -0.73
+up 4 %, edge -0.05 to 0 n 2916 minutes 2493 days 31 losing days 26 lost 55% avg -0.71 (-1.05 -0.40) odd -0.96 even -0.51 nobest -0.78
+up 4 %, edge 0 to 0.048 n 1752 minutes 1497 days 28 losing days 20 lost 52% avg -0.32 (-0.68 +0.03) odd -0.84 even +0.07 nobest -0.42
+up 4 %, edge 0.048 to 0.1 n 930 minutes 798 days 26 losing days 13 lost 53% avg -0.44 (-0.93 +0.06) odd -0.11 even -0.70 nobest -0.57
+up 4 %, edge 0.1 to 9 n 479 minutes 363 days 15 losing days 10 lost 51% avg -0.13 (-0.80 +0.37) odd -0.01 even -0.20 nobest -0.25
+up 4 %, edge 0.048 to 9 n 1409 minutes 1061 days 26 losing days 15 lost 52% avg -0.33 (-0.88 +0.09) odd -0.08 even -0.51 nobest -0.45
+up 5 %, edge -9 to -0.05 n 5082 minutes 3789 days 29 losing days 22 lost 52% avg -0.54 (-0.80 -0.27) odd -0.51 even -0.56 nobest -0.67
+up 5 %, edge -0.05 to 0 n 1915 minutes 1648 days 30 losing days 22 lost 53% avg -0.59 (-1.01 -0.22) odd -0.86 even -0.40 nobest -0.67
+up 5 %, edge 0 to 0.048 n 1241 minutes 1065 days 26 losing days 15 lost 50% avg -0.08 (-0.52 +0.35) odd -0.73 even +0.37 nobest -0.18
+up 5 %, edge 0.048 to 0.1 n 721 minutes 632 days 21 losing days 11 lost 53% avg -0.50 (-1.09 +0.15) odd -0.20 even -0.76 nobest -0.72
+up 5 %, edge 0.1 to 9 n 370 minutes 295 days 12 losing days 7 lost 50% avg +0.04 (-0.67 +0.73) odd -0.08 even +0.11 nobest -0.11
+up 5 %, edge 0.048 to 9 n 1091 minutes 850 days 22 losing days 11 lost 52% avg -0.32 (-0.88 +0.28) odd -0.17 even -0.43 nobest -0.47
+up 6 %, edge -9 to -0.05 n 3521 minutes 2676 days 28 losing days 19 lost 52% avg -0.54 (-0.90 -0.13) odd -0.58 even -0.52 nobest -0.73
+up 6 %, edge -0.05 to 0 n 1354 minutes 1171 days 27 losing days 20 lost 54% avg -0.67 (-1.13 -0.21) odd -0.87 even -0.54 nobest -0.89
+up 6 %, edge 0 to 0.048 n 896 minutes 767 days 23 losing days 12 lost 48% avg +0.12 (-0.33 +0.57) odd -0.64 even +0.65 nobest +0.01
+up 6 %, edge 0.048 to 0.1 n 548 minutes 490 days 18 losing days 10 lost 53% avg -0.43 (-0.90 +0.26) odd -0.15 even -0.67 nobest -0.54
+up 6 %, edge 0.1 to 9 n 298 minutes 242 days 8 losing days 3 lost 48% avg +0.23 (-0.45 +0.83) odd +0.22 even +0.23 nobest +0.02
+up 6 %, edge 0.048 to 9 n 846 minutes 670 days 19 losing days 9 lost 51% avg -0.19 (-0.74 +0.40) odd -0.04 even -0.31 nobest -0.30
+up 8 %, edge -9 to -0.05 n 1859 minutes 1447 days 25 losing days 13 lost 53% avg -0.64 (-1.13 -0.03) odd -1.07 even -0.43 nobest -0.90
+up 8 %, edge -0.05 to 0 n 730 minutes 637 days 19 losing days 13 lost 54% avg -0.70 (-1.48 +0.10) odd -1.15 even -0.41 nobest -0.99
+up 8 %, edge 0 to 0.048 n 527 minutes 458 days 12 losing days 4 lost 46% avg +0.20 (-0.45 +1.13) odd -1.02 even +0.97 nobest +0.00
+up 8 %, edge 0.048 to 0.1 n 319 minutes 294 days 10 losing days 7 lost 55% avg -0.61 (-0.97 +0.10) odd -0.51 even -0.71 nobest -0.76
+up 8 %, edge 0.1 to 9 n 192 minutes 158 days 7 losing days 4 lost 48% avg +0.26 (-1.62 +1.32) odd +0.15 even +0.34 nobest -0.69
+up 8 %, edge 0.048 to 9 n 511 minutes 414 days 10 losing days 5 lost 52% avg -0.28 (-0.95 +0.38) odd -0.29 even -0.28 nobest -0.60
+day   2026-11-17  2026-11-19  2026-11-20  2026-11-23  2026-11-26  2026-11-27  2026-11-30  2026-12-01  2026-12-03  2026-12-04  2026-12-07  2026-12-08  2026-12-10  2026-12-11  2026-12-14  2026-12-15  2026-12-21  2026-12-22  2026-12-24
+size        20.0         1.0         1.0        22.0         2.0         2.0         7.0       227.0         1.0        29.0        14.0       285.0         6.0        11.0         1.0       102.0         2.0       112.0         1.0
+mean        -2.9         4.8        -7.0         0.3        -5.7        -0.3         3.1        -0.6         5.3         2.1        -0.8         0.1        -2.3         5.1         5.3         0.6         5.1        -1.6        -3.3
+            size      mean
+inst exp                  
+CE   False    75  1.634899
+     True    752 -0.417844
+PE   False     3 -1.850233
+     True     16  2.027681
+[waited 134 s, ran 21 s, 144 MB]

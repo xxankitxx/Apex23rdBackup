@@ -1,0 +1,137 @@
+
+### worst straight
+2026-12-08 14:12:26-14:12:42 25950CE ret t28_fwd (+: bidpile core_fill d46_fill fill fwd gap_ts ivfall mh15 st20 ts tt8) cost -12.5 how STRAIGHT ask 70.70 soldbid 62.05 peak -0.1@0.0m low -12.0 after10 4.996 | prem60 +33.8 300 +27.7 avg10 +24.1 pos10 0.75 slip +0.35 spr 0.35 brk -3.299593925476074 run 2.19921875 opp 1.45 lvl 25999.4 | nifty -5m 25977 -1m 25971 buy 25996 best 25996 out 25987 | fwd1/3/5/10m opt% [-22.0, -24.3, -13.4, -47.0] | STOP (premium -12.0 %, hard stop -10 %)
+2026-12-08 13:20:14-13:20:36 26050PE ret t28_fwd (+: bidpile core_fill d46_fill fill fwd gap_ts ivfall mh15 st20 ts tt8) cost -12.0 how STRAIGHT ask 71.20 soldbid 64.00 peak +0.6@0.0m low -10.9 after10 12.48 | prem60 +11.0 300 +88.0 avg10 +49.4 pos10 0.82 slip -0.97 spr 0.28 brk -2.475416660308838 run 9.548828125 opp 6.683333333333334 lvl 25994.6 | nifty -5m 26039 -1m 26013 buy 26000 best 26000 out 26008 | fwd1/3/5/10m opt% [-7.7, -6.9, -21.8, -19.2] | STOP (premium -10.4 %, hard stop -10 %)
+2026-11-18 09:25:44-09:27:12 25300CE pb t28_fill (+: bidpile fill gap_ts ivfall mh15 st20 ts tt8) cost -11.8 how STRAIGHT ask 205.25 soldbid 181.65 peak -0.2@0.0m low -11.5 after10 7.872 | prem60 -5.1 300 +2.2 avg10 -1.4 pos10 0.48 slip -0.15 spr 0.24 brk nan run nan opp nan lvl nan | nifty -5m 25347 -1m 25362 buy 25348 best 25348 out 25307 | fwd1/3/5/10m opt% [-5.9, -15.5, -9.9, -9.7] | STOP (premium -10.9 %, hard stop -10 %)
+2026-12-22 13:03:01-13:03:41 25250CE ret t28_st20 (+: bidpile core_fill d46_fill fill fwd gap_ts mh15 st20 ts tt8) cost -11.7 how STRAIGHT ask 64.90 soldbid 57.50 peak +0.6@0.0m low -10.7 after10 11.304 | prem60 +4.7 300 +23.3 avg10 +14.1 pos10 0.81 slip +0.00 spr 0.08 brk -2.4974822998046875 run 4.55078125 opp 21.15 lvl 25295.5 | nifty -5m 25276 -1m 25290 buy 25297 best 25298 out 25286 | fwd1/3/5/10m opt% [-4.8, -10.3, -12.1, -26.6] | STOP (premium -10.5 %, hard stop -10 %)
+2026-12-14 12:30:19-12:39:06 25950PE pb t28_fwd (+: bidpile fill fwd gap_ts mh15 st20 ts tt8) cost -11.6 how STRAIGHT ask 154.35 soldbid 136.90 peak +0.6@4.8m low -11.1 after10 1.059 | prem60 -7.3 300 -13.6 avg10 -13.8 pos10 0.00 slip -0.96 spr 0.20 brk nan run nan opp nan lvl nan | nifty -5m 25819 -1m 25833 buy 25852 best 25849 out 25876 | fwd1/3/5/10m opt% [-2.5, -2.8, -1.8, -19.2] | STOP (premium -11.6 %, hard stop -10 %)
+2026-12-15 12:35:14-12:35:32 25900CE ret t28_gap_ts (+: bidpile core_fill d46_fill fill gap_ts mh15 st20 ts tt8) cost -11.4 how STRAIGHT ask 92.55 soldbid 82.40 peak +0.3@0.0m low -10.6 after10 3.343 | prem60 -2.9 300 +50.2 avg10 +33.2 pos10 0.86 slip +1.09 spr 0.27 brk -4.820603370666504 run 11.150390625 opp 36.31666666666667 lvl 25959.5 | nifty -5m 25932 -1m 25968 buy 25967 best 25967 out 25955 | fwd1/3/5/10m opt% [-16.7, -10.3, -24.4, -30.5] | STOP (premium -11.5 %, hard stop -10 %)
+2026-12-04 14:36:14-14:54:06 25750PE pb t28_core_fill (+: core_fill d46_fill) cost -11.2 how STRAIGHT ask 134.20 soldbid 119.60 peak +0.5@0.0m low -10.7 after10 5.017 | prem60 -3.4 300 -9.3 avg10 -8.8 pos10 0.01 slip +0.07 spr 0.26 brk nan run nan opp nan lvl nan | nifty -5m 25682 -1m 25696 buy 25702 best 25699 out 25721 | fwd1/3/5/10m opt% [-3.9, -8.0, -4.2, -4.7] | STOP (premium -10.2 %, hard stop -10 %)
+
+### worst straight fillers
+2026-12-23 11:03:06-11:08:33 25350PE fill t28_core_fill (+: core_fill d46_fill) cost -8.8 how STRAIGHT ask 132.90 soldbid 121.45 peak +0.3@1.5m low -8.5 after10 9.543 | prem60 +1.6 300 +12.4 avg10 +5.9 pos10 0.89 slip +0.00 spr 0.19 brk -2.0507335662841797 run 4.298828125 opp 3.966666666666667 lvl 25353.1 | nifty -5m 25376 -1m 25359 buy 25350 best 25348 out 25367 | fwd1/3/5/10m opt% [-1.3, -6.3, -3.2, -5.6] | STOP (filler premium -8.5 %)
+2026-11-20 09:35:29-09:35:53 25500CE fill t28_core_fill (+: core_fill) cost -8.8 how STRAIGHT ask 108.60 soldbid 99.35 peak +0.4@0.0m low -7.9 after10 22.345 | prem60 +0.7 300 +21.2 avg10 +12.1 pos10 0.89 slip +0.28 spr 0.32 brk -2.4994075298309326 run 4.5 opp 999.0 lvl 25474.9 | nifty -5m 25431 -1m 25472 buy 25476 best 25476 out 25461 | fwd1/3/5/10m opt% [-5.8, -10.5, -16.1, 10.2] | STOP (filler premium -7.7 %)
+2026-11-20 10:17:40-10:18:44 25450PE fill t28_core_fill (+: core_fill d46_fill) cost -8.5 how STRAIGHT ask 124.35 soldbid 114.05 peak -0.3@0.0m low -8.3 after10 13.103 | prem60 +2.2 300 +4.7 avg10 +6.8 pos10 0.75 slip +1.33 spr 0.28 brk -1.64564847946167 run 7.099609375 opp 22.083333333333332 lvl 25497.4 | nifty -5m 25512 -1m 25507 buy 25497 best 25497 out 25511 | fwd1/3/5/10m opt% [-6.7, -2.9, -4.1, -18.5] | STOP (filler premium -8.3 %)
+2026-12-11 14:16:36-14:23:49 25950CE fill t28_fill (+: fill) cost -8.4 how STRAIGHT ask 156.80 soldbid 144.05 peak +0.6@0.0m low -7.8 after10 0.486 | prem60 -0.4 300 +1.1 avg10 -0.7 pos10 0.37 slip +0.03 spr 0.26 brk -1.7661869525909424 run 6.650390625 opp 23.833333333333332 lvl 25943.0 | nifty -5m 25929 -1m 25941 buy 25947 best 25947 out 25930 | fwd1/3/5/10m opt% [-4.9, -4.6, -5.4, -10.7] | STOP (filler premium -7.6 %)
+2026-12-23 11:03:06-11:08:33 25400PE fill t28_fill (+: fill) cost -8.3 how STRAIGHT ask 157.45 soldbid 144.65 peak +0.3@0.6m low -8.0 after10 8.943 | prem60 +1.8 300 +12.2 avg10 +5.9 pos10 0.94 slip +0.16 spr 0.22 brk -1.7555415630340576 run 4.298828125 opp 3.966666666666667 lvl 25353.1 | nifty -5m 25376 -1m 25359 buy 25350 best 25348 out 25367 | fwd1/3/5/10m opt% [-1.2, -6.1, -3.0, -5.6] | STOP (filler premium -8.1 %)
+
+### worst dear buys
+2026-12-01 13:34:20-13:36:27 25900CE ret t28_mh15 (+: bidpile core_fill d46_fill fill fwd gap_ts ivfall mh15 ts tt8) cost -13.5 how UP_5 ask 60.05 soldbid 52.30 peak +9.4@1.3m low -10.4 after10 2.685 | prem60 -3.9 300 +22.6 avg10 +17.1 pos10 0.74 slip +1.41 spr 0.26 brk -3.068298101425171 run 8.099609375 opp 30.75 lvl 25919.3 | nifty -5m 25905 -1m 25925 buy 25923 best 25926 out 25918 | fwd1/3/5/10m opt% [1.4, -18.7, -21.1, -14.4] | STOP (premium -11.1 %, hard stop -10 %)
+2026-12-22 13:34:11-13:36:58 25300CE ret t28_st20 (+: bidpile core_fill d46_fill fill fwd gap_ts mh15 st20 ts tt8) cost -13.4 how UP_10 ask 50.00 soldbid 43.45 peak +10.6@1.4m low -12.2 after10 50.058 | prem60 -14.7 300 +0.2 avg10 +19.1 pos10 0.72 slip +0.30 spr 0.30 brk -9.502506256103516 run 12.599609375 opp 19.816666666666666 lvl 25331.5 | nifty -5m 25331 -1m 25344 buy 25335 best 25339 out 25321 | fwd1/3/5/10m opt% [-5.9, -13.0, -18.3, -5.4] | STOP (premium -12.2 %, hard stop -10 %)
+2026-12-15 13:34:21-13:36:07 26050PE ret t28_fwd (+: fwd) cost -13.4 how SMALL_UP ask 78.30 soldbid 68.05 peak +1.2@0.9m low -13.0 after10 43.938 | prem60 +8.5 300 +6.5 avg10 +8.5 pos10 0.71 slip +0.19 spr 0.25 brk 12.534618377685547 run 1.3515625 opp 12.983333333333333 lvl 25969.8 | nifty -5m 25976 -1m 25987 buy 25979 best 25978 out 25988 | fwd1/3/5/10m opt% [-5.9, -6.8, 1.5, 21.6] | TRAIL
+2026-12-08 14:30:29-14:31:07 25950CE ret t28_fwd (+: fwd) cost -13.3 how SMALL_UP ask 68.15 soldbid 57.95 peak +2.9@0.0m low -10.2 after10 11.13 | prem60 +7.9 300 +76.0 avg10 +52.8 pos10 0.82 slip +0.00 spr 0.37 brk -2.1286189556121826 run 1.451171875 opp 8.4 lvl 25997.1 | nifty -5m 25959 -1m 25987 buy 25991 best 25993 out 25989 | fwd1/3/5/10m opt% [-13.3, -12.6, -36.5, -22.7] | STOP (premium -11.7 %, hard stop -10 %)
+2026-11-17 13:57:46-13:58:23 25400CE ret t28_st20 (+: st20) cost -13.2 how SMALL_UP ask 78.90 soldbid 68.70 peak +1.4@0.1m low -12.4 after10 36.39 | prem60 +1.4 300 +17.6 avg10 +20.9 pos10 0.86 slip -1.19 spr 0.32 brk -6.062775611877441 run 5.19921875 opp 30.433333333333334 lvl 25457.4 | nifty -5m 25445 -1m 25458 buy 25460 best 25460 out 25452 | fwd1/3/5/10m opt% [-10.2, -11.8, -7.8, 8.9] | STOP (premium -11.4 %, hard stop -10 %)
+2026-11-17 13:57:46-13:58:16 25450CE ret t28_tt8 (+: bidpile core_fill d46_fill fill gap_ts mh15 ts tt8) cost -12.9 how SMALL_UP ask 42.15 soldbid 37.05 peak +2.5@0.1m low -12.6 after10 45.726 | prem60 +1.3 300 +20.6 avg10 +24.3 pos10 0.82 slip -3.10 spr 0.36 brk -7.648068428039551 run 5.19921875 opp 30.433333333333334 lvl 25457.4 | nifty -5m 25445 -1m 25458 buy 25460 best 25460 out 25455 | fwd1/3/5/10m opt% [-13.0, -14.4, -9.7, 11.2] | STOP (premium -12.6 %, hard stop -10 %)
+2026-12-22 10:04:23-10:05:48 25450PE ret t28_fwd (+: fwd) cost -12.7 how SMALL_UP ask 61.10 soldbid 52.15 peak +2.6@0.1m low -12.3 after10 12.804 | prem60 +10.5 300 +11.6 avg10 +13.5 pos10 0.82 slip +0.41 spr 0.33 brk -6.712490081787109 run 3.19921875 opp 7.883333333333334 lvl 25419.5 | nifty -5m 25431 -1m 25430 buy 25416 best 25416 out 25427 | fwd1/3/5/10m opt% [-3.7, -5.6, -8.6, -5.0] | TRAIL
+
+### worst dear fillers
+2026-12-07 12:20:33-12:21:34 25650PE fill t28_d46_fill (+: core_fill d46_fill) cost -8.7 how SMALL_UP ask 83.20 soldbid 76.25 peak +1.6@0.6m low -6.8 after10 0.0 | prem60 +8.5 300 +45.0 avg10 +32.8 pos10 0.83 slip +0.06 spr 0.30 brk -2.9478728771209717 run 5.900390625 opp 8.683333333333334 lvl 25683.8 | nifty -5m 25729 -1m 25695 buy 25681 best 25681 out 25691 | fwd1/3/5/10m opt% [-7.8, -15.9, -18.6, -24.9] | STOP (filler premium -7.3 %)
+2026-12-21 09:27:17-09:28:00 25550PE fill t28_d46_fill (+: core_fill d46_fill) cost -7.5 how STRAIGHT ask 76.25 soldbid 70.75 peak +0.7@0.1m low -6.9 after10 5.512 | prem60 +13.4 300 +54.9 avg10 +27.2 pos10 0.96 slip +0.00 spr 0.26 brk 0.41909217834472656 run 4.650390625 opp 999.0 lvl 25590.4 | nifty -5m 25650 -1m 25604 buy 25587 best 25581 out 25590 | fwd1/3/5/10m opt% [-2.9, -18.8, -27.0, -17.2] | STOP (filler premium -7.1 %)
+2026-12-04 10:10:01-10:11:23 25750CE fill t28_d46_fill (+: core_fill d46_fill) cost -4.9 how SMALL_UP ask 141.55 soldbid 135.00 peak +4.8@0.2m low -5.0 after10 25.519 | prem60 +20.2 300 +75.7 avg10 +25.1 pos10 0.91 slip -2.75 spr 0.25 brk -0.8084714412689209 run 2.099609375 opp 4.516666666666667 lvl 25678.3 | nifty -5m 25505 -1m 25619 buy 25677 best 25684 out 25649 | fwd1/3/5/10m opt% [-0.4, -7.8, -1.2, 17.3] | STOP (filler premium -7.5 %)
+2026-12-04 10:10:01-10:11:23 25650CE fill t28_fill (+: fill) cost -8.0 how SMALL_UP ask 194.45 soldbid 180.25 peak +2.0@0.2m low -8.9 after10 26.316 | prem60 +18.1 300 +67.6 avg10 +23.4 pos10 0.93 slip +0.23 spr 0.18 brk -0.17004609107971191 run 2.099609375 opp 4.516666666666667 lvl 25678.3 | nifty -5m 25505 -1m 25619 buy 25677 best 25684 out 25649 | fwd1/3/5/10m opt% [-1.1, -7.8, -1.6, 15.1] | STOP (filler premium -8.6 %)
+2026-12-04 10:22:43-10:23:09 25800CE fill t28_d46_fill (+: core_fill d46_fill) cost -7.3 how STRAIGHT ask 147.65 soldbid 137.80 peak +0.6@0.0m low -7.5 after10 0.401 | prem60 +5.8 300 +27.7 avg10 +19.6 pos10 0.95 slip +0.17 spr 0.27 brk 1.5932917594909668 run 4.75 opp 17.216666666666665 lvl 25725.0 | nifty -5m 25671 -1m 25713 buy 25728 best 25732 out 25718 | fwd1/3/5/10m opt% [-10.3, -18.0, -21.4, -19.5] | STOP (filler premium -7.7 %)
+2026-12-21 14:21:30-14:23:28 25600PE fill t28_fill (+: fill) cost -8.0 how SMALL_UP ask 103.95 soldbid 95.90 peak +1.6@0.5m low -7.5 after10 7.873 | prem60 +6.4 300 +23.6 avg10 +18.0 pos10 0.94 slip +0.97 spr 0.29 brk 1.72044038772583 run 5.30078125 opp 13.5 lvl 25548.0 | nifty -5m 25570 -1m 25552 buy 25546 best 25539 out 25547 | fwd1/3/5/10m opt% [-2.2, -13.9, -6.3, -12.5] | STOP (filler premium -7.2 %)
+
+### worst give backs
+2026-12-01 13:08:24-13:15:07 25850CE ret t28_st20 (+: bidpile core_fill d46_fill fill fwd gap_ts ivfall mh15 st20 ts tt8) cost -9.5 how UP_10 ask 88.20 soldbid 79.40 peak +16.9@5.2m low -9.1 after10 12.492 | prem60 -0.6 300 +31.4 avg10 +16.3 pos10 0.77 slip +1.26 spr 0.28 brk 2.551889419555664 run 11.19921875 opp 4.816666666666666 lvl 25907.0 | nifty -5m 25882 -1m 25916 buy 25909 best 25928 out 25910 | fwd1/3/5/10m opt% [3.9, 7.0, 10.1, -8.9] | TRAIL
+2026-12-04 13:47:14-14:28:05 25800CE pb t28_d46_fill (+: core_fill d46_fill) cost -10.7 how UP_10 ask 122.60 soldbid 109.80 peak +15.4@7.8m low -10.4 after10 14.663 | prem60 -4.7 300 -16.5 avg10 -9.2 pos10 0.02 slip -2.39 spr 0.20 brk nan run nan opp nan lvl nan | nifty -5m 25745 -1m 25716 buy 25709 best 25734 out 25682 | fwd1/3/5/10m opt% [-2.0, 3.2, 11.2, 13.1] | STOP (premium -10.3 %, hard stop -10 %)
+2026-12-22 14:42:42-14:44:01 25400CE ret t28_fwd (+: fwd) cost -10.5 how UP_10 ask 48.60 soldbid 43.65 peak +15.2@0.6m low -9.9 after10 25.43 | prem60 -13.1 300 +16.8 avg10 +33.8 pos10 0.70 slip -0.41 spr 0.31 brk -2.5522172451019287 run 8.0 opp 21.3 lvl 25439.2 | nifty -5m 25425 -1m 25440 buy 25434 best 25441 out 25429 | fwd1/3/5/10m opt% [11.7, 1.1, -12.0, -30.1] | TRAIL
+2026-12-15 11:29:08-11:39:08 25800CE ret t28_st20 (+: bidpile core_fill d46_fill fill gap_ts ivfall mh15 st20 ts tt8) cost -3.0 how UP_10 ask 114.80 soldbid 111.75 peak +14.7@2.8m low -5.7 after10 8.949 | prem60 -10.2 300 +3.6 avg10 +1.4 pos10 0.50 slip +1.02 spr 0.26 brk -5.678659439086914 run 14.94921875 opp 25.433333333333334 lvl 25897.3 | nifty -5m 25889 -1m 25908 buy 25901 best 25912 out 25897 | fwd1/3/5/10m opt% [-2.2, 6.8, 4.3, -2.7] | TIME (expiry day, max hold 10 min)
+2026-11-27 11:38:55-12:01:57 25650PE pb t28_core_fill (+: core_fill d46_fill) cost -11.8 how UP_10 ask 133.80 soldbid 118.60 peak +14.6@6.2m low -11.2 after10 21.368 | prem60 -4.7 300 -12.7 avg10 -12.2 pos10 0.00 slip -1.65 spr 0.30 brk nan run nan opp nan lvl nan | nifty -5m 25686 -1m 25710 buy 25717 best 25683 out 25742 | fwd1/3/5/10m opt% [2.6, 10.6, 8.6, 12.3] | STOP (premium -11.2 %, hard stop -10 %)
+2026-11-17 09:35:05-09:38:34 25400PE ret t28_st20 (+: bidpile core_fill d46_fill fill gap_ts mh15 st20 ts tt8) cost -4.7 how UP_10 ask 113.30 soldbid 107.00 peak +14.5@2.0m low -4.6 after10 0.0 | prem60 -3.4 300 +10.1 avg10 +9.1 pos10 0.69 slip +0.04 spr 0.27 brk -2.2316336631774902 run 7.30078125 opp 16.95 lvl 25308.5 | nifty -5m 25323 -1m 25305 buy 25308 best 25293 out 25313 | fwd1/3/5/10m opt% [2.5, -0.1, -17.6, -31.0] | TRAIL
+2026-12-22 11:40:25-11:46:47 25450PE ret t28_st20 (+: bidpile core_fill d46_fill fill gap_ts ivfall mh15 st20 ts) cost -2.2 how UP_10 ask 70.60 soldbid 69.25 peak +14.4@3.5m low -2.3 after10 40.217 | prem60 +3.5 300 +13.0 avg10 +6.8 pos10 0.74 slip +0.42 spr 0.28 brk -5.750072002410889 run 5.30078125 opp 37.916666666666664 lvl 25390.8 | nifty -5m 25405 -1m 25394 buy 25387 best 25372 out 25392 | fwd1/3/5/10m opt% [8.7, 7.9, 3.0, 26.5] | TRAIL
+2026-12-04 13:47:14-14:28:05 25750CE pb t28_ts (+: bidpile fill gap_ts ivfall mh15 st20 ts tt8) cost -10.8 how UP_10 ask 147.70 soldbid 132.50 peak +14.4@7.8m low -10.5 after10 14.523 | prem60 -4.4 300 -15.4 avg10 -8.4 pos10 0.04 slip -0.91 spr 0.27 brk nan run nan opp nan lvl nan | nifty -5m 25745 -1m 25716 buy 25709 best 25734 out 25682 | fwd1/3/5/10m opt% [-1.4, 3.3, 10.5, 12.8] | STOP (premium -10.2 %, hard stop -10 %)
+
+### worst filler give backs
+2026-11-19 11:54:49-12:08:57 25350CE fill t28_fill (+: fill) cost -7.7 how UP_5 ask 152.15 soldbid 140.90 peak +9.8@5.7m low -7.4 after10 10.681 | prem60 +1.8 300 +4.4 avg10 +3.6 pos10 0.90 slip +0.00 spr 0.23 brk 0.44829845428466797 run 3.25 opp 55.21666666666667 lvl 25352.8 | nifty -5m 25344 -1m 25351 buy 25355 best 25372 out 25340 | fwd1/3/5/10m opt% [1.0, 0.6, 6.6, -0.8] | STOP (filler premium -7.4 %)
+2026-12-04 10:44:13-10:50:52 25850CE fill t28_core_fill (+: core_fill d46_fill) cost -7.3 how UP_5 ask 136.70 soldbid 127.10 peak +9.7@4.2m low -6.9 after10 10.425 | prem60 +2.2 300 +7.1 avg10 +9.2 pos10 0.85 slip +0.15 spr 0.26 brk -3.8612842559814453 run 5.900390625 opp 17.483333333333334 lvl 25766.7 | nifty -5m 25742 -1m 25752 buy 25768 best 25801 out 25754 | fwd1/3/5/10m opt% [-0.8, 3.9, 3.9, -3.1] | STOP (filler premium -7.1 %)
+2026-11-18 09:42:55-09:53:07 25300PE fill t28_fill (+: fill) cost -8.9 how UP_5 ask 213.85 soldbid 196.00 peak +9.6@3.3m low -7.6 after10 2.098 | prem60 +2.7 300 +13.7 avg10 +11.5 pos10 0.85 slip -0.35 spr 0.26 brk -1.0267198085784912 run 7.55078125 opp 25.35 lvl 25237.9 | nifty -5m 25295 -1m 25254 buy 25239 best 25207 out 25278 | fwd1/3/5/10m opt% [-3.8, 2.9, 0.2, -5.9] | STOP (filler premium -7.6 %)
+2026-11-20 10:27:03-10:33:58 25550CE fill t28_core_fill (+: core_fill) cost -7.6 how UP_5 ask 100.50 soldbid 93.20 peak +9.5@2.3m low -7.1 after10 21.137 | prem60 -8.5 300 +5.2 avg10 +2.2 pos10 0.57 slip -0.25 spr 0.25 brk -4.729795455932617 run 19.69921875 opp 5.75 lvl 25521.5 | nifty -5m 25500 -1m 25535 buy 25524 best 25539 out 25511 | fwd1/3/5/10m opt% [2.7, 6.1, -0.6, 2.7] | STOP (filler premium -7.1 %)
+2026-11-12 09:27:51-10:26:38 25300CE fill t28_fill (+: fill) cost -7.8 how UP_5 ask 238.85 soldbid 220.85 peak +9.5@32.3m low -7.1 after10 8.762 | prem60 +0.9 300 +16.6 avg10 +9.6 pos10 0.94 slip +0.19 spr 0.19 brk 0.6958961486816406 run 5.75 opp 12.8 lvl 25333.6 | nifty -5m 25272 -1m 25329 buy 25335 best 25380 out 25324 | fwd1/3/5/10m opt% [0.1, -2.2, -1.6, 2.6] | STOP (filler premium -7.0 %)
+
+### best
+2026-12-01 12:11:22-12:17:34 25850CE ret t28_st20 (+: core_fill d46_fill fill gap_ts ivfall mh15 st20 ts tt8) cost +67.2 how WON ask 98.45 soldbid 164.95 peak +87.8@6.1m low -3.6 after10 20.43 | prem60 -11.6 300 +10.9 avg10 +11.9 pos10 0.62 slip +1.65 spr 0.25 brk -1.5280187129974365 run 23.30078125 opp 27.85 lvl 25915.5 | nifty -5m 25907 -1m 25931 buy 25918 best 26006 out 25990 | fwd1/3/5/10m opt% [7.2, 5.0, 46.3, 58.6] | LOCK (164.95 fell 10.8 % from best 184.90; armed +18 % at 12
+2026-12-15 13:07:42-13:16:57 25900CE ret t28_fwd (+: fwd) cost +43.3 how WON ask 75.95 soldbid 109.05 peak +54.7@9.0m low -6.6 after10 9.629 | prem60 +8.4 300 +22.6 avg10 +17.7 pos10 0.90 slip +1.47 spr 0.26 brk 4.83858585357666 run 1.1015625 opp 7.583333333333333 lvl 25951.7 | nifty -5m 25937 -1m 25940 buy 25949 best 25997 out 25990 | fwd1/3/5/10m opt% [0.9, 1.0, 16.1, 41.0] | BOOK at 26000 26000.0 (best 26000.8 could not break it) (loc
+2026-12-15 09:50:49-09:56:00 25950PE ret t28_st20 (+: st20) cost +33.9 how WON ask 109.30 soldbid 145.00 peak +51.0@4.2m low -4.1 after10 5.592 | prem60 +4.4 300 +15.4 avg10 +13.4 pos10 0.83 slip -0.14 spr 0.28 brk 3.710305690765381 run 6.5 opp 28.65 lvl 25882.3 | nifty -5m 25903 -1m 25888 buy 25880 best 25818 out 25833 | fwd1/3/5/10m opt% [1.5, 20.6, 39.7, 20.2] | LOCK (145.65 fell 11.7 % from best 164.90; armed +18 % at 09
+2026-12-15 13:11:58-13:17:45 25900CE ret t28_core_fill (+: bidpile core_fill d46_fill fill gap_ts ivfall mh15 st20 ts tt8) cost +33.0 how WON ask 79.80 soldbid 104.05 peak +49.8@4.8m low +0.7 after10 12.412 | prem60 -5.0 300 +3.8 avg10 +10.1 pos10 0.75 slip -0.50 spr 0.31 brk -7.931500434875488 run 7.5 opp 11.85 lvl 25953.1 | nifty -5m 25948 -1m 25957 buy 25957 best 25997 out 25990 | fwd1/3/5/10m opt% [10.8, 25.7, 36.7, 36.6] | LOCK (104.70 fell 10.9 % from best 117.50; armed +18 % at 13
+2026-12-08 11:51:11-11:57:38 26150PE ret t28_d46_fill (+: bidpile core_fill d46_fill fill gap_ts mh15 ts tt8) cost +31.9 how WON ask 71.30 soldbid 95.20 peak +47.1@5.5m low -7.5 after10 42.44 | prem60 +16.1 300 +21.4 avg10 +15.7 pos10 1.00 slip +1.86 spr 0.21 brk 0.4231691360473633 run 4.650390625 opp 18.616666666666667 lvl 26097.3 | nifty -5m 26111 -1m 26108 buy 26093 best 26058 out 26062 | fwd1/3/5/10m opt% [-0.8, 15.1, 28.1, 45.9] | LOCK (94.55 fell 10.0 % from best 105.05; armed +18 % at 11:
+2026-11-17 13:50:18-13:58:11 25350CE ret t28_fwd (+: fwd) cost +29.2 how WON ask 90.80 soldbid 117.55 peak +41.7@7.2m low -0.5 after10 15.525 | prem60 +8.1 300 +11.9 avg10 +12.5 pos10 0.93 slip +0.22 spr 0.28 brk -1.0686695575714111 run 1.650390625 opp 22.966666666666665 lvl 25429.4 | nifty -5m 25419 -1m 25426 buy 25431 best 25463 out 25456 | fwd1/3/5/10m opt% [11.8, 22.2, 32.5, 28.2] | TRAIL (locked +18 % at 13:52:03)
+       ev  lost   avg
+kind                 
+fill  540   322 -0.33
+pb    228   130 -0.69
+ret   192   125 -0.38
+losers: later rose 10% within 10 min of the sale kind
+fill    25.0
+pb      28.0
+ret     64.0
+Name: after10, dtype: float64
+straight losers: best price inside first 30 s 0.82
+      nifty60  prem60  vs_avg10  slip_pct  hold_min
+kind                                               
+fill     4.20    0.66      5.85      0.14      2.30
+pb     -10.05   -3.74     -6.87      0.06      4.00
+ret      5.50    3.18     13.56      0.00      0.59
+winners low_bid quantiles by kind       0.10  0.25  0.50
+kind                  
+fill  -5.4  -3.8  -2.6
+pb    -7.9  -5.9  -3.1
+ret   -6.6  -4.7  -2.4
+fill           size     sum  mean
+how                         
+SMALL_UP   137 -1043.6  -7.6
+STRAIGHT    94  -716.3  -7.6
+UP_5        92  -533.5  -5.8
+WON        218  2106.0   9.7
+pb           size     sum  mean
+how                         
+SMALL_UP    72  -462.4  -6.4
+STRAIGHT    43  -376.5  -8.8
+UP_10       16  -142.0  -8.9
+UP_5        75  -354.7  -4.7
+WON        165  1246.0   7.6
+ret           size     sum  mean
+how                         
+SMALL_UP    80  -700.1  -8.8
+STRAIGHT    43  -360.5  -8.4
+UP_10       25  -133.3  -5.3
+UP_5        52  -315.7  -6.1
+WON        112  1381.9  12.3
+day   2026-11-12  2026-11-13  2026-11-16  2026-11-17  2026-11-18  2026-11-19  2026-11-20  2026-11-23  2026-11-25  2026-11-26  2026-11-27  2026-11-30  2026-12-01  2026-12-02  2026-12-04  2026-12-07  2026-12-08  2026-12-09  2026-12-10  2026-12-11  2026-12-14  2026-12-15  2026-12-16  2026-12-17  2026-12-18  2026-12-21  2026-12-22  2026-12-23  2026-12-24
+fill         2.7        43.8        65.6         0.0        25.4        -1.4       -37.6         0.0        90.3        -1.7      -171.4       -16.0         0.0        30.4       -80.6        22.1         0.0        10.5       -57.1       -23.1       -32.4         0.0        24.8       -26.3       -13.5        28.2         0.0      -115.4        45.5
+pb          21.7         3.3        -2.2         0.0         6.4        24.0        89.8         0.0        91.4       -48.8       -11.4       -19.5         0.0       -21.1       -83.9      -105.0         0.0       -13.2       -17.6       -31.6        -5.0         0.0       -31.7        22.6        -9.8        43.3         0.0       -68.8        -0.5
+ret          0.0         0.0         0.0        -2.7         0.0         0.0         0.0       -18.9         0.0         0.0         0.0         0.0        -6.7         0.0         0.0         0.0       -24.0         0.0         0.0         0.0         0.0        17.1         0.0         0.0         0.0         0.0       -37.6         0.0         0.0
+                                         size   mean      sum
+kind why0                                                    
+fill EARLY_CUSHION (was  %, now  %, s a    30  -1.22   -36.57
+     STALL_LOCK (kept  % of a  % peak g     5   2.20    11.02
+     STOP (filler premium  %)             294  -7.67 -2255.58
+     TARGET (filler premium  %)           210   9.96  2090.58
+pb   BOOK at   (best  could not break i    39   6.08   236.95
+     BOOK at DAY HIGH  (best  could not    10  10.07   100.73
+     BOOK at DAY LOW  (best  could not      6  10.34    62.06
+     BOOK at OR HIGH  (best  could not      9  -0.55    -4.99
+     BOOK at OR LOW  (best  could not b    14   2.95    41.27
+     BOOK at PDC  (best  could not brea     8  11.24    89.92
+     BOOK at PDL  (best  could not brea     5   2.73    13.64
+     EARLY_CUSHION (was  %, now  %, s a    47  -1.19   -56.15
+     LOCK ( fell  % from best ; armed       7   8.91    62.36
+     STALL_LOCK (kept  % of a  % peak g    21   4.19    88.00
+     STOP (impulse origin )                14  -8.90  -124.62
+     STOP (premium  %, hard stop  %)       89 -10.76  -957.53
+     TIME (: book flatten)                  9   0.94     8.45
+     TIME (max hold  min)                  37   2.31    85.50
+     TIME (no progress: best  % in  min    16  -4.25   -68.03
+     TRAIL (kept  % of a  % peak gain,     33  10.14   334.52
+ret  BOOK at   (best  could not break i    13   5.45    70.86
+     BOOK at DAY HIGH  (best  could not     6  -0.57    -3.41
+     BOOK at DAY LOW  (best  could not     12   1.72    20.58
+     EARLY_CUSHION (was  %, now  %, s a     8  -3.59   -28.76
+     LOCK ( fell  % from best ; armed      36  17.34   624.32
+     STOP                                  15  -6.79  -101.78
+     STOP (premium  %, hard stop  %)       64 -11.27  -721.36
+     TIME (expiry day, max hold  min)       9   5.99    53.92
+     TRAIL                                110  -4.76  -523.67
+     TRAIL (kept  % of a  % peak gain,     17   9.87   167.82
+     TRAIL (locked  % at ::)               15  21.13   316.90
+[waited 147 s, ran 23 s, 125 MB]

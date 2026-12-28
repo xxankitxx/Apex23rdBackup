@@ -101,13 +101,20 @@ def latest_state() -> bytes:
 def ages() -> dict:
     """Heartbeat ages in ms (wall clock, same machine). None = never written."""
     now = time.time_ns()
-    out = {}
+    out = {"gateway_time_s": now / 1e9}
     for name, field in (("engine_age_ms", "engine_hb_ns"), ("feed_age_ms", "feed_hb_ns")):
         try:
             hb = int(T.c(field))
         except Exception:
             hb = 0
         out[name] = round((now - hb) / 1e6) if hb > 0 else None
+    # 23 Dec: at start-up the engine publishes nothing without the feed's price list, so the page only ever saw
+    # "ENGINE STALE" when the real cause was a refused broker login. Sent only while that is so.
+    try:
+        if int(T.c("feed_state")) == 8:
+            out["login_refused"] = True
+    except Exception:
+        pass
     return out
 
 
@@ -160,15 +167,24 @@ async def serve(ws: WebSocket, name: str, pump):
     try:
         attach()
         await ws.accept()
-        tasks = {asyncio.ensure_future(pump(ws)), asyncio.ensure_future(_until_closed(ws))}
-        done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        for t in pending:
-            t.cancel()
-        for t in pending:
-            try:
-                await t
-            except BaseException:
-                pass
+        tasks = set()
+        try:
+            for worker in (pump, _until_closed):
+                coro = worker(ws)
+                try:
+                    tasks.add(asyncio.ensure_future(coro))
+                except BaseException:
+                    coro.close()
+                    raise
+            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            # Cancelling the request while it awaits asyncio.wait does not
+            # cancel its children. Drain both before releasing this slot.
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            if tasks:
+                await asyncio.gather(*tasks, return_exceptions=True)
         for t in done:
             e = t.exception()
             if e is not None and not isinstance(e, (WebSocketDisconnect, RuntimeError)):
@@ -181,10 +197,69 @@ async def serve(ws: WebSocket, name: str, pump):
         CONN[name] -= 1
 
 
+BUILD_SLOT = '<span id="buildStamp"'
+try:                                   # read at start, so the label is the code this process loaded
+    from . import buildstamp as _buildstamp
+    _buildstamp.stamp()
+except Exception:  # noqa: BLE001
+    pass
+
+
+def _index_html():
+    """The page with the installed build written into it (docs/179 F-15). A fault leaves the page as it is."""
+    with open(os.path.join(config.STATIC_DIR, "index.html"), "rb") as f:
+        page = f.read()
+    try:
+        from . import buildstamp
+        label = ("build " + buildstamp.stamp()["label"]).encode()
+        at = page.find(BUILD_SLOT.encode())
+        if at >= 0:
+            start = page.index(b">", at) + 1
+            end = page.index(b"</span>", start)
+            page = page[:start] + label + page[end:]
+    except Exception as e:  # noqa: BLE001
+        _log("build_stamp", f"{type(e).__name__}: {e}")
+    return page
+
+
 @app.get("/")
 def index():
-    return FileResponse(os.path.join(config.STATIC_DIR, "index.html"),
-                        headers={"Cache-Control": "no-store"})
+    return Response(_index_html(), media_type="text/html; charset=utf-8", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/shadow-24")
+def live_shadow_comparison():
+    """Only serve the current day's separately written paper comparison."""
+    from pathlib import Path
+    directory = "shadow24" if config.PORT == 8780 else f"shadow24_{config.PORT}"
+    root = Path(config.DATA_DIR) / directory
+    switched_on = os.environ.get("APEX_SHADOW24", "").strip() == "1"   # same rule as the engine
+    try:
+        pointer = root / "current.txt"
+        if (not switched_on or
+                pointer.stat().st_mtime < float(os.environ.get("APEX_SHADOW24_AFTER", "0"))):
+            raise ValueError("not this launch")
+        current = pointer.read_text(encoding="ascii")
+        if not re.fullmatch(config.now_ist().date().isoformat() + "/[0-9a-f]{32}", current):
+            raise ValueError("not today's comparison")
+        page = (root / current / "comparison.html").read_bytes()
+        page = page.replace(b"<!-- live-refresh -->", b'<script src="/static/shadow24.js"></script>')
+    except (OSError, ValueError):
+        if switched_on:      # a report may still come: look again every 10 seconds
+            page = ('<title>Shadow books</title><meta http-equiv="refresh" content="10">'
+                    "<h2>Today's comparison is unavailable</h2>"
+                    "<p>No report for this session yet.</p>")
+        else:
+            page = ("<title>Shadow books</title>"
+                    "<h2>Today's comparison is unavailable</h2>"
+                    "<p>The 24-book comparison is switched off for this session.</p>")
+    return Response(page, media_type="text/html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/build")
+def build():
+    from . import buildstamp
+    return buildstamp.stamp()
 
 
 @app.get("/api/instruments")
@@ -212,6 +287,9 @@ async def ws_ticks(ws: WebSocket):
 
 
 async def _ticks_pump(ws: WebSocket):
+    # Optional clock for the dashboard. Quote ages below are measured at
+    # sampling, before encoding, socket queues and the browser's event loop.
+    clocked = getattr(ws, "query_params", {}).get("clock") == "1"
     sent = np.zeros(config.MAX_ROWS, dtype=np.uint64)
     last_g = -1
     last_hdr = 0.0
@@ -231,12 +309,19 @@ async def _ticks_pump(ws: WebSocket):
                 if ch.size:
                     sent[ch] = seq[ch]
                     now = T.now_ns()
+                    sampled_s = time.time_ns() / 1e9 if clocked else None
                     age = (now - r["recv_ns"]) / 1e6
-                    out = []
-                    for j, i in enumerate(ch.tolist()):
-                        out.append([i, _n(r["ltp"][j]), _n(r["bid"][j]), _n(r["ask"][j]), _n(r["bqty"][j]),
-                                    _n(r["aqty"][j]), _n(r["ttq"][j]), _n(r["oi"][j]), round(float(age[j]), 1)])
-                    await ws.send_text(json.dumps({"r": out, "v": int(T.c("reg_version"))}, separators=(",", ":")))
+                    # Convert the already verified private columns once. Keep
+                    # Python rounding, row order and the per-client sent sequence.
+                    out = [[i, _n(px), _n(b), _n(a), _n(bq), _n(aq), _n(q), _n(oi), round(dt, 1)]
+                           for i, px, b, a, bq, aq, q, oi, dt in zip(
+                               ch.tolist(), r["ltp"].tolist(), r["bid"].tolist(), r["ask"].tolist(),
+                               r["bqty"].tolist(), r["aqty"].tolist(), r["ttq"].tolist(),
+                               r["oi"].tolist(), age.tolist(), strict=True)]
+                    packet = {"r": out, "v": int(T.c("reg_version"))}
+                    if clocked:
+                        packet["gateway_time_s"] = sampled_s
+                    await ws.send_text(json.dumps(packet, separators=(",", ":")))
         t = time.monotonic()
         if t - last_hdr >= 1.0:
             last_hdr = t
@@ -265,11 +350,9 @@ async def _state_pump(ws: WebSocket):
         await asyncio.sleep(0.05)
 
 
-def _n(x):
+def _n(x, _inf=float("inf")):
     x = float(x)
-    if x != x or x in (float("inf"), float("-inf")):
-        return None
-    return round(x, 2)
+    return round(x, 2) if -_inf < x < _inf else None
 
 
 _LIVE_RE = re.compile(r"^(forecast_lab|indicators|shadow_books|premium_hold|agree|money_map|trade_card|side_watch|nifty_breadth)(_\d+)?\.json$")
@@ -316,6 +399,48 @@ def live_file(name: str):
     return Response(data, media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
+GATEWAY_BUILD = "171.1"
+OBSERVER = None
+
+
+@app.get("/api/evidence")
+def evidence():
+    """A prior worker's file never counts as a current observation."""
+    observer = OBSERVER
+    state = observer.status if observer is not None else "inactive"
+    headers = {"Cache-Control": "no-store", "X-Apex-Build": GATEWAY_BUILD, "X-Apex-Observer": state}
+    if state != "running":
+        return Response(status_code=503, headers=headers)
+    started = observer.started_ns
+    tag = getattr(observer, "worker_tag", None)
+    try:
+        with (observer.directory() / "current.json").open("rb") as f:
+            updated = os.fstat(f.fileno()).st_mtime_ns
+            if updated < started:
+                headers["X-Apex-Observer"] = "starting"
+                return Response(status_code=503, headers=headers)
+            data = f.read(1_500_001)
+        if not data or len(data) > 1_500_000 or observer.started_ns != started or observer.status != state:
+            headers["X-Apex-Observer"] = "unavailable"
+            return Response(status_code=503, headers=headers)
+        if tag is not None:
+            # The worker writes the generation last. A copied, truncated or
+            # previous-session file can have a new mtime. Match both ends of
+            # the atomic envelope without decoding the entire analysis here.
+            prefix = f'{{"version":1,"build":"{GATEWAY_BUILD}","day":"{config.now_ist().date()}","at":'
+            if not data.startswith(prefix.encode("ascii")) or not data.endswith(
+                    f',"worker":"{tag}"}}'.encode("ascii")):
+                headers["X-Apex-Observer"] = "starting"
+                return Response(status_code=503, headers=headers)
+        return Response(data, media_type="application/json", headers=headers)
+    except FileNotFoundError:
+        headers["X-Apex-Observer"] = "starting"
+        return Response(status_code=404, headers=headers)
+    except OSError:
+        headers["X-Apex-Observer"] = "unavailable"
+        return Response(status_code=503, headers=headers)
+
+
 app.mount("/static", StaticFiles(directory=config.STATIC_DIR), name="static")
 
 
@@ -335,8 +460,23 @@ def main():
                                     "filename": os.path.join(config.LOG_DIR, "gateway.log")}},
               "loggers": {"uvicorn.error": {"handlers": ["console", "file"], "level": "WARNING", "propagate": False},
                           "uvicorn": {"handlers": ["console", "file"], "level": "WARNING", "propagate": False}}}
-    uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning",
-                ws="wsproto", ws_ping_interval=20, log_config=logcfg)
+    global OBSERVER
+    _log("start", "Gateway started on configured local port")
+    if os.environ.get("APEX_LAUNCH_MODE") == "live":
+        try:
+            from .evidence_recorder import Recorder
+            OBSERVER = Recorder(_log)
+            OBSERVER.start()
+        except Exception as exc:
+            _log("evidence", type(exc).__name__)
+    try:
+        uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning",
+                    ws="wsproto", ws_ping_interval=20, log_config=logcfg)
+    finally:
+        if OBSERVER is not None:
+            OBSERVER.stop()
+            OBSERVER = None
+        _log("stop", "Gateway stopped")
 
 
 if __name__ == "__main__":

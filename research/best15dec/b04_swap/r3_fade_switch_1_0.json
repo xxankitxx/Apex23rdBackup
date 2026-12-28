@@ -1,0 +1,310 @@
+[
+ {
+  "name": "swap edge_1113 > fade_switch opp10",
+  "lost": 77,
+  "trades": 226,
+  "lost_change": -2,
+  "end_rs": 283120276458,
+  "x": 1.607,
+  "x_first18": 1.433,
+  "x_last18": 1.12,
+  "x_live": 1.0,
+  "x_costs": 1.035,
+  "x_nobig": 1.614,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   5,
+   0
+  ],
+  "days": [
+   6,
+   1,
+   29
+  ],
+  "passes": true,
+  "strict": true
+ },
+ {
+  "name": "swap edge_1113 > fade_switch opp15",
+  "lost": 78,
+  "trades": 233,
+  "lost_change": -1,
+  "end_rs": 373066161847,
+  "x": 2.117,
+  "x_first18": 1.757,
+  "x_last18": 1.205,
+  "x_live": 1.0,
+  "x_costs": 1.053,
+  "x_nobig": 2.122,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   6,
+   0
+  ],
+  "days": [
+   6,
+   1,
+   29
+  ],
+  "passes": true,
+  "strict": true
+ },
+ {
+  "name": "swap edge_1113 > fade_switch opp20",
+  "lost": 81,
+  "trades": 240,
+  "lost_change": 2,
+  "end_rs": 330749589826,
+  "x": 1.877,
+  "x_first18": 1.501,
+  "x_last18": 1.251,
+  "x_live": 1.0,
+  "x_costs": 1.036,
+  "x_nobig": 1.886,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   8,
+   0
+  ],
+  "days": [
+   9,
+   0,
+   27
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap orb_pe > fade_switch opp10",
+  "lost": 87,
+  "trades": 238,
+  "lost_change": 8,
+  "end_rs": 28688788382,
+  "x": 0.163,
+  "x_first18": 0.236,
+  "x_last18": 0.692,
+  "x_live": 1.22,
+  "x_costs": 0.801,
+  "x_nobig": 0.925,
+  "fall": -70.3,
+  "big": 42,
+  "alpha_big": 44,
+  "refused": [
+   5,
+   7,
+   1
+  ],
+  "days": [
+   8,
+   7,
+   21
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap orb_pe > fade_switch opp15",
+  "lost": 88,
+  "trades": 236,
+  "lost_change": 9,
+  "end_rs": 9501176713,
+  "x": 0.054,
+  "x_first18": 0.126,
+  "x_last18": 0.426,
+  "x_live": 1.187,
+  "x_costs": 0.695,
+  "x_nobig": 0.306,
+  "fall": -70.3,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   7,
+   10,
+   2
+  ],
+  "days": [
+   8,
+   8,
+   20
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap orb_pe > fade_switch opp20",
+  "lost": 90,
+  "trades": 245,
+  "lost_change": 11,
+  "end_rs": 11418065962,
+  "x": 0.065,
+  "x_first18": 0.121,
+  "x_last18": 0.536,
+  "x_live": 1.175,
+  "x_costs": 0.688,
+  "x_nobig": 0.366,
+  "fall": -70.3,
+  "big": 39,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   10,
+   2
+  ],
+  "days": [
+   8,
+   9,
+   19
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap brk_dte1 > fade_switch opp10",
+  "lost": 79,
+  "trades": 227,
+  "lost_change": 0,
+  "end_rs": 59676341580,
+  "x": 0.339,
+  "x_first18": 0.354,
+  "x_last18": 0.957,
+  "x_live": 0.956,
+  "x_costs": 0.898,
+  "x_nobig": 0.342,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   8,
+   1
+  ],
+  "days": [
+   1,
+   3,
+   32
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap brk_dte1 > fade_switch opp15",
+  "lost": 82,
+  "trades": 234,
+  "lost_change": 3,
+  "end_rs": 70784800777,
+  "x": 0.402,
+  "x_first18": 0.471,
+  "x_last18": 0.852,
+  "x_live": 0.838,
+  "x_costs": 0.908,
+  "x_nobig": 0.398,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   8,
+   1
+  ],
+  "days": [
+   1,
+   3,
+   32
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap brk_dte1 > fade_switch opp20",
+  "lost": 80,
+  "trades": 232,
+  "lost_change": 1,
+  "end_rs": 92328211403,
+  "x": 0.524,
+  "x_first18": 0.615,
+  "x_last18": 0.852,
+  "x_live": 0.838,
+  "x_costs": 0.929,
+  "x_nobig": 0.526,
+  "fall": -43.9,
+  "big": 43,
+  "alpha_big": 44,
+  "refused": [
+   11,
+   14,
+   1
+  ],
+  "days": [
+   1,
+   3,
+   32
+  ],
+  "passes": false,
+  "strict": false
+ },
+ {
+  "name": "swap edge_1112 > fade_switch opp10",
+  "lost": 78,
+  "trades": 228,
+  "lost_change": -1,
+  "end_rs": 255906039122,
+  "x": 1.452,
+  "x_first18": 1.344,
+  "x_last18": 1.08,
+  "x_live": 1.0,
+  "x_costs": 1.026,
+  "x_nobig": 1.466,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   4,
+   3,
+   0
+  ],
+  "days": [
+   4,
+   2,
+   30
+  ],
+  "passes": true,
+  "strict": true
+ },
+ {
+  "name": "swap edge_1112 > fade_switch opp15",
+  "lost": 78,
+  "trades": 232,
+  "lost_change": -1,
+  "end_rs": 322282463844,
+  "x": 1.829,
+  "x_first18": 1.614,
+  "x_last18": 1.133,
+  "x_live": 1.0,
+  "x_costs": 1.039,
+  "x_nobig": 1.841,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   4,
+   4,
+   0
+  ],
+  "days": [
+   4,
+   2,
+   30
+  ],
+  "passes": true,
+  "strict": true
+ }
+]

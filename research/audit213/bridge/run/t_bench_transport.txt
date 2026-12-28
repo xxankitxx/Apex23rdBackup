@@ -1,0 +1,8 @@
+Validated 2400 messages, 15 logical queue wraps.
+Peak items pending 2 sender ms p50/p95/p99/max [0.23545  0.836655 1.511971 2.8633  ]
+Median / p99 sender CPU cycles [ 513005.   3037337.83] GC events 0
+Top 4 (copy, wall ms, cycles, GC, first logical wrap, Greeks, forecasts): [(1486, 2.8633, 4776921, False, False, True, False), (1491, 2.7398, 4081863, False, False, False, True), (1495, 2.5701, 4684628, False, False, True, False), (1501, 2.3708, 5040288, False, False, True, True)]
+
+real	0m11.383s
+user	0m0.046s
+sys	0m0.061s

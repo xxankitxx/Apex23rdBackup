@@ -10,8 +10,32 @@ const NFC = new Map();      // one Intl.NumberFormat per decimal count: building
 const NF = (d) => { let f = NFC.get(d); if (!f) { f = new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); NFC.set(d, f); } return f; };
 const fmt = (x, d = 2) => nil(x) ? "—" : NF(d).format(Number(x));
 const sgn = (x, d = 2) => nil(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), d);
-const inr = (x) => nil(x) ? "—" : (x < 0 ? "−" : "") + "₹" + Math.round(Math.abs(x)).toLocaleString("en-IN");
+const inr = (x) => nil(x) ? "—" : (x < 0 && Math.round(-x) ? "−" : "") + "₹" + Math.round(Math.abs(x)).toLocaleString("en-IN");
 const tone = (x) => x > 0 ? "up" : x < 0 ? "down" : "";
+// docs/184 (183 C-02): an ACCOUNT's own money beside the rule price. From 23 Dec a Conductor account books its own fill
+// (order-book prices, less charges): net_rs is what moved its cash, while entry / exit / pnl_pts / pnl_rs stay the SOURCE
+// book's prices, which the trading rules read. acctOf() is null for every other row (a source book, an earlier session)
+// and those rows are drawn exactly as before. Unknown stays "—". Display only: nothing here reaches the engine.
+const inr2 = (x) => !Number.isFinite(x) ? "—" : (x < 0 ? "−" : "") + "₹" + Math.abs(x).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sinr2 = (x) => !Number.isFinite(x) ? "—" : (x > 0 ? "+" : "") + inr2(x);
+const LEG_WORD = { sweep: "order book", touch: "best price", ltp: "no quote (signal price)" };
+function accountDebit(p,qty) {
+  return Number.isSafeInteger(qty) && qty>0 && Number.isFinite(p.fill_entry) && p.fill_entry>0 &&
+    Number.isFinite(p.buy_fee) && p.buy_fee>=0 ? p.fill_entry*qty+p.buy_fee : null;
+}
+function acctOf(t, open) {
+  if (!t || t.true_fill !== true) return null;
+  const buy = LEG_WORD[t.fill_in] || "unknown", sell = open ? null : (LEG_WORD[t.fill_out] || "unknown");
+  const why = [t.fill_in_why, open ? null : t.fill_out_why].filter(Boolean).join("; ");
+  return { net: Number.isFinite(t.net_rs) ? t.net_rs : null, adj: !!t.adjustment,
+    est: t.fill_in !== "sweep" || (!open && t.fill_out !== "sweep"),
+    unpriced: t.fill_in === "ltp" || (!open && t.fill_out === "ltp"),
+    legs: `buy ${buy}${open ? "" : ` · sell ${sell}`}`,
+    why: why + (Number.isFinite(t.fill_in_age) ? `${why ? "; " : ""}buy packet age ${fmt(t.fill_in_age, 1)} s, quote age unverified` : "") };
+}
+// doc 195: what the profit lock keeps, in whole per cent of the price paid, rounded down (null = floor not known)
+const lockGain = (p) => { const paid = p.true_fill === true && p.fill_entry > 0 ? p.fill_entry : p.entry; return p.lock_floor > 0 && paid > 0 ? Math.floor(100 * (p.lock_floor / paid - 1)) : null; };
+const acctTag = (a) => `after charges · ${a.legs}${a.est ? ` · <span class="chip warn" title="${String(a.why || "A leg was not priced through the whole visible order book").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}">estimated</span>` : ""}${a.adj ? ` · <span class="chip">recovery adjustment</span>` : ""}`;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const C = { up: css("--up"), down: css("--down"), beacon: css("--beacon"), ink: css("--ink"), mist: css("--mist"),
@@ -24,12 +48,48 @@ const tickQ = [];
 let S = null;
 const last = {};            // id -> last ltp
 const legs = {};            // id -> {el, px}
-const ATM = { ce: -1, pe: -1, ba: {} };   // ids of this week's ATM call / put and their last bid / ask (header tiles)
+const ATM = { ce: -1, pe: -1 };
+// /ws/ticks reports age of the packet, not time of the last execution. Preserve
+// that age through the instrument-list queue and across state heartbeats.
+const QUOTE_MS = 4500;
+let quotes = Object.create(null), tickDown = false;
+const validPrice = (x) => Number.isFinite(x) && x > 0;
+const recentQuote = (q, now) => !tickDown && q && now >= q.at && now - q.at <= QUOTE_MS;
+const twoSided = (q) => validPrice(q?.bid) && validPrice(q.ask) && q.ask >= q.bid;
+function heldQuote(p, now) {
+  const q = quotes[p.id], owner = q?.owner;
+  if (!owner || !recentQuote(q, now) || INST[p.id]?.key !== p.key) return null;
+  return owner === p || owner.key === p.key && (owner.t_in ?? owner.time_in) === (p.t_in ?? p.time_in) &&
+    owner.trigger_t === p.trigger_t && owner.src === p.src && owner.source_instance === p.source_instance &&
+    owner.exit_plan === p.exit_plan ? q : null;
+}
 let heroSig = "";
 const ages = [];
 let sound = false, actx = null, master = null, lastEvKey = "", tapePrimed = false, flashAt = -1e9, flashDir = 1;
 const SOUND_KEY = "apex.sound";   // the toggle survives a reload
 const futBuf = [];          // [t_s, fut] from state, virtual clock
+// 25 Dec: the five-minute line was blank after every reload. This tab keeps its own last five minutes (same day only);
+// what is still missing comes from the forecaster's record of the last 30 minutes. Real recorded prices, or a gap.
+const FUT_KEY = "apex.futline";
+function keepFut(s, now) {
+  if (now - (keepFut.at ?? -9) < 5 && now >= keepFut.at) return;
+  keepFut.at = now;
+  try { sessionStorage.setItem(FUT_KEY, JSON.stringify([s.mode, (s.now || "").slice(0, 10), futBuf])); } catch (e) { /* no storage: the line fills as before */ }
+}
+function refillFut(s, now) {
+  const day = (s.now || "").slice(0, 10), first = futBuf.length ? futBuf[0][0] : now, ok = (x) => Array.isArray(x) && x.length === 2 && x[1] > 0 && x[0] < first - 1 && now - x[0] <= 300;
+  let old = [];
+  if (!refillFut.kept) {
+    refillFut.kept = true;
+    try { const k = JSON.parse(sessionStorage.getItem(FUT_KEY) || "null"); if (k && k[0] === s.mode && k[1] === day && Array.isArray(k[2])) old = k[2].filter(ok); } catch (e) { }
+  }
+  const p = typeof LAB !== "undefined" && !LAB.stale ? LAB.p : null;
+  if (!old.length && first > now - 280 && p && p.day === day && p !== refillFut.lab && Array.isArray(p.hist)) {
+    refillFut.lab = p; const t0 = hms(p.now);
+    if (Math.abs(now - t0) <= 60) old = p.hist.map((x) => Array.isArray(x) ? [t0 + x[0], x[1]] : null).filter(ok);
+  }
+  if (old.length) futBuf.unshift(...old);
+}
 const pnlBuf = [];          // [t_s, pts] for the open position
 function pushPnl(t, v) {    // past 3000 points, thin the older half to every other point (its highest point kept)
   if (pnlBuf.length && t < pnlBuf[pnlBuf.length - 1][0]) pnlBuf.length = 0;
@@ -50,7 +110,8 @@ async function loadInstruments() {
     const d = await (await fetch("/api/instruments")).json();
     if (prevV !== -1 && prevV !== d.version) {
       for (const k in last) delete last[k];
-      ATM.ce = -1; ATM.pe = -1; ATM.ba = {};
+      ATM.ce = -1; ATM.pe = -1; quotes = Object.create(null);
+      for (const key of ["topFut","topCE","topPE","topFutInfo","topCEInfo","topPEInfo"]) put($(key), "—");
     }
     INST = {}; for (const it of d.items) INST[it.id] = it;
     instrumentIds.clear();
@@ -59,16 +120,18 @@ async function loadInstruments() {
       if (!instrumentIds.has(key)) instrumentIds.set(key, +id);
     }
     REGV = d.version;
+    if (S) setAtmIds(S);
     if (tickQ.length) {
       const pending = tickQ.splice(0, tickQ.length);
       for (const batch of pending) {
         if (batch.v === REGV) {
-          for (const r of batch.rows) onTick(r);
+          for (const r of batch.rows) onTick(r, batch.at);
         } else if (batch.v > REGV) {
           tickQ.push(batch);
         }
       }
     }
+    if (S) paintQuoteStrip();
   } catch (e) { /* retried on next version change */ }
 }
 
@@ -79,14 +142,26 @@ function retry(name, fn) {
   setTimeout(fn, Math.min(10000, base * (0.75 + 0.5 * Math.random())));
 }
 
+function tickSampleAt(d, received) {
+  // Older gateways have no packet clock. Newer ones stamp the sampling
+  // instant, so a delayed batch cannot renew a stale quote on arrival.
+  if (!Number.isFinite(d.gateway_time_s)) return received;
+  const offset = localGateway() ? (live.skew || 0) : live.quick;
+  if (!Number.isFinite(offset)) return received;
+  const at = 1000 * (d.gateway_time_s + offset);
+  return at > received + 250 ? 0 : Math.min(received, at);
+}
+
 function connectTicks() {
-  const ws = new WebSocket(`ws://${location.host}/ws/ticks`);
-  ws.onopen = () => { tries.ticks = 0; };
+  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1`);
+  ws.onopen = () => { tries.ticks = 0; REGV = -2; tickQ.length = 0; };      // a system started again can give the same number to another list (K2-6)
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (!d.r) return;
+    const at = tickSampleAt(d, Date.now());
+    tickDown = false;
     if (d.v !== REGV || loading) {
-      tickQ.push({ v: d.v, rows: d.r });
+      tickQ.push({ v: d.v, rows: d.r, at });
       if (tickQ.length > 512) tickQ.shift();
       if (!loading) {
         loading = true;
@@ -100,31 +175,52 @@ function connectTicks() {
       }
       return;
     }
-    for (const r of d.r) onTick(r);
+    for (const r of d.r) onTick(r, at);
   };
-  ws.onclose = () => retry("ticks", connectTicks);
+  ws.onclose = () => { tickDown = true; retry("ticks", connectTicks); };
 }
 
-function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age]) {
+function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()) {
   ages.push(age); if (ages.length > 500) ages.shift();
-  if (ltp === null) return;
+  if (!validPrice(ltp) || !Number.isFinite(age) || age < 0) return;
+  const q = quotes[id] ??= {};
+  q.at = received - age; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null;
   const prev = last[id]; last[id] = ltp;
   const it = INST[id];
-  if (it && it.key === "NIFTY|FUT" && ltp > 0) {
+  if (it && it.key === "NIFTY|FUT") {
     paintPx($("fut"), ltp, prev);   // 29 Oct: never paint a 0 / missing print
+    paintQuoteStrip(id);
     updateDayRange();
   }
-  if (it && it.key === "NIFTY|SPOT") hdrNum("spot", ltp);           // the Spot tile flashes on its own ticks
+  if (it && it.key === "NIFTY|SPOT") {
+    hdrNum("spot", spotNow(S));
+    paintQuoteStrip(id);
+  }
   if (id === ATM.ce || id === ATM.pe) {                             // the ATM CE / PE tiles likewise
-    ATM.ba[id] = [bid, ask];
     hdrNum(id === ATM.ce ? "atmce" : "atmpe", ltp);
+    paintQuoteStrip(id);
   }
   const L = legs[id];
   if (L) {
     paintPx(L.px, ltp, prev, !!(S && S.pos && S.pos.id !== id));   // while holding, only the held leg flashes
     put(L.ba, `${fmt(bid)} / ${fmt(ask)}`);
   }
-  if (S && S.pos && S.pos.id === id) livePos(ltp);
+  if (S?.pos?.id === id && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
+      window.ApexTrade?.observe?.(S.pos, ltp, q.at)) {
+    // Record every accepted high/low above. A burst gets one trailing paint
+    // with the newest packet. A sale or new purchase invalidates this owner.
+    q.owner = S.pos;
+    if (!onTick.queued) {
+      onTick.queued = true;
+      requestAnimationFrame(() => {
+        onTick.queued = false;
+        const held = S?.pos && heldQuote(S.pos, Date.now());
+        if (!held) return;
+        const view = window.ApexTrade.refresh();
+        if (view?.state === "live" && validPrice(view.now)) livePos(view.now, true, false, view.premiumHigh);
+      });
+    }
+  }
 }
 
 function paintPx(el, v, prev, quiet) {
@@ -143,48 +239,201 @@ function paintPx(el, v, prev, quiet) {
 // {"hb":1, engine_age_ms, feed_age_ms} frame when the engine's state has not changed for 1 s.
 const live = { at: Date.now(), engineAge: undefined, feedAge: undefined, open: false, everOpen: false };
 function noteAges(d) {
-  live.at = Date.now();
-  live.engineAge = d.engine_age_ms; live.feedAge = d.feed_age_ms;
+  live.at = Date.now() - (live.transit || 0);
+  live.heard = performance.now();
+  live.accepted = (live.accepted || 0) + 1;
+  live.engineAge = d.engine_age_ms; live.feedAge = d.feed_age_ms; live.loginRefused = !!d.login_refused;
+}
+
+// Reject an older state before a new price, holding or diagnostic is painted.
+// Gateway and publisher share a clock. Browser wall clocks need not agree.
+function installState(d) {
+  window.DashboardHealth?.received(d);
+  if(d.mode==='live'){
+    const t=d.published_s, age=d.gateway_time_s-t;
+    // K2-1: the first publication a page gets may be old (engine away, or ended for the day): it is shown, and the red line
+    // says at once that it stands still. Without it the page said "No trade open" while a trade was held. Under 12 hours only.
+    const first=!S && age<43200, badClock=Number.isFinite(d.gateway_time_s) && (age>4.5&&!first||age<-.25);
+    if(!Number.isFinite(t)||t<=0||badClock||S?.mode==='live' && t<S.published_s){
+      live.rejected='SOURCE STALE — waiting for a current market publication';
+      checkStale();
+      return;
+    }
+  }
+  // A delayed publication has used part of the freshness budget before
+  // delivery. Repeated reads and healthy heartbeats cannot buy it new time.
+  const spent=d.mode==='live' && Number.isFinite(d.gateway_time_s)
+    ? Math.max(0,1000*(d.gateway_time_s-d.published_s)) : 0;
+  const observed=Date.now()-spent-(live.transit || 0);
+  live.sourceSeen=S?.mode===d.mode && S?.published_s===d.published_s && Number.isFinite(live.sourceSeen)
+    ? Math.min(live.sourceSeen,observed) : observed;
+  live.rejected='';
+  S=d;
+  checkStale();
+  try { render(d); }
+  finally {
+    // docs/194 row 2: the old fill's book list and desk card go BEFORE the new fill is scored, shown or saved.
+    try { window.syncTradePanels?.(d,document.body.classList.contains('stale')); } catch (e) { console.log(e); }
+    window.ApexTrade?.refresh();
+    // A broken optional module cannot prevent a valid peer comparison.
+    if(window.ApexInsights)window.ApexInsights.update(d);
+    else {
+      const host=$('liveEvidence');
+      if(host)host.hidden=false;
+      if(document.body.classList.contains('stale')||d.feed!=='LIVE'||d.blackout?.on||
+        d.phase==='CLOSED'||d.health?.lag_s>5||d.conductor?.inputs?.paused||
+        d.mode==='live'&&(!Number.isFinite(d.health?.lag_s)||d.health.lag_s< -5))window.ApexPeers.hide();
+      else window.ApexPeers.show(d);
+      window.DashboardHealth?.report(d,null,'Score module unavailable');
+    }
+  }
+}
+
+// After every connection: a tab left open from an older version loads the page again, once. The gateway writes its stamp into the page (K6-6).
+function newerPage() {
+  const own = ($("buildStamp")?.textContent || "").trim();
+  if (!own.startsWith("build ") || own === "build unknown" || typeof fetch !== "function") return;
+  fetch("/api/build", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((b) => { if (b?.label && own !== "build " + b.label) location.reload(); }).catch(() => {});
+}
+
+// A slow page can queue old state frames for many seconds. They never get a
+// new timestamp just because the queue persisted. Loopback shares our clock.
+// For a remote viewer only an independent bounded HTTP read can rebase it.
+function localGateway() {
+  return typeof location !== "undefined" && ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+}
+
+function waited(d) {
+  live.transit = 0;
+  if (!Number.isFinite(d.gateway_time_s)) return false;
+  const late = Date.now() / 1000 - d.gateway_time_s;
+  if (localGateway()) {
+    // The page and the gateway read one clock, yet a browser can lag a Windows clock correction by up to a
+    // minute. A queue drains in a burst; a set clock shows the same offset on frames that keep their rhythm.
+    const off = late - (live.skew || 0), p = performance.now(), k = live.step;
+    if (off >= -.25 && off <= 1.5) live.step = null;
+    else if (k && Math.abs(late - k.late) <= .3 && Math.abs((p - k.p) / 1000 - (d.gateway_time_s - k.g)) <= .3) {
+      if (++k.n >= 3 && p - k.p >= 3000) { live.skew = late; live.step = null; }
+      else return true;
+    } else { live.step = {late, p, g:d.gateway_time_s, n:1}; return true; }
+    live.quick = live.skew || 0;
+  } else live.quick = Math.min(live.quick ?? late, late);
+  live.transit = 1000 * Math.max(0, late - live.quick);
+  return live.transit > 1500;
+}
+
+async function recoverState() {
+  const old = live.socket, start = performance.now();
+  if (!old || live.probing || start < (live.probeAfter || 0) ||
+      start - (live.heard ?? live.connecting) < STALE_MS ||
+      (S && S.mode !== "live") || old.readyState === 3 ||
+      (old.readyState === 0 && start - live.connecting < 12000)) return;
+  // A healthy heartbeat with a stopped feed/engine is not a broken socket.
+  // Detach the queue first. Under load an HTTP snapshot can itself be
+  // delayed, and waiting on it would keep the screen on the stalled stream.
+  const seq = live.accepted, abort = new AbortController();
+  live.probing = true;
+  live.probeAfter = start + (live.retryDelay || 6000);
+  live.retryDelay = Math.min(24000, (live.retryDelay || 6000) * 2);
+  const deadline = setTimeout(() => abort.abort(), 3000);
+  try {
+    live.socket = null;
+    live.open = false;
+    old.close();
+    connectState();
+    const ws = live.socket;
+    const response = await fetch("/api/state", {cache:"no-store", signal:abort.signal});
+    if (!response.ok) return;
+    const d = await response.json(), took = performance.now() - start;
+    if (live.socket !== ws || seq !== live.accepted || ws.readyState > 1 ||
+        took > 1500 || d?.mode !== "live" || !d.now || !Number.isFinite(d.gateway_time_s) ||
+        !Number.isFinite(d.published_s) || d.published_s <= 0 ||
+        S && d.published_s <= S.published_s) return;
+    const age = 1000 * (d.gateway_time_s - d.published_s);
+    if (age < -250 || age + took > STALE_MS) return;
+    if (!localGateway()) live.quick = Date.now()/1000 - d.gateway_time_s - took/1000;
+    if (waited(d) || age + live.transit > STALE_MS) return;
+    noteAges(d);
+    installState(d);
+  } catch (e) {
+    // The normal stale warning stays visible. Retry on the next budget.
+  } finally {
+    clearTimeout(deadline);
+    live.probing = false;
+  }
 }
 
 function connectState() {
   const ws = new WebSocket(`ws://${location.host}/ws/state`);
-  ws.onopen = () => { tries.state = 0; live.open = live.everOpen = true; };
+  live.socket = ws;
+  live.connecting = performance.now();
+  live.heard = null;
+  ws.onopen = () => { if (ws !== live.socket) return; tries.state = 0; live.open = live.everOpen = true; newerPage(); };
   ws.onmessage = (m) => {
+    if (ws !== live.socket) return;
     try {
       const d = JSON.parse(m.data);
+      if (waited(d)) {
+        // A busy message queue can outpace timers. Use the same bounded
+        // recovery here, only when the state stream itself has gone stale.
+        if (performance.now() - (live.heard ?? live.connecting) >= STALE_MS) void recoverState();
+        return;
+      }
+      live.retryDelay = 6000;
       noteAges(d);
       if (d.hb || nil(d.now)) { checkStale(); return; }
-      S = d; checkStale();
-      try { render(S); }
-      finally { window.ApexInsights?.update(S); }  // independent even if another panel failed
+      installState(d);
     } catch (e) { console.log(e); }
   };
-  ws.onclose = () => { live.open = false; checkStale(); retry("state", connectState); };
+  ws.onclose = () => {
+    if (ws !== live.socket) return;
+    live.open = false;
+    checkStale();
+    retry("state", () => { if (ws === live.socket) connectState(); });
+  };
 }
 
 const STALE_MS = 4500;
 function checkStale() {
   const since = Date.now() - live.at;
   let msg = "";
-  if (since > STALE_MS || (!live.open && live.everOpen)) msg = "DISCONNECTED — no data from the gateway, reconnecting";
+  let more = "";
+  if (since > STALE_MS || (!live.open && live.everOpen)) msg = "DISCONNECTED — prices frozen, reconnecting";
+  else if (live.loginRefused) {
+    msg = (!nil(live.engineAge) && live.engineAge + since > STALE_MS ? `ENGINE STALE ${Math.round((live.engineAge + since) / 1000)} s and ` : "") + "BROKER LOGIN REFUSED — token expired, save a fresh one in the launcher";
+    more = "Today's session token is expired or wrong. Leave the launcher window open and save a fresh one: that window shows how. The feed then starts by itself." + (S?.pos ? " The open trade's price and stop are frozen until then." : "");
+  }
   else if (live.engineAge === null) msg = "ENGINE STALE — no engine heartbeat yet";
-  else if (!nil(live.engineAge) && live.engineAge + since > STALE_MS) msg = `ENGINE STALE ${Math.round((live.engineAge + since) / 1000)} s — verdict, position and stop are frozen`;
+  else if (!nil(live.engineAge) && live.engineAge + since > STALE_MS) msg = `ENGINE STALE ${Math.round((live.engineAge + since) / 1000)} s — prices and stop are frozen`;
   else if (S?.mode === "live" && (live.feedAge === null || live.feedAge + since > STALE_MS)) msg = "FEED STALE — waiting for market data";
+  else if (live.rejected) msg=live.rejected;
+  else if(S?.mode==='live' && S.feed==='LIVE' && S.phase!=='CLOSED' && Date.now()-live.sourceSeen>STALE_MS)
+    msg='SOURCE STALE — no new market publication';
   const b = $("stale");
   if (b.textContent !== msg) b.textContent = msg;
+  if (b.title !== more) b.title = more;
   b.hidden = !msg;
   document.body.classList.toggle("stale", !!msg);
-  if (msg) window.ApexInsights?.pause();
-  else window.ApexInsights?.checkAge(STALE_MS);
+  if (msg) {
+    window.ApexPeers?.pause(S);
+    window.syncTradePanels?.(S,true);
+    window.ApexInsights?.pause();
+  } else window.ApexInsights?.checkAge(STALE_MS);
+  if (msg || Date.now() - (checkStale.at || 0) > 1000) { checkStale.at = Date.now(); window.ApexTrade?.refresh(); }
+  window.DashboardHealth?.tick(msg);
   const fz = $("pbfrozen");
   if (fz && msg) {
     const secs = since > STALE_MS || !live.open ? since : (live.engineAge ?? 0) + since;
     fz.textContent = `FROZEN ${Math.max(1, Math.round(secs / 1000))} s · last known`;
   }
+  if (msg) {                                     // nothing is drawn while data is stopped: the words that say "live" change here
+    const f = $("feed"); if (f && f.textContent !== "No new data") f.textContent = "No new data";
+    if (S?.pos && $("pbtag") && typeof oldTag === "function") { $("posband").dataset.state = "stale"; oldTag(S, posKey); }
+  }
   if (!nil(live.feedAge)) $("health").title = `feed health · feed heartbeat ${fmt(live.feedAge / 1000, 1)} s old`;
 }
 setInterval(checkStale, 250);
+setInterval(recoverState, 1000);
 
 let futHi = null, futLo = null;
 let futDay = null;
@@ -200,19 +449,30 @@ function updateDayRange() {
         last[fid0] = null;
       }
     }
-    if (!nil(S.fut_hi)) futHi = futHi === null ? S.fut_hi : Math.max(futHi, S.fut_hi);
-    if (!nil(S.fut_lo)) futLo = futLo === null ? S.fut_lo : Math.min(futLo, S.fut_lo);
+    // K2-18: the engine's high and low are the day's, counted from 09:15. The page kept the highest price it had seen itself beside
+    // them, also one from before the open: opened at 08:58 it said "H 25,555.00" until 15:30, the engine 25,515.80.
+    if (!nil(S.fut_hi)) futHi = S.fut_hi;
+    if (!nil(S.fut_lo)) futLo = S.fut_lo;
   }
   const fid = idOf("NIFTY|FUT");
   const px = fid >= 0 && typeof last !== "undefined" && last ? last[fid] : null;
+  // K2-18: a price counts for the day's high and low only once the engine has sent its first ones (09:15); between two publications
+  // it shows a new high at once. Prices from before the open stood as the day's: wrong on 7 of 15 recorded days, on 21 December
+  // "H 28,195.00" from one stray price at 09:00:00 (the day's own high was 25,793.2).
   if (px && px > 0) {
-    futHi = futHi === null ? px : Math.max(futHi, px);
-    futLo = futLo === null ? px : Math.min(futLo, px);
+    if (futHi !== null) futHi = Math.max(futHi, px);
+    if (futLo !== null) futLo = Math.min(futLo, px);
   }
   const el = $("dayrange");
   if (el && futHi !== null && futLo !== null) {
     put(el, `H ${fmt(futHi, 2)}  ·  L ${fmt(futLo, 2)}`);
   }
+  // docs/194 panel 235 (the owner asked for it on 19 Oct, D-093): the day's high and low stand in the header again, the same two figures
+  // as in the fold, on a small line under the Nifty tile. They are the futures', and named so: the header's own figure is the index,
+  // which usually stands below the futures. In the header only once the engine has today's high and low: before 09:15, and on a new
+  // day until then, the line is empty. Never yesterday's, never a price from before the open.
+  const hd = $("hdrange");
+  if (hd) setHTML(hd, S && !nil(S.fut_hi) && !nil(S.fut_lo) && futHi !== null && futLo !== null ? `<small>Fut</small>H ${fmt(futHi, 2)}<span>L ${fmt(futLo, 2)}</span>` : "");
 }
 
 let liveHoldBase = null;
@@ -283,22 +543,43 @@ setInterval(updateLiveHold, 1000);
 
 setInterval(() => {
   const el = $("lat"), dot = $("dot");
-  if (!ages.length) { el.textContent = "no ticks"; dot.className = S && S.feed === "LIVE" ? "warn" : ""; return; }
+  if (S) paintQuoteStrip();  // age a quiet or disconnected leg independently of the other three
+  // The light is red whenever the page says so in words: data stopped (K6-11), or the recording stopped, the quotes frozen or the
+  // feed in its slow mode (docs/194 panels 10 and 246: these stood only in a closed fold).
+  if (isStale()) { ages.length = 0; dot.className = "bad"; return; }
+  if (!ages.length) { el.textContent = "no ticks"; dot.className = renderHealth.bad ? "bad" : S && S.feed === "LIVE" ? "warn" : ""; return; }
   const a = [...ages].sort((x, y) => x - y); ages.length = 0;
   const p50 = a[a.length >> 1], mx = a[a.length - 1];
   el.textContent = `tick age ${fmt(p50, 0)} ms, worst ${fmt(mx, 0)} ms`;
-  dot.className = mx > 3000 ? "bad" : p50 > 800 ? "warn" : "live";
+  dot.className = renderHealth.bad || mx > 3000 ? "bad" : p50 > 800 ? "warn" : "live";
 }, 1000);
 
 // D-103: data health from EXCHANGE stamps — the receive-time "tick age" could not see frozen quotes
-function renderHealth(h) {
+// 24 Dec: the two laptop faults that cost a session, in words nobody can miss. A display; it stops no trade.
+function laptopAlert(h) {
+  const out = [];
+  if (h && !nil(h.on_battery)) out.push(`LAPTOP ON BATTERY${h.on_battery >= 0 ? ` · ${h.on_battery}% left` : ""}. Plug the charger in now.`);
+  // K2-2: one limit to show and a lower one to hide. With one limit a clock that stood at it switched the red line 270 times in 22
+  // minutes (24 Dec 15:24). K2-3: the score pauses when prices are over 5 s late or the clock over 5 s slow, and counts again
+  // within 4.5 s (insights.js LAG_BACK): the same two limits here, so the line stands exactly while the score is paused.
+  const lag = h && !nil(h.lag_s) ? h.lag_s : null, st = laptopAlert;
+  st.slow = lag !== null && lag < (st.slow ? -.5 : -1);
+  st.off = lag !== null && lag < (st.off ? -4.5 : -5);
+  st.late = lag !== null && lag > (st.late ? 4.5 : 5);
+  if (st.slow) out.push(`LAPTOP CLOCK IS SLOW${st.off ? ", THE SCORE IS PAUSED" : ""}. In Windows Date & time settings, press Sync now.`);
+  if (st.late) out.push("SCORE PAUSED: prices look 5 s late or more. If that stays, the laptop clock is fast: in Windows Date & time settings, press Sync now.");
+  return out.join(" ");
+}
+function renderHealth(h, s) {
+  const al = $("laptopalert");
+  if (al) { const txt = laptopAlert(h); if (al.textContent !== txt) al.textContent = txt; if (al.hidden === !!txt) al.hidden = !txt; }
   const el = $("dhealth");
   if (!el) return;
-  if (!h) { el.textContent = ""; el.className = "dhealth"; return; }
+  if (!h) { el.textContent = ""; el.className = "dhealth"; renderHealth.bad = ""; renderHealth.since = 0; return; }
   const pct = (x) => (nil(x) ? "—" : `${Math.round(x * 100)}%`);
   const parts = [];
   if (!nil(h.ce_live) || !nil(h.pe_live)) parts.push(`calls ${pct(h.ce_live)} · puts ${pct(h.pe_live)} trading`);
-  if (!nil(h.lag_s)) parts.push(`data ${fmt(h.lag_s, 1)} s behind`);
+  if (!nil(h.lag_s)) parts.push(h.lag_s < -.5 ? `laptop clock about ${fmt(.7 - h.lag_s, 0)} s slow: sync it in Windows date settings` : `data ${fmt(h.lag_s, 1)} s behind`);
   const fr = (h.frozen || []);
   if (fr.length) parts.push(`FROZEN: ${fr.slice(0, 3).join(", ")}${fr.length > 3 ? " …" : ""}`);
   if (h.feed_sync === -1) parts.push("FEED SLOW MODE (D-106)");   // 7 Nov: sync dispatch not installed
@@ -308,8 +589,17 @@ function renderHealth(h) {
   if (h.rec_backlog >= 10000) parts.push(h.rec_backlog + " waiting to record");
   put(el, parts.join(" · "));
   const bad = h.rec_state === -1 || h.rec_dropped > 0 || h.packet_errors > 0 || h.feed_sync === -1 || fr.length || (!nil(h.ce_live) && h.ce_live < 0.5) || (!nil(h.pe_live) && h.pe_live < 0.5);
-  const warn = h.rec_backlog >= 10000 || (!nil(h.lag_s) && h.lag_s > 3);
+  const warn = h.rec_backlog >= 10000 || (!nil(h.lag_s) && (h.lag_s > 3 || h.lag_s < -.5));
   el.className = "dhealth" + (bad ? " bad" : warn ? " warn" : "");
+  // docs/194 panels 10 and 246: these three reach the header light and stand in the place of "Live". A reason must stand 5 s first:
+  // at the open every option is "frozen" until its first trade of the day. Counts that never go back (drops, packet errors) stay in the fold.
+  // K2-14: on an expiry day the expiring options end at 15:30 and the engine calls them frozen from then on (8, 15 and 22 December,
+  // each time from 15:31:59). That is the end of their trading, not a fault: no red word and no red light for it. The fold still lists them.
+  const ended = !!s?.expiry_close && String(s.now || "").slice(11, 16) >= s.expiry_close;
+  const why = fr.length && !ended ? "Frozen quotes" : h.rec_state === -1 ? "Recorder stopped" : h.feed_sync === -1 ? "Feed slow mode" : "";
+  if (!why) renderHealth.since = 0; else renderHealth.since ||= Date.now();
+  renderHealth.bad = why && Date.now() - renderHealth.since >= 5000 ? why : "";
+  renderHealth.line = parts.join(" · ");
   el.title = "From exchange time stamps: share of this week's options that traded in the last minute, the hero contracts with no trade for 5+ minutes, and how far the feed runs behind the exchange.";
 }
 
@@ -347,6 +637,51 @@ const setHTML = (el, h) => { if (el.dataset.h !== h) { el.innerHTML = h; el.data
 // elements written nowhere else.
 Object.defineProperty(Element.prototype, "hh", { set(h) { if (this._hh !== h) { this.innerHTML = h; this._hh = h; } }, configurable: true });
 
+// docs/194 panel 3: the line under the VIX figure is hidden in the one-line header, so the change and the word FEAR were written and
+// seen nowhere. They hang under the tile now: [what is shown, its tooltip].
+// K2-19: the change is shown against yesterday's close only, and the engine does not send that yet ("vix_prev": None). Counted from
+// the first VIX this page saw, it began again at 0.00 with every F5: opened at 15:27 it said +0.01 on a day that stood at -0.36.
+function vixBeside(vix, prev, fear) {
+  if (nil(vix) || (nil(prev) && !fear)) return ["", ""];
+  return [`${delta(vix, prev)}${fear ? "<i>FEAR</i>" : ""}`,
+    `India VIX${nil(prev) ? "" : `: ${sgn(vix - prev)} since yesterday's close`}${fear ? `. FEAR: at or above ${H.VIX_HOT}` : ""}.`];
+}
+function setAtmIds(s) {
+  const prefix = validPrice(s.atm) && s.w0 ? `NIFTY|OPT|${s.w0}|${Math.round(s.atm)}|` : "";
+  ATM.ce = prefix ? idOf(prefix + "CE") : -1;
+  ATM.pe = prefix ? idOf(prefix + "PE") : -1;
+}
+function paintQuoteStrip(changed) {
+  const now = Date.now(), s = S || {}, closed = s.phase === "CLOSED";
+  const halted = closed ? "Closed" : isStale() ? "Paused" : tickDown ? "Feed reconnecting" : "";
+  const all = changed === undefined;
+  const spot = quotes[idOf("NIFTY|SPOT")], fid = idOf("NIFTY|FUT");
+  function show(name, id, fallback) {
+    const q = quotes[id], active = recentQuote(q, now);
+    const snap = !active && validPrice(fallback), px = snap ? fallback : q?.px;
+    let info = halted, stale = !!halted;
+    if (!info && !validPrice(px)) info = id < 0 ? "Awaiting contract" : "Awaiting price";
+    else if (!info && !active) {
+      info = snap ? "Last known" : `Last · ${Math.ceil((now - q.at) / 1000)}s old`;
+      stale = true;
+    } else if (!info && name === "topFut") {
+      info = recentQuote(spot, now) ? `${sgn(px - spot.px)} vs spot` : "Last traded price";
+    } else if (!info) {
+      info = twoSided(q) ? `Bid ${fmt(q.bid)} · Ask ${fmt(q.ask)}` : "Bid / ask unavailable";
+    }
+    const el = $(name);
+    put(el, validPrice(px) ? fmt(px) : "—");
+    put($(name + "Info"), info);
+    el?.parentElement?.classList.toggle("q-stale", stale);
+  }
+  if (all || changed === fid || changed === idOf("NIFTY|SPOT")) show("topFut", fid, s.fut_ltp);
+  if (all || changed === ATM.ce) show("topCE", ATM.ce);
+  if (all || changed === ATM.pe) show("topPE", ATM.pe);
+  if (all) {
+    put($("topStrike"), validPrice(s.atm) ? fmt(s.atm, 0) : "—");
+    put($("topExpiry"), s.w0 ? `Expires ${dmy(s.w0)}` : "Expiry pending");
+  }
+}
 function renderHeader(s, now) {
   // ── Spot: gold numeral; sub-line = change vs previous close (green/red) ─────────────────
   const spot = spotNow(s);
@@ -354,6 +689,8 @@ function renderHeader(s, now) {
   const spotRef = !nil(s.spot_prev) ? s.spot_prev : H.spotOpen;   // engine field or session-first
   $("t-spot").classList.toggle("nodata", nil(spot));
   hdrNum("spot", spot);
+  // K2-11: in the closing auction the index is an estimate (24 Dec, 15:31 to 15:38: 25,264, 25,509, 25,264, the futures at 25,311).
+  put($("t-spot").querySelector(".lbl"), /^CAS/.test(s.phase || "") ? "Nifty, auction" : "Nifty");
   const r = s.spot_range || {};
   setHTML($("spotsub"), nil(spot) ? (nil(spotRef) ? (s.phase === "PRE" ? "waiting for the open" : "no index quote") : `<span class="mist">prev close</span> <b>${fmt(spotRef)}</b>`) :
     `${delta(spot, spotRef, 2, true)}<span class="mist">${!nil(s.spot_prev) ? "vs close" : "vs first"}</span>` +
@@ -362,24 +699,27 @@ function renderHeader(s, now) {
   // ── ATM CE / PE: this week's at-the-money call and put, the last print from the tick stream ──
   // (the engine's "atm" strike and "w0" expiry pick the contract; the numeral is painted by onTick)
   const K = s.atm, hs = s.heroes || [];
+  setAtmIds(s);
+  paintQuoteStrip();
   for (const rr of ["CE", "PE"]) {
     const lc = rr.toLowerCase();
-    const id = nil(K) || !s.w0 ? -1 : idOf(`NIFTY|OPT|${s.w0}|${Math.round(K)}|${rr}`);
-    ATM[lc] = id;
+    const id = ATM[lc];
     const px = id >= 0 ? last[id] : undefined, h = id >= 0 ? hs.find(x => x.id === id) : undefined;
     const held = !!(s.pos && id >= 0 && s.pos.id === id), tile = $(`t-${lc}`);
     tile.classList.toggle("nodata", nil(px));
     tile.classList.toggle("held", held);
     $(`${lc}held`).hidden = !held;
     hdrNum(`atm${lc}`, px);
+    const flag = $(rr === "CE" ? "topCEHeld" : "topPEHeld");
+    if (flag) flag.hidden = !held;
     const kTxt = nil(K) ? "" : `· ${fmt(K, 0)}`;
     if ($(`${lc}k`).textContent !== kTxt) $(`${lc}k`).textContent = kTxt;
-    const ba = ATM.ba[id];
+    const ba = quotes[id];
     setHTML($(`${lc}sub`), nil(px) ? `<span class="mist">${nil(K) ? (s.phase === "PRE" ? "chain after the open" : "no chain yet") : id < 0 ? "contract not in the feed" : "waiting for a print"}</span>` :
-      (ba ? `<b class="ba">${fmt(ba[0])} / ${fmt(ba[1])}</b>` : "") +
+      (recentQuote(ba, Date.now()) && twoSided(ba) ? `<b class="ba">${fmt(ba.bid)} / ${fmt(ba.ask)}</b>` : "") +
       (h ? `<span class="mist">Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span>` : ""));
     const ttl = nil(K) ? `This week's at-the-money ${rr === "CE" ? "call" : "put"}: last traded price, straight from the tick stream.` :
-      `NIFTY ${Math.round(K)} ${rr}, expiry ${s.w0} (this week's at-the-money ${rr === "CE" ? "call" : "put"}). Last traded price from the tick stream; below it the bid / ask, delta and IV.`;
+      `NIFTY ${Math.round(K)} ${sideWord(rr)}, expiry ${s.w0} (this week's at-the-money ${rr === "CE" ? "call" : "put"}). Last traded price from the tick stream; below it the bid / ask, delta and IV.`;
     if (tile.title !== ttl) tile.title = ttl;
   }
 
@@ -397,6 +737,8 @@ function renderHeader(s, now) {
     `${delta(vix, vref)}<span class="mist">${!nil(s.vix_prev) ? "vs close" : "vs first"}</span>` +
     (nil(v5) || Math.abs(v5) < 0.05 ? "" : ` <b class="${v5 > 0 ? "vup" : "vdn"}">${v5 > 0 ? "▲" : "▼"} ${sgn(v5)} 5m</b>`) +
     (lv === 4 ? ` <b class="vup">FEAR</b>` : ""));
+  const vc = $("vixchg");
+  if (vc) { const [vh, vt] = vixBeside(vix, s.vix_prev, lv === 4); setHTML(vc, vh); if (vc.title !== vt) vc.title = vt; }
 
   // ── ATM IV: cyan; sub-line = 5-min change with arrow; POP / CRUSH tag at ±IV_JUMP ────────
   const iv = s.atm_iv, iv5 = s.iv5;
@@ -415,7 +757,9 @@ function renderHeader(s, now) {
   // ── Clock: white on ink; phase chip; ring = where we are in the entry window ─────────────
   const t = (s.now || "").slice(11);
   if ($("clock").textContent !== (t || "—")) $("clock").textContent = t || "—";
-  const [w0, w1] = (s.entry_window || ENTRY_WINDOW).split("-");          // "09:25-15:29"
+  // 25 Dec: both live books stop buying at 14:45 (their own pb_entry_end); the engine's window runs to 15:30
+  const w0 = (s.entry_window || ENTRY_WINDOW).split("-")[0], wEnd = (s.entry_window || ENTRY_WINDOW).split("-")[1];
+  const bu = buysUntil(s), w1 = bu && hms(bu) < hms(wEnd) ? bu : wEnd, bo = s.blackout || {};
   const open = hms("09:15"), e0 = hms(w0), e1 = hms(w1);
   const flat = hms((s.pos && s.pos.time_exit) || s.flatten_at || H.FLATTEN);
   const foClose = s.fo_close || "15:45", close = hms(foClose);          // 7 Dec 2026: F&O to 15:45
@@ -431,10 +775,13 @@ function renderHeader(s, now) {
   const tc = $("t-clock"), tcc = `ht ht-clock ph-${ph}`;
   if (tc.className !== tcc) tc.className = tcc;
   const chip = $("phase");
-  const chipTxt = ({ PRE: "pre-open", CTS: "entries open", LATE: now < e1 ? "last entries" : "exits only", CAS: "auction", POST: "post", CLOSED: "closed" })[ph];
+  const paused = bo.on && now >= e0 && now < e1;
+  const chipTxt = paused ? "buys paused" : ({ PRE: now < open ? "pre-open" : `buys from ${w0}`, CTS: `buys until ${w1}`, LATE: now < e1 ? `last buys · until ${w1}` : "no more buys", CAS: "auction", POST: "stocks closed", CLOSED: "closed" })[ph];
+  if (paused) sub = nil(bo.resume_in) ? "waiting for clean prices" : `back in ${fmt(bo.resume_in, 0)} s`;
+  else if (ph === "CTS" || ph === "LATE" && now < e1 || ph === "PRE" && now >= open) sub = "";
   if (ph !== "CAS" && /^CAS/.test(s.phase || "")) sub = `CAS · ${sub}`;   // CAS test: entries run into the auction; say so
   if (chip.textContent !== chipTxt) chip.textContent = chipTxt;
-  tc.title = `Engine clock · phase ${s.phase || "—"}${s.cas_test ? " (CAS test)" : ""} · entries ${w0}–${w1} · flatten ${hhmm(flat)}`;
+  tc.title = `Engine clock · phase ${s.phase || "—"}${s.cas_test ? " (CAS test)" : ""} · buys ${w0}–${w1} · flatten ${hhmm(flat)}`;
   chip.hidden = false;
   if ($("clocksub").textContent !== sub) $("clocksub").textContent = sub;
   const off = (119.4 * (1 - clamp(isNaN(frac) ? 0 : frac, 0, 1))).toFixed(1);
@@ -447,22 +794,42 @@ let ENTRY_WINDOW = "09:25-15:15";
 const PHASE_TXT = { "CAS-ENTRY": "Closing auction · stocks not trading · F&O open", "CAS-MATCH": "Closing auction · matching · F&O open", POST: "Cash closed · F&O open" };
 const clockSecs = (s) => { const t = (s || "").slice(11).split(":").map(Number); return t.length === 3 ? t[0] * 3600 + t[1] * 60 + t[2] : 0; };
 
+// The header's day figure while flat. An account with true-fill trades (book.acct, docs/184): the change in its cash
+// after charges leads and the rule-price total sits under it, labelled. Any other book: the line it always had.
+function dayPnlHtml(b) {
+  const a = b && b.acct;
+  if (!a) return null;
+  return `<span class="${tone(a.day_rs)}" title="After charges${a.estimated ? ", part of it at a best-price estimate" : ""}. By the signal prices, before charges: ${sinr(b.pnl_rs)}.">${Number.isFinite(a.day_rs) ? sinr(a.day_rs) : "—"} today</span>`;
+}
+function renderDayPnl(b) {
+  const d = $("daypnl"), h = dayPnlHtml(b);
+  if (h === null) { put(d, `${inr(b.pnl_rs)} today, ${sgn(b.pnl_pts)} points`); d.className = tone(b.pnl_rs); d.dataset.h = ""; return; }
+  if (d.dataset.h !== h) { d.innerHTML = h; d.dataset.h = h; }
+  d.className = "";
+}
 function render(s) {
   LOT = Number.isSafeInteger(s.lot_size) && s.lot_size>0 ? s.lot_size :
     s.pos?.lots && s.pos?.qty ? s.pos.qty/s.pos.lots : null;
   try { tapeSound(s); } catch (e) { console.log(e); }      // first: the cue and the banner never wait for a panel
+  renderAccounts(s); // Refresh every account row even when an unrelated painter fails.
+  spin();
   const now = clockSecs(s.now);
   put($("mode"), s.mode === "live" ? "Paper · live" : s.mode === "sim" ? "Paper · sim" : "Paper · replay");
   if (!nil(s.fut_ltp)) $("fut").title = `Bid/ask midpoint (what the system trades on). Last traded: ${fmt(s.fut_ltp, 2)}`;
-  renderHealth(s.health);
+  renderHealth(s.health, s);
   if (s.entry_window) ENTRY_WINDOW = s.entry_window;
   renderHeader(s, now);                            // T03: spot / atm ce / atm pe / vix / atm iv / clock tiles
   const bo = s.blackout || {};
-  put($("feed"), ({ LIVE: "Live", SIM: "Simulated", REPLAY: "Replay", RECONNECTING: "Reconnecting", DEAD: "Feed down", CONNECTING: "Connecting", DONE: "Session over" }[s.feed] || s.feed)
-    + (bo.on ? ` · entries paused (${bo.why || "data gap"}${nil(bo.resume_in) ? "" : `, resume in ${fmt(bo.resume_in, 0)} s`})` : "")
-    + (bo.gaps_today ? ` · ${bo.gaps_today} gap${bo.gaps_today > 1 ? "s" : ""} today` : ""));
-  $("feed").classList.toggle("gap", !!bo.on);
-  $("feed").title = $("feed").textContent;
+  // While data is stopped one place writes the word (checkStale): written here too, it flipped twice a second (K2-5). Before 09:15 a
+  // pause is no fault and came and went all morning (K6-12). After the close a feed that still runs is not "Live" beside "closed"
+  // (K2-10). A stopped recorder, frozen quotes or the slow feed mode stand in the place of "Live" (docs/194 panels 10, 246).
+  const gap = !!bo.on && s.phase !== "PRE", sick = s.feed === "LIVE" && renderHealth.bad ? renderHealth.bad : "";
+  const fw = { LIVE: "Live", SIM: "Simulated", REPLAY: "Replay", RECONNECTING: "Reconnecting", DEAD: "Feed down", LOGIN: "Broker login refused", CONNECTING: "Connecting", DONE: "Session over" }[s.feed] || s.feed;
+  if (!isStale()) put($("feed"), gap ? fw + ` · paused${nil(bo.resume_in) ? "" : ` ${fmt(bo.resume_in, 0)} s`}` : sick || (s.feed === "LIVE" && s.phase === "CLOSED" ? "Session over" : fw));
+  $("feed").classList.toggle("gap", gap || !!sick);
+  $("feed").title = $("feed").textContent + (sick ? ` · ${renderHealth.line}` : "") + (bo.on ? ` · buys paused: ${bo.why || "data gap"}` : "")
+    + (bo.opening_pause_s ? ` · opening recovery ${bo.opening_pause_s} s` : "")
+    + ((bo.outages_today??bo.gaps_today) ? ` · ${bo.outages_today??bo.gaps_today} gap${(bo.outages_today??bo.gaps_today)>1?"s":""} today` : "");
   updateDayRange();
   // 29 Oct: before the first futures trade (pre-open) the engine falls back to Nifty spot for its own use; the
   // header must not show that spot number as "Nifty futures".
@@ -476,9 +843,9 @@ function render(s) {
   if (s.book && !s.pos) {
     put($("caplabel"), "Paper capital");
     put($("cap"), inr(s.book.capital));
-    const d = $("daypnl"); put(d, `${inr(s.book.pnl_rs)} today, ${sgn(s.book.pnl_pts)} points`); d.className = tone(s.book.pnl_rs); d.dataset.h = "";
+    renderDayPnl(s.book);
   }
-  if (!nil(s.fut)) { if (futBuf.length && now < futBuf[futBuf.length - 1][0]) futBuf.length = 0; futBuf.push([now, s.fut]); while (futBuf.length && now - futBuf[0][0] > 300) futBuf.shift(); }
+  if (!nil(s.fut)) { if (futBuf.length && now < futBuf[futBuf.length - 1][0]) futBuf.length = 0; refillFut(s, now); futBuf.push([now, s.fut]); while (futBuf.length && now - futBuf[0][0] > 300) futBuf.shift(); keepFut(s, now); }
   renderVerdict(s); renderLadder(s); renderPos(s, now);
   if (typeof renderVoice === "function") { try { renderVoice(s); } catch (e) { const v = $("voicecard"); if (v) { v._body = null; v.textContent = "Voice panel error: " + e.message; } } }   // voice.js (13 Nov)
   if (typeof renderCommentary === "function") renderCommentary(s, now);   // commentary.js (T09)
@@ -493,7 +860,7 @@ const idOf = (key) => instrumentIds.get(key) ?? -1;
 function isSpotMode(s) { return !!((s && s.params) || {}).spot_dc; }
 function spotNow(s) {
   const id = idOf("NIFTY|SPOT");
-  return [id >= 0 ? last[id] : null, s?.spot, s?.pos?.spot_now, s?.pos?.on_spot ? s.pos.fut_now : null]
+  return [recentQuote(quotes[id], Date.now()) ? last[id] : null, s?.spot, s?.pos?.spot_now, s?.pos?.on_spot ? s.pos.fut_now : null, last[id]]
     .find(x => Number.isFinite(x) && x > 0) ?? null;
 }
 function spotCorners(s) {
@@ -522,7 +889,7 @@ function corners(s) {
 }
 
 // council books (c20_9x and family): their exit codes and entry reasons, in words
-const COUNCIL_WHY = { BE_LOCK: "Break-even floor (peaked +15 %, sold at entry)", SL: "Premium stop −15 %", TIME: "Hold clock ran out",
+const COUNCIL_WHY = { BE_LOCK: "Break-even floor: sold near the price paid", SL: "Premium stop −15 %", TIME: "Hold clock ran out",
   FWD_TRAIL: "Forward trail", GIVEBACK: "Give-back floor (keeps 70 % of the peak)", RAMP_LOCK: "Ramp floor", RENT_TRAIL: "Rent trail", EXP_TRAIL: "Expiry give-back trail (6 pts off the peak bid)", HALF_LOCK: "Half-of-peak floor",
   PREM_TRAIL: "Premium trail (8 % off the peak bid)", STALE_PTRAIL: "Premium trail (forward stale)", LVL_BOOK: "Booked at a level",
   PGB: "Premium give-back", EXH: "Exhaustion", RENT: "Rent too low", TP: "Take profit", COUNCIL: "Council exit" };
@@ -551,6 +918,7 @@ function humanReason(r, s) {
   const p = s.params || {};
   let m;
   if (!r) return "Waiting for data";
+  if (/^flat: no eligible trigger\.?$/.test(r)) return "No signal qualifies yet.";
   if (r === "no episode") return "Calm. Waiting for a move to start.";
   if (r === "spot range warming") return nil(s.spot) ? "No Nifty index quote is arriving. The spot book cannot trade without it." : "Learning the 12-minute spot range. Ready about 12 minutes after the open or a restart.";
   if ((m = r.match(/^spot ([\d.]+) inside its (\d+)-min range ([\d.]+)-([\d.]+)/))) return `Nifty ${fmt(+m[1], 1)} is inside its ${m[2]}-minute range ${fmt(+m[3], 1)} – ${fmt(+m[4], 1)}. Waiting for a break either way.`;
@@ -584,8 +952,29 @@ const ADV = { iv_late: "IV not stretched", room: "Room to the next wall", cohere
               premium: "Premium being bought", quiet: "Market awake", bank: "Bank Nifty agrees", event: "No event today",
               gamma_leg: "Straddle leg agrees", gex_room: "Dealer gamma allows it", regime: "Market state suits it" };
 
+// 25 Dec: the triangle, its colour and the thirteen chips measure the 12-minute break of a book the account left in
+// October. With the pair live they are taken off the page; the panel says what the two live books wait for instead.
+const pairOn = (s) => s?.champion === "conductor" && s?.conductor?.policy === "pair";
+function waitsHtml(v) {
+  const until = v.status === "closed" ? "The market is closed" : v.buysOpen ? `Buys until ${v.buysUntil}` : v.state === "paused" || v.state === "old" ? "Buys paused" : v.buysUntil ? `Buys ${v.buysUntil <= (S?.now || "").slice(11, 16) ? "ended at" : "until"} ${v.buysUntil}` : "";
+  const far = (w) => [w.side ? sideWord(w.side) : "", Number.isFinite(w.points) ? w.points > 0 ? `${fmt(w.points, 0)} points away` : "at a signal" : w.state || "", w.used === true ? "both sides done today" : w.used ? `${sideWord(w.used)} done today` : ""].filter(Boolean).join(" · ");
+  return v.waits.map((w) => `<div class="wait-row"><b>${prEsc(w.name)}</b><span>${prEsc(v.status === "held" && v.src === w.src ? "in a trade" : v.status === "held" ? "after this trade is sold" : far(w) || "no reading yet")}</span>${w.text ? `<small>${prEsc(w.text.charAt(0).toUpperCase() + w.text.slice(1))}</small>` : ""}</div>`).join("") +
+    `<p class="wait-foot">${prEsc(until)}${v.skippedN ? ` · ${v.skippedN} signal${v.skippedN === 1 ? "" : "s"} skipped` : " · no signal skipped today"}</p>`;
+}
+function renderWaits(s) {
+  const box = document.querySelector?.(".vortex"), on = pairOn(s); let host = $("waits");
+  if (!host && box && on) {
+    host = document.createElement("div"); host.id = "waits"; host.className = "waits"; box.prepend(host);
+    box.setAttribute("aria-label", "What the two live books wait for");
+  }
+  for (const el of [box?.querySelector?.(".v-stage"), $("verdict"), $("episode"), $("advisors")]) if (el && el.hidden !== on) el.hidden = on;
+  if (host) { host.hidden = !on; if (on) host.hh = waitsHtml(window.ApexTrade.view()); }
+}
 function renderVerdict(s) {
-  const v = $("verdict"), c = corners(s);
+  const v = $("verdict");
+  if (!v) return;
+  if (pairOn(s)) { put($("champ"), "The account follows these two books only."); renderRefused(s.conductor); return; }     // renderWaits() draws the rest
+  const c = corners(s);
   if (s.pos) {
     put(v, `In a trade (${s.pos.strike} ${s.pos.rr}). The position is at the top of the page.`);
     v.className = "verdict quiet";
@@ -609,17 +998,17 @@ function renderVerdict(s) {
     const cd = s.conductor || {}, mem = cd.members || [];
     if (cd.parallel?.length || cd.features?.length || cd.fault) {
       put($("champ"), summitLabel(cd) + " · " +
-        (cd.src ? "Holding via " + (REF_BOOK[cd.src] || cd.src) : cd.owner ? "Pending via " + (REF_BOOK[cd.owner] || cd.owner) : cd.reason || "Flat"));
+        (cd.src ? "In a trade of: " + bookFull(cd.src) : cd.owner ? "Buying for: " + bookFull(cd.owner) : plainFlat(cd.reason)));
     } else {
       const pairs = mem.length ? mem.map(m => `${m.book}${m.rule ? " [" + m.rule + "]" : ""}`).join(", ") : "none yet";
       put($("champ"), `Conductor: one account, one position, all-in. It takes the first pool book whose trigger passes its rule and copies that book's fill and exit. Pool (${mem.length}): ${pairs}. ` +
-        (cd.src ? `Holding via ${cd.src}.` : cd.owner ? `Entry pending via ${cd.owner}.` : `${cd.reason || "Flat."}`));
+        (cd.src ? `Holding via ${cd.src}.` : cd.owner ? `Entry pending via ${cd.owner}.` : `${plainFlat(cd.reason)}.`));
     }
     renderRefused(cd);
   } else if (p.council) $("champ").textContent = councilText(s);
   else if (isSpotMode(s)) {
     const r = s.spot_range || {}, c2 = c;
-    $("champ").textContent = `Lead book ${s.champion}: buys a CE when Nifty spot breaks above its ${Math.round(p.spot_dc / 60)}-minute high, a PE below its low; exits ${p.spot_trail} spot points off the best. ` +
+    $("champ").textContent = `Lead book ${s.champion}: buys a CALL when Nifty spot breaks above its ${Math.round(p.spot_dc / 60)}-minute high, a PUT below its low; exits ${p.spot_trail} spot points off the best. ` +
       (c2.warming ? "Range not ready yet." : `Range now ${fmt(r.lo, 1)} – ${fmt(r.hi, 1)}${c2.free ? "" : " · same swing as the last trade"}${!nil(r.age) && r.age > 5 ? ` · spot quote ${fmt(r.age, 0)} s old` : ""}.`) +
       ` ${gates.length ? "Learned rules: " + gates.map(g => ADV[g]).join(", ") + "." : "No learned rules."}`;
   } else
@@ -654,12 +1043,14 @@ function renderLadder(s) {
   }
   for (const h of hs) {
     const L = legs[h.id]; if (!L) continue;
-    const b = h.sb || 0, a = h.ss || 0;
-    L.tug.style.width = (b + a > 0 ? b / (b + a) * 100 : 50) + "%";
-    L.meta.hh = `<span>Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span><span>${nil(h.vol_s) ? "—" : fmt(h.vol_s / 1000, 1) + "k/s"}</span><span>OI <b class="${tone(h.oi_chg)}">${nil(h.oi_chg) ? "—" : sgn(h.oi_chg / 1000, 0) + "k"}</b></span><span class="c-${h.cls_s}" title="sellers: ${h.cls_s}">${SH[h.cls_s] || "—"}</span>`;
-    const oppO = h.rr === "CE" ? h.cls_so : h.cls_bo, oppOrd = h.rr === "CE" ? h.sso : h.sbo, forOrd = h.rr === "CE" ? h.sbo : h.sso;
+    const b = h.sb, a = h.ss;
+    const sized = Number.isFinite(b) && Number.isFinite(a) && b >= 0 && a >= 0 && b + a > 0;
+    L.tug.parentElement.style.visibility = sized ? "" : "hidden";
+    if (sized) L.tug.style.width = (b / (b + a) * 100) + "%";
+    L.meta.hh = `<span>Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span><span>${nil(h.vol_s) ? "—" : fmt(h.vol_s / 1000, 1) + "k/s"}</span><span title="Change in open interest over the readings kept: up to 31 minutes, less after a restart">OI, up to 31 min <b class="${tone(h.oi_chg)}">${nil(h.oi_chg) ? "—" : sgn(h.oi_chg / 1000, 0) + "k"}</b></span><span class="c-${h.cls_s}" title="Ask-side quantity · ${h.cls_s}">${SH[h.cls_s] || "—"}</span>`;
+    const oppO = h.rr === "CE" ? h.cls_so : h.cls_bo;
     const leadCls = h.lead >= 0.3 ? "up" : h.lead <= -0.3 ? "down" : "mist";
-    L.ord.hh = `<span title="resting orders: buyers vs sellers">orders <b>${fmt(forOrd, 0)}</b> v <b>${fmt(oppOrd, 0)}</b></span><span class="c-${oppO}" title="opposing side's order count">${h.rr === "CE" ? "seller" : "buyer"} orders ${SH[oppO] || "—"}</span><span class="${leadCls}" title="does this contract's book lead its price? (−1 to +1)">book→px ${sgn(h.lead, 2)}</span>`;
+    L.ord.hh = `<span title="Resting orders · bid vs ask">orders <b>${fmt(h.sbo, 0)}</b> v <b>${fmt(h.sso, 0)}</b></span><span class="c-${oppO}" title="Change in resting order count">${h.rr === "CE" ? "ask" : "bid"} orders ${SH[oppO] || "—"}</span><span class="${leadCls}" title="does this contract's book lead its price? (−1 to +1)">book→px ${sgn(h.lead, 2)}</span>`;
     L.el.classList.toggle("hot", (h.run_up || 0) >= 0.3);
     L.el.classList.toggle("held", !!(s.pos && s.pos.id === h.id));
   }
@@ -674,11 +1065,21 @@ const pct = (x) => nil(x) ? "—" : Math.round(x * 100) + "%";
 // the page (56 px P&L with a glow, stop rail, premium path, ten tiles). Exit: a 60 s receipt.
 // One data-state drives one colour variable: fresh ice, profit green, loss red, locked gold,
 // near-stop amber, pending violet, stale mist. Display only, no trading logic.
-const sinr = (x) => nil(x) ? "—" : (x > 0 ? "+" : "") + inr(x);
+const sinr = (x) => nil(x) ? "—" : (x > 0 && Math.round(x) ? "+" : "") + inr(x);
+// 25 Dec (owner's screen): results are whole rupees everywhere, the exact figure is the tooltip. Option prices keep their paise.
+const wholeRs = (x) => String(x ?? "").replace(/₹([+\-−]?)([\d,]+\.\d+)/g, (m, sign, n) => `₹${sign}${Math.round(+n.replace(/,/g, "")).toLocaleString("en-IN")}`);
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dmy = (d) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? `${+m[3]} ${MON[+m[2] - 1]}` : (d || "—"); };
 const dur = (s0) => { const s = Math.round(s0); return (nil(s0) || isNaN(s) || s < 0) ? "—" : s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}m`; };
 const code = (r) => { const w = (r || "").split(" "); return w[0] === "COUNCIL" && w[1] ? w[1] : w[0]; };
+// 23 Dec (docs/187): the engine's own reason ("CE: 173-pt impulse 25242.6 -> ...") is for the tooltip. The page says what
+// the book does; an unknown book says nothing here, it is named beside this text anyway.
+const PLAIN_WHY = { apex_edge: "bought a pullback after a strong move", spot_orb45: "bought a break of the first 45 minutes' range",
+  ts_c20_9y: "followed the Leader's signal", noise_brk: "bought a break out of the day's usual range" };
+const plainFlat = (r) => { const t = String(r || "").trim(); return !t || /^flat: no eligible trigger\.?$/.test(t) ? "Flat, no signal qualifies yet" :
+  t === "flat: data blackout" ? "Flat, prices are stopped or just back" :
+  t.replace(/^flat: (ts_c20_9y|spot_orb45|apex_edge|noise_brk|spot_pb45)\b/, (_, b) => `Flat, ${REF_BOOK[b]}:`).replace(/^flat: /, "Flat, "); };
+const plainWhy = (r) => councilWhy(r) || ({ TRAIL: "Trailing stop", STOP: "Stop loss" }[r] || (r || "").replace(/^TRAIL \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Trailing stop · locked $1 % at $2").replace(/^STOP \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Stop · locked $1 % at $2").replace(/^LOCK \(([\d.]+) fell ([\d.]+) % from best ([\d.]+); armed ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Profit lock · $2 % off the best $3").replace(/^STOP \(futures: spot quote (\d+) s old\)/, "Stop on futures · index frozen $1 s").replace("THESIS-VOID (synchrony flipped)", "Heavyweights turned against it").replace(/TIME \((\d\d:\d\d) flatten\)/, "$1 close").replace("TIME (0DTE 15:00)", "Expiry-day 15:00 close").replace(/^BOOK at (\S+).*/, "Booked at level $1").replace(/^BOOK \(.*/, "Sellers refilled").replace(/^STOP \((?:filler )?premium -([\d.]+) %(?:, hard stop.*)?\)/, "Stop loss · $1 % under the entry").replace(/^TARGET \((?:filler )?premium \+([\d.]+) %\)/, "Target reached · $1 % over the entry").replace(/^TIME \(max hold (\d+) min\)/, "Time limit · held $1 minutes").replace(/^TIME \((\d\d:\d\d) book flatten\)/, "$1 close").replace(/^FLOOR \(\+([\d.]+) % after \+([\d.]+) %\)/, "Profit floor · fell back to $1 % after $2 %"));
 const isStale = () => document.body.classList.contains("stale");
 let futId = -1, receipt = null, prevHad = null, bandMode = "";
 const tz = { cur: "", cand: "", since: 0 };          // P&L tone with hysteresis (D4): 3 s beyond ±0.5 pt
@@ -714,6 +1115,8 @@ function getClientLiveStatus(p, ltp, ret, bestRet) {
   const cv = p.conviction || {};
   const r = p.rules || {};
   const par = (typeof S !== "undefined" && S && S.params) || {};
+  // docs/186 A2: on a true-fill trade these % are on the rule price, not the account's money: say so
+  const tf = acctOf(p, true) !== null, rt = tf ? "RULE · " : "", og = tf ? "Rule-price gain" : "Open gain";
   const hasFl = !nil(r.floor_px);
   const flTxt = hasFl ? `₹${fmt(r.floor_px)}` : "active floor";
   const flGain = (hasFl && p.entry) ? ((r.floor_px - p.entry) / p.entry) * 100 : null;
@@ -738,23 +1141,42 @@ function getClientLiveStatus(p, ltp, ret, bestRet) {
     return { tag: `${String(fk).replace(/_/g, " ")} ARMED`, tone: "cyan", msg: `Strategy floor active at ${flTxt}${flGainTxt}.` };
   }
   if (ret >= 20.0) {
-    return { tag: `IN PROFIT (+${fmt(ret, 1)}%)`, tone: "green", msg: `Open gain +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no strategy floor armed.` };
+    return { tag: `${rt}IN PROFIT (+${fmt(ret, 1)}%)`, tone: "green", msg: `${og} +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no strategy floor armed.` };
   }
   if (ret >= 8.0) {
-    return { tag: `GAINING (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `Open gain +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no breakeven floor armed by strategy.` };
+    return { tag: `${rt}GAINING (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `${og} +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no breakeven floor armed by strategy.` };
   }
   if (ret >= 4.5) {
-    return { tag: `POSITIVE (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `Open gain +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no early cushion armed by strategy.` };
+    return { tag: `${rt}POSITIVE (+${fmt(ret, 1)}%)`, tone: "cyan", msg: `${og} +${fmt(ret, 1)}% (peak +${fmt(bestRet, 1)}%). Monitoring — no early cushion armed by strategy.` };
   }
   const slPct = !nil(r.sl_pct) ? Number(r.sl_pct) : (!nil(par.fill_stop) ? Number(par.fill_stop) : (!nil(par.prem_hard_stop) ? Number(par.prem_hard_stop) : (!nil(par.prem_stop) ? Number(par.prem_stop) : 0)));
   const dangerThr = slPct > 0 ? -Math.max(5.0, slPct * 0.67) : -10.0;
   if (ret <= dangerThr) {
-    return { tag: "STOP DANGER ZONE", tone: "red", msg: slPct > 0 ? `Approaching configured stop at −${fmt(slPct, 1)}%. Loss is currently ${fmt(ret, 1)}%.` : `Drawdown warning: open loss is currently ${fmt(ret, 1)}%.` };
+    return { tag: rt + "STOP DANGER ZONE", tone: "red", msg: slPct > 0 ? `Approaching configured stop at −${fmt(slPct, 1)}%. ${tf ? "Rule-price loss" : "Loss"} is currently ${fmt(ret, 1)}%.` : `Drawdown warning: ${tf ? "rule-price loss" : "open loss"} is currently ${fmt(ret, 1)}%.` };
   }
   return { tag: "FRESH ENTRY", tone: "neutral", msg: cv.guidance_detail || "Monitoring position." };
 }
 
+// The source explanation and the conductor defaults can describe different exits.
+// 23 Dec: the opening-range book has a stop that never moves (paper.py D-141). It must not be drawn as a trail.
+const fixedStop = (p) => p.src==="spot_orb45" && !!p.on_spot;
+function effectivePlan(p) {
+  if (p.rules?.book === "council" || !p.exit_plan) return "";
+  const stop=p.premium_stop_pct, target=p.premium_target_pct;
+  if (p.fill) return "Retest filler · premium bracket";
+  if (p.exit_plan==="premium" || Number.isFinite(target)) {
+    return "Premium plan" + (Number.isFinite(stop) ? " · stop −"+fmt(Math.abs(stop),1)+"%" : "") +
+      (Number.isFinite(target) ? " · target +"+fmt(target,1)+"%" : "") + " · last price";
+  }
+  if (fixedStop(p)) return "Opening range" + (Number.isFinite(p.hard_stop_pct) ? " · option −"+fmt(p.hard_stop_pct,0)+"%" : "") + " · far edge of the range" +
+    (Number.isFinite(p.target_spot) ? " · target Nifty "+fmt(p.target_spot,0) : "") + (p.lock_pct>0 ? " · lock from +"+fmt(p.lock_pct,0)+"%" : "") + (p.time_exit ? " · "+p.time_exit : "");
+  if (p.exit_plan==="structure" || p.on_spot)
+    return p.on_spot ? "Spot trail" + (Number.isFinite(p.d_star) ? " · "+fmt(p.d_star,1)+" pts" : "") : "Structure exits";
+  return "";
+}
 function ratchetMapHtml(p, s) {
+  const plan=p.exit_plan && effectivePlan(p);
+  if (plan) return '<span class="map-step active">'+prEsc(plan)+'</span>';
   const r = p.rules || {};
   const par = (s && s.params) || {};
   const slPct = !nil(r.sl_pct) ? r.sl_pct : (!nil(par.fill_stop) ? par.fill_stop : (!nil(par.prem_hard_stop) ? par.prem_hard_stop : (!nil(par.prem_stop) ? par.prem_stop : null)));
@@ -836,7 +1258,7 @@ function refreshNet(el, p) {
     el.hh = netMarkup(p);
     return;
   }
-  const key = JSON.stringify([w.book_p, w.paid, w.band, w.trades, w.days]);
+  const key = JSON.stringify([w.book_p, w.paid, w.band, w.trades, w.days, w.last]);
   if (el._held !== key) {
     el.hh = netMarkup(p);
     el._held = key;
@@ -844,7 +1266,7 @@ function refreshNet(el, p) {
   }
   put(el.querySelector(".netHeadline strong"), netPercent(w.p));
   el.querySelector(".netScale").style.setProperty("--val", w.p + "%");
-  put(el.querySelector(".netChange"), netChange(w));
+  put(el.querySelector(".netChange"), netChange({...w, src: p.src}));
   put(el.querySelector(".netBid"), "₹" + fmt(w.bid, 2));
   const gain = el.querySelector(".netGain");
   gain.className = "netGain " + tone(w.gain_pct);
@@ -852,15 +1274,38 @@ function refreshNet(el, p) {
   put(el.querySelector(".netAge"), netAge(w));
 }
 const netPercent = x => x < 1 ? "<1%" : x > 99 ? ">99%" : fmt(x, 0) + "%";
-const netChange = w => `Source base rate ${netPercent(w.book_p)} · different model after 60s`;
+// 23 Dec: basis "pair" = the number is a COUNT of the pair's own past trades (apex/engine/summit_odds.py chance()).
+const netOwn = w => w?.basis === "pair";
+const netDay = d => /^\d{4}-\d\d-\d\d$/.test(d || "") ? dmy(d) : d || "date unknown";
+const netChange = w => netOwn(w) ? `Pair's own record to ${netDay(w.last)} · ${REF_BOOK[w.src] || w.src || "this book"} overall ${w.book_won ?? "—"} of ${w.book_n ?? "—"}` : `Exits + Pressure · base ${netPercent(w.book_p)} · 60s switch · ${w.last || "date unknown"}`;
 const netAge = w => `Held ${dur(w.held_s)} · quote age ${fmt(w.age,1)}s${w.clipped ? " · model input capped" : ""}`;
+// 24 Dec: the live account is the pair (it takes each signal of its two books as given). The old account's words must not describe it.
+const pairLive = () => typeof S !== "undefined" && S?.conductor?.policy === "pair";
+function netOwnMarkup(p, w) {
+  const b = w.band, ok = w.method === "summit_net_v1" && Number.isFinite(w.p), held = ok && w.source === "held estimate" && !!b;
+  const some = ok && (held || w.source === "entry reference"), ago = prEsc(netChange({...w, src: p.src}));
+  const count = held ? `${b.won} of ${b.n} of these two books' own trades, ${b.days} days` :
+    some ? `${w.book_won} of ${w.book_n} trades of this book ended in profit` : prEsc(w.reason || "Waiting for a reading");
+  return `<div class="netHero" title="A count of past trades, not a forecast of this one.">
+      <div class="netLabel">Trades like this that ended in profit</div>
+      <div class="netHeadline"><strong>${some ? prEsc(netPercent(w.p)) : "—"}</strong><span>${held ? "Counted" : some ? "First minute" : "Unavailable"}</span></div>
+      ${some ? `<div class="netScale" aria-hidden="true" style="--base:${w.book_p}%;--val:${w.p}%"><i></i></div>` : ""}
+      <div class="netCount">${count}</div>${some && w.earlier?.n ? `<div class="netEarlier" title="Before this book was picked: ${prEsc(w.earlier.first)} to ${prEsc(w.earlier.last)}, rebuilt from real one-minute option prices, not live trades.">${prEsc(REF_BOOK[p.src] || "This book")}, two earlier years rebuilt: ${w.earlier.won} of ${w.earlier.n}</div>` : ""}${held ? `<div class="netChange">${ago}</div>` : ""}</div>
+    <div>${held ? `<div class="netLabel">Premium movement</div><div class="netMetric">₹${fmt(w.paid, 2)} <span>→</span> <b class="netBid">₹${fmt(w.bid, 2)}</b></div>
+      <div>Entry ask to current bid · <b class="netGain ${tone(w.gain_pct)}">${sgn(w.gain_pct, 2)}%</b> before fees</div><div class="netAge">${netAge(w)}</div>` :
+      `<div class="netLabel">Next reading</div><div>${some ? "After the first minute, by how far the premium has moved." : /30-minute/.test(w.reason || "") ? "Trades held longer than 30 minutes were not counted." : /too few/.test(w.reason || "") ? "Needs more past trades like this." : "Needs a fresh bid for this option."}</div>`}</div>
+    <div>${held ? `<div class="netLabel">Likely range</div><div class="netMetric">${fmt(b.low,0)}–${fmt(b.high,0)}%</div>
+      <div class="netRange" aria-hidden="true" style="--low:${b.low}%;--high:${b.high}%;--result:${b.happened}%"><i></i></div>` :
+      `<div class="netLabel">Pair's own record</div><div class="netMetric">${w.trades ?? "—"} <span>trades ·</span> ${w.days ?? "—"} <span>days</span></div>${w.last ? `<div>to ${prEsc(netDay(w.last))}</div>` : ""}`}</div>`;
+}
 function netMarkup(p) {
+  if (netOwn(p.win_chance)) return netOwnMarkup(p, p.win_chance);
   const w = p.win_chance || {}, b = w.band;
   const available = w.method === "summit_net_v1" && Number.isFinite(w.p);
   const held = available && w.source === "held estimate";
-  const kind = !available ? "Unavailable" : held ? "Replay model · bid" : "Replay base rate";
+  const kind = !available ? "Unavailable" : held ? "Top bid · size unchecked" : "Historical base";
   const note = !available ? prEsc(w.reason || "Waiting for a reading") :
-    held ? prEsc(netChange(w)) : "First minute · based on source history";
+    held ? prEsc(netChange(w)) : "First minute · Exits + Pressure · "+prEsc(w.last || "date unknown");
   const metrics = !available ? "No current estimate" :
     held ? `₹${fmt(w.paid, 2)} <span>→</span> <b class="netBid">₹${fmt(w.bid, 2)}</b>` : `${w.book_won} <span>of</span> ${w.book_n} <span>profitable</span>`;
   const evidence = held ? `Entry ask to current bid · <b class="netGain ${tone(w.gain_pct)}">${sgn(w.gain_pct, 2)}%</b> before fees` :
@@ -873,9 +1318,9 @@ function netMarkup(p) {
       <div class="netRange" aria-hidden="true" style="--low:${b.low}%;--high:${b.high}%;--result:${b.happened}%"><i></i></div>
       <div>90% range ${fmt(b.low,0)}–${fmt(b.high,0)}% · ${b.n} trades on ${b.days} days</div>` :
       `<div class="netLabel">Reference sample</div><div class="netMetric">${w.trades ?? "—"} <span>trades ·</span> ${w.days ?? "—"} <span>days</span></div>
-      <div>Exits + Pressure · paper replay</div><div>Advanced Entry still needs its own results.</div>`;
+      <div>Exits + Pressure · paper replay</div><div>${pairLive() ? "The pair account has no record of its own yet." : "Advanced Entry still needs its own results."}</div>`;
   return `<div class="netHero" title="Experimental historical reference. The method changes at one minute.">
-      <div class="netLabel">Probability of net profit at exit</div>
+      <div class="netLabel">Historical net win · best bids and offers</div>
       <div class="netHeadline"><strong>${available ? prEsc(netPercent(w.p)) : "—"}</strong><span>${kind}</span></div>
       ${available ? `<div class="netScale" aria-hidden="true" style="--base:${w.book_p}%;--val:${w.p}%"><i></i></div>` : ""}
       <div class="netChange">${note}</div></div>
@@ -885,14 +1330,14 @@ function netMarkup(p) {
 }
 
 function netHud(p, w, raceHtml, distHtml) {
-  const e = p.entry_model || {};
-  const action = e.action === "fallback" ? "Entry check incomplete" : e.action === "keep" ? "Entry accepted" : "Entry check";
+  const own = netOwn(w), e = p.entry_model || {}, plain = pairLive() && !p.entry_model;
+  const action = plain ? "Signal taken as given" : e.action === "fallback" ? "Entry check incomplete" : e.action === "keep" ? "Entry accepted" : "Entry check";
   const source = REF_BOOK[p.src] || p.src || "Source unknown";
   const plan = ({source:"source exits",premium:"premium exits",structure:"structure exits"})[p.exit_plan];
   const breakdown = Number.isFinite(e.reached) && Number.isFinite(e.paths) ?
-    `<p>At the trigger, ${e.backing} peers supported the trade and ${e.against} opposed it. In ${e.paths} completed three-minute scenarios, ${e.cleared} covered estimated costs and ${e.reached} reached +3% before −3%. A brief recovery can happen even with zero drift. These counts do not predict profit at exit.</p>` : "";
-  const why = e.action === "fallback" ? `Summit rules applied · ${e.why || "missing data"}` :
-    e.protected && e.backing >= 2 ? "At least two peers supported the move." :
+    `<p>At the trigger, ${e.backing} market signals supported the trade and ${e.against} opposed it. These use available one-minute returns from Bank Nifty futures, Fin Nifty spot and the weighted cash basket. Conductor book positions are separate. In ${e.paths} completed three-minute scenarios, ${e.cleared} covered estimated costs and ${e.reached} reached +3% before −3%. A brief recovery can happen even with zero drift. These counts do not predict profit at exit.</p>` : "";
+  const why = plain ? "This account has no entry check of its own." : e.action === "fallback" ? `Summit rules applied · ${e.why || "missing data"}` :
+    e.protected && e.backing >= 2 ? "At least two market signals supported the move." :
     e.protected ? "The bid advanced or the opposite premium retreated as the index moved in favour." :
     e.action === "keep" ? "The conditions for declining this entry did not all occur together." :
     (e.why || "No recorded assessment");
@@ -903,14 +1348,14 @@ function netHud(p, w, raceHtml, distHtml) {
     <div class="netDecision"><b>${action}</b> ${prEsc(why)}
       <span>${prEsc(source)}${plan ? " · "+plan : ""}</span></div>
     <details class="netDetail">
-      <summary>How to read this estimate · based on Exits + Pressure history</summary>
-      ${breakdown}
-      <p>This replay estimate uses top quotes and modelled charges. It assumes full size at those prices. The method changes at 60 seconds, which can move the estimate even on a flat bid. The history comes from Exits + Pressure${w.last ? " through " + prEsc(w.last) : ""}. Advanced Entry changes which trades qualify, so actual outcomes may differ. This estimate never triggers a trade.</p>
+      <summary>How to read this estimate${own ? "" : " · based on Exits + Pressure history"}</summary>
+      ${own ? `<p>It is a count of past trades, not a forecast of this one. It moves in five steps, so a small price move can change it at once. Most of those trades were already used to choose these two books, so expect it to be a little kind.</p>` : `${breakdown}
+      <p>This replay estimate uses best bids and offers and modelled charges. It assumes full size at those prices. The method changes at 60 seconds, which can move the estimate even on a flat bid. The history comes from Exits + Pressure${w.last ? " through " + prEsc(w.last) : ""}. ${pairLive() ? "The pair account takes other trades" : "Advanced Entry changes which trades qualify"}, so actual outcomes may differ. This estimate never triggers a trade.</p>
       <p>For the first minute the source record (${w.book_won ?? "—"} wins from ${w.book_n ?? "—"}) is blended with 20 trades at the overall win rate. The thin tick marks this reference. After one minute the model uses the source, time held, expiry day and bid movement from the entry ask. Moves are capped at −12% and +20% for this calculation.</p>
-      <p>The history bar shows the weighted share that finished profitable in a similar forecast range. The 90% range measures uncertainty in that historical rate by resampling days. It does not predict the return on this trade.</p>${proof}
+      <p>The history bar shows the weighted share that finished profitable in a similar forecast range. The 90% range measures uncertainty in that historical rate by resampling days. It does not predict the return on this trade.</p>${proof}`}
     </details>
     <details class="netDetail">
-      <summary>Entry targets &amp; distance · fixed at entry</summary>
+      <summary>Entry scenarios · separate from exits</summary>
       <div class="netTargets"><div class="hud-mid">${raceHtml}</div><div class="hud-right">${distHtml}</div></div>
     </details>
     <div class="hud-ratchet-map" id="hudratchetmap">${ratchetMapHtml(p, typeof S !== "undefined" ? S : null)}</div>
@@ -1034,10 +1479,13 @@ function probTrack(s, p) {
 }
 
 function bandTemplate(p, b) {
-  const qty = p.qty || p.lots * LOT, dep = p.entry * qty, cap = nil(b.capital) ? 100000 : b.capital;
+  // docs/184 (183 C-02): on an account's true-fill position p.entry is the RULE price; the account paid p.fill_entry
+  const pa = acctOf(p, true), paidPx = pa ? p.fill_entry : p.entry;
+  const qty = p.qty || p.lots * LOT, dep = pa ? accountDebit(p,qty) : paidPx * qty, cap = Number.isFinite(b.capital_exact) ? b.capital_exact : (nil(b.capital) ? 100000 : b.capital);
   const mid = (!nil(p.entry_bid) && !nil(p.entry_ask)) ? (p.entry_bid + p.entry_ask) / 2 : null;
-  const fill = mid === null ? "" : `paid <b>${fmt(p.entry)}</b> vs mid ${fmt(mid)} (<b>${sgn(p.entry - mid)}</b> over mid, spread ${fmt(p.entry_ask - p.entry_bid)}) · `;
-  const more = LOT && p.entry > 0 ? Math.max(0, Math.floor((cap - dep) / (p.entry * LOT))) : 0;
+  const fill = pa ? `paper purchase <b>${fmt(p.fill_entry)}</b> (${pa.legs}${pa.est ? " · estimated" : ""}) · signal price <b>${fmt(p.entry)}</b>${mid === null ? "" : ` vs mid ${fmt(mid)}`} · `
+    : mid === null ? "" : `paid <b>${fmt(p.entry)}</b> vs mid ${fmt(mid)} (<b>${sgn(p.entry - mid)}</b> over mid, spread ${fmt(p.entry_ask - p.entry_bid)}) · `;
+  const more = dep!==null && LOT && paidPx > 0 ? Math.max(0, Math.floor((cap - dep) / (paidPx * LOT))) : 0;
   const cv = p.conviction || {};
   const ex = (cv && cv.explanation) || p.explanation || {};
   const ls = p.live_status || getClientLiveStatus(p, p.entry, 0, 0);
@@ -1053,19 +1501,19 @@ function bandTemplate(p, b) {
     <div class="expl-grid">
       <div class="expl-card">
         <span class="expl-lbl">1. SETUP THESIS &amp; TRIGGER</span>
-        <p class="expl-txt" id="explthesis">${prEsc(ex.thesis || "No trigger description recorded.")}</p>
+        <p class="expl-txt" id="explthesis">${prEsc(String(ex.thesis || "No trigger description recorded.").replace(/\b(CE|PE)\b/g, sideWord))}</p>
       </div>
       <div class="expl-card">
         <span class="expl-lbl">2. STRUCTURAL HEADROOM</span>
-        <p class="expl-txt" id="explheadroom">${prEsc(ex.headroom || "Distance to the next level is unknown.")}</p>
+        <p class="expl-txt" id="explheadroom">${prEsc(String(ex.headroom || "Distance to the next level is unknown.").replace(/\b(CE|PE)\b/g, sideWord))}</p>
       </div>
       <div class="expl-card">
         <span class="expl-lbl">3. ORDER FLOW &amp; BREADTH</span>
-        <p class="expl-txt" id="explflow">${prEsc(ex.order_flow || "No order flow or breadth reading recorded.")}</p>
+        <p class="expl-txt" id="explflow">${prEsc(String(ex.order_flow || "No order flow or breadth reading recorded.").replace(/\b(CE|PE)\b/g, sideWord))}</p>
       </div>
       <div class="expl-card">
-        <span class="expl-lbl">4. ACTIONABLE HOLDING ROADMAP</span>
-        <p class="expl-txt pre-wrap" id="explplan">${prEsc(ex.holding_plan || "No holding plan recorded.")}</p>
+        <span class="expl-lbl">4. HOLDING PLAN</span>
+        <p class="expl-txt pre-wrap" id="explplan">${prEsc(effectivePlan(p) || ex.holding_plan || "No holding plan recorded.")}</p>
       </div>
     </div>
   </details>`;
@@ -1074,19 +1522,19 @@ function bandTemplate(p, b) {
   const srcBook = p.src || ((S && S.conductor) || {}).src || "";
   const plan = Number.isFinite(p.premium_target_pct) ? " · premium target +" + fmt(p.premium_target_pct,1) +
     "%" + (Number.isFinite(p.premium_stop_pct) ? " / stop −" + fmt(Math.abs(p.premium_stop_pct),1) + "%" : "") : "";
-  const srcLine = `<div class="pb-book" title="${prEsc(srcBook || "")}">Trade given by <b>${prEsc(REF_BOOK[srcBook] || srcBook || "Unknown")}</b>${plan}</div>`;
+  const srcLine = `<div class="pb-book" title="${prEsc(srcBook || "")}">Trade given by <b>${prEsc(bookFull(srcBook))}</b>${plan}</div>`;
   return `<div class="pb-open" data-rr="${p.rr}">
   <div class="pb-id">
-    <div class="row"><span class="side">LONG</span><span class="k">${p.strike} ${p.rr}</span><span class="rr">${p.rr === "CE" ? "CALLS ▲" : "PUTS ▼"}</span></div>
+    <div class="row"><span class="side">LONG</span><span class="k">${p.strike} ${sideWord(p.rr)}</span><span class="rr">${p.rr === "CE" ? "CALLS ▲" : "PUTS ▼"}</span></div>
     ${srcLine}
     <div class="row"><span class="pb-tag" id="pbtag">FRESH ●</span><span class="exp">expiry <b>${dmy(p.expiry)}</b>${p.expiry === (S && S.now || "").slice(0, 10) ? " · <b>0DTE</b>" : ""}</span><span class="pb-frozen" id="pbfrozen"></span></div>
-    <div class="pb-fill">${fill}in at <b>${p.time_in}</b>${nil(p.spot_in) ? "" : ` · spot <b>${fmt(p.spot_in, 1)}</b>`}${p.why ? ` · ${(p.why || "").replace(/^spot /, "")}` : ""}</div>
+    <div class="pb-fill"${p.why ? ` title="${prEsc(p.why)}"` : ""}>${fill}in at <b>${p.time_in}</b>${nil(p.spot_in) ? "" : ` · spot <b>${fmt(p.spot_in, 1)}</b>`}${PLAIN_WHY[srcBook] ? ` · ${PLAIN_WHY[srcBook]}` : ""}</div>
   </div>
   <div class="pb-pnl">
-    <span class="lbl">Unrealised P&amp;L · ${p.lots} lots · ${qty} units</span>
+    <span class="lbl">${pa ? "My money, after the buy charge" : "Unrealised P&amp;L"} · ${p.lots} lots · ${qty} units</span>
     <b class="pb-big" id="pospnl">—</b>
     <span class="pb-sec" id="pospts">—</span><span class="pb-sec" id="posret">—</span>
-    <small class="pb-basis">Last price · before costs</small>
+    <small class="pb-basis">${pa ? "At the last price · the sale charge is still to come" : "Last price · before costs"}</small>${pa ? `<small class="pb-basis" id="posacct"></small>` : ""}
   </div>
   <div class="pb-rail">
     <div class="pb-cap" id="railcap">—</div>
@@ -1104,8 +1552,9 @@ function bandTemplate(p, b) {
   <div class="tiles pb-size">
     <div class="tile hi"><span class="l">Lots</span><b>${p.lots}</b><small>× ${LOT ?? "—"} per lot</small></div>
     <div class="tile hi"><span class="l">Quantity</span><b>${qty.toLocaleString("en-IN")}</b><small>${p.slices > 1 ? `${p.slices} freeze slices` : "one order"}</small></div>
+    ${dep===null?'<div class="tile"><span class="l">Capital deployed</span><b>—</b><small>Fill or charge missing</small></div><div class="tile"><span class="l">Cash left</span><b>—</b></div>':`
     <div class="tile"><span class="l">Capital deployed</span><b>${inr(dep)}</b><small>${Math.round(dep / cap * 100)}% of ${inr(cap)}</small><div class="util"><i style="width:${clamp(dep / cap * 100, 0, 100)}%"></i></div></div>
-    <div class="tile"><span class="l">Cash left</span><b>${inr(cap - dep)}</b><small>${more} more lot${more === 1 ? "" : "s"} affordable</small></div>
+    <div class="tile"><span class="l">Cash left</span><b>${inr(cap - dep)}</b><small>${more} more lot${more === 1 ? "" : "s"} affordable</small></div>`}
   </div>
   <div class="tiles pb-greeks">
     <div class="tile"><span class="l">Delta</span><b id="gdelta">—</b><small id="gdelta2">at entry ${fmt(p.delta_in, 2)}</small></div>
@@ -1114,32 +1563,53 @@ function bandTemplate(p, b) {
   </div>
   <div class="tiles pb-clock">
     <div class="tile"><span class="l">In trade</span><b id="poshold">—</b><small id="poshold2">since ${p.time_in}</small></div>
-    <div class="tile" id="exittile"><span class="l">Exit clock</span><b id="posexit">—</b><small>flat at ${p.time_exit || (S && S.flatten_at) || "15:35"}</small></div>
+    <div class="tile" id="exittile"><span class="l">Exit clock</span><b id="posexit">—</b><small id="posexitwhy">flat at ${p.time_exit || (S && S.flatten_at) || "15:35"}</small></div>
   </div></div>`;
 }
 function bindBand() {
-  for (const id of ["pbtag", "pbfrozen", "pospnl", "pospts", "posret", "railcap", "rail", "railseg", "railmid", "railarm", "railnow", "raill", "railm", "railr",
+  for (const id of ["pbtag", "pbfrozen", "pospnl", "pospts", "posret", "posacct", "railcap", "rail", "railseg", "railmid", "railarm", "railnow", "raill", "railm", "railr",
                     "pblock", "pbchips", "poslast", "pospeak", "posline", "gdelta", "gdelta2", "gtheta", "gtheta2", "giv", "giv2", "poshold", "poshold2", "posexit", "exittile",
                     "huddirective", "hudguidance", "hudlivetag", "hudlivemsg", "hudpeak", "hudp10", "hudp20", "hudp30", "hudbadge", "hudwin", "hudgauge", "hudarc", "hudneedle", "hudwinp", "hudpnone", "hudclock", "hudclockbar",
                     "huddist", "huddfill", "huddnow", "huddtxt",
                     "stepsl", "stepcushion", "stepbe", "steprunner"]) E[id] = $(id);
 }
 
-// ── per state frame (4 Hz) ─────────────────────────────────────────────────
-function renderPos(s, now) {
-  const p = s.pos;
+function renderAccounts(s) {
   const accounts = $("liveAccounts");
   if (accounts) {
-    accounts.hidden = !s.conductor?.parallel?.length;
-    if (!accounts.hidden) renderSummitLive(accounts, s.conductor);
+    const cd=s.conductor;
+    accounts.hidden = !cd?.parallel?.length && !(s.mode==='live' && s.champion==='conductor');
+    if (!accounts.hidden) {
+      try { renderSummitLive(accounts,{...cd,parallel:Array.isArray(cd?.parallel)?cd.parallel:[]}); }
+      catch {
+        // textContent also invalidates the Element.hh HTML cache. A recovered
+        // row may be identical to the last healthy publication.
+        accounts._sig=accounts._hh=null;
+        accounts.textContent='Paper account details unavailable · invalid update';
+      }
+    }
   }
+}
+
+// ── per state frame (4 Hz) ─────────────────────────────────────────────────
+// the clock time of the last good price, not "n s ago": the band is not redrawn while data is stopped, so an age would freeze
+function oldTag(s, key) {
+  if (!E.pbtag || E.pbtag.textContent.startsWith("PRICE OLD")) return;
+  const tv = window.ApexTrade?.view?.(), t = tv && tv.key === key && tv.ageMs !== null ? hms((s.now || "").slice(11, 19)) - Math.round(tv.ageMs / 1000) : NaN;
+  const p2 = (n) => String(n).padStart(2, "0");
+  put(E.pbtag, "PRICE OLD" + (Number.isFinite(t) ? ` · LAST AT ${p2(Math.floor(t / 3600))}:${p2(Math.floor(t / 60) % 60)}:${p2(t % 60)}` : " · LAST KNOWN"));
+}
+const pendingBook = (s) => { const o = s.conductor?.owner, b = (typeof o === "string" && o) || s.pos_pending?.book; return !b || b === "conductor" ? "the account" : bookFull(b); };
+function renderPos(s, now) {
+  const p = s.pos;
   document.body.classList.toggle("holding", !!p);
   if (!p) {
-    if (liveT) { clearTimeout(liveT); liveT = 0; }
     if (prevHad && (s.trades || []).length) {
       const t = s.trades[0];
       receipt = { t, until: Date.now() + 60000 };
-      announce(`Sold ${t.lots} × ${t.strike} ${t.rr} at ${fmt(t.exit)}. ${code(t.reason)}. ${sinr(t.pnl_rs)}.`);
+      const ra = acctOf(t);
+      announce(ra ? `Sold ${t.lots} × ${t.strike} ${sideWord(t.rr)} at ${fmt(t.fill_exit)}. ${bookFull(t.src)}. ${plainWhy(t.reason)}. Account ${sinr(ra.net)} after charges${ra.est ? ", estimated" : ""}. Signal price ${sinr(t.pnl_rs)} before charges.`
+        : `Sold ${t.lots} × ${t.strike} ${sideWord(t.rr)} at ${fmt(t.exit)}. ${bookFull(t.src)}. ${plainWhy(t.reason)}. ${sinr(t.pnl_rs)}.`);
     }
     prevHad = false; posKey = ""; pnlBuf.length = 0; tz.cur = tz.cand = ""; st.state = ""; st.rail = null; liveHoldBase = null; liveHoldSince = 0;
     if (s.pos_pending) {
@@ -1147,37 +1617,50 @@ function renderPos(s, now) {
       const parts = (pe.key || "").split("|");
       const strike = parts[3] || "", rr = parts[4] || "";
       setBand("pending", `<div class="pb-pending" style="display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);border-radius:6px;">
-        <span class="lbl chip" style="background:#f59e0b;color:#000;font-weight:700;padding:2px 8px;border-radius:4px;">ORDER PENDING FILL</span>
-        <span><b>${prEsc(strike)} ${prEsc(rr)}</b> · triggered at ${prEsc(pe.time || "")} via ${prEsc(pe.book || (s.conductor || {}).owner || "algorithm")}</span>
-        <span class="mist" style="opacity:0.75;">${prEsc(pe.why || "waiting for quote print")}</span></div>`);
+        <span class="lbl chip" style="background:#f59e0b;color:#000;font-weight:700;padding:2px 8px;border-radius:4px;">BUYING</span>
+        <span><b>${prEsc(strike)} ${prEsc(sideWord(rr))}</b> · signal at ${prEsc(pe.time || "")} for <b>${prEsc(pendingBook(s))}</b></span>
+        <span class="mist" style="opacity:0.75;" title="${prEsc(pe.why || "")}">waiting for the next price</span></div>`);
       $("posband").dataset.state = "pending";
       return;
     }
     if (receipt && Date.now() < receipt.until) {
       const t = receipt.t, qty = t.qty || t.lots * LOT, hold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
-      setBand("receipt", `<div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">${prEsc(code(t.reason))}</span>
-        <span>${t.strike} ${t.rr} · ${t.lots} lots · ${qty} qty · ${inr(t.entry * qty)} deployed</span><b class="rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}</b>
-        <span>${sgn(t.pnl_pts)} pts · ${sgn(nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct, 1)}%</span><span class="mist">${t.time_in} → ${t.time_out} (${dur(hold)} held)</span>
-        ${t.reason !== code(t.reason) ? `<span class="mist">${prEsc(t.reason)}</span>` : ""}</div>`);
+      // docs/184 (183 C-02): an account's receipt leads with its own money (net_rs) and names each leg's pricing;
+      // the rule-price figure follows, labelled. Every other row: the receipt it always had.
+      const ra = acctOf(t);
+      const dep = !ra ? `${inr(t.entry * qty)} deployed` : !Number.isFinite(t.fill_entry) ? "Paid amount unavailable" :
+        `${inr(t.fill_entry * qty)} paid` + (Number.isFinite(t.buy_fee) && t.buy_fee >= 0 ?
+          ` for premium · ${inr(t.buy_fee)} buy charge · ${inr(t.fill_entry * qty + t.buy_fee)} debited` : "");
+      const res = ra ? `<b class="rs ${tone(ra.net)}"${Number.isFinite(ra.net) ? ` title="${sinr2(ra.net)}"` : ""}>${sinr(ra.net)}</b>
+        <span>${acctTag(ra)}</span><span class="mist">signal price ${sinr(t.pnl_rs)} · ${sgn(t.pnl_pts)} pts · before charges</span>`
+        : `<b class="rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}</b>
+        <span>${sgn(t.pnl_pts)} pts · ${sgn(nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct, 1)}%</span>`;
+      const so = soldLine(t);                          // doc 194 section 6: at most twelve words, and the book's complete name
+      setBand("receipt", `<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs ${tone(so.rs)}">${sinr(so.rs)}</b><span class="sold-line">${prEsc(so.words)}</span></div>
+        <div class="sold-book">${prEsc(bookFull(t.src))}</div>
+        <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">${prEsc(code(t.reason))}</span>
+        <span>${t.strike} ${sideWord(t.rr)} · ${t.lots} lots · ${qty} qty · ${dep}</span>${res}<span class="mist">${t.time_in} → ${t.time_out} (${dur(hold)} held)</span>
+        ${t.reason !== code(t.reason) ? `<span class="mist" title="${prEsc(t.reason)}">${prEsc(plainWhy(t.reason))}</span>` : ""}</div></details>`);
       $("posband").dataset.state = "";
       return;
     }
     receipt = null;
     const b = s.book || {}, bo = s.blackout || {}, lt = (s.trades || [])[0];
+    const ba = b.acct, la = acctOf(lt);          // docs/184: an account's count and last result are its cash, after charges
     setBand("flat", `<div class="pb-flat"><span class="lbl">FLAT</span><span>${inr(nil(b.capital) ? 100000 : b.capital)} ready</span>
-      <span>${b.trades ? `${b.trades} trade${b.trades > 1 ? "s" : ""} today, ${b.wins} won` : "No trades yet today"}</span>
-      <span class="sp">${bo.on ? `<span class="chip">entries paused · ${bo.why || "data gap"}</span> ` : ""}${lt ? `Last: ${code(lt.reason)} ${sinr(lt.pnl_rs)} at ${lt.time_out}` : ""}</span></div>`);
+      <span>${b.trades ? `${b.trades} trade${b.trades > 1 ? "s" : ""} today, ${ba ? `${ba.wins} won · ${ba.losses} lost after charges` : `${b.wins} won`}` : "No trades yet today"}</span>
+      <span class="sp">${bo.on ? `<span class="chip">buys paused · ${bo.why || "data gap"}</span> ` : ""}${lt ? `Last: <b>${prEsc(bookFull(lt.src))}</b> · ${prEsc(soldLine(lt).words.split(" · ").slice(0, 2).join(" · "))} · ${la ? `${sinr(la.net)} after charges` : sinr(lt.pnl_rs)} at ${lt.time_out}` : ""}</span></div>`);
     $("posband").dataset.state = "";
     return;
   }
-  const key = p.key + p.time_in;
-  const ltp = p.mark_stale ? p.last : last[p.id] ?? p.last;
+  const key = JSON.stringify([p.key,p.t_in ?? p.time_in,p.trigger_t,p.src,p.source_instance,p.exit_plan]);
+  const held = heldQuote(p, Date.now());
+  const ltp = !p.mark_stale && held && held.at > live.sourceSeen ? held.px : p.last;
   if (key !== posKey) {
-    if (liveT) { clearTimeout(liveT); liveT = 0; }
     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
     st.state = "fresh"; st.nearSince = 0; st.nearOff = 0; st.peakSeen = -1e9; st.bestSeen = -1e9;
-    st.bestPx = -1e9; st.rail = null;
+    st.bestPx = -1e9; st.rail = null; st.nearMem = {};
     // Monotonic non-decreasing best: NEVER drop an established peak across frames
     st.bestPx = Math.max(
       p.best_prem || 0,
@@ -1189,12 +1672,21 @@ function renderPos(s, now) {
     setBand("open", bandTemplate(p, s.book || {}));
     bindBand();
     $("posband").dataset.state = "fresh";
-    if (fresh) { pulseBand(); announce(`Bought ${p.lots} lots, ${p.qty || p.lots * LOT} quantity, of ${p.strike} ${p.rr} at ${fmt(p.entry)}, ${inr(p.entry * (p.qty || p.lots * LOT))} deployed.`); }
+    if (fresh) {
+      pulseBand();
+      const pa = acctOf(p, true), q = p.qty || p.lots * LOT;
+      announce(pa && Number.isFinite(p.fill_entry) ? `Bought for ${bookFull(p.src)}: ${p.lots} lots, ${q} quantity, of ${p.strike} ${sideWord(p.rr)}. Paper purchase ${fmt(p.fill_entry)}, ${pa.legs}${pa.est ? ", estimated" : ""}. Signal price ${fmt(p.entry)}. ${inr(p.fill_entry * q)} deployed.`
+        : `Bought for ${bookFull(p.src)}: ${p.lots} lots, ${p.qty || p.lots * LOT} quantity, of ${p.strike} ${sideWord(p.rr)} at ${fmt(p.entry)}, ${inr(p.entry * (p.qty || p.lots * LOT))} deployed.`);
+    }
   }
   prevHad = true;
-  if (isStale()) { $("posband").dataset.state = "stale"; return; }     // frozen: keep the last good picture (D4)
+  if (isStale()) { $("posband").dataset.state = "stale"; if (E.pospnl?.textContent === "—") livePos(ltp, true, true); oldTag(s, key); return; }     // frozen: keep the last good picture (D4); a page opened now shows the last known one
   if ($("netForecast")) refreshNet($("netForecast"), p);
-  if (p.mark_stale) { $("posband").dataset.state = "stale"; put(E.pbtag,"STALE MARK · LAST KNOWN PRICE"); return; }
+  exitClock(s, p, now); bandChips(s, p);        // before the return below: timed sales still happen while the quote is old
+  if (p.mark_stale) {                            // the figures stay where they are, with the time they were last true
+    $("posband").dataset.state = "stale"; if (E.pospnl?.textContent === "—") livePos(ltp, true, true);
+    oldTag(s, key); return;
+  }
   if (Number.isFinite(ltp)) pushPnl(now, ltp - p.entry);
   // best premium since entry: never falls. The engine samples one print a second (peak_pts, best_prem) while the
   // tick stream shows every print, so a tick high between samples would otherwise show and then vanish.
@@ -1203,11 +1695,6 @@ function renderPos(s, now) {
   put(E.pospeak, fmt(st.bestPx));
   liveHoldBase = p.hold_s; liveHoldSince = Date.now();
   put(E.poshold, dur(p.hold_s));
-  // exit clock: seconds to time_exit on the engine's clock
-  const tx = hm(p.time_exit || s.flatten_at || "15:35"), left = tx - now;
-  put(E.posexit, left <= 0 ? "closing" : mmss(left));
-  const ec = "tile" + (left <= 120 ? " red" : left <= 600 ? " amber" : "");
-  if (E.exittile.className !== ec) E.exittile.className = ec;
   // greeks now vs entry
   const g = p.g || {}, qty = p.qty || p.lots * LOT;
   put(E.gdelta, nil(g.delta) ? "—" : fmt(Math.abs(g.delta), 2));
@@ -1218,7 +1705,7 @@ function renderPos(s, now) {
   put(E.giv2, nil(g.iv) || nil(p.iv_in) ? `at entry ${fmt(p.iv_in, 1)}` : `${sgn(g.iv - p.iv_in, 1)} pts since entry (${fmt(p.iv_in, 1)})`);
   E.giv.className = nil(g.iv) || nil(p.iv_in) ? "" : tone(g.iv - p.iv_in);           // IV up helps a long option
   E.gdelta.className = nil(g.delta) || nil(p.delta_in) ? "" : tone(Math.abs(g.delta) - Math.abs(p.delta_in));
-  const rl = renderRail(s, p);                   // {near, locked, lock}
+  const rl = renderRail(s, p, ltp);                   // {near, locked, lock}
   probTrack(s, p);
   // the profit lock (engine lock_* fields): one gold row under the rail
   let lk = "";
@@ -1227,25 +1714,53 @@ function renderPos(s, now) {
     if (!nil(cr.floor_px)) lk = `<span class="lk">${(cr.floor_kind || "FLOOR").replace("_", " ")} ${fmt(cr.floor_px)}</span><span>exit if the bid touches it · peak bid ${fmt(cr.peak_bid)} (${sgn(cr.peak_pct, 1)} %)${nil(cr.gb_arm_pct) ? "" : ` · give-back floor at +${fmt(cr.gb_arm_pct, 0)} %`}${nil(cr.pt_arm_pct) || cr.pt_armed ? "" : ` · premium trail at +${fmt(cr.pt_arm_pct, 0)} %`}</span>`;
     else if (!nil(cr.be_arm_pct)) lk = `<span class="lk armed-not">FLOOR ARMS AT +${fmt(cr.be_arm_pct, 0)} %</span><span>peak bid ${fmt(cr.peak_bid)} (${sgn(cr.peak_pct, 1)} %) · until then only the −${fmt(cr.sl_pct, 0)} % stop, the forward trail and the clock</span>`;
   } else if (p.lock_armed) {
-    lk = `<span class="lk">LOCK ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` <small>· floor ${fmt(p.lock_floor)}</small>`}</span>` +
+    lk = `<span class="lk">LOCK${lockGain(p) === null ? "" : ` ${sgn(lockGain(p), 0)} %`}${nil(p.lock_floor) ? "" : ` <small>· floor ${fmt(p.lock_floor)}</small>`}</span>` +
       `<span>${nil(p.lock_trail_pct) ? "" : `trails ${fmt(p.lock_trail_pct, 0)} % off the best`}${nil(p.best_prem) ? "" : ` ${fmt(p.best_prem)}`}${p.lock_armed_at ? ` · armed ${p.lock_armed_at}` : ""}</span>`;
   } else if (p.lock_pct > 0) {
     lk = `<span class="lk armed-not">LOCK ARMS AT ${sgn(p.lock_pct, 0)} %</span><span>${nil(p.ret_pct) ? "" : `premium ${sgn(p.ret_pct, 1)} % now`}</span>`;
   }
   if (E.pblock.dataset.h !== lk) { E.pblock.innerHTML = lk; E.pblock.dataset.h = lk; E.pblock.hidden = !lk; }
-  const bo = s.blackout || {}, chips = [];
-  if (p.pending) chips.push(`<span class="chip warn">exit pending · ${code(p.pending.reason)} · waiting for a fresh quote</span>`);
-  if (p.gap) chips.push(`<span class="chip">held contract had no quote for a while</span>`);
-  if (bo.on) chips.push(`<span class="chip">entries paused · ${bo.why || "data gap"}${bo.exits_ok ? "" : " · stops wait for clean data"}</span>`);
-  const ch = chips.join("");
-  if (E.pbchips.dataset.h !== ch) { E.pbchips.innerHTML = ch; E.pbchips.dataset.h = ch; }
-  st.rail = { near: rl.near, locked: rl.locked || !!p.lock_armed, lock: rl.lock };
+  st.rail = { near: rl.near, locked: rl.locked || !!p.lock_armed, lock: rl.lock, word: rl.word };
   livePos(ltp, true);
 }
 
+function exitClock(s, p, now) {
+  // exit clock: seconds to time_exit on the engine's clock
+  const tx = hm(p.time_exit || s.flatten_at || "15:35"), cap = p.max_hold_s > 0 ? p.max_hold_s - p.hold_s : Infinity;
+  const left = Math.min(tx - now, cap), why = $("posexitwhy");
+  if (why) put(why, p.max_hold_s > 0 && !(cap >= tx - now) ? `leaves after ${fmt(p.max_hold_s / 60, 0)} minutes` : `flat at ${p.time_exit || s.flatten_at || "15:35"}`);
+  put(E.posexit, !Number.isFinite(left) ? "—" : left <= 0 ? "closing" : mmss(left));
+  const ec = "tile" + (left <= 120 ? " red" : left <= 600 ? " amber" : "");
+  if (E.exittile.className !== ec) E.exittile.className = ec;
+}
+function bandChips(s, p) {
+  const bo = s.blackout || {}, chips = [];
+  if (p.pending) chips.push(`<span class="chip warn">exit pending · ${code(p.pending.reason)} · waiting for a fresh quote</span>`);
+  if (p.gap) chips.push(`<span class="chip">held contract had no quote for a while</span>`);
+  if (bo.on) chips.push(`<span class="chip">buys paused · ${bo.why || "data gap"}${bo.exits_ok ? "" : " · stops wait for clean data"}</span>`);
+  const ch = chips.join("");
+  if (E.pbchips.dataset.h !== ch) { E.pbchips.innerHTML = ch; E.pbchips.dataset.h = ch; }
+}
 // the rail: unchanged D-124 semantics (u = (spot − stop)·dir, r = u / trail); returns the rail verdict
+function renderFixedRail(s, p) {
+  const stop=p.stop_spot, tgt=p.target_spot, dir=p.dir || (p.rr==="CE" ? 1 : -1), sp=spotNow(s);
+  const none={near:false,locked:false,lock:null};
+  if (nil(stop) || nil(sp)) { put(E.railcap,"Stop not set yet"); return none; }
+  const u=(sp-stop)*dir, d=nil(p.spot_in) ? NaN : (p.spot_in-stop)*dir, far=nil(tgt) ? NaN : (tgt-stop)*dir;
+  const span=far>0 ? far : Math.max(d>0 ? 2*d : 0, u, 1), x=clamp(u/span,0,1)*100, near=d>0 && u<=.25*d;
+  put(E.raill,`STOP ${fmt(stop,1)}`); put(E.railr,far>0 ? `TARGET ${fmt(tgt,1)}` : "");
+  E.railseg.style.width=x+"%"; E.railnow.style.left=x+"%"; E.railarm.style.display="none";
+  const mid=d>0 && d<span; E.railmid.style.display=mid ? "" : "none"; put(E.railm,mid ? "ENTRY" : "");
+  if (mid) E.railmid.style.left=E.railm.style.left=(100*d/span)+"%";
+  E.rail.classList.toggle("warn",d>0 && u<=.5*d);
+  const px=Number.isFinite(p.hard_stop_pct) && p.entry ? p.entry*(1-p.hard_stop_pct/100) : null;
+  const h=`${near ? '<span class="near-w">NEAR STOP ⚠</span>' : ""}<b>${fmt(Math.max(0,u),1)}</b><span class="to">NIFTY PTS TO STOP</span><span class="lv">Nifty ${fmt(sp,1)}</span>` +
+    (px===null ? "" : `<span class="lv">also sells if the option falls to ${fmt(px,2)} (−${fmt(p.hard_stop_pct,0)}%)</span>`);
+  if (E.railcap.dataset.h!==h) { E.railcap.innerHTML=h; E.railcap.dataset.h=h; }
+  return {...none,near};
+}
 function renderSpotRail(s, p) {
-  const d = (s.params || {}).spot_trail || p.d_star, stop = p.stop_spot, dir = p.dir || (p.rr === "CE" ? 1 : -1);
+  const d = p.d_star ?? s.params?.spot_trail, stop = p.stop_spot, dir = p.dir || (p.rr === "CE" ? 1 : -1);
   const sp = spotNow(s), rail = E.rail;
   if (nil(stop) || nil(d) || nil(sp) || d <= 0) { E.railcap.innerHTML = `<span class="lv">Stop not set yet</span>`; return { near: false, locked: false, lock: null }; }
   const best = nil(p.best_spot) ? p.spot_in : p.best_spot, trailing = (best - p.spot_in) * dir > 0;
@@ -1298,8 +1813,53 @@ function renderCouncilRail(s, p) {
   if (E.railcap.dataset.h !== h) { E.railcap.innerHTML = h; E.railcap.dataset.h = h; }
   return { near, locked, lock };
 }
-function renderRail(s, p) {
+// 25 Dec: STOP, NOW and TARGET on the option's own price. The left end is the price it is sold at first: the option stop,
+// the locked floor, or the Nifty stop turned into an option price ("about"). Returns null when there is nothing to draw.
+function renderPriceRail(s, p, ltp) {
+  const px = Number.isFinite(ltp) ? ltp : p.last, best = Math.max(st.bestPx, p.best_prem || 0, p.entry || 0);
+  if (!Number.isFinite(px) || !(p.entry > 0)) return null;
+  const lv = tradeLevels(p, px, spotNow(s), best);
+  if (lv.stop === null) return null;
+  const near = nearHold(st.nearMem = st.nearMem || {}, lv.stopFrac, Date.now());
+  const right = Math.max(lv.target ?? Math.max(best, lv.floorArms ?? 0), px), span = Math.max(right - lv.stop, .05), at = (v) => clamp((v - lv.stop) / span, 0, 1) * 100;
+  // one word with the live card: a locked floor at or above the price paid is a PROFIT LOCK, below it it is still a stop
+  const inProfit = lv.stopKind === "floor" && lv.stop >= p.entry, nearWord = inProfit ? "PROFIT LOCK" : "STOP";
+  const word = lv.stopKind === "nifty" ? "NIFTY STOP" : nearWord;
+  E.rail.style.display = "";
+  put(E.raill, `${word} ${lv.stopEst ? "≈ " : ""}${fmt(lv.stop)}`);
+  put(E.railr, lv.target !== null ? `TARGET ${fmt(lv.target)}` : lv.floorArms !== null && lv.floorArms >= best ? `LOCKS AT ${fmt(lv.floorArms)}` : `BEST ${fmt(best)}`);
+  const x = at(px), m = at(p.entry), mid = p.entry > lv.stop && m > 22 && m < 72;
+  E.railseg.style.width = x + "%"; E.railnow.style.left = x + "%"; E.railarm.style.display = "none";
+  E.railmid.style.display = p.entry > lv.stop ? "" : "none"; E.railmid.style.left = m + "%";
+  put(E.railm, mid ? "ENTRY" : ""); E.railm.style.left = m + "%";
+  E.rail.classList.toggle("warn", lv.stopFrac !== null && lv.stopFrac <= .5);
+  const h = `${near ? `<span class="near-w">NEAR ${nearWord} ⚠</span>` : ""}<b>${lv.stopEst ? "≈ " : ""}${fmt(Math.max(0, px - lv.stop))}</b><span class="to">ABOVE THE ${word}</span>` +
+    (lv.niftyToStop === null ? "" : `<span class="lv">Nifty stop ${fmt(lv.stopNifty, 0)} · ${fmt(Math.max(0, lv.niftyToStop), 0)} points away</span>`) +
+    (lv.niftyToTarget === null ? "" : `<span class="lv">Nifty target ${fmt(lv.targetNifty, 0)} · ${fmt(Math.max(0, lv.niftyToTarget), 0)} points away</span>`);
+  if (E.railcap.dataset.h !== h) { E.railcap.innerHTML = h; E.railcap.dataset.h = h; }
+  return { near, locked: lv.stopKind === "floor", lock: null, word: nearWord };
+}
+function renderRail(s, p, ltp) {
   if (p.rules && p.rules.book === "council") return renderCouncilRail(s, p);
+  if (p.premium_target_pct > 0 && p.premium_stop_pct > 0 || fixedStop(p) && p.hard_stop_pct > 0) if (Number.isFinite(ltp ?? p.last)) { const r = renderPriceRail(s, p, ltp); if (r) return r; }
+  if (p.fill || p.exit_plan==="premium" || Number.isFinite(p.premium_target_pct)) {
+    const loss=p.premium_stop_pct, gain=p.premium_target_pct, cur=p.ret_pct;
+    const valid=[loss,gain,cur].every(Number.isFinite) && loss>0 && gain>0;
+    E.rail.style.display=valid?"":"none";
+    put(E.railcap,valid ? "Premium · last price "+sgn(cur,1)+"%" : effectivePlan(p)||"Premium levels unavailable");
+    put(E.raill,valid?"STOP −"+fmt(loss,1)+"%":"");
+    put(E.railm,valid?"ENTRY":"");
+    put(E.railr,valid?"TARGET +"+fmt(gain,1)+"%":"");
+    if (valid) {
+      const x=100*clamp((cur+loss)/(gain+loss),0,1);
+      E.railnow.style.left=x+"%";
+      E.railseg.style.width=x+"%";
+      E.railmid.style.left=E.railm.style.left=(100*loss/(gain+loss))+"%";   // the word sits under its own mark, not on STOP
+      E.railarm.style.display="none";
+    }
+    return {near:false,locked:false,lock:null};
+  }
+  if (fixedStop(p)) return renderFixedRail(s, p);
   if (p.on_spot) return renderSpotRail(s, p);
   // futures-stop books: same picture, futures points
   const d = !nil(p.d_star) ? p.d_star : (s.params || {}).d_star, stop = p.stop_fut, dir = p.dir || (p.rr === "CE" ? 1 : -1);
@@ -1323,50 +1883,64 @@ function renderRail(s, p) {
   return { near, locked, lock };
 }
 
-// ── per tick (≤4 Hz) ───────────────────────────────────────────────────────
-let liveAt = 0, liveQ = null, liveT = 0;
-function livePos(ltp, force) {
-  const p = S && S.pos; if (!p || p.mark_stale || !E.pospnl || !E.pospnl.isConnected || isStale()) return;
-  const t = performance.now();
-  // A pending timer must never overwrite a newer state or a different position.
-  // Track intra-frame highs even when the displayed last price is coalesced.
-  if (Number.isFinite(ltp) && ltp > st.bestPx) {
-    st.bestPx = ltp;
-    put(E.pospeak, fmt(ltp));
-  }
-  const remaining = 250 - (t - liveAt);
-  if (!force && remaining > 0) {
-    liveQ = ltp;
-    if (!liveT) liveT = setTimeout(() => { liveT = 0; livePos(liveQ, true); }, remaining);
-    return;
-  }
-  if (liveT) { clearTimeout(liveT); liveT = 0; }
-  liveAt = t;
+// ── held mark, once per frame or new state ───────────────────────────────────
+// header while a trade is on: the account at the last price, and today's result with the open trade in it
+function liveHeader(p, pa, own, rs, atLast) {
+  // The state painter runs before ApexTrade.refresh(), so the previous view
+  // can still be one tick (or an entire purchase) behind this mark.
+  const b = (S && S.book) || {}, open = pa ? own : rs;
+  put($("caplabel"), "Equity");
+  const cash = Number.isFinite(b.capital_exact) ? b.capital_exact : b.capital;
+  put($("cap"), Number.isFinite(cash) && Number.isFinite(open) ? inr(cash + open) : "—");
+  const booked = b.acct ? b.acct.day_rs : b.pnl_rs || 0, day = Number.isFinite(open) && Number.isFinite(booked) ? open + booked : null;
+  const tip = `Open trade ${open === null ? "unknown" : sinr(open)}${pa ? " on the price paid" + atLast : ""} · closed trades ${b.acct ? sinr2(b.acct.day_rs) + " after charges" : sinr(booked)}`;
+  // K5-4: the figure is the day with the open trade in it. It said "with this trade" and was read as the trade's own result: a green
+  // "+25,269 with this trade" stood over a trade at -8,880. It says "today" now; the tooltip gives both parts.
+  const dp = `<span class="${tone(day)}" title="${prEsc(tip)}">${day === null ? "Open result unavailable" : sinr(day) + " today"}</span>`;
+  if ($("daypnl").dataset.h !== dp) { $("daypnl").innerHTML = dp; $("daypnl").dataset.h = dp; }
+  $("daypnl").className = "";
+}
+function livePos(ltp, force, old, observedHigh) {       // old = a price known to be old: paint the figures once, no colour, no state
+  const p = S && S.pos; if (!p || !old && (p.mark_stale || isStale()) || !E.pospnl || !E.pospnl.isConnected) return;
+  if (!validPrice(ltp)) return;
+  const high = Math.max(ltp, observedHigh ?? 0);
+  if (high > st.bestPx) { st.bestPx = high; put(E.pospeak, fmt(high)); }
   const qty = p.qty || p.lots * LOT, pts = ltp - p.entry, rs = pts * qty;
-  put(E.pospnl, sinr(rs)); put(E.pospts, `${sgn(pts)} pts`); put(E.posret, p.entry ? `${sgn(pts / p.entry * 100, 1)}%` : "");
+  // docs/184, 25 Dec: the big figure is the ACCOUNT's own open money: the price it paid, its buy charge taken off. The
+  // rule's figure (what the stops and targets act on) is written under it. A trade without the account's own fill keeps the rule figure.
+  const pa = acctOf(p, true), debit = pa ? accountDebit(p,qty) : null;
+  const own = debit===null ? null : ltp*qty-debit;
+  const atLast = " · at last price";   // docs/186 A1: the published position carries no bid, so say how it is valued
+  if (pa) {
+    put(E.pospnl, own === null ? "—" : sinr(own)); put(E.pospts, own === null ? "result unknown" : `${sgn(own / qty)} a unit`); put(E.posret, own === null ? "" : `${sgn(own / debit * 100, 1)}%`);
+  } else { put(E.pospnl, sinr(rs)); put(E.pospts, `${sgn(pts)} pts`); put(E.posret, p.entry ? `${sgn(pts / p.entry * 100, 1)}%` : ""); }
+  if (E.posacct) {
+    const ah = (own === null ? "Account mark unavailable · check purchase and fees" : `Paid ${fmt(p.fill_entry)} · ${pa.legs}${pa.est ? " · estimated" : ""}`) +
+      ` · by the signal price ${fmt(p.entry)}: <span class="${tone(rs)}">${sinr(rs)}</span>`;
+    if (E.posacct.dataset.h !== ah) { E.posacct.innerHTML = ah; E.posacct.dataset.h = ah; }
+  }
   put(E.poslast, fmt(ltp));
   // tone with hysteresis: the band takes a colour only after 3 s beyond ±0.5 pt, or at once beyond ±1.5 pt
-  const side = pts > 0.5 ? "up" : pts < -0.5 ? "down" : "";
+  // 23 Dec (docs/187): on a true-fill trade the band is coloured by the ACCOUNT's open result, in points of the option,
+  // and its label says so. The rule figure keeps its own sign's colour. Without a readable debit the rule result stands.
+  const onAcct = own !== null, cp = onAcct ? own / qty : pts;
+  if (pa) for (const n of [E.pospnl, E.pospts]) { const c = old || own === null ? "" : own > 0 ? C.up : own < 0 ? C.down : ""; if (n && n._tone !== c) { n._tone = c; n.style.color = c; } }
+  if (old) { liveHeader(p, pa, own, rs, atLast); put(E.pospeak, fmt(Math.max(st.bestPx, ltp))); return; }
+  const side = cp > 0.5 ? "up" : cp < -0.5 ? "down" : "";
   const nowMs = Date.now();
   if (side !== tz.cand) { tz.cand = side; tz.since = nowMs; }
-  if (tz.cand !== tz.cur && (nowMs - tz.since >= 3000 || Math.abs(pts) >= 1.5)) tz.cur = tz.cand;   // the 3 s wait only matters near breakeven
-  if ((tz.cur === "up" && pts <= 0) || (tz.cur === "down" && pts >= 0)) tz.cur = "";   // never show a colour the sign contradicts
+  if (tz.cand !== tz.cur && (nowMs - tz.since >= 3000 || Math.abs(cp) >= 1.5)) tz.cur = tz.cand;   // the 3 s wait only matters near breakeven
+  if ((tz.cur === "up" && cp <= 0) || (tz.cur === "down" && cp >= 0)) tz.cur = "";   // never show a colour the sign contradicts
   // state of the trade, by priority: pending > near > locked > profit/loss > fresh
   const rl = st.rail || {}, fresh = (p.hold_s || 0) < 20 && tz.cur === "";
   const state = p.pending ? "pending" : rl.near ? "near" : rl.locked ? "locked" : tz.cur === "up" ? "profit" : tz.cur === "down" ? "loss" : fresh ? "fresh" : "flat";
   const band = $("posband");
   if (band.dataset.state !== state) { band.dataset.state = state; if (state === "locked" || state === "near") pop(E.pbtag); }
   band.classList.toggle("t-up", tz.cur === "up"); band.classList.toggle("t-down", tz.cur === "down"); band.classList.toggle("near", !!rl.near);
-  const lockTag = p.lock_armed ? `LOCKED ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` · FLOOR ${fmt(p.lock_floor)}`}` : `LOCKED ${sgn(rl.lock, 1)} ${p.rules && p.rules.book === "council" ? "PREMIUM" : p.on_spot === false ? "FUT" : "SPOT"} PTS`;
-  put(E.pbtag, { pending: `EXIT PENDING · ${code((p.pending || {}).reason)}`, near: `NEAR ${rl.lock !== null && rl.lock !== undefined ? "TRAIL" : "STOP"} ⚠`,
-                 locked: lockTag, profit: "IN PROFIT ▲", loss: "IN LOSS ▼", fresh: "FRESH ●", flat: "AT ENTRY ●" }[state]);
-  // header: equity marked to market, one number with the band
-  const b = (S && S.book) || {};
-  put($("caplabel"), "Equity");
-  put($("cap"), inr((b.capital || 0) + rs));
-  const dp = `<span class="${tone(rs)}">${sinr(rs)} open</span><br><span class="mist">${sinr(b.pnl_rs || 0)} booked</span>`;
-  if ($("daypnl").dataset.h !== dp) { $("daypnl").innerHTML = dp; $("daypnl").dataset.h = dp; }
-  $("daypnl").className = "";
+  const lockTag = p.lock_armed ? `LOCKED${lockGain(p) === null ? "" : ` ${sgn(lockGain(p), 0)} %`}${nil(p.lock_floor) ? "" : ` · FLOOR ${fmt(p.lock_floor)}`}` : `LOCKED ${sgn(rl.lock, 1)} ${p.rules && p.rules.book === "council" ? "PREMIUM" : p.on_spot === false ? "FUT" : "SPOT"} PTS`;
+  put(E.pbtag, { pending: "SELLING · WAITING FOR A PRICE", near: `NEAR ${rl.word || (rl.lock !== null && rl.lock !== undefined ? "TRAIL" : "STOP")} ⚠`,
+                 locked: lockTag, profit: onAcct || !pa ? "IN PROFIT ▲" : "RULE GAIN ▲", loss: onAcct || !pa ? "IN LOSS ▼" : "RULE LOSS ▼", fresh: "FRESH ●", flat: "AT ENTRY ●" }[state]);
+  liveHeader(p, pa, own, rs, atLast);
   const ret = p.entry ? pts / p.entry * 100 : 0;
   const bestRet = p.entry ? (Math.max(st.bestPx, ltp, p.entry) - p.entry) / p.entry * 100 : 0;
   const fk = (p.rules && p.rules.floor_kind) || "";
@@ -1382,7 +1956,7 @@ function livePos(ltp, force) {
   if (E.hudlivemsg && E.hudlivemsg.textContent !== ls.msg) {
     E.hudlivemsg.textContent = ls.msg;
   }
-  drawPosLine(p);
+  if ($("fold-trade")?.open !== false) drawPosLine(p);
 }
 
 // ── canvases ───────────────────────────────────────────────────────────────
@@ -1397,8 +1971,14 @@ let DPR = 1;
 // backing store, keeps the drawn height equal to the laid-out height at any devicePixelRatio.
 function fit(cv, cssH) {
   if (cssH && cv.style.height !== cssH + "px") cv.style.height = cssH + "px";
-  const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight || cssH || +cv.getAttribute("height");
-  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const r = window.devicePixelRatio || 1, w = cv.clientWidth;
+  // A hidden canvas can report zero height before the visibility observer runs.
+  // Its height attribute is already in device pixels. Do not scale it twice.
+  const h = cv.clientHeight || cssH || +cv.getAttribute("height") / r;
+  // Each assignment resets the canvas context, even when the value is unchanged.
+  const width = Math.round(w * r), height = Math.round(h * r);
+  if (cv.width !== width) cv.width = width;
+  if (cv.height !== height) cv.height = height;
   const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); DPR = r;
   g.globalAlpha = 1; g.shadowBlur = 0; g.shadowColor = "transparent"; g.setLineDash([]); g.lineCap = "butt"; g.lineJoin = "round";
   g.textAlign = "left"; g.textBaseline = "alphabetic";
@@ -1492,7 +2072,24 @@ const bar = document.querySelector("header.bar");
 if (bar && typeof ResizeObserver !== "undefined") {
   new ResizeObserver(() => {
     document.documentElement.style.setProperty("--bar-height", bar.offsetHeight + "px");
+    document.documentElement.style.setProperty("--strip-height", (document.getElementById("strip")?.offsetHeight || 32) + "px");
   }).observe(bar);
+}
+// The links at the top: a link to a hidden panel hides, and the link last followed is lit. Done here once per change;
+// the same thing as `body:has(...)` rules made the browser search the whole page after every number written (23 Dec).
+const jumpLinks = document.querySelectorAll ? [...document.querySelectorAll('.jumps a[href^="#"]:not(#jumpScores)')] : [];
+function markJumps() {
+  for (const a of jumpLinks) {
+    const href = a.getAttribute("href"), gone = !!$(href.slice(1))?.hidden, here = location.hash === href;
+    if (a.hidden !== gone) a.hidden = gone;
+    if (a.hasAttribute("aria-current") !== here) here ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
+  }
+}
+if (jumpLinks.length) {
+  const seen = new MutationObserver(markJumps);
+  for (const a of jumpLinks) { const n = $(a.getAttribute("href").slice(1)); if (n) seen.observe(n, {attributes:true, attributeFilter:["hidden"]}); }
+  window.addEventListener("hashchange", markJumps);
+  markJumps();
 }
 const away = new Set();
 if (typeof IntersectionObserver !== "undefined") {
@@ -1501,6 +2098,7 @@ if (typeof IntersectionObserver !== "undefined") {
       const id = target.id;
       if (!isIntersecting) { away.add(id); continue; }
       if (!away.delete(id) || !S) continue;
+      if (id === "tri") spin();
       if (id === "futline") drawTrace(S);
       if (id === "oi") drawOI(S);
       if (id === "swline") drawStraddle(S.straddle_watch, clockSecs(S.now));
@@ -1511,16 +2109,16 @@ if (typeof IntersectionObserver !== "undefined") {
 
 function drawTrace(s) {
   if (away.has("futline")) return;
-  const cv = $("futline"); const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
-  if (futBuf.length < 2) { $("tracehint").textContent = ""; return; }
+  const cv = $("futline"); if (!cv) return; const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
+  if (futBuf.length < 2) { put($("tracehint"), "waiting for prices"); return; }
   const t1 = futBuf[futBuf.length - 1][0], t0 = t1 - 300;
   const lv = [];
   if (s.episode) lv.push([s.episode.fut0, C.beacon, "move began"]);
   if (s.pos) {
     lv.push([s.pos.fut_in, C.ink, "entry"]);
-    if (!nil(s.pos.stop_fut)) lv.push([s.pos.stop_fut, C.down, "stop"]);
+    if (!s.pos.on_spot && !s.pos.fill && s.pos.exit_plan!=="premium" && !Number.isFinite(s.pos.premium_target_pct) && !nil(s.pos.stop_fut)) lv.push([s.pos.stop_fut, C.down, "stop"]);
     // D-124: a spot book's stop is on spot; draw it on the futures trace at the same distance from the entry
-    else if (s.pos.on_spot && !nil(s.pos.stop_spot) && !nil(s.pos.spot_in)) lv.push([s.pos.fut_in + (s.pos.stop_spot - s.pos.spot_in), C.down, "stop (spot)"]);
+    else if (s.pos.on_spot && !s.pos.fill && s.pos.exit_plan!=="premium" && !Number.isFinite(s.pos.premium_target_pct) && !nil(s.pos.stop_spot) && !nil(s.pos.spot_in)) lv.push([s.pos.fut_in + (s.pos.stop_spot - s.pos.spot_in), C.down, "stop (spot)"]);
   }
   const ys = futBuf.map(x => x[1]).concat(lv.map(x => x[0]));
   let lo = Math.min(...ys), hi = Math.max(...ys); const pad = Math.max(2, (hi - lo) * .12); lo -= pad; hi += pad;
@@ -1543,9 +2141,9 @@ function drawTrace(s) {
     tag(g, name, w - 80, slot(taken, Y(v) + 4, 26, h - 30, 17), col, "left", w - 1);
   }
   // the futures line: ink, with a faint wash beneath it (neutral: no glow)
-  const path = () => { g.beginPath(); futBuf.forEach(([t, v], i) => i ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); };
-  path(); g.lineTo(X(futBuf[futBuf.length - 1][0]), B); g.lineTo(X(futBuf[0][0]), B); g.closePath();
-  const fg = g.createLinearGradient(0, 10, 0, B); fg.addColorStop(0, alpha(C.ink, .10)); fg.addColorStop(1, alpha(C.ink, 0)); g.fillStyle = fg; g.fill();
+  const path = () => { g.beginPath(); futBuf.forEach(([t, v], i) => i && t - futBuf[i - 1][0] <= 90 ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); };   // a hole stays a hole
+  path(); if (!futBuf.some(([t], i) => i && t - futBuf[i - 1][0] > 90)) { g.lineTo(X(futBuf[futBuf.length - 1][0]), B); g.lineTo(X(futBuf[0][0]), B); g.closePath();
+  const fg = g.createLinearGradient(0, 10, 0, B); fg.addColorStop(0, alpha(C.ink, .10)); fg.addColorStop(1, alpha(C.ink, 0)); g.fillStyle = fg; g.fill(); }
   path(); g.strokeStyle = C.ink; g.lineWidth = 1.75; g.lineCap = "round"; g.stroke();
   const [tl, vl] = futBuf[futBuf.length - 1];
   dot(g, X(tl), Y(vl), C.ink, 3);
@@ -1555,7 +2153,7 @@ function drawTrace(s) {
   const RW = { DIRECTIONAL: "a clean move the basket confirms", BREAKOUT: "escaping the recent range", EXHAUSTION: "stretched from VWAP and stalling — don't chase",
                RANGE: "back-and-forth, no progress", COMPRESSION: "quiet and contracting", UNCERTAIN: "progress without breadth, or mixed", WARMING: "learning today's scale" };
   $("regime").hh = rg.state ? `Market: <b class="rg-${rg.state}">${rg.text}</b> — ${RW[rg.state] || ""}.${ld.today ? ` Candidates today ${ld.today} (${ld.followed} being followed).` : ""}` : "";
-  $("tracehint").textContent = `15-s move ${sgn(d.r15, 1)} pts, normal ${fmt(d.sigma15, 1)} · Bank Nifty z ${sgn(bk.z, 1)} · lag today ${lg.median === null || lg.median === undefined ? "—" : fmt(lg.median, 1) + " s (" + lg.n + ")"}`;
+  put($("tracehint"), nil(d.r15) ? "" : `moved ${sgn(d.r15, 1)} points in 15 s · normal ${fmt(d.sigma15, 1)}`);
   $("futbook").hh = `Futures book: <b>${fmt(fb.sbo, 0)}</b> buy orders v <b>${fmt(fb.sso, 0)}</b> sell, order imbalance <b class="${tone(fb.imb_o)}">${sgn(fb.imb_o, 2)}</b>, whole book <b class="${tone(fb.imb_t)}">${sgn(fb.imb_t, 2)}</b> (${sgn(fb.imb_t_chg, 2)} in 30 s). Bid orders <span class="c-${fb.bid_ord_cls}">${SH[fb.bid_ord_cls] || "—"}</span>, ask orders <span class="c-${fb.ask_ord_cls}">${SH[fb.ask_ord_cls] || "—"}</span>. Book→price <b>${sgn(fb.lead, 2)}</b>.`;
 }
 
@@ -1564,13 +2162,13 @@ const pc = (x) => nil(x) ? "—" : `${Math.round(x * 100)}%`;
 function renderQuant(s) {
   const q = s.quant || {};
   const po = q.po || {}, fl = q.flow || {}, rg = q.regime, gk = q.greeks || {};
-  const race = (rr) => { const o = po[rr]; if (!o) return `${rr} —`;
+  const race = (rr) => { const o = po[rr]; if (!o) return `${sideWord(rr)} —`;
     const u = o.up_by || [];
     const dk = nil(o.decay30) || Math.abs(o.decay30) < 0.005 ? "" : ` <span class="${o.decay30 > 0.02 ? "down" : o.decay30 < -0.02 ? "up" : ""}">${o.decay30 > 0 ? "fading" : "building"} ${fmt(Math.abs(o.decay30) * 100, 0)} pts in 30 s</span>`;
-    return `<b class="${rr === "CE" ? "up" : "down"}">${rr}</b> +10% before −10%: 1m <b>${pc(u[0])}</b> 3m <b>${pc(u[1])}</b> 5m <b>${pc(u[2])}</b> 15m <b>${pc(u[4])}</b>, ever <b>${pc(o.ever)}</b>${dk}`; };
+    return `<b class="${rr === "CE" ? "up" : "down"}">${sideWord(rr)}</b> +10% before −10%: 1m <b>${pc(u[0])}</b> 3m <b>${pc(u[1])}</b> 5m <b>${pc(u[2])}</b> 15m <b>${pc(u[4])}</b>, ever <b>${pc(o.ever)}</b>${dk}`; };
   setHTML($("qpo"), q.atm ? `Premium race at ${q.atm}: ${race("CE")} · ${race("PE")}` +
     `<span class="c-0">Full Black-76 repricing of target and stop, forward drift ${sgn(q.kv, 3)} pts/s (t ${sgn(q.kvt, 1)}), noise ${fmt(q.sig, 2)} pts/√s, theta as a headwind.</span>` : "Premium race: warming.");
-  const fx = (rr) => { const f = fl[rr]; return f ? `${rr} buy/sell excitation <b class="${f.ratio > 1.25 ? "up" : f.ratio < 0.8 ? "down" : ""}">${fmt(f.ratio, 2)}</b>` : `${rr} —`; };
+  const fx = (rr) => { const f = fl[rr]; return f ? `${sideWord(rr)} buy/sell excitation <b class="${f.ratio > 1.25 ? "up" : f.ratio < 0.8 ? "down" : ""}">${fmt(f.ratio, 2)}</b>` : `${sideWord(rr)} —`; };
   const jz = q.jz, cs = q.cusum;
   setHTML($("qflow"), `Order flow (Hawkes): ${fx("CE")} · ${fx("PE")} · jump z <b class="${jz > 3 ? "down" : ""}">${fmt(jz, 1)}</b>${jz > 3 ? " (a jump in the last 5 min)" : ""} · drift change <b>${cs === 1 ? "up" : cs === -1 ? "down" : "none"}</b>`);
   if (rg && rg.post) {
@@ -1579,7 +2177,7 @@ function renderQuant(s) {
     setHTML($("qstate"), `Regime (hidden Markov): state <b>${st + 1}</b> of ${rg.post.length} (drift ${names[st]}), ${pc(rg.post[st])} sure, running ${rg.run_min} min, about <b>${fmt(rg.left_min, 0)} min</b> left` +
       `<span class="c-0">${rg.post.map((p, k) => `S${k + 1} ${pc(p)}`).join(" · ")}</span>`);
   } else setHTML($("qstate"), "Regime (hidden Markov): warming (one 60-s bar at a time).");
-  const gl = Object.entries(gk).map(([k, g]) => `<b>${k}</b> Δ ${fmt(g.delta, 2)} · Γ ${fmt(g.gamma * 1e3, 2)}e-3 · θ ${fmt(g.theta_min * 60, 1)}/hr · vega ${fmt(g.vega, 2)}/vol · vanna ${sgn(g.vanna * 100, 2)} Δ%/vol · charm ${sgn(g.charm_min * 6000, 2)} Δ%/hr · vomma ${fmt(g.vomma, 3)} · speed ${sgn(g.speed * 1e6, 2)}e-6`).join("<br>");
+  const gl = Object.entries(gk).map(([k, g]) => `<b>${prEsc(String(k).replace(/(\d)(CE|PE)$/,(_,n,r)=>n+" "+sideWord(r)))}</b> Δ ${fmt(g.delta, 2)} · Γ ${fmt(g.gamma * 1e3, 2)}e-3 · θ ${fmt(g.theta_min * 60, 1)}/hr · vega ${fmt(g.vega, 2)}/vol · vanna ${sgn(g.vanna * 100, 2)} Δ%/vol · charm ${sgn(g.charm_min * 6000, 2)} Δ%/hr · vomma ${fmt(g.vomma, 3)} · speed ${sgn(g.speed * 1e6, 2)}e-6`).join("<br>");
   const seen = new Set();
   const sm = q.smile ? q.smile.K.map((k, i) => [k, q.smile.res[i]]).filter(([k, r]) => !nil(r) && Math.abs(k - q.atm) <= 150 && !seen.has(k) && seen.add(k)).sort((a, b) => a[0] - b[0]) : [];
   setHTML($("qgreeks"), (gl || "Greeks: —") + (sm.length ? `<span class="c-0">Smile residual (vol pts, + rich): ${sm.map(([k, r]) => `${k} ${sgn(r, 1)}`).join(" · ")}</span>` : ""));
@@ -1589,7 +2187,10 @@ function drawOI(s) {
   const cv = $("oi"), height = Math.max(220, (s.chain || []).length * 22 + 20);
   const pr = s.pressure || {};
   put($("pcr"), nil(pr.pcr) ? "" : `put/call ${fmt(pr.pcr, 2)}, chain ${fmt(pr.chain_age, 0)} s old`);
-  if (away.has("oi")) { cv.style.height = height + "px"; return; }
+  if (away.has("oi")) {
+    if (cv.style.height !== height + "px") cv.style.height = height + "px";
+    return;
+  }
   const rows = (s.chain || []).slice().sort((a, b) => b[0] - a[0]);
   const [g, w, h] = fit(cv, height); g.clearRect(0, 0, w, h);
   if (!rows.length) { g.fillStyle = C.mist; g.font = `500 14px ${NUMF}`; g.fillText("Waiting for the option chain", 10, 24); return; }
@@ -1644,19 +2245,44 @@ function drawOI(s) {
   $("gex").hh = gx.ok
     ? `Dealer gamma: <b class="${gx.regime === "AMPLIFY" ? "up" : gx.regime === "DAMPEN" ? "down" : ""}">${gx.regime.toLowerCase()}</b> (balance ${sgn(gx.balance, 2)}), ${gw[gx.regime]}. Flip ${nil(gx.flip) ? "none within 3%" : fmt(gx.flip, 0)}, call gamma wall ${nil(gx.call_wall) ? "—" : fmt(gx.call_wall, 0)}, put gamma wall ${nil(gx.put_wall) ? "—" : fmt(gx.put_wall, 0)}, max pain ${fmt(gx.max_pain, 0)}. <span class="c-0">Assumes dealers are long calls and short puts; shown as evidence only.</span>`
     : `Dealer gamma: ${gx.why || "warming"}.`;
-  const f = s.force || {}, words = { "VACUUM": "sellers vanished, it should run", "BREAK-IMMINENT": "about to break", "WEAKENING": "weakening", "HOLD-STRONG": "holding firm", "TESTING": "being tested", "IDLE": "no level within 5 points", "BROKE": "broke", "REJECTED": "rejected the attack", "LEFT": "price left the level" };
+  const f = s.force || {}, words = { "VACUUM": "estimated queue depletion beyond the level", "BREAK-IMMINENT": "thin queue near the level", "WEAKENING": "weakening", "HOLD-STRONG": "holding firm", "TESTING": "being tested", "IDLE": "no level within 5 points", "BROKE": "broke", "REJECTED": "rejected the attack", "LEFT": "price left the level" };
   // colour = which way price should go: the attack wins (dir) or the level holds (−dir); dir +1 = resistance above
   const fwin = ["VACUUM", "BREAK-IMMINENT", "BROKE"].includes(f.verdict) ? 1 : ["HOLD-STRONG", "REJECTED"].includes(f.verdict) ? -1 : 0;
   const fcls = nil(f.dir) ? "" : tone(f.dir * fwin);
-  $("force").hh = f.name ? `Futures at <b>${f.name}</b> (${fmt(f.level, 0)}): <b class="${fcls}">${words[f.verdict] || f.verdict}</b>. Refill ${fmt(f.rho, 2)}, pulled ${fmt(f.pi, 2)}.`
+  $("force").hh = f.name ? `Futures at <b>${f.name}</b> (${fmt(f.level, 0)}): <b class="${fcls}">${words[f.verdict] || f.verdict}</b>. Estimated refill ${fmt(f.rho, 2)}, depletion ${fmt(f.pi, 2)}.`
     : `Level check: ${words[f.verdict] || f.verdict || "—"}.${f.last ? ` Last: ${f.last.name} ${words[f.last.outcome] || f.last.outcome} after ${fmt(f.last.dur, 0)} s.` : ""} Room up ${pr.dest_up ? fmt(pr.dest_up.room, 0) + " pts" : "open"}, down ${pr.dest_dn ? fmt(pr.dest_dn.room, 0) + " pts" : "open"}.`;
 }
 
 // ── the Triangle ───────────────────────────────────────────────────────────
 const anim = { push: 0, crowd: 0, fresh: .35, rot: 0, glow: 0, t: performance.now(), beads: {} };
+// Only the shape is fixed. Apply the current rotation, centre and radius on each draw.
+const spiralDecay = Array.from({length: 71}, (_, i) => Math.exp(-i * .035));
+const bezelTicks = Array.from({length: 48}, (_, i) => {
+  const a = i * Math.PI / 24;
+  return {x: Math.cos(a), y: Math.sin(a), len: i % 12 === 0 ? 7 : i % 4 === 0 ? 4.5 : 2.5};
+});
 
+// A single state feeds both the list and multiple animation frames. Keep live
+// tile references, checking the original order and weights before reusing the sort.
+let tileOrder;
+function rankedTiles(tiles) {
+  if (!tiles || !tiles.length) return [];
+  if (tileOrder && tileOrder.input.length === tiles.length &&
+      tiles.every((t, i) => t === tileOrder.input[i] && Number.isFinite(t.w) && t.w === tileOrder.weights[i])) {
+    return tileOrder.sorted;
+  }
+  const sorted = tiles.slice().sort((a, b) => b.w - a.w);
+  tileOrder = {input: tiles.slice(), weights: tiles.map(t => t.w), sorted};
+  return sorted;
+}
+
+// 23 Dec: the loop runs only while the triangle is on or near the screen. Out of view it stops asking for frames;
+// the next state (render) or its return to view starts it again.
+let spinning = false;
+function spin() { if (!spinning && !away.has("tri")) { spinning = true; requestAnimationFrame(frame); } }
 function frame(tms) {
-  requestAnimationFrame(frame);
+  spinning = false;
+  spin();
   if (tms - anim.t < 30) return;                     // 10 Dec: 30 frames a second, not 60 (half the canvas work)
   const dt = Math.min(.1, (tms - anim.t) / 1000); anim.t = tms;
   if (S && !away.has("tri") && !document.hidden) drawTriangle(dt, tms);
@@ -1684,9 +2310,11 @@ function drawTriangle(dt, tms) {
   g.lineWidth = 1; g.lineCap = "round"; g.strokeStyle = sg;
   for (let arm = 0; arm < 5; arm++) {
     g.beginPath();
-    for (let i = 0; i <= 70; i++) {
-      const r = R * 2.3 * Math.exp(-i * .035), a = anim.rot + arm * Math.PI * 2 / 5 + i * .085;
-      const [x, y] = P(a, r); i ? g.lineTo(x, y) : g.moveTo(x, y);
+    const start = anim.rot + arm * Math.PI * 2 / 5;
+    for (let i = 0; i < spiralDecay.length; i++) {
+      const r = R * 2.3 * spiralDecay[i], a = start + i * .085;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      i ? g.lineTo(x, y) : g.moveTo(x, y);
     }
     g.stroke();
   }
@@ -1694,9 +2322,10 @@ function drawTriangle(dt, tms) {
   for (let i = 1; i <= 3; i++) { g.beginPath(); g.arc(cx, cy, R * (.55 * i), 0, 7); g.strokeStyle = alpha(i === 3 ? C.strong : C.line, i === 3 ? .7 : .5); g.lineWidth = 1; g.stroke(); }
   g.strokeStyle = alpha(C.line, .9); g.lineWidth = 1;
   g.beginPath();
-  for (let i = 0; i < 48; i++) {
-    const a = i * Math.PI / 24, r0 = R * 1.65, len = i % 12 === 0 ? 7 : i % 4 === 0 ? 4.5 : 2.5;
-    const [x0, y0] = P(a, r0), [x1, y1] = P(a, r0 + len); g.moveTo(x0, y0); g.lineTo(x1, y1);
+  const r0 = R * 1.65;
+  for (const {x, y, len} of bezelTicks) {
+    g.moveTo(cx + x * r0, cy + y * r0);
+    g.lineTo(cx + x * (r0 + len), cy + y * (r0 + len));
   }
   g.stroke();
 
@@ -1745,7 +2374,7 @@ function drawTriangle(dt, tms) {
   });
 
   // the heavyweights orbit and are pulled in when they join the move
-  const tiles = (S.tiles || []).slice().sort((a, b) => b.w - a.w), n = tiles.length;
+  const tiles = rankedTiles(S.tiles), n = tiles.length;
   const first = S.episode && S.episode.first;
   tiles.forEach((t, j) => {
     const pull = clamp(((t.z || 0) * c.dir) / 2, 0, 1);
@@ -1770,7 +2399,7 @@ function drawTriangle(dt, tms) {
 // The chart: the straddle (ink), what theta alone would have done to it since the anchor
 // (dashed), its VWAP, every spike (gold) and every ATM roll (blue). The leg that carries a
 // spike — rising delta, price moving faster than theta — is the gamma leg.
-let swSig = "";
+let swSig = null;      // not "": that is also the mark of a day without a spike, so its sentence was never written (docs/194 panel 222)
 function renderStraddle(s, now) {
   const w = s.straddle_watch;
   const hint = $("swhint"), stateEl = $("swstate"), legsEl = $("swlegs"), tb = $("swt").querySelector("tbody");
@@ -1784,7 +2413,7 @@ function renderStraddle(s, now) {
     const l = L[rr] || {};
     const dd = l.ddelta, rising = !nil(dd) && dd >= 0.03;
     return `<div class="sw-leg ${rr.toLowerCase()}${w.leg === rr ? " gamma" : ""}">
-      <div class="h"><b>${w.K} ${rr}</b><span class="px ${tone(l.chg5)}">${fmt(l.px ?? (rr === "CE" ? w.ce : w.pe), 2)}</span></div>
+      <div class="h"><b>${w.K} ${rr === "CE" ? "CALL" : "PUT"}</b><span class="px ${tone(l.chg5)}">${fmt(l.px ?? (rr === "CE" ? w.ce : w.pe), 2)}</span></div>
       <span>5 min <b class="${tone(l.chg5)}">${sgn(l.chg5, 1)}</b></span><span>1 min <b class="${tone(l.chg1)}">${sgn(l.chg1, 2)}</b>${nil(l.acc) ? "" : ` <small class="${tone(l.acc)}">${l.acc > 0 ? "faster" : l.acc < 0 ? "slower" : ""}</small>`}</span>
       <span>delta <b>${fmt(l.delta5, 2)}</b> → <b class="${rising ? "beacon" : ""}">${fmt(l.delta, 2)}</b></span><span>gamma <b>${nil(l.gamma) ? "—" : (l.gamma * 1000).toFixed(2) + "‰"}</b></span>
       <span>theta <b>${nil(l.theta) ? "—" : fmt(l.theta, 3)}</b>/min</span><span>${nil(l.theta) || nil(l.chg5) ? "" : `vs <b class="${tone(l.chg5 - l.theta * 5)}">${sgn(l.chg5 - l.theta * 5, 1)}</b> over theta`}</span>
@@ -1872,117 +2501,518 @@ function drawStraddle(w, now) {
 // ── lower panels ───────────────────────────────────────────────────────────
 function renderHeavy(s) {
   const d = (s.episode && s.episode.dir) || (s.domino && s.domino.dir) || 1, first = s.episode && s.episode.first;
-  const tiles = (s.tiles || []).slice().sort((a, b) => b.w - a.w);
+  const tiles = rankedTiles(s.tiles);
   const fo = {}; for (const e of s.eq || []) fo[e.sym] = nil(e.fut_oi_chg) ? "—" : sgn(e.fut_oi_chg, 0);
   const mx = Math.max(3, ...tiles.map(t => Math.abs(t.m || 0)));
   $("hw").hh = tiles.map(t => {
     const m = t.m || 0, wd = Math.abs(m) / mx * 50, join = (t.z || 0) * d >= 1;
-    return `<div class="hrow"><span class="s ${t.sym === first ? "first" : ""}" title="z ${fmt(t.z, 1)}, volume ${fmt(t.act, 1)}× its normal, futures OI ${fo[t.sym] ?? "—"} in ~5 min">${t.sym}</span><span class="w">${fmt(t.w, 1)}%</span>
+    return `<div class="hrow"><span class="s ${t.sym === first ? "first" : ""}" title="z ${fmt(t.z, 1)}, volume ${fmt(t.act, 1)}× its normal, futures OI ${fo[t.sym] ?? "—"} over up to 31 min">${t.sym}</span><span class="w">${fmt(t.w, 1)}%</span>
       <span class="track"><i class="${join ? "join" : ""}" style="left:${m >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${m >= 0 ? C.up : C.down};color:${m >= 0 ? C.up : C.down}"></i></span>
-      <span class="v ${tone(m)}">${sgn(m, 2)}</span></div>`;
+      <span class="v ${tone(m)}">${nil(t.m) ? "—" : sgn(m, 2)}</span></div>`;
   }).join("");
   const dm = s.domino || {};
-  $("hwhint").textContent = nil(dm.Mb) ? "in Nifty points" : `basket implies ${sgn(dm.Mb, 1)} pts, futures moved ${sgn(dm.Mf, 1)}, lag ${sgn(dm.gap, 1)}`;
-  $("hw2").hh = (s.eq || []).filter(e => !e.wn).map(e => `<span>${e.sym} <b class="${tone(e.chg)}">${sgn(e.chg)}%</b></span>`).join("") || "";
+  put($("hwhint"), nil(dm.Mb) ? "in Nifty points" : `basket implies ${sgn(dm.Mb, 1)} pts, futures moved ${sgn(dm.Mf, 1)}, lag ${sgn(dm.gap, 1)}`);
+  // K4-10: these chips had no label. They are the other watched stocks (banks, finance, insurance), outside the fourteen above.
+  const hw2 = (s.eq || []).filter(e => !e.wn).map(e => `<span>${e.sym} <b class="${tone(e.chg)}">${sgn(e.chg)}%</b></span>`).join("");
+  $("hw2").hh = hw2 ? `<small>Other bank and finance stocks · since the close</small>${hw2}` : "";
 }
 
-// closed trades (T04): Held / Qty / Deployed / Return columns, rupees at 20 px, rows coloured by exit reason
+// Closed trades. The account owns the cash result. Rule prices, last trades
+// and this tab's observed scores are separate evidence, with different coverage.
 let tradesSig = "";
+const ttClock = (s) => /^\d\d:\d\d(?::\d\d)?$/.test(s || "") ? s : "—";
+const ttIST = (epoch) => Number.isFinite(epoch) && epoch >= 1e9 && epoch < 1e10
+  ? new Date((epoch + 19800) * 1000).toISOString().slice(11, 19) : "—";
+const ttPositive = (x) => Number.isFinite(x) && x > 0;
+const ttPct = (x) => Number.isFinite(x) ? `${sgn(x, 1)}%` : "—";
+
+function ttScenario(cv) {
+  const rc = cv?.reach, p20 = rc?.p?.["20"], guide = rc?.status === "first_passage_v3_guide";
+  const chips = cv?.chips_checked?.chips;
+  const race = Array.isArray(chips) && chips.length === 3 &&
+    chips.every(c => Array.isArray(c) && Number.isFinite(c[1])) ? prRace(cv) : null;
+  const limit = ttPositive(rc?.minutes) ? ` within ${fmt(rc.minutes, 0)} min` : "";
+  if (race?.checked) return {
+    label: `+20% before stop · ${fmt(race.t, 1)}%${guide ? " guide" : " adjusted"}`,
+    note: `Stop before +20% · ${fmt(race.s, 1)}% · neither ${fmt(race.none, 1)}%${limit}. Adjusted on recorded trades.${guide ? " Outside the model’s historical coverage." : ""}`
+  };
+  if ((guide || ["first_passage_v3", "first_passage_v3_shown"].includes(rc?.status)) &&
+      Number.isFinite(p20) && p20 >= 0 && p20 <= 100) return {
+    label: `+20% before stop · ${fmt(p20, 1)}%${guide ? " guide" : ""}`,
+    note: `Entry estimate of reaching +20% before the stop${limit}.${guide ? " Outside the model’s historical coverage." : ""}`
+  };
+  const tier = String(cv?.tier || "");
+  return { label: "", note: (tier && !/^(HIGHER|LOWER)[ -]ODDS$/.test(tier)
+    ? `Entry class · ${tier === "SUPER-RUNNER" ? "Legacy high score" : tier.replace("-", " ")}. ` : "") +
+    "No verified target estimate recorded." };
+}
+
+// In the receipt keep the observed quote, the rule price and the account's
+// paper price distinct. A best quote need not be executable for every unit.
+const ttDelta = (d) => Math.abs(d) < .005 ? "under 0.01" : fmt(Math.abs(d));
+function ttOutcome(t, account, gross, charge) {
+  if (t.adjustment) return "Account correction. Excluded from wins and losses.";
+  if (!account) return "Only the rule’s prices are recorded. Fees are excluded.";
+  if (!Number.isFinite(account.net)) return "The final result is unavailable.";
+  if (account.unpriced) return "A quote was missing. The account used the rule price for that side.";
+  if (!Number.isFinite(gross)) return "The account result is recorded, but a price or quantity is missing.";
+  if (charge === null) return "The account result is recorded. The fee breakdown is missing.";
+  if (Math.abs(gross - charge - account.net) > .011) return "The published prices and fees do not explain the account result.";
+  if (gross > 0 && account.net < 0) return `Fees of ${inr2(charge)} exceeded the ${inr2(gross)} gain.`;
+  if (gross > 0 && account.net === 0) return "Fees used up the entire gain.";
+  if (gross === 0) return account.net < 0 ? "Bought and sold at the same price. The loss was fees." : "Bought and sold at the same price.";
+  if (gross < 0 && t.pnl_rs > 0) return `The rule showed a gain. The account lost ${inr2(-gross)} before fees.`;
+  if (account.net > 0 && t.pnl_rs < 0) return "Better paper prices turned the rule’s loss into a gain.";
+  const delta = t.fill_exit - t.fill_entry;
+  return `Sold ${ttDelta(delta)} pts ${delta > 0 ? "above" : "below"} the buy price.`;
+}
+
+function ttFillComparison(t, qty, account) {
+  if (!account || t.adjustment || !qty || ![t.entry, t.exit, t.fill_entry, t.fill_exit].every(ttPositive)) return "";
+  const buy = t.fill_entry - t.entry, sale = t.fill_exit - t.exit;
+  const leg = (label, d) => d === 0 ? `${label} at the rule price` :
+    `${label} ${ttDelta(d)} pts ${d > 0 ? "above" : "below"} the rule price`;
+  const effect = (sale - buy) * qty;
+  const kind = account.unpriced ? "A rule price replaced a missing quote." :
+    account.legs.includes("unknown") ? "The pricing method is incomplete." :
+    account.est ? "At least one price is an estimate at the best quote." : "Both prices use the order book for the full quantity.";
+  return `<p>${leg("Bought", buy)}. ${leg("Sold", sale)}. ${kind}<br>Effect on ${qty} units before fees · ${sinr2(Math.abs(effect) < .005 ? 0 : effect)}</p>`;
+}
+
+function ttPath(t, range, qty, buy, sell) {
+  const entry = ttPositive(t.entry) ? t.entry : null;
+  const peak = entry && Number.isFinite(t.peak_pts) && t.peak_pts >= 0 ? entry + t.peak_pts : null;
+  const trough = entry && Number.isFinite(t.worst_pts) && t.worst_pts <= 0 && entry + t.worst_pts > 0
+    ? entry + t.worst_pts : null;
+  const browserHigh = ttPositive(range?.priceHigh) ? range.priceHigh : null;
+  const browserLow = ttPositive(range?.priceLow) ? range.priceLow : null;
+  const seen = (browserHigh || browserLow) && !(browserHigh && browserLow && browserHigh < browserLow);
+  const hi = seen && browserHigh ? Math.max(browserHigh, peak ?? 0) : peak;
+  const lo = seen && browserLow ? Math.min(browserLow, trough ?? Infinity) : trough;
+  // The source may have closed on a different mark, or above the last
+  // observation. Never call the difference an obtainable account profit.
+  const diff = hi && ttPositive(t.exit) ? Math.round((hi - t.exit) * 100) / 100 : null;
+  const gap = diff === null ? "Sale gap unavailable" : diff === 0 ? "Signal sold at high"
+    : `Signal sale ${fmt(Math.abs(diff))} pts ${diff < 0 ? "above" : "below"} high`;
+  const back = diff > 0 && entry && hi > entry && qty ? ` · ${inr((hi - t.exit) * qty)} off high at signal prices before fees` : "";
+  const source = seen ? "Engine and browser samples" : "Engine samples";
+  const premium = `High ${fmt(hi)} · Low ${fmt(lo)}`;
+  const peakTime = peak != null && hi === peak && t.peak_t >= t.t_in && t.peak_t <= t.t_out && ttIST(t.peak_t) !== "—"
+    ? " · high at " + ttIST(t.peak_t) : "";
+  const score = Number.isFinite(range?.high) && Number.isFinite(range?.low) && range.high >= range.low
+    ? `High ${sgn(range.high, 0)} at ${ttClock(range.highAt)} · Low ${sgn(range.low, 0)} at ${ttClock(range.lowAt)}<br>Browser observations from ${ttClock(range.from)} IST`
+    : "No scores saved in this browser for this trade.";
+  const toBuy = hi && ttPositive(buy) ? hi - buy : null;
+  const toSell = hi && ttPositive(sell) ? sell - hi : null;
+  const vsBuy = toBuy === null ? (hi ? "Buy price unavailable" : "No high recorded")
+    : toBuy === 0 ? "High matched the buy price" : `High ${ttDelta(toBuy)} pts ${toBuy < 0 ? "below" : "above"} buy`;
+  const vsSell = toSell === null ? "" : toSell === 0 ? "Sold at the recorded high"
+    : `Sold ${ttDelta(toSell)} pts ${toSell < 0 ? "below" : "above"} high`;
+  return {
+    cell: `<span class="tt-range">${premium}</span><small class="${toBuy < 0 ? "tt-short" : ""}">${vsBuy}</small>${vsSell ? `<small>${vsSell}</small>` : ""}${peakTime ? `<small>High at ${ttIST(t.peak_t)} IST</small>` : ""}`,
+    detail: `<div><b>Observed premium</b>${premium}${peakTime}<br>${source}${!lo ? " · low unavailable" : ""}. The engine starts its peak at the rule entry.<p>${gap}${back}. Samples can miss ticks. A high does not guarantee a sale at that price.</p></div>
+      <div><b>Trade score · −100 to +100</b>${score}</div>`
+  };
+}
+
+// Insert a full-width detail row only on demand. Keep the keyboard target
+// in its original cell, and use the trade identity rather than its row index
+// to restore open details when a new sale arrives.
+function ttOpen(button, open) {
+  const row = button.closest("tr");
+  let extra = row.nextElementSibling;
+  if (!extra?.classList.contains("tt-extra")) {
+    if (!open) return;
+    extra = document.createElement("tr");
+    extra.className = "tt-extra";
+    const cell = extra.insertCell(), panel = button.nextElementSibling;
+    cell.colSpan = 7;
+    panel.hidden = false;
+    cell.appendChild(panel);
+    row.after(extra);
+  }
+  extra.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+}
+
+function ttPaint(body, html) {
+  if (!body._ttBound && body.addEventListener) {
+    body.addEventListener("click", e => {
+      const button = e.target.closest(".tt-toggle");
+      if (button) ttOpen(button, button.getAttribute("aria-expanded") !== "true");
+    });
+    body._ttBound = true;
+  }
+  const opened = new Set(Array.from(body.querySelectorAll?.('.tt-toggle[aria-expanded="true"]') || [], b => b.dataset.trade));
+  const focus = body.contains?.(document.activeElement) ? document.activeElement.dataset?.trade : null;
+  body.innerHTML = html;
+  if (opened.size || focus) for (const b of body.querySelectorAll(".tt-toggle")) {
+    if (opened.has(b.dataset.trade)) ttOpen(b, true);
+    if (b.dataset.trade === focus) b.focus({ preventScroll: true });
+  }
+}
+
+function ttReceipt(t, range, session, i, fallbackLot) {
+  const { time_in, time_out } = t, start = ttClock(time_in), end = ttClock(time_out);
+  const hold = dur(Number.isFinite(t.hold_s) ? t.hold_s :
+    start.length === 8 && end.length === 8 ? hm(end) - hm(start) : null);
+  const lots = Number.isSafeInteger(t.lots) && t.lots > 0 ? t.lots : null;
+  const units = t.qty ?? (lots && fallbackLot ? lots * fallbackLot : null);
+  const qty = Number.isSafeInteger(units) && units > 0 ? units : null;
+  const size = `${lots ?? "—"} lot${lots === 1 ? "" : "s"}, ${qty ?? "—"} units`;
+  const contract = `${ttPositive(t.strike) ? Math.round(t.strike) : "—"} ${sideWord(t.rr)}`;
+  const expiry = t.expiry || String(t.key || "").split("|")[2];
+  const exp = /^\d{4}-(0[1-9]|1[012])-(0[1-9]|[12]\d|3[01])$/.test(expiry || "") ? dmy(expiry) : "—";
+  const ta = acctOf(t), basis = soldLine(t).words.split(" · ").pop();
+  const buy = ta ? t.fill_entry : t.entry, sell = ta ? t.fill_exit : t.exit;
+  const paid = qty && ttPositive(buy) ? qty * buy : null, amount = ta ? ta.net : t.pnl_rs;
+  const result = t.adjustment || !Number.isFinite(amount) ? null : amount;
+  const netRet = paid && Number.isFinite(result) ? 100 * result / paid : null;
+  const ruleRet = Number.isFinite(t.ret_pct) ? t.ret_pct :
+    ttPositive(t.entry) && Number.isFinite(t.pnl_pts) ? 100 * t.pnl_pts / t.entry : null;
+  const charge = Number.isFinite(t.fees_rs) && t.fees_rs >= 0 ? t.fees_rs : null;
+  const gross = paid && ttPositive(sell) ? (sell - buy) * qty : null;
+  const prices = `${fmt(ttPositive(buy) ? buy : null)} → ${fmt(ttPositive(sell) ? sell : null)}`;
+  const move = ta ? `${t.adjustment ? "Adjustment" : "Net " + ttPct(netRet)} · fees ${inr(charge)}` : `Signal · ${ttPct(ruleRet)} before fees`;
+  const why = SOLD_WHY[code(t.reason)] || plainWhy(t.reason) || "—";
+  const desc = plainWhy(t.reason), scenario = ttScenario(t.conviction), path = ttPath(t, range, qty, buy, sell);
+  const outcome = ttOutcome(t, ta, gross, charge);
+  const key = JSON.stringify([session, t.key, t.src, t.strike, t.rr, t.t_in ?? start, t.t_out ?? end]);
+  const id = `tt-breakdown-${i}`;
+  const buyDelay = Number.isFinite(t.fill_delay_s) ? ` · delay ${fmt(t.fill_delay_s)} s` : "";
+  const slip = Number.isFinite(t.fill_slip) ? ` · signal fill vs trigger ${sgn(t.fill_slip)} pts` : "";
+  const rule = `signal ${fmt(t.entry)} → ${fmt(t.exit)} · signal price ${sinr(t.pnl_rs)} · ${sgn(t.pnl_pts)} pts · ${ttPct(ruleRet)} · before charges`;
+  const details = `<div class="tt-breakdown" id="${id}" hidden>
+    <div><b>${ta ? "Paper account" : "Signal prices"}</b>${size} · ${inr(paid)} ${ta ? "paid" : "deployed"} · ${prices}<br>
+      ${ta ? `Gross ${sinr2(gross)} · fees ${inr2(charge)} · net ${sinr2(amount)}<br>${acctTag(ta)}<br>${ta.why ? prEsc(ta.why) + "<br>" : ""}` : ""}
+      Capital after ${inr(nil(t.capital_after) ? null : Math.floor(t.capital_after + 0.4999))}${ta && !t.adjustment ? "<br>Net % uses premium paid before fees." : ""}</div>
+    <div><b>Rule prices · ${prEsc(t.src ? bookFull(t.src) : "source unknown")}</b>${rule}
+      ${ttFillComparison(t, qty, ta)}</div>
+    <div><b>What triggered the sale · IST</b>Buy ${ttIST(t.trigger_t)}${buyDelay}${slip}<br>Sell ${ttIST(t.exit_trigger_t)} · sold ${end}<br>
+      Entry bid / ask ${fmt(t.entry_bid)} / ${fmt(t.entry_ask)}<br>Spot at entry ${fmt(t.spot_in)} · best for this side ${fmt(t.best_spot)}<br>
+      ${prEsc(desc || "Exit reason unavailable")}${desc !== t.reason && t.reason ? "<br>" + prEsc(t.reason) : ""}</div>
+    ${path.detail}
+    <div><b>Entry scenario</b>${scenario.label ? prEsc(scenario.label) + "<br>" : ""}${prEsc(scenario.note)} The exit can differ. This does not estimate the chance of a profitable sale.</div>
+  </div>`;
+  return `<tr class="t r-${code(t.reason).replace(/[^A-Z-]/g, "")} ${result > 0 ? "win" : result < 0 ? "loss" : ""} ${String(t.rr || "").toLowerCase().replace(/[^a-z]/g, "")}">
+    <td class="when"><span class="tt-times">${start} → ${end}</span><small>Held ${hold}</small></td>
+    <td class="bk">${prEsc(bookFull(t.src))}<small class="tt-outcome">${prEsc(outcome)}</small>${scenario.label ? `<small>${prEsc(scenario.label)}</small>` : ""}</td>
+    <td class="ct">${prEsc(contract)}<small>Expires ${exp}</small><small>${size}</small></td>
+    <td class="tt-prices">${prices}<small class="tt-return">${move}</small><small>${ta ? "Account" : "Signal"} · ${inr(paid)} ${ta ? "paid" : "deployed"}</small></td>
+    <td class="tt-path">${path.cell}</td>
+    ${ta ? `<td class="r rs ${tone(ta.net)}"${Number.isFinite(ta.net) ? ` title="${sinr2(ta.net)} · ${prEsc(basis)}"` : ` title="${prEsc(basis)}"`}>${sinr(ta.net)}${basis === "full-size prices" ? "" : `<small>${prEsc(basis)}</small>`}</td>` : `<td class="r rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}<small>before charges</small></td>`}
+    <td class="why">${prEsc(why.charAt(0).toUpperCase() + why.slice(1))}
+      <button type="button" class="tt-toggle" aria-controls="${id}" aria-expanded="false" data-trade="${prEsc(key)}"
+        aria-label="Details for ${prEsc(contract)} bought at ${start}">Details</button>${details}</td></tr>`;
+}
+
+// The feed can contain just the latest 25 sales. Only total a full, priced
+// account day, and reconcile in paise before showing the extra breakdown.
+function ttDay(rows, b) {
+  const a = b.acct;
+  if (!rows.length || a?.reconciled !== true || a.unknown || a.adj_n || a.legacy_n || a.incomplete ||
+      rows.length !== b.trades || rows.length !== a.trades || ![a.net_rs, a.day_rs, a.fees_rs].every(Number.isFinite)) return "";
+  let won = 0, lost = 0, fees = 0, wins = 0, losses = 0, estimated = 0;
+  const paise = x => Math.round(x * 100);
+  for (const t of rows) {
+    const ac = acctOf(t);
+    if (!ac || ac.adj || ac.unpriced || t.unpriced || ac.legs.includes("unknown") || !Number.isFinite(ac.net) ||
+        !Number.isFinite(t.fees_rs) || t.fees_rs < 0 || !Number.isSafeInteger(t.qty) || t.qty < 1 ||
+        !ttPositive(t.fill_entry) || !ttPositive(t.fill_exit) ||
+        Math.abs((t.fill_exit - t.fill_entry) * t.qty - t.fees_rs - ac.net) > .011) return "";
+    if (ac.net > 0) { won += paise(ac.net); wins++; }
+    if (ac.net < 0) { lost += paise(ac.net); losses++; }
+    fees += paise(t.fees_rs);
+    if (ac.est) estimated++;
+  }
+  if (wins !== a.wins || losses !== a.losses || won + lost !== paise(a.net_rs) ||
+      won + lost !== paise(a.day_rs) || fees !== paise(a.fees_rs)) return "";
+  const note = estimated ? `${estimated} of ${rows.length} trade${rows.length === 1 ? "" : "s"} used a best-price estimate` : "Full quantity priced from the order book";
+  return `<div class="tt-summary">
+    <span>Won after fees <b class="${tone(won)}">${sinr2(won / 100)}</b></span>
+    <span>Lost after fees <b class="${tone(lost)}">${sinr2(lost / 100)}</b></span>
+    <span>Fees already deducted <b>${inr2(fees / 100)}</b></span>
+    <span>Average net per trade <b>${sinr2((won + lost) / (100 * rows.length))}</b></span>
+    <small>${note}</small>
+  </div>`;
+}
+
 function renderTrades(s) {
   const b = s.book || {};
-  const ts = b.trades ? `<span class="tsum">${b.trades} trades · ${b.wins} won · <span class="${tone(b.pnl_rs)}">${sinr(b.pnl_rs)}</span> · ${sgn(b.pnl_pts)} pts${b.trades > (s.trades || []).length ? ` · newest ${(s.trades || []).length} shown` : ""}</span>` : "";
+  // docs/184 (183 C-02): an account's summary counts wins and losses on its cash (net_rs) and checks the cash bridge;
+  // the rule-price total follows, labelled. Any other book keeps the summary it always had.
+  const ba = b.acct, weak = ba ? ((ba.legs || {}).touch || 0) + ((ba.legs || {}).ltp || 0) : 0;
+  const more = b.trades > (s.trades || []).length ? ` · newest ${(s.trades || []).length} shown` : "";
+  // in sight: the count and the money, and only what is wrong or odd; how it was priced is the tooltip
+  const n = `${b.trades} trade${b.trades === 1 ? "" : "s"}`;
+  // paper.py (docs/186 A10): a sold trade whose rule-price result is missing or not a number is left out of the won and the money by
+  // the rules' prices, and nothing said so (docs/194 rows 60/96). A book's line now says how many; an account's own sums (its cash)
+  // are counted apart and already say "unknown", so there the word goes to the rule-price figure in the tooltip.
+  const un = b.unreadable > 0 ? b.unreadable : 0;
+  const how = ba ? `${weak ? `${weak} leg${weak === 1 ? "" : "s"} at a best-price estimate. ` : ""}${ba.reconciled === true ? "Cash checked: opening cash and closes add up. " : ""}By the rules' prices, before charges: ${sinr(b.pnl_rs)}${un ? `, ${un} trade${un === 1 ? "" : "s"} not counted (no readable result)` : ""}.` : "";
+  const ts = !b.trades ? "" : ba ? `<span class="tsum" title="${prEsc(how)}">${n} · ${ba.wins} won · ${ba.losses} lost · <span class="${tone(ba.day_rs)}"${Number.isFinite(ba.day_rs) ? ` title="${sinr2(ba.day_rs)}"` : ""}>${sinr(ba.day_rs)}</span> after charges${ba.adj_n ? ` · ${ba.adj_n} adjustment` : ""}${ba.unknown ? ` · ${ba.unknown} unknown` : ""}${ba.reconciled === true ? "" : ba.reconciled === false ? ` · <span title="${inr2(ba.residual_rs)}">cash off ${Math.abs(ba.residual_rs) < 1 ? "by under ₹1" : inr(ba.residual_rs)}</span>` : " · cash not checked"}${more}</span>`
+    : `<span class="tsum">${n}${un ? ` · <span class="down" title="The result of a sold trade is missing or not a number: it is in the count of trades, not in the won or the money.">${un} not counted</span>` : ""} · ${b.wins} won · <span class="${tone(b.pnl_rs)}">${sinr(b.pnl_rs)}</span> · ${sgn(b.pnl_pts)} pts${more}</span>`;
   if ($("tstats").dataset.h !== ts) { $("tstats").innerHTML = ts; $("tstats").dataset.h = ts; }
-  const why = (r) => councilWhy(r) || ({ TRAIL: "Trailing stop", STOP: "Stop loss" }[r] || (r || "").replace(/^TRAIL \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Trailing stop · locked $1 % at $2").replace(/^STOP \(locked ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Stop · locked $1 % at $2").replace(/^LOCK \(([\d.]+) fell ([\d.]+) % from best ([\d.]+); armed ([+\d]+) % at (\d\d:\d\d):\d\d\)/, "Profit lock · $2 % off the best $3").replace(/^STOP \(futures: spot quote (\d+) s old\)/, "Stop on futures · index frozen $1 s").replace("THESIS-VOID (synchrony flipped)", "Heavyweights turned against it").replace(/TIME \((\d\d:\d\d) flatten\)/, "$1 close").replace("TIME (0DTE 15:00)", "Expiry-day 15:00 close").replace(/^BOOK at (\S+).*/, "Booked at level $1").replace(/^BOOK \(.*/, "Sellers refilled"));
-  const html = (s.trades || []).length ? s.trades.map(t => {
-    const rawHold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
-    const hold = Math.max(0, Number.isFinite(rawHold) ? rawHold : 0);
-    const qty = t.qty || t.lots * LOT, dep = t.entry * qty, ret = nil(t.ret_pct) ? t.pnl_pts / t.entry * 100 : t.ret_pct;
-    const cv = t.conviction || {};
-    const cvChip = cv.tier ? `<span class="chip-cv ${cv.badge_class || ''}" title="Class at entry: the odds of +20 % where a reach card exists, otherwise a heuristic score">${(cv.tier === 'SUPER-RUNNER' ? 'LEGACY HIGH SCORE' : cv.tier).replace('-', ' ')}</span>` : "";
-    return `<tr class="t r-${code(t.reason).replace(/[^A-Z-]/g, "")} ${t.pnl_rs > 0 ? "win" : t.pnl_rs < 0 ? "loss" : ""} ${(t.rr || "").toLowerCase()}">
-      <td>${t.time_in}<small>→ ${t.time_out}</small></td><td class="r">${dur(hold)}</td><td class="bk" title="${t.src || ""}">${typeof bookName === "function" && t.src ? bookName(t.src).replace(/ \(.*/, "") : (t.src || "—")}<small>${t.src || ""}</small></td><td class="ct">${t.strike} ${t.rr}${cvChip}</td>
-      <td class="r">${t.lots} lots<small>${qty} qty</small></td><td class="r">${inr(dep)}</td><td class="r">${fmt(t.entry)}<small>→ ${fmt(t.exit)}</small></td>
-      <td class="r rs ${tone(t.pnl_rs)}">${sinr(t.pnl_rs)}<small><span class="pts ${tone(t.pnl_pts)}">${sgn(t.pnl_pts)} pts</span> <span class="ret">· ${sgn(ret, 1)}%</span></small></td>
-      <td class="why" title="${(t.reason || "").replace(/"/g, "'")}">${why(t.reason)}</td><td class="r">${inr(nil(t.capital_after) ? t.capital_after : Math.floor(t.capital_after + 0.4999))}</td></tr>`; }).join("")
-    : `<tr><td colspan="10" class="empty">No trades yet today. Entries appear here the moment the triangle closes.</td></tr>`;
-  if (html !== tradesSig) { tradesSig = html; $("tt").querySelector("tbody").innerHTML = html; }
+  const rows = s.trades || [], session = [s.mode, (s.now || "").slice(0, 10), s.champion];
+  const lot = s.lot_size || (typeof LOT === "number" ? LOT : null);
+  const ranges = rows.map(t => {
+    try { return window.ApexLiveCard?.tradeRange?.(t) || null; }
+    catch { return null; } // A missing local observation must never hide the ledger.
+  });
+  // The stream repeats completed trades. Skip number formatting and DOM work
+  // until a field actually changes, including a correction to an older row.
+  const sig = JSON.stringify([session, lot, b.trades, ba, ranges, rows.map(({ conviction: c, ...row }) =>
+    [row, c?.tier, c?.chips, c?.chips_checked?.chips, c?.reach?.status, c?.reach?.p?.["20"], c?.reach?.minutes])]);
+  if (tradesSig === sig) return;
+  const table = $("tt"), head = table.tHead || table.querySelector("thead");
+  const net = rows.length && rows.every(t => t.true_fill === true);
+  if (table.dataset) table.dataset.net = String(Boolean(net));
+  if (head) head.hh = `<tr><th scope="col">Bought → sold · IST</th><th scope="col">Book &amp; outcome</th><th scope="col">Contract</th><th scope="col">Buy → sell</th><th scope="col">Observed premium</th><th scope="col" class="r">${net ? "Net result" : "Result"}</th><th scope="col">Exit &amp; details</th></tr>`;
+  const day = ttDay(rows, b);
+  if (day && table.createCaption) {
+    const caption = table.caption || table.createCaption();
+    caption.className = "tt-day";
+    caption.innerHTML = day;
+  } else if (table.caption?.className === "tt-day") table.deleteCaption();
+  const html = rows.length ? rows.map((t, i) => ttReceipt(t, ranges[i], session, i, lot)).join("")
+    : `<tr><td colspan="7" class="empty">${b.trades ? "Closed trades counted above. Details unavailable." : "No trades closed today. Each trade appears here as soon as it is sold."}</td></tr>`;
+  ttPaint(table.querySelector("tbody"), html);
+  tradesSig = sig;
 }
 
-function renderBooks(s) {
-  const vs = s.variants || [], mx = Math.max(1, ...vs.map(v => Math.abs(v.pnl_rs)));
+function renderBookRows(s) {
+  // The comparison rows depend only on these fields, including their order.
+  // Snapshot scalars so even in-place changes force a fresh scale and markup.
+  const host = $("books"), vs = s.variants || [], prev = host._bookRows;
+  // docs/184 (183 C-02): an account's bar is its cash change after charges (acct.day_rs); every other book's is pnl_rs
+  const rsOf = (v) => v.acct && Number.isFinite(v.acct.day_rs) ? v.acct.day_rs : v.pnl_rs;
+  const tagOf = (v) => !v.acct ? "" : Number.isFinite(v.acct.day_rs) ? " · after charges" : " · signal prices · cash unknown";
+  const lost = (v) => Number.isFinite(v.unreadable) && v.unreadable > 0 ? v.unreadable : 0;   // closed rows left out of the sum
+  const unk = (v) => !!v.acct && !Number.isFinite(v.acct.day_rs);   // docs/186 A7: cash unknown shows "—", no colour, no bar
+  const same = (old, v) => old.name === v.name && old.open === !!v.open &&
+    Number.isFinite(rsOf(v)) && Object.is(old.pnl, rsOf(v)) && old.tag === tagOf(v) && old.lost === lost(v);
+  if (prev && prev.champion === s.champion && prev.rows.length === vs.length && vs.every((v, i) => {
+    return same(prev.rows[i], v);
+  })) return;
+  const mx = Math.max(1, ...vs.map(v => unk(v) ? 0 : Math.abs(rsOf(v))));
   const CTRL = { futures_only: "control: futures only", random_entry: "control: random entry", premium_momentum: "control: premium momentum" };
-  const name = (n) => CTRL[n] ? CTRL[n] : n.startsWith("gate:") ? `champion + gate ${ADV[n.slice(5)] || n.slice(5)}` : n === "RAW" ? "No rules (RAW)" : n === "conductor" ? "Conductor (pool account)" : n === "straddle_spike" ? "straddle spike leg" : n === "spot_dual_lvl" ? "dual + range mode + level booking" : n === "spot_dual_rg" ? "dual + range mode" : n === "spot_orb45" ? "opening-range breakout, level booking" : n === "spot_ft_prem10" ? "first touch, ±10 % premium" : n === "spot_dual" ? "dual: retest on expiry day, pullback otherwise" : n === "spot_pb45" ? "pullback of a 45-min impulse" : n === "spot_dc12_t12" ? "spot breakout, retest entry" : n === "spot_dc12_t12_first" ? "spot breakout, first touch (old entry)" : n === "spot_dc12_t12_1130" ? "spot breakout, expiry entries to 11:30" : n === "fade_switch" ? "follow / fade switch" : n.startsWith("gap") ? n.replace(/^gap([\d.]+)_s([\d.]+)$/, (_, g, x) => `basket gap ${g}, ${Math.round(x * 100)}%`)
+  const name = (n) => CTRL[n] ? CTRL[n] : n.startsWith("gate:") ? `champion + gate ${ADV[n.slice(5)] || n.slice(5)}` : n === "RAW" ? "No rules" : n === "conductor" ? "Conductor (pool account)" : n === "straddle_spike" ? "straddle spike leg" : n === "spot_dual_lvl" ? "dual + range mode + level booking" : n === "spot_dual_rg" ? "dual + range mode" : n === "spot_orb45" ? "opening-range breakout, level booking" : n === "spot_ft_prem10" ? "first touch, ±10 % premium" : n === "spot_dual" ? "dual: retest on expiry day, pullback otherwise" : n === "spot_pb45" ? "pullback of a 45-min impulse" : n === "spot_dc12_t12" ? "spot breakout, retest entry" : n === "spot_dc12_t12_first" ? "spot breakout, first touch (old entry)" : n === "spot_dc12_t12_1130" ? "spot breakout, expiry entries to 11:30" : n === "fade_switch" ? "follow / fade switch" : n.startsWith("gap") ? n.replace(/^gap([\d.]+)_s([\d.]+)$/, (_, g, x) => `basket gap ${g}, ${Math.round(x * 100)}%`)
     : n.endsWith("_bookexit") ? "push 2.0, 50% + book exit" : n.replace(/^m([\d.]+)_s([\d.]+)$/, (_, m, x) => `push ${m}, ${Math.round(x * 100)}%`);
-  $("books").hh = vs.map(v => {
-    const wd = Math.abs(v.pnl_rs) / mx * 50;
-    return `<div class="book ${v.name === s.champion ? "champ" : ""} ${CTRL[v.name] || v.name.startsWith("gate:") ? "ctl" : ""}"><span class="n">${name(v.name)}${v.open ? " ●" : ""}</span>
-      <span class="track"><i style="left:${v.pnl_rs >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${v.pnl_rs >= 0 ? C.up : C.down}"></i></span>
-      <span class="v ${tone(v.pnl_rs)}">${inr(v.pnl_rs)}</span></div>`;
-  }).join("");
+  // One P&L often changes while the scale remains fixed. Keep just the last
+  // frame, and rebuild all widths together if its denominator changes.
+  const reuse = prev && prev.champion === s.champion && prev.mx === mx;
+  const rows = vs.map((v, i) => {
+    const old = reuse && prev.rows[i];
+    if (old && same(old, v)) return old;
+    const rs = rsOf(v), tag = tagOf(v), miss = lost(v);
+    const wd = Math.abs(rs) / mx * 50;
+    const html = `<div class="book ${v.name === s.champion ? "champ" : ""} ${CTRL[v.name] || v.name.startsWith("gate:") ? "ctl" : ""}"${tag ? ` title="Signal prices ${inr(v.pnl_rs)} before charges"` : ""}><span class="n">${typeof window !== "undefined" && window.ApexBooks?.table?.[v.name] ? window.ApexBooks.name(v.name) : name(v.name)}${v.open ? " ●" : ""}${tag}${miss && rs ? ` · ${miss} unreadable` : ""}</span>
+      <span class="track">${unk(v) ? "" : `<i style="left:${rs >= 0 ? 50 : 50 - wd}%;width:${wd}%;background:${rs >= 0 ? C.up : C.down}"></i>`}</span>
+      <span class="v ${unk(v) ? "" : tone(rs)}">${miss && (unk(v) || !rs) ? "unreadable" : unk(v) ? "—" : inr(rs)}</span></div>`;
+    return {name: v.name, open: !!v.open, pnl: rs, tag, lost: miss, html};
+  });
+  host.hh = rows.map(row => row.html).join("");
+  host._bookRows = {champion: s.champion, mx, rows};
+}
+function renderBooks(s) {
+  renderBookRows(s);
   const l = s.learning || {}, sb = l.scoreboard || {};
-  $("lstat").textContent = { COLLECTING: "collecting evidence", GO: "edge looks real", KILL: "lead book retired", "NO-EDGE": "no edge found" }[l.status] || "collecting evidence";
-  $("sprt").textContent = `Lead book since ${l.champion_since || "—"}: ${sb.n ?? "—"} trades, sum of returns ${sgn(sb.sum, 1)} %. Proven at ${sgn(sb.go_line, 1)} %, retired at ${sgn(sb.kill_line, 1)} %. Changes happen only after the close.`;
+  put($("lstat"), { COLLECTING: "collecting evidence", GO: "edge looks real", KILL: "lead book retired", "NO-EDGE": "no edge found" }[l.status] || "collecting evidence");
+  put($("sprt"), `Lead book since ${l.champion_since || "—"}: ${sb.n ?? "—"} trades, sum of returns ${sgn(sb.sum, 1)} %. Proven at ${sgn(sb.go_line, 1)} %, retired at ${sgn(sb.kill_line, 1)} %. Changes happen only after the close.`);
 }
 
 function renderTape(s) {
   const ev = s.events || [];
-  const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "RAW bought", "RAW-EXIT": "RAW sold", SYSTEM: "System", LEARN: "Learned", ARMED: "Armed",
-                  SPIKE: "Straddle spike", SHIFT: "ATM rolled", GAP: "Data gap", PREMIUM: "Premium growing" };
-  $("ev").hh = ev.map(e => `<li class="${prEsc(e.k)}"><span class="t">${prEsc(e.t)}</span><span class="k">${prEsc(names[e.k] || e.k)}</span><span>${prEsc(e.x)}</span></li>`).join("");
+  const names = { ENTRY: "Bought", EXIT: "Sold", "RAW-ENTRY": "No rules buy", "RAW-EXIT": "No rules sell", SYSTEM: "System", DATA: "Prices", LEARN: "Learned", ARMED: "Armed",
+                  SPIKE: "Straddle spike", SHIFT: "ATM rolled", GAP: "Data gap", PREMIUM: "Holding up" };      // K5-17: "Premium growing" was cut off; "Holding up" is the name of its tile
+  const said = (x) => { const t = window.ApexBooks ? window.ApexBooks.text(x) : x; return typeof t === "string" ? t.replace(/\bRAW\b/g,"No rules").replace(/\b(CE|PE)\b/g, sideWord).replace(/rule price/gi, "signal price").replace(/account paid/gi, "paper purchase").replace(/top quote/gi, "best price") : t; };      // K5-15: CALL and PUT, not CE and PE
+  $("ev").hh = ev.map(e => `<li class="${prEsc(e.k)}"><span class="t">${prEsc(e.t)}</span><span class="k">${prEsc(names[e.k] || e.k)}</span><span title="${prEsc(said(e.x))}">${prEsc(wholeRs(said(e.x)))}</span></li>`).join("");
 }
 
 // 16 Dec (owner: "I don't see any leader getting fired"): the signals the account REFUSED today, newest first: time,
 // book, side and strike, and the reason in a few words. A refused signal makes no sound and no banner, so without
 // this a day of refusals looked like a day of no signals.
 const REF_BOOK = { ts_c20_9y: "Leader", spot_orb45: "Opening range", apex_edge: "Pullback", noise_brk: "Breakout", spot_pb45: "Filler" };
+// The position snapshot owns this comparison. A missing score module or
+// a stale ancillary JSON file cannot create, suppress or reverse a peer vote.
+window.ApexPeers = (() => {
+  const target=document.getElementById('peerBooks');
+  const name=k=>Object.hasOwn(REF_BOOK,k)?REF_BOOK[k]:k;
+  const esc=prEsc;
+  let shown=null, verified='', normalized='';
+  const identity=s=>JSON.stringify([s.published_s,s.pos?.key,s.pos?.src,s.pos?.source_instance,
+    s.pos?.t_in,s.pos?.trigger_t,s.pos?.rr,s.pos?.strike]);
+  function render(html,status,s) {
+    if(!target)return;
+    target.hidden=!html;
+    if(target._html!==html){
+      target.innerHTML=html;target._html=html;
+      normalized=target.innerHTML;
+    }
+    target.dataset.state=status;
+    shown=status==='complete'?s:null;
+    verified=shown?identity(s):'';
+  }
+  function matches(s){
+    if(!shown || shown!==s || verified!==identity(s))return false;
+    if(target.hidden || target.dataset.state!=='complete' || target.innerHTML!==normalized){
+      target._html=null;shown=null;return false;
+    }
+    return true;
+  }
+  // docs/194 rows 35, 105, 177: the strip keeps its place. With nothing to compare it says so in one line; it used to empty and vanish
+  // with every sale, pause and flat stretch. Row 62: an unavailable comparison says why (insight-model.js peerView carries the reason).
+  function unavailable(why){ render('<span>Live books · '+(why?'unavailable: '+esc(why):'Current positions unavailable')+'</span>','unavailable'); }
+  function hide(s){
+    const cur=s||(typeof S!=='undefined'?S:null);
+    render('<span>Live books · '+(!cur?'waiting for data':!cur.pos?'no trade on':'not compared now')+'</span>','inactive');
+  }
+  function pause(s){                                  // frozen picture for the same fill only; `shown` is dropped so it can never pass as verified
+    if(target&&!target.hidden&&target._html&&target.dataset.state!=='inactive'&&target._fill&&target._fill===fillOf(s)){target.dataset.state='paused';shown=null;verified='';}
+    else hide(s);
+  }
+  const fillOf=s=>s?.pos?JSON.stringify([s.pos.key,s.pos.t_in,s.pos.src,s.pos.source_instance]):'';
+  // Older publishers declare membership separately, even without a position.
+  // Only a complete, distinct Summit list can supply a legacy denominator.
+  function roster(s){
+    const c=s?.conductor;
+    if(s?.champion!=='conductor'||!['summit','pair'].includes(c?.policy)||!Array.isArray(c.members))return null;
+    const names=c.members.map(m=>m?.book);
+    return names.length===(c.policy==='pair'?2:Object.keys(REF_BOOK).length) && new Set(names).size===names.length &&
+      names.every(b=>typeof b==='string' && Object.hasOwn(REF_BOOK,b))?names:null;
+  }
+  function flatStatus(s){
+    if(s?.pos||s?.champion!=='conductor')return null;
+    const members=roster(s), waiting=s.pos_pending||s.conductor?.owner;
+    return {status:(waiting?'Entry pending':'Flat')+(members?' · '+members.length+' books listed':' · roster unverified'),
+      detail:(members?members.map(name).join(' / '):'Member list unavailable')+' · peer votes require a filled trade'};
+  }
+  function show(s) {
+    // One classifier for both LIVE surfaces. Failure of the calculator
+    // itself does not affect this pure, independently callable view.
+    const v=window.ApexEvidence?.peerView?.(s);
+    if(!v)return s?.pos && s.champion==='conductor'?unavailable():hide(s);
+    if(v.state==='inactive')return hide(s);
+    if(v.state==='unavailable')return unavailable(v.why);
+    const p=s.pos, a=s.conductor.alignment, {declared,known,expected}=v;
+    const groups={for:[],against:[],neutral:[],unavailable:[]};
+    const legName=rr=>rr==='CE'?'CALL':rr==='PE'?'PUT':rr;
+    for(const r of v.rows){
+      const note=r.state==='unavailable'?'':r.state==='neutral'?r.pending?' · pending':'':' · '+r.strike+' '+legName(r.rr);
+      // docs/186 C8: the tooltip names the instance the book actually reported, when the classifier carries it
+      const alias=typeof r.instance==='string' && r.instance?r.instance:r.book==='apex_edge' && s.conductor.features?.includes('clock')?'edge_clock':r.book;
+      groups[r.state].push('<span title="'+esc(alias)+'">'+esc(name(r.book))+esc(note)+'</span>');
+    }
+    const group=(key,label,t)=>'<div><small class="ins-'+t+'">'+label+' · '+groups[key].length+'</small><div>'+
+      (groups[key].join('<i> / </i>')||'—')+'</div></div>';
+    render('<div class="ins-source"><small>Live books · '+known+' of '+expected+' other '+(expected===1?'book':'books')+' read'+
+      (declared?'':' · list not confirmed')+'</small><strong title="'+esc(a.source_instance)+'">Source · '+
+      esc(name(p.src))+' '+p.strike+' '+esc(legName(p.rr))+'</strong></div>'+
+      group('for','In favour','plus')+group('against','Against','minus')+group('neutral','Neutral','quiet')+
+      (groups.unavailable.length?group('unavailable','Unavailable','quiet'):''),
+      v.state,s);
+  }
+  return {hide,pause,flatStatus,matches,show(s){try{show(s);if(target)target._fill=fillOf(s);}catch{unavailable();}}};
+})();
 function refWhy(w) {
   w = String(w || "").replace(/^summit:\s*/, "").replace(/^regime:\s*/, "").replace(/^account rule:\s*/, "");
   const m = /^quant veto \((.*)\)$/.exec(w); if (m) w = m[1];
   w = w.replace(/\((via|of) ([a-z0-9_]+)\)/, (x, a, b) => `(${a === "via" ? "the " : "of the "}${REF_BOOK[b] || b} book)`);   // 17 Dec: a signal that came while the account was in a trade
   return w.charAt(0).toUpperCase() + w.slice(1);
 }
-const accountINR = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:2, minimumFractionDigits:2});
+const accountINR = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0});
+const accountExact = new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR"});      // the tooltip
 function summitLabel(cd) {
-  if(cd.fault) return "Fallback conductor · Summit unavailable";
+  if(cd.fault) return "Fallback conductor · chosen account unavailable";
+  if(cd.policy==="pair") return "Pair · Pullback first, Opening range second";
   if(!Array.isArray(cd.features)) return "Conductor · policy unavailable";
   const features = [["entry","Advanced Entry"],["clock","Clock"],["plan","Exits"],["pressure","Pressure"]];
   return features.filter(([key])=>cd.features.includes(key)).map(([,name])=>name).join(" + ") ||
     (cd.policy==="summit" ? "Original Summit" : "Conductor");
 }
 function renderSummitLive(host, cd) {
-  const labels = {conductor:summitLabel(cd), trial_summit:"Original Summit",
+  // 23 Dec: the engine names each account row itself (`label`). An older engine sends none: the old four names stand.
+  // Any number of rows draws; the live account is always first.
+  const old = cd.policy === "pair" ? {conductor:summitLabel(cd)} : {conductor:summitLabel(cd), trial_summit:"Original Summit",
     trial_plan_pressure:"Exits + Pressure", trial_entry:"Advanced Entry"};
-  const sig = JSON.stringify([labels.conductor,cd.parallel,cd.inputs]);
+  const named = cd.parallel.filter(r=>r && typeof r.book==="string" && r.book && typeof r.label==="string" && r.label.trim());
+  // 25 Dec: the shared table names an account ("Yesterday's account" was true for one day only)
+  const own = (k, label) => cd.policy === "pair" && typeof window !== "undefined" && window.ApexBooks?.table?.[k] ? window.ApexBooks.name(k) : label;
+  const labels = !named.length ? old : Object.fromEntries(["conductor",...cd.parallel.map(r=>r?.book)]
+    .filter((k,i,a)=>typeof k==="string" && k && a.indexOf(k)===i).slice(0,8)
+    .map(k=>[k,own(k,(named.find(r=>r.book===k)?.label.trim().slice(0,80)) || old[k] || k)]));
+  const total = Object.keys(labels).length;
+  const sig = JSON.stringify([labels,cd.parallel,cd.inputs]);
   if (host._sig === sig) return;
   host._sig = sig;
+  let count=0;
+  let trueFills = false, weakLegs = 0, unknownBasis = false;
+  const more = (html) => html ? `<details class="summitMore"><summary>How it was priced</summary>${html}</details>` : "";
   const cards = Object.entries(labels).map(([key, label]) => {
-    const row = cd.parallel.find(r => r.book === key);
+    const matches = cd.parallel.filter(r=>r?.book===key);
+    const candidate=matches.length===1?matches[0]:null;
+    // A partial active row is never evidence of a flat account.
+    const complete=candidate?.active===true && typeof candidate.holding==='boolean' &&
+      typeof candidate.pending==='boolean' && !(candidate.holding && candidate.pending) &&
+      Number.isSafeInteger(candidate.trades) && candidate.trades>=0 && Number.isFinite(candidate.gross);
+    const unavailable=candidate?.unavailable || candidate?.error || (matches.length>1?'Duplicate account':
+      candidate?.active&&!complete?'Incomplete account update':null);
+    const row=complete&&!unavailable?candidate:null;
+    if(row)count++;
     const state = !row?.active ? "Unavailable" : row.holding ? "Holding" : row.pending ? "Pending" : "Flat";
-    const depth = row?.active && row.trades && Number.isInteger(row.depth_priced) ?
+    // From the true-fill day the headline already is the order-book money after charges: no second and third estimate of it.
+    const depth = row?.active && !row.true_fills && row.trades && Number.isInteger(row.depth_priced) ?
       (Number.isFinite(row.depth_net) ? "Depth net est. " + accountINR.format(row.depth_net) :
         "Depth net unavailable · " + row.depth_priced + "/" + row.trades + " priced") : "";
-    const carried = row?.active && row.trades && Object.hasOwn(row, "funded_net") ?
+    const carried = row?.active && !row.true_fills && row.trades && Object.hasOwn(row, "funded_net") ?
       (Number.isFinite(row.funded_net) ? "All-in net est. " + accountINR.format(row.funded_net) :
         "All-in net unavailable") : "";
     const ledgerNote = row?.funded_missing ? "Missing " + prEsc(row.funded_missing) :
       (row?.holding && Number.isFinite(row.funded_qty) ? "Est. " + row.funded_qty + " units open" : "");
+    const a = row?.accounting;
+    const priced = a && Number.isFinite(a.depth_subtotal) && a.depth_count<row.trades ?
+      " · priced subset "+accountINR.format(a.depth_subtotal) : "";
+    const cash = a && Number.isFinite(a.paper_net) ? '<small title="Recorded paper quantities and prices less modelled charges. No adjustment for market impact.">Paper less fees '+accountINR.format(a.paper_net)+'</small>' : "";
     const money = row?.active && Number.isFinite(row.gross) ?
-      accountINR.format(row.gross) : "—";
+      accountINR.format(Math.round(row.gross) ? row.gross : 0) : "—";
+    // 23 Dec: from this day the headline is after charges at order-book prices; say how each leg was priced
+    const f = row?.fills;
+    if (row?.true_fills) trueFills = true;
+    if (f) weakLegs += (f.touch || 0) + (f.ltp || 0);
+    // docs/184 (183 C-02): the account's own wins and losses, the rule-price total beside its cash, and the cash bridge
+    const ac = row?.acct;
+    const uncertain = row?.active && (row.basis === "net_unverified" || ac?.incomplete > 0);
+    if (uncertain) unknownBasis = true;
+    const record = ac ? ` · ${ac.losses} lost · ${ac.wins} won` : "";       // losers first (owner's rule for every count)
+    const bridge = ac ? `<small title="Opening cash + closes after charges + recovery adjustments = closing cash. Signal prices are the source book's prices before charges; the trading rules read those.">Signal prices ${Number.isFinite(ac.ref_rs) ? accountINR.format(ac.ref_rs) : "—"} before charges · ${ac.reconciled === true ? "cash reconciles" : ac.reconciled === false ? "cash off by " + accountINR.format(ac.residual_rs) : "cash check unknown"}${ac.adj_n ? " · " + ac.adj_n + " adjustment" : ""}</small>` : "";
+    const differences = [];
+    if (Number.isSafeInteger(ac?.rule_gain_cash_loss) && ac.rule_gain_cash_loss>0)
+      differences.push(ac.rule_gain_cash_loss+" rule gain → cash loss");
+    if (Number.isSafeInteger(ac?.rule_loss_cash_gain) && ac.rule_loss_cash_gain>0)
+      differences.push(ac.rule_loss_cash_gain+" rule loss → cash gain");
+    const divergence = differences.length ? '<small title="Trading rules read the rule result. Cash includes the account’s fills and charges.">'+differences.join(" · ")+'</small>' : "";
+    const openLeg = uncertain ? '<small class="down">Fill evidence incomplete · pricing unverified</small>' :
+      row?.holding && row.open_fill_in && row.open_fill_in !== "sweep" ?
+      `<small class="down">Open position bought at ${row.open_fill_in === "touch" ? "the best offer" : "no quote (signal price)"} · estimated</small>` : "";
+    const legs = f ? `<small class="${f.ltp ? "down" : ""}" title="How each buy and each sell of the closed trades was priced. Order book: the whole quantity through the visible levels. Best price: best ask or bid only; the full order may cost a little more. Unpriced: no fresh quote, the source book's print was used.">Legs · ${f.sweep} order book · ${f.touch} best price · ${f.ltp} unpriced</small>` : "";
     return `<div class="summitAccount${key === "conductor" ? " summitPrimary" : ""}">
-      <b>${label}</b>
-      <div><span data-state="${state}" title="${ledgerNote}">${state}</span>${row?.active ? ` · ${Number(row.trades)} closed` : ""}
-      <strong class="${row?.active ? tone(row.gross) : ""}">${money}</strong></div>${row?.fault_at ? `<small class="down">Account error this session · check log</small>` : ""}${carried ? `<small title="Closed trades only. Same signal times. Visible asks and bids, maximum affordable lots, estimated fees carried forward. A missing leg breaks coverage.">${[carried,ledgerNote].filter(Boolean).join(" · ")}</small>` : ""}${depth ? `<small title="Same paper quantity at visible depth, less estimated charges. No resizing or capital adjustment.">${depth}</small>` : ""}</div>`;
+      <b>${prEsc(label)}</b>
+      <div><span data-state="${state}" title="${ledgerNote}">${state}</span>${row?.active ? ` · ${Number(row.trades)} closed${record}` : ""}
+      <strong class="${row?.active ? tone(row.gross) : ""}"${row?.active && Number.isFinite(row.gross) ? ` title="${accountExact.format(row.gross)}"` : ""}>${money}${ac?.estimated === true ? " · est." : ""}</strong></div>${openLeg}${unavailable ? '<small class="down">'+prEsc(unavailable)+'</small>' : row?.fault_at ? `<small class="down">Account error this session · check log</small>` : ""}${more(legs+bridge+divergence+(row?.true_fills ? "" : cash)+(carried ? `<small title="Closed trades only. Same signal times. Visible asks and bids, maximum affordable lots, estimated fees carried forward. A missing leg breaks coverage.">${[carried,ledgerNote].filter(Boolean).join(" · ")}</small>` : "")+(depth ? `<small title="Same paper quantity at visible depth, less estimated charges. No resizing or capital adjustment.">${depth}${priced}</small>` : ""))}</div>`;
   });
-  const count = cd.parallel.filter(r => r.active).length;
   const x = cd.inputs, n = x?.peers?.length || 0;
   const history = x && x.history_s < x.required_s ?
     ` · building history ${Math.floor(x.history_s / 60)}/${x.required_s / 60} min` : "";
-  const status = !x ? "" : x.paused ? "Feed paused" : !x.tape ? "Entry history unavailable" :
-    `Peer data ${n}/3${n < 2 ? " · entry check needs 2" : ""}${history}${x.turn_busy ? " · Pressure source occupied" + (Number.isFinite(x.turn_held_s) ? " " + Math.floor(x.turn_held_s/60) + "m" : "") : ""}`;
-  host.hh = `<div class="summitLabel"><b>Paper accounts · ${count}/4 loaded</b>
-    <span class="summitHealth${x && (x.paused || !x.tape || n<2 || history || x.turn_busy) ? " limited" : ""}" title="${prEsc(x?.peers?.join(", ") || "Waiting for one minute of fresh prices")}. Advanced Entry needs six complete three-minute paths and a one-minute gap. Incomplete data leaves Summit rules in effect. The Pressure source cannot signal again while it holds a position.">${status}</span>
-    <span>All-in · gross P&amp;L on closed trades</span></div>
-    <div class="summitGrid">${cards.join("")}</div>`;
+  // The pair reads no index data and checks no entry: those readings belong to the old account.
+  const pair = cd.policy === "pair";
+  const status = !x ? "" : pair ? (x.paused ? "Data gap · no new entries" : "Takes every signal of its two books") : x.paused ? "Conductor inputs paused" : !x.tape ? "Entry history unavailable" :
+    `Index data ${n}/3${n < 2 ? " · entry check needs 2" : ""}${history}${x.turn_busy ? " · Pressure source occupied" + (Number.isFinite(x.turn_held_s) ? " " + Math.floor(x.turn_held_s/60) + "m" : "") : ""}`;
+  const counts=x?.activity;
+  const activity=counts ? ` · Since start · Entry ${counts.entry_eligible||0} eligible / ${counts.entry_declined||0} declined · ${counts.entry_eligible_fallback||0} eligible fallback · Plan ${counts.plan_owned||0} assigned · Pressure ${counts.opposing_turn||0} signals / ${counts.pressure_filled||0} fills` : "";
+  host.hh = `<div class="summitLabel"><b>Paper accounts · ${count}/${total} loaded</b>
+    <span class="summitHealth${x && (x.paused || !pair && (!x.tape || n<2 || history || x.turn_busy)) ? " limited" : ""}" title="${pair ? "While it holds nothing, the live account takes the first signal of Pullback or Opening range. It sells when that book sells." : `${prEsc(x?.peers?.join(", ") || "Waiting for one minute of fresh prices")}. Advanced Entry needs six complete three-minute paths and a one-minute gap. Incomplete data leaves Summit rules in effect. The Pressure source cannot signal again while it holds a position.${prEsc(activity)}`}">${status}</span>
+    <span>${trueFills ? (unknownBasis ? "All-in · closed cash change · pricing incomplete on flagged accounts" : weakLegs ? `All-in · P&amp;L after charges, closed trades · ${weakLegs} leg${weakLegs === 1 ? "" : "s"} not through the order book (see each card)` : "All-in · P&amp;L after charges at order-book prices, closed trades") : "All-in · gross P&amp;L on closed trades"}</span></div>
+    <div class="summitGrid" data-n="${total}">${cards.join("")}</div>`;
 }
 
 function renderRefused(cd) {
@@ -1995,11 +3025,240 @@ function renderRefused(cd) {
   el._sig = sig;
   el.innerHTML = `<b class="ref-n">${n}</b><span class="ref-h">signal${n === 1 ? "" : "s"} not taken today</span><ul>` +
     rows.slice().reverse().map(r => `<li><span class="ref-t">${esc((r.time || "").slice(0, 5))}</span>` +
-      `<span class="ref-b">${esc(REF_BOOK[r.book] || r.book)}</span>` +
+      `<span class="ref-b">${esc(bookFull(r.book))}</span>` +
       `<span class="ref-s ${r.side === "CE" ? "ce" : "pe"}">${r.side === "CE" ? "CALL" : r.side === "PE" ? "PUT" : ""} ${esc(r.strike || "")}</span>` +
       `<span class="ref-w">${esc(refWhy(r.why))}</span></li>`).join("") + `</ul>`;
   el.hidden = false;
 }
+
+// ── 25 Dec (docs/194): the one view of the account's trade. ApexTrade.view() returns a frozen object, and `document`
+// gets the event "apex:trade" after every change. live-card.js draws it. Display only: every level below is the rule's
+// own published level, read and never decided here. Shape: research/ui30/build/trade_example.json.
+const PAIR_BOOKS = ["apex_edge", "spot_orb45"];             // the two books the live account follows, in their order
+const PAIR_BUYS_UNTIL = "14:45";                            // both books' pb_entry_end; a published `buys_until` wins
+const bookFull = (c) => (typeof window !== "undefined" && window.ApexBooks ? window.ApexBooks.name(c) : null) || REF_BOOK[c] || c || "book not recorded";
+const bookShort = (c) => REF_BOOK[c] || (typeof window !== "undefined" && window.ApexBooks ? window.ApexBooks.short(c) : null) || c || "book not recorded";
+const sideWord = (rr) => rr === "CE" ? "CALL" : rr === "PE" ? "PUT" : rr || "";
+const buysUntil = (s) => { const c = s?.conductor || {}, t = c.buys_until || s?.voice?.buys_until;
+  return /^\d\d:\d\d$/.test(t || "") ? t : s?.champion === "conductor" && c.policy === "pair" ? PAIR_BUYS_UNTIL : null; };
+
+// Every price at which the trade can be sold, on the option's own price: the option stop, the locked floor, and the
+// Nifty stop turned into an option price with the option's delta (est = that conversion, marked "about" on the page).
+// The nearest one leads. `frac` = share of its starting distance that is left; `near` is judged on it.
+function tradeLevels(p, now, spot, best) {
+  const e = p?.entry, L = [], fin = Number.isFinite;
+  const out = { stop: null, stopKind: null, stopEst: false, floor: null, floorArms: null, target: null, targetNifty: null, stopNifty: null, niftyToStop: null, niftyToTarget: null, stopFrac: null, targetFrac: null, all: L };
+  if (!(e > 0)) return out;
+  const r = p.rules?.book === "council" ? p.rules : null, dir = p.dir || (p.rr === "PE" ? -1 : 1), px = fin(now) ? now : null;
+  const add = (kind, at, span, est) => { if (fin(at)) L.push({ kind, at, span, est: !!est, left: px === null ? null : px - at, frac: px === null || !(span > 0) ? null : (px - at) / span }); };
+  const loss = r ? r.sl_pct : fin(p.premium_stop_pct) ? Math.abs(p.premium_stop_pct) : p.hard_stop_pct;
+  if (fin(r?.sl_px) || loss > 0) { const at = fin(r?.sl_px) ? r.sl_px : e * (1 - loss / 100); add("option", at, e - at); }
+  const fl = r ? r.floor_px : p.lock_armed ? p.lock_floor : null;
+  if (fin(fl)) { out.floor = fl; add("floor", fl, Math.max(fin(best) ? best : 0, fin(p.best_prem) ? p.best_prem : 0, e) - fl); }
+  else if (!r && p.lock_pct > 0) out.floorArms = e * (1 + p.lock_pct / 100);
+  const onNifty = p.on_spot && !(p.premium_target_pct > 0) && !p.fill, delta = Math.abs(p.g?.delta ?? NaN);
+  if (onNifty && fin(p.stop_spot) && fin(spot)) {
+    out.stopNifty = p.stop_spot; out.niftyToStop = (spot - p.stop_spot) * dir;
+    const span = fixedStop(p) ? (p.spot_in - p.stop_spot) * dir : p.d_star;
+    if (px !== null && delta > 0) add("nifty", px - out.niftyToStop * delta, span * delta, true);
+  }
+  if (p.premium_target_pct > 0) { out.target = e * (1 + p.premium_target_pct / 100); if (px !== null) out.targetFrac = (out.target - px) / (out.target - e); }
+  else if (onNifty && fin(p.target_spot)) {
+    out.targetNifty = p.target_spot;
+    if (fin(spot)) { out.niftyToTarget = (p.target_spot - spot) * dir; const span = (p.target_spot - p.spot_in) * dir; if (span > 0) out.targetFrac = out.niftyToTarget / span; }
+  }
+  L.sort((a, b) => b.at - a.at);                            // the highest sale price is met first
+  if (L.length) { out.stop = L[0].at; out.stopKind = L[0].kind; out.stopEst = L[0].est; }
+  const fr = L.map(x => x.frac).filter(fin);
+  if (fr.length) out.stopFrac = Math.min(...fr);
+  return out;
+}
+// "near" comes on with a quarter of the distance left and goes off at 35 % held for a second, so it cannot blink
+function nearHold(mem, frac, nowMs) {
+  if (Number.isFinite(frac) && frac <= .25) { mem.since = mem.since || nowMs; mem.off = 0; }
+  else if (!Number.isFinite(frac) || frac >= .35) { mem.off = mem.off || nowMs; if (nowMs - mem.off >= 1000) mem.since = 0; }
+  else mem.off = 0;
+  return !!mem.since;
+}
+
+const SOLD_WHY = { TARGET: "target reached", LOCK: "profit lock", STOP: "stop", TIME: "time limit", "HOLD-LIMIT": "time limit", BOOK: "level reached", TRAIL: "trailing stop", FWD_TRAIL: "trailing stop", FLOOR: "profit floor" };
+// doc 194 section 6: the sold line. `text` has at most twelve words; the book's complete name stands beside it.
+function soldLine(t) {
+  const a = acctOf(t), rs = a ? a.net : t.pnl_rs, hold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
+  const basis = !a ? "before charges" : a.adj ? "recovery adjustment" : a.unpriced ? "unpriced" : a.legs.includes("unknown") ? "basis unknown" : a.est ? "best-price estimate" : "full-size prices";
+  const words = `${Math.round(t.strike)} ${sideWord(t.rr)} · ${SOLD_WHY[code(t.reason)] || "exit rule"} · ${Math.max(0, Math.round(hold / 60))} min · ${basis}`;
+  return { rs, words, text: `SOLD ${sinr(rs)} · ${words}` };
+}
+
+// doc 195: THE DAY's own giveback, from its highest closed total to its total now. Closed trades only: the open one is not in it.
+// Nothing until a sale has stood above zero, and nothing when the rows do not add up to the day's own figure.
+function dayBest(rows, total) {
+  let sum = 0, top = 0, at = null;
+  for (const t of (rows || []).slice().reverse()) {          // sent newest first
+    const x = t.true_fill ? t.net_rs : t.pnl_rs;
+    if (!Number.isFinite(x)) return {};
+    sum += x; if (sum > top) { top = sum; at = t.time_out || null; }
+  }
+  return top > 0 && Number.isFinite(total) && Math.abs(sum - total) < 1 ? { dayBestRs: top, dayBestAt: at, dayBackRs: Math.max(0, top - sum) } : {};
+}
+
+window.ApexTrade = (() => {
+  const mem = { fill: "", leg: "", stop: {}, target: {}, best: null, now: null, at: 0, held: false, soldAt: 0 };
+  let cur = null, sent = "";
+  const SOLD_MS = 60000;
+  // Display-only extrema for this exact purchase. Keep a brief high or low
+  // even between screen repaints. Never use a cached
+  // pre-entry last price or the account's estimated ask as a trade print.
+  function markPremium(px) {
+    if (!Number.isFinite(px) || px <= 0) return;
+    if (mem.high == null || px > mem.high) mem.high = px;
+    if (mem.low == null || px < mem.low) mem.low = px;
+  }
+  function observe(p, px, at) {
+    if (!mem.held || mem.current !== p || p.mark_stale || p.stale || p.unresolved ||
+        p.adjustment || !validPrice(px) || isStale() || S?.blackout?.on && !S.blackout.exits_ok) return false;
+    // A registry fetch can finish after the purchase and deliver earlier rows.
+    if (Number.isFinite(at) && S?.mode === "live" && Number.isFinite(p.t_in) &&
+        Number.isFinite(S.published_s) && at < live.sourceSeen - (S.published_s - p.t_in) * 1000) return false;
+    markPremium(px);
+    mem.best = Math.max(mem.best ?? 0, px);
+    return true;
+  }
+  function waits(s) {
+    const rows = Array.isArray(s?.voice?.books) ? s.voice.books : [];
+    if (s?.conductor?.policy !== "pair") return [];
+    return PAIR_BOOKS.map((src) => {
+      // The engine names the nearest side not yet bought today on the book's own row (points only where they lead to a
+      // signal); `used` is the side already bought today, or true when every side it lists is.
+      const b = rows.find((x) => x?.book === src) || {}, all = (Array.isArray(s.voice?.waits) ? s.voice.waits : []).filter((x) => x?.src === src);
+      return Object.freeze({ src, name: bookFull(src), short: bookShort(src), side: b.side || null, points: Number.isFinite(b.points) ? b.points : null,
+        used: all.length && all.every((x) => x.used === true) ? true : b.used ?? null,
+        state: b.state || null, text: String(b.text || "").replace(/^(Pullback|Opening range): /, "") || null });
+    });
+  }
+  function skipped(s) {
+    return (s?.conductor?.refused || []).slice().reverse().map((r) => Object.freeze({ at: (r.time || "").slice(0, 5), src: r.book, name: bookFull(r.book), side: r.side || null, strike: r.strike ?? null, why: refWhy(r.why) }));
+  }
+  // K2-22: the engine's reasons for a pause, in words for the card. "Not buying now · feed stale: futures quote 346 s old" stood there
+  // from 09:15:00 to 09:15:20 on 10 of 13 days.
+  const whyPaused = (w) => !w ? "data gap" : /^feed stale: futures quote/.test(w) ? "waiting for fresh futures prices" : /^feed /.test(w) ? "prices are stopped or just back" :
+    /^engine paused/.test(w) ? "the engine stood still for a moment" : /^implausible/.test(w) ? "a price that cannot be right" : w;
+  function compute(s, tick) {
+    const nowMs = Date.now(), v = { status: "flat", src: null, name: null, strike: null, side: null, expiry: null, lots: null, units: null, paid: null, entry: null, now: null, netRs: null, netPct: null,
+      bestRs: null, best: null, stop: null, stopKind: null, stopEst: false, stopNifty: null, niftyToStop: null, target: null, targetNifty: null, niftyToTarget: null, floor: null, floorArms: null, near: null,
+      heldS: null, leavesInS: null, leavesAt: null, fill: null, at: null, ageMs: null, state: "waiting", why: "", key: null, waits: [], skipped: [], skippedN: 0, buysUntil: null, buysOpen: null, receipt: null, today: { rs: null, won: null, lost: null },
+      tradeBackRs: null, dayBestRs: null, dayBestAt: null, dayBackRs: null };      // two different facts: this trade's giveback, the day's
+    if (!s) return v;
+    const p = s.pos, frozen = isStale(), bo = s.blackout || {}, seen = Number.isFinite(live.sourceSeen) ? live.sourceSeen : live.at;
+    v.waits = waits(s); v.skipped = skipped(s); v.skippedN = s.conductor?.refused_n || v.skipped.length;
+    v.buysUntil = buysUntil(s);
+    const clock = clockSecs(s.now), from = hms((s.entry_window || ENTRY_WINDOW).split("-")[0]);
+    v.buysOpen = v.buysUntil ? clock >= from && clock < hms(v.buysUntil) && !bo.on && !frozen : null;
+    v.buysFrom = v.buysUntil && clock < from ? (s.entry_window || ENTRY_WINDOW).split("-")[0] : null;
+    const b = s.book || {}, a = b.acct;
+    v.today = b.trades ? { rs: a ? a.day_rs ?? null : b.pnl_rs ?? null, won: a ? a.wins ?? null : b.wins ?? null, lost: a ? a.losses ?? null : Number.isFinite(b.wins) ? b.trades - b.wins : null } : { rs: 0, won: 0, lost: 0 };
+    Object.assign(v, dayBest(s.trades, v.today.rs));
+    const closed = s.phase === "CLOSED" || clock >= hms(s.fo_close || "15:45"), pre = s.phase === "PRE";
+    if (p) {
+      const fill = JSON.stringify([p.key, p.t_in ?? p.time_in, p.trigger_t, p.src, p.source_instance, p.exit_plan]);
+      if (mem.fill !== fill) Object.assign(mem, { fill, stop: {}, target: {}, best: null, now: null, at: 0, high: null, low: null });
+      mem.current = p;
+      if (Number.isFinite(p.entry)) {
+        markPremium(p.entry);
+        if (Number.isFinite(p.peak_pts)) markPremium(p.entry + p.peak_pts);
+        if (Number.isFinite(p.worst_pts)) markPremium(p.entry + p.worst_pts);
+      }
+      markPremium(p.best_prem);
+      if (!frozen && !p.mark_stale && (!bo.on || bo.exits_ok) && !p.stale && !p.adjustment && !p.unresolved) {
+        markPremium(p.last);
+        markPremium(tick);
+      }
+      v.premiumHigh = mem.high;
+      v.premiumLow = mem.low;
+      v.rangeSampled = !Number.isFinite(p.worst_pts);
+      // A quote refresh must not give an old probability a new observation time.
+      v.instrument = p.key;
+      const wc = p.win_chance;
+      if (wc && typeof wc === "object") {
+        const {source, method, basis, reason, p: estimate, p_show, book_n, book_won, book_p, band, age, clipped} = wc;
+        v.chance = Object.freeze({source, method, basis, reason, p: estimate, p_show, book_n, book_won, book_p, age, clipped, days: wc.days, last: wc.last,
+          band: band && Object.freeze({n: band.n, won: band.won, days: band.days, low: band.low, high: band.high}),
+          at: Number.isFinite(seen) ? seen / 1000 : null});
+      }
+      const chips = p.conviction?.chips_checked;
+      if (Array.isArray(chips?.chips) && chips.chips.length === 3 && chips.chips.every(q => Array.isArray(q) && Number.isFinite(q[1]) && q[1] >= 0 && q[1] <= 100)) {
+        const [touch, target, stop] = chips.chips.map(q => q[1]);
+        if (touch >= target && target + stop <= 100) v.entryRace = Object.freeze({touch, target, stop, n: chips.n, ...(Number.isFinite(p.conviction?.reach?.minutes) ? {minutes: p.conviction.reach.minutes} : {}), guide: p.conviction?.reach?.status === 'first_passage_v3_guide'});
+      }
+      const old = frozen || p.mark_stale || bo.on && !bo.exits_ok;
+      const q = !old && heldQuote(p, nowMs), newer = q && q.at > seen;
+      const px = old ? mem.now ?? p.last : validPrice(tick) ? tick : newer ? q.px : p.last;
+      v.bid = twoSided(q) ? q.bid : null;
+      v.ask = twoSided(q) ? q.ask : null;
+      if ((!old || !mem.at) && validPrice(px)) {
+        mem.now = px;
+        mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(seen, live.at - (live.feedAge ?? 0));
+      }
+      const paid = acctOf(p, true) ? p.fill_entry : p.entry, qty = p.qty || p.lots * LOT, debit = acctOf(p, true) ? accountDebit(p, qty) : p.entry * qty;
+      if (!old || mem.best == null) mem.best = Math.max(mem.best ?? -1e9, p.best_prem || 0, p.entry + (p.peak_pts || 0), Number.isFinite(px) ? px : -1e9);
+      const lv = tradeLevels(p, px, spotNow(s), mem.best);
+      const span4 = .16 * p.entry, f4 = lv.all.map((x) => x.est || x.left === null || !(span4 > 0) ? x.frac : x.left / span4).filter(Number.isFinite);
+      const nearS = nearHold(mem.stop, f4.length ? Math.min(...f4) : lv.stopFrac, nowMs), nearT = nearHold(mem.target, lv.target > 0 && Number.isFinite(px) && span4 > 0 ? (lv.target - px) / span4 : lv.targetFrac, nowMs);
+      const clockAt = p.time_exit || s.flatten_at || "15:35", cap = p.max_hold_s > 0 ? p.max_hold_s - p.hold_s : Infinity, left = Math.min(hm(clockAt) - clock, cap);
+      Object.assign(v, { status: "held", src: p.src || s.conductor?.src || null, strike: p.strike, side: p.rr, expiry: p.expiry, lots: p.lots, units: Number.isFinite(qty) ? qty : null,
+        paid: Number.isFinite(paid) ? paid : null, entry: p.entry, now: Number.isFinite(px) ? px : null, best: mem.best > 0 ? mem.best : null, fill: p.t_in ?? null, key: fill,
+        netRs: debit === null || !Number.isFinite(px) ? null : px * qty - debit, bestRs: debit === null || !(mem.best > 0) || mem.best * qty <= debit ? null : mem.best * qty - debit,
+        stop: lv.stop, stopKind: lv.stopKind, stopEst: lv.stopEst, stopNifty: lv.stopNifty, niftyToStop: lv.niftyToStop, target: lv.target, targetNifty: lv.targetNifty, niftyToTarget: lv.niftyToTarget,
+        floor: lv.floor, floorArms: lv.floorArms, near: old ? null : nearS ? "stop" : nearT ? "target" : null, heldS: p.hold_s ?? null, leavesInS: Number.isFinite(left) ? Math.max(0, left) : null, leavesAt: clockAt });
+      v.netPct = v.netRs === null || !(paid * qty > 0) ? null : 100 * v.netRs / (paid * qty);
+      // a best under half a per cent never paid for buying and selling: that is a loser, not a gain given back
+      v.tradeBackRs = v.netRs !== null && v.bestRs > .005 * debit ? Math.max(0, v.bestRs - v.netRs) : null; mem.leg = `${p.key}|${p.t_in}`;
+      v.name = bookFull(v.src);
+      v.at = mem.at ? mem.at / 1000 : null; v.ageMs = mem.at ? Math.max(0, nowMs - mem.at) : null;
+      v.state = !old ? "live" : v.ageMs !== null && v.ageMs <= 60000 ? "paused" : "old";
+      v.why = p.pending ? "selling, waiting for a price" : bo.on ? whyPaused(bo.why) : old ? "no new price" : "";
+      mem.held = true; mem.soldAt = 0;
+      return v;
+    }
+    if (mem.held) { mem.held = false; mem.soldAt = nowMs; }
+    mem.fill = "";
+    const t = (s.trades || [])[0];
+    if (t) {
+      const l = soldLine(t), ac = acctOf(t);
+      // the trade's best, valued like its result: after both charges. What this page saw and what the engine sends; else nothing.
+      const top = Math.max(mem.leg === `${t.key}|${t.t_in}` ? mem.best : 0, Number.isFinite(t.peak_pts) ? t.entry + t.peak_pts : 0);
+      const top1 = !(top > 0) ? NaN : ac ? (top - t.fill_entry) * t.qty - t.fees_rs : (top - t.entry) * t.qty, bestRs = top1 > 0 ? top1 : null;
+      v.receipt = Object.freeze({ key: t.key, t_in: t.t_in, t_out: t.t_out, rr: t.rr, bestRs, backRs: bestRs > 0 && Number.isFinite(l.rs) ? Math.max(0, bestRs - l.rs) : null, text: l.text, src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, rs: l.rs, pct: Number.isFinite(l.rs) && (ac ? t.fill_entry : t.entry) * t.qty > 0 ? 100 * l.rs / ((ac ? t.fill_entry : t.entry) * t.qty) : null, words: l.words, at: t.time_out, in: t.time_in,
+        detail: `${t.lots} lots · in ${t.time_in} at ${fmt(ac ? t.fill_entry : t.entry)} · out ${t.time_out} at ${fmt(ac ? t.fill_exit : t.exit)} · ${plainWhy(t.reason)}${ac ? ` · charges ${Number.isFinite(t.fees_rs) ? inr(t.fees_rs) : "—"} · ${ac.legs} · signal price ${sinr(t.pnl_rs)} before charges` : ""}` });
+    }
+    const pe = s.pos_pending;
+    if (pe) {
+      const k = String(pe.key || "").split("|"), src = s.conductor?.owner || pe.book || null;
+      Object.assign(v, { status: "pending", src: typeof src === "object" ? src?.book || null : src, expiry: k[2] || null, strike: +k[3] || null, side: k[4] || null });
+      v.name = v.src === "conductor" ? "the account" : bookFull(v.src);
+    } else if (closed) v.status = "closed";
+    else if (mem.soldAt && nowMs - mem.soldAt < SOLD_MS && t) Object.assign(v, { status: "sold", src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, lots: t.lots, units: t.qty ?? null, netRs: v.receipt.rs, netPct: v.receipt.pct, bestRs: v.receipt.bestRs, tradeBackRs: v.receipt.backRs });
+    v.at = seen ? seen / 1000 : null; v.ageMs = seen ? Math.max(0, nowMs - seen) : null;
+    v.state = closed || pre ? "none" : frozen && v.ageMs > 60000 ? "old" : frozen || bo.on ? "paused" : "live";
+    v.why = pre ? "the market is not open yet" : closed ? "the market is closed" : bo.on ? whyPaused(bo.why) : frozen ? "no new data" : "";
+    return v;
+  }
+  function refresh(tick) {
+    let v;
+    try { v = compute(S, tick); }
+    catch (e) { console.log(e); v = { ...(cur || compute(null)), state: "failed", near: null, why: "the trade could not be read" }; }
+    for (const k of ["waits", "skipped", "today"]) Object.freeze(v[k]);
+    cur = Object.freeze(v);
+    const sig = JSON.stringify({ ...v, at: 0, ageMs: v.state === "live" ? 0 : Math.round((v.ageMs || 0) / 1000) });
+    if (sig !== sent) { sent = sig; try { document.dispatchEvent(new CustomEvent("apex:trade", { detail: cur })); } catch (e) { console.log(e); } }
+    return cur;
+  }
+  // the age ticks on between publications: it is worked out when view() is called
+  const view = () => { if (!cur) refresh(); return cur.at === null ? cur : Object.freeze({ ...cur, ageMs: Math.max(0, Date.now() - 1000 * cur.at) }); };
+  return Object.freeze({ view, refresh, observe });
+})();
+
+document.addEventListener("apex:trade", () => renderWaits(S));        // it draws ApexTrade.view() and nothing else
 
 // Sound and the on-screen flash for a trade of the account (ENTRY, EXIT) and the day's learning: never for ARMED,
 // SPIKE or anything the commentary says (2 Nov, owner: "no unnecessary sound if there was no event like an entry").
@@ -2008,6 +3267,17 @@ function renderRefused(cd) {
 // cue; EVERY new event is played in order (an exit and a re-entry in one push used to give one sound); and each one
 // puts a banner on the screen at the same moment.
 const seenEv = new Set();
+// docs/184 (183 C-02): "win" or "loss" for an EXIT line. An account's line carries its own result after charges
+// ("account after charges ₹-1,576.25"); the cue and the banner follow THAT, as the engine's own speaker does. A line
+// without it (a source book, an earlier session) is judged on its points, as before.
+function exitCue(x) {
+  if (/· RECOVERY /.test(x || "")) return "unknown";   // docs/186 A9: an adjustment is neither a win nor a loss
+  const am = /account after charges ₹([+-])([\d,]+(?:\.\d+)?)/.exec(x || "");
+  if (am) return +am[2].replace(/,/g, "") === 0 ? "flat" : am[1] === "+" ? "win" : "loss";
+  if (/account after charges|rule price, before charges/.test(x || "")) return "unknown";
+  const m = /= ([+-])([\d.]+) pts/.exec(x || "");
+  return m && m[1] === "+" && +m[2] > 0 ? "win" : "loss";
+}
 function tapeSound(s) {
   const ev = (s.events || []).filter(e => e.k === "ENTRY" || e.k === "EXIT" || e.k === "LEARN" || e.k === "PREMIUM");
   const fresh = [];
@@ -2018,23 +3288,38 @@ function tapeSound(s) {
   tapePrimed = true;                             // the tape as first seen is history, not news
   let at = 0;
   for (const e of fresh.slice(-3)) {
-    const m = /= ([+-])([\d.]+) pts/.exec(e.x);
-    const kind = e.k === "PREMIUM" ? "premium" : e.k === "ENTRY" ? "entry" : e.k === "LEARN" ? "learn" : (m && m[1] === "+" && +m[2] > 0 ? "win" : "loss");
+    const kind = e.k === "PREMIUM" ? "premium" : e.k === "ENTRY" ? "entry" : e.k === "LEARN" ? "learn" : exitCue(e.x);
     // 15 Dec (owner: "the sound does not play sometimes when another tab of browser is open ... played with priority"):
     // a browser holds back the timers of a tab that is not in front (by a second, and by up to a minute once it has
     // been hidden for a while), so a cue started by a timer came late or not at all. The cue is now handed to the audio
     // clock at once, which a hidden tab does not slow down; only the banner, which nobody can see then, waits on a timer.
-    sfx(kind, at);
+    sfx(kind === "flat" || kind === "unknown" ? "ui" : kind, at);
     if (at) setTimeout(() => tradeFlash(e, kind), at); else tradeFlash(e, kind);
     at += kind === "premium" ? 4400 : kind === "entry" ? 3200 : 1700;      // the two recorded alarms are 4.2 s and 3.0 s
   }
 }
+function flashText(e, kind) {
+  // The state that brought the event also holds the trade: contract, complete book name and money come from there.
+  const p = S?.pos, t = (S?.trades || [])[0], via = /\bvia ([\w.]+)/.exec(e.x || "")?.[1], m = /\b(\d{5}) (CE|PE)\b|\b(CE|PE) (\d{5})\b/.exec(e.x || "");
+  const leg = m ? `${m[1] || m[4]} ${sideWord(m[2] || m[3])}` : "", who = via ? bookFull(via.replace(/\.$/, "")) : "";
+  if (kind === "entry") return { head: "BOUGHT", main: [leg, who].filter(Boolean).join(" · "), more: p && p.time_in === e.t ? `${p.lots} lots at ${fmt(acctOf(p, true) ? p.fill_entry : p.entry)}` : "" };
+  const a = /account after charges ₹([+-])([\d,]+(?:\.\d+)?)/.exec(e.x || ""), rs = a ? (a[1] === "-" ? -1 : 1) * +a[2].replace(/,/g, "") : null;
+  const mine = t && t.time_out === e.t ? soldLine(t) : null, sum = Number.isFinite(rs) ? rs : mine ? mine.rs : null;
+  return { head: Number.isFinite(sum) && kind !== "unknown" ? `SOLD ${sinr(sum)}` : kind === "win" ? "SOLD IN PROFIT" : kind === "loss" ? "SOLD AT A LOSS" : "SOLD · RESULT UNAVAILABLE",
+    main: [leg, who].filter(Boolean).join(" · "), more: mine ? mine.words.split(" · ").slice(1, 3).join(" · ") : "" };
+}
 function tradeFlash(e, kind) {
   const el = $("tradeflash");
   if (!el) return;
-  const head = { entry: "BOUGHT", win: "SOLD IN PROFIT", loss: "SOLD AT A LOSS", learn: "DAY LEARNED", premium: "PREMIUM GROWING, INDEX AT THE SAME LEVEL" }[kind];
+  // K5-11: an option that holds up, in words, and whether it is the held one. The engine's line ("25300 PE costs 98.1 at index 25334;
+  // it cost 90.3 here at 10:16 ...") stood in the strip as it came, also while another option was held.
+  const up = kind === "premium" && /^(\d+) (CE|PE) costs ([\d.]+) at index (\d+); it cost ([\d.]+) here at ([\d:]+)( and the index has sat here since)?/.exec(e.x || ""), own = S?.pos;
+  const f = up ? { head: "OPTION HOLDING UP", main: `${up[1]} ${sideWord(up[2])} costs ${up[3]} now, ${up[5]} at ${up[6]}, with Nifty at the same ${up[4]}${up[7] ? " since then" : ""}`,
+      more: own ? (String(own.strike) === up[1] && own.rr === up[2] ? "your option" : "not your option") : "" }
+    : kind === "learn" || kind === "premium" ? { head: { learn: "DAY LEARNED", premium: "OPTION HOLDING UP" }[kind], main: window.ApexBooks ? window.ApexBooks.text(e.x) : String(e.x), more: "" } : flashText(e, kind);
+  const mute = !sound ? "tab sound off" : actx && actx.state === "running" ? "" : "sound blocked: click the page once";     // the engine's own speaker plays either way
   el.className = "tradeflash tf-" + kind;
-  el.innerHTML = `<b>${head}</b><span>${String(e.x).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</span><small>${e.t}${sound ? (actx && actx.state === "running" ? "" : " · sound is blocked by the browser: click the page once") : " · sound is off"}</small>`;
+  el.innerHTML = `<b>${prEsc(f.head)}</b><span>${prEsc(f.main || e.x)}</span><small>${prEsc([f.more, e.t, mute].filter(Boolean).join(" · "))}</small>`;
   el.hidden = false;
   clearTimeout(tradeFlash.t);
   tradeFlash.t = setTimeout(() => { el.hidden = true; }, 12000);
@@ -2134,7 +3419,9 @@ try { if (navigator.locks && navigator.locks.request) navigator.locks.request("a
 function soundLabel() {
   const b = $("snd"); if (!b) return;
   const blocked = sound && !(actx && actx.state === "running");
-  b.textContent = !sound ? "Sound off" : blocked ? "Sound on · click once to enable" : "Sound on";
+  b.textContent = !sound ? "Tab muted" : blocked ? "Enable tab sound" : "Tab sound";
+  b.title = !sound ? "Browser sound off" : blocked ? "Click to enable browser audio" : "Browser sound on";
+  b.setAttribute("aria-label", b.title);
   b.classList.toggle("snd-blocked", blocked);
 }
 function unlockSound() {
@@ -2161,12 +3448,11 @@ async function primeState() {
   try {
     const r = await fetch("/api/state", { cache: "no-store" }); if (!r.ok) return;
     const d = await r.json();
-    if (S || !d || !d.now) return;
-    noteAges(d); S = d; checkStale();
-    try { render(S); } finally { window.ApexInsights?.update(S); }
+    if (S || !d || !d.now || waited(d)) return;
+    noteAges(d); installState(d);
   } catch (e) { /* the socket will bring the state */ }
 }
-loadInstruments().then(() => { connectTicks(); connectState(); primeState(); requestAnimationFrame(frame); });
+loadInstruments().then(() => { connectTicks(); connectState(); primeState(); spin(); });
 
 
 // ── Ideas board (29 Oct): the owner's ideas and the rejected ones, live. Observers only: nothing here trades. ──
@@ -2193,7 +3479,7 @@ function forecastHeadline(rows, mins, bar) {
     ? `Call and put have about the same chance of ${ev}: ${pp(ce.up)} and ${pp(pe.up)}.`
     : `The ${d > 0 ? "call" : "put"} has the higher chance of ${ev}: ${pp(d > 0 ? ce.up : pe.up)} against ${pp(d > 0 ? pe.up : ce.up)}.`;
   const hit = buy.filter((r) => r.above_line).map((r) => (r.side === "CE" ? "call" : "put"));
-  return lead + (hit.length ? ` Raw entry level reached on the ${hit.join(" and the ")}.` : " Raw entry level not reached.");
+  return lead + (hit.length ? ` Unfiltered entry level reached on the ${hit.join(" and the ")}.` : " Unfiltered entry level not reached.");
 }
 
 // ── 11 Nov: the forecast panel. Display only. One card per contract the engine would buy now (call, put) and per
@@ -2222,19 +3508,19 @@ function renderForecast(s) {
         return `<div class="fc-rng"><span>Premium change in ${secs >= 60 ? Math.round(secs / 60) + " min" : secs + " s"}, estimated 10th to 90th percentile:</span><b>${sp(q[0])} to ${sp(q[2])}</b>${lo}</div>`;
       };
       return `<article class="fc-card ${r.side}${r.above_line ? " hot" : ""}">`
-        + `<div class="fc-top"><span class="fc-name">${fmt(r.strike, 0)} ${r.side}</span>${prem}<span class="fc-tag">${who}</span></div>`
+        + `<div class="fc-top"><span class="fc-name">${fmt(r.strike, 0)} ${sideWord(r.side)}</span>${prem}<span class="fc-tag">${who}</span></div>`
         + `<div class="fc-q">In the next ${mins} minutes, which comes first for this premium?</div>`
         + `<div class="fc-bar" title="Gain ${bar}% first / neither / lose ${bar}% first">`
         + `<i class="u" style="width:${(up * 100).toFixed(1)}%"></i><i class="n" style="width:${(fl * 100).toFixed(1)}%"></i><i class="d" style="width:${(dn * 100).toFixed(1)}%"></i></div>`
         + `<div class="fc-leg"><span class="u">+${bar}% first <b>${p(up)}</b></span><span class="n">neither <b>${p(fl)}</b></span><span class="d">−${bar}% first <b>${p(dn)}</b></span></div>`
         + rng(r.rng60, f.short_s || 60) + rng(r.rng300, f.horizon_s || 300)
-        + `<div class="fc-edge">Gain chance minus loss chance: ${sp(r.edge)} · raw entry level ${nil(f.line_in) ? "—" : sp(f.line_in)}${r.above_line ? " · <b>raw entry level reached</b>" : ""}</div>`
+        + `<div class="fc-edge">Gain chance minus loss chance: ${sp(r.edge)} · unfiltered entry level ${nil(f.line_in) ? "—" : sp(f.line_in)}${r.above_line ? " · <b>unfiltered entry level reached</b>" : ""}</div>`
         + `</article>`;
     }).join("");
     setHTML(grid, html);
   }
   const bk = f.books ? Object.keys(f.books).map((n) => `${n}: ${f.books[n]}`).join(" · ") : "";
-  const miss = (f.missing || []).filter((m) => m.tag).slice(0, 3).map((m) => `${fmt(m.strike, 0)} ${m.side}: ${m.why}`).join(" · ");
+  const miss = (f.missing || []).filter((m) => m.tag).slice(0, 3).map((m) => `${fmt(m.strike, 0)} ${sideWord(m.side)}: ${m.why}`).join(" · ");
   const last = f.last ? ` Last signal: ${f.last.book} on ${fmt(f.last.strike, 0)} ${f.last.side}.` : "";
   const ev = f.evaluation && f.evaluation.text ? ` Evaluation: ${f.evaluation.text}` : " No out-of-sample evaluation is attached to this model file.";
   const rm = f.ranges ? ` Ranges come from a separate model ${f.range_model || "—"}, fitted on data to ${f.range_trained_through || "—"}.` : " No range model loaded.";
@@ -2243,6 +3529,10 @@ function renderForecast(s) {
     + rm + ev + ` Read this as a lean, not a promise.` + last + (miss ? ` No forecast for: ${miss}.` : ""));
 }
 
+// i15_continuation multiplies a change already in percent by 100 ("IV -11.0" is −0.11) and judges its own IV tick on that
+// number. The page divides it back and leaves the tick out; the card's state word is the engine's and is not touched.
+const ideaText = (c) => c.name !== "continuation" ? c.text || "" : String(c.text || "").replace(/ IV [✓✗]/g, "")
+  .replace(/ IV ([+-]\d+(?:\.\d+)?)/g, (_, x) => ` · volatility ${sgn(+x / 100, 2)} pts`);
 function renderIdeas(s) {
   const b = s.ideas, grid = $("idgrid");
   if (!grid) return;
@@ -2259,7 +3549,7 @@ function renderIdeas(s) {
     return `<div class="id-card ${c.side || ""}${c.off ? " off" : ""}${fresh ? " fresh" : ""}" title="${idEsc(c.idea)}&#10;Research: ${idEsc(c.verdict)}">
       <div class="id-t"><span>${idEsc(c.title)}</span><span>${c.since ? "since " + idEsc(c.since) : ""}</span></div>
       <div class="id-s"><b>${idEsc(c.off ? "OFF" : c.state || "—")}</b><em>${val}</em></div>
-      <div class="id-x">${idEsc(c.off || c.text || "")}</div>
+      <div class="id-x">${idEsc(c.off || ideaText(c))}</div>
       ${c.plan ? `<div class="id-p">${idEsc(c.plan)}</div>` : ""}
       ${flips ? `<div class="id-f">before: ${flips}</div>` : ""}
     </div>`;
@@ -2277,6 +3567,7 @@ function renderIdeas(s) {
 // default while a trade is open. A stopped or old forecaster is dimmed and says so. Each label says what its horizon
 // has earned. Only what changed is redrawn: table skeletons stay (sideways scroll survives), SVGs are compared before
 // they are written, a closed or off-screen detail is not drawn, and the poll slows when hidden or stopped. ──────────
+const labSide = rr => rr === "CE" ? "CALL" : rr === "PE" ? "PUT" : "—";
 const LAB = { t: null, p: null, cur: null, sel: null, heldSeen: null, last: 0, busy: false, timer: null, stale: null,
   staleKind: "", skew: 0, mode: "", prog: null, vis: true, dirty: false, ms: [], wrote: 0 };
 const LAB_FRESH_S = 10;                 // a payload older than this (or from an earlier day) is shown as stopped
@@ -2384,7 +3675,7 @@ function labStaleOf(p) {
   const from = LAB.p && !nil(LAB.p.t) ? ` The numbers below are from ${labWhen(LAB.p.t)}.` : "";
   if (!p) {
     if (LAB.last && Date.now() - LAB.last < 20000) return { msg: LAB.stale, kind: LAB.staleKind };   // one failed read
-    return { kind: "gone", msg: "The forecaster's file cannot be read. Is it running? Start it with: py -3.13 -m apex.forecast_lab.live." + from };
+    return { kind: "gone", msg: "The Forecast Lab is not running. Trading does not need it." + from };
   }
   if (nil(p.t)) return { kind: "fault", msg: "The forecaster's file has no time on it." + from };
   const now = labNow();
@@ -2399,6 +3690,7 @@ function labTake(p) {
   if (fresh) { LAB.t = p.t; LAB.p = p; }
   const st = labStaleOf(p), turned = st.msg !== LAB.stale;
   LAB.stale = st.msg; LAB.staleKind = st.kind;
+  try { (window.apexPanelData = window.apexPanelData || {}).lab = st.msg ? null : (LAB.p || null); } catch (e) { }   // read only by the LIVE panel's one total
   if (fresh || turned) renderLab(LAB.p || p || {});
   labAge(p);
 }
@@ -2417,6 +3709,7 @@ function labAge(p) {
   if (sec) sec.classList.toggle("lab-stale", !!st);
   if (gl) gl.classList.toggle("lab-stale", !!st);
   labTry("labglance", labGlance, LAB.p || p || {});
+  labTry("labif", labIf, LAB.p || p || {});
   if (!h) return;
   let txt, cls = "";
   if (!p) { if (!st) return; txt = "forecaster not reachable"; cls = "lab-dead"; }
@@ -2546,6 +3839,11 @@ function fxSlots(el) {
     ladder: mk(mid, "fx-card fx-ladder"), feed: mk(mid, "fx-card fx-feed"), board: mk(el, "fx-boardwrap"), reads: mk(el, "lab-pl-rows") };
   return el._fx;
 }
+// docs/194 row 40: no two orders on the screen at once. HOLD, WATCH, PROTECT GAINS, UNDER PRESSURE and WAIT are the forecaster's own
+// orders (judge 16: HOLD on 298 of 428 readings of a put sold at -9.9 %). They are not printed: the reason beside them is, and in
+// the small row its first part. A lean (CALLS FAVOURED, TILT TO ...) is no order and stays.
+const labWord = (v) => /^(HOLD|WATCH|PROTECT GAINS|UNDER PRESSURE|WAIT)$/.test(String((v || {}).word || "").trim()) ? "" : String((v || {}).word || "");
+const labFirst = (v) => String((v || {}).why || "").split(/[,:;]|\.(?:\s|$)/)[0].trim();
 function labPlain(p) {
   const el = $("labplain"); if (!el) return;
   const X = fxSlots(el), pl = p.plain, v = pl && pl.verdict;
@@ -2559,7 +3857,7 @@ function labPlain(p) {
   }
   const rows = pl.rows || [], x5 = (pl.ladder || []).find((r) => r.h === 300);
   labCls(X.hero, `fx-hero fx-${v ? (v.tone || "none") : "none"}`);
-  labPut(X.verdict, v ? `<small>Forecaster's read</small><b>${labE(v.word)}</b><span class="fx-conf">confidence: ${labE(v.conf || "—")}</span>` : `<small>Forecaster</small><b>WAIT</b>`);
+  labPut(X.verdict, v ? `<small>Forecaster's read</small>${labWord(v) ? `<b>${labE(labWord(v))}</b>` : ""}<span class="fx-conf">confidence: ${labE(v.conf || "—")}</span>` : `<small>Forecaster</small><b>NO READ YET</b>`);
   labPut(X.say, `<p class="fx-head">${labE(pl.head || "")}</p>${v ? `<p class="fx-why">${labE(v.why || "")}</p>` : ""}`
     + `<p class="fx-fine">Display only: the Conductor decides every trade and does not read this.</p>`);
   if (!v) { off(); labPut(X.reads, ""); return; }
@@ -2616,7 +3914,7 @@ function labGlance(p) {
   if (way) { const m = /(no lean|(?:slight|clear) lean (?:up|down))/i.exec(way.text); chips.push({ k: "dir", lab: way && /1 minute/.test(way.text) ? "Which way, 1 min" : "Which way, 2 min", val: m ? m[1].toLowerCase() : "—", cls: way.tone === "good" ? "up" : way.tone === "bad" ? "down" : "", tip: way.note || "" }); }
   else chips.push({ k: "dir", lab: way && /1 minute/.test(way.text) ? "Which way, 1 min" : "Which way, 2 min", val: "—", tip: live ? "no lean is stated yet" : "not shown: the forecaster is not live" });
   const rd = live ? (p.plain || {}).verdict : null;     // 12 Nov late: the forecaster's read replaces the buy-case chip
-  chips.push({ k: "read", lab: "Forecaster's read", val: rd ? rd.word : "—", cls: !rd ? "" : rd.tone === "good" ? "up" : rd.tone === "bad" ? "down" : "",
+  chips.push({ k: "read", lab: "Forecaster's read", val: rd ? labWord(rd) || labFirst(rd) || "—" : "—", cls: !rd ? "" : rd.tone === "good" ? "up" : rd.tone === "bad" ? "down" : "",
     tip: rd ? `${rd.why} (confidence: ${rd.conf}; display only)` : "not shown: the forecaster is not live" });
   const cur = LAB.cur;
   if (LAB.stale) {
@@ -2624,6 +3922,23 @@ function labGlance(p) {
     chips.push({ k: "age", lab: "Forecaster", val: LAB.staleKind === "gone" ? "NOT REACHABLE" : LAB.staleKind === "fault" ? "NO FORECAST" : `STOPPED ${labWhen(t)}`, cls: "stop", tip: LAB.stale });
   } else chips.push({ k: "age", lab: "Forecaster", val: cur && !nil(cur.t) ? `live · ${fmt(Math.max(0, labNow() - cur.t), 0)} s old` : "live", tip: "the age of the forecaster's last write" });
   labChips(el, chips);
+}
+// docs/194 panel 175: the row "if Nifty moves" for the held option was a box nobody filled. One row: what the held option gains or
+// loses against its bid now, five minutes on, for each move of the Nifty future (the forecaster's own what-if, as in the table below
+// it). It keeps its place when no trade is on and says so.
+function labIf(p) {
+  const el = $("labif"); if (!el) return;
+  const o = LAB.stale ? null : ((p && p.options) || []).find((x) => x.tag === "held"), hd = o ? labHeld(p) : null;
+  const w = o && o.whatif, c = w && (w.cells || []).find((x) => x.h === 300), q = hd && hd.qty;
+  if (!c || !w.moves || !(o.bid > 0) || !(q > 0) || (c.row || []).length !== w.moves.length) {
+    labPut(el, `<small>If Nifty moves</small><span>${LAB.stale ? "no forecast now" : o || labHolding(p) ? "no what-if for the held option right now" : "shown while a trade is on"}</span>`);
+    labAttr(el, "title", ""); return;
+  }
+  labPut(el, `<small>If Nifty moves · in 5 min</small>` + w.moves.map((m, i) => {
+    const d = (c.row[i][0] - o.bid) * q;
+    return `<span>${m === 0 ? "flat" : labSgn(m, 0)}<b class="${d > 0 ? "up" : d < 0 ? "down" : ""}">${sinr(d)}</b></span>`;
+  }).join(""));
+  labAttr(el, "title", `The forecaster's estimate, not a promise: what ${fmt(o.strike, 0)} ${o.side === "CE" ? "CALL" : o.side === "PE" ? "PUT" : "—"} (${q} units) would gain or lose against its bid now (${labRs(o.bid, 2)}) if sold at the bid five minutes on, for each move of the Nifty future. Decay and the usual volatility response are in it; charges are not.`);
 }
 function labStrip(p) {
   const el = $("labstrip"); if (!el) return;
@@ -2642,7 +3957,7 @@ function labStrip(p) {
   }
   const L = run.learning;
   if (L && typeof L === "object")
-    chips.push({ k: "learn", lab: "Learning state", val: L.ok ? `${L.source || "?"}${L.restarts ? ` · ${L.restarts} restarts` : ""}` : "cold start", cls: L.ok ? "" : "down",
+    chips.push({ k: "learn", lab: "Learning state", val: L.ok ? `${L.source==="state.json"?"":"Fallback · "}${L.source || "?"}${L.restarts ? ` · ${L.restarts} restarts` : ""}` : "cold start", cls: L.ok && L.source==="state.json" ? "" : "down",
       tip: `${L.why || ""}${nil(L.updates) ? "" : ` · ${L.updates} learning steps`}` });
   const bOn = br.ok === true || run.brain === "on", bWhy = typeof run.brain === "string" && run.brain !== "on" ? run.brain.replace(/^off: /, "") : "";
   if (br.ok !== undefined || run.brain)
@@ -2713,7 +4028,7 @@ function labOptTabs(p) {
   LAB.heldSeen = hkey;
   if (!LAB.sel || !opts.some((o) => key(o) === LAB.sel)) LAB.sel = key(opts[0]);
   const tag = { buy: "candidate", atm: "at the money", held: "held position" };
-  labPut(el, opts.map((o) => `<button type="button" class="lab-tab ${o.side}${key(o) === LAB.sel ? " on" : ""}" data-k="${key(o)}">${fmt(o.strike, 0)} ${o.side} · ${tag[o.tag] || labE(o.tag)}</button>`).join(""));
+  labPut(el, opts.map((o) => `<button type="button" class="lab-tab ${o.side}${key(o) === LAB.sel ? " on" : ""}" data-k="${key(o)}">${fmt(o.strike, 0)} ${labSide(o.side)} · ${tag[o.tag] || labE(o.tag)}</button>`).join(""));
   el.onclick = (ev) => { const b = ev.target.closest("button[data-k]"); if (!b) return; LAB.sel = b.dataset.k; labTry("labopttabs", labOptTabs, p); labTry("labopt", labOptChart, p); };
 }
 function labOptChart(p) {
@@ -2721,7 +4036,7 @@ function labOptChart(p) {
   const o = (p.options || []).find((x) => `${x.strike}${x.side}` === LAB.sel);
   if (!o) { labPut(svg, ""); put($("labopttitle"), "Option premium"); return; }
   const path = o.path || [], ivTrend = path.some((f) => !nil(f.decay_iv)), held = o.tag === "held", hd = held ? labHeld(p) : null;
-  put($("labopttitle"), `${fmt(o.strike, 0)} ${o.side} premium${held ? " (held)" : ""}: last 30 minutes and the next 30 (dotted: time decay alone, ${ivTrend ? "calendar clock with the IV trend" : "calendar clock"})`);
+  put($("labopttitle"), `${fmt(o.strike, 0)} ${labSide(o.side)} premium${held ? " (held)" : ""}: last 30 minutes and the next 30 (dotted: time decay alone, ${ivTrend ? "calendar clock with the IV trend" : "calendar clock"})`);
   const fan = path.map((f) => ({ h: f.h, q10: f.q10, q25: f.q25, q50: f.q50, q75: f.q75, q90: f.q90, med: labMed(p, f.h) }));
   const decay = [[0, o.mid]].concat(path.map((f) => [f.h, ivTrend && !nil(f.decay_iv) ? f.decay_iv : f.decay]));
   const ex = [{ pts: decay, cls: "lab-decay" }];
@@ -2746,8 +4061,8 @@ function labNext(p) {
   for (const o of opts) {
     const held = o.tag === "held", e = held && hd ? hd.entry : null, q = held && hd ? hd.qty : null, sp = labSpreadPts(o);
     const by = Object.fromEntries((o.path || []).map((f) => [f.h, f]));
-    const head = held ? `${fmt(o.strike, 0)} ${o.side} · held<br><small>${e ? `entry ${labRs(e)}` : "entry not reported"} · bid ${labRs(o.bid)} · ask ${labRs(o.ask)}</small>`
-      : `${fmt(o.strike, 0)} ${o.side}<br><small>bid ${labRs(o.bid)} · ask ${labRs(o.ask)} · ${o.side === "CE" ? "call" : "put"} candidate</small>`;
+    const head = held ? `${fmt(o.strike, 0)} ${labSide(o.side)} · held<br><small>${e ? `entry ${labRs(e)}` : "entry not reported"} · bid ${labRs(o.bid)} · ask ${labRs(o.ask)}</small>`
+      : `${fmt(o.strike, 0)} ${labSide(o.side)}<br><small>bid ${labRs(o.bid)} · ask ${labRs(o.ask)} · ${o.side === "CE" ? "call" : "put"} candidate</small>`;
     rows.push({ cls: `lab-orow ${o.side}`, cells: [labTh(head)].concat(hs.map((h) => {
       const f = by[h]; if (!f) return labTd("—");
       const rg = labRangeTxt(en, "opt", h), dec = nil(f.decay_iv) ? f.decay : f.decay_iv;
@@ -2756,12 +4071,12 @@ function labNext(p) {
         return labTd(`<b>${labRs(f.q10, 0)} to ${labRs(f.q90, 0)}</b><small>${labE(rg.txt)}</small>${pl}<small>decay alone ${labRs(dec)}</small>`);
       }
       const won = okH.has(h) && !holding;
-      const acct = !nil(f.be) && sp !== null ? ` · at the last price about ${labSgn(f.be - Math.sign(f.be) * sp, 1)} pts` : "";
+      const acct = !nil(f.be) && sp !== null && labTrueFill() !== true ? ` · at the last price about ${labSgn(f.be - Math.sign(f.be) * sp, 1)} pts` : "";
       return labTd(`<b>${labRs(f.q10, 0)} to ${labRs(f.q90, 0)}</b><small>${labE(rg.txt)}</small>${won ? `<small>if bought now (ask in, bid out): ${labSgn(f.ev)}% · win ${labPct(f.pp)}</small>` : ""}<small>decay alone ${labRs(dec)}</small><small>needs ${nil(f.be) ? "—" : labSgn(f.be, 0) + " pts"} (ask in, bid out)${acct}</small>`,
         won ? (f.ev > 0 ? "up" : "down") : "");
     })) });
   }
-  labBlocks(el, [{ table: { cls: "", rows } }, { html: `<p class="lab-none">Premium ranges are for the middle price. "Needs" is the futures move that pays after decay, buying at the ask and selling at the bid; the account fills at the last price, which saves about one spread on the round trip.</p>` }]);
+  labBlocks(el, [{ table: { cls: "", rows } }, { html: `<p class="lab-none">Premium ranges are for the middle price. "Needs" is the futures move that pays after decay, buying at the ask and selling at the bid. ${labFillNote()}</p>` }]);
 }
 function labDecay(p) {
   const el = $("labdecay"); if (!el) return;
@@ -2772,7 +4087,7 @@ function labDecay(p) {
     <p class="small">Movement needed to pay for decay: <b>${fmt(r.be, 1)} pts a minute</b> (a calendar day's decay over the 375 trading minutes, the same clock as "Options price"). Delivered: ${fmt(r.d10, 1)} (last 10 min), ${fmt(r.d30, 1)} (last 30 min). Ratio ${fmt(ratio, 2)}: ${ratio >= 1 ? "buyers are being paid for decay" : "buyers are losing to decay"}.</p>`;
   const head = { cells: ["Option", "Premium", "IV", "Decay a min<br><small>trading clock</small>", "Decay a min<br><small>calendar clock</small>", "Calendar +<br><small>IV trend</small>",
     "Not explained by futures<br><small>decay + gamma + IV, a min, last 30 min</small>", "Per lot an hour<br><small>trading clock</small>"].map(labTh) };
-  const body = rows.map((x) => ({ cls: `${x.atm ? "atm" : ""} ${x.side}`, cells: [labTd(`${fmt(x.strike, 0)} ${x.side}`), labTd(labRs(x.mid)), labTd(fmt(x.iv, 1)), labTd(fmt(x.trade, 3)), labTd(fmt(x.theta, 3)), labTd(fmt(x.eff, 3)),
+  const body = rows.map((x) => ({ cls: `${x.atm ? "atm" : ""} ${x.side}`, cells: [labTd(`${fmt(x.strike, 0)} ${labSide(x.side)}`), labTd(labRs(x.mid)), labTd(fmt(x.iv, 1)), labTd(fmt(x.trade, 3)), labTd(fmt(x.theta, 3)), labTd(fmt(x.eff, 3)),
     labTd(nil(x.measured) ? "—" : fmt(x.measured, 2)), labTd(nil(x.lot_hour) ? "—" : inr(x.lot_hour))] }));
   labBlocks(el, [{ html: `<h3 class="lab-h">Time decay across strikes <small>expiry ${labE(c.exp || "—")}, ${fmt(c.dte_days, 2)} days · ATM IV ${fmt(c.atm_iv, 1)} · IV trend ${nil(c.iv_drift_min) ? "—" : labSgn(c.iv_drift_min * 60, 2)} vol pts an hour</small></h3>${gauge}` },
     { table: { cls: "lab-dt", rows: [head].concat(body) } }]);
@@ -2806,16 +4121,32 @@ function labScore(p) {
   } else blocks.push({ html: `<p class="lab-none">No earlier days on record yet.</p>` });
   labBlocks(el, blocks);
 }
+// docs/186 A5: how the account fills, for the Lab's notes. true on a true-fill day, false before it, null when the
+// page state is not here (the Lab code also runs without a global S).
+function labTrueFill() {
+  const s = typeof S !== "undefined" && S ? S : null;
+  return !s ? null : s.pos?.true_fill === true || !!s.book?.acct;
+}
+function labFillNote() {
+  const tf = labTrueFill();
+  return tf === true ? "The account buys through the asks, sells through the bids and pays charges."
+    : tf === false ? "The account fills at the last price, which saves about one spread on the round trip."
+    : "The account's own fills and charges are not in these figures.";
+}
 function labWhatIf(p) {
   const el = $("labwhatif"); if (!el) return;
   const hd = labHeld(p);
   const opts = (p.options || []).filter((o) => o.whatif && o.whatif.cells && o.whatif.cells.length && o.whatif.moves)
     .sort((a, b) => (b.tag === "held") - (a.tag === "held")).slice(0, 2);
   if (!opts.length) { labBlocks(el, [{ html: `<h3 class="lab-h">What if</h3><p class="lab-none">No what-if right now: it needs a fresh option forecast.</p>` }]); return; }
-  const blocks = [{ html: `<h3 class="lab-h">What if <small>${opts.some((o) => o.tag === "held") ? "Held contract: the result from your entry if sold then at the bid, for each move of the future. " : ""}Candidates: bought now at the ask and sold then at the bid, for each move of the future. Decay, the spread and the usual volatility response are included. The account fills at the last price, which saves about one spread on the round trip.</small></h3>` }];
+  // docs/184 (183 C-02): the Lab's held entry is the rule price; on a true-fill trade the account paid something else.
+  const ap = typeof S !== "undefined" && S ? S.pos : null, paidN = ap && ap.true_fill === true ? Number(ap.fill_entry) : NaN;
+  const paidNote = hd && hd.entry && paidN > 0 && Math.abs(paidN - hd.entry) >= 0.005
+    ? `The entry used here is the signal price ${labRs(hd.entry)}; the paper purchase cost ${labRs(paidN)}, so its own result is ${labSRs(hd.entry - paidN)} a unit from these figures, before charges. ` : "";
+  const blocks = [{ html: `<h3 class="lab-h">What if <small>${opts.some((o) => o.tag === "held") ? "Held contract: the result from your entry if sold then at the bid, for each move of the future. " + paidNote : ""}Candidates: bought now at the ask and sold then at the bid, for each move of the future. Decay, the spread and the usual volatility response are included. ${labFillNote()}</small></h3>` }];
   for (const o of opts) {
     const held = o.tag === "held", e = held && hd ? hd.entry : null, q = held && hd ? hd.qty : null, w = o.whatif;
-    const head = { cells: [labTh(`${fmt(o.strike, 0)} ${o.side}<br><small>${held ? (e ? `from your entry at ${labRs(e)}` : "held · entry not reported") : `bought now at ${labRs(o.ask)}`}</small>`)]
+    const head = { cells: [labTh(`${fmt(o.strike, 0)} ${labSide(o.side)}<br><small>${held ? (e ? `from your entry at ${labRs(e)}` : "held · entry not reported") : `bought now at ${labRs(o.ask)}`}</small>`)]
       .concat(w.moves.map((m) => labTh(`futures ${m === 0 ? "flat" : labSgn(m, 0)}`))) };
     const rows = w.cells.map((c) => ({ cells: [labTh(`after ${labMin(c.h)}`)].concat((c.row || []).map((x) => {
       if (held && e) { const d = x[0] - e; return labTd(`<b>${labSRs(d)}</b><small>${labRs(x[0])}${q ? ` · ${sinr(d * q)}` : ""}</small>`, d > 0 ? "up" : "down"); }
@@ -2828,3 +4159,16 @@ function labWhatIf(p) {
 }
 labWire();
 labPoll();
+
+// 23 Dec (docs/187 item 1): one-line labels that end in "…" show their whole text when the pointer rests on them.
+// Only an element whose own text is cut, and only when it has no tooltip of its own.
+function fullTextOnHover(e) {
+  const el = e.target;
+  if (!el || el.nodeType !== 1 || el.children.length > 2) return;
+  if (el.scrollWidth <= el.clientWidth + 1) { if (el.dataset.fullText) { el.removeAttribute("title"); delete el.dataset.fullText; } return; }
+  if (el.title && !el.dataset.fullText) return;
+  if (getComputedStyle(el).textOverflow !== "ellipsis") return;
+  const t = (el.textContent || "").trim();
+  if (t && el.title !== t) { el.title = t; el.dataset.fullText = "1"; }
+}
+if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("mouseover", fullTextOnHover, { passive: true });

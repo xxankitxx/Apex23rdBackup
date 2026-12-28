@@ -1,0 +1,67 @@
+pullback 99 z at trigger 79 first day with it 2026-11-09 at fill only 20
+sign check: corr z with Nifty 60s signed 0.9758164592382219
+A last30 z<-1                              ref=23 days=16 lost=14 won=9 ref_avg=1.75 kept_avg=4.13 gap90=(np.float64(-8.4), np.float64(4.0)) day=-0.65 odd=-1.83 even=0.53 nobest=-1.5 losedays=7>6 luck=21.0
+A last30 z<-1.25                           ref=17 days=12 lost=12 won=5 ref_avg=-0.53 kept_avg=4.54 gap90=(np.float64(-11.1), np.float64(1.9)) day=0.82 odd=-0.21 even=1.84 nobest=0.01 losedays=7>6 luck=8.1
+A last30 z<-1.5                            ref=14 days=9 lost=11 won=3 ref_avg=-3.41 kept_avg=4.95 gap90=(np.float64(-14.3), np.float64(-1.6)) day=2.31 odd=1.61 even=3.01 nobest=1.56 losedays=7>5 luck=0.9
+A last30 z<-1.75                           ref=8 days=6 lost=7 won=1 ref_avg=-4.75 kept_avg=4.37 gap90=(np.float64(-15.3), np.float64(-0.9)) day=1.65 odd=1.61 even=1.69 nobest=1.21 losedays=7>4 luck=2.4
+A last30 z<-2                              ref=6 days=4 lost=6 won=0 ref_avg=-7.63 kept_avg=4.35 gap90=(np.float64(-16.2), np.float64(-9.0)) day=1.73 odd=1.61 even=1.85 nobest=1.29 losedays=7>4 luck=1.6
+A last30 z<-1.5 on cost1                   ref=14 days=9 lost=11 won=3 ref_avg=-3.9600000381469727 kept_avg=4.869999885559082 gap90=(np.float64(-14.7), np.float64(-2.2)) day=2.59 odd=1.67 even=3.5 nobest=1.76 losedays=7>5 luck=0.7
+A last30 z<-1.5 on costr                   ref=14 days=9 lost=11 won=3 ref_avg=-3.14 kept_avg=4.98 gap90=(np.float64(-14.1), np.float64(-1.5)) day=2.2 odd=1.57 even=2.83 nobest=1.57 losedays=6>5 luck=0.8
+A early16 z<-1                             ref=9 days=8 lost=4 won=5 ref_avg=0.12 kept_avg=2.02 gap90=(np.float64(-8.2), np.float64(5.6)) day=-0.2 odd=3.79 even=-4.18 nobest=-0.98 losedays=5>3 luck=38.0
+A early16 z<-1.25                          ref=8 days=7 lost=4 won=4 ref_avg=-2.29 kept_avg=3.18 gap90=(np.float64(-11.4), np.float64(0.8)) day=1.01 odd=3.79 even=-1.76 nobest=0.32 losedays=5>3 luck=21.9
+A early16 z<-1.5                           ref=5 days=4 lost=3 won=2 ref_avg=-5.68 kept_avg=3.21 gap90=(np.float64(-15.7), np.float64(-3.0)) day=1.91 odd=2.49 even=1.33 nobest=1.27 losedays=5>3 luck=5.6
+A early16 z<-1.75                          ref=5 days=4 lost=3 won=2 ref_avg=-5.68 kept_avg=3.21 gap90=(np.float64(-15.7), np.float64(-3.0)) day=1.91 odd=2.49 even=1.33 nobest=1.27 losedays=5>3 luck=5.6
+A early16 z<-2                             ref=3 days=2 lost=1 won=2 ref_avg=-2.25 kept_avg=1.81 gap90=(np.float64(-10.5), np.float64(3.1)) day=0.54 odd=-0.24 even=1.33 nobest=-0.13 losedays=5>5 luck=26.5
+A early16 z<-1.5 on cost1                  ref=5 days=4 lost=3 won=2 ref_avg=-5.869999885559082 kept_avg=3.0899999141693115 gap90=(np.float64(-15.4), np.float64(-3.4)) day=1.98 odd=2.64 even=1.32 nobest=1.33 losedays=5>3 luck=5.0
+A early16 z<-1.5 on costr                  ref=5 days=4 lost=3 won=2 ref_avg=-5.73 kept_avg=3.01 gap90=(np.float64(-15.6), np.float64(-2.8)) day=1.93 odd=2.48 even=1.39 nobest=1.3 losedays=5>3 luck=6.7
+A all46 z<-1                               ref=32 days=24 lost=18 won=14 ref_avg=1.29 kept_avg=3.69 gap90=(np.float64(-7.1), np.float64(2.6)) day=-0.49 odd=0.13 even=-1.11 nobest=-1.04 losedays=12>9 luck=21.6
+A all46 z<-1.25                            ref=25 days=19 lost=16 won=9 ref_avg=-1.09 kept_avg=4.27 gap90=(np.float64(-10.0), np.float64(-0.4)) day=0.89 odd=1.18 even=0.59 nobest=0.37 losedays=12>9 luck=5.1
+A all46 z<-1.5                             ref=19 days=13 lost=14 won=5 ref_avg=-4.01 kept_avg=4.56 gap90=(np.float64(-13.2), np.float64(-3.6)) day=2.17 odd=1.92 even=2.42 nobest=1.68 losedays=12>8 luck=0.5
+A all46 z<-1.75                            ref=13 days=10 lost=10 won=3 ref_avg=-5.11 kept_avg=4.13 gap90=(np.float64(-13.4), np.float64(-4.1)) day=1.74 odd=1.92 even=1.57 nobest=1.46 losedays=12>7 luck=0.5
+A all46 z<-2                               ref=9 days=6 lost=7 won=2 ref_avg=-5.84 kept_avg=3.79 gap90=(np.float64(-12.9), np.float64(-6.6)) day=1.32 odd=0.97 even=1.67 nobest=1.03 losedays=12>9 luck=1.9
+A all46 z<-1.5 on cost1                    ref=19 days=13 lost=14 won=5 ref_avg=-4.460000038146973 kept_avg=4.46999979019165 gap90=(np.float64(-13.4), np.float64(-3.9)) day=2.38 odd=2.01 even=2.74 nobest=1.84 losedays=12>8 luck=0.4
+A all46 z<-1.5 on costr                    ref=19 days=13 lost=14 won=5 ref_avg=-3.82 kept_avg=4.54 gap90=(np.float64(-12.9), np.float64(-3.4)) day=2.11 odd=1.89 even=2.33 nobest=1.7 losedays=11>8 luck=0.5
+
+SINCE THE RULE
+to 26 Nov                                  ref=9 days=7 lost=7 won=2 ref_avg=-6.13 kept_avg=6.46 gap90=(np.float64(-16.8), np.float64(-8.6)) day=2.59 odd=2.46 even=2.71 nobest=2.19 losedays=6>4 luck=0.1
+from 27 Nov                                ref=10 days=6 lost=7 won=3 ref_avg=-2.1 kept_avg=2.45 gap90=(np.float64(-12.4), np.float64(4.2)) day=1.64 odd=1.22 even=2.05 nobest=0.45 losedays=6>4 luck=17.7
+from 30 Nov                                ref=10 days=6 lost=7 won=3 ref_avg=-2.1 kept_avg=2.43 gap90=(np.float64(-13.0), np.float64(4.4)) day=1.72 odd=2.05 even=1.35 nobest=0.48 losedays=6>4 luck=18.6
+           day      a  rr        ep_type    zt    zf   cost      cost1  costr       how
+3   2026-10-28  15512  CE  SPOT-PULLBACK   NaN -1.89 -10.13 -10.030000 -10.13  SMALL_UP
+16  2026-11-05   4008  CE  SPOT-PULLBACK   NaN -2.19   1.95   1.070000   1.95       WON
+17  2026-11-06   5777  CE  SPOT-PULLBACK   NaN -2.60 -10.32 -10.320000 -10.86  SMALL_UP
+18  2026-11-06   7926  PE  SPOT-PULLBACK   NaN -3.09   1.61   1.680000   1.88       WON
+20  2026-11-09   2684  PE    SPOT-RETEST -1.77 -1.77 -11.49 -11.760000 -11.49  STRAIGHT
+24  2026-11-13   1842  PE  SPOT-PULLBACK -1.89 -1.51 -10.11 -10.660000 -10.11      UP_5
+40  2026-11-23   2226  PE    SPOT-RETEST -1.55 -1.03  -8.69  -8.690000  -8.49  SMALL_UP
+43  2026-11-25   2307  CE  SPOT-PULLBACK -3.25 -3.25  -0.58  -0.780000  -0.71     UP_10
+45  2026-11-25  16203  PE  SPOT-PULLBACK -2.11 -3.39  -7.40  -7.860000  -7.40     UP_10
+56  2026-12-04   2067  CE  SPOT-PULLBACK -1.70 -1.61 -10.56 -10.560000 -10.56  SMALL_UP
+57  2026-12-04   4008  PE  SPOT-PULLBACK -2.40 -4.12 -12.92 -15.500000  -9.70      UP_5
+59  2026-12-04  17234  CE  SPOT-PULLBACK -1.67 -1.63   2.85   3.370000   2.85       WON
+62  2026-12-08   5397  CE    SPOT-RETEST -1.73 -3.02 -10.38 -12.670000 -10.38  SMALL_UP
+69  2026-12-14   2630  PE  SPOT-PULLBACK -1.61 -1.75  20.38  19.860001  20.38       WON
+71  2026-12-14   4896  CE  SPOT-PULLBACK -1.59 -1.64  -3.29  -3.310000  -3.29     UP_10
+76  2026-12-16   1501  CE  SPOT-PULLBACK -2.57 -2.15 -10.15  -9.370000 -10.17      UP_5
+77  2026-12-16   3770  PE  SPOT-PULLBACK -2.40 -2.44  -3.50  -3.190000  -3.74      UP_5
+90  2026-12-22  19171  PE    SPOT-RETEST -1.83 -1.76  17.84  15.220000  17.84       WON
+93  2026-12-23   3337  CE  SPOT-PULLBACK -2.74 -3.30 -11.22 -11.220000 -10.42      UP_5
+trigger vs fill reading: both under -1.5 14 trigger only 1 fill only 6
+trigger-reading days, FILL reading         ref=20 days=14 lost=12 won=8 ref_avg=0.25 kept_avg=4.18 gap90=(np.float64(-9.9), np.float64(2.7)) day=0.08 odd=-1.83 even=1.99 nobest=-0.45 losedays=8>6 luck=14.9
+
+other books, 46 sessions
+edge_gate_only                             ref=18 days=12 lost=11 won=7 ref_avg=-5.15 kept_avg=0.58 gap90=(np.float64(-12.9), np.float64(1.9)) day=1.79 odd=0.17 even=3.41 nobest=0.64 losedays=21>18 luck=8.0
+edge_gate_trail                            ref=18 days=12 lost=12 won=6 ref_avg=-3.39 kept_avg=1.52 gap90=(np.float64(-9.7), np.float64(0.3)) day=1.19 odd=-0.31 even=2.68 nobest=0.43 losedays=21>18 luck=3.7
+edge_bracket_only                          ref=30 days=17 lost=23 won=7 ref_avg=-4.73 kept_avg=1.64 gap90=(np.float64(-9.6), np.float64(-3.0)) day=4.13 odd=2.91 even=5.35 nobest=2.7 losedays=21>19 luck=0.3
+edge_breakout                              ref=17 days=16 lost=11 won=6 ref_avg=-3.05 kept_avg=-0.54 gap90=(np.float64(-6.9), np.float64(2.3)) day=1.35 odd=-0.16 even=2.86 nobest=1.09 losedays=25>24 luck=24.3
+spot_pb45                                  ref=32 days=19 lost=15 won=17 ref_avg=0.33 kept_avg=-2.77 gap90=(np.float64(-3.8), np.float64(11.3)) day=0.21 odd=1.03 even=-0.6 nobest=-1.07 losedays=27>25 luck=65.0
+spot_pb45_r002                             ref=7 days=4 lost=2 won=5 ref_avg=-1.92 kept_avg=4.83 gap90=(np.float64(-22.7), np.float64(10.2)) day=0.69 odd=2.53 even=-1.15 nobest=-0.59 losedays=2>2 luck=26.7
+t28_gap                                    ref=30 days=16 lost=18 won=12 ref_avg=-1.34 kept_avg=0.11 gap90=(np.float64(-5.3), np.float64(2.6)) day=0.97 odd=0.05 even=1.88 nobest=0.29 losedays=27>25 luck=26.7
+t28_all                                    ref=67 days=31 lost=46 won=21 ref_avg=-1.99 kept_avg=-0.27 gap90=(np.float64(-3.7), np.float64(0.3)) day=3.11 odd=2.96 even=3.26 nobest=2.47 losedays=25>24 luck=9.0
+spot_dual                                  ref=39 days=21 lost=23 won=16 ref_avg=-0.04 kept_avg=-0.79 gap90=(np.float64(-4.4), np.float64(6.8)) day=0.38 odd=1.0 even=-0.23 nobest=-0.71 losedays=28>25 luck=54.7
+lvl_trail                                  ref=30 days=17 lost=18 won=12 ref_avg=-1.29 kept_avg=0.1 gap90=(np.float64(-5.7), np.float64(3.0)) day=1.38 odd=0.83 even=1.92 nobest=0.64 losedays=27>25 luck=17.7
+random_entry                               ref=1 days=1 lost=0 won=1 ref_avg=2.87 kept_avg=-1.24 gap90=(np.float64(0.5), np.float64(5.0)) day=-0.06 odd=-0.12 even=0.0 nobest=-0.06 losedays=32>32 luck=75.0
+c20_9y                                     ref=0
+spot_orb45                                 ref=0
+spot_dc12_t12                              ref=77 days=35 lost=49 won=28 ref_avg=-0.62 kept_avg=-0.34 gap90=(np.float64(-1.6), np.float64(1.1)) day=1.53 odd=2.39 even=0.67 nobest=0.58 losedays=30>30 luck=30.0
+[waited 0 s, ran 9 s, 131 MB]

@@ -1,0 +1,115 @@
+{
+ "tag": "tidy_fixed",
+ "args": {
+  "frames": 20,
+  "rate": 10.0,
+  "burst": 0,
+  "idle": 0.0,
+  "flood": 0,
+  "hook": false,
+  "race": false,
+  "suspend": 0.0,
+  "stall": 0.0,
+  "t0": "11:00",
+  "jump": "",
+  "encode_only": false,
+  "copy": true,
+  "lock": 0.0,
+  "busy": false,
+  "tag": "tidy_fixed",
+  "orphan": false
+ },
+ "cores": 16,
+ "started": "03:54:45",
+ "worker_pid": 18072,
+ "shm": "wnsm_47a962b2",
+ "startup": {
+  "wall_s": 8.32,
+  "cpu_s": 7.73,
+  "rss_mb": 78.6,
+  "threads": 7,
+  "nice": "16384",
+  "cmdline": [
+   "-B",
+   "-m",
+   "research.audits.doc210.live_worker",
+   "wnsm_47a962b2"
+  ],
+  "n_procs": 2
+ },
+ "first_frame": {
+  "wall_s": 0.01,
+  "cpu_s": 0.25,
+  "rss_mb": 210.6
+ },
+ "paced": {
+  "frames": 20,
+  "rate_hz": 10.0,
+  "send_wall_s": 1.91,
+  "drain_wall_s": 1.93,
+  "worker_cpu_s": 0.156,
+  "cpu_ms_per_frame": 7.812,
+  "cpu_pct_of_one_core": 8.1,
+  "peak_backlog_frames": 1,
+  "rss_mb": 211.6,
+  "paused": false,
+  "sender_ms_median": 0.5711,
+  "sender_thread_cpu_ms_per_frame": 0.7812,
+  "sender_ms_max": 1.1786
+ },
+ "report_after_paced": {
+  "status": "Tracking",
+  "asof": "11:00:00",
+  "steps": 1,
+  "sent": 2,
+  "consumed": 1,
+  "gaps": 0,
+  "issues": [],
+  "input_warning": "",
+  "coverage": [
+   "Late start. Compare the observed period only."
+  ],
+  "comparable": true,
+  "lag_ms": 0.0
+ },
+ "final": {
+  "sent": 21,
+  "consumed": 21,
+  "fault": 0,
+  "paused": false,
+  "detail": "",
+  "logs": [],
+  "rss_mb": 211.6,
+  "total_cpu_s": 8.14,
+  "io": {
+   "read_count": 1545,
+   "write_count": 32,
+   "read_bytes": 15621773,
+   "write_bytes": 169302,
+   "other_count": 37869,
+   "other_bytes": 908980
+  },
+  "threads": 7
+ },
+ "close": {
+  "wall_s": 0.52,
+  "returncode": 0,
+  "ring_released": true,
+  "report": {
+   "status": "Stopped",
+   "asof": "11:00:02",
+   "steps": 21,
+   "sent": 21,
+   "consumed": 21,
+   "gaps": 0,
+   "issues": [],
+   "input_warning": "",
+   "coverage": [
+    "Late start. Compare the observed period only.",
+    "Stopped before the usual flatten time. Partial session only."
+   ],
+   "comparable": true,
+   "lag_ms": 0.0
+  }
+ }
+}

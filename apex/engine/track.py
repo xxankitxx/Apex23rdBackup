@@ -18,7 +18,7 @@ import glob
 import json
 import os
 
-from .. import config
+from .. import book_names, config
 
 PATH = os.path.join(config.LEARN_DIR, "prob_record.json")
 PT_CUT = 0.45            # forecast brain: chance of the target first; the one split looked at on the live trades
@@ -134,7 +134,7 @@ def line(pos, src=None, rec=None):
         if not B or not B.get("all") or B["all"]["n"] < MIN_N:
             return None
         last = (rec.get("days") or ["?"])[-1]
-        s = f"Checked record, live trades of {src} to {last}: {_say(B['all'])}."
+        s = f"Checked record, live trades of {book_names.short(src)} to {last}: {_say(B['all'])}."
         bd = bands(pos)
         fc, cv = pos.get("fc") or {}, pos.get("conviction") or {}
         if "fc" in bd:

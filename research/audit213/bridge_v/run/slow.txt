@@ -1,0 +1,8 @@
+bridge file D:\ApexOptions\research\audits\doc210\live_bridge.py python C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+  first beat 9.6s
+SHADOW 24 tracking 24 paper pairs. Session 2ecc6c61. http://127.0.0.1:9497/shadow-24
+  tracking, caught up 10.1s sent 91
+RESULT slow: sent 1481 read 1478 paused False fault None beat 9.57220260000031 tracking 10.076019600004656
+close 0.09s err None code 0
+survivors []
+report Stopped steps 1481 sent 1481 issues []

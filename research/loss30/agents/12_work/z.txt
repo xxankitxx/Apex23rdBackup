@@ -1,0 +1,22 @@
+two years 473 days 53894
+other x5 over 8.1 n 2197 avg -0.48 rest -0.53 gap 0.05 (-0.28,0.39) {'2024': np.float64(-0.5), '2025': np.float64(0.05), '2026': np.float64(0.2)}
+other x30 over 8.1 n 2197 avg -0.99 rest -0.82 gap -0.16 (-0.67,0.33) {'2024': np.float64(-0.43), '2025': np.float64(-0.45), '2026': np.float64(0.43)}
+other x5 over 3.0 n 9076 avg -0.61 rest -0.51 gap -0.10 (-0.24,0.04) {'2024': np.float64(-0.18), '2025': np.float64(-0.15), '2026': np.float64(-0.0)}
+other x30 over 3.0 n 9076 avg -0.8 rest -0.84 gap 0.03 (-0.24,0.31) {'2024': np.float64(0.22), '2025': np.float64(0.01), '2026': np.float64(0.04)}
+other x5 over 8.0 n 2269 avg -0.45 rest -0.54 gap 0.09 (-0.22,0.39) {'2024': np.float64(-0.51), '2025': np.float64(0.08), '2026': np.float64(0.26)}
+other x30 over 8.0 n 2269 avg -0.91 rest -0.83 gap -0.08 (-0.57,0.41) {'2024': np.float64(-0.17), '2025': np.float64(-0.42), '2026': np.float64(0.55)}
+expiry x5 over 8.1 n 1680 avg -0.7 rest -0.79 gap 0.08 (-0.51,0.65) {'2024': np.float64(0.15), '2025': np.float64(0.6), '2026': np.float64(-0.43)}
+expiry x30 over 8.1 n 1680 avg -0.79 rest -1.2 gap 0.41 (-0.24,1.06) {'2024': np.float64(0.5), '2025': np.float64(0.77), '2026': np.float64(0.05)}
+expiry x5 over 8.1 n 1703 avg -0.64 rest -0.8 gap 0.16 (-0.44,0.77) {'2024': np.float64(0.15), '2025': np.float64(0.72), '2026': np.float64(-0.4)}
+expiry x30 over 8.1 n 1703 avg -0.74 rest -1.21 gap 0.47 (-0.19,1.10) {'2024': np.float64(0.5), '2025': np.float64(0.87), '2026': np.float64(0.07)}
+expiry x5 over 24.0 n 426 avg -0.8 rest -0.77 gap -0.03 (-1.31,1.16) {'2024': np.float64(-1.55), '2025': np.float64(1.12), '2026': np.float64(-1.34)}
+expiry x30 over 24.0 n 426 avg -0.79 rest -1.13 gap 0.34 (-0.94,1.65) {'2024': np.float64(-1.85), '2025': np.float64(1.42), '2026': np.float64(-0.78)}
+avg10 last30 same day, same book gap -0.27 (-0.55,-0.02)
+avg10 last30 same day gap -0.51 (-0.91,-0.18) cost part: spread of marked 0.221 rest 0.212 price 167.9 176.4
+avg10 early16 same day, same book gap -0.14 (-0.73,0.40)
+avg10 early16 same day gap -0.57 (-1.42,0.24) cost part: spread of marked 0.225 rest 0.208 price 178.9 190.0
+spread last30 same day, same book gap -0.43 (-0.72,-0.14)
+spread last30 same day gap -0.45 (-0.79,-0.15) cost part: spread of marked 0.277 rest 0.204 price 161.2 177.7
+spread early16 same day, same book gap -0.69 (-1.46,0.01)
+spread early16 same day gap -0.88 (-1.75,-0.04) cost part: spread of marked 0.278 rest 0.203 price 170.4 189.4
+[waited 255 s, ran 11 s, 159 MB]

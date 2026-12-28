@@ -9,7 +9,7 @@ the same thing everywhere (time-based, so replay at any speed is identical).
 import numpy as np
 
 from .. import config
-from ..table import copy_rows
+from ..table import ROW_DTYPE, copy_rows
 
 HZ = 10
 WIN = 60 * HZ          # 60 s of 10 Hz samples
@@ -67,14 +67,28 @@ class Market:
         ttq[ttq <= 0] = np.nan              # council m19: a 0 count is "no data", not a real level
         self.ttq[:, k] = ttq
         has_depth = np.isfinite(snap["bq"][:, 0]) & (snap["depth_ns"] > 0)
-        bq = np.nansum(snap["bq"], axis=1)
-        aq = np.nansum(snap["aq"], axis=1)
-        bo = np.nansum(snap["bo"], axis=1)
-        ao = np.nansum(snap["ao"], axis=1)
-        self.sb[:, k] = np.where(has_depth, bq, snap["bqty"])
-        self.ss[:, k] = np.where(has_depth, aq, snap["aqty"])
-        self.sbo[:, k] = np.where(has_depth, bo, np.nan)
-        self.sso[:, k] = np.where(has_depth, ao, np.nan)
+        policy = np.geterr()
+        if (getattr(snap, "dtype", None) != ROW_DTYPE
+                or policy["invalid"] == "raise" or policy["over"] == "raise"):
+            # Standalone sources can have mixed dtypes and different depths.
+            bq, aq, bo, ao = (np.nansum(snap[name], axis=1) for name in ("bq", "aq", "bo", "ao"))
+        elif has_depth.any():
+            # Keep rows contiguous within a level so the reduction can add
+            # whole vectors. Each row still sums its five levels in order.
+            depth = np.asarray((snap["bq"].T, snap["aq"].T, snap["bo"].T, snap["ao"].T))
+            depth[np.isnan(depth)] = 0
+            bq, aq, bo, ao = depth.sum(axis=1)
+        else:
+            self.sb[:, k] = snap["bqty"]
+            self.ss[:, k] = snap["aqty"]
+            self.sbo[:, k] = np.nan
+            self.sso[:, k] = np.nan
+            bq = None
+        if bq is not None:
+            self.sb[:, k] = np.where(has_depth, bq, snap["bqty"])
+            self.ss[:, k] = np.where(has_depth, aq, snap["aqty"])
+            self.sbo[:, k] = np.where(has_depth, bo, np.nan)
+            self.sso[:, k] = np.where(has_depth, ao, np.nan)
         tb, ts = snap["tbq"].astype(float), snap["tsq"].astype(float)
         self.tbq[:, k] = np.where(tb > 0, tb, np.nan)
         self.tsq[:, k] = np.where(ts > 0, ts, np.nan)
@@ -104,7 +118,7 @@ class Market:
             return self.k
         n = min(self.count, WIN)
         target = self.now - secs
-        return int(np.argmin(np.abs(self.t[:n] - target)))
+        return int(np.abs(self.t[:n] - target).argmin())
 
     def change(self, arr, secs):
         return arr[:, self.k] - arr[:, self.ago(secs)]
@@ -118,4 +132,5 @@ class Market:
         j = self.ago(secs)
         a, b = self.tbq[:, j], self.tsq[:, j]
         with np.errstate(divide="ignore", invalid="ignore"):
-            return np.where((a + b) > 0, (a - b) / (a + b), np.nan)
+            total = a + b
+            return np.where(total > 0, (a - b) / total, np.nan)

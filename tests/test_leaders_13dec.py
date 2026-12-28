@@ -1,6 +1,7 @@
 """13 Dec: the day's three best books and where each stands against the account's trade (apex/engine/tradecard/leaders.py)."""
 import time
 
+from apex import book_names
 from apex.engine.tradecard import leaders as L, stat
 
 
@@ -36,7 +37,7 @@ def test_ranking_open_profit_ties_and_untraded_last():
     b = v["books"][0]
     assert b["day_pnl_pct"] == 16.0 and b["open_pnl_pct"] == 12.0 and b["trades"] == 1
     top = v["own"]
-    assert top["name"] == "Leader" and top["is_account"] and top["is_source"] and top["family"] == "Leader" and top["rank"] == 1
+    assert top["name"] == book_names.name("ts_c20_9y") and top["is_account"] and top["is_source"] and top["family"] == "Leader" and top["rank"] == 1
     assert not v["books"][0]["is_account"] and not v["books"][0]["is_source"]
     assert L.top_books(books, {"side": "CE"})["own"] is None and L.top_books(books, {"side": "CE"})["books"][0]["key"] == "ts_c20_9y"
     v3 = L.top_books(books, CE)
@@ -146,11 +147,11 @@ def test_adapter_on_an_engine_shaped_object():
     assert sorted(r["key"] for r in rows) == ["broken", "fade20", "noise_brk", "none_trades", "spot_orb45", "ts_c20_9y"]
     v = L.top_books(rows, {"side": "CE", "book": "ts_c20_9y"})
     a, (b, c) = v["own"], v["books"][:2]
-    assert (a["key"], a["name"], a["day_pnl_pct"], a["trades"], a["lost"], a["won"]) == ("ts_c20_9y", "Leader", 18.0, 2, 1, 1)
+    assert (a["key"], a["name"], a["day_pnl_pct"], a["trades"], a["lost"], a["won"]) == ("ts_c20_9y", book_names.name("ts_c20_9y"), 18.0, 2, 1, 1)
     assert (a["stance"], a["side"], a["since"], a["held_min"], a["open_pnl_pct"]) == ("with", "CE", "10:20:00", 5.0, 8.0)
     assert a["last"] == {"side": "CE", "pnl_pct": 20.0, "t_out": "10:00:00"} and a["is_account"] and a["is_source"]
     assert (b["key"], b["stance"], b["open_pnl_pct"], b["day_pnl_pct"], b["is_account"]) == ("fade20", "against", 0.0, 15.0, False)
-    assert (c["key"], c["name"], c["stance"], c["since"], c["is_account"]) == ("spot_orb45", "Opening range", "flat", "10:05:00", True)
+    assert (c["key"], c["name"], c["stance"], c["since"], c["is_account"]) == ("spot_orb45", book_names.name("spot_orb45"), "flat", "10:05:00", True)
     assert v["counted"] == 6 and v["traded"] == 3
     # the kept sums are refreshed when a trade is added, and a call without a clock or a cache still works
     eng.books["spot_orb45"].trades.append(tr("PE", 30.0, "10:40:00"))

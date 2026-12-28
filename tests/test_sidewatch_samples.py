@@ -103,7 +103,8 @@ def test_no_unconfirmed_pivot_and_correct_turnover(monkeypatch):
     d.avg[119, 0] = 96.
     assert watch.minute(d, 298)["samples"]["CE"]["pivots"] == []
     assert watch.minute(d, 299)["samples"]["CE"]["pivots"] == [
-        {"kind": "high", "t": "09:17", "known": "09:20", "line": 102.67}]
+        {"kind": "high", "t": "09:17", "known": "09:20", "line": 102.67,
+         "rank": 500.0, "broke": False, "prominence": 10.0, "departure": 10.0}]
 
 
 def test_optional_enrichment_cannot_change_original_panel(monkeypatch):

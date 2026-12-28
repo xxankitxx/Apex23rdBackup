@@ -1,0 +1,213 @@
+{
+ "changes": [
+  {
+   "day": "2026-10-22",
+   "book": "apex_edge",
+   "side": "CE",
+   "hour": 11.55,
+   "ret": -10.1,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-10-22",
+   "book": "fade_switch",
+   "side": "PE",
+   "hour": 11.71,
+   "ret": 2.9,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-22",
+   "book": "fade_switch",
+   "side": "PE",
+   "hour": 11.75,
+   "ret": 5.4,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-22",
+   "book": "fade_switch",
+   "side": "PE",
+   "hour": 11.77,
+   "ret": 6.4,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-23",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 11.19,
+   "ret": -10.1,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-10-23",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 11.29,
+   "ret": 5.6,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-23",
+   "book": "fade_switch",
+   "side": "PE",
+   "hour": 11.68,
+   "ret": 5.2,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-23",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 12.97,
+   "ret": 1.2,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-10-23",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 13.16,
+   "ret": 4.1,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-26",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 11.93,
+   "ret": -2.9,
+   "where": "new only"
+  },
+  {
+   "day": "2026-10-29",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 12.98,
+   "ret": -6.6,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-11-16",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 11.09,
+   "ret": 1.8,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-11-16",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 11.17,
+   "ret": 7.5,
+   "where": "new only"
+  },
+  {
+   "day": "2026-11-26",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 11.9,
+   "ret": -9.7,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-11-26",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 11.95,
+   "ret": -2.1,
+   "where": "new only"
+  },
+  {
+   "day": "2026-11-26",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 12.08,
+   "ret": 4.9,
+   "where": "new only"
+  },
+  {
+   "day": "2026-11-27",
+   "book": "apex_edge",
+   "side": "PE",
+   "hour": 11.65,
+   "ret": -11.2,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-11-27",
+   "book": "noise_brk",
+   "side": "PE",
+   "hour": 11.7,
+   "ret": -11.5,
+   "where": "new only"
+  },
+  {
+   "day": "2026-11-27",
+   "book": "apex_edge",
+   "side": "CE",
+   "hour": 12.1,
+   "ret": 0.3,
+   "where": "alpha only"
+  },
+  {
+   "day": "2026-11-27",
+   "book": "fade_switch",
+   "side": "PE",
+   "hour": 12.2,
+   "ret": 4.1,
+   "where": "new only"
+  },
+  {
+   "day": "2026-11-27",
+   "book": "fade_switch",
+   "side": "PE",
+   "hour": 12.31,
+   "ret": 6.0,
+   "where": "new only"
+  },
+  {
+   "day": "2026-11-27",
+   "book": "fade_switch",
+   "side": "CE",
+   "hour": 12.9,
+   "ret": -3.3,
+   "where": "new only"
+  }
+ ],
+ "score": {
+  "name": "swap_edge1113_fade15",
+  "lost": 78,
+  "trades": 233,
+  "lost_change": -1,
+  "end_rs": 373066161847,
+  "x": 2.117,
+  "x_first18": 1.757,
+  "x_last18": 1.205,
+  "x_live": 1.0,
+  "x_costs": 1.053,
+  "x_nobig": 2.122,
+  "fall": -43.9,
+  "big": 44,
+  "alpha_big": 44,
+  "refused": [
+   6,
+   6,
+   0
+  ],
+  "days": [
+   6,
+   1,
+   29
+  ],
+  "passes": true,
+  "strict": true,
+  "dec14_15": [
+   9,
+   18,
+   75719
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+last30 spot_dc12_t12 n 593 lost 405 days lost 20 / 29 straight 23% before +0.19 [-0.23,+0.67] after -0.34 [-0.75,+0.15] costs only 21 | normal 475 -0.19 [-0.49,+0.12] | expiry 118 +1.71 [+0.15,+3.54] Rs/day on fresh lakh -8126
+last30 spot_dc12_t12_1130 n 526 lost 369 days lost 21 / 29 straight 25% before -0.19 [-0.54,+0.16] after -0.71 [-1.06,-0.36] costs only 19 | normal 475 -0.19 [-0.48,+0.12] | expiry 51 -0.22 [-2.46,+1.98] Rs/day on fresh lakh -12684
+last30 spot_dc12_t12_first n 1166 lost 768 days lost 22 / 29 straight 24% before +0.09 [-0.14,+0.34] after -0.43 [-0.66,-0.19] costs only 37 | normal 944 -0.09 [-0.30,+0.12] | expiry 222 +0.85 [+0.23,+1.57] Rs/day on fresh lakh -20652
+last30 spot_dc12_t12_first_r003 n 1128 lost 742 days lost 24 / 29 straight 24% before +0.05 [-0.18,+0.29] after -0.47 [-0.71,-0.24] costs only 33 | normal 917 -0.11 [-0.33,+0.12] | expiry 211 +0.73 [+0.02,+1.42] Rs/day on fresh lakh -21259
+last30 spot_dc12_t12_nolock n 592 lost 409 days lost 21 / 29 straight 23% before +0.05 [-0.32,+0.48] after -0.47 [-0.85,-0.03] costs only 21 | normal 475 -0.19 [-0.48,+0.11] | expiry 117 +1.04 [-0.40,+2.64] Rs/day on fresh lakh -11215
+last30 spot_dc12_t12_r002 n 132 lost 81 days lost 5 / 14 straight 12% before +1.72 [+0.23,+3.23] after +1.16 [-0.29,+2.74] costs only 3 | normal 14 +1.77 [-0.08,+4.18] | expiry 118 +1.71 [+0.25,+3.28] Rs/day on fresh lakh 7565
+last30 random_entry n 164 lost 107 days lost 19 / 30 straight 21% before -0.15 [-1.47,+1.35] after -0.68 [-2.00,+0.77] costs only 4 | normal 139 -0.75 [-1.71,+0.23] | expiry 25 +3.14 [-3.72,+9.94] Rs/day on fresh lakh -3481
+early16 spot_dc12_t12 n 328 lost 217 days lost 10 / 15 straight 25% before +0.11 [-0.43,+0.68] after -0.40 [-0.93,+0.20] costs only 14 | normal 293 +0.37 [-0.14,+0.97] | expiry 35 -2.00 [-2.43,-1.37] Rs/day on fresh lakh -8353
+early16 spot_dc12_t12_1130 n 311 lost 204 days lost 9 / 15 straight 25% before +0.32 [-0.18,+0.89] after -0.20 [-0.70,+0.36] costs only 11 | normal 293 +0.37 [-0.14,+0.94] | expiry 18 -0.50 [-2.56,+0.81] Rs/day on fresh lakh -4081
+early16 spot_dc12_t12_first n 574 lost 379 days lost 11 / 14 straight 26% before +0.23 [-0.23,+0.66] after -0.29 [-0.74,+0.15] costs only 25 | normal 486 +0.21 [-0.09,+0.47] | expiry 88 +0.35 [-1.86,+2.33] Rs/day on fresh lakh -11660
+early16 spot_dc12_t12_nolock n 328 lost 217 days lost 10 / 15 straight 25% before +0.08 [-0.48,+0.65] after -0.43 [-1.02,+0.17] costs only 14 | normal 293 +0.37 [-0.14,+0.95] | expiry 35 -2.29 [-2.66,-1.69] Rs/day on fresh lakh -8665
+normal entry 176.85 cost %  0.515 = Nifty points 1.64 win needed 0.402 won 0.322
+expiry entry 93.17500000000001 cost %  0.548 = Nifty points 0.7 win needed 0.352 won 0.379
+straight: best in 10 min after the sale, option % {'count': 415.0, 'mean': 8.2, 'std': 10.7, 'min': 0.0, '25%': 2.2, '50%': 5.0, '75%': 10.1, 'max': 74.0} share back above cost price 0.5710843373493976
+expiry prem300>30 69 -2.529014492753623 45 days 6 {'2026-11-17': {'size': 5, 'mean': 2.9}, '2026-11-23': {'size': 9, 'mean': -3.5}, '2026-12-01': {'size': 11, 'mean': 0.4}, '2026-12-08': {'size': 13, 'mean': -8.4}, '2026-12-15': {'size': 11, 'mean': -0.3}, '2026-12-22': {'size': 20, 'mean': -2.4}} won big refused 7
+early 16 -3.4246250000000003 3 rest -0.4634766355140183
+spot_dc12_t12 worst days {'2026-11-27': -53.0, '2026-11-12': -43.0, '2026-12-08': -40.0} best {'2026-11-17': 57.0, '2026-12-15': 63.0, '2026-12-22': 76.0}
+spot_dc12_t12_first worst days {'2026-12-21': -76.0, '2026-12-02': -54.0, '2026-11-26': -50.0} best {'2026-12-11': 29.0, '2026-11-23': 38.0, '2026-11-17': 73.0}
+[waited 3 s, ran 10 s, 123 MB]

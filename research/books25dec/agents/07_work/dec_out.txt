@@ -1,0 +1,175 @@
+LEADERS days 45 first place changes 12 top-3 set changes 27 a top-3 book really lost 5 avg kept 2.2666666666666666
+('2026-10-28', 'spot_dual', np.float64(24.8), np.float64(21.7), '->', 'spot_orb45', np.float64(21.7))
+('2026-10-29', 't28_all', np.float64(39.5), np.float64(28.5), '->', 'spot_ft_prem10', np.float64(29.6))
+('2026-11-12', 'n01_ctl_price', np.float64(32.6), np.float64(-5.4), '->', 't28_fwd', np.float64(21.7))
+('2026-11-13', 'spot_ft_prem10', np.float64(46.7), np.float64(35.4), '->', 't28_all', np.float64(37.0))
+('2026-11-16', 'n02_ctl_mr', np.float64(81.6), np.float64(57.3), '->', 't28_fill', np.float64(67.9))
+('2026-11-18', 'fade_switch_r002', np.float64(35.1), np.float64(16.6), '->', 't28_fill', np.float64(16.7))
+('2026-12-02', 't28_core_fill', np.float64(22.4), np.float64(14.0), '->', 'noise_brk', np.float64(19.8))
+('2026-12-03', 'n06_ctl_breadth', np.float64(41.3), np.float64(8.9), '->', 'rev_fbreak', np.float64(19.9))
+('2026-12-14', 'p05_adaptive', np.float64(69.4), np.float64(29.9), '->', 'p02_clock', np.float64(31.6))
+('2026-12-18', 'spot_ft_prem10', np.float64(42.1), np.float64(33.6), '->', 'c20_8x', np.float64(37.4))
+('2026-12-21', 'n01_ctl_price', np.float64(65.2), np.float64(41.6), '->', 'noise_brk', np.float64(44.6))
+('2026-12-24', 'n02_ctl_mr', np.float64(32.4), np.float64(-0.8), '->', 't28_fill', np.float64(25.8))
+BOOK DAYS green by rule 1568 of 3664 really red 235 reverse 20
+unmatched 0
+rule challengers passing 0 | leave-one-out yes 54 | ahead of conductor 108 | top 5 by t [('conductor_av', 14.14, 1.88), ('apex_edge', 10.66, 1.46), ('conductor_rg', 6.28, 1.4), ('mem_brk', 14.08, 1.27), ('conductor_cxe', 13.05, 1.27)]
+  best surviving record (362.551, 'edge_bracket_only') conductor (193, 123.66999999999999) books at KILL 23
+  controls [('futures_only', -2.84, -0.4), ('random_entry', 0.45, 0.05), ('premium_momentum', 12.29, 1.4)]
+honest challengers passing 0 | leave-one-out yes 60 | ahead of conductor 100 | top 5 by t [('conductor_av', 14.47, 1.87), ('apex_edge', 12.34, 1.66), ('mem_brk', 15.89, 1.33), ('sq_expand', 8.87, 1.31), ('conductor_rg', 6.28, 1.29)]
+  best surviving record (291.2594283704442, 'apex_edge') conductor (193, 32.55442305718715) books at KILL 30
+  controls [('futures_only', -4.26, -0.58), ('random_entry', -0.23, -0.02), ('premium_momentum', 15.4, 1.72)]
+type <class 'dict'>
+2026-10-17 <class 'dict'>
+rows 51122 unmatched 366
+R-001  ('failed', [(1, False, 0.2448, 0.0492, '2_4_5_5b')]) ('failed', [(1, False, -0.1562, -0.3922, '2_4_5_5b')])
+R-002/spot_dc12_t12  ('failed', [(1, False, 0.8952, 0.0007, '4_5b')]) ('failed', [(1, False, 0.386, -0.5299, '4_5b')])
+R-002/spot_pb45  ('under_test', [(1, None, 3.698, -0.829, '1_4_5b')]) ('under_test', [(1, None, 2.9551, -1.3472, '1_4_5b')])
+R-002/spot_orb45  ('under_test', [(1, None, 10.9518, 2.5736, '5b')]) ('under_test', [(1, None, 11.3045, 2.4197, '5b')])
+R-002/m1.5_s0.4  ('under_test', [(1, None, 1.4176, -0.2522, '5_5b')]) ('under_test', [(1, None, 0.6598, -0.7013, '4_5_5b')])
+R-002/gap3_s0.4  ('under_test', [(1, None, 4.7838, 1.6383, '5_5b')]) ('under_test', [(1, None, 3.7021, 1.2806, '5_5b')])
+R-002/fade_switch  ('failed', [(1, False, -0.0766, -0.2069, '4_5_5b')]) ('failed', [(1, False, -0.5785, -0.7004, '4_5_5b')])
+R-002/c20_9x  ('failed', [(1, False, 4.819, 2.877, '3_5_5b')]) ('failed', [(1, False, 4.3487, 2.4292, '5_5b')])
+R-003/spot_dc12_t12_first  ('failed', [(1, False, -0.0531, -0.0035, '5_')]) ('failed', [(1, False, -0.2109, -0.1475, '5_')])
+R-003/spot_orb45  ('under_test', [(1, None, 3.733, 2.5736, '5_5b')]) ('under_test', [(1, None, 3.5918, 2.4197, '5_5b')])
+R-003/m1.5_s0.4  ('failed', [(1, False, -0.4064, -0.4064, '5_5b')]) ('failed', [(1, False, -0.8179, -0.8179, '5_5b')])
+R-003/gap3_s0.4  ('under_test', [(1, None, 1.6383, 1.6383, '5_5b')]) ('under_test', [(1, None, 1.2806, 1.2806, '5_5b')])
+R-004/c20_9x  ('failed', [(1, False, 3.7226, 2.877, '5_5b')]) ('failed', [(1, False, 3.281, 2.4292, '5_5b')])
+R-005/spot_orb45  ('failed', [(1, False, 2.5606, 2.5606, '5_5b')]) ('failed', [(1, False, 2.3505, 2.3505, '5_5b')])
+R-006  ('failed', [(1, False, -0.0881, 0.1519, '5_5b')]) ('failed', [(1, False, -0.7477, -0.5007, '5_5b')])
+R-007  ('failed', [(1, False, 0.8927, 1.0699, '5_5b')]) ('failed', [(1, False, 0.2237, 0.4006, '5_5b')])
+R-008  ('failed', [(1, False, 1.2982, 1.0699, '3_5_')]) ('failed', [(1, False, 0.6169, 0.4006, '5_5b')])
+R-009  ('passed_first_window', [(1, True, 3.3026, 1.2177, '1_2_3_4_5_5b'), (2, None, 5.6297, 3.3314, '3_5_5b')]) ('passed_first_window', [(1, True, 3.276, 1.021, '1_2_3_4_5_5b'), (2, None, 4.6653, 2.8551, '3_5_5b')])
+R-010  ('failed', [(1, False, 0.4042, 1.2924, '5_')]) ('failed', [(1, False, 0.3295, 1.2116, '5_')])
+R-011  ('failed', [(1, False, -0.0581, -0.6383, '4_5b')]) ('failed', [(1, False, -0.5079, -1.229, '4_5b')])
+R-012  ('failed', [(1, False, 1.223, 0.8927, '3_5_5b')]) ('failed', [(1, False, 0.5618, 0.2237, '5_5b')])
+R-013  ('failed', [(1, False, 1.111, 0.8927, '3_5_5b')]) ('failed', [(1, False, 0.4379, 0.2237, '5_5b')])
+R-014  ('failed', [(1, False, 2.0601, 1.3915, '3_5_')]) ('failed', [(1, False, 1.4757, 0.7287, '5_')])
+R-015  ('failed', [(1, False, 1.9632, 1.3915, '3_5_5b')]) ('failed', [(1, False, 1.3045, 0.7287, '3_4_5_5b')])
+R-016  ('failed', [(1, False, 1.0883, 1.3915, '3_5_')]) ('failed', [(1, False, 0.4234, 0.7287, '5_')])
+R-017  ('failed', [(1, False, 2.1359, 2.0979, '5_5b')]) ('failed', [(1, False, 1.6344, 1.6051, '5_5b')])
+R-018  ('failed', [(1, False, 2.6003, 2.681, '5_')]) ('failed', [(1, False, 2.0894, 2.1747, '5_')])
+R-019  ('not scored', []) ('not scored', [])
+R-020  ('not scored', []) ('not scored', [])
+R-021  ('not scored', []) ('not scored', [])
+R-022  ('not scored', []) ('not scored', [])
+R-023  ('not scored', []) ('not scored', [])
+R-024  ('not scored', []) ('not scored', [])
+R-025  ('not scored', []) ('not scored', [])
+R-026  ('not scored', []) ('not scored', [])
+R-027  ('not scored', []) ('not scored', [])
+R-028  ('not scored', []) ('not scored', [])
+R-029  ('not scored', []) ('not scored', [])
+R-030  ('not scored', []) ('not scored', [])
+R-031  ('not scored', []) ('not scored', [])
+R-032  ('not scored', []) ('not scored', [])
+bench lvl_trail_re False (False, 'lvl_trail_re: last 8 normal sessions, 17 trades, mean -2.6 %, -69 % without its best: BENCHED on normal days until its record recovers')
+bench lvl_trail_re True (True, 'lvl_trail_re: last 4 expiry sessions, 49 trades, mean +0.8 %, +4 % without its best')
+bench n02_ctl_mr False (True, 'n02_ctl_mr: last 8 normal sessions, 131 trades, mean +0.2 %, +24 % without its best')
+bench n02_ctl_mr True (False, 'n02_ctl_mr: last 4 expiry sessions, 68 trades, mean -0.1 %, -26 % without its best: BENCHED on expiry days until its record recovers')
+bench n02_relax False (False, 'n02_relax: last 8 normal sessions, 37 trades, mean -0.2 %, -14 % without its best: BENCHED on normal days until its record recovers')
+bench n02_relax True (True, 'n02_relax: last 4 expiry sessions, 16 trades, mean +1.5 %, +11 % without its best')
+bench orbfade False (False, 'orbfade: last 8 normal sessions, 8 trades, mean +0.8 %, -9 % without its best: BENCHED on normal days until its record recovers')
+bench orbfade True (True, 'orbfade: 0 trade(s) on its last 0 expiry session(s): too few to bench')
+bench p02_top1 False (False, 'p02_top1: last 8 normal sessions, 54 trades, mean -0.1 %, -13 % without its best: BENCHED on normal days until its record recovers')
+bench p02_top1 True (True, 'p02_top1: last 4 expiry sessions, 308 trades, mean +0.1 %, +5 % without its best')
+bench rev_fbreak False (True, 'rev_fbreak: last 8 normal sessions, 14 trades, mean +5.5 %, +55 % without its best')
+bench rev_fbreak True (True, 'rev_fbreak: 0 trade(s) on its last 0 expiry session(s): too few to bench')
+bench spot_dc12_t12 False (True, 'spot_dc12_t12: last 8 normal sessions, 97 trades, mean +1.3 %, +95 % without its best')
+bench spot_dc12_t12 True (True, 'spot_dc12_t12: last 4 expiry sessions, 36 trades, mean +1.1 %, +4 % without its best')
+bench sq_expand False (False, 'sq_expand: last 8 normal sessions, 14 trades, mean +0.1 %, -80 % without its best: BENCHED on normal days until its record recovers')
+bench sq_expand True (True, 'sq_expand: last 4 expiry sessions, 11 trades, mean +7.8 %, +50 % without its best')
+bench t28_fill False (True, 't28_fill: last 8 normal sessions, 81 trades, mean +0.7 %, +30 % without its best')
+bench t28_fill True (True, 't28_fill: last 4 expiry sessions, 49 trades, mean +1.2 %, +25 % without its best')
+
+real	2m13.028s
+user	0m0.062s
+sys	0m0.109s
+            with open(path, encoding="utf-8") as fh:
+                doc = json.load(fh)
+        except (OSError, ValueError):
+            doc = {}
+        hit = _BENCH_FILES[path] = (mt, doc if isinstance(doc, dict) else {})
+    return hit[1]
+
+
+def bench_rows(book, seed_path=None, live_path=None):
+    """[(day, expiry_day, ret_pct)] of the book's own trades: the research seed (apex/rules/bench_seed.json), then the
+    live record; for a day present in both, the live record replaces the seed. A row may carry a fourth item, whether
+    the trade was inside the scenario of the book's rule (in_scenario): rows marked 0 are left out."""
+    by_day = {}
+    for p in (seed_path or BENCH_SEED, live_path or bench_path()):
+        rows = (_bench_file(p).get("books") or {}).get(book) or []
+        fresh = {}
+        for r in rows:
+            try:
+                fresh.setdefault(str(r[0]), [])                       # the day is known even when no trade qualifies
+                if len(r) > 3 and r[3] is not None and not r[3]:
+                    continue                                          # outside its rule's scenario: not its record
+                fresh[str(r[0])].append((str(r[0]), bool(r[1]), float(r[2])))
+            except (TypeError, ValueError, IndexError):
+                continue
+        by_day.update(fresh)
+    return [x for d in sorted(by_day) for x in by_day[d]]
+
+
+def bench_verdict(book, day, expiry, rows=None):
+    """(allowed, text) for a filler on `day`, from its own trades on earlier days of the same kind (see BENCH above)."""
+    rows = bench_rows(book) if rows is None else rows
+    expiry = bool(expiry)
+    kind = "expiry" if expiry else "normal"
+    days = sorted({d for d, e, _r in rows if e == expiry and d < day})[-BENCH_K[expiry]:]
+    r = [x for d, e, x in rows if e == expiry and d in days]
+    if len(r) < BENCH_N_MIN:
+        return True, f"{book}: {len(r)} trade(s) on its last {len(days)} {kind} session(s): too few to bench"
+    mean, wo = sum(r) / len(r), sum(r) - max(r)
+    ok = mean > 0 and wo > 0
+    return ok, (f"{book}: last {len(days)} {kind} sessions, {len(r)} trades, mean {mean:+.1f} %, {wo:+.0f} % without its best"
+                + ("" if ok else ": BENCHED on " + kind + " days until its record recovers"))
+
+
+def xs_path():
+    """the switch's history file, read at call time so the test fence (tests/conftest.py) redirects it."""
+    return os.path.join(config.LEARN_DIR, "expiry_switch.json")
+
+
+def _expiry_of(e):
+    """the option's expiry date: the entry's own field, else the key NIFTY|OPT|<expiry>|<strike>|<side>."""
+    x = e.get("expiry")
+    if x:
+        return str(x)
+    parts = str(e.get("key") or "").split("|")
+    return parts[2] if len(parts) >= 5 else ""
+
+
+def xswitch_mode(day, path=None, n=XS_N):
+    """("pool" | "fade", why) for expiry day `day`, from the expiry days BEFORE it. Under n days of history: the pool."""
+    try:
+        with open(path or xs_path(), encoding="utf-8") as fh:
+            H = json.load(fh)
+    except Exception:
+        H = {}
+    rows = [H[d] for d in sorted(H) if d < day and isinstance(H[d], dict)
+            and H[d].get("champ") is not None and H[d].get("fade") is not None][-n:]
+    if len(rows) < n:
+        return "pool", f"expiry switch: {len(rows)} of {n} expiry days of history, the pool trades"
+    c = sum(float(r["champ"]) for r in rows)
+    f = sum(float(r["fade"]) for r in rows)
+    if c >= f:
+        return "pool", f"expiry switch: last {n} expiry days pool {c:+.0f} % >= {XS_BOOK} {f:+.0f} %"
+    return "fade", f"expiry switch: last {n} expiry days {XS_BOOK} {f:+.0f} % > pool {c:+.0f} %"
+
+
+def _side_of(t):
+457:# runs on as the shadow conductor_four; conductor_alpha (docs/142) is a shadow too.
+458:# Off: "9999-12-31" (the live account is conductor_four's twin again from the next start).
+619:VARIANTS["conductor_fd"] = dict(_G, conductor=True, shadow_policy="fade", twin=True, raw_of="c20_9x")
+621:# them. conductor_fo: a shadow account whose pool is fade20 + fade60 only. orbfade: the opening-range fade, weakest of
+624:VARIANTS["conductor_fo"] = dict(_G, conductor=True, shadow_policy="fadeonly", twin=True, raw_of="c20_9x")
+683:# conductor_f7 / f8 = the live pool plus that book as one more filler. twin=True keeps a shadow book out of the "books
+711:# 12 Dec (owner: "Yes, build both"; docs/129): conductor_fl = the live account plus the switch to the leader's
+713:VARIANTS["conductor_fl"] = dict(_G, conductor=True, shadow_policy="fl", twin=True, raw_of="c20_9x")
+720:# 15 Dec evening (owner: "Move all the others to shadow accounts"; docs/146): conductor_four = the live account exactly
+724:VARIANTS["conductor_four"] = dict(_G, conductor=True, shadow_policy="four", twin=True, raw_of="c20_9x")
+
+[exited with code 0]

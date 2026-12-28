@@ -1,0 +1,19 @@
+apex_edge                          refused 357 avg -1.51 lost 66% | kept 598 avg -0.16 lost 60% | diff -1.35 (-2.74 to +0.14) P(diff>=0) 0.066
+R|bracket                          refused 174 avg +0.24 lost 59% | kept 4060 avg -0.44 lost 60% | diff +0.68 (-0.83 to +2.30) P(diff>=0) 0.772
+edge_gate_only                     refused 359 avg -0.35 lost 47% | kept 598 avg -1.13 lost 55% | diff +0.78 (-0.69 to +2.22) P(diff>=0) 0.800
+edge_bracket_only                  refused 638 avg -1.47 lost 66% | kept 1830 avg -0.85 lost 64% | diff -0.62 (-1.52 to +0.26) P(diff>=0) 0.123
+spot_pb45                          refused 522 avg +0.58 lost 46% | kept 773 avg -0.36 lost 50% | diff +0.95 (-1.05 to +2.94) P(diff>=0) 0.787
+edge_breakout                      refused 441 avg -1.75 lost 66% | kept 2057 avg -1.13 lost 63% | diff -0.62 (-1.64 to +0.39) P(diff>=0) 0.165
+apex_edge, z read 1 s earlier      refused 178 avg -2.54 lost 69% | kept 777 avg -0.24 lost 60% | diff -2.30 (-3.94 to -0.70) P(diff>=0) 0.008
+apex_edge, z read 2 s earlier      refused 174 avg -1.66 lost 64% | kept 781 avg -0.45 lost 61% | diff -1.21 (-2.90 to +0.52) P(diff>=0) 0.126
+apex_edge, z read 3 s earlier      refused 160 avg -1.89 lost 67% | kept 795 avg -0.42 lost 61% | diff -1.47 (-3.10 to +0.30) P(diff>=0) 0.083
+apex_edge expiry                   refused 31 avg -2.45 lost 71% | kept 167 avg +0.33 lost 63% | diff -2.78 (-7.07 to +2.00) P(diff>=0) 0.164
+apex_edge other days               refused 326 avg -1.42 lost 65% | kept 431 avg -0.36 lost 58% | diff -1.07 (-2.55 to +0.44) P(diff>=0) 0.126
+day avg all -1.48 without knives -0.1 losing days (236, 383) -> (189, 322)
+random dropping gives -0.95 as good or better 0.035
+why    STOP  TARGET  TIME
+m                        
+False  0.52    0.22  0.26
+True   0.57    0.21  0.22
+without best day 540.5
+[waited 4 s, ran 67 s, 123 MB]

@@ -1,0 +1,15 @@
+days 35 2026-10-21 2026-12-23
+BASE: 83 trades, 39 lost (47%), avg win +7.0, avg loss -9.6, mean -0.76 (95% -2.85 to +1.48), sum -63, halves -37/-27, losing days 14 of 29, sum w/o best 5 -160
+   exits {'STALL': (36, 7.5), 'TRAIL': (34, -8.4), 'SL': (4, -15.6), 'LOCK': (8, 1.6), 'FLAT': (1, 1.5)}
+E1: 83 trades, 40 lost (48%), avg win +6.4, avg loss -9.4, mean -1.20 (95% -3.45 to +1.24), sum -100, halves -27/-73, losing days 19 of 29, sum w/o best 5 -263
+   exits {'LOCK': (31, 3.1), 'TRAIL': (44, -4.6), 'SL': (4, -15.6), 'TIME': (2, 30.4), 'FLAT': (2, 4.3)}
+   vs base: day-sum diff -37 (widened -157 to +113), halves +10/-47; same entries 83: losers->winners 0, winners->losers 1, base winners' change -37, base losers' change +0
+E2: 124 trades, 87 lost (70%), avg win +6.7, avg loss -4.1, mean -0.88 (95% -1.83 to +0.24), sum -110, halves -28/-81, losing days 22 of 29, sum w/o best 5 -206
+   exits {'STALL': (26, 7.7), 'BACK': (81, -3.7), 'LOCK': (8, 1.9), 'TRAIL': (8, -3.9), 'FLAT': (1, 1.5)}
+   vs base: day-sum diff -46 (widened -203 to +98), halves +8/-55; same entries 83: losers->winners 0, winners->losers 20, base winners' change -194, base losers' change +181
+E3: 124 trades, 88 lost (71%), avg win +7.1, avg loss -4.1, mean -0.84 (95% -2.04 to +0.52), sum -104, halves -33/-71, losing days 21 of 29, sum w/o best 5 -272
+   exits {'LOCK': (24, 3.6), 'BACK': (84, -3.3), 'TRAIL': (14, 2.6), 'TIME': (1, 50.7), 'FLAT': (1, 1.5)}
+   vs base: day-sum diff -41 (widened -242 to +177), halves +3/-45; same entries 83: losers->winners 0, winners->losers 21, base winners' change -218, base losers' change +181
+E4: 120 trades, 99 lost (82%), avg win +17.3, avg loss -4.3, mean -0.54 (95% -2.86 to +1.99), sum -64, halves +25/-89, losing days 21 of 29, sum w/o best 5 -368
+   exits {'BACK': (112, -3.2), 'SL': (2, -15.7), 'FLAT': (6, 54.2)}
+   vs base: day-sum diff -1 (widened -314 to +435), halves +61/-62; same entries 76: losers->winners 1, winners->losers 28, base winners' change -188, base losers' change +157

@@ -181,6 +181,7 @@ class Tape:
         # rule that looks back across them would read a move that did not happen (or miss one that did). Those seconds
         # are kept here as holes: a rule whose look-back touches one is skipped and says so, as for any missing reading.
         self.holes = []                # [first second, last second] of each outage filled flat
+        self.carried_seconds, self.last_carry, self.carry_cause = 0, None, None
         self._resumed = False          # set by load(): the next price closes the outage
 
     def add(self, now_s, mid):
@@ -196,6 +197,10 @@ class Tape:
             self.ff[:i] = mid
             self.first = i
         elif i > self.k + 1:
+            # Evidence only. Do not change hole thresholds or any rule input.
+            self.carried_seconds += i - self.k - 1
+            self.last_carry = (self.k + 1, i - 1)
+            self.carry_cause = "restart" if self._resumed else "within_session"
             if self._resumed and i - self.k - 1 > HOLE_MIN_S:
                 self.holes.append([int(self.k + 1), int(i - 1)])
             self.ff[self.k + 1:i] = self.ff[self.k]
@@ -205,7 +210,7 @@ class Tape:
         return True
 
     def known(self, now_s, back_s):
-        """True when no outage lies in the last back_s seconds up to now (the look-back read real prices)."""
+        """Policy check for restart holes. Carried seconds can still appear within the window."""
         i = self.idx(now_s)
         lo = i - int(back_s)
         if self.first is not None and self.first > OPEN_GRACE_S and lo < self.first:
@@ -225,6 +230,8 @@ class Tape:
         t.day, t.t_open, t.k, t.first = self.day, self.t_open, self.k, self.first
         t.ff = self.ff.copy()
         t.holes, t._resumed = [list(h) for h in self.holes], False
+        t.carried_seconds, t.last_carry = self.carried_seconds, self.last_carry
+        t.carry_cause = self.carry_cause
         return t
 
     @classmethod
@@ -297,6 +304,7 @@ class Tape:
             rows = read_ranges(folder, strict=True)
             if rows is None:                                # the file is there but could not be read just now (a lock):
                 return False                                # never write back a file without the earlier days
+            self.saved_prior = tuple(_prior_values(rows, self.day))
             rows[self.day] = {"range": self.day_range(), "first30": self.first_range(P["quiet_first_s"]), "upto": int(self.k),
                               "from_open": self.from_open(), "hole_s": self.hole_s()}
             tmp = os.path.join(folder, "ranges.tmp.json")
@@ -349,9 +357,13 @@ def read_ranges(folder, strict=False):
 
 def prev_ranges(folder, day, n=None):
     """the full-day range of the last n session days before `day` whose tape ran from the open to 15:15, oldest first."""
+    return _prior_values(read_ranges(folder), day, n)
+
+
+def _prior_values(rows, day, n=None):
     n = int(P["quiet_days"] if n is None else n)
     out = []
-    for d, r in sorted(read_ranges(folder).items()):
+    for d, r in sorted(rows.items()):
         try:
             if (d < str(day) and r.get("from_open") is True and int(r.get("upto") or 0) >= FULL_DAY_I and float(r["range"]) > 0
                     and int(r.get("hole_s") or 0) <= HOLE_DAY_MAX_S):
@@ -429,6 +441,10 @@ def refuse(book, side, strike, now_s, closed, env, rules=SUMMIT_RULES, facts=Non
     tape = getattr(env, "tape", None)
     if tape is not None and not tape.ok():
         tape = None
+    if tape is not None and getattr(tape, "carried_seconds", 0):
+        facts["carried_seconds_since_start"] = tape.carried_seconds
+        facts["last_carry"] = tape.last_carry
+        facts["last_carry_cause"] = tape.carry_cause
     sgn = 1.0 if side == "CE" else -1.0
     within = lambda x, mins: float(x["t_out"]) <= now < float(x["t_out"]) + 60.0 * mins
     for r in rules:
@@ -664,8 +680,11 @@ class LiveEnv:
         return crowd_of({n: getattr(self.books.get(n), "trades", None) for n in CROWD_BOOKS}, side, since_s, until_s)
 
     def prev_ranges(self):
-        """17 Dec: earlier days' ranges cannot change during the session, so they are read once. The read used to
-        happen on every Breakout signal, on the engine's thread, while the saving thread swaps the same file."""
+        """The engine snapshots a tuple per step, including an empty history.
+        Standalone callers without a shared tape retain the old lazy read and retry."""
+        ctx = getattr(self, "ctx", None) or {}
+        if "summit_prior" in ctx:
+            return ctx["summit_prior"]
         got = getattr(self, "_prev_ranges", None)
         if not got:
             got = prev_ranges(self.folder, self.day)
@@ -789,4 +808,3 @@ def describe(policy, day=None):
         out.append("SUMMIT WARNING: config.SUMMIT_RULES_OFF names no rule of the account and switches NOTHING off: "
                    + ", ".join(unknown_off()))
     return out
-

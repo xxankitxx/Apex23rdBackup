@@ -342,7 +342,7 @@ def test_the_panel_names_the_range_model_and_each_book_and_carries_no_invented_s
     panel = js[a:b]
     for banned in ("0.54", "more likely to rise", "Strong enough", "most likely between"):
         assert banned not in panel, banned
-    for needed in ("10th to 90th percentile", "Raw entry level", "separate model", "No out-of-sample evaluation is attached", "about ₹"):
+    for needed in ("10th to 90th percentile", "Unfiltered entry level", "separate model", "No out-of-sample evaluation is attached", "about ₹"):
         assert needed in panel, needed
 
 

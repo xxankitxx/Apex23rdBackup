@@ -1,0 +1,170 @@
+book,agent,verdict,n,lost,avg,kept1,kept2,ret1,any_kept
+apex_edge,1,KEEP,76,36,3.41,edge_bracket_only 96/96,lvl_trail 93/18,edge_gate_trail 96/19,100
+edge_bracket_only,1,KEEP,197,114,0.98,lvl_trail 85/20,spot_dual_rg 82/3,lvl_trail_be 85/19,87
+edge_breakout,1,RETIRE,149,86,-0.11,spot_dc12_t12 63/0,t28_fill 33/0,spot_dc12_t12_nolock 63/0,71
+edge_gate_only,1,KEEP,77,40,-0.42,lvl_trail 97/70,spot_dual_lvl 96/96,edge_gate_trail 100/72,100
+edge_gate_trail,1,RETIRE,79,44,0.36,lvl_trail 97/97,edge_gate_only 97/70,lvl_trail_be 97/87,100
+spot_pb45,1,KEEP,99,49,-1.95,spot_dual_rg 70/70,spot_dual_lvl 70/38,spot_dual 76/76,71
+spot_pb45_r002,1,RETIRE,23,5,2.33,spot_pb45 100/100,ts_c20_9y 0/0,fade_switch_r002 4/0,100
+orbfade,2,TOO FEW,22,10,2.34,n06_ctl_breadth 4/0,n01_ctl_price 4/0,s03_recruit 4/0,9
+spot_ft_prem10,2,RETIRE,890,449,-0.35,p02_ctl_mom 5/0,n01_ctl_flow 5/0,spot_dc12_t12_first 42/1,19
+spot_orb45,2,KEEP,32,14,1.86,spot_orb45_r003 87/87,p02_ctl_mom 15/0,spot_orb45_r005 100/100,96
+spot_orb45_r002,2,RETIRE,6,3,10.95,spot_orb45 100/100,spot_orb45_r003 66/66,spot_orb45_r005 100/100,100
+spot_orb45_r003,2,TOO FEW,28,11,3.05,spot_orb45 100/100,p02_ctl_mom 14/0,spot_orb45_r005 100/100,100
+spot_orb45_r005,2,RETIRE,32,14,1.86,spot_orb45 100/100,spot_orb45_r003 87/87,spot_dc12_t12_first 34/3,100
+spot_dc12_t12,3,KEEP,593,405,-0.34,t28_fill 40/9,spot_dual_rg 19/19,spot_dc12_t12_nolock 99/96,49
+spot_dc12_t12_1130,3,RETIRE,526,369,-0.71,spot_dc12_t12 100/100,t28_fill 36/5,spot_dc12_t12_nolock 100/99,100
+spot_dc12_t12_first,3,RETIRE,1166,768,-0.43,p02_ctl_mom 2/0,n06_ctl_breadth 1/0,spot_dc12_t12_first_r003 82/82,11
+spot_dc12_t12_first_r003,3,RETIRE,1128,742,-0.47,p02_ctl_mom 2/0,futures_only 1/0,spot_dc12_t12_first 85/85,11
+spot_dc12_t12_nolock,3,RETIRE,592,409,-0.47,spot_dc12_t12 100/97,t28_fill 40/8,spot_dc12_t12_1130 88/88,100
+spot_dc12_t12_r002,3,RETIRE,132,81,1.16,spot_dc12_t12 95/95,spot_dual_rg 89/89,spot_dc12_t12_nolock 94/81,96
+lvl_trail,4,KEEP,197,122,-0.14,spot_dual_lvl 96/72,spot_dual_rg 94/49,lvl_trail_be 100/93,100
+lvl_trail_be,4,RETIRE,197,122,0.03,lvl_trail 100/93,spot_dual_lvl 96/71,spot_dual 94/48,100
+lvl_trail_re,4,KEEP,184,113,-0.27,t28_gap 100/100,t28_ts 100/90,t28_gap_ts 100/90,100
+lvl_trail_rx,4,RETIRE,180,110,-0.16,t28_gap 98/98,lvl_trail_re 98/98,lvl_trail_rx_be 100/93,98
+lvl_trail_rx_be,4,RETIRE,180,110,0.02,t28_gap 98/92,lvl_trail_re 98/92,lvl_trail_rx 100/93,98
+lvl_trail_rx_c10,4,RETIRE,181,109,0.02,t28_gap 93/93,lvl_trail_re 93/93,lvl_trail_rx 93/93,98
+spot_dual,4,RETIRE,194,118,-0.57,spot_dual_rg 96/96,spot_dual_lvl 96/72,lvl_trail_be 95/49,100
+spot_dual_lvl,4,KEEP,192,113,-0.25,lvl_trail 99/74,spot_dual_rg 97/73,lvl_trail_be 99/72,100
+spot_dual_rg,4,KEEP,188,113,-0.33,spot_dual_lvl 99/75,lvl_trail 98/52,spot_dual 100/100,100
+t28_all,5,RETIRE,433,274,-0.52,t28_ts 24/24,t28_mh15 24/24,t28_core_fill 94/86,24
+t28_cheap,5,RETIRE,160,95,0.11,t28_nohigh 99/99,t28_req 93/93,t28_gap_ts 92/85,100
+t28_cheapK,5,KEEP,176,107,0.12,t28_gap 62/62,lvl_trail_re 62/62,t28_gap_ts 62/53,63
+t28_core,5,RETIRE,163,105,-0.63,t28_mh15 65/65,t28_gap 65/65,t28_d46 100/100,65
+t28_d46,5,RETIRE,185,116,-0.38,t28_mh15 57/57,t28_gap 57/57,t28_d46_fill 91/91,57
+t28_dur20,5,KEEP,162,103,-0.57,t28_gap 100/100,lvl_trail_re 100/100,t28_gap_ts 100/90,100
+t28_gap,5,KEEP,184,113,-0.27,lvl_trail_re 100/100,t28_ts 100/90,t28_gap_ts 100/90,100
+t28_nohigh,5,KEEP,174,104,0.33,t28_gap 92/92,lvl_trail_re 92/92,t28_gap_ts 92/83,95
+t28_req,5,KEEP,171,103,0.03,t28_gap 98/98,lvl_trail_re 98/98,t28_gap_ts 98/91,99
+t28_bidpile,6,RETIRE,177,111,-0.56,t28_gap 99/99,lvl_trail_re 99/99,t28_gap_ts 99/89,99
+t28_core_fill,6,RETIRE,426,259,-0.43,t28_mh15 24/24,t28_gap 24/24,t28_all 96/88,24
+t28_d46_fill,6,RETIRE,426,256,-0.27,t28_mh15 24/24,t28_gap 24/24,t28_core_fill 92/92,24
+t28_fill,6,KEEP,431,262,0.03,spot_dc12_t12 56/13,t28_gap 38/29,spot_dc12_t12_nolock 56/11,77
+t28_fwd,6,RETIRE,228,141,-1.05,edge_bracket_only 10/2,lvl_trail 10/5,lvl_trail_be 10/5,17
+t28_gap_ts,6,RETIRE,185,116,-0.18,t28_ts 100/100,t28_mh15 100/75,lvl_trail_rx 96/87,100
+t28_ivfall,6,KEEP,136,82,0.24,t28_gap 91/91,lvl_trail_re 91/91,t28_gap_ts 91/80,96
+t28_mh15,6,KEEP,186,114,0.05,t28_ts 99/74,t28_gap 98/79,t28_gap_ts 99/74,99
+t28_st20,6,RETIRE,180,108,-0.3,t28_gap 94/68,lvl_trail_re 94/68,t28_gap_ts 94/58,99
+t28_ts,6,KEEP,185,116,-0.18,t28_mh15 100/75,t28_gap 99/90,t28_gap_ts 100/100,100
+t28_tt8,6,KEEP,183,101,0.37,t28_gap 98/82,lvl_trail_re 98/82,t28_gap_ts 98/73,98
+RAW,7,RETIRE,169,96,0.15,c20_9x 100/100,c20_9y 90/90,c20_9v 100/94,100
+c20_8x,7,RETIRE,177,111,-0.55,c20_9x 90/72,c20_9y 82/67,RAW 90/72,94
+c20_9e,7,RETIRE,202,104,-1.36,c20_9x 81/51,fx_c20_9y 80/27,c20_9h 85/57,92
+c20_9h,7,RETIRE,178,93,-0.83,c20_9x 92/67,fx_c20_9y 85/32,c20_9e 97/65,98
+c20_9s,7,NEW VERSION,157,89,0.48,c20_9x 97/97,c20_9y 88/88,RAW 97/97,98
+c20_9t,7,RETIRE,178,86,-0.34,c20_9x 88/52,fx_c20_9y 81/30,c20_9e 92/43,96
+c20_9v,7,RETIRE,171,97,0.21,c20_9x 98/92,c20_9s 89/85,RAW 98/92,99
+c20_9x,7,KEEP,169,96,0.15,c20_9y 90/90,c20_9s 90/90,RAW 100/100,99
+c20_9x_r002,7,RETIRE,102,57,1.31,c20_9x 100/100,c20_9s 100/100,c20_9x_r004 100/100,100
+c20_9x_r004,7,RETIRE,133,74,0.73,c20_9x 100/100,c20_9s 94/94,RAW 100/100,100
+c20_9y,7,KEEP,156,89,0.63,c20_9x 98/98,ts_c20_9y 94/80,rx_c20_9y 100/100,100
+fr_c20_9y,8,RETIRE,156,94,0.46,c20_9y 100/95,c20_9x 98/93,rx_c20_9y 100/95,100
+fx_c20_9y,8,NEW VERSION,258,88,-0.12,c20_9y 57/24,c20_9x 56/23,c20_9e 62/21,65
+lw_c20_9y,8,RETIRE,150,84,0.85,c20_9y 100/100,c20_9x 98/98,rx_c20_9y 100/100,100
+pgb_c20_9y,8,RETIRE,150,84,0.89,c20_9y 100/98,c20_9x 98/96,rx_c20_9y 100/98,100
+pm_c20_9y,8,RETIRE,128,71,1.14,c20_9y 100/100,c20_9x 99/99,rx_c20_9y 100/100,100
+rx_c20_9y,8,RETIRE,157,90,0.59,c20_9y 99/99,c20_9x 97/97,fr_c20_9y 99/94,99
+st15_c20_9y,8,RETIRE,155,90,0.5,ts_c20_9y 99/94,c20_9y 96/85,rx_c20_9y 96/85,100
+thr_hw,8,RETIRE,92,42,-0.56,n06_ctl_breadth 2/0,rev_fbreak 1/0,thr_sis 7/4,3
+thr_sis,8,RETIRE,95,51,-2.54,rev_fbreak 1/0,p02_ctl_mom 1/0,thr_hw 7/4,2
+tp_c20_9y,8,RETIRE,152,85,0.71,c20_9y 98/94,ts_c20_9y 98/88,rx_c20_9y 98/94,100
+ts_c20_9y,8,KEEP,156,90,0.41,c20_9y 94/80,c20_9x 93/78,st15_c20_9y 98/94,97
+adv_expand,9,KEEP,326,180,0.07,fx_c20_9y 1/0,p02_ctl_mom 1/0,premium_momentum 2/0,7
+ch_break,9,KEEP,93,46,-0.88,n06_ctl_breadth 6/0,s01_ctl_cash 3/0,spot_dc12_t12_first_r003 5/0,22
+ec_noise_brk,9,TOO FEW,18,11,-3.82,noise_brk 94/72,ts_c20_9y 0/0,spot_ft_prem10 5/0,94
+itm_vw,9,TOO FEW,21,9,-0.54,s01_ctl_cash 4/4,n01_ctl_flow 4/4,spot_ft_prem10 4/0,4
+noise_brk,9,KEEP,26,11,-0.89,ec_noise_brk 65/50,m2.0_s0.6 3/3,m2.5_s0.6 3/3,69
+rev_fbreak,9,KEEP,27,16,1.27,p05_adaptive 3/0,n06_ctl_breadth 3/0,s03_recruit 7/0,7
+sq_expand,9,KEEP,60,34,2.05,adv_expand 6/0,ts_c20_9y 1/1,spot_dc12_t12_first 8/0,11
+summit_turn,9,TOO FEW,19,12,-1.43,n01_ctl_price 10/0,ts_c20_9y 0/0,n01_ctl_price_ind 10/0,10
+gap3_s0.4,10,TOO FEW,7,5,2.38,m2.0_s0.5_novol 100/100,m1.5_s0.4 100/100,m2.0_s0.4 100/100,100
+gap3_s0.4_r002,10,TOO FEW,3,1,9.55,m2.0_s0.5_novol 100/100,m2.0_s0.5 100/100,m2.5_s0.5 100/100,100
+gap3_s0.4_r003,10,RETIRE,7,5,2.38,m2.0_s0.5_novol 100/100,m1.5_s0.4 100/100,m2.0_s0.4 100/100,100
+gap5_s0.4,10,RETIRE,6,5,1.12,m1.5_s0.4 100/100,gap3_s0.4 100/100,m2.0_s0.4 100/100,100
+m1.5_s0.4,10,KEEP,34,23,-0.5,m2.0_s0.5_novol 97/88,futures_only 82/70,m2.0_s0.4 100/100,100
+m1.5_s0.4_r002,10,TOO FEW,13,7,1.37,m1.5_s0.4 92/92,m2.0_s0.5_novol 92/84,m2.5_s0.4 92/92,92
+m1.5_s0.4_r003,10,RETIRE,33,22,-0.46,m1.5_s0.4 100/100,m2.0_s0.5_novol 96/87,m2.0_s0.4 100/100,100
+m1.5_s0.5,10,RETIRE,23,14,1.31,m2.0_s0.5 100/100,m1.5_s0.4 100/95,m2.5_s0.5 100/100,100
+m1.5_s0.6,10,RETIRE,16,11,2.22,m2.0_s0.6 100/100,m2.0_s0.5 93/93,m2.5_s0.6 100/100,100
+m2.0_s0.4,10,RETIRE,34,23,-0.5,m1.5_s0.4 100/100,m2.0_s0.5_novol 97/88,m2.5_s0.4 97/97,100
+m2.0_s0.5,10,KEEP,23,14,1.31,m1.5_s0.4 100/95,m2.0_s0.5_tvfast 100/26,m2.5_s0.5 100/100,100
+m2.0_s0.5_bookexit,10,TOO FEW,23,13,0.48,m2.0_s0.5 100/21,m1.5_s0.4 100/21,m2.5_s0.5 100/21,100
+m2.0_s0.5_d20,10,TOO FEW,21,12,-0.42,m2.0_s0.5_tvfast 100/0,m2.0_s0.5_bookexit 100/0,m2.5_s0.5 100/0,100
+m2.0_s0.5_ivinterp,10,RETIRE,23,14,1.31,m2.0_s0.5 100/100,m1.5_s0.4 100/95,m2.5_s0.5 100/100,100
+m2.0_s0.5_novol,10,NEW VERSION,57,36,-0.27,futures_only 78/61,m1.5_s0.4 57/52,m2.0_s0.4 57/52,87
+m2.0_s0.5_trend,10,KEEP,18,10,3.73,m2.0_s0.5 100/100,m1.5_s0.4 100/94,m2.5_s0.5 100/100,100
+m2.0_s0.5_tvfast,10,TOO FEW,23,15,0.42,m2.0_s0.5 100/26,m1.5_s0.4 100/26,m2.5_s0.5 100/26,100
+m2.0_s0.6,10,KEEP,16,11,2.22,m2.0_s0.5 93/93,m1.5_s0.4 93/87,m2.5_s0.6 100/100,100
+m2.5_s0.4,10,RETIRE,33,22,-0.4,m1.5_s0.4 100/100,m2.0_s0.5_novol 96/87,m2.0_s0.4 100/100,100
+m2.5_s0.5,10,RETIRE,23,14,1.31,m2.0_s0.5 100/100,m1.5_s0.4 100/95,m2.0_s0.5_ivinterp 100/100,100
+m2.5_s0.6,10,RETIRE,16,11,2.22,m2.0_s0.6 100/100,m2.0_s0.5 93/93,m1.5_s0.6 100/100,100
+fade20,11,TOO FEW,3,2,-6.55,ts_c20_9y 0/0,t28_tt8 0/0,tp_c20_9y 0/0,0
+fade3x,11,TOO FEW,11,7,-0.76,fade60x 27/18,ts_c20_9y 0/0,tp_c20_9y 0/0,27
+fade60,11,TOO FEW,7,7,-9.42,ts_c20_9y 0/0,t28_tt8 0/0,tp_c20_9y 0/0,0
+fade60x,11,TOO FEW,3,1,13.93,fade3x 100/66,ts_c20_9y 0/0,tp_c20_9y 0/0,100
+fade_switch,11,RETIRE,1271,654,-0.33,p02_ctl_mom 5/0,futures_only 2/0,fade_switch_r002 69/69,14
+fade_switch_r002,11,RETIRE,929,472,-0.17,p02_ctl_mom 2/0,p05_adaptive 2/0,fade_switch 95/95,10
+futures_only,11,FIX,236,145,0.07,p02_ctl_mom 26/2,m2.0_s0.5_novol 19/14,m2.0_s0.4 11/10,44
+premium_momentum,11,RETIRE,428,270,-0.87,p02_ctl_mom 2/0,n01_ctl_flow 2/0,spot_ft_prem10 2/0,11
+random_entry,11,NEW VERSION,164,107,-0.68,n06_ctl_breadth 2/0,t28_fill 0/0,s03_recruit 1/0,5
+straddle_spike,11,FIX,89,53,0.27,fx_c20_9y 4/0,p02_ctl_mom 3/0,spot_ft_prem10 6/1,13
+n01_absorb,12,TOO FEW,49,36,-1.85,n01_ctl_price 8/2,random_entry 2/0,n01_ctl_price_ind 8/2,12
+n01_ctl_flow,12,KEEP,575,315,-0.53,p02_ctl_mom 7/1,p05_adaptive 3/0,spot_ft_prem10 7/1,17
+n01_ctl_price,12,KEEP,1762,989,-0.77,n06_ctl_breadth 0/0,p05_adaptive 0/0,n01_ctl_price_ind 99/99,3
+n01_ctl_price_ind,12,RETIRE,1770,990,-0.75,n01_ctl_price 99/99,n06_ctl_breadth 0/0,n02_ctl_mr 12/3,99
+n01_release,12,TOO FEW,23,15,-0.36,p02_ctl_mom 4/0,ts_c20_9y 0/0,fade_switch 8/4,4
+n02_ctl_mr,12,RETIRE,1957,1062,-0.37,n01_ctl_price 11/2,p05_adaptive 1/0,n01_ctl_price_ind 11/2,14
+n02_relax,12,RETIRE,479,249,-0.47,n01_ctl_price 5/0,n06_ctl_breadth 1/0,n01_ctl_price_ind 5/0,7
+n06_ctl_breadth,12,KEEP,2180,1152,-0.75,p05_adaptive 0/0,n01_ctl_price 0/0,s03_recruit 3/0,3
+n06_lead,12,TOO FEW,81,53,-0.71,n06_ctl_breadth 2/1,spot_dc12_t12 1/0,s03_recruit 4/0,7
+p02_clock,13,RETIRE,1226,650,-0.44,p05_adaptive 9/5,p02_top1 2/2,n02_ctl_mr 1/0,15
+p02_ctl_mom,13,KEEP,833,445,-0.54,futures_only 7/0,n01_ctl_flow 4/1,fade_switch 8/1,19
+p02_top1,13,KEEP,520,272,-0.42,p05_adaptive 24/10,n01_ctl_flow 2/0,p02_clock 5/4,28
+p05_adaptive,13,FIX,1589,916,-0.34,p02_top1 7/3,n01_ctl_flow 1/0,p02_clock 7/3,12
+s01_ctl_cash,13,KEEP,236,111,-0.12,p02_ctl_mom 16/2,futures_only 9/0,s01_ctl_sfut 54/45,27
+s01_ctl_sfut,13,RETIRE,240,114,-0.4,s01_ctl_cash 53/44,p02_ctl_mom 13/1,spot_dc12_t12_first_r003 8/0,65
+s01_transmit,13,RETIRE,411,237,-0.65,n01_ctl_price 1/0,n06_ctl_breadth 1/0,s03_recruit 6/2,8
+s03_recruit,13,RETIRE,2870,1994,-0.53,n06_ctl_breadth 2/0,p05_adaptive 0/0,spot_dc12_t12_first_r003 1/0,5
+conductor,14,KEEP,177,109,-0.22,conductor_m 89/89,c20_9x 46/38,conductor_xs 90/90,95
+conductor_alt,14,RETIRE,247,147,0.04,conductor_m 99/99,conductor 63/63,conductor_xs 99/99,96
+conductor_candidate,14,RETIRE,204,119,0.43,c20_9x 75/67,ts_c20_9y 75/71,c20_9v 76/66,100
+conductor_d1,14,RETIRE,335,198,-0.7,conductor_m 73/73,conductor 47/47,conductor_xs 73/73,72
+conductor_f1,14,RETIRE,318,194,0.03,conductor_m 77/77,conductor 49/49,conductor_f3 82/79,97
+conductor_f2,14,RETIRE,247,147,-0.05,conductor_m 100/100,conductor 64/64,conductor_xs 100/100,96
+conductor_f3,14,RETIRE,339,200,0.14,conductor_m 72/72,conductor 46/46,conductor_f1 77/74,97
+conductor_f4,14,RETIRE,460,267,-0.21,conductor_m 53/53,conductor 34/34,conductor_f5 53/52,60
+conductor_f5,14,RETIRE,531,299,-0.2,p02_top1 53/52,conductor_m 46/46,conductor_f1 46/45,98
+conductor_f6,14,RETIRE,281,163,-0.04,conductor_m 87/87,conductor 56/56,conductor_xs 87/87,85
+conductor_fd,14,RETIRE,265,158,0.09,conductor_m 93/93,conductor 60/60,conductor_xs 93/93,96
+conductor_fo,14,RETIRE,9,8,-8.39,fade60 77/77,fade20 22/22,conductor_fd 66/44,100
+conductor_g1,14,RETIRE,199,123,0.07,conductor_m 98/98,conductor 62/62,conductor_xs 98/98,95
+conductor_g2,14,RETIRE,189,116,-0.83,conductor_m 97/97,conductor 61/61,conductor_xs 97/97,95
+conductor_g3,14,RETIRE,196,115,-0.18,conductor_m 96/96,conductor 62/62,conductor_xs 96/96,96
+conductor_g4,14,RETIRE,168,101,0.35,conductor_m 97/97,conductor 63/63,conductor_xs 97/97,95
+conductor_m,14,KEEP,247,147,-0.05,conductor 64/64,ts_c20_9y 43/42,conductor_xs 100/100,96
+conductor_rt,14,RETIRE,252,142,-0.07,conductor_m 98/92,conductor 63/57,conductor_xs 98/92,96
+conductor_sl,14,RETIRE,171,104,0.05,conductor_m 98/98,conductor 65/65,conductor_xs 98/98,97
+conductor_ts,14,RETIRE,262,153,0.59,conductor_m 92/91,conductor 59/58,conductor_alt 93/92,96
+conductor_v1,14,RETIRE,169,93,0.28,c20_9x 94/93,c20_9s 86/86,c20_9v 95/89,97
+conductor_wp60,14,RETIRE,220,127,0.27,conductor_m 99/99,conductor 63/63,conductor_xs 99/99,96
+conductor_xs,14,RETIRE,248,148,-0.11,conductor_m 99/99,conductor 64/64,conductor_rt 100/94,96
+conductor_alpha,15,RETIRE,37,20,0.5,conductor_m 91/91,conductor_four 91/91,conductor_xs 91/91,100
+conductor_av,15,KEEP,66,32,2.5,conductor_m 86/86,conductor 59/59,conductor_xs 86/86,100
+conductor_c9s,15,RETIRE,67,35,-0.57,conductor_m 92/82,conductor_four 65/58,conductor_cy 97/97,100
+conductor_cxe,15,RETIRE,47,24,1.02,conductor_four 97/89,conductor_m 95/87,conductor_cy 97/95,100
+conductor_cy,15,RETIRE,67,35,-0.29,conductor_m 95/85,conductor_four 68/61,conductor_rg 98/88,100
+conductor_f7,15,RETIRE,264,155,0.08,conductor_m 92/92,conductor 58/58,conductor_xs 92/92,96
+conductor_f8,15,RETIRE,260,154,0.0,conductor_m 95/95,conductor 61/61,conductor_xs 95/95,96
+conductor_fl,15,RETIRE,71,41,-0.81,conductor_m 91/88,conductor_four 66/63,conductor_rg 95/92,100
+conductor_four,15,KEEP,47,26,0.83,conductor_m 97/97,conductor_av 68/68,conductor_rg 100/100,100
+conductor_nd,15,RETIRE,262,167,-0.82,t28_fill 79/79,spot_dc12_t12 41/0,spot_dc12_t12_nolock 41/0,79
+conductor_p1,15,RETIRE,188,103,-0.52,p02_top1 65/65,conductor_m 32/32,conductor_f5 77/76,100
+conductor_p4,15,RETIRE,6,2,2.48,conductor_m 100/100,conductor_four 100/100,conductor_xs 100/100,100
+conductor_pf,15,RETIRE,4,2,0.33,conductor_y23 100/75,conductor 100/75,trial_summit 100/75,100
+conductor_pp,15,TOO FEW,4,2,7.19,conductor_y23 100/75,conductor 100/75,trial_summit 100/75,100
+conductor_rg,15,RETIRE,143,82,0.25,conductor_m 94/94,conductor 79/79,conductor_xs 94/94,97
+conductor_s17,15,RETIRE,22,12,-1.06,conductor 100/100,conductor_m 77/77,conductor_fl 86/86,100
+conductor_y23,15,KEEP,4,2,5.1,conductor 100/100,conductor_pp 100/75,trial_summit 100/100,100
+trial_entry,15,RETIRE,17,10,-1.56,conductor 100/100,conductor_m 70/70,trial_summit 100/100,100
+trial_plan_pressure,15,RETIRE,17,10,-1.56,conductor 100/100,conductor_m 70/70,trial_summit 100/100,100
+trial_summit,15,RETIRE,17,10,-1.56,conductor 100/100,conductor_m 70/70,trial_plan_pressure 100/100,100

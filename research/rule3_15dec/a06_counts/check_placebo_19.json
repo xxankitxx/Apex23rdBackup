@@ -1,0 +1,16 @@
+{
+ "refusals_aimed": 19,
+ "candidates": 257,
+ "draws": 150,
+ "median_end": 268714251,
+ "p10": 81475053,
+ "p90": 690181630,
+ "max": 2361665362,
+ "share_above_148.84cr": 0.013333333333333334,
+ "share_above_223.86cr": 0.006666666666666667,
+ "share_above_275.9cr": 0.0,
+ "share_above_four_33.9cr": 0.4,
+ "avg_refused": 19.78,
+ "avg_refused_winners": 10.846666666666666,
+ "draws_with_zero_refused_winners": 0
+}

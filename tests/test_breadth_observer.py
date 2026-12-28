@@ -89,6 +89,14 @@ def test_observer_subscribes_only_to_candle_rooms(monkeypatch):
     monkeypatch.setattr('truststore.inject_into_ssl',lambda:None)
     live.listen(b,{},stop)
     assert calls==['1SEC',('https://breezeapi.icicidirect.com','ohlcvstream'),('join',50)]
+    def fail(self,*args,**kwargs):
+        stop.set()
+        raise TimeoutError("sensitive broker diagnostic")
+    stop.clear()
+    monkeypatch.setattr(Fake,'connect',fail)
+    live.listen(b,{},stop)
+    assert b.status == "Candle connection timed out"
+    assert not b.latest
 
 
 def test_time_weighted_by_quantity_only_and_missing():

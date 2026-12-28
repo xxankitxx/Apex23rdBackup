@@ -1,0 +1,7 @@
+future stop 10 n 3470 days 31 beyond by pts mean 0.61 median 0.50 p90 2.70 | option at stop: mean -4.5, worst tenth -8.2, under -12 139, under -15 86
+future stop 12 n 1566 days 45 beyond by pts mean 1.37 median 0.85 p90 3.35 | option at stop: mean -6.5, worst tenth -12.2, under -12 165, under -15 96
+future stop 20 n 16 days 13 beyond by pts mean 1.59 median 1.02 p90 3.48 | option at stop: mean -13.3, worst tenth -25.2, under -12 4, under -15 4
+future stop exp n 1071 days 9 beyond by pts mean 1.00 median 0.65 p90 3.45 | option at stop: mean -10.1, worst tenth -17.7, under -12 305, under -15 185
+future stop not exp n 3981 days 36 beyond by pts mean 0.81 median 0.60 p90 2.80 | option at stop: mean -3.8, worst tenth -6.2, under -12 3, under -15 1
+index stop impulse start n 83 days 36 beyond pts mean 0.67 median 0.30 p90 2.18 back above the stop in 3 s 40, by 3+ pts 9, in 30 s 58 option mean -17.9 under -12 53 under -15 44 worst -62.5
+index stop 12-pt n 90 days 34 beyond pts mean 2.81 median 0.30 p90 2.92 back above the stop in 3 s 51, by 3+ pts 6, in 30 s 68 option mean -5.1 under -12 6 under -15 2 worst -16.1

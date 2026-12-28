@@ -1,0 +1,33 @@
+bars with a missing price, by day: {'2026-10-23': 65, '2026-10-27': 6, '2026-10-28': 5, '2026-11-02': 1, '2026-11-06': 1, '2026-11-11': 1, '2026-11-13': 52, '2026-12-03': 17, '2026-12-09': 6}
+LATE KINDS: candidate books' own paper trades signalled while the kind held (lost/trades, average % a trade), first 18 | last 18
+  any moment after 09:45: day's range so far over 1.15 x typical for that minute (wide day)
+      ts_c20_9y L10/19 2.7 | L30/46 -2.7; c20_9s L11/18 2.3 | L27/42 -2.5; spot_orb45 L1/4 5.6 | L2/5 -0.6; apex_edge L5/13 1.8 | L3/13 8.9; noise_brk L8/11 0.9 | L4/10 5.6; fade3x L1/1 -4.8 | L1/2 10.4; p02_clock L20/37 -0.6 | L132/268 0.1
+  any moment after 09:45: day's range so far under 0.85 x typical for that minute (quiet day)
+      ts_c20_9y L10/28 11.6 | L12/22 0.8; c20_9s L10/28 11.2 | L12/19 4.2; spot_orb45 L5/12 3.6 | L2/9 13.7; apex_edge L5/9 0.5 | L1/2 2.6; noise_brk L3/7 2.7 | L1/2 -2.6; fade3x L0/1 11.6 | L0/0 None; p02_clock L112/203 -0.5 | L91/175 0.2
+  any moment after 09:45: trending (index over 60 % of the day's range away from the open)
+      ts_c20_9y L10/25 5.0 | L28/39 -1.7; c20_9s L13/25 2.2 | L27/40 -0.6; spot_orb45 L2/8 4.7 | L0/9 24.6; apex_edge L6/16 2.4 | L3/12 8.5; noise_brk L12/19 1.2 | L5/13 2.9; fade3x L1/1 -4.8 | L2/3 1.4; p02_clock L76/153 0.2 | L168/337 -0.1
+  any moment after 09:45: sideways (index within 30 % of the day's range from the open)
+      ts_c20_9y L6/19 15.0 | L12/24 2.0; c20_9s L10/21 13.8 | L13/23 0.3; spot_orb45 L3/6 -3.5 | L5/8 -5.1; apex_edge L6/11 1.8 | L3/8 5.4; noise_brk L0/1 2.5 | L1/2 -3.7; fade3x L0/2 22.0 | L0/0 None; p02_clock L62/103 -1.4 | L72/145 0.5
+  any moment: under 35 % of books with a finished trade are in profit (bad day for everyone)
+      ts_c20_9y L14/27 8.5 | L19/34 0.4; c20_9s L17/29 6.2 | L18/31 2.7; spot_orb45 L4/10 2.4 | L1/10 16.3; apex_edge L6/11 -0.8 | L4/12 5.2; noise_brk L5/8 0.3 | L1/4 -0.8; fade3x L0/1 23.9 | L1/1 -6.0; p02_clock L87/160 -0.3 | L131/266 0.2
+  any moment: over 55 % of books with a finished trade are in profit (good day for everyone)
+      ts_c20_9y L19/43 10.4 | L20/44 4.9; c20_9s L16/38 11.7 | L19/41 5.6; spot_orb45 L1/6 9.7 | L2/4 2.6; apex_edge L10/23 3.0 | L5/11 4.1; noise_brk L8/12 -0.9 | L3/7 5.5; fade3x L2/4 6.8 | L1/2 -1.1; p02_clock L87/168 -0.4 | L142/265 -0.2
+  any moment: over 60 % of today's finished paper trades lost
+      ts_c20_9y L8/15 5.4 | L8/20 4.7; c20_9s L8/14 5.3 | L8/19 9.7; spot_orb45 L1/4 8.6 | L1/6 20.9; apex_edge L2/4 2.3 | L5/10 2.2; noise_brk L4/5 -6.2 | L0/1 2.5; fade3x L0/1 23.9 | L0/1 26.9; p02_clock L28/52 -0.6 | L64/141 0.4
+  any moment: under 50 % of today's finished paper trades lost
+      ts_c20_9y L9/20 10.9 | L9/19 8.6; c20_9s L9/18 12.8 | L9/18 9.9; spot_orb45 L0/4 14.8 | L2/4 2.6; apex_edge L6/11 -1.6 | L3/9 5.9; noise_brk L4/6 -0.1 | L3/5 -4.9; fade3x L2/2 -8.4 | L1/3 15.8; p02_clock L62/116 -0.2 | L55/110 0.1
+   any moment after 09:45: day's range so far over 1.15 x typical for that minute (wide day) 20 s
+   any moment after 09:45: day's range so far under 0.85 x typical for that minute (quiet day) 27 s
+   any moment after 09:45: trending (index over 60 % of the day's range away from the open) 35 s
+   any moment after 09:45: sideways (index within 30 % of the day's range from the open) 42 s
+   any moment: under 35 % of books with a finished trade are in profit (bad day for everyone) 48 s
+   any moment: over 55 % of books with a finished trade are in profit (good day for everyone) 55 s
+   any moment: over 60 % of today's finished paper trades lost 61 s
+   any moment: under 50 % of today's finished paper trades lost 69 s
+   after the account's first trade of the day LOST (rest of the day) 76 s
+   after the account's first trade of the day WON (rest of the day) 83 s
+   while the account's last trade was a LOSS 93 s
+   while the account's last trade was a WIN 102 s
+   while the account is DOWN on the day 109 s
+   while the account is UP on the day 116 s
+done 116 s

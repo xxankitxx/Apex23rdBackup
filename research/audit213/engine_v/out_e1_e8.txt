@@ -1,0 +1,8 @@
+shared buffer 83886592 bytes = 80.0 MiB | quote table 204800 bytes (512 rows x 400) | books in the engine 170
+books watched each pass 46 | first frame: text 40927 bytes + table 204800 bytes
+room for text in one slot 319464 bytes
+E1 my 1200 sends, ms p50 / p95 / p99 / max: [0.287 0.91  1.194 2.927] | text bytes a pass, quiet / with Greeks: 3167 / 14244 | table bytes a pass: 204800
+E8 2026-12-24: watched books with trades 40, closed trades 383, their text 300417 bytes (mean 784) -> first frame after an end-of-day restart: REFUSED, Live input capture failed (ValueError in send:234) | no longer fits from trade 354 closed 14:44
+E8 2026-12-23: watched books with trades 27, closed trades 368, their text 288252 bytes (mean 783) -> first frame after an end-of-day restart: REFUSED, Live input capture failed (ValueError in send:234) | no longer fits from trade 355 closed 15:07
+E8 2026-12-22: watched books with trades 39, closed trades 832, their text 590802 bytes (mean 710) -> first frame after an end-of-day restart: REFUSED, Live input capture failed (ValueError in send:234) | no longer fits from trade 390 closed 12:38
+E8 2026-12-18: watched books with trades 40, closed trades 432, their text 301654 bytes (mean 698) -> first frame after an end-of-day restart: REFUSED, Live input capture failed (ValueError in send:234) | no longer fits from trade 398 closed 15:06

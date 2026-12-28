@@ -1,0 +1,6 @@
+real: worker started. Steps begin 4.0 s later, 10 a second (the 24 Dec engine log timing).
+  ENGINE LOG at  12.5 s: SHADOW 24 stopped comparing: Worker heartbeat missing
+RESULT real: steps offered 81, frames sent 80, frames read 0, most frames waiting 80, paused True at 12.5 s, fault Worker heartbeat missing, first heartbeat None s, frame 1 read None s, frame 2 read None s
+  worker exit code after the stop: None
+close() took 7.12 s wall, raised None, worker code 1
+final report: status Starting | steps 0 | sent 42 | consumed 0 | issues ['Waiting for the first native paper decision frame.'] | max_capture_us 27404.1

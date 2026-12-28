@@ -1,0 +1,71 @@
+--- before:research/audit186/B/fix/tests/ideas184_levels.cjs
++++ now:tests/ideas184_levels.cjs
+@@ -405,2 +405,68 @@
+ 
++check('202 · independent same-candle reference has its own follow and hold',()=>{
++  const run=(update)=>read('aligned_1021','CE','CE',{},a=>{
++    const key='25000|CE',b=a.swings.days[key].stages;
++    a.options[key]=[100,104,99];a.marks[key][0]=103;
++    b.c5_alt={...b.c5,ref:'today'};
++    update?.(b);
++  });
++  const x=run();assert.equal(x.setup.qualified,true);assert.equal(x.setup.ref,'today');
++  assert.equal(x.setup.bounce,'10:20');assert.equal(x.setup.state,'confirmed');
++  for(const edit of [b=>delete b.c5_alt,b=>b.c5_alt.held=false,b=>b.c5_alt.follow=false,
++    b=>b.c5_alt.t='10:15',b=>b.c5_alt.looks=299,b=>b.c5_alt.one=59,b=>b.c5_alt.ref='prior']){
++    const bad=run(edit);assert.equal(bad.setup.qualified,false);assert.equal(bad.pending,true);
++  }
++});
++check('202 · equality is never wholly below, a displayed tie may conceal a strict difference',()=>{
++  const run=v=>read('aligned_1021','CE','CE',{},a=>{
++    a.marks['25000|PE'][0]=100;a.exactLines={'25000|PE':[99,v]};
++  });
++  assert.equal(run(100).pending,true);
++  assert.equal(run(99.999).pending,true);
++  assert.equal(run(100.004).setup.qualified,true);
++  assert.equal(run(102).pending,true);
++});
++check('202 · same candle and alignment proof for a side, reverse, and missing data',()=>{
++  const aligned=read('aligned_1021');
++  assert.equal(aligned.setup.qualified,true);
++  assert.deepEqual(aligned.setup.looks,[900,300,60]);
++  assert.equal(read('aligned_1021','PE','CE').setup.state,'opposite');
++  assert.equal(read('aligned_1021','PE','CE').setup.qualified,false);
++  assert.equal(read('aligned_1020').setup.state,'forming_1');
++  const change=(key,patch)=>read('aligned_1021','CE','CE',{},a=>Object.assign(a.swings.days['25000|'+key].stages,patch));
++  assert.equal(change('PE',{c15:[]}).setup.state,'unverified_15');
++  assert.equal(change('CE',{span:3,c5:false}).setup.state,'missing_5');
++  assert.equal(change('PE',{run:0,quiet:true,c15:[]}).setup.state,'quiet_15');
++  assert.equal(change('CE',{c5:false}).setup.next5,'10:25');
++  assert.equal(read('aligned_1021','CE','CE',{},a=>{delete a.marks.FUT}).setup.state,'missing_futures');
++  assert.equal(read('aligned_1021','CE','CE',{},a=>{a.marks.FUT[0]=24980}).setup.state,'futures_disagree');
++  assert.equal(read('aligned_1021','CE','CE',{},a=>{a.options['25000|PE'][1]=null}).setup.state,'missing_anchor');
++  assert.equal(read('aligned_1021','CE','CE',{},a=>{delete a.marks['25000|PE']}).setup.state,'missing_price');
++  assert.equal(read('aligned_1021','CE','CE',{},a=>{delete a.swings.days['25000|PE'].stages}).setup.state,'missing_history');
++});
++check('202 · rolling failure cannot hide a valid 15m while waiting for a 5m grid bounce',()=>{
++  const x=read('aligned_1021','CE','CE',{},a=>{
++    const st=a.swings.days['25000|CE'].stages;
++    st.bounce.follow=false;st.c5=false;st.miss5=['10:20','never touched','never touched'];
++  });
++  assert.equal(x.pending,true);assert.equal(x.setup.state,'need_5');assert.equal(x.setup.closed15,'10:15');
++  assert.equal(x.facts.record.sel_invalid,null);assert.match(x.reason,/never touched/);
++  assert.equal(x.setup.qualified,false);
++});
++check('202 · status and exact pair survive weighting through to the live copy',()=>{
++  const win={};
++  new Function('window',fs.readFileSync(path.join(root,'apex/static/insight-model.js'),'utf8'))(win);
++  const E=win.ApexEvidence;
++  for(const [r,word,detail] of [
++    [read('aligned_1021'),/Setup confirmed/,/aligned/],
++    [read('aligned_1021','PE','CE'),/Opposite setup confirmed/,/against this option/],
++    [read('aligned_1020'),/waiting for 1m/,/10:21/],
++    [read('aligned_1021','CE','CE',{},a=>{delete a.marks['25000|PE']}),/Pair price unavailable/,/unconfirmed/]
++  ]){
++    const a=E.assess({anchor:r},false,r.pending);
++    assert.equal(a.rows[0].setup,r.setup);
++    assert.match(E.setupWord(a),word);assert.match(E.setupNote(a),detail);
++    assert.match(E.setupNote(a),/25000 CE \/ 25000 PE/);
++  }
++});
+ console.log(passed+' checks passed, '+failed+' failed');

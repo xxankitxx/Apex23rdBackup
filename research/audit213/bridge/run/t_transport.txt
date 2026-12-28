@@ -1,0 +1,14 @@
+test_every_return_to_flat_emits_an_update (research.audits.doc210.test_transport.TransportTests.test_every_return_to_flat_emits_an_update) ... ok
+test_full_16ms_peak_fits_with_sufficient_budget (research.audits.doc210.test_transport.TransportTests.test_full_16ms_peak_fits_with_sufficient_budget) ... ok
+test_invalid_slot_never_acknowledged (research.audits.doc210.test_transport.TransportTests.test_invalid_slot_never_acknowledged) ... ok
+test_peak_budget_and_preexisting_delay (research.audits.doc210.test_transport.TransportTests.test_peak_budget_and_preexisting_delay) ... ok
+test_reader_lag_wrap_and_restart (research.audits.doc210.test_transport.TransportTests.test_reader_lag_wrap_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.987s
+
+OK
+
+real	0m19.408s
+user	0m0.093s
+sys	0m0.078s

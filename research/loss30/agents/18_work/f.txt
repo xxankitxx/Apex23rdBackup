@@ -1,0 +1,147 @@
+SPREAD on expiry by option price (last30)
+book              size        mean      
+w           False True  False True 
+px                                 
+(0, 60]       432   320  1.32 -1.98
+(60, 100]    2234   687  0.53 -0.21
+(100, 150]   1769   166  0.67  1.34
+(150, 1000]   342    24  0.12 -1.52
+random              size        mean      
+w           False True  False True 
+px                                 
+(0, 60]       836  1014  0.80  0.32
+(60, 100]    1128   362 -0.21  0.39
+(100, 150]   1191   136 -0.58 -0.37
+(150, 1000]  1107   176 -1.13 -1.21
+wait one second when the ask is out of line
+book EXP 0.25 n 2117 last30 0.15 odd 0.10 even 0.28 early 0.23 days better 6 of 6 cheaper in 35% dearer in 22%
+book EXP 0.5 n 1785 last30 0.19 odd 0.12 even 0.34 early 0.27 days better 6 of 6 cheaper in 37% dearer in 20%
+book EXP 1.0 n 1238 last30 0.25 odd 0.15 even 0.43 early 0.36 days better 6 of 6 cheaper in 37% dearer in 20%
+book oth 0.25 n 6229 last30 0.10 odd 0.09 even 0.11 early 0.10 days better 24 of 24 cheaper in 36% dearer in 17%
+book oth 0.5 n 3589 last30 0.15 odd 0.14 even 0.17 early 0.15 days better 24 of 24 cheaper in 40% dearer in 13%
+book oth 1.0 n 1283 last30 0.26 odd 0.23 even 0.28 early 0.25 days better 24 of 24 cheaper in 42% dearer in 9%
+random EXP 0.25 n 2118 last30 0.22 odd 0.21 even 0.25 early 0.27 days better 6 of 6 cheaper in 35% dearer in 22%
+random EXP 0.5 n 1817 last30 0.26 odd 0.24 even 0.29 early 0.31 days better 6 of 6 cheaper in 36% dearer in 21%
+random EXP 1.0 n 1373 last30 0.34 odd 0.33 even 0.36 early 0.45 days better 6 of 6 cheaper in 39% dearer in 19%
+random oth 0.25 n 6016 last30 0.10 odd 0.10 even 0.10 early 0.11 days better 24 of 24 cheaper in 39% dearer in 19%
+random oth 0.5 n 3460 last30 0.15 odd 0.15 even 0.15 early 0.14 days better 24 of 24 cheaper in 42% dearer in 15%
+random oth 1.0 n 1346 last30 0.26 odd 0.30 even 0.24 early 0.21 days better 24 of 24 cheaper in 46% dearer in 11%
+
+WORST straight losers with 3+ dear flags
+       day       at  strike rr        ask       cost  peak        dip     run60     avg10  slip  spread  ivjump      lead  local  smile  fairgap  held          books  nf
+2026-12-01 14:13:19   25900 CE  54.349998 -30.379999 -0.18 -28.610001 19.389999 45.980000 -0.09    0.18    1.99 12.830000   1.29   2.42     1.70  3.30 straddle_spike   4
+2026-12-22 13:46:12   25300 CE  65.500000 -22.969999 -0.46 -22.440001 17.230000 38.680000  0.46    0.46    2.25 -0.530000   4.59   3.46     5.09  1.45   s01_transmit   4
+2026-12-08 13:20:00   26050 PE  82.000000 -20.420000 -0.30 -20.240000 29.969999 74.339996  0.00    0.31    2.87  8.080000   0.06   1.94     0.17  0.50         itm_vw   3
+2026-12-08 11:56:40   26100 PE  71.000000 -20.020000  0.21 -12.960000 13.960000 56.570000  0.29    1.06    2.09 11.180000   6.81   4.58     7.29  2.68      fx_c20_9y   4
+2026-12-08 14:21:06   26000 PE  55.000000 -18.570000 -0.18 -18.000000 35.299999 72.639999  0.99    0.18    2.68 16.469999  -0.66   3.41    -0.34  1.13      fx_c20_9y   3
+2026-12-15 12:34:05   25950 CE  61.799999 -17.450001 -0.16 -16.910000 12.730000 63.040001  0.08    0.16    2.46  2.710000   8.67   5.64     8.83  1.35     adv_expand   3
+2026-12-22 13:51:42   25350 CE  44.000000 -17.350000 -0.34 -16.820000 10.310000 77.660004  2.33    0.34    0.22  4.110000   0.68   2.33     1.02  0.33   s01_transmit   3
+2026-12-21 09:47:33   25650 PE 115.349998 -16.639999  0.04 -10.100000 11.720000  5.070000  1.85    0.30    0.22  3.380000   0.13   0.05     0.36  6.08         thr_hw   4
+
+BEST winners with 3+ dear flags
+       day       at  strike rr        ask      cost       peak   dip     run60     avg10  slip  spread  ivjump  lead  local  smile  fairgap  held                                                     books  nf
+2026-12-08 10:15:05   25950 CE 100.550003 92.540001 109.250000  0.00 23.840000 30.389999  4.12    0.35    0.74  3.26   0.10   1.61     0.71 14.05                        c20_9x, c20_9t, c20_9v, c20_9h +13   3
+2026-12-22 14:30:41   25350 CE  45.349998 73.570000  73.870003 -1.76 31.070000 70.779999 -1.18    0.33    0.64  2.28  -0.33   7.87    -0.22  4.88 tp_c20_9y, conductor_wp60, conductor_d1, conductor_fd +24   3
+2026-12-22 13:45:14   25300 CE  56.150002 37.009998  61.980000 -5.70 11.590000 14.860000 -0.27    0.36    2.24  1.15   4.86   3.55     5.35  6.68                                            straddle_spike   3
+2026-11-16 10:07:46   25350 PE 123.949997 32.580002  48.000000  0.00  7.990000  5.560000  0.49    0.28   -0.11  1.74   0.12   0.08     0.15 32.13                                                    thr_hw   3
+2026-12-14 11:49:25   25900 PE 105.550003 26.750000  55.610001 -0.43  3.450000 10.330000  0.34    0.28   -0.01  4.44   0.54   0.34     0.77 38.45                                                adv_expand   3
+2026-11-23 11:14:21   25500 CE 138.199997 24.340000  36.110001 -6.69 14.490000 29.370001  2.60    0.25    1.94 -0.79   2.72   1.57     2.99  3.10             spot_dc12_t12_first, spot_dc12_t12_first_r003   3
+2026-12-01 12:15:16   25900 CE  92.900002 22.629999  22.930000 -8.40 31.889999 36.410000  4.15    0.27   -0.03  9.53  -1.35  -1.24    -1.08  1.13                             fade_switch, fade_switch_r002   3
+2026-12-24 13:29:43   25400 PE 140.850006 20.680000  20.980000  0.00  5.180000 15.050000 -0.07    0.28    0.29  2.93   0.03   0.11     0.20  2.95                                             edge_breakout   3
+
+ ivjump dearest tenth, WORST
+       day       at  strike rr       ask       cost  peak        dip     run60  avg10  slip  spread  ivjump  lead  local  smile  fairgap  held            books  nf
+2026-12-01 14:13:19   25900 CE 54.349998 -30.379999 -0.18 -28.610001 19.389999  45.98 -0.09    0.18    1.99 12.83   1.29   2.42     1.70  3.30   straddle_spike   4
+2026-12-08 10:28:24   26100 CE 88.949997 -24.360001  0.90 -23.830000  7.620000  59.41 -1.58    0.28    3.60  8.73   0.87   0.70     1.15  1.60 premium_momentum   2
+2026-12-22 13:46:12   25300 CE 65.500000 -22.969999 -0.46 -22.440001 17.230000  38.68  0.46    0.46    2.25 -0.53   4.59   3.46     5.09  1.45     s01_transmit   4
+ivjump dearest tenth, BEST
+       day       at  strike rr       ask      cost      peak   dip  run60  avg10  slip  spread  ivjump  lead  local  smile  fairgap  held          books  nf
+2026-12-08 10:18:31   26000 CE 96.550003 59.459999 73.120003 -6.11   8.06  51.84  0.63    0.31    2.54  3.14    0.6   1.40     1.08  8.87 straddle_spike   2
+2026-12-08 10:27:00   26200 PE 98.000000 52.049999 53.880001 -3.47 -14.33 -28.16 -0.30    0.26    3.08 -2.92    NaN  -0.96      NaN 15.00        fade60x   1
+
+ local dearest tenth, WORST
+       day       at  strike rr       ask       cost  peak        dip     run60  avg10  slip  spread  ivjump  lead  local  smile  fairgap  held            books  nf
+2026-12-01 14:13:19   25900 CE 54.349998 -30.379999 -0.18 -28.610001 19.389999  45.98 -0.09    0.18    1.99 12.83   1.29   2.42     1.70  3.30   straddle_spike   4
+2026-12-22 13:46:12   25300 CE 65.500000 -22.969999 -0.46 -22.440001 17.230000  38.68  0.46    0.46    2.25 -0.53   4.59   3.46     5.09  1.45     s01_transmit   4
+2026-11-17 14:40:11   25450 CE 34.250000 -22.780001  0.73 -11.820000 -2.010000  -1.07  0.59    0.29    1.50  2.30   1.50    NaN     1.65  3.00 premium_momentum   2
+local dearest tenth, BEST
+       day       at  strike rr       ask      cost      peak   dip  run60  avg10  slip  spread  ivjump  lead  local  smile  fairgap  held            books  nf
+2026-12-01 12:14:50   25900 CE 77.949997 58.330002 82.550003 -3.85   5.79  13.78  0.32    0.32    0.84  1.13   2.70   2.60     3.02  2.77 premium_momentum   1
+2026-12-15 12:17:55   25900 CE 46.349998 49.860001 79.070000  0.00   5.25  17.00  0.00    0.22   -0.28 13.13   1.57   0.62     1.73 10.82 premium_momentum   1
+
+ avg10 dearest tenth, WORST
+       day       at  strike rr       ask       cost  peak        dip     run60     avg10  slip  spread  ivjump  lead  local  smile  fairgap  held            books  nf
+2026-12-08 13:43:59   26000 CE 47.799999 -32.099998  0.52 -23.540001 16.790001 35.880001  0.21    0.10    0.23 13.26  -1.28  -0.08    -1.39  2.53 premium_momentum   1
+2026-12-01 14:13:19   25900 CE 54.349998 -30.379999 -0.18 -28.610001 19.389999 45.980000 -0.09    0.18    1.99 12.83   1.29   2.42     1.70  3.30   straddle_spike   4
+2026-12-08 10:28:24   26100 CE 88.949997 -24.360001  0.90 -23.830000  7.620000 59.410000 -1.58    0.28    3.60  8.73   0.87   0.70     1.15  1.60 premium_momentum   2
+avg10 dearest tenth, BEST
+       day       at  strike rr        ask      cost      peak   dip  run60     avg10  slip  spread  ivjump  lead  local  smile  fairgap   held                                                     books  nf
+2026-12-22 14:30:41   25350 CE  45.349998 73.570000 73.870003 -1.76  31.07 70.779999 -1.18    0.33    0.64  2.28  -0.33   7.87    -0.22   4.88 tp_c20_9y, conductor_wp60, conductor_d1, conductor_fd +24   3
+2026-12-11 11:43:28   25700 CE 153.899994 70.589996 91.199997 -0.84   5.02 10.740000  0.56    0.26    0.03  2.61   0.15   0.48     0.41 126.07                                                adv_expand   2
+
+ spread dearest tenth, WORST
+       day       at  strike rr        ask       cost  peak        dip  run60  avg10  slip  spread  ivjump  lead  local  smile  fairgap  held                                                books  nf
+2026-12-08 14:25:10   26000 PE  45.400002 -46.779999 -0.33 -29.410000  14.99  19.10  0.89    0.33    0.40 18.75   0.08   1.39     0.47  3.55                                     premium_momentum   1
+2026-11-19 09:36:40   25200 PE 168.050003 -28.209999  0.92  -9.580000  -4.43 -11.47 -0.41    0.27   -0.20  3.89  -0.30  -0.01    -0.35 13.32 spot_pb45, spot_dual, spot_dual_rg, spot_dual_lvl +1   1
+2026-12-22 13:46:12   25300 CE  65.500000 -22.969999 -0.46 -22.440001  17.23  38.68  0.46    0.46    2.25 -0.53   4.59   3.46     5.09  1.45                                         s01_transmit   4
+spread dearest tenth, BEST
+       day       at  strike rr        ask      cost       peak   dip  run60     avg10  slip  spread  ivjump  lead  local  smile  fairgap  held                              books  nf
+2026-12-08 10:15:05   25950 CE 100.550003 92.540001 109.250000  0.00  23.84 30.389999  4.12    0.35    0.74  3.26   0.10   1.61     0.71 14.05 c20_9x, c20_9t, c20_9v, c20_9h +13   3
+2026-12-22 14:24:21   25300 CE  61.200001 76.169998  94.279999 -7.27   9.92 -5.690000  0.74    0.33   -1.86  3.78  -0.45  -0.81    -0.04 10.08                       random_entry   1
+
+flag count vs result
+           size  mean  <lambda_0>
+exp   nf                         
+False 0   10631 -0.43        0.59
+      1    4278 -0.74        0.59
+      2    1621 -0.42        0.57
+      3     573 -1.08        0.58
+      4     188 -1.30        0.57
+      5      53 -1.80        0.62
+      6       7 -2.55        0.71
+True  0    3920  0.27        0.53
+      1    1212  1.04        0.51
+      2     475  0.25        0.50
+      3     261  0.52        0.51
+      4      81 -1.35        0.51
+      5      23 -3.41        0.65
+      6       2  9.14        0.00
+early
+          size  mean
+exp   nf            
+False 0   1745  0.25
+      1    840 -0.39
+      2    382 -1.06
+      3    213 -0.25
+      4     83 -0.85
+      5     23 -0.28
+      6      3 -3.09
+True  0    507 -0.45
+      1    148 -1.17
+      2     63  0.07
+      3     26 -1.58
+      4     14  2.37
+      5      2 -0.13
+random
+           size  mean
+exp   nf             
+False 0   12256 -0.43
+      1    3937 -0.29
+      2     821 -0.34
+      3     184 -1.76
+      4      38  3.43
+      5       4 -0.73
+True  0    3869 -0.22
+      1    1560 -0.25
+      2     399 -0.10
+      3     102  0.74
+      4      18 -6.93
+      5       2  8.47
+big winners 20%+ 376 by exp {False: 96, True: 280}
+avg10 share of the big winners in dearest tenth: exp 11% other 15%
+ivjump share of the big winners in dearest tenth: exp 8% other 10%
+local share of the big winners in dearest tenth: exp 8% other 9%
+spread share of the big winners in dearest tenth: exp 14% other 11%
+run60 share of the big winners in dearest tenth: exp 16% other 19%
+slip share of the big winners in dearest tenth: exp 17% other 22%
+[waited 0 s, ran 14 s, 173 MB]

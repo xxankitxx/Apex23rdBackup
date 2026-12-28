@@ -1,0 +1,136 @@
+BASE t12 30 {'days': 29, 'losing_days': 20, 'trades': 562, 'lost': 367, 'avg': np.float64(0.03), 'mid': np.float64(-2.03), 'best': np.float64(77.5), 'worst': np.float64(-18.9), 'avg_without_best2': np.float64(-0.18), 'day_avg': np.float64(1.06), 'was10_lost': 0, 'was10': 0} gross 0.53
+BASE t12 16 {'days': 16, 'losing_days': 10, 'trades': 300, 'lost': 188, 'avg': np.float64(0.11), 'mid': np.float64(-1.69), 'best': np.float64(34.8), 'worst': np.float64(-15.6), 'avg_without_best2': np.float64(-0.1), 'day_avg': np.float64(1.25), 'was10_lost': 0, 'was10': 0} gross 0.62
+BASE first 30 {'days': 29, 'losing_days': 22, 'trades': 1098, 'lost': 724, 'avg': np.float64(-0.42), 'mid': np.float64(-2.02), 'best': np.float64(70.4), 'worst': np.float64(-26.0), 'avg_without_best2': np.float64(-0.53), 'day_avg': np.float64(-18.47), 'was10_lost': 0, 'was10': 0} gross -0.08
+BASE first 16 {'days': 16, 'losing_days': 11, 'trades': 661, 'lost': 427, 'avg': np.float64(-0.11), 'mid': np.float64(-1.96), 'best': np.float64(38.6), 'worst': np.float64(-15.8), 'avg_without_best2': np.float64(-0.22), 'day_avg': np.float64(-0.52), 'was10_lost': 0, 'was10': 0} gross 0.17
+1 wider trail        20 pts      t12   30 trades 562>454 avg +0.03>-0.55 gross -0.07 day +1.1>-8.5 losedays 20>17 gain -9.5 (-22.21, 2.23) odd -10.4 even -8.6 noBest -12.2 chg 577/29d winLost 90 losersGone 139 added 37 avg -1.94 random drop gain -0.6, rule beats 0%
+1 wider trail        20 pts      t12   16 trades 300>246 avg +0.11>+0.56 gross +1.05 day +1.2>+6.8 losedays 10>9 gain +5.5 (-13.2, 25.28) odd -1.3 even +12.3 noBest -1.6 chg 312/16d winLost 43 losersGone 78 added 21 avg +3.01 random drop gain -0.6, rule beats 97%
+1 wider trail        30 pts      t12   30 trades 562>353 avg +0.03>-0.40 gross +0.07 day +1.1>-10.2 losedays 20>18 gain -11.3 (-30.13, 6.08) odd -6.8 even -16.1 noBest -14.3 chg 641/29d winLost 128 losersGone 244 added 94 avg -0.13 random drop gain -0.2, rule beats 0%
+1 wider trail        30 pts      t12   16 trades 300>180 avg +0.11>+0.76 gross +1.26 day +1.2>+3.4 losedays 10>11 gain +2.1 (-17.06, 20.43) odd -13.4 even +17.6 noBest -4.2 chg 323/16d winLost 80 losersGone 115 added 27 avg +4.55 random drop gain -0.7, rule beats 72%
+1 wider trail        0.6 x range t12   30 trades 562>393 avg +0.03>-0.47 gross +0.01 day +1.1>-8.5 losedays 20>20 gain -9.5 (-19.82, 1.26) odd -16.7 even -1.8 noBest -13.1 chg 608/29d winLost 110 losersGone 212 added 70 avg -2.24 random drop gain +0.4, rule beats 0%
+1 wider trail        0.6 x range t12   16 trades 300>201 avg +0.11>+0.92 gross +1.40 day +1.2>+2.7 losedays 10>8 gain +1.5 (-16.77, 19.88) odd +6.0 even -3.1 noBest -4.0 chg 325/16d winLost 76 losersGone 105 added 32 avg +1.97 random drop gain -0.3, rule beats 67%
+2 quiet spell        20 min      t12   30 trades 562>78 avg +0.03>-0.51 gross +0.05 day +1.1>-1.5 losedays 20>17 gain -2.6 (-18.14, 10.05) odd +8.5 even -14.5 noBest -4.1 chg 494/29d winLost 165 losersGone 324 added 5 avg -3.80 random drop gain -0.5, rule beats 22%
+2 quiet spell        20 min      t12   16 trades 300>48 avg +0.11>-1.59 gross -1.20 day +1.2>-4.7 losedays 10>12 gain -5.9 (-16.04, 2.97) odd -3.4 even -8.5 noBest -8.0 chg 262/16d winLost 102 losersGone 155 added 5 avg -2.83 random drop gain -0.7, rule beats 2%
+2 quiet spell        40 min      t12   30 trades 562>25 avg +0.03>-0.70 gross -0.41 day +1.1>-0.6 losedays 20>11 gain -1.7 (-18.48, 11.95) odd +10.3 even -14.5 noBest -3.8 chg 539/29d winLost 185 losersGone 353 added 1 avg -2.76 random drop gain -1.0, rule beats 38%
+2 quiet spell        40 min      t12   16 trades 300>18 avg +0.11>-3.66 gross -3.19 day +1.2>-4.0 losedays 10>11 gain -5.3 (-17.87, 5.31) odd -3.2 even -7.3 noBest -7.6 chg 286/16d winLost 110 losersGone 174 added 2 avg -6.13 random drop gain -1.4, rule beats 0%
+2 quiet spell        60 min      t12   30 trades 562>11 avg +0.03>-0.77 gross -0.38 day +1.1>-0.3 losedays 20>6 gain -1.4 (-16.94, 11.18) odd +9.0 even -12.5 noBest -3.5 chg 553/29d winLost 190 losersGone 362 added 1 avg -2.76 random drop gain -1.2, rule beats 48%
+2 quiet spell        60 min      t12   16 trades 300>5 avg +0.11>-7.05 gross -6.52 day +1.2>-2.2 losedays 10>4 gain -3.4 (-16.57, 7.89) odd -1.3 even -5.5 noBest -5.6 chg 297/16d winLost 112 losersGone 184 added 1 avg -4.28 random drop gain -1.3, rule beats 0%
+3 longer range       30 min      t12   30 trades 562>324 avg +0.03>-0.42 gross +0.11 day +1.1>-3.8 losedays 20>19 gain -4.9 (-20.12, 8.11) odd +3.8 even -14.1 noBest -8.3 chg 476/29d winLost 125 losersGone 232 added 119 avg -0.39 random drop gain -0.1, rule beats 17%
+3 longer range       30 min      t12   16 trades 300>182 avg +0.11>+0.23 gross +0.73 day +1.2>+3.4 losedays 10>8 gain +2.2 (-8.74, 12.84) odd +14.3 even -10.0 noBest -1.7 chg 260/16d winLost 69 losersGone 120 added 71 avg +0.78 random drop gain +0.2, rule beats 73%
+3 longer range       60 min      t12   30 trades 562>239 avg +0.03>-0.62 gross -0.09 day +1.1>-3.2 losedays 20>20 gain -4.3 (-18.64, 7.2) odd +6.6 even -15.9 noBest -6.5 chg 519/29d winLost 143 losersGone 278 added 98 avg -1.05 random drop gain -0.9, rule beats 17%
+3 longer range       60 min      t12   16 trades 300>141 avg +0.11>+0.48 gross +0.89 day +1.2>+3.9 losedays 10>7 gain +2.6 (-6.41, 10.45) odd +9.0 even -3.7 noBest +1.0 chg 287/16d winLost 81 losersGone 142 added 64 avg +0.85 random drop gain -0.1, rule beats 83%
+3 longer range       day         t12   30 trades 562>156 avg +0.03>-0.31 gross +0.20 day +1.1>-0.5 losedays 20>17 gain -1.6 (-16.06, 11.05) odd +8.5 even -12.3 noBest -4.3 chg 540/29d winLost 158 losersGone 315 added 67 avg -1.08 random drop gain -1.5, rule beats 43%
+3 longer range       day         t12   16 trades 300>78 avg +0.11>+0.43 gross +0.99 day +1.2>+2.5 losedays 10>8 gain +1.2 (-8.77, 9.64) odd +7.4 even -5.0 noBest -0.3 chg 304/16d winLost 93 losersGone 170 added 41 avg -0.57 random drop gain -0.9, rule beats 72%
+1 wider trail        20 pts      first 30 trades 1098>733 avg -0.42>-0.01 gross +0.32 day -18.5>-5.1 losedays 22>20 gain +13.4 (4.09, 23.59) odd +6.4 even +20.8 noBest +9.8 chg 1144/29d winLost 194 losersGone 378 added 82 avg -1.05 random drop gain +7.9, rule beats 90%
+1 wider trail        20 pts      first 16 trades 661>450 avg -0.11>+0.03 gross +0.30 day -0.5>-0.3 losedays 11>11 gain +0.2 (-6.37, 6.65) odd +0.9 even -0.5 noBest -1.4 chg 677/16d winLost 122 losersGone 208 added 43 avg -1.39 random drop gain -0.0, rule beats 52%
+1 wider trail        30 pts      first 30 trades 1098>503 avg -0.42>-0.18 gross +0.17 day -18.5>-11.8 losedays 22>19 gain +6.6 (-2.91, 16.4) odd -8.0 even +22.3 noBest +4.3 chg 1257/29d winLost 296 losersGone 578 added 181 avg -0.43 random drop gain +10.2, rule beats 20%
+1 wider trail        30 pts      first 16 trades 661>302 avg -0.11>+1.00 gross +1.18 day -0.5>+9.3 losedays 11>8 gain +9.8 (-14.41, 27.85) odd -3.8 even +23.4 noBest +6.2 chg 714/16d winLost 175 losersGone 316 added 71 avg +2.46 random drop gain -0.4, rule beats 92%
+1 wider trail        0.6 x range first 30 trades 1098>713 avg -0.42>-0.12 gross +0.22 day -18.5>-10.2 losedays 22>22 gain +8.3 (-0.77, 17.17) odd +4.2 even +12.8 noBest +5.8 chg 983/29d winLost 189 losersGone 354 added 51 avg +0.66 random drop gain +6.1, rule beats 68%
+1 wider trail        0.6 x range first 16 trades 661>423 avg -0.11>+0.08 gross +0.33 day -0.5>-4.0 losedays 11>10 gain -3.5 (-17.27, 7.99) odd -11.9 even +4.9 noBest -5.6 chg 609/16d winLost 127 losersGone 211 added 34 avg -1.47 random drop gain +0.1, rule beats 30%
+2 quiet spell        20 min      first 30 trades 1098>213 avg -0.42>-0.87 gross -0.43 day -18.5>-6.8 losedays 22>20 gain +11.7 (-0.72, 21.35) odd +15.9 even +7.1 noBest +10.2 chg 895/29d winLost 302 losersGone 588 added 5 avg -3.96 random drop gain +14.4, rule beats 22%
+2 quiet spell        20 min      first 16 trades 661>126 avg -0.11>-0.92 gross -0.56 day -0.5>-7.8 losedays 11>10 gain -7.3 (-30.02, 14.05) odd -6.5 even -8.0 noBest -12.9 chg 543/16d winLost 192 losersGone 347 added 4 avg -11.58 random drop gain -0.6, rule beats 5%
+2 quiet spell        40 min      first 30 trades 1098>50 avg -0.42>-1.40 gross -1.05 day -18.5>-2.6 losedays 22>20 gain +15.9 (3.75, 25.75) odd +23.0 even +8.2 noBest +14.5 chg 1052/29d winLost 359 losersGone 691 added 2 avg -5.24 random drop gain +18.3, rule beats 12%
+2 quiet spell        40 min      first 16 trades 661>34 avg -0.11>-0.72 gross -0.35 day -0.5>-1.4 losedays 11>11 gain -0.9 (-25.28, 20.74) odd +3.4 even -5.1 noBest -7.5 chg 627/16d winLost 223 losersGone 404 added 0 avg +0.00 random drop gain +0.5, rule beats 32%
+2 quiet spell        60 min      first 30 trades 1098>21 avg -0.42>-0.57 gross -0.44 day -18.5>-0.4 losedays 22>11 gain +18.1 (6.3, 27.52) odd +23.2 even +12.5 noBest +16.5 chg 1077/29d winLost 365 losersGone 712 added 0 avg +0.00 random drop gain +18.0, rule beats 55%
+2 quiet spell        60 min      first 16 trades 661>14 avg -0.11>-2.29 gross -1.93 day -0.5>-2.0 losedays 11>8 gain -1.4 (-26.34, 21.03) odd -2.3 even -0.6 noBest -6.4 chg 647/16d winLost 231 losersGone 416 added 0 avg +0.00 random drop gain +0.2, rule beats 13%
+3 longer range       30 min      first 30 trades 1098>701 avg -0.42>-0.36 gross -0.04 day -18.5>-8.7 losedays 22>23 gain +9.8 (1.42, 19.56) odd +5.3 even +14.6 noBest +5.0 chg 833/29d winLost 208 losersGone 407 added 218 avg -0.92 random drop gain +7.7, rule beats 67%
+3 longer range       30 min      first 16 trades 661>406 avg -0.11>+0.16 gross +0.41 day -0.5>+8.3 losedays 11>9 gain +8.8 (-13.8, 28.57) odd +16.0 even +1.7 noBest +3.1 chg 473/16d winLost 125 losersGone 239 added 109 avg +0.22 random drop gain -0.7, rule beats 92%
+3 longer range       60 min      first 30 trades 1098>503 avg -0.42>-0.14 gross +0.17 day -18.5>-5.0 losedays 22>23 gain +13.5 (5.36, 21.93) odd +12.8 even +14.2 noBest +10.0 chg 935/29d winLost 258 losersGone 507 added 170 avg -0.73 random drop gain +10.1, rule beats 80%
+3 longer range       60 min      first 16 trades 661>283 avg -0.11>+0.47 gross +0.70 day -0.5>+7.7 losedays 11>8 gain +8.2 (-16.25, 29.0) odd +4.8 even +11.6 noBest +3.4 chg 562/16d winLost 159 losersGone 311 added 92 avg +0.04 random drop gain +0.0, rule beats 90%
+3 longer range       day         first 30 trades 1098>295 avg -0.42>+0.11 gross +0.42 day -18.5>-0.5 losedays 22>19 gain +17.9 (6.76, 26.98) odd +25.1 even +10.3 noBest +16.1 chg 1007/29d winLost 302 losersGone 603 added 102 avg -0.64 random drop gain +14.6, rule beats 83%
+3 longer range       day         first 16 trades 661>182 avg -0.11>-0.14 gross +0.20 day -0.5>-0.5 losedays 11>9 gain +0.0 (-27.07, 23.79) odd +0.7 even -0.7 noBest -4.9 chg 601/16d winLost 188 losersGone 352 added 61 avg -0.49 random drop gain -0.4, rule beats 58%
+4 trend hour         0.25        first 30 trades 1098>338 avg -0.42>+0.07 gross +0.28 day -18.5>-4.2 losedays 22>23 gain +14.3 (6.67, 21.63) odd +18.3 even +10.0 noBest +12.8 chg 864/23d winLost 271 losersGone 541 added 52 avg -1.20 random drop gain +13.2, rule beats 62%
+4 trend hour         0.25        first 16 trades 661>228 avg -0.11>+0.85 gross +1.01 day -0.5>+17.6 losedays 11>7 gain +18.1 (10.32, 26.6) odd +16.2 even +20.1 noBest +15.7 chg 509/12d winLost 156 losersGone 315 added 38 avg +0.97 random drop gain -0.1, rule beats 100%
+4 trend hour         0.35        first 30 trades 1098>264 avg -0.42>+0.39 gross +0.54 day -18.5>-1.5 losedays 22>16 gain +17.0 (9.75, 24.08) odd +17.4 even +16.5 noBest +15.4 chg 892/23d winLost 285 losersGone 578 added 29 avg -1.44 random drop gain +15.3, rule beats 68%
+4 trend hour         0.35        first 16 trades 661>181 avg -0.11>+0.71 gross +0.82 day -0.5>+13.8 losedays 11>7 gain +14.3 (6.84, 22.8) odd +17.4 even +11.3 noBest +11.0 chg 520/12d winLost 167 losersGone 333 added 20 avg -1.05 random drop gain -1.5, rule beats 100%
+4 trend hour         0.45        first 30 trades 1098>227 avg -0.42>+0.55 gross +0.64 day -18.5>-0.6 losedays 22>10 gain +17.8 (10.29, 25.08) odd +19.0 even +16.5 noBest +16.3 chg 883/23d winLost 290 losersGone 587 added 6 avg -3.53 random drop gain +15.0, rule beats 73%
+4 trend hour         0.45        first 16 trades 661>156 avg -0.11>+0.96 gross +1.00 day -0.5>+14.6 losedays 11>5 gain +15.1 (8.21, 22.87) odd +14.4 even +15.9 noBest +12.7 chg 523/12d winLost 170 losersGone 344 added 9 avg -1.92 random drop gain -1.1, rule beats 100%
+5 hold outside       15 s        first 30 trades 1098>811 avg -0.42>-0.93 gross -0.52 day -18.5>-24.9 losedays 22>26 gain -6.5 (-17.57, 3.19) odd -4.0 even -9.1 noBest -8.7 chg 1883/29d winLost 367 losersGone 718 added 798 avg -1.03 random drop gain +5.1, rule beats 0%
+5 hold outside       15 s        first 16 trades 661>457 avg -0.11>-0.41 gross -0.03 day -0.5>-13.3 losedays 11>11 gain -12.7 (-37.63, 9.83) odd -15.9 even -9.6 noBest -16.9 chg 1116/16d winLost 233 losersGone 427 added 456 avg -0.41 random drop gain -0.5, rule beats 0%
+5 hold outside       30 s        first 30 trades 1098>696 avg -0.42>-0.81 gross -0.39 day -18.5>-19.4 losedays 22>21 gain -0.9 (-9.86, 7.18) odd -3.7 even +2.0 noBest -2.7 chg 1780/29d winLost 372 losersGone 719 added 689 avg -0.80 random drop gain +7.6, rule beats 2%
+5 hold outside       30 s        first 16 trades 661>379 avg -0.11>-0.73 gross -0.32 day -0.5>-17.5 losedays 11>12 gain -17.0 (-41.6, 4.86) odd -21.1 even -12.9 noBest -21.2 chg 1038/16d winLost 233 losersGone 427 added 378 avg -0.74 random drop gain -1.4, rule beats 0%
+5 hold outside       60 s        first 30 trades 1098>554 avg -0.42>-0.97 gross -0.48 day -18.5>-17.2 losedays 22>25 gain +1.3 (-7.14, 9.2) odd -0.3 even +3.0 noBest -1.0 chg 1648/29d winLost 374 losersGone 722 added 552 avg -0.96 random drop gain +10.3, rule beats 3%
+5 hold outside       60 s        first 16 trades 661>306 avg -0.11>-1.03 gross -0.69 day -0.5>-17.4 losedays 11>10 gain -16.9 (-43.27, 5.59) odd -26.4 even -7.4 noBest -20.7 chg 965/16d winLost 234 losersGone 426 added 305 avg -1.03 random drop gain +0.3, rule beats 0%
+6 runaway added      10 pts      t12   30 trades 562>757 avg +0.03>-0.77 gross -0.33 day +1.1>-20.8 losedays 20>23 gain -21.8 (-34.27, -10.72) odd -16.7 even -27.3 noBest -23.6 chg 721/29d winLost 88 losersGone 175 added 458 avg -1.45 
+6 runaway added      10 pts      t12   16 trades 300>447 avg +0.11>-0.71 gross -0.39 day +1.2>-20.2 losedays 10>12 gain -21.5 (-37.09, -8.81) odd -24.6 even -18.4 noBest -24.0 chg 441/16d winLost 55 losersGone 92 added 294 avg -1.09 
+6 runaway added      15 pts      t12   30 trades 562>736 avg +0.03>-0.59 gross -0.14 day +1.1>-16.8 losedays 20>23 gain -17.8 (-27.43, -8.26) odd -12.3 even -23.7 noBest -20.5 chg 444/29d winLost 43 losersGone 92 added 309 avg -1.64 
+6 runaway added      15 pts      t12   16 trades 300>421 avg +0.11>-0.33 gross +0.03 day +1.2>-11.5 losedays 10>11 gain -12.7 (-29.92, 0.78) odd -19.9 even -5.6 noBest -15.8 chg 267/16d winLost 29 losersGone 44 added 194 avg -0.77 
+6 runaway added      20 pts      t12   30 trades 562>698 avg +0.03>-0.58 gross -0.14 day +1.1>-15.6 losedays 20>24 gain -16.6 (-25.24, -8.67) odd -9.3 even -24.5 noBest -18.7 chg 298/29d winLost 25 losersGone 56 added 217 avg -1.97 
+6 runaway added      20 pts      t12   16 trades 300>400 avg +0.11>-0.26 gross +0.15 day +1.2>-9.1 losedays 10>12 gain -10.3 (-21.8, -1.35) odd -19.5 even -1.2 noBest -12.7 chg 194/16d winLost 15 losersGone 32 added 147 avg -1.28 
+7a failed break (never fires)3 pts       t12   30 trades 562>563 avg +0.03>+0.04 gross +0.53 day +1.1>+1.2 losedays 20>20 gain +0.1 (0.0, 0.33) odd +0.2 even +0.0 noBest +0.0 chg 1/1d winLost 0 losersGone 0 added 1 avg +4.97 
+7a failed break (never fires)3 pts       t12   16 trades 300>301 avg +0.11>+0.11 gross +0.62 day +1.2>+1.3 losedays 10>10 gain +0.0 (0.0, 0.0) odd +0.0 even +0.0 noBest +0.0 chg 1/1d winLost 0 losersGone 0 added 1 avg +0.01 
+7a failed break (never fires)6 pts       t12   30 trades 562>563 avg +0.03>+0.03 gross +0.53 day +1.1>+1.1 losedays 20>20 gain +0.0 (0.0, 0.03) odd +0.0 even +0.0 noBest +0.0 chg 1/1d winLost 0 losersGone 0 added 1 avg +0.38 
+7a failed break (never fires)6 pts       t12   16 trades 300>301 avg +0.11>+0.11 gross +0.62 day +1.2>+1.3 losedays 10>10 gain +0.0 (0.0, 0.0) odd +0.0 even +0.0 noBest +0.0 chg 1/1d winLost 0 losersGone 0 added 1 avg +0.01 
+7a failed break (never fires)10 pts      t12   30 trades 562>563 avg +0.03>+0.03 gross +0.53 day +1.1>+1.1 losedays 20>20 gain +0.0 (0.0, 0.03) odd +0.0 even +0.0 noBest +0.0 chg 1/1d winLost 0 losersGone 0 added 1 avg +0.38 
+7a failed break (never fires)10 pts      t12   16 trades 300>300 avg +0.11>+0.11 gross +0.62 day +1.2>+1.2 losedays 10>10 gain +0.0 (0.0, 0.0) odd +0.0 even +0.0 noBest +0.0 chg 0/0d winLost 0 losersGone 0 added 0 avg +0.00 
+7b failed retest, other side3 pts       t12   30 trades 562>811 avg +0.03>-0.20 gross +0.29 day +1.1>-3.2 losedays 20>20 gain -4.2 (-13.88, 4.51) odd +2.0 even -10.9 noBest -6.2 chg 519/29d winLost 45 losersGone 90 added 384 avg -0.58 
+7b failed retest, other side3 pts       t12   16 trades 300>441 avg +0.11>-0.48 gross +0.00 day +1.2>-14.2 losedays 10>12 gain -15.4 (-25.18, -6.78) odd -13.7 even -17.2 noBest -17.9 chg 271/16d winLost 28 losersGone 37 added 206 avg -0.83 
+7b failed retest, other side6 pts       t12   30 trades 562>790 avg +0.03>-0.31 gross +0.18 day +1.1>-7.1 losedays 20>20 gain -8.2 (-17.01, -0.59) odd -1.0 even -15.9 noBest -9.9 chg 482/29d winLost 44 losersGone 83 added 355 avg -0.80 
+7b failed retest, other side6 pts       t12   16 trades 300>438 avg +0.11>-0.66 gross -0.16 day +1.2>-18.6 losedays 10>12 gain -19.9 (-30.4, -11.73) odd -18.4 even -21.3 noBest -21.5 chg 256/16d winLost 27 losersGone 32 added 197 avg -1.15 
+7b failed retest, other side10 pts      t12   30 trades 562>745 avg +0.03>-0.27 gross +0.21 day +1.1>-6.3 losedays 20>20 gain -7.4 (-15.06, -0.35) odd -1.0 even -14.2 noBest -9.6 chg 405/29d winLost 36 losersGone 75 added 294 avg -0.96 
+7b failed retest, other side10 pts      t12   16 trades 300>414 avg +0.11>-0.49 gross +0.02 day +1.2>-12.6 losedays 10>12 gain -13.9 (-19.41, -8.23) odd -10.7 even -17.1 noBest -16.2 chg 222/16d winLost 24 losersGone 30 added 168 avg -1.06 
+8 fade the runaway   10 pts      t12   30 trades 562>863 avg +0.03>-0.41 gross +0.15 day +1.1>-14.8 losedays 20>20 gain -15.8 (-29.8, -3.77) odd -1.5 even -31.2 noBest -18.5 chg 851/29d winLost 96 losersGone 179 added 576 avg -0.78 
+8 fade the runaway   10 pts      t12   16 trades 300>513 avg +0.11>+0.13 gross +0.61 day +1.2>+0.5 losedays 10>8 gain -0.8 (-16.56, 14.1) odd -7.1 even +5.5 noBest -6.5 chg 503/16d winLost 53 losersGone 92 added 358 avg +0.05 
+8 fade the runaway   15 pts      t12   30 trades 562>791 avg +0.03>-0.21 gross +0.34 day +1.1>-7.8 losedays 20>21 gain -8.9 (-21.88, 1.79) odd +1.9 even -20.5 noBest -11.3 chg 501/29d winLost 45 losersGone 91 added 365 avg -0.54 
+8 fade the runaway   15 pts      t12   16 trades 300>462 avg +0.11>-0.02 gross +0.57 day +1.2>-1.4 losedays 10>9 gain -2.6 (-12.79, 8.57) odd -0.8 even -4.4 noBest -7.0 chg 306/16d winLost 31 losersGone 41 added 234 avg +0.01 
+8 fade the runaway   20 pts      t12   30 trades 562>726 avg +0.03>-0.14 gross +0.36 day +1.1>-1.5 losedays 20>21 gain -2.5 (-14.99, 10.38) odd -5.0 even +0.1 noBest -7.2 chg 312/29d winLost 21 losersGone 53 added 238 avg -0.58 
+8 fade the runaway   20 pts      t12   16 trades 300>421 avg +0.11>+0.24 gross +0.74 day +1.2>+7.5 losedays 10>10 gain +6.2 (-6.06, 21.28) odd +13.0 even -0.5 noBest +0.8 chg 227/16d winLost 16 losersGone 37 added 174 avg -0.00 
+
+added trades only
+6 runaway added 10 pts 30 411 gross -0.98 net -1.39 odd -1.49 even -1.30 won 113 best2out -1.58
+6 runaway added 10 pts 16 263 gross -1.15 net -1.38 odd -1.38 even -1.37 won 81 best2out -1.65
+6 runaway added 15 pts 30 258 gross -1.23 net -1.61 odd -1.73 even -1.48 won 68 best2out -1.88
+6 runaway added 15 pts 16 159 gross -1.21 net -1.38 odd -1.80 even -0.87 won 46 best2out -1.71
+6 runaway added 20 pts 30 178 gross -1.88 net -2.18 odd -2.25 even -2.10 won 47 best2out -2.51
+6 runaway added 20 pts 16 113 gross -1.71 net -1.96 odd -2.24 even -1.61 won 31 best2out -2.36
+7b failed retest, other side 3 pts 30 341 gross -0.12 net -0.57 odd -0.47 even -0.66 won 109 best2out -0.78
+7b failed retest, other side 3 pts 16 183 gross -0.84 net -1.23 odd -1.17 even -1.29 won 57 best2out -1.60
+7b failed retest, other side 6 pts 30 314 gross -0.22 net -0.65 odd -0.82 even -0.48 won 100 best2out -0.89
+7b failed retest, other side 6 pts 16 176 gross -1.27 net -1.66 odd -1.49 even -1.84 won 48 best2out -2.00
+7b failed retest, other side 10 pts 30 257 gross -0.38 net -0.79 odd -0.43 even -1.14 won 82 best2out -1.08
+7b failed retest, other side 10 pts 16 146 gross -1.00 net -1.43 odd -1.44 even -1.42 won 38 best2out -1.84
+8 fade the runaway 10 pts 30 475 gross -0.08 net -0.66 odd -0.92 even -0.38 won 164 best2out -0.80
+8 fade the runaway 10 pts 16 295 gross 0.32 net -0.13 odd -0.19 even -0.05 won 109 best2out -0.34
+8 fade the runaway 15 pts 30 276 gross 0.28 net -0.34 odd 0.21 even -0.93 won 102 best2out -0.59
+8 fade the runaway 15 pts 16 176 gross 0.41 net -0.33 odd -0.16 even -0.54 won 62 best2out -0.72
+8 fade the runaway 20 pts 30 179 gross -0.11 net -0.60 odd -0.25 even -0.97 won 59 best2out -1.02
+8 fade the runaway 20 pts 16 122 gross 0.43 net -0.12 odd 0.16 even -0.45 won 45 best2out -0.68
+
+random seconds, same exits
+30                 n   net  gross   hold
+set                                  
+0.6 x range  1734 -0.83  -0.38  505.5
+12           1734 -0.68  -0.22  185.5
+20 pts       1734 -0.78  -0.35  429.5
+30 pts       1734 -1.08  -0.66  766.0
+day             0     1
+set                    
+0.6 x range -0.94 -0.73
+12          -0.79 -0.58
+20 pts      -0.90 -0.67
+30 pts      -0.91 -1.23
+16                n   net  gross   hold
+set                                 
+0.6 x range  942  0.09   0.49  511.5
+12           942 -0.66  -0.30  161.0
+20 pts       942 -0.44  -0.05  363.0
+30 pts       942  0.43   0.86  696.0
+day             0     1
+set                    
+0.6 x range -0.53  0.74
+12          -1.07 -0.24
+20 pts      -0.76 -0.11
+30 pts      -0.05  0.94
+
+pick on odd judge on even and reverse
+1 wider trail t12 | odd picks 30 pts even gives -16.12 | even picks 0.6 x range odd gives -16.74
+1 wider trail first | odd picks 20 pts even gives 20.83 | even picks 30 pts odd gives -7.98
+2 quiet spell t12 | odd picks 40 min even gives -14.49 | even picks 60 min odd gives 9.01
+2 quiet spell first | odd picks 60 min even gives 12.54 | even picks 60 min odd gives 23.2
+3 longer range t12 | odd picks day even gives -12.31 | even picks day odd gives 8.48
+3 longer range first | odd picks day even gives 10.26 | even picks 30 min odd gives 5.31
+4 trend hour first | odd picks 0.45 even gives 16.54 | even picks 0.45 odd gives 19.04
+5 hold outside first | odd picks 60 s even gives 3.02 | even picks 60 s odd gives -0.34
+6 runaway added t12 | odd picks 20 pts even gives -24.47 | even picks 15 pts odd gives -12.31
+7a failed break (never fires) t12 | odd picks 3 pts even gives 0.0 | even picks 3 pts odd gives 0.22
+7b failed retest, other side t12 | odd picks 3 pts even gives -10.86 | even picks 3 pts odd gives 1.99
+8 fade the runaway t12 | odd picks 15 pts even gives -20.46 | even picks 20 pts odd gives -4.99

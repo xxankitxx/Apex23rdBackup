@@ -1,0 +1,13 @@
+book,trades,lost,straight,gave_back,dear_lost,why_straight,why_dear,entry_check_today,best_change,effect,verdict
+c20_9y (yardstick; list 07),156,89,18,40,57,expiry break stalls within 1-2 minutes and the -15 % stop is only about 8-25 Nifty points away,expiry trigger needs 20 Nifty points in 150 s so the option is already up about 16 % in the last minute,two volatility refusals on 30-second means; none on the price rise; none on the spread,none passed,A price-ahead refusal at 7 %: 8 losers and 8 winners refused; day -1.07,KEEP
+fx_c20_9y,258,88,35,8,67,same buys plus 13 straight losers bought back within 60 s of its own sale,same,same as c20_9y,the 24 Dec pause repair already made,81 quick buy-backs lost 43 points in total; judge again from 28 Dec,KEEP (judge from 28 Dec)
+fr_c20_9y,156,94,18,45,61,same buys as c20_9y,same,same,none,8 sales differ: 1 better 7 worse; 5 winners turned to losers,STOP
+rx_c20_9y,157,90,18,40,58,same buys as c20_9y,same,same,none,one own trade in 30 sessions (-5.4 %),STOP
+tp_c20_9y,152,85,17,37,58,same buys as c20_9y,same,same,none,7 sales differ: 4 better 3 worse; sum -10 points,STOP
+pgb_c20_9y,150,84,17,37,57,same buys as c20_9y,same,same,none,3 sales differ: all better; +7 points; proves nothing,STOP
+pm_c20_9y,128,71,14,32,44,same buys as c20_9y without expiry buys from 13:30,same,same plus the 13:30 wall,none,no sale differs,STOP
+st15_c20_9y,155,90,19,38,57,same buys as c20_9y,same,same,none,17 sales differ: 9 better 8 worse; 4 winners lost; -63 points,STOP
+lw_c20_9y,150,84,17,37,57,same buys as c20_9y,same,same,none,no sale differs in 150 trades,STOP
+ts_c20_9y,156,90,19,38,58,same buys as c20_9y,same,same,none,tp plus st15: 23 sales differ: 12 better 11 worse; 4 winners lost; -85 points,KEEP only because accounts read it
+thr_sis,95,51,13,15,26,an 8-point minute says nothing about the next one,three buys at 09:16 after a gap with a cold 60-second look-back; otherwise little rise,none,none,every idea tried left it losing,STOP
+thr_hw,92,42,6,13,18,same,same,none,none,every idea tried left it losing,STOP

@@ -1,0 +1,29 @@
+conductor_av as run (np.float64(16.15), np.float64(-4.96), 100) | 8 Dec opening range corrected (np.float64(3.14), np.float64(-7.93), 96) | without best day 2026-12-08 (np.float64(-0.99), np.float64(-6.3), 88)
+conductor_cxe as run (np.float64(2.05), np.float64(-10.97), 100) | 8 Dec opening range corrected (np.float64(2.05), np.float64(-11.01), 100) | without best day 2026-12-21 (np.float64(-5.8), np.float64(-16.74), 100)
+conductor_four as run (np.float64(0.97), np.float64(-8.27), 98) | 8 Dec opening range corrected (np.float64(0.97), np.float64(-8.06), 98) | without best day 2026-12-21 (np.float64(-7.06), np.float64(-15.33), 94)
+conductor_alpha as run (np.float64(-0.83), np.float64(-13.55), 95) | 8 Dec opening range corrected (np.float64(-0.83), np.float64(-13.08), 92) | without best day 2026-12-21 (np.float64(-9.17), np.float64(-17.78), 86)
+conductor_candidate as run (np.float64(12.99), np.float64(5.23), 93) | 8 Dec opening range corrected (np.float64(10.74), np.float64(3.51), 89) | without best day 2026-11-17 (np.float64(-5.84), np.float64(-8.37), 81)
+conductor as run (np.float64(0.79), np.float64(1.48), 43) | 8 Dec opening range corrected (np.float64(-2.05), np.float64(-0.21), 30) | without best day 2026-11-17 (np.float64(-8.87), np.float64(-8.85), 50)
+conductor_g4 as run (np.float64(3.22), np.float64(3.55), 47) | 8 Dec opening range corrected (np.float64(1.61), np.float64(2.55), 42) | without best day 2026-11-17 (np.float64(-7.46), np.float64(-6.99), 45)
+conductor_nd as run (np.float64(-7.58), np.float64(-11.3), 85) | 8 Dec opening range corrected (np.float64(-7.58), np.float64(-11.72), 85) | without best day 2026-11-25 (np.float64(-10.82), np.float64(-12.99), 74)
+conductor_f1 as run (np.float64(6.22), np.float64(0.73), 79) | 8 Dec opening range corrected (np.float64(4.66), np.float64(-0.78), 80) | without best day 2026-11-17 (np.float64(-11.9), np.float64(-11.0), 40)
+conductor_v1 as run (np.float64(6.44), np.float64(4.52), 77) | 8 Dec opening range corrected (np.float64(4.31), np.float64(2.08), 80) | without best day 2026-11-17 (np.float64(-5.0), np.float64(-6.8), 77)
+2026-11-17 8 Dec corrected: {'conductor_candidate': 13.0, 'PAIR right': 10.9, 'c20_9y': 10.5, 'conductor_f7': 7.4, 'conductor_v1': 6.0, 'conductor_ts': 5.2, 'conductor_f1': 4.7, 'conductor_f3': 3.5}
+2026-12-07 8 Dec corrected: {'conductor_av': 3.1, 'PAIR right': 2.5, 'conductor_fo': -0.6, 'conductor_rg': -6.3, 'conductor_nd': -6.5, 'conductor_g2': -7.8, 'conductor_v1': -8.5, 'c20_9y': -9.0}
+2026-12-16 8 Dec corrected: {'conductor_nd': 5.2, 'conductor_g2': 4.1, 'conductor_cxe': 2.1, 'conductor_f8': 1.9, 'conductor_av': 1.8, 'conductor_cy': 1.1, 'conductor_rg': 1.0, 'conductor_four': 1.0}
+first/second half rank agreement 0.04 top3 then ['conductor_ts', 'conductor_candidate', 'conductor_wp60'] later ranks [15, 11, 8] of 25
+odd/even rank agreement 0.07 top3 then ['conductor', 'conductor_fo', 'conductor_candidate'] later ranks [23, 3, 9] of 25
+independent accounts among 25 = 1.4
+conductor_candidate expiry 124 71 1.77 other 80 48 -1.65 | best3 trades sum 233 all 87
+conductor_f7 expiry 126 77 0.81 other 138 78 -0.6 | best3 trades sum 233 all 20
+conductor_ts expiry 131 79 1.38 other 131 74 -0.19 | best3 trades sum 233 all 156
+conductor_f1 expiry 139 88 0.52 other 179 106 -0.35 | best3 trades sum 233 all 10
+conductor_v1 expiry 106 58 1.15 other 63 35 -1.19 | best3 trades sum 234 all 47
+conductor_m expiry 115 73 0.23 other 132 74 -0.3 | best3 trades sum 233 all -12
+losing rows 4302 distinct 852 rows of trades shared by 10+ accounts 3436 distinct 148
+takeovers 57 account 296 book 334 lost 25 book lost 21 distinct 55
+same-side rule, distinct 35 lost 20 avg -4.18 days 7
+day   2026-12-02  2026-12-08  2026-12-11  2026-12-14  2026-12-15  2026-12-21  2026-12-22
+size         1.0         7.0         1.0         1.0        10.0         1.0        14.0
+sum          3.6       -34.5        -0.5       -12.1       -59.2       -15.2       -28.5
+[waited 147 s, ran 94 s, 369 MB]

@@ -1,0 +1,6 @@
+bridge file D:\ApexOptions\research\audits\doc210\live_bridge.py python C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+  LOG   12.2s SHADOW 24 stopped comparing: Worker heartbeat missing
+RESULT start13: sent 110 read 0 paused True fault Worker heartbeat missing beat None tracking None
+close 7.10s err None code 1
+survivors []
+report Starting steps 0 sent 110 issues ['Waiting for the first native paper decision frame.']

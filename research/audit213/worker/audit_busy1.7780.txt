@@ -1,0 +1,389 @@
+start	C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe	7780
+OpenFileMapping	(4, False, 'wnsm_5244255c')
+mmap.__new__	(-1, 83890176, 0, 0)
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\state\\6e0723f9a9374b2aacc6cec1b22a2114', 511, -1)
+os.mkdir	('D:\\ApexOptions\\data\\ticks', 511, -1)
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\state\\6e0723f9a9374b2aacc6cec1b22a2114\\paper', 511, -1)
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\state\\6e0723f9a9374b2aacc6cec1b22a2114\\learning', 511, -1)
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\state\\6e0723f9a9374b2aacc6cec1b22a2114\\logs', 511, -1)
+os.mkdir	('D:\\ApexOptions\\secrets', 511, -1)
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114', 511, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\current.txt.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\current.txt.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\current.txt', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\state\\6e0723f9a9374b2aacc6cec1b22a2114\\learning', 511, -1)
+shutil.copyfile	(WindowsPath('D:/ApexOptions/data/learning/bench.json'), WindowsPath('D:/ApexOptions/data/shadow24_9488/state/6e0723f9a9374b2aacc6cec1b22a2114/learning/bench.json'))
+read	d:\apexoptions\data\learning\bench.json
+WRITE	d:\apexoptions\data\shadow24_9488\state\6e0723f9a9374b2aacc6cec1b22a2114\learning\bench.json	w	33665
+os.mkdir	('D:\\ApexOptions\\data\\shadow24_9488\\state\\6e0723f9a9374b2aacc6cec1b22a2114\\learning', 511, -1)
+shutil.copyfile	(WindowsPath('D:/ApexOptions/data/learning/expiry_switch.json'), WindowsPath('D:/ApexOptions/data/shadow24_9488/state/6e0723f9a9374b2aacc6cec1b22a2114/learning/expiry_switch.json'))
+read	d:\apexoptions\data\learning\expiry_switch.json
+WRITE	d:\apexoptions\data\shadow24_9488\state\6e0723f9a9374b2aacc6cec1b22a2114\learning\expiry_switch.json	w	33665
+read	d:\apexoptions\data\shadow24_9488\current.txt
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\shadow24_9488\state\6e0723f9a9374b2aacc6cec1b22a2114\learning\bench.json
+read	d:\apexoptions\data\learning\day_levels.json
+read	d:\apexoptions\data\learning\day_levels.json
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\decisions.jsonl	a	33161
+read	d:\apexoptions\data\shadow24_9488\current.txt
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.json.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.json', -1, -1)
+WRITE	d:\apexoptions\data\shadow24_9488\2026-12-28\6e0723f9a9374b2aacc6cec1b22a2114\comparison.html.tmp	w	33665
+os.rename	('D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html.tmp', 'D:\\ApexOptions\\data\\shadow24_9488\\2026-12-28\\6e0723f9a9374b2aacc6cec1b22a2114\\comparison.html', -1, -1)

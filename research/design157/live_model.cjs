@@ -75,7 +75,7 @@ const expiry='2026-12-22';
 const strikes=[24900,24950,25000,25050,25100];
 const key=(rr,k)=>['NIFTY','OPT',expiry,k,rr].join('|');
 const frame=(t,over={})=>({
-  now:'2026-12-21 09:36:00',published_s:t,mode:'live',champion:'conductor',feed:'LIVE',
+  now:'2026-12-21 09:36:00',published_s:t,mode:'live',champion:'conductor',feed:'LIVE',health:{lag_s:0},
   reconnects:0,blackout:{on:false,gaps_today:0},w0:expiry,evidence:100,note:'before trigger',
   atm:25000,lot_size:65,book:{capital:100000},heroes:strikes.flatMap(strike=>['CE','PE'].map(rr=>({rr,strike,ask:100}))),
   trades:[],...over
@@ -244,7 +244,22 @@ const anchorReport=require('./live_avwap.cjs').observer(market(90));
 anchorReport.anchors.swings.rows['25000|CE'].timing.bounce=false;
 real.niftyBreadth=[anchorReport];
 const high=live.next(market(90),'CE',24900).current;
-approx(high.coverage,81.3632);
+// docs 183 E-02 (docs 184). Was approx(high.coverage,81.3632): five rows cover 72.3632 and support and
+// resistance covered a flat 9. Since 23 Dec each completed hold fades with its own age (e-folding 900 s),
+// so the 9 is derived here from the exact times instead of widening the tolerance. market(i) is second i
+// from 09:34:30. The futures path repeats every six seconds: 25030 is held at seconds 3, 9, ... and 25070
+// at 5, 11, ... A level keeps its last twelve holds: seconds 21..87 and 23..89. This reading is second 90.
+const evidenceDepth=first=>1-Math.pow(.5,Array.from({length:12},(_,j)=>Math.exp(-(90-first-6*j)/900)).reduce((a,b)=>a+b,0));
+const structureShare=.5*.6*(evidenceDepth(21)+evidenceDepth(23));
+{
+  const f=high.rows[4].reactions.FUT;
+  assert.deepEqual([f.support.level,f.support.count,f.support.known,f.support.last],[25030,12,34470+21,34470+87]);
+  assert.deepEqual([f.resistance.level,f.resistance.count,f.resistance.known,f.resistance.last],[25070,12,34470+23,34470+89]);
+  approx(high.rows[4].quality,structureShare);
+  approx(high.rows.reduce((sum,r,i)=>i===4?sum:sum+r.quality*r.budget,0),72.3632);
+}
+approx(high.coverage,72.3632+15*structureShare);
+approx(high.coverage,81.36018864777061);
 approx(high.rows[0].points,14);
 assert.match(high.text,/8\/8.*Nifty futures.*24900 CE/);
 assert.equal(high.grade,'Well supported');
@@ -269,5 +284,81 @@ assert.match(short.current.text,/24940.00/);
 const gap=market(92);
 gap.blackout.on=true;
 assert.equal(live.next(gap,'CE',24900).current.score,null);
+// docs 183 E-02: retention AND invalidation through the shared model, not the module alone.
+{
+  const fut=r=>r.current.rows[4].reactions?.FUT;
+  const step=(i,px,o={})=>{const s=market(i);s.fut_ltp=px;Object.assign(s,o);return live.next(s,'CE',24900);};
+  // Retention: the first fresh reading after the blackout still holds both levels with their dated tests.
+  let f=fut(step(93,25050));
+  assert.deepEqual([f.support.level,f.support.count,f.support.last],[25030,12,34470+87]);
+  assert.deepEqual([f.resistance.level,f.resistance.count,f.resistance.last],[25070,12,34470+89]);
+  // Invalidation: a visit to 25030 opens, a blackout follows, and the escape seen after it settles nothing.
+  step(94,25050);step(95,25031);
+  step(96,25031,{blackout:{on:true,gaps_today:0}});
+  f=fut(step(97,25037));
+  assert.equal(f.support.last,34470+87);
+  // The same visit and escape with no interruption between them is a thirteenth hold.
+  step(98,25050);step(99,25031);
+  f=fut(step(100,25037));
+  assert.equal(f.support.last,34470+100);
+}
 console.log('Integrated synthetic six-factor readings reached '+high.coverage.toFixed(3)+' covered points. Insufficient bid size withheld the score.');
 module.exports={market,trade,sideWatch:real.apexSideWatch,anchorReport};
+
+// docs/184 second pass (183 §8.A: "record the first numeric and first qualified reading after each case").
+// The same six-factor stream, unbroken and broken at second 95 in four ways, all through the real modules and the
+// shared calculator. Stock prices in this fixture are main-feed quotes, the slowest case (60 s); candle ends
+// return sooner (tests/ideas184_stocks.cjs). The AVWAP report is rebuilt each second from that second's state.
+{
+  const QUALIFIED=75,BREAK=95;
+  const run=kind=>{
+    const c=real.ApexEvidence.create(),out=new Map();
+    real.niftyBreadth=undefined;
+    for(let i=0;i<90;++i) c.next(market(i),'CE',24900);
+    for(let i=90;i<=200;++i){
+      const s=market(i);
+      if(kind==='reconnect' && i>=BREAK) s.reconnects=(s.reconnects||0)+1;
+      if(kind==='counted gap' && i>=BREAK) s.blackout={on:false,gaps_today:1};
+      if(kind==='silence' && i>=BREAK && i<BREAK+5) continue;
+      if(kind==='blackout' && i>=BREAK && i<BREAK+5) s.blackout={on:true,gaps_today:0};
+      const report=require('./live_avwap.cjs').observer(s);
+      report.anchors.swings.rows['25000|CE'].timing.bounce=false;
+      real.niftyBreadth=[report];
+      const a=c.next(s,'CE',24900).current;
+      out.set(i,{coverage:a.coverage,numeric:a.rows.map(r=>r.value!==null),score:a.score});
+    }
+    return out;
+  };
+  const base=run('none');
+  assert.ok(base.get(BREAK).coverage>=QUALIFIED && base.get(BREAK).numeric.every(Boolean),'the unbroken stream is qualified at the break');
+  const table=[];
+  for(const [kind,resume] of [['reconnect',95],['counted gap',95],['silence',100],['blackout',100]]){
+    const got=run(kind),after=[...got].filter(([i])=>i>=resume);
+    const firstRow=j=>(after.find(([,a])=>a.numeric[j])||[])[0];
+    const rows=names.map((_,j)=>firstRow(j));
+    const all=(after.find(([,a])=>a.numeric.every(Boolean))||[])[0];
+    const qualified=(after.find(([,a])=>a.coverage>=QUALIFIED)||[])[0];
+    // kept evidence: OI and support/resistance are numeric on the first publication after the break
+    assert.equal(rows[3],resume,kind+': open interest returns at once');
+    assert.equal(rows[4],resume,kind+': support and resistance returns at once');
+    assert.equal(rows[0],resume,kind+': AVWAP returns at once (it reads the current report)');
+    // windows that must not be bridged: queue 10 s, stocks (main-feed quotes) and sellers 60 s
+    assert.equal(rows[2],resume+10,kind+': queue response needs a fresh 10 s window');
+    assert.equal(rows[1],resume+60,kind+': a main-feed stock quote never pairs across the break');
+    assert.equal(rows[5],resume+60,kind+': seller IV needs a fresh 60 s window');
+    assert.equal(all,resume+60,kind+': all six numeric 60 s after the first publication behind the break');
+    // nothing is invented meanwhile, and once whole the reading is the unbroken stream's reading
+    for(const [i,a] of after){
+      assert.ok(a.coverage<=base.get(i).coverage+1e-9,kind+' second '+i+': never more covered than the unbroken stream');
+      if(i<all) assert.ok(a.coverage<QUALIFIED && a.score===null,kind+' second '+i+': not qualified while windows refill');
+      // not exactly equal: a level visit that was open at the break is never settled, so support and
+      // resistance can stand one hold short (about 0.00001 of a point here). Never above the unbroken stream.
+      else assert.ok(base.get(i).coverage-a.coverage<1e-3,kind+' second '+i+': '+a.coverage+' vs unbroken '+base.get(i).coverage);
+    }
+    if(kind==='blackout') for(let i=BREAK;i<resume;++i) assert.equal(got.get(i).coverage,0,'nothing scored while dark');
+    const expectQ=([...base].find(([i,a])=>i>=all && a.coverage>=QUALIFIED)||[])[0];
+    assert.equal(qualified,expectQ,kind+': first qualified reading is the first one the unbroken stream itself qualifies at');
+    table.push(kind+': numeric by row +'+rows.map(x=>x-resume).join('/')+' s, all six +'+(all-resume)+' s, qualified '+(qualified===undefined?'not again in this fixture (the unbroken stream is under 75 by then too)':'+'+(qualified-resume)+' s'));
+  }
+  console.log('After a break at second 95 (rows AVWAP/stocks/queue/OI/S-R/sellers): '+table.join('; ')+'.');
+}

@@ -1,0 +1,7 @@
+........E                                                                [100%]
+=================================== ERRORS ====================================
+____ ERROR at teardown of test_live_launch_on_the_first_pair_day[session] _____
+the test session touched the LIVE data tree: D:\ApexOptions\data\shadow24_9488\2026-12-28\96db36735637401b91fac451b268dd6e\comparison.html, D:\ApexOptions\data\shadow24_9488\2026-12-28\96db36735637401b91fac451b268dd6e\comparison.json, D:\ApexOptions\data\shadow24_9488\current.txt, D:\ApexOptions\data\shadow24_9488\state\96db36735637401b91fac451b268dd6e\learning\bench.json, D:\ApexOptions\data\shadow24_9488\state\96db36735637401b91fac451b268dd6e\learning\expiry_switch.json
+=========================== short test summary info ===========================
+ERROR tests/test_pair_engine_24dec.py::test_live_launch_on_the_first_pair_day[session]
+8 passed, 1 error in 185.21s (0:03:05)

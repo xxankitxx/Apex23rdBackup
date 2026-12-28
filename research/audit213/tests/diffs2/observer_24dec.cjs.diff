@@ -1,0 +1,7 @@
+--- before:research/ui30/break/K2/root/tests/observer_24dec.cjs
++++ now:tests/observer_24dec.cjs
+@@ -26,3 +26,3 @@
+     const js=fs.readFileSync(path.join(apex,'static','insight-'+file+'.js'),'utf8');
+-    const text=/const P10=[\s\S]*?\n {2}\};\n/.exec(js);assert.ok(text,file);
++    const text=/const P10=[\s\S]*?\n {2}\};\r?\n/.exec(js);assert.ok(text,file);
+     const near=new Function(text[0]+'return near;')();

@@ -1,0 +1,8230 @@
+{
+"four": {
+"name": "four",
+"all36": {
+"end_rs": 339132844,
+"trades": 257,
+"lost": 115,
+"deepest_fall_pct": -66.5
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 2588253,
+"trades": 127,
+"lost": 62,
+"deepest_fall_pct": -66.5
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 6162329,
+"trades": 236,
+"lost": 111,
+"deepest_fall_pct": -70.1
+},
+"real_costs": {
+"end_rs": 14299346,
+"trades": 257,
+"lost": 126,
+"deepest_fall_pct": -71.7
+},
+"better": 0,
+"worse": 0,
+"ref_losers": 0,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rule3_side": {
+"name": "rule3_side",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"own_k1_30m_only": {
+"name": "own_k1_30m_only",
+"all36": {
+"end_rs": 967414120,
+"trades": 238,
+"lost": 103,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 207906,
+"trades": 62,
+"lost": 31,
+"deepest_fall_pct": -60.6
+},
+"first18": {
+"end_rs": 5611351,
+"trades": 115,
+"lost": 52,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 16820392,
+"trades": 123,
+"lost": 51,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 17953768,
+"trades": 217,
+"lost": 99,
+"deepest_fall_pct": -60.9
+},
+"real_costs": {
+"end_rs": 18038545,
+"trades": 238,
+"lost": 113,
+"deepest_fall_pct": -41.3
+},
+"better": 19,
+"worse": 7,
+"ref_losers": 11,
+"ref_winners": 9,
+"ref_big_winners": 1
+},
+"own_k1_30m_r3+": {
+"name": "own_k1_30m_r3+",
+"all36": {
+"end_rs": 987791575,
+"trades": 233,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 213601,
+"trades": 58,
+"lost": 28,
+"deepest_fall_pct": -60.5
+},
+"first18": {
+"end_rs": 5120926,
+"trades": 115,
+"lost": 52,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 18759814,
+"trades": 118,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 18457495,
+"trades": 212,
+"lost": 95,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18218865,
+"trades": 233,
+"lost": 109,
+"deepest_fall_pct": -41.3
+},
+"better": 21,
+"worse": 7,
+"ref_losers": 15,
+"ref_winners": 10,
+"ref_big_winners": 2
+},
+"fam_k1_30m_only": {
+"name": "fam_k1_30m_only",
+"all36": {
+"end_rs": 1265713989,
+"trades": 219,
+"lost": 90,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 773127,
+"trades": 57,
+"lost": 24,
+"deepest_fall_pct": -37.5
+},
+"first18": {
+"end_rs": 3431566,
+"trades": 111,
+"lost": 49,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35740631,
+"trades": 108,
+"lost": 41,
+"deepest_fall_pct": -37.6
+},
+"no_big_days": {
+"end_rs": 48302970,
+"trades": 202,
+"lost": 87,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 18540349,
+"trades": 219,
+"lost": 100,
+"deepest_fall_pct": -47.9
+},
+"better": 16,
+"worse": 12,
+"ref_losers": 34,
+"ref_winners": 23,
+"ref_big_winners": 3
+},
+"fam_k1_30m_r3+": {
+"name": "fam_k1_30m_r3+",
+"all36": {
+"end_rs": 1343724898,
+"trades": 213,
+"lost": 86,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 732249,
+"trades": 52,
+"lost": 21,
+"deepest_fall_pct": -37.1
+},
+"first18": {
+"end_rs": 3431566,
+"trades": 111,
+"lost": 49,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 37992826,
+"trades": 102,
+"lost": 37,
+"deepest_fall_pct": -37.2
+},
+"no_big_days": {
+"end_rs": 51010828,
+"trades": 196,
+"lost": 83,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 18813229,
+"trades": 213,
+"lost": 96,
+"deepest_fall_pct": -47.9
+},
+"better": 16,
+"worse": 13,
+"ref_losers": 37,
+"ref_winners": 24,
+"ref_big_winners": 3
+},
+"sis_k1_30m_only": {
+"name": "sis_k1_30m_only",
+"all36": {
+"end_rs": 1026248073,
+"trades": 230,
+"lost": 96,
+"deepest_fall_pct": -59.8
+},
+"live10": {
+"end_rs": 957116,
+"trades": 59,
+"lost": 24,
+"deepest_fall_pct": -37.5
+},
+"first18": {
+"end_rs": 2856228,
+"trades": 118,
+"lost": 55,
+"deepest_fall_pct": -59.8
+},
+"last18": {
+"end_rs": 34956673,
+"trades": 112,
+"lost": 41,
+"deepest_fall_pct": -37.6
+},
+"no_big_days": {
+"end_rs": 38798176,
+"trades": 213,
+"lost": 93,
+"deepest_fall_pct": -59.5
+},
+"real_costs": {
+"end_rs": 15645775,
+"trades": 230,
+"lost": 106,
+"deepest_fall_pct": -69.6
+},
+"better": 18,
+"worse": 10,
+"ref_losers": 27,
+"ref_winners": 16,
+"ref_big_winners": 2
+},
+"sis_k1_30m_r3+": {
+"name": "sis_k1_30m_r3+",
+"all36": {
+"end_rs": 1232590817,
+"trades": 215,
+"lost": 87,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 732249,
+"trades": 52,
+"lost": 21,
+"deepest_fall_pct": -37.1
+},
+"first18": {
+"end_rs": 3111301,
+"trades": 112,
+"lost": 50,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 38352403,
+"trades": 103,
+"lost": 37,
+"deepest_fall_pct": -37.2
+},
+"no_big_days": {
+"end_rs": 46980987,
+"trades": 198,
+"lost": 84,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 16899108,
+"trades": 215,
+"lost": 97,
+"deepest_fall_pct": -62.9
+},
+"better": 18,
+"worse": 14,
+"ref_losers": 36,
+"ref_winners": 22,
+"ref_big_winners": 3
+},
+"own_k1_60m_only": {
+"name": "own_k1_60m_only",
+"all36": {
+"end_rs": 1841508911,
+"trades": 219,
+"lost": 90,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 277265,
+"trades": 54,
+"lost": 26,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 7118666,
+"trades": 111,
+"lost": 49,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 25124380,
+"trades": 108,
+"lost": 41,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 39092669,
+"trades": 200,
+"lost": 87,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19789540,
+"trades": 219,
+"lost": 100,
+"deepest_fall_pct": -41.3
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 21,
+"ref_winners": 16,
+"ref_big_winners": 2
+},
+"own_k1_60m_r3+": {
+"name": "own_k1_60m_r3+",
+"all36": {
+"end_rs": 1841508911,
+"trades": 219,
+"lost": 90,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 277265,
+"trades": 54,
+"lost": 26,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 7118666,
+"trades": 111,
+"lost": 49,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 25124380,
+"trades": 108,
+"lost": 41,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 39092669,
+"trades": 200,
+"lost": 87,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19789540,
+"trades": 219,
+"lost": 100,
+"deepest_fall_pct": -41.3
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 21,
+"ref_winners": 16,
+"ref_big_winners": 2
+},
+"fam_k1_60m_only": {
+"name": "fam_k1_60m_only",
+"all36": {
+"end_rs": 272711462,
+"trades": 184,
+"lost": 73,
+"deepest_fall_pct": -53.1
+},
+"live10": {
+"end_rs": 474793,
+"trades": 44,
+"lost": 18,
+"deepest_fall_pct": -35.7
+},
+"first18": {
+"end_rs": 2239046,
+"trades": 99,
+"lost": 44,
+"deepest_fall_pct": -53.0
+},
+"last18": {
+"end_rs": 11823472,
+"trades": 85,
+"lost": 29,
+"deepest_fall_pct": -35.9
+},
+"no_big_days": {
+"end_rs": 43498898,
+"trades": 173,
+"lost": 71,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 12498542,
+"trades": 184,
+"lost": 82,
+"deepest_fall_pct": -56.3
+},
+"better": 18,
+"worse": 15,
+"ref_losers": 61,
+"ref_winners": 43,
+"ref_big_winners": 8
+},
+"fam_k1_60m_r3+": {
+"name": "fam_k1_60m_r3+",
+"all36": {
+"end_rs": 272711462,
+"trades": 184,
+"lost": 73,
+"deepest_fall_pct": -53.1
+},
+"live10": {
+"end_rs": 474793,
+"trades": 44,
+"lost": 18,
+"deepest_fall_pct": -35.7
+},
+"first18": {
+"end_rs": 2239046,
+"trades": 99,
+"lost": 44,
+"deepest_fall_pct": -53.0
+},
+"last18": {
+"end_rs": 11823472,
+"trades": 85,
+"lost": 29,
+"deepest_fall_pct": -35.9
+},
+"no_big_days": {
+"end_rs": 43498898,
+"trades": 173,
+"lost": 71,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 12498542,
+"trades": 184,
+"lost": 82,
+"deepest_fall_pct": -56.3
+},
+"better": 18,
+"worse": 15,
+"ref_losers": 61,
+"ref_winners": 43,
+"ref_big_winners": 8
+},
+"sis_k1_60m_only": {
+"name": "sis_k1_60m_only",
+"all36": {
+"end_rs": 135849106,
+"trades": 200,
+"lost": 83,
+"deepest_fall_pct": -60.0
+},
+"live10": {
+"end_rs": 591114,
+"trades": 47,
+"lost": 18,
+"deepest_fall_pct": -35.7
+},
+"first18": {
+"end_rs": 1466989,
+"trades": 108,
+"lost": 52,
+"deepest_fall_pct": -60.0
+},
+"last18": {
+"end_rs": 8955883,
+"trades": 92,
+"lost": 31,
+"deepest_fall_pct": -35.8
+},
+"no_big_days": {
+"end_rs": 22183341,
+"trades": 189,
+"lost": 81,
+"deepest_fall_pct": -59.5
+},
+"real_costs": {
+"end_rs": 10053248,
+"trades": 200,
+"lost": 92,
+"deepest_fall_pct": -67.5
+},
+"better": 16,
+"worse": 16,
+"ref_losers": 49,
+"ref_winners": 34,
+"ref_big_winners": 7
+},
+"sis_k1_60m_r3+": {
+"name": "sis_k1_60m_r3+",
+"all36": {
+"end_rs": 149822149,
+"trades": 189,
+"lost": 77,
+"deepest_fall_pct": -53.1
+},
+"live10": {
+"end_rs": 474793,
+"trades": 44,
+"lost": 18,
+"deepest_fall_pct": -35.7
+},
+"first18": {
+"end_rs": 1630578,
+"trades": 101,
+"lost": 46,
+"deepest_fall_pct": -53.0
+},
+"last18": {
+"end_rs": 8909265,
+"trades": 88,
+"lost": 31,
+"deepest_fall_pct": -35.9
+},
+"no_big_days": {
+"end_rs": 24461445,
+"trades": 178,
+"lost": 75,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 10663538,
+"trades": 189,
+"lost": 86,
+"deepest_fall_pct": -56.2
+},
+"better": 16,
+"worse": 18,
+"ref_losers": 56,
+"ref_winners": 40,
+"ref_big_winners": 8
+},
+"own_k1_90m_only": {
+"name": "own_k1_90m_only",
+"all36": {
+"end_rs": 340769185,
+"trades": 207,
+"lost": 85,
+"deepest_fall_pct": -60.5
+},
+"live10": {
+"end_rs": 196155,
+"trades": 52,
+"lost": 25,
+"deepest_fall_pct": -59.9
+},
+"first18": {
+"end_rs": 4407119,
+"trades": 105,
+"lost": 45,
+"deepest_fall_pct": -55.2
+},
+"last18": {
+"end_rs": 7488593,
+"trades": 102,
+"lost": 40,
+"deepest_fall_pct": -60.5
+},
+"no_big_days": {
+"end_rs": 20709954,
+"trades": 191,
+"lost": 82,
+"deepest_fall_pct": -60.5
+},
+"real_costs": {
+"end_rs": 15111054,
+"trades": 207,
+"lost": 94,
+"deepest_fall_pct": -47.6
+},
+"better": 16,
+"worse": 12,
+"ref_losers": 24,
+"ref_winners": 25,
+"ref_big_winners": 8
+},
+"own_k1_90m_r3+": {
+"name": "own_k1_90m_r3+",
+"all36": {
+"end_rs": 340769185,
+"trades": 207,
+"lost": 85,
+"deepest_fall_pct": -60.5
+},
+"live10": {
+"end_rs": 196155,
+"trades": 52,
+"lost": 25,
+"deepest_fall_pct": -59.9
+},
+"first18": {
+"end_rs": 4407119,
+"trades": 105,
+"lost": 45,
+"deepest_fall_pct": -55.2
+},
+"last18": {
+"end_rs": 7488593,
+"trades": 102,
+"lost": 40,
+"deepest_fall_pct": -60.5
+},
+"no_big_days": {
+"end_rs": 20709954,
+"trades": 191,
+"lost": 82,
+"deepest_fall_pct": -60.5
+},
+"real_costs": {
+"end_rs": 15111054,
+"trades": 207,
+"lost": 94,
+"deepest_fall_pct": -47.6
+},
+"better": 16,
+"worse": 12,
+"ref_losers": 24,
+"ref_winners": 25,
+"ref_big_winners": 8
+},
+"fam_k1_90m_only": {
+"name": "fam_k1_90m_only",
+"all36": {
+"end_rs": 104594985,
+"trades": 169,
+"lost": 66,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 292283,
+"trades": 43,
+"lost": 18,
+"deepest_fall_pct": -35.2
+},
+"first18": {
+"end_rs": 3092188,
+"trades": 88,
+"lost": 37,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 3254733,
+"trades": 81,
+"lost": 29,
+"deepest_fall_pct": -35.8
+},
+"no_big_days": {
+"end_rs": 19260532,
+"trades": 160,
+"lost": 65,
+"deepest_fall_pct": -57.8
+},
+"real_costs": {
+"end_rs": 11024307,
+"trades": 169,
+"lost": 73,
+"deepest_fall_pct": -53.8
+},
+"better": 15,
+"worse": 17,
+"ref_losers": 66,
+"ref_winners": 58,
+"ref_big_winners": 14
+},
+"fam_k1_90m_r3+": {
+"name": "fam_k1_90m_r3+",
+"all36": {
+"end_rs": 104594985,
+"trades": 169,
+"lost": 66,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 292283,
+"trades": 43,
+"lost": 18,
+"deepest_fall_pct": -35.2
+},
+"first18": {
+"end_rs": 3092188,
+"trades": 88,
+"lost": 37,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 3254733,
+"trades": 81,
+"lost": 29,
+"deepest_fall_pct": -35.8
+},
+"no_big_days": {
+"end_rs": 19260532,
+"trades": 160,
+"lost": 65,
+"deepest_fall_pct": -57.8
+},
+"real_costs": {
+"end_rs": 11024307,
+"trades": 169,
+"lost": 73,
+"deepest_fall_pct": -53.8
+},
+"better": 15,
+"worse": 17,
+"ref_losers": 66,
+"ref_winners": 58,
+"ref_big_winners": 14
+},
+"sis_k1_90m_only": {
+"name": "sis_k1_90m_only",
+"all36": {
+"end_rs": 76398615,
+"trades": 186,
+"lost": 76,
+"deepest_fall_pct": -60.1
+},
+"live10": {
+"end_rs": 365710,
+"trades": 46,
+"lost": 18,
+"deepest_fall_pct": -35.5
+},
+"first18": {
+"end_rs": 2047313,
+"trades": 97,
+"lost": 45,
+"deepest_fall_pct": -60.1
+},
+"last18": {
+"end_rs": 3597286,
+"trades": 89,
+"lost": 31,
+"deepest_fall_pct": -35.9
+},
+"no_big_days": {
+"end_rs": 14074422,
+"trades": 177,
+"lost": 75,
+"deepest_fall_pct": -60.1
+},
+"real_costs": {
+"end_rs": 8516116,
+"trades": 186,
+"lost": 83,
+"deepest_fall_pct": -71.4
+},
+"better": 17,
+"worse": 15,
+"ref_losers": 55,
+"ref_winners": 47,
+"ref_big_winners": 12
+},
+"sis_k1_90m_r3+": {
+"name": "sis_k1_90m_r3+",
+"all36": {
+"end_rs": 102228162,
+"trades": 175,
+"lost": 70,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 292065,
+"trades": 43,
+"lost": 18,
+"deepest_fall_pct": -35.2
+},
+"first18": {
+"end_rs": 2393591,
+"trades": 91,
+"lost": 40,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 4107500,
+"trades": 84,
+"lost": 30,
+"deepest_fall_pct": -35.9
+},
+"no_big_days": {
+"end_rs": 18761644,
+"trades": 166,
+"lost": 69,
+"deepest_fall_pct": -57.8
+},
+"real_costs": {
+"end_rs": 9843921,
+"trades": 175,
+"lost": 77,
+"deepest_fall_pct": -66.5
+},
+"better": 15,
+"worse": 17,
+"ref_losers": 61,
+"ref_winners": 55,
+"ref_big_winners": 13
+},
+"own_k1_120m_only": {
+"name": "own_k1_120m_only",
+"all36": {
+"end_rs": 178844381,
+"trades": 194,
+"lost": 81,
+"deepest_fall_pct": -58.8
+},
+"live10": {
+"end_rs": 162143,
+"trades": 47,
+"lost": 23,
+"deepest_fall_pct": -53.9
+},
+"first18": {
+"end_rs": 3252228,
+"trades": 99,
+"lost": 44,
+"deepest_fall_pct": -58.7
+},
+"last18": {
+"end_rs": 5326140,
+"trades": 95,
+"lost": 37,
+"deepest_fall_pct": -54.7
+},
+"no_big_days": {
+"end_rs": 14202297,
+"trades": 180,
+"lost": 78,
+"deepest_fall_pct": -62.9
+},
+"real_costs": {
+"end_rs": 12973076,
+"trades": 194,
+"lost": 89,
+"deepest_fall_pct": -56.8
+},
+"better": 12,
+"worse": 17,
+"ref_losers": 27,
+"ref_winners": 35,
+"ref_big_winners": 9
+},
+"own_k1_120m_r3+": {
+"name": "own_k1_120m_r3+",
+"all36": {
+"end_rs": 178844381,
+"trades": 194,
+"lost": 81,
+"deepest_fall_pct": -58.8
+},
+"live10": {
+"end_rs": 162143,
+"trades": 47,
+"lost": 23,
+"deepest_fall_pct": -53.9
+},
+"first18": {
+"end_rs": 3252228,
+"trades": 99,
+"lost": 44,
+"deepest_fall_pct": -58.7
+},
+"last18": {
+"end_rs": 5326140,
+"trades": 95,
+"lost": 37,
+"deepest_fall_pct": -54.7
+},
+"no_big_days": {
+"end_rs": 14202297,
+"trades": 180,
+"lost": 78,
+"deepest_fall_pct": -62.9
+},
+"real_costs": {
+"end_rs": 12973076,
+"trades": 194,
+"lost": 89,
+"deepest_fall_pct": -56.8
+},
+"better": 12,
+"worse": 17,
+"ref_losers": 27,
+"ref_winners": 35,
+"ref_big_winners": 9
+},
+"fam_k1_120m_only": {
+"name": "fam_k1_120m_only",
+"all36": {
+"end_rs": 169991947,
+"trades": 160,
+"lost": 61,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 394379,
+"trades": 40,
+"lost": 16,
+"deepest_fall_pct": -23.8
+},
+"first18": {
+"end_rs": 3340033,
+"trades": 83,
+"lost": 35,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 4897280,
+"trades": 77,
+"lost": 26,
+"deepest_fall_pct": -24.6
+},
+"no_big_days": {
+"end_rs": 31850200,
+"trades": 152,
+"lost": 60,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 12488977,
+"trades": 160,
+"lost": 67,
+"deepest_fall_pct": -50.2
+},
+"better": 17,
+"worse": 16,
+"ref_losers": 73,
+"ref_winners": 64,
+"ref_big_winners": 14
+},
+"fam_k1_120m_r3+": {
+"name": "fam_k1_120m_r3+",
+"all36": {
+"end_rs": 169991947,
+"trades": 160,
+"lost": 61,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 394379,
+"trades": 40,
+"lost": 16,
+"deepest_fall_pct": -23.8
+},
+"first18": {
+"end_rs": 3340033,
+"trades": 83,
+"lost": 35,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 4897280,
+"trades": 77,
+"lost": 26,
+"deepest_fall_pct": -24.6
+},
+"no_big_days": {
+"end_rs": 31850200,
+"trades": 152,
+"lost": 60,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 12488977,
+"trades": 160,
+"lost": 67,
+"deepest_fall_pct": -50.2
+},
+"better": 17,
+"worse": 16,
+"ref_losers": 73,
+"ref_winners": 64,
+"ref_big_winners": 14
+},
+"sis_k1_120m_only": {
+"name": "sis_k1_120m_only",
+"all36": {
+"end_rs": 114077025,
+"trades": 179,
+"lost": 72,
+"deepest_fall_pct": -62.9
+},
+"live10": {
+"end_rs": 492730,
+"trades": 43,
+"lost": 16,
+"deepest_fall_pct": -23.9
+},
+"first18": {
+"end_rs": 1945016,
+"trades": 93,
+"lost": 44,
+"deepest_fall_pct": -62.9
+},
+"last18": {
+"end_rs": 5627681,
+"trades": 86,
+"lost": 28,
+"deepest_fall_pct": -24.6
+},
+"no_big_days": {
+"end_rs": 21214835,
+"trades": 171,
+"lost": 71,
+"deepest_fall_pct": -62.7
+},
+"real_costs": {
+"end_rs": 9552349,
+"trades": 179,
+"lost": 78,
+"deepest_fall_pct": -72.8
+},
+"better": 19,
+"worse": 12,
+"ref_losers": 61,
+"ref_winners": 53,
+"ref_big_winners": 12
+},
+"sis_k1_120m_r3+": {
+"name": "sis_k1_120m_r3+",
+"all36": {
+"end_rs": 163383841,
+"trades": 168,
+"lost": 66,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 393504,
+"trades": 40,
+"lost": 16,
+"deepest_fall_pct": -23.8
+},
+"first18": {
+"end_rs": 2433176,
+"trades": 87,
+"lost": 39,
+"deepest_fall_pct": -53.0
+},
+"last18": {
+"end_rs": 6441670,
+"trades": 81,
+"lost": 27,
+"deepest_fall_pct": -24.6
+},
+"no_big_days": {
+"end_rs": 30546391,
+"trades": 160,
+"lost": 65,
+"deepest_fall_pct": -57.8
+},
+"real_costs": {
+"end_rs": 11185438,
+"trades": 168,
+"lost": 72,
+"deepest_fall_pct": -67.0
+},
+"better": 17,
+"worse": 15,
+"ref_losers": 68,
+"ref_winners": 60,
+"ref_big_winners": 13
+},
+"fam_b_k2_30m_r3+": {
+"name": "fam_b_k2_30m_r3+",
+"all36": {
+"end_rs": 1201798789,
+"trades": 231,
+"lost": 97,
+"deepest_fall_pct": -55.3
+},
+"live10": {
+"end_rs": 322547,
+"trades": 57,
+"lost": 26,
+"deepest_fall_pct": -54.8
+},
+"first18": {
+"end_rs": 4882750,
+"trades": 114,
+"lost": 52,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 23762425,
+"trades": 117,
+"lost": 45,
+"deepest_fall_pct": -55.3
+},
+"no_big_days": {
+"end_rs": 26764265,
+"trades": 211,
+"lost": 93,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 18483606,
+"trades": 231,
+"lost": 107,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 9,
+"ref_losers": 19,
+"ref_winners": 10,
+"ref_big_winners": 2
+},
+"fam_b_k3_30m_r3+": {
+"name": "fam_b_k3_30m_r3+",
+"all36": {
+"end_rs": 1093731628,
+"trades": 232,
+"lost": 98,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 249490,
+"trades": 57,
+"lost": 27,
+"deepest_fall_pct": -60.7
+},
+"first18": {
+"end_rs": 4882750,
+"trades": 114,
+"lost": 52,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 21787497,
+"trades": 118,
+"lost": 46,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 20690532,
+"trades": 211,
+"lost": 94,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18285658,
+"trades": 232,
+"lost": 108,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 16,
+"ref_winners": 9,
+"ref_big_winners": 2
+},
+"fam_b_k5_30m_r3+": {
+"name": "fam_b_k5_30m_r3+",
+"all36": {
+"end_rs": 1093731628,
+"trades": 232,
+"lost": 98,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 249490,
+"trades": 57,
+"lost": 27,
+"deepest_fall_pct": -60.7
+},
+"first18": {
+"end_rs": 4882750,
+"trades": 114,
+"lost": 52,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 21787497,
+"trades": 118,
+"lost": 46,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 20690532,
+"trades": 211,
+"lost": 94,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18285658,
+"trades": 232,
+"lost": 108,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 16,
+"ref_winners": 9,
+"ref_big_winners": 2
+},
+"fam_sh0.5_30m_r3+": {
+"name": "fam_sh0.5_30m_r3+",
+"all36": {
+"end_rs": 942433297,
+"trades": 225,
+"lost": 94,
+"deepest_fall_pct": -58.6
+},
+"live10": {
+"end_rs": 346815,
+"trades": 56,
+"lost": 25,
+"deepest_fall_pct": -46.0
+},
+"first18": {
+"end_rs": 3989812,
+"trades": 113,
+"lost": 51,
+"deepest_fall_pct": -58.5
+},
+"last18": {
+"end_rs": 22886517,
+"trades": 112,
+"lost": 43,
+"deepest_fall_pct": -46.7
+},
+"no_big_days": {
+"end_rs": 21034511,
+"trades": 205,
+"lost": 90,
+"deepest_fall_pct": -62.2
+},
+"real_costs": {
+"end_rs": 18401538,
+"trades": 225,
+"lost": 105,
+"deepest_fall_pct": -46.3
+},
+"better": 18,
+"worse": 13,
+"ref_losers": 21,
+"ref_winners": 15,
+"ref_big_winners": 2
+},
+"fam_sh0.75_30m_r3+": {
+"name": "fam_sh0.75_30m_r3+",
+"all36": {
+"end_rs": 1691959078,
+"trades": 229,
+"lost": 94,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 358713,
+"trades": 57,
+"lost": 25,
+"deepest_fall_pct": -45.5
+},
+"first18": {
+"end_rs": 5737399,
+"trades": 115,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 28610430,
+"trades": 114,
+"lost": 43,
+"deepest_fall_pct": -45.6
+},
+"no_big_days": {
+"end_rs": 37662282,
+"trades": 209,
+"lost": 90,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 19388971,
+"trades": 229,
+"lost": 104,
+"deepest_fall_pct": -41.0
+},
+"better": 25,
+"worse": 8,
+"ref_losers": 19,
+"ref_winners": 10,
+"ref_big_winners": 2
+},
+"fam_sh1.0_30m_r3+": {
+"name": "fam_sh1.0_30m_r3+",
+"all36": {
+"end_rs": 1691959078,
+"trades": 229,
+"lost": 94,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 358713,
+"trades": 57,
+"lost": 25,
+"deepest_fall_pct": -45.5
+},
+"first18": {
+"end_rs": 5737399,
+"trades": 115,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 28610430,
+"trades": 114,
+"lost": 43,
+"deepest_fall_pct": -45.6
+},
+"no_big_days": {
+"end_rs": 37662282,
+"trades": 209,
+"lost": 90,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 19388971,
+"trades": 229,
+"lost": 104,
+"deepest_fall_pct": -41.0
+},
+"better": 25,
+"worse": 8,
+"ref_losers": 19,
+"ref_winners": 10,
+"ref_big_winners": 2
+},
+"fam_b_k2_60m_r3+": {
+"name": "fam_b_k2_60m_r3+",
+"all36": {
+"end_rs": 2185034075,
+"trades": 216,
+"lost": 88,
+"deepest_fall_pct": -55.3
+},
+"live10": {
+"end_rs": 298952,
+"trades": 51,
+"lost": 24,
+"deepest_fall_pct": -55.0
+},
+"first18": {
+"end_rs": 10062705,
+"trades": 111,
+"lost": 49,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 20949147,
+"trades": 105,
+"lost": 39,
+"deepest_fall_pct": -55.3
+},
+"no_big_days": {
+"end_rs": 52765607,
+"trades": 198,
+"lost": 85,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 20230577,
+"trades": 216,
+"lost": 98,
+"deepest_fall_pct": -43.3
+},
+"better": 20,
+"worse": 11,
+"ref_losers": 29,
+"ref_winners": 17,
+"ref_big_winners": 3
+},
+"fam_b_k3_60m_r3+": {
+"name": "fam_b_k3_60m_r3+",
+"all36": {
+"end_rs": 1630665653,
+"trades": 222,
+"lost": 92,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 225044,
+"trades": 55,
+"lost": 27,
+"deepest_fall_pct": -60.6
+},
+"first18": {
+"end_rs": 8622649,
+"trades": 112,
+"lost": 50,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 18383126,
+"trades": 110,
+"lost": 42,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 33161952,
+"trades": 203,
+"lost": 89,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19636524,
+"trades": 222,
+"lost": 102,
+"deepest_fall_pct": -43.3
+},
+"better": 21,
+"worse": 10,
+"ref_losers": 23,
+"ref_winners": 14,
+"ref_big_winners": 2
+},
+"fam_b_k5_60m_r3+": {
+"name": "fam_b_k5_60m_r3+",
+"all36": {
+"end_rs": 1764120939,
+"trades": 223,
+"lost": 92,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 225044,
+"trades": 55,
+"lost": 27,
+"deepest_fall_pct": -60.6
+},
+"first18": {
+"end_rs": 9329654,
+"trades": 113,
+"lost": 50,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 18383126,
+"trades": 110,
+"lost": 42,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 33161952,
+"trades": 203,
+"lost": 89,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19826754,
+"trades": 223,
+"lost": 102,
+"deepest_fall_pct": -43.3
+},
+"better": 21,
+"worse": 9,
+"ref_losers": 23,
+"ref_winners": 13,
+"ref_big_winners": 2
+},
+"fam_sh0.5_60m_r3+": {
+"name": "fam_sh0.5_60m_r3+",
+"all36": {
+"end_rs": 1720284024,
+"trades": 212,
+"lost": 86,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 325202,
+"trades": 55,
+"lost": 25,
+"deepest_fall_pct": -46.9
+},
+"first18": {
+"end_rs": 8350770,
+"trades": 109,
+"lost": 48,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 20008639,
+"trades": 103,
+"lost": 38,
+"deepest_fall_pct": -47.4
+},
+"no_big_days": {
+"end_rs": 38390344,
+"trades": 193,
+"lost": 83,
+"deepest_fall_pct": -57.8
+},
+"real_costs": {
+"end_rs": 20094488,
+"trades": 212,
+"lost": 96,
+"deepest_fall_pct": -36.8
+},
+"better": 20,
+"worse": 13,
+"ref_losers": 32,
+"ref_winners": 22,
+"ref_big_winners": 2
+},
+"fam_sh0.75_60m_r3+": {
+"name": "fam_sh0.75_60m_r3+",
+"all36": {
+"end_rs": 2670982979,
+"trades": 217,
+"lost": 87,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 325202,
+"trades": 55,
+"lost": 25,
+"deepest_fall_pct": -46.9
+},
+"first18": {
+"end_rs": 11189435,
+"trades": 112,
+"lost": 48,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 23143648,
+"trades": 105,
+"lost": 39,
+"deepest_fall_pct": -47.4
+},
+"no_big_days": {
+"end_rs": 59901610,
+"trades": 197,
+"lost": 83,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 21118288,
+"trades": 217,
+"lost": 97,
+"deepest_fall_pct": -38.1
+},
+"better": 21,
+"worse": 11,
+"ref_losers": 26,
+"ref_winners": 17,
+"ref_big_winners": 2
+},
+"fam_sh1.0_60m_r3+": {
+"name": "fam_sh1.0_60m_r3+",
+"all36": {
+"end_rs": 1924543187,
+"trades": 226,
+"lost": 92,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 358713,
+"trades": 57,
+"lost": 25,
+"deepest_fall_pct": -45.5
+},
+"first18": {
+"end_rs": 5681831,
+"trades": 114,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32877651,
+"trades": 112,
+"lost": 41,
+"deepest_fall_pct": -45.6
+},
+"no_big_days": {
+"end_rs": 43263537,
+"trades": 206,
+"lost": 88,
+"deepest_fall_pct": -57.7
+},
+"real_costs": {
+"end_rs": 19763030,
+"trades": 226,
+"lost": 102,
+"deepest_fall_pct": -41.0
+},
+"better": 22,
+"worse": 10,
+"ref_losers": 22,
+"ref_winners": 13,
+"ref_big_winners": 2
+},
+"fam_b_k2_90m_r3+": {
+"name": "fam_b_k2_90m_r3+",
+"all36": {
+"end_rs": 1487846311,
+"trades": 206,
+"lost": 85,
+"deepest_fall_pct": -54.4
+},
+"live10": {
+"end_rs": 305244,
+"trades": 50,
+"lost": 23,
+"deepest_fall_pct": -54.0
+},
+"first18": {
+"end_rs": 12180246,
+"trades": 105,
+"lost": 47,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 11782337,
+"trades": 101,
+"lost": 38,
+"deepest_fall_pct": -54.4
+},
+"no_big_days": {
+"end_rs": 63582687,
+"trades": 190,
+"lost": 82,
+"deepest_fall_pct": -58.0
+},
+"real_costs": {
+"end_rs": 19485504,
+"trades": 206,
+"lost": 93,
+"deepest_fall_pct": -32.0
+},
+"better": 17,
+"worse": 15,
+"ref_losers": 29,
+"ref_winners": 27,
+"ref_big_winners": 5
+},
+"fam_b_k3_90m_r3+": {
+"name": "fam_b_k3_90m_r3+",
+"all36": {
+"end_rs": 1386101264,
+"trades": 217,
+"lost": 90,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 225044,
+"trades": 55,
+"lost": 27,
+"deepest_fall_pct": -60.6
+},
+"first18": {
+"end_rs": 13309547,
+"trades": 110,
+"lost": 48,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 10103364,
+"trades": 107,
+"lost": 42,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 50605064,
+"trades": 200,
+"lost": 87,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19529300,
+"trades": 217,
+"lost": 99,
+"deepest_fall_pct": -28.5
+},
+"better": 17,
+"worse": 13,
+"ref_losers": 22,
+"ref_winners": 21,
+"ref_big_winners": 4
+},
+"fam_b_k5_90m_r3+": {
+"name": "fam_b_k5_90m_r3+",
+"all36": {
+"end_rs": 1798915858,
+"trades": 219,
+"lost": 90,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 225044,
+"trades": 55,
+"lost": 27,
+"deepest_fall_pct": -60.6
+},
+"first18": {
+"end_rs": 14400611,
+"trades": 111,
+"lost": 48,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 12112595,
+"trades": 108,
+"lost": 42,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 60684318,
+"trades": 201,
+"lost": 87,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 20175810,
+"trades": 219,
+"lost": 99,
+"deepest_fall_pct": -28.5
+},
+"better": 19,
+"worse": 12,
+"ref_losers": 22,
+"ref_winners": 19,
+"ref_big_winners": 4
+},
+"fam_sh0.5_90m_r3+": {
+"name": "fam_sh0.5_90m_r3+",
+"all36": {
+"end_rs": 495545192,
+"trades": 201,
+"lost": 83,
+"deepest_fall_pct": -54.9
+},
+"live10": {
+"end_rs": 218914,
+"trades": 54,
+"lost": 25,
+"deepest_fall_pct": -47.8
+},
+"first18": {
+"end_rs": 7088779,
+"trades": 102,
+"lost": 45,
+"deepest_fall_pct": -54.9
+},
+"last18": {
+"end_rs": 6722324,
+"trades": 99,
+"lost": 38,
+"deepest_fall_pct": -48.0
+},
+"no_big_days": {
+"end_rs": 19699044,
+"trades": 183,
+"lost": 79,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 16241106,
+"trades": 201,
+"lost": 91,
+"deepest_fall_pct": -39.1
+},
+"better": 16,
+"worse": 16,
+"ref_losers": 30,
+"ref_winners": 32,
+"ref_big_winners": 7
+},
+"fam_sh0.75_90m_r3+": {
+"name": "fam_sh0.75_90m_r3+",
+"all36": {
+"end_rs": 1807539948,
+"trades": 211,
+"lost": 86,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 325202,
+"trades": 55,
+"lost": 25,
+"deepest_fall_pct": -46.9
+},
+"first18": {
+"end_rs": 13208231,
+"trades": 107,
+"lost": 46,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 13151630,
+"trades": 104,
+"lost": 40,
+"deepest_fall_pct": -47.4
+},
+"no_big_days": {
+"end_rs": 71827534,
+"trades": 193,
+"lost": 82,
+"deepest_fall_pct": -57.9
+},
+"real_costs": {
+"end_rs": 20265265,
+"trades": 211,
+"lost": 94,
+"deepest_fall_pct": -37.1
+},
+"better": 18,
+"worse": 15,
+"ref_losers": 25,
+"ref_winners": 22,
+"ref_big_winners": 4
+},
+"fam_sh1.0_90m_r3+": {
+"name": "fam_sh1.0_90m_r3+",
+"all36": {
+"end_rs": 2698935419,
+"trades": 223,
+"lost": 91,
+"deepest_fall_pct": -53.2
+},
+"live10": {
+"end_rs": 563756,
+"trades": 58,
+"lost": 25,
+"deepest_fall_pct": -45.6
+},
+"first18": {
+"end_rs": 6423010,
+"trades": 109,
+"lost": 49,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 40791434,
+"trades": 114,
+"lost": 42,
+"deepest_fall_pct": -45.7
+},
+"no_big_days": {
+"end_rs": 79678032,
+"trades": 204,
+"lost": 87,
+"deepest_fall_pct": -57.8
+},
+"real_costs": {
+"end_rs": 21398334,
+"trades": 223,
+"lost": 100,
+"deepest_fall_pct": -37.3
+},
+"better": 19,
+"worse": 13,
+"ref_losers": 21,
+"ref_winners": 15,
+"ref_big_winners": 2
+},
+"crowd_k3_15m_r3+": {
+"name": "crowd_k3_15m_r3+",
+"all36": {
+"end_rs": 347215,
+"trades": 32,
+"lost": 12,
+"deepest_fall_pct": -30.4
+},
+"live10": {
+"end_rs": 209489,
+"trades": 6,
+"lost": 1,
+"deepest_fall_pct": -14.3
+},
+"first18": {
+"end_rs": 140164,
+"trades": 20,
+"lost": 8,
+"deepest_fall_pct": -30.4
+},
+"last18": {
+"end_rs": 245600,
+"trades": 12,
+"lost": 4,
+"deepest_fall_pct": -20.8
+},
+"no_big_days": {
+"end_rs": 385968,
+"trades": 30,
+"lost": 10,
+"deepest_fall_pct": -30.2
+},
+"real_costs": {
+"end_rs": 242990,
+"trades": 32,
+"lost": 15,
+"deepest_fall_pct": -35.7
+},
+"better": 19,
+"worse": 17,
+"ref_losers": 148,
+"ref_winners": 174,
+"ref_big_winners": 23
+},
+"crowd_k5_15m_r3+": {
+"name": "crowd_k5_15m_r3+",
+"all36": {
+"end_rs": 890202,
+"trades": 49,
+"lost": 17,
+"deepest_fall_pct": -39.6
+},
+"live10": {
+"end_rs": 215495,
+"trades": 11,
+"lost": 2,
+"deepest_fall_pct": -16.3
+},
+"first18": {
+"end_rs": 365798,
+"trades": 30,
+"lost": 10,
+"deepest_fall_pct": -27.6
+},
+"last18": {
+"end_rs": 241219,
+"trades": 19,
+"lost": 7,
+"deepest_fall_pct": -24.0
+},
+"no_big_days": {
+"end_rs": 317796,
+"trades": 42,
+"lost": 14,
+"deepest_fall_pct": -39.2
+},
+"real_costs": {
+"end_rs": 558683,
+"trades": 49,
+"lost": 21,
+"deepest_fall_pct": -49.4
+},
+"better": 19,
+"worse": 17,
+"ref_losers": 139,
+"ref_winners": 156,
+"ref_big_winners": 21
+},
+"crowd_k10_15m_r3+": {
+"name": "crowd_k10_15m_r3+",
+"all36": {
+"end_rs": 633744,
+"trades": 111,
+"lost": 48,
+"deepest_fall_pct": -87.4
+},
+"live10": {
+"end_rs": 215482,
+"trades": 30,
+"lost": 13,
+"deepest_fall_pct": -51.8
+},
+"first18": {
+"end_rs": 107716,
+"trades": 59,
+"lost": 27,
+"deepest_fall_pct": -82.2
+},
+"last18": {
+"end_rs": 591641,
+"trades": 52,
+"lost": 21,
+"deepest_fall_pct": -51.4
+},
+"no_big_days": {
+"end_rs": 158994,
+"trades": 101,
+"lost": 45,
+"deepest_fall_pct": -84.7
+},
+"real_costs": {
+"end_rs": 235201,
+"trades": 111,
+"lost": 55,
+"deepest_fall_pct": -90.5
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 98,
+"ref_winners": 115,
+"ref_big_winners": 16
+},
+"crowd_k20_15m_r3+": {
+"name": "crowd_k20_15m_r3+",
+"all36": {
+"end_rs": 585760969,
+"trades": 196,
+"lost": 79,
+"deepest_fall_pct": -63.1
+},
+"live10": {
+"end_rs": 306476,
+"trades": 53,
+"lost": 23,
+"deepest_fall_pct": -44.3
+},
+"first18": {
+"end_rs": 2875111,
+"trades": 97,
+"lost": 43,
+"deepest_fall_pct": -63.0
+},
+"last18": {
+"end_rs": 19735324,
+"trades": 99,
+"lost": 36,
+"deepest_fall_pct": -44.5
+},
+"no_big_days": {
+"end_rs": 16624001,
+"trades": 179,
+"lost": 76,
+"deepest_fall_pct": -66.7
+},
+"real_costs": {
+"end_rs": 15249485,
+"trades": 196,
+"lost": 89,
+"deepest_fall_pct": -65.5
+},
+"better": 21,
+"worse": 11,
+"ref_losers": 46,
+"ref_winners": 40,
+"ref_big_winners": 5
+},
+"crowd_k40_15m_r3+": {
+"name": "crowd_k40_15m_r3+",
+"all36": {
+"end_rs": 1504256781,
+"trades": 228,
+"lost": 96,
+"deepest_fall_pct": -61.1
+},
+"live10": {
+"end_rs": 738050,
+"trades": 56,
+"lost": 24,
+"deepest_fall_pct": -41.7
+},
+"first18": {
+"end_rs": 3457323,
+"trades": 114,
+"lost": 53,
+"deepest_fall_pct": -61.0
+},
+"last18": {
+"end_rs": 42062798,
+"trades": 114,
+"lost": 43,
+"deepest_fall_pct": -41.8
+},
+"no_big_days": {
+"end_rs": 40557629,
+"trades": 209,
+"lost": 92,
+"deepest_fall_pct": -64.5
+},
+"real_costs": {
+"end_rs": 19321176,
+"trades": 228,
+"lost": 107,
+"deepest_fall_pct": -53.8
+},
+"better": 19,
+"worse": 10,
+"ref_losers": 19,
+"ref_winners": 15,
+"ref_big_winners": 1
+},
+"crowd_sh0.5_n5_15m_r3+": {
+"name": "crowd_sh0.5_n5_15m_r3+",
+"all36": {
+"end_rs": 2362553,
+"trades": 145,
+"lost": 64,
+"deepest_fall_pct": -73.3
+},
+"live10": {
+"end_rs": 288393,
+"trades": 38,
+"lost": 15,
+"deepest_fall_pct": -46.0
+},
+"first18": {
+"end_rs": 287753,
+"trades": 71,
+"lost": 34,
+"deepest_fall_pct": -72.6
+},
+"last18": {
+"end_rs": 808858,
+"trades": 74,
+"lost": 30,
+"deepest_fall_pct": -46.0
+},
+"no_big_days": {
+"end_rs": 1109635,
+"trades": 138,
+"lost": 61,
+"deepest_fall_pct": -76.6
+},
+"real_costs": {
+"end_rs": 541238,
+"trades": 145,
+"lost": 73,
+"deepest_fall_pct": -81.7
+},
+"better": 17,
+"worse": 19,
+"ref_losers": 70,
+"ref_winners": 77,
+"ref_big_winners": 13
+},
+"crowd_sh0.5_n10_15m_r3+": {
+"name": "crowd_sh0.5_n10_15m_r3+",
+"all36": {
+"end_rs": 8244874,
+"trades": 152,
+"lost": 66,
+"deepest_fall_pct": -73.6
+},
+"live10": {
+"end_rs": 251096,
+"trades": 40,
+"lost": 17,
+"deepest_fall_pct": -45.7
+},
+"first18": {
+"end_rs": 794993,
+"trades": 74,
+"lost": 34,
+"deepest_fall_pct": -72.8
+},
+"last18": {
+"end_rs": 995089,
+"trades": 78,
+"lost": 32,
+"deepest_fall_pct": -46.0
+},
+"no_big_days": {
+"end_rs": 1380718,
+"trades": 142,
+"lost": 63,
+"deepest_fall_pct": -76.6
+},
+"real_costs": {
+"end_rs": 2101310,
+"trades": 152,
+"lost": 75,
+"deepest_fall_pct": -82.2
+},
+"better": 17,
+"worse": 19,
+"ref_losers": 68,
+"ref_winners": 75,
+"ref_big_winners": 13
+},
+"crowd_sh0.6_n5_15m_r3+": {
+"name": "crowd_sh0.6_n5_15m_r3+",
+"all36": {
+"end_rs": 9508968,
+"trades": 187,
+"lost": 86,
+"deepest_fall_pct": -59.8
+},
+"live10": {
+"end_rs": 182670,
+"trades": 49,
+"lost": 22,
+"deepest_fall_pct": -57.9
+},
+"first18": {
+"end_rs": 774411,
+"trades": 90,
+"lost": 44,
+"deepest_fall_pct": -59.7
+},
+"last18": {
+"end_rs": 1174431,
+"trades": 97,
+"lost": 42,
+"deepest_fall_pct": -58.2
+},
+"no_big_days": {
+"end_rs": 741846,
+"trades": 173,
+"lost": 83,
+"deepest_fall_pct": -64.6
+},
+"real_costs": {
+"end_rs": 1911229,
+"trades": 187,
+"lost": 98,
+"deepest_fall_pct": -71.6
+},
+"better": 16,
+"worse": 20,
+"ref_losers": 47,
+"ref_winners": 55,
+"ref_big_winners": 8
+},
+"crowd_sh0.6_n10_15m_r3+": {
+"name": "crowd_sh0.6_n10_15m_r3+",
+"all36": {
+"end_rs": 11890532,
+"trades": 191,
+"lost": 88,
+"deepest_fall_pct": -61.5
+},
+"live10": {
+"end_rs": 158663,
+"trades": 51,
+"lost": 24,
+"deepest_fall_pct": -61.1
+},
+"first18": {
+"end_rs": 774411,
+"trades": 90,
+"lost": 44,
+"deepest_fall_pct": -59.7
+},
+"last18": {
+"end_rs": 1453573,
+"trades": 101,
+"lost": 44,
+"deepest_fall_pct": -61.5
+},
+"no_big_days": {
+"end_rs": 901889,
+"trades": 177,
+"lost": 85,
+"deepest_fall_pct": -64.6
+},
+"real_costs": {
+"end_rs": 3153357,
+"trades": 191,
+"lost": 100,
+"deepest_fall_pct": -71.6
+},
+"better": 16,
+"worse": 20,
+"ref_losers": 45,
+"ref_winners": 53,
+"ref_big_winners": 8
+},
+"crowd_sh0.7_n5_15m_r3+": {
+"name": "crowd_sh0.7_n5_15m_r3+",
+"all36": {
+"end_rs": 41116581,
+"trades": 211,
+"lost": 93,
+"deepest_fall_pct": -63.7
+},
+"live10": {
+"end_rs": 149982,
+"trades": 54,
+"lost": 26,
+"deepest_fall_pct": -63.0
+},
+"first18": {
+"end_rs": 2183686,
+"trades": 105,
+"lost": 47,
+"deepest_fall_pct": -58.9
+},
+"last18": {
+"end_rs": 1799334,
+"trades": 106,
+"lost": 46,
+"deepest_fall_pct": -63.6
+},
+"no_big_days": {
+"end_rs": 2520987,
+"trades": 196,
+"lost": 90,
+"deepest_fall_pct": -64.3
+},
+"real_costs": {
+"end_rs": 6973467,
+"trades": 211,
+"lost": 105,
+"deepest_fall_pct": -74.4
+},
+"better": 17,
+"worse": 17,
+"ref_losers": 30,
+"ref_winners": 34,
+"ref_big_winners": 7
+},
+"crowd_sh0.7_n10_15m_r3+": {
+"name": "crowd_sh0.7_n10_15m_r3+",
+"all36": {
+"end_rs": 49699600,
+"trades": 212,
+"lost": 93,
+"deepest_fall_pct": -63.7
+},
+"live10": {
+"end_rs": 149982,
+"trades": 54,
+"lost": 26,
+"deepest_fall_pct": -63.0
+},
+"first18": {
+"end_rs": 2183686,
+"trades": 105,
+"lost": 47,
+"deepest_fall_pct": -58.9
+},
+"last18": {
+"end_rs": 2174901,
+"trades": 107,
+"lost": 46,
+"deepest_fall_pct": -63.7
+},
+"no_big_days": {
+"end_rs": 3026599,
+"trades": 197,
+"lost": 90,
+"deepest_fall_pct": -64.3
+},
+"real_costs": {
+"end_rs": 7476565,
+"trades": 212,
+"lost": 105,
+"deepest_fall_pct": -74.4
+},
+"better": 17,
+"worse": 17,
+"ref_losers": 30,
+"ref_winners": 33,
+"ref_big_winners": 7
+},
+"crowd_sh0.8_n5_15m_r3+": {
+"name": "crowd_sh0.8_n5_15m_r3+",
+"all36": {
+"end_rs": 665501271,
+"trades": 233,
+"lost": 99,
+"deepest_fall_pct": -67.4
+},
+"live10": {
+"end_rs": 252223,
+"trades": 61,
+"lost": 29,
+"deepest_fall_pct": -67.2
+},
+"first18": {
+"end_rs": 3515939,
+"trades": 113,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 18295112,
+"trades": 120,
+"lost": 48,
+"deepest_fall_pct": -67.4
+},
+"no_big_days": {
+"end_rs": 17639015,
+"trades": 214,
+"lost": 95,
+"deepest_fall_pct": -67.4
+},
+"real_costs": {
+"end_rs": 16013735,
+"trades": 233,
+"lost": 110,
+"deepest_fall_pct": -55.8
+},
+"better": 20,
+"worse": 11,
+"ref_losers": 18,
+"ref_winners": 13,
+"ref_big_winners": 2
+},
+"crowd_sh0.8_n10_15m_r3+": {
+"name": "crowd_sh0.8_n10_15m_r3+",
+"all36": {
+"end_rs": 665501271,
+"trades": 233,
+"lost": 99,
+"deepest_fall_pct": -67.4
+},
+"live10": {
+"end_rs": 252223,
+"trades": 61,
+"lost": 29,
+"deepest_fall_pct": -67.2
+},
+"first18": {
+"end_rs": 3515939,
+"trades": 113,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 18295112,
+"trades": 120,
+"lost": 48,
+"deepest_fall_pct": -67.4
+},
+"no_big_days": {
+"end_rs": 17639015,
+"trades": 214,
+"lost": 95,
+"deepest_fall_pct": -67.4
+},
+"real_costs": {
+"end_rs": 16013735,
+"trades": 233,
+"lost": 110,
+"deepest_fall_pct": -55.8
+},
+"better": 20,
+"worse": 11,
+"ref_losers": 18,
+"ref_winners": 13,
+"ref_big_winners": 2
+},
+"crowd_sh0.9_n5_15m_r3+": {
+"name": "crowd_sh0.9_n5_15m_r3+",
+"all36": {
+"end_rs": 1029746983,
+"trades": 237,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 3794978,
+"trades": 117,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26208216,
+"trades": 120,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 22741632,
+"trades": 217,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 17988755,
+"trades": 237,
+"lost": 112,
+"deepest_fall_pct": -50.7
+},
+"better": 18,
+"worse": 10,
+"ref_losers": 13,
+"ref_winners": 8,
+"ref_big_winners": 1
+},
+"crowd_sh0.9_n10_15m_r3+": {
+"name": "crowd_sh0.9_n10_15m_r3+",
+"all36": {
+"end_rs": 1029746983,
+"trades": 237,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 3794978,
+"trades": 117,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26208216,
+"trades": 120,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 22741632,
+"trades": 217,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 17988755,
+"trades": 237,
+"lost": 112,
+"deepest_fall_pct": -50.7
+},
+"better": 18,
+"worse": 10,
+"ref_losers": 13,
+"ref_winners": 8,
+"ref_big_winners": 1
+},
+"crowd_sh0.6_n5_15m_only": {
+"name": "crowd_sh0.6_n5_15m_only",
+"all36": {
+"end_rs": 6208060,
+"trades": 198,
+"lost": 94,
+"deepest_fall_pct": -59.8
+},
+"live10": {
+"end_rs": 219522,
+"trades": 52,
+"lost": 23,
+"deepest_fall_pct": -56.0
+},
+"first18": {
+"end_rs": 755168,
+"trades": 96,
+"lost": 49,
+"deepest_fall_pct": -59.7
+},
+"last18": {
+"end_rs": 778854,
+"trades": 102,
+"lost": 45,
+"deepest_fall_pct": -56.2
+},
+"no_big_days": {
+"end_rs": 452674,
+"trades": 184,
+"lost": 91,
+"deepest_fall_pct": -66.3
+},
+"real_costs": {
+"end_rs": 805817,
+"trades": 198,
+"lost": 106,
+"deepest_fall_pct": -68.8
+},
+"better": 14,
+"worse": 21,
+"ref_losers": 40,
+"ref_winners": 51,
+"ref_big_winners": 7
+},
+"crowdb_sh0.6_n5_15m_r3+": {
+"name": "crowdb_sh0.6_n5_15m_r3+",
+"all36": {
+"end_rs": 13889140,
+"trades": 174,
+"lost": 75,
+"deepest_fall_pct": -60.2
+},
+"live10": {
+"end_rs": 174315,
+"trades": 43,
+"lost": 18,
+"deepest_fall_pct": -46.5
+},
+"first18": {
+"end_rs": 1257751,
+"trades": 87,
+"lost": 39,
+"deepest_fall_pct": -60.1
+},
+"last18": {
+"end_rs": 1049107,
+"trades": 87,
+"lost": 36,
+"deepest_fall_pct": -47.3
+},
+"no_big_days": {
+"end_rs": 846951,
+"trades": 159,
+"lost": 72,
+"deepest_fall_pct": -65.7
+},
+"real_costs": {
+"end_rs": 4047253,
+"trades": 174,
+"lost": 85,
+"deepest_fall_pct": -70.2
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 55,
+"ref_winners": 60,
+"ref_big_winners": 9
+},
+"others_sh0.6_n5_15m_r3+": {
+"name": "others_sh0.6_n5_15m_r3+",
+"all36": {
+"end_rs": 6394428,
+"trades": 183,
+"lost": 84,
+"deepest_fall_pct": -71.5
+},
+"live10": {
+"end_rs": 224898,
+"trades": 47,
+"lost": 20,
+"deepest_fall_pct": -48.2
+},
+"first18": {
+"end_rs": 503611,
+"trades": 90,
+"lost": 45,
+"deepest_fall_pct": -71.5
+},
+"last18": {
+"end_rs": 1243054,
+"trades": 93,
+"lost": 39,
+"deepest_fall_pct": -48.8
+},
+"no_big_days": {
+"end_rs": 489110,
+"trades": 169,
+"lost": 81,
+"deepest_fall_pct": -74.0
+},
+"real_costs": {
+"end_rs": 998321,
+"trades": 183,
+"lost": 96,
+"deepest_fall_pct": -81.4
+},
+"better": 15,
+"worse": 21,
+"ref_losers": 45,
+"ref_winners": 54,
+"ref_big_winners": 8
+},
+"crowd_sh0.8_n5_15m_only": {
+"name": "crowd_sh0.8_n5_15m_only",
+"all36": {
+"end_rs": 165838132,
+"trades": 247,
+"lost": 111,
+"deepest_fall_pct": -64.6
+},
+"live10": {
+"end_rs": 185767,
+"trades": 62,
+"lost": 30,
+"deepest_fall_pct": -63.9
+},
+"first18": {
+"end_rs": 2034258,
+"trades": 123,
+"lost": 60,
+"deepest_fall_pct": -62.8
+},
+"last18": {
+"end_rs": 7875300,
+"trades": 124,
+"lost": 51,
+"deepest_fall_pct": -64.6
+},
+"no_big_days": {
+"end_rs": 4403965,
+"trades": 228,
+"lost": 107,
+"deepest_fall_pct": -66.1
+},
+"real_costs": {
+"end_rs": 10172206,
+"trades": 247,
+"lost": 122,
+"deepest_fall_pct": -79.9
+},
+"better": 15,
+"worse": 10,
+"ref_losers": 6,
+"ref_winners": 8,
+"ref_big_winners": 1
+},
+"crowdb_sh0.8_n5_15m_r3+": {
+"name": "crowdb_sh0.8_n5_15m_r3+",
+"all36": {
+"end_rs": 280111087,
+"trades": 222,
+"lost": 95,
+"deepest_fall_pct": -62.8
+},
+"live10": {
+"end_rs": 152660,
+"trades": 57,
+"lost": 28,
+"deepest_fall_pct": -60.7
+},
+"first18": {
+"end_rs": 3501201,
+"trades": 107,
+"lost": 48,
+"deepest_fall_pct": -62.7
+},
+"last18": {
+"end_rs": 7754407,
+"trades": 115,
+"lost": 47,
+"deepest_fall_pct": -60.8
+},
+"no_big_days": {
+"end_rs": 7464471,
+"trades": 203,
+"lost": 91,
+"deepest_fall_pct": -66.1
+},
+"real_costs": {
+"end_rs": 13822084,
+"trades": 222,
+"lost": 106,
+"deepest_fall_pct": -56.4
+},
+"better": 21,
+"worse": 12,
+"ref_losers": 24,
+"ref_winners": 24,
+"ref_big_winners": 5
+},
+"others_sh0.8_n5_15m_r3+": {
+"name": "others_sh0.8_n5_15m_r3+",
+"all36": {
+"end_rs": 689108728,
+"trades": 234,
+"lost": 99,
+"deepest_fall_pct": -67.4
+},
+"live10": {
+"end_rs": 252223,
+"trades": 61,
+"lost": 29,
+"deepest_fall_pct": -67.2
+},
+"first18": {
+"end_rs": 3515939,
+"trades": 113,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 18944052,
+"trades": 121,
+"lost": 48,
+"deepest_fall_pct": -67.4
+},
+"no_big_days": {
+"end_rs": 18270181,
+"trades": 215,
+"lost": 95,
+"deepest_fall_pct": -67.4
+},
+"real_costs": {
+"end_rs": 16076932,
+"trades": 234,
+"lost": 110,
+"deepest_fall_pct": -55.8
+},
+"better": 20,
+"worse": 11,
+"ref_losers": 18,
+"ref_winners": 12,
+"ref_big_winners": 2
+},
+"crowd_k3_30m_r3+": {
+"name": "crowd_k3_30m_r3+",
+"all36": {
+"end_rs": 333912,
+"trades": 23,
+"lost": 7,
+"deepest_fall_pct": -17.4
+},
+"live10": {
+"end_rs": 244547,
+"trades": 5,
+"lost": 0,
+"deepest_fall_pct": 0.0
+},
+"first18": {
+"end_rs": 103738,
+"trades": 13,
+"lost": 5,
+"deepest_fall_pct": -17.2
+},
+"last18": {
+"end_rs": 330175,
+"trades": 10,
+"lost": 2,
+"deepest_fall_pct": -9.9
+},
+"no_big_days": {
+"end_rs": 334624,
+"trades": 22,
+"lost": 6,
+"deepest_fall_pct": -17.2
+},
+"real_costs": {
+"end_rs": 262412,
+"trades": 23,
+"lost": 9,
+"deepest_fall_pct": -26.5
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 157,
+"ref_winners": 183,
+"ref_big_winners": 26
+},
+"crowd_k5_30m_r3+": {
+"name": "crowd_k5_30m_r3+",
+"all36": {
+"end_rs": 482746,
+"trades": 25,
+"lost": 7,
+"deepest_fall_pct": -19.5
+},
+"live10": {
+"end_rs": 244547,
+"trades": 5,
+"lost": 0,
+"deepest_fall_pct": 0.0
+},
+"first18": {
+"end_rs": 145224,
+"trades": 15,
+"lost": 5,
+"deepest_fall_pct": -18.8
+},
+"last18": {
+"end_rs": 330175,
+"trades": 10,
+"lost": 2,
+"deepest_fall_pct": -9.9
+},
+"no_big_days": {
+"end_rs": 405370,
+"trades": 23,
+"lost": 6,
+"deepest_fall_pct": -19.0
+},
+"real_costs": {
+"end_rs": 382622,
+"trades": 25,
+"lost": 9,
+"deepest_fall_pct": -25.2
+},
+"better": 17,
+"worse": 19,
+"ref_losers": 156,
+"ref_winners": 180,
+"ref_big_winners": 26
+},
+"crowd_k10_30m_r3+": {
+"name": "crowd_k10_30m_r3+",
+"all36": {
+"end_rs": 903403,
+"trades": 38,
+"lost": 11,
+"deepest_fall_pct": -20.0
+},
+"live10": {
+"end_rs": 259793,
+"trades": 8,
+"lost": 1,
+"deepest_fall_pct": -20.0
+},
+"first18": {
+"end_rs": 175732,
+"trades": 23,
+"lost": 8,
+"deepest_fall_pct": -18.2
+},
+"last18": {
+"end_rs": 491342,
+"trades": 15,
+"lost": 3,
+"deepest_fall_pct": -19.9
+},
+"no_big_days": {
+"end_rs": 732327,
+"trades": 36,
+"lost": 10,
+"deepest_fall_pct": -20.0
+},
+"real_costs": {
+"end_rs": 594222,
+"trades": 38,
+"lost": 13,
+"deepest_fall_pct": -21.2
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 150,
+"ref_winners": 166,
+"ref_big_winners": 23
+},
+"crowd_k20_30m_r3+": {
+"name": "crowd_k20_30m_r3+",
+"all36": {
+"end_rs": 2275511,
+"trades": 103,
+"lost": 40,
+"deepest_fall_pct": -51.3
+},
+"live10": {
+"end_rs": 269868,
+"trades": 32,
+"lost": 13,
+"deepest_fall_pct": -34.1
+},
+"first18": {
+"end_rs": 146209,
+"trades": 49,
+"lost": 21,
+"deepest_fall_pct": -51.2
+},
+"last18": {
+"end_rs": 1568220,
+"trades": 54,
+"lost": 19,
+"deepest_fall_pct": -34.2
+},
+"no_big_days": {
+"end_rs": 545052,
+"trades": 95,
+"lost": 37,
+"deepest_fall_pct": -56.7
+},
+"real_costs": {
+"end_rs": 831464,
+"trades": 103,
+"lost": 47,
+"deepest_fall_pct": -61.4
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 113,
+"ref_winners": 118,
+"ref_big_winners": 18
+},
+"crowd_k40_30m_r3+": {
+"name": "crowd_k40_30m_r3+",
+"all36": {
+"end_rs": 305482981,
+"trades": 193,
+"lost": 78,
+"deepest_fall_pct": -67.3
+},
+"live10": {
+"end_rs": 435826,
+"trades": 47,
+"lost": 18,
+"deepest_fall_pct": -34.6
+},
+"first18": {
+"end_rs": 1601946,
+"trades": 97,
+"lost": 45,
+"deepest_fall_pct": -67.3
+},
+"last18": {
+"end_rs": 18555707,
+"trades": 96,
+"lost": 33,
+"deepest_fall_pct": -34.6
+},
+"no_big_days": {
+"end_rs": 13524239,
+"trades": 178,
+"lost": 75,
+"deepest_fall_pct": -70.5
+},
+"real_costs": {
+"end_rs": 12096130,
+"trades": 193,
+"lost": 89,
+"deepest_fall_pct": -79.3
+},
+"better": 13,
+"worse": 20,
+"ref_losers": 56,
+"ref_winners": 41,
+"ref_big_winners": 6
+},
+"crowd_sh0.5_n5_30m_r3+": {
+"name": "crowd_sh0.5_n5_30m_r3+",
+"all36": {
+"end_rs": 1619145,
+"trades": 140,
+"lost": 64,
+"deepest_fall_pct": -57.6
+},
+"live10": {
+"end_rs": 93331,
+"trades": 38,
+"lost": 18,
+"deepest_fall_pct": -50.3
+},
+"first18": {
+"end_rs": 345856,
+"trades": 67,
+"lost": 32,
+"deepest_fall_pct": -57.5
+},
+"last18": {
+"end_rs": 457607,
+"trades": 73,
+"lost": 32,
+"deepest_fall_pct": -51.2
+},
+"no_big_days": {
+"end_rs": 228723,
+"trades": 129,
+"lost": 60,
+"deepest_fall_pct": -65.2
+},
+"real_costs": {
+"end_rs": 434029,
+"trades": 140,
+"lost": 70,
+"deepest_fall_pct": -70.7
+},
+"better": 14,
+"worse": 22,
+"ref_losers": 66,
+"ref_winners": 91,
+"ref_big_winners": 17
+},
+"crowd_sh0.5_n10_30m_r3+": {
+"name": "crowd_sh0.5_n10_30m_r3+",
+"all36": {
+"end_rs": 2360216,
+"trades": 142,
+"lost": 64,
+"deepest_fall_pct": -57.6
+},
+"live10": {
+"end_rs": 93331,
+"trades": 38,
+"lost": 18,
+"deepest_fall_pct": -50.3
+},
+"first18": {
+"end_rs": 345856,
+"trades": 67,
+"lost": 32,
+"deepest_fall_pct": -57.5
+},
+"last18": {
+"end_rs": 671568,
+"trades": 75,
+"lost": 32,
+"deepest_fall_pct": -51.3
+},
+"no_big_days": {
+"end_rs": 317789,
+"trades": 131,
+"lost": 60,
+"deepest_fall_pct": -65.2
+},
+"real_costs": {
+"end_rs": 607217,
+"trades": 142,
+"lost": 70,
+"deepest_fall_pct": -70.7
+},
+"better": 14,
+"worse": 22,
+"ref_losers": 66,
+"ref_winners": 89,
+"ref_big_winners": 17
+},
+"crowd_sh0.6_n5_30m_r3+": {
+"name": "crowd_sh0.6_n5_30m_r3+",
+"all36": {
+"end_rs": 33757812,
+"trades": 189,
+"lost": 82,
+"deepest_fall_pct": -59.0
+},
+"live10": {
+"end_rs": 173977,
+"trades": 47,
+"lost": 20,
+"deepest_fall_pct": -48.4
+},
+"first18": {
+"end_rs": 1392840,
+"trades": 94,
+"lost": 44,
+"deepest_fall_pct": -58.9
+},
+"last18": {
+"end_rs": 2369709,
+"trades": 95,
+"lost": 38,
+"deepest_fall_pct": -48.8
+},
+"no_big_days": {
+"end_rs": 1765173,
+"trades": 174,
+"lost": 78,
+"deepest_fall_pct": -63.0
+},
+"real_costs": {
+"end_rs": 6562485,
+"trades": 189,
+"lost": 94,
+"deepest_fall_pct": -74.1
+},
+"better": 18,
+"worse": 17,
+"ref_losers": 43,
+"ref_winners": 50,
+"ref_big_winners": 11
+},
+"crowd_sh0.6_n10_30m_r3+": {
+"name": "crowd_sh0.6_n10_30m_r3+",
+"all36": {
+"end_rs": 49141187,
+"trades": 191,
+"lost": 82,
+"deepest_fall_pct": -59.0
+},
+"live10": {
+"end_rs": 173977,
+"trades": 47,
+"lost": 20,
+"deepest_fall_pct": -48.4
+},
+"first18": {
+"end_rs": 1392840,
+"trades": 94,
+"lost": 44,
+"deepest_fall_pct": -58.9
+},
+"last18": {
+"end_rs": 3454033,
+"trades": 97,
+"lost": 38,
+"deepest_fall_pct": -48.8
+},
+"no_big_days": {
+"end_rs": 2542369,
+"trades": 176,
+"lost": 78,
+"deepest_fall_pct": -63.0
+},
+"real_costs": {
+"end_rs": 7535526,
+"trades": 191,
+"lost": 94,
+"deepest_fall_pct": -74.1
+},
+"better": 18,
+"worse": 17,
+"ref_losers": 43,
+"ref_winners": 48,
+"ref_big_winners": 11
+},
+"crowd_sh0.7_n5_30m_r3+": {
+"name": "crowd_sh0.7_n5_30m_r3+",
+"all36": {
+"end_rs": 209393516,
+"trades": 212,
+"lost": 93,
+"deepest_fall_pct": -53.4
+},
+"live10": {
+"end_rs": 329457,
+"trades": 54,
+"lost": 24,
+"deepest_fall_pct": -53.3
+},
+"first18": {
+"end_rs": 3316165,
+"trades": 104,
+"lost": 48,
+"deepest_fall_pct": -52.6
+},
+"last18": {
+"end_rs": 6114333,
+"trades": 108,
+"lost": 45,
+"deepest_fall_pct": -53.4
+},
+"no_big_days": {
+"end_rs": 8747162,
+"trades": 196,
+"lost": 89,
+"deepest_fall_pct": -59.6
+},
+"real_costs": {
+"end_rs": 13647767,
+"trades": 212,
+"lost": 104,
+"deepest_fall_pct": -52.9
+},
+"better": 17,
+"worse": 15,
+"ref_losers": 27,
+"ref_winners": 30,
+"ref_big_winners": 5
+},
+"crowd_sh0.7_n10_30m_r3+": {
+"name": "crowd_sh0.7_n10_30m_r3+",
+"all36": {
+"end_rs": 253085133,
+"trades": 213,
+"lost": 93,
+"deepest_fall_pct": -53.4
+},
+"live10": {
+"end_rs": 329457,
+"trades": 54,
+"lost": 24,
+"deepest_fall_pct": -53.3
+},
+"first18": {
+"end_rs": 3316165,
+"trades": 104,
+"lost": 48,
+"deepest_fall_pct": -52.6
+},
+"last18": {
+"end_rs": 7440574,
+"trades": 109,
+"lost": 45,
+"deepest_fall_pct": -53.4
+},
+"no_big_days": {
+"end_rs": 10555377,
+"trades": 197,
+"lost": 89,
+"deepest_fall_pct": -59.6
+},
+"real_costs": {
+"end_rs": 14140879,
+"trades": 213,
+"lost": 104,
+"deepest_fall_pct": -52.9
+},
+"better": 17,
+"worse": 14,
+"ref_losers": 27,
+"ref_winners": 29,
+"ref_big_winners": 5
+},
+"crowd_sh0.8_n5_30m_r3+": {
+"name": "crowd_sh0.8_n5_30m_r3+",
+"all36": {
+"end_rs": 651668405,
+"trades": 231,
+"lost": 98,
+"deepest_fall_pct": -68.1
+},
+"live10": {
+"end_rs": 190480,
+"trades": 58,
+"lost": 28,
+"deepest_fall_pct": -67.4
+},
+"first18": {
+"end_rs": 4599308,
+"trades": 114,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 13683817,
+"trades": 117,
+"lost": 47,
+"deepest_fall_pct": -68.1
+},
+"no_big_days": {
+"end_rs": 15585448,
+"trades": 212,
+"lost": 94,
+"deepest_fall_pct": -68.1
+},
+"real_costs": {
+"end_rs": 16847893,
+"trades": 231,
+"lost": 109,
+"deepest_fall_pct": -45.0
+},
+"better": 20,
+"worse": 12,
+"ref_losers": 16,
+"ref_winners": 12,
+"ref_big_winners": 2
+},
+"crowd_sh0.8_n10_30m_r3+": {
+"name": "crowd_sh0.8_n10_30m_r3+",
+"all36": {
+"end_rs": 651668405,
+"trades": 231,
+"lost": 98,
+"deepest_fall_pct": -68.1
+},
+"live10": {
+"end_rs": 190480,
+"trades": 58,
+"lost": 28,
+"deepest_fall_pct": -67.4
+},
+"first18": {
+"end_rs": 4599308,
+"trades": 114,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 13683817,
+"trades": 117,
+"lost": 47,
+"deepest_fall_pct": -68.1
+},
+"no_big_days": {
+"end_rs": 15585448,
+"trades": 212,
+"lost": 94,
+"deepest_fall_pct": -68.1
+},
+"real_costs": {
+"end_rs": 16847893,
+"trades": 231,
+"lost": 109,
+"deepest_fall_pct": -45.0
+},
+"better": 20,
+"worse": 12,
+"ref_losers": 16,
+"ref_winners": 12,
+"ref_big_winners": 2
+},
+"crowd_sh0.9_n5_30m_r3+": {
+"name": "crowd_sh0.9_n5_30m_r3+",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"crowd_sh0.9_n10_30m_r3+": {
+"name": "crowd_sh0.9_n10_30m_r3+",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"crowd_sh0.6_n5_30m_only": {
+"name": "crowd_sh0.6_n5_30m_only",
+"all36": {
+"end_rs": 22150943,
+"trades": 198,
+"lost": 89,
+"deepest_fall_pct": -56.7
+},
+"live10": {
+"end_rs": 180246,
+"trades": 49,
+"lost": 21,
+"deepest_fall_pct": -46.2
+},
+"first18": {
+"end_rs": 1436966,
+"trades": 98,
+"lost": 48,
+"deepest_fall_pct": -56.7
+},
+"last18": {
+"end_rs": 1496840,
+"trades": 100,
+"lost": 41,
+"deepest_fall_pct": -52.0
+},
+"no_big_days": {
+"end_rs": 1173784,
+"trades": 183,
+"lost": 85,
+"deepest_fall_pct": -55.9
+},
+"real_costs": {
+"end_rs": 5166443,
+"trades": 198,
+"lost": 100,
+"deepest_fall_pct": -68.2
+},
+"better": 18,
+"worse": 17,
+"ref_losers": 37,
+"ref_winners": 45,
+"ref_big_winners": 10
+},
+"crowdb_sh0.6_n5_30m_r3+": {
+"name": "crowdb_sh0.6_n5_30m_r3+",
+"all36": {
+"end_rs": 18777344,
+"trades": 173,
+"lost": 75,
+"deepest_fall_pct": -49.6
+},
+"live10": {
+"end_rs": 171906,
+"trades": 42,
+"lost": 17,
+"deepest_fall_pct": -46.5
+},
+"first18": {
+"end_rs": 1191951,
+"trades": 87,
+"lost": 41,
+"deepest_fall_pct": -49.6
+},
+"last18": {
+"end_rs": 1526207,
+"trades": 86,
+"lost": 34,
+"deepest_fall_pct": -47.2
+},
+"no_big_days": {
+"end_rs": 1040550,
+"trades": 157,
+"lost": 71,
+"deepest_fall_pct": -57.0
+},
+"real_costs": {
+"end_rs": 5364850,
+"trades": 173,
+"lost": 84,
+"deepest_fall_pct": -61.5
+},
+"better": 17,
+"worse": 18,
+"ref_losers": 59,
+"ref_winners": 65,
+"ref_big_winners": 11
+},
+"others_sh0.6_n5_30m_r3+": {
+"name": "others_sh0.6_n5_30m_r3+",
+"all36": {
+"end_rs": 25438780,
+"trades": 182,
+"lost": 80,
+"deepest_fall_pct": -62.2
+},
+"live10": {
+"end_rs": 168500,
+"trades": 46,
+"lost": 20,
+"deepest_fall_pct": -48.1
+},
+"first18": {
+"end_rs": 1132239,
+"trades": 89,
+"lost": 42,
+"deepest_fall_pct": -62.1
+},
+"last18": {
+"end_rs": 2177377,
+"trades": 93,
+"lost": 38,
+"deepest_fall_pct": -48.8
+},
+"no_big_days": {
+"end_rs": 1270244,
+"trades": 169,
+"lost": 77,
+"deepest_fall_pct": -65.4
+},
+"real_costs": {
+"end_rs": 5989946,
+"trades": 182,
+"lost": 91,
+"deepest_fall_pct": -74.9
+},
+"better": 17,
+"worse": 18,
+"ref_losers": 49,
+"ref_winners": 53,
+"ref_big_winners": 11
+},
+"crowd_sh0.8_n5_30m_only": {
+"name": "crowd_sh0.8_n5_30m_only",
+"all36": {
+"end_rs": 148301481,
+"trades": 249,
+"lost": 112,
+"deepest_fall_pct": -67.7
+},
+"live10": {
+"end_rs": 150151,
+"trades": 63,
+"lost": 31,
+"deepest_fall_pct": -66.8
+},
+"first18": {
+"end_rs": 2553065,
+"trades": 123,
+"lost": 59,
+"deepest_fall_pct": -66.3
+},
+"last18": {
+"end_rs": 5662678,
+"trades": 126,
+"lost": 53,
+"deepest_fall_pct": -67.7
+},
+"no_big_days": {
+"end_rs": 3649758,
+"trades": 230,
+"lost": 108,
+"deepest_fall_pct": -69.2
+},
+"real_costs": {
+"end_rs": 11948331,
+"trades": 249,
+"lost": 123,
+"deepest_fall_pct": -70.8
+},
+"better": 10,
+"worse": 10,
+"ref_losers": 3,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"crowdb_sh0.8_n5_30m_r3+": {
+"name": "crowdb_sh0.8_n5_30m_r3+",
+"all36": {
+"end_rs": 315579022,
+"trades": 224,
+"lost": 96,
+"deepest_fall_pct": -60.4
+},
+"live10": {
+"end_rs": 224270,
+"trades": 55,
+"lost": 26,
+"deepest_fall_pct": -59.8
+},
+"first18": {
+"end_rs": 3982708,
+"trades": 112,
+"lost": 51,
+"deepest_fall_pct": -54.3
+},
+"last18": {
+"end_rs": 7669205,
+"trades": 112,
+"lost": 45,
+"deepest_fall_pct": -60.4
+},
+"no_big_days": {
+"end_rs": 9104389,
+"trades": 206,
+"lost": 92,
+"deepest_fall_pct": -60.4
+},
+"real_costs": {
+"end_rs": 15029216,
+"trades": 224,
+"lost": 107,
+"deepest_fall_pct": -46.4
+},
+"better": 20,
+"worse": 14,
+"ref_losers": 19,
+"ref_winners": 21,
+"ref_big_winners": 4
+},
+"others_sh0.8_n5_30m_r3+": {
+"name": "others_sh0.8_n5_30m_r3+",
+"all36": {
+"end_rs": 674796270,
+"trades": 232,
+"lost": 98,
+"deepest_fall_pct": -68.1
+},
+"live10": {
+"end_rs": 190480,
+"trades": 58,
+"lost": 28,
+"deepest_fall_pct": -67.4
+},
+"first18": {
+"end_rs": 4599308,
+"trades": 114,
+"lost": 51,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 14167096,
+"trades": 118,
+"lost": 47,
+"deepest_fall_pct": -68.1
+},
+"no_big_days": {
+"end_rs": 16132706,
+"trades": 213,
+"lost": 94,
+"deepest_fall_pct": -68.1
+},
+"real_costs": {
+"end_rs": 16911091,
+"trades": 232,
+"lost": 109,
+"deepest_fall_pct": -45.0
+},
+"better": 20,
+"worse": 12,
+"ref_losers": 16,
+"ref_winners": 11,
+"ref_big_winners": 2
+},
+"crowd_k3_60m_r3+": {
+"name": "crowd_k3_60m_r3+",
+"all36": {
+"end_rs": 333912,
+"trades": 23,
+"lost": 7,
+"deepest_fall_pct": -17.4
+},
+"live10": {
+"end_rs": 244547,
+"trades": 5,
+"lost": 0,
+"deepest_fall_pct": 0.0
+},
+"first18": {
+"end_rs": 103738,
+"trades": 13,
+"lost": 5,
+"deepest_fall_pct": -17.2
+},
+"last18": {
+"end_rs": 330175,
+"trades": 10,
+"lost": 2,
+"deepest_fall_pct": -9.9
+},
+"no_big_days": {
+"end_rs": 334624,
+"trades": 22,
+"lost": 6,
+"deepest_fall_pct": -17.2
+},
+"real_costs": {
+"end_rs": 262412,
+"trades": 23,
+"lost": 9,
+"deepest_fall_pct": -26.5
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 157,
+"ref_winners": 183,
+"ref_big_winners": 26
+},
+"crowd_k5_60m_r3+": {
+"name": "crowd_k5_60m_r3+",
+"all36": {
+"end_rs": 482746,
+"trades": 25,
+"lost": 7,
+"deepest_fall_pct": -19.5
+},
+"live10": {
+"end_rs": 244547,
+"trades": 5,
+"lost": 0,
+"deepest_fall_pct": 0.0
+},
+"first18": {
+"end_rs": 145224,
+"trades": 15,
+"lost": 5,
+"deepest_fall_pct": -18.8
+},
+"last18": {
+"end_rs": 330175,
+"trades": 10,
+"lost": 2,
+"deepest_fall_pct": -9.9
+},
+"no_big_days": {
+"end_rs": 405370,
+"trades": 23,
+"lost": 6,
+"deepest_fall_pct": -19.0
+},
+"real_costs": {
+"end_rs": 382622,
+"trades": 25,
+"lost": 9,
+"deepest_fall_pct": -25.2
+},
+"better": 17,
+"worse": 19,
+"ref_losers": 156,
+"ref_winners": 180,
+"ref_big_winners": 26
+},
+"crowd_k10_60m_r3+": {
+"name": "crowd_k10_60m_r3+",
+"all36": {
+"end_rs": 1135379,
+"trades": 31,
+"lost": 7,
+"deepest_fall_pct": -18.5
+},
+"live10": {
+"end_rs": 322281,
+"trades": 7,
+"lost": 0,
+"deepest_fall_pct": 0.0
+},
+"first18": {
+"end_rs": 177825,
+"trades": 17,
+"lost": 5,
+"deepest_fall_pct": -18.5
+},
+"last18": {
+"end_rs": 613243,
+"trades": 14,
+"lost": 2,
+"deepest_fall_pct": -9.9
+},
+"no_big_days": {
+"end_rs": 929553,
+"trades": 29,
+"lost": 6,
+"deepest_fall_pct": -17.9
+},
+"real_costs": {
+"end_rs": 824492,
+"trades": 31,
+"lost": 9,
+"deepest_fall_pct": -22.8
+},
+"better": 18,
+"worse": 18,
+"ref_losers": 156,
+"ref_winners": 172,
+"ref_big_winners": 25
+},
+"crowd_k20_60m_r3+": {
+"name": "crowd_k20_60m_r3+",
+"all36": {
+"end_rs": 1227441,
+"trades": 41,
+"lost": 12,
+"deepest_fall_pct": -31.3
+},
+"live10": {
+"end_rs": 305082,
+"trades": 9,
+"lost": 1,
+"deepest_fall_pct": -15.4
+},
+"first18": {
+"end_rs": 120553,
+"trades": 23,
+"lost": 9,
+"deepest_fall_pct": -31.3
+},
+"last18": {
+"end_rs": 1009483,
+"trades": 18,
+"lost": 3,
+"deepest_fall_pct": -15.5
+},
+"no_big_days": {
+"end_rs": 707383,
+"trades": 38,
+"lost": 11,
+"deepest_fall_pct": -30.8
+},
+"real_costs": {
+"end_rs": 811679,
+"trades": 41,
+"lost": 14,
+"deepest_fall_pct": -35.5
+},
+"better": 17,
+"worse": 19,
+"ref_losers": 149,
+"ref_winners": 164,
+"ref_big_winners": 25
+},
+"crowd_k40_60m_r3+": {
+"name": "crowd_k40_60m_r3+",
+"all36": {
+"end_rs": 1567421,
+"trades": 96,
+"lost": 43,
+"deepest_fall_pct": -46.0
+},
+"live10": {
+"end_rs": 168468,
+"trades": 29,
+"lost": 12,
+"deepest_fall_pct": -35.2
+},
+"first18": {
+"end_rs": 318826,
+"trades": 46,
+"lost": 22,
+"deepest_fall_pct": -45.9
+},
+"last18": {
+"end_rs": 471436,
+"trades": 50,
+"lost": 21,
+"deepest_fall_pct": -35.5
+},
+"no_big_days": {
+"end_rs": 897443,
+"trades": 93,
+"lost": 42,
+"deepest_fall_pct": -51.6
+},
+"real_costs": {
+"end_rs": 554662,
+"trades": 96,
+"lost": 48,
+"deepest_fall_pct": -56.9
+},
+"better": 19,
+"worse": 17,
+"ref_losers": 106,
+"ref_winners": 120,
+"ref_big_winners": 20
+},
+"crowd_sh0.5_n5_60m_r3+": {
+"name": "crowd_sh0.5_n5_60m_r3+",
+"all36": {
+"end_rs": 6155605,
+"trades": 125,
+"lost": 54,
+"deepest_fall_pct": -43.8
+},
+"live10": {
+"end_rs": 141678,
+"trades": 28,
+"lost": 12,
+"deepest_fall_pct": -30.4
+},
+"first18": {
+"end_rs": 733207,
+"trades": 67,
+"lost": 29,
+"deepest_fall_pct": -43.7
+},
+"last18": {
+"end_rs": 814054,
+"trades": 58,
+"lost": 25,
+"deepest_fall_pct": -37.9
+},
+"no_big_days": {
+"end_rs": 863448,
+"trades": 115,
+"lost": 52,
+"deepest_fall_pct": -54.1
+},
+"real_costs": {
+"end_rs": 2318591,
+"trades": 125,
+"lost": 59,
+"deepest_fall_pct": -53.7
+},
+"better": 16,
+"worse": 20,
+"ref_losers": 74,
+"ref_winners": 98,
+"ref_big_winners": 17
+},
+"crowd_sh0.5_n10_60m_r3+": {
+"name": "crowd_sh0.5_n10_60m_r3+",
+"all36": {
+"end_rs": 8945067,
+"trades": 127,
+"lost": 54,
+"deepest_fall_pct": -43.8
+},
+"live10": {
+"end_rs": 141678,
+"trades": 28,
+"lost": 12,
+"deepest_fall_pct": -30.4
+},
+"first18": {
+"end_rs": 733207,
+"trades": 67,
+"lost": 29,
+"deepest_fall_pct": -43.7
+},
+"last18": {
+"end_rs": 1198390,
+"trades": 60,
+"lost": 25,
+"deepest_fall_pct": -30.8
+},
+"no_big_days": {
+"end_rs": 1269363,
+"trades": 117,
+"lost": 52,
+"deepest_fall_pct": -54.1
+},
+"real_costs": {
+"end_rs": 3923649,
+"trades": 127,
+"lost": 59,
+"deepest_fall_pct": -53.7
+},
+"better": 16,
+"worse": 20,
+"ref_losers": 74,
+"ref_winners": 96,
+"ref_big_winners": 17
+},
+"crowd_sh0.6_n5_60m_r3+": {
+"name": "crowd_sh0.6_n5_60m_r3+",
+"all36": {
+"end_rs": 38285084,
+"trades": 181,
+"lost": 79,
+"deepest_fall_pct": -53.9
+},
+"live10": {
+"end_rs": 150866,
+"trades": 44,
+"lost": 19,
+"deepest_fall_pct": -53.8
+},
+"first18": {
+"end_rs": 2176819,
+"trades": 91,
+"lost": 42,
+"deepest_fall_pct": -45.2
+},
+"last18": {
+"end_rs": 1690277,
+"trades": 90,
+"lost": 37,
+"deepest_fall_pct": -53.9
+},
+"no_big_days": {
+"end_rs": 2687114,
+"trades": 166,
+"lost": 75,
+"deepest_fall_pct": -53.9
+},
+"real_costs": {
+"end_rs": 6927364,
+"trades": 181,
+"lost": 85,
+"deepest_fall_pct": -56.0
+},
+"better": 19,
+"worse": 15,
+"ref_losers": 41,
+"ref_winners": 50,
+"ref_big_winners": 12
+},
+"crowd_sh0.6_n10_60m_r3+": {
+"name": "crowd_sh0.6_n10_60m_r3+",
+"all36": {
+"end_rs": 55700443,
+"trades": 183,
+"lost": 79,
+"deepest_fall_pct": -53.9
+},
+"live10": {
+"end_rs": 150866,
+"trades": 44,
+"lost": 19,
+"deepest_fall_pct": -53.8
+},
+"first18": {
+"end_rs": 2176819,
+"trades": 91,
+"lost": 42,
+"deepest_fall_pct": -45.2
+},
+"last18": {
+"end_rs": 2462233,
+"trades": 92,
+"lost": 37,
+"deepest_fall_pct": -53.9
+},
+"no_big_days": {
+"end_rs": 3927194,
+"trades": 168,
+"lost": 75,
+"deepest_fall_pct": -53.9
+},
+"real_costs": {
+"end_rs": 7900587,
+"trades": 183,
+"lost": 85,
+"deepest_fall_pct": -56.0
+},
+"better": 19,
+"worse": 15,
+"ref_losers": 41,
+"ref_winners": 48,
+"ref_big_winners": 12
+},
+"crowd_sh0.7_n5_60m_r3+": {
+"name": "crowd_sh0.7_n5_60m_r3+",
+"all36": {
+"end_rs": 615279165,
+"trades": 217,
+"lost": 91,
+"deepest_fall_pct": -54.9
+},
+"live10": {
+"end_rs": 206977,
+"trades": 50,
+"lost": 21,
+"deepest_fall_pct": -54.9
+},
+"first18": {
+"end_rs": 5708845,
+"trades": 112,
+"lost": 51,
+"deepest_fall_pct": -44.7
+},
+"last18": {
+"end_rs": 10442173,
+"trades": 105,
+"lost": 40,
+"deepest_fall_pct": -54.9
+},
+"no_big_days": {
+"end_rs": 13643680,
+"trades": 197,
+"lost": 87,
+"deepest_fall_pct": -54.9
+},
+"real_costs": {
+"end_rs": 16359192,
+"trades": 217,
+"lost": 101,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 12,
+"ref_losers": 26,
+"ref_winners": 20,
+"ref_big_winners": 4
+},
+"crowd_sh0.7_n10_60m_r3+": {
+"name": "crowd_sh0.7_n10_60m_r3+",
+"all36": {
+"end_rs": 743666716,
+"trades": 218,
+"lost": 91,
+"deepest_fall_pct": -54.9
+},
+"live10": {
+"end_rs": 206977,
+"trades": 50,
+"lost": 21,
+"deepest_fall_pct": -54.9
+},
+"first18": {
+"end_rs": 5708845,
+"trades": 112,
+"lost": 51,
+"deepest_fall_pct": -44.7
+},
+"last18": {
+"end_rs": 12588649,
+"trades": 106,
+"lost": 40,
+"deepest_fall_pct": -54.9
+},
+"no_big_days": {
+"end_rs": 16503277,
+"trades": 198,
+"lost": 87,
+"deepest_fall_pct": -54.9
+},
+"real_costs": {
+"end_rs": 16852304,
+"trades": 218,
+"lost": 101,
+"deepest_fall_pct": -45.0
+},
+"better": 23,
+"worse": 11,
+"ref_losers": 26,
+"ref_winners": 19,
+"ref_big_winners": 4
+},
+"crowd_sh0.8_n5_60m_r3+": {
+"name": "crowd_sh0.8_n5_60m_r3+",
+"all36": {
+"end_rs": 671981411,
+"trades": 234,
+"lost": 101,
+"deepest_fall_pct": -67.3
+},
+"live10": {
+"end_rs": 218482,
+"trades": 59,
+"lost": 28,
+"deepest_fall_pct": -67.3
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 13948218,
+"trades": 116,
+"lost": 47,
+"deepest_fall_pct": -67.3
+},
+"no_big_days": {
+"end_rs": 14912155,
+"trades": 214,
+"lost": 97,
+"deepest_fall_pct": -67.3
+},
+"real_costs": {
+"end_rs": 16870745,
+"trades": 234,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 19,
+"worse": 11,
+"ref_losers": 13,
+"ref_winners": 11,
+"ref_big_winners": 2
+},
+"crowd_sh0.8_n10_60m_r3+": {
+"name": "crowd_sh0.8_n10_60m_r3+",
+"all36": {
+"end_rs": 671981411,
+"trades": 234,
+"lost": 101,
+"deepest_fall_pct": -67.3
+},
+"live10": {
+"end_rs": 218482,
+"trades": 59,
+"lost": 28,
+"deepest_fall_pct": -67.3
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 13948218,
+"trades": 116,
+"lost": 47,
+"deepest_fall_pct": -67.3
+},
+"no_big_days": {
+"end_rs": 14912155,
+"trades": 214,
+"lost": 97,
+"deepest_fall_pct": -67.3
+},
+"real_costs": {
+"end_rs": 16870745,
+"trades": 234,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 19,
+"worse": 11,
+"ref_losers": 13,
+"ref_winners": 11,
+"ref_big_winners": 2
+},
+"crowd_sh0.9_n5_60m_r3+": {
+"name": "crowd_sh0.9_n5_60m_r3+",
+"all36": {
+"end_rs": 1263935532,
+"trades": 238,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26208216,
+"trades": 120,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18705077,
+"trades": 238,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 20,
+"worse": 9,
+"ref_losers": 13,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"crowd_sh0.9_n10_60m_r3+": {
+"name": "crowd_sh0.9_n10_60m_r3+",
+"all36": {
+"end_rs": 1263935532,
+"trades": 238,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26208216,
+"trades": 120,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18705077,
+"trades": 238,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 20,
+"worse": 9,
+"ref_losers": 13,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"crowd_sh0.6_n5_60m_only": {
+"name": "crowd_sh0.6_n5_60m_only",
+"all36": {
+"end_rs": 20423679,
+"trades": 193,
+"lost": 88,
+"deepest_fall_pct": -53.9
+},
+"live10": {
+"end_rs": 169410,
+"trades": 46,
+"lost": 20,
+"deepest_fall_pct": -53.0
+},
+"first18": {
+"end_rs": 1734455,
+"trades": 98,
+"lost": 48,
+"deepest_fall_pct": -46.4
+},
+"last18": {
+"end_rs": 1126662,
+"trades": 95,
+"lost": 40,
+"deepest_fall_pct": -53.8
+},
+"no_big_days": {
+"end_rs": 1445429,
+"trades": 178,
+"lost": 84,
+"deepest_fall_pct": -53.8
+},
+"real_costs": {
+"end_rs": 5022230,
+"trades": 193,
+"lost": 94,
+"deepest_fall_pct": -56.0
+},
+"better": 18,
+"worse": 16,
+"ref_losers": 32,
+"ref_winners": 46,
+"ref_big_winners": 11
+},
+"crowdb_sh0.6_n5_60m_r3+": {
+"name": "crowdb_sh0.6_n5_60m_r3+",
+"all36": {
+"end_rs": 62603881,
+"trades": 164,
+"lost": 71,
+"deepest_fall_pct": -53.9
+},
+"live10": {
+"end_rs": 157411,
+"trades": 38,
+"lost": 17,
+"deepest_fall_pct": -53.2
+},
+"first18": {
+"end_rs": 2881568,
+"trades": 81,
+"lost": 38,
+"deepest_fall_pct": -46.6
+},
+"last18": {
+"end_rs": 2099962,
+"trades": 83,
+"lost": 33,
+"deepest_fall_pct": -53.8
+},
+"no_big_days": {
+"end_rs": 3478931,
+"trades": 149,
+"lost": 67,
+"deepest_fall_pct": -57.4
+},
+"real_costs": {
+"end_rs": 9607516,
+"trades": 164,
+"lost": 78,
+"deepest_fall_pct": -50.8
+},
+"better": 18,
+"worse": 16,
+"ref_losers": 56,
+"ref_winners": 67,
+"ref_big_winners": 10
+},
+"others_sh0.6_n5_60m_r3+": {
+"name": "others_sh0.6_n5_60m_r3+",
+"all36": {
+"end_rs": 47658378,
+"trades": 180,
+"lost": 77,
+"deepest_fall_pct": -45.5
+},
+"live10": {
+"end_rs": 122341,
+"trades": 42,
+"lost": 18,
+"deepest_fall_pct": -44.9
+},
+"first18": {
+"end_rs": 3340114,
+"trades": 94,
+"lost": 42,
+"deepest_fall_pct": -45.2
+},
+"last18": {
+"end_rs": 1379886,
+"trades": 86,
+"lost": 35,
+"deepest_fall_pct": -45.4
+},
+"no_big_days": {
+"end_rs": 2849432,
+"trades": 166,
+"lost": 74,
+"deepest_fall_pct": -50.6
+},
+"real_costs": {
+"end_rs": 7516219,
+"trades": 180,
+"lost": 84,
+"deepest_fall_pct": -55.1
+},
+"better": 18,
+"worse": 16,
+"ref_losers": 44,
+"ref_winners": 50,
+"ref_big_winners": 12
+},
+"crowd_sh0.8_n5_60m_only": {
+"name": "crowd_sh0.8_n5_60m_only",
+"all36": {
+"end_rs": 153152473,
+"trades": 252,
+"lost": 115,
+"deepest_fall_pct": -67.0
+},
+"live10": {
+"end_rs": 175124,
+"trades": 64,
+"lost": 31,
+"deepest_fall_pct": -66.0
+},
+"first18": {
+"end_rs": 2588253,
+"trades": 127,
+"lost": 62,
+"deepest_fall_pct": -66.5
+},
+"last18": {
+"end_rs": 5762856,
+"trades": 125,
+"lost": 53,
+"deepest_fall_pct": -66.9
+},
+"no_big_days": {
+"end_rs": 3282361,
+"trades": 232,
+"lost": 111,
+"deepest_fall_pct": -70.1
+},
+"real_costs": {
+"end_rs": 11929315,
+"trades": 252,
+"lost": 126,
+"deepest_fall_pct": -71.7
+},
+"better": 3,
+"worse": 5,
+"ref_losers": 0,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"crowdb_sh0.8_n5_60m_r3+": {
+"name": "crowdb_sh0.8_n5_60m_r3+",
+"all36": {
+"end_rs": 533317659,
+"trades": 220,
+"lost": 93,
+"deepest_fall_pct": -60.4
+},
+"live10": {
+"end_rs": 184819,
+"trades": 55,
+"lost": 26,
+"deepest_fall_pct": -59.8
+},
+"first18": {
+"end_rs": 7084563,
+"trades": 111,
+"lost": 50,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 7271141,
+"trades": 109,
+"lost": 43,
+"deepest_fall_pct": -60.3
+},
+"no_big_days": {
+"end_rs": 12010925,
+"trades": 200,
+"lost": 89,
+"deepest_fall_pct": -60.3
+},
+"real_costs": {
+"end_rs": 16237919,
+"trades": 220,
+"lost": 103,
+"deepest_fall_pct": -45.0
+},
+"better": 18,
+"worse": 14,
+"ref_losers": 23,
+"ref_winners": 21,
+"ref_big_winners": 5
+},
+"others_sh0.8_n5_60m_r3+": {
+"name": "others_sh0.8_n5_60m_r3+",
+"all36": {
+"end_rs": 695826987,
+"trades": 235,
+"lost": 101,
+"deepest_fall_pct": -67.3
+},
+"live10": {
+"end_rs": 218482,
+"trades": 59,
+"lost": 28,
+"deepest_fall_pct": -67.3
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 14437951,
+"trades": 117,
+"lost": 47,
+"deepest_fall_pct": -67.3
+},
+"no_big_days": {
+"end_rs": 15441707,
+"trades": 215,
+"lost": 97,
+"deepest_fall_pct": -67.3
+},
+"real_costs": {
+"end_rs": 16933942,
+"trades": 235,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 19,
+"worse": 11,
+"ref_losers": 13,
+"ref_winners": 10,
+"ref_big_winners": 2
+},
+"rel_fam_k1": {
+"name": "rel_fam_k1",
+"all36": {
+"end_rs": 2384111545,
+"trades": 242,
+"lost": 102,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 7130818,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 44886840,
+"trades": 221,
+"lost": 98,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 20583486,
+"trades": 242,
+"lost": 113,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_k1_after": {
+"name": "rel_fam_k1_after",
+"all36": {
+"end_rs": 2384111545,
+"trades": 242,
+"lost": 102,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 7130818,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 44886840,
+"trades": 221,
+"lost": 98,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 20583486,
+"trades": 242,
+"lost": 113,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_k2": {
+"name": "rel_fam_k2",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_fam_k2_after": {
+"name": "rel_fam_k2_after",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_fam_k3": {
+"name": "rel_fam_k3",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_fam_k3_after": {
+"name": "rel_fam_k3_after",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_fam_k5": {
+"name": "rel_fam_k5",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_k5_after": {
+"name": "rel_fam_k5_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_sis_k1": {
+"name": "rel_sis_k1",
+"all36": {
+"end_rs": 2279488337,
+"trades": 241,
+"lost": 102,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 7130818,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 42915231,
+"trades": 220,
+"lost": 98,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 20494329,
+"trades": 241,
+"lost": 113,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 13,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_sis_k1_after": {
+"name": "rel_sis_k1_after",
+"all36": {
+"end_rs": 2279488337,
+"trades": 241,
+"lost": 102,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 7130818,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 42915231,
+"trades": 220,
+"lost": 98,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 20494329,
+"trades": 241,
+"lost": 113,
+"deepest_fall_pct": -45.0
+},
+"better": 21,
+"worse": 8,
+"ref_losers": 13,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_sis_k2": {
+"name": "rel_sis_k2",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_sis_k2_after": {
+"name": "rel_sis_k2_after",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_sis_k3": {
+"name": "rel_sis_k3",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_sis_k3_after": {
+"name": "rel_sis_k3_after",
+"all36": {
+"end_rs": 2834634978,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 8866529,
+"trades": 119,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 53769500,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 21045184,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 8,
+"ref_losers": 14,
+"ref_winners": 7,
+"ref_big_winners": 1
+},
+"rel_sis_k5": {
+"name": "rel_sis_k5",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_sis_k5_after": {
+"name": "rel_sis_k5_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_crowd_k1": {
+"name": "rel_crowd_k1",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_crowd_k1_after": {
+"name": "rel_crowd_k1_after",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_crowd_k2": {
+"name": "rel_crowd_k2",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_crowd_k2_after": {
+"name": "rel_crowd_k2_after",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_crowd_k3": {
+"name": "rel_crowd_k3",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_crowd_k3_after": {
+"name": "rel_crowd_k3_after",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_crowd_k5": {
+"name": "rel_crowd_k5",
+"all36": {
+"end_rs": 467420583,
+"trades": 253,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12623209,
+"trades": 129,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8772625,
+"trades": 232,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15905557,
+"trades": 253,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 6,
+"ref_losers": 3,
+"ref_winners": 1,
+"ref_big_winners": 0
+},
+"rel_crowd_k5_after": {
+"name": "rel_crowd_k5_after",
+"all36": {
+"end_rs": 499695434,
+"trades": 253,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3868977,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12623209,
+"trades": 129,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 9401650,
+"trades": 232,
+"lost": 108,
+"deepest_fall_pct": -63.3
+},
+"real_costs": {
+"end_rs": 15959574,
+"trades": 253,
+"lost": 123,
+"deepest_fall_pct": -50.7
+},
+"better": 19,
+"worse": 5,
+"ref_losers": 4,
+"ref_winners": 1,
+"ref_big_winners": 0
+},
+"rel_others_k1": {
+"name": "rel_others_k1",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_others_k1_after": {
+"name": "rel_others_k1_after",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_others_k2": {
+"name": "rel_others_k2",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_others_k2_after": {
+"name": "rel_others_k2_after",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_others_k3": {
+"name": "rel_others_k3",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_others_k3_after": {
+"name": "rel_others_k3_after",
+"all36": {
+"end_rs": 474292197,
+"trades": 254,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12813991,
+"trades": 130,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8892547,
+"trades": 233,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15917116,
+"trades": 254,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 5,
+"ref_losers": 3,
+"ref_winners": 0,
+"ref_big_winners": 0
+},
+"rel_others_k5": {
+"name": "rel_others_k5",
+"all36": {
+"end_rs": 467420583,
+"trades": 253,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3618318,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12623209,
+"trades": 129,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 8772625,
+"trades": 232,
+"lost": 108,
+"deepest_fall_pct": -63.4
+},
+"real_costs": {
+"end_rs": 15905557,
+"trades": 253,
+"lost": 123,
+"deepest_fall_pct": -51.2
+},
+"better": 17,
+"worse": 6,
+"ref_losers": 3,
+"ref_winners": 1,
+"ref_big_winners": 0
+},
+"rel_others_k5_after": {
+"name": "rel_others_k5_after",
+"all36": {
+"end_rs": 499695434,
+"trades": 253,
+"lost": 112,
+"deepest_fall_pct": -60.9
+},
+"live10": {
+"end_rs": 283326,
+"trades": 65,
+"lost": 31,
+"deepest_fall_pct": -60.1
+},
+"first18": {
+"end_rs": 3868977,
+"trades": 124,
+"lost": 59,
+"deepest_fall_pct": -59.2
+},
+"last18": {
+"end_rs": 12623209,
+"trades": 129,
+"lost": 53,
+"deepest_fall_pct": -60.9
+},
+"no_big_days": {
+"end_rs": 9401650,
+"trades": 232,
+"lost": 108,
+"deepest_fall_pct": -63.3
+},
+"real_costs": {
+"end_rs": 15959574,
+"trades": 253,
+"lost": 123,
+"deepest_fall_pct": -50.7
+},
+"better": 19,
+"worse": 5,
+"ref_losers": 4,
+"ref_winners": 1,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.5_n1": {
+"name": "rel_crowd_sh0.5_n1",
+"all36": {
+"end_rs": 1715809993,
+"trades": 242,
+"lost": 103,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 382675,
+"trades": 61,
+"lost": 29,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 6288999,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26529602,
+"trades": 122,
+"lost": 48,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 32250041,
+"trades": 221,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19538144,
+"trades": 242,
+"lost": 114,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 11,
+"ref_winners": 4,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.5_n1_after": {
+"name": "rel_crowd_sh0.5_n1_after",
+"all36": {
+"end_rs": 1820976253,
+"trades": 244,
+"lost": 103,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 395519,
+"trades": 62,
+"lost": 29,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 6288999,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 28147738,
+"trades": 124,
+"lost": 48,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 34217227,
+"trades": 223,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19638860,
+"trades": 244,
+"lost": 114,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 5,
+"ref_losers": 11,
+"ref_winners": 2,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.5_n3": {
+"name": "rel_crowd_sh0.5_n3",
+"all36": {
+"end_rs": 1715809993,
+"trades": 242,
+"lost": 103,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 382675,
+"trades": 61,
+"lost": 29,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 6288999,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26529602,
+"trades": 122,
+"lost": 48,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 32250041,
+"trades": 221,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19538144,
+"trades": 242,
+"lost": 114,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 11,
+"ref_winners": 4,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.5_n3_after": {
+"name": "rel_crowd_sh0.5_n3_after",
+"all36": {
+"end_rs": 1820976253,
+"trades": 244,
+"lost": 103,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 395519,
+"trades": 62,
+"lost": 29,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 6288999,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 28147738,
+"trades": 124,
+"lost": 48,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 34217227,
+"trades": 223,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19638860,
+"trades": 244,
+"lost": 114,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 5,
+"ref_losers": 11,
+"ref_winners": 2,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.5_n5": {
+"name": "rel_crowd_sh0.5_n5",
+"all36": {
+"end_rs": 1715809993,
+"trades": 242,
+"lost": 103,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 382675,
+"trades": 61,
+"lost": 29,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 6288999,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 26529602,
+"trades": 122,
+"lost": 48,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 32250041,
+"trades": 221,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19538144,
+"trades": 242,
+"lost": 114,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 11,
+"ref_winners": 4,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.5_n5_after": {
+"name": "rel_crowd_sh0.5_n5_after",
+"all36": {
+"end_rs": 1820976253,
+"trades": 244,
+"lost": 103,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 395519,
+"trades": 62,
+"lost": 29,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 6288999,
+"trades": 120,
+"lost": 55,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 28147738,
+"trades": 124,
+"lost": 48,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 34217227,
+"trades": 223,
+"lost": 99,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19638860,
+"trades": 244,
+"lost": 114,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 5,
+"ref_losers": 11,
+"ref_winners": 2,
+"ref_big_winners": 0
+},
+"rel_crowd_sh0.6_n1": {
+"name": "rel_crowd_sh0.6_n1",
+"all36": {
+"end_rs": 1321298647,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 27587941,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 24919142,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18710838,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 4,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.6_n1_after": {
+"name": "rel_crowd_sh0.6_n1_after",
+"all36": {
+"end_rs": 1402269415,
+"trades": 242,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 407869,
+"trades": 62,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 29268689,
+"trades": 124,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 26442716,
+"trades": 221,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18811554,
+"trades": 242,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 5,
+"ref_losers": 13,
+"ref_winners": 2,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.6_n3": {
+"name": "rel_crowd_sh0.6_n3",
+"all36": {
+"end_rs": 1321298647,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 27587941,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 24919142,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18710838,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 4,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.6_n3_after": {
+"name": "rel_crowd_sh0.6_n3_after",
+"all36": {
+"end_rs": 1402269415,
+"trades": 242,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 407869,
+"trades": 62,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 29268689,
+"trades": 124,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 26442716,
+"trades": 221,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18811554,
+"trades": 242,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 5,
+"ref_losers": 13,
+"ref_winners": 2,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.6_n5": {
+"name": "rel_crowd_sh0.6_n5",
+"all36": {
+"end_rs": 1321298647,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 27587941,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 24919142,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18710838,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 4,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.6_n5_after": {
+"name": "rel_crowd_sh0.6_n5_after",
+"all36": {
+"end_rs": 1402269415,
+"trades": 242,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 407869,
+"trades": 62,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 29268689,
+"trades": 124,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 26442716,
+"trades": 221,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18811554,
+"trades": 242,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 5,
+"ref_losers": 13,
+"ref_winners": 2,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.7_n1": {
+"name": "rel_crowd_sh0.7_n1",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.7_n1_after": {
+"name": "rel_crowd_sh0.7_n1_after",
+"all36": {
+"end_rs": 1321298647,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 27587941,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 24919142,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18710838,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 4,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.7_n3": {
+"name": "rel_crowd_sh0.7_n3",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.7_n3_after": {
+"name": "rel_crowd_sh0.7_n3_after",
+"all36": {
+"end_rs": 1321298647,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 27587941,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 24919142,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18710838,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 4,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.7_n5": {
+"name": "rel_crowd_sh0.7_n5",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.7_n5_after": {
+"name": "rel_crowd_sh0.7_n5_after",
+"all36": {
+"end_rs": 1321298647,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 27587941,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 24919142,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 18710838,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 4,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.8_n1": {
+"name": "rel_crowd_sh0.8_n1",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.8_n1_after": {
+"name": "rel_crowd_sh0.8_n1_after",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.8_n3": {
+"name": "rel_crowd_sh0.8_n3",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.8_n3_after": {
+"name": "rel_crowd_sh0.8_n3_after",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.8_n5": {
+"name": "rel_crowd_sh0.8_n5",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_crowd_sh0.8_n5_after": {
+"name": "rel_crowd_sh0.8_n5_after",
+"all36": {
+"end_rs": 1692167901,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 405123,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 35350631,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 31888416,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19436307,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 6,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.5_n1": {
+"name": "rel_fam_sh0.5_n1",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.5_n1_after": {
+"name": "rel_fam_sh0.5_n1_after",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.5_n3": {
+"name": "rel_fam_sh0.5_n3",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.5_n3_after": {
+"name": "rel_fam_sh0.5_n3_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.5_n5": {
+"name": "rel_fam_sh0.5_n5",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.5_n5_after": {
+"name": "rel_fam_sh0.5_n5_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.6_n1": {
+"name": "rel_fam_sh0.6_n1",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.6_n1_after": {
+"name": "rel_fam_sh0.6_n1_after",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.6_n3": {
+"name": "rel_fam_sh0.6_n3",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.6_n3_after": {
+"name": "rel_fam_sh0.6_n3_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.6_n5": {
+"name": "rel_fam_sh0.6_n5",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.6_n5_after": {
+"name": "rel_fam_sh0.6_n5_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.7_n1": {
+"name": "rel_fam_sh0.7_n1",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.7_n1_after": {
+"name": "rel_fam_sh0.7_n1_after",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.7_n3": {
+"name": "rel_fam_sh0.7_n3",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.7_n3_after": {
+"name": "rel_fam_sh0.7_n3_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.7_n5": {
+"name": "rel_fam_sh0.7_n5",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.7_n5_after": {
+"name": "rel_fam_sh0.7_n5_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.8_n1": {
+"name": "rel_fam_sh0.8_n1",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.8_n1_after": {
+"name": "rel_fam_sh0.8_n1_after",
+"all36": {
+"end_rs": 1556753005,
+"trades": 240,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 359347,
+"trades": 61,
+"lost": 28,
+"deepest_fall_pct": -60.9
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 32518441,
+"trades": 122,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 29334592,
+"trades": 219,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19210041,
+"trades": 240,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 5,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.8_n3": {
+"name": "rel_fam_sh0.8_n3",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.8_n3_after": {
+"name": "rel_fam_sh0.8_n3_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.8_n5": {
+"name": "rel_fam_sh0.8_n5",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+},
+"rel_fam_sh0.8_n5_after": {
+"name": "rel_fam_sh0.8_n5_after",
+"all36": {
+"end_rs": 1488434108,
+"trades": 239,
+"lost": 101,
+"deepest_fall_pct": -61.3
+},
+"live10": {
+"end_rs": 356601,
+"trades": 60,
+"lost": 28,
+"deepest_fall_pct": -61.0
+},
+"first18": {
+"end_rs": 4657603,
+"trades": 118,
+"lost": 54,
+"deepest_fall_pct": -53.1
+},
+"last18": {
+"end_rs": 31094188,
+"trades": 121,
+"lost": 47,
+"deepest_fall_pct": -61.3
+},
+"no_big_days": {
+"end_rs": 28049841,
+"trades": 218,
+"lost": 97,
+"deepest_fall_pct": -61.3
+},
+"real_costs": {
+"end_rs": 19120885,
+"trades": 239,
+"lost": 112,
+"deepest_fall_pct": -45.0
+},
+"better": 22,
+"worse": 7,
+"ref_losers": 13,
+"ref_winners": 6,
+"ref_big_winners": 1
+}
+}

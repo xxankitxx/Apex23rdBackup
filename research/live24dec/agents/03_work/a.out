@@ -1,0 +1,176 @@
+{"at":22457,"w0":22457,"day":22457,"build":22457,"evidenceSchema":22457,"gatewayBuild":22457,"worker":22457,"sequence":22457,"received":22457,"stream":22457,"recovery":22457,"gaps":22457,"ageRejected":22457,"reordered":22457,"seqResets":22457,"detailFailures":22457,"snapshotFailures":22457,"inputRejected":22457,"restoreFailures":22457,"recorder":22457,"contract":22457,"trade":22457,"reading":22457,"detail":22457,"votes":8222,"dials":22457,"other":22457,"activity":22457,"halted":22457,"skipped":22457,"guard":232,"prices":22457,"levels":22434,"order":1,"stages":10,"controller":4640,"peers":4640,"heldExit":4661,"entry":4661,"peak":4655,"exitPending":4,"supplemental":19513}
+gaps [["09:31:17","09:31:25","8.0"],["09:46:10","09:46:13","2.7"],["09:59:43","09:59:47","4.1"],["10:03:55","10:03:59","4.8"],["10:19:59","10:20:02","3.4"],["10:33:19","10:33:25","6.3"],["11:05:50","11:05:57","7.0"],["11:11:46","11:11:54","7.4"],["11:13:20","11:13:24","4.0"],["11:16:07","11:16:12","4.9"],["11:59:22","11:59:26","4.8"],["12:33:26","12:50:33","1026.8"],["14:09:00","14:09:03","2.8"],["15:23:23","15:23:27","4.2"]]
+0915-0925 {
+ "n": 600,
+ "halt": {
+  "feed stale: futures quote N s old": 21
+ },
+ "score": 264,
+ "fac": [
+  {},
+  {
+   "Waiting for matched Nm quotes. Any contributors shown use the previous close.": 61
+  },
+  {
+   "Building queue history": 11
+  },
+  {
+   "One chain only": 44
+  },
+  {
+   "Waiting for a confirmed price retest. N candidate levels are shown without a score. N/N pr": 6
+  },
+  {
+   "Need matched wings": 61,
+   "IV reference unavailable": 3
+  }
+ ],
+ "held": 0
+}
+0925-1100 {
+ "n": 5675,
+ "halt": {
+  "feed silent: no quote on any instrument for N s": 20
+ },
+ "score": 5330,
+ "fac": [
+  {
+   "Waiting for a fresh AVWAP price snapshot from the current connection.": 2
+  },
+  {
+   "Waiting for matched Nm quotes. Any contributors shown use the previous close.": 14
+  },
+  {
+   "Building queue history": 53,
+   "Depth unavailable": 1
+  },
+  {
+   "Chain unavailable": 4,
+   "One chain only": 398
+  },
+  {
+   "Waiting for a confirmed price retest. N candidate levels are shown without a score. N/N pr": 2
+  },
+  {
+   "Need matched wings": 249,
+   "IV reference unavailable": 7,
+   "No matched strike pair": 1
+  }
+ ],
+ "held": 2597
+}
+1100-1120 {
+ "n": 1175,
+ "halt": {},
+ "score": 1107,
+ "fac": [
+  {
+   "Waiting for a fresh AVWAP price snapshot from the current connection.": 2
+  },
+  {
+   "Waiting for matched Nm quotes. Any contributors shown use the previous close.": 1
+  },
+  {
+   "Building queue history": 38
+  },
+  {},
+  {
+   "Waiting for a confirmed price retest. N candidate levels are shown without a score. N/N pr": 2
+  },
+  {
+   "Need matched wings": 186,
+   "IV reference unavailable": 1
+  }
+ ],
+ "held": 234
+}
+1120-1233 {
+ "n": 4403,
+ "halt": {},
+ "score": 4285,
+ "fac": [
+  {
+   "Waiting for a fresh AVWAP price snapshot from the current connection.": 1
+  },
+  {},
+  {
+   "Building queue history": 13
+  },
+  {
+   "One chain only": 100
+  },
+  {
+   "Waiting for a confirmed price retest. N candidate levels are shown without a score. N/N pr": 1
+  },
+  {
+   "IV reference unavailable": 4,
+   "Need matched wings": 63
+  }
+ ],
+ "held": 1797
+}
+1250-1530 {
+ "n": 9559,
+ "halt": {
+  "feed has no futures quote": 22,
+  "(none)": 6493,
+  "feed silent: no quote on any instrument for N s": 28,
+  "feed not live": 115,
+  "feed stale: futures quote N s old": 21
+ },
+ "score": 0,
+ "fac": [
+  {
+   "No fresh option or futures AVWAP prices are available.": 2086,
+   "Waiting for a fresh AVWAP price snapshot from the current connection.": 1
+  },
+  {
+   "Waiting for matched Nm quotes. Any contributors shown use the previous close.": 250
+  },
+  {
+   "Building queue history": 2879
+  },
+  {
+   "One chain only": 97,
+   "Chain unavailable": 11
+  },
+  {
+   "Waiting for a confirmed price retest. N candidate levels are shown without a score. N/N pr": 1382,
+   "Fresh option and futures prices are unavailable.": 1374,
+   "Waiting for a confirmed price retest. N/N premiums are fresh. Futures are unavailable.": 124
+  },
+  {
+   "Need matched wings": 2880
+  }
+ ],
+ "held": 0
+}
+1530-1545 {
+ "n": 900,
+ "halt": {
+  "(none)": 614
+ },
+ "score": 0,
+ "fac": [
+  {
+   "No fresh option or futures AVWAP prices are available.": 191
+  },
+  {
+   "No positive-weight Nifty stocks with fresh cash quotes.": 278,
+   "Waiting for matched Nm quotes. Any contributors shown use the previous close.": 3
+  },
+  {
+   "Building queue history": 274
+  },
+  {},
+  {
+   "Fresh option and futures prices are unavailable.": 140,
+   "Waiting for a confirmed price retest. N candidate levels are shown without a score. N/N pr": 131,
+   "Waiting for a confirmed price retest. N/N premiums are fresh. Futures are unavailable.": 15
+  },
+  {
+   "Need matched wings": 286
+  }
+ ],
+ "held": 0
+}

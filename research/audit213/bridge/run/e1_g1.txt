@@ -1,0 +1,14 @@
+python C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe | base C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe | my pid 17160
+INIT wall 34.3 ms | process CPU 31.2 ms | thread CPU 31.2 ms
+mapping wnsm_6ae3f876 bytes 83886592 | worker Popen pid 5752
+FIRST HEARTBEAT after 78.24 s wall (the engine drops the comparison at 12 s)
+  [at first heartbeat] pid 5752 python.exe nice 16384 rss 77.7 MiB cpu 10.55 s exe C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+  [at first heartbeat] pid 18084 conhost.exe nice 16384 rss 7.7 MiB cpu 0.14 s exe C:\Windows\System32\conhost.exe
+files: ['shadow24_9487\\2026-12-28\\4d9f48f318ec45e39110115259be74f2\\comparison.html', 'shadow24_9487\\2026-12-28\\4d9f48f318ec45e39110115259be74f2\\comparison.json', 'shadow24_9487\\current.txt']
+CLOSE wall 0.39 s | raised None | worker returncode 0
+mapping released
+files: ['shadow24_9487\\2026-12-28\\4d9f48f318ec45e39110115259be74f2\\comparison.html', 'shadow24_9487\\2026-12-28\\4d9f48f318ec45e39110115259be74f2\\comparison.json', 'shadow24_9487\\current.txt']
+
+real	1m22.976s
+user	0m0.046s
+sys	0m0.156s

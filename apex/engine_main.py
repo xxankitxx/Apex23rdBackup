@@ -5,7 +5,7 @@ Every 100 ms of system time (wall clock live; virtual clock in sim/replay):
   sample the shared table -> buyers/sellers flow -> Greeks (4 Hz) -> pressure
   zones (on new chain) -> domino/basket + episode -> force detector ->
   advisors -> every variant's paper book (exits, then entries)
-Every 250 ms: publish the full state for the dashboard.
+Every 500 ms: publish the full state for the dashboard, plus immediate lead updates.
 At the close (or a date change): save books, write the trades CSV, record the
 day for learning, run the learning loop, start the new day with its decisions.
 """
@@ -21,11 +21,13 @@ import time
 import traceback
 from collections import deque
 from datetime import datetime
+from itertools import islice
+from operator import itemgetter
 
 import numpy as np
 
 from . import fsutil
-from . import audio, config, greeks
+from . import audio, config, greeks, host_perf
 from .engine import learning, paper
 from .engine.extras import BankLead, EpisodeLog, LagMeter, Straddle, event_today
 from .engine.straddle_watch import StraddleWatch
@@ -175,9 +177,596 @@ def fnum(x, nd=2):
     return round(x, nd) if math.isfinite(x) else None
 
 
+def _display_quantity(x):
+    """Equivalent to fnum(x, 0) for dashboard rows, including signed zero."""
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    if x.is_integer():
+        return x
+    return round(x, 0) if math.isfinite(x) else None
+
+
+def _preload_tradecard():
+    """Resolve optional display modules before the first live engine step."""
+    try:
+        from .engine import tradecard, winchance
+        from .engine.tradecard import leaders
+        # First publication, including a restored position. Leave probability files
+        # to the original first read and refresh schedule.
+        from .engine import summit_net, summit_odds, trade_conviction
+    except Exception:
+        # The guarded panel path can retry later. The account has no
+        # dependency on the optional card or any of its data files.
+        return False
+    return True
+
+
+def _preload_avwap_panels():
+    """Import display code at live startup. Keep data and model reads in their original feeds."""
+    try:
+        from .engine import revisit, revprob, moneymap, sidewatch, sidewatch_samples, track, agree
+        # Side watch needs the calendar and file reader even if the matching
+        # council strategy has not run yet. Only import code here.
+        from .engine.council import mem_brk
+    except Exception:
+        # Leave the guarded per-panel imports in place, including for a later retry.
+        return False
+    return True
+
+
+def _preload_trade_path():
+    """23 Dec: import what the first trade of the day needs before the market opens, not on the step that takes it.
+    Code only: every data and model file keeps its original first read. The guarded imports in place stay."""
+    try:
+        from .engine import conditions, premium_plan, feature_quality, reach, weather5, holdtwin
+    except Exception:
+        return False
+    return True
+
+
+def _settle_memory():
+    """23 Dec: once, when the start-up is over. A full garbage collection walks every object the engine holds (about
+    100,000 after the start), with everything stopped. What the start built stays all day, so after one collection
+    it is set aside and later collections walk only what came since. No reading or rule depends on it."""
+    gc.collect()
+    gc.freeze()
+
+
+def _publish_clock():
+    try:
+        return time.perf_counter_ns()
+    except Exception:
+        return None
+
+
+class _PublicationStats:
+    """Live calls only. Keep exact count and worst even if the percentile window fills."""
+    def __init__(self):
+        self.oversize = 0
+        self.ns = deque(maxlen=4096)  # normally ~120 calls/minute
+        self.n = 0
+        self.worst = None
+
+    def add(self, elapsed, now, cpu, updates, phases):
+        self.n += 1
+        self.ns.append(elapsed)
+        if self.worst is None or elapsed > self.worst[0]:
+            self.worst = elapsed, now, cpu, updates, phases
+
+    def merge(self, tick):
+        self.oversize += tick.oversize
+        self.n += tick.n
+        self.ns.extend(tick.ns)
+        if tick.worst and (self.worst is None or tick.worst[0] > self.worst[0]):
+            self.worst = tick.worst
+
+    def report(self):
+        if not self.n:
+            return dict(n=0, sampled=0, oversize=self.oversize, max_ms=None, p95_ms=None, p99_ms=None, worst=None)
+        xs = sorted(self.ns)
+        elapsed, now, cpu, updates, phases = self.worst
+        def ms(ns):
+            return round(ns / 1e6, 3) if ns is not None else None
+        names = ("rows_display", "state", "slow_parts", "write_state")
+        worst = dict(mkt=now.strftime("%H:%M:%S.%f")[:-3], ms=ms(elapsed),
+                     thread_cpu_ms=ms(cpu), feed_updates_during_publish=updates,
+                     phases_ms=dict(zip(names, map(ms, phases))))
+        # Match the tick percentile convention in _perf_minute.
+        return dict(n=self.n, sampled=len(xs), oversize=self.oversize, max_ms=ms(elapsed),
+                    p95_ms=ms(xs[int(len(xs)*.95)]), p99_ms=ms(xs[int(len(xs)*.99)]), worst=worst)
+
+
+class _PhaseCalls:
+    """One live minute. Keep the detached phase map only for each worst call."""
+    _saves = ("save books (trade)", "save books (shadow)", "save exit state")
+
+    def __init__(self):
+        self.samples = {k: [] for k in ("one_hz", "run_books", "run_books_with_save",
+                                        "run_books_without_save", "book_save")}
+        self.worst = {}
+
+    def _add(self, key, seconds, now, tick_ms, ph, cpu=None):
+        self.samples[key].append(seconds)
+        if key not in self.worst or seconds > self.worst[key][0]:
+            self.worst[key] = seconds, now, tick_ms, ph, cpu
+
+    def add(self, ph, now, tick_ms, one_cpu=None, books_cpu=None):
+        # step:one-hz closes on idle ticks too. Only active calls time edge snapshot.
+        if "edge snapshot" in ph and "step:one-hz" in ph:
+            self._add("one_hz", ph["step:one-hz"], now, tick_ms, ph, one_cpu)
+        if "step:books" in ph:
+            books = ph["step:books"]
+            self._add("run_books", books, now, tick_ms, ph, books_cpu)
+            for name in self._saves:  # mutually exclusive, synchronous part of async save only
+                if name in ph:
+                    self._add("book_save", ph[name], now, tick_ms, ph)
+                    self._add("run_books_with_save", books, now, tick_ms, ph, books_cpu)
+                    break
+            else:
+                self._add("run_books_without_save", books, now, tick_ms, ph, books_cpu)
+
+    def report(self):
+        result = {}
+        for key, samples in self.samples.items():
+            xs = sorted(samples)
+            n = len(xs)
+            if not n:
+                result[key] = dict(n=0, max_ms=None, p95_ms=None, p99_ms=None, worst=None)
+                continue
+            elapsed, now, tick_ms, ph, cpu = self.worst[key]
+            # Dict insertion order places details between their lap boundaries.
+            # e.g. exclude "quant view" if first timed during day startup. Book
+            # and publication timings can overlap, so never sum nested timers.
+            if key == "book_save":
+                details = self._saves
+            else:
+                start, end = (("step:greeks", "step:one-hz") if key == "one_hz"
+                              else ("step:pre-books", "step:books"))
+                names = list(ph)
+                details = names[names.index(start) + 1:names.index(end)] if start in ph else ()
+            top = max((name for name in details if name in ph), key=ph.get, default=None)
+            worst = dict(mkt=now.strftime("%H:%M:%S.%f")[:-3], tick_ms=round(tick_ms, 3),
+                         top_phase=top, top_ms=round(ph[top] * 1000, 3) if top else None)
+            if cpu is not None:
+                worst["thread_ms"] = round(cpu * 1000, 3)  # coarse on Windows, can exceed wall time
+            if top == "avwap" and "avwap:bars" in ph:
+                worst["parts_ms"] = {name: round(v * 1000, 3) for name, v in ph.items()
+                                     if name.startswith("avwap:")}
+            result[key] = dict(n=n, max_ms=round(elapsed * 1000, 3), worst=worst,
+                               p95_ms=round(xs[int(n * .95)] * 1000, 3),
+                               p99_ms=round(xs[int(n * .99)] * 1000, 3))
+        return result
+
+
+def _watch_series_part(rows, previous):
+    """Reuse unchanged five-cell chart rows, even after the window rolls."""
+    from .table import dumps_part
+
+    old = previous.get("cells", ()) if previous else ()
+    keep = 0
+    if old and rows and type(rows[0]) is list and len(rows[0]) == 5:
+        first = rows[0][0]
+        start = next((i for i, row in enumerate(old) if row[0] is first), len(old))
+        if len(old) - start <= len(rows):
+            # Check all cells directly against immutable row snapshots. Equality
+            # would hide edits such as 0.0 -> -0.0 or an int replaced by a float.
+            for row, (t, px, ce, pe, expected) in zip(rows, islice(old, start, None)):
+                if type(row) is not list or len(row) != 5:
+                    return dumps_part(rows), ()
+                a, b, c, d, e = row
+                if a is not t or b is not px or c is not ce or d is not pe or e is not expected:
+                    break
+            else:
+                keep = len(old) - start
+                if not start and keep == len(rows):
+                    return previous["series"], old
+
+    # Only exact numbers and null are immutable here. A subclass can even
+    # override type equality, so test the types by identity too.
+    added = rows[keep:] if keep else rows
+    for row in added:
+        if type(row) is not list or len(row) != 5:
+            return dumps_part(rows), ()
+        for x in row:
+            if type(x) is not float and type(x) is not int and x is not None:
+                return dumps_part(rows), ()
+    cells = tuple(map(tuple, added))
+    if not keep:
+        return dumps_part(rows), cells
+    text = previous["series"]
+    if start:
+        # With only numbers/null inside each row, "]," can only separate complete rows.
+        text = "[" + text.split("],", start)[-1]
+    if added:
+        text = text[:-1] + "," + dumps_part(added)[1:]
+    return text, old[start:] + cells
+
+
+_BOOK_STATS = paper.Book.stats
+
+
+def _variant_part(books, previous):
+    """Reuse the sorted JSON only if every row is unchanged in registry order.
+
+    Validate the same trade revisions as Book.stats every time. Hold the actual
+    totals tuple and native scalars so identities cannot be recycled or alias
+    opposite zero signs. Nonstandard books keep their own stats implementation.
+    """
+    from .table import dumps_part
+    old = previous.get("variant_rows", ()) if previous else ()
+    canonical = paper.Book.stats is _BOOK_STATS
+    same = len(old) == len(books)
+    entries = []
+    rows = []
+    for i, book in enumerate(books.values()):
+        if not canonical or type(book) is not paper.Book or "stats" in book.__dict__:
+            rows.append(book.stats())
+            entries.append(None)
+            same = False
+            continue
+        totals = book._stats_totals()
+        name, capital = book.name, book.capital
+        entry = old[i] if i < len(old) else None
+        if (entry is not None and entry[0] is totals and entry[1] is name and entry[2] is capital
+                and (book.pos is None or type(book.pos) is dict) and entry[3]["open"] is bool(book.pos)):
+            rows.append(entry[3])
+            entries.append(entry)
+            continue
+        same = False
+        row = book._stats_row(totals)
+        rows.append(row)
+        # Metaclasses can override type equality. Only cache native numbers.
+        if (type(name) is str and (type(capital) is float or type(capital) is int)
+                and (type(totals[3]) is float or type(totals[3]) is int)
+                and (type(totals[4]) is float or type(totals[4]) is int)):
+            entries.append((totals, name, capital, row))
+        else:
+            entries.append(None)
+    if same and old:
+        return previous["variants"], old
+    def _by_money(s):                                 # docs/186 A10: a row with no readable total sorts last
+        v = s.get("pnl_rs") if isinstance(s, dict) else None
+        return -v if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v else math.inf
+    rows.sort(key=_by_money)
+    return dumps_part(rows), entries
+
+
+def _money2(x):
+    return f"₹{x:+,.2f}" if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else "unknown"
+
+
+def account_entry_note(x):
+    """docs/184 (183 C-02): the account's own purchase beside the rule price in the ENTRY line. "" for a trade that
+    is not a true-fill account trade. Words only: nothing reads this back."""
+    b = paper.fill_basis(x)
+    if b is None:
+        return ""
+    paid = x.get("fill_entry")
+    px = f"{paid:.2f}" if isinstance(paid, (int, float)) and math.isfinite(paid) else "unknown"
+    return f" · account paid {px}" + (" estimated" if b["estimated"] else "") + f" ({b['text']})"
+
+
+def account_exit_note(x):
+    """docs/184 (183 C-02): the account's own result for the EXIT line, with the pricing method of EACH leg. The
+    line used to say "after charges at order-book prices" for every true-fill trade, also when a leg had fallen to
+    the top quote or to the rule's own price. A result that rests on such a leg is called estimated."""
+    b = paper.fill_basis(x)
+    if b is None:
+        return ""
+    return (f" · account after charges {_money2(x.get('net_rs'))}" + (" estimated" if b["estimated"] else "")
+            + f" ({b['text']})")
+
+
+def conductor_exit_text(x, capital):
+    """The account's EXIT line. The first figures are the RULE's (the source book's prices, before charges), exactly
+    as the line always had them; on a true-fill trade they are labelled so and the account's own result follows
+    (account_exit_note). The page reads the sign of that result for its cue and banner (app.js exitCue)."""
+    return (f"{x['rr']} {x['strike']:.0f} {x['lots']} lots · {x['entry']:.2f} → {x['exit']:.2f} "
+            f"= {x['pnl_pts']:+.2f} pts / ₹{x['pnl_rs']:+,.0f}"
+            + (" (rule price, before charges)" if x.get("true_fill") else "")
+            + f" · {x['reason']} · via {x.get('src')}"
+            + account_exit_note(x)
+            + f" · capital ₹{capital:,.0f}")
+
+
+def account_basis(book, true_day, active=True):
+    """docs/184 (183 C-02): what the account row's money rests on, for the four-account publisher.
+      basis          "gross_source_prices"  before the true-fill day (the source's prices, no charges)
+                     "net_order_book"       after charges, every leg so far through the visible order book
+                     "net_estimated"        after charges, but a leg (closed, or the open position's purchase) was
+                                            priced at the top quote or at the rule's own price
+                     "net_unverified"       missing or unreadable pricing evidence
+                     "inactive"             no active account
+      estimated      the same fact as a yes/no (None when unknown or inactive)
+      open_fill_in   the open position's purchase basis ("sweep" | "touch" | "ltp"), else None
+      acct           Book.stats()["acct"]: account wins, losses, net, the rule-price total and the cash bridge
+    Display only. A ledger that cannot be read gives acct None; it never stops the row."""
+    if not true_day:
+        return dict(basis="gross_source_prices", estimated=False if active else None, open_fill_in=None, acct=None)
+    if not active or book is None:
+        return dict(basis="inactive" if not active else "net_unverified", estimated=None, open_fill_in=None, acct=None)
+    try:
+        acct = book.stats().get("acct")
+    except Exception:                                  # noqa: BLE001  a damaged ledger is reported by its own row
+        return dict(basis="net_unverified", estimated=None, open_fill_in=None, acct=None)
+    pos = book.pos if isinstance(book.pos, dict) else None
+    open_in = pos.get("fill_in") if pos and pos.get("true_fill") else None
+    if ((acct and (acct.get("incomplete") or acct.get("legacy_n")))
+            or (not acct and getattr(book, "trades", None))
+            or (book.pos is not None and (open_in not in ("sweep", "touch", "ltp")
+                or not isinstance(pos.get("fill_entry"), (float, int)) or isinstance(pos.get("fill_entry"), bool)
+                or not math.isfinite(pos["fill_entry"]) or pos["fill_entry"] <= 0))
+            # docs/186 A6: an open true fill whose purchase charge is lost would book zero for it at the close
+            or (pos is not None and pos.get("true_fill") and not _finite_number(pos.get("buy_fee")))):
+        return dict(basis="net_unverified", estimated=None, open_fill_in=open_in, acct=acct)
+    weak = bool(acct and acct.get("estimated")) or open_in not in (None, "sweep")
+    return dict(basis="net_estimated" if weak else "net_order_book", estimated=weak, open_fill_in=open_in, acct=acct)
+
+
+def _finite_number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def exit_is_flat(x):
+    """docs/186 A8: a true-fill exit whose net is exactly 0 (or unreadable) is neither a win nor a loss, so the
+    speaker stays silent for it. Never true for any other trade. Display only."""
+    return bool(x.get("true_fill")) and (not _finite_number(x.get("net_rs")) or x["net_rs"] == 0)
+
+
+class _BasisWindow:
+    """FIFO samples plus a sorted index of immutable, finite float spreads.
+
+    Only the sample sequence goes to a warm checkpoint. Plain deques, mutable
+    rows and non-finite values retain the original full-window calculations.
+    """
+    def __init__(self, rows=(), maxlen=None):
+        self._rows = deque(rows, maxlen=maxlen)
+        self._reindex()
+
+    @property
+    def maxlen(self):
+        return self._rows.maxlen
+
+    @staticmethod
+    def _indexable(row):
+        return (type(row) is tuple and len(row) == 2 and type(row[1]) is float
+                and math.isfinite(row[1]))
+
+    def _reindex(self):
+        self.ordered = (sorted(map(_HIST_PRICE, self._rows))
+                        if all(map(self._indexable, self._rows)) else None)
+
+    def __iter__(self):
+        return iter(self._rows)
+
+    def __len__(self):
+        return len(self._rows)
+
+    def __getitem__(self, i):
+        return self._rows[i]
+
+    def __setitem__(self, i, row):
+        self._rows[i] = row
+        self._reindex()
+
+    def clear(self):
+        self._rows.clear()
+        self.ordered = []
+
+    def extend(self, rows):
+        try:
+            self._rows.extend(rows)
+        finally:
+            self._reindex()
+
+    def append(self, row):
+        if self._rows.maxlen is not None and len(self._rows) == self._rows.maxlen:
+            if not self._rows.maxlen:
+                return
+            self.popleft()
+        self._rows.append(row)
+        if self.ordered is not None:
+            if self._indexable(row):
+                # Newest among equal values, just like Python's stable sort.
+                bisect.insort_right(self.ordered, row[1])
+            else:
+                self.ordered = None
+
+    def popleft(self):
+        row = self._rows.popleft()
+        if not self._rows:
+            self.ordered = []
+        elif self.ordered is not None:
+            del self.ordered[bisect.bisect_left(self.ordered, row[1])]
+        return row
+
+
+def _expire_basis(rows, now_s):
+    # A gap can expire hundreds of samples at once. Rebuild the index once
+    # instead of deleting from the middle once per expired sample. Keep the
+    # same FIFO test even for out-of-order timestamps.
+    expired = 0
+    while rows and now_s - rows[0][0] > 1800:
+        rows.popleft()
+        expired += 1
+        if expired == 32 and isinstance(rows, _BasisWindow):
+            # Commit each removal as before, even if a later restored
+            # timestamp raises. Only defer maintenance of the sorted index.
+            fifo = rows._rows
+            try:
+                while fifo and now_s - fifo[0][0] > 1800:
+                    fifo.popleft()
+            finally:
+                rows._reindex()
+            return
+
+
+def _basis_reference(rows, *, upper):
+    """Spot guard uses the upper middle. Forward history averages the middle pair."""
+    mid = len(rows) // 2
+    ordered = rows.ordered if isinstance(rows, _BasisWindow) else None
+    if upper:
+        if ordered is None:
+            ordered = sorted(b for _, b in rows)
+        return ordered[mid]
+    if ordered is None:
+        return float(np.median([b for _, b in rows]))
+    # As in np.median, run NumPy's mean on the one or two central
+    # float64 values, retaining signed-zero, overflow and error handling.
+    return float(np.mean(ordered[(len(rows) - 1) // 2:mid + 1]))
+
+
+_HIST_TIME = itemgetter(0)
+_HIST_PRICE = itemgetter(1)
+
+
+class _MinuteWorker:
+    """One live panel's single waiting slot. Each panel already gates on busy.
+
+    Thread.start waits for a new OS thread to run. Paying that cost for every
+    panel during one engine step also lets earlier writers interrupt later
+    launches. Start once before entering the loop instead. The callback keeps
+    exactly the same data and busy/exception policy as the per-minute thread.
+    """
+    def __init__(self, name):
+        self._cv = threading.Condition()
+        self._pending = None
+        self._closed = False
+        self._thread = threading.Thread(target=self._run, name=name, daemon=True)
+        self._thread.start()
+
+    def submit(self, work):
+        with self._cv:
+            if self._closed or self._pending is not None or not self._thread.is_alive():
+                raise RuntimeError("minute worker unavailable")
+            self._pending = work
+            self._cv.notify()
+
+    def _run(self):
+        while True:
+            with self._cv:
+                while self._pending is None and not self._closed:
+                    self._cv.wait()
+                if self._pending is None:
+                    return
+                fn, self._pending = self._pending, None
+            try:
+                fn()
+            except Exception:
+                # Panel functions release busy in finally. A broken error
+                # logger must not disable later submissions to this worker.
+                try:
+                    log(traceback.format_exc())
+                except Exception:
+                    pass
+            finally:
+                del fn  # Release the day and captured rows even while idle.
+
+    def close(self):
+        with self._cv:
+            self._closed = True
+            self._cv.notify()
+
+    def join(self, timeout):
+        self._thread.join(timeout)
+        return not self._thread.is_alive()
+
+
+class _ShadowWriter:
+    """One live writer for the replaceable shadow display, separate from book saves.
+
+    Keep the two newest waiting snapshots if storage stalls. All I/O, including
+    recovery diagnostics, runs outside the condition. Idle workers retire.
+    """
+    IDLE_S = 7.5
+
+    def __init__(self, write):
+        self.write = write
+        self.condition = threading.Condition()
+        self.pending = deque(maxlen=2)
+        self.superseded = self._reported = 0
+        self.worker = None
+        self.closing = False
+
+    def submit(self, path, view):
+        with self.condition:
+            if self.closing:
+                raise RuntimeError("shadow writer closed")
+            if self.worker is None or not self.worker.is_alive():
+                worker = threading.Thread(target=self._drain, name="shadow-books", daemon=True)
+                worker.start()
+                self.worker = worker
+            if len(self.pending) == self.pending.maxlen:
+                self.superseded += 1
+            self.pending.append((path, view))
+            self.condition.notify()
+
+    @staticmethod
+    def _warn(message):
+        try:
+            log(message)
+        except Exception:
+            pass  # A broken console must not strand the next display update.
+
+    def _drain(self):
+        failed = False
+        while True:
+            with self.condition:
+                self.condition.wait_for(lambda: self.pending or self.closing, timeout=self.IDLE_S)
+                if not self.pending:
+                    self.worker = None
+                    return
+                path, view = self.pending.popleft()
+            try:
+                if self.write(path, view) is False:
+                    raise OSError("snapshot replacement refused")
+            except Exception as exc:
+                if not failed:
+                    self._warn(f"shadow display write: {type(exc).__name__}: {exc}")
+                failed = True
+                continue
+            finally:
+                del view
+            failed = False
+            with self.condition:
+                skipped = 0 if self.pending else self.superseded - self._reported
+                self._reported += skipped
+            if skipped:
+                self._warn(f"shadow display caught up: {skipped} waiting snapshots superseded")
+
+    def close(self, timeout=1.0):
+        with self.condition:
+            self.closing = True
+            worker = self.worker
+            self.condition.notify()
+        if worker is not None:
+            worker.join(timeout)
+            if worker.is_alive():
+                self._warn("shadow display write still pending at shutdown")
+
+
+def _strike_iv_mean(values):
+    """Arithmetic mean for one or two ordinary IVs, otherwise NumPy semantics."""
+    a = values[0]
+    if type(a) is float and 1e-100 < a < 1e100:
+        if len(values) == 1:
+            return a
+        if len(values) == 2:
+            b = values[1]
+            if type(b) is float and 1e-100 < b < 1e100:
+                return (a + b) / 2.0
+    return float(np.mean(values))
+
+
 class Engine:
     def __init__(self, table: Table, blob: StateBlob, mode: str):
         self.t, self.blob, self.mode = table, blob, mode
+        if mode == "live":
+            _preload_tradecard()
+            _preload_avwap_panels()
+            _preload_trade_path()
         if hasattr(gc, "set_threshold"):
             gc.set_threshold(3000, 15, 30)
         self._health_cache = None
@@ -199,7 +788,7 @@ class Engine:
         self.iv_hist = deque(maxlen=900)     # (t, atm_iv) at 1 Hz
         self.fut_hist = deque()               # D-114/D-115: (t, futures mid) at 1 Hz, 35 min
         self._spot_bad = ""                   # D-132: why the Nifty index print is not trusted right now ("" = trusted)
-        self._basis_hist = deque()            # D-132: (t, future - spot) over the last 30 valid minutes
+        self._basis_hist = _BasisWindow()            # D-132: (t, future - spot) over the last 30 valid minutes
         self._sp_chg = None                   # D-132: (t, spot value, future at that time) of the last change in spot
         self.impulse = ImpulseWindow(config.PB_WINDOW_S)   # D-134: 45-min spot window for the pullback book
         self._pb_view = {"ok": False}
@@ -262,6 +851,15 @@ class Engine:
     _lap_t = 0.0
     perf = None                         # the last finished minute, published with the state
 
+    _one_cpu = _books_cpu = None
+
+    @staticmethod
+    def _phase_clock(start=0.0):
+        try:
+            return time.thread_time() - start
+        except Exception:
+            return None  # A diagnostic cannot prevent the next book from running.
+
     def _ph_add(self, name, dt):
         ph = self._ph
         if ph is not None:
@@ -288,11 +886,21 @@ class Engine:
 
     def _fault(self, name):
         """Log the exception being handled, at most once a minute per name."""
+        # Only decision failures can invalidate an observed book. Report-only
+        # callbacks (e.g. "pred note" and "conductor alignment") are independent.
+        if getattr(self, "_shadow24", None) is not None and (
+                name in ("pred", "pred start", "gen2", "risk step", "conductor", "risk conductor")
+                or name.startswith(("council ", "entry ", "exit ", "conductor ",
+                                    "risk council ", "risk conductor ")) and name != "conductor alignment"):
+            self.__dict__.setdefault("_shadow24_faults", set()).add(name)
         now = time.monotonic()
         if config.SUMMIT_LIVE_PARALLEL and "conductor" in name.split():
             account = name.split()[-1]
-            if account in config.SUMMIT_LIVE_BOOKS:
+            if account in config.live_books(getattr(self, "day", None)):
                 self.__dict__.setdefault("_account_faults", {})[account] = self.now_s
+        if config.SUMMIT_LIVE_PARALLEL and name.startswith(("council ", "risk council ", "entry ", "exit ")):
+            # Only a failed source evaluation in this step invalidates its vote.
+            self.__dict__.setdefault("_peer_faults", {})[name.rsplit(" ", 1)[-1]] = self.now_s
         if now - self._err_t.get(name, -1e9) > 60:
             self._err_t[name] = now
             log(f"{name} faulted: " + traceback.format_exc().strip().splitlines()[-1])
@@ -357,8 +965,12 @@ class Engine:
         self._start_fail = None
 
     def _start_day(self, day):
+        self._shadow_cache_key = None  # A restored map can reuse a retired map id.
+        self._shadow_t = 0.0
+        self._slow = None  # A restart or rollover may land inside the one-second chart TTL.
         self.day = day
         self._account_faults = {}
+        self._peer_faults = {}
         self.summit_clock = self.summit_peers = None
         self.summit_entry = None
         if config.SUMMIT_ENTRY_ENABLED:
@@ -412,9 +1024,13 @@ class Engine:
             if config.SUMMIT_LIVE_PARALLEL:
                 summit_readiness.check_restored(day, loaded, (m["book"] for m in self.conductor.members))
         # 13 Nov: shadow Conductors (books with a shadow_policy), stepped right after the live one, never the champion
+        previous = getattr(getattr(self, "avwap", None), "close_journal", None)
+        if previous is not None:
+            self._safe("previous AVWAP journal", previous)
         self.avwap = None                                # 5 Dec: today's minute bars of the future (card, conductor_av)
         try:
             self.avwap = avwap_mod.Live(day)
+            self.avwap.keep_open = self.mode == "live"
         except Exception:
             log("AVWAP: could not start (the card line and conductor_av have no reading today)")
         self.summit_tape, self._summit_saved = None, 0.0  # 15 Dec: the future's mid a second, for the summit rules
@@ -423,6 +1039,8 @@ class Engine:
             self.summit_chain = summit_mod.ChainHist()
             self.summit_tape = summit_mod.Tape(day)
             if self.mode == "live":
+                self.summit_tape.prior = self._safe(
+                    "Summit prior ranges", lambda: tuple(summit_mod.prev_ranges(summit_mod.folder(), day)), ())
                 got = self.summit_tape.load(summit_mod.folder())
                 for _ in range(8):                       # 16 Dec (review): a file that is there but locked for a moment
                     if got or not getattr(self.summit_tape, "load_error", None):    # (a scanner) is read again, for up
@@ -451,15 +1069,17 @@ class Engine:
                 try:                                     # 15 Dec: one shadow that cannot be built never stops the day
                     self.shadow_conductors[n] = conductor_mod.comparison_conductor(day, list(books), n, b.p)
                 except Exception as e:
-                    if config.SUMMIT_LIVE_PARALLEL and n in config.SUMMIT_LIVE_BOOKS:
+                    if config.SUMMIT_LIVE_PARALLEL and n in config.live_books(day):
                         raise RuntimeError(f"Required Summit account {n} failed to start") from e
                     log(f"CONDUCTOR shadow {n}: could not start ({type(e).__name__}: {e}); it does not trade today")
         if config.SUMMIT_LIVE_PARALLEL:
             summit_readiness.check_accounts(champ, books, self.conductor, self.shadow_conductors)
             if self.summit_tape is None or self.summit_chain is None:
                 raise RuntimeError("Required Summit inputs failed to initialize")
-            names = list(config.SUMMIT_LIVE_BOOKS[1:])
-            log(f"LIVE PAPER champion={self.champion} conductor={config.SUMMIT_FEATURES} parallel={names}")
+            names = list(config.live_books(day)[1:])
+            # 23 Dec: from config.PAIR_FROM the live account is the pair (conductor.PairConductor), not a feature set
+            lead = "pair" if config.pair_on(day) else config.SUMMIT_FEATURES
+            log(f"LIVE PAPER champion={self.champion} conductor={lead} parallel={names}")
         if getattr(self.conductor, "summit_fault", None):
             log(f"CONDUCTOR SUMMIT COULD NOT START ({self.conductor.summit_fault}): the plain account "
                 "(the four books, the rules live until 15 Dec) is trading in its place today")
@@ -670,7 +1290,7 @@ class Engine:
                 self.fspot_hist = deque(st.get("fspot_hist") or [])
                 self.impulse_f = ImpulseWindow.load(st["impulse_f"], config.PB_WINDOW_S)
                 self._pb_view_f = self.impulse_f.view()
-                self._basis_f = deque(st.get("basis_f") or [])
+                self._basis_f = _BasisWindow(st.get("basis_f") or [])
                 self._basis_med = st.get("basis_med")
             self._day_hi, self._day_lo = st.get("day_hi"), st.get("day_lo")
             self._hist_cols = None
@@ -736,6 +1356,7 @@ class Engine:
     def step(self):
         self._lap_t = time.perf_counter()
         now_ns = self.t.now_ns()
+        self._shadow24_time = now_ns
         now_s = now_ns / 1e9
         self.now_s = now_s
         self.now_dt = datetime.fromtimestamp(now_s, config.IST)
@@ -773,6 +1394,7 @@ class Engine:
             self.compute_greeks(spot, fut)
         self._lap("greeks")
         if now_s - self.last_1hz >= 1.0:
+            one_start = self._phase_clock() if self.mode == "live" else None
             self.last_1hz = now_s
             self.iv_hist.append((now_s, self.atm_iv))
             if getattr(self, "weather", None) is not None:        # 7 Nov (stage 2): heavyweights and VIX, 1 Hz
@@ -783,18 +1405,18 @@ class Engine:
                 self._safe("avwap", lambda: self._avwap_feed(now_s, snap), None)
             if getattr(self, "gen3", None) is not None and in_session(self.now_dt):   # 10 Nov: 1 Hz, observer
                 self._safe("gen3", lambda: self._gen3_feed(now_s, snap), None)
-            if np.isfinite(spot) and in_session(self.now_dt) and self._spot_age(snap) <= config.SPOT_STALE_S:
-                if self.spot_hist and now_s - self.spot_hist[-1][0] > 60:
-                    self.spot_hist.clear()                        # D-124: a > 60-s hole restarts the range (no stitching)
-                self.spot_hist.append((now_s, float(spot)))       # D-116: in-session 1-Hz Nifty spot (D-124: fresh only)
-                self.impulse.add(now_s, float(spot))              # D-134: the 45-min impulse window (trusted spot only)
-                if self.day_state is not None:                    # D-141: the day state, from the same trusted spot
-                    self.day_state.add(now_s, float(spot), config.hm(self.now_dt))
-                if getattr(self, "weather", None) is not None:    # 7 Nov (stage 2): the same trusted spot
-                    self.weather.feed_spot(now_s, float(spot))
+            fixes = config.live_fixes(self.day)
+            pre_open = fixes and self._pre_open_px(float(spot))            # 24 Dec: before 09:15's own first price the feed still holds
+            if np.isfinite(spot) and in_session(self.now_dt) and not pre_open and self._spot_age(snap) <= config.SPOT_STALE_S:
+                if not (fixes and self._still_learning(now_s, float(spot), float(fut))):
+                    self._release_spot(now_s)                     # 24 Dec: the opening seconds held back, now proven good
+                    self._add_spot(now_s, float(spot))
                 self._pb_view = self.impulse.view(now_s)
                 while self.spot_hist and now_s - self.spot_hist[0][0] > config.SPOT_DC_S + 5:
                     self.spot_hist.popleft()
+            elif fixes and self._spot_bad and not pre_open and self.spot_id is not None and np.isfinite(spot) and np.isfinite(fut) and in_session(self.now_dt):
+                rn = int(snap["recv_ns"][self.spot_id])
+                self._hold_spot(now_s, float(spot), float(fut), now_s - rn / 1e9 if rn > 0 else 9e9)
             if np.isfinite(fut) and in_session(self.now_dt):   # D-114/D-115: 35 min of 1-Hz in-session futures (mid)
                 self.fut_hist.append((now_s, float(fut)))
                 while self.fut_hist and now_s - self.fut_hist[0][0] > 2100:
@@ -805,8 +1427,11 @@ class Engine:
             if getattr(self, "quant", None) is not None and in_session(self.now_dt):   # 5 Nov: display only
                 self._safe("quant view", lambda: self.quant.step(self, snap))
             self._hist_cols = None                               # T02: the 1-Hz histories changed
-            self.oi_hist.append((now_s, {it["id"]: float(snap["oi"][it["id"]])
+            oi = snap["oi"]
+            self.oi_hist.append((now_s, {it["id"]: float(oi[it["id"]])
                                          for it in self.items if it["kind"] in ("opt", "fut", "sfut")}))
+            if one_start is not None:
+                self._one_cpu = self._phase_clock(one_start)
         self._lap("one-hz")
         self.pressure.refresh(self.t, spot)
         self.update_gex(fut)
@@ -916,8 +1541,8 @@ class Engine:
             "blackout": self.guard.view(now_s), "fut_age": fut_age, "tainted_spikes": self.tainted_spikes,
             "regime": self.regime.view(),
             "avwap": getattr(self, "avwap", None),
-            "fut_r60": (float(self.m.change(self.m.ltp, 60)[fid]) if fid is not None
-                        and np.isfinite(self.m.change(self.m.ltp, 60)[fid]) else None),
+            "fut_r60": (float(r60) if fid is not None
+                        and np.isfinite(r60 := self.m.change(self.m.ltp, 60)[fid]) else None),
             "spot_hi": spot_rng[0], "spot_lo": spot_rng[1],   # D-116: previous SPOT_DC_S range
             "spot_age": spot_age,                             # D-124: seconds since the Nifty index last arrived
             "pb": self._pb_view,                              # D-134: 45-min impulse window (pullback book)
@@ -933,6 +1558,9 @@ class Engine:
             "step_gap": step_gap,                # 10 Nov: market seconds since the previous step (a stalled engine shows here)
         }
         st = getattr(self, "summit_tape", None)   # 15 Dec: the summit account's tape of the future, fed on every step
+        if self.mode == "live":
+            # Freeze one reading for the entire step, including every comparison.
+            ctx["summit_prior"] = getattr(st, "prior", ())
         if st is not None:
             ctx["summit_tape"] = st
             self._safe("summit tape", lambda: self._summit_feed(st, now_s, snap, fut_age))
@@ -992,7 +1620,10 @@ class Engine:
         self._fires_prev = ctx["fires"]["cur"]
         self._safe("maybe_arm", lambda: self.maybe_arm(ctx))
         self._lap("pre-books")
+        books_start = self._phase_clock() if self.mode == "live" else None
         self.run_books(ctx)
+        if books_start is not None:
+            self._books_cpu = self._phase_clock(books_start)
         self._trigger_stats = ctx.pop("_step_cache", {}).get("counts", (0, 0))
         self._lap("books")
         try:
@@ -1046,6 +1677,8 @@ class Engine:
                     changed = (sc.step(self.books[sn], self.books, ctx) is not None) or changed
                 except Exception:
                     self._fault(f"risk conductor {sn}")
+        if "_lead_push" in ctx:
+            self._publish_lead_cycle(ctx)
         if changed:
             paper.save_books_async(self.books, self.day)
         return changed
@@ -1134,8 +1767,14 @@ class Engine:
             pos = {(float(k), bool(c)): j for j, (k, c) in enumerate(zip(K, is_call))}
             ce_j = np.array([pos.get((float(k), True), -1) for k in strikes])
             pe_j = np.array([pos.get((float(k), False), -1) for k in strikes])
+            strike_array = np.asarray(strikes, float)
             plan["exps"].append({"exp": exp, "ids": ids, "K": K, "is_call": is_call, "strikes": strikes,
+                                 "strike_array": strike_array, "paired": (ce_j >= 0).all() and (pe_j >= 0).all(),
+                                 "finite_strikes": K.dtype.kind in "iu" or (K.dtype == float and np.isfinite(K).all()),
                                  "unique": unique, "ce_j": ce_j, "pe_j": pe_j, "ids_int": [int(i) for i in ids]})
+        if plan["exps"]:
+            plan["K"] = np.concatenate([ex["K"] for ex in plan["exps"]]).astype(float)
+            plan["is_call"] = np.concatenate([ex["is_call"] for ex in plan["exps"]])
         self._gplan = plan
         return plan
 
@@ -1147,33 +1786,39 @@ class Engine:
         snap = self.m.snap
         now_ns = self.t.now_ns()
         parts = []
-        for ex in self._greek_plan()["exps"]:
+        plan = self._greek_plan()
+        for ex in plan["exps"]:
             exp, ids, K, is_call, strikes = ex["exp"], ex["ids"], ex["K"], ex["is_call"], ex["strikes"]
             bid, ask, ltp = snap["bid"][ids], snap["ask"][ids], snap["ltp"][ids]
             mid = np.where((bid > 0) & (ask > 0) & (ask >= bid), (bid + ask) / 2, ltp)
             # D-102: a leg whose quote has not updated for IV_LEG_MAX_AGE_S is left out of the forward
             # and IV. On 19 Oct the frozen call legs pushed the parity forward +29 pts (up to +112,
             # inside the 150-pt sanity bound) and ATM IV +6 vol pts (up to +18) for 95 minutes.
-            rn = snap["recv_ns"][ids].astype(np.int64)
+            rn = snap["recv_ns"][ids].astype(np.int64, copy=False)
             fresh = (rn > 0) & ((now_ns - rn) / 1e9 <= config.IV_LEG_MAX_AGE_S)
             mid = np.where((mid > 0) & fresh, mid, np.nan)
-            if ex["unique"]:
+            if ex["unique"] and ex["paired"]:
+                ce, pe = mid[ex["ce_j"]], mid[ex["pe_j"]]
+            elif ex["unique"]:
                 ce = np.where(ex["ce_j"] >= 0, mid[ex["ce_j"]], np.nan)
                 pe = np.where(ex["pe_j"] >= 0, mid[ex["pe_j"]], np.nan)
             else:
                 ce = [np.nanmean(mid[(K == k) & is_call]) if ((K == k) & is_call).any() else np.nan for k in strikes]
                 pe = [np.nanmean(mid[(K == k) & ~is_call]) if ((K == k) & ~is_call).any() else np.nan for k in strikes]
-            F = greeks.synthetic_forward(strikes, ce, pe, ref)
+            F = greeks.synthetic_forward(ex["strike_array"], ce, pe, ref)
             T = greeks.years_to_expiry(exp, self.now_dt)
             parts.append((ex, mid, F, T))
         if not parts:
             return
         # one IV solve and one Greeks pass for both expiries (per-row F and T; elementwise, so identical)
-        mid_all = np.concatenate([p[1] for p in parts])
-        K_all = np.concatenate([p[0]["K"] for p in parts]).astype(float)
-        call_all = np.concatenate([p[0]["is_call"] for p in parts])
-        F_all = np.concatenate([np.full(len(p[1]), float(p[2])) for p in parts])
-        T_all = np.concatenate([np.full(len(p[1]), float(p[3])) for p in parts])
+        mid_all = parts[0][1] if len(parts) == 1 else np.concatenate([p[1] for p in parts])
+        K_all, call_all = plan["K"], plan["is_call"]
+        F_all, T_all = np.empty(len(mid_all)), np.empty(len(mid_all))
+        j0 = 0
+        for _, mid, F, T in parts:
+            F_all[j0:j0 + len(mid)] = F
+            T_all[j0:j0 + len(mid)] = T
+            j0 += len(mid)
         iv_all = greeks.implied_vol(mid_all, F_all, K_all, T_all, call_all)
         g = greeks.greeks(F_all, K_all, T_all, iv_all, call_all)
         ivl, dl, tl, vl, gl = (iv_all * 100).tolist(), g["delta"].tolist(), g["theta_min"].tolist(), g["vega"].tolist(), g["gamma"].tolist()
@@ -1194,13 +1839,19 @@ class Engine:
             if ex["exp"] == self.w0:
                 K, strikes = ex["K"], ex["strikes"]
                 iv = iv_all[j0:j0 + n]
-                atm = min(strikes, key=lambda k: abs(k - F))
+                # argmin keeps the first (lower) strike on a tie. Preserve the
+                # original scalar comparison for nonstandard registry values.
+                if ex["finite_strikes"]:
+                    atm = strikes[np.abs(ex["strike_array"] - F).argmin()]
+                else:
+                    atm = min(strikes, key=lambda k: abs(k - F))
                 sel = (K == atm)
                 v = iv[sel]
                 v = v[np.isfinite(v)]
                 self.atm_iv = float(v.mean()) if v.size else self.atm_iv
                 self.fwd = F
                 self._fwd_t = self.now_s
+                self._fwd_guess = bool(F == ref)    # 25 Dec: no option pair priced it, so this is the index (or future) itself
                 self.atm = atm
                 # O-1 observer: IV at F, linear in strike between the bracketing strikes (CE/PE mean)
                 cj, pj = (ex["ce_j"], ex["pe_j"]) if ex["unique"] else (None, None)
@@ -1220,8 +1871,13 @@ class Engine:
         if self.mode == "live":
             for name in ("rec_state", "rec_dropped", "rec_backlog", "packet_errors"):
                 out[name] = int(self.t.c(name))
+            out["on_battery"] = host_perf.on_battery()       # 24 Dec: percent left, None on mains
+        # Each named field of the structured snapshot creates a NumPy view.
+        # Fetch the print column on first use, and keep it only for this scan.
+        prints = None
         if self.spot_id is not None:
-            lt, rn = float(snap["ltt"][self.spot_id]), int(snap["recv_ns"][self.spot_id])
+            prints = snap["ltt"]
+            lt, rn = float(prints[self.spot_id]), int(snap["recv_ns"][self.spot_id])
             if lt > 1e9 and rn > 0:
                 out["lag_s"] = round(rn / 1e9 - lt, 1)
         if not in_session(self.now_dt):
@@ -1230,7 +1886,9 @@ class Engine:
         for it in self.opts:
             if it["expiry"] != self.w0 or it.get("rr") not in live:
                 continue
-            lt = float(snap["ltt"][it["id"]])
+            if prints is None:
+                prints = snap["ltt"]
+            lt = float(prints[it["id"]])
             c = live[it["rr"]]
             c[1] += 1
             if lt > 1e9 and now - lt < 60:
@@ -1238,7 +1896,9 @@ class Engine:
         out["ce_live"] = round(live["CE"][0] / live["CE"][1], 2) if live["CE"][1] else None
         out["pe_live"] = round(live["PE"][0] / live["PE"][1], 2) if live["PE"][1] else None
         for i, rr, k in self.heroes():
-            lt = float(snap["ltt"][i])
+            if prints is None:
+                prints = snap["ltt"]
+            lt = float(prints[i])
             if lt > 1e9 and now - lt > config.HERO_FROZEN_S:
                 out["frozen"].append(f"{int(k)} {rr} {int((now - lt) // 60)} min")
         return out
@@ -1294,6 +1954,14 @@ class Engine:
                          float(snap["ttq"][fid]), bq, aq, hw[0], hw[1], hw[2], ok=not self._gap_on,
                          q_age=q_age, depth_lvl=lvl, hw_age=hw_age)
 
+    def _panel_warning(self, flag, panel, error):
+        if not getattr(self, flag, False):
+            setattr(self, flag, True)
+            try:
+                log(f"{panel} panel: {error!r} (the panel has no reading; trading is not affected)")
+            except Exception:
+                pass  # A closed console must not disable another panel.
+
     def _avwap_feed(self, now_s, snap):
         """5 Dec: one second of the future's mid price and its cumulative volume into today's one-minute bars
         (apex/engine/avwap.py): the five-day AVWAP line on the trade card and the shadow account conductor_av."""
@@ -1302,7 +1970,13 @@ class Engine:
             return
         b, a = float(snap["bid"][fid]), float(snap["ask"][fid])
         px = (b + a) / 2.0 if (b > 0 and a > 0 and a >= b) else float(snap["ltp"][fid])
+        probe = self._ph is not None and self.mode == "live"
+        if probe:
+            start = time.perf_counter()
         self.avwap.update(now_s, px, float(snap["ttq"][fid]))
+        if probe:
+            mark = time.perf_counter()
+            self._ph_add("avwap:bars", mark - start)
         ip = getattr(self, "indpanel", None)
         if ip is not None:                               # 6 Dec: the same second into the indicator panel's bars
             ip.second(now_s, px, float(snap["ttq"][fid]), float(snap["bqty"][fid]), float(snap["aqty"][fid]))
@@ -1312,42 +1986,111 @@ class Engine:
                 L = council._DAYS.get((self.day, self.w0))      # the council's shared day, if a council book runs
             fa = float(snap["avg"][fid])
             ip.tick(now_s, L, fa if fa > 0 else None)
+            if probe:
+                panels = time.perf_counter()
+                self._ph_add("avwap:indicator", panels - mark)
+            # Hand off the three minute jobs together, before leaving this
+            # call. Otherwise a newly woken writer can monopolise the GIL
+            # during a following file lookup (e.g. the shadow record).
+            batch = [] if getattr(self, "_minute_workers", None) is not None else None
+            self._minute_batch = batch
             try:
-                self._revisit_feed(now_s, L, ip.live)
-            except Exception as e:                       # a display reading must never stop the engine's second
-                if not getattr(self, "_rv_warned", False):
-                    self._rv_warned = True
-                    log(f"premium-held-up panel: {e!r} (the panel has no reading; trading is not affected)")
+                try:
+                    self._revisit_feed(now_s, L, ip.live)
+                except Exception as e:                       # a display reading must never stop the engine's second
+                    self._panel_warning("_rv_warned", "premium-held-up", e)
+                try:
+                    self._moneymap_feed(now_s, L, ip.live)
+                except Exception as e:                       # a display reading must never stop the engine's second
+                    self._panel_warning("_mm_warned", "money-map", e)
+                try:
+                    self._sidewatch_feed(now_s, L, ip.live)
+                except Exception as e:                       # a display reading must never stop the engine's second
+                    self._panel_warning("_sw_warned", "side-watch", e)
+                try:
+                    self._tradecard_feed(now_s, ip.live)
+                except Exception as e:                       # a display reading must never stop the engine's second
+                    self._panel_warning("_tc_warned", "trade card", e)
+                if ip.live and now_s - getattr(self, "_shadow_t", 0.0) >= self.SHADOW_EVERY_S:
+                    self._shadow_t = now_s
+                    self._shadow_write()
+                if ip.live and now_s - getattr(self, "_agree_t", 0.0) >= self.AGREE_EVERY_S:
+                    self._agree_t = now_s
+                    self._safe("agree view", lambda: self._agree_write(now_s))
+            finally:
+                self._minute_batch = None
+                for job in batch or ():
+                    try:
+                        self._safe("display handoff " + job[0], lambda: self._send_minute(*job))
+                    except Exception:
+                        pass  # Even a broken fault logger must not skip the next job.
+            if probe:
+                self._ph_add("avwap:panels", time.perf_counter() - panels)
+
+    def _start_minute_workers(self):
+        if self.mode != "live" or getattr(self, "_minute_workers", None):
+            return
+        self._minute_workers = {}
+        for name in ("premium-hold", "money-map", "side-watch"):
             try:
-                self._moneymap_feed(now_s, L, ip.live)
-            except Exception as e:                       # a display reading must never stop the engine's second
-                if not getattr(self, "_mm_warned", False):
-                    self._mm_warned = True
-                    log(f"money-map panel: {e!r} (the panel has no reading; trading is not affected)")
-            try:
-                self._sidewatch_feed(now_s, L, ip.live)
-            except Exception as e:                       # a display reading must never stop the engine's second
-                if not getattr(self, "_sw_warned", False):
-                    self._sw_warned = True
-                    log(f"side-watch panel: {e!r} (the panel has no reading; trading is not affected)")
-            try:
-                self._tradecard_feed(now_s, ip.live)
-            except Exception as e:                       # a display reading must never stop the engine's second
-                if not getattr(self, "_tc_warned", False):
-                    self._tc_warned = True
-                    log(f"trade card panel: {e!r} (the panel has no reading; trading is not affected)")
-            if ip.live and now_s - getattr(self, "_shadow_t", 0.0) >= self.SHADOW_EVERY_S:
-                self._shadow_t = now_s
-                self._shadow_write()
-            if ip.live and now_s - getattr(self, "_agree_t", 0.0) >= self.AGREE_EVERY_S:
-                self._agree_t = now_s
-                self._safe("agree view", lambda: self._agree_write(now_s))
+                self._minute_workers[name] = _MinuteWorker(name)
+            except Exception:
+                # Retry on demand and retain the replacement for shutdown.
+                try:
+                    log(f"Could not start {name} at startup. Will retry on demand.")
+                except Exception:
+                    pass
+
+    def _stop_minute_workers(self, timeout=1.0):
+        workers = getattr(self, "_minute_workers", None) or {}
+        self._minute_workers = None  # Refuse new jobs until an explicit restart.
+        for worker in workers.values():
+            worker.close()
+        # A second stop can wait for a previously blocked file to drain.
+        pending = getattr(self, "_minute_draining", []) + list(workers.items())
+        end = time.monotonic() + timeout
+        self._minute_draining = [(name, worker) for name, worker in pending
+                                 if not worker.join(max(0., end - time.monotonic()))]
+        return [name for name, worker in self._minute_draining]
+
+    def _send_minute(self, name, work, prefix, minute):
+        # Only the engine sets a panel busy. No queuing beyond its existing
+        # admission check. Failed startup or handoff must allow the next tick
+        # to retry the same minute. All data preparation precedes this claim.
+        batch = getattr(self, "_minute_batch", None)
+        if batch is not None:
+            batch.append((name, work, prefix, minute))
+            return
+        key, busy = prefix + "_m", prefix + "_busy"
+        previous = getattr(self, key)
+        setattr(self, key, minute)
+        setattr(self, busy, True)
+        if self.mode != "live":
+            work()
+            return
+        try:
+            if not hasattr(self, "_minute_workers"):  # Direct calls outside run().
+                threading.Thread(target=work, name=name, daemon=True).start()
+                return
+            workers = self._minute_workers
+            if workers is None:
+                raise RuntimeError("minute workers stopped")
+            worker = workers.get(name)
+            if worker is None or not worker._thread.is_alive():
+                worker = workers[name] = _MinuteWorker(name)
+            worker.submit(work)
+        except Exception:
+            setattr(self, busy, False)
+            setattr(self, key, previous)
+            raise
 
     def _revisit_feed(self, now_s, L, write):
         """7 Dec (owner: the 25750 CE that cost more on the index's return to 25741 and then ran): once a minute, every
         option near the money against what it cost the last time the index stood here (apex/engine/revisit.py). The
         dashboard's top panel reads apex/static/live/premium_hold.json (premium_hold_<port>.json off the live port)."""
-        if L is None or not self.w0:
+        # The worker publishes alerts before releasing busy. Drain them only
+        # after that handoff, so a new list cannot arrive between read and clear.
+        if L is None or not self.w0 or getattr(self, "_rv_busy", False):
             return
         rv = getattr(self, "revisit", None)
         if rv is None or rv.day != self.day or rv.expiry != self.w0:
@@ -1368,10 +2111,8 @@ class Engine:
             audio.play("premium")
         self._rv_lines = []
         m = int(now_s - L.t_open) // 60 - 1                   # the minute that has just closed
-        if m <= self._rv_m or m < 0 or getattr(self, "_rv_busy", False):
+        if m <= self._rv_m or m < 0:
             return
-        self._rv_m = m
-        self._rv_busy = True
         path = self._rv_path
 
         def work():                                           # off the engine's thread: about 30 ms of pricing a minute
@@ -1384,16 +2125,13 @@ class Engine:
                     for e in rv.events[before:]]
                 if write:
                     from .engine import indpanel as ipm
-                    ipm.write_json(path, ipm._clean(rv.view(m)))
+                    ipm.write_panel(path, rv.view(m))
                 self._rv_lines = getattr(self, "_rv_lines", []) + out
             except Exception as e:
                 rv.err = repr(e)
             finally:
                 self._rv_busy = False
-        if self.mode == "live":
-            threading.Thread(target=work, name="premium-hold", daemon=True).start()
-        else:
-            work()                                            # a replay stays in step with its own clock
+        self._send_minute("premium-hold", work, "_rv", m)
 
     def _moneymap_feed(self, now_s, L, write):
         """13 Dec (owner: "Yes, build it", report 131): once a minute, the rupees of open interest standing at each
@@ -1401,7 +2139,8 @@ class Engine:
         checks the minute and copies the quotes of one second; the arithmetic and the two small files are a thread's.
         Display only: apex/static/live/money_map.json (money_map_<port>.json off the live port). The average-cost book
         is kept through the expiry week in data/learning/money_map.json, written only by a live engine."""
-        if L is None or not self.w0:
+        # A prior session can still be saving this expiry's average-cost book.
+        if L is None or not self.w0 or getattr(self, "_mm_busy", False):
             return
         from .engine import moneymap as mmm, indpanel as ipm
         mm = getattr(self, "moneymap", None)
@@ -1411,7 +2150,7 @@ class Engine:
             self._mm_m = -1
             self._mm_path = os.path.join(ipm.LIVE_DIR, ipm.live_name("money_map"))
         m = int(now_s - L.t_open) // 60 - 1                   # the minute that has just closed
-        if m <= self._mm_m or m < 0 or getattr(self, "_mm_busy", False):
+        if m <= self._mm_m or m < 0:
             return
         chain = self.pressure.oi
         if not chain or self.pressure.expiry != self.w0:      # no chain yet, or the chain of another expiry
@@ -1419,9 +2158,7 @@ class Engine:
         F = float(L.fwd[L.i]) if L.i >= 0 else float("nan")
         if not F == F:
             return
-        self._mm_m = m
-        self._mm_busy = True
-        quotes, oi_feed = mmm.quotes_of(L), mmm.oi_of(L)
+        quotes, oi_feed = mmm.snapshot_of(L)
         age = self.pressure.chain_age
         path, keep = self._mm_path, write and self.mode == "live"
 
@@ -1429,26 +2166,24 @@ class Engine:
             try:
                 v = mm.minute(m, F, chain, quotes, float(age) if age is not None else None, oi_feed)
                 if write:
-                    ipm.write_json(path, ipm._clean(v))
+                    ipm.write_panel(path, v)
                 if keep:
-                    ipm.write_json(mmm.book_path(config.LEARN_DIR), ipm._clean(mm.saved()))
+                    ipm.write_panel(mmm.book_path(config.LEARN_DIR), mm.saved())
             except Exception as e:
                 if getattr(mm, "err", None) is None:
                     log(f"money-map panel: {e!r} (the map on the screen is not being renewed)")
                 mm.err = repr(e)
             finally:
                 self._mm_busy = False
-        if self.mode == "live":
-            threading.Thread(target=work, name="money-map", daemon=True).start()
-        else:
-            work()                                            # a replay stays in step with its own clock
+        self._send_minute("money-map", work, "_mm", m)
 
     def _sidewatch_feed(self, now_s, L, write):
         """16 Dec (owner: "displayed somewhere in my UI so that I have an idea to stay away from certain kinds of
         trades"): once a minute, the in-the-money put and call against the AVWAP anchored at the previous session's
         first candle (apex/engine/sidewatch.py). Display only: apex/static/live/side_watch.json; no book reads it.
         The engine's thread only checks the minute; the arithmetic (about a millisecond) and the file are a thread's."""
-        if L is None or not self.w0 or not write:
+        # The prior worker and startup status share the same temporary path.
+        if L is None or not self.w0 or not write or getattr(self, "_sw_busy", False):
             return
         sw = getattr(self, "sidewatch", None)
         if sw is None or sw.day != self.day or sw.expiry != self.w0:
@@ -1470,29 +2205,81 @@ class Engine:
                 ipm.write_json(self._sw_path, {"day": self.day, "expiry": self.w0, "asof": sw.asof, "ok": False, "made": time.time(),
                                                "why": sw.why or "waiting for the first minute of the session"})
         m = int(now_s - L.t_open) // 60 - 1                   # the minute that has just closed
-        if m <= self._sw_m or m < 0 or L.i < 0 or getattr(self, "_sw_busy", False):
+        if m <= self._sw_m or m < 0 or L.i < 0:
             return
-        self._sw_m = m
-        self._sw_busy = True
         i, path = int(L.i), self._sw_path
 
         def work():
             try:
                 from .engine import indpanel as ipm
                 v = dict(sw.minute(L, i), made=time.time())
-                ipm.write_json(path, ipm._clean(v))
+                ipm.write_panel(path, v)
             except Exception as e:
                 if sw.err is None:
                     log(f"side-watch panel: {e!r} (the reading on the screen is not being renewed)")
                 sw.err = repr(e)
             finally:
                 self._sw_busy = False
-        if self.mode == "live":
-            threading.Thread(target=work, name="side-watch", daemon=True).start()
-        else:
-            work()                                            # a replay stays in step with its own clock
+        self._send_minute("side-watch", work, "_sw", m)
 
     TRADECARD_EVERY_S = 5.0
+
+    def _send_tradecard(self, write, held):
+        """Use the same short-lived writer for a held card and its flat replacement.
+
+        Both use the same temporary path. The engine can hand off one transition
+        while a write is blocked. Never hold the handoff lock over a file call.
+        """
+        def emit(job):
+            try:
+                return job()
+            except Exception as e:
+                try:
+                    error = repr(e)
+                except Exception:
+                    error = type(e).__name__
+                if getattr(self, "_tc_err", None) != error:
+                    self._tc_err = error
+                    try:
+                        log(f"trade card panel: {error} (the card on the screen is not being renewed)")
+                    except Exception:
+                        pass  # a closed log pipe must not strand the pending card
+                return False
+
+        if self.mode != "live":
+            if held:
+                self._tc_held = True
+                emit(write)
+            elif write():
+                self._tc_held = False
+            return
+        lock = getattr(self, "_tc_lock", None)
+        if lock is None:  # only the engine submits work
+            lock = self._tc_lock = threading.Lock()
+        with lock:
+            self._tc_held = held
+            if getattr(self, "_tc_busy", False):
+                self._tc_next = write
+                return
+            self._tc_busy = True
+            self._tc_next = None
+
+        def drain():
+            job = write
+            while job is not None:
+                ok = emit(job)
+                with lock:
+                    job, self._tc_next = self._tc_next, None
+                    if job is None:
+                        if not ok:
+                            self._tc_held = None  # retry either failed state on the next eligible 1 Hz feed
+                        self._tc_busy = False
+        try:
+            self._tc_writer = threading.Thread(target=drain, name="trade-card", daemon=True)
+            self._tc_writer.start()
+        except Exception:
+            self._tc_busy, self._tc_held, self._tc_writer = False, None, None
+            raise
 
     def _tradecard_feed(self, now_s, write):
         """13 Dec (owner: "ask those 5 agents to beautifully design the live trade panel", report 131 section 15): the
@@ -1512,11 +2299,13 @@ class Engine:
             self._tc_m = view.get("m")
         champ = self.books.get(getattr(self, "champion", ""), None)
         p = getattr(champ, "pos", None) if champ is not None else None
+        if getattr(self, "_tc_next", None) is not None:
+            return  # a transition already waits behind the active write
         if not p:
             if getattr(self, "_tc_held", None) is not False:          # once, when the trade ends (or at the start)
                 from .engine import tradecard as tcm, indpanel as ipm          # tried again each second until it lands
-                if ipm.write_json(os.path.join(ipm.LIVE_DIR, ipm.live_name("trade_card")), dict(tcm.FLAT)):
-                    self._tc_held = False
+                path = os.path.join(ipm.LIVE_DIR, ipm.live_name("trade_card"))
+                Engine._send_tradecard(self, lambda: ipm.write_json(path, dict(tcm.FLAT)), False)
             return
         # 13 Dec (owner: "the win chance is not being displayed immediately when a live trade is taken"): a trade this
         # feed has not written a card for is written on the step it is first seen, whatever the 5-second clock says.
@@ -1524,7 +2313,7 @@ class Engine:
         # with the previous trade's card still on the screen.
         tkey = f"{p.get('key')}|{p.get('t_in')}"
         new = tkey != getattr(self, "_tc_key", None) or not getattr(self, "_tc_held", False)
-        if getattr(self, "_tc_busy", False) or (not new and now_s - getattr(self, "_tc_t", 0.0) < self.TRADECARD_EVERY_S):
+        if not new and (getattr(self, "_tc_busy", False) or now_s - getattr(self, "_tc_t", 0.0) < self.TRADECARD_EVERY_S):
             return
         from .engine import tradecard as tcm, indpanel as ipm, winchance
         tk = getattr(self, "_tc_tracker", None)
@@ -1546,11 +2335,11 @@ class Engine:
                     and 0 <= quote["age"] <= 5 and not (ctx.get("blackout") or {}).get("on") else None)
         held_s = max(0.0, now_s - p["t_in"])                      # never negative: a negative age gave no number at all
         trade = {"side": p.get("rr"), "strike": p.get("strike"), "entry": p.get("entry"), "book": src,
-                 "key": tkey, "time_in": p.get("time_in"), "name": p.get("key")}
+                 "key": tkey, "t_in": p.get("t_in"), "time_in": p.get("time_in"), "name": p.get("key")}
         t_open = (self.now_dt.replace(hour=9, minute=15, second=0, microsecond=0)).timestamp() - (self.now_dt.timestamp() - now_s)
         entry_m = int((p["t_in"] - t_open) // 60) - 1
         path = os.path.join(ipm.LIVE_DIR, ipm.live_name("trade_card"))
-        self._tc_t, self._tc_held, self._tc_busy, self._tc_key = now_s, True, True, tkey
+        self._tc_t, self._tc_key = now_s, tkey
         try:                                              # 13 Dec (owner: "the standing of that day's 3 top leader
             from .engine.tradecard import leaders as tcl  # books wrt the trade taken"): read on the engine's thread,
             if getattr(self, "_tc_lead_day", None) != self.day:          # the books' trade lists are live objects
@@ -1560,19 +2349,11 @@ class Engine:
             lead, self._tc_err = None, repr(e)
 
         def work():
-            try:
-                ch = net_chance or (winchance.chance(winchance.load(), src, gain, held_s) if gain is not None else None)
-                ipm.write_json(path, ipm._clean(tcm.build(view, tk, trade, ch, gain, held_s, entry_m, leaders=lead)))
-            except Exception as e:
-                if getattr(self, "_tc_err", None) != repr(e):
-                    log(f"trade card panel: {e!r} (the card on the screen is not being renewed)")
-                self._tc_err = repr(e)
-            finally:
-                self._tc_busy = False
-        if self.mode == "live":
-            threading.Thread(target=work, name="trade-card", daemon=True).start()
-        else:
-            work()
+            ch = net_chance or (winchance.chance(winchance.load(), src, gain, held_s) if gain is not None else None)
+            card = tcm.build(view, tk, trade, ch, gain, held_s, entry_m, leaders=lead)
+            card["made"] = now_s
+            return ipm.write_json(path, ipm._clean(card))
+        Engine._send_tradecard(self, work, True)
 
     SHADOW_EVERY_S = 5.0
     AGREE_EVERY_S = 2.0
@@ -1589,6 +2370,7 @@ class Engine:
         v = lv.step(self.books, self.champion, now_s, self.now_dt.strftime("%H:%M:%S"))
         if v is None:
             return
+        v["made"] = now_s
         path = os.path.join(ipm.LIVE_DIR, ipm.live_name("agree"))
         threading.Thread(target=lambda: ipm.write_json(path, ipm._clean(v)), name="agree", daemon=True).start()
 
@@ -1598,13 +2380,23 @@ class Engine:
         earlier live days. Built here (a few ms every 5 s), encoded and written by a thread, read by the dashboard
         from apex/static/live/shadow_books.json (shadow_books_<port>.json on any port but the default)."""
         from .engine import indpanel as ipm, track, learning as learning_mod
-        if getattr(self, "_shadow_cache", None) is None:
+        # Reset on a new session, account change or replacement book map.
+        # The map itself can be large and must not be pinned by this cache.
+        cache_key = (self.day, self.champion, id(self.books))
+        if getattr(self, "_shadow_cache_key", None) != cache_key:
             self._shadow_cache = {}
+            self._shadow_cache_key = cache_key
         v = ipm.shadow_view(self.books, self.champion, track.load(), accounts=learning_mod.SHADOW_ACCOUNTS, cache=self._shadow_cache)
         v["t"] = self.now_dt.strftime("%H:%M:%S")
         v["day"] = self.day
         path = os.path.join(ipm.LIVE_DIR, ipm.live_name("shadow_books"))
-        threading.Thread(target=lambda: ipm.write_json(path, ipm._clean(v)), name="shadow-books", daemon=True).start()
+        if self.mode != "live":
+            threading.Thread(target=lambda: ipm.write_shadow(path, v), name="shadow-books", daemon=True).start()
+            return
+        writer = getattr(self, "_shadow_writer", None)
+        if writer is None:
+            writer = self._shadow_writer = _ShadowWriter(ipm.write_shadow)
+        writer.submit(path, v)
 
     def _gen3_feed(self, now_s, snap):
         """10 Nov (docs/38 section 7): one second of the Nifty future's quote and, per heavyweight, its cash price and
@@ -1697,7 +2489,7 @@ class Engine:
         for nm, b in self.books.items():            # act on a forecast, then every other book (docs/42 review, 11 Nov)
             # Held-contract samples train p05_adaptive, a voter in Summit's fixed crowd.
             # An auxiliary account must never change the reference forecasts or votes.
-            if nm in config.SUMMIT_AUXILIARY:
+            if nm in config.SUMMIT_AUXILIARY or nm in config.PAIR_SHADOWS:     # 23 Dec review: nor the pair's shadows
                 continue
             if config.SUMMIT_LIVE_PARALLEL and nm == "conductor" and "trial_summit" in getattr(self, "shadow_conductors", {}) and "trial_summit" in self.books:
                 # The same reference holding supplies the adaptive voter as in the paired replay.
@@ -1890,9 +2682,8 @@ class Engine:
                 bh = self._basis_hist
                 if sec != getattr(self, "_basis_sec", None):          # once a second: age the window, refresh the reference
                     self._basis_sec = sec
-                    while bh and now_s - bh[0][0] > 1800:
-                        bh.popleft()
-                    self._basis_ref = (sorted(b for _, b in bh)[len(bh) // 2] if len(bh) >= 60 else config.SPOT_BASIS_REF)
+                    _expire_basis(bh, now_s)
+                    self._basis_ref = (_basis_reference(bh, upper=True) if len(bh) >= 60 else config.SPOT_BASIS_REF)
                     # 3 Dec: the fixed starting spread (20) deadlocked the guard. The new month's future sat ~100 pts over
                     # the index, so every print was "80 off", no valid second was ever stored, and the index stayed
                     # untrusted 09:15:55-15:20 (16 index books blind all session). Until 60 valid seconds are held, the
@@ -1929,6 +2720,61 @@ class Engine:
             self.ev("DATA", "NIFTY index trusted again")
         self._spot_bad = bad
 
+    # -- 24 Dec: the opening minute. Until 60 good seconds are held the guard does not know the day's spread to the
+    # future, and with a new month's future (~100 pts over the index, not 20) it refuses good prices. They were lost
+    # for good, so the 09:15 range started late. Now they wait here and go in, in order, once the spread is learned.
+    def _add_spot(self, t, px):
+        """One trusted index second into every history that is built from it."""
+        if self.spot_hist and t - self.spot_hist[-1][0] > 60:
+            self.spot_hist.clear()                        # D-124: a > 60-s hole restarts the range (no stitching)
+        self.spot_hist.append((t, px))                    # D-116: in-session 1-Hz Nifty spot (D-124: fresh only)
+        self.impulse.add(t, px)                           # D-134: the 45-min impulse window (trusted spot only)
+        if self.day_state is not None:                    # D-141: the day state, from the same trusted spot
+            self.day_state.add(t, px, config.hm(datetime.fromtimestamp(t, config.IST)))
+        if getattr(self, "weather", None) is not None:    # 7 Nov (stage 2): the same trusted spot
+            self.weather.feed_spot(t, px)
+
+    def _pre_open_px(self, px):
+        """True while the index still shows the last price from before the open: on 25 Nov and 18 Dec it went into the
+        opening range as the day's first price. Ends with the first different price, or a minute into the session."""
+        if not in_session(self.now_dt):
+            self._pre_px = px if px == px else getattr(self, "_pre_px", None)
+            return False
+        if getattr(self, "_pre_px", None) is None or px != px:
+            return False
+        s = (config.hm(self.now_dt) - config.mins(config.MARKET_OPEN)) * 60 + self.now_dt.second
+        if px == self._pre_px and 0 <= s < 60:
+            return True
+        self._pre_px = None
+        return False
+
+    def _hold_spot(self, t, px, fut, age):
+        """Keep a refused second, only while the spread is still being learned and only when the print itself is fresh."""
+        if len(self._basis_hist) < 60 and age <= config.SPOT_STALE_S and "usual spread" in (self._spot_bad or ""):
+            held = self.__dict__.setdefault("_spot_held", deque(maxlen=int(config.SPOT_BASIS_SEED_S)))
+            held.append((t, px, fut - px))
+
+    def _still_learning(self, t, px, fut):
+        """A trusted second between refused ones, before the day's spread is known, waits behind them: added now, it would
+        put the held ones out of order and they would be lost. At most SPOT_BASIS_SEED_S."""
+        held = getattr(self, "_spot_held", None)
+        if not held or len(self._basis_hist) >= 60 or self._basis_ref != config.SPOT_BASIS_REF \
+                or t - held[0][0] >= config.SPOT_BASIS_SEED_S - 1 or fut != fut:
+            return False
+        held.append((t, px, fut - px))
+        return True
+
+    def _release_spot(self, t):
+        """Add the held seconds whose spread fits the one now learned; a wild print does not fit and is dropped."""
+        held = getattr(self, "_spot_held", None)
+        if not held:
+            return
+        ref, last = self._basis_ref, self.spot_hist[-1][0] if self.spot_hist else None
+        for t0, px, basis in held:
+            if t - t0 <= config.SPOT_BASIS_SEED_S and (last is None or t0 > last) and abs(basis - ref) <= config.SPOT_BASIS_MAX:
+                self._add_spot(t0, px)
+        held.clear()
+
     def _spot_age(self, snap):
         """D-124: seconds since the Nifty index row was last written by the feed (None without a spot row).
         D-132: 9e9 while the print itself is not trusted (see _spot_guard)."""
@@ -1941,42 +2787,56 @@ class Engine:
 
     _hist_cols = None
 
-    def _hist(self):
-        """T02: (spot_t, spot_px, fut_t, fut_px) as lists, rebuilt only when the 1-Hz histories change
-        (once a second); the window scans below become bisections on the sorted time lists."""
-        sh, fh = self.spot_hist, self.fut_hist
-        key = (len(sh), sh[0][0] if sh else None, sh[-1][0] if sh else None,
-               len(fh), fh[0][0] if fh else None, fh[-1][0] if fh else None)
-        c = self._hist_cols
-        if c is None or c[0] != key:
-            c = self._hist_cols = (key, [t for t, _ in sh], [px for _, px in sh], [t for t, _ in fh], [px for _, px in fh])
-        return c[1:]
+    def _range_bounds(self, slot, history, start, stop):
+        """Range over [start, stop) in a 1-Hz history of immutable (time, price) pairs.
+        The engine clears these entries after each 1-Hz update and restore. Recheck
+        both indices on every step because a boundary can move between samples.
+        """
+        cache = self._hist_cols
+        if cache is None:
+            cache = self._hist_cols = {}
+        entry = cache.get(slot)
+        window = (len(history), history[0], history[-1], start, stop)
+        if entry and entry[0] is history and entry[1] == window:
+            return entry[2]
+        prices = list(map(_HIST_PRICE, islice(history, start, stop)))
+        bounds = max(prices), min(prices)
+        cache[slot] = (history, window, bounds)
+        return bounds
 
     # ── 29 Oct midday: the put-call-parity forward as a second "spot" (shadow books with spot_src="fwd") ──
     def _reset_fwd(self):
         self.fspot_hist = deque()                 # (t, spot-unit forward) at 1 Hz, in session
         self.impulse_f = ImpulseWindow(config.PB_WINDOW_S)
         self._pb_view_f = {"ok": False}
-        self._basis_f = deque()                   # (t, forward - spot) while spot is trusted, 30 min
+        self._basis_f = _BasisWindow()                   # (t, forward - spot) while spot is trusted, 30 min
         self._basis_med = None
+        self._fwd_wait = []                              # 24 Dec: the first seconds, until the gap to the index is known
 
     def _fwd_fresh(self, now_s):
         F = getattr(self, "fwd", None)
         return (F is not None and np.isfinite(F) and self._fwd_t is not None and now_s - self._fwd_t <= 2.0)
 
     def _feed_fwd(self, now_s, spot, snap):
-        if not in_session(self.now_dt) or not self._fwd_fresh(now_s):
-            return
+        if not in_session(self.now_dt) or not self._fwd_fresh(now_s) or getattr(self, "_fwd_guess", False):
+            return                                       # 24 Dec: the index handed back as "forward" is not one
         F = float(self.fwd)
         sa = self._spot_age(snap)
         if np.isfinite(spot) and not self._spot_bad and sa is not None and sa <= config.SPOT_STALE_S:
             self._basis_f.append((now_s, F - float(spot)))
-            while self._basis_f and now_s - self._basis_f[0][0] > 1800:
-                self._basis_f.popleft()
+            _expire_basis(self._basis_f, now_s)
             if len(self._basis_f) >= 30:
-                self._basis_med = float(np.median([b for _, b in self._basis_f]))
+                self._basis_med = _basis_reference(self._basis_f, upper=False)
         if self._basis_med is None:
+            self._fwd_wait.append((now_s, F))
+            del self._fwd_wait[:-300]
             return
+        if self._fwd_wait:                               # 24 Dec: they were lost, and the first move started from the wrong place
+            wait, self._fwd_wait = self._fwd_wait, []
+            for t, f in wait:
+                if now_s - t <= 300 and (not self.fspot_hist or t > self.fspot_hist[-1][0]):
+                    self.fspot_hist.append((t, f - self._basis_med))
+                    self.impulse_f.add(t, f - self._basis_med)
         fa = F - self._basis_med
         h = self.fspot_hist
         if h and now_s - h[-1][0] > 60:
@@ -1994,7 +2854,8 @@ class Engine:
         h = self.fspot_hist
         hi = lo = None
         if h and h[-1][0] - h[0][0] >= config.SPOT_DC_S - 5:
-            xs = [px for t, px in h if now_s - config.SPOT_DC_S <= t < now_s - 0.5]
+            lower, upper = now_s - config.SPOT_DC_S, now_s - 0.5
+            xs = [px for t, px in h if lower <= t < upper]
             if len(xs) >= 0.8 * config.SPOT_DC_S:
                 hi, lo = max(xs), min(xs)
         return {"spot": float(self.fwd) - self._basis_med, "spot_hi": hi, "spot_lo": lo,
@@ -2007,22 +2868,22 @@ class Engine:
         if not h or h[-1][0] - h[0][0] < config.SPOT_DC_S - 5:
             return None, None
         now_s = self.now_s
-        st, sp, _, _ = self._hist()
-        xs = sp[bisect.bisect_left(st, now_s - config.SPOT_DC_S):bisect.bisect_left(st, now_s - 0.5)]
+        start = bisect.bisect_left(h, now_s - config.SPOT_DC_S, key=_HIST_TIME)
+        stop = bisect.bisect_left(h, now_s - 0.5, key=_HIST_TIME)
         # D-124 (review): the window must be COVERED, not just spanned — after an index stall or a restart hole a
         # handful of samples spread over 12 min is not a 12-minute range
-        if len(xs) < 0.8 * config.SPOT_DC_S:
+        if stop - start < 0.8 * config.SPOT_DC_S:
             return None, None
-        return (max(xs), min(xs))
+        return self._range_bounds("spot", h, start, stop)
 
     def _fut_back(self, now_s, secs, fut):
         """Futures move over the last `secs` seconds from the 1-Hz history, or None while short."""
         if not self.fut_hist or not np.isfinite(fut):
             return None
         t0 = now_s - secs
-        _, _, ft, fp = self._hist()
-        j = bisect.bisect_left(ft, t0)                     # first sample with t >= t0
-        old = fp[j] if j < len(fp) else None
+        h = self.fut_hist
+        j = bisect.bisect_left(h, t0, key=_HIST_TIME)      # first sample with t >= t0
+        old = h[j][1] if j < len(h) else None
         if old is None or now_s - self.fut_hist[0][0] < secs * 0.9:
             return None
         return float(fut) - old
@@ -2030,9 +2891,12 @@ class Engine:
     def _fut_range(self, now_s, secs, full=False):
         if full and (not self.fut_hist or now_s - self.fut_hist[0][0] < secs * 0.9):
             return None
-        _, _, ft, fp = self._hist()
-        xs = fp[bisect.bisect_left(ft, now_s - secs):]
-        return (max(xs) - min(xs)) if len(xs) >= 10 else None
+        h = self.fut_hist
+        start = bisect.bisect_left(h, now_s - secs, key=_HIST_TIME)
+        if len(h) - start < 10:
+            return None
+        hi, lo = self._range_bounds("fut_full" if full else "fut", h, start, len(h))
+        return hi - lo
 
     def _fut_mid(self, snap, fut):
         """D-109 (owner, 19 Oct 13:14): the Nifty-future bid/ask midpoint, used by every exit instead of
@@ -2058,14 +2922,15 @@ class Engine:
         (T02: the per-row values are gathered once as Python floats; the session-open epoch and the
         clock are computed once per call instead of once per row. Same dicts, same values.)"""
         now_ns = self.t.now_ns()
+        self._shadow24_quote_time = now_ns
         opts = self.opts
         if not opts:
             return []
         plan = getattr(self, "_oplan", None)
-        if plan is None or plan[0] is not opts:
-            plan = (opts, np.array([it["id"] for it in opts]))
-            self._oplan = plan
-        ids = plan[1]
+        order = [it["id"] for it in opts]
+        if plan is None or plan[0] != order:
+            plan = self._oplan = (order, np.array(order), {})
+        _, ids, quotes = plan
         ltp_l = snap["ltp"][ids].tolist()
         rn_l = snap["recv_ns"][ids].tolist()
         ltt_l = snap["ltt"][ids].tolist()
@@ -2074,46 +2939,34 @@ class Engine:
         open_epoch = self._session_open_epoch()
         greek = self.greek
         isf, rnd = math.isfinite, round
-        cache = getattr(self, "_ocache", None)
-        if cache is None or cache[0] is not opts:
-            cache = self._ocache = (opts, {})
-        rows = cache[1]
+        empty = {}
         out = []
-        for j, it in enumerate(opts):
+        for it, rn, ltp, ltt, b, a in zip(opts, rn_l, ltp_l, ltt_l, bid_l, ask_l, strict=True):
             i = it["id"]
-            g = greek.get(i, {})
-            rn = rn_l[j]
-            b, a = bid_l[j], ask_l[j]
-            ltp = ltp_l[j]
-            ltt = ltt_l[j]
+            g = greek.get(i, empty)
             age = (now_ns - rn) / 1e9 if rn else 9e9
-            # A new receipt can leave prices unchanged. Always refresh age.
-            # Keep actual Greek values and the session boundary in the cache
-            # key so object id reuse or a day roll cannot return a stale row.
-            delta, iv = g.get("delta"), g.get("iv")
-            gamma, theta = g.get("gamma"), g.get("theta_min")
-            ck = (ltp, ltt, b, a, delta, iv, gamma, theta, open_epoch)
-            c = rows.get(i)
-            if c is not None and c[0] == ck:
-                d = c[1].copy()                      # the row is unchanged: only its age moves
-                d["age"] = age if c[2] else 9e9
-                out.append(d)
-                continue
             ltt = ltt if (isf(ltt) and ltt > 0) else None
-            today = not (ltt is not None and ltt < open_epoch)
-            if not today:
-                # D-102: no trade on this contract today — its last price is a previous session's.
-                # It cannot be bought or sold at that price, so every freshness gate treats it as stale.
+            if ltt is not None and ltt < open_epoch:
+                # D-102: a previous session's last trade cannot be used as a fresh price.
                 age = 9e9
+            # Only cache the rounded numbers. Rebuild each row from the current
+            # metadata, Greeks, print and receipt, even when both quotes stand.
+            c = quotes.get(i)
+            if c and b == c[0] and a == c[1] and b and a:
+                bid, ask = c[2], c[3]
+            else:
+                # Use Python rounding, including when a signed zero changes sign.
+                bid = rnd(b, 2) if isf(b) else None
+                ask = rnd(a, 2) if isf(a) else None
+                quotes[i] = (b, a, bid, ask)
             d = {"id": i, "key": it["key"], "strike": it["strike"], "rr": it.get("rr"),
                  "week": it.get("week", 0), "expiry": it["expiry"],
                  "ltp": ltp if ltp > 0 else None,
-                 "bid": rnd(b, 2) if isf(b) else None, "ask": rnd(a, 2) if isf(a) else None,
-                 "delta": delta, "iv": iv,
-                 "gamma": gamma, "theta_min": theta,   # 27 Oct: buyer-edge gate (paper.py)
+                 "bid": bid, "ask": ask,
+                 "delta": g.get("delta"), "iv": g.get("iv"),
+                 "gamma": g.get("gamma"), "theta_min": g.get("theta_min"),
                  "age": age, "ltt": ltt}
-            rows[i] = (ck, d, today)
-            out.append(d.copy())
+            out.append(d)
         return out
 
     # ── coherence across the ten hero contracts ────────────────────────────
@@ -2134,9 +2987,16 @@ class Engine:
         if not hs:
             return 0.0, 0.0
         chg5 = self.m.change(self.m.ltp, 5)              # T02: once per step, not once per hero and side
-        up = [self.flow.run_score(i, 1 if rr == "CE" else -1, self.m, chg5) for i, rr, _ in hs]
-        dn = [self.flow.run_score(i, -1 if rr == "CE" else 1, self.m, chg5) for i, rr, _ in hs]
-        return (float(np.mean([x >= 0.3 for x in up])), float(np.mean([x >= 0.3 for x in dn])))
+        # Boolean means are exact small integer counts divided by the same
+        # denominator. Keep every score and its order, avoid two NumPy reductions.
+        up = dn = 0
+        for i, rr, _ in hs:
+            if self.flow.run_score(i, 1 if rr == "CE" else -1, self.m, chg5) >= 0.3:
+                up += 1
+        for i, rr, _ in hs:
+            if self.flow.run_score(i, -1 if rr == "CE" else 1, self.m, chg5) >= 0.3:
+                dn += 1
+        return up / len(hs), dn / len(hs)
 
     # ── advisors: would-have verdicts (D-033) ──────────────────────────────
     def advise(self, ctx, d):
@@ -2246,7 +3106,7 @@ class Engine:
                     v = (self.greek.get(it["id"]) or {}).get("iv")
                     if v:
                         iv_k.setdefault(float(it["strike"]), []).append(v / 100.0)
-                iv_k = {k: float(np.mean(v)) for k, v in iv_k.items()}
+                iv_k = {k: _strike_iv_mean(v) for k, v in iv_k.items()}
             self.gex.update(self.pressure.version, self.pressure.oi, self.pressure.expiry,
                             self.now_dt, F, iv_k, atm_iv)
         except Exception:
@@ -2326,7 +3186,7 @@ class Engine:
 
     def _is_priority_book(self, name):
         return (name in (self.champion, "RAW", conductor_mod.BOOK, "conductor_rg")
-                or (config.SUMMIT_LIVE_PARALLEL and name in config.SUMMIT_LIVE_BOOKS))
+                or (config.SUMMIT_LIVE_PARALLEL and name in config.live_books(self.day)))
 
     # ── books ──────────────────────────────────────────────────────────────
     def run_books(self, ctx):
@@ -2338,14 +3198,15 @@ class Engine:
         ctx["_step_cache"] = {"counts": [0, 0]}
         fctx = None
         pc, ph = time.perf_counter, self._ph
+        previous_book = None  # A pause before the first iteration belongs to no book.
         tb = pc()
         for name, b in self.books.items():
             if ph is not None:                         # 10 Nov: each book's own time (the previous book ends here)
                 tn = pc()
-                if tn - tb > 0.002:                    # only what matters: a book over 2 ms this step
-                    ph["book:" + self._pb_name] = ph.get("book:" + self._pb_name, 0.0) + (tn - tb)
+                if tn - tb > 0.002 and previous_book is not None:
+                    ph["book:" + previous_book] = ph.get("book:" + previous_book, 0.0) + tn - tb
                 tb = tn
-                self._pb_name = name
+                previous_book = name
             if b.p.get("conductor"):                   # 8 Nov: the Conductor runs after every pool book (below)
                 continue
             bctx = ctx
@@ -2396,8 +3257,10 @@ class Engine:
                 self._fault(f"entry {name}")
             if self.missed is not None:              # 7 Nov: observer only (docs/29)
                 self._safe("missed paper", lambda: self.missed.step_paper(self, name, b, bctx))
-        if ph is not None and pc() - tb > 0.002:
-            ph["book:" + self._pb_name] = ph.get("book:" + self._pb_name, 0.0) + (pc() - tb)
+        if ph is not None and previous_book is not None:
+            elapsed = pc() - tb
+            if elapsed > 0.002:
+                ph["book:" + previous_book] = ph.get("book:" + previous_book, 0.0) + elapsed
         if self.conductor is not None:
             tc = pc()
             pending_pressure = self._live_pressure_state()
@@ -2455,6 +3318,8 @@ class Engine:
         self._safe("decision tape", lambda: self._tape_decision(ctx))
         if getattr(self, "commentary", None) is not None:
             self._safe("commentary", lambda: self.commentary.update(ctx, self))   # observer: never a decision
+        if "_lead_push" in ctx:
+            self._publish_lead_cycle(ctx)
 
     def _conductor_step(self, ctx):
         """8 Nov: the Conductor's account after every pool book has run this step. True if its books changed."""
@@ -2471,18 +3336,25 @@ class Engine:
         if kind == "entry":
             self.ev("ENTRY" if champ else "COND-ENTRY",
                     f"BUY {x['lots']} lots NIFTY {x['strike']:.0f} {x['rr']} ({x['expiry']}) @ {x['entry']:.2f} · "
-                    f"{x.get('why')} · via {x.get('src')}" + (f" [{x['rule']}]" if x.get("rule") else ""))
+                    f"{x.get('why')} · via {x.get('src')}" + (f" [{x['rule']}]" if x.get("rule") else "")
+                    + account_entry_note(x))           # docs/184: "@" above is the rule price; this is what it paid
             if champ:                                  # 6 Dec: event first, then the sound and the push
                 audio.play("entry")
-                self._safe("publish entry", self.publish)
+                ctx["_lead_push"] = "entry"
         elif kind == "exit":
-            self.ev("EXIT" if champ else "COND-EXIT",
-                    f"{x['rr']} {x['strike']:.0f} {x['lots']} lots · {x['entry']:.2f} → {x['exit']:.2f} "
-                    f"= {x['pnl_pts']:+.2f} pts / ₹{x['pnl_rs']:+,.0f} · {x['reason']} · via {x.get('src')} · capital ₹{cb.capital:,.0f}")
+            # docs/184 (183 C-02): the rule's figures, then the account's own result with how each leg was priced
+            self.ev("EXIT" if champ else "COND-EXIT", conductor_exit_text(x, cb.capital))
             if champ:
-                audio.play("win" if x["pnl_pts"] > 0 else "loss")
-                self._safe("publish exit", self.publish)
+                if not exit_is_flat(x):                # docs/186 A8: no "loss" sound for a net of exactly 0
+                    audio.play("win" if (x["net_rs"] if x.get("true_fill") else x["pnl_pts"]) > 0 else "loss")
+                ctx["_lead_push"] = "exit"
         return True                                    # an owner set / released must survive a restart too
+
+    def _publish_lead_cycle(self, ctx):
+        """Audio stays immediate. Push one coherent view after all accounts and observers."""
+        kind = ctx.pop("_lead_push", None)
+        if kind and self._safe("publish " + kind, lambda: self.publish() or True, False):
+            self.last_publish = time.monotonic()
 
     def _summit_feed(self, st, now_s, snap, fut_age):
         """one price into the summit tape: the FUTURE's own bid/ask midpoint (its last price when the quote is
@@ -2503,6 +3375,10 @@ class Engine:
                 def save_snapshot():
                     if cp.k >= 0 and not cp.save(where):
                         log("SUMMIT history checkpoint failed, retry at next checkpoint")
+                    # Only the old tape object changes if the day rolls while saving.
+                    # Reuse the checkpoint's successful read instead of a signal-time read.
+                    if not getattr(st, "prior", None) and getattr(cp, "saved_prior", None):
+                        st.prior = cp.saved_prior
                 self._summit_saver = threading.Thread(target=save_snapshot, name="apex-summit-save", daemon=True)
                 self._summit_saver.start()
 
@@ -2512,37 +3388,87 @@ class Engine:
             return None
         cb = self.books.get(conductor_mod.BOOK)
         alignment = None
-        if cb and cb.pos and self.champion == conductor_mod.BOOK:
-            alignment = self._safe("conductor alignment", lambda: alignment_mod.view(c, self.books, self.day))
+        # A failed step can leave the preceding position intact. Never label it current.
+        faults = getattr(self, "_account_faults", {})
+        tick = getattr(self, "now_s", None)
+        lead_error = tick is not None and faults.get(conductor_mod.BOOK) == tick
+        if cb and cb.pos and self.champion == conductor_mod.BOOK and not lead_error:
+            alignment = self._safe("conductor alignment", lambda: alignment_mod.view(c, self.books, self.day, True))
+            failed = getattr(self, "_peer_faults", None)
+            if alignment and failed and tick is not None:
+                for row in alignment["rows"]:
+                    if failed.get(row["instance"]) == tick:
+                        row.update(state="unavailable", rr=None, strike=None, pending=False, stale=True)
         parallel = []
-        if config.SUMMIT_LIVE_PARALLEL and "entry" in getattr(c, "features", ()):
-            from .engine.summit_net import balance
-            for name in config.SUMMIT_LIVE_BOOKS:
-                b = self.books.get(name)
-                active = b is not None and (name == conductor_mod.BOOK or name in self.shadow_conductors)
-                marks = [None if t.get("adjustment") else t.get("depth_net_estimate") for t in b.trades] if active else []
-                net_cash = balance(b.trades) if marks else None
-                latest = (b.pos or b.trades[-1]) if active and (b.pos or marks) else {}
-                funded = latest.get("funded") or {}
-                priced = sum(v is not None for v in marks)
-                parallel.append(dict(book=name, active=active, fault_at=getattr(self, "_account_faults", {}).get(name),
-                                     trades=len(b.trades) if active else None,
-                                     funded_net=round(net_cash-config.START_CAPITAL, 2) if net_cash is not None else None,
-                                     funded_missing=funded.get("missing"), funded_qty=funded.get("qty"),
-                                     depth_priced=priced, depth_net=round(sum(marks), 2) if marks and priced==len(marks) else None,
-                                     holding=bool(active and b.pos), pending=bool(active and b.ctl.get("owner")),
-                                     gross=round(b.capital-config.START_CAPITAL, 2) if active else None))
+        # 23 Dec (docs/187): from config.PAIR_FROM the live account is the pair and the panel lists it with its four
+        # shadows (config.panel_books); every row carries its own plain `label`, so the page needs no name table.
+        if config.SUMMIT_LIVE_PARALLEL and ("entry" in getattr(c, "features", ())
+                                            or isinstance(c, conductor_mod.PairConductor)):
+            from .engine.summit_net import balance, dashboard_summary
+            from .engine import truefill
+            paired = config.pair_on(self.day)
+            for name in config.panel_books(self.day):
+                # the row's own name for the page; an earlier day publishes none and the page keeps its own table
+                label = {"label": config.PAIR_LABELS.get(name, name)} if paired else {}
+                try:
+                    b = self.books.get(name)
+                    active = b is not None and (name == conductor_mod.BOOK or name in self.shadow_conductors)
+                    fault_at = faults.get(name)
+                    failed_now = tick is not None and fault_at == tick
+                    if failed_now or (active and (b.name != name or b.day != self.day)):
+                        parallel.append(dict(book=name, **label, active=False, accounting=None, holding=None,
+                                             fault_at=fault_at, unavailable="Account step failed" if failed_now
+                                             else "Account identity mismatch"))
+                        continue
+                    net_cash = balance(b.trades) if active and b.trades else None
+                    latest = (b.pos or b.trades[-1]) if active and (b.pos or b.trades) else {}
+                    funded = latest.get("funded") or {}
+                    accounting, priced, depth_net = dashboard_summary(b) if active else (None, 0, None)
+                    if accounting is not None:
+                        # Keep the cache private even when a downstream reader annotates its copy.
+                        accounting = accounting.copy()
+                        if accounting["pending"] is not None:
+                            accounting["pending"] = accounting["pending"].copy()
+                    policy = c if name == conductor_mod.BOOK else self.shadow_conductors.get(name)
+                    parallel.append(dict(book=name, **label, active=active, fault_at=fault_at,
+                                         **({"policy": getattr(policy, "policy", None)} if paired else {}),
+                                         activity=dict(getattr(policy, "_ui_activity", None) or {}),
+                                         trades=len(b.trades) if active else None,
+                                         funded_net=round(net_cash-config.START_CAPITAL, 2) if net_cash is not None else None,
+                                         funded_missing=funded.get("missing"), funded_qty=funded.get("qty"),
+                                         accounting=accounting,
+                                         fills=truefill.legs(b.trades) if active else None,
+                                         true_fills=truefill.active(self.day),
+                                         depth_priced=priced, depth_net=depth_net,
+                                         holding=bool(active and b.pos), pending=bool(active and b.ctl.get("owner")),
+                                         # docs/181 section 2: "gross" is the change in capital. From the true-fill
+                                         # day that is AFTER charges, so the row now says which, and repeats the
+                                         # figure under an honest name. "gross" stays for older page builds.
+                                         # docs/184 (183 C-02): "net_order_book" only while every leg was through the
+                                         # order book, else "net_estimated"; plus the account's own wins and bridge.
+                                         **account_basis(b, truefill.active(self.day), active),
+                                         capital_change=round(b.capital-config.START_CAPITAL, 2) if active else None,
+                                         gross=round(b.capital-config.START_CAPITAL, 2) if active else None))
+                except Exception:
+                    # A damaged comparison ledger must not suppress a valid
+                    # holding or prevent the other three accounts publishing.
+                    self._fault("dashboard account " + name)
+                    parallel.append(dict(book=name, **label, active=False, accounting=None, holding=None,
+                                         fault_at=getattr(self, "now_s", None),
+                                         unavailable="Account data invalid"))
         if parallel:
             ctx = getattr(self, "ctx", None) or {}
             peers = ctx.get("summit_peers") or {}
+            from .engine.summit_entry import MIN_PATHS, HORIZON, finite as valid_input
+            coverage = peers.get("coverage")
             peer_names = [label for key, label in (("bank","Bank Nifty"), ("fin","Fin Nifty"), ("basket","heavyweights"))
-                          if peers.get(key) is not None and (key != "basket" or (peers.get("coverage") or 0) >= .7)]
-            from .engine.summit_entry import MIN_PATHS, HORIZON
+                          if valid_input(peers.get(key)) and
+                          (key != "basket" or (valid_input(coverage) and coverage >= .70))]
             tape = ctx.get("entry_tape")
             times = getattr(tape, "times", None)
             span = max(0, int(ctx["now_s"])-times[0]) if times else 0
             turn = self.books.get("summit_turn")
-            health = dict(peers=peer_names, tape=tape is not None,
+            health = dict(peers=peer_names, tape=tape is not None, activity=getattr(c, "_ui_activity", None),
                           turn_busy=bool(turn and turn.pos),
                           turn_held_s=max(0, int(ctx["now_s"] - turn.pos["t_in"]))
                           if turn and turn.pos and turn.pos.get("t_in") and ctx.get("now_s") else None,
@@ -2625,27 +3551,27 @@ class Engine:
             msg = paper.buyer_edge_gate(b, ctx, opt)   # 27 Oct: is gamma worth its theta rent right now?
             if msg:
                 opt = None
-                for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
+                for k in paper._SETUP_KEYS_ALL:
                     b.ctl.pop(k, None)              # the setup is skipped, not queued
         if opt and b.p.get("reentry"):
             opt, rmsg = paper.reentry_check(b, ctx, d, opt)   # 27 Oct: after a trailing exit: cheaper / stronger
             if not opt:
                 msg = rmsg
-                for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
+                for k in paper._SETUP_KEYS_ALL:
                     b.ctl.pop(k, None)
         if opt and (b.p.get("iv_fall_rel15") is not None or b.p.get("skip_bid_pile")
                     or b.p.get("entry_hi5_veto_pct") or b.p.get("req_move_veto")):
             vmsg = paper.flow_veto(b, ctx, opt)     # 28 Oct night (round 2): IV fall / late bid pile
             if vmsg:
                 opt, msg = None, vmsg
-                for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
+                for k in paper._SETUP_KEYS_ALL:
                     b.ctl.pop(k, None)
         if opt and b.p.get("rules"):                # 7 Nov (stage 5): a restricted book's frozen rules (docs/31)
             from .engine import rules as rules_mod
             rmsg = rules_mod.check(b, ctx, opt, why)
             if rmsg:
                 opt, msg = None, rmsg
-                for k in ("fire_id", "ep_type", "dir", "leg", "pb_trade", "orb_trade", "trig_str", "trig_unit"):
+                for k in paper._SETUP_KEYS_ALL:
                     b.ctl.pop(k, None)              # the setup is skipped, not queued, like every entry veto
         return True, opt, why, msg
 
@@ -2731,7 +3657,7 @@ class Engine:
         if not config.SUMMIT_LIVE_PARALLEL:
             return ()
         return tuple((name, (self.books[name].pos or {}).get("pressure_at"))
-                     for name in config.SUMMIT_LIVE_BOOKS if name in self.books)
+                     for name in config.live_books(self.day) if name in self.books)
 
     def _exit_signature(self):
         """What a restart must not forget about each open position (C-11)."""
@@ -2748,7 +3674,7 @@ class Engine:
     DEC_MAX_LINES = 3000                         # hard cap per day: a flip-flopping reason cannot fill the disk
 
     _lp = None
-    _pb_name = ""
+    _pub_tick = None
     SLOW_TICK_MS = 1000.0                        # a tick this long is reported at once, with where the time went
     SLOW_P50_MS = 150.0                          # a minute whose median tick is over this is an event on the dashboard
     _slow_log_t = -1e18
@@ -2810,7 +3736,29 @@ class Engine:
                 self._safe("perf minute", lambda: self._perf_minute(lp, live, prof))
             self._lp = lp = {"key": key, "xs": [], "ph": {}, "mx": {}, "slow": 0,
                              "mkt": self.now_dt.strftime("%H:%M") if hasattr(self, "now_dt") else ""}
+            if live:
+                lp["first_dt"] = getattr(self, "now_dt", None)
         lp["xs"].append(ms)
+        if live:
+            try:
+                lp["last_dt"] = self.now_dt
+                if "phase_calls" not in lp:
+                    lp["phase_calls"] = _PhaseCalls()
+                lp["phase_calls"].add(ph, self.now_dt, ms, self._one_cpu, self._books_cpu)
+            except Exception:
+                pass  # Never lose the existing tick statistics to an optional probe.
+            self._one_cpu = self._books_cpu = None
+        if live and self._pub_tick is not None:
+            # Immediate pushes can run inside a step. Keep them out of exclusive
+            # phase totals and assign all calls to the minute of the completed tick.
+            tick, self._pub_tick = self._pub_tick, None
+            try:
+                if "publication" in lp:
+                    lp["publication"].merge(tick)
+                else:
+                    lp["publication"] = tick
+            except Exception:
+                pass
         acc, mx = lp["ph"], lp["mx"]
         for k, v in ph.items():
             acc[k] = acc.get(k, 0.0) + v
@@ -2828,8 +3776,11 @@ class Engine:
                 self._slow_log_t = now
                 laps = ", ".join(f"{k[5:]} {v * 1000:.0f}" for k, v in self._top_phases(ph, 4, prefix="step:"))
                 det = ", ".join(f"{k} {v * 1000:.0f}" for k, v in self._top_phases(ph, 5, skip="step:"))
+                # 23 Dec: near the step's length = the engine's own work; far under it = the machine was busy elsewhere
+                cpu = getattr(self, "_thread_ms", None) if self.mode == "live" else None
                 log(f"SLOW TICK {ms:.0f} ms · step parts (ms): {laps or 'none'} · inside (ms): {det or 'none'} · "
-                    f"save {self._save_note()}")
+                    f"save {self._save_note()}"
+                    + (f" · engine's own processor time {cpu:.0f} ms" if cpu is not None else ""))
 
     def _save_note(self):
         st = self._safe("save status", paper.save_status, None) or {}
@@ -2879,7 +3830,30 @@ class Engine:
                           for k, v in self._top_phases(lp["ph"], 40)},
                    "save": st}
             if live:
+                try:
+                    rec["phase_calls"] = (lp.get("phase_calls") or _PhaseCalls()).report()
+                except Exception:
+                    pass
                 rec["tail"] = lp.get("tail", {"over100": 0, "over300_by_phase": {}, "worst": []})
+                rec["avwap_journal_errors"] = getattr(getattr(self, "avwap", None), "journal_errors", 0)
+                try:
+                    # The old HH:MM label loses up to 59 seconds of bucket offset.
+                    # Join the supervisor by perf_counter minute, even across wall clock changes.
+                    rec["monotonic_minute"] = int(lp["key"])
+                    for field in ("first", "last"):
+                        dt = lp.get(field + "_dt")
+                        if isinstance(dt, datetime):
+                            rec[field + "_ist"] = dt.isoformat(timespec="milliseconds")
+                except Exception:
+                    pass
+                try:
+                    rec["book_commits"] = paper.completed_writes()
+                except Exception:
+                    pass  # Keep ordinary minute statistics if the optional writer probe fails.
+                try:
+                    rec["publication"] = (lp.get("publication") or _PublicationStats()).report()
+                except Exception:
+                    pass  # Preserve the ordinary minute record even if the optional probe fails.
             _append_jsonl(os.path.join(config.LOG_DIR, f"perf_{self.day}.jsonl"), rec)
 
     def _tape_decision(self, ctx):
@@ -2914,10 +3888,48 @@ class Engine:
         return chance(self.day, position, quote, now, blackout=bool(self.ctx.get("risk_only")
                       or (self.ctx.get("blackout") or {}).get("on")))
 
+    def _display_hints(self, state, champ):
+        book = state.get("book")
+        if book is not None and champ is not None:
+            from .engine.summit_net import balance
+            book["capital_exact"] = float(champ.capital) if math.isfinite(champ.capital) else None
+            book["funded_cash"] = (self._safe("funded display balance", lambda: balance(champ.trades))
+                                   if self.champion == conductor_mod.BOOK else None)
+        if self.mode != "live":
+            return
+        now = self.now_s
+        atm, ts = state.get("atm"), getattr(self, "_fwd_t", None)
+        atm_hint = 0
+        if atm and ts and 0 <= now-ts <= 3 and 0 < atm < 500000 and atm % config.STRIKE_STEP == 0:
+            atm_hint = int(ts) * 1_000_000 + int(atm)
+        p = state.get("pos") or {}
+        held_hint = 0
+        strike, rr = p.get("strike"), p.get("rr")
+        if (strike and 0 < strike < 500000 and not strike % config.STRIKE_STEP and rr in ("CE", "PE")
+                and not p.get("unresolved") and p.get("key") == f"NIFTY|OPT|{self.w0}|{int(strike)}|{rr}"):
+            held_hint = int(now) * 1_000_000 + 2*int(strike) + int(rr == "PE")
+        self.t.set("display_atm", atm_hint)
+        self.t.set("display_held", held_hint)
+
+    def _publish_counters(self):
+        try:
+            cpu = time.thread_time_ns()   # main thread only, coarse on Windows
+        except Exception:
+            cpu = None
+        try:
+            msgs = int(self.t.c("msgs"))
+        except Exception:
+            msgs = None
+        return cpu, msgs
+
     def publish(self):
         snap = self.m.snap
         if snap is None or not self.items:
             return
+        probe = self.mode == "live"
+        if probe:
+            cpu0, msgs0 = self._publish_counters()
+            t0 = _publish_clock()
         ctx = self.ctx or {}
         heroes = []
         oi5 = self.oi_hist[0][1] if self.oi_hist else {}
@@ -2925,10 +3937,10 @@ class Engine:
         for i, rr, k in self.heroes():
             g = self.greek.get(i, {})
             heroes.append({
-                "id": i, "rr": rr, "strike": k, "ttq": fnum(self.m.ttq[i, self.m.k], 0),
-                "iv": g.get("iv"), "delta": g.get("delta"), "theta": g.get("theta_min"), "vega": g.get("vega"),
-                "sb": fnum(self.m.sb[i, self.m.k], 0), "ss": fnum(self.m.ss[i, self.m.k], 0),
-                "sbo": fnum(self.m.sbo[i, self.m.k], 0), "sso": fnum(self.m.sso[i, self.m.k], 0),
+                "id": i, "rr": rr, "strike": k, "ttq": _display_quantity(self.m.ttq[i, self.m.k]),
+                "iv": g.get("iv"), "delta": g.get("delta"), "theta": g.get("theta_min"), "vega": g.get("vega"), "gamma": g.get("gamma"),
+                "sb": _display_quantity(self.m.sb[i, self.m.k]), "ss": _display_quantity(self.m.ss[i, self.m.k]),
+                "sbo": _display_quantity(self.m.sbo[i, self.m.k]), "sso": _display_quantity(self.m.sso[i, self.m.k]),
                 "cls_b": CLS[int(self.flow.cls_b[i])], "cls_s": CLS[int(self.flow.cls_s[i])],
                 "cls_bo": CLS[int(self.flow.cls_bo[i])], "cls_so": CLS[int(self.flow.cls_so[i])],
                 "imb_q": fnum(self.flow.imb_q[i], 2), "imb_o": fnum(self.flow.imb_o[i], 2),
@@ -2936,7 +3948,7 @@ class Engine:
                 "avg_b": fnum(self.flow.avg_b[i], 0), "avg_s": fnum(self.flow.avg_s[i], 0),
                 "agg_b": fnum(self.flow.agg_b[i], 0), "agg_s": fnum(self.flow.agg_s[i], 0),
                 "vol_s": fnum(self.flow.vol_s[i], 0),
-                "oi_chg": fnum(float(snap["oi"][i]) - oi5.get(i, np.nan), 0),
+                "oi_chg": _display_quantity(float(snap["oi"][i]) - oi5.get(i, np.nan)),
                 "run_up": fnum(self.flow.run_score(i, 1 if rr == "CE" else -1, self.m, chg5), 2),
             })
         dom = self.domino.state if self.domino else {}
@@ -2944,18 +3956,29 @@ class Engine:
         for tile in dom.get("tiles", []):
             tiles.append(tile)
         eq = []
+        # Reuse field views within this snapshot only. A registry without
+        # equities or stock futures need not supply the corresponding fields.
+        prices = closes = oi = None
         for it in self.items:
             if it["kind"] != "eq":
                 continue
             i = it["id"]
-            ltp, prev = float(snap["ltp"][i]), float(snap["close"][i])
+            if prices is None:
+                prices = snap["ltp"]
+            ltp = float(prices[i])
+            if closes is None:
+                closes = snap["close"]
+            prev = float(closes[i])
             fid = self.key.get(f"{it['sym']}|FUT")
-            eq.append({"sym": it["sym"], "group": it.get("group"), "wn": it.get("wn"), "wb": it.get("wb"), "wf": it.get("wf"),
-                       "id": i, "fid": fid, "wtag": it.get("wtag"),
-                       "chg": fnum((ltp / prev - 1) * 100, 2) if prev > 0 and ltp > 0 else None,
-                       "cls_b": CLS[int(self.flow.cls_b[i])], "cls_s": CLS[int(self.flow.cls_s[i])],
-                       "agg": fnum(self.flow.agg_b[i] - self.flow.agg_s[i], 0),
-                       "fut_oi_chg": fnum(float(snap["oi"][fid]) - oi5.get(fid, np.nan), 0) if fid is not None else None})
+            row = {"sym": it["sym"], "group": it.get("group"), "wn": it.get("wn"), "wb": it.get("wb"), "wf": it.get("wf"),
+                   "id": i, "fid": fid, "wtag": it.get("wtag"),
+                   "chg": fnum((ltp / prev - 1) * 100, 2) if prev > 0 and ltp > 0 else None,
+                   "cls_b": CLS[int(self.flow.cls_b[i])], "cls_s": CLS[int(self.flow.cls_s[i])],
+                   "agg": fnum(self.flow.agg_b[i] - self.flow.agg_s[i], 0)}
+            if fid is not None and oi is None:
+                oi = snap["oi"]
+            row["fut_oi_chg"] = _display_quantity(float(oi[fid]) - oi5.get(fid, np.nan)) if fid is not None else None
+            eq.append(row)
         champ = self.books.get(self.champion)
         cb = self.books.get(conductor_mod.BOOK)
         pos_pending = None
@@ -2973,7 +3996,8 @@ class Engine:
             if o and o["id"] != p["id"]:
                 p["id"] = o["id"]                   # follow the contract if its row moved
             usable = (o and o.get("ltp") and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
-                      and not (ctx.get("blackout") or {}).get("on"))
+                      # screen only: while the guard lets stops act on these prices, the page shows them too (25 Dec)
+                      and (not (ctx.get("blackout") or {}).get("on") or (ctx.get("blackout") or {}).get("exits_ok")))
             last = (o.get("ltp") if usable else None) or p.get("last") or p["entry"]
             peak_pts = p.get("peak_pts", 0.)
             best_prem = p.get("best_prem") or p["entry"]
@@ -3006,6 +4030,7 @@ class Engine:
             pos.update(d_star=None if council or premium_only else (sp.get("spot_trail") or sp.get("d_star")),
                        fut_now=fnum(fut_now, 2),
                        on_spot=bool(sp.get("spot_trail")) and not council and not premium_only,
+                       hard_stop_pct=None if council or premium_only else (sp.get("prem_hard_stop") or None),   # 23 Dec: shown beside the Nifty stop
                        lock_pct=None if council else sp.get("lock_pct"),
                        lock_trail_pct=None if council else sp.get("lock_trail_pct"),
                        spot_now=fnum(ctx.get("spot"), 2),
@@ -3015,6 +4040,16 @@ class Engine:
                        time_exit=(p.get("rules") or {}).get("flat_at") or
                                  "%02d:%02d" % min(tuple(config.ZERO_DTE_FLATTEN if zero_dte else config.flatten_at(self.now_dt)),
                                                    tuple(sp.get("pb_flatten") or (23, 59))))
+            if council and not p.get("rules"):
+                pos.pop("time_exit", None)              # docs/186 C5: no guessed 15:00 before the Council's rules exist
+            if p.get("exit_plan") in ("premium", "structure") or (p.get("exit_plan") == "source" and not council):
+                # docs/186 C2 (display only): the hold limit paper.check_exit applies under this exit plan.
+                # 23 Dec: also when the source book's own exits run (the pair: Pullback leaves after 30 minutes)
+                _mh = 0 if (sp.get("fade_switch") or sp.get("gen")) else (sp.get("max_hold_s") or 0)
+                _mh0 = (sp.get("dte0_max_hold_s") or 0) if zero_dte else 0
+                _lim = [v for v in (_mh, _mh0) if _finite_number(v) and v > 0]
+                if _lim:
+                    pos["max_hold_s"] = min(_lim)
             if pos.get("conviction"):
                 try:
                     from .engine.trade_conviction import get_live_holding_status
@@ -3033,6 +4068,8 @@ class Engine:
                 pos["win_chance"] = reading
             except Exception:
                 pass
+        if probe:
+            t1 = _publish_clock()
         state = {
             "mode": self.mode, "now": self.now_dt.strftime("%Y-%m-%d %H:%M:%S"),
             "phase": config.session_phase(self.now_dt),
@@ -3042,6 +4079,7 @@ class Engine:
             "entry_window": "%02d:%02d-%02d:%02d" % (config.SUPPRESS_UNTIL + config.last_entry(self.now_dt)),
             "feed": FEED_STATES.get(int(self.t.c("feed_state")), "?"),
             "health": self._safe("health", lambda: self._health_published(snap), None),
+            "slice_limit": config.freeze_qty(self.day),
             "hot_p50": fnum(self.t.c("hot_p50_us"), 1), "hot_p99": fnum(self.t.c("hot_p99_us"), 1),
             "msgs_s": fnum(self.t.c("msgs_per_s"), 0), "rest_today": int(self.t.c("rest_today")),
             "reconnects": int(self.t.c("reconnects")), "loop_ms": fnum(self.loop_ms, 1),
@@ -3089,13 +4127,25 @@ class Engine:
             "ledger": self.ledger.view() if getattr(self, "ledger", None) else None,
             "commentary": self.commentary.view() if getattr(self, "commentary", None) else None,   # council 5
             "spot_prev": fnum(snap["close"][self.spot_id], 2) if self.spot_id is not None and snap["close"][self.spot_id] > 0 else None,
-            "vix_prev": None,
+            "vix_prev": fnum(snap["close"][vi], 2) if (vi := getattr(self, "key", {}).get("INDIAVIX|SPOT")) is not None and snap["close"][vi] > 0 else None,
             "flatten_at": "%02d:%02d" % config.flatten_at(self.now_dt), "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
             "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
             "trades": [{k: t.get(k) for k in ("time_in", "time_out", "t_in", "trigger_t", "key", "adjustment", "rr", "strike", "lots", "entry", "exit",
                                               "pnl_pts", "pnl_rs", "reason", "capital_after", "ep_type",
                                               "spot_in", "best_spot", "qty", "hold_s", "ret_pct", "entry_bid", "entry_ask", "src",
-                                              "lock_armed", "fill_delay_s", "fill_slip", "conviction")}
+                                              "lock_armed", "fill_delay_s", "fill_slip", "conviction",
+                                              # 23 Dec (docs/181 sections 2 and 8): the account's own money and the
+                                              # basis of each leg, so the page can show both price bases side by side
+                                              "t_out", "exit_trigger_t", "pressure_delay", "true_fill", "fill_entry", "fill_exit",
+                                              "fill_in", "fill_out", "buy_fee", "fees_rs", "net_rs", "unpriced",
+                                              "fill_in_why", "fill_out_why",
+                                              # docs/184 (183 C-02): the age of the quote a weaker purchase used,
+                                              # as the CSV has it; None (unknown) on an order-book purchase
+                                              "fill_in_age",
+                                              # doc 195: the best points of the rule's price, so the page can say after a
+                                              # reload how much of its best a sold trade gave back. Display only.
+                                              # Existing ClosedTrade samples for the paper ledger. No tick work.
+                                              "peak_pts", "worst_pts", "peak_t")}
                        for t in (champ.trades[-25:] if champ else [])][::-1],
             "events": list(self.events)[:60],
         }
@@ -3103,14 +4153,35 @@ class Engine:
         self._safe("dashboard quotes", lambda: attach_quotes(
             state, snap, self.now_s, self.fut_id, ctx.get("fut_age"), getattr(self.pressure, "expiry", None),
             getattr(self, "_fwd_t", None), self._session_open_epoch(), getattr(self.pressure, "chain_ns", None)))
-        self.blob.write_state(state, raw=self._slow_parts())     # 11 Nov: big, slow parts encoded once a second
+        self._safe("dashboard hints", lambda: self._display_hints(state, champ))
+        if probe:
+            t2 = _publish_clock()
+        raw = self._slow_parts()     # 11 Nov: big, slow parts encoded once a second
+        if probe:
+            t3 = _publish_clock()
+        self.blob.write_state(state, raw=raw)
+        if probe:
+            try:
+                t4 = _publish_clock()
+                cpu, msgs = self._publish_counters()
+                cpu = cpu - cpu0 if cpu is not None and cpu0 is not None else None
+                updates = msgs - msgs0 if msgs is not None and msgs0 is not None else None
+                phases = t1 - t0, t2 - t1, t3 - t2, t4 - t3
+                if self._pub_tick is None:
+                    self._pub_tick = _PublicationStats()
+                if getattr(self.blob, "last_state_oversize", False):
+                    self._pub_tick.oversize += 1
+                else:
+                    self._pub_tick.add(t4 - t0, self.now_dt, cpu, updates, phases)
+            except Exception:
+                pass  # Timing is optional. A completed publication must still count for scheduling.
 
     PUBLISH_SLOW_S = 1.0          # the straddle series, the ideas board and the book table: re-encoded at most this often
 
     def _slow_parts(self):
         """11 Nov (owner: "lightning fast"): three parts of the state are big (31, 11 and 12 KB of the 80 KB) and change
         slowly: the straddle chart's series (a point every few seconds), the ideas board and the per-book table. They
-        were rebuilt and re-encoded at every publish (4 a second). Now at most once a second, as JSON text that
+        were rebuilt and re-encoded at every publish. Now at most once a second, as JSON text that
         write_state splices in. Same keys and same shapes for the dashboard: straddle_watch.series is put back
         inside straddle_watch."""
         from .table import dumps_part
@@ -3118,15 +4189,31 @@ class Engine:
         c = getattr(self, "_slow", None)
         if c is None or now - c["t"] >= self.PUBLISH_SLOW_S:
             ideas = self._safe("ideas view", self.ideas.view, None) if getattr(self, "ideas", None) else None
-            c = self._slow = dict(
-                t=now, series=dumps_part(list(self.watch.series)), ideas=dumps_part(ideas),
-                variants=dumps_part(sorted([b.stats() for b in self.books.values()], key=lambda s: -s["pnl_rs"])))
+            series, cells = _watch_series_part(list(self.watch.series), c)
+            ideas = dumps_part(ideas)
+            variants, entries = _variant_part(self.books, c)
+            c = self._slow = dict(t=now, series=series, cells=cells, ideas=ideas,
+                                  variants=variants, variant_rows=entries)
         sw = dumps_part(self.watch.view(series=False))
         sw = sw[:-1] + ("," if len(sw) > 2 else "") + '"series":' + c["series"] + "}"
         return {"straddle_watch": sw, "ideas": c["ideas"], "variants": c["variants"]}
 
     def run(self):
+        try:
+            self._start_minute_workers()
+            self._run_loop()
+        finally:
+            if hasattr(self, "_minute_workers"):
+                late = self._stop_minute_workers()
+                if late:
+                    try:
+                        log(f"stop: minute panels still busy {late}")
+                    except Exception:
+                        pass  # Preserve the original loop failure.
+
+    def _run_loop(self):
         from .feed_core import source_hash
+        comparison = getattr(self, "_shadow24", None)
         log(f"starting in {self.mode} mode · code {source_hash()}")
         src = audio.init(log)
         log(f"audio: {src}" if src else "audio: off")
@@ -3136,6 +4223,7 @@ class Engine:
                 break
             time.sleep(0.2)
         last_vt = 0
+        settled = self.mode != "live"
         while not int(self.t.c("stop")):
             lock = self.mode == "replay" and int(self.t.c("lockstep"))
             if lock:
@@ -3158,11 +4246,27 @@ class Engine:
                 if lock:
                     continue
                 time.sleep(0.5)
+            # The trade, save, heartbeat and dashboard cycle has completed.
+            # The hand-off runs before the pass is timed, so its cost is inside
+            # loop_ms, the SLOW TICK lines and the page. Never wait for the comparison.
+            if comparison is not None and not comparison.paused:
+                try:
+                    comparison.after_step(self, ok, t0)
+                except Exception as exc:
+                    try:
+                        comparison.fail(2)             # tell the worker, so its page stops saying "Tracking"
+                    except Exception:
+                        pass
+                    comparison = None
+                    log(f"SHADOW 24 handoff disabled: {type(exc).__name__}")
             self.loop_ms = (time.perf_counter() - t0) * 1000
             if self.mode == "live" and self.loop_ms > 300.0:
                 self._thread_ms = (time.thread_time() - cpu0) * 1000
                 self._feed_updates = int(self.t.c("msgs")) - msgs0
             self._loop_stat(self.loop_ms)
+            if ok and not settled:                   # after the first completed step: it builds the day and every book
+                settled = True
+                self._safe("settle memory", _settle_memory)
             if int(self.t.c("feed_state")) == 7 and self.mode != "live":   # replay finished
                 break
             if lock:
@@ -3197,6 +4301,11 @@ class Engine:
                 + (f" · last error {st.get('last_error')}" if not ok and st.get("last_error") else ""))
             if self.mode == "live" and config.SUMMIT_LIVE_PARALLEL:
                 self._safe("stop: final checkpoints", self._finish_checkpoints)
+            card = getattr(self, "_tc_writer", None)
+            if card is not None:
+                self._safe("stop: trade card", lambda: card.join(timeout=1))
+                if card.is_alive():
+                    log("stop: trade card writer still busy")
             if self.eplog:
                 self._safe("stop: episode log", self.eplog.close)
             self._safe("stop: straddle watch", self.watch.close)
@@ -3213,8 +4322,14 @@ class Engine:
                     log("end_day at stop: " + traceback.format_exc())
             else:
                 log(f"stop: day {self.day} left open (the session is not over; a restart continues it)")
+        journal = getattr(getattr(self, "avwap", None), "close_journal", None)
+        if journal is not None:
+            self._safe("stop: AVWAP journal", journal)
         self._safe("stop: account logs", lambda: self._account_logs(False))
         self._safe("stop: publish", self.publish)
+        writer = getattr(self, "_shadow_writer", None)
+        if writer is not None:
+            self._safe("stop: shadow display", writer.close)
         log(f"stopped ({time.perf_counter() - t0:.1f} s after the stop request)")
 
     def tick_nopublish(self):
@@ -3267,9 +4382,34 @@ def main():
     warnings.filterwarnings("ignore", category=RuntimeWarning)   # NaN = "no quote yet"
     mode = sys.argv[1] if len(sys.argv) > 1 else "live"
     LOG = open(os.path.join(config.LOG_DIR, "engine.log"), "a", encoding="utf-8")
+    if mode == "live":
+        from .host_perf import ensure_live_priority
+        ensure_live_priority("apex.engine_main", log)
     t = Table()
     blob = StateBlob()
-    Engine(t, blob, mode).run()
+    eng = Engine(t, blob, mode)
+    link = None
+    # Off unless the owner switches it on for the session with APEX_SHADOW24=1 (docs/214).
+    if mode == "live" and config.PAPER_ONLY and os.environ.get("APEX_SHADOW24", "").strip() == "1":
+        try:
+            from research.audits.doc210.live_bridge import Link
+            link = eng._shadow24 = Link(config, log)
+            log(f"SHADOW 24 paper comparison starting. http://127.0.0.1:{config.PORT}/shadow-24")
+        except Exception as exc:
+            log(f"SHADOW 24 unavailable, primary engine continues: {type(exc).__name__}: {exc}")
+    try:
+        if mode == "live" and config.FEED_SYNC_DISPATCH:
+            from .host_perf import live_dispatch
+            with live_dispatch("engine", log):
+                eng.run()
+        else:
+            eng.run()
+    finally:
+        if link is not None:
+            try:
+                link.close()
+            except Exception as exc:
+                log(f"SHADOW 24 shutdown: {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":

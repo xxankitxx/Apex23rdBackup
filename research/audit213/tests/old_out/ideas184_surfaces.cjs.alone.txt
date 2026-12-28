@@ -1,0 +1,5 @@
+FAIL voice card: a true-fill day shows the loss count and money after charges, rule figure beside it
+The input did not match the regular expression /rule prices ₹5,850$/. Input:
+
+'0 won · 1 lost after charges, ₹-1,576 · signal prices ₹5,850'
+

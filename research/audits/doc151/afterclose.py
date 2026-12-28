@@ -73,7 +73,7 @@ class Fleet:
         with self.lock:
             if day in self.children:
                 raise RuntimeError("Duplicate date "+day)
-            if not self.run.closed(datetime.now(self.run.IST)) or (self.run.BASE/"pause").exists():
+            if not self.run.permitted(datetime.now(self.run.IST)):
                 self.stopped[day]="window"
                 raise RuntimeError("Queue paused while seeding "+day)
             child=subprocess.Popen(argv,**kw)
@@ -122,9 +122,13 @@ class Fleet:
 def audit(run,trials,day,folder):
     """Only one of these runs at a time, including all aggregate CSV writes."""
     import results156
+    # A queued writer can begin substantially later than the engine finished.
+    run.require_window()
     original=run.score.run_paths()[1][day]
     run.bookcheck.collect(original,day)
+    run.require_window()
     run.bookcheck.collect(folder/"checks156",day)
+    run.require_window()
     results156.publish()
     run.batch.log("both packet checks and interim report complete "+day)
 
@@ -150,6 +154,9 @@ def drive(run,trials,days,*,fleet=None,clock=time.monotonic,sleep=time.sleep,
             load.append(read_cpu())
             active=fleet.sample(local,free)
             changed=False
+            # Drain this invocation at the cutoff instead of parking a driver
+            # (and its exclusive maintenance lease) until another session.
+            paused=not run.permitted(local)
             for futures in (checks,jobs):
                 for future in [f for f in futures if f.done()]:
                     day=futures.pop(future)
@@ -157,7 +164,11 @@ def drive(run,trials,days,*,fleet=None,clock=time.monotonic,sleep=time.sleep,
                     try:
                         result=future.result()
                         if futures is jobs:
-                            checks[writer.submit(verify,run,trials,day,result)]=day
+                            if paused or failure:
+                                queue.appendleft(day)
+                                run.batch.log("packet checks deferred "+day)
+                            else:
+                                checks[writer.submit(verify,run,trials,day,result)]=day
                     except Exception as exc:
                         stopped=fleet.stopped.pop(day,None) if futures is jobs else None
                         if stopped=="window" or (stopped=="low memory" and not retries.get(day)):
@@ -168,11 +179,9 @@ def drive(run,trials,days,*,fleet=None,clock=time.monotonic,sleep=time.sleep,
                         else:
                             failure=failure or exc
                             run.batch.log(f"after-close error {day}\n"+traceback.format_exc())
-            paused=(run.BASE/"pause").exists()
             current=clock()
             mean=sum(load)/len(load)
             reason=("draining after error" if failure else "paused" if paused else
-                    "waiting for next evening" if not run.closed(local) else
                     "cooling down" if current<fleet.cooldown else
                     "finishing" if not queue else
                     admission(fleet.cap,len(jobs),sum(v["rss_mib"] for d,v in active.items()

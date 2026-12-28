@@ -1,0 +1,55 @@
+== taped30 30
+   apex_edge v edge_gate_only                   same buys 68 avg +4.41 v +1.40 | total +205 (90% +9 to +397) odd +12 even +193 without best day +155
+         expiry only                            same buys 14 avg +11.26 v +5.11 | total +86 (90% +1 to +191) odd +24 even +62 without best day +51
+         other days                             same buys 54 avg +2.64 v +0.44 | total +119 (90% -62 to +296) odd -11 even +130 without best day +68
+   apex_edge v edge_gate_trail                  same buys 68 avg +4.41 v +1.96 | total +167 (90% +31 to +300) odd +40 even +127 without best day +132
+         expiry only                            same buys 14 avg +11.26 v +5.11 | total +86 (90% +1 to +187) odd +24 even +62 without best day +51
+         other days                             same buys 54 avg +2.64 v +1.14 | total +81 (90% -27 to +186) odd +16 even +65 without best day +50
+   A|full|spot_pb45 v spot_pb45                 same buys 105 avg +0.44 v -1.82 | total +237 (90% +4 to +469) odd +110 even +127 without best day +172
+   A|clock30|spot_pb45 v spot_pb45              same buys 107 avg -0.87 v -1.74 | total +93 (90% -58 to +238) odd +24 even +69 without best day +65
+   B|bracket|spot_dual v spot_dual              same buys 170 avg +1.62 v +0.50 | total +190 (90% -111 to +467) odd +53 even +137 without best day +136
+   B|bracket|spot_dc12_t12 v spot_dc12_t12      same buys 257 avg +0.90 v +0.98 | total -20 (90% -309 to +266) odd -21 even +1 without best day -74
+   gate reading, ungated buys, expiry {'(-1.0, 0.15]': (34, np.float64(4.62)), '(0.15, 0.25]': (35, np.float64(0.64)), '(0.25, 0.35]': (18, np.float64(-0.67)), '(0.35, 0.5]': (13, np.float64(5.36)), '(0.5, 0.7]': (4, np.float64(20.32)), '(0.7, 1.0]': (5, np.float64(2.01)), '(1.0, 99.0]': (6, np.float64(3.38))}
+   gate reading, ungated buys, other {'(0.15, 0.25]': (4, np.float64(-0.24)), '(0.25, 0.35]': (5, np.float64(-0.79)), '(0.35, 0.5]': (20, np.float64(-6.76)), '(0.5, 0.7]': (18, np.float64(2.9)), '(0.7, 1.0]': (12, np.float64(6.07)), '(1.0, 99.0]': (25, np.float64(0.42))}
+   gate 0.5 keeps 71 of 199: avg +3.77, refused +0.59; same number kept at random reaches that 5 % of the time
+   random buys: gate>=0.5 -1.25 (487), under +0.36 (641)
+== early16 16
+   apex_edge v edge_gate_only                   same buys 43 avg +3.70 v +3.54 | total +7 (90% -138 to +133) odd +73 even -66 without best day -24
+         expiry only                            same buys 5 avg +8.42 v +5.90 | total +13 (90% -20 to +48) odd -3 even +16 without best day -3
+         other days                             same buys 38 avg +3.08 v +3.22 | total -6 (90% -146 to +120) odd +76 even -82 without best day -37
+   apex_edge v edge_gate_trail                  same buys 47 avg +3.21 v +4.14 | total -44 (90% -138 to +41) odd +17 even -61 without best day -60
+         expiry only                            same buys 5 avg +8.42 v +5.90 | total +13 (90% -18 to +48) odd -3 even +16 without best day -3
+         other days                             same buys 42 avg +2.59 v +3.94 | total -56 (90% -144 to +19) odd +20 even -77 without best day -68
+   A|full|spot_pb45 v spot_pb45                 same buys 66 avg +1.13 v +1.94 | total -53 (90% -446 to +341) odd -69 even +15 without best day -183
+   A|clock30|spot_pb45 v spot_pb45              same buys 68 avg +0.61 v +1.54 | total -63 (90% -301 to +149) odd +7 even -70 without best day -102
+   B|bracket|spot_dual v spot_dual              same buys 96 avg +2.92 v +3.26 | total -34 (90% -381 to +311) odd -8 even -26 without best day -122
+   B|bracket|spot_dc12_t12 v spot_dc12_t12      same buys 123 avg +1.03 v +0.27 | total +94 (90% -144 to +333) odd -5 even +99 without best day +6
+   gate reading, ungated buys, expiry {'(-1.0, 0.15]': (40, np.float64(-0.09)), '(0.15, 0.25]': (15, np.float64(-4.79)), '(0.25, 0.35]': (6, np.float64(9.78)), '(0.35, 0.5]': (3, np.float64(10.1)), '(0.5, 0.7]': (1, np.float64(21.2)), '(0.7, 1.0]': (1, np.float64(-11.76)), '(1.0, 99.0]': (5, np.float64(1.39))}
+   gate reading, ungated buys, other {'(0.15, 0.25]': (1, np.float64(-10.77)), '(0.25, 0.35]': (7, np.float64(4.33)), '(0.35, 0.5]': (8, np.float64(5.96)), '(0.5, 0.7]': (11, np.float64(4.91)), '(0.7, 1.0]': (13, np.float64(-0.06)), '(1.0, 99.0]': (21, np.float64(2.11))}
+   gate 0.5 keeps 53 of 132: avg +2.51, refused +0.78; same number kept at random reaches that 25 % of the time
+   random buys: gate>=0.5 -0.45 (285), under -1.02 (324)
+== twoyear 471
+   apex_edge v edge_gate_only                   same buys 880 avg -0.68 v -0.78 | total +92 (90% -541 to +723) odd -197 even +289 without best day +19
+         expiry only                            same buys 179 avg -0.04 v -0.12 | total +15 (90% -228 to +265) odd +70 even -55 without best day -40
+         other days                             same buys 701 avg -0.84 v -0.95 | total +77 (90% -523 to +669) odd -268 even +344 without best day +5
+   apex_edge v edge_gate_trail                  same buys 914 avg -0.78 v -0.61 | total -153 (90% -635 to +305) odd -258 even +105 without best day -208
+         expiry only                            same buys 181 avg -0.15 v +0.19 | total -62 (90% -307 to +181) odd -1 even -61 without best day -114
+         other days                             same buys 733 avg -0.94 v -0.81 | total -92 (90% -489 to +316) odd -258 even +166 without best day -146
+   A|full|spot_pb45 v spot_pb45                 same buys 1259 avg -0.66 v +0.08 | total -932 (90% -2144 to +221) odd -322 even -610 without best day -1072
+   A|clock30|spot_pb45 v spot_pb45              same buys 1274 avg +0.01 v +0.04 | total -46 (90% -782 to +697) odd +133 even -178 without best day -110
+   B|bracket|spot_dual v spot_dual              same buys 2155 avg -0.80 v -0.22 | total -1253 (90% -2349 to -159) odd -760 even -493 without best day -1340
+   B|bracket|spot_dc12_t12 v spot_dc12_t12      same buys 3792 avg -0.95 v -0.53 | total -1569 (90% -2731 to -464) odd -603 even -966 without best day -1662
+   gate reading, ungated buys, expiry {'(-1.0, 0.15]': (464, np.float64(-1.32)), '(0.15, 0.25]': (429, np.float64(-0.92)), '(0.25, 0.35]': (224, np.float64(-1.65)), '(0.35, 0.5]': (147, np.float64(-1.38)), '(0.5, 0.7]': (91, np.float64(0.27)), '(0.7, 1.0]': (49, np.float64(-2.55)), '(1.0, 99.0]': (55, np.float64(0.53))}
+   gate reading, ungated buys, other {'(-1.0, 0.15]': (10, np.float64(-3.36)), '(0.15, 0.25]': (43, np.float64(-0.29)), '(0.25, 0.35]': (75, np.float64(-0.3)), '(0.35, 0.5]': (134, np.float64(-1.2)), '(0.5, 0.7]': (158, np.float64(-0.25)), '(0.7, 1.0]': (203, np.float64(-0.88)), '(1.0, 99.0]': (382, np.float64(-1.09))}
+   gate 0.5 keeps 953 of 2464: avg -0.78, refused -1.18; same number kept at random reaches that 22 % of the time
+   random buys: gate>=0.5 -0.39 (1818), under -0.43 (2409)
+apex_edge 30-session stretches: best avg +3.53, middle -0.75, worst -5.07; at or above +3.4: 1 of 442; best sum +195
+    by half year {'2024H2': {'size': 87, 'mean': -2.03}, '2025H1': {'size': 300, 'mean': -1.06}, '2025H2': {'size': 197, 'mean': -1.27}, '2026H1': {'size': 256, 'mean': 0.76}, '2026H2': {'size': 111, 'mean': -1.1}}
+edge_gate_only 30-session stretches: best avg +3.65, middle -1.14, worst -5.58; at or above +3.4: 4 of 442; best sum +218
+    by half year {'2024H2': {'size': 87, 'mean': -0.77}, '2025H1': {'size': 307, 'mean': -0.5}, '2025H2': {'size': 187, 'mean': -1.11}, '2026H1': {'size': 264, 'mean': -0.9}, '2026H2': {'size': 108, 'mean': -1.61}}
+edge_bracket_only 30-session stretches: best avg +2.03, middle -1.03, worst -3.34; at or above +3.4: 0 of 442; best sum +204
+    by half year {'2024H2': {'size': 164, 'mean': -2.44}, '2025H1': {'size': 709, 'mean': -0.91}, '2025H2': {'size': 549, 'mean': -1.09}, '2026H1': {'size': 759, 'mean': -1.06}, '2026H2': {'size': 283, 'mean': -0.25}}
+spot_pb45 30-session stretches: best avg +4.84, middle -0.00, worst -8.17; at or above +3.4: 32 of 442; best sum +515
+    by half year {'2024H2': {'size': 101, 'mean': 1.53}, '2025H1': {'size': 401, 'mean': 0.61}, '2025H2': {'size': 236, 'mean': -0.62}, '2026H1': {'size': 437, 'mean': 0.61}, '2026H2': {'size': 117, 'mean': -4.05}}
+A|full|spot_pb45 30-session stretches: best avg +2.24, middle -0.90, worst -3.30; at or above +3.4: 0 of 442; best sum +187
+    by half year {'2024H2': {'size': 125, 'mean': -2.47}, '2025H1': {'size': 491, 'mean': -1.17}, '2025H2': {'size': 256, 'mean': -1.5}, '2026H1': {'size': 529, 'mean': 0.1}, '2026H2': {'size': 139, 'mean': -0.79}}

@@ -1,0 +1,33 @@
+tpd5m3_early945                    L 80/233 (+1) x0.157 f18 x0.42 l18 x0.37 live x0.66 costs x0.82 nobig x0.30 fall -48 big 36/44 ref [0, 1, 0] days [2, 6, 28] ----
+tpd5m5_early945                    L 82/233 (+3) x0.126 f18 x0.30 l18 x0.42 live x0.70 costs x0.80 nobig x0.23 fall -46 big 35/44 ref [1, 2, 0] days [3, 5, 28] ----
+tpd10m3_early945                   L 79/231 (+0) x0.426 f18 x0.49 l18 x0.86 live x0.98 costs x0.92 nobig x0.66 fall -43 big 40/44 ref [0, 1, 0] days [2, 4, 30] ----
+tpd3m3_early945                    L 79/234 (+0) x0.102 f18 x0.51 l18 x0.20 live x0.47 costs x0.78 nobig x0.15 fall -52 big 37/44 ref [0, 0, 0] days [2, 6, 28] ----
+tp8_early945                       L 80/234 (+1) x0.157 f18 x0.54 l18 x0.29 live x0.54 costs x0.81 nobig x0.18 fall -45 big 34/44 ref [2, 1, 0] days [3, 5, 28] ----
+tp12_early945                      L 80/232 (+1) x0.396 f18 x0.89 l18 x0.44 live x0.63 costs x0.90 nobig x0.43 fall -42 big 34/44 ref [2, 1, 0] days [3, 3, 30] ----
+futx10_early945                    L 96/221 (+17) x0.009 f18 x0.07 l18 x0.12 live x0.47 costs x0.58 nobig x0.01 fall -54 big 37/44 ref [7, 6, 0] days [2, 9, 25] ----
+futx20_early945                    L 87/220 (+8) x0.035 f18 x0.23 l18 x0.15 live x0.93 costs x0.71 nobig x0.04 fall -41 big 39/44 ref [4, 6, 1] days [1, 7, 28] ----
+tpd5m3_early10                     L 79/235 (+0) x0.160 f18 x0.42 l18 x0.38 live x0.66 costs x0.81 nobig x0.30 fall -43 big 36/44 ref [1, 1, 0] days [3, 7, 26] ----
+tpd5m5_early10                     L 81/234 (+2) x0.111 f18 x0.25 l18 x0.45 live x0.70 costs x0.78 nobig x0.20 fall -46 big 35/44 ref [2, 2, 0] days [3, 6, 27] ----
+tpd10m3_early10                    L 78/231 (-1) x0.494 f18 x0.55 l18 x0.89 live x0.98 costs x0.93 nobig x0.78 fall -43 big 40/44 ref [0, 1, 0] days [2, 4, 30] ----
+tpd3m3_early10                     L 77/236 (-2) x0.083 f18 x0.41 l18 x0.20 live x0.47 costs x0.75 nobig x0.12 fall -45 big 35/44 ref [1, 0, 0] days [3, 7, 26] ----
+tp8_early10                        L 79/231 (+0) x0.043 f18 x0.32 l18 x0.14 live x0.54 costs x0.69 nobig x0.05 fall -45 big 30/44 ref [2, 1, 0] days [3, 7, 26] ----
+tp12_early10                       L 80/229 (+1) x0.116 f18 x0.52 l18 x0.22 live x0.63 costs x0.79 nobig x0.13 fall -42 big 30/44 ref [2, 1, 0] days [3, 5, 28] ----
+futx10_early10                     L 97/223 (+18) x0.017 f18 x0.12 l18 x0.14 live x0.54 costs x0.64 nobig x0.03 fall -48 big 37/44 ref [9, 5, 0] days [3, 9, 24] ----
+futx20_early10                     L 89/222 (+10) x0.060 f18 x0.28 l18 x0.22 live x0.99 costs x0.75 nobig x0.07 fall -49 big 40/44 ref [8, 7, 2] days [2, 6, 28] ----
+tpd5m3_late14_exp                  L 78/227 (-1) x1.262 f18 x1.00 l18 x1.26 live x1.00 costs x1.02 nobig x1.00 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] PASS STRICT
+tpd5m5_late14_exp                  L 78/227 (-1) x1.262 f18 x1.00 l18 x1.26 live x1.00 costs x1.02 nobig x1.00 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] PASS STRICT
+tpd10m3_late14_exp                 L 79/227 (+0) x1.000 f18 x1.00 l18 x1.00 live x1.00 costs x1.00 nobig x1.00 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] ----
+tpd3m3_late14_exp                  L 78/227 (-1) x0.996 f18 x0.79 l18 x1.26 live x1.00 costs x0.99 nobig x1.00 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] ----
+tp8_late14_exp                     L 78/227 (-1) x0.982 f18 x0.70 l18 x1.40 live x1.05 costs x0.99 nobig x1.06 fall -44 big 43/44 ref [0, 0, 0] days [0, 0, 36] ----
+tp12_late14_exp                    L 78/227 (-1) x1.142 f18 x0.75 l18 x1.53 live x1.12 costs x1.00 nobig x1.12 fall -44 big 43/44 ref [0, 0, 0] days [0, 0, 36] PASS
+futx10_late14_exp                  L 79/227 (+0) x1.029 f18 x1.03 l18 x1.00 live x1.00 costs x1.00 nobig x1.03 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] ----
+futx20_late14_exp                  L 79/227 (+0) x1.000 f18 x1.00 l18 x1.00 live x1.00 costs x1.00 nobig x1.00 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] ----
+tpd5m3_late14_notexp               L 76/227 (-3) x1.381 f18 x1.28 l18 x1.08 live x1.03 costs x1.02 nobig x1.39 fall -44 big 44/44 ref [2, 1, 0] days [0, 0, 36] PASS STRICT
+tpd5m5_late14_notexp               L 79/227 (+0) x0.958 f18 x0.90 l18 x1.06 live x1.05 costs x0.99 nobig x0.97 fall -44 big 44/44 ref [1, 0, 0] days [0, 0, 36] ----
+tpd10m3_late14_notexp              L 77/227 (-2) x1.118 f18 x1.09 l18 x1.03 live x0.98 costs x1.00 nobig x1.12 fall -44 big 43/44 ref [2, 0, 0] days [0, 0, 36] PASS
+tpd3m3_late14_notexp               L 76/228 (-3) x1.346 f18 x1.25 l18 x1.08 live x1.02 costs x1.02 nobig x1.35 fall -44 big 43/44 ref [1, 2, 0] days [1, 0, 35] PASS STRICT
+tp8_late14_notexp                  L 79/227 (+0) x0.953 f18 x0.92 l18 x1.04 live x0.97 costs x0.99 nobig x0.97 fall -44 big 43/44 ref [1, 0, 0] days [0, 0, 36] ----
+tp12_late14_notexp                 L 79/227 (+0) x0.953 f18 x0.92 l18 x1.04 live x1.04 costs x0.99 nobig x0.95 fall -44 big 43/44 ref [0, 0, 0] days [0, 0, 36] ----
+futx10_late14_notexp               L 86/229 (+7) x0.755 f18 x0.93 l18 x0.81 live x0.95 costs x0.97 nobig x0.76 fall -44 big 44/44 ref [1, 0, 0] days [0, 2, 34] ----
+futx20_late14_notexp               L 80/227 (+1) x1.041 f18 x1.04 l18 x1.00 live x1.00 costs x1.00 nobig x1.04 fall -44 big 44/44 ref [0, 0, 0] days [0, 0, 36] ----
+secs 23 of 32

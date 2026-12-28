@@ -1,0 +1,45 @@
+conductor all refusals refused 136 days 16 lost 83 avg -0.81 | admitted 177 lost 109 avg -0.22 | luck 0.36
+conductor same side refused 26 days 7 lost 16 avg -4.58 | admitted 177 lost 109 avg -0.22 | luck 0.11
+conductor summit rules refused 36 days 6 lost 21 avg -0.29 | admitted 177 lost 109 avg -0.22 | luck 0.51
+conductor quant vetoes refused 39 days 10 lost 21 avg -0.14 | admitted 177 lost 109 avg -0.22 | luck 0.55
+conductor_candidate R-021 siblings on expiry refused 104 days 6 lost 56 avg 1.67 | admitted 204 lost 119 avg 0.41 | luck 0.71
+conductor_candidate bench candidate refused 51 days 13 lost 31 avg -1.28 | admitted 40 lost 24 avg 1.07 | luck 0.16
+conductor_f1 bench f1 refused 13 days 1 lost 6 avg 7.26 | admitted 72 lost 47 avg 0.66 | luck 0.95
+conductor_f3 bench f3 refused 104 days 9 lost 62 avg 0.59 | admitted 117 lost 66 avg 0.49 | luck 0.54
+conductor_f4 bench f4 refused 136 days 3 lost 67 avg -0.14 | admitted 216 lost 120 avg -0.36 | luck 0.63
+conductor_f5 bench f5 refused 97 days 14 lost 51 avg -0.41 | admitted 286 lost 152 avg -0.36 | luck 0.35
+conductor_f6 bench f6 refused 105 days 12 lost 63 avg -0.69 | admitted 35 lost 18 avg -0.41 | luck 0.37
+conductor_f1 own rule refused 289 days 25 lost 205 avg -0.85 | admitted 72 lost 47 avg 0.66 | luck 0.06
+conductor_f3 own rule refused 64 days 14 lost 47 avg -1.57 | admitted 117 lost 66 avg 0.49 | luck 0.09
+conductor_f4 own rule refused 884 days 24 lost 497 avg -0.62 | admitted 216 lost 120 avg -0.36 | luck 0.22
+conductor_f6 own rule refused 138 days 15 lost 77 avg -0.91 | admitted 35 lost 18 avg -0.41 | luck 0.25
+conductor since 2 Dec own trades 95 not in m 10 missing from it 56
+conductor_sl since 2 Dec own trades 102 not in m 0 missing from it 39
+conductor_wp60 since 2 Dec own trades 133 not in m 0 missing from it 8
+conductor_d1 since 2 Dec own trades 188 not in m 48 missing from it 1
+conductor_fd since 2 Dec own trades 150 not in m 9 missing from it 0
+conductor_fo since 2 Dec own trades 3 not in m 3 missing from it 141
+conductor_xs since 2 Dec own trades 141 not in m 0 missing from it 0
+conductor_rt since 2 Dec own trades 141 not in m 0 missing from it 0
+conductor_v1 since 2 Dec own trades 94 not in m 38 missing from it 85
+conductor_candidate since 2 Dec own trades 108 not in m 33 missing from it 66
+conductor_m since 2 Dec own trades 141 not in m 0 missing from it 0
+conductor_g1 since 2 Dec own trades 109 not in m 2 missing from it 34
+conductor_g2 since 2 Dec own trades 108 not in m 2 missing from it 35
+conductor_g3 since 2 Dec own trades 109 not in m 3 missing from it 35
+conductor_g4 since 2 Dec own trades 100 not in m 4 missing from it 45
+conductor_f1 since 2 Dec own trades 172 not in m 31 missing from it 0
+conductor_f2 since 2 Dec own trades 141 not in m 0 missing from it 0
+conductor_f3 since 2 Dec own trades 173 not in m 33 missing from it 1
+conductor_f4 since 2 Dec own trades 245 not in m 105 missing from it 1
+conductor_f5 since 2 Dec own trades 306 not in m 167 missing from it 2
+conductor_f6 since 2 Dec own trades 149 not in m 8 missing from it 0
+conductor_ts since 2 Dec own trades 141 not in m 0 missing from it 0
+conductor_alt since 2 Dec own trades 141 not in m 0 missing from it 0
+TAPE 2026-12-08 25900|CE 10:09:01 ask 117.40 | best bid 226.65 | at 10:26:02 bid 226.65 net 92.8 | Nifty 25989.7 -> 26097.8
+TAPE 2026-12-22 25350|CE 14:30:41 ask 45.35 | best bid 78.85 | at 14:35:34 bid 78.85 net 73.6 | Nifty 25384.8 -> 25419.4
+TAPE 2026-11-17 25450|PE 13:04:22 ask 50.00 | best bid 91.00 | at 13:09:30 bid 83.45 net 66.6 | Nifty 25431.6 -> 25384.9
+TAPE 2026-12-14 26000|PE 10:02:57 ask 170.60 | best bid 174.35 | at 10:05:12 bid 153.25 net -10.5 | Nifty 25885.1 -> 25903.9
+TAPE 2026-12-17 25550|CE 11:01:38 ask 188.85 | best bid 197.20 | at 11:31:39 bid 177.95 net -6.1 | Nifty 25572.8 -> 25554.7
+TAPE 2026-12-17 25550|CE 11:01:38 ask 188.85 | best bid 197.20 | at 11:22:15 bid 188.40 net -0.5 | Nifty 25572.8 -> 25575.6
+TAPE 2026-12-14 26000|PE 10:03:10 ask 170.50 | best bid 174.35 | at 10:05:12 bid 153.25 net -10.4 | Nifty 25884.2 -> 25903.9

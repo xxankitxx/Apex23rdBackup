@@ -1,0 +1,25 @@
+nobeat: worker started. Steps begin 4.0 s later, 10 a second (the 24 Dec engine log timing).
+  worker ready (first heartbeat) at 150.6 s, CPU 13.7 s. Now 10 steps a second.
+SHADOW 24 tracking 24 paper pairs. Session a58cb7f9. http://127.0.0.1:9487/shadow-24
+  t+ 2.0 s sent   21 read   20 waiting   1 | last 2 s:  20 frames read, worker CPU 0.53 s = 27 ms CPU a frame
+  t+ 4.1 s sent   41 read   40 waiting   1 | last 2 s:  20 frames read, worker CPU 0.19 s = 9 ms CPU a frame
+  t+ 6.1 s sent   61 read   60 waiting   1 | last 2 s:  20 frames read, worker CPU 0.31 s = 16 ms CPU a frame
+  t+ 8.1 s sent   81 read   80 waiting   1 | last 2 s:  20 frames read, worker CPU 0.11 s = 5 ms CPU a frame
+  t+10.1 s sent  101 read  100 waiting   1 | last 2 s:  20 frames read, worker CPU 0.27 s = 13 ms CPU a frame
+  t+12.1 s sent  121 read  120 waiting   1 | last 2 s:  20 frames read, worker CPU 0.22 s = 11 ms CPU a frame
+  t+14.1 s sent  141 read  140 waiting   1 | last 2 s:  20 frames read, worker CPU 0.16 s = 8 ms CPU a frame
+  t+16.2 s sent  161 read  160 waiting   1 | last 2 s:  20 frames read, worker CPU 0.14 s = 7 ms CPU a frame
+  t+18.2 s sent  181 read  180 waiting   1 | last 2 s:  20 frames read, worker CPU 0.08 s = 4 ms CPU a frame
+  t+20.2 s sent  201 read  200 waiting   1 | last 2 s:  20 frames read, worker CPU 0.16 s = 8 ms CPU a frame
+  t+22.2 s sent  221 read  220 waiting   1 | last 2 s:  20 frames read, worker CPU 0.17 s = 9 ms CPU a frame
+  t+24.2 s sent  241 read  240 waiting   1 | last 2 s:  20 frames read, worker CPU 0.14 s = 7 ms CPU a frame
+  t+26.2 s sent  261 read  260 waiting   1 | last 2 s:  20 frames read, worker CPU 0.16 s = 8 ms CPU a frame
+  t+28.2 s sent  281 read  280 waiting   1 | last 2 s:  20 frames read, worker CPU 0.14 s = 7 ms CPU a frame
+  t+30.2 s sent  301 read  300 waiting   1 | last 2 s:  20 frames read, worker CPU 0.12 s = 6 ms CPU a frame
+  t+32.2 s sent  321 read  320 waiting   1 | last 2 s:  20 frames read, worker CPU 0.19 s = 9 ms CPU a frame
+  t+34.3 s sent  341 read  340 waiting   1 | last 2 s:  20 frames read, worker CPU 0.11 s = 5 ms CPU a frame
+  t+36.3 s sent  361 read  360 waiting   1 | last 2 s:  20 frames read, worker CPU 0.11 s = 5 ms CPU a frame
+  t+38.3 s sent  381 read  380 waiting   1 | last 2 s:  20 frames read, worker CPU 0.11 s = 5 ms CPU a frame
+RESULT paced: sent 398, read 398, most waiting 4, paused False (None); after the first 6 s: 340 frames, worker CPU 2.69 s = 8 ms CPU a frame, 10.5 frames a second read (10 offered)
+close() took 0.46 s wall, raised None, worker code 0
+final report: status Stopped | steps 398 | sent 398 | consumed 398 | issues [] | max_capture_us 3892.1

@@ -1,0 +1,13 @@
+all 98 cuts -2 16 ['33: 48% +0.8', '32: 47% +0.4', '33: 76% +10.8'] diff [27.3  9.9] p [0.0064, 0.0145]
+first half 43 cuts 1 28 ['15: 73% +4.6', '14: 71% +7.0', '14: 64% +4.8'] diff [-9.   0.2] p [0.737, 0.914]
+second half 55 cuts -3 8 ['19: 37% -0.5', '18: 33% -1.7', '18: 72% +11.3'] diff [35.4 11.8] p [0.0, 0.019]
+apex_edge 71 cuts -4 11 ['24: 54% +1.8', '23: 39% -0.6', '24: 75% +10.5'] diff [20.8  8.7] p [0.082, 0.0]
+spot_orb45 27 cuts 9 25 ['9: 33% -2.8', '9: 78% +5.1', '9: 67% +10.8'] diff [33.3 13.6] p [0.153, 0.335]
+without best trade 97 cuts -2 16 ['33: 48% +0.8', '32: 47% +0.4', '32: 75% +8.2'] diff [26.5  7.3] p [0.007, 0.043]
+without best 3 95 cuts -2 13 ['32: 47% +0.2', '31: 48% +1.6', '32: 72% +5.9'] diff [25.   5.7] p [0.018, 0.114]
+leaving out forecast (up minus down, 5 min) [15.2  6.3]
+leaving out reach (target first minus stop first) [21.2  7.5]
+leaving out conditions COUSIN (4 of its 5 inputs) [36.4 11.3]
+leaving out side-now COUSIN (2 of its 4 inputs) [27.3  9.3]
+leaving out books agree (screen rule, share) [15.2  6.5]
+done

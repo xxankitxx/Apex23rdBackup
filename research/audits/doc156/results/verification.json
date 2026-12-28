@@ -1,0 +1,24 @@
+{
+ "complete": false,
+ "finished": 0,
+ "expected": 42,
+ "decimal_checks": 0,
+ "archive_differences": 0,
+ "source": "8399ae02afe8a7d2ad348d5a9d8c8857fc651d61bb4d68b04c07a8449483f3eb",
+ "study": {
+  "engine": "ce0d1145151d4cc36b1bb8e98b1c774b978d03bae18be5f149c2f9f4aaf3e304",
+  "files": {
+   "policy.py": "bd4dc706d49101f3505e768f93fa025823ffff3198fa54b26bdf73c19b7f19aa",
+   "worker156.py": "281699d795da6626a42a87b547f89a8f36a4295add621bbd61ac58d27f48c871"
+  }
+ },
+ "files": {
+  "coverage.csv": "d417916c2f668b501f7002c67bf745da161e7c495d307d0c93fc1dfe355b7d1a",
+  "daily.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+  "events.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+  "pairs.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+  "runs.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+  "summary.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295",
+  "trades.csv": "f01a374e9c81e3db89b3a42940c4d6a5447684986a1296e42bf13f196eed6295"
+ }
+}

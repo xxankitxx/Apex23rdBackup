@@ -1,0 +1,23 @@
+bridge file D:\ApexOptions\research\audits\doc210\live_bridge.py python C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe
+  first beat 7.8s
+SHADOW 24 tracking 24 paper pairs. Session 70beccc1. http://127.0.0.1:9497/shadow-24
+  tracking, caught up 8.4s sent 74
+  held at 8.4s
+  LOG   20.2s SHADOW 24 stopped comparing: Worker heartbeat missing
+  released 22.4s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 207, in main
+    serve(shm, int(parent), Path(root), int(port))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ApexOptions\research\audits\doc210\live_worker.py", line 162, in serve
+    raise RuntimeError(ring.ERROR[failure])
+RuntimeError: Worker heartbeat missing
+RESULT stall: sent 190 read 190 paused True fault Worker heartbeat missing beat 7.759890999994241 tracking 8.363127400007215
+close 0.02s err None code 1
+survivors []
+report Interrupted steps 190 sent 190 issues ['RuntimeError · Worker heartbeat missing']

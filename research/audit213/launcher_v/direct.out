@@ -1,0 +1,10 @@
+old text found in run_apex.py: 1 time(s)
+system: real code: 1 worker line(s) in the warning; other heavy lines 1
+    WARNING ... Stop them before the open: "C:\Users\x\AppData\Local\Programs\Python\Python313\python.exe" -B -m research.audits.doc210.live_worker wnsm_verifier 4242 D:\ApexOptions\data 8
+system: with the fix: 0 worker line(s); other heavy lines 0
+venv: real code: 2 worker line(s) in the warning; other heavy lines 1
+    WARNING ... Stop them before the open: D:\ApexOptions\.venv\Scripts\python.exe -B -m research.audits.doc210.live_worker wnsm_verifier 4242 D:\ApexOptions\data 8780
+    WARNING ... Stop them before the open: D:\ApexOptions\.venv\Scripts\python.exe -B -m research.audits.doc210.live_worker wnsm_verifier 4242 D:\ApexOptions\data 8780
+venv: with the fix: 0 worker line(s); other heavy lines 0
+fixed copy, the test's three cases: True True True
+fixed copy, another research job is still listed: [(9, 'python -B -m research.audits.doc210.diagnose_handoff --deployed')]

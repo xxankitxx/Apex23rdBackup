@@ -1,0 +1,102 @@
+
+1 SQ-FAIL
+  sq edge-5
+    30 days   trades 72>86 lost 43>67 avg +1.53>+0.19 | day +4.54>+0.99 losing days 16>20 gain -3.56 (-9.87,+2.23) odd +1.00 even -8.11 no best day -4.40 | added 14 avg -1.97 lost 12; removed 0 avg +nan (winners 0); re-priced 52 -4.17>-5.43; changed days 27
+    early 16  trades 36>40 lost 20>32 avg +5.34>+2.03 | day +10.48>+3.26 losing days 6>8 gain -7.22 (-16.06,+0.37) odd -10.06 even -4.38 no best day -8.60 | added 4 avg -0.57 lost 3; removed 0 avg +nan (winners 0); re-priced 27 -2.14>-6.18; changed days 14
+    two years trades 785>859 lost 542>664 avg -1.58>-1.47 | day -2.69>-2.70 losing days 252>275 gain -0.01 (-0.87,+0.79) odd -0.74 even +0.73 no best day -0.06 | added 77 avg -1.10 lost 67; removed 3 avg -4.89 (winners 0); re-priced 389 -6.73>-6.61; changed days 279
+  sq middle
+    30 days   trades 72>79 lost 43>53 avg +1.53>+0.84 | day +4.54>+2.51 losing days 16>16 gain -2.03 (-6.86,+1.93) odd +2.59 even -6.65 no best day -2.59 | added 7 avg -1.29 lost 5; removed 0 avg +nan (winners 0); re-priced 30 -6.60>-7.75; changed days 17
+    early 16  trades 36>38 lost 20>23 avg +5.34>+4.75 | day +10.48>+9.92 losing days 6>4 gain -0.57 (-4.71,+3.02) odd -0.61 even -0.52 no best day -1.33 | added 2 avg +13.52 lost 0; removed 0 avg +nan (winners 0); re-priced 12 -4.36>-7.59; changed days 10
+    two years trades 785>821 lost 542>606 avg -1.58>-1.61 | day -2.69>-2.83 losing days 252>268 gain -0.13 (-0.79,+0.46) odd -0.24 even -0.03 no best day -0.18 | added 38 avg -3.52 lost 34; removed 2 avg -7.07 (winners 0); re-priced 246 -8.10>-7.95; changed days 198
+  sq far edge
+    30 days   trades 72>73 lost 43>44 avg +1.53>+1.65 | day +4.54>+5.12 losing days 16>16 gain +0.57 (-0.01,+1.28) odd +0.86 even +0.29 no best day +0.24 | added 1 avg -13.41 lost 1; removed 0 avg +nan (winners 0); re-priced 10 -12.99>-10.59; changed days 9
+    early 16  trades 36>36 lost 20>20 avg +5.34>+5.61 | day +10.48>+11.11 losing days 6>5 gain +0.62 (+0.19,+1.20) odd +1.25 even +0.00 no best day +0.41 | added 0 avg +nan lost 0; removed 0 avg +nan (winners 0); re-priced 3 -15.36>-12.15; changed days 3
+    two years trades 785>789 lost 542>552 avg -1.58>-1.49 | day -2.69>-2.55 losing days 252>254 gain +0.14 (-0.06,+0.35) odd +0.35 even -0.06 no best day +0.13 | added 4 avg -6.27 lost 4; removed 0 avg +nan (winners 0); re-priced 86 -10.82>-9.78; changed days 73
+
+2 SQ-MORE
+  sq box .8
+    30 days   trades 72>113 lost 43>73 avg +1.53>+0.17 | day +4.54>+1.08 losing days 16>18 gain -3.46 (-9.39,+2.75) odd -7.53 even +0.61 no best day -5.49 | added 54 avg -3.56 lost 40; removed 13 avg -7.82 (winners 3); re-priced 0 +nan>+nan; changed days 27
+    early 16  trades 36>56 lost 20>31 avg +5.34>+5.49 | day +10.48>+17.46 losing days 6>4 gain +6.97 (-2.19,+17.04) odd -0.69 even +14.64 no best day +2.23 | added 26 avg +4.54 lost 15; removed 6 avg +0.52 (winners 2); re-priced 0 +nan>+nan; changed days 14
+    two years trades 785>1337 lost 542>923 avg -1.58>-1.03 | day -2.69>-2.89 losing days 252>286 gain -0.20 (-1.97,+1.68) odd -1.44 even +1.04 no best day -0.75 | added 686 avg +0.09 lost 468; removed 134 avg +1.50 (winners 47); re-priced 0 +nan>+nan; changed days 372
+  sq 10-min box
+    30 days   trades 72>123 lost 43>84 avg +1.53>-0.17 | day +4.54>-0.95 losing days 16>17 gain -5.49 (-14.06,+2.40) odd -7.46 even -3.52 no best day -6.86 | added 98 avg -1.77 lost 69; removed 47 avg -0.89 (winners 19); re-priced 0 +nan>+nan; changed days 29
+    early 16  trades 36>65 lost 20>38 avg +5.34>+4.83 | day +10.48>+19.22 losing days 6>6 gain +8.73 (-1.43,+19.29) odd +8.65 even +8.82 no best day +5.12 | added 53 avg +4.13 lost 32; removed 24 avg +4.05 (winners 10); re-priced 0 +nan>+nan; changed days 16
+    two years trades 785>1380 lost 542>962 avg -1.58>-1.39 | day -2.69>-4.20 losing days 252>297 gain -1.51 (-3.14,+0.09) odd -2.48 even -0.54 no best day -1.79 | added 905 avg -1.10 lost 633; removed 310 avg -1.04 (winners 97); re-priced 0 +nan>+nan; changed days 401
+  sq day .10%
+    30 days   trades 72>74 lost 43>44 avg +1.53>+1.53 | day +4.54>+4.55 losing days 16>17 gain +0.01 (-1.13,+1.16) odd +0.15 even -0.13 no best day -0.45 | added 6 avg -6.59 lost 5; removed 4 avg -10.76 (winners 0); re-priced 0 +nan>+nan; changed days 6
+    early 16  trades 36>38 lost 20>22 avg +5.34>+4.49 | day +10.48>+8.69 losing days 6>6 gain -1.79 (-4.47,+0.35) odd +0.70 even -4.28 no best day -2.28 | added 3 avg +1.35 lost 2; removed 1 avg +25.95 (winners 1); re-priced 0 +nan>+nan; changed days 3
+    two years trades 785>919 lost 542>637 avg -1.58>-1.72 | day -2.69>-3.27 losing days 252>276 gain -0.58 (-1.26,+0.11) odd -0.83 even -0.33 no best day -0.72 | added 165 avg -2.92 lost 120; removed 31 avg -4.51 (winners 6); re-priced 0 +nan>+nan; changed days 125
+
+3 FB-MORE
+  rv 10 min old
+    30 days   trades 32>34 lost 20>22 avg -0.22>-1.49 | day -0.13>-1.45 losing days 13>14 gain -1.32 (-3.22,+0.16) odd +0.00 even -2.65 no best day -1.54 | added 4 avg -9.25 lost 3; removed 2 avg +3.33 (winners 1); re-priced 0 +nan>+nan; changed days 4
+    early 16  trades 12>13 lost 7>7 avg -1.03>-0.37 | day -0.84>-0.26 losing days 6>6 gain +0.58 (+0.00,+1.74) odd +0.00 even +1.16 no best day +0.00 | added 1 avg +7.67 lost 0; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 1
+    two years trades 411>526 lost 224>284 avg +0.08>+0.32 | day +0.13>+0.37 losing days 135>149 gain +0.24 (-0.23,+0.71) odd +0.15 even +0.33 no best day +0.15 | added 124 avg +1.13 lost 65; removed 9 avg +0.19 (winners 4); re-priced 0 +nan>+nan; changed days 105
+  rv expiry too
+    30 days   trades 32>39 lost 20>25 avg -0.22>-0.66 | day -0.13>-1.03 losing days 13>16 gain -0.91 (-2.19,+0.00) odd +0.00 even -1.81 no best day -1.06 | added 7 avg -2.67 lost 5; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 4
+    early 16  trades 12>20 lost 7>11 avg -1.03>+0.64 | day -0.84>+0.60 losing days 6>7 gain +1.43 (-3.26,+6.13) odd +2.40 even +0.47 no best day -0.36 | added 8 avg +3.15 lost 4; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 4
+    two years trades 411>510 lost 224>284 avg +0.08>-0.06 | day +0.13>+0.01 losing days 135>169 gain -0.12 (-0.66,+0.47) odd -0.20 even -0.03 no best day -0.27 | added 99 avg -0.64 lost 60; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 64
+  rv yesterday too
+    30 days   trades 32>50 lost 20>33 avg -0.22>-1.26 | day -0.13>-2.38 losing days 13>13 gain -2.25 (-4.81,+0.14) odd -1.89 even -2.62 no best day -2.97 | added 21 avg -1.63 lost 14; removed 3 avg +7.34 (winners 2); re-priced 0 +nan>+nan; changed days 15
+    early 16  trades 12>20 lost 7>12 avg -1.03>+0.19 | day -0.84>+0.69 losing days 6>7 gain +1.52 (-5.41,+9.18) odd +9.28 even -6.23 no best day -2.07 | added 11 avg +2.97 lost 6; removed 3 avg +5.50 (winners 2); re-priced 0 +nan>+nan; changed days 5
+    two years trades 411>664 lost 224>372 avg +0.08>+0.02 | day +0.13>+0.14 losing days 135>167 gain +0.01 (-0.78,+0.84) odd -0.67 even +0.69 no best day -0.12 | added 278 avg -0.37 lost 163; removed 25 avg -3.33 (winners 10); re-priced 0 +nan>+nan; changed days 150
+
+4 NB-AGAIN
+  nb again 5
+    30 days   trades 46>69 lost 15>28 avg +0.64>-0.67 | day +0.96>-1.26 losing days 9>13 gain -2.22 (-6.64,+1.71) odd -4.23 even -0.21 no best day -3.19 | added 23 avg -3.29 lost 13; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 10
+    early 16  trades 33>43 lost 16>20 avg -0.44>-0.51 | day -0.99>-2.04 losing days 7>8 gain -1.05 (-4.93,+2.61) odd +0.12 even -2.22 no best day -2.48 | added 10 avg -0.77 lost 4; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 5
+    two years trades 919>1375 lost 395>610 avg -0.26>-0.35 | day -0.55>-1.32 losing days 178>200 gain -0.76 (-1.86,+0.30) odd -0.20 even -1.32 no best day -1.02 | added 470 avg -0.56 lost 222; removed 14 avg -1.38 (winners 7); re-priced 0 +nan>+nan; changed days 171
+  nb again 15
+    30 days   trades 46>64 lost 15>25 avg +0.64>-0.47 | day +0.96>-1.36 losing days 9>12 gain -2.33 (-5.21,+0.26) odd -2.72 even -1.94 no best day -3.08 | added 18 avg -3.29 lost 10; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 9
+    early 16  trades 33>41 lost 16>19 avg -0.44>-0.34 | day -0.99>-1.57 losing days 7>8 gain -0.58 (-3.98,+2.55) odd +0.00 even -1.16 no best day -1.98 | added 8 avg +0.07 lost 3; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 3
+    two years trades 919>1265 lost 395>564 avg -0.26>-0.49 | day -0.55>-1.71 losing days 178>202 gain -1.15 (-2.00,-0.26) odd -0.67 even -1.64 no best day -1.34 | added 349 avg -1.16 lost 171; removed 3 avg -8.83 (winners 1); re-priced 0 +nan>+nan; changed days 146
+  nb again 30
+    30 days   trades 46>57 lost 15>21 avg +0.64>-0.12 | day +0.96>-0.35 losing days 9>11 gain -1.31 (-3.62,+0.90) odd -1.06 even -1.56 no best day -2.18 | added 11 avg -3.28 lost 6; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 7
+    early 16  trades 33>39 lost 16>19 avg -0.44>-0.79 | day -0.99>-2.39 losing days 7>8 gain -1.39 (-4.57,+0.58) odd +0.00 even -2.79 no best day -1.80 | added 6 avg -2.74 lost 3; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 3
+    two years trades 919>1163 lost 395>524 avg -0.26>-0.44 | day -0.55>-1.27 losing days 178>191 gain -0.71 (-1.59,+0.17) odd -0.12 even -1.31 no best day -0.97 | added 244 avg -1.09 lost 129; removed 0 avg +nan (winners 0); re-priced 0 +nan>+nan; changed days 127
+
+5 CH-RENT
+  ch rent 1.25
+    30 days   trades 130>84 lost 62>37 avg -0.95>-0.58 | day -2.79>-1.49 losing days 13>11 gain +1.30 (-3.68,+6.17) odd -1.79 even +4.39 no best day -0.24 | added 30 avg -2.05 lost 15; removed 76 avg -1.80 (winners 36); re-priced 0 +nan>+nan; changed days 21
+    early 16  trades 86>59 lost 39>26 avg +2.02>+3.30 | day +7.15>+9.64 losing days 5>3 gain +2.48 (-7.40,+12.59) odd +11.35 even -6.38 no best day -0.49 | added 17 avg +10.10 lost 3; removed 44 avg +3.43 (winners 28); re-priced 0 +nan>+nan; changed days 11
+    two years trades 1277>886 lost 590>391 avg -0.15>+0.19 | day -1.09>+0.19 losing days 179>146 gain +1.28 (+0.12,+2.42) odd +1.29 even +1.27 no best day +1.12 | added 176 avg -0.24 lost 76; removed 567 avg -0.70 (winners 292); re-priced 0 +nan>+nan; changed days 256
+  ch rent 1.5
+    30 days   trades 130>67 lost 62>29 avg -0.95>-0.59 | day -2.79>-1.06 losing days 13>11 gain +1.73 (-3.50,+6.69) odd -3.13 even +6.58 no best day +0.42 | added 29 avg -4.00 lost 17; removed 92 avg -2.18 (winners 42); re-priced 0 +nan>+nan; changed days 21
+    early 16  trades 86>42 lost 39>23 avg +2.02>+1.95 | day +7.15>+3.96 losing days 5>4 gain -3.19 (-12.87,+6.17) odd -0.68 even -5.70 no best day -6.03 | added 15 avg +6.44 lost 8; removed 59 avg +3.20 (winners 35); re-priced 0 +nan>+nan; changed days 12
+    two years trades 1277>641 lost 590>277 avg -0.15>+0.47 | day -1.09>+0.42 losing days 179>113 gain +1.50 (+0.13,+2.85) odd +2.10 even +0.91 no best day +1.28 | added 177 avg +1.06 lost 77; removed 813 avg -0.38 (winners 423); re-priced 0 +nan>+nan; changed days 293
+  ch rent 2.0
+    30 days   trades 130>24 lost 62>7 avg -0.95>+0.89 | day -2.79>+0.62 losing days 13>4 gain +3.40 (-3.64,+10.60) odd +5.07 even +1.74 no best day +0.88 | added 10 avg +1.11 lost 3; removed 116 avg -1.15 (winners 58); re-priced 0 +nan>+nan; changed days 22
+    early 16  trades 86>27 lost 39>15 avg +2.02>-1.96 | day +7.15>-3.71 losing days 5>7 gain -10.86 (-19.45,-2.58) odd -2.37 even -19.36 no best day -13.37 | added 15 avg -0.23 lost 8; removed 74 avg +3.02 (winners 42); re-priced 0 +nan>+nan; changed days 12
+    two years trades 1277>355 lost 590>155 avg -0.15>-0.04 | day -1.09>-0.04 losing days 179>77 gain +1.05 (-0.39,+2.48) odd +1.28 even +0.83 no best day +0.86 | added 114 avg +1.45 lost 47; removed 1036 avg -0.01 (winners 554); re-priced 0 +nan>+nan; changed days 312
+
+8 ITM-HOLD
+  iv hold 2
+    two years trades 954>862 lost 499>468 avg +0.76>+0.02 | day +13.49>-0.53 losing days 57>62 gain -14.02 (-27.95,-1.29) odd -11.24 even -16.86 no best day -15.50 | added 862 avg +0.02 lost 468; removed 954 avg +0.76 (winners 455); re-priced 0 +nan>+nan; changed days 101
+  iv hold 3
+    two years trades 954>766 lost 499>412 avg +0.76>+0.49 | day +13.49>+6.28 losing days 57>55 gain -7.21 (-22.89,+6.85) odd -4.09 even -10.39 no best day -9.19 | added 766 avg +0.49 lost 412; removed 954 avg +0.76 (winners 455); re-priced 0 +nan>+nan; changed days 101
+  iv hold 5
+    two years trades 954>643 lost 499>349 avg +0.76>-0.04 | day +13.49>-0.82 losing days 57>57 gain -14.31 (-31.53,+1.36) odd -19.26 even -9.27 no best day -15.79 | added 643 avg -0.04 lost 349; removed 954 avg +0.76 (winners 455); re-priced 0 +nan>+nan; changed days 101
+
+random times and sides, same exits: tape 30 days / early / two years
+sq | 710 avg -1.22 lost 70% | 380 avg +0.92 lost 64% | 2838 avg -0.71 lost 69%
+rv | 709 avg -0.90 lost 59% | 378 avg -0.11 lost 59% | 2839 avg -0.69 lost 58%
+nb | 714 avg -1.03 lost 45% | 376 avg +0.23 lost 42% | 2839 avg -0.66 lost 45%
+iv | 0 avg +nan lost nan% | 0 avg +nan lost nan% | 606 avg -0.49 lost 55%
+
+bases on two years, split
+  sq base expiry: 196 trades 85 days lost 70% avg -1.69 (-3.61,+0.36) without best 2 -2.32
+  sq base normal: 589 trades 305 days lost 69% avg -1.55 (-2.52,-0.53) without best 2 -1.87
+  sq base 1st half: 445 trades 206 days lost 70% avg -1.90 (-3.11,-0.64) without best 2 -2.33
+  sq base 2nd half: 340 trades 184 days lost 68% avg -1.17 (-2.57,+0.18) without best 2 -1.55
+  rv base normal: 411 trades 267 days lost 55% avg +0.08 (-0.96,+1.12) without best 2 -0.02
+  rv base 1st half: 182 trades 123 days lost 55% avg -0.29 (-1.72,+1.22) without best 2 -0.51
+  rv base 2nd half: 229 trades 144 days lost 54% avg +0.37 (-0.99,+1.73) without best 2 +0.20
+  nb base normal: 919 trades 306 days lost 43% avg -0.26 (-1.01,+0.51) without best 2 -0.53
+  nb base 1st half: 497 trades 151 days lost 44% avg -0.26 (-1.32,+0.83) without best 2 -0.73
+  nb base 2nd half: 422 trades 155 days lost 41% avg -0.27 (-1.26,+0.75) without best 2 -0.71
+  ch base normal: 1277 trades 317 days lost 46% avg -0.15 (-0.76,+0.46) without best 2 -0.34
+  ch base 1st half: 721 trades 160 days lost 46% avg -0.27 (-1.06,+0.52) without best 2 -0.57
+  ch base 2nd half: 556 trades 157 days lost 47% avg -0.00 (-0.88,+0.90) without best 2 -0.35
+  iv hold 1 expiry: 954 trades 101 days lost 52% avg +0.76 (-0.57,+2.13) without best 2 +0.35
+  iv hold 1 1st half: 510 trades 51 days lost 56% avg -0.01 (-1.83,+2.17) without best 2 -0.69
+  iv hold 1 2nd half: 444 trades 50 days lost 48% avg +1.65 (+0.07,+3.41) without best 2 +0.94

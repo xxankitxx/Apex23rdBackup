@@ -269,7 +269,7 @@ class Strategy:
             aei = s_coil + s_bn + s_hw + s_break
             if aei >= thresh:
                 self.last_sig[side] = i
-                parts = ["coil"]
+                parts = ["coil"] if s_coil > 0 else []      # 24 Dec: the record named a tight box that was not there
                 if s_bn > 0:
                     parts.append("bnf")
                 if s_hw > 0:

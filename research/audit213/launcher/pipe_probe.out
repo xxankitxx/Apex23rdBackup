@@ -1,0 +1,2 @@
+system | exit 0 | sent 10000000 | 16424 jobs_bytes=10000000 saw_end_of_pipe
+venv | exit 0 | sent 10000000 | 2132 jobs_bytes=10000000 saw_end_of_pipe

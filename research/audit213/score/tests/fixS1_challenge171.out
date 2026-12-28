@@ -1,0 +1,21 @@
+PASS same-second restore retains measured log size and the next write checks actual capacity
+PASS restart stat denial exposes missing detail without doubling an existing row
+PASS a missing detail file after restart can be recreated in the same second
+PASS warm pause, changed strike and reconnected references survive repeated restoration
+PASS same-day policy changes reset the historical group
+PASS warm restore retains independent flat and held counts, closing does not lose flat data
+PASS negative valid count cannot poison the rest of the session
+PASS impossible reference cannot poison the rest of the session
+PASS nonarray flat epochs cannot poison the rest of the session
+PASS missing nested CE cannot poison the rest of the session
+PASS missing nested fill denominator cannot poison the rest of the session
+PASS null in chart history cannot poison the rest of the session
+PASS null in close ledger cannot poison the rest of the session
+PASS invalid chronology cannot poison the rest of the session
+PASS a failed detail append is retried with the original evidence sequence
+PASS a same-second decision survives and does not count as another second
+PASS terminal close is captured once at the session boundary
+PASS restart with a sale preserves the original fill and marks the missing live interval
+PASS a different known gateway build cannot provide the next run’s analysis, the journal and health survive
+PASS a close whose append failed on the last live second is written on a terminal publication
+{ passed: 20, failed: 0 }

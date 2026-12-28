@@ -1,0 +1,5 @@
+E1 default: mode live, PAPER_ONLY True -> comparison starts: True
+E1 FEED_SYNC_DISPATCH (thread boost path taken in main): True
+as it stands : passes 3 | after_step calls 3 | loop_ms given to _loop_stat = [0.0, 0.0, 0.0]
+block moved  : passes 3 | after_step calls 3 | loop_ms given to _loop_stat = [30.3, 30.4, 30.7]
+log lines: ['starting in live mode · code verifier', 'audio: off', 'starting in live mode · code verifier']

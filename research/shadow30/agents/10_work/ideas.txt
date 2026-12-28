@@ -1,0 +1,155 @@
+                        idea           set             book   n0  avg0   n1  avg1  chg  cd  lost0  lost1  gain     lo    hi   odd   even  wobest  up  dn  early  e_n0  e_n1  e_avg0  e_avg1  winners_lost  losers_cut  beats_random  e_dropped_avg  dropped_avg
+0                    1 trend           >=0        m2.0_s0.4   34 -0.50   30 -0.25    4   4     23     20  0.30   0.00  0.64  0.39   0.22    0.14   3   1  -0.99    24    18    1.54    1.40           1.0         3.0          0.57           1.96        -2.36
+1                    1 trend           >=0        m2.0_s0.5   23  1.31   20  1.80    3   3     14     12  0.18  -0.01  0.49  0.39  -0.03    0.02   2   1  -0.82    21    16    1.01    0.80           1.0         2.0          0.58           1.70        -1.91
+2                    1 trend           >=0  m2.0_s0.5_novol   57 -0.27   43 -0.09   14  12     36     27  0.27  -0.51  1.00  0.75  -0.21    0.02   8   4  -0.40    41    30    0.09   -0.01           5.0         9.0          0.51           0.35        -0.80
+3                    1 trend           >=0     futures_only  236  0.07   99 -0.27  137  30    145     62 -0.68  -3.75  2.38 -1.12  -0.25   -1.45  15  15   4.71   199    80   -0.45    0.36          54.0        83.0          0.32          -1.00         0.31
+4                    1 trend           >=0     random_entry  164 -0.68   82 -1.09   82  28    107     53  0.59  -5.76  5.72  2.66  -1.49   -0.52  20   8   4.99    86    43   -2.28   -2.33          28.0        54.0          0.34          -2.23        -0.27
+5                    1 trend          >=20        m2.0_s0.4   34 -0.50   26  1.61    8   7     23     16  2.69   0.43  5.98  0.72   4.65    0.98   6   1   0.07    24    16    1.54    2.59           1.0         7.0          1.00          -0.58        -7.36
+6                    1 trend          >=20        m2.0_s0.5   23  1.31   18  3.73    5   4     14     10  1.92   0.02  5.27  0.39   3.45    0.19   3   1   0.36    21    14    1.01    2.23           1.0         4.0          0.97          -1.41        -7.40
+7                    1 trend          >=20  m2.0_s0.5_novol   57 -0.27   36  1.55   21  16     36     21  3.01   0.28  6.70  1.19   4.82    1.31  11   5   1.78    41    25    0.09    1.37           6.0        15.0          0.97          -1.92        -3.39
+8                    1 trend          >=20     futures_only  236  0.07   76  1.02  160  30    145     45  3.66  -0.00  7.66  1.43   5.89    2.37  18  12   6.77   199    62   -0.45    0.97          60.0       100.0          0.92          -1.10        -0.39
+9                    1 trend          >=20     random_entry  164 -0.68   53 -1.32  111  29    107     37  1.07  -5.14  6.55  2.55  -0.40   -0.02  19  10   8.05    86    28   -2.28   -1.71          41.0        70.0          0.27          -2.55        -0.37
+10                   1 trend          >=40        m2.0_s0.4   34 -0.50   23  1.84   11  10     23     14  2.69   0.37  6.04  1.09   4.29    0.99   8   2  -0.15    24    14    1.54    2.69           2.0         9.0          0.97          -0.07        -5.38
+11                   1 trend          >=40        m2.0_s0.5   23  1.31   16  4.58    7   6     14      8  2.12   0.15  5.55  0.76   3.48    0.39   5   1   0.26    21    12    1.01    2.44           1.0         6.0          0.97          -0.88        -6.15
+12                   1 trend          >=40  m2.0_s0.5_novol   57 -0.27   30  2.07   27  20     36     17  3.21   0.29  6.87  1.54   4.89    1.53  14   6   2.55    41    18    0.09    2.55           8.0        19.0          0.95          -1.84        -2.86
+13                   1 trend          >=40     futures_only  236  0.07   60  1.08  176  30    145     36  3.17  -1.00  7.24  1.78   4.56    1.86  17  13   5.30   199    45   -0.45    1.02          67.0       109.0          0.92          -0.88        -0.28
+14                   1 trend          >=40     random_entry  164 -0.68   35 -2.49  129  29    107     26  0.71  -5.64  6.98  2.23  -0.82   -1.06  17  12  10.08    86    19   -2.28   -0.78          48.0        81.0          0.13          -2.71        -0.18
+15         2 lower coherence        S>=0.3        m2.0_s0.4   34 -0.50   37 -0.59    3   3     23     24 -0.16  -0.59  0.11  0.11  -0.43   -0.22   2   1   0.34    24    25    1.54    1.70           NaN         NaN           NaN            NaN          NaN
+16         2 lower coherence        S>=0.2        m2.0_s0.4   34 -0.50   41 -1.18    7   7     23     28 -1.06  -2.21 -0.12  0.10  -2.22   -1.15   2   5   0.21    24    28    1.54    1.45           NaN         NaN           NaN            NaN          NaN
+17         2 lower coherence        S>=0.0        m2.0_s0.4   34 -0.50   50 -1.68   16  14     23     36 -2.12  -3.64 -0.76 -1.72  -2.51   -2.29   3  11  -0.29    24    35    1.54    0.97           NaN         NaN           NaN            NaN          NaN
+18          3 no regime gate  S_novol>=0.4        m2.0_s0.4   34 -0.50  197  0.50  164  28     23    119  3.31  -0.78  7.55  3.74   2.89    2.12  15  13  -5.05    24   161    1.54   -0.57           NaN         NaN           NaN            NaN          NaN
+19          3 no regime gate  S_novol>=0.5        m2.0_s0.4   34 -0.50  175  0.36  142  27     23    104  2.43  -1.95  7.07  2.05   2.81    1.21  12  15  -1.26    24   137    1.54   -0.17           NaN         NaN           NaN            NaN          NaN
+20          3 no regime gate  S_novol>=0.6        m2.0_s0.4   34 -0.50  144  0.24  111  27     23     84  2.42  -2.19  6.67  1.14   3.69    1.19  11  16   0.56    24   121    1.54    0.08           NaN         NaN           NaN            NaN          NaN
+21  4 no volume test + trend           >=0        m2.0_s0.5   23  1.31   43 -0.09   23  16     14     27 -1.31  -3.35  0.76  0.48  -3.09   -1.99   7  12  -1.59    21    30    1.01   -0.01           NaN         NaN           NaN            NaN          NaN
+22  4 no volume test + trend          >=20        m2.0_s0.5   23  1.31   36  1.55   18  13     14     21  1.43  -1.23  4.99  0.92   1.94   -0.32   9   9   0.58    21    25    1.01    1.37           NaN         NaN           NaN            NaN          NaN
+23  4 no volume test + trend          >=40        m2.0_s0.5   23  1.31   30  2.07   14  11     14     17  1.63  -1.21  5.16  1.26   2.01   -0.11  10   7   1.36    21    18    1.01    2.55           NaN         NaN           NaN            NaN          NaN
+24              5 exit shape         12/20        m2.0_s0.4   34 -0.79   34 -0.89   19  16     22     25 -0.49  -1.90  1.07 -0.15  -0.83   -1.04   4  12  -3.22    24    24    2.27    0.48           NaN         NaN           NaN            NaN          NaN
+25              5 exit shape          12/6        m2.0_s0.4   34 -0.79   34 -0.05   19  16     22     19  0.80   0.26  1.36  0.73   0.88    0.64  13   3   0.09    24    24    2.27    2.30           NaN         NaN           NaN            NaN          NaN
+26              5 exit shape          half        m2.0_s0.4   34 -0.79   34 -0.91   16  14     22     22 -0.13  -0.66  0.35  0.33  -0.60   -0.26   8   6  -2.18    24    24    2.27    0.93           NaN         NaN           NaN            NaN          NaN
+27       6 no follow-through         nft60        m2.0_s0.4   34 -0.79   34 -1.87    8   8     22     25 -0.97  -3.53  1.01 -0.53  -1.42   -1.53   5   3  -4.58    24    24    2.27   -0.44           NaN         NaN           NaN            NaN          NaN
+28       6 no follow-through        nft120        m2.0_s0.4   34 -0.79   34 -0.41    7   7     22     24  0.50  -0.37  1.46  0.21   0.79    0.06   5   2  -1.19    24    24    2.27    1.49           NaN         NaN           NaN            NaN          NaN
+29       6 no follow-through        nft180        m2.0_s0.4   34 -0.79   34 -0.49    5   5     22     23  0.40  -0.16  1.09  0.06   0.74    0.06   4   1   0.10    24    24    2.27    2.33           NaN         NaN           NaN            NaN          NaN
+30            8 wait to hold           15s        m2.0_s0.4   34 -0.79   17  0.24   34  20     22     11  1.09  -0.42  2.68  2.28  -0.10    0.52  12   8  -6.74    24    13    2.27   -3.79           NaN         NaN           NaN            NaN          NaN
+31            8 wait to hold           30s        m2.0_s0.4   34 -0.79   21 -2.30   34  20     22     15 -0.67  -3.61  1.91  2.84  -4.18   -1.31  12   8  -4.32    24    13    2.27   -0.59           NaN         NaN           NaN            NaN          NaN
+32            8 wait to hold           60s        m2.0_s0.4   34 -0.79   18 -3.46   34  20     22     14 -1.09  -3.38  1.37  1.90  -4.07   -1.74  10  10  -7.07    24    14    2.27   -3.83           NaN         NaN           NaN            NaN          NaN
+33               7 buy again          5min        m2.0_s0.4   34 -0.79   42 -1.42    9   8     22     28 -1.21  -2.35 -0.14 -0.44  -1.98   -1.50   2   6  -1.51    24    32    2.27    0.99           NaN         NaN           NaN            NaN          NaN
+34               7 buy again         10min        m2.0_s0.4   34 -0.79   43 -1.26   10   9     22     28 -1.04  -2.17  0.06 -0.44  -1.64   -1.33   3   6  -1.51    24    32    2.27    0.99           NaN         NaN           NaN            NaN          NaN
+35               7 buy again         20min        m2.0_s0.4   34 -0.79   45 -1.38   12  11     22     30 -1.32  -2.53 -0.16 -0.44  -2.20   -1.62   3   8  -2.14    24    33    2.27    0.77           NaN         NaN           NaN            NaN          NaN
+36              5 exit shape         12/20        m2.0_s0.5   23  1.05   23  1.39   15  13     13     15 -0.22  -1.78  1.36  0.01  -0.44   -0.76   4   9  -2.72    21    21    1.60   -0.14           NaN         NaN           NaN            NaN          NaN
+37              5 exit shape          12/6        m2.0_s0.5   23  1.05   23  1.66   15  13     13     11  0.45  -0.20  1.10  0.50   0.39    0.27  10   3  -0.01    21    21    1.60    1.59           NaN         NaN           NaN            NaN          NaN
+38              5 exit shape          half        m2.0_s0.5   23  1.05   23  0.65   12  11     13     14 -0.34  -0.82  0.12  0.10  -0.77   -0.43   5   6  -2.10    21    21    1.60    0.12           NaN         NaN           NaN            NaN          NaN
+39       6 no follow-through         nft60        m2.0_s0.5   23  1.05   23 -1.33    5   5     13     16 -1.64  -4.00  0.03 -0.73  -2.55   -1.82   2   3  -3.80    21    21    1.60   -0.93           NaN         NaN           NaN            NaN          NaN
+40       6 no follow-through        nft120        m2.0_s0.5   23  1.05   23  1.29    5   5     13     14  0.18  -0.11  0.48  0.25   0.10    0.04   4   1  -0.85    21    21    1.60    0.96           NaN         NaN           NaN            NaN          NaN
+41       6 no follow-through        nft180        m2.0_s0.5   23  1.05   23  1.21    3   3     13     13  0.12  -0.01  0.31  0.04   0.20    0.02   2   1   0.06    21    21    1.60    1.65           NaN         NaN           NaN            NaN          NaN
+42            8 wait to hold           15s        m2.0_s0.5   23  1.05   12  2.41   23  16     13      7  0.19  -1.31  1.78  1.57  -1.19   -0.42   8   8  -5.00    21    10    1.60   -4.35           NaN         NaN           NaN            NaN          NaN
+43            8 wait to hold           30s        m2.0_s0.5   23  1.05   15 -2.18   23  16     13     11 -1.97  -5.20  0.61  2.08  -6.01   -2.65   7   9  -2.41    21    10    1.60    0.08           NaN         NaN           NaN            NaN          NaN
+44            8 wait to hold           60s        m2.0_s0.5   23  1.05   15 -1.66   23  16     13     11 -1.69  -3.84  0.54  0.90  -4.29   -2.36   7   9  -5.53    21    12    1.60   -4.21           NaN         NaN           NaN            NaN          NaN
+45               7 buy again          5min        m2.0_s0.5   23  1.05   29  0.32    7   6     13     17 -0.62  -1.51  0.23 -0.44  -0.80   -0.89   2   4  -0.62    21    26    1.60    0.94           NaN         NaN           NaN            NaN          NaN
+46               7 buy again         10min        m2.0_s0.5   23  1.05   30  0.50    8   7     13     17 -0.44  -1.39  0.46 -0.44  -0.43   -0.70   3   4  -0.62    21    26    1.60    0.94           NaN         NaN           NaN            NaN          NaN
+47               7 buy again         20min        m2.0_s0.5   23  1.05   32  0.21   10   9     13     19 -0.72  -1.69  0.23 -0.44  -0.99   -0.99   3   6  -1.21    21    27    1.60    0.67           NaN         NaN           NaN            NaN          NaN
+48              5 exit shape         12/20  m2.0_s0.5_novol   57 -0.28   57  0.28   29  20     34     38  0.43  -1.12  2.11  0.90  -0.03   -0.08   8  12  -4.22    41    41    0.84   -0.61           NaN         NaN           NaN            NaN          NaN
+49              5 exit shape          12/6  m2.0_s0.5_novol   57 -0.28   57  0.08   30  21     34     31  0.65  -0.19  1.42  0.79   0.52    0.52  16   5  -0.29    41    41    0.84    0.69           NaN         NaN           NaN            NaN          NaN
+50              5 exit shape          half  m2.0_s0.5_novol   57 -0.28   57  0.38   25  18     34     32  1.18  -0.85  4.32  0.19   2.17   -0.35   9   9  -2.55    41    41    0.84   -0.11           NaN         NaN           NaN            NaN          NaN
+51       6 no follow-through         nft60  m2.0_s0.5_novol   57 -0.28   57 -0.80   10  10     34     35 -0.69  -3.43  1.41 -0.33  -1.05   -1.28   6   4  -4.09    41    41    0.84   -0.58           NaN         NaN           NaN            NaN          NaN
+52       6 no follow-through        nft120  m2.0_s0.5_novol   57 -0.28   57 -0.05    7   7     34     36  0.59  -0.22  1.59  0.21   0.96    0.11   5   2  -0.86    41    41    0.84    0.49           NaN         NaN           NaN            NaN          NaN
+53       6 no follow-through        nft180  m2.0_s0.5_novol   57 -0.28   57 -0.15    3   3     34     35  0.35  -0.21  1.08  0.00   0.71   -0.01   2   1   0.05    41    41    0.84    0.85           NaN         NaN           NaN            NaN          NaN
+54            8 wait to hold           15s  m2.0_s0.5_novol   57 -0.28   27  0.47   57  25     34     14  0.93  -1.64  3.75  2.29  -0.44   -0.12  17   8  -6.71    41    20    0.84   -3.50           NaN         NaN           NaN            NaN          NaN
+55            8 wait to hold           30s  m2.0_s0.5_novol   57 -0.28   33 -0.80   57  25     34     20 -0.38  -3.77  2.84  3.97  -4.72   -1.47  13  12  -2.84    41    19    0.84   -0.28           NaN         NaN           NaN            NaN          NaN
+56            8 wait to hold           60s  m2.0_s0.5_novol   57 -0.28   31 -1.21   57  25     34     20 -0.68  -3.64  2.38  3.42  -4.79   -1.79  11  14  -6.68    41    20    0.84   -3.46           NaN         NaN           NaN            NaN          NaN
+57               7 buy again          5min  m2.0_s0.5_novol   57 -0.28   71 -0.64   15  12     34     42 -1.03  -2.30  0.38 -0.39  -1.67   -1.51   4   8  -2.17    41    52    0.84    0.01           NaN         NaN           NaN            NaN          NaN
+58               7 buy again         10min  m2.0_s0.5_novol   57 -0.28   73 -0.63   17  12     34     43 -1.08  -2.30  0.24 -0.39  -1.78   -1.57   4   8  -2.41    41    53    0.84   -0.05           NaN         NaN           NaN            NaN          NaN
+59               7 buy again         20min  m2.0_s0.5_novol   57 -0.28   75 -0.72   19  14     34     45 -1.36  -2.74 -0.04 -0.39  -2.34   -1.86   4  10  -3.04    41    54    0.84   -0.17           NaN         NaN           NaN            NaN          NaN
+60              5 exit shape         12/20     futures_only  236  0.22  236  0.28  142  30    138    155 -0.18  -3.63  3.29 -0.99   0.64   -0.96  11  19  -1.09   199   199   -0.32   -0.47           NaN         NaN           NaN            NaN          NaN
+61              5 exit shape          12/6     futures_only  236  0.22  236  0.37  141  30    138    111  2.88  -1.06  6.99  2.11   3.66    1.54  22   8   1.89   199   199   -0.32   -0.28           NaN         NaN           NaN            NaN          NaN
+62              5 exit shape          half     futures_only  236  0.22  236  0.41  115  30    138    118  2.27  -2.37  8.12 -0.42   4.96   -0.48  16  14  -4.09   199   199   -0.32   -0.69           NaN         NaN           NaN            NaN          NaN
+63       6 no follow-through         nft60     futures_only  236  0.22  236  0.17   50  27    138    146 -0.76  -4.84  2.56 -0.57  -0.94   -1.63  16  11  -8.76   199   199   -0.32   -0.83           NaN         NaN           NaN            NaN          NaN
+64       6 no follow-through        nft120     futures_only  236  0.22  236  0.01   32  24    138    147 -1.85  -4.71  0.91 -0.99  -2.72   -2.35  15   9  -0.24   199   199   -0.32   -0.31           NaN         NaN           NaN            NaN          NaN
+65       6 no follow-through        nft180     futures_only  236  0.22  236  0.15   20  18    138    141 -0.62  -2.77  1.19  0.19  -1.44   -0.98  10   8   1.11   199   199   -0.32   -0.29           NaN         NaN           NaN            NaN          NaN
+66            8 wait to hold           15s     futures_only  236  0.22  125  0.32  236  30    138     75 -0.20  -6.51  6.69  4.40  -4.80   -3.03  14  16  -1.07   199    96   -0.32   -0.25           NaN         NaN           NaN            NaN          NaN
+67            8 wait to hold           30s     futures_only  236  0.22  134 -0.68  236  30    138     88 -4.46 -11.32  2.35  2.53 -11.46   -6.80  13  17   2.27   199    97   -0.32    0.21           NaN         NaN           NaN            NaN          NaN
+68            8 wait to hold           60s     futures_only  236  0.22  141 -0.86  236  30    138     88 -5.43 -10.85  0.05 -0.76 -10.10   -7.03  10  20  -1.94   199    94   -0.32   -0.37           NaN         NaN           NaN            NaN          NaN
+69               7 buy again          5min     futures_only  236  0.22  294 -0.01   68  25    138    175 -2.56  -5.55  0.38 -0.09  -5.04   -3.23  11  14  -4.89   199   242   -0.32   -0.44           NaN         NaN           NaN            NaN          NaN
+70               7 buy again         10min     futures_only  236  0.22  310 -0.09   88  29    138    183 -3.08  -6.51  0.00 -0.36  -5.79   -3.67  12  17  -5.72   199   250   -0.32   -0.46           NaN         NaN           NaN            NaN          NaN
+71               7 buy again         20min     futures_only  236  0.22  315 -0.04   97  29    138    184 -2.65  -5.74  0.30  0.24  -5.53   -3.23  12  17  -6.09   199   254   -0.32   -0.49           NaN         NaN           NaN            NaN          NaN
+72              5 exit shape         12/20     random_entry  163 -0.62  163  0.16   76  27    107    111  0.97  -5.47  7.68 -3.54   5.48   -1.14  12  15   0.74    84    84   -2.12   -2.13           NaN         NaN           NaN            NaN          NaN
+73              5 exit shape          12/6     random_entry  163 -0.62  163 -0.71   79  27    107     92  0.27  -3.80  3.95  0.61  -0.08   -0.43  16  11   0.47    84    84   -2.12   -2.02           NaN         NaN           NaN            NaN          NaN
+74              5 exit shape          half     random_entry  163 -0.62  163 -0.79   69  26    107     97 -0.50  -4.50  2.91 -3.65   2.65   -1.66  13  13   0.17    84    84   -2.12   -2.06           NaN         NaN           NaN            NaN          NaN
+75       6 no follow-through         nft60     random_entry  163 -0.62  163 -1.11   59  23    107    119 -2.50  -7.03  1.17  0.15  -5.16   -3.19  13  10   0.63    84    84   -2.12   -2.01           NaN         NaN           NaN            NaN          NaN
+76       6 no follow-through        nft120     random_entry  163 -0.62  163 -0.46   46  23    107    113  0.96  -0.96  2.89  1.48   0.45    0.43  14   9  -0.80    84    84   -2.12   -2.39           NaN         NaN           NaN            NaN          NaN
+77       6 no follow-through        nft180     random_entry  163 -0.62  163 -0.82   33  17    107    115 -0.74  -3.40  1.93 -2.44   0.96   -1.75   7  10  -1.04    84    84   -2.12   -2.46           NaN         NaN           NaN            NaN          NaN
+78            8 wait to hold           15s     random_entry  163 -0.62   80 -1.80  163  30    107     54 -1.62  -8.21  4.41  0.60  -3.84   -2.74  19  11   5.04    84    38   -2.12   -2.29           NaN         NaN           NaN            NaN          NaN
+79            8 wait to hold           30s     random_entry  163 -0.62   85 -1.52  163  30    107     60 -1.02  -7.93  4.85  3.41  -5.45   -1.94  16  14   5.49    84    36   -2.12   -2.23           NaN         NaN           NaN            NaN          NaN
+80            8 wait to hold           60s     random_entry  163 -0.62   92 -1.72  163  30    107     63 -2.04  -9.08  3.59  0.99  -5.07   -3.04  16  14   5.98    84    35   -2.12   -2.06           NaN         NaN           NaN            NaN          NaN
+81               7 buy again          5min     random_entry  163 -0.62  188 -0.60   30  19    107    121 -0.77  -2.94  1.30 -1.22  -0.31   -1.28  10   9  -0.54    84    95   -2.12   -1.95           NaN         NaN           NaN            NaN          NaN
+82               7 buy again         10min     random_entry  163 -0.62  195 -0.61   40  22    107    126 -0.95  -3.21  1.27 -1.12  -0.79   -1.48  10  12  -1.26    84    96   -2.12   -2.04           NaN         NaN           NaN            NaN          NaN
+83               7 buy again         20min     random_entry  163 -0.62  202 -0.52   49  24    107    130 -0.50  -3.47  2.71 -1.13   0.12   -1.86   9  15  -1.67    84   101   -2.12   -2.05           NaN         NaN           NaN            NaN          NaN
+                        idea           set             book                                                      extra
+15         2 lower coherence        S>=0.3        m2.0_s0.4                     added avg L30 -1.59 (3) early 5.48 (1)
+16         2 lower coherence        S>=0.2        m2.0_s0.4                     added avg L30 -4.48 (7) early 0.93 (4)
+17         2 lower coherence        S>=0.0        m2.0_s0.4                  added avg L30 -4.19 (16) early -0.28 (11)
+18          3 no regime gate  S_novol>=0.4        m2.0_s0.4                 added avg L30 0.69 (164) early -0.97 (138)
+19          3 no regime gate  S_novol>=0.5        m2.0_s0.4                 added avg L30 0.55 (142) early -0.58 (114)
+20          3 no regime gate  S_novol>=0.6        m2.0_s0.4                  added avg L30 0.44 (111) early -0.33 (98)
+21  4 no volume test + trend           >=0        m2.0_s0.5             new trades avg L30 -2.02 (23) early -0.87 (13)
+22  4 no volume test + trend          >=20        m2.0_s0.5             new trades avg L30 -0.99 (18) early -0.26 (11)
+23  4 no volume test + trend          >=40        m2.0_s0.5               new trades avg L30 -1.27 (14) early 3.84 (5)
+24              5 exit shape         12/20        m2.0_s0.4     winners turned to losers 6, losers turned to winners 0
+25              5 exit shape          12/6        m2.0_s0.4     winners turned to losers 1, losers turned to winners 4
+26              5 exit shape          half        m2.0_s0.4     winners turned to losers 1, losers turned to winners 1
+27       6 no follow-through         nft60        m2.0_s0.4     winners turned to losers 6, losers turned to winners 0
+28       6 no follow-through        nft120        m2.0_s0.4     winners turned to losers 4, losers turned to winners 0
+29       6 no follow-through        nft180        m2.0_s0.4     winners turned to losers 1, losers turned to winners 0
+30            8 wait to hold           15s        m2.0_s0.4    skipped 28 (they made -0.77); taken: old 1.64 new -1.51
+31            8 wait to hold           30s        m2.0_s0.4    skipped 24 (they made -2.82); taken: old 2.80 new -1.65
+32            8 wait to hold           60s        m2.0_s0.4    skipped 26 (they made -1.41); taken: old 2.01 new -3.62
+33               7 buy again          5min        m2.0_s0.4                     added avg L30 1.02 (9) early -2.85 (8)
+34               7 buy again         10min        m2.0_s0.4                    added avg L30 1.47 (10) early -2.85 (8)
+35               7 buy again         20min        m2.0_s0.4                    added avg L30 0.55 (12) early -3.23 (9)
+36              5 exit shape         12/20        m2.0_s0.5     winners turned to losers 4, losers turned to winners 0
+37              5 exit shape          12/6        m2.0_s0.5     winners turned to losers 1, losers turned to winners 3
+38              5 exit shape          half        m2.0_s0.5     winners turned to losers 1, losers turned to winners 0
+39       6 no follow-through         nft60        m2.0_s0.5     winners turned to losers 5, losers turned to winners 0
+40       6 no follow-through        nft120        m2.0_s0.5     winners turned to losers 2, losers turned to winners 0
+41       6 no follow-through        nft180        m2.0_s0.5     winners turned to losers 0, losers turned to winners 0
+42            8 wait to hold           15s        m2.0_s0.5    skipped 22 (they made -0.68); taken: old 3.31 new -0.66
+43            8 wait to hold           30s        m2.0_s0.5    skipped 19 (they made -3.07); taken: old 4.65 new -1.27
+44            8 wait to hold           60s        m2.0_s0.5    skipped 17 (they made -0.02); taken: old 2.16 new -2.79
+45               7 buy again          5min        m2.0_s0.5                     added avg L30 3.83 (7) early -1.85 (5)
+46               7 buy again         10min        m2.0_s0.5                     added avg L30 4.04 (8) early -1.85 (5)
+47               7 buy again         20min        m2.0_s0.5                    added avg L30 2.43 (10) early -2.59 (6)
+48              5 exit shape         12/20  m2.0_s0.5_novol     winners turned to losers 9, losers turned to winners 2
+49              5 exit shape          12/6  m2.0_s0.5_novol     winners turned to losers 1, losers turned to winners 5
+50              5 exit shape          half  m2.0_s0.5_novol     winners turned to losers 1, losers turned to winners 4
+51       6 no follow-through         nft60  m2.0_s0.5_novol     winners turned to losers 6, losers turned to winners 3
+52       6 no follow-through        nft120  m2.0_s0.5_novol     winners turned to losers 3, losers turned to winners 0
+53       6 no follow-through        nft180  m2.0_s0.5_novol     winners turned to losers 1, losers turned to winners 0
+54            8 wait to hold           15s  m2.0_s0.5_novol    skipped 51 (they made -1.19); taken: old 1.69 new -1.22
+55            8 wait to hold           30s  m2.0_s0.5_novol    skipped 46 (they made -2.99); taken: old 3.00 new -0.61
+56            8 wait to hold           60s  m2.0_s0.5_novol    skipped 47 (they made -2.72); taken: old 2.87 new -2.09
+57               7 buy again          5min  m2.0_s0.5_novol                   added avg L30 0.81 (15) early -3.05 (11)
+58               7 buy again         10min  m2.0_s0.5_novol                   added avg L30 0.68 (17) early -3.10 (12)
+59               7 buy again         20min  m2.0_s0.5_novol                   added avg L30 0.19 (19) early -3.34 (13)
+60              5 exit shape         12/20     futures_only   winners turned to losers 52, losers turned to winners 18
+61              5 exit shape          12/6     futures_only    winners turned to losers 6, losers turned to winners 43
+62              5 exit shape          half     futures_only    winners turned to losers 5, losers turned to winners 34
+63       6 no follow-through         nft60     futures_only    winners turned to losers 29, losers turned to winners 8
+64       6 no follow-through        nft120     futures_only    winners turned to losers 14, losers turned to winners 1
+65       6 no follow-through        nft180     futures_only     winners turned to losers 6, losers turned to winners 1
+66            8 wait to hold           15s     futures_only    skipped 214 (they made -1.64); taken: old 1.54 new 0.07
+67            8 wait to hold           30s     futures_only   skipped 204 (they made -2.89); taken: old 2.50 new -0.31
+68            8 wait to hold           60s     futures_only   skipped 200 (they made -2.93); taken: old 2.45 new -0.67
+69               7 buy again          5min     futures_only                  added avg L30 -0.10 (68) early -1.31 (55)
+70               7 buy again         10min     futures_only                  added avg L30 -0.41 (88) early -1.33 (65)
+71               7 buy again         20min     futures_only                  added avg L30 -0.25 (97) early -1.48 (71)
+72              5 exit shape         12/20     random_entry   winners turned to losers 17, losers turned to winners 12
+73              5 exit shape          12/6     random_entry    winners turned to losers 2, losers turned to winners 27
+74              5 exit shape          half     random_entry    winners turned to losers 2, losers turned to winners 20
+75       6 no follow-through         nft60     random_entry    winners turned to losers 23, losers turned to winners 3
+76       6 no follow-through        nft120     random_entry    winners turned to losers 14, losers turned to winners 4
+77       6 no follow-through        nft180     random_entry    winners turned to losers 14, losers turned to winners 1
+78            8 wait to hold           15s     random_entry  skipped 129 (they made -0.92); taken: old -1.36 new -1.96
+79            8 wait to hold           30s     random_entry  skipped 126 (they made -1.51); taken: old -0.74 new -1.73
+80            8 wait to hold           60s     random_entry   skipped 120 (they made -2.41); taken: old 0.08 new -1.81
+81               7 buy again          5min     random_entry                   added avg L30 -0.99 (30) early 1.78 (15)
+82               7 buy again         10min     random_entry                   added avg L30 -1.07 (40) early 1.04 (17)
+83               7 buy again         20min     random_entry                   added avg L30 0.23 (49) early -0.02 (24)

@@ -1,0 +1,13 @@
+ok   sold at the real price, the result is the booked one, to the paisa
+ok   sold at the break-even price the whole quantity gives back exactly what was paid; at the price paid it loses both charges
+ok   the break-even price does not move with the market, and is the same with no bid to sell to
+ok   no price is invented: a print, a missing charge, the source book, two slices
+ok   the card says the price and the charges, in seven words; “about” when the purchase was booked at the best offer
+ok   without the price the charges keep their own name; nothing is called the whole cost
+ok   a mark on the bar just right of PAID, and never when the price is unknown
+ok   between PAID and break-even: the bar is not green, and the profit is not green while a sale loses
+ok   past it, with a sale that leaves money: green; without a fresh sale figure the price decides; at a loss: red
+ok   from the publication to the card: the price travels through the page’s own view
+      0 wrong of 731 green seconds, 1256 in all
+ok   the recorded seconds of the eight trades: never green while a sale of everything would lose
+11 of 11

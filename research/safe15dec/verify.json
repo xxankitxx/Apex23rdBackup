@@ -1,0 +1,46 @@
+{
+ "R3": {
+  "all36": {
+   "end_rs": 636047200,
+   "trades": 211,
+   "lost": 86,
+   "won": 125,
+   "up_days": 23,
+   "down_days": 13,
+   "worst_day_pct": -34.7,
+   "deepest_fall_pct": -53.2
+  },
+  "live10": {
+   "end_rs": 253823,
+   "trades": 51,
+   "lost": 23,
+   "won": 28,
+   "up_days": 6,
+   "down_days": 4,
+   "worst_day_pct": -13.4,
+   "deepest_fall_pct": -43.3
+  }
+ },
+ "R3b": {
+  "all36": {
+   "end_rs": 1488434108,
+   "trades": 239,
+   "lost": 101,
+   "won": 138,
+   "up_days": 23,
+   "down_days": 13,
+   "worst_day_pct": -34.8,
+   "deepest_fall_pct": -61.3
+  },
+  "live10": {
+   "end_rs": 356601,
+   "trades": 60,
+   "lost": 28,
+   "won": 32,
+   "up_days": 6,
+   "down_days": 4,
+   "worst_day_pct": -15.5,
+   "deepest_fall_pct": -61.0
+  }
+ }
+}

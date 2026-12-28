@@ -18,6 +18,7 @@ number, and never call strftime on the hot path.
 """
 import gzip
 import json
+from math import isfinite
 import os
 import queue
 import threading
@@ -214,8 +215,11 @@ def apply_packet(table, by_token, raw, recv_ns: int) -> int:
             r["ttq"][i] = ttq_set
             if n == 23:
                 oi = _f(raw[12])
-                if oi == oi and oi > 0:
+                if oi > 0 and isfinite(oi) and not isinstance(raw[12], bool):
                     r["oi"][i] = oi
+                    # A missing OI packet must never re-date a retained value.
+                    # This is receipt time, not the exchange's calculation time.
+                    r["oi_recv_ns"][i] = recv_ns
                 r["tbq"][i] = _f(raw[15]); r["tsq"][i] = _f(raw[16])
             else:
                 r["tbq"][i] = _f(raw[13]); r["tsq"][i] = _f(raw[14])
@@ -352,6 +356,7 @@ class Recorder:
         self.enabled = enabled
         self.q = queue.Queue(maxsize=1_000_000)
         self.dropped = 0
+        self.failed = False                 # 23 Dec: the writer ended on an error (a full disk)
         self.lines = 0
         self.part = 1
         stem = f"{day}{suffix}"
@@ -376,6 +381,9 @@ class Recorder:
     def put(self, kind: str, recv_ns: int, data):
         if not self.enabled:
             return
+        if self.failed:                     # nobody will drain the queue: count the loss, do not fill the memory
+            self.dropped += 1
+            return
         try:
             self.q.put_nowait((kind, recv_ns, data))
         except queue.Full:
@@ -387,6 +395,16 @@ class Recorder:
         self.lines += 1
 
     def _run(self):
+        try:
+            self._write()
+        except BaseException:
+            self.failed = True              # the feed and the table carry on; rec_state and rec_dropped show it
+            with self.q.mutex:
+                self.dropped += len(self.q.queue)
+                self.q.queue.clear()
+            raise
+
+    def _write(self):
         with gzip.open(self.path, "wt", encoding="utf-8", compresslevel=3) as f:
             self._line(f, "meta", time.time_ns(), self.meta)
             f.flush()

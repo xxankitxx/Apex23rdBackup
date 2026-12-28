@@ -1,0 +1,11 @@
+--- a/apex/engine/council/adv_expand.py
++++ b/apex/engine/council/adv_expand.py
+@@ -269,7 +269,7 @@
+             aei = s_coil + s_bn + s_hw + s_break
+             if aei >= thresh:
+                 self.last_sig[side] = i
+-                parts = ["coil"]
++                parts = ["coil"] if s_coil > 0 else []
+                 if s_bn > 0:
+                     parts.append("bnf")
+                 if s_hw > 0:

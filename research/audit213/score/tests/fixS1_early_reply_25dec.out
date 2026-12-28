@@ -1,0 +1,9 @@
+FAIL a reply 2 s ahead of a late page waits, is not used before its second, and is used exactly then | Expected values to be strictly equal:
+FAIL up to 5 s after its travel time is early; more is refused, and is not used later either | 0.5 s
+FAIL while one waits, the reply before it stays in use with its own time | Expected values to be strictly equal:
+ok another day, account, build, count or a damaged reply is refused early or not, now and at its second
+FAIL a trade the early reply does not know is refused at its second; the same purchase is used | Expected values to be strictly equal:
+ok a page that skips the very second uses it as an ordinary earlier reading, up to 4.5 s old
+FAIL a page late by 2 s, or by 4, all the time still gets readings: the waiting one is never pushed out | 2 s late: used 0
+FAIL a page that stops does not wait for ever, a failure drops the waiting one, and a clock going back is refused | Expected values to be strictly equal:
+2 of 8 passed

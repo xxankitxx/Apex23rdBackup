@@ -1,0 +1,142 @@
+'use strict';
+// Static, independent row verification. No engine, replay or stateful model initialization.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),A=require('node:assert/strict'),rl=require('node:readline');
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const file='apex/static/insight-model.js';
+global.window={};require(path.resolve(file));const E=window.ApexEvidence;
+const old=JSON.parse(fs.readFileSync('docs/198_evidence/counts.json','utf8'));
+const ids=['anchor','stocks','flow','position','structure','sellers'];
+const labels=['Well supported','Poorly supported','Mixed','Insufficient evidence'];
+const count=()=>({readings:0,well:0,poor:0,mixed:0,insufficient:0,strictWell:0,strictPoor:0,qualified:0,passRatio:0,passMissing:0,passRemoval:0,strongPending:0,strongSetupCleared:0});
+const out={formula:hash(file),all:count(),days:{},held:count(),flat:count(),heldByTrade:{},sentinels:{},checks:0};
+function add(s,b){
+ s.readings++;s[['well','poor','mixed','insufficient'][labels.indexOf(b.grade)]]++;
+ s.strictWell+=+(b.strictGrade===labels[0]);s.strictPoor+=+(b.strictGrade===labels[1]);
+ if(b.score!==null){s.qualified++;s.passRatio+=+b.support.clear;s.passMissing+=+(b.support.adverse>=35);s.passRemoval+=+(b.support.without>=35)}
+ if(labels.indexOf(b.grade)<2)s[b.pending?'strongPending':'strongSetupCleared']++;
+}
+// Independent implementation from the journal's weighted point columns.
+// Enumerate deletion of each group, and all feasible directions of unobserved capacity.
+function independent(x){
+ const p=x.detail.map(v=>v[3]??0),cap=x.detail.map(u=>u[0]*u[1]),C=cap.reduce((a,b)=>a+b,0);
+ if(C<75-1e-12||x.reading[4]!==true||!(cap[2]>0))return labels[3];
+ const sum=v=>v.reduce((a,b)=>a+b,0),net=sum(p),side=Math.sign(net);
+ const support=sum(p.map(x=>Math.max(0,side*x))),opp=sum(p.map(x=>Math.max(0,-side*x)));
+ if(support-3*opp<=1e-9)return labels[2];
+ const abs=sum(p.map(Math.abs)),den=Math.max(30,abs);
+ for(const omit of [[0,4],[1],[2],[3,5]]){
+  const rest=sum(p.filter((_,i)=>!omit.includes(i)));
+  if(side*rest<.35*den)return labels[2];
+ }
+ const missing=sum(cap.map((v,i)=>x.detail[i][0]-v));
+ const saved=Math.max(0,7.5-cap[4]+Math.max(0,-side*p[4]));
+ const unmeasured=missing-saved;
+ if(side*net-unmeasured<.35*Math.max(30,abs+unmeasured))return labels[2];
+ return side>0?labels[0]:labels[1];
+}
+async function day(dd){
+ const date='2026-12-'+dd,p='data/evidence/'+date+'.jsonl',s=out.days[date]={sha:hash(p),lines:0,all:count(),held:count(),flat:count()};
+ A.equal(s.sha,old.days[dd].sha);
+ for await(const l of rl.createInterface({input:fs.createReadStream(p),crlfDelay:Infinity})){
+  const r=JSON.parse(l);s.lines++;A.equal(r.day,date);
+  const v=r.votes?.[0],a=r.reading[5],z=r.detail[0][3];
+  flatRuns[dd].push(r.trade?'held':r.contract.slice(0,2).join(' '));
+  if(v?.sel) byDay[dd].push({day:dd,at:r.at,line:s.lines,strike:r.contract[0],side:r.contract[1],held:!!r.trade,v});
+  if(r.other && a!==r.other.reading[5]) population.differentFlags++;
+  if(v?.sel && !a){
+    A.equal(Math.sign(v.sel_seq),Math.sign(z)); A.equal(Math.abs(v.sel_seq),1);
+    population.checkedSign++;
+  }
+  for(const u of [r,r.other]){
+   if(!u)continue;
+   const [net,C,score,grade,essential,pending]=u.reading;
+   const group=!r.trade?'flat':'held';
+   const total=population[group];
+   total.all++; if(!pending){total.resolved++; if(u.detail[0][3]>0)total.selected++;else if(u.detail[0][3]<0)total.reverse++;else total.uncertain++;}
+   if(score!==null){total.numeric++; total.clearedNumeric+=+!pending;}
+   const raw=Object.fromEntries(ids.map((k,i)=>[k,{value:u.detail[i][2],quality:u.detail[i][1]}]));
+   const b=E.assess(raw,essential,pending);
+   A.equal(b.gradeVersion,2);A.equal(b.strictGrade,grade);A.equal(b.grade,independent(u),date+' line '+s.lines);
+   A.equal(b.score===null,score===null);A.ok(Math.abs(b.net-net)<1e-8&&Math.abs(b.coverage-C)<1e-8);
+   if(score!==null)A.ok(Math.abs(b.score-score)<1e-8);
+   for(let i=0;i<6;i++)A.ok(Math.abs((u.detail[i][3]??0)-b.rows[i].points)<1e-8);
+   if(b.grade===labels[0]||b.grade===labels[1]){
+    A.ok(!r.halted);A.ok(b.score!==null);A.equal(b.direction,b.grade===labels[0]?'for':'against');
+    const name=(r.trade?'held ':'flat ')+b.grade;
+    out.sentinels[name]??={date,line:s.lines,at:r.at,side:u.contract[1],net:b.net,grade:b.grade,pending,stress:b.support};
+   }
+   if(b.grade===labels[0]||b.grade===labels[1]) {
+    const v=r.votes?.[0];
+    cases.push({day:dd,line:s.lines,at:r.at,role:r.trade?'held':u===r?'primary':'other',contract:u.contract.slice(0,2),primary:r.contract.slice(0,2),
+      pending,grade:b.grade===labels[0]?'well':'poor',q:u.detail[0][1],av:u.detail[0][3],why:u.detail[0][4],v});
+   }
+   const g=r.trade?'held':'flat';
+   for(const a of [out.all,s.all,out[g],s[g]])add(a,b);
+   if(r.trade)add(out.heldByTrade[date+' '+r.trade[0]+' '+r.trade[1]]??=count(),b);
+   out.checks++;
+  }
+ }
+}
+const blank=()=>({all:0,resolved:0,selected:0,reverse:0,uncertain:0,numeric:0,clearedNumeric:0});
+const flatRuns={23:[],24:[]};const population={held:blank(),flat:blank(),differentFlags:0,checkedSign:0},byDay={23:[],24:[]},cases=[]; (async()=>{await day(23);await day(24); A.equal(out.checks,76258);A.equal(out.all.qualified,30906);console.log(JSON.stringify(summarize(cases),null,2))})().catch(e=>{console.error(e);process.exitCode=1});
+function summarize(all){
+ const ref=JSON.parse(fs.readFileSync('docs/201_evidence/grades.json','utf8'));
+ const {formula,...now}=out,{formula:oldFormula,...then}=ref;A.deepEqual(now,then);
+ const unique=a=>new Set(a).size;
+ const stamp=x=>new Date((x.at+19800)*1000).toISOString().slice(11,19);
+ const min=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5));
+ const group=(xs,key)=>{const obj={};for(const x of xs) {const k=key(x);obj[k]=(obj[k]||0)+1;}return obj;};
+ const direct=x=>x.role!=='other'&&!!x.v?.sel;
+ const why=({v})=>{
+   if(v.sel_tilt)return 'bothBelow';
+   if(v.sel_wait?.startsWith('a 5m chart candle'))return 'need5';
+   if(v.sel_wait?.startsWith('a 15m chart candle'))return 'need15';
+   if(v.sel_wait?.startsWith('chart candle closes '))return 'forming15';
+   return 'unclassified';
+ };
+ const view=x=>({day:x.day,line:x.line,IST:stamp(x),role:x.role,contract:x.contract,grade:x.grade,
+   contribution:x.av,through:x.v?.through,candles:x.v?.sel_candles,wait:x.v?.sel_wait,invalid:x.v?.sel_invalid});
+ const pending=all.filter(x=>x.pending), d=pending.filter(direct), f=d.filter(x=>why(x)==='need5');
+ for(const x of d) A.equal(x.contract.join(' '),x.v.sel);
+ const ages=x=>{
+   const at=min(x.v.through),last=min(x.v.sel_wait.slice(-11,-6)),first=15*Math.ceil((at-x.v.sel_run)/15)+15;
+   A.ok(last>=first&&last<=at);
+   return {latest:at-last,earliest:at-first};
+ };
+ const byPair=group(f,x=>[x.day,...x.contract,x.v.sel_wait.slice(-11,-6)].join(' '));
+ const distribution=xs=>({n:xs.length,publications:unique(xs.map(x=>x.day+'/'+x.line)),
+   graded:group(xs,x=>x.grade),roles:group(xs,x=>x.role),reasons:group(xs.filter(direct),why)});
+ // Adjacent observations are context only. Both sides must be the SAME primary
+ // contract and continuous flat selection, same completed minute, within five seconds.
+ const nearby=x=>{
+   const vs=byDay[x.day];
+   let i=0,j=vs.length;
+   while(i<j){const k=(i+j)>>1;if(vs[k].line<x.line)i=k+1;else j=k;}
+   const a=vs[i-1],b=vs[i];
+   if(!a||!b||[a,b].some(y=>y.held||y.strike!==x.primary[0]||y.side!==x.primary[1]||Math.abs(y.at-x.at)>5.01||
+       y.v.through!==stamp(x).slice(0,5)||y.v.sel!==x.primary.join(' ')))return null;
+   if(b.line-a.line!==5||!flatRuns[x.day].slice(a.line-1,b.line).every(key=>key===x.primary.join(' ')))return null;
+   return [a,b];
+ };
+ const adj=pending.filter(x=>x.role==='primary'&&!direct(x)).map(nearby).filter(x=>x&&why(x[0])===why(x[1])&&x[0].v.sel_wait===x[1].v.sel_wait&&x[0].v.sel_seq===0&&x[1].v.sel_seq===0);
+ const clear=all.filter(x=>!x.pending);
+ A.equal(pending.length,831);A.equal(all.length,833);
+ const allV=Object.values(byDay).flat(), seq=allV.filter(x=>Math.abs(x.v.sel_seq)===1);
+ return {input:Object.fromEntries(Object.entries(out.days).map(([k,s])=>[k,{sha:s.sha,lines:s.lines}])),formula,baselineFormula:oldFormula,
+   verified:out.all,population,all:distribution(all),pending:distribution(pending),
+   byDay:[23,24].map(day=>({day,...distribution(pending.filter(x=>x.day===day))})),
+   buckets:group(pending,x=>x.role+' '+(direct(x)?'exact':x.v?.sel?'other side only':'unsampled')),
+   capacity:group(pending,x=>Math.round(15*x.q)),before0936:pending.filter(x=>stamp(x)<'09:36:00').length,
+   sampled:{recordedPrimary:allV.length,sequenceSigned:group(seq,x=>x.v.sel_seq),primaryScope:group(allV,x=>(x.held?'held ':'flat ')+x.side),signedTimes:group(seq,x=>[x.day,x.v.sel,x.v.through].join(' ')),resolvedSamples:population.checkedSign},
+   direct:{...distribution(d),held:distribution(d.filter(x=>x.role==='held')),states:group(d,x=>x.v.sel_state),
+     availability:group(d,x=>[x.v.fresh,x.v.fut,x.v.sel_seq??'unknown'].join('/')),
+     conflict:group(d,x=>x.v.conflict),holes:group(d,x=>x.v.holes),
+     forwardChart:group(d,x=>x.v.chart_confirmed),basketSetups:group(d,x=>x.v.setups),minutes:unique(d.map(x=>[x.day,x.v.sel,x.v.through].join(' '))),
+     waits5:{byPair,held:group(f.filter(x=>x.role==='held'),x=>[x.day,...x.contract,x.v.sel_wait.slice(-11,-6)].join(' ')),
+       beforeEarliest5:f.filter(x=>ages(x).earliest<5).length,beforeEarliest1:f.filter(x=>ages(x).earliest<6).length,
+       sinceLatest:group(f,x=>ages(x).latest),rollingInvalid:f.filter(x=>x.v.sel_invalid).length,
+       perfectLooks:f.filter(x=>x.v.sel_looks?.includes('900/900')).length},
+     examples:['need5','need15','forming15','bothBelow'].map(k=>view(d.find(x=>why(x)===k))).concat(view(f.find(x=>x.v.sel_invalid)))},
+   adjacentOnly:group(adj,x=>why(x[0])),
+   resolved:clear.map(x=>({...view(x),nearby:nearby(x)?.map(y=>[y.line,stamp(y),y.v.sel,y.v.sel_seq,y.v.opt_pts,y.v.fut_pts])}))};
+}

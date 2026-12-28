@@ -1,0 +1,14 @@
+== system py -3.13 03:20:09
+apex.engine_main live ABOVE_NORMAL_PRIORITY_CLASS -> ABOVE_NORMAL_PRIORITY_CLASS thread (0, 2, 0) messages 0
+apex.feed_breeze live ABOVE_NORMAL_PRIORITY_CLASS -> ABOVE_NORMAL_PRIORITY_CLASS thread (0, 2, 0) messages 10000
+apex.gateway live NORMAL_PRIORITY_CLASS -> NORMAL_PRIORITY_CLASS thread (0, 0, 0) messages 0
+apex.engine_main check NORMAL_PRIORITY_CLASS -> NORMAL_PRIORITY_CLASS thread (0, 0, 0) messages 0
+research.audits.doc210.live_worker live BELOW_NORMAL_PRIORITY_CLASS -> BELOW_NORMAL_PRIORITY_CLASS thread (0, 0, 0) messages 0
+exit 0 03:20:27
+== .venv 03:20:27
+apex.engine_main live NORMAL_PRIORITY_CLASS -> ABOVE_NORMAL_PRIORITY_CLASS thread (0, 2, 0) messages 0
+apex.feed_breeze live NORMAL_PRIORITY_CLASS -> ABOVE_NORMAL_PRIORITY_CLASS thread (0, 2, 0) messages 10000
+apex.gateway live NORMAL_PRIORITY_CLASS -> NORMAL_PRIORITY_CLASS thread (0, 0, 0) messages 0
+apex.engine_main check NORMAL_PRIORITY_CLASS -> NORMAL_PRIORITY_CLASS thread (0, 0, 0) messages 0
+research.audits.doc210.live_worker live BELOW_NORMAL_PRIORITY_CLASS -> BELOW_NORMAL_PRIORITY_CLASS thread (0, 0, 0) messages 0
+exit 0 03:20:37

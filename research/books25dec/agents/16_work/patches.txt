@@ -1,0 +1,57 @@
+PATCH SKETCHES (nothing applied, nothing tested). Line numbers as of 24 Dec 2026 evening.
+
+P1  Opening price check drops good Nifty prices. FAULT FIX (touches live account)  apex/engine_main.py:1400-1409, 2677
+    Same cure as 15.md fix 1 (start from yesterday's saved spread for the same future). Addition for the Pullback window:
+      if self._spot_bad and in_session(now) and now_s < open + 600:  self._held.append((now_s, spot, fut - spot))
+      when the reference first settles (>= 60 good seconds):
+          ok = [(t, px) for t, px, b in self._held if abs(b - ref) <= config.SPOT_BASIS_MAX]
+          w = ImpulseWindow(config.PB_WINDOW_S)                    # must be refilled in time order
+          for t, px in sorted(ok + list(self.impulse.samples)): w.add(t, px)
+          self.impulse = w;  same refill for self.spot_hist and self.day_state
+
+P2  Price from before the open taken as the first price of the day. FAULT FIX (touches live account)  engine_main.py:1400
+      before 09:15 keep  self._pre_px = float(spot)
+      in session: if self._pre_px is not None and float(spot) == self._pre_px and now_s < open + 5: skip this second
+                  else: self._pre_px = None
+
+P3  A buy that lapses uses up the setup. FAULT FIX (touches live account)  apex/engine/paper.py:1669 (lapse branch), 682, 720
+      ctl = pe.get("ctl") or {}
+      if not kill and not book.ctl.get("setup_retry"):             # one more try, never a loop
+          if ctl.get("ep_type") == "SPOT-PULLBACK": book.ctl.pop("pb_done", None);           book.ctl["setup_retry"] = True
+          elif ctl.get("ep_type") == "ORB":         book.ctl["orb_done"].remove(ctl["dir"]); book.ctl["setup_retry"] = True
+      clear "setup_retry" in open_trade and at a new day. (orb_done / pb_done are saved with the book already.)
+
+P4  "Filler" mark survives a refusal or a lapse. FAULT FIX (not live)  paper.py:1572 _SETUP_KEYS_ALL, 1600, 1670; engine_main.py:3481-3508
+      add "fill" to _SETUP_KEYS_ALL; use that one tuple in request_entry's saved ctl, in the lapse branch and in the
+      four clean-up loops of _entry_choice (they each carry a hand-typed copy of the list today).
+
+P5  One-trade-per-swing rule does not see filler trades. FAULT FIX (not live)  paper.py:1862, 2103
+      in the filler branch of check_exit, before the premium tests:
+          sp = ctx.get("spot")
+          if sp is not None and not blackout:
+              b0 = pos.get("best_spot", pos.get("spot_in") or sp)
+              pos["best_spot"] = max(b0, sp) if d > 0 else min(b0, sp)
+
+P6  t28_fwd never sees the first half minute. FAULT FIX (not live)  engine_main.py:2755-2776 _feed_fwd
+      if self._basis_med is None:
+          self._fwd_wait.append((now_s, F)); return
+      if self._fwd_wait:                                           # first good reading: put the opening back
+          for t, f in self._fwd_wait: self.fspot_hist.append((t, f - self._basis_med)); self.impulse_f.add(t, f - self._basis_med)
+          self._fwd_wait = []
+      (_fwd_wait is emptied in _reset_fwd.)
+
+P7  straddle_spike measures decay 3.84 times too fast on expiry day. FAULT FIX (not live)  apex/engine/straddle_watch.py:143, 190
+      k = 375.0 / 1440.0 if self._is_0dte(now_dt) else 1.0
+      self.expected += k * th * min(dt, 5.0) / 60.0
+      expected5 = k * (self.theta_min or 0.0) * (self.WINDOW_S / 60.0)
+      Do NOT change greeks.py: the live gate (paper.py:861) was tuned on today's number.
+
+P8  futures_only is not the control it says it is. FAULT FIX (not live)  paper.py:1267
+      if (book.name in config.CONTROLS and book.name != "futures_only") or book.name == "RAW": return ""
+      Start its record afresh from that day.
+
+P9  Yesterday's high / low taken from closing-time junk (found by agent 09). FAULT FIX (touches live account)  apex/engine/daystate.py:56 on
+      if hm is not None and hm >= self._cash_end: return           # after self.last is set; the close is guarded already
+
+P10 Copies. RECORD/DISPLAY FIX  apex/config.py:228-231, 257
+      show m1.5 / m2.0 / m2.5 at the same s as one line; retire m2.0_s0.5_ivinterp.

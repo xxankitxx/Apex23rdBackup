@@ -1,0 +1,35 @@
+sessions 474 usable 474 trades 459 {'no break': 14, 'no option price': 1} both-sides minutes 0
+ALL              trades=days 459 LOST 284 (62%) | net -4.85 (-10.86 to +1.28) before costs -4.34 double cost -5.36 | sum -2224, best five +1897 | median -13.3 avg win +53.2 avg loss -40.6 worst -99 | index pts -3.1
+2024             trades=days 30 LOST 21 (70%) | net -19.27 (-35.56 to -1.86) before costs -18.76 double cost -19.78 | sum -578, best five +288 | median -28.2 avg win +39.1 avg loss -44.3 worst -98 | index pts -22.9
+2025             trades=days 239 LOST 143 (60%) | net -3.00 (-11.76 to +6.82) before costs -2.49 double cost -3.51 | sum -717, best five +1660 | median -12.5 avg win +54.0 avg loss -41.3 worst -99 | index pts +5.5
+2026             trades=days 190 LOST 120 (63%) | net -4.89 (-13.62 to +4.48) before costs -4.38 double cost -5.40 | sum -929, best five +1209 | median -15.4 avg win +53.8 avg loss -39.1 worst -99 | index pts -10.8
+call             trades=days 228 LOST 141 (62%) | net -5.02 (-13.73 to +5.03) before costs -4.51 double cost -5.53 | sum -1145, best five +1687 | median -15.0 avg win +51.4 avg loss -39.8 worst -99 | index pts -3.5
+put              trades=days 231 LOST 143 (62%) | net -4.67 (-12.59 to +3.57) before costs -4.16 double cost -5.18 | sum -1080, best five +1163 | median -12.9 avg win +54.9 avg loss -41.3 worst -99 | index pts -2.8
+2025 call        trades=days 114 LOST 66 (58%) | net +1.94 (-11.98 to +19.38) before costs +2.45 double cost +1.43 | sum +221, best five +1501 | median -9.1 avg win +59.3 avg loss -39.8 worst -98 | index pts +12.6
+2025 put         trades=days 125 LOST 77 (62%) | net -7.50 (-17.85 to +3.32) before costs -6.99 double cost -8.01 | sum -938, best five +923 | median -13.1 avg win +48.8 avg loss -42.6 worst -99 | index pts -1.0
+2026 call        trades=days 97 LOST 63 (65%) | net -10.41 (-21.20 to +1.23) before costs -9.90 double cost -10.92 | sum -1010, best five +750 | median -19.4 avg win +41.4 avg loss -38.4 worst -99 | index pts -18.3
+2026 put         trades=days 93 LOST 57 (61%) | net +0.87 (-13.29 to +15.16) before costs +1.38 double cost +0.36 | sum +81, best five +1011 | median -12.1 avg win +65.5 avg loss -39.9 worst -98 | index pts -3.0
+expiry day       trades=days 99 LOST 69 (70%) | net -12.38 (-34.13 to +11.94) before costs -11.87 double cost -12.89 | sum -1225, best five +1897 | median -58.6 avg win +118.8 avg loss -69.4 worst -99 | index pts -3.9
+other days       trades=days 360 LOST 215 (60%) | net -2.78 (-7.31 to +2.00) before costs -2.27 double cost -3.29 | sum -999, best five +805 | median -10.0 avg win +39.6 avg loss -31.3 worst -83 | index pts -2.9
+exit stop        trades=days 32 LOST 32 (100%) | net -55.22 (-61.37 to -49.70) before costs -54.71 double cost -55.73 | sum -1767, best five -175 | median -51.3 avg win +0.0 avg loss -55.2 worst -94 | index pts -178.9
+exit target none
+exit time        trades=days 427 LOST 252 (59%) | net -1.07 (-7.52 to +5.87) before costs -0.56 double cost -1.58 | sum -457, best five +1897 | median -10.0 avg win +53.2 avg loss -38.7 worst -99 | index pts +10.0
+median entry minute after open 40, median hold 259
+longest losing run 9
+RANDOM ALL    of 459: lost middle 284 (real 284) | net mean -1.34 (-7.36 to +5.82), real -4.85 beats 14.2% of sets | index pts random -0.1 real -3.1 beats 28.4%
+RANDOM call   of 228: lost middle 141 (real 141) | net mean -2.85 (-11.99 to +7.93), real -5.02 beats 33.1% of sets | index pts random -0.1 real -3.5 beats 31.8%
+RANDOM put    of 231: lost middle 142 (real 143) | net mean +0.15 (-8.34 to +9.97), real -4.67 beats 14.6% of sets | index pts random -0.2 real -2.8 beats 36.0%
+RANDOM 2025   of 239: lost middle 148 (real 143) | net mean -1.34 (-10.09 to +8.50), real -3.00 beats 37.7% of sets | index pts random +0.9 real +5.5 beats 74.1%
+RANDOM 2026   of 190: lost middle 117 (real 120) | net mean -1.18 (-10.74 to +10.18), real -4.89 beats 24.3% of sets | index pts random -1.3 real -10.8 beats 11.3%
+redraws 0
+modes Counter({'pess': 1377, 'path': 1364, 'opt': 1364})
+OVERLAP mode path pair trades 1364 our minutes held 109788
+   pair traded that day 457 100% of our trades
+   pair holding at our entry 181 39% of our trades
+   pair trade inside our hold 444 97% of our trades
+   same-side pair trade inside our hold 418 91% of our trades
+   apex_edge same side entry within 15 min 87 19% of our trades
+   spot_orb45 same side entry within 15 min 235 51% of our trades
+   pair entries that fall inside our hold 774 169% of our trades
+day correlation with pair 0.11; pair losing days in common 234, ours lost on 167 of them
+secs 537

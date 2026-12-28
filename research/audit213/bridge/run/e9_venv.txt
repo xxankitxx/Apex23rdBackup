@@ -1,0 +1,8 @@
+  fake engine: python D:\ApexOptions\.venv\Scripts\python.exe | base C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\python.exe | my pid 19032
+  fake engine: FIRST HEARTBEAT after 5.29 s wall (the engine drops the comparison at 12 s)
+  fake engine: WAITING-TO-BE-KILLED 19032 wnsm_2ffd5839 8460 4240 17528
+  Popen pid 9828 (venv); real engine pid 19032; worker tree [8460, 4240, 17528]; mapping wnsm_2ffd5839
+  tree under the Popen handle: [(9828, 'python.exe'), (19032, 'python.exe'), (8460, 'python.exe'), (4240, 'conhost.exe'), (17528, 'python.exe')]
+  terminate() sent to pid 9828
+RESULT venv: real engine process gone after 0.05295370001113042 s; worker python gone after 1.400331600001664 s; mapping freed after 0.9862315000063973 s (None = still there at 40 s)
+  report left on disk: status Interrupted | issues ['RuntimeError · Live engine stopped without a final marker']

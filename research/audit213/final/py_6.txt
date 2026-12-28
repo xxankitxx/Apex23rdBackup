@@ -1,0 +1,35 @@
+ok   0    27s tests/test171_latency.py: 11 passed in 20.38s
+ok   0    16s tests/test172_feed.py: 3 passed in 11.01s
+ok   0    21s tests/test173_book_timer.py: 3 passed in 15.96s
+ok   0    23s tests/test173_shadow.py: 6 passed in 17.49s
+ok   0    20s tests/test174_lab.py: 10 passed in 14.88s
+ok   0    17s tests/test175_books.py: 7 passed in 10.68s
+ok   0    20s tests/test175_quant.py: 13 passed in 15.27s
+ok   0    22s tests/test176_minute.py: 8 passed in 17.36s
+ok   0    19s tests/test176_state.py: 3 passed in 14.24s
+ok   0    12s tests/test_best_tile.py: 3 passed in 8.05s
+ok   0    33s tests/test_c14_ideas.py: 5 passed in 29.15s
+ok   0    15s tests/test_c5_cmt_hold.py: 10 passed, 1 xfailed in 10.88s
+ok   0    14s tests/test_ch_break_repair.py: 3 passed in 9.36s
+ok   0    13s tests/test_council_view.py: 8 passed in 8.75s
+ok   0    13s tests/test_doc71_72_repairs.py: 5 passed in 8.55s
+ok   0    18s tests/test_forecast_clock.py: 11 passed in 13.81s
+ok   0    76s tests/test_forecast_lab_stand.py: 6 passed in 72.14s (0:01:12)
+ok   0    14s tests/test_gen3.py: 10 passed in 9.76s
+ok   0    19s tests/test_ideas185_account_integrity.py: 13 passed in 14.89s
+ok   0    11s tests/test_learning_scoreboard_14nov.py: 5 passed in 7.37s
+ok   0    14s tests/test_mend_python_25dec.py: 22 passed in 10.24s
+ok   0    29s tests/test_open_price_25dec.py: 4 passed in 23.80s
+FAIL 1   203s tests/test_page_scripts.py: 1 failed, 64 passed in 198.50s (0:03:18)
+       tests/test_page_scripts.py::test_page_script[live_ui219.cjs] - Asserti...
+ok   0    11s tests/test_plan19.py: 11 passed in 7.74s
+ok   0    14s tests/test_quant_greeks.py: 10 passed in 9.60s
+ok   0    10s tests/test_readings_log_24dec.py: 4 passed in 6.63s
+ok   0    11s tests/test_revprob_7dec.py: 4 passed in 7.69s
+ok   0     9s tests/test_shadow_pools_12dec.py: 7 passed in 5.57s
+ok   0    12s tests/test_spot_guard_seed_3dec.py: 3 passed in 8.75s
+ok   0     7s tests/test_summit_odds_21dec.py: 22 passed in 4.57s
+ok   0    14s tests/test_truefill_engine_23dec.py: 1 passed in 10.79s
+ok   0    17s tests/test_weather_v4.py: 5 passed in 14.15s
+ok   0    44s tests/test_wp6.py: 16 passed, 1 xfailed in 42.65s
+done

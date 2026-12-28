@@ -75,8 +75,13 @@ def _pivots(D, j, end):
                 continue
             move = float(hi[k] - min(lo[k+1:k+3]) if title == "high" else max(hi[k+1:k+3]) - lo[k])
             score = (margin + move) / scale * (1 + min(2., vol[k] / base) / 4) / (1 + (n - k - 3) / 15)
+            previous=values[max(0,k-12):k-2]
+            broke=bool(len(previous) and (values[k]>previous).all())
+            score *= 1.25 if broke else 1.0
             if score > rank:
                 best, rank = k, score
+                extra = dict(rank=round(float(rank),3), broke=broke, prominence=round(margin,2),
+                             departure=round(move,2))
         if best is None:
             continue
         t = start + best * 60
@@ -84,7 +89,7 @@ def _pivots(D, j, end):
         turnover = D.avg[end-1, j] * q[-1] - D.avg[t-1, j] * q0
         if turnover > 0 and q[-1] > q0:
             out.append(dict(kind=title, t=_clock(t), known=_clock(t + 180),
-                            line=round(float(turnover / (q[-1] - q0)), 2)))
+                            line=round(float(turnover / (q[-1] - q0)), 2), **extra))
     return out
 
 

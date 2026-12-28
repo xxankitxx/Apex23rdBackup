@@ -1,0 +1,69 @@
+                     17-20 Nov  23-26 Nov  27 Nov-1 Dec  2-24 Dec  27 days  no 17 Nov  losing  1 lakh a day ends sum Rs
+conductor                59.17     -25.45          2.52     -6.03     2.42      -8.30    15.0                   65400.0
+conductor_sl             44.31      -2.38          0.02     -8.93     0.68      -6.91    17.0                   18400.0
+conductor_wp60           18.88       5.58          6.64     -9.66    -1.93      -5.74    17.0                  -52100.0
+conductor_d1             50.73     -15.02         -2.37    -19.56    -6.73     -17.80    20.0                 -181700.0
+conductor_fd             49.42     -15.48          8.50    -10.21     0.12     -10.69    18.0                    3100.0
+conductor_fo             -7.98      -7.53          0.00     -1.13    -2.73      -2.83     6.0                  -73700.0
+conductor_xs             59.17     -15.02          6.64    -11.67     0.48     -10.31    17.0                   13100.0
+conductor_rt             51.08     -14.73          6.64    -11.67    -0.68      -9.12    17.0                  -18400.0
+conductor_v1             59.17     -16.62         44.92     -9.45     5.96      -4.62    14.0                  161000.0
+conductor_candidate     119.77      -5.67         34.16    -12.57    12.99      -5.84    19.0                  350800.0
+conductor_m              59.17     -15.02          6.64    -11.67     0.48     -10.31    17.0                   13100.0
+conductor_g1             64.75     -22.21         -2.53     -8.81     1.30      -9.46    16.0                   35000.0
+conductor_g2             65.62     -33.82          3.93     -9.47     0.43     -10.96    17.0                   11700.0
+conductor_g3             25.68       5.00          4.69    -13.31    -3.50      -8.59    15.0                  -94500.0
+conductor_g4             69.74     -22.55          5.05     -8.20     3.22      -7.46    13.0                   87100.0
+conductor_f1            107.23     -15.02         -3.08    -12.15     6.22     -11.90    18.0                  168100.0
+conductor_f2             59.17     -15.02          6.64    -11.67     0.48     -10.31    17.0                   13100.0
+conductor_f3            105.77     -15.02         -2.73    -13.87     4.97     -10.54    19.0                  134100.0
+conductor_f4             53.80     -21.28         -7.18    -13.53    -3.71     -13.49    18.0                 -100300.0
+conductor_f5             63.42     -13.70         -1.88    -15.66    -2.19     -14.13    17.0                  -59200.0
+conductor_f6             58.35     -13.02          3.33    -11.84     0.11     -10.70    17.0                    3000.0
+conductor_ts             58.95      -8.06         57.07    -11.67     6.83      -3.52    16.0                  184300.0
+conductor_alt            60.26      -8.91          6.64    -11.67     1.32      -9.43    17.0                   35800.0
+apex_edge                25.82      27.04          3.93      1.53     8.23       7.39     7.0                  222200.0
+spot_orb45               15.64       6.02          2.02      4.86     6.27       5.81     8.0                  169300.0
+c20_9y                   79.68     -14.23         47.01     -7.87    10.49      -2.64    12.0                  283300.0
+ts_c20_9y                79.21      -9.28         52.54    -13.51     8.04      -4.95    17.0                  217000.0
+random_entry            -13.68      -9.88         14.50     -3.39    -3.65      -3.19    17.0                  -98500.0
+rebuilt_P2               32.55      35.27          6.64      7.93    14.47      13.87     6.0                  390700.0
+rebuilt_L3              127.95      -2.01         54.58     -7.56    20.04       3.90    14.0                  541000.0
+rebuilt_C5               59.17     -16.62         44.92     -9.45     5.96      -4.62    14.0                  161000.0
+corr with m {'conductor': 0.92, 'conductor_sl': 0.98, 'conductor_wp60': 0.89, 'conductor_d1': 0.94, 'conductor_fd': 0.99, 'conductor_fo': -0.03, 'conductor_xs': 1.0, 'conductor_rt': 0.99, 'conductor_v1': 0.83, 'conductor_candidate': 0.89, 'conductor_m': 1.0, 'conductor_g1': 0.97, 'conductor_g2': 0.95, 'conductor_g3': 0.88, 'conductor_g4': 0.96, 'conductor_f1': 0.98, 'conductor_f2': 1.0, 'conductor_f3': 0.98, 'conductor_f4': 0.99, 'conductor_f5': 0.99, 'conductor_f6': 1.0, 'conductor_ts': 0.89, 'conductor_alt': 1.0, 'apex_edge': 0.22, 'spot_orb45': 0.12, 'c20_9y': 0.87, 'ts_c20_9y': 0.85, 'random_entry': -0.23}
+2 random books day avg quartiles [-36.8 -12.4  -3.2   2.4  10.3] no 17 Nov [-37.9  -8.6   1.4] losing days [12. 18. 25.]
+4 random books day avg quartiles [-37.1 -18.4  -7.1   1.6  11.4] no 17 Nov [-40.8 -14.1  -1.6] losing days [15. 20. 25.]
+pair [14.47 13.87  6.  ] beats 0.987 of 2-pools (no 17 Nov 0.999) | four constant [19.11  3.22 13.  ] beats 0.98 of 4-pools
+g2 extreme already broken 26 days 17 lost 11 avg 5.98 best two out -0.03
+g2 extreme still ahead 62 days 17 lost 34 avg 0.55 best two out -1.39
+extreme broken: share of -0.. sizes {'count': 26.0, 'mean': -0.022, 'std': 0.029, 'min': -0.12, '25%': -0.025, '50%': -0.01, '75%': -0.003, 'max': -0.001}
+switch 2026-11-12 spot_orb45 25350|CE 10:00:01 held to 15:00:00 -37.6 -> cut 11:49:21 -26.2 took c20_9y 25350|PE 12:22:26 10.4
+switch 2026-11-25 spot_orb45 25750|PE 13:06:53 held to 15:00:00 -24.4 -> cut 13:36:50 -9.4 took c20_9y 25700|CE 14:04:04 12.1
+switch 2026-11-26 apex_edge 26000|PE 11:54:14 held to 12:24:14 -6.7 -> cut 12:05:50 -2.8 took c20_9y 25900|CE 12:15:50 3.7
+switch 2026-12-10 apex_edge 25900|CE 09:39:15 held to 09:46:54 -10.5 -> cut 09:44:04 -1.5 took c20_9y 26000|PE 10:00:49 10.4
+switch 2026-12-17 apex_edge 25550|CE 11:01:38 held to 11:31:39 -6.1 -> cut 11:22:15 -0.5 took c20_9y 25650|PE 11:27:58 5.3
+late 2026-11-13 spot_orb45 25200|CE 10:45:55 14:04:01 -51.9
+late 2026-12-14 spot_orb45 26000|PE 10:03:10 10:05:12 -10.4
+late 2026-12-22 apex_edge 25500|PE 10:05:49 10:06:38 -0.3
+late 2026-12-23 apex_edge 25450|PE 10:58:07 11:17:55 7.3
+conductor_sl 2026-12-22 13:46:12 ts_c20_9y 25350|CE buy 28.15 sold 22.62 13:46:50 cost -19.9 side lock: c20 CE today 0 won, 12 lost (last 12)
+conductor_sl 2026-11-23 11:33:03 adv_expand 25650|PE buy 97.75 sold 157.80 11:53:07 cost 61.1 side lock: c20 PE today 0 won, 12 lost (last 12)
+conductor_sl 2026-12-22 14:30:39 ts_c20_9y 25350|CE buy 46.15 sold 80.24 14:35:34 cost 73.6 side lock: c20 CE today 0 won, 12 lost (last 12)
+conductor_wp60 2026-11-23 14:34:34 c20_9y 25450|PE buy 46.65 sold 37.65 14:36:20 cost -19.6 whipsaw pause: two losses on opposite sides, 14 min left
+conductor_wp60 2026-11-17 13:04:21 c20_9y 25450|PE buy 50.00 sold 83.45 13:09:30 cost 66.6 whipsaw pause: two losses on opposite sides, 1 min left
+conductor_wp60 2026-11-17 13:04:21 c20_9x 25450|PE buy 50.00 sold 83.45 13:09:30 cost 66.6 whipsaw pause: two losses on opposite sides, 1 min left
+conductor_g1 2026-12-14 12:11:59 noise_brk 25850|PE buy 124.85 sold 102.92 12:27:53 cost -17.9 R-023: veto 1 (expiry_day = 0 < 0.5 and room_lvl_x = -0.0158 < 0.6)
+conductor_g1 2026-11-27 10:25:16 spot_orb45 25850|PE buy 193.35 sold 228.30 10:58:46 cost 17.8 R-023: veto 1 (expiry_day = 0 < 0.5 and room_lvl_x = 0 < 0.6)
+conductor_g1 2026-12-04 10:03:13 spot_orb45 25650|PE buy 189.05 sold 232.65 10:05:11 cost 22.8 R-023: veto 1 (expiry_day = 0 < 0.5 and room_lvl_x = -0.0029 < 0.6)
+conductor_g2 2026-12-01 10:01:57 spot_orb45 26050|PE buy 121.70 sold 98.50 10:15:52 cost -19.4 R-024: veto 1 (room_ext_x = -0.0246 < 0.5)
+conductor_g2 2026-11-23 09:20:06 adv_expand 25900|PE buy 127.05 sold 208.25 09:26:08 cost 63.6 R-024: veto 1 (room_ext_x = -0.0023 < 0.5)
+conductor_g2 2026-12-08 10:09:00 spot_orb45 25900|CE buy 116.25 sold 224.43 10:26:02 cost 92.8 R-024: veto 1 (room_ext_x = -0.0065 < 0.5)
+conductor_g3 2026-11-23 14:34:34 c20_9y 25450|PE buy 46.65 sold 37.65 14:36:20 cost -19.6 R-025: veto 1 (delta = -0.576 < 0 and vix_chg5 = -0.23 < -0.0199)
+conductor_g3 2026-11-17 13:04:21 c20_9s 25450|PE buy 50.00 sold 83.45 13:09:30 cost 66.6 R-025: veto 1 (delta = -0.563 < 0 and vix_chg5 = -0.02 < -0.0199)
+conductor_g3 2026-11-17 13:04:21 c20_9x 25450|PE buy 50.00 sold 83.45 13:09:30 cost 66.6 R-025: veto 1 (delta = -0.563 < 0 and vix_chg5 = -0.02 < -0.0199)
+conductor_g4 2026-12-24 11:05:40 ts_c20_9y 25400|PE buy 159.90 sold 134.77 11:13:22 cost -16.0 R-026: veto 1 (prem_rv5 = 0.952 < 1.3401)
+conductor_g4 2026-12-18 11:35:27 apex_edge 25700|CE buy 153.00 sold 183.05 11:47:27 cost 19.3 R-026: veto 1 (prem_rv5 = 0.954 < 1.3401)
+conductor_g4 2026-12-04 13:31:15 apex_edge 25700|CE buy 170.80 sold 207.60 13:42:02 cost 21.2 R-026: veto 1 (prem_rv5 = 1.283 < 1.3401)
+conductor 2026-12-22 13:46:12 ts_c20_9y 25350|CE buy 28.15 sold 22.62 13:46:50 cost -19.9 regime: same side after the leader's losing trade (CE; free after its next trade on the ot
+conductor 2026-12-08 12:59:05 ts_c20_9y 26050|PE buy 55.90 sold 60.41 13:02:51 cost 7.8 regime: same side after the leader's losing trade (PE; free after its next trade on the ot
+conductor 2026-12-22 14:30:39 ts_c20_9y 25350|CE buy 46.15 sold 80.24 14:35:34 cost 73.6 regime: same side after the leader's losing trade (CE; free after its next trade on the ot

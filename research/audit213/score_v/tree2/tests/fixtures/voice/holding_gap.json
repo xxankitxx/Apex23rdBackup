@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "t": 1793943700.0,
+ "time": "11:11:40",
+ "lead": "c20_9y",
+ "capital": 100000,
+ "day": {
+  "trades": 0,
+  "won": 0,
+  "pnl_rs": 0
+ },
+ "recent": [],
+ "avwap": null,
+ "hold": {
+  "key": "NIFTY|OPT|2026-11-11|25000|CE",
+  "rr": "CE",
+  "strike": 25000.0,
+  "lots": 6,
+  "exit_plan": null,
+  "manager": "c20_9y",
+  "mark_basis": "top bid",
+  "trigger_t": null,
+  "fill_t": null,
+  "entry_provenance": null,
+  "entry": 200.0,
+  "bid": 210.0,
+  "ret_pct": 5.0,
+  "peak_pct": 8.0,
+  "since": "11:02:03",
+  "src": "c20_9y",
+  "from": {
+   "book": "c20_9y",
+   "name": "Leader with plain exits",
+   "short": "Leader plain",
+   "what": "The Leader's purchases without the +60 % target and the 15-minute stall sale."
+  },
+  "record": "Checked record, live trades of Leader plain to 2026-12-24: 175 trades, 45 % won, average +1.6 %. No reading has always won.",
+  "why": null,
+  "held_s": 600.0,
+  "exits": [
+   {
+    "kind": "SL",
+    "label": "premium stop -15 %",
+    "px": 170.0,
+    "away_px": 40.0,
+    "price_basis": "bid"
+   },
+   {
+    "kind": "FWD_TRAIL",
+    "label": "forward trail 40 pts",
+    "fwd_level": 25010.0,
+    "fwd_now": 25038.0,
+    "away_fwd": 28.0,
+    "away_px": 16.8
+   },
+   {
+    "kind": "CLOCK",
+    "label": "time limit",
+    "left_s": 4800
+   },
+   {
+    "kind": "TIME",
+    "label": "sold at the latest",
+    "at": "15:20"
+   }
+  ],
+  "nearest": "FWD_TRAIL",
+  "level": "HOLD",
+  "stale": "gap",
+  "quote_age_s": null,
+  "floor_arms_pct": 15.0,
+  "earned_floor_pct": null,
+  "stall_s": null,
+  "exit_pending": false,
+  "exit_requested": false,
+  "conviction": null,
+  "mode": "normal",
+  "cond": null
+ },
+ "mode": "HOLDING",
+ "headline": "I hold 6 lots of the 25000 CE (CALL), +5.0 % at the last price I have, best +8.0 %. Leader with plain exits gave this trade. The Leader's purchases without the +60 % target and the 15-minute stall sale.",
+ "lines": [
+  "The data has a gap. The price I show is old, and I can sell only on a fresh one.",
+  "I sell at the first of: bid 170.00 (premium stop -15 %); forward back to 25,010 (28 pts away); 80 min more on the clock; 15:20.",
+  "My profit floor arms once the bid is +15 % over my entry."
+ ],
+ "now": null,
+ "commentary": "The current action cannot be assessed from a fully current account and price feed. I hold 6 lots of the 25000 CE (CALL), +5.0 % at the last price I have, best +8.0 %. Leader with plain exits gave this trade. The Leader's purchases without the +60 % target and the 15-minute stall sale. The data has a gap. The price I show is old, and I can sell only on a fresh one. I sell at the first of: bid 170.00 (premium stop -15 %); forward back to 25,010 (28 pts away); 80 min more on the clock; 15:20. My profit floor arms once the bid is +15 % over my entry. Any displayed levels must be read with their data-age warning. A pending exit is an intention, not a confirmed fill. The Forecast Lab is display-only and cannot authorize an entry or exit."
+}
