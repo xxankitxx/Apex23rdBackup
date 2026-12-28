@@ -256,6 +256,46 @@ def live_shadow_comparison():
     return Response(page, media_type="text/html", headers={"Cache-Control": "no-store"})
 
 
+_RECORD = {"key": None, "body": None}
+
+
+def record_summary(folder=None):
+    """The newest nightly scorecard, cut to the live account's three lines for the page. None when there is none.
+    Read by the gateway only; cached until the file changes."""
+    folder = folder or os.path.join(config.DATA_DIR, "conductor", "scorecards")
+    try:
+        names = sorted(n for n in os.listdir(folder) if re.fullmatch(r"scorecard_\d{4}-\d\d-\d\d\.json", n))
+        if not names:
+            return None
+        path = os.path.join(folder, names[-1])
+        key = (path, os.path.getmtime(path))
+        if _RECORD["key"] == key:
+            return _RECORD["body"]
+        with open(path, encoding="utf-8") as f:
+            card = json.load(f)
+        rec = card.get("record") or {}
+        live = lambda rows: next((r for r in rows or [] if r.get("account") == "conductor"), {})
+        pick = lambda row, names: {k: row.get(k) for k in names}
+        today = next((r for r in card.get("today") or [] if r.get("account", "conductor") == "conductor"), {})
+        body = {"day": card.get("day"), "basis": card.get("basis"),
+                "last": pick(today, ("trades", "lost", "won", "net_rs")),
+                "record": dict(pick(live(rec.get("rows")), ("days", "losing_days", "winning_days", "trades", "lost", "won", "net_rs")),
+                               since=rec.get("since")),
+                "enough": pick(rec.get("enough_to_tell") or {}, ("trades", "days", "mean", "call"))}
+        _RECORD.update(key=key, body=body)
+        return body
+    except (OSError, ValueError, AttributeError, TypeError):
+        return None
+
+
+@app.get("/api/record")
+def record():
+    body = record_summary()
+    if body is None:
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    return Response(json.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/build")
 def build():
     from . import buildstamp

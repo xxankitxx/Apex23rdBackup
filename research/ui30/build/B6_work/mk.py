@@ -187,6 +187,15 @@ for before,after in [
 ]:
     assert new.count(before)==1, before
     new=new.replace(before,after)
+# 28 Dec evening: the live account's record in three lines, above the card (owner's request)
+for before,after in [
+  ('  <section id="liveCard" class="live-card" aria-label="Live trade"></section>',
+   '  <div id="recordStrip" class="record-strip" aria-label="Live account record" hidden></div>\n  <section id="liveCard" class="live-card" aria-label="Live trade"></section>'),
+  ('<script src="/static/dashboard-health.js"></script>',
+   '<script src="/static/dashboard-health.js"></script>\n<script src="/static/record-strip.js" defer></script>'),
+]:
+    assert new.count(before)==1, before
+    new=new.replace(before,after)
 ids=lambda t:re.findall(r'\sid="([^"]+)"',t)
 a,b=ids(old),ids(new)
 print('before',len(a),'after',len(b),'lost',sorted(set(a)-set(b)),'dupes',{x for x in b if b.count(x)>1},'added',sorted(set(b)-set(a)))

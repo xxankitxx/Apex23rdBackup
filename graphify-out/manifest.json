@@ -774,9 +774,9 @@
     "semantic_hash": "5462c30fd91cd8a62027ff10248997ef"
   },
   "apex/gateway.py": {
-    "mtime": 1798443224.7737544,
-    "seen": 1798463632.5592556,
-    "ast_hash": "d4cc89fa06e0544a2a0197fccc6efb30",
+    "mtime": 1798464576.6705327,
+    "seen": 1798465204.9947429,
+    "ast_hash": "9fdb952abd02666b9171fbcf1dab1ec3",
     "semantic_hash": ""
   },
   "apex/greeks.py": {
@@ -2832,9 +2832,9 @@
     "semantic_hash": "bcfa76a8271cf74cd15526890550eb3d"
   },
   "run_apex.py": {
-    "mtime": 1798462060.0812342,
-    "seen": 1798463632.590643,
-    "ast_hash": "9f32223c92b3337414e69ba3b8b09a46",
+    "mtime": 1798464576.6745505,
+    "seen": 1798465205.027193,
+    "ast_hash": "ea62da99c3584e46488032d3def7d6be",
     "semantic_hash": ""
   },
   "tests/conftest.py": {
@@ -41994,9 +41994,9 @@
     "semantic_hash": ""
   },
   "tests/test_page_25dec.py": {
-    "mtime": 1798454620.7336893,
-    "seen": 1798463632.591586,
-    "ast_hash": "2675a2ed341b981dc2a1f7ad4e78cd3d",
+    "mtime": 1798464716.0215552,
+    "seen": 1798465205.0281358,
+    "ast_hash": "5dd1f002cdf3923e7510f52e590cd782",
     "semantic_hash": ""
   },
   "tests/test_page_scripts.py": {
@@ -57372,9 +57372,9 @@
     "semantic_hash": ""
   },
   "apex/static/quotes.css": {
-    "mtime": 1798461653.243819,
-    "seen": 1798463632.5594282,
-    "ast_hash": "5254d8b715564b6ea8a92204dd713207",
+    "mtime": 1798464575.665561,
+    "seen": 1798465204.9949408,
+    "ast_hash": "1f05e0d1808cc3e78d648ddcd328e908",
     "semantic_hash": ""
   },
   "apex/static/sr-history.js": {
@@ -57540,15 +57540,33 @@
     "semantic_hash": ""
   },
   "docs/221_AUDIT_OF_DOCS_215_TO_220_AND_MENDS_28DEC.md": {
-    "mtime": 1798462365.0871515,
-    "seen": 1798463632.5924935,
-    "ast_hash": "e358e03a8f57a4d90be0ba38f0f9520f",
+    "mtime": 1798463643.386353,
+    "seen": 1798465205.0290563,
+    "ast_hash": "64447b61a62ff0bd7a801bbf956c0360",
     "semantic_hash": ""
   },
   "research/audit213/final/README_snapshot.md": {
     "mtime": 1798424783.2968242,
     "seen": 1798463632.5931761,
     "ast_hash": "229dcc234faa013baf9834dab5313ba3",
+    "semantic_hash": ""
+  },
+  "apex/static/record-strip.js": {
+    "mtime": 1798464631.4466202,
+    "seen": 1798465204.9949462,
+    "ast_hash": "cc8479f6d8e5da9894af21ac48abb233",
+    "semantic_hash": ""
+  },
+  "tests/record_strip_28dec.cjs": {
+    "mtime": 1798464631.6730132,
+    "seen": 1798465205.0274613,
+    "ast_hash": "4b972dbaddab090cfc0429d6897c0682",
+    "semantic_hash": ""
+  },
+  "tests/test_record_strip_28dec.py": {
+    "mtime": 1798464632.3392093,
+    "seen": 1798465205.0282297,
+    "ast_hash": "19811d4dd8eaa0794ed42af77237b6ae",
     "semantic_hash": ""
   }
 }

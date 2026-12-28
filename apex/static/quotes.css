@@ -59,3 +59,13 @@ body.stale .bar .quote-strip > span > :is(#topFut,#topCE,#topPE) { color: var(--
   .bar .quote-strip > span { grid-template-columns: 1fr; padding-inline: 1px; }
   .bar .quote-strip > span > span { font-size: 12px; }
 }
+
+/* 28 Dec: the live account's record, three short lines in one row above the card (record-strip.js) */
+.record-strip { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:baseline; margin:6px 0 2px; padding:7px 12px;
+  border:1px solid var(--hair-2); border-radius:8px; }
+.record-strip[hidden] { display:none; }
+.record-strip > span { display:flex; align-items:baseline; gap:8px; min-width:0; white-space:nowrap; }
+.record-strip small { color:var(--ink-2); font:700 12px/16px var(--txt); letter-spacing:.04em; }
+.record-strip b { font:700 15px/18px var(--num); }
+.record-strip b.up { color:var(--up); } .record-strip b.down { color:var(--down); }
+.record-strip em { color:var(--ink-2); font:600 13px/17px var(--txt); font-style:normal; }

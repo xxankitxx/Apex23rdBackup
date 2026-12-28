@@ -1,0 +1,54 @@
+// The live account's record in three lines, from the nightly scorecard (data/conductor/scorecards).
+// Read once on load and every five minutes from the gateway; the engine is never asked. Nothing is drawn
+// until a scorecard exists, and a line is rewritten only when its words change.
+(function (root) {
+  'use strict';
+  const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+  const num = x => typeof x === 'number' && Number.isFinite(x);
+  const rs = x => !num(x) ? '–' : (Math.round(x) > 0 ? '+' : Math.round(x) < 0 ? '−' : '') + '₹' + inr.format(Math.abs(Math.round(x)));
+  const tone = x => !num(x) || !Math.round(x) ? '' : x > 0 ? 'up' : 'down';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = d => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || ''); return m ? +m[3] + ' ' + MON[+m[2] - 1] : ''; };
+  const n = (k, one, many) => k + ' ' + (k === 1 ? one : many || one + 's');
+  const CALL = { 'too early': 'Too early to tell', 'cannot tell yet': 'Cannot tell yet', 'a profit is showing': 'A profit is showing', 'a loss is showing': 'A loss is showing' };
+
+  // the three lines, as plain data: [label, figure, tone of the figure, the few words after it]
+  function lines(d) {
+    if (!d || !d.day) return null;
+    const a = d.last || {}, r = d.record || {}, e = d.enough || {};
+    const out = [['LAST SESSION · ' + day(d.day), rs(a.net_rs), tone(a.net_rs), num(a.won) && num(a.lost) ? a.won + ' won · ' + a.lost + ' lost' : '']];
+    out.push(['SINCE ' + day(r.since), rs(r.net_rs), tone(r.net_rs),
+      num(r.days) ? n(r.days, 'day') + ' · ' + r.losing_days + ' losing · ' + r.won + ' won · ' + r.lost + ' lost' : 'No days yet']);
+    const call = CALL[e.call] || (e.call ? String(e.call).slice(0, 40) : 'Too early to tell');
+    out.push(['PROVEN?', call, e.call === 'a profit is showing' ? 'up' : e.call === 'a loss is showing' ? 'down' : '',
+      num(e.trades) ? n(e.trades, 'trade') + (num(e.mean) ? ' · average ' + (e.mean > 0 ? '+' : e.mean < 0 ? '−' : '') + Math.abs(e.mean).toFixed(1) + ' % a trade' : '') : '']);
+    return out;
+  }
+
+  function mount(box, fetcher, every) {
+    if (!box) return null;
+    let seen = '';
+    function draw(d) {
+      const L = lines(d), key = JSON.stringify(L);
+      if (key === seen) return; seen = key;
+      box.hidden = !L; if (!L) return;
+      while (box.firstChild) box.removeChild(box.firstChild);
+      for (const [label, fig, t, more] of L) {
+        const s = document.createElement('span'), a = document.createElement('small'), b = document.createElement('b'), c = document.createElement('em');
+        a.textContent = label; b.textContent = fig; if (t) b.className = t; c.textContent = more;
+        s.append(a, b, c); box.appendChild(s);
+      }
+      box.title = 'The live account after charges, from the scorecard written after each session' + (d.basis ? ' (' + d.basis + ')' : '') + '. Shadow accounts are in the scorecard file.';
+    }
+    const load = () => fetcher().then(draw, () => {});
+    load(); const timer = setInterval(load, every || 300000);
+    return { draw, stop: () => clearInterval(timer) };
+  }
+
+  root.ApexRecordStrip = { lines, mount };
+  if (root.document && root.fetch) {
+    const start = () => mount(root.document.getElementById('recordStrip'),
+      () => root.fetch('/api/record', { cache: 'no-store' }).then(r => r.ok ? r.json() : null));
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start); else start();
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

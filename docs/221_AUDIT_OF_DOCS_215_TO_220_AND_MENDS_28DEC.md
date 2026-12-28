@@ -103,3 +103,9 @@ Sound as found: the commentary and voice changes, the engine's two extra fields 
 Page: `apex/static/app.js`, `live-card.js`, `live-card.css`, `quotes.css`, `index.html`, `sr-history.js`, `sr-paper.js`, `insights.js`. Observer and launcher: `apex/session_evidence.cjs`, `apex/evidence_recorder.py`, `run_apex.py`. Engine: `apex/engine_main.py` (four lines in the comparison's error path). Comparison: `research/audits/doc210/live_worker.py`. Generator: `research/ui30/build/B6_work/mk.py`. Tests: 13 updated, 1 new.
 
 Checkers' proof scripts are in the session's scratch folder and are not part of the repository.
+
+## 7. Added later the same evening, on the owner's word
+
+**The live account's record in three lines, above the card.** Last session, the running record since 24 December, and whether it is proven yet. It reads the nightly scorecard through a new gateway answer (`/api/record`); the engine is not asked. Files: `apex/static/record-strip.js`, a block in `quotes.css`, `apex/gateway.py`, the page generator, `run_apex.py`'s list of required files. Tests: `tests/record_strip_28dec.cjs`, `tests/test_record_strip_28dec.py`. It appears after the next gateway start; it has not been seen on a screen.
+
+**Committed and pushed.** ApexOptionsLatest and the backup repository (main and reach-card-28nov) hold everything, with four files left out of the backup because GitHub refuses files over 100 MB: `graphify-out/graph.json` (the new build), `graphify-out/2026-12-26/graph.json`, `graphify-out/2026-12-28/graph.json` and `data/evidence/2026-12-28.jsonl`.
