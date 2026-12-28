@@ -1,0 +1,543 @@
+16:30:01 starting research/nightly_all.py
+16:30:01 days to run: 2026-12-28; steps: lab, hazard, label_parity, standard, reprice, straddle_clock, prob_record, win_chance, noise_band, side_now, conditions, avwap, opt_extract, fall_levels, indicators, spot_extract, premium_hold, premium_pcr, premium_sat, premium_grid, premium_prob; planned end 2026-12-28 16:54:19
+16:30:01 step lab for 2026-12-28
+16:30:01 converting 2026-12-28
+{"part": "2026-12-28", "rows": 22420, "packets": 2916499, "disorder": 0, "tape_end_marker": true, "tape_torn": false, "expiry": "2026-12-29", "expiry2": "2027-01-05", "strikes": 34, "strikes2": 18, "stocks": 14, "stock_futures": 14}
+16:30:38 collecting 2026-12-28
+2026-12-28 origins 4364 seconds 22420 iv rows 4483
+16:31:38 2026-12-28 P-candidate  offline: 5-min 80 % range score 60.18, caught 84.0 %, QLIKE raw 0.1994 corrected 0.1980
+16:31:38 2026-12-28 P-incumbent  offline: 5-min 80 % range score 60.18, caught 84.0 %, QLIKE raw 0.1994 corrected 0.1980
+16:31:38 2026-12-28 P-plain-cal  offline: 5-min 80 % range score 61.32, caught 84.7 %, QLIKE raw 0.2213 corrected 0.2282
+16:31:38 2026-12-28 P-clock      offline: 5-min 80 % range score 69.62, caught 86.0 %, QLIKE raw 0.3593 corrected 0.3437
+16:31:38 HELD-OUT CHECK (fitted through 2026-12-24, scored on 2026-12-28): passed: weights finite; its 80 % range caught 83 % on the unseen day
+16:31:38 fitting on 47 sessions through 2026-12-28
+16:32:11 DECISION 2026-12-28 (PR-003): tomorrow runs P-plain; installed 2984d32bba03 (trained through 2026-12-28). the live trained layer lost to the plain clock on 3 of the last 5 days on the 5-minute 80 % range score
+16:32:11 step lab for 2026-12-28: ok, 130.3 s
+16:32:12 step hazard for 2026-12-28
+D:\ApexOptions\data\predict\nightly\hazard_2026-12-28_dff99746e48e.json
+16:36:04 step hazard for 2026-12-28: ok, 232.2 s
+16:36:04 step label_parity for 2026-12-28
+{"day": "2026-12-28", "live_samples": 6844, "with_outcome": 6798, "compared": 6656, "not_on_tape": 142, "fill_same": 5939, "fill_diff": 717}
+  horizon  30 s: same 5786, different 134 (2.26 %), kinds {'N->T': 25, 'N->A': 26, 'T->N': 8, 'A->N': 26, 'U->N': 36, 'U->T': 3, 'U->A': 4, 'A->T': 1, 'N->U': 5}
+  horizon  60 s: same 5732, different 188 (3.18 %), kinds {'T->N': 32, 'N->T': 30, 'U->N': 40, 'A->N': 22, 'U->T': 10, 'U->A': 16, 'N->A': 25, 'A->T': 3, 'N->U': 10}
+  horizon 180 s: same 5653, different 267 (4.51 %), kinds {'N->T': 26, 'A->T': 12, 'U->N': 9, 'U->A': 50, 'U->T': 50, 'T->A': 13, 'T->N': 30, 'A->U': 7, 'N->A': 23, 'A->N': 16, 'N->U': 25, 'T->U': 6}
+  horizon 300 s: same 5656, different 264 (4.46 %), kinds {'A->T': 20, 'U->A': 57, 'U->T': 55, 'T->A': 25, 'A->U': 21, 'N->T': 14, 'N->A': 13, 'T->N': 13, 'A->N': 8, 'N->U': 24, 'T->U': 14}
+   {'kind': 'first60', 't': 1798430040, 'inst': '25250|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 56.02824544906616, 'off_t_hit': 79.0}
+   {'kind': 'first60', 't': 1798430040, 'inst': '25200|CE', 'live': 'T', 'offline': 'N', 'live_t_hit': 57.03291940689087, 'off_t_hit': 79.0}
+   {'kind': 'first30', 't': 1798430145, 'inst': '25300|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 134.01605820655823, 'off_t_hit': 27.0}
+   {'kind': 'first60', 't': 1798430145, 'inst': '25300|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 134.01605820655823, 'off_t_hit': 27.0}
+   {'kind': 'fill', 't': 1798430145, 'inst': '25350|PE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'fill', 't': 1798430220, 'inst': '25350|PE', 'live': 'ok', 'offline': 'L'}
+   {'kind': 'first180', 't': 1798430280, 'inst': '25250|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 182.02443504333496, 'off_t_hit': 104.0}
+   {'kind': 'first180', 't': 1798430280, 'inst': '25300|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 183.02829003334045, 'off_t_hit': 104.0}
+   {'kind': 'first180', 't': 1798430280, 'inst': '25350|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 182.02443504333496, 'off_t_hit': 105.0}
+   {'kind': 'first30', 't': 1798430535, 'inst': '25250|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 104.96522259712219, 'off_t_hit': 12.0}
+   {'kind': 'first60', 't': 1798430535, 'inst': '25250|PE', 'live': 'N', 'offline': 'T', 'live_t_hit': 104.96522259712219, 'off_t_hit': 12.0}
+   {'kind': 'first180', 't': 1798430535, 'inst': '25250|PE', 'live': 'A', 'offline': 'T', 'live_t_hit': 104.96522259712219, 'off_t_hit': 12.0}
+16:36:07 step label_parity for 2026-12-28: ok, 2.9 s
+16:36:07 step standard for 2026-12-28
+D:\ApexOptions\data\conductor\standard\2026-12-28.json
+16:36:45 step standard for 2026-12-28: ok, 37.6 s
+16:36:45 step reprice for 2026-12-28
+2026-12-28.npz 6s
+1|900 naive mae 14.06 bias -0.64 | delta mae 3.01 bias -0.58 | calendar mae 1.96 bias +0.44 | trade384 mae 2.03 bias -1.01 | business mae 1.95 bias -0.57 | business_mny mae 1.77 bias -0.34 | business_beta mae 2.02 bias -0.48
+PR-004 NOT PASSED 15-min |bias|: business no worse than calendar on 0 of 1 sessions (0%; needs 67 %); expiry days, 15 min: no expiry-day checks
+IV noise (vol points, 5/15/30 min): {'1-2': [0.2, 0.332, 0.407]}
+written data/forecast_lab/reprice_days/2026-12-28.json in 5.7 s
+16:36:51 step reprice for 2026-12-28: ok, 6.4 s
+16:36:51 step straddle_clock for 2026-12-28
+2026-12-28.npz 1-2 factor +1.40 business k 2.899 [0s]
+NOT PASSED: no expiry-day parts
+written data/forecast_lab/straddle_days/2026-12-28.json in 0.4 s
+16:36:52 step straddle_clock for 2026-12-28: ok, 1.1 s
+16:36:52 step prob_record for 2026-12-28
+D:\ApexOptions\data\learning\prob_record.json: 49 days, 130 books
+16:37:11 step prob_record for 2026-12-28: ok, 18.5 s
+16:37:11 step win_chance for 2026-12-28
+D:\ApexOptions\apex\fastlab.py:206: RuntimeWarning: All-NaN slice encountered
+  rough = np.nanmedian(syn, axis=1)
+D:\ApexOptions\apex\fastlab.py:208: RuntimeWarning: All-NaN slice encountered
+  fwd = np.nanmedian(np.where(near, syn, np.nan), axis=1)
+D:\ApexOptions\data\learning\win_chance.json: 518 trades on 46 days (added [('2026-12-28', 6)]); unseen-day Brier 0.1857 against 0.2351 flat; said 62.8 happened 62.8
+16:37:23 step win_chance for 2026-12-28: ok, 12.4 s
+16:37:23 step noise_band for 2026-12-28
+noise band: 47 sessions, next made after 2026-12-28
+16:37:28 step noise_band for 2026-12-28: ok, 5.2 s
+16:37:28 step side_now for 2026-12-28
+47 recorded days to 2026-12-28, a sample every 5 minutes
+normal days
+  either side, any time         5034 buys,  34 % won, average -0.16 %
+  the side the readings gave    1551 buys,  34 % won, average +0.30 %
+  the other side                1551 buys,  33 % won, average -1.00 %
+  2 more readings one way        815 buys,  35 % won, average +0.19 %
+  3                              529 buys,  36 % won, average +1.14 %
+  all 4                          207 buys,  29 % won, average -1.38 %
+expiry days
+  either side, any time         1378 buys,  33 % won, average +0.41 %
+  the side the readings gave     462 buys,  35 % won, average -0.45 %
+  the other side                 462 buys,  32 % won, average +0.08 %
+  2 more readings one way        218 buys,  31 % won, average -1.75 %
+  3                              148 buys,  35 % won, average -0.25 %
+  all 4                           96 buys,  44 % won, average +2.18 %
+first half of the days (normal and expiry together)
+  either side, any time         3118 buys,  34 % won, average +0.48 %
+  the side the readings gave     971 buys,  37 % won, average +1.65 %
+  the other side                 971 buys,  31 % won, average -0.88 %
+  2 more readings one way        487 buys,  35 % won, average +0.62 %
+  3                              325 buys,  41 % won, average +4.18 %
+  all 4                          159 buys,  33 % won, average -0.38 %
+second half of the days (normal and expiry together)
+  either side, any time         3294 buys,  33 % won, average -0.53 %
+  the side the readings gave    1042 buys,  33 % won, average -1.28 %
+  the other side                1042 buys,  34 % won, average -0.63 %
+  2 more readings one way        546 buys,  33 % won, average -0.97 %
+  3                              352 buys,  31 % won, average -2.25 %
+  all 4                          144 buys,  34 % won, average -0.11 %
+16:38:01 step side_now for 2026-12-28: ok, 33.1 s
+16:38:02 step conditions for 2026-12-28
+47 days, 273 trades of c20_9y, 53 % ended as losers
+  AGAINST    91 trades, 57 % lost, still to come +4.5 %, fell further 56 %
+  FAVOUR    211 trades, 46 % lost, still to come +3.6 %, fell further 54 %
+wrote D:\ApexOptions\data\learning\conditions.json
+16:41:27 step conditions for 2026-12-28: ok, 205.5 s
+16:41:27 step avwap for 2026-12-28
+the recorded days (47 sessions, c20_9y, in-sample)
+  within 40 points beside it          60 trades   48 % lost   +2.88 % a trade  sum   +172.9
+  more than 40 points beyond it      168 trades   55 % lost   +2.74 % a trade  sum   +460.9
+  on the wrong side of it             45 trades   56 % lost   +5.09 % a trade  sum   +229.2
+two years of real option prices (343 normal sessions, 2024-11-18 to 2026-10-16)
+  within 40 points beside it         283 trades   63 % lost   +2.37 % a trade  sum   +671.0
+  more than 40 points beyond it      803 trades   74 % lost   -1.89 % a trade  sum  -1515.9
+  on the wrong side of it            225 trades   68 % lost   +0.29 % a trade  sum    +65.2
+16:45:05 step avwap for 2026-12-28: ok, 218.2 s
+16:45:05 step opt_extract for 2026-12-28
+2026-12-28 1001115
+16:45:38 step opt_extract for 2026-12-28: ok, 33.1 s
+16:45:39 step fall_levels for 2026-12-28
+fall levels: 46 past sessions; next = after 2026-12-28, expiry 2026-12-29, 25 contracts with a level, 50 with AVWAP figures
+16:46:03 step fall_levels for 2026-12-28: ok, 24.7 s
+16:46:03 step indicators for 2026-12-28
+46 days 2026-10-21 .. 2026-12-28; events 125433; 838 s
+base (no reason, every 5th minute): {"bull": {"n": 2856, "days": 46, "per_day": 62.1, "w10": 0.446, "l10": 0.445, "w20": 0.25, "dip": 0.369, "mfe": 11.2, "mae": -11.1, "t10": 361, "ev10": -0.2, "h1": 0.482, "h2": 0.409, "exp": 0.418, "norm": 0.452}, "bear": {"n": 2904, "days": 46, "per_day": 63.1, "w10": 0.449, "l10": 0.541, "w20": 0.273, "dip": 0.48, "mfe": 14.3, "mae": -17.7, "t10": 218, "ev10": -0.92, "h1": 0.432, "h2": 0.465, "exp": 0.479, "norm": 0.441}}
+
+== setup ==  id side n /day w10 l10 w20 dip mfe mae t10 ev10 | h1 h2 | exp norm | holds
+holds: [('catchup', 'bull'), ('atr_pct', 'bull'), ('fourier', 'bear'), ('orderblock', 'bull'), ('pcr', 'bear'), ('supplydemand', 'bull'), ('vwapbands', 'bull'), ('xcorr', 'bull')]
+17:00:03 step indicators for 2026-12-28: ok, 839.7 s
+17:00:03 step spot_extract for 2026-12-28
+2026-12-28 242277
+17:00:15 step spot_extract for 2026-12-28: ok, 11.8 s
+17:00:15 step premium_hold for 2026-12-28
+47 days 2026-10-19 to 2026-12-28; skipped []; second half starts 2026-11-23
+
+===== CE =====
+no reason, every 10th minute        n=1711  +10% first 41.7%  -10% first 40.6%  neither 17.7%  mean 30-min +0.19%  median best +10.4%
+   first half                       n= 834  +10% first 42.3%  -10% first 40.9%  neither 16.8%  mean 30-min +2.19%  median best +11.6%
+   second half                      n= 877  +10% first 41.2%  -10% first 40.4%  neither 18.5%  mean 30-min -1.70%  median best  +9.8%
+a revisit, not held (nearest strike) n=10141  +10% first 41.1%  -10% first 43.2%  neither 15.7%  mean 30-min +0.48%  median best +10.6%
+a revisit, cheaper than fair by the bar n=3544  +10% first 43.5%  -10% first 42.9%  neither 13.6%  mean 30-min +1.62%  median best +11.6%
+HELD, episode start                              n= 396  +10% first 41.9%  -10% first 42.7%  neither 15.4%  mean 30-min -3.01%  median best +11.0%
+      halves: n= 190  +10% first 45.3%  -10% fir | n= 206  +10% first 38.8%  -10% fir | normal days n= 309  +10% first 39.5%  -10% fir | expiry n=  87  +10% first 50.6%  -10% fir
+HELD + dearer than every earlier visit (>=3)     n= 225  +10% first 44.9%  -10% first 39.1%  neither 16.0%  mean 30-min -2.51%  median best +11.2%
+      halves: n= 106  +10% first 48.1%  -10% fir | n= 119  +10% first 42.0%  -10% fir | normal days n= 169  +10% first 41.4%  -10% fir | expiry n=  56  +10% first 55.4%  -10% fir
+HELD + extra >= 3                                n= 308  +10% first 38.0%  -10% first 45.5%  neither 16.6%  mean 30-min -4.13%  median best +10.0%
+      halves: n= 144  +10% first 41.7%  -10% fir | n= 164  +10% first 34.8%  -10% fir | normal days n= 245  +10% first 36.7%  -10% fir | expiry n=  63  +10% first 42.9%  -10% fir
+HELD + extra >= 5                                n= 169  +10% first 37.3%  -10% first 42.0%  neither 20.7%  mean 30-min -3.25%  median best  +9.0%
+      halves: n=  76  +10% first 35.5%  -10% fir | n=  93  +10% first 38.7%  -10% fir | normal days n= 139  +10% first 34.5%  -10% fir | expiry n=  30  +10% first 50.0%  -10% fir
+HELD + extra >= 5 + every visit (>=3)            n= 100  +10% first 35.0%  -10% first 47.0%  neither 18.0%  mean 30-min -4.82%  median best  +7.2%
+      halves: n=  49  +10% first 40.8%  -10% fir | n=  51  +10% first 29.4%  -10% fir | normal days n=  82  +10% first 29.3%  -10% fir | expiry n=  18  +10% first 61.1%  -10% fir
+HELD kind lean                                   n= 371  +10% first 40.7%  -10% first 42.9%  neither 16.4%  mean 30-min -2.48%  median best +10.5%
+      halves: n= 175  +10% first 44.6%  -10% fir | n= 196  +10% first 37.2%  -10% fir | normal days n= 300  +10% first 38.0%  -10% fir | expiry n=  71  +10% first 52.1%  -10% fir
+HELD kind both                                   n=  66  +10% first 47.0%  -10% first 40.9%  neither 12.1%  mean 30-min -7.12%  median best +17.2%
+      halves: n=  36  +10% first 44.4%  -10% fir | n=  30  +10% first 50.0%  -10% fir | normal days n=  35  +10% first 51.4%  -10% fir | expiry n=  31  +10% first 41.9%  -10% fir
+HELD kind alone                                  n= 104  +10% first 37.5%  -10% first 46.2%  neither 16.3%  mean 30-min -2.65%  median best +11.3%
+      halves: n=  48  +10% first 39.6%  -10% fir | n=  56  +10% first 35.7%  -10% fir | normal days n=  70  +10% first 40.0%  -10% fir | expiry n=  34  +10% first 32.4%  -10% fir
+HELD + vol part >= 2                             n=  93  +10% first 43.0%  -10% first 38.7%  neither 18.3%  mean 30-min -10.44%  median best +16.2%
+      halves: n=  47  +10% first 48.9%  -10% fir | n=  46  +10% first 37.0%  -10% fir | normal days n=  56  +10% first 42.9%  -10% fir | expiry n=  37  +10% first 43.2%  -10% fir
+HELD + basis part >= 2 + vol part >= 2           n=  68  +10% first 50.0%  -10% first 29.4%  neither 20.6%  mean 30-min -7.47%  median best +14.0%
+      halves: n=  27  +10% first 59.3%  -10% fir | n=  41  +10% first 43.9%  -10% fir | normal days n=  47  +10% first 51.1%  -10% fir | expiry n=  21  +10% first 47.6%  -10% fir
+HELD after a dip (index came back from below)    n= 313  +10% first 46.0%  -10% first 39.6%  neither 14.4%  mean 30-min -1.23%  median best +11.1%
+      halves: n= 143  +10% first 46.9%  -10% fir | n= 170  +10% first 45.3%  -10% fir | normal days n= 249  +10% first 43.8%  -10% fir | expiry n=  64  +10% first 54.7%  -10% fir
+HELD after a rise (index came back from above)   n= 264  +10% first 34.5%  -10% first 48.9%  neither 16.7%  mean 30-min -2.37%  median best  +9.1%
+      halves: n= 127  +10% first 37.0%  -10% fir | n= 137  +10% first 32.1%  -10% fir | normal days n= 213  +10% first 33.8%  -10% fir | expiry n=  51  +10% first 37.3%  -10% fir
+
+===== PE =====
+no reason, every 10th minute        n=1712  +10% first 37.7%  -10% first 48.2%  neither 14.1%  mean 30-min -1.97%  median best  +9.6%
+   first half                       n= 836  +10% first 36.5%  -10% first 48.8%  neither 14.7%  mean 30-min -4.19%  median best  +8.9%
+   second half                      n= 876  +10% first 38.8%  -10% first 47.6%  neither 13.6%  mean 30-min +0.14%  median best +10.7%
+a revisit, not held (nearest strike) n=10496  +10% first 41.5%  -10% first 47.3%  neither 11.3%  mean 30-min -2.19%  median best +10.8%
+a revisit, cheaper than fair by the bar n=4434  +10% first 42.1%  -10% first 46.0%  neither 11.9%  mean 30-min -2.35%  median best +10.5%
+HELD, episode start                              n= 329  +10% first 39.5%  -10% first 48.6%  neither 11.9%  mean 30-min -2.03%  median best  +9.8%
+      halves: n= 160  +10% first 36.2%  -10% fir | n= 169  +10% first 42.6%  -10% fir | normal days n= 254  +10% first 36.2%  -10% fir | expiry n=  75  +10% first 50.7%  -10% fir
+HELD + dearer than every earlier visit (>=3)     n= 191  +10% first 41.4%  -10% first 47.1%  neither 11.5%  mean 30-min -2.79%  median best +10.3%
+      halves: n=  95  +10% first 40.0%  -10% fir | n=  96  +10% first 42.7%  -10% fir | normal days n= 148  +10% first 37.2%  -10% fir | expiry n=  43  +10% first 55.8%  -10% fir
+HELD + extra >= 3                                n= 229  +10% first 41.0%  -10% first 45.0%  neither 14.0%  mean 30-min +0.04%  median best  +9.3%
+      halves: n= 122  +10% first 36.1%  -10% fir | n= 107  +10% first 46.7%  -10% fir | normal days n= 189  +10% first 37.0%  -10% fir | expiry n=  40  +10% first 60.0%  -10% fir
+HELD + extra >= 5                                n=  97  +10% first 33.0%  -10% first 47.4%  neither 19.6%  mean 30-min -4.53%  median best  +6.7%
+      halves: n=  47  +10% first 25.5%  -10% fir | n=  50  +10% first 40.0%  -10% fir | normal days n=  82  +10% first 30.5%  -10% fir | expiry n=  15  +10% first 46.7%  -10% fir
+HELD + extra >= 5 + every visit (>=3)            n=  55  +10% first 29.1%  -10% first 52.7%  neither 18.2%  mean 30-min -1.31%  median best  +6.4%
+      halves: n=  27  +10% first 25.9%  -10% fir | n=  28  +10% first 32.1%  -10% fir | normal days n=  45  +10% first 24.4%  -10% fir | expiry n=  10  +10% first 50.0%  -10% fir
+HELD kind lean                                   n= 299  +10% first 38.8%  -10% first 48.5%  neither 12.7%  mean 30-min -1.32%  median best  +8.9%
+      halves: n= 148  +10% first 35.1%  -10% fir | n= 151  +10% first 42.4%  -10% fir | normal days n= 237  +10% first 35.0%  -10% fir | expiry n=  62  +10% first 53.2%  -10% fir
+HELD kind both                                   n=  65  +10% first 38.5%  -10% first 56.9%  neither  4.6%  mean 30-min -7.90%  median best +11.0%
+      halves: n=  33  +10% first 42.4%  -10% fir | n=  32  +10% first 34.4%  -10% fir | normal days n=  40  +10% first 35.0%  -10% fir | expiry n=  25  +10% first 44.0%  -10% fir
+HELD kind alone                                  n= 107  +10% first 33.6%  -10% first 53.3%  neither 13.1%  mean 30-min -8.77%  median best  +9.2%
+      halves: n=  57  +10% first 33.3%  -10% fir | n=  50  +10% first 34.0%  -10% fir | normal days n=  77  +10% first 32.5%  -10% fir | expiry n=  30  +10% first 36.7%  -10% fir
+HELD + vol part >= 2                             n=  76  +10% first 36.8%  -10% first 53.9%  neither  9.2%  mean 30-min -7.11%  median best +10.4%
+      halves: n=  39  +10% first 38.5%  -10% fir | n=  37  +10% first 35.1%  -10% fir | normal days n=  52  +10% first 30.8%  -10% fir | expiry n=  24  +10% first 50.0%  -10% fir
+HELD + basis part >= 2 + vol part >= 2           n=  38  +10% first 39.5%  -10% first 44.7%  neither 15.8%  mean 30-min -8.91%  median best  +7.9%
+      halves: n=  20  +10% first 45.0%  -10% fir | n=  18  +10% first 33.3%  -10% fir | normal days n=  30  +10% first 30.0%  -10% fir | expiry n=   8  +10% first 75.0%  -10% fir
+HELD after a dip (index came back from below)    n= 220  +10% first 39.5%  -10% first 48.2%  neither 12.3%  mean 30-min -1.48%  median best  +9.9%
+      halves: n= 103  +10% first 35.0%  -10% fir | n= 117  +10% first 43.6%  -10% fir | normal days n= 173  +10% first 36.4%  -10% fir | expiry n=  47  +10% first 51.1%  -10% fir
+HELD after a rise (index came back from above)   n= 256  +10% first 38.3%  -10% first 52.0%  neither  9.8%  mean 30-min -3.61%  median best  +9.9%
+      halves: n= 122  +10% first 37.7%  -10% fir | n= 134  +10% first 38.8%  -10% fir | normal days n= 197  +10% first 37.6%  -10% fir | expiry n=  59  +10% first 40.7%  -10% fir
+record -> D:\ApexOptions\data\learning\premium_hold.json
+17:00:48 step premium_hold for 2026-12-28: ok, 33.2 s
+17:00:48 step premium_pcr for 2026-12-28
+47 days 2026-10-19 to 2026-12-28; second half from 2026-11-23. 'supports' / 'against' are mirrored for puts.
+
+================ calls ================
+
+--- no reason, every 10th minute:  all  n=1617  +10% first 41.1%  -10% first 40.4%  30-min  +0.1%
+  R1 pcr rising 15 min                 supports n= 806  +10% first 41.2%  -10% first 39.7%  30-min  +1.6% | against n= 811  +10% first 41.1%  -10% first 41.1%  30-min  -1.5%
+                                         halves  n= 420  +10% first 42.6%  -10% fi / n= 386  +10% first 39.6%  -10% fi | n= 368  +10% first 39.9%  -10% fi / n= 443  +10% first 42.0%  -10% fi
+  R2 pcr rising 30 min                 supports n= 817  +10% first 39.4%  -10% first 42.2%  30-min  +0.9% | against n= 800  +10% first 42.9%  -10% first 38.5%  30-min  -0.7%
+                                         halves  n= 430  +10% first 41.6%  -10% fi / n= 387  +10% first 37.0%  -10% fi | n= 358  +10% first 41.1%  -10% fi / n= 442  +10% first 44.3%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 730  +10% first 40.4%  -10% first 40.5%  30-min  +1.5% | against n= 728  +10% first 41.9%  -10% first 40.7%  30-min  -1.6%
+                                         halves  n= 389  +10% first 41.6%  -10% fi / n= 341  +10% first 39.0%  -10% fi | n= 329  +10% first 40.7%  -10% fi / n= 399  +10% first 42.9%  -10% fi
+  R4 writers switch sides 15 min       supports n= 446  +10% first 41.9%  -10% first 42.8%  30-min  +1.0% | against n= 472  +10% first 42.8%  -10% first 41.1%  30-min  -0.1%
+                                         halves  n= 249  +10% first 44.6%  -10% fi / n= 197  +10% first 38.6%  -10% fi | n= 214  +10% first 44.4%  -10% fi / n= 258  +10% first 41.5%  -10% fi
+  R4b writers switch sides 30 min      supports n= 460  +10% first 39.8%  -10% first 43.5%  30-min  -0.0% | against n= 457  +10% first 45.3%  -10% first 37.4%  30-min  +0.6%
+                                         halves  n= 248  +10% first 44.0%  -10% fi / n= 212  +10% first 34.9%  -10% fi | n= 203  +10% first 43.8%  -10% fi / n= 254  +10% first 46.5%  -10% fi
+  R5 pcr level above 1                 supports n= 690  +10% first 42.6%  -10% first 41.2%  30-min  -0.1% | against n= 927  +10% first 40.0%  -10% first 39.8%  30-min  +0.2%
+                                         halves  n= 327  +10% first 41.6%  -10% fi / n= 363  +10% first 43.5%  -10% fi | n= 461  +10% first 41.2%  -10% fi / n= 466  +10% first 38.8%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 360  +10% first 33.3%  -10% first 35.0%  30-min  -1.0% | against n=1089  +10% first 44.0%  -10% first 42.2%  30-min  +0.6%
+                                         halves  n= 171  +10% first 36.8%  -10% fi / n= 189  +10% first 30.2%  -10% fi | n= 527  +10% first 42.9%  -10% fi / n= 562  +10% first 45.0%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 808  +10% first 41.1%  -10% first 41.7%  30-min  +0.8% | against n= 809  +10% first 41.2%  -10% first 39.1%  30-min  -0.7%
+                                         halves  n= 398  +10% first 41.7%  -10% fi / n= 410  +10% first 40.5%  -10% fi | n= 390  +10% first 41.0%  -10% fi / n= 419  +10% first 41.3%  -10% fi
+
+--- premium held up (plain):  all  n= 366  +10% first 40.2%  -10% first 43.2%  30-min  -3.1%
+  R1 pcr rising 15 min                 supports n= 174  +10% first 40.2%  -10% first 43.1%  30-min  -2.2% | against n= 192  +10% first 40.1%  -10% first 43.2%  30-min  -4.0%
+                                         halves  n=  94  +10% first 40.4%  -10% fi / n=  80  +10% first 40.0%  -10% fi | n=  81  +10% first 46.9%  -10% fi / n= 111  +10% first 35.1%  -10% fi
+  R2 pcr rising 30 min                 supports n= 176  +10% first 38.6%  -10% first 47.2%  30-min  -1.6% | against n= 190  +10% first 41.6%  -10% first 39.5%  30-min  -4.5%
+                                         halves  n=  95  +10% first 43.2%  -10% fi / n=  81  +10% first 33.3%  -10% fi | n=  80  +10% first 43.8%  -10% fi / n= 110  +10% first 40.0%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 162  +10% first 40.1%  -10% first 43.8%  30-min  -2.5% | against n= 172  +10% first 40.1%  -10% first 41.9%  30-min  -3.8%
+                                         halves  n=  86  +10% first 39.5%  -10% fi / n=  76  +10% first 40.8%  -10% fi | n=  71  +10% first 46.5%  -10% fi / n= 101  +10% first 35.6%  -10% fi
+  R4 writers switch sides 15 min       supports n= 113  +10% first 40.7%  -10% first 44.2%  30-min  -3.5% | against n= 119  +10% first 42.0%  -10% first 40.3%  30-min  -1.2%
+                                         halves  n=  66  +10% first 37.9%  -10% fi / n=  47  +10% first 44.7%  -10% fi | n=  45  +10% first 53.3%  -10% fi / n=  74  +10% first 35.1%  -10% fi
+  R4b writers switch sides 30 min      supports n= 111  +10% first 38.7%  -10% first 46.8%  30-min  -5.0% | against n= 123  +10% first 39.0%  -10% first 40.7%  30-min  -3.6%
+                                         halves  n=  64  +10% first 40.6%  -10% fi / n=  47  +10% first 36.2%  -10% fi | n=  50  +10% first 44.0%  -10% fi / n=  73  +10% first 35.6%  -10% fi
+  R5 pcr level above 1                 supports n= 161  +10% first 45.3%  -10% first 40.4%  30-min  -2.3% | against n= 205  +10% first 36.1%  -10% first 45.4%  30-min  -3.8%
+                                         halves  n=  75  +10% first 46.7%  -10% fi / n=  86  +10% first 44.2%  -10% fi | n= 100  +10% first 41.0%  -10% fi / n= 105  +10% first 31.4%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  94  +10% first 29.8%  -10% first 41.5%  30-min  -7.1% | against n= 237  +10% first 43.5%  -10% first 44.7%  30-min  -1.9%
+                                         halves  n=  46  +10% first 32.6%  -10% fi / n=  48  +10% first 27.1%  -10% fi | n= 113  +10% first 48.7%  -10% fi / n= 124  +10% first 38.7%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 183  +10% first 43.7%  -10% first 42.1%  30-min  -0.4% | against n= 183  +10% first 36.6%  -10% first 44.3%  30-min  -5.9%
+                                         halves  n=  93  +10% first 44.1%  -10% fi / n=  90  +10% first 43.3%  -10% fi | n=  82  +10% first 42.7%  -10% fi / n= 101  +10% first 31.7%  -10% fi
+
+--- narrower form (forward and volatility both up 2+):  all  n=  60  +10% first 45.0%  -10% first 31.7%  30-min  -8.7%
+  R1 pcr rising 15 min                 supports n=  26  +10% first 53.8%  -10% first 19.2%  30-min  -8.2% | against n=  34  +10% first 38.2%  -10% first 41.2%  30-min  -9.1%
+                                         halves  n=  11  +10% first 63.6%  -10% fi / n=  15  +10% first 46.7%  -10% fi | n=  14  +10% first 50.0%  -10% fi / n=  20  +10% first 30.0%  -10% fi
+  R2 pcr rising 30 min                 supports n=  30  +10% first 53.3%  -10% first 20.0%  30-min  -3.6% | against n=  30  +10% first 36.7%  -10% first 43.3%  30-min -13.9%
+                                         halves  n=  15  +10% first 60.0%  -10% fi / n=  15  +10% first 46.7%  -10% fi | n=  10  +10% first 50.0%  -10% fi / n=  20  +10% first 30.0%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=  24  +10% first 58.3%  -10% first 16.7%  30-min  -8.7% | against n=  30  +10% first 36.7%  -10% first 43.3%  30-min  -9.6%
+                                         halves  n=   9  +10% first 77.8%  -10% fi / n=  15  +10% first 46.7%  -10% fi | n=  12  +10% first 50.0%  -10% fi / n=  18  +10% first 27.8%  -10% fi
+  R4 writers switch sides 15 min       supports n=  15  +10% first 60.0%  -10% first 20.0%  30-min  +4.8% | against n=  18  +10% first 44.4%  -10% first 44.4%  30-min  -0.7%
+                                         halves  n=   7  +10% first 71.4%  -10% fi / n=   8  +10% first 50.0%  -10% fi | n=   7  +10% first 71.4%  -10% fi / n=  11  +10% first 27.3%  -10% fi
+  R4b writers switch sides 30 min      supports n=  17  +10% first 58.8%  -10% first 17.6%  30-min  -0.7% | against n=  23  +10% first 30.4%  -10% first 47.8%  30-min -13.6%
+                                         halves  n=  10  +10% first 60.0%  -10% fi / n=   7  +10% first 57.1%  -10% fi | n=   6  +10% first 33.3%  -10% fi / n=  17  +10% first 29.4%  -10% fi
+  R5 pcr level above 1                 supports n=  26  +10% first 38.5%  -10% first 30.8%  30-min -14.0% | against n=  34  +10% first 50.0%  -10% first 32.4%  30-min  -4.7%
+                                         halves  n=   9  +10% first 44.4%  -10% fi / n=  17  +10% first 35.3%  -10% fi | n=  16  +10% first 62.5%  -10% fi / n=  18  +10% first 38.9%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  24  +10% first 58.3%  -10% first  8.3%  30-min -19.2% | against n=  34  +10% first 38.2%  -10% first 44.1%  30-min  -1.3%
+                                         halves  n=   9  +10% first 77.8%  -10% fi / n=  15  +10% first 46.7%  -10% fi | n=  15  +10% first 46.7%  -10% fi / n=  19  +10% first 31.6%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=  25  +10% first 60.0%  -10% first 16.0%  30-min -12.3% | against n=  35  +10% first 34.3%  -10% first 42.9%  30-min  -6.2%
+                                         halves  n=   8  +10% first 75.0%  -10% fi / n=  17  +10% first 52.9%  -10% fi | n=  17  +10% first 47.1%  -10% fi / n=  18  +10% first 22.2%  -10% fi
+
+================ puts ================
+
+--- no reason, every 10th minute:  all  n=1618  +10% first 37.7%  -10% first 47.3%  30-min  -1.9%
+  R1 pcr rising 15 min                 supports n= 808  +10% first 39.5%  -10% first 48.8%  30-min  -2.3% | against n= 810  +10% first 35.9%  -10% first 45.9%  30-min  -1.5%
+                                         halves  n= 367  +10% first 39.0%  -10% fi / n= 441  +10% first 39.9%  -10% fi | n= 423  +10% first 35.5%  -10% fi / n= 387  +10% first 36.4%  -10% fi
+  R2 pcr rising 30 min                 supports n= 798  +10% first 38.0%  -10% first 50.0%  30-min  -3.3% | against n= 820  +10% first 37.4%  -10% first 44.8%  30-min  -0.6%
+                                         halves  n= 357  +10% first 38.1%  -10% fi / n= 441  +10% first 37.9%  -10% fi | n= 433  +10% first 36.3%  -10% fi / n= 387  +10% first 38.8%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 726  +10% first 39.0%  -10% first 49.9%  30-min  -2.4% | against n= 734  +10% first 36.2%  -10% first 45.0%  30-min  -1.3%
+                                         halves  n= 328  +10% first 39.3%  -10% fi / n= 398  +10% first 38.7%  -10% fi | n= 392  +10% first 36.2%  -10% fi / n= 342  +10% first 36.3%  -10% fi
+  R4 writers switch sides 15 min       supports n= 472  +10% first 37.9%  -10% first 52.8%  30-min  -1.8% | against n= 447  +10% first 37.4%  -10% first 46.5%  30-min  -1.3%
+                                         halves  n= 214  +10% first 36.9%  -10% fi / n= 258  +10% first 38.8%  -10% fi | n= 250  +10% first 36.4%  -10% fi / n= 197  +10% first 38.6%  -10% fi
+  R4b writers switch sides 30 min      supports n= 455  +10% first 38.5%  -10% first 51.9%  30-min  -2.6% | against n= 461  +10% first 38.4%  -10% first 43.6%  30-min  -0.8%
+                                         halves  n= 203  +10% first 37.9%  -10% fi / n= 252  +10% first 38.9%  -10% fi | n= 249  +10% first 36.9%  -10% fi / n= 212  +10% first 40.1%  -10% fi
+  R5 pcr level above 1                 supports n= 929  +10% first 36.7%  -10% first 46.1%  30-min  -1.0% | against n= 689  +10% first 39.0%  -10% first 49.1%  30-min  -3.1%
+                                         halves  n= 463  +10% first 33.9%  -10% fi / n= 466  +10% first 39.5%  -10% fi | n= 327  +10% first 41.6%  -10% fi / n= 362  +10% first 36.7%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 341  +10% first 31.4%  -10% first 42.8%  30-min  -2.5% | against n=1112  +10% first 38.8%  -10% first 49.9%  30-min  -1.9%
+                                         halves  n= 145  +10% first 29.0%  -10% fi / n= 196  +10% first 33.2%  -10% fi | n= 569  +10% first 38.7%  -10% fi / n= 543  +10% first 38.9%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 810  +10% first 37.8%  -10% first 48.4%  30-min  -3.1% | against n= 808  +10% first 37.6%  -10% first 46.3%  30-min  -0.7%
+                                         halves  n= 391  +10% first 36.3%  -10% fi / n= 419  +10% first 39.1%  -10% fi | n= 399  +10% first 37.8%  -10% fi / n= 409  +10% first 37.4%  -10% fi
+
+--- premium held up (plain):  all  n= 312  +10% first 39.7%  -10% first 47.8%  30-min  -2.3%
+  R1 pcr rising 15 min                 supports n= 157  +10% first 44.6%  -10% first 46.5%  30-min  +0.7% | against n= 155  +10% first 34.8%  -10% first 49.0%  30-min  -5.4%
+                                         halves  n=  64  +10% first 35.9%  -10% fi / n=  93  +10% first 50.5%  -10% fi | n=  89  +10% first 38.2%  -10% fi / n=  66  +10% first 30.3%  -10% fi
+  R2 pcr rising 30 min                 supports n= 151  +10% first 43.0%  -10% first 47.7%  30-min  -2.1% | against n= 161  +10% first 36.6%  -10% first 47.8%  30-min  -2.5%
+                                         halves  n=  63  +10% first 38.1%  -10% fi / n=  88  +10% first 46.6%  -10% fi | n=  90  +10% first 36.7%  -10% fi / n=  71  +10% first 36.6%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 141  +10% first 44.7%  -10% first 47.5%  30-min  +0.6% | against n= 144  +10% first 34.7%  -10% first 47.9%  30-min  -3.8%
+                                         halves  n=  57  +10% first 35.1%  -10% fi / n=  84  +10% first 51.2%  -10% fi | n=  87  +10% first 37.9%  -10% fi / n=  57  +10% first 29.8%  -10% fi
+  R4 writers switch sides 15 min       supports n= 100  +10% first 45.0%  -10% first 51.0%  30-min  +0.6% | against n=  97  +10% first 37.1%  -10% first 50.5%  30-min  -3.0%
+                                         halves  n=  38  +10% first 39.5%  -10% fi / n=  62  +10% first 48.4%  -10% fi | n=  58  +10% first 41.4%  -10% fi / n=  39  +10% first 30.8%  -10% fi
+  R4b writers switch sides 30 min      supports n=  97  +10% first 46.4%  -10% first 48.5%  30-min  -3.3% | against n=  92  +10% first 34.8%  -10% first 50.0%  30-min  -5.7%
+                                         halves  n=  42  +10% first 40.5%  -10% fi / n=  55  +10% first 50.9%  -10% fi | n=  51  +10% first 41.2%  -10% fi / n=  41  +10% first 26.8%  -10% fi
+  R5 pcr level above 1                 supports n= 176  +10% first 40.9%  -10% first 47.2%  30-min  -2.0% | against n= 136  +10% first 38.2%  -10% first 48.5%  30-min  -2.8%
+                                         halves  n=  88  +10% first 37.5%  -10% fi / n=  88  +10% first 44.3%  -10% fi | n=  65  +10% first 36.9%  -10% fi / n=  71  +10% first 39.4%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  89  +10% first 37.1%  -10% first 40.4%  30-min  +1.9% | against n= 190  +10% first 43.2%  -10% first 49.5%  30-min  -3.8%
+                                         halves  n=  36  +10% first 30.6%  -10% fi / n=  53  +10% first 41.5%  -10% fi | n= 101  +10% first 42.6%  -10% fi / n=  89  +10% first 43.8%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 157  +10% first 43.9%  -10% first 44.6%  30-min  +0.3% | against n= 155  +10% first 35.5%  -10% first 51.0%  30-min  -4.9%
+                                         halves  n=  71  +10% first 33.8%  -10% fi / n=  86  +10% first 52.3%  -10% fi | n=  82  +10% first 40.2%  -10% fi / n=  73  +10% first 30.1%  -10% fi
+
+--- narrower form (forward and volatility both up 2+):  all  n=  34  +10% first 41.2%  -10% first 41.2%  30-min  -9.2%
+  R1 pcr rising 15 min                 supports n=  21  +10% first 38.1%  -10% first 47.6%  30-min  -5.3% | against n=  13  +10% first 46.2%  -10% first 30.8%  30-min -15.5%
+                                         halves  n=  10  +10% first 40.0%  -10% fi / n=  11  +10% first 36.4%  -10% fi | n=   9  +10% first 55.6%  -10% fi / n=   4  +10% first 25.0%  -10% fi
+  R2 pcr rising 30 min                 supports n=  15  +10% first 46.7%  -10% first 40.0%  30-min  -9.8% | against n=  19  +10% first 36.8%  -10% first 42.1%  30-min  -8.7%
+                                         halves  n=   8  +10% first 62.5%  -10% fi / n=   7  +10% first 28.6%  -10% fi | n=  11  +10% first 36.4%  -10% fi / n=   8  +10% first 37.5%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=  20  +10% first 40.0%  -10% first 45.0%  30-min  -5.3% | against n=  13  +10% first 46.2%  -10% first 30.8%  30-min -15.5%
+                                         halves  n=   9  +10% first 44.4%  -10% fi / n=  11  +10% first 36.4%  -10% fi | n=   9  +10% first 55.6%  -10% fi / n=   4  +10% first 25.0%  -10% fi
+  R4 writers switch sides 15 min       supports n=  16  +10% first 37.5%  -10% first 56.2%  30-min  -7.9% | against n=   8  +10% first 37.5%  -10% first 37.5%  30-min -13.4%
+                                         halves  n=   8  +10% first 37.5%  -10% fi / n=   8  +10% first 37.5%  -10% fi | n=   5  +10% first 40.0%  -10% fi / n=   3  +10% first 33.3%  -10% fi
+  R4b writers switch sides 30 min      supports n=  10  +10% first 50.0%  -10% first 40.0%  30-min -12.2% | against n=   8  +10% first 37.5%  -10% first 50.0%  30-min -13.5%
+                                         halves  n=   4  +10% first 75.0%  -10% fi / n=   6  +10% first 33.3%  -10% fi | n=   6  +10% first 33.3%  -10% fi / n=   2  +10% first 50.0%  -10% fi
+  R5 pcr level above 1                 supports n=  18  +10% first 44.4%  -10% first 44.4%  30-min  -3.8% | against n=  16  +10% first 37.5%  -10% first 37.5%  30-min -15.3%
+                                         halves  n=  10  +10% first 40.0%  -10% fi / n=   8  +10% first 50.0%  -10% fi | n=   9  +10% first 55.6%  -10% fi / n=   7  +10% first 14.3%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  13  +10% first 23.1%  -10% first 46.2%  30-min  -7.7% | against n=  16  +10% first 56.2%  -10% first 43.8%  30-min  -9.7%
+                                         halves  n=   5  +10% first 20.0%  -10% fi / n=   8  +10% first 25.0%  -10% fi | n=  11  +10% first 54.5%  -10% fi / n=   5  +10% first 60.0%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=  20  +10% first 45.0%  -10% first 45.0%  30-min  -8.0% | against n=  14  +10% first 35.7%  -10% first 35.7%  30-min -10.8%
+                                         halves  n=  10  +10% first 50.0%  -10% fi / n=  10  +10% first 40.0%  -10% fi | n=   9  +10% first 44.4%  -10% fi / n=   5  +10% first 20.0%  -10% fi
+
+================ calls and puts ================
+
+--- no reason, every 10th minute:  all  n=3235  +10% first 39.4%  -10% first 43.9%  30-min  -0.9%
+  R1 pcr rising 15 min                 supports n=1614  +10% first 40.3%  -10% first 44.2%  30-min  -0.3% | against n=1621  +10% first 38.5%  -10% first 43.5%  30-min  -1.5%
+                                         halves  n= 787  +10% first 40.9%  -10% fi / n= 827  +10% first 39.8%  -10% fi | n= 791  +10% first 37.5%  -10% fi / n= 830  +10% first 39.4%  -10% fi
+  R2 pcr rising 30 min                 supports n=1615  +10% first 38.7%  -10% first 46.1%  30-min  -1.2% | against n=1620  +10% first 40.1%  -10% first 41.7%  30-min  -0.7%
+                                         halves  n= 787  +10% first 40.0%  -10% fi / n= 828  +10% first 37.4%  -10% fi | n= 791  +10% first 38.4%  -10% fi / n= 829  +10% first 41.7%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=1456  +10% first 39.7%  -10% first 45.2%  30-min  -0.5% | against n=1462  +10% first 39.1%  -10% first 42.8%  30-min  -1.5%
+                                         halves  n= 717  +10% first 40.6%  -10% fi / n= 739  +10% first 38.8%  -10% fi | n= 721  +10% first 38.3%  -10% fi / n= 741  +10% first 39.8%  -10% fi
+  R4 writers switch sides 15 min       supports n= 918  +10% first 39.9%  -10% first 47.9%  30-min  -0.4% | against n= 919  +10% first 40.2%  -10% first 43.7%  30-min  -0.6%
+                                         halves  n= 463  +10% first 41.0%  -10% fi / n= 455  +10% first 38.7%  -10% fi | n= 464  +10% first 40.1%  -10% fi / n= 455  +10% first 40.2%  -10% fi
+  R4b writers switch sides 30 min      supports n= 915  +10% first 39.1%  -10% first 47.7%  30-min  -1.3% | against n= 918  +10% first 41.8%  -10% first 40.5%  30-min  -0.1%
+                                         halves  n= 451  +10% first 41.2%  -10% fi / n= 464  +10% first 37.1%  -10% fi | n= 452  +10% first 40.0%  -10% fi / n= 466  +10% first 43.6%  -10% fi
+  R5 pcr level above 1                 supports n=1619  +10% first 39.2%  -10% first 44.0%  30-min  -0.6% | against n=1616  +10% first 39.6%  -10% first 43.8%  30-min  -1.2%
+                                         halves  n= 790  +10% first 37.1%  -10% fi / n= 829  +10% first 41.3%  -10% fi | n= 788  +10% first 41.4%  -10% fi / n= 828  +10% first 37.9%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 701  +10% first 32.4%  -10% first 38.8%  30-min  -1.7% | against n=2201  +10% first 41.3%  -10% first 46.1%  30-min  -0.7%
+                                         halves  n= 316  +10% first 33.2%  -10% fi / n= 385  +10% first 31.7%  -10% fi | n=1096  +10% first 40.7%  -10% fi / n=1105  +10% first 42.0%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=1618  +10% first 39.4%  -10% first 45.1%  30-min  -1.1% | against n=1617  +10% first 39.4%  -10% first 42.7%  30-min  -0.7%
+                                         halves  n= 789  +10% first 39.0%  -10% fi / n= 829  +10% first 39.8%  -10% fi | n= 789  +10% first 39.4%  -10% fi / n= 828  +10% first 39.4%  -10% fi
+
+--- premium held up (plain):  all  n= 678  +10% first 40.0%  -10% first 45.3%  30-min  -2.8%
+  R1 pcr rising 15 min                 supports n= 331  +10% first 42.3%  -10% first 44.7%  30-min  -0.8% | against n= 347  +10% first 37.8%  -10% first 45.8%  30-min  -4.6%
+                                         halves  n= 158  +10% first 38.6%  -10% fi / n= 173  +10% first 45.7%  -10% fi | n= 170  +10% first 42.4%  -10% fi / n= 177  +10% first 33.3%  -10% fi
+  R2 pcr rising 30 min                 supports n= 327  +10% first 40.7%  -10% first 47.4%  30-min  -1.9% | against n= 351  +10% first 39.3%  -10% first 43.3%  30-min  -3.6%
+                                         halves  n= 158  +10% first 41.1%  -10% fi / n= 169  +10% first 40.2%  -10% fi | n= 170  +10% first 40.0%  -10% fi / n= 181  +10% first 38.7%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n= 303  +10% first 42.2%  -10% first 45.5%  30-min  -1.1% | against n= 316  +10% first 37.7%  -10% first 44.6%  30-min  -3.8%
+                                         halves  n= 143  +10% first 37.8%  -10% fi / n= 160  +10% first 46.2%  -10% fi | n= 158  +10% first 41.8%  -10% fi / n= 158  +10% first 33.5%  -10% fi
+  R4 writers switch sides 15 min       supports n= 213  +10% first 42.7%  -10% first 47.4%  30-min  -1.6% | against n= 216  +10% first 39.8%  -10% first 44.9%  30-min  -2.0%
+                                         halves  n= 104  +10% first 38.5%  -10% fi / n= 109  +10% first 46.8%  -10% fi | n= 103  +10% first 46.6%  -10% fi / n= 113  +10% first 33.6%  -10% fi
+  R4b writers switch sides 30 min      supports n= 208  +10% first 42.3%  -10% first 47.6%  30-min  -4.2% | against n= 215  +10% first 37.2%  -10% first 44.7%  30-min  -4.5%
+                                         halves  n= 106  +10% first 40.6%  -10% fi / n= 102  +10% first 44.1%  -10% fi | n= 101  +10% first 42.6%  -10% fi / n= 114  +10% first 32.5%  -10% fi
+  R5 pcr level above 1                 supports n= 337  +10% first 43.0%  -10% first 43.9%  30-min  -2.1% | against n= 341  +10% first 37.0%  -10% first 46.6%  30-min  -3.4%
+                                         halves  n= 163  +10% first 41.7%  -10% fi / n= 174  +10% first 44.3%  -10% fi | n= 165  +10% first 39.4%  -10% fi / n= 176  +10% first 34.7%  -10% fi
+  R6 own option's OI falling (1 %)     supports n= 183  +10% first 33.3%  -10% first 41.0%  30-min  -2.7% | against n= 427  +10% first 43.3%  -10% first 46.8%  30-min  -2.7%
+                                         halves  n=  82  +10% first 31.7%  -10% fi / n= 101  +10% first 34.7%  -10% fi | n= 214  +10% first 45.8%  -10% fi / n= 213  +10% first 40.8%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n= 340  +10% first 43.8%  -10% first 43.2%  30-min  -0.1% | against n= 338  +10% first 36.1%  -10% first 47.3%  30-min  -5.4%
+                                         halves  n= 164  +10% first 39.6%  -10% fi / n= 176  +10% first 47.7%  -10% fi | n= 164  +10% first 41.5%  -10% fi / n= 174  +10% first 31.0%  -10% fi
+
+--- narrower form (forward and volatility both up 2+):  all  n=  94  +10% first 43.6%  -10% first 35.1%  30-min  -8.9%
+  R1 pcr rising 15 min                 supports n=  47  +10% first 46.8%  -10% first 31.9%  30-min  -6.9% | against n=  47  +10% first 40.4%  -10% first 38.3%  30-min -10.9%
+                                         halves  n=  21  +10% first 52.4%  -10% fi / n=  26  +10% first 42.3%  -10% fi | n=  23  +10% first 52.2%  -10% fi / n=  24  +10% first 29.2%  -10% fi
+  R2 pcr rising 30 min                 supports n=  45  +10% first 51.1%  -10% first 26.7%  30-min  -5.7% | against n=  49  +10% first 36.7%  -10% first 42.9%  30-min -11.9%
+                                         halves  n=  23  +10% first 60.9%  -10% fi / n=  22  +10% first 40.9%  -10% fi | n=  21  +10% first 42.9%  -10% fi / n=  28  +10% first 32.1%  -10% fi
+  R3 net put writing 15 min (0.5 %)    supports n=  44  +10% first 50.0%  -10% first 29.5%  30-min  -7.2% | against n=  43  +10% first 39.5%  -10% first 39.5%  30-min -11.3%
+                                         halves  n=  18  +10% first 61.1%  -10% fi / n=  26  +10% first 42.3%  -10% fi | n=  21  +10% first 52.4%  -10% fi / n=  22  +10% first 27.3%  -10% fi
+  R4 writers switch sides 15 min       supports n=  31  +10% first 48.4%  -10% first 38.7%  30-min  -1.8% | against n=  26  +10% first 42.3%  -10% first 42.3%  30-min  -4.6%
+                                         halves  n=  15  +10% first 53.3%  -10% fi / n=  16  +10% first 43.8%  -10% fi | n=  12  +10% first 58.3%  -10% fi / n=  14  +10% first 28.6%  -10% fi
+  R4b writers switch sides 30 min      supports n=  27  +10% first 55.6%  -10% first 25.9%  30-min  -5.0% | against n=  31  +10% first 32.3%  -10% first 48.4%  30-min -13.6%
+                                         halves  n=  14  +10% first 64.3%  -10% fi / n=  13  +10% first 46.2%  -10% fi | n=  12  +10% first 33.3%  -10% fi / n=  19  +10% first 31.6%  -10% fi
+  R5 pcr level above 1                 supports n=  44  +10% first 40.9%  -10% first 36.4%  30-min  -9.8% | against n=  50  +10% first 46.0%  -10% first 34.0%  30-min  -8.1%
+                                         halves  n=  19  +10% first 42.1%  -10% fi / n=  25  +10% first 40.0%  -10% fi | n=  25  +10% first 60.0%  -10% fi / n=  25  +10% first 32.0%  -10% fi
+  R6 own option's OI falling (1 %)     supports n=  37  +10% first 45.9%  -10% first 21.6%  30-min -15.2% | against n=  50  +10% first 44.0%  -10% first 44.0%  30-min  -4.0%
+                                         halves  n=  14  +10% first 57.1%  -10% fi / n=  23  +10% first 39.1%  -10% fi | n=  26  +10% first 50.0%  -10% fi / n=  24  +10% first 37.5%  -10% fi
+  R7 whole-chain pcr rising 15 min     supports n=  45  +10% first 53.3%  -10% first 28.9%  30-min -10.4% | against n=  49  +10% first 34.7%  -10% first 40.8%  30-min  -7.5%
+                                         halves  n=  18  +10% first 61.1%  -10% fi / n=  27  +10% first 48.1%  -10% fi | n=  26  +10% first 46.2%  -10% fi / n=  23  +10% first 21.7%  -10% fi
+17:00:58 step premium_pcr for 2026-12-28: ok, 9.6 s
+17:00:58 step premium_sat for 2026-12-28
+
+===== calls, all days =====
+  no reason, every 10th minute            n=1711  lost  40.6%  won  41.7%  30-min   +0.2%  best +10.4%  | halves won  42% of 834 /  41% of 877
+  went away 12+ and came back (panel now) n= 396  lost  42.7%  won  41.9%  30-min   -3.0%  best +11.0%  | halves won  45% of 190 /  39% of 206
+  SAT within 12 points, premium grew      n= 274  lost  42.0%  won  37.2%  30-min   -0.8%  best  +9.8%  | halves won  38% of 132 /  37% of 142
+     sat 5 to 14 minutes                  n= 264  lost  42.0%  won  37.5%  30-min   -0.7%  best +10.0%  | halves won  38% of 130 /  37% of 134
+     sat 15 to 29 minutes                 n=  10  lost  40.0%  won  30.0%  30-min   -2.7%  best  +6.9%  | halves won   0% of 2 /  38% of 8
+     sat 30 to 60 minutes                 n=   0
+     stayed within 6 points              n=  57  lost  40.4%  won  38.6%  30-min   +4.4%  best +10.0%  | halves won  33% of 27 /  43% of 30
+     moved 6 to 12 points                 n= 217  lost  42.4%  won  36.9%  30-min   -2.2%  best  +9.8%  | halves won  39% of 105 /  35% of 112
+     forward and volatility both up 2+    n=  24  lost  33.3%  won  45.8%  30-min   -8.5%  best +13.9%  | halves won  64% of 11 /  31% of 13
+     opposite option cheaper than fair    n= 233  lost  40.8%  won  37.8%  30-min   -1.5%  best  +9.0%  | halves won  39% of 109 /  36% of 124
+     opposite option dearer too           n=  41  lost  48.8%  won  34.1%  30-min   +3.2%  best +15.6%  | halves won  30% of 23 /  39% of 18
+
+===== calls, non-expiry days =====
+  no reason, every 10th minute            n=1352  lost  38.8%  won  38.8%  30-min   +1.6%  best  +8.6%  | halves won  40% of 654 /  38% of 698
+  went away 12+ and came back (panel now) n= 309  lost  40.8%  won  39.5%  30-min   +0.1%  best  +8.5%  | halves won  43% of 145 /  37% of 164
+  SAT within 12 points, premium grew      n= 209  lost  35.9%  won  36.8%  30-min   -0.1%  best  +6.9%  | halves won  39% of 96 /  35% of 113
+     sat 5 to 14 minutes                  n= 200  lost  36.0%  won  37.0%  30-min   -0.1%  best  +6.7%  | halves won  39% of 95 /  35% of 105
+     sat 15 to 29 minutes                 n=   9  lost  33.3%  won  33.3%  30-min   -0.3%  best  +7.0%  | halves won   0% of 1 /  38% of 8
+     sat 30 to 60 minutes                 n=   0
+     stayed within 6 points              n=  49  lost  32.7%  won  42.9%  30-min   +1.9%  best  +6.8%  | halves won  41% of 22 /  44% of 27
+     moved 6 to 12 points                 n= 160  lost  36.9%  won  35.0%  30-min   -0.8%  best  +6.9%  | halves won  38% of 74 /  33% of 86
+     forward and volatility both up 2+    n=  16  lost  25.0%  won  43.8%  30-min   +8.6%  best  +7.5%  | halves won  80% of 5 /  27% of 11
+     opposite option cheaper than fair    n= 187  lost  36.9%  won  36.4%  30-min   -0.4%  best  +6.6%  | halves won  37% of 86 /  36% of 101
+     opposite option dearer too           n=  22  lost  27.3%  won  40.9%  30-min   +1.9%  best  +8.0%  | halves won  50% of 10 /  33% of 12
+
+===== puts, all days =====
+  no reason, every 10th minute            n=1712  lost  48.2%  won  37.7%  30-min   -2.0%  best  +9.6%  | halves won  36% of 836 /  39% of 876
+  went away 12+ and came back (panel now) n= 329  lost  48.6%  won  39.5%  30-min   -2.0%  best  +9.8%  | halves won  36% of 160 /  43% of 169
+  SAT within 12 points, premium grew      n= 291  lost  51.9%  won  33.7%  30-min   -6.0%  best  +7.9%  | halves won  35% of 144 /  33% of 147
+     sat 5 to 14 minutes                  n= 279  lost  51.6%  won  34.1%  30-min   -5.8%  best  +7.9%  | halves won  35% of 139 /  34% of 140
+     sat 15 to 29 minutes                 n=  11  lost  63.6%  won  27.3%  30-min  -10.8%  best  +9.0%  | halves won  40% of 5 /  17% of 6
+     sat 30 to 60 minutes                 n=   1  lost   0.0%  won   0.0%  30-min   -1.3%  best  -0.6%  | halves won nan% of 0 /   0% of 1
+     stayed within 6 points              n=  59  lost  39.0%  won  35.6%  30-min   -8.2%  best  +9.5%  | halves won  35% of 34 /  36% of 25
+     moved 6 to 12 points                 n= 232  lost  55.2%  won  33.2%  30-min   -5.4%  best  +7.7%  | halves won  35% of 110 /  32% of 122
+     forward and volatility both up 2+    n=  18  lost  50.0%  won  16.7%  30-min  -11.6%  best  +4.3%  | halves won  20% of 10 /  12% of 8
+     opposite option cheaper than fair    n= 257  lost  51.4%  won  35.8%  30-min   -6.0%  best  +8.7%  | halves won  37% of 130 /  35% of 127
+     opposite option dearer too           n=  34  lost  55.9%  won  17.6%  30-min   -5.4%  best  +6.7%  | halves won  14% of 14 /  20% of 20
+
+===== puts, non-expiry days =====
+  no reason, every 10th minute            n=1352  lost  46.0%  won  36.1%  30-min   -2.1%  best  +8.0%  | halves won  34% of 654 /  38% of 698
+  went away 12+ and came back (panel now) n= 254  lost  48.4%  won  36.2%  30-min   -2.6%  best  +7.7%  | halves won  31% of 123 /  41% of 131
+  SAT within 12 points, premium grew      n= 221  lost  50.2%  won  30.8%  30-min   -4.4%  best  +6.0%  | halves won  32% of 104 /  30% of 117
+     sat 5 to 14 minutes                  n= 210  lost  50.0%  won  31.0%  30-min   -4.5%  best  +5.9%  | halves won  31% of 99 /  31% of 111
+     sat 15 to 29 minutes                 n=  10  lost  60.0%  won  30.0%  30-min   -3.7%  best  +9.1%  | halves won  40% of 5 /  20% of 5
+     sat 30 to 60 minutes                 n=   1  lost   0.0%  won   0.0%  30-min   -1.3%  best  -0.6%  | halves won nan% of 0 /   0% of 1
+     stayed within 6 points              n=  47  lost  31.9%  won  36.2%  30-min   -3.6%  best  +6.8%  | halves won  36% of 25 /  36% of 22
+     moved 6 to 12 points                 n= 174  lost  55.2%  won  29.3%  30-min   -4.7%  best  +5.9%  | halves won  30% of 79 /  28% of 95
+     forward and volatility both up 2+    n=  10  lost  40.0%  won   0.0%  30-min  -10.2%  best  +1.3%  | halves won   0% of 4 /   0% of 6
+     opposite option cheaper than fair    n= 195  lost  50.8%  won  32.3%  30-min   -4.2%  best  +5.9%  | halves won  33% of 96 /  31% of 99
+     opposite option dearer too           n=  26  lost  46.2%  won  19.2%  30-min   -5.9%  best  +6.5%  | halves won  12% of 8 /  22% of 18
+17:01:10 step premium_sat for 2026-12-28: ok, 12.3 s
+17:01:10 step premium_grid for 2026-12-28
+src
+away    10960
+base    13675
+sat      5089
+dtype: int64 47 days
+17:02:00 step premium_grid for 2026-12-28: ok, 49.6 s
+17:02:00 step premium_prob for 2026-12-28
+rows 23837 priceable 23834
+47 taped days 2026-10-19 to 2026-12-28; rows 23834 (no-reason 13672, event minutes 10162, first-flag events 1290)
+
+===== win5  (C=0.01) =====
+  no-reason rows         n=13672 happened  45.1%  model said  45.1%  | Brier: model 0.2467  plain rate 0.2473  formula alone 0.2483  | log loss: model 0.6865  plain 0.6878  formula 0.6898
+  first-flag events      n= 1290 happened  43.2%  model said  42.9%  | Brier: model 0.2465  plain rate 0.2465  formula alone 0.2472  | log loss: model 0.6860  plain 0.6861  formula 0.6876
+  first-flag sat-still   n=  565 happened  41.2%  model said  41.6%  | Brier: model 0.2434  plain rate 0.2431  formula alone 0.2461  | log loss: model 0.6798  plain 0.6793  formula 0.6852
+  first-flag came-back   n=  725 happened  44.7%  model said  43.9%  | Brier: model 0.2489  plain rate 0.2491  formula alone 0.2482  | log loss: model 0.6908  plain 0.6915  formula 0.6895
+  reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
+    said  15- 25%: n=    1 said  22.7% happened 100.0%
+    said  25- 35%: n=  146 said  31.7% happened  26.0%      | events n=  16 said  33.2% happened  12.5%
+    said  35- 45%: n= 7608 said  42.5% happened  42.8%      | events n= 923 said  41.5% happened  45.1%
+    said  45- 55%: n= 7207 said  47.7% happened  47.5%      | events n= 351 said  46.9% happened  39.6%
+  weights (per standard deviation of each input; 90 % band from resampled days):
+    intercept   -0.235  (-0.272 to -0.197)
+    l_iv        +0.017  (-0.005 to +0.065)   band crosses zero
+    l_rv        +0.050  (-0.007 to +0.126)   band crosses zero
+    put         -0.090  (-0.150 to -0.033)
+    dte0        -0.057  (-0.098 to -0.021)
+    log_px      -0.082  (-0.135 to -0.038)
+    spread_pct  -0.002  (-0.025 to +0.053)   band crosses zero
+    log_rv_iv   -0.089  (-0.142 to -0.050)
+    tod         -0.094  (-0.130 to -0.066)
+    sat         -0.035  (-0.074 to +0.001)   band crosses zero
+    away        -0.017  (-0.062 to +0.029)   band crosses zero
+    tight       -0.011  (-0.044 to +0.015)   band crosses zero
+    extra_pct   -0.011  (-0.037 to +0.025)   band crosses zero
+    both_up     -0.011  (-0.058 to +0.034)   band crosses zero
+
+===== lose5  (C=0.01) =====
+  no-reason rows         n=13672 happened  52.5%  model said  52.5%  | Brier: model 0.2478  plain rate 0.2490  formula alone 0.2493  | log loss: model 0.6886  plain 0.6911  formula 0.6918
+  first-flag events      n= 1290 happened  53.9%  model said  53.6%  | Brier: model 0.2480  plain rate 0.2500  formula alone 0.2484  | log loss: model 0.6892  plain 0.6932  formula 0.6900
+  first-flag sat-still   n=  565 happened  56.3%  model said  54.3%  | Brier: model 0.2460  plain rate 0.2476  formula alone 0.2471  | log loss: model 0.6851  plain 0.6884  formula 0.6873
+  first-flag came-back   n=  725 happened  52.0%  model said  53.2%  | Brier: model 0.2496  plain rate 0.2519  formula alone 0.2495  | log loss: model 0.6923  plain 0.6970  formula 0.6922
+  reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
+    said  25- 35%: n=   72 said  32.2% happened  15.3%      | events n=   1 said  34.1% happened   0.0%
+    said  35- 45%: n=  376 said  42.2% happened  37.8%      | events n=  18 said  42.2% happened  38.9%
+    said  45- 55%: n=10089 said  51.0% happened  52.7%      | events n= 783 said  51.3% happened  54.0%
+    said  55- 65%: n= 4392 said  57.2% happened  54.1%      | events n= 488 said  57.8% happened  54.3%
+    said  65- 75%: n=   17 said  68.8% happened  64.7%
+    said  75-100%: n=   16 said  79.9% happened  75.0%
+  weights (per standard deviation of each input; 90 % band from resampled days):
+    intercept   +0.111  (+0.076 to +0.151)
+    l_iv        +0.035  (-0.009 to +0.058)   band crosses zero
+    l_rv        -0.025  (-0.063 to +0.045)   band crosses zero
+    put         +0.097  (+0.052 to +0.156)
+    dte0        -0.036  (-0.082 to -0.000)
+    log_px      +0.022  (-0.023 to +0.073)   band crosses zero
+    spread_pct  +0.037  (+0.009 to +0.082)
+    log_rv_iv   -0.132  (-0.170 to -0.088)
+    tod         -0.130  (-0.158 to -0.103)
+    sat         +0.027  (-0.008 to +0.067)   band crosses zero
+    away        +0.013  (-0.028 to +0.060)   band crosses zero
+    tight       -0.012  (-0.050 to +0.026)   band crosses zero
+    extra_pct   +0.018  (-0.020 to +0.041)   band crosses zero
+    both_up     -0.013  (-0.054 to +0.031)   band crosses zero
+
+===== win10  (C=0.01) =====
+  no-reason rows         n=13672 happened  40.5%  model said  40.4%  | Brier: model 0.2377  plain rate 0.2413  formula alone 0.2446  | log loss: model 0.6679  plain 0.6757  formula 0.6824
+  first-flag events      n= 1290 happened  38.4%  model said  37.3%  | Brier: model 0.2346  plain rate 0.2374  formula alone 0.2437  | log loss: model 0.6618  plain 0.6678  formula 0.6806
+  first-flag sat-still   n=  565 happened  35.4%  model said  36.1%  | Brier: model 0.2297  plain rate 0.2294  formula alone 0.2425  | log loss: model 0.6520  plain 0.6515  formula 0.6781
+  first-flag came-back   n=  725 happened  40.8%  model said  38.3%  | Brier: model 0.2384  plain rate 0.2436  formula alone 0.2447  | log loss: model 0.6695  plain 0.6804  formula 0.6825
+  reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
+    said   0- 15%: n=   11 said  11.2% happened   0.0%
+    said  15- 25%: n=  118 said  22.7% happened  23.7%      | events n=  27 said  23.3% happened  18.5%
+    said  25- 35%: n= 3281 said  31.5% happened  32.1%      | events n= 448 said  30.7% happened  34.6%
+    said  35- 45%: n= 7604 said  40.1% happened  40.5%      | events n= 658 said  40.0% happened  40.1%
+    said  45- 55%: n= 3948 said  48.1% happened  47.2%      | events n= 157 said  47.1% happened  45.9%
+  weights (per standard deviation of each input; 90 % band from resampled days):
+    intercept   -0.451  (-0.521 to -0.391)
+    l_iv        +0.109  (+0.038 to +0.205)
+    l_rv        +0.130  (+0.045 to +0.206)
+    put         -0.075  (-0.163 to +0.017)   band crosses zero
+    dte0        -0.006  (-0.061 to +0.043)   band crosses zero
+    log_px      -0.066  (-0.161 to +0.017)   band crosses zero
+    spread_pct  +0.054  (-0.005 to +0.138)   band crosses zero
+    log_rv_iv   -0.109  (-0.166 to -0.043)
+    tod         -0.126  (-0.177 to -0.079)
+    sat         -0.055  (-0.104 to -0.011)
+    away        -0.040  (-0.084 to -0.004)
+    tight       +0.002  (-0.035 to +0.032)   band crosses zero
+    extra_pct   +0.005  (-0.029 to +0.043)   band crosses zero
+    both_up     +0.016  (-0.043 to +0.074)   band crosses zero
+
+===== lose10  (C=0.01) =====
+  no-reason rows         n=13672 happened  45.7%  model said  45.7%  | Brier: model 0.2423  plain rate 0.2476  formula alone 0.2482  | log loss: model 0.6774  plain 0.6883  formula 0.6896
+  first-flag events      n= 1290 happened  46.1%  model said  46.0%  | Brier: model 0.2394  plain rate 0.2479  formula alone 0.2475  | log loss: model 0.6713  plain 0.6889  formula 0.6881
+  first-flag sat-still   n=  565 happened  47.1%  model said  44.8%  | Brier: model 0.2350  plain rate 0.2478  formula alone 0.2466  | log loss: model 0.6621  plain 0.6888  formula 0.6863
+  first-flag came-back   n=  725 happened  45.4%  model said  47.0%  | Brier: model 0.2429  plain rate 0.2479  formula alone 0.2482  | log loss: model 0.6784  plain 0.6890  formula 0.6896
+  reliability, left-out days (all no-reason rows and first-flag events):       and first-flag events alone
+    said   0- 15%: n=    2 said  10.3% happened   0.0%
+    said  15- 25%: n=   73 said  22.9% happened   9.6%      | events n=   7 said  22.9% happened  28.6%
+    said  25- 35%: n= 1637 said  31.4% happened  29.5%      | events n= 154 said  31.3% happened  22.1%
+    said  35- 45%: n= 4942 said  40.6% happened  41.7%      | events n= 408 said  40.7% happened  42.6%
+    said  45- 55%: n= 6343 said  49.8% happened  50.8%      | events n= 521 said  50.0% happened  52.4%
+    said  55- 65%: n= 1883 said  57.9% happened  54.6%      | events n= 192 said  58.4% happened  55.2%
+    said  65- 75%: n=   55 said  67.7% happened  50.9%      | events n=   7 said  65.8% happened  71.4%
+    said  75-100%: n=   27 said  79.3% happened  59.3%      | events n=   1 said  76.2% happened 100.0%
+  weights (per standard deviation of each input; 90 % band from resampled days):
+    intercept   -0.183  (-0.232 to -0.145)
+    l_iv        +0.097  (+0.029 to +0.165)
+    l_rv        +0.152  (+0.084 to +0.222)
+    put         +0.124  (+0.066 to +0.196)
+    dte0        -0.040  (-0.089 to +0.005)   band crosses zero
+    log_px      +0.007  (-0.058 to +0.102)   band crosses zero
+    spread_pct  +0.005  (-0.031 to +0.049)   band crosses zero
+    log_rv_iv   -0.102  (-0.156 to -0.072)
+    tod         -0.231  (-0.271 to -0.202)
+    sat         +0.019  (-0.023 to +0.065)   band crosses zero
+    away        +0.037  (-0.002 to +0.079)   band crosses zero
+    tight       -0.042  (-0.086 to -0.000)
+    extra_pct   +0.010  (-0.035 to +0.036)   band crosses zero
+    both_up     -0.037  (-0.095 to +0.011)   band crosses zero
+
+17:03:36 step premium_prob for 2026-12-28: ok, 95.9 s
+17:03:36 finished with exit code 0

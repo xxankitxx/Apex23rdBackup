@@ -1,0 +1,247 @@
+{
+ "built": "2026-12-28T16:36:51+05:30",
+ "days": [
+  "2026-12-28"
+ ],
+ "pooled": {
+  "1|300": {
+   "naive": {
+    "n": 17372,
+    "mae_pct": 7.733,
+    "bias_pct": -0.121
+   },
+   "delta": {
+    "n": 17372,
+    "mae_pct": 1.373,
+    "bias_pct": -0.101
+   },
+   "calendar": {
+    "n": 17372,
+    "mae_pct": 1.147,
+    "bias_pct": 0.177
+   },
+   "trade384": {
+    "n": 17372,
+    "mae_pct": 1.149,
+    "bias_pct": -0.309
+   },
+   "business": {
+    "n": 17372,
+    "mae_pct": 1.141,
+    "bias_pct": -0.164
+   },
+   "business_mny": {
+    "n": 17372,
+    "mae_pct": 1.061,
+    "bias_pct": -0.058
+   },
+   "business_beta": {
+    "n": 17372,
+    "mae_pct": 1.14,
+    "bias_pct": -0.107
+   }
+  },
+  "1|900": {
+   "naive": {
+    "n": 16893,
+    "mae_pct": 14.058,
+    "bias_pct": -0.64
+   },
+   "delta": {
+    "n": 16893,
+    "mae_pct": 3.013,
+    "bias_pct": -0.583
+   },
+   "calendar": {
+    "n": 16893,
+    "mae_pct": 1.958,
+    "bias_pct": 0.436
+   },
+   "trade384": {
+    "n": 16893,
+    "mae_pct": 2.027,
+    "bias_pct": -1.015
+   },
+   "business": {
+    "n": 16893,
+    "mae_pct": 1.953,
+    "bias_pct": -0.569
+   },
+   "business_mny": {
+    "n": 16893,
+    "mae_pct": 1.77,
+    "bias_pct": -0.337
+   },
+   "business_beta": {
+    "n": 16893,
+    "mae_pct": 2.02,
+    "bias_pct": -0.483
+   }
+  },
+  "1|1800": {
+   "naive": {
+    "n": 16172,
+    "mae_pct": 20.879,
+    "bias_pct": -1.453
+   },
+   "delta": {
+    "n": 16172,
+    "mae_pct": 4.894,
+    "bias_pct": -1.334
+   },
+   "calendar": {
+    "n": 16172,
+    "mae_pct": 2.67,
+    "bias_pct": 0.634
+   },
+   "trade384": {
+    "n": 16172,
+    "mae_pct": 3.128,
+    "bias_pct": -2.251
+   },
+   "business": {
+    "n": 16172,
+    "mae_pct": 2.755,
+    "bias_pct": -1.327
+   },
+   "business_mny": {
+    "n": 16172,
+    "mae_pct": 2.352,
+    "bias_pct": -0.922
+   },
+   "business_beta": {
+    "n": 16172,
+    "mae_pct": 2.987,
+    "bias_pct": -1.431
+   }
+  }
+ },
+ "per_session": {
+  "2026-12-28|1|300": {
+   "naive": {
+    "n": 17372,
+    "mae_pct": 7.733,
+    "bias_pct": -0.121
+   },
+   "delta": {
+    "n": 17372,
+    "mae_pct": 1.373,
+    "bias_pct": -0.101
+   },
+   "calendar": {
+    "n": 17372,
+    "mae_pct": 1.147,
+    "bias_pct": 0.177
+   },
+   "trade384": {
+    "n": 17372,
+    "mae_pct": 1.149,
+    "bias_pct": -0.309
+   },
+   "business": {
+    "n": 17372,
+    "mae_pct": 1.141,
+    "bias_pct": -0.164
+   },
+   "business_mny": {
+    "n": 17372,
+    "mae_pct": 1.061,
+    "bias_pct": -0.058
+   },
+   "business_beta": {
+    "n": 17372,
+    "mae_pct": 1.14,
+    "bias_pct": -0.107
+   }
+  },
+  "2026-12-28|1|900": {
+   "naive": {
+    "n": 16893,
+    "mae_pct": 14.058,
+    "bias_pct": -0.64
+   },
+   "delta": {
+    "n": 16893,
+    "mae_pct": 3.013,
+    "bias_pct": -0.583
+   },
+   "calendar": {
+    "n": 16893,
+    "mae_pct": 1.958,
+    "bias_pct": 0.436
+   },
+   "trade384": {
+    "n": 16893,
+    "mae_pct": 2.027,
+    "bias_pct": -1.015
+   },
+   "business": {
+    "n": 16893,
+    "mae_pct": 1.953,
+    "bias_pct": -0.569
+   },
+   "business_mny": {
+    "n": 16893,
+    "mae_pct": 1.77,
+    "bias_pct": -0.337
+   },
+   "business_beta": {
+    "n": 16893,
+    "mae_pct": 2.02,
+    "bias_pct": -0.483
+   }
+  },
+  "2026-12-28|1|1800": {
+   "naive": {
+    "n": 16172,
+    "mae_pct": 20.879,
+    "bias_pct": -1.453
+   },
+   "delta": {
+    "n": 16172,
+    "mae_pct": 4.894,
+    "bias_pct": -1.334
+   },
+   "calendar": {
+    "n": 16172,
+    "mae_pct": 2.67,
+    "bias_pct": 0.634
+   },
+   "trade384": {
+    "n": 16172,
+    "mae_pct": 3.128,
+    "bias_pct": -2.251
+   },
+   "business": {
+    "n": 16172,
+    "mae_pct": 2.755,
+    "bias_pct": -1.327
+   },
+   "business_mny": {
+    "n": 16172,
+    "mae_pct": 2.352,
+    "bias_pct": -0.922
+   },
+   "business_beta": {
+    "n": 16172,
+    "mae_pct": 2.987,
+    "bias_pct": -1.431
+   }
+  }
+ },
+ "pr004": {
+  "passed": false,
+  "why": [
+   "15-min |bias|: business no worse than calendar on 0 of 1 sessions (0%; needs 67 %)",
+   "expiry days, 15 min: no expiry-day checks"
+  ]
+ },
+ "iv_sd": {
+  "1-2": [
+   0.2,
+   0.332,
+   0.407
+  ]
+ },
+ "secs": 5.7
+}

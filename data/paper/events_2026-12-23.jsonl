@@ -1,0 +1,52 @@
+{"t": "08:15:28", "k": "SYSTEM", "x": "day 2026-12-23 \u00b7 champion conductor \u00b7 gates none \u00b7 capital \u20b9100,000", "mkt_t": 1797993928.445706}
+{"t": "09:15:00", "k": "GAP", "x": "data gap: feed stale: futures quote 366 s old \u2014 entries paused until 20 s of fresh data", "mkt_t": 1797997500.0278816}
+{"t": "09:15:01", "k": "DATA", "x": "no trade for 120 s on hero contract(s): 25550 PE", "mkt_t": 1797997501.3334813}
+{"t": "09:15:21", "k": "GAP", "x": "data back after 21 s (feed stale: futures quote 367 s old); entries resume", "mkt_t": 1797997521.315442}
+{"t": "09:22:01", "k": "PREMIUM", "x": "25450 CE costs 160.8 at index 25401; it cost 155.4 here at 09:17. +4.1 more than decay allows", "mkt_t": 1797997921.7422924}
+{"t": "09:24:01", "k": "ENTRY", "x": "BUY 8 lots NIFTY 25450 CE (2026-12-29) @ 173.65 \u00b7 COUNCIL NOISE BREAK up: 25493 outside 25352-25485 \u00b7 via noise_brk \u00b7 account paid 174.01 (buy order book)", "mkt_t": 1797998041.0858834}
+{"t": "09:31:01", "k": "PREMIUM", "x": "25400 PE costs 117.6 at index 25429; it cost 110.0 here at 09:24 and the index has sat here since. +9.4 more than decay allows", "mkt_t": 1797998461.2646806}
+{"t": "09:31:20", "k": "EXIT", "x": "CE 25450 8 lots \u00b7 173.65 \u2192 154.10 = -19.55 pts / \u20b9-10,166 (rule price, before charges) \u00b7 COUNCIL FWD_TRAIL \u00b7 via noise_brk \u00b7 account after charges \u20b9-10,586.62 (buy order book \u00b7 sell order book) \u00b7 capital \u20b989,413", "mkt_t": 1797998480.25259}
+{"t": "09:33:01", "k": "PREMIUM", "x": "25400 PE costs 126.7 at index 25411; it cost 113.8 here at 09:23. +12.6 more than decay allows", "mkt_t": 1797998581.2240658}
+{"t": "09:33:48", "k": "ENTRY", "x": "BUY 8 lots NIFTY 25400 CE (2026-12-29) @ 173.45 \u00b7 CE: 93-pt impulse 25357.8 -> 25451.0 pulled back 50 % to 25404.3; stop 25357.8, target 25544.1 \u00b7 via apex_edge \u00b7 account paid 171.55 (buy order book)", "mkt_t": 1797998628.0086715}
+{"t": "09:46:28", "k": "EXIT", "x": "CE 25400 8 lots \u00b7 173.45 \u2192 208.50 = +35.05 pts / \u20b9+18,226 (rule price, before charges) \u00b7 TARGET (premium +20.2 %) \u00b7 via apex_edge \u00b7 account after charges \u20b9+18,860.02 (buy order book \u00b7 sell order book) \u00b7 capital \u20b9108,273", "mkt_t": 1797999388.425227}
+{"t": "09:53:01", "k": "PREMIUM", "x": "25450 CE costs 158.5 at index 25427; it cost 155.3 here at 09:44. +4.7 more than decay allows", "mkt_t": 1797999781.1991212}
+{"t": "10:05:01", "k": "PREMIUM", "x": "25400 PE costs 125.7 at index 25411; it cost 119.9 here at 09:57. +4.5 more than decay allows", "mkt_t": 1798000501.1988497}
+{"t": "10:17:12", "k": "SHIFT", "x": "ATM rolled 25450 \u2192 25400: straddle 292.3 \u2192 291.9 (spot settled at the new strike)", "mkt_t": 1798001232.9606416}
+{"t": "10:22:22", "k": "ENTRY", "x": "BUY 9 lots NIFTY 25450 PE (2026-12-29) @ 184.50 \u00b7 spot 25357.6 broke the opening range low 25357.8 \u00b7 via spot_orb45 \u00b7 account paid 182.55 estimated (buy top quote)", "mkt_t": 1798001542.3192134}
+{"t": "10:34:06", "k": "SHIFT", "x": "ATM rolled 25400 \u2192 25350: straddle 294.9 \u2192 293.8 (spot settled at the new strike)", "mkt_t": 1798002246.4916418}
+{"t": "10:43:01", "k": "PREMIUM", "x": "25350 CE costs 154.1 at index 25333; it cost 152.0 here at 10:32. +4.3 more than decay allows", "mkt_t": 1798002781.9649825}
+{"t": "10:45:07", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1798002907.8148415}
+{"t": "10:45:28", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1798002928.400764}
+{"t": "10:56:38", "k": "SHIFT", "x": "ATM rolled 25350 \u2192 25400: straddle 292.6 \u2192 291.0 (spot settled at the new strike)", "mkt_t": 1798003598.7530143}
+{"t": "10:58:05", "k": "EXIT", "x": "PE 25450 9 lots \u00b7 184.50 \u2192 166.20 = -18.30 pts / \u20b9-10,706 (rule price, before charges) \u00b7 STOP (premium -10.0 %, hard stop -10 %) \u00b7 via spot_orb45 \u00b7 account after charges \u20b9-10,193.85 estimated (buy top quote \u00b7 sell order book) \u00b7 capital \u20b998,080", "mkt_t": 1798003685.5705245}
+{"t": "12:33:36", "k": "SHIFT", "x": "ATM rolled 25400 \u2192 25450: straddle 283.7 \u2192 278.9 (spot settled at the new strike)", "mkt_t": 1798009416.528511}
+{"t": "12:39:01", "k": "PREMIUM", "x": "25450 CE costs 148.5 at index 25430; it cost 141.7 here at 12:34 and the index has sat here since. +4.6 more than decay allows", "mkt_t": 1798009741.2036676}
+{"t": "12:58:29", "k": "SHIFT", "x": "ATM rolled 25450 \u2192 25500: straddle 277.7 \u2192 274.3 (spot settled at the new strike)", "mkt_t": 1798010909.1285975}
+{"t": "13:34:43", "k": "SHIFT", "x": "ATM rolled 25500 \u2192 25400: straddle 278.1 \u2192 275.8 (spot settled at the new strike)", "mkt_t": 1798013083.9767616}
+{"t": "13:44:45", "k": "SHIFT", "x": "ATM rolled 25400 \u2192 25450: straddle 274.2 \u2192 268.3 (spot settled at the new strike)", "mkt_t": 1798013685.6203253}
+{"t": "13:45:07", "k": "GAP", "x": "data gap: feed silent: no quote on any instrument for 3 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1798013707.6408892}
+{"t": "13:45:28", "k": "GAP", "x": "data back after 21 s (feed silent: no quote on any instrument for 3 s); entries resume", "mkt_t": 1798013728.181804}
+{"t": "13:46:01", "k": "PREMIUM", "x": "25400 PE costs 110.3 at index 25426; it cost 104.0 here at 13:29. +4.7 more than decay allows", "mkt_t": 1798013761.8826387}
+{"t": "14:08:01", "k": "PREMIUM", "x": "25400 PE costs 104.5 at index 25441; it cost 101.7 here at 13:30. +5.0 more than decay allows", "mkt_t": 1798015081.93894}
+{"t": "14:16:53", "k": "SHIFT", "x": "ATM rolled 25450 \u2192 25550: straddle 276.9 \u2192 265.8 (spot settled at the new strike)", "mkt_t": 1798015613.9116306}
+{"t": "14:16:55", "k": "ENTRY", "x": "BUY 10 lots NIFTY 25500 CE (2026-12-29) @ 149.90 \u00b7 spot 25472.1 broke the opening range high 25471.5 \u00b7 via spot_orb45 \u00b7 account paid 147.93 (buy order book)", "mkt_t": 1798015615.2648413}
+{"t": "14:19:21", "k": "EXIT", "x": "CE 25500 10 lots \u00b7 149.90 \u2192 159.95 = +10.05 pts / \u20b9+6,532 (rule price, before charges) \u00b7 BOOK at 25500 25500.0 \u00b7 via spot_orb45 \u00b7 account after charges \u20b9+7,003.83 (buy order book \u00b7 sell order book) \u00b7 capital \u20b9105,083", "mkt_t": 1798015761.2666767}
+{"t": "14:31:01", "k": "PREMIUM", "x": "25550 CE costs 142.0 at index 25503; it cost 129.5 here at 14:21. +10.1 more than decay allows", "mkt_t": 1798016461.6497037}
+{"t": "14:56:06", "k": "SHIFT", "x": "ATM rolled 25550 \u2192 25500: straddle 265.4 \u2192 264.1 (spot settled at the new strike)", "mkt_t": 1798017966.1057205}
+{"t": "15:07:01", "k": "PREMIUM", "x": "25450 CE costs 159.1 at index 25438; it cost 155.7 here at 14:57 and the index has sat here since. +6.0 more than decay allows", "mkt_t": 1798018621.466037}
+{"t": "15:23:01", "k": "PREMIUM", "x": "25450 PE costs 110.9 at index 25451; it cost 108.4 here at 14:58. +4.4 more than decay allows", "mkt_t": 1798019581.0982308}
+{"t": "15:31:02", "k": "DATA", "x": "NIFTY index not trusted: spot 25751.2 is -306 pts off its usual spread to the future", "mkt_t": 1798020062.7747095}
+{"t": "15:38:02", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1798020482.4203525}
+{"t": "15:41:50", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 126 s while the future moved +6", "mkt_t": 1798020710.0336423}
+{"t": "15:41:51", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1798020711.5824566}
+{"t": "15:41:53", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 129 s while the future moved +6", "mkt_t": 1798020713.2294416}
+{"t": "15:42:38", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1798020758.182244}
+{"t": "15:42:43", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 179 s while the future moved +8", "mkt_t": 1798020763.0177615}
+{"t": "15:43:06", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1798020786.5634384}
+{"t": "15:43:14", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 210 s while the future moved +8", "mkt_t": 1798020794.5022953}
+{"t": "15:43:17", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1798020797.5792515}
+{"t": "15:43:41", "k": "DATA", "x": "NIFTY index not trusted: spot unchanged for 237 s while the future moved +7", "mkt_t": 1798020821.5748906}
+{"t": "15:43:44", "k": "DATA", "x": "NIFTY index trusted again", "mkt_t": 1798020824.7008266}
+{"t": "15:46:00", "k": "LEARN", "x": "2026-12-23: champion next session conductor, gates none, status COLLECTING", "mkt_t": 1798020960.0232587}
+{"t": "15:47:10", "k": "GAP", "x": "data gap: engine paused 70 s \u2014 entries paused until 20 s of fresh data", "mkt_t": 1798021030.4189484}
+{"t": "15:47:30", "k": "GAP", "x": "data back after 20 s (engine paused 70 s); entries resume", "mkt_t": 1798021050.5357447}
