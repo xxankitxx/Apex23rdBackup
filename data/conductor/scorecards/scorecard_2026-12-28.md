@@ -106,6 +106,12 @@ Minus = it cost the account money; plus = the account got a better price than th
 
 Each trade of the other accounts is in the .json file beside this one.
 
+## The round: Round 1, session 0 of 20 (from 2026-12-29)
+
+Not begun yet. The live account stays as it is for the whole round; the challengers below are only counted.
+
+Challengers: Live pair, Opening range on Pullback's exits; Live pair plus the Leader and the Breakout; Live pair, no late Opening range buys; Live pair with a +3 % profit floor; Account: adds three bets against the move.
+
 ## 2. Running record since 2026-12-24 (after charges)
 
 Read this beside it: on the 471 sessions before the two books were picked (Nov 2024 to Oct 2026, rebuilt from real one-minute option prices) the pair lost on 262 days and 867 of 1,455 trades, -0.12 % a trade after costs. A few good weeks do not outweigh that; it takes months of this table.

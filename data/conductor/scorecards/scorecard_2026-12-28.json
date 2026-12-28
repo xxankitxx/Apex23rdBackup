@@ -10694,6 +10694,164 @@
   ]
  },
  "refusals": [],
+ "round": {
+  "name": "Round 1",
+  "from": "2026-12-29",
+  "sessions": 20,
+  "done": 0,
+  "over": false,
+  "last_day": null,
+  "live": "conductor",
+  "live_net_rs": 0,
+  "live_losing_days": 0,
+  "live_trades": 0,
+  "rows": [
+   {
+    "account": "conductor_pp",
+    "days": 0,
+    "missing_days": 0,
+    "better": 0,
+    "worse": 0,
+    "same": 0,
+    "net_rs": 0,
+    "ahead_rs": 0,
+    "ahead_without_best_rs": 0.0,
+    "losing_days": 0,
+    "trades": 0,
+    "tests": {
+     "days": false,
+     "better": false,
+     "money": false,
+     "without_best": false,
+     "losing": true,
+     "profit": false
+    },
+    "runners": 0,
+    "estimated": 0,
+    "passed": false
+   },
+   {
+    "account": "conductor_p4",
+    "days": 0,
+    "missing_days": 0,
+    "better": 0,
+    "worse": 0,
+    "same": 0,
+    "net_rs": 0,
+    "ahead_rs": 0,
+    "ahead_without_best_rs": 0.0,
+    "losing_days": 0,
+    "trades": 0,
+    "tests": {
+     "days": false,
+     "better": false,
+     "money": false,
+     "without_best": false,
+     "losing": true,
+     "profit": false
+    },
+    "runners": 0,
+    "estimated": 0,
+    "passed": false
+   },
+   {
+    "account": "conductor_pl",
+    "days": 0,
+    "missing_days": 0,
+    "better": 0,
+    "worse": 0,
+    "same": 0,
+    "net_rs": 0,
+    "ahead_rs": 0,
+    "ahead_without_best_rs": 0.0,
+    "losing_days": 0,
+    "trades": 0,
+    "tests": {
+     "days": false,
+     "better": false,
+     "money": false,
+     "without_best": false,
+     "losing": true,
+     "profit": false
+    },
+    "runners": 0,
+    "estimated": 0,
+    "passed": false
+   },
+   {
+    "account": "conductor_pf",
+    "days": 0,
+    "missing_days": 0,
+    "better": 0,
+    "worse": 0,
+    "same": 0,
+    "net_rs": 0,
+    "ahead_rs": 0,
+    "ahead_without_best_rs": 0.0,
+    "losing_days": 0,
+    "trades": 0,
+    "tests": {
+     "days": false,
+     "better": false,
+     "money": false,
+     "without_best": false,
+     "losing": true,
+     "profit": false
+    },
+    "runners": 0,
+    "estimated": 0,
+    "passed": false
+   },
+   {
+    "account": "conductor_fd",
+    "days": 0,
+    "missing_days": 0,
+    "better": 0,
+    "worse": 0,
+    "same": 0,
+    "net_rs": 0,
+    "ahead_rs": 0,
+    "ahead_without_best_rs": 0.0,
+    "losing_days": 0,
+    "trades": 0,
+    "tests": {
+     "days": false,
+     "better": false,
+     "money": false,
+     "without_best": false,
+     "losing": true,
+     "profit": false
+    },
+    "runners": 0,
+    "estimated": 0,
+    "passed": false
+   }
+  ],
+  "live_runners": 0,
+  "live_estimated": 0,
+  "rules_changed": [],
+  "next_registered": false,
+  "leader": null,
+  "leader_ahead_rs": null,
+  "passed": [],
+  "next": [
+   [
+    "2026-12-28",
+    "owner",
+    "S/R extremes paper book, once it has a clean record of its own"
+   ],
+   [
+    "2026-12-28",
+    "DeepSeek",
+    "count what each gate turned away, using the trades it refused"
+   ],
+   [
+    "2026-12-28",
+    "Gemini",
+    "one exit idea judged on observed full-size bid peaks, not rule prices"
+   ]
+  ]
+ },
  "book_record_available": false,
  "bad_lines": {
   "today": 0,

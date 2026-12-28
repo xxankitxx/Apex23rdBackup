@@ -20,3 +20,12 @@ A.ok(html.indexOf('id="recordStrip"')>0&&html.indexOf('id="recordStrip"')<html.i
 for(const m of css.matchAll(/\.record-strip[^{]*\{[^}]*font:\d+ (\d+)px/g))A.ok(+m[1]>=12);
 A.match(fs.readFileSync(path.join(__dirname,'../run_apex.py'),'utf8'),/"record-strip\.js"/);
 console.log('PASS record strip: three lines, tones, empty states, place on the page');
+// the round: before it begins, while it runs with a challenger ahead or none, and when it is over
+const rd=o=>L({...d,round:{name:'Round 1',done:5,sessions:20,over:false,challengers:5,leader:null,leader_ahead_rs:null,passed:[],...o}})[3];
+A.equal(L(d).length,3);
+A.deepEqual(rd({done:0}),['ROUND 1 · SESSION 0 OF 20','5 challengers','','counting starts with the next session']);
+A.deepEqual(rd({}),['ROUND 1 · SESSION 5 OF 20','Live account ahead','','of all 5 challengers']);
+A.deepEqual(rd({leader:'Pair, 20 % plan',leader_ahead_rs:3568.4}),['ROUND 1 · SESSION 5 OF 20','Pair, 20 % plan ahead','','by ₹3,568 · not read before the end']);
+A.deepEqual(rd({done:20,over:true}),['ROUND 1 · OVER','Live account stays','','no challenger passed']);
+A.deepEqual(rd({done:20,over:true,passed:['Pair + two']}),['ROUND 1 · OVER','Pair + two passed','','your decision']);
+console.log('PASS record strip: the round line');

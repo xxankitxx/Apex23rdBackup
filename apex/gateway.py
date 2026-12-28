@@ -282,6 +282,13 @@ def record_summary(folder=None):
                 "record": dict(pick(live(rec.get("rows")), ("days", "losing_days", "winning_days", "trades", "lost", "won", "net_rs")),
                                since=rec.get("since")),
                 "enough": pick(rec.get("enough_to_tell") or {}, ("trades", "days", "mean", "call"))}
+        rnd = card.get("round")
+        if rnd:                                                    # the improvement loop, apex/conductor/rounds.py
+            from . import book_names
+            body["round"] = dict(pick(rnd, ("name", "done", "sessions", "over", "leader_ahead_rs")),
+                                 leader=book_names.short(rnd["leader"]) if rnd.get("leader") else None,
+                                 passed=[book_names.short(a) for a in rnd.get("passed") or []],
+                                 challengers=len(rnd.get("rows") or []))
         _RECORD.update(key=key, body=body)
         return body
     except (OSError, ValueError, AttributeError, TypeError):

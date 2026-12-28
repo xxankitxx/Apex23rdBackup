@@ -22,6 +22,13 @@
     const call = CALL[e.call] || (e.call ? String(e.call).slice(0, 40) : 'Too early to tell');
     out.push(['PROVEN?', call, e.call === 'a profit is showing' ? 'up' : e.call === 'a loss is showing' ? 'down' : '',
       num(e.trades) ? n(e.trades, 'trade') + (num(e.mean) ? ' · average ' + (e.mean > 0 ? '+' : e.mean < 0 ? '−' : '') + Math.abs(e.mean).toFixed(1) + ' % a trade' : '') : '']);
+    const k = d.round;                                   // the improvement loop: the frozen live account against its challengers
+    if (k && k.name) {
+      const head = String(k.name).toUpperCase() + ' · ' + (k.over ? 'OVER' : 'SESSION ' + k.done + ' OF ' + k.sessions);
+      if (k.over) out.push([head, k.passed && k.passed.length ? k.passed.join(', ') + ' passed' : 'Live account stays', '', k.passed && k.passed.length ? 'your decision' : 'no challenger passed']);
+      else if (!k.done) out.push([head, n(k.challengers || 0, 'challenger'), '', 'counting starts with the next session']);
+      else out.push([head, k.leader ? k.leader + ' ahead' : 'Live account ahead', '', k.leader ? 'by ' + rs(k.leader_ahead_rs).replace('+', '') + ' · not read before the end' : 'of all ' + n(k.challengers || 0, 'challenger')]);
+    }
     return out;
   }
 

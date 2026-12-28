@@ -546,9 +546,9 @@
     "semantic_hash": "9849b210b1aea2812d5e329b210e305d"
   },
   "apex/engine/learning.py": {
-    "mtime": 1798107755.2400014,
-    "seen": 1798112418.5806375,
-    "ast_hash": "15b54164a7e01805b1a53337beb92e35",
+    "mtime": 1798467026.1377516,
+    "seen": 1798467041.0166824,
+    "ast_hash": "55d9bee7edc7776353aa3b7cd5110a08",
     "semantic_hash": ""
   },
   "apex/engine/ledger.py": {
@@ -774,9 +774,9 @@
     "semantic_hash": "5462c30fd91cd8a62027ff10248997ef"
   },
   "apex/gateway.py": {
-    "mtime": 1798464576.6705327,
-    "seen": 1798465204.9947429,
-    "ast_hash": "9fdb952abd02666b9171fbcf1dab1ec3",
+    "mtime": 1798466127.073348,
+    "seen": 1798467041.0168612,
+    "ast_hash": "9109fa05889508efe024171d10261bf5",
     "semantic_hash": ""
   },
   "apex/greeks.py": {
@@ -10842,9 +10842,9 @@
     "semantic_hash": ""
   },
   "apex/conductor/scorecard.py": {
-    "mtime": 1798173517.6343155,
-    "seen": 1798227866.824024,
-    "ast_hash": "88c4a64b3e03ba5a1f87287bdcb12111",
+    "mtime": 1798467055.9927354,
+    "seen": 1798467552.2527416,
+    "ast_hash": "7217919b5b10a1d0f393baa397ed9095",
     "semantic_hash": ""
   },
   "research/live23dec/exits/evalx.py": {
@@ -57540,9 +57540,9 @@
     "semantic_hash": ""
   },
   "docs/221_AUDIT_OF_DOCS_215_TO_220_AND_MENDS_28DEC.md": {
-    "mtime": 1798463643.386353,
-    "seen": 1798465205.0290563,
-    "ast_hash": "64447b61a62ff0bd7a801bbf956c0360",
+    "mtime": 1798465306.4372184,
+    "seen": 1798467041.0457296,
+    "ast_hash": "aae3258cabb9be028fe037a647fdccc9",
     "semantic_hash": ""
   },
   "research/audit213/final/README_snapshot.md": {
@@ -57552,21 +57552,1701 @@
     "semantic_hash": ""
   },
   "apex/static/record-strip.js": {
-    "mtime": 1798464631.4466202,
-    "seen": 1798465204.9949462,
-    "ast_hash": "cc8479f6d8e5da9894af21ac48abb233",
+    "mtime": 1798466127.073348,
+    "seen": 1798467041.01701,
+    "ast_hash": "380e96120f5c5803ae62f98c2279bb2e",
     "semantic_hash": ""
   },
   "tests/record_strip_28dec.cjs": {
-    "mtime": 1798464631.6730132,
-    "seen": 1798465205.0274613,
-    "ast_hash": "4b972dbaddab090cfc0429d6897c0682",
+    "mtime": 1798466127.1917083,
+    "seen": 1798467041.0438004,
+    "ast_hash": "4f49998eb0d80cdd7c1105ac39c7ee5b",
     "semantic_hash": ""
   },
   "tests/test_record_strip_28dec.py": {
     "mtime": 1798464632.3392093,
     "seen": 1798465205.0282297,
     "ast_hash": "19811d4dd8eaa0794ed42af77237b6ae",
+    "semantic_hash": ""
+  },
+  "apex/conductor/rounds.py": {
+    "mtime": 1798467026.1397595,
+    "seen": 1798467041.0163884,
+    "ast_hash": "bcb1a353bb94cef905b168766112b524",
+    "semantic_hash": ""
+  },
+  "research/agents200/build_dossiers.py": {
+    "mtime": 1798465833.2649136,
+    "seen": 1798467041.0171034,
+    "ast_hash": "854583e7b564848f942145efa30e9d62",
+    "semantic_hash": ""
+  },
+  "research/agents200/workflow_200.py": {
+    "mtime": 1798466037.8258288,
+    "seen": 1798467041.0171072,
+    "ast_hash": "383d04e694d2beb24309ca3097518101",
+    "semantic_hash": ""
+  },
+  "research/agents200/workflow_council.py": {
+    "mtime": 1798465790.1095996,
+    "seen": 1798467041.01711,
+    "ast_hash": "da81245d42ad32b9fb3a84482d299787",
+    "semantic_hash": ""
+  },
+  "tests/test_rounds_28dec.py": {
+    "mtime": 1798467056.1490588,
+    "seen": 1798467552.280638,
+    "ast_hash": "9b9ba057e1e61669ddb96d6f2a054108",
+    "semantic_hash": ""
+  },
+  "docs/222_THE_IMPROVEMENT_LOOP_ROUND_1_28DEC.md": {
+    "mtime": 1798467055.9938927,
+    "seen": 1798467552.2813253,
+    "ast_hash": "d4b8ec6fe2667d2ae66dd5b4743d1555",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/001_raw.md": {
+    "mtime": 1798465909.746385,
+    "seen": 1798467041.0462253,
+    "ast_hash": "f9bf7dc3d10bf6d624eea539192f8176",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/002_adv_expand.md": {
+    "mtime": 1798465909.835069,
+    "seen": 1798467041.0462296,
+    "ast_hash": "9a78cd7b01bc60c8f555a6e9d94d86ca",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/003_apex_edge.md": {
+    "mtime": 1798465909.857843,
+    "seen": 1798467041.046234,
+    "ast_hash": "f9f5dc1c939b511ed37f0ee54b749d19",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/004_c20_8x.md": {
+    "mtime": 1798465909.8910155,
+    "seen": 1798467041.0462377,
+    "ast_hash": "7881393af4f861c237d23373a1dd185a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/005_c20_9e.md": {
+    "mtime": 1798465909.918669,
+    "seen": 1798467041.0462406,
+    "ast_hash": "ec9c6298e6b04d056754d4d3faa34b3b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/006_c20_9h.md": {
+    "mtime": 1798465909.9430845,
+    "seen": 1798467041.0462432,
+    "ast_hash": "d17c804d6dd72583df15f251231c249f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/007_c20_9s.md": {
+    "mtime": 1798465909.965093,
+    "seen": 1798467041.0462458,
+    "ast_hash": "21d55dbeb5a7b712ea0dd4e32d4eeca8",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/008_c20_9t.md": {
+    "mtime": 1798465909.9911675,
+    "seen": 1798467041.046249,
+    "ast_hash": "2f36fcada72e1a7a863defa9680389ce",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/009_c20_9v.md": {
+    "mtime": 1798465910.0055292,
+    "seen": 1798467041.0462525,
+    "ast_hash": "cff081f1cb1be33f14808048b44efb0f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/010_c20_9x.md": {
+    "mtime": 1798465910.0272827,
+    "seen": 1798467041.0462558,
+    "ast_hash": "3dba9b9cc76b86e3e3fe5f974e8abf1a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/011_c20_9x_r002.md": {
+    "mtime": 1798465910.0384204,
+    "seen": 1798467041.0462587,
+    "ast_hash": "b5015b4ea1c94bd2749096d5c1d288df",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/012_c20_9x_r004.md": {
+    "mtime": 1798465910.061702,
+    "seen": 1798467041.0462615,
+    "ast_hash": "7a58e8a2928d7e53795dd910a4a27654",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/013_c20_9y.md": {
+    "mtime": 1798465910.0770772,
+    "seen": 1798467041.0462644,
+    "ast_hash": "57aa325a03a989f90c6a22e82571e923",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/014_ch_break.md": {
+    "mtime": 1798465910.0889604,
+    "seen": 1798467041.0462668,
+    "ast_hash": "26fccae2ffc486a1347058661db41390",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/015_conductor.md": {
+    "mtime": 1798465910.1039522,
+    "seen": 1798467041.0462697,
+    "ast_hash": "076e4064d8dc424de3aaa71c8026e081",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/016_conductor_alpha.md": {
+    "mtime": 1798465910.1161413,
+    "seen": 1798467041.0462725,
+    "ast_hash": "81c00c48e07b9b6c5ae07329e975e8ff",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/017_conductor_alt.md": {
+    "mtime": 1798465910.1314168,
+    "seen": 1798467041.0462754,
+    "ast_hash": "73db3c508dd3fd4aad4d0f8af94201d5",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/018_conductor_av.md": {
+    "mtime": 1798465910.141653,
+    "seen": 1798467041.0462782,
+    "ast_hash": "4d3d3520828346765a1ad146124c112d",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/019_conductor_c9s.md": {
+    "mtime": 1798465910.155529,
+    "seen": 1798467041.046281,
+    "ast_hash": "778ce3b4da7709eea004f28a523d4030",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/020_conductor_candidate.md": {
+    "mtime": 1798465910.155529,
+    "seen": 1798467041.0462837,
+    "ast_hash": "8287b5955f8f29b8dc5b82e3924e66c6",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/021_conductor_cxe.md": {
+    "mtime": 1798465910.1679668,
+    "seen": 1798467041.0462868,
+    "ast_hash": "7e39ed731bb6e6fc1d221e20d5b22670",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/022_conductor_cy.md": {
+    "mtime": 1798465910.1768274,
+    "seen": 1798467041.0462904,
+    "ast_hash": "64eef1de430f2ad031483b79419f32c3",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/023_conductor_d1.md": {
+    "mtime": 1798465910.1907341,
+    "seen": 1798467041.0462935,
+    "ast_hash": "eb7b5fd6ca0f3815846108ac51acf92c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/024_conductor_f1.md": {
+    "mtime": 1798465910.2039597,
+    "seen": 1798467041.046297,
+    "ast_hash": "7c868c5543ec0153c69a7f35b0089c73",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/025_conductor_f2.md": {
+    "mtime": 1798465910.2106178,
+    "seen": 1798467041.0463002,
+    "ast_hash": "b95eb6a8a1fe9faccaac52a73d605372",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/026_conductor_f3.md": {
+    "mtime": 1798465910.2149947,
+    "seen": 1798467041.0463035,
+    "ast_hash": "2fdb5789e81c2eb611b17aed20df5e81",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/027_conductor_f4.md": {
+    "mtime": 1798465910.2301917,
+    "seen": 1798467041.0463068,
+    "ast_hash": "dcc81174774c31a713b3cc60cca7f226",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/028_conductor_f5.md": {
+    "mtime": 1798465910.250649,
+    "seen": 1798467041.0463097,
+    "ast_hash": "6890e8e66bbfc8a13c66549f6e4d2415",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/029_conductor_f6.md": {
+    "mtime": 1798465910.2577727,
+    "seen": 1798467041.046312,
+    "ast_hash": "f73f5087a8c13ec2fe04d4aa6ab1d35c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/030_conductor_f7.md": {
+    "mtime": 1798465910.2658343,
+    "seen": 1798467041.046315,
+    "ast_hash": "24f06fbdf0190069f23f78df5bfdacd3",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/031_conductor_f8.md": {
+    "mtime": 1798465910.2731786,
+    "seen": 1798467041.046318,
+    "ast_hash": "f99b90a39f5b5cc8bede841ed76540d1",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/032_conductor_fd.md": {
+    "mtime": 1798465910.2814777,
+    "seen": 1798467041.0463214,
+    "ast_hash": "17b28975c65d216b18bf0e1ad1f3343e",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/033_conductor_fl.md": {
+    "mtime": 1798465910.2963314,
+    "seen": 1798467041.0463245,
+    "ast_hash": "9d669d34705541fc8b863bc8817a8a39",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/034_conductor_fo.md": {
+    "mtime": 1798465910.3018744,
+    "seen": 1798467041.0463274,
+    "ast_hash": "7af57556ef465f20f48dc57804030277",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/035_conductor_four.md": {
+    "mtime": 1798465910.3148901,
+    "seen": 1798467041.0463305,
+    "ast_hash": "766d058d76802cfc83702cb3b7c871be",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/036_conductor_g1.md": {
+    "mtime": 1798465910.3327603,
+    "seen": 1798467041.046334,
+    "ast_hash": "dbeaeabe176d5b4040f812990856e3e2",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/037_conductor_g2.md": {
+    "mtime": 1798465910.3724625,
+    "seen": 1798467041.0463367,
+    "ast_hash": "2429b02aaa2c0fa71bedeccb7bb1edfb",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/038_conductor_g3.md": {
+    "mtime": 1798465910.4732177,
+    "seen": 1798467041.0463393,
+    "ast_hash": "27e39870eaeb479949b4d2c613b58bbf",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/039_conductor_g4.md": {
+    "mtime": 1798465910.5196056,
+    "seen": 1798467041.0463421,
+    "ast_hash": "ecb9248398c3a73262a2a0a5d1f602c4",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/040_conductor_m.md": {
+    "mtime": 1798465910.5518942,
+    "seen": 1798467041.0463452,
+    "ast_hash": "abcc3b4a73367bafd398c89e236ad070",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/041_conductor_nd.md": {
+    "mtime": 1798465910.5707915,
+    "seen": 1798467041.0463486,
+    "ast_hash": "472692c7e74c5e32c3e1b722bb09efb8",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/042_conductor_p1.md": {
+    "mtime": 1798465910.5982616,
+    "seen": 1798467041.046352,
+    "ast_hash": "61090e0dde4ccd12cf6717dcb8cfe15a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/043_conductor_p4.md": {
+    "mtime": 1798465910.6186607,
+    "seen": 1798467041.046355,
+    "ast_hash": "82d8eeecb5f575efa735e3b36d810fbf",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/044_conductor_pf.md": {
+    "mtime": 1798465910.6317496,
+    "seen": 1798467041.0463579,
+    "ast_hash": "5f8e6d8f71c96d80810ff9732322f4d4",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/045_conductor_pl.md": {
+    "mtime": 1798465910.63858,
+    "seen": 1798467041.0463607,
+    "ast_hash": "5e28988878e1be511e223f58bfa545c7",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/046_conductor_pp.md": {
+    "mtime": 1798465910.6451862,
+    "seen": 1798467041.0463636,
+    "ast_hash": "66c3a2f03f884d757c99ea2fc07c0ae6",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/047_conductor_rg.md": {
+    "mtime": 1798465910.6574903,
+    "seen": 1798467041.0463667,
+    "ast_hash": "15438d8e4a15917a8a686138f9328cf7",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/048_conductor_rt.md": {
+    "mtime": 1798465910.671574,
+    "seen": 1798467041.0463698,
+    "ast_hash": "75fdfae7c2c4915a5d7cd398a390f3c5",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/049_conductor_s17.md": {
+    "mtime": 1798465910.6787071,
+    "seen": 1798467041.0463727,
+    "ast_hash": "2866c34ba45650b23c3ed4b227aa7244",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/050_conductor_sl.md": {
+    "mtime": 1798465910.6866393,
+    "seen": 1798467041.0463753,
+    "ast_hash": "0f0599a988af0d91b04b5d1984a3d46f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/051_conductor_ts.md": {
+    "mtime": 1798465910.6957932,
+    "seen": 1798467041.0463781,
+    "ast_hash": "ce0e62ef42fa9e1c189bddd89533ca5c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/052_conductor_v1.md": {
+    "mtime": 1798465910.7053494,
+    "seen": 1798467041.046381,
+    "ast_hash": "f5badcf76c58192b3e9161690825de8a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/053_conductor_wp60.md": {
+    "mtime": 1798465910.7162042,
+    "seen": 1798467041.0463839,
+    "ast_hash": "d61dee60f7af34453e5d08e5a43415ef",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/054_conductor_xs.md": {
+    "mtime": 1798465910.7321138,
+    "seen": 1798467041.046387,
+    "ast_hash": "7e46e6d136461ff7ab6cd67c5301f483",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/055_conductor_y23.md": {
+    "mtime": 1798465910.7454133,
+    "seen": 1798467041.04639,
+    "ast_hash": "13b5c34c32d23d8e04116431f00781cf",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/056_ec_noise_brk.md": {
+    "mtime": 1798465910.7509818,
+    "seen": 1798467041.0463927,
+    "ast_hash": "b41ad57ea4a8d06f14c527e260c5969c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/057_edge_bracket_only.md": {
+    "mtime": 1798465910.765895,
+    "seen": 1798467041.0463955,
+    "ast_hash": "e35df5668a6408d02cf1c1dbfd4f2516",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/058_edge_breakout.md": {
+    "mtime": 1798465910.781427,
+    "seen": 1798467041.046399,
+    "ast_hash": "0d460e5c5abc22d750968402b382449b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/059_edge_gate_only.md": {
+    "mtime": 1798465910.783861,
+    "seen": 1798467041.0464025,
+    "ast_hash": "a282dcad9f83c31c8c2c485b4934b6cf",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/060_edge_gate_trail.md": {
+    "mtime": 1798465910.8148072,
+    "seen": 1798467041.0464056,
+    "ast_hash": "a087237edab711c5e75e591e5e99a297",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/061_fade20.md": {
+    "mtime": 1798465910.819055,
+    "seen": 1798467041.0464087,
+    "ast_hash": "098468c56236367298e5bc68d8324b8c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/062_fade3x.md": {
+    "mtime": 1798465910.835182,
+    "seen": 1798467041.0464118,
+    "ast_hash": "b58822074150dc39f97f7da55a166e98",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/063_fade60.md": {
+    "mtime": 1798465910.848377,
+    "seen": 1798467041.0464146,
+    "ast_hash": "5ebe0c2885be022867bb11ea99694bdd",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/064_fade60x.md": {
+    "mtime": 1798465910.8523266,
+    "seen": 1798467041.0464175,
+    "ast_hash": "65c1e885319ee5642ab30c008e8731ec",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/065_fade_switch.md": {
+    "mtime": 1798465910.9790757,
+    "seen": 1798467041.0464199,
+    "ast_hash": "c7dd3d6561d8d3a620e9f13c4d754759",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/066_fade_switch_r002.md": {
+    "mtime": 1798465911.0487032,
+    "seen": 1798467041.0464227,
+    "ast_hash": "9ded37f414a6d78526a1114ff76bda53",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/067_fr_c20_9y.md": {
+    "mtime": 1798465911.0660853,
+    "seen": 1798467041.0464256,
+    "ast_hash": "95455a095f902ccf66848964db74c21d",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/068_futures_only.md": {
+    "mtime": 1798465911.0995061,
+    "seen": 1798467041.0464284,
+    "ast_hash": "e512ba311e6183730d362df6936b325b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/069_fx_c20_9y.md": {
+    "mtime": 1798465911.1390226,
+    "seen": 1798467041.0464315,
+    "ast_hash": "f4dc0f9dc6706a6c923cbc34f96d0675",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/070_gap3_s0_4.md": {
+    "mtime": 1798465911.1495807,
+    "seen": 1798467041.0464346,
+    "ast_hash": "68f7b2d44e04edc37476c417277b4ac7",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/071_gap3_s0_4_r002.md": {
+    "mtime": 1798465911.1666389,
+    "seen": 1798467041.046437,
+    "ast_hash": "fefb125cda4573d138c5c1093ed1fc3c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/072_gap3_s0_4_r003.md": {
+    "mtime": 1798465911.1666389,
+    "seen": 1798467041.04644,
+    "ast_hash": "f7f4ecd1373b0de28371f01594cfd3dc",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/073_gap5_s0_4.md": {
+    "mtime": 1798465911.1831136,
+    "seen": 1798467041.0464427,
+    "ast_hash": "8980133be2de91e85f9317aa65035197",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/074_itm_vw.md": {
+    "mtime": 1798465911.200139,
+    "seen": 1798467041.0464456,
+    "ast_hash": "27cb7ccf77d1f3265861f81a31a7d304",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/075_lvl_trail.md": {
+    "mtime": 1798465911.2316217,
+    "seen": 1798467041.0464487,
+    "ast_hash": "43499e6c0db54e25d0df33d1be371a86",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/076_lvl_trail_be.md": {
+    "mtime": 1798465911.2496116,
+    "seen": 1798467041.0464516,
+    "ast_hash": "4aefd1ce5c9a411209b7d50cb3a40b4f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/077_lvl_trail_re.md": {
+    "mtime": 1798465911.2828834,
+    "seen": 1798467041.0464544,
+    "ast_hash": "4c094b80621c9757e20e446ece69c8d1",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/078_lvl_trail_rx.md": {
+    "mtime": 1798465911.2996082,
+    "seen": 1798467041.046457,
+    "ast_hash": "f3de01269fba8ffc0ec63ed9ccc200be",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/079_lvl_trail_rx_be.md": {
+    "mtime": 1798465911.3376298,
+    "seen": 1798467041.0464602,
+    "ast_hash": "f37e86dd9c88294fe881e5fc45b7066f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/080_lvl_trail_rx_c10.md": {
+    "mtime": 1798465911.3665652,
+    "seen": 1798467041.046463,
+    "ast_hash": "3aa4480d35cf2da4b359e5f755498a9a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/081_lw_c20_9y.md": {
+    "mtime": 1798465911.383053,
+    "seen": 1798467041.0464656,
+    "ast_hash": "abda2b87e987d5bf90304747a86c6b5a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/082_m1_5_s0_4.md": {
+    "mtime": 1798465911.383053,
+    "seen": 1798467041.0464683,
+    "ast_hash": "60585b34dc306d0e2986f25ff6aa1490",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/083_m1_5_s0_4_r002.md": {
+    "mtime": 1798465911.3993516,
+    "seen": 1798467041.046471,
+    "ast_hash": "8999167385ea76ea533752af88101d09",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/084_m1_5_s0_4_r003.md": {
+    "mtime": 1798465911.3993516,
+    "seen": 1798467041.0464737,
+    "ast_hash": "01b031506ccc2949b1d684e125fe4b6b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/085_m1_5_s0_5.md": {
+    "mtime": 1798465911.3993516,
+    "seen": 1798467041.0464761,
+    "ast_hash": "326e0c69f1727f3a5bbf363aa52d0da0",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/086_m1_5_s0_6.md": {
+    "mtime": 1798465911.4170353,
+    "seen": 1798467041.0464785,
+    "ast_hash": "f4757cbbda43aa3119acccfb5f5e43e3",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/087_m2_0_s0_4.md": {
+    "mtime": 1798465911.4170353,
+    "seen": 1798467041.0464816,
+    "ast_hash": "3bae9253d6294daf7866e67ba5c2c427",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/088_m2_0_s0_5.md": {
+    "mtime": 1798465911.4170353,
+    "seen": 1798467041.0464842,
+    "ast_hash": "64fad931efa26d5fb152709fc4d7b929",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/089_m2_0_s0_5_bookexit.md": {
+    "mtime": 1798465911.4336934,
+    "seen": 1798467041.046487,
+    "ast_hash": "178457304386316797eb4613ceb90350",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/090_m2_0_s0_5_d20.md": {
+    "mtime": 1798465911.4390543,
+    "seen": 1798467041.0464902,
+    "ast_hash": "cee1448a1db7e9d05a0e7f7dbeb54e6b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/091_m2_0_s0_5_ivinterp.md": {
+    "mtime": 1798465911.4436831,
+    "seen": 1798467041.0464933,
+    "ast_hash": "2c55ee29b71cd2e81621e62c815d1e74",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/092_m2_0_s0_5_novol.md": {
+    "mtime": 1798465911.450648,
+    "seen": 1798467041.046496,
+    "ast_hash": "9befa4d45351523d5216f97e16d1d6da",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/093_m2_0_s0_5_trend.md": {
+    "mtime": 1798465911.4547267,
+    "seen": 1798467041.0464983,
+    "ast_hash": "5cc7f8cd0517ec8c09cdcb8901323b14",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/094_m2_0_s0_5_tvfast.md": {
+    "mtime": 1798465911.4587855,
+    "seen": 1798467041.046501,
+    "ast_hash": "2bf3344d003a160bc65e8e8a863da190",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/095_m2_0_s0_6.md": {
+    "mtime": 1798465911.462855,
+    "seen": 1798467041.0465038,
+    "ast_hash": "edc48fc1c8fe7ad4b6fad70817785373",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/096_m2_5_s0_4.md": {
+    "mtime": 1798465911.4650111,
+    "seen": 1798467041.0465064,
+    "ast_hash": "a5b4b480af03968a00b3c96efeae5f0a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/097_m2_5_s0_5.md": {
+    "mtime": 1798465911.4650111,
+    "seen": 1798467041.0465088,
+    "ast_hash": "284581671e2389eebf6e64b3fd488d07",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/098_m2_5_s0_6.md": {
+    "mtime": 1798465911.4650111,
+    "seen": 1798467041.0465117,
+    "ast_hash": "3884d597158b12e9f6d819488abf2f81",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/099_mem_brk.md": {
+    "mtime": 1798465911.4650111,
+    "seen": 1798467041.0465143,
+    "ast_hash": "8e142b1b5b37a95446a68e6c21d27c9b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/100_n01_absorb.md": {
+    "mtime": 1798465911.4825134,
+    "seen": 1798467041.0465167,
+    "ast_hash": "e74a4f9efd22ac6d66af524cba10989f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/101_n01_ctl_flow.md": {
+    "mtime": 1798465911.4984977,
+    "seen": 1798467041.0465226,
+    "ast_hash": "169eceb20971efd48e1c96833582bf89",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/102_n01_ctl_price.md": {
+    "mtime": 1798465911.5488918,
+    "seen": 1798467041.0465262,
+    "ast_hash": "b5aa12382001995c1139fc025c41cf09",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/103_n01_ctl_price_ind.md": {
+    "mtime": 1798465911.5987782,
+    "seen": 1798467041.0465293,
+    "ast_hash": "5a611fd75ef786b0483b73d623e1091e",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/104_n01_release.md": {
+    "mtime": 1798465911.5987782,
+    "seen": 1798467041.046532,
+    "ast_hash": "0d9c0db4728bc65784146f9c43f723a1",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/105_n02_ctl_mr.md": {
+    "mtime": 1798465911.648408,
+    "seen": 1798467041.046535,
+    "ast_hash": "c1576a68ca5820ec3783374ed7995f12",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/106_n02_relax.md": {
+    "mtime": 1798465911.6651824,
+    "seen": 1798467041.0465374,
+    "ast_hash": "11a9aed92784b1b0ea3e19d2a03d7579",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/107_n06_ctl_breadth.md": {
+    "mtime": 1798465911.6987193,
+    "seen": 1798467041.0465405,
+    "ast_hash": "7d2c97e4958f75f869cb59b6c0c5ee22",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/108_n06_lead.md": {
+    "mtime": 1798465911.7152553,
+    "seen": 1798467041.0465436,
+    "ast_hash": "44656722ba5a45fa1a730ada0d12929c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/109_noise_brk.md": {
+    "mtime": 1798465911.7152553,
+    "seen": 1798467041.0465465,
+    "ast_hash": "36d06173e73c251b3676c5ef5a03496a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/110_orbfade.md": {
+    "mtime": 1798465911.7152553,
+    "seen": 1798467041.0465496,
+    "ast_hash": "b5710d056732a1effd1a74d16b9997c0",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/111_p02_clock.md": {
+    "mtime": 1798465911.732169,
+    "seen": 1798467041.0465524,
+    "ast_hash": "379c273a14d6a5dcf0a78cec40cb4efb",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/112_p02_ctl_mom.md": {
+    "mtime": 1798465911.7642145,
+    "seen": 1798467041.0465548,
+    "ast_hash": "3ade72fc880bb5cd413f7b9ebc24754f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/113_p02_top1.md": {
+    "mtime": 1798465911.765244,
+    "seen": 1798467041.0465577,
+    "ast_hash": "4d68f595eaaec17d7c92467a9c7891aa",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/114_p05_adaptive.md": {
+    "mtime": 1798465911.7986002,
+    "seen": 1798467041.046561,
+    "ast_hash": "251b18807af9f250aafbb4f5ff74f5c6",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/115_pgb_c20_9y.md": {
+    "mtime": 1798465911.7986002,
+    "seen": 1798467041.046564,
+    "ast_hash": "7b13d2739a8ecc9af34e18dc17577ca6",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/116_pm_c20_9y.md": {
+    "mtime": 1798465911.7986002,
+    "seen": 1798467041.046567,
+    "ast_hash": "442213c891488e175f131501205fe3c7",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/117_premium_momentum.md": {
+    "mtime": 1798465911.8154433,
+    "seen": 1798467041.04657,
+    "ast_hash": "049fdb17641d9080546fc504dfa3b072",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/118_random_entry.md": {
+    "mtime": 1798465911.8154433,
+    "seen": 1798467041.0465734,
+    "ast_hash": "a542cf898bdcfcfd47aae0ec00a58ad3",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/119_rev_fbreak.md": {
+    "mtime": 1798465911.8154433,
+    "seen": 1798467041.046576,
+    "ast_hash": "c51f5c9b778f0f72ec0409f3e3674ae2",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/120_rx_c20_9y.md": {
+    "mtime": 1798465911.8320174,
+    "seen": 1798467041.0465786,
+    "ast_hash": "8d99310ab11213ce5b7d90bb1dee7fb7",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/121_s01_ctl_cash.md": {
+    "mtime": 1798465911.8487234,
+    "seen": 1798467041.0465817,
+    "ast_hash": "940e2929de9252ef85093e92f7924f88",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/122_s01_ctl_sfut.md": {
+    "mtime": 1798465911.8669438,
+    "seen": 1798467041.0465844,
+    "ast_hash": "81e16b2fcf68d887f3a639c5da5c940a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/123_s01_transmit.md": {
+    "mtime": 1798465911.90004,
+    "seen": 1798467041.046587,
+    "ast_hash": "c0d84f8bb095433227d3503c808740a9",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/124_s03_recruit.md": {
+    "mtime": 1798465911.9996908,
+    "seen": 1798467041.0465896,
+    "ast_hash": "6de5319ab2c3a855d570af8e1a658798",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/125_spot_dc12_t12.md": {
+    "mtime": 1798465912.0155375,
+    "seen": 1798467041.0465932,
+    "ast_hash": "18013fcd5d83a1cd0accb7205895212a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/126_spot_dc12_t12_1130.md": {
+    "mtime": 1798465912.0320082,
+    "seen": 1798467041.046596,
+    "ast_hash": "f6bbc4b742b5360f3ed92bfd98a8bf8d",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/127_spot_dc12_t12_first.md": {
+    "mtime": 1798465912.050212,
+    "seen": 1798467041.0465984,
+    "ast_hash": "eddaba0e35a7f8a384237bd86e4c0fa9",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/128_spot_dc12_t12_first_r003.md": {
+    "mtime": 1798465912.0827272,
+    "seen": 1798467041.0466015,
+    "ast_hash": "55ea256697c250ecb1ab5ffac9f582c4",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/129_spot_dc12_t12_nolock.md": {
+    "mtime": 1798465912.0994825,
+    "seen": 1798467041.0466044,
+    "ast_hash": "3923c53f6a178f13a14fa0f0162d7052",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/130_spot_dc12_t12_r002.md": {
+    "mtime": 1798465912.0994825,
+    "seen": 1798467041.0466065,
+    "ast_hash": "6f8877ac16d03e089951f45bbfcdc105",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/131_spot_dual.md": {
+    "mtime": 1798465912.1159847,
+    "seen": 1798467041.0466096,
+    "ast_hash": "2a7a72367c2b9ca1f1dce2c1a33e1c6b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/132_spot_dual_lvl.md": {
+    "mtime": 1798465912.121547,
+    "seen": 1798467041.0466125,
+    "ast_hash": "733d92b9b88dae9b7a3a6c2f21e08aed",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/133_spot_dual_rg.md": {
+    "mtime": 1798465912.127071,
+    "seen": 1798467041.0466151,
+    "ast_hash": "0e741329529ec2d8ee788eaffb2cba45",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/134_spot_ft_prem10.md": {
+    "mtime": 1798465912.1477737,
+    "seen": 1798467041.0466175,
+    "ast_hash": "b72c44b7c58167d7653c18c01d51acb4",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/135_spot_orb45.md": {
+    "mtime": 1798465912.1477737,
+    "seen": 1798467041.0466201,
+    "ast_hash": "764279f6a601558765af43c5c43bc6c8",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/136_spot_orb45_r002.md": {
+    "mtime": 1798465912.1477737,
+    "seen": 1798467041.0466228,
+    "ast_hash": "82f513e8f0a3c57446b5782c7b364330",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/137_spot_orb45_r003.md": {
+    "mtime": 1798465912.1477737,
+    "seen": 1798467041.0466256,
+    "ast_hash": "8329f1b16a9d52780cbe5e3f91de1c4e",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/138_spot_orb45_r005.md": {
+    "mtime": 1798465912.1477737,
+    "seen": 1798467041.046628,
+    "ast_hash": "4ec8df9d16cfd10b9ff2d09160c5d6b3",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/139_spot_pb45.md": {
+    "mtime": 1798465912.1477737,
+    "seen": 1798467041.046631,
+    "ast_hash": "b919b842f09879fcd363e2904bb63b99",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/140_spot_pb45_r002.md": {
+    "mtime": 1798465912.1637838,
+    "seen": 1798467041.0466342,
+    "ast_hash": "b8c34440062d5a74541534dd41932b4c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/141_sq_expand.md": {
+    "mtime": 1798465912.1637838,
+    "seen": 1798467041.0466373,
+    "ast_hash": "3dfb63eda69b03ac556bbf189e9d690f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/142_st15_c20_9y.md": {
+    "mtime": 1798465912.1637838,
+    "seen": 1798467041.0466402,
+    "ast_hash": "e44ddd24810227e07201f3613cd71fab",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/143_straddle_spike.md": {
+    "mtime": 1798465912.1637838,
+    "seen": 1798467041.0466433,
+    "ast_hash": "2b3c58ff258a0a0f79c060e761959b12",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/144_summit_turn.md": {
+    "mtime": 1798465912.1637838,
+    "seen": 1798467041.046646,
+    "ast_hash": "b77e84bbc61f0c7b5e247922bf29fdbe",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/145_t28_all.md": {
+    "mtime": 1798465912.1813078,
+    "seen": 1798467041.046649,
+    "ast_hash": "fe841694ce2f68099fe672f6bc36dc9e",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/146_t28_bidpile.md": {
+    "mtime": 1798465912.1813078,
+    "seen": 1798467041.0466518,
+    "ast_hash": "1582f38d8e9ab255999393f38c6ad530",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/147_t28_cheap.md": {
+    "mtime": 1798465912.1962826,
+    "seen": 1798467041.0466545,
+    "ast_hash": "53b3dc283dac6cd56d138eaab285be2a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/148_t28_cheapk.md": {
+    "mtime": 1798465912.1962826,
+    "seen": 1798467041.0466573,
+    "ast_hash": "ba1a817310162a327626979b3b0834a6",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/149_t28_core.md": {
+    "mtime": 1798465912.1962826,
+    "seen": 1798467041.0466602,
+    "ast_hash": "e63a5cf31471c600f876ebc738a66544",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/150_t28_core_fill.md": {
+    "mtime": 1798465912.2113998,
+    "seen": 1798467041.0466628,
+    "ast_hash": "6be9164dd8091c2445c06364f6087a83",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/151_t28_d46.md": {
+    "mtime": 1798465912.2113998,
+    "seen": 1798467041.0466657,
+    "ast_hash": "9f68472701d1c986349c158a1f4a4807",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/152_t28_d46_fill.md": {
+    "mtime": 1798465912.2271624,
+    "seen": 1798467041.0466685,
+    "ast_hash": "f4e62e972bdc4cb37db4627a716a6faa",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/153_t28_dur20.md": {
+    "mtime": 1798465912.2429216,
+    "seen": 1798467041.0466714,
+    "ast_hash": "2d4c243dbc9cb7744241236981b550f3",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/154_t28_fill.md": {
+    "mtime": 1798465912.2450256,
+    "seen": 1798467041.046674,
+    "ast_hash": "892ab9f50c2ab0c4dd1b44153a95c901",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/155_t28_fwd.md": {
+    "mtime": 1798465912.2595012,
+    "seen": 1798467041.0466764,
+    "ast_hash": "241c7e101c4cc0385dcb922b90cd8753",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/156_t28_gap.md": {
+    "mtime": 1798465912.2595012,
+    "seen": 1798467041.0466795,
+    "ast_hash": "8c8d556f00fefb0e01d579bf5048acb8",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/157_t28_gap_ts.md": {
+    "mtime": 1798465912.2595012,
+    "seen": 1798467041.0466826,
+    "ast_hash": "e4058d8d23ab8ea79666747ea73b9c88",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/158_t28_ivfall.md": {
+    "mtime": 1798465912.2746227,
+    "seen": 1798467041.0466855,
+    "ast_hash": "1372d20f81d46eada77bb6d2e34d6d6d",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/159_t28_mh15.md": {
+    "mtime": 1798465912.2746227,
+    "seen": 1798467041.0466883,
+    "ast_hash": "5c10d62c6e3d835373fbb34fcac49ba7",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/160_t28_nohigh.md": {
+    "mtime": 1798465912.2746227,
+    "seen": 1798467041.0466907,
+    "ast_hash": "08e85fa701f7095ae93e31a522feb773",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/161_t28_req.md": {
+    "mtime": 1798465912.290382,
+    "seen": 1798467041.0466936,
+    "ast_hash": "d67b56a94c26e2214288c3d26ba32ac9",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/162_t28_st20.md": {
+    "mtime": 1798465912.295031,
+    "seen": 1798467041.0466962,
+    "ast_hash": "fce4097d37081d9691ee490e3eee7b9b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/163_t28_ts.md": {
+    "mtime": 1798465912.295031,
+    "seen": 1798467041.0466995,
+    "ast_hash": "0156e91b8f3e9aa5c2ecedcd67b05b4c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/164_t28_tt8.md": {
+    "mtime": 1798465912.3061588,
+    "seen": 1798467041.0467026,
+    "ast_hash": "81bc001b902b837e8c5fe106c57735e4",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/165_thr_hw.md": {
+    "mtime": 1798465912.3061588,
+    "seen": 1798467041.0467052,
+    "ast_hash": "be75b4ddbd389d1d0e29e81ed1ebd094",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/166_thr_sis.md": {
+    "mtime": 1798465912.3061588,
+    "seen": 1798467041.0467076,
+    "ast_hash": "76b20d57b3f59c4a623fdab0265e1ccd",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/167_tp_c20_9y.md": {
+    "mtime": 1798465912.3219354,
+    "seen": 1798467041.0467105,
+    "ast_hash": "92710d87fd2ee33bec65ee9b18bea6fe",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/168_trial_entry.md": {
+    "mtime": 1798465912.3219354,
+    "seen": 1798467041.0467134,
+    "ast_hash": "4d5287713982861698fb051facf8a753",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/169_trial_plan_pressure.md": {
+    "mtime": 1798465912.3219354,
+    "seen": 1798467041.046716,
+    "ast_hash": "ae18a76eb995d3b0b8bd5f1df9e61440",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/170_trial_summit.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467188,
+    "ast_hash": "c48286cb218e4f3d003aba4ea147d1ec",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/171_ts_c20_9y.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467215,
+    "ast_hash": "dbe60b70dc96008148fd2bc8b64b9bce",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/172_s24_conductor_alt.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.046725,
+    "ast_hash": "ad837c5ccfed392cb91857ab8c89faeb",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/173_s24_conductor_f2.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467284,
+    "ast_hash": "4cfe8302086ed943bb5040b2149a87fe",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/174_s24_conductor_f6.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467315,
+    "ast_hash": "c07de9253f90fd97e18d1d1feb32b481",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/175_s24_conductor_f8.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.046734,
+    "ast_hash": "589cac0fddf76e42d2ea421041545f91",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/176_s24_conductor_fd.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.046737,
+    "ast_hash": "40a7cb65a0e522c7e67305a461769d1d",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/177_s24_conductor_fo.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467398,
+    "ast_hash": "5714ce830fa979ea902c4601082ab27f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/178_s24_conductor_four.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467424,
+    "ast_hash": "fe95dba60f4be94ba73c9670d7200f5f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/179_s24_conductor_g3.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467455,
+    "ast_hash": "ea04bd372e484ae6c7b5603a09f8cc4e",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/180_s24_conductor_m.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467484,
+    "ast_hash": "74fed05dd18080c4555f0d1add11f46c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/181_s24_conductor_p4.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.046751,
+    "ast_hash": "48d2c8314e4f04c0fa5d7994b60f581b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/182_s24_conductor_rg.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.046754,
+    "ast_hash": "6dbfc573e778eee24d72a251bd78b295",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/183_s24_conductor_rt.md": {
+    "mtime": 1798465912.3377001,
+    "seen": 1798467041.0467565,
+    "ast_hash": "fb6751ab089a35690598d98b23bafad0",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/184_s24_conductor_sl.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467591,
+    "ast_hash": "bd1e5c07610d8e39207cec9eb53f29cb",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/185_s24_conductor_ts.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467615,
+    "ast_hash": "8a17c88620c7a0bc2a21a543dbdb3b72",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/186_s24_conductor_wp60.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467644,
+    "ast_hash": "8ee224199e842e510f4f49b6b8c3778a",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/187_s24_conductor_xs.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467668,
+    "ast_hash": "f4d98a151959e5252a2beb8158864947",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/188_s24_fade60.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467694,
+    "ast_hash": "74dae6c97e5358474c58079d259c4d95",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/189_s24_n01_absorb.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467725,
+    "ast_hash": "807c29f2d33abc25b062a7abf353560f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/190_s24_n01_ctl_flow.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467753,
+    "ast_hash": "9f0632e5b64a62605bc7ad098c2323ba",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/191_s24_n06_ctl_breadth.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467782,
+    "ast_hash": "924ee4aab7d53ba26c49a53160ed9754",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/192_s24_p02_clock.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467803,
+    "ast_hash": "7d383d0dd71f61adcac700ad4e244953",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/193_s24_p05_adaptive.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467834,
+    "ast_hash": "884c44e0831ea44ea6b1c05e3c036e0b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/194_s24_spot_dc12_t12_1130.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467868,
+    "ast_hash": "189c52ea2c82fbcbbb9ae784488d0c1e",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/195_s24_spot_dc12_t12_first.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.04679,
+    "ast_hash": "b4cb46c421f2bf180ac5483f5b63ef8f",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/196_sr_extremes_paper_book.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467927,
+    "ast_hash": "08d6e2f21de4ca3c4e20d5c047839653",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/197_retired_spot_dc12_t12_first_r002.md": {
+    "mtime": 1798465912.3534706,
+    "seen": 1798467041.0467956,
+    "ast_hash": "5039d370ab82b956fcd1c466538bfc3c",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/198_execution_fees_and_peak_to_loss.md": {
+    "mtime": 1798465912.8275578,
+    "seen": 1798467041.0467987,
+    "ast_hash": "fcae2c1282d474d226a5f43e9c22805b",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/199_statistical_governance_and_controls.md": {
+    "mtime": 1798465912.8298218,
+    "seen": 1798467041.0468016,
+    "ast_hash": "f9b20cdcd84ffe1b206c7fd1beebc020",
+    "semantic_hash": ""
+  },
+  "research/agents200/dossiers/200_architecture_latency_and_evolution.md": {
+    "mtime": 1798465912.8309357,
+    "seen": 1798467041.0468044,
+    "ast_hash": "745487cddd0778bcb30c6ebfc9fe5d8c",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/001_raw.md": {
+    "mtime": 1798466144.7014742,
+    "seen": 1798467041.0468078,
+    "ast_hash": "e8efadcd144da621d27c85d68a1cf3d5",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/002_adv_expand.md": {
+    "mtime": 1798466127.4107985,
+    "seen": 1798467041.0468106,
+    "ast_hash": "4e7befdd6b8715dda9e0269a8cfe581a",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/003_apex_edge.md": {
+    "mtime": 1798466022.6739311,
+    "seen": 1798467041.0468135,
+    "ast_hash": "ef8478e29d7b475f566847be13d920f5",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/004_c20_8x.md": {
+    "mtime": 1798466153.8983378,
+    "seen": 1798467041.046816,
+    "ast_hash": "89042d069f2ff50f55babbb52e57425b",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/005_c20_9e.md": {
+    "mtime": 1798466119.9710364,
+    "seen": 1798467041.046819,
+    "ast_hash": "78abe987dc1f9701b5ad29545778ded2",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/006_c20_9h.md": {
+    "mtime": 1798466133.6077695,
+    "seen": 1798467041.0468218,
+    "ast_hash": "3997ce5ac1845f9a67e79a3d600b4925",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/007_c20_9s.md": {
+    "mtime": 1798466142.8198404,
+    "seen": 1798467041.0468247,
+    "ast_hash": "2083147a17e7a1d12b8eeb60469b3a8d",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/008_c20_9t.md": {
+    "mtime": 1798466129.4291856,
+    "seen": 1798467041.0468273,
+    "ast_hash": "5fc4215f89b1b022800693bb576a0c36",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/009_c20_9v.md": {
+    "mtime": 1798466114.0964878,
+    "seen": 1798467041.04683,
+    "ast_hash": "dbefe24568c34a044539490fe01640ff",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/010_c20_9x.md": {
+    "mtime": 1798466137.7965121,
+    "seen": 1798467041.0468323,
+    "ast_hash": "e519f17fff9ccb331264e140d0fec470",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/011_c20_9x_r002.md": {
+    "mtime": 1798466126.1057115,
+    "seen": 1798467041.0468354,
+    "ast_hash": "621096c8c886ecdd95ea3c965c70280e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/012_c20_9x_r004.md": {
+    "mtime": 1798466119.4519825,
+    "seen": 1798467041.0468383,
+    "ast_hash": "64c0332fb8534ca489de8f749ea8dcf8",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/013_c20_9y.md": {
+    "mtime": 1798466115.538223,
+    "seen": 1798467041.0468414,
+    "ast_hash": "6f1033db22bd3560d9c28794898c424d",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/014_ch_break.md": {
+    "mtime": 1798466246.1505222,
+    "seen": 1798467041.0468442,
+    "ast_hash": "1efda966070050df5a165a2900c05dfe",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/015_conductor.md": {
+    "mtime": 1798466004.0670626,
+    "seen": 1798467041.0468476,
+    "ast_hash": "5f09748a1126d0622aa9fc07036b16f8",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/016_conductor_alpha.md": {
+    "mtime": 1798466248.6884933,
+    "seen": 1798467041.04685,
+    "ast_hash": "49a4e73852883c52eecfc2c29b7c293e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/017_conductor_alt.md": {
+    "mtime": 1798466255.684793,
+    "seen": 1798467041.046853,
+    "ast_hash": "1808a380fb03200ef9089fd3215d3a21",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/018_conductor_av.md": {
+    "mtime": 1798466262.205706,
+    "seen": 1798467041.0468557,
+    "ast_hash": "267f37e11a0e334808ef7ea0656ee9b8",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/019_conductor_c9s.md": {
+    "mtime": 1798466313.4215143,
+    "seen": 1798467041.0468585,
+    "ast_hash": "a01b3c5d81b34b32f626473f67b0f8f7",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/020_conductor_candidate.md": {
+    "mtime": 1798466278.6595597,
+    "seen": 1798467041.0468616,
+    "ast_hash": "b4ce482223eebcbecd376ac375a1cbe2",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/021_conductor_cxe.md": {
+    "mtime": 1798466265.6570604,
+    "seen": 1798467041.0468643,
+    "ast_hash": "24169806ecef97114075cbc4c845123e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/022_conductor_cy.md": {
+    "mtime": 1798466272.7099802,
+    "seen": 1798467041.0468671,
+    "ast_hash": "231f1bab0a384671a315a79e824cae53",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/023_conductor_d1.md": {
+    "mtime": 1798466269.7715666,
+    "seen": 1798467041.04687,
+    "ast_hash": "dcf81b5f01c9e7d9b71572a8d5f009f9",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/024_conductor_f1.md": {
+    "mtime": 1798466263.325497,
+    "seen": 1798467041.0468726,
+    "ast_hash": "392d356b2739d957bb48f7edc87e4c80",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/025_conductor_f2.md": {
+    "mtime": 1798466295.118274,
+    "seen": 1798467041.0468755,
+    "ast_hash": "620e3213c53f6cd658a0599ff8a01b85",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/026_conductor_f3.md": {
+    "mtime": 1798466286.8717873,
+    "seen": 1798467041.0468788,
+    "ast_hash": "d93b593bec14bd623b78029088d2fc1d",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/027_conductor_f4.md": {
+    "mtime": 1798466426.708286,
+    "seen": 1798467041.0468817,
+    "ast_hash": "80b501d56d945e517170d2f084685fea",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/028_conductor_f5.md": {
+    "mtime": 1798466418.5242777,
+    "seen": 1798467041.0468845,
+    "ast_hash": "37ab0f5cae0c998596953bbc3ff8178e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/029_conductor_f6.md": {
+    "mtime": 1798466410.3263264,
+    "seen": 1798467041.0468876,
+    "ast_hash": "daebcf9a7956b1bf11dbb8fb4762ec78",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/030_conductor_f7.md": {
+    "mtime": 1798466416.3024836,
+    "seen": 1798467041.046891,
+    "ast_hash": "86b3de3150b50c6d02483819f59c0d53",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/031_conductor_f8.md": {
+    "mtime": 1798466395.169461,
+    "seen": 1798467041.0468938,
+    "ast_hash": "e2d0ddb8d880afbd9fce5f9e4b6ec7dc",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/032_conductor_fd.md": {
+    "mtime": 1798466425.693864,
+    "seen": 1798467041.0468967,
+    "ast_hash": "ffdd3a7fc3af8acc41eea0093ebc20a3",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/033_conductor_fl.md": {
+    "mtime": 1798466415.380741,
+    "seen": 1798467041.0468993,
+    "ast_hash": "cef43002bb06107b73aaff4a834e6e77",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/034_conductor_fo.md": {
+    "mtime": 1798466402.116855,
+    "seen": 1798467041.0469022,
+    "ast_hash": "ac74a9b07c26a618451f39caf144f528",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/035_conductor_four.md": {
+    "mtime": 1798466404.9187658,
+    "seen": 1798467041.046905,
+    "ast_hash": "6ad536aa5b11f6c56fd7e7796e711d08",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/036_conductor_g1.md": {
+    "mtime": 1798466409.1146429,
+    "seen": 1798467041.046908,
+    "ast_hash": "8d557e3fd2b3356efe3971bceedb7bbb",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/037_conductor_g2.md": {
+    "mtime": 1798466408.5167866,
+    "seen": 1798467041.0469105,
+    "ast_hash": "702fc80803d5120f7ac83d8a2915c3b4",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/038_conductor_g3.md": {
+    "mtime": 1798466419.6664758,
+    "seen": 1798467041.046913,
+    "ast_hash": "c4f03d0a0c13278abca4104afbc8b653",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/042_conductor_p1.md": {
+    "mtime": 1798466515.6373692,
+    "seen": 1798467041.0469158,
+    "ast_hash": "ff39188e5a3e2938c8fc73ecd4f13925",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/043_conductor_p4.md": {
+    "mtime": 1798466528.398357,
+    "seen": 1798467041.0469184,
+    "ast_hash": "fef81969d18293c45bf87ef0e1124dac",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/049_conductor_s17.md": {
+    "mtime": 1798466511.7087097,
+    "seen": 1798467041.0469213,
+    "ast_hash": "8da524733d661b4531e8d435fd2d82c1",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/039_conductor_g4.md": {
+    "mtime": 1798466535.2473319,
+    "seen": 1798467552.2824981,
+    "ast_hash": "52fc330e58c5d8d1ab79721e8cd0060c",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/040_conductor_m.md": {
+    "mtime": 1798466531.3574996,
+    "seen": 1798467552.2825022,
+    "ast_hash": "4f644e0d107a1a0d23fa37d4581c1118",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/041_conductor_nd.md": {
+    "mtime": 1798466535.5289218,
+    "seen": 1798467552.282505,
+    "ast_hash": "dbe714336bbe62ca83023990a8ef9fc4",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/044_conductor_pf.md": {
+    "mtime": 1798466542.3463566,
+    "seen": 1798467552.282514,
+    "ast_hash": "67fd750f80853bc022f5f7cb1bfc49ec",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/045_conductor_pl.md": {
+    "mtime": 1798466543.2432802,
+    "seen": 1798467552.282517,
+    "ast_hash": "22795c05e68cf584f555e6cb753bd48b",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/046_conductor_pp.md": {
+    "mtime": 1798466554.1148784,
+    "seen": 1798467552.2825198,
+    "ast_hash": "1674d6d74a3b74db53234be97ba130ff",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/047_conductor_rg.md": {
+    "mtime": 1798466548.067393,
+    "seen": 1798467552.2825224,
+    "ast_hash": "0ef6c8b0858f1c99b543598af298d042",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/048_conductor_rt.md": {
+    "mtime": 1798466538.1815195,
+    "seen": 1798467552.2825248,
+    "ast_hash": "765424875002ddd6f149cf4cc40c058e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/050_conductor_sl.md": {
+    "mtime": 1798466537.4409163,
+    "seen": 1798467552.2825315,
+    "ast_hash": "2ecb30d9ecd2822f4fb578abdcc5b8dc",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/051_conductor_ts.md": {
+    "mtime": 1798466655.5760465,
+    "seen": 1798467552.2825344,
+    "ast_hash": "13c052a70fc594350a00147f130f0fcd",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/052_conductor_v1.md": {
+    "mtime": 1798466657.0870821,
+    "seen": 1798467552.282537,
+    "ast_hash": "e20d6b6ef5cc650aeaeb247c820b354e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/053_conductor_wp60.md": {
+    "mtime": 1798466644.1763172,
+    "seen": 1798467552.2825394,
+    "ast_hash": "3444a82847f0778cee08887daf979fb6",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/054_conductor_xs.md": {
+    "mtime": 1798466654.1265626,
+    "seen": 1798467552.2825418,
+    "ast_hash": "1e4b38f55d53d76f50537e76a82c230e",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/055_conductor_y23.md": {
+    "mtime": 1798466646.82102,
+    "seen": 1798467552.2825441,
+    "ast_hash": "36cf76f66735ca38579c7cede3e43d1f",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/056_ec_noise_brk.md": {
+    "mtime": 1798466628.52579,
+    "seen": 1798467552.2825468,
+    "ast_hash": "5df19feee1e7e78f5c6175f84428c252",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/057_edge_bracket_only.md": {
+    "mtime": 1798466661.8965838,
+    "seen": 1798467552.282549,
+    "ast_hash": "d46d4fc03f9ef77d66f3b16e347656fa",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/058_edge_breakout.md": {
+    "mtime": 1798466644.7606883,
+    "seen": 1798467552.2825515,
+    "ast_hash": "f00949ccbfafa7b4ad76d17fefebd826",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/059_edge_gate_only.md": {
+    "mtime": 1798466651.2487488,
+    "seen": 1798467552.2825544,
+    "ast_hash": "789ff34ab33035b409c8ee481a0cc679",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/060_edge_gate_trail.md": {
+    "mtime": 1798466663.0896566,
+    "seen": 1798467552.282557,
+    "ast_hash": "423b73bc01c3929806639e538aeb4b7b",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/061_fade20.md": {
+    "mtime": 1798466643.243459,
+    "seen": 1798467552.2825592,
+    "ast_hash": "9adc20f9fb437d6b4e58363298f79699",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/062_fade3x.md": {
+    "mtime": 1798466665.559163,
+    "seen": 1798467552.2825623,
+    "ast_hash": "68dc0b2a12fdd2604b36e93aa1cd7e3d",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/063_fade60.md": {
+    "mtime": 1798466746.0877414,
+    "seen": 1798467552.2825646,
+    "ast_hash": "62c2289665d0d1c3e38ed092171c584f",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/064_fade60x.md": {
+    "mtime": 1798466737.5697777,
+    "seen": 1798467552.282567,
+    "ast_hash": "d4ac1dd0af3d88d5353e874382107a50",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/065_fade_switch.md": {
+    "mtime": 1798466740.7147775,
+    "seen": 1798467552.2825694,
+    "ast_hash": "7efd7747fd374efb26f644e4815d7d33",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/066_fade_switch_r002.md": {
+    "mtime": 1798466750.0761764,
+    "seen": 1798467552.282572,
+    "ast_hash": "efb66daa555285d6914172b7d3b40c32",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/067_fr_c20_9y.md": {
+    "mtime": 1798466770.43757,
+    "seen": 1798467552.2825751,
+    "ast_hash": "8311ec9aebe22c5732f5266c29f6ab38",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/068_futures_only.md": {
+    "mtime": 1798466795.8747418,
+    "seen": 1798467552.2825775,
+    "ast_hash": "da534558192ca0ba3fb2ae4bee36223d",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/069_fx_c20_9y.md": {
+    "mtime": 1798466783.5374768,
+    "seen": 1798467552.2825801,
+    "ast_hash": "684b9bfcac0c9cdf4629d28fd78a4014",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/070_gap3_s0_4.md": {
+    "mtime": 1798466756.1546538,
+    "seen": 1798467552.2825828,
+    "ast_hash": "70067ecf9d530fe3fbc158622f45eb86",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/071_gap3_s0_4_r002.md": {
+    "mtime": 1798466762.2213883,
+    "seen": 1798467552.2825851,
+    "ast_hash": "54339a36d65013cf1efaf238b1678b40",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/072_gap3_s0_4_r003.md": {
+    "mtime": 1798466752.4514773,
+    "seen": 1798467552.2825878,
+    "ast_hash": "d56badd3c593cb23eacb30c3eae4e649",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/073_gap5_s0_4.md": {
+    "mtime": 1798466749.7206616,
+    "seen": 1798467552.2825902,
+    "ast_hash": "ccd914dae5bd40c1bf162631e08731fb",
+    "semantic_hash": ""
+  },
+  "research/agents200/reports/074_itm_vw.md": {
+    "mtime": 1798466761.3428063,
+    "seen": 1798467552.2825925,
+    "ast_hash": "a07c0179767fd03751108ce3ab23ece4",
     "semantic_hash": ""
   }
 }

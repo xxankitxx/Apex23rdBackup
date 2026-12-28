@@ -32,6 +32,7 @@ import sys
 import zlib
 
 from apex import book_names, fsutil
+from apex.conductor import rounds
 
 START_CAPITAL = 100000.0            # mirrors config.START_CAPITAL (fresh every trading day)
 TRUE_FILL_FROM = "2026-12-23"       # accounts book order-book prices less charges from this day
@@ -639,6 +640,7 @@ def build(day=None, data_dir=None, cache=None):
         "day": day, "verdict": verdict, "true_fill": day >= TRUE_FILL_FROM,
         "basis": "order-book prices less charges" if day >= TRUE_FILL_FROM else "rule prices, no charges",
         "today": today, "record": record, "refusals": refusals,
+        "round": (lambda r: rounds.standing(r, slim, day, rounds.stamps(data_dir, r)) if r else None)(rounds.shown(day)),
         "book_record_available": bool(book_days),
         "bad_lines": {"today": bad_today, "earlier_days": bad_earlier},
         "notes": {"start_capital": START_CAPITAL, "true_fill_from": TRUE_FILL_FROM, "record_from": RECORD_FROM,
@@ -704,6 +706,49 @@ def _cost_table(card):
     return L + ["", "Minus = it cost the account money; plus = the account got a better price than the rule's.", ""]
 
 
+def _round_lines(r):
+    """The improvement loop (apex/conductor/rounds.py): the frozen live account against its challengers, counted only."""
+    if not r:
+        return []
+    name = lambda a: book_names.name(a) if a != LIVE else "Live account"
+    L = [f'## The round: {r["name"]}, session {r["done"]} of {r["sessions"]} (from {r["from"]})', ""]
+    if not r["done"]:
+        return L + ["Not begun yet. The live account stays as it is for the whole round; the challengers below are only counted.",
+                    "", "Challengers: " + "; ".join(name(x["account"]) for x in r["rows"]) + ".", ""]
+    L += [f'Live account over the round: {rupees(r["live_net_rs"])} after charges, {r["live_trades"]} trades, '
+          f'{r["live_losing_days"]} losing day{"s" if r["live_losing_days"] != 1 else ""}, '
+          f'{r["live_runners"]} trade{"s" if r["live_runners"] != 1 else ""} of +{rounds.RUNNER_PCT:.0f} % or more. '
+          "It is not changed during a round.", ""]
+    if r.get("rules_changed"):
+        L += ["**The settings of the round's accounts changed on " + ", ".join(r["rules_changed"]) +
+              ".** The days before and after are not one test; say so when the round is read.", ""]
+    L += ["| Challenger | Days | Better than live | Worse | Same | Losing days | Trades | Trades of +20 % or more | Ahead of live | Ahead without its best day | Tests passed |",
+          "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for x in r["rows"]:
+        gone = f' ({x["missing_days"]} day{"s" if x["missing_days"] != 1 else ""} without a journal)' if x["missing_days"] else ""
+        L.append(f'| {name(x["account"])}{gone} | {x["days"]} | {x["better"]} | {x["worse"]} | {x["same"]} | {x["losing_days"]} '
+                 f'| {x["trades"]} | {x["runners"]} | {rupees(x["ahead_rs"])} | {rupees(x["ahead_without_best_rs"])} '
+                 f'| {sum(x["tests"].values())} of {len(x["tests"])} |')
+    L.append("")
+    L.append(f"A challenger passes only with all {len(rounds.TESTS)}: " + "; ".join(t for _, t in rounds.TESTS) + ".")
+    est = [(name(x["account"]), x["estimated"]) for x in r["rows"] if x["estimated"]]
+    if r["live_estimated"] or est:
+        L.append("Trades whose result was estimated, not read from fills: " +
+                 "; ".join([f'Live account {r["live_estimated"]}'] * bool(r["live_estimated"]) + [f"{a} {n}" for a, n in est]) + ".")
+    if r["over"]:
+        L.append("**The round is over.** " + ("Passed every test: " + ", ".join(name(a) for a in r["passed"]) +
+                                               ". Making one of them the live account is the owner's decision."
+                                               if r["passed"] else "No challenger passed every test: the live account stays."))
+    else:
+        left = r["sessions"] - r["done"]
+        L.append(f'{left} session{"s" if left != 1 else ""} to go. Nothing is read into this table before then.')
+        if left <= rounds.WARN_LAST and not r.get("next_registered"):
+            L.append("**The next round is not registered yet.** Its challengers need an account and a written rule before this one ends.")
+    if r.get("next"):
+        L += ["", "Waiting for the next round: " + "; ".join(f"{what} ({who}, {d})" for d, who, what in r["next"]) + "."]
+    return L + [""]
+
+
 def render(card):
     day, tf = card["day"], card["true_fill"]
     L = [f"# Scorecard {day}", "", card["verdict"], ""]
@@ -742,6 +787,7 @@ def render(card):
             L.append("")
     L += ["Each trade of the other accounts is in the .json file beside this one.", ""]
 
+    L += _round_lines(card.get("round"))
     rec = card["record"]
     L += [f"## 2. Running record since {rec['since']} (after charges)", ""]
     L += ["Read this beside it: on the 471 sessions before the two books were picked (Nov 2024 to Oct 2026, rebuilt from real "
@@ -824,6 +870,10 @@ def main(argv=None):
     cache = load_cache(data_dir)
     before = dict(cache)
     card = build(day, data_dir, cache)
+    rnd = rounds.shown(card["day"])
+    if do_save and rnd and card.get("round"):          # note the settings of the round's accounts, once a night
+        rec = rounds.stamp(data_dir or default_data_dir(), rnd, card["day"])
+        card["round"]["rules_changed"] = [c["day"] for c in (rec or {}).get("changes", [])]
     text = render(card)
     print(text)
     if do_save:

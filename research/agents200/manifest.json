@@ -1,0 +1,2002 @@
+[
+  {
+    "agent_id": 1,
+    "slug": "raw",
+    "target": "RAW",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/001_raw.md",
+    "report": "research/agents200/reports/001_raw.md",
+    "code_hint": "apex/engine/council/c20_9x.py LiveStrategy.on_second"
+  },
+  {
+    "agent_id": 2,
+    "slug": "adv_expand",
+    "target": "adv_expand",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/002_adv_expand.md",
+    "report": "research/agents200/reports/002_adv_expand.md",
+    "code_hint": "apex/engine/council/adv_expand.py Strategy._signal"
+  },
+  {
+    "agent_id": 3,
+    "slug": "apex_edge",
+    "target": "apex_edge",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/003_apex_edge.md",
+    "report": "research/agents200/reports/003_apex_edge.md",
+    "code_hint": "apex/engine/paper.py buyer_edge_gate and _premium_book_exit"
+  },
+  {
+    "agent_id": 4,
+    "slug": "c20_8x",
+    "target": "c20_8x",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/004_c20_8x.md",
+    "report": "research/agents200/reports/004_c20_8x.md",
+    "code_hint": "apex/engine/council/c20_8x.py Strategy._inner and _pullback"
+  },
+  {
+    "agent_id": 5,
+    "slug": "c20_9e",
+    "target": "c20_9e",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/005_c20_9e.md",
+    "report": "research/agents200/reports/005_c20_9e.md",
+    "code_hint": "apex/engine/council/c20_9e.py _XTMixin._floor"
+  },
+  {
+    "agent_id": 6,
+    "slug": "c20_9h",
+    "target": "c20_9h",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/006_c20_9h.md",
+    "report": "research/agents200/reports/006_c20_9h.md",
+    "code_hint": "apex/engine/council/c20_9h.py _HLMixin._floor"
+  },
+  {
+    "agent_id": 7,
+    "slug": "c20_9s",
+    "target": "c20_9s",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/007_c20_9s.md",
+    "report": "research/agents200/reports/007_c20_9s.md",
+    "code_hint": "apex/engine/council/c20_9s.py _SIMixin.on_second"
+  },
+  {
+    "agent_id": 8,
+    "slug": "c20_9t",
+    "target": "c20_9t",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/008_c20_9t.md",
+    "report": "research/agents200/reports/008_c20_9t.md",
+    "code_hint": "apex/engine/council/c20_9t.py Strategy and apex/engine/council/c20_9x.py _rt_update"
+  },
+  {
+    "agent_id": 9,
+    "slug": "c20_9v",
+    "target": "c20_9v",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/009_c20_9v.md",
+    "report": "research/agents200/reports/009_c20_9v.md",
+    "code_hint": "apex/engine/council/c20_9v.py _V9Mixin.on_second"
+  },
+  {
+    "agent_id": 10,
+    "slug": "c20_9x",
+    "target": "c20_9x",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/010_c20_9x.md",
+    "report": "research/agents200/reports/010_c20_9x.md",
+    "code_hint": "apex/engine/council/c20_9x.py LiveStrategy.on_second and _dfac"
+  },
+  {
+    "agent_id": 11,
+    "slug": "c20_9x_r002",
+    "target": "c20_9x_r002",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/011_c20_9x_r002.md",
+    "report": "research/agents200/reports/011_c20_9x_r002.md",
+    "code_hint": "apex/engine/council/c20_9x.py LiveStrategy.on_second and _dfac and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 12,
+    "slug": "c20_9x_r004",
+    "target": "c20_9x_r004",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/012_c20_9x_r004.md",
+    "report": "research/agents200/reports/012_c20_9x_r004.md",
+    "code_hint": "apex/engine/council/c20_9x.py LiveStrategy.on_second and _dfac and apex/engine/rules.py r004"
+  },
+  {
+    "agent_id": 13,
+    "slug": "c20_9y",
+    "target": "c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/013_c20_9y.md",
+    "report": "research/agents200/reports/013_c20_9y.md",
+    "code_hint": "apex/engine/council/c20_9y.py wall_ahead and _iv_rich"
+  },
+  {
+    "agent_id": 14,
+    "slug": "ch_break",
+    "target": "ch_break",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/014_ch_break.md",
+    "report": "research/agents200/reports/014_ch_break.md",
+    "code_hint": "apex/engine/council/ch_break.py _a_on and on_second"
+  },
+  {
+    "agent_id": 15,
+    "slug": "conductor",
+    "target": "conductor",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/015_conductor.md",
+    "report": "research/agents200/reports/015_conductor.md",
+    "code_hint": "apex/engine/conductor.py PairConductor._check and Conductor._step"
+  },
+  {
+    "agent_id": 16,
+    "slug": "conductor_alpha",
+    "target": "conductor_alpha",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/016_conductor_alpha.md",
+    "report": "research/agents200/reports/016_conductor_alpha.md",
+    "code_hint": "apex/engine/conductor.py AdaptiveConductor._summit_admit and apex/engine/summit.py ALPHA_RULES"
+  },
+  {
+    "agent_id": 17,
+    "slug": "conductor_alt",
+    "target": "conductor_alt",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/017_conductor_alt.md",
+    "report": "research/agents200/reports/017_conductor_alt.md",
+    "code_hint": "apex/engine/conductor.py ALT_LEADER and shadow_members"
+  },
+  {
+    "agent_id": 18,
+    "slug": "conductor_av",
+    "target": "conductor_av",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/018_conductor_av.md",
+    "report": "research/agents200/reports/018_conductor_av.md",
+    "code_hint": "apex/engine/conductor.py AdaptiveConductor.admit and apex/engine/avwap.py refusal"
+  },
+  {
+    "agent_id": 19,
+    "slug": "conductor_c9s",
+    "target": "conductor_c9s",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/019_conductor_c9s.md",
+    "report": "research/agents200/reports/019_conductor_c9s.md",
+    "code_hint": "apex/engine/conductor.py REGIME_SHADOW and shadow_kw"
+  },
+  {
+    "agent_id": 20,
+    "slug": "conductor_candidate",
+    "target": "conductor_candidate",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/020_conductor_candidate.md",
+    "report": "research/agents200/reports/020_conductor_candidate.md",
+    "code_hint": "apex/engine/conductor.py shadow_members and active_entries"
+  },
+  {
+    "agent_id": 21,
+    "slug": "conductor_cxe",
+    "target": "conductor_cxe",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/021_conductor_cxe.md",
+    "report": "research/agents200/reports/021_conductor_cxe.md",
+    "code_hint": "apex/engine/conductor.py shadow_members and shadow_kw"
+  },
+  {
+    "agent_id": 22,
+    "slug": "conductor_cy",
+    "target": "conductor_cy",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/022_conductor_cy.md",
+    "report": "research/agents200/reports/022_conductor_cy.md",
+    "code_hint": "apex/engine/conductor.py REGIME_SHADOW and shadow_kw"
+  },
+  {
+    "agent_id": 23,
+    "slug": "conductor_d1",
+    "target": "conductor_d1",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/023_conductor_d1.md",
+    "report": "research/agents200/reports/023_conductor_d1.md",
+    "code_hint": "apex/engine/conductor.py EXTRA_POOL and shadow_members"
+  },
+  {
+    "agent_id": 24,
+    "slug": "conductor_f1",
+    "target": "conductor_f1",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/024_conductor_f1.md",
+    "report": "research/agents200/reports/024_conductor_f1.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 25,
+    "slug": "conductor_f2",
+    "target": "conductor_f2",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/025_conductor_f2.md",
+    "report": "research/agents200/reports/025_conductor_f2.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 26,
+    "slug": "conductor_f3",
+    "target": "conductor_f3",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/026_conductor_f3.md",
+    "report": "research/agents200/reports/026_conductor_f3.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 27,
+    "slug": "conductor_f4",
+    "target": "conductor_f4",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/027_conductor_f4.md",
+    "report": "research/agents200/reports/027_conductor_f4.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 28,
+    "slug": "conductor_f5",
+    "target": "conductor_f5",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/028_conductor_f5.md",
+    "report": "research/agents200/reports/028_conductor_f5.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 29,
+    "slug": "conductor_f6",
+    "target": "conductor_f6",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/029_conductor_f6.md",
+    "report": "research/agents200/reports/029_conductor_f6.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 30,
+    "slug": "conductor_f7",
+    "target": "conductor_f7",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/030_conductor_f7.md",
+    "report": "research/agents200/reports/030_conductor_f7.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 31,
+    "slug": "conductor_f8",
+    "target": "conductor_f8",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/031_conductor_f8.md",
+    "report": "research/agents200/reports/031_conductor_f8.md",
+    "code_hint": "apex/engine/conductor.py SHADOW_FILLERS and shadow_members"
+  },
+  {
+    "agent_id": 32,
+    "slug": "conductor_fd",
+    "target": "conductor_fd",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/032_conductor_fd.md",
+    "report": "research/agents200/reports/032_conductor_fd.md",
+    "code_hint": "apex/engine/conductor.py EXTRA_POOL and shadow_members"
+  },
+  {
+    "agent_id": 33,
+    "slug": "conductor_fl",
+    "target": "conductor_fl",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/033_conductor_fl.md",
+    "report": "research/agents200/reports/033_conductor_fl.md",
+    "code_hint": "apex/engine/conductor.py flip_ok and Conductor._takeover"
+  },
+  {
+    "agent_id": 34,
+    "slug": "conductor_fo",
+    "target": "conductor_fo",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/034_conductor_fo.md",
+    "report": "research/agents200/reports/034_conductor_fo.md",
+    "code_hint": "apex/engine/conductor.py ONLY_POOL and shadow_members"
+  },
+  {
+    "agent_id": 35,
+    "slug": "conductor_four",
+    "target": "conductor_four",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/035_conductor_four.md",
+    "report": "research/agents200/reports/035_conductor_four.md",
+    "code_hint": "apex/engine/conductor.py REGIME_SHADOW and regime_admit"
+  },
+  {
+    "agent_id": 36,
+    "slug": "conductor_g1",
+    "target": "conductor_g1",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/036_conductor_g1.md",
+    "report": "research/agents200/reports/036_conductor_g1.md",
+    "code_hint": "apex/engine/conductor.py GUARDS and AdaptiveConductor.admit"
+  },
+  {
+    "agent_id": 37,
+    "slug": "conductor_g2",
+    "target": "conductor_g2",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/037_conductor_g2.md",
+    "report": "research/agents200/reports/037_conductor_g2.md",
+    "code_hint": "apex/engine/conductor.py GUARDS and AdaptiveConductor.admit"
+  },
+  {
+    "agent_id": 38,
+    "slug": "conductor_g3",
+    "target": "conductor_g3",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/038_conductor_g3.md",
+    "report": "research/agents200/reports/038_conductor_g3.md",
+    "code_hint": "apex/engine/conductor.py GUARDS and AdaptiveConductor.admit"
+  },
+  {
+    "agent_id": 39,
+    "slug": "conductor_g4",
+    "target": "conductor_g4",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/039_conductor_g4.md",
+    "report": "research/agents200/reports/039_conductor_g4.md",
+    "code_hint": "apex/engine/conductor.py GUARDS and AdaptiveConductor.admit"
+  },
+  {
+    "agent_id": 40,
+    "slug": "conductor_m",
+    "target": "conductor_m",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/040_conductor_m.md",
+    "report": "research/agents200/reports/040_conductor_m.md",
+    "code_hint": "apex/engine/conductor.py shadow_members and tier_of"
+  },
+  {
+    "agent_id": 41,
+    "slug": "conductor_nd",
+    "target": "conductor_nd",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/041_conductor_nd.md",
+    "report": "research/agents200/reports/041_conductor_nd.md",
+    "code_hint": "apex/engine/conductor.py normal_duo_block and shadow_members"
+  },
+  {
+    "agent_id": 42,
+    "slug": "conductor_p1",
+    "target": "conductor_p1",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/042_conductor_p1.md",
+    "report": "research/agents200/reports/042_conductor_p1.md",
+    "code_hint": "apex/engine/conductor.py REGIME_SHADOW and regime_admit"
+  },
+  {
+    "agent_id": 43,
+    "slug": "conductor_p4",
+    "target": "conductor_p4",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/043_conductor_p4.md",
+    "report": "research/agents200/reports/043_conductor_p4.md",
+    "code_hint": "apex/engine/conductor.py pair_rest and PairConductor.admit"
+  },
+  {
+    "agent_id": 44,
+    "slug": "conductor_pf",
+    "target": "conductor_pf",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/044_conductor_pf.md",
+    "report": "research/agents200/reports/044_conductor_pf.md",
+    "code_hint": "apex/engine/conductor.py PairConductor._own_exit"
+  },
+  {
+    "agent_id": 45,
+    "slug": "conductor_pl",
+    "target": "conductor_pl",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/045_conductor_pl.md",
+    "report": "research/agents200/reports/045_conductor_pl.md",
+    "code_hint": "apex/engine/conductor.py pair_late and index_move"
+  },
+  {
+    "agent_id": 46,
+    "slug": "conductor_pp",
+    "target": "conductor_pp",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/046_conductor_pp.md",
+    "report": "research/agents200/reports/046_conductor_pp.md",
+    "code_hint": "apex/engine/conductor.py PairConductor._follow"
+  },
+  {
+    "agent_id": 47,
+    "slug": "conductor_rg",
+    "target": "conductor_rg",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/047_conductor_rg.md",
+    "report": "research/agents200/reports/047_conductor_rg.md",
+    "code_hint": "apex/engine/conductor.py regime_admit and shadow_members"
+  },
+  {
+    "agent_id": 48,
+    "slug": "conductor_rt",
+    "target": "conductor_rt",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/048_conductor_rt.md",
+    "report": "research/agents200/reports/048_conductor_rt.md",
+    "code_hint": "apex/engine/conductor.py FIRST_BOOK and shadow_members"
+  },
+  {
+    "agent_id": 49,
+    "slug": "conductor_s17",
+    "target": "conductor_s17",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/049_conductor_s17.md",
+    "report": "research/agents200/reports/049_conductor_s17.md",
+    "code_hint": "apex/engine/conductor.py AdaptiveConductor._summit_admit and apex/engine/summit.py rules_for"
+  },
+  {
+    "agent_id": 50,
+    "slug": "conductor_sl",
+    "target": "conductor_sl",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/050_conductor_sl.md",
+    "report": "research/agents200/reports/050_conductor_sl.md",
+    "code_hint": "apex/engine/conductor.py AdaptiveConductor._read_tape and admit"
+  },
+  {
+    "agent_id": 51,
+    "slug": "conductor_ts",
+    "target": "conductor_ts",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/051_conductor_ts.md",
+    "report": "research/agents200/reports/051_conductor_ts.md",
+    "code_hint": "apex/engine/conductor.py LEADER_SWAP and shadow_members"
+  },
+  {
+    "agent_id": 52,
+    "slug": "conductor_v1",
+    "target": "conductor_v1",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/052_conductor_v1.md",
+    "report": "research/agents200/reports/052_conductor_v1.md",
+    "code_hint": "apex/engine/conductor.py shadow_members and V1_DAY"
+  },
+  {
+    "agent_id": 53,
+    "slug": "conductor_wp60",
+    "target": "conductor_wp60",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/053_conductor_wp60.md",
+    "report": "research/agents200/reports/053_conductor_wp60.md",
+    "code_hint": "apex/engine/conductor.py AdaptiveConductor.admit and WHIPSAW_S"
+  },
+  {
+    "agent_id": 54,
+    "slug": "conductor_xs",
+    "target": "conductor_xs",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/054_conductor_xs.md",
+    "report": "research/agents200/reports/054_conductor_xs.md",
+    "code_hint": "apex/engine/conductor.py xswitch_mode and AdaptiveConductor.admit"
+  },
+  {
+    "agent_id": 55,
+    "slug": "conductor_y23",
+    "target": "conductor_y23",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/055_conductor_y23.md",
+    "report": "research/agents200/reports/055_conductor_y23.md",
+    "code_hint": "apex/engine/summit_policy.py ManagedSummit._check and _own_exit"
+  },
+  {
+    "agent_id": 56,
+    "slug": "ec_noise_brk",
+    "target": "ec_noise_brk",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/056_ec_noise_brk.md",
+    "report": "research/agents200/reports/056_ec_noise_brk.md",
+    "code_hint": "apex/engine/council/noise_brk_ec.py _EarlyCutMixin.on_second"
+  },
+  {
+    "agent_id": 57,
+    "slug": "edge_bracket_only",
+    "target": "edge_bracket_only",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/057_edge_bracket_only.md",
+    "report": "research/agents200/reports/057_edge_bracket_only.md",
+    "code_hint": "apex/engine/paper.py _premium_book_exit"
+  },
+  {
+    "agent_id": 58,
+    "slug": "edge_breakout",
+    "target": "edge_breakout",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/058_edge_breakout.md",
+    "report": "research/agents200/reports/058_edge_breakout.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout and buyer_edge_gate"
+  },
+  {
+    "agent_id": 59,
+    "slug": "edge_gate_only",
+    "target": "edge_gate_only",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/059_edge_gate_only.md",
+    "report": "research/agents200/reports/059_edge_gate_only.md",
+    "code_hint": "apex/engine/paper.py buyer_edge_gate"
+  },
+  {
+    "agent_id": 60,
+    "slug": "edge_gate_trail",
+    "target": "edge_gate_trail",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/060_edge_gate_trail.md",
+    "report": "research/agents200/reports/060_edge_gate_trail.md",
+    "code_hint": "apex/engine/paper.py buyer_edge_gate and _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 61,
+    "slug": "fade20",
+    "target": "fade20",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/061_fade20.md",
+    "report": "research/agents200/reports/061_fade20.md",
+    "code_hint": "apex/engine/council/fade.py Fade20 and _FadeMixin.on_second"
+  },
+  {
+    "agent_id": 62,
+    "slug": "fade3x",
+    "target": "fade3x",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/062_fade3x.md",
+    "report": "research/agents200/reports/062_fade3x.md",
+    "code_hint": "apex/engine/council/fade3x.py Strategy._f3_edge"
+  },
+  {
+    "agent_id": 63,
+    "slug": "fade60",
+    "target": "fade60",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/063_fade60.md",
+    "report": "research/agents200/reports/063_fade60.md",
+    "code_hint": "apex/engine/council/fade.py Fade60 and _FadeMixin.on_second"
+  },
+  {
+    "agent_id": 64,
+    "slug": "fade60x",
+    "target": "fade60x",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/064_fade60x.md",
+    "report": "research/agents200/reports/064_fade60x.md",
+    "code_hint": "apex/engine/council/fade.py Fade60Expiry and _FadeMixin.on_second"
+  },
+  {
+    "agent_id": 65,
+    "slug": "fade_switch",
+    "target": "fade_switch",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/065_fade_switch.md",
+    "report": "research/agents200/reports/065_fade_switch.md",
+    "code_hint": "apex/engine/paper.py evaluate_fade_switch"
+  },
+  {
+    "agent_id": 66,
+    "slug": "fade_switch_r002",
+    "target": "fade_switch_r002",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/066_fade_switch_r002.md",
+    "report": "research/agents200/reports/066_fade_switch_r002.md",
+    "code_hint": "apex/engine/paper.py evaluate_fade_switch and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 67,
+    "slug": "fr_c20_9y",
+    "target": "fr_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/067_fr_c20_9y.md",
+    "report": "research/agents200/reports/067_fr_c20_9y.md",
+    "code_hint": "apex/engine/council/__init__.py Adapter.step"
+  },
+  {
+    "agent_id": 68,
+    "slug": "futures_only",
+    "target": "futures_only",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/068_futures_only.md",
+    "report": "research/agents200/reports/068_futures_only.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync"
+  },
+  {
+    "agent_id": 69,
+    "slug": "fx_c20_9y",
+    "target": "fx_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/069_fx_c20_9y.md",
+    "report": "research/agents200/reports/069_fx_c20_9y.md",
+    "code_hint": "apex/engine/council/__init__.py Adapter.step"
+  },
+  {
+    "agent_id": 70,
+    "slug": "gap3_s0_4",
+    "target": "gap3_s0.4",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/070_gap3_s0_4.md",
+    "report": "research/agents200/reports/070_gap3_s0_4.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 71,
+    "slug": "gap3_s0_4_r002",
+    "target": "gap3_s0.4_r002",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/071_gap3_s0_4_r002.md",
+    "report": "research/agents200/reports/071_gap3_s0_4_r002.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 72,
+    "slug": "gap3_s0_4_r003",
+    "target": "gap3_s0.4_r003",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/072_gap3_s0_4_r003.md",
+    "report": "research/agents200/reports/072_gap3_s0_4_r003.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit and apex/engine/rules.py r003"
+  },
+  {
+    "agent_id": 73,
+    "slug": "gap5_s0_4",
+    "target": "gap5_s0.4",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/073_gap5_s0_4.md",
+    "report": "research/agents200/reports/073_gap5_s0_4.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 74,
+    "slug": "itm_vw",
+    "target": "itm_vw",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/074_itm_vw.md",
+    "report": "research/agents200/reports/074_itm_vw.md",
+    "code_hint": "apex/engine/council/itm_vw.py _ItmMixin.on_second"
+  },
+  {
+    "agent_id": 75,
+    "slug": "lvl_trail",
+    "target": "lvl_trail",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/075_lvl_trail.md",
+    "report": "research/agents200/reports/075_lvl_trail.md",
+    "code_hint": "apex/engine/paper.py _hard_stop_gain_trail and _level_book_exit"
+  },
+  {
+    "agent_id": 76,
+    "slug": "lvl_trail_be",
+    "target": "lvl_trail_be",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/076_lvl_trail_be.md",
+    "report": "research/agents200/reports/076_lvl_trail_be.md",
+    "code_hint": "apex/engine/paper.py _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 77,
+    "slug": "lvl_trail_re",
+    "target": "lvl_trail_re",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/077_lvl_trail_re.md",
+    "report": "research/agents200/reports/077_lvl_trail_re.md",
+    "code_hint": "apex/engine/paper.py reentry_check"
+  },
+  {
+    "agent_id": 78,
+    "slug": "lvl_trail_rx",
+    "target": "lvl_trail_rx",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/078_lvl_trail_rx.md",
+    "report": "research/agents200/reports/078_lvl_trail_rx.md",
+    "code_hint": "apex/engine/paper.py reentry_check"
+  },
+  {
+    "agent_id": 79,
+    "slug": "lvl_trail_rx_be",
+    "target": "lvl_trail_rx_be",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/079_lvl_trail_rx_be.md",
+    "report": "research/agents200/reports/079_lvl_trail_rx_be.md",
+    "code_hint": "apex/engine/paper.py _hard_stop_gain_trail and reentry_check"
+  },
+  {
+    "agent_id": 80,
+    "slug": "lvl_trail_rx_c10",
+    "target": "lvl_trail_rx_c10",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/080_lvl_trail_rx_c10.md",
+    "report": "research/agents200/reports/080_lvl_trail_rx_c10.md",
+    "code_hint": "apex/engine/paper.py reentry_check"
+  },
+  {
+    "agent_id": 81,
+    "slug": "lw_c20_9y",
+    "target": "lw_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/081_lw_c20_9y.md",
+    "report": "research/agents200/reports/081_lw_c20_9y.md",
+    "code_hint": "apex/engine/council/__init__.py Adapter.step and apex/engine/paper.py entry_wait_s"
+  },
+  {
+    "agent_id": 82,
+    "slug": "m1_5_s0_4",
+    "target": "m1.5_s0.4",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/082_m1_5_s0_4.md",
+    "report": "research/agents200/reports/082_m1_5_s0_4.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 83,
+    "slug": "m1_5_s0_4_r002",
+    "target": "m1.5_s0.4_r002",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/083_m1_5_s0_4_r002.md",
+    "report": "research/agents200/reports/083_m1_5_s0_4_r002.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 84,
+    "slug": "m1_5_s0_4_r003",
+    "target": "m1.5_s0.4_r003",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/084_m1_5_s0_4_r003.md",
+    "report": "research/agents200/reports/084_m1_5_s0_4_r003.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit and apex/engine/rules.py r003"
+  },
+  {
+    "agent_id": 85,
+    "slug": "m1_5_s0_5",
+    "target": "m1.5_s0.5",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/085_m1_5_s0_5.md",
+    "report": "research/agents200/reports/085_m1_5_s0_5.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 86,
+    "slug": "m1_5_s0_6",
+    "target": "m1.5_s0.6",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/086_m1_5_s0_6.md",
+    "report": "research/agents200/reports/086_m1_5_s0_6.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 87,
+    "slug": "m2_0_s0_4",
+    "target": "m2.0_s0.4",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/087_m2_0_s0_4.md",
+    "report": "research/agents200/reports/087_m2_0_s0_4.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 88,
+    "slug": "m2_0_s0_5",
+    "target": "m2.0_s0.5",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/088_m2_0_s0_5.md",
+    "report": "research/agents200/reports/088_m2_0_s0_5.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 89,
+    "slug": "m2_0_s0_5_bookexit",
+    "target": "m2.0_s0.5_bookexit",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/089_m2_0_s0_5_bookexit.md",
+    "report": "research/agents200/reports/089_m2_0_s0_5_bookexit.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and check_exit"
+  },
+  {
+    "agent_id": 90,
+    "slug": "m2_0_s0_5_d20",
+    "target": "m2.0_s0.5_d20",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/090_m2_0_s0_5_d20.md",
+    "report": "research/agents200/reports/090_m2_0_s0_5_d20.md",
+    "code_hint": "apex/engine/paper.py check_exit"
+  },
+  {
+    "agent_id": 91,
+    "slug": "m2_0_s0_5_ivinterp",
+    "target": "m2.0_s0.5_ivinterp",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/091_m2_0_s0_5_ivinterp.md",
+    "report": "research/agents200/reports/091_m2_0_s0_5_ivinterp.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry"
+  },
+  {
+    "agent_id": 92,
+    "slug": "m2_0_s0_5_novol",
+    "target": "m2.0_s0.5_novol",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/092_m2_0_s0_5_novol.md",
+    "report": "research/agents200/reports/092_m2_0_s0_5_novol.md",
+    "code_hint": "apex/engine/paper.py _sync and evaluate_entry"
+  },
+  {
+    "agent_id": 93,
+    "slug": "m2_0_s0_5_trend",
+    "target": "m2.0_s0.5_trend",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/093_m2_0_s0_5_trend.md",
+    "report": "research/agents200/reports/093_m2_0_s0_5_trend.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry"
+  },
+  {
+    "agent_id": 94,
+    "slug": "m2_0_s0_5_tvfast",
+    "target": "m2.0_s0.5_tvfast",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/094_m2_0_s0_5_tvfast.md",
+    "report": "research/agents200/reports/094_m2_0_s0_5_tvfast.md",
+    "code_hint": "apex/engine/paper.py check_exit and _sync"
+  },
+  {
+    "agent_id": 95,
+    "slug": "m2_0_s0_6",
+    "target": "m2.0_s0.6",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/095_m2_0_s0_6.md",
+    "report": "research/agents200/reports/095_m2_0_s0_6.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 96,
+    "slug": "m2_5_s0_4",
+    "target": "m2.5_s0.4",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/096_m2_5_s0_4.md",
+    "report": "research/agents200/reports/096_m2_5_s0_4.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 97,
+    "slug": "m2_5_s0_5",
+    "target": "m2.5_s0.5",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/097_m2_5_s0_5.md",
+    "report": "research/agents200/reports/097_m2_5_s0_5.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 98,
+    "slug": "m2_5_s0_6",
+    "target": "m2.5_s0.6",
+    "kind": "original_book",
+    "cluster": "05_sync_impulse_m_gap",
+    "dossier": "research/agents200/dossiers/098_m2_5_s0_6.md",
+    "report": "research/agents200/reports/098_m2_5_s0_6.md",
+    "code_hint": "apex/engine/paper.py evaluate_entry and _sync and check_exit"
+  },
+  {
+    "agent_id": 99,
+    "slug": "mem_brk",
+    "target": "mem_brk",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/099_mem_brk.md",
+    "report": "research/agents200/reports/099_mem_brk.md",
+    "code_hint": "apex/engine/council/mem_brk.py Strategy.on_second"
+  },
+  {
+    "agent_id": 100,
+    "slug": "n01_absorb",
+    "target": "n01_absorb",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/100_n01_absorb.md",
+    "report": "research/agents200/reports/100_n01_absorb.md",
+    "code_hint": "apex/engine/gen2.py Gen2._n01 and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 101,
+    "slug": "n01_ctl_flow",
+    "target": "n01_ctl_flow",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/101_n01_ctl_flow.md",
+    "report": "research/agents200/reports/101_n01_ctl_flow.md",
+    "code_hint": "apex/engine/gen2.py Gen2._controls_1 and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 102,
+    "slug": "n01_ctl_price",
+    "target": "n01_ctl_price",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/102_n01_ctl_price.md",
+    "report": "research/agents200/reports/102_n01_ctl_price.md",
+    "code_hint": "apex/engine/gen2.py Gen2._ctl_px and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 103,
+    "slug": "n01_ctl_price_ind",
+    "target": "n01_ctl_price_ind",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/103_n01_ctl_price_ind.md",
+    "report": "research/agents200/reports/103_n01_ctl_price_ind.md",
+    "code_hint": "apex/engine/gen2.py Gen2._ctl_px and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 104,
+    "slug": "n01_release",
+    "target": "n01_release",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/104_n01_release.md",
+    "report": "research/agents200/reports/104_n01_release.md",
+    "code_hint": "apex/engine/gen2.py Gen2._n01 and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 105,
+    "slug": "n02_ctl_mr",
+    "target": "n02_ctl_mr",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/105_n02_ctl_mr.md",
+    "report": "research/agents200/reports/105_n02_ctl_mr.md",
+    "code_hint": "apex/engine/gen2.py Gen2._ctl_mr and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 106,
+    "slug": "n02_relax",
+    "target": "n02_relax",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/106_n02_relax.md",
+    "report": "research/agents200/reports/106_n02_relax.md",
+    "code_hint": "apex/engine/gen2.py Gen2._n02 and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 107,
+    "slug": "n06_ctl_breadth",
+    "target": "n06_ctl_breadth",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/107_n06_ctl_breadth.md",
+    "report": "research/agents200/reports/107_n06_ctl_breadth.md",
+    "code_hint": "apex/engine/gen2.py Gen2._ctl_breadth and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 108,
+    "slug": "n06_lead",
+    "target": "n06_lead",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/108_n06_lead.md",
+    "report": "research/agents200/reports/108_n06_lead.md",
+    "code_hint": "apex/engine/gen2.py Gen2._hw and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 109,
+    "slug": "noise_brk",
+    "target": "noise_brk",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/109_noise_brk.md",
+    "report": "research/agents200/reports/109_noise_brk.md",
+    "code_hint": "apex/engine/council/noise_brk.py _NoiseMixin.on_second"
+  },
+  {
+    "agent_id": 110,
+    "slug": "orbfade",
+    "target": "orbfade",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/110_orbfade.md",
+    "report": "research/agents200/reports/110_orbfade.md",
+    "code_hint": "apex/engine/council/orbfade.py _OrbFadeMixin.on_second"
+  },
+  {
+    "agent_id": 111,
+    "slug": "p02_clock",
+    "target": "p02_clock",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/111_p02_clock.md",
+    "report": "research/agents200/reports/111_p02_clock.md",
+    "code_hint": "apex/engine/pred.py Pred._signals and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 112,
+    "slug": "p02_ctl_mom",
+    "target": "p02_ctl_mom",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/112_p02_ctl_mom.md",
+    "report": "research/agents200/reports/112_p02_ctl_mom.md",
+    "code_hint": "apex/engine/pred.py Pred._signals and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 113,
+    "slug": "p02_top1",
+    "target": "p02_top1",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/113_p02_top1.md",
+    "report": "research/agents200/reports/113_p02_top1.md",
+    "code_hint": "apex/engine/pred.py Pred._signals and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 114,
+    "slug": "p05_adaptive",
+    "target": "p05_adaptive",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/114_p05_adaptive.md",
+    "report": "research/agents200/reports/114_p05_adaptive.md",
+    "code_hint": "apex/engine/pred.py Pred._mature and Pred._signals and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 115,
+    "slug": "pgb_c20_9y",
+    "target": "pgb_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/115_pgb_c20_9y.md",
+    "report": "research/agents200/reports/115_pgb_c20_9y.md",
+    "code_hint": "apex/engine/council/c20_9y_pgb.py Strategy"
+  },
+  {
+    "agent_id": 116,
+    "slug": "pm_c20_9y",
+    "target": "pm_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/116_pm_c20_9y.md",
+    "report": "research/agents200/reports/116_pm_c20_9y.md",
+    "code_hint": "apex/engine/council/c20_9y_pm.py Strategy"
+  },
+  {
+    "agent_id": 117,
+    "slug": "premium_momentum",
+    "target": "premium_momentum",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/117_premium_momentum.md",
+    "report": "research/agents200/reports/117_premium_momentum.md",
+    "code_hint": "apex/engine/paper.py evaluate_momentum_entry"
+  },
+  {
+    "agent_id": 118,
+    "slug": "random_entry",
+    "target": "random_entry",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/118_random_entry.md",
+    "report": "research/agents200/reports/118_random_entry.md",
+    "code_hint": "apex/engine/paper.py random_schedule and evaluate_random_entry"
+  },
+  {
+    "agent_id": 119,
+    "slug": "rev_fbreak",
+    "target": "rev_fbreak",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/119_rev_fbreak.md",
+    "report": "research/agents200/reports/119_rev_fbreak.md",
+    "code_hint": "apex/engine/council/rev_fbreak.py Strategy._tick and on_second"
+  },
+  {
+    "agent_id": 120,
+    "slug": "rx_c20_9y",
+    "target": "rx_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/120_rx_c20_9y.md",
+    "report": "research/agents200/reports/120_rx_c20_9y.md",
+    "code_hint": "apex/engine/council/__init__.py Adapter.step and apex/engine/holdtwin.py want_reentry"
+  },
+  {
+    "agent_id": 121,
+    "slug": "s01_ctl_cash",
+    "target": "s01_ctl_cash",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/121_s01_ctl_cash.md",
+    "report": "research/agents200/reports/121_s01_ctl_cash.md",
+    "code_hint": "apex/engine/gen3.py Gen3.update and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 122,
+    "slug": "s01_ctl_sfut",
+    "target": "s01_ctl_sfut",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/122_s01_ctl_sfut.md",
+    "report": "research/agents200/reports/122_s01_ctl_sfut.md",
+    "code_hint": "apex/engine/gen3.py Gen3.update and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 123,
+    "slug": "s01_transmit",
+    "target": "s01_transmit",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/123_s01_transmit.md",
+    "report": "research/agents200/reports/123_s01_transmit.md",
+    "code_hint": "apex/engine/gen3.py Gen3.update and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 124,
+    "slug": "s03_recruit",
+    "target": "s03_recruit",
+    "kind": "original_book",
+    "cluster": "07_micro_flow_clock",
+    "dossier": "research/agents200/dossiers/124_s03_recruit.md",
+    "report": "research/agents200/reports/124_s03_recruit.md",
+    "code_hint": "apex/engine/gen3.py Gen3.update and apex/engine/paper.py evaluate_gen"
+  },
+  {
+    "agent_id": 125,
+    "slug": "spot_dc12_t12",
+    "target": "spot_dc12_t12",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/125_spot_dc12_t12.md",
+    "report": "research/agents200/reports/125_spot_dc12_t12.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout"
+  },
+  {
+    "agent_id": 126,
+    "slug": "spot_dc12_t12_1130",
+    "target": "spot_dc12_t12_1130",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/126_spot_dc12_t12_1130.md",
+    "report": "research/agents200/reports/126_spot_dc12_t12_1130.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout"
+  },
+  {
+    "agent_id": 127,
+    "slug": "spot_dc12_t12_first",
+    "target": "spot_dc12_t12_first",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/127_spot_dc12_t12_first.md",
+    "report": "research/agents200/reports/127_spot_dc12_t12_first.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout"
+  },
+  {
+    "agent_id": 128,
+    "slug": "spot_dc12_t12_first_r003",
+    "target": "spot_dc12_t12_first_r003",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/128_spot_dc12_t12_first_r003.md",
+    "report": "research/agents200/reports/128_spot_dc12_t12_first_r003.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout and apex/engine/rules.py r003"
+  },
+  {
+    "agent_id": 129,
+    "slug": "spot_dc12_t12_nolock",
+    "target": "spot_dc12_t12_nolock",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/129_spot_dc12_t12_nolock.md",
+    "report": "research/agents200/reports/129_spot_dc12_t12_nolock.md",
+    "code_hint": "apex/engine/paper.py _spot_trail_exit and _premium_lock_exit"
+  },
+  {
+    "agent_id": 130,
+    "slug": "spot_dc12_t12_r002",
+    "target": "spot_dc12_t12_r002",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/130_spot_dc12_t12_r002.md",
+    "report": "research/agents200/reports/130_spot_dc12_t12_r002.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 131,
+    "slug": "spot_dual",
+    "target": "spot_dual",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/131_spot_dual.md",
+    "report": "research/agents200/reports/131_spot_dual.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout and evaluate_pullback"
+  },
+  {
+    "agent_id": 132,
+    "slug": "spot_dual_lvl",
+    "target": "spot_dual_lvl",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/132_spot_dual_lvl.md",
+    "report": "research/agents200/reports/132_spot_dual_lvl.md",
+    "code_hint": "apex/engine/paper.py _level_book_exit"
+  },
+  {
+    "agent_id": 133,
+    "slug": "spot_dual_rg",
+    "target": "spot_dual_rg",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/133_spot_dual_rg.md",
+    "report": "research/agents200/reports/133_spot_dual_rg.md",
+    "code_hint": "apex/engine/paper.py _pullback_closed and evaluate_pullback"
+  },
+  {
+    "agent_id": 134,
+    "slug": "spot_ft_prem10",
+    "target": "spot_ft_prem10",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/134_spot_ft_prem10.md",
+    "report": "research/agents200/reports/134_spot_ft_prem10.md",
+    "code_hint": "apex/engine/paper.py _premium_book_exit"
+  },
+  {
+    "agent_id": 135,
+    "slug": "spot_orb45",
+    "target": "spot_orb45",
+    "kind": "original_book",
+    "cluster": "01_live_pair_and_edge",
+    "dossier": "research/agents200/dossiers/135_spot_orb45.md",
+    "report": "research/agents200/reports/135_spot_orb45.md",
+    "code_hint": "apex/engine/paper.py evaluate_orb and check_exit"
+  },
+  {
+    "agent_id": 136,
+    "slug": "spot_orb45_r002",
+    "target": "spot_orb45_r002",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/136_spot_orb45_r002.md",
+    "report": "research/agents200/reports/136_spot_orb45_r002.md",
+    "code_hint": "apex/engine/paper.py evaluate_orb and check_exit and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 137,
+    "slug": "spot_orb45_r003",
+    "target": "spot_orb45_r003",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/137_spot_orb45_r003.md",
+    "report": "research/agents200/reports/137_spot_orb45_r003.md",
+    "code_hint": "apex/engine/paper.py evaluate_orb and check_exit and apex/engine/rules.py r003"
+  },
+  {
+    "agent_id": 138,
+    "slug": "spot_orb45_r005",
+    "target": "spot_orb45_r005",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/138_spot_orb45_r005.md",
+    "report": "research/agents200/reports/138_spot_orb45_r005.md",
+    "code_hint": "apex/engine/paper.py evaluate_orb and check_exit and apex/engine/rules.py r005"
+  },
+  {
+    "agent_id": 139,
+    "slug": "spot_pb45",
+    "target": "spot_pb45",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/139_spot_pb45.md",
+    "report": "research/agents200/reports/139_spot_pb45.md",
+    "code_hint": "apex/engine/paper.py evaluate_pullback"
+  },
+  {
+    "agent_id": 140,
+    "slug": "spot_pb45_r002",
+    "target": "spot_pb45_r002",
+    "kind": "original_book",
+    "cluster": "06_spot_family",
+    "dossier": "research/agents200/dossiers/140_spot_pb45_r002.md",
+    "report": "research/agents200/reports/140_spot_pb45_r002.md",
+    "code_hint": "apex/engine/paper.py evaluate_pullback and apex/engine/rules.py r002"
+  },
+  {
+    "agent_id": 141,
+    "slug": "sq_expand",
+    "target": "sq_expand",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/141_sq_expand.md",
+    "report": "research/agents200/reports/141_sq_expand.md",
+    "code_hint": "apex/engine/council/sq_expand.py Strategy._signal"
+  },
+  {
+    "agent_id": 142,
+    "slug": "st15_c20_9y",
+    "target": "st15_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/142_st15_c20_9y.md",
+    "report": "research/agents200/reports/142_st15_c20_9y.md",
+    "code_hint": "apex/engine/council/c20_9y_st15.py _StallMixin.on_second"
+  },
+  {
+    "agent_id": 143,
+    "slug": "straddle_spike",
+    "target": "straddle_spike",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/143_straddle_spike.md",
+    "report": "research/agents200/reports/143_straddle_spike.md",
+    "code_hint": "apex/engine/paper.py evaluate_spike_entry"
+  },
+  {
+    "agent_id": 144,
+    "slug": "summit_turn",
+    "target": "summit_turn",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/144_summit_turn.md",
+    "report": "research/agents200/reports/144_summit_turn.md",
+    "code_hint": "apex/engine/council/summit_turn.py Strategy.confirmed and on_second"
+  },
+  {
+    "agent_id": 145,
+    "slug": "t28_all",
+    "target": "t28_all",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/145_t28_all.md",
+    "report": "research/agents200/reports/145_t28_all.md",
+    "code_hint": "apex/engine/paper.py check_exit and _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 146,
+    "slug": "t28_bidpile",
+    "target": "t28_bidpile",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/146_t28_bidpile.md",
+    "report": "research/agents200/reports/146_t28_bidpile.md",
+    "code_hint": "apex/engine/paper.py flow_veto"
+  },
+  {
+    "agent_id": 147,
+    "slug": "t28_cheap",
+    "target": "t28_cheap",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/147_t28_cheap.md",
+    "report": "research/agents200/reports/147_t28_cheap.md",
+    "code_hint": "apex/engine/paper.py flow_veto"
+  },
+  {
+    "agent_id": 148,
+    "slug": "t28_cheapk",
+    "target": "t28_cheapK",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/148_t28_cheapk.md",
+    "report": "research/agents200/reports/148_t28_cheapk.md",
+    "code_hint": "apex/engine/paper.py cheap_strike and lag_cheapness"
+  },
+  {
+    "agent_id": 149,
+    "slug": "t28_core",
+    "target": "t28_core",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/149_t28_core.md",
+    "report": "research/agents200/reports/149_t28_core.md",
+    "code_hint": "apex/engine/paper.py choose_contract and evaluate_pullback"
+  },
+  {
+    "agent_id": 150,
+    "slug": "t28_core_fill",
+    "target": "t28_core_fill",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/150_t28_core_fill.md",
+    "report": "research/agents200/reports/150_t28_core_fill.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout"
+  },
+  {
+    "agent_id": 151,
+    "slug": "t28_d46",
+    "target": "t28_d46",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/151_t28_d46.md",
+    "report": "research/agents200/reports/151_t28_d46.md",
+    "code_hint": "apex/engine/paper.py choose_contract"
+  },
+  {
+    "agent_id": 152,
+    "slug": "t28_d46_fill",
+    "target": "t28_d46_fill",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/152_t28_d46_fill.md",
+    "report": "research/agents200/reports/152_t28_d46_fill.md",
+    "code_hint": "apex/engine/paper.py choose_contract and evaluate_spot_breakout"
+  },
+  {
+    "agent_id": 153,
+    "slug": "t28_dur20",
+    "target": "t28_dur20",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/153_t28_dur20.md",
+    "report": "research/agents200/reports/153_t28_dur20.md",
+    "code_hint": "apex/engine/paper.py evaluate_pullback"
+  },
+  {
+    "agent_id": 154,
+    "slug": "t28_fill",
+    "target": "t28_fill",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/154_t28_fill.md",
+    "report": "research/agents200/reports/154_t28_fill.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout and check_exit"
+  },
+  {
+    "agent_id": 155,
+    "slug": "t28_fwd",
+    "target": "t28_fwd",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/155_t28_fwd.md",
+    "report": "research/agents200/reports/155_t28_fwd.md",
+    "code_hint": "apex/engine/paper.py evaluate_spot_breakout and _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 156,
+    "slug": "t28_gap",
+    "target": "t28_gap",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/156_t28_gap.md",
+    "report": "research/agents200/reports/156_t28_gap.md",
+    "code_hint": "apex/engine/paper.py _track_gap and evaluate_pullback"
+  },
+  {
+    "agent_id": 157,
+    "slug": "t28_gap_ts",
+    "target": "t28_gap_ts",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/157_t28_gap_ts.md",
+    "report": "research/agents200/reports/157_t28_gap_ts.md",
+    "code_hint": "apex/engine/paper.py _track_gap and _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 158,
+    "slug": "t28_ivfall",
+    "target": "t28_ivfall",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/158_t28_ivfall.md",
+    "report": "research/agents200/reports/158_t28_ivfall.md",
+    "code_hint": "apex/engine/paper.py flow_veto"
+  },
+  {
+    "agent_id": 159,
+    "slug": "t28_mh15",
+    "target": "t28_mh15",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/159_t28_mh15.md",
+    "report": "research/agents200/reports/159_t28_mh15.md",
+    "code_hint": "apex/engine/paper.py check_exit"
+  },
+  {
+    "agent_id": 160,
+    "slug": "t28_nohigh",
+    "target": "t28_nohigh",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/160_t28_nohigh.md",
+    "report": "research/agents200/reports/160_t28_nohigh.md",
+    "code_hint": "apex/engine/paper.py flow_veto"
+  },
+  {
+    "agent_id": 161,
+    "slug": "t28_req",
+    "target": "t28_req",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/161_t28_req.md",
+    "report": "research/agents200/reports/161_t28_req.md",
+    "code_hint": "apex/engine/paper.py flow_veto"
+  },
+  {
+    "agent_id": 162,
+    "slug": "t28_st20",
+    "target": "t28_st20",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/162_t28_st20.md",
+    "report": "research/agents200/reports/162_t28_st20.md",
+    "code_hint": "apex/engine/paper.py _spot_trail_exit"
+  },
+  {
+    "agent_id": 163,
+    "slug": "t28_ts",
+    "target": "t28_ts",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/163_t28_ts.md",
+    "report": "research/agents200/reports/163_t28_ts.md",
+    "code_hint": "apex/engine/paper.py _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 164,
+    "slug": "t28_tt8",
+    "target": "t28_tt8",
+    "kind": "original_book",
+    "cluster": "04_t28_and_lvl_trail",
+    "dossier": "research/agents200/dossiers/164_t28_tt8.md",
+    "report": "research/agents200/reports/164_t28_tt8.md",
+    "code_hint": "apex/engine/paper.py _hard_stop_gain_trail"
+  },
+  {
+    "agent_id": 165,
+    "slug": "thr_hw",
+    "target": "thr_hw",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/165_thr_hw.md",
+    "report": "research/agents200/reports/165_thr_hw.md",
+    "code_hint": "apex/engine/council/thr_d1.py heavy_thrust and HwStrategy"
+  },
+  {
+    "agent_id": 166,
+    "slug": "thr_sis",
+    "target": "thr_sis",
+    "kind": "original_book",
+    "cluster": "08_fade_thr_controls_misc",
+    "dossier": "research/agents200/dossiers/166_thr_sis.md",
+    "report": "research/agents200/reports/166_thr_sis.md",
+    "code_hint": "apex/engine/council/thr_d1.py sister_thrust and SisStrategy"
+  },
+  {
+    "agent_id": 167,
+    "slug": "tp_c20_9y",
+    "target": "tp_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/167_tp_c20_9y.md",
+    "report": "research/agents200/reports/167_tp_c20_9y.md",
+    "code_hint": "apex/engine/council/c20_9y_tp60.py Strategy"
+  },
+  {
+    "agent_id": 168,
+    "slug": "trial_entry",
+    "target": "trial_entry",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/168_trial_entry.md",
+    "report": "research/agents200/reports/168_trial_entry.md",
+    "code_hint": "apex/engine/summit_policy.py ManagedSummit._check and apex/engine/summit_entry.py decision"
+  },
+  {
+    "agent_id": 169,
+    "slug": "trial_plan_pressure",
+    "target": "trial_plan_pressure",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/169_trial_plan_pressure.md",
+    "report": "research/agents200/reports/169_trial_plan_pressure.md",
+    "code_hint": "apex/engine/summit_policy.py ManagedSummit._own_exit and plan_for"
+  },
+  {
+    "agent_id": 170,
+    "slug": "trial_summit",
+    "target": "trial_summit",
+    "kind": "original_book",
+    "cluster": "02_conductor_and_summit",
+    "dossier": "research/agents200/dossiers/170_trial_summit.md",
+    "report": "research/agents200/reports/170_trial_summit.md",
+    "code_hint": "apex/engine/conductor.py AdaptiveConductor._summit_admit and apex/engine/summit.py take_now"
+  },
+  {
+    "agent_id": 171,
+    "slug": "ts_c20_9y",
+    "target": "ts_c20_9y",
+    "kind": "original_book",
+    "cluster": "03_c20_family",
+    "dossier": "research/agents200/dossiers/171_ts_c20_9y.md",
+    "report": "research/agents200/reports/171_ts_c20_9y.md",
+    "code_hint": "apex/engine/council/c20_9y_ts.py Strategy"
+  },
+  {
+    "agent_id": 172,
+    "slug": "s24_conductor_alt",
+    "target": "shadow24:conductor_alt",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/172_s24_conductor_alt.md",
+    "report": "research/agents200/reports/172_s24_conductor_alt.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 173,
+    "slug": "s24_conductor_f2",
+    "target": "shadow24:conductor_f2",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/173_s24_conductor_f2.md",
+    "report": "research/agents200/reports/173_s24_conductor_f2.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 174,
+    "slug": "s24_conductor_f6",
+    "target": "shadow24:conductor_f6",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/174_s24_conductor_f6.md",
+    "report": "research/agents200/reports/174_s24_conductor_f6.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 175,
+    "slug": "s24_conductor_f8",
+    "target": "shadow24:conductor_f8",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/175_s24_conductor_f8.md",
+    "report": "research/agents200/reports/175_s24_conductor_f8.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 176,
+    "slug": "s24_conductor_fd",
+    "target": "shadow24:conductor_fd",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/176_s24_conductor_fd.md",
+    "report": "research/agents200/reports/176_s24_conductor_fd.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 177,
+    "slug": "s24_conductor_fo",
+    "target": "shadow24:conductor_fo",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/177_s24_conductor_fo.md",
+    "report": "research/agents200/reports/177_s24_conductor_fo.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 178,
+    "slug": "s24_conductor_four",
+    "target": "shadow24:conductor_four",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/178_s24_conductor_four.md",
+    "report": "research/agents200/reports/178_s24_conductor_four.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 179,
+    "slug": "s24_conductor_g3",
+    "target": "shadow24:conductor_g3",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/179_s24_conductor_g3.md",
+    "report": "research/agents200/reports/179_s24_conductor_g3.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 180,
+    "slug": "s24_conductor_m",
+    "target": "shadow24:conductor_m",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/180_s24_conductor_m.md",
+    "report": "research/agents200/reports/180_s24_conductor_m.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 181,
+    "slug": "s24_conductor_p4",
+    "target": "shadow24:conductor_p4",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/181_s24_conductor_p4.md",
+    "report": "research/agents200/reports/181_s24_conductor_p4.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 182,
+    "slug": "s24_conductor_rg",
+    "target": "shadow24:conductor_rg",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/182_s24_conductor_rg.md",
+    "report": "research/agents200/reports/182_s24_conductor_rg.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 183,
+    "slug": "s24_conductor_rt",
+    "target": "shadow24:conductor_rt",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/183_s24_conductor_rt.md",
+    "report": "research/agents200/reports/183_s24_conductor_rt.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 184,
+    "slug": "s24_conductor_sl",
+    "target": "shadow24:conductor_sl",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/184_s24_conductor_sl.md",
+    "report": "research/agents200/reports/184_s24_conductor_sl.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 185,
+    "slug": "s24_conductor_ts",
+    "target": "shadow24:conductor_ts",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/185_s24_conductor_ts.md",
+    "report": "research/agents200/reports/185_s24_conductor_ts.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 186,
+    "slug": "s24_conductor_wp60",
+    "target": "shadow24:conductor_wp60",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/186_s24_conductor_wp60.md",
+    "report": "research/agents200/reports/186_s24_conductor_wp60.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 187,
+    "slug": "s24_conductor_xs",
+    "target": "shadow24:conductor_xs",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/187_s24_conductor_xs.md",
+    "report": "research/agents200/reports/187_s24_conductor_xs.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 188,
+    "slug": "s24_fade60",
+    "target": "shadow24:fade60",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/188_s24_fade60.md",
+    "report": "research/agents200/reports/188_s24_fade60.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 189,
+    "slug": "s24_n01_absorb",
+    "target": "shadow24:n01_absorb",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/189_s24_n01_absorb.md",
+    "report": "research/agents200/reports/189_s24_n01_absorb.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 190,
+    "slug": "s24_n01_ctl_flow",
+    "target": "shadow24:n01_ctl_flow",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/190_s24_n01_ctl_flow.md",
+    "report": "research/agents200/reports/190_s24_n01_ctl_flow.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 191,
+    "slug": "s24_n06_ctl_breadth",
+    "target": "shadow24:n06_ctl_breadth",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/191_s24_n06_ctl_breadth.md",
+    "report": "research/agents200/reports/191_s24_n06_ctl_breadth.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 192,
+    "slug": "s24_p02_clock",
+    "target": "shadow24:p02_clock",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/192_s24_p02_clock.md",
+    "report": "research/agents200/reports/192_s24_p02_clock.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 193,
+    "slug": "s24_p05_adaptive",
+    "target": "shadow24:p05_adaptive",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/193_s24_p05_adaptive.md",
+    "report": "research/agents200/reports/193_s24_p05_adaptive.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 194,
+    "slug": "s24_spot_dc12_t12_1130",
+    "target": "shadow24:spot_dc12_t12_1130",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/194_s24_spot_dc12_t12_1130.md",
+    "report": "research/agents200/reports/194_s24_spot_dc12_t12_1130.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 195,
+    "slug": "s24_spot_dc12_t12_first",
+    "target": "shadow24:spot_dc12_t12_first",
+    "kind": "shadow24_variant",
+    "cluster": "09_shadow24_variants",
+    "dossier": "research/agents200/dossiers/195_s24_spot_dc12_t12_first.md",
+    "report": "research/agents200/reports/195_s24_spot_dc12_t12_first.md",
+    "code_hint": "research/audits/doc210/rules.py, research/audits/doc210/isolated.py"
+  },
+  {
+    "agent_id": 196,
+    "slug": "sr_extremes_paper_book",
+    "target": "sr_extremes_paper_book",
+    "kind": "standalone_paper_book",
+    "cluster": "10_standalone_retired_and_crosscut",
+    "dossier": "research/agents200/dossiers/196_sr_extremes_paper_book.md",
+    "report": "research/agents200/reports/196_sr_extremes_paper_book.md",
+    "code_hint": "apex/static/sr-paper.js, apex/static/sr-history.js"
+  },
+  {
+    "agent_id": 197,
+    "slug": "retired_spot_dc12_t12_first_r002",
+    "target": "spot_dc12_t12_first_r002",
+    "kind": "retired_book",
+    "cluster": "10_standalone_retired_and_crosscut",
+    "dossier": "research/agents200/dossiers/197_retired_spot_dc12_t12_first_r002.md",
+    "report": "research/agents200/reports/197_retired_spot_dc12_t12_first_r002.md",
+    "code_hint": "apex/engine/paper.py"
+  },
+  {
+    "agent_id": 198,
+    "slug": "execution_fees_and_peak_to_loss",
+    "target": "execution_and_peak_to_loss",
+    "kind": "crosscut_specialist",
+    "cluster": "10_standalone_retired_and_crosscut",
+    "dossier": "research/agents200/dossiers/198_execution_fees_and_peak_to_loss.md",
+    "report": "research/agents200/reports/198_execution_fees_and_peak_to_loss.md",
+    "code_hint": "research/audits/doc210/net.py, apex/engine/paper.py"
+  },
+  {
+    "agent_id": 199,
+    "slug": "statistical_governance_and_controls",
+    "target": "statistical_governance",
+    "kind": "crosscut_specialist",
+    "cluster": "10_standalone_retired_and_crosscut",
+    "dossier": "research/agents200/dossiers/199_statistical_governance_and_controls.md",
+    "report": "research/agents200/reports/199_statistical_governance_and_controls.md",
+    "code_hint": "data/learning/report.md, research/shadow30/track.py"
+  },
+  {
+    "agent_id": 200,
+    "slug": "architecture_latency_and_evolution",
+    "target": "system_architecture_evolution",
+    "kind": "crosscut_specialist",
+    "cluster": "10_standalone_retired_and_crosscut",
+    "dossier": "research/agents200/dossiers/200_architecture_latency_and_evolution.md",
+    "report": "research/agents200/reports/200_architecture_latency_and_evolution.md",
+    "code_hint": "run_apex.py, apex/engine_main.py, apex/engine/paper.py, apex/static/insight-model.js"
+  }
+]

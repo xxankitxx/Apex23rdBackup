@@ -854,7 +854,8 @@ def learn(today: str = None):
     elif n and tot >= go:
         status = "GO — edge > 0 is now likely (size still uncertain)"
     elif n and (tot <= kill or n >= config.SPRT_MAX_TRADES):
-        status = "KILL — champion retired"
+        # 28 Dec: record-only evenings change nothing, so the report must not say the champion was retired
+        status = "KILL — champion retired" if config.LEARN_DECIDE else "KILL — limit reached, nothing changed (record-only)"
     else:
         status = "COLLECTING"
     s["scoreboard"] = {"n": n, "sum": round(tot, 2), "go_line": round(go, 1), "kill_line": round(kill, 1),
@@ -899,7 +900,10 @@ def learn(today: str = None):
                 alive.append((sum(x), v))
         if alive:
             change = max(alive)[1]
-            lines.append(f"Champion `{champ}` hit KILL → replaced by `{change}` (best surviving record). Scoreboard restarts.")
+            lines.append(f"Champion `{champ}` hit KILL → replaced by `{change}` (best surviving record). Scoreboard restarts."
+                         if config.LEARN_DECIDE else
+                         f"Champion `{champ}` reached the KILL line. With decisions on it would be replaced by `{change}` "
+                         "(best surviving record). Record-only: the champion and its scoreboard stay as they are.")
         else:
             lines.append("**Every registered variant is in KILL territory: the v1 hypothesis has no edge. "
                          "Paper trading continues for data, but a new hypothesis is needed (owner decision).**")
@@ -912,7 +916,8 @@ def learn(today: str = None):
         s["log"].append({"day": today, "event": "champion", "from": champ, "to": change})
         s["champion"], s["champion_since"] = change, today
         g0, k0 = sprt_lines(0)
-        s["scoreboard"] = {"n": 0, "sum": 0.0, "go_line": round(g0, 1), "kill_line": round(k0, 1), "sd_obs": None}
+        if config.LEARN_DECIDE:                 # record-only puts the champion back, so its scoreboard must stay too
+            s["scoreboard"] = {"n": 0, "sum": 0.0, "go_line": round(g0, 1), "kill_line": round(k0, 1), "sd_obs": None}
         s["streak"] = {}
         s["gate_streak"] = {}
 
