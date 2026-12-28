@@ -1,0 +1,12 @@
+195H books 170 same books True | numbers checked 1700 differ 0 | columns in the file 20 has a name column False
+sums {'n': 51122, 'positive': 21851, 'negative': 29271, 'observed': 50993, 'quality': 45585, 'qual_win': 19358, 'qual_loss': 26227, 'no_green_loss': 6752, 'peak_ge5_loss': 4688, 'peak_ge10_loss': 1323}
+195I days 46 numbers checked 736 differ 0
+above zero 29 | ended lower 20 | at or below zero 12 | in December 6
+       day      high       end      fall
+2026-12-08 227620.37  69393.73 158226.64
+2026-12-15  88020.42 -23950.49 111970.91
+2026-10-22   6315.46 -53606.98  59922.44
+2026-10-27  18024.55 -24239.55  42264.11
+2026-12-14   3285.64 -28298.23  31583.87
+2026-12-21  11150.80 -15257.04  26407.84
+2026-12-04  21359.74  -4626.88  25986.62

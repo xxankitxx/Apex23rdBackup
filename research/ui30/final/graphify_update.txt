@@ -1,0 +1,64 @@
+Updating code graph in . (no LLM needed)...
+[graphify watch] 3128 file(s) not classified (no supported extension or shebang), skipped: .gitignore, .graphifyignore, 02.patch, 03d3678ae0df920f_0, 0601e8d8ad3e2efb_0, 0655d0549858ea0c_0 (+3122 more)
+[graphify watch] warning: 3128 of 10889 files seen (29%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+[graphify watch] Incremental: re-extracting 5422 of 7761 scanned files that changed since the last build.
+  AST cache: 706/5533 files served from cache (12%); 4827 to extract
+  AST extraction: 100/4827 uncached files (2%) [16 workers]
+  AST extraction: 200/4827 uncached files (4%) [16 workers]
+  AST extraction: 300/4827 uncached files (6%) [16 workers]
+  AST extraction: 400/4827 uncached files (8%) [16 workers]
+  AST extraction: 500/4827 uncached files (10%) [16 workers]
+  AST extraction: 600/4827 uncached files (12%) [16 workers]
+  AST extraction: 700/4827 uncached files (14%) [16 workers]
+  AST extraction: 800/4827 uncached files (16%) [16 workers]
+  AST extraction: 900/4827 uncached files (18%) [16 workers]
+  AST extraction: 1000/4827 uncached files (20%) [16 workers]
+  AST extraction: 1100/4827 uncached files (22%) [16 workers]
+  AST extraction: 1200/4827 uncached files (24%) [16 workers]
+  AST extraction: 1300/4827 uncached files (26%) [16 workers]
+  AST extraction: 1400/4827 uncached files (29%) [16 workers]
+  AST extraction: 1500/4827 uncached files (31%) [16 workers]
+  AST extraction: 1600/4827 uncached files (33%) [16 workers]
+  AST extraction: 1700/4827 uncached files (35%) [16 workers]
+  AST extraction: 1800/4827 uncached files (37%) [16 workers]
+  AST extraction: 1900/4827 uncached files (39%) [16 workers]
+  AST extraction: 2000/4827 uncached files (41%) [16 workers]
+  AST extraction: 2100/4827 uncached files (43%) [16 workers]
+  AST extraction: 2200/4827 uncached files (45%) [16 workers]
+  AST extraction: 2300/4827 uncached files (47%) [16 workers]
+  AST extraction: 2400/4827 uncached files (49%) [16 workers]
+  AST extraction: 2500/4827 uncached files (51%) [16 workers]
+  AST extraction: 2600/4827 uncached files (53%) [16 workers]
+  AST extraction: 2700/4827 uncached files (55%) [16 workers]
+  AST extraction: 2800/4827 uncached files (58%) [16 workers]
+  AST extraction: 2900/4827 uncached files (60%) [16 workers]
+  AST extraction: 3000/4827 uncached files (62%) [16 workers]
+  AST extraction: 3100/4827 uncached files (64%) [16 workers]
+  AST extraction: 3200/4827 uncached files (66%) [16 workers]
+  AST extraction: 3300/4827 uncached files (68%) [16 workers]
+  AST extraction: 3400/4827 uncached files (70%) [16 workers]
+  AST extraction: 3500/4827 uncached files (72%) [16 workers]
+  AST extraction: 3600/4827 uncached files (74%) [16 workers]
+  AST extraction: 3700/4827 uncached files (76%) [16 workers]
+  AST extraction: 3800/4827 uncached files (78%) [16 workers]
+  AST extraction: 3900/4827 uncached files (80%) [16 workers]
+  AST extraction: 4000/4827 uncached files (82%) [16 workers]
+  AST extraction: 4100/4827 uncached files (84%) [16 workers]
+  AST extraction: 4200/4827 uncached files (87%) [16 workers]
+  AST extraction: 4300/4827 uncached files (89%) [16 workers]
+  AST extraction: 4400/4827 uncached files (91%) [16 workers]
+  AST extraction: 4500/4827 uncached files (93%) [16 workers]
+  AST extraction: 4600/4827 uncached files (95%) [16 workers]
+  AST extraction: 4700/4827 uncached files (97%) [16 workers]
+  AST extraction: 4800/4827 uncached files (99%) [16 workers]
+  AST extraction: 4827/4827 uncached files (100%) [16 workers]
+  warning: 654 code file(s) yielded no symbols (3.15 MB) — a data file, or source this extractor models no symbols for: apex/static/book-names.js, research/loss30/agents/01_work/real.py, research/loss30/agents/01_work/trace.py, research/loss30/agents/02_work/d1.py, research/loss30/agents/03_work/raw.py (+649 more)
+[graphify watch] community set changed since labeling (208 saved labels, 3700 communities now; renamed 484 community(ies) by their hub). Run `graphify label` to refresh names with the LLM.
+[graphify] backed up curated graph (5 files) -> 2026-12-26/
+Graph has 108562 nodes (above 5000 limit). Building aggregated community view...
+graph.html written (aggregated: 3700 community nodes, 6406 cross-community edges)
+Tip: run with --obsidian for full node-level detail.
+[graphify watch] Rebuilt: 108562 nodes, 249388 edges, 3700 communities
+[graphify watch] graph.json, graph.html and GRAPH_REPORT.md updated in graphify-out
+Code graph updated. For doc/paper/image changes run /graphify --update in your AI assistant.
+Tip: set GEMINI_API_KEY or GOOGLE_API_KEY to use Gemini for semantic extraction.

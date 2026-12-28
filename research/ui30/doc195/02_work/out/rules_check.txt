@@ -1,0 +1,43 @@
+60 distinct purchases of 23 and 24 Dec; price written minus the whole-quantity cost on the next frame, %  (minus = too kind)
+ all n 60
+    as booked today              mean -0.013  typical miss 0.427  worst -1.12 / +1.30
+    last price when above it     mean +0.101  typical miss 0.351  worst -0.96 / +1.38
+    same, only for "touch"       mean +0.045  typical miss 0.388  worst -1.12 / +1.38
+    moved by the last price      mean +0.031  typical miss 0.333  worst -1.09 / +1.52
+ account 8 n 8
+    as booked today              mean -0.608  typical miss 0.608  worst -1.12 / -0.19
+    last price when above it     mean -0.038  typical miss 0.157  worst -0.36 / +0.32
+    same, only for "touch"       mean -0.340  typical miss 0.379  worst -1.12 / +0.13
+    moved by the last price      mean +0.058  typical miss 0.182  worst -0.27 / +0.42
+ touch n 22
+    as booked today              mean -0.005  typical miss 0.418  worst -1.03 / +1.30
+    last price when above it     mean +0.153  typical miss 0.310  worst -0.50 / +1.38
+    same, only for "touch"       mean +0.153  typical miss 0.310  worst -0.50 / +1.38
+    moved by the last price      mean +0.017  typical miss 0.286  worst -0.53 / +1.52
+ sweep n 38
+    as booked today              mean -0.018  typical miss 0.432  worst -1.12 / +1.15
+    last price when above it     mean +0.072  typical miss 0.375  worst -0.96 / +1.15
+    same, only for "touch"       mean -0.018  typical miss 0.432  worst -1.12 / +1.15
+    moved by the last price      mean +0.038  typical miss 0.361  worst -1.09 / +1.05
+ without the account n 52
+    as booked today              mean +0.079  typical miss 0.399  worst -0.96 / +1.30
+    last price when above it     mean +0.123  typical miss 0.381  worst -0.96 / +1.38
+    same, only for "touch"       mean +0.104  typical miss 0.389  worst -0.96 / +1.38
+    moved by the last price      mean +0.026  typical miss 0.357  worst -1.09 / +1.52
+account in Rs: next frame minus booked 5008 | next frame minus the floor 387
+
+592 purchases of four part-days, price written minus the next new ask, % (minus = too kind)
+  all                            n 592 the ask on the screen      mean -0.058  typical miss 0.737
+  all                            n 592 last price when above it   mean +0.118  typical miss 0.618
+  all                            n 592 moved by the last price    mean -0.024  typical miss 0.509
+  quote from before the signal   n 292 the ask on the screen      mean -0.035  typical miss 0.807
+  quote from before the signal   n 292 last price when above it   mean +0.257  typical miss 0.598
+  quote from before the signal   n 292 moved by the last price    mean +0.024  typical miss 0.423
+  quote from after the signal    n 300 the ask on the screen      mean -0.080  typical miss 0.669
+  quote from after the signal    n 300 last price when above it   mean -0.018  typical miss 0.637
+  quote from after the signal    n 300 moved by the last price    mean -0.069  typical miss 0.594
+by day, ask on the screen / dearer / moved:
+   2026-10-28 39 [np.float64(-0.131), np.float64(-0.038), np.float64(-0.133)]
+   2026-11-17 146 [np.float64(-0.152), np.float64(0.057), np.float64(-0.083)]
+   2026-12-08 193 [np.float64(-0.112), np.float64(0.128), np.float64(-0.069)]
+   2026-12-23 214 [np.float64(0.068), np.float64(0.179), np.float64(0.078)]

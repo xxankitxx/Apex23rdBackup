@@ -1,0 +1,43 @@
+Agent 20, document 195. DESIGN, written 25 Dec 2026 13:09, before any result was joined to any level fact of the two books.
+Seen before writing: document 195's own paragraph (35 broken: 7 won, +83,832; 25 not broken: 7 won), its four example trades, the counts of
+other agents (01 to 04), how often each event occurs (e5, e6: counts only). Not seen: any result split by a level.
+
+WHO
+  Pullback = apex_edge, Opening range = spot_orb45, from the engine's own day files, 19 Oct to 24 Dec 2026. MAIN GROUP: both live books together,
+  146 different trades (142 with recorded option levels). Also each book alone, and the account (334 trades, 228 with levels; 39 of them are the pair's).
+RESULT of a trade: sold at the recorded best bid, bought at the recorded best ask, less the project's charges for the recorded units, in % of the price
+  paid. For the account on 23 and 24 Dec: the real paper net.
+LEVELS are frozen at the purchase: option = sr_in of the trade (nearest support, nearest resistance). Nifty = day's high or low up to the second before
+  the purchase, previous session's high, low, close as the engine had them (day_levels.json).
+ONE ZONE (document 195, 5.2): option 0.4 % of its price (0.15 to 3 rupees); Nifty half of sigma15 (1.5 to 6 points, 3 if unknown).
+The Opening range book BUYS the break of the day's own extreme, so that extreme is never counted as a wall in front of it.
+
+SIX QUESTIONS (one setting each, expected direction in brackets, as a level trader would say)
+ 1 ROOM, OPTION   nearest recorded resistance under 2.5 % above the price paid, against 2.5 % or more or none (the middle trade has 2.6 %). [worse]
+ 2 ROOM, NIFTY    the nearest Nifty level ahead (day extreme, previous high, low, close; more than one zone away) stands closer than the Nifty move
+                  that would lift the option by 10 % (0.10 x price / delta, about 30 points), against farther or none. [worse]
+ 3 AT A WALL      a level ahead within one zone at the purchase: the option's resistance, a Nifty level, or an open-interest wall. [worse]
+ 4 SUPPORT LOST   the option's whole quote goes under the nearest support and the bid does not come back to it for 60 seconds. Known 60 s after. [falls on]
+ 5 SUPPORT REGAINED  whole quote under the support, bid back at or over it within 60 seconds (first such case in the trade). Known then. [rises]
+ 6 RESISTANCE PASSED  the bid goes over the nearest resistance of the purchase (first time). Known then. [runs on]
+MEASURE
+  1 to 3: average result of the "yes" trades minus the "no" trades, compared inside each book and then combined (weights n1*n2/(n1+n2)).
+  4 to 6: what holding added: bid at the real sale against the bid one second after the moment it was known, in %. Charges are the same both ways.
+          Second reading, needed to blame the LEVEL and not the price: the same thing for trades of the same book, on any day, open at the same age with a
+          gain within 2 points, where the event had not happened (three or more such trades), subtracted.
+  Quote used: best bid and ask no older than 5 seconds. Sold before the event is known = not counted in 4.
+  Whole days are drawn again 10,000 times. 95 % range, and the range corrected for six questions (99.17 %).
+  First half of the days against second half. Trades, days, won, lost for yes and no.
+A QUESTION SURVIVES ONLY IF, in the main group: (a) the corrected range leaves out zero, (b) both halves have the same sign, (c) 1 to 3: both books have
+  the same sign; 4 to 6: the comparison with equal trades has the same sign and its 95 % range leaves out zero, (d) the two-year bench says the same
+  (same sign, 95 % range leaves out zero). Otherwise: not shown, with the smallest effect it could have seen (3.48 x standard error).
+TWO-YEAR BENCH (471 sessions, 14 Nov 2024 to 16 Oct 2026, the pair's own rules, research/live23dec/M/out2, middle version; database history.db)
+  Asked for: 2 and the Nifty part of 3. Zone 2.5 points (sigma15 stands at its floor of 5 in most live trades).
+  Extra, decided now: 1, the option part of 3, and 4, 5, 6, with the option's levels rebuilt from its real one-minute bars by the engine's own rules
+  (strike_levels.py) and its seconds rebuilt as M did; bid = price less 0.15 %, ask = price plus 0.07 %.
+  Halves: first and second half of the 471 sessions.
+COMPANION, not a test: rank correlation of room with result (1 and 2).
+COUNT OF LOOKS: 6 questions x 4 groups on the recorded days (only the main group decides), 6 on the bench, 2 companions.
+None of the 46 recorded days is fresh: they have been studied many times. On the bench days a learned model already had the distance to the day's
+extreme among its 30 readings and found nothing (docs/187 H, N/learn.py); the pair's own trades were not split by levels there before today.
+Fri Dec 25 13:09:16 IST 2026

@@ -1,0 +1,20 @@
+=== now2
+10:14:05 +64 | HOLD | 3 of 9 answered |  | 
+10:14:06 +53 | HOLD | 5 of 9 answered | −10: 2 answers joined | high +53 · low +53
+10:14:14 +45 | HOLD | 6 of 9 answered | −9: Market evidence joined | high +53 · low +45
+10:14:15 +53 | HOLD | 5 of 9 answered | +9: Market evidence left | high +53 · low +45
+10:14:16 +45 | HOLD | 6 of 9 answered | −9: Market evidence joined | high +53 · low +45
+10:14:17 +52 | HOLD | 7 of 9 answered | +8: Option chart joined | high +53 · low +45
+--- silence 1
+   in it: +52 HOLD | 7 of 9 answered | paused · 7 s old
+10:14:31 +73 | HOLD | 4 of 9 answered | +20: 3 answers left | high +73 · low +45
+10:14:31 +61 | HOLD | 6 of 9 answered | −12: 2 answers joined | high +73 · low +45
+--- silence 2
+   in it: +61 HOLD | 6 of 9 answered | paused · 7 s old
+10:14:44 +73 | HOLD | 4 of 9 answered | +12: 2 answers left | high +73 · low +45
+10:14:45 +61 | HOLD | 6 of 9 answered | −12: 2 answers joined | high +73 · low +45
+--- silence 3
+   in it: +61 HOLD | 6 of 9 answered | paused · 8 s old
+10:15:00 +73 | HOLD | 4 of 9 answered | +12: 2 answers left | high +73 · low +45
+10:15:01 +61 | HOLD | 6 of 9 answered | −12: 2 answers joined | high +73 · low +45
+at the end: ▲ 8 up since 10:14 (was +53 on 5 answers) | high +73 · low +45 | Charges in and out not known yet | If sold now: waiting for bids

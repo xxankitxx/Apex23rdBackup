@@ -1,0 +1,16 @@
+before  ms a publication: median 57.62 mean 61.69 95th 143.14 worst 266.22
+after   ms a publication: median 60.09 mean 61.73 95th 132.69 worst 293.82
+same publication, after minus before: median -0.93 middle 80 % mean -1.016 | publications 300 after 60 to warm up, held 190
+processor time a publication 51.02 -> 50.16 ms | whole run 41 s
+rows 150 150 the same apart from the new fields: true | last snapshot the same: true
+bytes 744093 -> 747841 +3748 = +0.50 % a row 4961 -> 4986
+entries 19 bytes each 166 | sums 2 bytes each 171
+{"minute":"11:06","publications":120,"all":134,"listed":7,"lost":0,"noFuture":{"no trade":65},"market":{"late print":47,"no trade":80},"FUT":{"no trade":6,"late print":1}}
+{"minute":"11:07","publications":120,"all":144,"listed":8,"lost":0,"market":{"no trade":90,"late print":46},"noFuture":{"no trade":27},"FUT":{"no trade":7,"late print":1}}
+{"chart":"FUT","why":"recorder started","kind":"started","new":[1798090560,1798090556,1798090560]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":7,"watched":0,"lost":0,"old":[1798090560,1798090556,1798090560],"new":[1798090565,1798090563,1798090564.98]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":7,"watched":1,"lost":0,"old":[1798090566,1798090564,1798090565.77],"new":[1798090573,1798090571,1798090572.76]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":5,"watched":2,"lost":0,"undecided":1,"old":[1798090575,1798090573,1798090574.75],"new":[1798090579.5,1798090578,1798090579.15]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":5,"watched":0,"lost":0,"old":[1798090579.5,1798090578,1798090579.15],"new":[1798090584.5,1798090583,1798090584.36]}
+{"chart":"FUT","why":"late print","kind":"erased","by":1,"watched":3,"lost":0,"old":[1798090587,1798090586,1798090586.98],"new":[1798090588.5,1798090585,1798090588.44]}
+notes []

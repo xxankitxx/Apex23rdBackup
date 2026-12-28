@@ -1,0 +1,3 @@
+import fs from 'node:fs';import path from 'node:path';const dir=process.argv[2],f=fs.readdirSync(dir).filter(x=>x.endsWith('.cpuprofile')).sort().at(-1),p=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
+const self=new Map(),by=new Map(p.nodes.map(n=>[n.id,n]));p.samples.forEach((id,i)=>{const n=by.get(id),k=n.callFrame.functionName+' '+path.basename(n.callFrame.url)+':'+n.callFrame.lineNumber;self.set(k,(self.get(k)||0)+(p.timeDeltas[i]||0));});
+const tot=[...self.values()].reduce((a,b)=>a+b,0);for(const [k,v] of [...self].sort((a,b)=>b[1]-a[1]).slice(0,25))console.log((100*v/tot).toFixed(1).padStart(5)+'%',(v/1e3).toFixed(0).padStart(7)+'ms',k);

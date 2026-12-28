@@ -1,0 +1,16 @@
+8491ae3f9af325eda1948ded *fix/a/insight-levels.js
+8b593c9928e77a09468e45a2 *fix/b/insight-levels.js
+== time with a trade open
+24 10:00:00 10:08:00 publications 613 microseconds per call, 25/50/75/90 %
+   present file       first call 2259 / 2905 / 3879 / 6398   repeated call 1096 / 1311 / 1744
+   with the cards     first call 3519 / 4671 / 6303 / 9278   repeated call 1217 / 1470 / 1945
+   cards, switch on   first call 4066 / 5322 / 7319 / 11449   repeated call 1223 / 1461 / 1884
+   size of the added part in the row, bytes 50/90/100 % 5064 / 5544 / 6021
+== the same points
+fut 23 {"LEVEL_HISTORY_REPAIR":true}   compared 28625 different 0  cpu 41
+fut 24 {"LEVEL_HISTORY_REPAIR":false}   compared 28556 different 0  cpu 27
+full 23 {"LEVEL_HISTORY_REPAIR":true} 14:00:00 14:15:00 compared 1090 different 0 rows with cards 1090 cpu 18
+full 24 {"LEVEL_HISTORY_REPAIR":false} 09:40:00 09:55:00 compared 1146 different 0 rows with cards 1146 cpu 17
+G1 (11_zones_added.patch): 7 of 7 test files pass, 97 named checks
+G2 (11_zones_added.patch 11_zones_switch.patch 11_record.patch): 8 of 8 test files pass, 77 named checks
+== end

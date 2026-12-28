@@ -1,0 +1,17 @@
+ok call setup on chart candles · 15m closed before the 5m chart bounce, then the next 1m
+ok docs 183 C-04 · the 10:13 rolling example is an early indication and the chart setup is waiting
+ok put mirrors the call exactly and the mirror is labelled a design choice
+ok matrix · futures and eight contracts with source, expiry, time, importance, progress and flag
+ok every missing strike carries its own reason and earns nothing
+ok reconnect, sampling gap and a late minute summary withhold the sequence
+ok held strike outside the eight gets its own pair, an explicit reason and no points
+ok no future pivot, summary or packet is ever read
+ok invalidated and failed setups are shown, never counted as consent
+ok futures conflict keeps a seen sequence pending
+ok decay · lines both mirrored premiums sit under are left out on any day
+ok a swing line inside its own rounding bound is not a direction
+ok prominence ranking replaces the newest-wiggle rule and the watched pair gets no precedence
+ok one vote per role · repeats, reselection and re-reads never add points
+ok a producer record for the owner sequence is read end to end
+15 checks passed, 0 failed
+PASS ideas182_avwap

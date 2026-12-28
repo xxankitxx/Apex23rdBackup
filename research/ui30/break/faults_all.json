@@ -1,0 +1,1158 @@
+{
+ "faults": [
+  {
+   "id": "K1-1",
+   "grade": "A",
+   "seen": "The card says 'Pullback after a strong Nifty move, SIGNAL, NOT BOUGHT YET' and the box of that very book right under it says 'PULLBACK no signal near'. The same words also stand in both boxes for 0.5 s after a sale, before the engine's own text comes.",
+   "where": "full_loss 11:06:54.0 (1.0 s); chain1 10:26:54, 10:30:54, 10:34:57 (1.0 to 1.5 s); chain5, chain8, chain9; widths 1366, 1536, 1920. After the sale: full_orb 10:26:48.5, full_apex 09:45:54.5",
+   "evidence": "D:/ApexOptions/research/ui30/break/K1/pics/chain5_1026491.jpg, w1366_1026542.jpg, chain1_1030543.jpg, full_apex_0945547.jpg. 9 of 15 signals (in the other 6 an older text still stood there) and 11 sales. Live a signal can wait up to 3 s (config ENTRY_FILL_MAX_S).",
+   "cause": "apex/engine/decision_commentary.py:468-474 returns before out['books'] while the mode is PENDING, so app.js:2653 waits() has no text, and live-card.js:141 falls back to 'no signal near', which is a statement and not a missing value.",
+   "fix": "live-card.js:141: replace  txt(w.text) || (w.used ? 'done for today' : 'no signal near')  with  wait ? (w.src === t.src ? 'signal now' : 'after this signal') : txt(w.text) || (w.used ? 'done for today' : '–').  Tried on a copy: fx_chain1_1026543.jpg.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K1-2",
+   "grade": "A",
+   "seen": "At the most interesting moment the score disappears. From the signal to the purchase the big total is a dash, the word is WAITING and all nine tiles are empty: +50, then a dash for 1.0 s, then +51.",
+   "where": "Every signal: full_loss 11:06:54.0 (1.0 s), full_apex 09:28:57.5 (0.5 s), full_orb 10:00:13.5 (0.5 s), pending 10:00:02 (12 s), chains 1 to 5, 8 and 9. Live up to 3 s, at most 10 s with the late look.",
+   "evidence": "13 of 13 signals blank for their whole length (blank.mjs). Pictures chain5_1026491.jpg, chain4_1027138.jpg, w1366_1026542.jpg in D:/ApexOptions/research/ui30/break/K1/pics.",
+   "cause": "apex/static/insights.js:278-290 remember() looks only at the strike at the money. The signal is for another strike (one or two in the money), although the evidence already holds that option in own.candidates (up to 16 options, insight-model.js:1070-1087).",
+   "fix": "insights.js:286, before 'const near=':  const called=s.pos_pending?.key ? own.candidates?.get(s.pos_pending.key) : null; if(called){ const o=own.candidates.get(`NIFTY|OPT|${s.w0}|${called.strike}|${called.side==='CE'?'PE':'CE'}`); note(called); if(o) note(o); pick={side:called.side,strike:called.strike,since:null,other:o?{side:o.side,strike:o.strike}:null}; shelve(s.published_s); return; }  Tried on a copy: 0 s blank in 4 of 4 signals.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K1-3",
+   "grade": "A",
+   "seen": "The caption over the line gives a wrong starting figure for the whole trade. In the losing trade the card shows +51 at the purchase, and 4 s later says 'No change since bought (was +31)'. In another trade it says '52 up since bought (was +4)' although +41 stood there at the purchase.",
+   "where": "15 of 15 purchases: full_loss +51 against 'was +31'; full_apex −26 against −15; full_orb −7 against +6; chain1 +54/+36, +58/+37, −17/−40; chain2 +41/+4; chain3, 4, 5, 6, 7; 1366 and 1920",
+   "evidence": "Off by 11 to 37 points (sinceb.mjs). Pictures chain2_1216142.jpg and chain2_121800.jpg, w1366_102705.jpg. The answers go from 4 to 6 to 7 of 9 in the first 1 to 4 s, 20 s if one stays out. In 3 of 11 purchases the word was also taken back within 1 to 2 s.",
+   "cause": "apex/static/score-trail.js:121-122 words() calls the first total with ALL answers 'since bought', but push() takes that total only when every answer is there or after 20 s.",
+   "fix": "score-trail.js:122: replace  (s.atStart ? ' since bought' : ' since ' + hm(s.at)) + ' (was ' + (sg(s.v) || '0') + (s.n !== v.n ? ' on ' + s.n + ' answers' : '') + ')'  with  (!s.atStart ? ' since ' + hm(s.at) : s.at - v.tin <= 1.5 ? ' since bought' : ' since the first ' + s.n + ' answers') + ' (was ' + (sg(s.v) || '0') + (s.n !== v.n && !(s.atStart && s.at - v.tin > 1.5) ? ' on ' + s.n + ' answers' : '') + ')'.  Tried, fits at 1366 (fx_loss_110705.jpg). Two cases of tests/live_card_25dec.cjs (lines 12 and 13) pin the old words.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K1-4",
+   "grade": "B",
+   "seen": "Under '7 of 9 answered' the small text 'at the +20 line' or 'at the −20 line' comes and goes, often for half a second.",
+   "where": "full_orb, ce_trade, full_apex, chain2, whenever the total is near 20",
+   "evidence": "full_orb 39 times in 26 min, 15 of them under 2 s, shortest 0.5 s; ce_trade 22 (10 under 2 s); full_apex 15 (9 under 2 s); chain2 5. Count: small1.mjs note \"line\" NAME on D:/ApexOptions/research/ui30/break/K1/logs.",
+   "cause": "apex/static/insights.js:319 writes the line text for as long as the steady word is holding back, which starts and ends with every small wobble round 20.",
+   "fix": "insights.js:319: delete the line  else if(said.crossing) line='at the '+whole(said.crossing)+' line';  Tried: 0 times. tests/live_view_25dec.cjs:49 pins the old text and must expect ''.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K1-5",
+   "grade": "B",
+   "seen": "Without a trade the option on the card (or in NEXT CANDIDATE after a sale) jumps to the next strike and back, and the total jumps with it: '25350 PUT +62', half a second '25400 PUT +43', then again +62.",
+   "where": "full_apex 09:28:31 to 09:28:41 and 09:46:43; ce_trade 12:16:58.0, 12:17:08.5, 12:17:30.0, 12:17:43.5; also 10:26:55.5 and 10:30:52",
+   "evidence": "full_apex 8 changes in 130 s without a trade, 4 times there and back in 2 to 5 s; ce_trade 9 changes in 109 s, 4 times there and back in 0.5 to 2.5 s (flips.mjs). In 11 quiet minutes 0 changes.",
+   "cause": "apex/static/insights.js:286 follows s.atm at once; when the Nifty stands between two strikes the strike at the money changes every few seconds.",
+   "fix": "insights.js:183 add  let shownAt=null, atmSince=null;  and before 'const near=':  if(shownAt==null || !own.candidates?.has(`NIFTY|OPT|${s.w0}|${shownAt}|CE`) && !own.candidates?.has(`NIFTY|OPT|${s.w0}|${shownAt}|PE`)) { shownAt=s.atm; atmSince=null; } else if(s.atm===shownAt) atmSince=null; else if((atmSince??=s.published_s)<=s.published_s-10) { shownAt=s.atm; atmSince=null; }  then use shownAt instead of s.atm inside near().  Tried: in the same seconds 8 changes to 0 and 5 to 0.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K1-6",
+   "grade": "B",
+   "seen": "When the data stops, the sentence 'data check · feed silent: no quote on any instrument for 3 s' runs out of its column and across the drawing of the score line.",
+   "where": "gap / full_apex 09:45:05.5 to 09:45:08.0, at 1536 and at 1366",
+   "evidence": "The text ends at 598 px. Its column ends at 538 px at 1536 (60 px over) and at 478 px at 1366 (120 px over). Pictures gap_0945057.jpg and gap1366_0945057.jpg.",
+   "cause": "apex/static/insights.js:312 hands the engine's whole reason through (guard.py:88-90, about 60 characters); live-card.css:40 sets white-space:nowrap and .lc-note (line 43) has no limit.",
+   "fix": "insights.js:312:  .replace(/^data guard · .*/,'data check')  instead of  .replace(/^data guard · /,'data check · ').  Also live-card.css:43:  .lc-count,.lc-note{overflow:hidden;text-overflow:ellipsis}.  The first part was tried: fx_gap_0945057.jpg.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K1-7",
+   "grade": "C",
+   "seen": "A signal that is given up (no price in time, or not affordable) simply vanishes after some seconds. The card goes back to 'No trade open' and 'SIGNALS NOT TAKEN TODAY' still says 'None'.",
+   "where": "Made-up chains 8 (11:06:45 to 11:06:54.5) and 9 (10:27:03.0); not seen with a real engine",
+   "evidence": "Pictures chain8_1106547.jpg and chain9_1027037.jpg. In the account's own record (data/paper/conductor_*.jsonl) 36 of 48 signals were let go on 9 Nov, none of 181 on the 31 days since.",
+   "cause": "apex/engine/conductor.py:408 NOT_TAKEN = ('rule_block','occupied','pending') has neither 'release' (line 957) nor 'unaffordable' (line 945), so _note_refused never lists them.",
+   "fix": "conductor.py:408: NOT_TAKEN = (\"rule_block\", \"occupied\", \"pending\", \"release\", \"unaffordable\"). Both rows already carry book, key, time and why. It changes only the list on the screen, no trading rule. Not tried.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K1-8",
+   "grade": "C",
+   "seen": "The small card FUTURES LEVELS says 'Waiting for the levels' for 7.5 s after the option shown changes, though the levels are those of the Nifty future. The words '3 s old' come and go on it.",
+   "where": "ce_trade 12:16:14.0 (7.5 s, also with the folds open); age tag in ce_trade, full_orb, full_apex",
+   "evidence": "Age tag 35 times in 23 min (ce_trade), 12 in 29 (full_orb), 12 in 19 (full_apex), 0.5 to 11.5 s each (small1.mjs small1 \"Waiting\" and \"old\").",
+   "cause": "apex/static/insights.js:231-272 note() keeps the levels in the memory of one option; live-card.js:166 shows the age from LIM.tag = 3 s while a new map often takes longer.",
+   "fix": "insights.js: a shared  let nearMap=null;  in note() after the loop over levels/oi/tilt:  if(map) nearMap={v:map,at}; else if(nearMap && at-nearMap.at<60 && (!m.levels || m.levels.at<nearMap.at)) m.levels={v:{...nearMap.v,line:room(nearMap.v,a.side)},at:nearMap.at};  and live-card.js:166 LIM.say (10 s) instead of LIM.tag. Not tried.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K1-9",
+   "grade": "C",
+   "seen": "At every sale the per cent beside the result vanishes and 'best +₹21,240' jumps to the left into its place.",
+   "where": "Every sale, for example full_apex 09:45:54.5, full_loss 11:10:51",
+   "evidence": "Pictures full_apex_0945547.jpg, o_loss_1110512.jpg, chain9_1027037.jpg",
+   "cause": "apex/static/app.js:2718 the sold branch of compute() sets netRs but no netPct, so live-card.js prints nothing there.",
+   "fix": "app.js:2696 add  mem.debit = debit;  after the netPct line, and in the sold branch after  netRs: v.receipt.rs  add  , netPct: mem.debit > 0 && Number.isFinite(v.receipt.rs) ? 100 * v.receipt.rs / mem.debit : null.  Tried: '+21.4 %' stays (fx_gap_0945547.jpg). After a reload it stays empty as today.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K1-10",
+   "grade": "C",
+   "seen": "Right after a purchase the card says 'best −₹92', and in one case 'best +₹431' while the profit is −₹232 and was never positive. In the data pause 'best' keeps climbing while PROFIT NOW stands still.",
+   "where": "First 1.5 s of every pullback put bought (8 purchases): full_loss 11:06:55, chain1 10:26:55 and 10:30:55, chain5, 6, 7, 1366, 1920; chain2 12:16:14; pause 09:45:10 to 09:45:19",
+   "evidence": "Pictures chain5_1026501.jpg, chain6_1026486.jpg, chain7_1110511.jpg, w1920_1026552.jpg, chain2_1216142.jpg; gap_094520.jpg: best goes from +₹15,269 to +₹17,808 while PROFIT NOW stays at +₹14,268.",
+   "cause": "apex/static/app.js:2687 and 2693: mem.best takes the engine's best_prem, which starts at the rule's entry price and not at the account's fill, and it is raised while the printed price is old.",
+   "fix": "app.js:2693:  bestRs: debit === null || !(mem.best > 0) || mem.best * qty <= debit ? null : mem.best * qty - debit  (tried: no negative best). For the pause: at line 2687 do not raise mem.best while the page is stale or the mark is old (not tried).",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K1-11",
+   "grade": "C",
+   "seen": "'If sold now, after charges' is at times larger than PROFIT NOW right above it, which cannot be, because selling costs money. Worst case: PROFIT NOW +₹275, under it 'about +₹2,614'.",
+   "where": "full_orb 10:09:45.0; all held tapes",
+   "evidence": "Larger in 10 to 23 % of the time held; by more than ₹1,000 in up to 3.4 %; with the opposite sign in up to 2.2 % (soldnow.mjs).",
+   "cause": "apex/static/live-card.js:129 prints the sale estimate, which comes about once a second with the evidence, beside a profit that follows every price; it is 1 to 1.5 s behind.",
+   "fix": "live-card.js:129:  rs(num(t?.netRs) ? Math.min(q.net, t.netRs) : q.net)  in place of  rs(q.net). Not tried.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K1-12",
+   "grade": "C",
+   "seen": "When the data comes back after a pause the total drops and returns within a second: +9, then +2 with '−9: 2 answers left', then +10 with '+9: 2 answers joined'.",
+   "where": "09:45:26.5 to 09:45:27.5 in gap, full_apex and chain3",
+   "evidence": "3 of 3 runs, 0.5 to 1.0 s, 7 then 5 then 7 of 9 answers (logs gap.jsonl, full_apex.jsonl, chain3.jsonl)",
+   "cause": "apex/static/insights.js:246-256 note(): in the first publication after the pause two side readings are still old, and the rule that waits for them (SETTLE_S) works only after a reload.",
+   "fix": "insights.js note(): keep  const was=m.seen;  before  m.seen=at;  and before  if(c && c.n>0){  add  if(was!=null && at-was>LEND_S && m.call && c && c.n<m.call.n) m.backAt=at; if(m.backAt!=null && at-m.backAt<SETTLE_S && c && m.call && c.n<m.call.n) c=null; else m.backAt=null;  so that the dated total stays until as many answers are back, at most 5 s. Not tried.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K1-13",
+   "grade": "C",
+   "seen": "The caption of the line is one point off the total beside it: '+19' next to '14 up since bought (was +6)', which makes 20.",
+   "where": "All held tapes, mostly near 20 and at half points; longest 4.5 s (chain2 12:14:56), 4.0 s (full_orb 10:02:54.5)",
+   "evidence": "6.5 % of the time held over 8 tapes, always exactly 1 point (capsum.mjs)",
+   "cause": "apex/static/live-card.js:318 hands the raw total to the line and score-trail.js rounds it; the card prints callShares() (insight-model.js:568-573), which keeps 19 while the total is still under 20.",
+   "fix": "live-card.js:318: in trail.push({...})  total: parse(v.shown) ?? v.total  in place of  total: v.total.  Tried on two tapes (4.3 min): 0 % off.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-2",
+   "grade": "A",
+   "seen": "When the data has been silent for more than 4.5 seconds and comes back, the total jumps for half a second to two seconds and then returns, for example -21, -54, -44, -19. Two or three readings are missing in that moment. The false total also stays for the whole trade as its high or low (low -54, right -25).",
+   "where": "All four tapes, 1366 wide. Made silences of 7 s at 12:08 to 12:13 (call trade), the real pause of 24 December 09:45:26 (first trade), three silences on an unchanged market at 10:14 (Opening range trade). Present page (17:47) and the page of 14:06.",
+   "evidence": "9 of 9 silences on the page of 14:06, 4 of 4 on the present page. D:/ApexOptions/research/ui30/break/K3/run/s2_silence.log (+61, +73, +61 three times, high stays +73), run/stall2.log, run/compare_now_apex.txt (09:45:26: 5 of 9 answered, total +2, right +10). The live record of 24 December has 7 such silences between 09:15 and 12:33.",
+   "cause": "apex/static/insights.js:249. The rule that waits for the answers (SETTLE_S) works only once after loading and only under 3 answers. apex/static/panels.js:448 empties the trade card and the agreement data at every pause, so 2 or 3 readings are gone when data returns. apex/static/live-card.js:318 then puts the false total into the line, and its high or low keeps it.",
+   "fix": "insights.js, before line 243 `m.seen=at; if(c) m.idle=` add: `if(m.seen!=null && at-m.seen>3) m.back={at,n:m.call?.n||0};`. Line 249: change the condition to `if(c && (!settled && c.n<callCfg.min && at-coldAt<SETTLE_S || m.back && at-m.back.at<SETTLE_S && c.n<m.back.n)){`; the rest of the line stays. Effect: for at most 5 s after a silence the old total stands with its age until as many readings answer as before. Tried on a copy (K3/fix2/static): 3 of 3 silences without a false total, and on the losing trade all 234 totals right.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K3-3",
+   "grade": "A",
+   "seen": "After a sale the card shows the result in rupees but no per cent. The place where the per cent stood during the trade is empty.",
+   "where": "Every sale. Sold seconds of all four tapes and the eight account trades of 23 and 24 December, both states of the page.",
+   "evidence": "Empty in 344 of 344 sold seconds and 8 of 8 trades. D:/ApexOptions/research/ui30/break/K3/run/s2_eight.log. Right by the record: -11.7, +21.1, -9.5, +7.3, +21.4, +11.4, -10.3, -1.8 %.",
+   "cause": "apex/static/app.js:2730 and 2739. The receipt has no per cent and the sold branch does not hand one over, so ApexTrade.view().netPct is null. The card has its own half: see K3-20.",
+   "fix": "app.js:2730, in the receipt after `rs: l.rs,` add `pct: Number.isFinite(l.rs) && (ac ? t.fill_entry : t.entry) * t.qty > 0 ? 100 * l.rs / ((ac ? t.fill_entry : t.entry) * t.qty) : null,`. app.js:2739, after `netRs: v.receipt.rs,` add `netPct: v.receipt.pct,`. Goes together with K3-20. Tried on a copy: 8 of 8 equal to the record.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K3-20",
+   "grade": "A",
+   "seen": "The card's half of K3-3: 60 seconds after the sale, when the page's status is flat again, the kept result would lose its per cent.",
+   "where": "Every sale, later than 60 s, and every page opened after a sale.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/run/f2_reopen.log: with both halves the page opened 42 s and 50 min after the sale prints +₹13,338 +11.4 %. Without them it is empty (run/s2_reopen.log).",
+   "cause": "apex/static/live-card.js:49. last() fills the result from the receipt, but not the per cent.",
+   "fix": "live-card.js:49: after `netRs: t.netRs ?? r.rs,` add `netPct: t.netPct ?? r.pct,`.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-4",
+   "grade": "B",
+   "seen": "The line 'If sold now, after charges' is often older than the big PROFIT NOW above it and does not say so. It then stands above the profit, which cannot be true at the same moment, because a sale costs a charge and gets the lower price.",
+   "where": "First trade 09:28 to 09:45 and losing trade 11:06 to 11:10, true speed, 1366 wide, both states of the page.",
+   "evidence": "Older than 3 s without a word in 115 of 232 and 505 of 1,010 seconds. Above PROFIT NOW in 54 of 232 and 293 of 1,010 seconds, middle ₹380, most ₹3,208; two seconds showed a gain above a loss. Present page: 53 of 232. D:/ApexOptions/research/ui30/break/K3/salecmp.mjs, run/compare4_speed1.txt.",
+   "cause": "apex/static/live-card.js:130 writes the age only from 10 s (`q.ageMs >= 10000`). The same view already calls this figure 'old' after 3 s (insights.js:346), and the card's own limit for ages is LIM.tag = 3 s.",
+   "fix": "live-card.js:130: replace `q.ageMs >= 10000` by `q.ageMs >= 1000 * LIM.tag`. Tried on a copy: '· 3 s old' appears, nothing else changes.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-5",
+   "grade": "B",
+   "seen": "In a data pause the page holds the old profit although fresh prices are arriving and the account sells on them. On 24 December the profit stood still at +₹14,411 for 21 seconds while the option was worth up to +₹17,808. The present page also wrote '▼ ₹3,396' given back in the very second in which the trade was at its best.",
+   "where": "24 December 09:45:05 to 09:45:26, first trade, both states of the page.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/run/compare_now_apex.txt and pause2.mjs: 18 of 18 seconds wrong, NOW 155.95 against 160.70 on the tape. The tape has exits_ok true and bids 0.2 to 0.9 s old from 09:45:06.5.",
+   "cause": "apex/engine_main.py:3989-3994. `usable` is false for the whole pause, so mark_stale is true and `last` is the old price. The selling rules use the new prices from the moment exits_ok is true (apex/engine/paper.py:1872 and 2068). The dict changed here is a copy for the page only.",
+   "fix": "engine_main.py:3990: replace `and not (ctx.get(\"blackout\") or {}).get(\"on\"))` by `and (not (ctx.get(\"blackout\") or {}).get(\"on\") or (ctx.get(\"blackout\") or {}).get(\"exits_ok\")))`. Display only. It must go in together with K3-6: with this half alone the top line moves and the card stands still (seen: +₹32,746 above, +₹3,824 on the card). The engine's half was not run.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K3-6",
+   "grade": "B",
+   "seen": "The page's half of K3-5: the card freezes price, profit and per cent for the whole pause, while 'best' and the new '▼ given back' go on.",
+   "where": "As K3-5, and made again with seven seconds of new prices at 10:14.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/run/s2_pause.log: card +₹3,824, 12 s old, right +₹11,936. With the repair run/f2_pause.log: card +₹11,936, best the same, top line the same.",
+   "cause": "apex/static/app.js:2700: `old = frozen || p.mark_stale || bo.on` treats every pause as old prices. app.js:2703 still raises the best from the engine's figures.",
+   "fix": "app.js:2700: replace `|| bo.on, px =` by `|| bo.on && !bo.exits_ok, px =`. If K3-5 is not wanted, then at least app.js:2703: `if (!old || mem.best == null) mem.best = Math.max(...)`, so that nothing is 'given back' on a frozen price.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K3-7",
+   "grade": "B",
+   "seen": "The owner closes or reloads the page during a trade and opens it after the sale. The card says '+28 AT THE SALE', but +28 is the total from 10:14 and the sale was at 10:26. The line below ends with 'last 10:14'.",
+   "where": "Opening range trade of 24 December, page closed 10:14, opened 10:27:30 and 11:17, both states of the page.",
+   "evidence": "7 of 7. D:/ApexOptions/research/ui30/break/K3/pics/reopen_111700.png, run/s2_reopen.log. The false 'best +₹8,387' under '+₹13,338' of the earlier page is gone: the new field peak_pts gives the right +₹28,119.",
+   "cause": "apex/static/live-card.js:94 writes 'AT THE SALE' for every kept total and does not look at its time.",
+   "fix": "live-card.js:91, after `when = s ? clock(secs(s.at)) : ''` add `, day0 = q => { const z = txt(q).split(':'); return z.length === 3 ? z[0] * 3600 + z[1] * 60 + +z[2] : NaN; }, late = day0(t?.receipt?.at) - day0(when)`. Line 94: replace `done ? 'AT THE SALE' :` by `done ? late > 10 ? 'LAST SEEN ' + when.slice(0, 5) : 'AT THE SALE' :`. Tried: '+28 LAST SEEN 10:14' in 2 of 2, and 'AT THE SALE' stays for a page that was open.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-8",
+   "grade": "C",
+   "seen": "The distance to a futures level is one point off against the two numbers beside it. Example: 'NOW 25,478, ▲ 1 to 25,478'.",
+   "where": "All four tapes, for example 09:29:24, 10:04:19, 12:13:02.",
+   "evidence": "48 of 472 and 250 of 2,030 lines; '1 to' the same number 16 times. D:/ApexOptions/research/ui30/break/K3/texts.mjs.",
+   "cause": "apex/static/live-card.js:165. The distance is rounded alone, not taken from the two printed numbers.",
+   "fix": "live-card.js:165: before `to =` add `gap = q => num(lv?.price) ? Math.abs(Math.round(q.at) - Math.round(lv.price)) : Math.round(q.away), ` and in `to` use `gap(q) ? gap(q) + ' to' : 'at'` in place of `Math.round(q.away) ? Math.round(q.away) + ' to' : 'at'`.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-9",
+   "grade": "C",
+   "seen": "The per cent during a trade is sometimes 0.1 lower than the engine's own per cent.",
+   "where": "All tapes, for example 11:08:06: page -6.9 %, right -7.0 %.",
+   "evidence": "32 of 1,232 seconds, and 18 of 372 on the present page. D:/ApexOptions/research/ui30/break/K3/run/compare_now_loss.txt.",
+   "cause": "apex/static/app.js:2712 divides by price paid plus the purchase charge. apex/engine/truefill.py:43-47 divides by the price paid alone.",
+   "fix": "app.js:2712: `v.netPct = v.netRs === null || !(paid * qty > 0) ? null : 100 * v.netRs / (paid * qty);`",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K3-10",
+   "grade": "C",
+   "seen": "For a moment the profit in the top line and the profit on the card differ, by one price step and up to about ₹1,000.",
+   "where": "First trade and losing trade, true speed.",
+   "evidence": "20 of 236 and 111 of 1,015 seconds. D:/ApexOptions/research/ui30/break/K3/run/compare4_speed1.txt.",
+   "cause": "apex/static/app.js:1661. The top line is painted from its own price at most four times a second, the card from ApexTrade.view().",
+   "fix": "app.js:1661: `const cv = window.ApexTrade?.view?.(), b = (S && S.book) || {}, open = cv?.status === \"held\" && Number.isFinite(cv.netRs) ? cv.netRs : pa ? own : rs;`. Not tried.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K3-11",
+   "grade": "C",
+   "seen": "The total stands outside its own 'high, low' for up to a second. Example: total -22 beside 'low -21'.",
+   "where": "First trade 09:31:01, 09:31:15, 09:34:01 and others.",
+   "evidence": "19 of 1,013 seconds. D:/ApexOptions/research/ui30/break/K3/outside.mjs and ends2.mjs (two totals in one second: the second one is missing in high and low).",
+   "cause": "apex/static/score-trail.js:173-176. High and low are written only when a new whole second begins; publications come every half second.",
+   "fix": "score-trail.js: move `text(N.ends, w.ends);` from line 176 to the start of line 171, before `text(N.back, w.back);`. The drawing stays at once a second. Tried: right in 6 of 6 steps, and 0 of 232 seconds wrong on the losing trade.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-12",
+   "grade": "C",
+   "seen": "NEAR STOP comes later than the project's own list says. At 11:08:13 the option was 142.85 and the stop 138.65, and no sign was shown.",
+   "where": "Losing trade, 11:08:13 to about 11:08:44.",
+   "evidence": "29 of 236 seconds differ. D:/ApexOptions/research/ui30/break/K3/near.mjs. List: research/ui30/check/first_screen_figures.csv, line 51.",
+   "cause": "apex/static/app.js:2705. The page uses a quarter of the way from price to stop (2.5 % for a 10 % stop). The list and apex/engine/voice.py:572 use 4 % of the entry price.",
+   "fix": "app.js:2705: `const nearS = nearHold(mem.stop, lv.stop > 0 && Number.isFinite(px) ? (px - lv.stop) / (.16 * p.entry) : lv.stopFrac, nowMs), nearT = nearHold(mem.target, lv.target > 0 && Number.isFinite(px) ? (lv.target - px) / (.16 * p.entry) : lv.targetFrac, nowMs);`. Tried on the page of 14:06: the sign is there at 11:08:13. Or correct the list, if a quarter of the way is wanted.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K3-13",
+   "grade": "C",
+   "seen": "A result of a few paise is written '−₹0' in red or '+₹0' in green in the top line, the summary, the table and the receipt, while the card says '₹0'. The accounts table writes '-₹0' and shows gains without a plus sign.",
+   "where": "Made-up results of -0.4 and +0.4 rupees, both states of the page.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/pics/zero_c2.png, run/s2_zero.log, run/accounts.log.",
+   "cause": "apex/static/app.js:13 and 836 choose the sign before rounding. app.js:2535 uses another money format.",
+   "fix": "app.js:13: `(x < 0 && Math.round(-x) ? \"−\" : \"\")`. app.js:836: `(x > 0 && Math.round(x) ? \"+\" : \"\") + inr(x)`. app.js:2535: `sinr(row.gross)` in place of `accountINR.format(row.gross)`. The first two were tried and give ₹0 everywhere.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K3-14",
+   "grade": "C",
+   "seen": "With only two answers the card writes '2 of 9 answered' twice, one below the other.",
+   "where": "Made-up trade with two answers, both states of the page.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/pics/edge_expiry.png, run/s3_edge2.log case 22.",
+   "cause": "apex/static/insights.js:318 writes the count as the note, and the card already has the count.",
+   "fix": "insights.js:318: `else if(!enough) line='';`",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K3-15",
+   "grade": "C",
+   "seen": "When Nifty has passed the target and the sale is not done yet, the card says 'TARGET NIFTY 25,370 · -6 points away'.",
+   "where": "Made-up put, Nifty 25,364.4, target 25,370, sale waiting.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/run/edge4G.log; run/s2_eight.log ('-52 points away').",
+   "cause": "apex/static/live-card.js:195 prints the signed distance.",
+   "fix": "live-card.js:195: replace ``${num(t.niftyToTarget) ? ` · ${Math.round(t.niftyToTarget)} points away` : ''}`` by `${num(t.niftyToTarget) ? Math.round(t.niftyToTarget) > 0 ? ' · ' + away(t.niftyToTarget) : ' · reached' : ''}`. Tried: 'TARGET NIFTY 25,370 · reached'.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-16",
+   "grade": "C",
+   "seen": "An option that is worth less than a fifth of its stop price shows 'STOP NIFTY 3.02, TARGET NIFTY 4.02'. Hardly possible in a real trade, because the stop sells long before.",
+   "where": "Made-up option bought at 3.35, now 0.50.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/pics/edge_half.png, run/s3_edge2.log case 09.",
+   "cause": "apex/static/live-card.js:192 takes the stop for a Nifty level when it is more than five times the price.",
+   "fix": "live-card.js:192: `const index = num(t.stop) && num(t.now) && t.stop > 5000 && t.stop > 5 * t.now,`. Tried.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-17",
+   "grade": "C",
+   "seen": "When a sale is ordered and waits for a price, the card still says only 'HOLDING' and 'leaves in 0s'. The owner cannot see that it is being sold.",
+   "where": "Made-up trades with a pending sale, both states of the page.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/run/s3_edge2.log case 21, run/edge4G.log.",
+   "cause": "apex/static/live-card.js:71 has no word for it. The view carries the reason ('selling, waiting for a price', app.js:2718), but the card prints t.why only without a trade (line 143).",
+   "fix": "live-card.js:71: `m.own = held ? /^selling/.test(txt(t?.why)) ? '● SELLING' : '● HOLDING' : ...`. Not tried.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-18",
+   "grade": "C",
+   "seen": "On the expiry day the card says 'expires 24 Dec' and not that it is today. The next expiry is Tuesday 29 December, the second session of the new page.",
+   "where": "Made-up trade on the expiry day, both states of the page.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/pics/edge_expiry.png, run/s3_edge2.log case 22.",
+   "cause": "apex/static/live-card.js:76 always prints the date.",
+   "fix": "live-card.js:76: `'expires ' + (iso(o.expiry) === new Date((secs(v?.at) ?? Date.now() / 1000) * 1000 + 19800000).toISOString().slice(0, 10) ? 'TODAY' : day(o.expiry))`. Tried: '12 lots · expires TODAY'.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K3-19",
+   "grade": "C",
+   "seen": "When the bids take the whole quantity but the money cannot be worked out, the card says 'Bids seen take only 845 of 845'.",
+   "where": "Purchase without a price from the order book, or a sale figure that belongs to another purchase. Through the page's own functions.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K3/run/partial.log, two cases.",
+   "cause": "apex/static/live-card.js:129 does not check that the quantity is short.",
+   "fix": "live-card.js:129: in the second choice use `q && num(q.units) && num(q.of) && q.units < q.of ?`; the rest falls to 'If sold now: waiting for bids'. Tried.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K6-9",
+   "grade": "A",
+   "seen": "On Monday the owner starts the system and the window stands still for 11 to 13 minutes without a word, at the slow processor clock the laptop has now with the charger in. It looks as if the start hangs. The start is looking through every text file of the project for passwords.",
+   "where": "ApexOptions.cmd start -> run_apex.py preflight, line 'no credential-shaped strings outside secrets/'. No window width.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/scan_time.txt: 12,114 files, 867 MB, 649 s processor, 801 s clock, 0 finds (the folder is clean). Second time: tests/test_wp6.py::test_repo_tree_is_clean, the same scan, was cut off after 906 s. 519 MB of these files were written after the last morning start (24 Dec 08:45). The folder still grows: 12,923 files, 915 MB at 19:55.",
+   "cause": "D:/ApexOptions/run_apex.py:813 credential_hits runs a slow case-blind search pattern over every character of every file. It is called at run_apex.py:1078 (and 1062 for the offline check). Nothing is printed before it.",
+   "fix": "run_apex.py, replace credential_hits by: KEYWORDS = (\"api_key\", \"apikey\", \"api_secret\", \"apisecret\", \"session_token\", \"sessiontoken\")  |  def credential_hits(text): low, out = text.lower(), []  |  if len(low) != len(text): return [m.group(2) for m in KEYLIKE.finditer(text) if not PLACEHOLDER.search(m.group(2))]  |  for word in KEYWORDS: i = low.find(word); while i >= 0: m = KEYLIKE.match(text, i); if m and not PLACEHOLDER.search(m.group(2)): out.append(m.group(2)); i = low.find(word, i + 1)  |  return out. And before the scan print one line: 'looking through the project's text files, this can take a minute'. Tried on a copy: 79 s processor, 104 s clock, 0 finds, 4,000 made-up texts give the same answers, the scanner tests of test_wp6 and test_install pass (K6/scan_fix.txt).",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K6-3",
+   "grade": "A",
+   "seen": "In a trade, when Nifty's price is more than 10 seconds old, the page says: 'Only the clock can sell this trade until it returns ... no target or stop can sell.' From Monday 28 December this is false. Both books then sell on the option's own stop, and Pullback also at its target.",
+   "where": "Any held trade from 28 Dec with a Nifty price older than 10 s. Shown for 28 and 30 Dec, both books, Nifty 30 s old, option at -12 % and +21 %.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/old_nifty_words.txt: 28 and 30 Dec, option -12 %: both books 'BOOK SELLS: STOP', the page says no stop can sell. On 24 Dec the same case did not sell, so the words were right until now.",
+   "cause": "D:/ApexOptions/apex/engine/decision_commentary.py:272-281 was written before the four live fixes (config.LIVE_FIXES_FROM = 2026-12-28) and does not ask whether they are on.",
+   "fix": "decision_commentary.py, before 'if _num(age) and age > config.EXIT_FUT_STALE_S': own = p.get(\"spot_trail\") and ctx.get(\"now_dt\") is not None and config.live_fixes(ctx[\"now_dt\"].date().isoformat()). When own is true: headline \"Nifty's price is old. The option's own stop still sells this trade.\" and the sentence ends with \"Until a fresh one comes, only a sale at a Nifty level has to wait.\" Otherwise the old words. tests/test_pair_voice_24dec.py:238-245 pins the old words, has no now_dt and still passes; add one case for 28 Dec.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K6-7",
+   "grade": "A",
+   "seen": "When the browser cannot keep up, the page shows prices that are 10 to 35 seconds old and calls them 'Live'. No red line. This needs a page about 4 times slower than it was today, so it is not the normal case. Yesterday's page does the same; it is not new.",
+   "where": "Real gateway, recorded trade of 24 Dec 10:02 to 10:09, 1536 wide, browser slowed 3.9 and 6 times.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/lag_new3.log and lag_new3_r2_65.png. Not slowed: 35 looks, middle 0.3 s behind, at most 0.7 s. Slowed 3.9 times: middle 10.6 s, at most 13.4 s, 20 of 21 looks 'Live'. Slowed 6 times: middle 22.7 s, at most 35.5 s. Old page (lag_old.log): middle 15.7 s, at most 56.6 s.",
+   "cause": "D:/ApexOptions/apex/static/app.js:244-249 (connectState, ws.onmessage) draws every waiting copy, one by one. About 17 copies can wait between gateway and page. The age is counted from the arrival in the page, not from the sending time gateway_time_s.",
+   "fix": "To call it stale is not enough, the queue stays full. Throw waiting copies away: after 'const d = JSON.parse(m.data);' add 'if (waited(d)) return;' and the small function waited(d) before connectState. It is written out, ready to apply, in D:/ApexOptions/research/ui30/break/K6/page_fixes.py. Tried on a copy: 3.3 times slower: middle 1.9 s behind, at most 3.3 s; 5.6 times slower: the card says PAUSED, not Live (lag_fix.log). A 5 s rule keeps it safe when 'Sync now' moves the laptop's clock.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K6-1",
+   "grade": "B",
+   "seen": "If the laptop is busy in the second of the start, the recorder of the page's score does not run for the whole day. After F5 the page then has no line of the trade so far and no recorder answers, and the day file stays empty. Not new today.",
+   "where": "Start of the gateway, 25 Dec 14:51:50 (my run 1), and again with a test script.",
+   "evidence": "Gateway log of run 1: 'Node.js runtime check failed. No session journal'. Repeated with D:/ApexOptions/research/ui30/break/K6/node_check_once.py: the thread ends and is never tried again.",
+   "cause": "D:/ApexOptions/apex/evidence_recorder.py:155: 'node --version' may take only 3 s; run() then sets done and ends for the day.",
+   "fix": "evidence_recorder.py:155 timeout=3 -> timeout=15. In run(), before self.done.set(): if reason == \"Node.js runtime check failed\": raise RuntimeError(reason), so that the normal retry after 30 s follows.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K6-2",
+   "grade": "B",
+   "seen": "Beside heavy jobs the recorder is started and killed again and again and records nothing. The page keeps its own score, but after F5 the history of the trade is missing. Not new today.",
+   "where": "My run 2, 25 Dec 15:19 to 15:41, other agents using all processors.",
+   "evidence": "Gateway log of run 2: 65 recorder lines, at least 15 starts, 'no publication accepted yet; 0 accepted in 9 s since it started'. With less load it ran in all 12 later runs.",
+   "cause": "D:/ApexOptions/apex/evidence_recorder.py, _check_pipe with WRITE_LIMIT_S = 8.0 (line 91): the 8 s also count the start of Node itself, at below-normal priority.",
+   "fix": "In _check_pipe: if now - since < (self.WRITE_LIMIT_S if self.sent else 45) or ... : the first write gets 45 s, all later ones keep 8 s. Not tried.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K6-10",
+   "grade": "B",
+   "seen": "Before the engine has sent anything, the card's light is green and says 'Live', while the red line above says 'ENGINE STALE, no engine heartbeat yet'. The owner sees this on Monday if the page is open before the engine speaks. Same root as K2-1.",
+   "where": "Real gateway, no engine yet, 1536x864, seen in three runs (session time 09:09, 09:54 and 11:03).",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/morning_no_engine.png; open_hang.log: 14 looks in a row from 19:31:05; open_hang2.log from 20:06:48.",
+   "cause": "D:/ApexOptions/apex/static/live-card.js:158: '!t && !v ? WAITING' never holds, because both views exist before the first publication, without any time.",
+   "fix": "live-card.js:158: replace \"!t && !v ? 'WAITING' :\" by \"ts === 'waiting' && vs === 'waiting' ? 'WAITING' :\". Tried on a copy: yellow WAITING until the first publication, then Live (open_fix_20s.png). Ready in K6/page_fixes.py.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K6-14",
+   "grade": "B",
+   "seen": "If the outside font server does not answer (internet half dead), the page stays completely empty for more than half a minute. No price, no trade, no script runs. Yesterday's page has the same line.",
+   "where": "Opening or F5 of the page, real gateway, 1536x864, a silent server of my own in the place of the font server.",
+   "evidence": "First drawing after 33.4 s (K6/open_hang.log) and 32.0 s (open_hang2.log). With the font server refused at once: 8.1 s (open_none.log).",
+   "cause": "D:/ApexOptions/apex/static/index.html:9: the outside font style sheet stands in the head as a normal one, so the browser waits for it before it draws or runs scripts.",
+   "fix": "index.html:9: add media=\"print\" onload=\"this.media='all'\" to that link. Tried on a copy: drawn after 11.6 s with the silent server (open_fix.log). The fonts still come when the internet works. Ready in K6/page_fixes.py. index.html and app.js must keep their Windows line ends; the script does that.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K6-6",
+   "grade": "B",
+   "seen": "A browser tab left open from the day before keeps yesterday's page after the new start. Nothing says so. F5 gives the new page.",
+   "where": "Real gateway restarted from the old to the new files, runs 3 and 4, during a trade, 9 and 5 minutes watched.",
+   "evidence": "Both runs: after the restart the tab went on with the old page, no reload, no word. All 24 linked files of the new page are served with no-store, so F5 is enough.",
+   "cause": "D:/ApexOptions/apex/static/app.js:243 (ws.onopen): the page connects again but never asks whether the served version is still its own.",
+   "fix": "app.js:243: call newerPage() at the end of onopen: it compares the text of #buildStamp with /api/build and loads the page again when they differ. Written out in K6/page_fixes.py. Tried on a copy in the middle of a trade: loaded once by itself when the gateway was back, whole card again within 16 s, no second loading in 100 s (K6/reload.log, reload_after.png). For Monday without the fix: close old tabs or press F5 once.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K6-11",
+   "grade": "C",
+   "seen": "The light in the header stays green while the word beside it says 'No new data' and the red line says 'DISCONNECTED'.",
+   "where": "Real gateway, slowed page and gateway away, 1536x864.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/lag_new3_r3_31.png and lag_new_r8_29.png.",
+   "cause": "D:/ApexOptions/apex/static/app.js:391-400: the light is set once a second from the age of the ticks only; checkStale (line 288) changes the word, not the light.",
+   "fix": "First line in that one-second timer after the two elements are read: if (document.body.classList.contains(\"stale\")) { ages.length = 0; dot.className = \"bad\"; return; }. Tried: red light beside 'No new data' (open_fix_20s.png). Ready in K6/page_fixes.py.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K6-12",
+   "grade": "C",
+   "seen": "Every morning before 09:15 the header says 'Live · paused' in red with a green light, and it comes and goes. Nothing is wrong: the futures simply do not trade yet.",
+   "where": "Recorded morning of 24 Dec, 09:03 to 09:15, 1536x864.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/morning_0910.png. In the record the pause switched 8 times in 12 minutes and was on for about 7 of them ('futures quote 10 s old').",
+   "cause": "D:/ApexOptions/apex/static/app.js:597-599 prints the data guard's pause also in the phase PRE.",
+   "fix": "app.js:598: while s.phase === \"PRE\" print ' · opens 09:15' instead of ' · paused', and line 599: toggle the class gap only when s.phase !== \"PRE\". Ready in K6/page_fixes.py. Passed the page tests on a copy; not watched in the browser.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K6-15",
+   "grade": "C",
+   "seen": "A trade that never earned its charges shows 'best +₹35' while it is held and 'best −₹214' after the sale. A best below zero means nothing to the owner.",
+   "where": "Losing trade of 24 Dec, Pullback 25400 PUT, 11:09:58 held and 11:11:18 sold, 1536x864, page of 20:03. One trade; by the code every such trade.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/now_held_1109.png and now_sold_1111.png.",
+   "cause": "D:/ApexOptions/apex/static/app.js:2730: after the sale the best is taken less both charges and may be negative. While held a best that has not paid the charge is hidden since 20:16.",
+   "fix": "app.js:2730: 'bestRs = Number.isFinite(top1) ? top1 : null' -> 'bestRs = top1 > 0 ? top1 : null'. Ready in K6/page_fixes.py. Passed the page tests on a copy; not watched in the browser.",
+   "group": "page",
+   "twice": false
+  },
+  {
+   "id": "K6-4",
+   "grade": "C",
+   "seen": "Nothing on the screen. One test of today fails each time: test_the_live_fixes_wait_for_the_owner. Nobody checks that switch while it fails.",
+   "where": "tests/test_faults_25dec.py::test_the_live_fixes_wait_for_the_owner",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/py_tests.txt: ImportError. The failure comes from today's change: apex/config.py now has a relative import and the test loads the file by its path.",
+   "cause": "D:/ApexOptions/tests/test_faults_25dec.py:24 gives the loaded file the name \"cfg_as_shipped\", without the package.",
+   "fix": "tests/test_faults_25dec.py:24: \"cfg_as_shipped\" -> \"apex.cfg_as_shipped\". Tried, passes.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K6-13",
+   "grade": "C",
+   "seen": "Nothing on the screen. The recorder's day file names the forecaster as late in more than a third of its input rows although it is normal. Whoever studies the day later is misled. No nightly script uses it yet.",
+   "where": "Recorder on ten recorded minutes of 24 Dec",
+   "evidence": "20 of 54 input rows with today's file, 48 of 90 with the file before 18:00.",
+   "cause": "D:/ApexOptions/apex/session_evidence.cjs:701: late means older than 15 s, but the forecaster's disk copy is renewed only every 15 s and read every 5 s.",
+   "fix": "session_evidence.cjs:701: use the limit k==='lab'?22:15 instead of 15. Not tried.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K6-5",
+   "grade": "C",
+   "seen": "Nothing on the screen in normal use. Whoever follows the way-back section word for word gets 'DASHBOARD DEGRADED' at the start, with 8 files named as missing. The start goes on and the old page works.",
+   "where": "Way back on a copy: static_before only, today's Python",
+   "evidence": "D:/ApexOptions/research/ui30/break/K6/wayback_check.py: 8 names with today's run_apex.py, none with before_py/run_apex.py.",
+   "cause": "D:/ApexOptions/research/ui30/STATE.md:28 (section 'If the work is cut off again') does not name run_apex.py. Only the newer note at the top does.",
+   "fix": "STATE.md:28, add: 'and copy before_py/run_apex.py over run_apex.py; the other Python files of today can stay'.",
+   "group": "python",
+   "twice": true
+  },
+  {
+   "id": "K5-1",
+   "grade": "A",
+   "seen": "The word beside the total reads as an order that the program does not follow. Flat it says TAKE for an option that is not bought; at a signal it says STAY AWAY over the very option the program buys; held it says a green HOLD beside a red NEAR STOP.",
+   "where": "24 Dec replayed, all widths. 09:28:50 '25450 CALL +20 TAKE'; 09:28:57 signal 25500 PUT under '-26 STAY AWAY' beside '25500 CALL +22 TAKE' (the PUT is bought and earns +Rs 20,810); 09:18:00 TAKE beside 'Not buying now'; 11:07:00 to 11:10:45 HOLD beside NEAR STOP",
+   "evidence": "D:/ApexOptions/research/ui30/break/K5/pics/apexbuy_0cand_1366x768.jpg, apexbuy_1signal_1366x768.jpg, openline_at091800_1366x768.jpg, flbuy_1nearstop_1366x768.jpg, remloss_stop_1920x1080.jpg; K5/logs/now2.out: HOLD and NEAR STOP together in 34 of 45 looks (one every 5 s); K1/logs/full_loss.jsonl: HOLD 236 of 236 s of the trade that lost Rs 13,464",
+   "cause": "apex/static/insight-model.js:589-590 (line 587 before 21:24): the badge words are verbs. The same words stand in insights.js:151 and :163 and index.html:119.",
+   "fix": "insight-model.js:589-590 -> const badge={take:'MOSTLY FOR',cheaper:'SPLIT',away:'MOSTLY AGAINST'}[bucket];  (held or not). Same three words in insights.js:151 (WORD) and :163 (say), index.html:119 and docs/188. The record is kept by take/cheaper/away, so it stays valid. Tests that pin the old words: health_card_25dec, live187_panel, live_card_25dec, live_card_25dec_states, live_view_25dec, mend_25dec, page188_cost, panels_25dec, test_page_25dec.py. Tried on a copy: K5/try_fix.py part 1, pictures fxloss_*, fxsale_*.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K5-2",
+   "grade": "A",
+   "seen": "The first look on Monday, with the page open before 09:15: a total made from one single answer, then an amber '+16 OLD 09:09:17' that is still there 20 s after the open, then 18 different totals on changing options, then a sudden +37 TAKE, eight minutes before buying starts.",
+   "where": "scenario open, 09:07 to 09:20, 1366x768 (openline run; the 09:15 part also in the open run). Totals +30, +19, +2, +18, +16 from 1 of 6 answers; OLD from 09:10:20 to 09:15:24; between -8 and +19 with 8 stretches of different options until 09:17:40",
+   "evidence": "K5/logs/openline.out; pics openline_pre0910_1366x768.jpg, openline_at091505_1366x768.jpg, openline_at091521_1366x768.jpg, openline_at091550_1366x768.jpg. After my tried mend (logs/fixed4.out, pics fxopen_0910, f4open_091550, f4open_091800): no number until the first +27 at about 09:17:40",
+   "cause": "apex/static/live-card.js:84 (model): a flat view is shown however few answers it has and whatever its age; nothing knows 'not open yet' or 'first answers of the day'.",
+   "fix": "Insert before live-card.js:84: const v0 = v, at0 = v ? sod(clock(secs(v.at))) : NaN, early = st !== 'flat' ? '' : txt(t?.why) === 'the market is not open yet' ? 'pre' : at0 < 33300 ? 'first' : at0 < 33900 && !enough(v) ? 'few' : ''; if (early === 'pre') { m.name = 'Market opens at 09:15'; m.time = 'Buys from 09:25'; } if (early) { m.leg = 'No option yet'; m.side = ''; m.lots = early === 'pre' ? 'no prices yet' : 'waiting for the first prices'; v = null; }  Then 'm.other = o2 ? {' -> 'm.other = o2 && !early ? {' and 'm.small = small(v, t,' -> 'm.small = small(early === 'few' ? v0 : v, t,' so that levels and market stay. Exact text: K5/try_fix4.py.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-3",
+   "grade": "B",
+   "seen": "NEAR STOP stands in 16 px and does not say what happens then or at which price. 'NEAR PROFIT LOCK' sounds as if the lock was still to come, although the profit is already locked.",
+   "where": "11:08:50 (loss, 25400 PUT) and 10:26:20 (25450 PUT), all four widths",
+   "evidence": "pics/flbuy_1nearstop_1366x768.jpg, flbuy_1nearstop_1280x720.jpg, flsale_1lock_1366x768.jpg; tried mend: fxloss_2stop_1280x720.jpg, fxsale_1lock_1366x768.jpg, fyw_target_1280x720.jpg (longest text fits at 1280)",
+   "cause": "apex/static/live-card.js:275 prints the word only; the model (line 80, m.near) carries no price.",
+   "fix": "In model() after m.near: const sellAt = !m.near ? null : m.near === 'target' ? t.target ?? t.targetNifty : t.stop; m.sells = num(sellAt) ? ' · SELLS AT ' + (num(t.now) && sellAt > 5 * t.now && sellAt > 5000 ? 'NIFTY ' : '') + px(sellAt) : '';  Line 275 -> put(N.near, m.near ? { stop: '⚠ NEAR STOP', lock: '◆ PROFIT LOCKED', target: '◎ NEAR TARGET' }[m.near] + m.sells : '');  (K5/try_fix.py part 2)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-4",
+   "grade": "B",
+   "seen": "The top line says a green '+Rs 25,269 with this trade' while this trade is losing Rs 8,880. Read quickly, the losing trade looks like a gain.",
+   "where": "11:07:50 and 11:08:50 (loss), 10:21:25 (+45,109 while the trade has +23,519), all widths",
+   "evidence": "pics/flbuy_1behind_1366x768.jpg (+26,367 against -7,781), flbuy_1nearstop_1366x768.jpg, viswin_ahead_grey_1366x768.jpg. In K1's records the line was green while the trade was minus 1,501 of 4,110 held seconds",
+   "cause": "apex/static/app.js:1667: sinr(day) + \" with this trade\" is the whole day including the open trade.",
+   "fix": "app.js:1667: \" with this trade\" -> \" today\". Tests to follow: tests/ideas184_accounts.cjs lines 277, 300, 308 and tests/ideas186_accounts.cjs lines 34, 37. On the card, live-card.js:176 label 'TODAY' + dayBack... -> 'SOLD TODAY' (closed trades only). Tried: fxloss_1behind, fxloss_2stop.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K5-5",
+   "grade": "B",
+   "seen": "The owner cannot tell that the total decides nothing and that he has nothing to do. The only hint is 'Not proven · sells nothing', 13 px grey, bottom right, far from the total; it also stands there after the sale and after the close. 'What should I do' is answered nowhere.",
+   "where": "every state, all widths",
+   "evidence": "pics/flbuy_1nearstop_1366x768.jpg, flat_1flat_1366x768.jpg, flbuy_2sold_1366x768.jpg, closed_1closed_1366x768.jpg; tried mend: fxloss_0flat_1366x768.jpg, fxloss_2stop_1280x720.jpg",
+   "cause": "apex/static/live-card.js:155 (m.proof), :153 (m.foot is empty while flat or held), :228 (heading TOTAL SCORE without a word).",
+   "fix": ":153 m.foot = t?.receipt && done ? txt(t.receipt.text) : held ? 'The program sells by itself at the stop, at the target or when the time is up. Nothing to do.' : shut || done ? '' : wait ? 'The program buys this by itself. Nothing to do.' : 'The program buys by itself when one of the two books gives a signal. Nothing to do.';  :155 m.proof = done || shut ? '' : held ? 'The total score is not proven and sells nothing' : 'The total score is not proven and buys nothing';  :228 <small>TOTAL SCORE <em>only information</em></small> plus css .lc-cap small em { font-style:normal; font-weight:500; letter-spacing:0; color:var(--ink-2); margin-left:8px; }  (K5/try_fix.py part 6)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-18",
+   "grade": "B",
+   "seen": "'best candidate' and 'NEXT CANDIDATE, NOT BOUGHT' sound like the option the program will buy next. It never was. Three seconds after the stop the page offered the same losing option again: '+43 25400 PUT TAKE'.",
+   "where": "flat before 09:28:57, 10:00:13 and 11:06:54; just sold at 10:26:50 and 11:10:54, all widths",
+   "evidence": "3 of 3 purchases with recorded minutes before them: shown 25450 CALL, 25400 CALL, 25350 PUT; bought 25500 PUT, 25450 PUT, 25400 PUT. pics/apexbuy_0cand_1366x768.jpg, flat_1flat_1366x768.jpg, flbuy_2sold_1366x768.jpg, flsale_2sold_1366x768.jpg (+64 TAKE beside '87% against')",
+   "cause": "apex/static/live-card.js:78 and :175: the option with the highest score is named as if it was the next purchase.",
+   "fix": "live-card.js:78 'best candidate' -> 'best score now'; :175 'NEXT CANDIDATE, NOT BOUGHT' -> 'BEST SCORE NOW, NOT BOUGHT'. Test: tests/live_card_25dec.cjs. (K5/try_fix.py)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-6",
+   "grade": "B",
+   "seen": "A tile of -1 is painted as red as one of -14, a +2 as green as +14. The eye counts coloured tiles and gets a wrong picture.",
+   "where": "11:07:50: -1 and -3 in full red beside +11, +12, +14; 09:54:10: -1 in full red; all widths",
+   "evidence": "pics/flbuy_1behind_1366x768.jpg, flat_1flat_1366x768.jpg; in K1's records 5,863 of 23,144 coloured tile-seconds (25 %) were tiles of 1 to 3 points. Tried mend: fxloss_1behind_1366x768.jpg, fyr_remark_1920x1080.jpg",
+   "cause": "apex/static/live-card.js:111 sets the tone by the sign only; :290 gives the same class; css paints by the class.",
+   "fix": ":111 end of put(): out.hollow = hollow; out.low = p !== 0 && Math.abs(p) <= 3; };  :290 cls(li, 'k-' + (q.wait ? 'wait' : q.tone) + (q.hollow ? ' hollow' : '') + (q.low ? ' low' : ''));  live-card.css: .lc-tiles .low { background:var(--s2); border-color:var(--line-strong); } .lc-tiles .low::before { opacity:.4; }  Sign and arrow stay. (K5/try_fix.py part 5)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-7",
+   "grade": "B",
+   "seen": "On the live page the remark row is an alarm that never stops: WARNING almost all the time, also in the best trade, with a new sentence every few seconds.",
+   "where": "held trades of 24 Dec with the engine's own 1,281 remarks put into the replay; 11:07:00 to 11:10:45 and 10:24:30 to 10:26:10; row at y 970 at 1366x768",
+   "evidence": "K5/remarks.mjs (page's own choosing code): WARNING 3,850 of 4,653 held seconds, 969 of 1,017 s in the trade that won Rs 20,810, a new text every 17 s, 113 of 270 stood under 10 s. On the page: logs/now2.out, 27 different texts in 225 s, all WARNING; pics/remloss_stop_1920x1080.jpg. With the tried mend 7 texts in 225 s (logs/fixed2.out)",
+   "cause": "apex/static/commentary.js:59-61: a fresh warning always replaces the remark that stands, before the one-minute rest is looked at; :65 the word WARNING.",
+   "fix": "commentary.js: move line 61 'if (here && now - curAt < CMT.ONE_S) return here;' above line 59. Line 65: warning: \"AGAINST\", praise: \"FOR\", confidence: \"FOR\". (K5/try_fix2.py)",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K5-17",
+   "grade": "B",
+   "seen": "Fold Remarks, box LAST TRADE: after every sale the result is cut off in the middle of a word, '+Rs 13,338 after cha'. In the events list the tag reads 'PREMIUM GRO…'.",
+   "where": "after the sale, 10:27:00, measured at 1366, 1536 and 1920; also 11:12 and after the close at 1366",
+   "evidence": "pics/f5cmt_1a_1366x768.jpg, f5cmt_5e_1366x768.jpg; logs/cmt.out: 265 px of text in 198 px at all three widths; logs/codesflat_seen.json and codesclosed_seen.json: 50 and 42 px cut",
+   "cause": "apex/static/style.css:1528 white-space: nowrap in a 228 px wide box; app.js:2391 PREMIUM: \"Premium growing\" is longer than its tag.",
+   "fix": "style.css:1528: white-space: nowrap -> normal. app.js:2391: PREMIUM: \"Premium growing\" -> \"Holding up\" (the name of its tile). Not tried.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K5-8",
+   "grade": "B",
+   "seen": "After the close the big red figure is the last trade, -Rs 2,054; the day, +Rs 18,631, is in small print. The box beside it says 'NEXT CANDIDATE, NOT BOUGHT –'. Looking in after 15:30 he thinks the day was lost.",
+   "where": "scenario closed, 15:46:10, all four widths",
+   "evidence": "pics/closed_1closed_1366x768.jpg, closed_1closed_1536x864.jpg, closed_1closed_1920x1080.jpg; tried mend: fyc_closed_1366x768.jpg",
+   "cause": "apex/static/live-card.js:136 branch 'else if (done)' also serves the closed market; :175 the candidate box also after the close.",
+   "fix": "Before line 136: } else if (done && shut && num(t.today?.rs)) { M.label = 'TODAY · ' + (t.today.won + t.today.lost) + ' TRADES · AFTER CHARGES'; show(t.today.rs); M.b = won(t); M.c = 'Last trade ' + rs(t.netRs); M.d = dayBack(t);   Line 175: return [done ? -> return [done && !over ?  so that LAST TRADE stands there. (K5/try_fix.py part 8, try_fix2.py)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-9",
+   "grade": "B",
+   "seen": "One book has two names on the same card: the heading 'Break of the first 45 minutes' range' and the box 'OPENING RANGE' below it. The owner asked for the complete name.",
+   "where": "order pending, flat and just sold, all widths",
+   "evidence": "pics/flsale_2sold_1366x768.jpg, pend_2pending_1366x768.jpg, flat_1flat_1366x768.jpg; tried mend with the full names: fxloss_0flat_1366x768.jpg and the 1280 run (name above the text, nothing cut)",
+   "cause": "apex/static/live-card.js:146 uses short(w.src) in capitals.",
+   "fix": "live-card.js:146: name: (names.short ? short(w.src) : txt(w.short) || short(w.src)).toUpperCase() -> name: name(w.src). (K5/try_fix.py part 9)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-10",
+   "grade": "B",
+   "seen": "'PROFIT NOW' stands over -Rs 8,880.",
+   "where": "every held trade that is behind, all widths",
+   "evidence": "pics/flbuy_1behind_1366x768.jpg, flbuy_1nearstop_1366x768.jpg, remloss_stop_1920x1080.jpg; tried mend: fxloss_1behind_1366x768.jpg",
+   "cause": "apex/static/live-card.js:130 M.label = 'PROFIT NOW' whatever the sign.",
+   "fix": "live-card.js:130 after show(t?.netRs); add: if (Math.round(t?.netRs) < 0) M.label = 'LOSS NOW';  Test: tests/live_card_25dec.cjs. (K5/try_fix.py part 10)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-11",
+   "grade": "B",
+   "seen": "While a 25450 PUT is held, the strip on top shows 12 s of jargon about another option: 'PREMIUM GROWING, INDEX AT THE SAME LEVEL 25300 PE costs 98.1 at index 25334; it cost 90.3 here at 10:16. +6.1 more than decay allows'.",
+   "where": "10:26:01, 47 s before the sale, 1366x768",
+   "evidence": "pics/flsale_1premium_1366x768.jpg (one picture; the engine sent 12 such lines on 24 Dec, K5/tape/events.json); tried mend: fyp_premium_1280x720.jpg",
+   "cause": "apex/static/app.js:2814 prints the engine's text as it comes and does not say whether it is the held option.",
+   "fix": "app.js:2814: read /^(\\d+) (CE|PE) costs ([\\d.]+) at index (\\d+); it cost ([\\d.]+) here at ([\\d:]+)/ and print head 'OPTION HOLDING UP', main '25300 PUT costs 98.1 now, 90.3 at 10:16, with Nifty at the same 25334', more 'your option' or 'not your option' while a trade is held. Exact text: K5/try_fix2.py.",
+   "group": "page",
+   "twice": false
+  },
+  {
+   "id": "K5-12",
+   "grade": "B",
+   "seen": "'Is it rising or falling' has two answers on one line: '▼ 6 down since bought' in red beside '▲ 3 in the last minute' in green.",
+   "where": "held trades of 24 Dec, for example 09:32:15; all widths",
+   "evidence": "K5/arrows.mjs on K1's records: opposite ways 830 of 2,847 held seconds in three trades (29 %). None of my own pictures caught both arrows; the tried mend is in fyw_arrows_1366x768.jpg and fyr_remark_1920x1080.jpg",
+   "cause": "apex/static/score-trail.js:171-172 draws both changes with arrow and colour; the older one is the big one.",
+   "fix": "One arrow, the last minute, as the big text; beside it a plain signed number. score-trail.js:127 add plain: s ? (sg(s.change) || '0') + (s.atStart ? ' since bought' : ' since ' + hm(s.at)) : ''.  :171 const live = /last minute|Steady/.test(w.back), turn = live ? w.dir : w.way; text(N.since, live ? w.back : w.since); cls(N.since, 'sct-since' + (turn > 0 ? ' sct-good' : turn < 0 ? ' sct-bad' : ''));  :172 text(N.back, live ? w.plain : w.back); cls(N.back, 'sct-back');  (K5/try_fix2.py)",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-13",
+   "grade": "C",
+   "seen": "In a window under 1100 px the card becomes one column: the rupees, the price, the stop and the target are below the first screen. The owner's laptop (1920x1200 at 125 %) gets there only with the browser at 150 %.",
+   "where": "1280x720 and 1366x768 at 125 and 150 %, 1536x864 at 150 %",
+   "evidence": "pics/zoom_top_1366x768z125.jpg, zoom_top_1536x864z15.jpg; logs/names_seen.json: rupees at y 629, stop at y 827 in a window 614 high. Tried mend: fxsale_1lock_1366x768z125.jpg (rupees on the first screen, stop bar still below)",
+   "cause": "apex/static/live-card.css:92-95: .lc-body { grid-template-columns:1fr }",
+   "fix": "Add after that block: @media (min-width:700px) and (max-width:1100px) { .lc-body { grid-template-columns:1fr 1fr; } .lc-body > .lc-score { padding-right:20px; } .lc-body > .lc-money { padding-left:20px; border-left:1px solid var(--hair-2); border-top:0; } .lc-body > .lc-mid { order:3; grid-column:1/-1; } .lc-line { row-gap:4px; padding-top:6px; } }",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K5-14",
+   "grade": "C",
+   "seen": "After a losing sale the card says 'best -Rs 45', where it said 'best +Rs 204' while the trade was held.",
+   "where": "11:10:54, all widths; in a second run 'best -Rs 214' after 'best +Rs 35'",
+   "evidence": "pics/flbuy_2sold_1366x768.jpg, visloss_sold_grey_1366x768.jpg, flbuy_1behind_1366x768.jpg, fxloss_2stop_1280x720.jpg",
+   "cause": "apex/static/app.js:2730: after the sale the best is counted after both charges and is shown even below zero.",
+   "fix": "app.js:2730: bestRs = Number.isFinite(top1) ? top1 : null -> Number.isFinite(top1) && top1 > 0 ? top1 : null. In K5/try_fix2.py.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K5-15",
+   "grade": "C",
+   "seen": "Inside the folds codes are left: '25450 PE' in the trade band, 'Entered Long 25450.0 PE', 'BUY 12 lots NIFTY 25450 PE', 'RAW bought', and file names such as side_watch in the health table. On the page with the folds closed there are none.",
+   "where": "all 49 folds open at 1366x768, held, sold, closed and 09:15:28",
+   "evidence": "logs/codesheld_seen.json, codesold_seen.json, codesflat_seen.json, codesclosed_seen.json, codesopen_seen.json: 211 pieces of text held, 210 with an old book, 265 after the sale, 131 at the open, nearly all PE or CE; pics/f5cmt_5e_1366x768.jpg",
+   "cause": "apex/static/app.js:1298 prints p.rr; :1274 the engine's thesis; :2392 said() changes book names but not CE/PE; :2390 'RAW bought'.",
+   "fix": "app.js:1298 ${p.rr} -> ${sideWord(p.rr)}; :2392 add .replace(/\\b(CE|PE)\\b/g, sideWord) to said(); :1274 the same on ex.thesis; :2390 'RAW bought' / 'RAW sold' -> 'No-rules book bought' / 'No-rules book sold'. Not tried.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K5-16",
+   "grade": "C",
+   "seen": "The first row of lights repeats two of the nine tiles. With a PUT held it shows a red 'Chart for calls ✗ AGAINST', which is good news for that trade.",
+   "where": "held 25400 PUT at 11:08:50, 1920x1080; flat at 09:54, 1536x864. Below the first screen at 1366",
+   "evidence": "pics/remloss_stop_1920x1080.jpg, flat_1flat_1536x864.jpg",
+   "cause": "apex/static/panels.js:891, first <div class=\"lt-row\">",
+   "fix": "panels.js:891: leave out the first lt-row (Chart for calls, Chart for puts, Nifty next 2 min), keep the row 'Average price rule', which is the only new content. Not tried.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-1",
+   "grade": "B",
+   "seen": "In the Remarks fold the box LAST TRADE prints \"+₹20,810 after cha\". The end of the money line is cut off.",
+   "where": "No trade open, 1366x768 and 1920x1080; also after a sale (scenario sale, 1366). Seen 4 times, last at 22:40 after the installs of 22:17.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/pics/final_flat_remarks_1366.png and D:/ApexOptions/research/ui30/break/K4/pics/sale_fold-remarks_1366_0.png. The text is 266 px wide, its line 198 px; the box #cmtreview cuts it at both widths.",
+   "cause": "apex/static/style.css:1528 sets white-space: nowrap on .cmt-review-rs. apex/static/commentary.js:205 added the words \" after charges\" to the money, so the line no longer fits its box.",
+   "fix": "style.css 1528: replace `white-space: nowrap` by `white-space: normal`. The line then breaks after the money.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-2",
+   "grade": "B",
+   "seen": "The first screen still holds 144 words and 81 numbers with a trade on, and 160 and 55 without one. The plan was 60 and 40. The old page had 222 and 92.",
+   "where": "1366x768, held_win at 10:14 and flat at 09:53, 8 counts (4 before 21:10, 4 at 22:32). At 1920x1080: 193 / 88 and 213 / 69.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/n_held1366_closed.json, n_flat1366_closed.json, old_held1366_asloaded.json; picture D:/ApexOptions/research/ui30/break/K4/pics/n_held1366_first.png. Same counter on both pages.",
+   "cause": "The live card alone prints 60 words and 42 numbers. apex/static/score-trail.js:123 (headline of the score's line), apex/static/live-card.js:287 (FOR minus AGAINST), :238 (scale ends), :183-185 (small cards), :162 (foot).",
+   "fix": "Owner's choice. Taking out five parts leaves 116 words and 53 numbers: the words around the score's line (9 words, 13 numbers), the line FOR − AGAINST with the scale ends, the small card FUTURES LEVELS, the small card TODAY, and the text of tiles that have no answer.",
+   "group": "card",
+   "twice": true
+  },
+  {
+   "id": "K4-3",
+   "grade": "B",
+   "seen": "The Panels list in the header names about 30 of its 55 entries in other words than the page: \"Conductor books\", \"One total and one word\", \"Six rows and sentences\", \"Dashboard status\", \"Hero contracts\", \"Parallel books\".",
+   "where": "Header, held_win, 1366x768; read at about 21:20 and again at 22:40. All 52 tried entries do reach their panel.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/special_nav.txt; the list read again by D:/ApexOptions/research/ui30/break/K4/final.mjs at 22:40 (56 options, same names).",
+   "cause": "apex/static/insights.js:942-946 holds the names as fixed texts. The others come from aria-label attributes in apex/static/index.html (299 \"Hero contracts\", 327 \"Parallel books\").",
+   "fix": "insights.js 942-946: write the headings that stand on the page, for example \"System and events\" for \"Dashboard status\" and \"How the six-row score works\" for \"Score method\". Change the aria-labels in index.html the same way.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K4-4",
+   "grade": "B",
+   "seen": "Opened folds still start with our own words: \"account paid 149.90 (buy top quote · estimated) · rule price 150.55 vs mid 149.70\", \"source exits\", \"SETUP THESIS & TRIGGER\", \"TARGET FIRST · 34.0% (ADJUSTED)\", \"LOCK 25450 PE · 780 qty\", dates like 2026-12-29.",
+   "where": "held_win, 1366 and 1920: folds About this trade, Option money, the fold of a trade row. 68 of 250 rows fail \"plain words\", 63 of them inside folds.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/panels_result.csv, column \"4 plain words\". Pictures D:/ApexOptions/research/ui30/break/K4/pics/held1366_f_trade_a_0.png, nav_traderow_1366.png, held1366_f_money_a_0.png.",
+   "cause": "apex/static/app.js:1298 (the fill line, 27 words), app.js:21 (LEG_WORD \"top quote\"), app.js:2384 (\"rule … →\"), app.js:1448 (\"rule price … before charges\").",
+   "fix": "Reword these lines first: app.js 1298 to \"Paid 149.90 · the rule's price 150.55\"; app.js 21 \"top quote\" to \"best price\"; dates as \"29 Dec\"; PUT and CALL in place of PE and CE.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-5",
+   "grade": "B",
+   "seen": "The fold Market evidence opens on \"CONDUCTOR BOOKS · 1/1 VERIFIED · Source · Opening range 25450 PE\" and \"2/6 factors · Nifty 46/50 scored · Tab · observed · 26.2% covered\". The status line under System and events reads \"Tab 0.3s · Coverage 42.00/75 · Peers complete\".",
+   "where": "held_win, 1366 and 1920; the strip of the two books read again at 22:40.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/pics/held1366_f_evidence_a_0.png, held1366_f_system_a_0.png; D:/ApexOptions/research/ui30/break/K4/logs/held1920_openall.json rows 111, 112, 126, 241.",
+   "cause": "apex/static/insights.js:84 and :688 (\"Too little evidence · … covered\") and the title line of the six rows beside them; the strip of the books in apex/static/app.js (about 2427-2455); the status line in apex/static/dashboard-health.js (from 226).",
+   "fix": "Reword: \"Conductor books · 1/1 verified\" to \"The two live books\"; \"25450 PE\" to \"25450 PUT\"; \"2/6 factors\" to \"2 of 6 rows answered\"; drop \"Tab\", \"observed\" and \"covered\" from the title line.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K4-6",
+   "grade": "C",
+   "seen": "The button \"Show scores\" never appears. After \"Use original view\" the six rows go, and only the list entry \"Show market evidence\" brings them back.",
+   "where": "held_win, 1366x768, at about 21:20 and at 22:40.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/special_nav.txt; pictures nav_original_first_1366.png and nav_original_fold-system_1366.png in D:/ApexOptions/research/ui30/break/K4/pics. At 22:40 the button was in the page with hidden = true.",
+   "cause": "apex/static/dashboard-health.js:216-217: `original` and `collapsed` both start with `!live`, and the live card is always in the page, so both are false. Line 225 then keeps the button hidden.",
+   "fix": "dashboard-health.js 225: `link.hidden=!(c&&(c.original||$('liveEvidence')?.hidden)&&window.ApexInsights);` or take the button out, since the list entry does the same.",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K4-7",
+   "grade": "C",
+   "seen": "With many inner folds open the page answers a click 0.4 to 0.9 s late and its clock runs 2 to 3 s behind while the header says Live. Before the install of 22:17 the clock fell 18 s behind with the tables of Market evidence open and 47 s with all 49 folds open.",
+   "where": "held_win, 1366x768, from 10:14. Runs at 21:50 (47 s), 22:00 (18 s) and 22:33 (2 to 3 s, after the install).",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/lag_1366.txt, lag_real_1366.txt, lag_now_1366.txt, probe_1366.txt (where the time goes), lag_fix_css_1366.txt (trial).",
+   "cause": "Every publication redraws the open tables. Layout and paint take 45 % of the time; apex/static/dashboard-health.js:207 → :113 (`shown`, checkVisibility) 29 %; apex/static/insights.js:641 `expanded` rebuilds the open rows.",
+   "fix": "One rule in apex/static/style.css: `#folds details.fold details > :not(summary) { content-visibility: auto; contain-intrinsic-size: auto 400px; }`. On a copy of the 22:00 page the clock stayed 0 to 1 s behind with all 49 folds open. Not tried on the page of 22:17. Side effect: the page's length is an estimate until a fold has been in view, so run the Panels list check again after it.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-8",
+   "grade": "C",
+   "seen": "In Market evidence > Details an opened row can lose thousands of pixels within 30 s (average-price row 2,898 to 185 px, the page 35,228 to 26,995 px). The text being read jumps away.",
+   "where": "Every inner fold open: flat 1366, flat 1920 and held 1920, 09:54:15 to 09:54:39 and 10:15:07 to 10:15:24. All three under the load of my own measuring, and before the installs of 22:13 and 22:21 in insights.js. Not looked at again.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/flat1920_openall.json against flat1920_openall2.json (rows 117, 118, 121); the same pair for flat1366 and held1920.",
+   "cause": "apex/static/insights.js:641 `expanded` and :507 `detail` build each open row anew from the newest packet; a row whose reading is missing comes without its tables. Read from the heights, not from the line.",
+   "fix": "Keep the last tables and mark them old, as the Details blocks already do with \"Snapshot of … no usable reading since\".",
+   "group": "score",
+   "twice": true
+  },
+  {
+   "id": "K4-9",
+   "grade": "C",
+   "seen": "The small red \"▼ PUT\" (12 px) in the box Day direction stands at contrast 4.4 on its red-tinted ground, just under 4.5.",
+   "where": "held_win, 1366 and 1920, fold About this trade.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/held1366m_openall.json and held1920_openall.json (list lowc). Worst point of the ground.",
+   "cause": "apex/static/style.css:1839: `.sidenow.sn-pe` sets the text colour to `--down` (#ff6b5e) on `--down-tint`.",
+   "fix": "style.css 1839: `--sn: #ff7266` for `.sidenow.sn-pe`. That gives about 4.6.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-10",
+   "grade": "C",
+   "seen": "Under the fourteen heavyweights stand nine small chips (FEDERALBNK, INDUSINDBK, AUBANK …) with per cents and no label that says what they are.",
+   "where": "held_win, 1366 and 1920, fold Market evidence.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/held1920_openall.json row 140; picture D:/ApexOptions/research/ui30/break/K4/pics/held1366_f_evidence_a_0.png.",
+   "cause": "apex/static/app.js:2336 fills #hw2 with the stocks that have no index weight; apex/static/index.html:150 gives the box no heading.",
+   "fix": "index.html 150: one small label before the chips, for example \"Bank stocks outside the fourteen\".",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-11",
+   "grade": "C",
+   "seen": "The time line in the Remarks fold says \"best +19.40\" with no unit. It is option points counted from the rule's price 150.55, while the card says PAID 149.90 and gives its best in rupees.",
+   "where": "held_win, 1366 and 1920, fold Remarks, 10:15.",
+   "evidence": "D:/ApexOptions/research/ui30/break/K4/logs/held1920_openall.json row 157 (\"entry 10:00:13 · 150.55 · best +19.40\"). The figure equals the record's highest gain in points.",
+   "cause": "apex/static/commentary.js:152 prints `Math.max(best, p.peak_pts)` with no unit and on the rule's entry price.",
+   "fix": "commentary.js 152: add \"pts over the rule's price\", or print the same rupees as the card.",
+   "group": "page",
+   "twice": true
+  },
+  {
+   "id": "K4-12",
+   "grade": "C",
+   "seen": "The tooltip on the Nifty figure in the header still says \"The champion book trades on this number.\" There is no champion book since 24 Dec.",
+   "where": "Header, every state. Read in the file, not hovered.",
+   "evidence": "D:/ApexOptions/apex/static/index.html line 24.",
+   "cause": "apex/static/index.html:24: old title text on #t-spot.",
+   "fix": "index.html 24: title=\"Nifty index (spot). Both live books read this number.\"",
+   "group": "page",
+   "twice": false
+  }
+ ],
+ "held": {
+  "K1": [
+   "Printed total = ApexInsights.view() in 40,179 of 40,179 samples. The nine tiles add up to it, and FOR minus AGAINST too, in 43,559 of 43,559.",
+   "Profit = price x units minus paid minus the charge of buying in 35,596 of 35,896 samples. The other 300 are the 20-second data pause, where the card says how old the price is. Results equal the record: +20,810, +13,338, −13,464, −2,054 rupees.",
+   "The number is alive: 27 to 34 changes a minute in a trade, longest rest 15 s (21 s in the data pause).",
+   "The word is calm: 26 changes in 81 minutes held (0 to 0.41 a minute). One word stood under 5 s (ce_trade 12:12:57, SPLIT for 2.5 s). It is never more than 10 s behind its line.",
+   "The line of the score advances: redrawn 60 times in every full held minute, and it reaches the right edge.",
+   "The heading carries the complete name of the book from the first moment of the signal to after the sale in every trade, at 1366, 1536 and 1920.",
+   "Folds closed, 145 minutes, 87,433 looks (10 a second): #liveTiles and #liveSmall 0 appeared, vanished, emptied, greyed or changed height. #sessionTrades, #lights and #liveAccounts change only at a sale (one new row). Nothing was greyed.",
+   "Every fold open (full_loss whole, and 40 to 80 s round 8 signals, purchases and sales of the other tapes): the same. Only the opened notes in #sessionTrades change by one line of 27 px, 5 to 34 times a minute. A reader inside a fold was moved 0 times in 6 tries.",
+   "One trade after another, 9 changes of trade with 0 to 25 s between (put after put, the same option again three times, a call after a put, a put after a call, a new signal within 10 s of a sale): in no frame (30 a second) anything of trade A under trade B's heading. The line starts empty in the same frame.",
+   "The money in the header is at most 0.23 s behind the card.",
+   "The page reported no error in any run (one warning, the forecaster's file, belongs to the test server).",
+   "The fixes for K1-1 to K1-6, K1-9, K1-10 (first part) and K1-13 were tried on a copy of the page: totals and tiles still add up in 3,547 of 3,547 samples. Of 19 page tests that run on a copy only three pinned lines fail, the ones named in K1-3 and K1-4. D:/ApexOptions/research/ui30/break/K1/patch.mjs holds the exact replacements."
+  ],
+  "K3": [
+   "Two states of the page were tested, because document 195's work changed it at 17:35 to 17:47 while I was testing: the page of 14:06 and the page of 18:03. The faults above stand in the present files; line numbers are those of 18:50.",
+   "Page of 14:06: 4,014 held, 234 sold and 64 not-bought seconds, 132,278 figures against the independent calculator and the paper record. Page of 18:03: 372 held and 110 sold seconds, 14,890 figures.",
+   "300 random seconds, 240 with a trade held, 8,450 figures: book, option, lots, expiry, HOLDING or SOLD, best, price paid and today's figure 0 wrong. The other differences are the faults above, prices one publication late, or test runs at double speed.",
+   "Eight account trades of 23 and 24 December: rupees right 8 of 8 on the card, the receipt, the table, the top line, the day total and won and lost. Best and 'given back' after the sale 8 of 8 on the present page.",
+   "The old 'Cost in and out' showed only the charges (₹263 to 379, right ₹300 to 816) in 4,011 of 4,011 seconds. The present page writes break-even and charges instead: break-even right in 371 of 372 seconds, charges right to the rupee outside the data pause. So this is no longer a fault.",
+   "'Day best +₹34,149 ▼ ₹13,464' after the losing trade is right by the record.",
+   "The page against itself in 1,251 held seconds: FOR minus AGAINST is the total, the tiles add up, (NOW minus PAID) times units minus the charge is the profit, held plus time left is 30 minutes. 0 wrong.",
+   "Stocks line by my own sum from the prices of the 50 names: 240 seconds, middle difference 0.5 to 1.5 points of weight, nine of ten under 13. 32 of the 50 names are made up by the test page.",
+   "Trades table and its summary line right in 4,822 of 4,822 seconds.",
+   "Accounts table with the real rows of 24 December: 5 of 5 right. A missing account, a failed one and one without a figure say 'Unavailable'.",
+   "300,000 made-up sets of answers and 800,000 steps of the word right, with exactly +20, -20, 0 and tiles of 0.4 and -0.4. Three sets whose true total is 20 print 19 because of the computer's last decimal.",
+   "Made-up trades that came out right: loss over a lakh and over ten lakh, 2,015 units in two orders, one lot, option at 3 rupees, locked floor under, near and over the price, expiry day, time left near 15:00, result of exactly 0, sale without a price.",
+   "Bids for part of the quantity: 'Bids seen take only 390 of 845'. Right for 0, 65 and 390 units.",
+   "A trade carried over gaps of 3, 6, 12 and 72 s goes on with its age and with PAUSED or OLD. A trade sold and another one bought inside a gap are shown right."
+  ],
+  "K6": [
+   "Rules check research/summit16dec/parity.py: ALL MATCH twice, in the afternoon (108 s) and at 20:00 to 20:02 (104 s), so also after the engine_main.py change of 19:58.",
+   "Size of a publication on recorded seconds of 24 Dec, 360 a run: no trade 41.9 -> 42.3 KB, in a trade 61.5 -> 59.5 KB, limit 2 MB. Processor time, two runs each: in a trade 39.6 and 33.5 -> 31.2 and 34.3 ms, no trade 29.6 and 25.3 -> 25.5 and 27.1 ms. 0 engine faults.",
+   "1,406 odd states (missing, not a number, unknown book): 16 get out of publish(), 31 are caught. The same count with yesterday's code, today's code and the newest engine file. All 16 need a position without a basic field or a book that does not exist.",
+   "Offline half of Monday's preflight on a copy for 28, 29 and 31 December: all PASS, 9 accounts, live fixes on. Repeated with the Python of 18:29. All 11 Python parts of the start import; 189 Python files without a syntax fault.",
+   "Real gateway: 24 of 24 linked page files answered 200, no-store, same bytes as on disk. tests/test_install.py knows the new files (17 pass). The page came back by itself after two gateway stops.",
+   "Morning 09:09 to 09:22 on the real gateway, 38 pictures: the page starts by itself at 09:15:00, first score 09:15:43, the recorder's first row at 09:15:00. The 404 answers before that are normal.",
+   "Whole trades on the real gateway: bought, held, near the stop, sold. The last one with the page of 20:03: result −₹13,464, the record says −13,463.87. 0 page errors in all runs. F5 in a trade brings the whole card back in 12 s with the line since the purchase.",
+   "Cost of the page, 16 minutes, old and new side by side: 118 -> 129 ms a publication, longest task 138 -> 155 ms, memory 17.9 -> 16.9 MB, listeners 58 -> 69, timers 5 -> 7. Memory 15 to 37 MB over 32 minutes. The new page keeps up with two publications a second at the slow clock.",
+   "Recorder worker: same file, every old field still there, 5 more. 1,200 publications: 3,174 -> 3,259 bytes a row without a trade, 5,859 -> 6,041 in a trade, about 73 MB a day against a limit of 128 MB. Processor time 785 -> 819 ms a second. It names its version (171.1, schema 185).",
+   "20 scripts that read the day file or the minute readings, on old and new rows: the same exit codes, 12 the same output, 8 differ only in version, field names and delay times. track.py and count_checks.py read only data/paper/<day>.json.",
+   "Way back on a copy: yesterday's page files with today's Python worked 8 minutes, with and without a trade, 0 errors; with before_py on top too. The safe copy before_mend_1720 is whole: 379 of 379 checksums right.",
+   "Python tests: 207 of 321 test files touch changed files. 160 are Python, 3 of them hold no tests, all other 157 were run: 152 pass whole. One real failure (K6-4). Four files miss only a time limit on the slow laptop: test_wp6 (the scan of K6-9), test_c5_commentary::test_performance (2.6 to 3.4 ms against 1.5; yesterday's code 2.9 to 3.4), test_ops_10nov slow tick (passes alone), test_summit_live_21dec paper feed (own limit 90 s; passes in 129 and 78 s).",
+   "Page tests (node): 55 of 55 files pass, 22 of them only at the second go with more time. With my page fixes on a copy of the page of 20:16: 15 page tests and 39 Python-side page tests pass."
+  ],
+  "K5": [
+   "Book names: 171 names in the heading, the trades table and the accounts table, at 5 widths, 100, 125 and 150 % zoom and 2 font sets = 15,390 places: 0 cut, 0 in dots, 0 touching a neighbour. Two lines only in the trades table at 1280 and 1366 with 150 %.",
+   "Names beside the longest chip 'SELLING, WAITING FOR A PRICE': 171 names, 0 cut.",
+   "First screen: 222 looks at 4 sizes and 3 zooms: 0 cut, 0 overlapping, 0 texts under 12 px, page never wider than the window.",
+   "Codes with the folds closed: 22,839 pieces of text in 147 looks, 1 with a code (K5-11). ts_c20_9y, c20 and exe stand in no visible text, also with the folds open.",
+   "Colour blindness (deutan, protan, tritan, grey) and a screen at 35 % light: 20 pictures of 4 states. Gain and loss keep + and −, for and against keep the arrow and a word, NEAR STOP keeps its word. On the dim screen a loss is the faintest figure (contrast 1.6, a gain 2.1).",
+   "Top line = closed trades + open trade in 131 of 132 pictures; once it was one tick (Rs 780) behind.",
+   "BOUGHT and SOLD lines come at once with option, complete book name and money, and go after 12 s (seen in 4 trades or sales).",
+   "Which book, which option, up or down, total with its sign, stop, paid, now and target could be read in five seconds in every held and sold picture (11 states, 4 sizes).",
+   "38 runs of the page: no console message, except one 404 of the forecast file in each of the 5 runs that began before 09:15.",
+   "Empty 32 px strip: judged, leave it. It holds the BOUGHT/SOLD line and the red ENGINE STALE line; without it the page would jump at every trade.",
+   "'No remark on this trade yet.': on the live page 1 of 4,653 held seconds, so no fault by itself (see K5-7).",
+   "Half-empty middle of the card while flat: true, about 60 % empty, does no harm; leave."
+  ],
+  "K4": [
+   "Row list: all 250 rows of panels_all.csv have a line in D:/ApexOptions/research/ui30/break/K4/panels_result.csv; 222 were judged on the screen. Planned place: 231 yes, 1 no (row 244), 1 part (row 248).",
+   "Owner-asked panels: 0 of 99 lost. 86 on the screen, 3 drawn with a sample value (rows 14, 15, 16), 9 in the page code with nothing to show on the recorded day (147, 148, 158, 180-185), 1 the council's ring, out of sight as planned (row 8).",
+   "Readable with folds closed: 0 texts under 12 px, 0 under contrast 4.5, 0 cut, 0 off the screen, in 8 runs (1366 and 1920, held and flat; 4 of them at 22:32). With folds open only 3 rows fail: 49, 91, 215.",
+   "Arithmetic, 9 checks by hand or against the record, all right: total = FOR − AGAINST = sum of the nine tiles; header money 20,810 + 6,593 = 27,403; profit now 6,593; best 8,387 from the record's best premium 160.75; target 47 points away; stop 135.50; capital 1,16,998; cash left 3,812; futures levels on either side of the price.",
+   "Header, strip and card keep their boxes (77, 32 and 376 px) in 6 states: held, flat, signal, sale, close, data gap; also with the laptop alert and the bought line drawn.",
+   "Panels list: 52 of 52 tried entries opened their fold and showed their panel. Both links visible at 1366 stop their heading at 88 to 89 px under the 77 px header.",
+   "State words: all 5 seen (HOLDING, SIGNAL NOT BOUGHT YET, SOLD, NOT BOUGHT, MARKET CLOSED). Data gap: red line of 6 words, light leaves green, \"buys paused\", ages on total and profit, nothing blank.",
+   "Out of sight as planned: 11 of 11 rows cannot be seen (8, 52, 82, 98, 114, 152, 153, 154, 165, 166, 167).",
+   "Installs of 22:13 to 22:17 seen working at 22:40: 4 of 4 looked at (forecast's own WAIT gone, \"No spike yet today\", \"Conductor books · no trade on\" when flat, \"Buying and selling now costs about ₹673\"). The clock now stays within 3 s with all 49 folds open."
+  ]
+ },
+ "notChecked": {
+  "K1": [
+   "No valid run in real time at speed 1. The laptop was 97 to 100 % busy and the page paused 1.5 to 2.4 s, so by the rules those runs say nothing about blinking. All counts come from the real page in a real Chrome on a stepped clock (1/30 s steps, longest gap 100 ms of page time, 200 ms with the folds open). Real smoothness on the screen is therefore not judged.",
+   "Whole tapes with every fold open: only full_loss. The others only 40 to 80 s round a signal, a purchase or a sale.",
+   "A live engine, a real take-over in one step and a real lapsed signal. The nine chains are recorded trades put behind each other by me.",
+   "The score against the independent calculator. I compared only the printed total with view() and the sums.",
+   "Fixes K1-7, K1-8, K1-11, K1-12 and the second part of K1-10 were not tried. The Python tests that read the page files were not run.",
+   "Sounds."
+  ],
+  "K3": [
+   "The lights ('Chart for calls', 'Chart for puts', 'Average price rule') and the line about orders were not worked out by an own sum.",
+   "insight-levels.js and panels.js changed again after 18:03. The levels were tested only before that.",
+   "The present page was tested on the losing trade and the data pause only, not on the whole Opening range trade and the call trade.",
+   "The trades of 23 December while they were held: there is no tape. Only their sales were tested.",
+   "Other window widths than 1366.",
+   "Ages and time held in the two runs at double speed.",
+   "The engine's half of K3-5 and the repairs of K3-10, K3-17 and the accounts table's sign were not run.",
+   "A missing price sent as 'nothing' makes the top line count the whole purchase as lost, and 800 units print '12.307692307692308 lots'. The engine never sends either, so I did not count them as faults."
+  ],
+  "K6": [
+   "A real start with the broker login, and run_apex.py sim. I ran only the offline half of the preflight and the real gateway and recorder with recorded data.",
+   "Sound.",
+   "A real screen and graphics card: my browser had no window.",
+   "The look with the outside fonts: my browser was offline from run 3 on. My first two runs did fetch the two fonts from fonts.googleapis.com, as the page always does.",
+   "Speeds at the full processor clock: the laptop stood at 25 % of its clock and 100 % load the whole time.",
+   "Five of the nine tiles (Market push, Day direction, Option chart, Option holding up, Next 2 minutes) had no data in my real-gateway runs, so only 4 of 9 answers were seen there.",
+   "The changes the menders install after 20:55."
+  ],
+  "K5": [
+   "The 25350 CALL bought at 11:45:58: the minutes before it are not on the tape, so only 3 of the 4 purchases of 24 Dec could be compared with what stood on the card.",
+   "My mends were tried on a copy and looked at in 35 pictures, but not run against the tests. K5-15, K5-16 and K5-17 were not tried at all.",
+   "Whether the status line in the fold System and events, which compares the card with the score, accepts a card that waits in the first minutes (K5-2).",
+   "The first pictures (flat, closed, pending) are of the 18:54 page; the states that the 19:43 and 20:16 installs touched were taken again.",
+   "Real sound, a phone, Windows high contrast and a second screen."
+  ],
+  "K4": [
+   "NEAR STOP on card and pill (row 21): none of the four recorded windows carries it. The pullback trade while held (row 41) and scenario held_lose were not run.",
+   "\"no more buys\" after 14:45; OLD with the clock time after 70 s of silence (gap20 lasts 20 s).",
+   "F5 on the score's line (row 29), a click on the sound button (row 11), the buttons above Other books (row 225).",
+   "Not on the test data (known): accounts table, opening range distance, Lab numbers (rows 170-192), remarks and entry card, events. Rows 15 and 16 were drawn with my own sample event, so their money was not compared.",
+   "Six-row figures (rows 117-121, 144): my runs with every fold open were under load (\"Snapshot of 10:14:36\"), so their truth is not checked.",
+   "99 rows hold figures that I saw but did not compare with a record; 36 rows were compared, 51 hold no figure.",
+   "Trade card ruler \"Index 25,390.4\" beside a header Nifty of 25,359: it stood still for a minute and marks itself old. Which price it is was not settled.",
+   "K4-7's style rule on the page of 22:17 (tried only on a copy of the 22:00 page). K4-8 after the insights.js installs of 22:13 and 22:21.",
+   "Fonts loaded from the web (index.html 7-9) with the network off. Widths other than 1366 and 1920; row 4 also asks for 1280.",
+   "Second pass over rows that looked right: none, as told."
+  ]
+ },
+ "forOwner": {
+  "K1": [
+   "The total on the card was the right one in 40,179 of 40,179 checks, and the nine boxes added up to it in 43,559 of 43,559.",
+   "The profit shown was the account's own in 35,596 of 35,896 checks. The other 300 fall in one 20-second data pause, and there the card says how old the price is.",
+   "In a trade the number moves about 30 times a minute. The word HOLD, SPLIT or AGAINST changed 26 times in 81 minutes.",
+   "In the first 4 seconds after a purchase (up to 20 if an answer is late) the total jumps by 11 to 37 points, because more of the nine answers arrive and not because the market moved. In the losing trade it went from +51 to +31.",
+   "Today the score goes blank between a signal and the purchase, 13 times out of 13, for half a second to 12 seconds. A repair was tried on a copy and worked 4 times out of 4."
+  ],
+  "K3": [
+   "The rupees on the page are right for all 8 account trades of 23 and 24 December: on the card, in the table and in the top line.",
+   "After a sale the page does not yet show the per cent. It was missing on 8 of 8 trades.",
+   "When the data stops for more than 4.5 seconds, the total score jumps for up to two seconds when it returns, for example -21, -54, -19. This is not a signal. The data stopped like that 7 times on the morning of 24 December.",
+   "At 09:45 on 24 December the page held the profit at +₹14,411 for 21 seconds, while the trade was worth up to +₹17,808 and the account could already sell at the new prices.",
+   "'If sold now' stood above 'Profit now' in 347 of 1,242 seconds, by up to ₹3,208, because the two prices are not equally old."
+  ],
+  "K6": [
+   "Monday's start first looks through all files of the project and says nothing meanwhile. Today that took 13 minutes on the slow laptop. A small change, tried on a copy, brings it to under 2 minutes. Without it, start before 08:45.",
+   "On Monday close old dashboard tabs or press F5 once. A tab left open keeps yesterday's page and does not say so.",
+   "The new page is a little heavier, 129 against 118 thousandths of a second for each update, and keeps up: it was 0.3 seconds behind with the laptop fully busy.",
+   "The trading rules are unchanged: the rules check says ALL MATCH, twice, the last time at 20:02 today.",
+   "Going back to yesterday's page works. It ran 8 minutes with today's engine files, with and without a trade, without an error."
+  ],
+  "K5": [
+   "The word beside the score is not an order: on 24 December at 09:28 the page said TAKE for a CALL a few seconds before the program bought a PUT that earned Rs 20,810. In all 3 purchases I could check, the option on the card was not the one bought.",
+   "In the trade that lost Rs 13,464 the word HOLD stood all 236 seconds, although the price ran straight into the stop.",
+   "All 171 book names were put into 3 places on the page at 5 window widths and 3 zoom levels: 0 were cut off.",
+   "If the page is open before 09:15 it keeps showing an old total until 09:15:24. The first total with enough answers came at 09:17:40; buying starts at 09:25.",
+   "The remark line said WARNING for 969 of the 1,017 seconds of a trade that won Rs 20,810, so at the moment that word tells you nothing."
+  ],
+  "K4": [
+   "Nothing you asked for is lost: of the 99 marked panels 86 are on the screen, 3 show when their case comes, 9 wait for data the test day did not have, and 1 was the council's clock ring, hidden on purpose.",
+   "First screen at 1366x768: 144 words and 81 numbers with a trade on, 160 and 55 without. The old page had 222 and 92. The plan was 60 and 40, so it is still 2.4 times the planned words.",
+   "The page as it loads is 260 words on 1,454 px; the old one was 2,035 words on 9,586 px. With folds closed 0 texts are under 12 px or cut; the old page had 123 under 12 px.",
+   "Inside the folds 68 of the 250 rows still use our own words (PE, AVWAP, rule price, top quote, Conductor books). One line is cut: \"+₹20,810 after cha\" in the Remarks fold.",
+   "The card does not say what the trade loses at its stop. On 24 Dec that was about −₹11,570 (stop 135.50, paid 149.90, 780 units, charges ₹336). This is the most useful figure missing."
+  ]
+ },
+ "holes": [
+  {
+   "from": "sceptic: lists",
+   "text": "All line numbers below are of 18:46 on 25 Dec. Numbers are rows of the tick list unless \"panel\" stands before them. The heaviest holes come first."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 40 (B3, app.js 3347 and 3404): in the closed fold Forecast the forecaster prints its own order while a trade is held (HOLD, WATCH, PROTECT GAINS, UNDER PRESSURE) and WAIT while flat. Judge 16 counted HOLD on 298 of 428 readings of a put sold at -9.9 %. Fix: with a trade on, print its reason (v.why) in place of v.word."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE panel 46 (B4, live-card.js 71): while a sale waits for a price the card still says HOLDING. Shown with the card's own code: its content is identical with and without the waiting sale. Fix: if held and t.why begins with \"selling\", say SELLING, WAITING FOR A PRICE."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 35, 105, 177 (B3, app.js 2428): the strip \"Conductor books\" empties and vanishes when flat and after a sale. Fix: hide() prints one status line instead of nothing; tests/peer171.cjs follows."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE panels 60 and 96 (B3, app.js 2308): a trade record the engine could not read is left out of today's sum, and only a closed fold says so. Fix: add \"n not counted\" from b.unreadable to the line #tstats."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE panels 10 and 246 (B3, app.js 392 to 399 and 428): RECORDER STOPPED, FROZEN and FEED SLOW MODE do not turn the header light. Fix: the light takes the worse of tick age and the #dhealth state."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 101, 103, 156 (B1 for the value, B4 or B5 for the line): what would change the reading is shown nowhere, and the owner never refused it. Fix: one short line, or his no."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 152 (B4, live-card.js; the values are ready in insights.js 345): how far the silent readings could still move the total is drawn nowhere. Fix: show lo and hi under the pointer on the total."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 62 (B1 returns the reason, B3 prints it, app.js 2427): every cause reads \"Current positions unavailable\", also when the book list does not match."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 16, the only whole hole left (B1, dashboard-health.js 24 and 31): the counts of what was in view live in sessionStorage and are lost with the tab. Fix: localStorage by day, keeping the day before."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 45 and 160 (B1, dashboard-health.js): the shortest time a word stood is measured nowhere. Fix: keep the smallest time between two changes of the word."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 179 (B1, dashboard-health.js): the health line compares word, number, option and side, but not the book name or the version of the call. Fix: compare both."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 78 (B1, insights.js 143 to 164): the line \"Its own record\" lacks average, middle and worst loss, worst move and price basis. Fix: at least average and worst loss."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 97 (B1 value, B4 tooltip): the room to the next level is shown in Nifty points, never in rupees of the option after spread and charges."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 137, the part left (B1, B4): before a purchase nothing says what getting in and out would cost. A tested function waits in research/ui30/doc194/13_work/hurdle.cjs."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "SMALL HOLES: 64 (B4, live-card.js 130): \"If sold now\" shows its age only from 10 s; use 3 s. 151 (B4): price basis of the purchase as a tooltip on PAID. 13 (B1, insights.js 245): the seconds to the first answer count from page start or a gap, not from a change of strike. 120 (B2, truefill.py 115): split \"timing of the order book\" from \"too few units\"."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "HOLE 162 (B2, on 28 Dec): compare p95, p99 and worst step, publish time and recorder drops in perf_2026-12-28.jsonl with perf_2026-12-24.jsonl."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "TEST GAP 18, 25, 26, 35 (B1): copy research/ui30/check/doc194_missing_cases_25dec.cjs into tests/; the new runner tests/test_page_scripts.py then starts it by itself. Until then the check for greyed panels over all style files is not in the test folder. No test holds the new words of rows 93 and 98."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "PANEL FIXES, header and card: 3 (B6, style.css 2390): the VIX change and the word FEAR are hidden; take .ht-vix .sub out of the rule. 24 (B4, live-card.js 76): say \"expires TODAY\" on expiry day. 58 (B1): set a least distance for the two levels."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "PANEL FIXES, folds: 175 (B3, or B6 removes the box): #labif is never filled. 222 (B3, app.js 2181): start swSig as null, otherwise the table stays empty after a reload. 59 (B3, app.js 2646): \"full-size prices\" stands in every row. 70 (B3, app.js 2566 and 2570): needless words. 247 (B3) and 248 (B3, B5): long sentences."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "DEAD LEFTOVERS 19, panels 52 and 114 (B6, index.html 85 and 115, folds.js 56 and 57): #posCall and #insCall are written by nobody. They can leave only together with tests test_page_25dec.py, doc194_call_order_25dec.cjs and live_view_25dec.cjs."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "WON BEFORE LOST: a remark in app.js 2544 calls \"losers first\" the owner's rule for every count, but live-card.js 182 (B4), app.js 1422 and 2308 (B3) and voice.js 222 (B5) put won first. I found no words of the owner for that rule: ask him or drop the remark."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "PARITY has to run once more: ALL MATCH is from 14:16, and engine_main.py, summit_odds.py (17:47) and voice.py (17:25) changed after it. I read the differences: they look display only. Row 158 also claimed that no file with an order path was changed; conductor.py and config.py were, names only according to build/B2.md."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "FOR THE OWNER: panel 6 (does he still want \"Use original view\", asked on 22 Dec); panel 235 (the day's high and low, asked for in the header, now stand in a closed fold); 166 (no separate panel for tab against observer); 188 and 146 (more order-book fields at the signal); five switches still at the old setting (rows 7, 59, 69, 92, 95, 99)."
+  },
+  {
+   "from": "sceptic: lists",
+   "text": "OPEN QUESTIONS in the reports that stood in no row: may \"unknown\" count as covered in the queue row (08; advice: no change); eight seller points count as covered though the row says nothing (09; advice: leave); withhold the call when the sale size is unconfirmed (04; advice: no); a held-up option counts for any strike of its side (03; advice: leave); keep a completed setup lit with its time until its line breaks (07; advice: yes, display only)."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "LIMIT OF THE TEST SERVER, for everyone who judges by it: 'at purchase' is not the figure of the day. Opening range 10:00:13 gives about +6 for 46 s (live saved +51), Pullback 09:28:57 -4 (live -40), Pullback 11:06:54 +46 (live +39). Causes: five readings were recorded once a minute, and other books and forecast answer here at once while they were missing in all four saved purchase calls. This is in the README."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "At the seven saved decision and sale calls the total from the server's readings is 12.1, 14.3, 24.1, 23.9, 25.4, 25.4 and -17.9, against 22.5, 25.0, 28.6, 30.0, 33.5, 33.5 and -13.0 live. Each gap is explained by the minute row, the Lab (missing live, 0 or half here) or the forecast."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "Time stamps look fresher than the values: a reading up to 60 s old carries the stamp of the current second. A page that never marks a single reading OLD on this server has not been tested for it."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "The Lab's numbers were never recorded, so a page that reads numbers instead of the sentence gets no Lab reading here: 6 to 8 of 9 answer."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "ENGINE BEHAVIOUR the page must live with: after every data gap the forecast is away for at least 5 min 15 s. On 24 Dec this happened four times (321, 315, 1,347 and 650 s, about 44 minutes together). The total then rests on one reading fewer and can jump."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "ENGINE BEHAVIOUR not made up in the scenario engine_stall: when the engine itself stands still for more than 10 s, its data guard stays on another 20 s and the forecast is away for 5 minutes."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "FAULT OF THE OLD PAGE, gone in the page being built: it looked for the forecast by label, not by strike. Three of seven held saved calls have no forecast although the record has one (11:10:50 twice, 12:15:59)."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "FAULT OF THE OLD PAGE as the author said: a candidate was sized without the purchase charge, one lot too many in 31 of 3,214 saved sizes."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "THE PAGE'S RULES CHANGED at 19:43, 20:16 and 20:50, after the calculator was written. It does not follow these, so a comparison will show differences that are not faults: total shown from signal to purchase; 'if sold now' capped at profit now less the sale charge; no 'best' until it has paid the purchase charge; old total kept up to 5 s after a silence; NEAR for a Nifty stop at a quarter of the way; strike followed after 10 s with no trade; delay limit 5 s on and 4.5 s off. I read these in break/MENDED.md and did not test them."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "The server's new rule for the held price depends on the line added to apex/engine_main.py at 19:57. MENDED.md says the PARITY check for it has not run. If that line is taken back, the matching line in rig/minute.mjs must go too."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "Without voice.waits the calculator and the engine word two Pullback cases differently: on an expiry day the engine gives distances and the calculator none (736 of 5,000 made-up states); while Nifty still runs the engine says 0 points and the calculator none (613). With voice.waits published the calculator takes the engine's figures in 5,000 of 5,000."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "The account table is empty on every tape (conductor.parallel) because the tapes were built without the launcher's switch. Not repaired: a rebuild takes about real time."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "The win chance in the other-books file (agree) uses a table that already contains 24 Dec, so on this server it knows the day's own trades. It is not one of the nine readings."
+  },
+  {
+   "from": "sceptic: figures",
+   "text": "Private copies of the server made by other groups (K2, K3) do not have my changes to server.mjs. Servers already running when I installed them still run the old code."
+  }
+ ],
+ "no_answer_yet": [
+  "K2"
+ ]
+}

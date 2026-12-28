@@ -1,0 +1,179 @@
+## 5 Introduction
+142¦J¦07, 08¦Two separate systems of levels answer different questions¦-¦-
+142¦I¦08, 14¦Do not show the 40-day study of option levels as a proof of the two-day live formula¦-¦-
+## 5.1 Engine's option levels
+146¦N¦07¦strike_levels.py 56-152 builds day extremes, opening range, one-minute swings and earlier sessions for one premium¦-¦-
+146¦N¦07¦Its list shows prices at least 0.1 % away¦-¦-
+146¦N¦07¦Its break needs 1 %¦-¦-
+146¦J¦07¦These are not the page's moving zones¦-¦-
+148¦C¦07¦The opening range can "break" while it is still forming¦-¦B07
+148¦C¦07¦Breaks are checked before the high and low are brought up to date¦-¦B07
+148¦C¦07¦High and low of the opening range are used without a test of completion or age¦-¦B07
+148¦C¦07¦The engine's own description suggests mature levels¦-¦B07
+148¦N¦07¦8,840 of 10,154 opening-range events came before 09:30¦-¦-
+148¦N¦07¦24 Dec 09:15:01: a high of 76.10 is called crossed by a trade at 81¦-¦-
+148¦P¦07¦Treat a growing range apart from the break of a finished one¦-¦B07
+148¦J¦07¦This is a naming fix, not a limit on trading in the first minutes¦-¦-
+148¦N¦07¦The event log is separate from the Opening range book¦-¦-
+149¦C¦07¦The "done" list uses name plus rounded price, so one event gets several names¦-¦B07
+149¦N¦07¦1,105 further records share time, contract, side and price with an earlier one¦-¦-
+149¦P¦07, 11¦Keep every name, but one event number and one vote for one price¦-¦no; ready: 07_work/1_levels.patch (one event), 11_work/11_zones_switch.patch (one vote, switched off)
+150¦C¦07¦The list, the breaking levels and the age follow three different rules¦-¦B07
+150¦N¦07¦The list can hold fresh swings and moving extremes¦-¦-
+150¦C¦07¦Highs, lows and swings age by another rule than earlier sessions and opening levels¦-¦B07
+150¦N¦07¦A swing carries the end of its bar but is known only after later bars¦-¦-
+150¦P¦07¦Keep both times: when it happened and when it was first known¦-¦B07
+150¦J¦07¦An old high below the price may now be a support¦-¦-
+150¦P¦07¦Name the first role and the present role separately¦-¦B07
+151¦J¦07¦One crossing cannot show exhaustion or a trap¦-¦-
+151¦P¦07¦Record the whole sequence: break, staying beyond, return, failure, change of role, new start¦-¦B07
+## 5.2 Live levels: formula
+155¦N¦10¦The code has changed since document 194 was written¦-¦-
+155¦N¦10¦The switch LEVEL_HISTORY_REPAIR stands at off (insight-model.js 7-14)¦K17¦-
+155¦N¦10¦insight-levels.js 128-159, 431-445 and 516-524 hold the optional repair¦-¦-
+155¦J¦10¦It did not protect the records of 23 and 24 Dec¦-¦-
+155¦J¦none¦The author did not flip the switch¦-¦-
+157¦N¦08¦The formula stands in insight-levels.js 158-219, 302-365, 420-445, 526-550¦-¦-
+160¦N¦08¦Width of a futures zone = half the 15-minute noise, between 1.5 and 6 points, else 3¦-¦-
+161¦N¦08¦Width of an option zone = 0.4 % of the premium, between 0.15 and 3¦-¦-
+162¦N¦08¦Held, failed and timed-out tests fade with a 900-second memory¦-¦-
+163¦N¦08¦Depth D = 1 - 0.5^(held + failed + half the timed-out)¦-¦-
+164¦N¦08¦Reaction = mean of 0.35 x travel (six widths at most) + 0.20 / (1 + delay / 45)¦-¦-
+165¦N¦08¦Strength = 100 x (0.2 + 0.25 x holds, three at most + reaction)¦-¦-
+166¦N¦08¦... times the fading of the last hold, times the share of holds¦-¦-
+167¦N¦08¦... divided by 1 + distance / six widths¦-¦-
+168¦N¦08¦Points of one side = direction x 0.15 x half the chart's weight x D x strength¦-¦-
+171¦N¦08¦Travel is measured in zone widths¦-¦-
+171¦N¦08, 12¦The futures chart has 60 % of the weight, each of eight premium charts 5 %¦-¦-
+171¦N¦08¦A hold needs a departure, a visit within one width and a return of 2.5 widths within 90 s¦-¦-
+171¦N¦08¦Two widths through the far side is a failure¦-¦-
+171¦N¦08¦Reactions and failures are capped and fade¦-¦-
+171¦J¦08, 16¦The formula rewards a defended level and dampens few tests; that intent is reasonable¦K21¦-
+171¦J¦08, 16¦Its constants and the word "strength" have no shown link to a chance¦-¦B08w
+## 5.2 Live levels: failures
+175¦J¦08¦One test has a small effect by design¦-¦-
+175¦N¦08¦One fresh hold without a failure gives D = 0.5¦-¦-
+175¦N¦08¦At strength 50 one futures side gives only 1.125 points¦-¦-
+175¦N¦08¦One option side gives 0.09375 points¦-¦-
+175¦J¦08¦A score that flickers around 0.2 is plausible¦-¦-
+175¦J¦08¦Multiplying it for looks would add no information¦-¦-
+176¦C¦08¦One event loses weight through several clocks: evidence, last hold, failures, nearness¦-¦no: would change the points; 11_zones_added.patch shows place, age and tests apart
+176¦C¦08, 11¦Points can change although nothing changed at the level¦-¦no: would change the points; 11_zones_added.patch shows place, age and tests apart
+176¦P¦08, 11¦Show a change of distance apart from new evidence¦-¦B11a
+177¦C¦08, 11¦A strong far level and a weak near one compete in different places¦-¦B08c
+177¦N¦08¦The scored "nearest" level needs at least one hold¦-¦-
+177¦N¦08¦The ruler can show a nearer level that was never tested¦-¦-
+177¦J¦08, 11¦The number may belong to another obstacle than the one in front of the buyer¦-¦-
+177¦P¦08, 11¦Keep both names¦-¦no; ready: 08_work/08_card.patch (next level and its record), 11_work/11_zones_added.patch (candidate and tested apart)
+178¦C¦10¦One late trade wipes a chart's tests while the repair is off¦-¦B10
+178¦C¦10¦A time stamp before the last one takes the new-chart branch¦-¦B10
+178¦C¦10¦A gap or a pause clears the rolling history¦-¦B10
+178¦C¦11¦A changed nearest pair resets the history of the difference¦-¦B11a
+178¦C¦10¦A jump through a level adds a failure although nobody saw it¦-¦B10
+178¦P¦10¦Treat what was not seen as undecided, with its own record when the price comes back beyond the zone¦-¦B10
+179¦C¦11¦The change signal the owner asked for is starved¦-¦B11a
+179¦N¦11¦The difference exists only while both sides are tested and the pair stands¦-¦-
+179¦N¦11¦The changes over 30, 180, 300 and 900 s are for display only and give no points¦-¦-
+179¦J¦11¦A trader cannot see which side gains from an unnamed net score¦-¦B11a
+180¦C¦12¦The held option can drop out of the score¦-¦B12b
+180¦N¦12¦The eight premiums stand around the present at-the-money strike¦-¦-
+180¦N¦12¦A held contract outside them gets a line marked unscored¦-¦-
+180¦J¦12¦This matters just when the market runs¦-¦-
+180¦P¦12¦Keep a fixed place for the held option inside the same budget¦-¦B12b
+180¦I¦12¦No ninth vote¦-¦-
+181¦C¦11¦Widths leave out spread, tick, volatility, days left, liquidity and speed¦-¦no: 11 advises against it, it would change points
+181¦C¦07¦Break detector, fast chart and old levels use different thresholds¦-¦no; ready: 07_work/1_levels.patch names the three yardsticks
+181¦C¦11¦Joining nearby levels keeps one existing centre¦-¦B11b
+181¦C¦11¦So a level can depend on the order of the lines¦-¦B11b
+181¦P¦11¦Versioned clusters, members kept, centre frozen during a visit¦-¦partly: a centre never moves after its birth; the rest is ready, switched off: 11_work/11_zones_switch.patch
+## 5.3 What the live data showed
+185¦N¦09, 13¦session_evidence.cjs 374-386 writes the rich record while held, but only every fifth second when flat¦-¦-
+185¦J¦09¦A missing rich record does not prove old futures prices¦-¦-
+185¦N¦09¦The counts use a separate base for each day and state¦-¦-
+189¦N¦09¦Held publications with a breakdown: 3,500 and 4,640¦K19¦-
+190¦N¦09¦Positive quality of the structure row: 3,500 and 4,637¦-¦-
+191¦N¦09¦One point or more: 37 and 216¦-¦-
+192¦N¦09¦Three points or more: 0 and 0¦195 itself: true only while a trade was held (seven flat rows above three)¦-
+193¦N¦09¦Middle size of the points: 0.194 and 0.2253¦-¦-
+194¦N¦09¦Rich records with a futures price: 2,679 and 4,072¦-¦-
+195¦N¦09¦Futures watched for under 30 s: 2,645 and 3,923¦-¦B10
+196¦N¦09¦Tested futures support: 71 and 258¦-¦-
+197¦N¦09¦Tested futures resistance: 4 and 70¦-¦-
+198¦N¦09¦Both tested, balance as a number: 0 and 6¦-¦-
+199¦N¦09¦Change of balance over 30 s or five minutes: 0 and 0 on both days¦-¦B11a
+201¦N¦09¦Of 6,751 held records with a futures price, 6,568 had been watched for under 30 s¦-¦-
+201¦N¦09¦The next obstacle was only a candidate on 6,484¦-¦-
+201¦J¦09¦This shows too little usable history, not one single cause¦-¦-
+201¦P¦09¦Measure repair, clocks, old trades and quotes, changed identity and real gaps apart¦-¦B13
+201¦P¦13¦Record each reset with its reason, old and new clocks and the time watched¦-¦B13
+201¦P¦10¦Keep settled history over a soft interruption¦-¦B10
+201¦P¦10¦Leave the interrupted test undecided¦-¦B10
+203¦N¦09¦Rows without a trade add only five more double balances¦-¦-
+203¦N¦09¦The five-second series holds 11 pairs in 9,245 time stamps¦-¦-
+203¦N¦09¦Rule for an approach: from 2.5 widths within 120 s into a band of 1.5 or 3 points, no gap after it¦195 itself: the text leaves out parts of the rule that made 195C (see 09)¦-
+203¦N¦09¦Narrow band: eight encounters, five unknown, two held, one broke¦-¦-
+203¦N¦09¦Wide band: twenty, ten unknown, eight held, two broke¦-¦-
+203¦N¦09¦All had a recorded strength of 40 or more¦-¦-
+203¦J¦09¦These overlapping cases cannot show that strength is right¦-¦-
+203¦J¦09¦The five-second sampling itself can cut the comparison¦-¦-
+## 6.1 Option levels: reached and held
+209¦J¦14¦The test uses the levels saved at the purchase, not what the live score would have shown¦-¦-
+209¦J¦14¦No strategy was replayed¦-¦-
+211¦N¦14¦One start per contract and 180 s: 7,828 of 48,993 rows¦-¦-
+211¦N¦14¦After the quote checks: 7,727¦-¦-
+212¦N¦14¦Nearest support and resistance are frozen separately¦-¦-
+212¦N¦12, 14¦Width = largest of Rs 0.10, the spread and the usual five-second move¦-¦-
+212¦N¦14¦Start at least 1.5 widths away; 3,616 sides too close are left out¦-¦-
+212¦J¦14¦A missing side is not a zero¦-¦-
+213¦N¦14¦Contact: first quote within one width inside 90 s; a jump through counts¦-¦-
+213¦N¦14¦Held: the whole spread two widths back on its side; broken: two widths beyond; the first one counts¦-¦-
+213¦N¦14¦90 s to decide; a gap over 5 s makes it unknown¦-¦-
+213¦J¦14¦One look a second can miss what happened between¦-¦-
+213¦I¦14¦Prices after the sale measure the level, never the trade¦-¦-
+214¦N¦14¦11,731 level tests¦-¦-
+214¦N¦14¦6,507 untouched, 2,825 held, 2,285 broke, 31 open, 83 unknown¦-¦-
+214¦N¦14¦97 were already through at the first look¦-¦-
+214¦I¦14¦Do not "forecast" these 97 after their result is visible¦-¦-
+218¦N¦14, 15¦Support: 1,421 held, 1,121 broke, 55.9 %¦K14¦-
+219¦N¦14, 15¦Resistance: 1,404 held, 1,164 broke, 54.7 %¦K14¦-
+221¦J¦14, 15¦These rates alone show no advantage¦-¦-
+221¦J¦14¦The start is already nearer to one side¦-¦-
+221¦J¦14, 19¦Only contracts that a book bought are in the archive¦-¦-
+221¦P¦15¦Compare with ordinary prices just as far away before claiming anything for a named level¦-¦yes, as a study: 15 (option prices) and 16 (Nifty); nothing for the page
+## 6.2 Forecasts of reaching and holding
+225¦N¦17¦Fitted on 22 dates to 30 Nov, judged on 18 dates, 1 to 24 Dec¦-¦-
+225¦N¦17¦No December result entered the fit¦-¦-
+225¦J¦17¦It is no untouched future test: the dates had been studied before¦-¦-
+225¦J¦17, 23¦The measure is the squared error of a probability (Brier); smaller is better¦-¦-
+229¦N¦17¦Reached within 90 s: 5,718 cases; errors 0.247111, 0.172414, 0.168509; better on all 18 dates¦-¦-
+230¦N¦18¦Holds, forecast at the purchase: 2,534 cases; 0.246271, 0.246094, 0.248600; better on only 7 dates¦-¦-
+231¦N¦18¦Holds, forecast at the touch: 2,494 cases; 0.244754, 0.234148, 0.232540; better on only 9 dates¦-¦-
+233¦N¦17, 18¦What each model contains: five basic readings, then motion, range, path, spread, queue, source and mixtures¦-¦-
+233¦N¦18¦At the touch the yardstick is place, spread and contract¦-¦-
+233¦N¦18¦For the touch the plain frequency is that of its own sample¦-¦-
+235¦N¦17¦Lowest quarter: said 8.8 %, seen 6.5 %; highest: 81.3 % and 78.8 %¦-¦-
+235¦J¦17¦Most of it comes from the distance¦-¦-
+235¦N¦17¦The extra readings lower the error by 0.00383 (0.00291 to 0.00477)¦-¦-
+235¦J¦17¦This supports showing nearness and time to the touch¦-¦B17
+237¦N¦18¦Holding, lowest quarter: said 45.0 %, seen 55.2 %; highest: 60.7 % and 58.8 %¦-¦-
+237¦N¦18¦The extra readings make it worse by 0.00248 (0.00477 to 0.00014)¦-¦-
+237¦J¦18¦More readings made this forecast less credible¦-¦-
+237¦P¦22¦The screen must be able to say "likely to be tested, holding unknown"¦-¦B22
+239¦N¦18, 23¦A simple formula of place and spread reaches 0.23367¦-¦-
+239¦N¦18¦With the order queue 0.23417, without it 0.23415¦-¦-
+239¦N¦18¦The larger model gains 0.00169 (-0.00043 to +0.00396)¦-¦-
+239¦N¦18¦Of 899 touches near the middle, 471 held (52.4 %)¦-¦-
+239¦N¦18¦There the larger model scores 0.24835, plain geometry 0.24823¦-¦-
+239¦J¦18¦The seeming skill is mostly the place of the price¦-¦-
+239¦J¦18¦A number for "book pressure" would claim more than is known¦-¦-
+## 6.3 After a break
+243¦N¦19¦15,509 events are kept from the break log¦195 itself: the text does not name the 180-second spacing (see 19)¦-
+243¦N¦19¦15,436 have a quote at the break and about one minute later¦-¦-
+243¦N¦19¦After one minute 10,382 (67.3 %) were still beyond the line¦-¦-
+243¦N¦19¦Only 7,572 (49.1 %) were further than the price of the break itself¦-¦-
+243¦N¦19¦After three minutes 9,043 and 7,388 of 15,413¦-¦-
+243¦N¦19¦Middle change from that price: -0.07 % after one minute, -0.26 % after three¦-¦-
+245¦J¦19¦These are middle prices before spread and charges¦-¦-
+245¦J¦19¦A falling put is not automatically a paying call¦-¦-
+245¦J¦19¦The counts hold only for contracts and times that were recorded¦-¦-
+245¦J¦19, 21¦"Resistance broke" and "there is still enough to earn at this price" need different answers¦-¦-

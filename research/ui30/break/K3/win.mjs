@@ -1,0 +1,3 @@
+// K3: node win.mjs FILE FROM TO keys... -> the printed values second by second, with the page's own gap and the calculator's
+import {load,hh} from './q.mjs';const [,,f,a,b,...keys]=process.argv,{Q}=load(f),t=x=>Date.parse('2026-12-24T'+x+'+05:30')/1000;
+for(const q of Q){const T=q.T/1000;if(T<t(a)||T>t(b))continue;const h=q.near.at(-1);console.log(hh(T),'gap',q.x.gap,'pub',hh(q.pub),'age',(T-q.pub).toFixed(1),'|',keys.map(k=>q.p[k]).join(' | '),'|| calc',h?[h.f.printed,h.f.now,h.f.netRs?.toFixed(0),h.st&&Object.keys(h.st).length?JSON.stringify(h.st).slice(0,120):''].join(' '):'none','| view',h?.v?JSON.stringify([h.v.shown,h.v.state,h.v.n,h.v.note]):'','| tick',q.x.tick);}

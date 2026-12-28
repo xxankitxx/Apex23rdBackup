@@ -1,0 +1,15 @@
+"""Writes jobs/NAME.json for drive.mjs.  py -3.13 mk.py NAME spec ...   spec = job:scenario:open:at=tag=sizes[,at=tag=sizes...][:q=k=v;k=v]
+sizes: a (1280,1366), b (1280,1366,1920), c (1366), d (all four), n (no picture, text only)"""
+import json, sys
+CARD = r"""(()=>{const t=q=>[...document.querySelectorAll(q)].map(e=>e.textContent.trim()).filter(Boolean);const c=document.querySelector('#liveCard .lc');const box=q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),Math.round(r.top),Math.round(r.bottom)]};return {clock:document.getElementById('clock')?.textContent,st:c?.dataset.status,shows:c?.dataset.shows,head:t('#liveCard .lc-head > *'),line:t('#liveCard .lc-line > *'),score:t('#liveCard .lc-score .lc-total, #liveCard .lc-says > *'),mid:c?.dataset.pane==='skips'?t('#liveCard .lc-skips > *'):t('#liveCard .sct-head > *, #liveCard .sct-foot > *'),money:t('#liveCard .lc-money > *'),low:c?.dataset.low==='rail'?t('#liveCard .lc-now, #liveCard .lc-labels > *'):t('#liveCard .lc-waits p'),tiles:t('#liveTiles li').map(x=>x.replace(/\s+/g,' ')),tcls:[...document.querySelectorAll('#liveTiles li')].map(e=>e.className).join(' | '),small:t('#liveSmall .lc-small > div').map(x=>x.replace(/\s+/g,' ')),h:[Math.round(c.getBoundingClientRect().height),Math.round(document.querySelector('#liveTiles').getBoundingClientRect().height),Math.round(document.querySelector('#liveSmall').getBoundingClientRect().height)],lab:['.lc-stop','.lc-l','.lc-l + .lc-l','.lc-target','.lc-now b','.lc-near','.lc-time','.lc-lots','.sct-back','.sct-since','.lc-waits p','.lc-waits p + p','.lc-low'].map(box),tv:(()=>{try{const t=window.ApexTrade.view(),v=window.ApexInsights.view();return {t:[t.status,t.state,t.why,Math.round(t.ageMs),t.buysOpen,t.buysUntil,t.buysFrom??null],v:v&&[v.state,Math.round(v.ageMs),v.answered,v.possible,v.shown,v.strike+v.side]}}catch(e){return String(e)}})(),proof:document.getElementById('liveProof')?.textContent.trim().replace(/\s+/g,' ').slice(0,160)};})()"""
+SZ = {'a': ['1280x720', '1366x768'], 'b': ['1280x720', '1366x768', '1920x1080'], 'c': ['1366x768'], 'd': ['1280x720', '1366x768', '1536x864', '1920x1080'], 'n': [], 'e': ['1280x720', '1366x768', '911x512'], 'f': ['1280x720', '1366x768', '1920x1080', '911x512', '1024x768'], 'z': ['911x512']}
+name, jobs = sys.argv[1], []
+for spec in sys.argv[2:]:
+    p = spec.split(':'); j = {'name': p[0], 'scenario': p[1], 'open': float(p[2]), 'looks': []}
+    for l in p[3].split(','):
+        at, tag, sz = l.split('=')
+        j['looks'].append({'at': float(at), 'tag': tag, 'js': CARD, 'log': False, 'each': CARD, 'sizes': SZ[sz]} if sz != 'n' else {'at': float(at), 'tag': tag, 'js': CARD, 'log': False, 'sizes': []})
+    if len(p) > 4 and p[4].startswith('q='):
+        j['q'] = dict(x.split('=', 1) for x in ':'.join(p[4:])[2:].split(';'))
+    jobs.append(j)
+json.dump(jobs, open('D:/ApexOptions/research/ui30/break/mend_card2/jobs/' + name + '.json', 'w'), indent=0); print(name, [j['name'] for j in jobs])

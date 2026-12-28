@@ -1,0 +1,43 @@
+usual,part,minutes,cases,sessions,seen when 5 is said,seen when 15 is said,seen when 25 is said,seen when 35 is said,seen when 45 is said,seen when 55 is said,seen when 65 is said,seen when 75 is said,seen when 85 is said,seen when 95 is said
+"built in, 4.8",all,5,42344,158,3.8,10.8,18.8,27.4,37.6,48.8,61.1,73.6,85.9,94.1
+"built in, 4.8",all,10,42344,158,3.9,11.2,19.3,28.0,37.7,48.7,60.8,73.3,85.8,94.6
+"built in, 4.8",all,20,42344,158,4.0,11.5,19.5,28.7,38.7,49.2,60.9,73.2,86.0,95.1
+"built in, 4.8",up,10,21172,158,5.0,12.2,19.6,27.6,36.6,47.0,59.0,71.9,84.9,94.2
+"built in, 4.8",down,10,21172,158,2.7,10.1,18.9,28.3,38.8,50.5,62.7,74.7,86.8,95.0
+"built in, 4.8",ordinary days,10,33232,124,3.5,10.3,18.3,26.9,36.6,47.8,60.0,72.8,85.6,94.5
+"built in, 4.8",expiry days,5,9112,34,5.3,13.9,22.3,30.8,40.6,51.8,63.5,75.2,87.0,94.5
+"built in, 4.8",expiry days,10,9112,34,5.3,14.2,22.9,31.9,41.8,52.2,64.0,75.2,86.7,95.0
+"built in, 4.8",expiry days,20,9112,34,5.1,14.5,23.8,33.5,43.6,53.6,64.4,75.8,87.0,95.7
+"built in, 4.8",2024 Jul-Dec,10,2948,11,4.9,12.4,21.1,30.6,40.3,51.6,63.5,74.7,87.0,94.7
+"built in, 4.8",2025 Jan-Jun,10,10720,40,5.3,13.6,22.8,31.5,41.3,52.5,64.2,75.2,86.4,94.7
+"built in, 4.8",2025 Jul-Dec,10,11256,42,2.2,8.1,14.8,22.8,32.9,44.0,57.1,71.1,85.1,94.7
+"built in, 4.8",2026 Jan-Jun,10,10720,40,4.9,13.9,23.1,32.6,42.9,53.4,64.5,76.3,87.3,94.9
+"built in, 4.8",2026 Jul-Dec,10,6700,25,2.3,7.4,14.3,22.4,30.6,41.7,54.9,68.5,83.2,93.6
+the option's own last 20 sessions,all,5,41540,155,6.7,16.7,26.4,36.4,46.8,57.5,68.4,78.6,88.3,94.7
+the option's own last 20 sessions,all,10,41540,155,7.1,17.4,27.0,36.6,46.7,57.2,68.0,78.3,88.4,95.3
+the option's own last 20 sessions,all,20,41540,155,6.9,17.7,27.7,37.5,47.5,57.5,67.9,78.4,88.6,95.8
+the option's own last 20 sessions,up,10,20770,155,8.3,17.9,26.6,35.5,45.2,55.4,66.3,77.1,87.6,95.0
+the option's own last 20 sessions,down,10,20770,155,5.9,16.9,27.3,37.6,48.2,59.0,69.6,79.5,89.2,95.7
+the option's own last 20 sessions,ordinary days,10,32964,123,6.5,16.4,25.9,35.5,45.7,56.3,67.3,78.0,88.2,95.2
+the option's own last 20 sessions,expiry days,5,8576,32,9.0,20.1,30.0,39.7,49.9,60.2,70.3,79.8,89.1,95.1
+the option's own last 20 sessions,expiry days,10,8576,32,9.5,21.1,31.2,40.6,50.6,60.4,70.5,79.7,89.3,95.8
+the option's own last 20 sessions,expiry days,20,8576,32,9.0,21.9,32.7,42.6,52.2,61.4,70.8,80.4,89.3,96.4
+the option's own last 20 sessions,2024 Jul-Dec,10,2144,8,8.6,19.4,29.8,38.3,48.4,59.4,69.9,80.3,90.3,95.9
+the option's own last 20 sessions,2025 Jan-Jun,10,10720,40,7.0,16.6,26.6,35.9,45.6,56.2,67.1,77.3,87.7,95.2
+the option's own last 20 sessions,2025 Jul-Dec,10,11256,42,6.9,17.0,26.2,36.0,46.7,57.3,68.5,78.9,88.9,95.7
+the option's own last 20 sessions,2026 Jan-Jun,10,10720,40,6.8,17.2,26.9,37.0,46.9,57.1,67.5,78.4,88.3,95.2
+the option's own last 20 sessions,2026 Jul-Dec,10,6700,25,7.8,19.0,27.9,37.4,47.8,57.9,68.5,78.5,88.0,95.0
+two thirds of NIFTY's last 20 sessions,all,5,42344,158,6.2,15.9,25.4,35.2,45.7,56.6,67.6,78.1,88.1,94.7
+two thirds of NIFTY's last 20 sessions,all,10,42344,158,6.5,16.4,25.9,35.6,45.7,56.3,67.2,77.8,88.1,95.3
+two thirds of NIFTY's last 20 sessions,all,20,42344,158,6.4,16.7,26.6,36.5,46.5,56.5,67.2,77.9,88.3,95.7
+two thirds of NIFTY's last 20 sessions,up,10,21172,158,7.8,17.1,25.6,34.5,44.2,54.4,65.5,76.5,87.3,94.9
+two thirds of NIFTY's last 20 sessions,down,10,21172,158,5.2,15.7,26.1,36.6,47.2,58.2,68.9,79.1,88.9,95.6
+two thirds of NIFTY's last 20 sessions,ordinary days,10,33232,124,6.0,15.5,24.9,34.6,44.8,55.6,66.6,77.5,87.9,95.2
+two thirds of NIFTY's last 20 sessions,expiry days,5,9112,34,8.1,18.9,28.6,38.0,48.4,58.8,69.0,79.0,88.7,94.9
+two thirds of NIFTY's last 20 sessions,expiry days,10,9112,34,8.4,19.5,29.5,39.1,48.9,58.9,69.4,79.0,88.9,95.5
+two thirds of NIFTY's last 20 sessions,expiry days,20,9112,34,8.1,20.2,30.8,41.0,50.5,59.8,69.4,79.4,88.8,96.2
+two thirds of NIFTY's last 20 sessions,2024 Jul-Dec,10,2948,11,5.8,14.6,23.3,33.5,43.3,54.3,66.0,76.9,88.1,94.9
+two thirds of NIFTY's last 20 sessions,2025 Jan-Jun,10,10720,40,7.0,16.7,26.6,35.9,45.8,56.4,67.1,77.2,87.8,95.2
+two thirds of NIFTY's last 20 sessions,2025 Jul-Dec,10,11256,42,6.2,15.9,25.2,35.0,45.5,56.5,67.8,78.4,88.7,95.6
+two thirds of NIFTY's last 20 sessions,2026 Jan-Jun,10,10720,40,6.5,16.7,26.3,36.5,46.4,56.5,67.1,78.2,88.2,95.2
+two thirds of NIFTY's last 20 sessions,2026 Jul-Dec,10,6700,25,6.5,17.2,26.3,35.2,45.8,56.2,67.0,77.5,87.6,94.9

@@ -1,0 +1,8 @@
+2026-12-24 side-now score matches the minute lines using fut 114 of 173
+2026-12-24 side-now score matches the minute lines using spot 132 of 173
+  mark 25500|PE -39.6 5 rebuilt -14.1 of 7 {'conditions': (-0.8, -0.2), 'forecast': (None, 0.4), 'lab': (None, 0)}
+  mark 25500|PE 22.5 6 rebuilt 19.3 of 7 {'lab': (None, 0)}
+  mark 25450|PE 51.2 5 rebuilt 4.8 of 7 {'conditions': (0.6, 0.4), 'forecast': (None, -0.02), 'sidewatch': (1, -1), 'lab': (None, 0)}
+  mark 25450|PE 28.6 8 rebuilt 25.8 of 7 {'forecast': (-0.024, None), 'premium': (0.5, None), 'lab': (None, 0)}
+  mark 25400|PE 39.1 4 rebuilt 37.8 of 7 {'conditions': (-0.2, 0.4), 'forecast': (None, -0.02), 'desks': (None, 0), 'lab': (None, 0.5)}
+  mark 25350|CE -38.5 5 rebuilt -27.6 of 8 {'sidenow': (-0.75, -1.0), 'forecast': (None, -0.03), 'desks': (None, 0), 'lab': (None, 0)}

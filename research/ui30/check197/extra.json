@@ -1,0 +1,416 @@
+[
+ {
+  "name": "bell",
+  "scenario": "closed",
+  "open": -4,
+  "q": {
+   "warm": 5
+  },
+  "looks": [
+   {
+    "at": 4,
+    "tag": "closed",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830",
+     "1280x720",
+     "1366x768",
+     "1920x1080"
+    ],
+    "log": false
+   },
+   {
+    "at": 59,
+    "tag": "end",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830",
+     "1280x720",
+     "1366x768",
+     "1920x1080"
+    ],
+    "log": false
+   }
+  ]
+ },
+ {
+  "name": "warm",
+  "scenario": "open",
+  "q": {
+   "at": "09:14:25"
+  },
+  "open": 0,
+  "looks": [
+   {
+    "at": 25,
+    "tag": "pre",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 39,
+    "tag": "early",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 56,
+    "tag": "answers",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 127,
+    "tag": "first",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   }
+  ]
+ },
+ {
+  "name": "links",
+  "scenario": "held_win",
+  "open": -15,
+  "q": {
+   "warm": 40
+  },
+  "looks": [
+   {
+    "at": 4,
+    "tag": "top",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 6,
+    "tag": "showvix",
+    "js": "(()=>{renderHeader({...S,vix_prev:13.07},performance.now());return document.getElementById('vixchg').textContent})()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 7,
+    "tag": "vix",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830",
+     "1280x720",
+     "1366x768",
+     "1920x1080"
+    ],
+    "log": false,
+    "each": "(()=>{renderHeader({...S,vix_prev:13.07},performance.now());return document.querySelector('#vixchg').textContent})()"
+   },
+   {
+    "at": 12,
+    "tag": "fear",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false,
+    "each": "(()=>{renderHeader({...S,vix:30,vix_prev:28},performance.now());return document.querySelector('#vixchg').textContent})()"
+   },
+   {
+    "at": 13,
+    "tag": "scores",
+    "js": "document.querySelector('#jumpScores').click()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 15,
+    "tag": "opened",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 16,
+    "tag": "detail",
+    "js": "(()=>{const e=document.getElementById('liveJump');e.value='insDetails';e.dispatchEvent(new Event('change'));return true})()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 19,
+    "tag": "table",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 27,
+    "tag": "retained",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 28,
+    "tag": "peers",
+    "js": "(()=>{const e=document.getElementById('liveJump');e.value='peerBooks';e.dispatchEvent(new Event('change'));return true})()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 31,
+    "tag": "peer",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 32,
+    "tag": "old",
+    "js": "(()=>{const e=document.getElementById('liveJump');e.value='view';e.dispatchEvent(new Event('change'));return true})()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 34,
+    "tag": "show",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 35,
+    "tag": "recover",
+    "js": "document.querySelector('#recoverScores').click()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 39,
+    "tag": "recovered",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 40,
+    "tag": "trade",
+    "js": "document.querySelector('a[href=\"#liveCard\"]').click()",
+    "sizes": [],
+    "log": false
+   },
+   {
+    "at": 43,
+    "tag": "back",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   }
+  ]
+ },
+ {
+  "name": "opening",
+  "scenario": "full_orb",
+  "q": {
+   "warm": 22,
+   "at": "10:00:05"
+  },
+  "open": -8,
+  "looks": [
+   {
+    "at": 20,
+    "tag": "entered",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   },
+   {
+    "at": 92,
+    "tag": "change",
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "sizes": [
+     "1536x830"
+    ],
+    "log": false
+   }
+  ]
+ },
+ {
+  "name": "order",
+  "scenario": "held_win",
+  "q": {
+   "warm": 10,
+   "observer": 0
+  },
+  "plan": {
+   "engine": [
+    [
+     14,
+     32
+    ]
+   ]
+  },
+  "open": -6,
+  "looks": [
+   {
+    "at": 13,
+    "tag": "old",
+    "sizes": [
+     "1536x830"
+    ],
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "log": false
+   },
+   {
+    "at": 32,
+    "tag": "paused",
+    "sizes": [
+     "1536x830"
+    ],
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "log": false
+   }
+  ]
+ },
+ {
+  "name": "opt",
+  "scenario": "held_lose",
+  "q": {
+   "warm": 35
+  },
+  "open": -15,
+  "size": "1366x768",
+  "looks": [
+   {
+    "at": 2,
+    "tag": "init",
+    "js": "(()=>{window.__openAll(true);window.togglePaint=enabled=>{let h=document.getElementById('costCompare');if(!h){h=document.createElement('style');h.id='costCompare';h.textContent='#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live]) {content-visibility: visible !important; contain-intrinsic-block-size:none !important}';document.head.append(h)}h.disabled=enabled;return document.documentElement.scrollHeight};return togglePaint(true)})()",
+    "log": false
+   },
+   {
+    "at": 6,
+    "tag": "r0",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 10,
+    "tag": "r1",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 14,
+    "tag": "r2",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 18,
+    "tag": "r3",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 22,
+    "tag": "r4",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   }
+  ]
+ },
+ {
+  "name": "noopt",
+  "scenario": "held_lose",
+  "q": {
+   "warm": 35
+  },
+  "open": -15,
+  "size": "1366x768",
+  "looks": [
+   {
+    "at": 2,
+    "tag": "init",
+    "js": "(()=>{window.__openAll(true);window.togglePaint=enabled=>{let h=document.getElementById('costCompare');if(!h){h=document.createElement('style');h.id='costCompare';h.textContent='#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live]) {content-visibility: visible !important; contain-intrinsic-block-size:none !important}';document.head.append(h)}h.disabled=enabled;return document.documentElement.scrollHeight};return togglePaint(false)})()",
+    "log": false
+   },
+   {
+    "at": 6,
+    "tag": "r0",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 10,
+    "tag": "r1",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 14,
+    "tag": "r2",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 18,
+    "tag": "r3",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   },
+   {
+    "at": 22,
+    "tag": "r4",
+    "log": false,
+    "js": "(()=>{const q=document.querySelectorAll('details[open]'),t=document.getElementById('insDetails'),v=window.__vt.real.now(),m=[v-(window.prev??v),q.length,t?.querySelectorAll('table').length,document.querySelectorAll('#folds details.fold details[open] > :is(div,section,article,ul,ol):not([aria-live])').length];window.prev=v;return m})()"
+   }
+  ]
+ },
+ {
+  "name": "pull",
+  "scenario": "full_apex",
+  "q": {
+   "warm": 30
+  },
+  "open": -10,
+  "size": "1536x830",
+  "looks": [
+   {
+    "at": 57,
+    "tag": "early",
+    "sizes": [
+     "1536x830"
+    ],
+    "js": "(()=>{const q=id=>document.getElementById(id),c=q('liveCard').querySelector('.lc'),p=q('peerBooks');return {at:S?.now,mode:c.dataset.status,wait:c.dataset.waiting,shown:c.dataset.shows,health:q('proofStatus').textContent,warning:q('liveProof').dataset.warning,peer:p.textContent,peers:p.dataset.state,card:q('liveCard').innerText,small:q('liveSmall').innerText,grade:q('insReadout')?.textContent.slice(0,120),tables:q('insDetails').querySelectorAll('table').length,open:q('insDetails').open,scroll:scrollY,focus:document.activeElement.id,show:q('recoverScores').hidden}})()",
+    "log": false
+   }
+  ]
+ }
+]

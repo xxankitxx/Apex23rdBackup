@@ -1,0 +1,251 @@
+# no | what the pictures of 25 Dec show (sample data; 12:16 to 14:05): yes / part / fault / no
+1|yes: "Paper · live"
+2|yes: 25,332.55 +114.55 (+0.45%), no range
+3|fault: only "VIX 13.20"; the change and the word FEAR are written and hidden
+4|part: three links at 1536, two at 1366, one at 1280 (14:05); no click tried
+5|part: the closed list only
+6|fault: read in insights.js, still in the list
+7|part: "buys until 14:45" and "last buys · until 14:45"; "no more buys" and "buys paused" not seen
+8|yes: no ring
+9|yes: adds up on all twelve pictures; on one line from 1280 to 1680 px at 14:05
+10|part: "Live" and green; no gap seen
+11|yes: "Tab muted" and "Enable tab sound"
+12|part: 32 px and empty on every picture; no message seen in it
+13|no: no gap picture
+14|no: not since it moved into the strip
+15|no: the rig sends no events
+16|no
+17|yes: same frame and same places held, losing, flat and sold
+18|yes: same name as in the table
+19|yes: "Held 6m 17s"
+20|part: HOLDING, SOLD and NOT BOUGHT seen; SIGNAL and MARKET CLOSED not
+21|no: no picture near a stop
+22|part: "Live" and "Final"; OLD not
+23|yes: 25350 CALL
+24|fault: "expires 29 Dec" is all it can say (live-card.js line 76)
+25|yes: 14 lots, 12 lots, 13 lots
+26|yes
+27|yes: held and left add up to 30 min (Pullback), to 15:00 (Opening range)
+28|yes: ten readings (held, losing, flat, sold), each equal FOR − AGAINST
+29|part: the line begins where the page was opened, not at the purchase
+30|yes: OPENING RANGE CALL 20 points away · PUT side done; Pullback with a sentence
+31|yes: "No trade open", NOT BOUGHT
+32|yes
+33|yes
+34|yes: 25400 PUT, best candidate, dashed
+35|no: no signal picture
+36|part: "None"; no skipped signal seen
+37|yes: 25400 CALL −40 STAY AWAY
+38|yes
+39|yes: fits (bid − PAID) × units − cost on three pictures
+40|no
+41|yes: the marks stand where the prices say
+42|yes: STOP 135.50, TARGET NIFTY 25,312.6 · 47 points away = 25,359.45 − 25,312.6
+43|no
+44|yes: 100.66 and 134.22 in both places
+45|yes: best +₹11,351
+46|fault: read in live-card.js, no word for it on a held trade
+47|no
+48|yes: 10 words, same money as the table
+49|part: the sold card stays; the review not seen
+50|yes
+51|yes
+52|yes: not visible
+53|yes: nine in one row; flat 6 of 9 are empty
+54|yes: adds up on all twelve pictures
+55|yes: 0 and "no lean" while held; after a sale 0 and "down", the tiles stand still
+56|yes
+57|yes: TODAY, LAST TRADE and NEXT CANDIDATE seen
+58|part: "at 25,400", 2, 5 and 7 points away: right, but of no use so near
+59|yes
+60|part: counts and money right; no warning for an unreadable record
+61|no: the row's fold not opened
+62|no: the row's fold not opened
+63|yes: two rows
+64|yes
+65|yes: "no lean", "down" and "waiting"
+66|yes: ? ✓ ? ?
+67|yes: held a remark or "No remark on this trade yet", after a sale LAST TRADE
+68|yes: three in full, button "Show all 5 remarks"
+69|yes: six boxes, live one first, ₹21,711.29 as in the table
+70|fault: 20 words in the head line
+71|no: not opened
+72|yes: 18 agree · 13 disagree
+73|yes
+74|no: needs net_odds in the sample
+75|no: needs net_odds in the sample
+76|no: needs net_odds in the sample
+77|no
+78|no: needs net_odds in the sample
+79|no: needs net_odds in the sample
+80|no: needs net_odds in the sample
+81|part: one chip "Premium plan · stop −10.0% · target +20.0%"
+82|no: the test page draws them because its trade is of the older kind
+83|yes: closed
+84|yes: 14 × 65 = 910
+85|yes: 910 × 111.60 + charge = 1,01,625
+86|yes: 1,07,558 − 1,01,625 = 5,933
+87|yes
+88|yes: 0.039 × 910 = ₹35 a minute
+89|yes
+90|no
+91|yes
+92|yes: WITH, 5 with, 0 against
+93|no: More not opened
+94|no: More not opened
+95|yes: closed
+96|fault: read in voice.js, the only place that says it
+97|no
+98|yes: not drawn
+99|yes
+100|part: dial "9 in 10" for the older kind; not for the live pair
+101|yes
+102|no: More not opened
+103|no: More not opened
+104|no: More not opened
+105|yes: 18 and 5, as in the title
+106|no: More not opened
+107|no: More not opened
+108|yes: closed
+109|yes: six cells, entry → now
+110|yes: +2, as on the tile
+111|yes: Opening range, neutral
+112|fault: two lines, over 20 words
+113|no: hidden during a trade (insights.js line 624)
+114|yes: nothing there
+115|yes: closed
+116|yes: closed
+117|no: Details not opened
+118|no: Details not opened
+119|no: Details not opened
+120|no: Details not opened
+121|no: Details not opened
+122|no: Details not opened
+123|no: Details not opened
+124|no: Details not opened
+125|no: Details not opened
+126|no: Details not opened
+127|no: Details not opened
+128|no: Details not opened
+129|no: Details not opened
+130|no: Details not opened
+131|no: Details not opened
+132|no: Details not opened
+133|no: Details not opened
+134|no: Details not opened
+135|no: Details not opened
+136|no: Entry review not opened
+137|yes: closed
+138|yes: +1.4 − 1.1 = +0.3
+139|yes: 14 rows
+140|no: no data in the sample
+141|yes: same words as the lights
+142|yes: closed
+143|yes: closed
+144|yes: same signs as the lights
+145|no: not opened
+146|no: not opened
+147|yes: +5.8, as in the title
+148|yes: OI NOT READY
+149|no: an option was held up
+150|yes: closed
+151|yes: 5 remarks, as inside
+152|yes: not visible
+153|yes: not visible
+154|yes: not visible
+155|yes: "5 remarks on this trade"
+156|yes
+157|yes
+158|part: button seen, not clicked
+159|no
+160|no: no entry card in the sample
+161|yes: same price as the futures tile
+162|no: empty
+163|part: BLANK; draws only when scrolled into view
+164|no: empty
+165|yes: not drawn
+166|yes: not drawn
+167|yes: not drawn
+168|no: empty
+169|yes: "in a trade", "after this trade is sold"
+170|part: "next 5 min ±15" as the chip; on other pictures only "live · 0 s old"
+171|yes
+172|yes: 0.1 times, as the sentence
+173|yes: "WAIT", still drawn
+174|yes
+175|fault: empty
+176|yes
+177|yes: still drawn
+178|yes
+179|yes: "WAIT" while a trade is on, still drawn
+180|part: ±15 as the chip; BACK TO ENTRY not marked (the sample forecast knows no trade)
+181|yes: still drawn
+182|yes: still drawn, four boxes
+183|yes
+184|part: "If you buy now" while a trade is on (sample)
+185|yes
+186|yes: closed
+187|no: closed during a trade
+188|no: closed during a trade
+189|no: closed during a trade
+190|no: closed during a trade
+191|no: closed during a trade
+192|no: closed during a trade
+193|no: not opened
+194|no: not opened
+195|yes: 46, 53 and 9, as inside
+196|yes
+197|no: More not opened
+198|no: More not opened
+199|no: More not opened
+200|yes: closed
+201|yes
+202|yes
+203|no: More not opened
+204|yes: closed
+205|yes: 25,500 and 25,200, as inside
+206|yes
+207|no: More not opened
+208|yes: 1.19, chain 40 s old
+209|part: BLANK; draws only when scrolled into view
+210|no: empty
+211|no: empty
+212|yes: "warming", still drawn
+213|yes: still drawn, no figures in the sample
+214|yes: average 246.2 here, 244.4 in the fold Straddle watch
+215|yes: HELD at 125.30, as the call tile
+216|yes: still drawn
+217|yes
+218|yes: 243.2 and 244.4, as inside
+219|yes
+220|part: legs drawn; chart BLANK, draws only when scrolled into view
+221|yes
+222|fault: a table head with nothing under it
+223|yes: 27 and 19, as inside
+224|yes: 31 different sets
+225|no: More not opened
+226|no: More not opened
+227|yes: still drawn
+228|yes: live account marked
+229|yes: still drawn
+230|yes: "off"
+231|no: board off in the sample
+232|no: board off in the sample
+233|yes: same three prices as the tiles
+234|yes
+235|yes: H 25,379.30, L 25,247.10
+236|yes: 125.30
+237|yes: 117.85
+238|yes
+239|yes
+240|part: "Live"; no bad state seen
+241|yes
+242|yes
+243|no: not opened
+244|yes: not visible
+245|yes
+246|part: good state only
+247|fault: sentences of about 30 words
+248|fault: long subtitles beside eleven headings
+249|part: only LIVE seen
+250|yes: none in the open

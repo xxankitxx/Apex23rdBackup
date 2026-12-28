@@ -1,0 +1,97 @@
+[
+ {
+  "name": "gap1366",
+  "scenario": "full_apex",
+  "size": "1366x768",
+  "q": "at=09:44:55&to=09:45:20&warm=60",
+  "from": "09:44:58",
+  "until": "09:45:14",
+  "pics": [
+   "09:45:05.7",
+   "09:45:10"
+  ]
+ },
+ {
+  "name": "o_loss",
+  "scenario": "full_loss",
+  "open": true,
+  "look": 200,
+  "full": true,
+  "pics": [
+   "11:06:53",
+   "11:06:54.6",
+   "11:06:55.6",
+   "11:07:05",
+   "11:10:50.7",
+   "11:10:51.2",
+   "11:11:10"
+  ]
+ },
+ {
+  "name": "o_apexb",
+  "scenario": "full_apex",
+  "open": true,
+  "look": 200,
+  "q": "at=09:45:00&to=09:46:20&warm=240",
+  "from": "09:45:00",
+  "until": "09:46:20",
+  "pics": [
+   "09:45:05.7",
+   "09:45:54.2",
+   "09:45:54.7"
+  ]
+ },
+ {
+  "name": "o_pend",
+  "scenario": "pending",
+  "open": true,
+  "look": 200,
+  "from": "10:00:00",
+  "until": "10:01:00"
+ },
+ {
+  "name": "o_apexa",
+  "scenario": "full_apex",
+  "open": true,
+  "look": 200,
+  "q": "at=09:28:25&to=09:29:50&warm=240",
+  "from": "09:28:35",
+  "until": "09:29:45"
+ },
+ {
+  "name": "o_orbb",
+  "scenario": "sale",
+  "open": true,
+  "look": 200,
+  "q": "at=10:26:20&to=10:27:40&warm=240",
+  "from": "10:26:25",
+  "until": "10:27:30"
+ },
+ {
+  "name": "o_ce",
+  "scenario": "ce_trade",
+  "open": true,
+  "look": 200,
+  "q": "at=12:15:30&to=12:16:50&warm=240",
+  "from": "12:15:40",
+  "until": "12:16:45"
+ },
+ {
+  "name": "o_chain1",
+  "scenario": "chain1",
+  "open": true,
+  "look": 200,
+  "q": "warm=120",
+  "from": "10:26:40",
+  "until": "10:27:20"
+ },
+ {
+  "name": "o_old",
+  "scenario": "old_book",
+  "open": true,
+  "look": 200,
+  "q": "at=10:14:20&to=10:15:40&warm=240",
+  "from": "10:14:30",
+  "until": "10:15:35"
+ }
+]

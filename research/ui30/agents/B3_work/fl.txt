@@ -1,0 +1,49 @@
+picture D:\ApexOptions\research\ui30\agents\B3_work\fl.png
+picture D:\ApexOptions\research\ui30\agents\B3_work\fl_39s.png
+picture D:\ApexOptions\research\ui30\agents\B3_work\fl_41s.png
+picture D:\ApexOptions\research\ui30\agents\B3_work\fl_44s.png
+picture D:\ApexOptions\research\ui30\agents\B3_work\fl_47s.png
+during the watch [
+ "hidden"
+]
+watched 14 s, 68 samples, 65 redraws in place, longest gap 982 ms: 32 appear/vanish/empty/grey events, 52 height changes -> D:\ApexOptions\research\ui30\agents\B3_work\fl_watch.json
+    4 #swatch HEIGHT
+    4 #insWatch HEIGHT
+    4 #insWatchStatus HEIGHT
+    3 #sessionEvidence HEIGHT
+    3 #sessionPulse HEIGHT
+    2 #ladder HEIGHT
+    2 #lad HEIGHT
+    2 #marketPrices HEIGHT
+    2 #t-ce HEIGHT
+    2 #cesub HEIGHT
+    2 #t-pe HEIGHT
+    2 #pesub HEIGHT
+    1 #daypnl HEIGHT
+    1 #sessionTrades HEIGHT
+    1 #tt HEIGHT
+    1 #posband EMPTIED
+    1 #posband HEIGHT
+    1 #pos EMPTIED
+    1 #pos HEIGHT
+    1 #voicecard HEIGHT
+    1 #heldcard HEIGHT
+    1 #liveEvidence HEIGHT
+    1 #peerBooks VANISHED
+    1 #marketEvidence HEIGHT
+    1 #insHeadline HEIGHT
+    1 #cmt HEIGHT
+    1 #cmtside APPEARED
+    1 #cmtreview APPEARED
+    1 #cmtreviewrs APPEARED
+    1 #cmtreviewret APPEARED
+    1 #vortex HEIGHT
+    1 #waits HEIGHT
+    1 #fcsec HEIGHT
+    1 #labdetail HEIGHT
+    1 #oimap HEIGHT
+    1 #qgreeks HEIGHT
+    1 #pbtag VANISHED
+    1 #pospnl VANISHED
+    1 #pospts VANISHED
+    1 #posret VANISHED

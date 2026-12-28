@@ -1,0 +1,19 @@
+................................F....................................sss [ 57%]
+sssss.................................................                   [100%]
+================================== FAILURES ===================================
+__________ test_every_grid_is_rectangular_and_the_header_is_one_line __________
+
+    def test_every_grid_is_rectangular_and_the_header_is_one_line():
+        css = _read("style.css")
+        for rows in _areas(css):
+            assert len({len(r) for r in rows}) == 1, f"ragged grid-template-areas: {rows}"
+>       assert re.search(r"\.bar \{ position: sticky;[^}]*display: flex", css)
+E       assert None
+E        +  where None = <function search at 0x00000203249C8D60>('\\.bar \\{ position: sticky;[^}]*display: flex', '/* ApexOptions: "night instrument panel". Deep blue-black layered glass, 1 px hairlines,\n   luminous tabular numeral... grid-template-columns: minmax(0, 1fr); }\n#liveCard .sct-head { flex-wrap: wrap; min-height: 0; overflow: hidden; }\n')
+E        +    where <function search at 0x00000203249C8D60> = re.search
+
+tests\test_header_atm.py:40: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_header_atm.py::test_every_grid_is_rectangular_and_the_header_is_one_line
+1 failed, 117 passed, 8 skipped in 269.37s (0:04:29)
+exit 1

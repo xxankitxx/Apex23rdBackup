@@ -1,0 +1,33 @@
+## held | 25500 Put -21.96 · Mixed · 86.37% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:37:53 
+   on/off 0  
+   moves 
+## guard | Scores paused · data guard · feed silent: no quote on any instrument for 3 s · 5s of clean data still needed 
+   on/off 10 posCall- peerBooks- heldcard- insContent- insCall- insDetails- sessionEvidence- insWatch- tcard- agree- 
+   moves header:151>191 top_LIVE:1494>1298 top_decision:2743>1569 top_trades:4057>2882 top_trades:2882>3287
+## held | 25500 Put -10.62 · Mixed · 82.67% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:38:29 
+   on/off 10 posCall+ peerBooks+ heldcard+ insContent+ insCall+ insDetails+ sessionEvidence+ insWatch+ tcard+ agree+ 
+   moves header:191>151 top_LIVE:1298>1494 top_decision:1569>2237 top_trades:3287>3955 top_decision:2237>2743 top_trades:3955>4461
+## stale | Scores paused · waiting for fresh evidence 
+   on/off 12 stale+ posCall- peerBooks- heldcard- insContent- insCall- insDetails- sessionEvidence- insWatch- tcard- agree- netForecast- 
+   moves header:151>180 top_LIVE:1494>999 top_decision:2743>1270 top_trades:4461>2988
+## held | 25500 Put +5.44 · Mixed · 84.9% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:38:55 
+   on/off 12 stale- posCall+ peerBooks+ heldcard+ insContent+ insCall+ insDetails+ sessionEvidence+ insWatch+ tcard+ agree+ netForecast+ 
+   moves header:180>151 top_LIVE:999>1494 top_decision:1270>2237 top_trades:2988>3955 top_decision:2237>2743 top_trades:3955>4461
+## lag | Market lag unavailable or outside the verified range 
+   on/off 6 posCall- peerBooks- heldcard- insCall- sessionEvidence- insWatch- 
+   moves top_LIVE:1494>1258 top_decision:2743>2303 top_trades:4461>4022
+## held | 25500 Put +2.67 · Mixed · 81.13% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:39:16 
+   on/off 6 posCall+ peerBooks+ heldcard+ insCall+ sessionEvidence+ insWatch+ 
+   moves top_LIVE:1258>1494 top_decision:2303>2743 top_trades:4022>4461
+## thin | 25500 Put +6.99 pts observed · 58% covered5/6 factors · Nifty 0/50 fresh · Tab · 09:39:29 
+   on/off 0  
+   moves 
+## held | 25500 Put +10.84 · Mixed · 86.05% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:39:36 
+   on/off 0  
+   moves 
+## flat | 25400 Call -7.27 · Mixed · 88.3% coveredATM · 25400 Put · Awaiting inputs · 0% covered6/6 factors · Nifty 0/50 
+   on/off 5 peerBooks- heldcard- tcard- agree- netForecast- 
+   moves top_LIVE:1494>542 top_decision:2743>1078 top_trades:4461>2796 top_trades:2796>2383 top_trades:2383>2380
+## held | 25500 Put +1.61 · Mixed · 85.52% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:39:50 
+   on/off 5 peerBooks+ heldcard+ tcard+ agree+ netForecast+ 
+   moves top_LIVE:542>1494 top_decision:1078>2743 top_trades:2380>4461

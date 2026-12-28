@@ -1,0 +1,19 @@
+panel,question,when,useful,clear,true,alive,words,verdict,new_words
+Trigger: triangle picture,How close is the next trade?,never (measures a retired book),0,1,0,3,30,REMOVE FROM SIGHT,(gone)
+Trigger: verdict,Will the account buy now?,before a trade,2,2,1,4,5,MERGE INTO What I would do now,WAITING · Pullback · Opening range
+Trigger: regime line,Trending or ranging?,before / holding,2,1,3,4,18,MERGE INTO a header chip,RANGE / TREND ↑ / TREND ↓
+Trigger: episode line,Is a fast move on and who led it?,rarely,1,1,3,5,24,REMOVE FROM SIGHT,(gone)
+Trigger: 13 advisor chips,None: no live book asks them,never,0,1,1,3,48,REMOVE FROM SIGHT,(gone)
+Trigger: champion line,Which books does the account follow?,before a trade,3,3,4,5,12,MERGE INTO What I would do now,Follows Pullback + Opening range
+Trigger: refused list,Which signals did it skip and why?,after a skipped signal,3,4,4,0,0,MERGE INTO What I would do now,1 skipped · already in a trade
+Futures last 5 minutes: chart,Where is the future against my entry?,holding,3,3,3,4,6,KEEP AND SHRINK,ENTRY · NOW · −17 pts for you
+Futures: header line,None in plain words,never,1,0,3,4,18,FOLD LOW,(in fold)
+Futures: order-book line,Are buyers or sellers heavier?,rarely,1,1,3,4,34,FOLD LOW,(in fold)
+OI money map: five tiles,Where are the big option positions?,after / context,2,2,4,4,70,FOLD LOW,CALLS 26000 · PUTS 25000 · MAX PAIN 25400
+OI money map: table,What is open at each strike?,after,1,1,4,4,330,FOLD LOW,(in fold)
+Shadow books: header count,Is it a good day for books in general?,after / holding,2,2,4,4,24,KEEP AND SHRINK,79 books up · 66 down
+Shadow books: table,What did every other book do?,after,2,1,3,4,2376,FOLD LOW,(in fold)
+Ideas board (16 cards),Which of my ideas is speaking?,before a trade,2,1,2,3,408-635,FOLD LOW,CALLS 2 · PUTS 5 · QUIET 9
+Straddle watch: chart and legs,Are both options losing value or is one waking?,expiry days,2,1,4,4,86,FOLD LOW except expiry day,DECAYING / PUT WAKING / CALL WAKING
+Straddle watch: state sentence,Is there a spike now?,expiry days,2,1,2,4,25,MERGE INTO the badge,(badge)
+Straddle watch: spike table,What spikes came today?,expiry days,1,2,4,0,6,FOLD LOW,No spike today

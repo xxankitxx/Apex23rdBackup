@@ -1,0 +1,124 @@
+{
+ "seconds": 26,
+ "samples": 223,
+ "redraws": 0,
+ "longest_gap_ms": 789,
+ "events": [],
+ "at_end": [
+  [
+   "#liveCard",
+   "ok",
+   376
+  ],
+  [
+   "#liveCard div.lc[0]",
+   "ok",
+   376
+  ],
+  [
+   "#liveCard div.lc-score[4]",
+   "ok",
+   188
+  ],
+  [
+   "#liveCard b.lc-total.t-for[3]",
+   "ok",
+   100
+  ],
+  [
+   "#liveCard span.lc-word.w-for[7]",
+   "ok",
+   34
+  ],
+  [
+   "#liveCard div.lc-mid[11]",
+   "ok",
+   188
+  ],
+  [
+   "#liveCard div.lc-money[18]",
+   "ok",
+   188
+  ],
+  [
+   "#liveCard b.lc-rs.t-for[8]",
+   "ok",
+   62
+  ],
+  [
+   "#liveCard div.lc-low[21]",
+   "ok",
+   64
+  ],
+  [
+   "#liveTiles",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-against[0]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-for[1]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-none[2]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-none[3]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-none[4]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-for[5]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-none[6]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-none[7]",
+   "ok",
+   86
+  ],
+  [
+   "#liveTiles li.k-none[8]",
+   "ok",
+   86
+  ],
+  [
+   "#liveSmall",
+   "ok",
+   62
+  ],
+  [
+   "#liveSmall div[1]",
+   "ok",
+   62
+  ],
+  [
+   "#liveSmall div[2]",
+   "ok",
+   62
+  ],
+  [
+   "#liveSmall div[3]",
+   "ok",
+   62
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+fut 23 {"LEVEL_HISTORY_REPAIR":true}   compared 28625 different 0  cpu 47
+fut 24 {"LEVEL_HISTORY_REPAIR":true}   compared 28556 different 0  cpu 65
+lean 23 {"LEVEL_HISTORY_REPAIR":true} 13:30:00 15:00:00 compared 6867 different 0  cpu 63
+lean 24 {"LEVEL_HISTORY_REPAIR":true} 11:00:00 12:20:00 compared 5969 different 0  cpu 61
+fut 23 {"LEVEL_HISTORY_REPAIR":false}   compared 28625 different 0  cpu 29
+fut 24 {"LEVEL_HISTORY_REPAIR":false}   compared 28556 different 0  cpu 28
+full 23 {"LEVEL_HISTORY_REPAIR":true} 14:00:00 14:15:00 compared 1090 different 0 rows with cards 1090 cpu 18
+full 23 {"LEVEL_HISTORY_REPAIR":false} 09:40:00 09:55:00 compared 1123 different 0 rows with cards 1123 cpu 19
+full 24 {"LEVEL_HISTORY_REPAIR":true} 14:00:00 14:15:00 compared 1206 different 0 rows with cards 1206 cpu 21
+full 24 {"LEVEL_HISTORY_REPAIR":false} 09:40:00 09:55:00 compared 1146 different 0 rows with cards 1146 cpu 18
+23   fix/b/insight-levels.js mode 1 n 22764 | tested level differs 80.5% | points differ by 0.5 / 1 / 2 or more 41.4% 22.6% 7.7% | other sign 13.2% | difference 50/90/99/100 % 0.35 1.73 3.29 3.90 | cpu 52
+    off levels made 2653 on the chart 13.7 | seconds with a tested level 21673 with both 13015 | pair ended 797 middle life 5.9 | middle size of the points 0.69
+    on  levels made 787 on the chart 13.1 | seconds with a tested level 21668 with both 13178 | pair ended 674 middle life 6.4 | middle size of the points 0.70
+24   fix/b/insight-levels.js mode 1 n 26939 | tested level differs 79.2% | points differ by 0.5 / 1 / 2 or more 36.1% 20.8% 6.6% | other sign 12.7% | difference 50/90/99/100 % 0.26 1.62 3.33 5.49 | cpu 77
+    off levels made 3849 on the chart 16.4 | seconds with a tested level 21432 with both 15518 | pair ended 1503 middle life 4.5 | middle size of the points 0.75
+    on  levels made 325 on the chart 14.9 | seconds with a tested level 21491 with both 15202 | pair ended 1368 middle life 4.6 | middle size of the points 0.76
+23 {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seconds 10026 visits opened 447 visits thrown away with their zone 32 place or width changed after birth 93784
+   zones born 787 [["round",197],["AVWAP from swing",181],["OI wall",168],["session high",103],["put OI peak",81],["AVWAP today",17],["AVWAP prior session",15],["session low",6],["resting bids",5],["resting offers",5],["volume node",5],["previous close",3],["AVWAP two sessions back",1]] zones on the chart, mean 13.0 with more than one line 34%
+   a line now more than one width from the zone that carries its name 4.4% of line-seconds; seconds with two zones closer than two widths 29.3%
+   examples 10:22:35 25383.1 session low price 25383.5 visit 0 s | 10:22:36 25383.1 session low price 25383.5 visit 1 s | 10:22:37 25383.1 session low price 25383.5 visit 2 s | 10:22:38 25383.1 session low price 25382 visit 3 s
+24 {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seconds 14359 visits opened 711 visits thrown away with their zone 36 place or width changed after birth 135167
+   zones born 325 [["round",104],["session high",63],["OI wall",58],["AVWAP from swing",22],["put OI peak",20],["session low",16],["previous close",14],["AVWAP today",6],["resting offers",6],["resting bids",6],["AVWAP prior session",5],["AVWAP two sessions back",3],["volume node",1],["swing high",1]] zones on the chart, mean 15.2 with more than one line 29%
+   a line now more than one width from the zone that carries its name 12.4% of line-seconds; seconds with two zones closer than two widths 9.7%
+   examples 09:45:47 25424.7 put OI peak 25400 price 25426 visit 0 s | 09:45:48 25429.8 session low price 25431.1 visit 11 s | 09:45:49 25429.8 session low price 25425.8 visit 12 s | 12:54:40 25350 resting bids price 25352 visit 29 s

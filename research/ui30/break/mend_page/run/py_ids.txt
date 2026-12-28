@@ -1,0 +1,12 @@
+tests/test_agree_10dec.py::test_gateway_serves_every_live_panel_file
+tests/test_agree_10dec.py::test_trade_card_names_the_book
+tests/test_c20_9e.py::test_dashboard_names_the_new_exits
+tests/test_council_view.py::test_dashboard_reads_the_rules
+tests/test_indicators_6dec.py::test_live_file_names_and_gateway_route
+tests/test_indicators_6dec.py::test_entry_and_exit_events_are_written_before_the_state_is_pushed
+tests/test_moneymap_13dec.py::test_wired_as_a_picture_only
+tests/test_revisit_7dec.py::test_panel_is_wired
+tests/test_tradecard_13dec.py::test_wiring_is_display_only
+tests/test_v2_upgrades_26nov.py::test_app_js_crlf_and_node_ui_behavior
+tests/test_wp5.py::test_log_throttle
+tests/test_wp5.py::test_static_app_js

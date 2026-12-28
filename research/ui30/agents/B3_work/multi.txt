@@ -1,0 +1,27 @@
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_pending.png
+#pos => "FLAT\n₹1,20,810 ready\n1 trade today, 1 won · 0 lost after charges\nLast: Pullback after a strong Nifty move · 25500 PUT · target reached · +₹20,810.44 after charges at 09:45:54"
+#phase => "BUYS UNTIL 14:45"
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_full_loss.png
+#pos => "FLAT\n₹1,34,149 ready\n2 trades today, 2 won · 0 lost after charges\nLast: Break of the first 45 minutes' range · 25450 PUT · profit lock · +₹13,338.30 after charges at 10:26:48"
+#daypnl => "+₹34,149 today"
+#tstats => "2 trades · 2 won · 0 lost · +₹34,148.74 after charges"
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_gap20.png
+#phase => "BUYS PAUSED"
+#feed => "Live · paused"
+#stale => "FEED STALE — waiting for market data"
+#pos .pb-pnl => "MY MONEY, AFTER THE BUY CHARGE · 12 LOTS · 780 UNITS\n+₹5,579\n+7.15 a unit\n+4.8%\nAt the last price · the sale charge is still to come\nPaid 149.90 · buy top quote · estimated · by the rule's price 150.55: +₹5,148"
+#pbtag => "PRICE OLD · LAST KNOWN · 2 s AGO"
+#posband .pb-chips => "BUYS PAUSED · FEED SILENT: NO QUOTE ON ANY INSTRUMENT FOR 4 S · STOPS WAIT FOR CLEAN DATA"
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_stall.png
+#phase => "BUYS UNTIL 14:45"
+#feed => "Live"
+#stale => "DISCONNECTED — prices frozen, reconnecting"
+#pbtag => "IN PROFIT ▲"
+#peerBooks => ""
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_sale.png
+#tradeflash => "SOLD +₹13,338\n25450 PUT · Break of the first 45 minutes' range\nprofit lock · 27 min · 10:26:48 · tab sound off"

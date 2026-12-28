@@ -1,0 +1,10 @@
+09:30 heap MB 31.4 | charts 11 + 60 | zones 15 holds 12 fails 13 names 3 10 s prices 11 bars 5 balance 43 volume bins 2 depth 0 | erased charts remembered 0 | restarts so far 1883
+10:30 heap MB 32.1 | charts 11 + 60 | zones 30 holds 12 fails 12 names 2 10 s prices 11 bars 5 balance 31 volume bins 5 depth 0 | erased charts remembered 0 | restarts so far 9556
+11:30 heap MB 31.9 | charts 9 + 60 | zones 14 holds 12 fails 12 names 2 10 s prices 11 bars 5 balance 3 volume bins 0 depth 0 | erased charts remembered 2 | restarts so far 17269
+12:30 heap MB 31.8 | charts 9 + 60 | zones 23 holds 12 fails 12 names 2 10 s prices 11 bars 5 balance 7 volume bins 2 depth 0 | erased charts remembered 2 | restarts so far 24989
+13:30 heap MB 31.8 | charts 11 + 60 | zones 14 holds 12 fails 12 names 2 10 s prices 11 bars 5 balance 72 volume bins 3 depth 0 | erased charts remembered 0 | restarts so far 32718
+14:30 heap MB 32.1 | charts 13 + 60 | zones 23 holds 12 fails 12 names 2 10 s prices 11 bars 5 balance 240 volume bins 3 depth 0 | erased charts remembered 0 | restarts so far 40360
+end   heap MB 6.8 | charts 9 + 60 | zones 14 holds 12 fails 12 names 3 10 s prices 11 bars 5 balance 93 volume bins 1 depth 0 | erased charts remembered 4 | restarts so far 47876
+publications 22500 in 84 s | heap before the day 29.7 MB | longest ever {"zones":34,"hist":11,"bars":5,"diff":328,"vol":14,"book":0,"reactions":12,"fails":13,"src":3,"charts":13,"cross":60,"gone":4}
+repair switch off | {"options no trade":163,"market no trade":45193,"no future price: quote silent":1,"tested levels lost":23,"FUT late print":635,"FUT no trade":1881,"no future price: no trade":5513,"options out of view":4}
+entries 2636 | new bytes 554615 over 22500 rows | ms a publication: levels after 3.342  | recorder note + row 0.211 | wider-market looks 337500

@@ -1,0 +1,20 @@
+ok a zone keeps one identity: contract, expiry, birth price and birth time
+ok a line that blinks for a few seconds comes back as the same zone, tested or not
+ok another expiry never inherits a zone
+ok candidate, at the level, tested, each with its time
+ok support that broke, then held from below, is resistance: first role and present role
+ok a break that is taken back is its own state
+ok a break taken back without a new visit is seen too
+ok no answer in 90 seconds is undecided, and what was known before is kept
+ok a gap in the price during a visit is undecided, never a failure
+ok through a level while nobody watched is undecided, whatever the points say
+ok support has its own 30 second change while no resistance was ever tested
+ok losing the resistance does not wipe the support
+ok another level nearest now is compared with itself, and says so
+ok the price stood on the other side then: no change, and the reason
+ok the change is split into place, age and tests, and the parts add up
+ok no fresh futures price: the last levels stay and say since when
+ok the held option has the same card
+ok the opposite premium stands beside the held one, and is left out where it is not watched
+ok the saved record keeps its forty names in their order
+19 passed, 0 failed

@@ -1,0 +1,60 @@
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -2643,6 +2643,18 @@ function soldLine(t) {
+ }
+ 
++// doc 195: THE DAY's own giveback, from its highest closed total to its total now. Closed trades only: the open one is not in it.
++// Nothing until a sale has stood above zero, and nothing when the rows do not add up to the day's own figure.
++function dayBest(rows, total) {
++  let sum = 0, top = 0, at = null;
++  for (const t of (rows || []).slice().reverse()) {          // sent newest first
++    const x = t.true_fill ? t.net_rs : t.pnl_rs;
++    if (!Number.isFinite(x)) return {};
++    sum += x; if (sum > top) { top = sum; at = t.time_out || null; }
++  }
++  return top > 0 && Number.isFinite(total) && Math.abs(sum - total) < 1 ? { dayBestRs: top, dayBestAt: at, dayBackRs: Math.max(0, top - sum) } : {};
++}
++
+ window.ApexTrade = (() => {
+-  const mem = { fill: "", stop: {}, target: {}, best: null, now: null, at: 0, held: false, soldAt: 0 };
++  const mem = { fill: "", leg: "", stop: {}, target: {}, best: null, now: null, at: 0, held: false, soldAt: 0 };
+   let cur = null, sent = "";
+   const SOLD_MS = 60000;
+@@ -2665,5 +2677,6 @@ window.ApexTrade = (() => {
+     const nowMs = Date.now(), v = { status: "flat", src: null, name: null, strike: null, side: null, expiry: null, lots: null, units: null, paid: null, entry: null, now: null, netRs: null, netPct: null,
+       bestRs: null, best: null, stop: null, stopKind: null, stopEst: false, stopNifty: null, niftyToStop: null, target: null, targetNifty: null, niftyToTarget: null, floor: null, floorArms: null, near: null,
+-      heldS: null, leavesInS: null, leavesAt: null, fill: null, at: null, ageMs: null, state: "waiting", why: "", key: null, waits: [], skipped: [], skippedN: 0, buysUntil: null, buysOpen: null, receipt: null, today: { rs: null, won: null, lost: null } };
++      heldS: null, leavesInS: null, leavesAt: null, fill: null, at: null, ageMs: null, state: "waiting", why: "", key: null, waits: [], skipped: [], skippedN: 0, buysUntil: null, buysOpen: null, receipt: null, today: { rs: null, won: null, lost: null },
++      tradeBackRs: null, dayBestRs: null, dayBestAt: null, dayBackRs: null };      // two different facts: this trade's giveback, the day's
+     if (!s) return v;
+     const p = s.pos, frozen = isStale(), bo = s.blackout || {}, seen = Number.isFinite(live.sourceSeen) ? live.sourceSeen : live.at;
+@@ -2674,4 +2687,5 @@ window.ApexTrade = (() => {
+     const b = s.book || {}, a = b.acct;
+     v.today = b.trades ? { rs: a ? a.day_rs ?? null : b.pnl_rs ?? null, won: a ? a.wins ?? null : b.wins ?? null, lost: a ? a.losses ?? null : Number.isFinite(b.wins) ? b.trades - b.wins : null } : { rs: 0, won: 0, lost: 0 };
++    Object.assign(v, dayBest(s.trades, v.today.rs));
+     const closed = s.phase === "CLOSED" || clock >= hms(s.fo_close || "15:45"), pre = s.phase === "PRE";
+     if (p) {
+@@ -2691,4 +2705,6 @@ window.ApexTrade = (() => {
+         floor: lv.floor, floorArms: lv.floorArms, near: old ? null : nearS ? "stop" : nearT ? "target" : null, heldS: p.hold_s ?? null, leavesInS: Number.isFinite(left) ? Math.max(0, left) : null, leavesAt: clockAt });
+       v.netPct = v.netRs === null || !(debit > 0) ? null : 100 * v.netRs / debit;
++      // a best under half a per cent never paid for buying and selling: that is a loser, not a gain given back
++      v.tradeBackRs = v.netRs !== null && v.bestRs > .005 * debit ? Math.max(0, v.bestRs - v.netRs) : null; mem.leg = `${p.key}|${p.t_in}`;
+       v.name = bookFull(v.src);
+       v.at = mem.at ? mem.at / 1000 : null; v.ageMs = mem.at ? Math.max(0, nowMs - mem.at) : null;
+@@ -2703,5 +2719,8 @@ window.ApexTrade = (() => {
+     if (t) {
+       const l = soldLine(t), ac = acctOf(t);
+-      v.receipt = Object.freeze({ text: l.text, src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, rs: l.rs, words: l.words, at: t.time_out, in: t.time_in,
++      // the trade's best, valued like its result: after both charges. What this page saw and what the engine sends; else nothing.
++      const top = Math.max(mem.leg === `${t.key}|${t.t_in}` ? mem.best : 0, Number.isFinite(t.peak_pts) ? t.entry + t.peak_pts : 0);
++      const top1 = !(top > 0) ? NaN : ac ? (top - t.fill_entry) * t.qty - t.fees_rs : (top - t.entry) * t.qty, bestRs = Number.isFinite(top1) ? top1 : null;
++      v.receipt = Object.freeze({ bestRs, backRs: bestRs > 0 && Number.isFinite(l.rs) ? Math.max(0, bestRs - l.rs) : null, text: l.text, src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, rs: l.rs, words: l.words, at: t.time_out, in: t.time_in,
+         detail: `${t.lots} lots · in ${t.time_in} at ${fmt(ac ? t.fill_entry : t.entry)} · out ${t.time_out} at ${fmt(ac ? t.fill_exit : t.exit)} · ${plainWhy(t.reason)}${ac ? ` · charges ${Number.isFinite(t.fees_rs) ? inr2(t.fees_rs) : "—"} · ${ac.legs} · rule price ${sinr(t.pnl_rs)} before charges` : ""}` });
+     }
+@@ -2712,5 +2731,5 @@ window.ApexTrade = (() => {
+       v.name = v.src === "conductor" ? "the account" : bookFull(v.src);
+     } else if (closed) v.status = "closed";
+-    else if (mem.soldAt && nowMs - mem.soldAt < SOLD_MS && t) Object.assign(v, { status: "sold", src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, lots: t.lots, units: t.qty ?? null, netRs: v.receipt.rs });
++    else if (mem.soldAt && nowMs - mem.soldAt < SOLD_MS && t) Object.assign(v, { status: "sold", src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, lots: t.lots, units: t.qty ?? null, netRs: v.receipt.rs, bestRs: v.receipt.bestRs, tradeBackRs: v.receipt.backRs });
+     v.at = seen ? seen / 1000 : null; v.ageMs = seen ? Math.max(0, nowMs - seen) : null;
+     v.state = closed || pre ? "none" : frozen && v.ageMs > 60000 ? "old" : frozen || bo.on ? "paused" : "live";

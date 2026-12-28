@@ -1,0 +1,13 @@
+FAIL 1 · a trade 1 to 4 s late erases nothing, also as the first one after a reconnect · 3 s late held {"held":0,"broke":0,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":0}
+ok 1 · an older trade sent again for nine seconds is no gap: the next trades settle the visit
+FAIL 1 · a clock up to five seconds slow is no gap; farther ahead, or five seconds late, a price is not used and the visit stays undecided · 3 s ahead held {"held":3,"broke":0,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":0}
+FAIL 1 · one publication without a quote age is no gap; over five seconds between two quotes is one · half written held {"held":3,"broke":0,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":1}
+FAIL 1 · a real gap with price on the other side is no failure; the table says "passed unseen" · 6 s gap {"held":3,"broke":0,"gap":1,"stalled":0,"unseen":0,"open":false,"restarts":1}
+FAIL 1 · a visit open before a real gap is never settled after it ·  gap {"held":3,"broke":0,"gap":1,"stalled":0,"unseen":0,"open":false,"restarts":1}
+FAIL 1 · another day, weekly expiry, mode or futures month inherits nothing; a replay begun again starts a new chart · another month held {"held":3,"broke":1,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":0}
+FAIL 1 · model: a fault flag or a clock set back by a second keeps the tests, another weekly expiry does not · fault held {"held":0,"broke":0,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":0}
+FAIL 1 · option chart: late trades keep the tests; a strike that comes back below its level after a pause has not failed · Expected values to be strictly equal:
+FAIL 1 · over forty charts the futures chart is never thrown out ·  held {"held":0,"broke":0,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":0}
+ok 1 · switch off: everything counts as before
+FAIL 2 · no trade for a minute while quotes go on: the reading stands and says so; silence ends it · second 5
+FAIL 3 · a reload keeps the finished tests and leaves the open visit undecided; the next morning, another expiry and an hour later find nothing ·  held {"held":0,"broke":0,"gap":0,"stalled":0,"unseen":0,"open":false,"restarts":0}

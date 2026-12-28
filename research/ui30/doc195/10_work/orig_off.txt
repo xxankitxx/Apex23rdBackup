@@ -1,0 +1,170 @@
+ok   0    control: nothing goes wrong
+        should: 3 tests held
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 48 publications
+FAIL L1   a trade 1 s late, no visit open
+        should: the 3 tests stay, the watch goes on
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+FAIL L2   a trade 2 s late, no visit open
+        should: the 3 tests stay, the watch goes on
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+ok   L3   a trade 3 s late (the feed itself refuses it)
+        should: the 3 tests stay, the watch goes on
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+FAIL L3x  a trade 3 s late handed straight to the chart
+        should: the 3 tests stay, the watch goes on
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+FAIL L4   two late trades in a row, 2 s and then 4 s behind the newest (the feed lets both through)
+        should: the 3 tests stay, the watch goes on
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+FAIL Lv   a trade 1 s late while price is at the level, then price leaves upward
+        should: the test counts as held: 4
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 56 publications
+FAIL Lw   price is at the level, a late trade carries a price 20 points under it, then price leaves upward
+        should: one look a second in order: held 4, the late price is left out
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 56 publications
+FAIL Lq   price is at the level, a trade 2 s older is sent again and again for 9 s (the usual form on both days), then price leaves upward
+        should: held: 4, no newer trade was hidden
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 3 finished tests erased, 1 restarts, no futures reading in 12 of 72 publications
+FAIL Lr   a reconnect, and the first trade after it is 1 s late
+        should: the 3 tests stay, the watch starts again once
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 54 publications
+ok   S1   two trades in the same second, both above the level
+        should: nothing changes
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 50 publications
+ok   S2   same second twice, the second trade 20 points under the level, next second back above
+        should: one look a second is the rule: nothing is lost, the stab is not seen
+        is:     4 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 56 publications
+FAIL A1   stamps 1 s ahead of the laptop for 30 s, one whole test inside
+        should: the test is seen: 4 held, no restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 60 of 116 publications
+FAIL A2   stamps 2 s ahead of the laptop for 30 s, one whole test inside
+        should: the test is seen: 4 held, no restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 62 of 118 publications
+FAIL A3   stamps 3 s ahead of the laptop for 30 s, one whole test inside
+        should: the test is seen: 4 held, no restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 64 of 120 publications
+FAIL A4   stamps 4 s ahead of the laptop for 30 s, one whole test inside
+        should: the test is seen: 4 held, no restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 66 of 122 publications
+FAIL A5   stamps 5 s ahead of the laptop for 30 s, one whole test inside
+        should: the test is seen: 4 held, no restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 68 of 124 publications
+ok   Ab   price is at the level, then stamps run 3 s ahead for 20 s while price falls to 24,980 and comes back, then all is normal
+        should: broken once, or undecided; never held
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 28 of 86 publications
+ok   Ab8  the same with stamps 8 s ahead (the page may not use such a price)
+        should: nobody saw it: undecided, never held
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 42 of 98 publications
+ok   Dl   price is at the level, then every trade reaches the laptop 6 s late for 20 s while price falls to 24,980 and comes back
+        should: nobody saw it in time: undecided, never held
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 46 of 110 publications
+FAIL Q6   no trade for 6 s, quotes go on, no visit open
+        should: the 3 tests stay, the watch goes on
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 2 of 62 publications
+FAIL Qv6  price is at the level, no trade for 6 s, quotes go on, then it leaves upward
+        should: held: 4 (nothing was hidden)
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 2 of 66 publications
+FAIL Q20  no trade for 20 s, quotes go on, no visit open
+        should: the 3 tests stay, the watch goes on
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 30 of 90 publications
+FAIL Qv20 price is at the level, no trade for 20 s, quotes go on, then it leaves upward
+        should: held: 4 (nothing was hidden)
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 30 of 94 publications
+FAIL Q60  no trade for 60 s, quotes go on, no visit open
+        should: the 3 tests stay, the watch goes on
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 110 of 170 publications
+FAIL Qv60 price is at the level, no trade for 60 s, quotes go on, then it leaves upward
+        should: held: 4 (nothing was hidden)
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 110 of 174 publications
+FAIL Q95  price is at the level, no trade for 95 s, quotes go on, then it leaves upward
+        should: no escape in 90 s: stalled 1
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 180 of 244 publications
+FAIL Qm   one publication catches the quote half written (no quote age), price at the level, then it leaves upward
+        should: held: 4, nothing was missed
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 1 of 56 publications
+ok   G6   a real gap of 6 s, price unchanged, no visit open
+        should: the 3 tests stay, one restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 4 of 64 publications
+ok   Gv6  price is at the level, a real gap of 6 s, price unchanged, then it leaves upward
+        should: undecided: 3 held, nothing failed
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 4 of 67 publications
+FAIL Gj6  a real gap of 6 s, price was 20 above the level and is 20 below it afterwards
+        should: nobody saw it: undecided, 3 held, 0 failed
+        is:     3 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 4 of 64 publications
+ok   G20  a real gap of 20 s, price unchanged, no visit open
+        should: the 3 tests stay, one restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 72 of 132 publications
+ok   Gv20 price is at the level, a real gap of 20 s, price unchanged, then it leaves upward
+        should: undecided: 3 held, nothing failed
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 72 of 135 publications
+FAIL Gj20 a real gap of 20 s, price was 20 above the level and is 20 below it afterwards
+        should: nobody saw it: undecided, 3 held, 0 failed
+        is:     3 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 72 of 132 publications
+ok   G120 a real gap of 120 s, price unchanged, no visit open
+        should: the 3 tests stay, one restart
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 272 of 332 publications
+ok   Gv120price is at the level, a real gap of 120 s, price unchanged, then it leaves upward
+        should: undecided: 3 held, nothing failed
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 272 of 335 publications
+FAIL Gj120a real gap of 120 s, price was 20 above the level and is 20 below it afterwards
+        should: nobody saw it: undecided, 3 held, 0 failed
+        is:     3 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 272 of 332 publications
+ok   Gs   price is at the level, a silence of 5.2 s between two quotes (23 Dec 13:45), then it leaves upward
+        should: over 5 s: undecided, 3 held
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 1 of 66 publications
+FAIL Gvj  price is at the level, a real gap of 6 s, price 20 below it afterwards
+        should: nobody saw it: 3 held, 0 failed, undecided
+        is:     3 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 4 of 66 publications
+FAIL Gjr  after that gap price comes back above, tests the level and leaves
+        should: the old record counts again: 4 held, 0 failed
+        is:     4 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 4 of 82 publications
+ok   Gp   the engine publishes nothing for 6 s while trades go on, price at the level
+        should: undecided: 3 held, nothing failed
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 0 of 56 publications
+ok   P    the data guard pauses for 25 s, price at the level before, 12 above it after
+        should: undecided: 3 held, nothing failed
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 1 undecided, 0 finished tests erased, 1 restarts, no futures reading in 50 of 106 publications
+FAIL Pj   the data guard pauses for 25 s, price above the level before and below it after
+        should: nobody saw it: 3 held, 0 failed
+        is:     3 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 50 of 104 publications
+ok   D    the page stays open overnight, next day
+        should: nothing is inherited
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+ok   E    the weekly expiry changes
+        should: nothing is inherited
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 48 publications
+FAIL Fm   the publication changes to another futures month, 120 points lower
+        should: another contract: nothing is inherited, nothing failed
+        is:     3 held, 1 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+ok   O0   option chart: nothing goes wrong
+        should: 3 tests held
+        is:     3 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 48 publications
+FAIL O3   option chart: two late trades in a row, together 4 s
+        should: the 3 tests stay
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 50 publications
+FAIL O2   option chart: the strike leaves the eight for 3 minutes and comes back 4 % under the level
+        should: nobody watched it: 3 held, 0 failed
+        is:     3 held, 0 broken, 1 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 1 restarts, no futures reading in 0 of 424 publications
+ok   O4   option chart: the weekly expiry changes
+        should: nothing is inherited
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 48 publications
+ok   O5   another strike at the same price
+        should: nothing is inherited
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 46 publications
+FAIL M    the at-the-money strike runs 900 points in 40 s (over 40 charts) while the future is quiet
+        should: the 3 futures tests stay
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 98 of 158 publications
+FAIL R    the page is reloaded after 3 tests, price at the level
+        should: the 3 tests come back, the visit is undecided
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 60 publications
+ok   Rd   reloaded the next morning
+        should: nothing is inherited
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 0 finished tests erased, 0 restarts, no futures reading in 0 of 52 publications
+FAIL C1   the laptop clock is set back by 1 s
+        should: the 3 tests stay (the trade seconds come from the exchange)
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 8 of 52 publications
+FAIL F    the account reports a fault for a moment
+        should: the 3 tests stay
+        is:     0 held, 0 broken, 0 counted as broken unseen, 0 stalled, 0 crossed unseen, 0 undecided, 3 finished tests erased, 0 restarts, no futures reading in 0 of 50 publications
+
+orig · switch off: 22 of 56 as they should be

@@ -1,0 +1,13 @@
+after live_card_25dec exit 0, 38 s, ok 1 | PASS 50 live-card cases
+after live_view_25dec exit 0, 6 s, ok 21 | 21 of 21 passed
+after levels_oi_25dec exit 0, 4 s, ok 11 | ok Sellers · a zero from two disagreeing methods is not called quiet
+after even_price_195 exit 0, 8 s, ok 11 | 11 of 11
+after giveback_195 exit 0, 5 s, ok 1 | PASS 14 giveback cases
+after trade_view_25dec exit 0, 3 s, ok 1 | PASS 12 cases
+after dashboard_169 exit 0, 6 s, ok 16 | 16 dashboard checks passed
+after acceptance171 exit 0, 6 s, ok 12 | 12/12 acceptance cases
+after ideas184_model exit 0, 7 s, ok 1 | PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03 selection
+after live187_panel exit 0, 8 s, ok 1 | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, accounts
+after page188_cost exit 0, 6 s, ok 1 | PASS 18 page cost and pair wording cases
+after health_card_25dec exit 0, 6 s, ok 14 | 14 of 14 passed
+finished

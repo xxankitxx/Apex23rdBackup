@@ -1,0 +1,16 @@
+panel,question,when,useful,clear,true,alive,words,verdict,new_words
+Today's paper trades,What did I buy and sell and what did it make?,after,5,2,5,5,174,KEEP AND SHRINK,"10:26 · Opening range · 25450 PUT · 27 min · +₹13,338 · Profit lock"
+Trades: target-first badge,none,never,1,0,3,5,6,REMOVE FROM SIGHT,
+Ten hero contracts,What do the ten options near Nifty cost?,before,2,1,3,4,263,FOLD LOW,"five strikes: call price, bar, put price"
+"Hero words (refill, drain, book-px, OI)",none,never,0,0,2,4,90,REMOVE FROM SIGHT,
+Where the walls are: bars,Where may Nifty stall?,before/holding,3,4,4,3,30,KEEP AND SHRINK,"Ceiling 25,500 · Nifty 25,304 · Floor 25,000"
+Walls: session level line,Is a level breaking?,seldom,2,1,3,4,12,FOLD LOW,
+Walls: dealer gamma line,none,never,1,0,2,4,40,FOLD LOW,
+Quant: premium race,Will +10 % come before -10 %?,holding,0,1,0,4,45,REMOVE FROM SIGHT,
+"Quant: order flow, regime, Greeks",none,never,0,0,1,4,90,REMOVE FROM SIGHT,
+Heavyweights: 14 stocks,Are the big stocks pushing Nifty?,seldom,2,3,4,4,83,MERGE INTO LIVE scores,Big stocks: UP
+Heavyweights: 9 small chips,none,never,0,2,4,4,18,REMOVE FROM SIGHT,
+Comparison books,none for today's trade,after,1,0,3,5,620,MERGE INTO Shadow books,Live account: 4th equal of 43 accounts today
+Lead book since 9 Nov line,none,never,0,0,1,5,26,REMOVE FROM SIGHT,
+Event tape,What happened and when?,after,3,2,4,3,979,KEEP AND SHRINK,"12:15 Sold · time up · −₹2,054"
+NEW: how near is each live book,What is the account waiting for and how near is it?,before,5,5,,,12,ADD,PULLBACK · PUT · 25 points away

@@ -1,0 +1,229 @@
+[
+ {
+  "name": "w_f5_in_gap",
+  "scenario": "held_win",
+  "q": {
+   "warm": 120
+  },
+  "plan": {
+   "gap": [
+    [
+     15,
+     30
+    ]
+   ]
+  },
+  "open": -60,
+  "until": 100,
+  "texts": [
+   10,
+   14,
+   17,
+   20,
+   25,
+   28,
+   31,
+   36,
+   40,
+   45,
+   50,
+   60,
+   75,
+   90,
+   100
+  ],
+  "pics": [
+   30,
+   52
+  ],
+  "acts": [
+   {
+    "at": 28,
+    "do": "f5"
+   }
+  ]
+ },
+ {
+  "name": "w_f5_in_engine",
+  "scenario": "held_win",
+  "q": {
+   "warm": 120
+  },
+  "plan": {
+   "engine": [
+    [
+     15,
+     24,
+     1
+    ]
+   ]
+  },
+  "open": -60,
+  "until": 100,
+  "texts": [
+   10,
+   14,
+   17,
+   20,
+   25,
+   28,
+   31,
+   36,
+   40,
+   45,
+   50,
+   60,
+   75,
+   90,
+   100
+  ],
+  "pics": [
+   29,
+   42
+  ],
+  "acts": [
+   {
+    "at": 27,
+    "do": "f5"
+   }
+  ]
+ },
+ {
+  "name": "w_gap20",
+  "scenario": "held_win",
+  "q": {},
+  "plan": {
+   "gap": [
+    [
+     15,
+     20
+    ]
+   ]
+  },
+  "open": -60,
+  "until": 75,
+  "texts": [
+   14,
+   20,
+   34,
+   45,
+   56,
+   60,
+   70
+  ],
+  "pics": [
+   34
+  ]
+ },
+ {
+  "name": "w_blocked_sale",
+  "scenario": "sale",
+  "q": {
+   "warm": 120
+  },
+  "plan": {},
+  "open": 10,
+  "until": 62,
+  "texts": [
+   30,
+   36,
+   37,
+   38,
+   40,
+   42,
+   45,
+   50,
+   60,
+   75,
+   90,
+   105,
+   120
+  ],
+  "pics": [
+   42,
+   46,
+   60,
+   110
+  ],
+  "before": "for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException(\"Failed to read the '\"+k+\"' property from 'Window': Access is denied for this document.\",'SecurityError')},configurable:true});",
+  "acts": [
+   {
+    "at": 43.5,
+    "do": "f5"
+   }
+  ]
+ },
+ {
+  "name": "w_f5_mid",
+  "scenario": "held_win",
+  "q": {
+   "warm": 120
+  },
+  "plan": {},
+  "open": -60,
+  "until": 90,
+  "texts": [
+   10,
+   14,
+   17,
+   20,
+   25,
+   28,
+   31,
+   36,
+   40,
+   45,
+   50,
+   60,
+   75,
+   90
+  ],
+  "pics": [
+   22,
+   24,
+   30,
+   60
+  ],
+  "acts": [
+   {
+    "at": 20,
+    "do": "f5"
+   }
+  ]
+ },
+ {
+  "name": "w_f5_flat",
+  "scenario": "flat",
+  "q": {
+   "warm": 120
+  },
+  "plan": {},
+  "open": -60,
+  "until": 70,
+  "texts": [
+   10,
+   14,
+   17,
+   20,
+   25,
+   28,
+   31,
+   36,
+   40,
+   45,
+   50,
+   60
+  ],
+  "pics": [
+   22,
+   24,
+   40
+  ],
+  "acts": [
+   {
+    "at": 20,
+    "do": "f5"
+   }
+  ]
+ }
+]

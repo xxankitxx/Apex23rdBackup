@@ -1,0 +1,5 @@
+ok   0    25s tests/test_live_card_25dec.py: 2 passed in 20.18s
+ok   0   278s tests/test_page_scripts.py: 53 passed in 272.17s (0:04:32)
+ok   0    30s tests/test_page_25dec.py: 16 passed in 26.60s
+ok   0    28s tests/test_ui_layout.py: 14 passed in 24.88s
+done

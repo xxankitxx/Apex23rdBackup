@@ -1,0 +1,40 @@
+--- a/tests/ideas184_flows.cjs
++++ b/tests/ideas184_flows.cjs
+@@ -114,14 +114,9 @@
+     const q=position(cfg,other(rr));
+     assert.equal(q.value,0);assert.deepEqual(plain(q.facts.tables),plain(f.tables));
+   });
+-  test(rr+' unchanged chain',()=>{
+-    const p=position({}),f=p.facts;
+-    assert.equal(p.value,0);assert.equal(p.quality,1);assert.equal(p.reason,'Balanced change');
+-    assert.equal(badge(f,'No OI change at the matched strikes').tone,'quiet');
+-    assert.deepEqual([f.record.oi_changed,f.record.oi_confirmed,f.record.oi_half,f.record.oi_set_aside,f.record.oi_small],[0,0,0,0,0]);
+-    assert.ok(f.tables[0].rows.filter(r=>!String(r[0]).startsWith('Other')).every(r=>r[6]==='No OI change'&&r[8]===null&&r[9]===null));
+-    assert.equal(f.record.oi_corrob_pct,null);
+-    reconciles(p,rr);
++  test(rr+' unchanged chain is the same observation',()=>{
++    const p=position({});
++    assert.equal(p.value,null);assert.equal(p.quality,0);assert.equal(p.reason,'One chain only');
+   });
+   test(rr+' matched migration with equal weights cancels, with no residual',()=>{
+     const p=position({oi:{[leg(300)]:10000,[leg(350)]:-10000}}),f=p.facts;
+--- a/tests/live187_panel.cjs
++++ b/tests/live187_panel.cjs
+@@ -240,7 +240,7 @@
+   assert.doesNotMatch(nodes[5].small.textContent,/^(quiet|no data)/);       // 85 of 100 is a reading: points, no state word
+   // a zero with full quality is "quiet"; no quality is "no data"
+   const quiet={quality:1,value:0,detail:'known input',pending:false},none={quality:0,value:null,detail:'',pending:true};
+-  for(const [f,want] of [[quiet,/^quiet · no seller stress seen · /],[none,/^no data · /]]){
++  for(const [f,want] of [[quiet,/^no side · wing prices level · /],[none,/^no data · /]]){
+     const q=page(memory(),true),base=q.w.ApexFlows;
+     q.w.ApexFlows=(...a)=>({...base(...a),sellers:f});
+     q.w.ApexInsights.update(data(101));
+@@ -257,7 +257,7 @@
+     current:{strike:25000,side:'CE',rows:ids.map(id=>id==='sellers'?{id,label:id,...sellers}:{id,label:id,quality:1,value:0,points:0})}});
+   const shown=()=>panel.kids.slice(1).map(box=>box.kids[3].textContent);
+   w.showHeldEvidence(frame({quality:1,value:0,points:0}));
+-  assert.deepEqual(shown(),['0','0','0','0','0','quiet']);assert.equal(panel.hidden,false);
++  assert.deepEqual(shown(),['0','0','0','0','0','no side']);assert.equal(panel.hidden,false);
+   w.showHeldEvidence(frame({quality:0,value:null,points:null}));
+   assert.equal(shown()[5],'no data');
+   w.showHeldEvidence(frame({quality:1,value:-40,points:-3.2}));

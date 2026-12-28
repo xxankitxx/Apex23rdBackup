@@ -1,0 +1,47 @@
+day,account_named_in_event_log,trades,event_entries,event_exits,exit_times_equal,event_capital_close,ledger_capital_close,capital_equal,export,cards,journal,result_last_print_no_charges,result_document,result_ask_bid_charges
+2026-10-19,m2.0_s0.5,20,20,20,True,48146,48146.25,True,equal,none kept,none yet,-51853.75,-56205.04,-59195.28
+2026-10-21,spot_dc12_t12,53,53,53,True,77438,77438.5,True,equal,equal,none yet,-22561.5,-34662.3,-29524.44
+2026-10-22,spot_dual,7,7,7,True,47916,47915.5,True,equal,equal,none yet,-52084.5,-53606.98,-52747.01
+2026-10-23,spot_dual_lvl,5,5,5,True,278682,278681.75,True,equal,equal,none yet,178681.75,176292.63,172638.36
+2026-10-26,spot_dual_lvl,3,3,3,True,78602,78602.0,True,equal,equal,none yet,-21398.0,-22049.72,-22133.47
+2026-10-27,spot_dual_lvl,18,18,18,True,80766,80766.5,True,equal,equal,none yet,-19233.5,-24239.55,-27358.57
+2026-10-28,lvl_trail_re,5,5,5,True,91530,91530.5,True,equal,equal,none yet,-8469.5,-9619.21,-11127.11
+2026-10-29,t28_cheap+t28_gap,2,1,2,True,96058,96057.75,True,equal,equal,none yet,-3942.25,-4489.67,-5536.8
+2026-10-30,c20_9x,3,3,3,True,96461,96460.75,True,equal,equal,none yet,-3539.25,-4338.38,-4618.91
+2026-11-02,c20_9x,4,4,4,True,143183,143182.75,True,missing,equal,none yet,43182.75,41868.31,40496.64
+2026-11-03,c20_9x,12,12,12,True,55312,55312.5,True,equal,equal,none yet,-44687.5,-47692.59,-48583.38
+2026-11-04,c20_9x,5,5,5,True,74588,74588.25,True,equal,equal,none yet,-25411.75,-26542.78,-26363.52
+2026-11-05,c20_9x,1,1,1,True,94514,94514.0,True,equal,equal,none yet,-5486.0,-5756.6,-5522.62
+2026-11-06,c20_9x,3,3,3,True,193821,193821.0,True,equal,equal,none yet,93821.0,92776.48,92412.97
+2026-11-09,conductor,12,12,12,True,159664,159663.5,True,missing,equal,equal,59663.5,56394.44,49127.34
+2026-11-11,conductor,4,4,4,True,107439,107439.25,True,equal,equal,equal,7439.25,6257.86,5543.19
+2026-11-12,conductor,3,3,3,True,103676,103675.75,True,equal,equal,equal,3675.75,2862.35,2407.73
+2026-11-13,conductor,3,3,3,True,72898,72898.25,True,equal,equal,equal,-27101.75,-27794.38,-29094.14
+2026-11-16,conductor,1,1,1,True,85931,85930.75,True,equal,equal,equal,-14069.25,-14312.81,-13932.49
+2026-11-17,conductor,10,10,10,True,381297,381297.25,True,equal,equal,equal,281297.25,276566.27,276689.28
+2026-11-18,conductor,6,6,6,True,77757,77757.0,True,equal,equal,equal,-22243.0,-23659.05,-22911.45
+2026-11-19,conductor,1,1,1,True,115236,115236.0,True,equal,equal,equal,15236.0,14946.63,14712.95
+2026-11-20,conductor,4,4,4,True,68452,68452.25,True,equal,equal,equal,-31547.75,-32465.96,-33621.37
+2026-11-23,conductor,30,30,30,True,37932,37931.5,True,equal,equal,equal,-62068.5,-67692.0,-73107.39
+2026-11-25,conductor,10,10,10,True,102860,102860.0,True,equal,equal,equal,2860.0,-201.6,-1743.03
+2026-11-26,conductor,7,7,7,True,94530,94530.25,True,equal,equal,equal,-5469.75,-7308.09,-9351.25
+2026-11-27,conductor,5,5,5,True,120494,120494.5,True,equal,equal,equal,20494.5,19010.73,17075.96
+2026-11-30,conductor,1,1,1,True,107572,107572.5,True,equal,equal,equal,7572.5,7284.53,7284.53
+2026-12-01,conductor,1,1,1,True,80539,80539.0,True,equal,equal,equal,-19461.0,-19699.03,-18333.5
+2026-12-02,conductor,3,3,3,True,97192,97192.0,True,equal,equal,equal,-2808.0,-3613.41,-3049.69
+2026-12-03,conductor,2,2,2,True,84940,84939.5,True,equal,equal,equal,-15060.5,-15559.52,-15604.83
+2026-12-04,conductor,6,6,6,True,97062,97062.0,True,equal,equal,equal,-2938.0,-4626.88,-4497.43
+2026-12-07,conductor,4,4,4,True,103006,103006.25,True,equal,equal,equal,3006.25,1840.89,-1311.97
+2026-12-08,conductor,13,13,13,True,177226,177226.5,True,equal,equal,equal,77226.5,69393.73,66540.75
+2026-12-09,conductor,9,9,9,True,92281,92281.25,True,equal,equal,equal,-7718.75,-10060.71,-9393.99
+2026-12-10,conductor,3,3,3,True,88222,88222.0,True,equal,equal,equal,-11778.0,-12489.61,-12830.1
+2026-12-11,conductor,6,6,6,True,119104,119103.5,True,equal,equal,equal,19103.5,17362.64,11857.79
+2026-12-14,conductor,6,6,6,True,73200,73200.5,True,equal,equal,equal,-26799.5,-28298.23,-29359.88
+2026-12-15,conductor,15,15,15,True,81056,81055.75,True,equal,equal,equal,-18944.25,-23950.49,-29512.87
+2026-12-16,conductor,1,1,1,True,101843,101842.75,True,equal,equal,equal,1842.75,1557.82,1717.03
+2026-12-17,conductor,5,5,5,True,62982,62982.5,True,equal,equal,equal,-37017.5,-38106.59,-38723.96
+2026-12-18,conductor,5,5,5,True,104586,104585.75,True,equal,equal,equal,4585.75,3178.63,1222.88
+2026-12-21,conductor,3,3,3,True,85554,85553.75,True,equal,equal,equal,-14446.25,-15257.04,-14162.77
+2026-12-22,conductor,6,6,6,True,65589,65589.0,True,equal,equal,equal,-34411.0,-35659.6,-38657.45
+2026-12-23,conductor,4,4,4,True,105083,105083.38,True,equal,equal,equal,3887.0,5083.38,5083.38
+2026-12-24,conductor,4,4,4,True,118631,118631.08,True,equal,equal,equal,18629.0,18631.08,18631.08

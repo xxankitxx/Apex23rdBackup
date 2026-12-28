@@ -1,0 +1,352 @@
+[
+{
+"name": "fyw",
+"scenario": "held_win",
+"q": {
+"at": "10:21:00"
+},
+"open": 0,
+"looks": [
+{
+"at": 25,
+"tag": "target",
+"sizes": [
+"1280x720",
+"1366x768",
+"1920x1080"
+]
+},
+{
+"at": 100,
+"tag": "arrows",
+"sizes": [
+"1280x720",
+"1366x768"
+]
+}
+]
+},
+{
+"name": "fyp",
+"scenario": "sale",
+"q": {
+"at": "10:25:40"
+},
+"open": 0,
+"looks": [
+{
+"at": 24,
+"tag": "premium",
+"sizes": [
+"1280x720",
+"1366x768"
+]
+}
+]
+},
+{
+"name": "fyr",
+"scenario": "full_loss",
+"open": 0,
+"looks": [
+{
+"at": 36,
+"tag": "r000",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 41,
+"tag": "r001",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 46,
+"tag": "r002",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 51,
+"tag": "r003",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 56,
+"tag": "r004",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 61,
+"tag": "r005",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 66,
+"tag": "r006",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 71,
+"tag": "r007",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 76,
+"tag": "r008",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 81,
+"tag": "r009",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 86,
+"tag": "r010",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 91,
+"tag": "r011",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 96,
+"tag": "r012",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 101,
+"tag": "r013",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 106,
+"tag": "r014",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 111,
+"tag": "r015",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 116,
+"tag": "r016",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 121,
+"tag": "r017",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 126,
+"tag": "r018",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 131,
+"tag": "r019",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 136,
+"tag": "r020",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 141,
+"tag": "r021",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 145,
+"tag": "remark",
+"sizes": [
+"1920x1080"
+]
+},
+{
+"at": 146,
+"tag": "r022",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 151,
+"tag": "r023",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 156,
+"tag": "r024",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 161,
+"tag": "r025",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 166,
+"tag": "r026",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 171,
+"tag": "r027",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 176,
+"tag": "r028",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 181,
+"tag": "r029",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 186,
+"tag": "r030",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 191,
+"tag": "r031",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 196,
+"tag": "r032",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 201,
+"tag": "r033",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 206,
+"tag": "r034",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 211,
+"tag": "r035",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 216,
+"tag": "r036",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 221,
+"tag": "r037",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 226,
+"tag": "r038",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 231,
+"tag": "r039",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 236,
+"tag": "r040",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 241,
+"tag": "r041",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 246,
+"tag": "r042",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 251,
+"tag": "r043",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 256,
+"tag": "r044",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.sct-since')?.textContent||'')+' | '+(document.querySelector('.sct-back')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 269,
+"tag": "sold",
+"sizes": [
+"1366x768"
+]
+}
+]
+},
+{
+"name": "fyc",
+"scenario": "closed",
+"open": -10,
+"looks": [
+{
+"at": 10,
+"tag": "closed",
+"sizes": [
+"1366x768"
+]
+}
+]
+}
+]

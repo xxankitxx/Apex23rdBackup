@@ -1,0 +1,5 @@
+2026-12-25 23:49:59.649 observer started · process 13540 · node v24.22.1 · no usable snapshot on disk
+2026-12-24 15:24:00.590 observer session 2026-12-24 · clean start
+2026-12-24 15:24:00.590 observer slow publication 1131 ms · parse 19, files 24, calc 771, sample 147, row 55, snapshot 115 · sequence 2 · 82 KB · heap 9 MB of 70 MB
+2026-12-24 15:34:10.090 observer slow publication 1336 ms · parse 17, files 14, calc 242, sample 449, row 7, snapshot 608 · sequence 2440 · 85 KB · heap 80 MB of 258 MB
+2026-12-24 15:42:49.590 observer work over 901 s: 2259 publications, 1134 rows · processor ms a second: parse 27.6, files 16.0, calc 126.3, sample 38.8, row 4.1, snapshot 63.6, all 276.6 · whole process 303 ms · slowest publication 1336 ms · heap 75 MB of 279 MB

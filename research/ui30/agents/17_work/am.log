@@ -1,0 +1,3 @@
+2026-12-25 08:38:59 ENGINE registry v1: 121 instruments, weekly 2026-12-29, next 2027-01-05
+am: 1800 publications, 5.6 MB, 1850 s
+  left out 30x money map: ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (60,) + inhomogeneous part.

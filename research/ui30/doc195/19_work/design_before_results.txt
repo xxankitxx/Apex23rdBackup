@@ -1,0 +1,66 @@
+# 19. After a level breaks (document 195, section 6.3)
+STATE: 25 Dec, 17:50. Counts checked. DESIGN of the trade test written, no trade result looked at yet. Results follow below as they come in.
+
+## The document's claims so far
+| Claim | Verdict | My number |
+|-|-|-|
+| 65,732 logged breaks on 40 days | TRUE | Same |
+| 15,509 kept | TRUE | Same rows, same order. Left out: 8,840 forming range, 30,717 without prices, 10,666 within 180 s of the last one of the same option |
+| 15,436 with a quote at the break and one minute later; 10,382 (67.3 %) still beyond the line | TRUE | Same |
+| 7,572 (49.1 %) further than the print of the break | TRUE | Same |
+| Three minutes: 9,043 and 7,388 of 15,413 | TRUE | Same (58.7 % and 47.9 %) |
+| Middle change from the print -0.07 % and -0.26 % | TRUE | -0.067 and -0.258 |
+
+## Design, fixed before looking at any trade result
+**Prices.** The document's archive holds only options some book bought (47 % of all logged breaks). For the trade test I use the archive with EVERY option of
+the week, bought by a book or not (`research/itm5dec/out/opt_<day>.npz`, last bid and ask of each second). The document's own set is a check.
+**A break** = an UP entry of the engine's log in an option of the week. Opening-range names before 09:30 out. Several names in one second = one break. One per
+option in 180 seconds. From 09:16 to 15:19, so that ten minutes fit.
+**Buy at once:** break known in second s, bought at the ask of second s+1, sold at the bid 60, 180 and 600 seconds after the purchase. Quote at most 3 s old; if none
+at the sale, the next one within 60 s. Rs 1 lakh, whole lots, charges by the document's formula on both sides. Result in % of the money paid.
+**Buy after 60 seconds:** only if the middle of bid and ask was above the line in every one of the 60 seconds after the break. Bought at the ask of second s+61, same three sales.
+Nothing before s+61 counts. The others ("came back") are shown beside it.
+**Control A (main, as asked):** the same option, the same day, every second at which its last-minute move was equally large (within 10 % of the move, at least 0.2 points)
+and no line of it had broken upward in the 180 seconds before. Moments followed by a break stay in: leaving them out would take the winners away. At least 30 such seconds.
+Average over all of them = a random moment. Same purchase, same sales, same charges.
+**Groups (10):** all; calls and puts, each on ordinary and on expiry days (4); by name: day high, swing high, opening range after 09:30, previous day, two names or more (5).
+**Comparisons:** 10 groups x 3 times x 2 ways of buying x 2 questions (more than nothing after charges? better than control?) = 120. Plus the document's sentence about a
+put falling: a put breaks DOWN, buy the call of the same strike (and the reverse): 2 x 3 x 2 = 12. **132, all corrected together** (whole days drawn again
+10,000 times, expiry and ordinary days each among themselves; largest of the 132 deviations as yardstick).
+**A yes** needs all of: above zero after charges, better than control, both after the correction, same sign to 30 November and in December. Only one of the two, or only
+without the correction = at most a lead. Nothing is fitted to results, so no day is held back; the two halves are the check.
+**Checks outside the 132:** (1) made-up days: the same seconds, each step turned up or down by a coin, sent through the same rules; whatever shows there is my method's own error.
+(2) Control B: the move of the last five minutes equal as well. (3) Control C: within 45 minutes of the same clock time. (4) One purchase at a time.
+(5) Without the three best days. (6) The document's own 15,509. (7) Options some book had already bought against the rest.
+**The breakout books of docs/193:** their own purchases, same three sales, same control; and split by whether the option had broken its own line in the 60 seconds before.
+**Smallest effect I could have seen** = found 8 times in 10.
+
+=== CHANGE 1, 25 Dec 17:58, before any real result was seen (only made-up days had been run) ===
+One draw of made-up days (every one-second step up or down by a coin, 40 days, 14,338 breaks) gave, for control A minus nothing expected:
+ordinary days 1/3/10 min: -0.05, -0.15, -0.15 %; all days -0.04, -0.08, -0.65 %. It must be 0. Control A looks too good.
+Reason: hindsight. "Any moment of that day" includes the moments BEFORE the break, and a day on which the option later breaks upward is a day on which those
+earlier moments were followed by a rise. So a fair control may only use moments that come later than the purchase and its last sale.
+New candidates, to be judged on made-up days only: N1 = the next moment of the same option and day, at least ten minutes after the purchase, with an equally large
+last-minute move and no break of its own in the 180 s before; N5 = the average of the first five such moments, a minute or more apart; NA = the average of all later ones.
+The one with no error on made-up days and the least noise becomes the main control. A stays in the tables as asked, with its error stated.
+Second control P: the same moves in options within 150 points of NIFTY on the OTHER days of the same kind (ordinary / expiry), whether they broke or not.
+
+=== DECISION, 25 Dec 18:25, still before any real result was seen ===
+Two draws of made-up days (28,151 breaks at once, 28,134 after 60 s). Break minus control at 1 / 3 / 10 minutes, truth = 0:
+A any moment of that day: +0.01 / -0.01 / -0.33 (range -0.52 to -0.13); expiry days -1.0 at ten minutes. It flatters itself.
+N1 next equal moment later that day: +0.07 / +0.11 / -0.00 (range at ten minutes -0.19 to +0.22). No error visible.
+=> N1 is the MAIN control. A is reported beside it, as asked, with its own error stated.
+Counted together: the 132 comparisons with N1, plus the 66 "better than control" ones again with A = 198, all corrected in one go.
+Checks outside the 198 (counted and listed): N5, B1 (five-minute move equal too), P (same move, same price class, same part of the day, same side, OTHER days of the same kind),
+one purchase at a time, 600 s apart, without the three best days, halves, the document's own set, options in the document's archive against the rest, came back against stayed.
+Expiry days: only 8. On made-up days they showed +0.30 % (range +0.04 to +0.51) one minute after a break where the truth is 0: so that much is luck there.
+
+=== TWO EARLIER YEARS, written 25 Dec 19:30, after the 198 were seen, before any two-year result ===
+Why: on my 40 days only 8 are expiry days; there nothing under about 6 % could be seen, and the one bright cell (calls that stayed 60 s, expiry days, 10 minutes: +5.99 %) came from there.
+Data: real one-minute option bars, 14 Nov 2024 to 16 Oct 2026 (the read-only history file other studies used), every session before my 40 days. Nearest expiry, strikes within 150 points of NIFTY at that minute.
+Lines from the option's own bars, as the engine draws them: day high, swing high (a minute whose high beats two on each side, known two minutes later), high of 09:15-09:30 after 09:30; at least five minutes old.
+Break = a minute that closes more than 1 % above the line after one that did not; each line once; one per option in 3 minutes. Known at the minute's end.
+At once: bought at the open of the next minute. Stayed: the whole next minute's low above the line; bought at the open of the minute after. Sold at the open 3 and 10 minutes later (one minute is too fine for bars).
+Costs as measured on my 40 days: 0.51 % on ordinary days, 0.76 % on expiry days. Option at Rs 5 or more. Purchases from 09:20 to 15:15.
+Control: the next later minute of the same option and day, at least 10 minutes after the purchase, whose close-to-close move was equally large (10 % of it, at least 0.2 points), no break in the 3 minutes before.
+6 groups (all, calls, puts; ordinary, expiry) x 2 ways x 2 times x 2 questions = 48, corrected together, days redrawn. The bright cell is one of them and is named in advance.

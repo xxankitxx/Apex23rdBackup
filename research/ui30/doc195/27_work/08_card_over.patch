@@ -1,0 +1,13 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -491,8 +491,8 @@
+   // The closed row's words: the next level on this side and what happened there. A map and a record: no sign, no points,
+   // no odds (docs/195 part 8: levels that had held held again no more often than new ones). The distance is on the ruler.
+-  // An age is printed only from 15 seconds without a trade, in steps of ten: shorter pauses are ordinary (docs/195 part 8).
++  // An age is printed only from 15 seconds without a trade, in steps of ten, rounded down, hence "over" (docs/195 part 8 and 27).
+   const mapWords=(v,up,now,age)=>{
+     const n=v?v.count+v.failed+v.stalled:0, ago=n?now-v.lastTest.t:0, long=x=>x<60?10*Math.floor(x/10)+' s':Math.floor(x/60)+' min';
+-    const when=age>=15?'price '+long(age)+' old':n?'tested '+(ago<60?'just now':long(ago)+' ago'):'';
++    const when=age>=15?'price over '+long(age)+' old':n?'tested '+(ago<60?'just now':long(ago)+' ago'):'';
+     return (up?'▲ ':'▼ ')+(!v?'none · no level in view':whole(v.z.p)+' · futures · '+(n?'held '+v.count+' of '+n:'not tested yet'))+(when?' · '+when:'');
+   };

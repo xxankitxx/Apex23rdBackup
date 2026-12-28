@@ -1,0 +1,8 @@
+mend_score_25dec.cjs rc=0 4s | PASS 15 cases of the group score, 25 December
+evidence194_25dec.cjs rc=0 4s | { passed: 10, failed: 0 }
+observer187.cjs rc=0 6s | { passed: 10, failed: 0 }
+observer_24dec.cjs rc=0 9s | { passed: 9, failed: 0 }
+challenge171.cjs rc=0 4s | { passed: 20, failed: 0 }
+ipc171.cjs rc=0 3s | { passed: 18, failed: 0 }
+lab_day_25dec.cjs rc=0 1s | PASS 2 cases (lab_day_25dec)
+DONE

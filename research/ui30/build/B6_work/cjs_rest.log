@@ -1,0 +1,47 @@
+ok 39s tests/ideas184_levels.cjs
+ok 10s tests/ideas184_model.cjs
+ok 13s tests/ideas184_pipeline.cjs
+ok 24s tests/ideas184_research.cjs
+ok 74s tests/ideas184_stocks.cjs
+ok 5s tests/ideas184_surfaces.cjs
+ok 6s tests/ideas185_integrity.cjs
+ok 5s tests/ideas186_accounts.cjs
+ok 36s tests/ideas186_levels.cjs
+ok 12s tests/ideas186_model.cjs
+ok 12s tests/ipc171.cjs
+ok 6s tests/levels_oi_25dec.cjs
+FAIL 5s tests/live187_flicker_measure.cjs
+usage: node tests/live187_flicker_measure.cjs <day.jsonl> [until]
+ok 8s tests/live187_panel.cjs
+ok 22s tests/live_card_25dec.cjs
+ok 16s tests/live_view_25dec.cjs
+ok 25s tests/observer187.cjs
+ok 29s tests/observer_24dec.cjs
+ok 8s tests/page188_cost.cjs
+ok 9s tests/panels_25dec.cjs
+ok 8s tests/peer171.cjs
+ok 6s tests/plain_reasons_24dec.cjs
+ok 23s tests/sale_line_25dec.cjs
+ok 8s tests/screen171.cjs
+ok 5s tests/sold_receipt_25dec.cjs
+ok 14s tests/stocks_queue_25dec.cjs
+ok 6s tests/test174_ui.cjs
+ok 4s tests/thin_call_25dec.cjs
+ok 7s tests/trade_view_25dec.cjs
+ok 7s tests/ui188_glance.cjs
+FAIL 13s tests/js/forecast_headline_test.js
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.22.1
+ok 19s tests/js/lab_payload_contract_test.js
+FAIL 7s tests/js/voice_card_test.js
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.22.1
+ok 30 bad 3

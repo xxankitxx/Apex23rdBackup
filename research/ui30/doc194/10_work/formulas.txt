@@ -1,0 +1,40 @@
+moment/trade                                 now     fixed    family      five      noed  answered/took a side
+fill  12-23 25450CE noise_brk -10587       +37 G     +21 G     +37 G     grey      +37 G 5 4    {'evide': 0.28, 'siden': 0, 'condi': 0.8, 'forec': -0.21, 'sidew': 1}
+fill  12-23 25400CE apex_edge +18860        +6 a      +4 a     +15 a     grey       +6 a 5 4    {'evide': -0.13, 'siden': 0, 'condi': -0.6, 'forec': 0.05, 'sidew': 1}
+fill  12-23 25450PE spot_orb45 -10194        +5 a      +3 a     -10 a      +5 a      +5 a 5 5    {'evide': 0.25, 'siden': 0.75, 'condi': 0.6, 'forec': -0.34, 'sidew': -1}
+fill  12-23 25500CE spot_orb45  +7004       +19 a      +9 a      +0 a     grey      +19 a 4 4    {'evide': 0.23, 'siden': 0.75, 'condi': 0.8, 'sidew': -1}
+fill  12-24 25500PE apex_edge +20810       -23 R     -18 a     -21 R     grey      -26 R 7 4    {'evide': -0.18, 'siden': 0, 'condi': -0.8, 'forec': 0.4, 'desks': 0, 'lab': 0, 'sidew': -1}
+fill  12-24 25450PE spot_orb45 +13338       +36 G     +28 G     +33 G     grey      +42 G 7 4    {'evide': 0.21, 'siden': 0.75, 'condi': 0.6, 'forec': -0.02, 'desks': 0, 'lab': 0, 'sidew': 1}
+fill  12-24 25400PE apex_edge -13464       +34 G     +23 G     +34 G     grey      +34 G 6 4    {'evide': 0.02, 'siden': 0.75, 'condi': -0.2, 'forec': -0.02, 'lab': 0.5, 'sidew': 1}
+fill  12-24 25350CE apex_edge  -2054       -28 R     -22 R     -20 R     -28 R     -28 R 7 5    {'evide': -0.08, 'siden': -0.75, 'condi': -0.6, 'forec': -0.03, 'premi': 0.5, 'lab': 0, 'sidew': -1}
+1 min 12-23 25450CE noise_brk -10587       +37 G     +29 G     +40 G     grey      +43 G 7 4    
+1 min 12-23 25400CE apex_edge +18860       +10 a      +8 a     +19 a     grey      +12 a 7 4    
+1 min 12-23 25450PE spot_orb45 -10194       +20 a     +13 a      +8 a     +20 a     +24 G 6 5    
+1 min 12-23 25500CE spot_orb45  +7004       +16 a     +13 a      +6 a     +16 a     +19 a 7 6    
+1 min 12-24 25500PE apex_edge +20810        -8 a      -8 a      -5 a      -8 a     -10 a 8 5    
+1 min 12-24 25450PE spot_orb45 +13338       +43 G     +38 G     +40 G     +43 G     +49 G 8 5    
+1 min 12-24 25400PE apex_edge -13464       +21 G     +19 a     +30 G     +21 G     +24 G 8 6    
+1 min 12-24 25350CE apex_edge  -2054       -16 a     -16 a      -5 a     -16 a     -18 a 9 7    
+5 min 12-23 25450CE noise_brk -10587       +30 G     +23 G     +35 G     grey      +35 G 7 3    
+5 min 12-23 25400CE apex_edge +18860        -3 a      -3 a      +5 a      -3 a      -4 a 7 6    
+5 min 12-23 25450PE spot_orb45 -10194        +9 a      +7 a      -3 a      +9 a     +10 a 7 6    
+5 min 12-23 25500CE spot_orb45  +7004       +14 a     +11 a      +4 a     +14 a     +17 a 7 6    
+5 min 12-24 25500PE apex_edge +20810        -9 a      -9 a      -3 a      -9 a     -10 a 9 6    
+5 min 12-24 25450PE spot_orb45 +13338        +6 a      +6 a      +2 a      +6 a      +7 a 8 6    
+5 min 12-24 25400PE apex_edge -13464       +28 G     +25 G     +33 G     grey      +32 G 8 4    
+5 min 12-24 25350CE apex_edge  -2054        -4 a      -3 a      +1 a     grey       -4 a 8 4    
+last  12-23 25450CE noise_brk -10587        +6 a      +5 a     +14 a      +6 a      +7 a 7 5    
+last  12-23 25400CE apex_edge +18860       +52 G     +34 G     +49 G     +52 G     +62 G 6 5    
+last  12-23 25450PE spot_orb45 -10194       +18 a     +14 a     +21 G     grey      +21 G 7 3    
+last  12-23 25500CE spot_orb45  +7004       +14 a     +11 a      +4 a     +14 a     +17 a 7 6    
+last  12-24 25500PE apex_edge +20810        +6 a      +4 a      +3 a     grey       +7 a 7 4    
+last  12-24 25450PE spot_orb45 +13338       +28 G     +22 G     +32 G     +28 G     +33 G 7 5    
+last  12-24 25400PE apex_edge -13464       +28 G     +25 G     +33 G     grey      +32 G 8 4    
+last  12-24 25350CE apex_edge  -2054        -8 a      -7 a      -8 a      -8 a      -9 a 8 6    
+
+all held seconds: share green/amber/red/grey, sign flips and colour changes per trade-minute
+now {'g': '27%', 'a': '63%', 'r': '10%'} colour changes 221 jumps>=5 127
+fixed {'g': '20%', 'a': '72%', 'r': '8%'} colour changes 179 jumps>=5 73
+family {'g': '31%', 'a': '62%', 'r': '6%'} colour changes 133 jumps>=5 86
+five {'n': '19%', 'g': '19%', 'a': '52%', 'r': '10%'} colour changes 652 jumps>=5 75
+noed {'g': '32%', 'a': '55%', 'r': '13%'} colour changes 214 jumps>=5 191

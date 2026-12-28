@@ -1,0 +1,2 @@
+import {chrome,sleep} from '../../agents/09_work/cdp.mjs';const W='D:/ApexOptions/research/ui30/build/B4_work',c=await chrome(9845,W+'/chrome2');
+for(const [n,q,h] of [['s1','1366:start,signal,index,sold,last,closed',2330],['s2','1366:few,old8,paused,longname,flat,shut',3100]]){await c.size(2000,h>3000?2260:1700);await c.send('Page.navigate',{url:'http://127.0.0.1:8844/sheet.html?'+q});await sleep(1200);await c.shot(W+'/shots/'+n+'.png');}await c.close();process.exit();

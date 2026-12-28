@@ -1,0 +1,20 @@
+mend_score_25dec.cjs rc=0 | PASS 10 cases of the group score, 25 December
+peer171.cjs rc=0 | 128 checks, 0 failures
+exact_contract_25dec.cjs rc=0 | 13 of 13 pass
+call_ages_25dec.cjs rc=0 | 7 of 7 passed
+dashboard_169.cjs rc=0 | 16 dashboard checks passed
+doc194_call_order_25dec.cjs rc=0 | doc194_call_order: 6 cases passed
+doc194_missing_cases_25dec.cjs rc=0 | 10 of 10 pass
+ideas184_model.cjs rc=0 | PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03
+ideas184_pipeline.cjs rc=0 | PASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each
+ideas184_stocks.cjs rc=1 | Node.js v24.22.1
+ideas186_model.cjs rc=0 | ℹ duration_ms 1789.1708
+live187_panel.cjs rc=0 | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, 
+acceptance171.cjs rc=0 | 12/12 acceptance cases
+challenge171.cjs rc=0 | { passed: 20, failed: 0 }
+ipc171.cjs rc=0 | { passed: 18, failed: 0 }
+observer187.cjs rc=0 | { passed: 10, failed: 0 }
+observer_24dec.cjs rc=0 | { passed: 9, failed: 0 }
+live_view_25dec.cjs rc=0 | 21 of 21 passed
+mend_25dec.cjs rc=0 | PASS 23 cases of the evening of 25 December
+DONE

@@ -1,0 +1,33 @@
+.....F....                                                               [100%]
+================================== FAILURES ===================================
+_____ test_slow_tick_is_logged_at_once_with_the_phase_that_took_the_time ______
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-570/test_slow_tick_is_logged_at_on0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002469BBDD810>
+
+    def test_slow_tick_is_logged_at_once_with_the_phase_that_took_the_time(tmp_path, monkeypatch):
+        rig, live = _live("prof")
+        lines = []
+        monkeypatch.setattr(engine_main, "log", lines.append)
+        try:
+            for _ in range(3):
+                rig.now += 0.1; rig.write(25210.0)
+                t0 = time.perf_counter()
+                assert live.tick()
+                live._loop_stat((time.perf_counter() - t0) * 1000.0)
+>           assert not [x for x in lines if "SLOW TICK" in x]
+E           AssertionError: assert not ['SLOW TICK 1794 ms · step parts (ms): books 1594, post-books 73, ctx 28, one-hz 15 · inside (ms): conductor 1123, book:ch_break 138, ideas 73, book:c20_8x 39, warm save 30 · save lag 0']
+
+tests\test_ops_10nov.py:129: AssertionError
+---------------------------- Captured stdout call -----------------------------
+2026-12-25 19:20:06 ENGINE registry v1: 8 instruments, weekly 2026-10-27, next 
+2026-12-25 19:20:20 mkt=10:00:00 ENGINE CONDUCTOR pool as of 2026-10-21: 0 pair(s)
+2026-12-25 19:20:20 mkt=10:00:00 ENGINE CONDUCTOR HAS NO POOL: no entry is active today. The live account will not trade
+2026-12-25 19:20:20 mkt=10:00:00 ENGINE FORECAST artefact for 2026-10-21: chronological: no artefact fitted before 2026-10-21 (the first is trained through 2026-10-26) · NOT usable: chronological: no artefact fitted before 2026-10-21 (the first is trained through 2026-10-26)
+2026-12-25 19:20:21 mkt=10:00:00 ENGINE mem_brk: no trade possible today: no nightly fall-levels file
+2026-12-25 19:20:33 mkt=10:00:22 ENGINE registry v1: 8 instruments, weekly 2026-10-27, next 
+2026-12-25 19:20:35 mkt=10:00:22 ENGINE CONDUCTOR pool as of 2026-10-21: 0 pair(s)
+2026-12-25 19:20:35 mkt=10:00:22 ENGINE CONDUCTOR HAS NO POOL: no entry is active today. The live account will not trade
+2026-12-25 19:20:35 mkt=10:00:22 ENGINE FORECAST artefact for 2026-10-21: chronological: no artefact fitted before 2026-10-21 (the first is trained through 2026-10-26) · NOT usable: chronological: no artefact fitted before 2026-10-21 (the first is trained through 2026-10-26)
+=========================== short test summary info ===========================
+FAILED tests/test_ops_10nov.py::test_slow_tick_is_logged_at_once_with_the_phase_that_took_the_time

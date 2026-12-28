@@ -1,0 +1,26 @@
+{
+  "installed": {
+    "rounds": 4,
+    "publications": 2400,
+    "rows": 1200,
+    "meanMeasuredMs": 1.5085,
+    "medianMs": 1.6018,
+    "p95Ms": 2.9492,
+    "p99Ms": 4.2583,
+    "maxMs": 10.0004,
+    "bytesPerRow": 4073.366666666667,
+    "lastSnapshot": 85851
+  },
+  "baseline": {
+    "rounds": 4,
+    "publications": 2400,
+    "rows": 1200,
+    "meanMeasuredMs": 1.5158,
+    "medianMs": 1.4968,
+    "p95Ms": 3.1822,
+    "p99Ms": 5.2679,
+    "maxMs": 10.7112,
+    "bytesPerRow": 3336.733333333333,
+    "lastSnapshot": 81991
+  }
+}

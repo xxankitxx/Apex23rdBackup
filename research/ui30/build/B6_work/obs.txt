@@ -1,0 +1,8 @@
+ready after 122.3 s  fault None observer True
+packet 159013
+{'version': 1, 'build': '171.1', 'day': '2026-12-25', 'at': 1798174025.074, 'tx': '["live","2026-12-25","2026-12-29",25350,0,0,"NIFTY|OPT|2026-12-29|25350|CE",1798173871.41837,1798173870.92237,"apex_edge",910,1798173066.31,107240,"LIVE",false,111.85,107240.16,null,false,false,false]', 'journal': 'dict3', 'analysis': 'dict36', 'evidenceSchema': 185, 'gatewayBuild': None, 'held': 'dict31', 'candidates': 'list0', 'health': 'dict17', 'worker': '1798182352371285100'}
+2026-12-25 12:35:53.510 observer started · process 10960 · node v24.22.1 · no usable snapshot on disk
+2026-12-25 10:01:30.500 observer session 2026-12-25 · clean start
+2026-12-25 10:01:30.500 observer slow publication 1092 ms · parse 16, files 57, calc 657, sample 111, row 57, snapshot 193 · sequence 2 · 56 KB · heap 10 MB of 60 MB
+
+exit 0

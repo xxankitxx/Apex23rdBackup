@@ -1,0 +1,9 @@
+PASS the quick rounding is the number toFixed gives, in every file that has it
+PASS the snapshot encoder writes exactly the bytes of JSON.stringify, again and again
+PASS a reading the observer throws away leaves the next trade the same record and the same words
+PASS the call kept with a fill has its version and every reading, side files included
+PASS missing, half-written, old, or about another fill: the reading is missing, never zero
+PASS while flat the files about a trade are never opened (docs/194: the two about the market are, for the record); held, only when a trade opens or a file changed
+PASS the call record keeps versions apart; a record without one is version 1
+PASS after a restart both the old and the larger call come back whole, and a full day stays inside the limits
+{ passed: 8, failed: 0 }

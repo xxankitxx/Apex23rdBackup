@@ -1,0 +1,6 @@
+2026-12-25 12:01:58.295 observer started · process 13852 · node v24.22.1 · no usable snapshot on disk
+2026-12-24 10:08:00.276 observer session 2026-12-24 · clean start
+2026-12-24 10:08:06.888 observer stage record · TypeError: Cannot read properties of undefined (reading 'undefined') · at vector (session_evidence.cjs:590:103)
+2026-12-24 10:08:13.764 observer stage record · TypeError: E(...).turned is not a function · at Object.row (session_evidence.cjs:691:49)
+2026-12-24 10:08:15.432 observer slow publication 2546 ms · parse 16, files 28, calc 1108, sample 999, row 159, snapshot 234 · sequence 2 · 80 KB · heap 8 MB of 59 MB
+2026-12-24 10:14:00.895 observer stage record · TypeError: Cannot read properties of undefined (reading 'undefined') · at vector (session_evidence.cjs:590:103)

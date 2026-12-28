@@ -1,0 +1,27 @@
+old pubs 641 rows 321 bytes 1634326 avg { flat: [ 85, 3121 ], held: [ 236, 5801 ] } ms p50/p95/p99/max 139.9 440.8 700.1 3032.8 snapshot aa981b39
+2026-12-24 11:11:20.160 observer work over 139 s: 641 publications, 321 rows · processor ms a second: parse 52.0, files 58.1, calc 278.7, sample 82.8, row 11.6, snapshot 143.6, all 626.9 · whole process 1169 ms · slowest publication 1185 ms · heap 26 MB of 169 MB
+new pubs 641 rows 321 bytes 1667881 avg { flat: [ 85, 3214 ], held: [ 236, 5910 ] } ms p50/p95/p99/max 75.4 206.1 280.4 1809.0 snapshot ed34c5e2
+2026-12-24 11:11:20.160 observer work over 73 s: 641 publications, 321 rows · processor ms a second: parse 48.8, files 54.4, calc 280.7, sample 89.6, row 14.9, snapshot 149.4, all 638.2 · whole process 1793 ms · slowest publication 808 ms · heap 30 MB of 171 MB
+old pubs 641 rows 321 bytes 1636088 avg { flat: [ 85, 3130 ], held: [ 236, 5805 ] } ms p50/p95/p99/max 51.5 116.1 140.4 825.5 snapshot ed34c5e2
+2026-12-24 11:11:20.160 observer work over 49 s: 641 publications, 321 rows · processor ms a second: parse 54.5, files 55.5, calc 253.2, sample 89.4, row 14.4, snapshot 150.5, all 617.7 · whole process 1997 ms · slowest publication 366 ms · heap 27 MB of 155 MB
+new pubs 641 rows 321 bytes 1667881 avg { flat: [ 85, 3214 ], held: [ 236, 5910 ] } ms p50/p95/p99/max 44.1 105.4 129.1 723.7 snapshot ed34c5e2
+2026-12-24 11:11:20.160 observer work over 43 s: 641 publications, 321 rows · processor ms a second: parse 51.7, files 56.7, calc 257.0, sample 90.7, row 16.3, snapshot 152.3, all 625.0 · whole process 2170 ms · slowest publication 308 ms · heap 29 MB of 170 MB
+timed pubs 641 rows 321 bytes 1667881 avg { flat: [ 85, 3214 ], held: [ 236, 5910 ] } ms p50/p95/p99/max 44.6 138.2 203.6 600.0 snapshot ed34c5e2
+2026-12-24 11:11:20.160 observer work over 46 s: 641 publications, 321 rows · processor ms a second: parse 48.9, files 57.5, calc 270.0, sample 95.4, row 16.4, snapshot 153.6, all 642.1 · whole process 2032 ms · slowest publication 259 ms · heap 30 MB of 173 MB
+2026-12-24 11:11:20.160 observer failure-free TT work over n 641 p50 0.156 p95 0.464 p99 0.893 max 11.876 sum 144
+2026-12-24 11:11:20.160 observer failure-free TR work over n 321 p50 0.295 p95 0.709 p99 1.323 max 15.575 sum 134
+2026-12-24 11:11:20.160 observer failure-free TA work over n 641 p50 21.730 p95 61.825 p99 100.442 max 157.163 sum 17475
+old pubs 641 rows 321 bytes 810565 avg {
+  'flat paused': [ 51, 937 ],
+  flat: [ 34, 2470 ],
+  'held paused': [ 142, 1299 ],
+  held: [ 94, 5258 ]
+} ms p50/p95/p99/max 53.7 230.9 350.2 1262.8 snapshot 29923357
+2026-12-24 11:11:20.160 observer work over 72 s: 641 publications, 321 rows · processor ms a second: parse 69.1, files 73.4, calc 159.3, sample 40.3, row 9.3, snapshot 169.7, all 521.6 · whole process 665 ms · slowest publication 1246 ms · heap 12 MB of 127 MB
+new pubs 641 rows 321 bytes 889989 avg {
+  'flat paused': [ 51, 1114 ],
+  flat: [ 34, 2697 ],
+  'held paused': [ 142, 1523 ],
+  held: [ 94, 5587 ]
+} ms p50/p95/p99/max 59.0 272.1 551.5 1176.1 snapshot 29923357
+2026-12-24 11:11:20.160 observer work over 79 s: 641 publications, 321 rows · processor ms a second: parse 68.7, files 76.6, calc 186.0, sample 45.0, row 14.4, snapshot 152.1, all 543.1 · whole process 859 ms · slowest publication 1009 ms · heap 14 MB of 130 MB

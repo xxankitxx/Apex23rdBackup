@@ -1,0 +1,6 @@
+// the first 25 seconds of every purchase: the total and the word at the purchase, when 6+ have answered, and each change of the word
+import fs from 'node:fs'; const names = process.argv.slice(2), hm = t => new Date(t + 19800000).toISOString().slice(11, 21);
+for (const n of names) { const R = fs.readFileSync(`logs/${n}.jsonl`, 'utf8').trim().split('\n').map(x => { try { return JSON.parse(x); } catch { return null; } }).filter(Boolean).flatMap(x => x.L.fr); const cur = {}; let at = null, leg = '', was = '', out = null, last = null;
+  const flush = () => { if (out) console.log(n.padEnd(9), out.head, '|', out.steps.join(' , ')); out = null; };
+  const settle = w => { let s = ''; try { s = JSON.parse(cur.data).status; } catch { return; } const fresh = s === 'held' && /^Held [0-1]s/.test(cur.time || ''); if (fresh && (!at || w - at > 60000 || leg !== cur.leg)) { flush(); at = w; leg = cur.leg; was = ''; out = {head: `${leg} bought ${hm(w)}`, steps: []}; } if (out && w - at > 25000) flush(); if (out && s === 'held') { const k = `${cur.word || cur.alt}/${(cur.count || '').slice(0, 1)}`; if (k !== was) { out.steps.push(`+${((w - at) / 1000).toFixed(1)}s ${cur.total} ${k}`); was = k; } } };
+  for (const [p, w, k, v] of R) { if (last != null && w > last) settle(last); cur[k] = v; last = w; } flush(); }

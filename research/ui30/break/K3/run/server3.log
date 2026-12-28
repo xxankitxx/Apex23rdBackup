@@ -1,0 +1,7 @@
+11:32:22 http://127.0.0.1:8863/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\break\K3\fix\static
+11:32:23 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+11:41:38 scenario held_lose: Pullback call held, losing · ce from 11:06:25 at 1x · -2735 s of history first, -456 s to wait
+(node:14568) TimeoutNegativeWarning: -455813.3333333333 is a negative number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+11:45:45 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · 205 s of history first, 34 s to wait

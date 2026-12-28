@@ -1,0 +1,6 @@
+.........................                                                [100%]
+============================= slowest 3 durations =============================
+139.71s call     tests/test_truefill_engine_23dec.py::test_account_takes_a_source_trigger_at_its_own_price_and_pays_charges
+14.64s teardown tests/test_truefill_engine_23dec.py::test_account_takes_a_source_trigger_at_its_own_price_and_pays_charges
+12.00s setup    tests/test_truefill_23dec.py::test_switch_is_dated
+25 passed in 189.74s (0:03:09)

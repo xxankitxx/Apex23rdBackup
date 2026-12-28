@@ -1,0 +1,13 @@
+ok 1 · a trade 1 to 4 s late erases nothing, also as the first one after a reconnect
+ok 1 · an older trade sent again for nine seconds is no gap: the next trades settle the visit
+ok 1 · a clock up to five seconds slow is no gap; farther ahead, or five seconds late, a price is not used and the visit stays undecided
+ok 1 · one publication without a quote age is no gap; over five seconds between two quotes is one
+ok 1 · a real gap with price on the other side is no failure; the table says "passed unseen"
+ok 1 · a visit open before a real gap is never settled after it
+ok 1 · another day, weekly expiry, mode or futures month inherits nothing; a replay begun again starts a new chart
+ok 1 · model: a fault flag or a clock set back by a second keeps the tests, another weekly expiry does not
+ok 1 · option chart: late trades keep the tests; a strike that comes back below its level after a pause has not failed
+ok 1 · over forty charts the futures chart is never thrown out
+ok 1 · switch off: everything counts as before
+ok 2 · no trade for a minute while quotes go on: the reading stands and says so; silence ends it
+ok 3 · a reload keeps the finished tests and leaves the open visit undecided; the next morning, another expiry and an hour later find nothing

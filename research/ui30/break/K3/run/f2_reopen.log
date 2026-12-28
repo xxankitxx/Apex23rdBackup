@@ -1,0 +1,16 @@
+before closing 10:14:16 +28 HOLD 6 of 9 answered | +₹4,682 +4 %
+kept by the browser apex.liveCard.v1 1030, apex.liveCall.v4 141, apex.scoreTrail.v2 1187
+
+opened 42 s after the sale 
+  Break of the first 45 minutes' range | ■ SOLD | 25450 PUT | 12 lots · expires 29 Dec | Bought 10:00 · sold 10:26 
+  total +28 LAST SEEN 10:14 | 6 of 9 answered |  | ● No change since 10:14 (was +28) | high +33 · low +28 
+  axis bought 10:00 to last 10:14 
+  money +₹13,338 +11.4 % best +₹28,119 ▼ ₹14,781 | SOLD +₹13,338 · 25450 PUT · profit lock · 27 min · best-price estimate
+  debug [{"src":"spot_orb45","strike":25450,"side":"PE","expiry":"2026-12-29","fill":1798086613.5764892,"lots":12,"bestRs":8386.729999999996},{"bestRs":28119.3,"backRs":14781,"text":"SOLD +₹13,338 · 25450 PUT · profit lock · 27 min · best-price estimate","src":"spot_orb45","name":"Break of the first 45 minutes' range","strike":25450,"side":"PE","rs":13338.3,"pct":11.407861651357315,"words":"25450 PUT · profit lock · 27 min · best-price estimate","at":"10:26:48","in":"10:00:13","detail":"12 lots · in 10:00:13 at 149.90 · out 10:26:48 at 167.45 · Profit lock · 10.1 % off the best 186.40 · charges ₹351 · buy top quote · sell top quote · rule price +₹13,299 before charges"},"flat"]
+
+opened 50 minutes after the sale 
+  Break of the first 45 minutes' range | ■ SOLD | 25450 PUT | 12 lots · expires 29 Dec | Bought 10:00 · sold 10:26 
+  total +28 LAST SEEN 10:14 | 6 of 9 answered |  | ● No change since 10:14 (was +28) | high +33 · low +28 
+  axis bought 10:00 to last 10:14 
+  money +₹13,338 +11.4 % best +₹28,119 ▼ ₹14,781 | SOLD +₹13,338 · 25450 PUT · profit lock · 27 min · best-price estimate
+  debug [{"src":"spot_orb45","strike":25450,"side":"PE","expiry":"2026-12-29","fill":1798086613.5764892,"lots":12,"bestRs":8386.729999999996},{"bestRs":28119.3,"backRs":14781,"text":"SOLD +₹13,338 · 25450 PUT · profit lock · 27 min · best-price estimate","src":"spot_orb45","name":"Break of the first 45 minutes' range","strike":25450,"side":"PE","rs":13338.3,"pct":11.407861651357315,"words":"25450 PUT · profit lock · 27 min · best-price estimate","at":"10:26:48","in":"10:00:13","detail":"12 lots · in 10:00:13 at 149.90 · out 10:26:48 at 167.45 · Profit lock · 10.1 % off the best 186.40 · charges ₹351 · buy top quote · sell top quote · rule price +₹13,299 before charges"},"flat"]

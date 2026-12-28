@@ -1,0 +1,27 @@
+DAYS December
+1. the page (Forecast Lab what-if), move on the forward, looks with a move of about 20 or 40: mean size [average]
+   as it is                         all 2.187 [-0.026]  expiry 2.743  other 2.032
+   without the drift                all 1.705 [-0.375]  expiry 1.287  other 1.822
+   without the learned response     all 1.997 [-0.068]  expiry 2.780  other 1.779
+   without both                     all 1.535 [-0.417]  expiry 1.330  other 1.592
+   without both, trading clock      all 1.474 [+0.100]  expiry 1.330  other 1.515
+   learned response per +20 points, volatility points: 10,50,90 of the looks [-0.12 -0.04  0.2 ] | drift per 10 min [-0.31 -0.05  0.1 ]
+2. forward points for one index point (least squares through zero), whole days drawn again
+    5 min: other days 1.049 (1.030 to 1.070)   expiry 1.066 (1.003 to 1.107)   | index for one forward point, all days 0.895 (0.874 to 0.914)
+   10 min: other days 1.066 (1.045 to 1.091)   expiry 1.066 (1.022 to 1.096)   | index for one forward point, all days 0.896 (0.878 to 0.915)
+   15 min: other days 1.076 (1.046 to 1.110)   expiry 1.076 (1.042 to 1.102)   | index for one forward point, all days 0.893 (0.872 to 0.916)
+   20 min: other days 1.076 (1.045 to 1.111)   expiry 1.083 (1.052 to 1.105)   | index for one forward point, all days 0.894 (0.872 to 0.916)
+3. does the volatility of the bought strike fall when Nifty rises? volatility points for +20 forward points
+   other days call  all -0.036 (-0.067 to -0.006)  when rising -0.042 (-0.082 to -0.010)  when falling -0.030 (-0.059 to +0.004)  vega 12.0 Rs a point
+   other days put   all -0.062 (-0.095 to -0.033)  when rising -0.066 (-0.108 to -0.033)  when falling -0.058 (-0.090 to -0.026)  vega 12.0 Rs a point
+   expiry call      all +0.458 (+0.309 to +0.558)  when rising +0.775 (+0.536 to +1.013)  when falling +0.123 (-0.048 to +0.224)  vega 1.7 Rs a point
+   expiry put       all -0.300 (-0.618 to -0.078)  when rising -0.003 (-0.423 to +0.232)  when falling -0.620 (-0.929 to -0.382)  vega 1.7 Rs a point
+4. average error of plain Black-76 with a trading clock (K0), forward yardstick, rupees a unit, by direction (day range)
+   other call +20 -0.51 (-0.79 to -0.25) | -20 +0.64 (+0.24 to +1.02)
+   other put  +20 -0.73 (-1.00 to -0.50) | -20 +0.92 (+0.52 to +1.27)
+   expiry call +20 +0.12 (-0.16 to +0.50) | -20 -0.87 (-1.20 to -0.64)
+   expiry put  +20 -1.00 (-1.49 to -0.34) | -20 +0.41 (+0.04 to +0.74)
+   other call +40 -0.67 (-1.35 to -0.09) | -40 +1.52 (+0.87 to +2.13)
+   other put  +40 -1.12 (-1.83 to -0.51) | -40 +1.91 (+1.30 to +2.48)
+   expiry call +40 +0.59 (+0.27 to +1.08) | -40 -0.44 (-1.15 to +0.56)
+   expiry put  +40 -1.24 (-2.05 to -0.18) | -40 +1.33 (+0.54 to +2.17)

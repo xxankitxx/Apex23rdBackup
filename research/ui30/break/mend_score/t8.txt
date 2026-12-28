@@ -1,0 +1,14 @@
+mend_score_25dec.cjs rc=0 | PASS 15 cases of the group score, 25 December
+evidence194_25dec.cjs rc=0 | { passed: 10, failed: 0 }
+observer187.cjs rc=0 | { passed: 10, failed: 0 }
+observer_24dec.cjs rc=0 | { passed: 9, failed: 0 }
+challenge171.cjs rc=0 | { passed: 20, failed: 0 }
+ipc171.cjs rc=0 | { passed: 18, failed: 0 }
+exact_contract_25dec.cjs rc=0 | 13 of 13 pass
+call_ages_25dec.cjs rc=0 | 7 of 7 passed
+early_reply_25dec.cjs rc=0 | 8 of 8 passed
+doc194_missing_cases_25dec.cjs rc=0 | 10 of 10 pass
+acceptance171.cjs rc=0 | 12/12 acceptance cases
+screen171.cjs rc=0 | PASS observer response, clock, counters, recovery and asynchronous ordering
+lab_day_25dec.cjs rc=1 |  ENOENT: no such file or directory, open 'D:\ApexOptions\research\ui30\break\mend_score\tree\apex\forecast_lab
+DONE

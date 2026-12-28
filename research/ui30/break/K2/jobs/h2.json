@@ -1,0 +1,1 @@
+[{"name":"h_blocked_sale","scenario":"sale","open":30,"until":62,"before":"for(const n of ['localStorage','sessionStorage'])Object.defineProperty(window,n,{get(){throw new DOMException('denied','SecurityError')}});","texts":[30.2,31,33,35],"pics":[]}]

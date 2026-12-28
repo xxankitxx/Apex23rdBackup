@@ -1,0 +1,13 @@
+the quoted line: [{'t': 1798083901.698316, 'key': 'NIFTY|OPT|2026-12-29|25350|PE', 'dir': 'UP', 'level': 76.1, 'label': 'OR high', 'px': 81.0, 'kind': 'resistance', 'time': '09:15:01', 'strike': 25350.0, 'rr': 'PE'}]
+its price is 24 Dec's first print of that contract? records before it on the contract: 0
+swing: seconds from printed to known, lowest / middle / highest 121 145 1167 of 559
+opening range alone: []
+first role differs from the role when it broke: 6 of 644 [((('prior low',), 'support', 'resistance'), 4), ((('prior high',), 'resistance', 'support'), 2)]
+names on one price: Counter({1: 590, 2: 53, 3: 1}) [('swing low + day low', 24), ('swing high + day high', 18), ('OR high + day high', 5), ('OR low + day low', 3), ('day low + OR low', 1), ('day high + OR high', 1), ('swing low + day low + prior low', 1), ('day low + swing low', 1)]
+bytes a record: shipped 198, corrected 342, after-row 164
+day files today: 24 Dec 341 KB, 40 days 12.8 MB
+whole engine, 24 Dec, by the same proportion: 341 KB -> 602 KB + 251 KB for what became of them
+example break: {"t": 1798085545.7, "key": "NIFTY|OPT|2026-12-29|25450|CE", "dir": "DOWN", "level": 119.85, "label": "day low", "px": 118.55, "kind": "support", "ev": "break", "id": "2026-12-29|25450|CE|119.85|DOWN", "names": ["day low", "OR low"], "was": "support", "made": 1798083983, "known": 1798083983, "time": "09:42:25", "strike": 25450.0, "rr": "CE"}
+example after: {"t": 1798083932.7, "id": "2026-12-29|25450|PE|102.00|DOWN", "after": "came back", "s": 2, "px": 104.3, "far_pct": 2.3, "role": "support", "time": "09:15:32"}
+example growth: {"t": 1798083901.7, "key": "NIFTY|OPT|2026-12-29|25350|PE", "dir": "UP", "level": 76.1, "label": "range so far high", "px": 81.0, "kind": "resistance", "ev": "range grows", "id": "2026-12-29|25350|PE|76.10|UP|grows", "names": ["range so far high"], "was": "resistance", "made": 1798083900, "known": 1798083900, "time": "09:15:01", "strike": 25350.0, "rr": "PE"}
+what became of them: Counter({'came back': 511, 'stayed beyond': 130}) still open at the end 3

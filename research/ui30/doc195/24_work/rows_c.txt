@@ -1,0 +1,203 @@
+## 7 The buyer's three questions
+249¦J¦22¦The buyer asks: is the level reached in time, what happens at the touch, does it still pay at today's price¦-¦-
+249¦P¦22¦Put these three in one scene¦K16¦B22
+249¦I¦22¦No single unexplained confidence number for all three¦-¦-
+## 7.A Map of levels
+253¦P¦12, 11¦Separate charts for futures, held option, opposite option, the eight comparison options, and the held one when Nifty moves on¦-¦partly: futures and eight options are separate (insight-levels.js); ready: 12_work/fix/a_held_pair.patch and 11_work/11_zones_added.patch
+253¦P¦12, 22¦The index is only a reference; never add prices of different units¦-¦yes: the card says "Futures levels" (live-card.js 177)
+253¦P¦11¦For each level keep contract, expiry, both times, both roles, family, centre, width, last quote, visits, quality¦-¦B11a (not in it: the last bid and ask)
+255¦P¦12¦Sources: session and two earlier AVWAPs, swings, day and earlier ranges, opening range, volume, steady orders¦-¦partly: on the futures chart only; options use round numbers and their own turning points (12)
+255¦J¦22¦An open interest strike is a possible hedge or supply, not a wall¦-¦partly: a fold is still called "Option money and walls" (index.html 282, 289); ready: 22 draws it hollow until tested
+255¦J¦11, 12¦One observation shown in several panels is one piece of evidence¦-¦-
+260¦P¦11, 12¦Width: at least two ticks and the present valid spread¦K15¦no: 11 advises against it, it would change points
+261¦P¦11, 12¦Width: also the usual five-second move¦K15¦no: 11 advises against it, it would change points
+262¦P¦none¦Width: also a floor from comparable past moves¦K15¦no: 11 advises against it, it would change points
+263¦P¦14, 18¦Place = side x (middle price - level) / width¦-¦no: used in the studies 14 to 18 only
+266¦N¦12, 14¦The option study used only the first three terms, with Rs 0.10 as the first¦-¦-
+266¦P¦none¦The comparable floor needs contract, distance from the money, days left and time of day¦-¦no: nothing built or measured
+266¦P¦11¦Let the live estimate move, but freeze centre and width of a visit when judging it¦-¦yes: 11 saw no zone move after its birth on two days (insight-levels.js)
+266¦J¦11¦Otherwise a moving wall can make up a success¦-¦-
+266¦P¦11¦Store an earlier AVWAP apart from its present place¦-¦partly: only if it was tested; more in 11_work/11_zones_added.patch
+268¦P¦11¦Group by overlap, with a steady weighted middle as the centre¦K15¦B11b
+268¦P¦11¦Limit what one family of sources can add¦K15¦B11b
+268¦J¦11, 16¦Several names on one price explain more, they do not add confidence¦-¦-
+268¦P¦11¦Use a fresh swing only when its confirming bars are complete¦-¦yes: insight-levels.js does so already (11)
+268¦P¦11¦A zone stays a candidate until it was defended¦-¦yes: without a hold it gives no points (11)
+268¦J¦17¦A candidate may still have a forecast of being reached¦-¦B17
+## 7.B Order of events
+272¦P¦11¦A small state record for each zone: untouched, rejected, passed, accepted beyond, reclaimed, open¦-¦B11a
+272¦P¦11, 07¦A break may end in a failed retest from the other side¦-¦partly ready: 07_work/1_levels.patch (option levels), 11_work/11_zones_added.patch (page)
+272¦P¦11¦Keep the time and the exact quote with each change¦-¦B11a (time and price; not bid and ask)
+272¦P¦10, 11¦A gap in the data is a state of its own; silence is no broken support¦-¦B10
+274¦P¦23¦Estimate competing chances of hold, break and wait for each step in time¦-¦no: 18 and 23 advise against it
+277¦N¦23¦Three chances from one softmax for each step¦-¦-
+278¦N¦23¦The still-open share starts at 1¦-¦-
+279¦N¦23¦Chance of a hold first = sum of open share x hold chance¦-¦-
+280¦N¦23¦Chance of a break first = sum of open share x break chance¦-¦-
+281¦N¦23¦Open share = the one before x wait chance¦-¦-
+284¦N¦23¦Held, broken and open add up to one¦-¦-
+284¦P¦17¦A separate model for reaching the level while outside the zone¦-¦B17
+284¦J¦23¦The fitted models of section 6 are yardsticks, not these live chances¦-¦-
+284¦P¦23, 14¦First set up a plain geometrical reference¦-¦no: for studies only; 14, 15 and 16 show that ordinary prices are the better yardstick
+287¦N¦14, 23¦Reference: 0.5 + place / (4 + spread share), between 0 and 1¦-¦-
+290¦N¦23¦It follows from a straight-line chance between two edges¦-¦-
+290¦J¦14, 23¦It is a yardstick only: jumps, ticks, drift, spread and deadlines differ in real options¦-¦-
+290¦J¦18, 23¦A price already near the good edge is not a sign of strong buyers¦-¦-
+290¦P¦14, 16, 18¦Show only the defence beyond this reference, with its uncertainty and number of cases¦-¦no: 14, 15, 16 and 18 found none to show
+290¦P¦18, 22¦If there is no such skill, the screen should say so¦-¦no; ready: 22 writes "holds? unknown"
+296¦P¦17, 18¦Approach: distance, speed, acceleration, path, range, last jump, age of the quote, for reaching the level¦none direct: 187 l.118, a model with 30 readings found no entry rule (another question)¦no: 17 needs only distance and Nifty's usual minute
+297¦P¦16, 18, 23¦Defence: repeated tests, weaker pushes, speed of rejection, time beyond, recovery, for holding¦K21¦no: 16 and 18 found no use
+298¦P¦18, 23¦Orders: spread, depth for the whole order, flow, refilling after trades, vanishing without trades¦K21b¦no: the row "order flow" exists, nothing ties it to a level
+299¦P¦23¦Index: stock breadth, leaders, sister index, session quality, to explain strong or weak follow-through¦K21c¦no: the stock row exists, nothing ties it to a level
+300¦P¦23, 21¦Options: open interest at the strike, opposite premium, volatility, basis, Greeks, for price and contradictions¦K21b¦no: shown elsewhere on the page, nothing ties it to a level
+301¦P¦17, 18¦Condition: days left, volatility, next obstacle, gaps, number of cases, for doubt and range, never as a time wall¦-¦no: nothing built
+303¦P¦16¦Fading with time and price barriers are worth testing¦-¦yes, as a study: 16 tested both over four years, they do not show
+303¦N¦16, 23¦Chung and Bellotti study earlier reactions and fading¦-¦-
+303¦N¦23¦Cont, Kukanov and Stoikov tie price moves to order flow and depth¦-¦-
+303¦J¦23, 16¦Neither proves a Nifty setting or outweighs the failed December test of holding¦-¦-
+## 7.C From futures to the option's money
+307¦P¦21¦For each path to a level, give a range of option prices, then the bid and money for the whole quantity¦K18¦no: 21 is working on a band; the row "IF NIFTY" is an empty box (index.html 236)
+310¦N¦21¦Change of the premium = delta, gamma, vega and time terms¦-¦-
+311¦N¦21, 05¦Money if sold = quantity x expected average bid, less charges, less what was paid¦-¦-
+314¦P¦21¦The Greeks must use the same underlying, units and clock as the model¦-¦no: 21 has the last word
+314¦I¦21¦Never count a futures move and an index move twice¦-¦-
+314¦P¦21¦For large moves, expiry and a changed smile, price again instead of stretching one delta¦-¦no: 21 has the last word
+314¦P¦21¦Test fixed-strike and moving-smile assumptions¦-¦no: a study; 21 tried both (K0 to K3), a volatility that moves with Nifty was not better
+314¦P¦21, 22¦Use the bid that was seen, not only a theoretical middle price¦-¦partly: the card's "If sold now" uses the real bids (insight-research.js)
+314¦J¦21¦A call can near a futures level while its own price is held down by volatility and a dear offer¦-¦-
+316¦P¦22¦Show three outcomes that exclude each other: stalls, turns back, breaks and stays¦-¦partly ready: 22 shows now, wall below, wall above; no honest number for "breaks and stays"
+316¦P¦21, 22¦Give the result for the same whole trade after spread, quantity and charges¦-¦partly ready: 22 (rupees at each wall); 21 checks the size of the error
+316¦P¦21, 22¦If the depth is missing, give a limit or say "not priced"¦-¦partly: the sale line says how many units the bids cover; 22 says "value unknown"
+316¦P¦20, 21¦A runner label must name the path to +10, +20 or +30 % and what ends it¦-¦partly: 20 found it saved for 62 of 146 trades since 30 Nov; nothing on the first screen
+316¦J¦17, 22¦Room to a price is not the chance to earn it¦-¦-
+321¦P¦none¦Value of a price limit = chance of a fill x expected result given a fill + chance of no fill x what is left¦K10¦no: cannot be filled in from saved data
+325¦J¦none¦Buying at once, a resting bid and waiting for a return give different results¦-¦-
+325¦P¦none¦Count the queue ahead, missed runners and fills at the wrong time¦K10¦no: the place in the queue cannot be read from saved data
+325¦P¦none¦Work out the lots again for every price under the all-in rule¦-¦no: the account works them out once, at the price of the purchase
+325¦J¦05¦Until then the honest answer is a measured hurdle, not "bid here"¦-¦-
+## 7.D A score that earns its place
+329¦P¦23¦Keep 15 points for levels¦-¦yes: unchanged (BUILD l.8)
+329¦P¦23¦Use them as one single contribution beside the other five ideas¦-¦yes: one row of the six-row score
+329¦P¦23¦Compare two forecasts of the same event at the same time¦K15¦no: 23 advises to drop it
+329¦P¦23¦The event: the whole position reaches a net gain before a set loss or the end¦K15¦no: 23 advises to drop it
+329¦P¦23¦Yardstick from the other five ideas, place of the quote and state of the order; judged on unseen days¦K15¦no: 23 advises to drop it
+332¦P¦23¦Balance = chance up first less chance down first¦K15¦no: 23 advises to drop it
+333¦P¦23¦Gain = balance with levels less balance without¦K15¦no: 23 advises to drop it
+334¦P¦23¦Points = 15 x quality x half the gain, within -1 and +1¦K15¦no: 23 advises to drop it
+337¦N¦23¦Dividing by two keeps the points within plus and minus 15¦-¦-
+337¦J¦23¦This is a way to report, not a claim that 15 is best¦-¦-
+337¦P¦23¦Fit the score to the direction of the held option¦K15¦no: 23 advises to drop it
+337¦J¦12¦A strong resistance in the put may help a call, but it is no second vote¦-¦-
+337¦I¦12, 23¦Never add up chances over eight premiums that move together¦-¦-
+339¦P¦22, 23¦Until proven, show "additional directional edge unverified"¦none: docs/188 l.13 already says that the score is not proven¦no; ready: 22 writes "holds? unknown" (two words instead of five)
+339¦P¦22¦Show reaching, behaviour of the price, room and trigger all the same¦K16¦B22
+339¦P¦22¦Unknown, zero and conflict are three different things¦-¦yes: panel-state.js and the nine tiles tell missing, 0 and against apart (doc194/02)
+339¦J¦22¦Hiding the whole panel would repeat the first failure¦-¦yes: nothing vanishes any more (panel-state.js, BUILD l.13)
+## 7.E Showing change
+343¦P¦11, 23¦Split a change into distance, new forecast from the place, new evidence and changed right to count¦-¦B11a
+343¦P¦11¦Keep the same time span when comparing¦-¦B11a
+346¦N¦23¦Part from nearness = f(place now, old evidence) - f(old place, old evidence)¦-¦-
+347¦N¦23¦Part from evidence = f(place now, evidence now) - f(place now, old evidence)¦-¦-
+350¦N¦23¦In this order the parts add up to the seen change¦-¦-
+350¦P¦11¦Say when an old observation no longer counts¦-¦B11a
+350¦P¦11¦Never compare a replacement level silently with the old one¦-¦B11a
+350¦P¦11¦Each side keeps its own history; losing a resistance must not erase the support's last 30 s¦-¦B11a
+350¦P¦11¦A two-sided difference only when both sides exist at both times¦-¦yes: today's rule already demands it
+350¦P¦11¦If there is no difference, show the side that is left and the reason¦-¦B11a
+350¦P¦11¦Mark every result with contract, expiry, zone number and model version¦-¦B11a
+354¦N¦11, 20, 23¦Text for 8 Dec: paid 117.60, support 114.20 passed after ten seconds, resistance 118.75, about -957 at one minute¦K11¦-
+352¦P¦20, 22¦The text to read at one minute uses only what was known then, not the result¦-¦no: no such text is on the page; 22 draws the present state instead
+354¦P¦22¦Show such a text of about 90 words on the screen¦K16¦no; ready: 22 says the same in 11 words and a drawing
+354¦J¦none¦The book still decides the sale¦none: docs/188 l.13 says the same¦-
+356¦I¦20, 22¦The later break at 65 s and the +91,603 belong in the review only¦-¦-
+## 8 Corrective work
+360¦I¦09, 13¦Step 1: record why the charts start again¦-¦B13
+360¦I¦10¦Step 1: prove that a slightly late price cannot erase finished tests¦-¦B10
+360¦I¦10¦Step 1: prove that a real gap cannot settle an open visit¦-¦B10
+360¦I¦10, 13¦Step 1: prove that another expiry inherits nothing¦-¦B10 (another futures month still inherits today)
+360¦I¦13¦Step 1: record time of the event, arrival, publication, age and coverage¦-¦partly: the recorder writes "input" and "vectors" since 25 Dec (doc194/11); the reset record is ready: 13_work/doc195_13.patch
+360¦I¦10¦Step 1: review the optional repair, also when it is off¦-¦yes: 10 has done it
+360¦I¦10¦Step 1: do not change its default because of this document¦-¦-
+361¦I¦07¦Step 2: tell a growing range from a finished break¦-¦B07
+361¦I¦07, 11¦Step 2: group repeated names; keep first identity, present role and first-known time¦-¦no; ready: 07_work/1_levels.patch, 11_work/11_zones_added.patch
+361¦I¦08, 11¦Step 2: tie each point to a chart and an event¦-¦B11a
+361¦I¦07, 11¦Step 2: three names and one clear explanation for the 0.1 % list, the 1 % break and the zones¦-¦partly ready: 07_work/1_levels.patch (engine text); no builder has the page text
+362¦I¦12, 22¦Step 3: held option, futures, opposite option, next candidate and next tested level side by side¦K16¦partly: next futures level above and below is on the card; ready: 12_work/fix/a_held_pair.patch, 22
+362¦I¦11¦Step 3: keep nearest levels and each side's change when one side is missing¦-¦B11a
+362¦I¦11, 22¦Step 3: first and last test, coverage, fading and place effects¦K16¦B11a (data only)
+362¦I¦22¦Step 3: "no qualified estimate yet" rather than a panel that vanishes¦-¦yes: panel-state.js keeps every panel with a word; ready: 22 "unknown"
+363¦I¦14, 17, 18¦Step 4: work out section 6 again from the original files¦-¦yes, as a study: 14, 17, 18 and 19 got the same numbers
+363¦I¦15, 16¦Step 4: compare with ordinary prices¦-¦yes, as a study: 15 and 16
+363¦I¦14, 17, 18¦Step 4: no shared dates, calibration, within one distance, each side, expiry days¦-¦yes, as a study: 14, 17, 18
+363¦I¦17, 18¦Step 4: missed cases and counterexamples¦-¦yes, as a study: 17, 18
+363¦I¦none¦Step 4: really new days¦-¦no: they begin on 28 Dec; nothing counts them yet
+363¦I¦18¦Step 4: drop the failed forecast of holding at the purchase¦-¦yes: nothing of it was ever built
+363¦I¦18, 23¦Step 4: the forecast at the touch is research; place is the obligatory yardstick¦-¦-
+364¦I¦20, 21¦Step 5: record the hurdle of spread and depth¦K18¦partly: page and record have it without charges; trigger bid and ask are saved from 28 Dec (paper.py)
+364¦I¦21¦Step 5: best estimate of the sale of the whole quantity¦-¦yes on the card ("If sold now, after charges"); not saved with the trade
+364¦I¦20, 21¦Step 5: credible gain after charges¦-¦partly: chances of +10, +20 and +30 % are saved with 84 of 146 trades, before charges; they pick no winners (20)
+364¦I¦20¦Step 5: nearest thing that speaks against the trade¦-¦yes, saved: option resistance with 140 of 146 trades, Nifty swing and gamma level with 112, open interest with 92 (20); as a warning it has no support
+364¦I¦20, 21¦Step 5: path a runner needs¦-¦yes, saved since 30 Nov with 62 of 146 trades (20); nothing on the first screen
+364¦I¦20¦Step 5: visible reasons to change one's mind, named at the purchase¦K18¦partly: signals for and against are saved during the trade; none is named at the purchase (20)
+364¦I¦04¦Step 5: never green apart from green and then lost¦-¦B04
+364¦I¦20¦Step 5: record what was known before the signal, at the fill, after the touch and at the sale¦K18¦partly: most is recorded (20); missing are charges, full sale, touches that turned, a named reason
+365¦I¦11, 13¦Step 6: keep a limited state for each zone and short event notes¦-¦no; ready: 11 (316 cards, 0.9 MB at most) and 13 (flat memory)
+365¦I¦none¦Step 6: fit models offline only¦-¦yes: nothing is fitted on the page or in the engine for levels
+365¦I¦13¦Step 6: no sums, ledger scans, waiting fetches or blocking files on the price path¦-¦yes: 13 found nothing of the recorder on the price path
+365¦I¦13¦Step 6: check backlog, lost prices, publication and step time before putting it in¦-¦partly: measured by doc194/11 and 13; late futures prices that are refused are counted nowhere
+365¦J¦none¦Step 6: this analysis claims no better results¦-¦-
+366¦I¦24, 30¦Step 7: answer claim by claim¦-¦partly: claims.csv (this file); the outcomes are for 30
+366¦I¦30¦Step 7: code, evidence, doubt, correction and how the owner can check each item¦-¦no: 30
+366¦I¦none¦Step 7: no change of orders, size, time rules, champion or shadows is authorised¦-¦-
+366¦I¦none¦Step 7: no replay is needed to look at these findings¦-¦-
+## Handover prompt
+370¦I¦01, 02, 03, 04, 05, 06, 24¦Check every total, charge rule, forecast clock and quoted case against the original data and code¦-¦yes, as a study: 01 to 06, 14 to 20 and 24
+370¦I¦01, 25¦Question the two inferred export days¦-¦yes, as a study: 01 and 25
+370¦I¦02¦Question the different time bases¦-¦yes, as a study: 02
+370¦I¦09¦Find out why the futures watch so rarely passes 30 s¦-¦yes, as a study: 09
+370¦I¦10¦Find out whether the repair handles real gaps and late prices rightly¦-¦yes, as a study: 10 (22 of 56 right without, 33 with, 56 corrected)
+370¦I¦17, 18, 21¦Tell approach, defence and reachable option result apart¦-¦-
+370¦I¦30¦Explain every disagreement with exact places in the code and tests, before any change of trading¦-¦no: 30
+370¦I¦none¦No replays and no live start¦-¦-
+## File map
+376¦N¦none¦195A: levels, names, source and commentary match for every raw close¦-¦-
+377¦N¦02¦195B: every close with price checks, marks, cheaper offers and crossings¦-¦-
+378¦N¦09¦195C and 195D: two-day record of the live levels and its counts¦-¦-
+379¦N¦14, 19¦195E and 195F: tests of option levels and results of recorded breaks¦-¦-
+380¦N¦01, 06¦195G, 195H, 195I: account rows, all 170 books, each of the 46 dates¦-¦-
+381¦N¦17, 18¦195J and 195K: December forecasts and the data at the touch¦-¦-
+382¦N¦03, 06¦195L and 195M: whole-quantity checkpoints and the review page¦-¦no; ready: 06_work/195M_names_and_search.patch, 25_work/t5/195M_wording.patch
+383¦N¦none¦195N and 195O: calculations and file fingerprints¦-¦-
+## 195N Notes and limits
+3¦J¦none¦195N: the calculations only read saved data; no live system or strategy is imported¦-¦-
+3¦I¦none¦195N: they authorise no replay, trade or change¦-¦-
+7¦N¦01, 02¦195N: inputs are data/paper, data/evidence and research/books25dec/px¦-¦-
+7¦N¦01¦195N: the joined rows were checked against the dated files for row, book, key and purchase time¦-¦-
+8¦N¦none¦195N: each calculation stands alone after the common head; its files are new ones only¦-¦-
+8¦I¦none¦195N: a checker should use a separate scratch folder¦-¦-
+8¦N¦none¦195N: Python 3.13, NumPy 2.4.3, one thread¦-¦-
+9¦N¦none¦195N: 195A has the break count; its first-break columns may be empty and are used nowhere¦-¦-
+9¦N¦20¦195N: the crossings in 195B come from the archived bid and ask¦-¦-
+9¦N¦19¦195N: 195F comes from the engine's own break log¦-¦-
+10¦N¦17, 18¦195N: a forecast at the purchase uses the last complete quotes before it and a level frozen then¦-¦-
+10¦J¦14¦195N: it cannot be dated earlier than the level's first-known time¦-¦-
+10¦N¦18¦195N: the model at the touch uses the whole second of the touch and leaves out settled cases¦-¦-
+11¦N¦none¦195N: 195K leaves the forecast columns of its early rows empty on purpose¦-¦-
+11¦N¦17, 18¦195N: no model is judged on a day it was fitted on¦-¦-
+12¦N¦14, 17¦195N: reaching = first entry into or through the band, in whole seconds¦-¦-
+12¦N¦02, 14¦195N: the first usable second is the second one after the fill¦-¦-
+12¦J¦02¦195N: nothing finer than a second is known¦-¦-
+12¦N¦14¦195N: a first look already through the band is a valid break¦-¦-
+12¦J¦09¦195N: in the two-day futures check a missing rich record can itself break the watch¦-¦-
+13¦J¦none¦195N: all results hold only for what was recorded; not seen is not proof of nothing¦-¦-
+13¦N¦01¦195N: the charges apply to purchase and sale¦-¦-
+13¦J¦03, 05¦195N: the quantity check uses the best price only, no full depth and no real fills¦-¦-
+14¦N¦none¦195N: 195G and 195L are paired in their order after a check of day, key and time¦-¦-
+14¦N¦03¦195N: red = result at 60 s below zero; remainder = final result less that mark¦-¦-
+14¦N¦20¦195N: a support cross needs a saved lower level and a time up to the mark¦-¦-
+15¦N¦18, 23¦195N: error of the plain formula = mean square of held less clip(0.5 + distance / (4 + spread))¦-¦-
+15¦N¦17, 18¦195N: ranges from 5,000 draws of whole days, seed 195¦-¦-
+15¦J¦18, 23¦195N: they do not correct for changing markets, neighbouring days, choices made and earlier tries¦-¦-
+16¦N¦06¦195N: the review page was checked against the 334 rows¦-¦-
+16¦N¦06¦195N: its filter passed twelve checks in memory¦-¦-
+16¦J¦none¦195N: no live page or playback was used for this¦-¦-

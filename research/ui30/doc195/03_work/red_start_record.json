@@ -1,0 +1,419 @@
+{
+ "made": "2026-12-25",
+ "books": [
+  "apex_edge",
+  "spot_orb45"
+ ],
+ "first": "2026-10-23",
+ "last": "2026-12-24",
+ "sessions": 43,
+ "rule": "net if sold at the best bid, after both charges, % of the price paid; Opening range before 2 Dec restated with today's 10 % stop",
+ "smallest": "25 different trades on 15 days",
+ "cells": [
+  {
+   "seconds": 30,
+   "below_paid_pct": "0-2",
+   "trades": 43,
+   "lost": 22,
+   "won": 21,
+   "days": 25,
+   "won_pct": 48.8,
+   "range95": [
+    33,
+    62
+   ],
+   "range90": [
+    36,
+    60
+   ],
+   "average_result_pct": 2.8,
+   "average_range95": [
+    -1.8,
+    7.8
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 519,
+    "won": 193
+   }
+  },
+  {
+   "seconds": 30,
+   "below_paid_pct": "2-5",
+   "trades": 32,
+   "lost": 21,
+   "won": 11,
+   "days": 22,
+   "won_pct": 34.4,
+   "range95": [
+    20,
+    50
+   ],
+   "range90": [
+    22,
+    47
+   ],
+   "average_result_pct": -1.68,
+   "average_range95": [
+    -5.2,
+    1.7
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 247,
+    "won": 77
+   }
+  },
+  {
+   "seconds": 30,
+   "below_paid_pct": ">5",
+   "trades": 4,
+   "lost": 4,
+   "won": 0,
+   "days": 4,
+   "won_pct": 0.0,
+   "range95": [
+    0,
+    0
+   ],
+   "range90": [
+    0,
+    0
+   ],
+   "average_result_pct": -10.95,
+   "average_range95": [
+    -11.8,
+    -10.2
+   ],
+   "show": false,
+   "earlier_471_sessions": {
+    "trades": 68,
+    "won": 9
+   }
+  },
+  {
+   "seconds": 30,
+   "below_paid_pct": "red",
+   "trades": 79,
+   "lost": 47,
+   "won": 32,
+   "days": 34,
+   "won_pct": 40.5,
+   "range95": [
+    31,
+    49
+   ],
+   "range90": [
+    32,
+    48
+   ],
+   "average_result_pct": 0.29,
+   "average_range95": [
+    -2.8,
+    3.7
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 834,
+    "won": 279
+   }
+  },
+  {
+   "seconds": 30,
+   "below_paid_pct": "not red",
+   "trades": 55,
+   "lost": 16,
+   "won": 39,
+   "days": 30,
+   "won_pct": 70.9,
+   "range95": [
+    60,
+    83
+   ],
+   "range90": [
+    61,
+    81
+   ],
+   "average_result_pct": 8.09,
+   "average_range95": [
+    4.9,
+    11.4
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 653,
+    "won": 322
+   }
+  },
+  {
+   "seconds": 60,
+   "below_paid_pct": "0-2",
+   "trades": 29,
+   "lost": 13,
+   "won": 16,
+   "days": 21,
+   "won_pct": 55.2,
+   "range95": [
+    39,
+    72
+   ],
+   "range90": [
+    41,
+    70
+   ],
+   "average_result_pct": 6.41,
+   "average_range95": [
+    -0.5,
+    15.6
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 364,
+    "won": 140
+   }
+  },
+  {
+   "seconds": 60,
+   "below_paid_pct": "2-5",
+   "trades": 29,
+   "lost": 16,
+   "won": 13,
+   "days": 19,
+   "won_pct": 44.8,
+   "range95": [
+    26,
+    62
+   ],
+   "range90": [
+    29,
+    59
+   ],
+   "average_result_pct": -0.82,
+   "average_range95": [
+    -5.1,
+    3.1
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 274,
+    "won": 75
+   }
+  },
+  {
+   "seconds": 60,
+   "below_paid_pct": ">5",
+   "trades": 12,
+   "lost": 8,
+   "won": 4,
+   "days": 9,
+   "won_pct": 33.3,
+   "range95": [
+    11,
+    56
+   ],
+   "range90": [
+    17,
+    53
+   ],
+   "average_result_pct": -2.94,
+   "average_range95": [
+    -8.3,
+    1.4
+   ],
+   "show": false,
+   "earlier_471_sessions": {
+    "trades": 93,
+    "won": 18
+   }
+  },
+  {
+   "seconds": 60,
+   "below_paid_pct": "red",
+   "trades": 70,
+   "lost": 37,
+   "won": 33,
+   "days": 32,
+   "won_pct": 47.1,
+   "range95": [
+    38,
+    55
+   ],
+   "range90": [
+    39,
+    54
+   ],
+   "average_result_pct": 1.81,
+   "average_range95": [
+    -1.2,
+    5.5
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 731,
+    "won": 233
+   }
+  },
+  {
+   "seconds": 60,
+   "below_paid_pct": "not red",
+   "trades": 58,
+   "lost": 22,
+   "won": 36,
+   "days": 29,
+   "won_pct": 62.1,
+   "range95": [
+    51,
+    73
+   ],
+   "range90": [
+    53,
+    71
+   ],
+   "average_result_pct": 5.93,
+   "average_range95": [
+    2.7,
+    9.0
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 689,
+    "won": 352
+   }
+  },
+  {
+   "seconds": 120,
+   "below_paid_pct": "0-2",
+   "trades": 17,
+   "lost": 8,
+   "won": 9,
+   "days": 16,
+   "won_pct": 52.9,
+   "range95": [
+    31,
+    75
+   ],
+   "range90": [
+    35,
+    71
+   ],
+   "average_result_pct": 2.57,
+   "average_range95": [
+    -3.0,
+    8.4
+   ],
+   "show": false,
+   "earlier_471_sessions": {
+    "trades": 270,
+    "won": 108
+   }
+  },
+  {
+   "seconds": 120,
+   "below_paid_pct": "2-5",
+   "trades": 28,
+   "lost": 12,
+   "won": 16,
+   "days": 20,
+   "won_pct": 57.1,
+   "range95": [
+    41,
+    74
+   ],
+   "range90": [
+    44,
+    71
+   ],
+   "average_result_pct": 4.62,
+   "average_range95": [
+    -1.3,
+    13.1
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 268,
+    "won": 72
+   }
+  },
+  {
+   "seconds": 120,
+   "below_paid_pct": ">5",
+   "trades": 18,
+   "lost": 12,
+   "won": 6,
+   "days": 14,
+   "won_pct": 33.3,
+   "range95": [
+    14,
+    50
+   ],
+   "range90": [
+    19,
+    47
+   ],
+   "average_result_pct": 0.24,
+   "average_range95": [
+    -5.6,
+    5.6
+   ],
+   "show": false,
+   "earlier_471_sessions": {
+    "trades": 125,
+    "won": 26
+   }
+  },
+  {
+   "seconds": 120,
+   "below_paid_pct": "red",
+   "trades": 63,
+   "lost": 32,
+   "won": 31,
+   "days": 36,
+   "won_pct": 49.2,
+   "range95": [
+    38,
+    59
+   ],
+   "range90": [
+    40,
+    58
+   ],
+   "average_result_pct": 2.82,
+   "average_range95": [
+    -0.5,
+    6.4
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 663,
+    "won": 206
+   }
+  },
+  {
+   "seconds": 120,
+   "below_paid_pct": "not red",
+   "trades": 53,
+   "lost": 20,
+   "won": 33,
+   "days": 25,
+   "won_pct": 62.3,
+   "range95": [
+    50,
+    75
+   ],
+   "range90": [
+    52,
+    73
+   ],
+   "average_result_pct": 5.52,
+   "average_range95": [
+    1.9,
+    9.1
+   ],
+   "show": true,
+   "earlier_471_sessions": {
+    "trades": 667,
+    "won": 356
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+// what the total was in the first second after each purchase against what the caption of the line later calls "since bought (was ...)"
+import fs from 'node:fs'; const names = process.argv.slice(2), hm = t => new Date(t + 19800000).toISOString().slice(11, 21);
+for (const n of names) { const R = fs.readFileSync(`logs/${n}.jsonl`, 'utf8').trim().split('\n').map(x => { try { return JSON.parse(x); } catch { return null; } }).filter(Boolean).flatMap(x => x.L.fr); const cur = {}; let st = '', leg = '', time0 = null, at = null, seen = null, tot = [], done = true, first = '';
+  for (const [p, w, k, v] of R) { cur[k] = v; if (!['data', 'leg', 'total', 'since', 'time'].includes(k)) continue; let s = ''; try { s = JSON.parse(cur.data).status; } catch { continue; }
+    const fresh = s === 'held' && /^Held [0-2]s/.test(cur.time || '') ; if (fresh && (done || at && w - at > 60000 || cur.leg !== leg)) { at = w; leg = cur.leg; done = false; tot = []; first = cur.total; }
+    if (at && !done && s === 'held') { if (k === 'total') tot.push(hm(w).slice(3) + ' ' + v); if (k === 'since' && /was/.test(v)) { console.log(n.padEnd(10), leg, 'bought', hm(at), 'total then', first, '| totals until the caption:', tot.slice(0, 14).join(', '), '| caption at', hm(w), '"' + v + '", total', cur.total); done = true; } } } }

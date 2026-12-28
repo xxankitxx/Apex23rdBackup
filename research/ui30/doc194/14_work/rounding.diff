@@ -1,0 +1,22 @@
+76a77,81
+>   // A total that would round onto a border it has not reached (19.6 as +20, still amber) keeps one decimal.
+>   const totalText=n=>{
+>     const r=Math.abs(Math.round(n)), short=(r===callCfg.take&&n>0&&n<callCfg.take)||(r===-callCfg.away&&n<0&&n>callCfg.away);
+>     return short?(n>0?'+':'−')+(Math.floor(Math.abs(n)*10)/10).toFixed(1):whole(n);
+>   };
+136c141
+<     `Total ${whole(c.total)} from ${c.n} of ${c.of} readings, each counting the same.${(k=>k?` ${k} more ${k===1?'is':'are'} shown but not counted.`:'')((c.rows||[]).filter(x=>x.weight===0).length)} +${callCfg.take} or more is green, ${callCfg.away} or less is red, between is amber. Fewer than ${callCfg.min} readings give no call.`;
+---
+>     `Total ${totalText(c.total)} from ${c.n} of ${c.of} readings, each counting the same.${(k=>k?` ${k} more ${k===1?'is':'are'} shown but not counted.`:'')((c.rows||[]).filter(x=>x.weight===0).length)} +${callCfg.take} or more is green, ${callCfg.away} or less is red, between is amber. Fewer than ${callCfg.min} readings give no call.`;
+163c168
+<       `<b class="ins-${c.bucket==='none'?'quiet':Math.round(c.total)>0?'plus':Math.round(c.total)<0?'minus':'quiet'}">${c.bucket==='none'?'—':whole(c.total)}</b>`+
+---
+>       `<b class="ins-${c.bucket==='none'?'quiet':Math.round(c.total)>0?'plus':Math.round(c.total)<0?'minus':'quiet'}">${c.bucket==='none'?'—':totalText(c.total)}</b>`+
+190c195
+<         `<b class="${tones[o.tone]||'quiet'}">${esc(o.badge)}</b>${o.bucket==='none'?'':' · '+whole(o.total)} · ${o.n} of ${o.of} readings${live.other?.held?aged(live.other.age):''}</div>`;
+---
+>         `<b class="${tones[o.tone]||'quiet'}">${esc(o.badge)}</b>${o.bucket==='none'?'':' · '+totalText(o.total)} · ${o.n} of ${o.of} readings${live.other?.held?aged(live.other.age):''}</div>`;
+193c198
+<       `<div class="ins-call-total"><b class="ins-${c.bucket==='none'?'quiet':tone(Math.round(c.total))}">${c.bucket==='none'?'—':whole(c.total)}</b><small>total · −100 to +100</small></div>`+
+---
+>       `<div class="ins-call-total"><b class="ins-${c.bucket==='none'?'quiet':tone(Math.round(c.total))}">${c.bucket==='none'?'—':totalText(c.total)}</b><small>total · −100 to +100</small></div>`+

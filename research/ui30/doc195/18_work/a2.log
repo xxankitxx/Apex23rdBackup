@@ -1,0 +1,33 @@
+nan in E_X 0 in K_X 0 5110 5013
+8.0s
+E teaching 2576 days 22 share 0.5373 | December 2534 days 18 share 0.5687
+    geometry weights [ 0.149  0.032 -0.018 -0.021 -0.009  0.006]
+    expanded weights [ 0.152  0.032 -0.003  0.024 -0.054  0.003  0.061  0.12  -0.136 -0.127
+  0.052 -0.046 -0.061  0.081  0.056  0.01  -0.071  0.124]
+  Brier prior 0.246271
+  Brier December own rate 0.245285
+  Brier geometry 0.246094
+  Brier expanded 0.2486
+   expanded per-day gain -0.002477 [-0.00476 -0.00026] better on 7
+   days [ -1.2  -8.6   2.5   4.5  -3.3   0.7   0.7  -6.5   4.5  -4.  -11.5  -0.6
+  -4.    2.9   2.8  -8.9  -7.8  -6.7]
+K teaching 2519 days 22 share 0.5494 | December 2494 days 18 share 0.5778
+   largest gap to the stored forecast location 4.998521581089932e-07
+    location weights [ 0.197  0.346 -0.045  0.011  0.059 -0.006 -0.005]
+   largest gap to the stored forecast plus_queue 4.999900989899331e-07
+    plus_queue weights [ 0.197  0.348 -0.049  0.01   0.058 -0.007 -0.006 -0.044  0.098]
+   largest gap to the stored forecast expanded 4.996626163933371e-07
+    expanded weights [ 0.199  0.336 -0.046  0.003  0.047 -0.015 -0.004 -0.15   0.099  0.039
+ -0.048  0.075  0.177  0.07  -0.054  0.054  0.06   0.065  0.065 -0.002]
+  Brier prior 0.244754
+  Brier December own rate 0.243949
+  Brier location 0.234148
+  Brier plus_queue 0.23417
+  Brier expanded 0.23254
+   plus_queue per-day gain -1.8e-05 [-0.00081  0.00091] better on 7
+   days [-0.4 -0.6 -2.1 -0.  -2.1  1.2 -3.1  4.1 -0.5  0.2 -0.7  0.9 -0.8  4.5
+ -1.1  0.3  0.5 -0.7]
+   expanded per-day gain 0.001685 [-0.00042  0.00393] better on 9
+   days [-2.4 -1.3 -1.5  4.5 -4.3  2.3  0.3  6.9  9.9 -1.7 -1.8  8.1 -2.8  9.2
+  7.7  2.2 -0.8 -4.2]
+5.3s

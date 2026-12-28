@@ -1,0 +1,49 @@
+days 46 | first six ['2026-10-19', '2026-10-21', '2026-10-22', '2026-10-23', '2026-10-26', '2026-10-27'] | expiry days 10 | random moments 92000
+
+the six days of the claim  low  A  events   119 on  6 days | mean of days  -6.43 % [-9.91, -2.85] | fell on  6 of  6 days | all events mean -6.61, middle -6.02, fell 67 % | random same days -0.48 | difference -5.95 [-9.34, -2.19]
+the 40 days since          low  A  events   524 on 34 days | mean of days  -2.35 % [-4.63, +0.18] | fell on 24 of 34 days | all events mean -3.56, middle -4.31, fell 60 % | random same days -0.50 | difference -1.85 [-4.15, +0.64]
+all days                   low  A  events   643 on 40 days | mean of days  -2.96 % [-5.05, -0.75] | fell on 30 of 40 days | all events mean -4.12, middle -4.60, fell 62 % | random same days -0.50 | difference -2.47 [-4.51, -0.27]
+  expiry days, all         low  A  events   443 on 10 days | mean of days  -5.28 % [-8.94, -1.57] | fell on  9 of 10 days | all events mean -5.38, middle -8.89, fell 63 % | random same days -1.58 | difference -3.70 [-7.31, -0.23]
+  other days, all          low  A  events   200 on 30 days | mean of days  -2.19 % [-4.62, +0.48] | fell on 21 of 30 days | all events mean -1.33, middle -1.70, fell 58 % | random same days -0.13 | difference -2.06 [-4.51, +0.70]
+  since, middle of bid/ask low  A  events   524 on 34 days | mean of days  -3.40 % [-5.71, -0.92] | fell on 24 of 34 days | all events mean -5.27, middle -5.68, fell 63 % | random same days -0.50 | difference -2.90 [-5.17, -0.42]
+  since, after 60 s (extra) low  A  events   523 on 34 days | mean of days  +0.46 % [-0.38, +1.39] | fell on 16 of 34 days | all events mean +0.68, middle +0.00, fell 49 % | random same days -0.04 | difference +0.50 [-0.34, +1.38]
+  since, after 180 s (extra) low  A  events   524 on 34 days | mean of days  +0.52 % [-0.93, +2.34] | fell on 17 of 34 days | all events mean +1.40, middle -0.12, fell 50 % | random same days -0.14 | difference +0.66 [-0.83, +2.48]
+  since, after 300 s (extra) low  A  events   524 on 34 days | mean of days  -0.40 % [-2.39, +2.16] | fell on 20 of 34 days | all events mean -1.09, middle -1.02, fell 53 % | random same days -0.26 | difference -0.15 [-2.08, +2.37]
+  since                    low  A  matched on the last 5 minutes' move, away from the extreme: 515 events, difference -1.93 % [-4.30, +0.50] on 34 days
+  since, bid/ask middle    low  A  matched on the last 5 minutes' move, away from the extreme: 515 events, difference -2.78 % [-5.29, -0.16] on 34 days
+
+the six days of the claim  low  B  events   334 on  6 days | mean of days  -4.48 % [-6.45, -2.80] | fell on  6 of  6 days | all events mean -4.56, middle -3.21, fell 66 % | random same days -0.48 | difference -4.00 [-6.07, -2.23]
+the 40 days since          low  B  events  2168 on 40 days | mean of days  -1.21 % [-2.40, -0.02] | fell on 25 of 40 days | all events mean -1.64, middle -2.00, fell 58 % | random same days -0.41 | difference -0.80 [-1.87, +0.35]
+all days                   low  B  events  2502 on 46 days | mean of days  -1.64 % [-2.69, -0.53] | fell on 31 of 46 days | all events mean -2.03, middle -2.18, fell 59 % | random same days -0.42 | difference -1.22 [-2.24, -0.15]
+  expiry days, all         low  B  events   792 on 10 days | mean of days  -4.03 % [-6.61, -1.00] | fell on  8 of 10 days | all events mean -3.95, middle -7.18, fell 63 % | random same days -1.58 | difference -2.45 [-4.88, +0.36]
+  other days, all          low  B  events  1710 on 36 days | mean of days  -0.97 % [-2.03, +0.16] | fell on 23 of 36 days | all events mean -1.15, middle -1.36, fell 57 % | random same days -0.10 | difference -0.87 [-1.94, +0.27]
+  since, middle of bid/ask low  B  events  2168 on 40 days | mean of days  -1.82 % [-3.06, -0.61] | fell on 27 of 40 days | all events mean -2.35, middle -2.56, fell 59 % | random same days -0.41 | difference -1.40 [-2.53, -0.25]
+  since, after 60 s (extra) low  B  events  2167 on 40 days | mean of days  +0.24 % [-0.13, +0.64] | fell on 18 of 40 days | all events mean +0.30, middle +0.17, fell 47 % | random same days -0.03 | difference +0.27 [-0.11, +0.68]
+  since, after 180 s (extra) low  B  events  2163 on 40 days | mean of days  -0.16 % [-0.79, +0.54] | fell on 25 of 40 days | all events mean +0.08, middle -0.53, fell 54 % | random same days -0.12 | difference -0.04 [-0.70, +0.69]
+  since, after 300 s (extra) low  B  events  2167 on 40 days | mean of days  -0.63 % [-1.47, +0.27] | fell on 23 of 40 days | all events mean -0.69, middle -0.65, fell 55 % | random same days -0.21 | difference -0.43 [-1.27, +0.45]
+  since                    low  B  matched on the last 5 minutes' move, away from the extreme: 2155 events, difference -0.40 % [-1.55, +0.76] on 40 days
+  since, bid/ask middle    low  B  matched on the last 5 minutes' move, away from the extreme: 2155 events, difference -0.94 % [-2.10, +0.26] on 40 days
+
+the six days of the claim  high A  events    29 on  5 days | mean of days  +3.80 % [-8.54, +16.14] | fell on  3 of  5 days | all events mean +0.35, middle -6.99, fell 69 % | random same days -0.55 | difference +4.36 [-7.48, +16.33]
+the 40 days since          high A  events   217 on 29 days | mean of days  +1.40 % [-4.01, +7.29] | fell on 14 of 29 days | all events mean +6.99, middle +2.23, fell 43 % | random same days -0.56 | difference +1.96 [-3.84, +8.07]
+all days                   high A  events   246 on 34 days | mean of days  +1.75 % [-3.62, +6.97] | fell on 17 of 34 days | all events mean +6.20, middle +1.45, fell 46 % | random same days -0.56 | difference +2.32 [-2.76, +7.61]
+  expiry days, all         high A  events   100 on 10 days | mean of days  +3.64 % [-10.15, +18.67] | fell on  6 of 10 days | all events mean +13.85, middle +2.42, fell 42 % | random same days -1.58 | difference +5.22 [-8.93, +20.40]
+  other days, all          high A  events   146 on 24 days | mean of days  +0.97 % [-3.11, +5.02] | fell on 11 of 24 days | all events mean +0.97, middle +0.47, fell 49 % | random same days -0.14 | difference +1.11 [-3.05, +5.28]
+  since, middle of bid/ask high A  events   217 on 29 days | mean of days  +2.37 % [-3.27, +8.27] | fell on 12 of 29 days | all events mean +8.14, middle +3.99, fell 40 % | random same days -0.56 | difference +2.93 [-2.69, +9.06]
+  since, after 60 s (extra) high A  events   217 on 29 days | mean of days  +0.88 % [-0.32, +2.12] | fell on 12 of 29 days | all events mean +1.15, middle -0.33, fell 51 % | random same days -0.05 | difference +0.92 [-0.31, +2.24]
+  since, after 180 s (extra) high A  events   217 on 29 days | mean of days  +0.45 % [-1.82, +2.65] | fell on 12 of 29 days | all events mean +0.63, middle +0.04, fell 49 % | random same days -0.17 | difference +0.63 [-1.70, +2.86]
+  since, after 300 s (extra) high A  events   217 on 29 days | mean of days  +0.40 % [-3.57, +4.27] | fell on 13 of 29 days | all events mean +3.33, middle +1.05, fell 47 % | random same days -0.30 | difference +0.70 [-3.28, +4.60]
+  since                    high A  matched on the last 5 minutes' move, away from the extreme: 212 events, difference +2.23 % [-3.06, +8.10] on 29 days
+  since, bid/ask middle    high A  matched on the last 5 minutes' move, away from the extreme: 212 events, difference +2.15 % [-3.61, +8.41] on 29 days
+
+the six days of the claim  high B  events   134 on  6 days | mean of days  +0.98 % [-7.37, +11.37] | fell on  4 of  6 days | all events mean +0.53, middle -3.75, fell 62 % | random same days -0.48 | difference +1.46 [-6.53, +11.32]
+the 40 days since          high B  events  1114 on 39 days | mean of days  +0.95 % [-2.49, +4.28] | fell on 20 of 39 days | all events mean +2.16, middle +0.12, fell 49 % | random same days -0.41 | difference +1.37 [-2.03, +4.79]
+all days                   high B  events  1248 on 45 days | mean of days  +0.96 % [-2.20, +4.05] | fell on 24 of 45 days | all events mean +1.98, middle -0.10, fell 51 % | random same days -0.42 | difference +1.38 [-1.82, +4.75]
+  expiry days, all         high B  events   213 on 10 days | mean of days  +1.56 % [-9.73, +13.03] | fell on  6 of 10 days | all events mean +6.79, middle +0.05, fell 48 % | random same days -1.58 | difference +3.14 [-8.12, +15.12]
+  other days, all          high B  events  1035 on 35 days | mean of days  +0.78 % [-1.58, +3.33] | fell on 18 of 35 days | all events mean +0.99, middle -0.14, fell 51 % | random same days -0.09 | difference +0.88 [-1.42, +3.36]
+  since, middle of bid/ask high B  events  1114 on 39 days | mean of days  +1.57 % [-1.75, +5.07] | fell on 19 of 39 days | all events mean +2.73, middle +0.62, fell 47 % | random same days -0.41 | difference +1.99 [-1.47, +5.71]
+  since, after 60 s (extra) high B  events  1116 on 39 days | mean of days  +0.52 % [-0.21, +1.29] | fell on 16 of 39 days | all events mean +0.69, middle +0.41, fell 46 % | random same days -0.03 | difference +0.55 [-0.22, +1.31]
+  since, after 180 s (extra) high B  events  1116 on 39 days | mean of days  -0.17 % [-1.49, +1.07] | fell on 15 of 39 days | all events mean +0.28, middle +0.51, fell 47 % | random same days -0.12 | difference -0.05 [-1.41, +1.20]
+  since, after 300 s (extra) high B  events  1116 on 39 days | mean of days  -0.16 % [-2.56, +2.08] | fell on 16 of 39 days | all events mean +0.93, middle +0.51, fell 48 % | random same days -0.21 | difference +0.05 [-2.29, +2.35]
+  since                    high B  matched on the last 5 minutes' move, away from the extreme: 1108 events, difference +1.15 % [-2.00, +4.36] on 39 days
+  since, bid/ask middle    high B  matched on the last 5 minutes' move, away from the extreme: 1108 events, difference +1.75 % [-1.46, +5.13] on 39 days

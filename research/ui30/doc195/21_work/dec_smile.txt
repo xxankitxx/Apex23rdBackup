@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\ui30\doc195\21_work\a5_smile_bid.py", line 10, in <module>
+    if (d>='2026-12-01')==dec:src+=[sl[d]]*4
+                                    ~~^^^
+KeyError: '2026-12-01'
+exit 1

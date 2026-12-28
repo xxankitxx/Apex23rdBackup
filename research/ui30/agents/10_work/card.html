@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live trade card · dial mock-up</title><link rel="stylesheet" href="card.css"></head>
+<body>
+<header class="strip">
+  <div class="strip-t"><b>MOCK-UP</b> Invented figures. This strip stands where the page's own header is.
+    <button id="auto" type="button" aria-pressed="false">▶ Automatic run</button><button id="name" type="button">Next book name</button><span id="autoNote"></span></div>
+  <nav id="tabs" aria-label="States"></nav>
+</header>
+<main>
+<section class="lt" id="card" aria-label="Live trade">
+  <div class="lt-top"><span class="lt-tag" id="tag"></span><span class="lt-msg" id="msg"></span><span class="lt-fresh" id="fresh"></span></div>
+  <div class="lt-grid">
+    <div class="lt-who">
+      <small class="cap" id="bookCap"></small>
+      <h1 id="book"></h1>
+      <div class="lt-leg"><b id="leg"></b><span id="exp"></span></div>
+      <small class="cap" id="pnlCap"></small>
+      <div class="lt-pnl"><b id="pnl"></b><span id="pct"></span></div>
+      <div class="lt-facts">
+        <div><small id="f1c"></small><b id="f1"></b></div><div><small id="f2c"></small><b id="f2"></b></div><div><small id="f3c"></small><b id="f3"></b></div>
+      </div>
+      <p class="lt-last" id="last"></p>
+    </div>
+    <div class="lt-score">
+      <small class="cap" id="scoreCap"></small>
+      <div class="lt-dial"><svg id="dial" viewBox="0 0 440 236" role="img"></svg>
+        <div class="lt-num"><b id="total"></b><em id="word"></em></div></div>
+      <p class="lt-how">−100 all against · 0 split · +100 all for</p>
+      <div class="lt-chg" id="chg"></div>
+      <svg id="spark" class="lt-spark" aria-hidden="true"></svg>
+      <div class="lt-x"><span id="x0"></span><span id="x1"></span></div>
+    </div>
+    <div class="lt-why">
+      <div class="lt-wh"><small class="cap" id="whyCap"></small><small id="whyMax"></small></div>
+      <div class="lt-axis"><span></span><span class="ax"><i>against</i><i>for</i></span><span>points</span></div>
+      <ol id="rows"></ol>
+      <div class="lt-sum" id="sum"></div>
+    </div>
+  </div>
+  <p class="lt-foot"><b>This score has not been shown to pick winners.</b> It never buys or sells; the exit rules do.</p>
+</section>
+</main>
+<script src="card.js"></script>
+</body></html>

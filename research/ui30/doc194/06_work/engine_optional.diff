@@ -1,0 +1,19 @@
+--- apex/engine/dashboard_evidence.py	2026-12-22 22:51:00.782070400 +0530
++++ research/ui30/doc194/06_work/fix/apex/engine/dashboard_evidence.py	2026-12-25 09:39:15.731450500 +0530
+@@ -17,6 +17,7 @@
+     No additional scans of the instrument universe or exchange requests.
+     """
+     now = float(now)
++    held = (state.get("pos") or {}).get("key")
+     if not isfinite(now) or now <= 0:
+         return
+     if snap is None and not state["heroes"] and not state["eq"] and fid is None:
+@@ -54,6 +55,8 @@
+         row.update(age_s=None if prior_session else age(received, i), depth_age_s=age(depth, i),
+                    bid=_number(bid[i]), ask=_number(ask[i]), bqty=_number(bqty[i]), aqty=_number(aqty[i]),
+                    depth_bid=_number(bpx[i, 0]), depth_bqty=_number(bq[i, 0]))
++        if held is not None and row.get("key") == held:
++            row["bids"] = [[float(p), int(q)] for p, q in zip(bpx[i][:5], bq[i][:5]) if _number(p) and _number(q)]
+     for row in state["eq"]:
+         i = row["id"]
+         quote, trade = age(received, i), trade_age(i)

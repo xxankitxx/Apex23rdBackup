@@ -1,0 +1,271 @@
+=== t1_examples.mjs
+futures, one hold, strength 50 -> {
+  strength: 50,
+  depth: 0.497,
+  points: 1.11808,
+  covered: 2.23616,
+  distance: 11
+} document says 1.125
+one option, one hold, strength 50 -> {
+  strength: 50,
+  depth: 0.496,
+  points: 0.09303,
+  covered: 0.18606,
+  distance: 1.55
+} document says 0.09375
+=== t2_holds.mjs
+A. fresh holds, 8 seconds apart. Points out of 15 for a call buyer, futures support side only
+holds | at the bounce (20 pts away) | price back at the level (1 pt away) | covered of 15 | strength, depth
+1 | 0.88 | S 39 D 0.499 || at level 1.75 S 78 D 0.498 covered 2.24
+2 | 1.45 | S 43 D 0.747 || at level 2.85 S 85 D 0.746 covered 3.36
+3 | 1.84 | S 47 D 0.872 || at level 3.64 S 93 D 0.871 covered 3.92
+5 | 2.04 | S 47 D 0.966 || at level 4.04 S 93 D 0.966 covered 4.35
+12 | 2.11 | S 47 D 1 || at level 4.18 S 93 D 1 covered 4.5
+
+B. three fresh holds, then the price parks 10 points above and nothing happens at the level
+0.1min 2.469 100% S63 D0.871 held 3
+1.0min 2.266 92% S59 D0.854 held 3
+3.0min 1.905 77% S52 D0.814 held 3
+5.0min 1.595 65% S46 D0.771 held 3
+6.0min 1.447 59% S43 D0.748 held 3
+10.0min 0.968 39% S33 D0.652 held 3
+15.0min 0.549 22% S23 D0.53 held 3
+20.0min 0.32 13% S17 D0.418 held 3
+30.0min 0.098 4% S9 D0.243 held 3
+40.0min 0.024 1% S4 D0.133 held 3
+44.0min 0.014 1% S3 D0.104 held 3
+45.0min 0 0% S- D- held 0
+45.5min 0 0% S- D- held 0
+
+C. one fresh hold, same parking
+0.1min 1.187 100% | 1.0min 1.05 88% | 3.0min 0.836 70% | 5.0min 0.668 56% | 6.0min 0.584 49% | 10.0min 0.363 31% | 15.0min 0.192 16% | 30.0min 0.028 2%
+
+D. distance: three fresh holds, price walks away one second a step
+1pts 3.69 (S94) | 5pts 3.02 (S77) | 10pts 2.57 (S61) | 18pts 2.1 (S50) | 30pts 1.56 (S37) | 50pts 1.09 (S26) | 80pts 0.76 (S18)
+
+E. failures after three holds; price back above the level by 20 points
+failed 0 points 1.844 S 47 D 0.872 held 3 failed 0 covered 3.92
+failed 1 points 1.471 S 35 D 0.934 held 3 failed 1 covered 4.2
+failed 2 points 1.174 S 27 D 0.966 held 3 failed 2 covered 4.35
+failed 3 points 0.972 S 22 D 0.982 held 3 failed 3 covered 4.42
+=== t3_max.mjs
+best case: points now 3.434 largest 7.348 of 15; covered 7.498 value 45.8 tested charts 8/8 fresh · 8 tested · Fut tested
+same market, a put: -7.363 covered 7.498
+=== t4_rules.mjs
+ok   +2.5 widths exactly 90 s after the touch is a hold | {"held":1,"failed":0,"stalled":0,"D":0.5,"S":35}
+ok   one second later (91 s) is no hold | {"held":0,"below":[25400,0,1]}
+ok   +2.47 widths is no hold | {"held":0,"below":[25400,0,0]}
+ok   a price that never left the band first earns no hold when it leaves | {"held":0,"below":[25400,0,0]}
+ok   -1.97 widths and back is still a hold, not a break | {"held":2,"failed":0,"stalled":0,"D":0.749,"S":43}
+ok   -2 widths is a break | {"held":1,"failed":1,"stalled":0,"D":0.749,"S":20}
+ok   90 s in the band without a result is a stall and counts half a test | {"held":1,"failed":0,"stalled":1,"D":0.621,"S":23}
+ok   a jump straight through a level that held is a break too | {"held":1,"failed":1,"stalled":0,"D":0.749,"S":20}
+ok   twenty holds are counted as twelve | {"held":12,"failed":0,"stalled":0,"D":1,"S":47}
+ok   a hold is dropped after 45 minutes | before {"held":1,"failed":0,"stalled":0,"D":0.034,"S":2} after {"held":0,"below":[25400,0,0]}
+ok   strength rises after the hold while the price runs away (no new test) | 44 -> 57 at the same price, 6 s later
+ok   budget share: one held futures side covers 15 x 0.30 x 0.5 = 2.25 | 2.250
+all as the document says
+=== t6_width.mjs
+A. fresh holds 8 s apart, width 2.5. Futures side only, points of 15 for a call
+ holds 1 | 20 points away 0.79 (strength 35) | 1 point away 1.72 | covered 2.24
+ holds 2 | 20 points away 1.31 (strength 39) | 1 point away 2.85 | covered 3.36
+ holds 3 | 20 points away 1.65 (strength 42) | 1 point away 3.61 | covered 3.92
+ holds 5 | 20 points away 1.83 (strength 42) | 1 point away 4 | covered 4.35
+ holds 12 | 20 points away 1.89 (strength 42) | 1 point away 4.14 | covered 4.5
+B. nothing happens at the level, price parks 10 points above. Share of the points left after 1, 5, 10, 15, 30 minutes
+  1 held 0 broken: start 1.1 | 1min 0.99 = 90% | 5min 0.61 = 56% | 10min 0.34 = 31% | 15min 0.18 = 17% | 30min 0.03 = 3%
+  3 held 0 broken: start 2.31 | 1min 2.11 = 91% | 5min 1.46 = 63% | 10min 0.88 = 38% | 15min 0.53 = 23% | 30min 0.09 = 4%
+  5 held 0 broken: start 2.56 | 1min 2.37 = 92% | 5min 1.72 = 67% | 10min 1.11 = 43% | 15min 0.71 = 28% | 30min 0.13 = 5%
+  3 held 1 broken: start 1.85 | 1min 1.7 = 92% | 5min 1.2 = 65% | 10min 0.75 = 40% | 15min 0.46 = 25% | 30min 0.08 = 4%
+  3 held 3 broken: start 1.24 | 1min 1.14 = 92% | 5min 0.85 = 69% | 10min 0.59 = 48% | 15min 0.35 = 28% | 30min 0.08 = 6%
+C. does a failure on record make the ageing faster? strength after 10 min / strength now (whole numbers, so about):
+  failures 0 strength 87 -> 43 = 49%, exp(-600/900) = 51% depth 1 -> 0.986
+  failures 1 strength 79 -> 39 = 49%, exp(-600/900) = 51% depth 1 -> 0.989
+  failures 3 strength 66 -> 33 = 50%, exp(-600/900) = 51% depth 1 -> 0.994
+D. distance alone, three fresh holds:
+   1 pts 3.65 | 5 pts 2.9 | 10 pts 2.44 | 20 pts 1.77 | 30 pts 1.39 | 50 pts 0.97 | 80 pts 0.67
+E. three holds then failures, price 20 points above:
+   broken 0 points 1.65 covered 3.92
+   broken 1 points 1.3 covered 4.2
+   broken 2 points 1.09 covered 4.35
+   broken 3 points 0.88 covered 4.42
+=== six_rows.py
+rows 8140 | my net and cover against the recorded ones, largest gap 0.0 0.0
+
+as recorded: this row’s points p50/90/99/max 0.21 / 0.56 / 1.51 / 2.82 | covered p50/90/99/max 4.05 / 5.34 / 7.43 / 9.47 | points per covered point p50 0.057
+   1 point or more 253 (3.1 %) | 3 or more 0 (0.0 %) | graded 5370 (66.0 %) | of them only thanks to this row’s cover 318 (5.9 %)
+   the net changes its sign because of this row 56 (0.7 %) | largest net without it in those rows 1.13
+   net / cover, the figure the one total takes: size p50 without the row 0.1247 with it 0.1181 | nearer zero with it in 7022 (86.3 %)
+   change of the one total (of 100) p50/90/99/max, all nine answering: 0.06 / 0.15 / 0.31 / 0.59 | only five answering: 0.10 / 0.27 / 0.56 / 1.07
+   net 35 or more after the missing points (needed for a grade other than Mixed) 0
+
+repair on: this row’s points p50/90/99/max 0.71 / 1.74 / 2.61 / 3.32 | covered p50/90/99/max 8.24 / 13.49 / 14.32 / 14.57 | points per covered point p50 0.078
+   1 point or more 2862 (35.2 %) | 3 or more 22 (0.3 %) | graded 5514 (67.7 %) | of them only thanks to this row’s cover 462 (8.4 %)
+   the net changes its sign because of this row 152 (1.9 %) | largest net without it in those rows 2.21
+   net / cover, the figure the one total takes: size p50 without the row 0.1247 with it 0.1119 | nearer zero with it in 6490 (79.7 %)
+   change of the one total (of 100) p50/90/99/max, all nine answering: 0.11 / 0.37 / 0.60 / 0.96 | only five answering: 0.21 / 0.66 / 1.08 / 1.73
+   net 35 or more after the missing points (needed for a grade other than Mixed) 0
+=== holds_before.py
+never held    contacts  5355  held again 46.0 % [44.7 47.4]  against never held +0.0 [0. 0.]
+held once     contacts  3615  held again 46.3 % [44.6 47.9]  against never held +0.2 [-1.8  2.1]
+held twice    contacts  2253  held again 47.9 % [45.8 49.8]  against never held +1.9 [-0.7  4.2]
+3 or 4 times  contacts  2128  held again 44.9 % [42.9 47. ]  against never held -1.1 [-3.7  1.5]
+5 or more     contacts   796  held again 46.9 % [42.6 50.8]  against never held +0.8 [-3.4  4.7]
+never broken         contacts  6624  held 46.1 % [44.8 47.3]
+broken once          contacts  3987  held 45.6 % [44.3 46.9]
+broken twice or more contacts  3536  held 47.3 % [45.3 49.2]
+contacts at levels held before 8792 all 14147 days 46
+=== t5_card.mjs
+ok   nothing tested yet: the level and the words, no number that looks like a score
+ok   a call looks up to the next round number; with no level above it says so
+ok   one hold: "held 1 of 1 · tested just now"
+ok   five minutes later the age is stated, the count is the same
+ok   a break is counted: held 1 of 2
+ok   the ruler: solid when it has held, "failed" when it was tested and did not, "untested" only when nothing happened
+ok   a call looks up, a put looks down, on the same second
+ok   at most twelve words on the card
+ok   the health check expects the same words as the card shows, and the other rows as before
+ok   a reading of another strike (no facts in it) prints the same words
+ok   no trade for 9 seconds: the same words; after 20 seconds the age of the price stands, still under twelve words
+ok   yesterday’s map never stands on a new morning
+ok   no futures price at all today: the old words stay (waiting), nothing invented
+ok   the other five cards are drawn as before
+ok   score unchanged, second by second, repair off: the whole row but its face is the same, for call and put
+ok   score unchanged, second by second, repair on: the whole row but its face is the same, for call and put
+scored rows compared: 15420
+all passed
+=== flicker_card.mjs 2026-12-23
+2026-12-23 seconds 22498 43 s to run; changes an hour, mean of call and put:
+    1236 today: small line
+     129 patch: big (next level)
+     198 patch: whole card
+    1325 today: whole card
+    1155 today: big number
+     498 today: colour
+     178 patch: small line
+   longest card 11 words | what the small line said: futures · held X of N · tested N min ago 50.6 %; futures · not tested yet 29.9 %; futures · held X of N · tested just now 17.9 %; futures · held X of N · price N s old 1.3 %; futures · not tested yet · price N s old 0.3 %; no level in view 0.0 %
+=== flicker_card.mjs 2026-12-24
+2026-12-24 seconds 21444 84 s to run; changes an hour, mean of call and put:
+    1176 today: small line
+     217 patch: big (next level)
+     273 patch: whole card
+    1425 today: whole card
+    1322 today: big number
+     286 today: colour
+     250 patch: small line
+   longest card 11 words | what the small line said: futures · held X of N · tested N min ago 50.8 %; futures · not tested yet 24.6 %; futures · held X of N · tested just now 23.9 %; futures · held X of N · price N s old 0.5 %; futures · not tested yet · price N s old 0.2 %; no level in view 0.0 %
+=== untested.mjs 2026-12-23
+2026-12-23 repair 1 seconds with a ruler 18438 | a "untested" label on a level that was tested and did not hold: 2981 16.2 % of seconds | of the hollow dots 20.4 % | hollow dots 39.6 % of dots
+=== untested.mjs 2026-12-24
+2026-12-24 repair 1 seconds with a ruler 20195 | a "untested" label on a level that was tested and did not hold: 1983 9.8 % of seconds | of the hollow dots 16.5 % | hollow dots 29.8 % of dots
+=== near_far.py
+RECORDED while held, futures price present: 6751
+  next level ahead is an untested candidate 6484 of 6751 (96.0 %)
+  a held level ahead that scores 295 of 6751 (4.4 %) of these not the next level 28 of 295 (9.5 %) further by p50 7.000000000000001
+  the only futures level that scores lies BEHIND the price, while the next one ahead earns nothing 102 of 6751 (1.5 %) | both sides 6
+REBUILT base 23 Dec: second-and-side 35086 | next level ahead: never tested 30.5 %, tested 69.5 % | a level that scores ahead 72.5 %; it is not the next one in 14.5 % of those, then 12.5 points further (p90 50) | distance p50 next 12.6, scoring 10.1 | strength of the far one p50 15
+REBUILT base 24 Dec: second-and-side 39850 | next level ahead: never tested 23.3 %, tested 76.7 % | a level that scores ahead 87.6 %; it is not the next one in 18.0 % of those, then 7.9 points further (p90 20) | distance p50 next 7.0, scoring 7.1 | strength of the far one p50 22
+REBUILT base both: second-and-side 74936 | next level ahead: never tested 26.7 %, tested 73.3 % | a level that scores ahead 80.5 %; it is not the next one in 16.5 % of those, then 10.0 points further (p90 29) | distance p50 next 9.1, scoring 8.3 | strength of the far one p50 18
+   both sides tested in 61.4 % of seconds; in 19.5 % of those the balance uses at least one level that is not the nearest on its side
+REBUILT more 23 Dec: second-and-side 35086 | next level ahead: never tested 28.3 %, tested 71.7 % | a level that scores ahead 78.2 %; it is not the next one in 18.4 % of those, then 11.0 points further (p90 31) | distance p50 next 10.0, scoring 10.0 | strength of the far one p50 12
+REBUILT more 24 Dec: second-and-side 39850 | next level ahead: never tested 22.5 %, tested 77.5 % | a level that scores ahead 89.0 %; it is not the next one in 19.6 % of those, then 7.9 points further (p90 23) | distance p50 next 6.5, scoring 7.0 | strength of the far one p50 23
+REBUILT more both: second-and-side 74936 | next level ahead: never tested 25.2 %, tested 74.8 % | a level that scores ahead 84.0 %; it is not the next one in 19.0 % of those, then 10.0 points further (p90 31) | distance p50 next 8.0, scoring 8.1 | strength of the far one p50 19
+   both sides tested in 68.1 % of seconds; in 24.1 % of those the balance uses at least one level that is not the nearest on its side
+=== strength_read.py real
+== real: days 46, settled visits 14147, median start 0.80 widths; held 46.3% broke 41.3% stalled 12.5%; held of (held+broke) 52.8%; coin toss from the same places 59.5%
+   never held before  visits  5355 held  46.0% [44.7 47.4] | held of (held+broke)  52.4% [50.9 54. ] coin toss  59.0%
+   strength under 20  visits  2542 held  47.2% [45.1 49.4] | held of (held+broke)  54.9% [52.7 57.1] coin toss  60.3%
+   20 to 39           visits  2140 held  45.7% [43.2 47.9] | held of (held+broke)  52.2% [49.9 54.6] coin toss  60.1%
+   40 or more         visits  4110 held  46.3% [44.4 48.3] | held of (held+broke)  52.5% [50.6 54.5] coin toss  59.2%
+   60 or more         visits  1308 held  46.8% [43.  50.3] | held of (held+broke)  50.0% [46.1 53.4] coin toss  56.9%
+   strong (40+) minus weak (<20), points of hold share -0.9 [-3.9  2. ] | without stalls -2.4 [-5.2  0.4]
+   tested minus never tested 0.4 [-1.5  2.1] | without stalls 0.7 [-1.2  2.6]
+   rank test on strength (50 = no information) 49.8 [48.3 51.1] | depth 50.8 | holds before 49.8 | failed or stalled before 50.3
+    Oct-Nov (28 days) strong minus weak -2.0 visits 2696 1653
+    December (18 days) strong minus weak 1.0 visits 1414 889
+   levels showing exactly three tests: 1784 visits; printed "held 0,1,2,3 of 3": [196 672 675 241] next visit held [np.float64(47.4), np.float64(51.3), np.float64(47.7), np.float64(46.1)]
+   futures points of 0.005 or more: minutes 15957, index went that way five minutes later 49.4% [48.3 50.4], average move that way -0.28 pts
+   futures points of 0.5 or more: minutes 7209, index went that way five minutes later 49.7% [48.3 51.3], average move that way -0.95 pts
+   futures points of 1 or more: minutes 2564, index went that way five minutes later 48.6% [46.3 51.2], average move that way -1.98 pts
+   futures points of 2 or more: minutes 178, index went that way five minutes later 46.6% [39.4 55.2], average move that way -0.74 pts
+   correlation points / next five minutes -0.022 |points| p50/90/99/max [0.41 1.19 2.02 3.08]
+=== strength_read.py walk
+== walk: days 10, settled visits 6708, median start 0.78 widths; held 57.4% broke 40.9% stalled 1.7%; held of (held+broke) 58.4%; coin toss from the same places 60.2%
+   never held before  visits  1526 held  57.6% [54.3 61.3] | held of (held+broke)  58.9% [55.7 62.7] coin toss  60.1%
+   strength under 20  visits  1067 held  58.9% [56.6 60.8] | held of (held+broke)  59.8% [57.4 61.8] coin toss  60.5%
+   20 to 39           visits  1202 held  56.9% [54.5 59.5] | held of (held+broke)  57.7% [55.4 60.4] coin toss  60.5%
+   40 or more         visits  2913 held  57.0% [55.7 57.9] | held of (held+broke)  57.9% [56.8 58.9] coin toss  60.0%
+   60 or more         visits  1197 held  55.4% [53.1 58.4] | held of (held+broke)  56.2% [53.9 59.2] coin toss  59.2%
+   strong (40+) minus weak (<20), points of hold share -1.9 [-4.2  0.7] | without stalls -1.8 [-4.2  0.8]
+   tested minus never tested -0.3 [-4.  3.] | without stalls -0.6 [-4.3  2.6]
+   rank test on strength (50 = no information) 49.0 [48. 50.] | depth 50.2 | holds before 49.9 | failed or stalled before 51.0
+   levels showing exactly three tests: 739 visits; printed "held 0,1,2,3 of 3": [ 56 188 344 151] next visit held [np.float64(60.7), np.float64(60.6), np.float64(54.4), np.float64(55.6)]
+   futures points of 0.005 or more: minutes 3630, index went that way five minutes later 50.4% [48.6 52.1], average move that way -0.09 pts
+   futures points of 0.5 or more: minutes 2110, index went that way five minutes later 51.0% [49.1 52.9], average move that way +0.17 pts
+   futures points of 1 or more: minutes 1006, index went that way five minutes later 50.4% [46.9 53.7], average move that way -0.10 pts
+   futures points of 2 or more: minutes 120, index went that way five minutes later 48.3% [38.9 54.4], average move that way +2.15 pts
+   correlation points / next five minutes -0.001 |points| p50/90/99/max [0.6  1.54 2.35 3.1 ]
+=== chart.mjs 2026-12-23 (futures, repair on)
+2026-12-23 FUT repair 1 base width live | seconds 17543 13s | my formula against the page: 25429 levels, 0 differ
+  movement by cause {
+  age: '2.4%',
+  distance: '36.4%',
+  tests: '4.5%',
+  level: '49.9%',
+  levelByTest: '6.7%'
+} total 1697.0 points | two-decimal number changed in 27.2% of seconds, 82.9% of the changes without a new test or level
+=== chart.mjs 2026-12-24 (futures, repair on)
+2026-12-24 FUT repair 1 base width live | seconds 19925 13s | my formula against the page: 34917 levels, 0 differ
+  movement by cause {
+  age: '1.7%',
+  distance: '31.9%',
+  tests: '2.8%',
+  level: '54.3%',
+  levelByTest: '9.3%'
+} total 3489.9 points | two-decimal number changed in 29.5% of seconds, 74.2% of the changes without a new test or level
+=== combine.py (whole session, repair on, futures + options)
+
+=== 2026-12-23 whole session rebuilt with the repair on: seconds 22498
+ |points| whole row {'n': 22498, 'median': 0.586, 'p90': 1.83, 'p99': 2.78, 'max': 3.95, 'ge1': 31.3, 'ge3': 0.58}
+ |points| futures part {'n': 22498, 'median': 0.458, 'p90': 1.72, 'p99': 2.63, 'max': 3.39, 'ge1': 29.6, 'ge3': 0.2}
+ |points| option part {'n': 22498, 'median': 0.214, 'p90': 0.54, 'p99': 0.93, 'max': 1.3, 'ge1': 0.6, 'ge3': 0.0}
+ covered of 15: p10/50/90/99/max [ 4.1  7.6 11.3 14.  14.6]
+ held: rows 3500
+   recorded (repair off)       {'n': 3500, 'median': 0.194, 'p90': 0.5, 'p99': 1.01, 'max': 2.19, 'ge1': 1.1, 'ge3': 0.0} covered p50 3.67
+   recorded options + repaired futures {'n': 3500, 'median': 0.459, 'p90': 1.75, 'p99': 2.55, 'max': 3.32, 'ge1': 28.5, 'ge3': 0.31} covered p50/90/max [ 6.4 12.1 14.2]
+   fully rebuilt row           {'n': 3500, 'median': 0.45, 'p90': 1.75, 'p99': 2.61, 'max': 3.11, 'ge1': 29.2, 'ge3': 0.14}
+   option part: recorded vs rebuilt, correlation 0.666 median gap 0.135 covered recorded/rebuilt p50 3.6 3.93
+ flat (every 5th second): rows 3973
+   recorded (repair off)       {'n': 3973, 'median': 0.209, 'p90': 0.49, 'p99': 0.93, 'max': 1.72, 'ge1': 0.7, 'ge3': 0.0} covered p50 3.88
+   recorded options + repaired futures {'n': 3973, 'median': 0.53, 'p90': 1.81, 'p99': 2.72, 'max': 3.81, 'ge1': 30.4, 'ge3': 0.48} covered p50/90/max [ 7.  10.7 14.5]
+   fully rebuilt row           {'n': 3973, 'median': 0.554, 'p90': 1.8, 'p99': 2.76, 'max': 3.92, 'ge1': 29.9, 'ge3': 0.65}
+   option part: recorded vs rebuilt, correlation 0.712 median gap 0.144 covered recorded/rebuilt p50 3.86 4.38
+
+=== 2026-12-24 whole session rebuilt with the repair on: seconds 21337
+ |points| whole row {'n': 21337, 'median': 0.677, 'p90': 1.7, 'p99': 2.59, 'max': 3.32, 'ge1': 32.6, 'ge3': 0.21}
+ |points| futures part {'n': 21337, 'median': 0.636, 'p90': 1.63, 'p99': 2.42, 'max': 3.42, 'ge1': 30.2, 'ge3': 0.09}
+ |points| option part {'n': 21337, 'median': 0.209, 'p90': 0.52, 'p99': 0.84, 'max': 1.53, 'ge1': 0.3, 'ge3': 0.0}
+ covered of 15: p10/50/90/99/max [ 5.3 10.1 13.5 14.6 14.8]
+ held: rows 4640
+   recorded (repair off)       {'n': 4640, 'median': 0.225, 'p90': 0.59, 'p99': 1.62, 'max': 2.82, 'ge1': 4.7, 'ge3': 0.0} covered p50 4.26
+   recorded options + repaired futures {'n': 4640, 'median': 0.825, 'p90': 1.73, 'p99': 2.71, 'max': 3.08, 'ge1': 40.2, 'ge3': 0.24} covered p50/90/max [11.1 13.7 14.6]
+   fully rebuilt row           {'n': 4640, 'median': 0.863, 'p90': 1.73, 'p99': 2.74, 'max': 3.11, 'ge1': 41.9, 'ge3': 0.11}
+   option part: recorded vs rebuilt, correlation 0.712 median gap 0.142 covered recorded/rebuilt p50 4.18 4.18
+ flat (every 5th second): rows 2107
+   recorded (repair off)       {'n': 2107, 'median': 0.111, 'p90': 0.48, 'p99': 1.13, 'max': 3.36, 'ge1': 1.2, 'ge3': 0.09} covered p50 3.12
+   recorded options + repaired futures {'n': 2107, 'median': 0.62, 'p90': 1.74, 'p99': 2.49, 'max': 3.2, 'ge1': 30.4, 'ge3': 0.24} covered p50/90/max [ 7.9 13.1 14.7]
+   fully rebuilt row           {'n': 2107, 'median': 0.633, 'p90': 1.75, 'p99': 2.58, 'max': 3.3, 'ge1': 31.3, 'ge3': 0.38}
+   option part: recorded vs rebuilt, correlation 0.656 median gap 0.144 covered recorded/rebuilt p50 3.08 4.25
+
+=== both days together
+held recorded {'n': 8140, 'median': 0.209, 'p90': 0.56, 'p99': 1.51, 'max': 2.82, 'ge1': 3.1, 'ge3': 0.0}
+held repaired {'n': 8140, 'median': 0.71, 'p90': 1.74, 'p99': 2.61, 'max': 3.32, 'ge1': 35.2, 'ge3': 0.27} covered p10/50/90 [ 4.1  8.2 13.5]
+flat recorded {'n': 6080, 'median': 0.18, 'p90': 0.49, 'p99': 0.97, 'max': 3.36, 'ge1': 0.9, 'ge3': 0.03}
+flat repaired {'n': 6080, 'median': 0.558, 'p90': 1.78, 'p99': 2.65, 'max': 3.81, 'ge1': 30.4, 'ge3': 0.39} covered p10/50/90 [ 3.6  7.3 11.9]
+all recorded {'n': 14220, 'median': 0.197, 'p90': 0.53, 'p99': 1.38, 'max': 3.36, 'ge1': 2.2, 'ge3': 0.01}
+all repaired {'n': 14220, 'median': 0.639, 'p90': 1.76, 'p99': 2.64, 'max': 3.81, 'ge1': 33.1, 'ge3': 0.32} covered p10/50/90 [ 3.9  7.8 13.2]
+=== run_tests.sh, 21 page test files, 25 Dec 14:00
+none (): 21 of 21 test files pass, 150 named checks
+card (08_card.patch): 21 of 21 test files pass, 150 named checks
+word (08_word.patch): 21 of 21 test files pass, 150 named checks
+both (08_card.patch 08_word.patch): 21 of 21 test files pass, 150 named checks

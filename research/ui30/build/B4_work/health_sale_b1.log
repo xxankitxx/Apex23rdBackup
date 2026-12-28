@@ -1,0 +1,10 @@
+eval [
+ "0s held | WAITING | view waiting  – |  LIVE · test server · sale 10:26:10 IST · Tab 0.3s · Coverage 15.00/75 · Peers complete · folded · Observer starting Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning true",
+ "0s held | ▲ HOLD | view live HOLD +40 |  LIVE · test server · sale 10:26:11 IST · Tab 0.1s · Coverage 15.00/75 · Peers complete · folded Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning false",
+ "1s held | ▲ HOLD | view live HOLD +30 |  LIVE · test server · sale 10:26:13 IST · Tab 0.3s · Coverage 15.00/75 · Peers complete · folded · Observer response invalid Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning true",
+ "2s held | ▲ HOLD | view live HOLD +30 |  LIVE · test server · sale 10:26:14 IST · Tab 0.1s · Coverage 15.00/75 · Peers complete · folded Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning false",
+ "37s sold | AT THE SALE | view live TOO FEW ANSWERS +55 |  LIVE · test server · sale 10:26:48 IST · Tab 1.2s · last trade on the card · Flat · 2 books listed Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning false",
+ "44s sold | AT THE SALE | view live TAKE +40 |  LIVE · test server · sale 10:26:55 IST · Tab 0.2s · last trade on the card · Flat · 2 books listed Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning false",
+ "50s sold | AT THE SALE | view live TOO FEW ANSWERS +57 |  LIVE · test server · sale 10:27:02 IST · Tab 0.3s · last trade on the card · Flat · 2 books listed Dashboard 171.1 · gateway unverified · observer unverified · Required modules loaded Observer waiting Show scores  | warning false"
+]
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\h_sale_b1.png

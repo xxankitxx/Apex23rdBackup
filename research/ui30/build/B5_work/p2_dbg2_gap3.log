@@ -1,0 +1,142 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_dbg2_gap3.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 2.6,
+ "frames": 103,
+ "frames_with_the_five_laid_out": 103,
+ "longest_frame_ms": 3042,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 112,
+ "without_snapshot": 75,
+ "longest_wait_s": 10.4,
+ "oldest_snapshot_s": 3.5,
+ "over_2_2s": 11,
+ "clears": [],
+ "refused": [
+  [
+   75.8,
+   "ok",
+   0.14,
+   1686,
+   2
+  ],
+  [
+   80.5,
+   "ahead of the page",
+   1.08,
+   1576,
+   3
+  ],
+  [
+   85.5,
+   "ok",
+   -0.18,
+   1912,
+   2
+  ],
+  [
+   89.3,
+   "ahead of the page",
+   0.82,
+   1060,
+   2
+  ],
+  [
+   91.1,
+   "ok",
+   -0.79,
+   1682,
+   1
+  ],
+  [
+   96.7,
+   "ok",
+   -1.44,
+   2321,
+   1
+  ],
+  [
+   99.2,
+   "ok",
+   -1,
+   2389,
+   1.5
+  ],
+  [
+   103.6,
+   "ok",
+   0.2,
+   1711,
+   2
+  ],
+  [
+   106.8,
+   "no answer in 2.4 s",
+   0,
+   3075,
+   0
+  ],
+  [
+   108.6,
+   "ahead of the page",
+   1.47,
+   1774,
+   3.5
+  ],
+  [
+   110.7,
+   "ahead of the page",
+   1,
+   1848,
+   3
+  ],
+  [
+   112.9,
+   "ok",
+   -0.73,
+   2071,
+   1.5
+  ],
+  [
+   115.3,
+   "ok",
+   0.1,
+   2253,
+   2.5
+  ],
+  [
+   118.8,
+   "no answer in 2.4 s",
+   0,
+   3353,
+   0
+  ],
+  [
+   121.3,
+   "ahead of the page",
+   1.42,
+   2239,
+   4
+  ],
+  [
+   126.9,
+   "ahead of the page",
+   3.79,
+   1542,
+   5.5
+  ]
+ ],
+ "counts": {
+  "sessionEvidence · LABEL LIVE -> OLD": 1
+ },
+ "log": [
+  [
+   59.9,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ]
+ ]
+}

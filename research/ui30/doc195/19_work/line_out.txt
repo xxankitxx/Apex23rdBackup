@@ -1,0 +1,21 @@
+0 5 2182 214.3 s
+5 10 2137 148.6 s
+10 15 2172 27.3 s
+15 20 2279 90.5 s
+20 25 1942 26.7 s
+25 30 2183 25.9 s
+30 35 2286 26.9 s
+35 40 2293 28.9 s
+17474 breaks; distance of the middle beyond the line, middle value -0.12 %
+all                  60 s n 17474 | still beyond the line % 64.8 (64.0 to 65.6) equal moment, same distance 50.9 (49.3 to 52.6) difference 13.9 (11.9 to 15.8) | further than at the break % 49.8 (49.2 to 50.4) equal moment 27.0 (11.2 to 41.8) | middle change 0.011 equal moment 1.0
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\ui30\doc195\19_work\g2_line_sum.py", line 12, in <module>
+    print(nm.ljust(20),t,'s n',int(m.sum()),'| still beyond the line %',ci(m,100*X[:,c]),'equal moment, same distance',ci(m,100*X[:,c+1]),'difference',ci(m,100*(X[:,c]-X[:,c+1])),'| further than at the break %',ci(m,100*X[:,c+2]),'equal moment',ci(m,100*X[:,c+3]),'| middle change',round(float(np.median(X[m,c+4])),3),'equal moment',round(float(np.median(X[m,c+5])),3))
+                                                                                                                                                                                                                                                                                                                                                                   ~^^^^^^^
+IndexError: index 19 is out of bounds for axis 1 with size 19
+60 s all 15436 | middle of the quote at the break against the print -0.118 (-0.123 to -0.115) | after 60 s against the print -0.067 (-0.204 to +0.058) | middle to middle +0.107 (-0.030 to +0.229) mean +0.242 | further than at the break, middle to middle 51.2 % against the print 49.1 % beyond the line 67.3 %
+60 s UP 7340 | middle of the quote at the break against the print -0.113 (-0.118 to -0.109) | after 60 s against the print -0.075 (-0.229 to +0.097) | middle to middle +0.087 (-0.071 to +0.236) mean +0.235 | further than at the break, middle to middle 51.0 % against the print 49.0 % beyond the line 66.8 %
+60 s DOWN 8096 | middle of the quote at the break against the print -0.123 (-0.126 to -0.118) | after 60 s against the print -0.061 (-0.233 to +0.088) | middle to middle +0.123 (-0.033 to +0.257) mean +0.248 | further than at the break, middle to middle 51.3 % against the print 49.1 % beyond the line 67.7 %
+180 s all 15413 | middle of the quote at the break against the print -0.118 (-0.123 to -0.115) | after 180 s against the print -0.258 (-0.443 to -0.061) | middle to middle -0.095 (-0.282 to +0.112) mean +0.192 | further than at the break, middle to middle 49.2 % against the print 47.9 % beyond the line 58.7 %
+180 s UP 7324 | middle of the quote at the break against the print -0.113 (-0.118 to -0.109) | after 180 s against the print -0.540 (-0.811 to -0.255) | middle to middle -0.416 (-0.669 to -0.111) mean +0.168 | further than at the break, middle to middle 47.1 % against the print 46.1 % beyond the line 56.6 %
+180 s DOWN 8089 | middle of the quote at the break against the print -0.123 (-0.127 to -0.118) | after 180 s against the print -0.049 (-0.263 to +0.206) | middle to middle +0.143 (-0.092 to +0.417) mean +0.212 | further than at the break, middle to middle 51.1 % against the print 49.6 % beyond the line 60.6 %

@@ -1,0 +1,12 @@
+[
+{"name":"apexbuy","scenario":"full_apex","q":{"at":"09:28:40"},"open":-10,"looks":[
+ {"at":10,"tag":"0cand","sizes":["1366x768","1920x1080"]},
+ {"at":17.7,"tag":"1signal","sizes":["1366x768"],"settle":0.1},
+ {"at":19.5,"tag":"2bought","sizes":["1366x768","1920x1080"]},
+ {"at":30,"tag":"3held","sizes":["1366x768"]}]},
+{"name":"zoom","scenario":"held_win","open":-15,"looks":[
+ {"at":5,"tag":"top","sizes":["1280x720@1.25","1366x768@1.25","1366x768@1.5","1536x864@1.5","1920x1080@1.5"]},
+ {"at":12,"tag":"trades","js":"document.querySelector('#sessionTrades').scrollIntoView({block:'start'})","sizes":["1366x768@1.5","1280x720@1.5"],"after":"scrollTo(0,0)"},
+ {"at":18,"tag":"selling","js":"(()=>{const o=document.querySelector('.lc-own');o.textContent='● SELLING, WAITING FOR A PRICE';const r={W:innerWidth};r.n=__names().places.heading;return r})()","sizes":[]},
+ {"at":19,"tag":"sell2","sizes":["1280x720","1366x768","1920x1080","1280x720@1.25","1366x768@1.5"],"each":"(()=>{const o=document.querySelector('.lc-own');o.textContent='● SELLING, WAITING FOR A PRICE';const L=Object.values(ApexBooks.table).map(x=>x.name).sort((a,b)=>b.length-a.length);const r=__names();document.querySelector('#liveCard .lc-name').textContent='Bank Nifty and Fin Nifty surge, eve of expiry';o.textContent='● SELLING, WAITING FOR A PRICE';return r})()"}]}
+]

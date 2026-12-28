@@ -1,0 +1,290 @@
+[
+{
+"name": "f4open",
+"scenario": "open",
+"q": {
+"at": "09:14:30"
+},
+"open": 0,
+"looks": [
+{
+"at": 20,
+"tag": "r000",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 25,
+"tag": "r001",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 30,
+"tag": "r002",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 35,
+"tag": "r003",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 40,
+"tag": "r004",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 45,
+"tag": "r005",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 50,
+"tag": "r006",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 55,
+"tag": "r007",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 60,
+"tag": "r008",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 65,
+"tag": "r009",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 70,
+"tag": "r010",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 75,
+"tag": "r011",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 80,
+"tag": "091550",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 85,
+"tag": "r013",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 90,
+"tag": "r014",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 95,
+"tag": "r015",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 100,
+"tag": "r016",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 105,
+"tag": "r017",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 110,
+"tag": "r018",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 115,
+"tag": "r019",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 120,
+"tag": "r020",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 125,
+"tag": "r021",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 130,
+"tag": "r022",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 135,
+"tag": "r023",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 140,
+"tag": "r024",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 145,
+"tag": "r025",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 150,
+"tag": "r026",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 155,
+"tag": "r027",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 160,
+"tag": "r028",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 165,
+"tag": "r029",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 170,
+"tag": "r030",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 175,
+"tag": "r031",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 180,
+"tag": "r032",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 185,
+"tag": "r033",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 190,
+"tag": "r034",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 195,
+"tag": "r035",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 200,
+"tag": "r036",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 205,
+"tag": "r037",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 210,
+"tag": "091800",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 215,
+"tag": "r039",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 220,
+"tag": "r040",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 225,
+"tag": "r041",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 230,
+"tag": "r042",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 235,
+"tag": "r043",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 240,
+"tag": "r044",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+},
+{
+"at": 245,
+"tag": "r045",
+"js": "['.lc-name','.lc-leg','.lc-lots','.lc-total','.lc-word','.lc-time'].map(q=>document.querySelector(q)?.textContent||'').join(' | ')+' | tiles '+[...document.querySelectorAll('.lc-tiles b')].map(b=>b.textContent).join(' ')",
+"sizes": []
+}
+]
+}
+]

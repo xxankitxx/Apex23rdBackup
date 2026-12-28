@@ -1,0 +1,216 @@
+{
+ "results": [
+  {
+   "id": "rows 35/105/177 (strip Conductor books vanishes when flat)",
+   "outcome": "mended",
+   "how": "Installed 22:17, app.js. The strip keeps its place. It says one line: no trade on, not compared now, or waiting for data. tests peer171, acceptance171, dashboard_169, doc194_missing_cases_25dec follow."
+  },
+  {
+   "id": "row 62, second half",
+   "outcome": "mended",
+   "how": "22:17, app.js. A comparison that cannot be made says why, in the strip."
+  },
+  {
+   "id": "panels 10/246 and K6-11 (RECORDER STOPPED, FROZEN, FEED SLOW MODE do not reach the header light)",
+   "outcome": "mended",
+   "how": "22:17, app.js. After standing 5 s each turns the light red and stands in the place of Live, with the whole line as tooltip. Counts that never go back stay in the fold."
+  },
+  {
+   "id": "K2-2 (red line LAPTOP CLOCK IS SLOW blinks)",
+   "outcome": "mended",
+   "how": "22:17, app.js. It comes below -1 s and goes only above -0.5 s. K2 ran it again: comes once."
+  },
+  {
+   "id": "K2-3 (score paused for the delay, nobody says why)",
+   "outcome": "mended",
+   "how": "22:17 app.js: the strip says SCORE PAUSED with the reason. 22:46 folds.js: the short form of the note keeps that line."
+  },
+  {
+   "id": "K2-5, K6-12, K2-10 (the word beside the light)",
+   "outcome": "mended",
+   "how": "22:17, app.js. No new data stands and is not written over. Before 09:15 a pause is Live, not red. After the close: Session over."
+  },
+  {
+   "id": "row 40 (forecast fold prints its own HOLD/WAIT)",
+   "outcome": "mended",
+   "how": "22:17, app.js. The forecaster's own orders are not printed. tests/js/lab_payload_contract_test.js follows."
+  },
+  {
+   "id": "rows 60/96 (unreadable trades left out of the sum without a word)",
+   "outcome": "mended",
+   "how": "22:17, app.js. The line says how many are not counted."
+  },
+  {
+   "id": "panel 222 (swSig)",
+   "outcome": "mended",
+   "how": "22:17, app.js. A day without a spike says: No spike yet today."
+  },
+  {
+   "id": "panel 59 (full-size prices in every row)",
+   "outcome": "mended",
+   "how": "22:17, app.js. The basis is the tooltip. It is printed only when it is another basis. tests/ideas184_accounts.cjs follows."
+  },
+  {
+   "id": "K6-15 and K5-14 (a best below zero after the sale)",
+   "outcome": "mended",
+   "how": "22:17, app.js. One line. A trade that never paid its charges has no best."
+  },
+  {
+   "id": "K6-7 (a page that lags behind its own stream says Live)",
+   "outcome": "mended",
+   "how": "22:17, app.js. A copy that waited over 1.5 s longer than the quickest is thrown away unread, for 5 s at most."
+  },
+  {
+   "id": "K6-6 (a tab left open keeps yesterday's page)",
+   "outcome": "mended",
+   "how": "22:17, app.js. After a connection a tab from an older version loads the page again, once."
+  },
+  {
+   "id": "K2-1 page half, K2-6, K2-9",
+   "outcome": "mended",
+   "how": "22:17, app.js. A page opened while the engine is away takes the last publication, marked. The option list is read again after every connection. A page opened in a pause knows the price's age."
+  },
+  {
+   "id": "row 235 (day's high and low in the header)",
+   "outcome": "mended",
+   "how": "Final form 00:06: one small line under the Nifty figure, Fut H 25,515.80 L 25,393.00, the fold's two figures. It hangs under the tile and takes no room. Header line 44 px, no overflow, at 1366 and 1920. Pictures mend_page/pics/m4_held_1366.png (1366x768) and m4_flat_1920.png (1920x1080). My first form of 22:46 was wrong: see K2-17."
+  },
+  {
+   "id": "row 3, the word FEAR",
+   "outcome": "mended",
+   "how": "00:06. FEAR stands under the VIX figure when the VIX is at 24 or above. Same small line, no room taken."
+  },
+  {
+   "id": "row 3, the VIX change",
+   "outcome": "left",
+   "how": "It needs yesterday's close. The engine sends vix_prev None (engine_main.py 4121, not my file). The page shows the change in the same place by itself once it comes."
+  },
+  {
+   "id": "K2-17 A (header links come and go since my 22:46 header)",
+   "outcome": "mended",
+   "how": "00:06, mk.py and css.py to index.html and style.css. Cause: my two boxes in the line took the links' spare room. They are out of the line. Links are again as panel 4 says: Trades, Scores at 1366; Trade, Trades, Scores at 1536; all six at 1920, with the longest texts too. Watch 70 s at 1536 and 60 s at 1366: nothing came or went. Before: Scores went twice at 1536."
+  },
+  {
+   "id": "K2-18 A (Fut H wrong all day when the page was open before 09:15)",
+   "outcome": "mended",
+   "how": "00:06 and 00:12, app.js. The engine's high and low are taken as they are. A price counts only after the engine's first ones. Before 09:15 header and fold show none."
+  },
+  {
+   "id": "K2-19, page half (VIX change restarts at 0.00 with every F5)",
+   "outcome": "mended",
+   "how": "00:06, app.js. No change counted from the page's own first reading is shown any more."
+  },
+  {
+   "id": "K2-14 (red Frozen quotes after 15:30 on expiry days)",
+   "outcome": "mended",
+   "how": "00:06, app.js, K2's own lines. Stays Live. Still red before 15:30, on other days, and for a stopped recorder."
+  },
+  {
+   "id": "K2-11 (closing auction, no word on the index)",
+   "outcome": "mended",
+   "how": "00:06, app.js. The label reads Nifty, auction while the phase is CAS. No link is lost at nine widths."
+  },
+  {
+   "id": "K2-22 B (the card prints the engine's words for a pause)",
+   "outcome": "mended",
+   "how": "00:20, app.js, K2's own three replacements. The card says: waiting for fresh futures prices, and so on. Seen on the page in a data gap: prices are stopped or just back."
+  },
+  {
+   "id": "row 175 (#labif never filled)",
+   "outcome": "mended",
+   "how": "22:46, app.js and css.py. One row for the held option: what it gains or loses in 5 minutes for each Nifty move. Shown with a fixture; the rig's forecast has no held option."
+  },
+  {
+   "id": "K6-14 (outside font server holds the page back)",
+   "outcome": "mended",
+   "how": "22:46, mk.py. The font style sheet no longer blocks the first drawing."
+  },
+  {
+   "id": "K5-4",
+   "outcome": "mended",
+   "how": "23:07, app.js. The day's figure says today, not with this trade. tests ideas184_accounts and ideas186_accounts follow."
+  },
+  {
+   "id": "K5-7",
+   "outcome": "mended",
+   "how": "23:07, commentary.js. A remark stands its minute before a warning replaces it. Words FOR and AGAINST. tests/panels_25dec.cjs line 59 follows."
+  },
+  {
+   "id": "K5-17 and K4-1",
+   "outcome": "mended",
+   "how": "23:07, css.py and app.js. LAST TRADE box takes a second line instead of cutting a word. Events tag reads Holding up."
+  },
+  {
+   "id": "K5-11",
+   "outcome": "mended",
+   "how": "23:07, app.js. The strip says in words that an option holds up, and whether it is the held one."
+  },
+  {
+   "id": "K5-15, CALL and PUT",
+   "outcome": "mended",
+   "how": "23:07, app.js. Trade band, trigger text and events list say CALL and PUT."
+  },
+  {
+   "id": "K5-15, the word RAW and the health-table file names",
+   "outcome": "left",
+   "how": "The proposed No-rules book is not what the event is. The file names are in dashboard-health.js, not my file."
+  },
+  {
+   "id": "K4-9, K4-10, K4-11, K4-12",
+   "outcome": "mended",
+   "how": "23:07. Lighter small red PUT. Label over the nine other bank and finance stocks. Best with a unit and a tooltip. Nifty tooltip no longer names a champion book."
+  },
+  {
+   "id": "K4-4 (B)",
+   "outcome": "left",
+   "how": "The words account paid, rule price, top quote are the engine's own, shared with insights.js and many tests. Changing app.js alone gives two vocabularies."
+  },
+  {
+   "id": "K5-16 (C)",
+   "outcome": "left",
+   "how": "It takes two lights off the first screen of docs/194. Untried. The owner's call."
+  },
+  {
+   "id": "K4-7 (C)",
+   "outcome": "left",
+   "how": "The one CSS rule is untried on the present page and part of the cost is in dashboard-health.js and insights.js."
+  },
+  {
+   "id": "order of won and lost",
+   "outcome": "left",
+   "how": "Left as it is, as told. The owner decides."
+  },
+  {
+   "id": "K1-9, K1-10, K3-3, K3-6, K3-9, K3-10, K3-12, K3-13",
+   "outcome": "left",
+   "how": "Already mended and installed by the coordinator (MENDED.md 20:16). Not touched."
+  }
+ ],
+ "tests": [
+  "Real tree after the last install (00:20), sh mend_page/runtests.sh D:/ApexOptions: 27 node files pass, 0 fail: dashboard_169, doc194_call_order_25dec, exit_rail_24dec, ideas184_accounts, ideas184_model, ideas184_surfaces, ideas186_accounts, lab_day_25dec, live187_panel, mend_page_25dec, page188_cost, peer171, plain_reasons_24dec, sold_receipt_25dec, test174_ui, trade_view_25dec, ui188_glance, panels_25dec, doc194_missing_cases_25dec, mend_25dec, live_view_25dec, live_card_25dec, acceptance171, health_card_25dec, mend_score_25dec, mend_score2_25dec, mend_page2_25dec. The same result after 00:06 and after 00:12.",
+  "tests/mend_page2_25dec.cjs: PASS 39 cases. Each new case failed before its mend: 6 of 38 on the page of 23:07, 1 of 38 on the page of 00:06, 1 of 39 on the page of 00:12.",
+  "tests/trade_view_25dec.cjs: PASS 12 cases.",
+  "tests/js/lab_payload_contract_test.js: 138 checks passed.",
+  "Fenced pytest in the real tree, own APEX_PORT 18873: test_page_25dec, test_ui_layout, test_header_atm, test_laptop_24dec, test_live187_panel, test_best_tile, test_ideas184_accounts, test_forecast_repairs and 12 single tests that read my files: 105 passed, 1 skipped. Run three times: after 00:06, 00:12 and 00:20. After 23:07 it was also 105 passed, 1 skipped.",
+  "On my copy only, 5 Python files: 33 passed, 4 failed, 2 errors. The six need the real tree (apex imports, run_apex). Same six as before my first change.",
+  "Header measure, node mend_page/head9.mjs flat check: 9 widths (1280 to 2560) x 9 sets of the longest texts = 81 cells, 0 faults. Log mend_page/run/head_check_m4.txt.",
+  "Pixel rows of the small lines, mend_page/rows9.py on 18 header strips: 0 faults. Glyph rows 33 to 42 of 44, at least 2 dark rows under the tile's own line.",
+  "Header watch on a held trade: 70 s at 1536 px, 283 looks, nothing came or went. 60 s at 1366 px, 238 looks, nothing came or went.",
+  "tests/js/voice_card_test.js: not a standalone test, it needs a path argument and stops the same way in the real tree. voice.js is unchanged."
+ ],
+ "problems": [
+  "My own fault: the header I installed at 22:46 (rows 235 and 3 as two boxes in the line) caused K2-17, grade A. It stood until 00:06, about 80 minutes. With long figures no link was left at 1366.",
+  "Row 3 is only half done. The VIX change needs one line in apex/engine_main.py 4121 (vix_prev is always None). K2.md gives the line. Not my file.",
+  "The small line under the Nifty figure is tight: its comma tails end 1 pixel row above the header line's lower edge. It is readable in both pictures. Its place is a matter of taste for the owner.",
+  "K2-14 as K2 wrote it: on an expiry day after 15:30 the header never says Frozen quotes, also not for a true freeze of other contracts until 15:45. The fold still lists them and No new data still works.",
+  "K2-11: the label Nifty, auction makes the tile about 50 px wider from 15:30 to 15:45. No link is lost at nine widths with the longest texts.",
+  "Expectations I changed, each because the old behaviour was called wrong: peer171, acceptance171, dashboard_169, doc194_missing_cases_25dec and its twin in research/ui30/check (strip hidden when flat); ideas184_accounts (result basis as tooltip; with this trade to today); ideas186_accounts (today); panels_25dec line 59 (a warning no longer at once); lab_payload_contract_test.js 128 and 180 (HOLD/WAIT not printed); three cases of my own mend_page2_25dec.cjs of 22:46 (the two boxes, the VIX change from the first reading).",
+  "research/ui30/build/B6_work/mk.py and css.py are changed. They make the installed index.html and style.css byte for byte. Old versions are in mend_page/before/.",
+  "Not my files, still open: live-card.js (K2-15, K2-16, K2-23, K2-1 card half, K6-10); insights.js (K2-20, K2-23); tests/ideas182_panels.cjs fails since the 23:20 install of session-panel.js (K2-21); dashboard-health.js (Peers inactive, file names in the health table); engine words account paid and top quote (K4-4).",
+  "Nothing was seen live. All proof is on the test server with recorded data, on unit tests with the page's real functions, and on tester K2's runs.",
+  "The test server cannot set health faults nor a held option in its forecast. Panels 10/246 are proven by unit tests, row 175 with a fixture.",
+  "The header light can be red beside Live when the oldest tick is over 3 s old. That rule is older than my work. Seen once with heavy folds open.",
+  "graphify update was not run, as told. The graph is stale for app.js.",
+  "My test server on port 8873 is stopped (I stopped only my own process). No Chrome of mine is left. No half-written file is left."
+ ]
+}

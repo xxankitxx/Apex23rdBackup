@@ -1,0 +1,25 @@
+334 account trades                 n   333 | ask 1-2 s later against the written ask: mean +0.080 % (-0.063 to +0.218), 2-3 s +0.015 % | last print over the mid: mean -0.001 % | when the print is 0.3 % over the mid (n 59): next ask +0.78 %; 0.3 % under (n 50): -1.00 % | slope 0.93
+  the 8 with true fills            n     8 | ask 1-2 s later against the written ask: mean +0.578 % (+0.272 to +0.884), 2-3 s +0.618 % | last print over the mid: mean +0.673 % | when the print is 0.3 % over the mid (n 6): next ask +0.73 %; 0.3 % under (n 0): +nan % | slope 0.77
+  the 326 before                   n   325 | ask 1-2 s later against the written ask: mean +0.068 % (-0.079 to +0.199), 2-3 s -0.000 % | last print over the mid: mean -0.018 % | when the print is 0.3 % over the mid (n 53): next ask +0.78 %; 0.3 % under (n 50): -1.00 % | slope 0.94
+apex_edge                          n    99 | ask 1-2 s later against the written ask: mean +0.078 % (-0.154 to +0.294), 2-3 s +0.004 % | last print over the mid: mean -0.118 % | when the print is 0.3 % over the mid (n 13): next ask +0.50 %; 0.3 % under (n 21): -0.64 % | slope 0.78
+spot_orb45                         n    47 | ask 1-2 s later against the written ask: mean +0.408 % (+0.167 to +0.691), 2-3 s +0.287 % | last print over the mid: mean +0.372 % | when the print is 0.3 % over the mid (n 18): next ask +0.91 %; 0.3 % under (n 3): -0.80 % | slope 0.74
+noise_brk                          n    26 | ask 1-2 s later against the written ask: mean +0.169 % (-0.116 to +0.478), 2-3 s -0.031 % | last print over the mid: mean +0.013 % | when the print is 0.3 % over the mid (n 3): next ask +0.58 %; 0.3 % under (n 2): -0.20 % | slope 0.88
+c20_9y                             n   175 | ask 1-2 s later against the written ask: mean -0.061 % (-0.205 to +0.073), 2-3 s -0.020 % | last print over the mid: mean +0.043 % | when the print is 0.3 % over the mid (n 33): next ask +0.54 %; 0.3 % under (n 29): -0.82 % | slope 0.43
+ts_c20_9y                          n   156 | ask 1-2 s later against the written ask: mean -0.040 % (-0.206 to +0.100), 2-3 s +0.006 % | last print over the mid: mean +0.048 % | when the print is 0.3 % over the mid (n 29): next ask +0.55 %; 0.3 % under (n 27): -0.80 % | slope 0.39
+random_entry                       n   255 | ask 1-2 s later against the written ask: mean +0.011 % (-0.063 to +0.097), 2-3 s -0.034 % | last print over the mid: mean +0.031 % | when the print is 0.3 % over the mid (n 31): next ask +0.63 %; 0.3 % under (n 32): -0.57 % | slope 0.85
+the live pair together             n   146 | ask 1-2 s later against the written ask: mean +0.184 % (+0.023 to +0.348), 2-3 s +0.095 % | last print over the mid: mean +0.040 % | when the print is 0.3 % over the mid (n 31): next ask +0.74 %; 0.3 % under (n 24): -0.66 % | slope 0.75
+every distinct purchase            n 24995 | ask 1-2 s later against the written ask: mean +0.035 % (+0.020 to +0.049), 2-3 s +0.034 % | last print over the mid: mean +0.032 % | when the print is 0.3 % over the mid (n 4124): next ask +0.81 %; 0.3 % under (n 3519): -0.72 % | slope 0.96
+
+true-fill rows 470 distinct purchases 60 basis in {'sweep': 335, 'touch': 135} basis out {'sweep': 344, 'touch': 126}
+distinct true-fill purchases: next ask above the price booked, mean 0.0 % median -0.009 % ; share dearer 47 % ; n 60 ; 95 % (2 days only, not meaningful by day)
+
+the 8 account true fills: booked [174.01, 171.55, 182.55, 147.93, 135.7, 149.9, 154.06, 138.6] 
+ ask 1-2 s later [174.35, 173.65, 184.45, 149.4, 136.25, 150.65, 154.05, 138.85] 
+ difference Rs [176.0, 1092.0, 1111.0, 959.0, 393.0, 585.0, -10.0, 211.0] sum 4517 ; recorded net of the 8 23714 basis ['sweep', 'sweep', 'touch', 'sweep', 'touch', 'touch', 'sweep', 'touch']
+ sold at [154.12, 208.39, 165.61, 159.15, 165.25, 167.45, 138.52, 136.55] 
+ bid 1-2 s later [155.2, 208.65, 166.1, 159.35, 165.3, 167.65, 138.55, 136.5] 
+ difference Rs [562.0, 136.0, 289.0, 133.0, 36.0, 156.0, 26.0, -42.0] sum 1297
+
+real	1m7.017s
+user	0m0.093s
+sys	0m0.404s

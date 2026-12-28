@@ -1,0 +1,69 @@
+'use strict';
+// docs/194 section 4, ideas 4 to 6. Constructed publications only. Copy to tests/ (SRC = another static folder).
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const dir=process.env.SRC||path.join(__dirname,'../apex/static');
+const load=(...names)=>{const w={niftyBreadth:[]};for(const n of names)new Function('window',fs.readFileSync(path.join(dir,n),'utf8'))(w);return w;};
+const day='2026-12-24',expiry='2026-12-29',T=Date.parse(day+'T10:00:00+05:30')/1000;
+const ist=t=>new Date((t+19800)*1000).toISOString().slice(0,19).replace('T',' ');
+let bad=0;const check=(n,f)=>{try{f();console.log('ok',n);}catch(e){bad++;console.error('FAIL',n,'·',e.message.split('\n')[0]);}};
+const base=t=>({now:ist(t),published_s:t,mode:'live',feed:'LIVE',w0:expiry,reconnects:0,blackout:{on:false,gaps_today:0},health:{lag_s:.1},eq:[]});
+
+// idea 5 · support is only tested when the futures history survives ordinary prints
+const L=load('insight-levels.js').ApexLevels;
+const fut=(t,px,stamp=t,over={})=>L({...base(t),fut_ltp:px,fut_age:.1,fut_trade_stamp_s:stamp,
+  fut_trade_age_s:stamp>t?null:t-stamp,atm:25000,...over},'CE',{}).structure;
+const PATH=[25030,25030,25012,25001,25000,25001,25012,25020];        // comes to 25000, holds, leaves
+check('S/R · one print stamped a second earlier does not erase a held level',()=>{
+  L.reset();PATH.forEach((p,i)=>fut(T+i,p));
+  assert.equal(fut(T+8,25020).reactions.FUT.support?.count,1);
+  assert.equal(fut(T+9,25020,T+7).reactions.FUT.support?.count,1);
+});
+check('S/R · a stamp one second ahead of the laptop is not a gap',()=>{
+  L.reset();PATH.forEach((p,i)=>fut(T+i+.5,p,i===4?T+i+1:T+i));
+  assert.equal(fut(T+8.5,25020,T+8).reactions.FUT?.support?.count,1);
+});
+check('S/R · eight seconds without a trade, quotes still arriving, is not a gap',()=>{
+  L.reset();let i=0;for(const p of PATH.slice(0,5))fut(T+i++,p);
+  const last=T+i-1;for(;i<12;i++)fut(T+i,25000,last);
+  for(const p of [25001,25012,25020])fut(T+i++,p);
+  const r=fut(T+i,25020);assert.equal(r.reactions.FUT.support?.count,1);assert.equal(r.facts.record.gaps,0);
+});
+check('S/R control · a silent quote, a counted gap and a real rewind still restart the watch',()=>{
+  L.reset();PATH.slice(0,5).forEach((p,i)=>fut(T+i,p));
+  for(let i=5;i<12;i++)fut(T+i,25000,T+4,{fut_age:i-4+5});
+  fut(T+12,25001);fut(T+13,25012);let r=fut(T+14,25020);
+  assert.equal(r.reactions.FUT.support,null);assert.equal(r.facts.record.gaps,1);
+  L.reset();PATH.forEach((p,i)=>fut(T+i,p));assert.equal(fut(T+3,25020).reactions.FUT.support,null);
+});
+
+// idea 4 · open interest
+const F=load('insight-flows.js').ApexFlows;
+const strikes=Array.from({length:21},(_,i)=>24500+50*i);
+const oi=(t,stamp,shift,spot=25000)=>F({...base(t),atm:Math.round(spot/50)*50,spot,heroes:[],chain_expiry:expiry,chain_stamp_s:stamp,
+  pressure:{chain_age:t-stamp,pair_skew_s:2},chain:strikes.map(k=>[k,100000+(shift?.[0]||0),100000+(shift?.[1]||0)])},'CE',{}).position;
+const poll=(n,shift,spot)=>{let r;for(let i=0;i<100;i+=4)r=oi(T+100*n+i+1,T+100*n,shift,spot);return r;};
+check('OI · a repeated broker chain is no reading, not a covered zero',()=>{
+  F.reset();poll(0);assert.ok(poll(1,[500,900]).quality>0);
+  for(let n=2;n<6;n++)poll(n,[500,900]);
+  const r=poll(6,[500,900]);assert.equal(r.quality,0);assert.equal(r.value,null);
+});
+check('OI · twenty minutes of change is not scored as one 100 s step',()=>{
+  F.reset();poll(0);for(let n=1;n<12;n++)poll(n);
+  const r=poll(12,[4000,-1000]);assert.equal(r.quality,0,'value '+r.value);
+  assert.ok(poll(13,[4100,-900]).quality>0);
+});
+check('OI control · a moving centre alone and equal offsetting changes give no direction',()=>{
+  F.reset();poll(0,[0,0],25000);
+  let r=oi(T+101,T+100,null,25200);assert.ok(!r.value);
+  F.reset();const two=(t,st,d)=>F({...base(t),atm:25000,spot:25000,heroes:[],chain_expiry:expiry,chain_stamp_s:st,pressure:{chain_age:t-st,pair_skew_s:2},
+    chain:strikes.map((k,i)=>[k,100000+(i===10?d:i===11?-d:0),100000])},'CE',{}).position;
+  two(T+1,T,0);r=two(T+101,T+100,5000);assert.equal(r.value,0);assert.ok(r.quality>0);
+});
+
+// idea 6 · the words beside a zero (the page's own lines, run as they stand)
+check('Sellers · a zero from two disagreeing methods is not called quiet',()=>{
+  const src=fs.readFileSync(path.join(dir,'insights.js'),'utf8'),a=src.indexOf('const state6='),b=src.lastIndexOf('\n',src.lastIndexOf('const rec6',a)>0?src.lastIndexOf('const rec6',a):a);
+  const say=(m,f)=>new Function('r',src.slice(b,src.indexOf(';',a)+1)+'return state6;')({id:'sellers',quality:1,value:0,facts:{record:{sell_value_moving:m,sell_value_fixed:f,sell_templates_stressed:5}}});
+  assert.match(say(12,-9),/unclear/);assert.doesNotMatch(say(0,0),/no seller stress/);
+});
+process.exitCode=bad?1:0;

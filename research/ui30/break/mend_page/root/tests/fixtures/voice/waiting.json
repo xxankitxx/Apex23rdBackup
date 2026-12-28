@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "t": 1793937950.0,
+ "time": "09:35:50",
+ "lead": "c20_9y",
+ "capital": 100000,
+ "day": {
+  "trades": 0,
+  "won": 0,
+  "pnl_rs": 0
+ },
+ "recent": [],
+ "avwap": null,
+ "trigger": {
+  "mode": "normal",
+  "pb_entry": true,
+  "need_pts": 40.0,
+  "window_min": 20,
+  "vel_min": 20,
+  "fwd": 25000.0,
+  "t0": "09:16",
+  "t1": "15:00",
+  "hm": 575.8333333333334,
+  "hi": 25000.0,
+  "lo": 25000.0,
+  "range_pts": 0.0,
+  "move_pts": 0.0,
+  "gap_hi": 0.0,
+  "gap_lo": 0.0,
+  "warm": false,
+  "ready_at": "09:35",
+  "cool_left_s": 0,
+  "p_fire": {
+   "m5": 0.01,
+   "m10": 0.06,
+   "m15": 0.12
+  },
+  "progress": 0.0
+ },
+ "mode": "WAITING",
+ "books": [
+  {
+   "book": "c20_9y",
+   "ready": true,
+   "veto": null,
+   "text": "ready"
+  }
+ ],
+ "would_buy": null,
+ "headline": "I am flat. I need a 40-pt move of the forward in 20 min to a new 20-min high or low.",
+ "lines": [
+  "The forward has moved +0 pts and sits 0 pts under its high. 20-min range 0 pts.",
+  "From here I fired within 10 minutes about 1 time in 10 (normal days 19 Oct to 11 Nov; slower in the last week)."
+ ],
+ "now": {
+  "score": 0,
+  "side": null,
+  "readings": [
+   {
+    "key": "band",
+    "name": "Usual range for this time of day",
+    "dir": 0,
+    "text": "25,000 is inside 24,438 to 25,096"
+   },
+   {
+    "key": "range",
+    "name": "First 45 minutes' range",
+    "dir": 0,
+    "text": "forming until 10:00"
+   },
+   {
+    "key": "move",
+    "name": "Last 20 minutes",
+    "dir": 0,
+    "text": "+0 points (20 needed)"
+   },
+   {
+    "key": "avg",
+    "name": "Against today's average",
+    "dir": 0,
+    "text": "+0 points from 25,000 (10 needed)"
+   }
+  ],
+  "expiry": false,
+  "record": null,
+  "buy": null
+ },
+ "commentary": "I am flat. I need a 40-pt move of the forward in 20 min to a new 20-min high or low. The forward has moved +0 pts and sits 0 pts under its high. 20-min range 0 pts. From here I fired within 10 minutes about 1 time in 10 (normal days 19 Oct to 11 Nov; slower in the last week). The trigger and book-readiness indicators show which conditions are still missing. A market move without an eligible pool trigger does not become an order, and a ready setup still needs a valid contract and an eligible fill. The Forecast Lab describes a separate market view; the live Conductor does not read it. Heavyweight, sister-index and Greek observations are not additional entry permissions unless the owning book or its admitted rule explicitly uses them. No probability of profit is implied by this commentary."
+}

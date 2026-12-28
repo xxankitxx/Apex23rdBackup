@@ -1,0 +1,2 @@
+(async()=>{document.querySelectorAll('details').forEach(d=>d.open=true);await new Promise(r=>setTimeout(r,1500));
+return [...document.querySelectorAll('.mm-wrap,.sessionTable,table.ins-facts,.lab-scroll,.trades,.sh-wrap')].filter(e=>e.checkVisibility()).map(e=>[(e.closest('[id]')?.id||'?')+' .'+String(e.className).slice(0,26),e.clientWidth,e.scrollWidth,Math.round(e.getBoundingClientRect().height),e.scrollWidth>e.clientWidth+1?'SCROLLS':'fits']);})()

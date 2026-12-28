@@ -1,0 +1,60 @@
+{
+ "c150-tcard": {
+  "hidden": false,
+  "x": 22,
+  "y": 1874.375,
+  "w": 1492,
+  "h": 672.875,
+  "words": 259,
+  "small": 13,
+  "texts": 73,
+  "min": 11,
+  "cut": [],
+  "anc": "",
+  "t": "TRADE CARD\nDesk observations · see the position above for net profit probability\nPullback · 25400 put · paid ₹154.05 at 11:06:54 · desks as of 15:44\nTODAY'S THREE BEST OTHER BOOKS\nYour trade's book, Pullback: place 30 of 122 today, +21.0 %\n2 with you · 0 against · 1 flat\n1\nt28_d46_fill\n4 trades · 1 lost, 3 won\n+35.6 %\nTODAY\nWITH YOU\nput since 11:06\n2\nt28_fill\n5 trades · 0 lost, 5 won\n+31.0 %\nTODAY\nWITH YOU\nput since 11:06\n3\nedge_breakout\n3 trades · 1 lost, 2 won\n+28.9 %\nTODAY\nFLAT\nno trade open\nFIVE DESKS · A LIGHT IS ON ONLY WHEN THE RECORD DIFFERS\n0 of 19 readings differ from the usual record\nBase record\n4 readings · no edge\nWHERE IN THE EXPIRY WEEK\n5 days to expiry\nMove before entry\n3 readings · too few trades\nFORWARD, LAST 30 MINUTES\nno reading yet\nOption sellers\n4 readings · no edge\nWHERE YOUR SELLERS START LOSING\n25,277 · 31 points below the index\nSettle level\n4 readings · no edge\nINDEX AGAINST THE SETTLE LEVEL\nsettle level 25,400, index 92 points below\nNew money\n4 readings · no edge\nRUPEES ALREADY IN THE MONEY\nputs ₹1,437 cr, calls ₹561 cr in the money (72 % on your side)\nLEVELS\nyour put gains as the index falls\nmost puts 25,000\nsellers lose past 25,277\nsettle level 25,400\nmost calls 26,000\nINDEX 25,308.4\n30 min\n−8\nyour way\nbreak-even at expiry\n25,246\nDETAILS: ALL 19 READINGS AND THE SMALL PRINT"
+ },
+ "c150-swatch": {
+  "hidden": false,
+  "x": 22,
+  "y": 4115.078125,
+  "w": 1492,
+  "h": 234.234375,
+  "words": 121,
+  "small": 5,
+  "texts": 17,
+  "min": 11,
+  "cut": [],
+  "anc": "",
+  "t": "SIDE WATCH\nthe call and put charts against yesterday's average-price line · display only\n2026-12-24 · 15:30 · line anchored 2026-12-23 09:15 · 2 candles not watched (restart)\nCALLS\nCHART AGAINST\nput last held above its line\nPUTS\nCHART IN FAVOUR\nboth last whole candles aligned\nIN-THE-MONEY PUT\n25450 PE 199.2 is 40.5 % over its line 141.8 · candles above since 10:15\nIN-THE-MONEY CALL\n25200 CE 175.8 is 27.6 % under its line 242.9 · candles below since 10:00\n\nEach badge comes from the last 15-minute candle that stayed wholly on one side of its line, so it can be old. LIVE scores has the newest tests.\n\nAnchor confirmations & nearby levels\n25400 PE · AVWAP -73.33 · Levels -2.13"
+ },
+ "c150-cmt": {
+  "hidden": false,
+  "x": 22,
+  "y": 3630.5,
+  "w": 1492,
+  "h": 448.578125,
+  "words": 693,
+  "small": 28,
+  "texts": 183,
+  "min": 11,
+  "cut": [
+   "3 names just jumped the other way together: LT, BA"
+  ],
+  "anc": "",
+  "t": "the option is close to 138.65, where it is sold\n11:09:54\nENTRY 11:06:54 · 154.05\nBEST +0.15 · NOW 2m 59s\n11:09:54\n\n3 names just jumped the other way together: LT, BAJFINANCE, HINDUNILVR. The print has not reacted yet.\n\n11:09:43\n\n11 of 14 heavyweights are against you. The index print is the only thing on your side.\n\n11:09:34\n\nNo single name took this back — the give-back is spread across 14 stocks, biggest HDFCBANK at 4.0.\n\n11:09:30\n\nThe stock-futures basket moved 5.0 points more than cash in the last 15 s.\n\n11:09:28\n\n12 of 14 heavyweights are against you. The index print is the only thing on your side.\n\n11:09:24\n\nVolume has dried up in 10 of 14 names (under half their 15-s baseline).\n\n11:09:22\n\nThe basket has turned: 12 heavyweights against you, 0 with. HDFCBANK (-0.15 %) is the one ruining this trade.\n\n11:09:18\n\nThe ask in M&M was pulled, not eaten — the resting orders walked away.\n\n11:09:15\n\nThe basket turned: HDFCBANK (-4.0) leads 10 stocks against you, only 0 still help.\n\n11:09:12\n\nM&M: 80 seconds of sellers hitting the bid. Someone wants it lower.\n\n11:09:09\n\n11 of 14 heavyweights are against you. The index print is the only thing on your side.\n\n11:09:00\n\nStock futures are lagging the cash names by 5.8 basket points.\n\n11:08:57\n\n2.0 min since the last best. Spot needs 0.06 pts/min just to pay theta. Watching, not flinching.\n\n11:08:56\n\nNot a reversal in one stock; a general exhale. 0 still with you.\n\n11:08:54\n\nThe basket has voted: 10 names the other way.\n\n11:08:47\n\nAXISBANK is being hit against you for 120 s — that is where the other side is working.\n\n11:08:46\n\nThe asks on your contract are drain-fast — quantity drain-fast, orders drain-fast, imbalance +0.22.\n\n11:08:45\n\nThe biggest bank is not with you: HDFCBANK -4.1. The trade is winning in spite of it, not because of it.\n\n11:08:38\n\nThe basket has voted: 13 names the other way.\n\n11:08:37\n\nThe fight is in ICICIBANK: buyers hitting it for 110 seconds, -2.7 against you.\n\n11:08:35\n\nNote the weight: ICICIBANK (9.1 % of Nifty) is +0.12 % the wrong way. It does not take much from it to undo the rest.\n\n11:08:34\n\nNot a reversal in one stock; a general exhale. 1 still with you.\n\n11:08:33\n\nThe basket has turned: 10 heavyweights against you, 0 with. BAJFINANCE (-0.13 %) is the one ruining this trade.\n\n11:08:28\n\nHDFCBANK reversed the trade: 4.0 points back since 11:06:56.\n\n11:08:23\n\nThe basket turned: HDFCBANK (-4.3) leads 8 stocks against you, only 0 still help.\n\n11:08:21\n\nHDFCBANK is against you, and it is 10.4 % of the index — the heaviest name you track is on the other side.\n\n11:08:14\n\nThe clock is generous t"
+ },
+ "c150-voicecard": {
+  "hidden": false,
+  "x": 22,
+  "y": 2883.515625,
+  "w": 1492,
+  "h": 728.984375,
+  "words": 246,
+  "small": 7,
+  "texts": 56,
+  "min": 11,
+  "cut": [],
+  "anc": "",
+  "t": "HOLD\nWHAT I WOULD DO NOW\ntoday 0 trades, 0 won, ₹0 · capital ₹1,00,000 · 11:10:01\nWHICH SIDE NOW\nPUT\n3 more of 4 readings this way · display only\n\nNo fresh quote for a put near the money.\n\nnot counted yet\n\n▼ PUT\nband\n▼ PUT\nrange\n– neither\nmove\n▼ PUT\navg\n\nTHE ACCOUNT'S OPEN TRADE\n\nHolding 13 lots of the 25,400 put, from Pullback.\n\nMARKET CONDITIONS FOR THIS TRADE\nCONDITIONS AGAINST THIS TRADE\n1 with it, 4 against it, of 5 readings\n\n57 % lost of 91 trades that read this way · all trades: 53 %\nLeader book, not this account\n\n✘ AGAINST IT\nheavyweights\n✘ AGAINST IT\nbreadth\n✘ AGAINST IT\nBank Nifty\n✘ AGAINST IT\nNifty\n✔ WITH IT\naverage price\nGIVEN BY\nPullback book\napex_edge\nWHAT IT DOES\nbuys a pullback to a level after an impulse\nENTERED\n11:06:54\nHELD FOR\n3 min 07 s\n\nThis is Pullback's trade, held for 3 minutes. The account is at −7.8 % before charges; by the rule's price it is −7.8 %. It sells at the first of these: at +20 % (184.86); at −10 % (138.65); after 26 minutes more, and never later than 15:00.\n\nExit rules · Pullback book (apex_edge) · levels are triggers, not guaranteed fills\n\npremium target +20 %\nLTP 184.86\npremium stop -10 %\nLTP 138.65\nhold clock\n26 min left\nforced flat\nat 15:00\nMore the full explanation · past records · five-day average prices"
+ }
+}

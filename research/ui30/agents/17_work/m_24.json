@@ -1,0 +1,76 @@
+{
+ "H": 7028,
+ "stale": "",
+ "trigger": {
+  "x": 22,
+  "y": 2820,
+  "w": 495,
+  "h": 924,
+  "words": 101,
+  "nums": 6,
+  "small": 0,
+  "min": 13,
+  "cut": [],
+  "text": "No signal qualifies yet.\n\nMarket: warming (efficiency 0.13, breadth 67%, VWAP stretch p91, activity p90) — learning today's scale.\n\nMove down, 64 s old. Heavyweights and futures moved together, first was HDFCBANK; 11 names joined. IV — since it began.\n\nIV not stretched\nRoom to the next wall\nHero contracts agree: no\nLevel not holding firm\nBasket led the move\nOrders on the contract: no\nPremium being bought\nMarket awake\nBank Nifty agrees\nNo event today\nStraddle leg agrees\nDealer gamma allows it\nMarket state suits it: no\n\nPair · Pullback first, Opening range second · Flat, no signal qualifies yet"
+ },
+ "trace": {
+  "x": 534.609375,
+  "y": 2986,
+  "w": 809,
+  "h": 759,
+  "words": 45,
+  "nums": 12,
+  "small": 0,
+  "min": 12.5,
+  "cut": [],
+  "text": "FUTURES, LAST 5 MINUTES\n15-s move +6.4 pts, normal 5.0 · Bank Nifty z +2.7 · lag today —\n\nFutures book: 8 buy orders v 12 sell, order imbalance −0.20, whole book −0.10 (+0.03 in 30 s). Bid orders refill, ask orders hold. Book→price +0.11."
+ },
+ "mmap": {
+  "x": 22,
+  "y": 4874,
+  "w": 1322,
+  "h": 94,
+  "words": 30,
+  "nums": 0,
+  "small": 0,
+  "min": 12.5,
+  "cut": [],
+  "text": "OI MONEY MAP\nrupees standing at each strike · a picture of what has happened, not a forecast · display only\n\nWaiting for the first open-interest chain of the session."
+ },
+ "shadow": {
+  "x": 22,
+  "y": 3879,
+  "w": 1322,
+  "h": 210,
+  "words": 76,
+  "nums": 12,
+  "small": 9,
+  "min": 11,
+  "cut": [],
+  "text": "SHADOW BOOKS TODAY\nevery book but the account, each on its own paper money · click a book for its trades\n0 books traded · 0 holding now · 0 trades, 0 lost, 0 won · 0 books up, 0 down\nAll that traded (0)\nHolding now (0)\nShadow accounts\nBOOK\tHOLDING NOW\tTRADES\tLOST · WON\tAFTER COSTS\tBEFORE COSTS\tCOUNTED RECORD TO 2026-12-24\nnothing to show for this filter\nMore what “won” means here"
+ },
+ "ideas": {
+  "x": 22,
+  "y": 4107,
+  "w": 1322,
+  "h": 750,
+  "words": 408,
+  "nums": 131,
+  "small": 35,
+  "min": 11,
+  "cut": [],
+  "text": "IDEAS BOARD\nwatching only · never trades\n16 cards · each one on its own, no combined score\nMOVE CLOCK (10-15 MIN RULE)\nSINCE 09:21:00\nNO LEG\nspot inside 0.12 % for 4 min\nOI WRITERS: WHO IS PULLING\nSINCE 09:20:01\nWARMING\nneeds 5 min of OI on ATM +- 3 strikes\nWRITER SQUEEZE / FLOOD\nSINCE 09:22:00\nQUIET\nno strike ATM+-2 with OI accelerating (AR>=1.5, z(a)>=1.5); building today's OI baseline (0/30 prints)\nOI WALLS (CEILING / FLOOR)\nSINCE 09:22:23\nBOXED IN\n39.5 pts\nceiling CE 25500 (+61 pts, OI 159.4 L); floor PE 25400 (-39 pts, OI 105.4 L)\nrange 25400-25500: buyers wait for a break\nbefore: 09:20 CEILING NEAR\nFRESH-OI PCR (ATM±5, 15 MIN)\nSINCE 09:20:04\nWARMING\n22 contracts, 4 min of OI log (needs 5)\nBUYERS VS SELLERS QUEUE SPEED\nSINCE 09:20:00\nWARMING\nneeds 15 min of tbq/tsq on ATM and 1-ITM CE/PE\nAGGRESSORS: WHO IS HITTING\nSINCE 09:21:01\nMIXED\n-3.32 % net buy\n5m CE buy 5,597,540 / sell 5,833,425 (-2 %), PE buy 8,319,935 / sell 8,891,220 (-3 %); 1m CE +3 %, PE -30 %\nGAMMA VS THETA (BUYER'S RENT)\nSINCE 09:20:02\nWARMING\ncollecting spot moves (178 of 240 one-minute changes)\nIV PULSE (DEAR / CHEAP)\nSINCE 09:20:03\nWARMING\nneeds 5 min of ATM IV and 15 min of spot\nCHEAPEST STRIKE (LAG CHEAPNESS)\nSINCE 09:21:04\nNOTHING CHEAP\n1.71 %\ncheapest vs 60-s fwd move: CE 25400 -0.3% (ask 159.7), PE 25500 +1.7% (ask 143.1); bar 1.4%; normal day: ~1 spread apart\nMARKET REGIME (ER15)\nSINCE 09:20:00\nWARMING\n4 of 15 min of spot; anchor 25,431, spot +10 pts from it\nARM -> FIRE (COMPRESSION BREAK)\nSINCE 09:20:01\nWARMING\nspot live again 2 min; needs 5\nROOM TO RUN (+10 % IN 15 MIN)\nSINCE 09:20:02\nWARMING\nneeds 15 min of spot for the range\nSTRADDLE PULSE (OVER THETA)\nSINCE 09:20:03\nWARMING\nstraddle 25450: no 5-min quote history yet\nPEAK WATCH (TIGHT TRAIL?)\nSINCE 09:20:00\nFLAT\nno position, no closed trade yet today\ntight trail = keep 90 % of the peak gain after +10 % (watch only)\nPREMIUM CONTINUATION (PCE)\nSINCE 09:22:30\nNONE\n5.44 % 3m\nCE 25450 131.9 +5.4% 3m, 0.2% off high · HH ✗ delta↑ ✗ vol ✗ IV ✗ spot ✗ · Δ +0.018 vol x0.6 IV -3.0 spot +8\n\nHover a card for the idea and what the research found. Every change is taped to ideas_2026-12-24.jsonl for later testing. The champion trades on its own rules."
+ },
+ "straddle": {
+  "x": 534.609375,
+  "y": 4987,
+  "w": 809,
+  "h": 421,
+  "words": 70,
+  "nums": 15,
+  "small": 8,
+  "min": 11,
+  "cut": [],
+  "text": "STRADDLE WATCH\nstrike 25450 since 09:20:00 · straddle 248.7 from 248.6, VWAP 250.5\n25450 CE\n131.88\n5 min —\n1 min —\ndelta — → —\ngamma —\ntheta —/min\n25450 PE\n116.82\n5 min —\n1 min —\ndelta — → —\ngamma —\ntheta —/min\n\nWarming up: five minutes of this strike's prices needed before a spike can be measured.\n\nSPIKE\tLEG\tOVER THETA\tLEG MOVE\tFUTURES\tENDED"
+ }
+}

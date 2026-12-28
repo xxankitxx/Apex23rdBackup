@@ -1,0 +1,314 @@
+[
+ {
+  "what": "option, 14 points up, ordinary half-hour, 10 minutes",
+  "call": "chance",
+  "args": [
+   14,
+   4.8,
+   10,
+   4.8
+  ],
+  "want": 36.23154313432734
+ },
+ {
+  "what": "the same target below",
+  "call": "chance",
+  "args": [
+   -14,
+   4.8,
+   10,
+   4.8
+  ],
+  "want": 36.23154313432734
+ },
+ {
+  "what": "option, 14 points, fast half-hour",
+  "call": "chance",
+  "args": [
+   14,
+   8.0,
+   10,
+   4.8
+  ],
+  "want": 48.21477796024455
+ },
+ {
+  "what": "option, 14 points, slow half-hour",
+  "call": "chance",
+  "args": [
+   14,
+   2.0,
+   10,
+   4.8
+  ],
+  "want": 21.433613675127667
+ },
+ {
+  "what": "option, 5 points in 90 seconds",
+  "call": "chance",
+  "args": [
+   5,
+   4.8,
+   1.5,
+   4.8
+  ],
+  "want": 39.76284097142906
+ },
+ {
+  "what": "option, 5 points in 20 minutes",
+  "call": "chance",
+  "args": [
+   5,
+   4.8,
+   20,
+   4.8
+  ],
+  "want": 78.47412995840584
+ },
+ {
+  "what": "option, 20 % of a 180 option in 20 minutes",
+  "call": "chance",
+  "args": [
+   36,
+   5.5,
+   20,
+   4.8
+  ],
+  "want": 14.40043983409009
+ },
+ {
+  "what": "option, no movement at all in the last half-hour",
+  "call": "chance",
+  "args": [
+   10,
+   0,
+   5,
+   4.8
+  ],
+  "want": 9.091984209773276
+ },
+ {
+  "what": "NIFTY, 25 points in 10 minutes",
+  "call": "chance",
+  "args": [
+   25,
+   7.2,
+   10,
+   7.2
+  ],
+  "want": 28.727178230713157
+ },
+ {
+  "what": "NIFTY, 60 points in 20 minutes, fast",
+  "call": "chance",
+  "args": [
+   60,
+   11.0,
+   20,
+   7.2
+  ],
+  "want": 16.523341815631145
+ },
+ {
+  "what": "exactly on a step of the table",
+  "call": "chance",
+  "args": [
+   9.6,
+   4.8,
+   4,
+   4.8
+  ],
+  "want": 32.596353565658895
+ },
+ {
+  "what": "already there",
+  "call": "chance",
+  "args": [
+   0,
+   4.8,
+   10,
+   4.8
+  ],
+  "want": 100.0
+ },
+ {
+  "what": "far beyond the table: the last count",
+  "call": "chance",
+  "args": [
+   500,
+   4.8,
+   5,
+   4.8
+  ],
+  "want": 0.16155088852988692
+ },
+ {
+  "what": "no movement known",
+  "call": "chance",
+  "args": [
+   14,
+   null,
+   10,
+   4.8
+  ],
+  "want": null
+ },
+ {
+  "what": "longer than 20 minutes was never counted",
+  "call": "chance",
+  "args": [
+   14,
+   4.8,
+   30,
+   4.8
+  ],
+  "want": null
+ },
+ {
+  "what": "shorter than 90 seconds was never counted",
+  "call": "chance",
+  "args": [
+   14,
+   4.8,
+   1,
+   4.8
+  ],
+  "want": null
+ },
+ {
+  "what": "a negative movement is an error",
+  "call": "chance",
+  "args": [
+   14,
+   -1,
+   10,
+   4.8
+  ],
+  "want": null
+ },
+ {
+  "what": "forty prices, two points each minute: only the last 31 count",
+  "call": "move",
+  "args": [
+   [
+    100,
+    102,
+    104,
+    106,
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    120,
+    122,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    142,
+    144,
+    146,
+    148,
+    150,
+    152,
+    154,
+    156,
+    158,
+    160,
+    162,
+    164,
+    166,
+    168,
+    170,
+    172,
+    174,
+    176,
+    178
+   ]
+  ],
+  "want": 2.0
+ },
+ {
+  "what": "up 3, down 1, up 2, no change, down 4",
+  "call": "move",
+  "args": [
+   [
+    100,
+    103,
+    102,
+    104,
+    104,
+    100
+   ]
+  ],
+  "want": 2.0
+ },
+ {
+  "what": "five prices are too few",
+  "call": "move",
+  "args": [
+   [
+    100,
+    101,
+    102,
+    103,
+    104
+   ]
+  ],
+  "want": null
+ },
+ {
+  "what": "usual movement not known",
+  "call": "chance",
+  "args": [
+   14,
+   4.8,
+   10,
+   null
+  ],
+  "want": null
+ },
+ {
+  "what": "usual minute of a call, delta 0.57",
+  "call": "usual",
+  "args": [
+   7.2,
+   0.57
+  ],
+  "want": 4.80168
+ },
+ {
+  "what": "the same for a put, delta -0.57",
+  "call": "usual",
+  "args": [
+   7.2,
+   -0.57
+  ],
+  "want": 4.80168
+ },
+ {
+  "what": "a quiet market, delta 0.6",
+  "call": "usual",
+  "args": [
+   3.3,
+   0.6
+  ],
+  "want": 2.3166
+ },
+ {
+  "what": "no delta, no answer",
+  "call": "usual",
+  "args": [
+   7.2,
+   0
+  ],
+  "want": null
+ }
+]

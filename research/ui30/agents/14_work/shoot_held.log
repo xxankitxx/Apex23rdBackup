@@ -1,0 +1,56 @@
+err |Scores paused · waiting for fresh evidence
+NOT SHOWN #insDetails
+NOT SHOWN #peerBooks
+NOT SHOWN #heldcard
+NOT SHOWN #insOptions
+NOT SHOWN #insCall
+NOT SHOWN #insHow
+NOT SHOWN #insFactors
+NOT SHOWN #insAnchor
+NOT SHOWN #insStocks
+NOT SHOWN #insFlow
+NOT SHOWN #insPosition
+NOT SHOWN #insStructure
+NOT SHOWN #insSellers
+NOT SHOWN #insRequirements
+NOT SHOWN #insBasket
+NOT SHOWN #insReadout
+NOT SHOWN #sessionPulse
+NOT SHOWN #sessionRoom
+NOT SHOWN #sessionZones
+NOT SHOWN #sessionBreadth
+NOT SHOWN #sessionQueue
+NOT SHOWN #sessionRisk
+NOT SHOWN #sessionHealth
+NOT SHOWN #insLedger
+NOT SHOWN #insMethod
+NOT SHOWN #insWatch
+#liveProof {"closed":[19,4,29],"small":0,"wide":0}
+#peerBooks {"closed":null,"small":0,"wide":0}
+#heldcard {"closed":null,"small":0,"wide":0}
+#marketEvidence > summary {"closed":[8,0,42],"small":0,"wide":0}
+#insOptions {"closed":null,"small":0,"wide":0}
+#insCall {"closed":null,"small":0,"wide":0}
+#insHow {"closed":null,"open":[177,15,0],"small":0,"wide":0}
+#insFactors {"closed":null,"small":0,"wide":0}
+#insAnchor {"closed":null,"open":[6,0,0],"small":0,"wide":0}
+#insStocks {"closed":null,"open":[7,1,0],"small":0,"wide":0}
+#insFlow {"closed":null,"open":[7,0,0],"small":0,"wide":0}
+#insPosition {"closed":null,"open":[7,0,0],"small":0,"wide":0}
+#insStructure {"closed":null,"open":[7,0,0],"small":0,"wide":0}
+#insSellers {"closed":null,"open":[10,0,0],"small":0,"wide":0}
+#insRequirements {"closed":null,"small":0,"wide":0}
+#insBasket {"closed":null,"open":[8,2,0],"small":0,"wide":0}
+#insReadout {"closed":null,"small":0,"wide":0}
+#sessionPulse {"closed":null,"small":0,"wide":0}
+#sessionRoom {"closed":null,"open":[4,0,0],"small":0,"wide":0}
+#sessionZones {"closed":null,"open":[3,1,0],"small":0,"wide":0}
+#sessionBreadth {"closed":null,"open":[5,0,0],"small":0,"wide":0}
+#sessionQueue {"closed":null,"open":[4,0,0],"small":0,"wide":0}
+#sessionRisk {"closed":null,"open":[5,0,0],"small":0,"wide":0}
+#sessionHealth {"closed":null,"open":[3,0,0],"small":0,"wide":0}
+#insLedger {"closed":null,"open":[5,0,0],"small":0,"wide":0}
+#insMethod {"closed":null,"open":[856,52,0],"small":0,"wide":0}
+#insReview {"closed":[2,0,40],"open":[136,13,359],"small":0,"wide":0}
+#insWatch {"closed":null,"open":[0,0,0],"small":0,"wide":0}
+#proofDetails {"closed":[19,4,29],"open":[203,100,274],"small":0,"wide":0}

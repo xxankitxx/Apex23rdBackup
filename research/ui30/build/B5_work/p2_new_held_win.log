@@ -1,0 +1,86 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_new_held_win.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "frames": 111,
+ "frames_with_the_five_laid_out": 111,
+ "longest_frame_ms": 2051,
+ "absent": [],
+ "five_on_off_events": 5,
+ "hidden_attribute_writes": 0,
+ "publications": 104,
+ "without_snapshot": 92,
+ "longest_wait_s": 40.2,
+ "oldest_snapshot_s": 4.5,
+ "over_2_2s": 8,
+ "clears": [],
+ "counts": {
+  "sessionRoom · DRAWN": 1,
+  "sessionZones · DRAWN": 1,
+  "sessionBreadth · DRAWN": 1,
+  "sessionQueue · DRAWN": 1,
+  "sessionRisk · DRAWN": 1,
+  "sessionWatch · APPEARED": 1,
+  "sessionWatch · FILLED": 1,
+  "sessionEvidence · LABEL LIVE -> OLD": 2,
+  "sessionEvidence · LABEL OLD -> LIVE": 1
+ },
+ "log": [
+  [
+   1.05,
+   "sessionRoom",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTPrices, grades and ranks are those of the snap"
+  ],
+  [
+   1.05,
+   "sessionZones",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTFive-second samples · green support · red resi"
+  ],
+  [
+   1.05,
+   "sessionBreadth",
+   "DRAWN",
+   "Snapshot of 10:14:00 IST44 fresh independent candles. These averages w"
+  ],
+  [
+   1.05,
+   "sessionQueue",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTFull-quantity exit · 25450 PE · 780 units held"
+  ],
+  [
+   1.05,
+   "sessionRisk",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTMatched call and put observations in ±500 poin"
+  ],
+  [
+   1.77,
+   "sessionWatch",
+   "APPEARED"
+  ],
+  [
+   1.77,
+   "sessionWatch",
+   "FILLED",
+   "Snapshot of 10:14:00 ISTNearest prominent option swings · ra"
+  ],
+  [
+   9.79,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   10.93,
+   "sessionEvidence",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   29.61,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ]
+ ]
+}

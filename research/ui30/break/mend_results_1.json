@@ -1,0 +1,382 @@
+{
+ "card": {
+  "results": [
+   {
+    "id": "K2-1 (A, card half)",
+    "outcome": "mended",
+    "how": "Cause: a trade view that has not had its first publication (at null, state waiting) was drawn as flat and live. Now the card says \"Waiting for data · NOT KNOWN YET · WAITING\", dashes for the day, the last trade and the signals not taken, no count of answers, every tile \"waiting\". New case K2-1 in tests/mend_25dec.cjs failed before, passes now. Seen gone on the page: D:/ApexOptions/research/ui30/break/mend_card/pics/k21_new.png. The page half is app.js, see problems."
+   },
+   {
+    "id": "K6-10 (B)",
+    "outcome": "mended",
+    "how": "Same cause and same mend as K2-1. Engine silent from the first second: the card's light says WAITING, no green Live beside the red line. Seen: D:/ApexOptions/research/ui30/break/mend_card/pics/noengine_new.png."
+   },
+   {
+    "id": "K2-8 (B)",
+    "outcome": "mended",
+    "how": "The small card MARKET never said an age. From 10 s on its label says the age, as the levels beside it do: \"MARKET · 14 s old\" in the 20 s pause (pics/gap20_new_31s.png). The age is the score's; the card prints the line's own age as soon as the score's view carries stocks.ageMs. Not on the placeholder lines. New case K2-8."
+   },
+   {
+    "id": "EXTRA card: three ages for one price in a pause (money box)",
+    "outcome": "mended",
+    "how": "The money box printed the price's age and the bids' age. In a pause the box now has one age, beside PROFIT NOW. \"If sold now\" says its own age only beside a fresh price, or when it is 10 s or more older than the price. Seen: 14 s at the score, 14 s in the box, no second age. New case K2-9. My judgment: the bids can be up to 10 s older than the age shown in the box."
+   },
+   {
+    "id": "K2-9 (B, as K2 wrote it at 21:36)",
+    "outcome": "left",
+    "how": "The profit's age is 3 s too young in a gap, and OLD without a time after F5 in a pause. Cause is app.js 2701, not my file. K2 has the proven replacement in D:/ApexOptions/research/ui30/break/K2.md."
+   },
+   {
+    "id": "K2: ages on the tiles in a pause (14 s on most, 15 s on Market evidence)",
+    "outcome": "not a fault",
+    "how": "Each tile says the age of its own reading. The observer reads Market evidence a little earlier. An old value stays, marked with its own age: that is the rule of the screen."
+   },
+   {
+    "id": "row 151",
+    "outcome": "mended",
+    "how": "Under the pointer on PAID: \"PAID is an estimate: not the order book's prices for the whole quantity.\" or \"PAID: the order book's prices for the whole quantity.\" Empty while the cost is not known. Read on the installed page at 10:14:19 of the tape. New case 151. Top quote and rule price cannot be told apart in the card, see problems."
+   },
+   {
+    "id": "row 137",
+    "outcome": "left",
+    "how": "Card half installed and tested: the card prints \"Buying and selling now costs about ₹648\" in the place of \"No money in a trade\" when the score's view carries cost.inOut, only while flat and live. The view does not carry it yet, so the owner sees no change. The figure exists in insights.js (the observer's sweep of asks and bids for the whole quantity, charges both ways). Exact replacements: D:/ApexOptions/research/ui30/break/mend_card/for_score.py. Whole chain seen on my copy: pics/flat_new_1366.png."
+   },
+   {
+    "id": "row 97",
+    "outcome": "left",
+    "how": "The card has no delta and no option price at a level, so it cannot work out room in rupees. The figure must come in view().levels from insights.js. Nothing built."
+   },
+   {
+    "id": "K5-8 (B)",
+    "outcome": "mended",
+    "how": "After the close the last trade stood big and the day small. Now: \"TODAY AFTER CHARGES +₹18,631 · 2 won · 2 lost\", under it \"Last trade −₹2,054\". Within the session the sold trade stays big for its minute, as before. Seen on the installed page: pics/closed_real.png. New case K5-8. I did not take K5's \"· 4 TRADES ·\" (more words)."
+   },
+   {
+    "id": "K5-1 (A, score)",
+    "outcome": "left",
+    "how": "TAKE and HOLD read as orders. These are the score's words in insight-model.js, pinned by nine test files. Not my files, and the words are the owner's decision."
+   },
+   {
+    "id": "K5-18 (B)",
+    "outcome": "left",
+    "how": "\"best candidate\" and \"NEXT CANDIDATE, NOT BOUGHT\" are pinned in tests/live_card_25dec.cjs. I may change an expectation only where the owner called the old words wrong. It is two word changes: live-card.js lines 79 and 183, K5's words \"best score now\" and \"BEST SCORE NOW, NOT BOUGHT\"."
+   },
+   {
+    "id": "K5-2 (A)",
+    "outcome": "left",
+    "how": "Totals before 09:15 and in the first minutes. The score's view carries a total from one answer, marked TOO FEW ANSWERS, paused and with its age; the card draws it. K5's trial hard-codes \"09:15\" and \"Buys from 09:25\" in the card and hides totals under three answers, which is a limit of the score. Not small, and the limits stay."
+   },
+   {
+    "id": "K5-3 (B)",
+    "outcome": "left",
+    "how": "\"NEAR STOP · SELLS AT 138.65\" adds words to the first screen. The rail under it already names the stop's price. K5's exact replacement: D:/ApexOptions/research/ui30/break/K5/try_fix.py, number 2."
+   },
+   {
+    "id": "K5-5 (B)",
+    "outcome": "left",
+    "how": "Adds two sentences to the foot of the card. The owner complained of long text. K5's replacement: try_fix.py, number 6."
+   },
+   {
+    "id": "K5-6 (B)",
+    "outcome": "left",
+    "how": "A pale tile for 1 to 3 points needs a new limit at 3. A tile that moves between 3 and 4 would change its ground back and forth. K5's CSS uses opacity, which tests/test_live_card_25dec.py forbids."
+   },
+   {
+    "id": "K5-9 (B)",
+    "outcome": "left",
+    "how": "The short names in the two rows (PULLBACK, OPENING RANGE) are pinned in tests/live_card_25dec.cjs. The full names are longer text."
+   },
+   {
+    "id": "K5-10 (B)",
+    "outcome": "left",
+    "how": "\"LOSS NOW\" under zero would flip the label at every crossing of zero. app.js uses PROFIT NOW too."
+   },
+   {
+    "id": "K5-12 (B)",
+    "outcome": "left",
+    "how": "Two arrows on the line of the score. Which one leads is a choice of words for the owner. The first text was re-worded this evening by the K1 and K3 mends and says from when and on how many answers. K5's replacement: try_fix2.py."
+   },
+   {
+    "id": "K5-13 (C)",
+    "outcome": "left",
+    "how": "Window under 1100 px. Outside the 1280 to 2560 the page is built for. Not tried by me. K5's CSS: try_fix.py, last block."
+   },
+   {
+    "id": "faults_all.json, group card (14 faults)",
+    "outcome": "not a fault",
+    "how": "Nothing open: all 14 (K1-1, K1-3, K3-20, K3-4, K3-7, K1-11, K1-13, K3-8, K3-11, K3-15, K3-16, K3-17, K3-18, K3-19) already stand in MENDED.md. I did not touch them."
+   }
+  ],
+  "tests": [
+   "On the real tree after the install at 21:56 (D:/ApexOptions/research/ui30/break/mend_card/run/real_tests_2156.txt):",
+   "tests/live_card_25dec.cjs: 50 passed",
+   "tests/mend_25dec.cjs: 29 passed (23 old, 6 new; each of the 6 failed on the card as it was)",
+   "tests/mend_page_25dec.cjs: 10 passed",
+   "tests/even_price_195.cjs: 11 of 11",
+   "tests/giveback_195.cjs: 14 passed",
+   "tests/health_card_25dec.cjs: 14 of 14",
+   "tests/dashboard_169.cjs: 16 passed",
+   "tests/doc194_missing_cases_25dec.cjs: 10 of 10",
+   "tests/test_live_card_25dec.py (pytest, APEX_PORT=8871): 2 passed",
+   "On my copy only, with for_score.py applied to insights.js: acceptance171 12 of 12, doc194_call_order_25dec 6, ideas182_model 8, ideas184_model 18, levels_oi_25dec passed, live187_panel 25, live_view_25dec 21 of 21, mend_score_25dec 10, page188_cost 18, stocks_queue_25dec passed, call_ages_25dec 7 of 7",
+   "No existing expectation was changed or weakened. Not run: the full suite, tests/test_page_scripts.py, parity."
+  ],
+  "problems": [
+   "Row 137 shows nothing on the real page yet. It needs insights.js (group score): two replacements in D:/ApexOptions/research/ui30/break/mend_card/for_score.py (run as: py -3.13 for_score.py ROOT). I did not run it on the real tree. On the tape the figure moved between ₹555 and ₹678 within 15 s, with the spread.",
+   "K2-1, page half: app.js 205 refuses a first publication older than 4.5 s. After F5 while the engine is away the held trade stays out of sight until the engine writes again. The card now says it does not know; it cannot show the trade. K2's proven replacement is in K2.md. Group page.",
+   "K2-9: app.js 2701 (profit's age 3 s too young in a gap; OLD without a time after F5 in a pause). Group page.",
+   "K2-8, exact age: insights.js shows the stocks line while it is up to 60 s old and gives the card no age for it. The card uses the score's age for now. The third replacement in for_score.py passes the line's own age; the installed card already prints it when it comes.",
+   "Row 97: insights.js must put the room in rupees into view().levels. Group score.",
+   "Row 151: view().cost carries only est, and est is also true when the basis is unknown. To say top quote or rule price, insights.js 282 would have to pass r.fillIn.",
+   "Money box in a pause: by my choice \"If sold now\" no longer says its own age when it is less than 10 s older than the price's. To undo: one replacement, marked K2-9 in D:/ApexOptions/research/ui30/break/mend_card/edit_copy.py.",
+   "After the close the first small card still reads \"NEXT CANDIDATE, NOT BOUGHT –\". The words are pinned in tests/live_card_25dec.cjs, so I left it. K5's try_fix.py has a replacement.",
+   "Not checked: K2-1, K2-8 and the money box in a pause were pictured on my copy, whose live-card.js is byte for byte the installed one. On the installed page I looked at flat, after the close and held, at 1366 wide only. No picture at 1280, 1920 or 2560 for the new texts; no CSS was changed.",
+   "Changed in the real tree: apex/static/live-card.js and tests/mend_25dec.cjs only, each written in one go. Files as they were: D:/ApexOptions/research/ui30/break/mend_card/before/. Seven lines added to MENDED.md under \"## Installed by the mender of card\". Notes: D:/ApexOptions/research/ui30/break/mend_card.md.",
+   "D:/ApexOptions/research/ui30/break/mend_card/copy/ holds an insights.js WITH for_score.py applied (the proof for row 137). Do not copy that folder over the real one.",
+   "My test server stopped itself once after its 50 minutes and was started again. At the end my server and my Chrome are stopped, ports 8871 and 9871 are free, and my Chrome profile is deleted. I stopped no other process."
+  ]
+ },
+ "python": {
+  "results": [
+   {
+    "id": "K6-3",
+    "outcome": "mended",
+    "how": "File D:\\ApexOptions\\apex\\engine\\decision_commentary.py, function _pair_holding. Cause: the words \"Only the clock can sell this trade ... no target or stop can sell\" never asked config.LIVE_FIXES_FROM. From 28 Dec paper.check_exit sells on the option's own stop, target and lock while Nifty's price is old. Seen first: on 28 Dec the card said \"Only the clock\" while the shipped check_exit sold with STOP (4 new checks failed). Now, from 28 Dec: Opening range says \"Nifty's price is old. The option's own stop still sells this trade.\" and \"... only a sale at a Nifty level has to wait.\" Pullback says nothing about Nifty, because every one of its sales is on the option's price (words taken away, not added). Before 28 Dec, and when the option's own price is old too, the old words stand, because there they are true. The older check tests/test_pair_voice_24dec.py still passes unchanged. Installed 21:57."
+   },
+   {
+    "id": "P-1 (found while mending K6-3, on no list)",
+    "outcome": "mended",
+    "how": "Same lines of decision_commentary.py. Cause: the engine marks an index price it does not trust with the age 9e9 (engine_main._spot_age) and the card printed it as an age: \"The last Nifty price is 9000000000 seconds old\". Shown on the unchanged code, and the new check failed there. Now: \"Nifty's price is not trusted. ...\" and \"Until a trusted Nifty price comes, ...\". Installed 21:57."
+   },
+   {
+    "id": "K6-1",
+    "outcome": "mended",
+    "how": "File D:\\ApexOptions\\apex\\evidence_recorder.py, runtime and run. Cause: one answer of `node --version` after more than 3 s gave \"Node.js runtime check failed\" and the thread ended for the whole day. Now Node gets 15 s, and a check that failed is asked again every 30 s (gateway log: \"Node.js runtime check failed. Trying again\"). A Node that is missing or too old is still said once and not asked again. Three new checks failed before and pass now. Installed 21:57."
+   },
+   {
+    "id": "K6-2",
+    "outcome": "mended",
+    "how": "File D:\\ApexOptions\\apex\\evidence_recorder.py, _check_pipe and the new _write_limit. Cause: the 8 s limit of one write also counted Node's own start, so a slow start was stopped again and again. Now the first write to a new worker waits up to 45 s; every later write keeps 8 s (the count is reset at every start of a worker). Shown on a real pipe with a Node child that reads nothing for 12 s: before 0 publications taken in 18 s, state \"stalled\", stopped after 8.0 s; after 11 taken in 18 s, state \"running\", not stopped. Installed 21:57."
+   },
+   {
+    "id": "K1-7",
+    "outcome": "mended",
+    "how": "File D:\\ApexOptions\\apex\\engine\\conductor.py, NOT_TAKEN and _note_refused. Cause: the events \"release\" and \"unaffordable\" were not on the list, so a signal the account took and then gave up left the screen without a line. Now both are listed, the reason in plain words: \"no new price came in time\", \"the engine was too slow to buy in time\", \"market data was interrupted\", \"the kill switch was on\", \"the money was not enough for one lot\". Only the list for the screen changes; the account's log row keeps the book's own words; no rule, fill or order is touched. Shown through the shipped paper.try_fill_entry on the pair desk: list empty before, one line after. Parity after it: ALL MATCH. Installed 21:57."
+   },
+   {
+    "id": "K6-4",
+    "outcome": "mended",
+    "how": "File D:\\ApexOptions\\tests\\test_faults_25dec.py line 24: module name \"cfg_as_shipped\" -> \"apex.cfg_as_shipped\". Cause: config.py imports .book_names and the test loaded it without the package. Seen failing before (ImportError), 28 of 28 pass now. Nothing on the page."
+   },
+   {
+    "id": "parity",
+    "outcome": "not a fault",
+    "how": "Run 21:59 to 22:04 on the project as it stands (engine_main.py of 19:57 with the coordinator's line for K3-5, conductor.py of 21:57), exit 0. It printed: \"ranges written for 38 days; tapes ending before 15:15: [] | not from the open: []\"; \"conductor_summit: MATCH | trades identical: True | engine/study (lost, trades, Rs): carry (48, 197, 11472688106992, same), refill (48, 197, 3862688, same), refill_costs (56, 197, 3361543, same)\"; \"conductor_alpha: MATCH | trades identical: True | carry (88, 245, 131041856230, same), refill (88, 245, 3027831, same), refill_costs (99, 245, 2546235, same)\"; \"volatility readings compared: 307 largest difference 0.000493 | one side missing: 0 | rules skipped for want of a reading: {'quiet_start': 3}\"; \"ALL MATCH 153 s\"."
+   },
+   {
+    "id": "K3-5",
+    "outcome": "left",
+    "how": "Already mended by the coordinator (MENDED.md, 19:58 and 20:16). Not mended again. The parity run it still needed is done: ALL MATCH."
+   },
+   {
+    "id": "K6-9",
+    "outcome": "left",
+    "how": "In run_apex.py, outside my files. The coordinator mended it at 21:25 (MENDED.md)."
+   },
+   {
+    "id": "K6-5",
+    "outcome": "left",
+    "how": "A text in research/ui30/STATE.md, outside my files. Done by the coordinator at 21:25 (MENDED.md)."
+   },
+   {
+    "id": "120",
+    "outcome": "left",
+    "how": "Left, as told."
+   }
+  ],
+  "tests": [
+   "In the project after the install, one run, 22:02 to 22:09: 276 passed, 0 failed.",
+   "tests/test_mend_python_25dec.py (new): 22 passed. On the unchanged code 17 of them failed, each for its fault; 5 guard what stays.",
+   "tests/test_faults_25dec.py: 28 passed (1 failed before the mend).",
+   "tests/test171_ipc.py: 7 passed",
+   "tests/test_ops169.py: 11 passed",
+   "tests/test_recorder_24dec.py: 3 passed",
+   "tests/test_pair_voice_24dec.py: 27 passed",
+   "tests/test171_commentary.py: 10 passed",
+   "tests/test_conductor.py: 16 passed",
+   "tests/test_pair_24dec.py: 34 passed",
+   "tests/test_summit_fixes_17dec.py: 5 passed",
+   "tests/test_summit_16dec.py: 34 passed",
+   "tests/test_missed.py: 18 passed",
+   "tests/test_pair_remarks_25dec.py: 43 passed",
+   "tests/test_ideas185_account_integrity.py: 13 passed",
+   "tests/test_dashboard_contracts_169.py: 5 passed",
+   "On my private copy only (same files): tests/test_pair_failures_24dec.py 33 passed, tests/test_summit_odds_21dec.py 22 passed.",
+   "research/summit16dec/parity.py: ALL MATCH 153 s, exit 0."
+  ],
+  "problems": [
+   "Two older checks were changed, one line each: tests/test171_ipc.py (test_watchdog_terminates_only_current_pending_pipe_before_any_blocking_log, `recorder.sent = 1`) and tests/test_ops169.py (ObserverTest.test_wedge_stops_only_owned_child, `r.sent = 1`). Both pinned 8 s for a worker that had taken nothing yet, which is the fault K6-2 itself. Their other expectations stand.",
+   "Nothing was looked at on a running page or gateway. The proof is the checks through the shipped code and the real-pipe trial. The mends are Python only: a gateway or an engine takes them at its next start.",
+   "P-1 is on no list. I found it in the lines of K6-3 and mended it there. Say so to the owner or take it back with mend_python/before/.",
+   "K6-2 trade-off: an observer that is truly stuck at its start is now noticed after 45 s, not 8 s. That Node's start takes over 8 s beside heavy jobs rests on tester K6's log and my trial with a made-up slow reader, not on the real observer under load.",
+   "tests/test_pair_failures_24dec.py ran on my copy only (33 passed), before I reworded one reason string in conductor.py (\"the money was not enough for one lot\"). Not run again in the project.",
+   "Seen, not changed: after 60 s without a Nifty price the engine also puts a stop on the future (apex/engine/paper.py 1936). The card never says so, before or after the mend.",
+   "Seen, not changed: \"Holding 1 lots of ...\" for one lot (apex/engine/decision_commentary.py 250).",
+   "Seen, not changed: tests/test_pair_failures_24dec.py gives its child the fixed port 32983. Two runs of it at the same time would share memory names.",
+   "Not run by me: `graphify update .` (told not to) and tests/test_page_scripts.py (page). They remain for whoever is last.",
+   "Parity wrote its usual files anew: research/summit16dec/parity.json and research/summit16dec/ranges/ranges.json.",
+   "Files: exact replacements in D:\\ApexOptions\\research\\ui30\\break\\mend_python\\mend_py.py, state before in D:\\ApexOptions\\research\\ui30\\break\\mend_python\\before\\, notes in D:\\ApexOptions\\research\\ui30\\break\\mend_python.md (51 lines), seven lines in D:\\ApexOptions\\research\\ui30\\break\\MENDED.md under \"## Installed by the mender of python\". No process of mine is left. Nothing was committed.",
+   "For the owner's question: this part ran from 20:20 to 22:15, on Fable 5.2."
+  ]
+ },
+ "score": {
+  "results": [
+   {
+    "id": "K2-4",
+    "outcome": "mended",
+    "how": "insights.js. A delay standing at the 5 s limit flipped the total and the card between Live and PAUSED. Now the score goes off over 5 s and comes back only within 4.5 s. The limit itself is unchanged. The new check failed before and passes. Page with the clock 6 s slow, 45 s: 0 changes (it stood at WAITING all the time)."
+   },
+   {
+    "id": "K2-7",
+    "outcome": "mended",
+    "how": "insights.js. A kept picture of the score without its small lines was taken back after F5 and broke the view on every publication: no total for that trade. Such a picture is now not taken back. Check failed before (\"Live view unavailable\"), passes now. K2 confirms it is the line it had proven."
+   },
+   {
+    "id": "K2-8 (score half)",
+    "outcome": "mended",
+    "how": "insights.js. Words about the stocks stood up to 60 s without an age while the total was fresh. view().stocks and view().queue now carry ageMs; the card installed at 21:56 prints it. Check failed before, passes."
+   },
+   {
+    "id": "K2-12",
+    "outcome": "mended",
+    "how": "insights.js. On a new tab without a trade \"+100 TOO FEW ANSWERS\" flashed because the wait for three answers was kept for the tab. It is now kept for each option. Check reproduced the flash, passes now. Node check only."
+   },
+   {
+    "id": "K6-13",
+    "outcome": "mended",
+    "how": "session_evidence.cjs. The day file called the Lab late at 18 and 21 s although the recorder takes its copy up to 22 s. Late now means beyond the age up to which it was taken. Check with the real recorder failed before, passes. Nothing on the page."
+   },
+   {
+    "id": "78",
+    "outcome": "mended",
+    "how": "insights.js, fold Entry review, line \"Its own record\": after the sums it now says \"losing trades · TAKE 2, average, worst\" for each word with losses. A word with a trade of unknown money says nothing. Node check; not seen on the page (a fresh browser has no record)."
+   },
+   {
+    "id": "179 (book name)",
+    "outcome": "mended",
+    "how": "dashboard-health.js. The status line also compares the heading of the card with the complete name of the book holding the trade. Another name for 1.5 s gives \"WRONG BOOK NAME ON SCREEN\". Page, held trade: right name, \"total and call shown\". The wrong case is a node check."
+   },
+   {
+    "id": "179 (version of the call)",
+    "outcome": "left",
+    "how": "The observer's packet to the page does not carry the version, only its day file does (session_evidence.cjs 693). Comparing it needs a new field in the packet, whose format is pinned. Not tried."
+   },
+   {
+    "id": "45/160",
+    "outcome": "mended",
+    "how": "dashboard-health.js. Fold Dashboard status, line \"One call, checked word for word\", now ends with \"word changed n times · shortest Ns\" for each trade. Seen on the page: \"word changed 1 time · shortest 10s\". It counts every text of the word badge, also WAITING and OLD."
+   },
+   {
+    "id": "16",
+    "outcome": "mended",
+    "how": "dashboard-health.js. The counts of what was in view are also kept by day in localStorage, with the day before, and the fold shows \"The day before · date\". The tab's own store keeps its format. On the page the store is written; the day-before line needs a second day and is a node check."
+   },
+   {
+    "id": "62",
+    "outcome": "mended",
+    "how": "insight-model.js: peerView(s).why gives the reason (no list sent, list old, list for another trade, trade cannot be checked, book list does not match). It is not enumerable, so saved records are unchanged. The mender of page prints it since 22:17."
+   },
+   {
+    "id": "137 (score half)",
+    "outcome": "mended",
+    "how": "insights.js. Not on my list: the card half was installed and waited for this value (mend_card/for_score.py). Without a trade view().cost.inOut is the observer's cost of buying and selling the shown option now. I added a limit: only from a packet at most 4.5 s old. Page, 30 s waiting: \"Buying and selling now costs about ₹639\", steady after 3.6 s."
+   },
+   {
+    "id": "dead style rules, insights.css 138-181",
+    "outcome": "mended",
+    "how": "12 rules removed, 20 lines (file lines 137-182). They squeezed the jump list and its select; style.css 2402, 2408, 2409 set the same properties on the same elements with more weight. Search: only index.html loads the file, one .jumps, one #liveJump. Browser at ten widths, 1536 to 360: header the same with and without. The other rules of the range are in use and stay."
+   },
+   {
+    "id": "13",
+    "outcome": "not a fault",
+    "how": "Could not make it happen. With an earlier frame the queue row never says \"Building queue history\" or \"Need 10s history\". After a strike change it answers through the other premiums (quality 0.22) and says \"ATM moved; queue history for 25200CE restarts for 10 s\". The seconds count from a start or a gap because only then there is no earlier frame. Checked at the level of the queue reading, not on the page."
+   },
+   {
+    "id": "58",
+    "outcome": "left",
+    "how": "For the owner: it needs a number of points. The engine's own width of a level (1.5 to 6 points) would not change what the judge saw (levels 5 and 7 points away). Leaving out a level the price stands on hides a true wall."
+   },
+   {
+    "id": "101/103/156",
+    "outcome": "left",
+    "how": "For the owner, as the task says."
+   },
+   {
+    "id": "K5-1",
+    "outcome": "left",
+    "how": "Not changed. The coordinator's note of 21:45 in MENDED.md says the words on the total stay and the renaming goes to the owner's decision list."
+   },
+   {
+    "id": "faults_all.json group score: K1-2, K1-4, K1-5, K1-6, K1-8, K1-12, K3-2, K3-14",
+    "outcome": "left",
+    "how": "Already mended by the coordinator before I began (MENDED.md). Not touched."
+   },
+   {
+    "id": "K2 and K5 faults in other files",
+    "outcome": "left",
+    "how": "K2-1, 2, 3, 5, 6, 9, 10, 11, 13 and K5-2 to K5-16 belong to app.js, live-card.js, score-trail.js, commentary.js or panels.js. The menders of page and card have installed most of them (MENDED.md)."
+   }
+  ],
+  "tests": [
+   "tests/mend_score_25dec.cjs: 16 of 16 (new file; each case failed before its mend)",
+   "tests/health_card_25dec.cjs: 14 of 14",
+   "tests/dashboard_169.cjs: 16",
+   "tests/acceptance171.cjs: 12 of 12",
+   "tests/screen171.cjs: PASS (prints no count)",
+   "tests/live187_panel.cjs: 25",
+   "tests/live_view_25dec.cjs: 21 of 21",
+   "tests/live_card_25dec.cjs: 50",
+   "tests/mend_25dec.cjs: 29",
+   "tests/doc194_call_order_25dec.cjs: 6",
+   "tests/doc194_missing_cases_25dec.cjs: 10 of 10",
+   "tests/page188_cost.cjs: 18",
+   "tests/ideas182_model.cjs: 8",
+   "tests/ideas184_model.cjs: 18",
+   "tests/ideas184_pipeline.cjs: 8",
+   "tests/ideas184_stocks.cjs: 15",
+   "tests/ideas186_model.cjs: passed (exit 0, count not read)",
+   "tests/levels_oi_25dec.cjs: passed (prints no count)",
+   "tests/call_ages_25dec.cjs: 7 of 7",
+   "tests/exact_contract_25dec.cjs: 13 of 13",
+   "tests/peer171.cjs: 128 checks, 0 failures",
+   "tests/panels_25dec.cjs: 12",
+   "tests/early_reply_25dec.cjs: 8 of 8",
+   "tests/mend_page_25dec.cjs: 10",
+   "tests/stocks_queue_25dec.cjs: PASS (prints no count)",
+   "tests/thin_call_25dec.cjs: passed (prints no count)",
+   "tests/trade_view_25dec.cjs: 12",
+   "tests/sale_line_25dec.cjs: 7 of 7",
+   "tests/sold_receipt_25dec.cjs: 12",
+   "tests/evidence194_25dec.cjs: 10",
+   "tests/observer187.cjs: 10",
+   "tests/observer_24dec.cjs: 9",
+   "tests/challenge171.cjs: 20",
+   "tests/ipc171.cjs: 18",
+   "tests/avwap_lights_25dec.cjs: passed (prints no count)",
+   "tests/lab_day_25dec.cjs: 2",
+   "tests/mend_page2_25dec.cjs: 21 (the page mender's file, run once against my model)",
+   "All of the above ran on the real files after the last install (22:26 onwards); results in research/ui30/break/mend_score/rfinal.txt. No expectation of an older test was changed."
+  ],
+  "problems": [
+   "Not run: tests/test_page_scripts.py, the full suite, parity, graphify update. No commit.",
+   "Page looks were few: clock 6 s slow for 45 s, the status fold on a held trade, the waiting page for 30 s, and the header at ten widths. K2-7, K2-12, row 78, the wrong-book-name alarm, the day-before line and the two 4.5 s limits are node checks only. No look at a purchase or a sale.",
+   "K2-4 on the page: the card stood at WAITING for the whole 45 s, so the return within 4.5 s was shown only in the node check.",
+   "Row 137 was not on my list. It puts \"Buying and selling now costs about ₹639\" on the first screen in the place of \"No money in a trade\" (the card mender's words). If that is not wanted, take back the first two replacements of research/ui30/break/mend_score/m7_card_values.py.",
+   "app.js 235-236 hides the strip of books at the same single limit of 5 s that K2-4 flipped on. Read, not seen. Not my file.",
+   "insights.css line 10 and lines 216-217 are dead or doubled in the same way as the twelve removed rules. They lie outside the range given, so I left them.",
+   "The rig's shot.mjs does not work with a fixed Chrome port (--port 9872: \"Chrome did not start\", three tries). I ran it with its default port and my own profile folder. Nothing of mine is left running; my server on 8872 is stopped.",
+   "Four of my lines in MENDED.md had landed in the tables of the menders of card and page (appended at the end of the file). I moved them into my section at about 22:35 in one write; no other line changed.",
+   "Files changed: apex/static/insights.js, insights.css, insight-model.js, dashboard-health.js, apex/session_evidence.cjs; new tests/mend_score_25dec.cjs. Notes: research/ui30/break/mend_score.md (46 lines). Exact replacements and the files as they were: research/ui30/break/mend_score/ (m1 to m9, before/). My copy of the page used for trying was deleted at the end."
+  ]
+ }
+}

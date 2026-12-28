@@ -1,0 +1,107 @@
+[
+ {
+  "name": "o_orbb",
+  "scenario": "sale",
+  "open": "late",
+  "look": 200,
+  "q": "at=10:26:20&to=10:27:40&warm=120",
+  "from": "10:26:30",
+  "until": "10:27:20",
+  "acts": [
+   {
+    "at": "10:26:31",
+    "js": "(()=>{const e=document.querySelector(\"#fold-chart\");if(!e)return 'none';e.scrollIntoView();const top=()=>e.getBoundingClientRect().top;window.__scr={sel:\"#fold-chart\",n:0,sum:0,max:0,list:[]};let was=top();const f=()=>{const t=top();if(Math.abs(t-was)>=1){const S=window.__scr;S.n++;S.sum+=Math.abs(t-was);S.max=Math.max(S.max,Math.abs(t-was));if(S.list.length<40)S.list.push([new Date(Date.now()+19800000).toISOString().slice(11,21),Math.round(t-was)]);was=t;}requestAnimationFrame(f);};requestAnimationFrame(f);return [Math.round(was),Math.round(scrollY),getComputedStyle(document.documentElement).overflowAnchor];})()"
+   },
+   {
+    "at": "10:27:19",
+    "js": "JSON.stringify(window.__scr)"
+   }
+  ],
+  "pics": [
+   "10:26:40"
+  ]
+ },
+ {
+  "name": "o_ce",
+  "scenario": "ce_trade",
+  "open": "late",
+  "look": 200,
+  "q": "at=12:15:30&to=12:16:50&warm=120",
+  "from": "12:15:50",
+  "until": "12:16:40",
+  "acts": [
+   {
+    "at": "12:15:51",
+    "js": "(()=>{const e=document.querySelector(\"#insReadout\");if(!e)return 'none';e.scrollIntoView();const top=()=>e.getBoundingClientRect().top;window.__scr={sel:\"#insReadout\",n:0,sum:0,max:0,list:[]};let was=top();const f=()=>{const t=top();if(Math.abs(t-was)>=1){const S=window.__scr;S.n++;S.sum+=Math.abs(t-was);S.max=Math.max(S.max,Math.abs(t-was));if(S.list.length<40)S.list.push([new Date(Date.now()+19800000).toISOString().slice(11,21),Math.round(t-was)]);was=t;}requestAnimationFrame(f);};requestAnimationFrame(f);return [Math.round(was),Math.round(scrollY),getComputedStyle(document.documentElement).overflowAnchor];})()"
+   },
+   {
+    "at": "12:16:39",
+    "js": "JSON.stringify(window.__scr)"
+   }
+  ],
+  "pics": [
+   "12:15:55",
+   "12:15:56"
+  ]
+ },
+ {
+  "name": "o_apexa",
+  "scenario": "full_apex",
+  "open": "late",
+  "look": 200,
+  "q": "at=09:28:25&to=09:29:50&warm=120",
+  "from": "09:28:45",
+  "until": "09:29:30",
+  "acts": [
+   {
+    "at": "09:28:46",
+    "js": "(()=>{const e=document.querySelector(\"#fold-books\");if(!e)return 'none';e.scrollIntoView();const top=()=>e.getBoundingClientRect().top;window.__scr={sel:\"#fold-books\",n:0,sum:0,max:0,list:[]};let was=top();const f=()=>{const t=top();if(Math.abs(t-was)>=1){const S=window.__scr;S.n++;S.sum+=Math.abs(t-was);S.max=Math.max(S.max,Math.abs(t-was));if(S.list.length<40)S.list.push([new Date(Date.now()+19800000).toISOString().slice(11,21),Math.round(t-was)]);was=t;}requestAnimationFrame(f);};requestAnimationFrame(f);return [Math.round(was),Math.round(scrollY),getComputedStyle(document.documentElement).overflowAnchor];})()"
+   },
+   {
+    "at": "09:29:29",
+    "js": "JSON.stringify(window.__scr)"
+   }
+  ]
+ },
+ {
+  "name": "o_chain1",
+  "scenario": "chain1",
+  "open": "late",
+  "look": 200,
+  "q": "warm=120",
+  "from": "10:26:40",
+  "until": "10:27:20",
+  "acts": [
+   {
+    "at": "10:26:41",
+    "js": "(()=>{const e=document.querySelector(\"#lights\");if(!e)return 'none';e.scrollIntoView();const top=()=>e.getBoundingClientRect().top;window.__scr={sel:\"#lights\",n:0,sum:0,max:0,list:[]};let was=top();const f=()=>{const t=top();if(Math.abs(t-was)>=1){const S=window.__scr;S.n++;S.sum+=Math.abs(t-was);S.max=Math.max(S.max,Math.abs(t-was));if(S.list.length<40)S.list.push([new Date(Date.now()+19800000).toISOString().slice(11,21),Math.round(t-was)]);was=t;}requestAnimationFrame(f);};requestAnimationFrame(f);return [Math.round(was),Math.round(scrollY),getComputedStyle(document.documentElement).overflowAnchor];})()"
+   },
+   {
+    "at": "10:27:19",
+    "js": "JSON.stringify(window.__scr)"
+   }
+  ]
+ },
+ {
+  "name": "o_old",
+  "scenario": "old_book",
+  "open": "late",
+  "look": 200,
+  "q": "at=10:14:20&to=10:15:40&warm=120",
+  "from": "10:14:30",
+  "until": "10:15:20",
+  "acts": [
+   {
+    "at": "10:14:31",
+    "js": "(()=>{const e=document.querySelector(\"#insFlow\");if(!e)return 'none';e.scrollIntoView();const top=()=>e.getBoundingClientRect().top;window.__scr={sel:\"#insFlow\",n:0,sum:0,max:0,list:[]};let was=top();const f=()=>{const t=top();if(Math.abs(t-was)>=1){const S=window.__scr;S.n++;S.sum+=Math.abs(t-was);S.max=Math.max(S.max,Math.abs(t-was));if(S.list.length<40)S.list.push([new Date(Date.now()+19800000).toISOString().slice(11,21),Math.round(t-was)]);was=t;}requestAnimationFrame(f);};requestAnimationFrame(f);return [Math.round(was),Math.round(scrollY),getComputedStyle(document.documentElement).overflowAnchor];})()"
+   },
+   {
+    "at": "10:15:19",
+    "js": "JSON.stringify(window.__scr)"
+   }
+  ],
+  "pics": [
+   "10:14:36"
+  ]
+ }
+]

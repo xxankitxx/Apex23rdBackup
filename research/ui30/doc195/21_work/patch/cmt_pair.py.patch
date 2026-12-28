@@ -1,0 +1,35 @@
+--- a/apex/engine/cmt_pair.py
++++ b/apex/engine/cmt_pair.py
+@@ -19,6 +19,14 @@
+     return default if v is None else v
+ 
+ 
++def _decay(f):
++    """Rupees a minute the held quantity loses to time while Nifty stands still. The engine's figure squeezes a whole calendar
++    day into 375 trading minutes. That is about right while a night follows; on the option's last day no night is left, and 46
++    recorded days (docs/195, agent 21) show it three to five times too large there. That day uses the calendar share, as
++    cmt_hold and reach already do."""
++    return _v(f, "theta_rs_min") * (375.0 / 1440.0 if f.get("zero_dte") else 1.0)
++
++
+ def _slots(f):
+     bank = f.get("eq_big_bank_against")
+     bank = bank if isinstance(bank, dict) else {}
+@@ -26,7 +34,7 @@
+            "w60": int(_v(f, "eq_with60")), "bank": _FULL.get(bank.get("sym"), bank.get("sym")),
+            "move": f"{abs(_v(f, 'spot_fav')):.0f}", "paid": f"{_v(f, 'acct_paid'):.2f}", "bid_now": f"{_v(f, 'bid'):.2f}",
+            "best": f"{_v(f, 'best_pct'):+.0f} %", "now_pct": f"{_v(f, 'ret_pct'):+.0f} %".replace("-", "−"),
+-           "decay": rs(abs(_v(f, "theta_rs_min"))), "gap": f"{_v(f, 'spread_now'):.2f}", "age": f"{_v(f, 'quote_age'):.0f}",
++           "decay": rs(abs(_decay(f))), "gap": f"{_v(f, 'spread_now'):.2f}", "age": f"{_v(f, 'quote_age'):.0f}",
+            "left": mins(max(0.0, _v(f, "pair_left_s")))}
+     return out
+ 
+@@ -79,7 +87,7 @@
+     _r("stocks_split", "basket", "information", 40,
+        lambda f: _v(f, "eq_breadth_with") >= 4 and _v(f, "eq_breadth_against") >= 4,
+        "The big stocks are split: {w} with this trade, {a} against."),
+-    _r("decay", "greeks", "information", 30, lambda f: _v(f, "theta_rs_min") <= -1,
++    _r("decay", "greeks", "information", 30, lambda f: _decay(f) <= -1,
+        "If Nifty stands still, this trade loses about {decay} a minute to time.", cd=900, hold=120),
+     _r("quiet", "basket", "information", 25,
+        lambda f: f.get("eq_abs_sum") is not None and f["eq_abs_sum"] < 2 and f.get("spot_fav") is not None and abs(f["spot_fav"]) < 4,

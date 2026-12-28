@@ -1,0 +1,21 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_closed_gap3.png
+during the watch {
+ "open": 0,
+ "secs": 60,
+ "settled_after_s": 1.5,
+ "frames": 2041,
+ "frames_with_the_five_laid_out": 2041,
+ "longest_frame_ms": 317,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 120,
+ "without_snapshot": 0,
+ "longest_wait_s": 2.1,
+ "oldest_snapshot_s": 3.5,
+ "over_2_2s": 26,
+ "clears": [],
+ "refused": [],
+ "counts": {},
+ "log": []
+}

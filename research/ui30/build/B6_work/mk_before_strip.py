@@ -1,0 +1,125 @@
+import re,sys
+R='D:/ApexOptions/'
+old=open(R+'research/ui30/build/static_before/index.html',encoding='utf-8',newline='').read().replace('\r\n','\n')
+def sec(key):                                   # a whole old section, by id or class, with the comment removed
+    m=re.search(r'  <section [^>]*(?:id|class)="'+key+r'(?: [^"]*)?"[^>]*>.*?</section>',old,re.S); assert m,key
+    return m.group(0)
+def el(tag,i):
+    s=old.index('id="'+i+'"'); s=old.rindex('<'+tag,0,s); d=0
+    for m in re.finditer(r'<(/?)'+tag+r'\b',old[s:]):
+        d+=-1 if m.group(1) else 1
+        if d==0: return old[s:old.index('>',s+m.start())+1]
+unhide=lambda t:re.sub(r'(<section[^>]*?) hidden(?=[ >])',r'\1',t,1)
+pos='''  <section class="pos is-flat" id="posband" aria-label="Trade details">
+    <button type="button" id="posCall" class="pos-call" aria-label="The call for this option. Opens the scores." hidden></button>
+    <div id="pos"></div>
+    <span id="posann" class="sr-only" aria-live="polite"></span>
+  </section>'''
+evid=el('div','liveEvidence')
+held=el('div','heldcard'); assert held in evid
+evid=evid.replace(held+'\n','').replace('<div id="sessionEvidence" hidden>','<div id="sessionEvidence">')
+HOW="""<details id="insHow"><summary>How to read this</summary>
+            <ul>
+              <li><b>Total score</b>: the average of the readings that have something to say, from −100 (against this option) to +100 (for it).</li>
+              <li><b>With a trade on</b>: HOLD is +20 or more, AGAINST is −20 or less, SPLIT is in between. <b>With none</b>: TAKE, STAY AWAY, NO CLEAR LEAD. The word waits 10 seconds near a line; the number never waits.</li>
+              <li>It is not proven to pick winners, and it buys and sells nothing. The trade’s own exit rules decide.</li>
+            </ul>
+          </details>"""
+METHOD="""<details id="insMethod"><summary>How the six-row score works</summary>
+            <p>Six rows share 100 points: average price lines 15, Nifty 50 stocks 20, queue change 30, open interest 12, tested levels 15, seller pressure 8. Each row gives its reading times its points times how much of its data is fresh. What is missing stays out and is shown as uncovered.</p>
+            <p>A score needs 75 covered points and visible bids that take the whole quantity. None of the rows has a validated win rate, and related rows can share one market move. The rules row by row, and each change, are in documents 182, 184 and 187.</p>
+          </details>"""
+evid=evid.replace(el('details','insHow'),HOW).replace(el('details','insMethod'),METHOD)
+proof=el('aside','liveProof')
+def fold(i,title,fig,*body):
+    return f'''    <details class="fold" id="fold-{i}">
+      <summary><b>{title}</b>{fig}</summary>
+      <div class="fold-in">
+'''+'\n'.join(b.strip('\n') for b in body)+'\n      </div>\n    </details>\n'
+g=lambda n:f'<span class="glance" data-glance="{n}"></span>'
+f=lambda n:f'<span class="fig" id="fig-{n}"></span>'
+prices='''  <section class="tiles" id="marketPrices" aria-label="Market prices">
+    <div class="ht ht-fut" title="Nifty futures: bid/ask midpoint">
+      <span class="lbl">Nifty futures</span>
+      <b id="fut" class="val">—</b>
+      <span class="sub"><span id="futchg"></span> <span id="dayrange" class="mist" title="Today's futures high and low"></span></span>
+    </div>
+'''+el('div','t-ce').replace('  <','    <',1)+'\n    '+el('div','t-pe')+'\n    '+el('div','t-iv')+'\n  </section>'
+folds=[
+ fold('trade','About this trade',g('voice'),pos,unhide(sec('voicecard')),unhide(sec('tcard')),unhide(sec('agree')),'  '+held.replace(' hidden>','>')),
+ fold('evidence','Market evidence',f('evidence'),'  '+evid,sec('heavy').replace('<section class="heavy"','<section class="heavy" id="heavy"')),
+ fold('before','Before a trade',g('side'),sec('swatch'),sec('phold')),
+ fold('remarks','Remarks',g('remark'),unhide(sec('cmt'))),
+ fold('chart','Futures chart and next signals',f('chart'),sec('trace').replace('<section class="trace"','<section class="trace" id="trace"'),sec('vortex').replace('<section class="vortex"','<section class="vortex" id="vortex"')),
+ fold('forecast','Forecast',f('forecast'),sec('labglance').replace('lab-glance"','lab-glance"') if 0 else re.search(r'  <section class="lab-glance".*?</section>',old,re.S).group(0),'  <div id="labif" class="lab-if"></div>',sec('fcsec') if 0 else re.search(r'  <section class="forecast".*?</section>',old,re.S).group(0)),
+ fold('ind','Indicators',g('ind'),sec('indc'),sec('indb')),
+ fold('money','Option money and walls',g('money'),sec('mmap'),sec('oimap').replace('<section class="oimap"','<section class="oimap" id="oimap"'),sec('ladder').replace('<section class="ladder"','<section class="ladder" id="ladder"')),
+ fold('straddle','Straddle watch',f('straddle'),sec('straddle').replace('<section class="straddle"','<section class="straddle" id="straddle"')),
+ fold('books','Other books',g('shadow'),sec('shadow'),sec('books').replace('<section class="books"','<section class="books" id="comparison"')),
+ fold('ideas','Ideas board',f('ideas'),sec('ideas').replace('<section class="ideas"','<section class="ideas" id="ideas"')),
+ fold('prices','Market prices',f('prices'),prices),
+ fold('system','System and events',f('system'),'  '+proof,'  <p class="small"><small id="lat">—</small> <small id="dhealth" class="dhealth"></small></p>',sec('tape').replace('<section class="tape"','<section class="tape" id="tape"')),
+]
+E1=lambda i:el('div',i)
+head='''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApexOptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+'''+''.join(f'<link rel="stylesheet" href="/static/{x}.css">\n' for x in ('style','panel-state','twins','insights','session-panel','live-card','score-trail'))+'''</head>
+<body>
+<!-- 25 Dec 2026: one screen, one score (docs/188). The order below is the same with a trade on and with none:
+     live card, nine tiles, three small cards, today's trades, lights, one remark, accounts, then closed folds. -->
+<header class="bar">
+  <div class="mark"><span class="tri" aria-hidden="true"></span><em id="mode">paper</em></div>
+'''+'  '+E1('t-spot').replace('<span class="lbl">Spot</span>','<span class="lbl">Nifty</span>')+'\n  '+E1('t-vix')+'''
+  <nav class="jumps" aria-label="Dashboard">
+    <a href="#liveCard">Trade</a>
+    <a href="#sessionTrades">Trades</a>
+    <a href="#liveAccounts">Accounts</a>
+    <a href="#marketEvidence" id="jumpScores" aria-controls="marketEvidence">Scores</a>
+    <a href="#voicecard">Decision</a>
+    <a href="#fcsec">Forecast</a>
+    <select id="liveJump" aria-label="Jump to a dashboard panel or change the view" hidden><option value="">Panels</option></select>
+  </nav>
+  '''+re.sub(r'\s*<svg class="ring".*?</svg>','',E1('t-clock'),flags=re.S)+'''
+  <div class="money">
+    <span class="m-label" id="caplabel">Paper capital</span>
+    <b id="cap">—</b>
+    <span id="daypnl"></span>
+  </div>
+  <div class="health" id="health" title="feed health"><i id="dot"></i><span id="feed">—</span></div>
+  '''+el('button','snd')+'''
+  <div id="stale" class="stale-banner" role="alert" hidden></div>
+  <div class="tradeflash" id="tradeflash" role="alert" aria-live="assertive" hidden></div>
+</header>
+
+<main>
+  <section id="liveCard" class="live-card" aria-label="Live trade"></section>
+  <section id="liveTiles" aria-label="The nine readings"></section>
+  <section id="liveSmall" aria-label="Today, record and cost"></section>
+
+'''+re.search(r'  <section class="trades".*?</section>',old,re.S).group(0)+'''
+  <section id="lights" class="lights" aria-label="Lights"></section>
+  <section id="oneRemark" class="one-remark" aria-label="Latest remark"></section>
+  <section id="liveAccounts" aria-label="Paper accounts" hidden></section>
+
+  <!-- Closed folds: nothing the owner asked for was deleted. Each title carries one live figure (folds.js, panels.js). -->
+  <div id="folds">
+'''+''.join(folds)+'''  </div>
+</main>
+<svg class="sr-only" id="oldring" viewBox="0 0 46 46" aria-hidden="true"><circle id="ringarc" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"></circle><text id="ringtxt" x="23" y="23"></text></svg>
+'''
+S=['book-names','insight-levels','insight-stocks','insight-flows','insight-model','session-panel','insights']
+S2=['dashboard-health','app','commentary','voice','panels']
+D=['held','score-trail','live-card','folds']
+tail='<script src="/static/book-names.js"></script>\n<script src="/static/panel-state.js"></script>\n'+''.join(f'<script src="/static/{x}.js" defer></script>\n' for x in S[1:])+''.join(f'<script src="/static/{x}.js"></script>\n' for x in S2)+''.join(f'<script src="/static/{x}.js" defer></script>\n' for x in D)+'<div id="laptopalert" class="laptopalert" role="alert" hidden></div>\n</body>\n</html>\n'
+new=head+tail
+ids=lambda t:re.findall(r'\sid="([^"]+)"',t)
+a,b=ids(old),ids(new)
+print('before',len(a),'after',len(b),'lost',sorted(set(a)-set(b)),'dupes',{x for x in b if b.count(x)>1},'added',sorted(set(b)-set(a)))
+if len(sys.argv)>1: open(sys.argv[1],'w',encoding='utf-8',newline='').write(new.replace('\n','\r\n'))

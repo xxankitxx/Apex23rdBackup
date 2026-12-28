@@ -1,0 +1,457 @@
+[
+ [
+  "acceptance171.cjs",
+  0,
+  [
+   "12/12 acceptance cases"
+  ]
+ ],
+ [
+  "anchor_integrity_169.cjs",
+  0,
+  [
+   "PASS · generations, exact mark age, primary identity, backup roster, coherent history and signed attribution"
+  ]
+ ],
+ [
+  "anchors171.cjs",
+  0,
+  [
+   "8 generated checks passed"
+  ]
+ ],
+ [
+  "avwap_lights_25dec.cjs",
+  0,
+  [
+   "ok four lights"
+  ]
+ ],
+ [
+  "call_ages_25dec.cjs",
+  0,
+  [
+   "7 of 7 passed"
+  ]
+ ],
+ [
+  "challenge171.cjs",
+  0,
+  [
+   "{ passed: 20, failed: 0 }"
+  ]
+ ],
+ [
+  "dashboard_169.cjs",
+  0,
+  [
+   "16 dashboard checks passed"
+  ]
+ ],
+ [
+  "doc194_call_order_25dec.cjs",
+  0,
+  [
+   "doc194_call_order: 6 cases passed"
+  ]
+ ],
+ [
+  "doc194_missing_cases_25dec.cjs",
+  0,
+  [
+   "10 of 10 pass"
+  ]
+ ],
+ [
+  "early_reply_25dec.cjs",
+  0,
+  [
+   "8 of 8 passed"
+  ]
+ ],
+ [
+  "even_price_195.cjs",
+  0,
+  [
+   "11 of 11"
+  ]
+ ],
+ [
+  "evidence194_25dec.cjs",
+  0,
+  [
+   "{ passed: 10, failed: 0 }"
+  ]
+ ],
+ [
+  "exact_contract_25dec.cjs",
+  0,
+  [
+   "13 of 13 pass"
+  ]
+ ],
+ [
+  "exit_rail_24dec.cjs",
+  0,
+  [
+   "exit clock and opening-range rail: ok"
+  ]
+ ],
+ [
+  "flows171.cjs",
+  0,
+  [
+   "PASS 40 constructed flow, clock, fill and liquidity cases"
+  ]
+ ],
+ [
+  "giveback_195.cjs",
+  0,
+  [
+   "PASS 14 giveback cases"
+  ]
+ ],
+ [
+  "health_card_25dec.cjs",
+  0,
+  [
+   "15 of 15 passed"
+  ]
+ ],
+ [
+  "ideas182_avwap.cjs",
+  0,
+  [
+   "PASS ideas182_avwap"
+  ]
+ ],
+ [
+  "ideas182_levels.cjs",
+  0,
+  [
+   "PASS 15 support and resistance checks · candidates, retests, failures, gaps, room, sources"
+  ]
+ ],
+ [
+  "ideas182_model.cjs",
+  0,
+  [
+   "PASS 8 idea-7 cases: paragraph, three explanations, thin guard, mirror, stages, facts"
+  ]
+ ],
+ [
+  "ideas182_panels.cjs",
+  0,
+  [
+   "PASS 4 research panel cases: queue exit and models, open interest, cost to target, older snapshot"
+  ]
+ ],
+ [
+  "ideas182_queue.cjs",
+  0,
+  [
+   "PASS 39 queue, price-level, full-exit and model cases (ideas182_queue)"
+  ]
+ ],
+ [
+  "ideas182_stocks.cjs",
+  0,
+  [
+   "PASS 11 constructed stock cases"
+  ]
+ ],
+ [
+  "ideas182_writers.cjs",
+  0,
+  [
+   "PASS 26 constructed open-interest, seller-template and research cases"
+  ]
+ ],
+ [
+  "ideas184_accounts.cjs",
+  0,
+  [
+   "PASS ideas184_accounts: 12 checks"
+  ]
+ ],
+ [
+  "ideas184_flows.cjs",
+  0,
+  [
+   "PASS 40 doc 184 cases: OI netting and reconciliation, one-contract covering, queue rule shares, interruption (ideas184_flows)"
+  ]
+ ],
+ [
+  "ideas184_levels.cjs",
+  0,
+  [
+   "PASS ideas184_levels · chart confirmation, early indication, invalidation, evidence depth, interrupt and reset"
+  ]
+ ],
+ [
+  "ideas184_model.cjs",
+  0,
+  [
+   "PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03 selection"
+  ]
+ ],
+ [
+  "ideas184_pipeline.cjs",
+  0,
+  [
+   "PASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each"
+  ]
+ ],
+ [
+  "ideas184_research.cjs",
+  0,
+  [
+   "PASS 33 volume-budget, shared-event and account-basis cases (ideas184_research)"
+  ]
+ ],
+ [
+  "ideas184_stocks.cjs",
+  0,
+  [
+   "PASS 15 constructed stock cases for docs/183 C-01 and H-07"
+  ]
+ ],
+ [
+  "ideas184_surfaces.cjs",
+  0,
+  [
+   "PASS 9 smaller-surface cases (ideas184_surfaces)"
+  ]
+ ],
+ [
+  "ideas185_integrity.cjs",
+  0,
+  [
+   "ℹ duration_ms 179.2032"
+  ]
+ ],
+ [
+  "ideas186_accounts.cjs",
+  0,
+  [
+   "PASS ideas186_accounts: 7 checks"
+  ]
+ ],
+ [
+  "ideas186_levels.cjs",
+  0,
+  [
+   "PASS ideas186_levels · 9 passed · 0 failed"
+  ]
+ ],
+ [
+  "ideas186_model.cjs",
+  0,
+  [
+   "ℹ duration_ms 162.9948"
+  ]
+ ],
+ [
+  "ipc171.cjs",
+  0,
+  [
+   "{ passed: 18, failed: 0 }"
+  ]
+ ],
+ [
+  "lab_day_25dec.cjs",
+  0,
+  [
+   "PASS 2 cases (lab_day_25dec)"
+  ]
+ ],
+ [
+  "levels_oi_25dec.cjs",
+  0,
+  [
+   "ok Sellers · a zero from two disagreeing methods is not called quiet"
+  ]
+ ],
+ [
+  "live187_panel.cjs",
+  0,
+  [
+   "PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, accounts"
+  ]
+ ],
+ [
+  "live_card_25dec.cjs",
+  0,
+  [
+   "PASS 50 live-card cases"
+  ]
+ ],
+ [
+  "live_view_25dec.cjs",
+  0,
+  [
+   "23 of 23 passed"
+  ]
+ ],
+ [
+  "mend_25dec.cjs",
+  0,
+  [
+   "PASS 42 cases of the evening of 25 December"
+  ]
+ ],
+ [
+  "mend_page2_25dec.cjs",
+  0,
+  [
+   "PASS 39 cases, the page after the testers"
+  ]
+ ],
+ [
+  "mend_page_25dec.cjs",
+  0,
+  [
+   "PASS 10 cases, the trade figures"
+  ]
+ ],
+ [
+  "mend_score2_25dec.cjs",
+  0,
+  [
+   "PASS 16 cases of the group score, second pass, 25 December"
+  ]
+ ],
+ [
+  "mend_score_25dec.cjs",
+  0,
+  [
+   "PASS 16 cases of the group score, 25 December"
+  ]
+ ],
+ [
+  "observer187.cjs",
+  0,
+  [
+   "{ passed: 10, failed: 0 }"
+  ]
+ ],
+ [
+  "observer_24dec.cjs",
+  0,
+  [
+   "{ passed: 9, failed: 0 }"
+  ]
+ ],
+ [
+  "page188_cost.cjs",
+  0,
+  [
+   "PASS 18 page cost and pair wording cases"
+  ]
+ ],
+ [
+  "panels_25dec.cjs",
+  0,
+  [
+   "12 passed"
+  ]
+ ],
+ [
+  "peer171.cjs",
+  0,
+  [
+   "128 checks, 0 failures"
+  ]
+ ],
+ [
+  "plain_reasons_24dec.cjs",
+  0,
+  [
+   "plain reasons ok"
+  ]
+ ],
+ [
+  "sale_line_25dec.cjs",
+  0,
+  [
+   "7 of 7"
+  ]
+ ],
+ [
+  "screen171.cjs",
+  0,
+  [
+   "PASS observer response, clock, counters, recovery and asynchronous ordering"
+  ]
+ ],
+ [
+  "stocks_queue_25dec.cjs",
+  0,
+  [
+   "PASS"
+  ]
+ ],
+ [
+  "test174_ui.cjs",
+  0,
+  [
+   "OK 95 changing book frames match fresh output"
+  ]
+ ],
+ [
+  "thin_call_25dec.cjs",
+  0,
+  [
+   "ok   an opponent leaving lifts the total: the lift is named; a market move with the same readings is not"
+  ]
+ ],
+ [
+  "trade_view_25dec.cjs",
+  0,
+  [
+   "PASS 12 cases"
+  ]
+ ],
+ [
+  "ui188_glance.cjs",
+  0,
+  [
+   "8 passed"
+  ]
+ ],
+ [
+  "levels.cjs",
+  0,
+  [
+   "9 checks passed"
+  ]
+ ],
+ [
+  "extremes.cjs",
+  0,
+  [
+   "PASS S/R extrema: IST open interval, frozen close, pair changes, ties, freshness, snapshots, restore and rollover."
+  ]
+ ],
+ [
+  "extremes_extra.cjs",
+  0,
+  [
+   "{ passed: 11, failed: 0 }"
+  ]
+ ],
+ [
+  "observer.cjs",
+  0,
+  [
+   "6 observer checks passed."
+  ]
+ ],
+ [
+  "score.cjs",
+  0,
+  [
+   "PASS 3087 mirrored allocations, thresholds, missing, setup and exit checks, separate verified stage and recovery"
+  ]
+ ]
+]

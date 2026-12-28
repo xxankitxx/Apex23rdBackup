@@ -1,0 +1,31 @@
+sessions 30 | whole 40 days 40
+ALL breakout books, last 30      n 2872 lost 1712 avg -0.35 (-0.76 to +0.06) | own line just broken: n 827 lost 480 avg +0.04 | not: n 2045 lost 1232 avg -0.50 | difference +0.54 (-0.22 to +1.35)
+ on the break itself             n 2226 lost 1283 avg -0.35 (-0.81 to +0.12) | own line just broken: n 633 lost 349 avg +0.21 | not: n 1593 lost 934 avg -0.58 | difference +0.78 (-0.31 to +1.90)
+ on the retest                   n  648 lost  431 avg -0.32 (-0.92 to +0.27) | own line just broken: n 194 lost 131 avg -0.49 | not: n 454 lost 300 avg -0.25 | difference -0.24 (-1.35 to +0.88)
+ ordinary days                   n 2204 lost 1362 avg -0.74 (-1.16 to -0.33) | own line just broken: n 623 lost 379 avg -0.67 | not: n 1581 lost 983 avg -0.76 | difference +0.09 (-0.61 to +0.85)
+ expiry days                     n  668 lost  350 avg +0.95 (-0.02 to +1.93) | own line just broken: n 204 lost 101 avg +2.22 | not: n 464 lost 249 avg +0.39 | difference +1.83 (-0.26 to +3.76)
+ALL breakout books, 40 days      n 3627 lost 2166 avg -0.34 (-0.71 to +0.01) | own line just broken: n 1032 lost 599 avg +0.01 | not: n 2595 lost 1567 avg -0.48 | difference +0.49 (-0.21 to +1.21)
+spot_dc12_t12_first              n 1166 lost  768 avg -0.43 (-0.69 to -0.16) | own line just broken: n 287 lost 183 avg +0.19 | not: n 879 lost 585 avg -0.63 | difference +0.82 (+0.03 to +1.70)
+spot_ft_prem10                   n  890 lost  449 avg -0.35 (-0.89 to +0.17) | own line just broken: n 310 lost 136 avg +0.99 | not: n 580 lost 313 avg -1.06 | difference +2.05 (+0.62 to +3.37)
+ch_break                         n   93 lost   46 avg -0.88 (-3.28 to +1.54) | own line just broken: n 22 lost 15 avg -5.18 | not: n 71 lost 31 avg +0.46 | difference -5.64 (-9.86 to -1.38)
+noise_brk                        n   26 lost   11 avg -0.89 (-6.59 to +5.26) | own line just broken: n 4
+ec_noise_brk                     n   18 lost   11 avg -3.82 (-10.09 to +1.94) | own line just broken: n 3
+spot_orb45                       n   32 lost   14 avg +1.86 (-6.26 to +10.51) | own line just broken: n 12 lost 7 avg -6.05 | not: n 20 lost 7 avg +6.60 | difference -12.65 (-29.07 to +3.15)
+sq_expand                        n   60 lost   34 avg +2.05 (-2.31 to +7.06) | own line just broken: n 24 lost 11 avg +3.28 | not: n 36 lost 23 avg +1.23 | difference +2.05 (-8.23 to +13.03)
+adv_expand                       n  326 lost  180 avg +0.07 (-1.31 to +1.63) | own line just broken: n 68 lost 41 avg +0.15 | not: n 258 lost 139 avg +0.05 | difference +0.10 (-6.36 to +7.58)
+spot_dc12_t12                    n  593 lost  405 avg -0.34 (-0.81 to +0.17) | own line just broken: n 181 lost 123 avg -0.27 | not: n 412 lost 282 avg -0.37 | difference +0.10 (-0.94 to +1.15)
+edge_breakout                    n  149 lost   86 avg -0.11 (-2.07 to +1.59) | own line just broken: n 38 lost 22 avg -0.60 | not: n 111 lost 64 avg +0.06 | difference -0.65 (-3.91 to +2.79)
+apex_edge                        n   76 lost   36 avg +3.41 (+1.60 to +5.55) | own line just broken: n 7 lost 3 avg +5.20 | not: n 69 lost 33 avg +3.23 | difference +1.98 (-8.30 to +12.34)
+c20_9y                           n  156 lost   89 avg +0.63 (-2.56 to +4.62) | own line just broken: n 45 lost 25 avg +0.44 | not: n 111 lost 64 avg +0.71 | difference -0.27 (-5.60 to +6.08)
+premium_momentum                 n  428 lost  270 avg -0.87 (-1.79 to +0.17) | own line just broken: n 128 lost 77 avg -0.20 | not: n 300 lost 193 avg -1.15 | difference +0.95 (-1.74 to +3.66)
+straddle_spike                   n   89 lost   53 avg +0.27 (-2.37 to +2.04) | own line just broken: n 30 lost 17 avg +0.69 | not: n 59 lost 36 avg +0.06 | difference +0.64 (-3.97 to +4.85)
+random_entry                     n  164 lost  107 avg -0.68 (-2.25 to +1.02) | own line just broken: n 14 lost 11 avg -1.42 | not: n 150 lost 96 avg -0.61 | difference -0.82 (-3.34 to +2.05)
+THE SAME SPLIT ON THE TEN EARLIER DAYS (28 Oct to 11 Nov), not looked at before
+days 10
+ALL breakout books               n  755 lost  454 avg -0.32 (-0.92 to +0.18) | own line just broken: n 205 lost 119 avg -0.12 | not: n 550 lost 335 avg -0.40 | difference +0.28 (-1.08 to +1.83)
+ on the break itself             n  546 lost  316 avg -0.28 (-0.92 to +0.27) | own line just broken: n 142 lost 80 avg -0.53 | not: n 404 lost 236 avg -0.19 | difference -0.34 (-2.21 to +1.79)
+spot_dc12_t12_first              n  394 lost  265 avg -0.60 (-1.23 to -0.04) | own line just broken: n 79 lost 55 avg -1.02 | not: n 315 lost 210 avg -0.49 | difference -0.53 (-1.64 to +0.82)
+spot_ft_prem10                   n  249 lost  122 avg -0.11 (-1.24 to +0.85) | own line just broken: n 92 lost 49 avg -1.19 | not: n 157 lost 73 avg +0.53 | difference -1.71 (-4.57 to +1.53)
+spot_dc12_t12                    n  193 lost  125 avg -0.12 (-1.07 to +0.83) | own line just broken: n 58 lost 36 avg +0.89 | not: n 135 lost 89 avg -0.56 | difference +1.44 (-0.61 to +3.04)
+premium_momentum                 n  181 lost  111 avg -1.37 (-3.89 to +1.44) | own line just broken: n 51 lost 30 avg -1.41 | not: n 130 lost 81 avg -1.35 | difference -0.06 (-1.83 to +2.41)
+[wall 582 s, processor 33 s]

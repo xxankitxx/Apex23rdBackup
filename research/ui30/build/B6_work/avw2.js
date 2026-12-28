@@ -1,0 +1,5 @@
+(async()=>{const out={};for(const id of ['insAnchor','insStructure','insWatch']){document.querySelectorAll('details').forEach(d=>d.open=false);const d=document.getElementById(id);for(let e=d;e;e=e.parentElement?.closest('details'))e.open=true;await new Promise(r=>setTimeout(r,700));
+const host=id==='insWatch'?document.getElementById('insAnchors'):d;const L=[];for(const t of host.querySelectorAll('table')){const r=t.getBoundingClientRect();L.push('TABLE '+t.className+' '+Math.round(r.left)+'..'+Math.round(r.right)+' cols '+[...t.querySelectorAll('thead th')].map(h=>h.textContent+':'+Math.round(h.getBoundingClientRect().width)).join(' '));}
+let e=host.querySelector('table'),c=[];for(;e&&e!==document.body&&c.length<9;e=e.parentElement){const s=getComputedStyle(e);c.push(e.tagName+(e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,30)+' '+Math.round(e.getBoundingClientRect().width)+' '+s.display+' '+s.gridTemplateColumns.slice(0,50));}
+out[id]={L,c,row:host.querySelector('tbody tr:nth-child(2)')?.outerHTML.slice(0,700)};}
+return out;})()

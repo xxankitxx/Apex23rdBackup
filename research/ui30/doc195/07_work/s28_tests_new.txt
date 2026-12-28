@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-9.1.0, pluggy-1.6.0
+strike_levels: D:\ApexOptions\research\ui30\doc195\07_work\new\strike_levels.py
+engine_main: D:\ApexOptions\research\ui30\doc195\07_work\new_restart\engine_main.py
+rootdir: D:\ApexOptions\research\ui30\doc195\07_work
+configfile: \\.\nul
+plugins: anyio-4.13.0
+collected 18 items
+
+test_strike_levels_195.py ................                               [ 88%]
+test_old_against_new_195.py ..                                           [100%]
+
+============================= 18 passed in 31.80s =============================
+
+real	0m59.720s
+user	0m0.325s
+sys	0m0.920s

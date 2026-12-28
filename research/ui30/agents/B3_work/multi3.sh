@@ -1,0 +1,5 @@
+cd /d/ApexOptions/research/ui30/rig
+node shot.mjs --url "http://127.0.0.1:8843/?scenario=stall" --size 1280x800 --wait 24 --out ../agents/B3_work/z_stall --work ../agents/B3_work/chrome --text "#feed,#stale,#pbtag,#daypnl"
+node shot.mjs --url "http://127.0.0.1:8843/?scenario=held_win" --size 1280x800 --wait 8 --crop "#fold-chart" --eval "document.querySelector('#fold-chart').open=true;scrollTo(0,99999);new Promise(d=>setTimeout(()=>d(futBuf.length+' points, '+Math.round(futBuf.at(-1)[0]-futBuf[0][0])+' s'),2500))" --out ../agents/B3_work/z_chart --work ../agents/B3_work/chrome --text "#waits,#tracehint,#fut"
+node shot.mjs --url "http://127.0.0.1:8843/?scenario=flat" --size 1366x768 --wait 8 --crop "#liveAccounts" --eval "[...document.querySelectorAll('#liveAccounts details')].length" --out ../agents/B3_work/z_acc --work ../agents/B3_work/chrome --text "#liveAccounts"
+cd /d/ApexOptions; APEX_PORT=8843 py -3.13 -m pytest -q -p no:cacheprovider tests/test_ideas184_accounts.py tests/test_laptop_24dec.py tests/test_ui_layout.py tests/test_wp5.py tests/test_v2_upgrades_26nov.py tests/test_agree_10dec.py 2>&1 | grep "^E  \|^FAILED\|passed\|failed"

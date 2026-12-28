@@ -1,0 +1,12 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -591,5 +591,8 @@
+         'No level '+(direction>0?'above':'below')+' in view';
+     }
+-    const facts={badges:badges.slice(0,10).map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler};
++    // The counted record, last in the list (docs/195 part 16): 947 sessions of the index, Dec 2022 to Oct 2026. 91,884 visits to levels
++    // held first 50.5 times in 100, 28,074 to plain prices 50.3, levels of strength 40 or more 50.1. Spread and charges ask for 55.
++    const counted={text:'Levels held 50 in 100, like any price · pays from 55',tone:'quiet'};
++    const facts={badges:[...badges.slice(0,9),counted].map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler};
+     if(!quality){
+       const need=!available&&!d ? 'Fresh option and futures prices are unavailable.' :

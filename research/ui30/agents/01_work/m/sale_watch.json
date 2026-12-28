@@ -1,0 +1,3409 @@
+{
+ "seconds": 54,
+ "samples": 498,
+ "redraws": 364,
+ "longest_gap_ms": 824,
+ "events": [
+  [
+   0.6,
+   "#stale",
+   "VANISHED",
+   "39 px"
+  ],
+  [
+   0.6,
+   "#t-spot",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#spot",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#spotsub",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#t-ce",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#atmce",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#cesub",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#t-pe",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#atmpe",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#pesub",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#t-vix",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#vix",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#vixsub",
+   "APPEARED",
+   "30 px"
+  ],
+  [
+   0.6,
+   "#t-iv",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#atmiv",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#t-clock",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#clock",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#phase",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#agree",
+   "APPEARED",
+   "87 px"
+  ],
+  [
+   0.6,
+   "#agreebody",
+   "APPEARED",
+   "22 px"
+  ],
+  [
+   0.6,
+   "#posband",
+   "HEIGHT",
+   "1098 -> 1626"
+  ],
+  [
+   0.6,
+   "#posCall",
+   "APPEARED",
+   "46 px"
+  ],
+  [
+   0.6,
+   "#pos",
+   "HEIGHT",
+   "795 -> 779"
+  ],
+  [
+   0.6,
+   "#pbfrozen",
+   "VANISHED",
+   "20 px"
+  ],
+  [
+   0.6,
+   "#railnow",
+   "APPEARED",
+   "28 px"
+  ],
+  [
+   0.6,
+   "#raill",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#railr",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#pblock",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#pospeak",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#posline",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#hudtug",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#liveEvidence",
+   "HEIGHT",
+   "93 -> 579"
+  ],
+  [
+   0.6,
+   "#peerBooks",
+   "APPEARED",
+   "102 px"
+  ],
+  [
+   0.6,
+   "#heldcard",
+   "APPEARED",
+   "96 px"
+  ],
+  [
+   0.6,
+   "#marketEvidence",
+   "HEIGHT",
+   "93 -> 381"
+  ],
+  [
+   0.6,
+   "#insContent",
+   "APPEARED",
+   "288 px"
+  ],
+  [
+   0.6,
+   "#insCall",
+   "APPEARED",
+   "193 px"
+  ],
+  [
+   0.6,
+   "#insHow",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.6,
+   "#insDetails",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.6,
+   "#insFactors",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insAnchor",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insStocks",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insFlow",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insPosition",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insStructure",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insSellers",
+   "APPEARED",
+   "92 px"
+  ],
+  [
+   0.6,
+   "#insBasket",
+   "APPEARED",
+   "42 px"
+  ],
+  [
+   0.6,
+   "#insReadout",
+   "APPEARED",
+   "34 px"
+  ],
+  [
+   0.6,
+   "#sessionEvidence",
+   "APPEARED",
+   "81 px"
+  ],
+  [
+   0.6,
+   "#sessionPulse",
+   "APPEARED",
+   "20 px"
+  ],
+  [
+   0.6,
+   "#sessionHealth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.6,
+   "#insLedger",
+   "APPEARED",
+   "24 px"
+  ],
+  [
+   0.6,
+   "#insMethod",
+   "APPEARED",
+   "40 px"
+  ],
+  [
+   0.6,
+   "#tcard",
+   "APPEARED",
+   "96 px"
+  ],
+  [
+   0.6,
+   "#tcardbody",
+   "APPEARED",
+   "22 px"
+  ],
+  [
+   0.6,
+   "#swatch",
+   "HEIGHT",
+   "191 -> 234"
+  ],
+  [
+   0.6,
+   "#insWatch",
+   "APPEARED",
+   "43 px"
+  ],
+  [
+   0.6,
+   "#insWatchStatus",
+   "APPEARED",
+   "20 px"
+  ],
+  [
+   0.6,
+   "#insAnchors",
+   "APPEARED",
+   "16 px"
+  ],
+  [
+   0.6,
+   "#fcgrid",
+   "HEIGHT",
+   "511 -> 488"
+  ],
+  [
+   0.6,
+   "#fcgrid article.fc-card.CE[4]",
+   "APPEARED",
+   "227 px"
+  ],
+  [
+   0.6,
+   "#verdict",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#episode",
+   "HEIGHT",
+   "39 -> 19"
+  ],
+  [
+   0.6,
+   "#advisors",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#futline",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#idgrid",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#swline",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#lad",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#lad",
+   "HEIGHT",
+   "561 -> 639"
+  ],
+  [
+   0.6,
+   "#oi",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#books",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#ev",
+   "UNGREYED",
+   ""
+  ],
+  [
+   0.6,
+   "#fcgrid article.fc-card.PE[4]",
+   "VANISHED",
+   "249 px"
+  ],
+  [
+   0.6,
+   "#fcgrid article.fc-card.CE[5]",
+   "VANISHED",
+   "249 px"
+  ],
+  [
+   1.4,
+   "#voicecard",
+   "EMPTIED",
+   ""
+  ],
+  [
+   1.4,
+   "#swatch",
+   "EMPTIED",
+   ""
+  ],
+  [
+   1.4,
+   "#swatchbody",
+   "EMPTIED",
+   ""
+  ],
+  [
+   1.4,
+   "#insWatch",
+   "EMPTIED",
+   ""
+  ],
+  [
+   1.4,
+   "#insWatchStatus",
+   "EMPTIED",
+   ""
+  ],
+  [
+   1.7,
+   "#lad",
+   "HEIGHT",
+   "639 -> 581"
+  ],
+  [
+   2,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   2.3,
+   "#agree",
+   "HEIGHT",
+   "87 -> 217"
+  ],
+  [
+   2.3,
+   "#agreehint",
+   "APPEARED",
+   "17 px"
+  ],
+  [
+   2.3,
+   "#agreebody",
+   "HEIGHT",
+   "22 -> 150"
+  ],
+  [
+   2.3,
+   "#tcard",
+   "HEIGHT",
+   "96 -> 1067"
+  ],
+  [
+   2.3,
+   "#tcardsub",
+   "APPEARED",
+   "16 px"
+  ],
+  [
+   2.3,
+   "#tcardhint",
+   "APPEARED",
+   "17 px"
+  ],
+  [
+   2.3,
+   "#tcardbody",
+   "HEIGHT",
+   "22 -> 990"
+  ],
+  [
+   2.4,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   4.1,
+   "#episode",
+   "HEIGHT",
+   "20 -> 39"
+  ],
+  [
+   4.1,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   5,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   5,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   5,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   5,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   5,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   5,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   5,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   5.3,
+   "#lad",
+   "HEIGHT",
+   "561 -> 542"
+  ],
+  [
+   5.6,
+   "#lad",
+   "HEIGHT",
+   "542 -> 561"
+  ],
+  [
+   7.1,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   7.1,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   7.1,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   7.1,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   7.1,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   7.1,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   7.1,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   7.5,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   7.5,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   7.5,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   7.5,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   7.5,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   7.5,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   7.5,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   9.1,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   10.1,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   12,
+   "#lad",
+   "HEIGHT",
+   "600 -> 581"
+  ],
+  [
+   12.5,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   12.5,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   12.5,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   12.5,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   12.5,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   12.5,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   12.5,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   12.5,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   13,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   13,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   13,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   13,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   13,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   13,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   13,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   14,
+   "#lad",
+   "HEIGHT",
+   "561 -> 600"
+  ],
+  [
+   15.8,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   15.8,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   15.8,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#lad",
+   "HEIGHT",
+   "600 -> 561"
+  ],
+  [
+   16.7,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   16.7,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   16.7,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   16.7,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   16.7,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   16.7,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   16.7,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   16.7,
+   "#lad",
+   "HEIGHT",
+   "561 -> 542"
+  ],
+  [
+   17.2,
+   "#lad",
+   "HEIGHT",
+   "542 -> 561"
+  ],
+  [
+   17.8,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   17.8,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   17.8,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   17.8,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   17.8,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   17.8,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   17.8,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   17.9,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   17.9,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   17.9,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   17.9,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   17.9,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   17.9,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   17.9,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   18.7,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   18.7,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   18.7,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   18.7,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   18.7,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   18.7,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   18.7,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   19.2,
+   "#lad",
+   "HEIGHT",
+   "561 -> 542"
+  ],
+  [
+   19.5,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   19.5,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   19.5,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   19.5,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   19.5,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   19.5,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   19.5,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   20.6,
+   "#lad",
+   "HEIGHT",
+   "542 -> 581"
+  ],
+  [
+   21.9,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   21.9,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   21.9,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   21.9,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   21.9,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   21.9,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   21.9,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   22,
+   "#lad",
+   "HEIGHT",
+   "581 -> 542"
+  ],
+  [
+   22.5,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   22.5,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   22.5,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   22.5,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   22.5,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   22.5,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   22.5,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   23.8,
+   "#lad",
+   "HEIGHT",
+   "542 -> 561"
+  ],
+  [
+   24.1,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   25.6,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   26,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   26,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   26,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   26,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   26,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   26,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   26,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   27,
+   "#lad",
+   "HEIGHT",
+   "600 -> 620"
+  ],
+  [
+   27.4,
+   "#lad",
+   "HEIGHT",
+   "620 -> 600"
+  ],
+  [
+   28.2,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   28.2,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   28.2,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   28.2,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   28.2,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   28.2,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   28.2,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   28.2,
+   "#lad",
+   "HEIGHT",
+   "600 -> 620"
+  ],
+  [
+   28.6,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   28.6,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   28.6,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   28.6,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   28.6,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   28.6,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   28.6,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   29,
+   "#lad",
+   "HEIGHT",
+   "620 -> 581"
+  ],
+  [
+   30,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   30,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   30,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   30,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   30,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   30,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   30,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   32.7,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   32.7,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   32.7,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   32.7,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   32.7,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   32.7,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   32.7,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   32.7,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   33.4,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   33.4,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   33.4,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   33.4,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   33.4,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   33.4,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   33.4,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   34,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   34,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   34,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   34,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   34,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   34,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   34,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   35.1,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 455"
+  ],
+  [
+   35.1,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 198"
+  ],
+  [
+   35.1,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   35.1,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   35.1,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   35.1,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   35.1,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   35.1,
+   "#lad",
+   "HEIGHT",
+   "600 -> 581"
+  ],
+  [
+   35.7,
+   "#lad",
+   "HEIGHT",
+   "581 -> 542"
+  ],
+  [
+   36.8,
+   "#lad",
+   "HEIGHT",
+   "542 -> 561"
+  ],
+  [
+   37,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   37.7,
+   "#t-spot",
+   "HEIGHT",
+   "114 -> 106"
+  ],
+  [
+   37.7,
+   "#t-ce",
+   "HEIGHT",
+   "114 -> 106"
+  ],
+  [
+   37.7,
+   "#t-pe",
+   "HEIGHT",
+   "114 -> 106"
+  ],
+  [
+   37.7,
+   "#t-vix",
+   "HEIGHT",
+   "114 -> 106"
+  ],
+  [
+   37.7,
+   "#t-iv",
+   "HEIGHT",
+   "114 -> 106"
+  ],
+  [
+   37.7,
+   "#t-clock",
+   "HEIGHT",
+   "114 -> 106"
+  ],
+  [
+   37.7,
+   "#daypnl",
+   "HEIGHT",
+   "68 -> 60"
+  ],
+  [
+   37.7,
+   "#agree",
+   "VANISHED",
+   "217 px"
+  ],
+  [
+   37.7,
+   "#agreehint",
+   "VANISHED",
+   "17 px"
+  ],
+  [
+   37.7,
+   "#agreebody",
+   "VANISHED",
+   "150 px"
+  ],
+  [
+   37.7,
+   "#posband",
+   "HEIGHT",
+   "1627 -> 672"
+  ],
+  [
+   37.7,
+   "#pos",
+   "HEIGHT",
+   "779 -> 69"
+  ],
+  [
+   37.7,
+   "#liveAccounts",
+   "HEIGHT",
+   "107 -> 119"
+  ],
+  [
+   37.7,
+   "#liveEvidence",
+   "HEIGHT",
+   "580 -> 379"
+  ],
+  [
+   37.7,
+   "#peerBooks",
+   "VANISHED",
+   "102 px"
+  ],
+  [
+   37.7,
+   "#heldcard",
+   "VANISHED",
+   "96 px"
+  ],
+  [
+   37.7,
+   "#marketEvidence",
+   "HEIGHT",
+   "382 -> 379"
+  ],
+  [
+   37.7,
+   "#insContent",
+   "HEIGHT",
+   "288 -> 285"
+  ],
+  [
+   37.7,
+   "#insCall",
+   "HEIGHT",
+   "193 -> 190"
+  ],
+  [
+   37.7,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 81"
+  ],
+  [
+   37.7,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 20"
+  ],
+  [
+   37.7,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   37.7,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   37.7,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   37.7,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   37.7,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   37.7,
+   "#tcard",
+   "VANISHED",
+   "1067 px"
+  ],
+  [
+   37.7,
+   "#tcardsub",
+   "VANISHED",
+   "16 px"
+  ],
+  [
+   37.7,
+   "#tcardhint",
+   "VANISHED",
+   "17 px"
+  ],
+  [
+   37.7,
+   "#tcardbody",
+   "VANISHED",
+   "990 px"
+  ],
+  [
+   37.7,
+   "#voicecard",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#swatch",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#swatchbody",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#insWatch",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#insWatchStatus",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labglance",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#indc",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#indcbody",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#fcsec",
+   "HEIGHT",
+   "395 -> 1254"
+  ],
+  [
+   37.7,
+   "#labstand",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labstrip",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labplain",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labnotes",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labdetail",
+   "HEIGHT",
+   "29 -> 888"
+  ],
+  [
+   37.7,
+   "#labwhatif",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labdecay",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#labscore",
+   "FILLED",
+   ""
+  ],
+  [
+   37.7,
+   "#tri",
+   "UNGREYED",
+   ""
+  ],
+  [
+   37.7,
+   "#verdict",
+   "HEIGHT",
+   "60 -> 104"
+  ],
+  [
+   37.7,
+   "#episode",
+   "HEIGHT",
+   "39 -> 19"
+  ],
+  [
+   37.7,
+   "#champ",
+   "HEIGHT",
+   "52 -> 72"
+  ],
+  [
+   37.7,
+   "#tt",
+   "HEIGHT",
+   "179 -> 326"
+  ],
+  [
+   37.7,
+   "#pbtag",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#pospnl",
+   "VANISHED",
+   "49 px"
+  ],
+  [
+   37.7,
+   "#pospts",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#posret",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#posacct",
+   "VANISHED",
+   "36 px"
+  ],
+  [
+   37.7,
+   "#railcap",
+   "VANISHED",
+   "52 px"
+  ],
+  [
+   37.7,
+   "#railnow",
+   "VANISHED",
+   "28 px"
+  ],
+  [
+   37.7,
+   "#raill",
+   "VANISHED",
+   "18 px"
+  ],
+  [
+   37.7,
+   "#railr",
+   "VANISHED",
+   "18 px"
+  ],
+  [
+   37.7,
+   "#pblock",
+   "VANISHED",
+   "49 px"
+  ],
+  [
+   37.7,
+   "#poslast",
+   "VANISHED",
+   "24 px"
+  ],
+  [
+   37.7,
+   "#pospeak",
+   "VANISHED",
+   "24 px"
+  ],
+  [
+   37.7,
+   "#posline",
+   "VANISHED",
+   "116 px"
+  ],
+  [
+   37.7,
+   "#hudgauge",
+   "VANISHED",
+   "121 px"
+  ],
+  [
+   37.7,
+   "#hudwin",
+   "VANISHED",
+   "55 px"
+  ],
+  [
+   37.7,
+   "#hudtug",
+   "VANISHED",
+   "38 px"
+  ],
+  [
+   37.7,
+   "#hudpeak",
+   "VANISHED",
+   "24 px"
+  ],
+  [
+   37.7,
+   "#hudclock",
+   "VANISHED",
+   "20 px"
+  ],
+  [
+   37.7,
+   "#hudguidance",
+   "VANISHED",
+   "78 px"
+  ],
+  [
+   37.7,
+   "#hudlivetag",
+   "VANISHED",
+   "21 px"
+  ],
+  [
+   37.7,
+   "#hudratchetmap",
+   "VANISHED",
+   "21 px"
+  ],
+  [
+   37.7,
+   "#explthesis",
+   "VANISHED",
+   "73 px"
+  ],
+  [
+   37.7,
+   "#explheadroom",
+   "VANISHED",
+   "54 px"
+  ],
+  [
+   37.7,
+   "#explflow",
+   "VANISHED",
+   "54 px"
+  ],
+  [
+   37.7,
+   "#explplan",
+   "VANISHED",
+   "36 px"
+  ],
+  [
+   37.7,
+   "#gdelta",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#gdelta2",
+   "VANISHED",
+   "34 px"
+  ],
+  [
+   37.7,
+   "#gtheta",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#gtheta2",
+   "VANISHED",
+   "51 px"
+  ],
+  [
+   37.7,
+   "#giv",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#giv2",
+   "VANISHED",
+   "34 px"
+  ],
+  [
+   37.7,
+   "#poshold",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   37.7,
+   "#exittile",
+   "VANISHED",
+   "87 px"
+  ],
+  [
+   37.7,
+   "#posexit",
+   "VANISHED",
+   "26 px"
+  ],
+  [
+   38.3,
+   "#voicecard",
+   "HEIGHT",
+   "451 -> 244"
+  ],
+  [
+   38.3,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   38.3,
+   "#qgreeks",
+   "HEIGHT",
+   "98 -> 137"
+  ],
+  [
+   38.8,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 382"
+  ],
+  [
+   38.8,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 124"
+  ],
+  [
+   38.8,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   38.8,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   38.8,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   38.8,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   38.8,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   38.8,
+   "#lad",
+   "HEIGHT",
+   "600 -> 581"
+  ],
+  [
+   40.1,
+   "#lad",
+   "HEIGHT",
+   "581 -> 542"
+  ],
+  [
+   41.6,
+   "#lad",
+   "HEIGHT",
+   "542 -> 581"
+  ],
+  [
+   44.6,
+   "#cesub",
+   "HEIGHT",
+   "30 -> 16"
+  ],
+  [
+   44.6,
+   "#pesub",
+   "HEIGHT",
+   "30 -> 16"
+  ],
+  [
+   44.6,
+   "#sessionEvidence",
+   "HEIGHT",
+   "382 -> 81"
+  ],
+  [
+   44.6,
+   "#sessionPulse",
+   "HEIGHT",
+   "124 -> 20"
+  ],
+  [
+   44.6,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   44.6,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   44.6,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   44.6,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   44.6,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   45,
+   "#cesub",
+   "HEIGHT",
+   "16 -> 30"
+  ],
+  [
+   45,
+   "#pesub",
+   "HEIGHT",
+   "16 -> 30"
+  ],
+  [
+   46,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 382"
+  ],
+  [
+   46,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 124"
+  ],
+  [
+   46,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   46,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   46,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   46,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   46,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   46,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   46.4,
+   "#lad",
+   "HEIGHT",
+   "600 -> 561"
+  ],
+  [
+   46.9,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   47.9,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   48.6,
+   "#lad",
+   "HEIGHT",
+   "561 -> 542"
+  ],
+  [
+   50,
+   "#lad",
+   "HEIGHT",
+   "542 -> 600"
+  ],
+  [
+   51.1,
+   "#sessionEvidence",
+   "HEIGHT",
+   "382 -> 81"
+  ],
+  [
+   51.1,
+   "#sessionPulse",
+   "HEIGHT",
+   "124 -> 20"
+  ],
+  [
+   51.1,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   51.1,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   51.1,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   51.1,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   51.1,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   51.1,
+   "#lad",
+   "HEIGHT",
+   "600 -> 561"
+  ],
+  [
+   51.5,
+   "#lad",
+   "HEIGHT",
+   "561 -> 542"
+  ],
+  [
+   51.9,
+   "#lad",
+   "HEIGHT",
+   "542 -> 561"
+  ],
+  [
+   53,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 382"
+  ],
+  [
+   53,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 124"
+  ],
+  [
+   53,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   53,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   53,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   53,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   53,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   53,
+   "#lad",
+   "HEIGHT",
+   "561 -> 600"
+  ]
+ ],
+ "at_end": [
+  [
+   "#stale",
+   "hidden",
+   0
+  ],
+  [
+   "#mode",
+   "ok",
+   25
+  ],
+  [
+   "#snd",
+   "ok",
+   25
+  ],
+  [
+   "#fut",
+   "ok",
+   31
+  ],
+  [
+   "#t-spot",
+   "ok",
+   106
+  ],
+  [
+   "#spot",
+   "ok",
+   28
+  ],
+  [
+   "#spotsub",
+   "ok",
+   45
+  ],
+  [
+   "#t-ce",
+   "ok",
+   106
+  ],
+  [
+   "#atmce",
+   "ok",
+   28
+  ],
+  [
+   "#cesub",
+   "ok",
+   30
+  ],
+  [
+   "#ceheld",
+   "hidden",
+   0
+  ],
+  [
+   "#t-pe",
+   "ok",
+   106
+  ],
+  [
+   "#atmpe",
+   "ok",
+   28
+  ],
+  [
+   "#pesub",
+   "ok",
+   30
+  ],
+  [
+   "#peheld",
+   "hidden",
+   0
+  ],
+  [
+   "#t-vix",
+   "ok",
+   106
+  ],
+  [
+   "#vix",
+   "ok",
+   28
+  ],
+  [
+   "#t-iv",
+   "ok",
+   106
+  ],
+  [
+   "#atmiv",
+   "ok",
+   28
+  ],
+  [
+   "#t-clock",
+   "ok",
+   106
+  ],
+  [
+   "#clock",
+   "ok",
+   28
+  ],
+  [
+   "#phase",
+   "ok",
+   18
+  ],
+  [
+   "#ringarc",
+   "hidden",
+   0
+  ],
+  [
+   "#ringtxt",
+   "hidden",
+   0
+  ],
+  [
+   "#cap",
+   "ok",
+   29
+  ],
+  [
+   "#daypnl",
+   "ok",
+   60
+  ],
+  [
+   "#health",
+   "ok",
+   33
+  ],
+  [
+   "#liveJump",
+   "ok",
+   30
+  ],
+  [
+   "#tradeflash",
+   "hidden",
+   0
+  ],
+  [
+   "#agree",
+   "hidden",
+   0
+  ],
+  [
+   "#agreehint",
+   "hidden",
+   0
+  ],
+  [
+   "#agreebody",
+   "hidden",
+   0
+  ],
+  [
+   "#phold",
+   "ok",
+   128
+  ],
+  [
+   "#pholdbody",
+   "ok",
+   61
+  ],
+  [
+   "#posband",
+   "ok",
+   672
+  ],
+  [
+   "#posCall",
+   "ok",
+   46
+  ],
+  [
+   "#pos",
+   "ok",
+   69
+  ],
+  [
+   "#liveAccounts",
+   "ok",
+   119
+  ],
+  [
+   "#liveProof",
+   "ok",
+   29
+  ],
+  [
+   "#proofDetails",
+   "ok",
+   29
+  ],
+  [
+   "#proofBody",
+   "empty",
+   56
+  ],
+  [
+   "#recoverScores",
+   "hidden",
+   0
+  ],
+  [
+   "#liveEvidence",
+   "ok",
+   379
+  ],
+  [
+   "#peerBooks",
+   "hidden",
+   0
+  ],
+  [
+   "#heldcard",
+   "hidden",
+   0
+  ],
+  [
+   "#marketEvidence",
+   "ok",
+   379
+  ],
+  [
+   "#insHeadline",
+   "ok",
+   22
+  ],
+  [
+   "#insContent",
+   "ok",
+   285
+  ],
+  [
+   "#insOptions",
+   "hidden",
+   0
+  ],
+  [
+   "#insStrike",
+   "hidden",
+   0
+  ],
+  [
+   "#insCall",
+   "ok",
+   190
+  ],
+  [
+   "#insHow",
+   "ok",
+   41
+  ],
+  [
+   "#insDetails",
+   "ok",
+   41
+  ],
+  [
+   "#insFactors",
+   "empty",
+   92
+  ],
+  [
+   "#insAnchor",
+   "empty",
+   92
+  ],
+  [
+   "#insStocks",
+   "empty",
+   92
+  ],
+  [
+   "#insFlow",
+   "empty",
+   92
+  ],
+  [
+   "#insPosition",
+   "empty",
+   92
+  ],
+  [
+   "#insStructure",
+   "empty",
+   92
+  ],
+  [
+   "#insSellers",
+   "empty",
+   92
+  ],
+  [
+   "#insRequirements",
+   "hidden",
+   0
+  ],
+  [
+   "#insBasket",
+   "empty",
+   42
+  ],
+  [
+   "#insBasketRows",
+   "hidden",
+   0
+  ],
+  [
+   "#insReadout",
+   "empty",
+   34
+  ],
+  [
+   "#sessionEvidence",
+   "empty",
+   382
+  ],
+  [
+   "#sessionPulse",
+   "empty",
+   124
+  ],
+  [
+   "#sessionRoom",
+   "empty",
+   41
+  ],
+  [
+   "#sessionZones",
+   "empty",
+   41
+  ],
+  [
+   "#sessionBreadth",
+   "empty",
+   41
+  ],
+  [
+   "#sessionQueue",
+   "empty",
+   41
+  ],
+  [
+   "#sessionRisk",
+   "empty",
+   41
+  ],
+  [
+   "#sessionHealth",
+   "empty",
+   41
+  ],
+  [
+   "#insLedger",
+   "empty",
+   24
+  ],
+  [
+   "#insLedgerBody",
+   "hidden",
+   0
+  ],
+  [
+   "#insMethod",
+   "empty",
+   40
+  ],
+  [
+   "#insReview",
+   "ok",
+   40
+  ],
+  [
+   "#tcard",
+   "hidden",
+   0
+  ],
+  [
+   "#tcardsub",
+   "hidden",
+   0
+  ],
+  [
+   "#tcardhint",
+   "hidden",
+   0
+  ],
+  [
+   "#tcardbody",
+   "hidden",
+   0
+  ],
+  [
+   "#voicecard",
+   "ok",
+   244
+  ],
+  [
+   "#swatch",
+   "ok",
+   234
+  ],
+  [
+   "#swatchbody",
+   "ok",
+   113
+  ],
+  [
+   "#insWatch",
+   "ok",
+   43
+  ],
+  [
+   "#insWatchStatus",
+   "ok",
+   20
+  ],
+  [
+   "#sessionWatch",
+   "hidden",
+   0
+  ],
+  [
+   "#insAnchors",
+   "empty",
+   16
+  ],
+  [
+   "#insPositioning",
+   "hidden",
+   0
+  ],
+  [
+   "#labglance",
+   "ok",
+   64
+  ],
+  [
+   "#indc",
+   "ok",
+   98
+  ],
+  [
+   "#indcbody",
+   "ok",
+   19
+  ],
+  [
+   "#indb",
+   "empty",
+   534
+  ],
+  [
+   "#indbbody",
+   "empty",
+   19
+  ],
+  [
+   "#fcsec",
+   "ok",
+   1254
+  ],
+  [
+   "#labstand",
+   "ok",
+   56
+  ],
+  [
+   "#labstrip",
+   "faded 0.60",
+   47
+  ],
+  [
+   "#labplain",
+   "faded 0.70",
+   74
+  ],
+  [
+   "#labnotes",
+   "ok",
+   29
+  ],
+  [
+   "#labsay",
+   "empty",
+   52
+  ],
+  [
+   "#labdetail",
+   "faded 0.60",
+   888
+  ],
+  [
+   "#labfut",
+   "empty",
+   248
+  ],
+  [
+   "#labopttabs",
+   "hidden",
+   0
+  ],
+  [
+   "#labopt",
+   "empty",
+   248
+  ],
+  [
+   "#labwhatif",
+   "faded 0.60",
+   240
+  ],
+  [
+   "#labdecay",
+   "faded 0.60",
+   282
+  ],
+  [
+   "#labscore",
+   "faded 0.60",
+   282
+  ],
+  [
+   "#fcsay",
+   "empty",
+   22
+  ],
+  [
+   "#fcgrid",
+   "empty",
+   488
+  ],
+  [
+   "#fcgrid article.fc-card.PE[0]",
+   "empty",
+   249
+  ],
+  [
+   "#fcgrid article.fc-card.CE[1]",
+   "empty",
+   249
+  ],
+  [
+   "#fcgrid article.fc-card.PE[2]",
+   "empty",
+   249
+  ],
+  [
+   "#fcgrid article.fc-card.CE[3]",
+   "empty",
+   249
+  ],
+  [
+   "#fcfoot",
+   "empty",
+   38
+  ],
+  [
+   "#cmt",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtstate",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtstatetxt",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreason",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtgrade",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtgradeltr",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtclock",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtline",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtfill",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmkentry",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmkbest",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmknow",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtdots",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtlinelab",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtlinel",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtliner",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtfeed",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtall",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmore",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmoren",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtside",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtentry",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtentrylines",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvcard",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvstate",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvsince",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvscore",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvn",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreview",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreviewrs",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreviewret",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreviewlines",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtann",
+   "hidden",
+   0
+  ],
+  [
+   "#jump-vortex",
+   "ok",
+   926
+  ],
+  [
+   "#tri",
+   "empty",
+   560
+  ],
+  [
+   "#verdict",
+   "empty",
+   104
+  ],
+  [
+   "#regime",
+   "hidden",
+   0
+  ],
+  [
+   "#episode",
+   "empty",
+   19
+  ],
+  [
+   "#advisors",
+   "empty",
+   162
+  ],
+  [
+   "#champ",
+   "empty",
+   72
+  ],
+  [
+   "#refused",
+   "hidden",
+   0
+  ],
+  [
+   "#jump-trace",
+   "ok",
+   631
+  ],
+  [
+   "#tracehint",
+   "hidden",
+   0
+  ],
+  [
+   "#futline",
+   "empty",
+   440
+  ],
+  [
+   "#futbook",
+   "hidden",
+   0
+  ],
+  [
+   "#mmap",
+   "empty",
+   834
+  ],
+  [
+   "#mmapbody",
+   "empty",
+   673
+  ],
+  [
+   "#shadow",
+   "empty",
+   284
+  ],
+  [
+   "#shbody",
+   "empty",
+   594
+  ],
+  [
+   "#jump-ideas",
+   "empty",
+   834
+  ],
+  [
+   "#idhint",
+   "hidden",
+   0
+  ],
+  [
+   "#idgrid",
+   "empty",
+   31
+  ],
+  [
+   "#idfoot",
+   "hidden",
+   0
+  ],
+  [
+   "#jump-straddle",
+   "ok",
+   534
+  ],
+  [
+   "#swline",
+   "empty",
+   220
+  ],
+  [
+   "#swlegs",
+   "empty",
+   234
+  ],
+  [
+   "#swstate",
+   "empty",
+   60
+  ],
+  [
+   "#swt",
+   "empty",
+   57
+  ],
+  [
+   "#jump-ladder",
+   "empty",
+   834
+  ],
+  [
+   "#lad",
+   "empty",
+   600
+  ],
+  [
+   "#jump-oimap",
+   "ok",
+   1386
+  ],
+  [
+   "#oi",
+   "empty",
+   482
+  ],
+  [
+   "#force",
+   "hidden",
+   38
+  ],
+  [
+   "#gex",
+   "hidden",
+   57
+  ],
+  [
+   "#qpo",
+   "empty",
+   118
+  ],
+  [
+   "#qflow",
+   "empty",
+   59
+  ],
+  [
+   "#qstate",
+   "empty",
+   80
+  ],
+  [
+   "#qgreeks",
+   "empty",
+   137
+  ],
+  [
+   "#jump-heavy",
+   "empty",
+   534
+  ],
+  [
+   "#hw",
+   "empty",
+   210
+  ],
+  [
+   "#hw2",
+   "empty",
+   56
+  ],
+  [
+   "#sessionTrades",
+   "empty",
+   277
+  ],
+  [
+   "#tstats",
+   "empty",
+   18
+  ],
+  [
+   "#tt",
+   "empty",
+   326
+  ],
+  [
+   "#jump-books",
+   "empty",
+   836
+  ],
+  [
+   "#books",
+   "empty",
+   720
+  ],
+  [
+   "#sprt",
+   "empty",
+   38
+  ],
+  [
+   "#jump-tape",
+   "empty",
+   284
+  ],
+  [
+   "#ev",
+   "empty",
+   59
+  ],
+  [
+   "#laptopalert",
+   "hidden",
+   0
+  ],
+  [
+   "#vixsub",
+   "ok",
+   30
+  ],
+  [
+   "#fcgrid article.fc-card.CE[4]",
+   "empty",
+   227
+  ]
+ ]
+}

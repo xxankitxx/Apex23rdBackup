@@ -1,0 +1,23 @@
+/* Reserved held row. The two values are contributions of a single factor. */
+#heldcard:not([hidden]) {
+  border-top:1px solid var(--line); padding-inline:0;
+  display:grid; grid-template-columns:1.45fr repeat(6,minmax(0,1fr)); align-items:center;
+  gap:8px; font:500 15px/1.4 var(--num); color:#a8c3d6; font-variant-numeric:tabular-nums;
+}
+#heldcard > div { min-width:0; padding:0 8px; overflow-wrap:anywhere; }
+#heldcard > div + div { border-left:1px solid var(--line); }
+#heldcard strong, #heldcard small { display:block; font:600 14px/1.25 var(--txt); color:#d6e5ee; margin-bottom:5px; }
+#heldcard strong { color:#78dcf7; }
+#heldcard > div:first-child span { font:400 14px/1.35 var(--txt); }
+#heldcard b.up { color:#5ee6ae; }
+#heldcard b.down { color:#ff9885; }
+body.stale #heldcard:not([hidden]) { display:none; }
+@media(max-width:1150px) {
+  body.holding #heldcard:not([hidden]), #heldcard:not([hidden]) {
+    height:auto; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 5px; padding-block:14px;
+  }
+  #heldcard > div:first-child { grid-column:1/-1; }
+}
+@media(max-width:570px) {
+  body.holding #heldcard:not([hidden]), #heldcard:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

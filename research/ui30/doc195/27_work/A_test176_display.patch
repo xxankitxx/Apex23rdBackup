@@ -1,0 +1,29 @@
+--- a/tests/test176_display.py
++++ b/tests/test176_display.py
+@@ -7,7 +7,7 @@
+ import pytest
+ 
+ from apex import engine_main as em, table
+-from apex.engine.dashboard_evidence import attach_quotes
++from apex.engine.dashboard_evidence import MID_STEP_S, attach_quotes
+ 
+ 
+ def test_quantity_wire_values_and_conversion_errors():
+@@ -29,7 +29,7 @@
+ 
+ def test_quote_clock_rounding_wire_types_and_missing_prints():
+     now = 1024.
+-    ticks = [-2000, -500, 0, 49999, 50001, 100494000, 500000000, 500000000]
++    ticks = [-300000000, -2000, 0, 49999, 50001, 100494000, 500000000, 500000000]
+     snap = np.zeros(len(ticks), dtype=table.ROW_DTYPE)
+     snap["recv_ns"] = int(now * 1e9) - np.array(ticks)
+     snap["depth_ns"] = snap["recv_ns"][::-1].copy()
+@@ -43,7 +43,7 @@
+     for i, (hero, stock) in enumerate(zip(state["heroes"], state["eq"])):
+         def expected(column):
+             dt = now - int(snap[column][i]) / 1e9
+-            return max(0, round(dt, 4)) if dt >= -1e-6 else None
++            return max(0, round(dt, 4)) if dt >= -MID_STEP_S else None
+ 
+         quote = expected("recv_ns")
+         stamp = float(snap["ltt"][i])

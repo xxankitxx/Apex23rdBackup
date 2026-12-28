@@ -1,0 +1,25 @@
+DAYS December
+1. volatility of the strike kept (sticky strike) or taken from the smile as it slides with Nifty (moving smile); move on the forward
+   20 other  n  7584 mean size: kept 1.32  half way 1.33  moving 1.35 | average error kept +0.11 moving +0.13 | the two apart by: middle 0.17, 90 of 100 under 0.51
+   20 expiry n  1702 mean size: kept 1.25  half way 1.19  moving 1.17 | average error kept -0.33 moving -0.31 | the two apart by: middle 0.45, 90 of 100 under 0.90
+   40 other  n  2829 mean size: kept 2.04  half way 2.09  moving 2.16 | average error kept +0.40 moving +0.44 | the two apart by: middle 0.41, 90 of 100 under 1.01
+   40 expiry n   682 mean size: kept 1.73  half way 1.58  moving 1.54 | average error kept -0.03 moving +0.14 | the two apart by: middle 0.68, 90 of 100 under 1.81
+2. bid against middle price, looks with an index move of about 20 or 40
+   other  spread at the start: middle 0.40, 90 of 100 under 0.50 | bid change minus middle change: average +0.000, 10 to 90 -0.08 to +0.08 | spread after minus before -0.000
+   expiry spread at the start: middle 0.25, 90 of 100 under 0.35 | bid change minus middle change: average -0.000, 10 to 90 -0.05 to +0.05 | spread after minus before +0.001
+3. bought all-in at the ask, sold at the bid after charges: Nifty (index) went the right way, share still not in profit
+   about 5 to 10  other  n  3410 not in profit 17.9 % (15 to 21); with the volatility kept as it was 17.7 % | net Rs: 10,50,90 [-787. 1686. 4467.]
+   about 5 to 10  expiry n   750 not in profit 12.3 % (10 to 14); with the volatility kept as it was 11.3 % | net Rs: 10,50,90 [ -466.  4359. 11136.]
+   about 20       other  n  3881 not in profit  0.8 % (0 to 1); with the volatility kept as it was  0.6 % | net Rs: 10,50,90 [2542. 5539. 9623.]
+   about 20       expiry n   920 not in profit  0.1 % (0 to 0); with the volatility kept as it was  4.0 % | net Rs: 10,50,90 [ 6872. 14316. 27405.]
+   about 40       other  n  1399 not in profit  0.0 % (0 to 0); with the volatility kept as it was  0.0 % | net Rs: 10,50,90 [ 8190. 11949. 18450.]
+   about 40       expiry n   386 not in profit  0.0 % (0 to 0); with the volatility kept as it was  3.6 % | net Rs: 10,50,90 [20768. 32695. 54053.]
+4. index points needed in 10 minutes for the all-in position to show, after charges (plain formula with 1.12)
+   + 0 % other  points needed 10,50,90: [3. 3. 3.]   Nifty was that far the right way after 10 minutes in 43.8 % of random moments
+   + 0 % expiry points needed 10,50,90: [2. 2. 3.]   Nifty was that far the right way after 10 minutes in 45.1 % of random moments
+   +10 % other  points needed 10,50,90: [21. 30. 38.]   Nifty was that far the right way after 10 minutes in 8.4 % of random moments
+   +10 % expiry points needed 10,50,90: [ 9. 14. 18.]   Nifty was that far the right way after 10 minutes in 29.6 % of random moments
+   +20 % other  points needed 10,50,90: [39. 55. 70.]   Nifty was that far the right way after 10 minutes in 1.3 % of random moments
+   +20 % expiry points needed 10,50,90: [16. 25. 33.]   Nifty was that far the right way after 10 minutes in 18.3 % of random moments
+   +30 % other  points needed 10,50,90: [ 56.  80. 101.]   Nifty was that far the right way after 10 minutes in 0.1 % of random moments
+   +30 % expiry points needed 10,50,90: [22. 36. 47.]   Nifty was that far the right way after 10 minutes in 9.8 % of random moments

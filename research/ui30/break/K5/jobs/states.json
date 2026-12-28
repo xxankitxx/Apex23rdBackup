@@ -1,0 +1,313 @@
+[
+{
+"name": "loss",
+"scenario": "full_loss",
+"open": -60,
+"looks": [
+{
+"at": 20,
+"tag": "1flat_cand",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 85,
+"tag": "2held_behind",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 145,
+"tag": "3near_stop",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 220,
+"tag": "4near_stop2",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 269,
+"tag": "5sold_loss",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 315,
+"tag": "6sold_later",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 345,
+"tag": "7flat_after",
+"sizes": [
+"1366x768",
+"1920x1080"
+]
+}
+]
+},
+{
+"name": "pend",
+"scenario": "pending",
+"open": -30,
+"looks": [
+{
+"at": 5,
+"tag": "1flat",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 18,
+"tag": "2pending",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 26,
+"tag": "3just_bought",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 90,
+"tag": "4held",
+"sizes": [
+"1366x768"
+]
+}
+]
+},
+{
+"name": "sale",
+"scenario": "sale",
+"open": -110,
+"looks": [
+{
+"at": -45,
+"tag": "1locked",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 10,
+"tag": "2near_lock",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 42,
+"tag": "3sold_gain",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 105,
+"tag": "4flat_after",
+"sizes": [
+"1366x768"
+]
+}
+]
+},
+{
+"name": "win",
+"scenario": "held_win",
+"open": -20,
+"looks": [
+{
+"at": 60,
+"tag": "1held_ahead",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+}
+],
+"q": {
+"at": "10:20:40"
+}
+},
+{
+"name": "ce",
+"scenario": "held_lose",
+"open": 190,
+"looks": [
+{
+"at": 230,
+"tag": "1against_nearstop",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 270,
+"tag": "2against",
+"sizes": [
+"1366x768"
+]
+}
+]
+},
+{
+"name": "ce2",
+"scenario": "held_lose",
+"open": -20,
+"looks": [
+{
+"at": 32,
+"tag": "1against_ahead",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 65,
+"tag": "2split_ahead",
+"sizes": [
+"1366x768"
+]
+}
+],
+"q": {
+"at": "12:05:40"
+}
+},
+{
+"name": "open",
+"scenario": "open",
+"open": 0,
+"looks": [
+{
+"at": 600,
+"tag": "1pre",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 905,
+"tag": "2first5s",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 920,
+"tag": "3first20s",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 950,
+"tag": "4first50s",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 1080,
+"tag": "5three_min",
+"sizes": [
+"1366x768"
+]
+}
+]
+},
+{
+"name": "closed",
+"scenario": "closed",
+"open": -10,
+"looks": [
+{
+"at": 10,
+"tag": "1closed",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+}
+]
+},
+{
+"name": "flat",
+"scenario": "flat",
+"open": -30,
+"looks": [
+{
+"at": 60,
+"tag": "1flat",
+"sizes": [
+"1280x720",
+"1366x768",
+"1536x864",
+"1920x1080"
+]
+},
+{
+"at": 300,
+"tag": "2flat",
+"sizes": [
+"1366x768"
+]
+}
+]
+}
+]

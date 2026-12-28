@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import {patch} from '../../rig/patch.mjs';
+const ist = t => new Date((t + 19800) * 1000).toISOString().slice(11, 19);
+for (const n of process.argv[2].split(',')) { const d = '../../rig/tape/' + n, h = JSON.parse(fs.readFileSync(path.join(d, 'head.json'), 'utf8')); let made = null, last = '', first = true, lastT = 0; console.log('==', n);
+  for (const m of h.minutes) for (const l of zlib.gunzipSync(fs.readFileSync(path.join(d, m[1] + '.gz'))).toString('utf8').split('\n').filter(Boolean)) { const r = JSON.parse(l); made = r.s ? patch(made, r.s) : made; const v = made.voice || {}; if (first) { first = false; console.log('state keys with words:', Object.keys(made).filter(k => /voice|comment|remark|say|note/.test(k)).join(','), '| voice keys:', Object.keys(v).join(','), '| commentary:', JSON.stringify(made.commentary)?.slice(0, 200)); console.log(JSON.stringify(v).slice(0, 1500)); }
+    const s = JSON.stringify([v.headline, v.line, v.now, v.say]); if (s !== last && r.t >= lastT + 20) { last = s; lastT = r.t; console.log(ist(r.t), s.slice(0, 420)); } } }

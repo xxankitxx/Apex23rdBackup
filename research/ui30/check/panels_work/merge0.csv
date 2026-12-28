@@ -1,0 +1,178 @@
+﻿k,judge,panel,question,when,useful,clear,true,alive,words,verdict,new_words
+13.1,13,Red stale banner #stale,Is what I see frozen?,any,5,3,5,5,31,KEEP AND SHRINK,PRICES FROZEN 12 s / LOGIN REFUSED: save today's token (rest in a fold)
+13.2,13,Laptop alert #laptopalert,Is the laptop about to fail me?,any,5,4,5,5,20,KEEP,CHARGER OUT 38 % (red) and CLOCK SLOW (separate line); do not cover the total
+13.3,13,Trade flash #tradeflash,Did we just buy or sell?,signal/after,5,1,4,0,14,KEEP (move to the top),"BOUGHT 25500 PUT Pullback / SOLD −₹13,464"
+13.4,13,Brand + Paper live badge,"Is this the real page, paper money?",never,2,4,5,5,3,KEEP,PAPER · LIVE
+13.5,13,Sound button #snd,Will I hear a trade?,before,3,2,3,5,2,KEEP,Tab sound: OFF (engine speaker still plays)
+13.6,13,Nifty futures #fut,Where is Nifty (future) now?,all,3,4,5,5,4,KEEP AND SHRINK,"25,440 +52"
+13.7,13,Spot tile,Where is the index the books trade on?,all,4,3,5,5,6,KEEP (biggest market figure),"SPOT 25,418 +48; drop the 12-min range"
+13.8,13,ATM CE tile,What does the call cost?,before,3,4,5,5,6,KEEP AND SHRINK,"CALL 25,400 · 118.40"
+13.9,13,ATM PE tile,What does the put cost?,before,3,4,5,5,6,KEEP AND SHRINK,"PUT 25,400 · 97.60"
+13.10,13,HELD tag on ATM tile,Is the at-the-money option mine?,holding,1,3,5,1,1,KEEP,HELD
+13.11,13,VIX tile,Is fear rising?,before,2,4,5,5,4,MERGE INTO one VOLATILITY tile,VOL VIX 12.4 · IV 10.1
+13.12,13,ATM IV tile,Are options getting dearer?,before/holding,2,3,5,5,4,MERGE INTO one VOLATILITY tile,(see VIX)
+13.13,13,Clock tile + chip + ring,May the account still buy; how long left?,all,4,3,1,5,6,KEEP,09:39 · BUYS UNTIL 14:45 / PAUSED
+13.14,13,Money: capital and day result,How much have I made today?,all,5,2,4,5,12,KEEP,"TODAY +₹18,631; under it CAPITAL ₹1,18,631"
+13.15,13,Feed health line,Can I trust the prices?,any,4,1,4,5,16,KEEP AND SHRINK,green light FEED OK / amber SLOW / red FROZEN
+13.16,13,Navigation links,Take me to a panel,all,2,4,5,5,5,KEEP,Trade Accounts Scores Forecast Trades
+13.17,13,Panels menu #liveJump,Take me to any panel,all,2,2,5,5,45,KEEP AND SHRINK,only panels now on the page
+13.18,13,Band: flat line,Am I in a trade; what happened last?,before,4,3,5,5,15,KEEP,"NO TRADE · 4 today: 2 lost 2 won · Last −₹2,054 time limit"
+13.19,13,Band: pending line,Is a buy on its way?,signal,4,3,5,1,14,KEEP,BUYING 25500 PUT · Pullback
+13.20,13,Band: contract badge + LONG + PUTS,What do I hold?,holding,5,3,5,5,4,KEEP AND SHRINK,25500 PUT (LONG and red PUTS arrow go)
+13.21,13,Band: book line,Which book took it?,holding,5,3,5,5,10,KEEP (bigger),"full book name, second largest text"
+13.22,13,Band: state tag,Good or bad now?,holding,4,3,3,5,2,KEEP,IN PROFIT / IN LOSS / NEAR STOP / LOCKED / PRICE OLD
+13.23,13,Band: fill line,At what price did I buy?,after,2,1,5,5,23,FOLD LOW,Bought 09:28 at 135.70
+13.24,13,Band: profit block,How much am I up or down?,holding,5,2,3,5,30,KEEP,"+₹11,265 (account) · +8.1 %"
+13.25,13,"Band: stop rail, Pullback",How near are stop and target?,holding,5,4,4,5,6,KEEP,STOP 122.5 · NOW 151.6 · TARGET 163.4 + NEAR STOP
+13.26,13,"Band: stop rail, Opening range",How near is the stop?,holding,5,1,1,5,24,KEEP (redraw on the option price),SELLS AT 135.50 · NOW 178.9 · floor 167.76
+13.27,13,Band: lock row,Is some profit safe?,holding,4,3,5,2,12,MERGE INTO stop rail,FLOOR 167.76
+13.28,13,"Band: chips (paused, exit pending)",Is an exit waiting?,holding,4,2,5,1,18,KEEP,SELLING: waiting for a price
+13.29,13,Band: Entry/Now/Best + price line,How has it moved?,holding,4,4,4,5,6,KEEP,ENTRY NOW BEST + line
+13.30,13,Card part 1: trades like this ended in profit,How often did such trades win?,holding,3,3,4,4,31,MERGE INTO total score card,WON BEFORE 39 of 70
+13.31,13,Card part 2: premium movement,How much has it moved?,holding,1,3,4,4,14,REMOVE FROM SIGHT,(own line already says it)
+13.32,13,Card part 3: likely range,How sure is the 54 %?,never,1,2,4,4,2,FOLD LOW,-
+13.33,13,Signal taken as given row,(none I can write),never,0,1,5,5,14,REMOVE FROM SIGHT,-
+13.34,13,How to read this estimate (fold),What does it count?,never,1,3,4,5,5,MERGE INTO one How-to fold,How to read this
+13.35,13,Entry scenarios fold: stop or target / how far,What had to happen for +20 %?,holding,2,2,4,4,6,FOLD LOW,keep figure only: 49 Nifty points to target
+13.36,13,Exit plan chip row (ratchet map),What are the exits?,holding,2,2,4,5,11,REMOVE FROM SIGHT (rail owns it),-
+13.37,13,Entry evidence & exit plan (fold),Why did it buy?,after,2,2,3,5,6,FOLD LOW,Why it bought
+13.38,13,Tile Lots,How big?,holding,3,4,5,5,4,MERGE: one size line,"11 lots · 715 · ₹97,093 in · ₹2,907 left"
+13.39,13,Tile Quantity,How many units?,holding,3,4,5,5,3,MERGE: one size line,(see Lots)
+13.40,13,Tile Capital deployed,How much is in?,holding,3,4,5,5,4,MERGE: one size line,(see Lots)
+13.41,13,Tile Cash left,How much is out?,holding,1,4,5,5,6,MERGE: one size line,(see Lots)
+13.42,13,Tile Delta,How fast does it follow Nifty?,holding,2,2,4,5,4,FOLD LOW as rupees,₹400 per Nifty point
+13.43,13,Tile Theta/min,What does waiting cost?,holding,3,2,4,5,7,KEEP AND SHRINK,WAITING COSTS ₹36 a minute
+13.44,13,Tile IV,Is it dearer than at entry?,holding,2,3,4,5,5,FOLD LOW,-
+13.45,13,Tile In trade,How long in?,holding,3,5,5,5,3,MERGE INTO exit clock bar,10 of 30 min (bar)
+13.46,13,Tile Exit clock,When must it sell?,holding,5,4,5,5,6,KEEP (move to first screen),SELLS IN 19:10
+13.47,13,Band: receipt (60 s),What did I just make?,after,5,2,5,5,33,KEEP AND SHRINK,"SOLD −₹13,464 · Pullback 25400 PUT · STOP · 4 min"
+13.48,13,#liveAccounts five cards,Which account version is ahead?,after,2,1,4,5,125,"KEEP AND SHRINK, below the scores","one line each: name, rupees"
+14.1,14,Status line (#liveProof),Is the data feeding this panel fresh?,any time something breaks,1,1,4,4,"19 shut, 194 open",KEEP AND SHRINK,(green light) Live 0.7 s / (red light) No data 6 s
+14.2,14,Peer books (#peerBooks),Does the other book hold the same way?,holding,1,2,5,5,12,MERGE INTO call card,Opening range: flat
+14.3,14,Held card (#heldcard),Which readings changed since I bought?,holding,2,2,5,4,22,MERGE INTO six bars,"Arrow on each bar: now, with a tick at entry"
+14.4,14,LIVE scores title line (#insHeadline),None of its own: it prints the second score,never,0,1,3,3,9-14,REMOVE FROM SIGHT,LIVE score
+14.5,14,Option picker (#insOptions),What if I look at another option?,"before a trade, seldom",2,4,5,3,8,FOLD LOW,Call | Put | strike
+14.6,14,Call total (#insCall),"For or against my option, and how much?",holding and before,4,3,3,4,82,"KEEP, the one owner of the score",HOLD - WEAK  +7  (bar)  4 of 9
+14.7,14,Reading chips,"Who says yes, who says no?",holding,3,2,4,3,about 45,KEEP AND SHRINK,"Up: Forecast +28, Side +100. Down: Market -100"
+14.8,14,The call's own record,Has this call been right?,after the close,1,2,4,1,about 35,FOLD LOW until 20 trades,Unproven: 0 trades counted
+14.9,14,How to read this,What do the words mean?,once,2,3,4,5,177,FOLD LOW,(i)
+14.10,14,Details fold,Where is the rest?,never in market hours,1,1,2,3,"about 3,500 inside","KEEP SHUT, cut to six bars",Why: six readings
+14.11,14,Row AVWAP,Is price on my side of the average-price lines?,before and holding,3,1,4,4,46-400,KEEP AS BAR,Average price: against 7 of 15
+14.12,14,Row Nifty stocks,Are the 50 stocks pulling my way?,holding,3,2,4,4,354,KEEP AS BAR,"Stocks: 5 with, 43 against"
+14.13,14,Row Queue change,Is buying or selling pressure turning now?,holding,2,1,3,4,61-161,"KEEP AS BAR, smoothed",Order pressure: with you
+14.14,14,Row Open interest,Is option money with me?,seldom,1,2,4,4,25,FOLD LOW,Option money: no lean
+14.15,14,Row Support & resistance,How far to the next wall?,before and holding,2,1,3,1,51,MERGE INTO levels strip,"Wall above 25478, 2 points away"
+14.16,14,Row Seller pressure,Are option sellers in trouble?,almost never,1,1,3,1,404,REMOVE FROM SIGHT unless it speaks,Sellers squeezed (only when seen)
+14.17,14,Requirements pills,Why is there no score?,never,0,1,3,4,17,REMOVE FROM SIGHT,Not enough readings
+14.18,14,Basket of eight premiums,Which of eight options reads best?,before a trade,1,2,4,3,59,FOLD LOW,"8 small bars, chosen one outlined"
+14.19,14,Readout,"Same score again, with text",never in market hours,1,0,4,3,206-390,REMOVE FROM SIGHT,none
+14.20,14,Session pulse,How much of the time did we have data?,after the close,0,1,4,3,60,MERGE INTO System fold,none
+14.21,14,All-in comparison & runner targets,"What move do I need for +10, +20, +30 %?",before and holding,3,0,3,2,204-290,MERGE INTO position card,Needs 38 points for +20 %
+14.22,14,"Support & resistance, 30 minutes",Are the walls getting weaker?,seldom,1,1,3,1,39,REMOVE FROM SIGHT,none
+14.23,14,Fifty stocks & cash anchors,Which stock is where?,never in market hours,1,1,3,2,64 + 650 cells,FOLD LOW,"Top 5 helping, top 5 dragging"
+14.24,14,Order events & price impact,"Can I sell everything now, at what price?",holding,2,0,2,2,390-429,MERGE one line INTO position card,"Sell all now: 137.66, net +1,121"
+14.25,14,"Writer pressure, expiries, stress",What would sellers lose?,never in market hours,0,0,3,1,155 + 76 cells,REMOVE FROM SIGHT,none
+14.26,14,Availability & system health,Did our machine run well?,after the close,0,1,3,4,331 + 232 numbers,MOVE to the System fold at page foot,System OK
+14.27,14,Where the points came from,Which row gave what?,"after, seldom",1,3,5,4,42 + 28 cells,MERGE INTO six bars,none
+14.28,14,How the score works,How is it built?,never in market hours,0,0,2,5,856,REMOVE FROM SIGHT (docs),none
+14.29,14,Entry review,Was the entry a good one?,after a trade,2,1,3,2,127-156 + 299-386 a trade,"KEEP AND SHRINK, one row a trade","09:28 Pullback 25500 put: AWAY -40, result"
+14.30,14,Side watch: anchors & nearby levels (#insWatch),How far are the lines that matter?,holding,2,1,4,2,120,MERGE INTO one levels strip,"Below 25,440 / now 25,484 / above 25,510"
+15.1,15,#tcard dial and outcome bar,What is the chance this trade ends in profit?,holding,0,0,3,0,0,REMOVE FROM SIGHT,(never drawn for the pair account: panels.js:688)
+15.2,15,#tcard three best other books,Are today's best books on my side?,holding,2,2,3,1,55,MERGE INTO #agree,Best 3 today: 1 with - 0 against
+15.3,15,#tcard five desks,Does the option-money picture warn about this trade?,holding,1,1,3,1,70,FOLD LOW,(no visible words; inside Details)
+15.4,15,#tcard level ruler,How far is Nifty from the big strikes?,holding,3,3,3,1,30,KEEP AND SHRINK,ruler: most puts - Nifty - most calls
+15.5,15,#tcard details fold,What is each reading's past record?,after,1,1,3,1,400,FOLD LOW,Details
+15.6,15,#agree count,How many other books are on my side?,holding,2,4,3,1,45,KEEP AND SHRINK,41 agree - 7 disagree (split bar)
+15.7,15,#agree big percentage,Did trades with this much agreement win more?,holding,1,2,2,1,15,FOLD LOW,(moves into More)
+15.8,15,#agree reason line,Why was the trade taken?,holding,1,1,4,1,25,MERGE INTO live panel,(engine wording; fold)
+15.9,15,#agree More fold,Which books?,after,1,2,4,1,250,FOLD LOW,More
+15.10,15,#phold cards,Is an option holding its price better than it should?,before a trade,2,2,4,1,45,KEEP AND SHRINK,"25,350 CALL held up +5.1 - NOW"
+15.11,15,#phold empty state,(nothing to say),never,0,3,4,4,24,REMOVE FROM SIGHT,one thin line: Premium: quiet
+15.12,15,#phold More fold,How is it found?,after,1,1,4,4,300,FOLD LOW,More
+15.13,15,#voicecard pill,"Hold, or close to being sold?",holding,3,4,1,4,1,KEEP - owner of this fact,HOLD / NEAR STOP / NEAR TARGET / SELLING
+15.14,15,#voicecard WHICH SIDE NOW,Which side would I enter now?,before a trade,2,3,3,4,50,KEEP AND SHRINK; hide while holding,Side now: PUT (4 lights)
+15.15,15,#voicecard headline,What is the account holding?,holding,2,4,4,4,9,MERGE INTO live panel,-
+15.16,15,#voicecard conditions,Is the market with or against my trade?,holding,3,4,3,4,50,KEEP AND SHRINK,MARKET: AGAINST (5 lights)
+15.17,15,#voicecard average-price line,Was the entry stretched?,holding,1,1,3,4,25,FOLD LOW,More
+15.18,15,#voicecard GIVEN BY strip,"Which book, since when?",holding,3,4,4,4,20,MERGE INTO live panel,-
+15.19,15,#voicecard prose,When will it be sold?,holding,1,2,4,4,50,FOLD LOW,More
+15.20,15,#voicecard exit ladder,How far am I from each exit?,holding,4,2,3,4,35,KEEP - redraw,bar: STOP 138.65 - now 142.11 - TARGET 184.86 - 27 min
+15.21,15,"#voicecard flat view (would buy, book chips)",What is the account waiting for?,before a trade,2,2,3,4,60,KEEP AND SHRINK,No trade. Waiting for a pullback.
+15.22,15,#voicecard day line and Last line,How is today going?,always,1,3,4,4,20,MERGE INTO top bar,-
+15.23,15,#voicecard More fold,What are the past records?,after,1,1,3,4,250,FOLD LOW,More
+15.24,15,#swatch calls and puts badges,Which side does my chart rule warn against?,before a trade,2,2,3,5,35,KEEP AND SHRINK,Chart rule: PUTS ok - CALLS avoid (since 10:15)
+15.25,15,#swatch two why lines and footer,Why?,before a trade,1,1,4,5,75,FOLD LOW,More
+15.26,15,#cmt state pill,Hold or exit?,never,0,3,1,0,0,REMOVE FROM SIGHT,(always hidden: commentary.js:217)
+15.27,15,#cmt verdict card,"Hold or exit, how strongly?",never,0,3,1,0,0,REMOVE FROM SIGHT,(always hidden: commentary.js:218)
+15.28,15,#cmt grade,How good was the entry?,never,0,2,1,0,0,REMOVE FROM SIGHT,(never filled for the pair: commentary.py:496)
+15.29,15,#cmt reason,Why the verdict?,holding,1,1,1,1,10,MERGE INTO #voicecard pill,-
+15.30,15,#cmt time line,What happened during the trade?,holding,2,2,3,1,10,KEEP AND SHRINK,entry - best - now
+15.31,15,#cmt feed,What just changed?,holding,2,1,1,1,110,KEEP AND SHRINK,"at most 1 line, 1 a minute: Banks turned against you"
+15.32,15,#cmt entry card,What was the fill like?,first 20 s,1,1,3,0,100,FOLD LOW,More
+15.33,15,#cmt review card,How did it end and why?,after,4,4,4,0,45,KEEP; hold until the next trade,"SOLD -10 % | -13,464 | hit its stop"
+16.1,16,Forecast at a glance: Next 5 min,How far does Nifty normally move in 5 minutes?,"before, holding",4,3,4,4,9,MERGE INTO one Forecast panel,NORMAL 5-MIN MOVE ±23 pts
+16.2,16,Forecast at a glance: Decay,Is Nifty moving enough to beat time decay?,"before, holding",3,2,3,4,5,MERGE INTO one Forecast panel,DECAY · not covered 0.6x
+16.3,16,Forecast at a glance: Which way,Which way in the next minutes?,before,2,3,4,2,4,MERGE INTO one Forecast panel,NEXT MINUTE ▲ up / ▼ down / – no lean
+16.4,16,Forecast at a glance: Forecaster's read,None: repeats the profit or loss as a word,never,1,2,2,4,2,REMOVE FROM SIGHT,
+16.5,16,Forecast at a glance: Forecaster age,Is the forecaster running?,"before, holding",2,4,5,5,5,MERGE INTO the panel's dot,dot: live / 12 s old / off
+16.6,16,Forecast header,What is this section?,never,1,2,4,4,33,KEEP AND SHRINK,FORECAST · as of 10:10
+16.7,16,My stand (#labstand),Who has been in control for 20 minutes?,before,1,2,2,4,110,REMOVE FROM SIGHT,
+16.8,16,Chips row (#labstrip),None in one line: option pricing and system state,never,1,1,1,4,25,FOLD LOW,
+16.9,16,Forecaster's read (hero),None: says HOLD in profit and WATCH in loss,never,0,3,2,4,50,REMOVE FROM SIGHT,
+16.10,16,Where Nifty may be (ladder),"How far may Nifty go in 5, 15 and 30 minutes?","before, holding",4,4,4,4,30,KEEP AND SHRINK,5 min ±23 · 15 min ±35 · back to entry 25
+16.11,16,Commentary (forecaster's feed),What did the forecaster's word change to?,never,0,2,2,4,110,REMOVE FROM SIGHT,
+16.12,16,Where each option may be (board),What will my option be worth later?,never,1,2,1,4,110,REMOVE FROM SIGHT,
+16.13,16,How far (sentence),Same as the ladder,"before, holding",2,3,4,4,36,MERGE INTO the ladder,
+16.14,16,Which way (sentence),Same as the lean chip,before,2,2,4,2,60,MERGE INTO the lean light,
+16.15,16,If you buy now / Your trade (sentence),How far must Nifty move to break even?,"before, holding",3,3,2,4,45,MERGE INTO the ladder,mark: BACK TO ENTRY 25 pts
+16.16,16,Decay (sentence),Same as the decay chip,"before, holding",2,3,3,4,40,MERGE INTO the decay bar,
+16.17,16,Full notes (#labsay fold),How has the forecaster done today?,after,1,1,2,4,430,FOLD LOW,
+16.18,16,Chart: Nifty futures fan,"Same as the ladder, as a picture","before, holding",2,3,4,4,25,FOLD LOW,
+16.19,16,Chart: option premium fan,How wide may my premium swing?,holding,2,3,3,4,30,FOLD LOW,
+16.20,16,Next table (#labnext),Same ranges again as numbers,after,1,1,3,4,200,REMOVE FROM SIGHT,
+16.21,16,What if (#labwhatif),What is my trade worth if Nifty moves 20 or 40?,holding,4,2,3,4,150,KEEP AND SHRINK,IF NIFTY −40 −20 0 +20 +40 (one row of rupees)
+16.22,16,Time decay across strikes (#labdecay),What does waiting cost at each strike?,before,1,1,3,4,150,FOLD LOW,
+16.23,16,My record today and by day (#labscore),Can the forecaster be trusted?,after,1,1,4,4,330,FOLD LOW,
+16.24,16,Shadow book forecasts (#fcgrid),What do four losing test books think?,never,0,1,2,3,60,REMOVE FROM SIGHT,
+16.25,16,"Indicator count: three tiles, bar and line",How many indicators agree with the last 10 minutes?,never,1,4,3,4,45,FOLD LOW,INDICATORS bar 1 up · 26 flat · 72 down
+16.26,16,Indicator count: phase and rail,Is the move early or late?,never,1,3,2,3,25,FOLD LOW,
+16.27,16,Indicator count: five scores and total,None: weights are only illustrative,never,0,1,2,3,60,REMOVE FROM SIGHT,
+16.28,16,Indicator count: nine groups,Which kind of indicator leans?,never,1,2,3,4,45,FOLD LOW,
+16.29,16,Indicator count: More,What has the count been worth?,after,2,2,5,4,130,FOLD LOW,
+16.30,16,Breaches: readings that turned,Which indicator changed this minute?,never,0,1,3,4,1900 (about 110 in view),REMOVE FROM SIGHT,
+16.31,16,Breaches: setups completed,Which chart pattern just completed?,never,1,2,2,4,1500 (about 110 in view),FOLD LOW,
+16.32,16,Breaches: all 127 readings,What does indicator X say?,after,1,1,3,4,about 900,FOLD LOW,
+16.33,16,Breaches: More,How is a turn counted?,after,1,1,4,4,150,FOLD LOW,
+17.1,17,Trigger: triangle picture,How close is the next trade?,never (measures a retired book),0,1,0,3,30,REMOVE FROM SIGHT,(gone)
+17.2,17,Trigger: verdict,Will the account buy now?,before a trade,2,2,1,4,5,MERGE INTO What I would do now,WAITING · Pullback · Opening range
+17.3,17,Trigger: regime line,Trending or ranging?,before / holding,2,1,3,4,18,MERGE INTO a header chip,RANGE / TREND ↑ / TREND ↓
+17.4,17,Trigger: episode line,Is a fast move on and who led it?,rarely,1,1,3,5,24,REMOVE FROM SIGHT,(gone)
+17.5,17,Trigger: 13 advisor chips,None: no live book asks them,never,0,1,1,3,48,REMOVE FROM SIGHT,(gone)
+17.6,17,Trigger: champion line,Which books does the account follow?,before a trade,3,3,4,5,12,MERGE INTO What I would do now,Follows Pullback + Opening range
+17.7,17,Trigger: refused list,Which signals did it skip and why?,after a skipped signal,3,4,4,0,0,MERGE INTO What I would do now,1 skipped · already in a trade
+17.8,17,Futures last 5 minutes: chart,Where is the future against my entry?,holding,3,3,3,4,6,KEEP AND SHRINK,ENTRY · NOW · −17 pts for you
+17.9,17,Futures: header line,None in plain words,never,1,0,3,4,18,FOLD LOW,(in fold)
+17.10,17,Futures: order-book line,Are buyers or sellers heavier?,rarely,1,1,3,4,34,FOLD LOW,(in fold)
+17.11,17,OI money map: five tiles,Where are the big option positions?,after / context,2,2,4,4,70,FOLD LOW,CALLS 26000 · PUTS 25000 · MAX PAIN 25400
+17.12,17,OI money map: table,What is open at each strike?,after,1,1,4,4,330,FOLD LOW,(in fold)
+17.13,17,Shadow books: header count,Is it a good day for books in general?,after / holding,2,2,4,4,24,KEEP AND SHRINK,79 books up · 66 down
+17.14,17,Shadow books: table,What did every other book do?,after,2,1,3,4,2376,FOLD LOW,(in fold)
+17.15,17,Ideas board (16 cards),Which of my ideas is speaking?,before a trade,2,1,2,3,408-635,FOLD LOW,CALLS 2 · PUTS 5 · QUIET 9
+17.16,17,Straddle watch: chart and legs,Are both options losing value or is one waking?,expiry days,2,1,4,4,86,FOLD LOW except expiry day,DECAYING / PUT WAKING / CALL WAKING
+17.17,17,Straddle watch: state sentence,Is there a spike now?,expiry days,2,1,2,4,25,MERGE INTO the badge,(badge)
+17.18,17,Straddle watch: spike table,What spikes came today?,expiry days,1,2,4,0,6,FOLD LOW,No spike today
+18.1,18,Today's paper trades,What did I buy and sell and what did it make?,after,5,2,5,5,174,KEEP AND SHRINK,"10:26 · Opening range · 25450 PUT · 27 min · +₹13,338 · Profit lock"
+18.2,18,Trades: target-first badge,none,never,1,0,3,5,6,REMOVE FROM SIGHT,
+18.3,18,Ten hero contracts,What do the ten options near Nifty cost?,before,2,1,3,4,263,FOLD LOW,"five strikes: call price, bar, put price"
+18.4,18,"Hero words (refill, drain, book-px, OI)",none,never,0,0,2,4,90,REMOVE FROM SIGHT,
+18.5,18,Where the walls are: bars,Where may Nifty stall?,before/holding,3,4,4,3,30,KEEP AND SHRINK,"Ceiling 25,500 · Nifty 25,304 · Floor 25,000"
+18.6,18,Walls: session level line,Is a level breaking?,seldom,2,1,3,4,12,FOLD LOW,
+18.7,18,Walls: dealer gamma line,none,never,1,0,2,4,40,FOLD LOW,
+18.8,18,Quant: premium race,Will +10 % come before -10 %?,holding,0,1,0,4,45,REMOVE FROM SIGHT,
+18.9,18,"Quant: order flow, regime, Greeks",none,never,0,0,1,4,90,REMOVE FROM SIGHT,
+18.10,18,Heavyweights: 14 stocks,Are the big stocks pushing Nifty?,seldom,2,3,4,4,83,MERGE INTO LIVE scores,Big stocks: UP
+18.11,18,Heavyweights: 9 small chips,none,never,0,2,4,4,18,REMOVE FROM SIGHT,
+18.12,18,Comparison books,none for today's trade,after,1,0,3,5,620,MERGE INTO Shadow books,Live account: 4th equal of 43 accounts today
+18.13,18,Lead book since 9 Nov line,none,never,0,0,1,5,26,REMOVE FROM SIGHT,
+18.14,18,Event tape,What happened and when?,after,3,2,4,3,979,KEEP AND SHRINK,"12:15 Sold · time up · −₹2,054"
+18.15,18,NEW: how near is each live book,What is the account waiting for and how near is it?,before,5,5,,,12,ADD,PULLBACK · PUT · 25 points away

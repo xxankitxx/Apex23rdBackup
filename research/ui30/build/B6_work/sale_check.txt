@@ -1,0 +1,73 @@
+fonts [true,true]
+1280x800 SALE {
+ "n": 852,
+ "flash": 183,
+ "bad": {},
+ "names": {
+  "● HOLDING / Break of the first 45 minutes' range": 578,
+  "■ SOLD / Break of the first 45 minutes' range": 274
+ },
+ "tops": {
+  "85": 852
+ },
+ "texts": {
+  "SOLD +₹13,338 | 25450 PUT · Break of the first 45 minutes' range | profit lock · 27 min · 10:26:48 · tab sound off": 183
+ }
+}
+
+FAILS 0 page errors 0 
+fonts [true,true]
+1366x768 SALE {
+ "n": 685,
+ "flash": 100,
+ "bad": {},
+ "names": {
+  "● HOLDING / Break of the first 45 minutes' range": 475,
+  "■ SOLD / Break of the first 45 minutes' range": 210
+ },
+ "tops": {
+  "85": 685
+ },
+ "texts": {
+  "SOLD +₹13,338 | 25450 PUT · Break of the first 45 minutes' range | profit lock · 27 min · 10:26:48 · tab sound off": 100
+ }
+}
+
+FAILS 0 page errors 0 
+fonts [true,true]
+1920x1080 SALE {
+ "n": 640,
+ "flash": 148,
+ "bad": {},
+ "names": {
+  "● HOLDING / Break of the first 45 minutes' range": 465,
+  "■ SOLD / Break of the first 45 minutes' range": 175
+ },
+ "tops": {
+  "85": 640
+ },
+ "texts": {
+  "SOLD +₹13,338 | 25450 PUT · Break of the first 45 minutes' range | profit lock · 27 min · 10:26:48 · tab sound off": 148
+ }
+}
+
+FAILS 0 page errors 0 
+fonts [true,true]
+2560x1440 SALE {
+ "n": 585,
+ "flash": 34,
+ "bad": {},
+ "names": {
+  "● HOLDING / Break of the first 45 minutes' range": 482,
+  "■ SOLD / Break of the first 45 minutes' range": 103
+ },
+ "tops": {
+  "85": 585
+ },
+ "texts": {
+  "SOLD +₹13,338 | 25450 PUT · Break of the first 45 minutes' range | profit lock · 27 min · 10:26:48 · tab sound off": 34
+ }
+}
+
+FAILS 0 page errors 0 
+done

@@ -1,0 +1,21 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_closed_held_win.png
+during the watch {
+ "open": 0,
+ "secs": 60,
+ "settled_after_s": 1.5,
+ "frames": 1518,
+ "frames_with_the_five_laid_out": 1518,
+ "longest_frame_ms": 386,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 122,
+ "without_snapshot": 7,
+ "longest_wait_s": 2.7,
+ "oldest_snapshot_s": 4.5,
+ "over_2_2s": 35,
+ "clears": [],
+ "refused": [],
+ "counts": {},
+ "log": []
+}

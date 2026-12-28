@@ -1,0 +1,80 @@
+--- a/apex/engine/summit_odds.py
++++ b/apex/engine/summit_odds.py
+@@ -7,6 +7,7 @@
+ SOURCES = ("ts_c20_9y", "spot_orb45", "apex_edge", "noise_brk", "spot_pb45")
+ TABLE = Path(__file__).with_name("summit_odds.json")
+ MIN_SECONDS = 60
++PAIR_MIN_SECONDS = 30   # 25 Dec: the pair's own count starts half a minute after the purchase (research/ui30/doc195/03.md)
+ MAX_SECONDS = 1800
+ STRENGTH = 20
+ 
+@@ -40,6 +41,9 @@
+     return model
+ 
+ 
++PAIR_MIN_TRADES, PAIR_MIN_DAYS = 25, 15   # 25 Dec: a count under this says nothing (research/ui30/doc195/03.md)
++
++
+ @lru_cache(maxsize=1)
+ def load_pair():
+     """The pair's own counted outcomes (research/live23dec/odds/build.py), or None when the file cannot be used."""
+@@ -62,11 +66,12 @@
+     23 Dec: the model comes from the OLD account's paper replay. On the pair's own 98 trades it said 95 % where 75 %
+     ended in profit. While the pair is the live account the number shown is therefore the counted share of the pair's
+     own trades that stood in the same band; the model only picks the band (model_p)."""
+-    out = _chance(day, position, quote, now, blackout=blackout, table=table)
+     try:
+         if pair is None:
+             from .. import config
+             pair = table is None and config.pair_on(str(day))
++        out = _chance(day, position, quote, now, blackout=blackout, table=table,
++                      start=PAIR_MIN_SECONDS if pair else MIN_SECONDS)
+         if not pair:
+             return out
+         own = load_pair()
+@@ -83,6 +88,10 @@
+             return out
+         if out["source"] == "held estimate":
+             band = own["bands"][min(4, int(out["p"] / 20))]
++            if band["n"] < PAIR_MIN_TRADES or band["days"] < PAIR_MIN_DAYS:
++                out.update(model_p=out["p"], p=None, p_show=None, source="unavailable", band=None,
++                           reason=f"Only {band['n']} past trades like this, too few to count")
++                return out
+             out.update(model_p=out["p"], p=band["happened"], p_show=band["happened"], band=band)
+         else:
+             out.update(p=rate, p_show=rate)
+@@ -92,7 +101,7 @@
+                     reason="Reference model unavailable")
+ 
+ 
+-def _chance(day, position, quote, now, *, blackout=False, table=None):
++def _chance(day, position, quote, now, *, blackout=False, table=None, start=MIN_SECONDS):
+     out = dict(method="summit_net_v1", p=None, p_show=None, source="unavailable")
+     def missing(reason):
+         return dict(out, reason=reason)
+@@ -118,7 +127,7 @@
+                    validated=tbl["proof"]["trades"], tested_days=tbl["proof"]["days"])
+         if blackout:
+             return missing("Feed paused during a data gap")
+-        if held < MIN_SECONDS:
++        if held < start:
+             return dict(out, source="entry reference", p=out["book_p"], p_show=out["book_p"],
+                         price_basis="historical source rate", full_quantity=False)
+         if held > MAX_SECONDS:
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -1054,12 +1054,12 @@
+     some ? `${w.book_won} of ${w.book_n} trades of this book ended in profit` : prEsc(w.reason || "Waiting for a reading");
+   return `<div class="netHero" title="A count of past trades, not a forecast of this one.">
+       <div class="netLabel">Trades like this that ended in profit</div>
+-      <div class="netHeadline"><strong>${some ? prEsc(netPercent(w.p)) : "—"}</strong><span>${held ? "Counted" : some ? "First minute" : "Unavailable"}</span></div>
++      <div class="netHeadline"><strong>${some ? prEsc(netPercent(w.p)) : "—"}</strong><span>${held ? "Counted" : some ? "First half minute" : "Unavailable"}</span></div>
+       ${some ? `<div class="netScale" aria-hidden="true" style="--base:${w.book_p}%;--val:${w.p}%"><i></i></div>` : ""}
+       <div class="netCount">${count}</div>${some && w.earlier?.n ? `<div class="netEarlier" title="Before this book was picked: ${prEsc(w.earlier.first)} to ${prEsc(w.earlier.last)}, rebuilt from real one-minute option prices, not live trades.">${prEsc(REF_BOOK[p.src] || "This book")}, two earlier years rebuilt: ${w.earlier.won} of ${w.earlier.n}</div>` : ""}${held ? `<div class="netChange">${ago}</div>` : ""}</div>
+     <div>${held ? `<div class="netLabel">Premium movement</div><div class="netMetric">₹${fmt(w.paid, 2)} <span>→</span> <b class="netBid">₹${fmt(w.bid, 2)}</b></div>
+       <div>Entry ask to current bid · <b class="netGain ${tone(w.gain_pct)}">${sgn(w.gain_pct, 2)}%</b> before fees</div><div class="netAge">${netAge(w)}</div>` :
+-      `<div class="netLabel">Next reading</div><div>${some ? "After the first minute, by how far the premium has moved." : /30-minute/.test(w.reason || "") ? "Trades held longer than 30 minutes were not counted." : "Needs a fresh bid for this option."}</div>`}</div>
++      `<div class="netLabel">Next reading</div><div>${some ? "After half a minute, by how far the premium has moved." : /30-minute/.test(w.reason || "") ? "Trades held longer than 30 minutes were not counted." : /too few/.test(w.reason || "") ? "Needs more past trades like this." : "Needs a fresh bid for this option."}</div>`}</div>
+     <div>${held ? `<div class="netLabel">Likely range</div><div class="netMetric">${fmt(b.low,0)}–${fmt(b.high,0)}%</div>
+       <div class="netRange" aria-hidden="true" style="--low:${b.low}%;--high:${b.high}%;--result:${b.happened}%"><i></i></div>` :
+       `<div class="netLabel">Pair's own record</div><div class="netMetric">${w.trades ?? "—"} <span>trades ·</span> ${w.days ?? "—"} <span>days</span></div>${w.last ? `<div>to ${prEsc(netDay(w.last))}</div>` : ""}`}</div>`;

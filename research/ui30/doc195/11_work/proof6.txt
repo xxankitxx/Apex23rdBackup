@@ -1,0 +1,30 @@
+== as saved on the two days
+23 {"rows":5616,"sup":106,"res":35,"both":5,"b30":0,"b5":0} pair as saved changed 4
+24 {"rows":5639,"sup":278,"res":85,"both":6,"b30":0,"b5":0} pair as saved changed 2
+== which lines collect tests
+23 insight-levels.js {"LEVEL_HISTORY_REPAIR":true} settled tests 496 | on an open-interest line alone 18 (held/broke/no answer 17/1/0) | on one that shares its level 25
+    AVWAP 48/26/4 · AVWAP + volume node 45/31/2 · round 36/27/7 · no line left 40/22/1 · volume node 31/9/1 · AVWAP + previous close + round 18/13/4 · open-interest line 17/1/0 · AVWAP + previous close + round + volume node 12/2/4 · previous close + round 10/5/0
+23 b {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} settled tests 437 | on an open-interest line alone 16 (held/broke/no answer 16/0/0) | on one that shares its level 21
+    no line left 68/31/3 · AVWAP 52/30/4 · round 31/19/2 · AVWAP + volume node 27/18/3 · AVWAP + previous close + round 21/13/3 · volume node 17/6/3 · AVWAP + previous close + round + volume node 12/3/3 · open-interest line 16/0/0 · AVWAP + open-interest line 12/1/0
+24 insight-levels.js {"LEVEL_HISTORY_REPAIR":true} settled tests 798 | on an open-interest line alone 0 (held/broke/no answer 0/0/0) | on one that shares its level 3
+    no line left 137/47/3 · AVWAP 106/37/4 · AVWAP + volume node 96/32/7 · volume node 65/23/2 · session low 69/4/4 · AVWAP + round 16/5/0 · round 16/3/0 · swing high 8/1/3 · resting bids + session low 8/0/1
+24 b {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} settled tests 722 | on an open-interest line alone 1 (held/broke/no answer 1/0/0) | on one that shares its level 2
+    no line left 178/50/1 · AVWAP 77/24/6 · AVWAP + volume node 54/16/6 · session low 61/5/2 · volume node 48/16/4 · round 39/10/2 · swing low + volume node 9/3/0 · swing high 7/2/2 · swing low 5/2/2
+== coverage with the switch on
+23 {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} fix/b/insight-levels.js | session 6.49 h, futures price usable 76.7% | cpu 47
+  tested support 63.4% tested resistance 58.1% either 76.4% both 45.2%
+  30 s change: support 50.3% resistance 45.5% either 67.3% two-sided 28.6% | today's pair rule 16.2%
+  5 min change: support 35.2% resistance 30.7% either 52.6% two-sided 13.3% | today's pair rule 1.0%
+  another level stood nearest then: 30 s 10.0% 5 min 17.3% | identities 103 | checked a second way 71866 wrong 0 | parts off by at most 0.010 | share of all movement place/age/tests 39% / 24% / 37%
+   s30 there 47.9% · the price was on the other side then 6.7% · the price is under # now 6.1% · the price is over # now 4.9% · the price was not seen then 4.2% · # broke # 2.5% · first held # 1.9% · the last hold of # is over # minutes old 1.9% · nothing above has held since # 0.3%
+   s300 there 33.0% · the price was on the other side then 14.9% · first held # 6.6% · the price is under # now 6.1% · the price is over # now 4.9% · the price was not seen then 4.4% · # broke # 2.5% · the last hold of # is over # minutes old 1.9% · watched only since # 1.9%
+   states of all levels on the chart candidate 41%, undecided 12%, broken 15%, came back 1%, tested 31%
+24 {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} fix/b/insight-levels.js | session 6.21 h, futures price usable 92.3% | cpu 60
+  tested support 76.2% tested resistance 78.7% either 90.8% both 64.1%
+  30 s change: support 59.0% resistance 61.3% either 84.0% two-sided 36.4% | today's pair rule 14.7%
+  5 min change: support 37.4% resistance 38.1% either 62.0% two-sided 13.5% | today's pair rule 0.0%
+  another level stood nearest then: 30 s 20.7% 5 min 29.7% | identities 81 | checked a second way 90610 wrong 0 | parts off by at most 0.010 | share of all movement place/age/tests 39% / 24% / 36%
+   s30 there 60.2% · the price was on the other side then 12.5% · the price is under # now 5.7% · the price is over # now 3.5% · # broke # 2.7% · first held # 2.5% · the price was not seen then 2.2% · nothing above has held since # 2.2% · nothing below has held since # 0.8%
+   s300 there 37.8% · the price was on the other side then 26.8% · first held # 10.0% · the price is under # now 5.7% · the price is over # now 3.5% · # broke # 2.7% · nothing above has held since # 2.2% · the price was not seen then 2.0% · watched only since # 0.8%
+   states of all levels on the chart candidate 46%, undecided 9%, broken 13%, came back 2%, tested 31%
+== end

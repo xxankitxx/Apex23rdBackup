@@ -1,0 +1,37 @@
+
+DAYS Oct+Nov
+1. Nifty (forward) within 5 points: rupees a minute a unit, really lost / engine publishes / trading clock / calendar
+   expiry day               n  2266 days  6  real 0.114 (0.080 to 0.157)  engine 0.535  trading 0.139  calendar 0.139  | engine is 4.7 times the real | quantity 975
+   k under 3 (day before)   n  1218 days  4  real 0.089 (0.070 to 0.131)  engine 0.110  trading 0.078  calendar 0.029  | engine is 1.2 times the real | quantity 585
+   k 3 and more             n  8148 days 22  real 0.074 (0.062 to 0.087)  engine 0.054  trading 0.077  calendar 0.014  | engine is 0.7 times the real | quantity 520
+2. Lab table as it is minus the same without its two learned volatility numbers: +0.350 rupees a unit (+0.160 to +0.582), worse on 20 of 28 days
+3. single expiry days, plain Black-76 on the forward, mean size and average, calls | puts:
+   2026-10-19 n  288 1.42 -0.05 | n  288 1.91 +0.14
+   2026-10-27 n  358 1.34 -0.33 | n  358 1.73 -0.44
+   2026-11-03 n  412 1.06 +0.65 | n  412 1.28 +0.15
+   2026-11-09 n  379 2.04 -0.05 | n  379 1.82 -0.17
+   2026-11-17 n  344 1.64 +0.75 | n  344 1.27 +0.29
+   2026-11-23 n  409 2.15 -0.67 | n  409 1.74 +0.13
+4. real trades, flat band of 5 rupees: all      n 1633 inside 81.4 (78 to 85); 80 of 100 within 4.86
+4. real trades, flat band of 5 rupees: 20       n 1271 inside 86.2 (83 to 89); 80 of 100 within 4.37
+4. real trades, flat band of 5 rupees: 40       n  362 inside 64.4 (59 to 70); 80 of 100 within 6.78
+4. real trades, flat band of 5 rupees: pair     n  102 inside 76.5 (64 to 87); 80 of 100 within 5.46
+4. real trades, flat band of 5 rupees: account  n   69 inside 82.6 (78 to 88); 80 of 100 within 4.41
+
+DAYS December
+1. Nifty (forward) within 5 points: rupees a minute a unit, really lost / engine publishes / trading clock / calendar
+   expiry day               n  1652 days  4  real 0.127 (0.106 to 0.144)  engine 0.406  trading 0.106  calendar 0.106  | engine is 3.2 times the real | quantity 1105
+   k under 3 (day before)   n   912 days  3  real 0.086 (0.063 to 0.120)  engine 0.101  trading 0.071  calendar 0.026  | engine is 1.2 times the real | quantity 650
+   k 3 and more             n  5752 days 14  real 0.060 (0.044 to 0.078)  engine 0.049  trading 0.067  calendar 0.013  | engine is 0.8 times the real | quantity 520
+2. Lab table as it is minus the same without its two learned volatility numbers: +0.703 rupees a unit (+0.039 to +1.591), worse on 10 of 18 days
+3. single expiry days, plain Black-76 on the forward, mean size and average, calls | puts:
+   2026-12-01 n  335 1.22 -0.17 | n  335 1.07 +0.14
+   2026-12-08 n  351 0.99 -0.27 | n  351 1.38 -0.03
+   2026-12-15 n  373 1.53 -0.68 | n  373 1.20 -0.42
+   2026-12-22 n  394 1.42 -0.18 | n  394 1.70 +0.04
+4. real trades, flat band of 5 rupees: all      n 1344 inside 83.8 (81 to 87); 80 of 100 within 4.56
+4. real trades, flat band of 5 rupees: 20       n 1081 inside 87.7 (85 to 90); 80 of 100 within 4.16
+4. real trades, flat band of 5 rupees: 40       n  263 inside 67.7 (58 to 76); 80 of 100 within 6.86
+4. real trades, flat band of 5 rupees: pair     n   61 inside 80.3 (71 to 91); 80 of 100 within 4.94
+4. real trades, flat band of 5 rupees: account  n   69 inside 76.8 (64 to 89); 80 of 100 within 6.07
+exit 0

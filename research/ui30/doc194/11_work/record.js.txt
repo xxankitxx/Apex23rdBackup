@@ -1,0 +1,179 @@
+// docs/194 (25 Dec): what the call was made of, kept so that it can be checked later. DISPLAY RECORD ONLY: nothing
+// here is read by the engine, the page or the snapshot. It lives in this process, beside the day's row.
+//
+//  every row    `call`   [version, total, readings that answered, readings asked, value of each reading by CALL order]
+//  a paused row `pause`  the cause on the screen
+//  on a change  `input`  all causes, the feed delay, the age of every source, what last broke the stream and why
+//  per trade    `vectors` one write-once record per stage, each in the row where it became known:
+//    before   the last reading published AND delivered at or before the signal
+//    signal   the first reading published at or after the signal and before the fill
+//    fill     the first reading after the fill, within 2 s
+//    first    the same when it came later than that. `fill` is then written as missing
+//    late     one per reading that was empty at the fill, when it first answered. It never fills the hole in `fill`
+//    sale     the last held reading at or before the sale
+//  A stage nobody saw is written as {missing:true, why}. A later reading is never put in its place. After a restart
+//  the new process can only add a `missing`; the earliest record of a stage in the file is the one that counts.
+const VECTOR_SCHEMA=194;
+function recorder(win,panelWhy=()=>({})){
+  const BEFORE_AGE=2,FILL_LAG=2,SALE_AGE=5,KEEP_S=10,WAIT_S=900;
+  const ok=x=>typeof x==='number'&&Number.isFinite(x);
+  const near=(x,d=3)=>ok(x)?Number(x.toFixed(d)):null;
+  const idOf=p=>JSON.stringify([p.key,p.t_in,p.src,p.trigger_t]);
+  let frames=[],held=null,waiting=[],queue=[],done=new Set(),lastAt=null,stream='',counts='',broke=null,shown='',shownAt=0;
+  function reset(){frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
+  const E=()=>win.ApexEvidence;
+  const causes=(s,a)=>win.ApexResearch.pauseCauses?.(s,a)??[];
+  // What each source says about its own time. Seconds before the publication; negative = stamped ahead of the
+  // laptop's clock. null = the source gave no time.
+  function ages(s,x,b){
+    const t=s.published_s,by=v=>ok(v)&&v>0?near(t-v,1):null;
+    return {index:near(s.health?.lag_s,1),future:near(s.fut_age,1),futureTrade:near(s.fut_trade_age_s,1),
+      greeks:near(s.greek_age_s,1),chain:by(s.chain_stamp_s),stocks:by(b?.made),forecast:by(s.forecast?.t),
+      voice:by(s.voice?.t),side:by(x?.side?.made),lab:by(x?.lab?.t),agree:by(x?.agree?.made),card:by(x?.card?.made)};
+  }
+  // The reading's own raw input, its time, and for an empty one why it is empty. Raw on purpose: which forecast
+  // row is used is the page's rule, so all rows of that side are kept with their strikes.
+  const raw={
+    evidence:(s,a)=>[a?.at,{net:near(a?.net),cov:near(a?.coverage,1)}],
+    winchance:s=>[s.published_s,{p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null}],
+    reach:s=>[s.published_s,{chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null}],
+    forecast:(s,a)=>[s.forecast?.t,{rows:(Array.isArray(s.forecast?.rows)?s.forecast.rows:[]).filter(r=>r?.side===a?.side).slice(0,6).map(r=>[r.strike,r.tag,r.up,r.down])}],
+    conditions:s=>[s.voice?.t,{dirs:Array.isArray(s.voice?.hold?.cond?.readings)?s.voice.hold.cond.readings.slice(0,12).map(r=>r?.dir??null):null}],
+    sidenow:s=>[s.voice?.t,{side:s.voice?.now?.side??null,score:s.voice?.now?.score??null}],
+    books:(s,a,x)=>{const v=x?.agree;return v?[v.made,{from:'all books',agree:v.agree?.length??null,disagree:v.disagree?.length??null}]:
+      [s.published_s,{from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null}];},
+    sidewatch:(s,a,x)=>[x?.side?.made,{calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null}],
+    premium:(s,a,x)=>[null,{t:x?.hold?.t??null,active:Array.isArray(x?.hold?.events)?x.hold.events.filter(e=>e?.active).slice(0,8).map(e=>[e.side,e.strike]):null}],
+    desks:(s,a,x)=>[x?.card?.made,{ready:x?.card?.ready??null}],
+    lab:(s,a,x)=>[x?.lab?.t,{way:String((x?.lab?.plain?.rows||[]).find(r=>r?.k==='way')?.text??'').slice(0,80)||null}]
+  };
+  const FILE={sidewatch:'side',premium:'hold',desks:'card',lab:'lab'},NAME={hold:'premium_hold',card:'trade_card',lab:'forecast_lab',side:'side_watch'};
+  function vector(m){
+    const {s,a,x}=m,c=E().callTotal(s,a,x),out={};
+    for(const r of c.rows){
+      let at=null,from=null;
+      try{[at,from]=raw[r.id]?.(s,a,x)??[null,null];}catch{}
+      const v=out[r.id]={v:near(r.x),at:ok(at)?near(at):null,age:ok(at)?near(s.published_s-at,1):null,from};
+      if(r.weight!==1)v.weight=r.weight;
+      if(r.x==null){const f=FILE[r.id];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':r.id==='sidewatch'&&v.age>200?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
+    }
+    const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike);
+    return {schema:VECTOR_SCHEMA,at:s.published_s,delivered:near(m.received),sequence:m.sequence,holding:!!s.pos,
+      contract:[a.strike,a.side],call:{version:E().CALL.version,total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
+      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,essential:a.essential===true,pending:a.pending===true,
+        rows:a.rows.map(r=>[r.id,r.budget,near(r.quality,4),r.quality?near(r.points):null,r.quality?null:String(r.reason||'').slice(0,110)])},
+      size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
+      quote:h?{bid:h.bid??null,ask:h.ask??null,age:near(h.age_s),depthAge:near(h.depth_age_s)}:null,
+      ages:ages(s,x,m.b),stockWeights:m.b?.asof??null};
+  }
+  function put(trade,stage,event,body,key=stage){
+    const k=trade+'|'+key;
+    if(done.has(k))return;
+    done.add(k);while(done.size>800)done.delete(done.values().next().value);
+    queue.push({trade,stage,event:ok(event)?event:null,...body});
+  }
+  const gap=(why,m)=>({schema:VECTOR_SCHEMA,missing:true,why,...(m?{nearest:m.s.published_s}:{})});
+  const told=m=>'scores were paused: '+m.pause;
+  function opened(p,id,first){
+    const t=p.trigger_t;
+    if(!ok(t)||t<=0||t>p.t_in){put(id,'before',t,gap('the trade has no usable signal time'));put(id,'signal',t,gap('the trade has no usable signal time'));return;}
+    // One step back only. An older reading behind a pause does not describe this signal.
+    const at=m=>m.s.published_s,view=m=>m.all?.get(p.key);
+    const b=frames.findLast(m=>at(m)<=t&&m.received<=t+.001),n=frames.find(m=>at(m)>=t&&at(m)<p.t_in);
+    const say=(m,stage,none,old)=>{
+      const a=m&&view(m);
+      put(id,stage,t,!m?gap(none):old?gap('the nearest reading was '+near(t-at(m),1)+' s old',m):m.pause?gap(told(m),m):
+        !a?gap('this contract was not among the candidates',m):{...vector({...m,a}),age:near(Math.abs(t-at(m)))});
+    };
+    say(b,'before',first?'the recorder started after the signal':'no reading in the 10 s before the signal',b&&t-at(b)>BEFORE_AGE);
+    say(n,'signal',first?'the recorder started after the signal':'bought before the next publication',false);
+  }
+  function note(s,f,x,sequence,received,recovery){
+    const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
+    const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
+    const b=(win.niftyBreadth||[]).find(v=>v?.made<=t)??null;
+    // Which break the calculators last answered to, in words, with when it happened.
+    const now=JSON.stringify([recovery?.hard,recovery?.soft]),key=(s.reconnects??0)+' reconnects, '+(s.blackout?.gaps_today??0)+' gaps';
+    if(recovery&&now!==counts){
+      if(counts||recovery.why!=='session')broke={at:t,why:recovery.why,kind:recovery.why==='session'||recovery.why==='expiry'||recovery.why==='clock'?'all cleared':'histories restarted',
+        cause:recovery.why==='paused'?paused[0]??null:recovery.why==='gap'?'nothing arrived for '+near(t-lastAt,1)+' s':
+          recovery.why==='stream'?stream+' became '+key:recovery.why};
+      counts=now;
+    }
+    const first=lastAt===null;
+    stream=key;lastAt=t;
+    // Only the parts a record reads are held, so a whole publication is never kept alive.
+    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
+        fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
+      a,all:f?.candidates,x,b,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
+    const id=p&&ok(p.t_in)?idOf(p):null;
+    if(held&&held.id!==id){waiting.push({...held,left:t});held=null;while(waiting.length>4)waiting.shift();}
+    if(id&&!held){
+      const i=waiting.findIndex(w=>w.id===id);
+      held=i<0?{id,seen:[],empty:null}:waiting.splice(i,1)[0];
+      if(i<0)opened(p,id,first||!frames.length);
+    }
+    if(held){
+      const good=!m.pause&&!a?.holdReason&&a?.at===t&&a.side===p.rr&&a.strike===p.strike;
+      if(good&&!held.empty){
+        const lag=near(t-p.t_in),on=lag<=FILL_LAG;
+        const v=vector(m);
+        if(!on)put(id,'fill',p.t_in,gap('the first reading came '+near(lag,1)+' s after the fill',m));
+        put(id,on?'fill':'first',p.t_in,{...v,age:lag});
+        held.empty=Object.keys(v.readings).filter(k=>v.readings[k].v==null&&v.readings[k].weight!==0);
+      }else if(good&&held.empty.length){
+        const c=E().callTotal(s,a,x);
+        if(held.empty.some(k=>c.rows.find(r=>r.id===k)?.x!=null)){
+          const v=vector(m);
+          held.empty=held.empty.filter(k=>{
+            if(v.readings[k]?.v==null)return true;
+            put(id,'late',p.t_in,{schema:VECTOR_SCHEMA,at:t,sequence,age:near(t-p.t_in,1),call:v.call,reading:k,...v.readings[k],age_of_source:v.readings[k].age,after:near(t-p.t_in,1)},'late '+k);
+            return false;
+          });
+        }
+      }
+      held.seen.push({...m,good,why:m.pause||a?.holdReason||null});
+      while(held.seen.length>1&&t-held.seen[0].s.published_s>KEEP_S)held.seen.shift();
+      frames=[];
+    }else{
+      frames.push(m);
+      while(frames.length&&t-frames[0].s.published_s>KEEP_S||frames.length>40)frames.shift();
+    }
+    waiting=waiting.filter(w=>{
+      const q=(s.trades||[]).find(q=>q&&!q.adjustment&&idOf(q)===w.id);
+      if(!q||!ok(q.t_out)||q.t_out>t){
+        if(t-w.left<=WAIT_S)return true;
+        put(w.id,'sale',null,gap('no closed trade appeared in 15 minutes'));return false;
+      }
+      const last=w.seen.findLast(v=>v.s.published_s<=q.t_out);
+      const old=last?q.t_out-last.s.published_s:null;
+      put(w.id,'sale',q.t_out,!last?gap('no held reading of this trade'):old>SALE_AGE?gap('the last held reading was '+near(old,1)+' s before the sale',last):
+        !last.good?gap(last.why&&last.why!=='null'?'scores were paused: '+last.why:'the last held reading was not usable',last):
+        {...vector(last),age:near(old),reason:typeof q.reason==='string'?q.reason.slice(0,80):null});
+      return false;
+    });
+  }
+  // What the day's row gets. Nothing is taken off the queue here: written() does that after the append.
+  function row(s,f,analysis,b,sec){
+    const out={},a=f?.current,x=s.pos?win.apexPanelData:undefined,all=analysis?.paused?causes(s,a):[];
+    if(analysis?.paused)out.pause=analysis.reason??all[0]??null;
+    else{
+      const m=held?held.seen.at(-1):frames.at(-1);
+      if(m&&a?.at===s.published_s){const c=E().callTotal(m.s,a,m.x);out.call=[E().CALL.version,near(c.total,1),c.n,c.of,...c.rows.map(r=>near(r.x,2))];}
+    }
+    const age=ages(s,held?held.seen.at(-1)?.x:frames.at(-1)?.x??x,b),files=panelWhy();
+    // A source is written again when it goes missing, comes back or turns late, not when its age ticks.
+    const late=Object.entries(age).filter(([k,v])=>v===null||v<-1||v>(k==='chain'?180:k==='side'?200:15)).map(([k])=>k);
+    const mark=JSON.stringify([out.pause??null,all,broke?.at??null,late,files]);
+    if(mark!==shown||sec-shownAt>=60||queue.length){
+      out.input={causes:all,feed:s.feed??null,delay:near(s.health?.lag_s,1),battery:s.health?.on_battery??null,ages:age,late,files,broke};
+      pending=[mark,sec];
+    }else pending=null;
+    if(queue.length)out.vectors=queue.slice();
+    sent=queue.length;
+    return out;
+  }
+  let pending=null,sent=0;
+  function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);sent=0;}
+  return {note,row,written,reset,owed:()=>queue.length>0};
+}

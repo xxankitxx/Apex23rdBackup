@@ -1,0 +1,7 @@
+   number only, with layout: median 0.80 p99 7.70
+25500|PE apex_edge · 1021 paints · script median 0.60 p99 5.20 · with layout median 1.50 p99 19.10 max 164.30 ms
+   number only, with layout: median 0.50 p99 2.40
+25450|PE spot_orb45 · 1591 paints · script median 0.60 p99 2.80 · with layout median 1.10 p99 7.40 max 45.50 ms
+25400|PE apex_edge · 24 paints · script median 0.20 p99 0.70 · with layout median 0.40 p99 3.60 max 4.80 ms
+25350|CE apex_edge · 847 paints · script median 0.50 p99 2.70 · with layout median 1.30 p99 6.60 max 23.20 ms</pre>
+ out.push(name.slice(11)+' · '+cost.length+' paints · script median '+q(cost,.5)+' p99 '+q(cost,.99)+' · with layout median '+q(lay,.5)+' p99 '+q(lay,.99)+' max '+q(lay,1)+' ms');}

@@ -1,0 +1,33 @@
+ok    334 trades and no trade line changed
+ok    every trade shows the project name of its book
+ok    the old code can still be read
+ok    typing "Breakout"
+ok    typing "Pullback"
+ok    typing "Opening range"
+ok    typing "Leader"
+ok    typing "apex_edge"
+ok    typing "PE"
+ok    typing "put"
+ok    typing "CE"
+ok    typing "call"
+ok    typing "24 Dec"
+ok    typing "4 Dec"
+ok    typing "2026-12-24"
+ok    typing "win"
+ok    typing "lost"
+ok    typing "25500 PE"
+FAILS typing "inferred"  shows 0 of the right 16
+ok    book menu: every book gives exactly its own trades
+      Pullback + Loss: 11 lost of 11 · −₹1,13,035
+ok    outcome menu loss
+ok    outcome menu win
+ok    outcome menu reversal
+ok    outcome menu nogreen
+ok    outcome menu recovery
+ok    outcome menu flags
+ok    count line: lost trades and total agree with 195I on 46 days
+ok    no first mark or best move where the quote does not match the price
+ok    a zero is not shown in red
+ok    reset shows all again
+      all: 206 lost of 334 · +₹1,41,351 · 16 from the event log
+29 passed, 1 failed

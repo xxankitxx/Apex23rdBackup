@@ -1,0 +1,49 @@
+eval {
+ "flat": {
+  "clock": "09:59:59",
+  "held": false,
+  "shown": true,
+  "rows": 8,
+  "buttonsOff": 0,
+  "callH": 190,
+  "topH": 46,
+  "call": "NOT ENOUGH READINGS\n—\ntotal · −100 to +100\n2 of 6 readings\n2",
+  "health": "09:59:59 IST · Tab 0.1s · Coverage 15.00/75 · Flat · 2 books listed"
+ },
+ "bought": {
+  "clock": "10:00:18",
+  "held": true,
+  "shown": false,
+  "rows": 0,
+  "buttonsOff": 0,
+  "callH": 193,
+  "topH": 46,
+  "call": "HOLD\n+38\ntotal · −100 to +100\n5 of 9 readings\n25450 Put · he",
+  "health": "10:00:17 IST · Tab 0.6s · held changes unavailable · Peers complete · Observer stale"
+ },
+ "folded": {
+  "clock": "10:00:26",
+  "held": true,
+  "shown": false,
+  "rows": 0,
+  "buttonsOff": 0,
+  "callH": 193,
+  "topH": 46,
+  "call": "HOLD\n+41\ntotal · −100 to +100\n5 of 9 readings\n25450 Put · he",
+  "health": "10:00:26 IST · Tab 0.2s · held changes unavailable · Peers complete"
+ },
+ "paused": {
+  "clock": "10:00:44",
+  "held": true,
+  "shown": false,
+  "rows": 0,
+  "buttonsOff": 0,
+  "callH": 0,
+  "topH": 0,
+  "call": "",
+  "health": "10:00:44 IST · Tab 0.1s · FEED STALE — waiting for market data · Conductor status unverified · Observer paused"
+ }
+}
+picture D:\ApexOptions\research\ui30\doc194\02_work\rig\buy_now.png
+04:13:04 http://127.0.0.1:8822/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+04:13:15 scenario pending: signal, order pending for 12 s (made longer: it was 0.2 s), then the purchase · orb from 09:59:50 at 1x · ready in 5.9 s (12 warmed, files 0.3, worker 4.0)

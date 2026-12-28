@@ -1,0 +1,108 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_new_gap3.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "frames": 92,
+ "frames_with_the_five_laid_out": 92,
+ "longest_frame_ms": 3280,
+ "absent": [],
+ "five_on_off_events": 5,
+ "hidden_attribute_writes": 0,
+ "publications": 113,
+ "without_snapshot": 100,
+ "longest_wait_s": 24.5,
+ "oldest_snapshot_s": 4.5,
+ "over_2_2s": 11,
+ "clears": [],
+ "counts": {
+  "sessionRoom · DRAWN": 1,
+  "sessionZones · DRAWN": 1,
+  "sessionBreadth · DRAWN": 1,
+  "sessionQueue · DRAWN": 1,
+  "sessionRisk · DRAWN": 1,
+  "sessionWatch · APPEARED": 1,
+  "sessionWatch · FILLED": 1,
+  "sessionEvidence · LABEL LIVE -> OLD": 3,
+  "sessionEvidence · LABEL OLD -> LIVE": 2,
+  "tcard · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL OLD -> LIVE": 1
+ },
+ "log": [
+  [
+   1.31,
+   "sessionRoom",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTPrices, grades and ranks are those of the snap"
+  ],
+  [
+   1.31,
+   "sessionZones",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTFive-second samples · green support · red resi"
+  ],
+  [
+   1.31,
+   "sessionBreadth",
+   "DRAWN",
+   "Snapshot of 10:14:00 IST44 fresh independent candles. These averages w"
+  ],
+  [
+   1.31,
+   "sessionQueue",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTFull-quantity exit · 25450 PE · 780 units held"
+  ],
+  [
+   1.31,
+   "sessionRisk",
+   "DRAWN",
+   "Snapshot of 10:14:00 ISTMatched call and put observations in ±500 poin"
+  ],
+  [
+   1.32,
+   "sessionWatch",
+   "APPEARED"
+  ],
+  [
+   1.32,
+   "sessionWatch",
+   "FILLED",
+   "Snapshot of 10:14:00 ISTNearest prominent option swings · ra"
+  ],
+  [
+   7.94,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   10.15,
+   "sessionEvidence",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   16.55,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   28.72,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   31.72,
+   "sessionEvidence",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   31.72,
+   "tcard",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   43.58,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ]
+ ]
+}

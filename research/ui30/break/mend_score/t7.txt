@@ -1,0 +1,14 @@
+mend_score_25dec.cjs rc=0 | PASS 14 cases of the group score, 25 December
+live187_panel.cjs rc=0 | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, 
+live_view_25dec.cjs rc=0 | 21 of 21 passed
+live_card_25dec.cjs rc=0 | PASS 50 live-card cases
+mend_25dec.cjs rc=0 | PASS 29 cases of the evening of 25 December
+page188_cost.cjs rc=0 | PASS 18 page cost and pair wording cases
+doc194_missing_cases_25dec.cjs rc=0 | 10 of 10 pass
+doc194_call_order_25dec.cjs rc=0 | doc194_call_order: 6 cases passed
+dashboard_169.cjs rc=0 | 16 dashboard checks passed
+acceptance171.cjs rc=0 | 12/12 acceptance cases
+mend_page_25dec.cjs rc=0 | PASS 10 cases, the trade figures
+early_reply_25dec.cjs rc=0 | 8 of 8 passed
+health_card_25dec.cjs rc=0 | 14 of 14 passed
+DONE

@@ -1,0 +1,40 @@
+[
+ {
+  "name": "o_ce",
+  "scenario": "held_lose",
+  "open": "late",
+  "look": 200,
+  "q": "at=12:15:30&to=12:16:50&warm=120",
+  "from": "12:15:50",
+  "until": "12:16:40",
+  "acts": [
+   {
+    "at": "12:15:51",
+    "js": "(()=>{const e=document.querySelector(\"#insReadout\");if(!e)return 'none';e.scrollIntoView();const top=()=>e.getBoundingClientRect().top;window.__scr={sel:\"#insReadout\",n:0,sum:0,max:0,list:[]};let was=top();const f=()=>{const t=top();if(Math.abs(t-was)>=1){const S=window.__scr;S.n++;S.sum+=Math.abs(t-was);S.max=Math.max(S.max,Math.abs(t-was));if(S.list.length<40)S.list.push([new Date(Date.now()+19800000).toISOString().slice(11,21),Math.round(t-was)]);was=t;}requestAnimationFrame(f);};requestAnimationFrame(f);return [Math.round(was),Math.round(scrollY),getComputedStyle(document.documentElement).overflowAnchor];})()"
+   },
+   {
+    "at": "12:16:39",
+    "js": "JSON.stringify(window.__scr)"
+   }
+  ],
+  "pics": [
+   "12:15:55",
+   "12:15:56"
+  ]
+ },
+ {
+  "name": "o_top",
+  "scenario": "full_loss",
+  "look": 200,
+  "q": "at=11:06:40&to=11:07:50&warm=120",
+  "from": "11:06:44",
+  "until": "11:07:40",
+  "acts": [
+   {
+    "at": "11:06:45",
+    "js": "document.querySelectorAll('#folds > details').forEach(d=>{d.open=true});[...document.querySelectorAll('#folds > details')].map(d=>d.id).join(' ')"
+   }
+  ],
+  "full": true
+ }
+]

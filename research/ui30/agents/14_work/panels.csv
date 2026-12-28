@@ -1,0 +1,31 @@
+panel,question,when,useful,clear,true,alive,words,verdict,new_words
+Status line (#liveProof),Is the data feeding this panel fresh?,any time something breaks,1,1,4,4,"19 shut, 194 open",KEEP AND SHRINK,(green light) Live 0.7 s / (red light) No data 6 s
+Peer books (#peerBooks),Does the other book hold the same way?,holding,1,2,5,5,12,MERGE INTO call card,Opening range: flat
+Held card (#heldcard),Which readings changed since I bought?,holding,2,2,5,4,22,MERGE INTO six bars,"Arrow on each bar: now, with a tick at entry"
+LIVE scores title line (#insHeadline),None of its own: it prints the second score,never,0,1,3,3,9-14,REMOVE FROM SIGHT,LIVE score
+Option picker (#insOptions),What if I look at another option?,"before a trade, seldom",2,4,5,3,8,FOLD LOW,Call | Put | strike
+Call total (#insCall),"For or against my option, and how much?",holding and before,4,3,3,4,82,"KEEP, the one owner of the score",HOLD - WEAK  +7  (bar)  4 of 9
+Reading chips,"Who says yes, who says no?",holding,3,2,4,3,about 45,KEEP AND SHRINK,"Up: Forecast +28, Side +100. Down: Market -100"
+The call's own record,Has this call been right?,after the close,1,2,4,1,about 35,FOLD LOW until 20 trades,Unproven: 0 trades counted
+How to read this,What do the words mean?,once,2,3,4,5,177,FOLD LOW,(i)
+Details fold,Where is the rest?,never in market hours,1,1,2,3,"about 3,500 inside","KEEP SHUT, cut to six bars",Why: six readings
+Row AVWAP,Is price on my side of the average-price lines?,before and holding,3,1,4,4,46-400,KEEP AS BAR,Average price: against 7 of 15
+Row Nifty stocks,Are the 50 stocks pulling my way?,holding,3,2,4,4,354,KEEP AS BAR,"Stocks: 5 with, 43 against"
+Row Queue change,Is buying or selling pressure turning now?,holding,2,1,3,4,61-161,"KEEP AS BAR, smoothed",Order pressure: with you
+Row Open interest,Is option money with me?,seldom,1,2,4,4,25,FOLD LOW,Option money: no lean
+Row Support & resistance,How far to the next wall?,before and holding,2,1,3,1,51,MERGE INTO levels strip,"Wall above 25478, 2 points away"
+Row Seller pressure,Are option sellers in trouble?,almost never,1,1,3,1,404,REMOVE FROM SIGHT unless it speaks,Sellers squeezed (only when seen)
+Requirements pills,Why is there no score?,never,0,1,3,4,17,REMOVE FROM SIGHT,Not enough readings
+Basket of eight premiums,Which of eight options reads best?,before a trade,1,2,4,3,59,FOLD LOW,"8 small bars, chosen one outlined"
+Readout,"Same score again, with text",never in market hours,1,0,4,3,206-390,REMOVE FROM SIGHT,none
+Session pulse,How much of the time did we have data?,after the close,0,1,4,3,60,MERGE INTO System fold,none
+All-in comparison & runner targets,"What move do I need for +10, +20, +30 %?",before and holding,3,0,3,2,204-290,MERGE INTO position card,Needs 38 points for +20 %
+"Support & resistance, 30 minutes",Are the walls getting weaker?,seldom,1,1,3,1,39,REMOVE FROM SIGHT,none
+Fifty stocks & cash anchors,Which stock is where?,never in market hours,1,1,3,2,64 + 650 cells,FOLD LOW,"Top 5 helping, top 5 dragging"
+Order events & price impact,"Can I sell everything now, at what price?",holding,2,0,2,2,390-429,MERGE one line INTO position card,"Sell all now: 137.66, net +1,121"
+"Writer pressure, expiries, stress",What would sellers lose?,never in market hours,0,0,3,1,155 + 76 cells,REMOVE FROM SIGHT,none
+Availability & system health,Did our machine run well?,after the close,0,1,3,4,331 + 232 numbers,MOVE to the System fold at page foot,System OK
+Where the points came from,Which row gave what?,"after, seldom",1,3,5,4,42 + 28 cells,MERGE INTO six bars,none
+How the score works,How is it built?,never in market hours,0,0,2,5,856,REMOVE FROM SIGHT (docs),none
+Entry review,Was the entry a good one?,after a trade,2,1,3,2,127-156 + 299-386 a trade,"KEEP AND SHRINK, one row a trade","09:28 Pullback 25500 put: AWAY -40, result"
+Side watch: anchors & nearby levels (#insWatch),How far are the lines that matter?,holding,2,1,4,2,120,MERGE INTO one levels strip,"Below 25,440 / now 25,484 / above 25,510"

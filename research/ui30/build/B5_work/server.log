@@ -1,0 +1,10 @@
+04:38:36 http://127.0.0.1:8845/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+04:38:45 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:40:00 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+04:41:57 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:48:41 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:51:58 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:53:56 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:56:22 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:59:17 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+05:04:32 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait

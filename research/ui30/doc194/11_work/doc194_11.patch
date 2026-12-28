@@ -1,0 +1,425 @@
+diff --git a/apex/session_evidence.cjs b/apex/session_evidence.cjs
+index a17d771..8667ca5 100644
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -142,31 +142,45 @@ function main(dir,live,suffix='',timers=null) {
+   // callMark). Looked at once a second and only while a trade is held, so a flat session pays
+   // nothing. The same tests as the page (panels.js matchesFill, app.js LAB_FRESH_S): another
+   // fill's file, an old one or yesterday's is a missing reading, never a zero.
+-  let panelAt=null,lab=null,labAt=0;
++  let panelAt=null,lab=null,labAt=0,panelWhy={};
+   function panelData(s,sec){
+     const p=s.pos;
+-    if(!p){win.apexPanelData=undefined;panelAt=null;lab=null;return;}
+-    const mark=sec+'/'+p.key+'/'+p.t_in;
++    // Flat: the page's modules are given nothing, as before. The record below gets the two files
++    // that say something about a contract nobody holds yet.
++    if(!p)win.apexPanelData=undefined;
++    const mark=sec+'/'+(p?p.key+'/'+p.t_in:'flat');
+     if(panelAt===mark)return;
+     const opened=panelAt===null||panelAt.slice(panelAt.indexOf('/'))!==mark.slice(mark.indexOf('/'));
+     panelAt=mark;
+-    const t=s.published_s,day=s.now.slice(0,10),book=p.src||s.champion;
++    const t=s.published_s,day=s.now.slice(0,10),book=p?.src||s.champion;
+     const fresh=(at,limit)=>Number.isFinite(at)&&t-at<=limit&&at-t<=1;
+     const ours=(v,key,rr)=>key===p.key&&rr===p.rr&&v.trade.t_in===p.t_in&&v.trade.strike===p.strike&&
+       v.trade.book===book&&v.made>=p.t_in;
+     const minute=c=>/^\d\d:\d\d/.test(c)?60*c.slice(0,2)+Number(c.slice(3,5)):NaN;
+-    const take=(name,test)=>{const v=side(name);try{return v?.ok===true&&test(v)?v:null;}catch{return null;}};
++    // Why a file was not used is kept for the day's record: never a silent blank.
++    panelWhy={};
++    const take=(name,test)=>{
++      const v=side(name);let good=false;
++      try{good=v?.ok===true&&test(v);}catch{}
++      if(good)return v;
++      panelWhy[name]=!v?'no file':v.ok!==true?'file says not ready':'file is old or of another trade';
++      return null;
++    };
+     // The forecaster rewrites its file about once a second; its lean is for minutes ahead.
+     if(opened||sec-labAt>=5||sec<labAt){
+       labAt=sec;
+       lab=take('forecast_lab',v=>v.date===day);
+     }
++    const hold=take('premium_hold',v=>v.day===day&&Math.abs(minute(s.now.slice(11,16))-minute(v.t))<=3);
++    if(!p){flatPanel={side:win.apexSideWatch,hold,lab:lab&&fresh(lab.t,10)?lab:null};return;}
+     win.apexPanelData={side:win.apexSideWatch,
+-      hold:take('premium_hold',v=>v.day===day&&Math.abs(minute(s.now.slice(11,16))-minute(v.t))<=3),
++      hold,
+       agree:take('agree',v=>v.day===day&&v.trade.open===true&&fresh(v.made,Infinity)&&ours(v,v.trade.key,v.trade.rr)),
+       card:take('trade_card',v=>v.held===true&&fresh(v.made,12)&&ours(v,v.trade.name,v.trade.side)),
+       lab:lab&&fresh(lab.t,10)?lab:null};
+   }
++  let flatPanel={};
++  const record=recorder(win,()=>panelWhy);
+   // The snapshot's bytes. encoder() copies what it has already written instead of printing it
+   // again. The plain way checks it on the first snapshot and every ten minutes; one difference,
+   // or any error, and this process stays with the plain way.
+@@ -194,6 +208,8 @@ function main(dir,live,suffix='',timers=null) {
+     for(const [id,st] of stages)stageSeen.set(id,kinds.map(k=>st[k]));
+     while(stageSeen.size>64)stageSeen.delete(stageSeen.keys().next().value);
+   }
++  let recordFaults=0;
++  const recordFault=e=>{if(++recordFaults<=3)note('stage record · '+where(e));};
+   let failures=0, skipped=0, previousSeq=0, starts=1, capped=false;
+   let ageRejected=0, gaps=0, reordered=0, session='', seqResets=0;
+   let detailFailures=0,snapshotFailures=0,logged=0,loggedTx='';
+@@ -233,7 +249,7 @@ function main(dir,live,suffix='',timers=null) {
+       (a.peak==null||Array.isArray(a.peak.values)&&a.peak.values.length===6&&Number.isFinite(a.peak.netRs)&&a.peak.at<=at);
+   }
+   function startDay(day,now){
+-    session=day;stageSeen.clear();owed=false;lastAnalysis=null;
++    session=day;stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
+     // A regressive first delivery must not discard the recovered watermark.
+     // Never restore an invalid, future, wrong-build or other-session snapshot.
+     // docs/186 B4: another gateway build costs only the saved analysis, not the journal or health.
+@@ -340,13 +356,15 @@ function main(dir,live,suffix='',timers=null) {
+         writtenRevision===calc.stageRevision()&&calc.idle?.()===true;
+       panelData(s,sec);
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
++      // Memory only, and never a reason to lose the row or the snapshot.
++      try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
+       tm[3]=mono();
+       const revision=calc.stageRevision();
+       if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision)return;
+       // A terminal publication can carry a final sale. Keep only its
+       // journal delta. It is never an extra second of market coverage.
+       // docs/186 B5: a stage whose append failed is still owed on a terminal publication.
+-      if(terminal && (!lastAnalysis || writtenRevision===revision && !owed))return;
++      if(terminal && (!lastAnalysis || writtenRevision===revision && !owed && !record.owed()))return;
+       const b=win.niftyBreadth.find(x=>x.day===day&&x.made<=t);
+       const analysis=terminal?{...lastAnalysis,terminal:true,paused:true,rows:[],reason:'Session closed'}:
+         history.sample(s,f,b,recovered);
+@@ -375,6 +393,8 @@ function main(dir,live,suffix='',timers=null) {
+         const prior=stageSeen.get(id);
+         return !prior || kinds.some((k,i)=>st[k]!==prior[i]);
+       });
++      let kept={};
++      try{kept=record.row(s,f,analysis,b,sec);}catch(e){recordFault(e);}
+       const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
+         recovery:calc.recovery?.(),stages:stageRows.length?stageRows:undefined,
+         controller:a.context?.controller?.plan,exitPending:a.context?.exitPending?.since,order:a.context?.order?.leg,
+@@ -395,7 +415,7 @@ function main(dir,live,suffix='',timers=null) {
+         heldExit:s.pos&&analysis.rows?.length?((r)=>({contract:r.k,units:r.q,paperEntry:s.pos.entry,
+           bidSweep:r.bid??null,netRs:r.netRs??null,quoteAt:r.quoteAt??null,depthAt:r.depthAt??null,
+           validUntil:r.validUntil??null}))(analysis.rows[0]):undefined,
+-        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at};
++        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept};
+       // Detail and atomic snapshot are separate writes. A failed replacement
+       // may be retried in the same second without duplicating the detail row.
+       let detailLogged=!stageRows.length&&logged===sec&&loggedTx===tx&&lagValid===loggedLagValid;
+@@ -427,10 +447,10 @@ function main(dir,live,suffix='',timers=null) {
+         }
+         const log=JSON.stringify(observed)+'\n',data=Buffer.from(log),length=data.length;
+         if(disk+length<=budget){
+-          append(filename,log,data);tally.rows++;remember(stageRows);owed=false;disk+=length;logged=sec;loggedTx=tx;
++          append(filename,log,data);tally.rows++;remember(stageRows);record.written();owed=false;disk+=length;logged=sec;loggedTx=tx;
+           detailLogged=true;loggedLagValid=lagValid;
+         }
+-        else{capped=true;owed=false;}   // docs/186 B5: a full log is not retried
++        else{capped=true;owed=false;record.written();}   // docs/186 B5: a full log is not retried
+       }catch{closeLog();disk=null;failures++;detailFailures++;owed=owed||stageRows.length>0;}
+       tm[5]=mono();
+       if(every>1 && detailLogged && !terminal && !s.pos && !stageRows.length && !pending && wrote && tx===lastTx &&
+@@ -505,6 +525,185 @@ function main(dir,live,suffix='',timers=null) {
+     timers.every(summary,900000);
+   }
+ }
++// docs/194 (25 Dec): what the call was made of, kept so that it can be checked later. DISPLAY RECORD ONLY: nothing
++// here is read by the engine, the page or the snapshot. It lives in this process, beside the day's row.
++//
++//  every row    `call`   [version, total, readings that answered, readings asked, value of each reading by CALL order]
++//  a paused row `pause`  the cause on the screen
++//  on a change  `input`  all causes, the feed delay, the age of every source, what last broke the stream and why
++//  per trade    `vectors` one write-once record per stage, each in the row where it became known:
++//    before   the last reading published AND delivered at or before the signal
++//    signal   the first reading published at or after the signal and before the fill
++//    fill     the first reading after the fill, within 2 s
++//    first    the same when it came later than that. `fill` is then written as missing
++//    late     one per reading that was empty at the fill, when it first answered. It never fills the hole in `fill`
++//    sale     the last held reading at or before the sale
++//  A stage nobody saw is written as {missing:true, why}. A later reading is never put in its place. After a restart
++//  the new process can only add a `missing`; the earliest record of a stage in the file is the one that counts.
++const VECTOR_SCHEMA=194;
++function recorder(win,panelWhy=()=>({})){
++  const BEFORE_AGE=2,FILL_LAG=2,SALE_AGE=5,KEEP_S=10,WAIT_S=900;
++  const ok=x=>typeof x==='number'&&Number.isFinite(x);
++  const near=(x,d=3)=>ok(x)?Number(x.toFixed(d)):null;
++  const idOf=p=>JSON.stringify([p.key,p.t_in,p.src,p.trigger_t]);
++  let frames=[],held=null,waiting=[],queue=[],done=new Set(),lastAt=null,stream='',counts='',broke=null,shown='',shownAt=0;
++  function reset(){frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
++  const E=()=>win.ApexEvidence;
++  const causes=(s,a)=>win.ApexResearch.pauseCauses?.(s,a)??[];
++  // What each source says about its own time. Seconds before the publication; negative = stamped ahead of the
++  // laptop's clock. null = the source gave no time.
++  function ages(s,x,b){
++    const t=s.published_s,by=v=>ok(v)&&v>0?near(t-v,1):null;
++    return {index:near(s.health?.lag_s,1),future:near(s.fut_age,1),futureTrade:near(s.fut_trade_age_s,1),
++      greeks:near(s.greek_age_s,1),chain:by(s.chain_stamp_s),stocks:by(b?.made),forecast:by(s.forecast?.t),
++      voice:by(s.voice?.t),side:by(x?.side?.made),lab:by(x?.lab?.t),agree:by(x?.agree?.made),card:by(x?.card?.made)};
++  }
++  // The reading's own raw input, its time, and for an empty one why it is empty. Raw on purpose: which forecast
++  // row is used is the page's rule, so all rows of that side are kept with their strikes.
++  const raw={
++    evidence:(s,a)=>[a?.at,{net:near(a?.net),cov:near(a?.coverage,1)}],
++    winchance:s=>[s.published_s,{p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null}],
++    reach:s=>[s.published_s,{chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null}],
++    forecast:(s,a)=>[s.forecast?.t,{rows:(Array.isArray(s.forecast?.rows)?s.forecast.rows:[]).filter(r=>r?.side===a?.side).slice(0,6).map(r=>[r.strike,r.tag,r.up,r.down])}],
++    conditions:s=>[s.voice?.t,{dirs:Array.isArray(s.voice?.hold?.cond?.readings)?s.voice.hold.cond.readings.slice(0,12).map(r=>r?.dir??null):null}],
++    sidenow:s=>[s.voice?.t,{side:s.voice?.now?.side??null,score:s.voice?.now?.score??null}],
++    books:(s,a,x)=>{const v=x?.agree;return v?[v.made,{from:'all books',agree:v.agree?.length??null,disagree:v.disagree?.length??null}]:
++      [s.published_s,{from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null}];},
++    sidewatch:(s,a,x)=>[x?.side?.made,{calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null}],
++    premium:(s,a,x)=>[null,{t:x?.hold?.t??null,active:Array.isArray(x?.hold?.events)?x.hold.events.filter(e=>e?.active).slice(0,8).map(e=>[e.side,e.strike]):null}],
++    desks:(s,a,x)=>[x?.card?.made,{ready:x?.card?.ready??null}],
++    lab:(s,a,x)=>[x?.lab?.t,{way:String((x?.lab?.plain?.rows||[]).find(r=>r?.k==='way')?.text??'').slice(0,80)||null}]
++  };
++  const FILE={sidewatch:'side',premium:'hold',desks:'card',lab:'lab'},NAME={hold:'premium_hold',card:'trade_card',lab:'forecast_lab',side:'side_watch'};
++  function vector(m){
++    const {s,a,x}=m,c=E().callTotal(s,a,x),out={};
++    for(const r of c.rows){
++      let at=null,from=null;
++      try{[at,from]=raw[r.id]?.(s,a,x)??[null,null];}catch{}
++      const v=out[r.id]={v:near(r.x),at:ok(at)?near(at):null,age:ok(at)?near(s.published_s-at,1):null,from};
++      if(r.weight!==1)v.weight=r.weight;
++      if(r.x==null){const f=FILE[r.id];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':r.id==='sidewatch'&&v.age>200?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
++    }
++    const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike);
++    return {schema:VECTOR_SCHEMA,at:s.published_s,delivered:near(m.received),sequence:m.sequence,holding:!!s.pos,
++      contract:[a.strike,a.side],call:{version:E().CALL.version,total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
++      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,essential:a.essential===true,pending:a.pending===true,
++        rows:a.rows.map(r=>[r.id,r.budget,near(r.quality,4),r.quality?near(r.points):null,r.quality?null:String(r.reason||'').slice(0,110)])},
++      size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
++      quote:h?{bid:h.bid??null,ask:h.ask??null,age:near(h.age_s),depthAge:near(h.depth_age_s)}:null,
++      ages:ages(s,x,m.b),stockWeights:m.b?.asof??null};
++  }
++  function put(trade,stage,event,body,key=stage){
++    const k=trade+'|'+key;
++    if(done.has(k))return;
++    done.add(k);while(done.size>800)done.delete(done.values().next().value);
++    queue.push({trade,stage,event:ok(event)?event:null,...body});
++  }
++  const gap=(why,m)=>({schema:VECTOR_SCHEMA,missing:true,why,...(m?{nearest:m.s.published_s}:{})});
++  const told=m=>'scores were paused: '+m.pause;
++  function opened(p,id,first){
++    const t=p.trigger_t;
++    if(!ok(t)||t<=0||t>p.t_in){put(id,'before',t,gap('the trade has no usable signal time'));put(id,'signal',t,gap('the trade has no usable signal time'));return;}
++    // One step back only. An older reading behind a pause does not describe this signal.
++    const at=m=>m.s.published_s,view=m=>m.all?.get(p.key);
++    const b=frames.findLast(m=>at(m)<=t&&m.received<=t+.001),n=frames.find(m=>at(m)>=t&&at(m)<p.t_in);
++    const say=(m,stage,none,old)=>{
++      const a=m&&view(m);
++      put(id,stage,t,!m?gap(none):old?gap('the nearest reading was '+near(t-at(m),1)+' s old',m):m.pause?gap(told(m),m):
++        !a?gap('this contract was not among the candidates',m):{...vector({...m,a}),age:near(Math.abs(t-at(m)))});
++    };
++    say(b,'before',first?'the recorder started after the signal':'no reading in the 10 s before the signal',b&&t-at(b)>BEFORE_AGE);
++    say(n,'signal',first?'the recorder started after the signal':'bought before the next publication',false);
++  }
++  function note(s,f,x,sequence,received,recovery){
++    const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
++    const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
++    const b=(win.niftyBreadth||[]).find(v=>v?.made<=t)??null;
++    // Which break the calculators last answered to, in words, with when it happened.
++    const now=JSON.stringify([recovery?.hard,recovery?.soft]),key=(s.reconnects??0)+' reconnects, '+(s.blackout?.gaps_today??0)+' gaps';
++    if(recovery&&now!==counts){
++      if(counts||recovery.why!=='session')broke={at:t,why:recovery.why,kind:recovery.why==='session'||recovery.why==='expiry'||recovery.why==='clock'?'all cleared':'histories restarted',
++        cause:recovery.why==='paused'?paused[0]??null:recovery.why==='gap'?'nothing arrived for '+near(t-lastAt,1)+' s':
++          recovery.why==='stream'?stream+' became '+key:recovery.why};
++      counts=now;
++    }
++    const first=lastAt===null;
++    stream=key;lastAt=t;
++    // Only the parts a record reads are held, so a whole publication is never kept alive.
++    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
++        fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
++      a,all:f?.candidates,x,b,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
++    const id=p&&ok(p.t_in)?idOf(p):null;
++    if(held&&held.id!==id){waiting.push({...held,left:t});held=null;while(waiting.length>4)waiting.shift();}
++    if(id&&!held){
++      const i=waiting.findIndex(w=>w.id===id);
++      held=i<0?{id,seen:[],empty:null}:waiting.splice(i,1)[0];
++      if(i<0)opened(p,id,first||!frames.length);
++    }
++    if(held){
++      const good=!m.pause&&!a?.holdReason&&a?.at===t&&a.side===p.rr&&a.strike===p.strike;
++      if(good&&!held.empty){
++        const lag=near(t-p.t_in),on=lag<=FILL_LAG;
++        const v=vector(m);
++        if(!on)put(id,'fill',p.t_in,gap('the first reading came '+near(lag,1)+' s after the fill',m));
++        put(id,on?'fill':'first',p.t_in,{...v,age:lag});
++        held.empty=Object.keys(v.readings).filter(k=>v.readings[k].v==null&&v.readings[k].weight!==0);
++      }else if(good&&held.empty.length){
++        const c=E().callTotal(s,a,x);
++        if(held.empty.some(k=>c.rows.find(r=>r.id===k)?.x!=null)){
++          const v=vector(m);
++          held.empty=held.empty.filter(k=>{
++            if(v.readings[k]?.v==null)return true;
++            put(id,'late',p.t_in,{schema:VECTOR_SCHEMA,at:t,sequence,age:near(t-p.t_in,1),call:v.call,reading:k,...v.readings[k],age_of_source:v.readings[k].age,after:near(t-p.t_in,1)},'late '+k);
++            return false;
++          });
++        }
++      }
++      held.seen.push({...m,good,why:m.pause||a?.holdReason||null});
++      while(held.seen.length>1&&t-held.seen[0].s.published_s>KEEP_S)held.seen.shift();
++      frames=[];
++    }else{
++      frames.push(m);
++      while(frames.length&&t-frames[0].s.published_s>KEEP_S||frames.length>40)frames.shift();
++    }
++    waiting=waiting.filter(w=>{
++      const q=(s.trades||[]).find(q=>q&&!q.adjustment&&idOf(q)===w.id);
++      if(!q||!ok(q.t_out)||q.t_out>t){
++        if(t-w.left<=WAIT_S)return true;
++        put(w.id,'sale',null,gap('no closed trade appeared in 15 minutes'));return false;
++      }
++      const last=w.seen.findLast(v=>v.s.published_s<=q.t_out);
++      const old=last?q.t_out-last.s.published_s:null;
++      put(w.id,'sale',q.t_out,!last?gap('no held reading of this trade'):old>SALE_AGE?gap('the last held reading was '+near(old,1)+' s before the sale',last):
++        !last.good?gap(last.why&&last.why!=='null'?'scores were paused: '+last.why:'the last held reading was not usable',last):
++        {...vector(last),age:near(old),reason:typeof q.reason==='string'?q.reason.slice(0,80):null});
++      return false;
++    });
++  }
++  // What the day's row gets. Nothing is taken off the queue here: written() does that after the append.
++  function row(s,f,analysis,b,sec){
++    const out={},a=f?.current,x=s.pos?win.apexPanelData:undefined,all=analysis?.paused?causes(s,a):[];
++    if(analysis?.paused)out.pause=analysis.reason??all[0]??null;
++    else{
++      const m=held?held.seen.at(-1):frames.at(-1);
++      if(m&&a?.at===s.published_s){const c=E().callTotal(m.s,a,m.x);out.call=[E().CALL.version,near(c.total,1),c.n,c.of,...c.rows.map(r=>near(r.x,2))];}
++    }
++    const age=ages(s,held?held.seen.at(-1)?.x:frames.at(-1)?.x??x,b),files=panelWhy();
++    // A source is written again when it goes missing, comes back or turns late, not when its age ticks.
++    const late=Object.entries(age).filter(([k,v])=>v===null||v<-1||v>(k==='chain'?180:k==='side'?200:15)).map(([k])=>k);
++    const mark=JSON.stringify([out.pause??null,all,broke?.at??null,late,files]);
++    if(mark!==shown||sec-shownAt>=60||queue.length){
++      out.input={causes:all,feed:s.feed??null,delay:near(s.health?.lag_s,1),battery:s.health?.on_battery??null,ages:age,late,files,broke};
++      pending=[mark,sec];
++    }else pending=null;
++    if(queue.length)out.vectors=queue.slice();
++    sent=queue.length;
++    return out;
++  }
++  let pending=null,sent=0;
++  function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);sent=0;}
++  return {note,row,written,reset,owed:()=>queue.length>0};
++}
+ function identity(s){
+   const p=s.pos;
+   return JSON.stringify([s.mode,s.now.slice(0,10),s.w0,s.atm,s.reconnects,s.blackout?.gaps_today,
+@@ -595,7 +794,7 @@ function encoder(origin){
+     return out.subarray(0,n);
+   };
+ }
+-module.exports={identity,main,encoder};
++module.exports={identity,main,encoder,recorder};
+ if(require.main===module){
+   const background=(fn,ms)=>{const h=setInterval(fn,ms);h.unref?.();return h;};
+   main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background});
+diff --git a/apex/static/insight-research.js b/apex/static/insight-research.js
+index cbd96db..89b9d55 100644
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -950,22 +950,27 @@
+     c.complete+=Number(a.rows.every(r=>r.quality>0));
+     a.rows.forEach((r,i)=>{c.factors[i]+=Number(r.quality>0);});
+   }
+-  function pauseReason(s,a){
+-    if(!positive(s.published_s)||!positive(s.atm))return 'Market clock or ATM unavailable';
+-    if(s.blackout?.on)return 'Data guard · '+(window.ApexEvidence?.guardCause?.(s.blackout.why)||'waiting for clean inputs');
+-    if(s.feed!=='LIVE')return 'Feed interrupted';
+-    if(!ok(s.health?.lag_s)||s.health.lag_s< -5||s.health.lag_s>5)return 'Feed delay outside range';
+-    if(s.conductor?.inputs?.paused)return 'Conductor inputs paused';
+-    if(s.pos?.unresolved)return 'Held instrument unresolved';
+-    if(s.pos?.mark_stale||s.pos?.adjustment)return 'Current holding unavailable';
+-    if(!isReading(a)||a.at!==s.published_s)return 'Current evidence incomplete';
+-    if(s.pos&&(s.pos.rr!==a.side||s.pos.strike!==a.strike||s.pos.qty!==a.qty||
+-       !rights.includes(s.pos.rr)||s.pos.key!==contract(s,s.pos)||
+-       s.pos.expiry!=null&&s.pos.expiry!==s.w0||!positive(s.pos.t_in)||s.pos.t_in>s.published_s||
+-       s.pos.trigger_t!=null&&(!positive(s.pos.trigger_t)||s.pos.trigger_t>s.pos.t_in)))
+-      return 'Held reading does not match current fill';
+-    return null;
++  // Every cause that holds at this publication, the one shown on the screen first. The day's record keeps
++  // the whole list (session_evidence.cjs): one cause can hide another.
++  function pauseCauses(s,a){
++    const out=[],p=s.pos;
++    if(!positive(s.published_s)||!positive(s.atm))out.push('Market clock or ATM unavailable');
++    if(s.blackout?.on)out.push('Data guard · '+(window.ApexEvidence?.guardCause?.(s.blackout.why)||'waiting for clean inputs'));
++    if(s.feed!=='LIVE')out.push('Feed interrupted');
++    if(!ok(s.health?.lag_s)||s.health.lag_s< -5||s.health.lag_s>5)out.push('Feed delay outside range');
++    if(s.conductor?.inputs?.paused)out.push('Conductor inputs paused');
++    if(p?.unresolved)out.push('Held instrument unresolved');
++    if(p?.mark_stale||p?.adjustment)out.push('Current holding unavailable');
++    // Without a reading the last two say nothing new when a cause above already explains it.
++    if(!isReading(a)||a.at!==s.published_s){if(!out.length)out.push('Current evidence incomplete');}
++    else if(p&&(p.rr!==a.side||p.strike!==a.strike||p.qty!==a.qty||
++       !rights.includes(p.rr)||p.key!==contract(s,p)||
++       p.expiry!=null&&p.expiry!==s.w0||!positive(p.t_in)||p.t_in>s.published_s||
++       p.trigger_t!=null&&(!positive(p.trigger_t)||p.trigger_t>p.t_in)))
++      out.push('Held reading does not match current fill');
++    return out;
+   }
++  const pauseReason=(s,a)=>pauseCauses(s,a)[0]??null;
+   // Engine buyer and seller initiated volume rates, where the hero rows carry them.
+   function signedPrints(byKey){
+     const out=new Map();
+@@ -1197,6 +1202,6 @@ micro:microView,pivots:distinct,common:source?.common||[],
+     }
+     return {sample};
+   }
+-  window.ApexResearch={create,writers,costContext,move,required,sweep,fees,scenarios,termView,termChanges,priceCandidate,exits,affordable,micro,bookEvents,origin,
++  window.ApexResearch={pauseCauses,create,writers,costContext,move,required,sweep,fees,scenarios,termView,termChanges,priceCandidate,exits,affordable,micro,bookEvents,origin,
+     walk,proceeds,exitView,impact,models,heldBasis,heldResult};
+ })();
+diff --git a/tests/observer187.cjs b/tests/observer187.cjs
+index 0590b39..c4a4107 100644
+--- a/tests/observer187.cjs
++++ b/tests/observer187.cjs
+@@ -84,21 +84,24 @@ test('rows, journal and snapshot are the same as before the change for the same
+   // One after the other: the page modules read the one global window of the observer that loaded last.
+   const a=rig({script:before});day1(a);
+   const b=rig();day1(b);
+-  const ra=a.rows(),rb=b.rows();
++  // docs/194: four fields are added at the end of a row. Nothing that was there changes.
++  const added=['call','pause','input','vectors'],strip=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!added.includes(k)));
++  const ra=a.rows(),full=b.rows(),rb=full.map(strip);
++  assert.ok(full.every((r,i)=>Object.keys(r).slice(0,Object.keys(rb[i]).length).join()===Object.keys(rb[i]).join()));
+   assert.ok(ra.length>=12,'the stream produced '+ra.length+' rows');
+   assert.equal(rb.length,ra.length);
+   for(let i=0;i<ra.length;i++){
+     assert.deepEqual(Object.keys(rb[i]),Object.keys(ra[i]),'row '+i+' fields and their order');
+     for(const k of Object.keys(ra[i]))assert.deepEqual(rb[i][k],ra[i][k],'row '+i+' field '+k);
+   }
+-  assert.equal(b.logs,a.logs);                                   // byte for byte
++  assert.equal(rb.map(r=>JSON.stringify(r)+'\n').join(''),a.logs);                                   // byte for byte
+   assert.ok(rb.some(r=>r.stages),'a trade stage was written');
+   assert.ok(rb.every(r=>r.evidenceSchema===185));
+   const sa=a.read(),sb=b.read();
+   assert.ok(sb.journal.stages.length>=1&&sb.journal.stages[0][1].fill&&sb.journal.stages[0][1].close,'fill and close stages');
+   assert.deepEqual(sb.journal,sa.journal);
+-  assert.deepEqual(sb,sa);
+-  assert.equal(b.stored.get(b.snap),a.stored.get(a.snap));
++  const size=x=>x.replace(/"bytes":\d+/,'"bytes":0');         // the count of the day's file is larger, nothing else
++  assert.equal(size(b.stored.get(b.snap)),size(a.stored.get(a.snap)));
+   a.stop();b.stop();
+ });
+ 
+diff --git a/tests/observer_24dec.cjs b/tests/observer_24dec.cjs
+index a0b91bd..5f7038a 100644
+--- a/tests/observer_24dec.cjs
++++ b/tests/observer_24dec.cjs
+@@ -123,12 +123,13 @@ test('missing, half-written, old, or about another fill: the reading is missing,
+   assert.deepEqual(none(fillWith(f=>{f.agree.trade={...trade,t_in:pos.t_in-60};f.trade_card.trade={...trade,book:'another'};})),[null,1,.5,null,.5]);
+   assert.deepEqual(none(fillWith(f=>{f.agree.trade={...trade,open:false};f.trade_card.held=false;f.forecast_lab.date='2026-12-22';})),[null,1,.5,null,null]);
+ });
+-test('while flat the trade files are never opened; held, only when a trade opens or a file changed',()=>{
++test('while flat the files about a trade are never opened (docs/194: the two about the market are, for the record); held, only when a trade opens or a file changed',()=>{
+   const r=rig(),reads={},get=r.stored.get.bind(r.stored);
+   r.stored.get=p=>{const k=path.basename(String(p));reads[k]=(reads[k]||0)+1;return get(p);};
+   for(const [k,v] of Object.entries(files()))r.stored.set(LIVE(k),JSON.stringify(v));
+   for(let i=0;i<4;i++)r.send(2+2*i,i*.75);
+-  for(const k of ['premium_hold','agree','trade_card','forecast_lab'])assert.equal(reads[k+'_42006.json'],undefined,k);
++  for(const k of ['agree','trade_card'])assert.equal(reads[k+'_42006.json'],undefined,k);
++  assert.ok(reads['premium_hold_42006.json']>0&&reads['forecast_lab_42006.json']>0);
+   r.send(10,3.2,{pos});assert.ok(reads['agree_42006.json']>0);
+   const at={...reads};r.send(12,3.7,{pos});                             // the same second: not even looked at
+   for(const k of ['premium_hold','agree','trade_card','forecast_lab'])assert.equal(reads[k+'_42006.json'],at[k+'_42006.json'],k);

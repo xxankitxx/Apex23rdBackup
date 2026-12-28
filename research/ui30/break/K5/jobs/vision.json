@@ -1,0 +1,213 @@
+[
+{
+"name": "visloss",
+"scenario": "full_loss",
+"q": {
+"at": "11:08:30"
+},
+"open": -20,
+"looks": [
+{
+"at": 20.0,
+"tag": "stop_deut",
+"vision": "deuteranopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 20.6,
+"tag": "stop_prot",
+"vision": "protanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 21.2,
+"tag": "stop_trit",
+"vision": "tritanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 21.8,
+"tag": "stop_grey",
+"vision": "achromatopsia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 24,
+"tag": "stop_dim",
+"js": "document.documentElement.style.filter='brightness(.35)'",
+"after": "document.documentElement.style.filter=''",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 150.0,
+"tag": "sold_deut",
+"vision": "deuteranopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 150.6,
+"tag": "sold_prot",
+"vision": "protanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 151.2,
+"tag": "sold_trit",
+"vision": "tritanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 151.8,
+"tag": "sold_grey",
+"vision": "achromatopsia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 154,
+"tag": "sold_dim",
+"js": "document.documentElement.style.filter='brightness(.35)'",
+"after": "document.documentElement.style.filter=''",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+}
+]
+},
+{
+"name": "viswin",
+"scenario": "held_win",
+"q": {
+"at": "10:21:00"
+},
+"open": -20,
+"looks": [
+{
+"at": 25.0,
+"tag": "ahead_deut",
+"vision": "deuteranopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 25.6,
+"tag": "ahead_prot",
+"vision": "protanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 26.2,
+"tag": "ahead_trit",
+"vision": "tritanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 26.8,
+"tag": "ahead_grey",
+"vision": "achromatopsia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 29,
+"tag": "ahead_dim",
+"js": "document.documentElement.style.filter='brightness(.35)'",
+"after": "document.documentElement.style.filter=''",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+}
+]
+},
+{
+"name": "visflat",
+"scenario": "flat",
+"open": -20,
+"looks": [
+{
+"at": 60.0,
+"tag": "flat_deut",
+"vision": "deuteranopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 60.6,
+"tag": "flat_prot",
+"vision": "protanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 61.2,
+"tag": "flat_trit",
+"vision": "tritanopia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 61.8,
+"tag": "flat_grey",
+"vision": "achromatopsia",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+},
+{
+"at": 64,
+"tag": "flat_dim",
+"js": "document.documentElement.style.filter='brightness(.35)'",
+"after": "document.documentElement.style.filter=''",
+"sizes": [
+"1366x768"
+],
+"settle": 0.3
+}
+]
+}
+]

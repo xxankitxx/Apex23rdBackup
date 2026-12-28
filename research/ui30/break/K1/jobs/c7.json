@@ -1,0 +1,47 @@
+[
+ {
+  "name": "w1366b",
+  "scenario": "full_orb",
+  "size": "1366x768",
+  "q": "at=10:09:20&to=10:10:50&warm=120",
+  "from": "10:09:30",
+  "until": "10:10:40",
+  "acts": [
+   {
+    "at": "10:09:31",
+    "js": "(()=>{window.__ov={max:-999,at:'',text:'',n:0,over:0,list:[]};const f=()=>{const a=document.querySelector('.sct-since'),b=document.querySelector('.sct-back'),h=document.querySelector('.sct-head');if(a&&b&&h&&b.textContent){const H=h.getBoundingClientRect(),B=b.getBoundingClientRect(),A=a.getBoundingClientRect(),o=Math.round(B.right-H.right);const O=window.__ov;O.n++;if(o>0)O.over++;if(o>O.max){O.max=o;O.at=new Date(Date.now()+19800000).toISOString().slice(11,21);O.text=a.textContent+' | '+b.textContent;O.gap=Math.round(B.left-A.right);O.money=Math.round(document.querySelector('.lc-money')?.getBoundingClientRect().left-B.right);}}requestAnimationFrame(f);};requestAnimationFrame(f);return innerWidth;})()"
+   },
+   {
+    "at": "10:10:39",
+    "js": "JSON.stringify(window.__ov)"
+   }
+  ],
+  "pics": [
+   "10:09:40",
+   "10:10:10",
+   "10:10:30"
+  ]
+ },
+ {
+  "name": "w1366c",
+  "scenario": "full_orb",
+  "size": "1366x768",
+  "q": "at=10:21:10&to=10:22:30&warm=120",
+  "from": "10:21:20",
+  "until": "10:22:20",
+  "acts": [
+   {
+    "at": "10:21:21",
+    "js": "(()=>{window.__ov={max:-999,at:'',text:'',n:0,over:0,list:[]};const f=()=>{const a=document.querySelector('.sct-since'),b=document.querySelector('.sct-back'),h=document.querySelector('.sct-head');if(a&&b&&h&&b.textContent){const H=h.getBoundingClientRect(),B=b.getBoundingClientRect(),A=a.getBoundingClientRect(),o=Math.round(B.right-H.right);const O=window.__ov;O.n++;if(o>0)O.over++;if(o>O.max){O.max=o;O.at=new Date(Date.now()+19800000).toISOString().slice(11,21);O.text=a.textContent+' | '+b.textContent;O.gap=Math.round(B.left-A.right);O.money=Math.round(document.querySelector('.lc-money')?.getBoundingClientRect().left-B.right);}}requestAnimationFrame(f);};requestAnimationFrame(f);return innerWidth;})()"
+   },
+   {
+    "at": "10:22:19",
+    "js": "JSON.stringify(window.__ov)"
+   }
+  ],
+  "pics": [
+   "10:21:40",
+   "10:22:10"
+  ]
+ }
+]

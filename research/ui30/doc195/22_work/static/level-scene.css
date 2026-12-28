@@ -1,0 +1,53 @@
+/* The level picture (level-scene.js). Every rule starts with .ls, so nothing else on the page changes.
+   Shape first: solid wall = tested, hollow = not tested, crossed = broken; a sign and a word stand beside every colour. */
+.ls { --ls-wall:#8fd3ff; display:grid; align-items:center; color:var(--ink); font:500 14px/22px var(--txt); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ls * { box-sizing:border-box; }
+.ls b { font-family:var(--num); font-weight:600; }
+.ls i { font-style:normal; }
+.ls em { color:var(--ink-2); font-style:normal; font-weight:500; }
+.ls-plus { color:var(--up); } .ls-minus { color:var(--down); } .ls-even { color:var(--ink); }
+.ls-way { margin:0 5px; color:var(--ink-2); font-size:max(12px,.7em); line-height:1; }
+
+/* the road: the price in the middle, walls at their true distance (40 points to either side) */
+.ls-road { position:relative; height:100%; }
+.ls-line { position:absolute; bottom:var(--ls-y); height:4px; margin-bottom:-2px; border-radius:2px; background:var(--line-strong); }
+.ls-line.ls-below { left:1%; right:50%; } .ls-line.ls-above { left:50%; right:1%; }
+.ls-line.ls-good { background:color-mix(in srgb, var(--up) 62%, var(--deep)); } .ls-line.ls-bad { background:color-mix(in srgb, var(--down) 62%, var(--deep)); }
+.ls-wall { position:absolute; bottom:var(--ls-y); height:var(--ls-h); width:calc(var(--ls-h) * .4); transform:translate(-50%,50%); overflow:visible; transition:left .45s ease; }
+.ls-wall rect { fill:var(--ls-wall); }
+.ls-wall.ls-new rect { fill:var(--deep); stroke:var(--ls-wall); stroke-width:2; }
+.ls-wall.ls-broken rect { fill:var(--deep); stroke:var(--mist); stroke-width:1.5; } .ls-wall.ls-broken path { fill:none; stroke:var(--ink); stroke-width:3; stroke-linecap:round; }
+.ls-ball { position:absolute; left:50%; bottom:var(--ls-y); width:var(--ls-ball); height:var(--ls-ball); transform:translate(-50%,50%); border-radius:50%; background:#fff; box-shadow:0 0 0 3px var(--abyss); }
+.ls-ball.ls-old { border:2px dashed var(--ink-2); background:var(--abyss); }
+/* where the rule sells before the wall is reached: a post on the road, at its own distance */
+.ls-end { position:absolute; bottom:var(--ls-y); width:3px; height:calc(var(--ls-h) * .55); transform:translate(-50%,50%); border-radius:2px; box-shadow:0 0 0 2px var(--abyss); } .ls-end.ls-is-stop { background:var(--down); } .ls-end.ls-is-target { background:var(--up); }
+.ls-cut { position:absolute; bottom:var(--ls-y); width:8px; height:14px; transform:translate(-50%,50%) skewX(-22deg); border:solid var(--ink-2); border-width:0 2px; background:var(--abyss); }
+
+#levelScene { max-width:860px; margin:8px auto 14px; }
+/* the full picture: questions in the middle column, the wall below answers on the left, the wall above on the right */
+.ls-full { --ls-y:19px; --ls-h:36px; --ls-ball:16px; --ls-touch:15px; grid-template-columns:minmax(0,1fr) minmax(260px,48%) minmax(0,1fr); column-gap:18px; row-gap:4px; }
+.ls-full > .ls-below { justify-self:end; } .ls-full > .ls-above { justify-self:start; }
+.ls-full .ls-at { align-self:end; line-height:38px; font-size:20px; } .ls-full .ls-at em { font-size:15px; }
+.ls-full .ls-road { height:64px; }
+.ls-now { position:absolute; left:50%; top:0; transform:translateX(-50%); color:var(--ink-2); font-size:13px; line-height:22px; } .ls-now b { color:var(--ink); font-size:17px; }
+.ls-full .ls-rs { display:flex; align-items:baseline; height:30px; font-size:23px; line-height:30px; } .ls-full .ls-rs b { font-weight:700; } .ls-full .ls-rs em { margin:0 9px; font-size:14px; }
+.ls-mid { text-align:center; color:var(--ink-2); font-size:14px; }
+.ls-tests, .ls-chance { display:flex; align-items:center; gap:10px; color:var(--ink-2); } .ls-tests b, .ls-chance b { color:var(--ink); }
+.ls-chance b { font-size:16px; }
+.ls-unknown { padding:0 9px; border:1px dashed var(--mist); border-radius:9px; color:var(--ink); font-size:13px; }
+.ls-pips { display:inline-flex; gap:4px; } .ls-pips > i { position:relative; width:11px; height:11px; border-radius:2px; }
+.ls-pips > .ls-held { background:var(--ls-wall); } .ls-pips > .ls-broke { border:1.5px solid var(--mist); }
+.ls-pips > .ls-broke::before, .ls-pips > .ls-broke::after { content:""; position:absolute; left:50%; top:50%; width:11px; height:1.5px; background:var(--ink); transform:translate(-50%,-50%) rotate(45deg); } .ls-pips > .ls-broke::after { transform:translate(-50%,-50%) rotate(-45deg); }
+.ls-bar { display:block; position:relative; width:84px; height:9px; border-radius:5px; background:var(--s2); box-shadow:inset 0 0 0 1px var(--line-strong); overflow:hidden; } .ls-bar > i { position:absolute; top:0; bottom:0; left:0; border-radius:5px; background:var(--ls-wall); transition:width .45s ease; }
+.ls-below .ls-bar > i { left:auto; right:0; }      /* both bars grow away from the road */
+
+/* two lines for the second small card: 48 px of content, as today */
+.ls-small { --ls-y:50%; --ls-h:26px; --ls-ball:12px; --ls-touch:11px; grid-template:16px 16px 16px / auto minmax(0,1fr) auto; column-gap:12px; height:48px; font-size:14px; line-height:16px; }
+.ls-small .ls-top { grid-area:1/1/2/4; overflow:hidden; font:600 12px/16px var(--txt); letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2); } .ls-small .ls-top b { font-size:12px; color:var(--ink); }
+.ls-small .ls-road { grid-area:2/2/4/3; } .ls-small .ls-line { height:3px; }
+.ls-small .ls-at.ls-below { grid-area:2/1; text-align:right; } .ls-small .ls-at.ls-above { grid-area:2/3; } .ls-small .ls-at.ls-none { grid-row:2/4; align-self:center; }
+.ls-small .ls-rs.ls-below { grid-area:3/1; text-align:right; } .ls-small .ls-rs.ls-above { grid-area:3/3; } .ls-small .ls-rs.ls-none { display:none; } .ls-small .ls-rs em { margin:0 5px; }
+.ls-small .ls-rs b { font-weight:700; } .ls-small b { font-size:14px; } .ls-small em { font-size:13px; }
+@media (min-width:1700px) { .ls-full { --ls-y:23px; --ls-h:44px; --ls-ball:20px; --ls-touch:18px; font-size:16px; line-height:26px; } .ls-full .ls-at { font-size:25px; line-height:46px; } .ls-full .ls-road { height:78px; } .ls-now { font-size:15px; } .ls-now b { font-size:21px; } .ls-full .ls-rs { height:36px; font-size:29px; line-height:36px; } .ls-full .ls-rs em, .ls-mid { font-size:16px; } .ls-unknown { font-size:15px; } .ls-chance b { font-size:19px; } .ls-bar { width:110px; height:11px; }
+  .ls-small { grid-template-rows:18px 19px 19px; height:56px; line-height:19px; --ls-h:32px; --ls-ball:14px; --ls-touch:13px; } .ls-small .ls-top, .ls-small .ls-top b { font-size:13px; line-height:18px; } .ls-small b { font-size:17px; } }
+@media (prefers-reduced-motion:reduce) { .ls-wall, .ls-bar > i { transition:none; } }

@@ -1,0 +1,5 @@
+PASS repair on, exchange stamp 6 s ahead of the laptop: 15 points through and back unseen is not a held test
+PASS repair on, stamp 1 s ahead: the prices are read, so the level counts as broken once
+PASS repair on, quotes arriving without a trade: no price is hidden, the visit is settled as before
+PASS repair off: unchanged, every unread stretch leaves the visit undecided
+{ passed: 4, failed: 0 }

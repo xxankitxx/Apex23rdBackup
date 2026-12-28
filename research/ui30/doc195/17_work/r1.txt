@@ -1,0 +1,24 @@
+| December, 10 minutes | 5 | 15 | 25 | 35 | 45 | 55 | 65 | 75 | 85 | 95 | widest gap in any window |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| option, all | 4 | 14 | 23 | 33 | 44 | 54 | 64 | 75 | 86 | 94 | -6 (90 s) |
+| option, up | 6 | 16 | 24 | 33 | 43 | 53 | 63 | 74 | 86 | 94 | -6 (90 s) |
+| option, down | 3 | 13 | 23 | 34 | 44 | 56 | 66 | 76 | 87 | 94 | -6 (90 s) |
+| option, calls | 5 | 14 | 23 | 34 | 44 | 55 | 65 | 75 | 87 | 94 | -6 (90 s) |
+| option, puts | 4 | 14 | 23 | 33 | 43 | 54 | 64 | 75 | 86 | 94 | -6 (90 s) |
+| option, ordinary days | 4 | 13 | 21 | 32 | 42 | 53 | 63 | 74 | 86 | 94 | -6 (90 s) |
+| option, expiry days | 7 | 20 | 30 | 39 | 48 | 59 | 69 | 78 | 87 | 95 | +6 (20 min) |
+| NIFTY, all | 5 | 14 | 24 | 34 | 44 | 54 | 64 | 74 | 85 | 93 | -6 (90 s) |
+| NIFTY, up | 6 | 15 | 24 | 32 | 41 | 51 | 61 | 70 | 83 | 92 | -9 (90 s) |
+| NIFTY, down | 3 | 14 | 25 | 35 | 46 | 56 | 67 | 77 | 87 | 95 | -4 (90 s) |
+| NIFTY, ordinary days | 4 | 14 | 23 | 33 | 43 | 53 | 63 | 73 | 85 | 93 | -6 (90 s) |
+| NIFTY, expiry days | 6 | 17 | 28 | 35 | 46 | 55 | 67 | 74 | 86 | 93 | -6 (90 s) |
+('option', 'all') {'90 s': 'mean 2.3 widest -5.7', '5 min': 'mean 1.1 widest -2.2', '10 min': 'mean 0.9 widest -1.7', '20 min': 'mean 0.9 widest +2.0'} cases at 10 min (4752, 18)
+('NIFTY', 'all') {'90 s': 'mean 4.0 widest -6.0', '5 min': 'mean 1.8 widest -3.0', '10 min': 'mean 1.0 widest -1.7', '20 min': 'mean 0.6 widest -1.2'} cases at 10 min (2376, 18)
+('option', 'expiry days') {'90 s': 'mean 2.2 widest -4.7', '5 min': 'mean 3.2 widest +5.5', '10 min': 'mean 3.2 widest +5.5', '20 min': 'mean 3.6 widest +6.1'} cases at 10 min (1072, 4)
+('option', 'ordinary days') {'90 s': 'mean 3.4 widest -6.0', '5 min': 'mean 2.1 widest -3.1', '10 min': 'mean 2.1 widest -3.8', '20 min': 'mean 1.6 widest -3.1'} cases at 10 min (3680, 14)
+all parts and windows: widest gap (8.899999999999999, ('NIFTY', 'up'), '90 s', (65, 56.1, 52.6, 59.5, 1194, 18)) | gaps over 5: 36 of 640
+years_nifty.csv | usual movement built in, 7.2 | widest (-18.7, '2022 Jul-Dec', '5') | all, 10 min ['3.3', '10.1', '17.7', '26.6', '36.7', '47.8', '60.0', '72.5', '85.0', '94.7']
+years_nifty.csv | usual movement = the 20 sessions before | widest (7.299999999999997, '2022 Jul-Dec', '20') | all, 10 min ['6.7', '17.5', '27.7', '37.8', '48.0', '58.3', '68.6', '78.4', '88.3', '95.6']
+years_option.csv | built in, 4.8 | widest (-14.399999999999999, '2026 Jul-Dec', '10') | all, 10 min ['3.9', '11.2', '19.3', '28.0', '37.7', '48.7', '60.8', '73.3', '85.8', '94.6']
+years_option.csv | the option's own last 20 sessions | widest (7.700000000000003, 'expiry days', '20') | all, 10 min ['7.1', '17.4', '27.0', '36.6', '46.7', '57.2', '68.0', '78.3', '88.4', '95.3']
+years_option.csv | two thirds of NIFTY's last 20 sessions | widest (6.0, 'expiry days', '20') | all, 10 min ['6.5', '16.4', '25.9', '35.6', '45.7', '56.3', '67.2', '77.8', '88.1', '95.3']

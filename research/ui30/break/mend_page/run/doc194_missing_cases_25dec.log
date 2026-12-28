@@ -1,0 +1,11 @@
+ok   7 the AVWAP wait and the six-row grade: held back with ANCHOR_BLOCKS_GRADE true, judged on the points with false
+ok   21 original view: the total follows the position, the next purchase and the sale; the old option stands nowhere
+ok   25 26 35 the comparison books of the same trade stay through a pause, dated; a sale takes them away
+ok   25 26 35 no style rule hides a panel because the data is old
+ok   32 an observer snapshot 4.4 s old still gives the tables behind the total, 4.6 s old gives nothing; neither gives a score
+ok   33 the eight premiums stay after a purchase, as they stood before it, and can no longer be chosen
+ok   77 78 a call first read late, and a trade without a call, are counted apart from the calls at the purchase
+ok   81 a total that has not reached a line never prints the line
+ok   102 seller pressure: a rise at every strike says nothing, a lean does, old option figures give no reading, one missing wing halves it
+ok   104 the entry review judges the reading at the purchase, never the result
+10 of 10 pass

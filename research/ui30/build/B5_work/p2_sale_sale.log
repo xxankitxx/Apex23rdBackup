@@ -1,0 +1,121 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_sale_sale.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 2,
+ "frames": 270,
+ "frames_with_the_five_laid_out": 270,
+ "longest_frame_ms": 1673,
+ "absent": [],
+ "five_on_off_events": 6,
+ "hidden_attribute_writes": 0,
+ "publications": 124,
+ "without_snapshot": 7,
+ "longest_wait_s": 1.6,
+ "oldest_snapshot_s": 2.5,
+ "over_2_2s": 11,
+ "clears": [],
+ "refused": [],
+ "counts": {
+  "sessionRoom · BLANKED to one line": 1,
+  "sessionZones · BLANKED to one line": 1,
+  "sessionQueue · BLANKED to one line": 1,
+  "sessionEvidence · LABEL LIVE -> WAITING": 1,
+  "sessionWatch · VANISHED": 1,
+  "sessionWatch · EMPTIED": 1,
+  "tcard · LABEL LIVE -> OLD": 1,
+  "agree · LABEL LIVE -> OLD": 1,
+  "heldcard · LABEL LIVE -> NO TRADE": 1,
+  "sessionRoom · DRAWN": 1,
+  "sessionZones · DRAWN": 1,
+  "sessionQueue · DRAWN": 1,
+  "sessionEvidence · LABEL WAITING -> LIVE": 1,
+  "sessionWatch · APPEARED": 1,
+  "sessionWatch · FILLED": 1
+ },
+ "log": [
+  [
+   33.37,
+   "sessionRoom",
+   "BLANKED to one line",
+   "Waiting for a snapshot of this minute."
+  ],
+  [
+   33.37,
+   "sessionZones",
+   "BLANKED to one line",
+   "Waiting for a snapshot of this minute."
+  ],
+  [
+   33.37,
+   "sessionQueue",
+   "BLANKED to one line",
+   "Waiting for a snapshot of this minute."
+  ],
+  [
+   33.37,
+   "sessionEvidence",
+   "LABEL LIVE -> WAITING"
+  ],
+  [
+   33.37,
+   "sessionWatch",
+   "VANISHED"
+  ],
+  [
+   33.37,
+   "sessionWatch",
+   "EMPTIED",
+   ""
+  ],
+  [
+   33.37,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   33.37,
+   "agree",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   33.37,
+   "heldcard",
+   "LABEL LIVE -> NO TRADE"
+  ],
+  [
+   34.48,
+   "sessionRoom",
+   "DRAWN",
+   "Snapshot of 10:26:48 ISTPrices, grades and ranks are those of the snap"
+  ],
+  [
+   34.48,
+   "sessionZones",
+   "DRAWN",
+   "Snapshot of 10:26:48 ISTFive-second samples · green support · red resi"
+  ],
+  [
+   34.48,
+   "sessionQueue",
+   "DRAWN",
+   "Snapshot of 10:26:48 ISTFull-quantity exit · 25350 CE · 910 units esti"
+  ],
+  [
+   34.49,
+   "sessionEvidence",
+   "LABEL WAITING -> LIVE"
+  ],
+  [
+   34.49,
+   "sessionWatch",
+   "APPEARED"
+  ],
+  [
+   34.49,
+   "sessionWatch",
+   "FILLED",
+   "Snapshot of 10:26:48 ISTNearest prominent option swings · ra"
+  ]
+ ]
+}

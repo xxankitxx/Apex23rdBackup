@@ -1,0 +1,17 @@
+before  ms a publication: median 81.42 mean 146.58 95th 358.82 worst 2901.63
+after   ms a publication: median 78.89 mean 143.63 95th 508.09 worst 1711.6
+same publication, after minus before: median 1.78 middle 80 % mean 6.802 | publications 301 after 60 to warm up, held 282
+processor time a publication 53.10 -> 55.20 ms | whole run 88 s
+rows 151 151 the same apart from the new fields: true | last snapshot the same: true
+bytes 788909 -> 794233 +5324 = +0.67 % a row 5225 -> 5260
+entries 27 bytes each 165 | sums 3 bytes each 179
+{"minute":"11:08","publications":60,"all":53,"listed":4,"lost":1,"market":{"late print":16,"no trade":33},"noFuture":{"no trade":13},"FUT":{"no trade":3,"late print":1}}
+{"minute":"11:09","publications":120,"all":126,"listed":9,"lost":0,"market":{"no trade":78,"late print":39},"noFuture":{"no trade":28},"FUT":{"no trade":8,"late print":1}}
+{"minute":"11:10","publications":120,"all":130,"listed":12,"lost":0,"noFuture":{"no trade":30},"market":{"no trade":85,"late print":33},"FUT":{"no trade":9,"late print":1},"options":{"no trade":2}}
+{"chart":"FUT","why":"recorder started","kind":"started","new":[1798090710,1798090707,1798090708.42]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":5.3,"watched":11,"lost":0,"kept":1,"old":[1798090720,1798090718,1798090719.66],"new":[1798090725,1798090723,1798090724.85]}
+{"chart":"FUT","why":"late print","kind":"erased","by":1,"watched":1,"lost":1,"old":[1798090726,1798090724,1798090725.85],"new":[1798090727,1798090723,1798090726.91]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":5.3,"watched":0,"lost":0,"old":[1798090727,1798090723,1798090726.91],"new":[1798090730,1798090728,1798090729.85]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":5.3,"watched":0,"lost":0,"old":[1798090730,1798090728,1798090729.85],"new":[1798090735.5,1798090733,1798090735.25]}
+{"chart":"FUT","why":"no trade","kind":"restarted","by":5.3,"watched":8,"lost":0,"old":[1798090742.5,1798090741,1798090742.06],"new":[1798090746.5,1798090745,1798090746.46]}
+notes []

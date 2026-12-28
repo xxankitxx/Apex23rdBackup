@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../../../../apex/static/style.css"><link rel="stylesheet" href="score-trail.css">
+<body style="background:#040c13;padding:14px"><style>.card{background:#0a1721;border:1px solid #1c3547;border-radius:12px;padding:14px 18px;margin:0 0 14px}.cap{color:#82a0b0;font:14px var(--txt);margin:0 0 6px}</style><div id="all"></div><pre id="out" style="color:#b9cdd8;font:14px monospace"></pre>
+<script src="series.js"></script><script src="score-trail.js"></script><script>
+const T={'25500':1798084737.6,'25450':1798086613.5,'25400':1798090614.8,'25350':1798092959.5},out=[],S=Object.entries(SERIES);
+function run(name,rows,upto,o={}){const c=document.createElement('div');c.className='card';c.innerHTML='<p class="cap"></p><div></div>';all.append(c);c.firstChild.textContent=o.cap||name;
+ let clk=0;const k=ApexScoreTrail.create({store:null,clock:()=>clk}),m=ApexScoreTrail.mount(c.lastChild,{hidden:()=>false,calm:()=>!!o.calm,watch:f=>{const q=c.lastChild.querySelector("canvas");f(q.clientWidth,q.clientHeight);}}),tin=T[name.split(' ')[1].slice(0,5)],cost=[],lay=[];
+ for(const [s,v,n] of rows){if(s>upto)break;if(o.from&&s<o.from)continue;if(o.gap&&s>o.gap[0]&&s<o.gap[1])continue;clk=s;if(v==null)continue;const a=performance.now();k.push({key:name,tin,at:tin+Math.max(0,s),total:v,n,of:9});m.draw(k.view());const b=performance.now();c.offsetHeight;m&&cost.push(b-a);lay.push(performance.now()-a);}
+ if(o.half!==0){const h=[];for(let i=0;i<300;i++){const l=k.view(),a=performance.now();k.push({key:name,tin,at:l.at+.001*(i%2),total:Math.max(-100,Math.min(100,l.total+(i%3)-1)),n:7,of:9});m.draw(k.view());c.offsetHeight;h.push(performance.now()-a);}h.sort((x,y)=>x-y);out.push("   number only, with layout: median "+h[150].toFixed(2)+" p99 "+h[296].toFixed(2));}
+ if(o.old){clk+=o.old;m.draw(k.view());}
+ const q=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor(p*(a.length-1))].toFixed(2);
+ out.push(name.slice(11)+' · '+cost.length+' paints · script median '+q(cost,.5)+' p99 '+q(cost,.99)+' · with layout median '+q(lay,.5)+' p99 '+q(lay,.99)+' max '+q(lay,1)+' ms');}
+run(S[0][0],S[0][1],1e9);run(S[1][0],S[1][1],1e9);run(S[2][0],S[2][1],25,{half:0,cap:'25 seconds after the purchase'});
+run(S[3][0],S[3][1],1300,{half:0,cap:'page opened late, a gap in the readings, last total 14 s old',from:300,gap:[700,860],old:14});
+document.getElementById('out').textContent=out.join('\n');
+</script>

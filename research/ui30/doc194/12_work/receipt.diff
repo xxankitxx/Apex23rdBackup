@@ -1,0 +1,20 @@
+786a787,795
+> // 25 Dec (doc 194): the sold line in at most twelve words. The full record stays folded under it. Display only.
+> const SOLD_BOOK = { apex_edge: "Pullback", spot_orb45: "Opening range", noise_brk: "Breakout", ts_c20_9y: "Leader", c20_9y: "Leader", spot_pb45: "Filler" };
+> const SOLD_WHY = { TARGET: "target", LOCK: "profit lock", STOP: "stop", TIME: "time limit", BOOK: "level reached", TRAIL: "trailing stop", FWD_TRAIL: "trailing stop", FLOOR: "profit floor" };
+> function soldLine(t) {
+>   const a = acctOf(t), rs = a ? a.net : t.pnl_rs, hold = nil(t.hold_s) ? hm(t.time_out) - hm(t.time_in) : t.hold_s;
+>   const basis = !a ? "before charges" : a.adj ? "recovery adjustment" : a.unpriced ? "unpriced" : a.legs.includes("unknown") ? "basis unknown" : a.est ? "best-price estimate" : "full-size prices";
+>   return { rs, words: [SOLD_BOOK[t.src] || "Other book", `${Math.round(t.strike)} ${{ CE: "CALL", PE: "PUT" }[t.rr] || t.rr}`].join(" ") +
+>     ` · ${SOLD_WHY[code(t.reason)] || "exit rule"} · ${Math.max(0, Math.round(hold / 60))} min · ${basis}` };
+> }
+1334c1343,1345
+<       setBand("receipt", `<div class="pb-receipt"><span class="lbl">CLOSED</span><span class="chip ink">${prEsc(code(t.reason))}</span>
+---
+>       const so = soldLine(t);
+>       setBand("receipt", `<div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs ${tone(so.rs)}">${sinr(so.rs)}</b><span class="sold-line">${prEsc(so.words)}</span></div>
+>         <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">${prEsc(code(t.reason))}</span>
+1336c1347
+<         ${t.reason !== code(t.reason) ? `<span class="mist" title="${prEsc(t.reason)}">${prEsc(plainWhy(t.reason))}</span>` : ""}</div>`);
+---
+>         ${t.reason !== code(t.reason) ? `<span class="mist" title="${prEsc(t.reason)}">${prEsc(plainWhy(t.reason))}</span>` : ""}</div></details>`);

@@ -1,0 +1,23 @@
+Agent 05, document 195, decision point 4 and section 3. Written 25 Dec 12:45 BEFORE any result was looked at.
+
+A. Recount from the words of the document, own code (not 195N's):
+   account = the book named for each day; 46 days; screen = no gap mark, last print of the entry second within 1 % of the price paid,
+   at least 80 % of the seconds strictly between purchase and sale usable, longest hole 10 s, first usable quote within 5 s.
+   usable = packet in that very second, sizes above zero, bid <= ask <= 1.05 bid. A second counts at its end.
+   "sized" = units on offer at the best ask >= units bought. Window = first 60 s or until the sale.
+   counts: losers with a sized ask, of them cheaper than paid, median fall, median fall needed at the same sale, how many reached it,
+   how many had a bid 5 % up before the first cheaper sized ask; winners the same; then held >= 60 s and >= 10 sized asks.
+B. Live books only: apex_edge and spot_orb45, every session they traded, the same trade counted once. Same counts. One extra price basis,
+   fixed now: recorded ask at the purchase and recorded bid at the sale (what a buyer could have had). Days resampled whole.
+   Comparison group, fixed now: random_entry (coin-toss purchases) and all different trades of all books.
+   No rule that waits or bids lower is tested. Settled in docs/193.
+C. Agreement with docs/193 section 3: same question or not; one descriptive figure: the money in the winners that never came back cheaper.
+D. The page today: what is printed about price, before and after the purchase; the page's own arithmetic run on the eight trades of 23 and
+   24 December; difference from the account's net_rs in rupees at the last second before the sale and at the purchase.
+Settings tried: one screen, one window (60 s), as the document has them. 30 and 120 s only to see whether 60 matters.
+
+ADDED 25 Dec 13:25, after part A was counted (all ten numbers equal the document) and before any number of parts B and C was seen:
+E. Control that the document lacks: for each real purchase take the SAME contract and quantity at other seconds of the same half hour (every 5th second from 10 min
+   before to 1 min before the purchase, and 1 to 10 min after it), pay the best offer of that second, and look for a cheaper offer for the whole quantity in the next 60 s.
+   If any second gives the same share as our purchases, "155 of 172 became cheaper" says nothing about buying dear. Real purchases are priced at the recorded offer here.
+   This is a control for a count. It is not a waiting rule, and no money is given to it.

@@ -1,0 +1,21 @@
+7726 purchases on 40 days
+
+== 10 % within 30 minutes {np.str_('down'): 3416, np.str_('up'): 2993, np.str_('neither'): 958, np.str_('late'): 302, np.str_('hole'): 57}
+taught on 3744 of 22 days, judged on 3623 of 18 days; came: up 40.4, down 46.4, neither 13.2 of 100
+error: always the average 0.21613 | without levels 0.21899 | with levels 0.22040
+  average -> without levels    gain -0.00295 (-0.00600 to +0.00026), better on 6 of 18 days, day-to-day spread 0.00711 = 2.1 x unrelated cases, 201 cases a day; days for 8 in 10: inf as measured, 5811 at the upper end
+     a true gain of 0.00169 would need 141 days here; smallest gain these 18 days could have shown 8 times in 10: 0.00498
+  without -> with levels       gain -0.00134 (-0.00246 to -0.00023), better on 7 of 18 days, day-to-day spread 0.00252 = 0.9 x unrelated cases, 201 cases a day; days for 8 in 10: inf as measured, inf at the upper end
+     a true gain of 0.00169 would need 20 days here; smallest gain these 18 days could have shown 8 times in 10: 0.00177
+  the 15-point row: middle size 0.38, ninth tenth 0.96, largest 3.43, 1 or more 9 %
+  best quarter of the row: 906 cases, balance -6.2 of 100 | worst quarter: 906 cases, balance -2.4 of 100 | difference -3.8 (-12.1 to +4.2)
+
+== 5 % within 10 minutes {np.str_('down'): 3936, np.str_('up'): 3091, np.str_('neither'): 632, np.str_('late'): 53, np.str_('hole'): 14}
+taught on 3886 of 22 days, judged on 3773 of 18 days; came: up 39.9, down 51.5, neither 8.6 of 100
+error: always the average 0.22510 | without levels 0.22575 | with levels 0.22659
+  average -> without levels    gain -0.00068 (-0.00212 to +0.00076), better on 8 of 18 days, day-to-day spread 0.00324 = 1.2 x unrelated cases, 210 cases a day; days for 8 in 10: inf as measured, 146 at the upper end
+     a true gain of 0.00169 would need 31 days here; smallest gain these 18 days could have shown 8 times in 10: 0.00227
+  without -> with levels       gain -0.00087 (-0.00181 to +0.00006), better on 6 of 18 days, day-to-day spread 0.00207 = 1.1 x unrelated cases, 210 cases a day; days for 8 in 10: inf as measured, 10680 at the upper end
+     a true gain of 0.00169 would need 14 days here; smallest gain these 18 days could have shown 8 times in 10: 0.00145
+  the 15-point row: middle size 0.21, ninth tenth 0.60, largest 2.89, 1 or more 4 %
+  best quarter of the row: 944 cases, balance -13.7 of 100 | worst quarter: 944 cases, balance -13.8 of 100 | difference +0.1 (-9.7 to +10.3)

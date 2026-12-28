@@ -1,0 +1,1655 @@
+{
+ "pending_apex_edge_1536": {
+  "title": "ApexOptions",
+  "out": []
+ },
+ "pending_apex_edge_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#pos .pb-pending SPAN",
+    "text": "· triggered at 10:14:59 by Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Pullback book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Pending via Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Pullback book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "held_apex_edge_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-headline",
+    "text": "I hold 23550 CE from Pullback book.",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "Pullback book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Pullback book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by Pullback"
+ },
+ "held_apex_edge_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-headline",
+    "text": "I hold 23550 CE from Pullback book.",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "Pullback book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Pullback",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Pullback book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by Pullback"
+ },
+ "held_spot_orb45_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-headline",
+    "text": "I hold 23550 CE from Opening-range book.",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "Opening-range book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Opening range book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by Opening range"
+ },
+ "held_spot_orb45_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-headline",
+    "text": "I hold 23550 CE from Opening-range book.",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "Opening-range book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Opening range book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by Opening range"
+ },
+ "held_lvl_trail_re_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the lvl_trail_re book)",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by lvl_trail_re"
+ },
+ "held_lvl_trail_re_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the lvl_trail_re book)",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via lvl_trail_re",
+    "code": [
+     "lvl_trail_re"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by lvl_trail_re"
+ },
+ "pending_m2.0_s0.5_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#pos .pb-pending SPAN",
+    "text": "· triggered at 10:14:59 by m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Pending via m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (via m2.0_s0.5)",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "pending_m2.0_s0.5_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#pos .pb-pending SPAN",
+    "text": "· triggered at 10:14:59 by m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Pending via m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "m2.0_s0.5",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (via m2.0_s0.5)",
+    "code": [
+     "m2.0_s0.5"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "sold_spot_orb45_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Opening-range book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Flat, no signal qualifies yet",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Opening range book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "Opening-range book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "sold_spot_orb45_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Opening-range book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Flat, no signal qualifies yet",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the Opening range book)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "Opening-range book",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via spot_orb45",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "sold_t28_fill_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Flat, no signal qualifies yet",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the t28_fill book)",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "sold_t28_fill_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair (live)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Yesterday's account",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + profit floor",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair + Leader + Breakout",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, Opening range on +20 % target",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".summitGrid .summitAccount B",
+    "text": "Pair, no late Opening range",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Opening-range book (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".cond .sn-mid .sn-rec",
+    "text": "Counted on the Leader book, which this account does not follow: entries within 40 points beside it. Two years ",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Flat, no signal qualifies yet",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the t28_fill book)",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "Conductor (pool account)",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_fill",
+    "code": [
+     "t28_fill"
+    ],
+    "cut": false
+   }
+  ]
+ }
+}

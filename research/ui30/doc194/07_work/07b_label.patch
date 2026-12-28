@@ -1,0 +1,20 @@
+--- a/apex/static/panels.js
++++ b/apex/static/panels.js
+@@ -876,7 +876,7 @@
+   // 25 Dec: the row of lights on the page itself. Sign, word and colour, always the same places: the chart rule for calls and
+   // for puts, Nifty's lean for the next two minutes, and the four steps of the owner's AVWAP rule (ApexInsights.view()).
+   const STEP = { pass: ["✓", "yes", "up"], fail: ["✗", "no", "down"], wait: ["○", "waiting", "none"], blind: ["?", "not seen", "none"] };
+-  const STEP4 = ["15m call below", "Futures", "5m bounce", "1m hold"];
++  const STEP4 = (side) => ["15m " + (side === "CE" ? "put " : side === "PE" ? "call " : "") + "below", "Futures", "5m bounce", "1m hold"];
+   function lightRow() {
+     const v = P.swShown, x = (() => { try { return window.ApexInsights?.view?.() || null; } catch { return null; } })();
+     const late = !!v && Number.isFinite(v.made) && Date.now() / 1000 - v.made > 200;
+@@ -886,7 +886,7 @@
+     const way = ok ? Math.sign(L.value) * (x.side === "PE" ? -1 : 1) : null, dim = !ok || L.state !== "live";
+     const next = cell("Nifty, next 2 min", way == null ? "○" : way > 0 ? "▲" : way < 0 ? "▼" : "–", way == null ? "waiting" : way > 0 ? "up" : way < 0 ? "down" : "no lean",
+       dim || !way ? "none" : way > 0 ? "up" : "down", ok && L.state === "old" ? `OLD ${Math.round((L.ageMs || 0) / 1000)} s` : "");
+-    const steps = (x?.avwap?.length ? x.avwap : STEP4.map((label) => ({ label, state: "wait" }))).slice(0, 4), cold = x && x.state !== "live" && x.state !== "waiting";
++    const steps = (x?.avwap?.length ? x.avwap : STEP4(x?.side).map((label) => ({ label, state: "wait" }))).slice(0, 4), cold = x && x.state !== "live" && x.state !== "waiting";
+     const four = steps.map((q) => { const g = STEP[q.state] || STEP.blind; return cell(q.label, g[0], g[1], cold ? "none" : g[2]); }).join("");
+     return `<div class="lt-row">${v ? chart("Chart for calls", v.calls, v.put, v.call) + chart("Chart for puts", v.puts, v.call, v.put) : chart("Chart for calls") + chart("Chart for puts")}${next}</div>` +
+       `<div class="lt-row lt-four"><span class="lt-cap">Average price rule${x?.side ? ` · ${x.strike || ""} ${x.side === "CE" ? "CALL" : "PUT"}` : ""}${cold ? " · old" : ""}</span>${four}</div>`;

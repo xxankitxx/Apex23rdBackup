@@ -1,0 +1,6 @@
+............                                                             [100%]
+============================= slowest 3 durations =============================
+111.60s call     tests/test_wp3.py::test_observers_change_no_decision
+48.07s call     tests/test_wp3.py::test_e_value_sanity
+22.45s call     tests/test_wp3.py::test_non_trading_day_skipped_and_no_saturday_promotion
+12 passed in 233.50s (0:03:53)

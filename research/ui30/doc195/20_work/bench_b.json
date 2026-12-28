@@ -1,0 +1,512 @@
+{
+ "Both": {
+  "4": {
+   "yes": {
+    "trades": 613,
+    "days": 332,
+    "won": 134,
+    "lost": 479,
+    "avg": -5.14
+   },
+   "no": {
+    "trades": 904,
+    "days": 384,
+    "won": 470,
+    "lost": 434,
+    "avg": 2.97
+   },
+   "hold_minus_sell": {
+    "n": 613,
+    "mean": -0.08,
+    "r95": [
+     -0.83,
+     0.71
+    ],
+    "r6": [
+     -1.11,
+     1.01
+    ],
+    "se": 0.4,
+    "halves": [
+     -0.2,
+     0.03
+    ],
+    "could_see": 1.4,
+    "better": 164
+   },
+   "against_equal_trades": {
+    "n": 585,
+    "mean": -0.7,
+    "r95": [
+     -1.5,
+     0.14
+    ],
+    "r6": [
+     -1.79,
+     0.48
+    ],
+    "se": 0.42,
+    "halves": [
+     -0.84,
+     -0.57
+    ],
+    "could_see": 1.5,
+    "better": 171
+   },
+   "gain_when_known": -4.7,
+   "second_when_known": 288
+  },
+  "5": {
+   "yes": {
+    "trades": 949,
+    "days": 426,
+    "won": 294,
+    "lost": 655,
+    "avg": -2.69
+   },
+   "no": {
+    "trades": 568,
+    "days": 329,
+    "won": 310,
+    "lost": 258,
+    "avg": 3.67
+   },
+   "hold_minus_sell": {
+    "n": 949,
+    "mean": -0.23,
+    "r95": [
+     -0.97,
+     0.51
+    ],
+    "r6": [
+     -1.24,
+     0.76
+    ],
+    "se": 0.38,
+    "halves": [
+     -0.73,
+     0.25
+    ],
+    "could_see": 1.3,
+    "better": 312
+   },
+   "against_equal_trades": {
+    "n": 936,
+    "mean": -0.39,
+    "r95": [
+     -1.14,
+     0.35
+    ],
+    "r6": [
+     -1.4,
+     0.61
+    ],
+    "se": 0.39,
+    "halves": [
+     -1.02,
+     0.21
+    ],
+    "could_see": 1.4,
+    "better": 320
+   },
+   "gain_when_known": -1.7,
+   "second_when_known": 57
+  },
+  "6": {
+   "yes": {
+    "trades": 1027,
+    "days": 422,
+    "won": 526,
+    "lost": 501,
+    "avg": 2.66
+   },
+   "no": {
+    "trades": 430,
+    "days": 279,
+    "won": 52,
+    "lost": 378,
+    "avg": -7.43
+   },
+   "hold_minus_sell": {
+    "n": 1027,
+    "mean": -0.13,
+    "r95": [
+     -0.92,
+     0.65
+    ],
+    "r6": [
+     -1.18,
+     0.9
+    ],
+    "se": 0.4,
+    "halves": [
+     -0.8,
+     0.59
+    ],
+    "could_see": 1.4,
+    "better": 486
+   },
+   "against_equal_trades": {
+    "n": 971,
+    "mean": 0.58,
+    "r95": [
+     -0.24,
+     1.4
+    ],
+    "r6": [
+     -0.49,
+     1.66
+    ],
+    "se": 0.42,
+    "halves": [
+     -0.11,
+     1.32
+    ],
+    "could_see": 1.5,
+    "better": 457
+   },
+   "gain_when_known": 2.1,
+   "second_when_known": 35
+  }
+ },
+ "Pullback": {
+  "4": {
+   "yes": {
+    "trades": 358,
+    "days": 216,
+    "won": 79,
+    "lost": 279,
+    "avg": -5.12
+   },
+   "no": {
+    "trades": 589,
+    "days": 303,
+    "won": 280,
+    "lost": 309,
+    "avg": 1.96
+   },
+   "hold_minus_sell": {
+    "n": 358,
+    "mean": -0.3,
+    "r95": [
+     -1.2,
+     0.62
+    ],
+    "r6": [
+     -1.49,
+     0.95
+    ],
+    "se": 0.46,
+    "halves": [
+     -0.53,
+     -0.07
+    ],
+    "could_see": 1.6,
+    "better": 106
+   },
+   "against_equal_trades": {
+    "n": 357,
+    "mean": -0.2,
+    "r95": [
+     -1.12,
+     0.75
+    ],
+    "r6": [
+     -1.41,
+     1.09
+    ],
+    "se": 0.47,
+    "halves": [
+     -0.48,
+     0.09
+    ],
+    "could_see": 1.6,
+    "better": 114
+   },
+   "gain_when_known": -4.4,
+   "second_when_known": 269
+  },
+  "5": {
+   "yes": {
+    "trades": 587,
+    "days": 312,
+    "won": 186,
+    "lost": 401,
+    "avg": -2.44
+   },
+   "no": {
+    "trades": 360,
+    "days": 232,
+    "won": 173,
+    "lost": 187,
+    "avg": 2.09
+   },
+   "hold_minus_sell": {
+    "n": 587,
+    "mean": -0.05,
+    "r95": [
+     -0.97,
+     0.86
+    ],
+    "r6": [
+     -1.31,
+     1.18
+    ],
+    "se": 0.47,
+    "halves": [
+     -0.59,
+     0.51
+    ],
+    "could_see": 1.6,
+    "better": 203
+   },
+   "against_equal_trades": {
+    "n": 585,
+    "mean": 0.18,
+    "r95": [
+     -0.75,
+     1.1
+    ],
+    "r6": [
+     -1.09,
+     1.41
+    ],
+    "se": 0.48,
+    "halves": [
+     -0.48,
+     0.86
+    ],
+    "could_see": 1.7,
+    "better": 211
+   },
+   "gain_when_known": -1.6,
+   "second_when_known": 51
+  },
+  "6": {
+   "yes": {
+    "trades": 678,
+    "days": 329,
+    "won": 339,
+    "lost": 339,
+    "avg": 2.35
+   },
+   "no": {
+    "trades": 271,
+    "days": 197,
+    "won": 21,
+    "lost": 250,
+    "avg": -8.33
+   },
+   "hold_minus_sell": {
+    "n": 678,
+    "mean": -0.33,
+    "r95": [
+     -1.3,
+     0.64
+    ],
+    "r6": [
+     -1.63,
+     0.96
+    ],
+    "se": 0.49,
+    "halves": [
+     -1.24,
+     0.77
+    ],
+    "could_see": 1.7,
+    "better": 313
+   },
+   "against_equal_trades": {
+    "n": 648,
+    "mean": 0.21,
+    "r95": [
+     -0.79,
+     1.23
+    ],
+    "r6": [
+     -1.13,
+     1.59
+    ],
+    "se": 0.51,
+    "halves": [
+     -0.66,
+     1.25
+    ],
+    "could_see": 1.8,
+    "better": 294
+   },
+   "gain_when_known": 2.1,
+   "second_when_known": 38
+  }
+ },
+ "Opening range": {
+  "4": {
+   "yes": {
+    "trades": 255,
+    "days": 228,
+    "won": 55,
+    "lost": 200,
+    "avg": -5.16
+   },
+   "no": {
+    "trades": 315,
+    "days": 268,
+    "won": 190,
+    "lost": 125,
+    "avg": 4.85
+   },
+   "hold_minus_sell": {
+    "n": 255,
+    "mean": 0.23,
+    "r95": [
+     -1.1,
+     1.64
+    ],
+    "r6": [
+     -1.51,
+     2.14
+    ],
+    "se": 0.7,
+    "halves": [
+     0.31,
+     0.17
+    ],
+    "could_see": 2.4,
+    "better": 58
+   },
+   "against_equal_trades": {
+    "n": 228,
+    "mean": -1.49,
+    "r95": [
+     -2.99,
+     0.08
+    ],
+    "r6": [
+     -3.43,
+     0.61
+    ],
+    "se": 0.78,
+    "halves": [
+     -1.44,
+     -1.53
+    ],
+    "could_see": 2.7,
+    "better": 57
+   },
+   "gain_when_known": -4.9,
+   "second_when_known": 326
+  },
+  "5": {
+   "yes": {
+    "trades": 362,
+    "days": 328,
+    "won": 108,
+    "lost": 254,
+    "avg": -3.09
+   },
+   "no": {
+    "trades": 208,
+    "days": 192,
+    "won": 137,
+    "lost": 71,
+    "avg": 6.4
+   },
+   "hold_minus_sell": {
+    "n": 362,
+    "mean": -0.51,
+    "r95": [
+     -1.78,
+     0.78
+    ],
+    "r6": [
+     -2.18,
+     1.25
+    ],
+    "se": 0.65,
+    "halves": [
+     -0.98,
+     -0.14
+    ],
+    "could_see": 2.3,
+    "better": 109
+   },
+   "against_equal_trades": {
+    "n": 351,
+    "mean": -1.34,
+    "r95": [
+     -2.63,
+     -0.02
+    ],
+    "r6": [
+     -3.05,
+     0.44
+    ],
+    "se": 0.67,
+    "halves": [
+     -2.03,
+     -0.76
+    ],
+    "could_see": 2.3,
+    "better": 109
+   },
+   "gain_when_known": -1.8,
+   "second_when_known": 69
+  },
+  "6": {
+   "yes": {
+    "trades": 349,
+    "days": 308,
+    "won": 187,
+    "lost": 162,
+    "avg": 3.25
+   },
+   "no": {
+    "trades": 159,
+    "days": 148,
+    "won": 31,
+    "lost": 128,
+    "avg": -5.88
+   },
+   "hold_minus_sell": {
+    "n": 349,
+    "mean": 0.25,
+    "r95": [
+     -1.17,
+     1.71
+    ],
+    "r6": [
+     -1.66,
+     2.18
+    ],
+    "se": 0.73,
+    "halves": [
+     0.22,
+     0.29
+    ],
+    "could_see": 2.5,
+    "better": 173
+   },
+   "against_equal_trades": {
+    "n": 323,
+    "mean": 1.33,
+    "r95": [
+     -0.19,
+     2.9
+    ],
+    "r6": [
+     -0.67,
+     3.41
+    ],
+    "se": 0.79,
+    "halves": [
+     1.21,
+     1.42
+    ],
+    "could_see": 2.7,
+    "better": 163
+   },
+   "gain_when_known": 2.1,
+   "second_when_known": 32
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{"evidence":["Market evidence","Price levels, stocks and orders lean this way","Price levels, stocks and orders lean the other way","These readings balance out right now","Too little market data to judge yet"],
+"forecast":["Option forecast","This option likelier to rise than fall soon","This option likelier to fall than rise soon","A rise and a fall look equally likely","No forecast for this exact option yet"],
+"conditions":["Market push","Nifty, banks and big stocks moving with you","Nifty, banks and big stocks moving against you","The market is split or barely moving","Waiting for the first market reading today"],
+"sidenow":["Day direction","The day so far favours your side","The day so far favours the other side","The day so far favours neither side","Waiting for the first direction reading today"],
+"books":["Other books","More other books hold your side now","More other books hold the opposite side now","Other books are evenly split right now","No other book has picked a side"],
+"sidewatch":["Option chart","Option charts held the right side of yesterday's line","Option charts held the wrong side of yesterday's line","The two option charts do not agree","Waiting for the first full chart candle"],
+"premium":["Option holding up","Your option costs more than at this level before","The opposite option costs more than at this level","Both options cost more than at this level","Neither option is unusually dear right now"],
+"desks":["Past patterns","Past trades like this lost less often","Past trades like this lost more often","Past trades like this show no difference","Waiting for the first past pattern check"],
+"lab":["Next 2 minutes","Nifty leans your way for two minutes","Nifty leans against you for two minutes","Nifty up or down looks equally likely","The two minute forecaster is not running"],
+"winchance":["Past win rate","More than half of similar past trades won","Fewer than half of similar past trades won","Exactly half of similar past trades won","No past count for this trade yet"],
+"reach":["Target or stop","Target likelier to come first than stop","Stop likelier to come first than target","Target and stop look equally likely first","No target estimate was made at entry"]}

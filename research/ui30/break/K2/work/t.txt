@@ -1,0 +1,6 @@
+== n_clock_fwd5 start 10:14:00 net [[15,"clock 5"]] errors 0 socket tries [[-60,"ticks","up"],[-60,"state","up"]]
+    -60 fresh     Live
+    -60 stale     HIDDEN:
+    -60 feed      Live
+     15 fresh     PAUSED
+   69.5 fresh     OLD

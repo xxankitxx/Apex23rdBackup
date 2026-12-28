@@ -1,0 +1,20 @@
+7841cbfc317aa1e2c036bcb9 *fix/a/insight-levels.js
+555702d6fdf5ca5a49ea62b3 *fix/b/insight-levels.js
+b0b7b8dd41508c734174239c *fix/with10/insight-levels.js
+fut 23 {"LEVEL_HISTORY_REPAIR":false}   compared 28625 different 0  cpu 27
+fut 23 {"LEVEL_HISTORY_REPAIR":true}   compared 28625 different 0  cpu 43
+fut 24 {"LEVEL_HISTORY_REPAIR":false}   compared 28556 different 0  cpu 28
+fut 24 {"LEVEL_HISTORY_REPAIR":true}   compared 28556 different 0  cpu 57
+lean 23 {"LEVEL_HISTORY_REPAIR":true} 13:30:00 15:00:00 compared 6867 different 0  cpu 55
+lean 24 {"LEVEL_HISTORY_REPAIR":false} 11:00:00 12:20:00 compared 5969 different 0  cpu 53
+full 23 {"LEVEL_HISTORY_REPAIR":true} 14:00:00 14:15:00 compared 1090 different 0 rows with cards 1090 cpu 17
+full 24 {"LEVEL_HISTORY_REPAIR":false} 09:40:00 09:55:00 compared 1146 different 0 rows with cards 1146 cpu 16
+full 24 {"LEVEL_HISTORY_REPAIR":true} 10:00:00 10:15:00 compared 1115 different 0 rows with cards 1115 cpu 17
+24 {"LEVEL_HISTORY_REPAIR":true} fix/a/insight-levels.js | session 6.21 h, futures price usable 92.3% | cpu 53
+  tested support 75.7% tested resistance 80.6% either 90.7% both 65.6%
+  30 s change: support 56.9% resistance 62.3% either 83.9% two-sided 35.4% | today's pair rule 13.3%
+  5 min change: support 35.1% resistance 39.2% either 60.5% two-sided 13.8% | today's pair rule 0.2%
+24 09:15:00 12:00:00 fix/b/insight-levels.js {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seed 4 calculated 11942 | levels differ 0.0% | nearest level differs 0.0% | tested level differs 0.0% of 11793 | futures points differ by 0.5 or more 0.0% | 90/99/100% of the difference 0.00 0.00 0.00 | lists really mixed 5265 of 5265 | cpu 31
+F1 (11_zones_added.patch): 13 of 13 test files pass, 129 named checks
+F2 (11_zones_added.patch 11_zones_switch.patch 11_record.patch): 17 of 17 test files pass, 179 named checks
+== end

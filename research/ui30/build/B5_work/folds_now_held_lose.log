@@ -1,0 +1,683 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\folds_now_held_lose.png
+during the watch {
+ "secs": 60,
+ "frames": 136,
+ "laid_out_frames": 136,
+ "longest_frame_ms": 2072,
+ "writes": {
+  "hidden": 0,
+  "pstate": 20
+ },
+ "publications": 108,
+ "without_packet": 98,
+ "over_2_2s": 4,
+ "over_4_5s": 0,
+ "oldest_s": 3,
+ "counts": {
+  "sessionRoom": {
+   "BODY one line -> picture": 1,
+   "MOVED": 4,
+   "LABEL OLD -> LIVE": 2,
+   "LABEL LIVE -> OLD": 2
+  },
+  "sessionZones": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 2,
+   "LABEL LIVE -> OLD": 2
+  },
+  "sessionBreadth": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 2,
+   "LABEL LIVE -> OLD": 2
+  },
+  "sessionQueue": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 2,
+   "LABEL LIVE -> OLD": 2
+  },
+  "sessionRisk": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 2,
+   "LABEL LIVE -> OLD": 2
+  }
+ },
+ "log": [
+  [
+   2.97,
+   "sessionRoom",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:04 IST\n\nEarlier or unmatched observer reading. Prices, grades an"
+  ],
+  [
+   2.97,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 232"
+  ],
+  [
+   2.97,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   2.97,
+   "sessionZones",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:04 IST\n\nFive-second samples · green support · red resistance · b"
+  ],
+  [
+   2.97,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   2.98,
+   "sessionBreadth",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:04 IST\n\n46 fresh independent candles. These averages weight one-"
+  ],
+  [
+   3,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   3.04,
+   "sessionQueue",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:04 IST\n\nFull-quantity exit · 25350 CE · 845 units held · Visible"
+  ],
+  [
+   3.05,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   3.05,
+   "sessionRisk",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:04 IST\n\nMatched call and put observations in ±500 points. Change"
+  ],
+  [
+   3.05,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   7.65,
+   "sessionRoom",
+   "MOVED",
+   "232 -> 41"
+  ],
+  [
+   7.65,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   7.65,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   7.66,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   7.68,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   7.68,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   16.15,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 212"
+  ],
+  [
+   16.15,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   16.15,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   16.17,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   16.23,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   16.23,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   18.94,
+   "sessionRoom",
+   "MOVED",
+   "212 -> 41"
+  ],
+  [
+   18.94,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   18.94,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   18.95,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   18.97,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   18.97,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ]
+ ],
+ "clears": [],
+ "missing": [
+  [
+   0.09,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   0.48,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   1.98,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   2.16,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   7.58,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   7.93,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   8.93,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   9.27,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   10.36,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   10.61,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   11.06,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   12.04,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   12.41,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   13.15,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   14.36,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   14.61,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   15.15,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   18.88,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   19.32,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   19.7,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   20.56,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   21.04,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   21.34,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   21.64,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   22.17,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   22.47,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   22.98,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   24.11,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   24.61,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   25.58,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   25.93,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   26.21,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   26.54,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   26.76,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   27.25,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   27.54,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   28.15,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   28.74,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   29.77,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   30.28,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   31.6,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   31.9,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   32.39,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   32.75,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   32.92,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   33.5,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   33.91,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   34.24,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   35.6,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   36.66,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   36.96,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   37.36,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   37.71,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   37.83,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   39.07,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   39.39,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   39.66,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   40.2,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   40.46,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   41,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+lean 23 {"LEVEL_HISTORY_REPAIR":true} 09:15:00 11:15:00 compared 8814 different 0  cpu 78
+lean 23 {"LEVEL_HISTORY_REPAIR":true} 11:15:00 13:30:00 compared 9592 different 0  cpu 99
+lean 23 {"LEVEL_HISTORY_REPAIR":true} 13:30:00 15:45:00 compared 10219 different 0  cpu 93
+lean 23 {"LEVEL_HISTORY_REPAIR":false} 09:15:00 11:15:00 compared 8814 different 0  cpu 93
+lean 23 {"LEVEL_HISTORY_REPAIR":false} 11:15:00 13:30:00 compared 9592 different 0  cpu 98

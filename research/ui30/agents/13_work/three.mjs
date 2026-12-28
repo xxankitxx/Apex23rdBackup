@@ -1,0 +1,11 @@
+import {chrome,sleep} from './cdp.mjs'; import fs from 'fs';
+const W='D:/ApexOptions/research/ui30/agents/13_work';
+const c=await chrome(9813,W+'/prof3'); await c.size(1366,768);
+const J=(m,x='')=>fetch(`http://127.0.0.1:8813/mode/${m}?x=${x}`);
+const go=async()=>{await c.send('Page.navigate',{url:'http://127.0.0.1:8813/'});await sleep(1500);for(let i=0;i<100;i++){if(await c.ev("typeof S!=='undefined'&&!!S&&document.getElementById('fut').textContent!=='—'"))break;await sleep(400);}await sleep(4000);};
+const T=async k=>console.log(k,await c.ev("JSON.stringify([posband.dataset.state,document.getElementById('stale').textContent,document.querySelector('.money').innerText,document.getElementById('pos').innerText.replace(/\\s*\\n\\s*/g,' | ').slice(0,1250)])"));
+await J('held');await go();await J('held','mark');await sleep(3000);await c.shot(W+'/shots/B_mark_after_live.png');await T('mark_after_live');
+await go();await c.shot(W+'/shots/B_mark_on_load.png');await T('mark_on_load');
+await J('held');await sleep(4000);await T('back_live');
+await J('held','login');await sleep(2500);await c.shot(W+'/shots/B_login_after_live.png');await T('login_after_live');
+await c.close();

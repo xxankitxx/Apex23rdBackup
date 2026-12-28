@@ -1,0 +1,39 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -123,9 +123,9 @@
+   // This is also levels.interrupt(), the model's call for a reconnect, gap,
+   // blackout, feed not LIVE, paused inputs or an unresolved held position.
+   function pause() { for(const d of [...desks.values(),...cross.values()]) d.hold=true; }
++  const hardOf=s=>[s.now.slice(0,10),s.w0,s.mode].join('/'), softOf=s=>[s.reconnects,s.blackout?.gaps_today].join('/');
+   function observe(s, now, px, id='FUT', ctx=null) {
+-    const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
+-    const soft=[s.reconnects,s.blackout?.gaps_today].join('/');
++    const hard=hardOf(s), soft=softOf(s);
+     let d=desks.get(id);
+     // With the repair on, only the clock of the publications can say that time went back (a replay begun again). A trade
+     // stamped before the last one this chart took is out of order, however late, and also as the first one after a
+@@ -451,11 +451,14 @@
+       if(!(quote-chart.quote<=5 && s.published_s-quote<=5))chart.hold=true;
+       chart.quote=quote;
+     }else if(chart)chart.quote=Math.min(chart.quote,s.fut_trade_stamp_s);   // blind since that trade was made
+-    if(priced) {
++    // Quotes go on and there is no newer trade than the one this chart took: its reading stands until the next one.
++    const still=known && !priced && valid(s.fut_trade_stamp_s) && !chart.hold &&
++      chart.hard===hardOf(s) && chart.soft===softOf(s);
++    if(priced||still) {
+       const lag=s.fut_trade_stamp_s==null ? 0 : Math.max(repair()?0:-Infinity,Math.floor(s.published_s)-Math.floor(s.fut_trade_stamp_s));
+       const current=!!source && valid(source.made) && source.made<=s.published_s && s.published_s-source.made<=3.5 &&
+         source.generation===s.reconnects;
+-      d=observe(s,now-lag,s.fut_ltp,'FUT',{heard:!!chart,lines:more?.matrix?.rows?.[0]?.slice(1),pivots:more?.futurePivots,
++      d=still?chart:observe(s,now-lag,s.fut_ltp,'FUT',{heard:!!chart,lines:more?.matrix?.rows?.[0]?.slice(1),pivots:more?.futurePivots,
+         depth:current?source.context?.depth?.['NIFTY|FUT']:null});
+       d.quote=quote;d.stamp=Math.max(d.stamp ?? -Infinity,s.fut_trade_stamp_s ?? -Infinity);d.month=month||d.month;
+       active.add('FUT');
+@@ -513,6 +516,7 @@
+         badges.push({text:'Support − resistance '+(delta>0?'+':'')+delta+(changes.length?' · '+changes.slice(0,2).join(' · '):''),
+           tone:delta*direction>0?'plus':delta*direction<0?'minus':'quiet'});
+       }
++      if(still)badges.push({text:'No futures trade for '+lag+' s · quotes still arriving',tone:'quiet'});
+       if(d.gapAt!==null&&d.t-d.gapAt<=300)
+         badges.push({text:'Watch restarted '+stamp(d.gapAt)+' after a gap · levels kept, retests restart',tone:'need'});
+       const visiting=d.ladder.find(v=>v.visit!==null);

@@ -1,0 +1,26 @@
+     +  where 2 = len([{'t': 1798088260.0, 'key': 'NIFTY|OPT|2026-12-29|25350|PE', 'dir': 'UP', 'level': 110.0, ...}, {'t': 1798088260.0, 'key': 'NIFTY|OPT|2026-12-29|25350|PE', 'dir': 'UP', 'level': 110.0, ...}])
+      
+      Right contains one more item: (100.0, 'DOWN', 1798087500)
+      Use -v to get more diff)
+=========================== short test summary info ===========================
+FAILED test_strike_levels_195.py::test_a_range_still_forming_only_grows - Key...
+FAILED test_strike_levels_195.py::test_the_finished_range_breaks_once - KeyEr...
+FAILED test_strike_levels_195.py::test_the_range_is_made_when_printed_and_known_at_0930
+FAILED test_strike_levels_195.py::test_one_price_is_one_event_with_all_its_names
+FAILED test_strike_levels_195.py::test_a_price_breaks_again_only_after_the_premium_turned_there_again
+FAILED test_strike_levels_195.py::test_no_id_is_used_twice_and_every_old_field_is_there
+FAILED test_strike_levels_195.py::test_a_swing_is_known_two_bars_after_it_was_made
+FAILED test_strike_levels_195.py::test_first_role_and_present_role - Attribut...
+FAILED test_strike_levels_195.py::test_the_first_role_is_the_oldest_names - K...
+FAILED test_strike_levels_195.py::test_a_slow_break_of_the_day_low_counts - A...
+FAILED test_strike_levels_195.py::test_what_happened_after_a_break - Attribut...
+FAILED test_strike_levels_195.py::test_silence_is_not_an_answer - AttributeEr...
+FAILED test_strike_levels_195.py::test_the_view_and_the_day_file_keep_their_form
+FAILED test_strike_levels_195.py::test_the_engine_writes_once_a_step_and_says_what_became_of_a_break
+FAILED test_strike_levels_195.py::test_the_state_goes_through_a_restart - Att...
+FAILED test_strike_levels_195.py::test_the_engine_keeps_the_levels_over_a_restart
+16 failed in 42.87s
+
+real	0m52.524s
+user	0m0.420s
+sys	0m1.248s

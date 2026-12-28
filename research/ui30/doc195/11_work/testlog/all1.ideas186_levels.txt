@@ -1,0 +1,10 @@
+ok control · the aligned 10:21 packet read in its own minute confirms
+ok D4 · a packet one minute behind is kept for the first four seconds of the new minute
+ok D4 · after second 4, two minutes behind, or ahead of the page clock it is still refused
+ok D4 · the grace does not admit a forged future bounce
+ok D5 · a 15-minute candle off the chart grid is refused
+ok D5 · a 15-minute candle with too few looks is refused
+ok D5 · a bounce that lost its line (held false) is refused even with follow true
+ok D5 · marks moved to the wrong side of the line refuse intact chart fields
+ok F2 · after an ATM move the queue reason says so, and every number is unchanged
+PASS ideas186_levels · 9 passed · 0 failed

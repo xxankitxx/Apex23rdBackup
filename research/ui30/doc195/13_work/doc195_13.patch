@@ -1,0 +1,277 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -181,6 +181,7 @@
+   }
+   let flatPanel={};
+   const record=recorder(win,()=>panelWhy);
++  if(win.ApexLevels)win.ApexLevels.heard=record.heard;
+   // The snapshot's bytes. encoder() copies what it has already written instead of printing it
+   // again. The plain way checks it on the first snapshot and every ten minutes; one difference,
+   // or any error, and this process stays with the plain way.
+@@ -532,6 +533,12 @@
+ //  every row    `call`   [version, total, readings that answered, readings asked, value of each reading by CALL order]
+ //  a paused row `pause`  the cause on the screen
+ //  on a change  `input`  all causes, the feed delay, the age of every source, what last broke the stream and why
++//  on a loss    `resets`  one short entry each time a price chart lost its history or began again (insight-levels.js):
++//               chart, why, by how many seconds, erased | restarted | started, seconds it had been watched, tested
++//               levels lost or kept, visits left undecided, levels found broken unseen, and the old and the new
++//               [publication, last trade, last quote]. The first 20 a minute of the futures and the held premium, 4 of the rest
++//  each minute  `resetSums` ALL of them by reason, with the publications that had no usable futures price by cause,
++//               in the first row after the minute. all = listed + left out. Nothing happened = nothing written
+ //  per trade    `vectors` one write-once record per stage, each in the row where it became known:
+ //    before   the last reading published AND delivered at or before the signal
+ //    signal   the first reading published at or after the signal and before the fill
+@@ -548,7 +555,44 @@
+   const near=(x,d=3)=>ok(x)?Number(x.toFixed(d)):null;
+   const idOf=p=>JSON.stringify([p.key,p.t_in,p.src,p.trigger_t]);
+   let frames=[],held=null,waiting=[],queue=[],done=new Set(),lastAt=null,stream='',counts='',broke=null,shown='',shownAt=0;
+-  function reset(){frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
++  // docs/195 step 1. Entries a minute: futures and held premium, the same when a tested level was lost, other premiums.
++  const LIST=20,MOST=30,OTHERS=4,WAIT=200,MINUTES=60;
++  const WORDS={started:'recorder started',session:'new session',day:'new session',expiry:'expiry changed',mode:'mode changed',
++    clock:'clock went back',stream:'reconnect',gap:'no publication'};
++  let news=[],resets=[],sums=[],minute=null,few=0,sentResets=0,sentSums=0;   // few: other premiums listed this minute
++  // Called by insight-levels.js in the middle of a calculation: it only notes, charts() below reads it afterwards.
++  const heard=x=>{if(news.length<1000)news.push(x);};
++  function charts(s){
++    const m=s.now.slice(11,16),mine=s.pos?s.pos.strike+'|'+s.pos.rr:null,one=(o,k)=>{o[k]=(o[k]||0)+1;};
++    if(minute?.minute!==m){
++      if(minute&&(minute.all||minute.keptLate||minute.noFuture)){sums.push(minute);while(sums.length>MINUTES)sums.shift();}
++      minute={minute:m,publications:0,all:0,listed:0,lost:0};few=0;
++    }
++    minute.publications++;
++    let unread=false,late=false;
++    for(const x of news.splice(0)){
++      // Flat, both sides are read from one publication: these two are told twice and counted once.
++      if(x.kind==='unread'){if(!unread)one(minute.noFuture??={},x.why);unread=true;continue;}
++      if(x.kind==='kept'){if(x.chart==='FUT'&&!late){minute.keptLate=(minute.keptLate||0)+1;late=true;}continue;}
++      const main=x.chart==='FUT'||x.chart===mine,wide=x.chart.startsWith('cross:'),start=x.kind==='started';
++      if(start&&!main)continue;
++      const why=start&&x.chart!=='FUT'?'first seen':WORDS[x.why]??x.why,lost=x.kind==='erased'?x.tested:0;
++      if(!start){
++        minute.all++;if(main)minute.lost+=lost;
++        one(minute[x.chart==='FUT'?'FUT':main?'held':wide?'market':'options']??={},why);
++      }
++      if(wide||!start&&(main?minute.listed-few>=(lost?MOST:LIST):few>=OTHERS))continue;
++      if(!start){minute.listed++;if(!main)few++;}
++      const e={chart:x.chart,why,kind:x.kind},by=x.by??(x.why==='no trade'?x.silent:null);
++      if(ok(by))e.by=near(by,1);
++      if((x.why==='paused'||x.why==='gap'||x.why==='stream')&&broke?.cause)e.cause=broke.cause;
++      if(!start)Object.assign(e,{watched:x.watched,lost},lost===x.tested?{}:{kept:x.tested},x.undecided&&{undecided:x.undecided},x.unseen&&{unseen:x.unseen});
++      if(x.old)e.old=x.old.map(v=>near(v,2));
++      e.new=x.new.map(v=>near(v,2));
++      resets.push(e);while(resets.length>WAIT)resets.shift();
++    }
++  }
++  function reset(){news=[];resets=[];sums=[];minute=null;frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
+   const E=()=>win.ApexEvidence;
+   const causes=(s,a)=>win.ApexResearch.pauseCauses?.(s,a)??[];
+   // What each source says about its own time. Seconds before the publication; negative = stamped ahead of the
+@@ -634,6 +678,7 @@
+     }
+     const first=lastAt===null;
+     stream=key;lastAt=t;
++    charts(s);
+     // Only the parts a record reads are held, so a whole publication is never kept alive.
+     const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
+         fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
+@@ -704,11 +749,14 @@
+     }else pending=null;
+     if(queue.length)out.vectors=queue.slice();
+     sent=queue.length;
++    if(resets.length)out.resets=resets.slice();
++    if(sums.length)out.resetSums=sums.slice();
++    sentResets=resets.length;sentSums=sums.length;
+     return out;
+   }
+   let pending=null,sent=0;
+-  function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);sent=0;}
+-  return {note,row,written,reset,owed:()=>queue.length>0};
++  function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);resets.splice(0,sentResets);sums.splice(0,sentSums);sent=sentResets=sentSums=0;}
++  return {note,row,written,reset,heard,owed:()=>queue.length>0};
+ }
+ function identity(s){
+   const p=s.pos;
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -118,19 +118,41 @@
+   const HORIZON=2700, TAU=900, SWING_TTL=900;
+   const desks=new Map();
+   function reset() { desks.clear(); }
++  // docs/195 step 1. Each time a chart loses its history or starts again, `levels.heard` is told why, when somebody
++  // listens: the observer's record (session_evidence.cjs). On the page nobody does and nothing is kept.
++  // It is told after the fact and answers nothing, so no reading can depend on it.
++  const gone=new Map();
++  const state=d=>({watched:d.t-d.since,tested:d.zones.filter(z=>z.reactions.length||z.fails.length).length,old:d.seen??null});
++  const tell=(chart,kind,x,s,ctx)=>{
++    try{levels.heard({chart,kind,...x,new:[s.published_s,ctx?.trade??null,ctx?.quote??null]});}catch{ /* a record only */ }
++  };
++  const forget=(id,d,why)=>{
++    if(!levels.heard||id.startsWith('cross:'))return;
++    gone.set(id,{why,...state(d)});
++    while(gone.size>64)gone.delete(gone.keys().next().value);
++  };
+   // A distrusted interval (blackout, late engine, closed market) breaks the
+   // rolling inputs on the next sample. The dated record of each level stays.
+   // This is also levels.interrupt(), the model's call for a reconnect, gap,
+   // blackout, feed not LIVE, paused inputs or an unresolved held position.
+-  function pause() { for(const d of [...desks.values(),...cross.values()]) d.hold=true; }
++  function pause(why='paused') { for(const d of [...desks.values(),...cross.values()]) d.hold=d.hold||{why}; }
+   function observe(s, now, px, id='FUT', ctx=null) {
+     const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
+     const soft=[s.reconnects,s.blackout?.gaps_today].join('/');
+     let d=desks.get(id);
+     // The feed keeps a price whose exchange stamp is up to two seconds older (feed_core.py px_ok).
+     // Such a print is out of order, not a new session: ignore it and keep every dated test.
+-    if (repair() && d && d.hard === hard && d.soft === soft && now < d.t && d.t - now <= 2) return d;
++    if (repair() && d && d.hard === hard && d.soft === soft && now < d.t && d.t - now <= 2) {
++      if (levels.heard) tell(id,'kept',{why:'late print',by:d.t-now},s,ctx);
++      return d;
++    }
+     if (!d || d.hard !== hard || now < d.t) {
++      if (levels.heard) {
++        const was=!d ? gone.get(id) : {...(d.hard===hard ? {why:'late print',by:d.t-now} :
++          {why:['day','expiry','mode'].find((_,i)=>d.hard.split('/')[i]!==hard.split('/')[i])}),...state(d)};
++        gone.delete(id);
++        tell(id,was?'erased':'started',was??{why:'started'},s,ctx);
++      }
+       d = {hard,soft,t:-1,serial:0,zones:[],bars:[],diff:[],pair:null,hist:[],gaps:0,since:now,gapAt:null,
+         vol:new Map(),volS:0,ttq:null,book:new Map(),ladder:[],up:null,down:null,speed:null};
+       desks.set(id,d);
+@@ -138,21 +160,27 @@
+       // Reconnect or gap. Unseen prices cannot resolve a retest, so every
+       // rolling input restarts. A level that held on one side and is now
+       // clearly through on the other was broken while unobserved.
++      const was=levels.heard ? {...(d.hold || (d.soft!==soft ? {why:'stream'} : {why:'no trade'})),silent:now-d.t,
++        ...state(d),undecided:0,unseen:0} : null;
+       d.soft=soft; d.hold=false; d.gaps++; d.since=now; d.gapAt=now;
+       d.bars=[]; d.hist=[]; d.diff=[]; d.pair=null; d.ttq=null; d.book.clear(); d.bookAt=null; d.speed=null;
+       for (const z of d.zones) {
+-        const was=z.arm || Math.sign((d.px ?? px) - z.p);
+-        if (was && (px - z.p) * was <= -2 * z.w && z.reactions.some(r => r.side === was)) {
+-          z.fails.push({t:now, side:was, kind:'gap', speed:null});
+-          z.failures[was]++;
++        const from=z.arm || Math.sign((d.px ?? px) - z.p);
++        if (from && (px - z.p) * from <= -2 * z.w && z.reactions.some(r => r.side === from)) {
++          z.fails.push({t:now, side:from, kind:'gap', speed:null});
++          z.failures[from]++;
++          if (was) was.unseen++;
+         }
++        if (was && z.touch !== null) was.undecided++;
+         z.arm=0; z.touch=null; z.speed=null;
+         for (const r of z.reactions) r.open=false;
+       }
++      if (was) tell(id,'restarted',was,s,ctx);
+       if (now === d.t) d.t = now - 1;
+     }
+     if (now === d.t) return d;
+     d.t = now;
++    if (levels.heard) d.seen=[s.published_s,ctx?.trade??null,ctx?.quote??null];
+     const future=id==='FUT';
+     const crossChart=id.startsWith("cross:");
+     const w = crossChart ? Math.max(.05,px*.00035) : future ? (valid(s.domino?.sigma15) ? Math.max(1.5, Math.min(6, s.domino.sigma15 / 2)) : 3) :
+@@ -389,6 +417,18 @@
+     return fresh(s.fut_age) && fresh(s.fut_trade_age_s) &&
+       (t===undefined || (valid(t) && t>=opened && fresh(s.published_s-t)));
+   }
++  // Null while the futures quote is fresh. The engine publishes no age at all when a quote lands while it is reading its table:
++  // that quote is the newest there is, so it is never called silence.
++  const unquoted=s=>!Number.isFinite(s.fut_age)||s.fut_age<0?{why:'no quote age'}:s.fut_age>5?{why:'quote silent',by:s.fut_age}:null;
++  // Which part of futureFresh failed, in words, with its seconds. Asked only when it has failed.
++  function unread(s) {
++    const t=s.fut_trade_stamp_s, p=s.published_s, age=s.fut_trade_age_s ?? (valid(t)?p-t:null);
++    if (!valid(s.fut_ltp)) return {why:'no price'};
++    const quote=unquoted(s);
++    if (quote) return quote;
++    if (valid(t) && t>p) return {why:'stamp ahead',by:t-p};
++    return age>5 ? {why:'no trade',by:age} : {why:'no trade time'};
++  }
+   const stamp=t=>Number.isFinite(t)?[Math.floor(t/3600),Math.floor(t%3600/60),Math.floor(t%60)]
+     .map(n=>String(n).padStart(2,'0')).join(':'):null;
+   const whole=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,',');
+@@ -431,14 +471,15 @@
+     // No trade for a few seconds while quotes keep arriving hides no price: only silence is a gap.
+     const quoted=Number.isFinite(s.fut_age)&&s.fut_age>=0&&s.fut_age<=5, chart=repair()?desks.get('FUT'):null;
+     if(chart){
+-      if(!quoted||now-(chart.heard??now)>5||now<chart.heard)chart.hold=true;
++      if(!quoted||now-(chart.heard??now)>5||now<chart.heard)
++        chart.hold=chart.hold||unquoted(s)||{why:'not looked at'};
+       chart.heard=now;
+     }
+     if(valid(s.fut_ltp)&&futureFresh(s)) {
+       const lag=s.fut_trade_stamp_s==null ? 0 : Math.max(repair()?0:-Infinity,Math.floor(s.published_s)-Math.floor(s.fut_trade_stamp_s));
+       const current=!!source && valid(source.made) && source.made<=s.published_s && s.published_s-source.made<=3.5 &&
+         source.generation===s.reconnects;
+-      d=observe(s,now-lag,s.fut_ltp,'FUT',{heard:!!chart,lines:more?.matrix?.rows?.[0]?.slice(1),pivots:more?.futurePivots,
++      d=observe(s,now-lag,s.fut_ltp,'FUT',{heard:!!chart,trade:s.fut_trade_stamp_s,quote:s.published_s-s.fut_age,lines:more?.matrix?.rows?.[0]?.slice(1),pivots:more?.futurePivots,
+         depth:current?source.context?.depth?.['NIFTY|FUT']:null});
+       active.add('FUT');
+       account(d,direction,.6);
+@@ -518,8 +559,9 @@
+       // that chart: its next sample restarts the rolling inputs and cannot
+       // settle a visit opened before it. Completed tests stay (docs 183 E-02).
+       // With the repair on, that was settled above from the quote.
+-      const idle=desks.get('FUT');
+-      if(idle && !repair())idle.hold=true;
++      const idle=desks.get('FUT'), why=unread(s);
++      if(idle && !repair())idle.hold=idle.hold||why;
++      if(levels.heard)tell('FUT','unread',why,s);
+       items.push('Fresh Nifty futures last trade or quote age unavailable.');
+       badges.push({text:'Futures price not fresh — levels paused',tone:'need'});
+     }
+@@ -534,7 +576,7 @@
+         if(!px)return;
+         active.add(key);
+         if(scored)available++;
+-        const a=observe(s,now-Math.floor(s.published_s)+Math.floor(source.marks[key][1]),px,key);
++        const a=observe(s,now-Math.floor(s.published_s)+Math.floor(source.marks[key][1]),px,key,{trade:source.marks[key][1]});
+         if(!a.sup&&!a.res)return;
+         if(scored){matched++;account(a,rr===side?1:-1,.05);}
+         const name=key.replace('|',' ')+(scored?'':' · held, unscored');
+@@ -550,7 +592,7 @@
+     }
+     // A chart that misses a few publications keeps its dated record. The
+     // next sample restarts its rolling inputs. Forget it after the horizon.
+-    for(const [key,x] of desks) if(!active.has(key) && (now-x.t>HORIZON || desks.size>40))desks.delete(key);
++    for(const [key,x] of desks) if(!active.has(key) && (now-x.t>HORIZON || desks.size>40)){forget(key,x,'out of view');desks.delete(key);}
+     // A zone may change sides or be recreated after a gap. Expose identity
+     // separately from price so a history never silently switches barriers.
+     const zoneView = z=>z?{level:z.z.p,count:z.count,strength:z.strength,distance:z.distance,
+@@ -1320,7 +1362,7 @@
+     const close = clock(s?.fo_close);
+     if (!(now >= OPEN && now < (Number.isFinite(close) ? close : 55800)) || !["CE","PE"].includes(side)
+         || s?.blackout?.on !== false || s.health?.lag_s > 5) {
+-      pause();
++      pause('market shut or data late');
+       return {anchor:absent("Live market time or fresh data unavailable."), structure:absent("Live market time or fresh data unavailable.")};
+     }
+     const initial=s.pos?.strike ?? s.atm, first=extra(s,side,aux,initial);
+@@ -1354,7 +1396,7 @@
+       return {price:px,support:zone(d.sup),resistance:zone(d.res)};
+     }finally{desks.delete(token);}
+   };
+-  levels.reset = ()=>{cross.clear();reset();};
++  levels.reset = (why='reset')=>{for(const [id,d] of desks)forget(id,d,why);cross.clear();reset();};
+   // An interruption is not a new session (docs 183 C-01). Every chart's next
+   // sample takes the gap branch of observe(): open visits are cancelled,
+   // rolling inputs restart, a defended level found clearly through is marked
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -808,7 +808,7 @@
+         active=''; records.clear(); stages.clear(); held=null; parked.clear();
+       }
+       for (const source of [window.ApexLevels,window.ApexStocks,window.ApexFlows]) {
+-        try { source?.reset?.(); } catch { /* advisory only */ }
++        try { source?.reset?.(why); } catch { /* advisory only */ }
+       }
+     }
+     function interrupt(why='',at) {
+@@ -822,7 +822,7 @@
+       cut(held); for(const h of parked.values())cut(h);
+       for (const source of [window.ApexLevels,window.ApexStocks,window.ApexFlows]) {
+         // A calculator without the softer recovery is wiped, as before.
+-        try { (source?.interrupt ?? source?.reset)?.call(source); } catch { /* advisory only */ }
++        try { (source?.interrupt ?? source?.reset)?.call(source,why); } catch { /* advisory only */ }
+       }
+     }
+     function switchSession(s) {

@@ -1,0 +1,10 @@
+fonts ["Barlow 400","Barlow 400","Barlow 500","Barlow 500","Barlow 600","Chakra Petch 400","Chakra Petch 500","Chakra Petch 500","Chakra Petch 600","Chakra Petch 600","Chakra Petch 700","Chakra Petch 700"]
+flat sum 1510 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",177],["money",291],["health",42],["snd",83]] Trade Trades Accounts Scores Decision Forecast
+held sum 1528 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",177],["money",309],["health",42],["snd",83]] Trade Trades Accounts Scores Decision Forecast
+last sum 1579 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",207],["money",291],["health",42],["snd",122]] Trade Trades Accounts Scores Decision Forecast
+lastheld sum 1597 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",207],["money",309],["health",42],["snd",122]] Trade Trades Accounts Scores Decision Forecast
+paused sum 1678 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",160],["money",309],["health",170],["snd",122]] Trade Trades Accounts Scores Decision Forecast
+login sum 1672 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",160],["money",291],["health",182],["snd",122]] Trade Trades Accounts Scores Decision Forecast
+usual sum 1489 [["mark",111],["t-spot",251],["t-vix",66],["jumps",489],["t-clock",177],["money",270],["health",42],["snd",83]] Trade Trades Accounts Scores Decision Forecast
+links [["Trade",51],["Trades",58],["Accounts",75],["Scores",59],["Decision",69],["Forecast",71]] label 75
+FAILS 0 errors 0 

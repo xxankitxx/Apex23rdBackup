@@ -1,0 +1,743 @@
+{
+ "t": 1798085100,
+ "keys": [
+  "mode",
+  "now",
+  "phase",
+  "fo_close",
+  "expiry_close",
+  "cas_test",
+  "entry_window",
+  "feed",
+  "health",
+  "slice_limit",
+  "hot_p50",
+  "hot_p99",
+  "msgs_s",
+  "rest_today",
+  "reconnects",
+  "loop_ms",
+  "perf",
+  "vix",
+  "atm",
+  "fwd",
+  "atm_iv",
+  "iv5",
+  "w0",
+  "w1",
+  "heroes",
+  "K_up",
+  "K_dn",
+  "domino",
+  "tiles",
+  "eq",
+  "episode",
+  "iv_rise",
+  "atm_iv_interp",
+  "iv_rise_interp",
+  "engine_ok_s",
+  "reason",
+  "advisors",
+  "pressure",
+  "chain",
+  "fut",
+  "fut_ltp",
+  "spot",
+  "fut_prev",
+  "fut_hi",
+  "fut_lo",
+  "late",
+  "straddle",
+  "bank",
+  "lag",
+  "gex",
+  "event",
+  "fut_book",
+  "episodes_logged",
+  "force",
+  "params",
+  "spot_range",
+  "champion",
+  "gates",
+  "conductor",
+  "voice",
+  "forecast",
+  "learning",
+  "controls",
+  "blackout",
+  "regime",
+  "quant",
+  "ledger",
+  "commentary",
+  "spot_prev",
+  "vix_prev",
+  "flatten_at",
+  "lock_pct",
+  "lock_trail_pct",
+  "book",
+  "pos",
+  "pos_pending",
+  "trades",
+  "events",
+  "fut_bid",
+  "fut_ask",
+  "fut_trade_age_s",
+  "fut_trade_stamp_s",
+  "fut_depth_age_s",
+  "fut_age",
+  "greek_age_s",
+  "chain_stamp_s",
+  "chain_expiry",
+  "lot_size",
+  "published_s",
+  "straddle_watch",
+  "ideas",
+  "variants"
+ ],
+ "pos": {
+  "key": "NIFTY|OPT|2026-12-29|25500|PE",
+  "id": 30,
+  "strike": 25500,
+  "rr": "PE",
+  "expiry": "2026-12-29",
+  "lots": 11,
+  "qty": 715,
+  "slices": 1,
+  "entry": 136.15,
+  "entry_bid": 135.35,
+  "entry_ask": 135.7,
+  "t_in": 1798084737.6242025,
+  "time_in": "09:28:57",
+  "dir": -1,
+  "fut_in": 25478.05,
+  "trail": false,
+  "fut_in_ltp": 25478.05,
+  "spot_in": 25457.9,
+  "delta_in": -0.528,
+  "iv_in": 10.1,
+  "why": "PE: 77-pt impulse 25495.8 -> 25418.8 pulled back 51 % to 25457.9; stop 25495.8, target 25341.8",
+  "episode": -31798084737,
+  "ep_type": "SPOT-PULLBACK",
+  "gap": false,
+  "regime": "RANGE",
+  "phase_in": "CTS",
+  "signal": {
+   "r15": 5.6,
+   "z": 0.9,
+   "sigma15": 6.2,
+   "S": 0,
+   "S_novol": 0,
+   "trend30": null,
+   "range5": 30.65,
+   "regime": "RANGE",
+   "regime_dir": 1,
+   "fut_mid": 25478.05,
+   "fut_ltp": 25480,
+   "iv_rise": -0.2,
+   "ep_type": "FUTURES-LED"
+  },
+  "trade_age_in": 0.624,
+  "mid_in": 135.525,
+  "iv_rise_in": -0.19791512778060266,
+  "iv_rise_interp_in": -0.16525689404351673,
+  "dte_in": 5,
+  "band_fallback": false,
+  "edge_in": {
+   "basis_dev": 7.8,
+   "iv_atm": 10.1,
+   "iv_chg5": -0.1,
+   "rv15": 24.94,
+   "iv_rv": 0.4,
+   "fut_imb5": -0.211,
+   "fut_tot_imb": 0.059,
+   "wall_up": 43.7,
+   "wall_dn": 456.3,
+   "pcr": 0.977,
+   "imp_rng": 77,
+   "imp_d": -1,
+   "imp_f": 0.488,
+   "fut_ofi60": -13.82,
+   "syn_dev": 1.27,
+   "fut_micro": 0.97,
+   "v_min30": 316.738,
+   "imp_with": 1,
+   "wall_room": 456.3
+  },
+  "pb": {
+   "d": -1,
+   "origin": 25495.75,
+   "ext_px": 25418.8,
+   "rng": 76.95000000000073,
+   "pbx": 25456.35,
+   "f": 0.508
+  },
+  "sr_in": {
+   "px": 136.15,
+   "res": [
+    [
+     141.65,
+     "swing low"
+    ],
+    [
+     157,
+     "swing high"
+    ],
+    [
+     158.45,
+     "swing high"
+    ],
+    [
+     162.95,
+     "OR high"
+    ]
+   ],
+   "sup": [
+    [
+     123.5,
+     "prior close"
+    ],
+    [
+     123.15,
+     "day low"
+    ],
+    [
+     123.15,
+     "OR low"
+    ],
+    [
+     99.7,
+     "prior low"
+    ]
+   ],
+   "room_up_pct": 4.04,
+   "room_dn_pct": 9.29
+  },
+  "conviction": {
+   "score": 39.9,
+   "tier": "HIGHER-ODDS",
+   "badge": "HIGHER ODDS AT ENTRY: 40 IN 100",
+   "badge_class": "cv-scalp",
+   "p_10": 58.6,
+   "p_20": 40,
+   "p_30": 30.1,
+   "expected_peak": null,
+   "probability_status": "first_passage_v3",
+   "reach": {
+    "version": 3,
+    "model": "first_passage_theta_drag",
+    "status": "first_passage_v3",
+    "p": {
+     "10": 58.6,
+     "20": 40,
+     "30": 30.1
+    },
+    "need": {
+     "10": 25,
+     "20": 48.7,
+     "30": 71.2,
+     "stop": 26.7
+    },
+    "speed": {
+     "pts_per_min": 5.4,
+     "age_s": 431,
+     "cls": "SLOW"
+    },
+    "kind": "pullback",
+    "expiry_day": false,
+    "sigma_pts_root_min": 19.9,
+    "one_sigma_pts": 92.6,
+    "speed_after": 0.85,
+    "bounce_pts": 3.8,
+    "theta_drag_pts_min": 0.059,
+    "minutes": 30,
+    "stop_pct": 10,
+    "p_stop_first": 59.9,
+    "p_clock": 0.1,
+    "go_on_after_10": 68,
+    "cls": "HIGHER ODDS",
+    "clock_text": "30-minute clock from entry",
+    "exit_text": "Fixed exits: +20 % target, -10 % stop, no trail",
+    "headline": "+20 % TARGET BEFORE THE STOP: 40 IN 100",
+    "chips": [
+     [
+      "TOUCHES +10 %",
+      59
+     ],
+     [
+      "+20 % TARGET FIRST",
+      40
+     ],
+     [
+      "-10 % STOP FIRST",
+      60
+     ]
+    ],
+    "commentary": "At entry. +20 % needs 49 Nifty points with the trade before 27 against it, inside 30 minutes. The target comes first 40 in 100, the stop 60 in 100, the clock 0 in 100. The premium touches +10 % 59 in 100; of those, about 68 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 5 points a minute (recorded for a later check; not used)."
+   },
+   "chips": [
+    [
+     "TOUCHES +10 %",
+     59
+    ],
+    [
+     "+20 % TARGET FIRST",
+     40
+    ],
+    [
+     "-10 % STOP FIRST",
+     60
+    ]
+   ],
+   "chips_checked": {
+    "chips": [
+     [
+      "TOUCHES +10 %",
+      62
+     ],
+     [
+      "+20 % TARGET FIRST",
+      34
+     ],
+     [
+      "-10 % STOP FIRST",
+      53
+     ]
+    ],
+    "n": 442,
+    "days": 44,
+    "note": "Checked on 442 taped trades of the account's books (44 days): for +10 % it said 48 in 100 and 52 happened; +20 % it said 28 in 100 and 22 happened; the stop first it said 56 in 100 and 49 happened. The three chips show the corrected chances; the sentence above is the card as it was written at entry."
+   },
+   "heuristic_target_scores": {
+    "10": 38,
+    "20": 18.2,
+    "30": 7
+   },
+   "premium_plan": {
+    "version": 2,
+    "theta_clock": "calendar",
+    "horizon_min": 15,
+    "remaining_min": 376.03959663333336,
+    "horizon_available": true,
+    "probability_status": "unavailable",
+    "model": "local_delta_gamma_theta_vega_scenario",
+    "missing": [],
+    "required_underlying_points": {
+     "10": {
+      "-1.0": 47.77414242183448,
+      "0.0": 26.663480903486,
+      "1.0": 4.477170340911604
+     },
+     "20": {
+      "-1.0": 70.30941815940432,
+      "0.0": 50.23517186119195,
+      "1.0": 29.24299519799839
+     },
+     "30": {
+      "-1.0": 91.83233882117165,
+      "0.0": 72.65538904466901,
+      "1.0": 52.68309140628871
+     }
+    },
+    "swing_ahead_points": 39.1,
+    "break_required_for_20": true,
+    "commentary": "At the paid premium, +20% in 15 minutes needs approximately 50.2 favourable underlying points at unchanged IV. With IV down one point, the estimate is 70.3 points. This local sensitivity includes bid friction, bounded delta, gamma, elapsed theta and vega before fees. Large moves can invalidate the estimate. The recorded swing ahead is 39.1 points away. The target needs a break beyond it. The straddle state is WARMING. Trade-aligned heavyweight breadth is 57%. Continuation needs fresh directional support and premium response. The strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+   },
+   "execution_policy": {
+    "source": "apex_edge",
+    "premium_stop_pct": 10,
+    "premium_target_pct": 20,
+    "max_hold_s": 1800
+   },
+   "directive": "+20 % TARGET BEFORE THE STOP: 40 IN 100",
+   "guidance_detail": "At entry. +20 % needs 49 Nifty points with the trade before 27 against it, inside 30 minutes. The target comes first 40 in 100, the stop 60 in 100, the clock 0 in 100. The premium touches +10 % 59 in 100; of those, about 68 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 5 points a minute (recorded for a later check; not used).",
+   "holding_horizon": "30-minute clock from entry",
+   "trail_elasticity": "Fixed exits: +20 % target, -10 % stop, no trail",
+   "scratch_rule": "No early cushion or breakeven ratchet configured; managed by stop/target/hold clock.",
+   "explanation": {
+    "thesis": "Entered Long 25500.0 PE at ₹136.15. Trigger: PE: 77-pt impulse 25495.8 -> 25418.8 pulled back 51 % to 25457.9; stop 25495.8, target 25341.8. Initial impulse range: 77.0 pts. Market regime: RANGE. Option delta: 0.53.",
+    "headroom": "Next key structural level is 39.1 pts away (0.15% headroom). Nearby resistance/support ceiling overhead — expect friction and potential stall.",
+    "order_flow": "Order flow depth skew is -0.21 (Sellers pressing limit book or balanced books). Delta momentum is aligned with PE direction.",
+    "holding_plan": "1. INITIAL RISK: Premium stop at -10.0% (₹122.54).\n2. FLOOR POLICY: No early cushion or breakeven ratchet configured on apex_edge.\n3. Target Strategy: Fixed premium target at +20.0% (₹163.38) (max hold 30 min)."
+   },
+   "provenance": {
+    "basis": "fill",
+    "fill_t": 1798084737.6242025,
+    "trigger_t": 1798084737.1221814,
+    "weather": "trigger"
+   }
+  },
+  "trig_str": 77,
+  "trig_unit": "pt impulse",
+  "trigger_t": 1798084737.1221814,
+  "trigger_time": "09:28:57",
+  "trigger_ltp": 135,
+  "fill_delay_s": 0.5,
+  "fill_slip": 1.15,
+  "fill_ev": {
+   "gap_s": 0.502,
+   "print_age_s": 0.05,
+   "post_request": true,
+   "max_step_gap_s": 0.101,
+   "fut_move_pts": 0
+  },
+  "src": "apex_edge",
+  "rule": null,
+  "standing": "full",
+  "tier": 1,
+  "fill_entry": 135.7,
+  "true_fill": true,
+  "fill_in": "touch",
+  "buy_fee": 67.3,
+  "fill_in_why": "no order-book frame passed the timing checks at the signal",
+  "fill_in_age": 0.0503752,
+  "depth_buy": null,
+  "funded": {
+   "missing": "entry timing or quote"
+  },
+  "plan_day": "2026-12-24",
+  "exit_plan": "source",
+  "source_instance": "apex_edge",
+  "live_buy": {
+   "book": "conductor",
+   "kind": "buy",
+   "tin": 1798084737.6242025,
+   "key": "NIFTY|OPT|2026-12-29|25500|PE",
+   "t": 1798084737.6242025,
+   "top_qty": 715,
+   "age": 0.0503752,
+   "bid": 135.35,
+   "ask": 135.7,
+   "levels": [
+    [
+     135.7,
+     715
+    ],
+    [
+     135.75,
+     585
+    ],
+    [
+     135.8,
+     390
+    ],
+    [
+     135.85,
+     390
+    ],
+    [
+     135.9,
+     65
+    ]
+   ],
+   "quote_ns": 1798084737579093800,
+   "depth_ns": 1798084736097150200,
+   "depth_age": 1.5270522
+  },
+  "stop_spot": null,
+  "target_spot": null,
+  "last": 141.85,
+  "peak_pts": 14.9,
+  "best_prem": 151.05,
+  "worst_pts": -11.4,
+  "sr_breaks": [],
+  "best": 25478.05,
+  "best_spot": 25457.9,
+  "peak_t": 1798085025,
+  "mark_stale": false,
+  "pnl_pts": 5.7,
+  "pnl_rs": 4075,
+  "g": {
+   "iv": 10.02,
+   "delta": -0.547,
+   "theta_min": -0.0308,
+   "vega": 12.09,
+   "gamma": 0.0013
+  },
+  "premium_stop_pct": 10,
+  "premium_target_pct": 20,
+  "d_star": null,
+  "fut_now": 25443.55,
+  "on_spot": false,
+  "hard_stop_pct": null,
+  "lock_pct": 0,
+  "lock_trail_pct": 0,
+  "spot_now": 25443.55,
+  "stop_pts": null,
+  "hold_s": 362,
+  "ret_pct": 4.19,
+  "time_exit": "15:00",
+  "max_hold_s": 1800,
+  "live_status": {
+   "status_tag": "FRESH ENTRY",
+   "status_tone": "neutral",
+   "live_msg": "Holding position.",
+   "ret_pct": 4.2,
+   "peak_pct": 4.2
+  },
+  "win_chance": {
+   "p": 73.1,
+   "book_n": 123,
+   "book_won": 67,
+   "book_p": 54.5,
+   "source": "in-trade count",
+   "p_show": 73.1,
+   "band": {
+    "lo": 70,
+    "hi": 80,
+    "n": 1400,
+    "happened": 76.9
+   },
+   "trades": 512,
+   "days": 45,
+   "brier": 0.1873,
+   "brier_flat": 0.2359
+  }
+ },
+ "heroes": [
+  {
+   "id": 23,
+   "rr": "CE",
+   "strike": 25350,
+   "ttq": 3197805,
+   "iv": 10.25,
+   "delta": 0.642,
+   "theta": -0.0297,
+   "vega": 11.4,
+   "gamma": 0.00119,
+   "sb": 1690,
+   "ss": 2470,
+   "sbo": 19,
+   "sso": 33,
+   "cls_b": "DRAIN-FAST",
+   "cls_s": "HOLDING",
+   "cls_bo": "DRAIN-SLOW",
+   "cls_so": "HOLDING",
+   "imb_q": -0.19,
+   "imb_o": -0.27,
+   "imb_t": 0.4,
+   "lead": 0.11,
+   "avg_b": 89,
+   "avg_s": 75,
+   "agg_b": 462,
+   "agg_s": 1173,
+   "vol_s": 1732,
+   "oi_chg": 89960,
+   "run_up": -0.01,
+   "age_s": 0.1495,
+   "depth_age_s": 0.1448,
+   "bid": 188.1,
+   "ask": 188.55,
+   "bqty": 130,
+   "aqty": 390,
+   "depth_bid": 188.1,
+   "depth_bqty": 130
+  },
+  {
+   "id": 24,
+   "rr": "PE",
+   "strike": 25350,
+   "ttq": 9815585,
+   "iv": 10.24,
+   "delta": -0.358,
+   "theta": -0.0296,
+   "vega": 11.39,
+   "gamma": 0.00119,
+   "sb": 1430,
+   "ss": 195,
+   "sbo": null,
+   "sso": null,
+   "cls_b": "HOLDING",
+   "cls_s": "REFILLING",
+   "cls_bo": "—",
+   "cls_so": "—",
+   "imb_q": 0.76,
+   "imb_o": null,
+   "imb_t": 0.66,
+   "lead": 0.03,
+   "avg_b": null,
+   "avg_s": null,
+   "agg_b": 1232,
+   "agg_s": 2675,
+   "vol_s": 3467,
+   "oi_chg": 226720,
+   "run_up": 0.22,
+   "age_s": 0.2456,
+   "depth_age_s": null,
+   "bid": 76.3,
+   "ask": 76.5,
+   "bqty": 1430,
+   "aqty": 195,
+   "depth_bid": null,
+   "depth_bqty": null
+  }
+ ],
+ "book": {
+  "name": "conductor",
+  "trades": 0,
+  "wins": 0,
+  "pnl_pts": 0,
+  "pnl_rs": 0,
+  "capital": 100000,
+  "win_rate": null,
+  "open": true,
+  "capital_exact": 100000,
+  "funded_cash": 100000
+ },
+ "trades": [],
+ "conductor": {
+  "inputs": null,
+  "features": [],
+  "policy": "pair",
+  "fault": null,
+  "members": [
+   {
+    "book": "apex_edge",
+    "rule": null,
+    "standing": "full",
+    "ret_per_trade": 4.29,
+    "ret_basis": "20-day 51-trade archive with domino falling-knife (dom_z>=-1.5) & 15m post-TARGET cooldown guards"
+   },
+   {
+    "book": "spot_orb45",
+    "rule": null,
+    "standing": "full",
+    "ret_per_trade": 4.4,
+    "ret_basis": "20-common-day 1s-tick hs20 + AM<=13:00 + vwap_z<=3.5 audit (+119.3% net50 sum)"
+   }
+  ],
+  "reason": "flat: no eligible trigger",
+  "asof": "",
+  "parallel": [],
+  "alignment": {
+   "src": "apex_edge",
+   "rr": "PE",
+   "key": "NIFTY|OPT|2026-12-29|25500|PE",
+   "t_in": 1798084737.6242025,
+   "source_instance": "apex_edge",
+   "rows": [
+    {
+     "book": "spot_orb45",
+     "instance": "spot_orb45",
+     "state": "neutral",
+     "rr": null,
+     "strike": null,
+     "pending": false
+    }
+   ],
+   "expected": [
+    "spot_orb45"
+   ],
+   "trigger_t": 1798084737.1221814
+  },
+  "refused_n": 0,
+  "refused": [],
+  "owner": null,
+  "src": "apex_edge"
+ },
+ "forecast": {
+  "ok": true,
+  "ready": true,
+  "why": null,
+  "model": "recorded",
+  "trained_through": "2026-11-11",
+  "in_sample": false,
+  "horizon_s": 300,
+  "short_s": 60,
+  "barrier_pct": 5,
+  "line_in": null,
+  "line_out": null,
+  "expiry": "2026-12-29",
+  "rows": [
+   {
+    "strike": 25450,
+    "side": "CE",
+    "tag": "exe",
+    "ask": 129,
+    "up": 0.47771,
+    "down": 0.47572,
+    "flat": 0.0466,
+    "up60": 0.19855,
+    "down60": 0.20927,
+    "edge": 0.00199,
+    "above_line": false,
+    "rng60": [
+     -0.07575,
+     -0.00596,
+     0.06392
+    ],
+    "rng300": [
+     -0.13848,
+     -0.00116,
+     0.14542
+    ]
+   },
+   {
+    "strike": 25450,
+    "side": "PE",
+    "tag": "exe",
+    "ask": 116.55,
+    "up": 0.47831,
+    "down": 0.49176,
+    "flat": 0.0299,
+    "up60": 0.24505,
+    "down60": 0.24256,
+    "edge": -0.01346,
+    "above_line": false,
+    "rng60": [
+     -0.08168,
+     -0.00558,
+     0.0706
+    ],
+    "rng300": [
+     -0.16063,
+     -0.00258,
+     0.16613
+    ]
+   },
+   "… 4"
+  ],
+  "missing": [],
+  "signals": 0,
+  "last": null,
+  "ranges": true,
+  "t": 1798085100,
+  "range_model": "recorded",
+  "range_trained_through": null,
+  "evaluation": null,
+  "books": {}
+ },
+ "health": {
+  "ce_live": 1,
+  "pe_live": 0.92,
+  "frozen": [],
+  "lag_s": 0.9,
+  "feed_sync": 0,
+  "rec_state": 0,
+  "rec_dropped": 0,
+  "rec_backlog": 0,
+  "packet_errors": 0,
+  "on_battery": null
+ },
+ "blackout": {
+  "opening_pause_s": null,
+  "outages_today": 0,
+  "on": false,
+  "why": "",
+  "settling_s": 0,
+  "exits_ok": true,
+  "for_s": 0,
+  "resume_in": null,
+  "gaps_today": 0,
+  "gap_s_today": 0
+ },
+ "phase": "CTS",
+ "now": "2026-12-24 09:35:00",
+ "published_s": 1798085100,
+ "files": [
+  "nifty_breadth",
+  "agree",
+  "money_map",
+  "trade_card",
+  "shadow_books"
+ ]
+}

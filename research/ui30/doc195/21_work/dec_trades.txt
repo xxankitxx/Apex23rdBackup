@@ -1,0 +1,31 @@
+DAYS December | purchases 12434 | that lasted 5 minutes or more 2218 | of the pair 42 of 61
+error = real minus said, rupees a unit: average [mean size]; the last pair: whole position in rupees for the new way
+  other  +20 call n  246 d 14 real  +9.85 | a +0.09[2.84] b -0.10[2.86] c1 +0.00[2.85] c2 +0.30[2.84] d +0.46[2.93] NEW -0.83[3.01] |   -538 [ 1922]
+  other  +20 put  n  144 d 14 real -10.99 | a -1.85[2.68] b -2.02[2.76] c1 -1.90[2.70] c2 -1.58[2.53] d -1.82[2.87] NEW -0.44[2.20] |   -140 [ 1301]
+  other  -20 call n  197 d 14 real  -9.85 | a -0.60[2.21] b -0.78[2.23] c1 -0.66[2.21] c2 -0.33[2.17] d -0.18[2.19] NEW +0.82[2.26] |   +609 [ 1442]
+  other  -20 put  n  323 d 14 real +10.33 | a +0.79[2.76] b +0.61[2.73] c1 +0.72[2.74] c2 +1.04[2.77] d +1.01[2.94] NEW -0.10[2.67] |   -105 [ 1556]
+  expiry +20 call n   54 d  4 real +13.62 | a +1.24[2.47] b +0.69[2.41] c1 +1.31[2.43] c2 +3.08[3.53] d +1.51[2.47] NEW -0.31[2.40] |   -617 [ 3270]
+  expiry +20 put  n   18 d  4 real -10.13 | a +0.74[2.81] b +0.36[2.70] c1 +0.99[2.83] c2 +2.80[3.59] d +1.15[3.01] NEW +2.20[3.21] |  +3232 [ 4140]
+  expiry -20 call n   11 d  4 real -11.94 | a -0.78[2.22] b -1.25[2.30] c1 -0.44[2.17] c2 +1.85[2.38] d -0.70[2.51] NEW +0.78[2.18] |  +1508 [ 3521]
+  expiry -20 put  n   88 d  4 real +13.27 | a +1.02[2.85] b +0.47[2.77] c1 +1.16[2.99] c2 +3.13[4.09] d +1.54[3.46] NEW -0.45[2.82] |  -1077 [ 4119]
+  other  +40 call n   71 d 13 real +23.03 | a +2.95[5.26] b +2.20[5.06] c1 +2.33[5.08] c2 +2.69[5.15] d +2.71[5.61] NEW +0.22[4.91] |   +129 [ 2902]
+  other  +40 put  n   11 d  7 real -22.64 | a -2.14[2.30] b -2.88[2.90] c1 -2.72[2.77] c2 -2.29[2.40] d -1.84[2.66] NEW +0.11[1.47] |    +63 [  799]
+  other  -40 call n   14 d  9 real -19.19 | a +0.92[3.38] b +0.23[3.29] c1 +0.40[3.26] c2 +0.87[3.25] d +1.88[4.50] NEW +3.24[4.42] |  +1592 [ 2357]
+  other  -40 put  n  102 d 14 real +22.06 | a +1.64[4.02] b +0.83[3.83] c1 +0.98[3.85] c2 +1.39[3.96] d +1.49[4.21] NEW -1.19[3.92] |   -688 [ 2364]
+  expiry +40 call n   26 d  4 real +30.43 | a +4.92[4.92] b +2.67[3.13] c1 +3.40[3.54] c2 +5.47[5.47] d +3.39[3.63] NEW -0.23[2.59] |   -705 [ 3621]
+  expiry -40 put  n   38 d  4 real +30.38 | a +6.19[7.00] b +4.11[5.72] c1 +4.97[6.31] c2 +7.41[8.16] d +6.16[7.52] NEW +1.54[4.08] |   +798 [ 6058]
+  other   0  call n   78 d 13 real  -0.81 | a -0.82[2.37] b -0.82[2.37] c1 -0.68[2.35] c2 -0.26[2.34] d -0.03[2.43] NEW -0.14[2.27] |    -91 [ 1489]
+  other   0  put  n   94 d 14 real  -0.86 | a -1.05[2.72] b -1.06[2.72] c1 -0.90[2.69] c2 -0.45[2.60] d -0.68[2.68] NEW -0.39[2.58] |   -149 [ 1653]
+  expiry  0  call n    7 d  2 real  -1.81 | a -2.12[2.51] b -2.13[2.51] c1 -1.12[2.03] c2 +1.74[1.74] d -1.02[2.39] NEW -1.16[2.12] |  -2271 [ 3336]
+  expiry  0  put  n   16 d  3 real  -0.64 | a -0.80[2.10] b -0.81[2.11] c1 +0.35[1.97] c2 +3.64[3.64] d +0.31[2.89] NEW +0.32[1.91] |    -70 [ 2196]
+all looks of 20 and 40 (n 1344, days 18) mean size on the index: a 3.07 b 2.98 c1 3.01 c2 3.22 c3 3.01 d 3.23 d5 3.16 K0 3.01 NEW 2.88 | on the forward: a 1.54 b 1.42 c1 1.42 c2 1.68 c3 1.42 d 1.77 d5 1.67 K0 1.41
+     inside the band of 4.65 rupees x root of (minutes/10): 71.9 % (67 to 76)
+  other days (n 1108, days 14) mean size on the index: a 2.95 b 2.93 c1 2.92 c2 2.91 c3 2.92 d 3.10 d5 3.05 K0 2.92 NEW 2.88 | on the forward: a 1.47 b 1.44 c1 1.42 c2 1.41 c3 1.41 d 1.70 d5 1.63 K0 1.41
+     inside the band of 4.65 rupees x root of (minutes/10): 72.5 % (68 to 76)
+  expiry days (n 236, days 4) mean size on the index: a 3.62 b 3.18 c1 3.41 c2 4.64 c3 3.41 d 3.83 d5 3.65 K0 3.40 NEW 2.89 | on the forward: a 1.88 b 1.33 c1 1.42 c2 2.95 c3 1.42 d 2.08 d5 1.86 K0 1.41
+     inside the band of 4.65 rupees x root of (minutes/10): 69.5 % (57 to 83)
+  the pair (n 61, days 17) mean size on the index: a 3.11 b 3.18 c1 3.17 c2 3.17 c3 3.09 d 3.06 d5 3.02 K0 3.09 NEW 3.27 | on the forward: a 1.57 b 1.57 c1 1.57 c2 1.67 c3 1.53 d 1.92 d5 1.68 K0 1.53
+     inside the band of 4.65 rupees x root of (minutes/10): 68.9 % (57 to 82)
+  the account (n 69, days 18) mean size on the index: a 3.83 b 3.78 c1 3.81 c2 4.00 c3 3.73 d 3.83 d5 3.74 K0 3.73 NEW 3.79 | on the forward: a 1.94 b 1.77 c1 1.79 c2 1.98 c3 1.74 d 2.02 d5 1.96 K0 1.74
+     inside the band of 4.65 rupees x root of (minutes/10): 60.9 % (46 to 75)
+exit 0

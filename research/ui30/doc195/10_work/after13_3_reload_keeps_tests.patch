@@ -1,0 +1,80 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -136,10 +136,38 @@
+   // This is also levels.interrupt(), the model's call for a reconnect, gap,
+   // blackout, feed not LIVE, paused inputs or an unresolved held position.
+   function pause(why='paused') { for(const d of [...desks.values(),...cross.values()]) d.hold=d.hold||{why}; }
++  // With the repair on, finished tests outlive a reload of this tab: same day, weekly expiry and mode, inside the horizon.
++  // The chart comes back on hold, so its first price is treated as after a gap: open visits undecided, rolling inputs new.
++  // Where there is no storage (the observer) nothing is kept.
++  const SHELF='apex.levels.v1';
++  let shelf=null, dirty=false;
++  function recall(s,id) {
++    if(!shelf) {
++      shelf=new Map();
++      try { for(const [key,x] of JSON.parse(window.sessionStorage.getItem(SHELF)) || [])shelf.set(key,x); } catch { /* nothing kept */ }
++    }
++    const x=shelf.get(id);
++    shelf.delete(id);
++    if(!x || x.hard!==hardOf(s) || !(s.published_s>=x.pub-2 && s.published_s-x.pub<HORIZON) || !Array.isArray(x.zones))return;
++    const d={...x,hold:{why:'reload'},bars:[],diff:[],pair:null,hist:[],gaps:0,since:x.t,gapAt:null,vol:new Map(),volS:0,ttq:null,
++      book:new Map(),ladder:[],up:null,down:null,speed:null,sup:null,res:null,inputs:{},
++      zones:x.zones.map(z=>({...z,arm:0,touch:null,speed:null,src:new Map(),reactions:z.reactions.map(r=>({...r,open:false}))}))};
++    desks.set(id,d);
++    return d;
++  }
++  function shelve(s) {
++    dirty=false;
++    const rows=[];
++    for(const [id,{hard,soft,t,serial,month,px,w,zones}] of desks) {
++      const kept=zones.filter(z=>z.reactions.length||z.fails.length).map(({arm,touch,speed,src,...z})=>z);
++      if(kept.length)rows.push([id,{hard,soft,t,serial,month,px,w,pub:s.published_s,zones:kept}]);
++    }
++    try { window.sessionStorage.setItem(SHELF,JSON.stringify(rows)); } catch { /* memory only */ }
++  }
+   const hardOf=s=>[s.now.slice(0,10),s.w0,s.mode].join('/'), softOf=s=>[s.reconnects,s.blackout?.gaps_today].join('/');
+   function observe(s, now, px, id='FUT', ctx=null) {
+     const hard=hardOf(s), soft=softOf(s);
+-    let d=desks.get(id);
++    let d=desks.get(id) || (repair() ? recall(s,id) : undefined);
+     // With the repair on, only the clock of the publications can say that time went back (a replay begun again). A trade
+     // stamped before the last one this chart took is out of order, however late, and also as the first one after a
+     // reconnect: leave it out, keep every dated test. A clock put back by up to two seconds is no new session either.
+@@ -171,7 +199,7 @@
+       for (const z of d.zones) {
+         const from=z.arm || Math.sign((d.px ?? px) - z.p);
+         if (from && (px - z.p) * from <= -2 * z.w && z.reactions.some(r => r.side === from)) {
+-          if (repair()) z.unseen = [...(z.unseen || []),{t:now, side:from}].slice(-12);
++          if (repair()) { z.unseen = [...(z.unseen || []),{t:now, side:from}].slice(-12); dirty=true; }
+           else {
+             z.fails.push({t:now, side:from, kind:'gap', speed:null});
+             z.failures[from]++;
+@@ -211,10 +239,12 @@
+     function record(z, side, travel, delay) {
+       z.reactions.push({t:now, side, travel:travel / z.w, delay, speed:z.speed, open:true});
+       if (z.reactions.length > 12) z.reactions.shift();
++      dirty=true;
+     }
+     function fail(z, side, kind) {
+       z.fails.push({t:now, side, kind, speed:z.speed});
+       if (z.fails.length > 12) z.fails.shift();
++      dirty=true;
+       if (kind === 'timeout') z.timeouts[side]++; else z.failures[side]++;
+     }
+     // Require a real departure before the next visit. Passing through a
+@@ -483,6 +513,7 @@
+     // A publication that catches the quote half written (no age) is covered by the quote before it. Another futures month
+     // inherits nothing.
+     const month=source?.future?.expiry, priced=valid(s.fut_ltp)&&futureFresh(s);
++    if(repair() && !desks.has('FUT'))recall(s,'FUT');
+     if(repair() && month && (desks.get('FUT')?.month ?? month)!==month){forget('FUT',desks.get('FUT'),'futures month');desks.delete('FUT');}
+     const chart=repair()?desks.get('FUT'):null;
+     const quote=Number.isFinite(s.fut_age)&&s.fut_age>=0 ? s.published_s-s.fut_age : chart?.quote;
+@@ -618,6 +649,7 @@
+     // next sample restarts its rolling inputs. Forget it after the horizon.
+     for(const [key,x] of desks) if(!active.has(key) && ((repair()?Math.abs(now-x.t):now-x.t)>HORIZON ||
+       desks.size>40 && !(repair() && key==='FUT'))){forget(key,x,'out of view');desks.delete(key);}
++    if(dirty && repair())shelve(s);
+     // A zone may change sides or be recreated after a gap. Expose identity
+     // separately from price so a history never silently switches barriers.
+     const zoneView = z=>z?{level:z.z.p,count:z.count,strength:z.strength,distance:z.distance,

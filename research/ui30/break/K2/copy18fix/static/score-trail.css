@@ -1,0 +1,11 @@
+/* The line of the total since the purchase (score-trail.js). Fixed height in every state. */
+.sct { display:grid; grid-template-rows:24px minmax(0,1fr) 18px; gap:4px; height:100%; min-width:0; contain:layout style; color:var(--ink-2); }
+.sct-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; white-space:nowrap; }
+.sct-back { font:700 16px/24px var(--num); color:var(--ink); } .sct-since { font:600 13px/24px var(--txt); color:var(--ink-2); }
+.sct .sct-good { color:var(--up); } .sct .sct-bad { color:var(--down); }
+.sct-plot { position:relative; min-height:0; margin-right:32px; }
+.sct-plot canvas { position:absolute; inset:0 auto auto -7px; width:calc(100% + 14px); max-width:none; height:100%; display:block; }
+.sct small { font:600 12px/18px var(--num); color:var(--ink-2); white-space:nowrap; letter-spacing:0; text-transform:none; }
+.sct-top, .sct-bot { position:absolute; right:-34px; } .sct-top { top:-3px; } .sct-bot { bottom:-3px; }
+.sct-foot { display:flex; justify-content:space-between; gap:8px; margin-right:32px; }
+@media (min-width:1700px) { .sct { grid-template-rows:30px minmax(0,1fr) 20px; } .sct-back { font-size:21px; line-height:30px; } .sct-since { font-size:15px; } .sct small { font-size:14px; } }

@@ -1,0 +1,36 @@
+ALL DONE
+46 0.4
+DAYS Oct+Nov | trading clock 3.290, page rule 3.286, difference -0.005 (-0.025 to +0.010)
+   after 10 minutes still n  3109 80 of 100 within 4.03 rupees a unit; band 5.0 holds 88.2 (86 to 90)
+   after 10 minutes 20    n  4248 80 of 100 within 4.83 rupees a unit; band 5.0 holds 81.5 (79 to 84)
+   after 10 minutes 40    n  1350 80 of 100 within 5.87 rupees a unit; band 6.5 holds 83.4 (80 to 87)
+DAYS December | trading clock 3.197, page rule 3.199, difference +0.002 (-0.009 to +0.014)
+   after 10 minutes still n  2300 80 of 100 within 3.88 rupees a unit; band 5.0 holds 88.8 (86 to 91)
+   after 10 minutes 20    n  2520 80 of 100 within 4.60 rupees a unit; band 5.0 holds 83.6 (81 to 86)
+   after 10 minutes 40    n   850 80 of 100 within 5.53 rupees a unit; band 6.5 holds 87.4 (84 to 91)
+DAYS December
+1. volatility of the strike kept (sticky strike) or taken from the smile as it slides with Nifty (moving smile); move on the forward
+   20 other  n  7584 mean size: kept 1.32  half way 1.33  moving 1.35 | average error kept +0.11 moving +0.13 | the two apart by: middle 0.17, 90 of 100 under 0.51
+   20 expiry n  2014 mean size: kept 1.21  half way 1.14  moving 1.11 | average error kept -0.33 moving -0.31 | the two apart by: middle 0.46, 90 of 100 under 0.87
+   40 other  n  2829 mean size: kept 2.04  half way 2.09  moving 2.16 | average error kept +0.40 moving +0.44 | the two apart by: middle 0.41, 90 of 100 under 1.01
+   40 expiry n   791 mean size: kept 1.67  half way 1.55  moving 1.54 | average error kept +0.08 moving +0.28 | the two apart by: middle 0.74, 90 of 100 under 1.81
+2. bid against middle price, looks with an index move of about 20 or 40
+   other  spread at the start: middle 0.40, 90 of 100 under 0.50 | bid change minus middle change: average +0.000, 10 to 90 -0.08 to +0.08 | spread after minus before -0.000
+   expiry spread at the start: middle 0.25, 90 of 100 under 0.30 | bid change minus middle change: average -0.001, 10 to 90 -0.05 to +0.05 | spread after minus before +0.002
+3. bought all-in at the ask, sold at the bid after charges: Nifty (index) went the right way, share still not in profit
+   about 5 to 10  other  n  3410 not in profit 17.9 % (15 to 21); with the volatility kept as it was 17.7 % | net Rs: 10,50,90 [-787. 1686. 4467.]
+   about 5 to 10  expiry n   872 not in profit 11.9 % (10 to 14); with the volatility kept as it was  9.5 % | net Rs: 10,50,90 [ -526.  4535. 11745.]
+   about 20       other  n  3881 not in profit  0.8 % (0 to 1); with the volatility kept as it was  0.6 % | net Rs: 10,50,90 [2542. 5539. 9623.]
+   about 20       expiry n  1060 not in profit  0.1 % (0 to 0); with the volatility kept as it was  0.0 % | net Rs: 10,50,90 [ 7960. 15596. 28762.]
+   about 40       other  n  1399 not in profit  0.0 % (0 to 0); with the volatility kept as it was  0.0 % | net Rs: 10,50,90 [ 8190. 11949. 18450.]
+   about 40       expiry n   414 not in profit  0.0 % (0 to 0); with the volatility kept as it was  0.0 % | net Rs: 10,50,90 [21375. 33824. 54272.]
+4. index points needed in 10 minutes for the all-in position to show, after charges (plain formula with 1.12)
+   + 0 % other  points needed 10,50,90: [3. 3. 3.]   Nifty was that far the right way after 10 minutes in 44.3 % of random moments
+   + 0 % expiry points needed 10,50,90: [2. 2. 3.]   Nifty was that far the right way after 10 minutes in 44.7 % of random moments
+   +10 % other  points needed 10,50,90: [21. 30. 38.]   Nifty was that far the right way after 10 minutes in 9.4 % of random moments
+   +10 % expiry points needed 10,50,90: [ 9. 13. 17.]   Nifty was that far the right way after 10 minutes in 29.5 % of random moments
+   +20 % other  points needed 10,50,90: [39. 56. 70.]   Nifty was that far the right way after 10 minutes in 1.4 % of random moments
+   +20 % expiry points needed 10,50,90: [16. 24. 31.]   Nifty was that far the right way after 10 minutes in 19.8 % of random moments
+   +30 % other  points needed 10,50,90: [ 56.  80. 101.]   Nifty was that far the right way after 10 minutes in 0.2 % of random moments
+   +30 % expiry points needed 10,50,90: [22. 34. 45.]   Nifty was that far the right way after 10 minutes in 11.4 % of random moments
+exit 0

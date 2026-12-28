@@ -1,0 +1,251 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_before_held_lose.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 47.3,
+ "frames": 67,
+ "frames_with_the_five_laid_out": 0,
+ "longest_frame_ms": 4680,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 1012,
+ "publications": 110,
+ "without_snapshot": 110,
+ "longest_wait_s": 61.5,
+ "oldest_snapshot_s": 0,
+ "over_2_2s": 0,
+ "clears": [
+  [
+   59.07,
+   null,
+   ""
+  ],
+  [
+   59.1,
+   null,
+   ""
+  ]
+ ],
+ "refused": [],
+ "counts": {
+  "sessionRoom · PUSHED": 36
+ },
+ "log": [
+  [
+   2.58,
+   "sessionRoom",
+   "PUSHED",
+   "-2696 -> -2718"
+  ],
+  [
+   2.89,
+   "sessionRoom",
+   "PUSHED",
+   "-2718 -> -2740"
+  ],
+  [
+   3.12,
+   "sessionRoom",
+   "PUSHED",
+   "-2740 -> -2753"
+  ],
+  [
+   6.31,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2718"
+  ],
+  [
+   9.48,
+   "sessionRoom",
+   "PUSHED",
+   "-2718 -> -2753"
+  ],
+  [
+   12.47,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   12.72,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2753"
+  ],
+  [
+   14.74,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   18.93,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2753"
+  ],
+  [
+   19.39,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   19.99,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2753"
+  ],
+  [
+   20.69,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   23.13,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2718"
+  ],
+  [
+   23.4,
+   "sessionRoom",
+   "PUSHED",
+   "-2718 -> -2696"
+  ],
+  [
+   26.13,
+   "sessionRoom",
+   "PUSHED",
+   "-2696 -> -2753"
+  ],
+  [
+   29.94,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   30.51,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2709"
+  ],
+  [
+   31.47,
+   "sessionRoom",
+   "PUSHED",
+   "-2709 -> -2696"
+  ],
+  [
+   33.99,
+   "sessionRoom",
+   "PUSHED",
+   "-2696 -> -2753"
+  ],
+  [
+   36.63,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2673"
+  ],
+  [
+   36.9,
+   "sessionRoom",
+   "PUSHED",
+   "-2673 -> -2651"
+  ],
+  [
+   37.17,
+   "sessionRoom",
+   "PUSHED",
+   "-2651 -> -2709"
+  ],
+  [
+   39.02,
+   "sessionRoom",
+   "PUSHED",
+   "-2709 -> -2731"
+  ],
+  [
+   40.15,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2753"
+  ],
+  [
+   43.24,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   43.6,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2709"
+  ],
+  [
+   44.42,
+   "sessionRoom",
+   "PUSHED",
+   "-2709 -> -2753"
+  ],
+  [
+   46.29,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2718"
+  ],
+  [
+   46.56,
+   "sessionRoom",
+   "PUSHED",
+   "-2718 -> -2753"
+  ],
+  [
+   46.92,
+   "sessionRoom",
+   "PUSHED",
+   "-2753 -> -2731"
+  ],
+  [
+   50.41,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2673"
+  ],
+  [
+   50.75,
+   "sessionRoom",
+   "PUSHED",
+   "-2673 -> -2651"
+  ],
+  [
+   51.04,
+   "sessionRoom",
+   "PUSHED",
+   "-2651 -> -2687"
+  ],
+  [
+   53.61,
+   "sessionRoom",
+   "PUSHED",
+   "-2687 -> -2709"
+  ],
+  [
+   53.95,
+   "sessionRoom",
+   "PUSHED",
+   "-2709 -> -2731"
+  ],
+  [
+   59.4,
+   "sessionRoom",
+   "PUSHED",
+   "-2731 -> -2637"
+  ]
+ ]
+}

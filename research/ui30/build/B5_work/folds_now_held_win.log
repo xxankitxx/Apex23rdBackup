@@ -1,0 +1,973 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\folds_now_held_win.png
+during the watch {
+ "secs": 60,
+ "frames": 152,
+ "laid_out_frames": 152,
+ "longest_frame_ms": 1361,
+ "writes": {
+  "hidden": 0,
+  "pstate": 65
+ },
+ "publications": 115,
+ "without_packet": 69,
+ "over_2_2s": 18,
+ "over_4_5s": 0,
+ "oldest_s": 4,
+ "counts": {
+  "sessionZones": {
+   "BODY one line -> picture": 1,
+   "LABEL LIVE -> OLD": 7,
+   "LABEL OLD -> LIVE": 6
+  },
+  "sessionBreadth": {
+   "BODY one line -> picture": 1,
+   "LABEL LIVE -> OLD": 7,
+   "LABEL OLD -> LIVE": 6
+  },
+  "sessionQueue": {
+   "BODY one line -> picture": 1,
+   "LABEL LIVE -> OLD": 7,
+   "LABEL OLD -> LIVE": 6
+  },
+  "sessionRisk": {
+   "BODY one line -> picture": 1,
+   "LABEL LIVE -> OLD": 7,
+   "LABEL OLD -> LIVE": 6
+  },
+  "sessionRoom": {
+   "MOVED": 16,
+   "LABEL LIVE -> OLD": 7,
+   "LABEL OLD -> LIVE": 6
+  }
+ },
+ "log": [
+  [
+   0.78,
+   "sessionZones",
+   "BODY one line -> picture",
+   "Observer snapshot · 10:14:02 IST\n\nFive-second samples · green support · red resistance · b"
+  ],
+  [
+   0.79,
+   "sessionBreadth",
+   "BODY one line -> picture",
+   "Observer snapshot · 10:14:02 IST\n\n46 fresh independent candles. These averages weight one-"
+  ],
+  [
+   0.83,
+   "sessionQueue",
+   "BODY one line -> picture",
+   "Observer snapshot · 10:14:02 IST\n\nFull-quantity exit · 25450 PE · 780 units held · Top bid"
+  ],
+  [
+   0.85,
+   "sessionRisk",
+   "BODY one line -> picture",
+   "Observer snapshot · 10:14:02 IST\n\nMatched call and put observations in ±500 points. Change"
+  ],
+  [
+   3.9,
+   "sessionRoom",
+   "MOVED",
+   "185 -> 212"
+  ],
+  [
+   6.45,
+   "sessionRoom",
+   "MOVED",
+   "212 -> 41"
+  ],
+  [
+   6.46,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   6.46,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   6.46,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   6.47,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   6.47,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   8.6,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 185"
+  ],
+  [
+   8.6,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   8.6,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   8.61,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   8.63,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   8.63,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   13.76,
+   "sessionRoom",
+   "MOVED",
+   "185 -> 41"
+  ],
+  [
+   13.76,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   13.76,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   13.77,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   13.78,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   13.78,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   15.88,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 185"
+  ],
+  [
+   15.88,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   15.88,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   15.89,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   15.91,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   15.91,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   17.93,
+   "sessionRoom",
+   "MOVED",
+   "185 -> 41"
+  ],
+  [
+   17.93,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   17.93,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   17.94,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   17.95,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   17.95,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   19.78,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 212"
+  ],
+  [
+   19.78,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   19.78,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   19.79,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   19.81,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   19.81,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   21.96,
+   "sessionRoom",
+   "MOVED",
+   "212 -> 185"
+  ],
+  [
+   24.32,
+   "sessionRoom",
+   "MOVED",
+   "185 -> 232"
+  ],
+  [
+   26.22,
+   "sessionRoom",
+   "MOVED",
+   "232 -> 41"
+  ],
+  [
+   26.22,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   26.22,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   26.23,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   26.25,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   26.25,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   40.13,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 232"
+  ],
+  [
+   40.13,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   40.13,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   40.14,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   40.17,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   40.17,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   42.18,
+   "sessionRoom",
+   "MOVED",
+   "232 -> 41"
+  ],
+  [
+   42.18,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   42.18,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   42.18,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   42.19,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   42.19,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   44.69,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 232"
+  ],
+  [
+   44.69,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   44.69,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   44.69,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   44.72,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   44.72,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   48.11,
+   "sessionRoom",
+   "MOVED",
+   "232 -> 41"
+  ],
+  [
+   48.11,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   48.11,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   48.12,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   48.13,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   48.13,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   50.84,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 232"
+  ],
+  [
+   50.84,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   50.85,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   50.85,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   50.87,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   50.87,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   53.54,
+   "sessionRoom",
+   "MOVED",
+   "232 -> 41"
+  ],
+  [
+   53.54,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   53.54,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   53.55,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   53.57,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   53.58,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ]
+ ],
+ "clears": [],
+ "missing": [
+  [
+   5.94,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   6.75,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   7.24,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   7.65,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   13.37,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   14.21,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   14.47,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   14.71,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   14.91,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   17.88,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   18.25,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   18.85,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   26.17,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   26.62,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   27.75,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   28.08,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   28.35,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   29.47,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   29.79,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   30.13,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   30.49,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   30.87,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   31.25,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   31.84,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   32.13,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   32.59,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   33.39,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   33.5,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   33.98,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   34.1,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   34.35,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   34.95,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   35.22,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   35.6,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   36.04,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   36.67,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   36.94,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   37.07,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   37.66,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   37.91,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   38.15,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   38.38,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   38.63,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   38.75,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   39.06,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   42.1,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   42.52,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   42.7,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   43.38,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   47.99,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   48.48,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   49.39,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   49.67,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   50.06,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   53.41,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   54.05,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   54.87,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   55.15,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   55.5,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   55.81,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ]
+ ]
+}

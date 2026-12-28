@@ -1,0 +1,12 @@
+// K3: node calc.mjs FILE TAPE -> the calculator's answer for every publication the page took, kept in the scratch folder
+const [,,file,tape]=process.argv;process.argv=[process.argv[0],process.argv[1],tape,file,tape,'keep'];
+import fs from 'node:fs';import zlib from 'node:zlib';
+process.env.N='1';const log=console.log;console.log=()=>{};const m=await import('./compare.mjs');console.log=log;
+const seen=new Map(),pubs=[];
+const slimPos=p=>p&&Object.fromEntries(['id','src','key','strike','rr','lots','qty','t_in','fill_entry','entry','last','bid','ask','mark_stale','buy_fee','stop_spot','target_spot','on_spot','premium_stop_pct','premium_target_pct','hard_stop_pct','lock_pct','lock_trail_pct','best_prem','best_spot','max_hold_s','time_exit','unresolved','adjustment','stale','net_rs','net_pct','live_rs','hold_s','g'].map(k=>[k,p[k]]));
+const slimS=s=>({now:s.now,published_s:s.published_s,spot:s.spot,spot_chg:s.spot_chg,vix:s.vix,phase:s.phase,feed:s.feed,w0:s.w0,atm:s.atm,pos:slimPos(s.pos),pending:s.pending,book:s.book,inputs:s.conductor?.inputs,trades:(s.conductor?.trades||[]).map(t=>Object.fromEntries(['time_in','time_out','t_in','t_out','src','strike','rr','net_rs','fill_entry','fill_exit','qty','lots','hold_s','reason','fill_in','fill_out','true_fill','key','fees_rs','net_pct'].map(k=>[k,t[k]]))),parallel:(s.conductor?.parallel||[]).map(p=>p),leaders:s.conductor?.leaders,fut:s.fut,levels:s.levels,cond:s.voice?.hold?.cond,nowside:s.voice?.now,t:s.t});
+const id=h=>{let i=seen.get(h);if(i==null){i=pubs.length;seen.set(h,i);const e=h.e;pubs.push({T:h.T,status:e.status,f:Object.fromEntries(Object.entries(e.fields).map(([k,x])=>[k,x.value])),st:Object.fromEntries(Object.entries(e.fields).filter(([,x])=>x.state&&x.state!=='LIVE').map(([k,x])=>[k,x.state])),rows:e.rows.map(r=>[r.points,r.value]),stops:e.stops,line:e.line,uns:e.unsettled,near:e.near,nearSteady:e.nearSteady,sale:e.sale,checks:e.checks,s:slimS(h.s),v:h.v});}return i;};
+const out=m.samples.map(q=>({T:q.T,p:q.p,pub:q.pub,x:q.x,near:q.near.map(id)}));
+const J=JSON.stringify;const gz=zlib.createGzip(),w=fs.createWriteStream(`${process.env.K3OUT}/${file}.calc.gz`);gz.pipe(w);for(const p of pubs)gz.write('P'+J(p)+'\n');
+let last={};for(const q of out){const d={};for(const k in q.p)if(q.p[k]!==last[k])d[k]=q.p[k];last=q.p;gz.write('Q'+J({...q,p:d})+'\n');}gz.end();await new Promise(r=>w.on('finish',r));
+log(file,out.length,'samples',pubs.length,'publications');log(Object.keys(pubs.at(-1).f).join(' '));process.exit(0);

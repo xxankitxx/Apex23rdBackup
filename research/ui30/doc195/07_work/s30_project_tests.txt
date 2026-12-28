@@ -1,0 +1,18 @@
+platform win32 -- Python 3.13.0, pytest-9.1.0, pluggy-1.6.0
+strike_levels: D:\ApexOptions\research\ui30\doc195\07_work\new\strike_levels.py
+engine_main: D:\ApexOptions\research\ui30\doc195\07_work\new_restart\engine_main.py
+rootdir: D:\ApexOptions
+plugins: anyio-4.13.0
+collected 39 items
+
+tests\test_c12_trail_levels.py ...............                           [ 38%]
+tests\test176_oracle.py ....                                             [ 48%]
+tests\test172_probes.py ......                                           [ 64%]
+tests\test173_perf.py ......                                             [ 79%]
+tests\test174_clocks.py ........                                         [100%]
+
+============================= 39 passed in 27.14s =============================
+
+real	1m4.169s
+user	0m0.342s
+sys	0m0.811s

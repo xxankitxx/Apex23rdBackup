@@ -1,0 +1,6 @@
+one jump from 103 to 98      : [('day low', 'DOWN', 100.0, 98.0)]
+a slide 103 .. 98 in 0.2 steps: []
+
+real	0m4.368s
+user	0m0.062s
+sys	0m0.218s

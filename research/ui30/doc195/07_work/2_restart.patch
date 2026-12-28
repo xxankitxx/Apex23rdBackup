@@ -1,0 +1,61 @@
+diff --git a/apex/engine_main.py b/apex/engine_main.py
+index 6eb3d07..15e9d23 100644
+--- a/apex/engine_main.py
++++ b/apex/engine_main.py
+@@ -1228,7 +1228,8 @@ class Engine:
+                   "impulse": self.impulse.dump(),
+                   "fspot_hist": list(self.fspot_hist), "impulse_f": self.impulse_f.dump(),
+                   "basis_f": list(self._basis_f), "basis_med": self._basis_med,
+-                  "day_state": self.day_state.dump() if self.day_state is not None else None}
++                  "day_state": self.day_state.dump() if self.day_state is not None else None,
++                  "strike_lv": self.strike_lv.dump() if getattr(self, "strike_lv", None) is not None else None}
+             path = self._warm_path(self.day)
+             tape = st["summit_v2"].pop("tape", None)
+             if tape is None:
+@@ -1296,6 +1297,8 @@ class Engine:
+                 self._basis_med = st.get("basis_med")
+             self._day_hi, self._day_lo = st.get("day_hi"), st.get("day_lo")
+             self._hist_cols = None
++            if getattr(self, "strike_lv", None) is not None:   # 25 Dec (docs/195 5.1): a restart emptied every option's day
++                self._safe("strike levels restore", lambda: self.strike_lv.load(st.get("strike_lv")))   # high and low
+             self.ev("SYSTEM", f"restart: regime and price histories restored ({age:.0f} s old)")
+         except Exception:
+             log("warm state restore: " + traceback.format_exc().strip().splitlines()[-1])
+diff --git a/tests/test_strike_levels_195.py b/tests/test_strike_levels_195.py
+index 5195bce..ca70b14 100644
+--- a/tests/test_strike_levels_195.py
++++ b/tests/test_strike_levels_195.py
+@@ -208,3 +208,33 @@ def test_the_state_goes_through_a_restart():
+     for st in (sl.dump(), None, {}, {"day": "2026-12-28", "v": -1, "s": {K: 1}}):
+         other.load(st)
+         assert other.s == {}                                                  # never another day's, never another form
++
++
++def test_the_engine_keeps_the_levels_over_a_restart(tmp_path, monkeypatch):
++    import time
++    from collections import deque
++    monkeypatch.setattr(config, "PAPER_DIR", str(tmp_path))
++
++    def bare():
++        e = em.Engine.__new__(em.Engine)
++        e._reset_fwd()
++        e.mode, e.day, e.now_dt = "live", "2026-12-24", datetime(2026, 12, 24, 12, 50, tzinfo=config.IST)
++        e.now_s, e.said = time.time() - 1., []
++        e.ev = lambda *a: e.said.append(a)
++        e.regime, e.impulse = em.Regime(), em.ImpulseWindow(config.PB_WINDOW_S)
++        e.fut_hist, e.spot_hist, e._day_hi, e._day_lo, e.day_state = deque(), deque(), 25400., 25300., None
++        e.strike_lv = slm.StrikeLevels("2026-12-24")
++        return e
++    a = bare()
++    _peak(a.strike_lv)
++    a._save_warm()
++    b = bare()
++    b._day_hi = None
++    b._restore_warm("2026-12-24")
++    assert b.strike_lv.s[K]["hi"] == 110.0 and b._day_hi == 25400. and "restored" in b.said[0][1]
++    a.strike_lv.dump = lambda: {"day": "2026-12-24", "v": slm.STATE_V}        # a damaged part: the rest still comes back
++    a._save_warm()
++    c = bare()
++    c._day_hi, c._err_t = None, {}
++    c._restore_warm("2026-12-24")
++    assert c.strike_lv.s == {} and c._day_hi == 25400. and "restored" in c.said[0][1]

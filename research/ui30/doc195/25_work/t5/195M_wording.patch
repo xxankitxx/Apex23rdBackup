@@ -1,0 +1,21 @@
+--- a/docs/195M_SEARCHABLE_TRADE_REVIEW_25DEC.html
++++ b/docs/195M_SEARCHABLE_TRADE_REVIEW_25DEC.html
+@@ -2360,5 +2360,6 @@
+   r.dataset.book=NAMES[code]||code;per[r.dataset.book]=(per[r.dataset.book]||0)+1;name.textContent=r.dataset.book;cell.append(' · '+code);
+-  r.rs=+out.textContent.replace('−','-').replace(/[+,]/g,'');r.inferred=r.querySelector('summary').textContent.includes('Inferred');
++  r.rs=+out.textContent.replace('−','-').replace(/[+,]/g,'');r.inferred=r.querySelector('summary').textContent.includes('Inferred');
++  if(r.inferred)for(const s of r.querySelectorAll('summary small'))if(s.textContent.includes('Inferred'))s.textContent=s.textContent.replace('Inferred','event log');
+   // The search reads facts only. The advice sentences repeat words such as "pullback" on other books' trades.
+-  r.facts=[r.dataset.date,+d[2]+' '+MONTHS[+d[1]]+' '+d[0],when.textContent,when.textContent.replace(/^0/,''),what.textContent,what.textContent.endsWith('PE')?'put':'call',r.dataset.book,code,path.textContent,r.querySelector('.body p b').textContent,r.rs<0?'loss lost':'win won',r.inferred?'inferred':'export'].join(' | ').toLowerCase();
++  r.facts=[r.dataset.date,+d[2]+' '+MONTHS[+d[1]]+' '+d[0],when.textContent,when.textContent.replace(/^0/,''),what.textContent,what.textContent.endsWith('PE')?'put':'call',r.dataset.book,code,path.textContent,r.querySelector('.body p b').textContent,r.rs<0?'loss lost':'win won',r.inferred?'event log inferred':'export'].join(' | ').toLowerCase();
+   // The saved quotes do not match the price paid: no first mark and no best move can be shown for these.
+@@ -2367,3 +2368,3 @@
+ }
+-book.id='book';book.setAttribute('aria-label','Book');
++for(const s of document.querySelectorAll('.card .sub'))if(s.textContent.includes('16 inferred'))s.textContent='318 in the day files, 16 in the event log only';book.id='book';book.setAttribute('aria-label','Book');
+ book.innerHTML='<option value="">All books</option>'+Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([n,c])=>'<option value="'+n+'">'+n+' · '+c+' trades</option>').join('');day.after(book);find.placeholder='Book, strike, call, 24 Dec, 09:28…';
+@@ -2371,3 +2372,3 @@
+ const odd=c=>/[a-z0-9]/.test(c||' '),hit=(f,q)=>{for(let i=f.indexOf(q);i>=0;i=f.indexOf(q,i+1))if(!odd(f[i-1])&&(q.length>3||!odd(f[i+q.length])))return true;return !q};
+-function apply(){let n=0,lost=0,sum=0,inf=0;const q=find.value.toLowerCase().trim();for(const r of rows){r.hidden=!!((day.value&&day.value!==r.dataset.date)||(book.value&&book.value!==r.dataset.book)||(state.value&&!r.dataset.state.split(' ').includes(state.value))||!hit(r.facts,q));if(!r.hidden){n++;lost+=r.rs<0;sum+=r.rs;inf+=r.inferred}}document.querySelector('#count').textContent=lost+' lost of '+n+' · '+rs(sum)+(inf?' · '+inf+' inferred':'')}
++function apply(){let n=0,lost=0,sum=0,inf=0;const q=find.value.toLowerCase().trim();for(const r of rows){r.hidden=!!((day.value&&day.value!==r.dataset.date)||(book.value&&book.value!==r.dataset.book)||(state.value&&!r.dataset.state.split(' ').includes(state.value))||!hit(r.facts,q));if(!r.hidden){n++;lost+=r.rs<0;sum+=r.rs;inf+=r.inferred}}document.querySelector('#count').textContent=lost+' lost of '+n+' · '+rs(sum)+(inf?' · '+inf+' from the event log':'')}
+ for(const f of [day,book,state,find])f.addEventListener('input',apply);

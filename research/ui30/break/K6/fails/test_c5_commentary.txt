@@ -1,0 +1,19 @@
+......F                                                                  [100%]
+================================== FAILURES ===================================
+______________________________ test_performance _______________________________
+
+    def test_performance():
+        c = cm.Commentary("2026-10-21", templates=TEMPLATES, paper_dir=None)
+        f = _full_facts()
+        t0 = time.perf_counter()
+        for s in range(0, 500):
+            c._verdict(_ctx(s), f, 12.0)
+            c._select(_ctx(s), f)
+        per = (time.perf_counter() - t0) / 500 * 1000
+>       assert per < 1.5, f"{per:.2f} ms per evaluation"
+E       AssertionError: 2.56 ms per evaluation
+E       assert 2.557920799998101 < 1.5
+
+tests\test_c5_commentary.py:140: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_c5_commentary.py::test_performance - AssertionError: 2.56 m...

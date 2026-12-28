@@ -1,0 +1,1 @@
+[{"name": "s_frozen_fix", "scenario": "close", "q": {"warm": 120, "at": "15:31:30"}, "plan": {"frozen": [30]}, "open": -30, "until": 70, "texts": [20, 34, 36, 50, 65], "pics": [45, 65]}]

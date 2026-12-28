@@ -1,0 +1,49 @@
+panel,question,when,useful,clear,true,alive,words,verdict,new_words
+Red stale banner #stale,Is what I see frozen?,any,5,3,5,5,31,KEEP AND SHRINK,PRICES FROZEN 12 s / LOGIN REFUSED: save today's token (rest in a fold)
+Laptop alert #laptopalert,Is the laptop about to fail me?,any,5,4,5,5,20,KEEP,CHARGER OUT 38 % (red) and CLOCK SLOW (separate line); do not cover the total
+Trade flash #tradeflash,Did we just buy or sell?,signal/after,5,1,4,0,14,KEEP (move to the top),"BOUGHT 25500 PUT Pullback / SOLD −₹13,464"
+Brand + Paper live badge,"Is this the real page, paper money?",never,2,4,5,5,3,KEEP,PAPER · LIVE
+Sound button #snd,Will I hear a trade?,before,3,2,3,5,2,KEEP,Tab sound: OFF (engine speaker still plays)
+Nifty futures #fut,Where is Nifty (future) now?,all,3,4,5,5,4,KEEP AND SHRINK,"25,440 +52"
+Spot tile,Where is the index the books trade on?,all,4,3,5,5,6,KEEP (biggest market figure),"SPOT 25,418 +48; drop the 12-min range"
+ATM CE tile,What does the call cost?,before,3,4,5,5,6,KEEP AND SHRINK,"CALL 25,400 · 118.40"
+ATM PE tile,What does the put cost?,before,3,4,5,5,6,KEEP AND SHRINK,"PUT 25,400 · 97.60"
+HELD tag on ATM tile,Is the at-the-money option mine?,holding,1,3,5,1,1,KEEP,HELD
+VIX tile,Is fear rising?,before,2,4,5,5,4,MERGE INTO one VOLATILITY tile,VOL VIX 12.4 · IV 10.1
+ATM IV tile,Are options getting dearer?,before/holding,2,3,5,5,4,MERGE INTO one VOLATILITY tile,(see VIX)
+Clock tile + chip + ring,May the account still buy; how long left?,all,4,3,1,5,6,KEEP,09:39 · BUYS UNTIL 14:45 / PAUSED
+Money: capital and day result,How much have I made today?,all,5,2,4,5,12,KEEP,"TODAY +₹18,631; under it CAPITAL ₹1,18,631"
+Feed health line,Can I trust the prices?,any,4,1,4,5,16,KEEP AND SHRINK,green light FEED OK / amber SLOW / red FROZEN
+Navigation links,Take me to a panel,all,2,4,5,5,5,KEEP,Trade Accounts Scores Forecast Trades
+Panels menu #liveJump,Take me to any panel,all,2,2,5,5,45,KEEP AND SHRINK,only panels now on the page
+Band: flat line,Am I in a trade; what happened last?,before,4,3,5,5,15,KEEP,"NO TRADE · 4 today: 2 lost 2 won · Last −₹2,054 time limit"
+Band: pending line,Is a buy on its way?,signal,4,3,5,1,14,KEEP,BUYING 25500 PUT · Pullback
+Band: contract badge + LONG + PUTS,What do I hold?,holding,5,3,5,5,4,KEEP AND SHRINK,25500 PUT (LONG and red PUTS arrow go)
+Band: book line,Which book took it?,holding,5,3,5,5,10,KEEP (bigger),"full book name, second largest text"
+Band: state tag,Good or bad now?,holding,4,3,3,5,2,KEEP,IN PROFIT / IN LOSS / NEAR STOP / LOCKED / PRICE OLD
+Band: fill line,At what price did I buy?,after,2,1,5,5,23,FOLD LOW,Bought 09:28 at 135.70
+Band: profit block,How much am I up or down?,holding,5,2,3,5,30,KEEP,"+₹11,265 (account) · +8.1 %"
+"Band: stop rail, Pullback",How near are stop and target?,holding,5,4,4,5,6,KEEP,STOP 122.5 · NOW 151.6 · TARGET 163.4 + NEAR STOP
+"Band: stop rail, Opening range",How near is the stop?,holding,5,1,1,5,24,KEEP (redraw on the option price),SELLS AT 135.50 · NOW 178.9 · floor 167.76
+Band: lock row,Is some profit safe?,holding,4,3,5,2,12,MERGE INTO stop rail,FLOOR 167.76
+"Band: chips (paused, exit pending)",Is an exit waiting?,holding,4,2,5,1,18,KEEP,SELLING: waiting for a price
+Band: Entry/Now/Best + price line,How has it moved?,holding,4,4,4,5,6,KEEP,ENTRY NOW BEST + line
+Card part 1: trades like this ended in profit,How often did such trades win?,holding,3,3,4,4,31,MERGE INTO total score card,WON BEFORE 39 of 70
+Card part 2: premium movement,How much has it moved?,holding,1,3,4,4,14,REMOVE FROM SIGHT,(own line already says it)
+Card part 3: likely range,How sure is the 54 %?,never,1,2,4,4,2,FOLD LOW,-
+Signal taken as given row,(none I can write),never,0,1,5,5,14,REMOVE FROM SIGHT,-
+How to read this estimate (fold),What does it count?,never,1,3,4,5,5,MERGE INTO one How-to fold,How to read this
+Entry scenarios fold: stop or target / how far,What had to happen for +20 %?,holding,2,2,4,4,6,FOLD LOW,keep figure only: 49 Nifty points to target
+Exit plan chip row (ratchet map),What are the exits?,holding,2,2,4,5,11,REMOVE FROM SIGHT (rail owns it),-
+Entry evidence & exit plan (fold),Why did it buy?,after,2,2,3,5,6,FOLD LOW,Why it bought
+Tile Lots,How big?,holding,3,4,5,5,4,MERGE: one size line,"11 lots · 715 · ₹97,093 in · ₹2,907 left"
+Tile Quantity,How many units?,holding,3,4,5,5,3,MERGE: one size line,(see Lots)
+Tile Capital deployed,How much is in?,holding,3,4,5,5,4,MERGE: one size line,(see Lots)
+Tile Cash left,How much is out?,holding,1,4,5,5,6,MERGE: one size line,(see Lots)
+Tile Delta,How fast does it follow Nifty?,holding,2,2,4,5,4,FOLD LOW as rupees,₹400 per Nifty point
+Tile Theta/min,What does waiting cost?,holding,3,2,4,5,7,KEEP AND SHRINK,WAITING COSTS ₹36 a minute
+Tile IV,Is it dearer than at entry?,holding,2,3,4,5,5,FOLD LOW,-
+Tile In trade,How long in?,holding,3,5,5,5,3,MERGE INTO exit clock bar,10 of 30 min (bar)
+Tile Exit clock,When must it sell?,holding,5,4,5,5,6,KEEP (move to first screen),SELLS IN 19:10
+Band: receipt (60 s),What did I just make?,after,5,2,5,5,33,KEEP AND SHRINK,"SOLD −₹13,464 · Pullback 25400 PUT · STOP · 4 min"
+#liveAccounts five cards,Which account version is ahead?,after,2,1,4,5,125,"KEEP AND SHRINK, below the scores","one line each: name, rupees"

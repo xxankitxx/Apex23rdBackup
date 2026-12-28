@@ -1,0 +1,33 @@
+## held | 25500 Put -8.49 · Mixed · 80.8% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:37:17 
+   on/off 14 posCall+ pos+ liveAccounts+ peerBooks+ heldcard+ insContent+ insCall+ insDetails+ sessionEvidence+ insWatch+ tcard+ agree+ voicecard+ netForecast+ 
+   moves header:131>151 top_LIVE:null>1494 top_decision:null>2237 top_trades:2099>3550 top_decision:2237>2743 top_trades:3550>4057
+## guard | Scores paused · data guard · feed silent: no quote on any instrument for 3 s · 10s of clean data still needed 
+   on/off 0  
+   moves 
+## held | 25500 Put -13 · Mixed · 87.3% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:37:45 
+   on/off 0  
+   moves 
+## stale | Scores paused · waiting for fresh evidence 
+   on/off 1 stale+ 
+   moves top_LIVE:1494>1561 top_decision:2743>2810 top_trades:4057>4123
+## held | 25500 Put -2.01 · Mixed · 85.16% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:38:06 
+   on/off 1 stale- 
+   moves top_LIVE:1561>1494 top_decision:2810>2743 top_trades:4123>4057
+## lag | Market lag unavailable or outside the verified range 
+   on/off 0  
+   moves 
+## held | 25500 Put -1.17 · Mixed · 84.07% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:38:21 
+   on/off 0  
+   moves 
+## thin | 25500 Put -6.25 pts observed · 58% covered5/6 factors · Nifty 0/50 fresh · Tab · 09:38:31 
+   on/off 0  
+   moves 
+## held | 25500 Put +6.93 · Mixed · 80.59% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:38:37 
+   on/off 0  
+   moves 
+## flat | 25400 Call +10.36 · Mixed · 81.33% coveredATM · 25400 Put · Awaiting inputs · 0% covered6/6 factors · Nifty 0/ 
+   on/off 5 peerBooks- heldcard- tcard- agree- netForecast- 
+   moves top_LIVE:1494>542 top_decision:2743>1078 top_trades:4057>2391 top_trades:2391>2380 top_trades:2380>2383
+## held | 25500 Put +20.21 · Mixed · 81.66% covered6/6 factors · Nifty 0/50 fresh · Tab · 09:38:51 
+   on/off 5 peerBooks+ heldcard+ tcard+ agree+ netForecast+ 
+   moves top_LIVE:542>1494 top_decision:1078>2237 top_trades:2383>3955 top_decision:2237>2743 top_trades:3955>4461

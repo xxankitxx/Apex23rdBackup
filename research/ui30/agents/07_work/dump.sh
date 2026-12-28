@@ -1,0 +1,1 @@
+"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --user-data-dir="D:/ApexOptions/research/ui30/agents/07_work/chrome" --allow-file-access-from-files --window-size=1280,880 --dump-dom "file:///D:/ApexOptions/research/ui30/agents/07_work/demo.html" 2>/dev/null | grep -E "paints ·|number only, with layout: median [0-9]" | sed "s,.*monospace.>,,"

@@ -1,0 +1,260 @@
+'use strict';
+// docs/187 (23 Dec): the ideas observer's own log, the snapshot swap, the open day record and
+// the snapshot interval. Generated publications only; the pipe, the clock and (except in the
+// one real-disk case, which uses the temp folder) the disk are simulated in memory.
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),os=require('node:os');
+const {EventEmitter}=require('node:events');
+const current=path.join(__dirname,'..','apex','session_evidence.cjs');
+const before=path.join(__dirname,'..','research','live23dec','pre','apex_session_evidence.cjs');
+const apex=path.dirname(current);
+const day='2026-12-23',base=Date.parse(day+'T10:00:00+05:30')/1000;
+const clock=t=>new Date((t+19800)*1000).toISOString().slice(0,19).replace('T',' ');
+const realNow=Date.now;
+function rig({script=current,env={},timers=false,hrtime=null,disk=null}={}){
+  const r={now:base,stored:new Map(),logs:'',denials:0,code:'EBUSY',err:[],queue:[],pipe:null,appendCalls:0};
+  const fake={
+    statSync(p){
+      if(path.extname(p)==='.jsonl')return {size:Buffer.byteLength(r.logs)};
+      return {size:r.stored.has(p)?Buffer.byteLength(r.stored.get(p)):Infinity};
+    },
+    readFileSync:p=>r.stored.get(p),
+    writeFileSync:(p,data)=>r.stored.set(p,String(data)),
+    appendFileSync(p,data){r.appendCalls++;r.logs+=data;},
+    renameSync(p,to){
+      if(r.denials-->0)throw Object.assign(Error('locked'),{code:r.code});
+      r.stored.set(to,r.stored.get(p));r.stored.delete(p);
+    },
+    unlinkSync:p=>r.stored.delete(p)
+  };
+  r.dir=disk||'generated';r.snap=path.join(r.dir,'current.json');
+  r.read=()=>JSON.parse(disk?fs.readFileSync(r.snap,'utf8'):r.stored.get(r.snap));
+  r.rows=()=>(disk?fs.readFileSync(path.join(disk,day+'.jsonl'),'utf8'):r.logs).trim().split('\n').filter(Boolean).map(JSON.parse);
+  const proc={pid:1,version:'vTEST',env:{APEX_OBSERVER_NS:'123',APEX_GATEWAY_BUILD_ID:'abcd1234',...env},
+    stderr:{write:x=>{r.err.push(String(x));return true;}}};
+  if(hrtime)proc.hrtime={bigint:hrtime};
+  const tm=timers?{set:(fn,ms)=>{const h={fn,ms,off:false};r.queue.push(h);return h;},clear:h=>{h.off=true;},every:()=>null}:null;
+  // Run the retries that are still wanted, earliest first, as the real timers would between publications.
+  r.runTimers=(limit=Infinity)=>{
+    for(const h of r.queue.splice(0).sort((a,b)=>a.ms-b.ms))if(!h.off&&h.ms<=limit)h.fn();
+  };
+  r.start=()=>{
+    r.pipe?.emit('close');r.pipe=new EventEmitter();
+    const m={exports:{}};
+    const real={...fs,appendFileSync(...a){r.appendCalls++;return fs.appendFileSync(...a);}};
+    const load=id=>id==='node:fs'?(disk?real:fake):id==='node:readline'?{createInterface:()=>r.pipe}:id==='node:path'?path:
+      (delete require.cache[require.resolve(id)],require(id));
+    Date.now=()=>r.now*1000;
+    new Function('require','module','__dirname','process',fs.readFileSync(script,'utf8'))(load,m,apex,proc);
+    m.exports.main(r.dir,r.dir,'_42006',tm);
+  };
+  r.send=(sequence,offset,extra={},received=offset)=>{
+    r.now=base+received;
+    const t=base+offset;
+    const s={mode:'live',now:clock(t),published_s:t,atm:25000,w0:'2026-12-24',reconnects:0,
+      feed:'LIVE',health:{lag_s:.1},blackout:{on:false,gaps_today:0},heroes:[],trades:[],
+      champion:'conductor',conductor:{features:[]},pos:null,...extra};
+    Date.now=()=>r.now*1000;
+    r.pipe.emit('line',sequence+'\t'+JSON.stringify(s));
+  };
+  r.stop=()=>{r.pipe?.emit('close');r.pipe=null;Date.now=realNow;};
+  r.start();
+  return r;
+}
+const pos={key:'NIFTY|OPT|2026-12-24|25000|CE',t_in:base+3.1,trigger_t:base+3,rr:'CE',strike:25000,src:'test',qty:65,entry:100};
+const closed={...pos,t_out:base+7.2,exit_trigger_t:base+7,exit:104,pnl_rs:260,why:'TEST exit'};
+// Flat, a fill, held seconds with two publications a second, an exit, flat again, the session's end.
+function day1(r){
+  let seq=0;
+  const pub=(offset,extra)=>r.send(seq+=2,offset,extra);
+  for(const t of [0,.5,1,1.5,2,2.5])pub(t);
+  for(const t of [3.2,3.7,4.2,4.7,5.2,5.7,6.2,6.7])pub(t,{pos});
+  pub(7.3,{trades:[closed]});pub(7.8,{trades:[closed]});
+  for(const t of [8.2,9.2,10.2,11.2])pub(t,{trades:[closed]});
+  pub(12.2,{trades:[closed],phase:'CLOSED',feed:'DONE'});
+}
+let passed=0,failed=0;
+function test(name,fn){
+  try{fn();passed++;console.log('PASS',name);}
+  catch(e){failed++;console.error('FAIL',name,e.message);}
+  finally{Date.now=realNow;}
+}
+
+test('rows, journal and snapshot are the same as before the change for the same publications',()=>{
+  if(!fs.existsSync(before)){console.log('     (skipped: the pre-change copy is not on this disk)');return;}
+  // One after the other: the page modules read the one global window of the observer that loaded last.
+  const a=rig({script:before});day1(a);
+  const b=rig();day1(b);
+  // docs/194: four fields are added at the end of a row. Nothing that was there changes.
+  const added=['call','pause','input','vectors'],strip=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!added.includes(k)));
+  const ra=a.rows(),full=b.rows(),rb=full.map(strip);
+  assert.ok(full.every((r,i)=>Object.keys(r).slice(0,Object.keys(rb[i]).length).join()===Object.keys(rb[i]).join()));
+  assert.ok(ra.length>=12,'the stream produced '+ra.length+' rows');
+  assert.equal(rb.length,ra.length);
+  for(let i=0;i<ra.length;i++){
+    assert.deepEqual(Object.keys(rb[i]),Object.keys(ra[i]),'row '+i+' fields and their order');
+    for(const k of Object.keys(ra[i]))assert.deepEqual(rb[i][k],ra[i][k],'row '+i+' field '+k);
+  }
+  assert.equal(rb.map(r=>JSON.stringify(r)+'\n').join(''),a.logs);                                   // byte for byte
+  assert.ok(rb.some(r=>r.stages),'a trade stage was written');
+  assert.ok(rb.every(r=>r.evidenceSchema===185));
+  const sa=a.read(),sb=b.read();
+  assert.ok(sb.journal.stages.length>=1&&sb.journal.stages[0][1].fill&&sb.journal.stages[0][1].close,'fill and close stages');
+  assert.deepEqual(sb.journal,sa.journal);
+  const size=x=>x.replace(/"bytes":\d+/,'"bytes":0');         // the count of the day's file is larger, nothing else
+  assert.equal(size(b.stored.get(b.snap)),size(a.stored.get(a.snap)));
+  a.stop();b.stop();
+});
+
+test('worker log: start, session, a failure with its place, the end; never a publication',()=>{
+  const r=rig();
+  r.send(2,0);
+  assert.match(r.err[0],/^2026-12-23 10:00:00\.000 observer started · process 1 · node vTEST · no usable snapshot on disk\n$/);
+  assert.match(r.err[1],/observer session 2026-12-23 · clean start\n$/);
+  r.denials=1;r.code='ENOSPC';r.send(4,1,{secret:'DO-NOT-LOG'});
+  assert.match(r.err[2],/^2026-12-23 10:00:01\.000 observer failure 1 writing the snapshot · Error: locked · at /);
+  assert.equal(r.read().at,base);
+  r.send(6,2);assert.equal(r.read().health.snapshotFailures,1);
+  r.pipe.emit('close');r.pipe=null;
+  assert.match(r.err.at(-1),/observer input closed by the gateway after 3 publications/);
+  assert.ok(r.err.some(l=>/observer work over \d+ s: 3 publications, 3 rows · processor ms a second: parse /.test(l)));
+  assert.ok(r.err.every(l=>!l.includes('DO-NOT-LOG')&&!l.includes('published_s')&&l.length<420&&l.endsWith('\n')));
+  r.stop();
+});
+
+test('a publication that takes over a second is logged once with where the time went',()=>{
+  let t=0n,step=0n;
+  const r=rig({hrtime:()=>(t+=step)});
+  r.send(2,0);
+  assert.equal(r.err.filter(l=>l.includes('slow publication')).length,0);
+  step=300000000n;                                  // every look at the clock is 300 ms later
+  r.send(4,1);
+  const slow=r.err.filter(l=>l.includes('slow publication'));
+  assert.equal(slow.length,1);
+  assert.match(slow[0],/^2026-12-23 10:00:01\.000 observer slow publication \d{4} ms · parse 300, files 300, calc 300, sample 300, row 300, snapshot 300 · sequence 4 · \d+ KB/);
+  // The first ten are each listed, then one a minute with the number held back.
+  for(let i=0;i<14;i++)r.send(6+2*i,2+i);
+  assert.equal(r.err.filter(l=>l.includes('slow publication')).length,10);
+  step=0n;t+=61000000000n;r.send(40,20);step=300000000n;r.send(42,21);
+  assert.match(r.err.filter(l=>l.includes('slow publication')).at(-1),/· 5 more not listed/);
+  r.stop();
+});
+
+test('a reader holding the snapshot delays the swap, it does not fail it',()=>{
+  const r=rig({timers:true});
+  r.send(2,0);assert.equal(r.read().at,base);
+  r.denials=5;r.send(4,1);                           // three quick tries refused
+  assert.equal(r.read().at,base);assert.equal(r.denials,2);
+  r.runTimers();                                    // two more refusals, then the reader lets go
+  assert.equal(r.read().at,base+1);
+  r.send(6,2);
+  assert.equal(r.read().at,base+2);
+  assert.equal(r.read().health.snapshotFailures,0);assert.equal(r.read().health.failures,0);
+  assert.equal(r.rows().length,3);
+  assert.ok(!r.err.some(l=>l.includes('failure')));
+  r.stop();
+});
+
+test('the next publication replaces a swap that is still waiting, with one row a second',()=>{
+  const r=rig({timers:true});
+  r.send(2,0);
+  r.denials=3;r.send(4,1);assert.equal(r.read().at,base);
+  r.send(6,1.5);                                    // same second, the reader has gone
+  assert.equal(r.read().at,base+1.5);
+  r.runTimers();assert.equal(r.read().at,base+1.5);  // the cancelled retries do nothing
+  assert.equal(r.rows().length,2);assert.equal(r.read().health.snapshotFailures,0);
+  r.stop();
+});
+
+test('refused for a whole second, or for another reason, is still a counted failure',()=>{
+  let t=0n;
+  const r=rig({timers:true,hrtime:()=>t});
+  r.send(2,0);
+  r.denials=1e9;
+  r.send(4,1);t+=500000000n;r.send(6,1.5);
+  assert.equal(r.err.filter(l=>l.includes('failure')).length,0);
+  t+=500000000n;r.send(8,2);                         // one second after the first refusal
+  assert.equal(r.err.filter(l=>/failure 1 writing the snapshot · Error: locked/.test(l)).length,1);
+  r.denials=0;t+=500000000n;r.send(10,2.5);
+  assert.equal(r.read().at,base+2.5);
+  assert.equal(r.read().health.snapshotFailures,1);assert.equal(r.read().health.failures,1);
+  // The last retry of a waiting swap refused with nothing after it: counted there.
+  r.denials=1e9;t+=5000000000n;r.send(12,8);r.runTimers();
+  assert.ok(r.err.some(l=>l.includes('snapshot not placed · Error: locked')));
+  r.denials=0;r.send(14,9);
+  assert.equal(r.read().health.snapshotFailures,2);
+  // Not a lock: no waiting at all.
+  r.denials=1;r.code='ENOSPC';r.send(16,10);
+  r.send(18,11);assert.equal(r.read().health.snapshotFailures,3);
+  r.stop();
+});
+
+test('a swap still waiting when the input closes gets a last try',()=>{
+  const r=rig({timers:true});
+  r.send(2,0);r.denials=3;r.send(4,1);
+  assert.equal(r.read().at,base);
+  r.pipe.emit('close');r.pipe=null;
+  assert.equal(r.read().at,base+1);
+  r.stop();
+});
+
+test('restart in the session carries on; the next morning starts clean with yesterday\'s files present',()=>{
+  const r=rig();
+  day1(r);
+  const rows=r.rows().length,journal=r.read().journal;
+  r.start();                                        // the gateway restarted the worker
+  r.send(100,14.2,{trades:[closed]});
+  assert.match(r.err.find(l=>l.includes('carried on')),/observer session 2026-12-23 · carried on from 10:00:11 · start 2/);
+  assert.equal(r.read().health.starts,2);assert.deepEqual(r.read().journal,journal);
+  r.start();                                        // 24 Dec, the same folder
+  r.send(2,86400);r.send(4,86401);
+  assert.match(r.err.at(-1),/observer session 2026-12-24 · clean start · the snapshot on disk is from 2026-12-23/);
+  const s=r.read();
+  assert.equal(s.day,'2026-12-24');assert.equal(s.health.starts,1);assert.equal(s.health.failures,0);
+  assert.equal(s.journal.entries.length,0);assert.equal(s.analysis.counts.n,2);
+  assert.equal(r.rows().length,rows+3);             // one after the restart, two the next morning
+  assert.ok(!r.err.some(l=>l.includes('failure')||l.includes('uncaught')));
+  r.stop();
+});
+
+test('the snapshot interval: one second unless set; set, the row is still every second and a trade is never delayed',()=>{
+  const plain=rig();
+  for(let i=0;i<4;i++)plain.send(2+2*i,i);
+  assert.equal(plain.read().at,base+3);plain.stop();
+  const r=rig({env:{APEX_OBSERVER_SNAPSHOT_S:'5'}});
+  for(let i=0;i<5;i++){r.send(2+2*i,i);assert.equal(r.read().at,base);}
+  assert.equal(r.rows().length,5);
+  r.send(12,5);assert.equal(r.read().at,base+5);    // five seconds on
+  r.send(14,6);assert.equal(r.read().at,base+5);
+  const held={...pos,t_in:base+6.9,trigger_t:base+6.8};
+  r.send(16,7,{pos:held});assert.equal(r.read().at,base+7);       // a fill: at once
+  r.send(18,8,{pos:held});assert.equal(r.read().at,base+8);       // held: every second
+  r.send(20,9,{trades:[{...closed,...held,t_out:base+8.9,exit_trigger_t:base+8.8}]});
+  assert.equal(r.read().at,base+9);                               // the sale: at once
+  assert.equal(r.rows().length,10);
+  assert.deepEqual(r.rows().map(x=>Math.floor(x.at-base)),[0,1,2,3,4,5,6,7,8,9]);
+  for(const bad of ['0','11','2.5','x'])assert.equal((q=>{q.send(2,0);q.send(4,1);const at=q.read().at;q.stop();return at;})(rig({env:{APEX_OBSERVER_SNAPSHOT_S:bad}})),base+1);
+  r.stop();
+});
+
+test('on a real disk the day record is one open file: every row whole, the counted size exact',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'observer187-'));
+  try{
+    const r=rig({disk:dir});
+    day1(r);
+    const file=path.join(dir,day+'.jsonl');
+    assert.equal(r.appendCalls,0);
+    const rows=r.rows();
+    assert.ok(rows.length>=12);
+    assert.equal(r.read().health.bytes,fs.statSync(file).size);
+    assert.equal(r.read().health.detailFailures,0);
+    r.start();                                      // a restart appends to the same file
+    r.send(100,14.2,{trades:[closed]});
+    assert.equal(r.rows().length,rows.length+1);
+    assert.equal(r.read().health.bytes,fs.statSync(file).size);
+    r.stop();
+    fs.rmSync(dir,{recursive:true});                // nothing is left open
+    assert.ok(!fs.existsSync(dir));
+  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+console.log({passed,failed});
+process.exitCode=failed?1:0;

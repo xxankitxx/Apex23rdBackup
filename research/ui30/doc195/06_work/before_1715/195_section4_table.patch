@@ -1,0 +1,27 @@
+--- a/docs/195_FULL_PERIOD_TRADES_AND_DYNAMIC_LEVELS_25DEC.md
++++ b/docs/195_FULL_PERIOD_TRADES_AND_DYNAMIC_LEVELS_25DEC.md
+@@ -126,16 +126,16 @@
+ 
+ A trade-level profit lock cannot protect money already booked and then lost on later independent entries. Give those events separate explanations on the screen. Preserve all-in sizing. This report proposes neither a daily time wall nor a halt after a win.
+ 
+-| Actual saved book | Rows | Screened | W / L | No sampled positive net among losses | Losses after ≥5% gross bid move |
++| Book | Trades | Lost | Were 5 % up and still lost | Losers that never showed a sale above cost | Days traded |
+ |---|---:|---:|---:|---:|---:|
+-| Pullback | 99 | 69 | 35 / 34 | 4 | 12 |
+-| Opening range | 47 | 30 | 21 / 9 | 3 | 5 |
+-| Conductor across policies | 193 | 165 | 68 / 97 | 16 | 40 |
+-| Breakout | 26 | 23 | 14 / 9 | 0 | 2 |
+-| Leader | 156 | 127 | 55 / 72 | 11 | 30 |
+-| Random-entry comparator | 256 | 233 | 78 / 155 | 39 | 21 |
++| Pullback | 99 | 46 | 19 of 69 | 5 | 34 |
++| Opening range | 47 | 16 | 7 of 36 | 4 | 39 |
++| Live account, under all its changing rules | 193 | 115 | 49 of 125 | 18 | 32 |
++| Breakout | 26 | 11 | 3 of 18 | 1 | 11 |
++| Leader | 156 | 88 | 36 of 103 | 13 | 25 |
++| Compare random (random moment, side of the last minute) | 256 | 167 | 26 of 109 | 41 | 46 |
+ 
+-These are **not matched experiments**. The books have different horizons, eligibility, dates and exits. There is considerable overlap. The 51,122 ledger records shrink to 31,667 distinct execution tuples after exact matching on day, key, entry epoch, exit epoch or duration, paid, sold, units and basis. Of those 28,838 pass the screen, 16,300 lose, 4,991 losses never show green and 1,924 losses reach a +5% gross bid high. Exact matching does not remove shared signals or market regimes. No pooled book balance represents investable capital.
++All 46 sessions, every trade, lost ones first. These are **not matched experiments**. The books have different horizons, eligibility, dates and exits, and they overlap: 131 of the Live account's 193 purchases are also in the rows of the four named books. The 51,122 ledger records are 27,619 different trades when the same purchase and sale counts once, whatever the number of units or the price basis. 27,501 of them have saved quotes. 15,289 lost, 4,755 of these never showed a sale above cost and 1,704 (11 %) had been 5 % up on the bid. An earlier version of this table counted only trades that passed a quality screen. That screen used the engine's own pause mark, which 83 of the 170 books can never carry, so it was not the same test for every book. No pooled book balance represents investable capital.
+ 
+ ## 5. Why the current support and resistance implementation disappoints
+ 

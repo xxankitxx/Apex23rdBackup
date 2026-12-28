@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live trade scoreboard (mock-up)</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<!-- stands where the page's own 150 px header stands, so the card below has its true place on the screen -->
+<header class="demo">
+  <div class="demo-line"><b>Mock-up. Every figure on this page is made up.</b>
+    <button type="button" id="prev">◀ Back</button><button type="button" id="next">Next ▶</button>
+    <button type="button" id="auto" aria-pressed="false">▶ Automatic run</button></div>
+  <nav id="strip" aria-label="States"></nav>
+</header>
+
+<section class="sb" id="card" data-own="no" data-age="live" aria-label="Live trade">
+  <div class="sb-top" id="top">
+    <div class="sb-team">
+      <small id="teamLbl"></small>
+      <h1 id="team"></h1>
+    </div>
+    <div class="sb-own" id="own"><i id="ownIcon" aria-hidden="true"></i><span id="ownWord"></span></div>
+    <div class="sb-age" id="age"><i aria-hidden="true"></i><span id="ageWord"></span></div>
+  </div>
+
+  <p class="sb-say" id="say"></p>
+
+  <div class="sb-board" id="board">
+    <div class="sb-side for" id="forBox">
+      <small>▲ FOR</small><b id="forPts"></b><span id="forN"></span>
+    </div>
+    <div class="sb-total" id="totalBox">
+      <small id="totalLbl"></small>
+      <div class="sb-big"><b id="total"></b><span class="sb-move"><i id="moveIcon"></i><em id="moveWord"></em></span></div>
+      <div class="sb-meter" id="meter" aria-hidden="true"><s></s><s></s><u id="fill"></u><i id="needle"></i></div>
+      <strong id="verdict"></strong>
+    </div>
+    <div class="sb-side agn" id="agnBox">
+      <small>▼ AGAINST</small><b id="agnPts"></b><span id="agnN"></span>
+    </div>
+
+    <div class="sb-money" id="money">
+      <div class="sb-leg"><b id="leg"></b><span id="lots"></span></div>
+      <small id="cashLbl"></small>
+      <b class="sb-cash" id="cash"></b>
+      <div class="sb-pct"><b id="pct"></b><span id="paid"></span></div>
+    </div>
+
+    <div class="sb-line" id="lineBox">
+      <div class="sb-lh"><small id="lineLbl"></small><b id="since"></b></div>
+      <svg id="line" role="img" aria-label="The score since the purchase"></svg>
+    </div>
+  </div>
+
+  <div class="sb-tiles" id="tiles"></div>
+  <p class="sb-foot" id="foot"><span id="each"></span><span>This score has not been shown to pick winners. It buys and sells nothing.</span></p>
+</section>
+<script src="board.js"></script>
+</body>
+</html>

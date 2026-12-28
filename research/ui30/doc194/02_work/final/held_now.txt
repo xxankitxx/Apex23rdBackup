@@ -1,0 +1,111 @@
+eval {
+ "before": {
+  "clock": "10:14:16",
+  "paused": "25450 Put +16.17 pts observed · 44% covered2/6 factors · Nifty 18/50 f",
+  "focus": "insMethod > SUMMARY",
+  "y": 2665,
+  "top": 457,
+  "readTop": 960,
+  "page": 10498,
+  "five": 0,
+  "open": [
+   true,
+   true,
+   true
+  ],
+  "basket": false,
+  "states": {},
+  "health": "10:14:16 IST · Tab 0.1s · held changes unavailable · Peers complete · Observer stale",
+  "jumpsGone": 0
+ },
+ "navBefore": {
+  "off": 8,
+  "of": 48,
+  "names": [
+   "All-in scenarios · waiting",
+   "Level history · waiting",
+   "Cash anchors · waiting",
+   "Order events · waiting",
+   "Writer pressure · waiting",
+   "Who agrees with the trade · waiting",
+   "Trade card · waiting",
+   "Live-trade commentary · waiting"
+  ]
+ },
+ "paused": {
+  "clock": "10:14:43",
+  "paused": "Scores paused · data guard · feed silent: no quote on any instrument f",
+  "focus": "BODY (lost)",
+  "y": 3472,
+  "top": "GONE",
+  "readTop": -1674,
+  "page": 8020,
+  "five": 0,
+  "open": [
+   true,
+   true,
+   true
+  ],
+  "basket": false,
+  "states": {},
+  "health": "10:14:43 IST · Tab 0.3s · Scores paused · data guard · feed silent: no quote on any instrument for 4 s · Conductor status unverified",
+  "jumpsGone": 0
+ },
+ "navPaused": {
+  "off": 25,
+  "of": 48,
+  "names": [
+   "Conductor books · waiting",
+   "Held trade · factor changes · waiting",
+   "One total and one call · waiting",
+   "How to read the total · waiting",
+   "Six rows and sentences · waiting",
+   "Compare eight premiums · while flat only",
+   "Combined reading · waiting",
+   "Points by factor · waiting",
+   "Score method · waiting",
+   "All-in scenarios · waiting",
+   "Level history · waiting",
+   "Cash anchors · waiting",
+   "Order events · waiting",
+   "Writer pressure · waiting",
+   "Availability · waiting",
+   "Anchor & level detail · waiting",
+   "AVWAP · waiting",
+   "Nifty 50 · waiting",
+   "Queue change · waiting",
+   "Open interest · waiting",
+   "Support & resistance · waiting",
+   "Seller pressure · wing IV proxy · waiting",
+   "Who agrees with the trade · waiting",
+   "Trade card · waiting",
+   "Live-trade commentary · waiting"
+  ]
+ },
+ "after": {
+  "clock": "10:15:08",
+  "paused": "25450 Put · Too little evidence · 22.26% covered3/6 factors · Nifty 18",
+  "focus": "BODY (lost)",
+  "y": 6259,
+  "top": -2197,
+  "readTop": -1694,
+  "page": 10829,
+  "five": 5,
+  "open": [
+   true,
+   true,
+   true
+  ],
+  "basket": false,
+  "states": {},
+  "health": "10:15:08 IST · Tab 0.1s · held changes unavailable · Peers complete",
+  "jumpsGone": 0
+ },
+ "fiveSwitches": 3,
+ "proof": [
+  "Held 25450 PE · 10:00:13  ·  first render check 10:14:04  ·  first qualified check —  ·  rendered 33/55  ·  all values in viewport 0/33  ·  six numeric 0/55  ·  qualified 0/55  ·  held cells 0/55  ·  complete peers 33/55  ·  first peer check 10:14:04  ·  pre-trigger unverified  ·  complete peers in viewport 0/55  ·  six + grade + peers in viewport 0/55  ·  longest display gap 22s"
+ ]
+}
+picture D:\ApexOptions\research\ui30\doc194\02_work\rig\held_now.png
+04:08:04 http://127.0.0.1:8822/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+04:08:15 scenario gap3: held, the feed sends nothing for 3 s · orb from 10:14:00 at 1x · ready in 5.7 s (12 warmed, files 0.2, worker 3.4)

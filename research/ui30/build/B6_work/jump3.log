@@ -1,0 +1,5 @@
+eval ["lights scrolled after 125 ms, frames 21, top 131 y 686 max 686 focus lights","sessionTrades scrolled after 115 ms, frames 36, top 89 y 544 max 686 focus sessionTrades","liveSmall scrolled after 103 ms, frames 19, top 89 y 474 max 686 focus liveSmall","insMethod scrolled after 553 ms, frames 4, top 89 y 2774 max 2952 focus SUMMARY","lights scrolled after 335 ms, frames 3, top 131 y 686 max 686 focus lights"]
+1366x768 {"h":1454,"sw":1366,"first":[249,95],"page":[249,95],"cut":[],"small":[],"over":[]}
+errors 1 [
+  "warning: Forecast Lab: the forecaster's file was not read: signal is aborted without reason"
+]

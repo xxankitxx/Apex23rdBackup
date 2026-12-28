@@ -1,0 +1,37 @@
+F...........................                                             [100%]
+================================== FAILURES ===================================
+___________________ test_the_live_fixes_wait_for_the_owner ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000015DDEC21CD0>
+
+    def test_the_live_fixes_wait_for_the_owner(monkeypatch):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cfg_as_shipped", config.__file__)
+        shipped = importlib.util.module_from_spec(spec)
+>       spec.loader.exec_module(shipped)
+
+tests\test_faults_25dec.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+<frozen importlib._bootstrap_external>:1022: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    """
+    ApexOptions — configuration and the NSE calendar.
+    
+    Everything tunable lives here. The four v1 trigger parameters are in TRIGGER;
+    the self-learning loop may switch the champion between pre-registered
+    VARIANTS, but never invents new numbers (see apex/engine/learning.py).
+    """
+    import os
+    from datetime import date, datetime, timedelta, timezone
+    
+>   from .book_names import name as _book_name       # labels only
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ImportError: attempted relative import with no known parent package
+
+apex\config.py:11: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_faults_25dec.py::test_the_live_fixes_wait_for_the_owner - I...

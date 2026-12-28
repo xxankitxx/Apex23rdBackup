@@ -1,0 +1,1 @@
+[{"name": "s_final", "scenario": "close", "q": {"warm": 120, "at": "15:31:30"}, "plan": {"frozen": [30]}, "open": -30, "until": 70, "texts": [20, 34, 36, 50, 65], "pics": [45, 65]}, {"name": "s_final_c_w", "scenario": "held_win", "q": {"warm": 120}, "plan": {}, "open": -60, "until": 90, "texts": [10, 14, 17, 20, 25, 28, 31, 36, 40, 45, 50, 60, 75, 90], "pics": []}]

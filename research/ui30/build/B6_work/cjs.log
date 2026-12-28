@@ -1,0 +1,70 @@
+ok 8s tests/acceptance171.cjs
+ok 4s tests/anchor_integrity_169.cjs
+ok 3s tests/anchors171.cjs
+ok 3s tests/avwap_lights_25dec.cjs
+ok 4s tests/call_ages_25dec.cjs
+ok 7s tests/challenge171.cjs
+ok 3s tests/dashboard_169.cjs
+ok 4s tests/doc194_call_order_25dec.cjs
+ok 5s tests/early_reply_25dec.cjs
+ok 6s tests/evidence194_25dec.cjs
+ok 3s tests/exact_contract_25dec.cjs
+ok 2s tests/exit_rail_24dec.cjs
+ok 4s tests/flows171.cjs
+ok 3s tests/health_card_25dec.cjs
+ok 3s tests/ideas182_avwap.cjs
+ok 6s tests/ideas182_levels.cjs
+ok 2s tests/ideas182_model.cjs
+ok 2s tests/ideas182_panels.cjs
+ok 4s tests/ideas182_queue.cjs
+ok 17s tests/ideas182_stocks.cjs
+ok 10s tests/ideas182_writers.cjs
+ok 3s tests/ideas184_accounts.cjs
+ok 38s tests/ideas184_flows.cjs
+ok 24s tests/ideas184_levels.cjs
+ok 4s tests/ideas184_model.cjs
+ok 5s tests/ideas184_pipeline.cjs
+ok 12s tests/ideas184_research.cjs
+ok 24s tests/ideas184_stocks.cjs
+ok 2s tests/ideas184_surfaces.cjs
+ok 3s tests/ideas185_integrity.cjs
+ok 2s tests/ideas186_accounts.cjs
+ok 22s tests/ideas186_levels.cjs
+ok 3s tests/ideas186_model.cjs
+ok 4s tests/ipc171.cjs
+ok 3s tests/levels_oi_25dec.cjs
+FAIL 2s tests/live187_flicker_measure.cjs
+usage: node tests/live187_flicker_measure.cjs <day.jsonl> [until]
+ok 4s tests/live187_panel.cjs
+ok 10s tests/live_card_25dec.cjs
+ok 4s tests/live_view_25dec.cjs
+ok 6s tests/observer187.cjs
+ok 8s tests/observer_24dec.cjs
+ok 2s tests/page188_cost.cjs
+ok 2s tests/panels_25dec.cjs
+ok 3s tests/peer171.cjs
+ok 2s tests/plain_reasons_24dec.cjs
+ok 7s tests/sale_line_25dec.cjs
+ok 2s tests/screen171.cjs
+ok 2s tests/sold_receipt_25dec.cjs
+ok 5s tests/stocks_queue_25dec.cjs
+ok 2s tests/test174_ui.cjs
+ok 2s tests/thin_call_25dec.cjs
+ok 2s tests/trade_view_25dec.cjs
+ok 1s tests/ui188_glance.cjs
+FAIL 1s tests/js/forecast_headline_test.js
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.22.1
+ok 3s tests/js/lab_payload_contract_test.js
+FAIL 1s tests/js/voice_card_test.js
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v24.22.1
+ok 53 bad 3

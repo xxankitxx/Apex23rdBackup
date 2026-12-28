@@ -1,0 +1,64 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -585,5 +585,7 @@
+     // A map only, never a signal (docs/194 part 9). `tested` counts every settled test, `held` those that held.
+     const post=v=>v?{at:v.z.p,away:near(v.distance,2),tested:v.count>0,held:v.count,failed:v.failed+v.stalled}:null;
+-    const ruler=d?{price:d.px,above:post(d.up),below:post(d.down)}:null;
++    // `near`: the levels around the price with every settled test (time, side, how it ended), for the level picture (level-scene.js).
++    const near16=()=>d.ladder.slice(0,16).map(({z})=>({id:z.id,at:z.p,w:z.w,tests:[...z.reactions.map(x=>[x.t,x.side,'held']),...z.fails.map(x=>[x.t,x.side,x.kind])]}));
++    const ruler=d?{price:d.px,above:post(d.up),below:post(d.down),now,near:near16()}:null;
+     if(ruler){
+       const next=direction>0?ruler.above:ruler.below, way=direction>0?'up':'down', n=next?next.held+next.failed:0;
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -2705,5 +2705,5 @@
+       const nearS = nearHold(mem.stop, lv.stopFrac, nowMs), nearT = nearHold(mem.target, lv.targetFrac, nowMs);
+       const clockAt = p.time_exit || s.flatten_at || "15:35", cap = p.max_hold_s > 0 ? p.max_hold_s - p.hold_s : Infinity, left = Math.min(hm(clockAt) - clock, cap);
+-      Object.assign(v, { status: "held", src: p.src || s.conductor?.src || null, strike: p.strike, side: p.rr, expiry: p.expiry, lots: p.lots, units: Number.isFinite(qty) ? qty : null,
++      Object.assign(v, { status: "held", delta: p.g?.delta ?? null, gamma: p.g?.gamma ?? null, src: p.src || s.conductor?.src || null, strike: p.strike, side: p.rr, expiry: p.expiry, lots: p.lots, units: Number.isFinite(qty) ? qty : null,
+         paid: Number.isFinite(paid) ? paid : null, entry: p.entry, now: Number.isFinite(px) ? px : null, best: mem.best > 0 ? mem.best : null, fill: p.t_in ?? null, key: fill,
+         netRs: debit === null || !Number.isFinite(px) ? null : px * qty - debit, bestRs: debit === null || !(mem.best > 0) ? null : mem.best * qty - debit,
+--- a/apex/static/live-card.js
++++ b/apex/static/live-card.js
+@@ -289,5 +289,7 @@
+       put(N.receipt, m.foot); tip(N.receipt, m.footMore); put(N.proof, m.proof);
+       m.tiles.forEach((q, i) => { const [li, n, b, , sm] = tiles[i], bar = tiles[i][3].firstElementChild; cls(li, 'k-' + (q.wait ? 'wait' : q.tone) + (q.hollow ? ' hollow' : '')); put(n, q.name); put(b, q.text); put(sm, q.sub); tip(li, q.say || ''); css(bar, 'transform', `scaleX(${q.bar.toFixed(3)})`); });
+-      m.small.forEach((q, i) => { const [e, a, b, s] = smalls[i]; put(a, q.label); put(b, q.text); cls(b, q.long ? 'lc-two' : q.tone ? 't-' + q.tone : ''); put(s, q.more); tip(e, q.tip); });
++      m.small.forEach((q, i) => { const [e, a, b, s] = smalls[i];
++        if (i === 1 && root.ApexLevelPicture) return root.ApexLevelPicture.small(e);      // the level picture (level-live.js); without that file the line of words as before
++        put(a, q.label); put(b, q.text); cls(b, q.long ? 'lc-two' : q.tone ? 't-' + q.tone : ''); put(s, q.more); tip(e, q.tip); });
+       if (m.say !== said && (now - saidAt >= LIM.say || m.status !== draw.was)) { said = m.say; saidAt = now; draw.was = m.status; put(N.sr, m.say); }
+     }
+--- a/apex/static/insights.js
++++ b/apex/static/insights.js
+@@ -438,8 +438,4 @@
+   function figure(r) {
+     const f=r.facts, box=(h,say,inner)=>`<svg viewBox="0 0 230 ${h}" role="img" aria-label="${esc(say)}"><title>${esc(say)}</title>${inner}</svg>`;
+-    if(r.id==='structure' && f?.ruler){
+-      const x=f.ruler, dot=(v,y)=>v?`<circle cx="14" cy="${y}" r="6" class="${v.tested?'on':'off'}"/><text x="30" y="${y+5}">${esc(Math.round(v.at))} · ${Math.round(v.away)} away${v.tested?'':' · untested'}</text>`:`<text x="30" y="${y+5}">no level near</text>`;
+-      return box(84,x.line+'. Solid dot: tested. Hollow dot: not tested yet.',`<line x1="14" y1="12" x2="14" y2="72" class="ax"/>${dot(x.above,12)}<line x1="4" y1="42" x2="24" y2="42" class="px"/><text x="30" y="47">${esc(x.price.toFixed(1))} now</text>${dot(x.below,72)}`);
+-    }
+     if(r.id==='position' && f?.oi){
+       const x=f.oi, top=Math.max(Math.abs(x.calls),Math.abs(x.puts),1), lakh=n=>(n>0?'+':n<0?'−':'')+(Math.abs(n)/1e5).toFixed(1)+' L';
+--- a/apex/static/index.html
++++ b/apex/static/index.html
+@@ -14,4 +14,5 @@
+ <link rel="stylesheet" href="/static/session-panel.css">
+ <link rel="stylesheet" href="/static/live-card.css">
++<link rel="stylesheet" href="/static/level-scene.css">
+ <link rel="stylesheet" href="/static/score-trail.css">
+ </head>
+@@ -107,4 +108,5 @@
+         <summary><span>The six rows (one of the nine readings)</span><span id="insHeadline">Waiting for market data</span></summary>
+         <div id="insContent">
++          <div id="levelScene"></div>
+           <div id="insOptions" role="group" aria-label="Compare an option" hidden>
+             <button type="button" data-side="CE">Call</button><button type="button" data-side="PE">Put</button>
+@@ -406,4 +408,7 @@
+ <script src="/static/held.js" defer></script>
+ <script src="/static/score-trail.js" defer></script>
++<script src="/static/chance_reached.js" defer></script>
++<script src="/static/level-scene.js" defer></script>
++<script src="/static/level-live.js" defer></script>
+ <script src="/static/live-card.js" defer></script>
+ <script src="/static/folds.js" defer></script>

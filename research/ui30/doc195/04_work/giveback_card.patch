@@ -1,0 +1,51 @@
+--- a/apex/static/live-card.js
++++ b/apex/static/live-card.js
+@@ -47,5 +47,5 @@
+     const w1 = was && was.src === src && leg(was) === leg(o) && (!r.in || !num(secs(was.fill)) || clock(secs(was.fill)) === txt(r.in)) ? was : {};
+     if (t.status === 'flat' && w1 !== was) return t;       // this browser saw nothing of it: the next candidate is worth more than an empty card
+-    return { ...t, status: t.status === 'closed' ? 'closed' : 'sold', src, name: t.name || r.name, strike: o.strike, side: o.side, netRs: t.netRs ?? r.rs, lots: t.lots ?? w1.lots, expiry: t.expiry ?? w1.expiry, fill: t.fill ?? w1.fill, bestRs: t.bestRs ?? w1.bestRs };
++    return { ...t, status: t.status === 'closed' ? 'closed' : 'sold', src, name: t.name || r.name, strike: o.strike, side: o.side, netRs: t.netRs ?? r.rs, lots: t.lots ?? w1.lots, expiry: t.expiry ?? w1.expiry, fill: t.fill ?? w1.fill, bestRs: t.bestRs ?? r.bestRs ?? w1.bestRs, tradeBackRs: t.tradeBackRs ?? r.backRs ?? null };
+   }
+   const bought = (t, at) => { const f = secs(t.fill); return num(f) && f > 1e9 ? f : num(t.heldS) && num(at) ? at - t.heldS : null; };
+@@ -125,5 +125,5 @@
+     if (held) {
+       M.label = 'PROFIT NOW'; M.tip = 'After the charge of buying. The charge of selling comes on top: the line “If sold now” has both.'; show(t?.netRs);
+-      M.a = num(t?.netPct) ? sg(+t.netPct.toFixed(1)) + ' %' : ''; M.aTone = tHard ? 'none' : M.tone; M.b = num(t?.bestRs) ? 'best ' + rs(t.bestRs) : '';
++      M.a = num(t?.netPct) ? sg(+t.netPct.toFixed(1)) + ' %' : ''; M.aTone = tHard ? 'none' : M.tone; M.b = best(t);
+       const q = mine ? v.sale : null, k = mine ? v.cost : null;
+       M.c = q && num(q.net) ? `If sold now, after charges ${q.est || q['+est'] ? 'about ' : ''}${rs(q.net)}${num(q.units) && num(q.of) && q.units < q.of ? ` · bids for ${inr.format(q.units)} of ${inr.format(q.of)}` : ''}` : q && num(q.units) && num(q.of) ? `Bids seen take only ${inr.format(q.units)} of ${inr.format(q.of)}` : 'If sold now: waiting for bids';
+@@ -131,8 +131,8 @@
+       M.d = k && num(k.rs) ? `Cost in and out ₹${inr.format(Math.round(Math.abs(k.rs)))}` : 'Cost in and out: not known yet';
+     } else if (done) {
+-      M.label = 'RESULT AFTER CHARGES'; show(t.netRs); M.a = num(t.netPct) ? sg(+t.netPct.toFixed(1)) + ' %' : ''; M.aTone = M.tone; M.b = num(t.bestRs) ? 'best ' + rs(t.bestRs) : '';
+-      M.c = today(t); M.d = '';
++      M.label = 'RESULT AFTER CHARGES'; show(t.netRs); M.a = num(t.netPct) ? sg(+t.netPct.toFixed(1)) + ' %' : ''; M.aTone = M.tone; M.b = best(t);
++      M.c = today(t); M.d = dayBack(t);
+     } else {
+-      M.label = 'TODAY AFTER CHARGES'; show(t?.today?.rs); M.a = ''; M.b = won(t); M.c = wait ? 'No money in this yet' : 'No money in a trade'; M.d = '';
++      M.label = 'TODAY AFTER CHARGES'; show(t?.today?.rs); M.a = ''; M.b = won(t); M.c = wait ? 'No money in this yet' : 'No money in a trade'; M.d = dayBack(t);
+     }
+     // ---- stop, paid, now, target; without a trade, how near the two live books are
+@@ -168,8 +168,14 @@
+     const stock = over ? '' : txt(v?.stocks?.line), orders = over ? '' : txt(v?.queue?.line), long = stock.length > 40;
+     return [done ? { label: 'NEXT CANDIDATE, NOT BOUGHT', text: over ? DASH : next ? `${txt(v.shown)} ${leg(v)}` : cand ? leg(v) : 'Waiting', more: over ? '' : next ? txt(v.word) : cand ? 'waiting for answers' : '', tone: '', tip: '' } :
+-      !held ? { label: 'LAST TRADE', text: r && num(r.rs) ? rs(r.rs) : 'None yet today', more: r ? leg(r) : '', tone: sign(r?.rs), tip: r ? txt(r.text) + ' · ' + txt(r.detail) : '' } : { label: 'TODAY', text: day1, more: won(t), tone: sign(t?.today?.rs), tip: '' },
++      !held ? { label: 'LAST TRADE', text: r && num(r.rs) ? rs(r.rs) : 'None yet today', more: r ? leg(r) : '', tone: sign(r?.rs), tip: r ? txt(r.text) + ' · ' + txt(r.detail) : '' } : { label: 'TODAY' + dayBack(t).replace('Day best', ' · BEST'), text: day1, more: won(t), tone: sign(t?.today?.rs), tip: dayBack(t) ? `Closed trades only, after charges. The best total was at ${txt(t.dayBestAt).slice(0, 5)}. The trade held now is not in it.` : '' },
+       { label: 'FUTURES LEVELS' + (num(lv?.price) && !over ? ' · NOW ' + inr.format(Math.round(lv.price)) : ''), text: over ? 'Market reading ended' : room || (lv ? 'No level near' : 'Waiting for the levels'), more: over ? '' : age.slice(3), tone: '', tip: txt(lv?.line) },
+       { label: 'MARKET' + (v?.stocks?.line && !over && leg(v) && leg(v) !== on ? ' FOR ' + leg(v) : ''), text: over ? 'Market reading ended' : stock || 'Waiting for the stocks', more: long ? '' : orders, long, tone: '', tip: [stock, long && orders].filter(Boolean).join(' · ') }];
+   }
++  // Doc 195: two facts, two places. This trade gave back so much of its own best; the day gave back so much of its best closed total.
++  // Nobody can give back more than the best: from there on it is ALL, and the big figure shows the loss.
++  // Shapes, not words: at 1280 and 1366 wide a longer line would be cut off.
++  const fell = (back, top) => Math.round(back) >= Math.round(top) ? 'ALL' : rs(back).replace('+', '');
++  const best = t => !num(t?.bestRs) ? '' : 'best ' + rs(t.bestRs) + (num(t.tradeBackRs) && Math.round(t.tradeBackRs) > 0 ? ` ▼ ${fell(t.tradeBackRs, t.bestRs)}` : '');
++  const dayBack = t => num(t?.dayBestRs) && num(t.dayBackRs) && Math.round(t.dayBackRs) > 0 ? `Day best ${rs(t.dayBestRs)} ▼ ${fell(t.dayBackRs, t.dayBestRs)}` : '';
+   const won = t => num(t?.today?.won) && num(t?.today?.lost) ? `${t.today.won} won · ${t.today.lost} lost` : '';
+   const today = t => num(t?.today?.rs) ? `Today ${rs(t.today.rs)}${won(t) ? ' · ' + won(t) : ''}` : '';
+@@ -266,5 +272,5 @@
+       put(other[0], m.other.leg); put(other[1], m.other.text); cls(other[1], 't-' + m.other.tone); put(other[2], m.other.more);
+       put(N.skhead, m.skips.count ? 'SIGNALS NOT TAKEN TODAY · ' + m.skips.count : 'SIGNALS NOT TAKEN TODAY'); skips.forEach(([a, b], i) => { const k = m.skips.rows[i]; put(a, k ? k.head : i ? '' : 'None'); put(b, k ? k.why : ''); tip(b, k ? k.why : ''); });
+-      const M = m.money; put(N.mlabel, M.label); tip(N.rs, M.tip || ''); put(N.mtag, M.tag); put(N.rs, M.text); cls(N.rs, 'lc-rs t-' + M.tone + (M.hollow ? ' hollow' : '')); put(N.ma, M.a); cls(N.ma, 'lc-ma t-' + M.aTone); put(N.mb, M.b); put(N.mc, M.c); put(N.md, M.d || '');
++      const M = m.money; put(N.mlabel, M.label); tip(N.rs, M.tip || ''); put(N.mtag, M.tag); put(N.rs, M.text); cls(N.rs, 'lc-rs t-' + M.tone + (M.hollow ? ' hollow' : '')); put(N.ma, M.a); cls(N.ma, 'lc-ma t-' + M.aTone); put(N.mb, M.b); tip(N.mb, /▼/.test(M.b) ? 'This trade only: its best, and how much of that is gone.' : ''); put(N.mc, M.c); put(N.md, M.d || '');
+       drawRail(m);
+       waits.forEach(([p, a, e, b], i) => { const w = m.waits[i]; put(a, w ? w.name : ''); put(e, w ? w.side : ''); cls(e, w ? w.side.toLowerCase() : ''); put(b, w ? w.text : i || m.rail ? '' : m.status === 'closed' ? 'No buying until the next session' : 'Waiting for the two live books'); tip(p, w ? w.text : ''); cls(p, w ? w.used ? 'used' : w.points != null && w.points <= 10 ? 'close' : '' : 'none'); });

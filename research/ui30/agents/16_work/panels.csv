@@ -1,0 +1,34 @@
+panel,question,when,useful,clear,true,alive,words,verdict,new_words
+Forecast at a glance: Next 5 min,How far does Nifty normally move in 5 minutes?,"before, holding",4,3,4,4,9,MERGE INTO one Forecast panel,NORMAL 5-MIN MOVE ±23 pts
+Forecast at a glance: Decay,Is Nifty moving enough to beat time decay?,"before, holding",3,2,3,4,5,MERGE INTO one Forecast panel,DECAY · not covered 0.6x
+Forecast at a glance: Which way,Which way in the next minutes?,before,2,3,4,2,4,MERGE INTO one Forecast panel,NEXT MINUTE ▲ up / ▼ down / – no lean
+Forecast at a glance: Forecaster's read,None: repeats the profit or loss as a word,never,1,2,2,4,2,REMOVE FROM SIGHT,
+Forecast at a glance: Forecaster age,Is the forecaster running?,"before, holding",2,4,5,5,5,MERGE INTO the panel's dot,dot: live / 12 s old / off
+Forecast header,What is this section?,never,1,2,4,4,33,KEEP AND SHRINK,FORECAST · as of 10:10
+My stand (#labstand),Who has been in control for 20 minutes?,before,1,2,2,4,110,REMOVE FROM SIGHT,
+Chips row (#labstrip),None in one line: option pricing and system state,never,1,1,1,4,25,FOLD LOW,
+Forecaster's read (hero),None: says HOLD in profit and WATCH in loss,never,0,3,2,4,50,REMOVE FROM SIGHT,
+Where Nifty may be (ladder),"How far may Nifty go in 5, 15 and 30 minutes?","before, holding",4,4,4,4,30,KEEP AND SHRINK,5 min ±23 · 15 min ±35 · back to entry 25
+Commentary (forecaster's feed),What did the forecaster's word change to?,never,0,2,2,4,110,REMOVE FROM SIGHT,
+Where each option may be (board),What will my option be worth later?,never,1,2,1,4,110,REMOVE FROM SIGHT,
+How far (sentence),Same as the ladder,"before, holding",2,3,4,4,36,MERGE INTO the ladder,
+Which way (sentence),Same as the lean chip,before,2,2,4,2,60,MERGE INTO the lean light,
+If you buy now / Your trade (sentence),How far must Nifty move to break even?,"before, holding",3,3,2,4,45,MERGE INTO the ladder,mark: BACK TO ENTRY 25 pts
+Decay (sentence),Same as the decay chip,"before, holding",2,3,3,4,40,MERGE INTO the decay bar,
+Full notes (#labsay fold),How has the forecaster done today?,after,1,1,2,4,430,FOLD LOW,
+Chart: Nifty futures fan,"Same as the ladder, as a picture","before, holding",2,3,4,4,25,FOLD LOW,
+Chart: option premium fan,How wide may my premium swing?,holding,2,3,3,4,30,FOLD LOW,
+Next table (#labnext),Same ranges again as numbers,after,1,1,3,4,200,REMOVE FROM SIGHT,
+What if (#labwhatif),What is my trade worth if Nifty moves 20 or 40?,holding,4,2,3,4,150,KEEP AND SHRINK,IF NIFTY −40 −20 0 +20 +40 (one row of rupees)
+Time decay across strikes (#labdecay),What does waiting cost at each strike?,before,1,1,3,4,150,FOLD LOW,
+My record today and by day (#labscore),Can the forecaster be trusted?,after,1,1,4,4,330,FOLD LOW,
+Shadow book forecasts (#fcgrid),What do four losing test books think?,never,0,1,2,3,60,REMOVE FROM SIGHT,
+"Indicator count: three tiles, bar and line",How many indicators agree with the last 10 minutes?,never,1,4,3,4,45,FOLD LOW,INDICATORS bar 1 up · 26 flat · 72 down
+Indicator count: phase and rail,Is the move early or late?,never,1,3,2,3,25,FOLD LOW,
+Indicator count: five scores and total,None: weights are only illustrative,never,0,1,2,3,60,REMOVE FROM SIGHT,
+Indicator count: nine groups,Which kind of indicator leans?,never,1,2,3,4,45,FOLD LOW,
+Indicator count: More,What has the count been worth?,after,2,2,5,4,130,FOLD LOW,
+Breaches: readings that turned,Which indicator changed this minute?,never,0,1,3,4,1900 (about 110 in view),REMOVE FROM SIGHT,
+Breaches: setups completed,Which chart pattern just completed?,never,1,2,2,4,1500 (about 110 in view),FOLD LOW,
+Breaches: all 127 readings,What does indicator X say?,after,1,1,3,4,about 900,FOLD LOW,
+Breaches: More,How is a turn counted?,after,1,1,4,4,150,FOLD LOW,

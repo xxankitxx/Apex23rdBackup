@@ -1,0 +1,827 @@
+{
+"tests/acceptance171.cjs": [
+"dashboard-health.js",
+"insights.js",
+"session-panel.js"
+],
+"tests/anchor_integrity_169.cjs": [
+"(static)"
+],
+"tests/anchors171.cjs": [
+"(static)"
+],
+"tests/avwap_lights_25dec.cjs": [
+"insight-levels.js"
+],
+"tests/call_ages_25dec.cjs": [
+"insight-model.js"
+],
+"tests/dashboard_169.cjs": [
+"app.js",
+"dashboard-health.js",
+"held.js",
+"insight-levels.js",
+"insight-model.js",
+"insight-stocks.js",
+"insights.css",
+"insights.js",
+"panels.js",
+"session-panel.js"
+],
+"tests/doc194_call_order_25dec.cjs": [
+"app.js",
+"insight-model.js",
+"insights.js",
+"panels.js"
+],
+"tests/early_reply_25dec.cjs": [
+"(static)",
+"session-panel.js"
+],
+"tests/exact_contract_25dec.cjs": [
+"insight-model.js"
+],
+"tests/exit_rail_24dec.cjs": [
+"app.js"
+],
+"tests/fixtures/forecast_lab/make_payloads.py": [
+"commentary.py"
+],
+"tests/fixtures/voice/make_payloads.py": [
+"voice.py"
+],
+"tests/flows171.cjs": [
+"(static)"
+],
+"tests/fuzz_twin.py": [
+"conductor.py"
+],
+"tests/health_card_25dec.cjs": [
+"dashboard-health.js",
+"live-card.js"
+],
+"tests/ideas182_avwap.cjs": [
+"insight-levels.js"
+],
+"tests/ideas182_levels.cjs": [
+"insight-levels.js"
+],
+"tests/ideas182_model.cjs": [
+"insights.js"
+],
+"tests/ideas182_panels.cjs": [
+"session-panel.js"
+],
+"tests/ideas182_queue.cjs": [
+"insight-levels.js"
+],
+"tests/ideas182_stocks.cjs": [
+"insight-stocks.js"
+],
+"tests/ideas182_writers.cjs": [
+"(static)"
+],
+"tests/ideas184_accounts.cjs": [
+"(engine)",
+"app.js"
+],
+"tests/ideas184_flows.cjs": [
+"(static)"
+],
+"tests/ideas184_levels.cjs": [
+"insight-levels.js"
+],
+"tests/ideas184_model.cjs": [
+"app.js",
+"insight-model.js",
+"insights.js",
+"session-panel.js",
+"session_evidence.cjs"
+],
+"tests/ideas184_pipeline.cjs": [
+"insight-flows.js",
+"insight-levels.js",
+"insight-model.js",
+"insight-stocks.js"
+],
+"tests/ideas184_research.cjs": [
+"(static)"
+],
+"tests/ideas184_stocks.cjs": [
+"insight-model.js",
+"insight-stocks.js"
+],
+"tests/ideas184_surfaces.cjs": [
+"app.js",
+"commentary.js",
+"panels.js",
+"voice.js"
+],
+"tests/ideas186_accounts.cjs": [
+"app.js"
+],
+"tests/ideas186_levels.cjs": [
+"insight-flows.js",
+"insight-levels.js"
+],
+"tests/ideas186_model.cjs": [
+"insight-model.js"
+],
+"tests/js/lab_payload_contract_test.js": [
+"app.js",
+"index.html"
+],
+"tests/js/voice_card_test.js": [
+"voice.js",
+"voice.py"
+],
+"tests/levels_oi_25dec.cjs": [
+"insight-flows.js",
+"insight-levels.js",
+"insights.js"
+],
+"tests/live187_panel.cjs": [
+"app.js",
+"commentary.js",
+"dashboard-health.js",
+"held.js",
+"index.html",
+"insight-model.js",
+"insights.css",
+"insights.js",
+"panels.js",
+"style.css",
+"twins.css"
+],
+"tests/live_card_25dec.cjs": [
+"live-card.js",
+"score-trail.js"
+],
+"tests/live_view_25dec.cjs": [
+"insights.js",
+"session-panel.js"
+],
+"tests/observer_24dec.cjs": [
+"insight-research.js"
+],
+"tests/page188_cost.cjs": [
+"app.js",
+"index.html",
+"insights.css",
+"insights.js"
+],
+"tests/panels_25dec.cjs": [
+"commentary.js",
+"held.js",
+"panel-state.js",
+"panels.js",
+"session-panel.css",
+"session-panel.js",
+"twins.css",
+"voice.js"
+],
+"tests/peer171.cjs": [
+"app.js",
+"insight-model.js",
+"session-panel.js"
+],
+"tests/plain_reasons_24dec.cjs": [
+"app.js"
+],
+"tests/screen171.cjs": [
+"(static)"
+],
+"tests/sold_receipt_25dec.cjs": [
+"app.js"
+],
+"tests/stocks_queue_25dec.cjs": [
+"(static)",
+"insight-flows.js"
+],
+"tests/test171_accounts.py": [
+"conductor.py",
+"voice.py"
+],
+"tests/test171_anchors.py": [
+"dashboard_anchors.py"
+],
+"tests/test171_cash.py": [
+"breadth_live.py",
+"dashboard_anchors.py"
+],
+"tests/test171_challenge.py": [
+"breadth_live.py"
+],
+"tests/test171_commentary.py": [
+"decision_commentary.py"
+],
+"tests/test171_ipc.py": [
+"session_evidence.cjs"
+],
+"tests/test171_latency.py": [
+"(engine)",
+"tradecard.py"
+],
+"tests/test171_perf.py": [
+"(engine)",
+"leaders.py",
+"tradecard.py"
+],
+"tests/test171_startup.py": [
+"run_apex.py"
+],
+"tests/test172_accounts.py": [
+"(engine)"
+],
+"tests/test172_disk.py": [
+"(engine)"
+],
+"tests/test172_feed.py": [
+"session_evidence.cjs"
+],
+"tests/test172_held.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test172_probes.py": [
+"(engine)"
+],
+"tests/test172_slow.py": [
+"(engine)"
+],
+"tests/test173_book_timer.py": [
+"(engine)"
+],
+"tests/test173_perf.py": [
+"(engine)"
+],
+"tests/test173_pressure.py": [
+"(engine)"
+],
+"tests/test173_windows.py": [
+"(engine)"
+],
+"tests/test174_clocks.py": [
+"(engine)"
+],
+"tests/test174_host.py": [
+"run_apex.py"
+],
+"tests/test174_panels.py": [
+"(engine)"
+],
+"tests/test174_prices.py": [
+"(engine)"
+],
+"tests/test174_ui.cjs": [
+"app.js"
+],
+"tests/test174_writes.py": [
+"(static)"
+],
+"tests/test175_books.py": [
+"conductor.py"
+],
+"tests/test175_engine.py": [
+"(engine)"
+],
+"tests/test175_faults.py": [
+"(engine)",
+"track.py"
+],
+"tests/test175_greeks.py": [
+"(engine)"
+],
+"tests/test175_pressure.py": [
+"(engine)"
+],
+"tests/test175_publish.py": [
+"(engine)"
+],
+"tests/test175_rows.py": [
+"(engine)"
+],
+"tests/test176_dispatch.py": [
+"(engine)"
+],
+"tests/test176_display.py": [
+"(engine)"
+],
+"tests/test176_minute.py": [
+"(engine)"
+],
+"tests/test176_oracle.py": [
+"(engine)"
+],
+"tests/test176_panelcost.py": [
+"(engine)"
+],
+"tests/test176_recovery.py": [
+"(engine)"
+],
+"tests/test176_second.py": [
+"(engine)"
+],
+"tests/test176_state.py": [
+"(engine)"
+],
+"tests/test176_wire.py": [
+"(engine)"
+],
+"tests/test_169_anchor_integrity.py": [
+"breadth_live.py",
+"dashboard_anchors.py"
+],
+"tests/test_agree_10dec.py": [
+"(engine)",
+"app.js",
+"index.html",
+"panels.js"
+],
+"tests/test_audio.py": [
+"(static)"
+],
+"tests/test_avwap_5dec.py": [
+"conductor.py"
+],
+"tests/test_best_tile.py": [
+"app.js"
+],
+"tests/test_book_names.py": [
+"book_names.py",
+"conductor.py"
+],
+"tests/test_breadth_observer.py": [
+"(static)",
+"breadth_live.py",
+"dashboard_anchors.py"
+],
+"tests/test_burst_21dec.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_c14_ideas.py": [
+"(engine)"
+],
+"tests/test_c20_9e.py": [
+"app.js"
+],
+"tests/test_c5_cmt_basket.py": [
+"cmt_basket.py",
+"commentary.py"
+],
+"tests/test_c5_cmt_entry.py": [
+"commentary.py"
+],
+"tests/test_c5_cmt_hold.py": [
+"commentary.py"
+],
+"tests/test_c5_commentary.py": [
+"commentary.py"
+],
+"tests/test_c6_feed.py": [
+"(engine)"
+],
+"tests/test_chop_mathematics.py": [
+"conductor.py"
+],
+"tests/test_companions_13dec.py": [
+"(engine)",
+"run_apex.py"
+],
+"tests/test_completion_17nov.py": [
+"conductor.py",
+"decision_commentary.py"
+],
+"tests/test_conductor.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_council_view.py": [
+"(engine)",
+"app.js",
+"commentary.py"
+],
+"tests/test_dashboard_contracts_169.py": [
+"(engine)",
+"conductor.py",
+"session_evidence.cjs"
+],
+"tests/test_doc115_premium_plan.py": [
+"voice.py"
+],
+"tests/test_doc194_near_forecast_25dec.py": [
+"pred.py"
+],
+"tests/test_doc63_15nov.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_doc65_16nov.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_doc71_72_repairs.py": [
+"conductor.py"
+],
+"tests/test_doc74_repairs.py": [
+"conductor.py",
+"decision_commentary.py",
+"voice.py"
+],
+"tests/test_exit_twins_13nov.py": [
+"conductor.py"
+],
+"tests/test_fade_14nov.py": [
+"conductor.py"
+],
+"tests/test_faults_25dec.py": [
+"(engine)",
+"conductor.py",
+"leaders.py",
+"tradecard.py"
+],
+"tests/test_feed_24dec.py": [
+"breadth_live.py",
+"session_evidence.cjs"
+],
+"tests/test_forecast_lab_dash.py": [
+"(static)"
+],
+"tests/test_forecast_lifecycle.py": [
+"(engine)",
+"pred.py"
+],
+"tests/test_forecast_repairs.py": [
+"app.js",
+"pred.py"
+],
+"tests/test_gen2.py": [
+"(engine)"
+],
+"tests/test_header_atm.py": [
+"(static)",
+"app.js",
+"index.html",
+"style.css"
+],
+"tests/test_ideas182_avwap_producer.py": [
+"dashboard_anchors.py"
+],
+"tests/test_ideas184_accounts.py": [
+"(engine)",
+"app.js",
+"conductor.py"
+],
+"tests/test_ideas184_breadth.py": [
+"breadth_live.py",
+"dashboard_anchors.py"
+],
+"tests/test_ideas184_surfaces.py": [
+"commentary.py",
+"conductor.py",
+"voice.py"
+],
+"tests/test_ideas185_account_integrity.py": [
+"(engine)",
+"session_evidence.cjs"
+],
+"tests/test_ideas186_engine.py": [
+"(engine)",
+"conductor.py",
+"voice.py"
+],
+"tests/test_indicators_6dec.py": [
+"(engine)",
+"(static)",
+"app.js",
+"index.html"
+],
+"tests/test_install.py": [
+"(static)",
+"app.js",
+"held.js",
+"index.html",
+"insight-research.js",
+"run_apex.py"
+],
+"tests/test_itm_vw_5dec.py": [
+"conductor.py"
+],
+"tests/test_laptop_24dec.py": [
+"(static)",
+"app.js",
+"index.html",
+"panels.js",
+"run_apex.py"
+],
+"tests/test_leaders_13dec.py": [
+"book_names.py",
+"leaders.py",
+"stat.py",
+"tradecard.py"
+],
+"tests/test_live187_panel.py": [
+"app.js",
+"insights.js"
+],
+"tests/test_live_alignment.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_live_card_25dec.py": [
+"(static)",
+"live-card.css",
+"score-trail.css"
+],
+"tests/test_live_path_15nov.py": [
+"(engine)",
+"conductor.py",
+"run_apex.py"
+],
+"tests/test_live_pick_17dec.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_loss_shadows_12dec.py": [
+"conductor.py"
+],
+"tests/test_mem_brk_16dec.py": [
+"conductor.py",
+"voice.py"
+],
+"tests/test_missed.py": [
+"session_evidence.cjs"
+],
+"tests/test_moneymap_13dec.py": [
+"(engine)",
+"index.html",
+"panels.js",
+"style.css"
+],
+"tests/test_newbooks_engine_17dec.py": [
+"(engine)"
+],
+"tests/test_noise_brk_2dec.py": [
+"conductor.py"
+],
+"tests/test_normal_duo.py": [
+"conductor.py"
+],
+"tests/test_open_price_25dec.py": [
+"(engine)"
+],
+"tests/test_ops169.py": [
+"(static)",
+"breadth_live.py",
+"dashboard-health.js",
+"held.js",
+"index.html",
+"insight-research.js",
+"run_apex.py",
+"session_evidence.cjs",
+"twins.css"
+],
+"tests/test_ops_10nov.py": [
+"(engine)",
+"run_apex.py"
+],
+"tests/test_option_swings.py": [
+"dashboard_anchors.py"
+],
+"tests/test_page_25dec.py": [
+"(static)",
+"app.js",
+"book-names.js",
+"folds.js",
+"index.html",
+"insight-model.js",
+"insights.js",
+"live-card.css",
+"live-card.js",
+"panel-state.css",
+"panel-state.js",
+"preview_server.py",
+"run_apex.py",
+"score-trail.css",
+"score-trail.js",
+"style.css",
+"twins.css"
+],
+"tests/test_pair_24dec.py": [
+"book_names.py",
+"conductor.py"
+],
+"tests/test_pair_engine_24dec.py": [
+"(engine)",
+"book_names.py",
+"conductor.py",
+"run_apex.py"
+],
+"tests/test_pair_failures_24dec.py": [
+"(engine)",
+"conductor.py",
+"run_apex.py"
+],
+"tests/test_pair_remarks_25dec.py": [
+"cmt_basket.py",
+"cmt_pair.py",
+"commentary.py",
+"decision_commentary.py",
+"voice.py"
+],
+"tests/test_pair_voice_24dec.py": [
+"cmt_pair.py",
+"commentary.py",
+"decision_commentary.py",
+"voice.py"
+],
+"tests/test_pending_completion.py": [
+"conductor.py"
+],
+"tests/test_pool_builder.py": [
+"conductor.py"
+],
+"tests/test_pred.py": [
+"pred.py"
+],
+"tests/test_quote_comparison.py": [
+"conductor.py"
+],
+"tests/test_ranges.py": [
+"pred.py"
+],
+"tests/test_readiness_166.py": [
+"(engine)",
+"breadth_live.py",
+"run_apex.py"
+],
+"tests/test_recorder_24dec.py": [
+"session_evidence.cjs"
+],
+"tests/test_restricted_books.py": [
+"(engine)"
+],
+"tests/test_review_165.py": [
+"(engine)"
+],
+"tests/test_review_7nov.py": [
+"(engine)"
+],
+"tests/test_revisit_7dec.py": [
+"(engine)",
+"index.html",
+"panels.js"
+],
+"tests/test_run_apex_create_retry.py": [
+"run_apex.py"
+],
+"tests/test_score.py": [
+"conductor.py"
+],
+"tests/test_scorecard_24dec.py": [
+"(engine)",
+"conductor.py",
+"run_apex.py",
+"scorecard.py"
+],
+"tests/test_session_evidence_168.py": [
+"breadth_live.py",
+"dashboard_anchors.py"
+],
+"tests/test_shadow_pools_12dec.py": [
+"conductor.py"
+],
+"tests/test_sidenow_2dec.py": [
+"voice.py"
+],
+"tests/test_signal_ask_25dec.py": [
+"conductor.py"
+],
+"tests/test_sim_reset.py": [
+"run_apex.py"
+],
+"tests/test_slow_clock_25dec.py": [
+"breadth_live.py",
+"dashboard_anchors.py",
+"preview_server.py",
+"session_evidence.cjs"
+],
+"tests/test_spot_guard_seed_3dec.py": [
+"(engine)"
+],
+"tests/test_step_time_23dec.py": [
+"(engine)"
+],
+"tests/test_summit_16dec.py": [
+"conductor.py"
+],
+"tests/test_summit_engine_16dec.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_summit_entry_21dec.py": [
+"conductor.py"
+],
+"tests/test_summit_fixes_17dec.py": [
+"conductor.py"
+],
+"tests/test_summit_live_21dec.py": [
+"(engine)",
+"conductor.py",
+"run_apex.py"
+],
+"tests/test_summit_odds_21dec.py": [
+"decision_commentary.py",
+"leaders.py",
+"tradecard.py"
+],
+"tests/test_summit_policy_20dec.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_thrust_14nov.py": [
+"conductor.py"
+],
+"tests/test_track_1dec.py": [
+"track.py"
+],
+"tests/test_tradecard_13dec.py": [
+"(engine)",
+"conductor.py",
+"index.html",
+"leaders.py",
+"style.css",
+"tradecard.py"
+],
+"tests/test_trading_169.py": [
+"(engine)",
+"conductor.py",
+"voice.py"
+],
+"tests/test_truefill_23dec.py": [
+"conductor.py"
+],
+"tests/test_truefill_engine_23dec.py": [
+"(engine)"
+],
+"tests/test_ui_layout.py": [
+"(static)",
+"app.js",
+"held.js",
+"index.html",
+"style.css",
+"twins.css"
+],
+"tests/test_v2_upgrades_26nov.py": [
+"app.js",
+"conductor.py",
+"voice.py"
+],
+"tests/test_voice.py": [
+"voice.py"
+],
+"tests/test_weather.py": [
+"(engine)"
+],
+"tests/test_weather_v3.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_weather_v4.py": [
+"(engine)",
+"conductor.py"
+],
+"tests/test_weather_v5.py": [
+"conductor.py"
+],
+"tests/test_wp1.py": [
+"session_evidence.cjs"
+],
+"tests/test_wp2.py": [
+"(engine)"
+],
+"tests/test_wp3.py": [
+"(static)"
+],
+"tests/test_wp5.py": [
+"app.js",
+"index.html",
+"style.css"
+],
+"tests/test_wp6.py": [
+"run_apex.py"
+],
+"tests/test_xswitch_15nov.py": [
+"conductor.py"
+],
+"tests/trade_view_25dec.cjs": [
+"app.js",
+"book-names.js"
+],
+"tests/ui188_glance.cjs": [
+"app.js",
+"panels.js",
+"voice.js"
+]
+}

@@ -1,0 +1,29 @@
+
+== 24 December
+   Live account: Pullback, then Opening range Flat · 4 closed · 2 lost · 2 won ₹18,631 · est. How it was priced 
+      MUST Live account: Pullback, then Opening range 4 closed 2 lost 2 won 18631.08
+   Account: live rules as on 23 December Flat · 4 closed · 2 lost · 2 won ₹18,631 · est. How it was priced 
+      MUST Account: live rules as on 23 December 4 closed 2 lost 2 won 18631.08
+   Live pair with a +3 % profit floor Flat · 4 closed · 2 lost · 2 won ₹216 · est. How it was priced 
+      MUST Live pair with a +3 % profit floor 4 closed 2 lost 2 won 216.44
+   Live pair plus the Leader and the Breakout Flat · 6 closed · 2 lost · 4 won ₹12,059 · est. How it was priced 
+      MUST Live pair plus the Leader and the Breakout 6 closed 2 lost 4 won 12058.77
+   Live pair, Opening range on Pullback's exits Flat · 4 closed · 2 lost · 2 won ₹27,364 · est. How it was priced 
+      MUST Live pair, Opening range on Pullback's exits 4 closed 2 lost 2 won 27363.59
+   Live pair, no late Opening range buys Unavailable — 
+      MUST Live pair, no late Opening range buys undefined closed undefined lost undefined won undefined
+
+== made up: -0.3, a loss over a lakh, holding, failed, no figure
+   Live account: Pullback, then Opening range Flat · 4 closed · 2 lost · 2 won -₹0 · est. How it was priced 
+      MUST Live account: Pullback, then Opening range 4 closed 2 lost 2 won -0.3
+   Account: live rules as on 23 December Flat · 4 closed · 2 lost · 2 won -₹1,23,457 · est. How it was priced 
+      MUST Account: live rules as on 23 December 4 closed 2 lost 2 won -123456.78
+   Live pair with a +3 % profit floor Holding · 4 closed · 2 lost · 2 won ₹216 · est. Open position bought at the top quote · estimated How it was priced 
+      MUST Live pair with a +3 % profit floor 4 closed 2 lost 2 won 216.44
+   Live pair plus the Leader and the Breakout Unavailable — Account step failed 
+      MUST Live pair plus the Leader and the Breakout 6 closed 2 lost 4 won 12058.77
+   Live pair, Opening range on Pullback's exits Unavailable — Incomplete account update 
+      MUST Live pair, Opening range on Pullback's exits 4 closed 2 lost 2 won null
+   Live pair, no late Opening range buys Unavailable — 
+      MUST Live pair, no late Opening range buys undefined closed undefined lost undefined won undefined
+errors []

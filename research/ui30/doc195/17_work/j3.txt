@@ -1,0 +1,69 @@
+promised                               5    15    25    35    45    55    65    75    85    95  widest gap, mean gap
+option all 90 s                      4.5  13.4  22.8  33.2  42.4  52.0  62.7  73.3  83.0  89.3   -5.7  2.3 cases 4776 days 18 | outside the range: 7
+option all 5 min                     4.6  13.5  23.7  33.8  44.0  54.0  63.7  75.0  85.8  92.8   -2.2  1.1 cases 4768 days 18 | outside the range: 1
+option all 10 min                    4.5  14.3  23.3  33.4  43.6  54.4  64.5  75.0  86.5  94.3   -1.7  0.9 cases 4752 days 18 | outside the range: 1
+option all 20 min                    4.3  13.7  24.0  34.6  43.9  54.6  65.6  76.0  87.0  94.9   +2.0  0.9 cases 4720 days 18 | outside the range: 1
+option up 90 s                       5.1  14.0  22.9  33.8  42.6  52.2  62.9  72.9  83.0  89.5   -5.5  2.1 cases 2388 days 18 | outside the range: 6
+option up 5 min                      5.6  14.1  23.8  33.4  43.3  53.5  62.8  74.1  85.3  92.8   -2.2  1.3 cases 2384 days 18 | outside the range: 2
+option up 10 min                     6.0  15.7  23.8  33.1  42.8  53.2  63.4  73.7  85.9  94.4   -2.2  1.3 cases 2376 days 18 | outside the range: 1
+option up 20 min                     6.0  15.8  25.6  34.7  43.3  53.2  64.0  74.6  85.8  94.7   -1.8  0.9 cases 2360 days 18 | outside the range: 0
+option down 90 s                     3.9  12.9  22.6  32.7  42.2  51.8  62.4  73.8  83.1  89.1   -5.9  2.6 cases 2388 days 18 | outside the range: 7
+option down 5 min                    3.5  12.8  23.5  34.1  44.6  54.6  64.6  75.9  86.3  92.8   -2.2  1.2 cases 2384 days 18 | outside the range: 3
+option down 10 min                   2.9  12.9  22.8  33.6  44.4  55.6  65.5  76.3  87.0  94.3   -2.2  1.4 cases 2376 days 18 | outside the range: 4
+option down 20 min                   2.7  11.6  22.4  34.4  44.5  56.0  67.2  77.3  88.1  95.1   -3.4  1.8 cases 2360 days 18 | outside the range: 5
+option ordinary days 90 s            3.8  12.5  21.7  31.4  40.6  50.5  61.6  72.8  82.6  89.0   -6.0  3.4 cases 3704 days 14 | outside the range: 10
+option ordinary days 5 min           3.8  12.4  22.2  31.9  42.1  52.2  62.5  74.4  85.4  92.5   -3.1  2.1 cases 3696 days 14 | outside the range: 8
+option ordinary days 10 min          3.7  12.6  21.2  31.6  42.2  53.0  63.2  74.3  86.4  94.1   -3.8  2.1 cases 3680 days 14 | outside the range: 8
+option ordinary days 20 min          3.5  12.3  21.9  32.6  42.3  53.5  64.7  75.1  86.8  94.8   -3.1  1.6 cases 3648 days 14 | outside the range: 4
+option expiry days 90 s              7.2  16.5  26.6  39.6  48.4  57.0  66.3  75.1  84.4  90.3   -4.7  2.2 cases 1072 days 4 | outside the range: 4
+option expiry days 5 min             7.0  17.1  28.8  40.2  50.5  60.4  67.7  77.1  86.9  93.9   +5.5  3.2 cases 1072 days 4 | outside the range: 7
+option expiry days 10 min            7.1  20.3  30.5  39.3  48.3  59.0  68.8  77.5  86.7  95.0   +5.5  3.2 cases 1072 days 4 | outside the range: 6
+option expiry days 20 min            7.2  18.7  30.9  41.1  49.4  58.3  68.9  78.8  87.4  95.1   +6.1  3.6 cases 1072 days 4 | outside the range: 6
+option calls 90 s                    4.7  14.0  23.2  33.0  42.3  52.1  63.7  73.9  83.5  89.4   -5.6  2.0 cases 2388 days 18 | outside the range: 4
+option calls 5 min                   4.7  13.5  24.0  34.5  44.6  54.4  63.9  75.8  86.2  92.8   -2.2  1.0 cases 2384 days 18 | outside the range: 1
+option calls 10 min                  4.8  14.4  23.4  33.5  44.2  54.9  65.1  75.2  86.7  94.3   +1.7  0.8 cases 2376 days 18 | outside the range: 2
+option calls 20 min                  4.5  13.6  23.9  35.0  43.9  55.4  65.9  76.3  87.5  94.9   +2.5  0.9 cases 2360 days 18 | outside the range: 1
+option puts 90 s                     4.4  12.9  22.4  33.5  42.4  51.8  61.6  72.8  82.5  89.2   -5.8  2.7 cases 2388 days 18 | outside the range: 7
+option puts 5 min                    4.4  13.5  23.4  33.1  43.3  53.6  63.4  74.2  85.4  92.8   -2.2  1.4 cases 2384 days 18 | outside the range: 1
+option puts 10 min                   4.2  14.3  23.2  33.2  43.0  53.8  63.8  74.8  86.2  94.4   -2.0  1.2 cases 2376 days 18 | outside the range: 0
+option puts 20 min                   4.1  13.9  24.0  34.2  43.9  53.8  65.4  75.7  86.5  94.9   +1.5  0.9 cases 2360 days 18 | outside the range: 0
+option calls up 90 s                 5.4  15.2  24.4  34.0  42.5  52.4  64.5  73.8  83.7  89.9   -5.1  1.5 cases 1194 days 18 | outside the range: 1
+option calls up 5 min                7.0  15.3  24.6  34.1  44.1  53.9  62.8  74.6  85.8  92.8   -2.2  1.1 cases 1192 days 18 | outside the range: 1
+option calls up 10 min               7.5  17.3  24.1  32.8  43.1  52.8  63.3  73.5  86.4  94.8   +2.5  1.7 cases 1188 days 18 | outside the range: 1
+option calls up 20 min               7.2  16.9  25.8  34.3  41.6  52.8  63.6  74.3  86.9  95.1   -3.4  1.5 cases 1180 days 18 | outside the range: 0
+option calls down 90 s               3.9  12.8  21.9  32.0  42.1  51.8  62.9  74.0  83.4  89.0   -6.0  2.6 cases 1194 days 18 | outside the range: 3
+option calls down 5 min              2.3  11.7  23.4  34.9  45.1  54.9  65.0  76.9  86.6  92.8   -3.3  1.4 cases 1192 days 18 | outside the range: 3
+option calls down 10 min             2.0  11.4  22.7  34.1  45.4  57.0  66.9  76.9  87.0  93.8   -3.6  1.9 cases 1188 days 18 | outside the range: 3
+option calls down 20 min             1.9  10.3  21.9  35.7  46.3  58.1  68.2  78.2  88.0  94.7   -4.7  2.6 cases 1180 days 18 | outside the range: 3
+option puts up 90 s                  4.8  12.8  21.4  33.6  42.6  52.0  61.3  71.9  82.2  89.1   -5.9  2.8 cases 1194 days 18 | outside the range: 5
+option puts up 5 min                 4.3  13.0  23.1  32.7  42.5  53.0  62.8  73.6  84.7  92.8   -2.5  1.8 cases 1192 days 18 | outside the range: 1
+option puts up 10 min                4.5  14.2  23.6  33.3  42.5  53.5  63.6  73.9  85.4  93.9   -2.5  1.2 cases 1188 days 18 | outside the range: 0
+option puts up 20 min                4.7  14.8  25.3  35.1  45.1  53.6  64.5  74.9  84.7  94.2   -1.4  0.4 cases 1180 days 18 | outside the range: 0
+option puts down 90 s                3.9  12.9  23.3  33.4  42.2  51.7  62.0  73.7  82.7  89.2   -5.8  2.5 cases 1194 days 18 | outside the range: 1
+option puts down 5 min               4.6  13.9  23.7  33.4  44.1  54.3  64.1  74.9  86.0  92.8   -2.2  1.0 cases 1192 days 18 | outside the range: 1
+option puts down 10 min              3.8  14.3  22.8  33.2  43.4  54.1  64.1  75.8  87.0  94.8   -2.2  1.2 cases 1188 days 18 | outside the range: 1
+option puts down 20 min              3.5  13.0  22.8  33.2  42.7  54.0  66.3  76.4  88.3  95.5   +3.3  1.7 cases 1180 days 18 | outside the range: 2
+NIFTY all 90 s                       4.2  13.1  21.6  30.7  40.6  49.7  59.8  70.5  81.2  89.0   -6.0  4.0 cases 2388 days 18 | outside the range: 9
+NIFTY all 5 min                      4.3  13.3  23.3  33.4  43.5  53.3  62.7  72.4  83.9  92.0   -3.0  1.8 cases 2384 days 18 | outside the range: 4
+NIFTY all 10 min                     4.6  14.5  24.4  33.6  43.5  53.6  64.1  73.5  85.1  93.3   -1.7  1.0 cases 2376 days 18 | outside the range: 3
+NIFTY all 20 min                     4.2  14.6  24.4  34.4  43.8  54.3  65.7  75.1  85.6  94.2   -1.2  0.6 cases 2360 days 18 | outside the range: 0
+NIFTY up 90 s                        4.2  12.6  21.3  28.9  38.1  46.9  56.1  66.2  78.0  86.5   -8.9  6.1 cases 1194 days 18 | outside the range: 9
+NIFTY up 5 min                       4.9  13.3  22.5  32.4  41.7  51.0  59.8  69.1  80.7  89.5   -5.9  3.5 cases 1192 days 18 | outside the range: 6
+NIFTY up 10 min                      6.0  14.7  23.7  32.2  40.7  51.3  60.9  70.0  82.9  91.8   -5.0  2.8 cases 1188 days 18 | outside the range: 6
+NIFTY up 20 min                      5.1  14.2  23.0  31.5  39.9  50.8  63.2  72.7  83.6  93.6   -5.1  2.3 cases 1180 days 18 | outside the range: 2
+NIFTY down 90 s                      4.3  13.7  22.0  32.5  43.1  52.6  63.4  74.7  84.3  91.5   -3.5  1.8 cases 1194 days 18 | outside the range: 2
+NIFTY down 5 min                     3.6  13.3  24.1  34.4  45.3  55.6  65.6  75.8  87.1  94.5   +2.1  0.9 cases 1192 days 18 | outside the range: 1
+NIFTY down 10 min                    3.2  14.3  25.0  35.0  46.3  55.9  67.3  77.0  87.4  94.7   +2.4  1.2 cases 1188 days 18 | outside the range: 2
+NIFTY down 20 min                    3.2  15.0  25.8  37.3  47.6  57.9  68.1  77.5  87.5  94.8   +3.1  1.9 cases 1180 days 18 | outside the range: 1
+NIFTY ordinary days 90 s             3.8  12.7  20.8  29.9  40.1  49.0  58.5  70.2  80.7  89.1   -6.5  4.5 cases 1852 days 14 | outside the range: 10
+NIFTY ordinary days 5 min            4.0  12.8  23.2  32.9  42.3  52.2  62.1  71.7  83.7  92.2   -3.3  2.3 cases 1848 days 14 | outside the range: 8
+NIFTY ordinary days 10 min           4.1  13.8  23.4  33.1  42.9  53.2  63.3  73.3  84.8  93.4   -2.1  1.5 cases 1840 days 14 | outside the range: 4
+NIFTY ordinary days 20 min           3.8  14.0  23.8  33.4  43.0  54.1  65.7  74.5  85.3  94.1   -2.0  1.0 cases 1824 days 14 | outside the range: 0
+NIFTY expiry days 90 s               5.8  14.6  24.6  33.4  42.5  52.2  64.0  71.5  82.6  88.6   -6.4  2.2 cases 536 days 4 | outside the range: 5
+NIFTY expiry days 5 min              5.4  14.9  23.5  35.1  47.8  57.1  64.7  75.0  84.5  91.4   -3.6  1.1 cases 536 days 4 | outside the range: 2
+NIFTY expiry days 10 min             6.2  17.0  27.6  35.4  45.5  55.0  66.6  74.4  86.2  92.7   +2.6  1.2 cases 536 days 4 | outside the range: 3
+NIFTY expiry days 20 min             5.4  16.6  26.3  37.7  46.3  55.0  65.5  77.2  86.6  94.6   +2.7  1.2 cases 536 days 4 | outside the range: 4
+
+real	0m28.852s
+user	0m0.123s
+sys	0m0.420s

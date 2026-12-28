@@ -1,0 +1,314 @@
+== held_win
+{
+ "status": "held",
+ "src": "spot_orb45",
+ "name": "Break of the first 45 minutes' range",
+ "strike": 25450,
+ "side": "PE",
+ "expiry": "2026-12-29",
+ "lots": 12,
+ "units": 780,
+ "paid": 149.9,
+ "entry": 150.55,
+ "now": 154.85,
+ "netRs": 3784.729999999996,
+ "netPct": 3.234859797499566,
+ "bestRs": 8386.729999999996,
+ "best": 160.75,
+ "stop": 135.495,
+ "stopKind": "option",
+ "stopEst": false,
+ "stopNifty": 25495.75,
+ "niftyToStop": 132.70000000000073,
+ "target": null,
+ "targetNifty": 25312.55,
+ "niftyToTarget": 50.5,
+ "floor": null,
+ "floorArms": 177.649,
+ "near": null,
+ "heldS": 832,
+ "leavesInS": 17154,
+ "leavesAt": "15:00",
+ "fill": 1798086613.5764892,
+ "at": 1798087445.9510844,
+ "ageMs": 227.91552734375,
+ "state": "live",
+ "why": "",
+ "key": "[\"NIFTY|OPT|2026-12-29|25450|PE\",1798086613.5764892,1798086613.3343594,\"spot_orb45\",\"spot_orb45\",\"source\"]",
+ "waits": [
+  {
+   "src": "apex_edge",
+   "name": "Pullback after a strong Nifty move",
+   "short": "Pullback",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": null,
+   "text": null
+  },
+  {
+   "src": "spot_orb45",
+   "name": "Break of the first 45 minutes' range",
+   "short": "Opening range",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": null,
+   "text": null
+  }
+ ],
+ "skipped": [],
+ "skippedN": 0,
+ "buysUntil": "14:45",
+ "buysOpen": true,
+ "receipt": null,
+ "today": {
+  "rs": 20810.44,
+  "won": 1,
+  "lost": 0
+ }
+}
+picture D:\ApexOptions\research\ui30\agents\B3_work\held_win.png
+
+
+== sale
+{
+ "status": "sold",
+ "src": "spot_orb45",
+ "name": "Break of the first 45 minutes' range",
+ "strike": 25450,
+ "side": "PE",
+ "expiry": null,
+ "lots": 12,
+ "units": 780,
+ "paid": null,
+ "entry": null,
+ "now": null,
+ "netRs": 13338.3,
+ "netPct": null,
+ "bestRs": null,
+ "best": null,
+ "stop": null,
+ "stopKind": null,
+ "stopEst": false,
+ "stopNifty": null,
+ "niftyToStop": null,
+ "target": null,
+ "targetNifty": null,
+ "niftyToTarget": null,
+ "floor": null,
+ "floorArms": null,
+ "near": null,
+ "heldS": null,
+ "leavesInS": null,
+ "leavesAt": null,
+ "fill": null,
+ "at": 1798088219.9666355,
+ "ageMs": 226.364501953125,
+ "state": "live",
+ "why": "",
+ "key": null,
+ "waits": [
+  {
+   "src": "apex_edge",
+   "name": "Pullback after a strong Nifty move",
+   "short": "Pullback",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": "waiting",
+   "text": "still collecting enough Nifty prices to start."
+  },
+  {
+   "src": "spot_orb45",
+   "name": "Break of the first 45 minutes' range",
+   "short": "Opening range",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": "not running",
+   "text": "the high and low of the first minutes were not recorded today, so it cannot trade."
+  }
+ ],
+ "skipped": [],
+ "skippedN": 0,
+ "buysUntil": "14:45",
+ "buysOpen": true,
+ "receipt": {
+  "text": "SOLD +₹13,338 · 25450 PUT · profit lock · 27 min · best-price estimate",
+  "src": "spot_orb45",
+  "name": "Break of the first 45 minutes' range",
+  "strike": 25450,
+  "side": "PE",
+  "rs": 13338.3,
+  "words": "25450 PUT · profit lock · 27 min · best-price estimate",
+  "at": "10:26:48",
+  "in": "10:00:13",
+  "detail": "12 lots · in 10:00:13 at 149.90 · out 10:26:48 at 167.45 · Profit lock · 10.1 % off the best 186.40 · charges ₹350.70 · buy top quote · sell top quote · rule price +₹13,299 before charges"
+ },
+ "today": {
+  "rs": 34148.74,
+  "won": 2,
+  "lost": 0
+ }
+}
+picture D:\ApexOptions\research\ui30\agents\B3_work\sale.png
+
+
+== held_lose
+{
+ "status": "held",
+ "src": "apex_edge",
+ "name": "Pullback after a strong Nifty move",
+ "strike": 25350,
+ "side": "CE",
+ "expiry": "2026-12-29",
+ "lots": 13,
+ "units": 845,
+ "paid": 138.6,
+ "entry": 139.05,
+ "now": 135.45,
+ "netRs": -2738.1000000000204,
+ "netPct": -2.3363953671432895,
+ "bestRs": 4486.649999999994,
+ "best": 144,
+ "stop": 125.14500000000001,
+ "stopKind": "option",
+ "stopEst": false,
+ "stopNifty": null,
+ "niftyToStop": null,
+ "target": 166.86,
+ "targetNifty": null,
+ "niftyToTarget": null,
+ "floor": null,
+ "floorArms": null,
+ "near": null,
+ "heldS": 606,
+ "leavesInS": 1194,
+ "leavesAt": "15:00",
+ "fill": 1798092959.5093207,
+ "at": 1798093565.9651299,
+ "ageMs": 197.8701171875,
+ "state": "live",
+ "why": "",
+ "key": "[\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",\"apex_edge\",\"source\"]",
+ "waits": [
+  {
+   "src": "apex_edge",
+   "name": "Pullback after a strong Nifty move",
+   "short": "Pullback",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": null,
+   "text": null
+  },
+  {
+   "src": "spot_orb45",
+   "name": "Break of the first 45 minutes' range",
+   "short": "Opening range",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": null,
+   "text": null
+  }
+ ],
+ "skipped": [],
+ "skippedN": 0,
+ "buysUntil": "14:45",
+ "buysOpen": true,
+ "receipt": null,
+ "today": {
+  "rs": 20684.87,
+  "won": 2,
+  "lost": 1
+ }
+}
+picture D:\ApexOptions\research\ui30\agents\B3_work\held_lose.png
+
+
+== flat
+{
+ "status": "flat",
+ "src": null,
+ "name": null,
+ "strike": null,
+ "side": null,
+ "expiry": null,
+ "lots": null,
+ "units": null,
+ "paid": null,
+ "entry": null,
+ "now": null,
+ "netRs": null,
+ "netPct": null,
+ "bestRs": null,
+ "best": null,
+ "stop": null,
+ "stopKind": null,
+ "stopEst": false,
+ "stopNifty": null,
+ "niftyToStop": null,
+ "target": null,
+ "targetNifty": null,
+ "niftyToTarget": null,
+ "floor": null,
+ "floorArms": null,
+ "near": null,
+ "heldS": null,
+ "leavesInS": null,
+ "leavesAt": null,
+ "fill": null,
+ "at": 1798086195.9593534,
+ "ageMs": 250.646484375,
+ "state": "live",
+ "why": "",
+ "key": null,
+ "waits": [
+  {
+   "src": "apex_edge",
+   "name": "Pullback after a strong Nifty move",
+   "short": "Pullback",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": "waiting",
+   "text": "still collecting enough Nifty prices to start."
+  },
+  {
+   "src": "spot_orb45",
+   "name": "Break of the first 45 minutes' range",
+   "short": "Opening range",
+   "side": null,
+   "points": null,
+   "used": null,
+   "state": "waiting",
+   "text": "starts at 10:00, when the high and low of the first 45 minutes are known."
+  }
+ ],
+ "skipped": [],
+ "skippedN": 0,
+ "buysUntil": "14:45",
+ "buysOpen": true,
+ "receipt": {
+  "text": "SOLD +₹20,810 · 25500 PUT · target reached · 17 min · best-price estimate",
+  "src": "apex_edge",
+  "name": "Pullback after a strong Nifty move",
+  "strike": 25500,
+  "side": "PE",
+  "rs": 20810.44,
+  "words": "25500 PUT · target reached · 17 min · best-price estimate",
+  "at": "09:45:54",
+  "in": "09:28:57",
+  "detail": "11 lots · in 09:28:57 at 135.70 · out 09:45:54 at 165.25 · Target reached · 21.0 % over the entry · charges ₹317.81 · buy top quote · sell top quote · rule price +₹20,413 before charges"
+ },
+ "today": {
+  "rs": 20810.44,
+  "won": 1,
+  "lost": 0
+ }
+}
+picture D:\ApexOptions\research\ui30\agents\B3_work\flat.png
+
+

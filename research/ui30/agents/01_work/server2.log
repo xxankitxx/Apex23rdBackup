@@ -1,0 +1,9 @@
+04:37:28 http://127.0.0.1:8801/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\build\static_before
+04:37:32 scenario clock6: held, laptop clock 6 s slow · orb from 10:14:00 at 1x · 180 s of history first, 30 s to wait
+04:38:25 scenario observer_off: held, the observer worker is stopped · orb from 10:14:00 at 1x · 180 s of history first, 30 s to wait
+04:39:21 scenario no_files: held, every side file is missing · orb from 10:14:00 at 1x · 180 s of history first, 30 s to wait
+04:40:16 scenario closed: after the close, flat · ce from 12:17:00 at 1x · 180 s of history first, 30 s to wait
+04:41:12 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 180 s of history first, 30 s to wait
+04:42:06 scenario old_book: the same trade said to come from an old book (Leader) · orb from 10:14:00 at 1x · 180 s of history first, 30 s to wait
+04:43:19 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 180 s of history first, 30 s to wait
+04:44:32 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 180 s of history first, 30 s to wait

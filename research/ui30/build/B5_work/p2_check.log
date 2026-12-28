@@ -1,0 +1,47 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_check.png
+during the watch {
+ "open": 1,
+ "secs": 14,
+ "settled_after_s": 2.1,
+ "frames": 74,
+ "frames_with_the_five_laid_out": 74,
+ "longest_frame_ms": 2520,
+ "absent": [],
+ "five_on_off_events": 4,
+ "hidden_attribute_writes": 0,
+ "publications": 24,
+ "without_snapshot": 15,
+ "longest_wait_s": 5.8,
+ "oldest_snapshot_s": 3,
+ "over_2_2s": 4,
+ "clears": [],
+ "refused": [],
+ "counts": {
+  "sessionZones · VANISHED": 1,
+  "sessionQueue · VANISHED": 1,
+  "sessionZones · APPEARED": 1,
+  "sessionQueue · APPEARED": 1
+ },
+ "log": [
+  [
+   7.46,
+   "sessionZones",
+   "VANISHED"
+  ],
+  [
+   7.47,
+   "sessionQueue",
+   "VANISHED"
+  ],
+  [
+   8.87,
+   "sessionZones",
+   "APPEARED"
+  ],
+  [
+   8.88,
+   "sessionQueue",
+   "APPEARED"
+  ]
+ ]
+}

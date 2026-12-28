@@ -1,0 +1,31 @@
+--- /d/ApexOptions/tests/live187_panel.cjs	2026-12-24 17:44:32.048890600 +0530
++++ tree/tests/live187_panel.cjs	2026-12-25 09:30:37.869584700 +0530
+@@ -68,8 +68,8 @@
+   let r=E.steady(null,k,100,{score:12});
+   assert.deepEqual(plain([r.value,r.age,r.held]),[{score:12},0,false]);
+   let keep=r.keep;
+-  r=E.steady(keep,k,101.5,null);assert.deepEqual(plain([r.value,r.held]),[{score:12},true]);assert.ok(r.age<=E.CALL.age_s);
+-  r=E.steady(r.keep,k,104.9,null);assert.equal(r.held,true);assert.ok(r.age>E.CALL.age_s);       // age is shown from here
++  r=E.steady(keep,k,101.5,null);assert.deepEqual(plain([r.value,r.held]),[{score:12},true]);assert.ok(r.age>E.CALL.age_s);       // any kept reading shows its age
++  r=E.steady(r.keep,k,104.9,null);assert.equal(r.held,true);assert.ok(r.age>E.CALL.age_s);
+   r=E.steady(r.keep,k,105.01,null);assert.deepEqual([r.value,r.held,r.keep],[null,false,null]);   // over 5 s: gone
+   assert.equal(E.steady(keep,k,99,null).value,null);                                              // an older clock never revives it
+   // another contract, a fill, a sale: the key changes and nothing is carried over
+@@ -78,7 +78,7 @@
+     E.steadyKey({...s,trades:[{t_out:99}]},a),E.steadyKey({...s,w0:'2026-12-31'},a)];
+   assert.equal(new Set([k,...other]).size,7);
+   for(const key of other)assert.equal(E.steady(keep,key,100.5,null).value,null);
+-  assert.deepEqual([E.CALL.hold_s,E.CALL.age_s],[5,2]);
++  assert.deepEqual([E.CALL.hold_s,E.CALL.age_s],[5,0]);
+ });
+ 
+ // ------------------------------------------------------------ 3. one total, one call
+@@ -177,7 +177,7 @@
+   assert.ok(['take','cheaper','away','none'].includes(st.fill.call.b));assert.equal(st.fill.call.of,9);assert.equal(Object.keys(st.fill.call.x).length,11);
+   const rec=E.callRecord(m.review(flat));
+   assert.equal(rec.rows.length,1);
+-  assert.deepEqual(plain(rec.rows[0]),{id:pos.key+'@'+pos.t_in,b:st.fill.call.b,won:false,total:st.fill.call.total});   // cash after charges decides, not the rule price
++  assert.deepEqual(plain(rec.rows[0]),{id:pos.key+'@'+pos.t_in,b:st.fill.call.b,won:false,total:st.fill.call.total,money:-812.5});   // cash after charges decides, not the rule price
+   assert.deepEqual(rec.counts[st.fill.call.b],[0,1]);
+   const mk=(b,money,i,extra={})=>({held:false,trade:{key:'K'+i,t_in:i,pnl_rs:money,...extra},stages:{fill:{call:{v:E.CALL.version,b,total:1,n:3,of:6}}}});
+   const r=E.callRecord([mk('take',10,1),mk('take',-5,2),mk('cheaper',0,3),mk('away',-1,4),mk('away',7,5),mk('none',3,6),

@@ -1,0 +1,4 @@
+// K3: "If sold now" against "Profit now" on the page as printed: how often it is dearer, how old without a word. node salecmp.mjs FILE...
+import {load} from './q.mjs';const I=x=>{const m=/([+−]?)₹([\d,]+)/.exec(x||'');return m?(m[1]==='−'?-1:1)*+m[2].replace(/,/g,''):null;};
+for(const f of process.argv.slice(2)){const {Q}=load(f);let n=0,over=[],signs=0,aged=0;for(const q of Q){if(q.x.t?.status!=='held')continue;const a=I((q.p['c.mc']||'').replace(/^.*charges/,'')),b=I(q.p['c.rs']);if(a==null||b==null)continue;n++;if(a>b)over.push(a-b);if(a*b<0&&Math.abs(a-b)>400&&a>b)signs++;if(/old/.test(q.p['c.mc']))aged++;}
+over.sort((x,y)=>x-y);console.log(f,'seconds',n,'| sold-now above profit',over.length,'middle',over[over.length>>1],'most',over.at(-1),'| over 1,000',over.filter(x=>x>1000).length,'| gain above a loss',signs,'| age written',aged);}

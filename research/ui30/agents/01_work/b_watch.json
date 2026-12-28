@@ -1,0 +1,3127 @@
+{
+ "seconds": 20,
+ "samples": 147,
+ "longest_gap_ms": 2246,
+ "events": [
+  [
+   0.7,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 475"
+  ],
+  [
+   0.7,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 218"
+  ],
+  [
+   0.7,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.7,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.7,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.7,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.7,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   0.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   0.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   0.8,
+   "#lad",
+   "HEIGHT",
+   "542 -> 561"
+  ],
+  [
+   1.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "#episode",
+   "HEIGHT",
+   "39 -> 19"
+  ],
+  [
+   1.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   1.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "#sessionEvidence",
+   "HEIGHT",
+   "475 -> 455"
+  ],
+  [
+   2.2,
+   "#sessionPulse",
+   "HEIGHT",
+   "218 -> 198"
+  ],
+  [
+   2.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "#lad",
+   "HEIGHT",
+   "563 -> 582"
+  ],
+  [
+   2.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   2.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "#lad",
+   "HEIGHT",
+   "582 -> 600"
+  ],
+  [
+   3.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "#lad",
+   "HEIGHT",
+   "600 -> 581"
+  ],
+  [
+   3.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   3.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   4.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   4.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   4.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "#sessionEvidence",
+   "HEIGHT",
+   "455 -> 475"
+  ],
+  [
+   5.3,
+   "#sessionPulse",
+   "HEIGHT",
+   "198 -> 218"
+  ],
+  [
+   5.3,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   5.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   5.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "#lad",
+   "HEIGHT",
+   "600 -> 561"
+  ],
+  [
+   6.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   6.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   6.8,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   7.5,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   7.5,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.5,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   7.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "#sessionEvidence",
+   "HEIGHT",
+   "475 -> 81"
+  ],
+  [
+   8.2,
+   "#sessionPulse",
+   "HEIGHT",
+   "218 -> 20"
+  ],
+  [
+   8.2,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   8.2,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   8.2,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   8.2,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   8.2,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   8.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "#posband",
+   "HEIGHT",
+   "1616 -> 1693"
+  ],
+  [
+   8.8,
+   "#pos",
+   "HEIGHT",
+   "789 -> 866"
+  ],
+  [
+   8.8,
+   "#hudlivemsg",
+   "ADDED",
+   "34 px"
+  ],
+  [
+   8.8,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 475"
+  ],
+  [
+   8.8,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 218"
+  ],
+  [
+   8.8,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   8.8,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   8.8,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   8.8,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   8.8,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   8.8,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   8.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   9.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "#lad",
+   "HEIGHT",
+   "581 -> 600"
+  ],
+  [
+   9.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   9.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "#lad",
+   "HEIGHT",
+   "600 -> 581"
+  ],
+  [
+   10.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   10.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   10.5,
+   "#posband",
+   "HEIGHT",
+   "1693 -> 1616"
+  ],
+  [
+   10.5,
+   "#pos",
+   "HEIGHT",
+   "866 -> 789"
+  ],
+  [
+   10.5,
+   "#hudlivemsg",
+   "HEIGHT",
+   "34 -> 17"
+  ],
+  [
+   11.5,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   11.5,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.5,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   11.9,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   11.9,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "#lad",
+   "HEIGHT",
+   "581 -> 561"
+  ],
+  [
+   12.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   12.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "#lad",
+   "HEIGHT",
+   "561 -> 581"
+  ],
+  [
+   13.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "#swlegs",
+   "HEIGHT",
+   "234 -> 266"
+  ],
+  [
+   13.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   13.7,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   14,
+   "#posband",
+   "HEIGHT",
+   "1616 -> 1693"
+  ],
+  [
+   14,
+   "#pos",
+   "HEIGHT",
+   "789 -> 866"
+  ],
+  [
+   14,
+   "#hudlivemsg",
+   "HEIGHT",
+   "17 -> 34"
+  ],
+  [
+   15.1,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.1,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "#swlegs",
+   "HEIGHT",
+   "266 -> 234"
+  ],
+  [
+   15.2,
+   "#lad",
+   "HEIGHT",
+   "581 -> 563"
+  ],
+  [
+   15.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.2,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "#posband",
+   "HEIGHT",
+   "1693 -> 1616"
+  ],
+  [
+   15.4,
+   "#pos",
+   "HEIGHT",
+   "866 -> 789"
+  ],
+  [
+   15.4,
+   "#hudlivemsg",
+   "HEIGHT",
+   "34 -> 17"
+  ],
+  [
+   15.4,
+   "#sessionEvidence",
+   "HEIGHT",
+   "475 -> 81"
+  ],
+  [
+   15.4,
+   "#sessionPulse",
+   "HEIGHT",
+   "218 -> 20"
+  ],
+  [
+   15.4,
+   "#sessionRoom",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.4,
+   "#sessionZones",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.4,
+   "#sessionBreadth",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.4,
+   "#sessionQueue",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.4,
+   "#sessionRisk",
+   "VANISHED",
+   "41 px"
+  ],
+  [
+   15.4,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "#lad",
+   "HEIGHT",
+   "563 -> 582"
+  ],
+  [
+   15.4,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.4,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "#sessionEvidence",
+   "HEIGHT",
+   "81 -> 475"
+  ],
+  [
+   15.8,
+   "#sessionPulse",
+   "HEIGHT",
+   "20 -> 218"
+  ],
+  [
+   15.8,
+   "#sessionRoom",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionZones",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionBreadth",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionQueue",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#sessionRisk",
+   "APPEARED",
+   "41 px"
+  ],
+  [
+   15.8,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   15.8,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "#lad",
+   "HEIGHT",
+   "582 -> 600"
+  ],
+  [
+   16.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   16.3,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "#posband",
+   "HEIGHT",
+   "1616 -> 1693"
+  ],
+  [
+   18.9,
+   "#pos",
+   "HEIGHT",
+   "789 -> 866"
+  ],
+  [
+   18.9,
+   "#hudlivemsg",
+   "HEIGHT",
+   "17 -> 34"
+  ],
+  [
+   18.9,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "#lad",
+   "HEIGHT",
+   "600 -> 581"
+  ],
+  [
+   18.9,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   18.9,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "#fcgrid article.fc-card.CE[0]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "#fcgrid article.fc-card.PE[1]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "#fcgrid article.fc-card.CE[2]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "#fcgrid article.fc-card.PE[3]",
+   "ADDED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "#lad",
+   "HEIGHT",
+   "581 -> 543"
+  ],
+  [
+   20.5,
+   "#qpo",
+   "HEIGHT",
+   "118 -> 98"
+  ],
+  [
+   20.5,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "(removed) fc-card CE",
+   "REMOVED",
+   "249 px"
+  ],
+  [
+   20.5,
+   "(removed) fc-card PE",
+   "REMOVED",
+   "249 px"
+  ]
+ ],
+ "at_end": [
+  [
+   "#stale",
+   "hidden",
+   0
+  ],
+  [
+   "#mode",
+   "ok",
+   25
+  ],
+  [
+   "#snd",
+   "ok",
+   25
+  ],
+  [
+   "#fut",
+   "ok",
+   31
+  ],
+  [
+   "#t-spot",
+   "ok",
+   97
+  ],
+  [
+   "#spot",
+   "ok",
+   28
+  ],
+  [
+   "#spotsub",
+   "ok",
+   30
+  ],
+  [
+   "#t-ce",
+   "ok",
+   97
+  ],
+  [
+   "#atmce",
+   "ok",
+   28
+  ],
+  [
+   "#cesub",
+   "ok",
+   30
+  ],
+  [
+   "#ceheld",
+   "hidden",
+   0
+  ],
+  [
+   "#t-pe",
+   "ok",
+   97
+  ],
+  [
+   "#atmpe",
+   "ok",
+   28
+  ],
+  [
+   "#pesub",
+   "ok",
+   30
+  ],
+  [
+   "#peheld",
+   "hidden",
+   0
+  ],
+  [
+   "#t-vix",
+   "ok",
+   97
+  ],
+  [
+   "#vix",
+   "ok",
+   28
+  ],
+  [
+   "#t-iv",
+   "ok",
+   97
+  ],
+  [
+   "#atmiv",
+   "ok",
+   28
+  ],
+  [
+   "#t-clock",
+   "ok",
+   97
+  ],
+  [
+   "#clock",
+   "ok",
+   28
+  ],
+  [
+   "#phase",
+   "ok",
+   18
+  ],
+  [
+   "#ringarc",
+   "hidden",
+   0
+  ],
+  [
+   "#ringtxt",
+   "hidden",
+   0
+  ],
+  [
+   "#cap",
+   "ok",
+   29
+  ],
+  [
+   "#daypnl",
+   "ok",
+   51
+  ],
+  [
+   "#health",
+   "ok",
+   33
+  ],
+  [
+   "#liveJump",
+   "ok",
+   30
+  ],
+  [
+   "#tradeflash",
+   "hidden",
+   0
+  ],
+  [
+   "#agree",
+   "ok",
+   87
+  ],
+  [
+   "#agreehint",
+   "hidden",
+   0
+  ],
+  [
+   "#agreebody",
+   "ok",
+   22
+  ],
+  [
+   "#phold",
+   "ok",
+   128
+  ],
+  [
+   "#pholdbody",
+   "ok",
+   61
+  ],
+  [
+   "#posband",
+   "ok",
+   1693
+  ],
+  [
+   "#posCall",
+   "ok",
+   46
+  ],
+  [
+   "#pos",
+   "ok",
+   866
+  ],
+  [
+   "#pbtag",
+   "ok",
+   26
+  ],
+  [
+   "#pbfrozen",
+   "hidden",
+   0
+  ],
+  [
+   "#pospnl",
+   "ok",
+   49
+  ],
+  [
+   "#pospts",
+   "ok",
+   26
+  ],
+  [
+   "#posret",
+   "ok",
+   26
+  ],
+  [
+   "#posacct",
+   "ok",
+   36
+  ],
+  [
+   "#railcap",
+   "ok",
+   18
+  ],
+  [
+   "#railarm",
+   "hidden",
+   0
+  ],
+  [
+   "#raill",
+   "ok",
+   18
+  ],
+  [
+   "#railr",
+   "ok",
+   18
+  ],
+  [
+   "#pblock",
+   "hidden",
+   0
+  ],
+  [
+   "#pbchips",
+   "hidden",
+   0
+  ],
+  [
+   "#poslast",
+   "ok",
+   24
+  ],
+  [
+   "#pospeak",
+   "ok",
+   24
+  ],
+  [
+   "#posline",
+   "empty",
+   116
+  ],
+  [
+   "#hudgauge",
+   "ok",
+   121
+  ],
+  [
+   "#pgGrad",
+   "hidden",
+   0
+  ],
+  [
+   "#hudwin",
+   "ok",
+   55
+  ],
+  [
+   "#hudtug",
+   "ok",
+   38
+  ],
+  [
+   "#hudpeak",
+   "ok",
+   24
+  ],
+  [
+   "#hudguidance",
+   "empty",
+   59
+  ],
+  [
+   "#hudlivetag",
+   "ok",
+   21
+  ],
+  [
+   "#hudratchetmap",
+   "ok",
+   21
+  ],
+  [
+   "#explthesis",
+   "empty",
+   73
+  ],
+  [
+   "#explheadroom",
+   "empty",
+   54
+  ],
+  [
+   "#explflow",
+   "empty",
+   54
+  ],
+  [
+   "#explplan",
+   "empty",
+   18
+  ],
+  [
+   "#gdelta",
+   "ok",
+   26
+  ],
+  [
+   "#gdelta2",
+   "ok",
+   34
+  ],
+  [
+   "#gtheta",
+   "ok",
+   26
+  ],
+  [
+   "#gtheta2",
+   "ok",
+   51
+  ],
+  [
+   "#giv",
+   "ok",
+   26
+  ],
+  [
+   "#giv2",
+   "ok",
+   34
+  ],
+  [
+   "#poshold",
+   "ok",
+   26
+  ],
+  [
+   "#exittile",
+   "ok",
+   103
+  ],
+  [
+   "#posexit",
+   "ok",
+   26
+  ],
+  [
+   "#posexitwhy",
+   "ok",
+   34
+  ],
+  [
+   "#liveAccounts",
+   "ok",
+   107
+  ],
+  [
+   "#liveProof",
+   "ok",
+   29
+  ],
+  [
+   "#proofDetails",
+   "ok",
+   29
+  ],
+  [
+   "#proofBody",
+   "empty",
+   37
+  ],
+  [
+   "#recoverScores",
+   "hidden",
+   0
+  ],
+  [
+   "#liveEvidence",
+   "ok",
+   559
+  ],
+  [
+   "#peerBooks",
+   "ok",
+   82
+  ],
+  [
+   "#heldcard",
+   "ok",
+   96
+  ],
+  [
+   "#marketEvidence",
+   "ok",
+   382
+  ],
+  [
+   "#insHeadline",
+   "ok",
+   22
+  ],
+  [
+   "#insContent",
+   "ok",
+   288
+  ],
+  [
+   "#insOptions",
+   "hidden",
+   0
+  ],
+  [
+   "#insStrike",
+   "hidden",
+   0
+  ],
+  [
+   "#insCall",
+   "ok",
+   193
+  ],
+  [
+   "#insHow",
+   "ok",
+   41
+  ],
+  [
+   "#insDetails",
+   "ok",
+   41
+  ],
+  [
+   "#insFactors",
+   "empty",
+   73
+  ],
+  [
+   "#insAnchor",
+   "empty",
+   73
+  ],
+  [
+   "#insStocks",
+   "empty",
+   73
+  ],
+  [
+   "#insFlow",
+   "empty",
+   73
+  ],
+  [
+   "#insPosition",
+   "empty",
+   73
+  ],
+  [
+   "#insStructure",
+   "empty",
+   73
+  ],
+  [
+   "#insSellers",
+   "empty",
+   73
+  ],
+  [
+   "#insRequirements",
+   "hidden",
+   0
+  ],
+  [
+   "#insBasket",
+   "empty",
+   42
+  ],
+  [
+   "#insBasketRows",
+   "hidden",
+   0
+  ],
+  [
+   "#insReadout",
+   "empty",
+   34
+  ],
+  [
+   "#sessionEvidence",
+   "empty",
+   475
+  ],
+  [
+   "#sessionPulse",
+   "empty",
+   218
+  ],
+  [
+   "#sessionRoom",
+   "empty",
+   41
+  ],
+  [
+   "#sessionZones",
+   "empty",
+   41
+  ],
+  [
+   "#sessionBreadth",
+   "empty",
+   41
+  ],
+  [
+   "#sessionQueue",
+   "empty",
+   41
+  ],
+  [
+   "#sessionRisk",
+   "empty",
+   41
+  ],
+  [
+   "#sessionHealth",
+   "empty",
+   41
+  ],
+  [
+   "#insLedger",
+   "empty",
+   24
+  ],
+  [
+   "#insLedgerBody",
+   "hidden",
+   0
+  ],
+  [
+   "#insMethod",
+   "empty",
+   40
+  ],
+  [
+   "#insReview",
+   "ok",
+   40
+  ],
+  [
+   "#tcard",
+   "ok",
+   96
+  ],
+  [
+   "#tcardsub",
+   "hidden",
+   0
+  ],
+  [
+   "#tcardhint",
+   "hidden",
+   0
+  ],
+  [
+   "#tcardbody",
+   "ok",
+   22
+  ],
+  [
+   "#voicecard",
+   "empty",
+   410
+  ],
+  [
+   "#swatch",
+   "empty",
+   234
+  ],
+  [
+   "#swatchbody",
+   "empty",
+   113
+  ],
+  [
+   "#insWatch",
+   "empty",
+   43
+  ],
+  [
+   "#insWatchStatus",
+   "empty",
+   20
+  ],
+  [
+   "#sessionWatch",
+   "hidden",
+   0
+  ],
+  [
+   "#insPositioning",
+   "hidden",
+   0
+  ],
+  [
+   "#labglance",
+   "empty",
+   64
+  ],
+  [
+   "#indc",
+   "empty",
+   98
+  ],
+  [
+   "#indcbody",
+   "empty",
+   19
+  ],
+  [
+   "#indb",
+   "empty",
+   534
+  ],
+  [
+   "#indbbody",
+   "empty",
+   19
+  ],
+  [
+   "#fcsec",
+   "ok",
+   395
+  ],
+  [
+   "#labstand",
+   "empty",
+   56
+  ],
+  [
+   "#labstrip",
+   "empty",
+   47
+  ],
+  [
+   "#labplain",
+   "empty",
+   74
+  ],
+  [
+   "#labnotes",
+   "empty",
+   29
+  ],
+  [
+   "#labsay",
+   "empty",
+   52
+  ],
+  [
+   "#labdetail",
+   "faded 0.60",
+   29
+  ],
+  [
+   "#labfut",
+   "empty",
+   248
+  ],
+  [
+   "#labopttabs",
+   "hidden",
+   0
+  ],
+  [
+   "#labopt",
+   "empty",
+   248
+  ],
+  [
+   "#labwhatif",
+   "empty",
+   240
+  ],
+  [
+   "#labdecay",
+   "empty",
+   282
+  ],
+  [
+   "#labscore",
+   "empty",
+   282
+  ],
+  [
+   "#fcsay",
+   "empty",
+   22
+  ],
+  [
+   "#fcgrid",
+   "empty",
+   249
+  ],
+  [
+   "#fcfoot",
+   "empty",
+   38
+  ],
+  [
+   "#cmt",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtstate",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtstatetxt",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreason",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtgrade",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtgradeltr",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtclock",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtline",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtfill",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmkentry",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmkbest",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmknow",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtdots",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtlinelab",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtlinel",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtliner",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtfeed",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtall",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmore",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtmoren",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtside",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtentry",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtentrylines",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvcard",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvstate",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvsince",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvscore",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtvn",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreview",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreviewrs",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreviewret",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtreviewlines",
+   "hidden",
+   0
+  ],
+  [
+   "#cmtann",
+   "hidden",
+   0
+  ],
+  [
+   "#jump-vortex",
+   "ok",
+   926
+  ],
+  [
+   "#tri",
+   "empty",
+   560
+  ],
+  [
+   "#verdict",
+   "empty",
+   60
+  ],
+  [
+   "#regime",
+   "hidden",
+   0
+  ],
+  [
+   "#episode",
+   "empty",
+   20
+  ],
+  [
+   "#advisors",
+   "empty",
+   162
+  ],
+  [
+   "#champ",
+   "empty",
+   52
+  ],
+  [
+   "#refused",
+   "hidden",
+   0
+  ],
+  [
+   "#jump-trace",
+   "ok",
+   761
+  ],
+  [
+   "#tracehint",
+   "hidden",
+   0
+  ],
+  [
+   "#futline",
+   "empty",
+   440
+  ],
+  [
+   "#futbook",
+   "hidden",
+   0
+  ],
+  [
+   "#mmap",
+   "empty",
+   834
+  ],
+  [
+   "#mmapbody",
+   "empty",
+   673
+  ],
+  [
+   "#shadow",
+   "empty",
+   284
+  ],
+  [
+   "#shbody",
+   "empty",
+   594
+  ],
+  [
+   "#jump-ideas",
+   "empty",
+   834
+  ],
+  [
+   "#idhint",
+   "hidden",
+   0
+  ],
+  [
+   "#idgrid",
+   "empty",
+   31
+  ],
+  [
+   "#idfoot",
+   "hidden",
+   0
+  ],
+  [
+   "#jump-straddle",
+   "ok",
+   534
+  ],
+  [
+   "#swline",
+   "empty",
+   220
+  ],
+  [
+   "#swlegs",
+   "empty",
+   234
+  ],
+  [
+   "#swstate",
+   "empty",
+   60
+  ],
+  [
+   "#swt",
+   "empty",
+   26
+  ],
+  [
+   "#jump-ladder",
+   "empty",
+   834
+  ],
+  [
+   "#lad",
+   "empty",
+   543
+  ],
+  [
+   "#jump-oimap",
+   "ok",
+   1386
+  ],
+  [
+   "#oi",
+   "empty",
+   482
+  ],
+  [
+   "#force",
+   "hidden",
+   38
+  ],
+  [
+   "#gex",
+   "hidden",
+   57
+  ],
+  [
+   "#qpo",
+   "empty",
+   98
+  ],
+  [
+   "#qflow",
+   "empty",
+   59
+  ],
+  [
+   "#qstate",
+   "empty",
+   80
+  ],
+  [
+   "#qgreeks",
+   "empty",
+   98
+  ],
+  [
+   "#jump-heavy",
+   "empty",
+   534
+  ],
+  [
+   "#hw",
+   "empty",
+   210
+  ],
+  [
+   "#hw2",
+   "empty",
+   56
+  ],
+  [
+   "#sessionTrades",
+   "empty",
+   148
+  ],
+  [
+   "#tstats",
+   "hidden",
+   0
+  ],
+  [
+   "#tt",
+   "empty",
+   73
+  ],
+  [
+   "#jump-books",
+   "empty",
+   836
+  ],
+  [
+   "#books",
+   "empty",
+   720
+  ],
+  [
+   "#sprt",
+   "empty",
+   38
+  ],
+  [
+   "#jump-tape",
+   "empty",
+   284
+  ],
+  [
+   "#ev",
+   "empty",
+   59
+  ],
+  [
+   "#laptopalert",
+   "hidden",
+   0
+  ],
+  [
+   "#hudlivemsg",
+   "ok",
+   34
+  ],
+  [
+   "#fcgrid article.fc-card.CE[0]",
+   "empty",
+   249
+  ],
+  [
+   "#fcgrid article.fc-card.PE[1]",
+   "empty",
+   249
+  ],
+  [
+   "#fcgrid article.fc-card.CE[2]",
+   "empty",
+   249
+  ],
+  [
+   "#fcgrid article.fc-card.PE[3]",
+   "empty",
+   249
+  ]
+ ]
+}

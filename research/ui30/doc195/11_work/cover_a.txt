@@ -1,0 +1,32 @@
+23 {"LEVEL_HISTORY_REPAIR":true} fix/a/insight-levels.js | session 6.49 h, futures price usable 76.7% | cpu 38
+  tested support 60.8% tested resistance 60.7% either 76.4% both 45.0%
+  30 s change: support 47.0% resistance 46.6% either 67.3% two-sided 26.2% | today's pair rule 14.4%
+  5 min change: support 31.2% resistance 30.1% either 51.1% two-sided 10.2% | today's pair rule 0.6%
+  another level stood nearest then: 30 s 13.0% 5 min 18.7% | identities 200 | checked a second way 71912 wrong 0 | parts off by at most 0.010 | share of all movement place/age/tests 42% / 24% / 34%
+   s30 there 46.8% · the price was on the other side then 7.8% · the price is under # now 6.2% · the price is over # now 4.8% · the price was not seen then 4.1% · # broke # 3.1% · first held # 2.0% · the last hold of # is over # minutes old 1.5% · nothing above has held since # 0.2%
+   s300 there 30.6% · the price was on the other side then 16.8% · first held # 7.3% · the price is under # now 6.2% · the price is over # now 4.8% · the price was not seen then 4.2% · # broke # 3.1% · watched only since # 1.8% · the last hold of # is over # minutes old 1.5%
+   states of all levels on the chart candidate 38%, undecided 6%, broken 11%, came back 4%, tested 41%
+23 {"LEVEL_HISTORY_REPAIR":false} fix/a/insight-levels.js | session 6.49 h, futures price usable 76.7% | cpu 20
+  tested support 1.1% tested resistance 1.0% either 2.0% both 0.1%
+  30 s change: support 0.1% resistance 0.1% either 0.2% two-sided 0.0% | today's pair rule 0.0%
+  5 min change: support 0.0% resistance 0.0% either 0.0% two-sided 0.0% | today's pair rule 0.0%
+  another level stood nearest then: 30 s 0.0% 5 min 0.0% | identities 13307 | checked a second way 1208 wrong 0 | parts off by at most 0.010 | share of all movement place/age/tests 73% / 16% / 11%
+   s30 nothing above has held since # 37.7% · nothing below has held since # 37.6% · first held # 0.4% · watched only since # 0.3% · the price is under # now 0.1% · the price was on the other side then 0.1% · there 0.1% · # broke # 0.1% · the price is over # now 0.1%
+   s300 nothing above has held since # 37.7% · nothing below has held since # 37.6% · watched only since # 1.0% · the price is under # now 0.1% · # broke # 0.1% · the price is over # now 0.1%
+   states of all levels on the chart candidate 99%, undecided 1%, broken 0%, came back 0%, tested 0%
+24 {"LEVEL_HISTORY_REPAIR":true} fix/a/insight-levels.js | session 6.21 h, futures price usable 92.3% | cpu 57
+  tested support 75.7% tested resistance 80.6% either 90.7% both 65.6%
+  30 s change: support 56.9% resistance 62.3% either 83.9% two-sided 35.4% | today's pair rule 13.3%
+  5 min change: support 35.1% resistance 39.2% either 60.5% two-sided 13.8% | today's pair rule 0.2%
+  another level stood nearest then: 30 s 23.4% 5 min 31.1% | identities 271 | checked a second way 91468 wrong 0 | parts off by at most 0.010 | share of all movement place/age/tests 40% / 24% / 36%
+   s30 there 59.6% · the price was on the other side then 13.7% · the price is under # now 5.5% · # broke # 3.0% · the price is over # now 2.8% · first held # 2.5% · the price was not seen then 2.3% · nothing above has held since # 2.0% · nothing below has held since # 0.8%
+   s300 there 37.2% · the price was on the other side then 27.9% · first held # 10.0% · the price is under # now 5.5% · # broke # 3.0% · the price is over # now 2.8% · the price was not seen then 2.2% · nothing above has held since # 2.0% · watched only since # 0.8%
+   states of all levels on the chart candidate 46%, undecided 7%, broken 15%, came back 1%, tested 31%
+24 {"LEVEL_HISTORY_REPAIR":false} fix/a/insight-levels.js | session 6.21 h, futures price usable 64.0% | cpu 21
+  tested support 1.9% tested resistance 0.7% either 2.5% both 0.0%
+  30 s change: support 0.3% resistance 0.0% either 0.3% two-sided 0.0% | today's pair rule 0.0%
+  5 min change: support 0.0% resistance 0.0% either 0.0% two-sided 0.0% | today's pair rule 0.0%
+  another level stood nearest then: 30 s 0.0% 5 min 0.0% | identities 9723 | checked a second way 1494 wrong 0 | parts off by at most 0.010 | share of all movement place/age/tests 63% / 13% / 24%
+   s30 nothing above has held since # 31.5% · nothing below has held since # 30.9% · watched only since # 0.7% · first held # 0.4% · there 0.2% · # broke # 0.1% · the price is under # now 0.1% · the price is over # now 0.1% · the price was on the other side then 0.0%
+   s300 nothing above has held since # 31.5% · nothing below has held since # 30.9% · watched only since # 1.3% · # broke # 0.1% · the price is under # now 0.1% · the price is over # now 0.1%
+   states of all levels on the chart candidate 99%, undecided 1%, broken 0%, tested 0%, came back 0%

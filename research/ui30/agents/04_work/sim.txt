@@ -1,0 +1,52 @@
+23 25450|CE noise_brk secs 438 | first score 2.219594955444336 total 0 call null | {"P0":73,"P1":346,"P2":427,"N":438,"NA":438,"C":0,"CP":0,"CF":438,"CA":438} sw {"P1":65,"P2":9,"P0":89} maxAge 0
+23 25400|CE apex_edge secs 760 | first score 1.376729965209961 total 0 call null | {"P0":281,"P1":749,"P2":758,"N":760,"NA":760,"C":0,"CP":0,"CF":760,"CA":760} sw {"P1":19,"P2":1,"P0":210} maxAge 0
+23 25450|PE spot_orb45 secs 2143 | first score 1.1350009441375732 total 0 call null | {"P0":618,"P1":2057,"P2":2093,"N":2122,"NA":2143,"C":0,"CP":0,"CF":2122,"CA":2143} sw {"P0":486,"P1":45,"P2":7,"N":2,"CF":2} maxAge 21
+23 25500|CE spot_orb45 secs 146 | first score 122.19701218605042 total 0 call null | {"P0":0,"P1":1,"P2":7,"N":146,"NA":146,"C":0,"CP":0,"CF":146,"CA":146} sw {"P1":2,"P2":2} maxAge 0
+TOTAL 23 gained_by_sweep 2229 63.92% | secs 3487 | P0 972 27.87% | P1 3153 90.42% | P2 3285 94.21% | N 3466 99.40% | NA 3487 100.00% | C 0 0.00% | CP 0 0.00% | CF 3466 99.40% | CA 3487 100.00% | sw_P1 131 | sw_P2 19 | sw_P0 785 | sw_N 2 | sw_CF 2
+why no score, present code { 'fill/size': 8, coverage: 253, both: 41, pause: 21 } rows 3521
+without evidence row 3500 3500 none 3500 mean abs change NaN
+    evidence {"null":21,"zero":0,"said":3500,"flips":2}
+    winchance {"null":3521,"zero":0,"said":0,"flips":0}
+    reach {"null":3521,"zero":0,"said":0,"flips":0}
+    forecast {"null":3521,"zero":0,"said":0,"flips":0}
+    conditions {"null":3521,"zero":0,"said":0,"flips":0}
+    sidenow {"null":3521,"zero":0,"said":0,"flips":0}
+    books {"null":0,"zero":0,"said":3521,"flips":0}
+    sidewatch {"null":3521,"zero":0,"said":0,"flips":0}
+    premium {"null":3521,"zero":0,"said":0,"flips":0}
+    desks {"null":3521,"zero":0,"said":0,"flips":0}
+    lab {"null":3521,"zero":0,"said":0,"flips":0}
+24 25500|PE apex_edge secs 1017 | first score 0.7685575485229492 total 0 call 0 | {"P0":902,"P1":902,"P2":968,"N":993,"NA":1017,"C":994,"CP":0,"CF":994,"CA":1017} sw {"P0":74,"P1":74,"P2":9,"C":4,"N":4,"CF":4} maxAge 21
+    total min/med/max -31 -8 26 {"HOLD · WEAK":771,"STAY AWAY · exit rules decide":169,"HOLD":60} badge changes 28
+24 25450|PE spot_orb45 secs 1595 | first score 0.7772328853607178 total 0 call 0 | {"P0":1503,"P1":1503,"P2":1559,"N":1595,"NA":1595,"C":1595,"CP":0,"CF":1595,"CA":1595} sw {"P0":65,"P1":65,"P2":13} maxAge 0
+    total min/med/max 16 31 69 {"HOLD":1382,"HOLD · WEAK":209} badge changes 64
+24 25400|PE apex_edge secs 236 | first score 2.504542112350464 total 0 call 0 | {"P0":230,"P1":230,"P2":233,"N":236,"NA":236,"C":236,"CP":0,"CF":236,"CA":236} sw {"P0":7,"P1":7,"P2":1} maxAge 0
+    total min/med/max 19 28 31 {"HOLD":218,"HOLD · WEAK":16} badge changes 10
+24 25350|CE apex_edge secs 1800 | first score 1.3511414527893066 total 0 call 0 | {"P0":1748,"P1":1748,"P2":1785,"N":1800,"NA":1800,"C":1800,"CP":0,"CF":1800,"CA":1800} sw {"P0":51,"P1":51,"P2":5} maxAge 0
+    total min/med/max -44 -21 5 {"HOLD · WEAK":801,"STAY AWAY · exit rules decide":1014} badge changes 56
+TOTAL 24 secs 4648 | P0 4383 94.30% | P1 4383 94.30% | P2 4545 97.78% | N 4624 99.48% | NA 4648 100.00% | C 4625 99.51% | CP 0 0.00% | CF 4625 99.51% | CA 4648 100.00% | sw_P0 197 | sw_P1 197 | sw_P2 28 | sw_C 4 | sw_N 4 | sw_CF 4
+why no score, present code { 'fill/size': 19, coverage: 144, both: 76, pause: 21 } rows 4661
+without evidence row 4308 4640 none 0 mean abs change 3.0
+    evidence {"null":22,"zero":0,"said":4639,"flips":4}
+    winchance {"null":1,"zero":0,"said":4660,"flips":1}
+    reach {"null":4661,"zero":0,"said":0,"flips":0}
+    forecast {"null":1122,"zero":0,"said":3539,"flips":10}
+    conditions {"null":1,"zero":119,"said":4541,"flips":1}
+    sidenow {"null":0,"zero":1141,"said":3520,"flips":0}
+    books {"null":0,"zero":0,"said":4661,"flips":0}
+    sidewatch {"null":0,"zero":0,"said":4661,"flips":0}
+    premium {"null":4062,"zero":0,"said":599,"flips":4}
+    desks {"null":4661,"zero":0,"said":0,"flips":0}
+    lab {"null":0,"zero":4418,"said":243,"flips":0}
+09:28:57fill {"v":2,"b":"away","total":-39.6,"n":5,"of":9,"x":{"evidence":-0.182,"winchance":0.044,"reach":-0.38,"forecast":null,"conditions":-0.8,"sidenow":0,"books":null,"sidewatch":-1,"premium":null,"desks":0,"lab":null}} 
+      SIM {"b":"cheaper","total":-14.4,"n":7,"of":9,"x":{"evidence":-0.18,"winchance":0.04,"reach":null,"forecast":0.22,"conditions":-0.8,"sidenow":0,"books":0.75,"sidewatch":-1,"premium":null,"desks":null,"lab":0}}
+09:45:53decision {"v":2,"b":"take","total":22.5,"n":6,"of":9,"x":{"evidence":0.209,"winchance":0.508,"reach":-0.38,"forecast":null,"conditions":1,"sidenow":0.5,"books":0.64,"sidewatch":-1,"premium":null,"desks":0,"lab":null}} 
+      SIM {"b":"cheaper","total":10.1,"n":7,"of":9,"x":{"evidence":0.39,"winchance":0.51,"reach":null,"forecast":-0.32,"conditions":1,"sidenow":0,"books":0.64,"sidewatch":-1,"premium":null,"desks":null,"lab":0}}
+10:00:13fill {"v":2,"b":"take","total":51.2,"n":5,"of":9,"x":{"evidence":0.212,"winchance":0.172,"reach":-0.64,"forecast":null,"conditions":0.6,"sidenow":0.75,"books":null,"sidewatch":1,"premium":null,"desks":0,"lab":null}} 
+      SIM {"b":"take","total":56.3,"n":7,"of":9,"x":{"evidence":0.21,"winchance":0.17,"reach":null,"forecast":0.04,"conditions":1,"sidenow":1,"books":0.69,"sidewatch":1,"premium":null,"desks":null,"lab":0}}
+10:26:47decision {"v":2,"b":"take","total":28.6,"n":8,"of":9,"x":{"evidence":0.076,"winchance":0.508,"reach":-0.64,"forecast":-0.024,"conditions":-0.6,"sidenow":1,"books":0.333,"sidewatch":1,"premium":0.5,"desks":0,"lab":null}} 
+      SIM {"b":"take","total":29.9,"n":6,"of":9,"x":{"evidence":0.06,"winchance":0.51,"reach":null,"forecast":null,"conditions":-0.6,"sidenow":1,"books":0.33,"sidewatch":1,"premium":null,"desks":null,"lab":0}}
+11:06:54fill {"v":2,"b":"take","total":39.1,"n":4,"of":9,"x":{"evidence":0.016,"winchance":0.044,"reach":-0.4,"forecast":null,"conditions":-0.2,"sidenow":0.75,"books":null,"sidewatch":1,"premium":null,"desks":null,"lab":null}} 
+      SIM {"b":"take","total":26.5,"n":7,"of":9,"x":{"evidence":0.02,"winchance":0.04,"reach":null,"forecast":0.03,"conditions":-0.2,"sidenow":0.75,"books":0.76,"sidewatch":1,"premium":null,"desks":null,"lab":-0.5}}
+11:45:59fill {"v":2,"b":"away","total":-38.5,"n":5,"of":9,"x":{"evidence":-0.077,"winchance":0.044,"reach":-0.48,"forecast":null,"conditions":-0.6,"sidenow":-0.75,"books":null,"sidewatch":-1,"premium":0.5,"desks":null,"lab":null}} 
+      SIM {"b":"cheaper","total":-17.5,"n":8,"of":9,"x":{"evidence":-0.08,"winchance":0.04,"reach":null,"forecast":-0.06,"conditions":-0.6,"sidenow":-0.75,"books":0.59,"sidewatch":-1,"premium":0.5,"desks":null,"lab":0}}

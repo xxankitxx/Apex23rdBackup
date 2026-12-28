@@ -1,0 +1,4 @@
+(async()=>{document.querySelectorAll('details').forEach(d=>d.open=true);await new Promise(r=>setTimeout(r,1500));const lim=document.documentElement.clientWidth;
+const lc=[...document.querySelectorAll('#liveCard *')].filter(e=>e.checkVisibility()&&e.getBoundingClientRect().right>lim+1).map(e=>e.tagName+'.'+(e.className.baseVal??e.className)+' '+(e.textContent||'').trim().slice(0,60)+' '+Math.round(e.getBoundingClientRect().left)+'..'+Math.round(e.getBoundingClientRect().right));
+const b=[...document.querySelectorAll('.mm-wrap,.sessionTable,table.ins-facts,.lab-scroll,.trades,#summitAccountsDetails *,.sh-wrap')].filter(e=>e.checkVisibility()&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX!=='visible').map(e=>[(e.closest('[id]')?.id||'?')+' .'+String(e.className).slice(0,26),e.clientWidth,e.scrollWidth,(e.querySelector('caption,thead')?.textContent||'').trim().slice(0,60)]);
+return {lim,lc,b};})()

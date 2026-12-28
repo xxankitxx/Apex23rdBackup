@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>live card rig</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/score-trail.css"><link rel="stylesheet" href="/static/live-card.css">
+<style>body{margin:0}header{height:56px}main{display:block!important;padding:0 22px!important}main>*{margin-bottom:10px}</style><header></header>
+<main><section id="liveCard" aria-label="The live trade"></section><section id="liveTiles"></section><section id="liveSmall"></section></main>
+<script src="states.js"></script><script>
+let cur='start';window.ApexInsights={view:()=>STATES[cur][0]};window.ApexTrade={view:()=>STATES[cur][1]};
+let tick=600;window.go=n=>{cur=n;if(n!=='play'&&STATES[n][0])STATES[n][0].at=RIG.T0+(tick+=.5);document.dispatchEvent(new Event('apex:trade'));document.dispatchEvent(new Event('apex:view'));};
+// a trade from the purchase: six answers for 3 s, then nine
+window.play=(secs,upto='for')=>{const s0=STATES.play=[null,null];for(let s=.5;s<secs;s+=1){const x=RIG.FOR.map((v,i)=>s<3&&[2,4,7].includes(i)?null:Math.max(-1,Math.min(1,v+.5*Math.sin(s/40+i)+.12*Math.sin(s/5+i))));s0[0]=RIG.view(x,{at:RIG.T0+s});s0[1]=RIG.trade({heldS:s});go('play');}};
+</script><script src="/static/book-names.js"></script><script src="/static/score-trail.js"></script><script src="/static/live-card.js"></script>

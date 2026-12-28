@@ -1,0 +1,18 @@
+not exact:
+            book                            key          t_in   entry     bid    ask  age_packet  age_quote  next_quote_s  next_ask  next_bid  last_exact         day  ask_move
+95   s03_recruit  NIFTY|OPT|2026-11-17|25450|PE  1.794890e+09   98.05   97.35   97.6    1.206485   1.292117      0.335816      98.3     98.05       97.65  2026-11-17  0.717213
+119     p02_top1  NIFTY|OPT|2026-12-08|25900|CE  1.796705e+09  116.60  116.40  116.6    0.325459   1.549253      0.000525     116.6    116.40      116.30  2026-12-08  0.000000
+129 rows left out: held at most 2.07 s; won before charges 50 lost 73 level 6 | in the account 0
+
+SALES of the 334, last print, share equal at shift -3..+3 and best shift by month
+  all 334 [1, 2, 48, 35, 2, 3, 1] best -1
+  10 116 [1, 4, 20, 50, 3, 3, 1] best 0
+  11 122 [1, 2, 58, 29, 1, 2, 0] best -1
+  12 96 [1, 1, 68, 24, 4, 4, 1] best -1
+
+2,000 others: price flag 50 = 2.5 %; exact on the second before 27 ; within 1 % of either second 44 ; frozen 1 ; true-fill rows among them 1
+  bought in the first tenth of a second: others 12 % account 33 % ; account by month {'10': 9.0, '11': 49.0, '12': 41.0}
+
+real	0m35.695s
+user	0m0.124s
+sys	0m0.373s

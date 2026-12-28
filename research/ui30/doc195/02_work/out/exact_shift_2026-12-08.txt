@@ -1,0 +1,25 @@
+2026-12-08 read to 10:53:24 in 45.9 s, lines 1200000
+distinct purchases in that stretch 273
+shift s   same last  same bid  same ask   n
+ -3.00      1.5 %     0.7 %     2.6 %   273
+ -2.00      2.2 %     1.5 %     2.6 %   273
+ -1.00      2.6 %    41.8 %    42.1 %   273
+ -0.50      6.6 %    59.7 %    59.7 %   273
+ -0.20     20.9 %    73.3 %    73.3 %   273
+ -0.10     34.4 %    78.0 %    78.0 %   273
+ -0.05     67.4 %    87.9 %    87.5 %   273
+ +0.00     99.3 %    99.6 %    99.6 %   273
+ +0.05     94.1 %    95.2 %    95.2 %   273
+ +0.10     87.5 %    90.8 %    90.8 %   273
+ +0.20     75.8 %    82.8 %    82.8 %   273
+ +0.50     51.6 %    68.9 %    68.9 %   273
+ +1.00      7.3 %    44.7 %    44.0 %   273
+ +2.00      1.8 %     1.8 %     1.5 %   273
+ +3.00      1.1 %     1.5 %     1.1 %   273
+age of the packet at the purchase, median 0.08 s; age of its bid/ask, median 0.85 90th 1.55 s; next real quote after 0.86 s
+next ask against the written ask: mean 0.056 % median 0.047 % share higher 50.2 %
+packets of these contracts 130626 that repeat bid, ask, both sizes and day quantity: 61.9 %
+
+real	1m12.171s
+user	0m0.139s
+sys	0m0.374s

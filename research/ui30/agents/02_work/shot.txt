@@ -1,0 +1,99 @@
+S ["PAPER","LIVE",null,true,"2026-12-25 08:36:42"]
+STALE? holding | 
+["agree",87,"solid",""]
+["phold",84,"solid",":0.7:none, ph-none:0.75:none"]
+["posband",937,"solid","railseg:0.92:none, [object SVGAnimatedStrin:0.2:none"]
+["tcard",96,"solid","tcardsub:0.7:none"]
+["voicecard",402,"solid",""]
+["swatch",191,"solid",":0.7:none, sw-b away:0.4:grayscale(1), :0.65:none, :0.8:none, sw-b clear:0.4:grayscale(1), :0.65:none"]
+["labglance",64,"dashed","lab-chip:0.6:grayscale(1), lab-chip:0.6:grayscale(1), lab-chip:0.6:grayscale(1), lab-chip:0.6:grayscale(1)"]
+["indc",98,"solid",""]
+["indb",534,"solid",""]
+["fcsec",395,"dashed","labstrip:0.6:grayscale(1), labplain:0.7:grayscale(1), labdetail:0.6:grayscale(1)"]
+["cmt","HIDDEN","solid",""]
+["jump-vortex",739,"none",""]
+["jump-trace",614,"solid",""]
+["mmap",834,"solid",":0.7:none, ph-none:0.75:none"]
+["shadow",284,"solid",""]
+["jump-ideas",834,"solid",""]
+["jump-straddle",534,"solid",""]
+["jump-ladder",834,"solid",""]
+["jump-oimap",1386,"solid",""]
+["jump-heavy",534,"solid",""]
+["sessionTrades",107,"solid",""]
+["jump-books",836,"solid",""]
+["jump-tape",284,"solid",""]
+band LONG
+23550 CE
+CALLS ▲
+Trade given by Leader
+IN PROFIT ▲
+expiry 26 Nov
+paid 142.50 vs mid 142.50 (0.00 over mid, spread 0.40) · in at 08:35:42 · spot 23,550.0 · followed the Leader's signal
+UNREALISED P&L · 25 LOTS · 625 UNITS
++₹15,913
++25.46 pts
++17.9%
+Last price · before costs
+Forward trail not armed yet
+stop 121.12 (−15 %)
+RUNNER LOCK 163.88
+exit if the bid touches it · peak bid 171.04 (+20.0 %)
+ENTRY
+142.50
+→
+NOW
+167.96
+→
+BEST
+171.04
+ENDS IN PROFIT
+NOW
+88
+IN 100
+ENDS IN PROFIT NOW: 88 IN 100
+0
+100
+Counted on 512 taped trades, 45 days
+Checked on unseen days: readings of 80 to 90 ended in profit 82 in 100 (1,289 readings)
+STOP OR TARGET: WHICH COMES FIRST
+SET AT ENTRY · IN 100
+44
+38
+18
+−10 % STOP FIRST
+NEITHER
++20 % TARGET FIRST
+Touches +10 % on the way
+54in 100
+Corrected on 450 taped trades, 45 days
+HOW FAR IT HAS TO GO
+NIFTY POINTS
+50.8 pts
+of Nifty, entry to the +20 % target
+ENTRY
+ST
+--- after freeze holding stale | DISCONNECTED — no data from the gateway, reconnecting
+["agree","HIDDEN","dashed",""]
+["phold",84,"dashed",":0.7:none, ph-none:0.75:none"]
+["posband",959,"dashed","rr:1:saturate(0.25), rail:1:saturate(0.25), railseg:0.92:none, rail-lab:1:saturate(0.25), pblock:1:saturate(0.25), pospeak:1:saturate(0.25)"]
+["tcard","HIDDEN","dashed",""]
+["voicecard",402,"dashed",""]
+["swatch",191,"dashed",":0.7:none, sw-b away:0.4:grayscale(1), :0.65:none, :0.8:none, sw-b clear:0.4:grayscale(1), :0.65:none"]
+["labglance",64,"dashed","lab-chip:0.6:grayscale(1), lab-chip:0.6:grayscale(1), lab-chip:0.6:grayscale(1), lab-chip:0.6:grayscale(1)"]
+["indc",98,"dashed",""]
+["indb",534,"dashed",""]
+["fcsec",395,"dashed","labstrip:0.6:grayscale(1), labplain:0.7:grayscale(1), labdetail:0.6:grayscale(1)"]
+["cmt","HIDDEN","dashed",""]
+["jump-vortex",739,"none","v-stage:0.45:saturate(0.3), verdict:0.6:grayscale(1), advisors:1:saturate(0.25)"]
+["jump-trace",614,"dashed","futline:1:saturate(0.3)"]
+["mmap",834,"dashed",":0.7:none, ph-none:0.75:none"]
+["shadow",284,"dashed",""]
+["jump-ideas",834,"dashed","idgrid:1:saturate(0.25)"]
+["jump-straddle",534,"dashed","sw-chart:1:saturate(0.25)"]
+["jump-ladder",834,"dashed","lad:1:saturate(0.25)"]
+["jump-oimap",1386,"dashed","oi:1:saturate(0.25)"]
+["jump-heavy",534,"dashed",""]
+["sessionTrades",107,"dashed",":1:saturate(0.25)"]
+["jump-books",836,"dashed","books:1:saturate(0.25)"]
+["jump-tape",284,"dashed","ev:1:saturate(0.25)"]

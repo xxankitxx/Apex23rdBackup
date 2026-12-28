@@ -1,0 +1,19 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -414,4 +414,7 @@
+   const mapWords=(v,up,now,age)=>{
+     const n=v?v.count+v.failed+v.stalled:0, ago=n?now-v.lastTest.t:0, long=x=>x<60?10*Math.floor(x/10)+' s':Math.floor(x/60)+' min';
++    // A test is running: from the touch until the page's own rule calls it held or broken, 90 seconds at most. Nothing recorded tells
++    // which it will be (docs/195 part 18: on the line 50 of 100 held, the same where no level stands). Words only, never a number.
++    if(v&&v.z.touch!==null&&age<15)return (up?'▲ ':'▼ ')+whole(v.z.p)+' · futures · on it now · hold or break: even odds';
+     const when=age>=15?'price '+long(age)+' old':n?'tested '+(ago<60?'just now':long(ago)+' ago'):'';
+     return (up?'▲ ':'▼ ')+(!v?'none · no level in view':whole(v.z.p)+' · futures · '+(n?'held '+v.count+' of '+n:'not tested yet'))+(when?' · '+when:'');
+@@ -602,5 +605,7 @@
+     // While the futures price is not fresh, today's last map stands with its age. Yesterday's never does.
+     const kept=desks.get('FUT'), map=d||(kept?.hard===[s.now.slice(0,10),s.w0,s.mode].join('/')?kept:null);
+-    const face=map?mapWords(direction>0?map.up:map.down,direction>0,now,now-map.t):'';
++    // The level under test keeps the row while the price stands a point past it.
++    const testing=map&&(map.ladder||[]).find(v=>v.z.touch!==null&&v.z.arm===-direction);
++    const face=map?mapWords(testing||(direction>0?map.up:map.down),direction>0,now,now-map.t):'';
+     if(!quality){
+       const need=!available&&!d ? 'Fresh option and futures prices are unavailable.' :

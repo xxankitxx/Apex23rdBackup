@@ -1,0 +1,42 @@
+/* Compact until expanded. Keep the existing LIVE layout and type scale. */
+#sessionEvidence, #sessionWatch { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+/* Keep the proxy name legible without displacing the numeric columns. */
+.ins-ledger tbody th { white-space:normal; overflow-wrap:anywhere; }
+@media (min-width:481px) and (max-width:720px) {
+  .ins-ledger { table-layout:fixed; }
+  .ins-ledger th:first-child { width:31%; }
+  .ins-ledger :is(th,td) { padding-inline:2px; letter-spacing:0; }
+}
+#sessionEvidence { border-top:1px solid #334358; margin-top:9px; padding-top:6px; }
+#sessionEvidence p, #sessionWatch p { font-size:14px; line-height:1.42; margin:7px 0; }
+#sessionPulse small { display:block; color:#b8c8d8; font-size:12px; }
+#sessionEvidence summary { padding:8px 4px; cursor:pointer; }
+/* One label for all the folds: they show one snapshot. It floats, so its words never move the page. */
+#sessionEvidence > .pstate { float:right; min-width:15ch; margin:0 0 4px 10px; }
+#sessionNotes summary span { margin-left:10px; color:#ffd192; font-weight:600; }
+#sessionEvidence details { max-width:100%; min-width:0; border-bottom:1px solid #2c3e50; }
+#sessionEvidence details>div, #sessionWatch { max-height: min(65vh,580px); overflow:auto; scrollbar-gutter:stable; }
+#sessionEvidence svg { width:100%; display:block; background:#101c2a; max-height:240px; }
+.sessionWarn { border-left:3px solid #f5bd67; padding-left:10px; color:#ffd192; }
+.sessionRates { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.sessionRates span { font-size:12px; color:#bdcfdd; padding:4px 6px; background:#142435; border-radius:4px; }
+.sessionRates b { color:#9ed7ff; font-variant-numeric:tabular-nums; }
+.sessionTable { overflow:auto; max-width:100%; margin:7px 0; }
+.sessionTable table { width:100%; font-size:13px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.sessionTable td,.sessionTable th { white-space:nowrap; text-align:right; padding:5px 8px; border-bottom:1px solid #2c4054; }
+.sessionTable td:first-child,.sessionTable th:first-child { text-align:left; position:sticky; left:0; background:#122131; }
+.sessionTable th { color:#b3c7da; }
+.sessionTable caption { text-align:left; padding:5px 0; color:#96cdf4; }
+@media(max-width:800px){ .sessionRates{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media(max-width:440px){ .sessionRates{grid-template-columns:repeat(2,minmax(0,1fr))} .sessionTable td,.sessionTable th{padding:5px} }
+#liveProof { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:#b6cddd; text-align:left; min-width:0; margin:8px 18px; font:500 13px/1.45 var(--txt); font-variant-numeric:tabular-nums; }
+.pos.is-open #liveProof { margin-inline:0; }
+#liveProof details { min-width:0; flex:1 1 210px; }
+#liveProof summary { cursor:pointer; padding:5px 0; overflow-wrap:anywhere; }
+#liveProof strong { color:#8fdcf8; font:700 12px/1.45 var(--num); margin-right:6px; }
+#liveProof[data-warning="true"] strong { color:#ffd38e; }
+#proofBody { white-space:pre-line; max-height:min(50vh,440px); overflow:auto; padding:9px 11px; overflow-wrap:anywhere; border-left:2px solid #365571; background:#101e2b; }
+#recoverScores { border:1px solid #31596d; color:#acebfe; background:#102b3a; border-radius:7px; padding:5px 9px; cursor:pointer; }
+#liveProof [hidden] { display:none!important; }
+#liveProof :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+@media(max-width:540px){ #liveProof{margin:5px 9px;font-size:12px} }

@@ -1,0 +1,6 @@
+band 1.5 points, longest hole 2.5 s: 8 encounters {'censored': 5, 'held': 2, 'broke': 1} | lowest strength 64.0 | while flat 3 of them censored 3 | a day {'23': 2, '24': 6}
+band 1.5 points, longest hole 6 s: 8 encounters {'censored': 2, 'held': 4, 'broke': 2} | lowest strength 64.0 | while flat 3 of them censored 1 | a day {'23': 2, '24': 6}
+band 1.5 points, longest hole 12 s: 8 encounters {'broke': 3, 'held': 5} | lowest strength 64.0 | while flat 3 of them censored 0 | a day {'23': 2, '24': 6}
+band 3.0 points, longest hole 2.5 s: 20 encounters {'censored': 10, 'held': 8, 'broke': 2} | lowest strength 54.0 | while flat 5 of them censored 5 | a day {'23': 3, '24': 17}
+band 3.0 points, longest hole 6 s: 20 encounters {'censored': 4, 'held': 13, 'broke': 3} | lowest strength 54.0 | while flat 5 of them censored 2 | a day {'23': 3, '24': 17}
+band 3.0 points, longest hole 12 s: 20 encounters {'undecided': 1, 'broke': 4, 'held': 15} | lowest strength 54.0 | while flat 5 of them censored 0 | a day {'23': 3, '24': 17}

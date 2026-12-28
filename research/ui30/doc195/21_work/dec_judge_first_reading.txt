@@ -1,0 +1,32 @@
+DAYS December | looks 46888 | days 18 | expiry days 4
+
+move on the index
+  moves of 20 and 40   n 13156 mean size: a 3.38 b 3.40 c1 3.42 c2 3.99 c3 3.42 d 3.54 d5 3.46 K0 3.41 NEW 3.29 delta 1.121 3.27 delta 1.14/1.10 3.25
+    other days         n 10559 mean size: a 3.34 b 3.36 c1 3.33 c2 3.32 c3 3.33 d 3.62 d5 3.50 K0 3.32 NEW 3.27 delta 1.121 3.29 delta 1.14/1.10 3.27
+    expiry days        n  2597 mean size: a 3.52 b 3.57 c1 3.78 c2 6.70 c3 3.78 d 3.24 d5 3.31 K0 3.74 NEW 3.38 delta 1.121 3.15 delta 1.14/1.10 3.16
+    still              n  9017 mean size: a 2.68 b 2.68 c1 2.67 c2 3.11 c3 2.65 d 2.67 d5 2.64 K0 2.66 NEW 2.65 delta 1.121 2.67 delta 1.14/1.10 2.67
+     a delta              larger than NEW by +0.084 (-0.127 to +0.258) rupees a unit; days on which NEW was better 11 of 18
+     b +gamma             larger than NEW by +0.107 (-0.108 to +0.288) rupees a unit; days on which NEW was better 12 of 18
+     c1 +decay calendar   larger than NEW by +0.131 (-0.017 to +0.267) rupees a unit; days on which NEW was better 12 of 18
+     c2 +decay engine     larger than NEW by +0.697 (+0.084 to +1.670) rupees a unit; days on which NEW was better 12 of 18
+     d page               larger than NEW by +0.250 (-0.107 to +0.623) rupees a unit; days on which NEW was better 10 of 18
+  band root of minutes, inside of 100: all 81.2 (79 to 84) | 20 80.7 (78 to 83) | 40 75.9 (72 to 80) | still 83.9 (81 to 86) | expiry 82.2 (79 to 84) | other 81.0 (78 to 84) | 5 min 73.9 (72 to 76) | 10 min 81.9 (80 to 84) | 20 min 86.4 (83 to 89)
+  band flat 5 rupees, looks after 10 minutes: all 84.5 (82 to 87) | 20 83.8 (81 to 86) | 40 75.3 (71 to 79) | still 88.8 (86 to 91) | expiry 85.2 (84 to 86) | other 84.4 (82 to 87) | all looks 5 to 20 minutes 82.5 (80 to 85)
+  whole position, size of the error in rupees, 50 and 80 of 100, after 10 minutes: other 1233 2465 | expiry 2363 4733 | usual quantity 520.0 1040.0
+  average error of NEW, up and down, calls and puts (range):
+     20 other call up -0.80 (-1.19 to -0.47) n 1806 | call down +1.62 (+1.01 to +2.17) n 2074 | put up -0.50 (-1.03 to +0.04) n 1806 | put down -0.07 (-0.55 to +0.40) n 2075 |
+     20 expiry call up -0.63 (-1.20 to +0.06) n 381 | call down -0.03 (-0.59 to +0.59) n 504 | put up +0.92 (-0.41 to +3.01) n 403 | put down +1.31 (-0.69 to +7.69) n 539 |
+     40 other call up -0.87 (-2.09 to +0.10) n 694 | call down +2.81 (+1.87 to +3.71) n 705 | put up -0.67 (-2.15 to +0.46) n 694 | put down +0.82 (-0.26 to +1.75) n 705 |
+     40 expiry call up -0.70 (-2.65 to +2.10) n 181 | call down +0.81 (-0.91 to +3.27) n 202 | put up +0.21 (-0.02 to +0.90) n 182 | put down +0.20 (-1.39 to +3.53) n 205 |
+
+move on the forward
+  moves of 20 and 40   n 12964 mean size: a 1.66 b 1.73 c1 1.66 c2 2.27 c3 1.60 d 1.94 d5 1.82 K0 1.59 NEW 1.60
+    other days         n 10431 mean size: a 1.60 b 1.64 c1 1.59 c2 1.54 c3 1.52 d 2.03 d5 1.85 K0 1.51 NEW 1.52
+    expiry days        n  2533 mean size: a 1.90 b 2.10 c1 1.93 c2 5.29 c3 1.93 d 1.56 d5 1.69 K0 1.89 NEW 1.93
+    still              n  8130 mean size: a 1.16 b 1.16 c1 1.07 c2 1.66 c3 0.98 d 1.05 d5 1.03 K0 0.98 NEW 0.98
+     a delta              larger than NEW by +0.059 (-0.124 to +0.171) rupees a unit; days on which NEW was better 14 of 18
+     b +gamma             larger than NEW by +0.136 (-0.048 to +0.279) rupees a unit; days on which NEW was better 14 of 18
+     c1 +decay calendar   larger than NEW by +0.062 (-0.001 to +0.131) rupees a unit; days on which NEW was better 10 of 18
+     c2 +decay engine     larger than NEW by +0.673 (+0.104 to +1.493) rupees a unit; days on which NEW was better 12 of 18
+     d page               larger than NEW by +0.342 (-0.088 to +0.877) rupees a unit; days on which NEW was better 10 of 18
+  band root of minutes, inside of 100: all 81.8 (78 to 85) | 20 80.1 (76 to 84) | 40 64.5 (57 to 71) | still 91.3 (89 to 93) | expiry 81.5 (75 to 85) | other 81.9 (78 to 86) | 5 min 77.2 (74 to 81) | 10 min 81.6 (78 to 86) | 20 min 85.1 (81 to 89)

@@ -1,0 +1,82 @@
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -223,2 +223,9 @@
+   // unknown. No estimate is put in its place.
++  // Docs 195. The average sale price, for the WHOLE quantity, that gives back exactly what was paid: the purchase, its
++  // charge and the charge of selling. That charge is a fixed part and a share of the sale, both read from fees().
++  function evenPrice(debit,qty,slice){
++    if(!positive(debit)||!units(qty)||!units(slice))return null;
++    const fixed=fees(qty,0,false,slice),share=(fees(qty,1e6,false,slice)-fixed)/1e6;
++    return (debit+fixed)/(qty*(1-share));
++  }
+   const SOURCE_BASIS='basis: source reference price, modelled charges · estimate, not the account’s own fill';
+@@ -237,3 +244,3 @@
+       const unpriced=p.fill_in==='ltp'||p.unpriced===true;
+-      return {...out,kind:'account',entry:p.fill_entry,buyFee:p.buy_fee,debit:p.fill_entry*qty+p.buy_fee,unpriced,
++      return {...out,kind:'account',entry:p.fill_entry,buyFee:p.buy_fee,debit:p.fill_entry*qty+p.buy_fee,unpriced,even:unpriced?null:evenPrice(p.fill_entry*qty+p.buy_fee,qty,slice),
+         estimate:unpriced||p.fill_in!=='sweep',why:null,basis:'basis: account fill ('+(fillWords[p.fill_in]||'method not stated')+
+@@ -252,3 +259,3 @@
+     return {basis:hb?.basis??null,basisKind:hb?.kind??null,proceeds:known?price(gross):null,sellFees:known?price(sellFees):null,
+-      proceedsNet:known?price(gross-sellFees):null,debit:price(hb?.debit),buyFee:price(hb?.buyFee),
++      proceedsNet:known?price(gross-sellFees):null,debit:price(hb?.debit),buyFee:price(hb?.buyFee),even:price(hb?.even),
+       netRs:price(net),netPct:net==null?null:price(100*net/hb.debit),
+--- a/apex/static/insights.js
++++ b/apex/static/insights.js
+@@ -273,3 +273,3 @@
+     if(p && q?.held===true && q.k===p.strike+'|'+p.rr && q.qty===p.qty && Number.isFinite(r?.buyFee) && Number.isFinite(r?.sellFees))
+-      m.cost={rs:Math.round((r.buyFee+r.sellFees)*100)/100,points:Math.round((r.buyFee+r.sellFees)/p.qty*100)/100};
++      m.cost={rs:Math.round((r.buyFee+r.sellFees)*100)/100,points:Math.round((r.buyFee+r.sellFees)/p.qty*100)/100,even:r.basisKind==='account'&&r.even>0?r.even:null,est:r.fillIn!=='sweep'};   // even: the sale price that gives the money back; est: bought at the best offer, not at a walk through the visible ones
+     return m;
+--- a/apex/static/live-card.js
++++ b/apex/static/live-card.js
+@@ -130,3 +130,3 @@
+       if (q && num(q.ageMs) && q.ageMs >= 10000) M.c += ' · ' + ago(q.ageMs / 1000) + ' old';
+-      M.d = k && num(k.rs) ? `Cost in and out ₹${inr.format(Math.round(Math.abs(k.rs)))}` : 'Cost in and out: not known yet';
++      M.d = (num(k?.even) ? `Break-even ${k.est ? 'about ' : ''}${paisaUp(k.even)} · charges ` : 'Charges in and out ') + (num(k?.rs) ? '₹' + inr.format(Math.round(Math.abs(k.rs))) : 'not known yet');
+     } else if (done) {
+@@ -138,3 +138,5 @@
+     // ---- stop, paid, now, target; without a trade, how near the two live books are
+-    m.rail = held ? rail(t) : null;
++    const net = held && mine && num(v.sale?.net) && !(v.sale.ageMs >= 10000) ? v.sale.net : null;
++    if (net != null && Math.round(net) <= 0 && M.tone === 'for') { M.tone = 'even'; if (M.aTone === 'for') M.aTone = 'even'; }      // green only when a sale now would leave money
++    m.rail = held ? rail(t, mine ? v.cost?.even : null, net) : null;
+     m.waits = held || shut ? [] : (Array.isArray(t?.waits) ? t.waits : []).slice(0, 2).map(w => ({ w, spent: w.used === true || /^done/i.test(txt(w.state)) })).map(({ w, spent }) => ({ name: (names.short ? short(w.src) : txt(w.short) || short(w.src)).toUpperCase(), side: side(w.side), used: spent || txt(w.state) === 'not running',
+@@ -177,5 +179,7 @@
+   // The stop stands at or above the price paid: a sale there is a gain (or nothing lost).
++  const paisaUp = x => (Math.ceil(x * 100 - 1e-6) / 100).toFixed(2);      // rounded up: never a price that still loses
+   const locked = t => num(t?.stop) && num(t.paid) && num(t.now) && t.stop >= t.paid && t.stop <= 5 * t.now;
+   // Marks in per cent of the bar. A stop that is a Nifty level is not on the option's price scale: it is written, never placed there.
+-  function rail(t) {
++  // even: the sale price that gives the money back. net: what a sale now would leave, when it is known.
++  function rail(t, even = null, net = null) {
+     if (!t) return { marks: [], now: null, nowText: 'Waiting for the trade', left: '', right: '' };
+@@ -193,3 +197,5 @@
+     const at = x => Math.max(0, Math.min(100, 100 * (x - lo) / (hi - lo)));
+-    out.now = at(t.now); out.marks = lv.map(([k, x, text]) => ({ k, at: at(x), text })).sort((a, b) => a.at - b.at);
++    out.now = at(t.now); out.even = num(even) && even > lo && even < hi ? at(even) : null;
++    out.tone = num(t.paid) && t.now >= t.paid && (num(net) ? net > 0 : t.now >= (num(even) ? even : t.paid)) ? 'for' : 'against';
++    out.marks = lv.map(([k, x, text]) => ({ k, at: at(x), text })).sort((a, b) => a.at - b.at);
+     return out;
+@@ -216,3 +222,3 @@
+ </div>
+-<div class="lc-low"><div class="lc-rail"><div class="lc-now"><b></b></div><div class="lc-bar" aria-hidden="true"><u></u><div class="lc-mk"><i></i></div><div class="lc-mk"><i></i></div><div class="lc-mk lc-mnow"><i></i></div></div>
++<div class="lc-low"><div class="lc-rail"><div class="lc-now"><b></b></div><div class="lc-bar" aria-hidden="true"><u></u><div class="lc-mk"><i></i></div><div class="lc-mk"><i></i></div><div class="lc-mk lc-even"><i></i></div><div class="lc-mk lc-mnow"><i></i></div></div>
+ <div class="lc-labels"><span class="lc-stop"></span><span class="lc-l"></span><span class="lc-l"></span><span class="lc-target"></span></div></div>
+@@ -233,3 +239,3 @@
+     const card = g('.lc'), fill = g('.lc-scale u'), skips = all('.lc-skips p').map(p => [...p.children]), other = [...g('.lc-other').children], waits = all('.lc-waits p').map(p => [p, ...p.children]);
+-    const nowMark = g('.lc-mnow'), marks = all('.lc-mk').slice(0, 2), labels = all('.lc-l'), nowText = g('.lc-now b'), done = g('.lc-bar u'), tiles = [...(tileHost || host).querySelectorAll('.lc-tiles li')].map(li => [li, ...li.children]);
++    const nowMark = g('.lc-mnow'), evenMark = g('.lc-even'), marks = all('.lc-mk').slice(0, 2), labels = all('.lc-l'), nowText = g('.lc-now b'), done = g('.lc-bar u'), tiles = [...(tileHost || host).querySelectorAll('.lc-tiles li')].map(li => [li, ...li.children]);
+     const smalls = [...(smallHost || host).querySelectorAll('.lc-small > div')].map(e => [e, ...e.children]), icon = g('.lc-word i');
+@@ -247,3 +253,4 @@
+       const paid = r.marks.find(q => q.k === 'PAID'), a = paid && r.now != null ? Math.min(paid.at, r.now) : 0, b = paid && r.now != null ? Math.max(paid.at, r.now) : 0;
+-      css(done, 'transform', `translateX(${a.toFixed(2)}%) scaleX(${((b - a) / 100).toFixed(4)})`); data(done, 'tone', paid && r.now >= paid.at ? 'for' : 'against');
++      css(done, 'transform', `translateX(${a.toFixed(2)}%) scaleX(${((b - a) / 100).toFixed(4)})`); data(done, 'tone', r.tone ?? 'against');
++      css(evenMark, 'transform', `translateX(${(r.even ?? 0).toFixed(2)}%)`); css(evenMark, 'visibility', r.even == null ? 'hidden' : 'inherit');
+       const xs = spread(r.marks, r.left, r.right, wide, ch);
+--- a/apex/static/live-card.css
++++ b/apex/static/live-card.css
+@@ -61,3 +61,3 @@
+ .lc-bar u { position:absolute; inset:0; transform-origin:0 50%; background:var(--up); } .lc-bar u[data-tone=against] { background:var(--down); }
+-.lc-mk { position:absolute; inset:0; pointer-events:none; } .lc-mk i { position:absolute; left:-1px; top:-3px; width:3px; height:16px; background:var(--ink-2); } .lc-mk[data-k=FLOOR] i, .lc-mk[data-k=LOCK] i { background:var(--beacon); } .lc-mk.lc-mnow i { left:-4px; top:-4px; width:8px; height:18px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #050f17; }
++.lc-mk { position:absolute; inset:0; pointer-events:none; } .lc-mk i { position:absolute; left:-1px; top:-3px; width:3px; height:16px; background:var(--ink-2); } .lc-mk[data-k=FLOOR] i, .lc-mk[data-k=LOCK] i { background:var(--beacon); } .lc-mk.lc-even i { width:2px; top:-7px; height:24px; background:var(--up); } .lc-mk.lc-mnow i { left:-4px; top:-4px; width:8px; height:18px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #050f17; }
+ .lc-labels { position:relative; display:flex; justify-content:space-between; height:24px; font:600 14px/24px var(--num); white-space:nowrap; color:var(--ink); } .lc-l { position:absolute; left:0; } .lc-l[data-k=LOCK] { color:var(--beacon); } .lc-stop { color:var(--down); } .lc-target { color:var(--up); }

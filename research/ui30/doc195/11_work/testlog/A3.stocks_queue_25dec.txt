@@ -1,0 +1,14 @@
+ok put is the exact mirror of the call
+ok a missing heavyweight takes nothing from the others and only shrinks the points
+ok the line is index weight for and against this option, and the put mirrors the call
+ok stocks that did not move are in neither figure, and a few names doing it all is still told in the detail
+ok it follows the vote over fifteen minutes that makes the points, not the last minute alone
+ok a missing top-ten name stands at the end, two by name, then a count; a small one is not named
+ok the share seen is said only under 80 %
+ok the two figures never add up to more than was seen, whichever way they round
+ok CANCELLED_QUEUE_RULE false: the same vanishing queue counts as before and is not called cancelled
+ok a third of the bids vanish, one lot trades: cancelled, no points, not selling
+ok the same fall with 3,500 traded stays selling
+ok a queue the engine calls PULLED earns nothing
+ok every queue line is eight words or fewer
+PASS

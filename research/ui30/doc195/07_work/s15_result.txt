@@ -1,0 +1,14 @@
+books in config.VARIANTS: 165 | rules in the register: 32 | coded rules: 5
+books that carry rules: 13 | rule ids they use: ['R-002', 'R-003', 'R-004', 'R-005']
+readings used by all register rules: 16 | level readings among them: []
+rules named in the pool file: ['R-021', 'R-022', 'R-032']
+the five readings are on the blocked list: True | blocked in all: 158
+a new rule on one of them would be refused: ['R-999: feature sl_room_up_pct is not qualified for a new rule: WEAK_LIVE, REPLAY_DEF']
+grandfathered rules: ['R-001', 'R-002', 'R-003', 'R-004', 'R-005', 'R-006', 'R-007', 'R-008', 'R-009', 'R-010', 'R-011', 'R-012', 'R-013', 'R-014', 'R-015', 'R-016', 'R-017', 'R-018', 'R-019', 'R-020', 'R-021', 'R-022', 'R-023', 'R-024', 'R-025', 'R-026', 'R-027', 'R-028', 'R-029', 'R-030', 'R-031']
+  of them on a level reading: []
+book parameters naming the levels: []
+readings built after the levels in the same block: 16 | used by register rules: ['hmm_p', 'vwap_side_with']
+
+real	0m7.815s
+user	0m0.077s
+sys	0m0.171s

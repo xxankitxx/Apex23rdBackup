@@ -1,0 +1,22 @@
+[
+{
+"name": "N",
+"scenario": "sale",
+"open": 0.0,
+"looks": [
+{
+"at": 40.0,
+"tag": "old12",
+"js": "(()=>{const t=q=>[...document.querySelectorAll(q)].map(e=>e.textContent.trim()).filter(Boolean);const c=document.querySelector('#liveCard .lc');const box=q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),Math.round(r.top),Math.round(r.bottom)]};return {clock:document.getElementById('clock')?.textContent,st:c?.dataset.status,shows:c?.dataset.shows,head:t('#liveCard .lc-head > *'),line:t('#liveCard .lc-line > *'),score:t('#liveCard .lc-score .lc-total, #liveCard .lc-says > *'),mid:c?.dataset.pane==='skips'?t('#liveCard .lc-skips > *'):t('#liveCard .sct-head > *, #liveCard .sct-foot > *'),money:t('#liveCard .lc-money > *'),low:c?.dataset.low==='rail'?t('#liveCard .lc-now, #liveCard .lc-labels > *'):t('#liveCard .lc-waits p'),tiles:t('#liveTiles li').map(x=>x.replace(/\\s+/g,' ')),tcls:[...document.querySelectorAll('#liveTiles li')].map(e=>e.className).join(' | '),small:t('#liveSmall .lc-small > div').map(x=>x.replace(/\\s+/g,' ')),h:[Math.round(c.getBoundingClientRect().height),Math.round(document.querySelector('#liveTiles').getBoundingClientRect().height),Math.round(document.querySelector('#liveSmall').getBoundingClientRect().height)],lab:['.lc-stop','.lc-l','.lc-l + .lc-l','.lc-target','.lc-now b','.lc-near','.lc-time','.lc-lots','.sct-back','.sct-since','.lc-waits p','.lc-waits p + p','.lc-low'].map(box),tv:(()=>{try{const t=window.ApexTrade.view(),v=window.ApexInsights.view();return {t:[t.status,t.state,t.why,Math.round(t.ageMs),t.buysOpen,t.buysUntil,t.buysFrom??null],v:v&&[v.state,Math.round(v.ageMs),v.answered,v.possible,v.shown,v.strike+v.side]}}catch(e){return String(e)}})(),proof:document.getElementById('liveProof')?.textContent.trim().replace(/\\s+/g,' ').slice(0,160)};})()",
+"log": false,
+"each": "(()=>{const t=q=>[...document.querySelectorAll(q)].map(e=>e.textContent.trim()).filter(Boolean);const c=document.querySelector('#liveCard .lc');const box=q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.right),Math.round(r.top),Math.round(r.bottom)]};return {clock:document.getElementById('clock')?.textContent,st:c?.dataset.status,shows:c?.dataset.shows,head:t('#liveCard .lc-head > *'),line:t('#liveCard .lc-line > *'),score:t('#liveCard .lc-score .lc-total, #liveCard .lc-says > *'),mid:c?.dataset.pane==='skips'?t('#liveCard .lc-skips > *'):t('#liveCard .sct-head > *, #liveCard .sct-foot > *'),money:t('#liveCard .lc-money > *'),low:c?.dataset.low==='rail'?t('#liveCard .lc-now, #liveCard .lc-labels > *'):t('#liveCard .lc-waits p'),tiles:t('#liveTiles li').map(x=>x.replace(/\\s+/g,' ')),tcls:[...document.querySelectorAll('#liveTiles li')].map(e=>e.className).join(' | '),small:t('#liveSmall .lc-small > div').map(x=>x.replace(/\\s+/g,' ')),h:[Math.round(c.getBoundingClientRect().height),Math.round(document.querySelector('#liveTiles').getBoundingClientRect().height),Math.round(document.querySelector('#liveSmall').getBoundingClientRect().height)],lab:['.lc-stop','.lc-l','.lc-l + .lc-l','.lc-target','.lc-now b','.lc-near','.lc-time','.lc-lots','.sct-back','.sct-since','.lc-waits p','.lc-waits p + p','.lc-low'].map(box),tv:(()=>{try{const t=window.ApexTrade.view(),v=window.ApexInsights.view();return {t:[t.status,t.state,t.why,Math.round(t.ageMs),t.buysOpen,t.buysUntil,t.buysFrom??null],v:v&&[v.state,Math.round(v.ageMs),v.answered,v.possible,v.shown,v.strike+v.side]}}catch(e){return String(e)}})(),proof:document.getElementById('liveProof')?.textContent.trim().replace(/\\s+/g,' ').slice(0,160)};})()",
+"sizes": [
+"911x512"
+]
+}
+],
+"q": {
+"at": "10:25:40"
+}
+}
+]

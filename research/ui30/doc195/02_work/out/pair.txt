@@ -1,0 +1,59 @@
+
+== apex_edge: rows 99; price flags 8, of these exact on the second before 8; other flags 22; part of the second at which it buys, median 0.350
+                                        all document screen repaired screen removed by document
+trades                                   99              69              76                  30
+winners                                  53              35              37                  18
+losers                                   46              34              39                  12
+winner share %                         53.5            50.7            48.7                60.0
+sum Rs                               279833          188699          170992               91134
+1 first mark red, winners     38/53 = 71.7%   23/35 = 65.7%   24/37 = 64.9%       15/18 = 83.3%
+1 first mark red, losers      34/46 = 73.9%   28/34 = 82.4%   29/39 = 74.4%        6/12 = 50.0%
+1 median first mark, winners          -0.38           -0.36           -0.36               -0.42
+1 median first mark, losers           -0.39           -0.46           -0.35               -0.05
+2 red at 60 s on full size               22              17              18                   5
+2 of these lost                    10 = 45%        10 = 59%        10 = 56%              0 = 0%
+2 real exit minus mark Rs            107518           19219           37861               88298
+2 same, biggest left out              82755           -3228           15414               63535
+2 not red at 60 s                        29              23              23                   6
+2 of these lost                    11 = 38%        10 = 43%        10 = 43%             1 = 17%
+3 losers never green                      5               4               4                   1
+3 small green, peak <5%                  22              18              21                   4
+3 losers that reached +5%                19              12              14                   7
+3 same on full size                      17              12              13                   5
+4 losers with a sized ask                46              34              39                  12
+4 cheaper seen                           40              30              34                  10
+4 enough to erase the loss                1               1               1                   0
+  red at the purchase itself: winners 42 / 53  losers 39 / 46
+
+== spot_orb45: rows 47; price flags 3, of these exact on the second before 2; other flags 14; part of the second at which it buys, median 0.516
+                                        all document screen repaired screen removed by document
+trades                                   47              30              32                  17
+winners                                  31              21              22                  10
+losers                                   16               9              10                   7
+winner share %                         66.0            70.0            68.8                58.8
+sum Rs                               152188          216917          216721              -64729
+1 first mark red, winners     25/31 = 80.6%   17/21 = 81.0%   17/22 = 77.3%        8/10 = 80.0%
+1 first mark red, losers      15/16 = 93.8%     8/9 = 88.9%    9/10 = 90.0%        7/7 = 100.0%
+1 median first mark, winners          -0.34           -0.34           -0.34               -0.35
+1 median first mark, losers           -0.34           -0.37           -0.47               -0.31
+2 red at 60 s on full size               17              12              12                   5
+2 of these lost                     8 = 47%         4 = 33%         4 = 33%             4 = 80%
+2 real exit minus mark Rs             92298          182766          182766              -90468
+2 same, biggest left out               -263           90206           90206             -106136
+2 not red at 60 s                        12               7               8                   5
+2 of these lost                     4 = 33%         2 = 29%         2 = 25%             2 = 40%
+3 losers never green                      4               3               3                   1
+3 small green, peak <5%                   5               1               2                   4
+3 losers that reached +5%                 7               5               5                   2
+3 same on full size                       7               5               5                   2
+4 losers with a sized ask                16               9              10                   7
+4 cheaper seen                           14               8               9                   6
+4 enough to erase the loss                0               0               0                   0
+  red at the purchase itself: winners 29 / 31  losers 15 / 16
+27.6 s
+
+ALL THESE BOOKS: red at 60 s on full size 39 lost 18 = 46 %; not red 41 lost 15 = 37 %; difference 95 % by days [-9. 28.] points; exits minus marks Rs 199816 95 % [-35225. 444329.]
+
+real	0m55.407s
+user	0m0.077s
+sys	0m0.453s

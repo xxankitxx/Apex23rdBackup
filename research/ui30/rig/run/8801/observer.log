@@ -1,0 +1,15 @@
+2026-12-25 10:26:11.649 observer started · process 18424 · node v24.22.1 · no usable snapshot on disk
+2026-12-24 10:13:32.580 observer session 2026-12-24 · clean start
+2026-12-24 10:13:37.758 observer stage record · TypeError: Cannot read properties of undefined (reading 'undefined') · at vector (session_evidence.cjs:590:103)
+2026-12-24 10:13:38.940 observer stage record · TypeError: E(...).turned is not a function · at Object.row (session_evidence.cjs:691:49)
+2026-12-24 10:13:39.612 observer slow publication 1187 ms · parse 10, files 44, calc 826, sample 175, row 40, snapshot 92 · sequence 2 · 81 KB · heap 8 MB of 58 MB
+2026-12-24 10:14:04.690 observer stage record · TypeError: Cannot read properties of undefined (reading 'voice') · at vector (session_evidence.cjs:590:103)
+2026-12-24 10:14:05.041 observer slow publication 2158 ms · parse 21, files 82, calc 1705, sample 195, row 46, snapshot 110 · sequence 6 · 81 KB · heap 10 MB of 61 MB
+2026-12-24 10:14:07.612 observer slow publication 1735 ms · parse 135, files 180, calc 658, sample 198, row 14, snapshot 549 · sequence 8 · 81 KB · heap 11 MB of 63 MB
+2026-12-24 10:14:24.110 observer slow publication 1431 ms · parse 19, files 26, calc 665, sample 425, row 59, snapshot 237 · sequence 42 · 82 KB · heap 22 MB of 81 MB
+2026-12-24 10:14:45.348 observer slow publication 2162 ms · parse 3, files 1764, calc 221, sample 41, row 8, snapshot 126 · sequence 84 · 81 KB · heap 28 MB of 104 MB
+2026-12-24 10:14:49.698 observer slow publication 1330 ms · parse 99, files 67, calc 221, sample 530, row 116, snapshot 294 · sequence 90 · 81 KB · heap 17 MB of 110 MB
+2026-12-24 10:14:51.895 observer slow publication 1408 ms · parse 3, files 287, calc 314, sample 674, row 45, snapshot 86 · sequence 92 · 81 KB · heap 21 MB of 105 MB
+2026-12-24 10:14:56.696 observer slow publication 1183 ms · parse 36, files 95, calc 471, sample 290, row 39, snapshot 250 · sequence 98 · 82 KB · heap 32 MB of 109 MB
+2026-12-24 10:14:59.428 observer slow publication 1057 ms · parse 154, files 105, calc 342, sample 327, row 25, snapshot 105 · sequence 102 · 82 KB · heap 40 MB of 117 MB
+2026-12-24 10:15:05.518 observer slow publication 1705 ms · parse 42, files 67, calc 561, sample 485, row 37, snapshot 512 · sequence 108 · 82 KB · heap 25 MB of 119 MB

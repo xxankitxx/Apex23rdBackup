@@ -1,0 +1,41 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -583,8 +583,15 @@
+           a.res?a.res.z.p:null,tally(a.res),a.res?a.res.strength:null]);
+       };
+-      for(const rr of ['CE','PE']) for(const step of [0,1,2,-1]) premium((s.atm+(rr==='CE'?-50:50)*step)+'|'+rr,rr,true);
+       // A held contract outside the eight scored charts keeps its own
+       // premium levels on the screen. It never adds or removes points.
+       const p=s.pos, held=p && ['CE','PE'].includes(p.rr) && valid(p.strike) && (!p.expiry || p.expiry===s.w0) ? p.strike+'|'+p.rr : null;
++      const eight=['CE','PE'].flatMap(rr=>[0,1,2,-1].map(step=>[s.atm+(rr==='CE'?-50:50)*step,rr]));
++      // Switch in insight-model.js. On: a held option outside the eight takes the place of the chart of its own kind farthest from it.
++      // Still eight charts and 40 parts of 100, never a ninth. Off: it is shown and not counted, as before.
++      if(held && window.ApexSwitches?.HELD_KEEPS_PLACE===true && !eight.some(([k,rr])=>k===p.strike && rr===p.rr)){
++        const own=eight.filter(e=>e[1]===p.rr).sort((a,b)=>Math.abs(b[0]-p.strike)-Math.abs(a[0]-p.strike));
++        eight[eight.indexOf(own[0])]=[p.strike,p.rr];
++      }
++      for(const [k,rr] of eight) premium(k+'|'+rr,rr,true);
+       if(held && !active.has(held)) premium(held,p.rr,false);
+     }
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -2,5 +2,5 @@
+ (() => {
+   'use strict';
+-  // SWITCHES. All five stand here, one line each: change true to false, or false to true, and reload the page and the
++  // SWITCHES. All six stand here, one line each: change true to false, or false to true, and reload the page and the
+   // observer. As they stand they are how the page counted before 25 Dec; the owner decides (docs/194). Each day's saved
+   // rows name the ones that differ. The recommended side is written after each.
+@@ -10,4 +10,5 @@
+     ANCHOR_BLOCKS_GRADE: true,       // recommended false: an unfinished AVWAP sequence no longer blocks the six-row grade
+     LEVEL_HISTORY_REPAIR: false,     // recommended true: an ordinary late print no longer erases the tested levels
++    HELD_KEEPS_PLACE: false,         // recommended false: true lets a held option outside the eight charts take one of their places
+     REPEATED_OI_POLL_REPAIR: false,  // recommended true: the same open interest sent again is old news, not a new reading
+   });
+@@ -650,5 +651,5 @@
+   }
+   // The switches standing on the recommended side, by name. Empty = the counting of before 25 Dec.
+-  const STANDS={SOLD_BOOKS_COUNT:true,CANCELLED_QUEUE_RULE:false,ANCHOR_BLOCKS_GRADE:true,LEVEL_HISTORY_REPAIR:false,REPEATED_OI_POLL_REPAIR:false};
++  const STANDS={SOLD_BOOKS_COUNT:true,CANCELLED_QUEUE_RULE:false,ANCHOR_BLOCKS_GRADE:true,LEVEL_HISTORY_REPAIR:false,REPEATED_OI_POLL_REPAIR:false,HELD_KEEPS_PLACE:false};
+   const turned=()=>Object.keys(SWITCH).filter(k=>SWITCH[k]!==STANDS[k]);
+   // The six-row grade in words. "Mixed" read as a second verdict beside the one total (docs/194).

@@ -1,0 +1,90 @@
+# ---- F6 Forecast
+N20 | #fold-forecast > summary #fig-forecast | B6 | F6 | ADDED | - | closed folds | Closed on load; the title "next 5 min ±14" equals the first chip inside; an old forecast says so in the title | On the pictures of 13:50 to 13:53 the title has no figure: "live · 0 s old". | Title of the fold Forecast | How far may Nifty move? | before | 4345 | KEEP | Forecast · next 5 min ±14
+16.1 | #labglance .lab-chip (Next 5 min) | B3+B6 | F6 | FOLDED | 12 Nov, 13 Nov | closed fold | "Next 5 min ±n" equals the fold's title | Judge 16: one Forecast panel in sight (marks 4344, the best of the area). Only the title is in sight.
+16.2 | #labglance .lab-chip (Decay) | B3+B6 | F6 | FOLDED | 12 Nov, 13 Nov | closed fold | The chip and the sentence on decay say the same | Judge 16: one Forecast panel in sight.
+16.4 | #labglance .lab-chip (Forecaster's read) | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Stands only here | Judge 16: remove from sight. Still drawn in the fold.
+16.5 | #labglance .lab-chip (Forecaster) | B3+B6 | F6 | FOLDED | - | closed fold | "live" or an age; over 10 s old the fold's title says so too | Judge 16: as a dot on the panel. The age is in the title of the fold when it is old. [sceptic 25 Dec] The limit is 10 s (LAB_FRESH_S in app.js); 30 s is only how often the page asks again.
+N21 | #labif | B3+B6 | F6 | ADDED | - | not named | One row "IF NIFTY −40 −20 0 +20 +40" with rupees under each | EMPTY, also in the picture of 13:27. index.html has the box for the most useful line of the area (judge 16.21, marks 4234), no script fills it (B3). | Row "if Nifty moves" for the held option | What do I gain or lose if Nifty moves 20 points? | holding | 4234 | KEEP | IF NIFTY −20 −₹4,100 · +20 +₹4,600
+16.6 | #fcsec h2 #labhint | B3+B6 | F6 | FOLDED | - | closed fold | The time of the forecast stands beside the heading | Judge 16: keep and shrink in sight.
+16.7 | #labstand | B5 | F6 | FOLDED | 13 Nov | closed fold | Stands only here | Judge 16: remove from sight: one more figure from −100 to +100.
+16.8 | #labstrip | B3+B6 | F6 | FOLDED | - | closed fold | Stands only here | -
+16.9 | #labplain .fx-hero | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Stands only here | Judge 16: remove from sight: it said HOLD in a profit and WATCH in a loss. At 13:27 it says WAIT in large letters while the card says HOLD.
+16.10 | #labplain .fx-ladder | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Its 5-minute range equals the first chip; with a trade on, BACK TO ENTRY is marked | Judge 16: keep and shrink in sight (marks 4444, the best block of all six areas). BUILD.md folds it.
+16.11 | #labplain .fx-feed | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Stands only here | Judge 16: remove from sight. Still drawn in the fold.
+16.12 | #labplain .fx-boardwrap | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Stands only here | Judge 16: remove from sight. Still drawn in the fold.
+16.13 | #labplain .lab-pl (How far) | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | The same range as the ladder | Judge 16: into the ladder or the chip. Four boxes with sentences still stand in the fold.
+16.15 | #labplain .lab-pl (Your trade) | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | The distance equals BACK TO ENTRY on the ladder | Judge 16: into the ladder or the chip. Four boxes with sentences still stand in the fold.
+16.16 | #labplain .lab-pl (Decay) | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | The same word as the chip Decay | Judge 16: into the ladder or the chip. Four boxes with sentences still stand in the fold.
+16.17 | #labnotes #labsay | B3+B6 | F6 | FOLDED | - | closed fold | Closed inside the fold | -
+16.18 | #labdetail #labfut | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Open "Charts and tables": the picture is drawn at once and not cut; it is closed during a trade and open when flat | -
+16.19 | #labdetail #labopt #labopttabs | B3+B6 | F6 | FOLDED | 12 Nov | closed fold | Open "Charts and tables": drawn at once, the tabs change it | -
+16.20 | #labdetail #labnext | B3+B6 | F6 | FOLDED | - | closed fold | Stands only here | Judge 16: remove from sight. Still drawn in the fold. [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold.
+16.21 | #labdetail #labwhatif | B3+B6 | F6 | FOLDED | - | closed fold | The table stands here; its middle row belongs in #labif | Judge 16: keep and shrink to one row in sight. See #labif: empty.
+16.22 | #labdetail #labdecay | B3+B6 | F6 | FOLDED | - | closed fold | Stands only here | -
+16.23 | #labdetail #labscore | B3+B6 | F6 | FOLDED | - | closed fold | The record of 1 and 2 minutes stands first | -
+16.24 | .lab-old #fcgrid | B3+B6 | F6 | FOLDED | - | closed fold | Closed inside the fold | Judge 16: remove from sight. Still drawn, closed. [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold.
+U29 | .lab-old #fcsay #fcfoot | B3+B6 | F6 | FOLDED | - | closed fold | Closed together with the shadow forecasts | [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold. | Sentences around the shadow book forecasts | None | never | 0123 | REMOVE FROM SIGHT | -
+# ---- F7 Indicators
+N22 | #fold-ind > summary | B6+B5 | F7 | ADDED | - | closed folds | Closed on load; "41 up · 50 flat · 17 down" equals the bar inside | - | Title of the fold Indicators | How many point up? | any | 1345 | KEEP | Indicators · 41 up · 50 flat · 17 down
+16.25 | #indcbody .gl-split | B5 | F7 | FOLDED | 6 Dec | closed fold | Under the bar: "Describes the last ten minutes, not the next." | -
+16.26 | #indcbody .ph-more .ph | B5 | F7 | FOLDED | 6 Dec | closed fold | Stands only inside More | -
+16.27 | #indcbody .ph-more .ph-scores | B5 | F7 | FOLDED | 6 Dec | one total on the page | Stands only inside More | Judge 16: remove from sight: a second total from −100 to +100. Still drawn inside More.
+16.28 | #indcbody .ph-more .ic-cats | B5 | F7 | FOLDED | 6 Dec | closed fold | Stands only inside More | -
+16.29 | #indcbody .ph-more | B5 | F7 | FOLDED | 6 Dec | closed fold | More is closed and stays as left across a minute's redraw | -
+16.30 | #indbbody .gl-line (Newest turn) | B5 | F7 | FOLDED | 6 Dec | closed fold | Newest turn only, with "did no better than chance on past days" | Judge 16: remove from sight. The whole list is still in More.
+16.31 | #indbbody .gl-line (Newest pattern) | B5 | F7 | FOLDED | 6 Dec | closed fold | Newest pattern only, with its side in words | -
+16.32 | #indbbody .ph-more .ib-all | B5 | F7 | FOLDED | 6 Dec | closed fold | Stands only inside More | -
+16.33 | #indbbody .ph-more | B5 | F7 | FOLDED | 6 Dec | closed fold | More is closed | -
+# ---- F8 Option money and walls
+N23 | #fold-money > summary | B6+B5 | F8 | ADDED | - | closed folds | Closed on load; "calls 25,500 · puts 25,000" equals the two first figures inside | - | Title of the fold Option money and walls | Where are the walls? | before | 3345 | KEEP | calls 25,500 · puts 25,000
+17.11 | #mmapbody .gl-figs | B5 | F8 | FOLDED | 13 Dec | closed fold | Three figures: most calls, most puts, settle level | -
+17.12 | #mmapbody .ph-more .mm-tbl | B5 | F8 | FOLDED | 13 Dec | closed fold | Stands only inside More | -
+U30 | #pcr | B3+B6 | F8 | FOLDED | - | not named | Shows the ratio with the age of the chain | - | Put-call ratio | Are puts heavier than calls? | never | 1144 | FOLD LOW | put/call 0.92 · 48 s old
+18.5 | #oimap #oi | B3+B6 | F8 | FOLDED | - | not named | Open the fold and scroll to it: the bars are there at once; the longest call bar is at "Most calls" of the money map | Judge 18: keep and shrink in sight (marks 3443). BLANK in the whole-page picture of 13:27 (draws only when scrolled into view). On 24 Dec three rules gave three walls: 26,000 (money map), 25,400 or 25,000 (bars), 25,300 to 25,400 (gamma). [sceptic 25 Dec] The blank picture is not a fault: app.js draws the bars only when they are within 200 px of the view (IntersectionObserver).
+18.6 | #force | B3+B6 | F8 | FOLDED | - | not named | Stands only here | -
+18.7 | #gex | B3+B6 | F8 | FOLDED | - | not named | Stands only here | -
+18.8 | #qpo | B3+B6 | F8 | FOLDED | - | not named | Stands only here | Judge 18: remove from sight: what it called 80 to 100 % came true in 35 %. Still drawn in the fold. [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold.
+18.9 | #qflow #qstate #qgreeks | B3+B6 | F8 | FOLDED | - | not named | Stand only here | Judge 18: remove from sight. Still drawn in the fold. [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold.
+U31 | #expiry | B3+B6 | F8 | FOLDED | - | not named | Stands only here | - | Head line of the ten contracts | Which expiry is this? | never | 1045 | FOLD LOW | -
+18.3 | #lad | B3+B6 | F8 | FOLDED | D-093 (19 Oct: its place on the page) | not named | Ten prices move; the held option is outlined and its price equals NOW on the card | [sceptic 25 Dec] The council built it (D-130), the owner gave it its place (D-093; agents/18.md line 15).
+18.4 | #lad .meta | B3 | F8 | FOLDED | - | not named | Stands only here | Judge 18: remove from sight. Still drawn in the fold. [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold.
+U32 | #ladder .legend | B6 | F8 | FOLDED | - | not named | Stands only here | - | Legend of the ten contracts | What do the colours mean? | once | 1245 | FOLD LOW | -
+# ---- F9 Straddle watch
+N24 | #fold-straddle > summary #fig-straddle | B6 | F9 | ADDED | D-060 (17 Oct) | straddle opens by itself on expiry day | On an expiry day it opens once by itself and stays shut when shut; on other days it is closed | Tried on no expiry day; the rule reads state.w0 = today. | Title of the fold Straddle watch | Where is the straddle against its average? | expiry day | 3345 | KEEP | Straddle watch · 241 · average 245
+U33 | #swhint | B3 | F9 | FOLDED | D-060 (17 Oct) | closed fold | The same two figures as in the title of the fold | - | Head line of the straddle | Where is the straddle now? | expiry day | 2144 | FOLD LOW | 241 · average 245
+17.16 | #swline #swlegs | B3+B6 | F9 | FOLDED | D-060 (17 Oct) | closed fold, opens by itself on expiry day | Open the fold and scroll to it: the chart is there at once; two legs with their prices | Chart BLANK in the whole-page picture of 13:27 (draws only when scrolled into view); the two legs were drawn. [sceptic 25 Dec] Not a fault: app.js draws the chart only when it is within 200 px of the view (IntersectionObserver).
+17.17 | #swstate | B3 | F9 | FOLDED | D-060 (17 Oct) | closed fold, opens by itself on expiry day | The sentence and the badge say the same | Judge 17: into the badge.
+17.18 | #swt | B3 | F9 | FOLDED | D-060 (17 Oct) | closed fold, opens by itself on expiry day | With no spike: one line "No spike today", no empty table | FAILS at 13:27: a table head with nothing under it. app.js 2177 starts swSig as "" which is also the mark for "no spike", so after a reload the sentence is never written. Start it as null (B3). Same fault in the old page.
+# ---- F10 Other books
+17.13 | #fold-books > summary | B5+B6 | F10 | FOLDED | 6 Dec | closed fold | Closed on load; "27 up · 19 down" stands in the title and equals the bar inside | Judge 17: keep and shrink in sight. It is in sight, as the fold's title.
+N25 | #shbody .gl-split .gl-note | B5 | F10 | ADDED | - | closed fold | One bar, and "n different sets of trades: many books are copies." | - | Books up and down, as a bar | Is it a good day for the others? | after | 2345 | KEEP in the fold | 27 books up · 19 down
+U34 | #shbody .sh-tools | B5 | F10 | FOLDED | 6 Dec | not named | All, Holding now, Shadow accounts and Show copies change the table; a click on a book shows its trades | - | Buttons above the table of books | What did this book do? | after | 2344 | FOLD LOW | -
+17.14 | #shbody .sh-t | B5 | F10 | FOLDED | 6 Dec | closed fold | Stands only inside More; the two live books carry LIVE ACCOUNT'S BOOK | -
+U35 | #lstat | B3 | F10 | FOLDED | - | not named | Stands only here | [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold. | Lead book since 9 November, status | None | never | 0015 | REMOVE FROM SIGHT | -
+18.12 | #books | B3+B6 | F10 | FOLDED | - | not named | Rows are drawn and the live account is marked | Judge 18: merge into the shadow books. Two lists of books in one fold.
+18.13 | #sprt | B3+B6 | F10 | FOLDED | - | not named | Stands only here | Judge 18: remove from sight. Still drawn ("0 trades, sum of returns 0.0 %"). [sceptic 25 Dec] No request of the owner for it was found. It stays in the fold.
+# ---- F11 Ideas board
+N26 | #fold-ideas > summary #fig-ideas | B6 | F11 | ADDED | - | closed folds | Closed on load; the count equals the cards inside, or "off" | - | Title of the fold Ideas board | Are any ideas active? | never | 1345 | KEEP | Ideas board · 16 ideas
+U36 | #idhint #idfoot | B3 | F11 | FOLDED | - | not named | The count equals the cards shown | - | Head and foot of the ideas | How many cards are there? | never | 1135 | FOLD LOW | -
+17.15 | #idgrid | B3 | F11 | FOLDED | 29 Oct | closed fold | Cards are drawn when the fold opens | -
+# ---- F12 Market prices
+N27 | #fold-prices > summary #fig-prices | B6 | F12 | ADDED | - | closed folds | Closed on load; "Futures 25,353 · Call 104.6 · Put 92.2" equals the three tiles inside | - | Title of the fold Market prices | What do the options cost? | before | 3345 | KEEP | Futures 25,353 · Call 104.6 · Put 92.2
+13.6 | #marketPrices #fut #futchg | B3+B6 | F12 | FOLDED | - | not named | The tile's price and change equal the title of this fold | Judge 13: keep and shrink in sight. The price is in two fold titles and on the small card Futures levels.
+U37 | #dayrange | B3+B6 | F12 | FOLDED | D-093 (19 Oct, asked for in the header) | not named | High is not below the price, low not above it | The owner asked for the day's high and low in the header. They now stand behind a closed fold. Ask him, or add them to the small card Futures levels (B4). | Day's high and low of the futures | Where are we in the day's range? | any | 2355 | KEEP AND SHRINK | DAY 25,250 to 25,478
+13.8 | #marketPrices #t-ce | B3+B6 | F12 | FOLDED | - | not named | The tile's price equals Call in the title of this fold | Judge 13: keep and shrink in sight. Built: price in the fold's title.
+13.9 | #marketPrices #t-pe | B3+B6 | F12 | FOLDED | - | not named | The tile's price equals Put in the title of this fold | Judge 13: keep and shrink in sight. Built: price in the fold's title.
+13.10 | #marketPrices #ceheld #peheld | B3+B6 | F12 | FOLDED | - | not named | HELD stands on a tile only when the held strike is the one at the money | Follows its tile into the fold.
+13.12 | #marketPrices #t-iv | B3+B6 | F12 | FOLDED | - | not named | IV stands only here, with its change | Judge 13 wanted IV and VIX in one tile. Built apart, see the row VIX. [sceptic 25 Dec] app.js writes it.
+# ---- F13 System and events
+N28 | #fold-system > summary #fig-system | B6 | F13 | ADDED | - | closed folds | Closed on load; the title says live, slow or "needs a look" as the health line inside does | The only place outside a closed fold that shows a stopped recorder or frozen quotes, and it is the last line of the page. | Title of the fold System and events | Is everything running? | any | 4345 | KEEP | System and events · live
+14.1 | #liveProof #proofStatus | B1+B6 | F13 | FOLDED | - | not named | One status line; the light in the header is the short form | Judge 14: keep and shrink in sight. The header light stands for it.
+U38 | #buildStamp | B6 | F13 | FOLDED | - | not named | Stands only here | - | Build stamp | Which code is running? | never | 0055 | FOLD LOW | -
+U39 | #proofBody | B1 | F13 | FOLDED | - | not named | Closed inside the fold | - | Log of the modules | Which script is loaded? | never | 0045 | FOLD LOW | -
+U40 | #recoverScores | B1 | F13 | FOLDED | - | not named | Seen only after "Use original view" was picked | Goes together with that entry of the Panels list. | Button Show scores | How do I get the scores back? | never | 1252 | FOLD LOW | -
+U41 | #lat | B3+B6 | F13 | FOLDED | - | not named | The age of the last tick stands only here | - | Age of the ticks | Do ticks arrive? | never | 1135 | FOLD LOW | -
+U42 | #dhealth | B3+B6 | F13 | FOLDED | - | not named | Set rec_state = -1 in the sample: the light in the header must turn too | GAP: it does not. "RECORDER STOPPED", "FROZEN" and "FEED SLOW MODE" stand only in this closed fold; its title says "needs a look". (B3) | Health of data and recorder | Is the recording running, are the quotes alive? | any | 2145 | MERGE INTO the header light | RECORDER STOPPED
+18.14 | #tape #ev | B3+B6 | F13 | FOLDED | - | not named | Newest first, complete book names, the last sale equals the first row of #tt | Judge 18: keep and shrink in sight (marks 3243, "12:15 Sold · time up · −₹2,054"). Built: folded, still sentences of about 30 words with CE, PE and (2026-12-29).
+# ---- several places
+U43 | #agreehint #pholdhint #swatchhint #tcardhint #tcardsub #indchint #indbhint #mmaphint #shhint #qhint | B3+B5 | F1 + F3 + F7 + F8 + F10 | FOLDED | - | not named | Beside each heading stands the time of the reading, nothing longer | The long subtitles in small print still stand beside eleven headings inside the folds. | Head lines of the panels | How fresh is this panel? | any | 1144 | KEEP AND SHRINK | 10:16
+U44 | [data-pstate] | B1+B5 | S2 + F1 + F2 + F3 + F6 + F7 + F8 + F10 | MERGED | - | six states | Every panel says LIVE, WAITING, OLD with the time, PAUSED with the time, NOT NOW or FAILED, and nothing else | - | Waiting and error texts of the panels | Is it broken, or just not ready? | any | 2141 | MERGE INTO the six state words | WAITING
+U45 | .ph-foot .ic-note .ib-foot .tc-fine | B5 | F1 + F3 + F7 + F8 + F10 | FOLDED | - | closed folds | Every paragraph of small print stands inside a More | - | Small print of the panels | How was this counted? | never | 0245 | FOLD LOW | -

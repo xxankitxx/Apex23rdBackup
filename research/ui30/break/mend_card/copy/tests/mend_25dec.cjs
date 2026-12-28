@@ -1,0 +1,120 @@
+'use strict';
+// 25 Dec evening: what fresh testers proved wrong on the new card and its score. One case for each, made up, no browser.
+// The letters are theirs: research/ui30/break/K1.md, K3.md and research/ui30/check/doc194_checks.csv (row numbers).
+const A=require('assert'),fs=require('fs'),path=require('path'),S=path.join(__dirname,'..','apex','static');
+let bad=0,n=0;const test=(s,f)=>{n++;try{f();}catch(e){bad++;console.log('FAIL',s,'·',String(e.message).split('\n').slice(0,5).join(' '));}};
+// ---- the card -------------------------------------------------------------------------------------------------------
+const w={performance:{now:()=>0}};for(const f of ['score-trail.js','live-card.js'])new Function('window',fs.readFileSync(path.join(S,f),'utf8'))(w);
+const g={};new Function('window',fs.readFileSync(path.join(__dirname,'live_card_25dec_states.js'),'utf8'))(g);const {STATES,RIG}=g,L=w.ApexLiveCard,TR=w.ApexScoreTrail,T=1766554614.2;
+w.ApexBooks={name:c=>({apex_edge:'Pullback after a strong Nifty move',spot_orb45:"Break of the first 45 minutes' range"})[c]||c,short:c=>({apex_edge:'Pullback',spot_orb45:'Opening range'})[c]||c};
+const box=()=>{const o={};return {o,getItem:k=>o[k]??null,setItem(k,v){o[k]=v;}};};
+const ctl=(store=box())=>{let c=0;const k=L.control({store,clock:()=>c,wall:()=>T+c});return {k,store,step:(v,t,s)=>{if(s!=null)c=s;return k.step(v,t);}};};
+const pend=o=>RIG.trade({status:'pending',netRs:null,netPct:null,bestRs:null,fill:null,heldS:null,leavesInS:null,now:null,paid:null,...o});
+test('K1-1 between a signal and its purchase the box of that very book says so, the other waits its turn, a finished one stays finished',()=>{
+  const waits=[{src:'apex_edge',side:null,points:null,text:null,used:null},{src:'spot_orb45',side:null,points:null,text:null,used:null}],q=o=>ctl().step(STATES.signal[0],pend({waits,...o})).m.waits.map(x=>x.text);
+  A.deepEqual(q({}),['signal now','waits its turn']);A.deepEqual(q({src:'spot_orb45'}),['waits its turn','signal now']);
+  A.deepEqual(q({waits:[waits[0],{...waits[1],used:true}]}),['signal now','done for today']);
+});
+test('K1-1 a box without words from the engine says nothing about signals',()=>{A.equal(ctl().step(null,RIG.flat({waits:[{src:'apex_edge',side:null,points:null,text:null,used:null}]})).m.waits[0].text,'–');});
+test('46, K3-17 while a sale waits for its price the card says so: no order to hold beside it, no "leaves in 0s"',()=>{
+  const m=ctl().step(STATES.for[0],RIG.trade({why:'selling, waiting for a price',leavesInS:0})).m;
+  A.deepEqual([m.own,m.word,m.alt,m.time],['● SELLING, WAITING FOR A PRICE','','BEING SOLD','Held 9m 56s']);A.equal(m.total,STATES.for[0].shown);
+  A.match(m.say,/^selling, /);A.equal(ctl().step(STATES.for[0],RIG.trade({leavesInS:0})).m.time,'Held 9m 56s · leaves now');A.equal(ctl().step(...STATES.for).m.own,'● HOLDING');
+});
+test('24, K3-18 on its last day the option "expires TODAY"',()=>{
+  const day=e=>ctl().step({...STATES.for[0],expiry:e},RIG.trade({expiry:e})).m.lots;           // the made-up trade is of 24 December
+  A.equal(day('2026-12-29'),'11 lots · expires 29 Dec');const at=STATES.for[0].at,d=new Date((at+19800)*1000).toISOString().slice(0,10);A.equal(day(d),'11 lots · expires TODAY');
+});
+test('K1-11 "If sold now" is never above what the price now would leave after the charge of selling',()=>{
+  const c=(net,rs1,sell)=>ctl().step({...STATES.for[0],sale:{net,units:715,of:715,ageMs:900,est:true},cost:{rs:612.6,points:.86,sell}},RIG.trade({netRs:rs1})).m.money.c;
+  A.equal(c(2614,275,310),'If sold now, after charges about −₹35');A.equal(c(2190,2753,310),'If sold now, after charges about +₹2,190');A.equal(c(2614,275),'If sold now, after charges about +₹275');
+});
+test('K3-4 its age is said from 3 seconds on, as everywhere on the page',()=>{const c=ms=>ctl().step({...STATES.for[0],sale:{net:2190,units:715,of:715,ageMs:ms}},RIG.trade()).m.money.c;A.doesNotMatch(c(2900),/ s old$/);A.match(c(3100),/ · 3 s old$/);});
+test('K3-19 all the bids are there but the money is not known: no "only 845 of 845"',()=>{const c=o=>ctl().step({...STATES.for[0],sale:o},RIG.trade()).m.money.c;A.equal(c({net:null,units:845,of:845,ageMs:900}),'If sold now: not known yet');A.equal(c({net:null,units:390,of:845,ageMs:900}),'Bids seen take only 390 of 845');});
+test('K3-7 a page closed during the trade and opened after the sale: the total is the last one seen, not the one at the sale',()=>{
+  const c=ctl();c.step(...STATES.for,0);c.k.save();const f=STATES.for[0].at,clock=s=>new Date((s+19800)*1000).toISOString().slice(11,19),sold=(at)=>({...STATES.sold[1],receipt:{...STATES.sold[1].receipt,in:clock(T),at}});
+  A.equal(ctl(c.store).step(STATES.sold[0],sold(clock(f+700)),3).m.alt,'LAST SEEN '+clock(f).slice(0,5));A.equal(ctl(c.store).step(STATES.sold[0],sold(clock(f+4)),3).m.alt,'AT THE SALE');
+});
+test('K3-8 the distance to a level is the one between the two printed prices',()=>{const q=lv=>ctl().step({...STATES.for[0],levels:lv},RIG.trade()).m.small[1].text;
+  A.equal(q({price:25410.4,above:{at:25449.6,away:39.2},below:{at:25400.4,away:10},ageMs:400}),'▲ 40 to 25,450 · ▼ 10 to 25,400');A.equal(q({price:25477.6,above:{at:25478.2,away:.6},below:null,ageMs:400}),'▲ at 25,478');});
+test('K1-8 the levels move slowly: their age is said from 10 seconds on',()=>{const q=ms=>ctl().step({...STATES.for[0],levels:{...STATES.for[0].levels,ageMs:ms}},RIG.trade()).m.small[1].more;A.equal(q(4200),'');A.equal(q(12000),'12 s old');});
+test('K3-15 a target that is passed is reached, not "−6 points away"',()=>{const r=x=>L.rail(RIG.trade({target:null,targetNifty:25370,niftyToTarget:x})).right;A.match(r(-6),/^TARGET NIFTY 25,370\.0? ?· reached$|^TARGET NIFTY 25,370 · reached$/);A.match(r(1.2),/ · 1 point away$/);A.match(r(29),/ · 29 points away$/);});
+test('K3-16 an option that lost most of its price keeps its own stop: it is no Nifty level',()=>{const r=L.rail(RIG.trade({now:3.02,stop:20.4,paid:30}));A.equal(r.left,'STOP 20.40');A.match(L.rail(RIG.trade({stop:25610.5})).left,/^STOP NIFTY 25,610\.5$/);});
+test('152 under the pointer: how far the silent answers could still move the total, and that it decides nothing',()=>{const q=o=>ctl().step({...STATES.missing[0],...o},RIG.trade()).m.totalTip;A.match(q({lo:-4,hi:33.4}),/between −4 and \+33/);A.match(q({}),/buys nothing and sells nothing/i);});
+// ---- 25 Dec night, the mender of the card: research/ui30/break/K2.md, K5.md and rows 137, 151 of the checks
+const none0={...RIG.flat({waits:[],skipped:[],buysUntil:null,today:{rs:null,won:null,lost:null}}),at:null,ageMs:null,state:'waiting'};          // the trade view before its first publication
+test('K2-1 before anything has arrived the card does not say "No trade open", "Live" or "None yet today": a trade may be held',()=>{
+  const v0={...STATES.flat[0],total:null,shown:'–',word:'',answered:0,state:'waiting',at:null,ageMs:null,rows:[],other:null,levels:null,stocks:{line:'Waiting for the stocks'}};
+  for(const [v,t] of [[v0,none0],[null,none0],[null,null]]){const m=ctl().step(v,t).m;A.deepEqual([m.name,m.own,m.fresh,m.money.c,m.small[0].text,m.skips.none,m.count],['Waiting for data','○ NOT KNOWN YET','WAITING','','Waiting','–','']);A.ok(m.tiles.every(q=>q.text==='–'&&q.sub==='waiting'));}
+  const m=ctl().step(...STATES.flat).m;A.deepEqual([m.name,m.own,m.fresh,m.small[0].text,m.skips.none],['No trade open','○ NOT BOUGHT','Live','None yet today','None']);A.equal(m.count,'6 of 6 answered');A.equal(m.tiles[2].sub,'after the buy');
+});
+test('K2-8 the line about the stocks says its age in a pause, as the levels beside it do',()=>{
+  const lab=o=>ctl().step({...STATES.for[0],...o},RIG.trade()).m.small[2].label;
+  A.equal(lab({}),'MARKET');A.equal(lab({ageMs:16000,state:'paused'}),'MARKET · 16 s old');A.equal(lab({ageMs:4000,state:'paused'}),'MARKET');
+  A.equal(lab({ageMs:16000,state:'paused',stocks:{line:'Waiting for the stocks'}}),'MARKET');
+  const line=STATES.for[0].stocks.line;A.equal(lab({stocks:{line,ageMs:42000}}),'MARKET · 42 s old');A.equal(lab({ageMs:16000,state:'paused',stocks:{line,ageMs:21000}}),'MARKET · 21 s old');A.equal(lab({stocks:{line,ageMs:4000}}),'MARKET');
+});
+test('K2-9 in a pause the money has one age, the one of the price; beside a fresh price, or when they are much older, the bids keep their own',()=>{
+  const mo=(tAge,sAge)=>{const m=ctl().step({...STATES.for[0],sale:{net:2190,units:715,of:715,ageMs:sAge}},RIG.trade({ageMs:tAge,state:tAge>3000?'paused':'live'})).m.money;return [m.tag,m.c];};
+  A.deepEqual(mo(16000,21000),['16 s old','If sold now, after charges +₹2,190']);A.deepEqual(mo(16000,900),['16 s old','If sold now, after charges +₹2,190']);
+  A.deepEqual(mo(400,14000),['','If sold now, after charges +₹2,190 · 14 s old']);A.deepEqual(mo(5000,58000),['5 s old','If sold now, after charges +₹2,190 · 58 s old']);
+});
+test('137 without a trade the card says what buying and selling the candidate now would cost, when the score gives it',()=>{
+  const c=(o,t=STATES.flat[1])=>ctl().step({...STATES.flat[0],...o},t).m.money.c;
+  A.equal(c({cost:{inOut:693.6,units:845}}),'Buying and selling now costs about ₹694');A.equal(c({cost:{inOut:0,units:845}}),'No money in a trade');A.equal(c({cost:{rs:612.6,points:.86}}),'No money in a trade');
+  A.equal(c({}),'No money in a trade');A.equal(c({cost:{inOut:693.6,units:845},state:'paused',ageMs:9000}),'No money in a trade');A.equal(c({cost:{inOut:693.6,units:845}},STATES.signal[1]),'No money in this yet');
+});
+test('151 under the pointer on PAID: whether the price of the purchase is from the order book or an estimate',()=>{
+  const p=k=>ctl().step({...STATES.for[0],cost:k},RIG.trade()).m.paidTip;
+  A.match(p({rs:612.6,sell:300,even:137.1,est:false}),/^PAID: the order book/);A.match(p({rs:612.6,sell:300,even:137.1,est:true}),/^PAID is an estimate: not the order book/);A.match(p({rs:612.6,sell:300,even:null,est:true}),/^PAID is an estimate/);
+  A.equal(p(null),'');A.equal(p({rs:612.6,points:.86}),'');A.equal(ctl().step(...STATES.flat).m.paidTip,'');
+});
+test('K5-8 after the close the day stands big and the last trade under it; a minute after a sale in the session the trade itself stays big',()=>{
+  const t={...STATES.closed[1],src:'apex_edge',strike:25350,side:'CE',netRs:-2054,netPct:-1.7};
+  let M=ctl().step(null,t).m.money;A.deepEqual([M.label,M.text,M.tone,M.a,M.b,M.c],['TODAY AFTER CHARGES','+₹18,631','for','','2 won · 2 lost','Last trade −₹2,054']);
+  M=ctl().step(null,{...t,today:null}).m.money;A.deepEqual([M.label,M.text],['RESULT AFTER CHARGES','−₹2,054']);
+  M=ctl().step(...STATES.sold).m.money;A.deepEqual([M.label,M.text,M.c],['RESULT AFTER CHARGES','+₹20,810','Today +₹18,631 · 1 won · 0 lost']);
+});
+// ---- the line of the score
+const K='25500 PUT|2026-12-29|1',go=(k,s,v,x={})=>k.push({key:K,tin:T,at:T+s,total:v,n:9,of:9,whole:true,...x});
+test('K1-3 the line says "since bought" only when its first total is the one at the purchase',()=>{
+  const a=TR.create({store:box(),clock:()=>0});go(a,.5,51,{n:6,whole:false});go(a,4,31);go(a,5,31);A.equal(TR.words(a.view()).since,'● No change since the first full score (was +31)');
+  const b=TR.create({store:box(),clock:()=>0});go(b,1,31);go(b,5,36);A.equal(TR.words(b.view()).since,'▲ 5 up since bought (was +31)');
+  const c=TR.create({store:box(),clock:()=>0});for(let s=0;s<=TR.CFG.settle;s++)go(c,s,10,{n:7,whole:false});go(c,30,20,{n:8});A.equal(TR.words(c.view()).since,'▲ 10 up since the first score (was +10 on 7 answers)');
+});
+test('K1-13 the line counts with the printed total, not with a hidden decimal',()=>{const c=ctl(),v=(s,total,shown)=>({...RIG.view(RIG.FOR,{at:T+s}),total,shown});c.step(v(1,6,'+6'),RIG.trade({heldS:1}),1);const r=c.step(v(9,19.7,'+19'),RIG.trade({heldS:9}),9);A.deepEqual([r.line.total,r.line.start.change],[19,13]);});
+test('K3-11 the highest and lowest move in the same moment as the total',()=>{const nodes={},h={classList:{add(){}},querySelector:q=>nodes[q]??={getContext:()=>new Proxy({},{get:()=>()=>{},set:()=>true}),width:0,height:0}};
+  const m=TR.mount(h,{watch:f=>f(600,100)}),k=TR.create({store:box(),clock:()=>0});go(k,1,20);go(k,9.1,25);m.draw(k.view());A.match(nodes['.sct-ends'].textContent,/high \+25/);go(k,9.6,31);m.draw(k.view());A.match(nodes['.sct-ends'].textContent,/high \+31/);});
+// ---- the score -------------------------------------------------------------------------------------------------------
+const js=fs.readFileSync(path.join(__dirname,'live187_panel.cjs'),'utf8'),stop="test('fold closed: word";A.ok(js.indexOf(stop)>0);
+const log=console.log;console.log=()=>{};
+const {E,page,memory,data,pos,heldOf}=new Function('require','__dirname',js.slice(0,js.indexOf(stop))+';return {E,page,memory,data,pos,heldOf}')(require,__dirname);console.log=log;
+const IDS=['evidence','forecast','conditions','sidenow','books','sidewatch','premium','desks','lab'];
+const call=(total,holding=true,k=5)=>({total,n:total==null?0:k,of:9,holding,rows:IDS.map((id,i)=>({id,label:id,weight:1,x:total!=null&&i<k?total/100:null})),...E.callState(total,total==null?0:k,holding)});
+const hero=(s,strike,rr)=>({...s.heroes.find(h=>h.rr===rr),strike}),chain=(t,atm)=>{const s=data(t);return {...s,atm,heroes:[24950,25000,25050,25100,25150].flatMap(k=>['CE','PE'].map(rr=>hero(s,k,rr)))};};
+const flat=()=>{const q=page(memory(),false);q.by={};q.w.ApexEvidence.callTotal=(s,a)=>call(q.by[a.strike+a.side]??0,!!s.pos,q.k??5);q.see=s=>{q.w.ApexInsights.update(s);const v=q.view();return [v.strike,v.side,v.shown];};return q;};
+test('K1-2 from the signal to the purchase the option of the signal has its own score, not a dash',()=>{
+  const q=flat();q.by={'25000CE':10,'25000PE':50,'25050PE':43,'25050CE':-40};A.deepEqual(q.see(chain(101,25000)),[25000,'PE','+50']);
+  const key='NIFTY|OPT|'+data(101).w0+'|25050|PE';A.deepEqual(q.see({...chain(101.5,25000),pos_pending:{key}}),[25050,'PE','+43']);
+  const v=q.view();A.deepEqual([v.other.strike,v.other.side,v.other.shown],[25050,'CE','−40']);A.deepEqual(q.see(chain(102.5,25000)),[25000,'PE','+50']);
+});
+test('K1-5 the strike shown waits ten seconds before it follows the Nifty to the next one, goes at once when it is two away, and starts new after a trade',()=>{
+  const q=flat();q.by={'25000PE':62,'25050PE':43,'25100PE':20,'25050CE':1,'25000CE':1,'25100CE':1};q.see(chain(101,25000));
+  A.deepEqual([[102,25050],[102.5,25000],[103,25050],[112.5,25050]].map(([t,k])=>q.see(chain(t,k))[0]),[25000,25000,25000,25000]);A.equal(q.see(chain(113.1,25050))[0],25050);
+  const r=flat();r.by=q.by;r.see(chain(101,25000));A.equal(r.see(chain(102,25100))[0],25100);
+});
+test('K1-4 a total that wobbles round the line of 20 writes no small text that comes and goes',()=>{const q=flat();for(const [t,x] of [[102,24],[103,18],[104,21],[105,17]]){q.by={'25000CE':x};q.w.ApexInsights.update(heldOf(t));A.equal(q.view().note,'',t);}A.equal(q.view().word,'HOLD');});
+test('K1-6 a pause says "data check", not the whole sentence of the engine',()=>{const src=fs.readFileSync(path.join(S,'insights.js'),'utf8');A.match(src,/\^data guard · \.\*\/,'data check'\)/);});
+test('K1-12, K3-2 after a silence the total stands, with its age, until as many answers are back; five seconds at most',()=>{
+  const q=flat();q.by={'25000CE':30};q.k=9;const see=t=>{q.w.ApexInsights.update(heldOf(t));const v=q.view();return [v.shown,v.answered,v.at];};
+  see(102);see(103);q.k=6;q.by={'25000CE':-44};A.deepEqual(see(108),['+30',9,103]);A.deepEqual(see(108.5),['+30',9,103]);q.k=9;q.by={'25000CE':28};A.deepEqual(see(109),['+28',9,109]);
+  q.k=6;q.by={'25000CE':12};A.deepEqual(see(110),['+12',6,110]);                                  // no silence before it: shown at once
+  q.k=9;see(111);q.k=6;A.deepEqual(see(116).slice(0,2),['+12',9]);A.deepEqual(see(121.2).slice(0,2),['+12',6]);                      // not back after five seconds: shown as it is
+});
+test('K3-14 "2 of 9 answered" stands once, in its own place',()=>{const q=flat();q.k=2;q.by={'25000CE':30};for(let t=102;t<=108;t++)q.w.ApexInsights.update(heldOf(t));const v=q.view();A.deepEqual([v.note,v.answered,v.word],['',2,'TOO FEW ANSWERS']);});
+test('K1-8 the levels belong to the Nifty future: another strike has them at once, with their true age',()=>{
+  const q=flat(),none={quality:0,value:null,pending:true,reason:'x'};let on=true;q.by={'25000PE':50,'25050PE':50};
+  q.w.ApexLevels=()=>({structure:on?{...none,facts:{ruler:{price:25010,above:{at:25050,away:40,tested:true,held:2,failed:1},below:{at:25000,away:10,tested:false,held:0,failed:0}}}}:none,anchor:{...none,forStrike:()=>none}});
+  q.see(chain(101,25000));A.ok(q.view().levels);on=false;const key='NIFTY|OPT|'+data(101).w0+'|25050|PE';q.see({...chain(103,25000),pos_pending:{key}});const v=q.view();A.equal(v.strike,25050);A.ok(v.levels,'waiting for the levels');A.ok(v.levels.ageMs>=2000&&v.levels.ageMs<2500,v.levels.ageMs+'');A.equal(v.levels.line,'Room down 10 · not tested yet');
+});
+console.log(bad?bad+' of '+n+' FAILED':'PASS '+n+' cases of the evening of 25 December');process.exit(bad?1:0);

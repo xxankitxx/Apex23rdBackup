@@ -1,0 +1,50 @@
+research/live23dec/L/ev23.py: old exit 1, 518 chars | new exit 1, 518 chars | 2 lines differ
+      -"[\"NIFTY|OPT|2026-12-29|25450|PE\",1798086613.5764892,\"spot_orb45\",1798086613.3343594]" {'fill': (19.833239865953903, 78.81185534480744, {'v': 3, 'b': 'cheaper', 'total': 7, 'n': 6, 'of': 9, 'x': {'evidence': 0.252, 'winchance
+      +"[\"NIFTY|OPT|2026-12-29|25450|PE\",1798086613.5764892,\"spot_orb45\",1798086613.3343594]" {'fill': (19.833239865953903, 78.81185534480744, {'v': 4, 'b': 'cheaper', 'total': 7, 'n': 6, 'of': 9, 'x': {'evidence': 0.252, 'winchance
+     last line: [err] IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+research/live24dec/agents/01_work/count_rule.py: old exit 0, 176 chars | new exit 0, 176 chars | SAME
+research/live24dec/agents/01_work/flat_call.py: old exit 0, 246 chars | new exit 0, 246 chars | SAME
+research/live24dec/agents/01_work/stages.py: old exit 0, 892 chars | new exit 0, 892 chars | 4 lines differ
+      -   fill 10:00:14 call {"v": 3, "b": "cheaper", "total": 7, "n": 6, "of": 9, "x": {"evidence": 0.252, "winchance": 0.32, "reach": -0.64, "forecast": -0.024, "conditions": null, "sidenow": 0.5, "books": 0.692, "sidewatch": -1, "pre
+      +   fill 10:00:14 call {"v": 4, "b": "cheaper", "total": 7, "n": 6, "of": 9, "x": {"evidence": 0.252, "winchance": 0.32, "reach": -0.64, "forecast": -0.024, "conditions": null, "sidenow": 0.5, "books": 0.692, "sidewatch": -1, "pre
+      -   fill 10:00:14 call {"v": 3, "b": "cheaper", "total": 7, "n": 6, "of": 9, "x": {"evidence": 0.252, "winchance": 0.32, "reach": -0.64, "forecast": -0.024, "conditions": null, "sidenow": 0.5, "books": 0.692, "sidewatch": -1, "pre
+      +   fill 10:00:14 call {"v": 4, "b": "cheaper", "total": 7, "n": 6, "of": 9, "x": {"evidence": 0.252, "winchance": 0.32, "reach": -0.64, "forecast": -0.024, "conditions": null, "sidenow": 0.5, "books": 0.692, "sidewatch": -1, "pre
+research/live24dec/agents/02_work/partB.py: old exit 1, 130 chars | new exit 1, 130 chars | SAME
+     last line: [err] FileNotFoundError: [Errno 2] No such file or directory: 'D:/ApexOptions/research/live24dec/agents/02_work/d_2026-12-24.pkl'
+research/live24dec/agents/02_work/stages.py: old exit 0, 1684 chars | new exit 0, 1774 chars | 8 lines differ
+      -== 2026-12-23 1 ['ageRejected', 'at', 'build', 'contract', 'controller', 'day', 'detail', 'detailFailures', 'dials', 'entry', 'evidenceSchema', 'gaps', 'gatewayBuild', 'halted', 'heldExit', 'inputRejected', 'levels', 'other', 'pe
+      +== 2026-12-23 1 ['ageRejected', 'at', 'build', 'call', 'contract', 'controller', 'day', 'detail', 'detailFailures', 'dials', 'entry', 'evidenceSchema', 'gaps', 'gatewayBuild', 'halted', 'heldExit', 'input', 'inputRejected', 'leve
+      -   fill 10:00:14 None net 19.833239865953903 Insufficient evidence {"v": 3, "b": "cheaper", "total": 7, "n": 6, "of": 9, "x": {"evidence": 0.252, "winchance": 0.32, "reach": -0.64, "forecast": -0.024, "conditions": null, "sidenow
+      -== 2026-12-24 1 ['ageRejected', 'at', 'build', 'contract', 'controller', 'day', 'detail', 'detailFailures', 'dials', 'entry', 'evidenceSchema', 'gaps', 'gatewayBuild', 'halted', 'heldExit', 'inputRejected', 'levels', 'other', 'pe
+      +   fill 10:00:14 None net 19.833239865953903 Insufficient evidence {"v": 4, "b": "cheaper", "total": 7, "n": 6, "of": 9, "x": {"evidence": 0.252, "winchance": 0.32, "reach": -0.64, "forecast": -0.024, "conditions": null, "sidenow
+      +== 2026-12-24 1 ['ageRejected', 'at', 'build', 'call', 'contract', 'controller', 'day', 'detail', 'detailFailures', 'dials', 'entry', 'evidenceSchema', 'gaps', 'gatewayBuild', 'halted', 'heldExit', 'input', 'inputRejected', 'leve
+research/live24dec/agents/04_work/episodes.py: old exit 1, 118 chars | new exit 1, 118 chars | SAME
+     last line: [err] IndexError: list index out of range
+research/live24dec/agents/04_work/evidence.py: old exit 0, 217 chars | new exit 0, 232 chars | 2 lines differ
+      -received-at p50 p99 max min 0.03900003433227539 0.27300000190734863 0.5 0.023999929428100586
+      +received-at p50 p99 max min 0.03900003433227539 0.28800010681152344 0.7100000381469727 0.023999929428100586
+research/live24dec/agents/04_work/factors.py: old exit 1, 213 chars | new exit 1, 213 chars | SAME
+     last line: [err] ZeroDivisionError: division by zero
+research/live24dec/agents/04_work/match.py: old exit 0, 532 chars | new exit 0, 532 chars | SAME
+research/live24dec/agents/05_work/evid.py: old exit 0, 1042 chars | new exit 0, 1042 chars | SAME
+research/live24dec/agents/19_work/ev.py: old exit 0, 0 chars | new exit 0, 0 chars | SAME
+research/live24dec/agents/19_work/ev2.py: old exit 0, 333 chars | new exit 0, 333 chars | 4 lines differ
+      -09:30 300 lag 0.06 null 0% q0=0.92 q1=0.32 q2=0.96 q3=0.84 q4=0.13 q5=0.80 skip 0 ageRej 0 gaps 0
+      -10:00 300 lag 0.05 null 0% q0=0.96 q1=0.56 q2=1.00 q3=0.98 q4=0.21 q5=1.00 skip 0 ageRej 0 gaps 0
+      +09:30 300 lag 0.05 null 0% q0=0.92 q1=0.32 q2=0.96 q3=0.84 q4=0.13 q5=0.80 skip 0 ageRej 0 gaps 0
+      +10:00 300 lag 0.08 null 0% q0=0.96 q1=0.56 q2=1.00 q3=0.98 q4=0.21 q5=1.00 skip 0 ageRej 0 gaps 0
+research/live24dec/agents/20_work/t6.py: old exit 0, 1435 chars | new exit 0, 1435 chars | SAME
+research/live24dec/agents/03_work/a.cjs: old exit 0, 1045 chars | new exit 0, 1091 chars | 2 lines differ
+      -{"at":600,"w0":600,"day":600,"build":600,"evidenceSchema":600,"gatewayBuild":600,"worker":600,"sequence":600,"received":600,"stream":600,"recovery":600,"gaps":600,"ageRejected":600,"reordered":600,"seqResets":600,"detailFailures"
+      +{"at":600,"w0":600,"day":600,"build":600,"evidenceSchema":600,"gatewayBuild":600,"worker":600,"sequence":600,"received":600,"stream":600,"recovery":600,"gaps":600,"ageRejected":600,"reordered":600,"seqResets":600,"detailFailures"
+research/live24dec/agents/03_work/b.cjs: old exit 0, 110 chars | new exit 0, 110 chars | 4 lines differ
+      -10 300 recv delay med 0.04 p99 0.16 max 0.32 min 0.03
+      -9.75 300 recv delay med 0.04 p99 0.31 max 0.50 min 0.02
+      +10 300 recv delay med 0.05 p99 0.31 max 0.71 min 0.03
+      +9.75 300 recv delay med 0.03 p99 0.18 max 0.19 min 0.02
+research/live24dec/agents/03_work/c.cjs: old exit 0, 207 chars | new exit 0, 207 chars | SAME
+research/live24dec/agents/03_work/d.cjs: old exit 0, 79 chars | new exit 0, 79 chars | SAME
+research/live24dec/agents/03_work/e.cjs: old exit 0, 123 chars | new exit 0, 123 chars | SAME
+research/live24dec/agents/03_work/race.cjs: old exit 0, 76 chars | new exit 0, 77 chars | 2 lines differ
+      -held seconds 286 blank share 1.9% flashes per minute 1.1 => seconds today 5
+      +held seconds 286 blank share 5.4% flashes per minute 3.2 => seconds today 16

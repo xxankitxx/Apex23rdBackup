@@ -1,0 +1,77 @@
+..........F.FFEE........F..............                                  [100%]
+=================================== ERRORS ====================================
+_____ ERROR at setup of test_the_sample_sends_what_all_nine_readings_need _____
+
+    @pytest.fixture(scope="module")
+    def sample():
+>       from apex import preview_server as P
+E       ImportError: cannot import name 'preview_server' from 'apex' (unknown location)
+
+tests\test_page_25dec.py:224: ImportError
+_______ ERROR at setup of test_the_sample_sells_as_the_books_rule_says ________
+
+    @pytest.fixture(scope="module")
+    def sample():
+>       from apex import preview_server as P
+E       ImportError: cannot import name 'preview_server' from 'apex' (unknown location)
+
+tests\test_page_25dec.py:224: ImportError
+================================== FAILURES ===================================
+______________ test_scripts_in_order_and_guarded_by_the_launcher ______________
+
+    def test_scripts_in_order_and_guarded_by_the_launcher():
+        html = _read("index.html")
+        js = re.findall(r'<script src="/static/([^"]+)"', html)
+        assert js[0] == "book-names.js" and js.index("panel-state.js") == 1
+        assert js.index("insight-model.js") < js.index("insights.js") < js.index("live-card.js")
+        assert js.index("score-trail.js") < js.index("live-card.js") < js.index("folds.js")
+        css = re.findall(r'href="/static/([^"]+\.css)"', html)
+        assert css[0] == "style.css" and css.index("panel-state.css") < css.index("twins.css") and "live-card.css" in css
+>       import run_apex
+E       ModuleNotFoundError: No module named 'run_apex'
+
+tests\test_page_25dec.py:199: ModuleNotFoundError
+_____________________ test_preview_can_show_a_real_score ______________________
+
+    def test_preview_can_show_a_real_score():
+>       from apex import preview_server as P
+E       ImportError: cannot import name 'preview_server' from 'apex' (unknown location)
+
+tests\test_page_25dec.py:214: ImportError
+___________________ test_the_sample_is_labelled_on_the_page ___________________
+
+    def test_the_sample_is_labelled_on_the_page():
+>       from apex import preview_server as P
+E       ImportError: cannot import name 'preview_server' from 'apex' (unknown location)
+
+tests\test_page_25dec.py:236: ImportError
+__________________________ test_lab_payload_contract __________________________
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-609/test_lab_payload_contract0')
+
+    @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+    def test_lab_payload_contract(tmp_path):
+        env = dict(os.environ, PYTHONIOENCODING="utf-8")
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "fixtures", "forecast_lab", "make_payloads.py"),
+                            str(tmp_path)], cwd=ROOT, env=env, capture_output=True, text=True, timeout=110)
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "D:\ApexOptions\research\ui30\break\mend_page\root\tests\fixtures\forecast_lab\make_payloads.py", line 22, in <module>
+E             from apex.forecast_lab import core  # noqa: E402
+E             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "D:\ApexOptions\research\ui30\break\mend_page\root\apex\forecast_lab\core.py", line 34, in <module>
+E             from .. import config, greeks
+E         ImportError: cannot import name 'config' from 'apex' (unknown location)
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\Ankit Madhogaria\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'D:\\Ap...le>\n    from .. import config, greeks\nImportError: cannot import name \'config\' from \'apex\' (unknown location)\n').returncode
+
+tests\test_ui_layout.py:107: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_page_25dec.py::test_scripts_in_order_and_guarded_by_the_launcher
+FAILED tests/test_page_25dec.py::test_preview_can_show_a_real_score - ImportE...
+FAILED tests/test_page_25dec.py::test_the_sample_is_labelled_on_the_page - Im...
+FAILED tests/test_ui_layout.py::test_lab_payload_contract - AssertionError: T...
+ERROR tests/test_page_25dec.py::test_the_sample_sends_what_all_nine_readings_need
+ERROR tests/test_page_25dec.py::test_the_sample_sells_as_the_books_rule_says
+4 failed, 33 passed, 2 errors in 16.77s

@@ -1,0 +1,8 @@
+{'4.2!64020': 'NIFTY|OPT|2026-12-29|25400|PE', '4.2!64036': 'NIFTY|OPT|2026-12-29|25450|PE', '4.2!63989': 'NIFTY|OPT|2026-12-29|25350|CE', '4.2!55329': 'NIFTY|OPT|2026-12-29|25500|PE'}
+NIFTY|OPT|2026-12-29|25500|PE 6543 depth gap med/p90/p99 [1.61, 1.81, 1.85]
+NIFTY|OPT|2026-12-29|25400|PE 6538 depth gap med/p90/p99 [1.61, 1.81, 1.86]
+NIFTY|OPT|2026-12-29|25450|PE 6531 depth gap med/p90/p99 [1.61, 1.81, 1.86]
+NIFTY|OPT|2026-12-29|25350|CE 6534 depth gap med/p90/p99 [1.61, 1.81, 1.86]
+Counter({('sweep', 'covers', '<=3s'): 2015, ('unknown', 'covers', '<=3s'): 1486, ('top', 'covers', '<=3s'): 1136, ('unknown', 'covers', '>3s'): 2, ('short', 'short', '<=3s'): 1})
+age of newest depth frame in unknown secs [0.47, 1.18, 1.66, 3.2]
+Counter({'latest quote bid == latest depth bid': 1479, 'latest quote bid != latest depth bid': 9})

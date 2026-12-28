@@ -1,0 +1,5 @@
+self-check, a planted combination: error 0.1732 against constant 0.2477 3s
+visits 2519 constant 0.24756 ruler 0.23728
+  trees, 23 readings                     0.23988 gain over the ruler -323e-5 [-626.  -19.] better on 8 of 22
+  trees, 23 readings and the ruler       0.24036 gain over the ruler -353e-5 [-630.  -79.] better on 7 of 22
+  straight model, ruler and 23 readings  0.23951 gain over the ruler -314e-5 [-613.  -38.] better on 9 of 22

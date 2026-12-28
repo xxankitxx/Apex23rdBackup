@@ -1,0 +1,67 @@
+[
+{
+"name": "names",
+"scenario": "held_win",
+"open": -10,
+"looks": [
+{
+"at": 3,
+"tag": "n",
+"sizes": [
+"1280x720@1",
+"1366x768@1",
+"1536x864@1",
+"1920x1080@1",
+"2560x1440@1",
+"1280x720@1.25",
+"1366x768@1.25",
+"1536x864@1.25",
+"1920x1080@1.25",
+"2560x1440@1.25",
+"1280x720@1.5",
+"1366x768@1.5",
+"1536x864@1.5",
+"1920x1080@1.5",
+"2560x1440@1.5"
+],
+"each": "(()=>{const r=__names();const N=[...Object.values(ApexBooks.table)].map(x=>x.name).sort((a,b)=>b.length-a.length);const mx=(s)=>{const e=document.querySelector(s);if(!e)return;const o=e.textContent;let best='',w=0;for(const n of N){e.textContent=n;const q=document.createRange();q.selectNodeContents(e);let k=0;for(const c of q.getClientRects())k+=c.width;if(k>w){w=k;best=n}}e.textContent=best;return best;};r.set=[mx('#liveCard .lc-name'),mx('#tt tbody tr.t td.bk')];const acc=[...document.querySelectorAll('#liveAccounts .summitAccount b')];const L=[...N];acc.forEach((b,i)=>{if(i)b.textContent=L[i-1]});return r;})()",
+"text": true,
+"full": true,
+"q": 60
+}
+]
+},
+{
+"name": "namesnf",
+"scenario": "held_win",
+"open": -10,
+"fonts": 0,
+"looks": [
+{
+"at": 3,
+"tag": "n",
+"sizes": [
+"1280x720@1",
+"1366x768@1",
+"1536x864@1",
+"1920x1080@1",
+"2560x1440@1",
+"1280x720@1.25",
+"1366x768@1.25",
+"1536x864@1.25",
+"1920x1080@1.25",
+"2560x1440@1.25",
+"1280x720@1.5",
+"1366x768@1.5",
+"1536x864@1.5",
+"1920x1080@1.5",
+"2560x1440@1.5"
+],
+"each": "(()=>{const r=__names();const N=[...Object.values(ApexBooks.table)].map(x=>x.name).sort((a,b)=>b.length-a.length);const mx=(s)=>{const e=document.querySelector(s);if(!e)return;const o=e.textContent;let best='',w=0;for(const n of N){e.textContent=n;const q=document.createRange();q.selectNodeContents(e);let k=0;for(const c of q.getClientRects())k+=c.width;if(k>w){w=k;best=n}}e.textContent=best;return best;};r.set=[mx('#liveCard .lc-name'),mx('#tt tbody tr.t td.bk')];const acc=[...document.querySelectorAll('#liveAccounts .summitAccount b')];const L=[...N];acc.forEach((b,i)=>{if(i)b.textContent=L[i-1]});return r;})()",
+"text": true,
+"full": true,
+"q": 60
+}
+]
+}
+]

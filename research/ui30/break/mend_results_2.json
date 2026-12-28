@@ -1,0 +1,200 @@
+{
+ "score": {
+  "results": [
+   {
+    "id": "K4-5",
+    "outcome": "mended",
+    "how": "Installed 25 Dec 23:20, one more line 26 Dec 00:29. Files: D:/ApexOptions/apex/static/insights.js, D:/ApexOptions/apex/static/session-panel.js, D:/ApexOptions/apex/static/dashboard-health.js. Replacements: D:/ApexOptions/research/ui30/break/mend_score2/m1_words.py, m1_tests.py, m1b_badge.py. Title line of the six rows now: \"25450 Put +9.46 pts · no score yet · 3 of 6 rows answered · 45 of 50 stocks priced · 10:14:13\"; with a score: \"... +85 · Well supported · 6 of 6 rows answered · 46 of 50 stocks counted\". \"Tab\", \"observed\", \"covered\", \"factors\" are gone from it. Head of Details: \"Points so far · no score yet\", \"Too little evidence · +8 on 11 of 100 points\", \"44% of the points answered\". The six small cards say \"14/15 answered\". First badge under them: \"31 more points needed for a score\". Status line under System and events: \"10:14:02 IST · data 0.4 s old · six rows: no score yet, 53 of the 75 points needed · other books compared\" (was \"Tab 0.3s · Coverage 56.00/75 · Peers complete\"). CE and PE are CALL and PUT in everything insights.js and session-panel.js print: one filter where the text is printed, the model's sentences, keys and records are untouched. A scan of the page with every fold open found no CE or PE left in my boxes, held and flat. Seen on the page before and after at 1366 and 1280, the final state also at 1920: nothing cut, nothing under 12 px, nothing off screen; the card keeps 376 px (450 at 1920). Not changed: the three badges and the paragraph inside Details, see problems."
+   },
+   {
+    "id": "K4-3",
+    "outcome": "mended",
+    "how": "Installed 25 Dec 23:33. File D:/ApexOptions/apex/static/insights.js, replacement D:/ApexOptions/research/ui30/break/mend_score2/m2_list.py. The fixed names are the page's headings: \"System and events\" (was \"Dashboard status\"), \"How the six-row score works\" (was \"Score method\"), \"Where the points came from\" (was \"Points by factor\"), \"The six rows (one of the nine readings)\", \"Details · the six rows\", \"Details · the points and every sentence\", \"How to read this\", the six inner folds by their full headings, \"Side watch\". A section now takes its own h2 heading and only one without a heading its aria-label. So \"Ten hero contracts\", \"Comparison books\", \"Today's paper trades\", \"OI money map\", \"Where the walls are\", \"Shadow books today\", \"Futures, last 5 minutes\", \"Heavyweights, last 15 seconds\", \"Indicator breaches and setups\" are right without a change to index.html. A label that app.js writes later is taken when the list opens: \"Trigger\" is now \"What the two live books wait for\". All 55 entries were walked on the page: each reaches its panel. The list box is 82 px wide by CSS; the header did not move at 1366, 1280 and 1920. The aria-label replacements for the page mender are in D:/ApexOptions/research/ui30/break/mend_score2/for_page.py."
+   },
+   {
+    "id": "K4-6",
+    "outcome": "mended",
+    "how": "Installed 25 Dec 23:38. File D:/ApexOptions/apex/static/dashboard-health.js, replacement D:/ApexOptions/research/ui30/break/mend_score2/m3_button.py. Cause: with the live card in the page `original` and `collapsed` are false by design, and the button's rule was built from those two. The rule now also shows the button while the six rows are put away (c.original). On the page: after \"Use original view\" the button \"Show scores\" stands at the right end of the status row under System and events, inside its box and not cut at 1366, 1280 and 1920. A click brings the six rows back and the button goes. The rule for the old page is unchanged; D:/ApexOptions/tests/dashboard_169.cjs line 317 passes untouched. The button was kept, not taken out: taking it out needs index.html."
+   },
+   {
+    "id": "K4-8",
+    "outcome": "mended",
+    "how": "Installed 25 Dec 23:58. File D:/ApexOptions/apex/static/insights.js, replacement D:/ApexOptions/research/ui30/break/mend_score2/m4_tables.py: twelve lines in explain(). Made to happen first in the harness: an opened row lost its tables when its reading went missing (372 characters to 0). Now the tables that the last reading had and the present one lacks stay at the end of the row under an amber line \"Snapshot of 10:13:56 IST · no usable reading since\". The heading still says \"Unavailable · 15 points held back\". A table the missing reading still brings is shown fresh and once. Only for the same option and the same trade; a guard case fails when that condition is taken out. A row that has a reading shows only its own. On the page, with the reading taken away for some seconds: the AVWAP row keeps 2,695 of 3,154 px (the tester saw it fall to 185); the queue row 797 of 938 (381 without the mend). Seen at 1366, 1280 and 1920, the line is 12.5 px and not cut. What remains: the sentences and badges of a reading do not stay, so a row still loses a few hundred pixels."
+   },
+   {
+    "id": "row 151, second half",
+    "outcome": "mended",
+    "how": "Installed 26 Dec 00:06. File D:/ApexOptions/apex/static/insights.js, replacement D:/ApexOptions/research/ui30/break/mend_score2/m5_basis.py. view().cost now carries basis: 'sweep' (the order book's offers for the whole quantity), 'touch' (the best offer), 'ltp' (the last traded price, no quote) or null when the trade does not say. est is unchanged. Nothing changes on the screen yet: the tooltip is live-card.js. Its exact replacement is in D:/ApexOptions/research/ui30/break/mend_score2/for_card.py; tried on a copy, the card's tests pass with it."
+   },
+   {
+    "id": "insights.css line 10 and lines 216-217",
+    "outcome": "mended",
+    "how": "Installed 26 Dec 00:17. File D:/ApexOptions/apex/static/insights.css, replacement D:/ApexOptions/research/ui30/break/mend_score2/m6_css.py. The three rules stood at lines 10, 196 and 197 after the first mender's cut. Line 10 `.bar .jumps:has(#liveJump:not([hidden])) { flex-wrap:wrap; }` loses to style.css 2419, which says nowrap for the same element and weighs one tag name more. Lines 196-197 `.jumps a[hidden]` and `.jumps a[aria-current=\"location\"]` are word for word style.css 2418 and 2425; style.css is loaded before insights.css on index.html, the only page that loads it. Searched all of D:/ApexOptions/apex/static for \"jumps\", \"aria-current\" and \"insights.css\". In the browser at seven widths, 1920 to 390, with the three rules taken out of the loaded sheet every element of the link list computes the same values and stands in the same place, with one link hidden and one marked as the current place. Nothing changes on the screen. The file has 206 lines."
+   }
+  ],
+  "tests": [
+   "All on the real tree, D:/ApexOptions/tests. 39 files at 26 Dec 00:19 after the six installs, all pass. The 13 that load insights.js again at 00:29 after the last line, all pass.",
+   "mend_score2_25dec.cjs: 16 cases pass (new file; 15 failed before their mend, 1 is the guard case of K4-8)",
+   "mend_score_25dec.cjs: 16 cases pass",
+   "dashboard_169.cjs: 16 checks pass (four expectations follow K4-5)",
+   "acceptance171.cjs: 12 of 12 pass (one expectation follows K4-5)",
+   "health_card_25dec.cjs: 14 of 14 pass",
+   "screen171.cjs: PASS (prints no count)",
+   "live187_panel.cjs: 25 cases pass",
+   "live_view_25dec.cjs: 21 of 21 pass",
+   "live_card_25dec.cjs: 50 cases pass",
+   "mend_25dec.cjs: 39 cases pass (the card mender added cases during the night)",
+   "even_price_195.cjs: 11 of 11 pass",
+   "doc194_call_order_25dec.cjs: 6 cases pass",
+   "doc194_missing_cases_25dec.cjs: 10 of 10 pass",
+   "page188_cost.cjs: 18 cases pass",
+   "ideas182_model.cjs: 8 cases pass",
+   "ideas184_model.cjs: 18 cases pass",
+   "ideas186_model.cjs: exit 0 (my log line holds no count)",
+   "ideas184_stocks.cjs: 15 cases pass",
+   "ideas184_pipeline.cjs: 8 cases pass",
+   "levels_oi_25dec.cjs: ok (prints no count)",
+   "call_ages_25dec.cjs: 7 of 7 pass",
+   "exact_contract_25dec.cjs: 13 of 13 pass",
+   "peer171.cjs: 128 checks, 0 failures",
+   "panels_25dec.cjs: 12 pass",
+   "early_reply_25dec.cjs: 8 of 8 pass",
+   "mend_page_25dec.cjs: 10 cases pass",
+   "mend_page2_25dec.cjs: 39 cases pass",
+   "stocks_queue_25dec.cjs: PASS (prints no count)",
+   "thin_call_25dec.cjs: ok (prints no count)",
+   "trade_view_25dec.cjs: 12 cases pass",
+   "sale_line_25dec.cjs: 7 of 7 pass",
+   "evidence194_25dec.cjs: 10 passed, 0 failed",
+   "observer187.cjs: 10 passed, 0 failed",
+   "observer_24dec.cjs: 9 passed, 0 failed",
+   "challenge171.cjs: 20 passed, 0 failed",
+   "ipc171.cjs: 18 passed, 0 failed",
+   "avwap_lights_25dec.cjs: ok (prints no count)",
+   "sold_receipt_25dec.cjs: 12 pass",
+   "lab_day_25dec.cjs: 2 cases pass",
+   "No pytest file was run. D:/ApexOptions/tests/test_page_scripts.py starts every .cjs, so the new file is picked up there."
+  ],
+  "problems": [
+   "For the page mender, not installed: D:/ApexOptions/research/ui30/break/mend_score2/for_page.py. One line in app.js: the strip of the books says \"Source · Opening range 25450 PUT\", not PE. Thirteen aria-labels in index.html say what the page says (index.html is built by D:/ApexOptions/research/ui30/build/B6_work/mk.py, so the pairs go into the builder). Tried on a copy: node --check passes and the nine test files of the strip and the list pass.",
+   "Waits for the coordinator: the strip's words \"Conductor books · 1/1 verified\" (app.js 2506, 2509, 2548-2549). The tester asked for \"The two live books\". They are pinned by tests/dashboard_169.cjs 207-208, tests/mend_page2_25dec.cjs 30-43 and tests/doc194_missing_cases_25dec.cjs 45, and my Panels list names the strip \"Conductor books\" by them. No replacement was written; a plain form is proposed in for_page.py.",
+   "For the card mender, not installed: D:/ApexOptions/research/ui30/break/mend_score2/for_card.py. One line in live-card.js and two lines in tests/mend_25dec.cjs: the pointer on PAID says order book, best offer or last traded price. Until then view().cost.basis is not shown anywhere.",
+   "Expectations I changed, by the decision on K4-5: D:/ApexOptions/tests/dashboard_169.cjs, `/Peers complete/` four times (two now ask for `/other books compared/`, the two negative ones also ask for `/other books not compared/`); D:/ApexOptions/tests/acceptance171.cjs line 114, `/stale mark/i` is now `/six rows: no score, the held price is old/`. No other expectation was weakened.",
+   "K4-5, left and needing a decision: inside Details the three badges (\"Leaning for · +14.46 on 44 covered · ungraded\", \"44 of 100 covered\"), the paragraph (\"The readings cover 44 of 100 points. The observed balance ...\") and \"Conflict 0%\" still stand. So do the Entry review lines (\"pts on 56 covered\", \"Session observer\", \"Tab\") and the caption of \"Where the points came from\". They are the model's own sentences (D:/ApexOptions/apex/static/insight-model.js dials and describe), pinned by tests/ideas182_model.cjs and read by the observer too. The item did not name them.",
+   "Also left: \"Observer timeout / waiting / stale\" at the end of the status line (pinned by dashboard_169.cjs) and \"45/50 fresh\" on the Nifty 50 card.",
+   "Boxes of other groups that still printed CE or PE at 25 Dec 23:12 with every fold open: agreebody, swatchbody, fcgrid, qpo, qflow, qgreeks, swlegs, shbody, t-ce, t-pe, explflow. Listed in for_page.py. Not scanned again after the page mender's later batches.",
+   "Files I changed that I did not create: the three scripts and insights.css named in the results; tests/dashboard_169.cjs and tests/acceptance171.cjs; D:/ApexOptions/research/ui30/break/MENDED.md (my section \"Installed by the second mender of score\" with seven rows; the section of the second card mender now follows it). Created: D:/ApexOptions/tests/mend_score2_25dec.cjs, D:/ApexOptions/research/ui30/break/mend_score2.md (57 lines) and the folder D:/ApexOptions/research/ui30/break/mend_score2/.",
+   "A slip, undone: at 23:21 my test runner wrote r1.txt and about 30 log files into D:/ApexOptions for two minutes. They were moved into my folder; the runner now writes to mend_score2/logs.",
+   "Not checked: the six-row score present (\"Well supported\") was seen only in made-up cases, the test day gave no score on the page. The opened list of the header could not be photographed (a headless browser does not draw it); its names were read from the page. K4-8 on the page was made by taking a reading away, not by a busy laptop. A header link that is hovered and is the current place was argued from the order of the rules, not looked at.",
+   "A comparison of the header across two separate page loads, with and without the three CSS rules, showed different figures at every width. It is not a valid comparison: the header's own numbers differ between loads. The proof for the CSS is the removal inside one loaded page.",
+   "graphify update was not run, as the task said. D:/ApexOptions/research/ui30/build/view_example.json describes cost without basis: not my file.",
+   "Stopped: my test server on port 8872 (process 20364, started by me). No Chrome of mine is left. The trial copies tree and tree0 and the server's work folder were deleted; the scripts, pictures and logs stay. Nothing was committed."
+  ]
+ },
+ "card": {
+  "results": [
+   {
+    "id": "K5-2",
+    "outcome": "mended",
+    "how": "Cause: the card drew whatever the score view held, so an old total stood before the open (\"+16 OLD 09:09:17\") and a part total after it. Now, before the open (known by the trade view's own words \"the market is not open yet\") the card says \"Market not open yet\", \"No option yet\", a dash with WAITING, nine tiles with a dash, \"Not buying now\". After the open, until the first total with enough answers, option, total and tiles wait together (\"waiting for the first answers\", then \"2 of 6 answered\"); levels and market cards stay. No clock time in the code; \"Buys from 09:25\" is printed only when the trade view carries buysFrom (see problems). Two new cases failed before, pass now. Seen on the installed page at 09:10, 09:15:14, 09:15:59, 09:17:39 at 1280, 1366, 1920. Installed 23:40. File: D:/ApexOptions/apex/static/live-card.js."
+   },
+   {
+    "id": "K2-13",
+    "outcome": "mended",
+    "how": "Cause: bids are 3 to 5 s old on a healthy page, so a tag from 3 s comes and goes. The age beside \"If sold now\" is now said from 6 s (LIM.bids 6): \"· 6 s old\", \"· 14 s old\". Case K3-4 follows (see problems). Held looks show no tag. Installed 00:02. File: live-card.js."
+   },
+   {
+    "id": "K5-3",
+    "outcome": "mended",
+    "how": "The pill says what happens and at which price: \"⚠ NEAR STOP · SELLS AT 138.65\", \"◆ PROFIT LOCKED · SELLS AT 167.76\", \"◎ NEAR TARGET · SELLS AT NIFTY 25,312.6\". New case failed before, passes now. Fits on one line at 1280, 1366, 1920, 1024 and 911. Installed 00:05. File: live-card.js."
+   },
+   {
+    "id": "K5-12",
+    "outcome": "mended",
+    "how": "Cause: two texts on the line of the score, each with its own arrow; at 1280 and 1366 the long one also pushed the last minute off the line. Now one arrow, the last minute, big and coloured (\"▼ 6 in the last minute\"); beside it a plain signed number without arrow or colour (\"−4 since the first score\", \"+9 since bought\"). Both visible at 1280, 1366, 1920. New case failed before, passes now; four old strings follow (see problems). Installed 00:08. Files: D:/ApexOptions/apex/static/score-trail.js, score-trail.css."
+   },
+   {
+    "id": "K5-9",
+    "outcome": "mended",
+    "how": "The two boxes carry the complete names, as the heading: \"Pullback after a strong Nifty move\", \"Break of the first 45 minutes' range\". When name and words do not fit one line the words go to a second line inside the same box; nothing is cut. Card height unchanged at 1280, 1366, 1920 (376, 376, 450). Seen flat, at a signal and after a sale. Installed 00:09. Files: live-card.js, live-card.css."
+   },
+   {
+    "id": "K5-18",
+    "outcome": "mended",
+    "how": "\"best candidate\" is now \"best score now\"; \"NEXT CANDIDATE, NOT BOUGHT\" is now \"BEST SCORE NOW, NOT BOUGHT\". After the close the small card offers no option: it shows LAST TRADE. New case failed before, passes now. Seen flat, sold and closed. Installed 00:14. File: live-card.js."
+   },
+   {
+    "id": "K5-6",
+    "outcome": "mended",
+    "how": "A tile of 1 to 3 points stands on a pale ground with a thin coloured edge (class low, a colour, no opacity); sign, arrow and the number's colour stay; 4 and more and nought as before. New case failed before, passes now; the pytest that forbids opacity passes. Seen on \"Market evidence ▲ +3\" and \"Option forecast ▼ −1\". Installed 00:17. Files: live-card.js, live-card.css."
+   },
+   {
+    "id": "K5-10",
+    "outcome": "mended",
+    "how": "The label over the money while held is \"RESULT NOW\", ahead or behind (was \"PROFIT NOW\" over −₹8,880). After the sale it stays \"RESULT AFTER CHARGES\". New case failed before, passes now. Installed 00:21. File: live-card.js."
+   },
+   {
+    "id": "K2-15",
+    "outcome": "mended",
+    "how": "A box of a book without words from the engine says \"not buying now\" when the trade view says buying is closed, in both windows the tester named: after the last purchase time (seen 15:31) and before the open and in the first seconds (seen 09:10, 09:15:14). A book that has traded says \"done for today\". My first version kept the dash before the open; corrected at 00:31. Installed 00:26 and 00:31. File: live-card.js."
+   },
+   {
+    "id": "K2-16",
+    "outcome": "mended",
+    "how": "In a pause of the score the words about buyers and sellers in the small MARKET card say their age from 10 s (\"No clear buyer or seller · 16 s old\"); one age per box. New case failed before, passes now. Not seen on the page: it needs a pause while the stocks are waited for. Installed 00:26. File: live-card.js."
+   },
+   {
+    "id": "stop figure (new)",
+    "outcome": "mended",
+    "how": "Beside the STOP and the PROFIT LOCK label of the bar stands what a sale at that price would leave after all charges, to ten rupees: \"STOP 138.65 · −₹13,360\", \"PROFIT LOCK 167.76 · +₹13,580\". Counted as the result now moved to that price, less the charge of selling the line \"If sold now\" uses, taken in proportion to the price. Kept per purchase and stop price, so it stands still while the price moves; two sessions started at different times show the same figure. No figure for a Nifty level, an estimated stop, unknown charges or another option's charges. The trade view lacks no field. Labels do not overlap at 1280, 1366, 1920, 1024, 911 with NOW close to the stop. New case failed before, passes now. Installed 00:38. File: live-card.js."
+   },
+   {
+    "id": "tiles without an answer",
+    "outcome": "mended",
+    "how": "A tile without an answer shows only the dash, not the word \"waiting\". That answers are awaited stands once, under the word of the total (\"4 of 6 answered\" or WAITING). After the close with no total kept the nine tiles show the dash and the total says NOT KEPT (was \"no answer\" nine times). \"after the buy\", \"not now\", \"not working\" and a silent reading's \"no answer\" after a sale stay. Installed 00:42. File: live-card.js."
+   },
+   {
+    "id": "K5-13",
+    "outcome": "mended",
+    "how": "Made to happen first: at 911x512 the card was one column, 784 px high, rupees off the first screen. Now in a window of 700 to 1100 px the total and the rupees stand side by side and the line of the total below: card 600 px; at 1024x768 the whole card with the stop bar is on the first screen. Nothing changes at 1280 and wider. Pinned by a new case that fails without the rule. Installed 00:44, case 00:47. File: live-card.css."
+   },
+   {
+    "id": "K5-1",
+    "outcome": "left",
+    "how": "Not mine: the words on the total wait for the owner. Untouched."
+   },
+   {
+    "id": "K5-5",
+    "outcome": "left",
+    "how": "Not mine: the two new sentences at the foot wait for the owner. Untouched."
+   }
+  ],
+  "tests": [
+   "tests/live_card_25dec.cjs: PASS 50 (real tree, after the last install at 00:47)",
+   "tests/mend_25dec.cjs: PASS 42 (29 at the start; 13 new cases, each seen failing before its mend)",
+   "tests/mend_page_25dec.cjs: PASS 10",
+   "tests/even_price_195.cjs: 11 of 11",
+   "tests/giveback_195.cjs: PASS 14",
+   "tests/health_card_25dec.cjs: 14 of 14 passed",
+   "tests/dashboard_169.cjs: 16 passed",
+   "tests/doc194_missing_cases_25dec.cjs: 10 of 10",
+   "tests/test_live_card_25dec.py (pytest, APEX_PORT 8871): 2 passed",
+   "Page looks on the stepped-clock simulator (own server 8871, own Chrome 9871, both stopped): 29 looks in jobs all1, fin, pre12 and real1 at 1280x720, 1366x768, 1920x1080, 1024x768 and 911x512. In the card: cut 0, under 12 px 0, overlap 0 in every look. The last job (real1, 00:46 to 00:50) ran on the installed page itself."
+  ],
+  "problems": [
+   "For another file, written and not applied: D:/ApexOptions/research/ui30/break/mend_card2/for_page.py holds one line for apex/static/app.js (v.buysFrom, after the v.buysOpen line). With it the card says \"Buys from 09:25\" before buying starts; without it \"Not buying now\". The card and its case are ready for the field.",
+   "Expectations I changed because the item was decided (no other was weakened): tests/mend_25dec.cjs K3-4 (\"· 3 s old\" at 3.1 s -> no tag under 6 s, then \"· 6 s old\", \"· 14 s old\"); K1-3 three strings (\"● No change since…\", \"▲ 5 up since bought…\", \"▲ 10 up since the first score…\" -> \"No change since the first full score (was +31)\", \"+5 since bought (was +31)\", \"+10 since the first score (was +10 on 7 answers)\"); K2-1 (a bare tile's word \"waiting\" -> empty). tests/live_card_25dec.cjs: \"three readings joining…\" (\"▲ 6 up since the first full score (was +44)\" -> \"+6 since…\"); \"flat:\" (PULLBACK, OPENING RANGE -> the complete names); \"sold:\" (NEXT CANDIDATE, NOT BOUGHT -> BEST SCORE NOW, NOT BOUGHT); \"eight answered…\" (tile word \"waiting\" -> empty).",
+   "Status line in the fold \"System and events\" (apex/static/dashboard-health.js 249-300, not my file, not changed): while the card waits on purpose (before the open and until the first full total) it says \"waiting for score display\" with its warning mark.",
+   "Stop figure differs from the task's example: for the 24 Dec trade the example reads −₹11,570, the card says −₹11,530, because the charge of selling is counted at the stop's price (about ₹226) and not at the price now (about ₹255). The figure stays within about ₹10 of the page's own charge model (tape: label −₹13,360, model −₹13,352). The real sale on the tape left −₹13,464: it filled 0.10 under the stop price.",
+   "Left, not in the decision: the card still says \"waiting for a candidate\" when no option has a score yet.",
+   "The total the count started from (\"was +31\", \"on 7 answers\") now stands only under the pointer, not on the line.",
+   "In a window under 1100 px a box of a book with long words takes two lines and the card is then 14 px taller (614 for 600 at 911 px). At 1280, 1366 and 1920 the heights are as before.",
+   "K5-13: at zoom 150 % (911x512) the stop bar is still below the first screen; the rupees are on it.",
+   "K2-16 was proven by its case only, not seen on the page.",
+   "app.js, insights.js, dashboard-health.js and index.html were changed by others during the night. My earlier looks ran on copies with their older versions; the last look ran on the installed page as it stood at 00:46 and every state was right.",
+   "\"whole page: overlap 1\" is reported outside the card in every look, before and after my changes; not in my files, not examined.",
+   "graphify does not hold the page's JavaScript symbols (def and outline returned nothing); I read the lines by search instead.",
+   "Notes: D:/ApexOptions/research/ui30/break/mend_card2.md (49 lines); 13 lines under \"## Installed by the second mender of card\" in D:/ApexOptions/research/ui30/break/MENDED.md. No process of mine is left; ports 8871 and 9871 are free. No git command other than status was run."
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+04:26:31 http://127.0.0.1:8843/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+04:26:51 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:27:29 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+04:29:15 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:29:22 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:30:40 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 240 s of history first, 40 s to wait
+04:31:34 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+04:31:57 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:33:09 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+04:35:04 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 240 s of history first, 40 s to wait
+04:35:56 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+04:44:23 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:46:32 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+04:48:02 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 240 s of history first, 40 s to wait
+04:49:14 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+04:52:32 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+05:03:08 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 240 s of history first, 40 s to wait
+05:05:18 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+05:08:48 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 240 s of history first, 40 s to wait
+05:10:37 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+05:13:02 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+05:24:26 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+05:28:40 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+05:34:27 scenario pending: signal, order pending for 12 s (made longer: it was 0.2 s), then the purchase · orb from 09:59:50 at 1x · 360 s of history first, 60 s to wait
+05:36:11 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · 205 s of history first, 34 s to wait
+05:37:43 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+05:39:37 scenario stall: held, the gateway sends nothing for 12 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+05:41:36 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+05:45:31 scenario pending: signal, order pending for 12 s (made longer: it was 0.2 s), then the purchase · orb from 09:59:50 at 1x · 360 s of history first, 60 s to wait
+05:47:15 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+05:49:07 scenario full_orb: whole Opening range trade, signal to sale (+) · orb from 09:59:40 at 1x · 360 s of history first, 60 s to wait
+05:57:17 scenario stall: held, the gateway sends nothing for 12 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+05:59:09 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+06:00:42 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+06:04:19 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+06:07:33 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait

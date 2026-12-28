@@ -1,0 +1,33 @@
+average minute change by half-year: {'2022 Jul-Dec': 3.4, '2023 Jan-Jun': 3.8, '2023 Jul-Dec': 3.3, '2024 Jan-Jun': 5.6, '2024 Jul-Dec': 5.6, '2025 Jan-Jun': 5.9, '2025 Jul-Dec': 4.3, '2026 Jan-Jun': 6.4, '2026 Jul-Dec': 4.3}
+
+ usual movement built in, 7.2
+all            5 min moments  64789 sessions  967   3.1   9.7  17.3  26.1  36.2  47.5  59.7  72.0  84.7  94.2  widest -8.9 mean 4.9
+all           10 min moments  64789 sessions  967   3.3  10.1  17.7  26.6  36.7  47.8  60.0  72.5  85.0  94.7  widest -8.4 mean 4.5
+all           20 min moments  64789 sessions  967   3.4  10.3  18.1  27.0  37.2  48.4  60.5  73.0  85.6  95.1  widest -8.0 mean 4.3
+2022 Jul-Dec  10 min moments   2278 sessions   34   1.5   5.4  11.0  18.9  28.1  39.3  52.5  66.9  82.0  92.9  widest -16.9 mean 10.1
+2023 Jan-Jun  10 min moments   8174 sessions  122   1.4   5.7  11.7  19.9  30.1  41.6  55.0  68.9  82.1  92.9  widest -15.1 mean 9.1
+2023 Jul-Dec  10 min moments   8241 sessions  123   1.2   5.6  11.5  18.7  28.6  39.8  53.3  68.1  83.0  94.3  widest -16.4 mean 9.6
+2024 Jan-Jun  10 min moments   8107 sessions  121   4.3  12.3  20.6  30.2  40.3  51.3  62.9  74.6  86.6  95.1  widest -4.8 mean 2.5
+2024 Jul-Dec  10 min moments   8375 sessions  125   4.6  12.1  20.4  29.3  39.7  50.9  62.9  75.2  86.8  95.4  widest -5.7 mean 2.8
+2025 Jan-Jun  10 min moments   8174 sessions  122   5.0  13.4  22.0  31.4  41.4  52.2  63.3  74.5  86.2  94.8  widest -3.6 mean 1.8
+2025 Jul-Dec  10 min moments   8375 sessions  125   2.4   9.1  16.9  26.0  36.1  47.2  59.7  72.5  84.4  94.7  widest -9.0 mean 5.1
+2026 Jan-Jun  10 min moments   7973 sessions  119   5.1  15.0  24.7  34.8  45.0  55.3  65.8  76.4  86.8  95.1  widest +1.8 mean 0.5
+2026 Jul-Dec  10 min moments   5092 sessions   76   2.2   8.2  15.4  24.5  34.6  46.4  58.9  71.5  85.1  96.1  widest -10.5 mean 5.9
+
+ usual movement = the 20 sessions before
+all            5 min moments  64454 sessions  962   6.4  16.9  27.1  37.3  47.6  58.0  68.2  78.0  87.9  95.1  widest +3.2 mean 2.2
+all           10 min moments  64454 sessions  962   6.7  17.5  27.7  37.8  48.0  58.3  68.6  78.4  88.3  95.6  widest +3.6 mean 2.7
+all           20 min moments  64454 sessions  962   6.9  17.8  28.1  38.3  48.5  58.8  69.0  78.9  88.6  96.0  widest +4.0 mean 3.1
+2022 Jul-Dec  10 min moments   1943 sessions   29   8.2  20.2  30.6  41.4  50.9  61.2  70.6  79.5  88.1  95.0  widest +6.4 mean 4.6
+2023 Jan-Jun  10 min moments   8174 sessions  122   5.5  15.8  26.7  37.3  47.6  57.9  68.5  77.8  87.0  94.6  widest +3.5 mean 1.9
+2023 Jul-Dec  10 min moments   8241 sessions  123   7.7  19.0  30.0  39.9  50.6  60.6  70.8  79.9  89.5  96.0  widest +5.8 mean 4.4
+2024 Jan-Jun  10 min moments   8107 sessions  121   7.1  17.5  27.4  37.6  47.5  57.7  68.1  78.3  88.5  95.6  widest +3.5 mean 2.5
+2024 Jul-Dec  10 min moments   8375 sessions  125   6.6  16.3  25.9  35.8  46.2  56.9  67.9  78.4  88.8  95.8  widest +3.8 mean 1.9
+2025 Jan-Jun  10 min moments   8174 sessions  122   6.7  16.5  25.9  35.7  45.7  56.0  66.4  76.7  87.3  95.1  widest +2.3 mean 1.2
+2025 Jul-Dec  10 min moments   8375 sessions  125   7.0  18.2  28.4  38.4  48.6  58.9  69.0  78.4  88.2  95.8  widest +4.0 mean 3.1
+2026 Jan-Jun  10 min moments   7973 sessions  119   6.5  17.8  28.3  38.5  48.4  58.4  68.2  78.2  87.7  95.3  widest +3.5 mean 2.7
+2026 Jul-Dec  10 min moments   5092 sessions   76   6.5  18.2  28.8  39.3  49.7  59.7  69.4  79.3  89.6  97.1  widest +4.7 mean 3.7
+
+real	0m57.142s
+user	0m0.124s
+sys	0m0.452s

@@ -1,0 +1,129 @@
+{
+  "python": {
+    "none": 3,
+    "ok": 161,
+    "passed": 1731,
+    "xpassed": 2,
+    "skipped": 8,
+    "xfailed": 2
+  },
+  "grades": {
+    "2026-12-23.jsonl": {
+      "lines": 23462,
+      "Insufficient evidence": 30159,
+      "Mixed": 13200
+    },
+    "2026-12-24.jsonl": {
+      "lines": 22457,
+      "Insufficient evidence": 15193,
+      "Mixed": 17706
+    }
+  },
+  "before": {
+    "measurements": 83,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 86,
+    "small": 0,
+    "messages": [
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404"
+    ]
+  },
+  "initial": {
+    "measurements": 4,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 4,
+    "small": 0,
+    "messages": []
+  },
+  "after": {
+    "measurements": 88,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 0,
+    "small": 0,
+    "messages": [
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404"
+    ]
+  },
+  "extra": {
+    "measurements": 29,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 49,
+    "small": 0,
+    "messages": [
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404"
+    ]
+  },
+  "stability": {
+    "measurements": 20,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 0,
+    "small": 0,
+    "messages": [
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404",
+      "warning: Forecast Lab: the forecaster's file was not read: HTTP 404"
+    ]
+  },
+  "cost": {
+    "measurements": 1,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 0,
+    "small": 0,
+    "messages": []
+  },
+  "reverse": {
+    "measurements": 0,
+    "overflow": 0,
+    "cuts": 0,
+    "overlaps": 0,
+    "small": 0,
+    "messages": []
+  },
+  "visibility": {
+    "cases": 20,
+    "lost": [],
+    "changed": []
+  },
+  "layoutMs": {
+    "opt": [
+      1355.6,
+      2071.4,
+      1792.6,
+      1729.1
+    ],
+    "noopt": [
+      4885.5,
+      2641.3,
+      4158.4,
+      4833.6
+    ]
+  },
+  "reverseMs": {
+    "opt": [
+      2343.4,
+      1861.7,
+      1052.9,
+      1527.9
+    ],
+    "noopt": [
+      2271.8,
+      2579.3,
+      4672.3,
+      2538.2
+    ]
+  },
+  "node": {
+    "ok": 64
+  }
+}

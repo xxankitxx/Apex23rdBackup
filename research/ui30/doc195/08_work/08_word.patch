@@ -1,0 +1,31 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -448,3 +448,3 @@
+         items.push(z ? name+' '+price(z.z.p)+' · '+origin(z.z)+' · '+z.count+' reactions · '+z.failed+' broken · '+z.stalled+' stalled · '+
+-          price(z.distance)+' points away'+units(z.distance)+' · strength '+z.strength+'/100 · evidence depth '+Math.round(100*z.depth)+
++          price(z.distance)+' points away'+units(z.distance)+' · score weight '+z.strength+'/100 · evidence depth '+Math.round(100*z.depth)+
+           '% (amount of testing, not a chance of holding)'+(z.last!==null?' · last held '+stamp(z.last):'')+'.' :
+@@ -510,3 +510,3 @@
+           (lost.length?' Not available now · '+lost.join(', ')+'.':''),
+-        head:['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Strength',
++        head:['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Score weight',
+           'Depth % · testing, not odds','Status'],
+@@ -568,3 +568,3 @@
+       note:'Held / failed / stalled counts. An untested premium level is never listed.',
+-      head:['Contract','Last','Support','Held / failed','Strength','Resistance','Held / failed','Strength'],rows:premiums});
++      head:['Contract','Last','Support','Held / failed','Score weight','Resistance','Held / failed','Score weight'],rows:premiums});
+     const fresh=available+'/8 fresh';
+--- a/apex/static/session-panel.js
++++ b/apex/static/session-panel.js
+@@ -344,3 +344,3 @@
+       note(clock(edge-1800)+' – '+clock(edge)+' IST')+
+-      table('Levels · strength · confirmed reactions',['Instrument','Last','Support','Resistance'],
++      table('Levels · score weight · confirmed reactions',['Instrument','Last','Support','Resistance'],
+       [...Object.entries(f.current.rows[4].reactions||{}).map(([k,v])=>({k,...v})),...d.market.markets.filter(r=>r.k!=='NIFTY|FUT')]
+--- a/tests/ideas182_levels.cjs
++++ b/tests/ideas182_levels.cjs
+@@ -25,3 +25,3 @@ const badge=(r,re)=>r.facts.badges.find(b=>re.test(b.text));
+ // column and the last resolved test has its own.
+-const HEAD=['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Strength',
++const HEAD=['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Score weight',
+   'Depth % · testing, not odds','Status'];

@@ -1,0 +1,13 @@
+s=open('compare3.mjs',encoding='utf-8').read()
+# money from the page's own last tick is right too: the tick is newer than the publication
+s=s.replace("'profit rupees':['c.rs',h=>[rupees(h.f.netRs)]]","'profit rupees':['c.rs',(h,q)=>[rupees(h.f.netRs),...tk(h,q,x=>rupees(x))]]")
+s=s.replace("'profit per cent':['c.ma',h=>[sg(+h.f.netPct.toFixed(1))+' %']]","'profit per cent':['c.ma',(h,q)=>[sg(+h.f.netPct.toFixed(1))+' %',...tk(h,q,x=>sg(+(100*x/(h.s.pos.fill_entry*h.s.pos.qty)).toFixed(1))+' %')]]")
+s=s.replace("'price now':['c.now',h=>['NOW '+f2(h.f.now)]]","'price now':['c.now',(h,q)=>['NOW '+f2(h.f.now),...(num(q.x.tick)?['NOW '+f2(q.x.tick)]:[])]]")
+s=s.replace("return [rupees(1e5+d.rs+(h.f.netRs??0),false)];}],'header profit'","return [rupees(1e5+d.rs+(h.f.netRs??0),false),...tk(h,q,x=>rupees(1e5+d.rs+x,false))];}],'header profit'")
+s=s.replace("'header profit':['h.daypnl',h=>[rupees(day(h.s.published_s).rs+(h.f.netRs??0))+' with this trade']]","'header profit':['h.daypnl',(h,q)=>[rupees(day(h.s.published_s).rs+(h.f.netRs??0))+' with this trade',...tk(h,q,x=>rupees(day(h.s.published_s).rs+x)+' with this trade')]]")
+s=s.replace("const last=(d)=>d.t.at(-1);","const last=(d)=>d.t.at(-1);")
+s=s.replace("const HELD={","const tk=(h,q,f)=>num(q.x.tick)&&h.s.pos?[f((q.x.tick-h.s.pos.fill_entry)*h.s.pos.qty-h.s.pos.buy_fee)]:[];\nconst HELD={",1)
+s=s.replace("r.bad.push([q.file+' '+hh(q.T/1000),raw,exp,q.x.gap]);","{const quiet=q.p['c.freshw']!=='Live'&&q.x.t?.status==='held'||!!q.p['h.stale'],fewer=q.x.t?.status==='held'&&+/^(\\d+) of/.exec(q.p['c.count']||'')?.[1]<(q.near.at(-1).f.answered??0);r.why??={quiet:0,fewer:0,other:0};const w=quiet?'quiet':fewer?'fewer':'other';r.why[w]++;(r[w]??=[]).push([q.file+' '+hh(q.T/1000),raw,exp,q.x.gap]);r.bad.push(1);}")
+s=s.replace("for(const b of r.bad.filter((_,i)=>i%Math.ceil(r.bad.length/SHOW)===0))console.log('       ',b[0]","if(r.why)console.log('        while silent or paused '+r.why.quiet+', answers missing after a silence '+r.why.fewer+', other '+r.why.other);for(const b of (r.other||[]).filter((_,i)=>i%Math.ceil((r.other||[]).length/SHOW)===0))console.log('       ',b[0]")
+s=s.replace("start.has","start.has")
+open('compare4.mjs','w',encoding='utf-8',newline='\n').write(s)

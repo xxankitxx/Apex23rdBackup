@@ -1,0 +1,35 @@
+
+334 account trades by minutes held
+         trades  won_pct  gap_flag_pct  price_flag_pct
+mins                                                  
+under 1    36.0     16.7           0.0            16.7
+1-5       124.0     29.0           1.6            16.1
+5-15       91.0     45.1           1.1             6.6
+15-30      51.0     52.9          13.7             5.9
+over 30    32.0     56.2          25.0             3.1
+gap or ledger flag: held median 24.7 min; not flagged 4.9
+
+every distinct trade by minutes held
+          trades  won_pct  gap_flag_pct  price_flag_pct
+mins                                                   
+under 1  11611.0     39.6           2.0             4.8
+1-5      13652.0     43.6           3.3             3.9
+5-15      4624.0     50.9           9.0             3.7
+15-30     1094.0     55.4          22.6             1.7
+over 30    649.0     54.5          36.4             1.2
+
+flags in every distinct trade: ledger gap 1325 long gap 541 thin 262 late 126
+apex_edge    rows 99 median held 12.8 min; flagged for gaps 23 (held 29.4 min, won 70 %), others won 49 %; longest silent stretch among flagged, median 4 s, ledger gap 23
+spot_orb45   rows 47 median held 16.6 min; flagged for gaps 14 (held 50.5 min, won 57 %), others won 70 %; longest silent stretch among flagged, median 4 s, ledger gap 14
+random_entry rows 256 median held 3.5 min; flagged for gaps 18 (held 5.9 min, won 50 %), others won 34 %; longest silent stretch among flagged, median 5 s, ledger gap 18
+conductor    rows 193 median held 7.5 min; flagged for gaps 4 (held 20.1 min, won 50 %), others won 40 %; longest silent stretch among flagged, median 12 s, ledger gap 0
+
+long gaps by day (distinct trades):
+{'2026-11-04': 20, '2026-11-16': 33, '2026-11-18': 20, '2026-11-23': 34, '2026-12-07': 26, '2026-12-09': 22, '2026-12-10': 45, '2026-12-14': 50, '2026-12-15': 22, '2026-12-22': 22, '2026-12-24': 21}
+silent stretch as a share of the time held: median 3.5 % ; rows where it is under 5 % of the hold 50.3 %
+account long gaps: [('2026-10-22', '10:49:53', 11, 1811), ('2026-10-22', '13:56:49', 11, 2857), ('2026-10-23', '11:11:26', 66, 5742), ('2026-10-29', '10:58:29', 44, 4410), ('2026-11-02', '14:36:24', 11, 2616), ('2026-11-03', '12:49:48', 12, 901), ('2026-11-04', '12:04:24', 14, 1119), ('2026-11-05', '10:16:28', 13, 3870), ('2026-11-16', '10:03:41', 11, 1211), ('2026-11-23', '11:33:04', 15, 1204), ('2026-12-07', '09:25:05', 12, 1299), ('2026-12-10', '09:39:15', 13, 459)]
+account ledger gaps: [('2026-10-22', '10:49:53', 11, 1811), ('2026-10-22', '12:27:52', 10, 1515), ('2026-10-22', '13:56:49', 11, 2857), ('2026-10-23', '11:11:26', 66, 5742), ('2026-10-26', '09:29:08', 3, 1451), ('2026-10-26', '10:38:27', 10, 9741), ('2026-10-27', '11:03:29', 3, 218), ('2026-10-28', '09:43:28', 4, 237), ('2026-10-28', '13:30:01', 3, 4224), ('2026-10-29', '10:58:29', 44, 4410)]
+
+real	0m27.947s
+user	0m0.202s
+sys	0m0.373s

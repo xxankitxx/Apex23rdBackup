@@ -1,0 +1,62 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_final_held_lose.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 2,
+ "frames": 111,
+ "frames_with_the_five_laid_out": 111,
+ "longest_frame_ms": 3690,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 111,
+ "without_snapshot": 94,
+ "longest_wait_s": 40.3,
+ "oldest_snapshot_s": 4.5,
+ "over_2_2s": 9,
+ "clears": [],
+ "refused": [],
+ "counts": {
+  "sessionEvidence · LABEL LIVE -> OLD": 2,
+  "sessionEvidence · LABEL OLD -> LIVE": 1,
+  "tcard · LABEL LIVE -> OLD": 2,
+  "tcard · LABEL OLD -> LIVE": 2
+ },
+ "log": [
+  [
+   11.48,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   14.48,
+   "sessionEvidence",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   26.94,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   32.27,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   40.62,
+   "tcard",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   47.13,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   49.82,
+   "tcard",
+   "LABEL OLD -> LIVE"
+  ]
+ ]
+}

@@ -1,0 +1,93 @@
+held seconds 233 of 233 | sold 52 | not bought 0 | figures compared 9039
+ ok held book name                 233 compared     0 differ     0 one or two publications behind
+ ok held option                    233 compared     0 differ     0 one or two publications behind
+ ok held lots, expiry              233 compared     0 differ     0 one or two publications behind
+ ok held HOLDING                   233 compared     0 differ     0 one or two publications behind
+ ok held total                     233 compared     0 differ     0 one or two publications behind
+ ok held answered                  233 compared     0 differ     0 one or two publications behind
+ ok held word                      233 compared     0 differ     0 one or two publications behind
+ >> held FOR                       233 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        now_loss 11:07:38 "▲ FOR 38" must ["▲ FOR 37"] gap 1108
+        now_loss 11:08:59 "▲ FOR 37" must ["▲ FOR 36"] gap 983
+ >> held AGAINST                   233 compared     1 differ     1 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        now_loss 11:08:59 "▼ AGAINST 10" must ["▼ AGAINST 9"] gap 983
+ ok held profit rupees             233 compared     0 differ     3 one or two publications behind
+ >> held profit per cent           233 compared     8 differ     4 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 8
+        now_loss 11:08:06 "−6.9 %" must ["−7 %","−7 %"] gap 1044
+        now_loss 11:09:54 "−9.2 %" must ["−9.3 %","−9.3 %"] gap 879
+        now_loss 11:10:19 "−8 %" must ["−8.1 %","−8.1 %"] gap 1042
+        now_loss 11:10:34 "−8 %" must ["−8.1 %","−8.1 %"] gap 944
+ ok held best                      233 compared     0 differ     0 one or two publications behind
+ >> held if sold now               233 compared     8 differ    74 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 8
+        now_loss 11:07:12 "If sold now, after charges −₹1,264" must ["If sold now, after charges −₹1,284"] gap 990
+        now_loss 11:07:41 "If sold now, after charges −₹6,756" must ["If sold now, after charges −₹6,762"] gap 869
+        now_loss 11:08:05 "If sold now, after charges −₹8,092" must ["If sold now, after charges −₹8,770"] gap 987
+        now_loss 11:08:57 "If sold now, after charges −₹9,487" must ["If sold now, after charges −₹10,233"] gap 1082
+ >> held charges in and out        233 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        now_loss 11:10:30 "Break-even 154.49 · charges ₹338" must ["not known yet","₹333","₹334","₹335","₹336","₹337"] gap 936
+ >> held break-even price          233 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        now_loss 11:06:58 "Charges in and out not known yet" must ["154.49"] gap 997
+ >> held about, by the fill        233 compared   233 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 233
+        now_loss 11:06:58 "Charges in and out not known yet" must ["about "] gap 997
+        now_loss 11:07:57 "Break-even 154.49 · charges ₹343" must ["about "] gap 1000
+        now_loss 11:08:56 "Break-even 154.49 · charges ₹339" must ["about "] gap 926
+        now_loss 11:09:55 "Break-even 154.49 · charges ₹333" must ["about "] gap 1054
+ ok held given back of the best    233 compared     0 differ     0 one or two publications behind
+ ok held price now                 233 compared     0 differ     3 one or two publications behind
+ ok held price paid                233 compared     0 differ     0 one or two publications behind
+ ok held stop                      233 compared     0 differ     0 one or two publications behind
+ ok held target                    233 compared     0 differ     0 one or two publications behind
+ ok held time held                 233 compared     0 differ     0 one or two publications behind
+ ok held leaves in                 233 compared     0 differ     0 one or two publications behind
+ ok held capital                   233 compared     0 differ    13 one or two publications behind
+ ok held header profit             233 compared     0 differ    13 one or two publications behind
+ ok held today card                233 compared     0 differ     0 one or two publications behind
+ >> held tile evidence             233 compared     1 differ     2 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        now_loss 11:08:59 "Market evidence | ▲ +1 |  | k-for" must ["● 0"] gap 983
+ ok held tile forecast             233 compared     0 differ     0 one or two publications behind
+ >> held tile push                 233 compared     1 differ     1 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        now_loss 11:08:59 "Market push | ▼ −9 |  | k-against" must ["▼ −8"] gap 983
+ ok held tile direction            233 compared     0 differ     0 one or two publications behind
+ ok held tile books                233 compared     0 differ     0 one or two publications behind
+ >> held tile chart                233 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        now_loss 11:07:38 "Option chart | ▲ +15 |  | k-for" must ["▲ +14"] gap 1108
+ ok held tile holding up           233 compared     0 differ     0 one or two publications behind
+ ok held tile past                 233 compared     0 differ     0 one or two publications behind
+ ok held tile 2 minutes            233 compared     0 differ     0 one or two publications behind
+ ok sold header profit              52 compared     0 differ     0 one or two publications behind
+ ok sold capital                    52 compared     0 differ     0 one or two publications behind
+ ok sold book name                  52 compared     0 differ     0 one or two publications behind
+ ok sold option                     52 compared     0 differ     0 one or two publications behind
+ ok sold lots, expiry               52 compared     0 differ     0 one or two publications behind
+ ok sold SOLD                       52 compared     0 differ     0 one or two publications behind
+ ok sold result rupees              52 compared     0 differ     0 one or two publications behind
+ >> sold result per cent            52 compared    52 differ     0 one or two publications behind
+        while silent or paused 1, answers missing after a silence 0, other 51
+        now_loss 11:10:54 "" must ["−10.3 %"] gap 1045
+        now_loss 11:11:07 "" must ["−10.3 %"] gap 975
+        now_loss 11:11:20 "" must ["−10.3 %"] gap 934
+        now_loss 11:11:33 "" must ["−10.3 %"] gap 1010
+ ok sold best after both charges    52 compared     0 differ     0 one or two publications behind
+ ok sold given back of the best     52 compared     0 differ     0 one or two publications behind
+ ok sold the day's best             52 compared     0 differ     0 one or two publications behind
+ ok sold receipt                    52 compared     0 differ     0 one or two publications behind
+ ok sold times                      52 compared     0 differ     0 one or two publications behind
+ ok sold today line                 52 compared     0 differ     0 one or two publications behind
+ ok sold price paid                 52 compared     0 differ     0 one or two publications behind
+ >> sold price at the sale          52 compared    52 differ     0 one or two publications behind
+        while silent or paused 1, answers missing after a silence 0, other 51
+        now_loss 11:10:54 "NOW 138.50" must ["NOW 138.52"] gap 1045
+        now_loss 11:11:07 "NOW 138.50" must ["NOW 138.52"] gap 975
+        now_loss 11:11:20 "NOW 138.50" must ["NOW 138.52"] gap 934
+        now_loss 11:11:33 "NOW 138.50" must ["NOW 138.52"] gap 1010
+ ok sold total at the sale          52 compared     0 differ     0 one or two publications behind

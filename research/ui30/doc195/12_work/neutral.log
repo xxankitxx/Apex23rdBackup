@@ -1,0 +1,19 @@
+24 09:03:57 09:45:54 25500 PE publications compared 3373 all identical but the pair · held 1803 {"own":1803,"ownTested":1803,"opp":0,"oppTested":0,"oppOut":1803,"ownOut":0,"ownBoth":1803,"oppBoth":0} oldest price 4 s · time of the whole call: before 49.54 ms, after 52.50 ms
+["2026-12-24 09:31:51",{"own":{"strike":25500,"side":"PE","price":131.7,"age":1,"above":{"at":140,"here":false,"tested":true,"held":4,"failed":5},"below":{"at":124.75,"here":false,"tested":false,"held":0,"failed":0},"why":null},"other":{"strike":25500,"side":"CE","price":null,"age":null,"above":null,"below":null,"why":"waiting for a price"}}]
+24 11:06:54 11:10:50 25400 PE publications compared 3075 all identical but the pair · held 409 {"own":409,"ownTested":409,"opp":409,"oppTested":409,"oppOut":0,"ownOut":0,"ownBoth":409,"oppBoth":409} oldest price 1 s · time of the whole call: before 4.31 ms, after 4.60 ms
+["2026-12-24 11:09:48",{"own":{"strike":25400,"side":"PE","price":140.5,"age":1,"above":{"at":158.5,"here":false,"tested":true,"held":1,"failed":2},"below":{"at":140,"here":true,"tested":false,"held":0,"failed":0},"why":null},"other":{"strike":25400,"side":"CE","price":113.5,"age":1,"above":{"at":113.5,"here":true,"tested":true,"held":3,"failed":1},"below":{"at":104.55,"here":false,"tested":true,"held":1,"failed":1},"why":null}}]
+24 09:28:00 09:52:00 25550 PE publications compared 4026 all identical but the pair · held 2566 {"own":2566,"ownTested":2047,"opp":0,"oppTested":0,"oppOut":2566,"ownOut":611,"ownBoth":2562,"oppBoth":0} oldest price 4 s · time of the whole call: before 13.56 ms, after 19.08 ms
+["2026-12-24 09:30:40",{"own":{"strike":25550,"side":"PE","price":153.75,"age":1,"above":{"at":180,"here":false,"tested":true,"held":5,"failed":5},"below":{"at":150,"here":false,"tested":false,"held":0,"failed":1},"why":null},"other":{"strike":25550,"side":"CE","price":null,"age":null,"above":null,"below":null,"why":"waiting for a price"}}]
+23 14:16:55 14:19:21 25500 CE publications compared 2840 all identical but the pair · held 251 {"own":251,"ownTested":85,"opp":251,"oppTested":87,"oppOut":0,"ownOut":0,"ownBoth":251,"oppBoth":248} oldest price 1 s · time of the whole call: before 25.73 ms, after 27.69 ms
+["2026-12-23 14:18:23",{"own":{"strike":25500,"side":"CE","price":155.15,"age":1,"above":{"at":160,"here":false,"tested":false,"held":0,"failed":0},"below":{"at":140,"here":false,"tested":false,"held":0,"failed":0},"why":null},"other":{"strike":25500,"side":"PE","price":114.05,"age":1,"above":{"at":130,"here":false,"tested":false,"held":0,"failed":0},"below":{"at":110,"here":false,"tested":false,"held":0,"failed":0},"why":null}}]
+23 09:33:48 09:46:27 25400 CE publications compared 3337 all identical but the pair · held 1369 {"own":1369,"ownTested":1369,"opp":1369,"oppTested":969,"oppOut":184,"ownOut":0,"ownBoth":1357,"oppBoth":1363} oldest price 3 s · time of the whole call: before 4.65 ms, after 5.57 ms
+["2026-12-23 09:36:34",{"own":{"strike":25400,"side":"CE","price":170.8,"age":1,"above":{"at":170,"here":true,"tested":false,"held":0,"failed":0},"below":{"at":160,"here":false,"tested":true,"held":1,"failed":0},"why":null},"other":{"strike":25400,"side":"PE","price":132.25,"age":1,"above":{"at":140,"here":false,"tested":true,"held":1,"failed":1},"below":{"at":120,"here":false,"tested":true,"held":2,"failed":5},"why":null}}]
+09:28:57 PUT 135 ▲140● ▼132○ · CALL 112
+09:30:57 PUT 127.1 ▲140● at 127.8● · CALL 118.9 at 118.9● ▼112○
+09:32:57 PUT 142 ▲150● ▼125○ · CALL 104 ▲121○ ▼100●
+09:34:57 PUT 142 ▲150● ▼125○ · CALL 104 ▲106● ▼98●
+09:36:57 PUT 132 ▲150● ▼125○ · CALL 110 ▲114● ▼100●
+09:38:57 PUT 141 ▲150● ▼125○ · CALL 101 ▲114● ▼100●
+09:40:57 PUT 148 ▲150● ▼132● · CALL 98 ▲106● ▼95○
+09:42:57 PUT 149 ▲156● ▼132● · CALL 96 ▲106● ▼95●
+09:44:57 PUT 155.7 at 155.9● ▼132● · CALL 92 ▲106● ▼90○

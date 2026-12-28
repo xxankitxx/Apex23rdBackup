@@ -1,0 +1,15 @@
+strike_levels: D:\ApexOptions\research\ui30\doc195\07_work\new\strike_levels.py
+engine_main: D:\ApexOptions\research\ui30\doc195\07_work\new\engine_main.py
+rootdir: D:\ApexOptions\research\ui30\doc195\07_work
+configfile: \\.\nul
+plugins: anyio-4.13.0
+collected 18 items / 1 deselected / 17 selected
+
+test_strike_levels_195.py ...............                                [ 88%]
+test_old_against_new_195.py ..                                           [100%]
+
+====================== 17 passed, 1 deselected in 44.96s ======================
+
+real	1m22.402s
+user	0m0.358s
+sys	0m1.186s

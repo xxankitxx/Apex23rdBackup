@@ -1,0 +1,34 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_dbg2_held_lose.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 3.8,
+ "frames": 160,
+ "frames_with_the_five_laid_out": 160,
+ "longest_frame_ms": 2553,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 105,
+ "without_snapshot": 92,
+ "longest_wait_s": 52.8,
+ "oldest_snapshot_s": 4.5,
+ "over_2_2s": 10,
+ "clears": [],
+ "counts": {
+  "sessionEvidence · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL LIVE -> OLD": 1
+ },
+ "log": [
+  [
+   14.41,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   52.96,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ]
+ ]
+}

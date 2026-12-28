@@ -1,0 +1,15 @@
+held 1280 7527 7870
+held 1366 6877 8413
+held 1536 6820 18678
+held 1920 6672 7664
+held 2560 6606 14051
+file:///D:/ApexOptions/research/ui30/agents/09_work/cdp.mjs:5
+ const ws=new WebSocket(t.webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
+                          ^
+
+TypeError: Cannot read properties of undefined (reading 'webSocketDebuggerUrl')
+    at chrome (file:///D:/ApexOptions/research/ui30/agents/09_work/cdp.mjs:5:27)
+    at async file:///D:/ApexOptions/research/ui30/agents/09_work/all.mjs:4:9
+
+Node.js v24.22.1
+orb 1366 6897 4983

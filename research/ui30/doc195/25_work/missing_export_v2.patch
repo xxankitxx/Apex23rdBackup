@@ -1,0 +1,38 @@
+--- a/apex/engine/learning.py
++++ b/apex/engine/learning.py
+@@ -686,6 +686,27 @@
+         self.pos = d.get("pos")
+ 
+ 
++def _missing_export(day, raw):
++    """trades_<day>.csv, the account's own export, is written by the close; a session stopped early has none, and a
++    later reader then has to guess which book was the account. Written here from the saved ledger, for the book the
++    engine itself named in that day's event log. A record only: no book, rule or account reads it. An export that is
++    already there is never touched; with no name on record nothing is written."""
++    path = os.path.join(config.PAPER_DIR, f"trades_{day}.csv")
++    log = os.path.join(config.PAPER_DIR, f"events_{day}.jsonl")
++    if os.path.exists(path) or not os.path.exists(log):
++        return None
++    name = None
++    with open(log, encoding="utf-8") as f:
++        for line in f:
++            m = '"SYSTEM"' in line and re.search(r"champion (\S+)", line)
++            if m and (name is None or json.loads(line).get("t", "") < "15:45"):
++                name = m.group(1)            # the last one named in the session stands, as at the close; an evening restart does not
++    if not isinstance(raw.get(name), dict):
++        return None
++    from . import paper
++    return paper.write_trades_csv(_BookRecord(raw[name]), day)
++
++
+ def backfill_unrecorded(before_day, registered=REGISTERED):
+     """C-03: a live session stopped before 15:30 (Ctrl+C, sleep, crash) never reached record_day.
+     Record every paper/YYYY-MM-DD.json with registered < day < before_day that is an NSE trading
+@@ -714,6 +735,7 @@
+             if books and record_day(d, books):
+                 done.append(d)
+                 have.add(d)
++                _missing_export(d, raw)
+         except Exception as e:               # one bad file must not stop learning
+             problems.append(f"{fn}: {type(e).__name__}: {e}")
+     return done, problems

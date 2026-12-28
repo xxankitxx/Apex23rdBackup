@@ -1,0 +1,12 @@
+--- a/apex/engine_main.py
++++ b/apex/engine_main.py
+@@ -4132,5 +4132,8 @@ class Engine:
+                                               # docs/184 (183 C-02): the age of the quote a weaker purchase used,
+                                               # as the CSV has it; None (unknown) on an order-book purchase
+-                                              "fill_in_age")}
++                                              "fill_in_age",
++                                              # doc 195: the best points of the rule's price, so the page can say after a
++                                              # reload how much of its best a sold trade gave back. Display only.
++                                              "peak_pts")}
+                        for t in (champ.trades[-25:] if champ else [])][::-1],
+             "events": list(self.events)[:60],

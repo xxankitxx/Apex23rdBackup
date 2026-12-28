@@ -1,0 +1,10 @@
+orig on  {"runs":14,"tests":435,"held":258,"erased":12,"runsErased":1,"gapFail":9,"hiddenSettled":10,"hiddenHeldWrong":1,"byFault":{"delayed":4,"ahead":5,"silence":1}}
+fix/s3 on  {"runs":14,"tests":441,"held":267,"erased":0,"runsErased":0,"gapFail":0,"hiddenSettled":0,"hiddenHeldWrong":0,"byFault":{}}
+orig on  {"runs":14,"tests":477,"held":284,"erased":8,"runsErased":1,"gapFail":9,"hiddenSettled":20,"hiddenHeldWrong":1,"byFault":{"ahead":16,"delayed":4}}
+fix/s3 on  {"runs":14,"tests":494,"held":304,"erased":0,"runsErased":0,"gapFail":0,"hiddenSettled":1,"hiddenHeldWrong":0,"byFault":{"delayed":1}}
+orig on  {"runs":14,"tests":408,"held":237,"erased":31,"runsErased":1,"gapFail":16,"hiddenSettled":8,"hiddenHeldWrong":1,"byFault":{"delayed":2,"ahead":6}}
+fix/s3 on  {"runs":14,"tests":430,"held":250,"erased":0,"runsErased":0,"gapFail":0,"hiddenSettled":0,"hiddenHeldWrong":0,"byFault":{}}
+orig off  {"runs":14,"tests":77,"held":56,"erased":77,"runsErased":14,"gapFail":1,"hiddenSettled":0,"hiddenHeldWrong":0,"byFault":{}}
+orig on clean {"runs":6,"tests":312,"held":186,"erased":0,"runsErased":0,"gapFail":0,"hiddenSettled":0,"hiddenHeldWrong":0,"byFault":{}}
+fix/s3 on clean {"runs":6,"tests":312,"held":186,"erased":0,"runsErased":0,"gapFail":0,"hiddenSettled":0,"hiddenHeldWrong":0,"byFault":{}}
+done

@@ -1,0 +1,41 @@
+BEFORE 668 {'swing high': 277, 'swing low': 275, 'OR low': 50, 'OR high': 44, 'prior low': 8, 'prior close': 5, 'day low': 4, 'day high': 3, 'prior high': 2}
+  before 09:30 called OR: 84 | from 09:30: 10
+  same second, contract, side and price more than once: 6 | same price and side again later in the day: 0
+  same price and side written again later: 6
+AFTER 683 | breaks 599 {'swing high': 277, 'swing low': 274, 'prior low': 14, 'day low': 9, 'prior close': 8, 'day high': 6, 'OR high': 5, 'OR low': 3, 'prior high': 3} | range grows 84
+  breaks with 2 or more names: 77 | same id twice: 10 | breaks named OR before 09:30: 0 | break of anything before 09:30: 12 {('prior close',): 8, ('swing high',): 2, ('swing low',): 2} | after a silence: 2
+AFTER, levels kept over the 12:50 restart 728 | breaks 644 {'swing low': 305, 'swing high': 297, 'day low': 11, 'prior close': 8, 'prior low': 7, 'day high': 5, 'OR high': 5, 'OR low': 3, 'prior high': 3} | range grows 84
+  breaks with 2 or more names: 54 | same id twice: 0 | breaks named OR before 09:30: 0 | break of anything before 09:30: 12 {('prior close',): 8, ('swing high',): 2, ('swing low',): 2} | after a silence: 2
+WHERE THE OLD RECORDS WENT {"same moment, as 'range grows'": 84, 'same moment, name in the list': 581, 'already written earlier for this price and side': 3}
+  examples []
+NEW PRICES 11 {('break', ('prior close',)): 3, ('break', ('day high',)): 3, ('break', ('prior low',)): 2, ('break', ('day low',)): 2, ('break', ('prior high',)): 1}
+   09:15:32 2026-12-29|25450|PE|102.00|UP ['prior close'] at 104.3
+   09:15:33 2026-12-29|25350|PE|67.55|UP ['prior close'] at 70.8
+   09:15:33 2026-12-29|25400|PE|83.60|UP ['prior close'] at 88.4
+OUTCOMES new {'came back': 458, 'stayed beyond': 128, 'still open at the stop': 3} | recomputed the same: 589 different: 0
+   swing high    276  came back  222 (80 %), half of them within 18 s | stayed  54 | not seen 0
+   swing low     271  came back  206 (76 %), half of them within 22 s | stayed  65 | not seen 0
+   day low         9  came back    9 (100 %), half of them within 23 s | stayed   0 | not seen 0
+   prior close     8  came back    4 (50 %), half of them within 3 s | stayed   4 | not seen 0
+   prior low       8  came back    6 (75 %), half of them within 35 s | stayed   2 | not seen 0
+   OR high         5  came back    4 (80 %), half of them within 33 s | stayed   1 | not seen 0
+   day high        5  came back    4 (80 %), half of them within 8 s | stayed   1 | not seen 0
+   OR low          3  came back    2 (67 %), half of them within 5 s | stayed   1 | not seen 0
+   prior high      1  came back    1 (100 %), half of them within 35 s | stayed   0 | not seen 0
+OUTCOMES keep {'came back': 511, 'stayed beyond': 130, 'still open at the stop': 3} | recomputed the same: 644 different: 0
+   swing low     305  came back  238 (78 %), half of them within 21 s | stayed  67 | not seen 0
+   swing high    297  came back  243 (82 %), half of them within 18 s | stayed  54 | not seen 0
+   day low        11  came back    9 (82 %), half of them within 21 s | stayed   2 | not seen 0
+   prior close     8  came back    4 (50 %), half of them within 3 s | stayed   4 | not seen 0
+   prior low       7  came back    6 (86 %), half of them within 31 s | stayed   1 | not seen 0
+   OR high         5  came back    4 (80 %), half of them within 33 s | stayed   1 | not seen 0
+   day high        4  came back    4 (100 %), half of them within 8 s | stayed   0 | not seen 0
+   OR low          3  came back    2 (67 %), half of them within 5 s | stayed   1 | not seen 0
+   prior high      1  came back    1 (100 %), half of them within 35 s | stayed   0 | not seen 0
+same end-of-day file as shipped: True | the view fields the same: True
+  whole-day high and low right in tomorrow's file, shipped: 0 of 11
+  whole-day high and low right in tomorrow's file, kept over the restart: 11 of 11
+
+real	0m8.835s
+user	0m0.046s
+sys	0m0.203s

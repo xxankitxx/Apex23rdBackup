@@ -1,0 +1,5 @@
+A3 (11_zones_added.patch): 1 of 1 test files pass, 14 named checks
+all1 (11_zones_added.patch 11_zones_switch.patch 11_record.patch): 8 of 8 test files pass, 96 named checks
+all2 observer187 exit 1
+FAIL rows, journal and snapshot are the same as before the change for the same publications row 0 field votes
+all2 (11_zones_added.patch 11_zones_switch.patch 11_record.patch): 8 of 9 test files pass, 80 named checks

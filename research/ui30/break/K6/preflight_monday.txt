@@ -1,0 +1,13 @@
+data folder C:\Users\Ankit Madhogaria\AppData\Local\Temp\claude\s\656832260553\scratchpad\k6\preflight
+validate: []
+dashboard_check: []
+2026-12-28 summit_preflight PASS
+2026-12-28 summit_preflight_shape PASS
+    2026-12-28 trading day True live books ('conductor', 'trial_summit', 'trial_plan_pressure', 'trial_entry', 'conductor_y23', 'conductor_pf', 'conductor_p4', 'conductor_pp', 'conductor_pl') live fixes True
+2026-12-29 summit_preflight PASS
+2026-12-29 summit_preflight_shape PASS
+    2026-12-29 trading day True live books ('conductor', 'trial_summit', 'trial_plan_pressure', 'trial_entry', 'conductor_y23', 'conductor_pf', 'conductor_p4', 'conductor_pp', 'conductor_pl') live fixes True
+2026-12-31 summit_preflight PASS
+2026-12-31 summit_preflight_shape PASS
+    2026-12-31 trading day True live books ('conductor', 'trial_summit', 'trial_plan_pressure', 'trial_entry', 'conductor_y23', 'conductor_pf', 'conductor_p4', 'conductor_pp', 'conductor_pl') live fixes True
+exit 0

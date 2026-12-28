@@ -1,0 +1,12 @@
+/* One look per state (panel-state.js). No opacity and no grey filter: every figure stays readable. */
+.pstate { display:inline-block; min-width:9ch; margin-left:auto; padding:2px 8px; border:1px solid #3a5568; border-radius:6px; color:#b7cbd9; background:#13242f; font:600 13px/1.4 var(--num); text-align:center; white-space:nowrap; }
+[data-pstate=live] > * > .pstate, [data-pstate=live] > .pstate { color:#7df0c4; border-color:#2a8f74; }
+:is([data-pstate=old],[data-pstate=paused]) > * > .pstate, :is([data-pstate=old],[data-pstate=paused]) > .pstate { color:#ffd27a; border-color:#a37a2a; }
+[data-pstate=failed] > * > .pstate, [data-pstate=failed] > .pstate { color:#ffa39b; border-color:#b04a4a; }
+/* A kept picture must not look like a live instruction: badge, total, chips and meter lose green, amber and red. */
+:is([data-pstate=old],[data-pstate=paused]) :is(.ins-call-badge,.ins-call-chips span,.ins-call-other b)[class] { color:#b7cbd9; background:#13242f; border-color:#3a5568; }
+:is([data-pstate=old],[data-pstate=paused]) .ins-call-badge[class] { border:1px dashed #a37a2a; }
+:is([data-pstate=old],[data-pstate=paused]):is(#insCall,#posCall) b[class] { color:#b7cbd9; }
+:is([data-pstate=old],[data-pstate=paused]) .ins-call-meter { background:#3a5568; }
+/* Fixed places: the box is as tall empty as it is full. */
+#insCall { min-height:236px; } #posCall { min-height:52px; }

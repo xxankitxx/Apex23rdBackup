@@ -1,0 +1,25 @@
+ok   0  75.0s ideas184_flows.cjs: PASS 40 doc 184 cases: OI netting and reconciliation, one-contract covering, queue rule shares, interruption (ideas184_flows)
+ok   0  50.2s ideas184_levels.cjs: 14 checks passed, 0 failed | PASS ideas184_levels · chart confirmation, early indication, invalidation, evidence depth, interrupt and reset
+ok   0   8.6s ideas184_model.cjs: PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03 selection
+ok   0   5.0s ideas184_pipeline.cjs: ok after a full loss of history the reading cannot be numeric at once, and says what it waits for | PASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each
+ok   0  42.7s ideas184_stocks.cjs: ok facts stay bounded in the fullest state: ten badges, six tables, forty record keys | PASS 15 constructed stock cases for docs/183 C-01 and H-07
+ok   0   4.5s ideas185_integrity.cjs: ℹ todo 0 | ℹ duration_ms 2420.2712
+ok   0  35.1s ideas186_levels.cjs: ok F2 · after an ATM move the queue reason says so, and every number is unchanged | PASS ideas186_levels · 9 passed · 0 failed
+ok   0   5.7s ipc171.cjs: { passed: 18, failed: 0 } | Observer failure 1 Error
+FAIL 1   2.1s forecast_headline_test.js:  | Node.js v24.22.1
+ok   0   9.8s lab_payload_contract_test.js: lab payload contract checks passed: 134
+FAIL 1   3.4s voice_card_test.js:  | Node.js v24.22.1
+ok   0   4.5s levels_oi_25dec.cjs: ok OI · REPEATED_OI_POLL_REPAIR false: counted as before, but the row states the true age, never "fresh" | ok Sellers · a zero from two disagreeing methods is not called quiet
+ok   0   3.8s live187_panel.cjs: PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, accounts
+ok   0  14.3s live_card_25dec.cjs: PASS 50 live-card cases
+ok   0   5.3s live_view_25dec.cjs: ok   what is lent is never written down: the call’s own record keeps this tab’s reading | 21 of 21 passed
+ok   0  10.2s observer187.cjs: PASS on a real disk the day record is one open file: every row whole, the counted size exact | { passed: 10, failed: 0 }
+ok   0  13.0s observer_24dec.cjs: PASS after a restart both the old and the larger call come back whole, and a full day stays inside the limits | { passed: 8, failed: 0 }
+ok   0   2.6s page188_cost.cjs: PASS 18 page cost and pair wording cases
+ok   0   2.0s panels_25dec.cjs: ok no owned file hides on a pause | 12 passed
+ok   0   2.8s peer171.cjs: 128 checks, 0 failures
+ok   0  10.7s sale_line_25dec.cjs: ok   end to end: the observer's own published sale of the worked example feeds the line | 7 of 7
+ok   0   3.7s screen171.cjs: PASS observer response, clock, counters, recovery and asynchronous ordering
+ok   0  13.7s stocks_queue_25dec.cjs: ok every queue line is eight words or fewer | PASS
+ok   0   3.4s test174_ui.cjs: OK canvas sizing, geometry, stable ordering, tile and book changes | OK 95 changing book frames match fresh output
+done

@@ -1,0 +1,16 @@
+stretches with no fresh index price: [('12:33:34', '12:50:32', 1019), ('14:48:11', '14:50:30', 140)]
+25250|CE  tape high   308.40 at 09:15:00 low   116.70 at 15:44:37 | saved file high   217.90 low   116.70 close 117.5
+25300|CE  tape high   257.40 at 09:15:30 low    91.90 at 15:44:37 | saved file high   183.10 low    92.35 close 94.3
+25300|PE  tape high   124.00 at 15:42:54 low    52.45 at 09:15:31 | saved file high   123.80 low    70.30 close 121.15
+25350|CE  tape high   219.70 at 09:15:29 low    72.05 at 15:44:38 | saved file high   151.70 low    72.05 close 72.75
+25350|PE  tape high   153.85 at 15:42:55 low    66.15 at 09:30:24 | saved file high   153.80 low    89.15 close 149.15
+25400|CE  tape high   185.35 at 09:15:30 low    54.85 at 15:44:38 | saved file high   124.40 low    54.85 close 56.4
+25400|PE  tape high   186.90 at 15:42:55 low    82.25 at 09:15:31 | saved file high   186.90 low   111.50 close 182.0
+25450|CE  tape high   156.95 at 09:15:31 low    42.05 at 15:44:38 | saved file high    99.95 low    42.05 close 43.5
+25450|PE  tape high   225.75 at 15:42:55 low    99.65 at 09:15:31 | saved file high   225.60 low   137.40 close 219.65
+25500|PE  tape high   263.65 at 15:42:55 low   123.15 at 09:15:30 | saved file high   263.65 low   166.10 close 262.45
+25550|PE  tape high   305.20 at 15:42:54 low   147.85 at 09:15:31 | saved file high   305.20 low   199.10 close 302.0
+
+real	0m8.263s
+user	0m0.061s
+sys	0m0.203s

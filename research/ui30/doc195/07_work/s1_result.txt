@@ -1,0 +1,15 @@
+files 40 2026-10-28 2026-12-24 | lines that would not parse 0
+events 65732
+labels [('swing low', 27970), ('swing high', 25402), ('OR high', 5157), ('OR low', 4997), ('day low', 645), ('prior close', 466), ('prior low', 451), ('prior high', 337), ('day high', 307)]
+record fields [(('dir', 'key', 'kind', 'label', 'level', 'px', 'rr', 'strike', 't', 'time'), 65732)]
+opening-range events 10154 before 09:30 8840 after 1314 share early 87.1 %
+same time, contract, direction and LEVEL price as an earlier record: 1105
+same time, contract, direction and PRINT price as an earlier record: 4723
+names per one level price [(1, 63567), (2, 1015), (3, 45)]
+which names share [('day low + swing low', 368), ('OR low + swing low', 211), ('OR high + swing high', 171), ('day high + swing high', 161), ('OR low + day low', 53), ('OR high + day high', 37), ('OR high + day high + swing high', 23), ('OR low + day low + swing low', 22), ('prior close + prior high', 8), ('prior close + prior low', 4), ('OR high + prior low', 1), ('OR high + prior high', 1)]
+records written at one moment for one contract and side: [(1, 56840), (2, 3686), (3, 419), (4, 59), (5, 3), (6, 2)]
+first days [('2026-10-28', {'n': 1458, 'or': 171, 'or_early': 120, 'dup': 14}), ('2026-10-29', {'n': 1418, 'or': 179, 'or_early': 154, 'dup': 46})] last ('2026-12-24', {'n': 1712, 'or': 207, 'or_early': 184, 'dup': 9})
+
+real	0m18.864s
+user	0m0.046s
+sys	0m0.265s

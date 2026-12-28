@@ -1,0 +1,81 @@
+56285 rows, draws 2
+ORDINARY DAYS, at once
+   1 min | break itself -0.026 (-0.054 to +0.005) se 0.015 n 23446
+          A any moment of the day  itself +0.013 (-0.003 to +0.028) se 0.008 n 23196 | break minus it -0.039 (-0.072 to -0.006) se 0.017 n 23196
+          N1 next later moment     itself -0.018 (-0.062 to +0.025) se 0.022 n 21885 | break minus it -0.006 (-0.062 to +0.049) se 0.029 n 21885
+          N5 first five later      itself -0.033 (-0.058 to -0.009) se 0.013 n 21885 | break minus it +0.008 (-0.030 to +0.048) se 0.020 n 21885
+          NA all later             itself -0.022 (-0.041 to -0.004) se 0.009 n 19686 | break minus it -0.012 (-0.056 to +0.030) se 0.022 n 19686
+   3 min | break itself +0.012 (-0.048 to +0.072) se 0.031 n 23446
+          A any moment of the day  itself +0.037 (+0.001 to +0.073) se 0.019 n 23196 | break minus it -0.026 (-0.093 to +0.044) se 0.035 n 23196
+          N1 next later moment     itself -0.036 (-0.117 to +0.045) se 0.042 n 21885 | break minus it +0.052 (-0.032 to +0.148) se 0.046 n 21885
+          N5 first five later      itself -0.055 (-0.103 to -0.006) se 0.025 n 21885 | break minus it +0.072 (+0.004 to +0.146) se 0.036 n 21885
+          NA all later             itself -0.031 (-0.074 to +0.013) se 0.022 n 19686 | break minus it +0.038 (-0.033 to +0.115) se 0.038 n 19686
+  10 min | break itself -0.039 (-0.180 to +0.102) se 0.073 n 23446
+          A any moment of the day  itself +0.162 (+0.060 to +0.263) se 0.053 n 23196 | break minus it -0.192 (-0.321 to -0.065) se 0.064 n 23196
+          N1 next later moment     itself -0.051 (-0.221 to +0.115) se 0.086 n 21885 | break minus it +0.013 (-0.169 to +0.220) se 0.098 n 21885
+          N5 first five later      itself -0.093 (-0.223 to +0.041) se 0.066 n 21885 | break minus it +0.055 (-0.084 to +0.191) se 0.071 n 21885
+          NA all later             itself -0.067 (-0.177 to +0.052) se 0.058 n 19686 | break minus it +0.034 (-0.109 to +0.179) se 0.074 n 19686
+ORDINARY DAYS, after 60 s
+   1 min | break itself +0.017 (-0.020 to +0.050) se 0.018 n 23431
+          A any moment of the day  itself +0.030 (+0.021 to +0.040) se 0.005 n 23336 | break minus it -0.016 (-0.055 to +0.022) se 0.019 n 23336
+          N1 next later moment     itself +0.005 (-0.035 to +0.041) se 0.019 n 22444 | break minus it +0.014 (-0.038 to +0.068) se 0.027 n 22444
+          N5 first five later      itself +0.001 (-0.017 to +0.019) se 0.009 n 22444 | break minus it +0.017 (-0.021 to +0.056) se 0.019 n 22444
+          NA all later             itself +0.012 (-0.003 to +0.027) se 0.007 n 21311 | break minus it +0.010 (-0.026 to +0.046) se 0.019 n 21311
+   3 min | break itself +0.051 (-0.012 to +0.113) se 0.032 n 23431
+          A any moment of the day  itself +0.093 (+0.067 to +0.121) se 0.014 n 23336 | break minus it -0.046 (-0.118 to +0.023) se 0.036 n 23336
+          N1 next later moment     itself +0.012 (-0.054 to +0.071) se 0.032 n 22444 | break minus it +0.045 (-0.042 to +0.140) se 0.047 n 22444
+          N5 first five later      itself -0.007 (-0.049 to +0.035) se 0.022 n 22444 | break minus it +0.064 (-0.015 to +0.145) se 0.041 n 22444
+          NA all later             itself +0.025 (-0.011 to +0.061) se 0.019 n 21311 | break minus it +0.035 (-0.040 to +0.112) se 0.038 n 21311
+  10 min | break itself -0.004 (-0.146 to +0.136) se 0.073 n 23431
+          A any moment of the day  itself +0.280 (+0.198 to +0.365) se 0.043 n 23336 | break minus it -0.292 (-0.425 to -0.162) se 0.067 n 23336
+          N1 next later moment     itself +0.013 (-0.118 to +0.150) se 0.069 n 22444 | break minus it -0.001 (-0.171 to +0.177) se 0.090 n 22444
+          N5 first five later      itself -0.033 (-0.150 to +0.088) se 0.060 n 22444 | break minus it +0.044 (-0.122 to +0.216) se 0.087 n 22444
+          NA all later             itself +0.074 (-0.021 to +0.176) se 0.052 n 21311 | break minus it -0.072 (-0.248 to +0.096) se 0.088 n 21311
+EXPIRY DAYS, at once
+   1 min | break itself +0.296 (+0.035 to +0.507) se 0.120 n 4705
+          A any moment of the day  itself +0.045 (-0.093 to +0.188) se 0.072 n 4604 | break minus it +0.262 (-0.000 to +0.538) se 0.139 n 4604
+          N1 next later moment     itself -0.085 (-0.284 to +0.063) se 0.090 n 4418 | break minus it +0.430 (+0.105 to +0.812) se 0.183 n 4418
+          N5 first five later      itself -0.062 (-0.228 to +0.108) se 0.086 n 4418 | break minus it +0.407 (+0.158 to +0.688) se 0.136 n 4418
+          NA all later             itself -0.078 (-0.233 to +0.066) se 0.078 n 3959 | break minus it +0.483 (+0.260 to +0.706) se 0.114 n 3959
+   3 min | break itself +0.505 (+0.082 to +0.963) se 0.227 n 4705
+          A any moment of the day  itself +0.359 (+0.101 to +0.652) se 0.140 n 4604 | break minus it +0.055 (-0.353 to +0.442) se 0.205 n 4604
+          N1 next later moment     itself +0.095 (-0.130 to +0.327) se 0.117 n 4418 | break minus it +0.415 (-0.032 to +0.910) se 0.246 n 4418
+          N5 first five later      itself +0.094 (-0.118 to +0.333) se 0.116 n 4418 | break minus it +0.416 (-0.121 to +0.863) se 0.254 n 4418
+          NA all later             itself +0.089 (-0.240 to +0.386) se 0.158 n 3959 | break minus it +0.357 (-0.135 to +0.875) se 0.261 n 3959
+  10 min | break itself +0.622 (-0.367 to +1.638) se 0.528 n 4705
+          A any moment of the day  itself +1.609 (+0.674 to +2.589) se 0.501 n 4604 | break minus it -1.040 (-1.932 to +0.070) se 0.512 n 4604
+          N1 next later moment     itself +0.761 (-0.118 to +1.751) se 0.480 n 4418 | break minus it -0.079 (-0.630 to +0.774) se 0.372 n 4418
+          N5 first five later      itself +0.878 (-0.002 to +1.808) se 0.472 n 4418 | break minus it -0.196 (-1.243 to +0.734) se 0.508 n 4418
+          NA all later             itself +0.828 (-0.287 to +1.908) se 0.578 n 3959 | break minus it -0.309 (-1.368 to +0.830) se 0.559 n 3959
+EXPIRY DAYS, after 60 s
+   1 min | break itself +0.261 (+0.107 to +0.437) se 0.086 n 4703
+          A any moment of the day  itself +0.148 (+0.072 to +0.225) se 0.040 n 4656 | break minus it +0.083 (-0.072 to +0.257) se 0.086 n 4656
+          N1 next later moment     itself -0.141 (-0.340 to +0.036) se 0.097 n 4486 | break minus it +0.381 (+0.153 to +0.634) se 0.124 n 4486
+          N5 first five later      itself -0.033 (-0.155 to +0.089) se 0.063 n 4486 | break minus it +0.273 (+0.099 to +0.452) se 0.091 n 4486
+          NA all later             itself +0.035 (-0.066 to +0.128) se 0.051 n 4133 | break minus it +0.237 (+0.033 to +0.445) se 0.109 n 4133
+   3 min | break itself +0.143 (-0.298 to +0.545) se 0.217 n 4703
+          A any moment of the day  itself +0.495 (+0.264 to +0.719) se 0.117 n 4656 | break minus it -0.378 (-0.990 to +0.155) se 0.293 n 4656
+          N1 next later moment     itself -0.040 (-0.341 to +0.235) se 0.150 n 4486 | break minus it +0.187 (-0.380 to +0.787) se 0.300 n 4486
+          N5 first five later      itself +0.153 (-0.037 to +0.318) se 0.091 n 4486 | break minus it -0.006 (-0.507 to +0.420) se 0.239 n 4486
+          NA all later             itself +0.150 (-0.150 to +0.489) se 0.164 n 4133 | break minus it +0.015 (-0.625 to +0.603) se 0.314 n 4133
+  10 min | break itself +0.115 (-0.828 to +1.103) se 0.504 n 4703
+          A any moment of the day  itself +1.732 (+0.923 to +2.526) se 0.406 n 4656 | break minus it -1.681 (-2.651 to -0.703) se 0.507 n 4656
+          N1 next later moment     itself +0.317 (-0.733 to +1.342) se 0.536 n 4486 | break minus it -0.148 (-0.628 to +0.481) se 0.287 n 4486
+          N5 first five later      itself +0.738 (+0.119 to +1.359) se 0.319 n 4486 | break minus it -0.568 (-1.181 to +0.056) se 0.320 n 4486
+          NA all later             itself +0.961 (-0.183 to +2.250) se 0.634 n 4133 | break minus it -0.551 (-1.875 to +0.564) se 0.629 n 4133
+ALL, at once
+   1 min | break itself +0.028 (-0.021 to +0.075) se 0.025 n 28151
+          A any moment of the day  itself +0.018 (-0.007 to +0.045) se 0.014 n 27800 | break minus it +0.011 (-0.040 to +0.067) se 0.028 n 27800
+          N1 next later moment     itself -0.030 (-0.077 to +0.016) se 0.024 n 26303 | break minus it +0.067 (-0.006 to +0.147) se 0.040 n 26303
+          N5 first five later      itself -0.037 (-0.073 to -0.003) se 0.018 n 26303 | break minus it +0.075 (+0.020 to +0.135) se 0.029 n 26303
+          NA all later             itself -0.032 (-0.061 to -0.003) se 0.015 n 23645 | break minus it +0.071 (+0.018 to +0.125) se 0.027 n 23645
+   3 min | break itself +0.094 (+0.005 to +0.184) se 0.046 n 28151
+          A any moment of the day  itself +0.090 (+0.037 to +0.146) se 0.028 n 27800 | break minus it -0.013 (-0.102 to +0.074) se 0.045 n 27800
+          N1 next later moment     itself -0.014 (-0.091 to +0.062) se 0.040 n 26303 | break minus it +0.113 (+0.006 to +0.227) se 0.057 n 26303
+          N5 first five later      itself -0.030 (-0.085 to +0.029) se 0.029 n 26303 | break minus it +0.129 (+0.020 to +0.228) se 0.053 n 26303
+          NA all later             itself -0.011 (-0.075 to +0.049) se 0.032 n 23645 | break minus it +0.092 (-0.012 to +0.194) se 0.054 n 23645
+  10 min | break itself +0.071 (-0.137 to +0.277) se 0.107 n 28151
+          A any moment of the day  itself +0.401 (+0.216 to +0.585) se 0.095 n 27800 | break minus it -0.333 (-0.517 to -0.125) se 0.101 n 27800
+          N1 next later moment     itself +0.085 (-0.127 to +0.293) se 0.107 n 26303 | break minus it -0.003 (-0.188 to +0.216) se 0.103 n 26303
+          N5 first five later      itself +0.070 (-0.118 to +0.265) se 0.098 n 26303 | break minus it +0.013 (-0.195 to +0.213) se 0.104 n 26303
+          NA all later             itself +0.083 (-0.128 to +0.289) se 0.108 n 23645 | break minus it -0.024 (-0.233 to +0.199) se 0.111 n 23645

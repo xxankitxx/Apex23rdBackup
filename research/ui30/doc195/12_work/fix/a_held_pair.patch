@@ -1,0 +1,118 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -118,10 +118,12 @@
+   const HORIZON=2700, TAU=900, SWING_TTL=900;
+   const desks=new Map();
+-  function reset() { desks.clear(); }
++  // The held option and the other side of its strike, for the picture only: charts of their own, never read by the score.
++  const shown=new Map(), SHOWN='shown:';
++  function reset() { desks.clear(); shown.clear(); }
+   // A distrusted interval (blackout, late engine, closed market) breaks the
+   // rolling inputs on the next sample. The dated record of each level stays.
+   // This is also levels.interrupt(), the model's call for a reconnect, gap,
+   // blackout, feed not LIVE, paused inputs or an unresolved held position.
+-  function pause() { for(const d of [...desks.values(),...cross.values()]) d.hold=true; }
++  function pause() { for(const d of [...desks.values(),...cross.values(),...shown.values()]) d.hold=true; }
+   function observe(s, now, px, id='FUT', ctx=null) {
+     const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
+@@ -367,5 +369,5 @@
+     d.px = px;
+     d.w = w;
+-    if (future) {
++    if (future || id.startsWith(SHOWN)) {
+       // Every level on the chart, tested or not, nearest first. The next
+       // obstacle in a direction is the nearest level strictly beyond price.
+@@ -409,4 +411,41 @@
+   const tallyOf=v=>v.count+' / '+v.failed+' / '+v.stalled;
+   const lastSeen=v=>v.lastTest?stamp(v.lastTest.t)+' '+({held:'held',timeout:'stalled',gap:'broke unseen'}[v.lastTest.kind]||'broke'):null;
++  // The next level on one side of a picture chart, calm enough to read: the first one five widths away (two per cent of the price), or the
++  // nearest if there is none. It stays until the price is two widths through it (the rule for a break), and gives way to a nearer one that has stood for a minute.
++  // "here": the price stands at it. Its record is that of its own side: support below, resistance above.
++  function next(d,way) {
++    const seen=d.seen??={}, beyond=z=>way*(z.p-d.px), from=far=>d.ladder.find(v=>beyond(v.z)>=far*d.w)?.z, first=from(5)??from(1), q=seen[way];
++    if(!q?.z || !d.zones.includes(q.z) || beyond(q.z)<=-2*d.w) seen[way]={z:first,rival:null,since:d.t};
++    else if(!first || beyond(first)>=beyond(q.z)) q.rival=null;
++    else if(q.rival!==first) { q.rival=first; q.since=d.t; }
++    else if(d.t-q.since>=60) seen[way]={z:first,rival:null,since:d.t};
++    const z=seen[way].z, mine=x=>x.side===-way, held=z?z.reactions.filter(mine).length:0;
++    return z ? {at:z.p,here:beyond(z)<=z.w,tested:held>0,held,failed:z.fails.filter(mine).length} : null;
++  }
++  // While a trade is held: its option and the other side of the same strike, inside the eight charts or not. Never empty: a missing
++  // price keeps the last levels with their age, and a missing chart says why. A map only. Each chart begins as a copy of the scored
++  // one before this second, so the scored charts keep exactly the history they have without it.
++  function pair(s,source,now) {
++    const p=s.pos;
++    if(!p || !['CE','PE'].includes(p.rr) || !valid(p.strike)) return null;
++    const sides=[p.rr,p.rr==='CE'?'PE':'CE'], ours=!p.expiry || p.expiry===s.w0, hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
++    const usable=ours && source?.marks && source.expiry===s.w0 && source.generation===s.reconnects && Number.isInteger(source.generation) && s.published_s-source.made<=3.5;
++    for(const key of shown.keys()) if(!sides.some(rr=>key===p.strike+'|'+rr)) shown.delete(key);
++    const read=rr=>{
++      const key=p.strike+'|'+rr, px=usable?mark(s,source,key,now):null, token=SHOWN+key, scored=desks.get(key);
++      let d=shown.get(key)||null;
++      // Left from an earlier trade or another day: begin again from the scored chart.
++      if(d && (d.hard!==hard || now-d.t>HORIZON || scored?.hard===hard && scored.t>d.t+5)){ shown.delete(key); d=null; }
++      if(px){
++        if(!d && scored) d=structuredClone(scored);
++        if(d) desks.set(token,d);
++        try{ d=observe(s,now-Math.floor(s.published_s)+Math.floor(source.marks[key][1]),px,token); shown.set(key,d); }
++        finally{ desks.delete(token); }
++      }
++      return {strike:p.strike,side:rr,price:d?d.px:null,age:d?Math.max(0,now-d.t):null,above:d?next(d,1):null,below:d?next(d,-1):null,
++        why:d?null:ours?'waiting for a price':'other expiry, no chart'};
++    };
++    return {own:read(sides[0]),other:read(sides[1])};
++  }
+   function structure(s,side,now,source,more) {
+     let pos=0,neg=0,quality=0,matched=0,available=0,resolved=0;
+@@ -416,4 +455,5 @@
+     const units=x=>sigma?' ('+(x/sigma).toFixed(1)+'σ)':'';
+     const record={sigma15:sigma};
++    const held2=pair(s,source,now);
+     // Coverage is evidence, never a count of levels. Each side of each chart
+     // owns half that chart's share and uses the tested fraction of it.
+@@ -591,5 +631,5 @@
+         'No level '+(direction>0?'above':'below')+' in view';
+     }
+-    const facts={badges:badges.slice(0,10).map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler};
++    const facts={badges:badges.slice(0,10).map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler,...(held2?{pair:held2}:{})};
+     if(!quality){
+       const need=!available&&!d ? 'Fresh option and futures prices are unavailable.' :
+--- a/apex/static/insights.js
++++ b/apex/static/insights.js
+@@ -273,5 +273,6 @@
+     if(map) nearMap={v:map,at};
+     else if(nearMap && at>=nearMap.at && at-nearMap.at<OLD_S && (!m.levels || m.levels.at<nearMap.at)) m.levels={v:{...nearMap.v,line:room(nearMap.v,a.side)},at:nearMap.at};
+-    for(const [k,v] of [['levels',map&&{...map,line:room(map,a.side)}],['oi',rows[3]?.facts?.oi],['tilt',rows[5]?.facts?.tilt]]) if(v) m[k]={v,at};
++    for(const [k,v] of [['levels',map&&{...map,line:room(map,a.side)}],['oi',rows[3]?.facts?.oi],['tilt',rows[5]?.facts?.tilt],
++      ['pair',s.pos&&(rows[4]?.facts?.pair||a.rows?.[4]?.facts?.pair)]]) if(v) m[k]={v,at};
+     const q=frame?.pack?.analysis?.queue, r=q?.result, p=s.pos;
+     if(p && q?.held===true && q.k===p.strike+'|'+p.rr && q.qty===p.qty && Number.isFinite(r?.buyFee) && Number.isFinite(r?.sellFees))
+@@ -360,5 +361,5 @@
+       cost:has&&p&&m.cost?m.cost:null,avwap:has&&m.steps?m.steps.map(x=>({label:x.label,state:x.state})):[],
+       stocks:said1('stocks',closed||cash?'Cash market closed at 15:30':'Waiting for the stocks'),queue:said1('queue',closed?'Session closed':'Waiting for order changes'),
+-      levels:has?mem(m.levels):null,oi:has?mem(m.oi):null,tilt:has?mem(m.tilt):null,
++      levels:has?(p&&m.pair?{price:null,above:null,below:null,line:'',ageMs:null,...mem(m.levels),pair:mem(m.pair)}:mem(m.levels)):null,oi:has?mem(m.oi):null,tilt:has?mem(m.tilt):null,
+       other:oFresh?{strike:pick.other.strike,side:pick.other.side,shown:whole(o.share.total),word:o.call.n>=callCfg.min?o.said.badge:'TOO FEW ANSWERS',tone:o.call.n>=callCfg.min?words[o.said.bucket]||'none':'none'}:null});
+   }
+--- a/apex/static/live-card.js
++++ b/apex/static/live-card.js
+@@ -169,4 +169,12 @@
+     const lv = v?.levels || v?.['+levels'], gap = q => num(lv.price) ? Math.abs(Math.round(q.at) - Math.round(lv.price)) : Math.round(q.away), to = (q, way) => q && num(q.away) && num(q.at) ? `${way} ${gap(q) ? gap(q) + ' to' : 'at'} ${inr.format(q.at)}` : '';
+     const room = [to(lv?.above, '▲'), to(lv?.below, '▼')].filter(Boolean).join(' · '), age = num(lv?.ageMs) && lv.ageMs >= 1000 * LIM.say && !over ? ' · ' + ago(lv.ageMs / 1000) + ' old' : '';
++    // Held: the next level above and below for the option itself and for the other side of its strike, in rupees. ● = has held before, ○ = has not.
++    // "at" = the price stands at that level. Paise only within a rupee of a level, and then for both, so that no level seems to be the price.
++    const two1 = held && !over ? lv?.pair : null, one = q => {
++      if (!q) return ''; const name = q.side === 'CE' ? 'CALL' : 'PUT'; if (!num(q.price)) return `${name} ${txt(q.why) || 'waiting'}`;
++      const next = [['▲', q.above], ['▼', q.below]].filter(x => num(x[1]?.at)), fine = x => q.price < 20 || Math.abs(x - q.price) < 1, say = (x, f) => f ? +x.toFixed(1) : Math.round(x);
++      return [name, say(q.price, q.price < 20 || next.some(x => fine(x[1].at))), ...next.map(([w, l]) => (l.here ? 'at ' : w) + say(l.at, fine(l.at)) + (l.tested ? '●' : '○')), num(q.age) && q.age >= LIM.say ? '(' + ago(q.age) + ')' : ''].filter(Boolean).join(' ');
++    };
++    const opt = two1 ? [one(two1.own), one(two1.other)].filter(Boolean).join(' · ') : '';
+     const day1 = num(t?.today?.rs) ? rs(t.today.rs) : DASH, r = t?.receipt, sign = x => !num(x) ? '' : Math.round(x) > 0 ? 'for' : Math.round(x) < 0 ? 'against' : '';
+     const cand = v && !v.held && leg(v) && state(v.state) === 'live', next = cand && num(v.total) && enough(v);
+@@ -175,5 +183,5 @@
+     return [done ? { label: 'NEXT CANDIDATE, NOT BOUGHT', text: over ? DASH : next ? `${txt(v.shown)} ${leg(v)}` : cand ? leg(v) : 'Waiting', more: over ? '' : next ? txt(v.word) : cand ? 'waiting for answers' : '', tone: '', tip: '' } :
+       !held ? { label: 'LAST TRADE', text: r && num(r.rs) ? rs(r.rs) : 'None yet today', more: r ? leg(r) : '', tone: sign(r?.rs), tip: r ? txt(r.text) + ' · ' + txt(r.detail) : '' } : { label: 'TODAY' + dayBack(t).replace('Day best', ' · BEST'), text: day1, more: won(t), tone: sign(t?.today?.rs), tip: dayBack(t) ? `Closed trades only, after charges. The best total was at ${txt(t.dayBestAt).slice(0, 5)}. The trade held now is not in it.` : '' },
+-      { label: 'FUTURES LEVELS' + (num(lv?.price) && !over ? ' · NOW ' + inr.format(Math.round(lv.price)) : ''), text: over ? 'Market reading ended' : room || (lv ? 'No level near' : 'Waiting for the levels'), more: over ? '' : age.slice(3), tone: '', tip: txt(lv?.line) },
++      { label: 'FUTURES LEVELS' + (num(lv?.price) && !over ? ' · NOW ' + inr.format(Math.round(lv.price)) : ''), text: over ? 'Market reading ended' : room || (lv && (num(lv.price) || !lv.pair) ? 'No level near' : 'Waiting for the levels'), more: over ? '' : [opt, age.slice(3)].filter(Boolean).join(' · '), long: !!opt, tone: '', tip: [txt(lv?.line), opt && 'Below it the option you hold and the other side of its strike: price, next level above and below, in rupees. ● has held before, ○ has not. In brackets: how old that price is.'].filter(Boolean).join(' · ') },
+       { label: 'MARKET' + (v?.stocks?.line && !over && leg(v) && leg(v) !== on ? ' FOR ' + leg(v) : ''), text: over ? 'Market reading ended' : stock || 'Waiting for the stocks', more: two ? '' : orders, long, tone: '', tip: [stock, two && orders].filter(Boolean).join(' · ') }];
+   }

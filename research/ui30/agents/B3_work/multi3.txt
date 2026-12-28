@@ -1,0 +1,14 @@
+picture D:\ApexOptions\research\ui30\agents\B3_work\z_stall.png
+#feed => "No new data"
+#stale => "DISCONNECTED — prices frozen, reconnecting"
+#pbtag => ""
+#daypnl => "+₹26,389 with this trade"
+eval "233 points, 300 s"
+picture D:\ApexOptions\research\ui30\agents\B3_work\z_chart.png
+#waits => "Pullback after a strong Nifty move\nafter this trade is sold\nBreak of the first 45 minutes' range\nin a trade\n\nBuys until 14:45 · no signal skipped today"
+#tracehint => "15-s move −0.8 pts, normal 5.0 · Bank Nifty z −2.9 · lag today —"
+#fut => ""
+eval 0
+picture D:\ApexOptions\research\ui30\agents\B3_work\z_acc.png
+#liveAccounts => "Paper accounts · 0/4 loaded\nAll-in · gross P&L on closed trades\nPair · Pullback first, Opening range second\nUnavailable\n—\nOriginal Summit\nUnavailable\n—\nExits + Pressure\nUnavailable\n—\nAdvanced Entry\nUnavailable\n—"
+64 passed, 8 skipped in 199.90s (0:03:19)

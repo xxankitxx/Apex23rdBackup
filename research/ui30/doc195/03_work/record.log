@@ -1,0 +1,22 @@
+apex_edge trades 99 lost 46 won 53 days 34 average 3.22 %
+spot_orb45 trades 47 lost 16 won 31 days 39 average 3.72 %
+left out, price does not match: 11  closed before 30/60/120 s: [0, 4, 16] of them won [0, 3, 8]
+== MAIN
+ 30s 0-2      lost  22 won  21 of  43  days 25  won  48.8 % (95 % 33-62; 90 % 36-60)  average result  +1.67 % (-3.5 to +7.1)  stood at -0.9 %
+ 30s 2-5      lost  16 won  16 of  32  days 22  won  50.0 % (95 % 33-69; 90 % 36-66)  average result  +0.33 % (-5.0 to +5.1)  stood at -2.9 %
+ 30s >5       lost   3 won   1 of   4  days  4  won  25.0 % (95 % 0-75; 90 % 0-50)  average result -15.86 % (-46.3 to +10.4)  stood at -6.9 %
+ 30s red      lost  41 won  38 of  79  days 34  won  48.1 % (95 % 38-57; 90 % 40-56)  average result  +0.24 % (-4.0 to +4.3)  stood at -2.0 %
+ 30s not red  lost  15 won  40 of  55  days 30  won  72.7 % (95 % 61-85; 90 % 63-83)  average result  +8.05 % (+4.3 to +11.7)  stood at +2.7 %
+ 30s all      lost  56 won  78 of 134  days 40  won  58.2 % (95 % 51-66; 90 % 52-65)  average result  +3.45 % (+0.8 to +6.3)  stood at -0.0 %
+ 60s 0-2      lost  13 won  16 of  29  days 21  won  55.2 % (95 % 39-72; 90 % 41-70)  average result  +5.47 % (-2.2 to +15.0)  stood at -1.0 %
+ 60s 2-5      lost  14 won  15 of  29  days 19  won  51.7 % (95 % 32-70; 90 % 35-67)  average result  -1.09 % (-8.0 to +4.2)  stood at -3.2 %
+ 60s >5       lost   7 won   7 of  14  days 11  won  50.0 % (95 % 29-75; 90 % 33-73)  average result  -2.14 % (-14.0 to +7.4)  stood at -7.1 %
+ 60s red      lost  34 won  38 of  72  days 33  won  52.8 % (95 % 44-61; 90 % 46-60)  average result  +1.35 % (-2.6 to +5.5)  stood at -3.1 %
+ 60s not red  lost  20 won  38 of  58  days 29  won  65.5 % (95 % 54-78; 90 % 56-76)  average result  +6.00 % (+2.6 to +9.3)  stood at +3.9 %
+ 60s all      lost  54 won  76 of 130  days 39  won  58.5 % (95 % 50-66; 90 % 52-65)  average result  +3.42 % (+0.7 to +6.3)  stood at +0.0 %
+120s 0-2      lost   7 won  10 of  17  days 16  won  58.8 % (95 % 37-81; 90 % 41-76)  average result  +2.01 % (-5.5 to +8.7)  stood at -0.9 %
+120s 2-5      lost  11 won  18 of  29  days 20  won  62.1 % (95 % 46-79; 90 % 48-76)  average result  +3.55 % (-3.5 to +12.2)  stood at -3.3 %
+120s >5       lost  10 won  10 of  20  days 16  won  50.0 % (95 % 32-68; 90 % 35-65)  average result  +1.92 % (-6.8 to +8.9)  stood at -7.5 %
+120s red      lost  28 won  38 of  66  days 36  won  57.6 % (95 % 47-68; 90 % 49-66)  average result  +2.66 % (-1.4 to +7.0)  stood at -4.0 %
+120s not red  lost  20 won  33 of  53  days 25  won  62.3 % (95 % 50-75; 90 % 52-73)  average result  +4.87 % (+1.3 to +8.6)  stood at +4.3 %
+120s all      lost  48 won  71 of 119  days 39  won  59.7 % (95 % 52-67; 90 % 53-66)  average result  +3.64 % (+0.7 to +6.6)  stood at -0.3 %

@@ -1,0 +1,5 @@
+different trades 27619 | with saved quotes 27501 | lost 15289 | never above cost, in every copy 4752 | 5 % up, in every copy 1704 in at least one 1704
+first copy only: lost 15289 never 4755 5 % up 1704 = 11 %
+trades in more than one book 7330 | most books with one and the same trade 55 ('2026-12-22', 'NIFTY|OPT|2026-12-22|25500|PE', np.float64(1797911925.01428), np.float64(1797912022.0671844)) | rows that are repeats 23503 = 46 % of all rows
+pass for one book, fail for another 61 | of these where only the mark differs 58
+30 sessions: different trades 23363 lost 12944 | docs/193: 23,332 and 13,281 lost

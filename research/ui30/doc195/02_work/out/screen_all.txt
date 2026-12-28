@@ -1,0 +1,40 @@
+files with trades 46 rows 51122 books with trades 170
+334: observed 334 | rows with no stored sale time, by day {'2026-10-19': 366} | account rows of 19 Oct 20
+
+distinct executions 31667 | pass the document screen 28836 losers among them 16300 | pass the repaired screen 29932
+ document: removes 1347 of 13883 winners = 9.7 %, 1484 of 17784 losers = 8.3 %; mean result kept -0.26 %, removed +0.30 %
+ repaired: removes 854 of 13883 winners = 6.2 %, 881 of 17784 losers = 5.0 %; mean result kept -0.28 %, removed +1.00 %
+ document screen, removed share of winners minus losers, 95 % by days [0.4 2.4] points; mean result removed minus kept 95 % [-0.2   1.27]
+ thrown out for price only 1249 : price rose in that second 695 won 47.5 % mean -0.77 | fell 554 won 39.9 % mean -0.75 | kept won 43.5 %
+
+five points when a quote carried up to 5 s is allowed
+                                        all, age 0   all, up to 5 s       282, age 0   282, up to 5 s   333, no frozen
+trades                                         334              334              282              282              333
+winners                                        128              128              108              108              128
+losers                                         206              206              174              174              205
+winner share %                                38.3             38.3             38.3             38.3             38.4
+sum Rs                                      141351           141351           151776           151776           141623
+1 first mark red, winners           99/128 = 77.3%  100/128 = 78.1%   88/108 = 81.5%   89/108 = 82.4%   99/128 = 77.3%
+1 first mark red, losers           161/206 = 78.2%  164/206 = 79.6%  143/174 = 82.2%  146/174 = 83.9%  161/205 = 78.5%
+1 median first mark, winners                 -0.44            -0.44            -0.44            -0.44            -0.44
+1 median first mark, losers                  -0.39            -0.41             -0.4            -0.43            -0.39
+2 red at 60 s on full size                      92               92               80               80               92
+2 of these lost                           69 = 75%         69 = 75%         64 = 80%         64 = 80%         69 = 75%
+2 real exit minus mark Rs                   116691           116691            47456            47456           116691
+2 same, biggest left out                     24130            24130           -45104           -45104            24130
+2 not red at 60 s                               78               78               71               71               78
+2 of these lost                           26 = 33%         26 = 33%         23 = 32%         23 = 32%         26 = 33%
+3 losers never green                            38               38               33               33               38
+3 small green, peak <5%                         93               93               84               84               93
+3 losers that reached +5%                       75               75               57               57               74
+3 same on full size                             63               63               50               50               62
+4 losers with a sized ask                      200              200              172              172              200
+4 cheaper seen                                 180              180              155              155              180
+4 enough to erase the loss                      27               27               24               24               27
+5 days                                          46               46               44               44               46
+5 days ever above zero                          29               29               27               27               29
+5 of these ended at or below zero               12               12               11               11               12
+
+real	0m37.066s
+user	0m0.123s
+sys	0m0.342s

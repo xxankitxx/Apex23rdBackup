@@ -1,0 +1,17 @@
+                            n  marks  expected  days    hold
+book                                                        
+gap3_s0.4_r002              5    0.0      0.01     3   73.85
+spot_orb45_r002             6    0.0      1.04     6  832.77
+gap3_s0.4_r003             10    0.0      0.13     8   65.55
+spot_dc12_t12_first_r002   16    0.0      0.11     2   94.47
+gap5_s0.4                  19    0.0      0.71    11   49.78
+m2.0_s0.5_tvfast           45    0.0      1.02    27   44.12
+m2.0_s0.5_bookexit         65    0.0      1.14    28   24.11
+s01_ctl_sfut              250    0.0      3.05    30   48.02
+                 n  marks  expected  days    hold
+book                                             
+s01_ctl_cash   241    1.0      2.57    29   51.10
+s01_transmit   431    7.0      3.33    31   31.21
+s03_recruit   2957   23.0     20.05    31   29.04
+random_entry   256   18.0     20.51    46  207.65
+all ordinary books: trades 39569 marked 2314

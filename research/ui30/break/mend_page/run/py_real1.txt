@@ -1,0 +1,131 @@
+......................................................................F. [ 76%]
+......................                                                   [100%]
+================================== FAILURES ===================================
+____________ test_the_page_shows_the_engines_own_rows_as_one_story ____________
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-610/test_the_page_shows_the_engine0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F293145CD0>
+
+    def test_the_page_shows_the_engines_own_rows_as_one_story(tmp_path, monkeypatch):
+        """The rows the engine code produces, through the publish whitelist and JSON, into the real app.js render
+        functions (tests/ideas184_accounts.cjs --cases). Unit tests on either side alone would not catch a key that is
+        computed but never published, or published under another name."""
+        import os
+        import shutil
+        import subprocess
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts published
+        cases = [
+            _engine_case("worked example, both legs through the order book", expect={
+                # 25 Dec: results are whole rupees on the page, the exact figure is the tooltip
+                "receipt": ['<b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>', "rule price +\u20b95,850 \u00b7 +6.00 pts",
+                            "\u20b997,663 paid for premium", "\u20b968 buy charge", "\u20b997,730 debited"],
+                "flat": ["\u20b998,424 ready", "1 trade today, 0 won \u00b7 1 lost after charges"],
+                "headline": ['>\u2212\u20b91,576 today</span>', 'title="After charges'],
+                "summary": ["1 trade \u00b7 0 won \u00b7 1 lost", "Cash checked"],
+                "card": ["1 closed \\u00b7 1 lost \\u00b7 0 won", "-\\u20b91,576.25", "cash reconciles", "1 rule gain \u2192 cash loss"],
+                "cards": ["P&amp;L after charges at order-book prices, closed trades"]}),
+            _engine_case("buy at the top quote", asks=((100., 130),), expect={
+                "receipt": ["buy top quote \u00b7 sell order book", "buy packet age 0.1 s, quote age unverified"],
+                "cards": ["1 leg not through the order book"]}),
+            _engine_case("sale at the top quote", bids=((99., 130),), expect={
+                "receipt": ["buy order book \u00b7 sell top quote"]}),
+            _engine_case("sale with no quote", exit_px=90., quote=False, expect={
+                "receipt": ["buy order book \u00b7 sell no quote (rule price)", "no quote for the contract"],
+                "card": ["1 unpriced"]}),
+            _engine_case("purchase with no quote", spoil_buy="no quote", expect={
+                "receipt": ["buy no quote (rule price) \u00b7 sell order book"]}),
+            _engine_case("recovery adjustment after a normal loss", second=dict(exit_px=110.), expect={
+                "summary": ["2 trades \u00b7 0 won \u00b7 1 lost", "1 adjustment", "Cash checked"],
+                "card": ["cash reconciles \u00b7 1 adjustment"]}),
+            _engine_case("older session (22 Dec): rule prices, as before", day=BEFORE),
+        ]
+        worked = cases[0]
+        assert worked["row"]["basis"] == "net_order_book" and worked["row"]["estimated"] is False
+        assert worked["row"]["gross"] == worked["row"]["capital_change"] == -1576.25
+        assert worked["row"]["acct"] == worked["book"]["acct"] == worked["variants"][0]["acct"]
+        assert worked["trades"][0]["fill_in_age"] is None and cases[1]["trades"][0]["fill_in_age"] == 0.1
+        assert cases[1]["row"]["basis"] == "net_estimated" and cases[1]["row"]["estimated"] is True
+        assert cases[-1]["row"]["basis"] == "gross_source_prices" and cases[-1]["row"]["acct"] is None
+        assert "acct" not in cases[-1]["book"] and cases[-1]["trades"][0]["true_fill"] is None
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps(cases), encoding="utf-8")
+        here = os.path.dirname(os.path.abspath(__file__))
+        run = subprocess.run([node, os.path.join(here, "ideas184_accounts.cjs"), "--cases", str(path)],
+                             capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-6000:]
+E       AssertionError: node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAIL engine row: sale at the top quote
+E         AssertionError [ERR_ASSERTION]: <tr class="t r-TEST loss ce">
+E               <td class="when">10:00 \u2192 10:00<small>59s</small></td><td class="bk" title="spot_pb45">Filler</td><td class="ct">25000 CALL</td>
+E               <td class="r rs down" title="\u2212\u20b91,414.06 \xb7 best-price estimate">\u2212\u20b91,414<small>best-price estimate</small></td>
+E               <td class="why" title="TEST exit"><details class="tt-more"><summary>TEST exit</summary><small>TEST exit<br>15 lots, 975 units \xb7 \u20b997,663 paid \xb7 100.17 \u2192 99.00<br>after charges \xb7 buy order book \xb7 sell top quote \xb7 <span class="chip warn" title="no order-book frame covers the whole quantity within the timing checks">estimated</span><br>rule 97.00 \u2192 103.00 \xb7 rule price +\u20b95,850 \xb7 +6.00 pts \xb7 +6.2% \xb7 before charges<br>Capital after \u20b998,586</small></details></td>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:350:5
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:332:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAIL engine row: sale with no quote
+E         AssertionError [ERR_ASSERTION]: <tr class="t r-TEST loss ce">
+E               <td class="when">10:00 \u2192 10:00<small>59s</small></td><td class="bk" title="spot_pb45">Filler</td><td class="ct">25000 CALL</td>
+E               <td class="r rs down" title="\u2212\u20b910,172.21 \xb7 unpriced">\u2212\u20b910,172<small>unpriced</small></td>
+E               <td class="why" title="TEST exit"><details class="tt-more"><summary>TEST exit</summary><small>TEST exit<br>15 lots, 975 units \xb7 \u20b997,663 paid \xb7 100.17 \u2192 90.00<br>after charges \xb7 buy order book \xb7 sell no quote (rule price) \xb7 <span class="chip warn" title="no quote for the contract; no fresh two-sided quote">estimated</span><br>rule 97.00 \u2192 90.00 \xb7 rule price \u2212\u20b96,825 \xb7 \u22127.00 pts \xb7 \u22127.2% \xb7 before charges<br>Capital after \u20b989,828</small></details></td>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:350:5
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:332:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAIL engine row: purchase with no quote
+E         AssertionError [ERR_ASSERTION]: <tr class="t r-TEST win ce">
+E               <td class="when">10:00 \u2192 10:00<small>59s</small></td><td class="bk" title="spot_pb45">Filler</td><td class="ct">25000 CALL</td>
+E               <td class="r rs up" title="+\u20b91,512.64 \xb7 unpriced">+\u20b91,513<small>unpriced</small></td>
+E               <td class="why" title="TEST exit"><details class="tt-more"><summary>TEST exit</summary><small>TEST exit<br>15 lots, 975 units \xb7 \u20b994,575 paid \xb7 97.00 \u2192 98.83<br>after charges \xb7 buy no quote (rule price) \xb7 sell order book \xb7 <span class="chip warn" title="no quote for the contract; no fresh two-sided quote">estimated</span><br>rule 97.00 \u2192 103.00 \xb7 rule price +\u20b95,850 \xb7 +6.00 pts \xb7 +6.2% \xb7 before charges<br>Capital after \u20b91,01,513</small></details></td>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:350:5
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:332:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAIL engine row: recovery adjustment after a normal loss
+E         AssertionError [ERR_ASSERTION]: <tr class="t r-TEST  ce">
+E               <td class="when">10:00 \u2192 10:00<small>59s</small></td><td class="bk" title="spot_pb45">Filler</td><td class="ct">25000 CALL</td>
+E               <td class="r rs down" title="\u2212\u20b91,576.25 \xb7 recovery adjustment">\u2212\u20b91,576<small>recovery adjustment</small></td>
+E               <td class="why" title="TEST exit"><details class="tt-more"><summary>TEST exit</summary><small>TEST exit<br>15 lots, 975 units \xb7 \u20b997,663 paid \xb7 100.17 \u2192 98.83<br>after charges \xb7 buy order book \xb7 sell order book \xb7 <span class="chip">recovery adjustment</span><br>rule 97.00 \u2192 110.00 \xb7 rule price +\u20b912,675 \xb7 +13.00 pts \xb7 +13.4% \xb7 before charges<br>Capital after \u20b996,847</small></details></td>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:350:5
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:332:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_accounts.py:401: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ideas184_accounts.py::test_the_page_shows_the_engines_own_rows_as_one_story
+1 failed, 93 passed in 105.99s (0:01:45)

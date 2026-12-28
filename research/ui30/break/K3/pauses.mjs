@@ -1,0 +1,5 @@
+import fs from 'node:fs';import path from 'node:path';import zlib from 'node:zlib';import {patch} from '../../rig/patch.mjs';
+const hh=t=>new Date((t+19800)*1000).toISOString().slice(11,19);
+for(const tape of ['apex','orb','loss','ce']){const dir='D:/ApexOptions/research/ui30/rig/tape/'+tape,head=JSON.parse(fs.readFileSync(dir+'/head.json','utf8'));let s=null,prev=null,open=null,n=0;const gaps=[],p=[],age=[];
+  for(const [,m] of head.minutes)for(const l of zlib.gunzipSync(fs.readFileSync(path.join(dir,m+'.gz'))).toString('utf8').split('\n')){const r=JSON.parse(l);if(!r.s)continue;s=patch(s,r.s);n++;if(prev&&s.published_s-prev>2)gaps.push(hh(prev)+' '+(s.published_s-prev).toFixed(1)+' s');prev=s.published_s;const q=!!s.conductor?.inputs?.paused||!!s.blackout?.on;if(q&&!open)open=[s.published_s,s.conductor?.inputs?.why||s.blackout?.why];if(!q&&open){p.push(hh(open[0])+'-'+hh(s.published_s)+' '+(s.published_s-open[0]).toFixed(0)+' s '+open[1]);open=null;}}
+  console.log(tape,n,'publications | gaps over 2 s:',gaps.join(', ')||'none','| pauses:',p.join(' ; ')||'none',open?'open '+hh(open[0]):'');}

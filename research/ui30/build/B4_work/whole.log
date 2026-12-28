@@ -1,0 +1,28 @@
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\whole.png
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\whole_60s.png
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\whole_150s.png
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\whole_240s.png
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\whole_300s.png
+picture D:\ApexOptions\research\ui30\build\B4_work\shots\whole_352s.png
+during the watch [
+ "0s flat  | +30 | ▲ TAKE | 3 of 6 answered | live | +₹34,149 | The line starts at the purchase | pieces 0 | holes ",
+ "28s pending  | – | WAITING |  | live | +₹34,149 | The line starts at the purchase | pieces 0 | holes ",
+ "29s held  | +36 | ▲ HOLD | 3 of 9 answered | live | −₹261 | Waiting for all the answers | pieces 1 | holes ",
+ "32s held  | +33 | ▲ HOLD | 5 of 9 answered | live | −₹388 | Waiting for all the answers | pieces 1 | holes ",
+ "64s held  | +36 | ▲ HOLD | 5 of 9 answered | live | −₹6,683 | ▲ 1 up since bought · then +35 | pieces 32 | holes ",
+ "95s held  | +37 | ▲ HOLD | 5 of 9 answered | live | −₹7,655 | ▲ 2 up since bought · then +35 | pieces 63 | holes ",
+ "126s held  | +33 | ▲ HOLD | 5 of 9 answered | live | −₹7,105 | ▼ 2 down since bought · then +35 | pieces 99 | holes ",
+ "139s held stop | +35 | ▲ HOLD | 5 of 9 answered | live | −₹10,739 | ● No change since bought · then +35 | pieces 109 | holes ",
+ "158s held stop | +37 | ▲ HOLD | 5 of 9 answered | live | −₹10,781 | ▲ 2 up since bought · then +35 | pieces 130 | holes ",
+ "172s held  | +37 | ▲ HOLD | 5 of 9 answered | live | −₹7,950 | ▲ 2 up since bought · then +35 | pieces 140 | holes ",
+ "189s held  | +41 | ▲ HOLD | 5 of 9 answered | live | −₹9,767 | ▲ 6 up since bought · then +35 | pieces 161 | holes ",
+ "196s held stop | +40 | ▲ HOLD | 5 of 9 answered | live | −₹10,105 | ▲ 5 up since bought · then +35 | pieces 166 | holes ",
+ "221s held stop | +36 | ▲ HOLD | 5 of 9 answered | live | −₹9,936 | ▲ 1 up since bought · then +35 | pieces 191 | holes ",
+ "252s held stop | +36 | ▲ HOLD | 5 of 9 answered | live | −₹11,077 | ▲ 1 up since bought · then +35 | pieces 223 | holes ",
+ "264s sold  | +38 | AT THE SALE | 5 of 9 answered | live | −₹13,464 | ▲ 3 up since bought · then +35 | pieces 233 | holes ",
+ "284s sold  | +38 | AT THE SALE | 5 of 9 answered | live | −₹13,464 | ▲ 3 up since bought · then +35 | pieces 233 | holes ",
+ "315s sold  | +38 | AT THE SALE | 5 of 9 answered | live | −₹13,464 | ▲ 3 up since bought · then +35 | pieces 233 | holes ",
+ "346s sold  | +38 | AT THE SALE | 5 of 9 answered | live | −₹13,464 | ▲ 3 up since bought · then +35 | pieces 233 | holes ",
+ "samples 671, health said WRONG while the card showed the view: 0"
+]
+watched 355 s, 3399 samples, 0 redraws in place, longest gap 870 ms: 0 appear/vanish/empty/grey events, 0 height changes -> D:\ApexOptions\research\ui30\build\B4_work\shots\whole_watch.json

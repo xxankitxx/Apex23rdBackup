@@ -1,0 +1,860 @@
+{
+ "fit_pending_apex_edge_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#pos .pb-pending SPAN",
+    "text": "· triggered at 10:14:59 by Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Pending via Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "fit_pending_apex_edge_768": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#pos .pb-pending SPAN",
+    "text": "· triggered at 10:14:59 by Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Pending via Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "fit_pending_apex_edge_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#pos .pb-pending SPAN",
+    "text": "· triggered at 10:14:59 by Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Pending via Pullback after a strong Nifty move",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "apex_edge",
+    "code": [
+     "apex_edge"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "fit_held_spot_dc12_t12_first_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via 12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via 12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the spot_dc12_t12_first book)",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by spot_dc12_t12_first"
+ },
+ "fit_held_spot_dc12_t12_first_768": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via 12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via 12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the spot_dc12_t12_first book)",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by spot_dc12_t12_first"
+ },
+ "fit_held_spot_dc12_t12_first_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via 12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via 12-minute range break, bought at first touch",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the spot_dc12_t12_first book)",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_dc12_t12_first",
+    "code": [
+     "spot_dc12_t12_first"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by spot_dc12_t12_first"
+ },
+ "fit_held_spot_ft_prem10_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via 12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via 12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the spot_ft_prem10 book)",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by spot_ft_prem10"
+ },
+ "fit_held_spot_ft_prem10_768": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via 12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via 12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the spot_ft_prem10 book)",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by spot_ft_prem10"
+ },
+ "fit_held_spot_ft_prem10_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via 12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".pb-id .pb-book B",
+    "text": "12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN B",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": ".v-from SPAN I",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#champ",
+    "text": "Pair · Pullback first, Opening range second · Holding via 12-minute range break, +10 % / -10 % exit",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the spot_ft_prem10 book)",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .ENTRY SPAN",
+    "text": "BUY 25 lots NIFTY 23550 CE (2026-11-26) @ 142.50 · signal · via spot_ft_prem10",
+    "code": [
+     "spot_ft_prem10"
+    ],
+    "cut": false
+   }
+  ],
+  "reloaded": "Trade given by spot_ft_prem10"
+ },
+ "fit_sold_t28_nohigh_1536": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via Gap guard, skips an option near its hi",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Gap guard, skips an option near its high",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the t28_nohigh book)",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "Gap guard, skips an option near its high",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "fit_sold_t28_nohigh_768": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via Gap guard, skips an option near its hi",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Gap guard, skips an option near its high",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the t28_nohigh book)",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "Gap guard, skips an option near its high",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "fit_sold_t28_nohigh_390": {
+  "title": "ApexOptions",
+  "out": [
+   {
+    "where": "#tradeflash SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via Gap guard, skips an option near its hi",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".v-right .v-books .v-book",
+    "text": "Gap guard, skips an option near its high",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": "#voicecard DIV .v-recent",
+    "text": "Last: 10:06 exit Break of the first 45 minutes' range (spot_orb45) 9.2 %",
+    "code": [
+     "spot_orb45"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-b",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "UL LI .ref-w",
+    "text": "Busy (the t28_nohigh book)",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "TBODY .t .bk",
+    "text": "Gap guard, skips an option near its high",
+    "code": null,
+    "cut": false
+   },
+   {
+    "where": ".t .bk SMALL",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#books .book .n",
+    "text": "conductor_pp",
+    "code": [
+     "conductor_pp"
+    ],
+    "cut": false
+   },
+   {
+    "where": "#ev .EXIT SPAN",
+    "text": "CE 23550 25 lots · 142.50 → 150.00 = +7.50 pts / ₹+4,687 · TARGET · via t28_nohigh",
+    "code": [
+     "t28_nohigh"
+    ],
+    "cut": false
+   }
+  ]
+ }
+}

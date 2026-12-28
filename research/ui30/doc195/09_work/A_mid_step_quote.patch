@@ -1,0 +1,32 @@
+--- a/apex/engine/dashboard_evidence.py
++++ b/apex/engine/dashboard_evidence.py
+@@ -4,6 +4,11 @@
+ from .. import config
+ 
+ 
++# The engine reads its clock first and copies the feed table a moment later. A quote that lands in between is stamped up to a
++# few thousandths of a second after `now`: it is the newest quote there is, not a missing one.
++MID_STEP_S = .25
++
++
+ def _number(x):
+     x = float(x)
+     return x if isfinite(x) and x > 0 else None
+@@ -32,7 +37,7 @@
+         if stamp <= 0:
+             return None
+         dt = now - stamp / 1e9
+-        if dt < -1e-6:
++        if dt < -MID_STEP_S:
+             return None
+         seconds = round(dt, 4)
+         return seconds if seconds > 0 else 0
+@@ -66,7 +71,7 @@
+         state.update(fut_bid=_number(bid[fid]), fut_ask=_number(ask[fid]),
+                      fut_trade_age_s=trade_age(fid), fut_trade_stamp_s=_number(printed[fid]),
+                      fut_depth_age_s=age(depth, fid))
+-    state.update(fut_age=fut_age if fid is not None and fut_age is not None and isfinite(fut_age) and fut_age >= 0 else None,
++    state.update(fut_age=max(0., fut_age) if fid is not None and fut_age is not None and isfinite(fut_age) and fut_age >= -MID_STEP_S else None,
+                  greek_age_s=round(now - greek_stamp, 4) if greek_stamp and 0 < greek_stamp <= now else None,
+                  chain_stamp_s=chain_ns / 1e9 if chain_ns and chain_ns > 0 else None,
+                  chain_expiry=chain_expiry, lot_size=config.LOT_SIZE, published_s=now)

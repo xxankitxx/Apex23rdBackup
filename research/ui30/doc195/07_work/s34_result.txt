@@ -1,0 +1,6 @@
+  583 1_levels.patch
+   61 2_restart.patch
+  644 total
+patch 1 on the live files = the tested copies, 15 tests
+patch 2 on top of it = the tested copy, 16 tests
+git apply --check on the live tree: fine

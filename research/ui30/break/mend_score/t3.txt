@@ -1,0 +1,8 @@
+mend_score_25dec.cjs rc=0 | PASS 9 cases of the group score, 25 December
+health_card_25dec.cjs rc=0 | 14 of 14 passed
+dashboard_169.cjs rc=0 | 16 dashboard checks passed
+acceptance171.cjs rc=0 | 12/12 acceptance cases
+screen171.cjs rc=0 | PASS observer response, clock, counters, recovery and asynchronous ordering
+live187_panel.cjs rc=0 | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, 
+live_view_25dec.cjs rc=0 | 21 of 21 passed
+DONE

@@ -1,0 +1,40 @@
+c150-tcard {
+  h: 672,
+  y: 1874,
+  words: 259,
+  small: '13/73',
+  min: 11,
+  cut: [],
+  hidden: false,
+  anc: ''
+}
+c150-swatch {
+  h: 234,
+  y: 4115,
+  words: 121,
+  small: '5/17',
+  min: 11,
+  cut: [],
+  hidden: false,
+  anc: ''
+}
+c150-cmt {
+  h: 448,
+  y: 3630,
+  words: 693,
+  small: '28/183',
+  min: 11,
+  cut: [ '3 names just jumped the other way together: LT, BA' ],
+  hidden: false,
+  anc: ''
+}
+c150-voicecard {
+  h: 728,
+  y: 2883,
+  words: 246,
+  small: '7/56',
+  min: 11,
+  cut: [],
+  hidden: false,
+  anc: ''
+}

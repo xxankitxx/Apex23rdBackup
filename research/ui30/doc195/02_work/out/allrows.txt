@@ -1,0 +1,32 @@
+rows 51122 price flag (document rule) 2846 = 5.6 %
+of these: exactly the last print of the second before 2148 ; within 1 % of it or of this second 2627 ; frozen old print 34 ; still over 1 % 185
+true-fill rows 470 of which flagged 38 flagged only because of the order-book price 38
+
+rows bought on a last print more than an hour old, by day:
+            rows  books  contracts  worst_off  median_off
+day                                                      
+2026-10-19    34     12          4       53.1        23.4
+19 Oct rows 366 frozen 34 first/last time 09:31:14 12:31:46 sides {'CE': 34}
+19 Oct frozen: recorded results Rs 0 rows with zero result 34
+
+left over 1 % after repair and not frozen: 185 ; distinct purchases 117
+{'count': 185.0, 'mean': 1.35, 'std': 0.44, 'min': 1.0, '25%': 1.07, '50%': 1.23, '75%': 1.44, 'max': 3.63}
+of those left over, the exact print appears within 3 s for 32
+all rows: recorded print equals the end of this or the last second 72.0 %
+
+share of held seconds with a packet, all rows: mean 98.4 % ; median row 100.0 % ; rows under 80 % 233
+by month share kept % {'10': 97.6, '11': 98.3, '12': 98.5}
+
+no eligible quote rows:
+              day             book   time_in                            key    hold_s  opp  n_carry  age_i                                    reason
+1095   2026-10-23     futures_only  10:18:40  NIFTY|OPT|2026-10-27|22500|CE  1.800810  1.0      1.0    0.0                                      STOP
+6724   2026-11-11  n06_ctl_breadth  14:47:36  NIFTY|OPT|2026-11-17|25200|CE  2.073523  1.0      1.0    0.0                                      STOP
+9305   2026-11-16       n02_ctl_mr  14:01:08  NIFTY|OPT|2026-11-17|25100|CE  1.203583  1.0      1.0    0.0                                      STOP
+14295  2026-11-20       n02_ctl_mr  11:23:07  NIFTY|OPT|2026-11-23|25600|PE  1.105159  1.0      1.0    0.0                                      STOP
+46946  2026-12-22     p05_adaptive  12:50:06  NIFTY|OPT|2026-12-22|25200|CE  1.427437  1.0      1.0    0.0  FORECAST GONE (edge -0.155 below -0.058)
+46964  2026-12-22     p05_adaptive  13:51:10  NIFTY|OPT|2026-12-22|25350|CE  2.018991  1.0      1.0    0.0  FORECAST GONE (edge -0.098 below -0.058)
+no complete second: hold seconds max 1.88 reasons {'FORECAST GONE (edge -0': 73, 'TIME (15:00 book flatt': 18, 'STOP': 12, 'TARGET': 8, 'RECRUITMENT REVERSED (': 6}
+
+real	0m29.646s
+user	0m0.186s
+sys	0m0.327s

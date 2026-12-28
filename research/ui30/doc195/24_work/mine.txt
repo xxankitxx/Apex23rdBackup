@@ -1,0 +1,33 @@
+5¦Five companion files¦TRUE¦All five lie in docs/ and open.
+9¦Document 194 looked inside¦TRUE¦194 l.22: 4,804 looks inside eight trades; its older counts (l.137 to 242) use saved highs, lows and ends.
+9¦No replay, service¦TRUE¦The calculations in 195N import nothing of the project; the trading files were last changed before the document was written, or in names only.
+19¦No profitable replacement¦TRUE¦No rule, size or entry is proposed anywhere in the text.
+19¦No historical orders¦TRUE¦The code in 195N makes no order; it reads ledgers and prices.
+19¦All-in size, time rules¦TRUE¦paper.py 07:15, summit files 22 to 24 Dec, conductor.py and config.py 09:59 (names only, all orders the same in the parity test).
+127¦All-in size stays¦TRUE¦Nothing in sections 3, 4 or 7 asks for another size, a time wall or a halt.
+155¦The author did not flip¦TRUE¦It stands at false, insight-model.js line 11.
+321¦Value of a price limit¦TRUE¦Right as a definition. It cannot be filled in from saved data, and 193 (7,559 settings) found no waiting or limit rule that pays.
+325¦Buying at once¦TRUE¦193: a 2 % lower order missed 5,888 winners to avoid 5,956 losers.
+325¦Count the queue ahead¦NOT SETTLED¦Saved prices show the quantity at the best price, never our place in the queue.
+325¦Work out the lots again¦TRUE¦Simple arithmetic of the all-in rule; 194 l.234 says the same. Nothing needs it while no lower price is offered.
+354¦The book still decides¦TRUE¦188 l.13: the account buys and sells by its own rules, whatever the word says.
+363¦Step 4: really new days¦NOT SETTLED¦All data end on 24 Dec. New days begin on 28 Dec and nothing counts them.
+365¦Step 6: fit models offline¦TRUE¦Nothing is fitted for levels, on the page or in the engine.
+365¦Step 6: this analysis claims¦TRUE¦None is made.
+366¦Step 7: no change of orders¦TRUE¦Kept so far: no merged patch changes a trade; every patch that would stands switched off.
+366¦Step 7: no replay¦TRUE¦None was run for these checks.
+370¦No replays and no live¦TRUE¦None was run for these checks.
+376¦195A: levels, names¦TRUE¦51,122 rows, 46 dates, 334 marked as the account's; levels in 48,993, support in 48,826, resistance in 48,522.
+383¦195N and 195O¦TRUE¦209 files of 1,220 MB: 204 have the same print; five were changed by the builders afterwards (commentary.py, session_evidence.cjs and three level and score files).
+3¦The calculations only read¦TRUE¦660 lines of code, only Python's own library and numpy.
+3¦They authorise no replay¦TRUE¦Kept.
+8¦Each calculation stands¦TRUE¦Nine result files, each opened as a new file only; everything else is read.
+8¦A checker should use¦TRUE¦Kept: every agent has its own folder.
+8¦Python 3.13¦TRUE¦Python 3.13.0 and NumPy 2.4.3 are on this laptop.
+9¦195A has the break count¦TRUE¦Empty in all 51,122 rows. The columns trigger_bid and trigger_ask are empty in all rows too, which it does not say.
+11¦195K leaves the forecast¦TRUE¦2,519 rows of 22 early dates empty, 2,494 rows of 18 December dates filled.
+13¦All results hold only¦TRUE¦A fair warning: options are in the archive only because a book bought them (19), and what happens between two looks is not seen (10).
+14¦195G and 195L are paired¦TRUE¦The same order and the same money in 334 of 334 rows.
+16¦No live page or playback¦NOT SETTLED¦Nothing speaks against it, nothing in the files can show it.
+262¦Width: also a floor¦NOT SETTLED¦A proposal without a number. Nobody measured it; any new width changes the points of the score, and 11 advises against that.
+266¦The comparable floor needs¦NOT SETTLED¦The same proposal: nothing was built or measured for it.

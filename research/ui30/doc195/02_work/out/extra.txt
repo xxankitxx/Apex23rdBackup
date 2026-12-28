@@ -1,0 +1,29 @@
+best trades of all 334:
+              day      time       out    bad   bad2
+33309  2026-12-08  11:52:55  126843.0   True  False
+33305  2026-12-08  10:09:01   91603.0  False  False
+11192  2026-11-17  13:04:22   84037.0  False  False
+11194  2026-11-17  13:51:19   83177.0  False  False
+1352   2026-10-23  13:09:19   82204.0  False  False
+5556   2026-11-06  14:09:31   79154.0  False  False
+worst:
+              day      time      out    bad   bad2
+33310  2026-12-08  12:04:22 -53058.0   True  False
+33312  2026-12-08  13:28:31 -46179.0  False  False
+33308  2026-12-08  11:28:22 -37886.0  False  False
+33314  2026-12-08  14:04:51 -31909.0  False  False
+33313  2026-12-08  13:37:36 -29741.0   True  False
+40321  2026-12-15  10:03:05 -27092.0  False  False
+of the ten best trades the document screen removes 2 repaired 0
+of the ten worst 3 repaired 1
+cause of the 36: {'bucket (price moved inside the second)': 30, 'bucket, near only': 3, 'old price': 1, 'not explained': 1, 'basis (order-book price)': 1}
+account 8: purchases below the next book, Rs [192.0, 1008.0, 1115.0, 972.0, 423.0, 611.0, 465.0, 224.0] 5008 | sales below the next book, Rs [562.0, 117.0, 254.0, -341.0, 36.0, 143.0, 71.0, -72.0] 770 | both 4238 | basis {'sweep': 4, 'touch': 4}
+all distinct purchases 60 mean 0.016 too kind 33 too harsh 27
+   2026-12-23 29 0.095
+   2026-12-24 31 -0.058
+how long until the next frame: median 1.03 s, 90 % 1.59
+eight picked blindly from the 60 average as much as the account (0.61) in 0.02 % of draws
+pair           n 146 last price against the middle of the quote +0.04 % [-0.07  0.16]; ask 1-2 s later +0.18 % [0.03 0.35]; the part that came after +0.14 % [0.02 0.28]; last price above the ask 32 %
+Opening range  n 47 last price against the middle of the quote +0.37 % [0.12 0.62]; ask 1-2 s later +0.41 % [0.15 0.69]; the part that came after +0.04 % [-0.14  0.2 ]; last price above the ask 43 %
+Pullback       n 99 last price against the middle of the quote -0.12 % [-0.21 -0.04]; ask 1-2 s later +0.08 % [-0.16  0.3 ]; the part that came after +0.20 % [-0.01  0.41]; last price above the ask 26 %
+all            n 24995 last price against the middle of the quote +0.03 % [0.03 0.04]; ask 1-2 s later +0.03 % [0.02 0.05]; the part that came after +0.00 % [-0.01  0.01]; last price above the ask 32 %

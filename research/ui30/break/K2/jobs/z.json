@@ -1,0 +1,96 @@
+[
+ {
+  "name": "z_f5_in_engine",
+  "scenario": "held_win",
+  "q": {
+   "warm": 120
+  },
+  "plan": {
+   "engine": [
+    [
+     15,
+     24,
+     1
+    ]
+   ]
+  },
+  "open": -60,
+  "until": 66,
+  "texts": [
+   10,
+   14,
+   17,
+   20,
+   25,
+   28,
+   31,
+   36,
+   40,
+   45,
+   50,
+   60,
+   75,
+   90,
+   100
+  ],
+  "pics": [
+   29,
+   42
+  ],
+  "acts": [
+   {
+    "at": 27,
+    "do": "f5"
+   }
+  ]
+ },
+ {
+  "name": "z_evening",
+  "scenario": "closed",
+  "q": {},
+  "plan": {
+   "engine": [
+    [
+     -20,
+     3600
+    ]
+   ]
+  },
+  "open": -60,
+  "until": 25,
+  "acts": [
+   {
+    "at": 5,
+    "do": "f5"
+   }
+  ],
+  "texts": [
+   -30,
+   0,
+   10,
+   20
+  ],
+  "pics": [
+   15
+  ]
+ },
+ {
+  "name": "z_clock6",
+  "scenario": "held_win",
+  "q": {
+   "skew": -6
+  },
+  "plan": {},
+  "open": -60,
+  "until": 20,
+  "texts": [
+   20,
+   45,
+   60,
+   75
+  ],
+  "pics": [
+   30
+  ]
+ }
+]

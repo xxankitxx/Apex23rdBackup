@@ -1,0 +1,170 @@
+held seconds 4014 of 4014 | sold 234 | not bought 64 | figures compared 132278
+ ok held book name                4014 compared     0 differ     0 one or two publications behind
+ ok held option                   4014 compared     0 differ     0 one or two publications behind
+ ok held lots, expiry             4014 compared     0 differ     0 one or two publications behind
+ ok held HOLDING                  4014 compared     0 differ     0 one or two publications behind
+ >> held total                    4014 compared   118 differ     2 one or two publications behind
+        loss 11:08:06 "+27" must ["+26"] gap 960
+        orb 10:15:19 "+10" must ["+18"] gap 462
+        orb 10:18:08 "+59" must ["+52"] gap 566
+        ce 11:54:01 "−59" must ["0"] gap 443
+ >> held answered                 4014 compared   108 differ     0 one or two publications behind
+        apex 09:45:27 "5 of 9 answered" must ["7 of 9 answered"] gap 1523
+        orb 10:15:18 "5 of 9 answered" must ["7 of 9 answered"] gap 530
+        orb 10:17:17 "5 of 9 answered" must ["7 of 9 answered"] gap 482
+        ce 11:54:00 "4 of 9 answered" must ["null of 9 answered"] gap 600
+ >> held word                     4014 compared    30 differ     0 one or two publications behind
+        orb 10:05:59 "SPLIT" must ["HOLD"] gap 858
+        orb 10:13:06 "SPLIT" must ["HOLD"] gap 522
+        orb 10:15:18 "SPLIT" must ["HOLD"] gap 530
+        orb 10:15:27 "SPLIT" must ["HOLD"] gap 434
+ >> held FOR                      4014 compared   136 differ    10 one or two publications behind
+        loss 11:07:38 "▲ FOR 38" must ["▲ FOR 37"] gap 1001
+        orb 10:15:37 "▲ FOR 38" must ["▲ FOR 37"] gap 1055
+        orb 10:24:00 "▲ FOR 59" must ["▲ FOR 50"] gap 754
+        orb 10:25:52 "▲ FOR 38" must ["▲ FOR 37"] gap 356
+ >> held AGAINST                  4014 compared   103 differ    24 one or two publications behind
+        loss 11:08:06 "▼ AGAINST 10" must ["▼ AGAINST 11"] gap 960
+        orb 10:15:17 "▼ AGAINST 26" must ["▼ AGAINST 18"] gap 459
+        orb 10:17:15 "▼ AGAINST 8" must ["▼ AGAINST 6"] gap 289
+        ce 11:54:02 "▼ AGAINST 54" must ["▼ AGAINST 0"] gap 376
+ >> held profit rupees            4014 compared   156 differ   198 one or two publications behind
+        loss 11:10:14 "−₹9,514" must ["−₹9,387"] gap 934
+        orb 10:14:37 "+₹6,203" must ["+₹5,462"] gap 679
+        ce 11:54:13 "−₹3,879" must ["−₹2,696"] gap 865
+        ce 12:05:14 "−₹3,203" must ["−₹3,245"] gap 361
+ >> held profit per cent          4014 compared   194 differ   190 one or two publications behind
+        loss 11:08:06 "−6.9 %" must ["−7 %"] gap 960
+        apex 09:45:21 "+14.8 %" must ["+17.6 %"] gap 996
+        orb 10:24:22 "+17 %" must ["+17.8 %"] gap 659
+        ce 12:04:01 "−5 %" must ["−5.2 %"] gap 496
+ >> held best                     4014 compared     1 differ     0 one or two publications behind
+        ce 11:54:00 "best +₹4,275" must ["best +₹4,149"] gap 600
+ >> held if sold now              4014 compared  1246 differ   619 one or two publications behind
+        loss 11:07:01 "If sold now, after charges −₹859" must ["If sold now, after charges −₹1,326"] gap 955
+        orb 10:09:40 "If sold now, after charges about +₹1,417" must ["If sold now, after charges about +₹1,544"] gap 506
+        orb 10:20:22 "If sold now, after charges about +₹22,959" must ["If sold now, after charges about +₹23,816"] gap 508
+        ce 12:01:12 "If sold now, after charges about −₹6,271 · 17 s old" must ["If sold now, after charges about −₹7,318"] gap 459
+ >> held cost in and out          4014 compared  4014 differ     0 one or two publications behind
+        loss 11:06:57 "Cost in and out: not known yet" must ["Cost in and out ₹694"] gap 1003
+        apex 09:42:06 "Cost in and out ₹284" must ["Cost in and out ₹584"] gap 993
+        orb 10:13:38 "Cost in and out ₹334" must ["Cost in and out ₹607"] gap 390
+        ce 11:58:27 "Cost in and out ₹318" must ["Cost in and out ₹610"] gap 340
+ >> held price now                4014 compared   156 differ   198 one or two publications behind
+        loss 11:10:14 "NOW 142.90" must ["NOW 143.05"] gap 934
+        orb 10:14:37 "NOW 157.95" must ["NOW 157.00"] gap 679
+        ce 11:54:13 "NOW 134.10" must ["NOW 135.50"] gap 865
+        ce 12:05:14 "NOW 134.90" must ["NOW 134.85"] gap 361
+ ok held price paid               4014 compared     0 differ     0 one or two publications behind
+ >> held stop                     4014 compared   512 differ     0 one or two publications behind
+        orb 10:17:53 "" must ["STOP 159.70"] gap 934
+        orb 10:20:03 "" must ["STOP 162.72"] gap 397
+        orb 10:22:13 "" must ["STOP 167.76"] gap 511
+        orb 10:24:31 "" must ["STOP 167.76"] gap 1082
+ >> held target                   4014 compared    33 differ   166 one or two publications behind
+        orb 10:04:32 "TARGET NIFTY 25,312.6 · 55 points away" must ["TARGET NIFTY 25,312.6 · 53 points away"] gap 1011
+        orb 10:09:43 "TARGET NIFTY 25,312.6 · 58 points away" must ["TARGET NIFTY 25,312.6 · 59 points away"] gap 521
+        orb 10:15:59 "TARGET NIFTY 25,312.6 · 27 points away" must ["TARGET NIFTY 25,312.6 · 26 points away"] gap 475
+        orb 10:19:09 "TARGET NIFTY 25,312.6 · 14 points away" must ["TARGET NIFTY 25,312.6 · 13 points away"] gap 554
+ >> held time held                4014 compared   615 differ     0 one or two publications behind
+        apex 09:39:00 "Held 10m 01s · leaves in 19m 59s" must ["10m 02s","10m 03s","10m 04s"] gap 976
+        orb 10:12:39 "Held 12m 23s · leaves in 4h 47m" must ["12m 24s","12m 25s","12m 26s"] gap 558
+        orb 10:18:09 "Held 17m 54s · leaves in 4h 41m" must ["17m 55s","17m 56s","17m 57s"] gap 661
+        orb 10:26:19 "Held 26m 03s · leaves in 4h 33m" must ["26m 04s","26m 05s","26m 06s"] gap 572
+ >> held leaves in                4014 compared   171 differ     0 one or two publications behind
+        apex 09:39:00 "Held 10m 01s · leaves in 19m 59s" must ["19m 55s","19m 56s","19m 57s","19m 58s"] gap 976
+        ce 11:54:30 "Held 8m 29s · leaves in 21m 31s" must ["21m 27s","21m 28s","21m 29s","21m 30s"] gap 381
+        ce 12:06:30 "Held 20m 28s · leaves in 9m 32s" must ["9m 28s","9m 29s","9m 30s","9m 31s"] gap 681
+        ce 12:11:04 "Held 25m 02s · leaves in 4m 58s" must ["4m 53s","4m 54s","4m 55s","4m 56s"] gap 498
+ >> held capital                  4014 compared   204 differ   419 one or two publications behind
+        loss 11:10:14 "₹1,24,635" must ["₹1,24,762"] gap 934
+        orb 10:11:57 "₹1,22,411" must ["₹1,22,021"] gap 642
+        ce 11:54:05 "₹1,19,341" must ["₹1,20,735"] gap 1071
+        ce 12:05:18 "₹1,16,679" must ["₹1,16,341"] gap 387
+ >> held header profit            4014 compared   204 differ   419 one or two publications behind
+        loss 11:10:14 "+₹24,635 with this trade" must ["+₹24,762 with this trade"] gap 934
+        orb 10:11:57 "+₹22,411 with this trade" must ["+₹22,021 with this trade"] gap 642
+        ce 11:54:05 "+₹19,341 with this trade" must ["+₹20,735 with this trade"] gap 1071
+        ce 12:05:18 "+₹16,679 with this trade" must ["+₹16,341 with this trade"] gap 387
+ ok held today card               4014 compared     0 differ     0 one or two publications behind
+ >> held tile evidence            4014 compared    81 differ    19 one or two publications behind
+        loss 11:08:06 "Market evidence | ▼ −1 |  | k-against" must ["▼ −2"] gap 960
+        orb 10:15:15 "Market evidence | ▲ +3 |  | k-for" must ["▲ +2"] gap 498
+        orb 10:16:15 "Market evidence | ▲ +8 |  | k-for" must ["▲ +6"] gap 737
+        orb 10:25:22 "Market evidence | ▲ +7 |  | k-for" must ["▲ +5"] gap 953
+ >> held tile forecast            4014 compared    80 differ     6 one or two publications behind
+        apex 09:37:38 "Option forecast | ▲ +3 |  | k-for" must ["▲ +4"] gap 992
+        orb 10:15:25 "Option forecast | ▼ −6 |  | k-against" must ["▼ −4"] gap 1010
+        orb 10:16:18 "Option forecast | ▼ −6 |  | k-against" must ["▼ −4"] gap 496
+        ce 11:54:02 "Option forecast | ▲ +5 | 1 s old | k-for" must ["(none)"] gap 376
+ >> held tile push                4014 compared   112 differ    26 one or two publications behind
+        apex 09:42:27 "Market push | ▲ +11 |  | k-for" must ["▲ +12"] gap 1027
+        orb 10:15:18 "Market push | ▲ +12 |  | k-for" must ["▲ +9"] gap 530
+        orb 10:18:05 "Market push | ▲ +14 |  | k-for" must ["▲ +15"] gap 599
+        ce 11:54:01 "Market push | ▼ −25 |  | k-against" must ["(none)"] gap 443
+ >> held tile direction           4014 compared   124 differ     1 one or two publications behind
+        orb 10:00:21 "Day direction | ▲ +9 |  | k-for" must ["▲ +8"] gap 475
+        orb 10:15:58 "Day direction | ▲ +20 |  | k-for" must ["▲ +14"] gap 968
+        orb 10:24:06 "Day direction | ▲ +20 |  | k-for" must ["▲ +14"] gap 332
+        orb 10:26:00 "Day direction | ▲ +15 |  | k-for" must ["▲ +14"] gap 404
+ >> held tile books               4014 compared   113 differ     3 one or two publications behind
+        apex 09:42:18 "Other books | ▲ +7 |  | k-for" must ["▲ +6"] gap 986
+        orb 10:13:08 "Other books | ▲ +11 | waiting · 8 s | k-wait" must ["▲ +11"] gap 657
+        orb 10:16:18 "Other books | ▲ +10 | waiting · 15 s | k-wait" must ["▲ +10"] gap 496
+        orb 10:25:22 "Other books | ▲ +8 | waiting · 6 s | k-wait" must ["▲ +10"] gap 953
+ >> held tile chart               4014 compared   117 differ    10 one or two publications behind
+        loss 11:07:38 "Option chart | ▲ +15 |  | k-for" must ["▲ +14"] gap 1001
+        orb 10:13:09 "Option chart | ▼ −20 |  | k-against" must ["▼ −14"] gap 344
+        orb 10:17:15 "Option chart | ▲ +20 |  | k-for" must ["▲ +14"] gap 289
+        ce 11:54:01 "Option chart | ▼ −25 |  | k-against" must ["(none)"] gap 443
+ ok held tile holding up          4014 compared     0 differ     0 one or two publications behind
+ >> held tile past                4014 compared    99 differ     0 one or two publications behind
+        apex 09:45:27 "Past patterns | ● 0 | waiting · 22 s | k-wait" must ["● 0"] gap 1523
+        orb 10:15:16 "Past patterns | ● 0 | waiting · 6 s | k-wait" must ["● 0"] gap 548
+        orb 10:17:15 "Past patterns | ● 0 | waiting · 7 s | k-wait" must ["● 0"] gap 289
+        orb 10:25:25 "Past patterns | ● 0 | waiting · 10 s | k-wait" must ["● 0"] gap 668
+ ok held tile 2 minutes           4014 compared     0 differ     0 one or two publications behind
+ ok sold header profit             234 compared     0 differ     0 one or two publications behind
+ ok sold capital                   234 compared     0 differ     0 one or two publications behind
+ ok sold book name                 234 compared     0 differ     0 one or two publications behind
+ ok sold option                    234 compared     0 differ     0 one or two publications behind
+ ok sold lots, expiry              234 compared     0 differ     0 one or two publications behind
+ ok sold SOLD                      234 compared     0 differ     0 one or two publications behind
+ ok sold result rupees             234 compared     0 differ     0 one or two publications behind
+ >> sold result per cent           234 compared   234 differ     0 one or two publications behind
+        loss 11:10:54 "" must ["−10.3 %"] gap 1000
+        apex 09:45:58 "" must ["+21.4 %"] gap 770
+        orb 10:26:55 "" must ["+11.4 %"] gap 592
+        ce 12:16:02 "" must ["−1.8 %"] gap 500
+ >> sold best                      234 compared   116 differ     0 one or two publications behind
+        apex 09:45:57 "best +₹21,240" must ["best +₹21,132"] gap 1194
+        apex 09:46:26 "best +₹21,240" must ["best +₹21,132"] gap 1127
+        ce 12:16:01 "best +₹4,951" must ["best +₹8,205"] gap 399
+        ce 12:16:30 "best +₹4,951" must ["best +₹8,205"] gap 457
+ ok sold receipt                   234 compared     0 differ     0 one or two publications behind
+ ok sold times                     234 compared     0 differ     0 one or two publications behind
+ ok sold today line                234 compared     0 differ     0 one or two publications behind
+ ok sold price paid                234 compared     0 differ     0 one or two publications behind
+ >> sold price at the sale         234 compared   234 differ     0 one or two publications behind
+        loss 11:10:54 "NOW 138.50" must ["NOW 138.52"] gap 1000
+        apex 09:45:58 "NOW 165.50" must ["NOW 165.25"] gap 770
+        orb 10:26:55 "NOW 167.90" must ["NOW 167.45"] gap 592
+        ce 12:16:02 "NOW 136.70" must ["NOW 136.55"] gap 500
+ >> sold total at the sale         234 compared   116 differ     0 one or two publications behind
+        apex 09:45:57 "+10" must ["+7"] gap 1194
+        apex 09:46:26 "+10" must ["+7"] gap 1127
+        ce 12:16:01 "−29" must ["−27"] gap 399
+        ce 12:16:30 "−29" must ["−27"] gap 457
+ >> flat header profit              64 compared    64 differ     0 one or two publications behind
+        apex 09:25:19 "₹0 today, 0.00 points" must ["₹0 today"] gap 2591
+        apex 09:26:59 "₹0 today, 0.00 points" must ["₹0 today"] gap 967
+        apex 09:28:26 "₹0 today, 0.00 points" must ["₹0 today"] gap 998
+        apex 09:28:42 "₹0 today, 0.00 points" must ["₹0 today"] gap 988
+ ok flat capital                    64 compared     0 differ     0 one or two publications behind
+ ok flat NOT BOUGHT                 64 compared     0 differ     0 one or two publications behind
+ >> flat total                      64 compared     2 differ     0 one or two publications behind
+        apex 09:28:30 "+24" must ["+25"] gap 1010
+        apex 09:28:44 "+21" must ["+20"] gap 1007
+ >> flat word                       64 compared     2 differ     0 one or two publications behind
+        apex 09:25:37 "TAKE" must ["NO CLEAR LEAD"] gap 1334
+        apex 09:25:41 "TAKE" must ["NO CLEAR LEAD"] gap 784

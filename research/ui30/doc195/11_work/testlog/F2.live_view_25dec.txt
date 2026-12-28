@@ -1,0 +1,22 @@
+ok   before the first publication: safe, waiting, nothing invented
+ok   the shape of view_example.json, and the points shown add up exactly to the total shown
+ok   for any total and any mix of answers the whole points add up
+ok   the word: a wobble round +20 changes only the number; 5 past the line or 10 s changes it
+ok   a missing second, then a long silence: the number stays with its age, loses its colour after 5 s and its word after 60 s
+ok   a kept value never crosses a purchase, a contract, a sale or the close
+ok   a position that cannot be verified shows no score at all
+ok   flat: the side shown does not flip on a wobble
+ok   flat: the levels stand for whichever side is shown, from the same publication, worded for that side
+ok   the event carries the view and fires on a publication and on a pause
+ok   the two old boxes are gone from the code; the page may drop them
+ok   after a reload: the observer’s reading of this trade stands in the first row, counts, and says whose it is
+ok   refused: another option, side, quantity, an old or a later one, a sum that does not add up, or none
+ok   the observer’s reading of the last trade never reaches the next one, nor a pause
+ok   one or the other, never a mixture: handed back after ten level seconds, and not taken again for a short dip
+ok   a tab that has its own history never borrows, and the total is its own
+ok   the total never jumps between the two histories when the file is of this very second
+ok   no observer: the row waits with its seconds, the total runs on the others
+ok   a second reload keeps the figures with their age, for the same purchase only
+ok   back from a gap: three answers or five seconds before a new total takes the place of the old one
+ok   what is lent is never written down: the call’s own record keeps this tab’s reading
+21 of 21 passed

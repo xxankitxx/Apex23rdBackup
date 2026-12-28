@@ -1,0 +1,4 @@
+// K3-11: two totals of one second through the page's own line: does the high and low go with the total?
+import {row,openEdge} from './edge.mjs';const r=row('loss','11:08:13');const e=await openEdge({t:r.t,items:r.items,files:{...r.files,agree:null,trade_card:null}});
+console.log(await e.js(`(()=>{const h=document.createElement('div');h.style.cssText='width:400px;height:150px';document.body.append(h);const T=ApexScoreTrail.create({store:null,clock:()=>1}),D=ApexScoreTrail.mount(h),out=[];
+ for(const [at,v] of [[1000,20],[1000.5,22],[1001,22],[1001.5,-7],[1002,-7],[1002.5,31]]){T.push({key:'k',tin:1000,at,total:v,n:9,of:9,whole:true});D.draw(T.view('k'),false);out.push(at+' total '+v+' -> '+h.querySelector('.sct-ends').textContent);}h.remove();return out.join('\\n');})()`));await e.close();process.exit(0);

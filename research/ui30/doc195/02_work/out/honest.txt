@@ -1,0 +1,44 @@
+
+BUY every distinct trade: n 24995  (error = price written minus the ask 1-2 s later, % ; minus = too kind to the account)
+   the ask on the screen (today)      mean -0.027 (-0.038 to -0.015)  typical miss 0.480
+   the last print (before 23 Dec)     mean -0.108 (-0.120 to -0.097)  typical miss 0.382
+   the dearer of ask and last print   mean +0.103 (+0.084 to +0.122)  typical miss 0.410
+   ask moved by the print             mean +0.002 (-0.008 to +0.012)  typical miss 0.374
+SELL every distinct trade: n 27595  (error = price written minus the bid 1-2 s later, %; plus = too kind)
+   the bid on the screen (today)      mean +0.037 (+0.025 to +0.050)  typical miss 0.489
+   the cheaper of bid and last print  mean -0.104 (-0.129 to -0.080)  typical miss 0.415
+   bid moved by the print             mean -0.007 (-0.014 to -0.001)  typical miss 0.387
+
+BUY live pair: n 146  (error = price written minus the ask 1-2 s later, % ; minus = too kind to the account)
+   the ask on the screen (today)      mean -0.174 (-0.334 to -0.024)  typical miss 0.590
+   the last print (before 23 Dec)     mean -0.248 (-0.382 to -0.137)  typical miss 0.511
+   the dearer of ask and last print   mean +0.006 (-0.129 to +0.143)  typical miss 0.527
+   ask moved by the print             mean -0.138 (-0.262 to -0.025)  typical miss 0.493
+SELL live pair: n 146  (error = price written minus the bid 1-2 s later, %; plus = too kind)
+   the bid on the screen (today)      mean +0.034 (-0.131 to +0.196)  typical miss 0.497
+   the cheaper of bid and last print  mean -0.072 (-0.221 to +0.064)  typical miss 0.426
+   bid moved by the print             mean +0.048 (-0.062 to +0.167)  typical miss 0.389
+
+BUY Opening range: n 47  (error = price written minus the ask 1-2 s later, % ; minus = too kind to the account)
+   the ask on the screen (today)      mean -0.398 (-0.681 to -0.161)  typical miss 0.571
+   the last print (before 23 Dec)     mean -0.138 (-0.302 to +0.029)  typical miss 0.447
+   the dearer of ask and last print   mean +0.017 (-0.148 to +0.177)  typical miss 0.422
+   ask moved by the print             mean -0.033 (-0.203 to +0.131)  typical miss 0.424
+SELL Opening range: n 47  (error = price written minus the bid 1-2 s later, %; plus = too kind)
+   the bid on the screen (today)      mean -0.151 (-0.434 to +0.097)  typical miss 0.558
+   the cheaper of bid and last print  mean -0.169 (-0.454 to +0.083)  typical miss 0.549
+   bid moved by the print             mean +0.087 (-0.141 to +0.293)  typical miss 0.476
+
+BUY Pullback: n 99  (error = price written minus the ask 1-2 s later, % ; minus = too kind to the account)
+   the ask on the screen (today)      mean -0.068 (-0.284 to +0.165)  typical miss 0.599
+   the last print (before 23 Dec)     mean -0.300 (-0.518 to -0.099)  typical miss 0.541
+   the dearer of ask and last print   mean +0.001 (-0.231 to +0.233)  typical miss 0.577
+   ask moved by the print             mean -0.188 (-0.396 to +0.022)  typical miss 0.526
+SELL Pullback: n 99  (error = price written minus the bid 1-2 s later, %; plus = too kind)
+   the bid on the screen (today)      mean +0.121 (-0.071 to +0.330)  typical miss 0.469
+   the cheaper of bid and last print  mean -0.025 (-0.181 to +0.118)  typical miss 0.367
+   bid moved by the print             mean +0.030 (-0.085 to +0.161)  typical miss 0.348
+
+real	2m27.913s
+user	0m0.201s
+sys	0m0.326s

@@ -1,0 +1,11 @@
+books with this purchase: ['conductor', 'conductor_alt', 'conductor_av', 'conductor_d1', 'conductor_f1', 'conductor_f2', 'conductor_f3', 'conductor_f4', 'conductor_f5', 'conductor_f6', 'conductor_f7', 'conductor_f8', 'conductor_fd', 'conductor_g1', 'conductor_g3', 'conductor_g4', 'conductor_m', 'conductor_rg', 'conductor_rt', 'conductor_sl', 'conductor_ts', 'conductor_wp60', 'conductor_xs', 'spot_dc12_t12_first', 'spot_dc12_t12_first_r003', 'spot_ft_prem10', 'spot_orb45', 'spot_orb45_r002', 'spot_orb45_r003', 'spot_orb45_r005']
+conductor in 10:09:01.075 out 10:26:02.771 paid 117.6 sold 226.55 units 845 recorded 92062.75
+levels at the purchase: {'px': 117.6, 'sup': [[114.2, 'swing high'], [112.95, 'swing high'], [110.5, 'swing high'], [105.0, 'swing high']], 'res': [[118.75, 'day high'], [118.75, 'swing high']]}
+first ask below 114.2 : (9.9, 113.7, 113.95)
+first bid above 118.75 : (64.9, 120.8, 120.95)
+within 60 s: seconds seen 59 | ask below support in 2 of them, lowest ask 113.95 | last second with ask below support 10.9 | highest bid 117.7
+longest unbroken spell below: 2 seconds; whole quote 2 paise ticks below at the lowest: 0.25 under the line
+last second with the whole quantity on the bid: 59.9 s, bid 116.80 x 1105, net -957
+last second at all: 59.9 s, bid 116.80 x 1105, net -957
+final after these charges: 91603.15
+after the first bid above the resistance: bids below it again in 21 of the next 60 seconds; net at 120 s -3825, at 300 s -156 ; worst net -7198 at 167 s

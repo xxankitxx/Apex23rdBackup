@@ -1,0 +1,24 @@
+== totals_minute.json
+2026-12-24 25500|PE apex_edge n=1021 first -14 last 14 low -42 high 21 | number unchanged 56% of steps, longest still 14 s, jumps>=5: 21, median minute change 4, biggest 17, readings count changed 12, colour changes 24
+    minute ends [-23, -33, -32, -29, -25, -8, -16, -17, -15, -15, -11, -4, 9, 10, 14, 13, 14]
+2026-12-24 25450|PE spot_orb45 n=1591 first 1 last 26 low 0 high 54 | number unchanged 61% of steps, longest still 16 s, jumps>=5: 14, median minute change 4, biggest 40, readings count changed 4, colour changes 25
+    minute ends [46, 16, 9, 11, 11, 7, 11, 9, 21, 28, 9, 10, 14, 17, 13, 53, 38, 39, 37, 43, 37, 35, 39, 32, 25, 26, 26]
+2026-12-24 25400|PE apex_edge n=234 first 41 last 17 low 4 high 41 | number unchanged 66% of steps, longest still 25 s, jumps>=5: 4, median minute change 4, biggest 10, readings count changed 0, colour changes 7
+    minute ends [14, 10, 20, 17]
+2026-12-24 25350|CE apex_edge n=1815 first -25 last -32 low -51 high -3 | number unchanged 60% of steps, longest still 20 s, jumps>=5: 20, median minute change 7, biggest 24, readings count changed 5, colour changes 6
+    minute ends [-26, -29, -5, -6, -12, -11, -14, -34, -35, -45, -34, -46, -41, -45, -38, -42, -33, -48, -27, -27, -26, -12, -13, -10, -12, -25, -32, -41, -24, -32]
+steps 4657 0:60% 1:32% 2-4:7% 5+:1.3%
+{'evidence': (4631, '65%'), 'conditions': (58, '12%'), 'forecast': (280, '14%'), 'premium': (3, '1%'), 'books': (2, '0%'), 'sidenow': (20, '3%'), 'sidewatch': (5, '5%'), 'lab': (3, '1%')}
+jumps of 5+ Counter({'evidence': 48, 'conditions': 35, 'forecast': 34, 'sidenow': 15, 'forecast in/out': 6, 'sidewatch': 4, 'premium in/out': 3, 'lab': 3, 'books in/out': 1})
+== totals.json
+2026-12-24 25500|PE apex_edge n=1021 first -14 last 21 low -42 high 22 | number unchanged 48% of steps, longest still 13 s, jumps>=5: 76, median minute change 6, biggest 11, readings count changed 12, colour changes 47
+    minute ends [-23, -33, -32, -24, -15, -13, -19, -23, -18, -7, -6, 3, 7, 13, 20, 13, 21]
+2026-12-24 25450|PE spot_orb45 n=1591 first 5 last 26 low -11 high 54 | number unchanged 51% of steps, longest still 13 s, jumps>=5: 58, median minute change 4, biggest 38, readings count changed 4, colour changes 13
+    minute ends [46, 13, 12, 8, 8, 7, 11, 9, 14, 18, 9, 10, 12, 17, 15, 53, 38, 39, 37, 43, 35, 35, 42, 32, 25, 26, 26]
+2026-12-24 25400|PE apex_edge n=234 first 38 last 17 low 4 high 38 | number unchanged 63% of steps, longest still 25 s, jumps>=5: 3, median minute change 3, biggest 10, readings count changed 0, colour changes 7
+    minute ends [11, 10, 20, 17]
+2026-12-24 25350|CE apex_edge n=1815 first -28 last -27 low -51 high 3 | number unchanged 50% of steps, longest still 11 s, jumps>=5: 68, median minute change 6, biggest 19, readings count changed 5, colour changes 22
+    minute ends [-26, -7, -1, -14, -16, -11, -20, -37, -41, -38, -41, -42, -41, -49, -44, -36, -47, -33, -24, -27, -23, -14, -16, -13, -21, -28, -35, -35, -26, -27]
+steps 4657 0:51% 1:29% 2-4:16% 5+:4.4%
+{'evidence': (4631, '37%'), 'conditions': (467, '26%'), 'forecast': (280, '8%'), 'premium': (3, '0%'), 'sidenow': (268, '25%'), 'books': (2, '0%'), 'sidewatch': (5, '3%'), 'lab': (3, '1%')}
+jumps of 5+ Counter({'evidence': 178, 'sidenow': 132, 'conditions': 80, 'forecast': 26, 'forecast in/out': 6, 'sidewatch': 5, 'lab': 3, 'premium in/out': 2, 'books in/out': 1})

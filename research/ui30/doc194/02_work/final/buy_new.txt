@@ -1,0 +1,53 @@
+eval {
+ "flat": {
+  "clock": "10:00:01",
+  "held": false,
+  "shown": true,
+  "rows": 8,
+  "buttonsOff": 0,
+  "word": "LIVE",
+  "callH": 214,
+  "topH": 52,
+  "call": "WAITING\nNOT ENOUGH READINGS\n—\ntotal · −100 to +100\n2 of 6 re",
+  "health": "10:00:01 IST · Tab 0.2s · Coverage 12.00/75 · Flat · 2 books listed · Observer stale"
+ },
+ "bought": {
+  "clock": "10:00:18",
+  "held": true,
+  "shown": true,
+  "rows": 8,
+  "buttonsOff": 8,
+  "word": "BEFORE THE BUY",
+  "callH": 217,
+  "topH": 52,
+  "call": "LIVE\nHOLD\n+38\ntotal · −100 to +100\n5 of 9 readings\n25450 Put",
+  "health": "10:00:18 IST · Tab 0.2s · Coverage 47.25/75 · Peers complete · Observer stale"
+ },
+ "folded": {
+  "clock": "10:00:26",
+  "held": true,
+  "shown": true,
+  "rows": 8,
+  "buttonsOff": 8,
+  "word": "BEFORE THE BUY",
+  "callH": 217,
+  "topH": 52,
+  "call": "LIVE\nHOLD\n+40\ntotal · −100 to +100\n5 of 9 readings\n25450 Put",
+  "health": "10:00:26 IST · Tab 0.1s · Coverage 45.00/75 · Peers complete · Observer stale"
+ },
+ "paused": {
+  "clock": "10:00:44",
+  "held": true,
+  "shown": true,
+  "rows": 8,
+  "buttonsOff": 8,
+  "word": "BEFORE THE BUY",
+  "callH": 235,
+  "topH": 52,
+  "call": "PAUSED 10:00:42\nHOLD\n+38\ntotal · −100 to +100\n5 of 9 reading",
+  "health": "10:00:44 IST · Tab 0.5s · FEED STALE — waiting for market data · Conductor status unverified · Observer stale"
+ }
+}
+picture D:\ApexOptions\research\ui30\doc194\02_work\rig\buy_new.png
+04:14:18 http://127.0.0.1:8822/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\doc194\02_work\copy\static
+04:14:26 scenario pending: signal, order pending for 12 s (made longer: it was 0.2 s), then the purchase · orb from 09:59:50 at 1x · 12 s of history first, 2 s to wait

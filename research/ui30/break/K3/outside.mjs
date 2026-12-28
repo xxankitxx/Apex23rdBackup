@@ -1,0 +1,5 @@
+// K3: moments when the printed total stands outside its own printed high and low (held, live). node outside.mjs FILE
+import fs from 'node:fs';import zlib from 'node:zlib';const I=x=>+String(x).replace('−','-').replace('+','');
+for(const f of process.argv.slice(2)){const L=zlib.gunzipSync(fs.readFileSync(`${process.env.K3OUT}/${f}.jsonl.gz`)).toString().trim().split('\n').filter(l=>l.startsWith('["P"')).map(x=>JSON.parse(x));const P={};let n=0,b=[],keys=null;
+ for(const r of L){Object.assign(P,r[2]);if(!/HOLDING/.test(P['c.own']||''))continue;const e=Object.entries(P).find(([k,v])=>/high .* low/.test(String(v)));if(!e)continue;keys=e[0];const m=/high ([+−]?\d+) · low ([+−]?\d+)/.exec(e[1]);if(!m)continue;n++;const t=I(P['c.total']),old=P['c.freshw']!=='Live';if(t>I(m[1])||t<I(m[2]))b.push([new Date(r[1]+19800000).toISOString().slice(11,21),P['c.total'],P['c.count'],m[0],old?P['c.freshw']:'',P['c.note']||''].join(' '));}
+ console.log(f,keys,'held samples',n,'outside',b.length);for(const x of b.slice(0,12))console.log('   ',x);}

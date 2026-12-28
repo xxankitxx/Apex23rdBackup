@@ -1,0 +1,10 @@
+2026-12-25 18:22:02 ENGINE registry v1: 121 instruments, weekly 2026-12-29, next 2027-01-05
+pub_know: 360 publications, 0.5 MB, 90 s
+know flat whole second n=118 publish ms median 40.78 p95 127.38 max 222.56 cpu-ms mean 29.53 bytes median 42286 max 43958
+know flat half second  n=118 publish ms median 19.66 p95 42.27 max 102.55 cpu-ms mean 16.15 bytes median 42274 max 43894
+know held whole second n=62 publish ms median 43.6 p95 116.04 max 336.79 cpu-ms mean 32.51 bytes median 59549 max 59703
+know held half second  n=62 publish ms median 23.83 p95 65.2 max 90.77 cpu-ms mean 23.19 bytes median 59542 max 59687
+know flat voice ms median 10.64 p95 93.81 max 379.52 | commentary ms median 0.05 p95 0.1 max 0.24 n=118
+know held voice ms median 20.44 p95 69.7 max 358.19 | commentary ms median 14.39 p95 60.74 max 171.28 n=62
+know engine faults {} | commentary log lines 0 []
+done

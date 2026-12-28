@@ -1,0 +1,14 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -388,2 +388,6 @@
+       const votes=s.pos||sec%5===0?a.rows.map(vote):undefined;
++      // docs/195 7.E: support and resistance apart, each with its identity, state and own change. One short list a side,
++      // on the rows that carry the breakdown (whose forty names are full).
++      const cards=Object.entries(votes&&a.rows.find(r=>r.facts?.sides)?.facts.sides||{}), sides=cards.length?Object.fromEntries(cards.map(([k,c])=>
++        [k,[c.support,c.resistance].map(v=>v.id&&[v.id,v.state,v.since,v.strength,v.s30.change,v.s300.change,v.visits,v.held,v.broke,v.back,v.stalled,v.unseen])])):undefined;
+       let three;
+@@ -419,3 +423,3 @@
+           validUntil:r.validUntil??null}))(analysis.rows[0]):undefined,
+-        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept};
++        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept,sides};
+       // Detail and atomic snapshot are separate writes. A failed replacement

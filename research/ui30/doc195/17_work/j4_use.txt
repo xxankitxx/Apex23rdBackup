@@ -1,0 +1,66 @@
+level cases 5704 without a movement record 14
+error: 5-reading benchmark 0.17245, 17 readings 0.16863, this function (three readings, never saw a level) 0.16890
+benchmark less this function +0.00350 (+0.00210 to +0.00490), this function better on 15 of 18 days
+17 readings less this function -0.00025 (-0.00149 to +0.00106), this function better on 7 of 18 days
+all levels                                     n  5704 days 18 promised  46.1 seen  44.6 gap  -1.5 (-2.9 to +0.1) mean gap of bins 1.7
+support                                        n  2804 days 18 promised  46.3 seen  44.5 gap  -1.8 (-3.5 to -0.1) mean gap of bins 2.6
+resistance                                     n  2900 days 18 promised  45.8 seen  44.7 gap  -1.1 (-3.2 to +1.2) mean gap of bins 1.6
+expiry days                                    n  1312 days  4 promised  43.1 seen  45.3 gap  +2.2 (+0.4 to +4.3) mean gap of bins 4.0
+ordinary days                                  n  4392 days 14 promised  46.9 seen  44.4 gap  -2.5 (-3.9 to -1.1) mean gap of bins 2.6
+source day                                     n   482 days 18 promised  34.9 seen  33.0 gap  -1.9 (-4.7 to +1.1) mean gap of bins 6.1
+source opening                                 n   406 days 18 promised  33.9 seen  36.2 gap  +2.3 (-1.5 to +7.1) mean gap of bins 7.8
+source prior                                   n   526 days 17 promised  36.1 seen  37.3 gap  +1.2 (-2.0 to +4.3) mean gap of bins 3.6
+source swing                                   n  4290 days 18 promised  49.7 seen  47.6 gap  -2.1 (-3.8 to -0.3) mean gap of bins 2.1
+ten equal groups, promised/seen: 1/2 8/8 20/18 32/31 44/40 55/54 64/62 72/72 79/77 87/83
+
+PAIR, December trades 49 days 16 held minutes 545 average minute change of the option 4.70
+held option 90 s                               n  1086 days 16 promised  32.9 seen  34.7 gap  +1.8 (-0.9 to +4.8) mean gap of bins 2.7
+held option 5 min                              n  1086 days 16 promised  47.3 seen  49.2 gap  +1.9 (+0.0 to +4.1) mean gap of bins 3.1
+    up                                         n   543 days 16 promised  48.1 seen  48.8 gap  +0.7 (-4.3 to +6.8) mean gap of bins 4.3
+    down                                       n   543 days 16 promised  46.5 seen  49.5 gap  +3.1 (-0.8 to +7.0) mean gap of bins 4.8
+held option 10 min                             n  1086 days 16 promised  55.9 seen  57.8 gap  +2.0 (-0.6 to +5.0) mean gap of bins 2.8
+    up                                         n   543 days 16 promised  56.7 seen  57.1 gap  +0.4 (-4.8 to +6.8) mean gap of bins 4.4
+    down                                       n   543 days 16 promised  55.0 seen  58.6 gap  +3.6 (-1.2 to +8.4) mean gap of bins 6.3
+held option 20 min                             n  1080 days 16 promised  64.3 seen  65.3 gap  +0.9 (-2.1 to +4.1) mean gap of bins 3.9
+NIFTY meanwhile 90 s                           n  1090 days 16 promised  20.1 seen  20.3 gap  +0.1 (-1.6 to +1.5) mean gap of bins 1.5
+NIFTY meanwhile 5 min                          n  1090 days 16 promised  32.2 seen  32.8 gap  +0.6 (-1.1 to +2.3) mean gap of bins 2.5
+    up                                         n   545 days 16 promised  33.5 seen  35.6 gap  +2.1 (-1.8 to +6.3) mean gap of bins 3.5
+    down                                       n   545 days 16 promised  30.8 seen  29.9 gap  -0.9 (-3.9 to +1.9) mean gap of bins 5.3
+NIFTY meanwhile 10 min                         n  1090 days 16 promised  39.7 seen  41.1 gap  +1.4 (-0.4 to +3.1) mean gap of bins 2.7
+    up                                         n   545 days 16 promised  41.1 seen  44.6 gap  +3.4 (-1.0 to +8.6) mean gap of bins 4.3
+    down                                       n   545 days 16 promised  38.3 seen  37.6 gap  -0.7 (-5.0 to +2.6) mean gap of bins 4.6
+NIFTY meanwhile 20 min                         n  1084 days 16 promised  47.7 seen  48.3 gap  +0.6 (-1.9 to +3.5) mean gap of bins 1.7
+at the purchase: 10 % up within 10 min         n    48 days 16 promised  37.3 seen  35.4 gap  -1.9 (-14.2 to +13.1) mean gap of bins 11.0
+at the purchase: 10 % up within 20 min         n    48 days 16 promised  50.6 seen  45.8 gap  -4.8 (-18.0 to +9.6) mean gap of bins 13.5
+at the purchase: 20 % up within 10 min         n    48 days 16 promised  13.3 seen  12.5 gap  -0.8 (-9.8 to +9.2) mean gap of bins 10.4
+at the purchase: 20 % up within 20 min         n    48 days 16 promised  24.1 seen  31.2 gap  +7.2 (-10.3 to +25.0) mean gap of bins 16.3
+at the purchase: 10 % down within 10 min       n    48 days 16 promised  37.3 seen  39.6 gap  +2.3 (-15.4 to +18.4) mean gap of bins 13.7
+at the purchase: 10 % down within 20 min       n    48 days 16 promised  50.6 seen  60.4 gap  +9.8 (-2.7 to +21.7) mean gap of bins 22.3
+
+PAIR, 19 Oct to 30 Nov trades 60 days 24 held minutes 1374 average minute change of the option 4.65
+held option 90 s                               n  2748 days 24 promised  33.7 seen  31.5 gap  -2.2 (-3.9 to -0.0) mean gap of bins 3.0
+held option 5 min                              n  2748 days 24 promised  47.7 seen  47.9 gap  +0.2 (-1.3 to +2.3) mean gap of bins 2.1
+    up                                         n  1374 days 24 promised  47.6 seen  51.5 gap  +3.8 (+0.8 to +8.0) mean gap of bins 4.0
+    down                                       n  1374 days 24 promised  47.8 seen  44.3 gap  -3.5 (-7.2 to -0.2) mean gap of bins 4.0
+held option 10 min                             n  2748 days 24 promised  56.1 seen  57.6 gap  +1.5 (-0.4 to +3.9) mean gap of bins 1.8
+    up                                         n  1374 days 24 promised  56.0 seen  62.4 gap  +6.5 (+2.5 to +11.5) mean gap of bins 6.5
+    down                                       n  1374 days 24 promised  56.1 seen  52.7 gap  -3.4 (-8.7 to +0.5) mean gap of bins 3.4
+held option 20 min                             n  2686 days 24 promised  64.3 seen  65.2 gap  +0.9 (-0.9 to +3.1) mean gap of bins 1.9
+NIFTY meanwhile 90 s                           n  2748 days 24 promised  19.0 seen  16.9 gap  -2.1 (-3.5 to -0.4) mean gap of bins 2.2
+NIFTY meanwhile 5 min                          n  2748 days 24 promised  31.2 seen  30.1 gap  -1.0 (-2.9 to +1.1) mean gap of bins 1.5
+    up                                         n  1374 days 24 promised  31.9 seen  32.7 gap  +0.7 (-3.0 to +5.1) mean gap of bins 1.7
+    down                                       n  1374 days 24 promised  30.4 seen  27.6 gap  -2.8 (-5.2 to +0.3) mean gap of bins 3.1
+NIFTY meanwhile 10 min                         n  2748 days 24 promised  38.8 seen  38.8 gap  -0.0 (-1.9 to +2.0) mean gap of bins 1.4
+    up                                         n  1374 days 24 promised  39.7 seen  42.8 gap  +3.1 (-1.0 to +7.9) mean gap of bins 3.4
+    down                                       n  1374 days 24 promised  38.0 seen  34.8 gap  -3.2 (-6.2 to +0.0) mean gap of bins 3.5
+NIFTY meanwhile 20 min                         n  2686 days 24 promised  46.8 seen  46.7 gap  -0.0 (-2.0 to +2.1) mean gap of bins 2.3
+at the purchase: 10 % up within 10 min         n    60 days 24 promised  30.4 seen  41.7 gap +11.3 (+0.2 to +22.6) mean gap of bins 12.7
+at the purchase: 10 % up within 20 min         n    60 days 24 promised  44.3 seen  56.7 gap +12.4 (+1.8 to +22.5) mean gap of bins 16.8
+at the purchase: 20 % up within 10 min         n    60 days 24 promised   8.4 seen  20.0 gap +11.6 (+3.4 to +21.0) mean gap of bins 12.4
+at the purchase: 20 % up within 20 min         n    60 days 24 promised  17.6 seen  31.7 gap +14.1 (+2.9 to +25.5) mean gap of bins 14.1
+at the purchase: 10 % down within 10 min       n    60 days 24 promised  30.4 seen  21.7 gap  -8.7 (-15.7 to -1.4) mean gap of bins 11.2
+at the purchase: 10 % down within 20 min       n    60 days 24 promised  44.3 seen  30.0 gap -14.3 (-23.6 to -4.6) mean gap of bins 22.2
+
+real	0m20.809s
+user	0m0.124s
+sys	0m0.499s

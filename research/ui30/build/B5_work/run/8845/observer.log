@@ -1,0 +1,12 @@
+2026-12-25 10:34:36.970 observer started · process 19304 · node v24.22.1 · no usable snapshot on disk
+2026-12-24 09:47:10.138 observer session 2026-12-24 · clean start
+2026-12-24 09:53:15.427 observer slow publication 3938 ms · parse 214, files 36, calc 2750, sample 692, row 140, snapshot 106 · sequence 86 · 62 KB · heap 9 MB of 59 MB
+2026-12-24 09:53:18.338 observer slow publication 1843 ms · parse 7, files 10, calc 57, sample 51, row 7, snapshot 1712 · sequence 88 · 62 KB · heap 10 MB of 62 MB
+2026-12-24 09:53:20.130 observer slow publication 1028 ms · parse 8, files 8, calc 531, sample 197, row 6, snapshot 277 · sequence 90 · 62 KB · heap 11 MB of 63 MB
+2026-12-24 09:53:21.742 observer slow publication 1037 ms · parse 12, files 18, calc 324, sample 288, row 5, snapshot 390 · sequence 92 · 61 KB · heap 13 MB of 65 MB
+2026-12-24 09:53:23.744 observer slow publication 1066 ms · parse 26, files 18, calc 748, sample 55, row 6, snapshot 214 · sequence 94 · 61 KB · heap 11 MB of 67 MB
+2026-12-24 09:53:26.745 observer slow publication 2370 ms · parse 6, files 14, calc 662, sample 235, row 309, snapshot 1144 · sequence 96 · 61 KB · heap 13 MB of 69 MB
+2026-12-24 09:53:39.199 observer slow publication 1214 ms · parse 6, files 8, calc 630, sample 498, row 2, snapshot 69 · sequence 116 · 62 KB · heap 20 MB of 80 MB
+2026-12-24 09:53:56.385 observer slow publication 1108 ms · parse 26, files 80, calc 602, sample 189, row 9, snapshot 204 · sequence 146 · 62 KB · heap 23 MB of 97 MB
+2026-12-24 09:54:04.450 observer slow publication 1219 ms · parse 70, files 20, calc 596, sample 166, row 2, snapshot 364 · sequence 158 · 62 KB · heap 17 MB of 102 MB
+2026-12-24 09:54:06.755 observer slow publication 1384 ms · parse 47, files 23, calc 765, sample 178, row 15, snapshot 355 · sequence 160 · 62 KB · heap 21 MB of 102 MB

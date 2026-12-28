@@ -1,0 +1,194 @@
+files unchanged since they were frozen: ['counts.csv', 'counts.json', 'chance_reached.py', 'chance_reached.js']
+
+### option December moments 2392 days 18 of them expiry days 4
+
+### NIFTY December moments 1196 days 18 of them expiry days 4
+option 90 s   all            n  4776 days 18 promised  32.6 seen  31.3 gap  -1.3 (-2.6 to +0.0) | mean gap of ten bins 1.3 (unweighted 1.9), widest with 100+ cases -3.9
+option 90 s   up             n  2388 days 18 promised  33.1 seen  32.3 gap  -0.7 (-1.7 to +0.2) | mean gap of ten bins 1.5 (unweighted 2.0), widest with 100+ cases -5.6
+option 90 s   down           n  2388 days 18 promised  32.2 seen  30.3 gap  -1.9 (-3.6 to -0.1) | mean gap of ten bins 2.1 (unweighted 2.5), widest with 100+ cases -7.2
+option 90 s   ordinary days  n  3704 days 14 promised  32.1 seen  29.9 gap  -2.2 (-3.4 to -1.1) | mean gap of ten bins 2.2 (unweighted 3.2), widest with 100+ cases -6.1
+option 90 s   expiry days    n  1072 days  4 promised  34.4 seen  36.2 gap  +1.8 (-0.4 to +3.8) | mean gap of ten bins 1.9 (unweighted 2.6), widest with 100+ cases +3.1
+option 90 s   calls          n  2388 days 18 promised  33.1 seen  32.1 gap  -1.0 (-2.5 to +0.7) | mean gap of ten bins 2.2 (unweighted 3.0), widest with 100+ cases -6.5
+option 90 s   puts           n  2388 days 18 promised  32.1 seen  30.5 gap  -1.7 (-3.0 to -0.4) | mean gap of ten bins 1.8 (unweighted 2.1), widest with 100+ cases -5.6
+option 90 s   calls up       n  1194 days 18 promised  32.8 seen  32.7 gap  -0.1 (-2.2 to +2.0) | mean gap of ten bins 2.0 (unweighted 2.6), widest with 100+ cases -1.9
+option 90 s   calls down     n  1194 days 18 promised  33.4 seen  31.5 gap  -1.9 (-4.5 to +0.8) | mean gap of ten bins 2.9 (unweighted 4.1), widest with 100+ cases -3.2
+option 90 s   puts up        n  1194 days 18 promised  33.3 seen  31.9 gap  -1.4 (-3.8 to +0.9) | mean gap of ten bins 1.5 (unweighted 2.3), widest with 100+ cases -2.1
+option 90 s   puts down      n  1194 days 18 promised  31.0 seen  29.1 gap  -1.9 (-4.2 to +0.4) | mean gap of ten bins 2.5 (unweighted 2.6), widest with 100+ cases -6.3
+option 5 min  all            n  4768 days 18 promised  46.4 seen  46.3 gap  -0.1 (-1.8 to +1.5) | mean gap of ten bins 1.4 (unweighted 1.6), widest with 100+ cases -3.5
+option 5 min  up             n  2384 days 18 promised  46.8 seen  46.7 gap  -0.0 (-1.6 to +1.4) | mean gap of ten bins 2.3 (unweighted 2.6), widest with 100+ cases -7.1
+option 5 min  down           n  2384 days 18 promised  46.0 seen  45.9 gap  -0.1 (-2.2 to +2.0) | mean gap of ten bins 1.5 (unweighted 1.4), widest with 100+ cases -3.6
+option 5 min  ordinary days  n  3696 days 14 promised  45.9 seen  44.7 gap  -1.2 (-2.9 to +0.4) | mean gap of ten bins 1.5 (unweighted 1.9), widest with 100+ cases -5.8
+option 5 min  expiry days    n  1072 days  4 promised  48.1 seen  51.8 gap  +3.7 (+1.2 to +5.3) | mean gap of ten bins 4.6 (unweighted 5.9), widest with 100+ cases +4.9
+option 5 min  calls          n  2384 days 18 promised  46.9 seen  47.2 gap  +0.3 (-1.5 to +2.1) | mean gap of ten bins 2.3 (unweighted 3.5), widest with 100+ cases +7.0
+option 5 min  puts           n  2384 days 18 promised  45.9 seen  45.4 gap  -0.5 (-2.3 to +1.3) | mean gap of ten bins 1.2 (unweighted 2.0), widest with 100+ cases -2.9
+option 5 min  calls up       n  1192 days 18 promised  46.6 seen  47.7 gap  +1.2 (-0.6 to +2.9) | mean gap of ten bins 4.2 (unweighted 5.5), widest with 100+ cases -7.2
+option 5 min  calls down     n  1192 days 18 promised  47.2 seen  46.7 gap  -0.5 (-3.2 to +1.9) | mean gap of ten bins 2.5 (unweighted 3.4), widest with 100+ cases +2.6
+option 5 min  puts up        n  1192 days 18 promised  47.0 seen  45.7 gap  -1.3 (-3.5 to +0.8) | mean gap of ten bins 2.1 (unweighted 3.0), widest with 100+ cases -6.9
+option 5 min  puts down      n  1192 days 18 promised  44.8 seen  45.1 gap  +0.3 (-2.3 to +3.0) | mean gap of ten bins 1.5 (unweighted 2.2), widest with 100+ cases +2.8
+option 10 min all            n  4752 days 18 promised  54.7 seen  54.8 gap  +0.1 (-1.3 to +1.6) | mean gap of ten bins 1.2 (unweighted 1.2), widest with 100+ cases -4.1
+option 10 min up             n  2376 days 18 promised  55.1 seen  55.5 gap  +0.4 (-1.0 to +1.9) | mean gap of ten bins 2.2 (unweighted 2.2), widest with 100+ cases -4.9
+option 10 min down           n  2376 days 18 promised  54.3 seen  54.1 gap  -0.1 (-1.9 to +1.7) | mean gap of ten bins 2.5 (unweighted 2.5), widest with 100+ cases -4.5
+option 10 min ordinary days  n  3680 days 14 promised  54.2 seen  53.3 gap  -1.0 (-2.3 to +0.3) | mean gap of ten bins 1.7 (unweighted 1.8), widest with 100+ cases -6.0
+option 10 min expiry days    n  1072 days  4 promised  56.3 seen  60.2 gap  +3.9 (+2.1 to +5.7) | mean gap of ten bins 4.0 (unweighted 3.8), widest with 100+ cases +6.6
+option 10 min calls          n  2376 days 18 promised  55.2 seen  55.6 gap  +0.4 (-1.2 to +1.9) | mean gap of ten bins 1.4 (unweighted 1.5), widest with 100+ cases -6.1
+option 10 min puts           n  2376 days 18 promised  54.2 seen  54.0 gap  -0.1 (-1.8 to +1.7) | mean gap of ten bins 1.8 (unweighted 1.9), widest with 100+ cases -3.0
+option 10 min calls up       n  1188 days 18 promised  54.9 seen  56.0 gap  +1.0 (-0.5 to +2.6) | mean gap of ten bins 3.3 (unweighted 3.4), widest with 100+ cases +7.5
+option 10 min calls down     n  1188 days 18 promised  55.5 seen  55.2 gap  -0.2 (-2.8 to +2.1) | mean gap of ten bins 2.8 (unweighted 2.7), widest with 100+ cases +4.1
+option 10 min puts up        n  1188 days 18 promised  55.2 seen  55.1 gap  -0.2 (-2.8 to +2.2) | mean gap of ten bins 1.6 (unweighted 1.7), widest with 100+ cases -3.6
+option 10 min puts down      n  1188 days 18 promised  53.1 seen  53.0 gap  -0.1 (-2.6 to +2.7) | mean gap of ten bins 2.6 (unweighted 2.7), widest with 100+ cases -5.0
+option 20 min all            n  4720 days 18 promised  62.9 seen  64.0 gap  +1.1 (-0.5 to +2.6) | mean gap of ten bins 2.1 (unweighted 2.1), widest with 100+ cases +5.1
+option 20 min up             n  2360 days 18 promised  63.4 seen  64.1 gap  +0.7 (-0.9 to +2.3) | mean gap of ten bins 1.6 (unweighted 1.8), widest with 100+ cases +4.3
+option 20 min down           n  2360 days 18 promised  62.5 seen  63.9 gap  +1.5 (-0.5 to +3.4) | mean gap of ten bins 3.5 (unweighted 3.6), widest with 100+ cases +8.8
+option 20 min ordinary days  n  3648 days 14 promised  62.5 seen  62.5 gap  -0.0 (-1.5 to +1.5) | mean gap of ten bins 2.3 (unweighted 2.8), widest with 100+ cases -4.9
+option 20 min expiry days    n  1072 days  4 promised  64.4 seen  69.3 gap  +4.9 (+4.0 to +5.7) | mean gap of ten bins 5.0 (unweighted 5.3), widest with 100+ cases +6.8
+option 20 min calls          n  2360 days 18 promised  63.4 seen  64.5 gap  +1.1 (-0.5 to +2.5) | mean gap of ten bins 2.1 (unweighted 2.2), widest with 100+ cases -4.3
+option 20 min puts           n  2360 days 18 promised  62.4 seen  63.6 gap  +1.1 (-0.6 to +2.8) | mean gap of ten bins 2.6 (unweighted 2.7), widest with 100+ cases +7.3
+option 20 min calls up       n  1180 days 18 promised  63.3 seen  64.6 gap  +1.3 (-0.7 to +3.1) | mean gap of ten bins 2.9 (unweighted 2.9), widest with 100+ cases -3.0
+option 20 min calls down     n  1180 days 18 promised  63.6 seen  64.4 gap  +0.8 (-1.9 to +3.3) | mean gap of ten bins 3.4 (unweighted 4.2), widest with 100+ cases +6.5
+option 20 min puts up        n  1180 days 18 promised  63.5 seen  63.6 gap  +0.2 (-3.0 to +2.9) | mean gap of ten bins 2.2 (unweighted 2.7), widest with 100+ cases -4.8
+option 20 min puts down      n  1180 days 18 promised  61.4 seen  63.5 gap  +2.1 (-0.7 to +5.0) | mean gap of ten bins 3.5 (unweighted 3.2), widest with 100+ cases +4.9
+NIFTY  90 s   all            n  2388 days 18 promised  18.1 seen  16.0 gap  -2.2 (-3.2 to -1.1) | mean gap of ten bins 2.2 (unweighted 12.6), widest with 100+ cases -6.5
+NIFTY  90 s   up             n  1194 days 18 promised  18.0 seen  15.2 gap  -2.9 (-4.6 to -1.0) | mean gap of ten bins 2.9 (unweighted 6.5), widest with 100+ cases -8.4
+NIFTY  90 s   down           n  1194 days 18 promised  18.2 seen  16.8 gap  -1.5 (-3.3 to +0.3) | mean gap of ten bins 1.8 (unweighted 12.7), widest with 100+ cases +0.0
+NIFTY  90 s   ordinary days  n  1852 days 14 promised  18.2 seen  15.8 gap  -2.4 (-3.5 to -1.3) | mean gap of ten bins 2.4 (unweighted 13.0), widest with 100+ cases -9.6
+NIFTY  90 s   expiry days    n   536 days  4 promised  17.8 seen  16.4 gap  -1.4 (-3.1 to +1.4) | mean gap of ten bins 3.6 (unweighted 7.1), widest with 100+ cases -0.1
+NIFTY  5 min  all            n  2384 days 18 promised  30.5 seen  29.1 gap  -1.3 (-2.7 to +0.0) | mean gap of ten bins 2.1 (unweighted 3.1), widest with 100+ cases -6.6
+NIFTY  5 min  up             n  1192 days 18 promised  30.4 seen  27.8 gap  -2.6 (-4.7 to -0.5) | mean gap of ten bins 3.3 (unweighted 5.4), widest with 100+ cases -6.6
+NIFTY  5 min  down           n  1192 days 18 promised  30.5 seen  30.5 gap  -0.0 (-2.4 to +2.2) | mean gap of ten bins 1.4 (unweighted 2.3), widest with 100+ cases -2.0
+NIFTY  5 min  ordinary days  n  1848 days 14 promised  30.4 seen  28.3 gap  -2.1 (-3.5 to -0.6) | mean gap of ten bins 2.5 (unweighted 4.0), widest with 100+ cases -6.6
+NIFTY  5 min  expiry days    n   536 days  4 promised  30.8 seen  31.9 gap  +1.1 (-0.8 to +3.4) | mean gap of ten bins 2.3 (unweighted 3.2), widest with 100+ cases +1.7
+NIFTY  10 min all            n  2376 days 18 promised  38.3 seen  38.0 gap  -0.3 (-1.6 to +0.9) | mean gap of ten bins 1.8 (unweighted 2.8), widest with 100+ cases -4.2
+NIFTY  10 min up             n  1188 days 18 promised  38.4 seen  36.8 gap  -1.6 (-3.5 to +0.4) | mean gap of ten bins 3.2 (unweighted 4.4), widest with 100+ cases -6.5
+NIFTY  10 min down           n  1188 days 18 promised  38.3 seen  39.2 gap  +1.0 (-1.2 to +3.1) | mean gap of ten bins 2.8 (unweighted 3.5), widest with 100+ cases +8.0
+NIFTY  10 min ordinary days  n  1840 days 14 promised  38.2 seen  37.3 gap  -0.9 (-2.1 to +0.4) | mean gap of ten bins 2.0 (unweighted 2.9), widest with 100+ cases -4.8
+NIFTY  10 min expiry days    n   536 days  4 promised  39.0 seen  40.5 gap  +1.5 (-0.5 to +3.5) | mean gap of ten bins 3.9 (unweighted 5.5), widest with 100+ cases -0.0
+NIFTY  20 min all            n  2360 days 18 promised  46.6 seen  46.5 gap  -0.0 (-1.5 to +1.3) | mean gap of ten bins 2.2 (unweighted 2.4), widest with 100+ cases -5.9
+NIFTY  20 min up             n  1180 days 18 promised  46.7 seen  44.6 gap  -2.1 (-4.6 to +0.6) | mean gap of ten bins 3.5 (unweighted 5.1), widest with 100+ cases -9.4
+NIFTY  20 min down           n  1180 days 18 promised  46.4 seen  48.5 gap  +2.1 (-0.9 to +4.9) | mean gap of ten bins 2.5 (unweighted 3.0), widest with 100+ cases +7.2
+NIFTY  20 min ordinary days  n  1824 days 14 promised  46.3 seen  46.0 gap  -0.3 (-2.1 to +1.3) | mean gap of ten bins 2.4 (unweighted 2.5), widest with 100+ cases -5.9
+NIFTY  20 min expiry days    n   536 days  4 promised  47.4 seen  48.3 gap  +0.9 (-0.2 to +2.0) | mean gap of ten bins 3.4 (unweighted 4.1), widest with 100+ cases +1.8
+
+ten bins, all cases
+option 90 s 0-10 n 1836 reached 39 promised 2.1 seen 2.1 gap 0.0 (-0.6 to 0.7)
+option 90 s 10-20 n 372 reached 54 promised 14.8 seen 14.5 gap -0.3 (-4.1 to 3.3)
+option 90 s 20-30 n 298 reached 69 promised 25.0 seen 23.2 gap -1.8 (-7.5 to 4.0)
+option 90 s 30-40 n 284 reached 96 promised 35.1 seen 33.8 gap -1.3 (-6.5 to 3.9)
+option 90 s 40-50 n 348 reached 148 promised 45.2 seen 42.5 gap -2.7 (-7.7 to 2.4)
+option 90 s 50-60 n 364 reached 187 promised 55.3 seen 51.4 gap -3.9 (-8.3 to 0.7)
+option 90 s 60-70 n 428 reached 271 promised 65.0 seen 63.3 gap -1.7 (-6.3 to 2.9)
+option 90 s 70-80 n 634 reached 463 promised 75.5 seen 73.0 gap -2.5 (-6.7 to 1.6)
+option 90 s 80-90 n 212 reached 168 promised 82.4 seen 79.2 gap -3.1 (-7.3 to 1.1)
+option 5 min 0-10 n 1064 reached 38 promised 3.4 seen 3.6 gap 0.2 (-1.1 to 1.6)
+option 5 min 10-20 n 364 reached 47 promised 14.9 seen 12.9 gap -1.9 (-4.9 to 1.1)
+option 5 min 20-30 n 312 reached 84 promised 25.0 seen 26.9 gap 1.9 (-3.4 to 7.2)
+option 5 min 30-40 n 273 reached 97 promised 34.8 seen 35.5 gap 0.7 (-4.7 to 6.8)
+option 5 min 40-50 n 330 reached 137 promised 45.0 seen 41.5 gap -3.5 (-8.2 to 1.2)
+option 5 min 50-60 n 348 reached 202 promised 55.2 seen 58.0 gap 2.9 (-1.9 to 7.6)
+option 5 min 60-70 n 488 reached 304 promised 65.4 seen 62.3 gap -3.1 (-6.8 to 1.0)
+option 5 min 70-80 n 635 reached 477 promised 75.4 seen 75.1 gap -0.3 (-3.3 to 2.7)
+option 5 min 80-90 n 918 reached 789 promised 84.6 seen 85.9 gap 1.3 (-1.7 to 3.9)
+option 5 min 90-100 n 36 reached 33 promised 91.7 seen 91.7 gap 0.0 (-13.8 to 8.3)
+option 10 min 0-10 n 611 reached 34 promised 5.2 seen 5.6 gap 0.4 (-1.5 to 2.3)
+option 10 min 10-20 n 381 reached 53 promised 14.4 seen 13.9 gap -0.5 (-4.6 to 3.7)
+option 10 min 20-30 n 282 reached 75 promised 25.1 seen 26.6 gap 1.5 (-4.4 to 8.2)
+option 10 min 30-40 n 303 reached 106 promised 35.0 seen 35.0 gap 0.0 (-4.1 to 4.1)
+option 10 min 40-50 n 324 reached 152 promised 45.1 seen 46.9 gap 1.8 (-2.2 to 6.5)
+option 10 min 50-60 n 343 reached 176 promised 55.4 seen 51.3 gap -4.1 (-9.2 to 1.0)
+option 10 min 60-70 n 438 reached 281 promised 65.1 seen 64.2 gap -0.9 (-4.7 to 3.4)
+option 10 min 70-80 n 679 reached 507 promised 75.4 seen 74.7 gap -0.7 (-3.2 to 1.9)
+option 10 min 80-90 n 1161 reached 1010 promised 85.4 seen 87.0 gap 1.6 (-0.4 to 3.5)
+option 10 min 90-100 n 230 reached 211 promised 91.6 seen 91.7 gap 0.1 (-3.3 to 3.2)
+option 20 min 0-10 n 182 reached 10 promised 7.5 seen 5.5 gap -2.0 (-4.3 to 0.7)
+option 20 min 10-20 n 338 reached 50 promised 14.9 seen 14.8 gap -0.1 (-4.3 to 3.9)
+option 20 min 20-30 n 334 reached 79 promised 24.7 seen 23.7 gap -1.1 (-6.1 to 4.3)
+option 20 min 30-40 n 268 reached 93 promised 35.0 seen 34.7 gap -0.3 (-7.3 to 6.9)
+option 20 min 40-50 n 310 reached 148 promised 45.1 seen 47.7 gap 2.7 (-2.6 to 8.3)
+option 20 min 50-60 n 364 reached 219 promised 55.1 seen 60.2 gap 5.1 (0.0 to 10.1)
+option 20 min 60-70 n 443 reached 274 promised 65.2 seen 61.9 gap -3.4 (-7.4 to 0.3)
+option 20 min 70-80 n 632 reached 491 promised 75.4 seen 77.7 gap 2.3 (-0.4 to 5.1)
+option 20 min 80-90 n 1165 reached 1014 promised 85.2 seen 87.0 gap 1.9 (-0.3 to 4.1)
+option 20 min 90-100 n 684 reached 644 promised 92.4 seen 94.2 gap 1.8 (-0.0 to 3.4)
+NIFTY 90 s 0-10 n 1364 reached 19 promised 1.5 seen 1.4 gap -0.1 (-0.5 to 0.5)
+NIFTY 90 s 10-20 n 188 reached 20 promised 15.1 seen 10.6 gap -4.5 (-8.9 to 0.7)
+NIFTY 90 s 20-30 n 170 reached 33 promised 25.2 seen 19.4 gap -5.8 (-10.9 to -0.5)
+NIFTY 90 s 30-40 n 148 reached 43 promised 35.5 seen 29.1 gap -6.5 (-14.4 to 1.2)
+NIFTY 90 s 40-50 n 168 reached 69 promised 45.0 seen 41.1 gap -3.9 (-11.0 to 2.5)
+NIFTY 90 s 50-60 n 163 reached 81 promised 55.0 seen 49.7 gap -5.3 (-13.7 to 2.5)
+NIFTY 90 s 60-70 n 148 reached 89 promised 64.0 seen 60.1 gap -3.9 (-11.2 to 4.1)
+NIFTY 90 s 70-80 n 38 reached 27 promised 73.8 seen 71.1 gap -2.7 (-15.3 to 8.1)
+NIFTY 90 s 80-90 n 1 reached 0 promised 80.6 seen 0.0 gap -80.6 (-80.6 to 0.0)
+NIFTY 5 min 0-10 n 965 reached 25 promised 2.1 seen 2.6 gap 0.5 (-0.4 to 1.6)
+NIFTY 5 min 10-20 n 193 reached 22 promised 14.7 seen 11.4 gap -3.3 (-8.2 to 1.8)
+NIFTY 5 min 20-30 n 155 reached 41 promised 24.5 seen 26.5 gap 1.9 (-4.7 to 9.0)
+NIFTY 5 min 30-40 n 137 reached 39 promised 35.1 seen 28.5 gap -6.6 (-13.0 to -0.2)
+NIFTY 5 min 40-50 n 170 reached 72 promised 45.1 seen 42.4 gap -2.7 (-8.9 to 3.4)
+NIFTY 5 min 50-60 n 190 reached 98 promised 55.0 seen 51.6 gap -3.4 (-7.7 to 0.7)
+NIFTY 5 min 60-70 n 249 reached 163 promised 65.2 seen 65.5 gap 0.3 (-6.1 to 7.0)
+NIFTY 5 min 70-80 n 266 reached 188 promised 75.1 seen 70.7 gap -4.4 (-10.2 to 1.0)
+NIFTY 5 min 80-90 n 59 reached 46 promised 82.6 seen 78.0 gap -4.6 (-13.2 to 3.2)
+NIFTY 10 min 0-10 n 729 reached 10 promised 2.5 seen 1.4 gap -1.1 (-1.7 to -0.5)
+NIFTY 10 min 10-20 n 191 reached 34 promised 14.7 seen 17.8 gap 3.1 (-2.0 to 8.2)
+NIFTY 10 min 20-30 n 156 reached 42 promised 24.8 seen 26.9 gap 2.1 (-4.0 to 8.7)
+NIFTY 10 min 30-40 n 165 reached 55 promised 35.0 seen 33.3 gap -1.7 (-9.5 to 5.8)
+NIFTY 10 min 40-50 n 144 reached 59 promised 45.2 seen 41.0 gap -4.2 (-11.7 to 3.8)
+NIFTY 10 min 50-60 n 188 reached 102 promised 55.6 seen 54.3 gap -1.3 (-7.3 to 4.9)
+NIFTY 10 min 60-70 n 234 reached 160 promised 65.2 seen 68.4 gap 3.2 (-2.2 to 8.4)
+NIFTY 10 min 70-80 n 335 reached 246 promised 75.1 seen 73.4 gap -1.7 (-6.1 to 2.7)
+NIFTY 10 min 80-90 n 233 reached 194 promised 83.2 seen 83.3 gap 0.1 (-4.0 to 4.5)
+NIFTY 10 min 90-100 n 1 reached 1 promised 90.6 seen 100.0 gap 9.4 (0.0 to 9.4)
+NIFTY 20 min 0-10 n 504 reached 12 promised 3.2 seen 2.4 gap -0.8 (-1.9 to 0.4)
+NIFTY 20 min 10-20 n 184 reached 30 promised 14.9 seen 16.3 gap 1.4 (-1.6 to 4.5)
+NIFTY 20 min 20-30 n 150 reached 42 promised 25.0 seen 28.0 gap 3.0 (-4.6 to 10.7)
+NIFTY 20 min 30-40 n 156 reached 56 promised 35.1 seen 35.9 gap 0.8 (-5.5 to 6.3)
+NIFTY 20 min 40-50 n 160 reached 65 promised 45.1 seen 40.6 gap -4.5 (-13.7 to 4.6)
+NIFTY 20 min 50-60 n 180 reached 97 promised 54.7 seen 53.9 gap -0.8 (-7.5 to 5.5)
+NIFTY 20 min 60-70 n 230 reached 137 promised 65.5 seen 59.6 gap -5.9 (-10.0 to -1.5)
+NIFTY 20 min 70-80 n 351 reached 282 promised 75.5 seen 80.3 gap 4.8 (1.6 to 8.1)
+NIFTY 20 min 80-90 n 425 reached 359 promised 84.4 seen 84.5 gap 0.1 (-3.1 to 3.3)
+NIFTY 20 min 90-100 n 20 reached 18 promised 91.4 seen 90.0 gap -1.4 (-14.6 to 8.6)
+
+comparison (error, and how much worse than this function, by days)
+option 90 s   this function              n 4776 error 0.13265 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 32.6 seen 31.3
+option 90 s   always the same            n 4776 error 0.21551 worse by +0.08284 (+0.07525 to +0.09021) on 18 of 18 days | promised 33.5 seen 31.3
+option 90 s   points only                n 4776 error 0.13546 worse by +0.00281 (+0.00129 to +0.00427) on 15 of 18 days | promised 33.1 seen 31.3
+option 90 s   textbook, same 30 minutes  n 4776 error 0.13786 worse by +0.00521 (+0.00359 to +0.00686) on 17 of 18 days | promised 35.0 seen 31.3
+option 90 s   reach card's formula       n 4776 error 0.13924 worse by +0.00656 (+0.00403 to +0.00917) on 16 of 18 days | promised 35.3 seen 31.3
+option 5 min  this function              n 4768 error 0.14877 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 46.4 seen 46.3
+option 5 min  always the same            n 4768 error 0.24926 worse by +0.10052 (+0.09517 to +0.10630) on 18 of 18 days | promised 48.8 seen 46.3
+option 5 min  points only                n 4768 error 0.15222 worse by +0.00345 (+0.00190 to +0.00490) on 15 of 18 days | promised 48.2 seen 46.3
+option 5 min  textbook, same 30 minutes  n 4768 error 0.15263 worse by +0.00386 (+0.00220 to +0.00541) on 16 of 18 days | promised 49.2 seen 46.3
+option 5 min  reach card's formula       n 4768 error 0.15423 worse by +0.00545 (+0.00308 to +0.00793) on 16 of 18 days | promised 49.5 seen 46.3
+option 10 min this function              n 4752 error 0.15611 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 54.7 seen 54.8
+option 10 min always the same            n 4752 error 0.24846 worse by +0.09242 (+0.08612 to +0.09894) on 18 of 18 days | promised 57.6 seen 54.8
+option 10 min points only                n 4752 error 0.15992 worse by +0.00380 (+0.00207 to +0.00545) on 15 of 18 days | promised 57.0 seen 54.8
+option 10 min textbook, same 30 minutes  n 4752 error 0.15948 worse by +0.00341 (+0.00183 to +0.00491) on 15 of 18 days | promised 57.8 seen 54.8
+option 10 min reach card's formula       n 4752 error 0.16067 worse by +0.00458 (+0.00297 to +0.00632) on 15 of 18 days | promised 58.0 seen 54.8
+option 20 min this function              n 4720 error 0.15257 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 62.9 seen 64.0
+option 20 min always the same            n 4720 error 0.23072 worse by +0.07813 (+0.06906 to +0.08746) on 18 of 18 days | promised 66.0 seen 64.0
+option 20 min points only                n 4720 error 0.15593 worse by +0.00330 (+0.00132 to +0.00529) on 12 of 18 days | promised 65.6 seen 64.0
+option 20 min textbook, same 30 minutes  n 4720 error 0.15490 worse by +0.00237 (+0.00111 to +0.00367) on 12 of 18 days | promised 66.2 seen 64.0
+option 20 min reach card's formula       n 4720 error 0.15664 worse by +0.00411 (+0.00253 to +0.00577) on 16 of 18 days | promised 66.2 seen 64.0
+NIFTY  90 s   this function              n 2388 error 0.09174 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 18.1 seen 16.0
+NIFTY  90 s   always the same            n 2388 error 0.13469 worse by +0.04295 (+0.03665 to +0.04939) on 18 of 18 days | promised 18.4 seen 16.0
+NIFTY  90 s   points only                n 2388 error 0.09503 worse by +0.00330 (+0.00172 to +0.00490) on 16 of 18 days | promised 17.9 seen 16.0
+NIFTY  90 s   textbook, same 30 minutes  n 2388 error 0.09683 worse by +0.00505 (+0.00280 to +0.00748) on 16 of 18 days | promised 20.0 seen 16.0
+NIFTY  90 s   reach card's formula       n 2388 error 0.09793 worse by +0.00614 (+0.00347 to +0.00903) on 15 of 18 days | promised 20.4 seen 16.0
+NIFTY  5 min  this function              n 2384 error 0.13069 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 30.5 seen 29.1
+NIFTY  5 min  always the same            n 2384 error 0.20670 worse by +0.07603 (+0.06849 to +0.08313) on 18 of 18 days | promised 30.9 seen 29.1
+NIFTY  5 min  points only                n 2384 error 0.13416 worse by +0.00350 (+0.00194 to +0.00520) on 16 of 18 days | promised 31.1 seen 29.1
+NIFTY  5 min  textbook, same 30 minutes  n 2384 error 0.13608 worse by +0.00534 (+0.00330 to +0.00742) on 16 of 18 days | promised 33.0 seen 29.1
+NIFTY  5 min  reach card's formula       n 2384 error 0.13742 worse by +0.00666 (+0.00393 to +0.00956) on 17 of 18 days | promised 33.6 seen 29.1
+NIFTY  10 min this function              n 2376 error 0.14182 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 38.3 seen 38.0
+NIFTY  10 min always the same            n 2376 error 0.23589 worse by +0.09396 (+0.08584 to +0.10256) on 18 of 18 days | promised 39.7 seen 38.0
+NIFTY  10 min points only                n 2376 error 0.14495 worse by +0.00313 (+0.00073 to +0.00560) on 11 of 18 days | promised 39.7 seen 38.0
+NIFTY  10 min textbook, same 30 minutes  n 2376 error 0.14711 worse by +0.00527 (+0.00293 to +0.00758) on 14 of 18 days | promised 41.3 seen 38.0
+NIFTY  10 min reach card's formula       n 2376 error 0.14787 worse by +0.00596 (+0.00305 to +0.00877) on 14 of 18 days | promised 41.9 seen 38.0
+NIFTY  20 min this function              n 2360 error 0.15008 worse by +0.00000 (+0.00000 to +0.00000) on 0 of 18 days | promised 46.6 seen 46.5
+NIFTY  20 min always the same            n 2360 error 0.24901 worse by +0.09917 (+0.09072 to +0.10793) on 18 of 18 days | promised 48.0 seen 46.5
+NIFTY  20 min points only                n 2360 error 0.15305 worse by +0.00295 (+0.00071 to +0.00525) on 12 of 18 days | promised 48.7 seen 46.5
+NIFTY  20 min textbook, same 30 minutes  n 2360 error 0.15511 worse by +0.00497 (+0.00257 to +0.00763) on 16 of 18 days | promised 49.7 seen 46.5
+NIFTY  20 min reach card's formula       n 2360 error 0.15540 worse by +0.00519 (+0.00219 to +0.00840) on 14 of 18 days | promised 50.4 seen 46.5
+
+real	1m56.414s
+user	0m0.171s
+sys	0m0.405s

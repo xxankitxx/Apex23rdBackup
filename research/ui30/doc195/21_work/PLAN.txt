@@ -1,0 +1,67 @@
+Agent 21, document 195, section 7.C and corrective step 5. Design fixed 25 Dec 2026, 17:45, before any result was seen.
+
+DATA
+  data/research/ds_v2/<day>*.npz   one row a second: bid, ask, age of every near-week strike, futures bid and ask (46 days, 19 Oct to 24 Dec)
+  research/books25dec/px/<day>.npz NIFTY|SPOT each second, and the options the books bought
+  Fit days: 19 Oct to 30 Nov. Judge days: 1 to 24 Dec, opened once, after everything below is frozen.
+
+RANDOM MOMENTS
+  One random moment (multiple of 5 s, seed 195021) in each minute from 09:20 to 15:05. Each time one call and one put: the contract the
+  engine's own rule would buy (config.DELTA_BANDS by days to expiry, lowest |delta| inside the band, premium 20 to 600). Two-sided quote not
+  older than 15 s, spread at most 5 % of the middle price, at the start and at the look.
+  Looks 5, 10, 15 and 20 minutes later. "Nifty moved": the index (spot), what the owner reads in the header. Second yardstick: the
+  options' own forward (put-call parity). "About 20" = 15 to 25 points, "about 40" = 35 to 45, "still" = at most 5.
+WAYS (change of the middle price, always at the move that really happened)
+  a  delta x move           b  a + half gamma x move x move
+  c  b + time decay: c1 engine theta on the calendar clock (as the page's research code does), c2 the engine's theta as published
+     (a whole day in 375 minutes), c3 on the trading clock (forecast_lab/clock.py)
+  d  the page's own way: Forecast Lab "What if" (core.py 1178-1191, trained part off since 2 Dec): Black-76 repriced, calendar clock,
+     volatility moves by the learned beta and drift, tied to the quoted middle
+  Greeks: the engine's (Black-76 on the synthetic forward, volatility from the option's own middle price).
+MEASURES
+  Error = what really happened minus what was said, rupees per unit, and for the all-in quantity (whole lots for 1,00,000 at the ask).
+  Average, middle, mean size, 10 to 90 in 100. Up and down, calls and puts, expiry day and other days apart. Whole days drawn again 2,000 times.
+CORRECTIONS (fitted on fit days only; choice by leaving out one week at a time inside them; the simplest one within 2 % of the best wins)
+  K0 Black-76, trading clock, volatility of the strike unchanged (nothing fitted)
+  K1 K0 + volatility moves by one number per Nifty point   K2 one number for expiry days, one for others   K3 K2, up and down apart
+  K4 delta only times one number                           K5 delta only times one number up, one down
+BAND
+  80 in 100 of the errors. Three forms tried: a constant per rupee of premium; per rupee of |delta x move|; per vega x root of minutes.
+  Frozen on fit days, share caught counted on December by group.
+REAL TRADES
+  Every different purchase in the 46 ledgers (day, contract, second of purchase), near-week expiry, its own quantity. First moment 5 to 20
+  minutes after the purchase, still inside the trade, with Nifty about 20 / 40 points away from where it stood at the purchase.
+NET IF SOLD NOW
+  Eight sales of the account on 23 and 24 Dec: last line shown before the sale against the rupees booked, from data/evidence.
+
+CHANGES MADE AFTER THE FIT DAYS WERE SEEN AND BEFORE DECEMBER WAS OPENED (25 Dec, about 18:10)
+  1. Looks that end at 15:20 or later are dropped, on all days. Found because one slope did not fit (index against forward 0.79 at 20 minutes,
+     1.09 at 5 to 15): from 15:20 the recorded index carries closing-auction values and jumped by 40 to 489 points while the future stood still.
+     It is a rule about the clock, not about results; every number of the fit days was made again with it.
+  2. K6 added: K0 with the Nifty move times one number, because the forward was seen to move more than the index.
+  3. The way taken forward: K6 with 1.12 on the index (best of all on the index, one fitted number); K0, nothing fitted, on the forward.
+     A plain-formula twin that needs only the published Greeks: delta x 1.12 move + half gamma x (1.12 move)^2 - decay on the trading clock.
+  4. Band: chosen by the usual score for a band (its width plus ten times whatever falls outside), one week left out at a time.
+     A fourth, plainer form is added: a constant number of rupees a unit, growing with the root of the minutes.
+  5. Tried and dropped: adding the present stretch of the gap between forward and index (three look-back lengths): 2 to 3 % better, not worth a second number.
+
+FROZEN (25 Dec, before any December number was seen)
+  Index yardstick:   change = delta x z + half gamma x z x z - decay a minute on the trading clock x minutes, with z = 1.12 x index points.
+  Forward yardstick: the same with 1.00 in place of 1.12 (nothing fitted). Volatility response: none.
+  Band:  index 4.65 rupees a unit x root of (minutes / 10); forward 2.03 x root of (minutes / 10). For a row that says "in 10 minutes": 5 rupees a unit, flat.
+  Kept only for comparison: delta x 1.121; delta x 1.1445 up and 1.0952 down.
+  PASS MARKS: (1) mean size of error smaller than delta only and than the page's own way, and the range of the difference (whole days drawn
+  again) does not touch zero; (2) the band catches 75 to 85 in 100 of the December looks with a move of about 20 or 40 or none.
+  Settings tried on the fit days: 7 corrections (K0 to K6), 3 gap look-backs, 4 band forms (each with one number and with expiry apart) = 18.
+December opened: 25 Dec 18:21:51
+
+DECEMBER RESULT (read once)
+  Pass mark 1: FAILED. New way 3.29 against delta only 3.38 (difference 0.08, range -0.13 to 0.26) and the page 3.54 (0.25, -0.11 to 0.62): both ranges touch zero.
+  Pass mark 2: PASSED. Band 81 in 100 (79 to 84); 40-point moves 76 (72 to 80).
+  Anything computed after this line is a look back, not a test.
+
+FAULT IN MY OWN DATA, FOUND AFTER DECEMBER WAS READ (25 Dec, about 18:50)
+  My forward followed the Forecast Lab's rule (reference = the future, 150-point guard). On 8 December the future stood 150 to 202 points above the
+  options' forward for 57 % of the day (1 December 1.4 %), so the guard put the future's price in its place and my Greeks and contracts were wrong
+  that afternoon. The engine is not affected (reference = the index). Repair: 1 and 8 December are rebuilt with the engine's rule; the page's way (d)
+  keeps the Lab's rule, because that is what the page does. The frozen numbers are not touched. Both readings are reported.

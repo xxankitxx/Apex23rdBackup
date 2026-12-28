@@ -1,0 +1,20 @@
+== 23 Dec, repair off, 11:00 to 11:30, half-second publications, unchanged and changed charts in turn
+publications 3600 in 36 s | heap before the day 29.9 MB | longest ever {"zones":10,"hist":11,"bars":5,"diff":49,"vol":3,"book":0,"reactions":12,"fails":12,"src":3,"charts":9,"cross":0,"gone":0}
+repair switch off | {"FUT late print":54,"FUT no trade":182,"no future price: no trade":1307,"tested levels lost":1}
+futures chart: restarts 236 listed one by one 245 | busiest minute 11:16 12 | minutes with more than ten 4
+entries 246 | new bytes 49866 over 1801 rows | ms a publication: levels after 3.544 before 3.429 · readings that differ 0 | recorder note + row 0.325 
+== 23 Dec, repair on, 11:00 to 11:30, half-second publications, unchanged and changed charts in turn
+publications 3600 in 37 s | heap before the day 29.9 MB | longest ever {"zones":10,"hist":11,"bars":5,"diff":49,"vol":6,"book":0,"reactions":12,"fails":12,"src":3,"charts":9,"cross":0,"gone":0}
+repair switch ON | {"no future price: no trade":1307,"late prints survived":123,"tested levels lost":0}
+futures chart: restarts 0 listed one by one 0 | busiest minute  0 | minutes with more than ten 0
+entries 1 | new bytes 3546 over 1801 rows | ms a publication: levels after 3.228 before 3.730 · readings that differ 0 | recorder note + row 0.245 
+== 24 Dec, repair off, 11:00 to 11:30, half-second publications, unchanged and changed charts in turn
+publications 3600 in 108 s | heap before the day 26.8 MB | longest ever {"zones":17,"hist":11,"bars":5,"diff":184,"vol":3,"book":0,"reactions":11,"fails":11,"src":2,"charts":9,"cross":0,"gone":0}
+repair switch off | {"FUT late print":141,"tested levels lost":4,"FUT no trade":51,"no future price: no trade":186}
+futures chart: restarts 192 listed one by one 200 | busiest minute 11:15 14 | minutes with more than ten 1
+entries 201 | new bytes 41007 over 1801 rows | ms a publication: levels after 10.293 before 10.063 · readings that differ 0 | recorder note + row 0.714 
+== 24 Dec, repair on, 11:00 to 11:30, half-second publications, unchanged and changed charts in turn
+publications 3600 in 43 s | heap before the day 26.8 MB | longest ever {"zones":17,"hist":11,"bars":5,"diff":184,"vol":17,"book":0,"reactions":12,"fails":11,"src":2,"charts":9,"cross":0,"gone":0}
+repair switch ON | {"late prints survived":342,"tested levels lost":0,"no future price: no trade":186}
+futures chart: restarts 0 listed one by one 0 | busiest minute  0 | minutes with more than ten 0
+entries 1 | new bytes 3463 over 1801 rows | ms a publication: levels after 3.728 before 3.690 · readings that differ 0 | recorder note + row 0.233 

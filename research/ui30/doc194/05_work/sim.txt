@@ -1,0 +1,20 @@
+09:28:57 25500PE rows 1021 paused 21 under3 0 rounding edge 12 within 5 of a line 261
+10:00:13 25450PE rows 1591 paused 0 under3 0 rounding edge 38 within 5 of a line 603
+11:06:54 25400PE rows 234 paused 0 under3 0 rounding edge 8 within 5 of a line 62
+11:45:59 25350CE rows 1815 paused 0 under3 0 rounding edge 63 within 5 of a line 657
+flat main rows 17796 paused 7354 under3 435 rounding edge 66 within 5 of a line 1353
+flat other rows 10442 paused 0 under3 435 rounding edge 162 within 5 of a line 2225
+now              held changes 28/64/10/56 = 158 | gone <5s 106 | word≠number line 0.0% longest 0s furthest 0.0 | late med/max 0.0 0.0 | flat 56(30) 143(96)
+3 pts only       held changes 4/2/0/4 = 10 | gone <5s 0 | word≠number line 9.0% longest 39s furthest 2.9 | late med/max 0.0 14.0 | flat 12(1) 24(4)
+5 pts only       held changes 4/1/0/4 = 9 | gone <5s 0 | word≠number line 11.3% longest 51s furthest 4.9 | late med/max 6.9 52.3 | flat 8(1) 15(3)
+8 pts only       held changes 2/1/0/3 = 6 | gone <5s 0 | word≠number line 15.6% longest 119s furthest 8.0 | late med/max 4.6 119.9 | flat 5(0) 9(2)
+3 s only         held changes 8/7/2/10 = 27 | gone <5s 0 | word≠number line 4.7% longest 3s furthest 13.2 | late med/max 3.8 4.1 | flat 15(1) 26(2)
+5 s only         held changes 6/5/2/8 = 21 | gone <5s 0 | word≠number line 5.4% longest 5s furthest 14.0 | late med/max 5.3 6.0 | flat 12(0) 18(0)
+10 s only        held changes 3/4/0/6 = 13 | gone <5s 0 | word≠number line 6.8% longest 10s furthest 14.3 | late med/max 10.7 11.1 | flat 10(0) 14(0)
+5 pts or 5 s     held changes 6/5/2/8 = 21 | gone <5s 0 | word≠number line 5.1% longest 5s furthest 4.5 | late med/max 5.3 6.0 | flat 14(1) 23(3)
+5 pts or 10 s    held changes 4/4/0/6 = 14 | gone <5s 0 | word≠number line 6.4% longest 10s furthest 4.7 | late med/max 10.6 11.1 | flat 12(1) 22(3)
+5 pts or 15 s    held changes 4/4/0/6 = 14 | gone <5s 0 | word≠number line 8.1% longest 15s furthest 4.7 | late med/max 15.1 15.8 | flat 10(1) 18(3)
+8 pts or 10 s    held changes 4/4/0/6 = 14 | gone <5s 0 | word≠number line 6.5% longest 10s furthest 7.3 | late med/max 10.7 11.1 | flat 11(0) 19(2)
+10 pts or 10 s   held changes 4/4/0/6 = 14 | gone <5s 0 | word≠number line 6.5% longest 10s furthest 7.3 | late med/max 10.7 11.1 | flat 11(0) 16(0)
+10 pts or 15 s   held changes 4/4/0/6 = 14 | gone <5s 0 | word≠number line 8.4% longest 15s furthest 7.3 | late med/max 15.1 15.8 | flat 9(0) 12(0)
+10 pts or 20 s   held changes 4/4/0/6 = 14 | gone <5s 0 | word≠number line 11.3% longest 20s furthest 9.5 | late med/max 20.4 21.1 | flat 8(0) 11(0)

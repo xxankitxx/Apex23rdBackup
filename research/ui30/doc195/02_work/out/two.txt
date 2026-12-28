@@ -1,0 +1,38 @@
+distinct 31667 | any copy passes 28861 | every copy passes 28835 | first copy 28836 | last copy 28860 | copies disagree 26
+any pass 28861 losers 16307 winners 12554 level 0
+first pass 28836 losers 16300 winners 12536 level 0
+              day              book   time_in                            key     ok  f_price  f_other    gap     share  gap_long   first_s      near
+12382  2026-11-18          t28_fill  09:42:55  NIFTY|OPT|2026-11-23|25300|PE  False    False     True   True  0.991817       4.0  1.380908  0.000000
+12751  2026-11-18      conductor_f3  09:42:55  NIFTY|OPT|2026-11-23|25300|PE   True    False    False  False  0.991817       4.0  1.380908  0.000000
+18730  2026-11-25     spot_dual_lvl  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19639  2026-11-25    edge_gate_only  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19658  2026-11-25   edge_gate_trail  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19664  2026-11-25         lvl_trail  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19670  2026-11-25      lvl_trail_re  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19676  2026-11-25      lvl_trail_rx  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19682  2026-11-25  lvl_trail_rx_c10  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19688  2026-11-25   lvl_trail_rx_be  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19694  2026-11-25      lvl_trail_be  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+19706  2026-11-25           t28_gap  09:38:27  NIFTY|OPT|2026-12-01|25700|CE  False    False     True   True  0.985415       3.0  1.806104  0.317046
+
+rows with a last trade over 600 s old at the purchase 34 ; over 3600 s 34 ; days {'2026-10-19': 34}
+account: purchase over 600 s 1 sale over 600 s 1 [{'day': '2026-10-19', 'time_in': '09:44:11', 'trade_age_out': 237874.965}]
+
+36 price flags: price only 34 price and a gap 2 ; gap flags only 16
+flags: share 0 gap over 10 s 12 late 0 ledger gap 10
+
+price flags not equal to the second before:
+              day       book   time_in          t_in                            key  entry   near   l_m1    l_0     tf
+361    2026-10-19        RAW  13:42:23  1.792398e+09  NIFTY|OPT|2026-10-19|22950|PE  89.25  1.401 -0.112  1.401  False
+363    2026-10-19        RAW  13:42:49  1.792398e+09  NIFTY|OPT|2026-10-19|22950|PE  93.10  1.450  0.752  1.450  False
+17279  2026-11-23  conductor  14:21:55  1.795424e+09  NIFTY|OPT|2026-11-23|25450|CE  54.55  5.316  0.642  5.316  False
+33309  2026-12-08  conductor  11:52:55  1.796711e+09  NIFTY|OPT|2026-12-08|26150|PE  77.50 -1.032 -0.903 -1.032  False
+47846  2026-12-22  conductor  14:20:09  1.797929e+09  NIFTY|OPT|2026-12-22|25300|CE  56.85  1.231  6.245  1.231  False
+
+first account rows of 19 Oct:
+    book  row   time_in                            key   entry  last_i       near  trade_age_in
+346  RAW    1  09:44:11  NIFTY|OPT|2026-10-19|23050|CE  112.20  132.15  17.780749    237851.495
+347  RAW    2  12:53:10  NIFTY|OPT|2026-10-19|23000|PE  105.30  106.60   1.234568         1.127
+348  RAW    3  12:53:41  NIFTY|OPT|2026-10-19|22850|CE   92.25   92.25   0.000000         0.882
+349  RAW    4  12:54:22  NIFTY|OPT|2026-10-19|23000|PE  112.35  112.35   0.000000         0.990
+clock column: rows 20

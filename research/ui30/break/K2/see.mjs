@@ -1,0 +1,3 @@
+// node see.mjs rt_NAME key,key  prints every change with seconds since the page was ready
+import fs from 'node:fs'; const [, , n, keys] = process.argv, K = keys.split(','), rows = fs.readFileSync(`D:/ApexOptions/research/ui30/break/K2/logs/${n}.jsonl`, 'utf8').split('\n').filter(Boolean).map(JSON.parse);
+const a = rows.find(d => d.act), t0 = a.t - a.at; for (const d of rows) { if (d.act) { console.log('---', d.act, d.at.toFixed(1)); continue; } for (const e of d.fr || []) if (K.includes(e[1])) console.log((e[0] - t0).toFixed(1), d.tab, e[1], '|', String(e[2]).slice(0, 100)); for (const e of d.ev || []) if (K.includes('ev') && !/^#(clock|fig-)/.test(e[1])) console.log((e[0] - t0).toFixed(1), d.tab, 'EV', e[1], e[2], e[3]); }

@@ -1,0 +1,9 @@
+contracts with yesterday's levels 9 of 11
+live file, archive contracts 662 | old class from the archive 855
+labels live    [('swing high', 275), ('swing low', 270), ('OR low', 51), ('OR high', 46), ('prior low', 10), ('prior close', 4), ('day low', 3), ('day high', 2), ('prior high', 1)]
+labels archive [('swing high', 361), ('swing low', 353), ('OR low', 64), ('OR high', 49), ('prior low', 8), ('prior high', 8), ('prior close', 5), ('day low', 4), ('day high', 3)]
+live events found again within 5 s: 591 of 662 (89 %)
+
+real	1m8.931s
+user	0m0.077s
+sys	0m0.296s

@@ -1,0 +1,807 @@
+'use strict';
+// One consumer of the public dashboard stream. No engine import, network or broker.
+// stdin EOF is the lifetime boundary, including when the gateway exits abruptly.
+const fs=require('node:fs'), path=require('node:path');
+// 23 Dec: `timers` is given only by the real process (never by a test double): {set,clear,every}.
+// With it a refused snapshot swap is retried between publications instead of blocking this one.
+function main(dir,live,suffix='',timers=null) {
+  if(suffix!=='' && (!/^_[1-9]\d{0,4}$/.test(suffix) || Number(suffix.slice(1))>65535))
+    throw Error('Invalid dashboard port suffix');
+  // The gateway appends this process's stderr to worker.log in the evidence folder.
+  // One line each: IST time, what happened. Never a publication's contents.
+  const sink=process.stderr&&typeof process.stderr.write==='function'?process.stderr:null;
+  const stamp=()=>new Date(Date.now()+19800000).toISOString().slice(0,23).replace('T',' ');
+  const note=text=>{try{sink?.write(stamp()+' observer '+text+'\n');}catch{}};
+  const mono=typeof process.hrtime?.bigint==='function'?()=>Number(process.hrtime.bigint())/1e6:()=>Date.now();
+  const heap=()=>{try{const m=process.memoryUsage();return ' · heap '+Math.round(m.heapUsed/1048576)+' MB of '+Math.round(m.rss/1048576)+' MB';}catch{return '';}};
+  const where=e=>{
+    const at=typeof e?.stack==='string'?e.stack.split('\n').find(l=>/^\s+at /.test(l)):null;
+    // File names only, never the folders above them.
+    const short=x=>x.replace(/[A-Za-z]:[\\/][^'"()\n]*[\\/]/g,'');
+    return String(e?.name||'Error')+': '+short(String(e?.message??e)).replace(/\s+/g,' ').slice(0,160)+
+      (at?' · '+short(at.trim()).slice(0,120):'');
+  };
+  const began=mono();
+  // What the last quarter of an hour cost, per stage, in milliseconds of this thread.
+  const stageNames=['parse','files','calc','sample','row','snapshot'];
+  let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
+  const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage()});
+  let tally=freshTally();
+  function summary(){
+    const t=tally,secs=Math.max(1,(mono()-t.since)/1000);
+    let cpu='';
+    try{if(t.cpu){const c=process.cpuUsage(t.cpu);cpu=' · whole process '+((c.user+c.system)/1000/secs).toFixed(0)+' ms';}}catch{}
+    if(t.n)note('work over '+Math.round(secs)+' s: '+t.n+' publications, '+t.rows+' rows · processor ms a second: '+
+      stageNames.map((k,i)=>k+' '+(t.stage[i]/secs).toFixed(1)).join(', ')+', all '+(t.total/secs).toFixed(1)+cpu+
+      ' · slowest publication '+t.worst.toFixed(0)+' ms'+heap());
+    tally=freshTally();
+  }
+  // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
+  function account(tm,line){
+    const end=mono(),total=end-tm[0];
+    let prev=tm[0],parts='';
+    for(let i=1;i<7;i++)if(tm[i]){
+      tally.stage[i-1]+=tm[i]-prev;
+      if(total>1000)parts+=(parts?', ':'')+stageNames[i-1]+' '+Math.round(tm[i]-prev);
+      prev=tm[i];
+    }
+    tally.n++;tally.total+=total;served++;
+    if(total>tally.worst)tally.worst=total;
+    if(total<=1000)return;
+    slowEnd=end;
+    // Every one of the first ten, then one a minute with the number held back.
+    if(slowLogged>=10&&end<slowNext){slowHeld++;return;}
+    slowLogged++;slowNext=end+60000;
+    const tab=line.indexOf('\t');
+    note('slow publication '+Math.round(total)+' ms · '+(parts||'before parse')+' · sequence '+(tab>0?line.slice(0,Math.min(tab,16)):'?')+
+      ' · '+Math.round(line.length/1024)+' KB'+(slowHeld?' · '+slowHeld+' more not listed':'')+heap());
+    slowHeld=0;
+  }
+  // The day's record stays open: one write a second, not open + write + close on a file of tens of MB.
+  let logFd=null,logName='',logChecked=0;
+  function closeLog(){
+    if(logFd!==null)try{fs.closeSync(logFd);}catch{}
+    logFd=null;logName='';
+  }
+  function append(filename,text,data){
+    if(typeof fs.openSync!=='function'){fs.appendFileSync(filename,text);return;}   // a test double
+    if(logFd===null||logName!==filename){closeLog();logFd=fs.openSync(filename,'a');logName=filename;}
+    try{for(let done=0;done<data.length;)done+=fs.writeSync(logFd,data,done,data.length-done);}
+    catch(e){closeLog();throw e;}
+  }
+  // How often the whole snapshot is written while no trade is held and nothing about a trade
+  // changed. The day's row is written every second whatever this is. One second unless the
+  // gateway says otherwise: the dashboard calls a snapshot over 2.2 s old stale.
+  const every=(n=>Number.isSafeInteger(n)&&n>=1&&n<=10?n:1)(Number(process.env?.APEX_OBSERVER_SNAPSHOT_S));
+  let snapAt=0;
+  // Windows refuses the swap while any other program has current.json open.
+  // Three quick tries here (12 ms at most), then tries between publications,
+  // so a reader can never hold up the next second. Refused for a whole
+  // second, or refused for any other reason, is a failure and is counted.
+  const locked=e=>['EPERM','EBUSY','EACCES'].includes(e?.code);
+  let pending=null,refusedSince=null;
+  function cancelSwap(){
+    if(!pending)return;
+    for(const h of pending.handles)try{timers.clear(h);}catch{}
+    pending=null;
+  }
+  function place(commit){
+    const tries=timers?3:5;
+    let refusal;
+    for(let attempt=0;attempt<tries;attempt++){
+      try{fs.renameSync(tmp,current);refusedSince=null;return true;}
+      catch(err){
+        if(!locked(err))throw err;
+        refusal=err;
+        if(attempt<tries-1)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,4<<attempt);
+      }
+    }
+    if(!timers)throw refusal;
+    const t=mono();
+    if(refusedSince===null)refusedSince=t;
+    else if(t-refusedSince>=1000){refusedSince=t;throw refusal;}
+    const job={handles:[]};
+    pending=job;
+    for(const ms of [40,120,280,600])job.handles.push(timers.set(()=>{
+      if(pending!==job)return;
+      try{fs.renameSync(tmp,current);}
+      catch(err){
+        if(ms<600&&locked(err))return;
+        cancelSwap();refusedSince=null;failures++;snapshotFailures++;
+        note('snapshot not placed · '+where(err));
+        return;
+      }
+      cancelSwap();refusedSince=null;commit();
+    },ms));
+    return false;
+  }
+  const win=global.window={evidenceObserver:true};
+  for(const name of ['levels','stocks','flows','model','research'])
+    require(path.join(__dirname,'static','insight-'+name+'.js'));
+  const calc=win.ApexEvidence.create(), history=win.ApexResearch.create();
+  const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
+  function get(p){
+    try{ if(fs.statSync(p).size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
+    return null;
+  }
+  // A side file is read again only when it has changed. Missing or half-written is null, and
+  // the next call tries again.
+  const sideFiles=new Map();
+  function side(name){
+    const p=path.join(live,name+suffix+'.json');
+    try{
+      const {size,mtimeMs,ctimeMs}=fs.statSync(p),mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
+      if(Number.isFinite(mtimeMs)&&had?.mark===mark)return had.data;
+      const data=size<=1500000?JSON.parse(fs.readFileSync(p,'utf8')):null;
+      sideFiles.set(name,{mark,data});
+      return data;
+    }catch{sideFiles.delete(name);return null;}
+  }
+  // The page's side files, for the one call kept with a trade's stages (insight-model.js
+  // callMark). Looked at once a second and only while a trade is held, so a flat session pays
+  // nothing. The same tests as the page (panels.js matchesFill, app.js LAB_FRESH_S): another
+  // fill's file, an old one or yesterday's is a missing reading, never a zero.
+  let panelAt=null,lab=null,labAt=0,panelWhy={};
+  function panelData(s,sec){
+    const p=s.pos;
+    // Flat: the page's modules are given nothing, as before. The record below gets the two files
+    // that say something about a contract nobody holds yet.
+    if(!p)win.apexPanelData=undefined;
+    const mark=sec+'/'+(p?p.key+'/'+p.t_in:'flat');
+    if(panelAt===mark)return;
+    const opened=panelAt===null||panelAt.slice(panelAt.indexOf('/'))!==mark.slice(mark.indexOf('/'));
+    panelAt=mark;
+    const t=s.published_s,day=s.now.slice(0,10),book=p?.src||s.champion;
+    const fresh=(at,limit)=>Number.isFinite(at)&&t-at<=limit&&at-t<=1;
+    const ours=(v,key,rr)=>key===p.key&&rr===p.rr&&v.trade.t_in===p.t_in&&v.trade.strike===p.strike&&
+      v.trade.book===book&&v.made>=p.t_in;
+    const minute=c=>/^\d\d:\d\d/.test(c)?60*c.slice(0,2)+Number(c.slice(3,5)):NaN;
+    // Why a file was not used is kept for the day's record: never a silent blank.
+    panelWhy={};
+    const take=(name,test)=>{
+      const v=side(name);let good=false;
+      try{good=v?.ok===true&&test(v);}catch{}
+      if(good)return v;
+      panelWhy[name]=!v?'no file':v.ok!==true?'file says not ready':'file is old or of another trade';
+      return null;
+    };
+    // The forecaster rewrites its file about once a second; its lean is for minutes ahead.
+    if(opened||sec-labAt>=5||sec<labAt){
+      labAt=sec;
+      lab=take('forecast_lab',v=>v.date===day);
+    }
+    const hold=take('premium_hold',v=>v.day===day&&Math.abs(minute(s.now.slice(11,16))-minute(v.t))<=3);
+    if(!p){flatPanel={side:win.apexSideWatch,hold,lab:lab&&fresh(lab.t,10)?lab:null};return;}
+    win.apexPanelData={side:win.apexSideWatch,
+      hold,
+      agree:take('agree',v=>v.day===day&&v.trade.open===true&&fresh(v.made,Infinity)&&ours(v,v.trade.key,v.trade.rr)),
+      card:take('trade_card',v=>v.held===true&&fresh(v.made,12)&&ours(v,v.trade.name,v.trade.side)),
+      lab:lab&&fresh(lab.t,10)?lab:null};
+  }
+  let flatPanel={};
+  const record=recorder(win,()=>panelWhy);
+  // The snapshot's bytes. encoder() copies what it has already written instead of printing it
+  // again. The plain way checks it on the first snapshot and every ten minutes; one difference,
+  // or any error, and this process stays with the plain way.
+  const quick=encoder(win.ApexResearch.origin);
+  let quickOn=true,quickCheck=0;
+  function encode(pack,sec){
+    if(quickOn)try{
+      const bytes=quick(pack);
+      if(sec<quickCheck)return bytes;
+      const plain=Buffer.from(JSON.stringify(pack));
+      if(plain.equals(bytes)){quickCheck=sec+600;return bytes;}
+      quickOn=false;note('snapshot encoder differs from the plain way · plain way from now on');
+      return plain;
+    }catch(e){quickOn=false;note('snapshot encoder stopped · plain way from now on · '+where(e));}
+    return Buffer.from(JSON.stringify(pack));
+  }
+  let restore=get(current), last=0, loaded=0, lastTx='', wrote=0, disk=null;
+  note('started · process '+process.pid+(process.version?' · node '+process.version:'')+
+    (restore?' · snapshot on disk for '+String(restore.day).slice(0,10):' · no usable snapshot on disk'));
+  // Only a successful append acknowledges a stage. Compare immutable
+  // stage references, never serialise the entire journal on a warm tick.
+  const stageSeen=new Map(), kinds=['fill','first','decision','close'];
+  let writtenRevision=0, lastAnalysis=null, owed=false, buildChanges=0;
+  function remember(stages){
+    for(const [id,st] of stages)stageSeen.set(id,kinds.map(k=>st[k]));
+    while(stageSeen.size>64)stageSeen.delete(stageSeen.keys().next().value);
+  }
+  let recordFaults=0;
+  const recordFault=e=>{if(++recordFaults<=3)note('stage record · '+where(e));};
+  let failures=0, skipped=0, previousSeq=0, starts=1, capped=false;
+  let ageRejected=0, gaps=0, reordered=0, session='', seqResets=0;
+  let detailFailures=0,snapshotFailures=0,logged=0,loggedTx='';
+  let restoreFailures=0,inputRejected=0,lastLagValid,loggedLagValid;
+  const build='171.1'; // wire protocol, not a source identifier
+  const tag=process.env?.APEX_GATEWAY_BUILD_ID;
+  const gatewayBuild=typeof tag==='string' && /^[a-f0-9]{8}$/.test(tag)?tag:null;
+  const worker=process.env?.APEX_OBSERVER_NS;
+  const evidenceSchema=185;
+  const budget=128*1024*1024;
+  const ist=t=>new Date((t+19800)*1000).toISOString().slice(0,10);
+  const count=x=>Number.isSafeInteger(x)&&x>=0?x:0;
+  // A malformed recovered series can disable every future publication, or
+  // produce a snapshot the dashboard must reject until the session ends.
+  // Check once on recovery, including inactive flat epochs and the prior fill.
+  function recoverable(a,day,at){
+    const c=a?.counts,sec=a?.terminal===true&&a.paused===true?c?.last:Math.floor(at),open=Date.parse(day+'T09:15:00+05:30')/1000;
+    const valid=x=>count(x)===x;
+    if(!valid(sec)||sec>Math.floor(at))return false;
+    function series(r){
+      if(!r||!valid(r.n)||!valid(r.expected)||r.n>r.expected||r.n>c.n||
+         !valid(r.paused)||r.paused>r.n||
+         (r.n?(!valid(r.last)||r.last>sec||r.last<c.first+r.n-1):r.last!==null))return false;
+      const active=r.n-r.paused;
+      return [r.full,r.depth,r.complete,r.any].every(x=>valid(x)&&x<=active)&&r.full<=r.depth&&
+        Array.isArray(r.factors)&&r.factors.length===6&&r.factors.every(x=>valid(x)&&x>=r.complete&&x<=active);
+    }
+    return c&&valid(c.first)&&c.first>=open-2&&c.open===open&&c.last===sec&&series(c)&&c.n>0&&
+      c.expected===Math.max(c.n,sec-open+1)&&c.missing===c.expected-c.n&&
+      ['CE','PE','held'].every(k=>series(c.byReference?.[k]))&&
+      (c.fill==null||series(c.fill))&&
+      (c.flatStrikes==null||Array.isArray(c.flatStrikes)&&c.flatStrikes.length<=12&&
+        c.flatStrikes.every(r=>series(r?.CE)&&series(r.PE)))&&
+      Array.isArray(a.series)&&a.series.length<=361&&a.series.every(r=>Array.isArray(r)&&Number.isFinite(r[0])&&r[0]<=at)&&
+      Array.isArray(a.ledger)&&a.ledger.length<=24&&a.ledger.every(r=>typeof r?.id==='string'&&r.decision<=at)&&
+      Array.isArray(a.markers)&&a.markers.length<=400&&a.markers.every(t=>Number.isFinite(t)&&t<=at)&&
+      (a.peak==null||Array.isArray(a.peak.values)&&a.peak.values.length===6&&Number.isFinite(a.peak.netRs)&&a.peak.at<=at);
+  }
+  function startDay(day,now){
+    session=day;stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
+    // A regressive first delivery must not discard the recovered watermark.
+    // Never restore an invalid, future, wrong-build or other-session snapshot.
+    // docs/186 B4: another gateway build costs only the saved analysis, not the journal or health.
+    const sameGateway=!gatewayBuild || !restore?.gatewayBuild || restore.gatewayBuild===gatewayBuild;
+    const valid=restore?.version===1 && restore.build===build && restore.day===day &&
+      Number.isFinite(restore.at)&&restore.at>0&&restore.at<=now+.25&&ist(restore.at)===day&&
+      typeof restore.tx==='string'&&restore.health&&Array.isArray(restore.journal?.entries);
+    const found=!restore?'':valid?'':restore.day!==day?'from '+String(restore.day).slice(0,10):'not valid for this session';
+    if(!valid)restore=null;
+    const h=restore?.health||{};
+    previousSeq=count(h.sequence);skipped=count(h.skipped);starts=1+count(h.starts);
+    failures=count(h.failures);ageRejected=count(h.ageRejected);gaps=count(h.gaps);
+    reordered=count(h.reordered);seqResets=count(h.seqResets);
+    detailFailures=count(h.detailFailures);snapshotFailures=count(h.snapshotFailures);
+    restoreFailures=count(h.restoreFailures);inputRejected=count(h.inputRejected);
+    buildChanges=count(h.buildChanges);
+    last=restore?.at||0;disk=null;capped=!!h.capped;
+    if(restore){
+      if(h.detailLogged){
+        logged=Math.floor(last);loggedTx=restore.tx;loggedLagValid=h.lagValid;
+      }
+      // Invalid reference counts can throw on every subsequent sample.
+      // Keep the independently validated fill journal and sequence watermark.
+      if(!sameGateway){restore.analysis=null;buildChanges++;}
+      else if(!recoverable(restore.analysis,day,last)){
+        restore.analysis=null;restoreFailures++;failures++;
+      }
+    }
+    win.niftyBreadth=(win.niftyBreadth||[]).filter(b=>b?.day===day);
+    closeLog();
+    note('session '+day+' · '+(restore?'carried on from '+new Date((restore.at+19800)*1000).toISOString().slice(11,19)+
+      ' · start '+starts+(restore.analysis?'':' · saved analysis not usable, counters and journal kept'):
+      found?'clean start · the snapshot on disk is '+found:'clean start'));
+  }
+  function advance(seq,accepted){
+    // Rejected lines still prove receipt. They cannot establish a new stream
+    // or move the watermark backwards and cause the same gap to be counted twice.
+    if(seq===previousSeq||seq<previousSeq&&!accepted)return false;
+    if(seq<previousSeq)seqResets++;
+    if(previousSeq && seq>previousSeq+2){
+      const gap=(seq-previousSeq)/2-1;
+      gaps+=gap;skipped+=gap;
+    }
+    previousSeq=seq;
+    return true;
+  }
+  function rejectInput(seq){
+    if(!session)return;
+    if(Number.isSafeInteger(seq)&&seq>0&&seq%2===0)advance(seq,false);
+    inputRejected++;skipped++;
+  }
+  const lines=require('node:readline').createInterface({input:process.stdin,crlfDelay:Infinity});
+  lines.on('line',line=>{
+    let publishing=false;
+    const tm=[mono(),0,0,0,0,0,0];
+    try {
+      const tab=line.indexOf('\t');
+      if(tab<1)return;
+      const seq=Number(line.slice(0,tab));
+      let s;
+      try{s=JSON.parse(line.slice(tab+1));}
+      catch{rejectInput(seq);return;}
+      tm[1]=mono();
+      if(line.startsWith('anchors\t')){
+        if(s?.day===ist(Date.now()/1000)&&Number.isFinite(s.made))
+          win.niftyBreadth=[s,...(win.niftyBreadth||[])].slice(0,3);
+        return;
+      }
+      if(s?.mode!=='live'||typeof s.now!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:[0-5]\d:[0-5]\d$/.test(s.now)||
+          !Number.isSafeInteger(seq)||seq<=0||seq%2){rejectInput(seq);return;}
+      const now=Date.now()/1000,t=s.published_s,day=s.now.slice(0,10),clock=s.now.slice(11,16);
+      const close=s.fo_close??'15:45';
+      if(day!==ist(now)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(close)){rejectInput(seq);return;}
+      const terminal=s.phase==='CLOSED'||s.feed==='DONE';
+      if(clock<'09:15'||clock>=close&&!terminal)return;
+      if(day!==session)startDay(day,now);
+      if(seq===previousSeq && t===last)return;
+      const stamp=Date.parse(s.now.replace(' ','T')+'+05:30')/1000;
+      const invalid=!Number.isFinite(t)||!Number.isFinite(stamp)||Math.abs(stamp-t)>2||t<=last;
+      const old=!invalid&&(now-t>3||now-t<-.25);
+      if(!advance(seq,!invalid&&!old)||invalid){reordered++;skipped++;return;}
+      if(old){ageRejected++;skipped++;return;}
+      const sec=Math.floor(t);
+      last=t;
+      if(!terminal && loaded!==sec){
+        loaded=sec;
+        const fresh=get(path.join(live,'nifty_breadth'+suffix+'.json'));
+        const old=win.niftyBreadth||[];
+        win.niftyBreadth=fresh?[fresh,...old.filter(b=>b.made!==fresh.made)].sort((a,b)=>b.made-a.made).slice(0,3):old;
+        win.apexSideWatch=side('side_watch');
+      }
+      tm[2]=mono();
+      const recovered=restore?.analysis;
+      if(restore){
+        calc.merge(s,restore.journal);
+        if(restore.health.detailLogged)remember(calc.journal().stages);
+        lastAnalysis=restore.analysis;
+        restore=null;
+      }
+      const tx=identity(s),lagValid=win.ApexEvidence.validLag(s);
+      // This second is already written and nothing about a trade changed: the reading below
+      // only carries the histories forward and is thrown away, so its tables are not built.
+      const repeat=wrote===sec&&lastTx===tx&&lagValid===lastLagValid&&!terminal&&!s.pos&&
+        writtenRevision===calc.stageRevision()&&calc.idle?.()===true;
+      panelData(s,sec);
+      const f=calc.next(s,'CE',null,seq,worker,repeat);
+      // Memory only, and never a reason to lose the row or the snapshot.
+      try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
+      tm[3]=mono();
+      const revision=calc.stageRevision();
+      if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision)return;
+      // A terminal publication can carry a final sale. Keep only its
+      // journal delta. It is never an extra second of market coverage.
+      // docs/186 B5: a stage whose append failed is still owed on a terminal publication.
+      if(terminal && (!lastAnalysis || writtenRevision===revision && !owed && !record.owed()))return;
+      const b=win.niftyBreadth.find(x=>x.day===day&&x.made<=t);
+      const analysis=terminal?{...lastAnalysis,terminal:true,paused:true,rows:[],reason:'Session closed'}:
+        history.sample(s,f,b,recovered);
+      lastAnalysis=analysis;
+      tm[4]=mono();
+      const journal=calc.journal(), a=f.current;
+      const detail=a.rows.map(r=>[r.budget,r.quality,r.value,r.quality?r.points:null,r.quality?null:r.reason.slice(0,110)]);
+      // docs/181 sections 7 and 8: the source facts behind each vote. Bounded:
+      // every fifth second while flat, every second while a trade is held.
+      const vote=r=>{
+        const rec=r.facts?.record, out={scope:(r.scope||'').slice(0,60)};
+        if(rec && typeof rec==='object')for(const k of Object.keys(rec).slice(0,40)){
+          const v=rec[k];
+          if(typeof v==='number'?Number.isFinite(v):typeof v==='boolean'||v===null)out[k]=v;
+          else if(typeof v==='string')out[k]=v.slice(0,60);
+        }
+        return out;
+      };
+      const votes=s.pos||sec%5===0?a.rows.map(vote):undefined;
+      let three;
+      try{three=win.ApexEvidence.dials(a).map(d=>d.text);}catch{three=undefined;}
+      // docs/183 C-01, C-03: which recovery the calculator last ran, and each
+      // trade-stage record in full on the row where it was written or amended,
+      // so the journal alone can rebuild them with build and sequence.
+      const stageRows=journal.stages.filter(([id,st])=>{
+        const prior=stageSeen.get(id);
+        return !prior || kinds.some((k,i)=>st[k]!==prior[i]);
+      });
+      let kept={};
+      try{kept=record.row(s,f,analysis,b,sec);}catch(e){recordFault(e);}
+      const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
+        recovery:calc.recovery?.(),restarts:win.ApexLevels?.restarts?.(),stages:stageRows.length?stageRows:undefined,
+        controller:a.context?.controller?.plan,exitPending:a.context?.exitPending?.since,order:a.context?.order?.leg,
+        gaps,ageRejected,reordered,seqResets,detailFailures,snapshotFailures,inputRejected,restoreFailures,
+        recorder:{state:s.health?.rec_state,backlog:s.health?.rec_backlog,dropped:s.health?.rec_dropped,
+          packetErrors:s.health?.packet_errors},
+        contract:[a.strike,a.side,a.qty],trade:s.pos?[s.pos.key,s.pos.t_in,s.pos.trigger_t,s.pos.src]:null,
+        reading:[a.net,a.coverage,a.score,a.grade,a.essential,a.pending],detail,votes,dials:three,
+        peers:a.context?.peers,
+        other:!s.pos && f.other ? {contract:[f.other.strike,f.other.side,f.other.qty],
+          reading:[f.other.net,f.other.coverage,f.other.score,f.other.grade,f.other.essential,f.other.pending],
+          detail:f.other.rows.map(r=>[r.budget,r.quality,r.value,r.quality?r.points:null,r.quality?null:r.reason.slice(0,110)])}:null,
+        activity:s.conductor?.inputs?.activity,halted:!!analysis.paused,skipped,
+        guard:s.blackout?.on ? win.ApexEvidence.guardCause(s.blackout.why) : undefined,
+        // Legacy prices[4] contains score points. Keep rupee P&L and its
+        // clocks separately so a score cannot be read as proceeds.
+        prices:(analysis.rows||[]).map(r=>[r.k,r.q,r.buy,r.bid,r.net,r.coverage,r.base,r.adverse,r.why]),
+        heldExit:s.pos&&analysis.rows?.length?((r)=>({contract:r.k,units:r.q,paperEntry:s.pos.entry,
+          bidSweep:r.bid??null,netRs:r.netRs??null,quoteAt:r.quoteAt??null,depthAt:r.depthAt??null,
+          validUntil:r.validUntil??null}))(analysis.rows[0]):undefined,
+        supplemental:analysis.ledger?.at(-1)?.id,peak:analysis.peak?.price,levels:analysis.series?.at(-1),entry:f.reviews.find(r=>r.held)?.entry?.at,...kept};
+      // Detail and atomic snapshot are separate writes. A failed replacement
+      // may be retried in the same second without duplicating the detail row.
+      let detailLogged=!stageRows.length&&logged===sec&&loggedTx===tx&&lagValid===loggedLagValid;
+      // A newly started observer may reuse a confirmed same-second detail.
+      // Recheck the file for this receipt without reusing recovered bytes
+      // as the budget for the next append.
+      let receiptBytes=null;
+      if(detailLogged&&disk===null){
+        try{
+          receiptBytes=fs.statSync(path.join(dir,day+'.jsonl')).size;
+          if(!receiptBytes)detailLogged=false;
+        }catch(e){
+          if(e.code==='ENOENT')detailLogged=false;
+          else{failures++;detailFailures++;}
+        }
+      }
+      if(!detailLogged)try{
+        const filename=path.join(dir,day+'.jsonl');
+        if(disk===null){
+          try{disk=fs.statSync(filename).size;}
+          catch(e){if(e.code!=='ENOENT')throw e;disk=0;}
+        }
+        // Once a minute: the open record is still the file of that name and no shorter than counted.
+        if(logFd!==null&&sec-logChecked>=60){
+          logChecked=sec;
+          let size=-1;
+          try{size=fs.statSync(filename).size;}catch{}
+          if(size<disk){closeLog();disk=size<0?0:size;}
+        }
+        const log=JSON.stringify(observed)+'\n',data=Buffer.from(log),length=data.length;
+        if(disk+length<=budget){
+          append(filename,log,data);tally.rows++;remember(stageRows);record.written();owed=false;disk+=length;logged=sec;loggedTx=tx;
+          detailLogged=true;loggedLagValid=lagValid;
+        }
+        else{capped=true;owed=false;record.written();}   // docs/186 B5: a full log is not retried
+      }catch{closeLog();disk=null;failures++;detailFailures++;owed=owed||stageRows.length>0;}
+      tm[5]=mono();
+      if(every>1 && detailLogged && !terminal && !s.pos && !stageRows.length && !pending && wrote && tx===lastTx &&
+          lagValid===lastLagValid && revision===writtenRevision && sec-snapAt<every){wrote=sec;return;}
+      publishing=true;
+      // The candidates already contain both ATM readings. Do not duplicate them.
+      const pack={version:1,build,day,at:t,tx,journal,analysis,evidenceSchema,gatewayBuild,
+        held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
+        health:{failures,detailFailures,snapshotFailures,skipped,gaps,ageRejected,reordered,seqResets,
+          inputRejected,restoreFailures,buildChanges,detailLogged:detailLogged&&(disk??receiptBytes)!=null,
+          lagValid,starts,capped,bytes:disk??receiptBytes,sequence:seq}};
+      // Forward dated public market inputs, never a grade for a later quote.
+      // A browser can lose these charts when the cash file is offline and
+      // the separate price sampler is fresher than its current tab history.
+      const src=win.ApexLevels.source?.(s);
+      if(src?.route==='backup' && src.a?.expiry===s.w0 && s.feed==='LIVE' &&
+          !analysis.paused && !s.blackout?.on && Number.isSafeInteger(s.blackout?.gaps_today)){
+        const {day,made,generation,expiry,previous,second,future,options,marks,swings}=src.a;
+        pack.chartInput={gaps:s.blackout.gaps_today,day,made,generation,expiry,previous,second,future,options,marks,swings};
+      }
+      // Keep this generation marker last. The gateway checks both ends of
+      // the envelope even when a stale file has a recent modification time.
+      pack.worker=worker;
+      // Encode once: the same bytes are measured and written.
+      let bytes=encode(pack,sec);
+      if(pack.chartInput && bytes.length>1500000){
+        delete pack.chartInput;bytes=encode(pack,sec);
+      }
+      if(bytes.length>1500000)throw Error('snapshot limit');
+      cancelSwap();
+      fs.writeFileSync(tmp,bytes);
+      // Windows can deny a rename while the gateway briefly has the old
+      // snapshot open. Retry only here, in the isolated observer, never on
+      // the engine or gateway. Keep the original market timestamp.
+      const commit=()=>{
+        wrote=snapAt=sec;lastTx=tx;lastLagValid=lagValid;
+        if(!terminal || detailLogged || capped)writtenRevision=revision;
+      };
+      if(place(commit))commit();
+      tm[6]=mono();
+    }catch(e){
+      if(publishing)snapshotFailures++;
+      if(++failures<=3||failures%60===0){
+        if(sink)note('failure '+failures+(publishing?' writing the snapshot':'')+' · '+where(e));
+        else console.error('Observer failure',failures,e.name);
+      }
+    }finally{account(tm,line);}
+  });
+  lines.on('close',()=>{
+    // A swap still waiting for a reader gets one last try: it may be the session's final snapshot.
+    if(pending){cancelSwap();try{fs.renameSync(tmp,current);}catch{}}
+    closeLog();
+    try{fs.unlinkSync(tmp);}catch{}
+    if(tally.n)summary();
+    note('input closed by the gateway after '+served+' publications · up '+Math.round((mono()-began)/1000)+' s');
+  });
+  if(typeof process.on==='function'){
+    process.on('exit',code=>note('stopped · exit code '+code));
+    process.on('uncaughtException',e=>{note('uncaught error, stopping · '+where(e));closeLog();process.exit(1);});
+    process.on('unhandledRejection',e=>note('unhandled rejection · '+where(e)));
+  }
+  if(timers?.every){
+    // A second that arrives over two seconds late with no slow publication to explain it:
+    // this process was not run (starved, suspended or held in a memory collection).
+    let due=mono()+1000,late=0;
+    timers.every(()=>{
+      const t=mono(),over=t-due;
+      due=t+1000;
+      if(over>2000&&t-slowEnd>over+1500&&(late++<10||late%60===0))
+        note('not run for '+Math.round(over)+' ms between publications'+heap());
+    },1000);
+    timers.every(summary,900000);
+  }
+}
+// docs/194 (25 Dec): what the call was made of, kept so that it can be checked later. DISPLAY RECORD ONLY: nothing
+// here is read by the engine, the page or the snapshot. It lives in this process, beside the day's row.
+//
+//  every row    `rules`  the version of the call and the switches not at their standing side (insight-model.js SWITCH)
+//  every row    `call`   [version, total, readings that answered, readings asked, value of each reading by CALL order]
+//  a paused row `pause`  the cause on the screen
+//  on a change  `input`  all causes, the feed delay, the age of every source, what last broke the stream and why
+//  per trade    `vectors` one write-once record per stage, each in the row where it became known:
+//    before   the last reading published AND delivered at or before the signal
+//    signal   the first reading published at or after the signal and before the fill
+//    fill     the first reading after the fill, within 2 s
+//    first    the same when it came later than that. `fill` is then written as missing
+//    late     one per reading that was empty at the fill, when it first answered. It never fills the hole in `fill`
+//    sale     the last held reading at or before the sale
+//  A stage nobody saw is written as {missing:true, why}. A later reading is never put in its place. After a restart
+//  the new process can only add a `missing`; the earliest record of a stage in the file is the one that counts.
+const VECTOR_SCHEMA=194;
+function recorder(win,panelWhy=()=>({})){
+  const BEFORE_AGE=2,FILL_LAG=2,SALE_AGE=5,KEEP_S=10,WAIT_S=900;
+  const ok=x=>typeof x==='number'&&Number.isFinite(x);
+  const near=(x,d=3)=>ok(x)?Number(x.toFixed(d)):null;
+  const idOf=p=>JSON.stringify([p.key,p.t_in,p.src,p.trigger_t]);
+  let frames=[],held=null,waiting=[],queue=[],done=new Set(),lastAt=null,stream='',counts='',broke=null,shown='',shownAt=0;
+  function reset(){frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
+  const E=()=>win.ApexEvidence;
+  const causes=(s,a)=>win.ApexResearch.pauseCauses?.(s,a)??[];
+  // What each source says about its own time. Seconds before the publication; negative = stamped ahead of the
+  // laptop's clock. null = the source gave no time.
+  function ages(s,x,b){
+    const t=s.published_s,by=v=>ok(v)&&v>0?near(t-v,1):null;
+    return {index:near(s.health?.lag_s,1),future:near(s.fut_age,1),futureTrade:near(s.fut_trade_age_s,1),
+      greeks:near(s.greek_age_s,1),chain:by(s.chain_stamp_s),stocks:by(b?.made),forecast:by(s.forecast?.t),
+      voice:by(s.voice?.t),side:by(x?.side?.made),lab:by(x?.lab?.t),agree:by(x?.agree?.made),card:by(x?.card?.made)};
+  }
+  // The reading's own raw input, its time, and for an empty one why it is empty. Raw on purpose: which forecast
+  // row is used is the page's rule, so all rows of that side are kept with their strikes.
+  const raw={
+    evidence:(s,a)=>[a?.at,{net:near(a?.net),cov:near(a?.coverage,1)}],
+    winchance:s=>[s.published_s,{p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null}],
+    reach:s=>[s.published_s,{chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null}],
+    forecast:(s,a)=>[s.forecast?.t,{rows:(Array.isArray(s.forecast?.rows)?s.forecast.rows:[]).filter(r=>r?.side===a?.side).slice(0,6).map(r=>[r.strike,r.tag,r.up,r.down])}],
+    conditions:s=>[s.voice?.t,{dirs:Array.isArray(s.voice?.hold?.cond?.readings)?s.voice.hold.cond.readings.slice(0,12).map(r=>r?.dir??null):null}],
+    sidenow:s=>[s.voice?.t,{side:s.voice?.now?.side??null,score:s.voice?.now?.score??null}],
+    books:(s,a,x)=>{const v=x?.agree;return v?[v.made,{from:'all books',agree:v.agree?.length??null,disagree:v.disagree?.length??null,
+        held:[v.agree,v.disagree].map(l=>Array.isArray(l)?l.filter(r=>r?.held===true).length:null)}]:
+      [s.published_s,{from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null}];},
+    sidewatch:(s,a,x)=>[x?.side?.made,{calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null,expiry:x?.side?.expiry??null}],
+    premium:(s,a,x)=>[null,{t:x?.hold?.t??null,expiry:x?.hold?.expiry??null,active:Array.isArray(x?.hold?.events)?x.hold.events.filter(e=>e?.active).slice(0,8).map(e=>[e.side,e.strike]):null}],
+    desks:(s,a,x)=>[x?.card?.made,{ready:x?.card?.ready??null}],
+    // The two horizons the page reads: [seconds ahead, expected move, its size].
+    lab:(s,a,x)=>[x?.lab?.t,{path:(Array.isArray(x?.lab?.path)?x.lab.path:[]).filter(r=>r?.h===60||r?.h===120).map(r=>[r.h,near(r.mu),near(r.sd)]),stale:x?.lab?.stale??null,warm:x?.lab?.warm??null}]
+  };
+  // Where the page's own age limit for a reading is kept (insight-model.js CALL.old).
+  const LIMIT={forecast:'forecast',conditions:'voice',sidenow:'voice',sidewatch:'sidewatch',desks:'card',lab:'lab'};
+  const FILE={sidewatch:'side',premium:'hold',desks:'card',lab:'lab'},NAME={hold:'premium_hold',card:'trade_card',lab:'forecast_lab',side:'side_watch'};
+  function vector(m){
+    const {s,a,x}=m,c=E().callTotal(s,a,x),out={};
+    for(const r of c.rows){
+      let at=null,from=null;
+      try{[at,from]=raw[r.id]?.(s,a,x)??[null,null];}catch{}
+      const v=out[r.id]={v:near(r.x),at:ok(at)?near(at):null,age:ok(at)?near(s.published_s-at,1):null,from};
+      if(r.weight!==1)v.weight=r.weight;
+      if(r.x==null){const f=FILE[r.id];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':v.age>E().CALL.old[LIMIT[r.id]]?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
+    }
+    const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike);
+    return {schema:VECTOR_SCHEMA,at:s.published_s,delivered:near(m.received),sequence:m.sequence,holding:!!s.pos,
+      contract:[a.strike,a.side],call:{version:E().CALL.version,sw:E().turned(),total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
+      six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,essential:a.essential===true,pending:a.pending===true,
+        rows:a.rows.map(r=>[r.id,r.budget,near(r.quality,4),r.quality?near(r.points):null,r.quality?null:String(r.reason||'').slice(0,110)])},
+      size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
+      quote:h?{bid:h.bid??null,ask:h.ask??null,age:near(h.age_s),depthAge:near(h.depth_age_s)}:null,
+      ages:ages(s,x,m.b),stockWeights:m.b?.asof??null};
+  }
+  function put(trade,stage,event,body,key=stage){
+    const k=trade+'|'+key;
+    if(done.has(k))return;
+    done.add(k);while(done.size>800)done.delete(done.values().next().value);
+    queue.push({trade,stage,event:ok(event)?event:null,...body});
+  }
+  const gap=(why,m)=>({schema:VECTOR_SCHEMA,missing:true,why,...(m?{nearest:m.s.published_s}:{})});
+  const told=m=>'scores were paused: '+m.pause;
+  function opened(p,id,first){
+    const t=p.trigger_t;
+    if(!ok(t)||t<=0||t>p.t_in){put(id,'before',t,gap('the trade has no usable signal time'));put(id,'signal',t,gap('the trade has no usable signal time'));return;}
+    // One step back only. An older reading behind a pause does not describe this signal.
+    const at=m=>m.s.published_s,view=m=>m.all?.get(p.key);
+    const b=frames.findLast(m=>at(m)<=t&&m.received<=t+.001),n=frames.find(m=>at(m)>=t&&at(m)<p.t_in);
+    const say=(m,stage,none,old)=>{
+      const a=m&&view(m);
+      put(id,stage,t,!m?gap(none):old?gap('the nearest reading was '+near(t-at(m),1)+' s old',m):m.pause?gap(told(m),m):
+        !a?gap('this contract was not among the candidates',m):{...vector({...m,a}),age:near(Math.abs(t-at(m)))});
+    };
+    say(b,'before',first?'the recorder started after the signal':'no reading in the 10 s before the signal',b&&t-at(b)>BEFORE_AGE);
+    say(n,'signal',first?'the recorder started after the signal':'bought before the next publication',false);
+  }
+  function note(s,f,x,sequence,received,recovery){
+    const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
+    const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
+    const b=(win.niftyBreadth||[]).find(v=>v?.made<=t)??null;
+    // Which break the calculators last answered to, in words, with when it happened.
+    const now=JSON.stringify([recovery?.hard,recovery?.soft]),key=(s.reconnects??0)+' reconnects, '+(s.blackout?.gaps_today??0)+' gaps';
+    if(recovery&&now!==counts){
+      if(counts||recovery.why!=='session')broke={at:t,why:recovery.why,kind:recovery.why==='session'||recovery.why==='expiry'||recovery.why==='clock'?'all cleared':'histories restarted',
+        cause:recovery.why==='paused'?paused[0]??null:recovery.why==='gap'?'nothing arrived for '+near(t-lastAt,1)+' s':
+          recovery.why==='stream'?stream+' became '+key:recovery.why};
+      counts=now;
+    }
+    const first=lastAt===null;
+    stream=key;lastAt=t;
+    // Only the parts a record reads are held, so a whole publication is never kept alive.
+    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
+        fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
+      a,all:f?.candidates,x,b,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
+    const id=p&&ok(p.t_in)?idOf(p):null;
+    if(held&&held.id!==id){waiting.push({...held,left:t});held=null;while(waiting.length>4)waiting.shift();}
+    if(id&&!held){
+      const i=waiting.findIndex(w=>w.id===id);
+      held=i<0?{id,seen:[],empty:null}:waiting.splice(i,1)[0];
+      if(i<0)opened(p,id,first||!frames.length);
+    }
+    if(held){
+      const good=!m.pause&&!a?.holdReason&&a?.at===t&&a.side===p.rr&&a.strike===p.strike;
+      if(good&&!held.empty){
+        const lag=near(t-p.t_in),on=lag<=FILL_LAG;
+        const v=vector(m);
+        if(!on)put(id,'fill',p.t_in,gap('the first reading came '+near(lag,1)+' s after the fill',m));
+        put(id,on?'fill':'first',p.t_in,{...v,age:lag});
+        held.empty=Object.keys(v.readings).filter(k=>v.readings[k].v==null&&v.readings[k].weight!==0);
+      }else if(good&&held.empty.length){
+        const c=E().callTotal(s,a,x);
+        if(held.empty.some(k=>c.rows.find(r=>r.id===k)?.x!=null)){
+          const v=vector(m);
+          held.empty=held.empty.filter(k=>{
+            if(v.readings[k]?.v==null)return true;
+            put(id,'late',p.t_in,{schema:VECTOR_SCHEMA,at:t,sequence,age:near(t-p.t_in,1),call:v.call,reading:k,...v.readings[k],age_of_source:v.readings[k].age,after:near(t-p.t_in,1)},'late '+k);
+            return false;
+          });
+        }
+      }
+      held.seen.push({...m,good,why:m.pause||a?.holdReason||null});
+      while(held.seen.length>1&&t-held.seen[0].s.published_s>KEEP_S)held.seen.shift();
+      frames=[];
+    }else{
+      frames.push(m);
+      while(frames.length&&t-frames[0].s.published_s>KEEP_S||frames.length>40)frames.shift();
+    }
+    waiting=waiting.filter(w=>{
+      const q=(s.trades||[]).find(q=>q&&!q.adjustment&&idOf(q)===w.id);
+      if(!q||!ok(q.t_out)||q.t_out>t){
+        if(t-w.left<=WAIT_S)return true;
+        put(w.id,'sale',null,gap('no closed trade appeared in 15 minutes'));return false;
+      }
+      const last=w.seen.findLast(v=>v.s.published_s<=q.t_out);
+      const old=last?q.t_out-last.s.published_s:null;
+      put(w.id,'sale',q.t_out,!last?gap('no held reading of this trade'):old>SALE_AGE?gap('the last held reading was '+near(old,1)+' s before the sale',last):
+        !last.good?gap(last.why&&last.why!=='null'?'scores were paused: '+last.why:'the last held reading was not usable',last):
+        {...vector(last),age:near(old),reason:typeof q.reason==='string'?q.reason.slice(0,80):null});
+      return false;
+    });
+  }
+  // What the day's row gets. Nothing is taken off the queue here: written() does that after the append.
+  function row(s,f,analysis,b,sec){
+    // Which rules made the numbers of this row: never mix rows whose `rules` differ.
+    const out={rules:{v:E().CALL.version,sw:E().turned()}},a=f?.current,x=s.pos?win.apexPanelData:undefined,all=analysis?.paused?causes(s,a):[];
+    if(analysis?.paused)out.pause=analysis.reason??all[0]??null;
+    else{
+      const m=held?held.seen.at(-1):frames.at(-1);
+      if(m&&a?.at===s.published_s){const c=E().callTotal(m.s,a,m.x);out.call=[E().CALL.version,near(c.total,1),c.n,c.of,...c.rows.map(r=>near(r.x,2))];}
+    }
+    const age=ages(s,held?held.seen.at(-1)?.x:frames.at(-1)?.x??x,b),files=panelWhy();
+    // A source is written again when it goes missing, comes back or turns late, not when its age ticks.
+    const late=Object.entries(age).filter(([k,v])=>v===null||v<-1||v>(k==='chain'?180:k==='side'?E().CALL.old.sidewatch:15)).map(([k])=>k);
+    const mark=JSON.stringify([out.pause??null,all,broke?.at??null,late,files]);
+    if(mark!==shown||sec-shownAt>=60||queue.length){
+      out.input={causes:all,feed:s.feed??null,delay:near(s.health?.lag_s,1),battery:s.health?.on_battery??null,ages:age,late,files,broke};
+      pending=[mark,sec];
+    }else pending=null;
+    if(queue.length)out.vectors=queue.slice();
+    sent=queue.length;
+    return out;
+  }
+  let pending=null,sent=0;
+  function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);sent=0;}
+  return {note,row,written,reset,owed:()=>queue.length>0};
+}
+function identity(s){
+  const p=s.pos;
+  return JSON.stringify([s.mode,s.now.slice(0,10),s.w0,s.atm,s.reconnects,s.blackout?.gaps_today,
+    p?.key,p?.t_in,p?.trigger_t,p?.src,p?.qty,s.trades?.[0]?.t_in,s.book?.capital,s.feed,!!s.blackout?.on,
+    p?.entry,s.book?.capital_exact,s.book?.funded_cash,!!p?.unresolved,!!s.conductor?.inputs?.paused,!!p?.mark_stale]);
+}
+// JSON.stringify(pack) as bytes, for the one shape the observer writes. A snapshot repeats
+// itself: ten candidate strikes share their stock, wing, level and pair tables, a ladder event
+// appears in up to four places, and closed trades and past chart points never change again.
+// Whatever was already printed is copied. The bytes are the same as the plain way's, always:
+// tests/observer187.cjs and tests/observer_24dec.cjs compare them.
+function encoder(origin){
+  let out=Buffer.allocUnsafe(1<<20),n=0,text='',seen=new Map();
+  // What cannot change once made: ladder events, journal records, all chart points but the last.
+  const lasting=new WeakMap();
+  const room=k=>{
+    if(n+k<=out.length)return;
+    const more=Buffer.allocUnsafe(Math.max(out.length*2,n+k));
+    out.copy(more,0,0,n);out=more;
+  };
+  const flush=()=>{if(text){room(text.length*3);n+=out.write(text,n,'utf8');text='';}};
+  const plain=v=>{text+=JSON.stringify(v);};
+  // The first time through `print`, after that a copy of those bytes. For this snapshot only.
+  function once(o,print){
+    const at=seen.get(o);
+    flush();
+    if(at){const size=at[1]-at[0];room(size);out.copyWithin(n,at[0],at[1]);n+=size;return;}
+    const from=n;
+    print(o);flush();
+    seen.set(o,[from,n]);
+  }
+  function keep(o,make){
+    let b=lasting.get(o);
+    if(!b)lasting.set(o,b=Buffer.from(make(o)));
+    flush();room(b.length);b.copy(out,n);n+=b.length;
+  }
+  // Own keys in order, undefined left out, as JSON.stringify does.
+  function object(o,special){
+    let sep='{';
+    for(const k of Object.keys(o)){
+      const v=o[k];
+      if(v===undefined)continue;
+      text+=sep+JSON.stringify(k)+':';sep=',';
+      const own=v!==null&&typeof v==='object'?special[k]:undefined;
+      if(own)own(v);else plain(v);
+    }
+    text+=sep==='{'?'{}':'}';
+  }
+  function list(a,item){
+    text+='[';
+    for(let i=0;i<a.length;i++){
+      if(i)text+=',';
+      const v=a[i];
+      if(v!==null&&typeof v==='object')item(v,i,a);else plain(v===undefined?null:v);
+    }
+    text+=']';
+  }
+  const shared=o=>once(o,plain);
+  const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
+  const row=r=>once(r,x=>object(x,rowParts));
+  const reading=r=>object(r,{rows:a=>list(a,row)});
+  const pulse=p=>once(p,x=>{
+    const e=origin?.(x);
+    if(!e){plain(x);return;}
+    keep(e,v=>JSON.stringify(v).slice(0,-1));
+    const {response,age,state,now}=x;
+    text+=','+JSON.stringify({response,age,state,now}).slice(1);
+  });
+  const pulses=a=>list(a,pulse);
+  const book={pulses,pulse,strongest:pulse};
+  const queue={events:pulses,strongest:pulse,strongestAny:pulse};
+  const analysis={books:a=>list(a,b=>object(b,book)),queue:q=>object(q,queue),
+    series:a=>list(a,(r,i)=>{if(i===a.length-1)plain(r);else{
+      let s=lasting.get(r);
+      if(!s)lasting.set(r,s=JSON.stringify(r));
+      text+=s;
+    }})};
+  const record=r=>keep(r,JSON.stringify);
+  const stages={fill:record,first:record,decision:record,close:record};
+  const pair=print=>e=>list(e,print);
+  const journal={entries:a=>list(a,pair(record)),stages:a=>list(a,pair(st=>object(st,stages)))};
+  const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:reading,
+    candidates:a=>list(a,pair(reading))};
+  return pack=>{
+    n=0;text='';seen=new Map();
+    object(pack,top);flush();
+    seen=new Map();
+    return out.subarray(0,n);
+  };
+}
+module.exports={identity,main,encoder,recorder};
+if(require.main===module){
+  const background=(fn,ms)=>{const h=setInterval(fn,ms);h.unref?.();return h;};
+  main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background});
+}

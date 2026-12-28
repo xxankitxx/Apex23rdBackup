@@ -1,0 +1,37 @@
+# 195 / 16. What a level of NIFTY itself can tell, over four years
+STATE: DESIGN ONLY, written 25 Dec before any outcome was calculated. Results follow below as they come in.
+
+## Design, fixed before looking
+**Days.** One-minute NIFTY bars (history.db, read only), 15 Nov 2022 to 16 Oct 2026. Normal sessions only (300 minutes or more). The first half of
+the days is for looking, the second half for confirming. (Added before any outcome: from 3 Aug 2026 the index stands still at 15:15 and
+prints false prices after 15:20, the closing auction; those minutes are thrown out and the close is 15:14. 21 Oct 2025, an evening session, is dropped.) The 46 recorded days (19 Oct to 24 Dec 2026, one price a second) are kept apart as a last check.
+**The yardstick U** = one normal five-minute move: the average five-minute change at that quarter of an hour over the 20 sessions before. Known before the day starts.
+**Levels.** Previous day's high and low; previous close; today's high or low when at least 5 minutes old; opening range after 09:30; swings (the engine's
+rule: a minute that beats two minutes on each side, at least 5 minutes old, forgotten 45 minutes after it formed or was last tested); hundreds; fifties.
+**A visit.** A minute has closed at least 1 U away from the level; the first later minute that touches it is the visit. Between 09:16 and 14:59.
+Two levels within a quarter U touched in the same minute from the same side are one visit.
+**Outcomes.** (1) Which comes first: 1 U back off ("held") or 1 U through ("broke"); limit 60 minutes. (2) and (3) The move in the bounce direction
+10 and 30 minutes after the close of the minute of the visit. (4) The size of the 30-minute move, whichever way.
+**Ordinary prices.** Prices 12.5 points away from every fifty and at least 0.4 U from every other level known at that moment. Same rules. Compared
+within groups known at the visit: time of day (4), pace of the last 15 minutes (3), distance come in the last 10 minutes (3).
+(Changed before any real outcome: my first plan, ordinary visits of the same day within 45 minutes, gave false differences of 6 points and
+15 standard errors on made-up days, because which neighbours a visit has depends on what price did afterwards.)
+**Outcome 1 is counted from the close of the minute of the visit**, against the chance a coin has from that very place: (distance to the losing side) / 2 U.
+Visits already over inside their first minute (about 1 in 8) cannot be ordered on minute bars; the one-second check covers them.
+**Prices with a record.** A price that has held has a swing at it, so for "ordinary, same record" every price 12.5 points from the fifties counts.
+**Second control, same distance at the same moment.** Every 10 minutes: the nearest level 0.75 to 2.5 U away, against the price just as far on the other
+side of NIFTY when no level stands there; compared at equal movement in the 10 minutes before. Reached within 30 minutes? Then outcome 1. Then the 30-minute move.
+**Third control, made-up days.** The same real minutes, each turned up or down by a coin. No price has a memory there. Whatever my method finds on them is my method's own error.
+**The LIVE score's design.** For every level, what happened at its earlier visits today, on the same side:
+held 1, 2, 3 or more times and never broken, against never tested (3) and against ordinary prices (3); broken before (1); age of the last hold, weight
+exp(-minutes/15) as in the formula (1); size of the last bounces (1); speed of the last bounces (1); the formula's strength (1) and depth (1) at the
+visit, with U = 2.5 zone widths as in the formula; broken, then visited from the other side (1); two or more kinds of level at one price (1).
+And the points themselves: every 10 minutes, support points minus resistance points against NIFTY's next 10 and 30 minutes (2).
+**Outcome 4 (size)** is given as real days minus the same sum on made-up days: ordinary visits fall on wilder days, and that is the same in both.
+**Proof of the method before any real outcome:** on two sets of made-up days (947 days each) nothing on direction or on the score's design goes beyond
+chance; the one group that looked odd (today's high or low) gave -0.04 +/- 0.31 in five further sets. Code frozen (16_work/frozen.txt) before the real run.
+**Count of comparisons:** 8 groups x 4 outcomes = 32, second control 3, score design 16. **51 in all**, in each half.
+**What counts as a yes.** Same direction in both halves, and in the second half beyond the limit for 51 comparisons (odds under 1 in 1,000). Beyond the usual
+1 in 20 only = "a lead". Whole days are drawn again 10,000 times. I also give the smallest effect the test could have seen, and what a hold rate must be to pay the charges.
+**Last check, one price a second, 46 days.** The same, plus the page's OWN test (zone, 2.5 widths, 90 seconds, its strength formula) for levels and for ordinary prices.
+

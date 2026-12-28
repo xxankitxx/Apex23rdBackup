@@ -1,0 +1,89 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_final_gap3.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 2.7,
+ "frames": 93,
+ "frames_with_the_five_laid_out": 93,
+ "longest_frame_ms": 3693,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 119,
+ "without_snapshot": 109,
+ "longest_wait_s": 49.6,
+ "oldest_snapshot_s": 3.5,
+ "over_2_2s": 3,
+ "clears": [
+  [
+   15.51,
+   "paused",
+   "State updates paused · waiting for a fresh market snapshot"
+  ]
+ ],
+ "refused": [],
+ "counts": {
+  "sessionEvidence · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL LIVE -> PAUSED": 1,
+  "agree · LABEL LIVE -> PAUSED": 1,
+  "tcard · LABEL PAUSED -> LIVE": 1,
+  "agree · LABEL PAUSED -> LIVE": 1,
+  "tcard · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL OLD -> LIVE": 1,
+  "agree · LABEL LIVE -> OLD": 1,
+  "agree · LABEL OLD -> LIVE": 1,
+  "sessionEvidence · LABEL OLD -> LIVE": 1
+ },
+ "log": [
+  [
+   15.3,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   16.77,
+   "tcard",
+   "LABEL LIVE -> PAUSED"
+  ],
+  [
+   16.77,
+   "agree",
+   "LABEL LIVE -> PAUSED"
+  ],
+  [
+   18.35,
+   "tcard",
+   "LABEL PAUSED -> LIVE"
+  ],
+  [
+   19.14,
+   "agree",
+   "LABEL PAUSED -> LIVE"
+  ],
+  [
+   40.39,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   44.64,
+   "tcard",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   44.64,
+   "agree",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   47.22,
+   "agree",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   55.56,
+   "sessionEvidence",
+   "LABEL OLD -> LIVE"
+  ]
+ ]
+}

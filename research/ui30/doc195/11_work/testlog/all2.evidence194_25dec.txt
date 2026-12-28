@@ -1,0 +1,11 @@
+PASS a paused row names its cause; 24 Dec: 7,143 rows had none
+PASS what broke the stream is in words: a silence, a reconnect
+PASS every stage is kept with its readings, their times and the reason for each blank
+PASS nothing seen before the signal: missing, and no later reading in its place
+PASS paused at the signal, or the reading delivered only after it: not passed off as "before"
+PASS a first reading more than 2 s after the fill is "first", and the fill says it was missed
+PASS a failed append keeps the stage for the next row; it is written once
+PASS the recorder cannot stop the row, the snapshot or the page data
+PASS every publication carries the call it was made of
+PASS every row names the version and the switches that made it, paused rows too; a turned switch is written, and the vectors repeat both
+{ passed: 10, failed: 0 }

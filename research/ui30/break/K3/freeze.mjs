@@ -1,0 +1,5 @@
+// K3: how long did the card stand still while the page's own clock and the publications went on? node freeze.mjs FILE...
+import {load,hh} from './q.mjs';
+for(const f of process.argv.slice(2)){const {Q}=load(f);let run=null;const runs=[];
+  for(const q of Q){if(q.x.t?.status!=='held'){run=null;continue;}const k=q.p['c.time'];if(run&&run.k===k){run.to=q.T;run.n++;run.clock.add(q.p['h.clock']);run.pub.add(q.pub);run.gap=Math.max(run.gap,q.x.gap);run.tick.push(q.x.tick);run.card.push(q.p['c.now']);}else{if(run&&run.to-run.from>=2500)runs.push(run);run={k,from:q.T,to:q.T,n:1,clock:new Set([q.p['h.clock']]),pub:new Set([q.pub]),gap:q.x.gap,tick:[q.x.tick],card:[q.p['c.now']],st:q.p['h.stale'],fw:q.p['c.freshw']};}}
+  console.log('\n'+f,'times the card\'s own time stood still 2.5 s or more:',runs.length);for(const r of runs)console.log('  ',hh(r.from/1000),'to',hh(r.to/1000),((r.to-r.from)/1000).toFixed(1)+' s','header clocks seen',r.clock.size,'publications',r.pub.size,'longest page gap',r.gap,'ms | card',[...new Set(r.card)].join(','),'| ticks',r.tick.at(0),'->',r.tick.at(-1),'|',r.fw,r.st);}

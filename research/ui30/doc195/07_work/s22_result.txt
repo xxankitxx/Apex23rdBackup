@@ -1,0 +1,15 @@
+09:15:32 2026-12-29|25450|PE|102.00|UP ['prior close'] at 104.3 made None | shipped wrote this price: [('09:15:30', 'DOWN', 'prior close', 100.35)] | gap None
+09:15:33 2026-12-29|25350|PE|67.55|UP ['prior close'] at 70.8 made None | shipped wrote this price: [('09:15:29', 'DOWN', 'prior close', 66.55)] | gap None
+09:15:33 2026-12-29|25400|PE|83.60|UP ['prior close'] at 88.4 made None | shipped wrote this price: [('09:15:30', 'DOWN', 'prior close', 82.65)] | gap None
+10:04:53 2026-12-29|25400|CE|120.70|UP ['prior low'] at 122.3 made None | shipped wrote this price: [('10:00:26', 'DOWN', 'prior low', 119.3), ('13:22:03', 'DOWN', 'prior low', 118.6)] | gap None
+10:56:36 2026-12-29|25400|CE|103.00|DOWN ['day low'] at 101.75 made 3962 | shipped wrote this price: never | gap None
+13:24:10 2026-12-29|25400|CE|120.70|UP ['prior low'] at 123.1 made None | shipped wrote this price: [('10:00:26', 'DOWN', 'prior low', 119.3), ('13:22:03', 'DOWN', 'prior low', 118.6)] | gap None
+13:30:54 2026-12-29|25300|PE|103.25|UP ['day high'] at 104.6 made 13127 | shipped wrote this price: never | gap None
+15:00:12 2026-12-29|25350|CE|97.55|DOWN ['day low'] at 95.85 made 17138 | shipped wrote this price: never | gap None
+15:42:14 2026-12-29|25400|PE|178.95|UP ['prior high'] at 181.2 made None | shipped wrote this price: [('14:00:01', 'DOWN', 'prior high', 176.8)] | gap None
+15:42:23 2026-12-29|25400|PE|179.45|UP ['day high'] at 181.3 made 17136 | shipped wrote this price: never | gap None
+15:42:51 2026-12-29|25350|PE|149.00|UP ['day high'] at 151.55 made 17099 | shipped wrote this price: never | gap None
+
+real	0m3.970s
+user	0m0.062s
+sys	0m0.218s

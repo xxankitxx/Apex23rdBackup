@@ -1,0 +1,5 @@
+quote packet       every 0.65 s (median), n 2217
+new bid/ask        every 1.61 s (median), n 831
+order-book frame   every 1.61 s (median), n 758
+new last price     every 0.71 s (median), n 1993
+order-book frame arrives within 0.05 s of a new quote: 100 % of 876 ; best ask of the frame equals the quote 100 % of 876

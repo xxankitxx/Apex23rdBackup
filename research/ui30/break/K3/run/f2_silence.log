@@ -1,0 +1,31 @@
+=== fix2
+10:14:06 +64 | HOLD | 3 of 9 answered |  | 
+10:14:07 +53 | HOLD | 5 of 9 answered | −10: 2 answers joined | high +53 · low +53
+10:14:14 +45 | HOLD | 6 of 9 answered | −9: Market evidence joined | high +53 · low +45
+10:14:15 +53 | HOLD | 5 of 9 answered | +9: Market evidence left | high +53 · low +45
+10:14:16 +45 | HOLD | 6 of 9 answered | −9: Market evidence joined | high +53 · low +45
+10:14:18 +52 | HOLD | 7 of 9 answered | +8: Option chart joined | high +53 · low +45
+--- silence 1
+   in it: +52 HOLD | 7 of 9 answered | paused · 7 s old
+10:14:33 +52 | HOLD | 7 of 9 answered | paused · 8 s old | high +53 · low +45
+10:14:34 +52 | HOLD | 7 of 9 answered | paused · 9 s old | high +53 · low +45
+10:14:35 +52 | HOLD | 7 of 9 answered | paused · 10 s old | high +53 · low +45
+10:14:36 +52 | HOLD | 7 of 9 answered | paused · 11 s old | high +53 · low +45
+10:14:37 +52 | HOLD | 7 of 9 answered | paused · 12 s old | high +53 · low +45
+10:14:38 +52 | HOLD | 7 of 9 answered | paused · 13 s old | high +53 · low +45
+10:14:39 +61 | HOLD | 6 of 9 answered | +9: Market evidence left | high +61 · low +45
+10:14:43 +52 | HOLD | 7 of 9 answered | −9: Market evidence joined | high +61 · low +45
+--- silence 2
+   in it: +52 HOLD | 7 of 9 answered | paused · 8 s old
+10:14:51 +52 | HOLD | 7 of 9 answered | paused · 8 s old | high +61 · low +45
+10:14:52 +52 | HOLD | 7 of 9 answered | paused · 9 s old | high +61 · low +45
+10:14:53 +52 | HOLD | 7 of 9 answered | paused · 10 s old | high +61 · low +45
+10:14:54 +52 | HOLD | 7 of 9 answered | paused · 11 s old | high +61 · low +45
+10:14:55 +52 | HOLD | 7 of 9 answered | paused · 12 s old | high +61 · low +45
+10:14:56 +52 | HOLD | 7 of 9 answered | paused · 13 s old | high +61 · low +45
+10:14:56 +61 | HOLD | 6 of 9 answered | +9: Market evidence left | high +61 · low +45
+--- silence 3
+   in it: +61 HOLD | 6 of 9 answered | paused · 8 s old
+10:15:06 +61 | HOLD | 6 of 9 answered | paused · 8 s old | high +61 · low +45
+10:15:07 +61 | HOLD | 6 of 9 answered |  | high +61 · low +45
+at the end: ▲ 8 up since 10:14 (was +53 on 5 answers) | high +61 · low +45 | Charges in and out not known yet | If sold now: waiting for bids

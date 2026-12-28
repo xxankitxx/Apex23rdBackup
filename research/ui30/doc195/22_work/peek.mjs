@@ -1,0 +1,15 @@
+import fs from 'node:fs';import path from 'node:path';import zlib from 'node:zlib';
+import {patch} from '../../rig/patch.mjs';
+const T='D:/ApexOptions/research/ui30/rig/tape/';
+const name=process.argv[2]||'orb',want=Number(process.argv[3]||0);
+const h=JSON.parse(fs.readFileSync(path.join(T,name,'head.json'),'utf8'));
+console.log('head keys',Object.keys(h),'day',h.day,'trades',JSON.stringify(h.trades).slice(0,900));
+console.log('minutes',h.minutes.length,JSON.stringify(h.minutes[0]),JSON.stringify(h.minutes.at(-1)));
+const lines=zlib.gunzipSync(fs.readFileSync(path.join(T,name,h.minutes[want][1]+'.gz'))).toString('utf8').split('\n');
+console.log('lines',lines.length);
+const r=JSON.parse(lines[0]);console.log('row keys',Object.keys(r),'files',Object.keys(r.f||{}));
+const s=patch(null,r.s);console.log('state keys',Object.keys(s).join(' '));
+console.log('pos',JSON.stringify(s.pos));
+console.log('hero',JSON.stringify(s.heroes?.[0]));
+console.log('conductor',JSON.stringify(s.conductor).slice(0,1500));
+console.log('now',s.now,'spot',s.spot,'fut',s.fut,s.fut_ltp,'pub',s.published_s,'atm',s.atm);

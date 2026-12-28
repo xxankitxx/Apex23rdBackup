@@ -1,0 +1,30 @@
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -34,4 +34,6 @@ function acctOf(t, open) {
+     why: why + (Number.isFinite(t.fill_in_age) ? `${why ? "; " : ""}buy packet age ${fmt(t.fill_in_age, 1)} s, quote age unverified` : "") };
+ }
++// doc 195: what the profit lock keeps, in whole per cent of the price paid, rounded down (null = floor not known)
++const lockGain = (p) => { const paid = p.true_fill === true && p.fill_entry > 0 ? p.fill_entry : p.entry; return p.lock_floor > 0 && paid > 0 ? Math.floor(100 * (p.lock_floor / paid - 1)) : null; };
+ const acctTag = (a) => `after charges · ${a.legs}${a.est ? ` · <span class="chip warn" title="${String(a.why || "A leg was not priced through the whole visible order book").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}">estimated</span>` : ""}${a.adj ? ` · <span class="chip">recovery adjustment</span>` : ""}`;
+ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+@@ -658,5 +660,5 @@ function corners(s) {
+ 
+ // council books (c20_9x and family): their exit codes and entry reasons, in words
+-const COUNCIL_WHY = { BE_LOCK: "Break-even floor (peaked +15 %, sold at entry)", SL: "Premium stop −15 %", TIME: "Hold clock ran out",
++const COUNCIL_WHY = { BE_LOCK: "Break-even floor: sold near the price paid", SL: "Premium stop −15 %", TIME: "Hold clock ran out",
+   FWD_TRAIL: "Forward trail", GIVEBACK: "Give-back floor (keeps 70 % of the peak)", RAMP_LOCK: "Ramp floor", RENT_TRAIL: "Rent trail", EXP_TRAIL: "Expiry give-back trail (6 pts off the peak bid)", HALF_LOCK: "Half-of-peak floor",
+   PREM_TRAIL: "Premium trail (8 % off the peak bid)", STALE_PTRAIL: "Premium trail (forward stale)", LVL_BOOK: "Booked at a level",
+@@ -1482,5 +1484,5 @@ function renderPos(s, now) {
+     else if (!nil(cr.be_arm_pct)) lk = `<span class="lk armed-not">FLOOR ARMS AT +${fmt(cr.be_arm_pct, 0)} %</span><span>peak bid ${fmt(cr.peak_bid)} (${sgn(cr.peak_pct, 1)} %) · until then only the −${fmt(cr.sl_pct, 0)} % stop, the forward trail and the clock</span>`;
+   } else if (p.lock_armed) {
+-    lk = `<span class="lk">LOCK ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` <small>· floor ${fmt(p.lock_floor)}</small>`}</span>` +
++    lk = `<span class="lk">LOCK${lockGain(p) === null ? "" : ` ${sgn(lockGain(p), 0)} %`}${nil(p.lock_floor) ? "" : ` <small>· floor ${fmt(p.lock_floor)}</small>`}</span>` +
+       `<span>${nil(p.lock_trail_pct) ? "" : `trails ${fmt(p.lock_trail_pct, 0)} % off the best`}${nil(p.best_prem) ? "" : ` ${fmt(p.best_prem)}`}${p.lock_armed_at ? ` · armed ${p.lock_armed_at}` : ""}</span>`;
+   } else if (p.lock_pct > 0) {
+@@ -1714,5 +1716,5 @@ function livePos(ltp, force, old) {       // old = a price known to be old: pain
+   if (band.dataset.state !== state) { band.dataset.state = state; if (state === "locked" || state === "near") pop(E.pbtag); }
+   band.classList.toggle("t-up", tz.cur === "up"); band.classList.toggle("t-down", tz.cur === "down"); band.classList.toggle("near", !!rl.near);
+-  const lockTag = p.lock_armed ? `LOCKED ${sgn(p.lock_pct, 0)} %${nil(p.lock_floor) ? "" : ` · FLOOR ${fmt(p.lock_floor)}`}` : `LOCKED ${sgn(rl.lock, 1)} ${p.rules && p.rules.book === "council" ? "PREMIUM" : p.on_spot === false ? "FUT" : "SPOT"} PTS`;
++  const lockTag = p.lock_armed ? `LOCKED${lockGain(p) === null ? "" : ` ${sgn(lockGain(p), 0)} %`}${nil(p.lock_floor) ? "" : ` · FLOOR ${fmt(p.lock_floor)}`}` : `LOCKED ${sgn(rl.lock, 1)} ${p.rules && p.rules.book === "council" ? "PREMIUM" : p.on_spot === false ? "FUT" : "SPOT"} PTS`;
+   put(E.pbtag, { pending: "SELLING · WAITING FOR A PRICE", near: `NEAR ${rl.word || (rl.lock !== null && rl.lock !== undefined ? "TRAIL" : "STOP")} ⚠`,
+                  locked: lockTag, profit: onAcct || !pa ? "IN PROFIT ▲" : "RULE GAIN ▲", loss: onAcct || !pa ? "IN LOSS ▼" : "RULE LOSS ▼", fresh: "FRESH ●", flat: "AT ENTRY ●" }[state]);

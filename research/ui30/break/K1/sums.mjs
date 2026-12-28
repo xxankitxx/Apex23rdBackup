@@ -1,0 +1,10 @@
+// one line for each run and the sums
+import {execFileSync} from 'node:child_process'; const names = process.argv.slice(2), T = {}; const add = (k, v) => T[k] = (T[k] || 0) + v;
+for (const n of names) { const o = execFileSync(process.execPath, ['analyse.mjs', n, '--ev'], {encoding: 'utf8', maxBuffer: 1 << 28}); const g = (re, d = 0) => { const m = re.exec(o); return m ? +m[1] : d; };
+  const looks = g(/looks (\d+)/), gap = g(/longest gap (\d+)/), samples = g(/samples (\d+), frames/), frames = g(/frames (\d+)/), now = g(/with a current total (\d+)/), sums = g(/tile sums (\d+)/), money = g(/money (\d+)/), min = g(/, ([\d.]+) min;/); const wrong = k => g(new RegExp(`WRONG ${k}[^\\n]*? (\\d+) samples`));
+  const w = {shown: wrong('printed total is not view\\(\\)\\.shown'), tiles: wrong('tiles do not add up'), money: wrong("profit is not the account's"), word: wrong('word is not view'), other: (o.match(/WRONG [^\n]*/g) || []).filter(x => !/view\(\)\.total|profit is not/.test(x)).map(x => x.slice(0, 90))};
+  const c = {}; for (const m of o.matchAll(/^ +(liveCard|liveTiles|liveSmall|sessionTrades|lights|liveAccounts|elsewhere) +within[^{]*(\{[^}]*\}) +at other times: (\{[^}]*\})/gm)) c[m[1]] = [JSON.parse(m[2]), JSON.parse(m[3])];
+  add('minutes', min); add('looks', looks); add('samples', samples); add('frames', frames); add('now', now); add('sums', sums); add('money', money); add('wrongMoney', w.money); add('wrongTiles', w.tiles); add('wrongShown', w.shown); T.gap = Math.max(T.gap || 0, gap);
+  for (const k in c) for (const j of [0, 1]) for (const e in c[k][j]) { const q = `${k} ${j ? 'away' : 'near'} ${e}`; T.ev ??= {}; T.ev[q] = (T.ev[q] || 0) + c[k][j][e]; }
+  const mv = g(/total moved \d+ times = ([\d.]+)/), rest = g(/longest time without a move (\d+)/); console.log(n.padEnd(10), 'min', min, 'looks', looks, 'gap', gap, 'samples', samples, 'frames', frames, 'now', now, 'sums', sums, 'money', money, 'wrong', JSON.stringify(w), 'moves/min', mv, 'rest', rest); }
+console.log(JSON.stringify(T, null, 0));

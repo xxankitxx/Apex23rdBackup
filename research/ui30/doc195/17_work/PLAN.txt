@@ -1,0 +1,59 @@
+Agent 17 of 30 on document 195. Chance that a price is reached. Written 25 Dec 2026, 15:15, before any outcome was calculated.
+Known beforehand: only the document's own figures, and what docs/116, 118, 123, 130 say about the reach card.
+
+PART 1. CHECK OF THE DOCUMENT (section 6.2 row 1 with its paragraph, decision point 7 first half)
+a. From 195J: number of cases, squared error (Brier) of its three forecasts, days improved out of 18, range (its recipe: seed 195, 5,000 draws; and
+   my own 10,000 draws), quarters of cases.
+b. Own refit from 195E, written from the description (ridge logistic, penalty 10 on standardised inputs): days before 1 Dec to fit, December to judge.
+c. Leaks and overlap: cases thrown out although the touch was seen; how many separate moments stand behind the cases; the same comparison with one
+   case a moment; days shuffled; other fitting windows; one day rebuilt from the prices to see that nothing after the purchase was used.
+d. What does the work: distance alone, distance and movement, all 17 readings.
+e. Does it matter that the price is a LEVEL? The table of part 2 (any price) applied to the document's levels.
+
+PART 2. THE SIMPLE FUNCTION
+Days. The 46 recorded days. 19 Oct to 30 Nov to fit (28 days; 19 Oct only from 11:00, bad quotes before, docs/118), 1 to 24 Dec to judge (18 days).
+Moments. Every five minutes from 09:20 to 14:50, so the longest window ends before 15:15 (from 3 Aug 2026 the index stands still from 15:15).
+   At 90 s and 5 minutes the windows do not overlap; at 10 and 20 minutes they do, 2 and 4 times. Whole days are resampled throughout.
+Option. Nearest weekly expiry; the call and the put whose strike is nearest to 50 points in the money (what the books buy: middle 46 to 86 points in the
+   money, 199 and 135 account trades, looked up without results). From the full chain, not from the archive of options some book bought: that
+   archive holds a strike BECAUSE it was bought later that day, which leans the sample.
+Price. Middle of best bid and offer, one value a second, carried at most 5 s at the start; a case with a hole over 30 s in its window is dropped and counted.
+   NIFTY: its last value each second.
+Reached. Within 90 s, 5, 10 or 20 minutes after the moment the price has been at the target or beyond it at least once.
+Movement, six ways, all from prices up to the moment: average change from one minute to the next, or highest less lowest, over the last 5, 15 or 30 minutes
+   (as many as there are since 09:15, at least 5), each turned into points per root-minute so that a short morning record is comparable.
+Chance. Pure counting: how often, in the fitting days, did the price get at least r times its recent movement away within the window?
+   One table: rows r, columns the four windows. In between: straight line. Nothing else is fitted.
+Richer forms allowed only if, leaving out one fitting day at a time, they lower the squared error by 1 % or more in at least two of the four windows
+   and raise it in none: separate tables for up and down; for before and after 10:00; for option and NIFTY; for expiry days.
+Asked distances. One for each case and direction, drawn beforehand by a fixed seed, evenly on a log scale: option 1 to 40 points, NIFTY 3 to 120 points.
+Judging, once, after the function file is written and its fingerprint saved: ten bins of promised against observed, per window, for up and down, calls
+   and puts, ordinary and expiry days; range of the gap from whole days drawn again.
+   GOOD ENOUGH TO SHOW = in every window the gap averaged over the bins is 5 in 100 or less, and no bin with 100 cases or more is off by more than 10 in
+   100 with a range that leaves out zero.
+Compared on the same December cases: always the same number; distance only; the textbook formula with the same movement; the reach card's own formula
+   (apex/engine/reach.py, speed of NIFTY over 30 minutes, delta, gamma, decay). "Better" = lower squared error with a range, by days, that leaves out zero.
+Used where it will be used: December purchases of the books (one per option per 180 s) and the minutes in which the live pair held a trade.
+Limits: price shown as last trade or bid instead of the middle; other strikes; time of day; fast and quiet days; NIFTY over four years of minute bars and
+   options over the two earlier years at 5, 10, 20 minutes.
+Count of settings: 6 movements, 4 richer forms, 3 comparison forecasts. Nothing is chosen on December.
+Added 15:28, before any outcome was looked at: for CHOOSING between forms (fitting days only) every case is asked at eight fixed distances instead of one
+drawn distance, which makes the choice less noisy (option 1, 2, 3.5, 6, 10, 16, 25, 40; NIFTY 3, 6, 10, 18, 30, 50, 80, 120). December is judged with the one
+drawn distance, as written above.
+Added 15:37, after the choice of the movement on October and November (average minute change of the last 30 minutes won, for option and NIFTY), December
+still unseen: distance in points alone came within 2 % of it, so the recent movement carries little. One more richer form is therefore put to the same
+test: movement = a mix of the recent and the usual one (the average of the fitting days), recent share 25, 50 or 75 %. Settings are now 6 + 4 + 3.
+Decided 15:42 on October and November only, December still unseen (f1.txt, f2.txt, f3.txt):
+ - movement = half the average minute change of the last 30 minutes + half the usual one (option 4.8, NIFTY 7.2 points a minute). Passed the rule: 1.0 to 1.1 %
+   (option) and 1.0 to 1.6 % (NIFTY) less error in the four windows; it also removes the over-promise in the first 40 minutes (44 promised, 36 seen).
+ - ONE counting curve for option and NIFTY, up and down, calls and puts, all four windows: costs 0.0 to 0.3 % against eight separate curves. Simplest form that holds.
+ - time enters by the square root of the minutes; allowed between 1.5 and 20 minutes.
+ - none of: separate up and down, before and after 10:00, expiry days (all under 0.7 %, or nothing once the movement is mixed).
+
+After the judgement (17:00, nothing below changes a judged number; frozen/ holds the version that was judged, k1_freeze.py wrote it):
+ - The usual movement has to be given by the caller; it no longer falls back to 4.8. Reason: h2.txt, a stale figure is up to 19 in 100 wrong in quiet years.
+ - usual_option_move: NIFTY's usual minute x size of delta x 1.17. The share is counted on October and November only (h4_strikes.py), but the idea came after
+   December had shown that a fixed 4.8 fails away from 50 points in the money, so December is only a second look for it. The two earlier years are independent:
+   option movement / NIFTY movement 0.61 to 0.65 in every half-year for the same kind of option.
+ - Checked after the freeze and reported as such: other prices, strikes, times, pace (j2), every distance without a draw (j3), the document's levels and the
+   pair's trades (j4, j5), NIFTY 2022 to 2026 (h1, h2), options Nov 2024 to Oct 2026, one session in three (x3, h3).

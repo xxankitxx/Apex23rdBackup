@@ -1,0 +1,4 @@
+// K3: 23 December, best after both charges by the record against what the present page printed in s2_eight.log
+import fs from 'node:fs';import {rupees} from '../../check/oracle.mjs';const L=fs.readFileSync('run/s2_eight.log','utf8').split(/\n(?=202)/);let ok=0;
+for(const d of ['2026-12-23','2026-12-24'])for(const t of JSON.parse(fs.readFileSync(`D:/ApexOptions/data/paper/${d}.json`,'utf8')).conductor.trades){const b=(t.entry+t.peak_pts-t.fill_entry)*t.qty-t.fees_rs,g=b-t.net_rs,must='best '+rupees(b)+(b>0&&Math.round(g)>0?' ▼ '+(Math.round(g)>=Math.round(b)?'ALL':rupees(g).replace('+','')):'');const x=L.find(q=>q.startsWith(`${d} ${t.time_in}`))||'';const got=/\| (best [^|\n]*)/.exec(x)?.[1]?.trim();if(got===must)ok++;console.log(d,t.time_in,'printed',got,'| must',must,got===must?'':'  <<<');}
+console.log('right',ok,'of 8');

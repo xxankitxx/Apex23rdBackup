@@ -1,0 +1,13 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\w_sale.png
+picture D:\ApexOptions\research\ui30\build\B5_work\w_sale_30s.png
+picture D:\ApexOptions\research\ui30\build\B5_work\w_sale_48s.png
+watched 50 s, 325 samples, 0 redraws in place, longest gap 3144 ms: 2 appear/vanish/empty/grey events, 10 height changes -> ../build/B5_work/w_sale.json
+    4 #heldcard HEIGHT
+    2 #voicecard HEIGHT
+    2 #cmt HEIGHT
+    1 #oneRemark FILLED
+    1 #tcard FILLED
+    1 #tcard HEIGHT
+    1 #swatch HEIGHT
+#lights => "Chart for calls\n✗ AGAINST\nOLD 10:22\nChart for puts\n✓ WITH\nOLD 10:22\nNifty, next 2 min\n○ waiting\nAverage price rule · 25350 PUT\n15m call below\n○ waiting\nFutures\n○ waiting\n5m bounce\n○ waiting\n1m hold\n○ waiting"
+#oneRemark => "10:26:48\nLAST TRADE\n25450 PUT · +₹13,338 after charges"

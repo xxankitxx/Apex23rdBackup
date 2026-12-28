@@ -1,0 +1,115 @@
+[
+{
+"name": "codesheld",
+"scenario": "held_win",
+"open": -20,
+"looks": [
+{
+"at": 20,
+"tag": "held",
+"js": "__openAll(true)",
+"sizes": [
+"1366x768"
+],
+"settle": 6,
+"each": "__codes()",
+"full": true,
+"q": 60
+}
+]
+},
+{
+"name": "codesflat",
+"scenario": "full_loss",
+"q": {
+"at": "11:10:20"
+},
+"open": -20,
+"looks": [
+{
+"at": 30,
+"tag": "sold",
+"js": "__openAll(true)",
+"sizes": [
+"1366x768"
+],
+"settle": 6,
+"each": "__codes()",
+"full": true,
+"q": 60
+},
+{
+"at": 100,
+"tag": "flat",
+"js": "__openAll(true)",
+"sizes": [
+"1366x768"
+],
+"settle": 6,
+"each": "__codes()",
+"full": true,
+"q": 60
+}
+]
+},
+{
+"name": "codesold",
+"scenario": "old_book",
+"open": -20,
+"looks": [
+{
+"at": 20,
+"tag": "oldbook",
+"js": "__openAll(true)",
+"sizes": [
+"1366x768"
+],
+"settle": 6,
+"each": "__codes()",
+"full": true,
+"q": 60
+}
+]
+},
+{
+"name": "codesclosed",
+"scenario": "closed",
+"open": -10,
+"looks": [
+{
+"at": 20,
+"tag": "closed",
+"js": "__openAll(true)",
+"sizes": [
+"1366x768"
+],
+"settle": 6,
+"each": "__codes()",
+"full": true,
+"q": 60
+}
+]
+},
+{
+"name": "codesopen",
+"scenario": "open",
+"q": {
+"at": "09:15:10"
+},
+"open": -10,
+"looks": [
+{
+"at": 15,
+"tag": "open",
+"js": "__openAll(true)",
+"sizes": [
+"1366x768"
+],
+"settle": 6,
+"each": "__codes()",
+"full": true,
+"q": 60
+}
+]
+}
+]

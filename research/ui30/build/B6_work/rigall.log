@@ -1,0 +1,33 @@
+== flat 15:08:31
+1280x800 {"h":1450,"sw":1280,"first":[160,49],"page":[271,73],"cut":[],"small":[],"over":[]}
+1366x768 {"h":1454,"sw":1366,"first":[158,48],"page":[269,73],"cut":[],"small":[],"over":[]}
+1536x864 {"h":1454,"sw":1536,"first":[182,52],"page":[268,72],"cut":[],"small":[],"over":[]}
+1920x1080 {"h":1552,"sw":1920,"first":[201,56],"page":[273,72],"cut":[],"small":[],"over":[]}
+2560x1440 {"h":1552,"sw":2560,"first":[268,71],"page":[272,72],"cut":[],"small":[],"over":[]}
+errors 1 [
+  "warning: Forecast Lab: the forecaster's file was not read: signal is aborted without reason"
+]
+== held_win 15:10:53
+1280x800 {"h":1450,"sw":1280,"first":[135,71],"page":[248,95],"cut":[],"small":[],"over":[]}
+1366x768 {"h":1454,"sw":1366,"first":[135,70],"page":[248,94],"cut":[],"small":[],"over":[]}
+1536x864 {"h":1454,"sw":1536,"first":[160,75],"page":[248,94],"cut":[],"small":[],"over":[]}
+1920x1080 {"h":1552,"sw":1920,"first":[185,81],"page":[257,99],"cut":[],"small":[],"over":[]}
+2560x1440 {"h":1552,"sw":2560,"first":[249,97],"page":[253,98],"cut":[],"small":[],"over":[]}
+errors 1 [
+  "warning: Forecast Lab: the forecaster's file was not read: signal is aborted without reason"
+]
+== sale 15:13:19
+1280x800 {"h":1450,"sw":1280,"first":[143,73],"page":[256,97],"cut":[],"small":[],"over":[]}
+1366x768 {"h":1454,"sw":1366,"first":[143,75],"page":[256,99],"cut":[],"small":[],"over":[]}
+1536x864 {"h":1454,"sw":1536,"first":[169,78],"page":[257,97],"cut":[],"small":[],"over":[]}
+1920x1080 {"h":1552,"sw":1920,"first":[189,79],"page":[261,97],"cut":[],"small":[],"over":[]}
+2560x1440 {"h":1552,"sw":2560,"first":[258,95],"page":[262,96],"cut":[],"small":[],"over":[]}
+errors 0 []
+== closed 15:15:41
+1280x800 {"h":1641,"sw":1280,"first":[130,32],"page":[272,76],"cut":[],"small":[],"over":[]}
+1366x768 {"h":1645,"sw":1366,"first":[131,31],"page":[273,76],"cut":[],"small":[],"over":[]}
+1536x864 {"h":1645,"sw":1536,"first":[142,37],"page":[274,76],"cut":[],"small":[],"over":[]}
+1920x1080 {"h":1743,"sw":1920,"first":[169,50],"page":[279,76],"cut":[],"small":[],"over":[]}
+2560x1440 {"h":1743,"sw":2560,"first":[239,61],"page":[279,76],"cut":[],"small":[],"over":[]}
+errors 0 []
+all done 15:17:44

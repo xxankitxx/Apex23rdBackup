@@ -1,0 +1,25 @@
+visits with my readings 5013 of 5013
+  distance      largest gap 0.00001  rows off by more than 0.0001: 0
+  spread        largest gap 0.00000  rows off by more than 0.0001: 0
+  queue         largest gap 0.00001  rows off by more than 0.0001: 0
+  queue_change  largest gap 0.00000  rows off by more than 0.0001: 0
+  speed         largest gap 0.00000  rows off by more than 0.0001: 0
+  step          largest gap 0.00001  rows off by more than 0.0001: 0
+  stretch       largest gap 0.00001  rows off by more than 0.0001: 0
+  own           largest gap 0.00000  rows off by more than 0.0001: 0
+  opposite      largest gap 0.00000  rows off by more than 0.0001: 0
+contacts from 15:15: 58  NIFTY unknown: 60 teaching 11 December 49
+per day NIFTY unknown over 5 %: {'2026-12-10': 7, '2026-12-11': 6, '2026-12-24': 6}
+AGE unknown 26 how {0: 276, 1: 4029, 2: 103, 3: 579} gap over quarter width 595
+   swing 4143 unknown 11 minutes: quarter/middle/three quarters [ 3.6  8.4 17.4 30.8 50.9] negative 0
+   day 306 unknown 4 minutes: quarter/middle/three quarters [1.000e-01 4.000e-01 1.300e+00 5.900e+00 1.619e+02] negative 0
+   opening 288 unknown 11 minutes: quarter/middle/three quarters [  3.4  30.   95.6 229.2 313.2] negative 0
+   prior 276 unknown 0 minutes: quarter/middle/three quarters [386.5 407.9 488.1 613.2 697.7] negative 0
+ARRIVAL unknown 2 fewer than 300 pairs 10
+  NIFTY points teaching [-30.54 -18.47  -8.75  -3.55   2.3   10.25  15.99] December [-26.95 -16.51  -7.7   -3.1    1.7    9.14  15.95]
+  AGE log teaching [0.25 1.27 2.17 2.93 3.57 5.33 6.34] December [0.28 1.28 2.25 3.02 3.65 6.07 6.5 ]
+  ARRIVAL asinh teaching [-1.31  0.16  1.    1.4   1.76  2.26  2.59] December [-1.4   0.11  1.02  1.44  1.79  2.23  2.55]
+  ratio teaching [-1.72  0.16  1.18  1.91  2.82  4.73  6.64] December [-1.9   0.11  1.21  2.    2.9   4.6   6.38]
+  usual10 Rs teaching [0.6  0.73 1.   1.28 1.6  2.42 3.9 ] December [0.58 0.72 0.95 1.17 1.48 2.1  2.88]
+all three known 4925
+correlation among them and with place [[1.0, 0.03, -0.21, 0.07, 0.22], [0.03, 1.0, 0.04, -0.01, -0.03], [-0.21, 0.04, 1.0, -0.26, -0.77], [0.07, -0.01, -0.26, 1.0, 0.31], [0.22, -0.03, -0.77, 0.31, 1.0]]

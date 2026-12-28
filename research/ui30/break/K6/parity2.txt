@@ -1,0 +1,6 @@
+ranges written for 38 days; tapes ending before 15:15: [] | not from the open: []
+conductor_summit: MATCH | trades identical: True | engine/study (lost, trades, Rs): {'carry': (48, 197, 11472688106992, 48, 197, 11472688106992), 'refill': (48, 197, 3862688, 48, 197, 3862688), 'refill_costs': (56, 197, 3361543, 56, 197, 3361543)}
+conductor_alpha: MATCH | trades identical: True | engine/study (lost, trades, Rs): {'carry': (88, 245, 131041856230, 88, 245, 131041856230), 'refill': (88, 245, 3027831, 88, 245, 3027831), 'refill_costs': (99, 245, 2546235, 99, 245, 2546235)}
+volatility readings compared: 307 largest difference 0.000493 | one side missing: 0 | rules skipped for want of a reading: {'quiet_start': 3}
+ALL MATCH 104 s
+exit 0 20:02:06

@@ -1,0 +1,22 @@
+gain per day in 0.00001 over place alone; range over whole days
+  queue                 early     2.0 [-32.  37.] 12/22 | December     9.2 [-39.  58.] 10/18 | weight early, December (array([0.04]), array([0.04]))
+  queue x spread        early     9.2 [-44.  60.] 13/22 | December     4.8 [-73.  90.]  9/18 | weight early, December (array([0.06]), array([0.04]))
+  queue change          early    18.1 [-29.  67.] 12/22 | December    17.4 [-56.  95.] 10/18 | weight early, December (array([0.06]), array([0.05]))
+  speed 12 s            early     1.7 [-47.  48.] 11/22 | December   -24.0 [-56.   5.]  7/18 | weight early, December (array([-0.04]), array([0.04]))
+  last-second step      early   -17.1 [-58.  18.] 12/22 | December   -53.3 [-79. -26.]  4/18 | weight early, December (array([0.05]), array([-0.13]))
+  last trade vs middle  early   151.9 [-31. 346.] 14/22 | December   285.2 [142. 447.] 15/18 | weight early, December (array([0.17]), array([0.27]))
+  own side size         early     3.8 [-38.  43.] 12/22 | December    -0.2 [-35.  33.] 10/18 | weight early, December (array([0.04]), array([0.02]))
+  other side size       early    -1.4 [-42.  40.] 10/22 | December     7.1 [-40.  58.]  8/18 | weight early, December (array([-0.04]), array([-0.04]))
+  queue at entry        early   -28.1 [-81.  15.] 11/22 | December    15.0 [-29.  59.]  9/18 | weight early, December (array([0.04]), array([0.05]))
+  seconds to contact    early    -4.6 [-42.  32.] 12/22 | December   -18.1 [-59.  27.]  5/18 | weight early, December (array([0.05]), array([-0.01]))
+  swing                 early   -17.3 [-92.  32.] 14/22 | December   -11.2 [-45.  27.]  5/18 | weight early, December (array([0.03]), array([0.01]))
+  prior                 early   -23.7 [-73.  11.]  9/22 | December    -1.1 [-49.  42.]  9/18 | weight early, December (array([0.03]), array([-0.01]))
+  opening               early   -18.9 [-75.  34.] 10/22 | December    14.5 [-25.  56.]  9/18 | weight early, December (array([-0.04]), array([-0.05]))
+  QUEUE group           early   -52.4 [-129.   21.]  9/22 | December    12.8 [-99. 129.]  9/18 | weight early, December 
+  PRICE group           early   154.3 [-54. 375.] 13/22 | December   189.0 [ 30. 360.] 12/18 | weight early, December 
+  REST group            early   -55.6 [-148.   28.] 10/22 | December   -24.0 [-103.   57.]  6/18 | weight early, December 
+  ALL 13                early    32.8 [-229.  300.] 13/22 | December   168.5 [-42. 393.]  9/18 | weight early, December 
+  ALL but step          early    33.7 [-199.  285.] 10/22 | December   262.1 [ 56. 476.] 11/18 | weight early, December 
+24s
+early step quarters (widths) ['-9.15..-1.90: held 44.6, place says 46.3', '-1.90..-1.19: held 55.2, place says 54.5', '-1.19..-0.70: held 57.3, place says 58.4', '-0.70..0.59: held 62.6, place says 60.9']
+December step quarters (widths) ['-15.07..-2.05: held 50.2, place says 44.9', '-2.05..-1.28: held 58.2, place says 54.2', '-1.28..-0.74: held 61.3, place says 57.6', '-0.74..0.80: held 61.5, place says 60.6']

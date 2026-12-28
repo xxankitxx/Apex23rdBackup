@@ -1,0 +1,4 @@
+import path from 'node:path';import {pathToFileURL} from 'node:url';process.chdir('../sceptic');
+const {feed,clock,hms}=await import(pathToFileURL(path.resolve('feed.mjs')).href),{expected}=await import(pathToFileURL(path.resolve('../oracle.mjs')).href);let mem=null;
+for(const {t,s,files} of feed('apex',hms('09:45:03'),hms('09:45:56'))){const e=expected(s,files,null,mem);mem=e.memory;if(t%2&&!(Math.floor(t)%60>50))continue;const p=s.pos,h=s.heroes?.find(x=>p&&x.strike===p.strike&&x.side===p.rr)||s.heroes?.find(x=>p&&x.strike===p.strike&&x.rr===p.rr);
+  console.log(clock(t),'guard',JSON.stringify(s.blackout),'pos',p?JSON.stringify({last:p.last,stale:p.mark_stale,mark_s:p.mark_t&&+(t-p.mark_t).toFixed(1),best:p.best_prem}):'sold','quote',h?JSON.stringify({ltp:h.ltp,bid:h.bid,ask:h.ask}):'-','calc',e.state,e.fields.netRs.value?.toFixed(0),e.fields.netRs.state,'age',e.fields.netRs.ageMs);}

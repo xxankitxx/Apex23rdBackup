@@ -1,0 +1,425 @@
+[
+{
+"name": "remloss",
+"scenario": "full_loss",
+"open": 0,
+"looks": [
+{
+"at": 35,
+"tag": "r000",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 40,
+"tag": "r001",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 45,
+"tag": "r002",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 50,
+"tag": "r003",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 55,
+"tag": "r004",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 60,
+"tag": "r005",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 65,
+"tag": "r006",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 70,
+"tag": "r007",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 75,
+"tag": "r008",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 80,
+"tag": "r009",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 85,
+"tag": "r010",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 90,
+"tag": "r011",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 95,
+"tag": "r012",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 100,
+"tag": "r013",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 105,
+"tag": "r014",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 110,
+"tag": "r015",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 115,
+"tag": "r016",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 120,
+"tag": "r017",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 125,
+"tag": "r018",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 130,
+"tag": "r019",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 135,
+"tag": "r020",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 140,
+"tag": "r021",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 145,
+"tag": "stop",
+"sizes": [
+"1366x768",
+"1920x1080"
+]
+},
+{
+"at": 150,
+"tag": "r023",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 155,
+"tag": "r024",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 160,
+"tag": "r025",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 165,
+"tag": "r026",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 170,
+"tag": "r027",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 175,
+"tag": "r028",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 180,
+"tag": "r029",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 185,
+"tag": "r030",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 190,
+"tag": "r031",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 195,
+"tag": "r032",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 200,
+"tag": "r033",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 205,
+"tag": "r034",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 210,
+"tag": "r035",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 215,
+"tag": "r036",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 220,
+"tag": "r037",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 225,
+"tag": "r038",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 230,
+"tag": "r039",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 235,
+"tag": "r040",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 240,
+"tag": "r041",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 245,
+"tag": "r042",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 250,
+"tag": "r043",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 255,
+"tag": "r044",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 260,
+"tag": "r045",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+}
+]
+},
+{
+"name": "remwin",
+"scenario": "held_win",
+"q": {
+"at": "10:24:30"
+},
+"open": 0,
+"looks": [
+{
+"at": 2,
+"tag": "r000",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 7,
+"tag": "r001",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 12,
+"tag": "r002",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 17,
+"tag": "r003",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 22,
+"tag": "r004",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 27,
+"tag": "r005",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 32,
+"tag": "r006",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 37,
+"tag": "r007",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 42,
+"tag": "r008",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 47,
+"tag": "r009",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 52,
+"tag": "r010",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 57,
+"tag": "r011",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 60,
+"tag": "lock",
+"sizes": [
+"1366x768",
+"1920x1080"
+]
+},
+{
+"at": 62,
+"tag": "r012",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 67,
+"tag": "r013",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 72,
+"tag": "r014",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 77,
+"tag": "r015",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 82,
+"tag": "r016",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 87,
+"tag": "r017",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 92,
+"tag": "r018",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+},
+{
+"at": 97,
+"tag": "r019",
+"js": "(document.querySelector('#oneRemark')?.textContent||'').replace(/\\s+/g,' ').trim()+' || '+document.querySelector('#strip').innerText.replace(/\\s+/g,' ').trim()+' || '+(document.querySelector('.lc-near')?.textContent||'')+' | '+(document.querySelector('.lc-word')?.textContent||'')",
+"sizes": []
+}
+]
+}
+]

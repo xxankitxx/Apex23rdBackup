@@ -1,0 +1,121 @@
+held seconds 240 of 4014 | sold 47 | not bought 13 | figures compared 8450
+ ok held book name                 240 compared     0 differ     0 one or two publications behind
+ ok held option                    240 compared     0 differ     0 one or two publications behind
+ ok held lots, expiry              240 compared     0 differ     0 one or two publications behind
+ ok held HOLDING                   240 compared     0 differ     0 one or two publications behind
+ >> held total                     240 compared    11 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 4, other 1
+        loss 11:08:06 "+27" must ["+26"] gap 960
+ >> held answered                  240 compared    10 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 4, other 0
+ >> held word                      240 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 2, other 0
+ >> held FOR                       240 compared    11 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 4, other 1
+        ce 11:55:11 "▲ FOR 15" must ["▲ FOR 14"] gap 676
+ >> held AGAINST                   240 compared     7 differ     1 one or two publications behind
+        while silent or paused 3, answers missing after a silence 3, other 1
+        loss 11:08:06 "▼ AGAINST 10" must ["▼ AGAINST 11"] gap 960
+ >> held profit rupees             240 compared     3 differ     2 one or two publications behind
+        while silent or paused 3, answers missing after a silence 0, other 0
+ >> held profit per cent           240 compared     6 differ     3 one or two publications behind
+        while silent or paused 3, answers missing after a silence 0, other 3
+        loss 11:08:06 "−6.9 %" must ["−7 %","−7 %"] gap 960
+        ce 12:02:37 "−7.3 %" must ["−7.4 %","−7.4 %"] gap 572
+        ce 12:02:49 "−8.6 %" must ["−8.7 %","−8.7 %"] gap 389
+ ok held best                      240 compared     0 differ     0 one or two publications behind
+ >> held if sold now               240 compared    86 differ    35 one or two publications behind
+        while silent or paused 11, answers missing after a silence 3, other 72
+        apex 09:34:59 "If sold now, after charges about +₹4,549" must ["If sold now, after charges about +₹4,550"] gap 993
+        orb 10:14:40 "If sold now, after charges about +₹5,566" must ["If sold now, after charges about +₹5,567"] gap 642
+        ce 11:55:48 "If sold now, after charges about −₹1,956" must ["If sold now, after charges about −₹1,957"] gap 474
+ >> held cost in and out           240 compared   240 differ     0 one or two publications behind
+        while silent or paused 12, answers missing after a silence 4, other 224
+        apex 09:29:06 "Cost in and out ₹281" must ["Cost in and out ₹317"] gap 996
+        orb 10:03:29 "Cost in and out ₹332" must ["Cost in and out ₹714"] gap 349
+        loss 11:07:40 "Cost in and out ₹344" must ["Cost in and out ₹637"] gap 1010
+ >> held price now                 240 compared     3 differ     2 one or two publications behind
+        while silent or paused 3, answers missing after a silence 0, other 0
+ ok held price paid                240 compared     0 differ     0 one or two publications behind
+ >> held stop                      240 compared    34 differ     0 one or two publications behind
+        while silent or paused 4, answers missing after a silence 2, other 28
+        orb 10:18:25 "" must ["STOP 161.33"] gap 569
+        orb 10:20:09 "" must ["STOP 162.72"] gap 588
+        orb 10:24:35 "" must ["STOP 167.76"] gap 900
+ >> held target                    240 compared     4 differ     4 one or two publications behind
+        while silent or paused 2, answers missing after a silence 0, other 2
+        orb 10:19:52 "TARGET NIFTY 25,312.6 · 9 points away" must ["TARGET NIFTY 25,312.6 · 10 points away"] gap 395
+        orb 10:24:37 "TARGET NIFTY 25,312.6 · 14 points away" must ["TARGET NIFTY 25,312.6 · 16 points away"] gap 766
+ >> held time held                 240 compared    37 differ     0 one or two publications behind
+        while silent or paused 10, answers missing after a silence 3, other 24
+        orb 10:05:22 "Held 5m 06s · leaves in 4h 54m" must ["5m 07s","5m 08s","5m 09s"] gap 270
+        orb 10:14:24 "Held 14m 09s · leaves in 4h 45m" must ["14m 10s","14m 11s","14m 12s"] gap 481
+        orb 10:23:47 "Held 23m 30s · leaves in 4h 36m" must ["23m 33s","23m 34s","23m 35s"] gap 1306
+ >> held leaves in                 240 compared     7 differ     0 one or two publications behind
+        while silent or paused 2, answers missing after a silence 0, other 5
+        orb 10:10:02 "Held 9m 46s · leaves in 4h 50m" must ["4h 49m","4h 49m","4h 49m","4h 49m"] gap 503
+        ce 12:00:38 "Held 14m 37s · leaves in 15m 23s" must ["15m 19s","15m 20s","15m 21s","15m 22s"] gap 494
+        ce 12:07:54 "Held 21m 53s · leaves in 8m 07s" must ["8m 03s","8m 04s","8m 05s","8m 06s"] gap 519
+ >> held capital                   240 compared     3 differ    10 one or two publications behind
+        while silent or paused 3, answers missing after a silence 0, other 0
+ >> held header profit             240 compared     3 differ    10 one or two publications behind
+        while silent or paused 3, answers missing after a silence 0, other 0
+ ok held today card                240 compared     0 differ     0 one or two publications behind
+ >> held tile evidence             240 compared     9 differ     2 one or two publications behind
+        while silent or paused 6, answers missing after a silence 2, other 1
+        loss 11:08:06 "Market evidence | ▼ −1 |  | k-against" must ["▼ −2"] gap 960
+ >> held tile forecast             240 compared     7 differ     0 one or two publications behind
+        while silent or paused 5, answers missing after a silence 1, other 1
+        ce 11:55:11 "Option forecast | ▲ +6 |  | k-for" must ["▲ +5"] gap 676
+ >> held tile push                 240 compared     8 differ     1 one or two publications behind
+        while silent or paused 5, answers missing after a silence 3, other 0
+ >> held tile direction            240 compared     9 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 3, other 0
+ >> held tile books                240 compared    10 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 4, other 0
+ >> held tile chart                240 compared    10 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 4, other 0
+ ok held tile holding up           240 compared     0 differ     0 one or two publications behind
+ >> held tile past                 240 compared     9 differ     0 one or two publications behind
+        while silent or paused 6, answers missing after a silence 3, other 0
+ ok held tile 2 minutes            240 compared     0 differ     0 one or two publications behind
+ ok sold header profit              47 compared     0 differ     0 one or two publications behind
+ ok sold capital                    47 compared     0 differ     0 one or two publications behind
+ ok sold book name                  47 compared     0 differ     0 one or two publications behind
+ ok sold option                     47 compared     0 differ     0 one or two publications behind
+ ok sold lots, expiry               47 compared     0 differ     0 one or two publications behind
+ ok sold SOLD                       47 compared     0 differ     0 one or two publications behind
+ ok sold result rupees              47 compared     0 differ     0 one or two publications behind
+ >> sold result per cent            47 compared    47 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 47
+        apex 09:45:57 "" must ["+21.4 %"] gap 1194
+        orb 10:27:08 "" must ["+11.4 %"] gap 299
+        loss 11:11:40 "" must ["−10.3 %"] gap 965
+ >> sold best                       47 compared    21 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 21
+        apex 09:45:57 "best +₹21,240" must ["best +₹21,132"] gap 1194
+        apex 09:46:14 "best +₹21,240" must ["best +₹21,132"] gap 1004
+        ce 12:16:34 "best +₹4,951" must ["best +₹8,205"] gap 495
+ ok sold receipt                    47 compared     0 differ     0 one or two publications behind
+ ok sold times                      47 compared     0 differ     0 one or two publications behind
+ ok sold today line                 47 compared     0 differ     0 one or two publications behind
+ ok sold price paid                 47 compared     0 differ     0 one or two publications behind
+ >> sold price at the sale          47 compared    47 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 47
+        apex 09:45:57 "NOW 165.50" must ["NOW 165.25"] gap 1194
+        orb 10:27:08 "NOW 167.90" must ["NOW 167.45"] gap 299
+        loss 11:11:40 "NOW 138.50" must ["NOW 138.52"] gap 965
+ >> sold total at the sale          47 compared    21 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 21
+        apex 09:45:57 "+10" must ["+7"] gap 1194
+        apex 09:46:14 "+10" must ["+7"] gap 1004
+        ce 12:16:34 "−29" must ["−27"] gap 495
+ >> flat header profit              13 compared    13 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 13
+        apex 09:26:05 "₹0 today, 0.00 points" must ["₹0 today"] gap 925
+        apex 09:28:23 "₹0 today, 0.00 points" must ["₹0 today"] gap 962
+        apex 09:28:47 "₹0 today, 0.00 points" must ["₹0 today"] gap 999
+ ok flat capital                    13 compared     0 differ     0 one or two publications behind
+ ok flat NOT BOUGHT                 13 compared     0 differ     0 one or two publications behind
+ ok flat total                      13 compared     0 differ     0 one or two publications behind
+ ok flat word                       13 compared     0 differ     0 one or two publications behind

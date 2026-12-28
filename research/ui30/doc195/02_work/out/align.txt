@@ -1,0 +1,43 @@
+distinct purchases 25018 of which account 334 pool for the draw 24684
+
+== the 334 account trades: 334 purchases
+month price   n  best same-3 same-2 same-1 same+0 same+1 same+2 same+3 >1%-3 >1%-2 >1%-1 >1%+0 >1%+1 >1%+2 >1%+3
+  all  last 334    -1      1      3     45     38      4      2      0  37.1  29.3   9.9  10.5  22.5  29.9  38.9
+  all   bid 334    -1      4     24     71     65     17      3      2  33.2  23.4   9.0  10.2  19.5  29.3  39.2
+  all   ask 334    -1      3     24     72     65     16      1      1  35.3  23.7   9.6  11.1  19.8  28.4  38.3
+   10  last 116     0      1      2     17     59      4      2      0  38.8  31.0  13.8   5.2  17.2  20.7  31.9
+   10   bid 116     0      5     18     53     80     28      2      1  30.2  19.8  12.9   8.6  17.2  25.0  33.6
+   10   ask 116     0      4     18     53     79     27      1      1  35.3  21.6  14.7   8.6  16.4  23.3  31.9
+   11  last 122    -1      0      3     61     28      2      1      0  30.3  27.9   7.4   9.8  24.6  33.6  40.2
+   11   bid 122    -1      3     24     80     61     10      2      2  34.4  27.0   7.4   4.1  15.6  27.0  37.7
+   11   ask 122    -1      3     23     80     63     10      1      2  35.2  26.2   7.4   4.9  16.4  27.9  36.9
+   12  last  96    -1      1      4     58     25      4      3      1  43.8  29.2   8.3  17.7  26.0  36.5  45.8
+   12   bid  96    -1      2     30     83     52     12      5      2  35.4  22.9   6.2  19.8  27.1  37.5  47.9
+   12   ask  96    -1      2     31     83     50     12      2      1  35.4  22.9   6.2  21.9  28.1  35.4  47.9
+
+== 2,000 others: 2000 purchases
+month price    n  best same-3 same-2 same-1 same+0 same+1 same+2 same+3 >1%-3 >1%-2 >1%-1 >1%+0 >1%+1 >1%+2 >1%+3
+  all  last 2000     0      2      2     17     53      4      3      2  26.2  19.7   7.9   2.5  10.8  18.4  25.0
+  all   bid 2000     0      2     16     64     71     21      3      2  25.1  16.8   6.3   4.9  12.1  18.4  24.7
+  all   ask 2000     0      3     16     65     71     22      3      2  25.5  16.8   6.2   4.7  11.7  18.1  24.2
+   10  last  138     0      1      2     15     54      4      3      2  39.9  25.4  12.3   3.6  15.2  23.2  34.8
+   10   bid  138     0      4     18     65     70     22      4      4  41.3  29.7  11.6   7.2  12.3  21.7  31.9
+   10   ask  138     0      5     17     64     69     22      4      3  41.3  29.7  12.3   6.5  11.6  21.7  32.6
+   11  last  852     0      1      3     18     52      4      2      3  23.2  17.8   6.6   2.2   8.2  15.0  20.7
+   11   bid  852     0      2     15     65     72     20      2      2  22.3  14.3   5.4   4.3  10.8  16.5  22.2
+   11   ask  852     0      3     14     65     71     20      2      1  23.0  14.8   5.4   4.1  10.7  16.3  21.6
+   12  last 1010     0      2      2     17     54      4      3      2  26.9  20.4   8.4   2.6  12.3  20.7  27.3
+   12   bid 1010     0      2     16     64     71     22      3      3  25.3  17.1   6.3   5.0  13.2  19.4  25.8
+   12   ask 1010     0      2     16     65     71     23      3      2  25.4  16.7   5.9   5.0  12.6  19.2  25.3
+
+ account part of the second at which it bought: quartiles [0.031 0.077 0.298 0.642 0.847]
+  0.0-0.1 s into the second: n   110  same as end of the second before  91 %  same as end of this second   5 %  either  93 %
+  0.1-0.3 s into the second: n    58  same as end of the second before  50 %  same as end of this second  22 %  either  69 %
+  0.3-0.6 s into the second: n    74  same as end of the second before  20 %  same as end of this second  47 %  either  62 %
+  0.6-1.0 s into the second: n    92  same as end of the second before   8 %  same as end of this second  78 %  either  83 %
+
+ others part of the second at which it bought: quartiles [0.085 0.243 0.504 0.739 0.899]
+  0.0-0.1 s into the second: n   244  same as end of the second before  73 %  same as end of this second   7 %  either  78 %
+  0.1-0.3 s into the second: n   364  same as end of the second before  19 %  same as end of this second  31 %  either  46 %
+  0.3-0.6 s into the second: n   595  same as end of the second before  10 %  same as end of this second  51 %  either  58 %
+  0.6-1.0 s into the second: n   797  same as end of the second before   5 %  same as end of this second  79 %  either  80 %

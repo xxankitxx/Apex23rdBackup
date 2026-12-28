@@ -1,0 +1,42 @@
+ok   0   423s tests/test_pair_engine_24dec.py: ........                                                                 [100%]
+ok   0   602s tests/test_pair_failures_24dec.py: .................................                                        [100%]
+ok   0   240s tests/test_pair_voice_24dec.py: ...........................                                              [100%]
+ok   0    61s tests/test_scorecard_24dec.py: ..................                                                       [100%]
+ok   0   129s tests/test_step_time_23dec.py: .......                                                                  [100%]
+FAIL 1    59s tests/test_c5_commentary.py: FAILED tests/test_c5_commentary.py::test_performance - AssertionError: 2.56 m...
+       tests/test_c5_commentary.py::test_performance - AssertionError: 2.56 m...
+ok   0    82s tests/test_xswitch_15nov.py: .......                                                                  [100%]
+FAIL TIMEOUT   906s tests/test_wp6.py: ...
+ok   0   101s tests/test_wp5.py: ssssssss.                                                                [100%]
+ok   0   240s tests/test_wp3.py: .......                                                                  [100%]
+ok   0    83s tests/test_wp1.py: .........X....                                                           [100%]
+ok   0    61s tests/test_weather_v5.py: .........                                                                [100%]
+ok   0    26s tests/test_voice.py: ......                                                                   [100%]
+ok   0    48s tests/test_v2_upgrades_26nov.py: ...........                                                              [100%]
+ok   0    69s tests/test_trading_169.py: .............                                                            [100%]
+ok   0   122s tests/test_tradecard_13dec.py: ..........                                                               [100%]
+ok   0    57s tests/test_track_1dec.py: ...                                                                      [100%]
+ok   0    48s tests/test_summit_odds_21dec.py: ......................                                                   [100%]
+FAIL 1   404s tests/test_summit_live_21dec.py: FAILED tests/test_summit_live_21dec.py::test_paper_feed_integration[expiry]
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[keep] - s...
+       tests/test_summit_live_21dec.py::test_paper_feed_integration[expiry]
+ok   0    33s tests/test_sim_reset.py: .                                                                        [100%]
+ok   0    34s tests/test_sidenow_2dec.py: ...                                                                      [100%]
+ok   0    54s tests/test_session_evidence_168.py: .........                                                                [100%]
+ok   0    50s tests/test_run_apex_create_retry.py: ....                                                                     [100%]
+ok   0   168s tests/test_readiness_166.py: ......................                                                   [100%]
+ok   0   119s tests/test_pred.py: ........                                                                 [100%]
+FAIL 1   224s tests/test_ops_10nov.py: FAILED tests/test_ops_10nov.py::test_slow_tick_is_logged_at_once_with_the_phase_that_took_the_time
+       tests/test_ops_10nov.py::test_slow_tick_is_logged_at_once_with_the_phase_that_took_the_time
+ok   0    67s tests/test_ops169.py: ...........                                                              [100%]
+ok   0    49s tests/test_live187_panel.py: ...                                                                      [100%]
+ok   0    81s tests/test_moneymap_13dec.py: .........                                                                [100%]
+ok   0    56s tests/test_mem_brk_16dec.py: .............                                                            [100%]
+ok   0    49s tests/test_leaders_13dec.py: ........                                                                 [100%]
+ok   0   102s tests/test_ideas186_engine.py: .............................                                            [100%]
+ok   0   298s tests/test_ideas184_surfaces.py: ....................                                                     [100%]
+ok   0    61s tests/test_header_atm.py: ...                                                                      [100%]
+ok   0   151s tests/test_forecast_repairs.py: .......................                                                  [100%]
+ok   0    93s tests/test_doc74_repairs.py: ...........                                                              [100%]
+ok   0    84s tests/test_doc115_premium_plan.py: .....                                                                    [100%]
+done

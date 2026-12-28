@@ -1,0 +1,59 @@
+none 5     2s tests/fixtures/voice/make_payloads.py: no tests ran in 1.22s
+ok   0     5s tests/test171_anchors.py: 5 passed in 3.68s
+ok   0     4s tests/test171_commentary.py: 10 passed in 2.86s
+ok   0     9s tests/test171_perf.py: 12 passed in 7.34s
+ok   0     8s tests/test172_disk.py: 5 passed in 6.10s
+FAIL 1    10s tests/test172_probes.py: 5 failed, 1 passed in 8.68s
+       tests/test172_probes.py::test_scheduled_and_immediate_share_one_minute_without_phase_double_count
+       tests/test172_probes.py::test_unavailable_counters_and_failed_probe_do_not_break_publication
+       tests/test172_probes.py::test_skips_and_write_failures_are_not_completed_calls
+       tests/test172_probes.py::test_nonlive_never_probes_or_changes_profile
+       tests/test172_probes.py::test_oversize_skips_separate_from_successes
+ok   0     8s tests/test173_perf.py: 6 passed in 5.96s
+ok   0     7s tests/test174_clocks.py: 8 passed in 5.45s
+ok   0     6s tests/test174_prices.py: 2 passed in 4.93s
+ok   0     6s tests/test175_engine.py: 7 passed in 5.39s
+ok   0     7s tests/test175_pressure.py: 19 passed in 5.99s
+ok   0     6s tests/test176_dispatch.py: 11 passed in 4.29s
+ok   0     4s tests/test176_oracle.py: 4 passed in 3.50s
+ok   0     5s tests/test176_second.py: 17 passed in 3.97s
+ok   0     3s tests/test_169_anchor_integrity.py: 5 passed in 2.33s
+ok   0     3s tests/test_avwap_5dec.py: 6 passed in 2.70s
+ok   0     5s tests/test_breadth_observer.py: 11 passed in 3.86s
+ok   0     4s tests/test_c20_9e.py: 5 passed in 3.27s
+ok   0     6s tests/test_c5_cmt_hold.py: 9 passed, 1 xpassed, 1 warning in 5.16s
+ok   0     9s tests/test_chop_mathematics.py: 5 passed in 6.58s
+ok   0    16s tests/test_conductor.py: 16 passed in 13.10s
+ok   0     4s tests/test_doc115_premium_plan.py: 5 passed in 3.05s
+ok   0     6s tests/test_doc65_16nov.py: 45 passed in 4.64s
+ok   0     6s tests/test_exit_twins_13nov.py: 3 passed in 4.22s
+ok   0     8s tests/test_feed_24dec.py: 9 passed in 7.52s
+ok   0    13s tests/test_forecast_repairs.py: 23 passed in 12.09s
+ok   0     9s tests/test_ideas182_avwap_producer.py: 14 passed in 8.70s
+ok   0    13s tests/test_ideas184_surfaces.py: 20 passed in 12.19s
+ok   0    28s tests/test_indicators_6dec.py: 14 passed in 25.89s
+ok   0     5s tests/test_laptop_24dec.py: 6 passed in 3.72s
+ok   0     6s tests/test_live_alignment.py: 14 passed in 4.64s
+ok   0     8s tests/test_loss_shadows_12dec.py: 5 passed in 6.72s
+ok   0     4s tests/test_missed.py: 18 passed in 3.08s
+ok   0    10s tests/test_noise_brk_2dec.py: 5 passed in 9.27s
+ok   0     5s tests/test_ops169.py: 11 passed in 4.12s
+ok   0     5s tests/test_pair_24dec.py: 34 passed in 4.38s
+ok   0    29s tests/test_pair_remarks_25dec.py: 43 passed in 27.39s
+ok   0     6s tests/test_pool_builder.py: 3 passed in 4.33s
+ok   0     7s tests/test_ranges.py: 6 passed in 5.07s
+ok   0    10s tests/test_restricted_books.py: 7 passed in 7.74s
+ok   0    13s tests/test_revisit_7dec.py: 10 passed in 11.11s
+ok   0     7s tests/test_score.py: 6 passed in 5.15s
+ok   0     6s tests/test_shadow_pools_12dec.py: 7 passed in 4.42s
+ok   0     7s tests/test_sim_reset.py: 1 passed in 5.28s
+ok   0    14s tests/test_step_time_23dec.py: 7 passed in 12.18s
+ok   0    17s tests/test_summit_entry_21dec.py: 23 passed in 14.15s
+ok   0     7s tests/test_summit_odds_21dec.py: 22 passed in 5.05s
+ok   0     6s tests/test_track_1dec.py: 3 passed in 4.34s
+ok   0     7s tests/test_truefill_23dec.py: 14 passed in 5.01s
+ok   0     8s tests/test_voice.py: 6 passed in 6.53s
+ok   0    20s tests/test_weather_v4.py: 5 passed in 17.46s
+ok   0    60s tests/test_wp2.py: 15 passed in 57.32s
+ok   0    12s tests/test_wp5.py: 1 passed, 8 skipped in 9.33s
+done

@@ -1,0 +1,138 @@
+=== clock6
+picture D:\ApexOptions\research\ui30\agents\01_work\m\clock6.png
+watched 12 s, 117 samples, 60 redraws in place, longest gap 307 ms: 50 appear/vanish/empty/grey events, 35 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\clock6_watch.json
+   11 #lad HEIGHT
+    4 #swlegs HEIGHT
+    4 #posband HEIGHT
+    4 #liveEvidence HEIGHT
+    4 #marketEvidence HEIGHT
+    4 #insContent HEIGHT
+during the watch [
+ "0s [Paper · live; Live; calls 93% · puts 93% trading · laptop clock about 6 s slow: sync it in Windows date settings] Market lag unavailable or outside the verified range |  | LONG 25450 PE PUTS ▼ Trade given by Opening range ACCOUNT GAIN ▲ expir",
+ "3s [Paper · live; Live; calls 93% · puts 93% trading · laptop clock about 6 s slow: sync it in Windows date settings] 25450 Put · Too little evidence · 12% covered | HOLD +41 total of 4 of 9 readings · 25450 Put ·  | HOLD +41 total of 4 of 9 readings · 25450 Put · held display only · de",
+ "6s [Paper · live; Live; calls 97% · puts 93% trading · laptop clock about 6 s slow: sync it in Windows date settings] Market lag unavailable or outside the verified range |  | LONG 25450 PE PUTS ▼ Trade given by Opening range ACCOUNT GAIN ▲ expir",
+ "9s [Paper · live; Live; calls 97% · puts 93% trading · laptop clock about 6 s slow: sync it in Windows date settings] Market lag unavailable or outside the verified range |  | LONG 25450 PE PUTS ▼ Trade given by Opening range ACCOUNT GAIN ▲ expir",
+ "12s [Paper · live; Live; calls 97% · puts 93% trading · laptop clock about 6 s slow: sync it in Windows date settings] Market lag unavailable or outside the verified range |  | LONG 25450 PE PUTS ▼ Trade given by Opening range ACCOUNT GAIN ▲ expir"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\clock6_19s.png
+=== observer_off
+picture D:\ApexOptions\research\ui30\agents\01_work\m\observer_off.png
+watched 12 s, 114 samples, 56 redraws in place, longest gap 523 ms: 0 appear/vanish/empty/grey events, 16 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\observer_off_watch.json
+   11 #lad HEIGHT
+    3 #swlegs HEIGHT
+    2 #qpo HEIGHT
+during the watch [
+ "0s [Paper · live; Live; calls 93% · puts 93% trading · data 0.9 s behind] 25450 Put +11.93 · Mixed · 75.55% covered | HOLD +36 total of 5 of 9 readings · 25450 Put ·  | HOLD +36 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "3s [Paper · live; Live; calls 93% · puts 93% trading · data 1.0 s behind] 25450 Put +14.51 · Mixed · 67.55% covered | HOLD +37 total of 5 of 9 readings · 25450 Put ·  | HOLD +37 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "6s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +12.57 · Mixed · 64.55% covered | HOLD +35 total of 5 of 9 readings · 25450 Put ·  | HOLD +35 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "9s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +12.57 · Mixed 4s ago · 69.73% covered | HOLD +36 total of 5 of 9 readings · 25450 Put ·  | HOLD +36 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "12s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +14.46 pts observed · 71.96% covered | HOLD +37 total of 5 of 9 readings · 25450 Put ·  | HOLD +37 total of 5 of 9 readings · 25450 Put · held display only · de"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\observer_off_19s.png
+=== no_files
+picture D:\ApexOptions\research\ui30\agents\01_work\m\no_files.png
+watched 12 s, 115 samples, 56 redraws in place, longest gap 548 ms: 5 appear/vanish/empty/grey events, 22 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\no_files_watch.json
+   11 #lad HEIGHT
+    3 #sessionEvidence HEIGHT
+    3 #sessionPulse HEIGHT
+    3 #swlegs HEIGHT
+    2 #qpo HEIGHT
+    1 #sessionRoom APPEARED
+during the watch [
+ "0s [Paper · live; Live; calls 93% · puts 93% trading · data 0.9 s behind] 25450 Put +0.2 pts observed · 60.72% covered | NOT ENOUGH READINGS — total of 2 of 9 readings · | NOT ENOUGH READINGS — total of 2 of 9 readings · 25450 Put · held disp",
+ "3s [Paper · live; Live; calls 93% · puts 93% trading · data 1.0 s behind] 25450 Put +2.24 pts observed · 60.71% covered | NOT ENOUGH READINGS — total of 2 of 9 readings · | NOT ENOUGH READINGS — total of 2 of 9 readings · 25450 Put · held disp",
+ "6s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +4.83 pts observed · 57.36% covered | NOT ENOUGH READINGS — total of 2 of 9 readings · | NOT ENOUGH READINGS — total of 2 of 9 readings · 25450 Put · held disp",
+ "9s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +4.87 pts observed · 57.36% covered | NOT ENOUGH READINGS — total of 2 of 9 readings · | NOT ENOUGH READINGS — total of 2 of 9 readings · 25450 Put · held disp",
+ "12s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +3.69 pts observed · 57.36% covered | NOT ENOUGH READINGS — total of 2 of 9 readings · | NOT ENOUGH READINGS — total of 2 of 9 readings · 25450 Put · held disp"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\no_files_19s.png
+=== closed
+picture D:\ApexOptions\research\ui30\agents\01_work\m\closed.png
+watched 9 s, 79 samples, 40 redraws in place, longest gap 779 ms: 0 appear/vanish/empty/grey events, 8 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\closed_watch.json
+    8 #lad HEIGHT
+during the watch [
+ "0s [Paper · live; closed; Live; calls 90% · puts 90% trading · data 1.0 s behind] Session closed · entry review available |  | FLAT ₹1,18,631 ready 4 trades today, 2 won · 2 lost after charges Last",
+ "3s [Paper · live; closed; Live; calls 90% · puts 90% trading · data 1.0 s behind] Session closed · entry review available |  | FLAT ₹1,18,631 ready 4 trades today, 2 won · 2 lost after charges Last",
+ "6s [Paper · live; closed; Live; calls 90% · puts 90% trading · data 1.0 s behind] Session closed · entry review available |  | FLAT ₹1,18,631 ready 4 trades today, 2 won · 2 lost after charges Last",
+ "9s [Paper · live; closed; Live; calls 90% · puts 90% trading · data 0.9 s behind] Session closed · entry review available |  | FLAT ₹1,18,631 ready 4 trades today, 2 won · 2 lost after charges Last"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\closed_19s.png
+=== flat
+picture D:\ApexOptions\research\ui30\agents\01_work\m\flat.png
+watched 9 s, 82 samples, 102 redraws in place, longest gap 694 ms: 10 appear/vanish/empty/grey events, 19 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\flat_watch.json
+    9 #lad HEIGHT
+    6 #swlegs HEIGHT
+    2 #sessionEvidence HEIGHT
+    2 #sessionPulse HEIGHT
+    1 #sessionRoom VANISHED
+    1 #sessionZones VANISHED
+during the watch [
+ "0s [Paper · live; Live; calls 100% · puts 88% trading · data 0.9 s behind] 25400 Call +1.01 pts observed · 69.55% covered | STAY AWAY −47 total of 3 of 6 readings · 25400 C | STAY AWAY −47 total of 3 of 6 readings · 25400 Call · not bought displ",
+ "3s [Paper · live; Live; calls 100% · puts 88% trading · data 0.9 s behind] 25400 Call +0.33 pts observed · 72.46% covered | STAY AWAY −47 total of 3 of 6 readings · 25400 C | STAY AWAY −47 total of 3 of 6 readings · 25400 Call · not bought displ",
+ "6s [Paper · live; Live; calls 100% · puts 88% trading · data 0.9 s behind] 25400 Call -1.87 pts observed · 72.43% covered | STAY AWAY −40 total of 3 of 6 readings · 25400 C | STAY AWAY −40 total of 3 of 6 readings · 25400 Call · not bought displ",
+ "9s [Paper · live; Live; calls 100% · puts 92% trading · data 0.9 s behind] 25400 Call -2.41 pts observed · 72.43% covered | STAY AWAY −41 total of 3 of 6 readings · 25400 C | STAY AWAY −41 total of 3 of 6 readings · 25400 Call · not bought displ"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\flat_19s.png
+=== old_book
+picture D:\ApexOptions\research\ui30\agents\01_work\m\old_book.png
+watched 9 s, 89 samples, 44 redraws in place, longest gap 304 ms: 5 appear/vanish/empty/grey events, 21 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\old_book_watch.json
+   10 #lad HEIGHT
+    3 #sessionEvidence HEIGHT
+    3 #sessionPulse HEIGHT
+    3 #swlegs HEIGHT
+    2 #qpo HEIGHT
+    1 #sessionRoom APPEARED
+during the watch [
+ "0s [Paper · live; Live; calls 93% · puts 93% trading · data 0.9 s behind] 25450 Put +11.94 · Mixed · 75.55% covered | HOLD +36 total of 5 of 9 readings · 25450 Put ·  | HOLD +36 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "3s [Paper · live; Live; calls 93% · puts 93% trading · data 1.0 s behind] 25450 Put +14.57 · Mixed · 75.55% covered | HOLD +37 total of 5 of 9 readings · 25450 Put ·  | HOLD +37 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "6s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +15.19 · Mixed · 75.55% covered | HOLD +37 total of 5 of 9 readings · 25450 Put ·  | HOLD +37 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "9s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +15.19 · Mixed 3s ago · 72.43% covered | HOLD +37 total of 5 of 9 readings · 25450 Put ·  | HOLD +37 total of 5 of 9 readings · 25450 Put · held display only · de"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\old_book_19s.png
+=== held_lose
+picture D:\ApexOptions\research\ui30\agents\01_work\m\held_lose.png
+watched 9 s, 68 samples, 48 redraws in place, longest gap 1009 ms: 85 appear/vanish/empty/grey events, 21 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\held_lose_watch.json
+    6 #lad HEIGHT
+    3 #sessionEvidence HEIGHT
+    3 #sessionPulse HEIGHT
+    2 #sessionRoom APPEARED
+    2 #sessionZones APPEARED
+    2 #sessionBreadth APPEARED
+during the watch [
+ "0s [SOURCE STALE — no new market publication; Paper · live; Live; calls 100% · puts 90% trading · data 1.0 s behind] Scores paused · waiting for fresh evidence |  | LONG 25350 CE CALLS ▲ Trade given by Pullback · premium target +20.0% ",
+ "3s [Paper · live; Live; calls 100% · puts 90% trading · data 1.0 s behind] 25350 Call -2.83 pts observed · 26.56% covered | HOLD · WEAK −13 total of 5 of 9 readings · 25350 | HOLD · WEAK −13 total of 5 of 9 readings · 25350 Call · held display o",
+ "6s [Paper · live; Live; calls 100% · puts 90% trading · data 1.0 s behind] 25350 Call · Too little evidence · 23.8% covered | HOLD · WEAK −14 total of 4 of 9 readings · 25350 | HOLD · WEAK −14 total of 4 of 9 readings · 25350 Call · held display o",
+ "9s [Paper · live; Live; calls 97% · puts 90% trading · data 1.0 s behind] 25350 Call -7.5 pts observed · 44.5% covered | HOLD · WEAK −15 total of 5 of 9 readings · 25350 | HOLD · WEAK −15 total of 5 of 9 readings · 25350 Call · held display o"
+]
+picture D:\ApexOptions\research\ui30\agents\01_work\m\held_lose_19s.png
+=== sale
+picture D:\ApexOptions\research\ui30\agents\01_work\m\sale.png
+picture D:\ApexOptions\research\ui30\agents\01_work\m\sale_19s.png
+watched 54 s, 498 samples, 364 redraws in place, longest gap 824 ms: 268 appear/vanish/empty/grey events, 136 height changes -> D:\ApexOptions\research\ui30\agents\01_work\m\sale_watch.json
+   44 #lad HEIGHT
+   27 #sessionEvidence HEIGHT
+   27 #sessionPulse HEIGHT
+   14 #sessionRoom APPEARED
+   14 #sessionZones APPEARED
+   14 #sessionBreadth APPEARED
+during the watch [
+ "0s [SOURCE STALE — waiting for a current market publication; Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] Scores paused · waiting for fresh evidence |  | LONG 25450 PE PUTS ▼ Trade given by Opening range LOCKED +18 % · FLOOR",
+ "3s [Paper · live; Live; calls 97% · puts 90% trading · data 0.9 s behind] 25450 Put +8.49 pts observed · 38.35% covered | HOLD +28 total of 5 of 9 readings · 25450 Put ·  | HOLD +28 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "6s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +10.68 pts observed · 32.39% covered | HOLD +33 total of 5 of 9 readings · 25450 Put ·  | HOLD +33 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "9s [Paper · live; Live; calls 97% · puts 93% trading · data 1.0 s behind] 25450 Put +10.55 pts observed · 27% covered | HOLD +34 total of 5 of 9 readings · 25450 Put ·  | HOLD +34 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "12s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +4.2 pts observed · 68.43% covered | HOLD +30 total of 5 of 9 readings · 25450 Put ·  | HOLD +30 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "15s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +17.26 pts observed · 65.33% covered | HOLD +34 total of 5 of 9 readings · 25450 Put ·  | HOLD +34 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "18s [Paper · live; Live; calls 97% · puts 93% trading · data 1.0 s behind] 25450 Put +3.74 pts observed · 57.19% covered | HOLD +30 total of 5 of 9 readings · 25450 Put ·  | HOLD +30 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "21s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +3.96 pts observed · 68.62% covered | HOLD +27 total of 5 of 9 readings · 25450 Put ·  | HOLD +27 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "24s [Paper · live; Live; calls 97% · puts 93% trading · data 0.9 s behind] 25450 Put +0.8 pts observed · 68.81% covered | HOLD +26 total of 5 of 9 readings · 25450 Put ·  | HOLD +26 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "27s [Paper · live; Live; calls 97% · puts 97% trading · data 0.9 s behind] 25450 Put +9.4 pts observed · 60.77% covered | HOLD +29 total of 5 of 9 readings · 25450 Put ·  | HOLD +29 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "30s [Paper · live; Live; calls 97% · puts 100% trading · data 1.0 s behind] 25450 Put +2.43 pts observed · 65.81% covered | HOLD +27 total of 5 of 9 readings · 25450 Put ·  | HOLD +27 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "33s [Paper · live; Live; calls 97% · puts 100% trading · data 0.9 s behind] 25450 Put +2.72 pts observed · 68.3% covered | HOLD +27 total of 5 of 9 readings · 25450 Put ·  | HOLD +27 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "36s [Paper · live; Live; calls 97% · puts 100% trading · data 0.9 s behind] 25450 Put +6.98 pts observed · 57.19% covered | HOLD +32 total of 5 of 9 readings · 25450 Put ·  | HOLD +32 total of 5 of 9 readings · 25450 Put · held display only · de",
+ "39s [Paper · live; Live; calls 97% · puts 100% trading · data 0.9 s behind] 25350 Call +2.57 pts observed · 57.18% covered | STAY AWAY −44 total of 3 of 6 readings · 25350 C | STAY AWAY −44 total of 3 of 6 readings · 25350 Call · not bought displ",
+ "42s [Paper · live; Live; calls 97% · puts 100% trading · data 1.0 s behind] 25350 Call -2.26 pts observed · 68.16% covered | STAY AWAY −47 total of 3 of 6 readings · 25350 C | STAY AWAY −47 total of 3 of 6 readings · 25350 Call · not bought displ",
+ "45s [Paper · live; Live; calls 97% · puts 100% trading · data 1.0 s behind] 25400 Call +1.88 pts observed · 55.68% covered | STAY AWAY −46 total of 3 of 6 readings · 25400 C | STAY AWAY −46 total of 3 of 6 readings · 25400 Call · not bought displ",
+ "48s [Paper · live; Live; calls 97% · puts 100% trading · data 0.9 s behind] 25400 Call -1.95 pts observed · 55.53% covered | STAY AWAY −48 total of 3 of 6 readings · 25400 C | STAY AWAY −48 total of 3 of 6 readings · 25400 Call · not bought displ",
+ "51s [Paper · live; Live; calls 97% · puts 100% trading · data 1.0 s behind] 25350 Call +1.72 pts observed · 53.63% covered | STAY AWAY −43 total of 3 of 6 readings · 25350 C | STAY AWAY −43 total of 3 of 6 readings · 25350 Call · not bought displ",
+ "54s [Paper · live; Live; calls 97% · puts 100% trading · data 1.0 s behind] 25350 Call -6.67 pts observed · 56.22% covered | STAY AWAY −48 total of 3 of 6 readings · 25350 C | STAY AWAY −48 total of 3 of 6 readings · 25350 Call · not bought displ"
+]

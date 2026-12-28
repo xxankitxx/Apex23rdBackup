@@ -1,0 +1,76 @@
+{
+ "H": 9054,
+ "stale": "",
+ "trigger": {
+  "x": 22,
+  "y": 4118,
+  "w": 495,
+  "h": 880,
+  "words": 107,
+  "nums": 7,
+  "small": 0,
+  "min": 13,
+  "cut": [],
+  "text": "In a trade (25500 PE). The position is at the top of the page.\n\nMarket: range (efficiency 0.02, breadth 48%, VWAP stretch p60, activity p93) — back-and-forth, no progress.\n\nMove down, 112 s old. Heavyweights and futures moved together, first was RELIANCE; 12 names joined. IV — since it began.\n\nIV not stretched\nRoom to the next wall\nHero contracts agree\nLevel not holding firm\nBasket led the move\nOrders on the contract\nPremium being bought\nMarket awake\nBank Nifty agrees\nNo event today\nStraddle leg agrees\nDealer gamma allows it\nMarket state suits it: no\n\nPair · Pullback first, Opening range second · Holding via Pullback"
+ },
+ "trace": {
+  "x": 534.609375,
+  "y": 4285,
+  "w": 809,
+  "h": 715,
+  "words": 46,
+  "nums": 12,
+  "small": 0,
+  "min": 12.5,
+  "cut": [],
+  "text": "FUTURES, LAST 5 MINUTES\n15-s move −5.7 pts, normal 5.0 · Bank Nifty z −1.5 · lag today —\n\nFutures book: 8 buy orders v 14 sell, order imbalance −0.27, whole book −0.03 (−0.04 in 30 s). Bid orders hold, ask orders drain fast. Book→price +0.13."
+ },
+ "mmap": {
+  "x": 22,
+  "y": 6701,
+  "w": 1322,
+  "h": 94,
+  "words": 30,
+  "nums": 0,
+  "small": 0,
+  "min": 12.5,
+  "cut": [],
+  "text": "OI MONEY MAP\nrupees standing at each strike · a picture of what has happened, not a forecast · display only\n\nWaiting for the first open-interest chain of the session."
+ },
+ "shadow": {
+  "x": 22,
+  "y": 5133,
+  "w": 1322,
+  "h": 673,
+  "words": 2376,
+  "nums": 1047,
+  "small": 9,
+  "min": 11,
+  "cut": [],
+  "text": "SHADOW BOOKS TODAY\nevery book but the account, each on its own paper money · click a book for its trades\n82 books traded · 69 holding now · 39 trades, 22 lost, 17 won · 5 books up, 14 down\nAll that traded (82)\nHolding now (69)\nShadow accounts\nBOOK\tHOLDING NOW\tTRADES\tLOST · WON\tAFTER COSTS\tBEFORE COSTS\tCOUNTED RECORD TO 2026-12-24\n▸n01_ctl_pricebook\t25500 PE at 139.7 since 09:32:24 · +4.8 pts (+3.4 %)\t4\t1 lost · 3 won\t+8.1 %\t+11.3 %\t45 % won of 1843 live trades, -0.3 % a trade\n▸n01_ctl_price_indbook\t25500 PE at 139.7 since 09:32:24 · +4.8 pts (+3.4 %)\t4\t1 lost · 3 won\t+8.1 %\t+11.3 %\t45 % won of 1851 live trades, -0.3 % a trade\n▸n01_ctl_flowbook\t25500 PE at 142.1 since 09:32:59 · +2.3 pts (+1.7 %)\t1\t0 lost · 1 won\t+3.4 %\t+5.0 %\t48 % won of 592 live trades, -0.1 % a trade\n▸spot_pb45book\t25500 PE at 136.15 since 09:28:57 · +8.3 pts (+6.1 %)\t0\t0 lost · 0 won\t–\t0.0 %\t51 % won of 150 live trades, -1.6 % a trade\n▸spot_dualbook\t25500 PE at 136.15 since 09:28:57 · +8.3 pts (+6.1 %)\t0\t0 lost · 0 won\t–\t0.0 %\t41 % won of 270 live trades, -0.2 % a trade\n▸spot_dual_rgbook\t25500 PE at 136.15 since 09:28:57 · +8.3 pts (+6.1 %)\t0\t0 lost · 0 won\t–\t0.0 %\t42 % won of 254 live trades, +0.2 % a trade\n▸spot_dual_lvlbook\t25500 PE at 136.15 since 09:28:57 · +8.3 pts (+6.1 %)\t0\t0 lost · 0 won\t–\t0.0 %\t43 % won of 263 live trades, +0.2 % a trade\n▸apex_edgebook\t25500 PE at 136.15 since 09:28:57 · +8.3 pts (+6.1 %)\t0\t0 lost · 0 won\t–\t0.0 %\t55 % won of 99 live trades, +3.5 % a trade\n▸edge_gate_onlybook\t2550"
+ },
+ "ideas": {
+  "x": 22,
+  "y": 5825,
+  "w": 1322,
+  "h": 858,
+  "words": 503,
+  "nums": 175,
+  "small": 44,
+  "min": 11,
+  "cut": [],
+  "text": "IDEAS BOARD\nwatching only · never trades\n16 cards · each one on its own, no combined score\nMOVE CLOCK (10-15 MIN RULE)\nSINCE 09:33:04\nYOUNG LEG DOWN\n2.12 min\ndown 36 pts in 2.1 min; 0 pts off its low\n13 min left by the 15-min rule\nbefore: 09:31 MATURE LEG UP · 09:28 YOUNG LEG UP · 09:21 NO LEG\nOI WRITERS: WHO IS PULLING\nSINCE 09:29:56\nBULLS PULLING\n5.82 L PE-CE OI\n13 min, ATM+-3: CE flat (OI +49.8 L, prem +1%), PE writing (OI +55.6 L, prem -4%)\nCE 25450 if spot keeps above 25,442 (OI lags ~1 min)\nbefore: 09:25 QUIET\nWRITER SQUEEZE / FLOOD\nSINCE 09:22:00\nQUIET\nno strike ATM+-2 with OI accelerating (AR>=1.5, z(a)>=1.5)\nOI WALLS (CEILING / FLOOR)\nSINCE 09:22:23\nBOXED IN\n39.3 pts\nceiling CE 25500 (+61 pts, OI 166.5 L); floor PE 25400 (-39 pts, OI 115.0 L)\nrange 25400-25500: buyers wait for a break\nbefore: 09:20 CEILING NEAR\nFRESH-OI PCR (ATM±5, 15 MIN)\nSINCE 09:25:04\nBALANCED\n1.10 PCR\n15m: PE +70.9L CE +64.6L (PCR 1.10, 10.8% of band OI); 5m PCR 8.75; since seen PE +70.9L CE +64.6L (PCR 1.10)\nBUYERS VS SELLERS QUEUE SPEED\nSINCE 09:20:00\nWARMING\nneeds 15 min of tbq/tsq on ATM and 1-ITM CE/PE\nAGGRESSORS: WHO IS HITTING\nSINCE 09:21:01\nOFF\n-4.10 % net buy\nswitched off: too slow (52 ms)\nGAMMA VS THETA (BUYER'S RENT)\nSINCE 09:25:02\nGAMMA PAYS\n2.33 x rent\nG 0.0013/pt, Theta -0.03/min (CE 2.33x, PE 2.33x); spot moves 10.6 pts/min (10m) -> gamma earns 0.07 vs rent 0.03/min\nbuying in season; still pays while spot moves >= 6.6 pts/min\nIV PULSE (DEAR / CHEAP)\nSINCE 09:20:03\nWARMING\nneeds 5 min of ATM IV and 15 min of spot\nCHEAPEST STRIKE (LAG CHEAPNESS)\nSINCE 09:21:04\nNOTHING CHEAP\n0.97 %\ncheapest vs 60-s fwd move: CE 25350 +1.0% (ask 186.2), PE 25500 -0.2% (ask 144.6); bar 1.6%; normal day: ~1 spread apart\nMARKET REGIME (ER15)\nSINCE 09:20:00\nWARMING\n13 of 15 min of spot; anchor 25,441, spot -3 pts from it\nARM -> FIRE (COMPRESSION BREAK)\nSINCE 09:20:01\nWARMING\nlearning the typical 5-min range (7/10 min)\nROOM TO RUN (+10 % IN 15 MIN)\nSINCE 09:20:02\nWARMING\nneeds 15 min of spot for the range\nSTRADDLE PULSE (OVER THETA)\nSINCE 09:25:03\nFLAT\n-1.96 pts/5m\n25450 straddle 246.0 (-2.3 in 5 min, theta -0.3): over theta -2.0; CE -1.2 / PE -0.8 ex-theta, CE share -61%\nenergy if over-theta > 6.1 pts / 5 min\nPEAK WATCH (TIGHT TRAIL?)\nSINCE 09:31:32\nRUNNING\n0.00 % off pk\nPE 25500 +4.6 %, peak +4.6 % 0 min ago, 0.0 % off peak; held 4 min; 1-min slope +6.0 %; delta 0.55 (peak 0.55)\ntight trail arms at 149.8 (+10 %)\nbefore: 09:29 FADING · 09:29 RUNNING\nPREMIUM CONTINUATION (PCE)\nSINCE 09:22:30\nOFF\n2.20 % 3m\nswitched off: too slow (45 ms)\n\nHover a card for the idea and what the research found. Every change is taped to ideas_2026-12-24.jsonl for later testing. The champion trades on its own rules."
+ },
+ "straddle": {
+  "x": 534.609375,
+  "y": 6813,
+  "w": 809,
+  "h": 453,
+  "words": 86,
+  "nums": 36,
+  "small": 10,
+  "min": 10,
+  "cut": [],
+  "text": "STRADDLE WATCH\nstrike 25450 since 09:20:00 · straddle 245.9 from 248.6, VWAP 249.3\n25450 CE\n127.03\n5 min −1.9\n1 min −10.97 SLOWER\ndelta 0.52 → 0.51\ngamma 1.29‰\ntheta -0.031/min\nvs −1.8 over theta\n25450 PE\n118.88\n5 min −0.5\n1 min +8.90 FASTER\ndelta -0.49 → -0.49\ngamma 1.30‰\ntheta -0.031/min\nvs −0.3 over theta\n\nDecaying as a straddle should: −0.47/min over 10 min vs theta −0.06; 5-min change −2.4 (−2.1 over theta, spike at +14.9).\n\nSPIKE\tLEG\tOVER THETA\tLEG MOVE\tFUTURES\tENDED"
+ }
+}

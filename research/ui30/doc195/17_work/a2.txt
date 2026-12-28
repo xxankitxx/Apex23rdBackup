@@ -1,0 +1,39 @@
+with the 11 seen touches put back: benchmark 0.172403, all 17 0.168494
+fit cases 5930 | different purchase seconds 3630 | different contracts-moments 3694 | windows of 90 s that do not overlap 2116
+December cases 5718 | different purchase seconds 3571 | different contracts-moments 3622 | windows of 90 s that do not overlap 2025
+one case a window, 40 draws: cases 2025, benchmark 0.1786, all 17 0.1740, gain 0.00456 (lowest draw 0.00286), days better: middle 15, lowest 12
+range of the gain on one such draw [0.00288 0.00618]
+fitted on 2116 separate windows: benchmark 0.172488, all 17 0.168596, days better 17
+placebo, added readings of another case of the same day: gain -0.00047 (highest -0.00017), days better 6
+fit December, judge Oct-Nov | benchmark 0.169943 all 17 0.167209 gain 0.00276 [0.00159 0.00385] days better 18 of 22
+fit first 11 days, judge the other 29 | benchmark 0.171253 all 17 0.168193 gain 0.00307 [0.0022  0.00399] days better 26 of 29
+fit last 11 fitting days | benchmark 0.173220 all 17 0.169393 gain 0.00376 [0.0027 0.0048] days better 17 of 18
+odd days fit, even days judge | benchmark 0.169446 all 17 0.165712 gain 0.00358 [0.00224 0.00494] days better 19 of 20
+penalty 1.0 0.172457 0.168495
+penalty 100.0 0.172529 0.168930
+distance 1.5 to 2.5 widths: cases 975 reached 0.794 | thirds promised/observed 0.76/0.75  0.84/0.77  0.89/0.86 | benchmark 0.16388 all 17 0.16311
+distance 2.5 to 4 widths: cases 1142 reached 0.705 | thirds promised/observed 0.58/0.62  0.68/0.70  0.78/0.79 | benchmark 0.20557 all 17 0.20225
+distance 4 to 6 widths: cases 1047 reached 0.501 | thirds promised/observed 0.37/0.40  0.49/0.51  0.60/0.59 | benchmark 0.24971 all 17 0.24320
+distance 6 to 10 widths: cases 1155 reached 0.293 | thirds promised/observed 0.17/0.18  0.26/0.29  0.38/0.40 | benchmark 0.20568 all 17 0.19838
+distance 10 to 1e+09 widths: cases 1399 reached 0.076 | thirds promised/observed 0.03/0.00  0.09/0.06  0.16/0.16 | benchmark 0.06598 all 17 0.06417
+support     cases  2811 days 18 promised 0.448 observed 0.444 benchmark 0.17029 all 17 0.16739
+resistance  cases  2907 days 18 promised 0.442 observed 0.447 benchmark 0.17447 all 17 0.16959
+expiry day  cases  1317 days  4 promised 0.421 observed 0.453 benchmark 0.17548 all 17 0.17142
+other days  cases  4401 days 14 promised 0.452 observed 0.444 benchmark 0.17150 all 17 0.16764
+put         cases  2808 days 18 promised 0.433 observed 0.436 benchmark 0.16561 all 17 0.16140
+call        cases  2910 days 18 promised 0.456 observed 0.455 benchmark 0.17898 all 17 0.17536
+ten bins with ranges (observed less promised)
+0.039 -> 0.007 gap -0.032 [-0.038 -0.026]
+0.103 -> 0.084 gap -0.019 [-0.039 -0.   ]
+0.174 -> 0.173 gap -0.001 [-0.041  0.041]
+0.269 -> 0.329 gap +0.060 [0.026 0.1  ]
+0.381 -> 0.386 gap +0.005 [-0.023  0.034]
+0.500 -> 0.524 gap +0.025 [-0.008  0.058]
+0.609 -> 0.628 gap +0.018 [-0.029  0.062]
+0.705 -> 0.722 gap +0.017 [-0.025  0.056]
+0.794 -> 0.771 gap -0.023 [-0.065  0.019]
+0.874 -> 0.834 gap -0.041 [-0.066 -0.017]
+
+real	0m24.821s
+user	0m0.031s
+sys	0m0.188s

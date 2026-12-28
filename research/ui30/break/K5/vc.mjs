@@ -1,0 +1,5 @@
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import {patch} from '../../rig/patch.mjs';
+const ist = t => new Date((t + 19800) * 1000).toISOString().slice(11, 19); let last = '';
+const n = process.argv[2], d = '../../rig/tape/' + n, h = JSON.parse(fs.readFileSync(path.join(d, 'head.json'), 'utf8')); let made = null, k = 0, held = 0; const L = {}; let prev = 0;
+for (const m of h.minutes) for (const l of zlib.gunzipSync(fs.readFileSync(path.join(d, m[1] + '.gz'))).toString('utf8').split('\n').filter(Boolean)) { const r = JSON.parse(l); made = r.s ? patch(made, r.s) : made; const v = made.voice || {}, c = v.commentary; if (!made.pos) { prev = r.t; continue; } held++; const s = typeof c === 'string' ? c : JSON.stringify(c); if (s !== last) { k++; last = s; if (k <= 14) console.log(ist(r.t), (s || '').length, 'letters', s?.slice(0, 700), '| headline', v.headline, '| lines', JSON.stringify(v.lines)?.slice(0, 700)); } }
+console.log('publications held', held, 'different commentaries', k);

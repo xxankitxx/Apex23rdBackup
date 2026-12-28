@@ -1,0 +1,11 @@
+days 40 | days with a restart inside the session 6 | restarts 12 | no events file []
+2026-10-29 4 ['11:40:20', '11:42:39', '12:22:55', '12:27:33'] restart: regime and price histories restored (27 s old)
+2026-11-23 3 ['10:10:28', '10:50:16', '13:14:52'] restart: regime and price histories restored (19 s old)
+2026-12-03 1 ['11:33:40'] restart: regime and price histories restored (1135 s old)
+2026-12-09 1 ['11:22:08'] restart: regime and price histories restored (435 s old)
+2026-12-16 2 ['12:18:26', '13:40:53'] restart: regime and price histories restored (44 s old)
+2026-12-24 1 ['12:50:33'] restart: regime and price histories restored (1026 s old)
+
+real	0m2.859s
+user	0m0.156s
+sys	0m0.156s

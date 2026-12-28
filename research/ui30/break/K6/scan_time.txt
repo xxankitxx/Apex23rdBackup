@@ -1,0 +1,27 @@
+18:55:18 713 files, 68 MB
+18:56:30 880 files, 144 MB
+18:57:42 910 files, 227 MB
+18:58:42 1945 files, 289 MB
+18:59:42 4276 files, 355 MB
+19:00:42 4995 files, 427 MB
+19:01:42 5434 files, 500 MB
+19:02:43 6239 files, 571 MB
+19:03:43 7011 files, 643 MB
+19:04:43 7845 files, 701 MB
+19:05:43 9257 files, 750 MB
+19:06:43 10384 files, 800 MB
+all: 12114 files, 867 MB, processor 649 s, clock 801 s, files with a key-shaped string: 0
+  research/ui30: 3730 files, 157 MB, processor 122.3 s, clock 157 s
+  docs: 210 files, 97 MB, processor 72.4 s, clock 89 s
+  graphify-out/cache: 3167 files, 88 MB, processor 69.4 s, clock 84 s
+  research/books25dec: 377 files, 66 MB, processor 47.1 s, clock 54 s
+  research/live24dec: 259 files, 57 MB, processor 38.5 s, clock 45 s
+  research/audits: 308 files, 45 MB, processor 33.6 s, clock 39 s
+  research/loss30: 582 files, 37 MB, processor 26.9 s, clock 32 s
+  research/rule3_15dec: 236 files, 31 MB, processor 25.3 s, clock 31 s
+  research/best15dec: 492 files, 32 MB, processor 23.5 s, clock 25 s
+  graphify-out: 9 files, 32 MB, processor 22.5 s, clock 27 s
+  graphify-out/2026-12-24: 5 files, 29 MB, processor 21.0 s, clock 26 s
+  research/choose15dec: 165 files, 26 MB, processor 18.6 s, clock 22 s
+  graphify-out/2026-12-23: 5 files, 25 MB, processor 18.3 s, clock 22 s
+  research/shadow30: 483 files, 21 MB, processor 17.0 s, clock 26 s

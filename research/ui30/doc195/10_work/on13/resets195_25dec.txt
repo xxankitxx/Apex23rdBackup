@@ -1,0 +1,20 @@
+PASS a late print that erases the futures chart: reason, both sets of clocks, watched time, tested levels lost
+PASS the same late print with the repair switch on: nothing erased, nothing written but the count, the level stays
+PASS no trade for some seconds: started again, tested levels kept, the open visit left undecided
+PASS the silence names itself: no trade, exchange stamp ahead of the laptop clock, quote silent
+PASS a quote that landed while the engine was reading its table is never called silence, switch off or on
+PASS a futures price without any trade time says just that, with no invented number of seconds
+PASS a break of the whole feed carries its cause in words: reconnect, no publication, paused
+PASS another expiry inherits nothing, and the record says what it lost
+PASS a level found clearly through after a break counts as broken unseen, and the record says so
+PASS many in one minute: the list is short, the sum is complete
+PASS seconds without a usable futures price are counted by cause, once per publication
+PASS nothing happened in a minute: nothing is written
+PASS premium charts: the held contract is listed as the futures are, the others are mostly summed, the wider market only summed
+PASS a failed append keeps the entries for the next row; each is written once
+PASS a disk that refuses for half an hour cannot make the waiting list grow; the counts stay right
+PASS listening changes no reading: the same publications with and without it give the same rows and snapshot
+PASS the page has no listener, and nothing is collected there
+PASS a listener that fails cannot stop a reading, a row or the snapshot; nothing of it is in the snapshot
+PASS a new observer process says that it began again
+{ passed: 19, failed: 0 }

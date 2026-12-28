@@ -1,0 +1,10 @@
+08:46:39 http://127.0.0.1:8863/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\break\K3\snap\static
+08:46:40 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+08:47:00 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:40 at 1x · 120 s of history first, 20 s to wait
+08:49:02 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · 205 s of history first, 34 s to wait
+08:56:17 scenario full_apex: whole Pullback trade, signal to sale (+) · apex from 09:28:25 at 1x · 205 s of history first, 34 s to wait
+09:16:33 scenario full_orb: whole Opening range trade, signal to sale (+) · orb from 09:59:40 at 2x · 360 s of history first, 60 s to wait
+09:32:35 scenario held_lose: Pullback call held, losing · ce from 11:54:00 at 2x · 120 s of history first, 20 s to wait
+10:12:21 scenario held_lose: Pullback call held, losing · ce from 12:11:00 at 1x · 180 s of history first, 30 s to wait
+10:43:39 scenario held_lose: Pullback call held, losing · ce from 12:11:00 at 1x · 180 s of history first, 30 s to wait
+11:04:08 scenario held_lose: Pullback call held, losing · ce from 12:11:00 at 1x · 180 s of history first, 30 s to wait

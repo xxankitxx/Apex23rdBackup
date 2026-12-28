@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Level picture</title><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../../../../apex/static/style.css"><link rel="stylesheet" href="../../../../apex/static/live-card.css"><link rel="stylesheet" href="level-scene.css">
+<style>body{padding:0} .d{margin:14px 18px;padding:16px 20px;border:1px solid var(--hair-2);border-radius:12px;background:var(--panel-bg)} .cap{margin:14px 18px 0;color:#86a1b0;font:500 13px/18px var(--txt)} #full .ls{max-width:860px;margin:0 auto}</style></head><body>
+<div class="cap" id="c1"></div><div class="d" id="full"></div>
+<div class="cap">the same second in the second small card of the first screen (62 px high, as today)</div>
+<div style="margin:0 18px"><section id="liveSmall"><div class="lc-small"><div><small>TODAY</small><b class="up">+₹20,810</b><span>1 won · 0 lost</span></div><div id="small"></div><div><small>MARKET</small><b>Waiting for the stocks</b><span>No clear buyer or seller</span></div></div></section></div>
+<div class="cap">as it is today</div>
+<div style="margin:0 18px"><section id="liveSmall"><div class="lc-small"><div><small>TODAY</small><b class="up">+₹20,810</b><span>1 won · 0 lost</span></div><div><small>FUTURES LEVELS · NOW 25,395</small><b>▲ 5 to 25,400 · ▼ 2 to 25,393</b></div><div><small>MARKET</small><b>Waiting for the stocks</b><span>No clear buyer or seller</span></div></div></section></div>
+<script src="level-scene.js"></script><script src="frames.js"></script><script>
+const q=new URLSearchParams(location.search),k=q.get('state')||'held_put',f=FRAMES[k];
+document.getElementById('c1').textContent=`${k.replace('_',' ')} · 24 December ${f.at} · ${f.made?'made up for this test: '+f.made:'recorded'}`+(f.trade?` · ${f.trade.strike} ${f.trade.side==='PE'?'PUT':'CALL'}, ${f.trade.units} units`:'');
+LevelScene.paint(document.getElementById('full'),f.data);LevelScene.paint(document.getElementById('small'),f.data,{small:true});window.__rig={ready:true};</script></body></html>

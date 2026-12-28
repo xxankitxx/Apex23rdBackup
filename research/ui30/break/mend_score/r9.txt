@@ -1,0 +1,7 @@
+mend_score_25dec.cjs rc=0 3s | PASS 16 cases of the group score, 25 December
+live_view_25dec.cjs rc=0 2s | 21 of 21 passed
+mend_25dec.cjs rc=0 3s | PASS 29 cases of the evening of 25 December
+live187_panel.cjs rc=0 4s | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, accounts
+live_card_25dec.cjs rc=0 7s | PASS 50 live-card cases
+thin_call_25dec.cjs rc=0 0s | ok   an opponent leaving lifts the total: the lift is named; a market move with the same readings is not
+DONE

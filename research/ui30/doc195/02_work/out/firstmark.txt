@@ -1,0 +1,64 @@
+B. FIRST MARK. mark0 = the bid the engine wrote at the purchase; marki = last bid of that second; first = the document
+
+all 334: document first mark comes 1.72 s after the purchase (median), 90 % within 1.98 s, latest 2.9 s
+  mark0  red: winners 109/128 = 85.2 %, losers 185/206 = 89.8 %; median -0.47 / -0.41; mean -0.39 / -0.39
+  marki  red: winners 108/128 = 84.4 %, losers 182/206 = 88.3 %; median -0.45 / -0.42; mean -0.41 / -0.28
+  first  red: winners 99/128 = 77.3 %, losers 161/206 = 78.2 %; median -0.44 / -0.39; mean -0.33 / -0.22
+
+without the frozen 19 Oct price: document first mark comes 1.73 s after the purchase (median), 90 % within 1.98 s, latest 2.9 s
+  mark0  red: winners 109/128 = 85.2 %, losers 184/205 = 89.8 %; median -0.47 / -0.41; mean -0.39 / -0.39
+  marki  red: winners 108/128 = 84.4 %, losers 182/205 = 88.8 %; median -0.45 / -0.42; mean -0.41 / -0.37
+  first  red: winners 99/128 = 77.3 %, losers 161/205 = 78.5 %; median -0.44 / -0.39; mean -0.33 / -0.31
+
+document 282: document first mark comes 1.67 s after the purchase (median), 90 % within 1.97 s, latest 2.9 s
+  mark0  red: winners 95/108 = 88.0 %, losers 156/174 = 89.7 %; median -0.46 / -0.41; mean -0.44 / -0.37
+  marki  red: winners 95/108 = 88.0 %, losers 159/174 = 91.4 %; median -0.44 / -0.43; mean -0.42 / -0.38
+  first  red: winners 88/108 = 81.5 %, losers 143/174 = 82.2 %; median -0.44 / -0.40; mean -0.38 / -0.39
+
+first minus mark0, % of paid: mean 0.07 median 0.0 95 % by days [-0.078  0.206]  better 151 worse 130 same 52
+   winners mean 0.057 95 % [-0.113  0.186]
+   losers mean 0.079 95 % [-0.135  0.291]
+   last-price basis (326) 325 mark0 mean -0.38 first mean -0.32 mean diff 0.058
+   true fills (8) 8 mark0 mean -0.52 first mean 0.06 mean diff 0.577
+              day   time_in                            key    paid  mark0  marki  first  first_t       out
+49692  2026-12-23  09:24:01  NIFTY|OPT|2026-12-29|25450|CE  174.01  -0.53  -0.53  -0.35     1.91 -10586.62
+49693  2026-12-23  09:33:48  NIFTY|OPT|2026-12-29|25400|CE  171.55  -0.49   0.61   0.70     1.99  18860.02
+49694  2026-12-23  10:22:22  NIFTY|OPT|2026-12-29|25450|PE  182.55  -0.50   0.51   0.51     1.68 -10193.85
+49695  2026-12-23  14:16:55  NIFTY|OPT|2026-12-29|25500|CE  147.93  -0.47   0.54   0.54     1.74   7003.83
+50854  2026-12-24  09:28:57  NIFTY|OPT|2026-12-29|25500|PE  135.70  -0.54  -0.14  -0.14     1.38  20810.44
+50855  2026-12-24  10:00:13  NIFTY|OPT|2026-12-29|25450|PE  149.90  -0.54  -0.54  -0.01     1.42  13338.30
+50856  2026-12-24  11:06:54  NIFTY|OPT|2026-12-29|25400|PE  154.06  -0.54  -0.54  -0.54     1.17 -13463.87
+50857  2026-12-24  11:45:59  NIFTY|OPT|2026-12-29|25350|CE  138.60  -0.53  -0.53  -0.24     1.49  -2053.79
+
+D. WHO IS REMOVED. winners removed 20 of 128 losers removed 32 of 206
+ removed winners sum 373343 removed losers sum -383769 net -10426
+ winner share removed minus kept 0.2 points, 95 % [-11.5  11.3] ; mean result % removed minus kept -0.74 95 % [-5.37  3.13]
+  price rose over 1 % inside the second 23 won 10 sum -5045 first mark red 2
+  price fell over 1 % inside the second 13 won 3 sum 3781 first mark red 12
+
+removed by month:
+bad  False  True 
+day              
+10     100     16
+11     105     17
+12      77     19
+
+biggest removed results:
+              day   time_in                            key       out     s60           flags  repaired_out
+33309  2026-12-08  11:52:55  NIFTY|OPT|2026-12-08|26150|PE  126843.0     NaN         f_price         False
+40318  2026-12-15  09:25:12  NIFTY|OPT|2026-12-15|26050|PE   60641.0     NaN         f_price         False
+33310  2026-12-08  12:04:22  NIFTY|OPT|2026-12-08|26100|PE  -53058.0     NaN         f_price         False
+33306  2026-12-08  10:39:43  NIFTY|OPT|2026-12-08|26200|PE   38891.0     NaN         f_price         False
+17262  2026-11-23  11:33:04  NIFTY|OPT|2026-11-23|25650|PE   35931.0 -4678.0           f_gap          True
+33313  2026-12-08  13:37:36  NIFTY|OPT|2026-12-08|26050|PE  -29741.0     NaN         f_price         False
+1716   2026-10-26  09:29:08  NIFTY|OPT|2026-10-27|22600|PE  -26642.0     NaN        f_ledger          True
+40325  2026-12-15  10:52:18  NIFTY|OPT|2026-12-15|25850|CE  -19458.0     NaN         f_price         False
+49693  2026-12-23  09:33:48  NIFTY|OPT|2026-12-29|25400|CE   18860.0     NaN         f_price         False
+31172  2026-12-07  09:25:05  NIFTY|OPT|2026-12-08|25650|CE   18385.0  -377.0  f_price, f_gap          True
+1059   2026-10-22  12:27:52  NIFTY|OPT|2026-10-27|22700|PE  -16854.0     NaN        f_ledger          True
+4299   2026-11-03  14:18:35  NIFTY|OPT|2026-11-03|23700|PE  -16686.0 -9349.0         f_price         False
+
+POINT 2 by days:
+  all 334: 92 red, exits minus marks Rs 116,691, 95 % by whole days -115,408 to 385,786; three biggest [92561.0, 57152.0, 40609.0]; median -2,180
+  document 282: 80 red, exits minus marks Rs 47,456, 95 % by whole days -167,663 to 322,994; three biggest [92561.0, 57152.0, 25155.0]; median -2,785
+  repaired 314: 85 red, exits minus marks Rs 35,850, 95 % by whole days -196,898 to 311,507; three biggest [92561.0, 57152.0, 25155.0]; median -2,867

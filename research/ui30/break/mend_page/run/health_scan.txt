@@ -1,0 +1,48 @@
+apex 2026-12-24 09:25:00 to 2026-12-24 09:47:59 {
+  n: 2760,
+  fz: 0,
+  ceUnderHalf: 0,
+  peUnderHalf: 0,
+  ceMin: 0.96,
+  peMin: 0.88,
+  lagMin: 0.8,
+  lagMax: 1.2,
+  slow: 0,
+  under1: 0
+}
+ce 2026-12-24 11:52:00 to 2026-12-24 12:17:59 {
+  n: 3120,
+  fz: 0,
+  ceUnderHalf: 0,
+  peUnderHalf: 0,
+  ceMin: 0.86,
+  peMin: 0.86,
+  lagMin: 0.9,
+  lagMax: 1,
+  slow: 0,
+  under1: 0
+}
+loss 2026-12-24 11:03:00 to 2026-12-24 11:12:59 {
+  n: 1200,
+  fz: 0,
+  ceUnderHalf: 0,
+  peUnderHalf: 0,
+  ceMin: 0.93,
+  peMin: 0.86,
+  lagMin: 0.8,
+  lagMax: 1,
+  slow: 0,
+  under1: 0
+}
+orb 2026-12-24 09:47:00 to 2026-12-24 10:28:59 {
+  n: 5040,
+  fz: 0,
+  ceUnderHalf: 0,
+  peUnderHalf: 0,
+  ceMin: 0.86,
+  peMin: 0.79,
+  lagMin: 0.8,
+  lagMax: 1,
+  slow: 0,
+  under1: 0
+}

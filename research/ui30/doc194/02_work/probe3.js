@@ -1,0 +1,1 @@
+(async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<700&&!(S?.pos&&/paused/i.test(insHeadline.textContent));i++)await z(100);await z(1500);return [insCall.innerText.slice(0,40),insCall.offsetHeight,posCall.offsetHeight,getComputedStyle(insCall.querySelector('.ins-call-total b')).color,proofStatus.textContent]})()

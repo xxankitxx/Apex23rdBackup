@@ -1,0 +1,64 @@
+===== Pullback 99 trades, won 52 lost 47 average 2.94 | rank correlations [-0.068, 0.504] [-0.012, 0.906]
+1 YES {'trades': 51, 'days': 27, 'won': 27, 'lost': 24, 'avg': 3.63} NO {'trades': 48, 'days': 28, 'won': 25, 'lost': 23, 'avg': 2.21} 
+    yes minus no 1.42 95 % [-3.28, 5.85] for six [-5.26, 7.4] halves [1.29, 1.52] per book {'apex_edge': 1.42} could see 8.2
+2 YES {'trades': 21, 'days': 16, 'won': 13, 'lost': 8, 'avg': 6.08} NO {'trades': 78, 'days': 31, 'won': 39, 'lost': 39, 'avg': 2.1} 
+    yes minus no 3.98 95 % [-2.05, 9.81] for six [-4.26, 11.83] halves [3.01, 4.63] per book {'apex_edge': 3.98} could see 10.5
+3 YES {'trades': 16, 'days': 12, 'won': 9, 'lost': 7, 'avg': 2.92} NO {'trades': 83, 'days': 33, 'won': 43, 'lost': 40, 'avg': 2.95} 
+    yes minus no -0.02 95 % [-7.81, 8.44] for six [-10.29, 11.82] halves [-1.57, 1.52] per book {'apex_edge': -0.02} could see 14.2
+4 YES {'trades': 33, 'days': 20, 'won': 7, 'lost': 26, 'avg': -4.53} NO {'trades': 66, 'days': 30, 'won': 45, 'lost': 21, 'avg': 6.68} 
+    holding after it {'n': 33, 'mean': 0.66, 'r95': [-2.0, 3.86], 'r6': [-2.8, 5.21], 'se': 1.51, 'halves': [0.93, 0.4], 'could_see': 5.3, 'better': 14} 
+    against equal trades {'n': 23, 'mean': -4.89, 'r95': [-8.74, 0.01], 'r6': [-9.9, 2.06], 'se': 2.24, 'halves': [-4.53, -5.21], 'could_see': 7.8, 'better': 5} | gain when known -5.0 second 257
+5 YES {'trades': 51, 'days': 28, 'won': 23, 'lost': 28, 'avg': 0.99} NO {'trades': 48, 'days': 28, 'won': 29, 'lost': 19, 'avg': 5.02} 
+    holding after it {'n': 51, 'mean': 3.2, 'r95': [-0.17, 6.95], 'r6': [-1.39, 8.35], 'se': 1.83, 'halves': [3.27, 3.14], 'could_see': 6.4, 'better': 26} 
+    against equal trades {'n': 48, 'mean': 0.9, 'r95': [-2.88, 5.24], 'r6': [-4.3, 6.77], 'se': 2.09, 'halves': [0.14, 1.53], 'could_see': 7.3, 'better': 20} | gain when known -1.4 second 74
+6 YES {'trades': 82, 'days': 33, 'won': 51, 'lost': 31, 'avg': 5.34} NO {'trades': 17, 'days': 14, 'won': 1, 'lost': 16, 'avg': -8.64} 
+    holding after it {'n': 82, 'mean': 2.53, 'r95': [0.47, 4.94], 'r6': [-0.22, 5.85], 'se': 1.14, 'halves': [2.62, 2.47], 'could_see': 4.0, 'better': 43} 
+    against equal trades {'n': 61, 'mean': -0.22, 'r95': [-2.88, 2.97], 'r6': [-3.8, 4.2], 'se': 1.49, 'halves': [-0.26, -0.19], 'could_see': 5.2, 'better': 27} | gain when known 2.1 second 41
+===== Opening range 47 trades, won 31 lost 16 average 3.67 | rank correlations [-0.242, 0.118] [0.099, 0.507]
+1 YES {'trades': 23, 'days': 21, 'won': 16, 'lost': 7, 'avg': 7.89} NO {'trades': 20, 'days': 20, 'won': 11, 'lost': 9, 'avg': -3.52} 
+    yes minus no 11.41 95 % [-1.12, 24.84] for six [-5.43, 29.17] halves [12.23, 12.55] per book {'spot_orb45': 11.41} could see 23.0
+2 YES {'trades': 3, 'days': 3, 'won': 2, 'lost': 1, 'avg': 4.45} NO {'trades': 44, 'days': 36, 'won': 29, 'lost': 15, 'avg': 3.62} 
+    yes minus no 0.83 95 % [-16.4, 13.42] for six [-19.81, 15.73] halves [10.14, -4.73] per book {'spot_orb45': 0.83} could see 27.0
+3 YES {'trades': 4, 'days': 4, 'won': 2, 'lost': 2, 'avg': -4.77} NO {'trades': 43, 'days': 36, 'won': 29, 'lost': 14, 'avg': 4.46} 
+    yes minus no -9.23 95 % [-33.99, 10.5] for six [-39.91, 13.81] halves [-6.17, -16.01] per book {'spot_orb45': -9.23} could see 38.8
+4 YES {'trades': 28, 'days': 24, 'won': 16, 'lost': 12, 'avg': 0.14} NO {'trades': 15, 'days': 14, 'won': 11, 'lost': 4, 'avg': 7.13} 
+    holding after it {'n': 28, 'mean': 6.4, 'r95': [-3.96, 18.39], 'r6': [-7.1, 23.57], 'se': 5.66, 'halves': [2.66, 12.16], 'could_see': 19.7, 'better': 16} 
+    against equal trades {'n': 16, 'mean': 5.75, 'r95': [-9.74, 24.69], 'r6': [-14.87, 33.33], 'se': 8.69, 'halves': [-1.54, 13.04], 'could_see': 30.2, 'better': 8} | gain when known -5.0 second 141
+5 YES {'trades': 35, 'days': 29, 'won': 21, 'lost': 14, 'avg': 1.94} NO {'trades': 8, 'days': 8, 'won': 6, 'lost': 2, 'avg': 5.39} 
+    holding after it {'n': 35, 'mean': 3.72, 'r95': [-4.22, 12.53], 'r6': [-6.67, 16.46], 'se': 4.28, 'halves': [0.63, 7.39], 'could_see': 14.9, 'better': 21} 
+    against equal trades {'n': 30, 'mean': 3.25, 'r95': [-4.83, 12.88], 'r6': [-7.51, 17.04], 'se': 4.49, 'halves': [-1.72, 8.92], 'could_see': 15.6, 'better': 19} | gain when known -1.5 second 94
+6 YES {'trades': 30, 'days': 27, 'won': 21, 'lost': 9, 'avg': 6.74} NO {'trades': 11, 'days': 11, 'won': 5, 'lost': 6, 'avg': -7.62} 
+    holding after it {'n': 30, 'mean': 3.76, 'r95': [-4.3, 12.26], 'r6': [-7.25, 15.48], 'se': 4.24, 'halves': [3.06, 4.68], 'could_see': 14.8, 'better': 21} 
+    against equal trades {'n': 17, 'mean': -7.51, 'r95': [-19.11, 3.58], 'r6': [-23.83, 7.13], 'se': 5.77, 'halves': [-4.52, -13.01], 'could_see': 20.1, 'better': 9} | gain when known 2.6 second 37
+===== Both live books 146 trades, won 83 lost 63 average 3.18 | rank correlations [-0.126, 0.135] [0.023, 0.786]
+1 YES {'trades': 74, 'days': 33, 'won': 43, 'lost': 31, 'avg': 4.96} NO {'trades': 68, 'days': 35, 'won': 36, 'lost': 32, 'avg': 0.52} 
+    yes minus no 4.44 95 % [-0.6, 9.49] for six [-2.33, 11.45] halves [5.21, 4.43] per book {'apex_edge': 1.42, 'spot_orb45': 11.41} could see 8.9
+2 YES {'trades': 24, 'days': 18, 'won': 15, 'lost': 9, 'avg': 5.88} NO {'trades': 122, 'days': 42, 'won': 68, 'lost': 54, 'avg': 2.65} 
+    yes minus no 3.52 95 % [-1.61, 8.64] for six [-3.61, 10.43] halves [3.36, 3.53] per book {'apex_edge': 3.98, 'spot_orb45': 0.83} could see 9.1
+3 YES {'trades': 20, 'days': 14, 'won': 11, 'lost': 9, 'avg': 1.38} NO {'trades': 126, 'days': 42, 'won': 72, 'lost': 54, 'avg': 3.46} 
+    yes minus no -2.0 95 % [-9.83, 5.81] for six [-12.63, 8.82] halves [-1.62, -3.83] per book {'apex_edge': -0.02, 'spot_orb45': -9.23} could see 13.8
+4 YES {'trades': 61, 'days': 32, 'won': 23, 'lost': 38, 'avg': -2.39} NO {'trades': 81, 'days': 32, 'won': 56, 'lost': 25, 'avg': 6.76} 
+    holding after it {'n': 61, 'mean': 3.29, 'r95': [-1.77, 8.98], 'r6': [-3.58, 11.49], 'se': 2.72, 'halves': [1.57, 5.19], 'could_see': 9.5, 'better': 30} 
+    against equal trades {'n': 39, 'mean': -0.52, 'r95': [-7.01, 7.93], 'r6': [-9.16, 11.78], 'se': 3.79, 'halves': [-3.4, 1.94], 'could_see': 13.2, 'better': 13} | gain when known -5.0 second 160
+5 YES {'trades': 86, 'days': 36, 'won': 44, 'lost': 42, 'avg': 1.37} NO {'trades': 56, 'days': 28, 'won': 35, 'lost': 21, 'avg': 5.07} 
+    holding after it {'n': 86, 'mean': 3.41, 'r95': [-0.98, 8.01], 'r6': [-2.81, 9.76], 'se': 2.3, 'halves': [1.56, 5.26], 'could_see': 8.0, 'better': 47} 
+    against equal trades {'n': 78, 'mean': 1.8, 'r95': [-2.62, 6.62], 'r6': [-4.17, 8.48], 'se': 2.33, 'halves': [-1.28, 5.05], 'could_see': 8.1, 'better': 39} | gain when known -1.5 second 79
+6 YES {'trades': 112, 'days': 36, 'won': 72, 'lost': 40, 'avg': 5.72} NO {'trades': 28, 'days': 23, 'won': 6, 'lost': 22, 'avg': -8.24} 
+    holding after it {'n': 112, 'mean': 2.86, 'r95': [-0.03, 5.91], 'r6': [-1.05, 7.07], 'se': 1.5, 'halves': [3.38, 2.31], 'could_see': 5.2, 'better': 64} 
+    against equal trades {'n': 78, 'mean': -1.81, 'r95': [-5.56, 1.94], 'r6': [-6.91, 3.47], 'se': 1.92, 'halves': [-0.66, -3.02], 'could_see': 6.7, 'better': 36} | gain when known 2.2 second 41
+===== Account 334 trades, won 125 lost 209 average -0.16 | rank correlations [0.02, 0.764] [-0.126, 0.022]
+1 YES {'trades': 101, 'days': 34, 'won': 32, 'lost': 69, 'avg': -1.5} NO {'trades': 127, 'days': 37, 'won': 58, 'lost': 69, 'avg': 1.56} 
+    yes minus no -3.06 95 % [-7.1, 0.63] for six [-8.7, 2.07] halves [-3.82, -2.18] per book {'all': -3.06} could see 6.9
+2 YES {'trades': 87, 'days': 31, 'won': 40, 'lost': 47, 'avg': 1.0} NO {'trades': 247, 'days': 44, 'won': 85, 'lost': 162, 'avg': -0.56} 
+    yes minus no 1.56 95 % [-1.74, 5.67] for six [-2.96, 7.51] halves [-0.89, 4.65] per book {'all': 1.56} could see 6.5
+3 YES {'trades': 51, 'days': 26, 'won': 11, 'lost': 40, 'avg': -3.64} NO {'trades': 283, 'days': 46, 'won': 114, 'lost': 169, 'avg': 0.47} 
+    yes minus no -4.11 95 % [-8.46, -0.62] for six [-10.11, 0.55] halves [-1.09, -7.25] per book {'all': -4.11} could see 6.9
+4 YES {'trades': 88, 'days': 35, 'won': 18, 'lost': 70, 'avg': -4.78} NO {'trades': 140, 'days': 34, 'won': 72, 'lost': 68, 'avg': 3.33} 
+    holding after it {'n': 88, 'mean': 1.48, 'r95': [-1.55, 5.36], 'r6': [-2.35, 6.63], 'se': 1.74, 'halves': [0.45, 2.84], 'could_see': 6.1, 'better': 33} 
+    against equal trades {'n': 71, 'mean': -1.19, 'r95': [-4.72, 3.56], 'r6': [-5.54, 5.51], 'se': 2.12, 'halves': [-3.24, 1.77], 'could_see': 7.4, 'better': 25} | gain when known -4.8 second 186
+5 YES {'trades': 140, 'days': 39, 'won': 45, 'lost': 95, 'avg': -1.7} NO {'trades': 88, 'days': 30, 'won': 45, 'lost': 43, 'avg': 3.24} 
+    holding after it {'n': 140, 'mean': 0.56, 'r95': [-2.27, 4.04], 'r6': [-3.11, 5.37], 'se': 1.62, 'halves': [0.2, 1.02], 'could_see': 5.6, 'better': 50} 
+    against equal trades {'n': 136, 'mean': -0.39, 'r95': [-3.36, 3.39], 'r6': [-4.16, 4.95], 'se': 1.72, 'halves': [-0.56, -0.17], 'could_see': 6.0, 'better': 47} | gain when known -1.5 second 55
+6 YES {'trades': 155, 'days': 39, 'won': 82, 'lost': 73, 'avg': 3.97} NO {'trades': 69, 'days': 31, 'won': 7, 'lost': 62, 'avg': -7.87} 
+    holding after it {'n': 155, 'mean': -0.06, 'r95': [-2.36, 2.68], 'r6': [-3.07, 3.77], 'se': 1.29, 'halves': [0.53, -0.75], 'could_see': 4.5, 'better': 59} 
+    against equal trades {'n': 121, 'mean': -1.48, 'r95': [-4.49, 2.25], 'r6': [-5.45, 3.9], 'se': 1.72, 'halves': [-0.85, -2.24], 'could_see': 6.0, 'better': 42} | gain when known 2.8 second 56

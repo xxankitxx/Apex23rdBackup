@@ -1,0 +1,978 @@
+.........................F.....FFFFFFFFFFFFFF........................... [ 86%]
+...........                                                              [100%]
+================================== FAILURES ===================================
+____________ test_the_page_shows_the_engines_own_rows_as_one_story ____________
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_the_page_shows_the_engine0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC6F7169E0>
+
+    def test_the_page_shows_the_engines_own_rows_as_one_story(tmp_path, monkeypatch):
+        """The rows the engine code produces, through the publish whitelist and JSON, into the real app.js render
+        functions (tests/ideas184_accounts.cjs --cases). Unit tests on either side alone would not catch a key that is
+        computed but never published, or published under another name."""
+        import os
+        import shutil
+        import subprocess
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts published
+        cases = [
+            _engine_case("worked example, both legs through the order book", expect={
+                "receipt": ['<b class="rs down">\u2212\u20b91,576.25</b>', "rule price +\u20b95,850 \u00b7 +6.00 pts",
+                            "\u20b997,663 paid for premium", "\u20b967.59 buy charge", "\u20b997,730.09 debited"],
+                "flat": ["\u20b998,424 ready", "1 trade today, 0 won \u00b7 1 lost after charges"],
+                "headline": ['>\u2212\u20b91,576 today</span>', 'title="After charges'],
+                "summary": ["1 trade \u00b7 0 won \u00b7 1 lost", "Cash checked"],
+                "card": ["1 closed \\u00b7 1 lost \\u00b7 0 won", "-\\u20b91,576.25", "cash reconciles", "1 rule gain \u2192 cash loss"],
+                "cards": ["P&amp;L after charges at order-book prices, closed trades"]}),
+            _engine_case("buy at the top quote", asks=((100., 130),), expect={
+                "receipt": ["buy top quote \u00b7 sell order book", "buy packet age 0.1 s, quote age unverified"],
+                "cards": ["1 leg not through the order book"]}),
+            _engine_case("sale at the top quote", bids=((99., 130),), expect={
+                "receipt": ["buy order book \u00b7 sell top quote"]}),
+            _engine_case("sale with no quote", exit_px=90., quote=False, expect={
+                "receipt": ["buy order book \u00b7 sell no quote (rule price)", "no quote for the contract"],
+                "card": ["1 unpriced"]}),
+            _engine_case("purchase with no quote", spoil_buy="no quote", expect={
+                "receipt": ["buy no quote (rule price) \u00b7 sell order book"]}),
+            _engine_case("recovery adjustment after a normal loss", second=dict(exit_px=110.), expect={
+                "summary": ["2 trades \u00b7 0 won \u00b7 1 lost", "1 adjustment", "Cash checked"],
+                "card": ["cash reconciles \u00b7 1 adjustment"]}),
+            _engine_case("older session (22 Dec): rule prices, as before", day=BEFORE),
+        ]
+        worked = cases[0]
+        assert worked["row"]["basis"] == "net_order_book" and worked["row"]["estimated"] is False
+        assert worked["row"]["gross"] == worked["row"]["capital_change"] == -1576.25
+        assert worked["row"]["acct"] == worked["book"]["acct"] == worked["variants"][0]["acct"]
+        assert worked["trades"][0]["fill_in_age"] is None and cases[1]["trades"][0]["fill_in_age"] == 0.1
+        assert cases[1]["row"]["basis"] == "net_estimated" and cases[1]["row"]["estimated"] is True
+        assert cases[-1]["row"]["basis"] == "gross_source_prices" and cases[-1]["row"]["acct"] is None
+        assert "acct" not in cases[-1]["book"] and cases[-1]["trades"][0]["true_fill"] is None
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps(cases), encoding="utf-8")
+        here = os.path.dirname(os.path.abspath(__file__))
+        run = subprocess.run([node, os.path.join(here, "ideas184_accounts.cjs"), "--cases", str(path)],
+                             capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-6000:]
+E       AssertionError: FAIL engine row: worked example, both legs through the order book
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">\u2212\u20b91,576.25</b>": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TEST</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="TEST exit">TEST exit</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_accounts.py:400: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-the source book's own exit, copied] _
+
+name = "the source book's own exit, copied"
+reason = 'FWD_TRAIL � copied from spot_pb45', prep = None, after = None
+px = 103.0, reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC6F7176F0>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: the source book's own exit, copied
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 trailing stop \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">FWD_TRAIL</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="FWD_TRAIL � copied from spot_pb45">FWD_TRAIL � copied from spot_pb45</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-premium plan exit] _
+
+name = 'premium plan exit', reason = 'PLAN take-profit'
+prep = <function <lambda> at 0x000001DC6F697D80>, after = None, px = 103.0
+reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC2EFE97F0>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: premium plan exit
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">PLAN</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="PLAN take-profit">PLAN take-profit</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-structure plan exit] _
+
+name = 'structure plan exit', reason = 'PLAN structure stop'
+prep = <function <lambda> at 0x000001DC6F697E20>, after = None, px = 96.0
+reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC70E15AE0>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: structure plan exit
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">PLAN</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price \u2212\u20b9975 \xb7 \u22121.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="PLAN structure stop">PLAN structure stop</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-Pressure exit, already priced through the bids] _
+
+name = 'Pressure exit, already priced through the bids', reason = 'PRESSURE'
+prep = <function <lambda> at 0x000001DC6F697EC0>, after = None, px = 98.83
+reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC70E16030>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: Pressure exit, already priced through the bids
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,579</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">PRESSURE</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,579.49">\u2212\u20b91,579</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b91,784 \xb7 +1.83 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 </div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-late take, already priced through the bids] _
+
+name = 'late take, already priced through the bids', reason = 'LATE TAKE'
+prep = <function <lambda> at 0x000001DC6F697F60>, after = None, px = 98.83
+reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC70A79D50>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: late take, already priced through the bids
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,579</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">LATE</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,579.49">\u2212\u20b91,579</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b91,784 \xb7 +1.83 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="LATE TAKE">LATE TAKE</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-take-over by another book] _
+
+name = 'take-over by another book', reason = 'TAKEOVER by spot_orb45'
+prep = None, after = <function <lambda> at 0x000001DC6F6D4040>, px = 103.0
+reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC70A7A150>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: take-over by another book
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TAKEOVER</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="TAKEOVER by spot_orb45">TAKEOVER by spot_orb45</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[running-end-of-day flatten] _
+
+name = 'end-of-day flatten', reason = 'EOD flatten', prep = None, after = None
+px = 101.0, reload = False
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC71002120>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: end-of-day flatten
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">EOD</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b93,900 \xb7 +4.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="EOD flatten">EOD flatten</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-the source book's own exit, copied] _
+
+name = "the source book's own exit, copied"
+reason = 'FWD_TRAIL � copied from spot_pb45', prep = None, after = None
+px = 103.0, reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC710025D0>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: the source book's own exit, copied
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 trailing stop \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">FWD_TRAIL</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="FWD_TRAIL � copied from spot_pb45">FWD_TRAIL � copied from spot_pb45</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-premium plan exit] _
+
+name = 'premium plan exit', reason = 'PLAN take-profit'
+prep = <function <lambda> at 0x000001DC6F697D80>, after = None, px = 103.0
+reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC71127070>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: premium plan exit
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">PLAN</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="PLAN take-profit">PLAN take-profit</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-structure plan exit] _
+
+name = 'structure plan exit', reason = 'PLAN structure stop'
+prep = <function <lambda> at 0x000001DC6F697E20>, after = None, px = 96.0
+reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC71127CB0>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: structure plan exit
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">PLAN</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price \u2212\u20b9975 \xb7 \u22121.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="PLAN structure stop">PLAN structure stop</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-Pressure exit, already priced through the bids] _
+
+name = 'Pressure exit, already priced through the bids', reason = 'PRESSURE'
+prep = <function <lambda> at 0x000001DC6F697EC0>, after = None, px = 98.83
+reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC6F69D230>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: Pressure exit, already priced through the bids
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,579</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">PRESSURE</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,579.49">\u2212\u20b91,579</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b91,784 \xb7 +1.83 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 </div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-late take, already priced through the bids] _
+
+name = 'late take, already priced through the bids', reason = 'LATE TAKE'
+prep = <function <lambda> at 0x000001DC6F697F60>, after = None, px = 98.83
+reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res11')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC710FDA90>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: late take, already priced through the bids
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,579</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">LATE</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,579.49">\u2212\u20b91,579</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b91,784 \xb7 +1.83 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="LATE TAKE">LATE TAKE</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-take-over by another book] _
+
+name = 'take-over by another book', reason = 'TAKEOVER by spot_orb45'
+prep = None, after = <function <lambda> at 0x000001DC6F6D4040>, px = 103.0
+reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res12')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC710FD250>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: take-over by another book
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">TAKEOVER</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b95,850 \xb7 +6.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="TAKEOVER by spot_orb45">TAKEOVER by spot_orb45</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+_ test_every_exit_path_and_a_restart_tell_one_story[after a restart-end-of-day flatten] _
+
+name = 'end-of-day flatten', reason = 'EOD flatten', prep = None, after = None
+px = 101.0, reload = True
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-482/test_every_exit_path_and_a_res13')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001DC71142D00>
+
+    @pytest.mark.parametrize("name,reason,prep,after,px", PATHS, ids=[p[0] for p in PATHS])
+    @pytest.mark.parametrize("reload", [False, True], ids=["running", "after a restart"])
+    def test_every_exit_path_and_a_restart_tell_one_story(name, reason, prep, after, px, reload, tmp_path, monkeypatch):
+        import os
+        from apex import config
+        monkeypatch.setattr(config, "SUMMIT_LIVE_PARALLEL", True)          # as the live launcher runs: four accounts
+        import shutil
+        import subprocess
+        cb, t, out = _ended(reason, prep, px, after, reload)
+        a = out["book"]["acct"]
+        assert t["true_fill"] is True and t["net_rs"] is not None
+        # the cash: one true-fill close, counted by the sign of what moved the capital, and it reconciles
+        assert (a["trades"], a["wins"], a["losses"]) == (1, int(t["net_rs"] > 0), int(t["net_rs"] < 0))
+        assert a["net_rs"] == pytest.approx(t["net_rs"], abs=.005) and a["reconciled"] is True
+        assert cb.capital == pytest.approx(100000. + t["net_rs"], abs=.005)
+        assert out["row"]["acct"] == a and out["trades"][0]["net_rs"] == t["net_rs"]
+        assert out["trades"][0]["reason"] == reason
+        # the page: colour and count follow the account, whatever the rule points say
+        lost = t["net_rs"] < 0
+        won = "1 won" if not lost else "0 won \u00b7 1 lost"
+        out.update(name=name, expect={"receipt": ['<b class="rs %s">' % ("down" if lost else "up")],
+                                      "summary": ["1 trade \u00b7 " + won],
+                                      # 23 Dec: the account card puts the losing count first (owner's rule for every count)
+                                      "card": ["1 closed \u00b7 " + ("1 lost \u00b7 0 won" if lost else "0 lost \u00b7 1 won")]})
+        node = shutil.which("node")
+        if node is None:
+            pytest.skip("node is not installed")
+        path = tmp_path / "cases.json"
+        path.write_text(json.dumps([out]), encoding="utf-8")
+        run = subprocess.run([node, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas184_accounts.cjs"),
+                              "--cases", str(path)], capture_output=True, text=True, encoding="utf-8", timeout=120)
+>       assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-4000:]
+E       AssertionError: FAIL engine row: end-of-day flatten
+E         AssertionError [ERR_ASSERTION]: receipt lacks "<b class="rs down">": <div class="pb-receipt"><span class="lbl">SOLD</span><b class="sold-rs rs down">\u2212\u20b91,576</b><span class="sold-line">25000 CALL \xb7 exit rule \xb7 1 min \xb7 full-size prices</span></div>
+E                 <div class="sold-book">Filler</div>
+E                 <details class="sold-more"><summary>Prices and charges</summary><div class="pb-receipt"><span class="chip ink">EOD</span>
+E                 <span>25000 CE \xb7 15 lots \xb7 975 qty \xb7 \u20b997,663 paid for premium \xb7 \u20b968 buy charge \xb7 \u20b997,730 debited</span><b class="rs down" title="\u2212\u20b91,576.25">\u2212\u20b91,576</b>
+E                 <span>after charges \xb7 buy order book \xb7 sell order book</span><span class="mist">rule price +\u20b93,900 \xb7 +4.00 pts \xb7 before charges</span><span class="mist">10:00:00 \u2192 10:00:00 (59s held)</span>
+E                 <span class="mist" title="EOD flatten">EOD flatten</span></div></details>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:364:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:115:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:331:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAILED
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\ideas184_accounts.cjs', '--case...yPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nFAILED\n').returncode
+
+tests\test_ideas184_surfaces.py:137: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_ideas184_accounts.py::test_the_page_shows_the_engines_own_rows_as_one_story
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-the source book's own exit, copied]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-premium plan exit]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-structure plan exit]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-Pressure exit, already priced through the bids]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-late take, already priced through the bids]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-take-over by another book]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[running-end-of-day flatten]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-the source book's own exit, copied]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-premium plan exit]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-structure plan exit]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-Pressure exit, already priced through the bids]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-late take, already priced through the bids]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-take-over by another book]
+FAILED tests/test_ideas184_surfaces.py::test_every_exit_path_and_a_restart_tell_one_story[after a restart-end-of-day flatten]
+15 failed, 68 passed in 148.39s (0:02:28)
+exit 1

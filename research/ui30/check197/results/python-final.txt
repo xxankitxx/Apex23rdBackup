@@ -1,0 +1,164 @@
+none tests/fixtures/forecast_lab/make_payloads.py no tests ran in 1.18s
+none tests/fixtures/voice/make_payloads.py no tests ran in 1.22s
+none tests/fuzz_twin.py no tests ran in 0.73s
+ok tests/test171_accounts.py 23 passed in 4.58s
+ok tests/test171_anchors.py 5 passed in 3.68s
+ok tests/test171_cash.py 14 passed in 4.01s
+ok tests/test171_challenge.py 19 passed in 3.18s
+ok tests/test171_commentary.py 10 passed in 2.86s
+ok tests/test171_ipc.py 7 passed in 3.37s
+ok tests/test171_latency.py 11 passed in 6.67s
+ok tests/test171_perf.py 12 passed in 7.34s
+ok tests/test171_startup.py 41 passed in 3.17s
+ok tests/test172_accounts.py 7 passed in 6.15s
+ok tests/test172_disk.py 5 passed in 6.10s
+ok tests/test172_feed.py 3 passed in 4.41s
+ok tests/test172_held.py 2 passed in 11.79s
+ok tests/test172_probes.py 10 passed in 14.31s
+ok tests/test172_slow.py 3 passed in 5.55s
+ok tests/test173_book_timer.py 3 passed in 5.99s
+ok tests/test173_perf.py 6 passed in 5.96s
+ok tests/test173_pressure.py 10 passed in 6.03s
+ok tests/test173_windows.py 11 passed in 5.29s
+ok tests/test174_clocks.py 8 passed in 5.45s
+ok tests/test174_host.py 17 passed in 3.10s
+ok tests/test174_panels.py 16 passed in 4.70s
+ok tests/test174_prices.py 2 passed in 4.93s
+ok tests/test174_writes.py 6 passed in 3.81s
+ok tests/test175_books.py 7 passed in 2.77s
+ok tests/test175_engine.py 7 passed in 5.39s
+ok tests/test175_faults.py 6 passed in 5.95s
+ok tests/test175_greeks.py 5 passed in 4.45s
+ok tests/test175_pressure.py 19 passed in 5.99s
+ok tests/test175_publish.py 3 passed in 4.36s
+ok tests/test175_rows.py 7 passed in 6.38s
+ok tests/test176_dispatch.py 11 passed in 4.29s
+ok tests/test176_display.py 6 passed in 4.91s
+ok tests/test176_minute.py 8 passed in 4.38s
+ok tests/test176_oracle.py 4 passed in 3.50s
+ok tests/test176_panelcost.py 12 passed in 7.01s
+ok tests/test176_recovery.py 8 passed in 4.55s
+ok tests/test176_second.py 17 passed in 3.97s
+ok tests/test176_state.py 3 passed in 3.66s
+ok tests/test176_wire.py 10 passed in 3.74s
+ok tests/test_169_anchor_integrity.py 5 passed in 2.33s
+ok tests/test_agree_10dec.py 6 passed in 3.01s
+ok tests/test_audio.py 7 passed in 2.68s
+ok tests/test_avwap_5dec.py 6 passed in 2.70s
+ok tests/test_best_tile.py 3 passed in 2.35s
+ok tests/test_book_names.py 8 passed in 2.79s
+ok tests/test_breadth_observer.py 11 passed in 3.86s
+ok tests/test_burst_21dec.py 8 passed in 4.49s
+ok tests/test_c14_ideas.py 5 passed in 17.50s
+ok tests/test_c20_9e.py 5 passed in 3.27s
+ok tests/test_c5_cmt_basket.py 7 passed, 1 xfailed in 4.67s
+ok tests/test_c5_cmt_entry.py 5 passed, 2 warnings in 6.75s
+ok tests/test_c5_cmt_hold.py 9 passed, 1 xpassed, 1 warning in 5.16s
+ok tests/test_c5_commentary.py 7 passed in 3.14s
+ok tests/test_c6_feed.py 4 passed in 22.08s
+ok tests/test_chop_mathematics.py 5 passed in 6.58s
+ok tests/test_companions_13dec.py 21 passed in 5.20s
+ok tests/test_completion_17nov.py 8 passed in 8.88s
+ok tests/test_conductor.py 16 passed in 13.10s
+ok tests/test_council_view.py 8 passed in 6.30s
+ok tests/test_dashboard_contracts_169.py 5 passed in 7.84s
+ok tests/test_doc115_premium_plan.py 5 passed in 3.05s
+ok tests/test_doc194_near_forecast_25dec.py 1 passed in 6.75s
+ok tests/test_doc63_15nov.py 12 passed in 11.64s
+ok tests/test_doc65_16nov.py 45 passed in 4.64s
+ok tests/test_doc71_72_repairs.py 5 passed in 5.03s
+ok tests/test_doc74_repairs.py 11 passed in 4.19s
+ok tests/test_exit_twins_13nov.py 3 passed in 4.22s
+ok tests/test_fade_14nov.py 13 passed in 16.27s
+ok tests/test_faults_25dec.py 28 passed in 7.15s
+ok tests/test_feed_24dec.py 9 passed in 7.52s
+ok tests/test_forecast_lab_dash.py 4 passed in 4.96s
+ok tests/test_forecast_lifecycle.py 3 passed in 4.21s
+ok tests/test_forecast_repairs.py 23 passed in 27.49s
+ok tests/test_gen2.py 29 passed in 14.39s
+ok tests/test_header_atm.py 3 passed in 3.39s
+ok tests/test_ideas182_avwap_producer.py 14 passed in 8.70s
+ok tests/test_ideas184_accounts.py 26 passed in 4.71s
+ok tests/test_ideas184_breadth.py 7 passed in 3.56s
+ok tests/test_ideas184_surfaces.py 20 passed in 12.19s
+ok tests/test_ideas185_account_integrity.py 13 passed in 5.46s
+ok tests/test_ideas186_engine.py 29 passed in 6.85s
+ok tests/test_indicators_6dec.py 14 passed in 25.89s
+ok tests/test_install.py 17 passed in 14.49s
+ok tests/test_itm_vw_5dec.py 3 passed in 5.99s
+ok tests/test_laptop_24dec.py 6 passed in 3.72s
+ok tests/test_leaders_13dec.py 8 passed in 3.10s
+ok tests/test_live187_panel.py 3 passed in 3.27s
+ok tests/test_live_alignment.py 14 passed in 4.64s
+ok tests/test_live_card_25dec.py 2 passed in 20.18s
+ok tests/test_live_path_15nov.py 10 passed in 15.66s
+ok tests/test_live_pick_17dec.py 11 passed in 11.85s
+ok tests/test_loss_shadows_12dec.py 5 passed in 6.72s
+ok tests/test_mem_brk_16dec.py 13 passed in 4.97s
+ok tests/test_mend_python_25dec.py 22 passed in 3.83s
+ok tests/test_missed.py 18 passed in 3.08s
+ok tests/test_moneymap_13dec.py 9 passed in 5.71s
+ok tests/test_newbooks_engine_17dec.py 2 passed in 131.11s (0:02:11)
+ok tests/test_noise_brk_2dec.py 5 passed in 9.27s
+ok tests/test_normal_duo.py 8 passed in 3.74s
+ok tests/test_open_price_25dec.py 4 passed in 11.09s
+ok tests/test_ops169.py 11 passed in 4.12s
+ok tests/test_ops_10nov.py 10 passed in 12.74s
+ok tests/test_option_swings.py 9 passed in 14.64s
+ok tests/test_page_25dec.py 16 passed in 26.60s
+ok tests/test_page_scripts.py 53 passed in 272.17s (0:04:32)
+ok tests/test_pair_24dec.py 34 passed in 4.38s
+ok tests/test_pair_engine_24dec.py 8 passed in 48.52s
+ok tests/test_pair_failures_24dec.py 33 passed in 96.98s (0:01:36)
+ok tests/test_pair_remarks_25dec.py 43 passed in 27.39s
+ok tests/test_pair_voice_24dec.py 27 passed in 27.40s
+ok tests/test_pending_completion.py 11 passed in 76.05s (0:01:16)
+ok tests/test_pool_builder.py 3 passed in 4.33s
+ok tests/test_pred.py 8 passed in 9.19s
+ok tests/test_quote_comparison.py 10 passed in 9.86s
+ok tests/test_ranges.py 6 passed in 5.07s
+ok tests/test_readiness_166.py 22 passed in 9.02s
+ok tests/test_recorder_24dec.py 3 passed in 8.70s
+ok tests/test_restricted_books.py 7 passed in 7.74s
+ok tests/test_review_165.py 15 passed in 8.31s
+ok tests/test_review_7nov.py 3 passed in 23.86s
+ok tests/test_revisit_7dec.py 10 passed in 11.11s
+ok tests/test_run_apex_create_retry.py 4 passed in 5.20s
+ok tests/test_scan_speed_25dec.py 4 passed in 59.27s
+ok tests/test_score.py 6 passed in 5.15s
+ok tests/test_scorecard_24dec.py 18 passed in 7.54s
+ok tests/test_session_evidence_168.py 9 passed in 28.72s
+ok tests/test_shadow_pools_12dec.py 7 passed in 4.42s
+ok tests/test_sidenow_2dec.py 3 passed in 3.90s
+ok tests/test_signal_ask_25dec.py 10 passed in 19.21s
+ok tests/test_sim_reset.py 1 passed in 5.28s
+ok tests/test_slow_clock_25dec.py 11 passed in 4.45s
+ok tests/test_spot_guard_seed_3dec.py 3 passed in 22.63s
+ok tests/test_step_time_23dec.py 7 passed in 12.18s
+ok tests/test_summit_16dec.py 34 passed in 8.97s
+ok tests/test_summit_engine_16dec.py 5 passed in 86.49s (0:01:26)
+ok tests/test_summit_entry_21dec.py 23 passed in 14.15s
+ok tests/test_summit_fixes_17dec.py 5 passed in 7.14s
+ok tests/test_summit_live_21dec.py 5 passed in 155.66s (0:02:35)
+ok tests/test_summit_odds_21dec.py 22 passed in 5.05s
+ok tests/test_summit_policy_20dec.py 14 passed in 6.61s
+ok tests/test_thrust_14nov.py 9 passed in 48.40s
+ok tests/test_track_1dec.py 3 passed in 4.34s
+ok tests/test_tradecard_13dec.py 10 passed in 10.42s
+ok tests/test_trading_169.py 13 passed in 7.78s
+ok tests/test_truefill_23dec.py 14 passed in 5.01s
+ok tests/test_truefill_engine_23dec.py 1 passed in 13.86s
+ok tests/test_ui_layout.py 14 passed in 24.88s
+ok tests/test_v2_upgrades_26nov.py 11 passed in 13.39s
+ok tests/test_voice.py 6 passed in 15.44s
+ok tests/test_weather.py 10 passed in 36.42s
+ok tests/test_weather_v3.py 5 passed in 36.28s
+ok tests/test_weather_v4.py 5 passed in 17.46s
+ok tests/test_weather_v5.py 9 passed in 25.63s
+ok tests/test_wp1.py 13 passed, 1 xpassed in 16.21s
+ok tests/test_wp2.py 15 passed in 57.32s
+ok tests/test_wp3.py 7 passed in 87.20s (0:01:27)
+ok tests/test_wp4.py 9 passed in 18.41s
+ok tests/test_wp5.py 1 passed, 8 skipped in 9.33s
+ok tests/test_wp6.py 16 passed, 1 xfailed in 247.40s (0:04:07)
+ok tests/test_xswitch_15nov.py 7 passed in 34.28s

@@ -1,0 +1,10 @@
+archive run, near the index: 668 | live 662 of which beyond 150 points (held by a book) 1
+live events found in the archive run: 591 of 662 89.3 %
+archive events (near) found in the live file: 591 of 668 88.5 %
+not found again, live by label [('swing high', 25), ('swing low', 23), ('OR low', 9), ('OR high', 9), ('prior low', 5)]
+extra in the archive run by label [('swing low', 28), ('swing high', 27), ('OR low', 8), ('OR high', 7), ('prior low', 3), ('prior close', 1), ('day low', 1), ('day high', 1), ('prior high', 1)]
+extra in the archive run by hour [('09:10', 16), ('11:20', 6), ('09:40', 5), ('11:30', 5), ('14:10', 4), ('15:30', 4), ('10:50', 3), ('15:00', 3)]
+
+real	0m7.717s
+user	0m0.062s
+sys	0m0.188s

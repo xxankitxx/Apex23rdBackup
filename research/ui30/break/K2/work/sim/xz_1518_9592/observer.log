@@ -1,0 +1,3 @@
+2026-12-25 23:58:48.693 observer started · process 2348 · node v24.22.1 · no usable snapshot on disk
+2026-12-24 10:14:00.090 observer session 2026-12-24 · clean start
+2026-12-24 10:14:00.090 observer slow publication 1034 ms · parse 10, files 30, calc 726, sample 142, row 26, snapshot 97 · sequence 2 · 82 KB · heap 9 MB of 69 MB

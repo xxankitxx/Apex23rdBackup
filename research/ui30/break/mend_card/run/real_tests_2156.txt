@@ -1,0 +1,12 @@
+live_card_25dec rc=0 :: PASS 50 live-card cases
+mend_25dec rc=0 :: PASS 29 cases of the evening of 25 December
+mend_page_25dec rc=0 :: PASS 10 cases, the trade figures
+even_price_195 rc=0 :: 11 of 11
+giveback_195 rc=0 :: PASS 14 giveback cases
+health_card_25dec rc=0 :: 14 of 14 passed
+dashboard_169 rc=0 :: 16 dashboard checks passed
+doc194_missing_cases_25dec rc=0 :: 10 of 10 pass
+node rc=0
+..                                                                       [100%]
+2 passed in 19.95s
+pytest rc=0

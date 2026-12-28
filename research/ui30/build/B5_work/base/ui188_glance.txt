@@ -1,0 +1,29 @@
+ok voice card: the glance holds no long text; the explanation is in one closed fold
+ok voice card: while holding, exits, source and time stay outside the fold; the source history is inside
+ok voice card: a new figure rewrites only the glance, so an open fold stays open and keeps the click
+ok voice card: unreadable trade records are said in words, and only when there are some
+ok voice card: books by name, and no command line on the screen
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: 41.0 %
+    at D:\ApexOptions\tests\ui188_glance.cjs:64:77
+    at test (D:\ApexOptions\tests\ui188_glance.cjs:5:32)
+    at Object.<anonymous> (D:\ApexOptions\tests\ui188_glance.cjs:59:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

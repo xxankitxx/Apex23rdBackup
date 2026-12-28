@@ -1,0 +1,3 @@
+top keys ['version', 'minutes', 'built', 'days'] | days 14 2026-10-19 2026-11-06 | fields ['range', 'rv5', 'fut_vol', 'hw_vol', 'packets']
+days compared 14 | my average minute change / the one worked out from rv5: middle 1.05, lowest 0.78, highest 1.55, spread of days 18.2 %
+20-session averages: ratio middle 1.06, lowest 1.04, highest 1.07

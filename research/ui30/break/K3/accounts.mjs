@@ -1,0 +1,7 @@
+// K3: the accounts table with the real rows of 24 December, and with made-up ones
+import fs from 'node:fs';import {row,openEdge} from './edge.mjs';const r=row('orb','10:14:00'),A=JSON.parse(fs.readFileSync('run/accrows.json','utf8'));
+const e=await openEdge({t:r.t,items:r.items,files:{...r.files,agree:null,trade_card:null}});
+const go=async(name,rows,pic)=>{const s={...r.s,conductor:{...r.s.conductor,policy:'pair',parallel:rows}};for(let i=0;i<3;i++){await e.feed(s);await e.sleep(400);}const p=await e.print();console.log('\n== '+name);p.acct.forEach((x,i)=>console.log('  ',x.slice(0,330),'\n      MUST',rows[i]?.label,rows[i]?.trades,'closed',rows[i]?.acct?.losses,'lost',rows[i]?.acct?.wins,'won',rows[i]?.gross));if(pic){await e.js("document.querySelector('#liveAccounts')?.closest('details')&&(document.querySelector('#liveAccounts').closest('details').open=true);document.querySelector('#liveAccounts')?.scrollIntoView({block:'center'})");await e.sleep(500);await e.pic(pic);}};
+await go('24 December',A,'accounts');
+const B=structuredClone(A);B[0].gross=-0.3;B[1].gross=-123456.78;B[2].holding=true;B[2].open_fill_in='touch';B[3].unavailable='Account step failed';B[3].active=false;if(B[4])B[4].gross=null;await go('made up: -0.3, a loss over a lakh, holding, failed, no figure',B);
+console.log('errors',JSON.stringify([...new Set(e.errors)].slice(0,5)));await e.close();process.exit(0);

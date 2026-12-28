@@ -1,0 +1,36 @@
+30 sessions 2026-11-12 to 2026-12-24 | 16 before 2026-10-19 to 2026-11-11
+
+book | rows 46 = 30 + 16 | lost in 30: here, by 192 rule, printed 192, printed 193 | average: here, 192 rule, printed | 5 % up & lost in 30: here, 193 rule, printed 193 | straight 193 rule, printed | never above cost in 30 here
+Pullback        99 = 76 + 23 (lost 10 ) | lost 36 36 36 of 76 36 of 76 | avg 3.73 3.41 +3.41 | gave back 16 16 16 | straight 6 6 | never above cost 4
+Opening range   47 = 32 + 15 (lost 2 ) | lost 14 14 14 of 32 14 of 32 | avg 1.9 1.86 +1.86 | gave back 7 7 7 | straight 3 3 | never above cost 3
+Live account    193 = 177 + 16 (lost 8 ) | lost 107 109 109 of 177 109 of 177 | avg -0.06 -0.22 -0.22 | gave back 45 47 47 | straight 24 24 | never above cost 16
+Breakout        26 = 26 + 0 (lost 0 ) | lost 11 11 11 of 26 11 of 26 | avg -0.74 -0.89 -0.89 | gave back 3 3 3 | straight 5 5 | never above cost 1
+Leader          156 = 156 + 0 (lost 0 ) | lost 88 90 90 of 156 90 of 156 | avg 0.47 0.41 +0.41 | gave back 36 38 38 | straight 19 19 | never above cost 13
+Compare random  256 = 164 + 92 (lost 60 ) | lost 107 107 107 of 164 107 of 164 | avg -0.55 -0.68 -0.68 | gave back 17 17 17 | straight 35 35 | never above cost 21
+
+judged differently in the 30 sessions:
+        book        day  time_in   pct  real
+random_entry 2026-11-13 12:34:31 -0.00  0.08
+random_entry 2026-11-17 10:55:15  0.16 -0.30
+   conductor 2026-11-23 14:18:08  0.91 -0.30
+   ts_c20_9y 2026-11-23 14:18:08  0.89 -0.30
+   conductor 2026-12-07 10:25:30  0.07 -0.18
+   ts_c20_9y 2026-12-07 10:25:30  0.07 -0.18
+
+screen: average result kept / left out
+  Pullback        kept 69: +3.15 %, left out 30: +3.38 %, all +3.22 % | middle hold 12.8 min
+  Opening range   kept 30: +7.63 %, left out 17: -3.19 %, all +3.72 % | middle hold 16.6 min
+  Live account    kept 165: +0.28 %, left out 28: +0.86 %, all +0.37 % | middle hold 7.5 min
+  Breakout        kept 23: +0.34 %, left out 3: -9.06 %, all -0.74 % | middle hold 8.2 min
+  Leader          kept 127: +0.78 %, left out 29: -0.85 %, all +0.47 % | middle hold 6.5 min
+  Compare random  kept 233: -1.28 %, left out 23: +0.20 %, all -1.15 % | middle hold 3.5 min
+
+lost after a 5 % rise: whole quantity could be sold above cost at some second
+   Pullback 19 18
+   Opening range 7 7
+account purchases also in the four named books 131 of 193
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\ui30\doc195\06_work\v4_compare.py", line 29, in <module>
+    r,rp,rn=sh('random_entry'); print('\nafter a 5 % rise, still lost: random',rn,round(rp),'% (%.0f to %.0f)'%tuple(np.percentile(r,[2.5,97.5])))
+                                                                                            ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: unsupported format character '(' (0x28) at index 2

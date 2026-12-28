@@ -1,0 +1,9 @@
+--- a/apex/static/live-card.js
++++ b/apex/static/live-card.js
+@@ -138,4 +138,4 @@
+     // ---- stop, paid, now, target; without a trade, how near the two live books are
+-    const net = held && mine && num(v.sale?.net) && !(v.sale.ageMs >= 10000) ? v.sale.net : null;
+-    if (net != null && Math.round(net) <= 0 && M.tone === 'for') { M.tone = 'even'; if (M.aTone === 'for') M.aTone = 'even'; }      // green only when a sale now would leave money
++    const net = held && mine && num(v.sale?.net) && num(v.sale.ageMs) && v.sale.ageMs <= 3000 ? v.sale.net : null, evenAt = held && mine && num(v.cost?.even) ? v.cost.even : null;      // older than 3 s is 'old' everywhere on the page
++    if (M.tone === 'for' && (net != null ? Math.round(net) <= 0 : evenAt != null && num(t?.now) && t.now < evenAt)) { M.tone = 'even'; if (M.aTone === 'for') M.aTone = 'even'; }      // green only when a sale now would leave money
+     m.rail = held ? rail(t, mine ? v.cost?.even : null, net) : null;

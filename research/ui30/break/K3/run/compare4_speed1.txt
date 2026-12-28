@@ -1,0 +1,142 @@
+held seconds 1232 of 1232 | sold 116 | not bought 64 | figures compared 41484
+ ok held book name                1232 compared     0 differ     0 one or two publications behind
+ ok held option                   1232 compared     0 differ     0 one or two publications behind
+ ok held lots, expiry             1232 compared     0 differ     0 one or two publications behind
+ ok held HOLDING                  1232 compared     0 differ     0 one or two publications behind
+ >> held total                    1232 compared     4 differ     1 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 3
+        loss 11:08:06 "+27" must ["+26"] gap 960
+        apex 09:34:50 "0" must ["−1"] gap 999
+        apex 09:41:54 "+8" must ["+9"] gap 1001
+ >> held answered                 1232 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ ok held word                     1232 compared     0 differ     0 one or two publications behind
+ >> held FOR                      1232 compared     3 differ     3 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 2
+        loss 11:07:38 "▲ FOR 38" must ["▲ FOR 37"] gap 1001
+        apex 09:37:38 "▲ FOR 13" must ["▲ FOR 14"] gap 992
+ >> held AGAINST                  1232 compared     2 differ     2 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 1
+        loss 11:08:06 "▼ AGAINST 10" must ["▼ AGAINST 11"] gap 960
+ >> held profit rupees            1232 compared    17 differ    29 one or two publications behind
+        while silent or paused 17, answers missing after a silence 0, other 0
+ >> held profit per cent          1232 compared    53 differ    24 one or two publications behind
+        while silent or paused 21, answers missing after a silence 0, other 32
+        loss 11:08:06 "−6.9 %" must ["−7 %","−7 %"] gap 960
+        apex 09:30:28 "−6.5 %" must ["−6.6 %","−6.6 %"] gap 1006
+        apex 09:39:53 "+3.6 %" must ["+3.7 %","+3.7 %"] gap 991
+        apex 09:43:20 "+11.3 %" must ["+11.4 %","+11.4 %"] gap 986
+        apex 09:45:04 "+14.8 %" must ["+14.9 %","+14.9 %"] gap 957
+ ok held best                     1232 compared     0 differ     0 one or two publications behind
+ >> held if sold now              1232 compared   103 differ   364 one or two publications behind
+        while silent or paused 16, answers missing after a silence 1, other 86
+        loss 11:07:01 "If sold now, after charges −₹859" must ["If sold now, after charges −₹1,326"] gap 955
+        loss 11:10:07 "If sold now, after charges −₹10,849" must ["If sold now, after charges −₹10,363"] gap 1023
+        apex 09:35:00 "If sold now, after charges about +₹4,549" must ["If sold now, after charges about +₹4,167"] gap 999
+        apex 09:39:34 "If sold now, after charges about +₹2,538" must ["If sold now, after charges about +₹2,658"] gap 985
+        apex 09:44:35 "If sold now, after charges about +₹11,816" must ["If sold now, after charges about +₹11,815"] gap 935
+ >> held cost in and out          1232 compared  1232 differ     0 one or two publications behind
+        while silent or paused 21, answers missing after a silence 1, other 1210
+        loss 11:06:57 "Cost in and out: not known yet" must ["Cost in and out ₹694"] gap 1003
+        apex 09:29:08 "Cost in and out ₹281" must ["Cost in and out ₹459"] gap 935
+        apex 09:33:10 "Cost in and out ₹289" must ["Cost in and out ₹507"] gap 1006
+        apex 09:37:12 "Cost in and out ₹271" must ["Cost in and out ₹463"] gap 996
+        apex 09:41:30 "Cost in and out ₹279" must ["Cost in and out ₹496"] gap 1009
+ >> held price now                1232 compared    17 differ    29 one or two publications behind
+        while silent or paused 17, answers missing after a silence 0, other 0
+ ok held price paid               1232 compared     0 differ     0 one or two publications behind
+ ok held stop                     1232 compared     0 differ     0 one or two publications behind
+ ok held target                   1232 compared     0 differ     0 one or two publications behind
+ >> held time held                1232 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        apex 09:39:00 "Held 10m 01s · leaves in 19m 59s" must ["10m 02s","10m 03s","10m 04s"] gap 976
+        apex 09:39:01 "Held 10m 02s · leaves in 19m 58s" must ["10m 03s","10m 04s","10m 05s"] gap 994
+ >> held leaves in                1232 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        apex 09:39:00 "Held 10m 01s · leaves in 19m 59s" must ["19m 55s","19m 56s","19m 57s","19m 58s"] gap 976
+        apex 09:39:01 "Held 10m 02s · leaves in 19m 58s" must ["19m 54s","19m 55s","19m 56s","19m 57s"] gap 994
+ >> held capital                  1232 compared    17 differ   144 one or two publications behind
+        while silent or paused 17, answers missing after a silence 0, other 0
+ >> held header profit            1232 compared    17 differ   144 one or two publications behind
+        while silent or paused 17, answers missing after a silence 0, other 0
+ ok held today card               1232 compared     0 differ     0 one or two publications behind
+ >> held tile evidence            1232 compared     3 differ     6 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 2
+        loss 11:08:06 "Market evidence | ▼ −1 |  | k-against" must ["▼ −2"] gap 960
+        apex 09:35:53 "Market evidence | ▼ −3 |  | k-against" must ["▼ −2"] gap 987
+ >> held tile forecast            1232 compared     2 differ     1 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 1
+        apex 09:37:38 "Option forecast | ▲ +3 |  | k-for" must ["▲ +4"] gap 992
+ >> held tile push                1232 compared     2 differ     5 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 1
+        apex 09:42:27 "Market push | ▲ +11 |  | k-for" must ["▲ +12"] gap 1027
+ ok held tile direction           1232 compared     0 differ     0 one or two publications behind
+ >> held tile books               1232 compared     8 differ     2 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 7
+        apex 09:42:18 "Other books | ▲ +7 |  | k-for" must ["▲ +6"] gap 986
+        apex 09:42:20 "Other books | ▲ +7 |  | k-for" must ["▲ +6"] gap 1009
+        apex 09:42:25 "Other books | ▲ +7 |  | k-for" must ["▲ +6"] gap 967
+        apex 09:42:27 "Other books | ▲ +7 |  | k-for" must ["▲ +6"] gap 1027
+ >> held tile chart               1232 compared     2 differ     2 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 1
+        loss 11:07:38 "Option chart | ▲ +15 |  | k-for" must ["▲ +14"] gap 1001
+ ok held tile holding up          1232 compared     0 differ     0 one or two publications behind
+ >> held tile past                1232 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ ok held tile 2 minutes           1232 compared     0 differ     0 one or two publications behind
+ ok sold header profit             116 compared     0 differ     0 one or two publications behind
+ ok sold capital                   116 compared     0 differ     0 one or two publications behind
+ ok sold book name                 116 compared     0 differ     0 one or two publications behind
+ ok sold option                    116 compared     0 differ     0 one or two publications behind
+ ok sold lots, expiry              116 compared     0 differ     0 one or two publications behind
+ ok sold SOLD                      116 compared     0 differ     0 one or two publications behind
+ ok sold result rupees             116 compared     0 differ     0 one or two publications behind
+ >> sold result per cent           116 compared   116 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 116
+        loss 11:10:54 "" must ["−10.3 %"] gap 1000
+        loss 11:11:18 "" must ["−10.3 %"] gap 933
+        loss 11:11:42 "" must ["−10.3 %"] gap 1073
+        apex 09:46:11 "" must ["+21.4 %"] gap 1140
+        apex 09:46:35 "" must ["+21.4 %"] gap 999
+ >> sold best                      116 compared    58 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 58
+        apex 09:45:57 "best +₹21,240" must ["best +₹21,132"] gap 1194
+        apex 09:46:09 "best +₹21,240" must ["best +₹21,132"] gap 814
+        apex 09:46:21 "best +₹21,240" must ["best +₹21,132"] gap 1049
+        apex 09:46:33 "best +₹21,240" must ["best +₹21,132"] gap 1069
+        apex 09:46:45 "best +₹21,240" must ["best +₹21,132"] gap 962
+ ok sold receipt                   116 compared     0 differ     0 one or two publications behind
+ ok sold times                     116 compared     0 differ     0 one or two publications behind
+ ok sold today line                116 compared     0 differ     0 one or two publications behind
+ ok sold price paid                116 compared     0 differ     0 one or two publications behind
+ >> sold price at the sale         116 compared   116 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 116
+        loss 11:10:54 "NOW 138.50" must ["NOW 138.52"] gap 1000
+        loss 11:11:18 "NOW 138.50" must ["NOW 138.52"] gap 933
+        loss 11:11:42 "NOW 138.50" must ["NOW 138.52"] gap 1073
+        apex 09:46:11 "NOW 165.50" must ["NOW 165.25"] gap 1140
+        apex 09:46:35 "NOW 165.50" must ["NOW 165.25"] gap 999
+ >> sold total at the sale         116 compared    58 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 58
+        apex 09:45:57 "+10" must ["+7"] gap 1194
+        apex 09:46:09 "+10" must ["+7"] gap 814
+        apex 09:46:21 "+10" must ["+7"] gap 1049
+        apex 09:46:33 "+10" must ["+7"] gap 1069
+        apex 09:46:45 "+10" must ["+7"] gap 962
+ >> flat header profit              64 compared    64 differ     0 one or two publications behind
+        while silent or paused 1, answers missing after a silence 0, other 63
+        apex 09:25:19 "₹0 today, 0.00 points" must ["₹0 today"] gap 2591
+        apex 09:26:47 "₹0 today, 0.00 points" must ["₹0 today"] gap 1008
+        apex 09:28:05 "₹0 today, 0.00 points" must ["₹0 today"] gap 998
+        apex 09:28:34 "₹0 today, 0.00 points" must ["₹0 today"] gap 1008
+        apex 09:28:47 "₹0 today, 0.00 points" must ["₹0 today"] gap 999
+ ok flat capital                    64 compared     0 differ     0 one or two publications behind
+ ok flat NOT BOUGHT                 64 compared     0 differ     0 one or two publications behind
+ >> flat total                      64 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        apex 09:28:30 "+24" must ["+25"] gap 1010
+        apex 09:28:44 "+21" must ["+20"] gap 1007
+ >> flat word                       64 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        apex 09:25:37 "TAKE" must ["NO CLEAR LEAD"] gap 1334
+        apex 09:25:41 "TAKE" must ["NO CLEAR LEAD"] gap 784

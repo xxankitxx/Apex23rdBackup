@@ -1,0 +1,50 @@
+--- a/apex/engine/truefill.py
++++ b/apex/engine/truefill.py
+@@ -52,6 +52,12 @@
+     return 100.0 * ((b - a) * q - fees(q, a * q, True, day) - fees(q, b * q, False, day)) / (a * q)
+ 
+ 
++def _floor(signal, px, day):
++    """The price to book for a purchase: the source's own print when it is above the offer. The feed repeats the old bid
++    and ask in every price-only packet, so an offer the print has already passed is an old one (docs/195 check)."""
++    return signal if str(day) >= config.FILL_FLOOR_FROM and finite(signal) and signal > px else px
++
++
+ def _note(why, text):
+     """Say why a better basis was not used (docs/181 section 2). `why` is the caller's list, or None."""
+     if why is not None:
+@@ -79,7 +85,11 @@
+         order = funded_buy(quote, frame[0], cash, day) if frame else None
+         if order:
+             q, px, fee = order
+-            return int(q), float(px), float(fee), SWEEP
++            paid = _floor(signal, px, day)
++            if paid == px:
++                return int(q), float(px), float(fee), SWEEP
++            q = _afford(cash, paid, day)
++            return (q, paid, fees(q, q * paid, True, day), SWEEP) if q else None
+         if frame:
+             _note(why, "the visible levels do not cover the affordable quantity")
+     except (KeyError, TypeError, ValueError, AttributeError, IndexError, ArithmeticError):
+@@ -90,7 +100,7 @@
+         usable = False
+     if not usable:
+         _note(why, "data guard on" if (ctx.get("blackout") or {}).get("on") else "no fresh two-sided quote")
+-    px, basis = (float(quote["ask"]), TOUCH) if usable else (signal, LTP)
++    px, basis = (_floor(signal, float(quote["ask"]), day), TOUCH) if usable else (signal, LTP)
+     if not finite(px) or px <= 0:
+         return None
+     q = _afford(cash, px, day)
+--- a/apex/config.py
++++ b/apex/config.py
+@@ -186,6 +186,10 @@
+ # compounds on that (apex/engine/truefill.py). The source books keep the 17 Oct rule above: their signals, stops and
+ # exits are unchanged. Earlier sessions replay as they were recorded.
+ TRUE_FILLS_FROM = "2026-12-23"
++# 25 Dec (docs/195 check): in half of the purchases checked the ask on the screen was from before the signal. From this
++# session an account pays its book's last print when that print is above the offer. Off until the owner says so. It
++# changes the account's money and quantity, never a signal or an exit.
++FILL_FLOOR_FROM = "9999-12-31"
+ # D-126 (council 5 T01, confirmed by the lead on the 19 Oct tape): a fill is priced on the FIRST print of the option that
+ # arrives AFTER the trigger, never on the print that was already on the screen when spot moved (that print predates the
+ # move: it made the paper buy too cheap and the paper sell too dear — 19 Oct read ₹4.69 L this way and ₹1.79 L honestly).

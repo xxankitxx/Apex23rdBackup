@@ -1,0 +1,10 @@
+2026-11-02 rows 4 log 4 | rupees file 43182.75 log 43182.75 | last capital 143182.75 | prices equal 4
+2026-11-09 rows 12 log 12 | rupees file 59663.5 log 59663.5 | last capital 159663.5 | prices equal 12
+9 Nov: account purchases 12 | books sharing 8 or more: [(11, 15, 'c20_9e', np.float64(107188.25)), (11, 14, 'c20_9t', np.float64(58448.0)), (11, 12, 'c20_9y', np.float64(30543.5)), (11, 12, 'c20_9x_r004', np.float64(30543.5)), (11, 12, 'c20_9x_r002', np.float64(30543.5)), (11, 12, 'c20_9x', np.float64(30543.5)), (11, 12, 'c20_9v', np.float64(30543.5)), (11, 12, 'c20_9s', np.float64(30543.5)), (11, 12, 'c20_9h', np.float64(45776.25)), (11, 12, 'RAW', np.float64(30543.5))]
+carried forward: document basis 3809 | recorded ask and bid 2029 | days 46 46
+days whose account was itself apex_edge or spot_orb45: []
+Traceback (most recent call last):
+  File "D:\ApexOptions\research\ui30\doc195\25_work\s14_small.py", line 39, in <module>
+    K,A,b0=z[d]; i=int(math.floor(t["ti"]-b0)); a=A[K[t["key"]],i-1:i+5,3].astype(float); q=t["q"]; fe=float(t["fe"]); out.append([q*(x-fe) for x in a])
+                                  ~~~~~~~^~~
+TypeError: unsupported operand type(s) for -: 'str' and 'int'

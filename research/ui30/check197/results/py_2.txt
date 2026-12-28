@@ -1,0 +1,54 @@
+none 5     2s tests/fuzz_twin.py: no tests ran in 0.73s
+ok   0     5s tests/test171_cash.py: 14 passed in 4.01s
+ok   0     5s tests/test171_ipc.py: 7 passed in 3.37s
+ok   0     4s tests/test171_startup.py: 41 passed in 3.17s
+ok   0     6s tests/test172_feed.py: 3 passed in 4.41s
+ok   0     8s tests/test172_slow.py: 3 passed in 5.55s
+ok   0     7s tests/test173_pressure.py: 10 passed in 6.03s
+ok   0     5s tests/test174_host.py: 17 passed in 3.10s
+ok   0     5s tests/test174_writes.py: 6 passed in 3.81s
+ok   0     8s tests/test175_faults.py: 6 passed in 5.95s
+ok   0     6s tests/test175_publish.py: 3 passed in 4.36s
+ok   0     6s tests/test176_display.py: 6 passed in 4.91s
+ok   0     8s tests/test176_panelcost.py: 12 passed in 7.01s
+ok   0     5s tests/test176_state.py: 3 passed in 3.66s
+ok   0     4s tests/test_agree_10dec.py: 6 passed in 3.01s
+ok   0     3s tests/test_best_tile.py: 3 passed in 2.35s
+ok   0     5s tests/test_burst_21dec.py: 8 passed in 4.49s
+ok   0     6s tests/test_c5_cmt_basket.py: 7 passed, 1 xfailed in 4.67s
+ok   0     4s tests/test_c5_commentary.py: 7 passed in 3.14s
+ok   0     7s tests/test_companions_13dec.py: 21 passed in 5.20s
+ok   0     9s tests/test_council_view.py: 8 passed in 6.30s
+ok   0     9s tests/test_doc194_near_forecast_25dec.py: 1 passed in 6.75s
+ok   0     6s tests/test_doc71_72_repairs.py: 5 passed in 5.03s
+ok   0    17s tests/test_fade_14nov.py: 13 passed in 16.27s
+ok   0     6s tests/test_forecast_lab_dash.py: 4 passed in 4.96s
+ok   0    16s tests/test_gen2.py: 29 passed in 14.39s
+ok   0     6s tests/test_ideas184_accounts.py: 26 passed in 4.71s
+ok   0     6s tests/test_ideas185_account_integrity.py: 13 passed in 5.46s
+ok   0    16s tests/test_install.py: 17 passed in 14.49s
+ok   0     4s tests/test_leaders_13dec.py: 8 passed in 3.10s
+ok   0    17s tests/test_live_path_15nov.py: 10 passed in 15.66s
+ok   0     6s tests/test_mem_brk_16dec.py: 13 passed in 4.97s
+ok   0     8s tests/test_moneymap_13dec.py: 9 passed in 5.71s
+ok   0     5s tests/test_normal_duo.py: 8 passed in 3.74s
+ok   0    14s tests/test_ops_10nov.py: 10 passed in 12.74s
+ok   0    50s tests/test_pair_engine_24dec.py: 8 passed in 48.52s
+ok   0    29s tests/test_pair_voice_24dec.py: 27 passed in 27.40s
+ok   0    11s tests/test_pred.py: 8 passed in 9.19s
+ok   0    11s tests/test_readiness_166.py: 22 passed in 9.02s
+ok   0    11s tests/test_review_165.py: 15 passed in 8.31s
+ok   0     7s tests/test_run_apex_create_retry.py: 4 passed in 5.20s
+ok   0    10s tests/test_scorecard_24dec.py: 18 passed in 7.54s
+ok   0     6s tests/test_sidenow_2dec.py: 3 passed in 3.90s
+ok   0     6s tests/test_slow_clock_25dec.py: 11 passed in 4.45s
+ok   0    11s tests/test_summit_16dec.py: 34 passed in 8.97s
+ok   0     9s tests/test_summit_fixes_17dec.py: 5 passed in 7.14s
+ok   0     9s tests/test_summit_policy_20dec.py: 14 passed in 6.61s
+ok   0    13s tests/test_tradecard_13dec.py: 10 passed in 10.42s
+ok   0    16s tests/test_truefill_engine_23dec.py: 1 passed in 13.86s
+ok   0    39s tests/test_weather.py: 10 passed in 36.42s
+ok   0    29s tests/test_weather_v5.py: 9 passed in 25.63s
+ok   0    90s tests/test_wp3.py: 7 passed in 87.20s (0:01:27)
+ok   0   251s tests/test_wp6.py: 16 passed, 1 xfailed in 247.40s (0:04:07)
+done

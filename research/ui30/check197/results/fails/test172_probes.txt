@@ -1,0 +1,70 @@
+de_view(self.now_s) if self.domino else None,
+            "iv_rise": fnum(ctx.get("iv_rise_since_onset"), 2),
+            "atm_iv_interp": fnum(self.atm_iv_interp * 100 if self.atm_iv_interp else None, 2),   # O-1 observer
+            "iv_rise_interp": fnum(ctx.get("iv_rise_interp"), 2),                                  # O-1 observer
+            "engine_ok_s": self.engine_ok_s,     # C-08: market time of the last step that completed
+            "reason": self.last_reason, "advisors": self.advisors,
+            "pressure": self.pressure.view(ctx.get("spot") or ctx.get("fut")),
+            "chain": self.pressure.chain_view(ctx.get("spot") or ctx.get("fut")),
+            "fut": fnum(ctx.get("fut"), 2), "fut_ltp": fnum(ctx.get("fut_ltp"), 2), "spot": fnum(ctx.get("spot"), 2),
+            "fut_prev": fnum(snap["close"][self.fut_id], 2) if self.fut_id is not None and snap["close"][self.fut_id] > 0 else None,
+            # today's range of the futures (from the feed's session high/low fields; the engine also keeps
+            # its own running extremes in case a feed omits them)
+            "fut_hi": self._day_hi, "fut_lo": self._day_lo,
+            "late": self.lateness(ctx),
+            "straddle": self.straddle.view(), "bank": self.bank.view(), "lag": self.lag.view(),
+    
+            "gex": self.gex.v,
+            "event": event_today(self.day),
+            "fut_book": self.fut_book(),
+            "episodes_logged": self.eplog.count if self.eplog else 0,
+            "force": self.force.view(),
+            "params": self.books[self.champion].p if champ else None,
+            "spot_range": {"hi": fnum(ctx.get("spot_hi"), 2), "lo": fnum(ctx.get("spot_lo"), 2),   # D-124: what the
+                           "age": fnum(ctx.get("spot_age"), 1),                                      # spot books see
+                           "swing_last": (champ.ctl.get("swing_last") if champ else None)},
+            "champion": self.champion, "gates": self.gates,
+            "conductor": self._conductor_view(),   # 8 Nov: the pool and the account's state, for the dashboard
+            "voice": (self.voice.v if getattr(self, "voice", None) is not None and not ctx.get("risk_only") else None),
+            "forecast": (self._safe("forecast panel", self.pred.panel, None)   # 11 Nov: display only
+                         if getattr(self, "pred", None) is not None else None),
+            "learning": {k: self.lstate.get(k) for k in ("status", "scoreboard", "champion_since", "retired", "candidates")},
+            "controls": list(config.CONTROLS),
+            "blackout": self.guard.view(self.now_s),
+            "regime": self.regime.view() if getattr(self, "regime", None) else None,
+            "quant": self.quant.view() if getattr(self, "quant", None) else None,   # 5 Nov: display only
+            "ledger": self.ledger.view() if getattr(self, "ledger", None) else None,
+            "commentary": self.commentary.view() if getattr(self, "commentary", None) else None,   # council 5
+            "spot_prev": fnum(snap["close"][self.spot_id], 2) if self.spot_id is not None and snap["close"][self.spot_id] > 0 else None,
+>           "vix_prev": fnum(snap["close"][vi], 2) if (vi := self.key.get("INDIAVIX|SPOT")) is not None and snap["close"][vi] > 0 else None,
+                                                             ^^^^^^^^
+            "flatten_at": "%02d:%02d" % config.flatten_at(self.now_dt), "lock_pct": config.LOCK_PCT, "lock_trail_pct": config.LOCK_TRAIL_PCT,
+            "book": champ.stats() if champ else None, "pos": pos, "pos_pending": pos_pending,
+            "trades": [{k: t.get(k) for k in ("time_in", "time_out", "t_in", "trigger_t", "key", "adjustment", "rr", "strike", "lots", "entry", "exit",
+                                              "pnl_pts", "pnl_rs", "reason", "capital_after", "ep_type",
+                                              "spot_in", "best_spot", "qty", "hold_s", "ret_pct", "entry_bid", "entry_ask", "src",
+                                              "lock_armed", "fill_delay_s", "fill_slip", "conviction",
+                                              # 23 Dec (docs/181 sections 2 and 8): the account's own money and the
+                                              # basis of each leg, so the page can show both price bases side by side
+                                              "t_out", "exit_trigger_t", "pressure_delay", "true_fill", "fill_entry", "fill_exit",
+                                              "fill_in", "fill_out", "buy_fee", "fees_rs", "net_rs", "unpriced",
+                                              "fill_in_why", "fill_out_why",
+                                              # docs/184 (183 C-02): the age of the quote a weaker purchase used,
+                                              # as the CSV has it; None (unknown) on an order-book purchase
+                                              "fill_in_age",
+                                              # doc 195: the best points of the rule's price, so the page can say after a
+                                              # reload how much of its best a sold trade gave back. Display only.
+                                              "peak_pts")}
+                       for t in (champ.trades[-25:] if champ else [])][::-1],
+            "events": list(self.events)[:60],
+        }
+E       AttributeError: 'Engine' object has no attribute 'key'
+
+apex\engine_main.py:4121: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test172_probes.py::test_scheduled_and_immediate_share_one_minute_without_phase_double_count
+FAILED tests/test172_probes.py::test_unavailable_counters_and_failed_probe_do_not_break_publication
+FAILED tests/test172_probes.py::test_skips_and_write_failures_are_not_completed_calls
+FAILED tests/test172_probes.py::test_nonlive_never_probes_or_changes_profile
+FAILED tests/test172_probes.py::test_oversize_skips_separate_from_successes
+5 failed, 1 passed in 8.68s

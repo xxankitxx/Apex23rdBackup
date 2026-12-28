@@ -1,0 +1,119 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_new_gap20.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 2.3,
+ "frames": 93,
+ "frames_with_the_five_laid_out": 93,
+ "longest_frame_ms": 2771,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 40,
+ "without_snapshot": 29,
+ "longest_wait_s": 53.4,
+ "oldest_snapshot_s": 4,
+ "over_2_2s": 4,
+ "clears": [
+  [
+   14.69,
+   "paused",
+   "Scores paused · data guard · feed silent: no quote on any in"
+  ],
+  [
+   14.73,
+   "paused",
+   "Scores paused · data guard · feed silent: no quote on any in"
+  ],
+  [
+   14.79,
+   "paused",
+   "Scores paused · waiting for fresh evidence"
+  ],
+  [
+   14.81,
+   "paused",
+   "State updates paused · waiting for a fresh market snapshot"
+  ],
+  [
+   14.82,
+   "paused",
+   "Scores paused · waiting for fresh evidence"
+  ],
+  [
+   14.85,
+   "paused",
+   "State updates paused · waiting for a fresh market snapshot"
+  ]
+ ],
+ "counts": {
+  "tcard · LABEL LIVE -> PAUSED": 1,
+  "agree · LABEL LIVE -> PAUSED": 1,
+  "heldcard · LABEL LIVE -> PAUSED": 1,
+  "sessionEvidence · LABEL LIVE -> PAUSED": 1,
+  "mmap · LABEL LIVE -> OLD": 1,
+  "shadow · LABEL LIVE -> OLD": 1,
+  "shadow · LABEL OLD -> LIVE": 1,
+  "sessionEvidence · LABEL PAUSED -> OLD": 1,
+  "heldcard · LABEL PAUSED -> LIVE": 1,
+  "tcard · LABEL PAUSED -> LIVE": 1,
+  "agree · LABEL PAUSED -> OLD": 1
+ },
+ "log": [
+  [
+   15.95,
+   "tcard",
+   "LABEL LIVE -> PAUSED"
+  ],
+  [
+   15.95,
+   "agree",
+   "LABEL LIVE -> PAUSED"
+  ],
+  [
+   15.95,
+   "heldcard",
+   "LABEL LIVE -> PAUSED"
+  ],
+  [
+   18.39,
+   "sessionEvidence",
+   "LABEL LIVE -> PAUSED"
+  ],
+  [
+   28.17,
+   "mmap",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   30.81,
+   "shadow",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   51.19,
+   "shadow",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   56.25,
+   "sessionEvidence",
+   "LABEL PAUSED -> OLD"
+  ],
+  [
+   56.25,
+   "heldcard",
+   "LABEL PAUSED -> LIVE"
+  ],
+  [
+   58.23,
+   "tcard",
+   "LABEL PAUSED -> LIVE"
+  ],
+  [
+   58.41,
+   "agree",
+   "LABEL PAUSED -> OLD"
+  ]
+ ]
+}

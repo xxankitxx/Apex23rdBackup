@@ -1,0 +1,34 @@
+--- a/apex/engine/summit_odds.py
++++ b/apex/engine/summit_odds.py
+@@ -40,6 +40,9 @@
+     return model
+ 
+ 
++PAIR_MIN_TRADES, PAIR_MIN_DAYS = 25, 15   # 25 Dec: a count under this says nothing (research/ui30/doc195/03.md)
++
++
+ @lru_cache(maxsize=1)
+ def load_pair():
+     """The pair's own counted outcomes (research/live23dec/odds/build.py), or None when the file cannot be used."""
+@@ -83,6 +86,10 @@
+             return out
+         if out["source"] == "held estimate":
+             band = own["bands"][min(4, int(out["p"] / 20))]
++            if band["n"] < PAIR_MIN_TRADES or band["days"] < PAIR_MIN_DAYS:
++                out.update(model_p=out["p"], p=None, p_show=None, source="unavailable", band=None,
++                           reason=f"Only {band['n']} past trades like this, too few to count")
++                return out
+             out.update(model_p=out["p"], p=band["happened"], p_show=band["happened"], band=band)
+         else:
+             out.update(p=rate, p_show=rate)
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -1059,7 +1059,7 @@
+       <div class="netCount">${count}</div>${some && w.earlier?.n ? `<div class="netEarlier" title="Before this book was picked: ${prEsc(w.earlier.first)} to ${prEsc(w.earlier.last)}, rebuilt from real one-minute option prices, not live trades.">${prEsc(REF_BOOK[p.src] || "This book")}, two earlier years rebuilt: ${w.earlier.won} of ${w.earlier.n}</div>` : ""}${held ? `<div class="netChange">${ago}</div>` : ""}</div>
+     <div>${held ? `<div class="netLabel">Premium movement</div><div class="netMetric">₹${fmt(w.paid, 2)} <span>→</span> <b class="netBid">₹${fmt(w.bid, 2)}</b></div>
+       <div>Entry ask to current bid · <b class="netGain ${tone(w.gain_pct)}">${sgn(w.gain_pct, 2)}%</b> before fees</div><div class="netAge">${netAge(w)}</div>` :
+-      `<div class="netLabel">Next reading</div><div>${some ? "After the first minute, by how far the premium has moved." : /30-minute/.test(w.reason || "") ? "Trades held longer than 30 minutes were not counted." : "Needs a fresh bid for this option."}</div>`}</div>
++      `<div class="netLabel">Next reading</div><div>${some ? "After the first minute, by how far the premium has moved." : /30-minute/.test(w.reason || "") ? "Trades held longer than 30 minutes were not counted." : /too few/.test(w.reason || "") ? "Needs more past trades like this." : "Needs a fresh bid for this option."}</div>`}</div>
+     <div>${held ? `<div class="netLabel">Likely range</div><div class="netMetric">${fmt(b.low,0)}–${fmt(b.high,0)}%</div>
+       <div class="netRange" aria-hidden="true" style="--low:${b.low}%;--high:${b.high}%;--result:${b.happened}%"><i></i></div>` :
+       `<div class="netLabel">Pair's own record</div><div class="netMetric">${w.trades ?? "—"} <span>trades ·</span> ${w.days ?? "—"} <span>days</span></div>${w.last ? `<div>to ${prEsc(netDay(w.last))}</div>` : ""}`}</div>`;

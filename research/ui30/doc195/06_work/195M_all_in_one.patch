@@ -1,0 +1,42 @@
+--- a/docs/195M_SEARCHABLE_TRADE_REVIEW_25DEC.html
++++ b/docs/195M_SEARCHABLE_TRADE_REVIEW_25DEC.html
+@@ -2350,8 +2350,35 @@
+  <p><b>Entry price check · first 60 seconds or until exit</b></p><p>Lowest size-matched ask ₹69.80. Difference from purchase ₹+3.50 per unit. Holding exit, units and fees fixed, offsetting this loss needed ₹10.82 less per unit. The recorded difference was too small.</p><p>First complete quoted ask below support at — · bid above resistance at —. Elapsed minutes and seconds from purchase. A cross alone does not establish a lasting break.</p>
+  <p class="sub">Session result <b class="down">−56,205.04</b> · high after closed trades <b class="down">0.00</b> · longest interval without a qualified quote 2s · passed path screen.</p></div></details></div><footer>See Document 195 for the methods and score validation. Search operates entirely within this file. No trading connections.</footer></main>
+ <script>
++// Book names: apex/book_names.py, short names.
++const NAMES={RAW:'Leader raw copy',adv_expand:'Market burst',apex_edge:'Pullback',c20_9s:'Leader fresh',c20_9t:'Leader choppy',c20_9v:'Leader rounds',c20_9x:'Leader parent',c20_9y:'Leader plain',edge_gate_trail:'Pullback trail',noise_brk:'Breakout',spot_orb45:'Opening range',spot_pb45:'Filler pullback',t28_dur20:'Slow big move',t28_fill:'Retest filler',t28_fwd:'Option-implied',ts_c20_9y:'Leader'};
++const MONTHS=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
++// 52 trades were flagged, 36 of them for the price. The price paid is right in all but one (x: booked at Friday's price). Each gets its path by the document's own rule, from 195G, in page order.
++const KIND={n:'No green sampled',s:'Small bounce lost',r:'5-10% reversal',t:'10%+ reversal',d:'Deep recovery',i:'Recovered initial red',w:'Winner control'},LATE=[...'dsrdndrdtswrswdstdssdnrrdstrrittddsddndrnrtdirtxsnwi'];
+ const day=document.querySelector('#day'),state=document.querySelector('#state'),find=document.querySelector('#find'),rows=[...document.querySelectorAll('details')];
+-function apply(){let n=0;for(const r of rows){r.hidden=!!((day.value&&day.value!==r.dataset.date)||(state.value&&!r.dataset.state.split(' ').includes(state.value))||!r.textContent.toLowerCase().includes(find.value.toLowerCase().trim()));if(!r.hidden)n++}document.querySelector('#count').textContent=n+' trade'+(n===1?'':'s')}
+-for(const f of [day,state,find])f.addEventListener('input',apply);
+-document.querySelector('#reset').addEventListener('click',()=>{day.value=state.value=find.value='';apply()});
++const val=t=>+t.replace('−','-').replace(/[+,]/g,''),rs=n=>(n<0?'−₹':'+₹')+Math.abs(Math.round(n)).toLocaleString('en-IN'),book=document.createElement('select'),per={},red={win:[0,0],loss:[0,0]};let five=0,holes=0;
++for(const r of rows){
++  const cell=r.querySelector('.rail').lastElementChild,name=cell.querySelector('b'),code=name.textContent,[when,what,path,first,best,out]=r.querySelectorAll('summary b'),d=r.dataset.date.split('-'),tags=r.dataset.state.split(' '),hole=r.lastElementChild.lastElementChild.textContent.includes('long gap');
++  r.dataset.book=NAMES[code]||code;per[r.dataset.book]=(per[r.dataset.book]||0)+1;name.textContent=r.dataset.book;cell.append(' · '+code);r.rs=val(out.textContent);holes+=hole;
++  const k=tags.includes('flags')?LATE.shift():'',red0=val(first.textContent)<0;
++  if(k){path.textContent=k==='x'?'Wrong price':KIND[k];if(k!=='x')path.className='';
++    if(k==='n')tags.push('nogreen');if(k==='r'||k==='t')tags.push('reversal');if(r.rs>0&&red0)tags.push('recovery');r.dataset.state=tags.join(' ');
++    r.querySelectorAll('.body p')[1].textContent=k==='x'?"Booked at Friday's price. Not a real result.":hole?'The price paid is right. The saved quotes have a hole of more than ten seconds, so a better price may be missing.':'The price paid is right.'}
++  if(k==='x')for(const b of [first,best]){b.textContent='?';b.className='warn'}else{const c=red[r.rs<0?'loss':'win'];c[1]++;c[0]+=red0;five+=tags.includes('reversal')}
++  // The trades of 2 and 9 November are in the engine's own event log of those days. Nothing was inferred.
++  let from='export';for(const e of r.querySelectorAll('summary small'))if(e.textContent.includes('Inferred')){from='event log';e.textContent=e.textContent.replace('Inferred','event log')}
++  // The search reads facts only. The advice sentences repeat words such as "pullback" on other books' trades.
++  r.facts=[r.dataset.date,+d[2]+' '+MONTHS[+d[1]]+' '+d[0],when.textContent,when.textContent.replace(/^0/,''),what.textContent,what.textContent.endsWith('PE')?'put':'call',r.dataset.book,code,path.textContent,r.querySelector('.body p b').textContent,r.rs<0?'loss lost':'win won',from].join(' | ').toLowerCase();
++  for(const b of r.querySelectorAll('.sub b'))if(b.textContent==='0.00')b.className='';
++}
++const CARDS=[['Account trades',null,'318 in the day files, 16 in the event log only'],['Price paid','333 right','1 wrong. '+holes+' have a hole in the quotes'],['First bid estimate red',red.loss.join(' of '),'of the losers, and '+red.win.join(' of ')+' of the winners'],['Lost after ≥5% high',five+' of '+red.loss[1],'Among all losers']];
++[...document.querySelectorAll('.card')].forEach((c,i)=>{const [t,n,u]=CARDS[i];c.querySelector('small').textContent=t;if(n)c.querySelector('.num').textContent=n;c.querySelector('.sub').textContent=u});
++document.querySelector('.hint').append(' The counts above take every trade but the one with the wrong price. Document 195 counts 282 of the 334.');
++book.id='book';book.setAttribute('aria-label','Book that gave the trade');
++book.innerHTML='<option value="">Every book the account used</option>'+Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([n,c])=>'<option value="'+n+'">'+n+' · '+c+' trades</option>').join('');day.after(book);find.placeholder='Book, strike, call, 24 Dec, 09:28…';
++// A match starts at the start of a word; three letters or fewer must be the whole word (PE is not "peak", 4 Dec is not 24 Dec).
++const odd=c=>/[a-z0-9]/.test(c||' '),hit=(f,q)=>{for(let i=f.indexOf(q);i>=0;i=f.indexOf(q,i+1))if(!odd(f[i-1])&&(q.length>3||!odd(f[i+q.length])))return true;return !q};
++function apply(){let n=0,lost=0,sum=0;const q=find.value.toLowerCase().trim();for(const r of rows){r.hidden=!!((day.value&&day.value!==r.dataset.date)||(book.value&&book.value!==r.dataset.book)||(state.value&&!r.dataset.state.split(' ').includes(state.value))||!hit(r.facts,q));if(!r.hidden){n++;lost+=r.rs<0;sum+=r.rs}}document.querySelector('#count').textContent=lost+' lost of '+n+' · '+rs(sum)}
++for(const f of [day,book,state,find])f.addEventListener('input',apply);
++document.querySelector('#reset').addEventListener('click',()=>{day.value=book.value=state.value=find.value='';apply()});apply();
+ </script></html>
+\ No newline at end of file

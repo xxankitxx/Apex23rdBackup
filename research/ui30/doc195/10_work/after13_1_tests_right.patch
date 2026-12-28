@@ -1,0 +1,161 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -140,26 +140,30 @@
+     const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
+     const soft=[s.reconnects,s.blackout?.gaps_today].join('/');
+     let d=desks.get(id);
+-    // The feed keeps a price whose exchange stamp is up to two seconds older (feed_core.py px_ok).
+-    // Such a print is out of order, not a new session: ignore it and keep every dated test.
+-    if (repair() && d && d.hard === hard && d.soft === soft && now < d.t && d.t - now <= 2) {
++    // With the repair on, only the clock of the publications can say that time went back (a replay begun again). A trade
++    // stamped before the last one this chart took is out of order, however late, and also as the first one after a
++    // reconnect: leave it out, keep every dated test. A clock put back by up to two seconds is no new session either.
++    const late = repair() && d && d.hard === hard && now < d.t && s.published_s >= d.pub - 2;
++    if (d) d.pub = s.published_s;
++    if (late) {
+       if (levels.heard) tell(id,'kept',{why:'late print',by:d.t-now},s,ctx);
+       return d;
+     }
+     if (!d || d.hard !== hard || now < d.t) {
+       if (levels.heard) {
+-        const was=!d ? gone.get(id) : {...(d.hard===hard ? {why:'late print',by:d.t-now} :
++        const was=!d ? gone.get(id) : {...(d.hard===hard ? {why:repair()?'clock back':'late print',by:d.t-now} :
+           {why:['day','expiry','mode'].find((_,i)=>d.hard.split('/')[i]!==hard.split('/')[i])}),...state(d)};
+         gone.delete(id);
+         tell(id,was?'erased':'started',was??{why:'started'},s,ctx);
+       }
+-      d = {hard,soft,t:-1,serial:0,zones:[],bars:[],diff:[],pair:null,hist:[],gaps:0,since:now,gapAt:null,
++      d = {hard,soft,t:-1,pub:s.published_s,serial:0,zones:[],bars:[],diff:[],pair:null,hist:[],gaps:0,since:now,gapAt:null,
+         vol:new Map(),volS:0,ttq:null,book:new Map(),ladder:[],up:null,down:null,speed:null};
+       desks.set(id,d);
+     } else if (d.soft !== soft || now - d.t > 5 && !ctx?.heard || d.hold) {
+       // Reconnect or gap. Unseen prices cannot resolve a retest, so every
+       // rolling input restarts. A level that held on one side and is now
+-      // clearly through on the other was broken while unobserved.
++      // clearly through on the other was broken while unobserved. With the
++      // repair on that is a mark of its own and never a failed test.
+       const was=levels.heard ? {...(d.hold || (d.soft!==soft ? {why:'stream'} : {why:'no trade'})),silent:now-d.t,
+         ...state(d),undecided:0,unseen:0} : null;
+       d.soft=soft; d.hold=false; d.gaps++; d.since=now; d.gapAt=now;
+@@ -167,8 +171,11 @@
+       for (const z of d.zones) {
+         const from=z.arm || Math.sign((d.px ?? px) - z.p);
+         if (from && (px - z.p) * from <= -2 * z.w && z.reactions.some(r => r.side === from)) {
+-          z.fails.push({t:now, side:from, kind:'gap', speed:null});
+-          z.failures[from]++;
++          if (repair()) z.unseen = [...(z.unseen || []),{t:now, side:from}].slice(-12);
++          else {
++            z.fails.push({t:now, side:from, kind:'gap', speed:null});
++            z.failures[from]++;
++          }
+           if (was) was.unseen++;
+         }
+         if (was && z.touch !== null) was.undecided++;
+@@ -216,6 +223,7 @@
+       const distance = px - z.p;
+       z.reactions = z.reactions.filter(r => now - r.t < HORIZON);
+       z.fails = z.fails.filter(r => now - r.t < HORIZON);
++      if (z.unseen) z.unseen = z.unseen.filter(r => now - r.t < HORIZON);
+       if (z.touch !== null) {
+         if (distance * z.arm >= 2.5 * z.w && now - z.touch <= 90) {
+           record(z,z.arm,Math.abs(distance),now-z.touch);
+@@ -411,9 +419,9 @@
+     const t=s.fut_trade_stamp_s;
+     const elapsed=clock(s.now.slice(11,16))+Number(s.now.slice(-2))-OPEN;
+     const opened=Math.floor(s.published_s)-elapsed;
+-    // The exchange stamp runs up to two seconds ahead of this clock (engine: no trade age then).
++    // An exchange stamp up to five seconds ahead is this laptop's slow clock (engine: no trade age then; 24 Dec: 1.84 s).
+     // The price has already arrived, so it is dated at the publication and is not a gap.
+-    if (repair() && s.fut_trade_age_s==null && valid(t) && t>s.published_s && t-s.published_s<=2) return fresh(s.fut_age);
++    if (repair() && s.fut_trade_age_s==null && valid(t) && t>s.published_s && t-s.published_s<=5) return fresh(s.fut_age);
+     return fresh(s.fut_age) && fresh(s.fut_trade_age_s) &&
+       (t===undefined || (valid(t) && t>=opened && fresh(s.published_s-t)));
+   }
+@@ -441,8 +449,10 @@
+   // A level with no hold on its present side is a candidate, whatever its source.
+   const standing=v=>{
+     const visit=v.visit!==null?' · visit open '+stamp(v.visit):'';
+-    if(v.count)return 'demonstrated'+visit;
++    const passed=side=>v.z.unseen?.findLast(f=>f.side===side)?.t ?? -1;
++    if(v.count)return 'demonstrated'+(passed(v.side)>v.last?' · passed unseen '+stamp(passed(v.side)):'')+visit;
+     const through=v.z.fails.findLast(f=>f.side===-v.side&&f.kind!=='timeout');
++    if(passed(-v.side)>(through?.t ?? -1))return 'candidate · passed unseen '+stamp(passed(-v.side))+visit;
+     if(through)return 'candidate · broke '+stamp(through.t)+visit;
+     return (v.failed||v.stalled?'candidate · failed tests only':'candidate')+visit;
+   };
+@@ -468,19 +478,29 @@
+       }
+     };
+     let room=null,obstacle=null,d=null,candidates=0;
+-    // No trade for a few seconds while quotes keep arriving hides no price: only silence is a gap.
+-    const quoted=Number.isFinite(s.fut_age)&&s.fut_age>=0&&s.fut_age<=5, chart=repair()?desks.get('FUT'):null;
+-    if(chart){
+-      if(!quoted||now-(chart.heard??now)>5||now<chart.heard)
+-        chart.hold=chart.hold||unquoted(s)||{why:'not looked at'};
+-      chart.heard=now;
+-    }
+-    if(valid(s.fut_ltp)&&futureFresh(s)) {
++    // With the repair on, a gap is time this chart cannot vouch for: over five seconds between two quotes it looked at, or
++    // newer trades it could not use. Quotes that go on without a trade hide no price, nor does an older trade sent again.
++    // A publication that catches the quote half written (no age) is covered by the quote before it. Another futures month
++    // inherits nothing.
++    const month=source?.future?.expiry, priced=valid(s.fut_ltp)&&futureFresh(s);
++    if(repair() && month && (desks.get('FUT')?.month ?? month)!==month){forget('FUT',desks.get('FUT'),'futures month');desks.delete('FUT');}
++    const chart=repair()?desks.get('FUT'):null;
++    const quote=Number.isFinite(s.fut_age)&&s.fut_age>=0 ? s.published_s-s.fut_age : chart?.quote;
++    const known=!!chart && (priced || !(s.fut_trade_stamp_s>chart.stamp));
++    if(known){
++      if(!(quote-chart.quote<=5 && s.published_s-quote<=5))chart.hold=chart.hold||chart.missed||unquoted(s)||{why:'not looked at'};
++      chart.quote=quote;chart.missed=null;
++    }else if(chart){
++      chart.quote=Math.min(chart.quote,s.fut_trade_stamp_s);   // blind since that trade was made
++      chart.missed??=unread(s);
++    }
++    if(priced) {
+       const lag=s.fut_trade_stamp_s==null ? 0 : Math.max(repair()?0:-Infinity,Math.floor(s.published_s)-Math.floor(s.fut_trade_stamp_s));
+       const current=!!source && valid(source.made) && source.made<=s.published_s && s.published_s-source.made<=3.5 &&
+         source.generation===s.reconnects;
+-      d=observe(s,now-lag,s.fut_ltp,'FUT',{heard:!!chart,trade:s.fut_trade_stamp_s,quote:s.published_s-s.fut_age,lines:more?.matrix?.rows?.[0]?.slice(1),pivots:more?.futurePivots,
++      d=observe(s,now-lag,s.fut_ltp,'FUT',{heard:!!chart,trade:s.fut_trade_stamp_s,quote,lines:more?.matrix?.rows?.[0]?.slice(1),pivots:more?.futurePivots,
+         depth:current?source.context?.depth?.['NIFTY|FUT']:null});
++      d.quote=quote;d.stamp=Math.max(d.stamp ?? -Infinity,s.fut_trade_stamp_s ?? -Infinity);d.month=month||d.month;
+       active.add('FUT');
+       account(d,direction,.6);
+       candidates=d.ladder.filter(v=>!v.count).length;
+@@ -592,7 +612,8 @@
+     }
+     // A chart that misses a few publications keeps its dated record. The
+     // next sample restarts its rolling inputs. Forget it after the horizon.
+-    for(const [key,x] of desks) if(!active.has(key) && (now-x.t>HORIZON || desks.size>40)){forget(key,x,'out of view');desks.delete(key);}
++    for(const [key,x] of desks) if(!active.has(key) && ((repair()?Math.abs(now-x.t):now-x.t)>HORIZON ||
++      desks.size>40 && !(repair() && key==='FUT'))){forget(key,x,'out of view');desks.delete(key);}
+     // A zone may change sides or be recreated after a gap. Expose identity
+     // separately from price so a history never silently switches barriers.
+     const zoneView = z=>z?{level:z.z.p,count:z.count,strength:z.strength,distance:z.distance,
+@@ -1396,7 +1417,13 @@
+       return {price:px,support:zone(d.sup),resistance:zone(d.res)};
+     }finally{desks.delete(token);}
+   };
+-  levels.reset = (why='reset')=>{for(const [id,d] of desks)forget(id,d,why);cross.clear();reset();};
++  // With the repair on, every chart knows its own day, weekly expiry and mode and sees a clock that went back. What the model
++  // wipes for a reason (a fault flag, another account rule, a clock put right by a second) therefore only interrupts them.
++  levels.reset = why=>{
++    if(why && repair())return pause(why);
++    for(const [id,d] of desks)forget(id,d,why||'reset');
++    cross.clear();reset();
++  };
+   // An interruption is not a new session (docs 183 C-01). Every chart's next
+   // sample takes the gap branch of observe(): open visits are cancelled,
+   // rolling inputs restart, a defended level found clearly through is marked
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -808,7 +808,8 @@
+         active=''; records.clear(); stages.clear(); held=null; parked.clear();
+       }
+       for (const source of [window.ApexLevels,window.ApexStocks,window.ApexFlows]) {
+-        try { source?.reset?.(why); } catch { /* advisory only */ }
++        // The reason goes along: the level charts, which keep their own day, expiry and mode, need no wipe for some of them.
++        try { source?.reset?.(why||'scope'); } catch { /* advisory only */ }
+       }
+     }
+     function interrupt(why='',at) {

@@ -1,0 +1,25 @@
+23 Dec: restarts the file shows 1453
+    flat tests kept no trade for over 5 s 603
+    flat erased late print 520
+    held tests kept no trade for over 5 s 201
+    held erased late print 116
+    flat tests kept not explained 7
+    flat erased not explained 5
+    held tests kept not explained 1
+    a tested level stood in the reading just before {('flat', 'erased'): 10, ('held', 'tests kept'): 3, ('flat', 'tests kept'): 9, ('held', 'erased'): 3}
+24 Dec: restarts the file shows 897
+    flat erased late print 331
+    held erased late print 250
+    held tests kept no trade for over 5 s 153
+    flat tests kept no trade for over 5 s 130
+    flat erased not explained 25
+    flat tests kept not explained 3
+    held tests kept whole feed broke (already recorded) 2
+    flat tests kept stamp ahead of the laptop 2
+    held tests kept not explained 1
+    a tested level stood in the reading just before {('flat', 'erased'): 15, ('held', 'erased'): 16, ('held', 'tests kept'): 17}
+both days {'late print': 1217, 'no trade for over 5 s': 1087, 'not explained': 42, 'whole feed broke (already recorded)': 2, 'stamp ahead of the laptop': 2} | the file itself names the cause of 2 of 2350
+control, 23 Dec, neighbours 1 s apart without a restart: 2322 | a late print between them 10.1% | no trade for over 5 s 9.2%
+control, 23 Dec, neighbours about 5 s apart without a restart: 1153 | a late print between them 29.6% | no trade for over 5 s 23.5%
+control, 24 Dec, neighbours 1 s apart without a restart: 3634 | a late print between them 11.0% | no trade for over 5 s 5.1%
+control, 24 Dec, neighbours about 5 s apart without a restart: 667 | a late print between them 30.3% | no trade for over 5 s 11.5%

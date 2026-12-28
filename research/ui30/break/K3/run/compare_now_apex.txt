@@ -1,0 +1,88 @@
+held seconds 139 of 139 | sold 58 | not bought 0 | figures compared 5851
+ ok held book name                 139 compared     0 differ     0 one or two publications behind
+ ok held option                    139 compared     0 differ     0 one or two publications behind
+ ok held lots, expiry              139 compared     0 differ     0 one or two publications behind
+ ok held HOLDING                   139 compared     0 differ     0 one or two publications behind
+ >> held total                     139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ >> held answered                  139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ ok held word                      139 compared     0 differ     0 one or two publications behind
+ ok held FOR                       139 compared     0 differ     1 one or two publications behind
+ >> held AGAINST                   139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ >> held profit rupees             139 compared    18 differ     2 one or two publications behind
+        while silent or paused 18, answers missing after a silence 0, other 0
+ >> held profit per cent           139 compared    31 differ     0 one or two publications behind
+        while silent or paused 21, answers missing after a silence 0, other 10
+        now_apex 09:43:52 "+12.4 %" must ["+12.5 %","+12.5 %"] gap 950
+        now_apex 09:45:03 "+14.8 %" must ["+14.9 %","+14.9 %"] gap 998
+        now_apex 09:45:50 "+18.7 %" must ["+18.8 %","+18.8 %"] gap 999
+ ok held best                      139 compared     0 differ     0 one or two publications behind
+ >> held if sold now               139 compared    20 differ    46 one or two publications behind
+        while silent or paused 16, answers missing after a silence 1, other 3
+        now_apex 09:43:41 "If sold now, after charges about +₹9,568" must ["If sold now, after charges about +₹9,567"] gap 987
+        now_apex 09:43:59 "If sold now, after charges about +₹10,949" must ["If sold now, after charges about +₹10,950"] gap 1109
+        now_apex 09:44:07 "If sold now, after charges about +₹9,727" must ["If sold now, after charges about +₹9,726"] gap 1000
+ >> held charges in and out        139 compared    12 differ     0 one or two publications behind
+        while silent or paused 11, answers missing after a silence 0, other 1
+        now_apex 09:43:38 "Break-even about 136.09 · charges ₹298" must ["not known yet","₹295","₹296","₹297"] gap 999
+ ok held break-even price          139 compared     0 differ     0 one or two publications behind
+ ok held about, by the fill        139 compared     0 differ     0 one or two publications behind
+ >> held given back of the best    139 compared    30 differ     2 one or two publications behind
+        while silent or paused 18, answers missing after a silence 0, other 12
+        now_apex 09:44:02 "best +₹12,195 ▼ ₹1,216" must ["₹1,215","₹1,215"] gap 1001
+        now_apex 09:44:13 "best +₹12,195 ▼ ₹1,502" must ["₹1,501","₹1,501"] gap 978
+        now_apex 09:45:29 "best +₹17,808 ▼ ₹1,216" must ["₹1,215","₹1,215"] gap 1001
+ >> held price now                 139 compared    18 differ     2 one or two publications behind
+        while silent or paused 18, answers missing after a silence 0, other 0
+ ok held price paid                139 compared     0 differ     0 one or two publications behind
+ ok held stop                      139 compared     0 differ     0 one or two publications behind
+ ok held target                    139 compared     0 differ     0 one or two publications behind
+ ok held time held                 139 compared     0 differ     0 one or two publications behind
+ ok held leaves in                 139 compared     0 differ     0 one or two publications behind
+ >> held capital                   139 compared    18 differ     4 one or two publications behind
+        while silent or paused 18, answers missing after a silence 0, other 0
+ >> held header profit             139 compared    18 differ     4 one or two publications behind
+        while silent or paused 18, answers missing after a silence 0, other 0
+ ok held today card                139 compared     0 differ     0 one or two publications behind
+ >> held tile evidence             139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ >> held tile forecast             139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ >> held tile push                 139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ ok held tile direction            139 compared     0 differ     0 one or two publications behind
+ >> held tile books                139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ >> held tile chart                139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ ok held tile holding up           139 compared     0 differ     0 one or two publications behind
+ >> held tile past                 139 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 1, other 0
+ ok held tile 2 minutes            139 compared     0 differ     0 one or two publications behind
+ ok sold header profit              58 compared     0 differ     0 one or two publications behind
+ ok sold capital                    58 compared     0 differ     0 one or two publications behind
+ ok sold book name                  58 compared     0 differ     0 one or two publications behind
+ ok sold option                     58 compared     0 differ     0 one or two publications behind
+ ok sold lots, expiry               58 compared     0 differ     0 one or two publications behind
+ ok sold SOLD                       58 compared     0 differ     0 one or two publications behind
+ ok sold result rupees              58 compared     0 differ     0 one or two publications behind
+ >> sold result per cent            58 compared    58 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 58
+        now_apex 09:45:57 "" must ["+21.4 %"] gap 1251
+        now_apex 09:46:16 "" must ["+21.4 %"] gap 1004
+        now_apex 09:46:36 "" must ["+21.4 %"] gap 989
+ ok sold best after both charges    58 compared     0 differ     0 one or two publications behind
+ ok sold given back of the best     58 compared     0 differ     0 one or two publications behind
+ ok sold the day's best             58 compared     0 differ     0 one or two publications behind
+ ok sold receipt                    58 compared     0 differ     0 one or two publications behind
+ ok sold times                      58 compared     0 differ     0 one or two publications behind
+ ok sold today line                 58 compared     0 differ     0 one or two publications behind
+ ok sold price paid                 58 compared     0 differ     0 one or two publications behind
+ >> sold price at the sale          58 compared    58 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 58
+        now_apex 09:45:57 "NOW 165.35" must ["NOW 165.25"] gap 1251
+        now_apex 09:46:16 "NOW 165.35" must ["NOW 165.25"] gap 1004
+        now_apex 09:46:36 "NOW 165.35" must ["NOW 165.25"] gap 989
+ ok sold total at the sale          58 compared     0 differ     0 one or two publications behind

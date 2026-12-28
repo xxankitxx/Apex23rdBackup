@@ -1,0 +1,3 @@
+import fs from 'node:fs';import zlib from 'node:zlib';const [,,file,...keys]=process.argv;const L=zlib.gunzipSync(fs.readFileSync(`${process.env.K3OUT}/${file}.jsonl.gz`)).toString().trim().split('\n').filter(l=>l.startsWith('["P"')).map(x=>JSON.parse(x));
+const hh=t=>new Date((t/1000+19800)*1000).toISOString().slice(11,19);const max=+(process.env.MAX||12);
+for(const k of keys){const v=[];for(const r of L)if(k in r[2])v.push([hh(r[1]),r[2][k]]);console.log('\n'+k,'changes',v.length);const st=Math.max(1,Math.ceil(v.length/max));for(const x of v.filter((_,i)=>i%st===0||i===v.length-1))console.log('  ',x[0],JSON.stringify(x[1]).slice(0,+(process.env.W||300)));}

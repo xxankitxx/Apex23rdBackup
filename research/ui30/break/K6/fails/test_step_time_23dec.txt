@@ -1,0 +1,62 @@
+...F...                                                                  [100%]
+================================== FAILURES ===================================
+_________________ test_trade_path_code_is_loaded_at_the_start _________________
+
+tmp_path = WindowsPath('C:/Users/Ankit Madhogaria/AppData/Local/Temp/pytest-of-Ankit Madhogaria/pytest-511/test_trade_path_code_is_loaded0')
+
+    def test_trade_path_code_is_loaded_at_the_start(tmp_path):
+        code = ("import sys; from apex import engine_main as em; assert em._preload_trade_path() is True; "
+                f"assert all('apex.engine.' + m in sys.modules for m in {TRADE_PATH!r}); "
+                "sys.modules['apex.engine.reach'] = None; import apex.engine; del apex.engine.reach; "
+                "assert em._preload_trade_path() is False; print('OK')")
+        import os
+        env = dict(os.environ, APEX_DATA=str(tmp_path))
+>       r = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_step_time_23dec.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:556: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:1219: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: 1 args: ['C:\\Users\\Ankit Madhogaria\\AppData\\Local\\P...>
+input = None, endtime = 77349.721425, orig_timeout = 120
+
+    def _communicate(self, input, endtime, orig_timeout):
+        # Start reader threads feeding into a list hanging off of this
+        # object, unless they've already been started.
+        if self.stdout and not hasattr(self, "_stdout_buff"):
+            self._stdout_buff = []
+            self.stdout_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stdout, self._stdout_buff))
+            self.stdout_thread.daemon = True
+            self.stdout_thread.start()
+        if self.stderr and not hasattr(self, "_stderr_buff"):
+            self._stderr_buff = []
+            self.stderr_thread = \
+                    threading.Thread(target=self._readerthread,
+                                     args=(self.stderr, self._stderr_buff))
+            self.stderr_thread.daemon = True
+            self.stderr_thread.start()
+    
+        if self.stdin:
+            self._stdin_write(input)
+    
+        # Wait for the reader threads, or time out.  If we time out, the
+        # threads remain reading and the fds left open in case the user
+        # calls communicate again.
+        if self.stdout is not None:
+            self.stdout_thread.join(self._remaining_time(endtime))
+            if self.stdout_thread.is_alive():
+>               raise TimeoutExpired(self.args, orig_timeout)
+E               subprocess.TimeoutExpired: Command '['C:\\Users\\Ankit Madhogaria\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', '-B', '-c', "import sys; from apex import engine_main as em; assert em._preload_trade_path() is True; assert all('apex.engine.' + m in sys.modules for m in ('conditions', 'premium_plan', 'feature_quality', 'reach', 'weather5', 'holdtwin')); sys.modules['apex.engine.reach'] = None; import apex.engine; del apex.engine.reach; assert em._preload_trade_path() is False; print('OK')"]' timed out after 120 seconds
+
+C:\Users\Ankit Madhogaria\AppData\Local\Programs\Python\Python313\Lib\subprocess.py:1640: TimeoutExpired
+=========================== short test summary info ===========================
+FAILED tests/test_step_time_23dec.py::test_trade_path_code_is_loaded_at_the_start

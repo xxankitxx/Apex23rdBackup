@@ -1,0 +1,16 @@
+pos apex_edge 25400 PE 845 154.05 154.06153846153848 82.24 sweep | hero 145.8 146.15 voice hold near {"nearest":null}
+whole quantity -> Net if sold −₹5,000 · 845/845 units · 1s ago | live | card: If sold now, after charges −₹5,000
+bids for 390 of 845 -> Net if sold unknown · 390/845 units · 1s ago | short | card: Bids seen take only 390 of 845
+bids for 0 -> Net if sold unknown · 0/845 units · 1s ago | short | card: Bids seen take only 0 of 845
+top only, 65 units -> Net if sold unknown · 65/845 units · 1s ago | short | card: Bids seen take only 65 of 845
+whole, other quantity (two orders) -> Net if sold −₹1,23,457 · 845/845 units · 1s ago | live | card: If sold now, after charges −₹1,23,457
+debit of another fill -> Net if sold unknown · 845/845 units · 1s ago | live | card: Bids seen take only 845 of 845
+priced before the purchase -> Net if sold unknown | unknown | card: If sold now: waiting for bids
+unpriced -> Net if sold unknown · 845/845 units · 1s ago | live | card: Bids seen take only 845 of 845
+4 s old -> Net if sold −₹5,000 · 845/845 units · 4s ago | old | card: If sold now, after charges −₹5,000
+12 s old -> Net if sold unknown | unknown | card: If sold now, after charges −₹5,000 · 12 s old
+net exactly 0 -> Net if sold ₹0 · 845/845 units · 1s ago | live | card: If sold now, after charges ₹0
+net -0.4 -> Net if sold ₹0 · 845/845 units · 1s ago | live | card: If sold now, after charges ₹0
+no file -> Net if sold unknown | unknown | card: If sold now: waiting for bids
+● HOLDING 25400 PUT  | NOW 146.05 STOP 138.65 | If sold now: waiting for bids
+voice panel 

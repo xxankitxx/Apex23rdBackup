@@ -1,0 +1,9 @@
+{
+ "apex/static/live-card.js": "44a44eeaf63a82f33323008def990feeeffbccd3",
+ "apex/static/live-card.css": "92b494cf47b44acc4d0f32ec116698becf431252",
+ "apex/static/score-trail.js": "25a5da77f81275b0c58b38ad148a337bb64bc9da",
+ "apex/static/score-trail.css": "49ea876fc81df3e0840c0919de7010e25dd2f498",
+ "tests/live_card_25dec.cjs": "11105bfd772b8a729fd9431087ad8023c2582732",
+ "tests/mend_25dec.cjs": "c14d31c5856e69abc2765a220584686d9808c1be",
+ "tests/test_live_card_25dec.py": "c85a8102ab55212a2106e789270be9acf32cf97f"
+}

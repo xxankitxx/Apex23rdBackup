@@ -1,0 +1,26 @@
+strike_levels: D:\ApexOptions\research\ui30\doc195\07_work\new\strike_levels.py
+engine_main: D:\ApexOptions\research\ui30\doc195\07_work\new_restart\engine_main.py
+rootdir: D:\ApexOptions
+plugins: anyio-4.13.0
+collected 5 items
+
+tests\test_weather_v3.py .....                                           [100%]
+
+======================== 5 passed in 76.66s (0:01:16) =========================
+
+real	2m34.834s
+user	0m0.310s
+sys	0m1.171s
+strike_levels: D:\ApexOptions\research\ui30\doc195\07_work\new\strike_levels.py
+engine_main: D:\ApexOptions\research\ui30\doc195\07_work\new_restart\engine_main.py
+rootdir: D:\ApexOptions
+plugins: anyio-4.13.0
+collected 9 items
+
+tests\test_weather_v5.py .........                                       [100%]
+
+======================== 9 passed in 71.04s (0:01:11) =========================
+
+real	2m25.157s
+user	0m0.419s
+sys	0m1.045s

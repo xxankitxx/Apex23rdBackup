@@ -1,0 +1,9 @@
+file:///D:/ApexOptions/research/ui30/agents/14_work/cdp.mjs:5
+ const ws=new WebSocket(t.webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
+                          ^
+
+TypeError: Cannot read properties of undefined (reading 'webSocketDebuggerUrl')
+    at chrome (file:///D:/ApexOptions/research/ui30/agents/14_work/cdp.mjs:5:27)
+    at async file:///D:/ApexOptions/research/ui30/agents/14_work/shoot.mjs:5:9
+
+Node.js v24.22.1

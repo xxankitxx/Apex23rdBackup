@@ -1,0 +1,230 @@
+## Title and links
+5¦N¦none¦Five companion files are linked: trade review, day results, account rows, whole-quantity checkpoints, calculation notes¦-¦-
+## Decision in one page
+9¦J¦none¦Document 194 looked inside only eight trades; its wider counts came from saved end points¦none: 194 l.137 to 242 says the same¦-
+9¦N¦01, 02¦One-second bid and ask were joined to EVERY closed book record, 46 dates, 19 Oct to 24 Dec¦195 itself, l.27: 129 of the 51,122 have no usable quote¦-
+9¦N¦14¦Option levels as saved at the purchase were tested on 40 dates¦-¦-
+9¦J¦none¦No replay, service, setting, deployment or order was involved¦-¦-
+11¦N¦03¦The first possible sale was a loss in 88 of 108 wins (81.5 %)¦-¦-
+11¦N¦03¦... and in 143 of 174 losses (82.2 %)¦-¦-
+11¦N¦03¦That first mark includes spread and charges¦-¦-
+11¦N¦03¦Middle first mark: about -0.44 % for winners, -0.40 % for losers¦-¦-
+11¦J¦03¦An early red number alone is almost useless¦-¦-
+12¦J¦03, 26¦Bids that stay weak tell more than the first mark¦195 itself: "persistently" rests on one reading at one minute¦-
+12¦N¦03¦80 trades were still red at about one minute with the whole quantity shown; 64 of them lost¦-¦-
+12¦N¦03, 26¦Their real sales were together about Rs 47,456 better than those one-minute marks¦K11¦-
+12¦J¦03¦A few large recoveries weighed more than the many losses¦-¦-
+12¦I¦03¦No early-exit rule may be credited with a profit from its hit rate¦-¦-
+13¦J¦04¦A missed profitable sale and a bad purchase are different things¦-¦B04
+13¦N¦04¦Of 174 losses, 33 never had a positive sale at the best bid¦K2¦-
+13¦N¦04¦84 had a small profit in reach, but never a bid 5 % up¦-¦-
+13¦N¦04¦57 saw a bid 5 % or more above the purchase¦K3¦-
+13¦N¦04¦With the whole quantity at the best bid it is still 50¦-¦-
+13¦J¦04¦A price on the screen can vanish before an order fills¦-¦-
+14¦J¦05¦Buying cheaper would usually have made a loss smaller and rarely removed it¦K10¦-
+14¦N¦05¦172 losses had an offer for the whole quantity within the first minute¦-¦-
+14¦N¦05¦155 of them became cheaper¦K10¦-
+14¦N¦05¦Only 24 fell enough to remove the loss¦-¦-
+14¦J¦04, 05¦The other losses need another explanation¦-¦-
+15¦J¦04¦There are two kinds of giving profit back: the account's after closed trades, and one trade's while it is held¦-¦B04
+15¦N¦04¦29 sessions were above zero on closed trades at some time¦-¦-
+15¦N¦04¦12 of these ended at or below zero¦-¦-
+16¦J¦08, 09¦The live support and resistance score hardly uses its 15 points¦-¦-
+16¦N¦09¦8,140 unpaused publications while a trade was held, 23 and 24 Dec¦K19¦-
+16¦N¦09¦Only 253 of them gave one point or more¦-¦-
+16¦N¦09¦None reached three points¦195 itself: true only while a trade was held; seven rows without a trade went above three (3.47 at most)¦-
+16¦N¦09¦Only six held a tested futures support and a tested resistance at the same time¦-¦-
+16¦N¦09, 11¦No change of balance over 30 seconds or five minutes was ever recorded¦-¦B11a
+16¦J¦11¦The comparison the owner asked for is practically absent¦-¦B11a
+17¦J¦17¦Strongest upgrade: keep "will it be reached", "will it hold" and "does it pay" apart¦-¦B22
+17¦N¦17¦The forecast of reaching a level beat a simpler distance yardstick on each of 18 December dates¦195 itself, l.233: that yardstick has five readings, not distance alone¦-
+17¦N¦18¦It did not forecast better whether a reached level holds¦-¦-
+17¦J¦18¦At the touch, the place inside the zone gives most of the information¦-¦-
+17¦J¦18¦Order queue and price readings add no dependable skill¦-¦-
+17¦P¦08, 22¦The screen must show these three apart¦-¦B22
+19¦J¦none¦No profitable replacement strategy is claimed¦-¦-
+19¦J¦none¦No historical orders were made again¦-¦-
+19¦J¦none¦All-in size, time rules, champion and shadow accounts are unchanged¦-¦-
+## 1 What was analysed
+25¦N¦01¦48 ledger files, 46 of them with trades¦-¦-
+25¦N¦01¦51,122 closed trades¦K1¦-
+25¦N¦01¦170 named books¦193 l.3: 171 books and accounts (one of them, mem_brk, never traded: 193 l.164)¦-
+25¦J¦06¦The records depend on one another: twins and competing rules¦-¦-
+26¦N¦01¦318 exported closes on 44 dates¦194 l.137 counts 310: 23 and 24 Dec are left out there¦-
+26¦N¦01¦16 more trades inferred for two dates¦K7¦-
+26¦I¦06¦Never count a second book because its trade is the same¦-¦-
+27¦N¦02¦46 price tables, one row for each contract and second¦-¦-
+27¦N¦02¦50,993 book rows have a usable quote while held¦-¦-
+27¦N¦02¦123 had no full second in between¦-¦-
+27¦N¦02¦Six had no usable quote¦-¦-
+27¦N¦02¦All 334 account trades have quotes¦-¦-
+27¦J¦02¦The prices are neither every trade nor the full order book¦-¦-
+28¦N¦14¦48,993 book rows carry saved levels¦-¦-
+28¦N¦14, 20¦228 of the 334 account rows carry them¦-¦-
+28¦N¦14¦The study of option levels covers 28 Oct to 24 Dec, 40 dates¦-¦-
+29¦N¦07, 19¦65,732 logged breaks on 40 dates before any filter¦-¦-
+29¦J¦19¦Crossing a line is not the same as a move that pays¦-¦-
+30¦N¦09¦Only two complete files of the live recorder, 23 and 24 Dec, 45,919 records¦none: 194 l.45 uses 45,877 of the same records and sets 42 aside¦-
+30¦J¦09¦No older live readings were made up¦-¦-
+32¦N¦01¦2 Nov: four entry numbers fit c20_9x, c20_9v and RAW¦-¦-
+32¦N¦01¦These three ledgers are the same, so only c20_9x is used¦-¦-
+32¦N¦01¦9 Nov: twelve entry numbers fit only the conductor¦-¦-
+32¦N¦01¦The match rounds the purchase time as apex/engine/commentary.py line 137 does¦-¦-
+32¦J¦01, 25¦The 16 are inferences with evidence, not exported rows¦K7¦no; ready: 25_work/missing_export_v2.patch (writes the two missing exports)
+32¦N¦01¦Three other open-trade pictures of 2 Nov have no sale¦-¦-
+32¦N¦01¦The exports of 17 and 18 Oct were empty¦-¦-
+32¦N¦01¦The extra price file of 20 Oct has 224 bytes, no ledger and no price table¦-¦-
+32¦J¦01¦There is no ground to add a trade from it¦-¦-
+34¦N¦01¦Older 326 trades: recorded quantity and prices, less the charges valid on their date¦K9¦-
+34¦N¦01¦The eight trades of 23 and 24 Dec use the account's own net result¦-¦-
+34¦N¦01¦Charges = 1.18 x (Rs 20 x slices + 0.0003563 x value) + 0.00003 (purchase) or 0.0015 (sale) x value¦-¦-
+34¦N¦01¦Slices follow apex/config.py 49-64 and apex/engine/summit_entry.py 33-36¦-¦-
+34¦J¦01¦Lots are held fixed; capital, later lots and missing fills are not worked out again¦-¦-
+34¦J¦01¦The older figure is no broker statement and no corrected curve¦-¦-
+34¦N¦01¦Nine results that were not negative become negative¦-¦-
+38¦N¦01¦Exported rows only: 318 trades, 199 lost, 119 won, +43,087.80¦K6¦-
+39¦N¦01¦Inferred dates: 16 trades, 7 lost, 9 won, +98,262.75¦-¦-
+40¦N¦01¦Together: 334 trades, 206 lost, 128 won, +141,350.55¦K9¦-
+41¦N¦01¦October: 116 trades, 77 lost, 39 won, -32,918.23¦-¦-
+42¦N¦01¦November: 122 trades, 75 lost, 47 won, +264,541.74¦-¦-
+43¦N¦01¦December to the 24th: 96 trades, 54 lost, 42 won, -90,272.95¦-¦-
+45¦N¦01¦Only 17 of the 46 days were positive¦K5¦-
+45¦N¦01¦For exports alone 15 of 44 were positive¦-¦-
+45¦N¦01¦The inferred days bring most of the surplus¦-¦-
+45¦I¦01¦Never quote the combined number without the exported-only one¦-¦-
+45¦N¦01¦Day figures are rounded and differ by a few paise¦-¦-
+45¦N¦01¦The rules changed much; the two-book account began on 24 Dec¦-¦-
+45¦J¦01¦Neither old gains nor old losses test today's pair¦-¦-
+## 1 Quote reliability
+49¦C¦02¦The price archive keeps the last value of a second and can carry old fields forward (px_extract.py)¦-¦no; ready: 02_work/archive_fix/archive_fix.patch (archive only)
+49¦N¦02¦A quote counts only with age 0, sizes above 0, 0 < bid <= ask and ask at most 1.05 x bid¦-¦-
+49¦J¦02¦Even age 0 does not prove that every field was fresh¦-¦-
+49¦N¦02¦Only whole seconds strictly between purchase and sale are used¦-¦-
+49¦N¦02¦A mark is timed at the end of its second¦-¦-
+49¦N¦02¦Twenty older trades have no sale time; purchase time plus holding time is used¦-¦-
+49¦N¦02¦The file marks that choice¦-¦-
+51¦N¦02¦Strict check: no recorded gap, price within 1 %, 80 % of the seconds, no gap over 10 s, first quote within 5 s¦-¦-
+51¦J¦02¦It is a look back at the data, not a rule for decisions¦-¦-
+51¦N¦02¦282 of 334 trades pass¦-¦-
+51¦N¦02¦36 of the 52 others had a price that did not match¦-¦-
+51¦N¦02¦The rest had gaps, some had both¦-¦-
+51¦N¦02¦The 09:33 winner of 23 Dec misses the check at 1.0784 %¦-¦-
+51¦J¦02¦Document 194's detail for that trade stays useful¦-¦-
+51¦J¦02¦A mismatch may come from different clocks or price bases¦-¦-
+51¦N¦02¦The first record of 19 Oct is off by 17.78 %¦-¦-
+51¦I¦02¦Do not fit a trading rule to these records¦-¦-
+53¦N¦02¦Two marks: all units at the best bid, and only where enough units are shown¦-¦-
+53¦J¦02¦Neither is an executed sale¦-¦-
+53¦J¦02¦Clock, spread, shown quantity and old fields are the doubts¦-¦-
+53¦I¦02¦Do not join these marks with document 194's two-day depth figures¦-¦-
+## 2 Why a trade is red
+59¦N¦03¦Usable trades: Oct 100, Nov 105, Dec 77, together 282¦-¦-
+60¦N¦03¦Winners and losers: 33/67, 41/64, 34/43, together 108/174¦-¦-
+61¦N¦03¦First mark red: 79, 85, 67, together 231¦-¦-
+62¦N¦03¦Winners whose first mark was red: 24, 34, 30, together 88¦-¦-
+63¦N¦04¦Losses without one positive sale at the best bid: 17, 5, 11, together 33¦K2¦-
+64¦N¦04¦Losses after a bid 5 % up or more: 13, 32, 12, together 57¦K3¦-
+65¦N¦04¦Of those 10 % up or more: 3, 17, 4, together 24¦K3¦-
+66¦N¦03¦Winners that were 5 % or more under the purchase on the bid: 2, 17, 14, together 33¦K8¦-
+68¦N¦03¦The cost of crossing is about quantity x (paid less bid), before charges and price moves¦-¦-
+68¦N¦03¦260 of all 334 first marks were negative¦-¦-
+68¦J¦03¦In the checked group the first red mark hardly separates winners from losers¦-¦-
+68¦N¦03¦Whole quantity shown within 5 s (194 trades): first mark red in 51 of 72 winners and 103 of 122 losses¦-¦-
+68¦P¦03¦Track this stricter comparison separately¦-¦no: counted once by 03, nothing counts it nightly
+70¦N¦04¦In 33 losses no bid ever covered the cost¦-¦-
+70¦N¦04¦In another 84 no bid was ever 5 % up¦-¦-
+70¦P¦04¦Check lost momentum, falling volatility and dependence on one print¦-¦no: a study; 04 has counted all three
+70¦J¦04¦A small profit in a wide spread is not a steady market¦-¦-
+70¦N¦04¦130 of the 174 losses once had a positive sale for the whole quantity¦-¦-
+70¦N¦04¦The other 44 mix real weakness and unknown quantity¦-¦-
+72¦N¦04¦57 losses were 5 % up, 24 of them 10 % up¦K3¦-
+72¦N¦04¦18 trades were sold by BE_LOCK, seven lost, all seven had been 5 % up¦-¦-
+72¦N¦04¦17 Nov 10:17:29, 25350 call: paid 84.80, about +25,414 for the whole quantity, sold 84.50, about -860¦-¦-
+72¦P¦04¦Find out which price arms the lock: rule price, full bid, account result or purchase price¦-¦yes: answered by 04; the card now writes LOCKED with the price it locks (app.js 1720)
+72¦J¦04¦A break-even price can fail after spread, charges and delay¦-¦B05
+72¦J¦04¦These old trades show no defect in today's pair¦-¦-
+74¦J¦03¦A trade can start badly and still be worth keeping¦-¦-
+74¦N¦03¦A mark counts if it is at most 3 s old at the checkpoint; sold trades leave the count¦-¦-
+74¦J¦03¦A red minute goes with a bad end, but that alone cannot value an exit¦-¦-
+78¦N¦03¦After 5 s: red 61 of 199 won, not red 47 of 82 won¦-¦-
+79¦N¦03¦After 15 s: red 57 of 182 won, not red 51 of 98¦-¦-
+80¦N¦03¦After 30 s: red 46 of 152 won, not red 59 of 116¦-¦-
+81¦N¦03¦After 60 s: red 31 of 135 won, not red 72 of 117¦-¦-
+82¦N¦03¦After 120 s: red 27 of 98 won, not red 69 of 114¦-¦-
+83¦N¦03¦After 300 s: red 17 of 65 won, not red 56 of 85¦-¦-
+84¦N¦03¦After 600 s: red 11 of 38 won, not red 38 of 58¦-¦-
+86¦N¦03¦At one minute 25 losses and five wins had closed¦-¦-
+86¦N¦03¦The other 252 all had a mark at the best bid¦-¦-
+86¦N¦03¦Only 151 had a bid for the whole quantity¦K20¦-
+86¦J¦03¦The comparison is worse for weak trades, but very lopsided¦-¦-
+90¦N¦03¦Red at 60 s on the whole quantity: 64 of 80 lost; 27 of 80 ended better; middle change -3.12 %; sum +47,456¦K11¦-
+91¦N¦03¦Not red at 60 s: 23 of 71 lost; 35 of 71 ended better; middle change about 0 %; sum +78,324¦-¦-
+93¦J¦03¦That sum is a difference between marks, not a profit¦-¦-
+93¦N¦03, 20¦8 Dec 10:09:01: from about -957 to about +91,603¦K11¦-
+93¦N¦03¦Without this one trade the sum changes its sign¦-¦-
+93¦N¦03¦15 Dec 09:47:06: from -13,461 to +43,690¦-¦-
+93¦N¦03¦24 Dec 09:28 put: from -4,345 to +20,810 net¦-¦-
+93¦I¦03¦Weakness is a reason to look at the trade, never alone an order to sell¦-¦-
+## 2 Broken support
+97¦N¦20¦20 of the 80 red trades had no lower level saved¦-¦-
+97¦N¦20¦35 had already been offered below their support; 28 lost, seven won¦-¦-
+97¦N¦20¦25 had not; 18 lost, seven won¦-¦-
+97¦N¦20¦The 35 improved by about Rs 83,832 from mark to sale, through a few large recoveries¦-¦-
+97¦J¦20¦The test is crude: no persistence, no margin, no coming back¦-¦-
+97¦J¦20¦It shows why a short dip must be told apart from staying below a zone¦-¦-
+99¦N¦20¦8 Dec 25900 call: paid 117.60, support 114.20 crossed after 9.9 s, resistance 118.75 passed after 64.9 s¦K11¦-
+99¦J¦20¦A rule with one crossing would have called this big winner broken¦-¦-
+100¦N¦20¦15 Dec 25950 put: paid 103.60, support 95.25 crossed after 58.8 s, 108.65 passed after 220.8 s¦-¦-
+101¦N¦20¦21 Dec 25650 put: paid 123.40, support 120.65 crossed after 20.8 s, 127.85 passed after 272.8 s¦195 itself: this trade is not one of the 80 of this paragraph¦-
+101¦N¦04, 20¦The same trade reached +15,051 and ended near -9,605 by its hard stop¦K12¦-
+101¦J¦20¦A single label "good entry" would hide this path¦-¦-
+## 3 Buying cheaper
+105¦N¦05¦The review gives the lowest offer in the first 30, 60 and 120 s, and the same for the whole quantity¦-¦-
+105¦J¦05¦The useful question: what could justify waiting, and what is missed by it¦-¦-
+107¦N¦05¦155 of 172 losses became cheaper within 60 s¦K10¦-
+107¦N¦05¦Middle saving Rs 3.30 a unit¦-¦-
+107¦N¦05¦Middle saving needed Rs 9.075 a unit¦-¦-
+107¦N¦05¦Only 24 reached it¦-¦-
+107¦N¦05¦Four of the losers had been 5 % up before the cheaper offer came¦-¦-
+108¦N¦05¦A cheaper offer also came in 74 of 107 winners¦-¦-
+108¦N¦05¦A rule that insists on a cheaper price could miss 33 winners¦K10¦-
+109¦N¦05¦Stricter group (a minute held, ten offers): 119 of 133 losses became cheaper¦-¦-
+109¦N¦05¦Only 18 reached the needed saving¦-¦-
+109¦N¦05¦66 of 90 winners became cheaper too¦-¦-
+111¦J¦05¦It is a look back, a test of size only¦-¦-
+111¦J¦05¦A lower price after a turn may mean that the reason for the trade is gone¦-¦-
+111¦J¦05¦A lower price changes lots, charges and later trades¦-¦-
+111¦N¦23¦The exchange's page explains price-time priority and partial fills¦-¦-
+111¦J¦23¦A touched price is not a fill¦-¦-
+113¦P¦05, 21¦At the decision, compare the offers for the whole quantity, the bids, the next obstacle and the break-even price¦K18¦partly: break-even price, cost in and out and the full sale now are on the card (live-card.js 135); the next purchase is not
+113¦P¦21, 22¦If the book cannot price the quantity, give a lower bound and name the rest¦-¦partly: for the sale (insight-model.js 262 "covers x of y units"); not for a purchase
+113¦I¦05¦Do not invent a discount¦-¦-
+113¦J¦05¦The best price needs the chance of a fill and the value of the trade given a fill¦K10¦-
+113¦J¦05¦A low bid is filled most easily when the trade is failing¦-¦-
+## 4 Giveback and other books
+117¦N¦04¦29 of 46 days were above zero on closed trades at some time¦-¦-
+117¦N¦04¦20 of them ended below that high¦-¦-
+117¦N¦04¦12 ended at or below zero, six of them among the 18 December days¦-¦-
+117¦N¦04¦Days that were never positive are measured from zero and are not in the 20 and 12¦-¦-
+121¦N¦04¦8 Dec: high 227,620.37, close 69,393.73, fall 158,226.64¦-¦-
+122¦N¦04¦15 Dec: high 88,020.42, close -23,950.49, fall 111,970.91¦-¦-
+123¦N¦04¦22 Oct: high 6,315.46, close -53,606.98, fall 59,922.44¦-¦-
+124¦N¦04¦27 Oct: high 18,024.55, close -24,239.55, fall 42,264.10¦-¦-
+125¦N¦04¦21 Dec: high 11,150.80, close -15,257.04, fall 26,407.84¦195 itself: 14 Dec (fall 31,583.86) is larger and is not in the table¦no; ready: 06_work/195_giveback_row.patch
+127¦J¦04¦A lock on one trade cannot protect money already booked and lost on later trades¦-¦-
+127¦P¦04, 22¦Explain the two kinds of giving back separately on the screen¦-¦B04
+127¦J¦none¦All-in size stays; no daily time wall and no stop after a win is proposed¦-¦-
+131¦N¦06¦Pullback: 99 trades, 69 usable, 34 lost, 35 won; 4 losses never positive, 12 after +5 %¦K4a¦-
+132¦N¦06¦Opening range: 47, 30 usable, 9 lost, 21 won; 3 never positive, 5 after +5 %¦K4b¦-
+133¦N¦06¦Conductor over all its rules: 193, 165 usable, 97 lost, 68 won; 16 and 40¦K4c¦-
+134¦N¦06¦Breakout: 26, 23 usable, 9 lost, 14 won; 0 and 2¦K4d¦-
+135¦N¦06¦Leader: 156, 127 usable, 72 lost, 55 won; 11 and 30¦K4e¦-
+136¦N¦06¦Random entries: 256, 233 usable, 155 lost, 78 won; 39 and 21¦K4f¦-
+138¦J¦06¦The books are not matched experiments¦-¦no; ready: 06_work/195_section4_table.patch (adds the comparison that is fair)
+138¦N¦06¦The 51,122 rows are 31,667 different trades¦K1¦-
+138¦N¦06¦28,838 of them pass the data check¦-¦-
+138¦N¦06¦16,300 of those lost¦K1¦-
+138¦N¦06¦4,991 losses never showed a profit¦K2¦-
+138¦N¦06¦1,924 losses had been 5 % up¦K3¦-
+138¦J¦06¦Exact matching does not remove shared signals or market phases¦-¦-
+138¦J¦06¦No sum over the books is money one could have had¦-¦-

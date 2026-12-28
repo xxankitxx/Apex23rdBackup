@@ -1,0 +1,52 @@
+== ideas184_accounts
+E       AssertionError: FAIL engine row: worked example, both legs through the order book
+E         AssertionError [ERR_ASSERTION]: headline lacks "<span class="down">\u2212\u20b91,576.25 today \xb7 after charges</span>": <span class="down" title="After charges. By the rule's prices, before charges: +\u20b95,850.">\u2212\u20b91,576 today</span>
+E             at D:\ApexOptions\tests\ideas184_accounts.cjs:363:96
+E             at test (D:\ApexOptions\tests\ideas184_accounts.cjs:114:36)
+E             at Object.<anonymous> (D:\ApexOptions\tests\ideas184_accounts.cjs:330:62)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E             at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+E             at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+E             at node:internal/main/run_main_module:33:47
+E         FAIL engine row: recovery adjustment after a normal loss
+E         AssertionError [ERR_ASSERTION]: summary lacks "cash \u2713": <span class="tsum" title="Cash checked: opening cash and closes add up. By the rules' prices, before charges: +\u20b918,525.">2 trades \xb7 0 won \xb7 1 lost \xb7 <span class="down">\u2212\
+== agree_10dec
+6 passed in 116.87s (0:01:56)
+== best_tile
+3 passed in 30.57s
+== c20_9e
+5 passed in 26.23s
+== council_view
+8 passed in 51.47s
+== forecast_repairs
+23 passed in 97.68s (0:01:37)
+== header_atm
+3 passed in 31.16s
+== indicators_6dec
+14 passed in 250.96s (0:04:10)
+== install
+17 passed in 305.96s (0:05:05)
+== laptop_24dec
+E       assert 'PRE: now < open ? "pre-open" : "market open"' in '// ApexOptions dashboard.\n// Ticks arrive straight from the shared table (/ws/ticks) and are written to the\n// page...undefined" && document.addEventListener) document.addEventListener("mouseo
+FAILED tests/test_laptop_24dec.py::test_the_label_after_the_open - assert 'PR...
+1 failed, 5 passed in 36.42s
+== live187_panel
+3 passed in 26.17s
+== ui_layout
+14 passed in 56.20s
+== v2_upgrades_26nov
+11 passed in 33.14s
+== wp5
+1 passed, 8 skipped in 41.90s
+== page_25dec
+9 passed in 54.92s
+== exit_rail_24dec
+2 passed in 31.50s
+== page188
+E       AssertionError: assert 'PASS 18 page cost and pair wording cases' in 'PASS 17 page cost and pair wording cases\n'
+E        +  where 'PASS 17 page cost and pair wording cases\n' = CompletedProcess(args=['node', 'D:\\ApexOptions\\tests\\page188_cost.cjs'], returncode=0, stdout='PASS 17 page cost and pair wording cases\n', stderr='').stdout
+FAILED tests/test_page188.py::test_page_cost_and_pair_words - AssertionError:...
+1 failed in 33.08s

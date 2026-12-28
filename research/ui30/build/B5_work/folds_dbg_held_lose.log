@@ -1,0 +1,1525 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\folds_dbg_held_lose.png
+during the watch {
+ "secs": 60,
+ "frames": 204,
+ "laid_out_frames": 204,
+ "longest_frame_ms": 1730,
+ "writes": {
+  "hidden": 0,
+  "pstate": 40
+ },
+ "publications": 100,
+ "without_packet": 88,
+ "over_2_2s": 3,
+ "over_4_5s": 0,
+ "oldest_s": 3.5,
+ "counts": {
+  "sessionRoom": {
+   "BODY one line -> picture": 1,
+   "MOVED": 8,
+   "LABEL OLD -> LIVE": 4,
+   "LABEL LIVE -> OLD": 4
+  },
+  "sessionZones": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 4,
+   "LABEL LIVE -> OLD": 4
+  },
+  "sessionBreadth": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 4,
+   "LABEL LIVE -> OLD": 4
+  },
+  "sessionQueue": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 4,
+   "LABEL LIVE -> OLD": 4
+  },
+  "sessionRisk": {
+   "BODY one line -> picture": 1,
+   "LABEL OLD -> LIVE": 4,
+   "LABEL LIVE -> OLD": 4
+  }
+ },
+ "log": [
+  [
+   2.58,
+   "sessionRoom",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:05 IST\n\nEarlier or unmatched observer reading. Prices, grades an"
+  ],
+  [
+   2.58,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 232"
+  ],
+  [
+   2.58,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   2.59,
+   "sessionZones",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:05 IST\n\nFive-second samples · green support · red resistance · b"
+  ],
+  [
+   2.59,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   2.61,
+   "sessionBreadth",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:05 IST\n\n44 fresh independent candles. These averages weight one-"
+  ],
+  [
+   2.63,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   2.66,
+   "sessionQueue",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:05 IST\n\nFull-quantity exit · 25350 CE · 845 units held · Top bid"
+  ],
+  [
+   2.67,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   2.68,
+   "sessionRisk",
+   "BODY one line -> picture",
+   "Observer snapshot · 11:56:05 IST\n\nMatched call and put observations in ±500 points. Change"
+  ],
+  [
+   2.68,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   4.76,
+   "sessionRoom",
+   "MOVED",
+   "232 -> 41"
+  ],
+  [
+   4.76,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   4.76,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   4.76,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   4.79,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   4.79,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   14.1,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 212"
+  ],
+  [
+   14.1,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   14.1,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   14.11,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   14.13,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   14.14,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   16.22,
+   "sessionRoom",
+   "MOVED",
+   "212 -> 41"
+  ],
+  [
+   16.22,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   16.22,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   16.23,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   16.26,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   16.26,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   30.71,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 212"
+  ],
+  [
+   30.71,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   30.71,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   30.72,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   30.73,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   30.73,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   33.01,
+   "sessionRoom",
+   "MOVED",
+   "212 -> 41"
+  ],
+  [
+   33.01,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   33.02,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   33.02,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   33.04,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   33.04,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   36.56,
+   "sessionRoom",
+   "MOVED",
+   "41 -> 212"
+  ],
+  [
+   36.56,
+   "sessionRoom",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   36.57,
+   "sessionZones",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   36.58,
+   "sessionBreadth",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   36.64,
+   "sessionQueue",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   36.64,
+   "sessionRisk",
+   "LABEL OLD -> LIVE"
+  ],
+  [
+   38.42,
+   "sessionRoom",
+   "MOVED",
+   "212 -> 41"
+  ],
+  [
+   38.42,
+   "sessionRoom",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   38.42,
+   "sessionZones",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   38.42,
+   "sessionBreadth",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   38.44,
+   "sessionQueue",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   38.44,
+   "sessionRisk",
+   "LABEL LIVE -> OLD"
+  ]
+ ],
+ "clears": [],
+ "why": {
+  "identity": 3,
+  "ok": 12,
+  "fetch failed": 84
+ },
+ "whylog": [
+  [
+   45.68,
+   "identity",
+   2,
+   [
+    "[\"live\",\"2026-12-24\",\"2026-12-29\",25350,0,0,\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",845,1798090614.829535,120685,\"LIVE\",false,139.05,120684.87,null,false,false,false]",
+    "[\"live\",\"2026-12-24\",\"2026-12-29\",25400,0,0,\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",845,1798090614.829535,120685,\"LIVE\",false,139.05,120684.87,null,false,false,false]"
+   ]
+  ],
+  [
+   46.4,
+   "identity",
+   2.5,
+   [
+    "[\"live\",\"2026-12-24\",\"2026-12-29\",25350,0,0,\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",845,1798090614.829535,120685,\"LIVE\",false,139.05,120684.87,null,false,false,false]",
+    "[\"live\",\"2026-12-24\",\"2026-12-29\",25400,0,0,\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",845,1798090614.829535,120685,\"LIVE\",false,139.05,120684.87,null,false,false,false]"
+   ]
+  ],
+  [
+   46.74,
+   "ok",
+   1,
+   0
+  ],
+  [
+   48.4,
+   "ok",
+   1.5,
+   0
+  ],
+  [
+   49.58,
+   "ok",
+   2,
+   0
+  ],
+  [
+   49.83,
+   "fetch failed",
+   2.5,
+   0
+  ],
+  [
+   50.47,
+   "fetch failed",
+   3,
+   0
+  ],
+  [
+   51.06,
+   "fetch failed",
+   3.5,
+   0
+  ],
+  [
+   51.52,
+   "fetch failed",
+   4,
+   0
+  ],
+  [
+   51.87,
+   "fetch failed",
+   4.5,
+   0
+  ],
+  [
+   52.57,
+   "fetch failed",
+   5,
+   0
+  ],
+  [
+   52.8,
+   "fetch failed",
+   6,
+   0
+  ],
+  [
+   53.4,
+   "fetch failed",
+   6.5,
+   0
+  ],
+  [
+   53.92,
+   "fetch failed",
+   7,
+   0
+  ],
+  [
+   54.47,
+   "fetch failed",
+   7.5,
+   0
+  ],
+  [
+   55.94,
+   "fetch failed",
+   8,
+   0
+  ],
+  [
+   56.53,
+   "fetch failed",
+   8.5,
+   0
+  ],
+  [
+   57.6,
+   "fetch failed",
+   9,
+   0
+  ],
+  [
+   57.94,
+   "fetch failed",
+   9.5,
+   0
+  ],
+  [
+   58.35,
+   "ok",
+   1.5,
+   0
+  ],
+  [
+   59.75,
+   "ok",
+   2,
+   0
+  ],
+  [
+   60.3,
+   "ok",
+   2.5,
+   0
+  ],
+  [
+   60.94,
+   "fetch failed",
+   3,
+   0
+  ],
+  [
+   61.77,
+   "fetch failed",
+   3.5,
+   0
+  ],
+  [
+   62.46,
+   "fetch failed",
+   4,
+   0
+  ],
+  [
+   62.84,
+   "fetch failed",
+   4.5,
+   0
+  ],
+  [
+   63.15,
+   "fetch failed",
+   5,
+   0
+  ],
+  [
+   63.59,
+   "fetch failed",
+   5.5,
+   0
+  ],
+  [
+   63.88,
+   "fetch failed",
+   6,
+   0
+  ],
+  [
+   64.82,
+   "fetch failed",
+   6.5,
+   0
+  ],
+  [
+   65.11,
+   "fetch failed",
+   7,
+   0
+  ],
+  [
+   65.39,
+   "fetch failed",
+   7.5,
+   0
+  ],
+  [
+   65.79,
+   "fetch failed",
+   8,
+   0
+  ],
+  [
+   66.09,
+   "fetch failed",
+   8.5,
+   0
+  ],
+  [
+   66.4,
+   "fetch failed",
+   9,
+   0
+  ],
+  [
+   67.51,
+   "fetch failed",
+   9.5,
+   0
+  ],
+  [
+   67.77,
+   "fetch failed",
+   10,
+   0
+  ],
+  [
+   68.2,
+   "fetch failed",
+   10.5,
+   0
+  ],
+  [
+   68.54,
+   "fetch failed",
+   11,
+   0
+  ],
+  [
+   69.16,
+   "fetch failed",
+   11.5,
+   0
+  ],
+  [
+   69.29,
+   "fetch failed",
+   12,
+   0
+  ],
+  [
+   69.56,
+   "fetch failed",
+   12.5,
+   0
+  ],
+  [
+   69.84,
+   "fetch failed",
+   13,
+   0
+  ],
+  [
+   70.12,
+   "fetch failed",
+   13.5,
+   0
+  ],
+  [
+   70.44,
+   "fetch failed",
+   14,
+   0
+  ],
+  [
+   70.69,
+   "fetch failed",
+   14.5,
+   0
+  ],
+  [
+   71.72,
+   "fetch failed",
+   15,
+   0
+  ],
+  [
+   72.21,
+   "fetch failed",
+   15.5,
+   0
+  ],
+  [
+   72.64,
+   "fetch failed",
+   16,
+   0
+  ],
+  [
+   72.92,
+   "fetch failed",
+   16.5,
+   0
+  ],
+  [
+   73.21,
+   "fetch failed",
+   17,
+   0
+  ],
+  [
+   74.19,
+   "fetch failed",
+   17.5,
+   0
+  ],
+  [
+   74.54,
+   "fetch failed",
+   18,
+   0
+  ],
+  [
+   74.83,
+   "fetch failed",
+   18.5,
+   0
+  ],
+  [
+   75.18,
+   "ok",
+   2.5,
+   0
+  ],
+  [
+   76.29,
+   "ok",
+   3.5,
+   0
+  ],
+  [
+   76.99,
+   "identity",
+   4,
+   [
+    "[\"live\",\"2026-12-24\",\"2026-12-29\",25400,0,0,\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",845,1798090614.829535,120685,\"LIVE\",false,139.05,120684.87,null,false,false,false]",
+    "[\"live\",\"2026-12-24\",\"2026-12-29\",25350,0,0,\"NIFTY|OPT|2026-12-29|25350|CE\",1798092959.5093207,1798092958.9585507,\"apex_edge\",845,1798090614.829535,120685,\"LIVE\",false,139.05,120684.87,null,false,false,false]"
+   ]
+  ],
+  [
+   78.71,
+   "fetch failed",
+   4.5,
+   0
+  ],
+  [
+   79.49,
+   "fetch failed",
+   5,
+   0
+  ],
+  [
+   79.95,
+   "fetch failed",
+   5.5,
+   0
+  ],
+  [
+   80.36,
+   "fetch failed",
+   6,
+   0
+  ],
+  [
+   80.83,
+   "ok",
+   0,
+   0
+  ],
+  [
+   82.31,
+   "ok",
+   0.5,
+   0
+  ],
+  [
+   82.66,
+   "ok",
+   1,
+   0
+  ],
+  [
+   83.04,
+   "ok",
+   1.5,
+   0
+  ],
+  [
+   83.45,
+   "fetch failed",
+   2,
+   0
+  ],
+  [
+   83.91,
+   "fetch failed",
+   2.5,
+   0
+  ],
+  [
+   84.6,
+   "fetch failed",
+   3,
+   0
+  ],
+  [
+   86.33,
+   "fetch failed",
+   3.5,
+   0
+  ],
+  [
+   86.78,
+   "fetch failed",
+   4,
+   0
+  ],
+  [
+   87.26,
+   "fetch failed",
+   4.5,
+   0
+  ],
+  [
+   87.64,
+   "fetch failed",
+   5,
+   0
+  ],
+  [
+   88.18,
+   "fetch failed",
+   5.5,
+   0
+  ],
+  [
+   89.33,
+   "fetch failed",
+   6,
+   0
+  ],
+  [
+   89.63,
+   "fetch failed",
+   6.5,
+   0
+  ],
+  [
+   90.46,
+   "fetch failed",
+   7,
+   0
+  ],
+  [
+   90.75,
+   "fetch failed",
+   7.5,
+   0
+  ],
+  [
+   91.17,
+   "fetch failed",
+   8,
+   0
+  ],
+  [
+   91.68,
+   "fetch failed",
+   8.5,
+   0
+  ],
+  [
+   92.38,
+   "fetch failed",
+   9,
+   0
+  ],
+  [
+   93.19,
+   "fetch failed",
+   9.5,
+   0
+  ],
+  [
+   93.36,
+   "fetch failed",
+   10,
+   0
+  ],
+  [
+   94.04,
+   "fetch failed",
+   10.5,
+   0
+  ],
+  [
+   94.39,
+   "fetch failed",
+   11,
+   0
+  ],
+  [
+   94.72,
+   "fetch failed",
+   11.5,
+   0
+  ],
+  [
+   95.02,
+   "fetch failed",
+   12,
+   0
+  ],
+  [
+   95.46,
+   "fetch failed",
+   12.5,
+   0
+  ],
+  [
+   96.09,
+   "fetch failed",
+   13,
+   0
+  ],
+  [
+   96.41,
+   "fetch failed",
+   13.5,
+   0
+  ],
+  [
+   96.75,
+   "fetch failed",
+   14,
+   0
+  ],
+  [
+   96.99,
+   "fetch failed",
+   14.5,
+   0
+  ],
+  [
+   97.31,
+   "fetch failed",
+   15,
+   0
+  ],
+  [
+   98.08,
+   "fetch failed",
+   15.5,
+   0
+  ],
+  [
+   98.78,
+   "fetch failed",
+   16,
+   0
+  ],
+  [
+   98.91,
+   "fetch failed",
+   16.5,
+   0
+  ],
+  [
+   99.93,
+   "fetch failed",
+   17,
+   0
+  ],
+  [
+   102.22,
+   "fetch failed",
+   17.5,
+   0
+  ],
+  [
+   102.68,
+   "fetch failed",
+   18,
+   0
+  ],
+  [
+   103.88,
+   "fetch failed",
+   18.5,
+   0
+  ]
+ ],
+ "fails": [
+  [
+   49.74,
+   "Observer response invalid",
+   3014
+  ],
+  [
+   52.52,
+   "Observer timeout",
+   2702
+  ],
+  [
+   55.5,
+   "Observer timeout",
+   2948
+  ],
+  [
+   60.86,
+   "Observer timeout",
+   2540
+  ],
+  [
+   63.06,
+   "Observer response invalid",
+   2141
+  ],
+  [
+   65.3,
+   "Observer response invalid",
+   2170
+  ],
+  [
+   67.41,
+   "Observer response invalid",
+   2026
+  ],
+  [
+   68.84,
+   "Observer response invalid",
+   1361
+  ],
+  [
+   70.34,
+   "Observer response invalid",
+   1198
+  ],
+  [
+   72.83,
+   "Observer timeout",
+   2404
+  ],
+  [
+   78.51,
+   "Observer timeout",
+   3346
+  ],
+  [
+   83.36,
+   "Observer timeout",
+   2563
+  ],
+  [
+   86.6,
+   "Observer response invalid",
+   3187
+  ],
+  [
+   89.54,
+   "Observer response invalid",
+   2790
+  ],
+  [
+   92.19,
+   "Observer timeout",
+   2577
+  ],
+  [
+   93.95,
+   "Observer response invalid",
+   1604
+  ],
+  [
+   95.35,
+   "Observer response invalid",
+   1341
+  ],
+  [
+   96.9,
+   "Observer response invalid",
+   1463
+  ],
+  [
+   97.94,
+   "Observer response invalid",
+   976
+  ],
+  [
+   100.21,
+   "Observer response invalid",
+   2146
+  ],
+  [
+   103.18,
+   "Observer response invalid",
+   988
+  ]
+ ],
+ "got": 4,
+ "missing": [
+  [
+   0.13,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   0.57,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   1.28,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   4.71,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   5.36,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   5.95,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   6.4,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   6.75,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   7.45,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   7.69,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   8.29,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   8.81,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   9.35,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   10.83,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   11.41,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   12.49,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   12.83,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   15.82,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   16.65,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   17.35,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   17.73,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   18.04,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   18.48,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   18.77,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   19.71,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   19.99,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   20.27,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   20.68,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   20.97,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   21.29,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   22.39,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   22.66,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   23.09,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   23.44,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   24.04,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   24.17,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   24.44,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   24.73,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   25.01,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   25.32,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   25.57,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   26.6,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   27.09,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   27.53,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   27.8,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   28.09,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   29.08,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   29.42,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   29.72,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   31.88,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   33.61,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   34.38,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   34.84,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   35.24,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   38.34,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   38.8,
+   "paint",
+   null,
+   25350,
+   0,
+   false
+  ],
+  [
+   39.49,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   41.22,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   41.67,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ],
+  [
+   42.14,
+   "paint",
+   null,
+   25400,
+   0,
+   false
+  ]
+ ]
+}

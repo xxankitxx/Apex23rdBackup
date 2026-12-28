@@ -1,0 +1,53 @@
+--- research/ui30/doc194/01_work/present/apex/static/app.js	2026-12-25 09:24:03.403382700 +0530
++++ research/ui30/doc194/01_work/fix/apex/static/app.js	2026-12-25 09:20:48.759151600 +0530
+@@ -194,6 +194,8 @@
+   checkStale();
+   try { render(d); }
+   finally {
++    // Before the scores: the last fill's book list and desk card, or a card past its age, must not enter this fill's total.
++    try { window.syncTradePanels?.(d,document.body.classList.contains('stale')); } catch (e) { console.log(e); }
+     // A broken optional module cannot prevent a valid peer comparison.
+     if(window.ApexInsights)window.ApexInsights.update(d);
+     else {
+@@ -205,7 +207,6 @@
+       else window.ApexPeers.show(d);
+       window.DashboardHealth?.report(d,null,'Score module unavailable');
+     }
+-    window.syncTradePanels?.(d,document.body.classList.contains('stale'));
+   }
+ }
+ 
+--- research/ui30/doc194/01_work/present/apex/static/insights.js	2026-12-25 09:24:03.586421600 +0530
++++ research/ui30/doc194/01_work/fix/apex/static/insights.js	2026-12-25 09:20:48.770152000 +0530
+@@ -156,7 +156,7 @@
+   // The same call, one line, at the top of the position card (first screen).
+   function topCall(c,a,s,tone,price) {
+     if(!callTop) return;
+-    if(!c){ callTop.hidden=true; set(callTop,''); return; }
++    if(!c){ callTop.hidden=true; callTop.title=''; set(callTop,''); return; }
+     callTop.hidden=false;
+     callTop.title=callTip(c);
+     set(callTop,`<span class="ins-call-badge ${tone}">${esc(c.badge)}${esc(price)}</span>`+
+@@ -644,7 +644,12 @@
+       frame=calc.next(s,side,strike);
+       try{frame=window.SessionPanel?.choose(s,frame,calc)||frame;}catch{ /* retain fresh tab reading */ }
+       try{steadyNow();}catch{ live={score:null,call:null,other:null}; }
+-      if (classic) {watch.hidden=true;paintKey='';proof();return;}
++      if (classic) {
++        // The one call sits on the position card, which the original view keeps. It stays current there.
++        watch.hidden=true;paintKey='';
++        try { renderCall(); } catch { topCall(null); }
++        proof();return;
++      }
+       // Every publication above was scored and journalled. Only combine DOM
+       // paints during a burst of flat, equivalent-status messages. The normal
+       // 500 ms cadence, held positions and changes of status paint immediately.
+@@ -725,7 +730,7 @@
+   }
+   function jump(id) {
+     if (id==='view') {view(!classic);return;}
+-    if (id==='marketEvidence' && classic) view(false);
++    if ((id==='marketEvidence'||id==='insCall') && classic) view(false);
+     const node=el(id);
+     if(!node || node.closest('[hidden]')) return;
+     // Chrome can preserve the old scroll anchor as a neighbouring card expands.

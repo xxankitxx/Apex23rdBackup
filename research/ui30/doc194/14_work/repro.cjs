@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('fs');
+global.window={sessionStorage:{getItem(){return null},setItem(){}}};
+new Function('window',fs.readFileSync('D:/ApexOptions/apex/static/insight-model.js','utf8'))(window);
+const E=window.ApexEvidence,o=console.log;
+const day='2026-12-24';
+const s={mode:'live',now:day+' 11:00:00',published_s:1000,w0:'2026-12-29',voice:{now:{side:'PE',score:3}},trades:[]};
+const a={strike:25400,side:'PE',score:null,net:0,coverage:25,essential:false,pending:true,depthShort:true};
+const side={ok:true,day,made:820,puts:'clear',calls:'away'};
+const show=(n,c)=>o(n,c.badge,c.total&&c.total.toFixed(2),'from',c.n,'of',c.of);
+show('1 old side watch, no essential, short depth:',E.callTotal(s,a,{side}));
+const p={...s,pos:{key:'x',t_in:1}};
+const a2={...a,context:{peers:{rows:[{state:'against'}]}}};
+show('2a held, one peer against:',E.callTotal(p,a2,{side}));
+show('2b plus one wider agreement:',E.callTotal(p,a2,{side,agree:{agree:[1],disagree:[]}}));
+show('3 flat, 25100 forecast on 25400:',E.callTotal({...s,forecast:{rows:[{side:'PE',strike:25100,tag:'exe',up:.5,down:.1}]}},a,{}));
+const key='NIFTY|OPT|2026-12-29|25400|CE';
+const ps={champion:'conductor',mode:'sim',w0:'2026-12-29',published_s:12,pos:{key,t_in:10,rr:'CE',strike:25400,src:'apex_edge'},
+ conductor:{policy:'pair',members:[{book:'apex_edge'},{book:'spot_orb45'}],alignment:{rr:'CE',src:'apex_edge',key,t_in:10,source_instance:'apex_edge',expected:['noise_brk'],rows:[{book:'noise_brk',instance:'noise_brk',rr:'PE',strike:25400,state:'against'}]}}};
+o('4',JSON.stringify(E.peerView(ps)));
+let k=E.steady(null,'k',1,'GREEN');let n=E.steady(k.keep,'k',2,null);o('5 null:',n.value,n.held,'red:',E.steady(k.keep,'k',2,'RED').value);
+show('extra flat central = :',E.callTotal({...s,voice:{now:{side:'PE',score:0}}},a,{side:{...side,puts:'unsettled'}}));
+o('19.6 ->',E.callState(19.6,5,false).badge, 'shown',Math.round(19.6));
+console.log('--- not covered by agents 01-13');
+for(const t of [19.6,0,-19.4,-19.6]) o('flat total',t,'->',E.callState(t,5,false).badge,'| printed',Math.round(t));
+const x=[.016,-.2,.75,1],m=v=>100*v.reduce((p,q)=>p+q,0)/v.length;
+o('11:06 loser: total',m(x).toFixed(1),'; market conditions (the only reading against) missing ->',m([.016,.75,1]).toFixed(1));

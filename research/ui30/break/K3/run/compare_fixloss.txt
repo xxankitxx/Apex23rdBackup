@@ -1,0 +1,76 @@
+held seconds 234 of 234 | sold 52 | not bought 0 | figures compared 8268
+ ok held book name                 234 compared     0 differ     0 one or two publications behind
+ ok held option                    234 compared     0 differ     0 one or two publications behind
+ ok held lots, expiry              234 compared     0 differ     0 one or two publications behind
+ ok held HOLDING                   234 compared     0 differ     0 one or two publications behind
+ ok held total                     234 compared     0 differ     0 one or two publications behind
+ ok held answered                  234 compared     0 differ     0 one or two publications behind
+ ok held word                      234 compared     0 differ     0 one or two publications behind
+ >> held FOR                       234 compared     1 differ     1 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        fixloss 11:07:37 "▲ FOR 38" must ["▲ FOR 37"] gap 733
+ ok held AGAINST                   234 compared     0 differ     2 one or two publications behind
+ ok held profit rupees             234 compared     0 differ     8 one or two publications behind
+ ok held profit per cent           234 compared     0 differ     6 one or two publications behind
+ ok held best                      234 compared     0 differ     0 one or two publications behind
+ >> held if sold now               234 compared    33 differ    72 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 33
+        fixloss 11:07:08 "If sold now, after charges −₹1,047" must ["If sold now, after charges −₹791"] gap 998
+        fixloss 11:08:26 "If sold now, after charges −₹9,296" must ["If sold now, after charges −₹9,295"] gap 1006
+        fixloss 11:08:52 "If sold now, after charges −₹10,548 · 4 s old" must ["If sold now, after charges −₹9,335"] gap 993
+        fixloss 11:09:02 "If sold now, after charges −₹10,233 · 8 s old" must ["If sold now, after charges −₹11,780"] gap 1030
+        fixloss 11:09:24 "If sold now, after charges −₹9,179 · 4 s old" must ["If sold now, after charges −₹9,108"] gap 796
+ >> held cost in and out           234 compared   210 differ    12 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 210
+        fixloss 11:06:57 "Cost in and out: not known yet" must ["Cost in and out ₹694"] gap 1131
+        fixloss 11:08:02 "Cost in and out ₹636" must ["Cost in and out ₹672"] gap 1000
+        fixloss 11:08:44 "Cost in and out ₹634" must ["Cost in and out ₹629"] gap 1025
+        fixloss 11:09:26 "Cost in and out ₹593" must ["Cost in and out ₹589"] gap 1000
+        fixloss 11:10:08 "Cost in and out ₹632" must ["Cost in and out ₹629"] gap 972
+ ok held price now                 234 compared     0 differ     8 one or two publications behind
+ ok held price paid                234 compared     0 differ     0 one or two publications behind
+ ok held stop                      234 compared     0 differ     0 one or two publications behind
+ ok held target                    234 compared     0 differ     0 one or two publications behind
+ >> held time held                 234 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        fixloss 11:08:56 "Held 2m 00s · leaves in 28m 00s" must ["2m 01s","2m 02s","2m 03s"] gap 1004
+        fixloss 11:08:57 "Held 2m 01s · leaves in 27m 59s" must ["2m 02s","2m 03s","2m 04s"] gap 999
+ >> held leaves in                 234 compared     2 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 2
+        fixloss 11:08:56 "Held 2m 00s · leaves in 28m 00s" must ["27m 56s","27m 57s","27m 58s","27m 59s"] gap 1004
+        fixloss 11:08:57 "Held 2m 01s · leaves in 27m 59s" must ["27m 55s","27m 56s","27m 57s","27m 58s"] gap 999
+ ok held capital                   234 compared     0 differ    22 one or two publications behind
+ ok held header profit             234 compared     0 differ    22 one or two publications behind
+ ok held today card                234 compared     0 differ     0 one or two publications behind
+ ok held tile evidence             234 compared     0 differ     2 one or two publications behind
+ ok held tile forecast             234 compared     0 differ     0 one or two publications behind
+ ok held tile push                 234 compared     0 differ     1 one or two publications behind
+ ok held tile direction            234 compared     0 differ     0 one or two publications behind
+ ok held tile books                234 compared     0 differ     0 one or two publications behind
+ >> held tile chart                234 compared     1 differ     0 one or two publications behind
+        while silent or paused 0, answers missing after a silence 0, other 1
+        fixloss 11:07:37 "Option chart | ▲ +15 |  | k-for" must ["▲ +14"] gap 733
+ ok held tile holding up           234 compared     0 differ     0 one or two publications behind
+ ok held tile past                 234 compared     0 differ     0 one or two publications behind
+ ok held tile 2 minutes            234 compared     0 differ     0 one or two publications behind
+ ok sold header profit              52 compared     0 differ     0 one or two publications behind
+ ok sold capital                    52 compared     0 differ     0 one or two publications behind
+ ok sold book name                  52 compared     0 differ     0 one or two publications behind
+ ok sold option                     52 compared     0 differ     0 one or two publications behind
+ ok sold lots, expiry               52 compared     0 differ     0 one or two publications behind
+ ok sold SOLD                       52 compared     0 differ     0 one or two publications behind
+ ok sold result rupees              52 compared     0 differ     0 one or two publications behind
+ ok sold result per cent            52 compared     0 differ     0 one or two publications behind
+ ok sold best                       52 compared     0 differ     0 one or two publications behind
+ ok sold receipt                    52 compared     0 differ     0 one or two publications behind
+ ok sold times                      52 compared     0 differ     0 one or two publications behind
+ ok sold today line                 52 compared     0 differ     0 one or two publications behind
+ ok sold price paid                 52 compared     0 differ     0 one or two publications behind
+ >> sold price at the sale          52 compared    52 differ     0 one or two publications behind
+        while silent or paused 1, answers missing after a silence 0, other 51
+        fixloss 11:10:53 "NOW 138.50" must ["NOW 138.52"] gap 1060
+        fixloss 11:11:04 "NOW 138.50" must ["NOW 138.52"] gap 1029
+        fixloss 11:11:15 "NOW 138.50" must ["NOW 138.52"] gap 993
+        fixloss 11:11:26 "NOW 138.50" must ["NOW 138.52"] gap 979
+        fixloss 11:11:37 "NOW 138.50" must ["NOW 138.52"] gap 937
+ ok sold total at the sale          52 compared     0 differ     0 one or two publications behind

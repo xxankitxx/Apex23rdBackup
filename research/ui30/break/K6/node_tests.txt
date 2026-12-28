@@ -1,0 +1,56 @@
+ok   0  56.4s acceptance171.cjs: PASS unknown bytes with ambiguous evidence rejected, exact same-clock recovery succeeds | 12/12 acceptance cases
+ok   0   4.9s anchor_integrity_169.cjs: PASS · generations, exact mark age, primary identity, backup roster, coherent history and signed attribution
+ok   0   2.4s anchors171.cjs: ok invalid primary IDs cannot supply standalone or dated fallback prices | 8 generated checks passed
+ok   0   1.0s avwap_lights_25dec.cjs: ok four lights
+ok   0   1.0s call_ages_25dec.cjs: 7 of 7 passed
+ok   0  12.3s challenge171.cjs: PASS a close whose append failed on the last live second is written on a terminal publication | { passed: 20, failed: 0 }
+ok   0   3.3s dashboard_169.cjs: OK a refused broker login is named, not shown as a stopped engine, and clears by itself | 16 dashboard checks passed
+ok   0  21.4s doc194_call_order_25dec.cjs: OK   the first call saved for fill B carries nothing of fill A | doc194_call_order: 6 cases passed
+ok   0  35.5s early_reply_25dec.cjs: ok a page that stops does not wait for ever, a failure drops the waiting one, and a clock going back is refused | 8 of 8 passed
+ok   0   9.0s evidence194_25dec.cjs: PASS every row names the version and the switches that made it, paused rows too; a turned switch is written, and the vectors repeat both | { passed: 10, failed: 0 }
+ok   0   2.2s exact_contract_25dec.cjs: ok   option price held up and side watch: another expiry is not used, and an old minute file is not used | 13 of 13 pass
+ok   0  35.3s exit_rail_24dec.cjs: exit clock and opening-range rail: ok
+ok   0  11.4s flows171.cjs: PASS 40 constructed flow, clock, fill and liquidity cases
+ok   0   3.1s health_card_25dec.cjs: ok   no number on the card: waiting for score display; a card that says "now" is still compared word for word | 14 of 14 passed
+ok   0   2.3s ideas182_avwap.cjs: 15 checks passed, 0 failed | PASS ideas182_avwap
+ok   0  12.7s ideas182_levels.cjs: ok missing futures and the cross-market reader keep their contracts | PASS 15 support and resistance checks · candidates, retests, failures, gaps, room, sources
+ok   0   7.7s ideas182_model.cjs: PASS 8 idea-7 cases: paragraph, three explanations, thin guard, mirror, stages, facts
+ok   0  29.4s ideas182_panels.cjs: PASS 4 research panel cases: queue exit and models, open interest, cost to target, older snapshot
+ok   0  77.8s ideas182_queue.cjs: PASS 39 queue, price-level, full-exit and model cases (ideas182_queue)
+ok   0  76.5s ideas182_stocks.cjs: ok facts stay small, bounded and serialisable in every state | PASS 11 constructed stock cases
+ok   0  97.4s ideas182_writers.cjs: PASS 26 constructed open-interest, seller-template and research cases
+ok   0   3.9s ideas184_accounts.cjs: PASS ideas184_accounts: 12 checks
+FAIL TIMEOUT 100.6s ideas184_flows.cjs: 
+FAIL TIMEOUT 110.0s ideas184_levels.cjs: 
+FAIL TIMEOUT 103.7s ideas184_model.cjs: 
+FAIL TIMEOUT 103.3s ideas184_pipeline.cjs: 
+ok   0  23.2s ideas184_research.cjs: PASS 33 volume-budget, shared-event and account-basis cases (ideas184_research)
+FAIL TIMEOUT 113.5s ideas184_stocks.cjs: 
+ok   0  77.2s ideas184_surfaces.cjs: PASS 9 smaller-surface cases (ideas184_surfaces)
+FAIL TIMEOUT 102.4s ideas185_integrity.cjs: 
+ok   0  40.7s ideas186_accounts.cjs: PASS ideas186_accounts: 7 checks
+FAIL TIMEOUT 109.6s ideas186_levels.cjs: 
+ok   0  59.4s ideas186_model.cjs: ℹ todo 0 | ℹ duration_ms 47680.864
+FAIL TIMEOUT 103.1s ipc171.cjs: 
+FAIL 1  80.0s forecast_headline_test.js:  | Node.js v24.22.1
+FAIL TIMEOUT 104.4s lab_payload_contract_test.js: 
+FAIL 1  72.6s voice_card_test.js:  | Node.js v24.22.1
+FAIL TIMEOUT 106.3s levels_oi_25dec.cjs: 
+FAIL TIMEOUT 111.2s live187_panel.cjs: 
+FAIL TIMEOUT 107.5s live_card_25dec.cjs: 
+FAIL TIMEOUT 109.7s live_view_25dec.cjs: 
+FAIL TIMEOUT 105.7s observer187.cjs: 
+FAIL TIMEOUT 103.5s observer_24dec.cjs: 
+FAIL TIMEOUT 108.3s page188_cost.cjs: 
+FAIL TIMEOUT 107.8s panels_25dec.cjs: 
+FAIL TIMEOUT 108.2s peer171.cjs: 
+ok   0  69.5s plain_reasons_24dec.cjs: plain reasons ok
+FAIL TIMEOUT 107.6s sale_line_25dec.cjs: 
+FAIL TIMEOUT 107.3s screen171.cjs: 
+ok   0  92.1s sold_receipt_25dec.cjs:  10 SOLD +₹20,810 25500 PUT · exit rule · 17 min · best-price estimate zz | 12 pass
+FAIL TIMEOUT 106.0s stocks_queue_25dec.cjs: 
+FAIL TIMEOUT 107.0s test174_ui.cjs: 
+ok   0  81.9s thin_call_25dec.cjs: ok   answered but neither way is not support: eight answers with three sides is still thin; four sides is not | ok   an opponent leaving lifts the total: the lift is named; a market move with the same readings is not
+ok   0  96.1s trade_view_25dec.cjs: PASS 12 cases
+ok   0  89.8s ui188_glance.cjs: ok pair account: the headline is not repeated, and an empty fold is not shown | 8 passed
+done

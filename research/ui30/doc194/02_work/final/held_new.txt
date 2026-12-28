@@ -1,0 +1,110 @@
+eval {
+ "before": {
+  "clock": "10:14:11",
+  "paused": "25450 Put · Too little evidence · 11% covered1/6 factors · Nifty 17/50",
+  "focus": "insMethod > SUMMARY",
+  "y": 3645,
+  "top": 458,
+  "readTop": 960,
+  "page": 11437,
+  "five": 5,
+  "open": [
+   true,
+   true,
+   true
+  ],
+  "basket": true,
+  "states": {
+   "posCall": "old:OLD 10:14:08",
+   "insCall": "old:OLD 10:14:08",
+   "insDetails": "live:LIVE",
+   "insBasket": "none:BEFORE THE BUY",
+   "sessionRoom": "live:LIVE",
+   "sessionZones": "live:LIVE",
+   "sessionBreadth": "live:LIVE",
+   "sessionQueue": "live:LIVE",
+   "sessionRisk": "live:LIVE",
+   "sessionHealth": "live:LIVE"
+  },
+  "health": "10:14:11 IST · Tab 0.4s · held changes unavailable · Peers complete",
+  "jumpsGone": 0
+ },
+ "navBefore": {
+  "off": 0,
+  "of": 48,
+  "names": []
+ },
+ "paused": {
+  "clock": "10:14:43",
+  "paused": "Scores paused · data guard · feed silent: no quote on any instrument f",
+  "focus": "insMethod > SUMMARY",
+  "y": 3567,
+  "top": -338,
+  "readTop": -19,
+  "page": 10617,
+  "five": 5,
+  "open": [
+   true,
+   true,
+   true
+  ],
+  "basket": true,
+  "states": {
+   "posCall": "paused:PAUSED 10:14:41",
+   "insCall": "paused:PAUSED 10:14:41",
+   "insDetails": "paused:PAUSED",
+   "insBasket": "none:BEFORE THE BUY",
+   "sessionRoom": "paused:PAUSED 10:14:41",
+   "sessionZones": "paused:PAUSED 10:14:41",
+   "sessionBreadth": "paused:PAUSED 10:14:41",
+   "sessionQueue": "paused:PAUSED 10:14:41",
+   "sessionRisk": "paused:PAUSED 10:14:41",
+   "sessionHealth": "paused:PAUSED 10:14:41"
+  },
+  "health": "10:14:43 IST · Tab 0.4s · Scores paused · data guard · feed silent: no quote on any instrument for 3 s · Conductor status unverified",
+  "jumpsGone": 0
+ },
+ "navPaused": {
+  "off": 0,
+  "of": 48,
+  "names": []
+ },
+ "after": {
+  "clock": "10:15:07",
+  "paused": "25450 Put · Too little evidence · 22.07% covered2/6 factors · Nifty 18",
+  "focus": "insMethod > SUMMARY",
+  "y": 3556,
+  "top": 603,
+  "readTop": 1106,
+  "page": 11730,
+  "five": 5,
+  "open": [
+   true,
+   true,
+   true
+  ],
+  "basket": true,
+  "states": {
+   "posCall": "waiting:WAITING",
+   "insCall": "waiting:WAITING",
+   "insDetails": "live:LIVE",
+   "insBasket": "none:BEFORE THE BUY",
+   "sessionRoom": "live:LIVE",
+   "sessionZones": "live:LIVE",
+   "sessionBreadth": "live:LIVE",
+   "sessionQueue": "live:LIVE",
+   "sessionRisk": "live:LIVE",
+   "sessionHealth": "live:LIVE"
+  },
+  "health": "10:15:07 IST · Tab 1.2s · held changes unavailable · Peers complete",
+  "jumpsGone": 0
+ },
+ "fiveSwitches": 0,
+ "proof": [
+  "Held 25450 PE · 10:00:13  ·  first render check 10:14:03  ·  first qualified check —  ·  rendered 33/55  ·  all values in viewport 0/33  ·  six numeric 0/55  ·  qualified 0/55  ·  held cells 0/55  ·  complete peers 33/55  ·  first peer check 10:14:03  ·  pre-trigger unverified  ·  complete peers in viewport 0/55  ·  six + grade + peers in viewport 0/55  ·  longest display gap 22s",
+  "One call, checked word for word · right on screen 5s · of these no call yet 4s · in viewport 0s"
+ ]
+}
+picture D:\ApexOptions\research\ui30\doc194\02_work\rig\held_new.png
+04:09:35 http://127.0.0.1:8822/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\doc194\02_work\copy\static
+04:09:44 scenario gap3: held, the feed sends nothing for 3 s · orb from 10:14:00 at 1x · ready in 3.6 s (12 warmed, files 0.2, worker 2.0)

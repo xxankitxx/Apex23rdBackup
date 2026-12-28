@@ -1,0 +1,24 @@
+ok 5s tests/acceptance171.cjs
+ok 3s tests/anchor_integrity_169.cjs
+ok 3s tests/anchors171.cjs
+ok 3s tests/avwap_lights_25dec.cjs
+ok 4s tests/call_ages_25dec.cjs
+ok 9s tests/challenge171.cjs
+ok 6s tests/dashboard_169.cjs
+ok 6s tests/doc194_call_order_25dec.cjs
+ok 6s tests/early_reply_25dec.cjs
+ok 7s tests/evidence194_25dec.cjs
+ok 3s tests/exact_contract_25dec.cjs
+ok 3s tests/exit_rail_24dec.cjs
+ok 5s tests/flows171.cjs
+ok 4s tests/health_card_25dec.cjs
+ok 5s tests/ideas182_avwap.cjs
+ok 15s tests/ideas182_levels.cjs
+ok 7s tests/ideas182_model.cjs
+ok 6s tests/ideas182_panels.cjs
+ok 7s tests/ideas182_queue.cjs
+ok 39s tests/ideas182_stocks.cjs
+ok 31s tests/ideas182_writers.cjs
+ok 12s tests/ideas184_accounts.cjs
+ok 65s tests/ideas184_flows.cjs
+exit 124

@@ -1,0 +1,248 @@
+'use strict';
+// 25 Dec night, the mender of page: what the testers K2 and K6 and the lists of docs/194 proved on app.js. Real functions of app.js,
+// cut out by their own first lines, with constructed publications. Each case failed on the page of 20:15.
+//   node tests/mend_page2_25dec.cjs
+const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
+const ST=path.join(__dirname,'../apex/static'),read=f=>fs.readFileSync(path.join(ST,f),'utf8').replace(/\r\n/g,'\n'),app=read('app.js');
+const cut=(a,b)=>{const i=app.indexOf(a),j=app.indexOf(b,i+a.length);A.ok(i>=0&&j>i,'missing '+a);return app.slice(i,j);};
+let bad=0,n=0;const test=(s,f)=>{n++;try{f();}catch(e){bad++;console.log('FAIL',s,'·',String(e.message).split('\n').slice(0,7).join(' '));}};
+const nil=x=>x===null||x===undefined,fmt=(x,d=2)=>nil(x)?'—':Number(x).toFixed(d);
+
+// ---- the strip "Conductor books" (docs/194 rows 35, 105, 177, 62)
+function strip(){
+  const w={},target={dataset:{},hidden:true,innerHTML:''};
+  new Function('window','document','prEsc','let S=null;'+cut('const REF_BOOK =','function refWhy(')+';window.setS=x=>{S=x;};')(w,{getElementById:()=>target},String);
+  new Function('window',read('insight-model.js'))(w);
+  return {w,target,P:w.ApexPeers};
+}
+const expiry='2026-12-24',srcBook='ts_c20_9y',peers=['spot_orb45','apex_edge','noise_brk','spot_pb45'];
+function snapshot(){
+  const key='NIFTY|OPT|'+expiry+'|25000|CE';
+  const pos={rr:'CE',key,expiry,strike:25000,qty:65,id:4,t_in:101,trigger_t:100.5,src:srcBook,source_instance:srcBook};
+  const alignment={...pos,expected:peers,rows:peers.map(book=>({book,instance:book,state:'neutral',rr:null,strike:null}))};
+  return {pos,champion:'conductor',conductor:{policy:'summit',members:[srcBook,...peers].map(book=>({book})),features:[],alignment,src:srcBook},
+    mode:'live',feed:'LIVE',health:{lag_s:0},now:'2026-12-23 10:10:10',atm:25000,w0:expiry,published_s:102};
+}
+test('rows 35 105 177 flat: the strip keeps its place and says "no trade on" in one line; nothing of the sold trade stays and nothing passes as verified',()=>{
+  const {target,P}=strip(),s=snapshot();
+  P.show(s);A.equal(target.dataset.state,'complete');A.equal(target.hidden,false);A.ok(P.matches(s));A.match(target.innerHTML,/In favour/);
+  P.show({...s,pos:null,published_s:103});
+  A.equal(target.hidden,false);A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Conductor books · no trade on</span>');A.equal(P.matches(s),false);
+});
+test('rows 35 105 177 held but not comparable (data pause, closed, another account): one line "not compared now"; before any data "waiting for data"',()=>{
+  const {w,target,P}=strip(),s=snapshot();
+  for(const patch of [{blackout:{on:true}},{phase:'CLOSED'},{feed:'RECONNECTING'},{health:{lag_s:6}},{champion:'trial_entry'}]){
+    P.show({...s,...patch});A.equal(target.hidden,false,JSON.stringify(patch));A.equal(target.innerHTML,'<span>Conductor books · not compared now</span>',JSON.stringify(patch));A.equal(target.dataset.state,'inactive');
+  }
+  P.hide();A.equal(target.innerHTML,'<span>Conductor books · waiting for data</span>');      // the page has no publication yet
+  w.setS({...s,pos:null});P.hide();A.equal(target.innerHTML,'<span>Conductor books · no trade on</span>');
+  w.setS(s);P.hide();A.equal(target.innerHTML,'<span>Conductor books · not compared now</span>');
+});
+test('rows 35 105 177 a pause never marks the one line as "PAUSED · as last read"; the kept comparison of the same purchase still is',()=>{
+  const {target,P}=strip(),s=snapshot(),flat={...s,pos:null};
+  P.show(flat);P.pause(flat);A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Conductor books · no trade on</span>');
+  P.show({...s,blackout:{on:true}});P.pause({...s,blackout:{on:true}});A.equal(target.dataset.state,'inactive');A.equal(target.innerHTML,'<span>Conductor books · not compared now</span>');
+  P.show(s);P.pause(s);A.equal(target.dataset.state,'paused');A.match(target.innerHTML,/In favour/);A.equal(P.matches(s),false);
+  P.pause({...s,pos:{...s.pos,t_in:140}});A.equal(target.dataset.state,'inactive');A.doesNotMatch(target.innerHTML,/In favour/);      // another purchase: nothing of the last one
+});
+test('row 62 a comparison that cannot be made says why, in the strip',()=>{
+  const {w,target,P}=strip(),s=snapshot();
+  P.show({...s,conductor:{...s.conductor,alignment:{...s.conductor.alignment,t_in:99}}});
+  A.equal(target.dataset.state,'unavailable');A.equal(target.innerHTML,'<span>Conductor books · unavailable: the list is for another trade</span>');
+  P.show({...s,conductor:{...s.conductor,alignment:null}});A.equal(target.innerHTML,'<span>Conductor books · unavailable: no list of books sent</span>');
+  P.show({...s,conductor:{...s.conductor,members:[{book:srcBook}]}});A.equal(target.innerHTML,'<span>Conductor books · unavailable: the book list does not match</span>');
+  delete w.ApexEvidence;P.show(s);A.equal(target.dataset.state,'unavailable');A.equal(target.innerHTML,'<span>Conductor books · Current positions unavailable</span>');
+});
+
+// ---- the laptop's line and the header light (K2-2, K2-3, docs/194 panels 10 and 246)
+function health(){
+  const els={},clock={ms:1e12};class D extends Date{static now(){return clock.ms;}}
+  const $=id=>els[id]||(els[id]={textContent:'',className:'',hidden:false,title:''});
+  const f=new Function('$','nil','fmt','put','Date',cut('function laptopAlert(','// ── T03 header')+';return {laptopAlert,renderHealth};')($,nil,fmt,(el,t)=>{el.textContent=t;},D);
+  return {...f,els,clock};
+}
+const SLOW='LAPTOP CLOCK IS SLOW. In Windows Date & time settings, press Sync now.';
+test('K2-2 the red line LAPTOP CLOCK IS SLOW comes below -1 s and goes only above -0.5 s: the real delays of 24 Dec 15:24 no longer switch it',()=>{
+  const {laptopAlert:f}=health();
+  A.equal(f({lag_s:-.9}),'');A.equal(f({lag_s:-1.1}),SLOW);A.equal(f({lag_s:-1}),SLOW);A.equal(f({lag_s:-.6}),SLOW);A.equal(f({lag_s:-.5}),'');A.equal(f({lag_s:-.9}),'');
+  let changes=0,was='';for(let i=0;i<400;i++){const t=f({lag_s:[-1,-1.1,-1,-1.2,-1,-1,-1.6,-1.8][i%8]});if(t!==was){changes++;was=t;}}
+  A.equal(changes,1);A.equal(was,SLOW);
+  A.equal(f({}),'');A.equal(f({lag_s:-.9}),'');A.equal(f({lag_s:-1.4}),SLOW);A.equal(f(null),'');A.equal(f({lag_s:-.9}),'');      // an unknown delay says nothing and keeps nothing
+});
+test('K2-3 a score that is paused for the delay is said in the strip, with the score\'s own two limits (5 s to pause, 4.5 s to count again)',()=>{
+  const {laptopAlert:f}=health(),late=/^SCORE PAUSED: prices look 5 s late or more\. /;
+  A.equal(f({lag_s:4.9}),'');A.match(f({lag_s:5.2}),late);A.match(f({lag_s:4.8}),late);A.equal(f({lag_s:4.4}),'');A.equal(f({lag_s:4.8}),'');
+  A.equal(f({lag_s:-4.9}),SLOW);A.equal(f({lag_s:-5.2}),SLOW.replace('SLOW.','SLOW, THE SCORE IS PAUSED.'));A.equal(f({lag_s:-4.8}),SLOW.replace('SLOW.','SLOW, THE SCORE IS PAUSED.'));A.equal(f({lag_s:-4.4}),SLOW);
+  A.equal(f({on_battery:43,lag_s:-1.8}),'LAPTOP ON BATTERY · 43% left. Plug the charger in now. '+SLOW);
+});
+test('panels 10 246 RECORDER STOPPED, FROZEN and FEED SLOW MODE reach the header light, each after standing 5 s; counts that never go back stay in the fold',()=>{
+  const h=health(),ok={ce_live:.97,pe_live:.96,frozen:[],lag_s:.4,feed_sync:1,rec_state:0,rec_dropped:0,rec_backlog:0,packet_errors:0};
+  const at=(x,ms=0)=>{h.clock.ms+=ms;h.renderHealth({...ok,...x});return h.renderHealth.bad;};
+  A.equal(at({}),'');
+  A.equal(at({rec_state:-1}),'');A.equal(at({rec_state:-1},4000),'');A.equal(at({rec_state:-1},1100),'Recorder stopped');A.equal(h.els.dhealth.className,'dhealth bad');
+  A.match(h.renderHealth.line,/RECORDER STOPPED/);A.equal(at({}),'');
+  A.equal(at({frozen:['25000 CE 6 min']}),'');A.equal(at({frozen:['25000 CE 6 min'],rec_state:-1},5100),'Frozen quotes');
+  A.equal(at({}),'');A.equal(at({feed_sync:-1}),'');A.equal(at({feed_sync:-1},5100),'Feed slow mode');
+  A.equal(at({}),'');A.equal(at({rec_dropped:3,packet_errors:2},9000),'');A.equal(h.els.dhealth.className,'dhealth bad');      // these stay red in the fold all day: not in the header
+  h.renderHealth({...ok,rec_state:-1});h.clock.ms+=6000;h.renderHealth({...ok,rec_state:-1});h.renderHealth(null);A.equal(h.renderHealth.bad,'');
+});
+test('panels 10 246, K6-11 the 1 s timer turns the light red for these reasons and whenever the page says the data stands still',()=>{
+  const dot={className:''},lat={textContent:''};let stale=false,S={feed:'LIVE'};const ages=[],rh={bad:''};let tick=null;
+  new Function('$','ages','S','renderHealth','isStale','fmt','setInterval',cut('setInterval(() => {\n  const el = $("lat"), dot = $("dot");','// D-103: data health'))
+    (id=>id==='dot'?dot:lat,ages,S,rh,()=>stale,fmt,f=>{tick=f;});
+  ages.push(40,60,50);tick();A.equal(dot.className,'live');
+  ages.push(40,60,50);rh.bad='Recorder stopped';tick();A.equal(dot.className,'bad');
+  tick();A.equal(dot.className,'bad');rh.bad='';tick();A.equal(dot.className,'warn');      // no prices this second
+  ages.push(40);stale=true;tick();A.equal(dot.className,'bad');A.equal(ages.length,0);
+});
+
+// ---- the word beside the light (K2-5, K6-12, K2-10, panels 10 and 246)
+function word(s,{stale=false,sick='',line='',was='—'}={}){
+  const feed={textContent:was,title:'',classList:{gap:null,toggle(k,v){this[k]=v;}}};
+  new Function('s','$','put','nil','fmt','isStale','renderHealth',cut('  const bo = s.blackout || {};','  updateDayRange();'))
+    (s,()=>feed,(el,t)=>{el.textContent=t;},nil,fmt,()=>stale,{bad:sick,line});
+  return {text:feed.textContent,red:feed.classList.gap,title:feed.title};
+}
+test('K6-12 before 09:15 a data pause is no fault: "Live", not red, and nothing that comes and goes',()=>{
+  A.deepEqual(word({feed:'LIVE',phase:'PRE',blackout:{on:true,resume_in:8}}),{text:'Live',red:false,title:'Live · buys paused: data gap'});
+  const w=word({feed:'LIVE',phase:'CTS',blackout:{on:true,resume_in:12}});A.equal(w.text,'Live · paused 12 s');A.equal(w.red,true);
+});
+test('K2-5 while the data stands still one place writes the word: "No new data" is not written over twice a second',()=>{
+  A.equal(word({feed:'LIVE',phase:'CTS',blackout:{on:true,resume_in:12}},{stale:true,was:'No new data'}).text,'No new data');
+  A.equal(word({feed:'LIVE',phase:'CTS'},{was:'No new data'}).text,'Live');
+});
+test('K2-10 after the close a feed that still runs is "Session over", not "Live" beside "closed"',()=>{
+  A.equal(word({feed:'LIVE',phase:'CLOSED'}).text,'Session over');A.equal(word({feed:'LIVE',phase:'CLOSED'}).red,false);A.equal(word({feed:'DONE',phase:'CLOSED'}).text,'Session over');
+});
+test('panels 10 246 a stopped recorder, frozen quotes or the slow feed mode stand in the place of "Live", in red, with the whole line as tooltip',()=>{
+  const w=word({feed:'LIVE',phase:'CTS'},{sick:'Recorder stopped',line:'calls 97% · puts 96% trading · RECORDER STOPPED'});
+  A.equal(w.text,'Recorder stopped');A.equal(w.red,true);A.equal(w.title,'Recorder stopped · calls 97% · puts 96% trading · RECORDER STOPPED');
+  A.equal(word({feed:'RECONNECTING',phase:'CTS'},{sick:'Recorder stopped'}).text,'Reconnecting');      // only "Live" gives way
+  A.equal(word({feed:'LIVE',phase:'CTS',blackout:{on:true}},{sick:'Frozen quotes'}).text,'Live · paused');
+});
+
+// ---- small ones
+test('panel 222 a page that opens on a day without a spike writes "No spike yet today" under the table head',()=>{
+  const els={},$=id=>els[id]||(els[id]={tb:{},querySelector(){return this.tb;}});
+  const f=new Function('$','nil','fmt','sgn','tone','drawStraddle',cut('let swSig','function drawStraddle(')+';return renderStraddle;')($,nil,fmt,String,()=>'',()=>{});
+  f({atm:25000,straddle_watch:{K:25000,since:'09:20',px:300,open_px:310,legs:{},state:'FLAT',drift_min:0,theta_min:0,chg5:0,excess:0,thr:5,spikes:[],shifts:[]}},0);
+  A.match(els.swt.tb.hh||'',/No spike yet today/);
+});
+test('rows 60 96 a sold trade without a readable result: the line says how many are not counted (a book in sight, an account in the tooltip of its rule price)',()=>{
+  const els={},$=id=>els[id]||(els[id]={dataset:{},tb:{},tHead:{},querySelector(){return this.tb;}});
+  const f=new Function('$','nil','prEsc','tone','sinr','sinr2','inr2','sgn',cut('let tradesSig = "";','function renderBookRows(')+';return renderTrades;')($,nil,String,()=>'',x=>'Rs'+x,String,String,String);
+  f({book:{trades:3,wins:1,pnl_rs:1200,pnl_pts:4,unreadable:1},trades:[]});A.match(els.tstats.innerHTML,/3 trades · <span class="down" title="[^"]+">1 not counted<\/span> · 1 won/);
+  f({book:{trades:3,wins:1,pnl_rs:1200,pnl_pts:4},trades:[]});A.doesNotMatch(els.tstats.innerHTML,/not counted/);
+  f({book:{trades:3,wins:1,pnl_rs:1200,pnl_pts:4,unreadable:2,acct:{wins:1,losses:1,day_rs:300,reconciled:true}},trades:[]});
+  A.match(els.tstats.innerHTML,/title="[^"]*By the rules' prices, before charges: Rs1200, 2 trades not counted \(no readable result\)\."/);A.match(els.tstats.innerHTML,/>3 trades · 1 won · 1 lost/);
+});
+test('row 40 the forecaster\'s own orders are not printed; a lean is; the small row takes the first part of the reason',()=>{
+  const {labWord,labFirst}=new Function(cut('const labWord =','function labPlain(p) {')+';return {labWord,labFirst};')();
+  for(const x of ['HOLD','WATCH','PROTECT GAINS','UNDER PRESSURE','WAIT'])A.equal(labWord({word:x}),'');
+  for(const x of ['CALLS FAVOURED','PUTS FAVOURED','TILT TO CALLS','HOLDING'])A.equal(labWord({word:x}),x);
+  A.equal(labFirst({why:'In profit by 11.2. The 15-minute middle forecast is ₹240.6 (-1.1).'}),'In profit by 11.2');
+  A.equal(labFirst({why:'No lean: up and down are about equally likely.'}),'No lean');A.equal(labFirst({}),'');A.equal(labWord(null),'');
+});
+
+// ---- a page that cannot keep up, a tab left open, a page opened while the engine is away (K6-7, K6-6, K2-1, K2-6)
+test('K6-7 a copy that waited over 1.5 s longer than the quickest is thrown away unread; nothing is thrown away for longer than 5 s',()=>{
+  const clock={ms:1e12};class D extends Date{static now(){return clock.ms;}}
+  const live={},waited=new Function('live','Date','performance',cut('function waited(d) {','function connectState() {')+';return waited;')(live,D,{now:()=>clock.ms});
+  const frame=late=>({gateway_time_s:clock.ms/1000-late});
+  A.equal(waited(frame(.2)),false);A.equal(waited(frame(1.6)),false);A.equal(waited(frame(3.2)),true);A.equal(waited({hb:1}),false);A.equal(waited(frame(.3)),false);
+  A.equal(waited(frame(3.2)),true);clock.ms+=4900;A.equal(waited(frame(3.2)),true);clock.ms+=200;A.equal(waited(frame(3.2)),false);A.equal(waited(frame(3.4)),false);
+});
+test('K6-6 after a connection a tab left open from an older version loads the page again; the same version, the test server and an unstamped page do not',()=>{
+  const then=v=>({then(f){const r=f(v);return r&&typeof r.then==='function'?r:then(r);},catch(){return this;}});
+  const run=(own,served,ok=true)=>{let loads=0,asked=0;
+    new Function('$','fetch','location',cut('function newerPage() {','// A slow page')+';newerPage();')
+      (()=>({textContent:own}),()=>{asked++;return then({ok,json:()=>then({label:served})});},{reload(){loads++;}});return [asked,loads];};
+  A.deepEqual(run('build 3fa9c2d1 · 24 Dec 21:00','77aa01bc · 25 Dec 22:10'),[1,1]);
+  A.deepEqual(run('build 77aa01bc · 25 Dec 22:10','77aa01bc · 25 Dec 22:10'),[1,0]);
+  A.deepEqual(run('build unknown','77aa01bc · 25 Dec 22:10'),[0,0]);A.deepEqual(run('test server · flat','test server'),[0,0]);
+  A.deepEqual(run('build 3fa9c2d1 · 24 Dec 21:00','77aa01bc · 25 Dec 22:10',false),[1,0]);
+  A.match(app,/live\.open = live\.everOpen = true; newerPage\(\); \};/);
+});
+test('K2-1 a page opened while the engine is away takes the last publication of the day, marked as standing still; every later old one is refused as before',()=>{
+  const mk=()=>{const clock={ms:3e12},els={};let stale=false,drawn=0;class D extends Date{static now(){return clock.ms;}}
+    const $=id=>els[id]||(els[id]={textContent:'',title:'',hidden:false,dataset:{}});
+    const doc={body:{classList:{toggle:(k,v)=>{stale=v;},contains:()=>stale}}},w={ApexPeers:{hide(){},pause(){},show(){}},ApexInsights:{update(){},pause(){},checkAge(){}}};
+    const c=new Function('window','document','Date','$','nil','fmt','render','performance','let S=null;'+cut('const live = { at:','setInterval(checkStale,')+'return {installState,seen:()=>S};')
+      (w,doc,D,$,nil,fmt,()=>{drawn++;},{now:()=>clock.ms});
+    return {c,els,drawn:()=>drawn,stale:()=>stale};};
+  const pub=(t,g)=>({now:'2026-12-24 12:17:15',mode:'live',feed:'LIVE',phase:'CTS',published_s:t,gateway_time_s:g,pos:{key:'NIFTY|OPT|2026-12-29|25000|PE'}});
+  let p=mk();p.c.installState(pub(1000,2800));A.equal(p.drawn(),1);A.equal(p.c.seen().published_s,1000);A.equal(p.stale(),true);A.match(p.els.stale.textContent,/SOURCE STALE/);
+  p.c.installState(pub(1001,2801));A.equal(p.drawn(),1);A.equal(p.c.seen().published_s,1000);A.equal(p.stale(),true);      // not the first any more: refused
+  p.c.installState(pub(2802,2802.3));A.equal(p.drawn(),2);A.equal(p.stale(),false);
+  p=mk();p.c.installState(pub(1000,1000+13*3600));A.equal(p.drawn(),0);A.equal(p.c.seen(),null);                            // yesterday's: never
+  p=mk();p.c.installState(pub(1000,999));A.equal(p.drawn(),0);                                                             // a clock that ran back: never
+});
+test('K2-6 after every connection of the price stream the list of options is read again',()=>{A.match(app,/ws\.onopen = \(\) => \{ tries\.ticks = 0; REGV = -2; \};/);});
+
+// ---- the trade's own figures (K6-15, K2-9), with the functions of tests/trade_view_25dec.cjs
+const src=fs.readFileSync(path.join(__dirname,'trade_view_25dec.cjs'),'utf8'),cutAt="test('Pullback: stop 10 %";A.ok(src.indexOf(cutAt)>0);
+const {page,flat,held,PB,near}=new Function('require','__dirname',src.slice(0,src.indexOf(cutAt)).replace("'use strict';","")+';return {page,flat,held,PB,near}')(require,__dirname);
+const sale=x=>({...PB,fill_out:'touch',reason:'TIME (15 min)',time_out:'11:17:00',hold_s:1030,...x});
+test('K6-15 a trade that never paid its charges has no "best" after the sale either; one that did keeps it',()=>{
+  let g=page();g.set(held(PB,{pos:{last:101.2,best_prem:101.2}}));A.equal(g.refresh().bestRs,null);
+  g.set(flat({trades:[sale({exit:100.4,fill_exit:100.3,net_rs:-211,fees_rs:120,pnl_rs:52,pnl_pts:.4,peak_pts:1.2,capital_after:99789})],book:{trades:1,acct:{day_rs:-211,wins:0,losses:1}}}));
+  let v=g.refresh();A.equal(v.status,'sold');A.equal(v.receipt.bestRs,null);A.equal(v.receipt.backRs,null);
+  g=page();g.set(held(PB,{pos:{last:120,best_prem:120}}));g.refresh();
+  g.set(flat({trades:[sale({exit:118,fill_exit:117.5,net_rs:2025,fees_rs:120,pnl_rs:2340,pnl_pts:18,peak_pts:20,capital_after:102025})],book:{trades:1,acct:{day_rs:2025,wins:1,losses:0}}}));
+  v=g.refresh();near(v.receipt.bestRs,(120-101)*130-120);near(v.receipt.backRs,(120-101)*130-120-2025);
+});
+test('K2-9 a page opened inside a data pause knows how old the price is: not "OLD" without a time',()=>{
+  const g=page();g.set(held(PB,{pos:{last:110,mark_stale:true},s:{blackout:{on:true}}}));const v=g.refresh();
+  A.equal(v.state,'paused');near(v.now,110);A.ok(Number.isFinite(v.at),'no time for the price');A.ok(Number.isFinite(v.ageMs));
+});
+// ---- second batch (22:50): the header's two new figures, the row "if Nifty moves", the short laptop note, the font link
+const html=read('index.html'),css=read('style.css').replace(/\/\*[\s\S]*?\*\//g,''),folds=read('folds.js');
+test('panel 235 the futures\' high and low of the day stand in the header: the same two figures as in the fold, named as the futures\'',()=>{
+  const run=S=>{const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}});
+    new Function('$','nil','fmt','put','setHTML','idOf','last','S',cut('let futHi = null, futLo = null;','\n}\n')+'\n}\nupdateDayRange();')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},()=>-1,{},S);return els;};
+  let e=run({day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1});
+  A.equal(e.hdrange.innerHTML,'<small>Fut</small><span>H 25479.30<br>L 25347.10</span>');A.match(e.dayrange.textContent,/^H 25479\.30\s+·\s+L 25347\.10$/);
+  e=run({day:'2026-12-24'});A.equal(e.hdrange.innerHTML,'');           // before the first futures price of the day: nothing, no made-up figure
+  // a page left open overnight: the new day starts empty, yesterday's high and low do not stay in the header
+  const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1}};
+  const two=new Function('$','nil','fmt','put','setHTML','idOf','last','st',cut('let futHi = null, futLo = null;','\n}\n').replace(/\bS\b/g,'st.S')+'\n}\nreturn updateDayRange;')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},()=>-1,{},st);
+  two();A.match(els.hdrange.innerHTML,/H 25479\.30<br>L 25347\.10/);st.S={day:'2026-12-25'};two();A.equal(els.hdrange.innerHTML,'');
+});
+test('panels 235 3 both stand in the header line, each in a box that gives way whole when the line is full; the line under the VIX figure stays out',()=>{
+  const head=html.slice(html.indexOf('<div class="bar-top">'),html.indexOf('id="strip"'));
+  A.match(head,/id="t-spot"[\s\S]*<div class="hgive"><span id="hdrange" title="Nifty futures[^"]*"><\/span><\/div>[\s\S]*id="t-vix"[\s\S]*<div class="hgive first"><span id="vixchg"><\/span><\/div>\s*<nav class="jumps"/);
+  A.match(css,/\.bar-top > \.hgive \{[^}]*flex: 0 1 auto;[^}]*flex-wrap: wrap;[^}]*height: 34px;[^}]*overflow: clip;/);
+  A.match(css,/\.bar-top > \.hgive\.first \{ flex-shrink: 1000; \}/);A.match(css,/\.hgive:has\(> span:empty\) \{ display: none; \}/);
+  A.match(css,/\.bar \.ht-vix \.sub[^{]*\{ display: none; \}/);A.equal((html.match(/id="dayrange"/g)||[]).length,1);
+});
+test('panel 3 beside the VIX figure: its change, and the word FEAR at the fear level; the 5-minute change is the tooltip',()=>{
+  const f=new Function('nil','delta','sgn','H',cut('function vixBeside(','function renderHeader(')+';return vixBeside;')(nil,(v,r)=>nil(r)?'':`<b>${(v-r).toFixed(2)}</b>`,x=>(x>0?'+':'')+x.toFixed(2),{VIX_HOT:20});
+  A.deepEqual(f(13.6,13.18,.31,false,true),['<b>0.42</b>','India VIX: change since yesterday\'s close, last 5 minutes +0.31.']);
+  A.deepEqual(f(21.3,19.45,.02,true,false),['<b>1.85</b><i>FEAR</i>','India VIX: change since the first reading today. FEAR: at or above 20.']);
+  A.deepEqual(f(null,13,0,false,true),['','']);
+  A.match(app,/const \[vh, vt\] = vixBeside\(vix, vref, v5, lv === 4, !nil\(s\.vix_prev\)\); setHTML\(vc, vh\);/);
+});
+test('panel 175 the row "if Nifty moves": what the held option gains or loses against its bid now in 5 minutes, for each move; one line when no trade is on',()=>{
+  const el={h:'',attrs:{},getAttribute(k){return this.attrs[k]??null;},setAttribute(k,v){this.attrs[k]=v;}};
+  const mk=(LAB,holding=false)=>new Function('$','LAB','labHeld','labHolding','labPut','labAttr','labSgn','labRs','sinr','fmt',cut('function labIf(p) {','function labStrip(p) {')+';return labIf;')
+    (()=>el,LAB,p=>p.held||null,()=>holding,(e,h)=>{e.h=h;},(e,k,v)=>e.setAttribute(k,v),(x,d=1)=>(x>=0?'+':'−')+Math.abs(x).toFixed(d),x=>'₹'+x,x=>(x>0?'+':x<0?'−':'')+'₹'+Math.round(Math.abs(x)),fmt);
+  const row=[[231.1,-4.6],[236.22,-2.5],[241.4,-.4],[246.66,1.8],[251.98,4]],held={strike:25150,side:'CE',tag:'held',bid:241.65,whatif:{moves:[-20,-10,0,10,20],cells:[{h:60,row:[]},{h:300,row}]}};
+  mk({})({options:[held],held:{qty:100}});
+  A.equal(el.h,'<small>If Nifty moves · in 5 min</small><span>−20<b class="down">−₹1055</b></span><span>−10<b class="down">−₹543</b></span><span>flat<b class="down">−₹25</b></span><span>+10<b class="up">+₹501</b></span><span>+20<b class="up">+₹1033</b></span>');
+  A.match(el.attrs.title,/25150 CE \(100 units\).*bid now \(₹241\.65\).*charges are not/);
+  mk({})({options:[{...held,tag:'buy'}]});A.equal(el.h,'<small>If Nifty moves</small><span>shown while a trade is on</span>');A.equal(el.attrs.title,'');
+  mk({stale:'stopped'})({options:[held],held:{qty:100}});A.equal(el.h,'<small>If Nifty moves</small><span>no forecast now</span>');
+  mk({},true)({options:[]});A.equal(el.h,'<small>If Nifty moves</small><span>no what-if for the held option right now</span>');
+  A.match(app,/labTry\("labif", labIf, LAB\.p \|\| p \|\| \{\}\);/);A.match(html,/<div id="labif" class="lab-if"><\/div>/);
+});
+test('K2-3 the short form of the laptop\'s note (when the strip is full) keeps the line SCORE PAUSED',()=>{
+  const line=folds.split('\n').find(x=>x.includes('laptop.dataset.short ='));A.ok(line);
+  const run=t=>{const laptop={textContent:t,dataset:{}};new Function('laptop',line)(laptop);return laptop.dataset.short;};
+  A.equal(run('SCORE PAUSED: prices look 5 s late or more. If that stays, the laptop clock is fast: in Windows Date & time settings, press Sync now.'),'SCORE PAUSED: prices look 5 s late or more.');
+  A.equal(run('LAPTOP ON BATTERY · 43% left. Plug the charger in now. LAPTOP CLOCK IS SLOW, THE SCORE IS PAUSED. In Windows Date & time settings, press Sync now.'),'LAPTOP ON BATTERY · 43% left. LAPTOP CLOCK IS SLOW, THE SCORE IS PAUSED.');
+});
+test('K6-14 the outside font server cannot hold the page back: its style sheet no longer blocks the first drawing',()=>{
+  A.match(html,/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet" media="print" onload="this\.media='all'">/);
+  A.equal((html.match(/fonts\.googleapis\.com\/css2/g)||[]).length,1);
+});
+console.log(bad?bad+' of '+n+' FAILED':'PASS '+n+' cases, the page after the testers');process.exit(bad?1:0);

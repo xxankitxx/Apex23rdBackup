@@ -1,0 +1,16 @@
+option average of the 30-minute minute change 4.820 days 28
+NIFTY average of the 30-minute minute change 7.213 days 28
+looks 43330
+step    [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.25, 2.5, 3, 3.5, 4, 5]
+reached [43330, 38150, 35035, 31900, 28844, 25974, 23276, 20677, 18329, 16152, 14124, 10703, 7930, 5857, 4305, 3152, 2157, 1497, 718, 358, 197, 70]
+in 100  [np.float64(100.0), np.float64(88.0), np.float64(80.9), np.float64(73.6), np.float64(66.6), np.float64(59.9), np.float64(53.7), np.float64(47.7), np.float64(42.3), np.float64(37.3), np.float64(32.6), np.float64(24.7), np.float64(18.3), np.float64(13.5), np.float64(9.9), np.float64(7.3), np.float64(5.0), np.float64(3.5), np.float64(1.7), np.float64(0.8), np.float64(0.5), np.float64(0.2)]
+Frozen 25 Dec 2026 15:43:11, before December was looked at.
+436eb829c1e81485bc9a5ab07a44460d855a4727b545064a878bb2620a133b93  counts.csv
+32b05a88d22271573d5da56e7186734a0571343c31cd859308653d83ce20b9c0  counts.json
+456f506d46839cc1063a1567c7cdd2315812048d9c324fa652c0e88f49eacf26  chance_reached.py
+216adef25c0d992d14c7344e6756458daf87c8820a206e104cec150972004d48  chance_reached.js
+
+
+real	0m24.256s
+user	0m0.186s
+sys	0m0.467s

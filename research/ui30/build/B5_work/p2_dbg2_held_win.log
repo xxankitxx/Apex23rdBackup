@@ -1,0 +1,40 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_dbg2_held_win.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 3.5,
+ "frames": 89,
+ "frames_with_the_five_laid_out": 89,
+ "longest_frame_ms": 2746,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 108,
+ "without_snapshot": 104,
+ "longest_wait_s": 57.5,
+ "oldest_snapshot_s": 3.5,
+ "over_2_2s": 3,
+ "clears": [],
+ "counts": {
+  "sessionEvidence · LABEL LIVE -> OLD": 1,
+  "agree · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL LIVE -> OLD": 1
+ },
+ "log": [
+  [
+   10.52,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   52.16,
+   "agree",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   54.11,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ]
+ ]
+}

@@ -1,0 +1,2 @@
+(()=>{for(const id of ['sessionRoom','sessionNotes','sessionZones']){let e=document.getElementById(id);while(e){if(e.tagName==='DETAILS')e.open=true;e=e.parentElement;}}
+return ['sessionEvidence','sessionPulse','sessionRoom','sessionZones','sessionBreadth','sessionQueue','sessionRisk','sessionHealth','sessionNotes'].map(id=>{const e=document.getElementById(id);return id+' '+Math.round(e.getBoundingClientRect().height)+' '+(e.scrollWidth>e.clientWidth+1?'TOO WIDE '+e.scrollWidth+'>'+e.clientWidth:'fits')}).join(' | ')})()

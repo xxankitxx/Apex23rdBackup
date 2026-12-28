@@ -1,0 +1,583 @@
+diff --git a/apex/engine/strike_levels.py b/apex/engine/strike_levels.py
+index 3105dfd..10f97bd 100644
+--- a/apex/engine/strike_levels.py
++++ b/apex/engine/strike_levels.py
+@@ -3,19 +3,31 @@ decision making when such resistances/supports are breached?").
+ 
+ Support and resistance of every option's OWN premium (not Nifty's): per contract key, from fresh prints at 1 Hz:
+   day high / day low        the premium's extremes so far today
+-  OR high / OR low          the premium's range 09:15-09:30
++  range so far high / low   the premium's range while 09:15-09:30 is still running: it moves with every new extreme
++  OR high / OR low          the same range once it is complete (from 09:30)
+   swing highs / lows        1-minute pivots: a bar whose high (low) beats the two bars on each side
+   prior high / low / close  yesterday's values for the same contract (data/learning/strike_levels.json)
+ 
+-A BREAK is the premium going 1 % beyond a level that has stood for at least 5 minutes (the day high/low count only
+-when they were set 5+ minutes earlier). Each level breaks once. Breaks of near-ATM strikes go to the tape
+-paper/strikes_<day>.jsonl, and the trade records carry the levels at entry (sr_in) and the breaks of the held
+-contract during the trade (sr_breaks).
++A BREAK is the premium going 1 % beyond a level that has stood for at least 5 minutes (the day high / low that had stood
++that long, also when the premium slides through it; the opening range and yesterday's levels have no age rule).
++25 Dec (docs/195 section 5.1):
++  one price is ONE event for each side a day, with one `id` and all its `names` (`label` is the first of them); it can
++  break again (id ...|2) only when the premium has turned at that price again since
++  `made` is when the price was printed, `known` when it could first be used (a swing two bars later, the opening range
++  at 09:30); `was` is its first role, `kind` its role when it broke
++  while the opening range is running nothing can break it: a jump of more than 1 % past it is ev "range grows"
++Breaks of near-ATM strikes go to the tape paper/strikes_<day>.jsonl; what became of each within 5 minutes (came back
++through the level, stayed beyond, not seen) to breaks_after_<day>.jsonl; the trade records carry the levels at entry
++(sr_in) and the breaks of the held contract during the trade (sr_breaks).
++Three yardsticks, three names: LISTED (0.1 % away, view), BROKEN (1 %, here), and the screen's own zones, not here.
+ 
+-EVIDENCE ONLY: nothing here gates or exits a trade. Measured on the six days 19-27 Oct (recorded premiums, near-ATM):
+-a premium that broke its day low fell a further -4.5 % over 10 min (6/6 days; a random near-ATM premium: -0.2 %);
+-breaks of the day high were mixed (+0.6 %, and -16 % on expiry day). Used directly as a stop on the replay's entries,
+-a support stop LOST against a plain -10 % premium stop (pullback entries dip under a recent low before they work).
++EVIDENCE ONLY: nothing here gates or exits a trade. On the six days 19-27 Oct (recorded premiums, near-ATM) a premium that
++broke its day low fell a further 4.5 % over 10 min (6 of 6 days). It has NOT held: on the 40 sessions 28 Oct to 24 Dec it
++fell 1.2 % (25 of 40 days), a random near-ATM premium 0.4 %, and one that had fallen as fast away from its low 1.0 %.
++Breaks of the day high: +1 %, up on 19 days, down on 20. Of 22,127 breaks in those sessions (one a minute for each contract
++and side) 84 % came back to the level within 5 minutes, half of them within 20 s; an ordinary price after the same move:
++82 %. Used directly as a stop in October's replay, a support stop LOST against a plain -10 % premium stop (pullback entries
++dip under a recent low before they work).
+ It earns a role in a decision only when it holds on new days.
+ """
+ import json
+@@ -25,10 +37,20 @@ from .. import fsutil
+ from .. import config
+ 
+ BRK_PCT = 1.0          # a break is 1 % beyond the level
+-LEVEL_AGE_S = 300      # ... of a level that has stood this long
++LEVEL_AGE_S = 300      # ... of a level that has stood this long; a break that lasts as long has stayed
+ PIV_N = 2              # a swing pivot beats this many 1-min bars on each side
+ KEEP_PIVOTS = 6
+ OR_END_HM = 9 * 60 + 30
++GAP_S = 60             # no print of the contract for this long: nobody saw what happened in between
++STATE_V = 1            # raise it when the fields of a contract's state change: load() refuses any other
++
++#        extreme, set at, last one that stood, pivots, opening range, set at, names, first role
++UPPER = ("hi", "hi_t", "hi_old", "piv_hi", "or_hi", "or_hi_t",
++         "day high", "swing high", "OR high", "range so far high", "resistance")
++LOWER = ("lo", "lo_t", "lo_old", "piv_lo", "or_lo", "or_lo_t",
++         "day low", "swing low", "OR low", "range so far low", "support")
++RUNNING = ("range so far high", "range so far low")
++PRIOR = (("hi", "prior high", "resistance"), ("lo", "prior low", "support"), ("close", "prior close", None))
+ 
+ 
+ def path():
+@@ -46,11 +68,18 @@ def load_prior(day):
+     return {}
+ 
+ 
++def _one(rows):
++    """Several names of one price: (names, role of the oldest name, made, known). made None = on an earlier day."""
++    was = min((r for r in rows if r[1]), key=lambda r: r[2], default=(None, None))[1]
++    return list(dict.fromkeys(r[0] for r in rows)), was, int(min(r[2] for r in rows)) or None, int(min(r[3] for r in rows))
++
++
+ class StrikeLevels:
+     def __init__(self, day, prior=None):
+         self.day = day
+         self.prior = prior or {}
+         self.s = {}          # key -> state
++        self.after = []      # what became of the followed breaks, until take_after()
+ 
+     # ── updates ──────────────────────────────────────────────────────────
+     def add(self, t, key, px, hm):
+@@ -60,15 +89,27 @@ class StrikeLevels:
+         st = self.s.get(key)
+         if st is None:
+             st = self.s[key] = {"hi": px, "hi_t": t, "lo": px, "lo_t": t, "or_hi": None, "or_lo": None,
+-                                "bar": None, "bars": [], "piv_hi": [], "piv_lo": [], "done": set(), "last": px}
+-        ev = self._breaks(st, key, t, px)
++                                "bar": None, "bars": [], "piv_hi": [], "piv_lo": [], "done": {}, "last": px,
++                                "t0": t, "last_t": t, "hi_old": None, "lo_old": None, "or_hi_t": None, "or_lo_t": None,
++                                "or_end": None, "open": []}
++        if hm >= OR_END_HM and st["or_end"] is None:
++            st["or_end"] = t                                  # the opening range is complete, and known, from here
++        if st["open"]:
++            self._follow(st, t, px)
++        ev = self._breaks(st, key, t, px) if px != st["last"] else []
+         if px > st["hi"]:
++            if t - st["hi_t"] >= LEVEL_AGE_S:
++                st["hi_old"] = (st["hi"], st["hi_t"])
+             st["hi"], st["hi_t"] = px, t
+         if px < st["lo"]:
++            if t - st["lo_t"] >= LEVEL_AGE_S:
++                st["lo_old"] = (st["lo"], st["lo_t"])
+             st["lo"], st["lo_t"] = px, t
+         if hm < OR_END_HM:
+-            st["or_hi"] = px if st["or_hi"] is None else max(st["or_hi"], px)
+-            st["or_lo"] = px if st["or_lo"] is None else min(st["or_lo"], px)
++            if st["or_hi"] is None or px > st["or_hi"]:
++                st["or_hi"], st["or_hi_t"] = px, t
++            if st["or_lo"] is None or px < st["or_lo"]:
++                st["or_lo"], st["or_lo_t"] = px, t
+         m = int(t // 60)
+         b = st["bar"]
+         if b is None or b[0] != m:
+@@ -76,10 +117,13 @@ class StrikeLevels:
+                 st["bars"].append(b)
+                 del st["bars"][:-(2 * PIV_N + 1)]
+                 self._pivots(st, t)
+-            st["bar"] = [m, px, px]
++            st["bar"] = [m, px, px, t, t]
+         else:
+-            b[1], b[2] = max(b[1], px), min(b[2], px)
+-        st["last"] = px
++            if px > b[1]:
++                b[1], b[3] = px, t
++            if px < b[2]:
++                b[2], b[4] = px, t
++        st["last"], st["last_t"] = px, t
+         return ev
+ 
+     def _pivots(self, st, t):
+@@ -88,57 +132,104 @@ class StrikeLevels:
+             return
+         c = bs[PIV_N]
+         side = bs[:PIV_N] + bs[PIV_N + 1:]
+-        if all(c[1] > x[1] for x in side):
+-            st["piv_hi"] = (st["piv_hi"] + [(round(c[1], 2), c[0] * 60 + 60)])[-KEEP_PIVOTS:]
++        if all(c[1] > x[1] for x in side):                    # (price, bar end: its age counts from here, made, known)
++            st["piv_hi"] = (st["piv_hi"] + [(round(c[1], 2), c[0] * 60 + 60, c[3], t)])[-KEEP_PIVOTS:]
+         if all(c[2] < x[2] for x in side):
+-            st["piv_lo"] = (st["piv_lo"] + [(round(c[2], 2), c[0] * 60 + 60)])[-KEEP_PIVOTS:]
++            st["piv_lo"] = (st["piv_lo"] + [(round(c[2], 2), c[0] * 60 + 60, c[4], t)])[-KEEP_PIVOTS:]
+ 
+-    def _levels(self, st, key, t):
+-        """[(level, label, kind)] with kind 'R' (resistance) or 'S' (support); only levels old enough to break."""
++    def _levels(self, st, key, t=None, up=None):
++        """[(level, name, first role, made, known)]: all of them, or with t and up only those old enough to be broken at
++        t by a rise (up) or a fall. Yesterday's levels can be broken either way."""
+         out = []
+-        if t - st["hi_t"] >= LEVEL_AGE_S:
+-            out.append((st["hi"], "day high", "R"))
+-        if t - st["lo_t"] >= LEVEL_AGE_S:
+-            out.append((st["lo"], "day low", "S"))
+-        for lv, lt in st["piv_hi"]:
+-            if t - lt >= LEVEL_AGE_S:
+-                out.append((lv, "swing high", "R"))
+-        for lv, lt in st["piv_lo"]:
+-            if t - lt >= LEVEL_AGE_S:
+-                out.append((lv, "swing low", "S"))
+-        if st["or_hi"] is not None:
+-            out += [(st["or_hi"], "OR high", "R"), (st["or_lo"], "OR low", "S")]
+-        pr = self.prior.get(key) or {}
+-        for k, lab in (("hi", "prior high"), ("lo", "prior low"), ("close", "prior close")):
+-            if pr.get(k):
+-                out.append((float(pr[k]), lab, "?"))           # resistance above the premium, support below
++        for ext, ext_t, old, piv, rng, rng_t, day, swing, done, running, role in (
++                (UPPER, LOWER) if up is None else (UPPER,) if up else (LOWER,)):
++            stood = t is None or t - st[ext_t] >= LEVEL_AGE_S
++            if stood:
++                out.append((st[ext], day, role, st[ext_t], st[ext_t]))
++            for lv, end, made, known in st[piv]:
++                if t is None or t - end >= LEVEL_AGE_S:
++                    out.append((lv, swing, role, made, known))
++            if st[rng] is not None:
++                e = st["or_end"]
++                out.append((st[rng], done if e else running, role, st[rng_t], e or st[rng_t]))
++            if not stood and st[old] is not None:             # it stood 5 minutes and is being passed right now, by a slide
++                out.append((st[old][0], day, role, st[old][1], st[old][1]))
++        pr = self.prior.get(key)
++        if pr:
++            out += [(float(pr[k]), name, role, 0, st["t0"]) for k, name, role in PRIOR if pr.get(k)]
+         return out
+ 
+     def _breaks(self, st, key, t, px):
+-        ev = []
+-        last = st["last"]
+-        for lv, lab, kind in self._levels(st, key, t):
+-            tag = (lab, round(lv, 2))
+-            if tag in st["done"]:
+-                continue
+-            up = last <= lv * (1 + BRK_PCT / 100) < px and kind in ("R", "?")
+-            dn = last >= lv * (1 - BRK_PCT / 100) > px and kind in ("S", "?")
+-            if up or dn:
+-                st["done"].add(tag)
+-                ev.append({"t": t, "key": key, "dir": "UP" if up else "DOWN", "level": round(lv, 2), "label": lab,
+-                           "px": round(px, 2), "kind": "resistance" if up else "support"})
++        last, up, by = st["last"], px > st["last"], {}
++        f = 1 + BRK_PCT / 100 if up else 1 - BRK_PCT / 100
++        for lv, name, was, made, known in self._levels(st, key, t, up):
++            if (last <= lv * f < px) if up else (last >= lv * f > px):
++                by.setdefault(round(lv, 2), []).append((name, was, made, known))
++        ev, d = [], "UP" if up else "DOWN"
++        for p, rows in by.items():
++            names, was, made, known = _one(rows)
++            runs, eid = all(n in RUNNING for n in names), f"{key.split('|', 2)[-1]}|{p:.2f}|{d}"
++            if runs:                                          # only the running range: it grew, nothing was broken
++                eid += "|grows"
++            else:
++                b4 = st["done"].get((p, d))
++                if b4:                                        # broken already: only if the premium turned there again since
++                    rows = [r for r in rows if r[2] > b4[0]]
++                    if not rows:
++                        continue
++                    made, known = _one(rows)[2:]
++                    eid += f"|{b4[2] + 1}"
++                st["done"][p, d] = [int(t), None, b4[2] + 1 if b4 else 1]
++            e = {"t": t, "key": key, "dir": d, "level": p, "label": names[0],
++                 "px": round(px, 2), "kind": "resistance" if up else "support",
++                 "ev": "range grows" if runs else "break", "id": eid,
++                 "names": names, "was": was, "made": made, "known": known}
++            if t - st["last_t"] > GAP_S:
++                e["gap_s"] = int(t - st["last_t"])            # it was already beyond when the premium was seen again
++            ev.append(e)
+         return ev
+ 
++    # ── after a break ────────────────────────────────────────────────────
++    def follow(self, e):
++        """Watch a break that was written down. Its end is one row in take_after(); none = still open when the day ended."""
++        if e["ev"] == "break":
++            self.s[e["key"]]["open"].append([e["t"], e["dir"], e["level"], e["id"], e["px"]])
++
++    def _follow(self, st, t, px):
++        keep = []
++        for w in st["open"]:
++            t0, d, lv, eid, far = w
++            up = d == "UP"
++            back = px <= lv if up else px >= lv
++            if not back:
++                w[4] = max(far, px) if up else min(far, px)
++            res = ("came back" if back else "not seen" if t - st["last_t"] > GAP_S
++                   else "stayed beyond" if t - t0 >= LEVEL_AGE_S else None)
++            if res is None:
++                keep.append(w)
++                continue
++            st["done"][lv, d][1] = res
++            role = None if res == "not seen" else "resistance" if up == back else "support"
++            self.after.append({"t": t, "id": eid, "after": res, "s": int(t - t0), "px": round(px, 2),
++                               "far_pct": round(100 * abs(w[4] / lv - 1), 2), "role": role})
++        st["open"] = keep
++
++    def take_after(self):
++        out, self.after = self.after, []
++        return out
++
+     # ── views ────────────────────────────────────────────────────────────
+     def view(self, key, px=None, t=None):
+-        """Resistances above and supports below the premium, nearest first, with the room in %."""
++        """Resistances above and supports below the premium, nearest first, with the room in %. One entry per NAME, as
++        always, so one price can stand here two or three times (rows() has one row per PRICE). or_so_far: "OR" here is
++        the range so far, 09:30 has not come. Every order's photograph waits for this function: nothing else was touched."""
+         st = self.s.get(key)
+         if st is None:
+             return {}
+         px = px or st["last"]
+         t = t if t is not None else (st["bar"][0] * 60 + 60 if st["bar"] else 0)
+         lv = [(st["hi"], "day high"), (st["lo"], "day low")]
+-        lv += [(a, "swing high") for a, _ in st["piv_hi"]] + [(a, "swing low") for a, _ in st["piv_lo"]]
++        lv += [(a[0], "swing high") for a in st["piv_hi"]] + [(a[0], "swing low") for a in st["piv_lo"]]
+         if st["or_hi"] is not None:
+             lv += [(st["or_hi"], "OR high"), (st["or_lo"], "OR low")]
+         pr = self.prior.get(key) or {}
+@@ -146,9 +237,43 @@ class StrikeLevels:
+                if pr.get(k)]
+         res = sorted({(round(a, 2), b) for a, b in lv if a > px * 1.001})
+         sup = sorted({(round(a, 2), b) for a, b in lv if a < px * 0.999}, reverse=True)
+-        return {"px": round(px, 2), "res": [list(x) for x in res[:4]], "sup": [list(x) for x in sup[:4]],
+-                "room_up_pct": round(100 * (res[0][0] / px - 1), 2) if res else None,
+-                "room_dn_pct": round(100 * (1 - sup[0][0] / px), 2) if sup else None}
++        v = {"px": round(px, 2), "res": [list(x) for x in res[:4]], "sup": [list(x) for x in sup[:4]],
++             "room_up_pct": round(100 * (res[0][0] / px - 1), 2) if res else None,
++             "room_dn_pct": round(100 * (1 - sup[0][0] / px), 2) if sup else None}
++        if st["or_end"] is None and st["or_hi"] is not None:
++            v["or_so_far"] = True
++        return v
++
++    def rows(self, key, px=None, n=4):
++        """The n nearest prices on each side, one row each: names, first role (was) and present role (now), when it was
++        made and when it was known, and its last break if any: [side, when, what became of it]. For a screen or a study:
++        nothing on a trade's path calls it."""
++        st = self.s.get(key)
++        if st is None:
++            return []
++        px, by = px or st["last"], {}
++        for lv, *r in self._levels(st, key):
++            by.setdefault(round(lv, 2), []).append(r)
++        out = []
++        for now, ps in (
++                ("resistance", sorted(p for p in by if p > px * 1.001)),
++                ("support", sorted((p for p in by if p < px * 0.999), reverse=True))):
++            for p in ps[:n]:
++                names, was, made, known = _one(by[p])
++                row = {"p": p, "names": names, "was": was, "now": now, "made": made, "known": known}
++                b = max(((v[0], d, v[1]) for d in ("UP", "DOWN") for v in [st["done"].get((p, d))] if v), default=None)
++                if b:
++                    row["broke"] = [b[1], b[0], b[2]]         # which way, when, and what became of it
++                out.append(row)
++        return out
++
++    def dump(self):
++        """For the engine's warm file: a restart inside the day must not forget the morning's highs and lows."""
++        return {"day": self.day, "v": STATE_V, "s": self.s}
++
++    def load(self, st):
++        if st and st.get("day") == self.day and st.get("v") == STATE_V:
++            self.s = st["s"]
+ 
+     def dump_day(self):
+         """End of day: hi / lo / close per contract, tomorrow's prior levels."""
+diff --git a/apex/engine_main.py b/apex/engine_main.py
+index c1366c0..6eb3d07 100644
+--- a/apex/engine_main.py
++++ b/apex/engine_main.py
+@@ -127,6 +127,15 @@ def _append_jsonl(path, rec):
+         return False
+ 
+ 
++def _append_rows(path, recs):
++    """Append several JSON lines in ONE write; never raises (25 Dec: each open and close is on the trading thread)."""
++    try:
++        with open(path, "a", encoding="utf-8") as f:
++            f.write("".join(json.dumps(clean(r), default=str) + "\n" for r in recs))
++    except Exception:
++        pass
++
++
+ def _pos_finite(x):
+     try:
+         x = float(x)
+@@ -1685,17 +1694,23 @@ class Engine:
+         for name, b in (self.books or {}).items():
+             if b.pos:
+                 held.setdefault(b.pos["key"], []).append(b)
++        rows = []                                    # 25 Dec (docs/195 5.1): one write a step, it was one for each break
+         for o in ctx["options"]:
+             if not o.get("ltp") or o.get("age", 9e9) > 5.0:
+                 continue
+             for e in self.strike_lv.add(now_s, o["key"], float(o["ltp"]), hm):
+                 rec = dict(e, time=self.now_dt.strftime("%H:%M:%S"), strike=o.get("strike"), rr=o.get("rr"))
+                 if (sp and abs(float(o["strike"]) - sp) <= 150) or o["key"] in held:
+-                    _append_jsonl(os.path.join(config.PAPER_DIR, f"strikes_{self.day}.jsonl"), rec)
++                    rows.append(rec)
++                    self.strike_lv.follow(e)         # did it stay beyond the level, or come back?
+                 for b in held.get(o["key"], []):
+                     br = b.pos.setdefault("sr_breaks", [])
+                     if len(br) < 12:
+                         br.append([rec["time"], e["dir"], e["label"], e["level"]])
++        after = [dict(a, time=self.now_dt.strftime("%H:%M:%S")) for a in self.strike_lv.take_after()]
++        for name, rs in (("strikes", rows), ("breaks_after", after)):
++            if rs:
++                _append_rows(os.path.join(config.PAPER_DIR, f"{name}_{self.day}.jsonl"), rs)
+ 
+     def _drain_watch_events(self):
+         for kind, text in self.watch.drain_events():
+diff --git b/tests/test_strike_levels_195.py b/tests/test_strike_levels_195.py
+new file mode 100644
+index 0000000..5195bce
+--- /dev/null
++++ b/tests/test_strike_levels_195.py
+@@ -0,0 +1,210 @@
++"""25 Dec 2026 (docs/195 section 5.1): what a correct record of an option's own levels must do. Evidence only: no trade reads it."""
++import json
++import os
++import pickle
++import random
++from datetime import datetime
++from types import SimpleNamespace as NS
++
++from apex import config
++from apex import engine_main as em
++from apex.engine import strike_levels as slm
++
++K = "NIFTY|OPT|2026-12-29|25350|PE"
++T = 1_798_083_900.0                       # 24 Dec 2026, 09:15:00
++H10 = 10 * 60
++
++
++def feed(sl, prices, t0, hm=None):
++    ev = []
++    for i, p in enumerate(prices):
++        ev += sl.add(t0 + i, K, p, hm if hm is not None else 555 + int((t0 + i - T) // 60))
++    return ev
++
++
++def _peak(sl, t0=T + 3600):
++    """Six minutes with one peak of 110 in the third, then 400 s at 100: day high and swing high at one price."""
++    for i, h in enumerate([100, 104, 110, 103, 101, 100]):
++        sl.add(t0 + i * 60, K, 99.0, H10)
++        sl.add(t0 + i * 60 + 30, K, float(h), H10)
++    feed(sl, [100.0] * 400, t0 + 360, H10)
++    return t0 + 760
++
++
++def _walk(seed, n=9000, p=120.0):
++    r, out = random.Random(seed), []
++    for _ in range(n):
++        p = max(2.0, p * (1 + r.gauss(0, 0.0016) + (r.random() < 0.002) * r.gauss(0, 0.02)))
++        out.append(round(p * 20) / 20)
++    return out
++
++
++# ── the opening range ────────────────────────────────────────────────────
++def test_a_range_still_forming_only_grows():
++    """The 24 Dec line docs/195 quotes: 76.10 passed by 81 at 09:15:01 was written as a broken opening range."""
++    ev = feed(slm.StrikeLevels("2026-12-24"), [76.10, 81.0], T)
++    assert [(e["label"], e["ev"], e["dir"], e["level"], e["px"]) for e in ev] == [
++        ("range so far high", "range grows", "UP", 76.10, 81.0)]
++
++
++def test_the_finished_range_breaks_once():
++    sl = slm.StrikeLevels("2026-12-24")
++    assert not [e for e in feed(sl, [100.0, 104.0] + [102.0] * 898, T) if e["ev"] == "break"]
++    b = [e for e in feed(sl, [102.0, 102.0, 105.5, 102.0, 105.5], T + 900) if "OR high" in e["names"]]
++    assert [(e["ev"], e["level"], e["made"]) for e in b] == [("break", 104.0, int(T + 1))]
++
++
++def test_the_range_is_made_when_printed_and_known_at_0930():
++    sl = slm.StrikeLevels("2026-12-24")
++    feed(sl, [100.0, 104.0] + [102.0] * 898, T)
++    assert "range so far high" in sum([r["names"] for r in sl.rows(K)], [])
++    assert sl.view(K, 102.0)["or_so_far"] is True                             # what a trade bought now would carry
++    feed(sl, [102.0], T + 900)
++    lab = {r[1]: r for r in sl._levels(sl.s[K], K)}
++    assert lab["OR high"][3:] == (T + 1, T + 900) and "or_so_far" not in sl.view(K, 102.0)
++
++
++# ── one price, one event ─────────────────────────────────────────────────
++def test_one_price_is_one_event_with_all_its_names():
++    sl = slm.StrikeLevels("2026-12-24")
++    t = _peak(sl)
++    ev = sl.add(t, K, 112.0, H10)
++    assert len(ev) == 1 and ev[0]["names"] == ["day high", "swing high"] and ev[0]["label"] == "day high"
++    assert ev[0]["id"] == "2026-12-29|25350|PE|110.00|UP"
++    sl.add(t + 1, K, 100.0, H10)
++    assert sl.add(t + 2, K, 112.0, H10) == []                                 # nor again later under its other name
++
++
++def test_a_price_breaks_again_only_after_the_premium_turned_there_again():
++    sl = slm.StrikeLevels("2026-12-24")
++    t = _peak(sl)
++    a = sl.add(t, K, 112.0, H10)[0]
++    t2 = _peak(sl, float((t // 60 + 1) * 60))                                 # back under it, and a new swing high at 110
++    b = [e for e in sl.add(t2, K, 111.5, H10) if e["level"] == 110.0]
++    assert [e["id"] for e in b] == [a["id"] + "|2"] and a["t"] < b[0]["made"] < b[0]["known"] < b[0]["t"]
++    sl.add(t2 + 1, K, 100.0, H10)
++    assert not [e for e in sl.add(t2 + 2, K, 111.5, H10) if e["level"] == 110.0]
++
++
++def test_no_id_is_used_twice_and_every_old_field_is_there():
++    for seed in (4, 5, 6):
++        sl, ev = slm.StrikeLevels("2026-12-24", {K: {"hi": 131.0, "lo": 101.5, "close": 118.25}}), []
++        for i, p in enumerate(_walk(seed)):
++            ev += sl.add(T + i, K, p, 555 + i // 60)
++        assert len(ev) > 20 and len({e["id"] for e in ev}) == len(ev)
++        for e in ev:
++            assert {"t", "key", "dir", "level", "label", "px", "kind"} <= set(e) and e["label"] == e["names"][0]
++            assert e["made"] is None or e["made"] <= e["known"] <= e["t"]
++            json.dumps(e)
++
++
++# ── when, and which role ─────────────────────────────────────────────────
++def test_a_swing_is_known_two_bars_after_it_was_made():
++    sl = slm.StrikeLevels("2026-12-24")
++    _peak(sl)
++    piv = [r for r in sl._levels(sl.s[K], K) if r[1] == "swing high" and r[0] == 110.0][0]
++    assert piv[3:] == (T + 3600 + 150, T + 3600 + 300)
++
++
++def test_first_role_and_present_role():
++    sl = slm.StrikeLevels("2026-12-24", prior={K: {"hi": 90.0, "lo": 60.0, "close": 80.0}})
++    feed(sl, [100.0] * 5, T + 3600, H10)
++    row = [r for r in sl.rows(K, 100.0) if r["names"] == ["prior high"]][0]
++    assert (row["was"], row["now"], row["made"]) == ("resistance", "support", None)     # yesterday's high, support today
++    ev = sl.add(T + 3700, K, 88.0, H10)
++    assert [(e["label"], e["was"], e["kind"], e["dir"]) for e in ev] == [("prior high", "resistance", "support", "DOWN")]
++
++
++def test_the_first_role_is_the_oldest_names():
++    sl = slm.StrikeLevels("2026-12-24", prior={K: {"hi": 150.0, "lo": 110.0, "close": 130.0}})
++    e = sl.add(_peak(sl), K, 112.0, H10)[0]                                   # today's high at yesterday's low
++    assert e["names"] == ["day high", "swing high", "prior low"] and (e["was"], e["kind"]) == ("support", "resistance")
++
++
++def test_a_slow_break_of_the_day_low_counts():
++    """The low moved down with the price, so only a fall of more than 1 % inside one second was ever a day-low break."""
++    up = [100.0] * 5 + [100 + .0075 * i for i in range(401)]
++    ev = feed(slm.StrikeLevels("2026-12-24"), up + [103 - .2 * i for i in range(26)], T + 3600, H10)
++    ev = [e for e in ev if "day low" in e["names"]]
++    assert [(e["level"], e["dir"], e["made"]) for e in ev] == [(100.0, "DOWN", int(T + 3600))] and 98.7 < ev[0]["px"] < 99.0
++
++
++# ── after a break ────────────────────────────────────────────────────────
++def test_what_happened_after_a_break():
++    for path, want, role in (([112.0] * 30 + [109.0], "came back", "resistance"),
++                             ([112.0] * 302, "stayed beyond", "support")):
++        sl = slm.StrikeLevels("2026-12-24")
++        t = _peak(sl)
++        e = sl.add(t, K, 112.0, H10)[0]
++        sl.follow(e)
++        assert feed(sl, path, t + 1, H10) == []
++        a = sl.take_after()
++        assert [(x["after"], x["id"], x["role"]) for x in a] == [(want, e["id"], role)] and sl.take_after() == []
++        assert {r["p"]: r for r in sl.rows(K)}[110.0]["broke"] == ["UP", int(t), want]
++    assert a[0]["s"] == 300 and a[0]["far_pct"] == round(100 * (112 / 110 - 1), 2)
++
++
++def test_silence_is_not_an_answer():
++    sl = slm.StrikeLevels("2026-12-24")
++    t = _peak(sl)
++    sl.follow(sl.add(t, K, 112.0, H10)[0])
++    sl.add(t + 200, K, 113.0, H10)                                            # no price for 200 s, still beyond
++    assert [x["after"] for x in sl.take_after()] == ["not seen"]
++    sl = slm.StrikeLevels("2026-12-24")
++    assert sl.add(_peak(sl) + 500, K, 112.0, H10)[0]["gap_s"] == 501          # it broke while nobody was looking
++
++
++# ── what others read ─────────────────────────────────────────────────────
++def test_the_view_and_the_day_file_keep_their_form(tmp_path, monkeypatch):
++    monkeypatch.setattr(config, "LEARN_DIR", str(tmp_path))
++    sl = slm.StrikeLevels("2026-12-24", prior={K: {"hi": 120.0, "lo": 90.0, "close": 95.0}})
++    _peak(sl)
++    assert sl.view(K, 100.0) == {"px": 100.0, "res": [[110, "day high"], [110, "swing high"], [120.0, "prior high"]],
++                                 "sup": [[99.0, "day low"], [95.0, "prior close"], [90.0, "prior low"]],
++                                 "room_up_pct": 10.0, "room_dn_pct": 1.0}     # written with the class as shipped
++    slm.save_day(sl)
++    d = json.load(open(os.path.join(config.LEARN_DIR, "strike_levels.json"), encoding="utf-8"))
++    assert d == {"day": "2026-12-24", "levels": {K: {"hi": 110, "lo": 99.0, "close": 100.0}}}
++    assert slm.load_prior("2026-12-28") == d["levels"]
++    assert sl.view("nothing", 1.0, T) == {} and sl.rows("nothing") == [] and sl.add(T, K, 0, 555) == []
++
++
++def test_the_engine_writes_once_a_step_and_says_what_became_of_a_break(tmp_path, monkeypatch):
++    monkeypatch.setattr(config, "PAPER_DIR", str(tmp_path))
++    e = em.Engine.__new__(em.Engine)
++    e.day, e.strike_lv, e.now_dt = "2026-12-24", slm.StrikeLevels("2026-12-24"), datetime(2026, 12, 24, 10, 0, tzinfo=config.IST)
++    held = NS(pos={"key": K})
++    e.books = {"held": held, "flat": NS(pos=None)}
++    opens, keep = [], em._append_rows
++    monkeypatch.setattr(em, "_append_rows", lambda p, rs: (opens.append((os.path.basename(p), len(rs))), keep(p, rs)))
++    far = "NIFTY|OPT|2026-12-29|24000|PE"
++
++    def step(t, px, px2=50.0):
++        e._strike_levels({"now_s": t, "spot": 25350.0, "options": [
++            {"key": K, "ltp": px, "age": .1, "strike": 25350.0, "rr": "PE"},
++            {"key": far, "ltp": px2, "age": .1, "strike": 24000.0, "rr": "PE"}]})
++    t = _peak(e.strike_lv)
++    step(t, 100.0)
++    step(t + 1, 112.0)
++    step(t + 2, 112.5)
++    step(t + 3, 109.0, 60.0)
++    assert opens == [("strikes_2026-12-24.jsonl", 1), ("breaks_after_2026-12-24.jsonl", 1)]
++
++    def rows(n):
++        return [json.loads(x) for x in open(os.path.join(config.PAPER_DIR, f"{n}_2026-12-24.jsonl"), encoding="utf-8")]
++    a, b = rows("strikes"), rows("breaks_after")
++    assert a[0]["time"] == "10:00:00" and a[0]["strike"] == 25350.0 and a[0]["rr"] == "PE"
++    assert (b[0]["id"], b[0]["after"], b[0]["s"], b[0]["far_pct"]) == (a[0]["id"], "came back", 2, 2.27)
++    assert held.pos["sr_breaks"] == [["10:00:00", "UP", "day high", 110.0]]
++
++
++# ── a restart ────────────────────────────────────────────────────────────
++def test_the_state_goes_through_a_restart():
++    sl = slm.StrikeLevels("2026-12-24")
++    t = _peak(sl)
++    new, other = slm.StrikeLevels("2026-12-24"), slm.StrikeLevels("2026-12-28")
++    new.load(pickle.loads(pickle.dumps(sl.dump(), protocol=5)))
++    assert new.view(K, 100.0, t) == sl.view(K, 100.0, t) and new.rows(K) == sl.rows(K) != []
++    for st in (sl.dump(), None, {}, {"day": "2026-12-28", "v": -1, "s": {K: 1}}):
++        other.load(st)
++        assert other.s == {}                                                  # never another day's, never another form

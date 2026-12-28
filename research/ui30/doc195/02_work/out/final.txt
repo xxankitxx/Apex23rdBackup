@@ -1,0 +1,54 @@
+
+all 334
+  1 winners first mark red        77.3 %  (95 % by days 69 to 85)
+  1 losers first mark red         78.2 %  (95 % by days 72 to 85)
+  1 difference                    -0.8 %  (95 % by days -10 to 6)
+  2 red at 60 s that lost         75.0 %  (95 % by days 66 to 82)
+  2 not red that lost             33.3 %  (95 % by days 21 to 48)
+  3 losers that reached +5 %      36.4 %  (95 % by days 25 to 48)
+  3 losers never green            18.4 %  (95 % by days 12 to 24)
+  4 losers with a cheaper ask     90.0 %  (95 % by days 85 to 94)
+  4 enough to erase the loss      13.5 %  (95 % by days 8 to 19)
+
+document 282
+  1 winners first mark red        81.5 %  (95 % by days 73 to 89)
+  1 losers first mark red         82.2 %  (95 % by days 77 to 87)
+  1 difference                    -0.7 %  (95 % by days -10 to 7)
+  2 red at 60 s that lost         80.0 %  (95 % by days 71 to 87)
+  2 not red that lost             32.4 %  (95 % by days 19 to 48)
+  3 losers that reached +5 %      32.8 %  (95 % by days 22 to 46)
+  3 losers never green            19.0 %  (95 % by days 11 to 25)
+  4 losers with a cheaper ask     90.1 %  (95 % by days 84 to 95)
+  4 enough to erase the loss      14.0 %  (95 % by days 8 to 21)
+
+repaired 314
+  1 winners first mark red        77.1 %  (95 % by days 69 to 85)
+  1 losers first mark red         78.1 %  (95 % by days 72 to 84)
+  1 difference                    -0.9 %  (95 % by days -10 to 6)
+  2 red at 60 s that lost         80.0 %  (95 % by days 71 to 87)
+  2 not red that lost             33.3 %  (95 % by days 20 to 49)
+  3 losers that reached +5 %      34.7 %  (95 % by days 24 to 47)
+  3 losers never green            18.9 %  (95 % by days 12 to 25)
+  4 losers with a cheaper ask     90.1 %  (95 % by days 85 to 94)
+  4 enough to erase the loss      13.6 %  (95 % by days 8 to 19)
+
+future held in the purchase second
+  all                n 24995: price at the end of the purchase second against the price paid: mean +0.002 %, typical size 0.172 %
+  apex_edge          n 99: price at the end of the purchase second against the price paid: mean +0.048 %, typical size 0.305 %
+  spot_orb45         n 47: price at the end of the purchase second against the price paid: mean +0.029 %, typical size 0.247 %
+  random_entry       n 256: price at the end of the purchase second against the price paid: mean -0.177 %, typical size 0.349 %
+
+the 8 account purchases with the floor
+  2026-12-23 09:24:01 booked 174.01 print 173.65 -> 174.01 | recorded net -10587 check -10587 | same quantity -10587 | whole lots that still fit 520 -> 520 -10587
+  2026-12-23 09:33:48 booked 171.55 print 173.45 -> 173.45 | recorded net 18860 check 18860 | same quantity 17872 | whole lots that still fit 520 -> 455 15632
+  2026-12-23 10:22:22 booked 182.55 print 184.5 -> 184.5 | recorded net -10194 check -10194 | same quantity -11335 | whole lots that still fit 585 -> 520 -10081
+  2026-12-23 14:16:55 booked 147.93 print 149.9 -> 149.9 | recorded net 7004 check 7004 | same quantity 5720 | whole lots that still fit 650 -> 585 5143
+  2026-12-24 09:28:57 booked 135.7 print 136.15 -> 136.15 | recorded net 20810 check 20810 | same quantity 20489 | whole lots that still fit 715 -> 650 18622
+  2026-12-24 10:00:13 booked 149.9 print 150.55 -> 150.55 | recorded net 13338 check 13338 | same quantity 12831 | whole lots that still fit 780 -> 715 11758
+  2026-12-24 11:06:54 booked 154.06 print 154.05 -> 154.06 | recorded net -13464 check -13464 | same quantity -13464 | whole lots that still fit 845 -> 845 -13464
+  2026-12-24 11:45:59 booked 138.6 print 139.05 -> 139.05 | recorded net -2054 check -2054 | same quantity -2434 | whole lots that still fit 845 -> 780 -2251
+  difference at the same quantity Rs -4624
+
+real	0m38.586s
+user	0m0.171s
+sys	0m0.342s

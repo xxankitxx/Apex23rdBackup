@@ -1,0 +1,17 @@
+mend_score_25dec.cjs rc=0 | PASS 16 cases of the group score, 25 December
+live_view_25dec.cjs rc=0 | 21 of 21 passed
+mend_25dec.cjs rc=0 | PASS 29 cases of the evening of 25 December
+live187_panel.cjs rc=0 | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, 
+live_card_25dec.cjs rc=0 | PASS 50 live-card cases
+page188_cost.cjs rc=0 | PASS 18 page cost and pair wording cases
+doc194_call_order_25dec.cjs rc=0 | doc194_call_order: 6 cases passed
+doc194_missing_cases_25dec.cjs rc=0 | 10 of 10 pass
+dashboard_169.cjs rc=0 | 16 dashboard checks passed
+acceptance171.cjs rc=0 | 12/12 acceptance cases
+early_reply_25dec.cjs rc=0 | 8 of 8 passed
+stocks_queue_25dec.cjs rc=0 | PASS
+thin_call_25dec.cjs rc=0 | ok   an opponent leaving lifts the total: the lift is named; a market move with the same readings is not
+trade_view_25dec.cjs rc=0 | PASS 12 cases
+mend_page_25dec.cjs rc=0 | PASS 10 cases, the trade figures
+health_card_25dec.cjs rc=0 | 14 of 14 passed
+DONE

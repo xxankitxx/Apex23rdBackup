@@ -1,0 +1,3 @@
+// K3: the first seconds of a trade as printed. node first.mjs FILE FROM TO
+import fs from 'node:fs';import zlib from 'node:zlib';const [f,a,b]=process.argv.slice(2);
+const P={};for(const l of zlib.gunzipSync(fs.readFileSync(`${process.env.K3OUT}/${f}.jsonl.gz`)).toString().trim().split('\n')){if(!l.startsWith('["P"'))continue;const r=JSON.parse(l);Object.assign(P,r[2]);const t=new Date(r[1]+19800000).toISOString().slice(11,21);if(t>=a&&t<=b)console.log(t,P['c.own'],P['c.total'],P['c.wtext']||P['c.alt'],'|',P['c.count'],'|',P['c.note'],'|',P['t.since'],'|',P['t.ends'],'|',P['t.x0'],P['t.x1'],'|',(P['c.name']||'').slice(0,24));}

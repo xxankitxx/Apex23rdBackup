@@ -1,0 +1,56 @@
+[
+{
+"name": "f5cmt",
+"scenario": "sale",
+"q": {
+"at": "10:26:30"
+},
+"open": 0,
+"looks": [
+{
+"at": 26,
+"tag": "0open",
+"js": "(()=>{const e=document.querySelector('#cmtreviewrs');for(let d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;const f=e.closest('.fold,[data-fold]');[0,200,500,900].forEach(t=>setTimeout(()=>e.scrollIntoView({block:'center'}),t));return [e.textContent,e.scrollWidth,e.clientWidth].join(' ')})()",
+"sizes": []
+},
+{
+"at": 30,
+"tag": "1a",
+"js": "(()=>{const e=document.querySelector('#cmtreviewrs');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),p=e.closest('#cmtreview')||e.parentElement,q=p.getBoundingClientRect();return JSON.stringify({text:e.textContent,x:r.x,right:r.right,card:[q.x,q.right],scroll:e.scrollWidth,client:e.clientWidth})})()",
+"sizes": [
+"1366x768"
+]
+},
+{
+"at": 34,
+"tag": "2b",
+"js": "(()=>{const e=document.querySelector('#cmtreviewrs');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),p=e.closest('#cmtreview')||e.parentElement,q=p.getBoundingClientRect();return JSON.stringify({text:e.textContent,x:r.x,right:r.right,card:[q.x,q.right],scroll:e.scrollWidth,client:e.clientWidth})})()",
+"sizes": [
+"1536x864"
+]
+},
+{
+"at": 38,
+"tag": "3c",
+"js": "(()=>{const e=document.querySelector('#cmtreviewrs');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),p=e.closest('#cmtreview')||e.parentElement,q=p.getBoundingClientRect();return JSON.stringify({text:e.textContent,x:r.x,right:r.right,card:[q.x,q.right],scroll:e.scrollWidth,client:e.clientWidth})})()",
+"sizes": [
+"1920x1080"
+]
+},
+{
+"at": 42,
+"tag": "4d",
+"js": "(()=>{const e=[...document.querySelectorAll('#ev li')][0];if(!e)return 'no events';for(let d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;[0,200,500,900].forEach(t=>setTimeout(()=>document.querySelector('#ev').scrollIntoView({block:'start'}),t));return document.querySelectorAll('#ev li').length})()",
+"sizes": []
+},
+{
+"at": 46,
+"tag": "5e",
+"js": "document.querySelector('#ev').scrollIntoView({block:'start'});document.querySelector('#ev').innerText.slice(0,300)",
+"sizes": [
+"1366x768"
+]
+}
+]
+}
+]

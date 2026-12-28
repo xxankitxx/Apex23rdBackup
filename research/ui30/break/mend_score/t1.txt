@@ -1,0 +1,16 @@
+mend_score_25dec.cjs rc=0 | PASS 2 cases of the group score, 25 December
+mend_25dec.cjs rc=0 | PASS 23 cases of the evening of 25 December
+live_view_25dec.cjs rc=1 | 20 of 21 passed
+live187_panel.cjs rc=0 | PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, 
+dashboard_169.cjs rc=0 | 16 dashboard checks passed
+acceptance171.cjs rc=0 | 12/12 acceptance cases
+doc194_call_order_25dec.cjs rc=0 | doc194_call_order: 6 cases passed
+doc194_missing_cases_25dec.cjs rc=0 | 10 of 10 pass
+page188_cost.cjs rc=0 | PASS 18 page cost and pair wording cases
+ideas182_model.cjs rc=0 | PASS 8 idea-7 cases: paragraph, three explanations, thin guard, mirror, stages, facts
+ideas184_model.cjs rc=0 | PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03
+levels_oi_25dec.cjs rc=0 | ok Sellers · a zero from two disagreeing methods is not called quiet
+health_card_25dec.cjs rc=0 | 14 of 14 passed
+screen171.cjs rc=0 | PASS observer response, clock, counters, recovery and asynchronous ordering
+live_card_25dec.cjs rc=0 | PASS 50 live-card cases
+DONE

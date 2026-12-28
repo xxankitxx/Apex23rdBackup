@@ -1,0 +1,3 @@
+// K3: the three small boxes, the lights and the tables of the recordings: what values were printed. node small.mjs FILE key...
+import {load,hh} from './q.mjs';const [,,file,...keys]=process.argv,{Q}=load(file);
+for(const k of keys){const m=new Map();for(const q of Q){const v=q.p[k]??'(none)';const g=String(v).replace(/[\d,.]+/g,'#');if(!m.has(g))m.set(g,[0,hh(q.T/1000),v]);m.get(g)[0]++;}console.log('\n== '+file+' '+k);for(const [g,[n,t,v]] of [...m].sort((a,b)=>b[1][0]-a[1][0]).slice(0,14))console.log(String(n).padStart(6),t,String(v).slice(0,260));}

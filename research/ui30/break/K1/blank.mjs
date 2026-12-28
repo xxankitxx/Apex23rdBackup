@@ -1,0 +1,6 @@
+// every spell between a signal and what follows: how long, and how much of it the total was blank; and the total before and after
+import fs from 'node:fs'; const names = process.argv.slice(2), hm = t => new Date(t + 19800000).toISOString().slice(11, 21); let N = 0, B = 0;
+for (const n of names) { const R = fs.readFileSync(`logs/${n}.jsonl`, 'utf8').trim().split('\n').map(x => { try { return JSON.parse(x); } catch { return null; } }).filter(Boolean).flatMap(x => x.L.fr); const cur = {}; let last = null, sp = null, prev = ''; const out = []; const step = (w0, w1) => { let st = ''; try { st = JSON.parse(cur.data).status; } catch { } if (st === 'pending') { sp ??= {at: w0, d: 0, blank: 0, before: prev, leg: cur.leg}; sp.d += w1 - w0; if (cur.total === '–') sp.blank += w1 - w0; } else { if (sp) { sp.after = cur.total + ' ' + st; out.push(sp); sp = null; } prev = `${cur.total} ${st} ${cur.leg}`; } };
+  for (const [p, w, k, v] of R) { if (last != null && w > last) step(last, w); cur[k] = v; last = w; } if (sp) { sp.after = 'end'; out.push(sp); }
+  for (const s of out) { N++; if (s.blank > 0) B++; } console.log(n.padEnd(10), out.map(s => `${hm(s.at)} ${s.leg}: ${(s.d / 1000).toFixed(1)} s, blank ${(s.blank / 1000).toFixed(1)} s, before ${s.before}, after ${s.after}`).join(' ; ')); }
+console.log('signals', N, 'with a blank total', B);

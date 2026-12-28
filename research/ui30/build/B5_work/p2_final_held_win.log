@@ -1,0 +1,35 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_final_held_win.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "settled_after_s": 2.3,
+ "frames": 92,
+ "frames_with_the_five_laid_out": 92,
+ "longest_frame_ms": 3517,
+ "absent": [],
+ "five_on_off_events": 0,
+ "hidden_attribute_writes": 0,
+ "publications": 117,
+ "without_snapshot": 78,
+ "longest_wait_s": 22.9,
+ "oldest_snapshot_s": 4,
+ "over_2_2s": 17,
+ "clears": [],
+ "refused": [],
+ "counts": {
+  "sessionEvidence · LABEL LIVE -> OLD": 1,
+  "sessionEvidence · LABEL OLD -> LIVE": 1
+ },
+ "log": [
+  [
+   35.81,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   48.59,
+   "sessionEvidence",
+   "LABEL OLD -> LIVE"
+  ]
+ ]
+}

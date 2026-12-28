@@ -1,0 +1,15 @@
+apex/engine/truefill.py:1  apex/engine/truefill.py
+apex/engine/truefill.py:28  active()
+apex/engine/truefill.py:32  _afford()
+apex/engine/truefill.py:43  after_costs()
+apex/engine/truefill.py:55  _note()
+apex/engine/truefill.py:61  buy()
+apex/engine/truefill.py:102  sell()
+apex/engine/truefill.py:133  legs()
+research/books25dec/backup_before_install/apex/engine/truefill.py:1  backup_before_install/apex/engine/truefill.py
+research/books25dec/backup_before_install/apex/engine/truefill.py:28  active()
+research/books25dec/backup_before_install/apex/engine/truefill.py:32  _afford()
+research/books25dec/backup_before_install/apex/engine/truefill.py:43  _note()
+research/books25dec/backup_before_install/apex/engine/truefill.py:49  buy()
+research/books25dec/backup_before_install/apex/engine/truefill.py:90  sell()
+research/books25dec/backup_before_install/apex/engine/truefill.py:121  legs()

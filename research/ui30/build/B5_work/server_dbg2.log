@@ -1,0 +1,4 @@
+06:15:36 http://127.0.0.1:8845/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\build\B5_work\static_dbg
+06:15:50 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+06:18:28 scenario held_lose: Pullback call held, losing · ce from 11:56:00 at 1x · 240 s of history first, 40 s to wait
+06:21:17 scenario gap3: held, the feed sends nothing for 3 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait

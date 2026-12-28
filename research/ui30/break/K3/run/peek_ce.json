@@ -1,0 +1,1358 @@
+{
+ "t": 1798093500,
+ "keys": [
+  "mode",
+  "now",
+  "phase",
+  "fo_close",
+  "expiry_close",
+  "cas_test",
+  "entry_window",
+  "feed",
+  "health",
+  "slice_limit",
+  "hot_p50",
+  "hot_p99",
+  "msgs_s",
+  "rest_today",
+  "reconnects",
+  "loop_ms",
+  "perf",
+  "vix",
+  "atm",
+  "fwd",
+  "atm_iv",
+  "iv5",
+  "w0",
+  "w1",
+  "heroes",
+  "K_up",
+  "K_dn",
+  "domino",
+  "tiles",
+  "eq",
+  "episode",
+  "iv_rise",
+  "atm_iv_interp",
+  "iv_rise_interp",
+  "engine_ok_s",
+  "reason",
+  "advisors",
+  "pressure",
+  "chain",
+  "fut",
+  "fut_ltp",
+  "spot",
+  "fut_prev",
+  "fut_hi",
+  "fut_lo",
+  "late",
+  "straddle",
+  "bank",
+  "lag",
+  "gex",
+  "event",
+  "fut_book",
+  "episodes_logged",
+  "force",
+  "params",
+  "spot_range",
+  "champion",
+  "gates",
+  "conductor",
+  "voice",
+  "forecast",
+  "learning",
+  "controls",
+  "blackout",
+  "regime",
+  "quant",
+  "ledger",
+  "commentary",
+  "spot_prev",
+  "vix_prev",
+  "flatten_at",
+  "lock_pct",
+  "lock_trail_pct",
+  "book",
+  "pos",
+  "pos_pending",
+  "trades",
+  "events",
+  "fut_bid",
+  "fut_ask",
+  "fut_trade_age_s",
+  "fut_trade_stamp_s",
+  "fut_depth_age_s",
+  "fut_age",
+  "greek_age_s",
+  "chain_stamp_s",
+  "chain_expiry",
+  "lot_size",
+  "published_s",
+  "straddle_watch",
+  "ideas",
+  "variants"
+ ],
+ "pos": {
+  "key": "NIFTY|OPT|2026-12-29|25350|CE",
+  "id": 23,
+  "strike": 25350,
+  "rr": "CE",
+  "expiry": "2026-12-29",
+  "lots": 13,
+  "qty": 845,
+  "slices": 1,
+  "entry": 139.05,
+  "entry_bid": 138.25,
+  "entry_ask": 138.6,
+  "t_in": 1798092959.5093207,
+  "time_in": "11:45:59",
+  "dir": 1,
+  "fut_in": 25389.4,
+  "trail": false,
+  "fut_in_ltp": 25389.4,
+  "spot_in": 25330.8,
+  "delta_in": 0.542,
+  "iv_in": 10.2,
+  "why": "CE: 67-pt impulse 25296.0 -> 25363.5 pulled back 50 % to 25329.8; stop 25296.0, target 25431.0",
+  "episode": -31798092958,
+  "ep_type": "SPOT-PULLBACK",
+  "gap": false,
+  "regime": "COMPRESSION",
+  "phase_in": "CTS",
+  "signal": {
+   "r15": -0.1,
+   "z": -0.02,
+   "sigma15": 5,
+   "S": 0,
+   "S_novol": 0,
+   "trend30": 2.95,
+   "range5": 10.2,
+   "regime": "COMPRESSION",
+   "regime_dir": 1,
+   "fut_mid": 25389.4,
+   "fut_ltp": 25386,
+   "iv_rise": null,
+   "ep_type": null
+  },
+  "trade_age_in": 0.509,
+  "mid_in": 138.425,
+  "iv_rise_in": null,
+  "iv_rise_interp_in": null,
+  "dte_in": 5,
+  "band_fallback": false,
+  "edge_in": {
+   "basis_dev": 11.4,
+   "iv_atm": 10.22,
+   "iv_chg5": 0.03,
+   "rv15": 9.23,
+   "iv_rv": 1.11,
+   "fut_imb5": -0.5,
+   "fut_tot_imb": -0.234,
+   "wall_up": 169.6,
+   "wall_dn": 330.4,
+   "pcr": 0.777,
+   "imp_rng": 67.5,
+   "imp_d": 1,
+   "imp_f": 0.491,
+   "fut_ofi60": -8.73,
+   "syn_dev": 1.62,
+   "fut_micro": -3.52,
+   "v_min30": 37.959,
+   "imp_with": 1,
+   "wall_room": 169.6
+  },
+  "pb": {
+   "d": 1,
+   "origin": 25296.05,
+   "ext_px": 25363.5,
+   "rng": 67.45000000000073,
+   "pbx": 25328.05,
+   "f": 0.5
+  },
+  "sr_in": {
+   "px": 139.05,
+   "res": [
+    [
+     140.75,
+     "swing low"
+    ],
+    [
+     142.6,
+     "swing high"
+    ],
+    [
+     143.6,
+     "prior low"
+    ],
+    [
+     144.15,
+     "swing high"
+    ]
+   ],
+   "sup": [
+    [
+     136.8,
+     "swing low"
+    ],
+    [
+     136.65,
+     "swing low"
+    ],
+    [
+     136.3,
+     "swing low"
+    ],
+    [
+     136.15,
+     "swing low"
+    ]
+   ],
+   "room_up_pct": 1.22,
+   "room_dn_pct": 1.62
+  },
+  "conviction": {
+   "score": 34.7,
+   "tier": "LOWER-ODDS",
+   "badge": "LOWER ODDS AT ENTRY: 13 IN 100",
+   "badge_class": "cv-scalp",
+   "p_10": 43,
+   "p_20": 12.9,
+   "p_30": 2.6,
+   "expected_peak": null,
+   "probability_status": "first_passage_v3",
+   "reach": {
+    "version": 3,
+    "model": "first_passage_theta_drag",
+    "status": "first_passage_v3",
+    "p": {
+     "10": 43,
+     "20": 12.9,
+     "30": 2.6
+    },
+    "need": {
+     "10": 24.9,
+     "20": 48.5,
+     "30": 71,
+     "stop": 26.5
+    },
+    "speed": {
+     "pts_per_min": 1.8,
+     "age_s": 1135,
+     "cls": "SLOW"
+    },
+    "kind": "pullback",
+    "expiry_day": false,
+    "sigma_pts_root_min": 6.89,
+    "one_sigma_pts": 32.1,
+    "speed_after": 0.85,
+    "bounce_pts": 1.3,
+    "theta_drag_pts_min": 0.058,
+    "minutes": 30,
+    "stop_pct": 10,
+    "p_stop_first": 40.4,
+    "p_clock": 46.7,
+    "go_on_after_10": 30,
+    "cls": "LOWER ODDS",
+    "clock_text": "30-minute clock from entry",
+    "exit_text": "Fixed exits: +20 % target, -10 % stop, no trail",
+    "headline": "+20 % TARGET BEFORE THE STOP: 13 IN 100",
+    "chips": [
+     [
+      "TOUCHES +10 %",
+      43
+     ],
+     [
+      "+20 % TARGET FIRST",
+      13
+     ],
+     [
+      "-10 % STOP FIRST",
+      40
+     ]
+    ],
+    "commentary": "At entry. +20 % needs 48 Nifty points with the trade before 26 against it, inside 30 minutes. The target comes first 13 in 100, the stop 40 in 100, the clock 47 in 100. The premium touches +10 % 43 in 100; of those, about 30 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 2 points a minute (recorded for a later check; not used)."
+   },
+   "chips": [
+    [
+     "TOUCHES +10 %",
+     43
+    ],
+    [
+     "+20 % TARGET FIRST",
+     13
+    ],
+    [
+     "-10 % STOP FIRST",
+     40
+    ]
+   ],
+   "chips_checked": {
+    "chips": [
+     [
+      "TOUCHES +10 %",
+      47
+     ],
+     [
+      "+20 % TARGET FIRST",
+      10
+     ],
+     [
+      "-10 % STOP FIRST",
+      34
+     ]
+    ],
+    "n": 442,
+    "days": 44,
+    "note": "Checked on 442 taped trades of the account's books (44 days): for +10 % it said 48 in 100 and 52 happened; +20 % it said 28 in 100 and 22 happened; the stop first it said 56 in 100 and 49 happened. The three chips show the corrected chances; the sentence above is the card as it was written at entry."
+   },
+   "heuristic_target_scores": {
+    "10": 31.3,
+    "20": 14.2,
+    "30": 5.3
+   },
+   "premium_plan": {
+    "version": 2,
+    "theta_clock": "calendar",
+    "horizon_min": 15,
+    "remaining_min": 239.00817798333335,
+    "horizon_available": true,
+    "probability_status": "unavailable",
+    "model": "local_delta_gamma_theta_vega_scenario",
+    "missing": [],
+    "required_underlying_points": {
+     "10": {
+      "-1.0": 46.833421174209974,
+      "0.0": 26.521670031525097,
+      "1.0": 5.241179655175851
+     },
+     "20": {
+      "-1.0": 69.37163185828504,
+      "0.0": 50.03452057934478,
+      "1.0": 29.867274216624523
+     },
+     "30": {
+      "-1.0": 90.91687475268758,
+      "0.0": 72.42628574045732,
+      "1.0": 53.213973440555
+     }
+    },
+    "swing_ahead_points": 33.75,
+    "break_required_for_20": true,
+    "commentary": "At the paid premium, +20% in 15 minutes needs approximately 50.0 favourable underlying points at unchanged IV. With IV down one point, the estimate is 69.4 points. This local sensitivity includes bid friction, bounded delta, gamma, elapsed theta and vega before fees. Large moves can invalidate the estimate. The recorded swing ahead is 33.8 points away. The target needs a break beyond it. The straddle state is FLAT. Trade-aligned heavyweight breadth is 22%. Continuation needs fresh directional support and premium response. The strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+   },
+   "execution_policy": {
+    "source": "apex_edge",
+    "premium_stop_pct": 10,
+    "premium_target_pct": 20,
+    "max_hold_s": 1800
+   },
+   "directive": "+20 % TARGET BEFORE THE STOP: 13 IN 100",
+   "guidance_detail": "At entry. +20 % needs 48 Nifty points with the trade before 26 against it, inside 30 minutes. The target comes first 13 in 100, the stop 40 in 100, the clock 47 in 100. The premium touches +10 % 43 in 100; of those, about 30 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 2 points a minute (recorded for a later check; not used).",
+   "holding_horizon": "30-minute clock from entry",
+   "trail_elasticity": "Fixed exits: +20 % target, -10 % stop, no trail",
+   "scratch_rule": "No early cushion or breakeven ratchet configured; managed by stop/target/hold clock.",
+   "explanation": {
+    "thesis": "Entered Long 25350.0 CE at ₹139.05. Trigger: CE: 67-pt impulse 25296.0 -> 25363.5 pulled back 50 % to 25329.8; stop 25296.0, target 25431.0. Initial impulse range: 67.5 pts. Market regime: COMPRESSION. Option delta: 0.54.",
+    "headroom": "Next key structural level is 46.4 pts away (0.18% headroom). Nearby resistance/support ceiling overhead — expect friction and potential stall.",
+    "order_flow": "Order flow depth skew is -0.50 (Sellers pressing limit book or balanced books). Delta momentum is aligned with CE direction.",
+    "holding_plan": "1. INITIAL RISK: Premium stop at -10.0% (₹125.15).\n2. FLOOR POLICY: No early cushion or breakeven ratchet configured on apex_edge.\n3. Target Strategy: Fixed premium target at +20.0% (₹166.86) (max hold 30 min)."
+   },
+   "provenance": {
+    "basis": "fill",
+    "fill_t": 1798092959.5093207,
+    "trigger_t": 1798092958.9585507,
+    "weather": "trigger"
+   }
+  },
+  "trig_str": 67.5,
+  "trig_unit": "pt impulse",
+  "trigger_t": 1798092958.9585507,
+  "trigger_time": "11:45:58",
+  "trigger_ltp": 138.6,
+  "fill_delay_s": 0.55,
+  "fill_slip": 0.45,
+  "fill_ev": {
+   "gap_s": 0.551,
+   "print_age_s": 0.036,
+   "post_request": true,
+   "max_step_gap_s": 0.422,
+   "fut_move_pts": 0.25
+  },
+  "src": "apex_edge",
+  "rule": null,
+  "standing": "full",
+  "tier": 1,
+  "fill_entry": 138.6,
+  "true_fill": true,
+  "fill_in": "touch",
+  "buy_fee": 76.35,
+  "fill_in_why": "no order-book frame passed the timing checks at the signal",
+  "fill_in_age": 0.0359632,
+  "depth_buy": null,
+  "funded": {
+   "missing": "earlier balance"
+  },
+  "plan_day": "2026-12-24",
+  "exit_plan": "source",
+  "source_instance": "apex_edge",
+  "live_buy": {
+   "book": "conductor",
+   "kind": "buy",
+   "tin": 1798092959.5093207,
+   "key": "NIFTY|OPT|2026-12-29|25350|CE",
+   "t": 1798092959.5093207,
+   "top_qty": 260,
+   "age": 0.0359632,
+   "bid": 138.25,
+   "ask": 138.6,
+   "levels": [
+    [
+     138.6,
+     260
+    ],
+    [
+     138.65,
+     1300
+    ],
+    [
+     138.7,
+     2535
+    ],
+    [
+     138.75,
+     2145
+    ],
+    [
+     138.8,
+     1950
+    ]
+   ],
+   "quote_ns": 1798092959480962000,
+   "depth_ns": 1798092958463448300,
+   "depth_age": 1.0458724
+  },
+  "stop_spot": null,
+  "target_spot": null,
+  "last": 132.3,
+  "peak_pts": 4.95,
+  "best_prem": 144,
+  "worst_pts": -8.45,
+  "sr_breaks": [
+   [
+    "11:47:38",
+    "UP",
+    "swing high",
+    144.6
+   ],
+   [
+    "11:48:30",
+    "UP",
+    "swing high",
+    142.6
+   ],
+   [
+    "11:50:40",
+    "DOWN",
+    "swing low",
+    136.65
+   ],
+   [
+    "11:54:13",
+    "DOWN",
+    "swing low",
+    135.5
+   ],
+   [
+    "11:54:38",
+    "DOWN",
+    "swing low",
+    132.85
+   ]
+  ],
+  "best": 25389.4,
+  "best_spot": 25330.8,
+  "peak_t": 1798093419,
+  "mark_stale": false,
+  "pnl_pts": -6.75,
+  "pnl_rs": -5704,
+  "g": {
+   "iv": 10.28,
+   "delta": 0.524,
+   "theta_min": -0.0319,
+   "vega": 12,
+   "gamma": 0.00129
+  },
+  "premium_stop_pct": 10,
+  "premium_target_pct": 20,
+  "d_star": null,
+  "fut_now": 25317.9,
+  "on_spot": false,
+  "hard_stop_pct": null,
+  "lock_pct": 0,
+  "lock_trail_pct": 0,
+  "spot_now": 25317.9,
+  "stop_pts": null,
+  "hold_s": 540,
+  "ret_pct": -4.85,
+  "time_exit": "15:00",
+  "max_hold_s": 1800,
+  "live_status": {
+   "status_tag": "FRESH ENTRY",
+   "status_tone": "neutral",
+   "live_msg": "Holding position.",
+   "ret_pct": -4.9,
+   "peak_pct": -4.9
+  },
+  "win_chance": {
+   "p": 38.3,
+   "book_n": 123,
+   "book_won": 67,
+   "book_p": 54.5,
+   "source": "in-trade count",
+   "p_show": 38.3,
+   "band": {
+    "lo": 30,
+    "hi": 40,
+    "n": 1020,
+    "happened": 35
+   },
+   "trades": 512,
+   "days": 45,
+   "brier": 0.1873,
+   "brier_flat": 0.2359
+  }
+ },
+ "heroes": [
+  {
+   "id": 19,
+   "rr": "CE",
+   "strike": 25250,
+   "ttq": 9338355,
+   "iv": 10.44,
+   "delta": 0.647,
+   "theta": -0.0303,
+   "vega": 11.19,
+   "gamma": 0.00118,
+   "sb": 1625,
+   "ss": 2080,
+   "sbo": 17,
+   "sso": 27,
+   "cls_b": "HOLDING",
+   "cls_s": "REFILLING",
+   "cls_bo": "HOLDING",
+   "cls_so": "REFILLING",
+   "imb_q": -0.12,
+   "imb_o": -0.23,
+   "imb_t": 0.2,
+   "lead": 0.06,
+   "avg_b": 96,
+   "avg_s": 77,
+   "agg_b": 549,
+   "agg_s": 1243,
+   "vol_s": 1648,
+   "oi_chg": -29575,
+   "run_up": -0.43,
+   "age_s": 0.0186,
+   "depth_age_s": 1.062,
+   "bid": 191.95,
+   "ask": 192.45,
+   "bqty": 325,
+   "aqty": 325,
+   "depth_bid": 191.95,
+   "depth_bqty": 325
+  },
+  {
+   "id": 20,
+   "rr": "PE",
+   "strike": 25250,
+   "ttq": 42312465,
+   "iv": 10.32,
+   "delta": -0.351,
+   "theta": -0.0298,
+   "vega": 11.17,
+   "gamma": 0.00119,
+   "sb": 12480,
+   "ss": 10855,
+   "sbo": 49,
+   "sso": 44,
+   "cls_b": "HOLDING",
+   "cls_s": "REFILLING",
+   "cls_bo": "HOLDING",
+   "cls_so": "REFILLING",
+   "imb_q": 0.07,
+   "imb_o": 0.05,
+   "imb_t": 0.73,
+   "lead": 0.25,
+   "avg_b": 255,
+   "avg_s": 247,
+   "agg_b": 2979,
+   "agg_s": 2932,
+   "vol_s": 4748,
+   "oi_chg": -66690,
+   "run_up": -0.16,
+   "age_s": 0.0085,
+   "depth_age_s": 1.0642,
+   "bid": 73.9,
+   "ask": 74.1,
+   "bqty": 2015,
+   "aqty": 130,
+   "depth_bid": 73.9,
+   "depth_bqty": 2015
+  }
+ ],
+ "book": {
+  "name": "conductor",
+  "trades": 3,
+  "wins": 2,
+  "pnl_pts": 30.05,
+  "pnl_rs": 20572,
+  "capital": 120685,
+  "win_rate": 66.7,
+  "open": true,
+  "acct": {
+   "trades": 3,
+   "wins": 2,
+   "losses": 1,
+   "flat": 0,
+   "unknown": 0,
+   "net_rs": 20684.87,
+   "ref_rs": 20572.5,
+   "fees_rs": 999.13,
+   "legs": {
+    "sweep": 2,
+    "touch": 4,
+    "ltp": 0
+   },
+   "incomplete": 0,
+   "estimated": true,
+   "unpriced": 0,
+   "rule_gain_cash_loss": 0,
+   "rule_loss_cash_gain": 0,
+   "adj_n": 0,
+   "adj_rs": 0,
+   "legacy_n": 0,
+   "legacy_rs": 0,
+   "open_rs": 100000,
+   "close_rs": 120684.87,
+   "day_rs": 20684.87,
+   "residual_rs": 0,
+   "reconciled": true
+  },
+  "capital_exact": 120684.87,
+  "funded_cash": null
+ },
+ "trades": [
+  {
+   "time_in": "11:06:54",
+   "time_out": "11:10:50",
+   "t_in": 1798090614.829535,
+   "trigger_t": 1798090613.924139,
+   "key": "NIFTY|OPT|2026-12-29|25400|PE",
+   "adjustment": null,
+   "rr": "PE",
+   "strike": 25400,
+   "lots": 13,
+   "entry": 154.05,
+   "exit": 138.5,
+   "pnl_pts": -15.55,
+   "pnl_rs": -13139.75,
+   "reason": "STOP (premium -10.1 %)",
+   "capital_after": 120684.87,
+   "ep_type": "SPOT-PULLBACK",
+   "spot_in": 25314.65,
+   "best_spot": 25314.65,
+   "qty": 845,
+   "hold_s": 235.67221903800964,
+   "ret_pct": -10.094,
+   "entry_bid": 153.65,
+   "entry_ask": 154.05,
+   "src": "apex_edge",
+   "lock_armed": null,
+   "fill_delay_s": 0.91,
+   "fill_slip": -0.1,
+   "conviction": {
+    "score": 55.8,
+    "tier": "LOWER-ODDS",
+    "badge": "LOWER ODDS AT ENTRY: 5 IN 100",
+    "badge_class": "cv-scalp",
+    "p_10": 31.7,
+    "p_20": 5.1,
+    "p_30": 0.4,
+    "expected_peak": null,
+    "probability_status": "first_passage_v3",
+    "reach": {
+     "version": 3,
+     "model": "first_passage_theta_drag",
+     "status": "first_passage_v3",
+     "p": {
+      "10": "number",
+      "20": "number",
+      "30": "number"
+     },
+     "need": {
+      "10": "number",
+      "20": "number",
+      "30": "number",
+      "stop": "number"
+     },
+     "speed": {
+      "pts_per_min": "number",
+      "age_s": "number",
+      "cls": "string"
+     },
+     "kind": "pullback",
+     "expiry_day": false,
+     "sigma_pts_root_min": 5.81,
+     "one_sigma_pts": 27,
+     "speed_after": 0.85,
+     "bounce_pts": 1.1,
+     "theta_drag_pts_min": 0.059,
+     "minutes": 30,
+     "stop_pct": 10,
+     "p_stop_first": 29.2,
+     "p_clock": 65.7,
+     "go_on_after_10": 16,
+     "cls": "LOWER ODDS",
+     "clock_text": "30-minute clock from entry",
+     "exit_text": "Fixed exits: +20 % target, -10 % stop, no trail",
+     "headline": "+20 % TARGET BEFORE THE STOP: 5 IN 100",
+     "chips": [
+      [
+       "TOUCHES +10 %",
+       32
+      ],
+      [
+       "+20 % TARGET FIRST",
+       5
+      ],
+      [
+       "-10 % STOP FIRST",
+       29
+      ]
+     ],
+     "commentary": "At entry. +20 % needs 52 Nifty points with the trade before 29 against it, inside 30 minutes. The target comes first 5 in 100, the stop 29 in 100, the clock 66 in 100. The premium touches +10 % 32 in 100; of those, about 16 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 4 points a minute (recorded for a later check; not used)."
+    },
+    "chips": [
+     [
+      "TOUCHES +10 %",
+      32
+     ],
+     [
+      "+20 % TARGET FIRST",
+      5
+     ],
+     [
+      "-10 % STOP FIRST",
+      29
+     ]
+    ],
+    "chips_checked": {
+     "chips": [
+      [
+       "TOUCHES +10 %",
+       35
+      ],
+      [
+       "+20 % TARGET FIRST",
+       4
+      ],
+      [
+       "-10 % STOP FIRST",
+       24
+      ]
+     ],
+     "n": 442,
+     "days": 44,
+     "note": "Checked on 442 taped trades of the account's books (44 days): for +10 % it said 48 in 100 and 52 happened; +20 % it said 28 in 100 and 22 happened; the stop first it said 56 in 100 and 49 happened. The three chips show the corrected chances; the sentence above is the card as it was written at entry."
+    },
+    "heuristic_target_scores": {
+     "10": 59.4,
+     "20": 34.7,
+     "30": 15.3
+    },
+    "premium_plan": {
+     "version": 2,
+     "theta_clock": "calendar",
+     "horizon_min": 15,
+     "remaining_min": 278.08617441666667,
+     "horizon_available": true,
+     "probability_status": "unavailable",
+     "model": "local_delta_gamma_theta_vega_scenario",
+     "missing": [],
+     "required_underlying_points": {
+      "10": "object",
+      "20": "object",
+      "30": "object"
+     },
+     "swing_ahead_points": 31.25,
+     "break_required_for_20": true,
+     "commentary": "At the paid premium, +20% in 15 minutes needs approximately 53.3 favourable underlying points at unchanged IV. With IV down one point, the estimate is 72.1 points. This local sensitivity includes bid friction, bounded delta, gamma, elapsed theta and vega before fees. Large moves can invalidate the estimate. The recorded swing ahead is 31.2 points away. The target needs a break beyond it. The straddle state is DECAYING. Trade-aligned heavyweight breadth is 43%. Continuation needs fresh directional support and premium response. The strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+    },
+    "execution_policy": {
+     "source": "apex_edge",
+     "premium_stop_pct": 10,
+     "premium_target_pct": 20,
+     "max_hold_s": 1800
+    },
+    "directive": "+20 % TARGET BEFORE THE STOP: 5 IN 100",
+    "guidance_detail": "At entry. +20 % needs 52 Nifty points with the trade before 29 against it, inside 30 minutes. The target comes first 5 in 100, the stop 29 in 100, the clock 66 in 100. The premium touches +10 % 32 in 100; of those, about 16 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 4 points a minute (recorded for a later check; not used).",
+    "holding_horizon": "30-minute clock from entry",
+    "trail_elasticity": "Fixed exits: +20 % target, -10 % stop, no trail",
+    "scratch_rule": "No early cushion or breakeven ratchet configured; managed by stop/target/hold clock.",
+    "explanation": {
+     "thesis": "Entered Long 25400.0 PE at ₹154.05. Trigger: PE: 61-pt impulse 25347.0 -> 25285.7 pulled back 51 % to 25317.0; stop 25347.0, target 25224.4. Initial impulse range: 61.3 pts. Market regime: RANGE. Option delta: 0.56.",
+     "headroom": "Next key structural level is 14.7 pts away (0.06% headroom). Nearby resistance/support ceiling overhead — expect friction and potential stall.",
+     "order_flow": "Order flow depth skew is +0.43 (Buyers dominating institutional limit book). Delta momentum is aligned with PE direction.",
+     "holding_plan": "1. INITIAL RISK: Premium stop at -10.0% (₹138.65).\n2. FLOOR POLICY: No early cushion or breakeven ratchet configured on apex_edge.\n3. Target Strategy: Fixed premium target at +20.0% (₹184.86) (max hold 30 min)."
+    },
+    "provenance": {
+     "basis": "fill",
+     "fill_t": 1798090614.829535,
+     "trigger_t": 1798090613.924139,
+     "weather": "trigger"
+    }
+   },
+   "t_out": 1798090850.501754,
+   "exit_trigger_t": 1798090850.301344,
+   "pressure_delay": null,
+   "true_fill": true,
+   "fill_entry": 154.06153846153848,
+   "fill_exit": 138.51923076923077,
+   "fill_in": "sweep",
+   "fill_out": "sweep",
+   "buy_fee": 82.24,
+   "fees_rs": 330.62,
+   "net_rs": -13463.87,
+   "unpriced": false,
+   "fill_in_why": null,
+   "fill_out_why": null,
+   "fill_in_age": null
+  },
+  {
+   "time_in": "10:00:13",
+   "time_out": "10:26:48",
+   "t_in": 1798086613.5764892,
+   "trigger_t": 1798086613.3343594,
+   "key": "NIFTY|OPT|2026-12-29|25450|PE",
+   "adjustment": null,
+   "rr": "PE",
+   "strike": 25450,
+   "lots": 12,
+   "entry": 150.55,
+   "exit": 167.6,
+   "pnl_pts": 17.05,
+   "pnl_rs": 13299,
+   "reason": "LOCK (167.60 fell 10.1 % from best 186.40; armed +18 % at 10:17:51)",
+   "capital_after": 134148.74,
+   "ep_type": "ORB",
+   "spot_in": 25376.65,
+   "best_spot": 25314.85,
+   "qty": 780,
+   "hold_s": 1594.8306670188904,
+   "ret_pct": 11.325,
+   "entry_bid": 149.5,
+   "entry_ask": 149.9,
+   "src": "spot_orb45",
+   "lock_armed": true,
+   "fill_delay_s": 0.24,
+   "fill_slip": 1,
+   "conviction": {
+    "score": 88.2,
+    "tier": "LOWER-ODDS",
+    "badge": "LOWER ODDS AT ENTRY: 34 IN 100",
+    "badge_class": "cv-scalp",
+    "p_10": 50.5,
+    "p_20": 33.9,
+    "p_30": 25.6,
+    "expected_peak": null,
+    "probability_status": "first_passage_v3_guide",
+    "reach": {
+     "version": 3,
+     "model": "first_passage_theta_drag",
+     "status": "first_passage_v3_guide",
+     "p": {
+      "10": "number",
+      "20": "number",
+      "30": "number"
+     },
+     "need": {
+      "10": "number",
+      "20": "number",
+      "30": "number",
+      "stop": "number"
+     },
+     "speed": null,
+     "kind": "orb",
+     "expiry_day": false,
+     "sigma_pts_root_min": 9.48,
+     "one_sigma_pts": 142.8,
+     "speed_after": 0.87,
+     "bounce_pts": 0,
+     "theta_drag_pts_min": 0.054,
+     "minutes": 299.8,
+     "stop_pct": 10,
+     "p_stop_first": 66.1,
+     "p_clock": 0,
+     "go_on_after_10": 67,
+     "cls": "LOWER ODDS",
+     "clock_text": "To its stop, a level, its lock or the flatten (300 min at entry)",
+     "exit_text": "Stop: premium -10 % or Nifty back through the range",
+     "headline": "PREMIUM SHOWS +20 % BEFORE THE STOP 34 IN 100, IF HELD TO THE FLATTEN",
+     "chips": [
+      [
+       "SHOWS +10 %",
+       50
+      ],
+      [
+       "SHOWS +20 %",
+       34
+      ],
+      [
+       "STOP BEFORE +20 %",
+       66
+      ]
+     ],
+     "commentary": "At entry. If held to its stop or the flatten (300 minutes away), the premium shows +10 % 50 in 100 and +20 % 34 in 100; the stop comes before +20 % 66 in 100. +20 % needs 50 Nifty points beyond the break; the stop is 28 points back. The book usually leaves earlier, at the first level ahead or on its lock, and then banks less than these numbers. Base rate from two years of history, not a forecast of this trade. This entry is outside what the history covered (expiry day, a deep strike, or other exits): a guide only."
+    },
+    "chips": [
+     [
+      "SHOWS +10 %",
+      50
+     ],
+     [
+      "SHOWS +20 %",
+      34
+     ],
+     [
+      "STOP BEFORE +20 %",
+      66
+     ]
+    ],
+    "chips_checked": {
+     "chips": [
+      [
+       "SHOWS +10 %",
+       54
+      ],
+      [
+       "SHOWS +20 %",
+       28
+      ],
+      [
+       "STOP BEFORE +20 %",
+       60
+      ]
+     ],
+     "n": 442,
+     "days": 44,
+     "note": "Checked on 442 taped trades of the account's books (44 days): for +10 % it said 48 in 100 and 52 happened; +20 % it said 28 in 100 and 22 happened; the stop first it said 56 in 100 and 49 happened. The three chips show the corrected chances; the sentence above is the card as it was written at entry."
+    },
+    "heuristic_target_scores": {
+     "10": 94.2,
+     "20": 85.5,
+     "30": 66.7
+    },
+    "premium_plan": {
+     "version": 2,
+     "theta_clock": "calendar",
+     "horizon_min": 15,
+     "remaining_min": 344.77372518333334,
+     "horizon_available": true,
+     "probability_status": "unavailable",
+     "model": "local_delta_gamma_theta_vega_scenario",
+     "missing": [],
+     "required_underlying_points": {
+      "10": "object",
+      "20": "object",
+      "30": "object"
+     },
+     "swing_ahead_points": null,
+     "break_required_for_20": null,
+     "commentary": "At the paid premium, +20% in 15 minutes needs approximately 52.2 favourable underlying points at unchanged IV. With IV down one point, the estimate is 70.8 points. This local sensitivity includes bid friction, bounded delta, gamma, elapsed theta and vega before fees. Large moves can invalidate the estimate. No valid positive swing-distance estimate is available. The straddle state is WARMING. Trade-aligned heavyweight breadth is 82%. Continuation needs fresh directional support and premium response. The strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+    },
+    "execution_policy": {
+     "source": "spot_orb45",
+     "premium_stop_pct": null,
+     "premium_target_pct": null,
+     "max_hold_s": null
+    },
+    "directive": "PREMIUM SHOWS +20 % BEFORE THE STOP 34 IN 100, IF HELD TO THE FLATTEN",
+    "guidance_detail": "At entry. If held to its stop or the flatten (300 minutes away), the premium shows +10 % 50 in 100 and +20 % 34 in 100; the stop comes before +20 % 66 in 100. +20 % needs 50 Nifty points beyond the break; the stop is 28 points back. The book usually leaves earlier, at the first level ahead or on its lock, and then banks less than these numbers. Base rate from two years of history, not a forecast of this trade. This entry is outside what the history covered (expiry day, a deep strike, or other exits): a guide only.",
+    "holding_horizon": "To its stop, a level, its lock or the flatten (300 min at entry)",
+    "trail_elasticity": "Stop: premium -10 % or Nifty back through the range",
+    "scratch_rule": "Profit lock at +18.0% (10.0% trail); no early +4.5% floor.",
+    "explanation": {
+     "thesis": "Entered Long 25450.0 PE at ₹150.55. Trigger: 25377.0 broke the opening range low 25377.2. Initial impulse range: 118.6 pts. Market regime: EXHAUSTION. Option delta: 0.56.",
+     "headroom": "Next key structural level is 64.1 pts away (0.25% headroom). Nearby resistance/support ceiling overhead — expect friction and potential stall.",
+     "order_flow": "Order flow depth skew is +0.65 (Buyers dominating institutional limit book). Delta momentum is aligned with PE direction.",
+     "holding_plan": "1. INITIAL RISK: Premium hard stop at -10.0% (₹135.50).\n2. PROFIT LOCK: No +4.5%/+8.0% cushion; profit lock activates at +18.0% (10.0% trail).\n3. Target reachability: see the conditional Greek scenarios; no calibrated peak forecast is available."
+    },
+    "provenance": {
+     "basis": "fill",
+     "fill_t": 1798086613.5764892,
+     "trigger_t": 1798086613.3343594,
+     "weather": "trigger"
+    }
+   },
+   "t_out": 1798088208.4071562,
+   "exit_trigger_t": 1798088207.381504,
+   "pressure_delay": null,
+   "true_fill": true,
+   "fill_entry": 149.9,
+   "fill_exit": 167.45,
+   "fill_in": "touch",
+   "fill_out": "touch",
+   "buy_fee": 76.27,
+   "fees_rs": 350.7,
+   "net_rs": 13338.3,
+   "unpriced": false,
+   "fill_in_why": "no order-book frame passed the timing checks at the signal",
+   "fill_out_why": "no order-book frame covers the whole quantity within the timing checks",
+   "fill_in_age": 0.2138302
+  },
+  {
+   "time_in": "09:28:57",
+   "time_out": "09:45:54",
+   "t_in": 1798084737.6242025,
+   "trigger_t": 1798084737.1221814,
+   "key": "NIFTY|OPT|2026-12-29|25500|PE",
+   "adjustment": null,
+   "rr": "PE",
+   "strike": 25500,
+   "lots": 11,
+   "entry": 136.15,
+   "exit": 164.7,
+   "pnl_pts": 28.55,
+   "pnl_rs": 20413.25,
+   "reason": "TARGET (premium +21.0 %)",
+   "capital_after": 120810.44,
+   "ep_type": "SPOT-PULLBACK",
+   "spot_in": 25457.9,
+   "best_spot": 25404.65,
+   "qty": 715,
+   "hold_s": 1016.6976909637451,
+   "ret_pct": 20.97,
+   "entry_bid": 135.35,
+   "entry_ask": 135.7,
+   "src": "apex_edge",
+   "lock_armed": null,
+   "fill_delay_s": 0.5,
+   "fill_slip": 1.15,
+   "conviction": {
+    "score": 39.9,
+    "tier": "HIGHER-ODDS",
+    "badge": "HIGHER ODDS AT ENTRY: 40 IN 100",
+    "badge_class": "cv-scalp",
+    "p_10": 58.6,
+    "p_20": 40,
+    "p_30": 30.1,
+    "expected_peak": null,
+    "probability_status": "first_passage_v3",
+    "reach": {
+     "version": 3,
+     "model": "first_passage_theta_drag",
+     "status": "first_passage_v3",
+     "p": {
+      "10": "number",
+      "20": "number",
+      "30": "number"
+     },
+     "need": {
+      "10": "number",
+      "20": "number",
+      "30": "number",
+      "stop": "number"
+     },
+     "speed": {
+      "pts_per_min": "number",
+      "age_s": "number",
+      "cls": "string"
+     },
+     "kind": "pullback",
+     "expiry_day": false,
+     "sigma_pts_root_min": 19.9,
+     "one_sigma_pts": 92.6,
+     "speed_after": 0.85,
+     "bounce_pts": 3.8,
+     "theta_drag_pts_min": 0.059,
+     "minutes": 30,
+     "stop_pct": 10,
+     "p_stop_first": 59.9,
+     "p_clock": 0.1,
+     "go_on_after_10": 68,
+     "cls": "HIGHER ODDS",
+     "clock_text": "30-minute clock from entry",
+     "exit_text": "Fixed exits: +20 % target, -10 % stop, no trail",
+     "headline": "+20 % TARGET BEFORE THE STOP: 40 IN 100",
+     "chips": [
+      [
+       "TOUCHES +10 %",
+       59
+      ],
+      [
+       "+20 % TARGET FIRST",
+       40
+      ],
+      [
+       "-10 % STOP FIRST",
+       60
+      ]
+     ],
+     "commentary": "At entry. +20 % needs 49 Nifty points with the trade before 27 against it, inside 30 minutes. The target comes first 40 in 100, the stop 60 in 100, the clock 0 in 100. The premium touches +10 % 59 in 100; of those, about 68 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 5 points a minute (recorded for a later check; not used)."
+    },
+    "chips": [
+     [
+      "TOUCHES +10 %",
+      59
+     ],
+     [
+      "+20 % TARGET FIRST",
+      40
+     ],
+     [
+      "-10 % STOP FIRST",
+      60
+     ]
+    ],
+    "chips_checked": {
+     "chips": [
+      [
+       "TOUCHES +10 %",
+       62
+      ],
+      [
+       "+20 % TARGET FIRST",
+       34
+      ],
+      [
+       "-10 % STOP FIRST",
+       53
+      ]
+     ],
+     "n": 442,
+     "days": 44,
+     "note": "Checked on 442 taped trades of the account's books (44 days): for +10 % it said 48 in 100 and 52 happened; +20 % it said 28 in 100 and 22 happened; the stop first it said 56 in 100 and 49 happened. The three chips show the corrected chances; the sentence above is the card as it was written at entry."
+    },
+    "heuristic_target_scores": {
+     "10": 38,
+     "20": 18.2,
+     "30": 7
+    },
+    "premium_plan": {
+     "version": 2,
+     "theta_clock": "calendar",
+     "horizon_min": 15,
+     "remaining_min": 376.03959663333336,
+     "horizon_available": true,
+     "probability_status": "unavailable",
+     "model": "local_delta_gamma_theta_vega_scenario",
+     "missing": [],
+     "required_underlying_points": {
+      "10": "object",
+      "20": "object",
+      "30": "object"
+     },
+     "swing_ahead_points": 39.1,
+     "break_required_for_20": true,
+     "commentary": "At the paid premium, +20% in 15 minutes needs approximately 50.2 favourable underlying points at unchanged IV. With IV down one point, the estimate is 70.3 points. This local sensitivity includes bid friction, bounded delta, gamma, elapsed theta and vega before fees. Large moves can invalidate the estimate. The recorded swing ahead is 39.1 points away. The target needs a break beyond it. The straddle state is WARMING. Trade-aligned heavyweight breadth is 57%. Continuation needs fresh directional support and premium response. The strategy still exits under its configured rules. Calibrated target probabilities are unavailable."
+    },
+    "execution_policy": {
+     "source": "apex_edge",
+     "premium_stop_pct": 10,
+     "premium_target_pct": 20,
+     "max_hold_s": 1800
+    },
+    "directive": "+20 % TARGET BEFORE THE STOP: 40 IN 100",
+    "guidance_detail": "At entry. +20 % needs 49 Nifty points with the trade before 27 against it, inside 30 minutes. The target comes first 40 in 100, the stop 60 in 100, the clock 0 in 100. The premium touches +10 % 59 in 100; of those, about 68 in 100 go on to +20 % and the rest come back. Base rate from two years of history, not a forecast of this trade. Pullback speed 5 points a minute (recorded for a later check; not used).",
+    "holding_horizon": "30-minute clock from entry",
+    "trail_elasticity": "Fixed exits: +20 % target, -10 % stop, no trail",
+    "scratch_rule": "No early cushion or breakeven ratchet configured; managed by stop/target/hold clock.",
+    "explanation": {
+     "thesis": "Entered Long 25500.0 PE at ₹136.15. Trigger: PE: 77-pt impulse 25495.8 -> 25418.8 pulled back 51 % to 25457.9; stop 25495.8, target 25341.8. Initial impulse range: 77.0 pts. Market regime: RANGE. Option delta: 0.53.",
+     "headroom": "Next key structural level is 39.1 pts away (0.15% headroom). Nearby resistance/support ceiling overhead — expect friction and potential stall.",
+     "order_flow": "Order flow depth skew is -0.21 (Sellers pressing limit book or balanced books). Delta momentum is aligned with PE direction.",
+     "holding_plan": "1. INITIAL RISK: Premium stop at -10.0% (₹122.54).\n2. FLOOR POLICY: No early cushion or breakeven ratchet configured on apex_edge.\n3. Target Strategy: Fixed premium target at +20.0% (₹163.38) (max hold 30 min)."
+    },
+    "provenance": {
+     "basis": "fill",
+     "fill_t": 1798084737.6242025,
+     "trigger_t": 1798084737.1221814,
+     "weather": "trigger"
+    }
+   },
+   "t_out": 1798085754.3218935,
+   "exit_trigger_t": 1798085753.3290331,
+   "pressure_delay": null,
+   "true_fill": true,
+   "fill_entry": 135.7,
+   "fill_exit": 165.25,
+   "fill_in": "touch",
+   "fill_out": "touch",
+   "buy_fee": 67.3,
+   "fees_rs": 317.81,
+   "net_rs": 20810.44,
+   "unpriced": false,
+   "fill_in_why": "no order-book frame passed the timing checks at the signal",
+   "fill_out_why": "no order-book frame covers the whole quantity within the timing checks",
+   "fill_in_age": 0.0503752
+  }
+ ],
+ "conductor": {
+  "inputs": null,
+  "features": [],
+  "policy": "pair",
+  "fault": null,
+  "members": [
+   {
+    "book": "apex_edge",
+    "rule": null,
+    "standing": "full",
+    "ret_per_trade": 4.29,
+    "ret_basis": "20-day 51-trade archive with domino falling-knife (dom_z>=-1.5) & 15m post-TARGET cooldown guards"
+   },
+   {
+    "book": "spot_orb45",
+    "rule": null,
+    "standing": "full",
+    "ret_per_trade": 4.4,
+    "ret_basis": "20-common-day 1s-tick hs20 + AM<=13:00 + vwap_z<=3.5 audit (+119.3% net50 sum)"
+   }
+  ],
+  "reason": "flat: no eligible trigger",
+  "asof": "",
+  "parallel": [],
+  "alignment": {
+   "src": "apex_edge",
+   "rr": "CE",
+   "key": "NIFTY|OPT|2026-12-29|25350|CE",
+   "t_in": 1798092959.5093207,
+   "source_instance": "apex_edge",
+   "rows": [
+    {
+     "book": "spot_orb45",
+     "instance": "spot_orb45",
+     "state": "neutral",
+     "rr": null,
+     "strike": null,
+     "pending": false
+    }
+   ],
+   "expected": [
+    "spot_orb45"
+   ],
+   "trigger_t": 1798092958.9585507
+  },
+  "refused_n": 0,
+  "refused": [],
+  "owner": null,
+  "src": "apex_edge"
+ },
+ "forecast": {
+  "ok": true,
+  "ready": true,
+  "why": null,
+  "model": "recorded",
+  "trained_through": "2026-11-11",
+  "in_sample": false,
+  "horizon_s": 300,
+  "short_s": 60,
+  "barrier_pct": 5,
+  "line_in": null,
+  "line_out": null,
+  "expiry": "2026-12-29",
+  "rows": [
+   {
+    "strike": 25400,
+    "side": "CE",
+    "tag": "exe",
+    "ask": 107.85,
+    "up": 0.46339,
+    "down": 0.37464,
+    "flat": 0.162,
+    "up60": 0.10226,
+    "down60": 0.10541,
+    "edge": 0.08875,
+    "above_line": false,
+    "rng60": [
+     -0.05049,
+     -0.00043,
+     0.04968
+    ],
+    "rng300": [
+     -0.09989,
+     0.00064,
+     0.10795
+    ]
+   },
+   {
+    "strike": 25400,
+    "side": "PE",
+    "tag": "exe",
+    "ask": 141.4,
+    "up": 0.28965,
+    "down": 0.46258,
+    "flat": 0.2478,
+    "up60": 0.07507,
+    "down60": 0.09172,
+    "edge": -0.17293,
+    "above_line": false,
+    "rng60": [
+     -0.0447,
+     -0.0046,
+     0.03554
+    ],
+    "rng300": [
+     -0.08208,
+     0.00008,
+     0.08778
+    ]
+   },
+   "… 4"
+  ],
+  "missing": [],
+  "signals": 0,
+  "last": null,
+  "ranges": true,
+  "t": 1798093500,
+  "range_model": "recorded",
+  "range_trained_through": null,
+  "evaluation": null,
+  "books": {}
+ },
+ "health": {
+  "ce_live": 0.97,
+  "pe_live": 0.93,
+  "frozen": [],
+  "lag_s": 1,
+  "feed_sync": 0,
+  "rec_state": 0,
+  "rec_dropped": 0,
+  "rec_backlog": 0,
+  "packet_errors": 0,
+  "on_battery": null
+ },
+ "blackout": {
+  "opening_pause_s": null,
+  "outages_today": 0,
+  "on": false,
+  "why": "",
+  "settling_s": 0,
+  "exits_ok": true,
+  "for_s": 0,
+  "resume_in": null,
+  "gaps_today": 0,
+  "gap_s_today": 0
+ },
+ "phase": "CTS",
+ "now": "2026-12-24 11:55:00",
+ "published_s": 1798093500,
+ "files": [
+  "nifty_breadth",
+  "agree",
+  "money_map",
+  "trade_card",
+  "shadow_books"
+ ]
+}

@@ -1,0 +1,57 @@
+[
+ [
+  "22 expiry day: the contract ends today",
+  {
+   "name": "Pullback after a strong Nifty move",
+   "own": "● HOLDING",
+   "freshw": "Live",
+   "leg": "25450 PUT",
+   "lots": "12 lots · expires TODAY",
+   "near": "",
+   "time": "Held 1m 03s · leaves in 28m 57s",
+   "plus": "▲ FOR",
+   "minus": "▼ AGAINST",
+   "total": "–",
+   "wtext": "",
+   "alt": "WAITING",
+   "count": "2 of 9 answered",
+   "note": "",
+   "mlabel": "PROFIT NOW",
+   "mtag": "",
+   "rs": "+₹4,604",
+   "ma": "+3.9 %",
+   "mb": "best +₹4,604",
+   "mc": "If sold now: waiting for bids",
+   "md": "Charges in and out not known yet",
+   "stop": "STOP 135.00",
+   "target": "TARGET 180.00",
+   "receipt": "",
+   "proof": "Not proven · sells nothing",
+   "now": "NOW 156.00",
+   "labels": "PAID 150.00 | ",
+   "since": "The line starts at the purchase",
+   "back": "",
+   "ends": "",
+   "sumv": "hidden",
+   "tiles": "–(ready in 7 s)  –(waiting)  –(waiting)  –(waiting)  –(waiting)  –(waiting)  –(waiting)  –(waiting)  –(waiting)",
+   "small": [
+    "TODAY | +₹20,810 | 1 won · 0 lost",
+    "FUTURES LEVELS | Waiting for the levels | ",
+    "MARKET | Waiting for the stocks | Waiting for order changes"
+   ],
+   "head": "₹1,25,414 || +₹25,414 with this trade || 1 trade · 1 won · 0 lost · +₹20,810 after charges",
+   "strip": " |  | ",
+   "tt": [
+    "09:28 → 09:45 16m 57s | Pullback after a strong Nifty move | 25500 PUT | +₹20,810 best-price estimate | Target reached"
+   ],
+   "acct": [
+    "Pair · Pullback first, Opening range second Unavailable —"
+   ],
+   "remark": "NOTENo remark on this trade yet."
+  },
+  {
+   "rs": "+₹4,604",
+   "pct": "3.935 %"
+  }
+ ]
+]

@@ -1,0 +1,6 @@
+..................E                                                      [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of test_the_card_says_when_the_record_is_long_enough_to_judge _
+the test session touched the LIVE data tree: D:\ApexOptions\data\forecast_lab\nightly_2026-12-25.log, D:\ApexOptions\data\nightly_status.json
+=========================== short test summary info ===========================
+ERROR tests/test_scorecard_24dec.py::test_the_card_says_when_the_record_is_long_enough_to_judge

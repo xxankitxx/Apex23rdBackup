@@ -1,0 +1,93 @@
+picture D:\ApexOptions\research\ui30\build\B5_work\p2_new_held_lose.png
+during the watch {
+ "open": 1,
+ "secs": 60,
+ "frames": 117,
+ "frames_with_the_five_laid_out": 117,
+ "longest_frame_ms": 2514,
+ "absent": [],
+ "five_on_off_events": 5,
+ "hidden_attribute_writes": 0,
+ "publications": 116,
+ "without_snapshot": 104,
+ "longest_wait_s": 49.7,
+ "oldest_snapshot_s": 3.5,
+ "over_2_2s": 7,
+ "clears": [],
+ "counts": {
+  "sessionRoom · DRAWN": 1,
+  "sessionZones · DRAWN": 1,
+  "sessionBreadth · DRAWN": 1,
+  "sessionQueue · DRAWN": 1,
+  "sessionRisk · DRAWN": 1,
+  "sessionEvidence · LABEL WAITING -> LIVE": 1,
+  "sessionWatch · APPEARED": 1,
+  "sessionWatch · FILLED": 1,
+  "sessionEvidence · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL LIVE -> OLD": 1,
+  "tcard · LABEL OLD -> LIVE": 1
+ },
+ "log": [
+  [
+   4.43,
+   "sessionRoom",
+   "DRAWN",
+   "Snapshot of 11:56:06 ISTPrices, grades and ranks are those of the snap"
+  ],
+  [
+   4.43,
+   "sessionZones",
+   "DRAWN",
+   "Snapshot of 11:56:06 ISTFive-second samples · green support · red resi"
+  ],
+  [
+   4.43,
+   "sessionBreadth",
+   "DRAWN",
+   "Snapshot of 11:56:06 IST45 fresh independent candles. These averages w"
+  ],
+  [
+   4.43,
+   "sessionQueue",
+   "DRAWN",
+   "Snapshot of 11:56:06 ISTFull-quantity exit · 25350 CE · 845 units held"
+  ],
+  [
+   4.43,
+   "sessionRisk",
+   "DRAWN",
+   "Snapshot of 11:56:06 ISTMatched call and put observations in ±500 poin"
+  ],
+  [
+   4.43,
+   "sessionEvidence",
+   "LABEL WAITING -> LIVE"
+  ],
+  [
+   4.43,
+   "sessionWatch",
+   "APPEARED"
+  ],
+  [
+   4.43,
+   "sessionWatch",
+   "FILLED",
+   "Snapshot of 11:56:06 ISTWaiting for a confirmed premium pivo"
+  ],
+  [
+   18.84,
+   "sessionEvidence",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   49.27,
+   "tcard",
+   "LABEL LIVE -> OLD"
+  ],
+  [
+   55.12,
+   "tcard",
+   "LABEL OLD -> LIVE"
+  ]
+ ]
+}

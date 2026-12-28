@@ -1,0 +1,57 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -410,2 +410,10 @@
+   const lastSeen=v=>v.lastTest?stamp(v.lastTest.t)+' '+({held:'held',timeout:'stalled',gap:'broke unseen'}[v.lastTest.kind]||'broke'):null;
++  // The closed row's words: the next level on this side and what happened there. A map and a record: no sign, no points,
++  // no odds (docs/195 part 8: levels that had held held again no more often than new ones). The distance is on the ruler.
++  // An age is printed only from 15 seconds without a trade, in steps of ten: shorter pauses are ordinary (docs/195 part 8).
++  const mapWords=(v,up,now,age)=>{
++    const n=v?v.count+v.failed+v.stalled:0, ago=n?now-v.lastTest.t:0, long=x=>x<60?10*Math.floor(x/10)+' s':Math.floor(x/60)+' min';
++    const when=age>=15?'price '+long(age)+' old':n?'tested '+(ago<60?'just now':long(ago)+' ago'):'';
++    return (up?'▲ ':'▼ ')+(!v?'none · no level in view':whole(v.z.p)+' · futures · '+(n?'held '+v.count+' of '+n:'not tested yet'))+(when?' · '+when:'');
++  };
+   function structure(s,side,now,source,more) {
+@@ -593,2 +601,5 @@
+     const facts={badges:badges.slice(0,10).map(b=>({text:clip(b.text),tone:b.tone})),tables,record,ruler};
++    // While the futures price is not fresh, today's last map stands with its age. Yesterday's never does.
++    const kept=desks.get('FUT'), map=d||(kept?.hard===[s.now.slice(0,10),s.w0,s.mode].join('/')?kept:null);
++    const face=map?mapWords(direction>0?map.up:map.down,direction>0,now,now-map.t):'';
+     if(!quality){
+@@ -599,3 +610,3 @@
+       return {...absent(need,items),...(candidates?{detail:'Candidates only. No level has been tested yet.'}:{}),
+-        scope,reactions,facts,reliability:0,covered:0,depth};
++        scope,face,reactions,facts,reliability:0,covered:0,depth};
+     }
+@@ -605,3 +616,3 @@
+       'The next futures barrier is unconfirmed.';
+-    return {value:Math.max(-100,Math.min(100,(pos-neg)/quality)),quality:covered,reliability,covered,depth,scope,
++    return {value:Math.max(-100,Math.min(100,(pos-neg)/quality)),quality:covered,reliability,covered,depth,scope,face,
+       overlap:.15*Math.min(pos,neg),detail:context+' '+matched+'/8 premiums have independent reactions. Covered budget '+
+--- a/apex/static/insights.js
++++ b/apex/static/insights.js
+@@ -427,4 +427,4 @@
+     if(r.id==='structure' && f?.ruler){
+-      const x=f.ruler, dot=(v,y)=>v?`<circle cx="14" cy="${y}" r="6" class="${v.tested?'on':'off'}"/><text x="30" y="${y+5}">${esc(Math.round(v.at))} · ${Math.round(v.away)} away${v.tested?'':' · untested'}</text>`:`<text x="30" y="${y+5}">no level near</text>`;
+-      return box(84,x.line+'. Solid dot: tested. Hollow dot: not tested yet.',`<line x1="14" y1="12" x2="14" y2="72" class="ax"/>${dot(x.above,12)}<line x1="4" y1="42" x2="24" y2="42" class="px"/><text x="30" y="47">${esc(x.price.toFixed(1))} now</text>${dot(x.below,72)}`);
++      const x=f.ruler, dot=(v,y)=>v?`<circle cx="14" cy="${y}" r="6" class="${v.tested?'on':'off'}"/><text x="30" y="${y+5}">${esc(Math.round(v.at))} · ${Math.round(v.away)} away${v.tested?'':v.failed?' · failed':' · untested'}</text>`:`<text x="30" y="${y+5}">no level near</text>`;
++      return box(84,x.line+'. Futures prices. Solid dot: it has held. Hollow dot: it has not.',`<line x1="14" y1="12" x2="14" y2="72" class="ax"/>${dot(x.above,12)}<line x1="4" y1="42" x2="24" y2="42" class="px"/><text x="30" y="47">${esc(x.price.toFixed(1))} now</text>${dot(x.below,72)}`);
+     }
+@@ -644,4 +644,4 @@
+     cards.forEach((c,i)=>{
+-      const r=a.rows[i], b=c.querySelector('b');
+-      text(b,sig(r.value)); b.className='ins-'+tone(r.value);
++      const r=a.rows[i], b=c.querySelector('b'), own=r.id==='structure'&&r.face?r.face.split(' · '):null;   // the level row is a map: its own words, no colour
++      text(b,own?own[0]:sig(r.value)); b.className='ins-'+(own?'quiet':tone(r.value));
+       const said=r.id==='structure'&&r.facts?.ruler?.line||r.face||r.scope, scope=said ? said+' · ' : '';
+@@ -653,3 +653,3 @@
+         (split6 ? 'unclear · two methods disagree · ' : 'no side · wing prices level · ') : '';
+-      text(c.querySelector('small'),state6+scope+(r.quality ? `${sig(r.points)} pts · ${number(r.quality*r.budget)}/${r.budget} covered`:awaiting(r)));
++      text(c.querySelector('small'),own?own.slice(1).join(' · '):state6+scope+(r.quality ? `${sig(r.points)} pts · ${number(r.quality*r.budget)}/${r.budget} covered`:awaiting(r)));
+       if(c.open) detail(c,r);
+--- a/apex/static/dashboard-health.js
++++ b/apex/static/dashboard-health.js
+@@ -69,3 +69,3 @@
+     const sig=window.ApexEvidence?.sig, prior=frame?.reviews?.find(r=>r.held)?.entry?.factors;
+-    const expected=rows.map((r,i)=>({label:r.label,value:sig(r.value),
++    const expected=rows.map((r,i)=>({label:r.label,value:r.id==='structure'&&r.face?r.face.split(' · ')[0]:sig(r.value),
+       // held.js writes words for this one row (docs/187 item 8): expect the same words, or every quiet second is a false alarm

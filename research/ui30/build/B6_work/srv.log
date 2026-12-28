@@ -1,0 +1,36 @@
+08:21:21 http://127.0.0.1:8846/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+08:21:30 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+08:24:35 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:34:32 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:37:11 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:39:21 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:41:31 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:48:01 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:50:13 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+08:51:56 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+08:53:43 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+08:55:22 scenario closed: after the close, flat · ce from 12:17:00 at 1x · 360 s of history first, 60 s to wait
+08:56:15 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+08:58:48 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:01:15 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:05:19 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:07:30 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:09:33 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:12:53 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:18:58 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:25:36 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:29:42 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:38:53 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+09:41:19 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+09:43:46 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+09:45:52 scenario closed: after the close, flat · ce from 12:17:00 at 1x · 360 s of history first, 60 s to wait
+09:49:28 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+09:52:51 scenario sale: the last 38 s of a held trade, the sale, then flat · orb from 10:26:10 at 1x · 360 s of history first, 60 s to wait
+10:06:42 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:12:56 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:20:28 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:23:29 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:25:38 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:30:24 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:32:47 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+10:36:15 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait

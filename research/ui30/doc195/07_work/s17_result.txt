@@ -1,0 +1,12 @@
+old prices fed 244641 | records 668 | after-records 0 | bytes 132299 + 0 | times a file is opened and written 668
+real	0m58.830s
+new prices fed 244641 | records 677 | after-records 590 | bytes 231806 + 96518 | times a file is opened and written 761
+real	0m30.777s
+keep prices fed 244641 | records 717 | after-records 630 | bytes 245107 + 103010 | times a file is opened and written 802
+real	0m33.552s
+rearm prices fed 244641 | records 2256 | after-records 2167 | bytes 766053 + 354277 | times a file is opened and written 2469
+real	0m31.380s
+
+The two corrected runs again with the final class (a price can break again only after the premium turned there again):
+new prices fed 244641 | records 683 | after-records 596 | bytes 233834 + 97497 | times a file is opened and written 767
+keep prices fed 244641 | records 728 | after-records 641 | bytes 248832 + 104819 | times a file is opened and written 808

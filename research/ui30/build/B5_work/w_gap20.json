@@ -1,0 +1,105 @@
+{
+ "seconds": 50,
+ "samples": 464,
+ "redraws": 0,
+ "longest_gap_ms": 1164,
+ "events": [
+  [
+   2.6,
+   "#swatch",
+   "HEIGHT",
+   "385 -> 332"
+  ],
+  [
+   2.8,
+   "#swatch",
+   "HEIGHT",
+   "332 -> 385"
+  ],
+  [
+   3.7,
+   "#swatch",
+   "HEIGHT",
+   "385 -> 332"
+  ],
+  [
+   4.9,
+   "#swatch",
+   "HEIGHT",
+   "332 -> 385"
+  ],
+  [
+   13.8,
+   "#heldcard",
+   "HEIGHT",
+   "172 -> 183"
+  ]
+ ],
+ "at_end": [
+  [
+   "#lights",
+   "ok",
+   69
+  ],
+  [
+   "#oneRemark",
+   "ok",
+   44
+  ],
+  [
+   "#voicecard",
+   "empty",
+   456
+  ],
+  [
+   "#tcard",
+   "ok",
+   786
+  ],
+  [
+   "#agree",
+   "ok",
+   208
+  ],
+  [
+   "#heldcard",
+   "empty",
+   183
+  ],
+  [
+   "#swatch",
+   "empty",
+   385
+  ],
+  [
+   "#phold",
+   "empty",
+   179
+  ],
+  [
+   "#cmt",
+   "empty",
+   190
+  ],
+  [
+   "#indc",
+   "empty",
+   153
+  ],
+  [
+   "#indb",
+   "empty",
+   153
+  ],
+  [
+   "#mmap",
+   "empty",
+   278
+  ],
+  [
+   "#shadow",
+   "empty",
+   246
+  ]
+ ]
+}

@@ -1,0 +1,19 @@
+== order, switch on
+23 09:15:00 12:00:00 fix/b/insight-levels.js {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seed 1 calculated 8931 | levels differ 0.0% | nearest level differs 0.0% | tested level differs 0.0% of 8865 | futures points differ by 0.5 or more 0.0% | 90/99/100% of the difference 0.00 0.00 0.00 | lists really mixed 3744 of 3744 | cpu 26
+23 12:00:00 15:45:00 fix/b/insight-levels.js {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seed 2 calculated 13833 | levels differ 0.0% | nearest level differs 0.0% | tested level differs 0.0% of 13791 | futures points differ by 0.5 or more 0.0% | 90/99/100% of the difference 0.00 0.00 0.00 | lists really mixed 6282 of 6282 | cpu 43
+24 09:15:00 12:00:00 fix/b/insight-levels.js {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seed 1 calculated 11942 | levels differ 0.0% | nearest level differs 0.0% | tested level differs 0.0% of 11793 | futures points differ by 0.5 or more 0.0% | 90/99/100% of the difference 0.00 0.00 0.00 | lists really mixed 5265 of 5265 | cpu 34
+24 12:00:00 15:45:00 fix/b/insight-levels.js {"LEVEL_HISTORY_REPAIR":true,"STEADY_LEVEL_ZONES":true} seed 2 calculated 14997 | levels differ 0.0% | nearest level differs 0.0% | tested level differs 0.0% of 14327 | futures points differ by 0.5 or more 0.0% | 90/99/100% of the difference 0.00 0.00 0.00 | lists really mixed 12346 of 13742 | cpu 58
+== time
+24 10:00:00 10:12:00 publications 904 microseconds per call, 25/50/75/90 %
+   present file       first call 2110 / 2718 / 3856 / 6316   repeated call 1074 / 1288 / 1725
+   with the cards     first call 3295 / 4379 / 6354 / 10796   repeated call 1158 / 1382 / 1812
+   cards, switch on   first call 3807 / 5170 / 7381 / 11832   repeated call 1172 / 1409 / 1863
+   size of the added part in the row, bytes 50/90/100 % 1742 / 2234 / 2336
+23 13:40:00 13:52:00 publications 898 microseconds per call, 25/50/75/90 %
+   present file       first call 1939 / 2517 / 3494 / 5837   repeated call 982 / 1228 / 1657
+   with the cards     first call 2960 / 3964 / 6059 / 9659   repeated call 1075 / 1335 / 1835
+   cards, switch on   first call 3557 / 4699 / 6895 / 11644   repeated call 1075 / 1331 / 1800
+   size of the added part in the row, bytes 50/90/100 % 1741 / 1799 / 2278
+== points and fields the same with the switch off
+fut 23 {"LEVEL_HISTORY_REPAIR":false}   compared 28625 different 0  cpu 29
+fut 23 {"LEVEL_HISTORY_REPAIR":true}   compared 28625 different 0  cpu 46

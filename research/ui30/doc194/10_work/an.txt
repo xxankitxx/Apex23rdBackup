@@ -1,0 +1,105 @@
+side now rebuilt within one step of the minute line while held 4079 4661
+
+1 COUNTS PER TRADE (held seconds)
+2026-12-23 25450CE noise_brk 449 answered {5: 10, 6: 10, 7: 429} took a side {2: 11, 3: 63, 4: 187, 5: 168, 6: 20}
+2026-12-23 25400CE apex_edge 768 answered {5: 10, 6: 94, 7: 664} took a side {3: 8, 4: 174, 5: 246, 6: 340}
+2026-12-23 25450PE spot_orb45 2158 answered {5: 32, 6: 772, 7: 1354} took a side {2: 5, 3: 126, 4: 431, 5: 863, 6: 733}
+2026-12-23 25500CE spot_orb45 146 answered {4: 5, 5: 5, 7: 136} took a side {4: 5, 5: 22, 6: 119}
+2026-12-24 25500PE apex_edge 1021 answered {6: 18, 7: 125, 8: 569, 9: 309} took a side {3: 16, 4: 294, 5: 453, 6: 258}
+2026-12-24 25450PE spot_orb45 1591 answered {6: 11, 7: 116, 8: 1464} took a side {3: 8, 4: 90, 5: 567, 6: 926}
+2026-12-24 25400PE apex_edge 234 answered {6: 9, 8: 225} took a side {4: 41, 5: 87, 6: 91, 7: 15}
+2026-12-24 25350CE apex_edge 1815 answered {7: 253, 8: 1330, 9: 232} took a side {3: 7, 4: 121, 5: 795, 6: 690, 7: 202}
+24 Dec answered {6: '1%', 7: '11%', 8: '77%', 9: '12%'} took a side {3: '1%', 4: '12%', 5: '41%', 6: '42%', 7: '5%'}
+
+2 TOP TWO CARRY; BAND
+{'two readings make >=60% of all pull': '2064 44%', 'colour could change whatever the missing say': '2727 59%', 'sign could change': '1445 31%', 'strong for and strong against together': '2897 62%', 'green': '1062 23%', 'red': '855 18%', 'green or red with |for-against|<2': '107 2%', 'coloured': '1917 41%'} 4661
+
+3 LEFT / CAME BACK, second to second (same trade)
+12-23 events 36 median jump 3.6 max 14.2 >=5: 12 | steps with fixed set: median 0.48 >=5: 69 sum of membership moves 171 sum of real 3670 {'books': 4, 'desks': 4, 'forecast': 30, 'evidence': 2} {'colour': 104, 'colour changed by membership': 4, 'left & total rose': 13, 'left': 16, 'opposing left': 13}
+    ('12-23 25450CE noise_brk', 10, [], ['books', 'desks'], 33.6, 38.3, 4.7, -0.0, 0)
+    ('12-23 25450CE noise_brk', 154, ['forecast'], [], 22.1, 22.7, 1.9, -1.4, 0.1)
+    ('12-23 25450CE noise_brk', 164, [], ['forecast'], 32.2, 25.6, -6.9, 0.3, 0)
+    ('12-23 25400CE apex_edge', 10, [], ['books', 'desks'], 3.0, 15.9, 12.8, 0.1, 0)
+    ('12-23 25400CE apex_edge', 557, ['forecast'], [], 22.7, 30.4, 8.0, -0.4, -0.25)
+    ('12-23 25400CE apex_edge', 582, [], ['forecast'], 37.7, 30.9, -7.4, 0.6, 0)
+    ('12-23 25400CE apex_edge', 692, ['forecast'], [], 24.8, 31.1, 6.7, -0.4, -0.15)
+    ('12-23 25450PE spot_orb45', 11, [], ['books', 'desks'], 8.3, 7.9, 1.3, -1.6, 0)
+    ('12-23 25450PE spot_orb45', 13, ['forecast'], [], 10.3, 17.5, 7.4, -0.2, -0.34)
+    ('12-23 25450PE spot_orb45', 23, [], ['forecast'], 17.5, 12.9, -4.0, -0.6, 0)
+    ('12-23 25450PE spot_orb45', 43, ['forecast'], [], 14.5, 18.6, 4.3, -0.1, -0.11)
+    ('12-23 25450PE spot_orb45', 68, [], ['forecast'], 19.1, 15.2, -3.7, -0.1, 0)
+    ('12-23 25450PE spot_orb45', 88, ['forecast'], [], 13.8, 18.6, 3.5, 1.3, -0.07)
+    ('12-23 25450PE spot_orb45', 158, [], ['forecast'], 17.0, 10.8, -7.2, 1.0, 0)
+    ('12-23 25450PE spot_orb45', 643, ['forecast'], [], -3.4, -4.4, -1.3, 0.3, 0.04)
+    ('12-23 25450PE spot_orb45', 698, [], ['forecast'], 3.7, -3.0, -2.8, -3.8, 0)
+    ('12-23 25450PE spot_orb45', 748, ['forecast'], [], -4.8, -2.9, 3.8, -1.8, -0.28)
+    ('12-23 25450PE spot_orb45', 773, [], ['forecast'], 2.7, -0.2, -2.6, -0.3, 0)
+    ('12-23 25450PE spot_orb45', 793, ['forecast'], [], -3.7, -1.5, 2.0, 0.2, -0.16)
+    ('12-23 25450PE spot_orb45', 803, [], ['forecast'], -0.2, -2.7, -2.0, -0.5, 0)
+    ('12-23 25450PE spot_orb45', 928, ['forecast'], [], 3.2, 1.6, 1.7, -3.3, -0.07)
+    ('12-23 25450PE spot_orb45', 998, [], ['forecast'], -5.1, -3.6, 1.6, -0.1, 0)
+    ('12-23 25450PE spot_orb45', 1018, ['forecast'], [], -5.1, -6.9, -1.9, -0.0, 0.06)
+    ('12-23 25450PE spot_orb45', 1073, [], ['forecast'], -1.6, -4.2, -2.9, 0.3, 0)
+    ('12-23 25450PE spot_orb45', 1108, ['forecast'], [], -1.1, -2.3, 2.2, -3.4, -0.15)
+    ('12-23 25450PE spot_orb45', 1118, [], ['forecast'], 2.7, 0.0, -2.4, -0.3, 0)
+    ('12-23 25450PE spot_orb45', 1258, ['forecast'], [], -12.9, -15.3, -1.0, -1.4, -0.07)
+    ('12-23 25450PE spot_orb45', 1366, ['evidence'], [], 17.4, 20.1, 2.7, 0.0, 0.04)
+    ('12-23 25450PE spot_orb45', 1386, [], ['evidence'], 20.1, 19.7, -0.4, 0.0, 0)
+    ('12-23 25450PE spot_orb45', 1688, [], ['forecast'], 22.0, 18.8, -3.4, 0.2, 0)
+    ('12-23 25450PE spot_orb45', 2023, ['forecast'], [], 31.0, 40.6, 9.4, 0.2, -0.25)
+    ('12-23 25450PE spot_orb45', 2033, [], ['forecast'], 49.0, 31.2, -9.7, -8.2, 0)
+    ('12-23 25450PE spot_orb45', 2053, ['forecast'], [], 41.7, 52.6, 11.4, -0.6, -0.27)
+    ('12-23 25450PE spot_orb45', 2063, [], ['forecast'], 51.4, 28.1, -7.8, -15.4, 0)
+    ('12-23 25500CE spot_orb45', 5, [], ['forecast'], 21.8, 9.0, -14.2, 1.4, 0)
+    ('12-23 25500CE spot_orb45', 10, [], ['books', 'desks'], 6.7, 11.3, 4.4, 0.3, 0)
+12-24 events 24 median jump 4.4 max 15.1 >=5: 8 | steps with fixed set: median 0.35 >=5: 36 sum of membership moves 119 sum of real 3950 {'books': 4, 'desks': 4, 'forecast': 14, 'premium': 3, 'evidence': 4} {'colour': 117, 'colour changed by membership': 9, 'left & total rose': 3, 'left': 11, 'opposing left': 3}
+    ('12-24 25500PE apex_edge', 11, [], ['books', 'desks'], -26.4, -7.7, 15.1, 3.6, 0)
+    ('12-24 25500PE apex_edge', 68, ['forecast'], [], -13.4, -19.7, -6.6, 0.4, 0.33)
+    ('12-24 25500PE apex_edge', 123, [], ['premium'], -19.5, -23.6, -3.8, -0.3, 0)
+    ('12-24 25500PE apex_edge', 148, ['evidence'], [], -19.7, -17.8, -1.0, 2.9, -0.13)
+    ('12-24 25500PE apex_edge', 149, [], ['evidence'], -17.8, -14.8, 0.2, 2.9, 0)
+    ('12-24 25500PE apex_edge', 153, [], ['forecast'], -21.1, -18.7, 1.7, 0.7, 0)
+    ('12-24 25500PE apex_edge', 457, ['forecast'], [], -19.2, -20.0, -4.4, 3.7, 0.16)
+    ('12-24 25500PE apex_edge', 483, ['premium'], ['forecast'], -18.4, -11.7, 6.9, -0.2, -0.5)
+    ('12-24 25500PE apex_edge', 533, ['forecast'], [], -11.3, -16.5, -3.5, -1.8, 0.13)
+    ('12-24 25500PE apex_edge', 558, [], ['forecast'], -13.2, -9.8, 3.0, 0.4, 0)
+    ('12-24 25500PE apex_edge', 968, ['evidence'], [], 0.4, -4.0, -4.4, 0.0, 0.31)
+    ('12-24 25500PE apex_edge', 982, ['forecast'], [], -4.0, 0.7, 4.7, 0.0, -0.32)
+    ('12-24 25500PE apex_edge', 989, [], ['evidence'], 0.7, 5.2, 4.5, 0.0, 0)
+    ('12-24 25450PE spot_orb45', 11, [], ['books', 'desks'], 3.0, 11.8, 7.2, 1.6, 0)
+    ('12-24 25450PE spot_orb45', 907, ['forecast'], [], 19.9, 25.0, 4.8, 0.2, -0.14)
+    ('12-24 25450PE spot_orb45', 962, [], ['forecast'], 55.6, 43.6, -10.7, -1.2, 0)
+    ('12-24 25450PE spot_orb45', 1537, ['forecast'], [], 29.2, 33.7, 4.0, 0.6, 0.02)
+    ('12-24 25400PE apex_edge', 10, [], ['books', 'desks'], 18.1, 22.6, 5.1, -0.7, 0)
+    ('12-24 25350CE apex_edge', 11, [], ['books', 'desks'], -28.3, -13.0, 12.1, 3.2, 0)
+    ('12-24 25350CE apex_edge', 241, ['premium'], [], -6.3, -11.9, -7.0, 1.4, 0.5)
+    ('12-24 25350CE apex_edge', 786, ['forecast'], [], -27.8, -31.0, -3.1, -0.0, -0.06)
+    ('12-24 25350CE apex_edge', 916, [], ['forecast'], -29.1, -26.9, 2.4, -0.1, 0)
+    ('12-24 25350CE apex_edge', 981, ['forecast'], [], -28.4, -28.0, -2.8, 3.2, -0.09)
+    ('12-24 25350CE apex_edge', 1096, [], ['forecast'], -19.1, -19.5, -0.4, 0.1, 0)
+
+4 LIKENESS (minute lines, 24 Dec, all day, call side; signs)
+flat minutes: answered of 6 {2: 5, 3: 14, 4: 117, 5: 97, 6: 31} {'n': 264, 'sides 1': 17, 'sides 2': 67, 'colour open': 204, '>=3': 259, 'coloured': 197, 'coloured with <=3 taking a side': 118, 'coloured on <=4 answers': 102, 'sides 3': 90, 'sides 4': 56, 'sides 5': 30, 'sides 6': 4} {'g': 8, 'a': 62, 'r': 189}
+                   evidence  forecast condition   sidenow sidewatch   premium       lab  Nifty 5m Nifty 20m Nifty sin
+evidence              +1.00     +0.07     +0.57     +0.38     -0.11     +0.17     +0.19     +0.49     +0.51     +0.32
+forecast              +0.07     +1.00     -0.39     -0.00     -0.12     +0.23     -0.04     -0.15     +0.21     +0.05
+conditions            +0.57     -0.39     +1.00     +0.47     +0.12               +0.04     +0.91     +0.53     +0.27
+sidenow               +0.38     -0.00     +0.47     +1.00     +0.18     +0.44     +0.02     +0.24     +0.52     -0.21
+sidewatch             -0.11     -0.12     +0.12     +0.18     +1.00     +0.29     -0.02     -0.14     -0.23     +0.57
+premium               +0.17     +0.23               +0.44     +0.29     +1.00     +0.16     +0.03     +0.33     -0.02
+lab                   +0.19     -0.04     +0.04     +0.02     -0.02     +0.16     +1.00     +0.17     +0.02     -0.01
+Nifty 5m              +0.49     -0.15     +0.91     +0.24     -0.14     +0.03     +0.17     +1.00     +0.39     +0.06
+Nifty 20m             +0.51     +0.21     +0.53     +0.52     -0.23     +0.33     +0.02     +0.39     +1.00     +0.03
+Nifty since open      +0.32     +0.05     +0.27     -0.21     +0.57     -0.02     -0.01     +0.06     +0.03     +1.00
+same way sidenow sidewatch 176/199
+same way sidenow conditions 37/56
+same way sidenow evidence 109/112
+same way sidewatch evidence 96/124
+same way conditions evidence 16/21
+same way sidenow Nifty since open 192/199
+same way sidewatch Nifty since open 324/357
+same way conditions Nifty 5m 74/75
+same way lab Nifty 5m 44/74
+same way premium sidenow 24/38
+independent opinions among 5 (minutes 131): 4.1
+side now changed side 28 side watch 4

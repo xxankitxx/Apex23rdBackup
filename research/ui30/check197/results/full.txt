@@ -1,0 +1,64 @@
+ok tests\acceptance171.cjs 12/12 acceptance cases
+ok tests\anchor_integrity_169.cjs PASS · generations, exact mark age, primary identity, backup roster, coherent history and signed attribution
+ok tests\anchors171.cjs 8 generated checks passed
+ok tests\avwap_lights_25dec.cjs ok four lights
+ok tests\call_ages_25dec.cjs 7 of 7 passed
+ok tests\challenge171.cjs { passed: 20, failed: 0 }
+ok tests\dashboard_169.cjs 16 dashboard checks passed
+ok tests\doc194_call_order_25dec.cjs doc194_call_order: 6 cases passed
+ok tests\doc194_missing_cases_25dec.cjs 10 of 10 pass
+ok tests\early_reply_25dec.cjs 8 of 8 passed
+ok tests\even_price_195.cjs 11 of 11
+ok tests\evidence194_25dec.cjs { passed: 10, failed: 0 }
+ok tests\exact_contract_25dec.cjs 13 of 13 pass
+ok tests\exit_rail_24dec.cjs exit clock and opening-range rail: ok
+ok tests\flows171.cjs PASS 40 constructed flow, clock, fill and liquidity cases
+ok tests\giveback_195.cjs PASS 14 giveback cases
+ok tests\health_card_25dec.cjs 15 of 15 passed
+ok tests\ideas182_avwap.cjs PASS ideas182_avwap
+ok tests\ideas182_levels.cjs PASS 15 support and resistance checks · candidates, retests, failures, gaps, room, sources
+ok tests\ideas182_model.cjs PASS 8 idea-7 cases: paragraph, three explanations, thin guard, mirror, stages, facts
+ok tests\ideas182_panels.cjs PASS 4 research panel cases: queue exit and models, open interest, cost to target, older snapshot
+ok tests\ideas182_queue.cjs PASS 39 queue, price-level, full-exit and model cases (ideas182_queue)
+ok tests\ideas182_stocks.cjs PASS 11 constructed stock cases
+ok tests\ideas182_writers.cjs PASS 26 constructed open-interest, seller-template and research cases
+ok tests\ideas184_accounts.cjs PASS ideas184_accounts: 12 checks
+ok tests\ideas184_flows.cjs PASS 40 doc 184 cases: OI netting and reconciliation, one-contract covering, queue rule shares, interruption (ideas184_flows)
+ok tests\ideas184_levels.cjs PASS ideas184_levels · chart confirmation, early indication, invalidation, evidence depth, interrupt and reset
+ok tests\ideas184_model.cjs PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03 selection
+ok tests\ideas184_pipeline.cjs PASS 8 whole-pipeline cases (ideas184_pipeline): tab, observer and module routes through one interruption each
+ok tests\ideas184_research.cjs PASS 33 volume-budget, shared-event and account-basis cases (ideas184_research)
+ok tests\ideas184_stocks.cjs PASS 15 constructed stock cases for docs/183 C-01 and H-07
+ok tests\ideas184_surfaces.cjs PASS 9 smaller-surface cases (ideas184_surfaces)
+ok tests\ideas185_integrity.cjs ℹ duration_ms 603.0891
+ok tests\ideas186_accounts.cjs PASS ideas186_accounts: 7 checks
+ok tests\ideas186_levels.cjs PASS ideas186_levels · 9 passed · 0 failed
+ok tests\ideas186_model.cjs ℹ duration_ms 713.441
+ok tests\ipc171.cjs { passed: 18, failed: 0 }
+ok tests\lab_day_25dec.cjs PASS 2 cases (lab_day_25dec)
+ok tests\levels_oi_25dec.cjs ok Sellers · a zero from two disagreeing methods is not called quiet
+ok tests\live187_panel.cjs PASS 25 LIVE-panel cases (live187_panel): sweep size test, hold, total and call, record, fold, seller states, accounts
+ok tests\live_card_25dec.cjs PASS 50 live-card cases
+ok tests\live_view_25dec.cjs 23 of 23 passed
+ok tests\mend_25dec.cjs PASS 42 cases of the evening of 25 December
+ok tests\mend_page2_25dec.cjs PASS 39 cases, the page after the testers
+ok tests\mend_page_25dec.cjs PASS 10 cases, the trade figures
+ok tests\mend_score2_25dec.cjs PASS 16 cases of the group score, second pass, 25 December
+ok tests\mend_score_25dec.cjs PASS 16 cases of the group score, 25 December
+ok tests\observer187.cjs { passed: 10, failed: 0 }
+ok tests\observer_24dec.cjs { passed: 9, failed: 0 }
+ok tests\page188_cost.cjs PASS 18 page cost and pair wording cases
+ok tests\panels_25dec.cjs 12 passed
+ok tests\peer171.cjs 128 checks, 0 failures
+ok tests\plain_reasons_24dec.cjs plain reasons ok
+ok tests\sale_line_25dec.cjs 7 of 7
+ok tests\screen171.cjs PASS observer response, clock, counters, recovery and asynchronous ordering
+ok tests\sold_receipt_25dec.cjs 12 pass
+ok tests\stocks_queue_25dec.cjs PASS
+ok tests\test174_ui.cjs OK 95 changing book frames match fresh output
+ok tests\thin_call_25dec.cjs ok   an opponent leaving lifts the total: the lift is named; a market move with the same readings is not
+ok tests\trade_view_25dec.cjs PASS 12 cases
+ok tests\ui188_glance.cjs 8 passed
+ok tests/js/lab_payload_contract_test.js lab payload contract checks passed: 138
+ok tests/js/forecast_headline_test.js headline checks passed: 5
+ok tests/js/voice_card_test.js stand banner checks: 0 failures

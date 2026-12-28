@@ -1,0 +1,4 @@
+(async()=>{document.querySelectorAll('details').forEach(d=>d.open=true);await new Promise(r=>setTimeout(r,1500));const lim=document.documentElement.clientWidth,W=document.documentElement.scrollWidth;
+const boxed=e=>{for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll'||o==='hidden'||o==='clip')return p;}return null;};
+const out={},boxes={};for(const e of document.querySelectorAll('main *, header *')){if(!e.checkVisibility()||e.closest('svg'))continue;const r=e.getBoundingClientRect();if(r.right<=lim+1&&r.left>=-1)continue;if(!r.width)continue;const b=boxed(e),id=(e.closest('[id]')?.id||'?');(b?boxes:out)[id+(b?' in '+(b.id||String(b.className).slice(0,24)||b.tagName):'')]=((b?boxes:out)[id+(b?' in '+(b.id||String(b.className).slice(0,24)||b.tagName):'')]||0)+1;}
+return {lim,W,push:out,insideScrollBoxes:boxes};})()

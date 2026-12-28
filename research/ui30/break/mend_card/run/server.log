@@ -1,0 +1,17 @@
+15:25:34 http://127.0.0.1:8871/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\break\mend_card\copy\apex\static
+15:30:28 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 60 s of history first, 10 s to wait
+15:37:53 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+15:41:30 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+15:46:46 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+16:00:28 scenario gap20: held, the feed sends nothing for 20 s · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+16:12:34 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+16:22:48 http://127.0.0.1:8871/?scenario=held_win   (list: /rig)   static D:\ApexOptions\research\ui30\break\mend_card\copy\apex\static
+16:23:02 scenario closed: after the close, flat · ce from 12:17:00 at 1x · 360 s of history first, 60 s to wait
+16:24:12 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+16:32:59 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 0 s of history first, 0 s to wait
+16:34:01 http://127.0.0.1:8871/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+16:34:02 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+16:34:27 scenario flat: flat, waiting for a signal · orb from 09:53:10 at 1x · 360 s of history first, 60 s to wait
+16:36:14 scenario closed: after the close, flat · ce from 12:17:00 at 1x · 360 s of history first, 60 s to wait
+16:37:26 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait
+16:39:00 scenario held_win: Opening range put held, winning · orb from 10:14:00 at 1x · 360 s of history first, 60 s to wait

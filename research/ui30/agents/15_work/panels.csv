@@ -1,0 +1,34 @@
+panel,question,when,useful,clear,true,alive,words,verdict,new_words
+#tcard dial and outcome bar,What is the chance this trade ends in profit?,holding,0,0,3,0,0,REMOVE FROM SIGHT,(never drawn for the pair account: panels.js:688)
+#tcard three best other books,Are today's best books on my side?,holding,2,2,3,1,55,MERGE INTO #agree,Best 3 today: 1 with - 0 against
+#tcard five desks,Does the option-money picture warn about this trade?,holding,1,1,3,1,70,FOLD LOW,(no visible words; inside Details)
+#tcard level ruler,How far is Nifty from the big strikes?,holding,3,3,3,1,30,KEEP AND SHRINK,ruler: most puts - Nifty - most calls
+#tcard details fold,What is each reading's past record?,after,1,1,3,1,400,FOLD LOW,Details
+#agree count,How many other books are on my side?,holding,2,4,3,1,45,KEEP AND SHRINK,41 agree - 7 disagree (split bar)
+#agree big percentage,Did trades with this much agreement win more?,holding,1,2,2,1,15,FOLD LOW,(moves into More)
+#agree reason line,Why was the trade taken?,holding,1,1,4,1,25,MERGE INTO live panel,(engine wording; fold)
+#agree More fold,Which books?,after,1,2,4,1,250,FOLD LOW,More
+#phold cards,Is an option holding its price better than it should?,before a trade,2,2,4,1,45,KEEP AND SHRINK,"25,350 CALL held up +5.1 - NOW"
+#phold empty state,(nothing to say),never,0,3,4,4,24,REMOVE FROM SIGHT,one thin line: Premium: quiet
+#phold More fold,How is it found?,after,1,1,4,4,300,FOLD LOW,More
+#voicecard pill,"Hold, or close to being sold?",holding,3,4,1,4,1,KEEP - owner of this fact,HOLD / NEAR STOP / NEAR TARGET / SELLING
+#voicecard WHICH SIDE NOW,Which side would I enter now?,before a trade,2,3,3,4,50,KEEP AND SHRINK; hide while holding,Side now: PUT (4 lights)
+#voicecard headline,What is the account holding?,holding,2,4,4,4,9,MERGE INTO live panel,-
+#voicecard conditions,Is the market with or against my trade?,holding,3,4,3,4,50,KEEP AND SHRINK,MARKET: AGAINST (5 lights)
+#voicecard average-price line,Was the entry stretched?,holding,1,1,3,4,25,FOLD LOW,More
+#voicecard GIVEN BY strip,"Which book, since when?",holding,3,4,4,4,20,MERGE INTO live panel,-
+#voicecard prose,When will it be sold?,holding,1,2,4,4,50,FOLD LOW,More
+#voicecard exit ladder,How far am I from each exit?,holding,4,2,3,4,35,KEEP - redraw,bar: STOP 138.65 - now 142.11 - TARGET 184.86 - 27 min
+"#voicecard flat view (would buy, book chips)",What is the account waiting for?,before a trade,2,2,3,4,60,KEEP AND SHRINK,No trade. Waiting for a pullback.
+#voicecard day line and Last line,How is today going?,always,1,3,4,4,20,MERGE INTO top bar,-
+#voicecard More fold,What are the past records?,after,1,1,3,4,250,FOLD LOW,More
+#swatch calls and puts badges,Which side does my chart rule warn against?,before a trade,2,2,3,5,35,KEEP AND SHRINK,Chart rule: PUTS ok - CALLS avoid (since 10:15)
+#swatch two why lines and footer,Why?,before a trade,1,1,4,5,75,FOLD LOW,More
+#cmt state pill,Hold or exit?,never,0,3,1,0,0,REMOVE FROM SIGHT,(always hidden: commentary.js:217)
+#cmt verdict card,"Hold or exit, how strongly?",never,0,3,1,0,0,REMOVE FROM SIGHT,(always hidden: commentary.js:218)
+#cmt grade,How good was the entry?,never,0,2,1,0,0,REMOVE FROM SIGHT,(never filled for the pair: commentary.py:496)
+#cmt reason,Why the verdict?,holding,1,1,1,1,10,MERGE INTO #voicecard pill,-
+#cmt time line,What happened during the trade?,holding,2,2,3,1,10,KEEP AND SHRINK,entry - best - now
+#cmt feed,What just changed?,holding,2,1,1,1,110,KEEP AND SHRINK,"at most 1 line, 1 a minute: Banks turned against you"
+#cmt entry card,What was the fill like?,first 20 s,1,1,3,0,100,FOLD LOW,More
+#cmt review card,How did it end and why?,after,4,4,4,0,45,KEEP; hold until the next trade,"SOLD -10 % | -13,464 | hit its stop"

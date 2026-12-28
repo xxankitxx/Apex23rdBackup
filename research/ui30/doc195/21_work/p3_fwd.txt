@@ -1,0 +1,11 @@
+2026-10-21 expiry 2026-10-27 | moments 1497 gave up at 1 (0.1 %) | future minus options forward, middle 4.3
+2026-10-22 expiry 2026-10-27 | moments 1495 gave up at 1 (0.1 %) | future minus options forward, middle -0.5
+2026-11-20 expiry 2026-11-23 | moments 1499 gave up at 1 (0.1 %) | future minus options forward, middle 2.5
+2026-12-01 expiry 2026-12-01 | moments 1497 gave up at 21 (1.4 %) | future minus options forward, middle 115.4
+2026-12-08 expiry 2026-12-08 | moments 1499 gave up at 855 (57.0 %) | future minus options forward, middle 157.1
+all 46 days: moments 67950 gave up at 879 1.29 % | strikes with both prices: 1, 50 of 100 [11. 13.]
+spread of the strikes (second highest minus second lowest) at all moments: 50, 90, 99, 99.9 of 100, most [1.32 2.65 5.12 9.28] 84.9
+   at the moments it gave up: 50, 90, 99 of 100, most [0.95 2.   3.69] 7.5 | over 30: 0 | fewer than five strikes: 0
+   distance from the engine forward there: new rule 50, 99 of 100, most [0.   1.12] 383.4 | old rule [165.77 194.36] 535.7
+ordinary moments, Lab rule minus engine rule: 1, 50, 99 of 100 [-1.66  0.    1.62] (the patch leaves these as they are)
+exit 0

@@ -1,0 +1,11 @@
+ok tests/dashboard_169.cjs 16 dashboard checks passed
+ok tests/ideas184_accounts.cjs PASS ideas184_accounts: 12 checks
+ok tests/giveback_195.cjs PASS 14 giveback cases
+ok tests/ideas184_model.cjs PASS 18 docs/183 model cases: C-01 controller, C-03 stages, H-01 controller wording, H-02 one comparison, H-03 selection
+ok tests/ideas186_accounts.cjs PASS ideas186_accounts: 7 checks
+FAIL tests/mend_page2_25dec.cjs 1 of 39 FAILED
+ok tests/page188_cost.cjs PASS 18 page cost and pair wording cases
+ok tests/ui188_glance.cjs 8 passed
+FAIL tests/js/lab_payload_contract_test.js Node.js v24.22.1
+ok tests/js/forecast_headline_test.js headline checks passed: 5
+ok tests/js/voice_card_test.js stand banner checks: 0 failures

@@ -1,0 +1,2 @@
+2026-12-23 repair on seconds 22498 | whole row, changes an hour: 198 before, 187 after | level itself: 129 before, 94 after | says "even odds" 23.2 % of the time, in 580 tests, middle length 9 s, longest 100 s | turned back 195 , went through or stalled 385 | ms a call 1.304 1.359 | 132 s
+2026-12-24 repair on seconds 21444 | whole row, changes an hour: 273 before, 245 after | level itself: 217 before, 156 after | says "even odds" 32.3 % of the time, in 806 tests, middle length 6 s, longest 168 s | turned back 287 , went through or stalled 519 | ms a call 1.300 1.223 | 118 s

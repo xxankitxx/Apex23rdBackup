@@ -1,0 +1,31 @@
+rows with an arrival forecast 5718 days 18 2026-12-01 2026-12-24 reached 2548 0.4456
+prior Brier 0.247111 mean promised 0.4373
+geometry Brier 0.172414 mean promised 0.4432
+expanded Brier 0.168509 mean promised 0.4447
+geometry - expanded: days better 18 of 18 mean 0.003828 their range [0.00291  0.004769] mine [0.002937 0.004753] smallest day 0.000285 largest 0.007497
+prior - geometry: days better 18 mean 0.075152 [0.067815 0.082078]
+t over days 7.93
+quarter 1430 promised 0.088 observed 0.065 days 18
+quarter 1430 promised 0.299 observed 0.327 days 18
+quarter 1429 promised 0.580 observed 0.603 days 18
+quarter 1429 promised 0.813 observed 0.788 days 18
+ten bins, expanded
+572 0.039 0.007 | 572 0.103 0.084 | 572 0.174 0.173 | 572 0.269 0.329 | 572 0.381 0.386 | 572 0.500 0.524 | 572 0.609 0.628 | 572 0.705 0.722 | 571 0.794 0.771 | 571 0.874 0.834 | 
+195J rows 5761 Counter({'censored': 43}) without forecast; of them touched first 6
+195E rows 11731 Counter({'untouched': 6507, 'held': 2825, 'broke': 2285, 'censored': 83, 'unresolved': 31}) censored with a seen touch 11 days 40
+fit 5930 cases 22 days, reached 0.4373 | judge 5718 cases 18 days
+always the same                        Brier 0.247111 | against the benchmark: days better  0, mean -0.07515 [-0.08208 -0.06782]
+distance only                          Brier 0.172040 | against the benchmark: days better 10, mean +0.00037 [3.0e-05 7.5e-04]
+side, expiry, put only                 Brier 0.247866 | against the benchmark: days better  0, mean -0.07590 [-0.08245 -0.06896]
+distance benchmark (5)                 Brier 0.172414 | against the benchmark: days better  0, mean +0.00000 [0. 0.]
+benchmark + range of the last minute   Brier 0.171756 | against the benchmark: days better 12, mean +0.00062 [-0.00028  0.00159]
+benchmark + range + path length        Brier 0.168943 | against the benchmark: days better 18, mean +0.00343 [0.00249 0.00439]
+distance + range (3)                   Brier 0.171341 | against the benchmark: days better 14, mean +0.00103 [6.e-05 2.e-03]
+all 17                                 Brier 0.168509 | against the benchmark: days better 18, mean +0.00383 [0.00294 0.00475]
+all but movement                       Brier 0.170808 | against the benchmark: days better 16, mean +0.00155 [0.00087 0.00225]
+all but queue                          Brier 0.168418 | against the benchmark: days better 18, mean +0.00392 [0.00304 0.00484]
+largest difference from the saved forecast: benchmark 0.000000, all 17 0.000000
+
+real	0m34.134s
+user	0m0.015s
+sys	0m0.140s

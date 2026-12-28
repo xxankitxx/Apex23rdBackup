@@ -1,0 +1,15 @@
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -558,9 +558,10 @@
+       // A look without a fresh futures price is an unobserved interval for
+       // that chart: its next sample restarts the rolling inputs and cannot
+       // settle a visit opened before it. Completed tests stay (docs 183 E-02).
+-      // With the repair on, that was settled above from the quote.
++      // With the repair on, that was settled above from the quote. One case is left: trades stamped more than 2 s ahead of this
++      // clock arrive and are not read, so what they did to a level is unknown.
+       const idle=desks.get('FUT'), why=unread(s);
+-      if(idle && !repair())idle.hold=idle.hold||why;
++      if(idle && (!repair() || why.why==='stamp ahead'))idle.hold=idle.hold||why;
+       if(levels.heard)tell('FUT','unread',why,s);
+       items.push('Fresh Nifty futures last trade or quote age unavailable.');
+       badges.push({text:'Futures price not fresh — levels paused',tone:'need'});

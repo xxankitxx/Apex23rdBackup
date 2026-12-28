@@ -1,0 +1,2 @@
+const z=require('zlib'),fs=require('fs');const d='D:/ApexOptions/research/ui30/rig/tape/';
+for(const f of fs.readdirSync(d).filter(x=>x.endsWith('.gz'))){const l=z.gunzipSync(fs.readFileSync(d+f),{finishFlush:2}).toString().split('\n');let t;try{t=JSON.parse(l.at(-2)).t}catch{};console.log(f,l.length,t&&new Date((t+19800)*1000).toISOString().slice(11,19),(fs.statSync(d+f).size/1e6).toFixed(1)+'MB')}

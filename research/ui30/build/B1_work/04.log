@@ -1,0 +1,9 @@
+patching file insight-model.js
+Hunk #2 FAILED at 396.
+Hunk #3 succeeded at 408 (offset 2 lines).
+Hunk #4 succeeded at 431 (offset 2 lines).
+Hunk #5 succeeded at 440 (offset 2 lines).
+1 out of 5 hunks FAILED
+patching file insights.js
+Hunk #1 FAILED at 161.
+1 out of 1 hunk FAILED

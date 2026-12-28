@@ -1,0 +1,40 @@
+03:45:36 http://127.0.0.1:8818/?scenario=held_win   (list: /rig)   static D:\ApexOptions\apex\static
+03:48:13 tape loss 1200 publications
+03:49:06 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · ready in 53.4 s
+03:51:59 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · ready in 87.9 s
+03:55:09 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · ready in 43.9 s
+04:03:57 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · ready in 41.8 s
+04:05:05 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:06:25 at 1x · ready in 19.3 s
+04:08:24 start failed Error: ENOENT: no such file or directory, open 'D:\ApexOptions\research\ui30\rig\tape\orb.jsonl.gz'
+    at Object.openSync (node:fs:621:18)
+    at Object.readFileSync (node:fs:487:35)
+    at tape (file:///D:/ApexOptions/research/ui30/rig/server.mjs:24:34)
+    at begin (file:///D:/ApexOptions/research/ui30/rig/server.mjs:171:11)
+    at file:///D:/ApexOptions/research/ui30/rig/server.mjs:163:74
+    at async Server.<anonymous> (file:///D:/ApexOptions/research/ui30/rig/server.mjs:252:90)
+04:08:24 start failed Error: ENOENT: no such file or directory, open 'D:\ApexOptions\research\ui30\rig\tape\orb.jsonl.gz'
+    at Object.openSync (node:fs:621:18)
+    at Object.readFileSync (node:fs:487:35)
+    at tape (file:///D:/ApexOptions/research/ui30/rig/server.mjs:24:34)
+    at begin (file:///D:/ApexOptions/research/ui30/rig/server.mjs:171:11)
+    at file:///D:/ApexOptions/research/ui30/rig/server.mjs:163:74
+    at async Server.<anonymous> (file:///D:/ApexOptions/research/ui30/rig/server.mjs:259:11)
+04:08:24 /favicon.ico TypeError: Cannot read properties of null (reading 'ready')
+    at Server.<anonymous> (file:///D:/ApexOptions/research/ui30/rig/server.mjs:260:11)
+04:09:16 start failed Error: ENOENT: no such file or directory, open 'D:\ApexOptions\research\ui30\rig\tape\orb.jsonl.gz'
+    at Object.openSync (node:fs:621:18)
+    at Object.readFileSync (node:fs:487:35)
+    at tape (file:///D:/ApexOptions/research/ui30/rig/server.mjs:24:34)
+    at begin (file:///D:/ApexOptions/research/ui30/rig/server.mjs:171:11)
+    at file:///D:/ApexOptions/research/ui30/rig/server.mjs:163:74
+    at async Server.<anonymous> (file:///D:/ApexOptions/research/ui30/rig/server.mjs:252:90)
+04:09:16 start failed Error: ENOENT: no such file or directory, open 'D:\ApexOptions\research\ui30\rig\tape\orb.jsonl.gz'
+    at Object.openSync (node:fs:621:18)
+    at Object.readFileSync (node:fs:487:35)
+    at tape (file:///D:/ApexOptions/research/ui30/rig/server.mjs:24:34)
+    at begin (file:///D:/ApexOptions/research/ui30/rig/server.mjs:171:11)
+    at file:///D:/ApexOptions/research/ui30/rig/server.mjs:163:74
+    at async Server.<anonymous> (file:///D:/ApexOptions/research/ui30/rig/server.mjs:259:11)
+04:09:16 /favicon.ico TypeError: Cannot read properties of null (reading 'ready')
+    at Server.<anonymous> (file:///D:/ApexOptions/research/ui30/rig/server.mjs:260:11)
+04:10:15 scenario full_loss: whole Pullback trade, signal to sale (-), four minutes · loss from 11:11:20 at 1x · ready in 23.1 s

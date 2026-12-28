@@ -1,0 +1,229 @@
+/* Additive to the position card. Keep the position, probability and account styles intact. */
+html.ins-jumping { overflow-anchor:none; }
+#liveJump, #insOptions :is(button,select) {
+  font:600 14px/1.25 var(--txt); color:#c2e6f3; background:#102b3a; border:1px solid #31596d;
+  border-radius:7px; padding:6px; cursor:pointer; color-scheme:dark;
+}
+#liveJump { width:82px; height:30px; padding-block:3px; flex:none; }
+#jumpScores { color:#8ae4ff; background:#123144; }
+#jumpScores:hover, #jumpScores:focus-visible { background:#19445c; }
+.bar .jumps:has(#liveJump:not([hidden])) { flex-wrap:wrap; }
+#liveJump:focus-visible, :is(#liveEvidence,#insWatch) :is(summary,button,select):focus-visible,
+#insWatch:focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+#liveEvidence, #insWatch {
+  --muted:#9cb6c8; --accent:#78dcf7;
+  color:#d6e5ee; font:400 15px/1.44 var(--txt); font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere; min-width:0; position:relative; text-align:left;
+}
+#liveEvidence { padding:0 18px; }
+.pos.is-open #liveEvidence { padding:0; margin-top:12px; }
+#liveEvidence [hidden], #liveEvidence[hidden], #insWatch[hidden], #liveJump[hidden] { display:none; }
+#liveEvidence .ins-plus, #insWatch .ins-plus { color:#5ee6ae; }
+#liveEvidence .ins-minus, #insWatch .ins-minus { color:#ff9885; }
+#liveEvidence .ins-quiet, #insWatch .ins-quiet { color:#b7cbd9; }
+#liveEvidence .ins-partial { color:#d3e5f0; }
+.ins-context { color:var(--muted); margin-top:10px; font-size:14px; }
+#peerBooks {
+  display:flex; flex-wrap:wrap; gap:10px 24px; padding:12px 0;
+  border-top:1px solid var(--line); font-size:14px;
+}
+#peerBooks > div { flex:1 1 154px; min-width:0; }
+#peerBooks > div.ins-source { flex:0 1 172px; }
+#peerBooks small { display:block; font:700 12px/1.4 var(--num); text-transform:uppercase; letter-spacing:.065em; margin:0 0 3px; color:var(--accent); }
+#peerBooks i { font-style:normal; color:#607e94; }
+#peerBooks span { display:inline-block; }
+#peerBooks .ins-source strong { font-weight:600; color:#f1f8ff; }
+:is(#liveEvidence,#insWatch) summary { cursor:pointer; list-style:none; font-weight:600; color:#c7e2f1; }
+:is(#liveEvidence,#insWatch) summary::-webkit-details-marker { display:none; }
+:is(#liveEvidence,#insWatch) summary::before {
+  content:'›'; color:var(--accent); font:600 20px/1 var(--txt); display:inline-block; margin-right:9px;
+}
+:is(#liveEvidence,#insWatch) details[open] > summary::before,#insWatch[open] > summary::before { transform:rotate(90deg); }
+#marketEvidence, #insWatch { border-top:1px solid var(--line); }
+#marketEvidence > summary, #insWatch > summary { display:flex; align-items:center; padding:10px 0; }
+#marketEvidence > summary > span:first-child { color:var(--accent); flex:none; margin-right:14px; }
+#insWatchStatus { margin-left:auto; padding-left:12px; color:var(--muted); font-size:14px; }
+#insHeadline { font-size:14px; margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:4px 20px; color:var(--muted); }
+#insHeadline b { font:700 17px var(--num); margin-left:5px; }
+#insContent { padding:4px 0 0; }
+#marketEvidence[open] { padding-bottom:10px; }
+#insOptions { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+#insRequirements { display:flex; flex-wrap:wrap; gap:6px; font:600 13px/1.5 var(--txt); margin:9px 0; }
+#insRequirements span { padding:3px 9px; border-radius:5px; }
+#insRequirements .met { background:#0e3130; color:#7de6ce; }
+#insRequirements .need { background:#372d20; color:#ffcf8d; }
+#insBasket { border-block:1px solid var(--line); margin:10px 0; padding:8px 0; }
+#insBasket summary span { color:#a8bdcb; margin-left:8px; font-size:13px; font-weight:400; }
+#insBasketRows, #insPositioning { max-width:100%; overflow-x:auto; }
+#insBasketRows button { padding:4px 6px; color:#a4e3ff; font:inherit; background:#102839; border:1px solid #365871; border-radius:5px; cursor:pointer; }
+#insBasketRows button[aria-pressed=true] { border-color:#73c6ef; }
+#insBasketRows small { display:inline-block; padding-left:6px; color:#a8bdcb; }
+#insBasketRows table, #insPositioning table { max-width:900px; margin:10px auto; font-variant-numeric:tabular-nums; }
+@media (max-width:560px) {
+  #insBasketRows table, #insPositioning table { table-layout:fixed; font-size:12px; overflow-wrap:anywhere; }
+  #insBasketRows button { padding:2px; }
+  #insBasketRows small { display:block; padding:0; }
+}
+#insOptions button { min-width:60px; }
+#insOptions button[aria-pressed=true] { color:#86e0fc; background:#123a4e; border-color:#4697b8; }
+#insReadout { background:linear-gradient(105deg,rgba(28,65,86,.46),rgba(12,29,44,.55)); padding:16px 18px; border-radius:10px; border:1px solid #274150; }
+.ins-metrics { display:grid; grid-template-columns:1.1fr 1.2fr .85fr; align-items:center; gap:10px 26px; }
+.ins-metrics > div:last-child { text-align:right; }
+.ins-metrics small { display:block; font:400 14px/1.35 var(--txt); color:#b2c9d7; }
+.ins-metrics strong { font:600 19px/1.3 var(--txt); }
+.ins-metrics b { font:700 31px/1.25 var(--num); margin-right:6px; vertical-align:middle; }
+.ins-balance { position:relative; height:7px; border-radius:5px; background:#233b4b; margin:7px 0; }
+.ins-balance::after { content:''; position:absolute; left:50%; top:-3px; width:1px; height:13px; background:#a4bfcd; }
+.ins-balance i { position:absolute; right:50%; background:#ff9885; height:100%; border-radius:3px 0 0 3px; }
+.ins-balance i+i { left:50%; background:#5ee6ae; border-radius:0 3px 3px 0; }
+:is(#liveEvidence,#insWatch) p { margin:8px 0 0; line-height:1.48; max-width:116ch; }
+.ins-diff, .ins-meta { color:#b2c9d7; font-size:14px; }
+.ins-diff { margin-top:10px; border-top:1px solid #2d4554; padding-top:8px; }
+#insFactors { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin:10px 0; align-items:start; }
+#insFactors details { border-radius:8px; border:1px solid #284355; background:#0e2130; min-width:0; }
+#insFactors summary { display:grid; grid-template-columns:1fr auto; gap:4px 6px; align-items:center; padding:9px 10px; font-size:14px; }
+#insFactors summary::before { grid-row:1; grid-column:2; margin:0; }
+#insFactors summary span { grid-row:1; grid-column:1; }
+#insFactors summary b { font:700 21px/1.2 var(--num); }
+#insFactors summary small { grid-column:1/-1; font-size:13px; color:var(--muted); }
+#insFactors details[open] { grid-column:1/-1; }
+#insFactors details[open] summary { display:flex; gap:10px; flex-wrap:wrap; }
+#insFactors details[open] summary small { margin-left:auto; }
+#insFactors details > div { padding:0 14px 13px; }
+:is(#liveEvidence,#insWatch) ul { margin:8px 0 0; padding-left:19px; font-size:14px; color:#b7cedc; }
+:is(#liveEvidence,#insWatch) li+li { margin-top:4px; }
+#insReview, #insMethod { border-top:1px solid var(--line); }
+:is(#insReview,#insMethod) > summary { padding:8px 0; font-size:14px; }
+#insHistory, #insMethod p { font-size:14px; padding-bottom:8px; }
+#insHistory article { margin-top:10px; padding:10px 12px; background:#0e2130; border-radius:7px; }
+#insHistory article > div { display:flex; flex-wrap:wrap; gap:5px 16px; justify-content:space-between; color:#cbeaf8; }
+#insWatch { margin-top:12px; }
+.ins-avwap { width:100%; max-width:620px; border-collapse:collapse; margin:12px 0; color:#d6e8f3; font:14px var(--num); }
+.ins-avwap caption { text-align:left; color:#9abaca; padding:0 0 7px; font:500 13px/1.5 "Segoe UI",sans-serif; }
+.ins-avwap :is(th,td) { padding:6px 4px; border-bottom:1px solid #224052; text-align:right; }
+.ins-avwap th:first-child { text-align:left; }
+.ins-avwap thead th { color:var(--muted); font-size:12px; }
+.ins-avwap .ins-focus { background:#153447; color:#a3e4ff; font-weight:700; }
+.ins-ledger { max-width:860px; font-variant-numeric:tabular-nums; margin-inline:auto; }
+.ins-ledger caption small { display:block; font-size:12px; color:#a5bacc; }
+.ins-ledger tbody th { font:500 1em var(--txt); }
+.ins-ledger tfoot { border-top:2px solid #436079; background:#10283a; }
+.ins-ledger td:nth-child(4) { color:#a5bacc; }
+.ins-ledger :is(th,td) { padding:8px 6px; }
+#insLedger { margin-top:8px; }
+.ins-swings caption { color:#b9dfef; font-weight:600; }
+:is(.ins-swings,.ins-contributions) small { display:block; margin-top:3px; font:normal 12px/1.3 "Segoe UI",sans-serif; color:#9cb4c4; letter-spacing:0; }
+.ins-contributions tr:last-child > * { border-top:2px solid #436079; }
+.ins-contributions td[colspan] { color:var(--muted); font-size:.9em; }
+.ins-swings .ins-wait { color:#9cb4c4; font:normal 13px/1.3 "Segoe UI",sans-serif; }
+.ins-swings tr:nth-child(5) > * { border-top:2px solid #436079; }
+.ins-swings .ins-focus th { background:#153447; color:#a3e4ff; }
+@media(max-width:480px) {
+  .ins-avwap { font-size:clamp(12px,3.1vw,13px); }
+  .ins-avwap :is(th,td) { padding:5px 1px; }
+  .ins-ledger { table-layout:fixed; }
+  .ins-ledger thead th { font-size:12px; letter-spacing:0; }
+  .ins-ledger th:first-child { width:27%; white-space:normal; overflow-wrap:anywhere; letter-spacing:0; }
+  .ins-ledger td { white-space:nowrap; letter-spacing:0; }
+  .ins-ledger caption { white-space:normal; }
+  .ins-swings :is(th,td) small { font-size:12px; }
+}
+#insAnchors { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:8px 0; }
+/* A pause keeps the conductor books of the same purchase on screen (app.js); this line says that they are not current. */
+#peerBooks[data-state="paused"]::before { flex:0 0 100%; grid-column:1/-1; content:"PAUSED · as last read"; font:700 13px/1.4 var(--num); color:#ffcf8d; }
+@media(max-width:1390px) {
+  #insFactors { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:1570px) {
+  .jumps:has(#liveJump:not([hidden])) a { padding-inline:6px; }
+}
+@media(max-width:1020px) {
+  .ins-metrics { grid-template-columns:1fr 1fr; }
+  .ins-metrics > div:last-child { text-align:left; }
+  .ins-metrics > div:nth-child(2) { grid-column:1/-1; grid-row:2; }
+  #peerBooks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #liveJump { font-size:13px; padding-inline:4px; width:73px; }
+  .jumps:has(#liveJump:not([hidden])) a { padding-inline:4px; font-size:13px; }
+}
+@media(max-width:750px) {
+  #marketEvidence > summary { flex-wrap:wrap; }
+  #insWatch > summary { flex-wrap:wrap; }
+  #insWatchStatus { width:100%; padding:3px 0 0; }
+  #insHeadline { width:100%; gap:4px 12px; margin:3px 0 0; justify-content:flex-start; }
+  #insAnchors { grid-template-columns:minmax(0,1fr); }
+  #insFactors { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #insReadout { padding:12px; }
+  #insFactors summary { padding:8px; }
+  #liveEvidence { padding:0 11px; }
+}
+@media(max-width:540px) {
+  .ins-metrics { grid-template-columns:minmax(0,1fr); gap:5px; }
+  .ins-metrics small { font-size:13px; }
+  .ins-metrics strong { font-size:17px; }
+  #peerBooks { font-size:13px; }
+  #peerBooks span { display:block; }
+  #peerBooks i { display:none; }
+  #insHeadline {font-size:13px;}
+  .jumps:has(#liveJump:not([hidden])) { justify-content:center; }
+}
+@media(max-width:389px), (min-width:720px) and (max-width:820px) {
+  .bar .jumps:has(#liveJump:not([hidden])) {gap:0;justify-content:space-between}
+  .bar .jumps:has(#liveJump:not([hidden])) a {padding-inline:1px;font-size:12px;font-weight:500}
+  #liveJump {width:64px;font-size:12px;font-weight:500;padding:5px 1px}
+}
+@media(max-width:425px), (min-width:821px) and (max-width:945px), (min-width:1250px) and (max-width:1380px) {
+  .bar .jumps:has(#liveJump:not([hidden])) { gap:0; justify-content:space-between; }
+  .bar .jumps:has(#liveJump:not([hidden])) a { padding-inline:2px; font-size:12px; }
+  #liveJump { width:64px; font-size:12px; font-weight:500; padding:5px 1px; }
+}
+@media(max-width:375px) {
+  .bar .jumps:has(#liveJump:not([hidden])) a { padding-inline:0; font-size:12px; }
+  #liveJump { width:58px; font-size:12px; }
+}
+
+/* Per-factor drill-down: badges, then bounded tables (docs/182). */
+.ins-badges { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px; }
+.ins-badges span { padding:3px 9px; border-radius:999px; font:600 13px/1.4 "Segoe UI",sans-serif; background:#1b2f3d; color:#b2c9d7; }
+.ins-steps { display:inline-flex; margin:0 0 0 8px; vertical-align:middle; }
+.ins-badges .met { background:#0e3130; color:#7de6ce; }
+.ins-badges .need { background:#372d20; color:#ffcf8d; }
+.ins-badges .bad { background:#3a1f24; color:#ff9c9b; }
+.ins-facts { max-width:100%; }
+.ins-facts caption small { display:block; color:#86a3b3; font-weight:400; }
+.ins-dials { margin:10px 0 6px; }
+.ins-dials span { font-size:14px; padding:5px 11px; }
+.ins-dials i { font-style:normal; margin-right:4px; text-transform:uppercase; font-size:12px; letter-spacing:.04em; }
+.ins-stages { display:flex; flex-wrap:wrap; gap:4px 14px; margin:4px 0; color:#b2c9d7; font-size:13px; }
+.ins-stages i { font-style:normal; color:#86a3b3; margin-right:4px; }
+/* What the word was at each purchase and how those trades ended: one line in the entry review. */
+.ins-call-record { display:flex; flex-wrap:wrap; gap:2px 16px; align-items:baseline; font-size:13.5px; margin:6px 0 0; }
+.ins-call-record small { font:700 12px/1.4 var(--num); text-transform:uppercase; letter-spacing:.065em; color:var(--accent); }
+.ins-call-record span { color:#d6e5ee; }
+.ins-call-record .ins-call-today { color:var(--muted); }
+.ins-call-record em { font-style:normal; color:#ffcf8d; }
+.ins-aged { font-style:normal; color:#ffcf8d; font-size:12.5px; margin-left:4px; }
+/* Three small pictures on the cards (docs/194 part 9): levels, open interest added, wing tilt. A word stands beside each. */
+.ins-fig { display:block; margin:6px 0 0; font-style:normal; }
+.ins-fig svg { display:block; width:100%; max-width:230px; height:auto; }
+.ins-fig text { font:600 13px var(--num); fill:#d6e5ee; }
+.ins-fig .ax { stroke:#5b7687; stroke-width:1.5; } .ins-fig .on { fill:#8fd3ff; stroke:#8fd3ff; stroke-width:2; } .ins-fig .off { fill:none; stroke:#8fd3ff; stroke-width:2; }
+.ins-fig .px { stroke:#ffffff; stroke-width:3; } .ins-fig .c { fill:#f0b45a; } .ins-fig .p { fill:#7fb7ff; }
+.ins-fig .fresh { fill:#5ee6ae; } .ins-fig .late { fill:none; stroke:#b7cbd9; stroke-width:2; } .ins-fig .bar { stroke:#d6e5ee; stroke-width:3; }
+#insHow, #insDetails { border-top:1px solid var(--line); padding:8px 0; }
+#insHow ul { margin:8px 0 2px; padding-left:20px; max-width:100ch; }
+#insHow li { margin:4px 0; }
+#insDetails > summary span { color:#a8bdcb; margin-left:8px; font-size:13px; font-weight:400; }
+.jumps a[hidden] { display:none; }
+.jumps a[aria-current="location"] { color:#82e0f7; background:#123144; }
+/* 23 Dec: a panel far outside the window is not laid out or painted until it is scrolled near. Its content is kept up
+   to date and can be searched. The heights only hold its place until it has been seen once; then the real one is used.
+   The position band, trade card, agreement, premium-held-up and commentary panels are always laid out. */
+main > :is(#voicecard,#swatch,#labglance,#indc,#fcsec,#indb,#shadow,#mmap,#sessionTrades,.vortex,.trace,.ideas,.straddle,.ladder,.oimap,.heavy,.books,.tape) {
+  content-visibility:auto; contain-intrinsic-block-size:auto 500px;
+}
+main > #voicecard, main > #indc { contain-intrinsic-block-size:auto 376px; }
+main > :is(#swatch,#labglance,#sessionTrades) { contain-intrinsic-block-size:auto 140px; }
+main > :is(#fcsec,.oimap) { contain-intrinsic-block-size:auto 1236px; }
+main > :is(.vortex,.trace,.ideas,.ladder,.books,#mmap) { contain-intrinsic-block-size:auto 800px; }
+main > :is(#shadow,.tape) { contain-intrinsic-block-size:auto 250px; }
+#liveAccounts .summitGrid { align-items:stretch; }

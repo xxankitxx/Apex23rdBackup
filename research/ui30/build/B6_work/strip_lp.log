@@ -1,0 +1,125 @@
+fonts [true,true]
+
+1280x800 quiet: header 0 0 1280 77 strip 0 44 1280 76 card 18 85 1262 461 | Break of the first 45 minutes' range ok
+no warning  bought   ok  · 12 47.5 1268 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+no warning  bought2  ok  · 12 47.5 1268 73.5 · BOUGHT | 25500 PUT · Pullback after a strong Nifty move | 10:14:31 · tab sound off
+no warning  win      ok  · 12 47.5 1268 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound off
+no warning  loss     ok  · 12 47.5 1268 73.5 · SOLD −₹13,338 | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+no warning  unknown  ok  · 12 47.5 1268 73.5 · SOLD · RESULT UNAVAILABLE | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+no warning  premium  ok  · 12 47.5 1268 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333; it cost 133.1 here at 10:25 and the index has sat here since. +5.1 more than decay allows
+no warning  learn    ok  · 12 47.5 1268 73.5 · DAY LEARNED | 2026-12-24: champion next session Live account: Pullback, then Opening range, gates none, status COLLECTING | 15:50:00 · tab sound off
+warning0    -        ok 12 47.5 688.3 73.5 ·  · 
+warning0    bought   ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+warning0    bought2  ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · BOUGHT | 25500 PUT · Pullback after a strong Nifty move | 10:14:31 · tab sound off
+warning0    win      ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+warning0    loss     ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · SOLD −₹13,338 | 25500 PUT · Break of the first 45 minutes' range
+warning0    unknown  ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · SOLD · RESULT UNAVAILABLE | 25500 PUT
+warning0    premium  ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+warning0    learn    ok 12 47.5 688.3 73.5 · 696.3 47.5 1268 73.5 · DAY LEARNED
+warning1    -        ok 12 47.5 342.3 73.5 ·  · 
+warning1    bought   ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+warning1    bought2  ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · BOUGHT | 25500 PUT · Pullback after a strong Nifty move | 10:14:31 · tab sound off
+warning1    win      ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound off
+warning1    loss     ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · SOLD −₹13,338 | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+warning1    unknown  ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · SOLD · RESULT UNAVAILABLE | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+warning1    premium  ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+warning1    learn    ok 12 47.5 342.3 73.5 · 350.3 47.5 1268 73.5 · DAY LEARNED | 2026-12-24: champion next session Live account: Pullback, then Opening range, gates none, status COLLECTING
+
+1366x768 quiet: header 0 0 1366 77 strip 0 44 1366 76 card 18 85 1348 461 | Break of the first 45 minutes' range ok
+no warning  bought   ok  · 12 47.5 1354 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+no warning  bought2  ok  · 12 47.5 1354 73.5 · BOUGHT | 25500 PUT · Pullback after a strong Nifty move | 10:14:31 · tab sound off
+no warning  win      ok  · 12 47.5 1354 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound off
+no warning  loss     ok  · 12 47.5 1354 73.5 · SOLD −₹13,338 | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+no warning  unknown  ok  · 12 47.5 1354 73.5 · SOLD · RESULT UNAVAILABLE | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+no warning  premium  ok  · 12 47.5 1354 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333; it cost 133.1 here at 10:25 and the index has sat here since. +5.1 more than decay allows
+no warning  learn    ok  · 12 47.5 1354 73.5 · DAY LEARNED | 2026-12-24: champion next session Live account: Pullback, then Opening range, gates none, status COLLECTING | 15:50:00 · tab sound off
+warning0    -        ok 12 47.5 688.3 73.5 ·  · 
+warning0    bought   ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+warning0    bought2  ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · BOUGHT | 25500 PUT · Pullback after a strong Nifty move | 10:14:31 · tab sound off
+warning0    win      ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound off
+warning0    loss     ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · SOLD −₹13,338 | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+warning0    unknown  ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · SOLD · RESULT UNAVAILABLE | 25500 PUT · Break of the first 45 minutes' range
+warning0    premium  ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+warning0    learn    ok 12 47.5 688.3 73.5 · 696.3 47.5 1354 73.5 · DAY LEARNED
+warning1    -        ok 12 47.5 342.3 73.5 ·  · 
+warning1    bought   ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+warning1    bought2  ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · BOUGHT | 25500 PUT · Pullback after a strong Nifty move | 10:14:31 · tab sound off
+warning1    win      ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound off
+warning1    loss     ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · SOLD −₹13,338 | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+warning1    unknown  ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · SOLD · RESULT UNAVAILABLE | 25500 PUT · Break of the first 45 minutes' range | 10:41:09 · tab sound off
+warning1    premium  ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+warning1    learn    ok 12 47.5 342.3 73.5 · 350.3 47.5 1354 73.5 · DAY LEARNED | 2026-12-24: champion next session Live account: Pullback, then Opening range, gates none, status COLLECTING
+1280x800 battery  no warning  -        ok whole · 12 47.5 410 73.5 · 
+1280x800 battery  no warning  bought   ok whole · 12 47.5 410 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+1280x800 battery  no warning  win      ok whole · 12 47.5 410 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound of
+1280x800 battery  no warning  premium  ok whole · 12 47.5 410 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1280x800 battery  warning0    -        ok whole · 696.3 47.5 1094.3 73.5 · 
+1280x800 battery  warning0    bought   ok whole · 696.3 47.5 1094.3 73.5 · BOUGHT
+1280x800 battery  warning0    win      ok whole · 696.3 47.5 1094.3 73.5 · SOLD +₹1,13,338
+1280x800 battery  warning0    premium  ok WAITS · 0 0 0 0 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1280x800 battery  warning1    -        ok whole · 350.3 47.5 748.3 73.5 · 
+1280x800 battery  warning1    bought   ok whole · 350.3 47.5 748.3 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range
+1280x800 battery  warning1    win      ok whole · 350.3 47.5 748.3 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+1280x800 battery  warning1    premium  ok whole · 350.3 47.5 748.3 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1280x800 clock    no warning  -        ok whole · 12 47.5 532.5 73.5 · 
+1280x800 clock    no warning  bought   ok whole · 12 47.5 532.5 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+1280x800 clock    no warning  win      ok whole · 12 47.5 532.5 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound of
+1280x800 clock    no warning  premium  ok whole · 12 47.5 532.5 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1280x800 clock    warning0    -        ok whole · 696.3 47.5 1216.8 73.5 · 
+1280x800 clock    warning0    bought   ok short: "LAPTOP CLOCK IS SLOW." · 696.3 47.5 883.4 73.5 · BOUGHT | 25500 PUT
+1280x800 clock    warning0    win      ok short: "LAPTOP CLOCK IS SLOW." · 696.3 47.5 883.4 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1280x800 clock    warning0    premium  ok WAITS · 0 0 0 0 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1280x800 clock    warning1    -        ok whole · 350.3 47.5 870.8 73.5 · 
+1280x800 clock    warning1    bought   ok whole · 350.3 47.5 870.8 73.5 · BOUGHT | 25500 PUT
+1280x800 clock    warning1    win      ok whole · 350.3 47.5 870.8 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1280x800 clock    warning1    premium  ok short: "LAPTOP CLOCK IS SLOW." · 350.3 47.5 537.3 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1280x800 both     no warning  -        ok whole · 12 47.5 917.3 73.5 · 
+1280x800 both     no warning  bought   ok whole · 12 47.5 917.3 73.5 · BOUGHT | 25500 PUT
+1280x800 both     no warning  win      ok whole · 12 47.5 917.3 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1280x800 both     no warning  premium  ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 12 47.5 419.8 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1280x800 both     warning0    -        ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 696.3 47.5 1104.1 73.5 · 
+1280x800 both     warning0    bought   ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 696.3 47.5 1104.1 73.5 · BOUGHT
+1280x800 both     warning0    win      ok WAITS · 0 0 0 0 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+1280x800 both     warning0    premium  ok WAITS · 0 0 0 0 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1280x800 both     warning1    -        ok whole · 350.3 47.5 1255.6 73.5 · 
+1280x800 both     warning1    bought   ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 350.3 47.5 758 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range
+1280x800 both     warning1    win      ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 350.3 47.5 758 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+1280x800 both     warning1    premium  ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 350.3 47.5 758 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1366x768 battery  no warning  -        ok whole · 12 47.5 410 73.5 · 
+1366x768 battery  no warning  bought   ok whole · 12 47.5 410 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+1366x768 battery  no warning  win      ok whole · 12 47.5 410 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound of
+1366x768 battery  no warning  premium  ok whole · 12 47.5 410 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1366x768 battery  warning0    -        ok whole · 696.3 47.5 1094.3 73.5 · 
+1366x768 battery  warning0    bought   ok whole · 696.3 47.5 1094.3 73.5 · BOUGHT | 25500 PUT
+1366x768 battery  warning0    win      ok whole · 696.3 47.5 1094.3 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1366x768 battery  warning0    premium  ok short: "LAPTOP ON BATTERY · 43% left." · 696.3 47.5 930.2 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1366x768 battery  warning1    -        ok whole · 350.3 47.5 748.3 73.5 · 
+1366x768 battery  warning1    bought   ok whole · 350.3 47.5 748.3 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+1366x768 battery  warning1    win      ok whole · 350.3 47.5 748.3 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+1366x768 battery  warning1    premium  ok whole · 350.3 47.5 748.3 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1366x768 clock    no warning  -        ok whole · 12 47.5 532.5 73.5 · 
+1366x768 clock    no warning  bought   ok whole · 12 47.5 532.5 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+1366x768 clock    no warning  win      ok whole · 12 47.5 532.5 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move | 10:41:09 · tab sound of
+1366x768 clock    no warning  premium  ok whole · 12 47.5 532.5 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1366x768 clock    warning0    -        ok whole · 696.3 47.5 1216.8 73.5 · 
+1366x768 clock    warning0    bought   ok whole · 696.3 47.5 1216.8 73.5 · BOUGHT
+1366x768 clock    warning0    win      ok short: "LAPTOP CLOCK IS SLOW." · 696.3 47.5 883.4 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1366x768 clock    warning0    premium  ok short: "LAPTOP CLOCK IS SLOW." · 696.3 47.5 883.4 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1366x768 clock    warning1    -        ok whole · 350.3 47.5 870.8 73.5 · 
+1366x768 clock    warning1    bought   ok whole · 350.3 47.5 870.8 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range
+1366x768 clock    warning1    win      ok whole · 350.3 47.5 870.8 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+1366x768 clock    warning1    premium  ok whole · 350.3 47.5 870.8 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1366x768 both     no warning  -        ok whole · 12 47.5 917.3 73.5 · 
+1366x768 both     no warning  bought   ok whole · 12 47.5 917.3 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range
+1366x768 both     no warning  win      ok whole · 12 47.5 917.3 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1366x768 both     no warning  premium  ok whole · 12 47.5 917.3 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+1366x768 both     warning0    -        ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 696.3 47.5 1104.1 73.5 · 
+1366x768 both     warning0    bought   ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 696.3 47.5 1104.1 73.5 · BOUGHT | 25500 PUT
+1366x768 both     warning0    win      ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 696.3 47.5 1104.1 73.5 · SOLD +₹1,13,338 | 25500 PUT
+1366x768 both     warning0    premium  ok WAITS · 0 0 0 0 · PREMIUM GROWING, INDEX AT THE SAME LEVEL | 25350 CE costs 137.8 at index 25333
+1366x768 both     warning1    -        ok whole · 350.3 47.5 1255.6 73.5 · 
+1366x768 both     warning1    bought   ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 350.3 47.5 758 73.5 · BOUGHT | 25500 PUT · Break of the first 45 minutes' range | 10:14:31 · tab sound off
+1366x768 both     warning1    win      ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 350.3 47.5 758 73.5 · SOLD +₹1,13,338 | 25500 PUT · Pullback after a strong Nifty move
+1366x768 both     warning1    premium  ok short: "LAPTOP ON BATTERY · 100% left. LAPTOP CLOCK IS SLOW." · 350.3 47.5 758 73.5 · PREMIUM GROWING, INDEX AT THE SAME LEVEL
+
+FAILS 0 page errors 0 

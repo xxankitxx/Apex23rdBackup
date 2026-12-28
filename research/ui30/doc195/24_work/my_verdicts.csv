@@ -1,0 +1,34 @@
+﻿no,line,statement,verdict,proof
+1,5,"Five companion files are linked: trade review, day results, account rows, whole-quantity checkpoints, calculation notes",TRUE,All five lie in docs/ and open.
+2,9,Document 194 looked inside only eight trades; its wider counts came from saved end points,TRUE,"194 l.22: 4,804 looks inside eight trades; its older counts (l.137 to 242) use saved highs, lows and ends."
+5,9,"No replay, service, setting, deployment or order was involved",TRUE,"The calculations in 195N import nothing of the project; the trading files were last changed before the document was written, or in names only."
+43,19,No profitable replacement strategy is claimed,TRUE,"No rule, size or entry is proposed anywhere in the text."
+44,19,No historical orders were made again,TRUE,The code in 195N makes no order; it reads ledgers and prices.
+45,19,"All-in size, time rules, champion and shadow accounts are unchanged",TRUE,"paper.py 07:15, summit files 22 to 24 Dec, conductor.py and config.py 09:59 (names only, all orders the same in the parity test)."
+208,127,All-in size stays; no daily time wall and no stop after a win is proposed,TRUE,"Nothing in sections 3, 4 or 7 asks for another size, a time wall or a halt."
+254,155,The author did not flip the switch,TRUE,"It stands at false, insight-model.js line 11."
+405,262,Width: also a floor from comparable past moves,NOT SETTLED,"A proposal without a number. Nobody measured it; any new width changes the points of the score, and 11 advises against that."
+408,266,"The comparable floor needs contract, distance from the money, days left and time of day",NOT SETTLED,The same proposal: nothing was built or measured for it.
+462,321,Value of a price limit = chance of a fill x expected result given a fill + chance of no fill x what is left,TRUE,"Right as a definition. It cannot be filled in from saved data, and 193 (7,559 settings) found no waiting or limit rule that pays."
+463,325,"Buying at once, a resting bid and waiting for a return give different results",TRUE,"193: a 2 % lower order missed 5,888 winners to avoid 5,956 losers."
+464,325,"Count the queue ahead, missed runners and fills at the wrong time",NOT SETTLED,"Saved prices show the quantity at the best price, never our place in the queue."
+465,325,Work out the lots again for every price under the all-in rule,TRUE,Simple arithmetic of the all-in rule; 194 l.234 says the same. Nothing needs it while no lower price is offered.
+498,354,The book still decides the sale,TRUE,"188 l.13: the account buys and sells by its own rules, whatever the word says."
+519,363,Step 4: really new days,NOT SETTLED,All data end on 24 Dec. New days begin on 28 Dec and nothing counts them.
+531,365,Step 6: fit models offline only,TRUE,"Nothing is fitted for levels, on the page or in the engine."
+534,365,Step 6: this analysis claims no better results,TRUE,None is made.
+537,366,"Step 7: no change of orders, size, time rules, champion or shadows is authorised",TRUE,Kept so far: no merged patch changes a trade; every patch that would stands switched off.
+538,366,Step 7: no replay is needed to look at these findings,TRUE,None was run for these checks.
+546,370,No replays and no live start,TRUE,None was run for these checks.
+547,376,"195A: levels, names, source and commentary match for every raw close",TRUE,"51,122 rows, 46 dates, 334 marked as the account's; levels in 48,993, support in 48,826, resistance in 48,522."
+554,383,195N and 195O: calculations and file fingerprints,TRUE,"209 files of 1,220 MB: 204 have the same print; five were changed by the builders afterwards (commentary.py, session_evidence.cjs and three level and score files)."
+555,195N:3,The calculations only read saved data; no live system or strategy is imported,TRUE,"660 lines of code, only Python's own library and numpy."
+556,195N:3,"They authorise no replay, trade or change",TRUE,Kept.
+559,195N:8,Each calculation stands alone after the common head; its files are new ones only,TRUE,"Nine result files, each opened as a new file only; everything else is read."
+560,195N:8,A checker should use a separate scratch folder,TRUE,Kept: every agent has its own folder.
+561,195N:8,"Python 3.13, NumPy 2.4.3, one thread",TRUE,Python 3.13.0 and NumPy 2.4.3 are on this laptop.
+562,195N:9,195A has the break count; its first-break columns may be empty and are used nowhere,TRUE,"Empty in all 51,122 rows. The columns trigger_bid and trigger_ask are empty in all rows too, which it does not say."
+568,195N:11,195K leaves the forecast columns of its early rows empty on purpose,TRUE,"2,519 rows of 22 early dates empty, 2,494 rows of 18 December dates filled."
+575,195N:13,All results hold only for what was recorded; not seen is not proof of nothing,TRUE,"A fair warning: options are in the archive only because a book bought them (19), and what happens between two looks is not seen (10)."
+578,195N:14,"195G and 195L are paired in their order after a check of day, key and time",TRUE,The same order and the same money in 334 of 334 rows.
+586,195N:16,No live page or playback was used for this,NOT SETTLED,"Nothing speaks against it, nothing in the files can show it."

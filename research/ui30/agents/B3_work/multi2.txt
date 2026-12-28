@@ -1,0 +1,12 @@
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_pending.png
+#pos => "BUYING\n25450 PUT · signal at 10:00:01 for Break of the first 45 minutes' range\nwaiting for the next price"
+#phase => "BUYS UNTIL 14:45"
+#liveCard => "signal, not bought yet, Break of the first 45 minutes' range, 25450 PUT\n\nBreak of the first 45 minutes' range\n◔ SIGNAL, NOT BOUGHT YET\nLive\n25450 PUT\nexpires 29 Dec\nBuys until 14:45\nTOTAL SCORE\n▲ FOR –\n−\n▼ AGAINST –\n=\n–\nWAITING\n−100\n0\n+100\nTHE OTHER SIDE\n25400 CALL\n▼ −47\nSTAY AWAY\nSIGNALS NOT TAKEN TODAY\n\nNone\n\nTODAY AFTER CHARGES\n+₹20,810\n1 won · 0 lost\nNo money in this yet\n\nPULLBACK\nstill collecting enough Nifty prices to start.\n\nOPENING RANGE\nstarts at 10:00, when the high and low of the first 45 minutes are known.\n\nNot proven · buys nothing"
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_gap20.png
+#stale => "FEED STALE — waiting for market data"
+#pbtag => "PRICE OLD · LAST AT 10:14:17"
+eval 1
+picture D:\ApexOptions\research\ui30\agents\B3_work\m_full_orb.png
+#pos .pb-rail => "NOT IN PAGE"

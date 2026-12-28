@@ -1,0 +1,12 @@
+contracts the engine followed on 24 December: 84
+09:15 to 09:30, the range forming: micro-seconds a price, shipped 100.69, corrected with the watching 38.19 (4500 prices) | a step of 84 contracts: 8.46 -> 3.21 ms
+10:00 to 11:00: micro-seconds a price, shipped 153.65, corrected with the watching 46.01 (18000 prices) | a step of 84 contracts: 12.91 -> 3.86 ms
+same fields after 10:00: True
+view (each order and each photograph waits for it): shipped 182.3, corrected 177.1 micro-seconds
+rows (nothing calls it yet): 583.3 micro-seconds; example {"p": 91.3, "names": ["swing high"], "was": "resistance", "now": "resistance", "made": 1798091401, "known": 1798091580}
+state of 85 contracts for the warm file: 6.25 ms, 77 KB, once in 30 s
+writing 1 record(s) in one step, clock today: one by one 4.49 ms (1 in 20 over 8.50), together 5.18 ms
+writing 2 record(s) in one step, clock today: one by one 10.18 ms (1 in 20 over 13.43), together 4.48 ms
+writing 10 record(s) in one step, clock today: one by one 52.32 ms (1 in 20 over 62.81), together 5.18 ms
+writing 51 record(s) in one step, clock today: one by one 302.51 ms (1 in 20 over 342.32), together 5.72 ms
+real	1m31.325s
