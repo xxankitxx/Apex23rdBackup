@@ -682,18 +682,25 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
             pass
         print(f"stopped. Paper books: {os.path.join(data_dir, 'paper')}", flush=True)
         if mode == "live":
-            ended = config.now_ist()
-            if (ended.date() > opening.date() or (ended.hour, ended.minute) >= config.MARKET_CLOSE):
-                # the session that just closed: the launch date, or the stop date when left running overnight
-                session = ended.date() if (ended.hour, ended.minute) >= config.MARKET_CLOSE else opening.date()
-                if config.is_trading_day(session):
-                    scorecard_after_close(data_dir, day=session.isoformat())
+            session, write = None, True
+            try:                                # nothing here may change how a session ends
+                ended, close = config.now_ist(), getattr(config, "MARKET_CLOSE", (15, 45))
+                after = (ended.hour, ended.minute) >= close
+                if ended.date() > opening.date() or after:
+                    # the session that just closed: the launch date, or the stop date when left running overnight
+                    session = ended.date() if after else opening.date()
+                    if not config.is_trading_day(session):
+                        print("Not a trading day. No scorecard written.", flush=True)
+                        write = False
                 else:
-                    print("Not a trading day. No scorecard written.", flush=True)
-            else:
-                print("Session stopped before the close. Scorecard so far written; the Progress review "
-                      "runs after 15:45.", flush=True)
-                scorecard_after_close(data_dir)
+                    print("Session stopped before the close. Scorecard so far written; the Progress review "
+                          "runs after 15:45.", flush=True)
+            except Exception as exc:
+                print(f"  [WARN] Could not tell which session closed ({type(exc).__name__}: {exc}). "
+                      "Writing the plain scorecard.", flush=True)
+                session, write = None, True
+            if write:
+                scorecard_after_close(data_dir, day=session.isoformat() if session else None)
 
 
 def scorecard_after_close(data_dir, run=None, day=None):

@@ -35,7 +35,7 @@ LEDGER = [
 
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
     dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
-         idea="Buys booked well above the last traded price (two on 28 Dec cost Rs 5,356)",
+         idea="Buys booked well above the last traded price (two such buys on 28 Dec)",
          measure="First record quote age and ask size at every buy. Then a paper account that waits up to 10 s "
                  "for an ask within 1 % of the last trade; judged on net after charges and runners kept."),
     dict(id="W-giveback", day="2026-12-28", who="Gemini", status="waiting", leak="giveback_rs",
