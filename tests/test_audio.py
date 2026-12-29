@@ -6,7 +6,7 @@ from apex import audio
 
 def test_four_cues_only_trade_events():
     assert set(audio.CUES) == {"entry", "win", "loss", "learn", "premium",      # no "armed", no spike, no commentary
-                               "entry_ce", "entry_pe", "stoploss"}              # 29 Dec: the entry cue by side, the stop-loss line
+                               "entry_ce", "entry_pe", "stoploss", "trailwin"}  # 29 Dec: entry by side, stop-loss line, trailing profit
 
 
 def test_cues_are_loud_short_and_click_free():
@@ -271,8 +271,11 @@ def test_the_accounts_real_exit_line_carries_the_reason_the_page_reads():
     import glob, json, os, re
     from apex.engine_main import conductor_exit_text
     page = re.compile(r"· (?:STOP|COUNCIL SL)(?![A-Za-z_])")                    # the same pattern as app.js stopLossExit
+    trail = re.compile(r"· (?:COUNCIL )?(?:[A-Z]+_)*(?:TRAIL|LOCK)(?![A-Za-z_])")          # the same pattern as app.js trailingExit
+    trails = {True: 0, False: 0}
     js = open(os.path.join(os.path.dirname(audio.__file__), "static", "app.js"), encoding="utf-8").read()
     assert "/· (?:STOP|COUNCIL SL)(?![A-Za-z_])/" in js
+    assert "/· (?:COUNCIL )?(?:[A-Z]+_)*(?:TRAIL|LOCK)(?![A-Za-z_])/" in js
     seen = {True: 0, False: 0}
     for f in sorted(glob.glob(os.path.join(os.path.dirname(audio.__file__), "..", "data", "paper", "2026-12-*.json")))[-12:]:
         for t in (json.load(open(f, encoding="utf-8")).get("conductor") or {}).get("trades", []):
@@ -281,4 +284,58 @@ def test_the_accounts_real_exit_line_carries_the_reason_the_page_reads():
             text = conductor_exit_text(t, 100000.0)
             assert bool(page.search(text)) == audio.is_stop_loss(t["reason"]), text
             seen[audio.is_stop_loss(t["reason"])] += 1
+            assert bool(trail.search(text)) == audio.is_trailing_exit(t["reason"]), text
+            trails[audio.is_trailing_exit(t["reason"])] += 1
     assert seen[True] >= 5 and seen[False] >= 5                                # both kinds were really checked
+    assert trails[True] >= 5 and trails[False] >= 5
+
+
+# ---- 29 Dec, owner: a chosen clip "for when the trade comes out with a profit while trailing" ----
+
+def test_trailing_exit_reasons():
+    for r in ("TRAIL", "TRAIL (locked 4 % at 10:02:03)", "TRAIL (kept 60 % of a 12 % peak gain, 30s average)",
+              "LOCK (60.00 fell 11.8 % from best 68.00; armed 18 % at 11:21:07)", "STALL_LOCK (kept 50 % of a 9 % peak gain)",
+              "COUNCIL FWD_TRAIL", "COUNCIL RENT_TRAIL", "COUNCIL PREM_TRAIL", "COUNCIL EXP_TRAIL", "COUNCIL BE_LOCK",
+              "COUNCIL STALL_LOCK", "COUNCIL RAMP_LOCK", "COUNCIL HALF_LOCK"):
+        assert audio.is_trailing_exit(r) and not audio.is_stop_loss(r), r
+    for r in ("STOP (premium -10.3 %)", "COUNCIL SL", "TARGET (premium +20.2 %)", "COUNCIL TP", "TIME (max hold 30 min)",
+              "COUNCIL TIME", "COUNCIL STALL", "COUNCIL BE", "COUNCIL GIVEBACK", "BOOK at 25800 25800.0", "EARLY_CUSHION",
+              "TRAILER", "LOCKED", "COUNCIL TRAILING", "", None):
+        assert not audio.is_trailing_exit(r), r
+
+
+def test_trailing_profit_file_is_loud_clear_and_distinct():
+    import numpy as np
+    a = _wav("trail_win.wav")
+    assert 5.5 < len(a) / audio.SR < 8.0 and 0.9 < np.max(np.abs(a)) <= 1.0
+    assert float(np.sqrt((a ** 2).mean())) > 0.3                                # about -8 dB mean
+    assert (np.abs(a) > 0.969).mean() < 0.01                                   # limited gently, not flattened: "not garbled"
+    assert audio.recorded("trailwin") and audio.recorded("trailwin") != audio.recorded("stoploss")
+
+
+def test_win_becomes_the_trailing_clip_only_for_a_profit_by_a_trail_or_lock(monkeypatch):
+    got = _queued(monkeypatch)
+    audio.play("win", reason="LOCK (60 fell 11 % from best 68)"); audio.play("win", reason="TARGET (premium +20.2 %)"); audio.play("win")
+    assert got == ["trailwin", "win", "win"]
+
+    def old_paths(reason, cue):
+        t = {"reason": reason, "pnl_pts": 4.0}
+        audio.play(cue)
+        return t
+
+    def the_account(reason, cue):
+        x = {"reason": reason, "net_rs": 900.0}
+        audio.play(cue)
+        return x
+
+    del got[:]
+    the_account("LOCK (167.60 fell 10.1 % from best 186.40; armed 18 %)", "win"); old_paths("TRAIL (locked 4 % at 10:02:03)", "win")
+    the_account("COUNCIL FWD_TRAIL", "win"); the_account("TARGET (premium +21.0 %)", "win"); old_paths("TIME (max hold 30 min)", "win")
+    the_account("COUNCIL FWD_TRAIL", "loss"); old_paths("TRAIL", "loss")                  # a trail that lost: the plain loss cue
+    the_account("STOP (premium -10.2 %)", "loss")
+    assert got == ["trailwin", "trailwin", "trailwin", "win", "win", "loss", "loss", "stoploss"]
+
+
+def test_missing_trailing_file_falls_back_to_the_fanfare(monkeypatch):
+    monkeypatch.setitem(audio.FILES, "trailwin", "no_such_file.wav")
+    assert audio.recorded("trailwin") is None and audio.sound_bytes("trailwin") == audio.cue_win()

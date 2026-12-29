@@ -43,6 +43,12 @@ driven to full scale. (The first choice, "Arre maalik woh thoda sa galti ho gayi
 research/sound29dec.) play("loss") becomes this cue
 when the trade just closed was sold by its stop-loss: its reason begins "STOP" or "COUNCIL SL" (is_stop_loss). Trail,
 lock, stall and time exits that lose keep the synthesised loss cue, which is also the fallback if the file is missing.
+29 Dec 2026, later still (owner: a clip "very loud but very clear and not garbled ... for when the trade comes out with
+a profit while trailing"): trail_win (.wav and .mp3), 6.7 s, 50.0 to 56.7 s of the YouTube video the owner named (the
+phrase three times, without the line before and after it), raised with a gentle compressor and limiter instead of the
+hard drive used on the voice lines, so it stays clear (about -8 dB mean). play("win") becomes this cue when the trade
+just closed was sold by a trailing stop or a lock (is_trailing_exit: "TRAIL ...", "LOCK ...", "COUNCIL FWD_TRAIL",
+"COUNCIL BE_LOCK", "STALL_LOCK ..."). Targets, time exits and booked levels keep the fanfare, also the fallback.
 Most of their energy sits between 1 and 5 kHz, where small speakers and the ear are strongest. If a file is missing
 the synthesised cue plays instead.
 
@@ -175,9 +181,11 @@ def cue_premium():
 
 CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn, "premium": cue_premium,
         "entry_ce": cue_entry, "entry_pe": cue_entry,                            # 29 Dec: a call bought, a put bought
-        "stoploss": cue_loss}                                                    # 29 Dec: sold by the stop-loss at a loss
+        "stoploss": cue_loss,                                                    # 29 Dec: sold by the stop-loss at a loss
+        "trailwin": cue_win}                                                     # 29 Dec: sold in profit by a trail or a lock
 FILES = {"entry": "trade_bell_voice.wav", "premium": "premium_chime.wav",        # recorded alarms, louder than any synth cue
-         "entry_ce": "call_utha.wav", "entry_pe": "put_utha.wav", "stoploss": "stoploss_line.wav"}
+         "entry_ce": "call_utha.wav", "entry_pe": "put_utha.wav", "stoploss": "stoploss_line.wav",
+         "trailwin": "trail_win.wav"}
 SIDE_CUE = {"CE": "entry_ce", "PE": "entry_pe"}
 
 
@@ -218,6 +226,14 @@ def is_stop_loss(reason):
     a lock, a stall or a time exit ("TRAIL ...", "LOCK ...", "COUNCIL FWD_TRAIL", "COUNCIL STALL", "TIME ...")."""
     import re
     return bool(re.match(r"\s*(?:STOP|COUNCIL SL)\b", str(reason or "")))
+
+
+def is_trailing_exit(reason):
+    """True when an exit reason is a trailing stop or a profit lock: "TRAIL", "TRAIL (locked 4 % ...)", "LOCK (60 fell
+    11 % from best 68 ...)", "STALL_LOCK (...)", "COUNCIL FWD_TRAIL", "COUNCIL BE_LOCK". Not a stop-loss, a target, a
+    time exit, a stall or a booked level."""
+    import re
+    return bool(re.match(r"\s*(?:COUNCIL\s+)?(?:[A-Z]+_)*(?:TRAIL|LOCK)(?![A-Za-z_])", str(reason or "")))
 
 
 def _caller_side(depth=2):
@@ -419,11 +435,14 @@ def _start_worker():
 def play(kind, side=None, reason=None):
     """Non-blocking (the cue is queued for the audio thread); unknown kinds, and anything before init(), are silent.
     29 Dec: an "entry" becomes the call line or the put line by SIDE ("CE"/"PE"), or by the caller's own trade;
-    a "loss" becomes the stop-loss line when REASON, or the caller's own closed trade, says the stop-loss sold it."""
+    a "loss" becomes the stop-loss line when REASON, or the caller's own closed trade, says the stop-loss sold it;
+    a "win" becomes the trailing-profit clip when that reason is a trailing stop or a lock."""
     if kind == "entry":
         kind = entry_kind(side or _caller_side())
     elif kind == "loss" and is_stop_loss(reason or _caller_reason()):
         kind = "stoploss"
+    elif kind == "win" and is_trailing_exit(reason or _caller_reason()):
+        kind = "trailwin"
     if not _ready or kind not in _sounds:
         return
     try:

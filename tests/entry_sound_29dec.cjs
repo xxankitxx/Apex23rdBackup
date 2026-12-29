@@ -30,7 +30,7 @@ ok("the two files are listed and exist, with their engine copies", () => {
 });
 ok("loadAlarms asks for all four files once", () => {
   const { alarmBuf, loadAlarms } = mk(); loadAlarms(); loadAlarms();
-  assert.deepStrictEqual(Object.keys(alarmBuf).sort(), ["entry", "entryCE", "entryPE", "premium", "stoploss"]);
+  assert.deepStrictEqual(Object.keys(alarmBuf).sort(), ["entry", "entryCE", "entryPE", "premium", "stoploss", "trailwin"]);
 });
 ok("a loaded side file plays, at the delay asked", () => {
   const m = mk(); m.alarmBuf.entryCE = { duration: 4.9, id: "ce" }; m.alarmBuf.entryPE = { duration: 4.7, id: "pe" }; m.alarmBuf.entry = { duration: 3.9, id: "plain" };
@@ -48,7 +48,7 @@ ok("nothing loaded: returns false so the synth cue plays; premium never borrows 
   m.alarmBuf.entry = { duration: 3.9 }; assert.strictEqual(m.playAlarm("premium"), false); assert.strictEqual(m.played.length, 0);
 });
 ok("the tape hands the side cue to the sound and keeps 'entry' for the banner; synth fallbacks exist", () => {
-  assert(src.includes('const cue = kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind === "loss" && stopLossExit(e.x) ? "stoploss" : kind;'));
+  assert(src.includes('const cue = kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind === "loss" && stopLossExit(e.x) ? "stoploss" : kind === "win" && trailingExit(e.x) ? "trailwin" : kind;'));
   assert(src.includes("sfx(cue, at);"));
   assert(src.includes("tradeFlash(e, kind)")); assert(src.includes("SFX.entryCE = SFX.entryPE = () => SFX.entry();"));
   assert(/kind === "entry" \? 5100/.test(src));
@@ -80,6 +80,33 @@ ok("the stop-loss file is listed, exists, plays when loaded and never borrows an
   m.alarmBuf.stoploss = { duration: 5.5, id: "line" }; assert.strictEqual(m.playAlarm("stoploss", 0), true);
   assert.deepStrictEqual(m.played.map(p => p.buf.id), ["line"]);
   assert(src.includes("SFX.stoploss = () => SFX.loss();")); assert(/cue === "stoploss" \? 5700/.test(src));
+});
+// ---- the trailing-profit clip: a win taken by a trailing stop or a lock ----
+const trailingExit = new Function(cut("function trailingExit(text) {", "function tapeSound(s) {") + "; return trailingExit;")();
+ok("trailing stops and locks are recognised; stops, targets, time exits and booked levels are not", () => {
+  for (const r of ["TRAIL", "TRAIL (locked 4 % at 10:02:03)", "LOCK (60.00 fell 11.8 % from best 68.00; armed 18 % at 11:21:07)", "STALL_LOCK (kept 50 % of a 9 % peak gain)", "COUNCIL FWD_TRAIL", "COUNCIL PREM_TRAIL", "COUNCIL BE_LOCK", "COUNCIL STALL_LOCK", "COUNCIL RAMP_LOCK"])
+    assert.strictEqual(trailingExit(line(r, "₹+2,010.50")), true, r);
+  for (const r of ["STOP (premium -10.3 %)", "COUNCIL SL", "TARGET (premium +20.2 %)", "COUNCIL TP", "TIME (max hold 30 min)", "COUNCIL STALL", "COUNCIL BE", "BOOK at 25800 25800.0", "TRAILER", "LOCKED"])
+    assert.strictEqual(trailingExit(line(r, "₹+2,010.50")), false, r);
+  assert.strictEqual(trailingExit(null), false);
+});
+ok("only a PROFIT by a trail or lock gets the clip; a trail that loses keeps the plain loss cue", () => {
+  const cue = x => { const kind = exitCue(x); return kind === "loss" && stopLossExit(x) ? "stoploss" : kind === "win" && trailingExit(x) ? "trailwin" : kind; };
+  assert.strictEqual(cue(line("LOCK (167.60 fell 10.1 % from best 186.40)", "₹+14,912.00")), "trailwin");
+  assert.strictEqual(cue(line("COUNCIL FWD_TRAIL", "₹+640.00")), "trailwin");
+  assert.strictEqual(cue(line("COUNCIL FWD_TRAIL", "₹-640.00")), "loss");
+  assert.strictEqual(cue(line("TARGET (premium +20.2 %)", "₹+21,047.00")), "win");
+  assert.strictEqual(cue(line("TIME (max hold 30 min)", "₹+300.00")), "win");
+  assert.strictEqual(cue(line("STOP (premium -10.3 %)", "₹-2,010.50")), "stoploss");
+  assert.strictEqual(cue(line("LOCK (60 fell 11 % from best 68)", "₹+0.00")), "flat");
+});
+ok("the trailing clip is listed, exists, plays when loaded, and has its own spacing and fallback", () => {
+  const m = mk(); assert.strictEqual(m.ALARM.trailwin, "/static/sounds/trail_win.mp3");
+  for (const f of ["trail_win.mp3", "trail_win.wav"]) assert(fs.statSync(path.join(__dirname, "..", "apex", "static", "sounds", f)).size > 50000, f);
+  assert.strictEqual(m.playAlarm("trailwin"), false);
+  m.alarmBuf.trailwin = { duration: 6.7, id: "trail" }; assert.strictEqual(m.playAlarm("trailwin", 0), true);
+  assert.deepStrictEqual(m.played.map(p => p.buf.id), ["trail"]);
+  assert(src.includes("SFX.trailwin = () => SFX.win();")); assert(/cue === "trailwin" \? 6900/.test(src));
 });
 ok("app.js keeps CRLF line endings", () => assert(!/[^\r]\n/.test(src)));
 console.log(n + " checks passed");

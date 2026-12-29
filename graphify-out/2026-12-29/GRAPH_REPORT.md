@@ -1,7 +1,7 @@
 # Graph Report - ApexOptions  (2026-12-29)
 
 ## Corpus Check
-- 9040 files · ~21,794,957 words
+- 9040 files · ~21,794,980 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3724 file(s) not represented in the graph (top: (none) 2233, .out 444, .gz 293)
 - WARNING: 3724 of 13658 files seen (27%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -4498,8 +4498,8 @@
   docs/163_INDEPENDENT_AUDIT_OF_DOC162_22DEC.md → apex/engine/summit_entry.py
 - `5.1 The exact formula` --references--> `legCost()`  [INFERRED]
   docs/163_INDEPENDENT_AUDIT_OF_DOC162_22DEC.md → apex/static/insight-flows.js
-- `Medium` --references--> `_daily()`  [INFERRED]
-  docs/225_INDEPENDENT_AUDIT_OF_DOC223_28DEC.md → apex/conductor/evolution.py
+- `MEDIUM 7. `nifty_breadth.json` is a fresh file with nothing in it` --references--> `listen()`  [INFERRED]
+  docs/167_LIVE_SESSION_TEARDOWN_22DEC.md → apex/breadth_live.py
 
 ## Import Cycles
 - 2-file cycle: `apex/config.py -> apex/engine/conductor.py -> apex/config.py`
@@ -20251,7 +20251,7 @@ Nodes (3): 26. Final verdict, Closing, The thirty questions
   docs/28_APEX_CONDUCTOR_PLAN.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **420 isolated node(s):** `K3OUT`, `K3OUT`, `APEX_PORT`, `MKL_NUM_THREADS`, `OMP_NUM_THREADS` (+415 more)
+- **420 isolated node(s):** `K2STATIC`, `K2STATIC`, `K3OUT`, `K3OUT`, `APEX_PORT` (+415 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 49662 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1008 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -20259,13 +20259,13 @@ Nodes (3): 26. Final verdict, Closing, The thirty questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `panel()` connect `panel` to `copy9/static/insights.js`, `copy9fix/static/insights.js`, `rest`, `K5/copy3/static/insights.js`, `rest`, `rest`, `rest`, `rest`, `rest`, `rest`, `before/dashboard_169.cjs`, `copy2/static/insights.js`, `K3/snap/static/insights.js`, `rest`, `rest`, `rest`, `rest`, `rest`, `rest`, `rest`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
-- **What connects `K3OUT`, `K3OUT`, `APEX_PORT` to the rest of the system?**
+  _High betweenness centrality (0.129) - this node is a cross-community bridge._
+- **What connects `K2STATIC`, `K2STATIC`, `K3OUT` to the rest of the system?**
   _420 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `validate` be split into smaller, more focused modules?**
   _Cohesion score 0.02169811320754717 - nodes in this community are weakly interconnected._
 - **Why does `ok()` connect `copy_fix/static/insight-research.js` to `copy_fix4/static/insight-research.js`, `copy_fix5/static/insight-research.js`, `copy_fix7/static/insight-research.js`, `copy_live/static/insight-research.js`, `copy/static/insight-research.js`, `K2/root/apex/static/insight-research.js`, `fix2/static/insight-research.js`, `8863/apex/static/insight-research.js`, `K3/snap2/static/insight-research.js`, `8874/apex/static/insight-research.js`, `K5/copy3/static/insight-research.js`, `copy2/apex/static/insight-research.js`, `mend_card2/copy/apex/static/insight-research.js`, `ref_node_path`, `mend_card/copy/apex/static/insight-research.js`, `root0/apex/static/insight-research.js`, `mend_page/root/apex/static/insight-research.js`, `run/8873/apex/static/insight-research.js`, `pre4/apex/static/insight-research.js`, `prev/apex/static/insight-research.js`, `srv/8873/apex/static/insight-research.js`, `before/insight-research.js`, `sceptic_lists/snap2/static/insight-research.js`, `patched04/apex/static/insight-research.js`, `05_work/patched/apex/static/insight-research.js`, `apex/static/insight-research.js`, `21_work/mirror/apex/static/insight-research.js`, `22_work/static/insight-research.js`, `8843/apex/static/insight-research.js`, `fix/static/insight-research.js`, `K3/snap/static/insight-research.js`, `sceptic_lists/snap/static/insight-research.js`, `04_work/copy/apex/static/insight-research.js`, `06_work/fix/apex/static/insight-research.js`, `08_work/fix/apex/static/insight-research.js`, `new/apex/static/insight-research.js`, `04_work/patched/apex/static/insight-research.js`, `orig04/apex/static/insight-research.js`, `orig/apex/static/insight-research.js`, `page_now/insight-research.js`, `after/apex/static/insight-research.js`, `static/level-scene.js`, `before/apex/static/insight-research.js`, `18_work/mirror/apex/static/insight-research.js`, `now/apex/static/insight-research.js`, `8801/apex/static/insight-research.js`, `8885/apex/static/insight-research.js`, `score/base/insight-research.js`, `score/tree/apex/static/insight-research.js`, `score_v/base/insight-research.js`, `tree1/apex/static/insight-research.js`, `tree2/apex/static/insight-research.js`, `score_v/tree/apex/static/insight-research.js`, `07_work/copy/apex/static/insight-research.js`, `22_work/level-scene.js`, `ok`, `8847/apex/static/insight-research.js`, `copy10/static/insight-research.js`, `copy11/static/insight-research.js`, `copy11fix/static/insight-research.js`, `copy12/static/insight-research.js`, `copy12fix/static/insight-research.js`, `copy13/static/insight-research.js`, `copy13fix/static/insight-research.js`, `copy14/static/insight-research.js`, `copy14fix/static/insight-research.js`, `copy15fix/static/insight-research.js`, `copy16/static/insight-research.js`, `copy16fix/static/insight-research.js`, `copy17/static/insight-research.js`, `copy18fix/static/insight-research.js`, `copy19/static/insight-research.js`, `copy19fix/static/insight-research.js`, `copy20/static/insight-research.js`, `copy20fix/static/insight-research.js`, `copy21/static/insight-research.js`, `copy21fix/static/insight-research.js`, `copy22/static/insight-research.js`, `copy2/static/insight-research.js`, `K2/copy3/static/insight-research.js`, `copy4/static/insight-research.js`, `copy7/static/insight-research.js`, `copy8/static/insight-research.js`, `copy9/static/insight-research.js`, `copy9fix/static/insight-research.js`, `copy_fix3/static/insight-research.js`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `mins` be split into smaller, more focused modules?**
   _Cohesion score 0.023125261834939254 - nodes in this community are weakly interconnected._
 
