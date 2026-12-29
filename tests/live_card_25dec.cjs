@@ -95,11 +95,13 @@ test('a reload with a receipt still shows the current candidate. Closing time re
   A.equal(ctl(c.store).step(...STATES.closed,3).m.total,'+41');
 });
 test('observed option high and low appear on the live trade only',()=>{
-  const m=ctl().step(STATES.for[0],{...STATES.for[1],premiumHigh:147.25,premiumLow:121.1},1).m;
-  A.match(m.foot,/High 147\.25.*Low 121\.10/);A.doesNotMatch(once('flat').foot,/Premium since buy/);
+  const m=ctl().step(STATES.for[0],{...STATES.for[1],best:147.25,premiumHigh:147.25,premiumLow:121.1},1).m;
+  // 29 Dec: they stand on the price board as their own tiles, with the floor and the lock on the STOP tile; the line under the card is empty while held
+  const tile=(q,k)=>q.board.find(x=>x.k===k);
+  A.deepEqual([tile(m,'best').text,tile(m,'low').text,m.foot],['₹147.25','₹121.10','']);A.equal(once('flat').board,null);A.equal(once('flat').hit,null);
   const hold={...STATES.for[1],entry:136.65,premiumHigh:161.10,floor:null,floorArms:136.65*1.18};
-  A.match(ctl().step(STATES.for[0],hold,1).m.foot,/Lock not armed · needs 161\.25/);
-  A.match(ctl().step(STATES.for[0],{...hold,floor:149.05},1).m.foot,/Floor 149\.05/);
+  A.match(tile(ctl().step(STATES.for[0],hold,1).m,'stop').sub,/lock arms at ₹161\.25/);
+  A.match(tile(ctl().step(STATES.for[0],{...hold,floor:149.05},1).m,'stop').sub,/floor ₹149\.05 armed/);
 });
 test('a trade with an unknown age does not look fresh',()=>{const m=ctl().step(STATES.for[0],RIG.trade({ageMs:null})).m;A.deepEqual([m.fresh,m.money.tag],['AGE UNKNOWN','age unknown']);});
 test('flat: not bought, how near the two books are, what was skipped and why, until when it buys',()=>{const m=once('flat');A.equal(m.own,'○ NOT BOUGHT');A.deepEqual(m.waits.map(x=>x.name+' · '+x.side+' · '+x.text),['Pullback after a strong Nifty move · PUT · 25 points away',"Break of the first 45 minutes' range · CALL · 165 points away · PUT side done"]);A.equal(m.time,'Buys until 14:45');A.equal(m.skips.count,2);A.equal(m.skips.rows[0].why,'Price moved before the order');A.equal(m.skips.rows[0].head,'11:01 Opening range 25450 CALL');for(const i of [2,4,7])A.equal(m.tiles[i].sub,'after the buy');});
@@ -136,7 +138,7 @@ const pair=(s,x={})=>({p:62.5,p_show:62.5,age:1,source:'held estimate',method:'s
 const read=(s,changes={},view={})=>ctl().step({...RIG.view(RIG.FOR,{at:T+s}),...view},heldAt(s,changes),s).m;
 test('first-minute book reference is historical, with no silent substitution of an entry race',()=>{
  const t=read(59,{chance:pair(59,{source:'entry reference',book_n:80,book_won:50,band:null}),entryRace:{target:28,stop:36}});
- A.match(t.odds.label,/book wins/); A.match(t.odds.why,/50 of 80/); A.match(t.race,/20% first 28%/);
+ A.match(t.odds.label,/book wins/); A.match(t.odds.why,/50 of 80/); A.match(t.hit.entry,/28 in 100 reach target, 36 stopped first/);
  A.equal(read(60,{entryRace:{target:25,stop:55}}).odds.value,'–');
 });
 test('observed win rates and uncertainty are independent from the total, including a genuine zero',()=>{

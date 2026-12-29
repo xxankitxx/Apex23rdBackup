@@ -4,7 +4,11 @@
   'use strict';
   const finite = Number.isFinite, positive = n => finite(n) && n > 0;
   const price = new Intl.NumberFormat('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  const labels = ['S/R score', 'Time · IST', 'Nifty spot', 'Futures', 'Fut. level', 'Strength'];
+  const labels = ['S/R score', 'Time · IST', 'Nifty spot', 'Futures', 'Futures level', 'Level strength'];
+  // 29 Dec: the table shows the measured S/R score (−100 to +100). The weighted points (15 × score × coverage ÷ 100) are a second
+  // list behind the button, never the default: the owner read them as the score. Coverage stands under each score as its own figure.
+  const names = {false:'S/R score', true:'Weighted points /15'};
+  const share = q => finite(q) && q > 0 && q <= 1 ? Math.round(100*q)+'% covered' : '';
   const states = {live:'Live', paused:'Paused', old:'Stale', waiting:'Waiting', closed:'Closed'};
   const px = n => positive(n) ? price.format(n) : '—';
   const clock = t => new Date(Math.floor(t * 1000) + 19800000).toISOString().slice(11,23);
@@ -33,22 +37,25 @@
       const slots=Array.from({length:5},(_,rank)=>{
         const tr=child(body,'tr','sr-row');
         tr.hidden=true;
+        let cover;
         const [value,time,spot,fut,level,strength]=labels.map((label,i)=>{
           const td=child(tr,'td','sr-col-'+i);
           if(!i) child(td,'span','sr-rank').textContent=String(rank+1);
           const name=child(td,'span','sr-label');
           name.textContent=label;
           name.setAttribute('aria-hidden','true');
-          return child(td,'span',i===5?'sr-weight':'sr-val');
+          const figure=child(td,'span',i===5?'sr-weight':'sr-val');
+          if(!i) cover=child(td,'span','sr-cover');
+          return figure;
         });
-        return {tr,time,level,strength,value,spot,fut};
+        return {tr,time,level,strength,value,cover,spot,fut};
       });
       return {count,wait,slots};
     });
     const mode=el('srRankMode');
     if(mode) mode.onclick=()=>{ui.byPoints=!ui.byPoints;render(ui.last);};
     const heads=['srSupports','srResistances'].map(id=>el(id)?.querySelector?.('th'));
-    return {jump,score,info,panel,status,empty,coverage,rankClock,tracks,mode,heads,byPoints:true};
+    return {jump,score,info,panel,status,empty,coverage,rankClock,tracks,mode,heads,byPoints:false};
   }
   function fill(slot,p,zone,weighted) {
     if (slot.last===p && slot.weighted===weighted) return;
@@ -60,9 +67,11 @@
     put(slot.strength,zone?String(zone.strength)+'/100':'—');
     const rank=weighted?p.points:p.value;
     put(slot.value,signed(rank));
-    if(slot.value.previousElementSibling)put(slot.value.previousElementSibling,weighted?'Points /15':'S/R score');
+    if(slot.value.previousElementSibling)put(slot.value.previousElementSibling,names[weighted]);
+    put(slot.cover,share(p.quality));
+    tag(slot.cover,'depth',!share(p.quality)?'none':p.quality<.2?'thin':p.quality<.5?'partial':'broad');
     tag(slot.value,'tone',tone(rank));
-    slot.value.title='Raw '+signed(p.value)+' · '+(100*p.quality).toFixed(1)+'% covered · '+signed(p.points)+' of 15 points';
+    slot.value.title='S/R score '+signed(p.value)+(finite(p.quality)?' · '+(100*p.quality).toFixed(1)+'% covered':'')+(finite(p.points)?' · weighted '+signed(p.points)+' of 15 points':'');
     put(slot.spot,px(p.spot));
     put(slot.fut,px(p.fut));
     hide(slot.tr,false);
@@ -78,8 +87,8 @@
       hide(ui.mode,!available);
       const state=String(weighted);
       if(ui.mode.getAttribute('aria-pressed')!==state)ui.mode.setAttribute('aria-pressed',state);
-      put(ui.mode,weighted?'Points /15 · Show raw':'Raw /100 · Show points');
-      for(const head of ui.heads)if(head)put(head,weighted?'Points /15':'S/R score');
+      put(ui.mode,weighted?'Show S/R score':'Show weighted points');
+      for(const head of ui.heads)if(head)put(head,names[weighted]);
     }
     const input=Array.isArray(rows)?rows:[];
     const valid=p=>timeOK(p?.at) && finite(p.value) && Math.abs(p.value)<=100 &&
@@ -103,8 +112,7 @@
     hide(ui.empty,!!head && !note);
     if (!ui.empty.hidden) put(ui.empty,message);
     const covered=positive(quality)&&quality<=1&&head;
-    const share=covered ? (100*quality).toFixed(1)+'% covered · '+signed(15*quality*head.value/100)+'/15 pts' : '';
-    put(ui.coverage,share);
+    put(ui.coverage,covered ? 'Now '+(100*quality).toFixed(1)+'% covered' : '');
     tag(ui.coverage,'depth',!covered?'none':quality<.2?'thin':quality<.5?'partial':'broad');
     put(ui.rankClock,[rankSource, frozen?'Frozen at 15:00 IST':'09:15 – 15:00 IST',partial?'Gaps recorded':''].filter(Boolean).join(' · '));
     function paint(track,list,key){

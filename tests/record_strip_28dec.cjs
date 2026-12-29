@@ -26,7 +26,7 @@ console.log('PASS record strip: three lines, tones, empty states, place on the p
 // the round: before it begins, while it runs with a challenger ahead or none, and when it is over
 const rd=o=>L({...d,round:{name:'Round 1',done:5,sessions:20,over:false,challengers:5,leader:null,leader_ahead_rs:null,passed:[],...o}})[3];
 A.equal(L(d).length,3);
-A.deepEqual(rd({done:0}),['ROUND 1 · SESSION 0 OF 20','5 challengers','','counting starts with the next session']);
+A.deepEqual(rd({done:0}),['ROUND 1 · SESSION 0 OF 20','5 challengers','','first session is counted after its close']);
 // while the round runs the strip shows the count only: no leader and no amount to act on early (docs/225 M-08)
 A.deepEqual(rd({}),['ROUND 1 · SESSION 5 OF 20','Counting','','5 challengers · read once, at the end']);
 A.deepEqual(rd({leader:'Pair, 20 % plan',leader_ahead_rs:3568.4}),['ROUND 1 · SESSION 5 OF 20','Counting','','5 challengers · read once, at the end']);

@@ -436,6 +436,7 @@ setInterval(checkStale, 250);
 setInterval(recoverState, 1000);
 
 let futHi = null, futLo = null;
+let spotHi = null, spotLo = null, spotDay = "";
 let futDay = null;
 function updateDayRange() {
   if (S) {
@@ -471,9 +472,25 @@ function updateDayRange() {
   // as in the fold, on a small line under the Nifty tile. They are the futures', and named so: the header's own figure is the index,
   // which usually stands below the futures. In the header only once the engine has today's high and low: before 09:15, and on a new
   // day until then, the line is empty. Never yesterday's, never a price from before the open.
-  const hd = $("hdrange");
-  if (hd) setHTML(hd, S && !nil(S.fut_hi) && !nil(S.fut_lo) && futHi !== null && futLo !== null ? `<small>Fut</small>H ${fmt(futHi, 2)}<span>L ${fmt(futLo, 2)}</span>` : "");
+  // 29 Dec (owner): the futures' high and low now stand in the futures cell below, so this line is the index's own: the feed's day high
+  // and low for Nifty spot (asked from the gateway, /api/dayrange), widened at once by a newer spot price. Empty until the feed has them.
+  const hd = $("hdrange"), sid = idOf("NIFTY|SPOT");
+  const spx = sid >= 0 && typeof last !== "undefined" && last ? last[sid] : null;
+  if (spotHi !== null && spotLo !== null && spx && spx > 0 && S && S.phase !== "PREOPEN") { spotHi = Math.max(spotHi, spx); spotLo = Math.min(spotLo, spx); }
+  if (hd) setHTML(hd, spotHi !== null && spotLo !== null && spotDay === futDay ? `H ${fmt(spotHi, 2)}<span>L ${fmt(spotLo, 2)}</span>` : "");
+  // 29 Dec: the same two figures, under the same rule, as the third line of the header's futures cell
+  put($("topFutRange"), S && !nil(S.fut_hi) && !nil(S.fut_lo) && futHi !== null && futLo !== null ? `H ${fmt(futHi, 2)} · L ${fmt(futLo, 2)}` : "H — · L —");
 }
+async function loadSpotRange() {
+  try {
+    const sid = idOf("NIFTY|SPOT"); if (sid < 0 || !S || S.mode !== "live") return;
+    const r = await fetch("/api/dayrange?id=" + sid, { cache: "no-store" }); if (!r.ok) return;
+    const d = await r.json(), day = S.day || (S.now ? S.now.slice(0, 10) : "");
+    if (Number.isFinite(d.high) && Number.isFinite(d.low) && d.high >= d.low) { spotHi = d.high; spotLo = d.low; spotDay = day; }
+    else if (spotDay !== day) { spotHi = spotLo = null; }
+  } catch (e) { }
+}
+setInterval(loadSpotRange, 15000); setTimeout(loadSpotRange, 2500);
 
 let liveHoldBase = null;
 let liveHoldSince = 0;
@@ -682,6 +699,35 @@ function paintQuoteStrip(changed) {
     put($("topExpiry"), s.w0 ? `Expires ${dmy(s.w0)}` : "Expiry pending");
   }
 }
+// 29 Dec: the second and third lines of the header's cells, from the engine's publication (the first lines come from the tick stream,
+// above). The owner could no longer see the implied volatility: it stood only in the closed fold "Market prices". Each leg's IV and
+// delta come from the same heroes row the fold's tiles read, the at-the-money IV and its 5-minute change from atm_iv and iv5 with the
+// fold's own POP / CRUSH rule (H.IV_JUMP), the straddle from the engine's straddle (call + put at the money, and its VWAP of today).
+// A figure that is not there is a dash, never an old one.
+const STRADDLE_WORD = { EXPANDING: "Expanding", COMPRESSING: "Compressing", "ABOVE VWAP": "Above VWAP", "BELOW VWAP": "Below VWAP" };
+const ivDelta = (h) => `IV ${h && !nil(h.iv) ? fmt(h.iv, 1) : "—"} · Δ ${h && !nil(h.delta) ? (h.delta < 0 ? "−" : "") + fmt(Math.abs(h.delta), 2) : "—"}`;
+function paintQuoteExtras(s) {
+  const hs = s.heroes || [];
+  put($("topCEIv"), ivDelta(ATM.ce >= 0 ? hs.find(x => x.id === ATM.ce) : undefined));
+  put($("topPEIv"), ivDelta(ATM.pe >= 0 ? hs.find(x => x.id === ATM.pe) : undefined));
+  const iv = nil(s.atm_iv) ? null : s.atm_iv, iv5 = nil(iv) || nil(s.iv5) ? null : s.iv5;
+  const kind = nil(iv5) ? "" : iv5 >= H.IV_JUMP ? "POP" : iv5 <= -H.IV_JUMP ? "CRUSH" : "Steady";
+  put($("topIv"), nil(iv) ? "—" : fmt(iv, 2));
+  put($("topIvInfo"), nil(iv) ? "—" : nil(iv5) ? "5-min change —" : `${iv5 > 0 ? "▲" : iv5 < 0 ? "▼" : "•"} ${sgn(iv5)} in 5 min`);
+  put($("topIvTag"), kind);
+  const cell = $("topIvCell");
+  if (cell?.dataset) {
+    const t = nil(iv5) ? "" : tone(iv5);
+    if (cell.dataset.tone !== t) cell.dataset.tone = t;
+    if (cell.dataset.kind !== kind) cell.dataset.kind = kind;
+  }
+  const st = s.straddle || {}, spx = validPrice(st.px) ? st.px : null;
+  put($("topStraddle"), nil(spx) ? "—" : fmt(spx, 2));
+  put($("topStraddleInfo"), nil(spx) ? "—" : validPrice(st.vwap) ? `${sgn(spx - st.vwap, 1)} vs VWAP` : "VWAP —");
+  put($("topStraddleState"), nil(spx) ? "" : STRADDLE_WORD[st.state] || "");
+  const left = s.w0 && s.now ? Math.round((Date.parse(s.w0) - Date.parse(s.now.slice(0, 10))) / 864e5) : NaN;
+  put($("topExpiryLeft"), !(left >= 0) ? "—" : left === 0 ? "Expiry day" : left === 1 ? "1 day left" : `${left} days left`);
+}
 function renderHeader(s, now) {
   // ── Spot: gold numeral; sub-line = change vs previous close (green/red) ─────────────────
   const spot = spotNow(s);
@@ -701,6 +747,7 @@ function renderHeader(s, now) {
   const K = s.atm, hs = s.heroes || [];
   setAtmIds(s);
   paintQuoteStrip();
+  paintQuoteExtras(s);
   for (const rr of ["CE", "PE"]) {
     const lc = rr.toLowerCase();
     const id = ATM[lc];
@@ -2072,8 +2119,22 @@ const bar = document.querySelector("header.bar");
 if (bar && typeof ResizeObserver !== "undefined") {
   new ResizeObserver(() => {
     document.documentElement.style.setProperty("--bar-height", bar.offsetHeight + "px");
-    document.documentElement.style.setProperty("--strip-height", (document.getElementById("strip")?.offsetHeight || 32) + "px");
+    const strip = document.getElementById("strip");          // 29 Dec: the strip is 0 high while it has nothing to say
+    document.documentElement.style.setProperty("--strip-height", (strip ? strip.offsetHeight : 32) + "px");
   }).observe(bar);
+}
+// 29 Dec: the strip of warnings stood under the prices as an empty dark band most of the day. It takes no room now while all of its
+// boxes are hidden, and opens (in the normal flow, under the prices, over nothing) the moment one of them shows. A class set here,
+// not a ":has()" rule: those made the browser search the page after every number written (23 Dec). Without this script the strip
+// simply stays open, as before.
+const alertStrip = document.getElementById("strip");
+function stripEmpty() {
+  const empty = ![...alertStrip.children].some(c => !c.hidden);
+  if (alertStrip.classList.contains("is-empty") !== empty) alertStrip.classList.toggle("is-empty", empty);
+}
+if (alertStrip?.children && alertStrip.classList && typeof MutationObserver !== "undefined") {
+  stripEmpty();
+  new MutationObserver(stripEmpty).observe(alertStrip, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 }
 // The links at the top: a link to a hidden panel hides, and the link last followed is lit. Done here once per change;
 // the same thing as `body:has(...)` rules made the browser search the whole page after every number written (23 Dec).
@@ -2974,7 +3035,7 @@ function renderSummitLive(host, cd) {
       " · priced subset "+accountINR.format(a.depth_subtotal) : "";
     const cash = a && Number.isFinite(a.paper_net) ? '<small title="Recorded paper quantities and prices less modelled charges. No adjustment for market impact.">Paper less fees '+accountINR.format(a.paper_net)+'</small>' : "";
     const money = row?.active && Number.isFinite(row.gross) ?
-      accountINR.format(Math.round(row.gross) ? row.gross : 0) : "—";
+      (Math.round(row.gross) > 0 ? "+" : "") + accountINR.format(Math.round(row.gross) ? row.gross : 0) : "—";
     // 23 Dec: from this day the headline is after charges at order-book prices; say how each leg was priced
     const f = row?.fills;
     if (row?.true_fills) trueFills = true;
@@ -3419,7 +3480,7 @@ try { if (navigator.locks && navigator.locks.request) navigator.locks.request("a
 function soundLabel() {
   const b = $("snd"); if (!b) return;
   const blocked = sound && !(actx && actx.state === "running");
-  b.textContent = !sound ? "Tab muted" : blocked ? "Enable tab sound" : "Tab sound";
+  b.textContent = !sound ? "Sound off" : blocked ? "Click once for sound" : "Sound on";
   b.title = !sound ? "Browser sound off" : blocked ? "Click to enable browser audio" : "Browser sound on";
   b.setAttribute("aria-label", b.title);
   b.classList.toggle("snd-blocked", blocked);
@@ -3436,7 +3497,8 @@ function setSound(on, click) {
   if (on && click) sfx("ui");
 }
 $("snd").onclick = () => setSound(!sound, true);
-try { if (localStorage.getItem(SOUND_KEY) === "1") setSound(true, false); } catch (e) { }
+// 29 Dec (owner): sound is ON at every page load. Muting lasts only until the page is next opened.
+try { setSound(true, false); } catch (e) { }
 // a restored "on" needs one gesture anywhere before the browser lets audio play
 for (const evn of ["pointerdown", "keydown", "touchstart"]) window.addEventListener(evn, unlockSound, { passive: true });
 setInterval(soundLabel, 2000);

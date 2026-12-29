@@ -223,22 +223,30 @@ test('panel 235 the futures\' high and low of the day stand in the header: the s
   const run=S=>{const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}});
     new Function('$','nil','fmt','put','setHTML','idOf','last','S',cut('let futHi = null, futLo = null;','\n}\n')+'\n}\nupdateDayRange();')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},()=>-1,{},S);return els;};
   let e=run({day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1});
-  A.equal(e.hdrange.innerHTML,'<small>Fut</small>H 25479.30<span>L 25347.10</span>');A.match(e.dayrange.textContent,/^H 25479\.30\s+·\s+L 25347\.10$/);
-  e=run({day:'2026-12-24'});A.equal(e.hdrange.innerHTML,'');           // before the first futures price of the day: nothing, no made-up figure
+  A.equal(e.topFutRange.textContent,'H 25479.30 · L 25347.10');A.match(e.dayrange.textContent,/^H 25479\.30\s+·\s+L 25347\.10$/);
+  e=run({day:'2026-12-24'});A.equal(e.topFutRange.textContent,'H — · L —');           // before the first futures price of the day: nothing, no made-up figure
   // a page left open overnight: the new day starts empty, yesterday's high and low do not stay in the header
   const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1}};
   const two=new Function('$','nil','fmt','put','setHTML','idOf','last','st',cut('let futHi = null, futLo = null;','\n}\n').replace(/\bS\b/g,'st.S')+'\n}\nreturn updateDayRange;')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},()=>-1,{},st);
-  two();A.match(els.hdrange.innerHTML,/H 25479\.30<span>L 25347\.10/);st.S={day:'2026-12-25'};two();A.equal(els.hdrange.innerHTML,'');
+  two();A.match(els.topFutRange.textContent,/H 25479\.30 · L 25347\.10/);st.S={day:'2026-12-25'};two();A.equal(els.topFutRange.textContent,'H — · L —');
+});
+test('29 Dec the line under the Nifty figure is the index\'s own high and low, from the feed; empty until the feed has them',()=>{
+  const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1}},last={};
+  const mk=tail=>new Function('$','nil','fmt','put','setHTML','idOf','last','st',cut('let futHi = null, futLo = null;','\n}\n').replace(/\bS\b/g,'st.S')+'\n}\n'+tail+'return updateDayRange;')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},k=>k==='NIFTY|SPOT'?3:-1,last,st);
+  mk('')();A.equal(els.hdrange.innerHTML,'');                                  // no figure from the feed yet: nothing, and never the futures'
+  const two=mk('spotHi=25428.95;spotLo=25141.8;spotDay="2026-12-24";');two();A.equal(els.hdrange.innerHTML,'H 25428.95<span>L 25141.80</span>');
+  last[3]=25440.1;two();A.equal(els.hdrange.innerHTML,'H 25440.10<span>L 25141.80</span>');   // a newer spot price widens it at once
+  st.S={day:'2026-12-25'};two();A.equal(els.hdrange.innerHTML,'');             // a new day: yesterday's do not stay
 });
 test('K2-18 a page opened before 09:15 takes the engine\'s high and low as they are: a price from before the open is not the day\'s high, and the header waits for the engine',()=>{
   const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{day:'2026-12-24'}},last={};
   const two=new Function('$','nil','fmt','put','setHTML','idOf','last','st',cut('let futHi = null, futLo = null;','\n}\n').replace(/\bS\b/g,'st.S')+'\n}\nreturn updateDayRange;')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},()=>7,last,st);
   two();last[7]=28195;two();last[7]=25555;two();                              // 09:00: a stray price, then the pre-open's; the engine has no high and low of today yet
-  A.equal(els.hdrange.innerHTML,'');A.equal((els.dayrange||{}).textContent||'','');      // nothing in the header, nothing in the fold
+  A.equal(els.topFutRange.textContent,'H — · L —');A.equal((els.dayrange||{}).textContent||'','');      // nothing in the header, nothing in the fold
   st.S={day:'2026-12-24',fut_hi:25480.5,fut_lo:25461};last[7]=25470;two();    // 09:15: the engine's first, not 25,555
-  A.equal(els.hdrange.innerHTML,'<small>Fut</small>H 25480.50<span>L 25461.00</span>');A.match(els.dayrange.textContent,/^H 25480\.50\s+·\s+L 25461\.00$/);
-  last[7]=25490.2;two();A.match(els.hdrange.innerHTML,/H 25490\.20<span>L 25461\.00/);      // a new high between two publications shows at once
-  st.S={day:'2026-12-24',fut_hi:25490.2,fut_lo:25461};last[7]=25475;two();A.match(els.hdrange.innerHTML,/H 25490\.20<span>L 25461\.00/);
+  A.equal(els.topFutRange.textContent,'H 25480.50 · L 25461.00');A.match(els.dayrange.textContent,/^H 25480\.50\s+·\s+L 25461\.00$/);
+  last[7]=25490.2;two();A.match(els.topFutRange.textContent,/H 25490\.20 · L 25461\.00/);      // a new high between two publications shows at once
+  st.S={day:'2026-12-24',fut_hi:25490.2,fut_lo:25461};last[7]=25475;two();A.match(els.topFutRange.textContent,/H 25490\.20 · L 25461\.00/);
 });
 test('K2-17 panels 235 3 the two small lines hang under their tiles and take no room in the header\'s line: no link has to give way to them, at any width',()=>{
   const head=html.slice(html.indexOf('<div class="bar-top">'),html.indexOf('id="strip"'));

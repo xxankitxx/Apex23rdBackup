@@ -181,7 +181,7 @@ test('an older session / a source book row is drawn exactly as before (rule pric
   assert.match(o.rows[0], /₹94,575 deployed · 97\.00 → 103\.00/);
   assert.match(o.rows[0], /<td class="r rs up">\+₹5,850<small>before charges<\/small><\/td>/);
   assert.match(o.bar, /<span class="n">Conductor \(pool account\)<\/span>/); assert.match(o.bar, /<span class="v up">₹5,850<\/span>/);
-  assert.match(o.card, /1 closed\s+<strong class="up" title="₹5,850\.00">₹5,850<\/strong>/);
+  assert.match(o.card, /1 closed\s+<strong class="up" title="₹5,850\.00">\+₹5,850<\/strong>/);
   assert.match(o.cards, /All-in · gross P&amp;L on closed trades/);
   for (const [k, text] of Object.entries(o)) if (k !== 'rows') none(String(text).replaceAll('Prices and charges', ''), 'after charges', 'signal price', 'estimated', 'cash ✓', 'lost');
 });

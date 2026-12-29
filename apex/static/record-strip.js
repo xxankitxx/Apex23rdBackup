@@ -32,7 +32,7 @@
       else if (k.over && k.confirmed?.length) out.push([head, k.confirmed.join(', '), '', 'two matching rounds · review execution']);
       else if (k.over && k.flagged?.length) out.push([head, 'Objections to review', '', 'confirmation blocked for '+k.flagged.join(', ')+' · see Progress']);
       else if (k.over) out.push([head, k.passed && k.passed.length ? k.passed.join(', ') + ' is a candidate' : 'Live account stays', '', k.passed && k.passed.length ? 'must lead again next round' : 'no challenger passed']);
-      else if (!k.done) out.push([head, n(k.challengers || 0, 'challenger'), '', 'counting starts with the next session']);
+      else if (!k.done) out.push([head, n(k.challengers || 0, 'challenger'), '', 'first session is counted after its close']);
       else out.push([head, 'Counting', '', n(k.challengers || 0, 'challenger') + ' · read once, at the end']);
     }
     return out;

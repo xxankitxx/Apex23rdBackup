@@ -142,8 +142,9 @@ canvas { max-width: 100%; }
 .bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent 0%, rgba(185, 205, 216, .22) 30%, rgba(185, 205, 216, .22) 70%, transparent 100%); }
 
-/* the strip under the header (25 Dec): always 32 px high, empty when there is nothing to say. The red warning and the BOUGHT /
-   SOLD line are boxes in it, side by side, one line each: they never lie over the header or the live card, and nothing moves. */
+/* the strip under the header (25 Dec): 32 px high. The red warning and the BOUGHT / SOLD line are boxes in it, side by side, one line
+   each: they never lie over the header or the live card. 29 Dec: while all of its boxes are hidden the strip takes no room (the
+   class is-empty, set by app.js, ruled in quotes.css); it stood there as an empty dark band most of the day. */
 .strip { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 18px; border-top: 1px solid var(--hair); background: #0b1a26; }
 .stale-banner { flex: none; height: 26px; padding: 0 12px; border-radius: 6px; background: var(--frozen); color: #fff; font: 700 14px/26px var(--num); white-space: nowrap; }
 .stale-banner[hidden] { display: none; }

@@ -1,0 +1,7 @@
+16:30:02 starting research/nightly_all.py
+16:30:02 days to run: 2026-12-29; steps: lab, hazard, label_parity, standard, reprice, straddle_clock, prob_record, win_chance, noise_band, side_now, conditions, avwap, opt_extract, fall_levels, indicators, spot_extract, premium_hold, premium_pcr, premium_sat, premium_grid, premium_prob; planned end 2026-12-29 17:03:36
+16:30:02 step lab for 2026-12-29
+16:30:03 converting 2026-12-29
+{"part": "2026-12-29", "rows": 22455, "packets": 3063938, "disorder": 0, "tape_end_marker": true, "tape_torn": false, "expiry": "2026-12-29", "expiry2": "2027-01-05", "strikes": 33, "strikes2": 17, "stocks": 14, "stock_futures": 14}
+16:31:38 collecting 2026-12-29
+2026-12-29 origins 4372 seconds 22455 iv rows 4491

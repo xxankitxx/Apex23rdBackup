@@ -239,6 +239,95 @@ def lines(report):
     yield "Weighted minus raw",value,notes
 
 
+# The three level books of 29 Dec (apex/static/sr-level-books.js). Read apart from the pair
+# above: nothing here changes compare() or lines(), and nothing here can raise.
+_LEVEL_BOOKS = (("level", "sr-level-", "Buy at the level"),
+                ("agree", "sr-agree-", "Level and score agree"),
+                ("trap", "sr-trap-", "Failed break"))
+
+
+def level_books(data, day):
+    """Trades, wins, losses, net after charges and exit reasons for each level book's journal.
+
+    A missing or damaged journal is a note on that book, never an error and never a zero result.
+    """
+    out = {}
+    for key, prefix, label in _LEVEL_BOOKS:
+        book = dict(label=label, available=False, note="journal unavailable", trades=0, wins=0, losses=0,
+                    net_rs=None, fees_rs=None, signals=None, skipped=None, open=False, ended=False,
+                    reasons={}, rows=[])
+        out[key] = book
+        try:
+            last, sold, damaged = None, {}, 0
+            with (Path(data)/"evidence"/(prefix+str(day)+".jsonl")).open(encoding="utf-8") as f:
+                for line in f:
+                    if not line.strip():
+                        continue
+                    try:
+                        row = json.loads(line)
+                    except ValueError:
+                        damaged += 1
+                        continue
+                    if not isinstance(row, dict):
+                        damaged += 1
+                        continue
+                    account = row.get("account")
+                    if isinstance(account, dict) and account.get("day") == day:
+                        last = account
+                    events = row.get("events")
+                    for e in events if isinstance(events, list) else ():
+                        t = e.get("trade") if isinstance(e, dict) and e.get("kind") == "sold" else None
+                        if isinstance(t, dict) and _number(t.get("net")) and _number(t.get("t_out")):
+                            sold[t["t_out"]] = t          # a line written twice counts once
+            trades = [sold[k] for k in sorted(sold)]
+            reasons = {}
+            for t in trades:
+                why = str(t.get("reason") or "unknown")[:60]
+                reasons[why] = reasons.get(why, 0) + 1
+            notes = []
+            if damaged:
+                notes.append(f"{damaged} damaged line{'s' if damaged != 1 else ''} skipped")
+            if last is None:
+                notes.append("no account record for the day")
+            else:
+                if last.get("disabled"):
+                    notes.append("book stopped itself · figures are what the journal holds")
+                if last.get("warning"):
+                    notes.append(str(last["warning"])[:240])
+                booked = last.get("cash"), last.get("start")
+                total = round(sum(t["net"] for t in trades), 2)
+                if all(_number(v) for v in booked) and abs(booked[0]-booked[1]-total) > .011:
+                    notes.append("closed rows do not add up to the account's balance")
+            book.update(available=last is not None, note=" · ".join(notes), trades=len(trades),
+                        wins=sum(1 for t in trades if t["net"] > 0), losses=sum(1 for t in trades if t["net"] < 0),
+                        net_rs=round(sum(t["net"] for t in trades), 2),
+                        fees_rs=round(sum(t["fees"] for t in trades if _number(t.get("fees"))), 2),
+                        signals=last.get("signals") if last else None, skipped=last.get("skipped") if last else None,
+                        open=bool(last and last.get("pos")), ended=bool(last and last.get("ended") is True),
+                        reasons=reasons, rows=trades)
+        except FileNotFoundError:
+            pass
+        except Exception:      # a report line must never stop the nightly reader
+            book.update(available=False, note="journal could not be read")
+    return out
+
+
+def level_lines(books):
+    for key, _, label in _LEVEL_BOOKS:
+        b = books.get(key) or {}
+        if not b.get("available"):
+            yield label, "Unavailable", b.get("note") or "journal unavailable"
+            continue
+        reasons = ", ".join(f"{n} {why}" for why, n in sorted(b["reasons"].items(), key=lambda kv: (-kv[1], kv[0])))
+        note = (f"{b['trades']} closed · {b['wins']} won · {b['losses']} lost · {b['signals']} signals · "
+                f"{b['skipped']} skipped. Charges ₹{b['fees_rs']:,.2f}."
+                + (f" Exits: {reasons}." if reasons else "")
+                + (" Position still open." if b["open"] else "")
+                + ("" if b["ended"] else " No clean end.")
+                + (" " + b["note"] if b["note"] else ""))
+        yield label, f"₹{b['net_rs']:+,.2f} booked after charges", note
+
+
 def main():
     import argparse
     p = argparse.ArgumentParser(description=__doc__)
@@ -247,8 +336,12 @@ def main():
     p.add_argument("--json",action="store_true")
     args = p.parse_args()
     report = compare(args.data,args.day)
+    extra = level_books(args.data, args.day)
     if args.json:
-        print(json.dumps(report,allow_nan=False))
+        try:
+            print(json.dumps({**report, "level_books": extra}, allow_nan=False))
+        except (TypeError, ValueError):
+            print(json.dumps(report, allow_nan=False))
     else:
         print(args.day,"· S/R independent all-in paper books · estimated fills")
         for name,value,note in lines(report):
@@ -261,6 +354,17 @@ def main():
                 if t.get("t_in") and t.get("t_out"):
                     print(rank,_clock(t["t_in"]),_clock(t["t_out"]),t["key"],t["qty"],t["entry"],t["exit"],
                           "· fees",t["fees"],"· net",t["net"],"·",t["reason"])
+        try:
+            print(args.day, "· S/R level books · independent all-in paper books · one day proves nothing")
+            for name, value, note in level_lines(extra):
+                print(name, "·", value, "·", note)
+            for key, b in extra.items():
+                for t in b["rows"]:
+                    print(key, _clock(t.get("t_in")), _clock(t.get("t_out")), t.get("key"), t.get("side"), t.get("level"),
+                          "strength", t.get("strength"), "score", t.get("score"), "·", t.get("qty"), t.get("entry"),
+                          t.get("exit"), "· net", t.get("net"), "·", t.get("reason"))
+        except Exception:      # the pair's report above is the contract; this part is extra
+            print("S/R level books · summary unavailable")
     return 0 if report["booked_delta_rs"] is not None else 1
 
 

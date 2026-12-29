@@ -1,23 +1,26 @@
-/* Price row under the clock. Labels and prices keep their slots as the
-   strike rolls, the held badge changes, or only one leg goes quiet. */
+/* Price row under the clock (29 Dec: revamped). Seven cells in one row, all built the same way and aligned on the same lines:
+   a small label, one large figure, then one or two short lines. Labels and prices keep their slots as the strike rolls, the held
+   badge changes, or only one leg goes quiet: every line has a fixed height, also while it is empty. */
 .bar .quote-strip {
-  grid-template-columns: 1.1fr .84fr repeat(2, 1fr);
+  grid-template-columns: 1.2fr .8fr 1.15fr 1.15fr .85fr .9fr .95fr;
+  padding: 0 12px;
   color: var(--ink);
   background: #0b1b27;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
-.bar .quote-strip > span {
+.bar .quote-strip > :is(span, a) {
   display: grid;
-  grid-template-columns: auto auto;
-  gap: 0 12px;
-  align-items: baseline;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  align-content: start;
   justify-items: center;
-  padding: 3px 5px 5px;
+  gap: 0;
+  min-width: 0;
+  padding: 5px 8px 6px;
 }
 .bar .quote-strip small {
   color: var(--ink-2);
-  font: 600 13px/20px var(--txt);
+  font: 600 13px/17px var(--txt);
   white-space: nowrap;
 }
 .bar .quote-strip b {
@@ -26,12 +29,23 @@
   white-space: nowrap;
 }
 .bar .quote-strip > span > span {
-  grid-column: 1 / -1;
+  min-height: 17px;
   color: var(--ink-2);
-  font: 600 14px/18px var(--num);
+  font: 600 13px/17px var(--num);
   white-space: nowrap;
 }
+/* live-card.css sets the expiry by its id at 15 px: here it is a line like the others */
+.bar .quote-strip > span > #topExpiry { color: var(--ink); font: 600 13px/17px var(--num); }
 #topFut { color: var(--beacon); }
+#topIv { color: var(--c-iv); }
+/* each leg's implied volatility and delta: the line the owner missed, in the volatility's own colour */
+.bar .quote-strip .q-iv { color: var(--c-iv); }
+#topIvCell[data-tone=up] #topIvInfo { color: var(--up); }
+#topIvCell[data-tone=down] #topIvInfo { color: var(--down); }
+/* POP / CRUSH: a filled badge. "Steady" stays plain. */
+#topIvCell .q-tag { padding: 0 8px; border-radius: 4px; font-weight: 700; letter-spacing: .04em; }
+#topIvCell[data-kind=POP] .q-tag { background: var(--c-iv); color: var(--deep); }
+#topIvCell[data-kind=CRUSH] .q-tag { background: var(--down); color: var(--deep); }
 .bar .quote-strip small em {
   margin-left: 3px;
   padding: 1px 4px;
@@ -39,26 +53,61 @@
   background: var(--ink);
   color: var(--deep);
   font: 700 12px/1.2 var(--txt);
+  font-style: normal;
   letter-spacing: .02em;
 }
 .bar .quote-strip > .q-stale > :is(#topFut,#topCE,#topPE,span),
-body.stale .bar .quote-strip > span > :is(#topFut,#topCE,#topPE) { color: var(--beacon); }
+body.stale .bar .quote-strip > span > :is(#topFut,#topCE,#topPE,#topIv,#topStraddle) { color: var(--beacon); }
+/* seven cells need about 180 px each: from 1280 to 1439 px the words are one size smaller (never under 12 px) */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .bar .quote-strip { padding: 0 6px; }
+  .bar .quote-strip > :is(span, a) { padding-inline: 5px; }
+  .bar .quote-strip small { font-size: 12px; }
+  .bar .quote-strip b { font-size: 21px; }
+  .bar .quote-strip > span > span, .bar .quote-strip > span > #topExpiry { font-size: 12px; }
+}
+/* narrower than 1280 px: two rows. Four cells, then the volatility, the straddle and the S/R score (twice as wide). */
+@media (max-width: 1279px) {
+  .bar .quote-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bar .quote-strip > :nth-child(5) { border-left: 0; }
+  .bar .quote-strip > :nth-child(n+5) { border-top: 1px solid var(--hair); }
+  .bar .quote-strip > #topSRJump { grid-column: span 2; }
+}
+@media (max-width: 999px) {
+  .bar .quote-strip > :is(#topIvCell, .qc-straddle) { grid-column: span 2; }
+}
 @media (max-width: 960px) {
   .bar .quote-strip { padding: 0; }
-  .bar .quote-strip > span { column-gap: 6px; }
-  .bar .quote-strip b { font-size: 19px; }
+  .bar .quote-strip b { font-size: 19px; line-height: 24px; }
   .bar .quote-strip small { font-size: 12px; }
-  .bar .quote-strip > span > span { font-size: 13px; }
 }
 @media (max-width: 810px) {
   .bar .quote-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .bar .quote-strip > span:nth-child(3) { border-left: 0; }
-  .bar .quote-strip > span:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .bar .quote-strip > :is(#topIvCell, .qc-straddle) { grid-column: auto; }
+  .bar .quote-strip > :is(:nth-child(3), :nth-child(5)) { border-left: 0; }
+  .bar .quote-strip > :nth-child(6) { border-left: 1px solid var(--hair); }
+  .bar .quote-strip > :nth-child(n+3) { border-top: 1px solid var(--hair); }
 }
 @media (max-width: 460px) {
-  .bar .quote-strip > span { grid-template-columns: 1fr; padding-inline: 1px; }
-  .bar .quote-strip > span > span { font-size: 12px; }
+  .bar .quote-strip > :is(span, a) { padding-inline: 1px; }
+  .bar .quote-strip > span > span, .bar .quote-strip > span > #topExpiry { font-size: 12px; }
 }
+
+/* 29 Dec: the strip of warnings takes no room while all of its boxes are hidden (app.js sets the class). When one shows, the strip
+   opens in the normal flow under the prices and covers nothing. */
+#strip.is-empty { display: none; }
+
+/* 29 Dec: the top line reads as groups. A hairline stands in the middle of the gap before the VIX, the clock, the money and the
+   feed light. It is drawn in the gap and takes no room, so the widths the links leave at are the ones worked out before. */
+.bar-top { --bar-gap: 16px; }
+.bar-top > :is(.ht-vix, .ht-clock, .money, .health) { position: relative; }
+.bar-top > :is(.ht-vix, .ht-clock, .money, .health)::after {
+  content: ""; position: absolute; left: calc(var(--bar-gap) / -2); top: 50%; width: 1px; height: 22px; margin-top: -11px;
+  background: var(--hair-2); pointer-events: none;
+}
+@media (max-width: 1500px) { .bar-top { --bar-gap: 10px; } }
+@media (max-width: 1339px) { .bar-top { --bar-gap: 8px; } }
+@media (max-width: 1279px) { .bar-top > :is(.ht-vix, .ht-clock, .money, .health)::after { display: none; } }
 
 /* 28 Dec: the live account's record, three short lines in one row above the card (record-strip.js) */
 .record-strip { display:flex; flex-wrap:wrap; gap:6px 22px; align-items:baseline; margin:6px 0 2px; padding:7px 12px;

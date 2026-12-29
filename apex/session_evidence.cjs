@@ -135,6 +135,17 @@ function main(dir,live,suffix='',timers=null) {
         books.push({ranking,account,field:raw?'srPaper':'srPaperWeighted',prefix:raw?'sr-paper-':'sr-paper-weighted-'});
       }catch(e){note('S/R '+ranking+' unavailable · '+where(e));}
     }
+    // Three level books (29 Dec). Each owns its cash and journal; a fault in one, or in
+    // their file, leaves the score-record pair above and the evidence stream running.
+    try{
+      require(path.join(__dirname,'static','sr-level-books.js'));
+      for(const k of Object.values(win.ApexSRLevelBooks.MODES)){
+        try{
+          const account=win.ApexSRLevelBooks.create({...settings,mode:k.mode});
+          books.push({ranking:k.mode,level:true,account,field:k.field,prefix:k.prefix});
+        }catch(e){note('S/R '+k.mode+' unavailable · '+where(e));}
+      }
+    }catch(e){note('S/R level books unavailable · '+where(e));}
   }catch(e){note('S/R experiment unavailable · '+where(e));}
   function openPaper(day,previous,now){
     paperDirty=false;rankCheckpoint=null;srObserver=null;paperGeneration++;
@@ -163,7 +174,7 @@ function main(dir,live,suffix='',timers=null) {
           const record=JSON.parse(bytes.toString('utf8').trimEnd().split('\n').at(-1));
           const row=record.account;
           if(!row||row.day!==day||!Number.isFinite(row.at)||row.at>now+.25||
-              (row.ranking??'raw')!==b.ranking)throw Error('Invalid paper checkpoint');
+              (b.level?row.book!==b.field:(row.ranking??'raw')!==b.ranking))throw Error('Invalid paper checkpoint');
           if(!latest||row.at>latest.at)latest=row;
           if(latest.revision!==row.revision)throw Error('Paper journal disagreement');
           a.reset(day,latest,latest===previous?.[b.field]?previous.at:row.at);
@@ -174,7 +185,7 @@ function main(dir,live,suffix='',timers=null) {
               rankCheckpoint=record.srHistory;
           }
         }else{
-          if(latest?.revision>0||latest?.ranking)throw Error('Paper journal missing');
+          if(latest?.revision>0||!b.level&&latest?.ranking)throw Error('Paper journal missing');
           a.reset(day,latest,previous?.at);
           b.initial=true;
         }
@@ -634,6 +645,7 @@ function main(dir,live,suffix='',timers=null) {
       let bytes=encode(pack,sec);
       // Protect the existing charts and raw account under payload pressure.
       // Omitting a UI copy cannot affect either account or its event journal.
+      for(const b of books)if(b.level && bytes.length>1500000 && pack[b.field]){delete pack[b.field];bytes=encode(pack,sec);}
       if(bytes.length>1500000 && pack.srPaperWeighted){
         delete pack.srPaperWeighted;delete pack.srObserver;bytes=encode(pack,sec);
       }

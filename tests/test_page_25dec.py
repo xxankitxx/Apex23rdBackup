@@ -31,7 +31,8 @@ swlegs swstate swt expiry lad pcr oi force gex qhint qpo qflow qstate qgreeks hw
 lstat books sprt ev laptopalert
 """
 
-ALWAYS = ["recordStrip", "liveCard", "srHistory", "srPaper", "liveTiles", "liveSmall", "sessionTrades", "lights", "oneRemark", "liveAccounts", "evolution", "folds"]
+# 29 Dec: the owner wants the S/R ranked scores and the S/R shadow books after the score tiles, not above them
+ALWAYS = ["recordStrip", "liveCard", "liveTiles", "liveSmall", "srHistory", "srPaper", "sessionTrades", "lights", "oneRemark", "liveAccounts", "evolution", "folds"]
 
 
 def _read(name):
@@ -127,7 +128,8 @@ def test_links_and_flash_and_banner():
 
 
 def test_the_warning_and_the_sale_line_have_their_own_strip_and_cover_nothing():
-    """Both, and the laptop's own note, are boxes of one strip under the header: always there, always 32 px, in the normal flow."""
+    """Both, and the laptop's own note, are boxes of one strip under the header: 32 px, in the normal flow. 29 Dec: with all three
+    hidden the strip takes no room (it stood as an empty dark band); app.js sets the class, quotes.css has the rule."""
     html, css, t = _read("index.html"), _read("style.css"), _Tree(_read("index.html"))
     head = html[html.index('<header class="bar">'):html.index("</header>")]
     assert head.index('class="bar-top"') < head.index('id="snd"') < head.index('id="strip"') < head.index('id="stale"') < head.index('id="laptopalert"') < head.index('id="tradeflash"')
@@ -139,6 +141,7 @@ def test_the_warning_and_the_sale_line_have_their_own_strip_and_cover_nothing():
         assert any("white-space: nowrap" in b and "height: 26px" in b for b in rules), box
         assert not any(re.search(r"position:\s*(absolute|fixed|sticky)|transform", b) for b in rules), box
     assert not re.search(r"@keyframes tf-in \{[^@]*transform", css)
+    assert "#strip.is-empty { display: none; }" in _read("quotes.css") and 'classList.toggle("is-empty", empty)' in _read("app.js")
     js = _read("folds.js")
     assert "MutationObserver" in js and "flash.title" in js        # a line that is too long drops whole parts; its tooltip has them all
 

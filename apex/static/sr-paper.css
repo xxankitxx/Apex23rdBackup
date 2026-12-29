@@ -57,3 +57,54 @@
   #srPaper .sp-list li:not([hidden]) { grid-template-columns:1fr; }
   #srPaper .sp-body { padding:8px 10px; }
 }
+/* 29 Dec: the three level books first, as cards; the score-record pair folded underneath. */
+#srPaper .lb-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 14px; padding:8px 14px;
+  background:#102332; border-radius:9px 9px 0 0; border-bottom:1px solid var(--hair-2); }
+#srPaper .lb-heading { font:600 16px/21px var(--txt); text-transform:none; color:var(--ink); letter-spacing:0; margin:0; }
+#srPaper :is(.lb-label,.lb-exits) { font-size:13px; }
+#srPaper .lb-exits { margin-left:auto; }
+#srPaper .lb-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+#srPaper .lb-card { min-width:0; padding:10px 14px 11px; overflow-wrap:anywhere; border-left:1px solid var(--hair-2); }
+#srPaper .lb-card:first-child { border-left:0; }
+#srPaper .lb-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px 10px; }
+#srPaper .lb-name { color:var(--ink); font:600 16px/21px var(--txt); }
+#srPaper .lb-badge { padding:2px 9px; border-radius:11px; border:1px solid var(--hair-2); color:var(--ink-2);
+  font:600 13px/18px var(--txt); }
+#srPaper .lb-card[data-state=watch] .lb-badge { color:#93cbf9; border-color:#2f5d80; }
+#srPaper .lb-card[data-state=buy] .lb-badge { color:var(--beacon); border-color:currentColor; }
+#srPaper .lb-card[data-state=hold] .lb-badge { color:#0b1a26; background:#93cbf9; border-color:#93cbf9; }
+#srPaper .lb-card[data-state=sold] .lb-badge { color:var(--ink); border-color:currentColor; }
+#srPaper .lb-card[data-state=sold] .lb-badge[data-tone=up] { color:var(--up); }
+#srPaper .lb-card[data-state=sold] .lb-badge[data-tone=down] { color:var(--down); }
+#srPaper .lb-card[data-state=stale] .lb-badge, #srPaper .lb-warning { color:var(--beacon); }
+#srPaper .lb-rule { margin-top:2px; font-size:13px; line-height:18px; }
+#srPaper .lb-nums { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; margin-top:6px; }
+#srPaper .lb-booked { color:var(--ink); font:600 20px/26px var(--num); }
+#srPaper :is(.lb-tally,.lb-open) { font:600 14px/19px var(--num); }
+#srPaper .lb-tally { color:var(--ink); }
+#srPaper .lb-open { margin-left:auto; }
+#srPaper .lb-line { margin-top:4px; color:var(--ink); font-size:14px; line-height:19px; }
+#srPaper .lb-warning { margin-top:3px; font-size:13px; }
+#srPaper :is(.lb-more,.lb-older) { appearance:none; background:none; border:0; color:var(--ink-2); cursor:pointer;
+  font:500 13px/18px var(--txt); text-align:left; }
+#srPaper .lb-more { margin-top:6px; padding:2px 0; }
+#srPaper .lb-older { display:block; width:100%; padding:7px 14px; border-top:1px solid var(--hair-2); font-size:14px; }
+#srPaper :is(.lb-more,.lb-older):hover { color:var(--ink); }
+#srPaper :is(.lb-more,.lb-older):focus-visible { outline:2px solid var(--focus); outline-offset:-2px; }
+#srPaper .lb-list { list-style:none; padding:0; margin:4px 0 0; }
+#srPaper .lb-list li:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 12px;
+  padding:6px 0; border-top:1px solid var(--hair-2); font-size:13px; line-height:18px; }
+#srPaper .lb-list li b:first-child { color:var(--ink); }
+#srPaper .lb-list li :is(:nth-child(3),:nth-child(6)) { grid-column:1/-1; }
+#srPaper .lb-old { border-top:1px solid var(--hair-2); }
+#srPaper .lb-old .sp-head { border-radius:0; }
+@media (max-width:1150px) {
+  #srPaper .lb-row { grid-template-columns:minmax(0,1fr); }
+  #srPaper .lb-card { border-left:0; border-top:1px solid var(--hair-2); }
+  #srPaper .lb-card:first-child { border-top:0; }
+  #srPaper .lb-exits { margin-left:0; flex-basis:100%; }
+}
+@media (max-width:600px) {
+  #srPaper :is(.lb-head,.lb-card,.lb-older) { padding-left:10px; padding-right:10px; }
+  #srPaper .lb-list li:not([hidden]) { grid-template-columns:1fr; }
+}

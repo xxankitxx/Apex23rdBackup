@@ -22,7 +22,7 @@
 </head>
 <body>
 <!-- 25 Dec 2026: one screen, one score (docs/188). The order below is the same with a trade on and with none:
-     live card, support and resistance, nine tiles, three small cards, today's trades, lights, one remark, accounts, then closed folds. -->
+     live card, nine tiles, three small cards, support and resistance (29 Dec: under the score tiles), today's trades, lights, one remark, accounts, then closed folds. -->
 <header class="bar">
   <div class="bar-top">
   <div class="mark"><span class="tri" aria-hidden="true"></span><em id="mode">paper</em></div>
@@ -62,22 +62,31 @@
   <div class="health" id="health" title="feed health"><i id="dot"></i><span id="feed">—</span></div>
   <button id="snd" aria-pressed="false" title="Game-style cues when the champion buys, sells (win / loss) and when the day is learned. Nothing else makes a sound.">Sound off</button>
   </div>
-  <div class="quote-strip" role="group" aria-label="Nifty futures and at-the-money premiums. Last traded prices and the Nifty support and resistance score.">
-    <span title="Nifty futures last traded price. Basis is futures minus spot when both feeds have recent packets.">
-      <small>Nifty futures</small><b id="topFut">—</b><span id="topFutInfo">Awaiting price</span>
+  <!-- 29 Dec: seven cells in one row, each a label, one large figure and one or two short lines. The implied volatility of the
+       at-the-money call and put, the at-the-money volatility with its 5-minute change, and the straddle stand here again. -->
+  <div class="quote-strip" role="group" aria-label="Nifty futures, the at-the-money call and put with their implied volatility, the at-the-money volatility, the straddle and the Nifty support and resistance score.">
+    <span class="qc qc-fut" title="Nifty futures last traded price. Basis is futures minus spot when both feeds have recent packets. Under it the futures' high and low of today.">
+      <small>Nifty futures</small><b id="topFut">—</b><span id="topFutInfo">Awaiting price</span><span id="topFutRange" class="q-more">H — · L —</span>
     </span>
-    <span><small>ATM strike</small><b id="topStrike">—</b><span id="topExpiry">Expiry pending</span></span>
-    <span title="At-the-money call last traded price. Bid and ask are from the latest received packet, not guaranteed fills.">
-      <small>ATM CE <em id="topCEHeld" hidden>Held</em></small><b id="topCE">—</b><span id="topCEInfo">Awaiting price</span>
+    <span class="qc qc-strike" title="The at-the-money strike and this week's expiry."><small>ATM strike</small><b id="topStrike">—</b><span id="topExpiry">Expiry pending</span><span id="topExpiryLeft" class="q-more">—</span></span>
+    <span class="qc qc-ce" title="At-the-money call last traded price. Bid and ask are from the latest received packet, not guaranteed fills. Under them its implied volatility (IV) and delta (Δ).">
+      <small>ATM call <em id="topCEHeld" hidden>Held</em></small><b id="topCE">—</b><span id="topCEInfo">Awaiting price</span><span id="topCEIv" class="q-more q-iv">IV — · Δ —</span>
     </span>
-    <span title="At-the-money put last traded price. Bid and ask are from the latest received packet, not guaranteed fills.">
-      <small>ATM PE <em id="topPEHeld" hidden>Held</em></small><b id="topPE">—</b><span id="topPEInfo">Awaiting price</span>
+    <span class="qc qc-pe" title="At-the-money put last traded price. Bid and ask are from the latest received packet, not guaranteed fills. Under them its implied volatility (IV) and delta (Δ).">
+      <small>ATM put <em id="topPEHeld" hidden>Held</em></small><b id="topPE">—</b><span id="topPEInfo">Awaiting price</span><span id="topPEIv" class="q-more q-iv">IV — · Δ —</span>
+    </span>
+    <span class="qc qc-iv" id="topIvCell" title="Implied volatility at the money, its change over the last 5 minutes, and POP or CRUSH when that change is 1.0 or more.">
+      <small>ATM IV</small><b id="topIv">—</b><span id="topIvInfo">—</span><span id="topIvTag" class="q-more q-tag"></span>
+    </span>
+    <span class="qc qc-straddle" title="At-the-money straddle: the call plus the put. Under it the distance from its average price of today (VWAP) and whether it is expanding or compressing.">
+      <small>Straddle</small><b id="topStraddle">—</b><span id="topStraddleInfo">—</span><span id="topStraddleState" class="q-more"></span>
     </span>
     <a id="topSRJump" href="#srHistory" data-state="waiting" title="Nifty support and resistance score. Jump to the five most positive and five most negative readings and the daily extremes.">
       <small>Nifty S/R</small><b id="topSR">—</b><span id="topSRInfo">Awaiting score</span>
     </a>
   </div>
-  <!-- always there and always the same height, so nothing moves: the red warning, the laptop's note, then the BOUGHT / SOLD line -->
+  <!-- the red warning, the laptop's note, then the BOUGHT / SOLD line. 29 Dec: the strip takes no room while all three are hidden (app.js
+       sets "is-empty"); when one shows, the strip opens under the prices and covers nothing. -->
   <div class="strip" id="strip">
     <div id="stale" class="stale-banner" role="alert" hidden></div>
     <div id="laptopalert" class="laptopalert" role="alert" hidden></div>
@@ -88,11 +97,13 @@
 <main>
   <div id="recordStrip" class="record-strip" aria-label="Live account record" hidden></div>
   <section id="liveCard" class="live-card" aria-label="Live trade"></section>
+  <section id="liveTiles" aria-label="The nine readings"></section>
+  <section id="liveSmall" aria-label="Today, levels and market"></section>
   <section id="srHistory" tabindex="-1" aria-label="Support and resistance · ranked scores" data-state="waiting">
     <div class="sr-ledger">
       <div class="sr-heading">
         <h2 id="srHistoryTitle">Support &amp; resistance · ranked scores</h2>
-        <button id="srRankMode" type="button" aria-pressed="false" hidden>Rank by points</button>
+        <button id="srRankMode" type="button" aria-pressed="false" hidden>Show weighted points</button>
         <span id="srCoverage"></span>
         <span id="srHistoryState">Waiting for data</span>
       </div>
@@ -103,7 +114,7 @@
             <caption class="sr-only">Five most positive Nifty scores. Strongest first. Prices belong to the first observation of that score.</caption>
             <thead><tr>
               <th scope="col">S/R score</th><th scope="col">Time · IST</th><th scope="col">Nifty spot</th>
-              <th scope="col">Futures</th><th scope="col">Fut. level</th><th scope="col">Strength</th>
+              <th scope="col">Futures</th><th scope="col">Futures level</th><th scope="col">Strength /100</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -115,7 +126,7 @@
             <caption class="sr-only">Five most negative Nifty scores. Strongest first. Prices belong to the first observation of that score.</caption>
             <thead><tr>
               <th scope="col">S/R score</th><th scope="col">Time · IST</th><th scope="col">Nifty spot</th>
-              <th scope="col">Futures</th><th scope="col">Fut. level</th><th scope="col">Strength</th>
+              <th scope="col">Futures</th><th scope="col">Futures level</th><th scope="col">Strength /100</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -126,10 +137,12 @@
       <div id="srReadingsKey">
         <span id="srRankClock">09:15 – 15:00 IST</span>
         <span>First time at each score</span>
-        <span>Strength out of 100</span>
+        <span>S/R score from −100 to +100</span>
+        <span>Level strength out of 100</span>
+        <span>% covered = how much of the evidence was there</span>
         <span>— missing, stale or clock ahead</span>
         <details><summary>How to read</summary>
-          <p>Rank by points uses the score × coverage × 15 / 100. A smaller reading with broad coverage can outrank a larger thin reading. Raw scores and points have separate top fives, each tracked by its own shadow book below. Both lists require at least 20% coverage. Switching this view leaves both books running.</p>
+          <p>The table shows the S/R score itself, from −100 to +100, exactly as it was measured. The small "% covered" under each score says how much of the evidence was available: a large score with little coverage is a thin reading. "Show weighted points" switches to the other list, score × coverage × 15 / 100, where a smaller reading with broad coverage can outrank a larger thin one. The two lists have separate top fives, each tracked by its own shadow book below. Both require at least 20% coverage. Switching this view leaves both books running.</p>
           <p>The highest positive and lowest negative Nifty scores are ranked separately, after 09:15 and before 15:00 IST. Each distinct score counts once, with its first timestamp, spot and futures. A zero belongs to neither list. The current score above continues updating after the rankings freeze.</p>
           <p>The optional futures level and its strength describe the tested support or resistance at that moment. Options can also contribute, even when the futures level is unavailable. The signed score combines futures and option premium evidence from −100 to +100. Coverage shows how much of the 15 available points has evidence. A strong score with little coverage contributes very little. None of these numbers is a win probability.</p>
           <p>After the 15:30 cash close only verified, unexpired derivatives can update the score. Spot then stays blank. Only observed scores count. Missing data can hide an extreme. Times describe the observations received by the displayed source.</p>
@@ -139,8 +152,6 @@
     <div id="srDay" class="sr-front" role="region" aria-label="Support and resistance · daily high and low">S/R · Waiting for an eligible reading between 09:15 and 15:00 IST</div>
   </section>
   <section id="srPaper" aria-label="S/R shadow books · raw and coverage-weighted">S/R shadow books · Waiting for raw and coverage-weighted readings</section>
-  <section id="liveTiles" aria-label="The nine readings"></section>
-  <section id="liveSmall" aria-label="Today, levels and market"></section>
 
   <section class="trades" id="sessionTrades" aria-label="Today's paper trades">
     <div class="sec-head"><h2>Today's paper trades</h2><span id="tstats"></span></div>

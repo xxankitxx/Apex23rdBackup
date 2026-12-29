@@ -1086,7 +1086,7 @@ def missing_dashboard_files(folder):
     parser.close()
     missing = {"/static/" + name for name in DASHBOARD_ASSETS - referenced}
     # The Node observer alone loads the pricing and paper-account code.
-    for name in referenced | {"insight-research.js", "sr-paper.js"}:
+    for name in referenced | {"insight-research.js", "sr-paper.js", "sr-level-books.js"}:
         path = os.path.join(folder, name)
         if not os.path.isfile(path) or not os.path.getsize(path):
             missing.add("/static/" + name)

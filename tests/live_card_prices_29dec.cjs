@@ -1,0 +1,150 @@
+// 29 Dec: the price board of the open trade (eight labelled prices) and the reach of the target by distance, without a browser.
+// Every figure is made up. Run: node tests/live_card_prices_29dec.cjs
+const A=require('assert'),fs=require('fs'),path=require('path'),S=path.join(__dirname,'..','apex','static');
+const w={performance:{now:()=>0}};for(const f of ['score-trail.js','live-card.js'])new Function('window',fs.readFileSync(path.join(S,f),'utf8'))(w);
+const L=w.ApexLiveCard;
+let bad=0,n=0;const test=(s,f)=>{n++;try{f();}catch(e){bad++;console.log('FAIL',s,'·',String(e.message).split('\n').slice(0,5).join(' '));}};
+const box=()=>{const o={};return {o,getItem:k=>o[k]??null,setItem(k,v){o[k]=v;}};};
+const g={};new Function('window',fs.readFileSync(path.join(__dirname,'live_card_25dec_states.js'),'utf8'))(g);const {STATES,RIG}=g;
+const T=RIG.T0;w.ApexBooks={name:c=>({apex_edge:'Pullback after a strong Nifty move',spot_orb45:"Break of the first 45 minutes' range"})[c]||c,short:c=>c};
+const ctl=(store=box())=>{let c=0;const k=L.control({store,clock:()=>c,wall:()=>T+c});return {k,store,step:(v,t,s)=>{if(s!=null)c=s;return k.step(v,t);}};};
+// the Pullback: bought 136.00 (rule price 135.70), target +20 % and stop −10 % of the rule price, 30 minutes at most
+const PB={entry:135.7,paid:136,now:140.1,bid:139.9,ask:140.3,best:151.2,premiumHigh:151.2,premiumLow:131.05,rangeSampled:true,target:162.84,stop:122.13,stopKind:'option',floorArms:null,heldS:430,leavesInS:1370};
+const view=(s,x={})=>({...RIG.view(RIG.FOR,{at:T+s}),cost:{rs:612.6,sell:300,even:136.857,est:false,basis:'sweep'},sale:{net:2359,units:715,of:715,ageMs:900},...x});
+const held=(s,x={},v={})=>ctl().step(view(s,v),RIG.trade({...PB,at:T+s,...x}),s).m;
+const by=(m,k)=>m.board.find(q=>q.k===k),say=q=>[q.label,q.text,q.tag,q.sub];
+
+test('Pullback held: eight tiles in the owner’s order, each with a label, a big figure and one short line',()=>{
+  const m=held(430),b=m.board;
+  A.deepEqual(b.map(q=>q.label),['BOUGHT AT','NOW','BEST SINCE BUY','LOWEST SINCE BUY','TARGET','STOP','BREAK-EVEN','IF SOLD NOW']);
+  A.deepEqual(say(b[0]),['BOUGHT AT','₹136.00','','Rule price ₹135.70']);
+  A.deepEqual(say(b[1]),['NOW','₹140.10','+3 %','Bid 139.90 · Ask 140.30']);A.equal(b[1].tone,'for');
+  A.deepEqual(say(b[2]),['BEST SINCE BUY','₹151.20','+11.2 %','observed']);A.equal(b[2].tone,'for');
+  A.deepEqual(say(b[3]),['LOWEST SINCE BUY','₹131.05','−3.6 %','observed']);A.equal(b[3].tone,'against');
+  A.deepEqual(say(b[4]),['TARGET','₹162.84','+20 %','₹22.74 away']);
+  A.deepEqual(say(b[5]),['STOP','₹122.13','−10 %','₹17.97 above it']);
+  A.deepEqual(say(b[6]),['BREAK-EVEN','₹136.86','','after charges · now ₹3.24 above']);
+  A.deepEqual(say(b[7]),['IF SOLD NOW','+₹2,359','+2.4 %','after all charges']);A.equal(b[7].tone,'for');
+  for(const q of b)for(const s of say(q))A.doesNotMatch(s,/undefined|NaN|null/);
+  A.equal(m.foot,'');A.equal(m.cash.cost,'Charges in and out ₹613');
+});
+test('chance to hit the target: (bid − stop) in (target − stop), said with both distances and marked as an estimate',()=>{
+  const h=held(430).hit,p=Math.round(100*(139.9-122.13)/(162.84-122.13));
+  A.equal(p,44);A.deepEqual([h.value,h.text],[44,'44 in 100']);
+  A.equal(h.basis,'By distance now: target ₹22.94 away, stop ₹17.77 away · from the bid 139.90');
+  A.equal(h.tag,'estimate · not yet checked against results');
+  // no bid: the last traded price stands in
+  const q=held(430,{bid:null,ask:null}).hit;A.equal(q.value,Math.round(100*(140.1-122.13)/(162.84-122.13)));A.match(q.basis,/from the last price$/);
+  // never 0 or 100, and the price moves it at once
+  A.equal(held(430,{bid:122,now:122.2}).hit.value,1);A.equal(held(430,{bid:163,now:163}).hit.value,99);
+  A.match(held(430,{bid:163,now:163}).hit.basis,/target reached/);
+  A.ok(held(430,{bid:150,now:150.2}).hit.value>held(430,{bid:130,now:130.2}).hit.value);
+  // a price that is not fresh says so
+  A.match(held(430,{state:'paused'}).hit.tag,/^estimate from the last price seen/);
+});
+test('the counted records stand beside it and are never mixed into the distance figure',()=>{
+  const chance={p:62.5,p_show:62.5,age:1,source:'held estimate',method:'summit_net_v1',basis:'pair',at:T+430,band:{n:80,won:50,days:18,low:51,high:73}};
+  const m=held(430,{chance,entryRace:{touch:60,target:28,stop:36,n:140,minutes:30,guide:false}});
+  A.equal(m.hit.entry,'At entry (counted record): 28 in 100 reach target, 36 stopped first · within 30 min');
+  A.equal(m.odds.value,'62.5%');A.equal(m.hit.value,44);
+  A.equal(held(430).hit.entry,'');A.match(held(430,{entryRace:{target:27.5,stop:40,guide:true}}).hit.entry,/27\.5 in 100 reach target, 40 stopped first · outside history$/);
+});
+test('Opening range held: the target is a Nifty level, said plainly; the chance uses Nifty points',()=>{
+  const OR={src:'spot_orb45',entry:149.9,paid:149.9,now:152.4,bid:152.2,ask:152.6,best:155,premiumHigh:155,premiumLow:147.3,target:null,targetNifty:25312.55,niftyToTarget:50.5,stop:134.91,stopKind:'option',stopEst:false,stopNifty:25495.75,niftyToStop:32,floor:null,floorArms:149.9*1.18};
+  const m=held(300,OR);
+  A.deepEqual(say(by(m,'target')),['TARGET · NIFTY','25,312.6','','51 pts away · no fixed option-price target']);
+  A.deepEqual(say(by(m,'stop')),['STOP','₹134.91','−10 %','₹17.49 above it · Nifty stop 25,495.8 · lock arms at ₹176.89']);
+  A.equal(m.hit.value,Math.round(100*32/(32+50.5)));A.equal(m.hit.text,'39 in 100');
+  A.equal(m.hit.basis,'By distance now: target 51 pts away on the Nifty · stop 32 pts away');
+  // the Nifty stop is the nearer one: it is the figure, the option price beside it is "about"
+  const ix=held(300,{...OR,stop:141.2,stopKind:'nifty',stopEst:true});
+  A.deepEqual(say(by(ix,'stop')).slice(0,2),['STOP · NIFTY','25,495.8']);A.match(by(ix,'stop').sub,/^32 pts away · option about ₹141\.20 · lock arms at ₹176\.89$/);
+  A.doesNotMatch(ix.hit.basis,/not counted/);
+  // the lock is armed: the floor is the stop, at its own price
+  const lk=held(300,{...OR,now:171.45,bid:171.2,best:186.4,premiumHigh:186.4,stop:167.76,stopKind:'floor',floor:167.76,floorArms:null,niftyToTarget:29});
+  A.deepEqual(say(by(lk,'stop')),['STOP · LOCKED FLOOR','₹167.76','+11.9 %','₹3.69 above it · Nifty stop 25,495.8']);
+  A.match(lk.hit.basis,/option floor nearer, about 7 pts of Nifty away$/);A.equal(lk.hit.value,Math.round(100*6.88/(6.88+29)));
+  // an option-price stop nearer than the Nifty stop is the one counted
+  const nr=held(300,{...OR,now:148.8,bid:148.8,stop:135.5,niftyToStop:122,niftyToTarget:61});A.equal(nr.hit.value,Math.round(100*26.6/(26.6+61)));A.match(nr.hit.basis,/option-price stop nearer, about 27 pts of Nifty away$/);
+  // an armed floor that is not the nearest stop is still named
+  A.match(by(held(300,{...OR,floor:140,floorArms:null}),'stop').sub,/floor ₹140\.00 armed$/);
+  // the Nifty is not known: no number, and the reason
+  const no=held(300,{...OR,niftyToTarget:null});A.deepEqual([no.hit.value,no.hit.text,no.hit.basis,no.hit.tag],[null,'—','Nifty distance to the target not known','']);
+  A.match(by(no,'target').sub,/^Nifty distance not known/);
+});
+test('missing bid, missing low, missing costs: a dash and a short reason, never a guess',()=>{
+  let m=held(430,{bid:null,ask:null});A.deepEqual(say(by(m,'now')),['NOW','₹140.10','+3 %','No bid · No ask']);
+  m=held(430,{premiumLow:null});A.deepEqual(say(by(m,'low')),['LOWEST SINCE BUY','—','','Not recorded yet']);A.equal(by(m,'best').text,'₹151.20');
+  m=held(430,{premiumHigh:null,best:null,premiumLow:null});A.deepEqual(say(by(m,'best')),['BEST SINCE BUY','—','','Not recorded yet']);
+  m=held(430,{rangeSampled:false});A.equal(by(m,'best').sub,'');
+  m=held(430,{},{cost:null});A.deepEqual(say(by(m,'even')),['BREAK-EVEN','—','','Charges not known yet']);
+  m=held(430,{},{sale:null});A.deepEqual(say(by(m,'sold')),['IF SOLD NOW','—','','Awaiting bids']);
+  m=held(430,{},{sale:{net:2359,units:715,of:715,ageMs:9000}});A.deepEqual(say(by(m,'sold')).slice(1),['—','','Bids out of date']);
+  m=held(430,{paid:null,entry:null});A.deepEqual(say(by(m,'paid')),['BOUGHT AT','—','','Fill price not received yet']);A.equal(by(m,'now').tag,'');
+  m=held(430,{state:'paused'});A.match(by(m,'now').sub,/^Last seen \d\d:\d\d:\d\d$/);
+  m=held(430,{entry:136});A.equal(by(m,'paid').sub,'715 units');
+  m=held(430,{now:136.2,bid:136},{});A.match(by(m,'even').sub,/now ₹0\.66 below$/);
+  m=held(430,{},{sale:{net:-1430,units:715,of:715,ageMs:900}});A.deepEqual([by(m,'sold').text,by(m,'sold').tag,by(m,'sold').tone],['−₹1,430','−1.5 %','against']);
+});
+test('target unknown or stop unknown: the tile and the chance say which is missing',()=>{
+  let m=held(430,{target:null});A.deepEqual(say(by(m,'target')),['TARGET','—','','No target set for this trade']);
+  A.deepEqual([m.hit.value,m.hit.text,m.hit.basis],[null,'—','No target set for this trade']);
+  m=held(430,{stop:null});A.deepEqual(say(by(m,'stop')),['STOP','—','','Stop not set yet']);
+  A.deepEqual([m.hit.value,m.hit.text,m.hit.basis],[null,'—','Stop not set yet, so no estimate']);
+  m=held(430,{stop:null,floorArms:160.126});A.equal(by(m,'stop').sub,'Stop not set yet · lock arms at ₹160.13');
+});
+test('time: how long held and the time of day it leaves by, steady from second to second',()=>{
+  const c=ctl(),t=s=>RIG.trade({...PB,at:T+s,heldS:s,leavesInS:1800-s});
+  const a=c.step(view(430),t(430),430).m.time,b=c.step(view(431),t(431),431.4).m.time;
+  A.match(a,/^Held 7m 10s · leaves by \d\d:\d\d · in 22m 50s$/);const by1=x=>/leaves by (\d\d:\d\d)/.exec(x)[1];A.equal(by1(a),by1(b));A.match(b,/^Held 7m 11s · /);
+  A.equal(held(430,{leavesInS:0}).time,'Held 7m 10s · leaves now');
+});
+test('the time of a new high or low is the time this tab saw it; a page opened in mid-trade claims none; a reload keeps it',()=>{
+  const c=ctl(),t=(s,x)=>RIG.trade({...PB,best:null,premiumHigh:137,premiumLow:135,at:T+s,heldS:s,...x});
+  let m=c.step(view(430),t(430),430).m;A.deepEqual([by(m,'best').sub,by(m,'low').sub],['observed','observed']);
+  m=c.step(view(440),t(440,{now:142,premiumHigh:142}),440).m;A.match(by(m,'best').sub,/^at \d\d:\d\d · observed$/);A.equal(by(m,'best').text,'₹142.00');A.equal(by(m,'low').sub,'observed');
+  c.k.save();m=ctl(c.store).step(view(450),t(450,{now:141,premiumHigh:142}),450).m;A.match(by(m,'best').sub,/^at \d\d:\d\d · observed$/);
+  m=ctl(c.store).step(view(450,{fill:T+445}),t(450,{fill:T+445,heldS:5,premiumHigh:140.1}),450).m;A.match(by(m,'best').sub,/^at \d\d:\d\d/);A.equal(by(m,'best').text,'₹140.10');
+});
+test('no trade open, a signal, a sale, the close: no board and no chance',()=>{
+  for(const q of ['start','flat','signal','sold','last','closed','shut']){const m=ctl().step(...STATES[q]).m;A.equal(m.board,null,q);A.equal(m.hit,null,q);}
+  for(const q of ['for','split','against','target','lock','index','missing','lost','paused','longname']){const m=ctl().step(...STATES[q]).m;A.equal(m.board.length,8,q);
+    for(const x of m.board){A.ok(x.label&&x.text,q);for(const s of say(x))A.doesNotMatch(s,/undefined|NaN|null/,q);}A.doesNotMatch(m.hit.text+m.hit.basis+m.hit.tag,/undefined|NaN|null/,q);A.ok(m.hit.value==null||m.hit.value>=1&&m.hit.value<=99,q);}
+});
+
+// ---- the page itself: a small stand-in for the browser, enough to mount the card and draw it
+function dom(html){
+  const mk=(tag,cls)=>{const e={tag,children:[],parent:null,dataset:{},style:{},_cls:cls||'',textContent:'',title:'',hidden:false,_a:{},addEventListener(){},setAttribute(k,v){this._a[k]=v;},getAttribute(k){return this._a[k];},
+    get className(){return this._cls;},set className(v){this._cls=v;},get firstElementChild(){return this.children[0]||null;},
+    querySelectorAll(sel){const out=[],parts=sel.trim().split(/\s+/).filter(p=>p!=='>'),hit=(n,p)=>p[0]==='.'?(' '+n._cls+' ').includes(' '+p.slice(1)+' '):n.tag===p;
+      const walk=n=>{for(const c of n.children){if(hit(c,parts[parts.length-1])){let a=c.parent,i=parts.length-2;while(i>=0&&a&&a!==this.parent){if(hit(a,parts[i]))i--;a=a.parent;}if(i<0)out.push(c);}walk(c);}};walk(this);return out;},
+    querySelector(sel){return this.querySelectorAll(sel)[0]||null;},
+    set innerHTML(h){this.children=[];let cur=this;for(const m of h.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>/g)){if(m[1])cur=cur.parent;else{const k=mk(m[2],(/class="([^"]*)"/.exec(m[3])||[])[1]);if(/\shidden(\s|$)/.test(m[3]))k.hidden=true;k.parent=cur;cur.children.push(k);cur=k;}}}};return e;};
+  const host=mk('section','');host.innerHTML=html||'';return host;
+}
+test('the card mounts and draws every state; a held trade fills all eight tiles and the chance, a flat one empties them',()=>{
+  const win={performance:{now:()=>0},innerWidth:1366};new Function('window',fs.readFileSync(path.join(S,'live-card.js'),'utf8'))(win);
+  const host=dom(''),ui=win.ApexLiveCard.mount(host,{watch:f=>f(1200),calm:()=>true});
+  const lis=host.querySelectorAll('.lc-board li');A.equal(lis.length,8);
+  const draw=(v,t,s)=>{let c=s;const r=win.ApexLiveCard.control({store:box(),clock:()=>c,wall:()=>T+c}).step(v,t);ui.draw(r.m,r.line,r.now);return r.m;};
+  const m=draw(view(430),RIG.trade({...PB,at:T+430,entryRace:{touch:60,target:28,stop:36}}),430);
+  A.deepEqual(lis.map(li=>li.children[0].textContent),m.board.map(q=>q.label));
+  A.deepEqual(lis.map(li=>li.children[1].children[0].textContent),['₹136.00','₹140.10','₹151.20','₹131.05','₹162.84','₹122.13','₹136.86','+₹2,359']);
+  A.deepEqual(lis.map(li=>li.dataset.k),['paid','now','best','low','target','stop','even','sold']);
+  const one=q=>host.querySelector(q);
+  A.equal(one('.lc-hitNum').textContent,'44 in 100');A.equal(one('.lc-hitPin').style.left,'44%');A.equal(one('.lc-hitBar').dataset.shown,'yes');
+  A.match(one('.lc-hitBasis').textContent,/^By distance now: target ₹22\.94 away, stop ₹17\.77 away/);A.match(one('.lc-race').textContent,/^At entry \(counted record\): 28 in 100/);
+  A.match(one('.lc-time').textContent,/leaves by/);A.equal(one('.lc').dataset.status,'held');A.equal(one('.lc-receipt').textContent,'');
+  for(const q of Object.keys(STATES)){const [v,t]=STATES[q];draw(v,t,5);}
+  draw(...STATES.flat,6);A.ok(lis.every(li=>li.children[1].children[0].textContent===''&&li.children[2].textContent===''));A.equal(one('.lc-hitNum').textContent,'');A.equal(one('.lc-hitBar').dataset.shown,'no');A.equal(one('.lc-race').textContent,'');
+  A.equal(one('.lc').dataset.status,'flat');
+});
+test('the stylesheet: the board is shown only while held, nothing under 12 px, no faded text',()=>{
+  const css=fs.readFileSync(path.join(S,'live-card.css'),'utf8'),sizes=[...css.matchAll(/font(?:-size)?:[^;{}]*?(\d+(?:\.\d+)?)px/g)].map(x=>+x[1]);
+  A.ok(Math.min(...sizes)>=12);A.doesNotMatch(css,/grayscale|saturate|opacity/);
+  A.match(css,/\.lc-prices \{ display:none; \}/);A.match(css,/\.lc\[data-status=held\] \.lc-prices \{ display:block;/);
+  const fig=/\.lc-board b \{[^}]*font:700 (\d+)px/.exec(css),lab=/\.lc-board small \{[^}]*font:700 (\d+)px/.exec(css),hit=/\.lc-hitNum \{[^}]*font:700 (\d+)px/.exec(css);
+  A.ok(+fig[1]>=20&&+lab[1]>=12&&+hit[1]>=30);for(const x of css.matchAll(/\.lc-board b \{ font-size:(\d+)px/g))A.ok(+x[1]>=20);
+  const js=fs.readFileSync(path.join(S,'live-card.js'),'utf8');A.doesNotMatch(js,/lc-paidHere|lc-print"|lc-quote|lc-market/);
+});
+console.log(bad?bad+' of '+n+' FAILED':'PASS '+n+' price-board cases');process.exit(bad?1:0);

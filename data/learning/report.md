@@ -1,23 +1,23 @@
-# ApexOptions — learning report (2026-12-28)
+# ApexOptions — learning report (2026-12-29)
 
 Unit: return on premium per trade, % (all-in sizing). Day = log growth of the compounded trades, 100·Σln(1+r).
 
 ## Scoreboard — champion `conductor`
-197 trades since 2026-11-09, Σ +149.8 %. GO line 1244.4, KILL line -314.7 → **COLLECTING**. Observed sd 17.1 % vs assumed 30 %.
+199 trades since 2026-11-09, Σ +188.1 %. GO line 1246.9, KILL line -312.2 → **COLLECTING**. Observed sd 17.1 % vs assumed 30 %.
 
 ### Observers (report only — they change no decision; owner items O-8 / O-9)
 
-- Champion #6 since registration (2026-10-17); evening looks: 33 for this champion, 47 since registration. Every new champion and every look is another chance at a false GO.
-- Wald lines with the observed sd 17.1 % (assumed 30 %): GO 569.7, KILL 64.5 → would be **COLLECTING**.
-- SPRT on per-trade 100·ln(1+r): Σ -88.4 (mean -0.45/trade) vs GO 1244.4 / KILL -314.7 → would be **COLLECTING**.
-- Betting e-value against "mean ≤ 0" (returns clipped to [−100, +300] %, λ mixture 0.05, 0.1, 0.2, 0.4, 0.8): **1.06** — ≥ 20 would reject at 5 % under any number of looks.
+- Champion #6 since registration (2026-10-17); evening looks: 34 for this champion, 48 since registration. Every new champion and every look is another chance at a false GO.
+- Wald lines with the observed sd 17.1 % (assumed 30 %): GO 572.8, KILL 66.6 → would be **COLLECTING**.
+- SPRT on per-trade 100·ln(1+r): Σ -53.4 (mean -0.27/trade) vs GO 1246.9 / KILL -312.2 → would be **COLLECTING**.
+- Betting e-value against "mean ≤ 0" (returns clipped to [−100, +300] %, λ mixture 0.05, 0.1, 0.2, 0.4, 0.8): **1.18** — ≥ 20 would reject at 5 % under any number of looks.
 
 Day-level conditions for GO (§9.2; not wired into GO — owner item O-8e). Day = Σ ret% of the champion's trades since it took over; ≥ 1 trend day is not measured here:
 
-- [x] ≥ 15 sessions (33)
-- [x] ≥ 2 expiry days (7)
-- [ ] every leave-one-day-out mean > 0
-- [ ] total > 0 with the best day dropped
+- [x] ≥ 15 sessions (34)
+- [x] ≥ 2 expiry days (8)
+- [x] every leave-one-day-out mean > 0
+- [x] total > 0 with the best day dropped
 - [ ] no single day > 40 % of the total
 - [x] ≥ 50 % of days net-green
 - [ ] beats every control (0/3)
@@ -26,195 +26,195 @@ Day-level conditions for GO (§9.2; not wired into GO — owner item O-8e). Day 
 
 | variant | days | mean diff/day % | t | t needed | LODO | passing evenings |
 |---|---|---|---|---|---|---|
-| m1.5_s0.4 | 33 | +2.36 | 0.36 | 3.80 | no | 0 |
-| m1.5_s0.5 | 33 | +3.69 | 0.58 | 3.80 | yes | 0 |
-| m1.5_s0.6 | 33 | +4.29 | 0.65 | 3.80 | yes | 0 |
-| m2.0_s0.4 | 33 | +2.36 | 0.36 | 3.80 | no | 0 |
-| m2.0_s0.5 | 33 | +3.69 | 0.58 | 3.80 | yes | 0 |
-| m2.0_s0.6 | 33 | +4.29 | 0.65 | 3.80 | yes | 0 |
-| m2.5_s0.4 | 33 | +2.45 | 0.38 | 3.80 | no | 0 |
-| m2.5_s0.5 | 33 | +3.69 | 0.58 | 3.80 | yes | 0 |
-| m2.5_s0.6 | 33 | +4.29 | 0.65 | 3.80 | yes | 0 |
-| gap3_s0.4 | 33 | +3.70 | 0.55 | 3.80 | yes | 0 |
-| gap5_s0.4 | 33 | +2.64 | 0.40 | 3.80 | no | 0 |
-| m2.0_s0.5_bookexit | 33 | +3.52 | 0.52 | 3.80 | yes | 0 |
-| straddle_spike | 33 | -0.56 | -0.08 | 3.80 | no | 0 |
-| m2.0_s0.5_ivinterp | 33 | +3.69 | 0.58 | 3.80 | yes | 0 |
-| m2.0_s0.5_novol | 33 | +2.22 | 0.36 | 3.80 | no | 0 |
-| m2.0_s0.5_trend | 33 | +4.32 | 0.70 | 3.80 | yes | 0 |
-| spot_dc12_t12 | 33 | +1.53 | 0.19 | 3.80 | no | 0 |
-| spot_dc12_t12_first | 33 | -10.18 | -1.39 | 3.80 | no | 0 |
-| spot_dc12_t12_1130 | 33 | -2.84 | -0.42 | 3.80 | no | 0 |
-| spot_dc12_t12_nolock | 33 | -0.86 | -0.11 | 3.80 | no | 0 |
-| spot_pb45 | 33 | -8.02 | -0.78 | 3.80 | no | 0 |
-| spot_dual | 33 | -5.29 | -0.57 | 3.80 | no | 0 |
-| spot_dual_rg | 33 | -2.19 | -0.25 | 3.80 | no | 0 |
-| spot_dual_lvl | 33 | -1.08 | -0.13 | 3.80 | no | 0 |
-| spot_ft_prem10 | 33 | -9.62 | -0.96 | 3.80 | no | 0 |
-| spot_orb45 | 33 | +2.97 | 0.44 | 3.80 | no | 0 |
-| m2.0_s0.5_d20 | 33 | +2.74 | 0.40 | 3.80 | no | 0 |
-| m2.0_s0.5_tvfast | 33 | +3.81 | 0.59 | 3.80 | yes | 0 |
-| fade_switch | 33 | -3.06 | -0.32 | 3.80 | no | 0 |
-| n01_absorb | 32 | +1.90 | 0.26 | 3.81 | no | 0 |
-| n01_release | 32 | +4.48 | 0.66 | 3.81 | yes | 0 |
-| n01_ctl_price | 32 | -22.85 | -2.26 | 3.81 | no | 0 |
-| n01_ctl_flow | 32 | -0.21 | -0.03 | 3.81 | no | 0 |
-| n02_relax | 32 | +3.23 | 0.43 | 3.81 | no | 0 |
-| n02_ctl_mr | 32 | +5.72 | 0.74 | 3.81 | yes | 0 |
-| n06_lead | 32 | +3.82 | 0.58 | 3.81 | yes | 0 |
-| n06_ctl_breadth | 32 | -29.83 | -2.01 | 3.81 | no | 0 |
-| n01_ctl_price_ind | 32 | -21.99 | -2.18 | 3.81 | no | 0 |
-| s01_transmit | 32 | +1.96 | 0.26 | 3.81 | no | 0 |
-| s01_ctl_cash | 32 | +6.62 | 0.90 | 3.81 | yes | 0 |
-| s01_ctl_sfut | 32 | +4.61 | 0.74 | 3.81 | yes | 0 |
-| s03_recruit | 32 | -3.08 | -0.38 | 3.81 | no | 0 |
-| p02_clock | 32 | +4.21 | 0.47 | 3.81 | no | 0 |
-| p02_top1 | 32 | +2.17 | 0.36 | 3.81 | no | 0 |
-| p02_ctl_mom | 32 | -0.71 | -0.08 | 3.81 | no | 0 |
-| p05_adaptive | 32 | +6.44 | 0.77 | 3.81 | yes | 0 |
-| apex_edge | 33 | +9.96 | 1.40 | 3.80 | yes | 0 |
-| edge_gate_only | 33 | +0.88 | 0.11 | 3.80 | no | 0 |
-| edge_bracket_only | 33 | +8.10 | 1.12 | 3.80 | yes | 0 |
-| edge_breakout | 33 | -0.38 | -0.05 | 3.80 | no | 0 |
-| edge_gate_trail | 33 | +4.09 | 0.55 | 3.80 | yes | 0 |
-| lvl_trail | 33 | +1.46 | 0.19 | 3.80 | no | 0 |
-| lvl_trail_re | 33 | +0.75 | 0.10 | 3.80 | no | 0 |
-| lvl_trail_rx | 33 | +1.27 | 0.16 | 3.80 | no | 0 |
-| lvl_trail_rx_c10 | 33 | +2.37 | 0.29 | 3.80 | no | 0 |
-| lvl_trail_rx_be | 33 | +2.47 | 0.32 | 3.80 | no | 0 |
-| lvl_trail_be | 33 | +2.67 | 0.35 | 3.80 | no | 0 |
-| t28_d46 | 33 | -0.34 | -0.04 | 3.80 | no | 0 |
-| t28_gap | 33 | +0.40 | 0.05 | 3.80 | no | 0 |
-| t28_dur20 | 33 | -0.85 | -0.11 | 3.80 | no | 0 |
-| t28_ts | 33 | +1.67 | 0.21 | 3.80 | no | 0 |
-| t28_fill | 33 | +5.93 | 0.61 | 3.80 | yes | 0 |
-| t28_core | 33 | -1.91 | -0.25 | 3.80 | no | 0 |
-| t28_core_fill | 33 | -3.01 | -0.33 | 3.80 | no | 0 |
-| t28_all | 33 | -3.98 | -0.46 | 3.80 | no | 0 |
-| t28_d46_fill | 33 | +0.49 | 0.05 | 3.80 | no | 0 |
-| t28_gap_ts | 33 | +1.32 | 0.17 | 3.80 | no | 0 |
-| t28_ivfall | 33 | +2.80 | 0.36 | 3.80 | no | 0 |
-| t28_bidpile | 33 | -0.66 | -0.09 | 3.80 | no | 0 |
-| t28_st20 | 33 | -0.17 | -0.02 | 3.80 | no | 0 |
-| t28_nohigh | 33 | +3.11 | 0.41 | 3.80 | no | 0 |
-| t28_req | 33 | +1.92 | 0.24 | 3.80 | no | 0 |
-| t28_cheap | 33 | +2.09 | 0.24 | 3.80 | no | 0 |
-| t28_cheapK | 33 | +1.67 | 0.21 | 3.80 | no | 0 |
-| t28_fwd | 33 | -4.57 | -0.58 | 3.80 | no | 0 |
-| t28_mh15 | 33 | +3.04 | 0.41 | 3.80 | no | 0 |
-| t28_tt8 | 33 | +3.85 | 0.49 | 3.80 | no | 0 |
-| c20_8x | 33 | -3.82 | -0.59 | 3.80 | no | 0 |
-| c20_9x | 33 | -1.38 | -0.23 | 3.80 | no | 0 |
-| c20_9t | 33 | -1.56 | -0.36 | 3.80 | no | 0 |
-| c20_9v | 33 | -1.09 | -0.18 | 3.80 | no | 0 |
-| c20_9e | 33 | -4.79 | -0.64 | 3.80 | no | 0 |
-| c20_9h | 33 | -4.37 | -0.69 | 3.80 | no | 0 |
-| c20_9s | 33 | +0.24 | 0.04 | 3.80 | no | 0 |
-| c20_9y | 33 | +0.09 | 0.02 | 3.80 | no | 0 |
-| spot_dc12_t12_r002 | 33 | +5.84 | 0.76 | 3.80 | yes | 0 |
-| spot_pb45_r002 | 33 | +2.65 | 0.29 | 3.80 | no | 0 |
-| spot_orb45_r002 | 33 | +3.59 | 0.57 | 3.80 | yes | 0 |
-| m1.5_s0.4_r002 | 33 | +2.74 | 0.42 | 3.80 | no | 0 |
-| gap3_s0.4_r002 | 33 | +3.29 | 0.49 | 3.80 | yes | 0 |
-| fade_switch_r002 | 33 | +2.34 | 0.24 | 3.80 | no | 0 |
-| c20_9x_r002 | 33 | +1.85 | 0.32 | 3.80 | no | 0 |
-| spot_dc12_t12_first_r003 | 33 | -10.31 | -1.35 | 3.80 | no | 0 |
-| spot_orb45_r003 | 33 | +3.75 | 0.57 | 3.80 | yes | 0 |
-| m1.5_s0.4_r003 | 33 | +2.39 | 0.37 | 3.80 | no | 0 |
-| gap3_s0.4_r003 | 33 | +3.70 | 0.55 | 3.80 | yes | 0 |
-| c20_9x_r004 | 33 | +0.23 | 0.04 | 3.80 | no | 0 |
-| spot_orb45_r005 | 33 | +2.97 | 0.44 | 3.80 | no | 0 |
-| fx_c20_9y | 32 | +1.75 | 0.28 | 3.81 | no | 0 |
-| fr_c20_9y | 32 | -0.00 | -0.00 | 3.81 | no | 0 |
-| rx_c20_9y | 31 | +1.20 | 0.21 | 3.82 | no | 0 |
-| tp_c20_9y | 29 | +1.07 | 0.17 | 3.86 | no | 0 |
-| pgb_c20_9y | 29 | +1.66 | 0.28 | 3.86 | no | 0 |
-| pm_c20_9y | 29 | +3.49 | 0.65 | 3.86 | yes | 0 |
-| conductor_sl | 29 | +0.69 | 0.15 | 3.86 | no | 0 |
-| conductor_wp60 | 29 | +1.44 | 0.24 | 3.86 | no | 0 |
-| thr_sis | 29 | -7.80 | -0.97 | 3.86 | no | 0 |
-| thr_hw | 29 | -2.25 | -0.27 | 3.86 | no | 0 |
-| st15_c20_9y | 29 | +0.57 | 0.10 | 3.86 | no | 0 |
-| conductor_d1 | 29 | -12.82 | -2.35 | 3.86 | no | 0 |
-| fade20 | 29 | +3.34 | 0.45 | 3.86 | no | 0 |
-| fade60 | 29 | +1.93 | 0.26 | 3.86 | no | 0 |
-| conductor_fd | 29 | -0.20 | -0.04 | 3.86 | no | 0 |
-| orbfade | 29 | +6.10 | 0.78 | 3.86 | yes | 0 |
-| conductor_fo | 29 | +1.55 | 0.21 | 3.86 | no | 0 |
-| fade60x | 29 | +5.16 | 0.73 | 3.86 | yes | 0 |
-| fade3x | 29 | +3.26 | 0.40 | 3.86 | no | 0 |
-| conductor_xs | 29 | -2.50 | -0.54 | 3.86 | no | 0 |
-| conductor_rt | 29 | -1.74 | -0.36 | 3.86 | no | 0 |
-| lw_c20_9y | 29 | +1.44 | 0.24 | 3.86 | no | 0 |
-| conductor_v1 | 28 | -2.27 | -0.32 | 3.87 | no | 0 |
-| conductor_candidate | 28 | -0.03 | -0.01 | 3.87 | no | 0 |
-| ts_c20_9y | 28 | -0.24 | -0.04 | 3.87 | no | 0 |
-| conductor_m | 28 | -2.59 | -0.54 | 3.87 | no | 0 |
-| conductor_g1 | 28 | -2.09 | -0.43 | 3.87 | no | 0 |
-| conductor_g2 | 28 | -5.86 | -0.82 | 3.87 | no | 0 |
-| conductor_g3 | 28 | -2.63 | -0.48 | 3.87 | no | 0 |
-| conductor_g4 | 28 | -0.22 | -0.04 | 3.87 | no | 0 |
-| conductor_f1 | 28 | -1.91 | -0.37 | 3.87 | no | 0 |
-| conductor_f2 | 28 | -2.59 | -0.54 | 3.87 | no | 0 |
-| conductor_f3 | 28 | -0.57 | -0.10 | 3.87 | no | 0 |
-| conductor_f4 | 28 | -2.95 | -0.52 | 3.87 | no | 0 |
-| conductor_f5 | 28 | -3.35 | -0.66 | 3.87 | no | 0 |
-| conductor_f6 | 28 | -2.00 | -0.42 | 3.87 | no | 0 |
-| conductor_ts | 28 | +1.98 | 0.31 | 3.87 | no | 0 |
-| conductor_alt | 28 | -1.89 | -0.38 | 3.87 | no | 0 |
-| sq_expand | 28 | +5.72 | 0.87 | 3.87 | yes | 0 |
-| rev_fbreak | 28 | +3.10 | 0.38 | 3.87 | no | 0 |
-| ch_break | 27 | +4.80 | 0.73 | 3.89 | yes | 0 |
-| adv_expand | 24 | -7.18 | -0.70 | 3.96 | no | 0 |
-| conductor_f7 | 28 | -1.59 | -0.31 | 3.87 | no | 0 |
-| conductor_f8 | 28 | -2.31 | -0.43 | 3.87 | no | 0 |
-| conductor_nd | 24 | +2.83 | 0.29 | 3.96 | no | 0 |
-| conductor_rg | 24 | +5.38 | 1.22 | 3.96 | yes | 0 |
-| conductor_av | 15 | +12.18 | 1.68 | 4.39 | yes | 0 |
-| conductor_cy | 10 | +6.23 | 0.79 | 5.13 | yes | 0 |
-| conductor_p1 | 10 | -1.92 | -0.22 | 5.13 | no | 0 |
-| conductor_fl | 10 | +2.03 | 0.35 | 5.13 | no | 0 |
-| conductor_c9s | 10 | +4.74 | 0.62 | 5.13 | no | 0 |
-| conductor_cxe | 8 | +9.51 | 0.99 | 5.87 | yes | 0 |
-| conductor_four | 8 | +8.48 | 0.88 | 5.87 | yes | 0 |
-| conductor_alpha | 8 | +2.87 | 0.26 | 5.87 | no | 0 |
-| conductor_s17 | 6 | -6.49 | -1.00 | 7.62 | no | 0 |
-| conductor_pf | 2 | -27.49 | -2.57 | 50.00 | no | 0 |
-| conductor_p4 | 2 | -0.00 | -0.00 | 50.00 | no | 0 |
-| conductor_pp | 2 | +1.44 | 0.25 | 50.00 | no | 0 |
-| conductor_pl | 1 | +0.00 | 0.00 | inf | no | 0 |
-| mem_brk | 7 | +7.37 | 0.64 | 6.53 | yes | 0 |
-| itm_vw | 15 | +2.54 | 0.23 | 4.39 | no | 0 |
-| ec_noise_brk | 10 | +4.39 | 0.54 | 5.13 | yes | 0 |
-| noise_brk | 18 | +2.12 | 0.31 | 4.19 | no | 0 |
-| conductor_y23 | 2 | -19.48 | -1.00 | 50.00 | no | 0 |
+| m1.5_s0.4 | 34 | +1.26 | 0.20 | 3.78 | no | 0 |
+| m1.5_s0.5 | 34 | +2.56 | 0.41 | 3.78 | no | 0 |
+| m1.5_s0.6 | 34 | +3.14 | 0.49 | 3.78 | yes | 0 |
+| m2.0_s0.4 | 34 | +1.26 | 0.20 | 3.78 | no | 0 |
+| m2.0_s0.5 | 34 | +2.56 | 0.41 | 3.78 | no | 0 |
+| m2.0_s0.6 | 34 | +3.14 | 0.49 | 3.78 | yes | 0 |
+| m2.5_s0.4 | 34 | +1.35 | 0.21 | 3.78 | no | 0 |
+| m2.5_s0.5 | 34 | +2.56 | 0.41 | 3.78 | no | 0 |
+| m2.5_s0.6 | 34 | +3.14 | 0.49 | 3.78 | yes | 0 |
+| gap3_s0.4 | 34 | +2.56 | 0.39 | 3.78 | no | 0 |
+| gap5_s0.4 | 34 | +1.53 | 0.23 | 3.78 | no | 0 |
+| m2.0_s0.5_bookexit | 34 | +2.38 | 0.36 | 3.78 | no | 0 |
+| straddle_spike | 34 | +1.07 | 0.14 | 3.78 | no | 0 |
+| m2.0_s0.5_ivinterp | 34 | +2.56 | 0.41 | 3.78 | no | 0 |
+| m2.0_s0.5_novol | 34 | +1.46 | 0.24 | 3.78 | no | 0 |
+| m2.0_s0.5_trend | 34 | +3.17 | 0.52 | 3.78 | yes | 0 |
+| spot_dc12_t12 | 34 | +1.53 | 0.20 | 3.78 | no | 0 |
+| spot_dc12_t12_first | 34 | -11.61 | -1.60 | 3.78 | no | 0 |
+| spot_dc12_t12_1130 | 34 | -3.98 | -0.59 | 3.78 | no | 0 |
+| spot_dc12_t12_nolock | 34 | -1.40 | -0.18 | 3.78 | no | 0 |
+| spot_pb45 | 34 | -11.21 | -1.07 | 3.78 | no | 0 |
+| spot_dual | 34 | -5.09 | -0.57 | 3.78 | no | 0 |
+| spot_dual_rg | 34 | -2.08 | -0.24 | 3.78 | no | 0 |
+| spot_dual_lvl | 34 | -1.06 | -0.13 | 3.78 | no | 0 |
+| spot_ft_prem10 | 34 | -10.40 | -1.06 | 3.78 | no | 0 |
+| spot_orb45 | 34 | +2.28 | 0.35 | 3.78 | no | 0 |
+| m2.0_s0.5_d20 | 34 | +1.63 | 0.24 | 3.78 | no | 0 |
+| m2.0_s0.5_tvfast | 34 | +2.67 | 0.42 | 3.78 | no | 0 |
+| fade_switch | 34 | -3.35 | -0.36 | 3.78 | no | 0 |
+| n01_absorb | 33 | +0.54 | 0.07 | 3.80 | no | 0 |
+| n01_release | 33 | +3.26 | 0.49 | 3.80 | yes | 0 |
+| n01_ctl_price | 33 | -23.17 | -2.36 | 3.80 | no | 0 |
+| n01_ctl_flow | 33 | -1.83 | -0.28 | 3.80 | no | 0 |
+| n02_relax | 33 | +2.07 | 0.28 | 3.80 | no | 0 |
+| n02_ctl_mr | 33 | +1.91 | 0.23 | 3.80 | no | 0 |
+| n06_lead | 33 | +2.64 | 0.41 | 3.80 | no | 0 |
+| n06_ctl_breadth | 33 | -29.96 | -2.08 | 3.80 | no | 0 |
+| n01_ctl_price_ind | 33 | -22.34 | -2.28 | 3.80 | no | 0 |
+| s01_transmit | 33 | +0.38 | 0.05 | 3.80 | no | 0 |
+| s01_ctl_cash | 33 | +4.32 | 0.58 | 3.80 | yes | 0 |
+| s01_ctl_sfut | 33 | +2.57 | 0.40 | 3.80 | yes | 0 |
+| s03_recruit | 33 | -3.34 | -0.42 | 3.80 | no | 0 |
+| p02_clock | 33 | +4.82 | 0.55 | 3.80 | yes | 0 |
+| p02_top1 | 33 | +1.13 | 0.19 | 3.80 | no | 0 |
+| p02_ctl_mom | 33 | -2.29 | -0.27 | 3.80 | no | 0 |
+| p05_adaptive | 33 | +4.86 | 0.59 | 3.80 | yes | 0 |
+| apex_edge | 34 | +9.23 | 1.33 | 3.78 | yes | 0 |
+| edge_gate_only | 34 | -0.23 | -0.03 | 3.78 | no | 0 |
+| edge_bracket_only | 34 | +8.22 | 1.17 | 3.78 | yes | 0 |
+| edge_breakout | 34 | -0.80 | -0.11 | 3.78 | no | 0 |
+| edge_gate_trail | 34 | +2.88 | 0.40 | 3.78 | yes | 0 |
+| lvl_trail | 34 | +0.87 | 0.12 | 3.78 | no | 0 |
+| lvl_trail_re | 34 | -0.87 | -0.11 | 3.78 | no | 0 |
+| lvl_trail_rx | 34 | -0.37 | -0.05 | 3.78 | no | 0 |
+| lvl_trail_rx_c10 | 34 | +0.71 | 0.09 | 3.78 | no | 0 |
+| lvl_trail_rx_be | 34 | +0.80 | 0.10 | 3.78 | no | 0 |
+| lvl_trail_be | 34 | +2.04 | 0.28 | 3.78 | no | 0 |
+| t28_d46 | 34 | -1.93 | -0.24 | 3.78 | no | 0 |
+| t28_gap | 34 | -1.21 | -0.16 | 3.78 | no | 0 |
+| t28_dur20 | 34 | -2.43 | -0.32 | 3.78 | no | 0 |
+| t28_ts | 34 | +0.03 | 0.00 | 3.78 | no | 0 |
+| t28_fill | 34 | +4.22 | 0.44 | 3.78 | yes | 0 |
+| t28_core | 34 | -3.45 | -0.45 | 3.78 | no | 0 |
+| t28_core_fill | 34 | -4.52 | -0.51 | 3.78 | no | 0 |
+| t28_all | 34 | -5.46 | -0.64 | 3.78 | no | 0 |
+| t28_d46_fill | 34 | -1.13 | -0.13 | 3.78 | no | 0 |
+| t28_gap_ts | 34 | -0.31 | -0.04 | 3.78 | no | 0 |
+| t28_ivfall | 34 | +1.18 | 0.15 | 3.78 | no | 0 |
+| t28_bidpile | 34 | -2.24 | -0.29 | 3.78 | no | 0 |
+| t28_st20 | 34 | -1.39 | -0.17 | 3.78 | no | 0 |
+| t28_nohigh | 34 | +1.63 | 0.22 | 3.78 | no | 0 |
+| t28_req | 34 | -0.50 | -0.06 | 3.78 | no | 0 |
+| t28_cheap | 34 | +0.18 | 0.02 | 3.78 | no | 0 |
+| t28_cheapK | 34 | -0.29 | -0.04 | 3.78 | no | 0 |
+| t28_fwd | 34 | -4.74 | -0.62 | 3.78 | no | 0 |
+| t28_mh15 | 34 | +1.35 | 0.18 | 3.78 | no | 0 |
+| t28_tt8 | 34 | +2.26 | 0.29 | 3.78 | no | 0 |
+| c20_8x | 34 | -3.66 | -0.58 | 3.78 | no | 0 |
+| c20_9x | 34 | -0.92 | -0.16 | 3.78 | no | 0 |
+| c20_9t | 34 | -2.16 | -0.51 | 3.78 | no | 0 |
+| c20_9v | 34 | -0.65 | -0.11 | 3.78 | no | 0 |
+| c20_9e | 34 | -6.30 | -0.85 | 3.78 | no | 0 |
+| c20_9h | 34 | -3.77 | -0.61 | 3.78 | no | 0 |
+| c20_9s | 34 | +0.65 | 0.12 | 3.78 | no | 0 |
+| c20_9y | 34 | +0.50 | 0.10 | 3.78 | no | 0 |
+| spot_dc12_t12_r002 | 34 | +5.71 | 0.77 | 3.78 | yes | 0 |
+| spot_pb45_r002 | 34 | -0.86 | -0.09 | 3.78 | no | 0 |
+| spot_orb45_r002 | 34 | +2.89 | 0.47 | 3.78 | no | 0 |
+| m1.5_s0.4_r002 | 34 | +1.63 | 0.25 | 3.78 | no | 0 |
+| gap3_s0.4_r002 | 34 | +2.17 | 0.33 | 3.78 | no | 0 |
+| fade_switch_r002 | 34 | +1.90 | 0.20 | 3.78 | no | 0 |
+| c20_9x_r002 | 34 | +2.21 | 0.39 | 3.78 | no | 0 |
+| spot_dc12_t12_first_r003 | 34 | -12.32 | -1.61 | 3.78 | no | 0 |
+| spot_orb45_r003 | 34 | +3.04 | 0.47 | 3.78 | no | 0 |
+| m1.5_s0.4_r003 | 34 | +1.29 | 0.20 | 3.78 | no | 0 |
+| gap3_s0.4_r003 | 34 | +2.56 | 0.39 | 3.78 | no | 0 |
+| c20_9x_r004 | 34 | +0.64 | 0.11 | 3.78 | no | 0 |
+| spot_orb45_r005 | 34 | +2.28 | 0.35 | 3.78 | no | 0 |
+| fx_c20_9y | 33 | +0.93 | 0.15 | 3.80 | no | 0 |
+| fr_c20_9y | 33 | +0.47 | 0.08 | 3.80 | no | 0 |
+| rx_c20_9y | 32 | +1.60 | 0.29 | 3.81 | no | 0 |
+| tp_c20_9y | 30 | +1.41 | 0.23 | 3.84 | no | 0 |
+| pgb_c20_9y | 30 | +2.07 | 0.36 | 3.84 | no | 0 |
+| pm_c20_9y | 30 | +3.94 | 0.75 | 3.84 | yes | 0 |
+| conductor_sl | 30 | -1.46 | -0.30 | 3.84 | no | 0 |
+| conductor_wp60 | 30 | +0.60 | 0.10 | 3.84 | no | 0 |
+| thr_sis | 30 | -8.70 | -1.11 | 3.84 | no | 0 |
+| thr_hw | 30 | -3.34 | -0.40 | 3.84 | no | 0 |
+| st15_c20_9y | 30 | +1.02 | 0.18 | 3.84 | no | 0 |
+| conductor_d1 | 30 | -11.53 | -2.13 | 3.84 | no | 0 |
+| fade20 | 30 | +2.07 | 0.28 | 3.84 | no | 0 |
+| fade60 | 30 | +0.70 | 0.10 | 3.84 | no | 0 |
+| conductor_fd | 30 | +0.67 | 0.13 | 3.84 | no | 0 |
+| orbfade | 30 | +4.73 | 0.62 | 3.84 | yes | 0 |
+| conductor_fo | 30 | +0.34 | 0.05 | 3.84 | no | 0 |
+| fade60x | 30 | +3.82 | 0.55 | 3.84 | yes | 0 |
+| fade3x | 30 | +1.40 | 0.17 | 3.84 | no | 0 |
+| conductor_xs | 30 | -1.55 | -0.34 | 3.84 | no | 0 |
+| conductor_rt | 30 | -0.82 | -0.17 | 3.84 | no | 0 |
+| lw_c20_9y | 30 | +1.86 | 0.32 | 3.84 | no | 0 |
+| conductor_v1 | 29 | -1.71 | -0.25 | 3.86 | no | 0 |
+| conductor_candidate | 29 | -0.42 | -0.07 | 3.86 | no | 0 |
+| ts_c20_9y | 29 | +0.16 | 0.03 | 3.86 | no | 0 |
+| conductor_m | 29 | -1.60 | -0.34 | 3.86 | no | 0 |
+| conductor_g1 | 29 | -1.13 | -0.24 | 3.86 | no | 0 |
+| conductor_g2 | 29 | -5.43 | -0.78 | 3.86 | no | 0 |
+| conductor_g3 | 29 | -2.14 | -0.40 | 3.86 | no | 0 |
+| conductor_g4 | 29 | +0.69 | 0.13 | 3.86 | no | 0 |
+| conductor_f1 | 29 | -3.88 | -0.73 | 3.86 | no | 0 |
+| conductor_f2 | 29 | -1.60 | -0.34 | 3.86 | no | 0 |
+| conductor_f3 | 29 | -1.45 | -0.26 | 3.86 | no | 0 |
+| conductor_f4 | 29 | -1.95 | -0.35 | 3.86 | no | 0 |
+| conductor_f5 | 29 | -1.62 | -0.31 | 3.86 | no | 0 |
+| conductor_f6 | 29 | -0.60 | -0.13 | 3.86 | no | 0 |
+| conductor_ts | 29 | +2.81 | 0.45 | 3.86 | no | 0 |
+| conductor_alt | 29 | -0.93 | -0.19 | 3.86 | no | 0 |
+| sq_expand | 29 | +5.20 | 0.82 | 3.86 | yes | 0 |
+| rev_fbreak | 29 | +1.79 | 0.22 | 3.86 | no | 0 |
+| ch_break | 28 | +3.55 | 0.55 | 3.87 | no | 0 |
+| adv_expand | 25 | -11.48 | -1.07 | 3.94 | no | 0 |
+| conductor_f7 | 29 | -0.37 | -0.07 | 3.86 | no | 0 |
+| conductor_f8 | 29 | -1.33 | -0.25 | 3.86 | no | 0 |
+| conductor_nd | 25 | +1.32 | 0.14 | 3.94 | no | 0 |
+| conductor_rg | 25 | +3.17 | 0.66 | 3.94 | yes | 0 |
+| conductor_av | 16 | +7.97 | 1.00 | 4.31 | yes | 0 |
+| conductor_cy | 11 | +1.11 | 0.13 | 4.91 | no | 0 |
+| conductor_p1 | 11 | -5.98 | -0.67 | 4.91 | no | 0 |
+| conductor_fl | 11 | -2.71 | -0.38 | 4.91 | no | 0 |
+| conductor_c9s | 11 | -0.24 | -0.03 | 4.91 | no | 0 |
+| conductor_cxe | 9 | +2.89 | 0.27 | 5.44 | no | 0 |
+| conductor_four | 9 | +1.97 | 0.18 | 5.44 | no | 0 |
+| conductor_alpha | 9 | -16.38 | -0.76 | 5.44 | no | 0 |
+| conductor_s17 | 7 | -28.10 | -1.26 | 6.53 | no | 0 |
+| conductor_pf | 3 | -22.24 | -2.74 | 40.23 | no | 0 |
+| conductor_p4 | 3 | -17.75 | -0.99 | 40.23 | no | 0 |
+| conductor_pp | 3 | +2.80 | 0.77 | 40.23 | yes | 0 |
+| conductor_pl | 2 | +0.00 | 0.00 | 50.00 | no | 0 |
+| mem_brk | 8 | +2.08 | 0.18 | 5.87 | no | 0 |
+| itm_vw | 16 | -2.47 | -0.21 | 4.31 | no | 0 |
+| ec_noise_brk | 11 | +0.82 | 0.10 | 4.91 | no | 0 |
+| noise_brk | 19 | +0.17 | 0.02 | 4.14 | no | 0 |
+| conductor_y23 | 3 | -55.17 | -1.47 | 40.23 | no | 0 |
 
 
 ## Controls (current champion minus control, daily return % since registration; the champion must beat these)
 
 | control | days | champion ahead by %/day | t | t needed | verdict |
 |---|---|---|---|---|---|
-| futures_only | 33 | -2.42 | -0.35 | 2.22 | control is ahead |
-| random_entry | 33 | +1.30 | 0.15 | 2.22 | not distinguishable yet |
-| premium_momentum | 33 | +16.01 | 1.73 | 2.22 | not distinguishable yet |
+| futures_only | 34 | -1.35 | -0.20 | 2.22 | control is ahead |
+| random_entry | 34 | +4.16 | 0.47 | 2.22 | not distinguishable yet |
+| premium_momentum | 34 | +21.76 | 2.04 | 2.22 | not distinguishable yet |
 
 ## Advisors (screen: would-have vetoes on the ungated champion; decision: the gated book)
 
 | advisor | trades | vetoed | mean all % | mean kept % | gain/trade % | top-winners vetoed | LODO | status |
 |---|---|---|---|---|---|---|---|---|
-| iv_late | 304 | 1 | +0.61 | +0.61 | +0.00 | 0% | no | advisory |
-| room | 304 | 28 | +0.61 | +0.55 | -0.06 | 9% | no | advisory |
-| coherence | 304 | 216 | +0.61 | +0.53 | -0.07 | 75% | no | advisory |
-| force | 304 | 15 | +0.61 | +0.86 | +0.26 | 4% | yes | advisory |
-| episode | 304 | 5 | +0.61 | +0.36 | -0.24 | 4% | no | advisory |
-| book | 304 | 107 | +0.61 | +0.23 | -0.38 | 34% | no | advisory |
-| premium | 304 | 61 | +0.61 | +0.92 | +0.32 | 14% | no | advisory |
-| quiet | 304 | 0 | +0.61 | +0.61 | +0.00 | 0% | no | advisory |
-| bank | 304 | 54 | +0.61 | +0.63 | +0.02 | 19% | no | advisory |
-| event | 304 | 5 | +0.61 | +0.71 | +0.11 | 1% | no | advisory |
-| gamma_leg | 304 | 3 | +0.61 | +0.63 | +0.03 | 1% | no | advisory |
-| gex_room | 304 | 118 | +0.61 | +1.11 | +0.50 | 34% | no | advisory |
-| regime | 304 | 190 | +0.61 | +1.60 | +0.99 | 61% | no | advisory |
+| iv_late | 318 | 1 | +0.85 | +0.85 | +0.00 | 0% | no | advisory |
+| room | 318 | 30 | +0.85 | +0.59 | -0.26 | 10% | no | advisory |
+| coherence | 318 | 223 | +0.85 | -0.19 | -1.03 | 77% | no | advisory |
+| force | 318 | 16 | +0.85 | +1.00 | +0.16 | 5% | no | advisory |
+| episode | 318 | 5 | +0.85 | +0.62 | -0.23 | 4% | no | advisory |
+| book | 318 | 112 | +0.85 | +0.28 | -0.57 | 36% | no | advisory |
+| premium | 318 | 64 | +0.85 | +1.16 | +0.31 | 15% | no | advisory |
+| quiet | 318 | 0 | +0.85 | +0.85 | +0.00 | 0% | no | advisory |
+| bank | 318 | 55 | +0.85 | +0.91 | +0.07 | 19% | no | advisory |
+| event | 318 | 5 | +0.85 | +0.95 | +0.11 | 1% | no | advisory |
+| gamma_leg | 318 | 3 | +0.85 | +0.87 | +0.03 | 1% | no | advisory |
+| gex_room | 318 | 126 | +0.85 | +1.30 | +0.45 | 35% | no | advisory |
+| regime | 318 | 198 | +0.85 | +1.77 | +0.92 | 60% | no | advisory |
 
 ## Trades by regime at entry
 
@@ -223,17 +223,17 @@ Day-level conditions for GO (§9.2; not wired into GO — owner item O-8e). Day 
 | conductor | BREAKOUT | 8 | +3.83 | 50% |
 | conductor | COMPRESSION | 32 | -0.34 | 34% |
 | conductor | DIRECTIONAL | 65 | -0.14 | 37% |
-| conductor | EXHAUSTION | 8 | +3.85 | 62% |
+| conductor | EXHAUSTION | 10 | +6.91 | 70% |
 | conductor | RANGE | 23 | +2.04 | 48% |
 | conductor | UNCERTAIN | 41 | -1.63 | 39% |
 | conductor | WARMING | 20 | +6.43 | 60% |
 | RAW | BREAKOUT | 10 | -7.33 | 20% |
-| RAW | COMPRESSION | 53 | -2.21 | 26% |
-| RAW | DIRECTIONAL | 101 | +3.38 | 48% |
+| RAW | COMPRESSION | 54 | -2.13 | 28% |
+| RAW | DIRECTIONAL | 107 | +3.49 | 49% |
 | RAW | EXHAUSTION | 5 | -3.46 | 20% |
-| RAW | RANGE | 53 | +0.36 | 51% |
-| RAW | UNCERTAIN | 59 | -1.31 | 42% |
-| RAW | WARMING | 23 | +4.69 | 61% |
+| RAW | RANGE | 54 | +0.34 | 50% |
+| RAW | UNCERTAIN | 62 | +0.17 | 44% |
+| RAW | WARMING | 26 | +2.75 | 54% |
 
 
 ## Candidates (every impulse that reached the champion's m*, taken or not)
@@ -650,67 +650,67 @@ Each day's figure compounds that day's all-in trades. The total adds the days: c
 
 `conductor` is the pair account from 2026-12-24 and the account before it on earlier days: its total here (and every comparison with `conductor` above) mixes the two. The account that traded on 23 Dec goes on as `conductor_y23`. For the new account alone read the daily scorecard.
 
-| account / book | days | trades | winners | sum of day % | 12-16 | 12-17 | 12-18 | 12-21 | 12-22 | 12-23 | 12-24 | 12-28 | at the ask and the bid |
+| account / book | days | trades | winners | sum of day % | 12-17 | 12-18 | 12-21 | 12-22 | 12-23 | 12-24 | 12-28 | 12-29 | at the ask and the bid |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **conductor** (live) | 29 | 175 | 74 | +149.7 | +1.9 | -38.4 | +5.0 | -15.9 | -35.3 | +2.5 | +19.1 | +22.2 | +118.7 |
-| conductor_v1 | 25 | 169 | 77 | +218.2 | +14.5 | +2.5 | +5.4 | -28.2 | -77.0 | . | -15.3 | . | +200.2 |
-| conductor_candidate | 26 | 204 | 91 | +429.6 | +14.5 | +0.2 | -2.0 | -28.2 | -66.1 | . | -15.3 | . | +408.3 |
-| conductor_m | 28 | 251 | 110 | +131.5 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +82.7 |
-| conductor_ts | 27 | 266 | 119 | +320.9 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +268.9 |
-| conductor_alt | 28 | 251 | 110 | +157.1 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +106.7 |
-| conductor_g1 | 26 | 201 | 84 | +111.3 | -2.3 | -3.3 | +27.0 | +34.9 | -65.3 | -4.4 | +6.6 | +7.6 | +76.0 |
-| conductor_g2 | 26 | 191 | 80 | +69.4 | -12.1 | -3.3 | +11.5 | +50.4 | -10.7 | -4.4 | +4.8 | +7.6 | +38.7 |
-| conductor_g3 | 27 | 199 | 86 | -14.0 | -19.7 | -22.0 | +37.6 | -23.3 | -58.4 | -27.8 | +2.8 | +4.9 | -57.5 |
-| conductor_g4 | 23 | 172 | 75 | +168.6 | -27.9 | +2.5 | -4.7 | +48.0 | -65.3 | -8.4 | +8.8 | +26.6 | +143.1 |
-| conductor_f7 | 28 | 268 | 118 | +398.8 | -19.7 | -21.3 | +27.5 | +50.4 | -51.7 | -27.8 | +15.0 | +26.6 | +347.3 |
-| conductor_f8 | 28 | 264 | 116 | +173.1 | -19.7 | -31.0 | +27.1 | +121.3 | -65.3 | -13.2 | +15.0 | +26.6 | +122.5 |
-| conductor_f1 | 28 | 328 | 138 | +330.2 | -19.7 | -21.3 | +27.5 | +54.6 | -65.3 | -27.8 | +15.0 | +22.5 | +255.0 |
-| conductor_f2 | 28 | 251 | 110 | +131.5 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +82.7 |
-| conductor_f3 | 28 | 348 | 152 | +297.6 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -45.1 | +15.0 | +19.8 | +226.5 |
-| conductor_f4 | 28 | 485 | 230 | +124.2 | -20.6 | -12.9 | +19.9 | +50.4 | -65.3 | -27.8 | +15.0 | +45.9 | +62.7 |
-| conductor_f5 | 28 | 535 | 243 | +179.5 | -19.7 | -21.3 | +27.5 | +50.4 | -73.7 | -27.8 | +15.0 | +26.6 | +64.9 |
-| conductor_f6 | 28 | 285 | 129 | +142.7 | -19.7 | -21.3 | +27.5 | +50.4 | -61.5 | -27.8 | +15.0 | +26.6 | +85.3 |
-| conductor_rt | 29 | 256 | 120 | +86.1 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +8.4 |
-| conductor_fd | 29 | 270 | 118 | +211.5 | -19.7 | -21.3 | +52.4 | +50.4 | -65.3 | -13.7 | +15.0 | +66.2 | +162.3 |
-| conductor_fo | 7 | 11 | 2 | -68.3 | . | . | . | . | . | . | . | +1.5 | -65.4 |
-| conductor_d1 | 29 | 362 | 162 | -122.3 | -19.7 | -21.3 | +27.5 | -44.3 | -65.3 | -27.8 | +15.0 | -16.4 | -175.9 |
-| conductor_sl | 29 | 175 | 75 | +95.9 | -19.7 | -21.3 | +27.5 | +50.4 | -54.4 | -27.8 | +10.5 | +26.6 | +66.0 |
-| conductor_wp60 | 29 | 224 | 102 | +52.8 | -9.8 | -21.3 | +27.5 | +50.4 | -60.5 | -27.8 | +15.0 | +26.6 | -3.6 |
-| conductor_xs | 29 | 252 | 110 | +116.6 | -19.7 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +68.2 |
-| conductor_cy | 10 | 70 | 35 | -23.6 | -10.7 | -19.5 | +29.9 | +50.4 | -22.0 | -19.1 | +15.0 | +4.9 | -36.5 |
-| conductor_p1 | 10 | 200 | 95 | -88.3 | -16.2 | -21.5 | +21.0 | +39.5 | -53.7 | -13.4 | +10.4 | -13.4 | -117.7 |
-| conductor_fl | 10 | 74 | 33 | -78.4 | -10.7 | -12.4 | +27.5 | -16.0 | -20.0 | -19.1 | +15.0 | +4.9 | -91.9 |
-| conductor_c9s | 10 | 70 | 35 | -33.3 | -6.8 | -19.5 | +29.9 | +50.4 | -35.5 | -19.1 | +15.0 | +4.9 | -45.1 |
-| conductor_cxe | 8 | 50 | 25 | +34.8 | -6.8 | -19.5 | +29.9 | +50.4 | -20.0 | -19.1 | +15.0 | +4.9 | +25.6 |
-| conductor_four | 8 | 50 | 23 | +26.8 | -10.7 | -21.3 | +27.5 | +50.4 | -20.0 | -19.1 | +15.0 | +4.9 | +16.2 |
-| conductor_alpha | 8 | 39 | 18 | -13.9 | -17.1 | -29.2 | +15.6 | +50.4 | -19.3 | -19.1 | +22.1 | -17.2 | -21.9 |
-| conductor_s17 | 6 | 24 | 11 | -41.8 | . | . | +5.0 | -15.9 | -35.3 | +2.5 | +19.1 | -17.2 | -43.7 |
-| conductor_y23 | 2 | 6 | 3 | +1.8 | . | . | . | . | . | . | +19.1 | -17.2 | +1.5 |
-| conductor_pf | 2 | 8 | 4 | -15.9 | . | . | . | . | . | . | +0.7 | -16.6 | -19.8 |
-| conductor_p4 | 2 | 10 | 7 | +41.5 | . | . | . | . | . | . | +15.0 | +26.6 | +33.4 |
-| conductor_pp | 2 | 8 | 4 | +45.0 | . | . | . | . | . | . | +28.0 | +17.0 | +39.2 |
-| conductor_pl | 1 | 4 | 2 | +22.2 | . | . | . | . | . | . | . | +22.2 | +14.7 |
-| fade20 | 4 | 4 | 1 | -20.7 | . | . | . | . | . | . | . | -1.9 | -17.6 |
-| fade60 | 7 | 8 | 1 | -59.0 | . | . | . | . | . | . | . | +3.5 | -58.7 |
-| orbfade | 23 | 23 | 13 | +78.4 | -8.9 | +5.9 | +14.9 | +3.2 | . | +9.8 | -14.7 | +15.5 | +74.5 |
-| fade60x | 3 | 3 | 2 | +41.7 | . | . | . | . | +3.2 | . | . | . | +39.7 |
-| fade3x | 6 | 11 | 4 | -8.5 | . | . | . | . | -5.4 | . | . | . | -15.7 |
-| thr_sis | 7 | 119 | 60 | -251.5 | . | . | . | -46.3 | . | . | . | -23.0 | -257.8 |
-| thr_hw | 7 | 115 | 62 | -120.5 | . | . | . | -28.1 | . | . | . | -58.4 | -138.1 |
-| st15_c20_9y | 26 | 155 | 69 | +279.2 | +9.8 | +0.2 | -2.0 | -28.2 | -66.1 | . | -15.3 | . | +266.2 |
-| tp_c20_9y | 26 | 152 | 69 | +312.2 | +9.8 | +2.5 | +5.4 | -28.2 | -65.2 | . | -15.3 | . | +294.1 |
-| pgb_c20_9y | 26 | 150 | 68 | +324.1 | +11.4 | +2.5 | +5.4 | -28.2 | -66.1 | . | -15.3 | . | +310.8 |
-| pm_c20_9y | 26 | 128 | 57 | +269.5 | +9.8 | +2.5 | +5.4 | -28.2 | -61.9 | . | -15.3 | . | +264.9 |
-| lw_c20_9y | 26 | 150 | 68 | +318.3 | +9.8 | +2.5 | +5.4 | -28.2 | -66.1 | . | -15.3 | . | +305.5 |
-| ts_c20_9y | 25 | 156 | 70 | +276.7 | +9.8 | +0.2 | -2.0 | -28.2 | -65.2 | . | -15.3 | . | +257.7 |
-| c20_9y | 26 | 150 | 68 | +318.3 | +9.8 | +2.5 | +5.4 | -28.2 | -66.1 | . | -15.3 | . | +305.5 |
-| lvl_trail_re | 28 | 183 | 73 | -2.1 | -26.2 | +9.6 | -6.8 | +0.1 | +33.6 | -12.8 | -1.8 | +1.0 | -24.0 |
-| sq_expand | 26 | 61 | 27 | +155.5 | -5.5 | -19.5 | -11.7 | +17.9 | +19.5 | -9.8 | -11.4 | -15.2 | +140.7 |
-| rev_fbreak | 19 | 29 | 11 | +19.8 | -6.2 | -12.6 | +14.3 | +47.1 | . | +20.2 | . | -25.9 | +13.4 |
-| noise_brk | 12 | 28 | 16 | -17.7 | -17.1 | -31.7 | +1.5 | +50.4 | . | -30.0 | +14.1 | -17.2 | -24.7 |
-| itm_vw | 3 | 21 | 12 | +19.8 | . | . | . | . | +90.0 | . | . | . | +20.4 |
-| ec_noise_brk | 8 | 20 | 8 | -59.5 | -17.1 | -26.6 | +1.5 | +16.1 | . | -26.8 | +14.1 | -5.0 | -66.4 |
-| mem_brk | 1 | 1 | 0 | -12.1 | . | . | . | . | . | . | . | -12.1 | -12.3 |
+| **conductor** (live) | 30 | 177 | 76 | +191.5 | -38.4 | +5.0 | -15.9 | -35.3 | +2.5 | +19.1 | +22.2 | +41.8 | +156.9 |
+| conductor_v1 | 26 | 183 | 84 | +281.5 | +2.5 | +5.4 | -28.2 | -77.0 | . | -15.3 | . | +63.3 | +248.7 |
+| conductor_candidate | 27 | 225 | 100 | +456.5 | +0.2 | -2.0 | -28.2 | -66.1 | . | -15.3 | . | +26.9 | +424.4 |
+| conductor_m | 29 | 266 | 118 | +215.5 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +84.0 | +147.1 |
+| conductor_ts | 28 | 281 | 127 | +404.9 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +84.0 | +333.3 |
+| conductor_alt | 29 | 266 | 118 | +241.1 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +84.0 | +171.1 |
+| conductor_g1 | 27 | 216 | 92 | +195.3 | -3.3 | +27.0 | +34.9 | -65.3 | -4.4 | +6.6 | +7.6 | +84.0 | +140.4 |
+| conductor_g2 | 27 | 201 | 85 | +121.0 | -3.3 | +11.5 | +50.4 | -10.7 | -4.4 | +4.8 | +7.6 | +51.5 | +84.7 |
+| conductor_g3 | 28 | 213 | 93 | +44.9 | -22.0 | +37.6 | -23.3 | -58.4 | -27.8 | +2.8 | +4.9 | +59.0 | -12.0 |
+| conductor_g4 | 24 | 187 | 83 | +252.5 | +2.5 | -4.7 | +48.0 | -65.3 | -8.4 | +8.8 | +26.6 | +84.0 | +207.5 |
+| conductor_f7 | 29 | 285 | 127 | +497.7 | -21.3 | +27.5 | +50.4 | -51.7 | -27.8 | +15.0 | +26.6 | +98.9 | +433.8 |
+| conductor_f8 | 29 | 279 | 124 | +257.1 | -31.0 | +27.1 | +121.3 | -65.3 | -13.2 | +15.0 | +26.6 | +84.0 | +186.8 |
+| conductor_f1 | 29 | 348 | 146 | +308.8 | -21.3 | +27.5 | +54.6 | -65.3 | -27.8 | +15.0 | +22.5 | -21.4 | +224.3 |
+| conductor_f2 | 29 | 266 | 118 | +215.5 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +84.0 | +147.1 |
+| conductor_f3 | 29 | 370 | 161 | +306.7 | -21.3 | +27.5 | +50.4 | -65.3 | -45.1 | +15.0 | +19.8 | +9.0 | +230.5 |
+| conductor_f4 | 29 | 500 | 238 | +208.1 | -12.9 | +19.9 | +50.4 | -65.3 | -27.8 | +15.0 | +45.9 | +84.0 | +127.0 |
+| conductor_f5 | 29 | 570 | 262 | +305.9 | -21.3 | +27.5 | +50.4 | -73.7 | -27.8 | +15.0 | +26.6 | +126.5 | +151.3 |
+| conductor_f6 | 29 | 302 | 139 | +251.4 | -21.3 | +27.5 | +50.4 | -61.5 | -27.8 | +15.0 | +26.6 | +108.6 | +170.1 |
+| conductor_rt | 30 | 271 | 128 | +170.0 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +84.0 | +72.8 |
+| conductor_fd | 30 | 285 | 126 | +295.4 | -21.3 | +52.4 | +50.4 | -65.3 | -13.7 | +15.0 | +66.2 | +84.0 | +226.6 |
+| conductor_fo | 7 | 11 | 2 | -68.3 | . | . | . | . | . | . | +1.5 | . | -65.4 |
+| conductor_d1 | 30 | 377 | 170 | -38.4 | -21.3 | +27.5 | -44.3 | -65.3 | -27.8 | +15.0 | -16.4 | +84.0 | -111.5 |
+| conductor_sl | 30 | 183 | 78 | +70.9 | -21.3 | +27.5 | +50.4 | -54.4 | -27.8 | +10.5 | +26.6 | -25.0 | +37.4 |
+| conductor_wp60 | 30 | 238 | 109 | +64.7 | -21.3 | +27.5 | +50.4 | -60.5 | -27.8 | +15.0 | +26.6 | +12.0 | -3.9 |
+| conductor_xs | 30 | 267 | 118 | +200.5 | -21.3 | +27.5 | +50.4 | -65.3 | -27.8 | +15.0 | +26.6 | +84.0 | +132.5 |
+| conductor_cy | 11 | 79 | 39 | -37.6 | -19.5 | +29.9 | +50.4 | -22.0 | -19.1 | +15.0 | +4.9 | -14.0 | -54.8 |
+| conductor_p1 | 11 | 231 | 110 | -99.2 | -21.5 | +21.0 | +39.5 | -53.7 | -13.4 | +10.4 | -13.4 | -11.0 | -146.5 |
+| conductor_fl | 11 | 83 | 37 | -92.4 | -12.4 | +27.5 | -16.0 | -20.0 | -19.1 | +15.0 | +4.9 | -14.0 | -110.1 |
+| conductor_c9s | 11 | 79 | 39 | -47.3 | -19.5 | +29.9 | +50.4 | -35.5 | -19.1 | +15.0 | +4.9 | -14.0 | -63.4 |
+| conductor_cxe | 9 | 59 | 29 | +20.8 | -19.5 | +29.9 | +50.4 | -20.0 | -19.1 | +15.0 | +4.9 | -14.0 | +7.4 |
+| conductor_four | 9 | 59 | 27 | +12.8 | -21.3 | +27.5 | +50.4 | -20.0 | -19.1 | +15.0 | +4.9 | -14.0 | -2.0 |
+| conductor_alpha | 9 | 47 | 19 | -88.1 | -29.2 | +15.6 | +50.4 | -19.3 | -19.1 | +22.1 | -17.2 | -74.2 | -98.0 |
+| conductor_s17 | 7 | 32 | 13 | -112.5 | . | +5.0 | -15.9 | -35.3 | +2.5 | +19.1 | -17.2 | -70.7 | -116.5 |
+| conductor_y23 | 3 | 11 | 3 | -58.1 | . | . | . | . | . | +19.1 | -17.2 | -60.0 | -59.5 |
+| conductor_pf | 3 | 10 | 6 | +10.2 | . | . | . | . | . | +0.7 | -16.6 | +26.2 | +5.4 |
+| conductor_p4 | 3 | 14 | 9 | +24.8 | . | . | . | . | . | +15.0 | +26.6 | -16.7 | +14.7 |
+| conductor_pp | 3 | 10 | 6 | +94.9 | . | . | . | . | . | +28.0 | +17.0 | +49.9 | +88.4 |
+| conductor_pl | 2 | 6 | 4 | +64.0 | . | . | . | . | . | . | +22.2 | +41.8 | +52.9 |
+| fade20 | 4 | 4 | 1 | -20.7 | . | . | . | . | . | . | -1.9 | . | -17.6 |
+| fade60 | 7 | 8 | 1 | -59.0 | . | . | . | . | . | . | +3.5 | . | -58.7 |
+| orbfade | 23 | 23 | 13 | +78.4 | +5.9 | +14.9 | +3.2 | . | +9.8 | -14.7 | +15.5 | . | +74.5 |
+| fade60x | 3 | 3 | 2 | +41.7 | . | . | . | +3.2 | . | . | . | . | +39.7 |
+| fade3x | 7 | 12 | 4 | -24.8 | . | . | . | -5.4 | . | . | . | -16.3 | -32.8 |
+| thr_sis | 7 | 119 | 60 | -251.5 | . | . | -46.3 | . | . | . | -23.0 | . | -257.8 |
+| thr_hw | 7 | 115 | 62 | -120.5 | . | . | -28.1 | . | . | . | -58.4 | . | -138.1 |
+| st15_c20_9y | 27 | 169 | 76 | +342.5 | +0.2 | -2.0 | -28.2 | -66.1 | . | -15.3 | . | +63.3 | +314.6 |
+| tp_c20_9y | 27 | 166 | 76 | +371.2 | +2.5 | +5.4 | -28.2 | -65.2 | . | -15.3 | . | +59.0 | +339.6 |
+| pgb_c20_9y | 27 | 164 | 75 | +387.4 | +2.5 | +5.4 | -28.2 | -66.1 | . | -15.3 | . | +63.3 | +359.3 |
+| pm_c20_9y | 27 | 137 | 63 | +337.6 | +2.5 | +5.4 | -28.2 | -61.9 | . | -15.3 | . | +68.2 | +321.6 |
+| lw_c20_9y | 27 | 164 | 75 | +381.6 | +2.5 | +5.4 | -28.2 | -66.1 | . | -15.3 | . | +63.3 | +353.9 |
+| ts_c20_9y | 26 | 170 | 77 | +335.7 | +0.2 | -2.0 | -28.2 | -65.2 | . | -15.3 | . | +59.0 | +303.2 |
+| c20_9y | 27 | 164 | 75 | +381.6 | +2.5 | +5.4 | -28.2 | -66.1 | . | -15.3 | . | +63.3 | +353.9 |
+| lvl_trail_re | 29 | 196 | 78 | -19.8 | +9.6 | -6.8 | +0.1 | +33.6 | -12.8 | -1.8 | +1.0 | -17.6 | -38.9 |
+| sq_expand | 27 | 65 | 30 | +184.8 | -19.5 | -11.7 | +17.9 | +19.5 | -9.8 | -11.4 | -15.2 | +29.2 | +169.5 |
+| rev_fbreak | 19 | 29 | 11 | +19.8 | -12.6 | +14.3 | +47.1 | . | +20.2 | . | -25.9 | . | +13.4 |
+| noise_brk | 12 | 28 | 16 | -17.7 | -31.7 | +1.5 | +50.4 | . | -30.0 | +14.1 | -17.2 | . | -24.7 |
+| itm_vw | 4 | 27 | 14 | -14.9 | . | . | . | +90.0 | . | . | . | -34.7 | -14.5 |
+| ec_noise_brk | 8 | 20 | 8 | -59.5 | -26.6 | +1.5 | +16.1 | . | -26.8 | +14.1 | -5.0 | . | -66.4 |
+| mem_brk | 1 | 1 | 0 | -12.1 | . | . | . | . | . | . | -12.1 | . | -12.3 |
 
 ## `conductor` net of the spread (report only)
 
@@ -718,7 +718,6 @@ Fills are at the last traded price (owner's rule). The right-hand column prices 
 
 | day | trades | with both quotes | day % at the last price | day % at the ask and the bid |
 |---|---|---|---|---|
-| 2026-12-16 | 1 | 1 | +1.9 | +2.0 |
 | 2026-12-17 | 5 | 5 | -38.4 | -38.9 |
 | 2026-12-18 | 5 | 5 | +5.0 | +2.9 |
 | 2026-12-21 | 3 | 3 | -15.9 | -14.8 |
@@ -726,21 +725,22 @@ Fills are at the last traded price (owner's rule). The right-hand column prices 
 | 2026-12-23 | 4 | 4 | +2.5 | +5.3 |
 | 2026-12-24 | 4 | 4 | +19.1 | +20.5 |
 | 2026-12-28 | 4 | 4 | +22.2 | +14.7 |
+| 2026-12-29 | 2 | 2 | +41.8 | +38.2 |
 
-## Where `conductor`'s day went on 2026-12-28 (report only)
+## Where `conductor`'s day went on 2026-12-29 (report only)
 
 | State, 09:15 to 15:30 | Minutes | Share |
 |---|---|---|
-| Holding a trade | 64 | 17 % |
+| Holding a trade | 20 | 5 % |
 | Waiting for a fill | 0 | 0 % |
-| Flat: data blackout | 4 | 1 % |
-| Flat: no eligible trigger | 308 | 82 % |
+| Flat: data blackout | 3 | 1 % |
+| Flat: no eligible trigger | 352 | 94 % |
 
 | What happened to the pool's triggers | Count |
 |---|---|
-| Moments a pool book fired (sibling books on one second count once) | 4 |
-| Taken by the account | 4 |
-| ... filled | 4 |
+| Moments a pool book fired (sibling books on one second count once) | 2 |
+| Taken by the account | 2 |
+| ... filled | 2 |
 | ... released without a fill | 0 |
 | Not taken: the account was occupied | 0 |
 | Not taken: refused by a rule, the bench or the delta line | 0 |
@@ -749,12 +749,12 @@ Fills are at the last traded price (owner's rule). The right-hand column prices 
 | Filler entries dropped for the main family before they filled | 0 |
 | ... dropped, and the main family's entry then did not open (account left flat) | 0 |
 | Not taken: one lot was unaffordable | 0 |
-| Trades closed | 4, 2 in profit |
+| Trades closed | 2, 2 in profit |
 
 | Pool book | Times it fired | Times the account chose it | Trades it gave the account |
 |---|---|---|---|
-| apex_edge | 2 | 2 | 2 |
-| spot_orb45 | 2 | 2 | 2 |
+| apex_edge | 1 | 1 | 1 |
+| spot_orb45 | 1 | 1 | 1 |
 
 A market move that fired no pool book is not counted here.
 
@@ -765,52 +765,54 @@ A filler is a book that trades only while the main family is silent. The record 
 | Filler | Kind of day | Verdict from its own earlier trades |
 |---|---|---|
 | lvl_trail_re | normal | **benched**: last 8 normal sessions, 16 trades, mean -3.3 %, -77 % without its best: BENCHED on normal days until its record recovers |
-| lvl_trail_re | expiry | in: last 4 expiry sessions, 49 trades, mean +0.8 %, +4 % without its best |
+| lvl_trail_re | expiry | **benched**: last 4 expiry sessions, 47 trades, mean +0.4 %, -15 % without its best: BENCHED on expiry days until its record recovers |
 | n02_ctl_mr | normal | in: last 8 normal sessions, 142 trades, mean +0.3 %, +29 % without its best |
-| n02_ctl_mr | expiry | **benched**: last 4 expiry sessions, 68 trades, mean -0.1 %, -26 % without its best: BENCHED on expiry days until its record recovers |
+| n02_ctl_mr | expiry | **benched**: last 4 expiry sessions, 61 trades, mean +0.1 %, -18 % without its best: BENCHED on expiry days until its record recovers |
 | n02_relax | normal | **benched**: last 8 normal sessions, 36 trades, mean -0.5 %, -24 % without its best: BENCHED on normal days until its record recovers |
-| n02_relax | expiry | in: last 4 expiry sessions, 16 trades, mean +1.5 %, +11 % without its best |
+| n02_relax | expiry | in: last 4 expiry sessions, 15 trades, mean +3.3 %, +36 % without its best |
 | orbfade | normal | in: last 8 normal sessions, 8 trades, mean +3.7 %, +14 % without its best |
 | orbfade | expiry | in: 0 trade(s) on its last 0 expiry session(s): too few to bench |
 | p02_top1 | normal | **benched**: last 8 normal sessions, 59 trades, mean -0.7 %, -48 % without its best: BENCHED on normal days until its record recovers |
-| p02_top1 | expiry | in: last 4 expiry sessions, 308 trades, mean +0.1 %, +5 % without its best |
+| p02_top1 | expiry | in: last 4 expiry sessions, 258 trades, mean +0.2 %, +11 % without its best |
 | rev_fbreak | normal | in: last 8 normal sessions, 15 trades, mean +1.9 %, +6 % without its best |
 | rev_fbreak | expiry | in: 0 trade(s) on its last 0 expiry session(s): too few to bench |
 | spot_dc12_t12 | normal | in: last 8 normal sessions, 94 trades, mean +1.2 %, +87 % without its best |
-| spot_dc12_t12 | expiry | in: last 4 expiry sessions, 36 trades, mean +1.1 %, +4 % without its best |
+| spot_dc12_t12 | expiry | **benched**: last 4 expiry sessions, 33 trades, mean +0.4 %, -24 % without its best: BENCHED on expiry days until its record recovers |
 | sq_expand | normal | **benched**: last 8 normal sessions, 13 trades, mean -6.3 %, -102 % without its best: BENCHED on normal days until its record recovers |
-| sq_expand | expiry | in: last 4 expiry sessions, 11 trades, mean +7.8 %, +50 % without its best |
+| sq_expand | expiry | in: last 4 expiry sessions, 12 trades, mean +7.6 %, +55 % without its best |
 | t28_fill | normal | in: last 8 normal sessions, 80 trades, mean +0.6 %, +25 % without its best |
-| t28_fill | expiry | in: last 4 expiry sessions, 49 trades, mean +1.2 %, +25 % without its best |
+| t28_fill | expiry | in: last 4 expiry sessions, 47 trades, mean +0.9 %, +8 % without its best |
 
 ## Candidate activation: rejected
 
 The six-session test failed (docs/65 section 6; docs/66). The proposed pool was not activated. The live account retains the previous pool; conductor_candidate records the rejected proposal in shadow. The ten-session live-promotion brake has not started.
 
+Expiry switch history extended: 2026-12-29 (data/learning/expiry_switch.json).
+
 ## Edge features at entry (D-136: evidence only, nothing here gates a trade)
 
-51698 trades over 45 day(s), all books. Signed features: positive = with the trade.
+53777 trades over 46 day(s), all books. Signed features: positive = with the trade.
 
 | feature | n | winners median | losers median | Spearman vs return |
 |---|---|---|---|---|
-| basis_dev | 50847 | 0.35 | 0.55 | -0.0081 |
-| iv_atm | 51698 | 16.4 | 16.4 | -0.0496 |
-| iv_chg5 | 51530 | -0.04 | -0.03 | -0.0173 |
-| rv15 | 50757 | 9.65 | 9.6 | -0.0053 |
-| iv_rv | 50757 | 1.71 | 1.75 | -0.0565 |
-| fut_imb5 | 51698 | -0.048 | -0.073 | 0.0168 |
-| fut_tot_imb | 51698 | 0.03 | 0.017 | 0.0162 |
-| wall_up | 44894 | 118 | 120 | -0.0186 |
-| wall_dn | 39001 | 110 | 130 | -0.0195 |
-| pcr | 50847 | 0.914 | 0.914 | 0.0112 |
-| imp_rng | 49941 | 82.8 | 85.9 | -0.0404 |
-| imp_d | 49941 | 1 | -1 | 0.0489 |
-| imp_f | 49941 | 0.253 | 0.247 | 0.0181 |
-| fut_ofi60 | 51697 | 2.18 | 2.24 | -0.019 |
-| syn_dev | 50847 | 0.39 | 0.42 | -0.027 |
-| fut_micro | 51697 | 0 | 0 | 0.0103 |
-| v_min30 | 49380 | 61.2 | 62.5 | -0.0273 |
-| imp_with | 49941 | 1 | 1 | -0.0315 |
-| wall_room | 41874 | 131 | 121 | 0.0188 |
+| basis_dev | 52926 | 0.2 | 0.65 | -0.0211 |
+| iv_atm | 53777 | 16.7 | 16.6 | -0.0505 |
+| iv_chg5 | 53608 | -0.04 | -0.03 | -0.0189 |
+| rv15 | 52835 | 9.69 | 9.64 | -0.00703 |
+| iv_rv | 52835 | 1.71 | 1.75 | -0.053 |
+| fut_imb5 | 53777 | -0.045 | -0.077 | 0.0264 |
+| fut_tot_imb | 53777 | 0.033 | 0.018 | 0.0318 |
+| wall_up | 45605 | 115 | 117 | -0.0206 |
+| wall_dn | 40680 | 104 | 118 | -0.0103 |
+| pcr | 52926 | 0.909 | 0.908 | 0.0194 |
+| imp_rng | 52020 | 82.2 | 84.9 | -0.0366 |
+| imp_d | 52020 | 1 | -1 | 0.0419 |
+| imp_f | 52020 | 0.246 | 0.24 | 0.0259 |
+| fut_ofi60 | 53776 | 2.31 | 2.44 | -0.0239 |
+| syn_dev | 52926 | 0.4 | 0.44 | -0.0317 |
+| fut_micro | 53776 | 0 | 0 | 0.00894 |
+| v_min30 | 51458 | 60.6 | 61.1 | -0.0236 |
+| imp_with | 52020 | 1 | 1 | -0.0332 |
+| wall_room | 42902 | 127 | 116 | 0.018 |
 
 A feature earns a pre-registered gate only when its sign holds on every recorded day and on new days, including an up day (council 8 bar).

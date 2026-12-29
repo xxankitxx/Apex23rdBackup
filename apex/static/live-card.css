@@ -137,7 +137,7 @@ body.stale .quote-strip b { color:var(--beacon); }
 }
 /* Keep the quote, odds, score and stock evidence in distinct units. */
 .lc-focus { display:none; border-block:1px solid var(--hair-2); margin:5px 0; padding:9px 0; gap:0; align-items:stretch; }
-.lc[data-status=held] .lc-focus { display:grid; grid-template-columns: .85fr 1.42fr 1fr 1.15fr; }
+.lc[data-status=held] .lc-focus { display:grid; grid-template-columns:1fr 1.6fr; }
 .lc-focus > div { display:flex; flex-direction:column; justify-content:center; min-width:0; gap:3px; padding:0 15px; }
 .lc-focus > div:first-child { padding-left:0; }
 .lc-focus > div:last-child { padding-right:0; }
@@ -147,10 +147,6 @@ body.stale .quote-strip b { color:var(--beacon); }
 /* 28 Dec: an empty line keeps its place, so the card does not change height each time a reading passes 3 s of age */
 .lc-focus span:empty { display:block; min-height:17px; }
 .lc-focus b { font:700 22px/1.1 var(--num); }
-.lc-focus b.lc-print, .lc-focus b.lc-rate { font-size:27px; }
-.lc-focus b.lc-rate { color:#8ddbf7; }
-.lc-odds > div { display:flex; gap:10px; align-items:center; }
-.lc-focus span.lc-sample, .lc-focus span.lc-quote { color:var(--ink); }
 .lc-focus .lc-range > div { display:grid; grid-template-columns:40px 1fr auto; align-items:baseline; column-gap:6px; }
 .lc-focus time { font-family:var(--num); }
 .lc-focus .lc-driver { border-left-width:3px; padding:3px 12px; }
@@ -172,7 +168,6 @@ body.stale .quote-strip b { color:var(--beacon); }
 @media (min-width:1700px) {
   .lc-focus small { font-size:14px; line-height:18px; }
   .lc-focus span, .lc-focus time { font-size:15px; line-height:20px; }
-  .lc-focus b.lc-print, .lc-focus b.lc-rate { font-size:32px; }
   .lc-alert { font-size:18px; }
 }
 @media (max-width:1250px) {
@@ -244,13 +239,10 @@ body.stale .quote-strip b { color:var(--beacon); }
 .lc-money .lc-mc, .lc-money .lc-md { display:block; white-space:normal; font:550 13px/17px var(--txt); }
 .lc[data-status=held] .lc-mlabel { color:var(--ink); }
 .lc[data-status=held] .lc-mtag { font:600 12px/17px var(--txt); letter-spacing:0; }
-.lc[data-status=held] .lc-focus { grid-template-columns:.82fr 1.38fr 1fr 1.45fr; padding:7px 10px; margin-bottom:3px; }
+.lc[data-status=held] .lc-focus { grid-template-columns:1fr 1.6fr; padding:7px 10px; margin-bottom:3px; }
 .lc-focus > div { padding-inline:12px; }
-.lc-focus .lc-oddsBar { position:relative; display:block; height:6px; background:var(--shelf); margin:4px 0; border-radius:4px; }
-.lc-focus .lc-oddsBar[data-shown=no] { display:none; }
 .lc-oddsBand, .lc-oddsPin { display:block; position:absolute; height:100%; background:#4692b4; border-radius:5px; }
 .lc-oddsPin { border:1px solid #081926; width:6px; top:-4px; height:14px; background:#a5eaff; transform:translateX(-50%); }
-.lc-focus span.lc-race { color:var(--ink); font-size:12px; }
 .lc-focus .lc-driver { padding:4px 10px; gap:2px; }
 .lc-focus .lc-driver .lc-stockFor:not(:empty)::before { content:"For  "; color:var(--up); }
 .lc-focus .lc-driver .lc-stockVs:not(:empty)::before { content:"Against  "; color:var(--down); }
@@ -281,7 +273,7 @@ body.stale .quote-strip b { color:var(--beacon); }
   .lc-brief strong { font-size:21px; line-height:26px; }
   .lc-topVotes strong { font-size:17px; line-height:21px; }
   .lc-money .lc-mc, .lc-money .lc-md, .lc[data-status=held] .lc-estimate, .lc-brief span, .lc-back b { font-size:16px; line-height:21px; }
-  .lc-focus span.lc-race, .lc-driver .lc-stockFor, .lc-driver .lc-stockVs { font-size:15px; line-height:19px; }
+  .lc-driver .lc-stockFor, .lc-driver .lc-stockVs { font-size:15px; line-height:19px; }
 }
 @media(max-width:1250px) {
   .lc[data-status=held] .lc-focus { grid-template-columns:1fr 1.4fr; }
@@ -370,4 +362,57 @@ body.stale .quote-strip b { color:var(--beacon); }
   .lc-says { grid-template-rows:auto auto auto; white-space:normal; }
   .lc-word { font-size:15px; line-height:22px; padding:3px 7px; }
   .lc-body .lc-score .lc-big { height:auto; min-height:84px; }
+}
+/* 29 Dec · the price board of the open trade: eight labelled prices in big figures, then the reach of the target.
+   One row from 1500 px, two rows of four below it, two columns on a phone. Shown only while a trade is held. */
+.lc-prices { display:none; }
+.lc[data-status=held] .lc-prices { display:block; margin:6px 0 2px; }
+ul.lc-board { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+.lc-board li { min-width:0; padding:6px 12px 7px; border:1px solid var(--line-strong); border-top:3px solid var(--line-strong); border-radius:10px; background:var(--s2); }
+.lc-board li[data-k=now] { border-color:var(--ink-2); background:linear-gradient(rgba(108,184,255,.1),rgba(108,184,255,.1)),var(--s2); }
+.lc-board li[data-k=target] { border-top-color:var(--up); } .lc-board li[data-k=stop] { border-top-color:var(--down); } .lc-board li[data-k=even] { border-top-color:var(--beacon); }
+.lc-board small { display:block; font:700 12px/16px var(--txt); letter-spacing:.05em; color:var(--ink-2); white-space:normal; }
+.lc-board p { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 8px; margin:1px 0; min-height:30px; }
+.lc-board b { min-width:0; font:700 24px/30px var(--num); letter-spacing:-.01em; overflow-wrap:anywhere; }
+.lc-board em { font:700 15px/20px var(--num); font-style:normal; white-space:nowrap; }
+.lc-board span { display:block; min-height:17px; color:var(--ink); font:600 13px/17px var(--txt); overflow-wrap:anywhere; }
+.lc-hit { display:grid; grid-template-columns:minmax(200px,.7fr) minmax(0,1.5fr) minmax(0,1.5fr); margin-top:8px; border:1px solid var(--line-strong); border-radius:10px; background:linear-gradient(105deg,#11293b,#102332 40%,#0d202e 90%); }
+.lc-hit > div { display:flex; flex-direction:column; justify-content:center; gap:3px; min-width:0; padding:7px 14px; }
+.lc-hit > div + div { border-left:1px solid var(--line-strong); }
+.lc-hit small { font:700 12px/16px var(--txt); letter-spacing:.05em; text-transform:uppercase; color:#a0c5d8; white-space:normal; }
+.lc-hitNum { font:700 34px/38px var(--num); color:#8ddbf7; white-space:nowrap; }
+.lc-hitTag { font:600 12px/15px var(--txt); color:var(--beacon); overflow-wrap:anywhere; }
+.lc-hitTag:empty { display:none; }
+.lc-hitBar { position:relative; height:12px; margin-top:4px; border-radius:99px; background:linear-gradient(90deg,rgba(255,107,94,.4),var(--shelf) 35% 65%,rgba(61,220,151,.4)); }
+.lc-hitFill { position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:#4692b4; }
+.lc-hitPin { position:absolute; top:-4px; width:8px; height:20px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #050f17; transform:translateX(-50%); }
+.lc-hitBar[data-shown=no] { background:var(--shelf); } .lc-hitBar[data-shown=no] .lc-hitPin { display:none; }
+.lc-hitEnds { display:flex; justify-content:space-between; font:700 12px/16px var(--txt); letter-spacing:.05em; }
+.lc-hitEnds span:first-child { color:var(--down); } .lc-hitEnds span:last-child { color:var(--up); }
+.lc-hitBasis { color:var(--ink); font:600 14px/18px var(--txt); overflow-wrap:anywhere; }
+.lc-odds span { color:var(--ink-2); font:600 13px/17px var(--txt); overflow-wrap:anywhere; }
+.lc-odds span:empty { display:none; }
+.lc-odds span.lc-race, .lc-odds span.lc-sample { color:var(--ink); }
+.lc-odds > div { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
+.lc-odds b.lc-rate { font:700 20px/24px var(--num); color:#8ddbf7; white-space:nowrap; }
+.lc-odds .lc-oddsBar { position:relative; display:block; height:6px; margin:4px 0; border-radius:4px; background:var(--shelf); }
+.lc-odds .lc-oddsBar[data-shown=no] { display:none; }
+@media (min-width:1250px) { ul.lc-board { grid-template-columns:repeat(8,minmax(0,1fr)); } }
+@media (min-width:1250px) and (max-width:1499px) {      /* eight in one row on a 1280 or 1366 screen: a little tighter */
+  .lc-board li { padding-inline:8px; } .lc-board small { letter-spacing:.01em; } .lc-board b { font-size:22px; } .lc-board em { font-size:14px; }
+}
+@media (min-width:1700px) {
+  .lc-board li { padding:8px 14px 9px; } .lc-board small, .lc-hit small { font-size:14px; line-height:18px; }
+  .lc-board p { min-height:36px; } .lc-board b { font-size:29px; line-height:36px; } .lc-board em { font-size:17px; line-height:22px; }
+  .lc-board span, .lc-odds span { font-size:15px; line-height:20px; }
+  .lc-hitNum { font-size:44px; line-height:48px; } .lc-hitTag { font-size:14px; line-height:18px; } .lc-hitBasis { font-size:17px; line-height:22px; }
+  .lc-hitEnds { font-size:14px; } .lc-odds b.lc-rate { font-size:24px; line-height:28px; }
+}
+@media (max-width:1100px) {
+  .lc-hit { grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr); }
+  .lc-hit > .lc-odds { grid-column:1/-1; border-left:0; border-top:1px solid var(--line-strong); }
+}
+@media (max-width:699px) {
+  ul.lc-board { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; } .lc-board li { padding-inline:8px; } .lc-board b { font-size:20px; line-height:26px; }
+  .lc-hit { grid-template-columns:minmax(0,1fr); } .lc-hit > div + div { border-left:0; border-top:1px solid var(--line-strong); }
 }

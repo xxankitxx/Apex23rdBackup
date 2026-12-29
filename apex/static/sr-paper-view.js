@@ -1,4 +1,5 @@
-// One observer, two paper ledgers. This view only paints verified snapshots.
+// One observer, five paper ledgers: three level books (29 Dec) shown first, the older
+// score-record pair folded below. This view only paints verified snapshots.
 ((root) => {
   'use strict';
   const finite=Number.isFinite, epoch=t=>finite(t)&&t>0&&t<1e11;
@@ -23,9 +24,26 @@
     if(n.dataset.tone!==t)n.dataset.tone=t;
   };
   const show=(n,v)=>{if(n.hidden===!!v)n.hidden=!v;};
+  // The level books. Each line is what the owner reads at a glance: no rule text beyond one line.
+  const CARDS=[['srLevel','Buy at the level','Futures reaches a strong tested level → buy the bounce'],
+    ['srAgree','Level and score agree','Same touch, only when the S/R score points the same way'],
+    ['srTrap','Failed break','Level breaks, price is back within 5 min → buy the come-back']];
+  const points=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
+  const at=p=>(p.side==='support'?'Support ':'Resistance ')+(finite(p.level)?points.format(p.level):'—')+
+    (finite(p.strength)?' · strength '+p.strength:'');
+  const mark=(n,k,v)=>{if(n.dataset[k]!==v)n.dataset[k]=v;};
+  function fold(button,target,label){
+    // A button, not a second kind of <details>: the pair's own two disclosures stay the only ones.
+    target.hidden=true;button.type='button';
+    const set=open=>{target.hidden=!open;button.setAttribute?.('aria-expanded',String(open));
+      button.textContent=(open?'▾ ':'▸ ')+label();};
+    button.relabel=()=>{const s=(target.hidden?'▸ ':'▾ ')+label();if(button.textContent!==s)button.textContent=s;};
+    button.addEventListener?.('click',()=>set(target.hidden));
+    set(false);
+  }
   let ui;
   function mount(doc){
-    const host=doc?.getElementById?.('srPaper');
+    let host=doc?.getElementById?.('srPaper');
     if(!host)return;
     function child(parent,tag,cls,value){
       const n=doc.createElement(tag);
@@ -34,6 +52,32 @@
       parent.appendChild(n);return n;
     }
     host.textContent='';
+    const top=child(host,'div','lb-head');
+    child(top,'h2','lb-heading','S/R level books · Shadow');
+    child(top,'span','lb-label','Three paper books · all-in · after charges');
+    child(top,'span','lb-exits','Sells: level gives way · target · stop · half of best gain back · time limit');
+    const row=child(host,'div','lb-row');
+    const cards=CARDS.map(([field,name,rule])=>{
+      const card=child(row,'article','lb-card'),head=child(card,'div','lb-top');
+      card.dataset.book=field;
+      child(head,'strong','lb-name',name);
+      const badge=child(head,'b','lb-badge');
+      child(card,'div','lb-rule',rule);
+      const nums=child(card,'div','lb-nums'),booked=child(nums,'span','lb-booked'),tally=child(nums,'span','lb-tally'),
+        open=child(nums,'span','lb-open');
+      const line=child(card,'div','lb-line'),warning=child(card,'div','lb-warning');
+      const more=child(card,'button','lb-more'),list=child(card,'ol','lb-list');
+      const u={field,card,badge,booked,tally,open,line,warning,more,list,count:0,sig:''};
+      u.rows=Array.from({length:5},()=>{
+        const li=child(list,'li');
+        return {row:li,cells:['b','span','span','span','b','span'].map(t=>child(li,t)),prev:null};
+      });
+      fold(more,list,()=>'Latest closes'+(u.count?' · '+u.count:''));
+      return u;
+    });
+    const older=child(host,'button','lb-older'),host0=host;
+    host=child(host0,'div','lb-old');
+    fold(older,host,()=>'Score-record pair (older)');
     const heading=child(host,'div','sp-head');
     child(heading,'h2','sp-heading','S/R extremes · Shadow');
     const label=child(heading,'span','sp-label','All-in paper books · after charges');
@@ -41,7 +85,7 @@
     const pair=child(host,'div','sp-pair');
     const raw=book(false), weighted=book(true);
     const coverage=child(host,'div','sp-coverage');
-    return {raw,weighted,comparison,coverage,label};
+    return {raw,weighted,comparison,coverage,label,cards};
     function book(weighted){
       const fold=child(pair,'details'),top=child(fold,'summary');
       fold.dataset.book=weighted?'weighted':'raw';
@@ -92,9 +136,10 @@
     if(!raw.closed&&!weighted.closed)return 'No closed trades';
     return 'Booked · weighted minus raw '+cash(Math.round((b.net-a.net)*100)/100);
   }
-  function render(snapshot,now,ended=false,other=null,interrupted=false,observer=null){
+  function render(snapshot,now,ended=false,other=null,interrupted=false,observer=null,level=null){
     if(!ui)ui=mount(root.document);
     if(!ui)return;
+    for(const u of ui.cards)card(u,level?.[u.field],now,ended);
     const left=paint(ui.raw,snapshot,now,ended),right=paint(ui.weighted,other,now,ended);
     if(!left&&!right&&ui.observer===observer&&ui.interrupted===interrupted)return;
     ui.observer=observer;ui.interrupted=interrupted;
@@ -120,6 +165,58 @@
     const difference=compare(ui.raw,ui.weighted,ended);
     text(ui.comparison,(flags.length&&difference.startsWith('Booked')?'Observed only · ':'')+difference);
     text(ui.coverage,flags.length?'Partial coverage · '+flags.join(' · ')+'. Totals use recorded closes only.':'');
+  }
+  function card(u,x,now,ended){
+    const valid=x?.v===1&&x.book===u.field&&epoch(now)&&epoch(x.at)&&x.at<=now&&
+      local(x.at).slice(0,10)===x.day&&local(now).slice(0,10)===x.day;
+    const s=valid?x:null, off=!s||!!s.disabled, p=off?null:s.pos, wait=off?null:s.pending, w=off?null:s.watch;
+    const finished=!!(ended||s?.ended), stale=!!s&&!finished&&now-s.at>5;
+    const live=p&&finite(p.net)&&epoch(p.markAt)&&p.markAt<=s.at&&now-p.markAt<=3&&!stale&&!finished;
+    const trades=!off&&Array.isArray(s.trades)?s.trades:[], last=trades[0];
+    const sold=last&&!p&&!wait&&!finished&&!stale&&s.at-last.t_out<=60;
+    // Flat seconds differ only in their clock. Nothing below is rebuilt for them.
+    const sig=!s?'none'+finished:[s.revision,s.disabled,s.warning,stale,finished,live,sold,
+      p?p.net+'/'+p.peak+'/'+p.trough:'',w?w.level+w.side+w.strength+w.state:'',p||wait||last||w?'':s.why].join('|');
+    if(u.sig===sig)return;
+    u.sig=sig;
+    const state=!s?'off':s.disabled?'off':stale?'stale':p?'hold':wait?'buy':finished?'off':sold?'sold':w?'watch':'flat';
+    mark(u.card,'state',state);
+    text(u.badge,!s?(finished?'No record':'Waiting'):s.disabled?'Stopped':stale?'Stale · '+time(s.at):
+      p?(wait?'Selling ':'Holding ')+leg(p):wait?'Buying '+leg(wait):finished?'Session ended':
+      sold?'Sold · '+(last.reason||'—'):w?'Watching '+points.format(w.level)+' '+w.side+(w.state==='broken'?' · broken':''):'Flat');
+    tone(u.badge,sold?last.net:null);
+    const net=!off&&finite(s.cash)&&finite(s.start)?Math.round((s.cash-s.start)*100)/100:null;
+    text(u.booked,off?(s?'Booked —':''):cash(net)||'');tone(u.booked,net);
+    text(u.tally,off?'':count(s.wins)+' won – '+count(s.losses)+' lost');
+    text(u.open,p?'Open '+(live?cash(p.net):'—'):'');tone(u.open,live?p.net:null);
+    text(u.line,off?(s?'':'No matching record for this session'):
+      p?['Bought '+cash(p.entry,false)+' · '+time(p.t_in),live&&finite(p.bid)?'Bid '+cash(p.bid,false):'',
+        finite(p.peak)?'Best '+cash(p.peak):'',finite(p.trough)?'Worst '+cash(p.trough):'',at(p),
+        finite(p.line)?'Out if futures '+(p.rr==='CE'?'under ':'over ')+points.format(p.line):'',
+        wait?.reason||''].filter(Boolean).join(' · '):
+      wait?[wait.reason,at(wait),'waiting for a full-size ask'].filter(Boolean).join(' · '):
+      last?['Last '+leg(last),time(last.t_in)+' → '+time(last.t_out),cash(last.net),last.reason].filter(Boolean).join(' · '):
+      w?at(w):(s.why||''));
+    text(u.warning,s?.warning||'');show(u.warning,s?.warning);
+    u.count=off?0:count(s.closed)==='—'?0:s.closed;
+    show(u.more,trades.length);u.more.relabel();
+    if(!trades.length&&!u.list.hidden)u.list.hidden=true;
+    u.rows.forEach((slot,i)=>{
+      const t=trades[i];
+      show(slot.row,t);
+      if(!t){
+        if(slot.prev)slot.cells.forEach(n=>text(n,''));
+        slot.prev=null;return;
+      }
+      if(slot.prev===t||slot.prev&&slot.prev.t_in===t.t_in&&slot.prev.t_out===t.t_out&&slot.prev.net===t.net)return;
+      slot.prev=t;
+      const entries=[leg(t)+' · '+(t.reason||'—'),time(t.t_in)+' → '+time(t.t_out),
+        at(t)+(finite(t.score)?' · score '+score(t.score):'')+(finite(t.quality)?' · '+Math.round(t.quality*100)+'% covered':''),
+        cash(t.entry,false)+' → '+cash(t.exit,false)+' · '+count(t.qty)+' units',cash(t.net),
+        ['Charges '+cash(t.fees,false),finite(t.peak)?'Best '+cash(t.peak):'',finite(t.trough)?'Worst '+cash(t.trough):'',
+          finite(t.fut)?'Futures at signal '+points.format(t.fut):''].filter(Boolean).join(' · ')];
+      slot.cells.forEach((cell,j)=>text(cell,entries[j]));tone(slot.cells[4],t.net);
+    });
   }
   function paint(u,x,now,ended){
     const valid=x?.v===1&&(u.weighted?x.ranking==='weighted':x.ranking==='raw'||x.ranking===undefined)&&

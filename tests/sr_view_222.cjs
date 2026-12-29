@@ -77,15 +77,25 @@ module.exports=async (page,read)=>{
   await page.locator('#srPaper [data-book=raw] summary').click();
   assert.equal(await page.locator('#srPaper [data-book=weighted][open]').count(),1);
   await page.locator('#srPaper [data-book=weighted] summary').click();
+  // 29 Dec: the measured S/R score (−100 to +100) is the default list; the weighted points are behind the button.
+  assert.equal(await page.locator('#srRankMode').getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('#srRankMode').innerText(),'Show weighted points');
+  for (const [id,expected] of [['srSupports',['+28.12','+19.55','+13.70','+8.32','+5.70']],
+      ['srResistances',['−36.00','−28.46','−19.00','−17.32','−12.00']]]) {
+    assert.deepEqual(await page.locator('#'+id+' .sr-col-0 .sr-val').allTextContents(),expected);
+    assert.equal(await page.locator('#'+id+' th').first().innerText(),'S/R SCORE');
+    assert.deepEqual(await page.locator('#'+id+' .sr-col-0 .sr-cover').allTextContents(),Array(5).fill('80% covered'));
+  }
+  assert.deepEqual((await page.locator('#srSupports th').allTextContents()).slice(4),['Futures level','Strength /100']);
+  await page.locator('#srRankMode').click();
   assert.equal(await page.locator('#srRankMode').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#srRankMode').innerText(),'Show S/R score');
+  assert.equal(await page.locator('#srSupports th').first().textContent(),'Weighted points /15');
   assert.equal(await page.locator('#srSupports .sr-col-0 .sr-val').first().innerText(),'+3.37');
   assert.equal(await page.locator('#srResistances .sr-col-0 .sr-val').first().innerText(),'−4.32');
   await page.locator('#srRankMode').click();
   assert.equal(await page.locator('#srRankMode').getAttribute('aria-pressed'),'false');
-  for (const [id,expected] of [['srSupports',['+28.12','+19.55','+13.70','+8.32','+5.70']],
-      ['srResistances',['−36.00','−28.46','−19.00','−17.32','−12.00']]]) {
-    assert.deepEqual(await page.locator('#'+id+' .sr-col-0 .sr-val').allTextContents(),expected);
-  }
+  assert.equal(await page.locator('#srSupports .sr-col-0 .sr-val').first().innerText(),'+28.12');
   assert.equal(await page.locator('.sr-event').count(),2);
   assert.match(await page.locator('.sr-row').first().innerText(),/25,515.10/);
   assert.match(await page.locator('.sr-row').first().innerText(),/68\/100/);

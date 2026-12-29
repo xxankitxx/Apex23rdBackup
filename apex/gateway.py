@@ -364,6 +364,21 @@ def instruments():
         return {"version": 0, "items": []}
 
 
+@app.get("/api/dayrange")
+def dayrange(id: int = 0):
+    """29 Dec: the feed's own day open, high and low for one row of the table (the page asks for Nifty spot).
+    Read-only; zeros before the first price of the day come back as None."""
+    try:
+        attach()
+        if not 0 <= id < config.MAX_ROWS:
+            return {"open": None, "high": None, "low": None}
+        r = T.rows[id]
+        f = lambda x: round(float(x), 2) if x == x and x > 0 else None
+        return {"open": f(r["open"]), "high": f(r["high"]), "low": f(r["low"])}
+    except Exception:
+        return {"open": None, "high": None, "low": None}
+
+
 @app.get("/api/state")
 def state():
     attach()

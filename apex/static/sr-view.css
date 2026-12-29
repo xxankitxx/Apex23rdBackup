@@ -1,18 +1,7 @@
 /* The Nifty-direction reading is independent of the held option. Keep all
    four prices intact and use the score itself as the link to the history. */
-@media (min-width: 1000px) {
-  .bar .quote-strip {
-    grid-template-columns: 1.17fr .94fr 1fr 1fr .99fr;
-  }
-}
+/* 29 Dec: the columns of the price row are set in quotes.css (seven cells); this cell is built like the others there. */
 #topSRJump {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: baseline;
-  justify-content: center;
-  column-gap: 10px;
-  min-width: 0;
-  padding: 3px 4px 5px;
   color: var(--ink);
   text-decoration: none;
   border-left: 1px solid var(--line-strong);
@@ -22,9 +11,8 @@
 #topSRJump:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 #topSRJump small::after { content: ' ⌄'; color: var(--refill); }
 #topSRInfo {
-  grid-column: 1 / -1;
   text-align: center;
-  font: 600 13px/18px var(--num);
+  font: 600 13px/17px var(--num);
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -36,15 +24,12 @@
 body.stale #topSRJump[data-state=live][data-tone] b { color: var(--beacon); }
 body.stale #topSRJump[data-state=live] #topSRInfo { font-size: 0; }
 body.stale #topSRJump[data-state=live] #topSRInfo::after { content: 'Last reading'; font-size: 13px; }
-@media (min-width: 1000px) and (max-width: 1110px) {
-  .bar .quote-strip small { font-size: 12px; }
-  .bar .quote-strip b { font-size: 20px; }
-  .bar .quote-strip > span { column-gap: 6px; }
-}
 @media (max-width: 999px) {
-  #topSRJump {
+  .bar .quote-strip > #topSRJump {
     grid-column: 1 / -1;
     grid-template-columns: auto auto auto;
+    justify-content: center;
+    column-gap: 10px;
     padding: 3px;
     border: 0;
     border-top: 1px solid var(--line-strong);
@@ -127,6 +112,10 @@ body.stale #topSRJump[data-state=live] #topSRInfo::after { content: 'Last readin
 .sr-track .sr-col-0 .sr-val { font-size:15px; font-weight:700; }
 .sr-track .sr-label { display:none; }
 .sr-track .sr-weight { display:inline-block; padding:0 5px; border-radius:4px; font:600 13px/18px var(--num); background:var(--shade); color:var(--accent); }
+/* 29 Dec: how much of the evidence stood behind the score, as its own small figure under it. The score itself is never changed. */
+.sr-track .sr-cover { display:block; padding-left:25px; color:var(--ink-2); font:500 12px/15px var(--num); white-space:nowrap; }
+.sr-track .sr-cover[data-depth=thin], .sr-track .sr-cover[data-depth=partial] { color:var(--beacon); }
+.sr-track .sr-cover:empty { display:none; }
 .sr-wait { padding:10px 6px; color:var(--ink-2); font:500 14px/18px var(--txt); }
 @media (max-width:1219px) {
   .sr-pair { grid-template-columns:minmax(0,1fr); row-gap:8px; }
@@ -171,6 +160,7 @@ body.stale #topSRJump[data-state=live] #topSRInfo::after { content: 'Last readin
     white-space: nowrap;
   }
   .sr-track .sr-label { display: inline; margin-right: auto; font: 600 12px/16px var(--txt); color: var(--ink-2); }
+  .sr-track .sr-cover { display: inline; padding-left: 0; }
   .sr-track .sr-weight { margin: 0; }
 }
 @media (max-width: 420px) {

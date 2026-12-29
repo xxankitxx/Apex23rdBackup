@@ -586,5 +586,10 @@
   const dayPaper=s=>paper(s,saved?.srPaper,'raw');
   const dayPaperWeighted=s=>paper(s,saved?.srPaperWeighted,'weighted');
   const dayPaperCoverage=s=>saved?.srObserver && same(s,saved) && saved.srObserver.lastAt===saved.at ? saved.srObserver : null;
-  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper,dayPaperWeighted,dayPaperCoverage};
+  const dayLevelBooks=s=>{
+    if(!saved || !same(s,saved))return null;
+    const pick=k=>{const x=saved[k];return x?.v===1 && x.book===k && x.day===saved.day && x.at===saved.at ? x : null;};
+    return {srLevel:pick('srLevel'),srAgree:pick('srAgree'),srTrap:pick('srTrap')};
+  };
+  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper,dayPaperWeighted,dayPaperCoverage,dayLevelBooks};
 })();
