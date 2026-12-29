@@ -13,7 +13,12 @@ module.exports=async (page,read)=>{
       getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
     let now, saved, paper, paused=false;
     const side={...Object.fromEntries(['ApexExtremes','ApexSRHistory','ApexSRView','ApexSRPaperView'].map(k=>[k,window[k]])),
-      SessionPanel:{dayHistory:()=>saved,dayPaper:()=>paper,dayPaperWeighted:()=>paper&&({...paper,ranking:'weighted',
+      SessionPanel:{dayHistory:()=>saved,
+        dayPaperCoverage:()=>paper&&({firstAt:t,lastAt:t,publicationGaps:2}),
+        dayPremium:()=>paper&&({at:t,day:paper.day,ready:true,breaks:3,live:{state:'waiting'},
+          latest:{signal:t,strike:25500,rr:'CE',econ:{mid:420,low:-300,high:800},confirm:{reason:'Queue does not support continuation'}},
+          ...Object.fromEntries(['expansion','continuation','protection'].map(ranking=>[ranking,{...paper,ranking}]))}),
+        dayPaper:()=>paper,dayPaperWeighted:()=>paper&&({...paper,ranking:'weighted',
         policy:JSON.stringify([...JSON.parse(paper.policy),'weighted']),
         arm:{...paper.arm,score:54.2,quality:.7,points:5.69}})}};
     const reset=()=>new Function('window','el','set','tag','esc','clockNow','sessionStorage',
@@ -57,6 +62,12 @@ module.exports=async (page,read)=>{
   assert.equal(proof.stale[1],'old');assert.equal(proof.held[1],'paused');
   assert.equal(proof.closed[1],'closed');assert.deepEqual(proof.next,['—','waiting',0]);
   assert.deepEqual(proof.normal,['+28.12','live',10]);
+  assert.equal(await page.locator('#srPaper .lb-old').isVisible(),false);
+  assert.match(await page.locator('#srPaper .sp-coverage').innerText(),/2 publication gaps/);
+  assert.match(await page.locator('#srPaper .pl-detail').innerText(),/Queue does not support continuation/);
+  assert.equal(await page.locator('#srPaper .pl-card:visible').count(),3);
+  await page.locator('#srPaper .lb-older').click();
+  assert.equal(await page.locator('#srPaper .lb-old').isVisible(),true);
   assert.match(await page.locator('#srPaper').innerText(),/Watching/);
   assert.match(await page.locator('#srPaper [data-book=weighted] summary').innerText(),/Weighted \+5.69 pts/);
   await page.locator('#srPaper [data-book=raw] summary').click();

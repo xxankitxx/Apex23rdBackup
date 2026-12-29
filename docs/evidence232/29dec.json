@@ -1,0 +1,104 @@
+{
+  "day": "2026-12-29",
+  "source_sha256": {
+    "conductor_2026-12-29.jsonl": "652c16024dec19f40dddc81de5300b670a1bccccc8f0c20be4d1e76e0bde263b",
+    "sr-paper-2026-12-29.jsonl": "79fd5c8dbf178f484de03750d3a29b3114aa6ca6da1f37dfb7412f357b93c402",
+    "sr-paper-weighted-2026-12-29.jsonl": "abc2eab7f09a3a9e5ec4513f8324da3c3eb495d8f206b46a9af54679e0f5b739"
+  },
+  "pair": [
+    {
+      "source": "apex_edge",
+      "entry_ist": "09:33:37",
+      "exit_ist": "09:40:47",
+      "net_rs": 21046.55,
+      "basis": "sweep/sweep"
+    },
+    {
+      "source": "spot_orb45",
+      "entry_ist": "11:21:24",
+      "exit_ist": "11:34:27",
+      "net_rs": 14911.63,
+      "basis": "touch/sweep"
+    }
+  ],
+  "pair_issues": [],
+  "journal": {
+    "owner": 2,
+    "occupied": 0,
+    "rule_block": 0,
+    "release": 0,
+    "unaffordable": 0,
+    "pending": 0,
+    "lost_priority": 0,
+    "entry": 2,
+    "exit": 2,
+    "moments": 2,
+    "quiet_minutes": 352,
+    "blackout_rows": 7,
+    "eligible_quiet_minutes": 297.6,
+    "pre_entry_minutes": 9.7,
+    "after_cutoff_minutes": 44.7,
+    "unwitnessed_minutes": 0.0,
+    "orb_both_seen": null,
+    "quiet_after_orb_min": 0.0
+  },
+  "sr_closes": {
+    "raw": {
+      "signals": 11,
+      "skipped": 8,
+      "wins": 0,
+      "losses": 3,
+      "closes": 3,
+      "fees_rs": 810.0,
+      "observed_sold_rs": -20654.5,
+      "observer": {
+        "firstAt": 1798515900.2246132,
+        "lastAt": 1798539300.0810883,
+        "publications": 42280,
+        "gapCount": 16,
+        "guardCount": 9,
+        "restarts": 0,
+        "close": "15:45",
+        "publicationGaps": 170,
+        "rankReadings": 36060,
+        "lastRankAt": 1798536599.4744022,
+        "guard": true,
+        "reconnects": 0,
+        "blackoutGaps": 8,
+        "rejected": 19
+      }
+    },
+    "weighted": {
+      "signals": 18,
+      "skipped": 14,
+      "wins": 0,
+      "losses": 4,
+      "closes": 4,
+      "fees_rs": 1078.1,
+      "observed_sold_rs": -23022.1,
+      "observer": {
+        "firstAt": 1798515900.2246132,
+        "lastAt": 1798539300.0810883,
+        "publications": 42280,
+        "gapCount": 16,
+        "guardCount": 9,
+        "restarts": 0,
+        "close": "15:45",
+        "publicationGaps": 170,
+        "rankReadings": 36060,
+        "lastRankAt": 1798536599.4744022,
+        "guard": true,
+        "reconnects": 0,
+        "blackoutGaps": 8,
+        "rejected": 19
+      }
+    }
+  },
+  "sr_comparison_eligible": false,
+  "sr_issues": [
+    "16 observation breaks",
+    "170 missing publication slots",
+    "19 rejected publications",
+    "9 guard pauses"
+  ]
+}

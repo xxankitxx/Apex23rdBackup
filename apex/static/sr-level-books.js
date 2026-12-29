@@ -18,6 +18,22 @@
     level:Object.freeze({mode:'level',field:'srLevel',prefix:'sr-level-',name:'Buy at the level',min:60}),
     agree:Object.freeze({mode:'agree',field:'srAgree',prefix:'sr-agree-',name:'Level and score agree',min:60}),
     trap:Object.freeze({mode:'trap',field:'srTrap',prefix:'sr-trap-',name:'Failed break',min:40})});
+  // Count observed price events even with an account busy or flat outside its entry
+  // window. These are copies of the same market observations across the three
+  // accounts. Never add them together or count the stages as separate attempts.
+  // The futures book supplies no signed trades. A rebound cannot prove absorption.
+  function market(){
+    return {since:null,episodes:0,counts:{approach:0,touch:0,rejection:0,break:0,acceptance:0,
+      failedBreak:0,reclaim:0,retest:0,invalidation:0},absorption:'unverified',
+      last:null,gaps:0,lastGap:null,status:'Waiting for fresh futures'};
+  }
+  const fresh=(age,limit)=>Number.isFinite(age)&&age>=0&&age<=limit;
+  const freshReceipt=(at,after,until)=>positive(at)&&at>after+.00005&&at<=until&&until-at<=3;
+  function verifiedFuture(s){
+    const stamp=s.fut_trade_stamp_s;
+    return positive(s.fut_ltp)&&fresh(s.fut_age,5)&&fresh(s.fut_trade_age_s,3)&&
+      (stamp===undefined||positive(stamp)&&fresh(s.published_s-stamp,3))?s.fut_ltp:null;
+  }
   function create(config){
     const api=root.ApexResearch;
     const {start,stop,target,hold,entry,zeroEnd,zeroFlat,flat,mode}=config;
@@ -29,12 +45,12 @@
     const policy=JSON.stringify([mode,start,stop,target,hold,entry,zeroEnd,zeroFlat,flat,
       min,BAND,REARM,BREAK,RECLAIM,SCORE,COVER,PEAK]);
     const idle=trap?'Waiting for a tested level to break':'Waiting for futures at a tested level';
-    // Levels seen today, nearest reported support and resistance only. Not saved:
-    // a restart or a stream break starts them again, so no touch is ever assumed.
+    // Only a fresh rank can introduce a tested level. A verified futures print
+    // can still resolve a known price path when the score goes missing.
     const sup=[], res=[], hit={m:null,sign:0,extreme:0,brokeAt:0,near:null,nearSign:0,gap:Infinity};
     const WINDOW=new Set(['Waiting for live market data','Before the entry window','Expiry entry window ended',
       'Entry window ended']);
-    let x, events=[], frozen=false;
+    let x, events=[], frozen=false, interrupted=false, expiry=null, stamp=0, dayStart=0;
     function event(kind,data){
       x.revision++;
       if(events.length>=24){events.shift();warn('Details truncated while observer log was unavailable');}
@@ -50,14 +66,16 @@
         positive(p.level)&&Number.isInteger(p.strength)&&p.strength>=min&&p.strength<=100&&
         (p.side==='support'||p.side==='resistance')&&(p.side==='support')===(p.rr==='CE')&&
         Number.isFinite(p.score)&&Math.abs(p.score)<=100&&positive(p.quality)&&p.quality<=1&&positive(p.fut)&&
-        positive(p.line)&&(!agree||dir(p)*p.score>=SCORE&&p.quality>=COVER)&&
-        (!trap||positive(p.extreme)&&positive(p.breakAt)&&p.line===p.extreme);
+        positive(p.line)&&(!agree||dir(p)*p.score>=SCORE&&p.quality>=COVER)&&dir(p)*(p.fut-p.level)>=0&&
+        (trap?positive(p.extreme)&&positive(p.breakAt)&&p.line===p.extreme&&dir(p)*(p.level-p.extreme)>=BREAK:
+          p.line===p.level-dir(p)*BREAK&&dir(p)*(p.fut-p.level)<=BAND);
     }
     function validBuy(p){
       return validLeg(p)&&units(p.qty)&&positive(p.entry)&&positive(p.buyFee)&&units(p.slice)&&units(p.lot)&&
         p.qty%p.lot===0&&p.buyFee===cash(api.fees(p.qty,p.qty*p.entry,true,p.slice))&&
-        positive(p.t_in)&&positive(p.trigger)&&p.trigger<p.t_in&&
-        p.buyQuote>p.trigger&&p.buyDepth>p.trigger&&Math.max(p.buyQuote,p.buyDepth)<=p.t_in;
+        positive(p.t_in)&&positive(p.trigger)&&p.trigger>=dayStart&&p.trigger<p.t_in&&p.t_in-p.trigger<=ASK_WAIT&&
+        (!trap||p.breakAt>=dayStart&&p.breakAt<p.trigger&&p.trigger-p.breakAt<=RECLAIM)&&
+        freshReceipt(p.buyQuote,p.trigger,p.t_in)&&freshReceipt(p.buyDepth,p.trigger,p.t_in);
     }
     function reconcile(old){
       const prior=old.prior;
@@ -69,8 +87,8 @@
       for(const r of [...old.trades].reverse()){
         if(!validBuy(r)||dayOf(r.t_in)!==old.day||r.t_in<=prev||r.qty*r.entry+r.buyFee>money+.001||
            !positive(r.exit)||!(r.t_out>r.t_in)||typeof r.reason!=='string'||
-           !(r.sellTrigger>=r.t_in&&r.sellTrigger<r.t_out&&r.sellDepth>r.sellTrigger&&r.sellQuote>r.sellTrigger&&
-             Math.max(r.sellQuote,r.sellDepth)<=r.t_out))return false;
+           !(positive(r.sellTrigger)&&r.sellTrigger>=r.t_in&&r.sellTrigger<r.t_out&&
+             freshReceipt(r.sellQuote,r.sellTrigger,r.t_out)&&freshReceipt(r.sellDepth,r.sellTrigger,r.t_out)))return false;
         const charge=r.buyFee+api.fees(r.qty,r.qty*r.exit,false,r.slice);
         if(r.fees!==cash(charge)||r.net!==cash(r.qty*(r.exit-r.entry)-charge))return false;
         money=cash(money+r.net);paid=cash(paid+r.fees);prev=r.t_out;
@@ -81,9 +99,11 @@
     }
     function reset(day,old,at){
       events=[];frozen=false;sup.length=res.length=0;
+      dayStart=Date.parse(day+'T00:00:00+05:30')/1000;
+      interrupted=false;expiry=null;stamp=0;
       x={v:1,book,name:kind.name,policy,day,at:0,start,cash:start,fees:0,closed:0,wins:0,losses:0,
         signals:0,skipped:0,revision:0,pending:null,pos:null,trades:[],
-        prior:{net:0,fees:0,wins:0,losses:0},warning:'',why:idle,stream:null,watch:null};
+        prior:{net:0,fees:0,wins:0,losses:0},warning:'',why:idle,stream:null,watch:null,market:market()};
       if(!old)return;
       const p=old.pos, wait=old.pending;
       let valid=false;
@@ -92,6 +112,7 @@
           positive(old.at)&&dayOf(old.at)===day&&Number.isFinite(old.cash)&&old.cash>=0&&
           [old.fees,old.closed,old.wins,old.losses,old.signals,old.skipped,old.revision].every(n=>Number.isFinite(n)&&n>=0)&&
           [old.closed,old.wins,old.losses,old.signals,old.skipped,old.revision].every(Number.isSafeInteger)&&
+          old.signals===old.closed+old.skipped+Number(!!(p||wait))&&
           old.wins+old.losses<=old.closed&&Array.isArray(old.trades)&&old.trades.length===Math.min(10,old.closed)&&
           old.trades.every(r=>r&&r.t_out<=at&&Number.isFinite(r.net)&&positive(r.fees))&&
           reconcile(old)&&
@@ -101,6 +122,25 @@
       }catch{valid=false;}
       if(!valid){fail('Incompatible saved account · results withheld');return;}
       x=old;x.watch=null;
+      // A checkpoint can preserve counts, never an unfinished price path. A
+      // missing/invalid optional summary cannot disable a reconciled account.
+      const prior=x.market, next=market(), last=prior?.last;
+      const count=n=>Number.isSafeInteger(n)&&n>=0;
+      if(prior&&positive(prior.since)&&prior.since<=at&&dayOf(prior.since)===day&&
+         count(prior.episodes)&&count(prior.gaps)&&Object.keys(next.counts).every(k=>
+           count(prior.counts?.[k])&&prior.counts[k]<=prior.episodes)&&
+         (!prior.episodes?last===null:last&&Object.hasOwn(next.counts,last.kind)&&
+           units(last.episode)&&last.episode<=prior.episodes&&positive(last.level)&&
+           (last.side==='support'||last.side==='resistance')&&(last.fut===null||positive(last.fut))&&
+           Number.isFinite(last.at)&&last.at>=prior.since&&last.at<=at&&typeof last.reason==='string'&&last.reason.length<=100)){
+        next.since=prior.since;next.episodes=prior.episodes;next.gaps=prior.gaps;
+        for(const k of Object.keys(next.counts))next.counts[k]=prior.counts[k];
+        if(last)next.last={kind:last.kind,episode:last.episode,level:last.level,side:last.side,
+          at:last.at,fut:last.fut,reason:last.reason};
+      }
+      x.market=next;
+      if(!x.ended)interrupt(next.since?'Observer restarted':'Earlier market counts unavailable',true);
+      else next.status='Session closed';
       if(p){p.net=null;p.markAt=null;p.bid=null;warn('Observer restarted during holding · coverage incomplete');}
       if(wait?.action==='buy')skip('Unfilled signal cancelled at restart',wait);
     }
@@ -114,57 +154,121 @@
       x.pending=null;
     }
     function price(s,p,after){
-      const q=api.shadowQuote(s,p,after,x.cash);
+      const q=root.ApexSRPaper?.quote?root.ApexSRPaper.quote(s,p,after,x.cash):api.shadowQuote(s,p,after,x.cash);
       if(!q||q.why||!positive(q.price)||!units(q.qty)||p.qty&&q.qty!==p.qty||
-         ![q.quoteAt,q.depthAt].every(v=>v>after+.00005&&v<=s.published_s&&s.published_s-v<=3))return null;
+         !freshReceipt(q.quoteAt,after,s.published_s)||!freshReceipt(q.depthAt,after,s.published_s))return null;
       return q;
     }
-    // A reported zone joins the day's memory. Its strength rises as price nears it,
-    // so the reading kept is the latest one taken on the safe side of the level.
+    function mark(m,kind,fut,reason){
+      const a=x.market;
+      if(!m.episode)m.episode=++a.episodes;
+      a.counts[kind]++;
+      a.last={kind,reason,at:x.at,episode:m.episode,level:m.level,side:m.side,fut};
+    }
+    function invalidate(m,reason,fut=null){
+      if(m.episode)mark(m,'invalidation',fut,reason);
+    }
+    function interrupt(reason,restart=false){
+      if(!interrupted&&(x.market.since!==null||restart)){
+        x.market.gaps++;x.market.lastGap={at:x.at,reason};
+        for(const m of sup)invalidate(m,reason);
+        for(const m of res)invalidate(m,reason);
+      }
+      interrupted=true;sup.length=res.length=0;x.watch=null;
+      x.market.status=reason;
+    }
+    // Cap unconfirmed levels at the existing five-minute reclaim horizon.
+    // A break has its own deadline, fixed at its first observed crossing.
     function remember(list,z,sign,fut,t){
-      if(!z||!positive(z.level)||!Number.isInteger(z.strength))return;
-      const d=sign*(fut-z.level);
-      let m=null;
-      for(let i=0;i<list.length;i++)if(Math.abs(list[i].level-z.level)<=.5){m=list[i];break;}
-      if(!m){
-        if(d<0)return;                       // first seen already through it: nothing to come back from
-        if(list.length>=KEEP){
-          let old=0;
-          for(let i=1;i<list.length;i++)if(list[i].seen<list[old].seen)old=i;
-          list.splice(old,1);
+      const tested=z&&positive(z.level)&&Number.isInteger(z.strength)&&z.strength>=0&&
+        z.strength<=100&&z.tested!==false&&(z.count===undefined||units(z.count))&&sign*(fut-z.level)>=0;
+      let match=null;
+      for(let i=list.length-1;i>=0;i--){
+        const m=list[i];
+        if(!m.brokeAt&&t-m.seen>RECLAIM){
+          invalidate(m,'Tested level no longer current');list.splice(i,1);
+        }else if(tested&&Math.abs(m.level-z.level)<=BAND)match=m;
+      }
+      if(!tested)return;
+      // One visit per band. Neither a neighbouring quote nor a changing score
+      // may move an open episode's reference line, restart its clock or rearm it.
+      if(match){
+        if(Math.abs(match.level-z.level)<=.5&&sign*(fut-match.level)>=0){
+          match.seen=t;
+          if(!match.brokeAt)match.strength=z.strength;
         }
-        list.push({level:z.level,strength:z.strength,seen:t,armed:d>BAND,brokeAt:0,extreme:0});
         return;
       }
-      m.seen=t;
-      if(d>=0&&!m.brokeAt){m.level=z.level;m.strength=z.strength;}
+      // When the same band switches from support to resistance (or back),
+      // resolve the existing visit before watching it from the other side.
+      for(const other of sign>0?res:sup)
+        if(Math.abs(other.level-z.level)<=BAND&&(other.brokeAt||t-other.seen<=RECLAIM))return;
+      if(list.length>=KEEP){
+        let old=0;
+        for(let i=1;i<list.length;i++)if(list[i].seen<list[old].seen)old=i;
+        invalidate(list[old],'Older level left the watch list');
+        list.splice(old,1);
+      }
+      const d=sign*(fut-z.level);
+      list.push({level:z.level,side:sign>0?'support':'resistance',strength:z.strength,seen:t,
+        prev:d,armed:d>BAND,episode:0,touched:false,retest:false,brokeAt:0,extreme:0});
     }
-    // One pass over at most six levels a side. Sets hit.m on a touch (level, agree)
-    // or a come-back (trap) and keeps the nearest watched level for the screen.
-    function scan(list,sign,fut,t){
+    // Resolve a visit once, independently of whether this particular account
+    // can trade it. A jump through the level does not manufacture a touch.
+    function scan(list,sign,fut,t,point){
       for(let i=list.length-1;i>=0;i--){
         const m=list[i], d=sign*(fut-m.level);
-        if(trap){
-          if(m.brokeAt){
-            if(t-m.brokeAt>RECLAIM){list.splice(i,1);continue;}       // five minutes gone: a real break
-            if(d>=0){
-              if(!hit.m){hit.m=m;hit.sign=sign;hit.extreme=m.extreme;hit.brokeAt=m.brokeAt;}
-              m.brokeAt=0;m.extreme=0;
-            }else if(sign*(fut-m.extreme)<0)m.extreme=fut;
-          }else if(d<=-BREAK){
-            if(m.strength<min){list.splice(i,1);continue;}
-            m.brokeAt=t;m.extreme=fut;
+        if(m.brokeAt){
+          if(t-m.brokeAt>RECLAIM){
+            if(d<0)mark(m,'acceptance',fut,'Still beyond the level after five minutes');
+            else invalidate(m,'No return observed inside five minutes',fut);
+            list.splice(i,1);continue;
           }
-        }else{
-          if(d<=-BREAK){list.splice(i,1);continue;}                   // the level gave way: forget it
-          if(d>=REARM)m.armed=true;
-          else if(d<0)m.armed=false;
-          else if(d<=BAND&&m.armed&&m.strength>=min){                 // a weak level stays armed: its strength can still grow
-            m.armed=false;
-            if(!hit.m||m.strength>hit.m.strength){hit.m=m;hit.sign=sign;}
+          if(d>=0){
+            mark(m,'failedBreak',fut,'Break reversed within five minutes');
+            mark(m,'reclaim',fut,'Back on the original side of the level');
+            if(trap&&point&&m.strength>=min&&!hit.m){
+              hit.m=m;hit.episode=m.episode;hit.sign=sign;hit.extreme=m.extreme;hit.brokeAt=m.brokeAt;
+            }
+            m.brokeAt=0;
+          }else if(sign*(fut-m.extreme)<0)m.extreme=fut;
+        }else if(m.extreme){
+          // Keep the line disarmed even if another score arrives inside the
+          // band. Another failed break requires a separate departure first.
+          if(m.episode&&sign*(fut-m.extreme)<0){
+            invalidate(m,'Price passed the failed break’s extreme',fut);
+            m.episode=0;
+          }
+        }else if(d<=-BREAK){
+          m.brokeAt=t;m.extreme=fut;m.armed=false;
+          mark(m,'break',fut,'At least six points through the level');
+        }else if(d<0)m.armed=false;
+        else if(m.armed){
+          if(!m.episode&&d<REARM&&d<m.prev)mark(m,'approach',fut,'Futures moved closer to the level');
+          if(d<=BAND){
+            if(!m.touched){
+              mark(m,'touch',fut,'Futures entered the three-point band');
+              if(m.retest)mark(m,'retest',fut,'Returned after moving 7.5 points clear');
+              m.touched=true;
+            }
+            // A current weak level may strengthen in the band. A missed touch
+            // cannot become a delayed entry when rankings resume.
+            if(m.seen!==t||m.strength>=MODES.level.min){
+              m.armed=false;
+              if(!trap&&m.seen===t&&(!hit.m||m.strength>hit.m.strength)){
+                hit.m=m;hit.episode=m.episode;hit.sign=sign;
+              }
+            }
           }
         }
-        if(m.strength>=min){
+        if(d>=REARM){
+          if(m.touched&&!m.extreme)mark(m,'rejection',fut,'Moved 7.5 points clear after a touch');
+          else if(m.episode&&!m.extreme)invalidate(m,'Turned away before testing the level',fut);
+          if(m.touched||m.extreme)m.retest=true;
+          m.armed=true;m.touched=false;m.episode=0;m.extreme=0;
+        }
+        m.prev=d;
+        if(m.strength>=min&&(trap&&m.brokeAt||!m.extreme&&point)){
           const away=m.brokeAt?-1:Math.abs(d);                        // a broken level being watched comes first
           if(away<hit.gap){hit.gap=away;hit.near=m;hit.nearSign=sign;}
         }
@@ -220,40 +324,50 @@
     }
     function observe(s,ranks,terminal){
       const t=s.published_s;
-      if(!x||!positive(t)||t<=x.at||s.mode!=='live'||dayOf(t)!==x.day)return;
+      if(!x||!positive(t)||t<=x.at||s.mode!=='live'||!(t>=dayStart&&t<dayStart+86400))return;
       if(x.disabled)frozen=true;
       const prev=x.at, stream=[s.reconnects,s.blackout?.gaps_today].join('/');
-      const gap=prev&&(t-prev>4.5||stream!==x.stream);
+      const gap=prev&&(t-prev>4.5||stream!==x.stream||expiry!==null&&expiry!==s.w0);
+      expiry=s.w0;
       x.at=t;x.stream=stream;
       if(frozen)return;
       const hh=s.now.slice(11,16);
       if(!prev&&hh>=entry)warn('Started after the entry window opened · partial day');
       if(terminal){
+        x.market.status='Session closed';
         if(x.pending?.action==='buy')skip('Session ended',x.pending);
         if(x.pos){x.pos.net=x.pos.markAt=x.pos.bid=null;warn('Unresolved holding at session close');}
         if(!x.ended){x.ended=true;x.watch=null;x.why=x.pos?'Closed with unpriced position':'Session closed';event('end',{});}
         return;
       }
       if(x.ended)return;
-      const ok=s.feed==='LIVE'&&!s.blackout?.on&&!s.conductor?.inputs?.paused&&Number.isFinite(s.health?.lag_s)&&
-        Math.abs(s.health.lag_s)<=5&&units(s.slice_limit)&&units(s.lot_size)&&s.w0>=x.day;
-      const point=ok&&ranks?.day===x.day&&ranks.expiry===s.w0&&ranks.last===t?ranks.rows[0]:null;
-      // Level memory moves only on a current S/R reading that carries its own futures price.
+      const live=s.feed==='LIVE'&&!s.blackout?.on&&!s.conductor?.inputs?.paused&&Number.isFinite(s.health?.lag_s)&&
+        Math.abs(s.health.lag_s)<=5&&s.w0>=x.day;
+      const ok=live&&units(s.slice_limit)&&units(s.lot_size);
+      if(gap)stamp=0;
+      const fut=live&&!(s.fut_trade_stamp_s<stamp)?verifiedFuture(s):null;
+      const row=ranks?.day===x.day&&ranks.expiry===s.w0&&ranks.last===t&&
+        (ranks.mode===undefined||ranks.mode===s.mode)?ranks.rows?.[0]:null;
+      const point=fut!==null&&row?.at===t&&row.fut===fut&&Number.isFinite(row.value)&&
+        Math.abs(row.value)<=100&&positive(row.quality)&&row.quality<=1?row:null;
       hit.m=hit.near=null;hit.gap=Infinity;
-      if(gap||!ok){sup.length=res.length=0;}
-      else if(point&&positive(point.fut)){
-        remember(sup,point.support,1,point.fut,t);remember(res,point.resistance,-1,point.fut,t);
-        if(sup.length)scan(sup,1,point.fut,t);
-        if(res.length)scan(res,-1,point.fut,t);
+      if(gap)interrupt('Stream, expiry or publication gap');
+      if(fut===null)interrupt(live?'Missing or stale futures price':'Market data interrupted');
+      else{
+        interrupted=false;
+        if(positive(s.fut_trade_stamp_s))stamp=s.fut_trade_stamp_s;
+        x.market.since??=t;
+        x.market.status=point?'Futures and S/R current':'Futures only · no current S/R reading';
+        remember(sup,point?.support,1,fut,t);remember(res,point?.resistance,-1,fut,t);
+        if(sup.length)scan(sup,1,fut,t,point);
+        if(res.length)scan(res,-1,fut,t,point);
       }
-      const fut=!ok?null:positive(point?.fut)?point.fut:
-        positive(s.fut_ltp)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
       if(x.pos){
-        if(gap)warn('Observation gap while holding');
+        if(gap||fut===null)warn('Observation gap while holding');
         if(x.watch)x.watch=null;
         held(s,fut,ok,hh);return;
       }
-      const active=ok&&hh>=entry&&hh<flat&&(s.w0!==x.day||hh<zeroEnd);
+      const active=ok&&fut!==null&&hh>=entry&&hh<flat&&(s.w0!==x.day||hh<zeroEnd);
       const wait=x.pending;
       if(wait){
         const why=!active||gap||wait.expiry!==s.w0?'Signal interrupted or expired':
@@ -278,7 +392,7 @@
           x.watch={level:near.level,side,strength:near.strength,state};
       }
       if(!active){
-        x.why=!ok?'Waiting for live market data':hh<entry?'Before the entry window':
+        x.why=!ok||fut===null?'Waiting for live market data':hh<entry?'Before the entry window':
           s.w0===x.day&&hh>=zeroEnd?'Expiry entry window ended':'Entry window ended';return;
       }
       const m=hit.m;
@@ -288,7 +402,7 @@
       x.signals++;
       if(agree&&(up?score:-score)<SCORE){skip('Score does not agree with the level',seen);return;}
       if(agree&&!(point.quality>=COVER)){skip('Coverage below 40%',seen);return;}
-      const p={expiry:s.w0,strike:s.atm,rr:up?'CE':'PE',...seen,
+      const p={expiry:s.w0,strike:s.atm,rr:up?'CE':'PE',episode:hit.episode,...seen,
         line:trap?hit.extreme:m.level-(up?BREAK:-BREAK),...(trap?{extreme:hit.extreme,breakAt:hit.brokeAt}:{})};
       p.key=keyOf(p);
       if(!validLeg(p)){skip('Missing ATM contract or S/R reading',seen);return;}

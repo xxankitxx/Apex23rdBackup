@@ -118,4 +118,39 @@ ok("the profit sound is the win alarm: listed, exists, plays when loaded, with r
   assert(/cue === "win" \? 9800/.test(src));
 });
 ok("app.js keeps CRLF line endings", () => assert(!/[^\r]\n/.test(src)));
+ok("an exit and immediate entry show the new trade at once, with no old banner left to fire after a later sale", () => {
+  const cues = [], shown = []; let cancelled = 0;
+  const send = new Function("sfx", "tradeFlash", "stopOldAlarms", "setTimeout",
+    "let tapePrimed = false;" + cut("const seenEv = ", "function flashText(") + "return tapeSound;")(
+    (k, delay) => cues.push([k, delay]), (e, k) => shown.push([e.t, k]), () => cancelled++, () => assert.fail("timer-delayed banner"));
+  const sold = {k:"EXIT", t:"10:10:00", x:line("TARGET", "₹+100.00")};
+  const buy = {k:"ENTRY", t:"10:10:01", x:"BUY 2 lots NIFTY 25500 CE"};
+  const latest = {k:"EXIT", t:"10:10:02", x:line("STOP", "₹-110.00")};
+  send({events:[]}); send({events:[buy,sold]});
+  assert.deepStrictEqual(cues, [["win",0],["entryCE",9800]]);
+  assert.deepStrictEqual(shown, [["10:10:01","entry"]]);
+  send({events:[latest,buy,sold]}); send({events:[latest,buy,sold]});
+  assert.strictEqual(cancelled, 2);
+  assert.deepStrictEqual(shown, [["10:10:01","entry"],["10:10:02","loss"]]);
+  assert.deepStrictEqual(cues.at(-1), ["stoploss",0]);
+});
+ok("mute or a newer trade clears scheduled sources, leaving completed ones alone", () => {
+  const {trackAlarm,stopOldAlarms} = new Function(cut("const alarms = ", "function loadAlarms()") + "return {trackAlarm,stopOldAlarms};")();
+  const stopped = [], sources = [0,1,2].map(i => ({stop(){stopped.push(i);}}));
+  sources.forEach(trackAlarm); sources[0].onended(); stopOldAlarms(); stopOldAlarms();
+  assert.deepStrictEqual(stopped,[1,2]);
+});
+ok("pointer, keyboard and touch on the blocked button enable sound, then the next click can mute it", () => {
+  for (const event of ["pointerdown","keydown","touchstart"]) {
+    const listeners = {}, win = {addEventListener(k,fn){listeners[k]=fn;}};
+    const button = {contains(x){return this===x;},setAttribute(){},classList:{toggle(){}}};
+    const ctx = {state:"suspended",resume(){this.state="running";}};
+    const enabled = new Function("$","window","audioCtx","actx","loadAlarms","stopOldAlarms","sfx",
+      "let sound = false;" + cut("function soundLabel() {","setInterval(soundLabel,") + "return () => sound;")(
+      () => button,win,() => ctx,ctx,() => {},() => {},() => {});
+    assert(enabled()); assert.strictEqual(button.textContent,"Click once for sound");
+    listeners[event]({target:button}); button.onclick(); assert(enabled()); assert.strictEqual(button.textContent,"Sound on");
+    listeners[event]({target:button}); button.onclick(); assert(!enabled()); assert.strictEqual(button.textContent,"Sound off");
+  }
+});
 console.log(n + " checks passed");

@@ -68,7 +68,11 @@ function main(dir,live,suffix='',timers=null) {
   function append(filename,text,data){
     if(typeof fs.openSync!=='function'){fs.appendFileSync(filename,text);return;}   // a test double
     if(logFd===null||logName!==filename){closeLog();logFd=fs.openSync(filename,'a');logName=filename;}
-    try{for(let done=0;done<data.length;)done+=fs.writeSync(logFd,data,done,data.length-done);}
+    try{for(let done=0;done<data.length;){
+      const n=fs.writeSync(logFd,data,done,data.length-done);
+      if(!(n>0))throw Error('Day record write made no progress');
+      done+=n;
+    }}
     catch(e){closeLog();throw e;}
   }
   // How often the whole snapshot is written while no trade is held and nothing about a trade
@@ -77,7 +81,7 @@ function main(dir,live,suffix='',timers=null) {
   const every=(n=>Number.isSafeInteger(n)&&n>=1&&n<=10?n:1)(Number(process.env?.APEX_OBSERVER_SNAPSHOT_S));
   let snapAt=0;
   // Windows refuses the swap while any other program has current.json open.
-  // Three quick tries here (12 ms at most), then tries between publications,
+  // Three immediate tries, then timed retries between publications,
   // so a reader can never hold up the next second. Refused for a whole
   // second, or refused for any other reason, is a failure and is counted.
   const locked=e=>['EPERM','EBUSY','EACCES'].includes(e?.code);
@@ -95,7 +99,6 @@ function main(dir,live,suffix='',timers=null) {
       catch(err){
         if(!locked(err))throw err;
         refusal=err;
-        if(attempt<tries-1)Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,4<<attempt);
       }
     }
     if(!timers)throw refusal;
@@ -104,7 +107,7 @@ function main(dir,live,suffix='',timers=null) {
     else if(t-refusedSince>=1000){refusedSince=t;throw refusal;}
     const job={handles:[]};
     pending=job;
-    for(const ms of [40,120,280,600])job.handles.push(timers.set(()=>{
+    for(const ms of [4,12,40,120,280,600])job.handles.push(timers.set(()=>{
       if(pending!==job)return;
       try{fs.renameSync(tmp,current);}
       catch(err){
@@ -121,10 +124,11 @@ function main(dir,live,suffix='',timers=null) {
   for(const name of ['levels','stocks','flows','model','research','extremes'])
     require(path.join(__dirname,'static','insight-'+name+'.js'));
   require(path.join(__dirname,'static','sr-history.js'));
-  // Two paper accounts consume the same immutable rank lists from this observer.
+  // The rank pair, three level accounts and three premium accounts share the observer.
   // No extra market reader or score calculation. The browser never owns a book.
   const books=[];
-  let paperDirty=false, rankCheckpoint=null, srObserver=null, paperGeneration=0;
+  let premiumLab=null,labFile=null;
+  let paperDirty=false, rankCheckpoint=null, srObserver=null, paperGeneration=0, receiptDue=false;
   if(process.env?.APEX_SR_PAPER)try{
     require(path.join(__dirname,'static','sr-paper.js'));
     const settings=JSON.parse(process.env.APEX_SR_PAPER);
@@ -146,10 +150,31 @@ function main(dir,live,suffix='',timers=null) {
         }catch(e){note('S/R '+k.mode+' unavailable · '+where(e));}
       }
     }catch(e){note('S/R level books unavailable · '+where(e));}
+    try{
+      require(path.join(__dirname,'static','premium-lab.js'));
+      premiumLab=win.ApexPremiumLab.create(settings);
+      for(const ranking of win.ApexPremiumLab.modes)try{
+        const account=win.ApexSRPaper.createResearch(settings,premiumLab.strategy(ranking));
+        const field='lab'+ranking[0].toUpperCase()+ranking.slice(1);
+        books.push({ranking,lab:true,account,field,prefix:'premium-'+ranking+'-'});
+      }catch(e){note('Premium '+ranking+' unavailable · '+where(e));}
+    }catch(e){note('Premium comparisons unavailable · '+where(e));}
   }catch(e){note('S/R experiment unavailable · '+where(e));}
+  function checkpoint(file){
+    const size=fs.statSync(file).size, bytes=Buffer.alloc(Math.min(65536,size));
+    const fd=fs.openSync(file,'r');
+    try{
+      if(fs.readSync(fd,bytes,0,bytes.length,size-bytes.length)!==bytes.length)throw Error('Short paper read');
+    }finally{fs.closeSync(fd);}
+    // A valid object with a missing last newline is still a torn journal.
+    // Never concatenate the next observation onto an unterminated record.
+    if(!bytes.length||bytes.at(-1)!==10)throw Error('Incomplete paper checkpoint');
+    return JSON.parse(bytes.toString('utf8').split('\n').at(-2));
+  }
   function openPaper(day,previous,now){
     paperDirty=false;rankCheckpoint=null;srObserver=null;paperGeneration++;
     if(!books.length)return;
+    receiptDue=true;
     // A process may have been interrupted between appending a book event
     // and swapping the dashboard snapshot. Recover each ledger separately.
     function coverage(o,at){
@@ -160,6 +185,19 @@ function main(dir,live,suffix='',timers=null) {
           (!srObserver||at>srObserver.lastAt))srObserver={...o};
     }
     coverage(previous?.srObserver,previous?.at);
+    if(premiumLab)try{
+      labFile=path.join(dir,'premium-decisions-'+day+'.jsonl');
+      premiumLab.reset(day,previous?.premium);
+      if(fs.existsSync(labFile)){
+        const tail=checkpoint(labFile);
+        if(tail.day!==day||tail.v!==1||!Number.isFinite(tail.at)||tail.at>now+.25||
+            !['interval','break','mark','end'].includes(tail.kind))throw Error('Invalid premium checkpoint');
+        // A terminal receipt can safely reach disk before current.json is replaced.
+        if(tail.kind==='end'&&!previous?.premium?.ended)
+          premiumLab.reset(day,{day,at:tail.at,ended:true,breaks:tail.breaks,seen:tail.seen,
+            warning:'Session closed · dashboard restored from the journal'});
+      }
+    }catch(e){premiumLab.fail();note('Premium reset failed · '+where(e));}
     for(const b of books){
       const a=b.account;
       b.file=path.join(dir,b.prefix+day+'.jsonl');
@@ -167,11 +205,7 @@ function main(dir,live,suffix='',timers=null) {
       try{
         let latest=previous?.[b.field];
         if(fs.existsSync(b.file)){
-          const size=fs.statSync(b.file).size, bytes=Buffer.alloc(Math.min(65536,size));
-          const fd=fs.openSync(b.file,'r');
-          try{if(fs.readSync(fd,bytes,0,bytes.length,size-bytes.length)!==bytes.length)throw Error('Short paper read');}
-          finally{fs.closeSync(fd);}
-          const record=JSON.parse(bytes.toString('utf8').trimEnd().split('\n').at(-1));
+          const record=checkpoint(b.file);
           const row=record.account;
           if(!row||row.day!==day||!Number.isFinite(row.at)||row.at>now+.25||
               (b.level?row.book!==b.field:(row.ranking??'raw')!==b.ranking))throw Error('Invalid paper checkpoint');
@@ -185,7 +219,7 @@ function main(dir,live,suffix='',timers=null) {
               rankCheckpoint=record.srHistory;
           }
         }else{
-          if(latest?.revision>0||!b.level&&latest?.ranking)throw Error('Paper journal missing');
+          if(latest?.revision>0||latest?.ranking||latest?.book)throw Error('Paper journal missing');
           a.reset(day,latest,previous?.at);
           b.initial=true;
         }
@@ -194,9 +228,15 @@ function main(dir,live,suffix='',timers=null) {
         note('S/R '+b.ranking+' recovery · '+where(e));
       }
     }
-    if(srObserver)srObserver.restarts++;
+    if(srObserver){
+      srObserver.restarts++;
+      // A new gateway only accepts this worker's tag. Reissue the closed
+      // receipt on the first fresh terminal publication after a restart,
+      // without appending another market sample or closing any book twice.
+      paperDirty=true;
+    }
   }
-  function paperStep(s,terminal){
+  function paperStep(s,terminal,f){
     if(!books.length)return;
     const t=s.published_s, ranks=recentSR.snapshot();
     if(srObserver&&t<=srObserver.lastAt)return;
@@ -214,23 +254,39 @@ function main(dir,live,suffix='',timers=null) {
     if(recentSR.rankableAt(t)){
       obs.rankReadings=count(obs.rankReadings)+1;obs.lastRankAt=t;
     }
-    // Never let a slow event write separate the two books' observations.
+    if(premiumLab)try{premiumLab.advance(s,f,terminal);}
+    catch(e){premiumLab.fail();note('Premium analysis failed · '+where(e));}
+    // All books see the same publication before any journal I/O.
     for(const b of books){
       try{b.account.observe(s,ranks,terminal);}
       catch(e){stopBook(b,e);}
     }
+    if(premiumLab&&premiumLab.events().length)try{
+      const lines=premiumLab.events().map(e=>JSON.stringify(e)).join('\n')+'\n';
+      fs.appendFileSync(labFile,lines);premiumLab.logged();
+    }catch(e){premiumLab.fail();note('Premium journal failed · '+where(e));}
     for(const b of books){
       const a=b.account, events=a.events();
       if(!b.initial&&!events.length)continue;
       if(a.snapshot()?.disabled)continue;
       try{
         // An opening checkpoint distinguishes an idle account from a missing one.
-        const line=JSON.stringify({account:a.snapshot(),events,gatewayBuild,srHistory:ranks,observer:obs})+'\n';
+        const line=JSON.stringify({account:a.snapshot(),events,gatewayBuild,srHistory:b.lab?undefined:ranks,observer:obs})+'\n';
         if(Buffer.byteLength(line)>60000)throw Error('Oversized paper event');
         fs.appendFileSync(b.file,line);
         a.logged();b.initial=false;
         paperDirty=true;paperGeneration++;
       }catch(e){stopBook(b,e);}
+    }
+    if(receiptDue){
+      // One receipt per startup, after journals are open and every account has
+      // consumed its first publication. A process existing is insufficient.
+      const names=books.filter(b=>{
+        const row=b.account.snapshot();
+        return row?.at===t&&!row.disabled&&!b.initial&&(!b.lab||!premiumLab.snapshot()?.disabled);
+      }).map(b=>b.field);
+      note('paper accounts '+names.length+'/8 verified at '+s.now.slice(11)+' · '+names.join(', '));
+      receiptDue=false;
     }
   }
   function stopBook(b,e){
@@ -499,13 +555,15 @@ function main(dir,live,suffix='',timers=null) {
       // Persist both summaries with the next ordinary snapshot.
       extremes.observe(s,f.current);
       try{recentSR.observe(s,f.current);}catch(e){recordFault(e);}
-      paperStep(s,terminal);
+      paperStep(s,terminal,f);
       // Memory only, and never a reason to lose the row or the snapshot.
       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
       tm[3]=mono();
       const revision=calc.stageRevision();
-      if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision &&
-          !(terminal&&paperDirty))return;
+      // A committed paper event is visible even if an earlier publication in
+      // this second already produced a market sample. detailLogged below still
+      // prevents a duplicate detail record for the same trade and wall second.
+      if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision && !paperDirty)return;
       // A terminal publication can carry a final sale. Keep only its
       // journal delta. It is never an extra second of market coverage.
       // docs/186 B5: a stage whose append failed is still owed on a terminal publication.
@@ -636,6 +694,13 @@ function main(dir,live,suffix='',timers=null) {
       }
       if(books.length){
         for(const b of books)pack[b.field]=b.account.snapshot();
+        if(premiumLab){
+          const v=premiumLab.snapshot();
+          // Do not restamp a stale market view as current. Only a status
+          // without prices or the already closed summary may cross clocks.
+          pack.premium=v?.disabled?{day,at:t,disabled:true,warning:v.warning}:
+            terminal&&v?.ended&&v.at<t?{...v,closedAt:v.closedAt??v.at,at:t}:v;
+        }
         pack.srObserver=srObserver;
       }
       // Keep this generation marker last. The gateway checks both ends of
@@ -645,6 +710,10 @@ function main(dir,live,suffix='',timers=null) {
       let bytes=encode(pack,sec);
       // Protect the existing charts and raw account under payload pressure.
       // Omitting a UI copy cannot affect either account or its event journal.
+      if(premiumLab&&bytes.length>1500000){
+        for(const b of books)if(b.lab)delete pack[b.field];
+        delete pack.premium;bytes=encode(pack,sec);
+      }
       for(const b of books)if(b.level && bytes.length>1500000 && pack[b.field]){delete pack[b.field];bytes=encode(pack,sec);}
       if(bytes.length>1500000 && pack.srPaperWeighted){
         delete pack.srPaperWeighted;delete pack.srObserver;bytes=encode(pack,sec);

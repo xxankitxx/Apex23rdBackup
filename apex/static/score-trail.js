@@ -81,6 +81,7 @@
       } catch { return false; }                              // private window or full storage: memory only
     }
     function restore(key, at) {
+      if (!store) return null;
       try {
         const j = JSON.parse(store.getItem(CFG.store) || 'null');
         if (!j || j.v !== 2 || j.key !== key || !num(j.tin)) return null;

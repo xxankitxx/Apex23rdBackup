@@ -27,7 +27,7 @@ def _clock(ts):
     return datetime.fromtimestamp(ts, IST).strftime("%H:%M:%S")
 
 
-def _rows(path, limit=16, maximum=30000):
+def _rows(path, limit=16, maximum=30000, *, require_newline=False):
     """Bound both the read and the number of records. Fail the section on a torn log."""
     size = path.stat().st_size
     if not 0 < size <= limit * MB:
@@ -39,7 +39,7 @@ def _rows(path, limit=16, maximum=30000):
             if not line:
                 break
             left -= len(line)
-            if left < 0 or len(line) > MB:
+            if left < 0 or len(line) > MB or (require_newline and not line.endswith(b"\n")):
                 raise ValueError
             item = json.loads(line)
             if not isinstance(item, dict):
@@ -602,6 +602,44 @@ def _sr(base, day, out):
         out["issues"].append("S/R paper journal unfinished, warned or still holding. Net withheld.")
 
 
+def _sr_levels(base, day, out):
+    """Report the observer's paper accounts separately from the ranking pair and the round."""
+    from .evolution_sr import _LEVEL_BOOKS, level_lines, level_market_line, level_report
+    # Installed after the 29 Dec close. Don't mark older days as missing these journals.
+    if day < "2026-12-30" and not any((base/"evidence"/(prefix+day+".jsonl")).exists()
+                                    for _, prefix, _ in _LEVEL_BOOKS):
+        return
+    books, market = level_report(base, day)
+    out["detail"]["sr_level_books"] = books
+    if market:
+        out["detail"]["sr_level_market"] = market
+        _metric(out, "S/R levels · shared market activity", *level_market_line(market))
+        if not market["available"]:
+            out["issues"].append("S/R level activity · " + market["note"])
+    for label, value, note in level_lines(books):
+        _metric(out, "S/R levels · "+label, value, note)
+    missing = [b["label"] for b in books.values() if not b["available"]]
+    provisional = [b["label"] for b in books.values() if b["available"] and not b["settled"]]
+    if missing:
+        out["issues"].append("S/R level journals missing or inconsistent · " + ", ".join(missing))
+    if provisional:
+        out["issues"].append("S/R level results provisional or unfinished · " + ", ".join(provisional))
+    active = [b["label"] for b in books.values() if b["signals"]]
+    if active:
+        out["highlights"].append("S/R levels · paper signals in " + ", ".join(active) +
+                                 ". See each independent account's fills and charges in Evidence.")
+
+
+def _premium(base, day, trades, out):
+    from .premium_review import review, present
+    if day >= "2026-12-30" or (base/"evidence"/f"premium-decisions-{day}.jsonl").exists():
+        result = review(base, day, trades)
+        out["detail"]["premium_lab"] = result
+        for title, value, notes in present(result):
+            _metric(out, title, value, notes)
+        out["issues"].extend(result["issues"])
+
+
 def _lab(path, day, out):
     report = _small_json(path)
     record, decision = report["all"], report["last_decision"]
@@ -665,6 +703,8 @@ def analyze(data_dir, day):
             out["highlights"].append(f"The account refused none of the {f['moments']} signals its two books raised. "
                                      "Signals the books did not raise are not counted here.")
     section("S/R extremes paper books", _sr, base, day)
+    section("S/R level paper books", _sr_levels, base, day)
+    section("Premium experiments", _premium, base, day, trades)
     section("Pair calibration file", _pair_table, Path(__file__).parents[1] / "engine" / "summit_odds_pair.json", day)
     section("5-minute option forecasts", _forecasts, paper, day, start)
     section("Forecast Lab", _lab, base / "forecast_lab" / "record_summary.json", day)

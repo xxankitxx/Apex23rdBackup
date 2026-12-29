@@ -28,34 +28,36 @@ test('Pullback held: eight tiles in the owner’s order, each with a label, a bi
   for(const q of b)for(const s of say(q))A.doesNotMatch(s,/undefined|NaN|null/);
   A.equal(m.foot,'');A.equal(m.cash.cost,'Charges in and out ₹613');
 });
-test('chance to hit the target: (bid − stop) in (target − stop), said with both distances and marked as an estimate',()=>{
-  const h=held(430).hit,p=Math.round(100*(139.9-122.13)/(162.84-122.13));
-  A.equal(p,44);A.deepEqual([h.value,h.text],[44,'44 in 100']);
-  A.equal(h.basis,'By distance now: target ₹22.94 away, stop ₹17.77 away · from the bid 139.90');
-  A.equal(h.tag,'estimate · not yet checked against results');
-  // no bid: the last traded price stands in
-  const q=held(430,{bid:null,ask:null}).hit;A.equal(q.value,Math.round(100*(140.1-122.13)/(162.84-122.13)));A.match(q.basis,/from the last price$/);
-  // never 0 or 100, and the price moves it at once
-  A.equal(held(430,{bid:122,now:122.2}).hit.value,1);A.equal(held(430,{bid:163,now:163}).hit.value,99);
-  A.match(held(430,{bid:163,now:163}).hit.basis,/target reached/);
-  A.ok(held(430,{bid:150,now:150.2}).hit.value>held(430,{bid:130,now:130.2}).hit.value);
-  // a price that is not fresh says so
-  A.match(held(430,{state:'paused'}).hit.tag,/^estimate from the last price seen/);
+test('stop to target is distance by the same last trade as the tiles, even if the bid crosses a trigger',()=>{
+  const h=held(430).hit;
+  A.deepEqual([h.value,h.text],[44,'44%']);
+  A.equal(h.basis,'Last price · target ₹22.74 away · stop ₹17.97 away');
+  A.equal(h.tag,'0% at stop · 100% at target');
+  for(const bid of [null,120,141,163])A.deepEqual(held(430,{bid}).hit,h);
+  A.equal(held(430,{now:null,bid:121}).hit.value,null);
+  for(const [now,text] of [[121,'0%'],[122.13,'0%'],[122.2,'<1%'],[162.8,'>99%'],[162.84,'100%'],[163,'100%']]){
+    const z=held(430,{bid:122,now}).hit;A.equal(z.text,text);
+    A.equal(z.value===0,now<=122.13);A.equal(z.value===100,now>=162.84);
+    A.equal(z.basis.includes('target reached'),now>=162.84);A.equal(z.basis.includes('stop reached'),now<=122.13);
+  }
+  A.match(held(430,{state:'paused'}).hit.tag,/^Last seen/);
+  A.doesNotMatch(fs.readFileSync(path.join(S,'live-card.js'),'utf8'),/CHANCE TO HIT TARGET|counted record/i);
 });
-test('the counted records stand beside it and are never mixed into the distance figure',()=>{
+test('the entry model describes a premium move independently of the current level and the win history',()=>{
   const chance={p:62.5,p_show:62.5,age:1,source:'held estimate',method:'summit_net_v1',basis:'pair',at:T+430,band:{n:80,won:50,days:18,low:51,high:73}};
   const m=held(430,{chance,entryRace:{touch:60,target:28,stop:36,n:140,minutes:30,guide:false}});
-  A.equal(m.hit.entry,'At entry (counted record): 28 in 100 reach target, 36 stopped first · within 30 min');
+  A.equal(m.hit.entry,'Entry model · premium +20% first 28% · stop first 36% · within 30 min');
   A.equal(m.odds.value,'62.5%');A.equal(m.hit.value,44);
-  A.equal(held(430).hit.entry,'');A.match(held(430,{entryRace:{target:27.5,stop:40,guide:true}}).hit.entry,/27\.5 in 100 reach target, 40 stopped first · outside history$/);
+  A.equal(held(430).hit.entry,'');A.match(held(430,{entryRace:{target:27.5,stop:40,guide:true}}).hit.entry,/27\.5% · stop first 40% · outside history$/);
 });
-test('Opening range held: the target is a Nifty level, said plainly; the chance uses Nifty points',()=>{
-  const OR={src:'spot_orb45',entry:149.9,paid:149.9,now:152.4,bid:152.2,ask:152.6,best:155,premiumHigh:155,premiumLow:147.3,target:null,targetNifty:25312.55,niftyToTarget:50.5,stop:134.91,stopKind:'option',stopEst:false,stopNifty:25495.75,niftyToStop:32,floor:null,floorArms:149.9*1.18};
+test('Opening range held: the target is a Nifty level, the entry model is for the premium',()=>{
+  const OR={src:'spot_orb45',entry:149.9,paid:149.9,now:152.4,bid:152.2,ask:152.6,best:155,premiumHigh:155,premiumLow:147.3,target:null,targetNifty:25312.55,niftyToTarget:50.5,stop:134.91,stopKind:'option',stopEst:false,stopNifty:25495.75,niftyToStop:32,floor:null,floorArms:149.9*1.18,delta:-.5,entryRace:{target:23,stop:40,minutes:30}};
   const m=held(300,OR);
   A.deepEqual(say(by(m,'target')),['TARGET · NIFTY','25,312.6','','51 pts away · no fixed option-price target']);
   A.deepEqual(say(by(m,'stop')),['STOP','₹134.91','−10 %','₹17.49 above it · Nifty stop 25,495.8 · lock arms at ₹176.89']);
-  A.equal(m.hit.value,Math.round(100*32/(32+50.5)));A.equal(m.hit.text,'39 in 100');
-  A.equal(m.hit.basis,'By distance now: target 51 pts away on the Nifty · stop 32 pts away');
+  A.equal(m.hit.value,Math.round(100*32/(32+50.5)));A.equal(m.hit.text,'39%');
+  A.equal(m.hit.basis,'Nifty target 51 pts away · stop 32 pts away');
+  A.match(m.hit.entry,/premium \+20% first 23%/);A.doesNotMatch(m.hit.entry,/target|Nifty|record/);
   // the Nifty stop is the nearer one: it is the figure, the option price beside it is "about"
   const ix=held(300,{...OR,stop:141.2,stopKind:'nifty',stopEst:true});
   A.deepEqual(say(by(ix,'stop')).slice(0,2),['STOP · NIFTY','25,495.8']);A.match(by(ix,'stop').sub,/^32 pts away · option about ₹141\.20 · lock arms at ₹176\.89$/);
@@ -63,7 +65,15 @@ test('Opening range held: the target is a Nifty level, said plainly; the chance 
   // the lock is armed: the floor is the stop, at its own price
   const lk=held(300,{...OR,now:171.45,bid:171.2,best:186.4,premiumHigh:186.4,stop:167.76,stopKind:'floor',floor:167.76,floorArms:null,niftyToTarget:29});
   A.deepEqual(say(by(lk,'stop')),['STOP · LOCKED FLOOR','₹167.76','+11.9 %','₹3.69 above it · Nifty stop 25,495.8']);
-  A.match(lk.hit.basis,/option floor nearer, about 7 pts of Nifty away$/);A.equal(lk.hit.value,Math.round(100*6.88/(6.88+29)));
+  A.match(lk.hit.basis,/option floor nearer, about 7 pts of Nifty away$/);A.equal(lk.hit.value,Math.round(100*7.38/(7.38+29)));
+  A.equal(held(300,{...OR,delta:null}).hit.value,null);
+  A.equal(held(300,{...OR,delta:-.75}).hit.value,Math.round(100*23.32/(23.32+50.5)));
+  A.equal(held(300,{...OR,now:134.9}).hit.value,0);
+  A.equal(held(300,{...OR,niftyToTarget:-.1}).hit.value,100);
+  const close={...OR,niftyToTarget:.4,niftyToStop:.4,stopKind:'nifty',stopEst:true},j=held(300,close);
+  for(const text of [j.hit.basis,by(j,'target').sub,by(j,'stop').sub,L.rail(close).right]){A.match(text,/0\.4 pt away/);A.doesNotMatch(text,/reached/i);}
+  A.equal(held(300,{...close,niftyToStop:0}).hit.value,0);
+  A.equal(held(300,{...close,niftyToTarget:0}).hit.value,100);
   // an option-price stop nearer than the Nifty stop is the one counted
   const nr=held(300,{...OR,now:148.8,bid:148.8,stop:135.5,niftyToStop:122,niftyToTarget:61});A.equal(nr.hit.value,Math.round(100*26.6/(26.6+61)));A.match(nr.hit.basis,/option-price stop nearer, about 27 pts of Nifty away$/);
   // an armed floor that is not the nearest stop is still named
@@ -98,6 +108,9 @@ test('time: how long held and the time of day it leaves by, steady from second t
   const a=c.step(view(430),t(430),430).m.time,b=c.step(view(431),t(431),431.4).m.time;
   A.match(a,/^Held 7m 10s · leaves by \d\d:\d\d · in 22m 50s$/);const by1=x=>/leaves by (\d\d:\d\d)/.exec(x)[1];A.equal(by1(a),by1(b));A.match(b,/^Held 7m 11s · /);
   A.equal(held(430,{leavesInS:0}).time,'Held 7m 10s · leaves now');
+  A.equal(c.step(view(430),t(430),850).m.time,a); // frozen snapshot repainted seven minutes later
+  A.equal(by1(ctl().step(view(430),t(430),850).m.time),by1(a)); // same after a reload
+  A.equal(by1(held(430,{deadline:Date.parse('2026-12-29T14:52:00+05:30')/1000}).time),'14:52');
 });
 test('the time of a new high or low is the time this tab saw it; a page opened in mid-trade claims none; a reload keeps it',()=>{
   const c=ctl(),t=(s,x)=>RIG.trade({...PB,best:null,premiumHigh:137,premiumLow:135,at:T+s,heldS:s,...x});
@@ -132,8 +145,8 @@ test('the card mounts and draws every state; a held trade fills all eight tiles 
   A.deepEqual(lis.map(li=>li.children[1].children[0].textContent),['₹136.00','₹140.10','₹151.20','₹131.05','₹162.84','₹122.13','₹136.86','+₹2,359']);
   A.deepEqual(lis.map(li=>li.dataset.k),['paid','now','best','low','target','stop','even','sold']);
   const one=q=>host.querySelector(q);
-  A.equal(one('.lc-hitNum').textContent,'44 in 100');A.equal(one('.lc-hitPin').style.left,'44%');A.equal(one('.lc-hitBar').dataset.shown,'yes');
-  A.match(one('.lc-hitBasis').textContent,/^By distance now: target ₹22\.94 away, stop ₹17\.77 away/);A.match(one('.lc-race').textContent,/^At entry \(counted record\): 28 in 100/);
+  A.equal(one('.lc-hitNum').textContent,'44%');A.equal(one('.lc-hitPin').style.left,'44%');A.equal(one('.lc-hitBar').dataset.shown,'yes');
+  A.match(one('.lc-hitBasis').textContent,/^Last price · target ₹22\.74 away · stop ₹17\.97 away/);A.match(one('.lc-race').textContent,/^Entry model · premium \+20% first 28%/);
   A.match(one('.lc-time').textContent,/leaves by/);A.equal(one('.lc').dataset.status,'held');A.equal(one('.lc-receipt').textContent,'');
   for(const q of Object.keys(STATES)){const [v,t]=STATES[q];draw(v,t,5);}
   draw(...STATES.flat,6);A.ok(lis.every(li=>li.children[1].children[0].textContent===''&&li.children[2].textContent===''));A.equal(one('.lc-hitNum').textContent,'');A.equal(one('.lc-hitBar').dataset.shown,'no');A.equal(one('.lc-race').textContent,'');

@@ -4,10 +4,12 @@ GATEWAY process — serves the dashboard and pushes ticks to the browser.
   /                 the dashboard (static files)
   /api/instruments  the instrument list (id -> contract)
   /api/state        the engine's latest state (JSON)
-  /ws/ticks         TICK-BY-TICK: polls the shared table every 4 ms and sends
+  /ws/ticks         Latest quotes. The dashboard requests a 4 ms poll while
+                    unchanged clients keep their 20 ms interval. Sends
                     only rows whose seqlock counter changed, as compact arrays
                     [id, ltp, bid, ask, bqty, aqty, ttq, oi, age_ms]
-                    plus a header with the feed's hot-path timing
+                    plus an optional sampling clock. The table retains one
+                    value per instrument. This is not a tape of every print.
   /ws/state         the engine's state, pushed whenever it changes (~4 Hz); when it has
                     not changed for 1 s a small {"hb":1, engine_age_ms, feed_age_ms} frame
                     is sent instead, so the page can tell "quiet" from "frozen" (C-08)
@@ -25,6 +27,7 @@ import os
 import re
 import sys
 import time
+from datetime import datetime
 
 import numpy as np
 import uvicorn
@@ -366,17 +369,26 @@ def instruments():
 
 @app.get("/api/dayrange")
 def dayrange(id: int = 0):
-    """29 Dec: the feed's own day open, high and low for one row of the table (the page asks for Nifty spot).
-    Read-only; zeros before the first price of the day come back as None."""
+    """One stable feed row, stamped with its receive date and instrument list."""
+    empty = {"open": None, "high": None, "low": None, "day": None, "version": None}
+    if not 0 <= id < config.MAX_ROWS:
+        return empty
     try:
         attach()
-        if not 0 <= id < config.MAX_ROWS:
-            return {"open": None, "high": None, "low": None}
-        r = T.rows[id]
-        f = lambda x: round(float(x), 2) if x == x and x > 0 else None
-        return {"open": f(r["open"]), "high": f(r["high"]), "low": f(r["low"])}
-    except Exception:
-        return {"open": None, "high": None, "low": None}
+        version = int(T.c("reg_version"))
+        row = T.rows[id]
+        seq = int(row["seq"])
+        if seq & 1:
+            return empty
+        r = row.copy()
+        if seq != int(row["seq"]) or version != int(T.c("reg_version")) or r["recv_ns"] <= 0:
+            return empty
+        day = datetime.fromtimestamp(int(r["recv_ns"]) // 10**9, config.IST).date().isoformat()
+        prices = {k: round(float(r[k]), 2) if np.isfinite(r[k]) and r[k] > 0 else None
+                  for k in ("open", "high", "low")}
+        return {**prices, "day": day, "version": version}
+    except (OSError, ValueError, RuntimeError, OverflowError, IndexError):
+        return empty
 
 
 @app.get("/api/state")
@@ -388,20 +400,55 @@ def state():
 
 @app.websocket("/ws/ticks")
 async def ws_ticks(ws: WebSocket):
-    await serve(ws, "ticks", _ticks_pump)
+    await serve(ws, "ticks", _dashboard_ticks)
+
+
+def _price_timer():
+    # Older Windows changes the system-wide resolution. Only use the
+    # per-process API behavior available from Windows 10 build 19041.
+    if sys.platform != "win32" or sys.getwindowsversion().build < 19041:
+        return None
+    try:
+        import ctypes
+        timer = ctypes.WinDLL("winmm.dll", winmode=0x800)  # system32 only
+        release = timer.timeEndPeriod
+        if timer.timeBeginPeriod(1) == 0:
+            return release
+    except (AttributeError, OSError):
+        pass
+    return None
+
+
+async def _dashboard_ticks(ws: WebSocket):
+    # Entered only after origin and connection checks. Pair each successful
+    # request with a release on disconnect, send failure or cancellation.
+    options = getattr(ws, "query_params", {})
+    release = _price_timer() if options.get("clock") == "1" and options.get("fast") == "1" else None
+    try:
+        await _ticks_pump(ws)
+    finally:
+        if release is not None:
+            release(1)
 
 
 async def _ticks_pump(ws: WebSocket):
     # Optional clock for the dashboard. Quote ages below are measured at
     # sampling, before encoding, socket queues and the browser's event loop.
-    clocked = getattr(ws, "query_params", {}).get("clock") == "1"
+    options = getattr(ws, "query_params", {})
+    clocked = options.get("clock") == "1"
+    interval = 0.004 if clocked and options.get("fast") == "1" else 0.02
     sent = np.zeros(config.MAX_ROWS, dtype=np.uint64)
     last_g = -1
+    registry = None
     last_hdr = 0.0
     while True:
         g = int(T.c("gseq"))
         if g != last_g:
             last_g = g
+            version = int(T.c("reg_version"))
+            if registry != version:
+                sent.fill(0)
+                registry = version
             rows = T.rows
             seq = rows["seq"].copy()
             ch = np.nonzero((seq != sent) & ((seq & 1) == 0))[0]
@@ -411,7 +458,11 @@ async def _ticks_pump(ws: WebSocket):
                 good = seq2 == seq[ch]
                 if not good.all():                             # torn: leave unsent, the writer's
                     ch, r = ch[good], r[good]                  # end() bumps gseq so we come back
-                if ch.size:
+                if version != int(T.c("reg_version")):
+                    # The indices may now refer to different contracts. Retry
+                    # a consistent table without acknowledging any of its rows.
+                    last_g = -1
+                elif ch.size:
                     sent[ch] = seq[ch]
                     now = T.now_ns()
                     sampled_s = time.time_ns() / 1e9 if clocked else None
@@ -423,7 +474,7 @@ async def _ticks_pump(ws: WebSocket):
                                ch.tolist(), r["ltp"].tolist(), r["bid"].tolist(), r["ask"].tolist(),
                                r["bqty"].tolist(), r["aqty"].tolist(), r["ttq"].tolist(),
                                r["oi"].tolist(), age.tolist(), strict=True)]
-                    packet = {"r": out, "v": int(T.c("reg_version"))}
+                    packet = {"r": out, "v": version}
                     if clocked:
                         packet["gateway_time_s"] = sampled_s
                     await ws.send_text(json.dumps(packet, separators=(",", ":")))
@@ -431,7 +482,7 @@ async def _ticks_pump(ws: WebSocket):
         if t - last_hdr >= 1.0:
             last_hdr = t
             T.set("gateway_hb_ns", time.time_ns())
-        await asyncio.sleep(0.02)
+        await asyncio.sleep(interval)
 
 
 @app.websocket("/ws/state")

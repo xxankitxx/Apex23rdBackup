@@ -1,5 +1,4 @@
-// One observer, five paper ledgers: three level books (29 Dec) shown first, the older
-// score-record pair folded below. This view only paints verified snapshots.
+// One observer, eight paper ledgers. This view never owns a position.
 ((root) => {
   'use strict';
   const finite=Number.isFinite, epoch=t=>finite(t)&&t>0&&t<1e11;
@@ -56,6 +55,7 @@
     child(top,'h2','lb-heading','S/R level books · Shadow');
     child(top,'span','lb-label','Three paper books · all-in · after charges');
     child(top,'span','lb-exits','Sells: level gives way · target · stop · half of best gain back · time limit');
+    const coverage=child(top,'div','sp-coverage'),market=child(top,'div','pl-market');
     const row=child(host,'div','lb-row');
     const cards=CARDS.map(([field,name,rule])=>{
       const card=child(row,'article','lb-card'),head=child(card,'div','lb-top');
@@ -84,8 +84,20 @@
     const comparison=child(heading,'span','sp-compare');
     const pair=child(host,'div','sp-pair');
     const raw=book(false), weighted=book(true);
-    const coverage=child(host,'div','sp-coverage');
-    return {raw,weighted,comparison,coverage,label,cards};
+    const lab=child(host0,'div','pl-lab'),head=child(lab,'div','lb-head');
+    child(head,'h2','lb-heading','When the pair is quiet');
+    child(head,'span','lb-label','Paper only · separate all-in accounts · never add these results');
+    const status=child(head,'div','pl-market'),detail=child(lab,'div','pl-detail'),grid=child(lab,'div','lb-row');
+    const stages=[['expansion','1   Premium after costs','Can the move cover spread, depth, decay and fees?'],
+      ['continuation','2   Add trend confirmation','Does the move have breadth, bank or finance support and order flow?'],
+      ['protection','3   Protect gains earlier','Same entry test, tighter exit when the move weakens.']].map(([id,title,rule])=>{
+        const cell=child(grid,'div','lb-card pl-card');
+        child(cell,'strong','lb-name',title);child(cell,'div','lb-rule',rule);
+        const nums=child(cell,'div','lb-nums');
+        return {id,net:child(nums,'b','lb-booked'),stats:child(nums,'span','lb-tally'),why:child(cell,'div','lb-line'),
+          trade:child(cell,'div','pl-close')};
+      });
+    return {raw,weighted,comparison,coverage,label,cards,market,status,detail,stages};
     function book(weighted){
       const fold=child(pair,'details'),top=child(fold,'summary');
       fold.dataset.book=weighted?'weighted':'raw';
@@ -136,18 +148,57 @@
     if(!raw.closed&&!weighted.closed)return 'No closed trades';
     return 'Booked · weighted minus raw '+cash(Math.round((b.net-a.net)*100)/100);
   }
-  function render(snapshot,now,ended=false,other=null,interrupted=false,observer=null,level=null){
+  function research(now,ended,level,lab){
+    const source=level?.srLevel,m=source?.market,last=m?.last;
+    const market=m?.counts&&source.day===local(now).slice(0,10)&&source.at<=now&&!source.disabled;
+    text(ui.market,!market?'':[(now-source.at>5&&!source.ended?'Last observation · ':'')+
+      count(m.episodes)+' level visits',count(m.counts.touch)+' touches',count(m.counts.rejection)+' rejections',
+      count(m.counts.failedBreak)+' failed breaks',last?time(last.at)+' '+last.kind+' at '+points.format(last.level):'',
+      m.gaps?m.gaps+' gaps':''].filter(Boolean).join(' · '));
+    const x=lab&&lab.day===local(now).slice(0,10)&&lab.at<=now?lab:null;
+    const stale=x&&!x.ended&&now-x.at>5;
+    const label=x?.ended?'Session ended':ended?'Close unverified':stale?'Stale':x?.awaitingPrice?'Waiting for futures':
+      x?.ready?'Watching':'Collecting 3 minutes';
+    text(ui.status,!x?'Waiting for this session’s evidence observer':[
+      label+' · '+time(x.at),'Pair '+(x.live?.state||'unknown'),count(x.breaks)+' breaks',
+      ...(x.live?.books||[]).map(b=>(b.book==='apex_edge'?'Pullback':b.book==='spot_orb45'?'Opening range':b.book)+' · '+b.state),
+      x.interruptions?x.interruptions+' interruptions':'',x.warning].filter(Boolean).join(' · '));
+    const c=x?.latest,e=c?.econ;
+    text(ui.detail,c?['Last break '+time(c.signal)+' · '+leg(c),finite(e?.mid)?
+      '1 min net scenarios on starting cash · low '+cash(e.low)+' / middle '+cash(e.mid)+' / high '+cash(e.high):'',
+      e?.why||c.confirm?.reason||'Passed the market checks', 'Scenarios only. Fills require later quotes.'].filter(Boolean).join(' · '):
+      'Watching for a new break of the prior minute’s range. The pair keeps priority.');
+    for(const u of ui.stages){
+      const a=x?.[u.id],ok=a&&a.ranking===u.id&&a.at===x.at&&!a.disabled&&!x.disabled;
+      const n=ok&&finite(a.cash)&&finite(a.start)?a.cash-a.start:null,p=ok&&a.pos;
+      text(u.net,finite(n)?cash(n)+' booked':'—');tone(u.net,n);
+      text(u.stats,ok?count(a.losses)+' lost · '+count(a.wins)+' won · '+count(a.skipped)+' skipped':'');
+      const current=p&&finite(p.net)&&epoch(p.markAt)&&now>=p.markAt&&now-p.markAt<=3&&!ended&&!stale&&!x.ended;
+      text(u.why,!ok?a?.warning||'No verified account':[
+        p?(ended||x.ended?'Unresolved ':'Open ')+leg(p)+(current?' '+cash(p.net):''):'',
+        p?.liveConflict?'Overlaps pair':'',stale?'Last update':a.why,a.lastSkip&&a.lastSkip!==a.why?'Last skip · '+a.lastSkip:'',
+        a.warning].filter(Boolean).join(' · '));
+      const last=ok&&a.trades?.[0];
+      text(u.trade,p&&current?'Best open '+cash(p.peak)+(p.protection?.at===a.at?' · Protect near '+cash(p.protection.floor):''):
+        last?['Last '+leg(last),time(last.t_out),cash(last.net),last.reason,last.liveConflict?'Overlapped pair':''].filter(Boolean).join(' · '):'');
+    }
+  }
+  function render(snapshot,now,ended=false,other=null,interrupted=false,observer=null,level=null,lab=null){
     if(!ui)ui=mount(root.document);
     if(!ui)return;
     for(const u of ui.cards)card(u,level?.[u.field],now,ended);
+    if(epoch(now))research(now,ended,level,lab);
     const left=paint(ui.raw,snapshot,now,ended),right=paint(ui.weighted,other,now,ended);
-    if(!left&&!right&&ui.observer===observer&&ui.interrupted===interrupted)return;
+    const stale=!!observer&&!ended&&now-observer.lastAt>5;
+    if(!left&&!right&&ui.observer===observer&&ui.interrupted===interrupted&&ui.stale===stale&&ui.end===ended)return;
+    ui.stale=stale;ui.end=ended;
     ui.observer=observer;ui.interrupted=interrupted;
     const seen=observer?.rankReadings;
     text(ui.label,'All-in paper books · after charges'+
       (Number.isSafeInteger(seen)&&seen>=0?(seen?' · '+seen.toLocaleString('en-IN')+' eligible readings · last '+time(observer.lastRankAt):
         ended?' · No eligible S/R readings':' · Waiting for eligible S/R readings'):''));
     const flags=[];
+    if(stale)flags.push('last observation '+time(observer.lastAt));
     if(epoch(observer?.firstAt)){
       const first=local(observer.firstAt);
       if(first.slice(11,23)>'09:15:05.000')flags.push('late start '+time(observer.firstAt));
@@ -182,6 +233,7 @@
     const state=!s?'off':s.disabled?'off':stale?'stale':p?'hold':wait?'buy':finished?'off':sold?'sold':w?'watch':'flat';
     mark(u.card,'state',state);
     text(u.badge,!s?(finished?'No record':'Waiting'):s.disabled?'Stopped':stale?'Stale · '+time(s.at):
+      finished&&p?'Unresolved '+leg(p):finished&&!s.ended?'Close unverified':
       p?(wait?'Selling ':'Holding ')+leg(p):wait?'Buying '+leg(wait):finished?'Session ended':
       sold?'Sold · '+(last.reason||'—'):w?'Watching '+points.format(w.level)+' '+w.side+(w.state==='broken'?' · broken':''):'Flat');
     tone(u.badge,sold?last.net:null);

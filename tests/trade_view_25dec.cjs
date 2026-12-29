@@ -56,7 +56,15 @@ test('Opening range: the option stop, the Nifty stop and the locked floor; the o
 });
 test('a put mirrors the call on Nifty',()=>{
   const g=page();g.set(held({...OR,rr:'PE',dir:-1,key:OR.key.replace('CE','PE'),stop_spot:25100,target_spot:24800,g:{delta:-.5}},{s:{spot:25090}}));
-  const v=g.view();near(v.niftyToStop,10);assert.equal(v.stopKind,'nifty');assert.equal(v.near,'stop');near(v.niftyToTarget,290);
+  const v=g.view();near(v.niftyToStop,10);assert.equal(v.stopKind,'nifty');assert.equal(v.near,'stop');near(v.niftyToTarget,290);assert.equal(v.delta,-.5);
+});
+test('exit clock uses the earlier of session flatten and exact purchase plus hold limit, even on stale repaints',()=>{
+  const g=page(),start=Date.parse('2026-12-24T10:59:50+05:30')/1000;
+  g.set(held(PB,{pos:{t_in:start,max_hold_s:1800,time_exit:'15:00'}}));
+  assert.equal(g.refresh().deadline,start+1800);
+  g.clock.ms+=220000;g.flags.stale=true;assert.equal(g.refresh().deadline,start+1800);
+  g.set(held(PB,{pos:{t_in:start,max_hold_s:1800,time_exit:'11:02'}}));
+  assert.equal(g.refresh().deadline,start+130);
 });
 test('unknown buy charge: no invented result',()=>{const g=page();g.set(held(PB,{pos:{buy_fee:null,last:110}}));assert.equal(g.view().netRs,null);});
 test('old price: the figures stay with their age, paused then old, and never NEAR; a new purchase inherits nothing',()=>{

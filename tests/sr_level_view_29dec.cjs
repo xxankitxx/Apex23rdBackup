@@ -24,13 +24,14 @@ const show=(level,now=at,ended=false)=>render(null,now,ended,null,false,null,lev
 render(null,at);
 cards=nodes.filter(n=>n.className==='lb-card');
 // Order on the page: the three cards, then the older pair behind a closed fold.
-assert.deepEqual(host.kids.map(n=>n.className),['lb-head','lb-row','lb-older','lb-old']);
+assert.deepEqual(host.kids.map(n=>n.className),['lb-head','lb-row','lb-older','lb-old','pl-lab']);
 assert.deepEqual(cards.map(c=>c.dataset.book),['srLevel','srAgree','srTrap']);
 assert.deepEqual(cards.map((c,i)=>part(i,'name').textContent),['Buy at the level','Level and score agree','Failed break']);
 const older=host.kids[2], old=host.kids[3];
 assert.equal(older.textContent,'▸ Score-record pair (older)');
 assert.equal(old.hidden,true);
-assert.deepEqual(old.kids.map(n=>n.className),['sp-head','sp-pair','sp-coverage']);
+assert.deepEqual(old.kids.map(n=>n.className),['sp-head','sp-pair']);
+assert.ok(host.kids[0].kids.some(n=>n.className==='sp-coverage'),'coverage stays visible even when folded');
 assert.equal(nodes.filter(n=>n.tag==='details').length,2,'the pair itself is unchanged inside');
 older.onclick();
 assert.equal(old.hidden,false);assert.equal(older.attrs['aria-expanded'],'true');assert.equal(older.textContent,'▾ Score-record pair (older)');

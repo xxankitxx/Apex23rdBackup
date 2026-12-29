@@ -8,12 +8,12 @@ for(const f of ['insight-flows','insight-levels','insight-research','sr-history'
 const day='2026-12-29', base=Date.parse(day+'T10:20:00+05:30')/1000;
 const settings={start:100000,stop:10,target:20,hold:1800,entry:'09:25',zeroEnd:'14:45',zeroFlat:'15:00',flat:'15:40'};
 const clone=x=>JSON.parse(JSON.stringify(x)),cash=x=>Math.round((x+Number.EPSILON)*100)/100;
-function rig(right='CE'){
+function rig(right='CE',measure=null){
   const sign=right==='CE'?1:-1;
   const raw=w.ApexSRPaper.create(settings),weighted=w.ApexSRPaper.create({...settings,ranking:'weighted'});
   raw.reset(day);weighted.reset(day);
   const history=w.ApexSRHistory.create();
-  function see(i,value,quality=.5,bid=99,{qty=4000,age=.1,gap=0,terminal=false,rawOnly=false}={}){
+  function see(i,value,quality=.5,bid=99,{qty=4000,age=.1,gap=0,terminal=false,rawOnly=false,staleRow=false}={}){
     const t=base+i,ask=bid+1;
     const depth={stamp:t-age,received:t-age,bids:[[bid,qty]],asks:[[ask,qty]]};
     const anchors={day,expiry:day,generation:gap,made:t-.05,context:{depth:{['25000|'+right]:depth}}};
@@ -27,9 +27,15 @@ function rig(right='CE'){
     const r={id:'structure',budget:15,value,quality,points:15*quality*value/100};
     history.observe(s,{side:right,at:t,rows:[null,null,null,null,r]});
     const ranks=history.snapshot();
-    const source=rawOnly?{...ranks,supportPoints:undefined,resistancePoints:undefined}:ranks;
+    const source=rawOnly?{...ranks,supportPoints:undefined,resistancePoints:undefined}:staleRow?
+      {...ranks,rows:[{...ranks.rows[0],at:t-1}]}:ranks;
+    // Alternate an identical but separately allocated packet with the shared
+    // immutable publication. Neither the packet copy nor ranking work is timed.
+    const share=!measure||Math.round(i*20)%2===0, other=share?s:{...s};
+    const start=measure&&i>=53?process.hrtime.bigint():null;
     raw.observe(s,source,terminal);
-    weighted.observe(s,source,terminal);
+    weighted.observe(other,source,terminal);
+    if(start!==null)measure[Number(share)].push(Number(process.hrtime.bigint()-start)/1000);
     return [raw.snapshot(),weighted.snapshot()];
   }
   // Establish five distinct observations, with the fifth weakest.
@@ -153,6 +159,33 @@ for(const right of ['CE','PE']){
   const malformed=clone(p);malformed.pos.points=-1;
   weighted.reset(day,malformed,p.at);
   assert.ok(weighted.snapshot().disabled);
+  for(const change of [
+    v=>v.signals++,v=>v.pos.trigger=v.pos.confirmation-16,
+    v=>v.pos.buyQuote=v.pos.confirmation+.00001,v=>v.pos.buyDepth=String(v.pos.buyDepth),
+    v=>v.pos.confirmation=v.pos.t_in-6
+  ]){
+    const broken=clone(p);change(broken);weighted.reset(day,broken,p.at);
+    assert.ok(weighted.snapshot().disabled,'restart may not resurrect impossible receipts or signal totals');
+  }
+}
+{
+  const {see}=rig();
+  const [r,p]=see(0,85,1,99,{staleRow:true});
+  assert.ok(!r.arm&&!p.arm,'stale score cannot arm even if outer ranking clock is current');
+  assert.match(r.why,/current score/);
+  see(1,10,.3);assert.match(r.why,/new top-five/);
+}
+{
+  const original=w.ApexResearch.shadowQuote;
+  let calls=0;
+  w.ApexResearch.shadowQuote=(...args)=>{calls++;return original(...args);};
+  const {see}=rig();
+  const [r,p]=see(0,85,1);
+  see(1,85,1,102);see(2,85,1,104);see(3,85,1,105);
+  assert.equal(calls,4,'raw and weighted share the same query only within a publication');
+  assert.notEqual(r.pos,p.pos);
+  assert.equal(r.pos.net,p.pos.net);
+  w.ApexResearch.shadowQuote=original;
 }
 {
   const {see}=rig();
@@ -167,5 +200,21 @@ for(const right of ['CE','PE']){
   assert.ok(r.cash<r.start);
   see(5,85,1,81,{terminal:true});
   assert.ok(r.ended&&p.ended&&!r.pos&&!p.pos);
+}
+if(process.argv.includes('--cost')){
+  const samples=[[],[]], {see,raw,weighted}=rig('CE',samples);
+  see(0,85,1);see(1,85,1,102);see(2,85,1,104);
+  const original=w.ApexResearch.shadowQuote;
+  let calls=0;
+  w.ApexResearch.shadowQuote=(...args)=>{calls++;return original(...args);};
+  for(let i=0;i<15000;i++)see(3+i*.05,85,1,104);
+  assert.equal(calls,22500);
+  assert.deepEqual(raw.snapshot().pos,weighted.snapshot().pos);
+  assert.ok(Number.isFinite(raw.snapshot().pos.net));
+  for(const [i,times] of samples.entries()){
+    assert.equal(times.length,7000);times.sort((a,b)=>a-b);
+    console.log(i?'Shared':'Separate',times.length,'calls · both books · p50/p95/p99/max us',
+      ...[.5,.95,.99,1].map(q=>times[Math.ceil(times.length*q)-1].toFixed(2)));
+  }
 }
 console.log('PASS S/R raw vs weighted · CE/PE divergence, independent cash, full-size bids/asks, costs, identical exits and restart isolation');

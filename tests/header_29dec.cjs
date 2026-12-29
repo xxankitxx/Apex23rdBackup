@@ -12,18 +12,19 @@ let n=0;const test=(name,fn)=>{n++;try{fn();}catch(e){console.error('FAIL',name,
 
 function page(){
   const els={},$=id=>els[id]??={textContent:'',dataset:{}};
-  const code=[...['nil','NFC','NF','fmt','sgn','tone','validPrice','put'].map(line),cut('const H = {','const hms ='),
+  const code=[...['nil','NFC','NF','fmt','sgn','tone','validPrice','put','QUOTE_MS','recentQuote'].map(line),cut('const H = {','const hms ='),
     cut('const STRADDLE_WORD','function renderHeader('),
-    'return {ATM,paintQuoteExtras,text:id=>$(id).textContent,data:id=>$(id).dataset};'].join('\n');
-  return new Function('$','ATM',code)($,{ce:-1,pe:-1});
+    'return {ATM,quotes,paintQuoteExtras,text:id=>$(id).textContent,data:id=>$(id).dataset};'].join('\n');
+  const now=Date.now();
+  return new Function('$','ATM','quotes','tickDown','isStale',code)($,{ce:7,pe:8},{7:{at:now},8:{at:now}},false,()=>false);
 }
-const hero=(id,iv,delta)=>({id,iv,delta});
+const hero=(id,iv,delta)=>({id,iv,delta,strike:25500,rr:id===7?'CE':'PE'});
 const base={now:'2026-12-29 11:16:54',w0:'2026-12-29',atm:25500,phase:'CTS'};
 
 test('each leg shows its own IV and delta, from the heroes row of the at-the-money contract',()=>{
   const g=page();g.ATM.ce=7;g.ATM.pe=8;
   g.paintQuoteExtras({...base,heroes:[hero(3,40,.9),hero(7,12.34,.5234),hero(8,13.06,-.4771)],atm_iv:12.7,iv5:.42,
-    straddle:{px:260.3,vwap:258,state:'ABOVE VWAP'}});
+    straddle:{atm:25500,px:260.3,vwap:258,state:'ABOVE VWAP'}});
   assert.equal(g.text('topCEIv'),'IV 12.3 · Δ 0.52');
   assert.equal(g.text('topPEIv'),'IV 13.1 · Δ −0.48');
   assert.equal(g.text('topIv'),'12.70');
@@ -39,14 +40,14 @@ test('POP and CRUSH at one whole point in 5 minutes, the rule of the fold tile',
   const g=page();
   for(const [iv5,info,tag,tone] of [[1,'▲ +1.00 in 5 min','POP','up'],[.99,'▲ +0.99 in 5 min','Steady','up'],[-1,'▼ −1.00 in 5 min','CRUSH','down'],
       [-.99,'▼ −0.99 in 5 min','Steady','down'],[0,'• 0.00 in 5 min','Steady','']]){
-    g.paintQuoteExtras({...base,atm_iv:14,iv5});
+    g.paintQuoteExtras({...base,heroes:[hero(7,14,.5),hero(8,14,-.5)],atm_iv:14,iv5});
     assert.equal(g.text('topIvInfo'),info);assert.equal(g.text('topIvTag'),tag);
     assert.equal(g.data('topIvCell').kind,tag);assert.equal(g.data('topIvCell').tone,tone);
   }
 });
 test('a figure that is not there is a dash, never an old one',()=>{
   const g=page();g.ATM.ce=7;g.ATM.pe=8;
-  g.paintQuoteExtras({...base,heroes:[hero(7,12.3,.52),hero(8,13.1,-.48)],atm_iv:12.7,iv5:1.2,straddle:{px:260.3,vwap:258,state:'EXPANDING'}});
+  g.paintQuoteExtras({...base,heroes:[hero(7,12.3,.52),hero(8,13.1,-.48)],atm_iv:12.7,iv5:1.2,straddle:{atm:25500,px:260.3,vwap:258,state:'EXPANDING'}});
   assert.equal(g.text('topIvTag'),'POP');assert.equal(g.text('topStraddleState'),'Expanding');
   g.paintQuoteExtras({now:'2026-12-29 09:00:00',phase:'PRE'});                  // before the open: no chain, no straddle, no expiry
   for(const id of ['topCEIv','topPEIv']) assert.equal(g.text(id),'IV — · Δ —');
@@ -55,12 +56,26 @@ test('a figure that is not there is a dash, never an old one',()=>{
   assert.equal(g.data('topIvCell').kind,'');assert.equal(g.data('topIvCell').tone,'');
   g.paintQuoteExtras({...base,heroes:[hero(7,null,.52)],atm_iv:12.7,iv5:null,straddle:{px:0,vwap:258}});      // parts missing
   assert.equal(g.text('topCEIv'),'IV — · Δ 0.52');assert.equal(g.text('topPEIv'),'IV — · Δ —');
-  assert.equal(g.text('topIv'),'12.70');assert.equal(g.text('topIvInfo'),'5-min change —');assert.equal(g.text('topIvTag'),'');
+  assert.equal(g.text('topIv'),'—');assert.equal(g.text('topIvInfo'),'—');assert.equal(g.text('topIvTag'),'');
   assert.equal(g.text('topStraddle'),'—');
-  g.paintQuoteExtras({...base,straddle:{px:250,vwap:null,state:'—'}});
+  g.paintQuoteExtras({...base,straddle:{atm:25500,px:250,vwap:null,state:'EXPANDING'}});
   assert.equal(g.text('topStraddle'),'250.00');assert.equal(g.text('topStraddleInfo'),'VWAP —');assert.equal(g.text('topStraddleState'),'');
   g.ATM.ce=-1;g.paintQuoteExtras({...base,heroes:[hero(-1,9,.1),hero(7,12.3,.52)]});                           // contract not in the feed
   assert.equal(g.text('topCEIv'),'IV — · Δ —');
+});
+test('stale, rolled or unavailable ATM legs cannot carry the last straddle or IV into the new header',()=>{
+  const g=page(),s={...base,heroes:[hero(7,12,.5),hero(8,14,-.5)],atm_iv:13,iv5:1.2,straddle:{atm:25500,px:250,vwap:251,state:'BELOW VWAP'}};
+  g.paintQuoteExtras(s);assert.equal(g.text('topIv'),'13.00');assert.equal(g.text('topStraddle'),'250.00');
+  for(const extra of [{phase:'PRE'},{phase:'CLOSED'},{blackout:{on:true}},{atm:25550}]) {
+    g.paintQuoteExtras({...s,...extra});
+    for(const id of ['topIv','topIvInfo','topStraddle','topStraddleInfo'])assert.equal(g.text(id),'—',id);
+    assert.equal(g.text('topStraddleState'),'');assert.equal(g.text('topIvTag'),'');
+  }
+  g.paintQuoteExtras({...s,straddle:{...s.straddle,atm:25450}});assert.equal(g.text('topStraddle'),'—');
+  g.paintQuoteExtras({...s,straddle:{...s.straddle,vwap:null}});assert.equal(g.text('topStraddleState'),'');
+  g.quotes[8].at-=6000;g.paintQuoteExtras(s);
+  assert.equal(g.text('topPEIv'),'IV — · Δ —');assert.equal(g.text('topCEIv'),'IV 12.0 · Δ 0.50');
+  assert.equal(g.text('topIv'),'—');assert.equal(g.text('topStraddle'),'—');
 });
 test('days to the expiry are calendar days from the engine\'s own date',()=>{
   const g=page();
@@ -72,7 +87,7 @@ test('days to the expiry are calendar days from the engine\'s own date',()=>{
 test('the futures cell carries the day\'s high and low under the rule of the old header line',()=>{
   const body=cut('function updateDayRange() {','\n}\n');
   assert.match(body,/put\(\$\("topFutRange"\), S && !nil\(S\.fut_hi\) && !nil\(S\.fut_lo\) && futHi !== null && futLo !== null \? `H \$\{fmt\(futHi, 2\)\} · L \$\{fmt\(futLo, 2\)\}` : "H — · L —"\)/);
-  assert(app.includes('  paintQuoteStrip();\n  paintQuoteExtras(s);\n'),'renderHeader fills the new lines with every publication');
+  assert(app.includes('  paintQuoteStrip();\n  const reading = paintQuoteExtras(s);\n'),'renderHeader fills the new lines with every publication');
 });
 test('the page has the seven cells in order, every old id, and the new ones once each',()=>{
   const strip=html.slice(html.indexOf('<div class="quote-strip"'),html.indexOf('<div class="strip" id="strip">'));
@@ -118,4 +133,29 @@ test('the S/R panels stand after the score tiles, and the table shows the measur
   assert(html.includes('aria-pressed="false" hidden>Show weighted points</button>'));
   assert(!/Fut\. level|Points \/15|Rank by points/.test(html+sr));
 });
-if(!process.exitCode) console.log('header_29dec: '+n+' checks passed');
+async function rangeChecks(){
+  const els={},$=id=>els[id]??={textContent:'',dataset:{}},waiting=[];
+  const get=()=>new Promise(resolve=>waiting.push(data=>resolve({ok:true,json:async()=>data})));
+  const code=[...['nil','NFC','NF','fmt','validPrice','put'].map(line),
+    'let S,REGV=12;const last={},quotes={};',cut('let futHi = null, futLo = null;','setInterval(loadSpotRange,'),
+    'return {loadSpotRange,set(s,v=12){S=s;REGV=v;updateDayRange();}};'].join('\n');
+  const g=new Function('$','idOf','fetch','setHTML',code)($,k=>k==='NIFTY|SPOT'?2:-1,get,(el,h)=>el.innerHTML=h);
+  const s={mode:'live',day:'2026-12-29',phase:'CTS'},row={version:12,day:s.day,high:25000,low:24900};
+  for(const phase of ['PRE','PREOPEN']){
+    g.set({...s,phase});await g.loadSpotRange();assert.equal(waiting.length,0);
+  }
+  g.set(s);const old=g.loadSpotRange();g.set({...s,day:'2026-12-30'});waiting.shift()(row);await old;
+  assert.equal(els.hdrange.innerHTML,'','a late reply keeps its original date');
+  g.set(s);
+  for(const extra of [{day:'2026-12-28'},{version:11},{high:0},{low:-1},{low:26000}]){
+    const request=g.loadSpotRange();waiting.shift()({...row,...extra});await request;assert.equal(els.hdrange.innerHTML,'');
+  }
+  const first=g.loadSpotRange(),second=g.loadSpotRange();
+  waiting.pop()(row);await second;waiting.pop()({...row,high:27000});await first;
+  assert.equal(els.hdrange.innerHTML,'H 25,000.00<span>L 24,900.00</span>','only latest response wins and repaints');
+  g.set(s,13);assert.equal(els.hdrange.innerHTML,'','registry rollover');
+  g.set(s);const open=g.loadSpotRange();g.set({...s,phase:'PRE'});waiting.shift()(row);await open;
+  assert.equal(els.hdrange.innerHTML,'','pre-open suppresses in-flight replies too');
+}
+rangeChecks().then(()=>{if(!process.exitCode) console.log('header_29dec: '+(n+1)+' checks passed');},
+  e=>{console.error('FAIL spot range',e);process.exitCode=1;});

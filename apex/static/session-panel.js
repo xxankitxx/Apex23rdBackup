@@ -591,5 +591,10 @@
     const pick=k=>{const x=saved[k];return x?.v===1 && x.book===k && x.day===saved.day && x.at===saved.at ? x : null;};
     return {srLevel:pick('srLevel'),srAgree:pick('srAgree'),srTrap:pick('srTrap')};
   };
-  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper,dayPaperWeighted,dayPaperCoverage,dayLevelBooks};
+  function dayPremium(s){
+    if(!saved||!same(s,saved)||saved.premium?.day!==saved.day||saved.premium.at!==saved.at)return null;
+    return {...saved.premium,expansion:paper(s,saved.labExpansion,'expansion'),
+      continuation:paper(s,saved.labContinuation,'continuation'),protection:paper(s,saved.labProtection,'protection')};
+  }
+  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper,dayPaperWeighted,dayPaperCoverage,dayLevelBooks,dayPremium};
 })();

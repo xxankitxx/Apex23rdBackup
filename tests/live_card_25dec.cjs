@@ -138,7 +138,7 @@ const pair=(s,x={})=>({p:62.5,p_show:62.5,age:1,source:'held estimate',method:'s
 const read=(s,changes={},view={})=>ctl().step({...RIG.view(RIG.FOR,{at:T+s}),...view},heldAt(s,changes),s).m;
 test('first-minute book reference is historical, with no silent substitution of an entry race',()=>{
  const t=read(59,{chance:pair(59,{source:'entry reference',book_n:80,book_won:50,band:null}),entryRace:{target:28,stop:36}});
- A.match(t.odds.label,/book wins/); A.match(t.odds.why,/50 of 80/); A.match(t.hit.entry,/28 in 100 reach target, 36 stopped first/);
+ A.match(t.odds.label,/book wins/); A.match(t.odds.why,/50 of 80/); A.match(t.hit.entry,/premium \+20% first 28% · stop first 36%/);
  A.equal(read(60,{entryRace:{target:25,stop:55}}).odds.value,'–');
 });
 test('observed win rates and uncertainty are independent from the total, including a genuine zero',()=>{

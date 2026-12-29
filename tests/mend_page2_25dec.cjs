@@ -88,14 +88,14 @@ test('panels 10 246 RECORDER STOPPED, FROZEN and FEED SLOW MODE reach the header
 });
 test('panels 10 246, K6-11 the 1 s timer turns the light red for these reasons and whenever the page says the data stands still',()=>{
   const dot={className:''},lat={textContent:''};let stale=false,S={feed:'LIVE'};const ages=[],rh={bad:''};let tick=null;
-  let quotePaints=0;
-  new Function('$','ages','S','renderHealth','isStale','fmt','setInterval','paintQuoteStrip',cut('setInterval(() => {\n  const el = $("lat"), dot = $("dot");','// D-103: data health'))
-    (id=>id==='dot'?dot:lat,ages,S,rh,()=>stale,fmt,f=>{tick=f;},()=>{quotePaints++;});
+  let quotePaints=0,extraPaints=0;
+  new Function('$','ages','S','renderHealth','isStale','fmt','setInterval','paintQuoteStrip','paintQuoteExtras',cut('setInterval(() => {\n  const el = $("lat"), dot = $("dot");','// D-103: data health'))
+    (id=>id==='dot'?dot:lat,ages,S,rh,()=>stale,fmt,f=>{tick=f;},()=>{quotePaints++;},()=>{extraPaints++;});
   ages.push(40,60,50);tick();A.equal(dot.className,'live');
   ages.push(40,60,50);rh.bad='Recorder stopped';tick();A.equal(dot.className,'bad');
   tick();A.equal(dot.className,'bad');rh.bad='';tick();A.equal(dot.className,'warn');      // no prices this second
   ages.push(40);stale=true;tick();A.equal(dot.className,'bad');A.equal(ages.length,0);
-  A.equal(quotePaints,5);
+  A.equal(quotePaints,5);A.equal(extraPaints,5);
 });
 
 // ---- the word beside the light (K2-5, K6-12, K2-10, panels 10 and 246)
@@ -231,12 +231,13 @@ test('panel 235 the futures\' high and low of the day stand in the header: the s
   two();A.match(els.topFutRange.textContent,/H 25479\.30 · L 25347\.10/);st.S={day:'2026-12-25'};two();A.equal(els.topFutRange.textContent,'H — · L —');
 });
 test('29 Dec the line under the Nifty figure is the index\'s own high and low, from the feed; empty until the feed has them',()=>{
-  const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1}},last={};
-  const mk=tail=>new Function('$','nil','fmt','put','setHTML','idOf','last','st',cut('let futHi = null, futLo = null;','\n}\n').replace(/\bS\b/g,'st.S')+'\n}\n'+tail+'return updateDayRange;')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},k=>k==='NIFTY|SPOT'?3:-1,last,st);
+  const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{mode:'live',phase:'CTS',day:'2026-12-24',fut_hi:25479.3,fut_lo:25347.1}},quotes={};
+  const mk=tail=>new Function('$','nil','fmt','put','setHTML','idOf','last','st','quotes','recentQuote','REGV',cut('let futHi = null, futLo = null;','\n}\n').replace(/\bS\b/g,'st.S')+'\n}\n'+tail+'return updateDayRange;')($,nil,fmt,(el,t)=>{el.textContent=t;},(el,h)=>{el.innerHTML=h;},k=>k==='NIFTY|SPOT'?3:-1,{},st,quotes,()=>true,10);
   mk('')();A.equal(els.hdrange.innerHTML,'');                                  // no figure from the feed yet: nothing, and never the futures'
-  const two=mk('spotHi=25428.95;spotLo=25141.8;spotDay="2026-12-24";');two();A.equal(els.hdrange.innerHTML,'H 25428.95<span>L 25141.80</span>');
-  last[3]=25440.1;two();A.equal(els.hdrange.innerHTML,'H 25440.10<span>L 25141.80</span>');   // a newer spot price widens it at once
-  st.S={day:'2026-12-25'};two();A.equal(els.hdrange.innerHTML,'');             // a new day: yesterday's do not stay
+  const two=mk('spotHi=25428.95;spotLo=25141.8;spotDay="2026-12-24";spotId=3;spotVersion=10;');two();A.equal(els.hdrange.innerHTML,'H 25428.95<span>L 25141.80</span>');
+  quotes[3]={px:28000,spotDay:''};two();A.equal(els.hdrange.innerHTML,'H 25428.95<span>L 25141.80</span>'); // before the open
+  quotes[3]={px:25440.1,spotDay:st.S.day};two();A.equal(els.hdrange.innerHTML,'H 25440.10<span>L 25141.80</span>');   // a newer spot price widens it at once
+  st.S.day='2026-12-25';two();A.equal(els.hdrange.innerHTML,'');             // a new day: yesterday's do not stay
 });
 test('K2-18 a page opened before 09:15 takes the engine\'s high and low as they are: a price from before the open is not the day\'s high, and the header waits for the engine',()=>{
   const els={},$=id=>els[id]||(els[id]={textContent:'',innerHTML:'',dataset:{}}),st={S:{day:'2026-12-24'}},last={};

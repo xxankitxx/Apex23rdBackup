@@ -143,10 +143,11 @@
 
   // ---- 29 Dec · the price board: every price of the open trade as its own labelled tile, and the reach of the target by distance.
   // DISPLAY ONLY. Nothing here is a rule: the engine's own stop, target and floor are shown as the trade view gives them.
-  const NONE = '—', rup = x => '₹' + px(x), pc = x => (sg(+x.toFixed(1)) || '0') + ' %', pts = x => Math.round(x) + (Math.round(x) === 1 ? ' pt' : ' pts');
+  const NONE = '—', rup = x => '₹' + px(x), pc = x => (sg(+x.toFixed(1)) || '0') + ' %';
+  const pts = x => x > 0 && x < 1 ? (x < .01 ? '<0.01' : +x.toFixed(2)) + ' pt' : Math.round(x) + (Math.round(x) === 1 ? ' pt' : ' pts');
+  const niftyGap = d => d > 0 ? pts(d) + ' away' : 'Reached';
+  const premiumGap = (d, suffix, end) => d > 1e-9 ? (d < .005 ? '<₹0.01' : rup(d)) + suffix : end;
   const lines = a => a.filter(Boolean).join(' · ');
-  // The price a sale would meet: the best bid when there is one, else the last traded price.
-  const offer = t => num(t?.bid) && t.bid > 0 ? t.bid : num(t?.now) && t.now > 0 ? t.now : null;
   // Highest and lowest option price since the purchase: the engine's marks, what this tab kept, and the price now. None recorded: null.
   function extent(t, kept) {
     const ok = x => num(x) && x > 0, now = ok(t?.now) ? [t.now] : [];
@@ -169,18 +170,18 @@
     out.push(ext.low != null ? tile('low', 'LOWEST SINCE BUY', rup(ext.low), vs(ext.low), lines([ext.lowAt ? 'at ' + ext.lowAt : '', seen]), tone(ext.low)) : tile('low', 'LOWEST SINCE BUY', NONE, '', 'Not recorded yet'));
     if (num(t.target) && !index) {
       const gap = now ? t.target - now : null;
-      out.push(tile('target', 'TARGET', rup(t.target), vs(t.target, base), gap == null ? 'Distance not known' : gap > .004 ? rup(gap) + ' away' : 'Reached'));
+      out.push(tile('target', 'TARGET', rup(t.target), vs(t.target, base), gap == null ? 'Distance not known' : premiumGap(gap, ' away', 'Reached')));
     } else if (num(t.targetNifty) || index && num(t.target)) {
       const d = t.niftyToTarget;
-      out.push(tile('target', 'TARGET · NIFTY', px(num(t.targetNifty) ? t.targetNifty : t.target), '', lines([num(d) ? Math.round(d) > 0 ? pts(d) + ' away' : 'Reached' : 'Nifty distance not known', 'no fixed option-price target'])));
+      out.push(tile('target', 'TARGET · NIFTY', px(num(t.targetNifty) ? t.targetNifty : t.target), '', lines([num(d) ? niftyGap(d) : 'Nifty distance not known', 'no fixed option-price target'])));
     } else out.push(tile('target', 'TARGET', NONE, '', 'No target set for this trade'));
     if (!num(t.stop)) out.push(tile('stop', 'STOP', NONE, '', lines(['Stop not set yet', arm])));
     else if (index || t.stopEst && num(t.stopNifty)) {
       const d = t.niftyToStop;
-      out.push(tile('stop', 'STOP · NIFTY', px(index ? t.stop : t.stopNifty), '', lines([num(d) ? Math.round(d) > 0 ? pts(d) + ' away' : 'Reached' : '', index ? '' : 'option about ' + rup(t.stop), arm])));
+      out.push(tile('stop', 'STOP · NIFTY', px(index ? t.stop : t.stopNifty), '', lines([num(d) ? niftyGap(d) : '', index ? '' : 'option about ' + rup(t.stop), arm])));
     } else {
       const gap = now ? now - t.stop : null;
-      out.push(tile('stop', t.stopKind === 'floor' ? 'STOP · LOCKED FLOOR' : 'STOP', rup(t.stop), vs(t.stop, base), lines([gap == null ? '' : gap > .004 ? rup(gap) + ' above it' : 'At or below it', num(t.stopNifty) ? 'Nifty stop ' + px(t.stopNifty) : '', arm])));
+      out.push(tile('stop', t.stopKind === 'floor' ? 'STOP · LOCKED FLOOR' : 'STOP', rup(t.stop), vs(t.stop, base), lines([gap == null ? '' : premiumGap(gap, ' above it', 'At or below it'), num(t.stopNifty) ? 'Nifty stop ' + px(t.stopNifty) : '', arm])));
     }
     if (num(k?.even) && k.even > 0) {
       const e = +paisaUp(k.even);
@@ -191,37 +192,39 @@
       tile('sold', 'IF SOLD NOW', NONE, '', txt(cash?.tag) || 'No bid for the whole quantity'));
     return out;
   }
-  // Reach of the target by distance alone: a price that moves without a lean, between the stop below and the target above, ends at the
-  // target (sale price − stop) times in (target − stop). Not a counted record; said so on the card. Nifty levels use Nifty points.
+  // Price position only. The last trade drives the option triggers. Bids belong to the sale estimate.
   function reach(t, live) {
-    const out = { value: null, text: NONE, basis: '', tag: '' }, index = onNifty(t), sell = offer(t);
-    const done = (p, basis) => { const v = Math.max(1, Math.min(99, Math.round(p))); return { value: v, text: v + ' in 100', basis, tag: (live ? 'estimate' : 'estimate from the last price seen') + ' · not yet checked against results' }; };
+    const out = { value: null, text: NONE, basis: '', tag: '' }, index = onNifty(t), last = num(t.now) && t.now > 0 ? t.now : null;
+    const done = (down, up, basis) => {
+      if (down <= 0 && up <= 0) return { ...out, basis };
+      const p = down <= 0 ? 0 : up <= 0 ? 100 : 100 * down / (down + up);
+      const n = Math.round(p), edge = p > 0 && n === 0 ? '<1%' : p < 100 && n === 100 ? '>99%' : '';
+      return { value: edge ? p : n, text: edge || n + '%', basis, tag: (live ? '' : 'Last seen · ') + '0% at stop · 100% at target' };
+    };
     if (num(t.target) && !index) {
       if (!num(t.stop)) return { ...out, basis: 'Stop not set yet, so no estimate' };
-      if (sell == null) return { ...out, basis: 'No price received yet' };
+      if (last == null) return { ...out, basis: 'No price received yet' };
       if (!(t.target > t.stop)) return { ...out, basis: 'Stop and target do not leave a range' };
-      const up = t.target - sell, down = sell - t.stop, name = t.stopKind === 'floor' ? 'floor' : 'stop';
-      return done(100 * down / (t.target - t.stop), 'By distance now: target ' + (up > .004 ? rup(up) + ' away' : 'reached') + ', ' + name + ' ' + (down > .004 ? rup(down) + ' away' : 'reached') +
-        (num(t.bid) && t.bid > 0 ? ' · from the bid ' + px(t.bid) : ' · from the last price'));
+      const up = t.target - last, down = last - t.stop, name = t.stopKind === 'floor' ? 'floor' : 'stop';
+      return done(down > 1e-9 ? down : 0, up > 1e-9 ? up : 0, 'Last price · target ' + premiumGap(up, ' away', 'reached') + ' · ' + name + ' ' + premiumGap(down, ' away', 'reached'));
     }
     if (num(t.targetNifty) || index && num(t.target)) {
       const a = t.niftyToStop, b = t.niftyToTarget;
       if (!num(b)) return { ...out, basis: 'Nifty distance to the target not known' };
       if (!num(a)) return { ...out, basis: 'Nifty stop not set, so no estimate' };
       if (!(a + b > 0)) return { ...out, basis: 'Stop and target do not leave a range' };
-      // 29 Dec: an option-price stop or floor can sit nearer than the Nifty stop. An at-the-money option moves about half a point for
-      // each Nifty point, so its distance is doubled into Nifty points and the nearer of the two stops is the one counted.
-      const own = (t.stopKind === 'floor' || t.stopKind === 'option') && num(t.stop) && sell != null ? Math.max(0, (sell - t.stop) * 2) : null;
+      // Use the same delta as tradeLevels to compare a premium stop with the Nifty stop.
+      const option = (t.stopKind === 'floor' || t.stopKind === 'option') && num(t.stop);
+      if (option && (last == null || !num(t.delta) || t.delta === 0)) return { ...out, basis: 'Cannot compare option and Nifty stops yet' };
+      const own = option ? (last - t.stop) / Math.abs(t.delta) : null;
       const near = own != null && own < a, d = near ? own : a, what = t.stopKind === 'floor' ? 'option floor' : 'option-price stop';
-      if (!(d + b > 0)) return { ...out, basis: 'Stop and target do not leave a range' };
-      return done(100 * d / (d + b), lines(['By distance now: target ' + (Math.round(b) > 0 ? pts(b) + ' away' : 'reached') + ' on the Nifty',
-        near ? what + ' nearer, about ' + pts(own) + ' of Nifty away' : 'stop ' + (Math.round(a) > 0 ? pts(a) + ' away' : 'reached')]));
+      return done(d, b, lines(['Nifty target ' + niftyGap(b).toLowerCase(),
+        near ? what + (own > 0 ? ' nearer, about ' + pts(own) + ' of Nifty away' : ' reached') : 'stop ' + niftyGap(a).toLowerCase()]));
     }
     return { ...out, basis: 'No target set for this trade' };
   }
-  const in100 = x => +x.toFixed(1) + ' in 100';
-  const raceLine = e => e && validPct(e.target) && validPct(e.stop) ? 'At entry (counted record): ' + in100(e.target) + ' reach target, ' + in100(e.stop).replace(' in 100', '') + ' stopped first' +
-    (num(e.minutes) && e.minutes > 0 ? ' · within ' + Math.round(e.minutes) + ' min' : '') + (e.guide ? ' · outside history' : '') : '';
+  const raceLine = e => e && validPct(e.target) && validPct(e.stop) ? 'Entry model · premium +20% first ' + pct(e.target) + ' · stop first ' + pct(e.stop) +
+    (num(e.minutes) && e.minutes > 0 ? ' · within ' + +e.minutes.toFixed(1) + ' min' : '') + (e.guide ? ' · outside history' : '') : '';
 
   function brief(m, t, comp, fresh, priceLive, stopRs) {
     const held = m.status === 'held', flat = m.status === 'flat';
@@ -503,7 +506,8 @@
     m.stockWait = mine && ts === 'live' && vs === 'live' && c.vAge <= 5 && num(v?.stocks?.ageMs) && v.stocks.ageMs <= 10000 ?
       txt(v.stocks.line) || 'No material move reported' : 'Waiting for fresh stock data';
     m.odds = held ? odds(t, c.wall, tAge) : null;
-    m.printAt = held && num(t?.at) ? (tTag || ts !== 'live' ? 'Last seen ' : 'Price update ') + clock(secs(t.at)) : 'Waiting for price';
+    m.printAt = held && num(t?.at) ? (tTag || ts !== 'live' ? 'Last seen ' : 'Price update ') + clock(secs(t.at)) +
+      (num(t.ageMs) ? ' · sample age at update ' + Math.round(t.ageMs) + ' ms' : '') : 'Waiting for price';
     m.proof = 'Score points · + supports · − opposes · 0 adds nothing · – excluded';
     // ---- the header light: the worse of the two
     const bad = tHard || hard || pre && tAge > LIM.old, pause = held && (ts === 'paused' || paused) || !held && vs === 'paused' && !done && !shut;
@@ -554,7 +558,7 @@
     const index = onNifty(t), kind = index ? 'NIFTY ' : '';
     const lock = locked(t), stop = num(t.stop) ? `${lock && t.stopKind === 'floor' ? 'FLOOR TRIGGER' : 'STOP'} ${t.stopEst ? 'about ' : ''}${kind}${px(t.stop)}${t.stopEst && num(t.stopNifty) ? ' · NIFTY ' + px(t.stopNifty) : ''}${num(stopRs) && !index && !t.stopEst ? ' · ' + rs(stopRs) : ''}` : 'STOP not set yet';
     const out = { index, marks: [], left: lock ? '' : stop,
-      right: num(t.target) ? `TARGET ${kind}${px(t.target)}` : num(t.targetNifty) ? `TARGET NIFTY ${px(t.targetNifty)}${num(t.niftyToTarget) ? Math.round(t.niftyToTarget) > 0 ? ' · ' + away(t.niftyToTarget) : ' · reached' : ''}` : 'NO FIXED TARGET', now: null, nowText: num(t.now) ? 'NOW ' + px(t.now) : 'NOW ' + DASH };
+      right: num(t.target) ? `TARGET ${kind}${px(t.target)}` : num(t.targetNifty) ? `TARGET NIFTY ${px(t.targetNifty)}${num(t.niftyToTarget) ? t.niftyToTarget > 0 ? ' · ' + (t.niftyToTarget < 1 ? niftyGap(t.niftyToTarget) : away(t.niftyToTarget)) : ' · reached' : ''}` : 'NO FIXED TARGET', now: null, nowText: num(t.now) ? 'NOW ' + px(t.now) : 'NOW ' + DASH };
     const lv = [['PAID', t.paid, 'PAID ' + px(t.paid)], lock ? ['LOCK', t.stop, stop] : ['FLOOR', t.floor, 'FLOOR ' + px(t.floor)]].filter(x => num(x[1]) && x[1] > 0);
     // No target in rupees: as much room above the price paid as down to the stop, so nothing slides while the trade is young.
     const room = !index && !lock && num(t.stop) && num(t.paid) && !num(t.target) ? 2 * t.paid - t.stop : null;
@@ -584,7 +588,7 @@
 <section class="lc-prices" aria-label="Prices of the open trade">
   <ul class="lc-board">${'<li><small></small><p><b></b><em></em></p><span></span></li>'.repeat(8)}</ul>
   <div class="lc-hit">
-    <div class="lc-hitMain"><small>CHANCE TO HIT TARGET</small><b class="lc-hitNum"></b><span class="lc-hitTag"></span></div>
+    <div class="lc-hitMain"><small>STOP TO TARGET</small><b class="lc-hitNum"></b><span class="lc-hitTag"></span></div>
     <div class="lc-hitDial"><div class="lc-hitBar" aria-hidden="true"><i class="lc-hitFill"></i><i class="lc-hitPin"></i></div><div class="lc-hitEnds" aria-hidden="true"><span>STOP</span><span>TARGET</span></div><span class="lc-hitBasis"></span></div>
     <div class="lc-odds"><span class="lc-race"></span><small class="lc-outcome"></small><div><b class="lc-rate"></b><span class="lc-sample"></span></div><div class="lc-oddsBar" aria-hidden="true"><i class="lc-oddsBand"></i><u class="lc-oddsPin"></u></div><span class="lc-basis"></span></div>
   </div>
@@ -643,7 +647,7 @@
       const on = num(h?.value);
       put(H.hitNum, h ? h.text : ''); put(H.hitTag, h ? h.tag : ''); put(H.hitBasis, h ? h.basis : ''); put(cells.race, h ? h.entry : '');
       data(H.hitBar, 'shown', on ? 'yes' : 'no'); css(H.hitFill, 'width', on ? h.value + '%' : '0%'); css(H.hitPin, 'left', on ? h.value + '%' : '0%');
-      tip(H.hitBar, on ? 'Where the sale price stands between the stop (left) and the target (right).' : '');
+      tip(H.hitBar, on ? 'Price position between stop and target. This measures distance only.' : '');
     }
     const toggle = picking.querySelector('.lt-toggle'), matrix = picking.querySelector('.lt-matrix');
     const explanations = [...matrix.children].map(n=>[n,...n.children]);
@@ -786,9 +790,10 @@
         if (now - saved >= LIM.save) { saved = now; this.save(); }
       },
       save() { if (!kept || !store) return; try { store.setItem(STORE, JSON.stringify(kept)); } catch { /* full or private: memory only */ } },
-      trade() { if (kept) return kept.t; try { return JSON.parse(store.getItem(STORE) || 'null')?.t || null; } catch { return null; } },
-      get(key) {
+      trade() { if (kept) return kept.t; if (!store) return null; try { return JSON.parse(store.getItem(STORE) || 'null')?.t || null; } catch { return null; } },
+      get(key, read = true) {
         if (kept?.key === key) return kept.v;
+        if (!read || !store) return null;
         try { const j = JSON.parse(store.getItem(STORE) || 'null'); if (good(j, key)) { kept = j; return j.v; } } catch { /* damaged: dropped */ }
         return null;
       }
@@ -803,7 +808,7 @@
     const compare = comparisons();
     let checkedReceipt = null;
     // The times of the highest and lowest price, as this tab saw them come. A page opened in mid-trade knows the prices, not their times.
-    const PX = 'apex.liveCard.prices.v1'; let peak = { key: '' }, peakSaved = -1e9, peakDirty = false, leave = { key: '', at: null };
+    const PX = 'apex.liveCard.prices.v1'; let peak = { key: '' }, peakSaved = -1e9, peakDirty = false;
     const peakSave = () => { if (!peakDirty || !opt.store && opt.store !== undefined) return; try { (opt.store === undefined ? root.localStorage : opt.store)?.setItem(PX, JSON.stringify(peak)); peakDirty = false; } catch { /* memory only */ } };
     function peaks(own, t, x, at, now) {
       if (peak.key !== own) {
@@ -820,7 +825,7 @@
     const seen = { v: { at: null, base: 0, got: 0 }, t: { o: null, base: 0, got: 0 } }; let points = { key: '', by: {} }, other = null, first = false, stop = { key: '', rs: null };
     // The age as given, or the time since this very reading first came, whichever is longer. A frozen view cannot look fresh.
     const ageOf = (s, o, id) => { if (!o) return null; const now = clock1(), a = num(o.ageMs) ? o.ageMs / 1000 : 0; if (id == null || s.at !== id) { s.at = id; s.base = a; s.got = now; } return Math.max(a, s.base + now - s.got); };
-    function step(v, t) {
+    function step(v, t, priceFrame = false) {
       t = last(t, t?.status === 'closed' ? mem.trade() : null);
       // The trade notice can arrive one paint before the updated score.
       if (t?.status === 'flat' && v?.held) v = null;
@@ -829,7 +834,12 @@
       const at = secs(v?.at), mine = live && !!v && v.held && (!t || same(v, t));
       // The first total of the day with enough answers: until it has come the flat card waits (model: early). A tab left open over the night starts anew.
       if (st === 'flat' && /not open yet/.test(txt(t?.why))) first = false; else if (st !== 'flat' || v && !v.held && num(v.total) && enough(v) && (state(v.state) === 'live' || state(v.state) === 'paused' && num(at) && clock(at) >= '09:15')) first = true;
-      const where = own || leg(v) + '|' + (v?.key ?? ''), before = own ? mem.get(own) : null;
+      // Before the first score, storage often contains the *previous* trade.
+      // Never parse that score and chart again for every quote. Recheck on
+      // an owner change, a state update or the regular age refresh.
+      const where = own || leg(v) + '|' + (v?.key ?? '');
+      const restore = !priceFrame || points.key !== where;
+      const before = own ? mem.get(own, restore) : null;
       if (points.key !== where) points = { key: where, by: {} };
       // Page opened again: a reading that has not answered yet keeps the last answer of this purchase, as old as it really is.
       if (mine && before && num(at) && !points.back) { points.back = true; for (const r of before.rows) if (num(r.points) && r.counted !== false) points.by[r.id] ??= { p: r.points, at: now - Math.max(0, at - before.at) }; }
@@ -841,16 +851,17 @@
         if (trail && num(tin) && at >= tin && state(v.state) === 'live') trail.push({ key: own, tin, at, total: parse(v.shown) ?? v.total, n: v.answered, of: v.possible, whole: [...HELD_ONLY].every(id => num(by[id]?.points) && by[id].counted !== false) });
       }
       if (v && (mine || !live && !past)) for (const r of v.rows || []) if (num(r.points) && r.counted !== false && state(r.state) === 'live') points.by[r.id] = { p: r.points, at: now - (num(r.ageMs) ? r.ageMs / 1000 : 0) };
-      if (own) trail?.load(own);
+      if (own && restore) trail?.load(own);
       // The figure at the stop stands still: counted once for this purchase and this stop price (the charge of selling moves a little with every bid).
       const sk = live && num(t?.stop) ? own + '|' + t.stop.toFixed(2) : ''; if (stop.key !== sk) stop = { key: sk, rs: null };
       if (sk && stop.rs == null && mine && num(v.cost?.sell)) stop.rs = atStop(t, v.cost.sell);
       // Without a trade: the other side of the same strike. A silence of up to a minute leaves it there with its age.
       if (v && !v.held && v.other && leg(v.other)) other = { ...v.other, of: leg(v), at: now }; else if (!v || v.held || other?.of !== leg(v) || now - other.at > LIM.old) other = null;
       // Ages of the stored points and of the trade are counted on this clock; times of day come from the publication or the laptop.
-      // The time of day the trade leaves by. Kept while it moves less than 3 s, so the minute does not flicker at a boundary.
-      if (live && num(t?.leavesInS) && t.leavesInS >= 1) { const by = wall() + t.leavesInS; if (leave.key !== own || !num(leave.at) || Math.abs(by - leave.at) > 3) leave = { key: own, at: by }; } else leave = { key: '', at: null };
-      const m = model(v, t, { wall: wall(), leavesBy: leave.at, vAge, tAge, kept: own ? mem.get(own) : null, points: points.by, first, stopRs: stop.rs, names: root.ApexBooks, now, day: isoDay(at ?? secs(t?.at) ?? wall()), other: other && { ...other, age: now - other.at } });
+      // Remaining time belongs to this publication. Repainting an old snapshot cannot move the deadline.
+      const fill = secs(t?.fill), stamp = num(fill) && num(t?.heldS) ? fill + t.heldS : secs(t?.at);
+      const leavesBy = num(t?.deadline) ? t.deadline : num(stamp) && num(t?.leavesInS) ? stamp + t.leavesInS : null;
+      const m = model(v, t, { wall: wall(), leavesBy, vAge, tAge, kept: updated ? mem.get(own, false) : before, points: points.by, first, stopRs: stop.rs, names: root.ApexBooks, now, day: isoDay(at ?? secs(t?.at) ?? wall()), other: other && { ...other, age: now - other.at } });
       if (m.money.hollow) m.money.tag = num(secs(t.at)) ? 'OLD ' + clock(secs(t.at)) : tAge == null ? 'OLD' : 'OLD ' + clock(wall() - tAge);
       let line = own && trail ? trail.view(own) : null;
       const rec = t?.receipt, item = live ? t : rec;
@@ -913,9 +924,15 @@
     let ready = null;
     const paint = () => { if (!ready || doc.hidden) { queued = false; return; } const q = ready; ready = null; queued = false; ui.draw(q.m, q.line, q.now); };
     // Taken in at every publication, also in a hidden tab, so the line has no hole. Drawn once a frame, only when seen.
-    const take = () => { ready = ctl.step(view(root.ApexInsights), view(root.ApexTrade)); if (!queued && !doc.hidden) { queued = true; root.requestAnimationFrame(paint); } };
-    // A new score is drawn at once: the page tells it once a publication, inside its own frame. Trade prices come faster and wait for the next frame.
-    doc.addEventListener('apex:view', () => { take(); paint(); }); doc.addEventListener('apex:trade', take);
+    const take = (immediate = false, priceFrame = false) => {
+      ready = ctl.step(view(root.ApexInsights), view(root.ApexTrade), priceFrame);
+      if (immediate) paint();
+      else if (!queued && !doc.hidden) { queued = true; root.requestAnimationFrame(paint); }
+    };
+    // onTick has already collected the newest print and the intra-frame
+    // extremes. Finish in that frame instead of queuing another redraw.
+    doc.addEventListener('apex:view', () => take(true));
+    doc.addEventListener('apex:trade', e => take(e.priceFrame === true, e.priceFrame === true));
     doc.addEventListener('visibilitychange', () => { queued = false; if (doc.hidden) ctl.save(); else take(); });
     root.addEventListener('pagehide', ctl.save);
     root.setInterval(take, 1000);      // ages count on when nothing arrives

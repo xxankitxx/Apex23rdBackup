@@ -22,7 +22,8 @@ LIVE = cycle.rounds.ROUNDS[0]["live"]
 def _review_version():
     """Identify the after-close calculations separately from market logic and UI wording."""
     here = Path(__file__).parent
-    files = [*here.glob("evolution*.py"), here/"ideas.py", here/"rounds.py", here/"scorecard.py"]
+    files = [*here.glob("evolution*.py"), here/"ideas.py", here/"rounds.py", here/"scorecard.py",
+             here/"premium_review.py"]
     return cycle._digest({p.name: hashlib.sha256(ast.dump(ast.parse(p.read_bytes())).encode()).hexdigest()
                           for p in sorted(files)})
 
@@ -486,6 +487,12 @@ def _daily(data, card, spec, dates, late=False):
                     idle_pct=accounts.get("details", {}).get("idle_pct") if not conflicts else None)
     if late:
         snapshot["late"] = True
+    if trade.get("premium_lab"):
+        try:
+            from . import premium_review
+            snapshot["premium_forward"] = premium_review.compact(trade["premium_lab"])
+        except (KeyError, TypeError, ValueError, AttributeError):
+            evidence.setdefault("issues", []).append("Premium comparison summary unavailable.")
     if trade.get("observations"):
         try:
             snapshot["observations"] = evolution_observations.compact(trade["observations"])
@@ -694,6 +701,12 @@ def publish(data, card, *, late=False, defer_close=False):
     prior = [p.stem for p in (base / "days").glob("????-??-??.json") if p.stem < day]
     history = [record for d in sorted(prior)[-99:] if (record := _summary(base, d))]
     history.append(snapshot)
+    if snapshot.get("premium_forward") and day >= "2026-12-30":
+        try:
+            from . import premium_review
+            evidence.setdefault("metrics", []).extend(premium_review.history(history))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            evidence.setdefault("issues", []).append("Cross-day premium comparison unavailable.")
     snapshot["health_alerts"] = [x["dimension"] for x in _health(history[-20:])[0] if x["alert"]]
     if snapshot.get("observations"):
         try:

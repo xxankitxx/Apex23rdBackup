@@ -303,7 +303,9 @@ assert.deepEqual([...new Set(exits)].sort(),['Half of net peak returned','Holdin
   assert.ok(!x.disabled&&b.active());
   for(const spoil of [o=>{o.cash+=1;},o=>{o.trades[0].net+=1;},o=>{o.pos.buyFee-=1;},o=>{o.pos.strength=59;},
       o=>{o.pos.side='resistance';},o=>{o.book='srAgree';},o=>{o.policy='[]';},o=>{o.wins=2;},o=>{o.pos.trigger=o.pos.t_in;},
-      o=>{o.trades[0].sellQuote=o.trades[0].sellTrigger;},o=>{o.start=50000;},o=>{delete o.prior;},o=>{o.trades=null;}]){
+      o=>{o.trades[0].sellQuote=o.trades[0].sellTrigger;},o=>{o.start=50000;},o=>{delete o.prior;},o=>{o.trades=null;},
+      o=>{o.signals++;},o=>{o.pos.line+=3;},o=>{o.pos.trigger=o.pos.t_in-6;},
+      o=>{o.pos.buyDepth=o.pos.trigger+.00001;},o=>{o.trades[0].sellQuote=o.trades[0].sellTrigger+.00001;}]){
     const bad=clone(held);spoil(bad);
     b=fresh();b.reset(day,bad,held.at);
     assert.ok(b.snapshot().disabled,'a spoiled account is withheld');
@@ -343,20 +345,42 @@ assert.deepEqual([...new Set(exits)].sort(),['Half of net peak returned','Holdin
   assert.equal(x.pending.reason,'Level broken');
 }
 
+// Keep independent holdings and cash while sharing identical quote lookups.
+{
+  const original=w.ApexResearch.shadowQuote;
+  let calls=0;
+  w.ApexResearch.shadowQuote=(...args)=>{calls++;return original(...args);};
+  const r=rig(['level','agree']);
+  const [l,a]=enter(r,true);
+  assert.equal(calls,1,'one funded ask for the same order terms');
+  assert.notEqual(l.pos,a.pos);
+  r.see(3,25003);assert.equal(calls,2,'one full-size bid on a new publication');
+  r.see(4,25003,{ce:105});assert.equal(calls,3);
+  assert.equal(l.pos.bid,105);assert.equal(a.pos.bid,105);
+  w.ApexResearch.shadowQuote=original;
+}
+
 // 10. Cost while flat with no level near: two short loops, nothing journalled.
 {
   const r=rig(['level','agree','trap']), z={sup:S(24900,70),res:S(25100,70)};
   r.see(0,25000,z);
   const s={mode:'live',feed:'LIVE',phase:'CTS',now:day+' 10:20:01',w0:later,health:{lag_s:0},heroes:[],lot_size:65,slice_limit:1755,
-    atm:25000,fut_ltp:25000,fut_trade_age_s:.1,published_s:base+1,reconnects:0};
+    atm:25000,fut_ltp:25000,fut_age:.1,fut_trade_age_s:.1,published_s:base+1,reconnects:0};
   const ranks={day,expiry:later,last:0,rows:[{value:10,quality:.5,fut:25000,support:z.sup,resistance:z.res}]};
   const n=20000, t0=process.hrtime.bigint();
   for(let i=1;i<=n;i++){
-    s.published_s=ranks.last=base+i*.001;ranks.rows[0].fut=25000+(i%7);
+    s.published_s=ranks.last=ranks.rows[0].at=base+i*.001;
+    s.fut_trade_stamp_s=s.published_s-.1;
+    s.fut_ltp=ranks.rows[0].fut=25000+(i%7);
     for(const b of r.books)b.observe(s,ranks,false);
   }
   const us=Number(process.hrtime.bigint()-t0)/1000/n;
-  for(const b of r.books){assert.equal(b.events().length,0);assert.equal(b.snapshot().revision,0);}
+  for(const b of r.books){
+    assert.equal(b.events().length,0);assert.equal(b.snapshot().revision,0);
+    assert.equal(b.snapshot().market.gaps,0);
+    assert.equal(b.snapshot().market.status,'Futures and S/R current');
+    assert.equal(b.snapshot().watch.strength,70);
+  }
   console.log('flat, no level near · '+us.toFixed(2)+' microseconds a publication for all three books');
   assert.ok(us<200);
 }

@@ -1,0 +1,132 @@
+{
+  "generatedOnly": true,
+  "down": [
+    {
+      "name": "expansion",
+      "entry": 102.25,
+      "qty": 975,
+      "exit": 90,
+      "peak": 6285.05,
+      "fees": 260.63,
+      "net": -12204.38,
+      "reason": "Net stop"
+    },
+    {
+      "name": "continuation",
+      "entry": 102.25,
+      "qty": 975,
+      "exit": 90,
+      "peak": 6285.05,
+      "fees": 260.63,
+      "net": -12204.38,
+      "reason": "Net stop"
+    },
+    {
+      "name": "protection",
+      "entry": 102.25,
+      "qty": 975,
+      "exit": 104,
+      "peak": 6285.05,
+      "fees": 286.84,
+      "net": 1419.41,
+      "reason": "Fading move \u00b7 protect net peak"
+    }
+  ],
+  "up": [
+    {
+      "name": "expansion",
+      "entry": 102.25,
+      "qty": 975,
+      "exit": 125,
+      "peak": 21855.09,
+      "fees": 326.16,
+      "net": 21855.09,
+      "reason": "Net target"
+    },
+    {
+      "name": "continuation",
+      "entry": 102.25,
+      "qty": 975,
+      "exit": 125,
+      "peak": 21855.09,
+      "fees": 326.16,
+      "net": 21855.09,
+      "reason": "Net target"
+    },
+    {
+      "name": "protection",
+      "entry": 102.25,
+      "qty": 975,
+      "exit": 104,
+      "peak": 6285.05,
+      "fees": 286.84,
+      "net": 1419.41,
+      "reason": "Fading move \u00b7 protect net peak"
+    }
+  ],
+  "timings": [
+    {
+      "options": 8,
+      "publications": 7200,
+      "measurements": {
+        "n": 5400,
+        "p50_us": 31.9,
+        "p95_us": 134.7,
+        "p99_us": 404.1,
+        "max_us": 9321.7
+      },
+      "eventCalls": {
+        "n": 30,
+        "p50_us": 304.2,
+        "p95_us": 1888.7,
+        "p99_us": 2210.7,
+        "max_us": 9321.7
+      },
+      "largestAddedSnapshotBytes": 2528,
+      "encodedEventBytes": 57622
+    },
+    {
+      "options": 150,
+      "publications": 7200,
+      "measurements": {
+        "n": 5400,
+        "p50_us": 37.4,
+        "p95_us": 153.6,
+        "p99_us": 405.9,
+        "max_us": 3075.9
+      },
+      "eventCalls": {
+        "n": 30,
+        "p50_us": 454.7,
+        "p95_us": 2510,
+        "p99_us": 2813.3,
+        "max_us": 2868.7
+      },
+      "largestAddedSnapshotBytes": 2528,
+      "encodedEventBytes": 57622
+    }
+  ],
+  "measurement_scope": "Generated observer microbenchmark, excluding disk, gateway, engine, browser and market. Time units are microseconds.",
+  "combined_pytest": {
+    "passed": 350,
+    "subtests_passed": 24,
+    "elapsed_s": 203.38
+  },
+  "versions": {
+    "node": "v24.22.1",
+    "python": "3.13.0"
+  },
+  "source_sha256": {
+    "apex/session_evidence.cjs": "bf2585542460bc20478540d320ebdcb3c2f0c27d0a2577cfc31b0fe52e6fe03b",
+    "apex/static/premium-lab.js": "9c1d34861aaecbcd8413045fe5389172e13776f37b0b4b7d720658dd965ceef2",
+    "apex/static/sr-paper.js": "4accc6b74cb2375c22295c3b50b38dc3d795f557d715092b79d272dc558777ac",
+    "apex/static/sr-level-books.js": "1594d353e993f5c832045e2a3b8d30b77c1b28da63a8f0587a5b1ea71890f78d",
+    "apex/conductor/evolution_sr.py": "d394f2584b6c2e63360205409d017593f05866872f9927deaef051fab89df5ee",
+    "apex/conductor/evolution_evidence.py": "008a67ddd6897f805dee19f4461a3264e9e885f9ee06b754ce411a27981abb00",
+    "apex/conductor/evolution.py": "3ba3d20c81852bbe546a1b1cb71cbe3c7686a320e88d0f724bac712f9f55c262",
+    "apex/conductor/premium_review.py": "4b0eae1f9eaeb74fc3905f0faee7048328b047d708df72cd07e5368a6cf7f724",
+    "tests/premium232.cjs": "22f599cf68796ae974e6dcf7eeb120a67892bc64142178fded325a7da8523760",
+    "tests/test_premium232.py": "af951c475f802087d00eac469ab670c336aaed8bdb3fcff92fcf25bd1b4d2bb7",
+    "research/audits/observer_cost232.cjs": "29d8f0b414590e3686d7040d779544f0d42f7429db280ac2c9af35a00cbbcad7"
+  }
+}

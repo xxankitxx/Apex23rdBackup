@@ -63,10 +63,24 @@ function heldQuote(p, now) {
     owner.trigger_t === p.trigger_t && owner.src === p.src && owner.source_instance === p.source_instance &&
     owner.exit_plan === p.exit_plan ? q : null;
 }
+// Publication time is not the time of the held quote. A newer state can
+// contain an older sample. Only trust an age tied to this exact contract.
+function heldSampleAt(s, p, seen) {
+  if (s?.mode !== "live" || !Array.isArray(s.heroes) || !Number.isInteger(p.id) ||
+      s.w0 !== p.expiry || p.key !== `NIFTY|OPT|${s.w0}|${p.strike}|${p.rr}`) return seen;
+  let match = null;
+  for (const h of s.heroes) {
+    if (h?.id !== p.id && !(h?.strike === p.strike && h?.rr === p.rr)) continue;
+    if (match || h.id !== p.id || h.strike !== p.strike || h.rr !== p.rr ||
+        h.key != null && h.key !== p.key || h.expiry != null && h.expiry !== p.expiry) return seen;
+    match = h;
+  }
+  return Number.isFinite(match?.age_s) && match.age_s >= 0 ? seen - match.age_s * 1000 : seen;
+}
 let heroSig = "";
 const ages = [];
 let sound = false, actx = null, master = null, lastEvKey = "", tapePrimed = false, flashAt = -1e9, flashDir = 1;
-const SOUND_KEY = "apex.sound";   // the toggle survives a reload
+const SOUND_KEY = "apex.sound";
 const futBuf = [];          // [t_s, fut] from state, virtual clock
 // 25 Dec: the five-minute line was blank after every reload. This tab keeps its own last five minutes (same day only);
 // what is still missing comes from the forecaster's record of the last 30 minutes. Real recorded prices, or a gap.
@@ -153,7 +167,7 @@ function tickSampleAt(d, received) {
 }
 
 function connectTicks() {
-  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1`);
+  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1`);
   ws.onopen = () => { tries.ticks = 0; REGV = -2; tickQ.length = 0; };      // a system started again can give the same number to another list (K2-6)
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
@@ -181,10 +195,15 @@ function connectTicks() {
 }
 
 function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()) {
-  ages.push(age); if (ages.length > 500) ages.shift();
   if (!validPrice(ltp) || !Number.isFinite(age) || age < 0) return;
   const q = quotes[id] ??= {};
-  q.at = received - age; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null;
+  const at = received - age;
+  // A delayed registry batch must never replace a newer quote. Small
+  // rounding differences can occur on the two clocks for the same sample.
+  if (!Number.isFinite(at) || at <= 0 || at + .25 < q.at) return;
+  // Include time waiting on the socket, registry lookup and browser queue.
+  ages.push(Math.max(age, Date.now() - at)); if (ages.length > 500) ages.shift();
+  q.at = at; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null;
   const prev = last[id]; last[id] = ltp;
   const it = INST[id];
   if (it && it.key === "NIFTY|FUT") {
@@ -195,6 +214,8 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
   if (it && it.key === "NIFTY|SPOT") {
     hdrNum("spot", spotNow(S));
     paintQuoteStrip(id);
+    q.spotDay = S?.phase === "CTS" ? S.day || S.now?.slice(0, 10) : "";
+    updateDayRange();
   }
   if (id === ATM.ce || id === ATM.pe) {                             // the ATM CE / PE tiles likewise
     hdrNum(id === ATM.ce ? "atmce" : "atmpe", ltp);
@@ -205,7 +226,7 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
     paintPx(L.px, ltp, prev, !!(S && S.pos && S.pos.id !== id));   // while holding, only the held leg flashes
     put(L.ba, `${fmt(bid)} / ${fmt(ask)}`);
   }
-  if (S?.pos?.id === id && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
+  if (S?.pos?.id === id && S.phase !== "CLOSED" && S.feed !== "DONE" && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
       window.ApexTrade?.observe?.(S.pos, ltp, q.at)) {
     // Record every accepted high/low above. A burst gets one trailing paint
     // with the newest packet. A sale or new purchase invalidates this owner.
@@ -215,8 +236,8 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
       requestAnimationFrame(() => {
         onTick.queued = false;
         const held = S?.pos && heldQuote(S.pos, Date.now());
-        if (!held) return;
-        const view = window.ApexTrade.refresh();
+        if (!held || S.phase === "CLOSED" || S.feed === "DONE") return;
+        const view = window.ApexTrade.refresh(undefined, true);
         if (view?.state === "live" && validPrice(view.now)) livePos(view.now, true, false, view.premiumHigh);
       });
     }
@@ -436,7 +457,8 @@ setInterval(checkStale, 250);
 setInterval(recoverState, 1000);
 
 let futHi = null, futLo = null;
-let spotHi = null, spotLo = null, spotDay = "";
+let spotHi = null, spotLo = null, spotDay = "", spotId = -1, spotVersion = -1, spotRequest = 0;
+const spotSession = s => s?.mode === "live" && s.phase && !/^PRE/.test(s.phase) ? s.day || s.now?.slice(0, 10) : "";
 let futDay = null;
 function updateDayRange() {
   if (S) {
@@ -475,19 +497,27 @@ function updateDayRange() {
   // 29 Dec (owner): the futures' high and low now stand in the futures cell below, so this line is the index's own: the feed's day high
   // and low for Nifty spot (asked from the gateway, /api/dayrange), widened at once by a newer spot price. Empty until the feed has them.
   const hd = $("hdrange"), sid = idOf("NIFTY|SPOT");
-  const spx = sid >= 0 && typeof last !== "undefined" && last ? last[sid] : null;
-  if (spotHi !== null && spotLo !== null && spx && spx > 0 && S && S.phase !== "PREOPEN") { spotHi = Math.max(spotHi, spx); spotLo = Math.min(spotLo, spx); }
-  if (hd) setHTML(hd, spotHi !== null && spotLo !== null && spotDay === futDay ? `H ${fmt(spotHi, 2)}<span>L ${fmt(spotLo, 2)}</span>` : "");
+  if (spotDay && (spotDay !== spotSession(S) || sid !== spotId || REGV !== spotVersion)) {
+    spotHi = spotLo = null; spotDay = "";
+  }
+  const q = spotDay && quotes[sid];
+  if (q && q.spotDay === spotDay && recentQuote(q, Date.now())) {
+    spotHi = Math.max(spotHi, q.px); spotLo = Math.min(spotLo, q.px);
+  }
+  if (hd) setHTML(hd, spotDay ? `H ${fmt(spotHi, 2)}<span>L ${fmt(spotLo, 2)}</span>` : "");
   // 29 Dec: the same two figures, under the same rule, as the third line of the header's futures cell
   put($("topFutRange"), S && !nil(S.fut_hi) && !nil(S.fut_lo) && futHi !== null && futLo !== null ? `H ${fmt(futHi, 2)} · L ${fmt(futLo, 2)}` : "H — · L —");
 }
 async function loadSpotRange() {
   try {
-    const sid = idOf("NIFTY|SPOT"); if (sid < 0 || !S || S.mode !== "live") return;
+    const sid = idOf("NIFTY|SPOT"), day = spotSession(S), version = REGV, request = ++spotRequest;
+    if (sid < 0 || version < 0 || !day) return;
     const r = await fetch("/api/dayrange?id=" + sid, { cache: "no-store" }); if (!r.ok) return;
-    const d = await r.json(), day = S.day || (S.now ? S.now.slice(0, 10) : "");
-    if (Number.isFinite(d.high) && Number.isFinite(d.low) && d.high >= d.low) { spotHi = d.high; spotLo = d.low; spotDay = day; }
-    else if (spotDay !== day) { spotHi = spotLo = null; }
+    const d = await r.json();
+    if (request !== spotRequest || day !== spotSession(S) || day !== d.day || version !== REGV ||
+        version !== d.version || sid !== idOf("NIFTY|SPOT") || !validPrice(d.low) || !validPrice(d.high) || d.low > d.high) return;
+    spotHi = d.high; spotLo = d.low; spotDay = day; spotId = sid; spotVersion = version;
+    updateDayRange();
   } catch (e) { }
 }
 setInterval(loadSpotRange, 15000); setTimeout(loadSpotRange, 2500);
@@ -560,13 +590,14 @@ setInterval(updateLiveHold, 1000);
 
 setInterval(() => {
   const el = $("lat"), dot = $("dot");
-  if (S) paintQuoteStrip();  // age a quiet or disconnected leg independently of the other three
+  if (S) { paintQuoteStrip(); paintQuoteExtras(S); }  // age even without another publication
   // The light is red whenever the page says so in words: data stopped (K6-11), or the recording stopped, the quotes frozen or the
   // feed in its slow mode (docs/194 panels 10 and 246: these stood only in a closed fold).
   if (isStale()) { ages.length = 0; dot.className = "bad"; return; }
   if (!ages.length) { el.textContent = "no ticks"; dot.className = renderHealth.bad ? "bad" : S && S.feed === "LIVE" ? "warn" : ""; return; }
   const a = [...ages].sort((x, y) => x - y); ages.length = 0;
   const p50 = a[a.length >> 1], mx = a[a.length - 1];
+  el.title = `Feed receipt to browser handling · ${a.length} recent quotes · p95 ${fmt(a[Math.ceil(.95*a.length)-1],0)} ms. Excludes exchange transit and screen refresh.`;
   el.textContent = `tick age ${fmt(p50, 0)} ms, worst ${fmt(mx, 0)} ms`;
   dot.className = renderHealth.bad || mx > 3000 ? "bad" : p50 > 800 ? "warn" : "live";
 }, 1000);
@@ -706,11 +737,20 @@ function paintQuoteStrip(changed) {
 // A figure that is not there is a dash, never an old one.
 const STRADDLE_WORD = { EXPANDING: "Expanding", COMPRESSING: "Compressing", "ABOVE VWAP": "Above VWAP", "BELOW VWAP": "Below VWAP" };
 const ivDelta = (h) => `IV ${h && !nil(h.iv) ? fmt(h.iv, 1) : "—"} · Δ ${h && !nil(h.delta) ? (h.delta < 0 ? "−" : "") + fmt(Math.abs(h.delta), 2) : "—"}`;
+function atmReading(s) {
+  const now = Date.now(), active = validPrice(s.atm) && s.w0 && !/^PRE|^CLOSED/.test(s.phase) && !isStale() && !s.blackout?.on;
+  const fresh = id => active && id >= 0 && recentQuote(quotes[id], now);
+  const leg = (id, rr) => fresh(id) && s.heroes?.find(x => x.id === id && x.strike === s.atm && x.rr === rr);
+  const ce = leg(ATM.ce, "CE"), pe = leg(ATM.pe, "PE"), both = fresh(ATM.ce) && fresh(ATM.pe);
+  // The engine can keep its previous IV when neither leg has one, and its old straddle across a strike roll.
+  const iv = both && (validPrice(ce?.iv) || validPrice(pe?.iv)) && validPrice(s.atm_iv) ? s.atm_iv : null;
+  const st = both && s.straddle?.atm === s.atm && validPrice(s.straddle.px) ? s.straddle : {};
+  return { ce, pe, iv, iv5: iv && Number.isFinite(s.iv5) ? s.iv5 : null, st };
+}
 function paintQuoteExtras(s) {
-  const hs = s.heroes || [];
-  put($("topCEIv"), ivDelta(ATM.ce >= 0 ? hs.find(x => x.id === ATM.ce) : undefined));
-  put($("topPEIv"), ivDelta(ATM.pe >= 0 ? hs.find(x => x.id === ATM.pe) : undefined));
-  const iv = nil(s.atm_iv) ? null : s.atm_iv, iv5 = nil(iv) || nil(s.iv5) ? null : s.iv5;
+  const reading = atmReading(s), { ce, pe, iv, iv5, st } = reading;
+  put($("topCEIv"), ivDelta(ce));
+  put($("topPEIv"), ivDelta(pe));
   const kind = nil(iv5) ? "" : iv5 >= H.IV_JUMP ? "POP" : iv5 <= -H.IV_JUMP ? "CRUSH" : "Steady";
   put($("topIv"), nil(iv) ? "—" : fmt(iv, 2));
   put($("topIvInfo"), nil(iv) ? "—" : nil(iv5) ? "5-min change —" : `${iv5 > 0 ? "▲" : iv5 < 0 ? "▼" : "•"} ${sgn(iv5)} in 5 min`);
@@ -721,12 +761,13 @@ function paintQuoteExtras(s) {
     if (cell.dataset.tone !== t) cell.dataset.tone = t;
     if (cell.dataset.kind !== kind) cell.dataset.kind = kind;
   }
-  const st = s.straddle || {}, spx = validPrice(st.px) ? st.px : null;
+  const spx = st.px;
   put($("topStraddle"), nil(spx) ? "—" : fmt(spx, 2));
   put($("topStraddleInfo"), nil(spx) ? "—" : validPrice(st.vwap) ? `${sgn(spx - st.vwap, 1)} vs VWAP` : "VWAP —");
-  put($("topStraddleState"), nil(spx) ? "" : STRADDLE_WORD[st.state] || "");
+  put($("topStraddleState"), validPrice(st.vwap) ? STRADDLE_WORD[st.state] || "" : "");
   const left = s.w0 && s.now ? Math.round((Date.parse(s.w0) - Date.parse(s.now.slice(0, 10))) / 864e5) : NaN;
   put($("topExpiryLeft"), !(left >= 0) ? "—" : left === 0 ? "Expiry day" : left === 1 ? "1 day left" : `${left} days left`);
+  return reading;
 }
 function renderHeader(s, now) {
   // ── Spot: gold numeral; sub-line = change vs previous close (green/red) ─────────────────
@@ -744,14 +785,14 @@ function renderHeader(s, now) {
 
   // ── ATM CE / PE: this week's at-the-money call and put, the last print from the tick stream ──
   // (the engine's "atm" strike and "w0" expiry pick the contract; the numeral is painted by onTick)
-  const K = s.atm, hs = s.heroes || [];
+  const K = s.atm;
   setAtmIds(s);
   paintQuoteStrip();
-  paintQuoteExtras(s);
+  const reading = paintQuoteExtras(s);
   for (const rr of ["CE", "PE"]) {
     const lc = rr.toLowerCase();
     const id = ATM[lc];
-    const px = id >= 0 ? last[id] : undefined, h = id >= 0 ? hs.find(x => x.id === id) : undefined;
+    const px = id >= 0 ? last[id] : undefined, h = reading[lc];
     const held = !!(s.pos && id >= 0 && s.pos.id === id), tile = $(`t-${lc}`);
     tile.classList.toggle("nodata", nil(px));
     tile.classList.toggle("held", held);
@@ -788,7 +829,7 @@ function renderHeader(s, now) {
   if (vc) { const [vh, vt] = vixBeside(vix, s.vix_prev, lv === 4); setHTML(vc, vh); if (vc.title !== vt) vc.title = vt; }
 
   // ── ATM IV: cyan; sub-line = 5-min change with arrow; POP / CRUSH tag at ±IV_JUMP ────────
-  const iv = s.atm_iv, iv5 = s.iv5;
+  const { iv, iv5 } = reading;
   const ti = $("t-iv");
   ti.classList.toggle("nodata", nil(iv));
   ti.classList.toggle("pop", !nil(iv5) && iv5 >= H.IV_JUMP);
@@ -1101,7 +1142,7 @@ function renderLadder(s) {
     L.el.classList.toggle("hot", (h.run_up || 0) >= 0.3);
     L.el.classList.toggle("held", !!(s.pos && s.pos.id === h.id));
   }
-  const st = s.straddle || {};
+  const st = atmReading(s).st;
   $("expiry").hh = `expiry ${s.w0 || "—"}, ATM ${s.atm ?? "—"} · straddle <b>${fmt(st.px, 1)}</b>${st.vwap ? ` vs VWAP ${fmt(st.vwap, 1)} <b class="${/EXPAND|ABOVE/.test(st.state) ? "up" : "down"}">${(st.state || "").toLowerCase()}</b>` : ""} · together up ${pct(s.K_up)} down ${pct(s.K_dn)}`;
 }
 const SH = { "REFILLING": "refill", "HOLDING": "hold", "DRAIN-SLOW": "drain", "DRAIN-FAST": "drain fast", "PULLED": "pulled" };
@@ -1702,7 +1743,7 @@ function renderPos(s, now) {
   }
   const key = JSON.stringify([p.key,p.t_in ?? p.time_in,p.trigger_t,p.src,p.source_instance,p.exit_plan]);
   const held = heldQuote(p, Date.now());
-  const ltp = !p.mark_stale && held && held.at > live.sourceSeen ? held.px : p.last;
+  const ltp = !p.mark_stale && held && held.at > heldSampleAt(s,p,live.sourceSeen) ? held.px : p.last;
   if (key !== posKey) {
     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
@@ -3252,13 +3293,14 @@ window.ApexTrade = (() => {
         if (touch >= target && target + stop <= 100) v.entryRace = Object.freeze({touch, target, stop, n: chips.n, ...(Number.isFinite(p.conviction?.reach?.minutes) ? {minutes: p.conviction.reach.minutes} : {}), guide: p.conviction?.reach?.status === 'first_passage_v3_guide'});
       }
       const old = frozen || p.mark_stale || bo.on && !bo.exits_ok;
-      const q = !old && heldQuote(p, nowMs), newer = q && q.at > seen;
+      const sampled = heldSampleAt(s,p,seen);
+      const q = !old && heldQuote(p, nowMs), newer = q && q.at > sampled;
       const px = old ? mem.now ?? p.last : validPrice(tick) ? tick : newer ? q.px : p.last;
       v.bid = twoSided(q) ? q.bid : null;
       v.ask = twoSided(q) ? q.ask : null;
       if ((!old || !mem.at) && validPrice(px)) {
         mem.now = px;
-        mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(seen, live.at - (live.feedAge ?? 0));
+        mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(sampled, live.at - (live.feedAge ?? 0));
       }
       const paid = acctOf(p, true) ? p.fill_entry : p.entry, qty = p.qty || p.lots * LOT, debit = acctOf(p, true) ? accountDebit(p, qty) : p.entry * qty;
       if (!old || mem.best == null) mem.best = Math.max(mem.best ?? -1e9, p.best_prem || 0, p.entry + (p.peak_pts || 0), Number.isFinite(px) ? px : -1e9);
@@ -3266,7 +3308,11 @@ window.ApexTrade = (() => {
       const span4 = .16 * p.entry, f4 = lv.all.map((x) => x.est || x.left === null || !(span4 > 0) ? x.frac : x.left / span4).filter(Number.isFinite);
       const nearS = nearHold(mem.stop, f4.length ? Math.min(...f4) : lv.stopFrac, nowMs), nearT = nearHold(mem.target, lv.target > 0 && Number.isFinite(px) && span4 > 0 ? (lv.target - px) / span4 : lv.targetFrac, nowMs);
       const clockAt = p.time_exit || s.flatten_at || "15:35", cap = p.max_hold_s > 0 ? p.max_hold_s - p.hold_s : Infinity, left = Math.min(hm(clockAt) - clock, cap);
+      // The displayed clock follows the engine's session, even if this publication is painted again later.
+      const flatten = Date.parse((s.now || "").slice(0, 10) + "T00:00:00+05:30") / 1000 + hm(clockAt);
+      const deadline = p.max_hold_s > 0 && Number.isFinite(p.t_in) ? Math.min(flatten, p.t_in + p.max_hold_s) : flatten;
       Object.assign(v, { status: "held", src: p.src || s.conductor?.src || null, strike: p.strike, side: p.rr, expiry: p.expiry, lots: p.lots, units: Number.isFinite(qty) ? qty : null,
+        delta: Number.isFinite(p.g?.delta) ? p.g.delta : null, deadline: Number.isFinite(deadline) ? deadline : null,
         paid: Number.isFinite(paid) ? paid : null, entry: p.entry, now: Number.isFinite(px) ? px : null, best: mem.best > 0 ? mem.best : null, fill: p.t_in ?? null, key: fill,
         netRs: debit === null || !Number.isFinite(px) ? null : px * qty - debit, bestRs: debit === null || !(mem.best > 0) || mem.best * qty <= debit ? null : mem.best * qty - debit,
         stop: lv.stop, stopKind: lv.stopKind, stopEst: lv.stopEst, stopNifty: lv.stopNifty, niftyToStop: lv.niftyToStop, target: lv.target, targetNifty: lv.targetNifty, niftyToTarget: lv.niftyToTarget,
@@ -3304,14 +3350,21 @@ window.ApexTrade = (() => {
     v.why = pre ? "the market is not open yet" : closed ? "the market is closed" : bo.on ? whyPaused(bo.why) : frozen ? "no new data" : "";
     return v;
   }
-  function refresh(tick) {
+  function refresh(tick, priceFrame = false) {
     let v;
     try { v = compute(S, tick); }
     catch (e) { console.log(e); v = { ...(cur || compute(null)), state: "failed", near: null, why: "the trade could not be read" }; }
     for (const k of ["waits", "skipped", "today"]) Object.freeze(v[k]);
     cur = Object.freeze(v);
     const sig = JSON.stringify({ ...v, at: 0, ageMs: v.state === "live" ? 0 : Math.round((v.ageMs || 0) / 1000) });
-    if (sig !== sent) { sent = sig; try { document.dispatchEvent(new CustomEvent("apex:trade", { detail: cur })); } catch (e) { console.log(e); } }
+    if (sig !== sent) {
+      sent = sig;
+      try {
+        const event = new CustomEvent("apex:trade", { detail: cur });
+        event.priceFrame = priceFrame;
+        document.dispatchEvent(event);
+      } catch (e) { console.log(e); }
+    }
     return cur;
   }
   // the age ticks on between publications: it is worked out when view() is called
@@ -3319,14 +3372,14 @@ window.ApexTrade = (() => {
   return Object.freeze({ view, refresh, observe });
 })();
 
-document.addEventListener("apex:trade", () => renderWaits(S));        // it draws ApexTrade.view() and nothing else
+// The source waits only change with the state. Skip their DOM work on price frames.
+document.addEventListener("apex:trade", e => { if (!e.priceFrame) renderWaits(S); });
 
 // Sound and the on-screen flash for a trade of the account (ENTRY, EXIT) and the day's learning: never for ARMED,
 // SPIKE or anything the commentary says (2 Nov, owner: "no unnecessary sound if there was no event like an entry").
 // 6 Dec (owner: "the sounds do not come at the correct time"; "the UI should immediately display entry/exit along
 // with the sound"): this runs FIRST in render() and on its own, so a fault in any panel can no longer swallow the
-// cue; EVERY new event is played in order (an exit and a re-entry in one push used to give one sound); and each one
-// puts a banner on the screen at the same moment.
+// cue. The latest trade in the publication takes the banner immediately, independently of clip lengths.
 const seenEv = new Set();
 // docs/184 (183 C-02): "win" or "loss" for an EXIT line. An account's line carries its own result after charges
 // ("account after charges ₹-1,576.25"); the cue and the banner follow THAT, as the engine's own speaker does. A line
@@ -3360,16 +3413,18 @@ function tapeSound(s) {
     if (!seenEv.has(key)) { seenEv.add(key); if (tapePrimed) fresh.push(ev[i]); }
   }
   tapePrimed = true;                             // the tape as first seen is history, not news
+  const batch = fresh.slice(-3), trade = batch.findLast(e => e.k === "ENTRY" || e.k === "EXIT");
+  if (trade) stopOldAlarms();
   let at = 0;
-  for (const e of fresh.slice(-3)) {
+  for (const e of batch) {
     const kind = e.k === "PREMIUM" ? "premium" : e.k === "ENTRY" ? "entry" : e.k === "LEARN" ? "learn" : exitCue(e.x);
     // 15 Dec (owner: "the sound does not play sometimes when another tab of browser is open ... played with priority"):
     // a browser holds back the timers of a tab that is not in front (by a second, and by up to a minute once it has
     // been hidden for a while), so a cue started by a timer came late or not at all. The cue is now handed to the audio
-    // clock at once, which a hidden tab does not slow down; only the banner, which nobody can see then, waits on a timer.
+    // clock at once. A timer for the banner could put an old entry on screen after a newer sale.
     const cue = kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind === "loss" && stopLossExit(e.x) ? "stoploss" : kind === "win" && trailingExit(e.x) ? "trailwin" : kind;
     sfx(cue, at);
-    if (at) setTimeout(() => tradeFlash(e, kind), at); else tradeFlash(e, kind);
+    if (e === (trade || batch[batch.length - 1])) tradeFlash(e, kind);
     at += kind === "premium" ? 4400 : kind === "entry" ? 5100 : cue === "stoploss" ? 5700 : cue === "trailwin" ? 6900 : cue === "win" ? 9800 : 1700;      // room for the recorded alarms (29 Dec: the entry lines are 4.9 s)
   }
 }
@@ -3427,7 +3482,7 @@ function voice(t0, freq, ms, type = "square", gain = .5, { decay = 1, slide = 0,
   g.gain.setValueAtTime(1e-4, t); g.gain.exponentialRampToValueAtTime(gain, t + .004);
   g.gain.exponentialRampToValueAtTime(Math.max(1e-4, gain * Math.exp(-5 * decay)), t + T);
   g.gain.linearRampToValueAtTime(0, t + T + .004);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + T + .01);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + T + .01); trackAlarm(o);
 }
 const SFX = {
   entry() {                                     // power-up: rising major arpeggio landing on a held top note
@@ -3460,6 +3515,16 @@ const ALARM = { entry: "/static/sounds/trade_bell_voice.mp3", premium: "/static/
   stoploss: "/static/sounds/stoploss_line.mp3", trailwin: "/static/sounds/trail_win.mp3",
   win: "/static/sounds/profit_booked.mp3" };                                                             // 29 Dec: sold by the stop-loss at a loss
 const alarmBuf = {};
+// A new trade supersedes pending sounds from an earlier publication, including fallback notes.
+const alarms = new Set();
+function trackAlarm(source) {
+  alarms.add(source);
+  source.onended = () => alarms.delete(source);
+}
+function stopOldAlarms() {
+  for (const src of alarms) { try { src.stop(); } catch (e) { } }
+  alarms.clear();
+}
 function loadAlarms() {
   for (const [k, url] of Object.entries(ALARM)) {
     if (alarmBuf[k]) continue;
@@ -3474,6 +3539,7 @@ function playAlarm(kind, delay = 0) {
   if (!buf) return false;
   const c = audioCtx(), src = c.createBufferSource(), g = c.createGain();
   src.buffer = buf; g.gain.value = 1.0; src.connect(g); g.connect(c.destination); src.start(c.currentTime + delay / 1000);
+  trackAlarm(src);
   window.__lastAlarm = { kind, at: Date.now(), seconds: buf.duration };
   return true;
 }
@@ -3484,7 +3550,10 @@ SFX.premium = () => { for (let i = 0; i < 4; i++) { voice(i * 380, hz("A5"), 190
 let sfxDelay = 0;          // ms from now at which the cue being built starts (read by voice())
 function sfx(kind, delay = 0) {
   if (!sound || !SFX[kind]) return;
-  try { if (!playAlarm(kind, delay)) { sfxDelay = delay; try { SFX[kind](); } finally { sfxDelay = 0; } } } catch (e) { }
+  try {
+    if (kind !== "ui" && audioCtx().state !== "running") return;   // never replay a blocked trade on the next click
+    if (!playAlarm(kind, delay)) { sfxDelay = delay; try { SFX[kind](); } finally { sfxDelay = 0; } }
+  } catch (e) { }
 }
 // 15 Dec: keep the page able to sound while it is not in front. (1) A browser may suspend the audio of a hidden tab:
 // wake it whenever the tab is hidden or shown and every 20 s. (2) A browser may freeze a background tab to save memory,
@@ -3508,20 +3577,23 @@ function soundLabel() {
 }
 function unlockSound() {
   if (!sound) return;
-  try { const c = audioCtx(); const p = c.resume && c.resume(); if (p && p.then) p.then(soundLabel); loadAlarms(); } catch (e) { }
+  try { const c = audioCtx(); const p = c.resume && c.resume(); if (p && p.then) p.then(soundLabel, soundLabel); loadAlarms(); } catch (e) { }
   soundLabel();
 }
 function setSound(on, click) {
   sound = on; const b = $("snd");
+  if (!on) stopOldAlarms();
   b.setAttribute("aria-pressed", on); if (on && click) unlockSound(); soundLabel();
   try { localStorage.setItem(SOUND_KEY, on ? "1" : "0"); } catch (e) { }
   if (on && click) sfx("ui");
 }
-$("snd").onclick = () => setSound(!sound, true);
+$("snd").onclick = () => setSound(!sound || actx?.state !== "running", true);
 // 29 Dec (owner): sound is ON at every page load. Muting lasts only until the page is next opened.
 try { setSound(true, false); } catch (e) { }
 // a restored "on" needs one gesture anywhere before the browser lets audio play
-for (const evn of ["pointerdown", "keydown", "touchstart"]) window.addEventListener(evn, unlockSound, { passive: true });
+for (const evn of ["pointerdown", "keydown", "touchstart"]) window.addEventListener(evn, e => {
+  if (!$("snd").contains(e.target)) unlockSound();   // let the button handle its own gesture once
+}, { passive: true });
 setInterval(soundLabel, 2000);
 window.addEventListener("resize", () => S && render(S));
 

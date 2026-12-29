@@ -69,6 +69,7 @@ def _coverage(row, day, prior):
 
 
 def _read(path, day, rank):
+    _checked(rank in ("raw", "weighted", "expansion", "continuation", "protection"), "unknown paper book")
     last = observer = opened = None
     rev = net = fees = high = fall = won = lost = sold = skipped = 0
     gross_total = 0.0
@@ -79,7 +80,7 @@ def _read(path, day, rank):
         x, events = row["account"], row["events"]
         at = x["at"]
         if last is None:
-            strict = "ranking" in x or "observer" in row or rank == "weighted"
+            strict = "ranking" in x or "observer" in row or rank != "raw"
             build = row.get("gatewayBuild")
             policy = x["policy"]
         _checked(x["day"] == day and not x.get("disabled") and _number(at) and
@@ -161,7 +162,7 @@ def _read(path, day, rank):
                  all(_number(v) and v>0 for v in terms[:4]) and
                  all(isinstance(v,str) and len(v)==5 for v in terms[4:8]) and
                  terms[4] < terms[5] < terms[6] <= terms[7] and
-                 terms[8:] == ([] if rank=="raw" else ["weighted"]), "policy tag mismatch")
+                 terms[8:] == ([] if rank=="raw" else [rank]), "policy tag mismatch")
         policy_terms = terms[:8]
         if observer["firstAt"] > _time(day,"09:15") + 5:
             warnings.append("late start · opening rankings may be incomplete")
@@ -239,77 +240,302 @@ def lines(report):
     yield "Weighted minus raw",value,notes
 
 
-# The three level books of 29 Dec (apex/static/sr-level-books.js). Read apart from the pair
-# above: nothing here changes compare() or lines(), and nothing here can raise.
+# The three level books of 29 Dec use a different signal protocol from the pair.
+# A checkpoint carries an event delta, a rolling ten-trade ledger and older totals.
 _LEVEL_BOOKS = (("level", "sr-level-", "Buy at the level"),
                 ("agree", "sr-agree-", "Level and score agree"),
                 ("trap", "sr-trap-", "Failed break"))
+_LEVEL_LEG = ("key", "strike", "expiry", "rr", "level", "strength", "side", "score", "quality", "fut", "line")
+_MARKS = ("net", "bid", "peak", "trough", "markAt")
+
+
+def _level_reading(signal, row, day, terms):
+    """Check the source reading, including touches rejected before arming a buy."""
+    at = row["account"]["at"]
+    sign = 1 if signal["side"] == "support" else -1
+    history = row["srHistory"]
+    point = history["rows"][0]
+    expiry = history["expiry"]
+    level, fut, score, quality = (signal[k] for k in ("level", "fut", "score", "quality"))
+    _checked(history["day"] == day and history["mode"] == "live" and
+             date.fromisoformat(expiry).isoformat() == expiry >= day and
+             _time(day, terms[5])-2 <= at < _time(day, terms[6] if expiry == day else terms[8])+2 and
+             signal["side"] in ("support", "resistance") and
+             history["last"] == point["at"] == at and _number(fut) and point["fut"] == fut > 0 and
+             _number(quality) and 0 < quality == point["quality"] <= 1 and _number(score) and
+             abs(_paise(score)) <= 10000 and _number(point["value"]) and abs(score - point["value"]) <= .00500001 and
+             _number(level) and level > 0 and type(signal["strength"]) is int and
+             terms[9] <= signal["strength"] <= 100 and sign*(fut-level) >= 0 and
+             (terms[0] == "trap" or sign*(fut-level) <= 3), "signal or reading mismatch")
+    return sign
+
+
+def _level_signal(signal, row, mode, day, terms):
+    sign = _level_reading(signal, row, day, terms)
+    level, at, right, expiry, strike = (signal[k] for k in ("level", "at", "rr", "expiry", "strike"))
+    _checked(signal["action"] == "buy" and row["srHistory"]["expiry"] == expiry and
+             right == ("CE" if sign > 0 else "PE") and type(strike) is int and strike > 0 and strike % 50 == 0 and
+             signal["key"] == f"NIFTY|OPT|{expiry}|{strike}|{right}" and
+             (mode != "agree" or (sign*signal["score"] >= 15 and signal["quality"] >= .4)) and
+             ("episode" not in signal or (type(signal["episode"]) is int and signal["episode"] > 0)),
+             "invalid signal contract or score")
+    if mode == "trap":
+        _checked(_number(signal["extreme"]) and signal["line"] == signal["extreme"] > 0 and
+                 sign*(level-signal["extreme"]) >= 6 and _number(signal["breakAt"]) and
+                 row["observer"]["firstAt"] <= signal["breakAt"] < at <= signal["breakAt"] + 300,
+                 "invalid failed break")
+        return _LEVEL_LEG + ("extreme", "breakAt")
+    _checked(signal["line"] == level - sign*6, "invalid level touch")
+    return _LEVEL_LEG
+
+
+def _level_buy(position, signal, at, funds):
+    qty, entry, lot, size = (position[k] for k in ("qty", "entry", "lot", "slice"))
+    _checked(all(type(n) is int and 0 < n < 2**53 for n in (qty, lot, size)) and qty % lot == 0 and
+             _number(entry) and entry > 0 and position["t_in"] == at and
+             position["trigger"] == signal["at"] < at <= signal["at"]+5 and position["why"] == signal["reason"] and
+             position.get("episode") == signal.get("episode") and
+             _fresh(position, "buy", signal["at"], at) and all(position[k] is None for k in _MARKS),
+             "unmatched purchase")
+    fee = _fees(qty, entry, True, size)
+    # The journal proves funding for this sweep, not what further depth was available.
+    _checked(_paise(position["buyFee"]) == _booked(fee) and
+             qty*entry + max(position["buyFee"], fee) <= funds + 1e-8, "invalid buy fee or funding")
+
+
+def _level_sale(trade, request, at):
+    _checked(trade["t_out"] == at and trade["sellTrigger"] == request["at"] < at and
+             trade["reason"] == request["reason"] and _number(trade["exit"]) and trade["exit"] > 0 and
+             _fresh(trade, "sell", request["at"], at), "unmatched sale")
+    charge = trade["buyFee"] + _fees(trade["qty"], trade["exit"], False, trade["slice"])
+    gross = trade["qty"] * (trade["exit"] - trade["entry"])
+    _checked(_paise(trade["fees"]) == _booked(charge) and _paise(trade["net"]) == _booked(gross - charge),
+             "sale fees or net mismatch")
+    return gross
+
+
+def _read_level(path, day, mode, label):
+    observer = pending = bought = None
+    leg = ()
+    signals = skipped = net = fees = wins = losses = high = fall = revision = 0
+    gross = 0.
+    trades, reasons, warnings = [], {}, []
+    prior = dict(net=0, fees=0, wins=0, losses=0)
+    ended = False
+    for row in _rows(path, limit=64, maximum=25000, require_newline=True):
+        x, events = row["account"], row["events"]
+        at = x["at"]
+        if observer is None:
+            build, policy = row["gatewayBuild"], x["policy"]
+            terms = json.loads(policy)
+            # Use the v1 policy saved by sr-level-books.js to grade that session.
+            _checked(isinstance(build, str) and len(build) == 8 and all(c in "0123456789abcdef" for c in build)
+                     and isinstance(terms, list) and len(terms) == 17 and terms[0] == mode and
+                     all(_number(v) and v > 0 for v in terms[1:5]) and
+                     all(len(v) == 5 and _time(day, v) for v in terms[5:9]) and
+                     terms[5] < terms[6] < terms[7] <= terms[8] and
+                     terms[9:] == [40 if mode == "trap" else 60, 3, 7.5, 6, 300, 15, .4, 10],
+                     "level policy mismatch")
+            start = _paise(terms[1])
+            _checked(not events or events[0]["kind"] == "end", "missing opening checkpoint")
+        _checked(not ended and x["day"] == day and _number(at) and
+                 datetime.fromtimestamp(at, IST).date().isoformat() == day and
+                 (not observer or at > observer["lastAt"]) and not x.get("disabled") and
+                 type(x["v"]) is int and x["v"] == 1 and x["book"] == "sr"+mode.title() and x["name"] == label and
+                 row["gatewayBuild"] == build and x["policy"] == policy and _paise(x["start"]) == start and
+                 isinstance(events, list) and (events or observer is None) and
+                 all(type(x[k]) is int for k in ("signals", "skipped", "closed", "wins", "losses", "revision")) and
+                 x["revision"] == revision + len(events), "account or revision mismatch")
+        old = observer
+        observer = _coverage(row, day, old)
+        _checked(observer["close"] in ("15:30", "15:45") and "lastRankAt" in observer and
+                 observer["gapCount"] < observer["publications"] and observer["guardCount"] <= observer["publications"] and
+                 "rankReadings" in observer and "rejected" in observer, "missing observer data")
+        if old:
+            added = observer["rankReadings"] - old["rankReadings"]
+            publications = observer["publications"] - old["publications"]
+            _checked(added <= publications and
+                     (observer["lastRankAt"] > old["lastAt"] if added else observer["lastRankAt"] == old["lastRankAt"]),
+                     "invalid observer readings")
+            # Even when the gap counter is zero, two isolated snapshots cannot cover the day.
+            if not observer["gapCount"] and at-old["lastAt"] > 4.5*publications and "Sparse observations" not in warnings:
+                warnings.append("Sparse observations")
+        revision = x["revision"]
+        warning = x["warning"]
+        _checked(isinstance(warning, str))
+        for msg in warning.split(" | "):
+            if msg and msg not in warnings:
+                warnings.append(msg[:240])
+        for i, e in enumerate(events):
+            kind, when = e["kind"], e["at"]
+            restart = kind == "skipped" and e["reason"] == "Unfilled signal cancelled at restart"
+            # Only reset() writes a cancellation at the saved checkpoint's time.
+            _checked(_number(when) and (not i or (i == 1 and kind == "end" and events[0]["kind"] == "skipped")) and
+                     (old and observer["restarts"] > old["restarts"] and old["lastAt"] <= when < at
+                      if restart else when == at), "event order mismatch")
+            if kind == "signal":
+                _checked(bought is None and pending is None and isinstance(e["reason"], str) and e["reason"])
+                leg = _level_signal(e, row, mode, day, terms)
+                signals += 1
+                pending = {k: v for k, v in e.items() if k != "kind"}
+            elif kind == "skipped":
+                _checked(bought is None and isinstance(e["signal"], dict))
+                if pending is None:
+                    # A disagreement or missing contract is rejected before an order exists.
+                    seen = e["signal"]
+                    sign = _level_reading(seen, row, day, terms)
+                    expected = ("Score does not agree with the level" if mode == "agree" and sign*seen["score"] < 15
+                                else "Coverage below 40%" if mode == "agree" and seen["quality"] < .4
+                                else "Missing ATM contract or S/R reading")
+                    _checked(e["reason"] == expected)
+                    signals += 1
+                else:
+                    _checked(e["signal"] == pending and e["reason"] in (
+                        "Unfilled signal cancelled at restart", "Session ended", "Signal interrupted or expired",
+                        "Level gave way before a fill", "No fresh full-size ask within five seconds",
+                        "Fee-funded quantity unavailable"))
+                skipped += 1
+                pending = None
+            elif kind == "bought":
+                _checked(bought is None and pending is not None and pending["action"] == "buy" and
+                         all(e["position"][k] == pending[k] for k in leg) and x["pos"] == e["position"] and
+                         at < _time(day, terms[6] if pending["expiry"] == day else terms[8])+2 and
+                         all(observer[k] == old[k] for k in ("restarts", "gapCount", "guardCount")),
+                         "missing or interrupted buy signal")
+                _level_buy(e["position"], pending, at, (start+net)/100)
+                bought = {k: v for k, v in e["position"].items() if k not in _MARKS}
+                pending = None
+            elif kind == "sell trigger":
+                _checked(bought and pending is None and e["action"] == "sell" and at > bought["t_in"] and
+                         all(e[k] == bought[k] for k in leg) and e["reason"] in (
+                             "Break low or high passed" if mode == "trap" else "Level broken",
+                             "Net target", "Net stop", "Half of net peak returned", "Holding limit", "Session flatten"),
+                         "unmatched exit request")
+                pending = {k: v for k, v in e.items() if k != "kind"}
+            elif kind == "sold":
+                t = e["trade"]
+                _checked(bought and pending and pending["action"] == "sell" and
+                         at < _time(day, "15:30" if bought["expiry"] == day else observer["close"]) and
+                         all(t[k] == v for k, v in bought.items()), "missing position or exit request")
+                gross += _level_sale(t, pending, at)
+                net += _paise(t["net"])
+                fees += _paise(t["fees"])
+                wins += int(t["net"] > 0)
+                losses += int(t["net"] < 0)
+                high = max(high, net)
+                fall = max(fall, high - net)
+                reasons[t["reason"]] = reasons.get(t["reason"], 0) + 1
+                trades.append(t)
+                if len(trades) > 10:
+                    first = trades[-11]
+                    prior["net"] = (_paise(prior["net"]) + _paise(first["net"]))/100
+                    prior["fees"] = (_paise(prior["fees"]) + _paise(first["fees"]))/100
+                    prior["wins"] += int(first["net"] > 0)
+                    prior["losses"] += int(first["net"] < 0)
+                bought = pending = None
+            else:
+                _checked(kind == "end" and i == len(events)-1 and (not pending or bought is not None))
+                ended = True
+        _checked(x.get("ended", False) is ended and x["pending"] == pending and
+                 (x["pos"] is None if bought is None else all(x["pos"][k] == v for k, v in bought.items())) and
+                 (x["signals"], x["skipped"], x["wins"], x["losses"], x["closed"]) ==
+                 (signals, skipped, wins, losses, len(trades)) and
+                 _paise(x["cash"]) == start + net >= 0 and _paise(x["fees"]) == fees and
+                 x["trades"] == trades[-10:][::-1] and x["prior"] == prior, "account balance or ledger mismatch")
+    _checked(observer is not None)
+    if observer["firstAt"] > _time(day, "09:15")+5:
+        warnings.append("Late start")
+    if observer["rankReadings"] == 0:
+        warnings.append("No readings eligible for the S/R rankings")
+    for key, name in (("gapCount", "observation breaks"), ("publicationGaps", "missing publication slots"),
+                      ("rejected", "rejected publications"), ("guardCount", "guard pauses"),
+                      ("restarts", "observer restarts")):
+        if observer[key]:
+            warnings.append(f"{observer[key]} {name}")
+    if not ended or at < _time(day, observer["close"])-2:
+        warnings.append("No clean end")
+    if bought:
+        warnings.append("Position still open")
+    elif pending:
+        warnings.append("Buy still pending")
+    settled = not warnings
+    # Partial days retain only reconciled sales. No mark or pending order is a sale.
+    booked = net/100 if settled or trades else None
+    return dict(label=label, available=True, settled=settled, ended=ended, open=bought is not None,
+                pending=pending["action"] if pending else None, warnings=warnings, note=" · ".join(warnings),
+                start=start/100, build=build, policy=terms, observer=observer, signals=signals, skipped=skipped,
+                fills=len(trades)+int(bool(bought)), trades=len(trades), losses=losses, wins=wins,
+                flat=len(trades)-losses-wins, gross_rs=round(gross, 2) if booked is not None else None,
+                fees_rs=fees/100 if booked is not None else None, drawdown_rs=fall/100 if booked is not None else None,
+                net_rs=booked if settled else None, reported_net=booked if settled else None,
+                observed_sold_rs=booked, reasons=reasons, rows=trades), x.get("market")
+
+
+def _shared_market(copies):
+    """Use one latest checkpoint. Older copies may belong to books that stopped early."""
+    if not copies:
+        return None
+    at = max(o["lastAt"] for o, _ in copies)
+    latest = [(o, m) for o, m in copies if o["lastAt"] == at]
+    observer, market = latest[0]
+    try:
+        if not all(m == market for _, m in latest):
+            return dict(available=False, note="Market counts disagree across journals.")
+        since, episodes, gaps = market["since"], market["episodes"], market["gaps"]
+        kinds = ("approach", "touch", "rejection", "break", "acceptance", "failedBreak", "reclaim",
+                 "retest", "invalidation")
+        counts = {k: market["counts"][k] for k in kinds}
+        _checked(_number(since) and observer["firstAt"] <= since <= at and market["absorption"] == "unverified" and
+                 all(type(n) is int and 0 <= n <= observer["publications"]*12 for n in (episodes, gaps)) and
+                 all(type(n) is int and 0 <= n <= episodes for n in counts.values()) and
+                 counts["failedBreak"] == counts["reclaim"] <= counts["break"] and
+                 counts["retest"] <= counts["touch"] and counts["acceptance"] <= counts["break"] and
+                 sum(counts.values()) >= episodes)
+        return dict(available=True, since=since, through=at, episodes=episodes, counts=counts,
+                    gaps=gaps, absorption="unverified")
+    except (KeyError, TypeError, ValueError, ArithmeticError, RecursionError):
+        return dict(available=False, note="No verified market counts for this session.")
+
+
+def level_market_line(market):
+    if not market["available"]:
+        return "Unavailable", market["note"]
+    c = market["counts"]
+    return (f"{market['episodes']:,} observed visits · {market['gaps']:,} interruptions",
+            f"{_clock(market['since'])}–{_clock(market['through'])} IST. "
+            f"{c['approach']} approaches · {c['touch']} touches · {c['rejection']} rejections · "
+            f"{c['break']} breaks · {c['acceptance']} accepted · {c['failedBreak']} failed · "
+            f"{c['reclaim']} reclaims · {c['retest']} retests · {c['invalidation']} invalidations. "
+            "Stages can overlap within a visit. Absorption is unverified.")
+
+
+def level_report(data, day):
+    """Reconcile each account independently of the optional shared price history."""
+    out, copies = {}, []
+    for mode, prefix, label in _LEVEL_BOOKS:
+        missing = dict(label=label, available=False, note="journal unavailable", settled=False, ended=False,
+                       open=None, pending=None, trades=None, wins=None, losses=None, signals=None, skipped=None,
+                       net_rs=None, reported_net=None, observed_sold_rs=None, fees_rs=None, reasons={}, rows=[])
+        out[mode] = missing
+        try:
+            if date.fromisoformat(day).isoformat() != day:
+                continue
+            path = Path(data)/"evidence"/(prefix+day+".jsonl")
+            result, market = _read_level(path, day, mode, label)
+            json.dumps(result, allow_nan=False)
+            out[mode] = result
+            if market is not None:
+                copies.append((result["observer"], market))
+        except FileNotFoundError:
+            pass
+        except (KeyError, IndexError, TypeError, AttributeError, ArithmeticError, OSError, ValueError, RecursionError):
+            missing["note"] = "journal failed reconciliation"
+    return out, _shared_market(copies)
 
 
 def level_books(data, day):
-    """Trades, wins, losses, net after charges and exit reasons for each level book's journal.
-
-    A missing or damaged journal is a note on that book, never an error and never a zero result.
-    """
-    out = {}
-    for key, prefix, label in _LEVEL_BOOKS:
-        book = dict(label=label, available=False, note="journal unavailable", trades=0, wins=0, losses=0,
-                    net_rs=None, fees_rs=None, signals=None, skipped=None, open=False, ended=False,
-                    reasons={}, rows=[])
-        out[key] = book
-        try:
-            last, sold, damaged = None, {}, 0
-            with (Path(data)/"evidence"/(prefix+str(day)+".jsonl")).open(encoding="utf-8") as f:
-                for line in f:
-                    if not line.strip():
-                        continue
-                    try:
-                        row = json.loads(line)
-                    except ValueError:
-                        damaged += 1
-                        continue
-                    if not isinstance(row, dict):
-                        damaged += 1
-                        continue
-                    account = row.get("account")
-                    if isinstance(account, dict) and account.get("day") == day:
-                        last = account
-                    events = row.get("events")
-                    for e in events if isinstance(events, list) else ():
-                        t = e.get("trade") if isinstance(e, dict) and e.get("kind") == "sold" else None
-                        if isinstance(t, dict) and _number(t.get("net")) and _number(t.get("t_out")):
-                            sold[t["t_out"]] = t          # a line written twice counts once
-            trades = [sold[k] for k in sorted(sold)]
-            reasons = {}
-            for t in trades:
-                why = str(t.get("reason") or "unknown")[:60]
-                reasons[why] = reasons.get(why, 0) + 1
-            notes = []
-            if damaged:
-                notes.append(f"{damaged} damaged line{'s' if damaged != 1 else ''} skipped")
-            if last is None:
-                notes.append("no account record for the day")
-            else:
-                if last.get("disabled"):
-                    notes.append("book stopped itself · figures are what the journal holds")
-                if last.get("warning"):
-                    notes.append(str(last["warning"])[:240])
-                booked = last.get("cash"), last.get("start")
-                total = round(sum(t["net"] for t in trades), 2)
-                if all(_number(v) for v in booked) and abs(booked[0]-booked[1]-total) > .011:
-                    notes.append("closed rows do not add up to the account's balance")
-            book.update(available=last is not None, note=" · ".join(notes), trades=len(trades),
-                        wins=sum(1 for t in trades if t["net"] > 0), losses=sum(1 for t in trades if t["net"] < 0),
-                        net_rs=round(sum(t["net"] for t in trades), 2),
-                        fees_rs=round(sum(t["fees"] for t in trades if _number(t.get("fees"))), 2),
-                        signals=last.get("signals") if last else None, skipped=last.get("skipped") if last else None,
-                        open=bool(last and last.get("pos")), ended=bool(last and last.get("ended") is True),
-                        reasons=reasons, rows=trades)
-        except FileNotFoundError:
-            pass
-        except Exception:      # a report line must never stop the nightly reader
-            book.update(available=False, note="journal could not be read")
-    return out
+    """Return only the independent ledgers, without duplicating shared price counts."""
+    return level_report(data, day)[0]
 
 
 def level_lines(books):
@@ -319,13 +545,20 @@ def level_lines(books):
             yield label, "Unavailable", b.get("note") or "journal unavailable"
             continue
         reasons = ", ".join(f"{n} {why}" for why, n in sorted(b["reasons"].items(), key=lambda kv: (-kv[1], kv[0])))
-        note = (f"{b['trades']} closed · {b['wins']} won · {b['losses']} lost · {b['signals']} signals · "
-                f"{b['skipped']} skipped. Charges ₹{b['fees_rs']:,.2f}."
-                + (f" Exits: {reasons}." if reasons else "")
-                + (" Position still open." if b["open"] else "")
-                + ("" if b["ended"] else " No clean end.")
-                + (" " + b["note"] if b["note"] else ""))
-        yield label, f"₹{b['net_rs']:+,.2f} booked after charges", note
+        note = (f"{b['losses']} lost · {b['wins']} won · {b['flat']} flat · {b['trades']} closed. "
+                f"{b['signals']} signals · {b['skipped']} skipped · {b['fills']} filled.")
+        value = "Result withheld"
+        if b["observed_sold_rs"] is not None:
+            value = f"₹{b['observed_sold_rs']:+,.2f} booked after charges"
+            if not b["settled"]:
+                value += " · provisional"
+            note += (f" Gross ₹{b['gross_rs']:+,.2f}. Closed fees ₹{b['fees_rs']:,.2f}. "
+                     f"Maximum booked drawdown ₹{b['drawdown_rs']:,.2f}.")
+        if reasons:
+            note += f" Exits · {reasons}."
+        if b["note"]:
+            note += " " + b["note"] + "."
+        yield label, value, note
 
 
 def main():
@@ -336,10 +569,10 @@ def main():
     p.add_argument("--json",action="store_true")
     args = p.parse_args()
     report = compare(args.data,args.day)
-    extra = level_books(args.data, args.day)
+    extra, market = level_report(args.data, args.day)
     if args.json:
         try:
-            print(json.dumps({**report, "level_books": extra}, allow_nan=False))
+            print(json.dumps({**report, "level_books": extra, "level_market": market}, allow_nan=False))
         except (TypeError, ValueError):
             print(json.dumps(report, allow_nan=False))
     else:
@@ -356,6 +589,8 @@ def main():
                           "· fees",t["fees"],"· net",t["net"],"·",t["reason"])
         try:
             print(args.day, "· S/R level books · independent all-in paper books · one day proves nothing")
+            if market:
+                print("Shared S/R activity", *level_market_line(market), sep=" · ")
             for name, value, note in level_lines(extra):
                 print(name, "·", value, "·", note)
             for key, b in extra.items():

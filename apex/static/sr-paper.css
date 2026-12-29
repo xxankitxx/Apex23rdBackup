@@ -98,6 +98,14 @@
 #srPaper .lb-list li :is(:nth-child(3),:nth-child(6)) { grid-column:1/-1; }
 #srPaper .lb-old { border-top:1px solid var(--hair-2); }
 #srPaper .lb-old .sp-head { border-radius:0; }
+#srPaper .lb-head :is(.sp-coverage,.pl-market) { flex:1 0 100%; min-width:0; font-size:13px; line-height:1.45; }
+#srPaper .pl-lab { border-top:1px solid var(--hair-2); font-variant-numeric:tabular-nums; }
+#srPaper .pl-detail { padding:9px 14px; font-size:14px; line-height:1.45; color:var(--ink); overflow-wrap:anywhere; }
+#srPaper .pl-card .lb-line { min-height:2.9em; overflow-wrap:anywhere; }
+#srPaper .pl-card .pl-close { border-top:1px solid var(--hair-2); margin-top:6px; padding-top:5px; font-size:13px; }
+#srPaper .pl-card [data-tone=up] { color:var(--up); }
+#srPaper .pl-card [data-tone=down] { color:var(--down); }
+#srPaper .pl-market:empty { display:none; }
 @media (max-width:1150px) {
   #srPaper .lb-row { grid-template-columns:minmax(0,1fr); }
   #srPaper .lb-card { border-left:0; border-top:1px solid var(--hair-2); }

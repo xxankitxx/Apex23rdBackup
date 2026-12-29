@@ -34,7 +34,7 @@ def test_install_dashboard_assets(tmp_path):
         '<script src="/static/held.js" onerror="this.remove()"></script>')
     (tmp_path / "app.js").touch()
     # 22 Dec: a required file that is not linked, is absent or is empty is reported too
-    need = run_apex.DASHBOARD_ASSETS | {"theme.css", "insight-research.js", "sr-paper.js", "sr-level-books.js"}   # the observer's own files
+    need = run_apex.DASHBOARD_ASSETS | {"theme.css", "insight-research.js", "sr-paper.js", "sr-level-books.js", "premium-lab.js"}   # the observer's own files
     assert run_apex.missing_dashboard_files(tmp_path) == sorted("/static/" + n for n in need)
     links = "".join(f'<script src="/static/{n}"></script>' for n in sorted(run_apex.DASHBOARD_ASSETS))
     (tmp_path / "index.html").write_text('<link href="/static/theme.css?v=42">' + links)
