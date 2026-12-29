@@ -8,15 +8,25 @@
   const key=p=>'NIFTY|OPT|'+p.expiry+'|'+p.strike+'|'+p.rr;
   const dayOf=t=>new Date((t+19800)*1000).toISOString().slice(0,10);
   const signed=p=>p?Number(p.value.toFixed(2)):0;
-  const validLeg=p=>p&&units(p.strike)&&p.strike%50===0&&['CE','PE'].includes(p.rr)&&
+  const validContract=p=>p&&units(p.strike)&&p.strike%50===0&&['CE','PE'].includes(p.rr)&&
     p.key===key(p)&&typeof p.expiry==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.expiry)&&
     Number.isFinite(p.score)&&dir(p)*p.score>0&&Math.abs(p.score)<=100;
   function create(config){
     const api=root.ApexResearch;
-    const {start,stop,target,hold,entry,zeroEnd,zeroFlat,flat}=config;
+    const {start,stop,target,hold,entry,zeroEnd,zeroFlat,flat,ranking='raw'}=config;
+    if(ranking!=='raw'&&ranking!=='weighted')throw Error('Invalid S/R ranking');
     if(![start,stop,target,hold].every(positive)|| ![entry,zeroEnd,zeroFlat,flat].every(t=>/^\d\d:\d\d$/.test(t))||
        !(entry<zeroEnd&&zeroEnd<zeroFlat&&zeroFlat<=flat))throw Error('Invalid S/R experiment settings');
-    const policy=JSON.stringify([start,stop,target,hold,entry,zeroEnd,zeroFlat,flat]);
+    // The observer computes both independent rankings. Only the list used
+    // to arm and retain signals changes; market confirmation, funding,
+    // fill clocks and exits are shared. Preserve the legacy raw policy.
+    const weighted=ranking==='weighted';
+    const rules=[start,stop,target,hold,entry,zeroEnd,zeroFlat,flat];
+    if(weighted)rules.push(ranking);
+    const policy=JSON.stringify(rules);
+    const high=weighted?'supportPoints':'support', low=weighted?'resistancePoints':'resistance';
+    const validLeg=p=>validContract(p)&&(!weighted||
+      (Number.isFinite(p.points)&&dir(p)*p.points>0&&Math.abs(p.points)<=15));
     let x, events=[], frozen=false;
     function event(kind,data){
       x.revision++;
@@ -55,13 +65,14 @@
     }
     function reset(day,old,at){
       events=[];frozen=false;
-      x={v:1,policy,day,at:0,start,cash:start,fees:0,closed:0,wins:0,losses:0,
+      x={v:1,ranking,policy,day,at:0,start,cash:start,fees:0,closed:0,wins:0,losses:0,
         signals:0,skipped:0,revision:0,arm:null,pending:null,pos:null,trades:[],
         prior:{net:0,fees:0,wins:0,losses:0},
         warning:'',why:'Waiting for a new top-five score',stream:null};
       if(!old)return;
       const p=old.pos, wait=old.pending, a=old.arm;
-      const valid=old.v===1&&old.policy===policy&&old.day===day&&old.at===at&&old.start===start&&
+      const valid=old.v===1&&old.policy===policy&&(old.ranking===ranking||!weighted&&old.ranking===undefined)&&
+        old.day===day&&old.at===at&&old.start===start&&
         positive(old.at)&&dayOf(old.at)===day&&Number.isFinite(old.cash)&&old.cash>=0&&
         [old.fees,old.closed,old.wins,old.losses,old.signals,old.skipped,old.revision].every(n=>Number.isFinite(n)&&n>=0)&&
         [old.closed,old.wins,old.losses,old.signals,old.skipped,old.revision].every(Number.isSafeInteger)&&
@@ -76,7 +87,7 @@
         (!wait||validLeg(wait)&&positive(wait.at)&&wait.at<=at&&
           (p?wait.action==='sell'&&p.key===wait.key&&wait.at>=p.t_in:wait.action==='buy'));
       if(!valid){fail('Incompatible saved account · results withheld');return;}
-      x=old;
+      x=old;x.ranking=ranking;
       if(p){p.net=null;p.markAt=null;warn('Observer restarted during holding · coverage incomplete');}
       if(a||wait?.action==='buy')skip('Unfilled signal cancelled at restart');
     }
@@ -145,8 +156,8 @@
       }else x.why='Holding · marked at full-size bids';
     }
     function legOf(p){
-      const {key,strike,expiry,rr,score}=p;
-      return {key,strike,expiry,rr,score};
+      const {key,strike,expiry,rr,score,points}=p;
+      return {key,strike,expiry,rr,score,points};
     }
     function observe(s,ranks,terminal){
       const t=s.published_s;
@@ -172,11 +183,12 @@
         if(gap)warn('Observation gap while holding');
         held(s,point,ok,hh);return;
       }
-      const active=ok&&point&&hh>=entry&&hh<'15:00'&&(s.w0!==x.day||hh<zeroEnd);
+      const ready=point&&Array.isArray(ranks[high])&&Array.isArray(ranks[low]);
+      const active=ok&&ready&&hh>=entry&&hh<'15:00'&&(s.w0!==x.day||hh<zeroEnd);
       let wait=x.pending||x.arm;
       if(wait){
         const interrupted=!active||gap||wait.expiry!==s.w0||dir(wait)*signed(point)<=0;
-        const list=active&&(dir(wait)>0?ranks.support:ranks.resistance);
+        const list=active&&ranks[dir(wait)>0?high:low];
         const timedOut=t-wait.at>(x.pending?5:15);
         if(interrupted||timedOut||!list.some(v=>v.at===wait.signal)){
           skip(interrupted?'Signal interrupted, changed side or expired':timedOut?
@@ -206,15 +218,17 @@
       }
       if(!active){
         x.why=hh>='15:00'?'Rankings frozen':hh<entry?'Collecting opening scores':
-          s.w0===x.day&&hh>=zeroEnd?'Expiry entry window ended':'Waiting for a current score';return;
+          s.w0===x.day&&hh>=zeroEnd?'Expiry entry window ended':
+          point&&!ready?'Waiting for '+ranking+' rankings':'Waiting for a current score';return;
       }
-      const score=signed(point),list=score>0?ranks.support:ranks.resistance;
+      const score=signed(point),list=ranks[score>0?high:low];
       if(!score||!list.some(v=>v.at===t))return;
       x.signals++;
       // Until five scores stand on a side every new one is an insertion, however weak: none of them is an extreme.
       // With five standing, the new one must also beat at least one of the others.
       if(list.length<5||list[list.length-1].at===t){skip('Not above an established top five on this side');return;}
-      const p={expiry:s.w0,strike:s.atm,rr:score>0?'CE':'PE',at:t,signal:t,score,quality:point.quality,fut:point.fut};
+      const points=Number.isFinite(point.points)?Number(point.points.toFixed(2)):null;
+      const p={expiry:s.w0,strike:s.atm,rr:score>0?'CE':'PE',at:t,signal:t,score,points,quality:point.quality,fut:point.fut};
       p.key=key(p);
       if(!validLeg(p)||!positive(p.fut)||!positive(s.fut_trade_stamp_s)){
         skip('Missing fresh futures or ATM contract');return;

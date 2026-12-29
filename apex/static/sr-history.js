@@ -187,7 +187,9 @@
       saved=pack(k,current,support,resistance,supportPoints,resistancePoints);
       return true;
     }
-    return Object.freeze({observe,restore,snapshot:()=>saved,reset});
+    // Count only fresh readings that could enter either ranking, including ties.
+    const rankableAt=t=>saved?.last===t&&saved.quality>=FLOOR&&rankedTime(t,scope.start);
+    return Object.freeze({observe,restore,snapshot:()=>saved,rankableAt,reset});
   }
   window.ApexSRHistory=Object.freeze({create,extended});
 })();

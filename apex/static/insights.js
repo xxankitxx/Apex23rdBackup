@@ -143,9 +143,10 @@
   function dayLevels(s,a){
     try{
       if(window.ApexSRPaperView && s?.mode==='live' && Number.isFinite(s.published_s)){
-        const wall=clockNow();
-        window.ApexSRPaperView.render(window.SessionPanel?.dayPaper?.(s),
-          Number.isFinite(wall)?Math.max(wall,s.published_s):s.published_s,s.phase==='CLOSED'||s.feed==='DONE');
+        const wall=clockNow(), panel=window.SessionPanel;
+        window.ApexSRPaperView.render(panel?.dayPaper?.(s),
+          Number.isFinite(wall)?Math.max(wall,s.published_s):s.published_s,s.phase==='CLOSED'||s.feed==='DONE',
+          panel?.dayPaperWeighted?.(s),panel?.dayInterrupted?.(s),panel?.dayPaperCoverage?.(s));
       }
     }catch{ /* the ranking and live account remain independent */ }
     try{recentLevels(s,a);}catch{ /* an optional display cannot suppress the daily records */ }

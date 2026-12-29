@@ -129,7 +129,7 @@
         <span>Strength out of 100</span>
         <span>— missing, stale or clock ahead</span>
         <details><summary>How to read</summary>
-          <p>Rank by points uses the score × coverage × 15 / 100. A smaller reading with broad coverage can outrank a larger thin reading. Raw scores and points have separate top fives. The paper book uses raw scores. Both lists require at least 20% coverage.</p>
+          <p>Rank by points uses the score × coverage × 15 / 100. A smaller reading with broad coverage can outrank a larger thin reading. Raw scores and points have separate top fives, each tracked by its own shadow book below. Both lists require at least 20% coverage. Switching this view leaves both books running.</p>
           <p>The highest positive and lowest negative Nifty scores are ranked separately, after 09:15 and before 15:00 IST. Each distinct score counts once, with its first timestamp, spot and futures. A zero belongs to neither list. The current score above continues updating after the rankings freeze.</p>
           <p>The optional futures level and its strength describe the tested support or resistance at that moment. Options can also contribute, even when the futures level is unavailable. The signed score combines futures and option premium evidence from −100 to +100. Coverage shows how much of the 15 available points has evidence. A strong score with little coverage contributes very little. None of these numbers is a win probability.</p>
           <p>After the 15:30 cash close only verified, unexpired derivatives can update the score. Spot then stays blank. Only observed scores count. Missing data can hide an extreme. Times describe the observations received by the displayed source.</p>
@@ -138,7 +138,7 @@
     </div>
     <div id="srDay" class="sr-front" role="region" aria-label="Support and resistance · daily high and low">S/R · Waiting for an eligible reading between 09:15 and 15:00 IST</div>
   </section>
-  <section id="srPaper" aria-label="S/R shadow book">S/R shadow · Waiting for session observer</section>
+  <section id="srPaper" aria-label="S/R shadow books · raw and coverage-weighted">S/R shadow books · Waiting for raw and coverage-weighted readings</section>
   <section id="liveTiles" aria-label="The nine readings"></section>
   <section id="liveSmall" aria-label="Today, levels and market"></section>
 

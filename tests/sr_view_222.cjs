@@ -13,7 +13,9 @@ module.exports=async (page,read)=>{
       getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
     let now, saved, paper, paused=false;
     const side={...Object.fromEntries(['ApexExtremes','ApexSRHistory','ApexSRView','ApexSRPaperView'].map(k=>[k,window[k]])),
-      SessionPanel:{dayHistory:()=>saved,dayPaper:()=>paper}};
+      SessionPanel:{dayHistory:()=>saved,dayPaper:()=>paper,dayPaperWeighted:()=>paper&&({...paper,ranking:'weighted',
+        policy:JSON.stringify([...JSON.parse(paper.policy),'weighted']),
+        arm:{...paper.arm,score:54.2,quality:.7,points:5.69}})}};
     const reset=()=>new Function('window','el','set','tag','esc','clockNow','sessionStorage',
       'let paused=false;'+levels+';return (s,a,p)=>{paused=p;dayLevels(s,a);saveRecentSR(true);}')(side,el,
        (e,h)=>e.innerHTML=h, (n,t)=>'<b class="ins-'+(n>0?'up':'down')+'">'+t+'</b>',String,()=>now,storage);
@@ -41,6 +43,7 @@ module.exports=async (page,read)=>{
     saved=null;run({...obs(t+86400)[0],w0:'2026-12-31'});const next=check();
     store.clear();run=reset();
     paper={v:1,day:'2026-12-28',at:t,start:100000,cash:100000,fees:0,closed:0,wins:0,losses:0,
+      ranking:'raw',stream:'0/0',policy:JSON.stringify([100000,10,20,1800,'09:25','14:45','15:00','15:40']),
       signals:4,skipped:3,why:'Watching futures and the option bid',
       arm:{at:t,strike:25500,rr:'CE',expiry:'2026-12-29',score:28.12,fut:25576.1,quality:.8}};
     const values=[-12,-8.23,-17.32,-36,-28.46,-19,1.4,5.7,8.32,13.7,19.55,28.12];
@@ -55,9 +58,25 @@ module.exports=async (page,read)=>{
   assert.equal(proof.closed[1],'closed');assert.deepEqual(proof.next,['—','waiting',0]);
   assert.deepEqual(proof.normal,['+28.12','live',10]);
   assert.match(await page.locator('#srPaper').innerText(),/Watching/);
-  await page.locator('#srPaper summary').click();
+  assert.match(await page.locator('#srPaper [data-book=weighted] summary').innerText(),/Weighted \+5.69 pts/);
+  await page.locator('#srPaper [data-book=raw] summary').click();
   assert.match(await page.locator('#srPaper').innerText(),/Independent paper experiment/);
-  await page.locator('#srPaper summary').click();
+  await page.locator('#srPaper [data-book=weighted] summary').click();
+  assert.equal(await page.locator('#srPaper details[open]').count(),2);
+  const viewport=page.viewportSize();
+  for(const width of [1366,1151,1150,821,820,561,560,390,360,320]){
+    await page.setViewportSize({height:1500,width});
+    assert(await page.locator('#srPaper').evaluate(node=>node.scrollWidth<=node.clientWidth+1),'S/R books overflow at '+width);
+    assert.equal(await page.locator('#srPaper li:visible').count(),0,'Empty rows visible at '+width);
+    if(process.env.UI_PROOF && [1366,390].includes(width)){
+      await page.locator('#srPaper').evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+      await page.locator('#srPaper').screenshot({path:require('node:path').join(process.env.UI_PROOF,'shadow-books-'+width+'.png'),animations:'disabled'});
+    }
+  }
+  await page.setViewportSize(viewport);
+  await page.locator('#srPaper [data-book=raw] summary').click();
+  assert.equal(await page.locator('#srPaper [data-book=weighted][open]').count(),1);
+  await page.locator('#srPaper [data-book=weighted] summary').click();
   assert.equal(await page.locator('#srRankMode').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#srSupports .sr-col-0 .sr-val').first().innerText(),'+3.37');
   assert.equal(await page.locator('#srResistances .sr-col-0 .sr-val').first().innerText(),'−4.32');

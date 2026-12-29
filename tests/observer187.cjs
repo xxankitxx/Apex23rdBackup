@@ -10,7 +10,7 @@ const apex=path.dirname(current);
 const day='2026-12-23',base=Date.parse(day+'T10:00:00+05:30')/1000;
 const clock=t=>new Date((t+19800)*1000).toISOString().slice(0,19).replace('T',' ');
 const realNow=Date.now;
-function rig({script=current,env={},timers=false,hrtime=null,disk=null}={}){
+function rig({script=current,env={},timers=false,hrtime=null,disk=null,structure=null}={}){
   const r={now:base,stored:new Map(),logs:'',denials:0,code:'EBUSY',err:[],queue:[],pipe:null,appendCalls:0};
   const fake={
     statSync(p){
@@ -41,8 +41,21 @@ function rig({script=current,env={},timers=false,hrtime=null,disk=null}={}){
     r.pipe?.emit('close');r.pipe=new EventEmitter();
     const m={exports:{}};
     const real={...fs,appendFileSync(...a){r.appendCalls++;return fs.appendFileSync(...a);}};
-    const load=id=>id==='node:fs'?(disk?real:fake):id==='node:readline'?{createInterface:()=>r.pipe}:id==='node:path'?path:
-      (delete require.cache[require.resolve(id)],require(id));
+    const load=id=>{
+      if(id==='node:fs')return disk?real:fake;
+      if(id==='node:readline')return {createInterface:()=>r.pipe};
+      if(id==='node:path')return path;
+      delete require.cache[require.resolve(id)];
+      const library=require(id);
+      if(structure&&path.basename(id)==='sr-history.js'){
+        const history=global.window.ApexSRHistory;
+        global.window.ApexSRHistory={...history,create(){
+          const instance=history.create();
+          return {...instance,observe:s=>instance.observe(s,structure(s))};
+        }};
+      }
+      return library;
+    };
     Date.now=()=>r.now*1000;
     new Function('require','module','__dirname','process',fs.readFileSync(script,'utf8'))(load,m,apex,proc);
     m.exports.main(r.dir,r.dir,'_42006',tm);
@@ -73,6 +86,7 @@ function day1(r){
   pub(12.2,{trades:[closed],phase:'CLOSED',feed:'DONE'});
 }
 let passed=0,failed=0;
+if(require.main!==module){module.exports={rig,day,base};return;}
 function test(name,fn){
   try{fn();passed++;console.log('PASS',name);}
   catch(e){failed++;console.error('FAIL',name,e.message);}
@@ -303,26 +317,84 @@ test('on a real disk the day record is one open file: every row whole, the count
     assert.ok(!fs.existsSync(dir));
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+test('same-second close reaches both S/R cards and never adds another market sample',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'apex-sr-close-'));
+  const env={APEX_SR_PAPER:JSON.stringify({start:100000,stop:10,target:20,hold:1800,
+    entry:'09:25',zeroEnd:'14:45',zeroFlat:'15:00',flat:'15:40'})};
+  const r=rig({env,disk:dir});
+  try{
+    r.send(2,0);r.send(4,.2,{phase:'CLOSED',feed:'DONE'});
+    const last=r.read();
+    assert.equal(last.srPaper.ended,true);
+    assert.equal(last.srPaperWeighted.ended,true);
+    assert.equal(last.srObserver.rankReadings,0);
+    assert.equal(last.srObserver.publications,2);
+    assert.equal(last.analysis.counts.n,1);
+    assert.equal(r.rows().length,1);
+  }finally{r.stop();fs.rmSync(dir,{recursive:true,force:true});}
+});
+test('weighted journal failure leaves raw account and evidence stream running',()=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'apex-sr-weighted-'));
+  const env={APEX_SR_PAPER:JSON.stringify({start:100000,stop:10,target:20,hold:1800,
+    entry:'09:25',zeroEnd:'14:45',zeroFlat:'15:00',flat:'15:40'})};
+  const r=rig({env,disk:dir});
+  try{
+    r.send(2,0);
+    r.start();r.send(4,1);
+    assert.equal(r.read().srObserver.restarts,1);
+    const pathW=path.join(dir,'sr-paper-weighted-'+day+'.jsonl');
+    fs.appendFileSync(pathW,'{torn');
+    r.start();r.send(6,2);
+    r.send(10,3,{blackout:{on:true,gaps_today:1}});
+    r.send(12,4,{phase:'CLOSED',feed:'DONE',blackout:{on:false,gaps_today:1}});
+    const end=r.read();
+    assert.equal(end.srObserver.publicationGaps,1);
+    assert.equal(end.srObserver.guardCount,1);
+    assert.equal(end.srObserver.gapCount,1);
+    assert.equal(end.srObserver.restarts,2);
+    assert.equal(end.srPaper.ended,true);
+    assert.equal(end.srPaperWeighted.disabled,true);
+    assert.ok(fs.readFileSync(pathW,'utf8').endsWith('{torn'));
+    assert.equal(r.rows().length,4);
+  }finally{r.stop();fs.rmSync(dir,{recursive:true,force:true});}
+});
 test('independent S/R paper observer writes its terminal checkpoint and fails closed on a damaged journal',()=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'apex-sr-test-'));
   const env={APEX_SR_PAPER:JSON.stringify({start:100000,stop:10,target:20,hold:1800,
     entry:'09:25',zeroEnd:'14:45',zeroFlat:'15:00',flat:'15:40'})};
   const r=rig({env,disk:dir});
-  const log=path.join(dir,'sr-paper-'+day+'.jsonl');
+  const log=path.join(dir,'sr-paper-'+day+'.jsonl'), weighted=path.join(dir,'sr-paper-weighted-'+day+'.jsonl');
+  const saved=file=>fs.readFileSync(file,'utf8').trim().split('\n').map(JSON.parse);
   try{
     r.send(2,0);
     assert.equal(r.read().srPaper.start,100000);
+    assert.equal(r.read().srPaperWeighted.start,100000);
+    assert.equal(r.read().srPaperWeighted.ranking,'weighted');
+    assert.equal(r.read().srPaper.ranking,'raw');
+    assert.deepEqual(saved(log)[0].events,[]);
+    assert.deepEqual(saved(log)[0].observer,saved(weighted)[0].observer);
+    assert.deepEqual(r.read().srObserver,saved(weighted)[0].observer);
     r.send(4,1,{phase:'CLOSED',feed:'DONE'});
-    // 28 Dec: the close alone adds no row and no snapshot to the day's record; the end stands in the book's own journal.
-    assert.equal(r.read().analysis?.terminal,undefined);
-    const end=JSON.parse(fs.readFileSync(log,'utf8').trim());
+    // Show the closing receipt without inventing another second of market evidence.
+    assert.equal(r.rows().length,1);
+    assert.equal(r.read().analysis?.terminal,true);
+    assert.equal(r.read().analysis.counts.last,base);
+    assert.equal(r.read().srPaper.ended,true);
+    assert.equal(r.read().srPaperWeighted.ended,true);
+    const end=saved(log).at(-1), second=saved(weighted).at(-1);
+    assert.deepEqual(end.observer,second.observer);
+    assert.equal(end.observer.publications,2);
+    assert.equal(second.events.at(-1).kind,'end');
     assert.equal(end.account.closed,0);
     assert.equal(end.events.at(-1).kind,'end');
     r.start();r.send(6,2,{phase:'CLOSED',feed:'DONE'});
-    assert.equal(fs.readFileSync(log,'utf8').trim().split('\n').length,1);
+    assert.equal(saved(log).length,2);
+    assert.equal(saved(weighted).length,2);
     fs.appendFileSync(log,'{partial');
     r.start();r.send(8,3);
     assert.equal(r.read().srPaper.disabled,true);assert.ok(r.read().journal);
+    assert.ok(!r.read().srPaperWeighted.disabled);
+    assert.equal(r.read().srPaperWeighted.ended,true);
   }finally{r.stop();fs.rmSync(dir,{recursive:true,force:true});}
 });
 

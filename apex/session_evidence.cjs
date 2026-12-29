@@ -121,57 +121,111 @@ function main(dir,live,suffix='',timers=null) {
   for(const name of ['levels','stocks','flows','model','research','extremes'])
     require(path.join(__dirname,'static','insight-'+name+'.js'));
   require(path.join(__dirname,'static','sr-history.js'));
-  // A paper-only experiment, once per observer (never once per browser tab).
-  // Its event journal is separate from the dashboard publication counts.
-  let srPaper=null, paperLog='', paperDirty=false, rankCheckpoint=null;
+  // Two paper accounts consume the same immutable rank lists from this observer.
+  // No extra market reader or score calculation. The browser never owns a book.
+  const books=[];
+  let paperDirty=false, rankCheckpoint=null, srObserver=null, paperGeneration=0;
   if(process.env?.APEX_SR_PAPER)try{
     require(path.join(__dirname,'static','sr-paper.js'));
-    srPaper=win.ApexSRPaper.create(JSON.parse(process.env.APEX_SR_PAPER));
+    const settings=JSON.parse(process.env.APEX_SR_PAPER);
+    for(const ranking of ['raw','weighted']){
+      const raw=ranking==='raw';
+      try{
+        const account=win.ApexSRPaper.create({...settings,ranking});
+        books.push({ranking,account,field:raw?'srPaper':'srPaperWeighted',prefix:raw?'sr-paper-':'sr-paper-weighted-'});
+      }catch(e){note('S/R '+ranking+' unavailable · '+where(e));}
+    }
   }catch(e){note('S/R experiment unavailable · '+where(e));}
   function openPaper(day,previous,now){
-    if(!srPaper)return;
-    paperLog=path.join(dir,'sr-paper-'+day+'.jsonl');
-    paperDirty=false; rankCheckpoint=null;
-    try{
-      // A worker can stop between writing a trade and swapping current.json.
-      // Read just the last bounded account checkpoint, never historical prices.
-      let latest=previous?.srPaper;
-      if(fs.existsSync(paperLog)){
-        const size=fs.statSync(paperLog).size, bytes=Buffer.alloc(Math.min(65536,size));
-        const fd=fs.openSync(paperLog,'r');
-        try{if(fs.readSync(fd,bytes,0,bytes.length,size-bytes.length)!==bytes.length)throw Error('Short paper read');}
-        finally{fs.closeSync(fd);}
-        const record=JSON.parse(bytes.toString('utf8').trimEnd().split('\n').at(-1));
-        if(!record.account||record.account.day!==day||record.account.at>now+.25)throw Error('Invalid paper checkpoint');
-        if(!latest || record.account.at>latest.at)latest=record.account;
-        if(record.gatewayBuild===gatewayBuild && record.srHistory?.last<=record.account.at &&
-            (!previous?.srHistory||record.srHistory.last>previous.srHistory.last))
-          rankCheckpoint=record.srHistory;
-        if(latest.revision!==record.account.revision)throw Error('Paper journal disagreement');
-      }else if(latest?.revision>0)throw Error('Paper journal missing');
-      srPaper.reset(day,latest,latest===previous?.srPaper?previous?.at:latest?.at);
-    }catch(e){
-      srPaper.reset(day); srPaper.fail('Account recovery failed · figures withheld');
-      note('S/R recovery · '+where(e));
+    paperDirty=false;rankCheckpoint=null;srObserver=null;paperGeneration++;
+    if(!books.length)return;
+    // A process may have been interrupted between appending a book event
+    // and swapping the dashboard snapshot. Recover each ledger separately.
+    function coverage(o,at){
+      if(o&&o.lastAt===at&&Number.isFinite(at)&&at<=now+.25&&Number.isFinite(o.firstAt)&&
+          o.firstAt>0&&o.firstAt<=at&&
+          ist(o.firstAt)===day&&o.publications>0&&
+          ['publications','gapCount','guardCount','restarts','publicationGaps'].every(k=>count(o[k])===o[k])&&
+          (!srObserver||at>srObserver.lastAt))srObserver={...o};
     }
+    coverage(previous?.srObserver,previous?.at);
+    for(const b of books){
+      const a=b.account;
+      b.file=path.join(dir,b.prefix+day+'.jsonl');
+      b.initial=false;
+      try{
+        let latest=previous?.[b.field];
+        if(fs.existsSync(b.file)){
+          const size=fs.statSync(b.file).size, bytes=Buffer.alloc(Math.min(65536,size));
+          const fd=fs.openSync(b.file,'r');
+          try{if(fs.readSync(fd,bytes,0,bytes.length,size-bytes.length)!==bytes.length)throw Error('Short paper read');}
+          finally{fs.closeSync(fd);}
+          const record=JSON.parse(bytes.toString('utf8').trimEnd().split('\n').at(-1));
+          const row=record.account;
+          if(!row||row.day!==day||!Number.isFinite(row.at)||row.at>now+.25||
+              (row.ranking??'raw')!==b.ranking)throw Error('Invalid paper checkpoint');
+          if(!latest||row.at>latest.at)latest=row;
+          if(latest.revision!==row.revision)throw Error('Paper journal disagreement');
+          a.reset(day,latest,latest===previous?.[b.field]?previous.at:row.at);
+          if(!a.snapshot().disabled){
+            coverage(record.observer,row.at);
+            if(record.gatewayBuild===gatewayBuild && record.srHistory?.last<=row.at &&
+                record.srHistory.last>Math.max(previous?.srHistory?.last||0,rankCheckpoint?.last||0))
+              rankCheckpoint=record.srHistory;
+          }
+        }else{
+          if(latest?.revision>0||latest?.ranking)throw Error('Paper journal missing');
+          a.reset(day,latest,previous?.at);
+          b.initial=true;
+        }
+      }catch(e){
+        a.reset(day);a.fail('Account recovery failed · figures withheld');
+        note('S/R '+b.ranking+' recovery · '+where(e));
+      }
+    }
+    if(srObserver)srObserver.restarts++;
   }
   function paperStep(s,terminal){
-    if(!srPaper)return;
-    try{
-      srPaper.observe(s,recentSR.snapshot(),terminal);
-      const events=srPaper.events();
-      if(events.length){
-        const line=JSON.stringify({account:srPaper.snapshot(),events,gatewayBuild,srHistory:recentSR.snapshot()})+'\n';
-        if(Buffer.byteLength(line)>60000)throw Error('Oversized paper event');
-        fs.appendFileSync(paperLog,line);
-        srPaper.logged();
-        paperDirty=true;
-      }
-    }catch(e){
-      srPaper.logged();srPaper.fail('Paper data or event write failed · figures withheld');
-      paperDirty=true;
-      note('S/R experiment stopped · '+where(e));
+    if(!books.length)return;
+    const t=s.published_s, ranks=recentSR.snapshot();
+    if(srObserver&&t<=srObserver.lastAt)return;
+    if(!srObserver)srObserver={firstAt:t,lastAt:t,publications:0,gapCount:0,guardCount:0,restarts:0,
+      close:s.fo_close??'15:45',publicationGaps:0,rankReadings:0,lastRankAt:null};
+    const obs=srObserver;
+    if(obs.publications&&(t-obs.lastAt>4.5||s.reconnects!==obs.reconnects||
+        s.blackout?.gaps_today!==obs.blackoutGaps))obs.gapCount++;
+    const guard=!!(s.blackout?.on||s.conductor?.inputs?.paused);
+    if(guard&&!obs.guard)obs.guardCount++;
+    obs.guard=guard;obs.reconnects=s.reconnects;obs.blackoutGaps=s.blackout?.gaps_today;
+    obs.lastAt=t;obs.publications++;
+    obs.publicationGaps=Math.max(obs.publicationGaps,gaps);
+    obs.rejected=Math.max(count(obs.rejected),ageRejected+reordered+inputRejected);
+    if(recentSR.rankableAt(t)){
+      obs.rankReadings=count(obs.rankReadings)+1;obs.lastRankAt=t;
     }
+    // Never let a slow event write separate the two books' observations.
+    for(const b of books){
+      try{b.account.observe(s,ranks,terminal);}
+      catch(e){stopBook(b,e);}
+    }
+    for(const b of books){
+      const a=b.account, events=a.events();
+      if(!b.initial&&!events.length)continue;
+      if(a.snapshot()?.disabled)continue;
+      try{
+        // An opening checkpoint distinguishes an idle account from a missing one.
+        const line=JSON.stringify({account:a.snapshot(),events,gatewayBuild,srHistory:ranks,observer:obs})+'\n';
+        if(Buffer.byteLength(line)>60000)throw Error('Oversized paper event');
+        fs.appendFileSync(b.file,line);
+        a.logged();b.initial=false;
+        paperDirty=true;paperGeneration++;
+      }catch(e){stopBook(b,e);}
+    }
+  }
+  function stopBook(b,e){
+    b.account.logged();b.account.fail('Paper data or event write failed · figures withheld');
+    b.initial=false;paperDirty=true;paperGeneration++;
+    note('S/R '+b.ranking+' stopped · '+where(e));
   }
   const recentSR=win.ApexSRHistory.create();
   // Once per observer start. A dashboard template edit must not split identical score histories.
@@ -439,11 +493,15 @@ function main(dir,live,suffix='',timers=null) {
       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
       tm[3]=mono();
       const revision=calc.stageRevision();
-      if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision)return;
+      if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision &&
+          !(terminal&&paperDirty))return;
       // A terminal publication can carry a final sale. Keep only its
       // journal delta. It is never an extra second of market coverage.
       // docs/186 B5: a stage whose append failed is still owed on a terminal publication.
-      if(terminal && (!lastAnalysis || writtenRevision===revision && !owed && !record.owed()))return;
+      // A final paper receipt must reach the dashboard even when the main
+      // account had no closing event. It adds no market sample or detail row.
+      const paperCloseOnly=terminal && writtenRevision===revision && !owed && !record.owed();
+      if(terminal && (!lastAnalysis || paperCloseOnly && !paperDirty))return;
       const b=win.niftyBreadth.find(x=>x.day===day&&x.made<=t);
       const analysis=terminal?{...lastAnalysis,terminal:true,paused:true,rows:[],reason:'Session closed'}:
         history.sample(s,f,b,recovered);
@@ -517,7 +575,7 @@ function main(dir,live,suffix='',timers=null) {
       // Recheck the file for this receipt without reusing recovered bytes
       // as the budget for the next append.
       let receiptBytes=null;
-      if(detailLogged&&disk===null){
+      if((detailLogged||paperCloseOnly)&&disk===null){
         try{
           receiptBytes=fs.statSync(path.join(dir,day+'.jsonl')).size;
           if(!receiptBytes)detailLogged=false;
@@ -526,7 +584,7 @@ function main(dir,live,suffix='',timers=null) {
           else{failures++;detailFailures++;}
         }
       }
-      if(!detailLogged)try{
+      if(!detailLogged&&!paperCloseOnly)try{
         const filename=path.join(dir,day+'.jsonl');
         if(disk===null){
           try{disk=fs.statSync(filename).size;}
@@ -552,7 +610,7 @@ function main(dir,live,suffix='',timers=null) {
       publishing=true;
       // The candidates already contain both ATM readings. Do not duplicate them.
       const pack={version:1,build,day,at:t,tx,journal,analysis,evidenceSchema,gatewayBuild,
-        srPaper:srPaper?.snapshot(),extremes:extremes.snapshot(),srHistory:recentSR.snapshot(),held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
+        extremes:extremes.snapshot(),srHistory:recentSR.snapshot(),held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
         health:{failures,detailFailures,snapshotFailures,skipped,gaps,ageRejected,reordered,seqResets,
           inputRejected,restoreFailures,buildChanges,detailLogged:detailLogged&&(disk??receiptBytes)!=null,
           lagValid,starts,capped,bytes:disk??receiptBytes,sequence:seq}};
@@ -565,11 +623,20 @@ function main(dir,live,suffix='',timers=null) {
         const {day,made,generation,expiry,previous,second,future,options,marks,swings}=src.a;
         pack.chartInput={gaps:s.blackout.gaps_today,day,made,generation,expiry,previous,second,future,options,marks,swings};
       }
+      if(books.length){
+        for(const b of books)pack[b.field]=b.account.snapshot();
+        pack.srObserver=srObserver;
+      }
       // Keep this generation marker last. The gateway checks both ends of
       // the envelope even when a stale file has a recent modification time.
       pack.worker=worker;
       // Encode once: the same bytes are measured and written.
       let bytes=encode(pack,sec);
+      // Protect the existing charts and raw account under payload pressure.
+      // Omitting a UI copy cannot affect either account or its event journal.
+      if(bytes.length>1500000 && pack.srPaperWeighted){
+        delete pack.srPaperWeighted;delete pack.srObserver;bytes=encode(pack,sec);
+      }
       if(pack.chartInput && bytes.length>1500000){
         delete pack.chartInput;bytes=encode(pack,sec);
       }
@@ -583,9 +650,9 @@ function main(dir,live,suffix='',timers=null) {
       // Windows can deny a rename while the gateway briefly has the old
       // snapshot open. Retry only here, in the isolated observer, never on
       // the engine or gateway. Keep the original market timestamp.
-      const recorded=pack.srPaper?.revision;
+      const recorded=paperGeneration;
       const commit=()=>{
-        if(recorded!=null&&recorded===srPaper?.snapshot()?.revision)paperDirty=false;
+        if(recorded===paperGeneration)paperDirty=false;
         wrote=snapAt=sec;lastTx=tx;lastLagValid=lagValid;
         if(!terminal || detailLogged || capped)writtenRevision=revision;
       };

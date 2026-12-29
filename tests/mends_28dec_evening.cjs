@@ -84,8 +84,20 @@ test('every distinct warning of the day is kept (newest three), not only the fir
 test('the observer can be started without the paper book, and a bad setting cannot stop the observer',()=>{
   const py=fs.readFileSync(path.join(__dirname,'../apex/evidence_recorder.py'),'utf8');
   assert.match(py,/APEX_SR_PAPER_ON", "1"\)\.strip\(\) != "0"/);
-  const cjs=fs.readFileSync(path.join(__dirname,'../apex/session_evidence.cjs'),'utf8');
-  assert.ok(!cjs.includes('terminal&&paperDirty'),'the close alone adds no row to the day record');
+  // The two closing receipts now refresh the paired cards. Check actual
+  // rows and sample counts instead of relying on the spelling of a guard.
+  const {rig}=require('./observer187.cjs');
+  for(const env of [{},{APEX_SR_PAPER:'invalid'}]){
+    const r=rig({env});
+    try{
+      r.send(2,0);
+      r.send(4,1,{phase:'CLOSED',feed:'DONE'});
+      assert.equal(r.rows().length,1,'the close alone adds no row to the day record');
+      assert.equal(r.read().analysis.counts.n,1);
+      assert.equal(r.read().srPaper,undefined);
+      assert.equal(r.read().srPaperWeighted,undefined);
+    }finally{r.stop();}
+  }
 });
 
 console.log(`PASS ${passed} evening mends of 28 Dec`);

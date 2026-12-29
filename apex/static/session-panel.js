@@ -578,9 +578,13 @@
     const h=saved?.health;
     return !!(h && same(s,saved) && (h.skipped>0 || h.gaps>0 || h.ageRejected>0 || h.restoreFailures>0));
   }
-  function dayPaper(s){
-    const x=saved?.srPaper;
-    return x?.v===1 && same(s,saved) && x.day===saved.day && x.at===saved.at ? x : null;
+  function paper(s,x,ranking){
+    // An older raw book had no ranking field. Never substitute it for the weighted one.
+    return x?.v===1 && (x.ranking===ranking || ranking==='raw' && x.ranking===undefined) &&
+      same(s,saved) && x.day===saved.day && x.at===saved.at ? x : null;
   }
-  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper};
+  const dayPaper=s=>paper(s,saved?.srPaper,'raw');
+  const dayPaperWeighted=s=>paper(s,saved?.srPaperWeighted,'weighted');
+  const dayPaperCoverage=s=>saved?.srObserver && same(s,saved) && saved.srObserver.lastAt===saved.at ? saved.srObserver : null;
+  window.SessionPanel={load,choose,paint,clear,backupCharts,dayExtremes,dayHistory,dayInterrupted,dayPaper,dayPaperWeighted,dayPaperCoverage};
 })();

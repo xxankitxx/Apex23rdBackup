@@ -568,7 +568,13 @@ def _project(base, card, r, recent, accounts, evidence, watches=None):
     measured = {}
     if trade.get("observations", {}).get("horizons"):
         measured["W-scores"] = "Measuring later bids · coverage and overlap in Evidence"
-    if trade.get("sr"):
+    if "sr_comparison" in trade:
+        sr = trade["sr_comparison"]
+        delta = sr.get("booked_delta_rs")
+        measured["W-sr"] = ("Paired results withheld · see Evidence" if delta is None else
+                            f"Weighted minus raw · {_money(delta)} after charges" +
+                            ("" if sr.get("eligible") else " · provisional"))
+    elif trade.get("sr"):
         measured["W-sr"] = f"{trade['sr']['closes']} closes today · " + ("settled" if trade["sr"]["settled"] else "unsettled")
     if accounts.get("details", {}).get("refusals") and a.get("valid"):
         measured["W-gates"] = "Measuring recorded refusals and occupied accounts"

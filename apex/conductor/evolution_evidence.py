@@ -576,52 +576,30 @@ def _performance(path, day, out):
             "Includes downtime and boundary effects. This is not a count of exchange ticks.")
 
 
-def _sr(path, day, out):
-    """Check observer journal continuity. Open positions never contribute a settled daily result."""
-    revision, policy, last = 0, None, None
-    sold = 0
-    total, last_at = 0, 0
-    for r in _rows(path, limit=64, maximum=25000):
-        x, events = r["account"], r["events"]
-        if (not events or x["day"] != day or x.get("disabled") or x["revision"] != revision + len(events)
-                or (policy is not None and x["policy"] != policy) or not _number(x["cash"])
-                or not _number(x["start"]) or x["start"] <= 0
-                or not isinstance(x["policy"], str) or not x["policy"]
-                or (last and (last.get("ended") or x["start"] != last["start"]))
-                or not all(type(x[k]) is int and x[k] >= 0 for k in ("signals", "closed", "skipped"))):
-            raise ValueError
-        for event in events:
-            when = event["at"]
-            if (not _number(when) or when < last_at or when > x["at"] or
-                    datetime.fromtimestamp(when, IST).date().isoformat() != day):
-                raise ValueError
-            last_at = when
-            if event["kind"] == "sold":
-                trade = event["trade"]
-                if (not all(_number(trade[k]) for k in ("net", "exit", "entry", "fees"))
-                        or type(trade["qty"]) is not int or trade["qty"] <= 0
-                        or min(trade["entry"], trade["exit"]) <= 0 or trade["fees"] < 0
-                        or abs((trade["exit"] - trade["entry"]) * trade["qty"] - trade["fees"] - trade["net"]) > .01001):
-                    raise ValueError
-                sold += 1
-                total += round(trade["net"] * 100)
-        if (x["closed"] != sold or round((x["cash"] - x["start"]) * 100) != total
-                or bool(x.get("ended")) != (events[-1].get("kind") == "end")):
-            raise ValueError
-        policy, revision, last = x["policy"], x["revision"], x
-    settled = (last.get("ended") is True and not last.get("pos") and not last.get("pending")
-               and not last.get("arm") and not last.get("warning"))
-    net = round(last["cash"] - last["start"], 2) if settled else None
-    if not last["signals"] and not last["closed"]:
-        out["highlights"].append("The S/R paper book has not traded yet.")
-    out["detail"]["sr"] = dict(signals=last["signals"], closes=last["closed"], skipped=last["skipped"],
-                               settled=settled, reported_net=net, observed_sold_rs=total/100)
-    if not settled:
+def _sr(base, day, out):
+    """Keep the historic raw key and show both independent ledger totals on a paired day."""
+    from .evolution_sr import compare, lines
+    report = compare(base, day)
+    books = report["books"]
+    if "raw" in books:
+        out["detail"]["sr"] = books["raw"]
+    if "weighted" in books:
+        out["detail"]["sr_weighted"] = books["weighted"]
+    paired = day >= "2026-12-29" or "weighted" in books
+    if paired:
+        out["detail"]["sr_comparison"] = {k:v for k,v in report.items() if k != "books"}
+    rows = list(lines(report))
+    for name, value, note in rows:
+        if paired or name == "Raw":
+            _metric(out, "S/R extremes · "+name, value, note)
+    if paired:
+        if report["issues"]:
+            out["issues"].append("S/R shadow comparison · " + ". ".join(report["issues"]))
+        if report["booked_delta_rs"] is not None:
+            out["highlights"].append("S/R shadow · weighted minus raw · " + rows[-1][1] +
+                                     ". Independent paper accounts. Neither contributes to the live account.")
+    elif "raw" in books and not books["raw"]["settled"]:
         out["issues"].append("S/R paper journal unfinished, warned or still holding. Net withheld.")
-    _metric(out, "S/R extremes paper book", f"{last['signals']} signals · {last['closed']} closed",
-            (f"Observer reports ₹{net:+,.2f} net. " if settled else
-             f"Closed entries total ₹{total/100:+,.2f} before journal checks. Full result withheld. " if sold else "Result withheld. ") +
-            "Independent observer experiment, outside the live account.")
 
 
 def _lab(path, day, out):
@@ -686,7 +664,7 @@ def analyze(data_dir, day):
         if f["moments"] and f["moments"] == f["owner"] == f["entry"] and not f["rule_block"] and not f["occupied"]:
             out["highlights"].append(f"The account refused none of the {f['moments']} signals its two books raised. "
                                      "Signals the books did not raise are not counted here.")
-    section("S/R extremes paper book", _sr, base / "evidence" / f"sr-paper-{day}.jsonl", day)
+    section("S/R extremes paper books", _sr, base, day)
     section("Pair calibration file", _pair_table, Path(__file__).parents[1] / "engine" / "summit_odds_pair.json", day)
     section("5-minute option forecasts", _forecasts, paper, day, start)
     section("Forecast Lab", _lab, base / "forecast_lab" / "record_summary.json", day)
