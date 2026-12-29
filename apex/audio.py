@@ -49,6 +49,12 @@ phrase three times, without the line before and after it), raised with a gentle 
 hard drive used on the voice lines, so it stays clear (about -8 dB mean). play("win") becomes this cue when the trade
 just closed was sold by a trailing stop or a lock (is_trailing_exit: "TRAIL ...", "LOCK ...", "COUNCIL FWD_TRAIL",
 "COUNCIL BE_LOCK", "STALL_LOCK ..."). Targets, time exits and booked levels keep the fanfare, also the fallback.
+29 Dec 2026, last (owner: "for profit and target booking" the Dhan-te-nan riff, then an urgent Hindi line to book the
+profit, then a cash register; "very beautiful and loud", not "awkward to hear"): profit_booked (.wav and .mp3), 9.6 s:
+44.25 to 48.5 s of the YouTube video the owner named (gentle compressor and limiter), then "Turant book kar le bhai,
+laalach mat kar! Exit button dabaa, nikal jaldi!" in the same ElevenLabs voice as the entry lines (driven less hard, at
+the music's level), then an ElevenLabs cash-register effect. It is the recorded "win" cue: every exit in profit plays
+it except a trailing stop or a lock, which plays trail_win. The synthesised fanfare is the fallback for both.
 Most of their energy sits between 1 and 5 kHz, where small speakers and the ear are strongest. If a file is missing
 the synthesised cue plays instead.
 
@@ -185,7 +191,7 @@ CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn
         "trailwin": cue_win}                                                     # 29 Dec: sold in profit by a trail or a lock
 FILES = {"entry": "trade_bell_voice.wav", "premium": "premium_chime.wav",        # recorded alarms, louder than any synth cue
          "entry_ce": "call_utha.wav", "entry_pe": "put_utha.wav", "stoploss": "stoploss_line.wav",
-         "trailwin": "trail_win.wav"}
+         "trailwin": "trail_win.wav", "win": "profit_booked.wav"}
 SIDE_CUE = {"CE": "entry_ce", "PE": "entry_pe"}
 
 

@@ -30,7 +30,7 @@ ok("the two files are listed and exist, with their engine copies", () => {
 });
 ok("loadAlarms asks for all four files once", () => {
   const { alarmBuf, loadAlarms } = mk(); loadAlarms(); loadAlarms();
-  assert.deepStrictEqual(Object.keys(alarmBuf).sort(), ["entry", "entryCE", "entryPE", "premium", "stoploss", "trailwin"]);
+  assert.deepStrictEqual(Object.keys(alarmBuf).sort(), ["entry", "entryCE", "entryPE", "premium", "stoploss", "trailwin", "win"]);
 });
 ok("a loaded side file plays, at the delay asked", () => {
   const m = mk(); m.alarmBuf.entryCE = { duration: 4.9, id: "ce" }; m.alarmBuf.entryPE = { duration: 4.7, id: "pe" }; m.alarmBuf.entry = { duration: 3.9, id: "plain" };
@@ -107,6 +107,15 @@ ok("the trailing clip is listed, exists, plays when loaded, and has its own spac
   m.alarmBuf.trailwin = { duration: 6.7, id: "trail" }; assert.strictEqual(m.playAlarm("trailwin", 0), true);
   assert.deepStrictEqual(m.played.map(p => p.buf.id), ["trail"]);
   assert(src.includes("SFX.trailwin = () => SFX.win();")); assert(/cue === "trailwin" \? 6900/.test(src));
+});
+ok("the profit sound is the win alarm: listed, exists, plays when loaded, with room for its 9.6 s", () => {
+  const m = mk(); assert.strictEqual(m.ALARM.win, "/static/sounds/profit_booked.mp3");
+  for (const f of ["profit_booked.mp3", "profit_booked.wav"]) assert(fs.statSync(path.join(__dirname, "..", "apex", "static", "sounds", f)).size > 100000, f);
+  assert.strictEqual(m.playAlarm("win"), false);                               // not loaded yet: the synth fanfare plays
+  m.alarmBuf.win = { duration: 9.6, id: "profit" }; m.alarmBuf.trailwin = { duration: 6.7, id: "trail" };
+  assert.strictEqual(m.playAlarm("win", 0), true); assert.strictEqual(m.playAlarm("trailwin", 0), true); assert.strictEqual(m.playAlarm("loss"), false);
+  assert.deepStrictEqual(m.played.map(p => p.buf.id), ["profit", "trail"]);
+  assert(/cue === "win" \? 9800/.test(src));
 });
 ok("app.js keeps CRLF line endings", () => assert(!/[^\r]\n/.test(src)));
 console.log(n + " checks passed");

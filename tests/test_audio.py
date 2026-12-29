@@ -57,7 +57,8 @@ def test_recorded_alarms_for_entry_and_growth_event():
         assert p[(f >= 1000) & (f <= 5000)].sum() / p.sum() >= 0.5, kind       # where small speakers and the ear are strongest
         got[kind] = (len(a), float(f[p.argmax()]))
     assert got["entry"] != got["premium"] and abs(got["entry"][1] - got["premium"][1]) > 200
-    assert audio.recorded("win") is None and audio.sound_bytes("win") == audio.cue_win()
+    assert audio.recorded("loss") is None and audio.sound_bytes("loss") == audio.cue_loss()     # still synthesised (29 Dec: "win" has a file now)
+    assert audio.recorded("learn") is None and audio.sound_bytes("learn") == audio.cue_learn()
     for ch in (1, 2):                                                           # fits whatever the mixer opens
         assert len(audio._fit(audio.recorded("premium"), (audio.SR, -16, ch))) == 2 * ch * got["premium"][0]
 
@@ -334,6 +335,39 @@ def test_win_becomes_the_trailing_clip_only_for_a_profit_by_a_trail_or_lock(monk
     the_account("COUNCIL FWD_TRAIL", "loss"); old_paths("TRAIL", "loss")                  # a trail that lost: the plain loss cue
     the_account("STOP (premium -10.2 %)", "loss")
     assert got == ["trailwin", "trailwin", "trailwin", "win", "win", "loss", "loss", "stoploss"]
+
+
+def test_profit_file_is_the_win_cue_loud_and_balanced():
+    """29 Dec, owner: Dhan-te-nan, then the "book the profit" line, then a cash register, for profit and target booking."""
+    import os
+    import numpy as np
+    a = _wav("profit_booked.wav")
+    assert 8.5 < len(a) / audio.SR < 11.0 and 0.9 < np.max(np.abs(a)) <= 1.0
+    rms = lambda z: float(np.sqrt((z ** 2).mean()))
+    music, voice = rms(a[int(0.5 * audio.SR):int(4.0 * audio.SR)]), rms(a[int(4.6 * audio.SR):int(8.0 * audio.SR)])
+    assert music > 0.25 and voice > 0.25 and 0.6 < music / voice < 1.6          # neither part jumps out of the other
+    assert rms(a[:int(0.05 * audio.SR)]) > 0.1                                 # starts on the beat, no slow swell
+    assert os.path.getsize(os.path.join(audio.config.STATIC_DIR, "sounds", "profit_booked.mp3")) > 100_000
+    assert audio.recorded("win") and audio.sound_bytes("win") == audio.recorded("win") != audio.recorded("trailwin")
+
+
+def test_a_target_or_time_profit_plays_the_profit_cue_and_a_trail_keeps_its_own(monkeypatch):
+    got = _queued(monkeypatch)
+
+    def the_account(reason, cue):
+        x = {"reason": reason, "net_rs": 900.0}
+        audio.play(cue)
+        return x
+
+    for r in ("TARGET (premium +20.2 %)", "BOOK at 25800 25800.0", "TIME (max hold 30 min)", "COUNCIL TP"):
+        the_account(r, "win")
+    the_account("LOCK (60 fell 11 % from best 68)", "win")
+    assert got == ["win", "win", "win", "win", "trailwin"]
+
+
+def test_missing_profit_file_falls_back_to_the_fanfare(monkeypatch):
+    monkeypatch.setitem(audio.FILES, "win", "no_such_file.wav")
+    assert audio.recorded("win") is None and audio.sound_bytes("win") == audio.cue_win()
 
 
 def test_missing_trailing_file_falls_back_to_the_fanfare(monkeypatch):

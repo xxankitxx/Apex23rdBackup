@@ -3370,7 +3370,7 @@ function tapeSound(s) {
     const cue = kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind === "loss" && stopLossExit(e.x) ? "stoploss" : kind === "win" && trailingExit(e.x) ? "trailwin" : kind;
     sfx(cue, at);
     if (at) setTimeout(() => tradeFlash(e, kind), at); else tradeFlash(e, kind);
-    at += kind === "premium" ? 4400 : kind === "entry" ? 5100 : cue === "stoploss" ? 5700 : cue === "trailwin" ? 6900 : 1700;      // room for the recorded alarms (29 Dec: the entry lines are 4.9 s)
+    at += kind === "premium" ? 4400 : kind === "entry" ? 5100 : cue === "stoploss" ? 5700 : cue === "trailwin" ? 6900 : cue === "win" ? 9800 : 1700;      // room for the recorded alarms (29 Dec: the entry lines are 4.9 s)
   }
 }
 function flashText(e, kind) {
@@ -3457,7 +3457,8 @@ const SFX = {
 // through the master chain the limiter would only squash them. Until a file has loaded the synth cue plays instead.
 const ALARM = { entry: "/static/sounds/trade_bell_voice.mp3", premium: "/static/sounds/premium_chime.mp3",   // 10 Dec: new files (apex/audio.py)
   entryCE: "/static/sounds/call_utha.mp3", entryPE: "/static/sounds/put_utha.mp3",                            // 29 Dec: a call bought, a put bought
-  stoploss: "/static/sounds/stoploss_line.mp3", trailwin: "/static/sounds/trail_win.mp3" };                                                             // 29 Dec: sold by the stop-loss at a loss
+  stoploss: "/static/sounds/stoploss_line.mp3", trailwin: "/static/sounds/trail_win.mp3",
+  win: "/static/sounds/profit_booked.mp3" };                                                             // 29 Dec: sold by the stop-loss at a loss
 const alarmBuf = {};
 function loadAlarms() {
   for (const [k, url] of Object.entries(ALARM)) {
