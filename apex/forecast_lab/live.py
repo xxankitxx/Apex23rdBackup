@@ -34,7 +34,7 @@ import numpy as np  # noqa: E402
 
 from .. import fsutil
 from .. import config  # noqa: E402
-from ..table import CTRL_BYTES, CTRL_DTYPE, MAGIC, ROW_DTYPE, TABLE_BYTES, clean  # noqa: E402
+from ..table import CTRL_BYTES, CTRL_DTYPE, MAGIC, ROW_DTYPE, TABLE_BYTES, clean, copy_rows  # noqa: E402
 from .core import H, STATE_VERSION, Lab  # noqa: E402
 
 DEFAULT_PORT = 8780
@@ -370,17 +370,25 @@ def read_table(name=None):
             return None, "trading system is stopping"
         rv = np.ndarray((config.MAX_ROWS,), dtype=ROW_DTYPE, buffer=shm.buf, offset=CTRL_BYTES)
         s0 = rv["seq"].copy()
-        snap = rv.copy()
+        snap = copy_rows(rv)
         s1 = rv["seq"].copy()
         bad = np.nonzero((s0 != s1) | ((s0 & 1) == 1) | ((s1 & 1) == 1))[0]
         tries = 0
         while bad.size and tries < 5:                     # a row caught mid-write: read it again
             time.sleep(0)
             tries += 1
-            before = rv["seq"][bad].copy()
-            snap[bad] = rv[bad]
-            after = rv["seq"][bad].copy()
+            # Copy a whole numeric row between sequence reads. Fancy indexing
+            # gives private arrays, and no extra view survives the read.
+            before = rv["seq"][bad]
+            packed = np.dtype(("V", ROW_DTYPE.itemsize))
+            snap.view(packed)[bad] = rv.view(packed)[bad]
+            after = rv["seq"][bad]
             bad = bad[(before != after) | ((before & 1) == 1) | ((after & 1) == 1)]
+        if bad.size:
+            # Same unavailable marker as Table.snapshot. Never combine a
+            # partial price with old depth, or restart cumulative volume at 0.
+            snap[bad] = np.zeros((), dtype=ROW_DTYPE)
+            snap["ttq"][bad] = np.nan
         rv = None
         return (ctrl, snap), None
     finally:

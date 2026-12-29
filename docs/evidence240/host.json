@@ -1,0 +1,472 @@
+[
+  {
+    "day": "2026-12-23",
+    "total": 375,
+    "bands": {
+      "below600": {
+        "minutes": 244,
+        "ac": 2869,
+        "battery": 41,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 474.524,
+          "perf_pct": 27.92,
+          "limit_pct": 100.0,
+          "busy_pct": 58.474,
+          "queue": 1.0,
+          "available_mb": 6213.0,
+          "pages_input_s": 4.163,
+          "disk_ms": 0.415
+        },
+        "medianWorkProxy": 16.141,
+        "windowsAtFullLimit": 244,
+        "medianEnginePublishP95": 56.029,
+        "medianEngineLoopP95": 148.24
+      },
+      "600to1199": {
+        "minutes": 88,
+        "ac": 896,
+        "battery": 157,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 802.19,
+          "perf_pct": 47.188,
+          "limit_pct": 100.0,
+          "busy_pct": 30.187,
+          "queue": 0.0,
+          "available_mb": 6330.0,
+          "pages_input_s": 4.178,
+          "disk_ms": 0.287
+        },
+        "medianWorkProxy": 14.523,
+        "windowsAtFullLimit": 88,
+        "medianEnginePublishP95": 40.671,
+        "medianEngineLoopP95": 83.225
+      },
+      "1200plus": {
+        "minutes": 43,
+        "ac": 241,
+        "battery": 272,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 1867.961,
+          "perf_pct": 109.882,
+          "limit_pct": 100.0,
+          "busy_pct": 14.746,
+          "queue": 1.0,
+          "available_mb": 6843.5,
+          "pages_input_s": 4.084,
+          "disk_ms": 0.218
+        },
+        "medianWorkProxy": 14.233,
+        "windowsAtFullLimit": 43,
+        "medianEnginePublishP95": 12.064,
+        "medianEngineLoopP95": 27.46
+      }
+    },
+    "longSpans": [
+      {
+        "start": "2026-12-23T12:03:59.969+05:30",
+        "end": "2026-12-23T14:20:54.368+05:30",
+        "minutes": 137,
+        "ac": 1634,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 472.786,
+          "perf_pct": 27.797,
+          "limit_pct": 100.0,
+          "busy_pct": 58.477,
+          "queue": 1.0,
+          "available_mb": 6052.5,
+          "pages_input_s": 4.072,
+          "disk_ms": 0.434
+        },
+        "medianWorkProxy": 16.091,
+        "windowsAtFullLimit": 137,
+        "medianEnginePublishP95": 55.891,
+        "medianEngineLoopP95": 147.63
+      }
+    ]
+  },
+  {
+    "day": "2026-12-24",
+    "total": 357,
+    "bands": {
+      "below600": {
+        "minutes": 224,
+        "ac": 2216,
+        "battery": 457,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 444.189,
+          "perf_pct": 26.129,
+          "limit_pct": 100.0,
+          "busy_pct": 58.617,
+          "queue": 1.0,
+          "available_mb": 6607.75,
+          "pages_input_s": 4.178,
+          "disk_ms": 0.359
+        },
+        "medianWorkProxy": 15.134,
+        "windowsAtFullLimit": 224,
+        "medianEnginePublishP95": 47.377,
+        "medianEngineLoopP95": 134.06
+      },
+      "600to1199": {
+        "minutes": 64,
+        "ac": 383,
+        "battery": 383,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 844.951,
+          "perf_pct": 49.703,
+          "limit_pct": 100.0,
+          "busy_pct": 30.912,
+          "queue": 0.5,
+          "available_mb": 6374.5,
+          "pages_input_s": 4.188,
+          "disk_ms": 0.268
+        },
+        "medianWorkProxy": 14.3,
+        "windowsAtFullLimit": 64,
+        "medianEnginePublishP95": 29.668,
+        "medianEngineLoopP95": 65.19
+      },
+      "1200plus": {
+        "minutes": 69,
+        "ac": 508,
+        "battery": 309,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 1800.752,
+          "perf_pct": 105.923,
+          "limit_pct": 100.0,
+          "busy_pct": 13.451,
+          "queue": 1.0,
+          "available_mb": 7529.0,
+          "pages_input_s": 4.192,
+          "disk_ms": 0.223
+        },
+        "medianWorkProxy": 13.546,
+        "windowsAtFullLimit": 69,
+        "medianEnginePublishP95": 8.127,
+        "medianEngineLoopP95": 20.37
+      }
+    },
+    "longSpans": [
+      {
+        "start": "2026-12-24T13:40:04.654+05:30",
+        "end": "2026-12-24T14:47:57.405+05:30",
+        "minutes": 68,
+        "ac": 811,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 421.361,
+          "perf_pct": 24.785,
+          "limit_pct": 100.0,
+          "busy_pct": 55.63,
+          "queue": 1.0,
+          "available_mb": 7771.25,
+          "pages_input_s": 4.174,
+          "disk_ms": 0.35
+        },
+        "medianWorkProxy": 13.649,
+        "windowsAtFullLimit": 68,
+        "medianEnginePublishP95": 43.745,
+        "medianEngineLoopP95": 121.95
+      },
+      {
+        "start": "2026-12-24T10:12:59.074+05:30",
+        "end": "2026-12-24T11:17:52.855+05:30",
+        "minutes": 65,
+        "ac": 759,
+        "battery": 16,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 444.279,
+          "perf_pct": 26.132,
+          "limit_pct": 100.0,
+          "busy_pct": 61.46,
+          "queue": 1.0,
+          "available_mb": 6508.5,
+          "pages_input_s": 4.177,
+          "disk_ms": 0.368
+        },
+        "medianWorkProxy": 15.544,
+        "windowsAtFullLimit": 65,
+        "medianEnginePublishP95": 51.654,
+        "medianEngineLoopP95": 145.37
+      },
+      {
+        "start": "2026-12-24T11:44:58.482+05:30",
+        "end": "2026-12-24T12:19:50.543+05:30",
+        "minutes": 35,
+        "ac": 0,
+        "battery": 417,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 473.627,
+          "perf_pct": 27.862,
+          "limit_pct": 100.0,
+          "busy_pct": 63.11,
+          "queue": 1.0,
+          "available_mb": 6292.5,
+          "pages_input_s": 4.181,
+          "disk_ms": 0.347
+        },
+        "medianWorkProxy": 17.088,
+        "windowsAtFullLimit": 35,
+        "medianEnginePublishP95": 51.974,
+        "medianEngineLoopP95": 152.84
+      }
+    ]
+  },
+  {
+    "day": "2026-12-28",
+    "total": 375,
+    "bands": {
+      "below600": {
+        "minutes": 317,
+        "ac": 3775,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 393.541,
+          "perf_pct": 23.152,
+          "limit_pct": 100.0,
+          "busy_pct": 90.695,
+          "queue": 25.0,
+          "available_mb": 4813.0,
+          "pages_input_s": 4.268,
+          "disk_ms": 0.533
+        },
+        "medianWorkProxy": 20.221,
+        "windowsAtFullLimit": 317,
+        "medianEnginePublishP95": 80.385,
+        "medianEngineLoopP95": 245.41
+      },
+      "600to1199": {
+        "minutes": 54,
+        "ac": 646,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 753.614,
+          "perf_pct": 44.313,
+          "limit_pct": 100.0,
+          "busy_pct": 32.389,
+          "queue": 0.5,
+          "available_mb": 6281.25,
+          "pages_input_s": 4.033,
+          "disk_ms": 0.304
+        },
+        "medianWorkProxy": 14.437,
+        "windowsAtFullLimit": 54,
+        "medianEnginePublishP95": 36.59,
+        "medianEngineLoopP95": 84.305
+      },
+      "1200plus": {
+        "minutes": 4,
+        "ac": 48,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 1397.732,
+          "perf_pct": 82.279,
+          "limit_pct": 100.0,
+          "busy_pct": 16.311,
+          "queue": 1.0,
+          "available_mb": 6506.5,
+          "pages_input_s": 3.889,
+          "disk_ms": 0.234
+        },
+        "medianWorkProxy": 13.611,
+        "windowsAtFullLimit": 4,
+        "medianEnginePublishP95": 9.669,
+        "medianEngineLoopP95": 28.675
+      }
+    },
+    "longSpans": [
+      {
+        "start": "2026-12-28T10:04:31.948+05:30",
+        "end": "2026-12-28T10:43:27.118+05:30",
+        "minutes": 39,
+        "ac": 465,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 427.464,
+          "perf_pct": 25.143,
+          "limit_pct": 100.0,
+          "busy_pct": 78.553,
+          "queue": 3.0,
+          "available_mb": 5915.0,
+          "pages_input_s": 4.37,
+          "disk_ms": 0.406
+        },
+        "medianWorkProxy": 18.884,
+        "windowsAtFullLimit": 39,
+        "medianEnginePublishP95": 66.707,
+        "medianEngineLoopP95": 182.59
+      },
+      {
+        "start": "2026-12-28T11:35:33.776+05:30",
+        "end": "2026-12-28T15:30:27.490+05:30",
+        "minutes": 235,
+        "ac": 2798,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 381.475,
+          "perf_pct": 22.435,
+          "limit_pct": 100.0,
+          "busy_pct": 91.612,
+          "queue": 28.5,
+          "available_mb": 4648.0,
+          "pages_input_s": 4.269,
+          "disk_ms": 0.563
+        },
+        "medianWorkProxy": 20.427,
+        "windowsAtFullLimit": 235,
+        "medianEnginePublishP95": 84.34,
+        "medianEngineLoopP95": 259.08
+      }
+    ]
+  },
+  {
+    "day": "2026-12-29",
+    "total": 375,
+    "bands": {
+      "below600": {
+        "minutes": 242,
+        "ac": 2887,
+        "battery": 1,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 462.104,
+          "perf_pct": 27.199,
+          "limit_pct": 100.0,
+          "busy_pct": 59.085,
+          "queue": 1.0,
+          "available_mb": 6819.75,
+          "pages_input_s": 4.176,
+          "disk_ms": 0.405
+        },
+        "medianWorkProxy": 15.916,
+        "windowsAtFullLimit": 242,
+        "medianEnginePublishP95": 59.262,
+        "medianEngineLoopP95": 163.285
+      },
+      "600to1199": {
+        "minutes": 59,
+        "ac": 700,
+        "battery": 4,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 753.816,
+          "perf_pct": 44.322,
+          "limit_pct": 100.0,
+          "busy_pct": 34.947,
+          "queue": 1.0,
+          "available_mb": 6650.5,
+          "pages_input_s": 4.278,
+          "disk_ms": 0.299
+        },
+        "medianWorkProxy": 15.476,
+        "windowsAtFullLimit": 59,
+        "medianEnginePublishP95": 37.291,
+        "medianEngineLoopP95": 83.84
+      },
+      "1200plus": {
+        "minutes": 74,
+        "ac": 872,
+        "battery": 14,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 2127.528,
+          "perf_pct": 125.146,
+          "limit_pct": 100.0,
+          "busy_pct": 13.098,
+          "queue": 1.0,
+          "available_mb": 7172.5,
+          "pages_input_s": 4.187,
+          "disk_ms": 0.247
+        },
+        "medianWorkProxy": 15.816,
+        "windowsAtFullLimit": 74,
+        "medianEnginePublishP95": 5.915,
+        "medianEngineLoopP95": 19.825
+      }
+    },
+    "longSpans": [
+      {
+        "start": "2026-12-29T11:29:31.789+05:30",
+        "end": "2026-12-29T12:33:28.113+05:30",
+        "minutes": 64,
+        "ac": 764,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 437.977,
+          "perf_pct": 25.766,
+          "limit_pct": 100.0,
+          "busy_pct": 58.941,
+          "queue": 1.0,
+          "available_mb": 6770.0,
+          "pages_input_s": 4.184,
+          "disk_ms": 0.383
+        },
+        "medianWorkProxy": 14.788,
+        "windowsAtFullLimit": 64,
+        "medianEnginePublishP95": 55.969,
+        "medianEngineLoopP95": 156.805
+      },
+      {
+        "start": "2026-12-29T12:42:30.731+05:30",
+        "end": "2026-12-29T13:52:29.721+05:30",
+        "minutes": 70,
+        "ac": 836,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 466.079,
+          "perf_pct": 27.408,
+          "limit_pct": 100.0,
+          "busy_pct": 58.492,
+          "queue": 1.0,
+          "available_mb": 6833.25,
+          "pages_input_s": 4.177,
+          "disk_ms": 0.416
+        },
+        "medianWorkProxy": 15.9,
+        "windowsAtFullLimit": 70,
+        "medianEnginePublishP95": 59.884,
+        "medianEngineLoopP95": 166.28
+      },
+      {
+        "start": "2026-12-29T14:14:35.062+05:30",
+        "end": "2026-12-29T15:30:27.414+05:30",
+        "minutes": 76,
+        "ac": 906,
+        "battery": 0,
+        "unknown": 0,
+        "medianOfMinuteMedians": {
+          "actual_mhz": 462.625,
+          "perf_pct": 27.219,
+          "limit_pct": 100.0,
+          "busy_pct": 60.245,
+          "queue": 1.0,
+          "available_mb": 6827.25,
+          "pages_input_s": 4.075,
+          "disk_ms": 0.439
+        },
+        "medianWorkProxy": 16.554,
+        "windowsAtFullLimit": 76,
+        "medianEnginePublishP95": 63.654,
+        "medianEngineLoopP95": 172.205
+      }
+    ]
+  }
+]

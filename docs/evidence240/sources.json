@@ -1,0 +1,32 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "0e66c5bfd15c6a6b11814159d0a11c1ef5274f14afed7420637f8069a1b74fc3",
+    "final": "42b3048dff161fe6fbae7f9ca06d5f0f0533fed4d292fa49322ff2bbbafd511e",
+    "beforeCRLF": true
+  },
+  "apex/static/insight-model.js": {
+    "before": "36eca6c6932050a0ae44ad36627abb34d231c5dffeb3891c8d0d8359cbe3d5ca",
+    "final": "53b29cde96df8ae2207ec080ca02deb1aed72b3953c2727ec647c8d4ee8ebe3a",
+    "beforeCRLF": true
+  },
+  "apex/static/insight-research.js": {
+    "before": "b5a74d882fd627df148df1d66c6def0f3c7ec1ff7323615119186b374c95b588",
+    "final": "6476e2a8371e6da0bb98c4a95636b6533ca4a75c786d5a7e03f95b1771349cc8",
+    "beforeCRLF": true
+  },
+  "apex/gateway.py": {
+    "before": "fc2d135b7e5ad399a038630853a65c7b2f563709634a61b72d8649bddbad0c6b",
+    "final": "f02de47e364b4251e805eb40471172395836c130332f802df64fb46dba95156c",
+    "beforeCRLF": true
+  },
+  "apex/evidence_recorder.py": {
+    "before": "ab3a432e8dab860a6d1aee28b0ef02576036e2eabfe86e0453d95b7204c38123",
+    "final": "af4147f0eac176f6a6c1a0006c75a0749887d633cc784a16f621433709ef0c08",
+    "beforeCRLF": true
+  },
+  "apex/host_perf.py": {
+    "before": "ea4d7b2fadb404489b63eb9072fa3c8b3d2179cc1807313c8aae81acbe38042b",
+    "final": "ce54ec3026689bfd014d67b9030778809ea78b2b97f567f57ae95d8026a1bbf4",
+    "beforeCRLF": false
+  }
+}

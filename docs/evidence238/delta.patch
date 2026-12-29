@@ -1,0 +1,392 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -664,7 +664,7 @@
+       panelData(s,sec);
+       // Exactly one immutable publication. Share input validation between
+       // consumers, never account decisions, quote sizes or execution prices.
+-      win.observerInputs={state:s,heroes:null,quotes:null,source:null};
++      win.observerInputs={state:s,heroes:null,quotes:null,source:null,candidateRows:null};
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
+       // Every accepted publication, including a change between journal seconds.
+       // Persist both summaries with the next ordinary snapshot.
+@@ -1005,8 +1005,15 @@
+     }
+     const first=lastAt===null;
+     stream=key;lastAt=t;
+-    // Only the parts a record reads are held, so a whole publication is never kept alive.
+-    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
++    // A stage vector only uses the first raw match. Keep the exact flat
++    // candidate prefix, or the held match anywhere in the original list.
++    // The complete list has already been used for validation and execution.
++    let heroes=s.heroes;
++    if(Array.isArray(heroes)&&heroes.length>16){
++      if(p&&a)heroes=[heroes.find(r=>r?.rr===a.side&&r.strike===a.strike)];
++      else if(!s.pos && win.observerInputs?.state===s)heroes=win.observerInputs.candidateRows??heroes;
++    }
++    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes,
+         fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
+       a,all:f?.candidates,x,b:b?{made:b.made,asof:b.asof}:null,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
+     const id=p&&ok(p.t_in)?idOf(p):null;
+@@ -1168,12 +1175,12 @@
+   const shared=o=>once(o,plain);
+   const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
+   const fields=x=>object(x,rowParts);
+-  // Contract-specific rows have no large shared tables to recover. Give
+-  // the native writer the whole row instead of walking each field in JS.
+-  // Keep table sharing for market-wide rows and the journal as before.
++  // Flow is contract-specific. Compact rows, including anchors, can
++  // share references across strikes within this pack. Keep the original
++  // sub-table handling for the larger, detailed rows.
+   const row=r=>{
+-    if(r.id==='flow'||r.id==='anchor')plain(r);
+-    else once(r,fields);
++    if(r.id==='flow')plain(r);
++    else once(r,r.facts&&r.id!=='anchor'?fields:plain);
+   };
+   const readingParts={rows:a=>list(a,row)};
+   const reading=r=>object(r,readingParts);
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -171,11 +171,11 @@
+     const frame=window.observerInputs;
+     if(frame && frame.state===s && frame.heroes)return frame.heroes;
+     const rows = new Map(), ids=new Map();
+-    const prefix='NIFTY|OPT|'+s.w0+'|';
++    const prefix='NIFTY|OPT|'+s.w0+'|', validATM=strikeOK(s.atm);
+     for (const r of Array.isArray(s.heroes) ? s.heroes : []) {
+       if (!r) continue;
+       const id = r.strike + r.rr;
+-      const expected=prefix+r.strike+'|'+r.rr;
++      const expected=r.key==null ? null : prefix+r.strike+'|'+r.rr;
+       if(typeof r.key==='string' && r.key!==expected && r.key.startsWith(prefix)){
+         const named=r.key.slice(prefix.length);
+         if(/^\d+\|(CE|PE)$/.test(named)) rows.set(named.replace('|',''),null);
+@@ -184,8 +184,8 @@
+         rows.set(ids.get(r.id),null); rows.set(id,null); continue;
+       }
+       if(r.id!=null) ids.set(r.id,id);
+-      if(!strikeOK(r.strike)||!['CE','PE'].includes(r.rr))continue;
+-      rows.set(id, rows.has(id) || !strikeOK(s.atm) || Math.abs(r.strike-s.atm)>2*step ||
++      if(!strikeOK(r.strike)||(r.rr!=='CE'&&r.rr!=='PE'))continue;
++      rows.set(id, rows.has(id) || !validATM || Math.abs(r.strike-s.atm)>2*step ||
+         r.id!=null && !rowID(r.id) || r.expiry!=null && r.expiry!==s.w0 ||
+         r.key!=null && r.key!==expected ? null : r);
+     }
+@@ -214,14 +214,24 @@
+     const now = {t, rows, atm:s.atm, forward, greekAge:s.greek_age_s, fut:f && s.fut_ask-s.fut_bid <= 30 && {bid:s.fut_bid, ask:s.fut_ask, age_s:s.fut_age,
+       ttq:f.ttq, depth_age_s:s.fut_depth_age_s, imb_o:f.imb_o, imb_q:f.imb_q, sbo:f.sbo, sso:f.sso,
+       cls_b:f.bid_cls, cls_s:f.ask_cls, cls_bo:f.bid_ord_cls, cls_so:f.ask_ord_cls}};
++    // At most five strikes x two rights plus a separate held endpoint.
++    // Keep every rejection on the current publication. Older observations
++    // only provide matched endpoints, so retaining rejected keys for 65 s
++    // would grow the history with no usable quote. Keep valid rows in order.
++    let endpoints=rows;
++    if(rows.size>11){
++      endpoints=new Map();
++      for(const [k,r] of rows)if(r!==null)endpoints.set(k,r);
++    }
++    const kept=endpoints===rows ? now : {...now,rows:endpoints};
+     // Rows belong to immutable websocket messages, never to a polling timer.
+     const sec = Math.floor(t);
+     const slot=frames.get(sec);
+-    if(!slot) frames.set(sec,{first:now,last:now});
+-    else if(t>slot.last.t) slot.last=now;
++    if(!slot) frames.set(sec,{first:kept,last:kept});
++    else if(t>slot.last.t) slot.last=kept;
+     while (frames.keys().next().value < sec - 65) frames.delete(frames.keys().next().value);
+     chain(s, t);
+-    return now;
++    return {now,endpoints};
+   }
+ 
+   function before(now, seconds) {
+@@ -311,7 +321,7 @@
+   // values already computed for this publication. Nothing here feeds value,
+   // quality or the size test for the grade.
+   // `slim` is for a strike whose tables nobody displays: the sale estimate only.
+-  function queueFacts(side, k, qty, now, s, r, full, fill, bidQty, bySweep, valid, slim) {
++  function queueFacts(side, k, qty, now, s, r, full, fill, bidQty, bySweep, valid, slim, own) {
+     const leg=k+side, name=k+'|'+side, R=window.ApexResearch;
+     let exit=null;
+     try { if(R?.exitView && s) exit=R.exitView(s,r,qty,now.book?.depth?.[name],now.book?.made,fill??undefined); }
+@@ -324,7 +334,7 @@
+         why:'Five-level ladder not visible for this contract',source:'Engine top bid'};
+     }
+     if(slim) return {facts:{badges:[],tables:[],record:{}},exit};
+-    const own=now.kinds.get(leg)||null, track=now.tracks.get(name)||null;
++    const track=now.tracks.get(name)||null;
+     const top=exit?.top||null, sw=exit?.sweep||null, badges=[], tables=[];
+     if(!units(qty)) badges.push({text:'Full exit: no quantity to compare',tone:'quiet'});
+     else if(!top) badges.push({text:('Full exit: '+(exit?.why||'no matching fresh bid')).slice(0,72),tone:'need'});
+@@ -424,11 +434,16 @@
+     }
+     return band;
+   }
++  // An explicit rejection still displays "unknown" after a baseline exists.
++  // Absence is different. Avoid building a classification for every rejected
++  // strike when only the selected one can use that diagnostic.
++  const rejectedKind=Object.freeze({x:null,kind:'unknown',why:'No matched endpoints'});
+   function orderFlow(side, k, qty, now, fill, s, slim) {
+     const old = now.baseline;
+     const leg = k + side;
+     const r = now.rows.get(leg), b = old?.rows.get(leg);
+     const own = now.changes.get(leg)??null;
++    const kind=old && r===null ? rejectedKind : now.kinds.get(leg);
+     const future = now.futureChange;
+     const preFill=fill!=null && quote(r) && fresh(r.depth_age_s) &&
+       now.t-Math.max(r.age_s,r.depth_age_s)<fill;
+@@ -442,7 +457,7 @@
+     // and a full quantity, not for a top bid that takes everything alone.
+     // Earlier session dates keep the top-bid test, so their records replay unchanged.
+     const bySweep = sweepDay(s);
+-    const drill=queueFacts(side,k,qty,now,s,r,full,fill,bidQty,bySweep,valid,slim), exit=drill.exit;
++    const drill=queueFacts(side,k,qty,now,s,r,full,fill,bidQty,bySweep,valid,slim,kind), exit=drill.exit;
+     const verified = bySweep && !!(valid && units(qty) && exit?.top);
+     const strict = strictEvidence(s);
+     const sized = bySweep ? verified && (!strict || completeExit(exit)) : full;
+@@ -498,7 +513,7 @@
+     // The observer can verify the held bid and continuity, never its signed flow.
+     const heldOnly=strict && r?.observerHeld;
+     if(heldOnly) items.push('Held quote outside the engine band. Size and history only. Its 40% of flow is unanswered.');
+-    else add(own,.40,now.kinds.get(leg)?.kind);
++    else add(own,.40,kind?.kind);
+     const peers=now.peerBand??=peerBand(now);
+     let slots=peers.length;
+     for(const peer of peers)if(peer.key===leg)slots--;
+@@ -521,7 +536,6 @@
+     if(gross) meta.facts.badges=[...meta.facts.badges,{text:'Response through: signed-rate legs '+(100-viaPlain)+'% · unverified (old rule) '+viaPlain+'%',
+       tone:viaPlain?'need':'quiet'}].slice(0,10);
+     if(adjustedFuture) items.push('Futures · '+kindWord(now.futureKind.kind)+'. The feed carries queue classes for the futures and no signed rate, so its 25% rests on price following the queue alone.');
+-    const kind=now.kinds.get(leg);
+     if(kind) items.push('Class of the '+leg+' change · '+kindWord(kind.kind)+(kind.kind==='quiet'?' · no trade in the window, a valid zero':
+       kind.kind==='unverified'?' · signed prints not published':kind.buy!=null?' · engine rates buy '+kind.buy+'/s, sell '+kind.sell+'/s, averaged with a ten-second half-life, may include older prints':'')+'.');
+     items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${adjustedFuture===null?'missing':sign(adjustedFuture,0)}.`,
+@@ -1177,7 +1191,7 @@
+       interrupt();
+       return ()=>unavailable('Fresh market snapshot unavailable');
+     }
+-    const now=observe(s), shared=new Map();
++    const {now,endpoints}=observe(s), shared=new Map();
+     // Fix both comparison windows and the poll list at publication time.
+     // A later call to prepare cannot change an already prepared reading.
+     const prior=before(now,10), wings=before(now,60), polls=chains.slice(), path=[45,30,15].map(x=>before(now,x));
+@@ -1185,7 +1199,10 @@
+     const futureKind=judge(now.fut,prior?.fut,true);
+     const batch={...now,baseline:prior,changes:new Map(),kinds:new Map(),futureChange:futureKind.x,futureKind,
+       book:null,tracks:new Map()};
+-    if(prior)for(const [key,r] of now.rows){
++    if(prior)for(const [key,r] of endpoints){
++      // All input identities, including conflicting IDs well outside the
++      // band, were checked in heroRows. A rejected row never earns a vote.
++      if(r===null)continue;
+       const kind=judge(r,prior.rows.get(key));
+       // A carried ladder has no engine-signed prints. Keep the quote for
+       // the size/continuity check without awarding it an aggression vote.
+@@ -1199,7 +1216,7 @@
+       const c=a && a.expiry===s.w0 && finite(a.made) && a.made<=now.t && a.context;
+       if(c?.depth && typeof c.depth==='object' && R?.bookEvents){
+         const subset={}, signed=new Map();
+-        for(const [key,r] of now.rows){
++        for(const [key,r] of endpoints){
+           if(!r||r.observerHeld)continue;
+           const name=key.slice(0,-2)+'|'+key.slice(-2);
+           if(c.depth[name]) subset[name]=c.depth[name];
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -875,7 +875,31 @@
+     // Legacy observations can omit both IDs. One missing endpoint is ambiguous.
+     return a===undefined && b===undefined || Number.isSafeInteger(a) && a>=0 && a===b;
+   }
+-  function evaluate(s, side, strike, base,display,flows,kept,brief) {
++  // On a wide publication, resolve all raw contract and token conflicts
++  // once. This differs from the narrower flow map. A malformed row still
++  // invalidates a matching token, and duplicate contracts stay ambiguous.
++  const candidateLimit=16;
++  function quoteIndex(rows) {
++    const CE=new Map(),PE=new Map(),ids=new Map();
++    for(let i=0;i<rows.length;i++){
++      const row=rows[i];
++      if(!row)continue;
++      const side=row.rr==='CE'?CE:row.rr==='PE'?PE:null;
++      // Only the candidate prefix needs an index. Look through the tail
++      // for conflicts, including tokens on malformed and opposite rows.
++      if(side){
++        if(side.has(row.strike))side.set(row.strike,null);
++        else if(i<candidateLimit)side.set(row.strike,row);
++      }
++      if(Number.isSafeInteger(row.id) && row.id>=0){
++        const seen=ids.get(row.id);
++        if(seen!==undefined && seen!==row)ids.set(row.id,null);
++        else if(i<candidateLimit)ids.set(row.id,row);
++      }
++    }
++    return {CE,PE,ids};
++  }
++  function evaluate(s, side, strike, base,display,flows,kept,brief,index) {
+     // The presentation total is rounded to rupees. Use the same paise and
+     // full lots as config.all_in_lots. Older publishers omit capital_exact.
+     const pos=s.pos, lot=s.lot_size, book=s.book;
+@@ -883,7 +907,12 @@
+     // A duplicate invalidates the contract even when the two rows look
+     // identical. Distinguish it from absence for the off-band held quote.
+     let h=null, matched=false;
+-    if(Array.isArray(s.heroes)){
++    const indexed=index && (side==='CE'||side==='PE') && Number.isFinite(strike) && index[side].has(strike);
++    if(indexed){
++      const row=index[side].get(strike);
++      matched=row!==undefined;
++      h=row??null;
++    }else if(Array.isArray(s.heroes)){
+       for(const row of s.heroes){
+         if(row?.rr!==side || row.strike!==strike)continue;
+         if(matched){h=null;break;}
+@@ -897,7 +926,8 @@
+     }
+     const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
+       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
+-        Number.isSafeInteger(h.id) && h.id>=0 && !s.heroes.some(r=>r!==h && r?.id===h.id)) ? h : null;
++        Number.isSafeInteger(h.id) && h.id>=0 &&
++        (indexed?index.ids.get(h.id)===h:!s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
+     const ask=quote?.ask, paise=Math.round(ask*100);
+     const qty=pos ? pos.qty : valid(capital) && capital>0 && Number.isSafeInteger(lot) && lot>0 && valid(ask) && paise>0
+       ? Math.floor(Math.abs(ask*100-paise)>1e-7 ? capital/(lot*ask) : Math.round(capital*100)/(lot*paise))*lot : null;
+@@ -1259,20 +1289,25 @@
+           flows=(_,rr,aux)=>batch(rr,aux);
+         }
+       }catch{flows=null;}
+-      const current=evaluate(s,focus,strike,base,true,flows,kept,brief);
++      const index=!pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
++      const current=evaluate(s,focus,strike,base,true,flows,kept,brief,index);
+       let other=null;
+       if (!pos) {
+         const opp=focus==='CE'?'PE':'CE', otherBase=shared(s,opp,stockFrame);
+         // Keep a display matrix for each ATM side in observer snapshots.
+-        other=evaluate(s,opp,s.atm,otherBase,!!window.evidenceObserver,flows,kept,brief);
++        other=evaluate(s,opp,s.atm,otherBase,!!window.evidenceObserver,flows,kept,brief,index);
+         if(!other.text && !brief)other.text=describe(other);
+         if (fresh) {
+           const data=new Map();
+-          for (const h of (s.heroes || []).slice(0,16)) {
++          const candidates=(s.heroes || []).slice(0,candidateLimit);
++          // These exact source rows are sufficient for a later pre-signal
++          // vector. Every candidate's first matching quote is in this prefix.
++          if(window.observerInputs?.state===s)window.observerInputs.candidateRows=candidates;
++          for (const h of candidates) {
+             if (!['CE','PE'].includes(h?.rr) || !valid(h.strike)) continue;
+             const view=h.rr===focus ? current : other;
+             // Only visible readings need a copy of the two anchor tables.
+-            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept);
++            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index);
+             data.set(contract(s,h.rr,h.strike),r);
+           }
+           frames.push({at:now,data});
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -22,13 +22,19 @@
+   const units=n=>Number.isSafeInteger(n)&&n>0;
+   const freshContract=(s,h)=>validQuote(h)&&units(h.strike)&&h.strike%50===0&&rights.includes(h.rr)&&
+     (h.expiry==null||h.expiry===s.w0)&&(h.key==null||h.key===contract(s,h));
++  const wideSources=new WeakMap();
+   function heroMap(s){
+     const frame=window.observerInputs;
+     if(frame && frame.state===s && frame.quotes)return frame.quotes;
+     const byKey=new Map();
+-    // Keep explicit rejections in the map. A conflicting published row
+-    // must never fall through to the outside-band estimate.
+-    for(const [leg,h] of window.ApexFlows?.heroRows?.(s)||[]){
++    // A wide observer frame can have hundreds of rejected keys. Leave
++    // these in the validated input map instead of rebuilding each key
++    // with a separator. heldQuote checks both maps before any fallback.
++    const raw=window.ApexFlows?.heroRows?.(s);
++    const wide=frame?.state===s && raw instanceof Map && raw.size>16;
++    if(wide)wideSources.set(byKey,raw);
++    for(const [leg,h] of raw||[]){
++      if(wide && h===null)continue;
+       if(typeof leg!=='string'||!/^\d+(CE|PE)$/.test(leg))continue;
+       byKey.set(leg.slice(0,-2)+'|'+leg.slice(-2),freshContract(s,h)?h:null);
+     }
+@@ -155,14 +161,9 @@
+     for(let i=0;i<15;i++){const m=(lo+hi)/2;if(value(m)>=cost)hi=m;else lo=m;}
+     return Math.ceil(hi*10)/10;
+   }
+-  function scenarios(s,byKey,ctx,old){
+-    const at=s.atm,remaining=minutesLeft(s),horizon=remaining!=null&&remaining>=5;
+-    // The futures move already observed over the last minute, or null.
+-    const last=positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
+-    const moved=last!=null&&positive(old?.px)&&old.t<=s.published_s?price(last-old.px):null;
+-    // Positive quantity means hypothetical long. Price to close each leg
+-    // at the same side of the spread at both endpoints.
+-    const legs={
++  // The template definitions never contain a price or leave this closure.
++  // Positive quantities close on the bid, negative quantities on the ask.
++  const scenarioTemplates=Object.entries({
+       'Short call':[[0,'CE',-1]],'Short put':[[0,'PE',-1]],
+       'Straddle':[[0,'CE',-1],[0,'PE',-1]],
+       'Strangle':[[-1,'PE',-1],[1,'CE',-1]],
+@@ -174,23 +175,28 @@
+       'Put ratio 1×2':[[0,'PE',1],[-1,'PE',-2]],
+       'Asymmetric short strangle':[[0,'PE',-1],[2,'CE',-1]],
+       'Delta-hedged straddle':[[0,'CE',-1],[0,'PE',-1]]
+-    };
+-    const shifts=[-100,-50,50,100], result=[];
+-    for(const [name,list] of Object.entries(legs)){
+-      const parts=list.map(([step,rr,n])=>[byKey.get(id(at+50*step,rr)),n]);
++  }).map(([name,list])=>({name,list,protectedSpread:/credit spread|condor|butterfly/.test(name)}));
++  function scenarios(s,byKey,ctx,old){
++    const at=s.atm,remaining=minutesLeft(s),horizon=remaining!=null&&remaining>=5;
++    // The futures move already observed over the last minute, or null.
++    const last=positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
++    const moved=last!=null&&positive(old?.px)&&old.t<=s.published_s?price(last-old.px):null;
++    const shifts=[-100,-50,50,100], result=[],losses=[0,0,0,0],observed=[0,0,0,0];
++    for(const {name,list,protectedSpread} of scenarioTemplates){
++      const legs=list.map(([step,rr,n])=>[id(at+50*step,rr),n]);
++      const parts=legs.map(([k,n])=>[byKey.get(k),n]);
+       const covered=horizon&&parts.every(([h])=>greek(s,h));
+       const net=covered?parts.reduce((v,[h,n])=>v+n*h.delta,0):null;
+-      const protectedSpread=/credit spread|condor|butterfly/.test(name);
+-      const pnl=shifts.map(x=>{
++      const pnl=shifts.map((x,i)=>{
+         if(!covered)return null;
+         let change=0;
+-        const marks=[];
++        const marks=protectedSpread?[]:null;
+         for(const [h,n] of parts){
+           const start=n>0?h.bid:h.ask;
+           const delta=Math.max(-start,move(h,x,5,1));
+           if(!ok(delta))return null;
+           change+=n*delta;
+-          marks.push([h,n,start+delta]);
++          if(marks)marks.push([h,n,start+delta]);
+         }
+         // Independent local expansions can invert a protected spread.
+         // Allow the observed spread uncertainty, never extrapolate beyond it.
+@@ -199,16 +205,16 @@
+           const uncertainty=h.ask-h.bid+long.ask-long.bid;
+           if(px-lx < -uncertainty || px-lx>Math.abs(long.strike-h.strike)+uncertainty)return null;
+         }
+-        return price(change-(name==='Delta-hedged straddle'?x*net:0));
++        const value=price(change-(name==='Delta-hedged straddle'?x*net:0));
++        if(ok(value)){observed[i]++;if(value<0)losses[i]++;}
++        return value;
+       });
+-      result.push({name,pnl,legs:list.map(([step,rr,n])=>[id(at+50*step,rr),n]),
++      result.push({name,pnl,legs,
+         initialDelta:price(net),why:!horizon?'Five minutes exceed session or expiry':!covered?'Missing fresh leg':
+           pnl.some(x=>x==null)?'Projection outside spread bounds':null});
+     }
+     // An outright calendar needs a second live maturity. Use only the
+     // short-leg mark with the *observed* matched farther leg over 60s.
+-    const losses=shifts.map((x,i)=>result.filter(r=>ok(r.pnl[i])&&r.pnl[i]<0).length);
+-    const observed=shifts.map((_,i)=>result.filter(r=>ok(r.pnl[i])).length);
+     // Which templates lose if the move already seen extends to the nearest
+     // 50-point column. A projection from templates, never an observed position.
+     const column=moved==null||Math.abs(moved)<5?null:shifts.indexOf(moved>0?50:-50);
+@@ -500,6 +506,8 @@
+   function heldQuote(s,byKey,c,made){
+     const p=s.pos,k=id(p.strike,p.rr);
+     if(byKey.has(k))return byKey.get(k);
++    const raw=wideSources.get(byKey);
++    if(raw && /^\d+\|(CE|PE)$/.test(k) && raw.get(k.replace('|',''))===null)return null;
+     if(!positive(p.strike)||Math.abs(p.strike-s.atm)<=100||!rights.includes(p.rr)||
+         p.key!==contract(s,p)||p.expiry&&p.expiry!==s.w0||
+         s.heroes?.some(h=>h?.key===p.key||p.id!=null&&p.id===h?.id))return null;

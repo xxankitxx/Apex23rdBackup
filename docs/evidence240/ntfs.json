@@ -1,0 +1,100 @@
+[
+  {
+    "end": "2026-12-29T15:42:23",
+    "intervalSeconds": 3603.581,
+    "io": "File flush",
+    "meanMs": 7.080714,
+    "maxMs": 239.4001
+  },
+  {
+    "end": "2026-12-29T15:42:23",
+    "intervalSeconds": 3603.581,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.578514,
+    "maxMs": 42.6581
+  },
+  {
+    "end": "2026-12-29T14:42:19",
+    "intervalSeconds": 3602.43,
+    "io": "File flush",
+    "meanMs": 14.776183,
+    "maxMs": 233.8152
+  },
+  {
+    "end": "2026-12-29T14:42:19",
+    "intervalSeconds": 3602.43,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.603638,
+    "maxMs": 226.1826
+  },
+  {
+    "end": "2026-12-29T13:42:17",
+    "intervalSeconds": 3602.029,
+    "io": "File flush",
+    "meanMs": 13.663445,
+    "maxMs": 182.5877
+  },
+  {
+    "end": "2026-12-29T13:42:17",
+    "intervalSeconds": 3602.029,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.657563,
+    "maxMs": 36.5986
+  },
+  {
+    "end": "2026-12-29T12:42:15",
+    "intervalSeconds": 3604.071,
+    "io": "File flush",
+    "meanMs": 11.530974,
+    "maxMs": 147.0452
+  },
+  {
+    "end": "2026-12-29T12:42:15",
+    "intervalSeconds": 3604.071,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.648561,
+    "maxMs": 82.492
+  },
+  {
+    "end": "2026-12-29T11:42:11",
+    "intervalSeconds": 3604.237,
+    "io": "File flush",
+    "meanMs": 7.026713,
+    "maxMs": 114.4205
+  },
+  {
+    "end": "2026-12-29T11:42:11",
+    "intervalSeconds": 3604.237,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.443001,
+    "maxMs": 131.7266
+  },
+  {
+    "end": "2026-12-29T10:42:06",
+    "intervalSeconds": 3602.038,
+    "io": "File flush",
+    "meanMs": 2.947424,
+    "maxMs": 61.0765
+  },
+  {
+    "end": "2026-12-29T10:42:06",
+    "intervalSeconds": 3602.038,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.176642,
+    "maxMs": 1209.4853
+  },
+  {
+    "end": "2026-12-29T09:42:04",
+    "intervalSeconds": 3600.304,
+    "io": "File flush",
+    "meanMs": 3.096774,
+    "maxMs": 51.5394
+  },
+  {
+    "end": "2026-12-29T09:42:04",
+    "intervalSeconds": 3600.304,
+    "io": "Write: NonPaging, Cached, Sync",
+    "meanMs": 0.304118,
+    "maxMs": 20.0518
+  }
+]

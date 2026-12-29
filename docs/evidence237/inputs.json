@@ -1,0 +1,17 @@
+[
+  "apex/session_evidence.cjs",
+  "apex/static/insight-levels.js",
+  "apex/static/insight-stocks.js",
+  "apex/static/insight-flows.js",
+  "apex/static/insight-model.js",
+  "apex/static/insight-research.js",
+  "apex/static/insight-extremes.js",
+  "apex/static/sr-history.js",
+  "apex/static/sr-paper.js",
+  "apex/static/sr-level-books.js",
+  "apex/static/premium-lab.js",
+  "apex/static/discovery234.js",
+  "apex/static/execution234.js",
+  "apex/static/forward234.js",
+  "tests/observer187.cjs"
+]

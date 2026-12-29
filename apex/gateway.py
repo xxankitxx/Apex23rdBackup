@@ -4,8 +4,9 @@ GATEWAY process — serves the dashboard and pushes ticks to the browser.
   /                 the dashboard (static files)
   /api/instruments  the instrument list (id -> contract)
   /api/state        the engine's latest state (JSON)
-  /ws/ticks         Latest quotes. The dashboard requests a 4 ms poll while
-                    unchanged clients keep their 20 ms interval. Sends
+  /ws/ticks         Latest quotes. The dashboard requests a 4 ms poll period,
+                    including processing and send time. Older fast clients
+                    wait 4 ms after processing and other clients 20 ms. Sends
                     only rows whose seqlock counter changed, as compact arrays
                     [id, ltp, bid, ask, bqty, aqty, ttq, oi, age_ms]
                     plus an optional sampling clock. The table retains one
@@ -93,11 +94,19 @@ def attach():
 def latest_state() -> bytes:
     global LAST_STATE
     global LAST_OK
-    _, data = B.read()
+    sequence, data = B.read()
     if data:
         LAST_STATE = data
         m = _OK_RE.search(data)
         LAST_OK = None if not m or m.group(1) == b"null" else float(m.group(1))
+        # Only a wake hint on an existing state read. Neither the tick socket
+        # nor the engine is involved. A failed hint leaves periodic polling.
+        recorder = globals().get("OBSERVER")
+        if recorder is not None:
+            try:
+                recorder.notify_state(sequence)
+            except Exception:
+                pass
     return LAST_STATE
 
 
@@ -436,12 +445,16 @@ async def _ticks_pump(ws: WebSocket):
     # sampling, before encoding, socket queues and the browser's event loop.
     options = getattr(ws, "query_params", {})
     clocked = options.get("clock") == "1"
-    interval = 0.004 if clocked and options.get("fast") == "1" else 0.02
+    fast = clocked and options.get("fast") == "1"
+    cadence = fast and options.get("cadence") == "1"
+    interval = 0.004 if fast else 0.02
+    age_digits = 3 if cadence else 1
     sent = np.zeros(config.MAX_ROWS, dtype=np.uint64)
     last_g = -1
     registry = None
     last_hdr = 0.0
     while True:
+        started = time.monotonic() if cadence else None
         g = int(T.c("gseq"))
         if g != last_g:
             last_g = g
@@ -453,7 +466,10 @@ async def _ticks_pump(ws: WebSocket):
             seq = rows["seq"].copy()
             ch = np.nonzero((seq != sent) & ((seq & 1) == 0))[0]
             if ch.size:
-                r = rows[ch]                                   # copy
+                # The shared table is a flat ndarray of packed numeric rows.
+                # take copies each selected row as a block, rather than copying
+                # the structured fields one at a time. Keep both sequence reads.
+                r = rows.take(ch) if type(rows) is np.ndarray else rows[ch]
                 seq2 = rows["seq"][ch]                         # C-40: re-check after the copy
                 good = seq2 == seq[ch]
                 if not good.all():                             # torn: leave unsent, the writer's
@@ -464,12 +480,14 @@ async def _ticks_pump(ws: WebSocket):
                     last_g = -1
                 elif ch.size:
                     sent[ch] = seq[ch]
-                    now = T.now_ns()
+                    # Read wall time first so a scheduling pause between the
+                    # two clocks cannot give an older quote a newer timestamp.
                     sampled_s = time.time_ns() / 1e9 if clocked else None
+                    now = T.now_ns()
                     age = (now - r["recv_ns"]) / 1e6
                     # Convert the already verified private columns once. Keep
                     # Python rounding, row order and the per-client sent sequence.
-                    out = [[i, _n(px), _n(b), _n(a), _n(bq), _n(aq), _n(q), _n(oi), round(dt, 1)]
+                    out = [[i, _n(px), _n(b), _n(a), _n(bq), _n(aq), _n(q), _n(oi), round(dt, age_digits)]
                            for i, px, b, a, bq, aq, q, oi, dt in zip(
                                ch.tolist(), r["ltp"].tolist(), r["bid"].tolist(), r["ask"].tolist(),
                                r["bqty"].tolist(), r["aqty"].tolist(), r["ttq"].tolist(),
@@ -482,7 +500,10 @@ async def _ticks_pump(ws: WebSocket):
         if t - last_hdr >= 1.0:
             last_hdr = t
             T.set("gateway_hb_ns", time.time_ns())
-        await asyncio.sleep(interval)
+        # Charge the conversion and socket send to this poll, not the next.
+        # No catch-up loop, extra subscription or spin even if a send stalls.
+        delay = interval if started is None else max(0.001, interval - (t - started))
+        await asyncio.sleep(delay)
 
 
 @app.websocket("/ws/state")
@@ -508,6 +529,14 @@ async def _state_pump(ws: WebSocket):
 
 def _n(x, _inf=float("inf")):
     x = float(x)
+    # Quantities and most prices already have their wire precision. Require
+    # an exact round trip for cents. Leave ties and non-finite values below.
+    if x.is_integer():
+        return x
+    if -1e9 < x < 1e9:
+        cents = x * 100
+        if cents.is_integer() and cents / 100 == x:
+            return x
     return round(x, 2) if -_inf < x < _inf else None
 
 
@@ -570,12 +599,24 @@ def evidence():
     started = observer.started_ns
     tag = getattr(observer, "worker_tag", None)
     try:
-        with (observer.directory() / "current.json").open("rb") as f:
-            updated = os.fstat(f.fileno()).st_mtime_ns
-            if updated < started:
-                headers["X-Apex-Observer"] = "starting"
-                return Response(status_code=503, headers=headers)
-            data = f.read(1_500_001)
+        # On Windows the worker can be refused a rename while this handle
+        # is open. Use the existing fstat and one bounded raw read. Avoid
+        # allocating 1.5 MB per poll or building a response with the file open.
+        windows = os.name == "nt"
+        with (observer.directory() / "current.json").open("rb", buffering=0 if windows else -1) as f:
+            meta = os.fstat(f.fileno())
+            stale = meta.st_mtime_ns < started
+            data = None
+            if not stale:
+                if not windows:
+                    data = f.read(1_500_001)
+                elif 0 < meta.st_size <= 1_500_000:
+                    data = f.read(meta.st_size + 1)
+        if stale:
+            headers["X-Apex-Observer"] = "starting"
+            return Response(status_code=503, headers=headers)
+        if windows and data is not None and len(data) != meta.st_size:
+            data = None  # short read or changed file, never serve a partial snapshot
         if not data or len(data) > 1_500_000 or observer.started_ns != started or observer.status != state:
             headers["X-Apex-Observer"] = "unavailable"
             return Response(status_code=503, headers=headers)

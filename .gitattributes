@@ -1,0 +1,42 @@
+# Keep the generated receipts and reversible patches byte-for-byte intact.
+docs/evidence23[4-9]/** -text
+docs/evidence24[0-3]/** -text
+
+# Reproduce the source bytes attested by the Doc 243 offline verifier.
+# All other paths retain the repository's usual checkout preferences.
+/apex/engine_main.py text eol=crlf
+/apex/evidence_recorder.py text eol=crlf
+/apex/forecast_lab/live.py text eol=lf
+/apex/gateway.py text eol=crlf
+/apex/host_perf.py text eol=lf
+/apex/publication.py text eol=lf
+/apex/session_evidence.cjs text eol=crlf
+/apex/static/app.js text eol=crlf
+/apex/static/discovery234.js text eol=lf
+/apex/static/execution234.js text eol=lf
+/apex/static/forward234.js text eol=lf
+/apex/static/insight-extremes.js text eol=lf
+/apex/static/insight-flows.js text eol=crlf
+/apex/static/insight-levels.js text eol=crlf
+/apex/static/insight-model.js text eol=crlf
+/apex/static/insight-research.js text eol=crlf
+/apex/static/insight-stocks.js text eol=crlf
+/apex/static/premium-lab.js text eol=lf
+/apex/static/sr-history.js text eol=crlf
+/apex/static/sr-level-books.js text eol=crlf
+/apex/static/sr-paper.js text eol=lf
+/research/audits/adapter243.ps1 text eol=lf
+/research/audits/compile243.py text eol=lf
+/research/audits/encoder243.cjs text eol=lf
+/research/audits/entry243.py text eol=lf
+/research/audits/lab243_private.py text eol=lf
+/research/audits/labcopy243.py text eol=lf
+/research/audits/paired243.py text eol=lf
+/research/audits/pressure243.py text eol=lf
+/research/audits/verify243.py text eol=lf
+/run_apex.py text eol=crlf
+/tests/cost243.cjs text eol=lf
+/tests/depth243.cjs text eol=crlf
+/tests/observer187.cjs text eol=crlf
+/tests/record243.cjs text eol=lf
+/tests/test_lab243.py text eol=lf

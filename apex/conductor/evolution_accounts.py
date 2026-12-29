@@ -845,7 +845,7 @@ def _coverage(saved, day):
     return {side: _quote_summary(rows) for side, rows in sides.items()}
 
 
-def analyze(data_dir, day, participants=()):
+def analyze(data_dir, day, participants=(), *, calibration_paths=False):
     """Summarise saved results for one date. Never infer an idle day from absence."""
     if date.fromisoformat(day).isoformat() != day:
         raise ValueError("Expected ISO trading day")
@@ -979,5 +979,10 @@ def analyze(data_dir, day, participants=()):
     if coverage:
         affected = sum(bool(accounts[n]["coverage_issues"]) for n in (participants or selected))
         issues.append(f'Account journals with gaps over three minutes · {affected}. Check coverage.')
-    return dict(highlights=highlights, issues=issues, coverage_issues=coverage, metrics=metrics, cases=cases,
-                accounts={n: accounts[n] for n in selected}, shadow=shadow, details=details)
+    result = dict(highlights=highlights, issues=issues, coverage_issues=coverage, metrics=metrics, cases=cases,
+                  accounts={n: accounts[n] for n in selected}, shadow=shadow, details=details)
+    if calibration_paths:
+        # Private, in-memory handoff to the nightly calculation. Never put the
+        # full records in details, the sealed snapshot or the dashboard.
+        result["_calibration_paths"] = {n: paths[n] for n in selected}
+    return result

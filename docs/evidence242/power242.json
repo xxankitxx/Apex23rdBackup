@@ -1,0 +1,137 @@
+[
+  {
+    "setting": "CPMINCORES",
+    "AC": 4,
+    "DC": 4
+  },
+  {
+    "setting": "CPMINCORES1",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PERFEPP",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PERFEPP1",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PERFEPP2",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "THROTTLING",
+    "AC": 2,
+    "DC": 2
+  },
+  {
+    "setting": "PERFBOOSTPOL",
+    "AC": 100,
+    "DC": 100
+  },
+  {
+    "setting": "PERFDUTYCYCLING",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "IDLEDISABLE",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PROCFREQMAX",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PROCFREQMAX1",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PROCFREQMAX2",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "HETEROPOLICY",
+    "AC": 0,
+    "DC": 0
+  },
+  {
+    "setting": "PROCTHROTTLEMIN",
+    "AC": 100,
+    "DC": 5
+  },
+  {
+    "setting": "PROCTHROTTLEMIN1",
+    "AC": 100,
+    "DC": 5
+  },
+  {
+    "setting": "PROCTHROTTLEMIN2",
+    "AC": 100,
+    "DC": 5
+  },
+  {
+    "setting": "PERFAUTONOMOUS",
+    "AC": 1,
+    "DC": 1
+  },
+  {
+    "setting": "SCHEDPOLICY",
+    "AC": 5,
+    "DC": 5
+  },
+  {
+    "setting": "SYSCOOLPOL",
+    "AC": 1,
+    "DC": 1
+  },
+  {
+    "setting": "SHORTSCHEDPOLICY",
+    "AC": 5,
+    "DC": 5
+  },
+  {
+    "setting": "PROCTHROTTLEMAX",
+    "AC": 100,
+    "DC": 100
+  },
+  {
+    "setting": "PROCTHROTTLEMAX1",
+    "AC": 100,
+    "DC": 100
+  },
+  {
+    "setting": "PROCTHROTTLEMAX2",
+    "AC": 100,
+    "DC": 100
+  },
+  {
+    "setting": "PERFBOOSTMODE",
+    "AC": 2,
+    "DC": 2
+  },
+  {
+    "setting": "PERFAUTONOMOUSWINDOW",
+    "AC": 30000,
+    "DC": 30000
+  },
+  {
+    "setting": "CPMAXCORES",
+    "AC": 100,
+    "DC": 100
+  },
+  {
+    "setting": "CPMAXCORES1",
+    "AC": 100,
+    "DC": 100
+  }
+]

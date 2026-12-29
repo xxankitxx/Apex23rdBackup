@@ -1,0 +1,18 @@
+levels237 PASS S/R levels, both directions, interruption, quote identity and size · identical to baseline
+
+width238 PASS wide option rejection, ATM change, queue history, seller projections on 31 generated states · 372 readings and all scenarios identical to reference
+
+observer238 PASS 30 wide quote scenarios with entry, sale and alias guards · identical snapshots and normalized rows
+PASS off-band explicit rejection, missing-row fallback and fresh invalidation
+
+live239 {"cases":12,"ordinaryFrames":16,"original":{"draws":16,"lineTo":89712},"updated":{"draws":0,"lineTo":0}}
+
+held239 PASS {"closed":0,"delayed":false,"snapshots":45,"before":{"reviews":41,"calls":95,"matches":124,"paragraphs":42,"retained":null},"after":{"reviews":41,"calls":43,"matches":83,"paragraphs":12,"retained":null}}
+PASS {"closed":25,"delayed":false,"snapshots":45,"before":{"reviews":1066,"calls":95,"matches":2297,"paragraphs":42,"retained":1025},"after":{"reviews":41,"calls":43,"matches":86,"paragraphs":12,"retained":0}}
+PASS {"closed":25,"delayed":true,"snapshots":46,"before":{"reviews":1066,"calls":95,"matches":2297,"paragraphs":42,"retained":1025},"after":{"reviews":41,"calls":43,"matches":86,"paragraphs":12,"retained":0}}
+
+sample239 PASS flat 180 samples identical to reference {"untimed":40,"n":140,"order":"p50 p95 p99 max ms","prior":[2.0847,5.9491,8.4465,8.5719],"next":[1.6297,5.1871,10.5281,10.9596]}
+PASS held 180 samples identical to reference {"untimed":40,"n":140,"order":"p50 p95 p99 max ms","prior":[1.8133,3.5132,8.3213,9.4712],"next":[1.421,3.6001,7.9659,14.1008]}
+PASS 121 irregular microstructure windows
+PASS 750 changing, repeated and missing five-level ladder comparisons
+

@@ -1,0 +1,15 @@
+{
+  "research/audits/adapter243.ps1": "0e99e112712df096e87ebdeabdb84a87ff5de44aa066964ba55785065de12f43",
+  "research/audits/compile243.py": "427992b6dc83120c2e55edb20a1d64b475a76cfb5f4ac48879c5b0ccf76f9687",
+  "research/audits/encoder243.cjs": "a084009cb97083dbcac7f17695e1f055e40460dda1d64a48859e2cb6116125bf",
+  "research/audits/entry243.py": "e73b5163504890537a749f037766439d6717c4851ad47370b2bfa80a764d2d9a",
+  "research/audits/lab243_private.py": "35d22c6e916c0a927020017adffd20ddacad7fed7b6ecf4f829b694318d2acc2",
+  "research/audits/labcopy243.py": "bf88b510f975328ef38839b57380023e231bfc9b44db178459fb3a67e040984b",
+  "research/audits/paired243.py": "e7dbfed99fae4d4ab4400edfc3472ba500d8b67a3398ce7a479a4174e97d617e",
+  "research/audits/pressure243.py": "b612f86d0560183e2dd09d0584b214aaa74797457716c68412e2a39c9c50d0db",
+  "research/audits/verify243.py": "8b4df362c485cce444f1c4a16e8cb75102dc8dca736121d85591594177c731e6",
+  "tests/cost243.cjs": "7b41cae9b77b307b7079b20ed74528694392af8f519478133651457afb2c55b0",
+  "tests/depth243.cjs": "c534dcaf29f318428be522c26b2c2fbb4300fcf8ef204f7aa91f3ca3645f2233",
+  "tests/record243.cjs": "c2ddb68976d72dd90213b76c89b626da34c067d204f011bec369579fe75b2215",
+  "tests/test_lab243.py": "6d59df2ef2f888bc1cc07750b40e1f59b8c6528286748e76657e5aa40656746e"
+}

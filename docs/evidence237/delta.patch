@@ -1,0 +1,404 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -27,15 +27,20 @@
+   const stageNames=['parse','files','calc','sample','row','snapshot'];
+   let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
+   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+-  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage()});
+-  let tally=freshTally();
++  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),
++    steady:{worst:0},over20:0,over40:0,over200:0});
++  let tally=freshTally(),firstState=true;
+   // Deliveries are asynchronous. Report only the collection time actually
+   // observed *inside* the worst handler interval. Never force collection
+   // or synchronously inspect the heap on the quote path.
+   let collections=null;
+   if(typeof process.on==='function')try{
+     const {PerformanceObserver}=require('node:perf_hooks');
+-    collections=new PerformanceObserver(events=>overlap(tally,events.getEntries()));
++    collections=new PerformanceObserver(events=>{
++      const entries=events.getEntries();
++      overlap(tally,entries);
++      overlap(tally.steady,entries);
++    });
+     collections.observe({entryTypes:['gc']});
+   }catch{collections=null;}
+   // A sub-second pause can cross a publication interval. Keep the timings
+@@ -60,10 +65,21 @@
+     try{if(t.cpu){const c=process.cpuUsage(t.cpu);cpu=' · whole process CPU '+((c.user+c.system)/1000/secs).toFixed(0)+' ms';}}catch{}
+     if(t.n)note('work over '+Math.round(secs)+' s: '+t.n+' publications, '+t.rows+' rows · elapsed ms a second: '+
+       stageNames.map((k,i)=>k+' '+(t.stage[i]/secs).toFixed(1)).join(', ')+', all '+(t.total/secs).toFixed(1)+cpu+
+-      ' · slowest publication '+t.worst.toFixed(0)+' ms'+peakParts(t)+heap());
++      ' · slowest publication '+t.worst.toFixed(0)+' ms'+peakParts(t)+
++      (t.steady.peak && t.steady.peak!==t.peak?
++        ' · after first '+t.steady.worst.toFixed(1)+' ms'+peakParts(t.steady):'')+
++      ' · states >=20/40/200 ms '+t.over20+'/'+t.over40+'/'+t.over200+heap());
+     tally=freshTally();
+   }
+   // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
++  function retainPeak(target,tm,line,total){
++    target.worst=total;target.peak=tm;
++    if(collections){
++      target.until=performance.now();target.from=target.until-total;target.gcMs=0;
++    }
++    const tab=line.indexOf('\t'),seq=tab>0&&tab<=16?Number(line.slice(0,tab)):NaN;
++    target.seq=Number.isSafeInteger(seq)?seq:line.startsWith('anchors\t')?'anchors':'unknown';
++  }
+   function account(tm,line){
+     const end=mono(),total=end-tm[0];
+     let prev=tm[0],parts='';
+@@ -73,14 +89,16 @@
+       prev=tm[i];
+     }
+     tally.n++;tally.total+=total;served++;
+-    if(total>tally.worst){
+-      tally.worst=total;tally.peak=tm;
+-      if(collections){
+-        tally.until=performance.now();tally.from=tally.until-total;tally.gcMs=0;
+-      }
+-      const tab=line.indexOf('\t'),seq=tab>0&&tab<=16?Number(line.slice(0,tab)):NaN;
+-      tally.seq=Number.isSafeInteger(seq)?seq:line.startsWith('anchors\t')?'anchors':'unknown';
+-    }
++    // Anchors arrive on their own line. Only an accepted state reaches
++    // the file phase. Keep cold module setup from masking a later stall.
++    if(tm[2]){
++      if(total>=20)tally.over20++;
++      if(total>=40)tally.over40++;
++      if(total>=200)tally.over200++;
++      if(!firstState && total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
++      firstState=false;
++    }
++    if(total>tally.worst)retainPeak(tally,tm,line,total);
+     if(total<=1000)return;
+     slowEnd=end;
+     // Every one of the first ten, then one a minute with the number held back.
+@@ -530,6 +548,7 @@
+       (a.peak==null||Array.isArray(a.peak.values)&&a.peak.values.length===6&&Number.isFinite(a.peak.netRs)&&a.peak.at<=at);
+   }
+   function startDay(day,now){
++    firstState=true;
+     session=day;extremes.reset();recentSR.reset();stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
+     // A regressive first delivery must not discard the recovered watermark.
+     // Never restore an invalid, future, wrong-build or other-session snapshot.
+@@ -643,6 +662,9 @@
+       const repeat=wrote===sec&&lastTx===tx&&lagValid===lastLagValid&&!terminal&&!s.pos&&
+         writtenRevision===calc.stageRevision()&&calc.idle?.()===true;
+       panelData(s,sec);
++      // Exactly one immutable publication. Share input validation between
++      // consumers, never account decisions, quote sizes or execution prices.
++      win.observerInputs={state:s,heroes:null,quotes:null,source:null};
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
+       // Every accepted publication, including a change between journal seconds.
+       // Persist both summaries with the next ordinary snapshot.
+@@ -845,7 +867,7 @@
+         if(sink)note('failure '+failures+(publishing?' writing the snapshot':'')+' · '+where(e));
+         else console.error('Observer failure',failures,e.name);
+       }
+-    }finally{account(tm,line);}
++    }finally{win.observerInputs=null;account(tm,line);}
+   });
+   lines.on('close',()=>{
+     collections?.disconnect();
+--- a/apex/static/insight-levels.js
++++ b/apex/static/insight-levels.js
+@@ -341,25 +341,35 @@
+     // Each break counts fully against the holds, each stall counts half.
+     const weight=t=>Math.exp(-(now - t) / TAU);
+     function rate(z, side) {
+-      const r = z.reactions.filter(v => v.side === side), f = z.fails.filter(v => v.side === side);
+-      let H=0, F=0, T=0, failed=0, stalled=0;
+-      for (const x of r) H += weight(x.t);
+-      for (const x of f) {
++      let H=0, F=0, T=0, failed=0, stalled=0, count=0, responseSum=0;
++      let known=null, last=null, lastTest=null;
++      // Keep the original summation order. In the stable chronological
++      // ordering, the last failure wins a tie with a hold at the same time.
++      for(const x of z.reactions){
++        if(x.side!==side)continue;
++        if(!count)known=x.t;
++        count++;last=x.t;
++        H+=weight(x.t);
++        responseSum=responseSum+.35*Math.min(x.travel/6,1)+.2/(1+x.delay/45);
++        if(!lastTest||x.t>=lastTest.t)lastTest=x;
++      }
++      for (const x of z.fails) {
++        if(x.side!==side)continue;
+         if (x.kind === 'timeout') { T += weight(x.t); stalled++; }
+         else { F += weight(x.t); failed++; }
++        if(!lastTest||x.t>=lastTest.t)lastTest=x;
+       }
+       const tests = H + F + .5 * T, distance = Math.abs(px - z.p);
+-      const lastTest = [...r,...f].sort((a,b) => a.t - b.t).pop();
+       const depth = tests ? 1 - Math.pow(.5,tests) : 0;
+-      const out = {z, side, distance, count:r.length, failed, stalled, tests, known:r.length ? r[0].t : null,
++      const out = {z, side, distance, count, failed, stalled, tests, known,
+         depth, reliability:depth, approach:lastTest?.speed ?? null, strength:null,
+-        last:r.length ? r[r.length - 1].t : null,
++        last,
+         lastTest:lastTest ? {t:lastTest.t, kind:lastTest.kind || 'held'} : null,
+         visit:z.touch !== null && z.arm === side ? z.touch : null};
+-      if (!r.length) return out;
+-      const age = now - r[r.length - 1].t;
+-      const response = r.reduce((sum,x) => sum + .35 * Math.min(x.travel / 6,1) + .2 / (1+x.delay/45),0) / r.length;
+-      const defence = (.2 + .25 * Math.min(r.length / 3,1) + response) * Math.exp(-age / TAU) * H / (H + F + .5 * T);
++      if (!count) return out;
++      const age = now - last;
++      const response = responseSum / count;
++      const defence = (.2 + .25 * Math.min(count / 3,1) + response) * Math.exp(-age / TAU) * H / (H + F + .5 * T);
+       out.strength = Math.round(100 * defence / (1 + distance / (6*z.w)));
+       return out;
+     }
+@@ -380,7 +390,12 @@
+     if (future) {
+       // Every level on the chart, tested or not, nearest first. The next
+       // obstacle in a direction is the nearest level strictly beyond price.
+-      d.ladder = d.zones.map(z => rate(z,px >= z.p ? 1 : -1));
++      // At equality the ladder shows support even if this zone has
++      // also acted as resistance. Reuse only the matching side.
++      d.ladder = d.zones.map(z => {
++        const side=px>=z.p?1:-1, tested=side>0?d.sup:d.res;
++        return tested?.z===z ? tested : rate(z,side);
++      });
+       d.up = d.ladder.find(v => v.z.p > px) || null;
+       d.down = d.ladder.find(v => v.z.p < px) || null;
+     }
+@@ -419,7 +434,38 @@
+   };
+   const tallyOf=v=>v.count+' / '+v.failed+' / '+v.stalled;
+   const lastSeen=v=>v.lastTest?stamp(v.lastTest.t)+' '+({held:'held',timeout:'stalled',gap:'broke unseen'}[v.lastTest.kind]||'broke'):null;
+-  function structure(s,side,now,source,more) {
++  // Both directions print the same futures ladder. The frame belongs to
++  // one evidence calculation. Only the formatting is shared. Each result
++  // still has its own table, headers and row arrays.
++  function futuresTable(d,sigma,frame){
++    const saved=frame?.futuresTable;
++    if(saved && saved.ladder===d.ladder && saved.sigma===sigma){
++      const t=saved.table;
++      return {title:t.title,note:t.note,head:t.head.slice(),rows:t.rows.map(r=>r.slice())};
++    }
++    const lost=[['oi','OI walls'],['avwap','AVWAP lines'],['depth','futures depth'],['volume','volume nodes (5 min of watching)']]
++      .filter(([k])=>!d.inputs[k]).map(([,name])=>name);
++    if(!d.inputs.prior)lost.push('prior-session high and low (not published)');
++    const high=[],low=[];
++    for(const v of d.ladder){
++      const group=v.z.p>d.px?high:low;
++      if(group.length<6)group.push(v);
++      if(high.length===6&&low.length===6)break;
++    }
++    const pick=high.concat(low).sort((a,b)=>b.z.p-a.z.p);
++    const table={title:'Nifty futures levels',
++      note:'Futures '+price(d.px)+(sigma?' · σ = '+price(sigma)+' pts per 15 s':' · volatility unavailable, distances in points only')+
++        ' · zone half-width '+price(d.w)+'. Only demonstrated levels score. Average-price lines and open-interest walls score in their own rows too. Failed = broken through, stalled = no escape in 90 s.'+
++        (lost.length?' Not available now · '+lost.join(', ')+'.':''),
++      head:['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Strength',
++        'Depth % · testing, not odds','Status'],
++      rows:pick.map(v=>[v.z.p,v.side>0?'support':'resistance',origin(v.z),stamp(v.z.created),v.distance,
++        sigma?v.distance/sigma:null,tallyOf(v),lastSeen(v),v.approach,v.strength,
++        Math.round(100*v.depth),standing(v)])};
++    if(frame)frame.futuresTable={ladder:d.ladder,sigma,table};
++    return table;
++  }
++  function structure(s,side,now,source,more,frame) {
+     let pos=0,neg=0,quality=0,matched=0,available=0,resolved=0;
+     let coveredFor=0,coveredAgainst=0,demonstrated=0;
+     const items=[],tested=[],active=new Set(),badges=[],tables=[],premiums=[];
+@@ -518,20 +564,7 @@
+         badges.push({text:'Watch restarted '+stamp(d.gapAt)+' after a gap · levels kept, retests restart',tone:'need'});
+       const visiting=d.ladder.find(v=>v.visit!==null);
+       if(visiting)badges.push({text:'Visit open at '+whole(visiting.z.p)+' since '+stamp(visiting.visit)+' · unresolved, no credit yet',tone:'need'});
+-      const lost=[['oi','OI walls'],['avwap','AVWAP lines'],['depth','futures depth'],['volume','volume nodes (5 min of watching)']]
+-        .filter(([k])=>!d.inputs[k]).map(([,name])=>name);
+-      if(!d.inputs.prior)lost.push('prior-session high and low (not published)');
+-      const pick=[...d.ladder.filter(v=>v.z.p>d.px).slice(0,6),...d.ladder.filter(v=>v.z.p<=d.px).slice(0,6)]
+-        .sort((a,b)=>b.z.p-a.z.p);
+-      tables.push({title:'Nifty futures levels',
+-        note:'Futures '+price(d.px)+(sigma?' · σ = '+price(sigma)+' pts per 15 s':' · volatility unavailable, distances in points only')+
+-          ' · zone half-width '+price(d.w)+'. Only demonstrated levels score. Average-price lines and open-interest walls score in their own rows too. Failed = broken through, stalled = no escape in 90 s.'+
+-          (lost.length?' Not available now · '+lost.join(', ')+'.':''),
+-        head:['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Strength',
+-          'Depth % · testing, not odds','Status'],
+-        rows:pick.map(v=>[v.z.p,v.side>0?'support':'resistance',origin(v.z),stamp(v.z.created),v.distance,
+-          sigma?v.distance/sigma:null,tallyOf(v),lastSeen(v),v.approach,v.strength,
+-          Math.round(100*v.depth),standing(v)])});
++      tables.push(futuresTable(d,sigma,frame));
+     }else{
+       // A look without a fresh futures price is an unobserved interval for
+       // that chart: its next sample restarts the rolling inputs and cannot
+@@ -1308,6 +1341,8 @@
+     return {through:data.through,rows};
+   }
+   function source(s) {
++    const frame=window.observerInputs;
++    if(frame && frame.state===s && frame.source)return frame.source;
+     let b=null, a=null, route='waiting', rank=-1;
+     const day=s.now.slice(0,10), when=s.published_s;
+     if(s.mode==='live' && s.feed==='LIVE') {
+@@ -1348,7 +1383,9 @@
+         }
+       }
+     }
+-    return {b,a,route};
++    const selected={b,a,route};
++    if(frame && frame.state===s)frame.source=selected;
++    return selected;
+   }
+   function mark(s,a,key,now) {
+     const pair=a.marks?.[key];
+@@ -1445,7 +1482,7 @@
+       return display ? extend(fitted,k) : fitted;
+     };
+     // A verified premium mark does not need the previous two sessions of AVWAP history.
+-    return {anchor:reading, structure:structure(s,side,now,first.source||first.pricesOnly,first)};
++    return {anchor:reading, structure:structure(s,side,now,first.source||first.pricesOnly,first,aux?.levelFrame)};
+   }
+   // Cross-market context reuses the retest algorithm on separate, bounded histories.
+   // It must never mutate the primary S/R budget or increment a vote twice.
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -60,9 +60,9 @@
+   // over five seconds late has no matched premium, never a later one.
+   function snapshot(s, t) {
+     const seen=heroRows(s), rows=new Map();
+-    if(s.pos?.mark_stale) seen.delete(s.pos.strike+s.pos.rr);
++    const exclude=s.pos?.mark_stale?s.pos.strike+s.pos.rr:null;
+     for(const [leg,r] of seen)
+-      if(quote(r)) rows.set(leg,{id:r.id,bid:r.bid,ask:r.ask,age_s:r.age_s,iv:r.iv,vega:r.vega,ttq:r.ttq});
++      if(leg!==exclude&&quote(r)) rows.set(leg,{id:r.id,bid:r.bid,ask:r.ask,age_s:r.age_s,iv:r.iv,vega:r.vega,ttq:r.ttq});
+     const forward=fresh(s.fut_age) && positive(s.fut_bid) && positive(s.fut_ask) && s.fut_ask>=s.fut_bid &&
+       s.fut_ask-s.fut_bid<=30 ? (s.fut_bid+s.fut_ask)/2 : null;
+     return {t,rows,forward,greeks:fresh(s.greek_age_s,2),epoch};
+@@ -166,6 +166,10 @@
+       sb:b[0],ss:c[0],sbo:b[1],sso:c[1],imb_q:imbalance(0),imb_o:imbalance(1)};
+   }
+   function heroRows(s) {
++    // Only the synchronous observer owns this frame. Keep explicit nulls
++    // for rejected contracts and never put held-only substitutions in it.
++    const frame=window.observerInputs;
++    if(frame && frame.state===s && frame.heroes)return frame.heroes;
+     const rows = new Map(), ids=new Map();
+     const prefix='NIFTY|OPT|'+s.w0+'|';
+     for (const r of Array.isArray(s.heroes) ? s.heroes : []) {
+@@ -185,6 +189,7 @@
+         r.id!=null && !rowID(r.id) || r.expiry!=null && r.expiry!==s.w0 ||
+         r.key!=null && r.key!==expected ? null : r);
+     }
++    if(frame && frame.state===s)frame.heroes=rows;
+     return rows;
+   }
+   function observe(s) {
+@@ -195,8 +200,9 @@
+     session = key;
+     stream = link;
+     last = t;
+-    const rows=heroRows(s);
++    let rows=heroRows(s);
+     const held=heldEndpoint(s);
++    if((held||s.pos?.mark_stale)&&window.observerInputs?.heroes===rows)rows=new Map(rows);
+     if(held&&!rows.has(held.strike+held.rr))rows.set(held.strike+held.rr,held);
+     // A stale mark belongs to the held contract. Exclude that endpoint
+     // without erasing independent chain and wing histories on every update.
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -858,7 +858,7 @@
+     catch { return {reason:'Input processing failed on this update.'}; }
+   }
+   function shared(s, side, stockFrame) {
+-    const l=read(window.ApexLevels,s,side,{sideWatch:window.apexSideWatch,brief:stockFrame.brief});
++    const l=read(window.ApexLevels,s,side,{sideWatch:window.apexSideWatch,brief:stockFrame.brief,levelFrame:stockFrame.levelFrame});
+     return {anchor:l.anchor || {reason:l.reason}, structure:l.structure || {reason:l.reason},
+       stocks:read(window.ApexStocks,s,side,stockFrame)};
+   }
+@@ -880,8 +880,21 @@
+     // full lots as config.all_in_lots. Older publishers omit capital_exact.
+     const pos=s.pos, lot=s.lot_size, book=s.book;
+     const capital=book?.capital_exact===undefined ? book?.capital : book.capital_exact;
+-    const matches=s.heroes?.filter(r=>r?.rr===side && r.strike===strike);
+-    const h=matches?.length===1?matches[0]:null;
++    // A duplicate invalidates the contract even when the two rows look
++    // identical. Distinguish it from absence for the off-band held quote.
++    let h=null, matched=false;
++    if(Array.isArray(s.heroes)){
++      for(const row of s.heroes){
++        if(row?.rr!==side || row.strike!==strike)continue;
++        if(matched){h=null;break;}
++        h=row;matched=true;
++      }
++    }else if(s.heroes!=null){
++      // Preserve the non-array path, including refusing malformed sources.
++      const rows=s.heroes.filter(r=>r?.rr===side && r.strike===strike);
++      matched=!!rows?.length;
++      h=rows?.length===1?rows[0]:null;
++    }
+     const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
+       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
+         Number.isSafeInteger(h.id) && h.id>=0 && !s.heroes.some(r=>r!==h && r?.id===h.id)) ? h : null;
+@@ -894,7 +907,7 @@
+       Number.isSafeInteger(pos.strike) && pos.strike>0 && pos.strike===strike &&
+       pos.key===contract(s,side,strike) && (!pos.expiry||pos.expiry===s.w0);
+     const unavailable={reason:f.reason || 'The selected contract has no matching current quote.'};
+-    const carried=same&&pos&&!matches?.length&&f.flow?.strike===strike&&f.flow.heldQuote;
++    const carried=same&&pos&&!matched&&f.flow?.strike===strike&&f.flow.heldQuote;
+     const heldQuote=carried&&carried.id===pos.id&&carried.key===pos.key?carried:null;
+     const offBand=pos && !quote && !heldQuote && Math.abs(s.atm-strike)>100;
+     const flow=offBand ? {reason:'Held strike outside ATM ±100. A separate depth estimate cannot qualify the live queue.'}
+@@ -1236,7 +1249,7 @@
+       if (fresh) for (const t of trades.slice(0,3)) pin(s,t);
+       const focus=pos?.rr || side;
+       const strike=pos?.strike ?? selected ?? s.atm;
+-      const stockFrame={brief:!!brief}, kept=new Map();
++      const stockFrame={brief:!!brief,levelFrame:!pos?{}:null}, kept=new Map();
+       const base=shared(s,focus,stockFrame);
+       // Prepare once for both sides and every possible pre-trigger contract.
+       let flows=window.ApexFlows;
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -23,6 +23,8 @@
+   const freshContract=(s,h)=>validQuote(h)&&units(h.strike)&&h.strike%50===0&&rights.includes(h.rr)&&
+     (h.expiry==null||h.expiry===s.w0)&&(h.key==null||h.key===contract(s,h));
+   function heroMap(s){
++    const frame=window.observerInputs;
++    if(frame && frame.state===s && frame.quotes)return frame.quotes;
+     const byKey=new Map();
+     // Keep explicit rejections in the map. A conflicting published row
+     // must never fall through to the outside-band estimate.
+@@ -30,6 +32,7 @@
+       if(typeof leg!=='string'||!/^\d+(CE|PE)$/.test(leg))continue;
+       byKey.set(leg.slice(0,-2)+'|'+leg.slice(-2),freshContract(s,h)?h:null);
+     }
++    if(frame && frame.state===s)frame.quotes=byKey;
+     return byKey;
+   }
+ 
+--- a/apex/gateway.py
++++ b/apex/gateway.py
+@@ -591,12 +591,24 @@
+     started = observer.started_ns
+     tag = getattr(observer, "worker_tag", None)
+     try:
+-        with (observer.directory() / "current.json").open("rb") as f:
+-            updated = os.fstat(f.fileno()).st_mtime_ns
+-            if updated < started:
+-                headers["X-Apex-Observer"] = "starting"
+-                return Response(status_code=503, headers=headers)
+-            data = f.read(1_500_001)
++        # On Windows the worker can be refused a rename while this handle
++        # is open. Use the existing fstat and one bounded raw read. Avoid
++        # allocating 1.5 MB per poll or building a response with the file open.
++        windows = os.name == "nt"
++        with (observer.directory() / "current.json").open("rb", buffering=0 if windows else -1) as f:
++            meta = os.fstat(f.fileno())
++            stale = meta.st_mtime_ns < started
++            data = None
++            if not stale:
++                if not windows:
++                    data = f.read(1_500_001)
++                elif 0 < meta.st_size <= 1_500_000:
++                    data = f.read(meta.st_size + 1)
++        if stale:
++            headers["X-Apex-Observer"] = "starting"
++            return Response(status_code=503, headers=headers)
++        if windows and data is not None and len(data) != meta.st_size:
++            data = None  # short read or changed file, never serve a partial snapshot
+         if not data or len(data) > 1_500_000 or observer.started_ns != started or observer.status != state:
+             headers["X-Apex-Observer"] = "unavailable"
+             return Response(status_code=503, headers=headers)

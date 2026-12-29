@@ -1,0 +1,30 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "2baaa72768647121a0aa6d6a7eafcc34f8d4d896de5a4f9d7bed44dbeb390a25",
+    "after": "e135ee75ea7c5b9d5cf07cbdb4f78f66363c16ceb6bfaf924a401da8cf95b70a"
+  },
+  "apex/gateway.py": {
+    "before": "585fa43a4844a9d7d74c9df27253075746263a7ef7c988679d799ee968e480b5",
+    "after": "dda81a99bc2d1c4862ed90d609317ff78c3434ac09390f686c3fa9906bc6669d"
+  },
+  "apex/static/app.js": {
+    "before": "80ffdcb974c075a31d8b0e6fc53e23cd8f8c0aaae79daeda98a5ba5705debf9a",
+    "after": "894fa11aa185ee6bdf7585183da1b645d15d54ec1d41727c475078642ab2bd5d"
+  },
+  "apex/static/live-card.js": {
+    "before": "fb3780797da4e818324ab00a994c359760d0140f50999aed69c0fa0a0044488a",
+    "after": "8da3a21c0e9ce8b60c85c7b79f7b79f09187f85e7519f52ceb2cbd8488acbadb"
+  },
+  "apex/static/insight-flows.js": {
+    "before": "f4866a09924d69caa9e8899d16d0aa2c7e766694d9385c5662b84e2c042d35f5",
+    "after": "1fe8552e2bf4f858a938291057134c41bc71dac8dfce0cc471f17bb5af30729f"
+  },
+  "apex/static/insight-research.js": {
+    "before": "3adf2d0c3d74eaf59dba44c477739fd22ecdbfa325f2be60368cb66735ac10f8",
+    "after": "d7c84589e8a7381a0e93edec95abd05d3183bac02aff6c6f9bb4d6ad2b5b4d6e"
+  },
+  "research/audits/observer_trace235.cjs": {
+    "before": "141d1179edc2fceffd36d9852b7f8839c53db5d537ed54e1fed6a1e936c4a96d",
+    "after": "96eb0c4ebb9aaa8fb74d80bd7f3c9c1285e83397be0973a825a020900be4234c"
+  }
+}

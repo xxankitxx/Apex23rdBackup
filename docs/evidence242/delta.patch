@@ -1,0 +1,475 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -28,8 +28,9 @@
+   let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
+   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+   const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),
+-    steady:{worst:0},over20:0,over40:0,over200:0});
++    steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
+   let tally=freshTally(),firstState=true;
++  let previousPosition=null;
+   // Deliveries are asynchronous. Report only the collection time actually
+   // observed *inside* the worst handler interval. Never force collection
+   // or synchronously inspect the heap on the quote path.
+@@ -40,6 +41,9 @@
+       const entries=events.getEntries();
+       overlap(tally,entries);
+       overlap(tally.steady,entries);
++      overlap(tally.entry,entries);
++      overlap(tally.wide,entries);
++      overlap(tally.held,entries);
+     });
+     collections.observe({entryTypes:['gc']});
+   }catch{collections=null;}
+@@ -59,6 +63,16 @@
+     if(t.gcMs>0)part+=' · GC overlap '+t.gcMs.toFixed(1)+' ms';
+     return part;
+   }
++  // Separate cold entry, continuing position and wide-chain peaks so a
++  // larger startup callback cannot erase the phase evidence for a trade.
++  function specificPeak(label,t){
++    const a=t.peak;
++    if(!a)return '';
++    const parts=a.recordEnd==null?'':' scores/books/record '+[
++      a.scoreEnd-a.scoreStart,a.booksEnd-a.scoreEnd,a.recordEnd-a.booksEnd
++    ].map(v=>v.toFixed(2)).join('/');
++    return ' · '+label+' '+t.worst.toFixed(2)+' ms ('+a.width+' rows)'+peakParts(t)+parts;
++  }
+   function summary(){
+     const t=tally,secs=Math.max(1,(mono()-t.since)/1000);
+     let cpu='';
+@@ -68,7 +82,8 @@
+       ' · slowest publication '+t.worst.toFixed(0)+' ms'+peakParts(t)+
+       (t.steady.peak && t.steady.peak!==t.peak?
+         ' · after first '+t.steady.worst.toFixed(1)+' ms'+peakParts(t.steady):'')+
+-      ' · states >=20/40/200 ms '+t.over20+'/'+t.over40+'/'+t.over200+heap());
++      ' · states >=20/40/200 ms '+t.over20+'/'+t.over40+'/'+t.over200+heap()+
++      specificPeak('first held',t.entry)+specificPeak('continuing',t.held)+specificPeak('wide',t.wide));
+     tally=freshTally();
+   }
+   // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
+@@ -96,6 +111,9 @@
+       if(total>=40)tally.over40++;
+       if(total>=200)tally.over200++;
+       if(!firstState && total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
++      if(tm.entry && total>tally.entry.worst)retainPeak(tally.entry,tm,line,total);
++      if(tm.held && total>tally.held.worst)retainPeak(tally.held,tm,line,total);
++      if(tm.width>=100 && total>tally.wide.worst)retainPeak(tally.wide,tm,line,total);
+       firstState=false;
+     }
+     if(total>tally.worst)retainPeak(tally,tm,line,total);
+@@ -558,6 +576,7 @@
+   }
+   function startDay(day,now){
+     firstState=true;
++    previousPosition=null;
+     session=day;extremes.reset();recentSR.reset();stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
+     // A regressive first delivery must not discard the recovered watermark.
+     // Never restore an invalid, future, wrong-build or other-session snapshot.
+@@ -652,6 +671,14 @@
+         win.apexSideWatch=side('side_watch');
+       }
+       tm[2]=mono();
++      const position=s.pos&&!s.pos.adjustment?s.pos:null;
++      tm.width=Array.isArray(s.heroes)?s.heroes.length:0;
++      tm.entry=!!position && (!previousPosition || position.t_in!==previousPosition.t_in ||
++        position.key!==previousPosition.key || position.src!==previousPosition.src ||
++        position.trigger_t!==previousPosition.trigger_t);
++      tm.held=!!position && !tm.entry;
++      previousPosition=position;
++      const detailTiming=!!position || tm.width>=100;
+       const recovered=restore?.analysis;
+       if(restore){
+         calc.merge(s,restore.journal);
+@@ -675,14 +702,18 @@
+       // consumers, never account decisions, quote sizes or execution prices.
+       win.observerInputs={state:s,heroes:null,quotes:null,source:null,candidateRows:null,heldCall:null,
+         deferHeldText:!!s.pos && wrote===sec};
++      if(detailTiming)tm.scoreStart=performance.now();
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
++      if(detailTiming)tm.scoreEnd=performance.now();
+       // Every accepted publication, including a change between journal seconds.
+       // Persist both summaries with the next ordinary snapshot.
+       extremes.observe(s,f.current);
+       try{recentSR.observe(s,f.current);}catch(e){recordFault(e);}
+       paperStep(s,terminal,f);
++      if(detailTiming)tm.booksEnd=performance.now();
+       // Memory only, and never a reason to lose the row or the snapshot.
+       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
++      if(detailTiming)tm.recordEnd=performance.now();
+       tm[3]=mono();
+       const revision=calc.stageRevision();
+       // A committed paper event is visible even if an earlier publication in
+@@ -930,7 +961,15 @@
+ function recorder(win,panelWhy=()=>({})){
+   const BEFORE_AGE=2,FILL_LAG=2,SALE_AGE=5,KEEP_S=10,WAIT_S=900;
+   const ok=x=>typeof x==='number'&&Number.isFinite(x);
+-  const near=(x,d=3)=>ok(x)?Number(x.toFixed(d)):null;
++  // Same decimal guard as the score journal. The fallback covers epoch
++  // timestamps, ties and very large numbers. Keep the sign of small losses.
++  const scale=[1,10,100,1000,10000];
++  function near(x,d=3){
++    if(!ok(x))return null;
++    if(Number.isInteger(x))return x===0?0:x;
++    const m=scale[d],r=x*m,n=Math.round(r);
++    return Math.abs(r-n)<.4999 && Math.abs(n)<1e11?n/m:Number(x.toFixed(d));
++  }
+   const idOf=p=>JSON.stringify([p.key,p.t_in,p.src,p.trigger_t]);
+   let frames=[],held=null,waiting=[],queue=[],done=new Set(),lastAt=null,stream='',counts='',broke=null,shown='',shownAt=0;
+   function reset(){frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
+@@ -1002,10 +1041,17 @@
+     // One step back only. An older reading behind a pause does not describe this signal.
+     const at=m=>m.s.published_s,view=m=>m.all?.get(p.key);
+     const b=frames.findLast(m=>at(m)<=t&&m.received<=t+.001),n=frames.find(m=>at(m)>=t&&at(m)<p.t_in);
++    // Only a frame exactly on the trigger can serve both roles. It is
++    // immutable here. Keep separate stage records and their time tests.
++    let triggerVector;
++    function capture(m,a){
++      if(b!==n)return vector({...m,a});
++      return triggerVector??=vector({...m,a});
++    }
+     const say=(m,stage,none,old)=>{
+       const a=m&&view(m);
+       put(id,stage,t,!m?gap(none):old?gap('the nearest reading was '+near(t-at(m),1)+' s old',m):m.pause?gap(told(m),m):
+-        !a?gap('this contract was not among the candidates',m):{...vector({...m,a}),age:near(Math.abs(t-at(m)))});
++        !a?gap('this contract was not among the candidates',m):{...capture(m,a),age:near(Math.abs(t-at(m)))});
+     };
+     say(b,'before',first?'the recorder started after the signal':'no reading in the 10 s before the signal',b&&t-at(b)>BEFORE_AGE);
+     say(n,'signal',first?'the recorder started after the signal':'bought before the next publication',false);
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -61,7 +61,7 @@
+   function snapshot(s, t) {
+     const seen=heroRows(s), rows=new Map();
+     const exclude=s.pos?.mark_stale?s.pos.strike+s.pos.rr:null;
+-    for(const [leg,r] of seen)
++    for(const [leg,r] of usableRows(s,seen))
+       if(leg!==exclude&&quote(r)) rows.set(leg,{id:r.id,bid:r.bid,ask:r.ask,age_s:r.age_s,iv:r.iv,vega:r.vega,ttq:r.ttq});
+     const forward=fresh(s.fut_age) && positive(s.fut_bid) && positive(s.fut_ask) && s.fut_ask>=s.fut_bid &&
+       s.fut_ask-s.fut_bid<=30 ? (s.fut_bid+s.fut_ask)/2 : null;
+@@ -165,6 +165,10 @@
+       bqty:d.bids[0][1],aqty:d.asks[0][1],depth_bid:d.bids[0][0],depth_bqty:d.bids[0][1],
+       sb:b[0],ss:c[0],sbo:b[1],sso:c[1],imb_q:imbalance(0),imb_o:imbalance(1)};
+   }
++  function usableRows(s,rows) {
++    const frame=window.observerInputs;
++    return rows.size>11 && frame?.state===s && frame.heroes===rows && frame.heroActive || rows;
++  }
+   function heroRows(s) {
+     // Only the synchronous observer owns this frame. Keep explicit nulls
+     // for rejected contracts and never put held-only substitutions in it.
+@@ -172,7 +176,11 @@
+     if(frame && frame.state===s && frame.heroes)return frame.heroes;
+     const rows = new Map(), ids=new Map();
+     const prefix='NIFTY|OPT|'+s.w0+'|', validATM=strikeOK(s.atm);
+-    for (const r of Array.isArray(s.heroes) ? s.heroes : []) {
++    const inputs=Array.isArray(s.heroes)?s.heroes:[];
++    // Keep the full rejection map, including out-of-band aliases. Only ten
++    // strike/side pairs can have a quote, so remember their insertion order.
++    const candidates=inputs.length>11 && frame?.state===s ? [] : null;
++    for (const r of inputs) {
+       if (!r) continue;
+       const id = r.strike + r.rr;
+       const expected=r.key==null ? null : prefix+r.strike+'|'+r.rr;
+@@ -185,11 +193,26 @@
+       }
+       if(r.id!=null) ids.set(r.id,id);
+       if(!strikeOK(r.strike)||(r.rr!=='CE'&&r.rr!=='PE'))continue;
+-      rows.set(id, rows.has(id) || !validATM || Math.abs(r.strike-s.atm)>2*step ||
++      const value=rows.has(id) || !validATM || Math.abs(r.strike-s.atm)>2*step ||
+         r.id!=null && !rowID(r.id) || r.expiry!=null && r.expiry!==s.w0 ||
+-        r.key!=null && r.key!==expected ? null : r);
+-    }
+-    if(frame && frame.state===s)frame.heroes=rows;
++        r.key!=null && r.key!==expected ? null : r;
++      rows.set(id,value);
++      if(candidates && value!==null)candidates.push(id);
++    }
++    if(frame && frame.state===s){
++      frame.heroes=rows;
++      frame.heroActive=null;
++      if(candidates && rows.size>11){
++        // Read back after all aliases have been seen. A late duplicate can
++        // revoke any of the earlier candidates, even at the last strike.
++        const active=new Map();
++        for(const id of candidates){
++          const r=rows.get(id);
++          if(r!==null)active.set(id,r);
++        }
++        frame.heroActive=active;
++      }
++    }
+     return rows;
+   }
+   function observe(s) {
+@@ -218,8 +241,8 @@
+     // Keep every rejection on the current publication. Older observations
+     // only provide matched endpoints, so retaining rejected keys for 65 s
+     // would grow the history with no usable quote. Keep valid rows in order.
+-    let endpoints=rows;
+-    if(rows.size>11){
++    let endpoints=usableRows(s,rows);
++    if(endpoints.size>11){
+       endpoints=new Map();
+       for(const [k,r] of rows)if(r!==null)endpoints.set(k,r);
+     }
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -18,7 +18,8 @@
+     ['position','Open interest',12], ['structure','Support & resistance',15], ['sellers','Seller pressure · wing IV proxy',8]
+   ];
+   const valid = Number.isFinite;
+-  const split=rows=>rows.map(x=>[Math.max(x.points,0)+x.overlap,Math.max(-x.points,0)+x.overlap,x.budget*x.quality]);
++  const portion=x=>[Math.max(x.points,0)+x.overlap,Math.max(-x.points,0)+x.overlap,x.budget*x.quality];
++  const split=rows=>rows.map(portion);
+   const sideName = side => side === 'CE' ? 'call' : 'put';
+   // Number(x.toFixed(d)) without printing and parsing the number again. The scaled value
+   // must be clearly nearer one integer; a near tie, a huge or a non-finite number takes the old way.
+@@ -916,6 +917,11 @@
+     // A duplicate invalidates the contract even when the two rows look
+     // identical. Distinguish it from absence for the off-band held quote.
+     let h=null, matched=false;
++    // Held positions have one known token. Check its uniqueness alongside
++    // the raw contract scan, including malformed and opposite-side rows.
++    // A token mismatch still takes the original independent validation.
++    const token=pos?.id;
++    let tokenRow,conflict=false;
+     const indexed=index && (side==='CE'||side==='PE') && Number.isFinite(strike) && index[side].has(strike);
+     if(indexed){
+       const row=index[side].get(strike);
+@@ -923,6 +929,10 @@
+       h=row??null;
+     }else if(Array.isArray(s.heroes)){
+       for(const row of s.heroes){
++        if(token!==undefined && row?.id===token){
++          if(tokenRow!==undefined && tokenRow!==row)conflict=true;
++          tokenRow=row;
++        }
+         if(row?.rr!==side || row.strike!==strike)continue;
+         if(matched){h=null;break;}
+         h=row;matched=true;
+@@ -936,7 +946,8 @@
+     const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
+       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
+         Number.isSafeInteger(h.id) && h.id>=0 &&
+-        (indexed?index.ids.get(h.id)===h:!s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
++        (indexed?index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
++          !s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
+     const ask=quote?.ask, paise=Math.round(ask*100);
+     const qty=pos ? pos.qty : valid(capital) && capital>0 && Number.isSafeInteger(lot) && lot>0 && valid(ask) && paise>0
+       ? Math.floor(Math.abs(ask*100-paise)>1e-7 ? capital/(lot*ask) : Math.round(capital*100)/(lot*paise))*lot : null;
+@@ -1081,10 +1092,16 @@
+     const stageKinds=['fill','first','verified','decision','close'];
+     const FILL_LAG=2, EVENT_AGE=5, SEEN=120, PARK_S=900;
+     function shot(r,s,sequence,worker) {
+-      return {at:r.at,clock:r.clock,sequence,worker,split:split(r.rows),net:r.net,lo:r.lo??null,hi:r.hi??null,coverage:r.coverage,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],score:r.score,grade:r.grade,
+-        gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,factors:r.rows.map(x=>x.quality?x.points:null),
+-        quality:r.rows.map(x=>valid(x.quality)?near(x.quality,4):0),
+-        why:r.rows.map(x=>x.quality?(x.scope||'').slice(0,48):(x.reason||'').slice(0,48)),
++      // Keep independent arrays while visiting each source row just once.
++      const votes=[],factors=[],quality=[],why=[];
++      for(const x of r.rows){
++        votes.push(portion(x));
++        factors.push(x.quality?x.points:null);
++        quality.push(valid(x.quality)?near(x.quality,4):0);
++        why.push(x.quality?(x.scope||'').slice(0,48):(x.reason||'').slice(0,48));
++      }
++      return {at:r.at,clock:r.clock,sequence,worker,split:votes,net:r.net,lo:r.lo??null,hi:r.hi??null,coverage:r.coverage,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],score:r.score,grade:r.grade,
++        gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,factors,quality,why,
+         qty:r.qty??null,bidQty:r.bidQty??null,essential:r.essential===true,
+         pending:r.pending===true,counter:r.counter===true,
+         peers:r.context?.peers??null,controller:r.context?.controller?.plan??null,mark_stale:!!s.pos?.mark_stale,
+@@ -1163,10 +1180,10 @@
+     }
+     // Called once per fresh publication. `current` is this publication's
+     // reading of the held contract, or null when flat.
+-    function stage(s,current,sequence,worker) {
++    function stage(s,current,sequence,worker,confirmed) {
+       const p=s.pos;
+-      const live=p && !p.adjustment && matchesFill(s,p) && current && current.at===s.published_s &&
+-        current.side===p.rr && current.strike===p.strike ? identity(p) : null;
++      const live=p && !p.adjustment && current && current.at===s.published_s &&
++        current.side===p.rr && current.strike===p.strike ? confirmed : null;
+       let changed=false;
+       if(held && held.id!==live) {
+         parked.set(held.id,{seen:held.seen,left:s.published_s});
+@@ -1228,11 +1245,11 @@
+         try { window.sessionStorage?.setItem(scope,JSON.stringify([...records])); } catch { /* memory only */ }
+       }
+     }
+-    function pin(s,p) {
+-      const id=identity(p);
++    function pin(s,p,confirmed) {
++      const id=confirmed??identity(p);
+       if (id===active) return;
+       const t=p.trigger_t;
+-      if (!matchesFill(s,p)) return;
++      if (confirmed===undefined && !matchesFill(s,p)) return;
+       const f=frames.findLast(frame=>frame.at<=t && t-frame.at<=1.25 && frame.data.has(p.key));
+       const r=f?.data.get(p.key);
+       // Compact closed-trade summaries omit row IDs. A current position
+@@ -1284,7 +1301,18 @@
+       stream=key; expiry=s.w0;
+       const fresh=now!==last;
+       last=now;
+-      if (pos && !pos.adjustment) { if(frames.length)pin(s,pos); active=identity(pos); } else active='';
++      // One publication, one validated fill identity for pinning, stage
++      // capture and the detached review. Never carry validity over to the
++      // next quote. Even an invalid position keeps the original active key.
++      let confirmed=null;
++      if(pos && !pos.adjustment){
++        const id=identity(pos);
++        if(matchesFill(s,pos)){
++          confirmed=id;
++          if(frames.length)pin(s,pos,id);
++        }
++        active=id;
++      }else active='';
+       if (fresh && frames.length) {
+         let n=0;
+         for (const t of s.trades || []) {
+@@ -1332,23 +1360,22 @@
+         }
+       }
+       frames=pos ? [] : frames.filter(f=>now-f.at<=5).slice(-192);
+-      if (fresh) { try { stage(s,pos?current:null,sequence,worker); } catch { /* the reading itself is unaffected */ } }
+-      const reviews=nextReviews(s);
++      if (fresh) { try { stage(s,pos?current:null,sequence,worker,confirmed); } catch { /* the reading itself is unaffected */ } }
++      const reviews=nextReviews(s,confirmed);
+       // The journal already evaluated the contracts in this publication.
+       // A repeated paint must never borrow a candidate from another instant.
+       const newest=frames.at(-1);
+       return {current,other,reviews,candidates:!pos && newest?.at===now ? newest.data : null};
+     }
+-    function oneReview(s,trade) {
+-      const id=matchesFill(s,trade)?identity(trade):null;
++    function oneReview(s,trade,id=matchesFill(s,trade)?identity(trade):null) {
+       return {trade,entry:id===null?undefined:records.get(id),held:trade===s.pos,
+         stages:id===null?undefined:stages.get(id)};
+     }
+-    function nextReviews(s) {
++    function nextReviews(s,confirmed) {
+       // The detached sampler and its evidence row read only the open
+       // review. Keep the full journal, pinning and sale processing above.
+       if(window.evidenceObserver && window.observerInputs?.state===s)
+-        return s.pos && !s.pos.adjustment?[oneReview(s,s.pos)]:[];
++        return s.pos && !s.pos.adjustment?[oneReview(s,s.pos,confirmed)]:[];
+       return review(s);
+     }
+     function review(s) {
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -32,7 +32,10 @@
+     const raw=window.ApexFlows?.heroRows?.(s);
+     const wide=frame?.state===s && raw instanceof Map && raw.size>16;
+     if(wide)wideSources.set(byKey,raw);
+-    for(const [leg,h] of raw||[]){
++    // A wide immutable observer frame has already checked every row.
++    // Keep the original map above to distinguish a rejection from absence.
++    const source=wide && raw===frame.heroes && frame.heroActive || raw;
++    for(const [leg,h] of source||[]){
+       if(wide && h===null)continue;
+       if(typeof leg!=='string'||!/^\d+(CE|PE)$/.test(leg))continue;
+       byKey.set(leg.slice(0,-2)+'|'+leg.slice(-2),freshContract(s,h)?h:null);
+@@ -145,20 +148,24 @@
+       Math.abs(h.delta)<=1&&h.gamma>=0&&h.vega>0&&h.iv>0&&h.theta<=0;
+   }
+   // Integrate the local delta slope only up to |delta|=1.
++  function projected(delta,gamma,call,x,carry,vol){
++    let d=x;
++    if(gamma) {
++      const bound=x>0?(call?1:0):(call?0:-1);
++      const excess=delta+gamma*x-bound;
++      if(Math.abs(excess)>0 && excess*x>0)d=(bound-delta)/gamma;
++    }
++    return delta*d+.5*gamma*d*d+(delta+gamma*d)*(x-d)+carry+vol;
++  }
+   function move(h,x,minutes,iv){
+-    // Move along x, stopping gamma as soon as the call/put delta boundary is met.
+-    let d=x;
+-    if(h.gamma) {
+-      const bound=x>0?(h.rr==='CE'?1:0):(h.rr==='CE'?0:-1);
+-      if(Math.abs(h.delta+h.gamma*x-bound)>0 && (h.delta+h.gamma*x-bound)*x>0)
+-        d=(bound-h.delta)/h.gamma;
+-    }
+-    return h.delta*d+.5*h.gamma*d*d+(h.delta+h.gamma*d)*(x-d)+
+-      h.theta*(375/1440)*minutes+h.vega*iv;
++    return projected(h.delta,h.gamma,h.rr==='CE',x,h.theta*(375/1440)*minutes,h.vega*iv);
+   }
+   function required(h,cost,minutes,iv){
++    // Every candidate uses the same leg, horizon and IV shock for this
++    // search. Preserve the exact arithmetic order and all 15 midpoint tests.
++    const {delta,gamma,rr}=h,dir=sign(rr),carry=h.theta*(375/1440)*minutes,vol=h.vega*iv;
+     let lo=0,hi=200;
+-    const value=x=>move(h,sign(h.rr)*x,minutes,iv);
++    const value=x=>projected(delta,gamma,rr==='CE',dir*x,carry,vol);
+     if(value(0)>=cost)return 0;
+     if(value(hi)<cost)return null;
+     for(let i=0;i<15;i++){const m=(lo+hi)/2;if(value(m)>=cost)hi=m;else lo=m;}
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -254,12 +254,24 @@
+   const text = fmt(v);
+   if (!el.firstChild) el.textContent = text;
+   else if (el.firstChild.nodeValue !== text) el.firstChild.nodeValue = text;
+-  if (prev === undefined || v === prev || quiet || RM.matches) return;
++  // Every price above is written immediately. Only the decorative colour
++  // waits for a frame. In a burst the last move wins, even on a reversal.
++  if (quiet || RM.matches) { el._flashDir = null; return; }
++  if (prev === undefined || v === prev) return;
++  el._flashDir = v > prev ? "flash-up" : "flash-down";
++  el._flashUntil = performance.now() + 320;
++  if (el._flashQueued) return;
++  el._flashQueued = true;
++  clearTimeout(el._t);
+   el.classList.remove("flash-up", "flash-down");
+   requestAnimationFrame(() => {
+-    el.classList.add(v > prev ? "flash-up" : "flash-down");
++    el._flashQueued = false;
++    const left = el._flashUntil - performance.now();
++    // A suspended tab can resume after the whole flash has expired.
++    if (left <= 0 || !el._flashDir || RM.matches || el.isConnected === false) return;
++    el.classList.add(el._flashDir);
++    el._t = setTimeout(() => el.classList.remove("flash-up", "flash-down"), left);
+   });
+-  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("flash-up", "flash-down"), 320);
+ }
+ 
+ // Staleness (C-08). The gateway stamps every state frame with engine_age_ms, and sends a small
+@@ -2388,6 +2400,13 @@
+   return sorted;
+ }
+ 
++// The next publication always has its own state object. Between publications
++// a spot tick (or its expiry), fonts and the display can still change.
++let stillTriangle;
++function invalidateTriangle() { stillTriangle = null; }
++document.fonts?.addEventListener?.("loadingdone", invalidateTriangle);
++$("tri")?.addEventListener?.("contextrestored", invalidateTriangle);
++
+ // 23 Dec: the loop runs only while the triangle is on or near the screen. Out of view it stops asking for frames;
+ // the next state (render) or its return to view starts it again.
+ let spinning = false;
+@@ -2401,9 +2420,13 @@
+ }
+ 
+ function drawTriangle(dt, tms) {
+-  const cv = $("tri"); const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
++  const cv = $("tri"); const [g, w, h] = fit(cv);
+   const still = RM.matches;                          // reduced motion: values snap, nothing turns
+   const c = corners(S), k = still ? 1 : 1 - Math.exp(-dt * 6);
++  if (still && stillTriangle?.state === S && stillTriangle.sp === c.sp && stillTriangle.stale === isStale() &&
++      stillTriangle.cv === cv && stillTriangle.w === w && stillTriangle.h === h && stillTriangle.dpr === DPR) return;
++  stillTriangle = null;
++  g.clearRect(0, 0, w, h);
+   for (const n of ["push", "crowd", "fresh"]) anim[n] += (clamp(c[n], 0, 1.35) - anim[n]) * k;
+   const near = clamp(Math.min(anim.push, anim.crowd, c.ep ? anim.fresh : 0), 0, 1.2);
+   anim.glow += ((S.pos ? 0.1 : c.closed ? 1 : near * near) - anim.glow) * k;   // holding: the triangle is background
+@@ -2504,6 +2527,7 @@
+     if (t.w >= 3.3 || t.sym === first) { g.font = `600 ${Math.max(11, R * .05)}px ${NUMF}`; halo(g); g.fillStyle = t.sym === first ? C.beacon : C.ink; g.fillText(t.sym, x, y - rad - 5); unlit(g); }
+   });
+   g.textAlign = "left";
++  if (still) stillTriangle = {state: S, sp: c.sp, stale: isStale(), cv, w, h, dpr: DPR};
+ }
+ 
+ // ── straddle watch ─────────────────────────────────────────────────────────

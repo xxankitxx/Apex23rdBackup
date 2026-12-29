@@ -1,0 +1,223 @@
+{
+  "sampled": "2026-12-30T01:53:06.0709399+05:30",
+  "os": {
+    "Caption": "Microsoft Windows 11 Home Single Language",
+    "Version": "10.0.26300"
+  },
+  "profile": "High performance",
+  "processor": [
+    {
+      "setting": "PERFEPP",
+      "AC": 0,
+      "DC": 0
+    },
+    {
+      "setting": "PERFEPP1",
+      "AC": 0,
+      "DC": 0
+    },
+    {
+      "setting": "PERFEPP2",
+      "AC": 0,
+      "DC": 0
+    },
+    {
+      "setting": "PROCFREQMAX",
+      "AC": 0,
+      "DC": 0
+    },
+    {
+      "setting": "PROCFREQMAX1",
+      "AC": 0,
+      "DC": 0
+    },
+    {
+      "setting": "PROCFREQMAX2",
+      "AC": 0,
+      "DC": 0
+    },
+    {
+      "setting": "PROCTHROTTLEMIN",
+      "AC": 100,
+      "DC": 5
+    },
+    {
+      "setting": "PROCTHROTTLEMIN1",
+      "AC": 100,
+      "DC": 5
+    },
+    {
+      "setting": "PROCTHROTTLEMIN2",
+      "AC": 100,
+      "DC": 5
+    },
+    {
+      "setting": "PERFAUTONOMOUS",
+      "AC": 1,
+      "DC": 1
+    },
+    {
+      "setting": "SCHEDPOLICY",
+      "AC": 5,
+      "DC": 5
+    },
+    {
+      "setting": "SYSCOOLPOL",
+      "AC": 1,
+      "DC": 1
+    },
+    {
+      "setting": "SHORTSCHEDPOLICY",
+      "AC": 5,
+      "DC": 5
+    },
+    {
+      "setting": "PROCTHROTTLEMAX",
+      "AC": 100,
+      "DC": 100
+    },
+    {
+      "setting": "PROCTHROTTLEMAX1",
+      "AC": 100,
+      "DC": 100
+    },
+    {
+      "setting": "PROCTHROTTLEMAX2",
+      "AC": 100,
+      "DC": 100
+    },
+    {
+      "setting": "PERFBOOSTMODE",
+      "AC": 2,
+      "DC": 2
+    }
+  ],
+  "services": [
+    {
+      "DisplayName": "Intel(R) Dynamic Tuning Technology Telemetry Service",
+      "State": "Running",
+      "StartMode": "Auto"
+    },
+    {
+      "DisplayName": "Intel(R) Innovation Platform Framework Service",
+      "State": "Running",
+      "StartMode": "Auto"
+    }
+  ],
+  "logStart": "2026-12-22T00:00:00.0000000",
+  "logEnd": "2026-12-30T00:00:00.0000000",
+  "driverEvents": [
+    {
+      "Name": "IPF, 19, Information",
+      "Count": 4
+    }
+  ],
+  "kernelEvents": [
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 105",
+      "Count": 134
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 109",
+      "Count": 4
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 172",
+      "Count": 4
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 506",
+      "Count": 10
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 507",
+      "Count": 10
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 521",
+      "Count": 7
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 524",
+      "Count": 4
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 566",
+      "Count": 21
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Power, 577",
+      "Count": 4
+    },
+    {
+      "Name": "Microsoft-Windows-Kernel-Processor-Power, 55",
+      "Count": 64
+    }
+  ],
+  "powerTransitions_0915to1530_Dec23_24_28_29": [
+    {
+      "local": "2026-12-23T09:41:29.3348722+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-23T10:20:41.2415300+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-23T11:59:14.2959880+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-23T11:59:15.3251316+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-23T12:01:28.6864888+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-23T12:01:29.7386249+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-24T09:35:49.1107231+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-24T11:16:34.3764784+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-29T09:33:18.2801801+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-29T09:33:19.3098177+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-29T09:33:21.5038652+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-29T09:33:22.5656195+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-29T09:37:48.2286247+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-29T09:38:09.5667247+05:30",
+      "AC": true
+    },
+    {
+      "local": "2026-12-29T10:38:22.4285575+05:30",
+      "AC": false
+    },
+    {
+      "local": "2026-12-29T10:39:29.6176532+05:30",
+      "AC": true
+    }
+  ]
+}

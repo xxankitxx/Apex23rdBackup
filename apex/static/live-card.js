@@ -148,6 +148,17 @@
   const niftyGap = d => d > 0 ? pts(d) + ' away' : 'Reached';
   const premiumGap = (d, suffix, end) => d > 1e-9 ? (d < .005 ? '<₹0.01' : rup(d)) + suffix : end;
   const lines = a => a.filter(Boolean).join(' · ');
+  const priceTone = (x, paid) => !paid || !num(x) || Math.abs(x - paid) < .005 ? '' : x > paid ? 'for' : 'against';
+  function nowTile(paid, now, bid, ask, live, at) {
+    const q = { k: 'now', label: 'NOW', text: NONE, tag: '', sub: 'No price received yet', tone: '' };
+    if (!now) return q;
+    q.text = rup(now);
+    q.tag = paid ? pc((now / paid - 1) * 100) : '';
+    q.tone = priceTone(now, paid);
+    q.sub = live ? lines([num(bid) && bid > 0 ? 'Bid ' + px(bid) : 'No bid', num(ask) && ask > 0 ? 'Ask ' + px(ask) : 'No ask']) :
+      num(secs(at)) ? 'Last seen ' + clock(secs(at)) : 'Price paused';
+    return q;
+  }
   // Highest and lowest option price since the purchase: the engine's marks, what this tab kept, and the price now. None recorded: null.
   function extent(t, kept) {
     const ok = x => num(x) && x > 0, now = ok(t?.now) ? [t.now] : [];
@@ -157,15 +168,14 @@
   // k: the cost of this purchase (or null). cash: saleDisplay(). live: the price is fresh. ext: {high, low, highAt, lowAt}.
   function board(t, k, cash, live, ext) {
     const ok = x => num(x) && x > 0, paid = ok(t.paid) ? t.paid : null, now = ok(t.now) ? t.now : null, index = onNifty(t), base = ok(t.entry) ? t.entry : paid;
-    const vs = (x, of = paid) => of && num(x) ? pc((x / of - 1) * 100) : '', tone = x => !paid || !num(x) || Math.abs(x - paid) < .005 ? '' : x > paid ? 'for' : 'against';
+    const vs = (x, of = paid) => of && num(x) ? pc((x / of - 1) * 100) : '', tone = x => priceTone(x, paid);
     const tile = (k1, label, text, tag, sub, tn = '') => ({ k: k1, label, text, tag: tag || '', sub: sub || '', tone: tn });
     const seen = t.rangeSampled ? 'observed' : '';
     const arm = ok(t.floor) && t.stopKind !== 'floor' ? 'floor ' + rup(t.floor) + ' armed' : !ok(t.floor) && ok(t.floorArms) ? 'lock arms at ₹' + paisaUp(t.floorArms) : '';
     const out = [];
     out.push(paid ? tile('paid', 'BOUGHT AT', rup(paid), '', ok(t.entry) && Math.abs(t.entry - paid) >= .005 ? 'Rule price ' + rup(t.entry) : k?.est === true ? 'Estimated fill price' : num(t.units) && t.units > 0 ? unitsOf(t.units) : '') :
       tile('paid', 'BOUGHT AT', NONE, '', 'Fill price not received yet'));
-    out.push(now ? tile('now', 'NOW', rup(now), vs(now), live ? lines([ok(t.bid) ? 'Bid ' + px(t.bid) : 'No bid', ok(t.ask) ? 'Ask ' + px(t.ask) : 'No ask']) : num(secs(t.at)) ? 'Last seen ' + clock(secs(t.at)) : 'Price paused', tone(now)) :
-      tile('now', 'NOW', NONE, '', 'No price received yet'));
+    out.push(nowTile(paid, now, t.bid, t.ask, live, t.at));
     out.push(ext.high != null ? tile('best', 'BEST SINCE BUY', rup(ext.high), vs(ext.high), lines([ext.highAt ? 'at ' + ext.highAt : '', seen]), tone(ext.high)) : tile('best', 'BEST SINCE BUY', NONE, '', 'Not recorded yet'));
     out.push(ext.low != null ? tile('low', 'LOWEST SINCE BUY', rup(ext.low), vs(ext.low), lines([ext.lowAt ? 'at ' + ext.lowAt : '', seen]), tone(ext.low)) : tile('low', 'LOWEST SINCE BUY', NONE, '', 'Not recorded yet'));
     if (num(t.target) && !index) {
@@ -637,12 +647,22 @@
     const picking = tileHost || host;
     const price = all('.lc-board li').map(li => [li, li.children[0], ...li.children[1].children, li.children[2]]);
     const H = Object.fromEntries('hitNum hitTag hitBar hitFill hitPin hitBasis'.split(' ').map(k => [k, g('.lc-' + k)]));
+    function drawTile([li, label, fig, tag, sub], q, title) {
+      data(li, 'k', q ? q.k : ''); put(label, q ? q.label : ''); put(fig, q ? q.text : ''); put(tag, q ? q.tag : ''); put(sub, q ? q.sub : '');
+      cls(fig, 't-' + (q?.tone || '')); cls(tag, 't-' + (q?.tone || '')); tip(li, title);
+    }
+    // No layout reads, new elements, score calculation or storage access on a print.
+    function drawQuote(t, now, bid, ask, at) {
+      const q = nowTile(t.paid > 0 ? t.paid : null, now, bid, ask, true, at / 1000);
+      const title = 'Price update ' + clock(at / 1000) + ' · sample age at update ' + Math.max(0, Math.round(Date.now() - at)) + ' ms';
+      drawTile(price[1], q, title);
+      return { key: t.key, at, tile: q, title };
+    }
     function drawPrices(m) {
       const bd = m.board, h = m.hit;
-      price.forEach(([li, label, fig, tag, sub], i) => {
+      price.forEach((tile, i) => {
         const q = bd?.[i];
-        data(li, 'k', q ? q.k : ''); put(label, q ? q.label : ''); put(fig, q ? q.text : ''); put(tag, q ? q.tag : ''); put(sub, q ? q.sub : '');
-        cls(fig, 't-' + (q?.tone || '')); cls(tag, 't-' + (q?.tone || '')); tip(li, q && q.k === 'now' ? m.printAt || '' : q && q.k === 'paid' ? m.paidTip || '' : '');
+        drawTile(tile, q, q?.k === 'now' ? m.printAt || '' : q?.k === 'paid' ? m.paidTip || '' : '');
       });
       const on = num(h?.value);
       put(H.hitNum, h ? h.text : ''); put(H.hitTag, h ? h.tag : ''); put(H.hitBasis, h ? h.basis : ''); put(cells.race, h ? h.entry : '');
@@ -776,7 +796,7 @@
       m.small.forEach((q, i) => { const [e, a, b, s] = smalls[i]; put(a, q.label); put(b, q.text); cls(b, q.long ? 'lc-two' : q.tone ? 't-' + q.tone : ''); put(s, q.more); tip(e, q.tip); });
       if (m.say !== said && (now - saidAt >= LIM.say || m.status !== draw.was)) { said = m.say; saidAt = now; draw.was = m.status; put(N.sr, m.say); }
     }
-    return { draw };
+    return { draw, drawQuote };
   }
 
   // ---- what is remembered: the last score of this purchase, for a pause, a reload and the sale -------------------------
@@ -816,8 +836,16 @@
         try { const j = JSON.parse((opt.store === undefined ? root.localStorage : opt.store)?.getItem(PX) || 'null'); if (j && j.key === own && [j.hi, j.lo].every(q => q == null || num(q)) && [j.hiAt, j.loAt].every(q => q == null || num(q))) peak = { key: own, hi: j.hi ?? null, hiAt: j.hiAt ?? null, lo: j.lo ?? null, loAt: j.loAt ?? null }; } catch { /* damaged: dropped */ }
       }
       const first = num(t.heldS) && t.heldS <= 10 ? at : null;      // seen from the purchase on: the first price is the purchase itself
-      if (x.high != null && (peak.hi == null || x.high > peak.hi + 1e-9)) { peak.hiAt = peak.hi == null ? first : at; peak.hi = x.high; peakDirty = true; }
-      if (x.low != null && (peak.lo == null || x.low < peak.lo - 1e-9)) { peak.loAt = peak.lo == null ? first : at; peak.lo = x.low; peakDirty = true; }
+      // A burst may span a minute boundary. Preserve the time of the
+      // observed extreme instead of dating it to the last print in the frame.
+      if (x.high != null && (peak.hi == null || x.high > peak.hi + 1e-9)) {
+        peak.hiAt = x.high === t.premiumHigh && num(t.premiumHighAt) ? t.premiumHighAt : peak.hi == null ? first : at;
+        peak.hi = x.high; peakDirty = true;
+      }
+      if (x.low != null && (peak.lo == null || x.low < peak.lo - 1e-9)) {
+        peak.loAt = x.low === t.premiumLow && num(t.premiumLowAt) ? t.premiumLowAt : peak.lo == null ? first : at;
+        peak.lo = x.low; peakDirty = true;
+      }
       if (peakDirty && now - peakSaved >= LIM.save) { peakSaved = now; peakSave(); }
       return { ...x, highAt: num(peak.hiAt) ? clock(peak.hiAt).slice(0, 5) : '', lowAt: num(peak.loAt) ? clock(peak.loAt).slice(0, 5) : '' };
     }
@@ -915,29 +943,65 @@
     return { step, save() { trail?.save(); mem.save(); archive.save(); peakSave(); } };
   }
 
+  let paintQuote;
+  function quote(key, px, bid, ask, at) { paintQuote?.(key, px, bid, ask, at); }
   function start() {
     const host = root.document.getElementById('liveCard'); if (!host || host._live) return;
     host._live = true;
     const ctl = control(), ui = mount(host, {}, root.document.getElementById('liveTiles'), root.document.getElementById('liveSmall')); let queued = false;
     const view = q => { try { return q?.view?.() || null; } catch { return null; } };
     const doc = root.document;
-    let ready = null;
-    const paint = () => { if (!ready || doc.hidden) { queued = false; return; } const q = ready; ready = null; queued = false; ui.draw(q.m, q.line, q.now); };
+    let ready = null, drawn = null, direct = null;
+    const sameBoard = (q, key) => q.trade?.key === key && q.trade.status === 'held' && q.trade.state === 'live' && q.m.board;
+    const paint = () => {
+      queued = false;
+      if (!ready || doc.hidden) return;
+      const q = ready; ready = null; drawn = null;
+      // An age or insight refresh may start either before OR after the
+      // packet, while ApexTrade still has the previous frame's snapshot.
+      // Only its NOW tile may lag behind. Retire this override as soon as
+      // the model changes, including a pause or sale on the same contract.
+      if (direct) {
+        if (sameBoard(q, direct.key) && root.ApexTrade?.quotePending?.(direct.key, direct.at)) {
+          q.m.board[1] = direct.tile; q.m.printAt = direct.title;
+        } else direct = null;
+      }
+      ui.draw(q.m, q.line, q.now);
+      if (q.trade?.status === 'held' && q.trade.state === 'live' && q.m.board) drawn = q.trade;
+    };
+    // Only address the purchase actually drawn. The model may already
+    // describe another trade while the new card is waiting for its frame.
+    paintQuote = (key, px, bid, ask, at) => {
+      if (doc.hidden || !key || drawn?.key !== key) return;
+      if (ready && !sameBoard(ready, key)) return;
+      direct = ui.drawQuote(ready?.trade || drawn, px, bid, ask, at);
+    };
     // Taken in at every publication, also in a hidden tab, so the line has no hole. Drawn once a frame, only when seen.
-    const take = (immediate = false, priceFrame = false) => {
-      ready = ctl.step(view(root.ApexInsights), view(root.ApexTrade), priceFrame);
+    const take = (immediate = false, priceFrame = false, current = null) => {
+      const trade = current || view(root.ApexTrade);
+      ready = ctl.step(view(root.ApexInsights), trade, priceFrame);
+      ready.trade = trade;
       if (immediate) paint();
       else if (!queued && !doc.hidden) { queued = true; root.requestAnimationFrame(paint); }
     };
     // onTick has already collected the newest print and the intra-frame
     // extremes. Finish in that frame instead of queuing another redraw.
-    doc.addEventListener('apex:view', () => take(true));
-    doc.addEventListener('apex:trade', e => take(e.priceFrame === true, e.priceFrame === true));
-    doc.addEventListener('visibilitychange', () => { queued = false; if (doc.hidden) ctl.save(); else take(); });
+    doc.addEventListener('apex:view', () => {
+      // While a new state is being installed, the previous account cannot
+      // tell us if the incoming mark supersedes this quote. The account
+      // refresh and its own insight update follow in the same call stack.
+      if (direct && root.ApexTrade?.publicationPending?.()) return;
+      take(true);
+    });
+    doc.addEventListener('apex:trade', e => {
+      if (e.detail) direct = null;
+      take(e.priceFrame === true, e.priceFrame === true, e.priceFrame === true ? e.detail : null);
+    });
+    doc.addEventListener('visibilitychange', () => { queued = false; direct = null; if (doc.hidden) ctl.save(); else take(); });
     root.addEventListener('pagehide', ctl.save);
     root.setInterval(take, 1000);      // ages count on when nothing arrives
     take();
   }
-  root.ApexLiveCard = Object.freeze({ LIM, NINE, model, tradeRange, parts, rail, spread, board, reach, control, mount, start });
+  root.ApexLiveCard = Object.freeze({ LIM, NINE, model, tradeRange, parts, rail, spread, board, reach, control, mount, start, quote });
   if (root.document) { if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start); else start(); }
 })(typeof window !== 'undefined' ? window : globalThis);

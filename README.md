@@ -2,9 +2,17 @@
 
 A standalone Nifty options dashboard for **live market data and paper trading**. It buys calls or puts on paper with an all-in, whole-lot account starting at ₹1,00,000. It does not submit orders to the broker.
 
+## Release checks · 30 December 2026
+
+[Forward analysis and execution estimates](docs/234_SEVEN_FORWARD_IMPROVEMENTS_AND_EVIDENCE_29DEC.md) · [Observer timings, changes and remaining stalls](docs/243_COLD_ENTRY_PROCESSOR_AND_LATENCY_30DEC.md)
+
+The observer uses the Windows publication signal with polling as a fallback. It reads the latest published state. A busy dashboard can skip intermediate screen updates. The paper account retains all-in whole-lot sizing. The latency measurements use generated inputs and do not establish live-feed continuity or profitability.
+
+To check the saved Doc 243 measurements and source hashes, use a fresh Git checkout with Git on PATH and run `py -3.13 -B research/audits/verify243.py` after setup. This optional check uses a temporary folder and does not connect to the broker. Earlier experiments may require an older source revision or local research files.
+
 ## Start on Windows
 
-Use **64-bit Python 3.13** with the Windows `py` launcher. Clone or extract the **whole repository** into a short, writable folder. Keep the supplied `data` directory alongside `apex`. The accounts use the saved learning state, rules, probability model and prior-session summaries. Keep `research/audits/doc210` for the optional 24-book comparison. No manual worker launch, replay or raw tick archive is required.
+Use **64-bit Python 3.13** with the Windows `py` launcher and **Node.js 20 or later** on PATH. Reopen PowerShell after installing Node.js and check `node --version`. Clone or extract the **whole repository** into a short, writable folder. Keep the supplied `data` directory alongside `apex`. The accounts use the saved learning state, rules, probability model and prior-session summaries. Keep `research/audits/doc210` for the optional 24-book comparison. No manual worker launch, replay or raw tick archive is required.
 
 In PowerShell, open the folder containing `ApexOptions.cmd` and run this once.
 

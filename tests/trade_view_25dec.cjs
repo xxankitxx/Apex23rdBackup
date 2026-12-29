@@ -110,6 +110,84 @@ test('one trailing paint keeps every received high and low. No pre-purchase, old
   assert.equal(g.view().now,101);assert.equal(g.view().premiumHigh,101);assert.equal(g.view().premiumLow,100);
   assert.equal(g.view().bid,null);
 });
+test('direct held quotes respect the exact fill, crossed markets and feed recovery',()=>{
+  const g=page(),log=[],id=3,p={...PB,id,t_in:g.clock.ms/1000-5};
+  g.w.ApexLiveCard={quote:(...args)=>log.push(args)};
+  g.register(id,p.key);
+  const state=(x={},feed='LIVE')=>{
+    g.set(held(p,{pos:x,s:{mode:'live',feed,published_s:g.clock.ms/1000,w0:p.expiry,heroes:[]}}));
+    return g.refresh();
+  };
+  const start=state();
+  g.clock.ms+=30;g.onTick([id,109,110,109,65,65,10,20,1]);
+  assert.deepEqual(log,[[start.key,109,null,null,g.clock.ms-1]]);
+  assert.equal(g.w.ApexTrade.quotePending(start.key,g.clock.ms-1),true);
+  assert.equal(g.w.ApexTrade.quotePending(start.key,g.clock.ms-2),false);
+  g.paint();assert.equal(g.view().ask,null);assert.equal(g.view().now,109);
+  assert.equal(g.w.ApexTrade.quotePending(start.key,g.clock.ms-1),false);
+  for(const [x,feed] of [[{},'RECONNECTING'],[{mark_stale:true},'LIVE'],[{unresolved:true},'LIVE']]){
+    g.clock.ms+=100;assert.equal(state(x,feed).state,'paused');
+    g.clock.ms+=10;g.onTick(packet(id,200));
+    assert.equal(log.length,1);assert.equal(g.frames.length,0);
+    g.clock.ms+=10;assert.equal(state().premiumHigh,109);
+  }
+  g.clock.ms+=20;g.onTick(packet(id,116));g.paint();
+  assert.equal(g.view().now,116);assert.equal(log.length,2);
+  g.clock.ms+=100;
+  const fresh=state({t_in:g.clock.ms/1000,last:102});
+  assert.notEqual(start.key,fresh.key);
+  g.clock.ms+=20;g.onTick(packet(id,198,50));    // Older than this purchase but newer than the last quote.
+  assert.equal(g.frames.length,0);assert.equal(log.length,2);assert.equal(g.refresh().premiumHigh,102);
+  g.onTick(packet(id,103));assert.equal(log[2][0],fresh.key);assert.equal(log[2][1],103);
+});
+test('off-band unchanged marks do not renew or overwrite a fresh quote. A new mark or a time-stamped sample wins',()=>{
+  const g=page(),p={...PB,id:3,t_in:g.clock.ms/1000-5};
+  g.register(3,p.key);
+  const state=(last,heroes=[])=>{
+    g.set(held(p,{pos:{last},s:{mode:'live',published_s:g.clock.ms/1000,w0:p.expiry,heroes}}));
+    return g.refresh();
+  };
+  state(100);
+  g.clock.ms+=100;g.onTick(packet(3,132));g.paint();
+  g.clock.ms+=50;const repeat=state(100);
+  assert.equal(repeat.now,132);assert.equal(repeat.ageMs,51);
+  near(repeat.bid,131.9);near(repeat.ask,132.1);
+  g.clock.ms+=50;const newer=state(124);assert.equal(newer.now,124);
+  assert.equal(newer.bid,null);assert.equal(newer.ask,null);
+  g.clock.ms+=50;g.onTick(packet(3,128));g.paint();
+  g.clock.ms+=50;assert.equal(state(124,[{...p,age_s:0}]).now,124);
+  g.clock.ms+=50;assert.equal(state(124).now,124);
+  g.clock.ms+=50;g.onTick(packet(3,111));g.paint();
+  g.clock.ms+=4501;assert.equal(state(124).now,124);
+});
+test('a publication arriving mid-frame uses exact fill and mark authority before and after model refresh',()=>{
+  for(const [age_s,change,expectPending,price] of [[.25,{},true,132],[0,{},false,124],[.25,{t_in:999999999},false,124]]){
+    const g=page(),p={...PB,id:3,t_in:g.clock.ms/1000-5};
+    const publish=(value,x={})=>g.set(held({...p,...x,last:value},{s:{
+      mode:'live',published_s:g.clock.ms/1000,w0:p.expiry,heroes:[{...p,age_s}]}}));
+    g.register(3,p.key);publish(100);const prior=g.refresh();
+    g.clock.ms+=20;g.onTick(packet(3,132));const at=g.clock.ms-1;
+    assert.equal(g.w.ApexTrade.publicationPending(),false);
+    g.clock.ms+=5;publish(124,change);
+    assert.equal(g.w.ApexTrade.publicationPending(),true);
+    assert.equal(g.w.ApexTrade.quotePending(prior.key,at),expectPending);
+    assert.equal(g.refresh().now,price);assert.equal(g.w.ApexTrade.publicationPending(),false);
+    g.paint();assert.equal(g.view().now,price);
+  }
+});
+test('one frame caches only publication fields and dates high/low to their actual packets',()=>{
+  const g=page(),p={...PB,id:3,win_chance:{p_show:56}};
+  g.register(3,p.key);g.set(held(p));const start=g.refresh();
+  g.clock.ms+=20;g.onTick(packet(3,120));const highAt=(g.clock.ms-1)/1000;
+  g.clock.ms+=5;g.onTick(packet(3,89));const lowAt=(g.clock.ms-1)/1000;
+  g.clock.ms+=5;g.onTick(packet(3,108));g.onTick(packet(3,177,1.125)); // out of order by 125 microseconds
+  assert.equal(g.frames.length,1);g.paint();
+  const v=g.view();
+  assert.deepEqual([v.now,v.premiumHigh,v.premiumLow,v.premiumHighAt,v.premiumLowAt],[108,120,89,highAt,lowAt]);
+  for(const k of ['today','skipped','waits','chance'])assert.equal(v[k],start[k]);
+  assert.deepEqual(v,g.refresh(),'price-only frame must equal a full model recomputation on its source state');
+  g.clock.ms+=10;g.set(held({...p,win_chance:{p_show:45}}));assert.equal(g.refresh().chance.p_show,45);
+});
 test('quote strip displays futures LTP and ATM legs, rolls strike, shows quote age and excludes a stale basis',()=>{
   const g=page(),s=flat({atm:25000,w0:P.expiry,fut:24977,fut_ltp:25002});
   g.register(0,'NIFTY|SPOT');g.register(1,'NIFTY|FUT');g.register(2,P.key);g.register(3,P.key.replace('CE','PE'));

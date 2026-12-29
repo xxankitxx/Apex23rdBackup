@@ -1,0 +1,558 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -985,22 +985,68 @@
+   }
+   // The reading's own raw input, its time, and for an empty one why it is empty. Raw on purpose: which forecast
+   // row is used is the page's rule, so all rows of that side are kept with their strikes.
+-  const raw={
+-    evidence:(s,a)=>[a?.at,{net:near(a?.net),cov:near(a?.coverage,1)}],
+-    winchance:s=>[s.published_s,{p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null}],
+-    reach:s=>[s.published_s,{chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null}],
+-    forecast:(s,a)=>[s.forecast?.t,{rows:(Array.isArray(s.forecast?.rows)?s.forecast.rows:[]).filter(r=>r?.side===a?.side).slice(0,6).map(r=>[r.strike,r.tag,r.up,r.down])}],
+-    conditions:s=>[s.voice?.t,{dirs:Array.isArray(s.voice?.hold?.cond?.readings)?s.voice.hold.cond.readings.slice(0,12).map(r=>r?.dir??null):null}],
+-    sidenow:s=>[s.voice?.t,{side:s.voice?.now?.side??null,score:s.voice?.now?.score??null}],
+-    books:(s,a,x)=>{const v=x?.agree;return v?[v.made,{from:'all books',agree:v.agree?.length??null,disagree:v.disagree?.length??null,
+-        held:[v.agree,v.disagree].map(l=>Array.isArray(l)?l.filter(r=>r?.held===true).length:null)}]:
+-      [s.published_s,{from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null}];},
+-    sidewatch:(s,a,x)=>[x?.side?.made,{calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null,expiry:x?.side?.expiry??null}],
+-    premium:(s,a,x)=>[null,{t:x?.hold?.t??null,expiry:x?.hold?.expiry??null,active:Array.isArray(x?.hold?.events)?x.hold.events.filter(e=>e?.active).slice(0,8).map(e=>[e.side,e.strike]):null}],
+-    desks:(s,a,x)=>[x?.card?.made,{ready:x?.card?.ready??null}],
+-    // The two horizons the page reads: [seconds ahead, expected move, its size].
+-    lab:(s,a,x)=>[x?.lab?.t,{path:(Array.isArray(x?.lab?.path)?x.lab.path:[]).filter(r=>r?.h===60||r?.h===120).map(r=>[r.h,near(r.mu),near(r.sd)]),stale:x?.lab?.stale??null,warm:x?.lab?.warm??null}]
+-  };
++  // One dispatch for the cold entry path. Stop once the recorder's own
++  // limit is reached. The page and its scores still use the complete inputs.
++  // Parenthesized function expressions let V8 prepare first-fill code
++  // at setup. No function is called and no market state is created here.
++  const raw=(function raw(id,s,a,x,v){
++    switch(id){
++      case 'evidence': v.from={net:near(a?.net),cov:near(a?.coverage,1)};return a?.at;
++      case 'winchance': v.from={p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null};return s.published_s;
++      case 'reach':
++        v.from={chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null};
++        return s.published_s;
++      case 'forecast': {
++        const rows=[];
++        if(Array.isArray(s.forecast?.rows))for(const r of s.forecast.rows){
++          if(r?.side!==a?.side)continue;
++          rows.push([r.strike,r.tag,r.up,r.down]);
++          if(rows.length===6)break;
++        }
++        v.from={rows};return s.forecast?.t;
++      }
++      case 'conditions': {
++        const list=s.voice?.hold?.cond?.readings;
++        v.from={dirs:Array.isArray(list)?list.slice(0,12).map(r=>r?.dir??null):null};return s.voice?.t;
++      }
++      case 'sidenow': v.from={side:s.voice?.now?.side??null,score:s.voice?.now?.score??null};return s.voice?.t;
++      case 'books': {
++        const b=x?.agree;
++        if(!b){
++          v.from={from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null};
++          return s.published_s;
++        }
++        const held=[];
++        for(const list of [b.agree,b.disagree]){
++          if(!Array.isArray(list)){held.push(null);continue;}
++          let count=0;
++          for(const r of list)if(r?.held===true)count++;
++          held.push(count);
++        }
++        v.from={from:'all books',agree:b.agree?.length??null,disagree:b.disagree?.length??null,held};
++        return b.made;
++      }
++      case 'sidewatch':
++        v.from={calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null,expiry:x?.side?.expiry??null};
++        return x?.side?.made;
++      case 'premium': {
++        const list=x?.hold?.events,active=Array.isArray(list)?[]:null;
++        if(active)for(const e of list){
++          if(!e?.active)continue;
++          active.push([e.side,e.strike]);
++          if(active.length===8)break;
++        }
++        v.from={t:x?.hold?.t??null,expiry:x?.hold?.expiry??null,active};return null;
++      }
++      case 'desks': v.from={ready:x?.card?.ready??null};return x?.card?.made;
++      case 'lab': {
++        const path=[];
++        if(Array.isArray(x?.lab?.path))for(const r of x.lab.path)
++          if(r?.h===60||r?.h===120)path.push([r.h,near(r.mu),near(r.sd)]);
++        v.from={path,stale:x?.lab?.stale??null,warm:x?.lab?.warm??null};return x?.lab?.t;
++      }
++    }
++  });
+   // Where the page's own age limit for a reading is kept (insight-model.js CALL.old).
+   const LIMIT={forecast:'forecast',conditions:'voice',sidenow:'voice',sidewatch:'sidewatch',desks:'card',lab:'lab'};
+   const FILE={sidewatch:'side',premium:'hold',desks:'card',lab:'lab'},NAME={hold:'premium_hold',card:'trade_card',lab:'forecast_lab',side:'side_watch'};
+@@ -1009,12 +1055,19 @@
+     const cached=s.pos && batch?.state===s ? batch.heldCall : null;
+     return cached && cached.reading===a && cached.panel===x ? cached.value : null;
+   }
+-  function vector(m,call=null){
+-    const {s,a,x}=m,c=call??E().callTotal(s,a,x),out={};
++  const vector=(function vector(m,call=null,a=m.a){
++    const {s,x}=m,c=call??E().callTotal(s,a,x),out={};
++    // Several inputs are stamped with this publication's epoch. Reuse its
++    // rounded timestamp only on an exact match, never to decide eligibility.
++    const stamp=near(s.published_s);
+     for(const r of c.rows){
+-      let at=null,from=null;
+-      try{[at,from]=raw[r.id]?.(s,a,x)??[null,null];}catch{}
+-      const v=out[r.id]={v:near(r.x),at:ok(at)?near(at):null,age:ok(at)?near(s.published_s-at,1):null,from};
++      const v=out[r.id]={v:near(r.x),at:null,age:null,from:null};
++      let at;
++      try{at=raw(r.id,s,a,x,v);}catch{v.from=null;}
++      if(ok(at)){
++        v.at=at===s.published_s?stamp:near(at);
++        v.age=near(s.published_s-at,1);
++      }
+       if(r.weight!==1)v.weight=r.weight;
+       if(r.x==null){const f=FILE[r.id],limit=r.id==='lab'&&x?.labOld||E().CALL.old[LIMIT[r.id]];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':v.age>limit?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
+     }
+@@ -1026,36 +1079,49 @@
+       size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
+       quote:h?{bid:h.bid??null,ask:h.ask??null,age:near(h.age_s),depthAge:near(h.depth_age_s)}:null,
+       ages:ages(s,x,m.b),stockWeights:m.b?.asof??null};
+-  }
+-  function put(trade,stage,event,body,key=stage){
++  });
++  const put=(function put(trade,stage,event,body,key=stage,age){
+     const k=trade+'|'+key;
+     if(done.has(k))return;
+     done.add(k);while(done.size>800)done.delete(done.values().next().value);
+-    queue.push({trade,stage,event:ok(event)?event:null,...body});
+-  }
++    const item={trade,stage,event:ok(event)?event:null,...body};
++    if(age!==undefined)item.age=age;
++    queue.push(item);
++  });
+   const gap=(why,m)=>({schema:VECTOR_SCHEMA,missing:true,why,...(m?{nearest:m.s.published_s}:{})});
+   const told=m=>'scores were paused: '+m.pause;
+-  function opened(p,id,first){
++  const opened=(function opened(p,id,first){
+     const t=p.trigger_t;
+     if(!ok(t)||t<=0||t>p.t_in){put(id,'before',t,gap('the trade has no usable signal time'));put(id,'signal',t,gap('the trade has no usable signal time'));return;}
+     // One step back only. An older reading behind a pause does not describe this signal.
+-    const at=m=>m.s.published_s,view=m=>m.all?.get(p.key);
+-    const b=frames.findLast(m=>at(m)<=t&&m.received<=t+.001),n=frames.find(m=>at(m)>=t&&at(m)<p.t_in);
+-    // Only a frame exactly on the trigger can serve both roles. It is
+-    // immutable here. Keep separate stage records and their time tests.
+-    let triggerVector;
+-    function capture(m,a){
+-      if(b!==n)return vector({...m,a});
+-      return triggerVector??=vector({...m,a});
+-    }
+-    const say=(m,stage,none,old)=>{
+-      const a=m&&view(m);
+-      put(id,stage,t,!m?gap(none):old?gap('the nearest reading was '+near(t-at(m),1)+' s old',m):m.pause?gap(told(m),m):
+-        !a?gap('this contract was not among the candidates',m):{...capture(m,a),age:near(Math.abs(t-at(m)))});
+-    };
+-    say(b,'before',first?'the recorder started after the signal':'no reading in the 10 s before the signal',b&&t-at(b)>BEFORE_AGE);
+-    say(n,'signal',first?'the recorder started after the signal':'bought before the next publication',false);
+-  }
++    let before,signal;
++    for(let i=frames.length-1;i>=0;i--){
++      const m=frames[i];
++      if(m.s.published_s<=t&&m.received<=t+.001){before=m;break;}
++    }
++    for(const m of frames){
++      if(m.s.published_s>=t&&m.s.published_s<p.t_in){signal=m;break;}
++    }
++    // A single immutable publication may serve both stages. Each still
++    // gets its own time checks, age, key and write-once queue entry.
++    let captured;
++    for(let i=0;i<2;i++){
++      const m=i?signal:before,stage=i?'signal':'before';
++      if(!m){
++        put(id,stage,t,gap(first?'the recorder started after the signal':
++          i?'bought before the next publication':'no reading in the 10 s before the signal'));
++        continue;
++      }
++      const dt=t-m.s.published_s,a=m.all?.get(p.key);
++      if(!i&&dt>BEFORE_AGE)put(id,stage,t,gap('the nearest reading was '+near(dt,1)+' s old',m));
++      else if(m.pause)put(id,stage,t,gap(told(m),m));
++      else if(!a)put(id,stage,t,gap('this contract was not among the candidates',m));
++      else{
++        if(!captured||before!==signal)captured=vector(m,a===m.a?m.flatCall:null,a);
++        put(id,stage,t,captured,stage,near(Math.abs(dt)));
++      }
++    }
++  });
+   function note(s,f,x,sequence,received,recovery){
+     const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
+     const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
+@@ -1096,7 +1162,8 @@
+         const lag=near(t-p.t_in),on=lag<=FILL_LAG;
+         const v=vector(m,heldCall(s,a,x));
+         if(!on)put(id,'fill',p.t_in,gap('the first reading came '+near(lag,1)+' s after the fill',m));
+-        put(id,on?'fill':'first',p.t_in,{...v,age:lag});
++        const stage=on?'fill':'first';
++        put(id,stage,p.t_in,v,stage,lag);
+         held.empty=Object.keys(v.readings).filter(k=>v.readings[k].v==null&&v.readings[k].weight!==0);
+       }else if(good&&held.empty.length){
+         const c=heldCall(s,a,x)??E().callTotal(s,a,x);
+@@ -1139,6 +1206,9 @@
+       const m=held?held.seen.at(-1):frames.at(-1);
+       if(m&&a?.at===s.published_s){
+         const c=(m.a===a?heldCall(s,a,m.x):null)??E().callTotal(m.s,a,m.x);
++        // Keep only the already-computed call for this exact immutable flat
++        // reading. A different candidate or publication computes its own.
++        if(!s.pos && m.a===a && m.all)m.flatCall=c;
+         out.call=[E().CALL.version,near(c.total,1),c.n,c.of,...c.rows.map(r=>near(r.x,2))];
+       }
+     }
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -184,7 +184,9 @@
+   // missing members. One row per EXPECTED book, so an absent or unverifiable
+   // book is named as unknown instead of silently reading as "none against".
+   // A row says what a book holds now. It is never a fresh signal or a veto.
+-  function peerView(s) {
++  // Parenthesized function expressions let V8 prepare first-fill code
++  // at setup. No function is called and no market state is created here.
++  const peerView=(function peerView(s) {
+     const p=s?.pos, c=s?.conductor, a=c?.alignment;
+     if(!p || s.champion!=='conductor' || p.unresolved || p.adjustment || p.stale ||
+        s.blackout?.on || c?.inputs?.paused || s.phase==='CLOSED' ||
+@@ -243,7 +245,7 @@
+     }
+     const unknown=rows.filter(r=>r.state==='unavailable').length;
+     return {state:unknown?'partial':'complete',src:p.src,declared,rows,known:rows.length-unknown,expected:rows.length};
+-  }
++  });
+   const peers=s=>{ try { return peerView(s); } catch { return {state:'unavailable'}; } };
+   // HH:MM:SS of an engine time, from this publication's own clock.
+   function stamp(s,t) {
+@@ -1091,7 +1093,9 @@
+     // or before the sale, written only when the matching closed trade exists.
+     const stageKinds=['fill','first','verified','decision','close'];
+     const FILL_LAG=2, EVENT_AGE=5, SEEN=120, PARK_S=900;
+-    function shot(r,s,sequence,worker) {
++    // Parenthesized function expressions let V8 prepare first-fill code
++    // at setup. No function is called and no market state is created here.
++    const shot=(function shot(r,s,sequence,worker) {
+       // Keep independent arrays while visiting each source row just once.
+       const votes=[],factors=[],quality=[],why=[];
+       for(const x of r.rows){
+@@ -1108,12 +1112,12 @@
+         // docs/187 item 6: the one call as it stood at this reading. Display record only.
+         call:callMark(s,r),
+         capturedBy:window.evidenceObserver?'observer':'tab'};
+-    }
+-    function saveStages(s) {
++    });
++    const saveStages=(function saveStages(s) {
+       revision++;
+       if (s.mode!=='live') return;
+       try { window.sessionStorage?.setItem(scope+'#stages',JSON.stringify([...stages])); } catch { /* memory only */ }
+-    }
++    });
+     // The newest reading at or before an event. A reading after the event can
+     // never explain it; none within EVENT_AGE seconds is recorded as a gap.
+     function before(seen,t) {
+@@ -1228,7 +1232,7 @@
+     }
+     // Resolve pre-trigger observations by event time. A delayed observer
+     // cannot displace a fresher tab record. Retain the original if corrected.
+-    function record(id,row) {
++    const record=(function record(id,row) {
+       const prior=records.get(id);
+       if(prior && (prior.at>row.at || prior.at===row.at &&
+          (prior.capturedBy==='observer'||row.capturedBy!=='observer')))return false;
+@@ -1239,13 +1243,13 @@
+       records.set(id,row);
+       while(records.size>32) records.delete(records.keys().next().value);
+       return true;
+-    }
+-    function persist(s) {
++    });
++    const persist=(function persist(s) {
+       if (s.mode==='live') {
+         try { window.sessionStorage?.setItem(scope,JSON.stringify([...records])); } catch { /* memory only */ }
+       }
+-    }
+-    function pin(s,p,confirmed) {
++    });
++    const pin=(function pin(s,p,confirmed) {
+       const id=confirmed??identity(p);
+       if (id===active) return;
+       const t=p.trigger_t;
+@@ -1262,7 +1266,7 @@
+       if(record(id,{at,clock,score,grade,text,coverage,qty,factors,split:split(r.rows),lead:t-at,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],
+           gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,essential:r.essential,pending:r.pending,counter:r.counter,
+         capturedBy:window.evidenceObserver?'observer':'tab'}))persist(s);
+-    }
++    });
+     function finish(s) {
+       if(!valid(s.published_s)||s.published_s<=0||typeof s.now!=='string')return;
+       switchSession(s);
+@@ -1367,10 +1371,10 @@
+       const newest=frames.at(-1);
+       return {current,other,reviews,candidates:!pos && newest?.at===now ? newest.data : null};
+     }
+-    function oneReview(s,trade,id=matchesFill(s,trade)?identity(trade):null) {
++    const oneReview=(function oneReview(s,trade,id=matchesFill(s,trade)?identity(trade):null) {
+       return {trade,entry:id===null?undefined:records.get(id),held:trade===s.pos,
+         stages:id===null?undefined:stages.get(id)};
+-    }
++    });
+     function nextReviews(s,confirmed) {
+       // The detached sampler and its evidence row read only the open
+       // review. Keep the full journal, pinning and sale processing above.
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -274,7 +274,9 @@
+   }
+   const SOURCE_BASIS='basis: source reference price, modelled charges · estimate, not the account’s own fill';
+   const fillWords={sweep:'order-book sweep',touch:'best ask',ltp:'source print · unpriced'};
+-  function heldBasis(p,qty,slice){
++  // Parenthesized function expressions let V8 prepare first-fill code
++  // at setup. No function is called and no market state is created here.
++  const heldBasis=(function heldBasis(p,qty,slice){
+     const src=positive(p?.entry)?p.entry:null,fine=units(qty)&&units(slice);
+     const out={kind:'unknown',basis:'basis: unknown · held quantity or fill unavailable',entry:null,buyFee:null,debit:null,
+       sourceEntry:src,sourceDebit:fine&&src!=null?src*qty+fees(qty,src*qty,true,slice):null,
+@@ -292,12 +294,12 @@
+     }
+     if(src==null)return out;
+     return {...out,kind:'source',entry:src,buyFee:out.sourceDebit-src*qty,debit:out.sourceDebit,why:null,basis:SOURCE_BASIS};
+-  }
++  });
+   // Profit for selling `qty` for `gross` rupees with `sellFees` modelled
+   // charges. Proceeds stay separate from profit. netRs is null unless the
+   // basis is known. sourceRs is the source book's points on the account's
+   // quantity with no charges: the figure the engine's source P&L shows.
+-  function heldResult(hb,qty,gross,sellFees){
++  const heldResult=(function heldResult(hb,qty,gross,sellFees){
+     const known=hb&&ok(gross)&&ok(sellFees),net=known&&hb.debit!=null?gross-sellFees-hb.debit:null;
+     const srcNet=known&&hb.sourceDebit!=null?gross-sellFees-hb.sourceDebit:null;
+     return {basis:hb?.basis??null,basisKind:hb?.kind??null,proceeds:known?price(gross):null,sellFees:known?price(sellFees):null,
+@@ -306,7 +308,7 @@
+       sourceBuy:price(hb?.sourceEntry),sourceRs:known&&hb.sourceEntry!=null&&units(qty)?price(gross-hb.sourceEntry*qty):null,
+       sourceNetRs:price(srcNet),sourceNetPct:srcNet==null?null:price(100*srcNet/hb.sourceDebit),
+       trueFill:!!hb?.trueFill,fillIn:hb?.fillIn??null,unpriced:!!hb?.unpriced};
+-  }
++  });
+   // Cost-to-target context that needs no grade: one lot bought at the
+   // displayed ask and sold at the displayed bid, or the held fill itself.
+   function costContext(s,byKey,keys){
+@@ -326,14 +328,16 @@
+           sourceBuy:price(hb.sourceEntry),why:hb.why};
+       if(!units(qty)||!positive(entry))return {k,why:'Held quantity or fill unavailable'};
+       const debit=held?hb.debit:entry*qty+fees(qty,entry*qty,true,slice);
+-      const charge=px=>fees(qty,px*qty,false,slice);
++      // Each displayed-bid row has one price and one quantity. Use its
++      // exact proceeds and fee for both cost bases, never for the depth sweep.
++      const gross=h.bid*qty,fee=fees(qty,gross,false,slice);
+       const row={k,qty,buy:price(entry),bid:price(h.bid),held:!!held,
+-        nowPct:price((h.bid*qty-charge(h.bid)-debit)/debit*100),
++        nowPct:price((gross-fee-debit)/debit*100),
+         basis:held?hb.basis:'basis: one lot at the displayed ask, modelled charges',basisKind:held?hb.kind:'hypothetical',
+-        debit:price(debit),proceeds:price(h.bid*qty),sellFees:price(charge(h.bid))};
++        debit:price(debit),proceeds:price(gross),sellFees:price(fee)};
+       if(held){
+         row.sourceBuy=price(hb.sourceEntry);row.trueFill=hb.trueFill;row.fillIn=hb.fillIn;row.unpriced=hb.unpriced;
+-        row.sourceNowPct=hb.sourceDebit==null?null:price((h.bid*qty-charge(h.bid)-hb.sourceDebit)/hb.sourceDebit*100);
++        row.sourceNowPct=hb.sourceDebit==null?null:price((gross-fee-hb.sourceDebit)/hb.sourceDebit*100);
+       }
+       if(remaining==null||remaining<5)return {...row,why:'Five minutes exceed session or expiry'};
+       if(!greek(s,h))return {...row,why:'Need current Greeks'};
+@@ -391,9 +395,45 @@
+   }
+   // Both clocks are needed. A print, quote receipt and ladder are distinct.
+   const aligned=(d,t,made=t)=>d&&age(t,d.stamp,3)&&age(t,d.received,3)&&d.received<=made&&d.stamp<=made;
+-  const ladderOK=(book,buy)=>Array.isArray(book)&&book.length>=1&&book.length<=5&&book.every((r,i)=>
+-    Array.isArray(r)&&positive(r[0])&&Number.isSafeInteger(r[1])&&r[1]>0&&
+-    (!i||(buy?r[0]>book[i-1][0]:r[0]<book[i-1][0])));
++  // A queue event also needs order counts. A sale estimate only needs
++  // the prices and sizes. Never reject the latter on a count alone.
++  function ladderOK(book,buy,sums){
++    if(!Array.isArray(book)||book.length<1||book.length>5)return false;
++    let size=0,orders=0;
++    for(let i=0;i<book.length;i++){
++      const r=book[i];
++      if(!Array.isArray(r)||!positive(r[0])||!units(r[1])||
++          i&&!(buy?r[0]>book[i-1][0]:r[0]<book[i-1][0]))return false;
++      if(sums){
++        if(!Number.isSafeInteger(r[2])||r[2]<0)return false;
++        size+=r[1];orders+=r[2];
++      }
++    }
++    if(sums){
++      if(buy){sums.askSize=size;sums.askOrders=orders;}
++      else{sums.bidSize=size;sums.bidOrders=orders;}
++    }
++    return true;
++  }
++  // Only the detached observer owns an immutable frame. Its flow reader
++  // and journal have independent event histories, but see the same source
++  // ladders. Share only validated totals for the exact depth object.
++  // Each caller still checks both clocks and its own quote and size.
++  function eventDepth(d,verified){
++    const known=verified?.get(d);
++    if(known)return known;
++    const sums={bidSize:0,askSize:0,bidOrders:0,askOrders:0};
++    if(!ladderOK(d.bids,false,sums)||!ladderOK(d.asks,true,sums)||d.asks[0][0]<d.bids[0][0])return null;
++    if(verified)verified.set(d,sums);
++    return sums;
++  }
++  function matchesDepth(depth,t,made,h){
++    if(!aligned(depth,t,made))return false;
++    const frame=window.observerInputs;
++    if(!(frame?.state?.published_s===t&&frame.verifiedDepth?.has(depth))&&
++       (!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||depth.asks[0][0]<depth.bids[0][0]))return false;
++    return !(Math.abs(depth.asks[0][0]-h.ask)>.011||Math.abs(depth.bids[0][0]-h.bid)>.011);
++  }
+   function capped(book,...limits){
+     for(const v of limits)if(v!==undefined&&(!Number.isSafeInteger(v)||v<1))return null;
+     const n=Math.min(book[0][1],...limits.filter(v=>v!==undefined));
+@@ -409,9 +449,7 @@
+     const top=!h.offBand&&matching&&units(h.bqty)?[[h.depth_bid,Math.min(h.bqty,h.depth_bqty)]]:null;
+     const one=why=>({why,top,quoteAt:top?heroAt:null,depthAt:top?depthAt:null});
+     if(!depth)return one('Five-level ladder not visible for this contract');
+-    if(!aligned(depth,t,made)||!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||
+-        depth.asks[0][0]<depth.bids[0][0]||Math.abs(depth.asks[0][0]-h.ask)>.011||
+-        Math.abs(depth.bids[0][0]-h.bid)>.011)return one('Ladder missing, stale or changed');
++    if(!matchesDepth(depth,t,made,h))return one('Ladder missing, stale or changed');
+     if(depthAt!=null&&depthAt>=depth.stamp-.00005&&!matching)return one('Newer depth differs from quote');
+     if(!h.offBand&&!units(h.bqty))return one('Displayed quantity unavailable');
+     const bids=capped(depth.bids,h.bqty,matching?h.depth_bqty:undefined);
+@@ -475,9 +513,7 @@
+       cand.quoteAt=heroAt;cand.depthAt=depthAt;
+       cand.source='Engine top bid';
+     }else{
+-      if(!aligned(depth,t,made)||!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||
+-          depth.asks[0][0]<depth.bids[0][0]||Math.abs(depth.asks[0][0]-h.ask)>.011||
+-          Math.abs(depth.bids[0][0]-h.bid)>.011)return fail('Depth missing, stale or changed');
++      if(!matchesDepth(depth,t,made,h))return fail('Depth missing, stale or changed');
+       // Engine ages are rounded to 0.0001 s. A newer top cannot borrow the
+       // lower levels of an earlier, larger ladder to complete a sweep.
+       if(depthAt!=null&&depthAt>=depth.stamp-.00005&&!matching)return fail('Newer depth differs from quote');
+@@ -508,19 +544,22 @@
+     const hb=held?pricing?.basis??heldBasis(held,qty,s.slice_limit):null;
+     const entry=held?hb.entry:sweep(asks,qty,true);
+     const exit=sweep(bids,qty,false);
+-    const charge=px=>fees(qty,px*qty,false,s.slice_limit);
++    // Only this exact exit price can use these unrounded sweep values.
++    // Each projected sale below still pays its own charges.
++    const gross=positive(exit)?exit*qty:null;
++    const fee=gross===null?null:fees(qty,gross,false,s.slice_limit);
+     if(held){
+       cand.basis=hb.basis;cand.basisKind=hb.kind;
+-      if(positive(exit))Object.assign(cand,heldResult(hb,qty,exit*qty,charge(exit)),{bid:price(exit)});
++      if(positive(exit))Object.assign(cand,heldResult(hb,qty,gross,fee),{bid:price(exit)});
+       if(hb.kind==='unknown'){cand.buy=null;return fail(positive(exit)?hb.why:'Insufficient full-size depth');}
+     }else{cand.basis='basis: hypothetical buy sweeping the displayed asks, modelled charges';cand.basisKind='hypothetical';}
+     if(!positive(entry)||!positive(exit))return fail('Insufficient full-size depth');
+     const debit=held?hb.debit:entry*qty+fees(qty,entry*qty,true,s.slice_limit);
+-    const net=px=>(px*qty-charge(px)-debit)/debit*100;
++    const result=gross-fee-debit,pct=result/debit*100;
+     cand.buy=price(entry);cand.bid=price(exit);cand.debit=price(debit);
+-    cand.netRs=price(exit*qty-charge(exit)-debit);cand.netPct=price(net(exit));
+-    if(!held){cand.proceeds=price(exit*qty);cand.sellFees=price(charge(exit));cand.proceedsNet=price(exit*qty-charge(exit));}
+-    cand.friction=held?null:price(-net(exit));
++    cand.netRs=price(result);cand.netPct=price(pct);
++    if(!held){cand.proceeds=price(gross);cand.sellFees=price(fee);cand.proceedsNet=price(gross-fee);}
++    cand.friction=held?null:price(-pct);
+     if(h.offBand)return fail('Held outside hero band · full-size bid estimate only');
+     if(!depth)return fail('Held position · full size at engine top bid only');
+     if(!held&&(!positive(cash)||debit>cash+1e-8))return fail('Full-size sweep plus costs exceeds cash');
+@@ -541,7 +580,8 @@
+     if(ceiling&&(!positive(ceiling.level)||ceiling.level<exit))return fail('Premium barrier needs a fresh retest');
+     const project=iv=>{
+       const projected=exit+move(h,sign(h.rr)*travel,tau,iv);
+-      return price(net(Math.max(0,ceiling?Math.min(ceiling.level,projected):projected)));
++      const sale=Math.max(0,ceiling?Math.min(ceiling.level,projected):projected)*qty;
++      return price((sale-fees(qty,sale,false,s.slice_limit)-debit)/debit*100);
+     };
+     cand.base=project(0);cand.adverse=project(-1);
+     cand.binding=!ceiling?'Futures only · premium barrier unknown':
+@@ -556,7 +596,7 @@
+ 
+   // A held position outside ATM ±2 sometimes still has a matching book.
+   // Allow an exit estimate only. Never put this row into heroes or scores.
+-  function heldQuote(s,byKey,c,made){
++  const heldQuote=(function heldQuote(s,byKey,c,made){
+     const p=s.pos,k=id(p.strike,p.rr);
+     if(byKey.has(k))return byKey.get(k);
+     const raw=wideSources.get(byKey);
+@@ -568,7 +608,7 @@
+     if(!q||!aligned(d,s.published_s,made)||q[2]!==d.received)return null;
+     return {rr:p.rr,strike:p.strike,key:p.key,expiry:s.w0,bid:q[0],ask:q[1],
+       age_s:s.published_s-q[2],offBand:true};
+-  }
++  });
+ 
+   // The S/R observer has its own capital and holding. Never borrow a price,
+   // quantity, expiry or account balance from the lead book. An answer with
+@@ -673,21 +713,22 @@
+   const RATE_BASIS='averaged buy/sell rate · 10 s half-life · not exact for this interval';
+   const betterPx=(side,x,y)=>side?x<y:x>y;
+   const insideBook=(book,p,side)=>book.length<5||!betterPx(side,book.at(-1)[0],p);
+-  const orderCountOK=r=>Number.isSafeInteger(r[2])&&r[2]>=0;
+   function bookEvents(ctx,previous,events,t,made=t,signed){
+     const now=new Map(),rows=[],group=new Map();
++    const frame=window.observerInputs;
++    const verified=frame?.state && frame.state.published_s===t ? (frame.verifiedDepth??=new Map()) : null;
+     for(const [key,p] of events){
+       if(!group.has(p.k))group.set(p.k,new Map());
+       group.get(p.k).set(key,p);
+     }
+     for(const [k,d] of Object.entries(ctx?.depth||{})){
+-      if(!aligned(d,t,made)||!ladderOK(d.bids,false)||!ladderOK(d.asks,true)||
+-          !d.bids.every(orderCountOK)||!d.asks.every(orderCountOK))continue;
++      if(!aligned(d,t,made))continue;
++      const sums=eventDepth(d,verified);
++      if(!sums)continue;
+       const b=d.bids[0],a=d.asks[0],mid=(b[0]+a[0])/2;
+-      if(a[0]<b[0])continue;
+-      const old=previous.get(k),bidSize=total(d.bids,1),askSize=total(d.asks,1),q=bidSize+askSize;
++      const old=previous.get(k),{bidSize,askSize}=sums,q=bidSize+askSize;
+       const skew=(bidSize-askSize)/q;
+-      const orders=[total(d.bids,2),total(d.asks,2)],marks=[b[0],a[0]],books=[d.bids,d.asks];
++      const orders=[sums.bidOrders,sums.askOrders],marks=[b[0],a[0]],books=[d.bids,d.asks];
+       const entry={marks,mid,orders,top:[b[2],a[2]],qty:[b[1],a[1]],stamp:d.stamp,received:d.received,
+         volume:d.volume,books};
+       now.set(k,entry);
+--- a/apex/forecast_lab/live.py
++++ b/apex/forecast_lab/live.py
+@@ -34,7 +34,7 @@
+ 
+ from .. import fsutil
+ from .. import config  # noqa: E402
+-from ..table import CTRL_BYTES, CTRL_DTYPE, MAGIC, ROW_DTYPE, TABLE_BYTES, clean  # noqa: E402
++from ..table import CTRL_BYTES, CTRL_DTYPE, MAGIC, ROW_DTYPE, TABLE_BYTES, clean, copy_rows  # noqa: E402
+ from .core import H, STATE_VERSION, Lab  # noqa: E402
+ 
+ DEFAULT_PORT = 8780
+@@ -370,17 +370,25 @@
+             return None, "trading system is stopping"
+         rv = np.ndarray((config.MAX_ROWS,), dtype=ROW_DTYPE, buffer=shm.buf, offset=CTRL_BYTES)
+         s0 = rv["seq"].copy()
+-        snap = rv.copy()
++        snap = copy_rows(rv)
+         s1 = rv["seq"].copy()
+         bad = np.nonzero((s0 != s1) | ((s0 & 1) == 1) | ((s1 & 1) == 1))[0]
+         tries = 0
+         while bad.size and tries < 5:                     # a row caught mid-write: read it again
+             time.sleep(0)
+             tries += 1
+-            before = rv["seq"][bad].copy()
+-            snap[bad] = rv[bad]
+-            after = rv["seq"][bad].copy()
++            # Copy a whole numeric row between sequence reads. Fancy indexing
++            # gives private arrays, and no extra view survives the read.
++            before = rv["seq"][bad]
++            packed = np.dtype(("V", ROW_DTYPE.itemsize))
++            snap.view(packed)[bad] = rv.view(packed)[bad]
++            after = rv["seq"][bad]
+             bad = bad[(before != after) | ((before & 1) == 1) | ((after & 1) == 1)]
++        if bad.size:
++            # Same unavailable marker as Table.snapshot. Never combine a
++            # partial price with old depth, or restart cumulative volume at 0.
++            snap[bad] = np.zeros((), dtype=ROW_DTYPE)
++            snap["ttq"][bad] = np.nan
+         rv = None
+         return (ctrl, snap), None
+     finally:

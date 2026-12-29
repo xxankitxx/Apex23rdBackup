@@ -119,6 +119,12 @@ test('the time of a new high or low is the time this tab saw it; a page opened i
   c.k.save();m=ctl(c.store).step(view(450),t(450,{now:141,premiumHigh:142}),450).m;A.match(by(m,'best').sub,/^at \d\d:\d\d · observed$/);
   m=ctl(c.store).step(view(450,{fill:T+445}),t(450,{fill:T+445,heldS:5,premiumHigh:140.1}),450).m;A.match(by(m,'best').sub,/^at \d\d:\d\d/);A.equal(by(m,'best').text,'₹140.10');
 });
+test('an intra-frame high and low across an IST minute boundary retain their separate times',()=>{
+  const boundary=Math.ceil((T+400)/60)*60;
+  const m=held(boundary-T+.010,{premiumHighAt:boundary-.002,premiumLowAt:boundary+.002});
+  const at=x=>'at '+new Date((x+19800)*1000).toISOString().slice(11,16)+' · observed';
+  A.equal(by(m,'best').sub,at(boundary-1));A.equal(by(m,'low').sub,at(boundary));
+});
 test('no trade open, a signal, a sale, the close: no board and no chance',()=>{
   for(const q of ['start','flat','signal','sold','last','closed','shut']){const m=ctl().step(...STATES[q]).m;A.equal(m.board,null,q);A.equal(m.hit,null,q);}
   for(const q of ['for','split','against','target','lock','index','missing','lost','paused','longname']){const m=ctl().step(...STATES[q]).m;A.equal(m.board.length,8,q);
@@ -151,6 +157,48 @@ test('the card mounts and draws every state; a held trade fills all eight tiles 
   for(const q of Object.keys(STATES)){const [v,t]=STATES[q];draw(v,t,5);}
   draw(...STATES.flat,6);A.ok(lis.every(li=>li.children[1].children[0].textContent===''&&li.children[2].textContent===''));A.equal(one('.lc-hitNum').textContent,'');A.equal(one('.lc-hitBar').dataset.shown,'no');A.equal(one('.lc-race').textContent,'');
   A.equal(one('.lc').dataset.status,'flat');
+});
+test('a queued age refresh cannot undo a direct quote. A queued pause, sale or changed purchase wins',()=>{
+  const host=dom(''),listeners={},frames=[];
+  let t=RIG.trade({...PB,at:T+430,key:'fill1'}),interval;
+  const win={performance:{now:()=>0},innerWidth:1366,localStorage:box(),addEventListener(){},
+    document:{readyState:'loading',hidden:false,getElementById:k=>k==='liveCard'?host:null,addEventListener:(k,f)=>listeners[k]=f},
+    ResizeObserver:class{observe(){}},matchMedia:()=>({matches:true}),setInterval:f=>interval=f,
+    requestAnimationFrame:f=>frames.push(f),ApexTrade:{view:()=>t,quotePending:(key,at)=>key===t.key&&at===(T+431)*1000},ApexInsights:{view:()=>view(430)}};
+  new Function('window',fs.readFileSync(path.join(S,'live-card.js'),'utf8'))(win);
+  listeners.DOMContentLoaded();frames.shift()();
+  const tile=host.querySelectorAll('.lc-board li')[1],now=()=>tile.children[1].children[0].textContent;
+  const push=(key,x)=>win.ApexLiveCard.quote(key,x,x-.1,x+.1,(T+431)*1000);
+  A.equal(now(),'₹140.10');
+  interval();push('fill1',143);push('fill1',144);
+  A.equal(now(),'₹144.00');A.equal(tile.children[2].textContent,'Bid 143.90 · Ask 144.10');
+  frames.shift()();
+  A.equal(now(),'₹144.00');A.equal(tile.children[2].textContent,'Bid 143.90 · Ask 144.10');
+  // The model still has the old print until its trailing animation frame.
+  // A score notification and age timer can both run in the meantime.
+  t={...t,at:T+430.5}; // Same price so the model advanced without sending a trade event.
+  push('fill1',145);listeners['apex:view']();
+  A.equal(now(),'₹145.00');A.equal(tile.children[2].textContent,'Bid 144.90 · Ask 145.10');
+  interval();frames.shift()();A.equal(now(),'₹145.00');
+  // A replacement state can fire a synchronous insight event before its
+  // account model exists. Never display the previous state's stale mark.
+  for(const [incoming,settled] of [[146,146],[147,144]]){
+    push('fill1',incoming);
+    win.ApexTrade.publicationPending=()=>true;
+    win.ApexTrade.quotePending=()=>settled===incoming;
+    listeners['apex:view']();A.equal(now(),'₹'+incoming.toFixed(2));
+    t={...t,now:settled,at:t.at+1};
+    win.ApexTrade.publicationPending=()=>false;
+    listeners['apex:trade']({detail:t});listeners['apex:view']();
+    frames.shift()();A.equal(now(),'₹'+settled.toFixed(2));
+  }
+  t={...t,state:'paused',now:142};interval();push('fill1',200);A.equal(now(),'₹144.00');
+  frames.shift()();push('fill1',210);A.equal(now(),'₹142.00');
+  t={...t,state:'live'};interval();frames.shift()();
+  t={...t,key:'fill2',now:120};interval();push('fill1',211);push('fill2',212);A.equal(now(),'₹142.00');
+  frames.shift()();push('fill1',213);A.equal(now(),'₹120.00');
+  t=STATES.sold[1];interval();push('fill2',214);A.equal(now(),'₹120.00');
+  frames.shift()();push('fill2',215);A.equal(now(),'');
 });
 test('the stylesheet: the board is shown only while held, nothing under 12 px, no faded text',()=>{
   const css=fs.readFileSync(path.join(S,'live-card.css'),'utf8'),sizes=[...css.matchAll(/font(?:-size)?:[^;{}]*?(\d+(?:\.\d+)?)px/g)].map(x=>+x[1]);

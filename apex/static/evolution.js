@@ -134,6 +134,8 @@
 
   function checks(metrics) {
     const parts=[
+      ['Missed moves, full-size bids and profit protection',/^(Recorded · |Partial · |Full sessions · 60s forecast)/],
+      ['Signal regimes and probability accuracy',/^(Regime at signal|After-cost win probability|Next-session study|Other funded books · signal regimes)| at signal$/],
       ['Prices, costs and account results',/^(Rule result|Costs and missed|Books recorded|Ask at|Depth on|Booked drawdown|Net runners|Single sampled|Sampled intraday)/],
       ['Entry evidence and later bids',/^(Evidence at|While holding|Same option|Matched while|Most frequently|Comparable score)| · while flat$/],
       ['Book records, forecasts and S\/R',/^(Book's past|Pair calibration|5-minute|Forecast Lab|S\/R)/],

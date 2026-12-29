@@ -1,0 +1,836 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -29,6 +29,15 @@
+   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+   const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage()});
+   let tally=freshTally();
++  // Deliveries are asynchronous. Report only the collection time actually
++  // observed *inside* the worst handler interval. Never force collection
++  // or synchronously inspect the heap on the quote path.
++  let collections=null;
++  if(typeof process.on==='function')try{
++    const {PerformanceObserver}=require('node:perf_hooks');
++    collections=new PerformanceObserver(events=>overlap(tally,events.getEntries()));
++    collections.observe({entryTypes:['gc']});
++  }catch{collections=null;}
+   // A sub-second pause can cross a publication interval. Keep the timings
+   // of that specific line, never the payload, until the normal summary.
+   function peakParts(t){
+@@ -42,6 +51,7 @@
+     });
+     let part=' · peak seq '+t.seq+' stages ms '+ms.join('/');
+     if(t.peak.length===11)part+=' (encode/write/swap '+[8,9,10].map(i=>Math.round(t.peak[i]-t.peak[i-1])).join('/')+')';
++    if(t.gcMs>0)part+=' · GC overlap '+t.gcMs.toFixed(1)+' ms';
+     return part;
+   }
+   function summary(){
+@@ -65,6 +75,9 @@
+     tally.n++;tally.total+=total;served++;
+     if(total>tally.worst){
+       tally.worst=total;tally.peak=tm;
++      if(collections){
++        tally.until=performance.now();tally.from=tally.until-total;tally.gcMs=0;
++      }
+       const tab=line.indexOf('\t'),seq=tab>0&&tab<=16?Number(line.slice(0,tab)):NaN;
+       tally.seq=Number.isSafeInteger(seq)?seq:line.startsWith('anchors\t')?'anchors':'unknown';
+     }
+@@ -835,6 +848,7 @@
+     }finally{account(tm,line);}
+   });
+   lines.on('close',()=>{
++    collections?.disconnect();
+     // A swap still waiting for a reader gets one last try: it may be the session's final snapshot.
+     if(pending){cancelSwap();try{fs.renameSync(tmp,current);}catch{}}
+     closeLog();
+@@ -1046,6 +1060,15 @@
+   function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);sent=0;}
+   return {note,row,written,reset,owed:()=>queue.length>0};
+ }
++// GC events can overlap each other. Count their union, clipped to the
++// handler, in delivery order. A later worst handler gets a fresh interval.
++function overlap(t,entries){
++  if(!t.peak||!Number.isFinite(t.until))return;
++  for(const entry of entries){
++    const start=Math.max(t.from,entry.startTime),end=Math.min(t.until,entry.startTime+entry.duration);
++    if(end>start){t.gcMs+=end-start;t.from=end;}
++  }
++}
+ function identity(s){
+   const p=s.pos;
+   return JSON.stringify([s.mode,s.now.slice(0,10),s.w0,s.atm,s.reconnects,s.blackout?.gaps_today,
+@@ -1058,7 +1081,8 @@
+ // Whatever was already printed is copied. The bytes are the same as the plain way's, always:
+ // tests/observer187.cjs and tests/observer_24dec.cjs compare them.
+ function encoder(origin){
+-  let out=Buffer.allocUnsafe(1<<20),n=0,text='',seen=new Map();
++  let out=Buffer.allocUnsafe(1<<20),n=0,text='';
++  const seen=new Map();
+   // What cannot change once made: ladder events, journal records, all chart points but the last.
+   const lasting=new WeakMap();
+   const room=k=>{
+@@ -1069,7 +1093,9 @@
+   const flush=()=>{if(text){room(text.length*3);n+=out.write(text,n,'utf8');text='';}};
+   // Finite numbers have the same ECMAScript decimal representation in JSON
+   // (including -0). Leave escaping and non-finite values to the standard writer.
+-  const plain=v=>{text+=typeof v==='number'&&Number.isFinite(v)?v:JSON.stringify(v);};
++  const plain=v=>{
++    text+=v===null?'null':typeof v==='boolean'||Number.isFinite(v)?v:JSON.stringify(v);
++  };
+   // The first time through `print`, after that a copy of those bytes. For this snapshot only.
+   function once(o,print){
+     const at=seen.get(o);
+@@ -1090,21 +1116,23 @@
+   function key(k){
+     const cached=names.get(k);
+     if(cached!==undefined)return cached;
+-    const value=JSON.stringify(k)+':';
++    const name=JSON.stringify(k)+':',value=[name,','+name];
+     if(names.size<256 && k.length<=48)names.set(k,value);
+     return value;
+   }
+   // Own keys in order, undefined left out, as JSON.stringify does.
+   function object(o,special){
+-    let sep='{';
+-    for(const k of Object.keys(o)){
++    let sep=0;
++    text+='{';
++    for(const k in o){
++      if(!Object.hasOwn(o,k))continue;
+       const v=o[k];
+       if(v===undefined)continue;
+-      text+=sep+key(k);sep=',';
+-      const own=v!==null&&typeof v==='object'?special[k]:undefined;
++      text+=key(k)[sep];sep=1;
++      const own=v!==null&&typeof v==='object'&&Object.hasOwn(special,k)?special[k]:undefined;
+       if(own)own(v);else plain(v);
+     }
+-    text+=sep==='{'?'{}':'}';
++    text+='}';
+   }
+   function list(a,item){
+     text+='[';
+@@ -1117,8 +1145,16 @@
+   }
+   const shared=o=>once(o,plain);
+   const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
+-  const row=r=>once(r,x=>object(x,rowParts));
+-  const reading=r=>object(r,{rows:a=>list(a,row)});
++  const fields=x=>object(x,rowParts);
++  // Contract-specific rows have no large shared tables to recover. Give
++  // the native writer the whole row instead of walking each field in JS.
++  // Keep table sharing for market-wide rows and the journal as before.
++  const row=r=>{
++    if(r.id==='flow'||r.id==='anchor')plain(r);
++    else once(r,fields);
++  };
++  const readingParts={rows:a=>list(a,row)};
++  const reading=r=>object(r,readingParts);
+   const pulse=p=>once(p,x=>{
+     const e=origin?.(x);
+     if(!e){plain(x);return;}
+@@ -1142,13 +1178,12 @@
+   const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:reading,
+     candidates:a=>list(a,pair(reading))};
+   return pack=>{
+-    n=0;text='';seen=new Map();
+-    object(pack,top);flush();
+-    seen=new Map();
++    n=0;text='';
++    try{object(pack,top);flush();}finally{seen.clear();}
+     return out.subarray(0,n);
+   };
+ }
+-module.exports={identity,main,encoder,recorder};
++module.exports={identity,main,encoder,recorder,overlap};
+ if(require.main===module){
+   const background=(fn,ms)=>{const h=setInterval(fn,ms);h.unref?.();return h;};
+   main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background});
+--- a/apex/gateway.py
++++ b/apex/gateway.py
+@@ -4,8 +4,9 @@
+   /                 the dashboard (static files)
+   /api/instruments  the instrument list (id -> contract)
+   /api/state        the engine's latest state (JSON)
+-  /ws/ticks         Latest quotes. The dashboard requests a 4 ms poll while
+-                    unchanged clients keep their 20 ms interval. Sends
++  /ws/ticks         Latest quotes. The dashboard requests a 4 ms poll period,
++                    including processing and send time. Older fast clients
++                    wait 4 ms after processing and other clients 20 ms. Sends
+                     only rows whose seqlock counter changed, as compact arrays
+                     [id, ltp, bid, ask, bqty, aqty, ttq, oi, age_ms]
+                     plus an optional sampling clock. The table retains one
+@@ -436,12 +437,16 @@
+     # sampling, before encoding, socket queues and the browser's event loop.
+     options = getattr(ws, "query_params", {})
+     clocked = options.get("clock") == "1"
+-    interval = 0.004 if clocked and options.get("fast") == "1" else 0.02
++    fast = clocked and options.get("fast") == "1"
++    cadence = fast and options.get("cadence") == "1"
++    interval = 0.004 if fast else 0.02
++    age_digits = 3 if cadence else 1
+     sent = np.zeros(config.MAX_ROWS, dtype=np.uint64)
+     last_g = -1
+     registry = None
+     last_hdr = 0.0
+     while True:
++        started = time.monotonic() if cadence else None
+         g = int(T.c("gseq"))
+         if g != last_g:
+             last_g = g
+@@ -453,7 +458,10 @@
+             seq = rows["seq"].copy()
+             ch = np.nonzero((seq != sent) & ((seq & 1) == 0))[0]
+             if ch.size:
+-                r = rows[ch]                                   # copy
++                # The shared table is a flat ndarray of packed numeric rows.
++                # take copies each selected row as a block, rather than copying
++                # the structured fields one at a time. Keep both sequence reads.
++                r = rows.take(ch) if type(rows) is np.ndarray else rows[ch]
+                 seq2 = rows["seq"][ch]                         # C-40: re-check after the copy
+                 good = seq2 == seq[ch]
+                 if not good.all():                             # torn: leave unsent, the writer's
+@@ -464,12 +472,14 @@
+                     last_g = -1
+                 elif ch.size:
+                     sent[ch] = seq[ch]
++                    # Read wall time first so a scheduling pause between the
++                    # two clocks cannot give an older quote a newer timestamp.
++                    sampled_s = time.time_ns() / 1e9 if clocked else None
+                     now = T.now_ns()
+-                    sampled_s = time.time_ns() / 1e9 if clocked else None
+                     age = (now - r["recv_ns"]) / 1e6
+                     # Convert the already verified private columns once. Keep
+                     # Python rounding, row order and the per-client sent sequence.
+-                    out = [[i, _n(px), _n(b), _n(a), _n(bq), _n(aq), _n(q), _n(oi), round(dt, 1)]
++                    out = [[i, _n(px), _n(b), _n(a), _n(bq), _n(aq), _n(q), _n(oi), round(dt, age_digits)]
+                            for i, px, b, a, bq, aq, q, oi, dt in zip(
+                                ch.tolist(), r["ltp"].tolist(), r["bid"].tolist(), r["ask"].tolist(),
+                                r["bqty"].tolist(), r["aqty"].tolist(), r["ttq"].tolist(),
+@@ -482,7 +492,10 @@
+         if t - last_hdr >= 1.0:
+             last_hdr = t
+             T.set("gateway_hb_ns", time.time_ns())
+-        await asyncio.sleep(interval)
++        # Charge the conversion and socket send to this poll, not the next.
++        # No catch-up loop, extra subscription or spin even if a send stalls.
++        delay = interval if started is None else max(0.001, interval - (t - started))
++        await asyncio.sleep(delay)
+ 
+ 
+ @app.websocket("/ws/state")
+@@ -508,6 +521,14 @@
+ 
+ def _n(x, _inf=float("inf")):
+     x = float(x)
++    # Quantities and most prices already have their wire precision. Require
++    # an exact round trip for cents. Leave ties and non-finite values below.
++    if x.is_integer():
++        return x
++    if -1e9 < x < 1e9:
++        cents = x * 100
++        if cents.is_integer() and cents / 100 == x:
++            return x
+     return round(x, 2) if -_inf < x < _inf else None
+ 
+ 
+--- a/apex/static/app.js
++++ b/apex/static/app.js
+@@ -56,6 +56,8 @@
+ const validPrice = (x) => Number.isFinite(x) && x > 0;
+ const recentQuote = (q, now) => !tickDown && q && now >= q.at && now - q.at <= QUOTE_MS;
+ const twoSided = (q) => validPrice(q?.bid) && validPrice(q.ask) && q.ask >= q.bid;
++const heldBlocked = (s, p) => p.mark_stale || p.stale || p.adjustment || p.unresolved ||
++  s.blackout?.on && !s.blackout.exits_ok || s.mode === "live" && (s.feed !== "LIVE" || s.phase === "CLOSED");
+ function heldQuote(p, now) {
+   const q = quotes[p.id], owner = q?.owner;
+   if (!owner || !recentQuote(q, now) || INST[p.id]?.key !== p.key) return null;
+@@ -65,7 +67,7 @@
+ }
+ // Publication time is not the time of the held quote. A newer state can
+ // contain an older sample. Only trust an age tied to this exact contract.
+-function heldSampleAt(s, p, seen) {
++function heldSampleAt(s, p, seen, held) {
+   if (s?.mode !== "live" || !Array.isArray(s.heroes) || !Number.isInteger(p.id) ||
+       s.w0 !== p.expiry || p.key !== `NIFTY|OPT|${s.w0}|${p.strike}|${p.rr}`) return seen;
+   let match = null;
+@@ -75,6 +77,10 @@
+         h.key != null && h.key !== p.key || h.expiry != null && h.expiry !== p.expiry) return seen;
+     match = h;
+   }
++  // The option may move outside the eight published rows. A repeated,
++  // unchanged mark without an observation time cannot supersede a fresh
++  // exact-fill tick that already beat it. Never extend the tick's own age.
++  if (!match && held?.beatMark && held.owner.last === p.last) return held.beatMark;
+   return Number.isFinite(match?.age_s) && match.age_s >= 0 ? seen - match.age_s * 1000 : seen;
+ }
+ let heroSig = "";
+@@ -167,7 +173,7 @@
+ }
+ 
+ function connectTicks() {
+-  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1`);
++  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1&cadence=1`);
+   ws.onopen = () => { tries.ticks = 0; REGV = -2; tickQ.length = 0; };      // a system started again can give the same number to another list (K2-6)
+   ws.onmessage = (m) => {
+     const d = JSON.parse(m.data);
+@@ -198,12 +204,12 @@
+   if (!validPrice(ltp) || !Number.isFinite(age) || age < 0) return;
+   const q = quotes[id] ??= {};
+   const at = received - age;
+-  // A delayed registry batch must never replace a newer quote. Small
+-  // rounding differences can occur on the two clocks for the same sample.
+-  if (!Number.isFinite(at) || at <= 0 || at + .25 < q.at) return;
++  // A delayed registry batch must never replace a newer quote. Equal
++  // timestamps preserve arrival order for gateways with coarser clocks.
++  if (!Number.isFinite(at) || at <= 0 || at < q.at) return;
+   // Include time waiting on the socket, registry lookup and browser queue.
+   ages.push(Math.max(age, Date.now() - at)); if (ages.length > 500) ages.shift();
+-  q.at = at; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null;
++  q.at = at; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null; q.beatMark = null;
+   const prev = last[id]; last[id] = ltp;
+   const it = INST[id];
+   if (it && it.key === "NIFTY|FUT") {
+@@ -227,7 +233,7 @@
+     put(L.ba, `${fmt(bid)} / ${fmt(ask)}`);
+   }
+   if (S?.pos?.id === id && S.phase !== "CLOSED" && S.feed !== "DONE" && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
+-      window.ApexTrade?.observe?.(S.pos, ltp, q.at)) {
++      window.ApexTrade?.observe?.(S.pos, ltp, q.at, q)) {
+     // Record every accepted high/low above. A burst gets one trailing paint
+     // with the newest packet. A sale or new purchase invalidates this owner.
+     q.owner = S.pos;
+@@ -1743,7 +1749,7 @@
+   }
+   const key = JSON.stringify([p.key,p.t_in ?? p.time_in,p.trigger_t,p.src,p.source_instance,p.exit_plan]);
+   const held = heldQuote(p, Date.now());
+-  const ltp = !p.mark_stale && held && held.at > heldSampleAt(s,p,live.sourceSeen) ? held.px : p.last;
++  const ltp = !heldBlocked(s,p) && held && held.at > heldSampleAt(s,p,live.sourceSeen,held) ? held.px : p.last;
+   if (key !== posKey) {
+     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
+     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
+@@ -1771,7 +1777,7 @@
+   if (isStale()) { $("posband").dataset.state = "stale"; if (E.pospnl?.textContent === "—") livePos(ltp, true, true); oldTag(s, key); return; }     // frozen: keep the last good picture (D4); a page opened now shows the last known one
+   if ($("netForecast")) refreshNet($("netForecast"), p);
+   exitClock(s, p, now); bandChips(s, p);        // before the return below: timed sales still happen while the quote is old
+-  if (p.mark_stale) {                            // the figures stay where they are, with the time they were last true
++  if (heldBlocked(s,p)) {                        // the figures stay where they are, with the time they were last true
+     $("posband").dataset.state = "stale"; if (E.pospnl?.textContent === "—") livePos(ltp, true, true);
+     oldTag(s, key); return;
+   }
+@@ -3211,19 +3217,27 @@
+   // Display-only extrema for this exact purchase. Keep a brief high or low
+   // even between screen repaints. Never use a cached
+   // pre-entry last price or the account's estimated ask as a trade print.
+-  function markPremium(px) {
++  function markPremium(px, at = null) {
+     if (!Number.isFinite(px) || px <= 0) return;
+-    if (mem.high == null || px > mem.high) mem.high = px;
+-    if (mem.low == null || px < mem.low) mem.low = px;
+-  }
+-  function observe(p, px, at) {
+-    if (!mem.held || mem.current !== p || p.mark_stale || p.stale || p.unresolved ||
+-        p.adjustment || !validPrice(px) || isStale() || S?.blackout?.on && !S.blackout.exits_ok) return false;
++    if (mem.high == null || px > mem.high) { mem.high = px; mem.highAt = at; }
++    if (mem.low == null || px < mem.low) { mem.low = px; mem.lowAt = at; }
++  }
++  function observe(p, px, at, q) {
++    if (!mem.held || mem.current !== p || !validPrice(px) || isStale() || heldBlocked(S,p)) return false;
+     // A registry fetch can finish after the purchase and deliver earlier rows.
+     if (Number.isFinite(at) && S?.mode === "live" && Number.isFinite(p.t_in) &&
+         Number.isFinite(S.published_s) && at < live.sourceSeen - (S.published_s - p.t_in) * 1000) return false;
+-    markPremium(px);
++    markPremium(px, Number.isFinite(at) ? at / 1000 : null);
+     mem.best = Math.max(mem.best ?? 0, px);
++    if (q && at > mem.sampled) {
++      q.beatMark = mem.sampled;
++      mem.now = px; mem.at = at; mem.pendingQuote = true;
++      // The visible LTP need not wait for a full trade, risk and score
++      // refresh. The trailing frame below remains authoritative for all.
++      const both = twoSided(q);
++      try { window.ApexLiveCard?.quote?.(mem.fill, px, both ? q.bid : null, both ? q.ask : null, at); }
++      catch (e) { console.log(e); }
++    }
+     return true;
+   }
+   function waits(s) {
+@@ -3245,25 +3259,37 @@
+   // from 09:15:00 to 09:15:20 on 10 of 13 days.
+   const whyPaused = (w) => !w ? "data gap" : /^feed stale: futures quote/.test(w) ? "waiting for fresh futures prices" : /^feed /.test(w) ? "prices are stopped or just back" :
+     /^engine paused/.test(w) ? "the engine stood still for a moment" : /^implausible/.test(w) ? "a price that cannot be right" : w;
+-  function compute(s, tick) {
++  function compute(s, tick, priceFrame = false) {
+     const nowMs = Date.now(), v = { status: "flat", src: null, name: null, strike: null, side: null, expiry: null, lots: null, units: null, paid: null, entry: null, now: null, netRs: null, netPct: null,
+       bestRs: null, best: null, stop: null, stopKind: null, stopEst: false, stopNifty: null, niftyToStop: null, target: null, targetNifty: null, niftyToTarget: null, floor: null, floorArms: null, near: null,
+       heldS: null, leavesInS: null, leavesAt: null, fill: null, at: null, ageMs: null, state: "waiting", why: "", key: null, waits: [], skipped: [], skippedN: 0, buysUntil: null, buysOpen: null, receipt: null, today: { rs: null, won: null, lost: null },
+       tradeBackRs: null, dayBestRs: null, dayBestAt: null, dayBackRs: null };      // two different facts: this trade's giveback, the day's
+     if (!s) return v;
+     const p = s.pos, frozen = isStale(), bo = s.blackout || {}, seen = Number.isFinite(live.sourceSeen) ? live.sourceSeen : live.at;
+-    v.waits = waits(s); v.skipped = skipped(s); v.skippedN = s.conductor?.refused_n || v.skipped.length;
+-    v.buysUntil = buysUntil(s);
++    // A price-only frame between publications cannot change closed trades,
++    // refused signals or entry probabilities. Reuse those frozen values only
++    // for this exact state and purchase. Recompute all quote-sensitive fields.
++    const cached = priceFrame && mem.source === s && mem.current === p && cur?.status === "held" && cur.state === "live" ? cur : null;
++    mem.source = s;
++    v.waits = cached ? cached.waits : waits(s);
++    v.skipped = cached ? cached.skipped : skipped(s);
++    v.skippedN = s.conductor?.refused_n || v.skipped.length;
++    v.buysUntil = cached ? cached.buysUntil : buysUntil(s);
+     const clock = clockSecs(s.now), from = hms((s.entry_window || ENTRY_WINDOW).split("-")[0]);
+     v.buysOpen = v.buysUntil ? clock >= from && clock < hms(v.buysUntil) && !bo.on && !frozen : null;
+     v.buysFrom = v.buysUntil && clock < from ? (s.entry_window || ENTRY_WINDOW).split("-")[0] : null;
+-    const b = s.book || {}, a = b.acct;
+-    v.today = b.trades ? { rs: a ? a.day_rs ?? null : b.pnl_rs ?? null, won: a ? a.wins ?? null : b.wins ?? null, lost: a ? a.losses ?? null : Number.isFinite(b.wins) ? b.trades - b.wins : null } : { rs: 0, won: 0, lost: 0 };
+-    Object.assign(v, dayBest(s.trades, v.today.rs));
++    if (cached) {
++      v.today = cached.today; v.dayBestRs = cached.dayBestRs;
++      v.dayBestAt = cached.dayBestAt; v.dayBackRs = cached.dayBackRs;
++    } else {
++      const b = s.book || {}, a = b.acct;
++      v.today = b.trades ? { rs: a ? a.day_rs ?? null : b.pnl_rs ?? null, won: a ? a.wins ?? null : b.wins ?? null, lost: a ? a.losses ?? null : Number.isFinite(b.wins) ? b.trades - b.wins : null } : { rs: 0, won: 0, lost: 0 };
++      Object.assign(v, dayBest(s.trades, v.today.rs));
++    }
+     const closed = s.phase === "CLOSED" || clock >= hms(s.fo_close || "15:45"), pre = s.phase === "PRE";
+     if (p) {
+       const fill = JSON.stringify([p.key, p.t_in ?? p.time_in, p.trigger_t, p.src, p.source_instance, p.exit_plan]);
+-      if (mem.fill !== fill) Object.assign(mem, { fill, stop: {}, target: {}, best: null, now: null, at: 0, high: null, low: null });
++      if (mem.fill !== fill) Object.assign(mem, { fill, stop: {}, target: {}, best: null, now: null, at: 0, high: null, low: null, highAt: null, lowAt: null });
+       mem.current = p;
+       if (Number.isFinite(p.entry)) {
+         markPremium(p.entry);
+@@ -3271,33 +3297,42 @@
+         if (Number.isFinite(p.worst_pts)) markPremium(p.entry + p.worst_pts);
+       }
+       markPremium(p.best_prem);
+-      if (!frozen && !p.mark_stale && (!bo.on || bo.exits_ok) && !p.stale && !p.adjustment && !p.unresolved) {
++      const old = frozen || heldBlocked(s,p);
++      if (!old) {
+         markPremium(p.last);
+         markPremium(tick);
+       }
+       v.premiumHigh = mem.high;
+       v.premiumLow = mem.low;
++      v.premiumHighAt = mem.highAt;
++      v.premiumLowAt = mem.lowAt;
+       v.rangeSampled = !Number.isFinite(p.worst_pts);
+       // A quote refresh must not give an old probability a new observation time.
+       v.instrument = p.key;
+       const wc = p.win_chance;
+-      if (wc && typeof wc === "object") {
++      if (cached?.chance) v.chance = cached.chance;
++      else if (wc && typeof wc === "object") {
+         const {source, method, basis, reason, p: estimate, p_show, book_n, book_won, book_p, band, age, clipped} = wc;
+         v.chance = Object.freeze({source, method, basis, reason, p: estimate, p_show, book_n, book_won, book_p, age, clipped, days: wc.days, last: wc.last,
+           band: band && Object.freeze({n: band.n, won: band.won, days: band.days, low: band.low, high: band.high}),
+           at: Number.isFinite(seen) ? seen / 1000 : null});
+       }
+       const chips = p.conviction?.chips_checked;
+-      if (Array.isArray(chips?.chips) && chips.chips.length === 3 && chips.chips.every(q => Array.isArray(q) && Number.isFinite(q[1]) && q[1] >= 0 && q[1] <= 100)) {
++      if (cached?.entryRace) v.entryRace = cached.entryRace;
++      else if (Array.isArray(chips?.chips) && chips.chips.length === 3 && chips.chips.every(q => Array.isArray(q) && Number.isFinite(q[1]) && q[1] >= 0 && q[1] <= 100)) {
+         const [touch, target, stop] = chips.chips.map(q => q[1]);
+         if (touch >= target && target + stop <= 100) v.entryRace = Object.freeze({touch, target, stop, n: chips.n, ...(Number.isFinite(p.conviction?.reach?.minutes) ? {minutes: p.conviction.reach.minutes} : {}), guide: p.conviction?.reach?.status === 'first_passage_v3_guide'});
+       }
+-      const old = frozen || p.mark_stale || bo.on && !bo.exits_ok;
+-      const sampled = heldSampleAt(s,p,seen);
+-      const q = !old && heldQuote(p, nowMs), newer = q && q.at > sampled;
++      const q = !old && heldQuote(p, nowMs);
++      const sampled = mem.sampled = heldSampleAt(s,p,seen,q);
++      const newer = q && q.at > sampled;
++      if (q) q.beatMark = newer ? sampled : null;
+       const px = old ? mem.now ?? p.last : validPrice(tick) ? tick : newer ? q.px : p.last;
+-      v.bid = twoSided(q) ? q.bid : null;
+-      v.ask = twoSided(q) ? q.ask : null;
++      // A newer engine mark can replace the last price before a matching
++      // quote arrives. Do not attach the displaced packet's spread to it.
++      const spread = q && q.px === px && twoSided(q);
++      v.bid = spread ? q.bid : null;
++      v.ask = spread ? q.ask : null;
+       if ((!old || !mem.at) && validPrice(px)) {
+         mem.now = px;
+         mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(sampled, live.at - (live.feedAge ?? 0));
+@@ -3351,8 +3386,9 @@
+     return v;
+   }
+   function refresh(tick, priceFrame = false) {
++    mem.pendingQuote = false;
+     let v;
+-    try { v = compute(S, tick); }
++    try { v = compute(S, tick, priceFrame); }
+     catch (e) { console.log(e); v = { ...(cur || compute(null)), state: "failed", near: null, why: "the trade could not be read" }; }
+     for (const k of ["waits", "skipped", "today"]) Object.freeze(v[k]);
+     cur = Object.freeze(v);
+@@ -3369,7 +3405,19 @@
+   }
+   // the age ticks on between publications: it is worked out when view() is called
+   const view = () => { if (!cur) refresh(); return cur.at === null ? cur : Object.freeze({ ...cur, ageMs: Math.max(0, Date.now() - 1000 * cur.at) }); };
+-  return Object.freeze({ view, refresh, observe });
++  // The previous publication's age can change without emitting an event.
++  // Ask the actual owner if an interim direct paint is still outstanding.
++  const quotePending = (key, at) => {
++    const p = S?.pos;
++    if (!mem.pendingQuote || mem.fill !== key || mem.at !== at || !p || isStale() || heldBlocked(S, p)) return false;
++    const q = heldQuote(p, Date.now());
++    return q?.at === at && at > heldSampleAt(S, p, live.sourceSeen, q);
++  };
++  // installState can synchronously emit an insight update after accepting
++  // the new publication but before computing its trade. The prior model
++  // cannot settle a pending quote for that new publication.
++  const publicationPending = () => mem.pendingQuote && mem.source !== S;
++  return Object.freeze({ view, refresh, observe, quotePending, publicationPending });
+ })();
+ 
+ // The source waits only change with the state. Skip their DOM work on price frames.
+--- a/apex/static/live-card.js
++++ b/apex/static/live-card.js
+@@ -148,6 +148,17 @@
+   const niftyGap = d => d > 0 ? pts(d) + ' away' : 'Reached';
+   const premiumGap = (d, suffix, end) => d > 1e-9 ? (d < .005 ? '<₹0.01' : rup(d)) + suffix : end;
+   const lines = a => a.filter(Boolean).join(' · ');
++  const priceTone = (x, paid) => !paid || !num(x) || Math.abs(x - paid) < .005 ? '' : x > paid ? 'for' : 'against';
++  function nowTile(paid, now, bid, ask, live, at) {
++    const q = { k: 'now', label: 'NOW', text: NONE, tag: '', sub: 'No price received yet', tone: '' };
++    if (!now) return q;
++    q.text = rup(now);
++    q.tag = paid ? pc((now / paid - 1) * 100) : '';
++    q.tone = priceTone(now, paid);
++    q.sub = live ? lines([num(bid) && bid > 0 ? 'Bid ' + px(bid) : 'No bid', num(ask) && ask > 0 ? 'Ask ' + px(ask) : 'No ask']) :
++      num(secs(at)) ? 'Last seen ' + clock(secs(at)) : 'Price paused';
++    return q;
++  }
+   // Highest and lowest option price since the purchase: the engine's marks, what this tab kept, and the price now. None recorded: null.
+   function extent(t, kept) {
+     const ok = x => num(x) && x > 0, now = ok(t?.now) ? [t.now] : [];
+@@ -157,15 +168,14 @@
+   // k: the cost of this purchase (or null). cash: saleDisplay(). live: the price is fresh. ext: {high, low, highAt, lowAt}.
+   function board(t, k, cash, live, ext) {
+     const ok = x => num(x) && x > 0, paid = ok(t.paid) ? t.paid : null, now = ok(t.now) ? t.now : null, index = onNifty(t), base = ok(t.entry) ? t.entry : paid;
+-    const vs = (x, of = paid) => of && num(x) ? pc((x / of - 1) * 100) : '', tone = x => !paid || !num(x) || Math.abs(x - paid) < .005 ? '' : x > paid ? 'for' : 'against';
++    const vs = (x, of = paid) => of && num(x) ? pc((x / of - 1) * 100) : '', tone = x => priceTone(x, paid);
+     const tile = (k1, label, text, tag, sub, tn = '') => ({ k: k1, label, text, tag: tag || '', sub: sub || '', tone: tn });
+     const seen = t.rangeSampled ? 'observed' : '';
+     const arm = ok(t.floor) && t.stopKind !== 'floor' ? 'floor ' + rup(t.floor) + ' armed' : !ok(t.floor) && ok(t.floorArms) ? 'lock arms at ₹' + paisaUp(t.floorArms) : '';
+     const out = [];
+     out.push(paid ? tile('paid', 'BOUGHT AT', rup(paid), '', ok(t.entry) && Math.abs(t.entry - paid) >= .005 ? 'Rule price ' + rup(t.entry) : k?.est === true ? 'Estimated fill price' : num(t.units) && t.units > 0 ? unitsOf(t.units) : '') :
+       tile('paid', 'BOUGHT AT', NONE, '', 'Fill price not received yet'));
+-    out.push(now ? tile('now', 'NOW', rup(now), vs(now), live ? lines([ok(t.bid) ? 'Bid ' + px(t.bid) : 'No bid', ok(t.ask) ? 'Ask ' + px(t.ask) : 'No ask']) : num(secs(t.at)) ? 'Last seen ' + clock(secs(t.at)) : 'Price paused', tone(now)) :
+-      tile('now', 'NOW', NONE, '', 'No price received yet'));
++    out.push(nowTile(paid, now, t.bid, t.ask, live, t.at));
+     out.push(ext.high != null ? tile('best', 'BEST SINCE BUY', rup(ext.high), vs(ext.high), lines([ext.highAt ? 'at ' + ext.highAt : '', seen]), tone(ext.high)) : tile('best', 'BEST SINCE BUY', NONE, '', 'Not recorded yet'));
+     out.push(ext.low != null ? tile('low', 'LOWEST SINCE BUY', rup(ext.low), vs(ext.low), lines([ext.lowAt ? 'at ' + ext.lowAt : '', seen]), tone(ext.low)) : tile('low', 'LOWEST SINCE BUY', NONE, '', 'Not recorded yet'));
+     if (num(t.target) && !index) {
+@@ -637,12 +647,22 @@
+     const picking = tileHost || host;
+     const price = all('.lc-board li').map(li => [li, li.children[0], ...li.children[1].children, li.children[2]]);
+     const H = Object.fromEntries('hitNum hitTag hitBar hitFill hitPin hitBasis'.split(' ').map(k => [k, g('.lc-' + k)]));
++    function drawTile([li, label, fig, tag, sub], q, title) {
++      data(li, 'k', q ? q.k : ''); put(label, q ? q.label : ''); put(fig, q ? q.text : ''); put(tag, q ? q.tag : ''); put(sub, q ? q.sub : '');
++      cls(fig, 't-' + (q?.tone || '')); cls(tag, 't-' + (q?.tone || '')); tip(li, title);
++    }
++    // No layout reads, new elements, score calculation or storage access on a print.
++    function drawQuote(t, now, bid, ask, at) {
++      const q = nowTile(t.paid > 0 ? t.paid : null, now, bid, ask, true, at / 1000);
++      const title = 'Price update ' + clock(at / 1000) + ' · sample age at update ' + Math.max(0, Math.round(Date.now() - at)) + ' ms';
++      drawTile(price[1], q, title);
++      return { key: t.key, at, tile: q, title };
++    }
+     function drawPrices(m) {
+       const bd = m.board, h = m.hit;
+-      price.forEach(([li, label, fig, tag, sub], i) => {
++      price.forEach((tile, i) => {
+         const q = bd?.[i];
+-        data(li, 'k', q ? q.k : ''); put(label, q ? q.label : ''); put(fig, q ? q.text : ''); put(tag, q ? q.tag : ''); put(sub, q ? q.sub : '');
+-        cls(fig, 't-' + (q?.tone || '')); cls(tag, 't-' + (q?.tone || '')); tip(li, q && q.k === 'now' ? m.printAt || '' : q && q.k === 'paid' ? m.paidTip || '' : '');
++        drawTile(tile, q, q?.k === 'now' ? m.printAt || '' : q?.k === 'paid' ? m.paidTip || '' : '');
+       });
+       const on = num(h?.value);
+       put(H.hitNum, h ? h.text : ''); put(H.hitTag, h ? h.tag : ''); put(H.hitBasis, h ? h.basis : ''); put(cells.race, h ? h.entry : '');
+@@ -776,7 +796,7 @@
+       m.small.forEach((q, i) => { const [e, a, b, s] = smalls[i]; put(a, q.label); put(b, q.text); cls(b, q.long ? 'lc-two' : q.tone ? 't-' + q.tone : ''); put(s, q.more); tip(e, q.tip); });
+       if (m.say !== said && (now - saidAt >= LIM.say || m.status !== draw.was)) { said = m.say; saidAt = now; draw.was = m.status; put(N.sr, m.say); }
+     }
+-    return { draw };
++    return { draw, drawQuote };
+   }
+ 
+   // ---- what is remembered: the last score of this purchase, for a pause, a reload and the sale -------------------------
+@@ -816,8 +836,16 @@
+         try { const j = JSON.parse((opt.store === undefined ? root.localStorage : opt.store)?.getItem(PX) || 'null'); if (j && j.key === own && [j.hi, j.lo].every(q => q == null || num(q)) && [j.hiAt, j.loAt].every(q => q == null || num(q))) peak = { key: own, hi: j.hi ?? null, hiAt: j.hiAt ?? null, lo: j.lo ?? null, loAt: j.loAt ?? null }; } catch { /* damaged: dropped */ }
+       }
+       const first = num(t.heldS) && t.heldS <= 10 ? at : null;      // seen from the purchase on: the first price is the purchase itself
+-      if (x.high != null && (peak.hi == null || x.high > peak.hi + 1e-9)) { peak.hiAt = peak.hi == null ? first : at; peak.hi = x.high; peakDirty = true; }
+-      if (x.low != null && (peak.lo == null || x.low < peak.lo - 1e-9)) { peak.loAt = peak.lo == null ? first : at; peak.lo = x.low; peakDirty = true; }
++      // A burst may span a minute boundary. Preserve the time of the
++      // observed extreme instead of dating it to the last print in the frame.
++      if (x.high != null && (peak.hi == null || x.high > peak.hi + 1e-9)) {
++        peak.hiAt = x.high === t.premiumHigh && num(t.premiumHighAt) ? t.premiumHighAt : peak.hi == null ? first : at;
++        peak.hi = x.high; peakDirty = true;
++      }
++      if (x.low != null && (peak.lo == null || x.low < peak.lo - 1e-9)) {
++        peak.loAt = x.low === t.premiumLow && num(t.premiumLowAt) ? t.premiumLowAt : peak.lo == null ? first : at;
++        peak.lo = x.low; peakDirty = true;
++      }
+       if (peakDirty && now - peakSaved >= LIM.save) { peakSaved = now; peakSave(); }
+       return { ...x, highAt: num(peak.hiAt) ? clock(peak.hiAt).slice(0, 5) : '', lowAt: num(peak.loAt) ? clock(peak.loAt).slice(0, 5) : '' };
+     }
+@@ -915,29 +943,65 @@
+     return { step, save() { trail?.save(); mem.save(); archive.save(); peakSave(); } };
+   }
+ 
++  let paintQuote;
++  function quote(key, px, bid, ask, at) { paintQuote?.(key, px, bid, ask, at); }
+   function start() {
+     const host = root.document.getElementById('liveCard'); if (!host || host._live) return;
+     host._live = true;
+     const ctl = control(), ui = mount(host, {}, root.document.getElementById('liveTiles'), root.document.getElementById('liveSmall')); let queued = false;
+     const view = q => { try { return q?.view?.() || null; } catch { return null; } };
+     const doc = root.document;
+-    let ready = null;
+-    const paint = () => { if (!ready || doc.hidden) { queued = false; return; } const q = ready; ready = null; queued = false; ui.draw(q.m, q.line, q.now); };
++    let ready = null, drawn = null, direct = null;
++    const sameBoard = (q, key) => q.trade?.key === key && q.trade.status === 'held' && q.trade.state === 'live' && q.m.board;
++    const paint = () => {
++      queued = false;
++      if (!ready || doc.hidden) return;
++      const q = ready; ready = null; drawn = null;
++      // An age or insight refresh may start either before OR after the
++      // packet, while ApexTrade still has the previous frame's snapshot.
++      // Only its NOW tile may lag behind. Retire this override as soon as
++      // the model changes, including a pause or sale on the same contract.
++      if (direct) {
++        if (sameBoard(q, direct.key) && root.ApexTrade?.quotePending?.(direct.key, direct.at)) {
++          q.m.board[1] = direct.tile; q.m.printAt = direct.title;
++        } else direct = null;
++      }
++      ui.draw(q.m, q.line, q.now);
++      if (q.trade?.status === 'held' && q.trade.state === 'live' && q.m.board) drawn = q.trade;
++    };
++    // Only address the purchase actually drawn. The model may already
++    // describe another trade while the new card is waiting for its frame.
++    paintQuote = (key, px, bid, ask, at) => {
++      if (doc.hidden || !key || drawn?.key !== key) return;
++      if (ready && !sameBoard(ready, key)) return;
++      direct = ui.drawQuote(ready?.trade || drawn, px, bid, ask, at);
++    };
+     // Taken in at every publication, also in a hidden tab, so the line has no hole. Drawn once a frame, only when seen.
+-    const take = (immediate = false, priceFrame = false) => {
+-      ready = ctl.step(view(root.ApexInsights), view(root.ApexTrade), priceFrame);
++    const take = (immediate = false, priceFrame = false, current = null) => {
++      const trade = current || view(root.ApexTrade);
++      ready = ctl.step(view(root.ApexInsights), trade, priceFrame);
++      ready.trade = trade;
+       if (immediate) paint();
+       else if (!queued && !doc.hidden) { queued = true; root.requestAnimationFrame(paint); }
+     };
+     // onTick has already collected the newest print and the intra-frame
+     // extremes. Finish in that frame instead of queuing another redraw.
+-    doc.addEventListener('apex:view', () => take(true));
+-    doc.addEventListener('apex:trade', e => take(e.priceFrame === true, e.priceFrame === true));
+-    doc.addEventListener('visibilitychange', () => { queued = false; if (doc.hidden) ctl.save(); else take(); });
++    doc.addEventListener('apex:view', () => {
++      // While a new state is being installed, the previous account cannot
++      // tell us if the incoming mark supersedes this quote. The account
++      // refresh and its own insight update follow in the same call stack.
++      if (direct && root.ApexTrade?.publicationPending?.()) return;
++      take(true);
++    });
++    doc.addEventListener('apex:trade', e => {
++      if (e.detail) direct = null;
++      take(e.priceFrame === true, e.priceFrame === true, e.priceFrame === true ? e.detail : null);
++    });
++    doc.addEventListener('visibilitychange', () => { queued = false; direct = null; if (doc.hidden) ctl.save(); else take(); });
+     root.addEventListener('pagehide', ctl.save);
+     root.setInterval(take, 1000);      // ages count on when nothing arrives
+     take();
+   }
+-  root.ApexLiveCard = Object.freeze({ LIM, NINE, model, tradeRange, parts, rail, spread, board, reach, control, mount, start });
++  root.ApexLiveCard = Object.freeze({ LIM, NINE, model, tradeRange, parts, rail, spread, board, reach, control, mount, start, quote });
+   if (root.document) { if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', start); else start(); }
+ })(typeof window !== 'undefined' ? window : globalThis);
+--- a/apex/static/insight-flows.js
++++ b/apex/static/insight-flows.js
+@@ -404,6 +404,20 @@
+ 
+   const sweepDay=s=>typeof s?.now==='string' && typeof evaluate.SWEEP_FROM==='string' &&
+     s.now.slice(0,10)>=evaluate.SWEEP_FROM;
++  // The eight endpoints and their displayed names are identical across
++  // strikes in one publication. Keep the unrounded response, original order,
++  // and missing endpoints. The target is excluded separately for each call.
++  function peerBand(now){
++    const band=[];
++    if(positive(now.atm))for(const rr of ['CE','PE'])for(const n of [0,1,2,-1]){
++      const key=(now.atm+(rr==='CE'?-step:step)*n)+rr;
++      const x=now.changes.get(key)??null;
++      const same=key+' '+(x===null?'missing':sign(x,0));
++      band.push({key,rr,x,kind:now.kinds.get(key)?.kind,same,
++        opposite:x===null?same:key+' '+sign(-x,0)});
++    }
++    return band;
++  }
+   function orderFlow(side, k, qty, now, fill, s, slim) {
+     const old = now.baseline;
+     const leg = k + side;
+@@ -465,7 +479,7 @@
+       Math.abs(k-old.atm)>2*step;
+     const unavailable=moved ? 'ATM moved; queue history for ' + leg + ' restarts for 10 s.' :
+       'Need matching fresh prices and order counts for ' + leg + ' now and about 10 seconds earlier.';
+-    if (!old) return {...missing('Building queue history',unavailable,items),...meta};
++    if (!old) return Object.assign(missing('Building queue history',unavailable,items),meta);
+     // The selected book owns 40%. Its own queue cannot reappear in the
+     // 35% peer panel, even when it is also ATM or a reference contract.
+     let pos=0,neg=0,q=0,signed=0,plain=0;
+@@ -479,23 +493,21 @@
+     const heldOnly=strict && r?.observerHeld;
+     if(heldOnly) items.push('Held quote outside the engine band. Size and history only. Its 40% of flow is unanswered.');
+     else add(own,.40,now.kinds.get(leg)?.kind);
+-    const peers=[];
+-    if(positive(now.atm))for(const rr of ['CE','PE']) for(const n of [0,1,2,-1]) {
+-      const key=(now.atm+(rr==='CE'?-step:step)*n)+rr;
+-      if(key!==leg) peers.push([key,rr]);
+-    }
++    const peers=now.peerBand??=peerBand(now);
++    let slots=peers.length;
++    for(const peer of peers)if(peer.key===leg)slots--;
+     let count=0;
+     const names=[];
+-    for(const [key,rr] of peers) {
+-      const x=now.changes.get(key)??null;
+-      if(x===null) {names.push(key+' missing');continue;}
+-      const adjusted=rr===side?x:-x;
+-      add(adjusted,.35/peers.length,now.kinds.get(key)?.kind);count++;
+-      names.push(key+' '+sign(adjusted,0));
++    for(const peer of peers) {
++      if(peer.key===leg)continue;
++      const same=peer.rr===side;
++      names.push(same?peer.same:peer.opposite);
++      if(peer.x===null)continue;
++      add(same?peer.x:-peer.x,.35/slots,peer.kind);count++;
+     }
+     const adjustedFuture=future==null?null:future*(side==='CE'?1:-1);
+     add(adjustedFuture,.25,now.futureKind?.kind);
+-    if(!q) return {...missing('Depth unavailable',unavailable,items),...meta};
++    if(!q) return Object.assign(missing('Depth unavailable',unavailable,items),meta);
+     const v=(pos-neg)/q;
+     // docs/183 H-06. Which rule the response came through, by gross weight.
+     const gross=signed+plain, viaPlain=gross?Math.round(100*plain/gross):null;
+@@ -513,10 +525,10 @@
+       unverified:'Price followed, trades unproven',withdrawal:'Orders cancelled, not traded',build:'New orders, nothing traded',
+       quiet:'No trades in ten seconds',absorption:kind?.against==='ask'?'Buying absorbed at the ask':'Selling absorbed at the bid'}[kind?.kind]||'No clear buyer or seller';
+     const why = Math.round(v) > 0 ? 'Supportive queues' : Math.round(v) < 0 ? 'Opposing queues' : 'No net confirmation';
+-    const scope=`${count}/${peers.length} other premiums`;
++    const scope=`${count}/${slots} other premiums`;
+     const target=own===null ? unavailable : `${leg} bid ${sign(r.bid-b.bid,2)} over ${Math.round(now.t-old.t)}s.`;
+     const detail=`${target} ${scope} matched. Futures ${adjustedFuture==null?'unavailable':'matched'}. ${size}`;
+-    return {...reading(v,q,why,detail,items), ...meta,face,scope,overlap:.30*Math.min(pos,neg)};
++    return Object.assign(reading(v,q,why,detail,items),meta,{face,scope,overlap:.30*Math.min(pos,neg)});
+   }
+ 
+   // Idea 4. Compare fixed pairs from independent REST snapshots. Aggregating
+@@ -1218,8 +1230,9 @@
+         const position=both?both.pair.position:openInterest(s,side,polls);
+         shared.set(side,both={slim,pair:{position,sellers:pressure(now,side,wings,path,polls,told,slim)}});
+       }
+-      if(p?.mark_stale)return {...both.pair,flow:{...unavailable('Stale held mark').flow,strike:k}};
+-      return {...both.pair,flow:orderFlow(side,k,p?p.qty:aux.qty,batch,p?.t_in,s,slim||aux?.brief===true)};
++      const {position,sellers}=both.pair;
++      if(p?.mark_stale)return {position,sellers,flow:{...unavailable('Stale held mark').flow,strike:k}};
++      return {position,sellers,flow:orderFlow(side,k,p?p.qty:aux.qty,batch,p?.t_in,s,slim||aux?.brief===true)};
+     };
+   }
+   function evaluate(s,side,aux){return prepare(s)(side,aux);}
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -1149,13 +1149,14 @@
+       const raw=source?.context;
+       // Older files stamped OI with last-trade time. Never trust such rows.
+       const c=raw&&{...raw,made:source.made,oi:raw.oiClock==='field'?raw.oi:null};
+-      const q=bookEvents(c,prev,events,t,source?.made,signedPrints(heroMap(s)));prev=q.now;
++      const byKey=heroMap(s);
++      const q=bookEvents(c,prev,events,t,source?.made,signedPrints(byKey));prev=q.now;
+       const wall=a.rows[4].reactions?.FUT;
+       const present=!!raw;
+       const old=hist.findLast(h=>h.t<=t-60&&t-h.t<=63);
+       const terms=termView(c,t,s.atm,old),matched=termChanges(c,s,old);
+       const market=stockContext(s,b?.day===s.now.slice(0,10)&&age(t,b.made,3.5)?b:null,c);
+-      const byKey=heroMap(s),stress=scenarios(s,byKey,c,old);
++      const stress=scenarios(s,byKey,c,old);
+       const rows=[];
+       if(entry){
+         const h=heldQuote(s,byKey,c,source?.made),k=id(entry.strike,entry.rr);
+--- a/research/audits/observer_trace235.cjs
++++ b/research/audits/observer_trace235.cjs
+@@ -10,6 +10,7 @@
+ const sha=()=>createHash('sha256');
+ const files=['apex/session_evidence.cjs',...[...scripts,...extra].map(n=>'apex/static/'+n+'.js'),'tests/observer187.cjs'];
+ const profile=process.argv.includes('--trace');
++const audit=process.argv.includes('--inspect236');
+ const round=n=>+n.toFixed(3);
+ const args=process.argv.slice(2).filter(x=>!x.startsWith('--'));
+ const width=Number(args[0]||8);
+@@ -39,6 +40,10 @@
+   return text;
+ }
+ async function measure(dir){
++  // Optional matched trials. A parent alternates two independent workers
++  // between blocks. Waiting is outside the measured handler interval.
++  const gate=process.argv.includes('--matched')?require('node:readline')
++    .createInterface({input:process.stdin,terminal:false})[Symbol.asyncIterator]():null;
+   const digest=sha(), inputs=sha(), books=sha(), snaps=sha(), output=sha();
+   for(const f of files){
+     let data=fs.readFileSync(path.join(source,f));
+@@ -62,6 +67,10 @@
+   let snap,checkpoints=0;
+   try{
+     for(let i=0;i<count;i++){
++      if(gate && i%24===0){
++        process.stdout.write('ready '+i+'\n');
++        assert.equal((await gate.next()).value,'continue');
++      }
+       let [t,a,p]=message(i,width);
+       if(updated){
+         // Same generated move, but exercise the newer date guards and a full
+@@ -115,11 +124,35 @@
+     assert.ok(rows.every((row,i)=>row.day===testDay&&row.sequence===8*i+2));
+     assert.ok(snap.labExpansion.closed>=1);
+     assert.ok(snap.opportunity.quoted>=1&&snap.opportunity.marked>=1);
+-  }finally{observer.stop();delete global.__phase;}
++  }finally{observer.stop();delete global.__phase;if(gate)await gate.return();}
+   for(const file of logs)books.update(fs.readFileSync(path.join(disk,file+'-'+testDay+'.jsonl')));
+   for(const file of fs.readdirSync(disk).sort())output.update(file+'\0').update(fs.readFileSync(path.join(disk,file)));
+   const proof={inputs:inputs.digest('hex'),accounts:books.digest('hex'),snapshots:snaps.digest('hex'),
+     files:output.digest('hex'),checkpoints,publications:count,gaps:snap.srObserver.publicationGaps};
++  if(audit){
++    // Retain the raw digest. Independently verify and normalize *only* the
++    // score-source stamp, which must change even for a pure optimization.
++    const build=sha(),logical=sha();
++    for(const k of ['levels','stocks','flows','model','research']){
++      const bytes=fs.readFileSync(path.join(dir,'apex/static/insight-'+k+'.js'),'utf8');
++      build.update(k+'\0'+bytes.replace(/\r\n/g,'\n')+'\0');
++    }
++    proof.scoreBuild=build.digest('hex').slice(0,24);
++    for(const file of fs.readdirSync(disk).sort()){
++      let data=fs.readFileSync(path.join(disk,file));
++      if(file===testDay+'.jsonl'){
++        let verified=0;
++        data=data.toString('utf8').replace(/"scoreBuild":"([a-f0-9]{24})"/g,(_,value)=>{
++          assert.equal(value,proof.scoreBuild);
++          verified++;
++          return '"scoreBuild":"verified"';
++        });
++        assert.equal(verified,checkpoints);
++      }
++      logical.update(file+'\0').update(data);
++    }
++    proof.normalizedFiles=logical.digest('hex');
++  }
+   const out={variant,sourceHash,width,testDay,node:process.version,profile,warm,proof,flags:process.execArgv,
+     peakRSSMiB:round(process.resourceUsage().maxRSS/1024),
+     timed:stats(times),whole:stats(full),repeats:stats(repeat)};
+@@ -137,6 +170,7 @@
+     out.phase=Object.fromEntries(Object.entries(dist).map(([k,a])=>[k,stats(a)]));
+     out.gc={events:gc.length,minor:gc.filter(g=>g[2]===1).length,major:gc.filter(g=>g[2]===4).length,
+       overlap:stats(all.map(r=>r.gc)),heapMiB:stats(all.map(r=>r.heap))};
++    if(audit)out.focus=all.filter(r=>[720,724,1068,1156].includes(r.i));
+     out.slowest=all.sort((x,y)=>y.ms-x.ms).slice(0,12);
+   }
+   if(process.argv.includes('--samples'))out.times=times.map(round);

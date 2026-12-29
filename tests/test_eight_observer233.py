@@ -20,6 +20,36 @@ BOOKS = dict(srPaper="sr-paper-", srPaperWeighted="sr-paper-weighted-",
              labProtection="premium-protection-")
 
 
+def test_observer_only_has_bounded_young_space():
+    command = Recorder.command("node")
+    assert command[1:command.index(str(Recorder.SCRIPT))] == [
+        "--max-old-space-size=96", "--max-semi-space-size=16"]
+    assert "NODE_OPTIONS" not in Recorder.child_env()
+    assert Recorder.SNAPSHOT_EVERY_S == 1 and Recorder.POLL_S == .20
+
+
+def test_single_cpu_probe_is_rechecked_and_optional(monkeypatch):
+    monkeypatch.setattr(Recorder, "_single_cpu_node", None)
+    monkeypatch.setattr(shutil, "which", lambda name: "test-node")
+    answers = iter(["v24.22.1 1", "v24.22.1 16", "v24.22.1 1", None, "v22.0.0"])
+
+    def probe(cmd, **kwargs):
+        answer = next(answers)
+        if answer is None:
+            raise subprocess.CalledProcessError(9, cmd)
+        if answer == "v22.0.0":
+            assert cmd[-1] == "--version"
+        return answer
+
+    monkeypatch.setattr(subprocess, "check_output", probe)
+    for expected in [True, False, True, False]:
+        node, _ = Recorder.runtime()
+        assert node == "test-node"
+        assert ("--single-threaded" in Recorder.command(node)) is expected
+        assert "--max-semi-space-size=16" in Recorder.command(node)
+        assert "--single-threaded" not in Recorder.command("other-node")
+
+
 def publication(sequence, offset, ended=False):
     t = BASE + offset
     s = dict(mode="live", now=datetime.fromtimestamp(t, config.IST).strftime("%Y-%m-%d %H:%M:%S"),

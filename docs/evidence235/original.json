@@ -1,0 +1,268 @@
+{
+  "generated_only": true,
+  "flags": [
+    "--max-old-space-size=96",
+    "--max-semi-space-size=16"
+  ],
+  "rows": [
+    {
+      "old": "6769ee83aa50e77064617dc89036b2a0f89df501",
+      "sourceHashes": [
+        "c70a9bdbebdd1912e9605e069b7875850f36c49432290e02d4bb1da1db20771e",
+        "3d8a41c667bf52a24270a776fb0aa2da9984e5a27848227ec9a203cf9bb4c1d6"
+      ],
+      "node": "v24.22.1",
+      "warm": 480
+    },
+    {
+      "width": 8,
+      "variant": "base",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 0.881,
+        "p95": 4.835,
+        "p99": 6.446,
+        "max": 10.001,
+        "handler_per_s": 560.5
+      }
+    },
+    {
+      "width": 8,
+      "variant": "current",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 0.901,
+        "p95": 4.877,
+        "p99": 6.538,
+        "max": 13.284,
+        "handler_per_s": 571.1
+      },
+      "diagnostics": {
+        "signals": 1,
+        "priced": 1,
+        "marked": 1,
+        "projected": 0
+      }
+    },
+    {
+      "width": 8,
+      "variant": "current",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 0.952,
+        "p95": 5.505,
+        "p99": 9.476,
+        "max": 33.017,
+        "handler_per_s": 490.2
+      },
+      "diagnostics": {
+        "signals": 1,
+        "priced": 1,
+        "marked": 1,
+        "projected": 0
+      }
+    },
+    {
+      "width": 8,
+      "variant": "base",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 0.921,
+        "p95": 5.389,
+        "p99": 6.803,
+        "max": 8.93,
+        "handler_per_s": 536.9
+      }
+    },
+    {
+      "width": 8,
+      "proof": {
+        "inputs": "3a1d03091b0f0ed5367de1c6b4100e1301bb7c791caf089517b48c5a0cfa9922",
+        "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+        "checkpoints": 301,
+        "publications": 1201,
+        "gaps": 0,
+        "closed": 1
+      },
+      "summary": {
+        "base": {
+          "all_ms": {
+            "n": 1442,
+            "p50": 0.902,
+            "p95": 5.131,
+            "p99": 6.674,
+            "max": 10.001,
+            "handler_per_s": 548.4
+          },
+          "repeats_ms": {
+            "n": 1080,
+            "p50": 0.805,
+            "p95": 1.433,
+            "p99": 3.647,
+            "max": 5.906,
+            "handler_per_s": 1083.7
+          },
+          "whole_seconds_ms": {
+            "n": 362,
+            "p50": 4.254,
+            "p95": 6.487,
+            "p99": 7.974,
+            "max": 10.001,
+            "handler_per_s": 221.7
+          }
+        },
+        "current": {
+          "all_ms": {
+            "n": 1442,
+            "p50": 0.926,
+            "p95": 5.193,
+            "p99": 7.506,
+            "max": 33.017,
+            "handler_per_s": 527.5
+          },
+          "repeats_ms": {
+            "n": 1080,
+            "p50": 0.826,
+            "p95": 1.602,
+            "p99": 5.165,
+            "max": 8.817,
+            "handler_per_s": 1020.3
+          },
+          "whole_seconds_ms": {
+            "n": 362,
+            "p50": 4.094,
+            "p95": 6.856,
+            "p99": 16.035,
+            "max": 33.017,
+            "handler_per_s": 216.1
+          }
+        }
+      }
+    },
+    {
+      "width": 150,
+      "variant": "base",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 1.457,
+        "p95": 6.661,
+        "p99": 8.547,
+        "max": 12.694,
+        "handler_per_s": 387.2
+      }
+    },
+    {
+      "width": 150,
+      "variant": "current",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 1.56,
+        "p95": 6.67,
+        "p99": 8.676,
+        "max": 12.05,
+        "handler_per_s": 379
+      },
+      "diagnostics": {
+        "signals": 1,
+        "priced": 1,
+        "marked": 1,
+        "projected": 0
+      }
+    },
+    {
+      "width": 150,
+      "variant": "current",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 1.513,
+        "p95": 6.58,
+        "p99": 8.841,
+        "max": 11.398,
+        "handler_per_s": 386.6
+      },
+      "diagnostics": {
+        "signals": 1,
+        "priced": 1,
+        "marked": 1,
+        "projected": 0
+      }
+    },
+    {
+      "width": 150,
+      "variant": "base",
+      "elapsed_ms": {
+        "n": 721,
+        "p50": 1.489,
+        "p95": 6.83,
+        "p99": 9.055,
+        "max": 11.345,
+        "handler_per_s": 380.9
+      }
+    },
+    {
+      "width": 150,
+      "proof": {
+        "inputs": "118b3473ce27e178d2e17fc9fa25229219a2438ef9a0008792f2a6f168888a37",
+        "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+        "checkpoints": 301,
+        "publications": 1201,
+        "gaps": 0,
+        "closed": 1
+      },
+      "summary": {
+        "base": {
+          "all_ms": {
+            "n": 1442,
+            "p50": 1.473,
+            "p95": 6.785,
+            "p99": 8.684,
+            "max": 12.694,
+            "handler_per_s": 384
+          },
+          "repeats_ms": {
+            "n": 1080,
+            "p50": 1.336,
+            "p95": 2.394,
+            "p99": 4.543,
+            "max": 10.039,
+            "handler_per_s": 668.7
+          },
+          "whole_seconds_ms": {
+            "n": 362,
+            "p50": 5.61,
+            "p95": 8.353,
+            "p99": 11.345,
+            "max": 12.694,
+            "handler_per_s": 169.2
+          }
+        },
+        "current": {
+          "all_ms": {
+            "n": 1442,
+            "p50": 1.54,
+            "p95": 6.623,
+            "p99": 8.841,
+            "max": 12.05,
+            "handler_per_s": 382.8
+          },
+          "repeats_ms": {
+            "n": 1080,
+            "p50": 1.393,
+            "p95": 2.76,
+            "p99": 5.108,
+            "max": 8.151,
+            "handler_per_s": 638.6
+          },
+          "whole_seconds_ms": {
+            "n": 362,
+            "p50": 5.326,
+            "p95": 8.507,
+            "p99": 11.099,
+            "max": 12.05,
+            "handler_per_s": 174.4
+          }
+        }
+      }
+    }
+  ]
+}

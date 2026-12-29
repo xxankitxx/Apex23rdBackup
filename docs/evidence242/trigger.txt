@@ -1,0 +1,3 @@
+PASS 40750 rounding values including signed zero and half steps
+PASS startup, first held, changed fill, continuing and wide phases
+PASS distinct before/signal/fill records and receipt deadline on four trigger cases

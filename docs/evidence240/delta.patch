@@ -1,0 +1,425 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -373,13 +373,22 @@
+       const lines=premiumLab.events().map(e=>JSON.stringify(e)).join('\n')+'\n';
+       fs.appendFileSync(labFile,lines);premiumLab.logged();
+     }catch(e){premiumLab.fail();note('Premium journal failed · '+where(e));}
++    // All accounts have finished observing this publication. Only the
++    // account and events vary between journal lines of each family. Share
++    // the remaining bytes locally, never across publications. Appends and
++    // their success or failure are still handled independently.
++    let rankedTail,labTail;
+     for(const b of books){
+       const a=b.account, events=a.events();
+       if(!b.initial&&!events.length)continue;
+-      if(a.snapshot()?.disabled)continue;
++      const account=a.snapshot();
++      if(account?.disabled)continue;
+       try{
+         // An opening checkpoint distinguishes an idle account from a missing one.
+-        const line=JSON.stringify({account:a.snapshot(),events,gatewayBuild,srHistory:b.lab?undefined:ranks,observer:obs})+'\n';
++        const head=JSON.stringify({account,events});
++        const tail=b.lab?(labTail??=JSON.stringify({gatewayBuild,observer:obs}).slice(1)):
++          (rankedTail??=JSON.stringify({gatewayBuild,srHistory:ranks,observer:obs}).slice(1));
++        const line=head.slice(0,-1)+','+tail+'\n';
+         if(Buffer.byteLength(line)>60000)throw Error('Oversized paper event');
+         fs.appendFileSync(b.file,line);
+         a.logged();b.initial=false;
+@@ -1219,7 +1228,18 @@
+   const stages={fill:record,first:record,verified:record,decision:record,close:record};
+   const pair=print=>e=>list(e,print);
+   const journal={entries:a=>list(a,pair(record)),stages:a=>list(a,pair(st=>object(st,stages)))};
++  // sr-history.js freezes each rank list, its points and both nested levels.
++  // A changed rank replaces the list. Never memoize the latest observation
++  // or its clock. A restored, mutable input gets normal JSON treatment.
++  const ranks=a=>{
++    if(!Array.isArray(a)||!Object.isFrozen(a)||
++       !lasting.has(a)&&!a.every(p=>p&&Object.isFrozen(p)&&Object.isFrozen(p.support)&&Object.isFrozen(p.resistance)))
++      return plain(a);
++    record(a);
++  };
++  const history={support:ranks,resistance:ranks,supportPoints:ranks,resistancePoints:ranks};
+   const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:reading,
++    srHistory:h=>object(h,history),
+     candidates:a=>list(a,pair(reading))};
+   return pack=>{
+     n=0;text='';
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -685,12 +685,13 @@
+       return size<.15 ? 0 : (z>0===(a.side==='CE')?1:-1)*(size>=.35?1:CALL.full.lean);
+     }
+   };
++  // Both lists are fixed by the frozen weights for this page/worker build.
++  const callIds=Object.keys(CALL.weights),flatCallIds=callIds.filter(id=>!HELD_ONLY.has(id));
+   // The total for the side of reading `a` (the held contract, or the candidate when flat).
+   function callTotal(s,a,x) {
+     const holding=!!s?.pos, rows=[];
+     let sum=0,wsum=0,n=0,of=0;
+-    for(const id of Object.keys(CALL.weights)){
+-      if(HELD_ONLY.has(id) && !holding) continue;
++    for(const id of holding?callIds:flatCallIds){
+       const w=CALL.weights[id];
+       if(!(w>=0)) continue;
+       const counted=w>0;            // weight 0: the row is returned with its value and enters nothing
+@@ -780,8 +781,10 @@
+       const frame=window.observerInputs;
+       if(window.evidenceObserver && frame?.state===s && s.pos)
+         frame.heldCall={reading:a,panel:window.apexPanelData,value:c};
+-      return {v:CALL.version,...(turned().length?{sw:turned()}:{}),b:c.bucket,total:num(c.total)?Number(c.total.toFixed(1)):null,n:c.n,of:c.of,
+-        x:Object.fromEntries(c.rows.map(r=>[r.id,r.x==null?null:near(r.x,3)]))};
++      const x={};
++      for(const r of c.rows)x[r.id]=r.x==null?null:near(r.x,3);
++      return {v:CALL.version,...(changedSwitches.length?{sw:turned()}:{}),b:c.bucket,
++        total:num(c.total)?near(c.total,1):null,n:c.n,of:c.of,x};
+     } catch { return null; }
+   }
+   // No flicker. `prev` is the last shown value {key,at,value}. A valid value
+@@ -822,7 +825,8 @@
+   }
+   // The switches standing on the recommended side, by name. Empty = the counting of before 25 Dec.
+   const STANDS={SOLD_BOOKS_COUNT:true,CANCELLED_QUEUE_RULE:false,ANCHOR_BLOCKS_GRADE:true,LEVEL_HISTORY_REPAIR:false,REPEATED_OI_POLL_REPAIR:false};
+-  const turned=()=>Object.keys(SWITCH).filter(k=>SWITCH[k]!==STANDS[k]);
++  const changedSwitches=Object.keys(SWITCH).filter(k=>SWITCH[k]!==STANDS[k]);
++  const turned=()=>changedSwitches.slice();
+   // The six-row grade in words. "Mixed" read as a second verdict beside the one total (docs/194).
+   const gradeWord=g=>g==='Mixed'?'No clear side':g;
+   // The key a held value belongs to: the contract, the fill and the count of sales.
+@@ -1079,7 +1083,7 @@
+     function shot(r,s,sequence,worker) {
+       return {at:r.at,clock:r.clock,sequence,worker,split:split(r.rows),net:r.net,lo:r.lo??null,hi:r.hi??null,coverage:r.coverage,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],score:r.score,grade:r.grade,
+         gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,factors:r.rows.map(x=>x.quality?x.points:null),
+-        quality:r.rows.map(x=>valid(x.quality)?Number(x.quality.toFixed(4)):0),
++        quality:r.rows.map(x=>valid(x.quality)?near(x.quality,4):0),
+         why:r.rows.map(x=>x.quality?(x.scope||'').slice(0,48):(x.reason||'').slice(0,48)),
+         qty:r.qty??null,bidQty:r.bidQty??null,essential:r.essential===true,
+         pending:r.pending===true,counter:r.counter===true,
+@@ -1291,7 +1295,9 @@
+       }
+       const focus=pos?.rr || side;
+       const strike=pos?.strike ?? selected ?? s.atm;
+-      const stockFrame={brief:!!brief,levelFrame:!pos?{}:null}, kept=new Map();
++      // Flat publications share weighted rows across candidates. A held
++      // publication has only one contract, so no row is reused.
++      const stockFrame={brief:!!brief,levelFrame:!pos?{}:null}, kept=pos?null:new Map();
+       const base=shared(s,focus,stockFrame);
+       // Prepare once for both sides and every possible pre-trigger contract.
+       let flows=window.ApexFlows;
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -191,7 +191,10 @@
+     return {name,parts,protectedSpread};
+   });
+   function scenarios(s,byKey,ctx,old){
+-    const at=s.atm,remaining=minutesLeft(s),horizon=remaining!=null&&remaining>=5;
++    return projectScenarios(s,byKey,ctx,old,minutesLeft(s));
++  }
++  function projectScenarios(s,byKey,ctx,old,remaining){
++    const at=s.atm,horizon=remaining!=null&&remaining>=5;
+     // The futures move already observed over the last minute, or null.
+     const last=positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
+     const moved=last!=null&&positive(old?.px)&&old.t<=s.published_s?price(last-old.px):null;
+@@ -300,13 +303,16 @@
+   // Cost-to-target context that needs no grade: one lot bought at the
+   // displayed ask and sold at the displayed bid, or the held fill itself.
+   function costContext(s,byKey,keys){
+-    const remaining=minutesLeft(s),lot=s.lot_size,slice=s.slice_limit,p=s.pos;
++    return costRows(s,byKey,keys);
++  }
++  function costRows(s,byKey,keys,pricing){
++    const remaining=pricing?pricing.remaining:minutesLeft(s),lot=s.lot_size,slice=s.slice_limit,p=s.pos;
+     return keys.map(k=>{
+       const h=byKey.get(k);
+       if(!h)return {k,why:'No unique fresh quote'};
+       if(!units(lot)||!units(slice))return {k,why:'Lot or order slice size unavailable'};
+       const held=p&&id(p.strike,p.rr)===k;
+-      const qty=held?p.qty:lot,hb=held?heldBasis(p,qty,slice):null,entry=held?hb.entry:h.ask;
++      const qty=held?p.qty:lot,hb=held?pricing?.basis??heldBasis(p,qty,slice):null,entry=held?hb.entry:h.ask;
+       // A true fill with no published price is unknown. The source price is shown beside it, never in its place.
+       if(held&&hb.kind==='unknown'&&hb.trueFill)
+         return {k,qty:units(qty)?qty:null,held:true,buy:null,bid:price(h.bid),nowPct:null,basis:hb.basis,basisKind:'unknown',
+@@ -324,9 +330,19 @@
+       }
+       if(remaining==null||remaining<5)return {...row,why:'Five minutes exceed session or expiry'};
+       if(!greek(s,h))return {...row,why:'Need current Greeks'};
+-      const pxFor=x=>((debit*(1+x/100)+charge(0))/qty)/(1-1.18*.0003563-.0015);
+-      row.needs=[10,20,30].map(x=>[x,required(h,pxFor(x)-h.bid,5,0),h.iv>1?required(h,pxFor(x)-h.bid,5,-1):null]);
++      // The cost row always compares the displayed bid. The separate
++      // full-size sweep can share its six projections only when the
++      // unrounded execution price and this exact quote coincide.
++      row.needs=held&&pricing?.targetQuote===h?pricing.targets.map(r=>r.slice()):
++        targets(h,debit,qty,slice,h.bid);
+       return {...row,why:null};
++    });
++  }
++  function targets(h,debit,qty,slice,bid){
++    const fixed=fees(qty,0,false,slice);
++    return [10,20,30].map(p=>{
++      const cost=((debit*(1+p/100)+fixed)/qty)/(1-1.18*.0003563-.0015)-bid;
++      return [p,required(h,cost,5,0),h.iv>1?required(h,cost,5,-1):null];
+     });
+   }
+   // One row per contract for field OI against its own quote over the same
+@@ -414,6 +430,9 @@
+   }
+ 
+   function priceCandidate(s,h,a,depth,wall,stress,made=s.published_s,term){
++    return priceRow(s,h,a,depth,wall,stress,made,term);
++  }
++  function priceRow(s,h,a,depth,wall,stress,made=s.published_s,term,pricing){
+     const k=id(h.strike,h.rr),t=s.published_s,held=s.pos,ix=h.rr==='CE'?2:1;
+     if(!a||!freshContract(s,h)||a.at!==undefined&&a.at!==t||a.side!=null&&a.side!==h.rr||
+        a.strike!=null&&a.strike!==h.strike)
+@@ -479,7 +498,7 @@
+     }
+     // docs/183 C-02. A held row is priced on what the ACCOUNT paid (true
+     // fill) or, on older sessions, on the source reference and named so.
+-    const hb=held?heldBasis(held,qty,s.slice_limit):null;
++    const hb=held?pricing?.basis??heldBasis(held,qty,s.slice_limit):null;
+     const entry=held?hb.entry:sweep(asks,qty,true);
+     const exit=sweep(bids,qty,false);
+     const charge=px=>fees(qty,px*qty,false,s.slice_limit);
+@@ -498,13 +517,15 @@
+     if(h.offBand)return fail('Held outside hero band · full-size bid estimate only');
+     if(!depth)return fail('Held position · full size at engine top bid only');
+     if(!held&&(!positive(cash)||debit>cash+1e-8))return fail('Full-size sweep plus costs exceeds cash');
+-    const tau=5,remaining=minutesLeft(s);
++    const tau=5,remaining=pricing?pricing.remaining:minutesLeft(s);
+     if(remaining==null||remaining<tau)return fail('Five minutes exceed session or expiry');
+     // Preserve a verified exit value even if no projection is defensible.
+     if(!greek(s,h))return fail('Need current Greeks');
+     if(h.iv<=1)return fail('IV down one would be nonpositive');
+-    const pxFor=p=>((debit*(1+p/100)+charge(0))/qty)/(1-1.18*.0003563-.0015);
+-    cand.needs=[10,20,30].map(p=>[p,required(h,pxFor(p)-exit,tau,0),required(h,pxFor(p)-exit,tau,-1)]);
++    cand.needs=targets(h,debit,qty,s.slice_limit,exit);
++    if(held&&pricing&&exit===h.bid){
++      pricing.targetQuote=h;pricing.targets=cand.needs;
++    }
+     const near=h.rr==='CE'?wall?.resistance:wall?.support;
+     const ceiling=a.rows[4].reactions?.[k]?.resistance;
+     const travel=near?.distance;
+@@ -1126,26 +1147,29 @@
+     return out;
+   }
+   // Idea 3 summary for the selected or held contract. Display and journal only.
+-  function queueView(s,a,c,made,byKey,books,m){
++  function queueView(s,a,c,made,byKey,books,m,pricing){
+     const p=s.pos,side=p?p.rr:a?.side,strike=p?p.strike:a?.strike;
+     const k=units(strike)&&rights.includes(side)?id(strike,side):null,qty=p?p.qty:a?.qty;
+-    const h=!k?null:p?heldQuote(s,byKey,c,made):byKey.get(k)||null;
++    const h=!k?null:p?pricing.quote:byKey.get(k)||null;
+     const mismatch=p&&h&&(p.key!==contract(s,h)||p.id!=null&&!h.offBand&&p.id!==h.id);
+     const exit=mismatch?{...proceeds(null,qty,null,false),why:'Holding identity does not match the quote',source:null}:
+       exitView(s,h,qty,k?c?.depth?.[k]:undefined,made,p?p.t_in:undefined);
+-    const best=list=>list.reduce((x,e)=>!x||(e.rel??0)>(x.rel??0)?e:x,null);
+-    const book=books.find(r=>r.k===k);
++    let book,strongestAny=null;
++    for(const r of books){
++      if(!book&&r.k===k)book=r;
++      if(r.strongest&&(!strongestAny||(r.strongest.rel??0)>(strongestAny.rel??0)))strongestAny=r.strongest;
++    }
+     const cost=impact(s,h,qty,exit.walk);
+     // docs/183 C-02. Profit for the held quantity on the account's own
+     // basis, only where the displayed bids take all of it. The impact
+     // what-if is never part of this figure.
+     const leg=exit.verdict==='top'?exit.top:exit.verdict==='sweep'?exit.sweep:null;
+-    const hb=p?heldBasis(p,qty,s.slice_limit):null;
++    const hb=pricing.basis;
+     const result=!p?null:{...heldResult(hb,qty,leg?.gross??null,leg?.fees??null),via:leg?exit.verdict:null,
+       why:leg?hb.kind==='unknown'?hb.why:null:'Displayed bids do not take the whole quantity'};
+     return {k,qty:units(qty)?qty:null,held:!!p,offBand:h?.offBand===true,exit,result,impact:cost,
+       events:(book?.pulses||[]).slice(0,8),strongest:book?.strongest||null,
+-      strongestAny:best(books.flatMap(r=>r.strongest?[r.strongest]:[])),
++      strongestAny,
+       tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?
+         (s.now?.slice(0,10)>='2026-12-29'?'Full visible quantity':'Verified bid'):'Top bid only'};
+   }
+@@ -1227,15 +1251,19 @@
+       const old=hist.findLast(h=>h.t<=t-60&&t-h.t<=63);
+       const terms=termView(c,t,s.atm,old),matched=termChanges(c,s,old);
+       const market=stockContext(s,b?.day===s.now.slice(0,10)&&age(t,b.made,3.5)?b:null,c);
+-      const stress=scenarios(s,byKey,c,old);
++      // This record is local to a single sample. Never carry prices,
++      // expiry checks, quantities or costs between publications or books.
++      const pricing={remaining:minutesLeft(s),quote:entry?heldQuote(s,byKey,c,source?.made):null,
++        basis:entry?heldBasis(entry,entry.qty,s.slice_limit):null,targetQuote:null,targets:null};
++      const stress=projectScenarios(s,byKey,c,old,pricing.remaining);
+       const rows=[];
+       if(entry){
+-        const h=heldQuote(s,byKey,c,source?.made),k=id(entry.strike,entry.rr);
+-        rows.push(h?priceCandidate(s,h,a,c?.depth?.[k],wall,stress,source?.made,c?.terms?.[s.w0]?.[k]):
++        const h=pricing.quote,k=id(entry.strike,entry.rr);
++        rows.push(h?priceRow(s,h,a,c?.depth?.[k],wall,stress,source?.made,c?.terms?.[s.w0]?.[k],pricing):
+           {k,q:entry.qty,why:'No unique fresh held quote or matched off-band book'});
+       }else for(const k of desiredKeys){
+         const h=byKey.get(k);
+-        rows.push(h?priceCandidate(s,h,frame.candidates?.get(contract(s,h)),c?.depth?.[k],wall,stress,source?.made):
++        rows.push(h?priceRow(s,h,frame.candidates?.get(contract(s,h)),c?.depth?.[k],wall,stress,source?.made,undefined,pricing):
+           {k,why:'No unique fresh quote'});
+       }
+       const sorted=rows.filter(r=>r.why==='Eligible for comparison').sort((x,y)=>y.adverse-x.adverse||x.friction-y.friction);
+@@ -1333,13 +1361,13 @@
+       const unavailable=ok(a.score)?null:!a.essential?'Need full top bid and matched 10s target response':
+         a.coverage<75?'Covered weight below 75':'Selected queue evidence unavailable';
+       // Idea 3 (docs 181): full-quantity exit, tracked price levels, impact what-if, six-model record.
+-      const queue=queueView(s,a,c,source?.made,byKey,q.rows,microView);
++      const queue=queueView(s,a,c,source?.made,byKey,q.rows,microView,pricing);
+       return {queue,counts,desiredKeys,reason:unavailable,comparison,series,markers,revision,ledger,peak,warnings,opinion,market,terms,matched,
+         oiClock:c?.oiClock==='field'?'field':null,monthly:c?.monthly,weekly:s.w0,next:s.w1,
+         distress:distress.slice(0,3),writers:oiRows.slice(0,12),writersSeen:oiRows.length,
+         oiBasis:'Field OI against the same contract’s quote 60–63s earlier · display only · the poll change is scored once in the open-interest row',
+         oiFacts:a.rows[3].facts??null,sellerFacts:a.rows[5].facts??null,
+-        cost:costContext(s,byKey,entry?[id(entry.strike,entry.rr)]:desiredKeys),
++        cost:costRows(s,byKey,entry?[id(entry.strike,entry.rr)]:desiredKeys,pricing),
+         costBasis:entry?(entry.true_fill===true?'Account fill and booked buy charge against the displayed bid · modelled sell charges':
+           'Held fill and quantity against the displayed bid · source reference price, modelled charges'):'One lot at the displayed ask and bid · not a full-size sweep',
+         rank:sorted.length?null:{reason:entry?'A position is held · ranking compares flat candidates only':
+--- a/apex/gateway.py
++++ b/apex/gateway.py
+@@ -94,11 +94,19 @@
+ def latest_state() -> bytes:
+     global LAST_STATE
+     global LAST_OK
+-    _, data = B.read()
++    sequence, data = B.read()
+     if data:
+         LAST_STATE = data
+         m = _OK_RE.search(data)
+         LAST_OK = None if not m or m.group(1) == b"null" else float(m.group(1))
++        # Only a wake hint on an existing state read. Neither the tick socket
++        # nor the engine is involved. A failed hint leaves periodic polling.
++        recorder = globals().get("OBSERVER")
++        if recorder is not None:
++            try:
++                recorder.notify_state(sequence)
++            except Exception:
++                pass
+     return LAST_STATE
+ 
+ 
+--- a/apex/evidence_recorder.py
++++ b/apex/evidence_recorder.py
+@@ -208,6 +208,8 @@
+     def __init__(self, log):
+         self.log = log
+         self.done = threading.Event()
++        self._ready = None
++        self._read_sequence = None
+         self.worker = None
+         self.status = "starting"
+         self.started_ns = 0
+@@ -227,6 +229,7 @@
+ 
+     def start(self):
+         try:
++            self._ready = threading.Event()
+             self.guard.start()
+             self.thread.start()
+         except Exception:
+@@ -291,8 +294,20 @@
+         while not self.done.wait(1):
+             self._check_pipe(time.monotonic())
+ 
++    def notify_state(self, sequence):
++        """The gateway has seen a committed publication. This carries no payload.
++
++        The independent reader remains authoritative. There is no queue to
++        grow if a worker is blocked and the periodic read is always available.
++        """
++        ready = self._ready
++        if ready is not None and sequence != self._read_sequence and not ready.is_set():
++            ready.set()
++
+     def stop(self):
+         self.done.set()
++        if self._ready is not None:
++            self._ready.set()
+         if self.thread.ident is not None:
+             self.thread.join(2)
+         proc = self.worker
+@@ -325,6 +340,8 @@
+ 
+     def _poll(self, proc, reader, backup):
+         sequence, data = reader.read()
++        if data:
++            self._read_sequence = sequence
+         # Preserve the backup's sampling clock once it is active. An
+         # unchanged state is not a reason to lose a one-second swing sample.
+         # Store only the newest result and deliver it with a real publication.
+@@ -345,7 +362,20 @@
+         # sending one counts toward the interval before the next read. After
+         # a slow write, check once immediately and start a fresh interval.
+         delay = self.POLL_S
+-        while not self.done.wait(delay) and proc.poll() is None:
++        self._read_sequence = None
++        ready = self._ready
++        while True:
++            if ready is None:
++                if self.done.wait(delay):
++                    break
++            else:
++                # Wake on the dashboard's existing state read. Clear BEFORE
++                # reading so a newer commit during a pipe write stays signalled.
++                # With no tab, lost hints or reconnects the same timeout applies.
++                ready.wait(delay)
++                ready.clear()
++            if self.done.is_set() or proc.poll() is not None:
++                break
+             started = time.monotonic()
+             self._poll(proc, reader, backup)
+             delay = max(0.0, self.POLL_S - (time.monotonic() - started))
+--- a/apex/host_perf.py
++++ b/apex/host_perf.py
+@@ -104,9 +104,15 @@
+ 
+ _PATHS = {
+     "actual_mhz": r"\Processor Information(_Total)\Actual Frequency",
++    # Windows exposes its requested frequency separately from what the CPU
++    # delivered. The counters below are optional even on a Windows system.
++    "requested_mhz": r"\Processor Information(_Total)\Processor Frequency",
+     "perf_pct": r"\Processor Information(_Total)\% Processor Performance",
+     "limit_pct": r"\Processor Information(_Total)\% Performance Limit",
++    "limit_flags": r"\Processor Information(_Total)\Performance Limit Flags",
+     "busy_pct": r"\Processor Information(_Total)\% Processor Time",
++    "utility_pct": r"\Processor Information(_Total)\% Processor Utility",
++    "package0_mw": r"\Energy Meter(RAPL_Package0_PKG)\Power",
+     "queue": r"\System\Processor Queue Length",
+     "available_mb": r"\Memory\Available MBytes",
+     "page_faults_s": r"\Memory\Page Faults/sec",
+@@ -114,6 +120,13 @@
+     "disk_ms": r"\PhysicalDisk(_Total)\Avg. Disk sec/Transfer",
+     "disk_transfers_s": r"\PhysicalDisk(_Total)\Disk Transfers/sec",
+ }
++
++# Keep simultaneous values, including the end of each rate-counter interval.
++# A minute's minimum may be nearly a minute away from a slow publication.
++# This is one bounded array on the existing supervisor write, no new sampler.
++_TRACE = ("ist", "interval_s", "power", "actual_mhz", "requested_mhz", "perf_pct",
++          "limit_pct", "limit_flags", "busy_pct", "utility_pct", "package0_mw",
++          "queue", "available_mb", "pages_input_s", "disk_ms")
+ 
+ 
+ class _Value(C.Structure):
+@@ -199,15 +212,21 @@
+ def _summary(minute, rows):
+     stats = {}
+     for key in (*_PATHS, "interval_s"):
++        if key == "limit_flags":
++            # Categorical bit field. An interpolated median would invent flags.
++            continue
+         xs = [row[key] for row in rows if row[key] is not None]
+         stats[key] = dict(n=len(xs), min=min(xs, default=None), median=median(xs) if xs else None,
+                           max=max(xs, default=None))
+     # Keep the other counters from the exact sample with the lowest measured performance.
+     lowest = min((r for r in rows if r["perf_pct"] is not None), key=lambda r: r["perf_pct"], default=None)
+     power = [row["power"] for row in rows]
++    trace = []
++    for row in rows:
++        trace.append([round(v, 3) if isinstance(v, float) else v for v in (row[k] for k in _TRACE)])
+     return dict(monotonic_minute=minute, first_ist=rows[0]["ist"], last_ist=rows[-1]["ist"], n=len(rows),
+                 power=dict(ac=power.count("ac"), battery=power.count("battery"), unknown=power.count(None)),
+-                metrics=stats, at_min_perf=lowest)
++                metrics=stats, at_min_perf=lowest, trace=dict(fields=_TRACE, rows=trace))
+ 
+ 
+ def _append(log_dir, minute, rows):

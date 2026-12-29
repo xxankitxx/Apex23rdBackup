@@ -1,0 +1,30 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "8308d7a31cdd3f8a0f499e3b6de453354a90331698fa3bcf5c21fa330018e7f1",
+    "pilot": "9693396e83af4788699fedd8a11e29e15fbb1dd6ec708614fa25fd529851b73a",
+    "final": "4bcf8e7056319dc3b5d1837cb90e3a2a307c3788419728ec42f55509e5fa7978",
+    "beforeCRLF": true,
+    "pilotCRLF": true
+  },
+  "apex/static/insight-flows.js": {
+    "before": "496c64f7ae91866990b871d1e2bf4a87636de5552a572dd1265f9cfb3e3639af",
+    "pilot": "3a1d80c3ec2cad16322484664f32f76624f923ce4c1c28690e50e4d9628be118",
+    "final": "3a1d80c3ec2cad16322484664f32f76624f923ce4c1c28690e50e4d9628be118",
+    "beforeCRLF": true,
+    "pilotCRLF": true
+  },
+  "apex/static/insight-model.js": {
+    "before": "d780812fd80be6eaab32a7984bbaf3cc2355a2acf7e6e08d62d7d044b946c16b",
+    "pilot": "bb9ef364c8d474d53470941ca50ee51674d785a61913894011dfbac610aadf01",
+    "final": "5615af32fd7f4bb28f234f19030e0ac427c96ed3007df7bc14104779aee1e2b3",
+    "beforeCRLF": true,
+    "pilotCRLF": true
+  },
+  "apex/static/insight-research.js": {
+    "before": "08fb05a9a92f3ee6faed6e5bd1917aab516496b284d5a5be7354840e13c25a40",
+    "pilot": "33757e3026d2ba438aa19bbca7216cf1c6980381f4ddfc61e6c5072b6c7b4f8c",
+    "final": "25a2e045e3021062a93be7b349c854ca7a59ec0d747bfbf8205a0bda495b658c",
+    "beforeCRLF": true,
+    "pilotCRLF": true
+  }
+}

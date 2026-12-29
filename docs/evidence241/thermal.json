@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-30T02:02:03.4223634+05:30",
+  "fan": {
+    "Status": "OK",
+    "ActiveCooling": true,
+    "DesiredSpeed": null,
+    "Description": "Cooling Device",
+    "Availability": 3
+  },
+  "probes": [
+    {
+      "CurrentReading": null,
+      "Description": "CPU   ",
+      "Status": "Error",
+      "ConfigManagerErrorCode": null,
+      "Availability": null
+    },
+    {
+      "CurrentReading": null,
+      "Description": "SKIN  ",
+      "Status": "Error",
+      "ConfigManagerErrorCode": null,
+      "Availability": null
+    },
+    {
+      "CurrentReading": null,
+      "Description": "DIMM A",
+      "Status": "Error",
+      "ConfigManagerErrorCode": null,
+      "Availability": null
+    },
+    {
+      "CurrentReading": null,
+      "Description": "OTHER ",
+      "Status": "Error",
+      "ConfigManagerErrorCode": null,
+      "Availability": null
+    }
+  ],
+  "battery": {
+    "PowerOnline": true,
+    "Charging": false,
+    "Discharging": false,
+    "ChargeRate": 0,
+    "DischargeRate": 0
+  },
+  "thermal": "Internal performance counter API call failed. Error: 800007d1."
+}

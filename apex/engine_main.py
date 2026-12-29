@@ -185,7 +185,12 @@ def _display_quantity(x):
         return None
     if x.is_integer():
         return x
-    return round(x, 0) if math.isfinite(x) else None
+    if not math.isfinite(x):
+        return None
+    # Non-integral binary64s have magnitude below 2**52. Nearest-even
+    # rounding fits exactly, including the negative sign on a zero result.
+    units = round(x)
+    return float(units) if units else math.copysign(0., x)
 
 
 def _preload_tradecard():
@@ -3934,7 +3939,10 @@ class Engine:
         heroes = []
         oi5 = self.oi_hist[0][1] if self.oi_hist else {}
         chg5 = self.m.change(self.m.ltp, 5)
+        oi = None
         for i, rr, k in self.heroes():
+            if oi is None:
+                oi = snap["oi"]
             g = self.greek.get(i, {})
             heroes.append({
                 "id": i, "rr": rr, "strike": k, "ttq": _display_quantity(self.m.ttq[i, self.m.k]),
@@ -3945,20 +3953,18 @@ class Engine:
                 "cls_bo": CLS[int(self.flow.cls_bo[i])], "cls_so": CLS[int(self.flow.cls_so[i])],
                 "imb_q": fnum(self.flow.imb_q[i], 2), "imb_o": fnum(self.flow.imb_o[i], 2),
                 "imb_t": fnum(self.flow.imb_t[i], 2), "lead": fnum(self.flow.lead[i], 2),
-                "avg_b": fnum(self.flow.avg_b[i], 0), "avg_s": fnum(self.flow.avg_s[i], 0),
-                "agg_b": fnum(self.flow.agg_b[i], 0), "agg_s": fnum(self.flow.agg_s[i], 0),
-                "vol_s": fnum(self.flow.vol_s[i], 0),
-                "oi_chg": _display_quantity(float(snap["oi"][i]) - oi5.get(i, np.nan)),
+                "avg_b": _display_quantity(self.flow.avg_b[i]), "avg_s": _display_quantity(self.flow.avg_s[i]),
+                "agg_b": _display_quantity(self.flow.agg_b[i]), "agg_s": _display_quantity(self.flow.agg_s[i]),
+                "vol_s": _display_quantity(self.flow.vol_s[i]),
+                "oi_chg": _display_quantity(float(oi[i]) - oi5.get(i, np.nan)),
                 "run_up": fnum(self.flow.run_score(i, 1 if rr == "CE" else -1, self.m, chg5), 2),
             })
         dom = self.domino.state if self.domino else {}
-        tiles = []
-        for tile in dom.get("tiles", []):
-            tiles.append(tile)
+        tiles = list(dom.get("tiles", []))
         eq = []
         # Reuse field views within this snapshot only. A registry without
         # equities or stock futures need not supply the corresponding fields.
-        prices = closes = oi = None
+        prices = closes = None
         for it in self.items:
             if it["kind"] != "eq":
                 continue
@@ -3974,7 +3980,7 @@ class Engine:
                    "id": i, "fid": fid, "wtag": it.get("wtag"),
                    "chg": fnum((ltp / prev - 1) * 100, 2) if prev > 0 and ltp > 0 else None,
                    "cls_b": CLS[int(self.flow.cls_b[i])], "cls_s": CLS[int(self.flow.cls_s[i])],
-                   "agg": fnum(self.flow.agg_b[i] - self.flow.agg_s[i], 0)}
+                   "agg": _display_quantity(self.flow.agg_b[i] - self.flow.agg_s[i])}
             if fid is not None and oi is None:
                 oi = snap["oi"]
             row["fut_oi_chg"] = _display_quantity(float(oi[fid]) - oi5.get(fid, np.nan)) if fid is not None else None
@@ -4386,7 +4392,11 @@ def main():
         from .host_perf import ensure_live_priority
         ensure_live_priority("apex.engine_main", log)
     t = Table()
-    blob = StateBlob()
+    if mode == "live":
+        from .publication import LiveStateBlob
+        blob = LiveStateBlob()
+    else:
+        blob = StateBlob()
     eng = Engine(t, blob, mode)
     link = None
     # Off unless the owner switches it on for the session with APEX_SHADOW24=1 (docs/214).
@@ -4405,6 +4415,8 @@ def main():
         else:
             eng.run()
     finally:
+        if mode == "live":
+            blob.close_signal()
         if link is not None:
             try:
                 link.close()

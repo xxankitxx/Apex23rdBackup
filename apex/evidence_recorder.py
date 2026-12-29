@@ -108,6 +108,7 @@ class Recorder:
     # (static/dashboard-health.js), so raise this only together with that limit.
     SNAPSHOT_EVERY_S = 1
     SCRIPT = Path(__file__).with_name("session_evidence.cjs")
+    _single_cpu_node = None
 
     class NotYet(Exception):
         """Node gave no answer to its check in time: it is asked again."""
@@ -133,7 +134,12 @@ class Recorder:
 
     @classmethod
     def command(cls, node):
-        return [node, "--max-old-space-size=96", str(cls.SCRIPT), str(cls.directory()),
+        # Bound short-lived snapshot allocations in this child only. The old
+        # space limit alone does not bound the size of a young generation GC.
+        options = ["--max-old-space-size=96", "--max-semi-space-size=16"]
+        if node and node == cls._single_cpu_node:
+            options.append("--single-threaded")
+        return [node, *options, str(cls.SCRIPT), str(cls.directory()),
                 str(cls.public_dir()), cls.suffix()]
 
     @staticmethod
@@ -169,18 +175,32 @@ class Recorder:
     @classmethod
     def runtime(cls):
         """Same binary, minimum version and environment at preflight and startup."""
+        cls._single_cpu_node = None
         node = shutil.which("node")
         if not node:
             return None, "Node.js unavailable"
         if not cls.SCRIPT.is_file():
             return None, "Session observer script missing"
         try:
-            version = subprocess.check_output(
-                [node, "--version"], timeout=cls.NODE_CHECK_S, text=True, env=cls.child_env(),
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-                stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL).strip()
+            def probe(*options):
+                return subprocess.check_output(
+                    [node, *options], timeout=cls.NODE_CHECK_S, text=True, env=cls.child_env(),
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                    stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL).strip()
+
+            # Ask the child about its actual CPU allowance once, before any
+            # publications. Test the optional V8 switch in the same probe.
+            # With a single logical CPU, parallel GC waits for helpers that
+            # must compete with the handler. Keep normal V8 on wider hosts.
+            try:
+                answer = probe("--single-threaded", "-p", "process.version+' '+require('node:os').availableParallelism()")
+                version, _, cpus = answer.partition(" ")
+            except subprocess.CalledProcessError:
+                version, cpus = probe("--version"), ""
             if int(version.removeprefix("v").split(".")[0]) < cls.MIN_NODE:
                 return None, f"Node.js {cls.MIN_NODE} or later required"
+            if cpus == "1":
+                cls._single_cpu_node = node
         except (ValueError, OSError, subprocess.SubprocessError):
             return None, cls.CHECK_FAILED
         return node, f"Node.js {version}"
@@ -188,6 +208,8 @@ class Recorder:
     def __init__(self, log):
         self.log = log
         self.done = threading.Event()
+        self._ready = None
+        self._read_sequence = None
         self.worker = None
         self.status = "starting"
         self.started_ns = 0
@@ -207,12 +229,20 @@ class Recorder:
 
     def start(self):
         try:
+            from .publication import CommitWait
+            self._ready = CommitWait()
             self.guard.start()
             self.thread.start()
         except Exception:
             self.status = "unavailable"
             self.done.set()
+            self._close_wait()
             raise
+
+    def _close_wait(self):
+        close = getattr(self._ready, "close", None)
+        if close is not None and not self.thread.is_alive():
+            close()
 
     def _terminate(self, proc):
         try:
@@ -271,8 +301,20 @@ class Recorder:
         while not self.done.wait(1):
             self._check_pipe(time.monotonic())
 
+    def notify_state(self, sequence):
+        """The gateway has seen a committed publication. This carries no payload.
+
+        The independent reader remains authoritative. There is no queue to
+        grow if a worker is blocked and the periodic read is always available.
+        """
+        ready = self._ready
+        if ready is not None and sequence != self._read_sequence and not ready.is_set():
+            ready.set()
+
     def stop(self):
         self.done.set()
+        if self._ready is not None:
+            self._ready.set()
         if self.thread.ident is not None:
             self.thread.join(2)
         proc = self.worker
@@ -284,6 +326,7 @@ class Recorder:
                 if thread.is_alive():
                     self.log("evidence-stop", "Observer shutdown is incomplete")
                     return
+        self._close_wait()
         self.status = "stopped"
 
     def _send(self, proc, sequence, data, extra):
@@ -305,6 +348,8 @@ class Recorder:
 
     def _poll(self, proc, reader, backup):
         sequence, data = reader.read()
+        if data:
+            self._read_sequence = sequence
         # Preserve the backup's sampling clock once it is active. An
         # unchanged state is not a reason to lose a one-second swing sample.
         # Store only the newest result and deliver it with a real publication.
@@ -325,7 +370,20 @@ class Recorder:
         # sending one counts toward the interval before the next read. After
         # a slow write, check once immediately and start a fresh interval.
         delay = self.POLL_S
-        while not self.done.wait(delay) and proc.poll() is None:
+        self._read_sequence = None
+        ready = self._ready
+        while True:
+            if ready is None:
+                if self.done.wait(delay):
+                    break
+            else:
+                # Windows live writers signal a completed commit directly.
+                # The dashboard hint and the poll timeout remain independent.
+                # Clear BEFORE reading so a wake during the write is retained.
+                ready.wait(delay)
+                ready.clear()
+            if self.done.is_set() or proc.poll() is not None:
+                break
             started = time.monotonic()
             self._poll(proc, reader, backup)
             delay = max(0.0, self.POLL_S - (time.monotonic() - started))

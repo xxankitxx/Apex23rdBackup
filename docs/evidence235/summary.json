@@ -1,0 +1,274 @@
+{
+  "generated_only": true,
+  "pre_observer_sha256": "21f944589c9cd9ceedef2bd62ff778fd73c6b487070c6822dfaa8465443a4928",
+  "current_observer_sha256": "2baaa72768647121a0aa6d6a7eafcc34f8d4d896de5a4f9d7bed44dbeb390a25",
+  "generated_batches_exploratory": 47,
+  "profiles": {
+    "ordinary": {
+      "8": {
+        "prior": {
+          "n": 2884,
+          "p50": 0.959,
+          "p95": 5.114,
+          "p99": 7.648,
+          "peak": 21.852,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 215.738
+        },
+        "current": {
+          "n": 2884,
+          "p50": 0.958,
+          "p95": 5.1,
+          "p99": 7.149,
+          "peak": 24.556,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 130.281
+        }
+      },
+      "150": {
+        "prior": {
+          "n": 2884,
+          "p50": 1.848,
+          "p95": 7.082,
+          "p99": 10.312,
+          "peak": 38.665,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 222.938
+        },
+        "current": {
+          "n": 2884,
+          "p50": 1.567,
+          "p95": 6.681,
+          "p99": 9.146,
+          "peak": 13.109,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 136.016
+        }
+      },
+      "8 ladder": {
+        "prior": {
+          "n": 2884,
+          "p50": 1.25,
+          "p95": 6.537,
+          "p99": 10.989,
+          "peak": 31.565,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 222.738
+        },
+        "current": {
+          "n": 2884,
+          "p50": 1.165,
+          "p95": 6.196,
+          "p99": 9.065,
+          "peak": 36.211,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 130.027
+        }
+      }
+    },
+    "competing": {
+      "8": {
+        "prior": {
+          "n": 2884,
+          "p50": 1.944,
+          "p95": 10.681,
+          "p99": 19.231,
+          "peak": 46.74,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 218.063,
+          "max_gc_overlap_ms": 32.751
+        },
+        "current": {
+          "n": 2884,
+          "p50": 1.848,
+          "p95": 10.051,
+          "p99": 14.939,
+          "peak": 31.469,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 129.539,
+          "max_gc_overlap_ms": 9.607
+        }
+      },
+      "150": {
+        "prior": {
+          "n": 2884,
+          "p50": 3.565,
+          "p95": 14.348,
+          "p99": 25.861,
+          "peak": 75.595,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 220.449,
+          "max_gc_overlap_ms": 54.555
+        },
+        "current": {
+          "n": 2884,
+          "p50": 3.089,
+          "p95": 13.956,
+          "p99": 21.346,
+          "peak": 35.121,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 141.363,
+          "max_gc_overlap_ms": 11.999
+        }
+      }
+    },
+    "single_cpu": {
+      "8": {
+        "prior": {
+          "n": 2884,
+          "p50": 1.197,
+          "p95": 29.566,
+          "p99": 79.655,
+          "peak": 728.735,
+          "over_200_ms": 7,
+          "batches": 4,
+          "peak_rss": 219.813,
+          "max_gc_overlap_ms": 630.044
+        },
+        "current": {
+          "n": 2884,
+          "p50": 1.408,
+          "p95": 10.308,
+          "p99": 27.905,
+          "peak": 54.068,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 141.605,
+          "max_gc_overlap_ms": 39.263
+        }
+      },
+      "150": {
+        "prior": {
+          "n": 2884,
+          "p50": 2.428,
+          "p95": 45.705,
+          "p99": 114.382,
+          "peak": 695.21,
+          "over_200_ms": 11,
+          "batches": 4,
+          "peak_rss": 221.258,
+          "max_gc_overlap_ms": 611.028
+        },
+        "current": {
+          "n": 2884,
+          "p50": 2.364,
+          "p95": 13.726,
+          "p99": 37.906,
+          "peak": 157.496,
+          "over_200_ms": 0,
+          "batches": 4,
+          "peak_rss": 152.266,
+          "max_gc_overlap_ms": 39.295
+        }
+      }
+    },
+    "cap_only_single_cpu": {
+      "8": {
+        "prior": {
+          "n": 2884,
+          "p50": 1.099,
+          "p95": 22.264,
+          "p99": 76.587,
+          "peak": 337.962,
+          "over_200_ms": 1,
+          "batches": 4,
+          "peak_rss": 216.34,
+          "max_gc_overlap_ms": 332.775
+        },
+        "current": {
+          "n": 2884,
+          "p50": 1.048,
+          "p95": 23.446,
+          "p99": 76.17,
+          "peak": 385.085,
+          "over_200_ms": 5,
+          "batches": 4,
+          "peak_rss": 128.457,
+          "max_gc_overlap_ms": 349.106
+        }
+      },
+      "150": {
+        "prior": {
+          "n": 2884,
+          "p50": 1.827,
+          "p95": 26.806,
+          "p99": 59.021,
+          "peak": 313.908,
+          "over_200_ms": 4,
+          "batches": 4,
+          "peak_rss": 221.465,
+          "max_gc_overlap_ms": 259.452
+        },
+        "current": {
+          "n": 2884,
+          "p50": 1.609,
+          "p95": 35.036,
+          "p99": 96.728,
+          "peak": 379.953,
+          "over_200_ms": 12,
+          "batches": 4,
+          "peak_rss": 136.586,
+          "max_gc_overlap_ms": 355.781
+        }
+      }
+    }
+  },
+  "proof": {
+    "8": {
+      "inputs": "3a1d03091b0f0ed5367de1c6b4100e1301bb7c791caf089517b48c5a0cfa9922",
+      "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+      "snapshots": "db748361028b33f312e70dce207787ad11d7e537319e3b1275f0809086f4412f",
+      "files": "0a7f6d11a1ed0b0c457226253bd00df586535b711d62ef86689bb2f5cbfddc35",
+      "checkpoints": 301,
+      "publications": 1201,
+      "gaps": 0
+    },
+    "150": {
+      "inputs": "118b3473ce27e178d2e17fc9fa25229219a2438ef9a0008792f2a6f168888a37",
+      "accounts": "c13e2fb8dc268e924f04d1fbe89cc64fa2179c91e5c340ed80ceed55b93bc5ac",
+      "snapshots": "6fb29c43f6c8a10d50b226314b69f243ff5bb3775dec002b213642cdfed789bd",
+      "files": "62a6e7bad2c46d369839d312d7dc2bbcb779fecc7ad8990d9d25391013bd3c8a",
+      "checkpoints": 301,
+      "publications": 1201,
+      "gaps": 0
+    },
+    "8 ladder": {
+      "inputs": "7d1a2d8e1471d1f37f812608cf4e7a120f07734c6673b497ce85e4653eb2bd35",
+      "accounts": "420812c48d726db92791530ad2f3740ca5921e4a6fc0e9b9fd9d9d9d2de13a97",
+      "snapshots": "ef82194778924fb0b800885ba2978ed0f728977078ffda64604676790de75b3c",
+      "files": "b7a561e1ff62234aa7ec36923e332d5c63fc1f7b81f8db6f18a3c8ef7c5d0ad1",
+      "checkpoints": 301,
+      "publications": 1201,
+      "gaps": 0
+    }
+  },
+  "hashes": {
+    "apex/evidence_recorder.py": "ab3a432e8dab860a6d1aee28b0ef02576036e2eabfe86e0453d95b7204c38123",
+    "apex/session_evidence.cjs": "2baaa72768647121a0aa6d6a7eafcc34f8d4d896de5a4f9d7bed44dbeb390a25",
+    "docs/evidence235/cap_only_single_cpu.json": "a4f24a76443e6c27eb05e48ad62a4ff01d532b4e5674686d666ca9a2bc9b97cb",
+    "docs/evidence235/competing.json": "4cd13ad68185dd32b435ff61d4c01b908cba57f2d073bf06f3cb6e11b969c154",
+    "docs/evidence235/exploration.json": "99177cbd421919791d4d514a2f99415b458c4449d2afdf2c82d57effd43c12c3",
+    "docs/evidence235/ordinary.json": "bf261a4ade15e336858940490b6769aefb905d62c29f086d0aed6d8372925b5d",
+    "docs/evidence235/original.json": "00be6783cfe7b887a460df2719d7014adbc6b1fba52cb484df2281cd39b109c3",
+    "docs/evidence235/pipe.json": "7fea35186ec8ec4277caa4fa032db2dfc95cc7f38754f077a1bb1645410614c4",
+    "docs/evidence235/single_cpu.json": "145044108a788c02d3c94767afcd56efc20ad91f6c40cc42e992d6b8bbdf42af",
+    "docs/evidence235/worker.patch": "6c87bb5f51f6519fc241211b6ef51e28b348ac9ba36c99bdbc402324bd8b31d4",
+    "research/audits/observer_compare234.cjs": "4e6af4bc70febce6a5a6db1e0aa14134a7cae5848adca409300f8ec089de90f1",
+    "research/audits/observer_pairs235.py": "be4f085cc257643ed9f55518a6b1ecbfd1d3686bf4c24ca97b33fcb0e0f05b94",
+    "research/audits/observer_pipe235.py": "2d592d678512a590f5be1b79e902fb8f915223a90aef72f06f1b5d161561710e",
+    "research/audits/observer_trace235.cjs": "141d1179edc2fceffd36d9852b7f8839c53db5d537ed54e1fed6a1e936c4a96d",
+    "research/audits/observer_verify235.py": "7ec1ea9c02541531afaac1692e95eb26fd638a64baca68863230e2107828cc61",
+    "tests/observer235.cjs": "1814b6efb06b514d5010622d60e8365e0a11fe2fe6952478f4bebb6efd1a3a0c",
+    "tests/test_eight_observer233.py": "08eff4f659f6a1c5f6c1e2c7e289f5a4eb843eb4a26068200e0545f4e71135ac"
+  }
+}

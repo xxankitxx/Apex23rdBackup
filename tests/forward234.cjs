@@ -1,0 +1,74 @@
+'use strict';
+// Only generated data. Full observer, real calculations and disposable journals.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const {rig,day,base}=require('./observer187.cjs');
+const {settings,input}=require('./premium232.cjs');
+const {input:turn}=require('./discovery234.cjs');
+function run(dir,kind,rr){
+  const r=rig({disk:dir,env:{APEX_SR_PAPER:JSON.stringify(settings)}});
+  let seq=0;
+  function send(i,price=100,f=i*.4,extra={}){
+    const {s,packet}=input(i,{price,f,rr,extra});
+    if(kind==='rotation'||kind==='covering'){
+      const row=turn(i,rr,kind==='covering');
+      // Move the generated pressure case to this fixture's session clock.
+      const shift=s.published_s-row.published_s;
+      if(row.chain_stamp_s){s.chain_stamp_s=row.chain_stamp_s+shift;s.chain=row.chain;s.chain_expiry=day;s.pressure=row.pressure;}
+      s.heroes=row.heroes;s.fut_ltp=row.fut_ltp;
+      packet.anchors.context.depth={};
+      for(const h of s.heroes){
+        packet.anchors.context.depth[h.strike+'|'+h.rr]={stamp:s.published_s-.1,received:s.published_s-.1,
+          bids:[[h.bid,h.bqty]],asks:[[h.ask,h.aqty]]};
+      }
+    }
+    r.pipe.emit('line','anchors\t'+JSON.stringify(packet));
+    r.send(seq+=2,i,s);
+  }
+  try{
+    if(['rotation','covering'].includes(kind)){
+      for(let i=0;i<=156;i+=2)send(i);
+      send(157,100,1,{phase:'CLOSED',feed:'DONE'});
+    }else{
+      for(let i=0;i<300;i+=2)send(i,100,i<240?i*.4:96-.1*(i-240));
+      send(300);send(301,101);send(302,102);send(303,103);send(304,100);
+      send(305,115,140);send(306,106,121);send(307,105,120);
+      send(308,kind==='recovery'?126:90,119);send(309,kind==='recovery'?127:89,118);
+      if(kind==='interrupted')seq+=2;
+      if(kind==='restart')r.start();
+      for(let i=310;i<=486;i+=2)send(i,kind==='recovery'?125:92,117);
+      send(487,90,118,{phase:'CLOSED',feed:'DONE'});
+    }
+    const x=r.read();
+    assert.ok(x.opportunity?.ended,JSON.stringify(r.err));
+    assert.equal(x.health.failures,0);
+    assert.equal(x.opportunity.day,day);
+    assert.equal(x.opportunity.active,0);
+    const file=path.join(dir,'opportunity-'+day+'.jsonl');
+    const events=fs.readFileSync(file,'utf8').trim().split('\n').map(JSON.parse);
+    events.forEach((e,i)=>assert.equal(e.seq,i+1));
+    assert.equal(events.at(-1).kind,'finish');
+    if(kind==='rotation'||kind==='covering'){
+      assert.ok(events.some(e=>e.kind==='signal'&&e.pattern===kind),JSON.stringify(events.slice(0,2)));
+      assert.ok(events.some(e=>e.kind==='entry'));
+    }else{
+      const entry=events.find(e=>e.kind==='entry'&&e.at===base+301);
+      assert.ok(Number.isFinite(entry?.model?.expected),JSON.stringify(entry));
+      assert.equal(entry.qty,975);
+      if(kind==='interrupted')assert.ok(events.some(e=>e.kind==='reset'));
+      if(kind==='restart')assert.equal(events.filter(e=>e.kind==='start').length,2);
+      if(kind==='fade'||kind==='recovery'){
+        for(const ev of ['exit_pair','limit_pair','execution_pair'])
+          assert.ok(events.some(e=>e.kind===ev&&e.state==='matched'&&e.t_in===base+302),ev+JSON.stringify(events.filter(e=>e.kind===ev)));
+      }
+    }
+    return events;
+  }finally{r.stop();}
+}
+if(process.argv[2])run(process.argv[2],process.argv[3],process.argv[4]||'CE');
+else{
+  for(const kind of ['fade','recovery','rotation','covering','interrupted','restart'])for(const rr of ['CE','PE']){
+    const dir=fs.mkdtempSync(path.join(os.tmpdir(),'forward234-'));
+    try{const out=run(dir,kind,rr);console.log('PASS',kind,rr,out.length,'events');}
+    finally{fs.rmSync(dir,{recursive:true,force:true});}
+  }
+}

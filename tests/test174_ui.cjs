@@ -154,7 +154,12 @@ if (baseline) {
       if (i % 23 === 0) v.away.add('tri'); else v.away.delete('tri');
       v.win.devicePixelRatio = [1, 1.25, 1.5, 2][i % 4];
       v.get('tri').clientWidth = 300 + i; v.get('tri').clientHeight = 360 - i;
-      v.frame(i * 16); v.renderBooks(state); v.renderHeavy(state);
+      // Since Doc 188 the loop requests its successor only while in view.
+      // The six offscreen inputs (0, 23, 46, 69, 92, 115) request none.
+      const before = v.counts.scheduled;
+      v.frame(i * 16);
+      assert.equal(v.counts.scheduled - before, i % 23 === 0 ? 0 : 1, 'triangle scheduling at frame ' + i);
+      v.renderBooks(state); v.renderHeavy(state);
       if (i % 10 === 0) {
         v.drawTrace(state); v.drawPosLine(state.pos);
         v.drawOI({...state, chain: Array.from({length: 75}, (_, j) => [22500 + j * 50, j, 100 - j, j - 10, j - 30])});
@@ -168,7 +173,7 @@ if (baseline) {
     }
     b.log.length = a.log.length = 0;
   }
-  assert.equal(b.counts.scheduled, 120); assert.equal(a.counts.scheduled, 120);
+  assert.equal(b.counts.scheduled, 114); assert.equal(a.counts.scheduled, 114);
   console.log('OK differential canvas operations', commands, 'baseline', a.counts, 'current', b.counts);
 }
 

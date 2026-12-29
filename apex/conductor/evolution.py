@@ -23,7 +23,7 @@ def _review_version():
     """Identify the after-close calculations separately from market logic and UI wording."""
     here = Path(__file__).parent
     files = [*here.glob("evolution*.py"), here/"ideas.py", here/"rounds.py", here/"scorecard.py",
-             here/"premium_review.py"]
+             here/"premium_review.py", here/"calibration234.py", here/"opportunity234.py"]
     return cycle._digest({p.name: hashlib.sha256(ast.dump(ast.parse(p.read_bytes())).encode()).hexdigest()
                           for p in sorted(files)})
 
@@ -441,7 +441,8 @@ def _daily(data, card, spec, dates, late=False):
     day = card["day"]
     warnings = []
     try:
-        accounts = evolution_accounts.analyze(data, day, participants=[spec["live"], *spec["challengers"]])
+        accounts = evolution_accounts.analyze(data, day, participants=[spec["live"], *spec["challengers"]],
+                                             calibration_paths=True)
     except Exception as exc:
         accounts = dict(accounts={}, issues=[f"Account reconciliation unavailable ({type(exc).__name__})"])
     try:
@@ -487,6 +488,14 @@ def _daily(data, card, spec, dates, late=False):
                     idle_pct=accounts.get("details", {}).get("idle_pct") if not conflicts else None)
     if late:
         snapshot["late"] = True
+    paths = accounts.pop("_calibration_paths", {})
+    if trade.get("opportunity_study"):
+        snapshot["opportunity234"] = trade["opportunity_study"]
+    try:
+        from . import calibration234
+        snapshot["calibration234"] = calibration234.compact(data, snapshot, paths)
+    except Exception as exc:
+        evidence.setdefault("issues", []).append(f"Regime evidence unavailable ({type(exc).__name__}).")
     if trade.get("premium_lab"):
         try:
             from . import premium_review
@@ -701,6 +710,19 @@ def publish(data, card, *, late=False, defer_close=False):
     prior = [p.stem for p in (base / "days").glob("????-??-??.json") if p.stem < day]
     history = [record for d in sorted(prior)[-99:] if (record := _summary(base, d))]
     history.append(snapshot)
+    if snapshot.get("opportunity234"):
+        try:
+            from . import opportunity234
+            evidence.setdefault("metrics", []).extend(opportunity234.history(history))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            evidence.setdefault("issues", []).append("Cross-day opportunity comparison unavailable.")
+    try:
+        from . import calibration234
+        profile = calibration234.review(history)
+        evidence.setdefault("metrics", []).extend(calibration234.present(profile))
+        evidence.setdefault("detail", {})["calibration234"] = profile
+    except Exception as exc:
+        evidence.setdefault("issues", []).append(f"Prior-session comparison unavailable ({type(exc).__name__}).")
     if snapshot.get("premium_forward") and day >= "2026-12-30":
         try:
             from . import premium_review

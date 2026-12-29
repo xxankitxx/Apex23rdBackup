@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "sha256": "293c694978b3424e43bf3b261704b63db5a960f3dd0ef8d4d4bf9b73887b52eb",
+    "seq": 3,
+    "recv_ns": 1000,
+    "price": 102.0,
+    "ttq": 930,
+    "other_rows_exact": 511,
+    "source_unchanged": true
+  },
+  "updated": {
+    "sha256": "0a4487f1f780a4c909a68b512e40cf6b49be8d6ef7fab9fa3f4ed459d3bc1fdc",
+    "seq": 0,
+    "recv_ns": 0,
+    "price": 0.0,
+    "ttq": null,
+    "other_rows_exact": 511,
+    "source_unchanged": true
+  }
+}

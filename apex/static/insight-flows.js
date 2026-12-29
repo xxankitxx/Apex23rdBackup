@@ -60,9 +60,9 @@
   // over five seconds late has no matched premium, never a later one.
   function snapshot(s, t) {
     const seen=heroRows(s), rows=new Map();
-    if(s.pos?.mark_stale) seen.delete(s.pos.strike+s.pos.rr);
-    for(const [leg,r] of seen)
-      if(quote(r)) rows.set(leg,{id:r.id,bid:r.bid,ask:r.ask,age_s:r.age_s,iv:r.iv,vega:r.vega,ttq:r.ttq});
+    const exclude=s.pos?.mark_stale?s.pos.strike+s.pos.rr:null;
+    for(const [leg,r] of usableRows(s,seen))
+      if(leg!==exclude&&quote(r)) rows.set(leg,{id:r.id,bid:r.bid,ask:r.ask,age_s:r.age_s,iv:r.iv,vega:r.vega,ttq:r.ttq});
     const forward=fresh(s.fut_age) && positive(s.fut_bid) && positive(s.fut_ask) && s.fut_ask>=s.fut_bid &&
       s.fut_ask-s.fut_bid<=30 ? (s.fut_bid+s.fut_ask)/2 : null;
     return {t,rows,forward,greeks:fresh(s.greek_age_s,2),epoch};
@@ -165,13 +165,25 @@
       bqty:d.bids[0][1],aqty:d.asks[0][1],depth_bid:d.bids[0][0],depth_bqty:d.bids[0][1],
       sb:b[0],ss:c[0],sbo:b[1],sso:c[1],imb_q:imbalance(0),imb_o:imbalance(1)};
   }
+  function usableRows(s,rows) {
+    const frame=window.observerInputs;
+    return rows.size>11 && frame?.state===s && frame.heroes===rows && frame.heroActive || rows;
+  }
   function heroRows(s) {
+    // Only the synchronous observer owns this frame. Keep explicit nulls
+    // for rejected contracts and never put held-only substitutions in it.
+    const frame=window.observerInputs;
+    if(frame && frame.state===s && frame.heroes)return frame.heroes;
     const rows = new Map(), ids=new Map();
-    const prefix='NIFTY|OPT|'+s.w0+'|';
-    for (const r of Array.isArray(s.heroes) ? s.heroes : []) {
+    const prefix='NIFTY|OPT|'+s.w0+'|', validATM=strikeOK(s.atm);
+    const inputs=Array.isArray(s.heroes)?s.heroes:[];
+    // Keep the full rejection map, including out-of-band aliases. Only ten
+    // strike/side pairs can have a quote, so remember their insertion order.
+    const candidates=inputs.length>11 && frame?.state===s ? [] : null;
+    for (const r of inputs) {
       if (!r) continue;
       const id = r.strike + r.rr;
-      const expected=prefix+r.strike+'|'+r.rr;
+      const expected=r.key==null ? null : prefix+r.strike+'|'+r.rr;
       if(typeof r.key==='string' && r.key!==expected && r.key.startsWith(prefix)){
         const named=r.key.slice(prefix.length);
         if(/^\d+\|(CE|PE)$/.test(named)) rows.set(named.replace('|',''),null);
@@ -180,10 +192,26 @@
         rows.set(ids.get(r.id),null); rows.set(id,null); continue;
       }
       if(r.id!=null) ids.set(r.id,id);
-      if(!strikeOK(r.strike)||!['CE','PE'].includes(r.rr))continue;
-      rows.set(id, rows.has(id) || !strikeOK(s.atm) || Math.abs(r.strike-s.atm)>2*step ||
+      if(!strikeOK(r.strike)||(r.rr!=='CE'&&r.rr!=='PE'))continue;
+      const value=rows.has(id) || !validATM || Math.abs(r.strike-s.atm)>2*step ||
         r.id!=null && !rowID(r.id) || r.expiry!=null && r.expiry!==s.w0 ||
-        r.key!=null && r.key!==expected ? null : r);
+        r.key!=null && r.key!==expected ? null : r;
+      rows.set(id,value);
+      if(candidates && value!==null)candidates.push(id);
+    }
+    if(frame && frame.state===s){
+      frame.heroes=rows;
+      frame.heroActive=null;
+      if(candidates && rows.size>11){
+        // Read back after all aliases have been seen. A late duplicate can
+        // revoke any of the earlier candidates, even at the last strike.
+        const active=new Map();
+        for(const id of candidates){
+          const r=rows.get(id);
+          if(r!==null)active.set(id,r);
+        }
+        frame.heroActive=active;
+      }
     }
     return rows;
   }
@@ -195,8 +223,9 @@
     session = key;
     stream = link;
     last = t;
-    const rows=heroRows(s);
+    let rows=heroRows(s);
     const held=heldEndpoint(s);
+    if((held||s.pos?.mark_stale)&&window.observerInputs?.heroes===rows)rows=new Map(rows);
     if(held&&!rows.has(held.strike+held.rr))rows.set(held.strike+held.rr,held);
     // A stale mark belongs to the held contract. Exclude that endpoint
     // without erasing independent chain and wing histories on every update.
@@ -208,14 +237,24 @@
     const now = {t, rows, atm:s.atm, forward, greekAge:s.greek_age_s, fut:f && s.fut_ask-s.fut_bid <= 30 && {bid:s.fut_bid, ask:s.fut_ask, age_s:s.fut_age,
       ttq:f.ttq, depth_age_s:s.fut_depth_age_s, imb_o:f.imb_o, imb_q:f.imb_q, sbo:f.sbo, sso:f.sso,
       cls_b:f.bid_cls, cls_s:f.ask_cls, cls_bo:f.bid_ord_cls, cls_so:f.ask_ord_cls}};
+    // At most five strikes x two rights plus a separate held endpoint.
+    // Keep every rejection on the current publication. Older observations
+    // only provide matched endpoints, so retaining rejected keys for 65 s
+    // would grow the history with no usable quote. Keep valid rows in order.
+    let endpoints=usableRows(s,rows);
+    if(endpoints.size>11){
+      endpoints=new Map();
+      for(const [k,r] of rows)if(r!==null)endpoints.set(k,r);
+    }
+    const kept=endpoints===rows ? now : {...now,rows:endpoints};
     // Rows belong to immutable websocket messages, never to a polling timer.
     const sec = Math.floor(t);
     const slot=frames.get(sec);
-    if(!slot) frames.set(sec,{first:now,last:now});
-    else if(t>slot.last.t) slot.last=now;
+    if(!slot) frames.set(sec,{first:kept,last:kept});
+    else if(t>slot.last.t) slot.last=kept;
     while (frames.keys().next().value < sec - 65) frames.delete(frames.keys().next().value);
     chain(s, t);
-    return now;
+    return {now,endpoints};
   }
 
   function before(now, seconds) {
@@ -305,7 +344,7 @@
   // values already computed for this publication. Nothing here feeds value,
   // quality or the size test for the grade.
   // `slim` is for a strike whose tables nobody displays: the sale estimate only.
-  function queueFacts(side, k, qty, now, s, r, full, fill, bidQty, bySweep, valid, slim) {
+  function queueFacts(side, k, qty, now, s, r, full, fill, bidQty, bySweep, valid, slim, own) {
     const leg=k+side, name=k+'|'+side, R=window.ApexResearch;
     let exit=null;
     try { if(R?.exitView && s) exit=R.exitView(s,r,qty,now.book?.depth?.[name],now.book?.made,fill??undefined); }
@@ -318,7 +357,7 @@
         why:'Five-level ladder not visible for this contract',source:'Engine top bid'};
     }
     if(slim) return {facts:{badges:[],tables:[],record:{}},exit};
-    const own=now.kinds.get(leg)||null, track=now.tracks.get(name)||null;
+    const track=now.tracks.get(name)||null;
     const top=exit?.top||null, sw=exit?.sweep||null, badges=[], tables=[];
     if(!units(qty)) badges.push({text:'Full exit: no quantity to compare',tone:'quiet'});
     else if(!top) badges.push({text:('Full exit: '+(exit?.why||'no matching fresh bid')).slice(0,72),tone:'need'});
@@ -404,11 +443,30 @@
 
   const sweepDay=s=>typeof s?.now==='string' && typeof evaluate.SWEEP_FROM==='string' &&
     s.now.slice(0,10)>=evaluate.SWEEP_FROM;
+  // The eight endpoints and their displayed names are identical across
+  // strikes in one publication. Keep the unrounded response, original order,
+  // and missing endpoints. The target is excluded separately for each call.
+  function peerBand(now){
+    const band=[];
+    if(positive(now.atm))for(const rr of ['CE','PE'])for(const n of [0,1,2,-1]){
+      const key=(now.atm+(rr==='CE'?-step:step)*n)+rr;
+      const x=now.changes.get(key)??null;
+      const same=key+' '+(x===null?'missing':sign(x,0));
+      band.push({key,rr,x,kind:now.kinds.get(key)?.kind,same,
+        opposite:x===null?same:key+' '+sign(-x,0)});
+    }
+    return band;
+  }
+  // An explicit rejection still displays "unknown" after a baseline exists.
+  // Absence is different. Avoid building a classification for every rejected
+  // strike when only the selected one can use that diagnostic.
+  const rejectedKind=Object.freeze({x:null,kind:'unknown',why:'No matched endpoints'});
   function orderFlow(side, k, qty, now, fill, s, slim) {
     const old = now.baseline;
     const leg = k + side;
     const r = now.rows.get(leg), b = old?.rows.get(leg);
     const own = now.changes.get(leg)??null;
+    const kind=old && r===null ? rejectedKind : now.kinds.get(leg);
     const future = now.futureChange;
     const preFill=fill!=null && quote(r) && fresh(r.depth_age_s) &&
       now.t-Math.max(r.age_s,r.depth_age_s)<fill;
@@ -422,7 +480,7 @@
     // and a full quantity, not for a top bid that takes everything alone.
     // Earlier session dates keep the top-bid test, so their records replay unchanged.
     const bySweep = sweepDay(s);
-    const drill=queueFacts(side,k,qty,now,s,r,full,fill,bidQty,bySweep,valid,slim), exit=drill.exit;
+    const drill=queueFacts(side,k,qty,now,s,r,full,fill,bidQty,bySweep,valid,slim,kind), exit=drill.exit;
     const verified = bySweep && !!(valid && units(qty) && exit?.top);
     const strict = strictEvidence(s);
     const sized = bySweep ? verified && (!strict || completeExit(exit)) : full;
@@ -465,7 +523,7 @@
       Math.abs(k-old.atm)>2*step;
     const unavailable=moved ? 'ATM moved; queue history for ' + leg + ' restarts for 10 s.' :
       'Need matching fresh prices and order counts for ' + leg + ' now and about 10 seconds earlier.';
-    if (!old) return {...missing('Building queue history',unavailable,items),...meta};
+    if (!old) return Object.assign(missing('Building queue history',unavailable,items),meta);
     // The selected book owns 40%. Its own queue cannot reappear in the
     // 35% peer panel, even when it is also ATM or a reference contract.
     let pos=0,neg=0,q=0,signed=0,plain=0;
@@ -478,24 +536,22 @@
     // The observer can verify the held bid and continuity, never its signed flow.
     const heldOnly=strict && r?.observerHeld;
     if(heldOnly) items.push('Held quote outside the engine band. Size and history only. Its 40% of flow is unanswered.');
-    else add(own,.40,now.kinds.get(leg)?.kind);
-    const peers=[];
-    if(positive(now.atm))for(const rr of ['CE','PE']) for(const n of [0,1,2,-1]) {
-      const key=(now.atm+(rr==='CE'?-step:step)*n)+rr;
-      if(key!==leg) peers.push([key,rr]);
-    }
+    else add(own,.40,kind?.kind);
+    const peers=now.peerBand??=peerBand(now);
+    let slots=peers.length;
+    for(const peer of peers)if(peer.key===leg)slots--;
     let count=0;
     const names=[];
-    for(const [key,rr] of peers) {
-      const x=now.changes.get(key)??null;
-      if(x===null) {names.push(key+' missing');continue;}
-      const adjusted=rr===side?x:-x;
-      add(adjusted,.35/peers.length,now.kinds.get(key)?.kind);count++;
-      names.push(key+' '+sign(adjusted,0));
+    for(const peer of peers) {
+      if(peer.key===leg)continue;
+      const same=peer.rr===side;
+      names.push(same?peer.same:peer.opposite);
+      if(peer.x===null)continue;
+      add(same?peer.x:-peer.x,.35/slots,peer.kind);count++;
     }
     const adjustedFuture=future==null?null:future*(side==='CE'?1:-1);
     add(adjustedFuture,.25,now.futureKind?.kind);
-    if(!q) return {...missing('Depth unavailable',unavailable,items),...meta};
+    if(!q) return Object.assign(missing('Depth unavailable',unavailable,items),meta);
     const v=(pos-neg)/q;
     // docs/183 H-06. Which rule the response came through, by gross weight.
     const gross=signed+plain, viaPlain=gross?Math.round(100*plain/gross):null;
@@ -503,7 +559,6 @@
     if(gross) meta.facts.badges=[...meta.facts.badges,{text:'Response through: signed-rate legs '+(100-viaPlain)+'% · unverified (old rule) '+viaPlain+'%',
       tone:viaPlain?'need':'quiet'}].slice(0,10);
     if(adjustedFuture) items.push('Futures · '+kindWord(now.futureKind.kind)+'. The feed carries queue classes for the futures and no signed rate, so its 25% rests on price following the queue alone.');
-    const kind=now.kinds.get(leg);
     if(kind) items.push('Class of the '+leg+' change · '+kindWord(kind.kind)+(kind.kind==='quiet'?' · no trade in the window, a valid zero':
       kind.kind==='unverified'?' · signed prints not published':kind.buy!=null?' · engine rates buy '+kind.buy+'/s, sell '+kind.sell+'/s, averaged with a ten-second half-life, may include older prints':'')+'.');
     items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${adjustedFuture===null?'missing':sign(adjustedFuture,0)}.`,
@@ -513,10 +568,10 @@
       unverified:'Price followed, trades unproven',withdrawal:'Orders cancelled, not traded',build:'New orders, nothing traded',
       quiet:'No trades in ten seconds',absorption:kind?.against==='ask'?'Buying absorbed at the ask':'Selling absorbed at the bid'}[kind?.kind]||'No clear buyer or seller';
     const why = Math.round(v) > 0 ? 'Supportive queues' : Math.round(v) < 0 ? 'Opposing queues' : 'No net confirmation';
-    const scope=`${count}/${peers.length} other premiums`;
+    const scope=`${count}/${slots} other premiums`;
     const target=own===null ? unavailable : `${leg} bid ${sign(r.bid-b.bid,2)} over ${Math.round(now.t-old.t)}s.`;
     const detail=`${target} ${scope} matched. Futures ${adjustedFuture==null?'unavailable':'matched'}. ${size}`;
-    return {...reading(v,q,why,detail,items), ...meta,face,scope,overlap:.30*Math.min(pos,neg)};
+    return Object.assign(reading(v,q,why,detail,items),meta,{face,scope,overlap:.30*Math.min(pos,neg)});
   }
 
   // Idea 4. Compare fixed pairs from independent REST snapshots. Aggregating
@@ -640,7 +695,13 @@
     }
     for(const row of rows) row.counted=row.w*row.d*side[row.rr].keep||0;
     const lean=calls&&puts?Math.sign(sum.PE/puts-sum.CE/calls):0;
-    return current.audit={from:prior.stamp,strict,center:k,rows,sum,side,count,shift,paired,broken,lean,
+    // These rankings use only the frozen legs of this exact poll pair.
+    // The held contract, age and directional wording are still set per reading.
+    const drops=rows.filter(r=>r.cover);
+    const best=drops.filter(r=>r.cover==='plausible'||r.cover==='weak').sort((x,y)=>y.checks-x.checks||x.d-y.d)[0];
+    const conflicts=drops.filter(r=>r.cover!=='plausible'&&r.cover!=='weak').sort((x,y)=>x.d-y.d);
+    const aside=rows.filter(r=>r.w===0&&r.dir>0&&r.prem===1&&r.ivSign===1).sort((x,y)=>y.d-x.d)[0];
+    return current.audit={from:prior.stamp,strict,center:k,rows,sum,side,count,shift,paired,broken,lean,best,conflicts,aside,
       previous:prior.audit?prior.audit.lean:null,marks:[m1?m1.t:null,m0?m0.t:null]};
   }
 
@@ -679,7 +740,11 @@
       facts:oiFacts([{text:'Same OI repeated for '+age+'s · no OI reading',tone:'need'}],{oi_polls:polls.length,oi_age_s:age})};
     if (!prior) return {...missing('One chain only', receipt + '. Waiting for another independent observation.'),levels,
       facts:oiFacts([{text:'One poll only · '+age+'s old · waiting for the next',tone:'need'}],{oi_polls:1,oi_age_s:age})};
-    const change = net(current, prior, k);
+    // Every accepted REST receipt creates a new object. Its strike map,
+    // centre and predecessor list never change, even on an echoed stamp.
+    // Cache numbers and text only, without linking to older poll objects.
+    if(current.netChange===undefined)current.netChange=net(current,prior,k);
+    const change=current.netChange;
     const duration = Math.round(current.stamp - prior.stamp);
     const priorAge = Math.round(elapsed + current.stamp - prior.stamp);
     const timing={text:'Polls '+duration+'s apart · latest '+age+'s old'+(elapsed>90?' · fading':''),tone:elapsed>90?'need':'quiet'};
@@ -715,13 +780,16 @@
     for(const rr of left)
       items.push(rr+' · raw net '+sign(sides[rr].net,0)+' · after weights '+sign(sides[rr].weighted,0)+' · counted '+sign(sides[rr].counted,0)+
         '. The residual of '+sign(sides[rr].residual,0)+' exists only because offsetting strikes are confirmed unequally. It is shown and not scored.');
-    const windows = [];
-    for (const minutes of [3, 5, 15, 30, 60]) {
-      const baseline = polls.find(r => Math.abs(current.stamp - r.stamp - minutes * 60) <= 45);
-      const diff = baseline && net(current, baseline, k);
-      if (diff) windows.push(Math.round((current.stamp - baseline.stamp) / 60) + 'm ' + sign(diff.dc,0) + ' / ' + sign(diff.dp,0));
+    if(current.windowText===undefined){
+      const windows = [];
+      for (const minutes of [3, 5, 15, 30, 60]) {
+        const baseline = polls.find(r => Math.abs(current.stamp - r.stamp - minutes * 60) <= 45);
+        const diff = baseline && net(current, baseline, k);
+        if (diff) windows.push(Math.round((current.stamp - baseline.stamp) / 60) + 'm ' + sign(diff.dc,0) + ' / ' + sign(diff.dp,0));
+      }
+      current.windowText=windows.join(' · ');
     }
-    if (windows.length) items.push('Other windows · CE / PE · display only, no points · ' + windows.join(' · '));
+    if (current.windowText) items.push('Other windows · CE / PE · display only, no points · ' + current.windowText);
     const {count}=audit;
     items.push(`Counted · ${count.confirmed} changes in full, ${count.proxy} at half weight, ${count.aside} set aside. `+
       `The unqualified positioning proxy would read ${sign((proxy.c+proxy.p)*proxy.scale,1)}. ${q?'This reading is '+sign(v,1)+'.':'No corroborated reading.'}`);
@@ -760,10 +828,7 @@
         head:['Contract','ΔOI','ΔOI %','Premium Δ ₹','IV residual','Volume','Consistent with','Covering checks','Counted','Counted ΔOI'],rows};
     }
     const name=rr=>rr==='CE'?'call':'put', tone=good=>good?'plus':'minus';
-    const drops=audit.rows.filter(r=>r.cover);
-    const best=drops.filter(r=>r.cover==='plausible'||r.cover==='weak').sort((x,y)=>y.checks-x.checks||x.d-y.d)[0];
-    const conflicts=drops.filter(r=>r.cover!=='plausible'&&r.cover!=='weak').sort((x,y)=>x.d-y.d);
-    const aside=audit.rows.filter(r=>r.w===0&&r.dir>0&&r.prem===1&&r.ivSign===1).sort((x,y)=>y.d-x.d)[0];
+    const {best,conflicts,aside}=audit;
     const badges=[timing];
     // The receipt is new, the figures are not: say their true age (docs/194 part 9). The points are not touched.
     const sameS=current.same==null?0:Math.round(s.published_s-current.same), figures=sameS||age;
@@ -1159,7 +1224,7 @@
       interrupt();
       return ()=>unavailable('Fresh market snapshot unavailable');
     }
-    const now=observe(s), shared=new Map();
+    const {now,endpoints}=observe(s), shared=new Map();
     // Fix both comparison windows and the poll list at publication time.
     // A later call to prepare cannot change an already prepared reading.
     const prior=before(now,10), wings=before(now,60), polls=chains.slice(), path=[45,30,15].map(x=>before(now,x));
@@ -1167,7 +1232,10 @@
     const futureKind=judge(now.fut,prior?.fut,true);
     const batch={...now,baseline:prior,changes:new Map(),kinds:new Map(),futureChange:futureKind.x,futureKind,
       book:null,tracks:new Map()};
-    if(prior)for(const [key,r] of now.rows){
+    if(prior)for(const [key,r] of endpoints){
+      // All input identities, including conflicting IDs well outside the
+      // band, were checked in heroRows. A rejected row never earns a vote.
+      if(r===null)continue;
       const kind=judge(r,prior.rows.get(key));
       // A carried ladder has no engine-signed prints. Keep the quote for
       // the size/continuity check without awarding it an aggression vote.
@@ -1181,7 +1249,7 @@
       const c=a && a.expiry===s.w0 && finite(a.made) && a.made<=now.t && a.context;
       if(c?.depth && typeof c.depth==='object' && R?.bookEvents){
         const subset={}, signed=new Map();
-        for(const [key,r] of now.rows){
+        for(const [key,r] of endpoints){
           if(!r||r.observerHeld)continue;
           const name=key.slice(0,-2)+'|'+key.slice(-2);
           if(c.depth[name]) subset[name]=c.depth[name];
@@ -1218,8 +1286,9 @@
         const position=both?both.pair.position:openInterest(s,side,polls);
         shared.set(side,both={slim,pair:{position,sellers:pressure(now,side,wings,path,polls,told,slim)}});
       }
-      if(p?.mark_stale)return {...both.pair,flow:{...unavailable('Stale held mark').flow,strike:k}};
-      return {...both.pair,flow:orderFlow(side,k,p?p.qty:aux.qty,batch,p?.t_in,s,slim||aux?.brief===true)};
+      const {position,sellers}=both.pair;
+      if(p?.mark_stale)return {position,sellers,flow:{...unavailable('Stale held mark').flow,strike:k}};
+      return {position,sellers,flow:orderFlow(side,k,p?p.qty:aux.qty,batch,p?.t_in,s,slim||aux?.brief===true)};
     };
   }
   function evaluate(s,side,aux){return prepare(s)(side,aux);}

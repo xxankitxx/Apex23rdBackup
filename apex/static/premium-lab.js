@@ -69,7 +69,7 @@
     // Only identical queries on this exact publication share a read. Independent
     // cash balances, held sizes and confirmation clocks must never share fills.
     const quotes=new Map(), checks=new Map();
-    let heroRows,observation;
+    let heroRows,observation,publication;
     const heroes=s=>heroRows??=root.ApexFlows.heroRows(s);
     const current=s=>observation??=sample(s,heroes(s));
     function quote(s,p,after,cash){
@@ -179,6 +179,7 @@
     }
     function advance(s,f,terminal){
       quotes.clear();checks.clear();heroRows=observation=null;
+      publication=s;
       const t=s.published_s;
       if(!x||t<=x.at||x.disabled||x.ended)return;
       const gen=[s.w0,s.reconnects,s.blackout?.gaps_today].join('/');
@@ -278,7 +279,10 @@
       return {name,guard,check,protect,until,quote,candidate:()=>op};
     }
     function fail(){if(x){x.disabled=true;x.warning='Experiment unavailable · evidence incomplete';}events=[];}
-    return {reset,advance,strategy,fail,snapshot:()=>x,events:()=>events,logged:()=>{events=[];}};
+    // Read-only, after all books have consumed this exact publication.
+    // Do not build a map just to answer this optional diagnostic.
+    const publishedRows=s=>s===publication&&x?.at===s.published_s&&!x.disabled?heroRows:null;
+    return {reset,advance,strategy,fail,publishedRows,snapshot:()=>x,events:()=>events,logged:()=>{events=[];}};
   }
   root.ApexPremiumLab=Object.freeze({create,modes});
 })(window);

@@ -1,0 +1,122 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -1173,13 +1173,14 @@
+     text+=']';
+   }
+   const shared=o=>once(o,plain);
+-  // Flow is contract-specific. Several other readings share the *same*
+-  // scored row across strikes, including the compact anchor rows. Let
+-  // JSON handle the whole row, then reuse only an identical reference
+-  // within the current pack. Never reuse a row from an earlier update.
++  const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
++  const fields=x=>object(x,rowParts);
++  // Flow is contract-specific. Compact rows, including anchors, can
++  // share references across strikes within this pack. Keep the original
++  // sub-table handling for the larger, detailed rows.
+   const row=r=>{
+     if(r.id==='flow')plain(r);
+-    else once(r,plain);
++    else once(r,r.facts&&r.id!=='anchor'?fields:plain);
+   };
+   const readingParts={rows:a=>list(a,row)};
+   const reading=r=>object(r,readingParts);
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -878,15 +878,23 @@
+   // On a wide publication, resolve all raw contract and token conflicts
+   // once. This differs from the narrower flow map. A malformed row still
+   // invalidates a matching token, and duplicate contracts stay ambiguous.
++  const candidateLimit=16;
+   function quoteIndex(rows) {
+     const CE=new Map(),PE=new Map(),ids=new Map();
+-    for(const row of rows){
++    for(let i=0;i<rows.length;i++){
++      const row=rows[i];
+       if(!row)continue;
+       const side=row.rr==='CE'?CE:row.rr==='PE'?PE:null;
+-      if(side)side.set(row.strike,side.has(row.strike)?null:row);
++      // Only the candidate prefix needs an index. Look through the tail
++      // for conflicts, including tokens on malformed and opposite rows.
++      if(side){
++        if(side.has(row.strike))side.set(row.strike,null);
++        else if(i<candidateLimit)side.set(row.strike,row);
++      }
+       if(Number.isSafeInteger(row.id) && row.id>=0){
+         const seen=ids.get(row.id);
+-        ids.set(row.id,seen===undefined||seen===row?row:null);
++        if(seen!==undefined && seen!==row)ids.set(row.id,null);
++        else if(i<candidateLimit)ids.set(row.id,row);
+       }
+     }
+     return {CE,PE,ids};
+@@ -899,7 +907,8 @@
+     // A duplicate invalidates the contract even when the two rows look
+     // identical. Distinguish it from absence for the off-band held quote.
+     let h=null, matched=false;
+-    if(index && (side==='CE'||side==='PE') && Number.isFinite(strike)){
++    const indexed=index && (side==='CE'||side==='PE') && Number.isFinite(strike) && index[side].has(strike);
++    if(indexed){
+       const row=index[side].get(strike);
+       matched=row!==undefined;
+       h=row??null;
+@@ -918,7 +927,7 @@
+     const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
+       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
+         Number.isSafeInteger(h.id) && h.id>=0 &&
+-        (index?index.ids.get(h.id)===h:!s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
++        (indexed?index.ids.get(h.id)===h:!s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
+     const ask=quote?.ask, paise=Math.round(ask*100);
+     const qty=pos ? pos.qty : valid(capital) && capital>0 && Number.isSafeInteger(lot) && lot>0 && valid(ask) && paise>0
+       ? Math.floor(Math.abs(ask*100-paise)>1e-7 ? capital/(lot*ask) : Math.round(capital*100)/(lot*paise))*lot : null;
+@@ -1280,7 +1289,7 @@
+           flows=(_,rr,aux)=>batch(rr,aux);
+         }
+       }catch{flows=null;}
+-      const index=!pos && fresh && Array.isArray(s.heroes) && s.heroes.length>16 ? quoteIndex(s.heroes) : null;
++      const index=!pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
+       const current=evaluate(s,focus,strike,base,true,flows,kept,brief,index);
+       let other=null;
+       if (!pos) {
+@@ -1290,7 +1299,7 @@
+         if(!other.text && !brief)other.text=describe(other);
+         if (fresh) {
+           const data=new Map();
+-          const candidates=(s.heroes || []).slice(0,16);
++          const candidates=(s.heroes || []).slice(0,candidateLimit);
+           // These exact source rows are sufficient for a later pre-signal
+           // vector. Every candidate's first matching quote is in this prefix.
+           if(window.observerInputs?.state===s)window.observerInputs.candidateRows=candidates;
+--- a/apex/static/insight-research.js
++++ b/apex/static/insight-research.js
+@@ -22,13 +22,19 @@
+   const units=n=>Number.isSafeInteger(n)&&n>0;
+   const freshContract=(s,h)=>validQuote(h)&&units(h.strike)&&h.strike%50===0&&rights.includes(h.rr)&&
+     (h.expiry==null||h.expiry===s.w0)&&(h.key==null||h.key===contract(s,h));
++  const wideSources=new WeakMap();
+   function heroMap(s){
+     const frame=window.observerInputs;
+     if(frame && frame.state===s && frame.quotes)return frame.quotes;
+     const byKey=new Map();
+-    // Keep explicit rejections in the map. A conflicting published row
+-    // must never fall through to the outside-band estimate.
+-    for(const [leg,h] of window.ApexFlows?.heroRows?.(s)||[]){
++    // A wide observer frame can have hundreds of rejected keys. Leave
++    // these in the validated input map instead of rebuilding each key
++    // with a separator. heldQuote checks both maps before any fallback.
++    const raw=window.ApexFlows?.heroRows?.(s);
++    const wide=frame?.state===s && raw instanceof Map && raw.size>16;
++    if(wide)wideSources.set(byKey,raw);
++    for(const [leg,h] of raw||[]){
++      if(wide && h===null)continue;
+       if(typeof leg!=='string'||!/^\d+(CE|PE)$/.test(leg))continue;
+       byKey.set(leg.slice(0,-2)+'|'+leg.slice(-2),freshContract(s,h)?h:null);
+     }
+@@ -500,6 +506,8 @@
+   function heldQuote(s,byKey,c,made){
+     const p=s.pos,k=id(p.strike,p.rr);
+     if(byKey.has(k))return byKey.get(k);
++    const raw=wideSources.get(byKey);
++    if(raw && /^\d+\|(CE|PE)$/.test(k) && raw.get(k.replace('|',''))===null)return null;
+     if(!positive(p.strike)||Math.abs(p.strike-s.atm)<=100||!rights.includes(p.rr)||
+         p.key!==contract(s,p)||p.expiry&&p.expiry!==s.w0||
+         s.heroes?.some(h=>h?.key===p.key||p.id!=null&&p.id===h?.id))return null;

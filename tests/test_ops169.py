@@ -170,7 +170,8 @@ class ObserverTest(unittest.TestCase):
             root = Path(d)
             tags = {x: f'<script src="/static/{x}?v=169" onerror="this.remove()"></script>'
                     for x in run_apex.DASHBOARD_ASSETS}
-            for f in (*tags, "insight-research.js", "sr-paper.js", "sr-level-books.js", "premium-lab.js"):
+            for f in (*tags, "insight-research.js", "sr-paper.js", "sr-level-books.js", "premium-lab.js",
+                      "discovery234.js", "execution234.js", "forward234.js"):
                 (root / f).write_text("1")
             index = root / "index.html"
             index.write_text("".join(tags.values()))

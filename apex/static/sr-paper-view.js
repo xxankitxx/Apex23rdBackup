@@ -97,7 +97,13 @@
         return {id,net:child(nums,'b','lb-booked'),stats:child(nums,'span','lb-tally'),why:child(cell,'div','lb-line'),
           trade:child(cell,'div','pl-close')};
       });
-    return {raw,weighted,comparison,coverage,label,cards,market,status,detail,stages};
+    const review=child(lab,'div','pl-review');
+    const panels=['Opportunity watch','Last 60-second forecast','Later full-size bids'].map(title=>{
+      const box=child(review,'div','pl-test');
+      child(box,'strong','pl-heading',title);
+      return {value:child(box,'b','pl-value'),detail:child(box,'div','pl-note')};
+    });
+    return {raw,weighted,comparison,coverage,label,cards,market,status,detail,stages,panels};
     function book(weighted){
       const fold=child(pair,'details'),top=child(fold,'summary');
       fold.dataset.book=weighted?'weighted':'raw';
@@ -148,6 +154,29 @@
     if(!raw.closed&&!weighted.closed)return 'No closed trades';
     return 'Booked · weighted minus raw '+cash(Math.round((b.net-a.net)*100)/100);
   }
+  function forwardPanel(x,now,ended){
+    const o=x?.forward;
+    const valid=o&&o.day===x.day&&o.at<=now&&!o.disabled&&(o.at===x.at||o.ended);
+    const showRow=(i,value,detail)=>{text(ui.panels[i].value,value);text(ui.panels[i].detail,detail);};
+    if(!valid){
+      showRow(0,o?.disabled?'Evidence unavailable':'Waiting for observer','Independent diagnostics only');
+      showRow(1,'—','Needs a new all-in ask after a signal');
+      showRow(2,'—','No verified marks');
+      return;
+    }
+    const ago=now-o.at,tag=o.ended?'Session ended':ended?'Close unverified':ago>5?'Last update '+time(o.at):o.status;
+    const q=o.last,m=q?.model,pattern={breakout:'Range break',rotation:'Range turn',covering:'Possible covering'};
+    const limited=o.interruptions||o.partial;
+    showRow(0,count(o.opportunities)+' signals · '+count(o.quoted)+' priced',
+      [tag,ago<=5&&!ended&&!o.ended?o.oi:'',limited?'Partial session':''].filter(Boolean).join(' · '));
+    showRow(1,q?[time(q.signal),pattern[q.pattern],leg(q)].join(' · '):o.opportunities?'Last forecast unavailable':'No candidate yet',
+      !q?'Tests later quotes after costs':q.miss||(!m?(ago>5||ended||o.ended?'Ask unverified':'Waiting for a later ask'):
+        [cash(q.entry,false)+' × '+q.qty,m.why||'Median '+cash(m.expected)+' · IV unchanged '+cash(m.stable),
+          finite(m.need)?'Needs '+points.format(m.need)+' futures pts at flat IV':'',q.why].filter(Boolean).join(' · ')));
+    showRow(2,o.marked?count(o.positive)+' of '+count(o.marked)+' positive at 60s':'No 60s marks yet',
+      count(o.missed)+' unfilled · '+count(o.missing)+' missing marks · '+count(o.entryPairs)+' delayed, '+count(o.limitPairs)+' limit and '+
+      count(o.exitPairs)+' exit comparisons. Observations may overlap. No booked P&L.');
+  }
   function research(now,ended,level,lab){
     const source=level?.srLevel,m=source?.market,last=m?.last;
     const market=m?.counts&&source.day===local(now).slice(0,10)&&source.at<=now&&!source.disabled;
@@ -156,6 +185,7 @@
       count(m.counts.failedBreak)+' failed breaks',last?time(last.at)+' '+last.kind+' at '+points.format(last.level):'',
       m.gaps?m.gaps+' gaps':''].filter(Boolean).join(' · '));
     const x=lab&&lab.day===local(now).slice(0,10)&&lab.at<=now?lab:null;
+    forwardPanel(x,now,ended);
     const stale=x&&!x.ended&&now-x.at>5;
     const label=x?.ended?'Session ended':ended?'Close unverified':stale?'Stale':x?.awaitingPrice?'Waiting for futures':
       x?.ready?'Watching':'Collecting 3 minutes';

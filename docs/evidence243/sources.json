@@ -1,0 +1,22 @@
+{
+  "apex/session_evidence.cjs": {
+    "before": "01ec5d4f51a6247bed6a553a3eabf500b9994e140c08719741cb35789ad8660f",
+    "final": "342622267c242bfbe63e6a8d4bdcd95dc33360b2dabe108cd2b34070359cb72b",
+    "beforeCRLF": true
+  },
+  "apex/static/insight-model.js": {
+    "before": "07586c3cbca3cef4dd085dc1006b33a9944a7da0c8e8a4aac7e01fb5d9ee1009",
+    "final": "9953d1e3a1dd4aa67d443f62cff2104964276317b637955b0f5c637b89c18ba1",
+    "beforeCRLF": true
+  },
+  "apex/static/insight-research.js": {
+    "before": "ebb6bfdc58c04df677897f7a2eea56b1a5b8db92c6332495a3bc1a69fd8163cc",
+    "final": "3b749ffdd39d4676b458d6deb570369deac03e836eb904911b3092246a2b012b",
+    "beforeCRLF": true
+  },
+  "apex/forecast_lab/live.py": {
+    "before": "293c694978b3424e43bf3b261704b63db5a960f3dd0ef8d4d4bf9b73887b52eb",
+    "final": "0a4487f1f780a4c909a68b512e40cf6b49be8d6ef7fab9fa3f4ed459d3bc1fdc",
+    "beforeCRLF": false
+  }
+}

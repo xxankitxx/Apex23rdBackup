@@ -1,0 +1,121 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -29,13 +29,28 @@
+   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
+   const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage()});
+   let tally=freshTally();
++  // A sub-second pause can cross a publication interval. Keep the timings
++  // of that specific line, never the payload, until the normal summary.
++  function peakParts(t){
++    if(!t.peak)return '';
++    let prev=t.peak[0];
++    const ms=stageNames.map((_,i)=>{
++      const end=t.peak[i+1];
++      if(!end)return '-';
++      const elapsed=end-prev;prev=end;
++      return Math.round(elapsed);
++    });
++    let part=' · peak seq '+t.seq+' stages ms '+ms.join('/');
++    if(t.peak.length===11)part+=' (encode/write/swap '+[8,9,10].map(i=>Math.round(t.peak[i]-t.peak[i-1])).join('/')+')';
++    return part;
++  }
+   function summary(){
+     const t=tally,secs=Math.max(1,(mono()-t.since)/1000);
+     let cpu='';
+     try{if(t.cpu){const c=process.cpuUsage(t.cpu);cpu=' · whole process CPU '+((c.user+c.system)/1000/secs).toFixed(0)+' ms';}}catch{}
+     if(t.n)note('work over '+Math.round(secs)+' s: '+t.n+' publications, '+t.rows+' rows · elapsed ms a second: '+
+       stageNames.map((k,i)=>k+' '+(t.stage[i]/secs).toFixed(1)).join(', ')+', all '+(t.total/secs).toFixed(1)+cpu+
+-      ' · slowest publication '+t.worst.toFixed(0)+' ms'+heap());
++      ' · slowest publication '+t.worst.toFixed(0)+' ms'+peakParts(t)+heap());
+     tally=freshTally();
+   }
+   // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
+@@ -48,7 +63,11 @@
+       prev=tm[i];
+     }
+     tally.n++;tally.total+=total;served++;
+-    if(total>tally.worst)tally.worst=total;
++    if(total>tally.worst){
++      tally.worst=total;tally.peak=tm;
++      const tab=line.indexOf('\t'),seq=tab>0&&tab<=16?Number(line.slice(0,tab)):NaN;
++      tally.seq=Number.isSafeInteger(seq)?seq:line.startsWith('anchors\t')?'anchors':'unknown';
++    }
+     if(total<=1000)return;
+     slowEnd=end;
+     // Every one of the first ten, then one a minute with the number held back.
+@@ -367,7 +386,7 @@
+   const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
+   const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
+   function get(p){
+-    try{ if(fs.statSync(p).size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
++    try{ if(fs.statSync(p,{throwIfNoEntry:false})?.size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
+     return null;
+   }
+   // A side file is read again only when it has changed. Missing or half-written is null, and
+@@ -376,7 +395,9 @@
+   function side(name){
+     const p=path.join(live,name+suffix+'.json');
+     try{
+-      const {size,mtimeMs,ctimeMs}=fs.statSync(p),mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
++      const stat=fs.statSync(p,{throwIfNoEntry:false});
++      if(!stat){sideFiles.delete(name);return null;}
++      const {size,mtimeMs,ctimeMs}=stat,mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
+       if(Number.isFinite(mtimeMs)&&had?.mark===mark)return had.data;
+       const data=size<=1500000?JSON.parse(fs.readFileSync(p,'utf8')):null;
+       sideFiles.set(name,{mark,data});
+@@ -736,6 +757,7 @@
+       if(!paperDirty && every>1 && detailLogged && !terminal && !s.pos && !stageRows.length && !pending && wrote && tx===lastTx &&
+           lagValid===lastLagValid && revision===writtenRevision && sec-snapAt<every){wrote=sec;return;}
+       publishing=true;
++      tm[7]=performance.now();
+       // The candidates already contain both ATM readings. Do not duplicate them.
+       const pack={version:1,build,day,at:t,tx,journal,analysis,evidenceSchema,gatewayBuild,
+         extremes:extremes.snapshot(),srHistory:recentSR.snapshot(),held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
+@@ -788,8 +810,10 @@
+       if(bytes.length>1500000 && pack.srPaper){delete pack.srPaper;bytes=encode(pack,sec);}
+       if(bytes.length>1500000 && pack.srHistory){delete pack.srHistory;bytes=encode(pack,sec);}
+       if(bytes.length>1500000)throw Error('snapshot limit');
++      tm[8]=performance.now();
+       cancelSwap();
+       fs.writeFileSync(tmp,bytes);
++      tm[9]=performance.now();
+       // Windows can deny a rename while the gateway briefly has the old
+       // snapshot open. Retry only here, in the isolated observer, never on
+       // the engine or gateway. Keep the original market timestamp.
+@@ -800,6 +824,7 @@
+         if(!terminal || detailLogged || capped)writtenRevision=revision;
+       };
+       if(place(commit))commit();
++      tm[10]=performance.now();
+       tm[6]=mono();
+     }catch(e){
+       if(publishing)snapshotFailures++;
+@@ -947,7 +972,7 @@
+     // Only the parts a record reads are held, so a whole publication is never kept alive.
+     const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
+         fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
+-      a,all:f?.candidates,x,b,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
++      a,all:f?.candidates,x,b:b?{made:b.made,asof:b.asof}:null,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
+     const id=p&&ok(p.t_in)?idOf(p):null;
+     if(held&&held.id!==id){waiting.push({...held,left:t});held=null;while(waiting.length>4)waiting.shift();}
+     if(id&&!held){
+@@ -1042,7 +1067,9 @@
+     out.copy(more,0,0,n);out=more;
+   };
+   const flush=()=>{if(text){room(text.length*3);n+=out.write(text,n,'utf8');text='';}};
+-  const plain=v=>{text+=JSON.stringify(v);};
++  // Finite numbers have the same ECMAScript decimal representation in JSON
++  // (including -0). Leave escaping and non-finite values to the standard writer.
++  const plain=v=>{text+=typeof v==='number'&&Number.isFinite(v)?v:JSON.stringify(v);};
+   // The first time through `print`, after that a copy of those bytes. For this snapshot only.
+   function once(o,print){
+     const at=seen.get(o);
+@@ -1102,7 +1129,7 @@
+   const pulses=a=>list(a,pulse);
+   const book={pulses,pulse,strongest:pulse};
+   const queue={events:pulses,strongest:pulse,strongestAny:pulse};
+-  const analysis={books:a=>list(a,b=>object(b,book)),queue:q=>object(q,queue),
++  const analysis={oiFacts:shared,sellerFacts:shared,books:a=>list(a,b=>object(b,book)),queue:q=>object(q,queue),
+     series:a=>list(a,(r,i)=>{if(i===a.length-1)plain(r);else{
+       let s=lasting.get(r);
+       if(!s)lasting.set(r,s=JSON.stringify(r));

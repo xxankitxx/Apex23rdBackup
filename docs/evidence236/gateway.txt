@@ -1,0 +1,9 @@
+{"reference": "6769ee83aa50e77064617dc89036b2a0f89df501", "python": "3.13.0", "private_arrays_only": true}
+{"build": "prior", "width": 8, "paced": false, "n": 600, "p50_ms": 0.1486, "p95_ms": 0.2438, "p99_ms": 0.4017, "max_ms": 1.4127}
+{"build": "updated", "width": 8, "paced": false, "n": 600, "p50_ms": 0.108, "p95_ms": 0.2348, "p99_ms": 0.4347, "max_ms": 0.9814}
+{"build": "prior", "width": 150, "paced": false, "n": 600, "p50_ms": 1.6822, "p95_ms": 2.5083, "p99_ms": 2.9399, "max_ms": 4.1785}
+{"build": "updated", "width": 150, "paced": false, "n": 600, "p50_ms": 1.2162, "p95_ms": 1.8011, "p99_ms": 2.078, "max_ms": 5.2655}
+{"build": "prior", "width": 8, "paced": true, "n": 200, "p50_ms": 5.3644, "p95_ms": 7.5112, "p99_ms": 19.436, "max_ms": 21.8659}
+{"build": "updated", "width": 8, "paced": true, "n": 200, "p50_ms": 4.2675, "p95_ms": 5.7495, "p99_ms": 22.1252, "max_ms": 28.6917}
+{"build": "prior", "width": 150, "paced": true, "n": 200, "p50_ms": 5.9578, "p95_ms": 6.9314, "p99_ms": 16.568, "max_ms": 25.0379}
+{"build": "updated", "width": 150, "paced": true, "n": 200, "p50_ms": 4.3211, "p95_ms": 5.7815, "p99_ms": 12.7866, "max_ms": 15.4678}

@@ -1,0 +1,7 @@
+levels237 PASS S/R levels, both directions, interruption, quote identity and size · identical to baseline
+
+width238 PASS wide option rejection, ATM change, queue history, seller projections on 31 generated states · 372 readings and all scenarios identical to reference
+
+observer238 PASS 30 wide quote scenarios with entry, sale and alias guards · identical snapshots and normalized rows
+PASS off-band explicit rejection, missing-row fallback and fresh invalidation
+

@@ -11,7 +11,6 @@
     return Math.abs(r-n)<.4999&&Math.abs(n)<1e11?(x===0?0:n/1000):+x.toFixed(3);
   };
   const age=(t,u,max)=>positive(u)&&t>=u&&t-u<=max;
-  const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
   const id=(k,rr)=>k+'|'+rr;
   const contract=(s,h)=>'NIFTY|OPT|'+s.w0+'|'+h.strike+'|'+h.rr;
   const validQuote=h=>h&&positive(h.bid)&&h.ask>=h.bid&&positive(h.ask)&&ok(h.age_s)&&h.age_s>=0&&h.age_s<=3;
@@ -22,14 +21,26 @@
   const units=n=>Number.isSafeInteger(n)&&n>0;
   const freshContract=(s,h)=>validQuote(h)&&units(h.strike)&&h.strike%50===0&&rights.includes(h.rr)&&
     (h.expiry==null||h.expiry===s.w0)&&(h.key==null||h.key===contract(s,h));
+  const wideSources=new WeakMap();
   function heroMap(s){
+    const frame=window.observerInputs;
+    if(frame && frame.state===s && frame.quotes)return frame.quotes;
     const byKey=new Map();
-    // Keep explicit rejections in the map. A conflicting published row
-    // must never fall through to the outside-band estimate.
-    for(const [leg,h] of window.ApexFlows?.heroRows?.(s)||[]){
+    // A wide observer frame can have hundreds of rejected keys. Leave
+    // these in the validated input map instead of rebuilding each key
+    // with a separator. heldQuote checks both maps before any fallback.
+    const raw=window.ApexFlows?.heroRows?.(s);
+    const wide=frame?.state===s && raw instanceof Map && raw.size>16;
+    if(wide)wideSources.set(byKey,raw);
+    // A wide immutable observer frame has already checked every row.
+    // Keep the original map above to distinguish a rejection from absence.
+    const source=wide && raw===frame.heroes && frame.heroActive || raw;
+    for(const [leg,h] of source||[]){
+      if(wide && h===null)continue;
       if(typeof leg!=='string'||!/^\d+(CE|PE)$/.test(leg))continue;
       byKey.set(leg.slice(0,-2)+'|'+leg.slice(-2),freshContract(s,h)?h:null);
     }
+    if(frame && frame.state===s)frame.quotes=byKey;
     return byKey;
   }
 
@@ -42,7 +53,11 @@
     return ok(t)?(t-s.published_s)/60:null;
   }
   const fees=(n,value,buy,slice)=>1.18*(20*Math.ceil(n/slice)+value*.0003563)+value*(buy ? .00003 : .0015);
-  const total=(a,i)=>a.reduce((v,r)=>v+r[i],0);
+  function total(a,i){
+    let value=0;
+    for(const row of a)value+=row[i];
+    return value;
+  }
 
   function sweep(ladder,n,buy){
     if(!Array.isArray(ladder)||!Number.isSafeInteger(n)||n<=0)return null;
@@ -133,33 +148,33 @@
       Math.abs(h.delta)<=1&&h.gamma>=0&&h.vega>0&&h.iv>0&&h.theta<=0;
   }
   // Integrate the local delta slope only up to |delta|=1.
-  function move(h,x,minutes,iv){
-    // Move along x, stopping gamma as soon as the call/put delta boundary is met.
+  function projected(delta,gamma,call,x,carry,vol){
     let d=x;
-    if(h.gamma) {
-      const bound=x>0?(h.rr==='CE'?1:0):(h.rr==='CE'?0:-1);
-      if(Math.abs(h.delta+h.gamma*x-bound)>0 && (h.delta+h.gamma*x-bound)*x>0)
-        d=(bound-h.delta)/h.gamma;
+    if(gamma) {
+      const bound=x>0?(call?1:0):(call?0:-1);
+      const excess=delta+gamma*x-bound;
+      if(Math.abs(excess)>0 && excess*x>0)d=(bound-delta)/gamma;
     }
-    return h.delta*d+.5*h.gamma*d*d+(h.delta+h.gamma*d)*(x-d)+
-      h.theta*(375/1440)*minutes+h.vega*iv;
+    return delta*d+.5*gamma*d*d+(delta+gamma*d)*(x-d)+carry+vol;
+  }
+  function move(h,x,minutes,iv){
+    return projected(h.delta,h.gamma,h.rr==='CE',x,h.theta*(375/1440)*minutes,h.vega*iv);
   }
   function required(h,cost,minutes,iv){
+    // Every candidate uses the same leg, horizon and IV shock for this
+    // search. Preserve the exact arithmetic order and all 15 midpoint tests.
+    const {delta,gamma,rr}=h,dir=sign(rr),carry=h.theta*(375/1440)*minutes,vol=h.vega*iv;
     let lo=0,hi=200;
-    const value=x=>move(h,sign(h.rr)*x,minutes,iv);
+    const value=x=>projected(delta,gamma,rr==='CE',dir*x,carry,vol);
     if(value(0)>=cost)return 0;
     if(value(hi)<cost)return null;
     for(let i=0;i<15;i++){const m=(lo+hi)/2;if(value(m)>=cost)hi=m;else lo=m;}
     return Math.ceil(hi*10)/10;
   }
-  function scenarios(s,byKey,ctx,old){
-    const at=s.atm,remaining=minutesLeft(s),horizon=remaining!=null&&remaining>=5;
-    // The futures move already observed over the last minute, or null.
-    const last=positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
-    const moved=last!=null&&positive(old?.px)&&old.t<=s.published_s?price(last-old.px):null;
-    // Positive quantity means hypothetical long. Price to close each leg
-    // at the same side of the spread at both endpoints.
-    const legs={
+  // The template definitions never contain a price or leave this closure.
+  // Positive quantities close on the bid, negative quantities on the ask.
+  const scenarioLegs=[];
+  const scenarioTemplates=Object.entries({
       'Short call':[[0,'CE',-1]],'Short put':[[0,'PE',-1]],
       'Straddle':[[0,'CE',-1],[0,'PE',-1]],
       'Strangle':[[-1,'PE',-1],[1,'CE',-1]],
@@ -171,41 +186,70 @@
       'Put ratio 1×2':[[0,'PE',1],[-1,'PE',-2]],
       'Asymmetric short strangle':[[0,'PE',-1],[2,'CE',-1]],
       'Delta-hedged straddle':[[0,'CE',-1],[0,'PE',-1]]
-    };
-    const shifts=[-100,-50,50,100], result=[];
-    for(const [name,list] of Object.entries(legs)){
-      const parts=list.map(([step,rr,n])=>[byKey.get(id(at+50*step,rr)),n]);
-      const covered=horizon&&parts.every(([h])=>greek(s,h));
-      const net=covered?parts.reduce((v,[h,n])=>v+n*h.delta,0):null;
-      const protectedSpread=/credit spread|condor|butterfly/.test(name);
-      const pnl=shifts.map(x=>{
+  }).map(([name,list])=>{
+    const protectedSpread=/credit spread|condor|butterfly/.test(name);
+    const parts=list.map(([step,rr,n])=>{
+      const buy=n>0;
+      let slot=scenarioLegs.findIndex(v=>v.step===step&&v.rr===rr&&v.buy===buy);
+      if(slot<0)slot=scenarioLegs.push({step,rr,buy})-1;
+      const hedge=protectedSpread&&!buy?list.findIndex(v=>v[1]===rr&&v[2]>0):-1;
+      return {slot,n,hedge};
+    });
+    return {name,parts,protectedSpread};
+  });
+  function scenarios(s,byKey,ctx,old){
+    return projectScenarios(s,byKey,ctx,old,minutesLeft(s));
+  }
+  function projectScenarios(s,byKey,ctx,old,remaining){
+    const at=s.atm,horizon=remaining!=null&&remaining>=5;
+    // The futures move already observed over the last minute, or null.
+    const last=positive(s.fut_ltp)&&ok(s.fut_trade_age_s)&&s.fut_trade_age_s>=0&&s.fut_trade_age_s<=3?s.fut_ltp:null;
+    const moved=last!=null&&positive(old?.px)&&old.t<=s.published_s?price(last-old.px):null;
+    const shifts=[-100,-50,50,100], result=[],losses=[0,0,0,0],observed=[0,0,0,0];
+    // A leg recurs in several templates. Share only within this sample,
+    // keeping long and short marks separate even for the same option.
+    const projected=scenarioLegs.map(({step,rr,buy})=>{
+      const k=id(at+50*step,rr),h=byKey.get(k);
+      if(!horizon||!greek(s,h))return {k};
+      const start=buy?h.bid:h.ask;
+      return {k,h,start,deltas:shifts.map(x=>Math.max(-start,move(h,x,5,1)))};
+    });
+    for(const {name,parts,protectedSpread} of scenarioTemplates){
+      let covered=horizon,net=0;
+      const legs=[];
+      for(const {slot,n} of parts){
+        const {k,h}=projected[slot];
+        legs.push([k,n]);
+        if(!h)covered=false;
+        else net+=n*h.delta;
+      }
+      if(!covered)net=null;
+      const pnl=shifts.map((x,i)=>{
         if(!covered)return null;
         let change=0;
-        const marks=[];
-        for(const [h,n] of parts){
-          const start=n>0?h.bid:h.ask;
-          const delta=Math.max(-start,move(h,x,5,1));
+        for(const {slot,n} of parts){
+          const delta=projected[slot].deltas[i];
           if(!ok(delta))return null;
           change+=n*delta;
-          marks.push([h,n,start+delta]);
         }
         // Independent local expansions can invert a protected spread.
         // Allow the observed spread uncertainty, never extrapolate beyond it.
-        if(protectedSpread)for(const [h,n,px] of marks)if(n<0){
-          const [long,,lx]=marks.find(([g,m])=>m>0&&g.rr===h.rr);
+        if(protectedSpread)for(const {slot,hedge} of parts)if(hedge>=0){
+          const first=projected[slot],second=projected[parts[hedge].slot];
+          const h=first.h,long=second.h,px=first.start+first.deltas[i],lx=second.start+second.deltas[i];
           const uncertainty=h.ask-h.bid+long.ask-long.bid;
           if(px-lx < -uncertainty || px-lx>Math.abs(long.strike-h.strike)+uncertainty)return null;
         }
-        return price(change-(name==='Delta-hedged straddle'?x*net:0));
+        const value=price(change-(name==='Delta-hedged straddle'?x*net:0));
+        if(ok(value)){observed[i]++;if(value<0)losses[i]++;}
+        return value;
       });
-      result.push({name,pnl,legs:list.map(([step,rr,n])=>[id(at+50*step,rr),n]),
+      result.push({name,pnl,legs,
         initialDelta:price(net),why:!horizon?'Five minutes exceed session or expiry':!covered?'Missing fresh leg':
           pnl.some(x=>x==null)?'Projection outside spread bounds':null});
     }
     // An outright calendar needs a second live maturity. Use only the
     // short-leg mark with the *observed* matched farther leg over 60s.
-    const losses=shifts.map((x,i)=>result.filter(r=>ok(r.pnl[i])&&r.pnl[i]<0).length);
-    const observed=shifts.map((_,i)=>result.filter(r=>ok(r.pnl[i])).length);
     // Which templates lose if the move already seen extends to the nearest
     // 50-point column. A projection from templates, never an observed position.
     const column=moved==null||Math.abs(moved)<5?null:shifts.indexOf(moved>0?50:-50);
@@ -230,7 +274,9 @@
   }
   const SOURCE_BASIS='basis: source reference price, modelled charges · estimate, not the account’s own fill';
   const fillWords={sweep:'order-book sweep',touch:'best ask',ltp:'source print · unpriced'};
-  function heldBasis(p,qty,slice){
+  // Parenthesized function expressions let V8 prepare first-fill code
+  // at setup. No function is called and no market state is created here.
+  const heldBasis=(function heldBasis(p,qty,slice){
     const src=positive(p?.entry)?p.entry:null,fine=units(qty)&&units(slice);
     const out={kind:'unknown',basis:'basis: unknown · held quantity or fill unavailable',entry:null,buyFee:null,debit:null,
       sourceEntry:src,sourceDebit:fine&&src!=null?src*qty+fees(qty,src*qty,true,slice):null,
@@ -248,12 +294,12 @@
     }
     if(src==null)return out;
     return {...out,kind:'source',entry:src,buyFee:out.sourceDebit-src*qty,debit:out.sourceDebit,why:null,basis:SOURCE_BASIS};
-  }
+  });
   // Profit for selling `qty` for `gross` rupees with `sellFees` modelled
   // charges. Proceeds stay separate from profit. netRs is null unless the
   // basis is known. sourceRs is the source book's points on the account's
   // quantity with no charges: the figure the engine's source P&L shows.
-  function heldResult(hb,qty,gross,sellFees){
+  const heldResult=(function heldResult(hb,qty,gross,sellFees){
     const known=hb&&ok(gross)&&ok(sellFees),net=known&&hb.debit!=null?gross-sellFees-hb.debit:null;
     const srcNet=known&&hb.sourceDebit!=null?gross-sellFees-hb.sourceDebit:null;
     return {basis:hb?.basis??null,basisKind:hb?.kind??null,proceeds:known?price(gross):null,sellFees:known?price(sellFees):null,
@@ -262,37 +308,52 @@
       sourceBuy:price(hb?.sourceEntry),sourceRs:known&&hb.sourceEntry!=null&&units(qty)?price(gross-hb.sourceEntry*qty):null,
       sourceNetRs:price(srcNet),sourceNetPct:srcNet==null?null:price(100*srcNet/hb.sourceDebit),
       trueFill:!!hb?.trueFill,fillIn:hb?.fillIn??null,unpriced:!!hb?.unpriced};
-  }
+  });
   // Cost-to-target context that needs no grade: one lot bought at the
   // displayed ask and sold at the displayed bid, or the held fill itself.
   function costContext(s,byKey,keys){
-    const remaining=minutesLeft(s),lot=s.lot_size,slice=s.slice_limit,p=s.pos;
+    return costRows(s,byKey,keys);
+  }
+  function costRows(s,byKey,keys,pricing){
+    const remaining=pricing?pricing.remaining:minutesLeft(s),lot=s.lot_size,slice=s.slice_limit,p=s.pos;
     return keys.map(k=>{
       const h=byKey.get(k);
       if(!h)return {k,why:'No unique fresh quote'};
       if(!units(lot)||!units(slice))return {k,why:'Lot or order slice size unavailable'};
       const held=p&&id(p.strike,p.rr)===k;
-      const qty=held?p.qty:lot,hb=held?heldBasis(p,qty,slice):null,entry=held?hb.entry:h.ask;
+      const qty=held?p.qty:lot,hb=held?pricing?.basis??heldBasis(p,qty,slice):null,entry=held?hb.entry:h.ask;
       // A true fill with no published price is unknown. The source price is shown beside it, never in its place.
       if(held&&hb.kind==='unknown'&&hb.trueFill)
         return {k,qty:units(qty)?qty:null,held:true,buy:null,bid:price(h.bid),nowPct:null,basis:hb.basis,basisKind:'unknown',
           sourceBuy:price(hb.sourceEntry),why:hb.why};
       if(!units(qty)||!positive(entry))return {k,why:'Held quantity or fill unavailable'};
       const debit=held?hb.debit:entry*qty+fees(qty,entry*qty,true,slice);
-      const charge=px=>fees(qty,px*qty,false,slice);
+      // Each displayed-bid row has one price and one quantity. Use its
+      // exact proceeds and fee for both cost bases, never for the depth sweep.
+      const gross=h.bid*qty,fee=fees(qty,gross,false,slice);
       const row={k,qty,buy:price(entry),bid:price(h.bid),held:!!held,
-        nowPct:price((h.bid*qty-charge(h.bid)-debit)/debit*100),
+        nowPct:price((gross-fee-debit)/debit*100),
         basis:held?hb.basis:'basis: one lot at the displayed ask, modelled charges',basisKind:held?hb.kind:'hypothetical',
-        debit:price(debit),proceeds:price(h.bid*qty),sellFees:price(charge(h.bid))};
+        debit:price(debit),proceeds:price(gross),sellFees:price(fee)};
       if(held){
         row.sourceBuy=price(hb.sourceEntry);row.trueFill=hb.trueFill;row.fillIn=hb.fillIn;row.unpriced=hb.unpriced;
-        row.sourceNowPct=hb.sourceDebit==null?null:price((h.bid*qty-charge(h.bid)-hb.sourceDebit)/hb.sourceDebit*100);
+        row.sourceNowPct=hb.sourceDebit==null?null:price((gross-fee-hb.sourceDebit)/hb.sourceDebit*100);
       }
       if(remaining==null||remaining<5)return {...row,why:'Five minutes exceed session or expiry'};
       if(!greek(s,h))return {...row,why:'Need current Greeks'};
-      const pxFor=x=>((debit*(1+x/100)+charge(0))/qty)/(1-1.18*.0003563-.0015);
-      row.needs=[10,20,30].map(x=>[x,required(h,pxFor(x)-h.bid,5,0),h.iv>1?required(h,pxFor(x)-h.bid,5,-1):null]);
+      // The cost row always compares the displayed bid. The separate
+      // full-size sweep can share its six projections only when the
+      // unrounded execution price and this exact quote coincide.
+      row.needs=held&&pricing?.targetQuote===h?pricing.targets.map(r=>r.slice()):
+        targets(h,debit,qty,slice,h.bid);
       return {...row,why:null};
+    });
+  }
+  function targets(h,debit,qty,slice,bid){
+    const fixed=fees(qty,0,false,slice);
+    return [10,20,30].map(p=>{
+      const cost=((debit*(1+p/100)+fixed)/qty)/(1-1.18*.0003563-.0015)-bid;
+      return [p,required(h,cost,5,0),h.iv>1?required(h,cost,5,-1):null];
     });
   }
   // One row per contract for field OI against its own quote over the same
@@ -334,9 +395,45 @@
   }
   // Both clocks are needed. A print, quote receipt and ladder are distinct.
   const aligned=(d,t,made=t)=>d&&age(t,d.stamp,3)&&age(t,d.received,3)&&d.received<=made&&d.stamp<=made;
-  const ladderOK=(book,buy)=>Array.isArray(book)&&book.length>=1&&book.length<=5&&book.every((r,i)=>
-    Array.isArray(r)&&positive(r[0])&&Number.isSafeInteger(r[1])&&r[1]>0&&
-    (!i||(buy?r[0]>book[i-1][0]:r[0]<book[i-1][0])));
+  // A queue event also needs order counts. A sale estimate only needs
+  // the prices and sizes. Never reject the latter on a count alone.
+  function ladderOK(book,buy,sums){
+    if(!Array.isArray(book)||book.length<1||book.length>5)return false;
+    let size=0,orders=0;
+    for(let i=0;i<book.length;i++){
+      const r=book[i];
+      if(!Array.isArray(r)||!positive(r[0])||!units(r[1])||
+          i&&!(buy?r[0]>book[i-1][0]:r[0]<book[i-1][0]))return false;
+      if(sums){
+        if(!Number.isSafeInteger(r[2])||r[2]<0)return false;
+        size+=r[1];orders+=r[2];
+      }
+    }
+    if(sums){
+      if(buy){sums.askSize=size;sums.askOrders=orders;}
+      else{sums.bidSize=size;sums.bidOrders=orders;}
+    }
+    return true;
+  }
+  // Only the detached observer owns an immutable frame. Its flow reader
+  // and journal have independent event histories, but see the same source
+  // ladders. Share only validated totals for the exact depth object.
+  // Each caller still checks both clocks and its own quote and size.
+  function eventDepth(d,verified){
+    const known=verified?.get(d);
+    if(known)return known;
+    const sums={bidSize:0,askSize:0,bidOrders:0,askOrders:0};
+    if(!ladderOK(d.bids,false,sums)||!ladderOK(d.asks,true,sums)||d.asks[0][0]<d.bids[0][0])return null;
+    if(verified)verified.set(d,sums);
+    return sums;
+  }
+  function matchesDepth(depth,t,made,h){
+    if(!aligned(depth,t,made))return false;
+    const frame=window.observerInputs;
+    if(!(frame?.state?.published_s===t&&frame.verifiedDepth?.has(depth))&&
+       (!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||depth.asks[0][0]<depth.bids[0][0]))return false;
+    return !(Math.abs(depth.asks[0][0]-h.ask)>.011||Math.abs(depth.bids[0][0]-h.bid)>.011);
+  }
   function capped(book,...limits){
     for(const v of limits)if(v!==undefined&&(!Number.isSafeInteger(v)||v<1))return null;
     const n=Math.min(book[0][1],...limits.filter(v=>v!==undefined));
@@ -352,9 +449,7 @@
     const top=!h.offBand&&matching&&units(h.bqty)?[[h.depth_bid,Math.min(h.bqty,h.depth_bqty)]]:null;
     const one=why=>({why,top,quoteAt:top?heroAt:null,depthAt:top?depthAt:null});
     if(!depth)return one('Five-level ladder not visible for this contract');
-    if(!aligned(depth,t,made)||!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||
-        depth.asks[0][0]<depth.bids[0][0]||Math.abs(depth.asks[0][0]-h.ask)>.011||
-        Math.abs(depth.bids[0][0]-h.bid)>.011)return one('Ladder missing, stale or changed');
+    if(!matchesDepth(depth,t,made,h))return one('Ladder missing, stale or changed');
     if(depthAt!=null&&depthAt>=depth.stamp-.00005&&!matching)return one('Newer depth differs from quote');
     if(!h.offBand&&!units(h.bqty))return one('Displayed quantity unavailable');
     const bids=capped(depth.bids,h.bqty,matching?h.depth_bqty:undefined);
@@ -380,6 +475,9 @@
   }
 
   function priceCandidate(s,h,a,depth,wall,stress,made=s.published_s,term){
+    return priceRow(s,h,a,depth,wall,stress,made,term);
+  }
+  function priceRow(s,h,a,depth,wall,stress,made=s.published_s,term,pricing){
     const k=id(h.strike,h.rr),t=s.published_s,held=s.pos,ix=h.rr==='CE'?2:1;
     if(!a||!freshContract(s,h)||a.at!==undefined&&a.at!==t||a.side!=null&&a.side!==h.rr||
        a.strike!=null&&a.strike!==h.strike)
@@ -415,9 +513,7 @@
       cand.quoteAt=heroAt;cand.depthAt=depthAt;
       cand.source='Engine top bid';
     }else{
-      if(!aligned(depth,t,made)||!ladderOK(depth.asks,true)||!ladderOK(depth.bids,false)||
-          depth.asks[0][0]<depth.bids[0][0]||Math.abs(depth.asks[0][0]-h.ask)>.011||
-          Math.abs(depth.bids[0][0]-h.bid)>.011)return fail('Depth missing, stale or changed');
+      if(!matchesDepth(depth,t,made,h))return fail('Depth missing, stale or changed');
       // Engine ages are rounded to 0.0001 s. A newer top cannot borrow the
       // lower levels of an earlier, larger ladder to complete a sweep.
       if(depthAt!=null&&depthAt>=depth.stamp-.00005&&!matching)return fail('Newer depth differs from quote');
@@ -445,32 +541,37 @@
     }
     // docs/183 C-02. A held row is priced on what the ACCOUNT paid (true
     // fill) or, on older sessions, on the source reference and named so.
-    const hb=held?heldBasis(held,qty,s.slice_limit):null;
+    const hb=held?pricing?.basis??heldBasis(held,qty,s.slice_limit):null;
     const entry=held?hb.entry:sweep(asks,qty,true);
     const exit=sweep(bids,qty,false);
-    const charge=px=>fees(qty,px*qty,false,s.slice_limit);
+    // Only this exact exit price can use these unrounded sweep values.
+    // Each projected sale below still pays its own charges.
+    const gross=positive(exit)?exit*qty:null;
+    const fee=gross===null?null:fees(qty,gross,false,s.slice_limit);
     if(held){
       cand.basis=hb.basis;cand.basisKind=hb.kind;
-      if(positive(exit))Object.assign(cand,heldResult(hb,qty,exit*qty,charge(exit)),{bid:price(exit)});
+      if(positive(exit))Object.assign(cand,heldResult(hb,qty,gross,fee),{bid:price(exit)});
       if(hb.kind==='unknown'){cand.buy=null;return fail(positive(exit)?hb.why:'Insufficient full-size depth');}
     }else{cand.basis='basis: hypothetical buy sweeping the displayed asks, modelled charges';cand.basisKind='hypothetical';}
     if(!positive(entry)||!positive(exit))return fail('Insufficient full-size depth');
     const debit=held?hb.debit:entry*qty+fees(qty,entry*qty,true,s.slice_limit);
-    const net=px=>(px*qty-charge(px)-debit)/debit*100;
+    const result=gross-fee-debit,pct=result/debit*100;
     cand.buy=price(entry);cand.bid=price(exit);cand.debit=price(debit);
-    cand.netRs=price(exit*qty-charge(exit)-debit);cand.netPct=price(net(exit));
-    if(!held){cand.proceeds=price(exit*qty);cand.sellFees=price(charge(exit));cand.proceedsNet=price(exit*qty-charge(exit));}
-    cand.friction=held?null:price(-net(exit));
+    cand.netRs=price(result);cand.netPct=price(pct);
+    if(!held){cand.proceeds=price(gross);cand.sellFees=price(fee);cand.proceedsNet=price(gross-fee);}
+    cand.friction=held?null:price(-pct);
     if(h.offBand)return fail('Held outside hero band · full-size bid estimate only');
     if(!depth)return fail('Held position · full size at engine top bid only');
     if(!held&&(!positive(cash)||debit>cash+1e-8))return fail('Full-size sweep plus costs exceeds cash');
-    const tau=5,remaining=minutesLeft(s);
+    const tau=5,remaining=pricing?pricing.remaining:minutesLeft(s);
     if(remaining==null||remaining<tau)return fail('Five minutes exceed session or expiry');
     // Preserve a verified exit value even if no projection is defensible.
     if(!greek(s,h))return fail('Need current Greeks');
     if(h.iv<=1)return fail('IV down one would be nonpositive');
-    const pxFor=p=>((debit*(1+p/100)+charge(0))/qty)/(1-1.18*.0003563-.0015);
-    cand.needs=[10,20,30].map(p=>[p,required(h,pxFor(p)-exit,tau,0),required(h,pxFor(p)-exit,tau,-1)]);
+    cand.needs=targets(h,debit,qty,s.slice_limit,exit);
+    if(held&&pricing&&exit===h.bid){
+      pricing.targetQuote=h;pricing.targets=cand.needs;
+    }
     const near=h.rr==='CE'?wall?.resistance:wall?.support;
     const ceiling=a.rows[4].reactions?.[k]?.resistance;
     const travel=near?.distance;
@@ -479,7 +580,8 @@
     if(ceiling&&(!positive(ceiling.level)||ceiling.level<exit))return fail('Premium barrier needs a fresh retest');
     const project=iv=>{
       const projected=exit+move(h,sign(h.rr)*travel,tau,iv);
-      return price(net(Math.max(0,ceiling?Math.min(ceiling.level,projected):projected)));
+      const sale=Math.max(0,ceiling?Math.min(ceiling.level,projected):projected)*qty;
+      return price((sale-fees(qty,sale,false,s.slice_limit)-debit)/debit*100);
     };
     cand.base=project(0);cand.adverse=project(-1);
     cand.binding=!ceiling?'Futures only · premium barrier unknown':
@@ -494,9 +596,11 @@
 
   // A held position outside ATM ±2 sometimes still has a matching book.
   // Allow an exit estimate only. Never put this row into heroes or scores.
-  function heldQuote(s,byKey,c,made){
+  const heldQuote=(function heldQuote(s,byKey,c,made){
     const p=s.pos,k=id(p.strike,p.rr);
     if(byKey.has(k))return byKey.get(k);
+    const raw=wideSources.get(byKey);
+    if(raw && /^\d+\|(CE|PE)$/.test(k) && raw.get(k.replace('|',''))===null)return null;
     if(!positive(p.strike)||Math.abs(p.strike-s.atm)<=100||!rights.includes(p.rr)||
         p.key!==contract(s,p)||p.expiry&&p.expiry!==s.w0||
         s.heroes?.some(h=>h?.key===p.key||p.id!=null&&p.id===h?.id))return null;
@@ -504,12 +608,12 @@
     if(!q||!aligned(d,s.published_s,made)||q[2]!==d.received)return null;
     return {rr:p.rr,strike:p.strike,key:p.key,expiry:s.w0,bid:q[0],ask:q[1],
       age_s:s.published_s-q[2],offBand:true};
-  }
+  });
 
   // The S/R observer has its own capital and holding. Never borrow a price,
   // quantity, expiry or account balance from the lead book. An answer with
   // "why" may describe a fresh reference quote, but it is never a fill.
-  function shadowQuote(s,leg,after,cash){
+  function shadowQuote(s,leg,after,cash,includeWorst=false){
     let ref={};
     const fail=why=>({...ref,why});
     try{
@@ -563,6 +667,14 @@
       if(!positive(px))return fail('Insufficient full-size depth');
       if(buy&&px*qty+Math.round(fees(qty,px*qty,true,s.slice_limit)*100)/100>cash+1e-8)
         return fail('Rounded buy fee exceeds available cash');
+      // The detached execution comparison may additionally require every
+      // consumed price level to clear its cap. The quantity and average
+      // come from the normal all-in sweep above, never a partial order.
+      if(includeWorst===true&&buy){
+        const detail=walk(ladder,qty,true);
+        if(!detail||detail.left||!positive(detail.last))return fail('No full ask ladder');
+        return {...ref,quoteAt,depthAt,qty,price:px,worst:detail.last};
+      }
       return {...ref,quoteAt,depthAt,qty,price:px};
     }catch{return fail('Invalid market depth or contract');}
   }
@@ -603,18 +715,20 @@
   const insideBook=(book,p,side)=>book.length<5||!betterPx(side,book.at(-1)[0],p);
   function bookEvents(ctx,previous,events,t,made=t,signed){
     const now=new Map(),rows=[],group=new Map();
+    const frame=window.observerInputs;
+    const verified=frame?.state && frame.state.published_s===t ? (frame.verifiedDepth??=new Map()) : null;
     for(const [key,p] of events){
       if(!group.has(p.k))group.set(p.k,new Map());
       group.get(p.k).set(key,p);
     }
     for(const [k,d] of Object.entries(ctx?.depth||{})){
-      if(!aligned(d,t,made)||!ladderOK(d.bids,false)||!ladderOK(d.asks,true)||
-          ![...d.bids,...d.asks].every(r=>Number.isSafeInteger(r[2])&&r[2]>=0))continue;
+      if(!aligned(d,t,made))continue;
+      const sums=eventDepth(d,verified);
+      if(!sums)continue;
       const b=d.bids[0],a=d.asks[0],mid=(b[0]+a[0])/2;
-      if(a[0]<b[0])continue;
-      const old=previous.get(k),q=total(d.bids,1)+total(d.asks,1);
-      const skew=(total(d.bids,1)-total(d.asks,1))/q;
-      const orders=[total(d.bids,2),total(d.asks,2)],marks=[b[0],a[0]],books=[d.bids,d.asks];
+      const old=previous.get(k),{bidSize,askSize}=sums,q=bidSize+askSize;
+      const skew=(bidSize-askSize)/q;
+      const orders=[sums.bidOrders,sums.askOrders],marks=[b[0],a[0]],books=[d.bids,d.asks];
       const entry={marks,mid,orders,top:[b[2],a[2]],qty:[b[1],a[1]],stamp:d.stamp,received:d.received,
         volume:d.volume,books};
       now.set(k,entry);
@@ -623,21 +737,36 @@
       // A reordered, late or missing update breaks every tracked price here.
       if(!old||!Array.isArray(old.books)||d.stamp<old.stamp||d.received<old.received||d.stamp-old.stamp>4||
           !ok(old.volume)||!ok(d.volume)||d.volume<old.volume){
-        for(const key of [...own.keys()])drop(key);
+        for(const key of own.keys())drop(key);
       }else if(d.stamp>old.stamp){
         const dv=d.volume-old.volume,gap=d.stamp-old.stamp,sg=signed?.get?.(k);
         const rates=sg&&ok(sg.buy)&&ok(sg.sell)&&sg.buy>=0&&sg.sell>=0?sg:null;
         const born=[];
         let groups=[];
-        for(const side of [0,1]){
+        for(let side=0;side<2;side++){
           const cur=books[side],was=old.books[side],opposite=books[1-side][0][0];
-          const curMap=new Map(cur.map(r=>[r[0],r])),wasMap=new Map(was.map(r=>[r[0],r]));
           const avg=total(was,1)/was.length;
           // Bids are consumed by seller-initiated prints, asks by buyer-initiated.
           const lead=rates?Math.sign((side?rates.buy:rates.sell)-(side?rates.sell:rates.buy)):null;
           const found=[];
-          for(const p of new Set([...wasMap.keys(),...curMap.keys()])){
-            const x=wasMap.get(p),y=curMap.get(p);
+          // Both snapshots entered through ladderOK, so each side has
+          // at most five distinct prices. Visit old prices first and
+          // unmatched new ones in book order, as in the original union.
+          // Order matters for tied reprices and shared-volume attribution.
+          let matched=0;
+          for(let i=0;i<was.length+cur.length;i++){
+            let x,y;
+            if(i<was.length){
+              x=was[i];
+              for(let j=0;j<cur.length;j++)if(x[0]===cur[j][0]){
+                y=cur[j];matched|=1<<j;break;
+              }
+            }else{
+              const j=i-was.length;
+              if(matched&(1<<j))continue;
+              y=cur[j];
+            }
+            const p=x?x[0]:y[0];
             // A price that only scrolled into or out of the five visible levels is no event.
             if(!x&&!insideBook(was,p,side)||!y&&!insideBook(cur,p,side))continue;
             const size=(y?y[1]:0)-(x?x[1]:0),base=x?x[1]:avg;
@@ -648,8 +777,9 @@
           // One re-posted wall is one event at its new price.
           for(const g of found){
             if(g.absorbed||g.size>=0||dv>=.25*-g.size)continue;
-            const moved=found.filter(f=>f.size>0&&!f.absorbed&&f.from==null&&Math.abs(f.size+g.size)<=.25*-g.size)
-              .sort((u,v)=>Math.abs(u.p-g.p)-Math.abs(v.p-g.p))[0];
+            let moved;
+            for(const f of found)if(f.size>0&&!f.absorbed&&f.from==null&&Math.abs(f.size+g.size)<=.25*-g.size&&
+                (!moved||Math.abs(f.p-g.p)<Math.abs(moved.p-g.p)))moved=f;
             if(moved){moved.from=g.p;g.merged=true;}
           }
           for(const f of found){
@@ -729,11 +859,12 @@
           own.set(token,e);events.set(token,e);
         }
         entry.budget={at:t,volume:dv,attributed:spent,shared:pooled,unattributed:dv-spent-pooled,gap:price(gap)};
-        entry.groups=[...groups,...(old.groups||[])];
+        entry.groups=groups.length?[...groups,...(old.groups||[])]:old.groups||[];
         if(own.size>8)for(const [key] of [...own].sort((x,y)=>(y[1].rel??0)-(x[1].rel??0)||y[1].at-x[1].at).slice(8))drop(key);
       }
       const pulses=[];
-      for(const [key,p] of [...own]){
+      // Dropping the current key is safe. This pass inserts no keys.
+      for(const [key,p] of own){
         if(t-p.at>15){drop(key);continue;}
         const book=books[p.side],row=book.find(r=>r[0]===p.mark);
         const crossed=p.side?b[0]>=p.mark:a[0]<=p.mark;
@@ -751,8 +882,10 @@
         entry.budget=same?old.budget??null:null;entry.groups=same?old.groups||[]:[];
       }
       // Shared groups still on screen, each once.
-      const live=new Set(pulses.map(p=>p.shared?.id).filter(Boolean));
-      entry.groups=entry.groups.filter(g=>live.has(g.id));
+      if(entry.groups.length){
+        const live=new Set(pulses.map(p=>p.shared?.id).filter(Boolean));
+        entry.groups=entry.groups.filter(g=>live.has(g.id));
+      }else entry.groups=[];
       // The legacy single `pulse`: the newest event at a best BID price, so a
       // larger change deeper in the book cannot stand in for the top of the
       // book. Otherwise the strongest event. `pulses` holds every event.
@@ -859,42 +992,57 @@
   function micro(frame,history){
     // Estimates use a sampled trade direction proxy. Only print a Roll
     // spread for negative serial covariance. No synthetic impact coefficient.
-    const r=history.filter(x=>x.t>=frame.t-90);
-    const changes=[],pairs=[],lags=[],mids=[];
-    let prev=null,skipped=0;
-    for(let i=1;i<r.length;i++){
-      const a=r[i-1],b=r[i];
+    // Compact adjacent x,y values in chronological order. Keep the
+    // original two-pass centred arithmetic, including the summation
+    // order, without allocating a tuple per point and a map per moment.
+    const pairs=[],lags=[],mids=[];
+    let prev=null,skipped=0,n=0,previous=null;
+    for(const b of history){
+      if(!(b.t>=frame.t-90))continue;
+      const a=previous;
+      previous=b;
+      if(!a)continue;
       if(b.t-a.t>3||b.t<=a.t||!positive(a.px)||!positive(b.px)||
           !ok(a.vol)||!ok(b.vol)||a.vol<0||!(b.vol>a.vol)){
         prev=null;skipped++;continue;
       }
       const dx=b.px-a.px;
-      if(prev!=null)lags.push([prev,dx]);
-      changes.push(dx);prev=dx;
+      if(prev!=null)lags.push(prev,dx);
+      n++;prev=dx;
       if(!positive(a.bid)||!ok(a.ask)||!(a.ask>a.bid)||a.ask-a.bid>30||!age(a.t,a.quoteAt,3))continue;
       const side=b.px>=a.ask?1:b.px<=a.bid?-1:0;
       if(!side)continue;
-      pairs.push([side*(b.vol-a.vol),dx]);
+      const signed=side*(b.vol-a.vol);
+      pairs.push(signed,dx);
       // The same signed volume against the change in the quote midpoint,
       // which a bounce between bid and ask cannot move.
       if(positive(b.bid)&&ok(b.ask)&&b.ask>b.bid&&b.ask-b.bid<=30&&age(b.t,b.quoteAt,3))
-        mids.push([side*(b.vol-a.vol),(b.bid+b.ask)/2-(a.bid+a.ask)/2]);
+        mids.push(signed,(b.bid+b.ask)/2-(a.bid+a.ask)/2);
     }
-    const out={n:changes.length,paired:pairs.length,rollPairs:lags.length,skipped,unsigned:changes.length-pairs.length,
-      midPairs:mids.length,need:20,window:90,rollWhy:null,lambdaWhy:null,lambdaMidWhy:null};
-    if(lags.length>=20){
-      const pre=mean(lags.map(r=>r[0])),post=mean(lags.map(r=>r[1]));
-      const cov=mean(lags.map(([x,y])=>(x-pre)*(y-post)));
+    const out={n,paired:pairs.length/2,rollPairs:lags.length/2,skipped,unsigned:n-pairs.length/2,
+      midPairs:mids.length/2,need:20,window:90,rollWhy:null,lambdaWhy:null,lambdaMidWhy:null};
+    if(out.rollPairs>=20){
+      let pre=0,post=0,cov=0;
+      for(let i=0;i<lags.length;i+=2){pre+=lags[i];post+=lags[i+1];}
+      pre/=out.rollPairs;post/=out.rollPairs;
+      for(let i=0;i<lags.length;i+=2)cov+=(lags[i]-pre)*(lags[i+1]-post);
+      cov/=out.rollPairs;
       if(cov<0)out.roll=price(2*Math.sqrt(-cov));
       else out.rollWhy='Serial covariance is not negative';
     }else out.rollWhy='Fewer than 20 adjacent trade changes';
     // Ordinary least-squares slope and the share of variance it explains.
     const slope=rows=>{
-      if(rows.length<20)return {why:'Fewer than 20 signed pairs'};
-      const q=mean(rows.map(r=>r[0])), y=mean(rows.map(r=>r[1]));
-      const variance=mean(rows.map(r=>(r[0]-q)**2));
+      const size=rows.length/2;
+      if(size<20)return {why:'Fewer than 20 signed pairs'};
+      let q=0,y=0,variance=0,cov=0,spread=0;
+      for(let i=0;i<rows.length;i+=2){q+=rows[i];y+=rows[i+1];}
+      q/=size;y/=size;
+      for(let i=0;i<rows.length;i+=2){
+        const x=rows[i]-q,d=rows[i+1]-y;
+        variance+=x**2;cov+=x*d;spread+=d**2;
+      }
+      variance/=size;cov/=size;spread/=size;
       if(!(variance>0))return {why:'Signed volume does not vary'};
-      const cov=mean(rows.map(r=>(r[0]-q)*(r[1]-y))),spread=mean(rows.map(r=>(r[1]-y)**2));
       return {b:price(1000*cov/variance),r2:spread>0?price(cov*cov/(variance*spread)):null};
     };
     const last=slope(pairs),mid=slope(mids);
@@ -1047,26 +1195,29 @@
     return out;
   }
   // Idea 3 summary for the selected or held contract. Display and journal only.
-  function queueView(s,a,c,made,byKey,books,m){
+  function queueView(s,a,c,made,byKey,books,m,pricing){
     const p=s.pos,side=p?p.rr:a?.side,strike=p?p.strike:a?.strike;
     const k=units(strike)&&rights.includes(side)?id(strike,side):null,qty=p?p.qty:a?.qty;
-    const h=!k?null:p?heldQuote(s,byKey,c,made):byKey.get(k)||null;
+    const h=!k?null:p?pricing.quote:byKey.get(k)||null;
     const mismatch=p&&h&&(p.key!==contract(s,h)||p.id!=null&&!h.offBand&&p.id!==h.id);
     const exit=mismatch?{...proceeds(null,qty,null,false),why:'Holding identity does not match the quote',source:null}:
       exitView(s,h,qty,k?c?.depth?.[k]:undefined,made,p?p.t_in:undefined);
-    const best=list=>list.reduce((x,e)=>!x||(e.rel??0)>(x.rel??0)?e:x,null);
-    const book=books.find(r=>r.k===k);
+    let book,strongestAny=null;
+    for(const r of books){
+      if(!book&&r.k===k)book=r;
+      if(r.strongest&&(!strongestAny||(r.strongest.rel??0)>(strongestAny.rel??0)))strongestAny=r.strongest;
+    }
     const cost=impact(s,h,qty,exit.walk);
     // docs/183 C-02. Profit for the held quantity on the account's own
     // basis, only where the displayed bids take all of it. The impact
     // what-if is never part of this figure.
     const leg=exit.verdict==='top'?exit.top:exit.verdict==='sweep'?exit.sweep:null;
-    const hb=p?heldBasis(p,qty,s.slice_limit):null;
+    const hb=pricing.basis;
     const result=!p?null:{...heldResult(hb,qty,leg?.gross??null,leg?.fees??null),via:leg?exit.verdict:null,
       why:leg?hb.kind==='unknown'?hb.why:null:'Displayed bids do not take the whole quantity'};
     return {k,qty:units(qty)?qty:null,held:!!p,offBand:h?.offBand===true,exit,result,impact:cost,
       events:(book?.pulses||[]).slice(0,8),strongest:book?.strongest||null,
-      strongestAny:best(books.flatMap(r=>r.strongest?[r.strongest]:[])),
+      strongestAny,
       tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?
         (s.now?.slice(0,10)>='2026-12-29'?'Full visible quantity':'Verified bid'):'Top bid only'};
   }
@@ -1141,21 +1292,26 @@
       const raw=source?.context;
       // Older files stamped OI with last-trade time. Never trust such rows.
       const c=raw&&{...raw,made:source.made,oi:raw.oiClock==='field'?raw.oi:null};
-      const q=bookEvents(c,prev,events,t,source?.made,signedPrints(heroMap(s)));prev=q.now;
+      const byKey=heroMap(s);
+      const q=bookEvents(c,prev,events,t,source?.made,signedPrints(byKey));prev=q.now;
       const wall=a.rows[4].reactions?.FUT;
       const present=!!raw;
       const old=hist.findLast(h=>h.t<=t-60&&t-h.t<=63);
       const terms=termView(c,t,s.atm,old),matched=termChanges(c,s,old);
       const market=stockContext(s,b?.day===s.now.slice(0,10)&&age(t,b.made,3.5)?b:null,c);
-      const byKey=heroMap(s),stress=scenarios(s,byKey,c,old);
+      // This record is local to a single sample. Never carry prices,
+      // expiry checks, quantities or costs between publications or books.
+      const pricing={remaining:minutesLeft(s),quote:entry?heldQuote(s,byKey,c,source?.made):null,
+        basis:entry?heldBasis(entry,entry.qty,s.slice_limit):null,targetQuote:null,targets:null};
+      const stress=projectScenarios(s,byKey,c,old,pricing.remaining);
       const rows=[];
       if(entry){
-        const h=heldQuote(s,byKey,c,source?.made),k=id(entry.strike,entry.rr);
-        rows.push(h?priceCandidate(s,h,a,c?.depth?.[k],wall,stress,source?.made,c?.terms?.[s.w0]?.[k]):
+        const h=pricing.quote,k=id(entry.strike,entry.rr);
+        rows.push(h?priceRow(s,h,a,c?.depth?.[k],wall,stress,source?.made,c?.terms?.[s.w0]?.[k],pricing):
           {k,q:entry.qty,why:'No unique fresh held quote or matched off-band book'});
       }else for(const k of desiredKeys){
         const h=byKey.get(k);
-        rows.push(h?priceCandidate(s,h,frame.candidates?.get(contract(s,h)),c?.depth?.[k],wall,stress,source?.made):
+        rows.push(h?priceRow(s,h,frame.candidates?.get(contract(s,h)),c?.depth?.[k],wall,stress,source?.made,undefined,pricing):
           {k,why:'No unique fresh quote'});
       }
       const sorted=rows.filter(r=>r.why==='Eligible for comparison').sort((x,y)=>y.adverse-x.adverse||x.friction-y.friction);
@@ -1253,13 +1409,13 @@
       const unavailable=ok(a.score)?null:!a.essential?'Need full top bid and matched 10s target response':
         a.coverage<75?'Covered weight below 75':'Selected queue evidence unavailable';
       // Idea 3 (docs 181): full-quantity exit, tracked price levels, impact what-if, six-model record.
-      const queue=queueView(s,a,c,source?.made,byKey,q.rows,microView);
+      const queue=queueView(s,a,c,source?.made,byKey,q.rows,microView,pricing);
       return {queue,counts,desiredKeys,reason:unavailable,comparison,series,markers,revision,ledger,peak,warnings,opinion,market,terms,matched,
         oiClock:c?.oiClock==='field'?'field':null,monthly:c?.monthly,weekly:s.w0,next:s.w1,
         distress:distress.slice(0,3),writers:oiRows.slice(0,12),writersSeen:oiRows.length,
         oiBasis:'Field OI against the same contract’s quote 60–63s earlier · display only · the poll change is scored once in the open-interest row',
         oiFacts:a.rows[3].facts??null,sellerFacts:a.rows[5].facts??null,
-        cost:costContext(s,byKey,entry?[id(entry.strike,entry.rr)]:desiredKeys),
+        cost:costRows(s,byKey,entry?[id(entry.strike,entry.rr)]:desiredKeys,pricing),
         costBasis:entry?(entry.true_fill===true?'Account fill and booked buy charge against the displayed bid · modelled sell charges':
           'Held fill and quantity against the displayed bid · source reference price, modelled charges'):'One lot at the displayed ask and bid · not a full-size sweep',
         rank:sorted.length?null:{reason:entry?'A position is held · ranking compares flat candidates only':

@@ -18,7 +18,8 @@
     ['position','Open interest',12], ['structure','Support & resistance',15], ['sellers','Seller pressure · wing IV proxy',8]
   ];
   const valid = Number.isFinite;
-  const split=rows=>rows.map(x=>[Math.max(x.points,0)+x.overlap,Math.max(-x.points,0)+x.overlap,x.budget*x.quality]);
+  const portion=x=>[Math.max(x.points,0)+x.overlap,Math.max(-x.points,0)+x.overlap,x.budget*x.quality];
+  const split=rows=>rows.map(portion);
   const sideName = side => side === 'CE' ? 'call' : 'put';
   // Number(x.toFixed(d)) without printing and parsing the number again. The scaled value
   // must be clearly nearer one integer; a near tie, a huge or a non-finite number takes the old way.
@@ -183,7 +184,9 @@
   // missing members. One row per EXPECTED book, so an absent or unverifiable
   // book is named as unknown instead of silently reading as "none against".
   // A row says what a book holds now. It is never a fresh signal or a veto.
-  function peerView(s) {
+  // Parenthesized function expressions let V8 prepare first-fill code
+  // at setup. No function is called and no market state is created here.
+  const peerView=(function peerView(s) {
     const p=s?.pos, c=s?.conductor, a=c?.alignment;
     if(!p || s.champion!=='conductor' || p.unresolved || p.adjustment || p.stale ||
        s.blackout?.on || c?.inputs?.paused || s.phase==='CLOSED' ||
@@ -242,7 +245,7 @@
     }
     const unknown=rows.filter(r=>r.state==='unavailable').length;
     return {state:unknown?'partial':'complete',src:p.src,declared,rows,known:rows.length-unknown,expected:rows.length};
-  }
+  });
   const peers=s=>{ try { return peerView(s); } catch { return {state:'unavailable'}; } };
   // HH:MM:SS of an engine time, from this publication's own clock.
   function stamp(s,t) {
@@ -685,12 +688,13 @@
       return size<.15 ? 0 : (z>0===(a.side==='CE')?1:-1)*(size>=.35?1:CALL.full.lean);
     }
   };
+  // Both lists are fixed by the frozen weights for this page/worker build.
+  const callIds=Object.keys(CALL.weights),flatCallIds=callIds.filter(id=>!HELD_ONLY.has(id));
   // The total for the side of reading `a` (the held contract, or the candidate when flat).
   function callTotal(s,a,x) {
     const holding=!!s?.pos, rows=[];
     let sum=0,wsum=0,n=0,of=0;
-    for(const id of Object.keys(CALL.weights)){
-      if(HELD_ONLY.has(id) && !holding) continue;
+    for(const id of holding?callIds:flatCallIds){
       const w=CALL.weights[id];
       if(!(w>=0)) continue;
       const counted=w>0;            // weight 0: the row is returned with its value and enters nothing
@@ -775,8 +779,15 @@
   function callMark(s,a) {
     try {
       const c=callTotal(s,a,window.apexPanelData);
-      return {v:CALL.version,...(turned().length?{sw:turned()}:{}),b:c.bucket,total:num(c.total)?Number(c.total.toFixed(1)):null,n:c.n,of:c.of,
-        x:Object.fromEntries(c.rows.map(r=>[r.id,r.x==null?null:near(r.x,3)]))};
+      // Only this observer publication. Never reuse an earlier mark, even
+      // when quotes share the same second, contract or position.
+      const frame=window.observerInputs;
+      if(window.evidenceObserver && frame?.state===s && s.pos)
+        frame.heldCall={reading:a,panel:window.apexPanelData,value:c};
+      const x={};
+      for(const r of c.rows)x[r.id]=r.x==null?null:near(r.x,3);
+      return {v:CALL.version,...(changedSwitches.length?{sw:turned()}:{}),b:c.bucket,
+        total:num(c.total)?near(c.total,1):null,n:c.n,of:c.of,x};
     } catch { return null; }
   }
   // No flicker. `prev` is the last shown value {key,at,value}. A valid value
@@ -817,7 +828,8 @@
   }
   // The switches standing on the recommended side, by name. Empty = the counting of before 25 Dec.
   const STANDS={SOLD_BOOKS_COUNT:true,CANCELLED_QUEUE_RULE:false,ANCHOR_BLOCKS_GRADE:true,LEVEL_HISTORY_REPAIR:false,REPEATED_OI_POLL_REPAIR:false};
-  const turned=()=>Object.keys(SWITCH).filter(k=>SWITCH[k]!==STANDS[k]);
+  const changedSwitches=Object.keys(SWITCH).filter(k=>SWITCH[k]!==STANDS[k]);
+  const turned=()=>changedSwitches.slice();
   // The six-row grade in words. "Mixed" read as a second verdict beside the one total (docs/194).
   const gradeWord=g=>g==='Mixed'?'No clear side':g;
   // The key a held value belongs to: the contract, the fill and the count of sales.
@@ -858,7 +870,7 @@
     catch { return {reason:'Input processing failed on this update.'}; }
   }
   function shared(s, side, stockFrame) {
-    const l=read(window.ApexLevels,s,side,{sideWatch:window.apexSideWatch,brief:stockFrame.brief});
+    const l=read(window.ApexLevels,s,side,{sideWatch:window.apexSideWatch,brief:stockFrame.brief,levelFrame:stockFrame.levelFrame});
     return {anchor:l.anchor || {reason:l.reason}, structure:l.structure || {reason:l.reason},
       stocks:read(window.ApexStocks,s,side,stockFrame)};
   }
@@ -875,16 +887,69 @@
     // Legacy observations can omit both IDs. One missing endpoint is ambiguous.
     return a===undefined && b===undefined || Number.isSafeInteger(a) && a>=0 && a===b;
   }
-  function evaluate(s, side, strike, base,display,flows,kept,brief) {
+  // On a wide publication, resolve all raw contract and token conflicts
+  // once. This differs from the narrower flow map. A malformed row still
+  // invalidates a matching token, and duplicate contracts stay ambiguous.
+  const candidateLimit=16;
+  function quoteIndex(rows) {
+    const CE=new Map(),PE=new Map(),ids=new Map();
+    for(let i=0;i<rows.length;i++){
+      const row=rows[i];
+      if(!row)continue;
+      const side=row.rr==='CE'?CE:row.rr==='PE'?PE:null;
+      // Only the candidate prefix needs an index. Look through the tail
+      // for conflicts, including tokens on malformed and opposite rows.
+      if(side){
+        if(side.has(row.strike))side.set(row.strike,null);
+        else if(i<candidateLimit)side.set(row.strike,row);
+      }
+      if(Number.isSafeInteger(row.id) && row.id>=0){
+        const seen=ids.get(row.id);
+        if(seen!==undefined && seen!==row)ids.set(row.id,null);
+        else if(i<candidateLimit)ids.set(row.id,row);
+      }
+    }
+    return {CE,PE,ids};
+  }
+  function evaluate(s, side, strike, base,display,flows,kept,brief,index) {
     // The presentation total is rounded to rupees. Use the same paise and
     // full lots as config.all_in_lots. Older publishers omit capital_exact.
     const pos=s.pos, lot=s.lot_size, book=s.book;
     const capital=book?.capital_exact===undefined ? book?.capital : book.capital_exact;
-    const matches=s.heroes?.filter(r=>r?.rr===side && r.strike===strike);
-    const h=matches?.length===1?matches[0]:null;
+    // A duplicate invalidates the contract even when the two rows look
+    // identical. Distinguish it from absence for the off-band held quote.
+    let h=null, matched=false;
+    // Held positions have one known token. Check its uniqueness alongside
+    // the raw contract scan, including malformed and opposite-side rows.
+    // A token mismatch still takes the original independent validation.
+    const token=pos?.id;
+    let tokenRow,conflict=false;
+    const indexed=index && (side==='CE'||side==='PE') && Number.isFinite(strike) && index[side].has(strike);
+    if(indexed){
+      const row=index[side].get(strike);
+      matched=row!==undefined;
+      h=row??null;
+    }else if(Array.isArray(s.heroes)){
+      for(const row of s.heroes){
+        if(token!==undefined && row?.id===token){
+          if(tokenRow!==undefined && tokenRow!==row)conflict=true;
+          tokenRow=row;
+        }
+        if(row?.rr!==side || row.strike!==strike)continue;
+        if(matched){h=null;break;}
+        h=row;matched=true;
+      }
+    }else if(s.heroes!=null){
+      // Preserve the non-array path, including refusing malformed sources.
+      const rows=s.heroes.filter(r=>r?.rr===side && r.strike===strike);
+      matched=!!rows?.length;
+      h=rows?.length===1?rows[0]:null;
+    }
     const quote=h && (h.key===undefined || h.key===contract(s,side,strike)) &&
       (h.expiry===undefined || h.expiry===s.w0) && (h.id===undefined ||
-        Number.isSafeInteger(h.id) && h.id>=0 && !s.heroes.some(r=>r!==h && r?.id===h.id)) ? h : null;
+        Number.isSafeInteger(h.id) && h.id>=0 &&
+        (indexed?index.ids.get(h.id)===h:tokenRow===h && token===h.id ? !conflict :
+          !s.heroes.some(r=>r!==h && r?.id===h.id))) ? h : null;
     const ask=quote?.ask, paise=Math.round(ask*100);
     const qty=pos ? pos.qty : valid(capital) && capital>0 && Number.isSafeInteger(lot) && lot>0 && valid(ask) && paise>0
       ? Math.floor(Math.abs(ask*100-paise)>1e-7 ? capital/(lot*ask) : Math.round(capital*100)/(lot*paise))*lot : null;
@@ -894,7 +959,7 @@
       Number.isSafeInteger(pos.strike) && pos.strike>0 && pos.strike===strike &&
       pos.key===contract(s,side,strike) && (!pos.expiry||pos.expiry===s.w0);
     const unavailable={reason:f.reason || 'The selected contract has no matching current quote.'};
-    const carried=same&&pos&&!matches?.length&&f.flow?.strike===strike&&f.flow.heldQuote;
+    const carried=same&&pos&&!matched&&f.flow?.strike===strike&&f.flow.heldQuote;
     const heldQuote=carried&&carried.id===pos.id&&carried.key===pos.key?carried:null;
     const offBand=pos && !quote && !heldQuote && Math.abs(s.atm-strike)>100;
     const flow=offBand ? {reason:'Held strike outside ATM ±100. A separate depth estimate cannot qualify the live queue.'}
@@ -927,7 +992,8 @@
     if(quote)result.quoteId=quote.id;
     if(!holdReason && heldQuote){result.quoteId=heldQuote.id;result.heldQuote=heldQuote;}
     if(!holdReason && (quote||heldQuote) && flow.flowProof)result.flowProof=flow.flowProof;
-    if(!slim && !brief) result.text=describe(result);
+    if(!slim && !brief && !(pos && window.observerInputs?.state===s && window.observerInputs.deferHeldText))
+      result.text=describe(result);
     return result;
   }
 
@@ -1027,23 +1093,31 @@
     // or before the sale, written only when the matching closed trade exists.
     const stageKinds=['fill','first','verified','decision','close'];
     const FILL_LAG=2, EVENT_AGE=5, SEEN=120, PARK_S=900;
-    function shot(r,s,sequence,worker) {
-      return {at:r.at,clock:r.clock,sequence,worker,split:split(r.rows),net:r.net,lo:r.lo??null,hi:r.hi??null,coverage:r.coverage,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],score:r.score,grade:r.grade,
-        gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,factors:r.rows.map(x=>x.quality?x.points:null),
-        quality:r.rows.map(x=>valid(x.quality)?Number(x.quality.toFixed(4)):0),
-        why:r.rows.map(x=>x.quality?(x.scope||'').slice(0,48):(x.reason||'').slice(0,48)),
+    // Parenthesized function expressions let V8 prepare first-fill code
+    // at setup. No function is called and no market state is created here.
+    const shot=(function shot(r,s,sequence,worker) {
+      // Keep independent arrays while visiting each source row just once.
+      const votes=[],factors=[],quality=[],why=[];
+      for(const x of r.rows){
+        votes.push(portion(x));
+        factors.push(x.quality?x.points:null);
+        quality.push(valid(x.quality)?near(x.quality,4):0);
+        why.push(x.quality?(x.scope||'').slice(0,48):(x.reason||'').slice(0,48));
+      }
+      return {at:r.at,clock:r.clock,sequence,worker,split:votes,net:r.net,lo:r.lo??null,hi:r.hi??null,coverage:r.coverage,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],score:r.score,grade:r.grade,
+        gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,factors,quality,why,
         qty:r.qty??null,bidQty:r.bidQty??null,essential:r.essential===true,
         pending:r.pending===true,counter:r.counter===true,
         peers:r.context?.peers??null,controller:r.context?.controller?.plan??null,mark_stale:!!s.pos?.mark_stale,
         // docs/187 item 6: the one call as it stood at this reading. Display record only.
         call:callMark(s,r),
         capturedBy:window.evidenceObserver?'observer':'tab'};
-    }
-    function saveStages(s) {
+    });
+    const saveStages=(function saveStages(s) {
       revision++;
       if (s.mode!=='live') return;
-      try { window.sessionStorage.setItem(scope+'#stages',JSON.stringify([...stages])); } catch { /* memory only */ }
-    }
+      try { window.sessionStorage?.setItem(scope+'#stages',JSON.stringify([...stages])); } catch { /* memory only */ }
+    });
     // The newest reading at or before an event. A reading after the event can
     // never explain it; none within EVENT_AGE seconds is recorded as a gap.
     function before(seen,t) {
@@ -1110,10 +1184,10 @@
     }
     // Called once per fresh publication. `current` is this publication's
     // reading of the held contract, or null when flat.
-    function stage(s,current,sequence,worker) {
+    function stage(s,current,sequence,worker,confirmed) {
       const p=s.pos;
-      const live=p && !p.adjustment && matchesFill(s,p) && current && current.at===s.published_s &&
-        current.side===p.rr && current.strike===p.strike ? identity(p) : null;
+      const live=p && !p.adjustment && current && current.at===s.published_s &&
+        current.side===p.rr && current.strike===p.strike ? confirmed : null;
       let changed=false;
       if(held && held.id!==live) {
         parked.set(held.id,{seen:held.seen,left:s.published_s});
@@ -1158,7 +1232,7 @@
     }
     // Resolve pre-trigger observations by event time. A delayed observer
     // cannot displace a fresher tab record. Retain the original if corrected.
-    function record(id,row) {
+    const record=(function record(id,row) {
       const prior=records.get(id);
       if(prior && (prior.at>row.at || prior.at===row.at &&
          (prior.capturedBy==='observer'||row.capturedBy!=='observer')))return false;
@@ -1169,17 +1243,17 @@
       records.set(id,row);
       while(records.size>32) records.delete(records.keys().next().value);
       return true;
-    }
-    function persist(s) {
+    });
+    const persist=(function persist(s) {
       if (s.mode==='live') {
-        try { window.sessionStorage.setItem(scope,JSON.stringify([...records])); } catch { /* memory only */ }
+        try { window.sessionStorage?.setItem(scope,JSON.stringify([...records])); } catch { /* memory only */ }
       }
-    }
-    function pin(s,p) {
-      const id=identity(p);
+    });
+    const pin=(function pin(s,p,confirmed) {
+      const id=confirmed??identity(p);
       if (id===active) return;
       const t=p.trigger_t;
-      if (!matchesFill(s,p)) return;
+      if (confirmed===undefined && !matchesFill(s,p)) return;
       const f=frames.findLast(frame=>frame.at<=t && t-frame.at<=1.25 && frame.data.has(p.key));
       const r=f?.data.get(p.key);
       // Compact closed-trade summaries omit row IDs. A current position
@@ -1192,7 +1266,7 @@
       if(record(id,{at,clock,score,grade,text,coverage,qty,factors,split:split(r.rows),lead:t-at,levelRoom:[r.rows[4].remainingFor??null,r.rows[4].remainingAgainst??null],
           gradeVersion:r.gradeVersion,strictGrade:r.strictGrade,essential:r.essential,pending:r.pending,counter:r.counter,
         capturedBy:window.evidenceObserver?'observer':'tab'}))persist(s);
-    }
+    });
     function finish(s) {
       if(!valid(s.published_s)||s.published_s<=0||typeof s.now!=='string')return;
       switchSession(s);
@@ -1223,7 +1297,7 @@
         if(last!==0 || !recovery.soft && !recovery.hard) interrupt('paused',now);
         const a=assess({},false,true);
         return {current:{...a,side:pos?.rr||side,strike:pos?.strike??selected??s.atm,
-          text:'Market data unavailable. Waiting for a fresh observation.'},other:null,reviews:review(s)};
+          text:'Market data unavailable. Waiting for a fresh observation.'},other:null,reviews:nextReviews(s)};
       }
       const key=[s.reconnects,s.blackout?.gaps_today].join('/');
       if (last && now-last>4.5) interrupt('gap');
@@ -1231,12 +1305,31 @@
       stream=key; expiry=s.w0;
       const fresh=now!==last;
       last=now;
-      if (pos && !pos.adjustment) { pin(s,pos); active=identity(pos); } else active='';
-      const trades=(s.trades || []).filter(t=>!t.adjustment);
-      if (fresh) for (const t of trades.slice(0,3)) pin(s,t);
+      // One publication, one validated fill identity for pinning, stage
+      // capture and the detached review. Never carry validity over to the
+      // next quote. Even an invalid position keeps the original active key.
+      let confirmed=null;
+      if(pos && !pos.adjustment){
+        const id=identity(pos);
+        if(matchesFill(s,pos)){
+          confirmed=id;
+          if(frames.length)pin(s,pos,id);
+        }
+        active=id;
+      }else active='';
+      if (fresh && frames.length) {
+        let n=0;
+        for (const t of s.trades || []) {
+          if(t.adjustment)continue;
+          pin(s,t);
+          if(++n===3)break;
+        }
+      }
       const focus=pos?.rr || side;
       const strike=pos?.strike ?? selected ?? s.atm;
-      const stockFrame={brief:!!brief}, kept=new Map();
+      // Flat publications share weighted rows across candidates. A held
+      // publication has only one contract, so no row is reused.
+      const stockFrame={brief:!!brief,levelFrame:!pos?{}:null}, kept=pos?null:new Map();
       const base=shared(s,focus,stockFrame);
       // Prepare once for both sides and every possible pre-trigger contract.
       let flows=window.ApexFlows;
@@ -1246,38 +1339,53 @@
           flows=(_,rr,aux)=>batch(rr,aux);
         }
       }catch{flows=null;}
-      const current=evaluate(s,focus,strike,base,true,flows,kept,brief);
+      const index=!pos && fresh && Array.isArray(s.heroes) && s.heroes.length>candidateLimit ? quoteIndex(s.heroes) : null;
+      const current=evaluate(s,focus,strike,base,true,flows,kept,brief,index);
       let other=null;
       if (!pos) {
         const opp=focus==='CE'?'PE':'CE', otherBase=shared(s,opp,stockFrame);
         // Keep a display matrix for each ATM side in observer snapshots.
-        other=evaluate(s,opp,s.atm,otherBase,!!window.evidenceObserver,flows,kept,brief);
+        other=evaluate(s,opp,s.atm,otherBase,!!window.evidenceObserver,flows,kept,brief,index);
         if(!other.text && !brief)other.text=describe(other);
         if (fresh) {
           const data=new Map();
-          for (const h of (s.heroes || []).slice(0,16)) {
+          const candidates=(s.heroes || []).slice(0,candidateLimit);
+          // These exact source rows are sufficient for a later pre-signal
+          // vector. Every candidate's first matching quote is in this prefix.
+          if(window.observerInputs?.state===s)window.observerInputs.candidateRows=candidates;
+          for (const h of candidates) {
             if (!['CE','PE'].includes(h?.rr) || !valid(h.strike)) continue;
             const view=h.rr===focus ? current : other;
             // Only visible readings need a copy of the two anchor tables.
-            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept);
+            const r=h.strike===view.strike ? view : evaluate(s,h.rr,h.strike,h.rr===focus ? base : otherBase,false,flows,kept,undefined,index);
             data.set(contract(s,h.rr,h.strike),r);
           }
           frames.push({at:now,data});
         }
       }
       frames=pos ? [] : frames.filter(f=>now-f.at<=5).slice(-192);
-      if (fresh) { try { stage(s,pos?current:null,sequence,worker); } catch { /* the reading itself is unaffected */ } }
-      const reviews=review(s);
+      if (fresh) { try { stage(s,pos?current:null,sequence,worker,confirmed); } catch { /* the reading itself is unaffected */ } }
+      const reviews=nextReviews(s,confirmed);
       // The journal already evaluated the contracts in this publication.
       // A repeated paint must never borrow a candidate from another instant.
       const newest=frames.at(-1);
       return {current,other,reviews,candidates:!pos && newest?.at===now ? newest.data : null};
     }
+    const oneReview=(function oneReview(s,trade,id=matchesFill(s,trade)?identity(trade):null) {
+      return {trade,entry:id===null?undefined:records.get(id),held:trade===s.pos,
+        stages:id===null?undefined:stages.get(id)};
+    });
+    function nextReviews(s,confirmed) {
+      // The detached sampler and its evidence row read only the open
+      // review. Keep the full journal, pinning and sale processing above.
+      if(window.evidenceObserver && window.observerInputs?.state===s)
+        return s.pos && !s.pos.adjustment?[oneReview(s,s.pos,confirmed)]:[];
+      return review(s);
+    }
     function review(s) {
       switchSession(s);
       return [...(s.pos && !s.pos.adjustment?[s.pos]:[]),...(s.trades||[]).filter(t=>t && !t.adjustment).slice(0,25)]
-        .map(trade=>({trade,entry:matchesFill(s,trade)?records.get(identity(trade)):undefined,held:trade===s.pos,
-          stages:matchesFill(s,trade)?stages.get(identity(trade)):undefined}));
+        .map(trade=>oneReview(s,trade));
     }
     function journal(){ return {scope,entries:[...records],stages:[...stages]}; }
     // Another source's stages fill only what this one lacks. A stage that is

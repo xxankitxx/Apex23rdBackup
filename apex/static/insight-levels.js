@@ -123,10 +123,34 @@
   // This is also levels.interrupt(), the model's call for a reconnect, gap,
   // blackout, feed not LIVE, paused inputs or an unresolved held position.
   function pause() { for(const d of [...desks.values(),...cross.values()]) d.hold=true; }
-  function observe(s, now, px, id='FUT', ctx=null) {
+  // A desk resets on a true rewind and does not sample a late print.
+  // Its observations therefore expire in insertion order, including
+  // gap failures. Keep the private arrays until an entry actually expires.
+  function expire(events, now) {
+    let n=0;
+    while(n<events.length && now-events[n].t>=HORIZON)n++;
+    if(n)events.splice(0,n);
+  }
+  function orderZones(zones, px) {
+    // Most charts stay in distance order between two prices. Keep the
+    // insertion order at equal distance (it decides the first match).
+    let kept=0, last=-1, ordered=true;
+    for(let i=0;i<zones.length;i++){
+      const z=zones[i];
+      if(!z.src.size && !z.reactions.length && !z.fails.length)continue;
+      const distance=Math.abs(px-z.p);
+      if(distance<last)ordered=false;
+      last=distance;
+      zones[kept++]=z;
+    }
+    if(kept!==zones.length)zones.length=kept;
+    if(!ordered)zones.sort((a,b)=>Math.abs(px-a.p)-Math.abs(px-b.p));
+    if(kept>48)zones.length=48;
+  }
+  function observe(s, now, px, id='FUT', ctx=null, charts=desks) {
     const hard=[s.now.slice(0,10),s.w0,s.mode].join('/');
     const soft=[s.reconnects,s.blackout?.gaps_today].join('/');
-    let d=desks.get(id);
+    let d=charts.get(id);
     // The feed accepts an exchange stamp up to two seconds older (feed_core.py px_ok).
     // A publication-clock rewind must never borrow a test from the future.
     const repaired=repair(), publication=s.published_s;
@@ -142,7 +166,7 @@
       const cause=!d?'start':d.hard!==hard?'session':rewind?'clock rewind':'stamp rewind';
       d = {hard,soft,t:-1,serial:0,zones:[],bars:[],diff:[],pair:null,hist:[],gaps:0,since:now,gapAt:null,cause,late:0,
         vol:new Map(),volS:0,ttq:null,book:new Map(),ladder:[],up:null,down:null,speed:null};
-      desks.set(id,d);
+      if(charts===desks)charts.set(id,d);
     } else if (d.soft !== soft || now - d.t > 5 && !ctx?.heard || d.hold) {
       // Reconnect or gap. Unseen prices cannot resolve a retest, so every
       // rolling input restarts. A level that held on one side and is now
@@ -174,8 +198,8 @@
     d.speed = now - d.hist[0][0] >= 2 ? (px - d.hist[0][1]) / (now - d.hist[0][0]) : null;
     function add(level, kind, until=Infinity) {
       if (!valid(level)) return null;
-      const match = d.zones.find(z => Math.abs(z.p - level) <= z.w+w);
-      if (match) {
+      for(const match of d.zones) {
+        if(!(Math.abs(match.p-level)<=match.w+w))continue;
         if (match.src.get(kind) !== Infinity) match.src.set(kind,until);
         return match;
       }
@@ -197,8 +221,8 @@
     // level without first testing it from outside the band earns nothing.
     for (const z of d.zones) {
       const distance = px - z.p;
-      z.reactions = z.reactions.filter(r => now - r.t < HORIZON);
-      z.fails = z.fails.filter(r => now - r.t < HORIZON);
+      expire(z.reactions,now);
+      expire(z.fails,now);
       if (z.touch !== null) {
         if (distance * z.arm >= 2.5 * z.w && now - z.touch <= 90) {
           record(z,z.arm,Math.abs(distance),now-z.touch);
@@ -230,9 +254,9 @@
     }
     // Standing sources are restated every second. A source that has moved
     // away or is no longer published leaves the level it created.
-    const cur=[];
-    const near=(name,level)=>{ if (valid(level) && Math.abs(level - px) <= px * .02) cur.push([name,level]); };
+    const cur=future?[]:null;
     if(future){
+      const near=(name,level)=>{ if (valid(level) && Math.abs(level - px) <= px * .02) cur.push([name,level]); };
       d.inputs={oi:false,avwap:false,depth:false,volume:d.volS >= 300,prior:false};
       cur.push(['session high',s.fut_hi],['session low',s.fut_lo],['previous close',s.fut_prev]);
       // Index-quoted levels move to the futures chart by the live basis.
@@ -306,10 +330,18 @@
       }
     }
     const grid=crossChart?10**Math.floor(Math.log10(px*.005)):future?100:px<100?5:10;
-    cur.push(['round',Math.floor(px/grid)*grid],['round',Math.ceil(px/grid)*grid]);
-    for (const z of d.zones) for (const [name,until] of z.src)
-      if (until === Infinity ? !cur.some(c => c[0] === name && Math.abs(c[1] - z.p) <= z.w+w) : now >= until) z.src.delete(name);
-    for (const [name,level] of cur) add(level,name);
+    // Round numbers are the only standing sources shared by every chart.
+    // The 50 individual stocks need no arrays of futures-only sources.
+    const below=Math.floor(px/grid)*grid, above=Math.ceil(px/grid)*grid;
+    for (const z of d.zones) for (const [name,until] of z.src) {
+      const keep=until!==Infinity ? now<until : name==='round' ?
+        Math.abs(below-z.p)<=z.w+w || Math.abs(above-z.p)<=z.w+w :
+        cur?.some(c=>c[0]===name && Math.abs(c[1]-z.p)<=z.w+w);
+      if(!keep)z.src.delete(name);
+    }
+    if(cur)for (const [name,level] of cur) add(level,name);
+    add(below,'round');
+    add(above,'round');
     // Two complete 15-second buckets on each shoulder. A swing becomes
     // knowable only on closure of the second bucket to its right.
     const index = Math.floor(now / 15);
@@ -331,8 +363,7 @@
     b.n++;
     b.lo = Math.min(px,b.lo);
     b.hi = Math.max(px,b.hi);
-    d.zones = d.zones.filter(z => z.src.size || z.reactions.length || z.fails.length)
-      .sort((a,b) => Math.abs(px-a.p) - Math.abs(px-b.p)).slice(0,48);
+    orderZones(d.zones,px);
     // Strength is direction (how firmly the level is being defended now).
     // Evidence depth is how much resolved testing stands behind the level:
     // 1 - 0.5^(H + F + T/2). A failure ADDS depth while it cuts strength, so
@@ -341,25 +372,35 @@
     // Each break counts fully against the holds, each stall counts half.
     const weight=t=>Math.exp(-(now - t) / TAU);
     function rate(z, side) {
-      const r = z.reactions.filter(v => v.side === side), f = z.fails.filter(v => v.side === side);
-      let H=0, F=0, T=0, failed=0, stalled=0;
-      for (const x of r) H += weight(x.t);
-      for (const x of f) {
+      let H=0, F=0, T=0, failed=0, stalled=0, count=0, responseSum=0;
+      let known=null, last=null, lastTest=null;
+      // Keep the original summation order. In the stable chronological
+      // ordering, the last failure wins a tie with a hold at the same time.
+      for(const x of z.reactions){
+        if(x.side!==side)continue;
+        if(!count)known=x.t;
+        count++;last=x.t;
+        H+=weight(x.t);
+        responseSum=responseSum+.35*Math.min(x.travel/6,1)+.2/(1+x.delay/45);
+        if(!lastTest||x.t>=lastTest.t)lastTest=x;
+      }
+      for (const x of z.fails) {
+        if(x.side!==side)continue;
         if (x.kind === 'timeout') { T += weight(x.t); stalled++; }
         else { F += weight(x.t); failed++; }
+        if(!lastTest||x.t>=lastTest.t)lastTest=x;
       }
       const tests = H + F + .5 * T, distance = Math.abs(px - z.p);
-      const lastTest = [...r,...f].sort((a,b) => a.t - b.t).pop();
       const depth = tests ? 1 - Math.pow(.5,tests) : 0;
-      const out = {z, side, distance, count:r.length, failed, stalled, tests, known:r.length ? r[0].t : null,
+      const out = {z, side, distance, count, failed, stalled, tests, known,
         depth, reliability:depth, approach:lastTest?.speed ?? null, strength:null,
-        last:r.length ? r[r.length - 1].t : null,
+        last,
         lastTest:lastTest ? {t:lastTest.t, kind:lastTest.kind || 'held'} : null,
         visit:z.touch !== null && z.arm === side ? z.touch : null};
-      if (!r.length) return out;
-      const age = now - r[r.length - 1].t;
-      const response = r.reduce((sum,x) => sum + .35 * Math.min(x.travel / 6,1) + .2 / (1+x.delay/45),0) / r.length;
-      const defence = (.2 + .25 * Math.min(r.length / 3,1) + response) * Math.exp(-age / TAU) * H / (H + F + .5 * T);
+      if (!count) return out;
+      const age = now - last;
+      const response = responseSum / count;
+      const defence = (.2 + .25 * Math.min(count / 3,1) + response) * Math.exp(-age / TAU) * H / (H + F + .5 * T);
       out.strength = Math.round(100 * defence / (1 + distance / (6*z.w)));
       return out;
     }
@@ -380,7 +421,12 @@
     if (future) {
       // Every level on the chart, tested or not, nearest first. The next
       // obstacle in a direction is the nearest level strictly beyond price.
-      d.ladder = d.zones.map(z => rate(z,px >= z.p ? 1 : -1));
+      // At equality the ladder shows support even if this zone has
+      // also acted as resistance. Reuse only the matching side.
+      d.ladder = d.zones.map(z => {
+        const side=px>=z.p?1:-1, tested=side>0?d.sup:d.res;
+        return tested?.z===z ? tested : rate(z,side);
+      });
       d.up = d.ladder.find(v => v.z.p > px) || null;
       d.down = d.ladder.find(v => v.z.p < px) || null;
     }
@@ -419,7 +465,38 @@
   };
   const tallyOf=v=>v.count+' / '+v.failed+' / '+v.stalled;
   const lastSeen=v=>v.lastTest?stamp(v.lastTest.t)+' '+({held:'held',timeout:'stalled',gap:'broke unseen'}[v.lastTest.kind]||'broke'):null;
-  function structure(s,side,now,source,more) {
+  // Both directions print the same futures ladder. The frame belongs to
+  // one evidence calculation. Only the formatting is shared. Each result
+  // still has its own table, headers and row arrays.
+  function futuresTable(d,sigma,frame){
+    const saved=frame?.futuresTable;
+    if(saved && saved.ladder===d.ladder && saved.sigma===sigma){
+      const t=saved.table;
+      return {title:t.title,note:t.note,head:t.head.slice(),rows:t.rows.map(r=>r.slice())};
+    }
+    const lost=[['oi','OI walls'],['avwap','AVWAP lines'],['depth','futures depth'],['volume','volume nodes (5 min of watching)']]
+      .filter(([k])=>!d.inputs[k]).map(([,name])=>name);
+    if(!d.inputs.prior)lost.push('prior-session high and low (not published)');
+    const high=[],low=[];
+    for(const v of d.ladder){
+      const group=v.z.p>d.px?high:low;
+      if(group.length<6)group.push(v);
+      if(high.length===6&&low.length===6)break;
+    }
+    const pick=high.concat(low).sort((a,b)=>b.z.p-a.z.p);
+    const table={title:'Nifty futures levels',
+      note:'Futures '+price(d.px)+(sigma?' · σ = '+price(sigma)+' pts per 15 s':' · volatility unavailable, distances in points only')+
+        ' · zone half-width '+price(d.w)+'. Only demonstrated levels score. Average-price lines and open-interest walls score in their own rows too. Failed = broken through, stalled = no escape in 90 s.'+
+        (lost.length?' Not available now · '+lost.join(', ')+'.':''),
+      head:['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Strength',
+        'Depth % · testing, not odds','Status'],
+      rows:pick.map(v=>[v.z.p,v.side>0?'support':'resistance',origin(v.z),stamp(v.z.created),v.distance,
+        sigma?v.distance/sigma:null,tallyOf(v),lastSeen(v),v.approach,v.strength,
+        Math.round(100*v.depth),standing(v)])};
+    if(frame)frame.futuresTable={ladder:d.ladder,sigma,table};
+    return table;
+  }
+  function structure(s,side,now,source,more,frame) {
     let pos=0,neg=0,quality=0,matched=0,available=0,resolved=0;
     let coveredFor=0,coveredAgainst=0,demonstrated=0;
     const items=[],tested=[],active=new Set(),badges=[],tables=[],premiums=[];
@@ -518,20 +595,7 @@
         badges.push({text:'Watch restarted '+stamp(d.gapAt)+' after a gap · levels kept, retests restart',tone:'need'});
       const visiting=d.ladder.find(v=>v.visit!==null);
       if(visiting)badges.push({text:'Visit open at '+whole(visiting.z.p)+' since '+stamp(visiting.visit)+' · unresolved, no credit yet',tone:'need'});
-      const lost=[['oi','OI walls'],['avwap','AVWAP lines'],['depth','futures depth'],['volume','volume nodes (5 min of watching)']]
-        .filter(([k])=>!d.inputs[k]).map(([,name])=>name);
-      if(!d.inputs.prior)lost.push('prior-session high and low (not published)');
-      const pick=[...d.ladder.filter(v=>v.z.p>d.px).slice(0,6),...d.ladder.filter(v=>v.z.p<=d.px).slice(0,6)]
-        .sort((a,b)=>b.z.p-a.z.p);
-      tables.push({title:'Nifty futures levels',
-        note:'Futures '+price(d.px)+(sigma?' · σ = '+price(sigma)+' pts per 15 s':' · volatility unavailable, distances in points only')+
-          ' · zone half-width '+price(d.w)+'. Only demonstrated levels score. Average-price lines and open-interest walls score in their own rows too. Failed = broken through, stalled = no escape in 90 s.'+
-          (lost.length?' Not available now · '+lost.join(', ')+'.':''),
-        head:['Level','Side','Source','Found','Dist pts','Dist σ','Held / failed / stalled','Last test','Approach pts/s','Strength',
-          'Depth % · testing, not odds','Status'],
-        rows:pick.map(v=>[v.z.p,v.side>0?'support':'resistance',origin(v.z),stamp(v.z.created),v.distance,
-          sigma?v.distance/sigma:null,tallyOf(v),lastSeen(v),v.approach,v.strength,
-          Math.round(100*v.depth),standing(v)])});
+      tables.push(futuresTable(d,sigma,frame));
     }else{
       // A look without a fresh futures price is an unobserved interval for
       // that chart: its next sample restarts the rolling inputs and cannot
@@ -1308,6 +1372,8 @@
     return {through:data.through,rows};
   }
   function source(s) {
+    const frame=window.observerInputs;
+    if(frame && frame.state===s && frame.source)return frame.source;
     let b=null, a=null, route='waiting', rank=-1;
     const day=s.now.slice(0,10), when=s.published_s;
     if(s.mode==='live' && s.feed==='LIVE') {
@@ -1348,7 +1414,9 @@
         }
       }
     }
-    return {b,a,route};
+    const selected={b,a,route};
+    if(frame && frame.state===s)frame.source=selected;
+    return selected;
   }
   function mark(s,a,key,now) {
     const pair=a.marks?.[key];
@@ -1445,7 +1513,7 @@
       return display ? extend(fitted,k) : fitted;
     };
     // A verified premium mark does not need the previous two sessions of AVWAP history.
-    return {anchor:reading, structure:structure(s,side,now,first.source||first.pricesOnly,first)};
+    return {anchor:reading, structure:structure(s,side,now,first.source||first.pricesOnly,first,aux?.levelFrame)};
   }
   // Cross-market context reuses the retest algorithm on separate, bounded histories.
   // It must never mutate the primary S/R budget or increment a vote twice.
@@ -1454,16 +1522,14 @@
   levels.cross=(s,id,t,px)=>{
     if(!valid(px)||!valid(t)||t>s.published_s||s.published_s-t>5)return null;
     const token='cross:'+id;
-    const desk=cross.get(token);
-    if(desk)desks.set(token,desk);
-    try{
-      const d=observe(s,Math.floor(t),px,token);
-      if(!d)return null;
-      if(cross.size>=128 && !cross.has(token))cross.delete(cross.keys().next().value);
-      cross.set(token,d);
-      const zone=z=>z?{level:z.z.p,count:z.count,strength:z.strength}:null;
-      return {price:d.px,support:zone(d.sup),resistance:zone(d.res)};
-    }finally{desks.delete(token);}
+    // Cross desks always live in their own map. Avoid inserting and
+    // deleting every cash chart in the main weekly-options map each second.
+    const d=observe(s,Math.floor(t),px,token,null,cross);
+    if(!d)return null;
+    if(cross.size>=128 && !cross.has(token))cross.delete(cross.keys().next().value);
+    cross.set(token,d);
+    const zone=z=>z?{level:z.z.p,count:z.count,strength:z.strength}:null;
+    return {price:d.px,support:zone(d.sup),resistance:zone(d.res)};
   };
   levels.reset = ()=>{cross.clear();reset();};
   // An interruption is not a new session (docs 183 C-01). Every chart's next

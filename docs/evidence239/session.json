@@ -1,0 +1,704 @@
+{
+  "day": "2026-12-29",
+  "sourceBuild": {
+    "26f75778a0a766fa657bd665": 22541
+  },
+  "limits": {
+    "gaps": 170,
+    "ageRejected": 19,
+    "seqResets": 0,
+    "reordered": 0,
+    "inputRejected": 0,
+    "detailFailures": 0,
+    "snapshotFailures": 0,
+    "dropped": 0,
+    "backlog": 15,
+    "packetErrors": 0
+  },
+  "delaysMs": {
+    "flat": {
+      "n": 21322,
+      "p50": 185.95,
+      "p95": 391.978,
+      "p99": 605.161,
+      "peak": 2426.378
+    },
+    "held": {
+      "n": 1219,
+      "p50": 178.901,
+      "p95": 350.461,
+      "p99": 604.314,
+      "peak": 1755.962
+    }
+  },
+  "trades": [
+    {
+      "fill": "09:33:37.647",
+      "first": "09:33:37.647",
+      "initialGaps": 32,
+      "initialAgeRejected": 2,
+      "gapIncrease": 0,
+      "ageRejectedIncrease": 0,
+      "peakMs": 767.142,
+      "peakAt": "09:33:37.647",
+      "peakReceived": "09:33:38.415",
+      "last": "09:40:47.369",
+      "delaysMs": {
+        "n": 432,
+        "p50": 154.959,
+        "p95": 318.291,
+        "p99": 401.495,
+        "peak": 767.142
+      },
+      "firstSeq": 24508,
+      "lastSeq": 26084,
+      "peakSeq": 24508
+    },
+    {
+      "fill": "11:21:24.734",
+      "first": "11:21:24.734",
+      "initialGaps": 74,
+      "initialAgeRejected": 8,
+      "gapIncrease": 15,
+      "ageRejectedIncrease": 1,
+      "peakMs": 1755.962,
+      "peakAt": "11:32:25.313",
+      "peakReceived": "11:32:27.069",
+      "last": "11:34:27.240",
+      "delaysMs": {
+        "n": 787,
+        "p50": 190.821,
+        "p95": 373.114,
+        "p99": 826.093,
+        "peak": 1755.962
+      },
+      "firstSeq": 48838,
+      "lastSeq": 51662,
+      "peakSeq": 51228
+    }
+  ],
+  "largestPhase": {
+    "calc": 21,
+    "parse": 9,
+    "sample": 3,
+    "snapshot": 2
+  },
+  "host": {
+    "under600": {
+      "minutes": 242,
+      "deliveryMs": {
+        "n": 13281,
+        "p50": 218.04,
+        "p95": 427.274,
+        "p99": 679.866,
+        "peak": 2426.378
+      },
+      "engineMinutePublicationP95Ms": {
+        "n": 242,
+        "p50": 59.217,
+        "p95": 73.405,
+        "p99": 78.647,
+        "peak": 87.151
+      },
+      "slowHandlerEnds": 27
+    },
+    "600to1199": {
+      "minutes": 59,
+      "deliveryMs": {
+        "n": 3251,
+        "p50": 159.989,
+        "p95": 308.779,
+        "p99": 459.452,
+        "peak": 2321.699
+      },
+      "engineMinutePublicationP95Ms": {
+        "n": 59,
+        "p50": 37.291,
+        "p95": 53.73,
+        "p99": 57.511,
+        "peak": 57.511
+      },
+      "slowHandlerEnds": 6
+    },
+    "1200plus": {
+      "minutes": 74,
+      "deliveryMs": {
+        "n": 4087,
+        "p50": 117.357,
+        "p95": 209.697,
+        "p99": 234.726,
+        "peak": 2312.424
+      },
+      "engineMinutePublicationP95Ms": {
+        "n": 74,
+        "p50": 5.914,
+        "p95": 18.699,
+        "p99": 28.686,
+        "peak": 28.686
+      },
+      "slowHandlerEnds": 0
+    }
+  },
+  "slow": [
+    {
+      "time": "09:23:05.668",
+      "ms": 1260,
+      "seq": 22232,
+      "phases": {
+        "parse": 4,
+        "files": 7,
+        "calc": 1056,
+        "sample": 144,
+        "row": 3,
+        "snapshot": 47
+      },
+      "other": 0,
+      "minute": 3043,
+      "medianMHz": 579,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "09:23:13.920",
+      "ms": 1819,
+      "seq": 22260,
+      "phases": {
+        "parse": 1392,
+        "files": 0,
+        "calc": 427
+      },
+      "other": 0,
+      "minute": 3043,
+      "medianMHz": 579
+    },
+    {
+      "time": "09:23:28.506",
+      "ms": 1473,
+      "seq": 22312,
+      "phases": {
+        "parse": 72,
+        "files": 114,
+        "calc": 866,
+        "sample": 85,
+        "row": 7,
+        "snapshot": 329
+      },
+      "other": 0,
+      "minute": null,
+      "medianMHz": null,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "09:23:36.710",
+      "ms": 8174,
+      "seq": 22314,
+      "phases": {
+        "parse": 74,
+        "files": 58,
+        "calc": 7832,
+        "sample": 78,
+        "row": 10,
+        "snapshot": 122
+      },
+      "other": 0,
+      "minute": 3044,
+      "medianMHz": 439,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "09:23:42.847",
+      "ms": 1185,
+      "seq": 22364,
+      "phases": {
+        "parse": 39,
+        "files": 18,
+        "calc": 165,
+        "sample": 848,
+        "row": 42,
+        "snapshot": 73
+      },
+      "other": 0,
+      "minute": 3044,
+      "medianMHz": 439,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "09:23:52.951",
+      "ms": 1586,
+      "seq": 22398,
+      "phases": {
+        "parse": 6,
+        "files": 37,
+        "calc": 995,
+        "sample": 241,
+        "row": 16,
+        "snapshot": 290
+      },
+      "other": 0,
+      "minute": 3044,
+      "medianMHz": 439,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "09:23:59.739",
+      "ms": 1131,
+      "seq": 22424,
+      "phases": {
+        "parse": 9,
+        "files": 31,
+        "calc": 820,
+        "sample": 120,
+        "row": 4,
+        "snapshot": 148
+      },
+      "other": 0,
+      "minute": 3044,
+      "medianMHz": 439,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "09:24:10.285",
+      "ms": 8848,
+      "seq": 22434,
+      "phases": {
+        "parse": 9,
+        "files": 103,
+        "calc": 478,
+        "sample": 7717,
+        "row": 6,
+        "snapshot": 535
+      },
+      "other": 0,
+      "minute": 3044,
+      "medianMHz": 439,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "10:05:02.404",
+      "ms": 3105,
+      "seq": 31708,
+      "phases": {
+        "parse": 264,
+        "files": 24,
+        "calc": 1767,
+        "sample": 1020,
+        "row": 11,
+        "snapshot": 19
+      },
+      "other": 0,
+      "minute": 3085,
+      "medianMHz": 920,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "10:05:13.770",
+      "ms": 2583,
+      "seq": 31742,
+      "phases": {
+        "parse": 2582
+      },
+      "other": 0,
+      "minute": 3085,
+      "medianMHz": 920
+    },
+    {
+      "time": "10:54:33.114",
+      "ms": 1029,
+      "seq": 42996,
+      "phases": {
+        "parse": 7,
+        "files": 9,
+        "calc": 29,
+        "sample": 6,
+        "row": 1,
+        "snapshot": 977
+      },
+      "other": 5,
+      "minute": 3135,
+      "medianMHz": 585,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "10:56:15.810",
+      "ms": 1074,
+      "seq": 43364,
+      "phases": {
+        "parse": 10,
+        "files": 11,
+        "calc": 935,
+        "sample": 50,
+        "row": 3,
+        "snapshot": 65
+      },
+      "other": 0,
+      "minute": 3136,
+      "medianMHz": 566,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:08:24.025",
+      "ms": 1108,
+      "seq": 46024,
+      "phases": {
+        "parse": 252,
+        "files": 257,
+        "calc": 515,
+        "sample": 32,
+        "row": 3,
+        "snapshot": 49
+      },
+      "other": 0,
+      "minute": 3148,
+      "medianMHz": 546,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:09:42.057",
+      "ms": 1216,
+      "seq": 46304,
+      "phases": {
+        "parse": 113,
+        "files": 127,
+        "calc": 702,
+        "sample": 161,
+        "row": 8,
+        "snapshot": 104
+      },
+      "other": 0,
+      "minute": 3150,
+      "medianMHz": 467,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:14:44.780",
+      "ms": 1456,
+      "seq": 47384,
+      "phases": {
+        "parse": 788,
+        "files": 34,
+        "calc": 502,
+        "sample": 48,
+        "row": 3,
+        "snapshot": 81
+      },
+      "other": 2,
+      "minute": 3155,
+      "medianMHz": 484,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:21:15.053",
+      "ms": 1578,
+      "seq": 48796,
+      "phases": {
+        "parse": 1493,
+        "files": 6,
+        "calc": 33,
+        "sample": 10,
+        "row": 15,
+        "snapshot": 20
+      },
+      "other": 3,
+      "minute": 3161,
+      "medianMHz": 912,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:32:25.601",
+      "ms": 1601,
+      "seq": 51222,
+      "phases": {
+        "parse": 88,
+        "files": 0,
+        "calc": 167,
+        "sample": 1283,
+        "row": 7,
+        "snapshot": 56
+      },
+      "other": 2,
+      "minute": 3172,
+      "medianMHz": 514,
+      "receivedAs": "held"
+    },
+    {
+      "time": "11:34:05.496",
+      "ms": 1054,
+      "seq": 51576,
+      "phases": {
+        "parse": 22,
+        "files": 31,
+        "calc": 586,
+        "sample": 366,
+        "row": 4,
+        "snapshot": 45
+      },
+      "other": 2,
+      "minute": 3174,
+      "medianMHz": 503,
+      "receivedAs": "held"
+    },
+    {
+      "time": "11:35:06.622",
+      "ms": 2139,
+      "seq": 51792,
+      "phases": {
+        "parse": 1091,
+        "files": 31,
+        "calc": 891,
+        "sample": 60,
+        "row": 4,
+        "snapshot": 62
+      },
+      "other": 2,
+      "minute": 3175,
+      "medianMHz": 473,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:37:41.967",
+      "ms": 3639,
+      "seq": 52346,
+      "phases": {
+        "parse": 60,
+        "files": 39,
+        "calc": 3487,
+        "sample": 18,
+        "row": 1,
+        "snapshot": 32
+      },
+      "other": 4,
+      "minute": 3178,
+      "medianMHz": 442,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "11:43:03.090",
+      "ms": 4019,
+      "seq": 53498,
+      "phases": {
+        "parse": 144,
+        "files": 0,
+        "calc": 3875
+      },
+      "other": 2,
+      "minute": 3183,
+      "medianMHz": 440
+    },
+    {
+      "time": "12:37:54.742",
+      "ms": 1043,
+      "seq": 65260,
+      "phases": {
+        "parse": 710,
+        "files": 83,
+        "calc": 117,
+        "sample": 58,
+        "row": 3,
+        "snapshot": 72
+      },
+      "other": 0,
+      "minute": 3238,
+      "medianMHz": 398,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "12:42:19.721",
+      "ms": 2030,
+      "seq": 66214,
+      "phases": {
+        "parse": 1650,
+        "files": 57,
+        "calc": 139,
+        "sample": 17,
+        "row": 2,
+        "snapshot": 164
+      },
+      "other": 3,
+      "minute": 3242,
+      "medianMHz": 738,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "13:08:46.369",
+      "ms": 1149,
+      "seq": 71820,
+      "phases": {
+        "parse": 16,
+        "files": 16,
+        "calc": 955,
+        "sample": 46,
+        "row": 10,
+        "snapshot": 106
+      },
+      "other": 0,
+      "minute": 3269,
+      "medianMHz": 430,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "13:52:18.244",
+      "ms": 2307,
+      "seq": 81086,
+      "phases": {
+        "parse": 375,
+        "files": 420,
+        "calc": 1088,
+        "sample": 190,
+        "row": 52,
+        "snapshot": 181
+      },
+      "other": 0,
+      "minute": 3312,
+      "medianMHz": 428,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "13:54:24.953",
+      "ms": 1698,
+      "seq": 81550,
+      "phases": {
+        "parse": 1219,
+        "files": 5,
+        "calc": 474
+      },
+      "other": 1,
+      "minute": 3314,
+      "medianMHz": 870
+    },
+    {
+      "time": "14:00:06.121",
+      "ms": 1309,
+      "seq": 82774,
+      "phases": {
+        "parse": 238,
+        "files": 3,
+        "calc": 1068
+      },
+      "other": 2,
+      "minute": 3320,
+      "medianMHz": 617
+    },
+    {
+      "time": "14:30:08.383",
+      "ms": 3412,
+      "seq": 89290,
+      "phases": {
+        "parse": 846,
+        "files": 76,
+        "calc": 2414,
+        "sample": 31,
+        "row": 2,
+        "snapshot": 42
+      },
+      "other": 1,
+      "minute": 3350,
+      "medianMHz": 441,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "14:51:21.603",
+      "ms": 1005,
+      "seq": 93806,
+      "phases": {
+        "parse": 26,
+        "files": 80,
+        "calc": 622,
+        "sample": 195,
+        "row": 18,
+        "snapshot": 65
+      },
+      "other": 0,
+      "minute": 3371,
+      "medianMHz": 473,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "14:53:49.468",
+      "ms": 1017,
+      "seq": 94324,
+      "phases": {
+        "parse": 139,
+        "files": 43,
+        "calc": 145,
+        "sample": 38,
+        "row": 4,
+        "snapshot": 648
+      },
+      "other": 0,
+      "minute": 3374,
+      "medianMHz": 390,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "15:06:09.721",
+      "ms": 1766,
+      "seq": 96946,
+      "phases": {
+        "parse": 29,
+        "files": 91,
+        "calc": 850,
+        "sample": 66,
+        "row": 4,
+        "snapshot": 726
+      },
+      "other": 1,
+      "minute": 3386,
+      "medianMHz": 443,
+      "receivedAs": "flat"
+    },
+    {
+      "time": "15:21:33.168",
+      "ms": 1746,
+      "seq": 100214,
+      "phases": {
+        "parse": 1416,
+        "files": 0,
+        "calc": 329
+      },
+      "other": 0,
+      "minute": null,
+      "medianMHz": null
+    },
+    {
+      "time": "15:27:03.825",
+      "ms": 1510,
+      "seq": 101380,
+      "phases": {
+        "parse": 80,
+        "files": 0,
+        "calc": 1429
+      },
+      "other": 0,
+      "minute": 3407,
+      "medianMHz": 408
+    },
+    {
+      "time": "15:28:08.619",
+      "ms": 1341,
+      "seq": 101606,
+      "phases": {
+        "parse": 136,
+        "files": 0,
+        "calc": 1205
+      },
+      "other": 5,
+      "minute": 3408,
+      "medianMHz": 413
+    },
+    {
+      "time": "15:30:02.793",
+      "ms": 1036,
+      "seq": 102010,
+      "phases": {
+        "parse": 82,
+        "files": 164,
+        "calc": 667,
+        "sample": 34,
+        "row": 3,
+        "snapshot": 85
+      },
+      "other": 0,
+      "minute": 3410,
+      "medianMHz": 501
+    }
+  ]
+}

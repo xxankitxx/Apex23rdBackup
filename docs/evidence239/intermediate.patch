@@ -1,0 +1,35 @@
+--- a/apex/session_evidence.cjs
++++ b/apex/session_evidence.cjs
+@@ -664,7 +664,8 @@
+       panelData(s,sec);
+       // Exactly one immutable publication. Share input validation between
+       // consumers, never account decisions, quote sizes or execution prices.
+-      win.observerInputs={state:s,heroes:null,quotes:null,source:null,candidateRows:null,heldCall:null};
++      win.observerInputs={state:s,heroes:null,quotes:null,source:null,candidateRows:null,heldCall:null,
++        deferHeldText:!!s.pos && wrote===sec};
+       const f=calc.next(s,'CE',null,seq,worker,repeat);
+       // Every accepted publication, including a change between journal seconds.
+       // Persist both summaries with the next ordinary snapshot.
+@@ -679,6 +680,10 @@
+       // this second already produced a market sample. detailLogged below still
+       // prevents a duplicate detail record for the same trade and wall second.
+       if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision && !paperDirty)return;
++      // A same-second fill, new stage or paper event still needs the full
++      // paragraph. Scores, histories, marks and account steps above always run.
++      if(win.observerInputs.deferHeldText && f.current.text===null)
++        f.current.text=win.ApexEvidence.describe(f.current);
+       // A terminal publication can carry a final sale. Keep only its
+       // journal delta. It is never an extra second of market coverage.
+       // docs/186 B5: a stage whose append failed is still owed on a terminal publication.
+--- a/apex/static/insight-model.js
++++ b/apex/static/insight-model.js
+@@ -975,7 +975,8 @@
+     if(quote)result.quoteId=quote.id;
+     if(!holdReason && heldQuote){result.quoteId=heldQuote.id;result.heldQuote=heldQuote;}
+     if(!holdReason && (quote||heldQuote) && flow.flowProof)result.flowProof=flow.flowProof;
+-    if(!slim && !brief) result.text=describe(result);
++    if(!slim && !brief && !(pos && window.observerInputs?.state===s && window.observerInputs.deferHeldText))
++      result.text=describe(result);
+     return result;
+   }
+ 

@@ -27,18 +27,74 @@ function main(dir,live,suffix='',timers=null) {
   const stageNames=['parse','files','calc','sample','row','snapshot'];
   let slowLogged=0,slowHeld=0,slowNext=0,slowEnd=0,served=0;
   const usage=()=>{try{return process.cpuUsage();}catch{return null;}};
-  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage()});
-  let tally=freshTally();
+  const freshTally=()=>({since:mono(),n:0,rows:0,total:0,worst:0,stage:stageNames.map(()=>0),cpu:usage(),
+    steady:{worst:0},entry:{worst:0},wide:{worst:0},held:{worst:0},over20:0,over40:0,over200:0});
+  let tally=freshTally(),firstState=true;
+  let previousPosition=null;
+  // Deliveries are asynchronous. Report only the collection time actually
+  // observed *inside* the worst handler interval. Never force collection
+  // or synchronously inspect the heap on the quote path.
+  let collections=null;
+  if(typeof process.on==='function')try{
+    const {PerformanceObserver}=require('node:perf_hooks');
+    collections=new PerformanceObserver(events=>{
+      const entries=events.getEntries();
+      overlap(tally,entries);
+      overlap(tally.steady,entries);
+      overlap(tally.entry,entries);
+      overlap(tally.wide,entries);
+      overlap(tally.held,entries);
+    });
+    collections.observe({entryTypes:['gc']});
+  }catch{collections=null;}
+  // A sub-second pause can cross a publication interval. Keep the timings
+  // of that specific line, never the payload, until the normal summary.
+  function peakParts(t){
+    if(!t.peak)return '';
+    let prev=t.peak[0];
+    const ms=stageNames.map((_,i)=>{
+      const end=t.peak[i+1];
+      if(!end)return '-';
+      const elapsed=end-prev;prev=end;
+      return Math.round(elapsed);
+    });
+    let part=' · peak seq '+t.seq+' stages ms '+ms.join('/');
+    if(t.peak.length===11)part+=' (encode/write/swap '+[8,9,10].map(i=>Math.round(t.peak[i]-t.peak[i-1])).join('/')+')';
+    if(t.gcMs>0)part+=' · GC overlap '+t.gcMs.toFixed(1)+' ms';
+    return part;
+  }
+  // Separate cold entry, continuing position and wide-chain peaks so a
+  // larger startup callback cannot erase the phase evidence for a trade.
+  function specificPeak(label,t){
+    const a=t.peak;
+    if(!a)return '';
+    const parts=a.recordEnd==null?'':' scores/books/record '+[
+      a.scoreEnd-a.scoreStart,a.booksEnd-a.scoreEnd,a.recordEnd-a.booksEnd
+    ].map(v=>v.toFixed(2)).join('/');
+    return ' · '+label+' '+t.worst.toFixed(2)+' ms ('+a.width+' rows)'+peakParts(t)+parts;
+  }
   function summary(){
     const t=tally,secs=Math.max(1,(mono()-t.since)/1000);
     let cpu='';
     try{if(t.cpu){const c=process.cpuUsage(t.cpu);cpu=' · whole process CPU '+((c.user+c.system)/1000/secs).toFixed(0)+' ms';}}catch{}
     if(t.n)note('work over '+Math.round(secs)+' s: '+t.n+' publications, '+t.rows+' rows · elapsed ms a second: '+
       stageNames.map((k,i)=>k+' '+(t.stage[i]/secs).toFixed(1)).join(', ')+', all '+(t.total/secs).toFixed(1)+cpu+
-      ' · slowest publication '+t.worst.toFixed(0)+' ms'+heap());
+      ' · slowest publication '+t.worst.toFixed(0)+' ms'+peakParts(t)+
+      (t.steady.peak && t.steady.peak!==t.peak?
+        ' · after first '+t.steady.worst.toFixed(1)+' ms'+peakParts(t.steady):'')+
+      ' · states >=20/40/200 ms '+t.over20+'/'+t.over40+'/'+t.over200+heap()+
+      specificPeak('first held',t.entry)+specificPeak('continuing',t.held)+specificPeak('wide',t.wide));
     tally=freshTally();
   }
   // tm: [start, end of parse, files, calc, sample, row, snapshot]; 0 = stage not reached.
+  function retainPeak(target,tm,line,total){
+    target.worst=total;target.peak=tm;
+    if(collections){
+      target.until=performance.now();target.from=target.until-total;target.gcMs=0;
+    }
+    const tab=line.indexOf('\t'),seq=tab>0&&tab<=16?Number(line.slice(0,tab)):NaN;
+    target.seq=Number.isSafeInteger(seq)?seq:line.startsWith('anchors\t')?'anchors':'unknown';
+  }
   function account(tm,line){
     const end=mono(),total=end-tm[0];
     let prev=tm[0],parts='';
@@ -48,7 +104,19 @@ function main(dir,live,suffix='',timers=null) {
       prev=tm[i];
     }
     tally.n++;tally.total+=total;served++;
-    if(total>tally.worst)tally.worst=total;
+    // Anchors arrive on their own line. Only an accepted state reaches
+    // the file phase. Keep cold module setup from masking a later stall.
+    if(tm[2]){
+      if(total>=20)tally.over20++;
+      if(total>=40)tally.over40++;
+      if(total>=200)tally.over200++;
+      if(!firstState && total>tally.steady.worst)retainPeak(tally.steady,tm,line,total);
+      if(tm.entry && total>tally.entry.worst)retainPeak(tally.entry,tm,line,total);
+      if(tm.held && total>tally.held.worst)retainPeak(tally.held,tm,line,total);
+      if(tm.width>=100 && total>tally.wide.worst)retainPeak(tally.wide,tm,line,total);
+      firstState=false;
+    }
+    if(total>tally.worst)retainPeak(tally,tm,line,total);
     if(total<=1000)return;
     slowEnd=end;
     // Every one of the first ten, then one a minute with the number held back.
@@ -128,6 +196,9 @@ function main(dir,live,suffix='',timers=null) {
   // No extra market reader or score calculation. The browser never owns a book.
   const books=[];
   let premiumLab=null,labFile=null;
+  // Separate diagnostics. Never borrow a book's journal or change the
+  // transaction revision, snapshot cadence, or last accepted sequence.
+  let researchSettings=null,forward=null,forwardFile=null,forwardView=null,ordinal=0,lastBreaks='';
   let paperDirty=false, rankCheckpoint=null, srObserver=null, paperGeneration=0, receiptDue=false;
   if(process.env?.APEX_SR_PAPER)try{
     require(path.join(__dirname,'static','sr-paper.js'));
@@ -159,6 +230,11 @@ function main(dir,live,suffix='',timers=null) {
         books.push({ranking,lab:true,account,field,prefix:'premium-'+ranking+'-'});
       }catch(e){note('Premium '+ranking+' unavailable · '+where(e));}
     }catch(e){note('Premium comparisons unavailable · '+where(e));}
+    try{
+      for(const name of ['discovery234','execution234','forward234'])
+        require(path.join(__dirname,'static',name+'.js'));
+      researchSettings=settings;
+    }catch(e){note('Opportunity diagnostics unavailable · '+where(e));}
   }catch(e){note('S/R experiment unavailable · '+where(e));}
   function checkpoint(file){
     const size=fs.statSync(file).size, bytes=Buffer.alloc(Math.min(65536,size));
@@ -171,10 +247,60 @@ function main(dir,live,suffix='',timers=null) {
     if(!bytes.length||bytes.at(-1)!==10)throw Error('Incomplete paper checkpoint');
     return JSON.parse(bytes.toString('utf8').split('\n').at(-2));
   }
+  function stopForward(day,at,e){
+    forward=null;forwardView={day,at,disabled:true,status:'Diagnostics unavailable · evidence withheld'};
+    note('Opportunity diagnostics stopped · '+where(e));
+  }
+  function openForward(day,previous,now){
+    forward=null;forwardView=null;ordinal=0;lastBreaks='';
+    if(!researchSettings)return;
+    try{
+      forwardFile=path.join(dir,'opportunity-'+day+'.jsonl');
+      if(fs.existsSync(forwardFile)){
+        const tail=checkpoint(forwardFile);
+        if(tail.day!==day||tail.v!==1||!Number.isFinite(tail.at)||tail.at>now+.25||
+            !Number.isSafeInteger(tail.seq)||tail.seq<1)throw Error('Invalid diagnostic checkpoint');
+        if(tail.kind==='finish'){
+          forwardView={...tail.summary,ended:true,day,at:tail.at};return;
+        }
+        ordinal=tail.seq;
+      }
+      forward={lab:win.ApexForward234.create(researchSettings),starting:true,
+        partial:!!(ordinal||previous?.srObserver)};
+    }catch(e){stopForward(day,now,e);}
+  }
+  function forwardStep(s,f,terminal){
+    if(!forward)return;
+    const day=s.now.slice(0,10),at=s.published_s;
+    try{
+      const fault=[gaps,ageRejected,reordered,inputRejected,seqResets].join('/');
+      const views={};
+      for(const b of books)views[b.field]=b.account.snapshot();
+      const br=premiumLab?.snapshot();
+      const {rows,x}=forward.lab.step(s,f,views,terminal,!br?.disabled?br?.latest:null,
+        !!lastBreaks&&lastBreaks!==fault,premiumLab?.publishedRows?.(s));
+      lastBreaks=fault;
+      if(forward.starting){
+        rows.unshift({kind:'start',partial:forward.partial,build:gatewayBuild,cash:researchSettings.start,
+          settings:researchSettings,close:s.fo_close??'15:45'});
+        forward.starting=false;
+      }
+      if(forward.partial)x.partial=true;
+      forwardView=x;
+      if(terminal)rows.push({kind:'finish',summary:x,coverage:{gaps,ageRejected,reordered,inputRejected,seqResets}});
+      if(rows.length){
+        const lines=rows.map(row=>JSON.stringify({...row,day,at,v:1,seq:++ordinal})).join('\n')+'\n';
+        if(Buffer.byteLength(lines)>131072)throw Error('Oversized diagnostic batch');
+        fs.appendFileSync(forwardFile,lines);
+      }
+      if(terminal)forward=null;
+    }catch(e){stopForward(day,at,e);}
+  }
   function openPaper(day,previous,now){
     paperDirty=false;rankCheckpoint=null;srObserver=null;paperGeneration++;
     if(!books.length)return;
     receiptDue=true;
+    openForward(day,previous,now);
     // A process may have been interrupted between appending a book event
     // and swapping the dashboard snapshot. Recover each ledger separately.
     function coverage(o,at){
@@ -265,19 +391,29 @@ function main(dir,live,suffix='',timers=null) {
       const lines=premiumLab.events().map(e=>JSON.stringify(e)).join('\n')+'\n';
       fs.appendFileSync(labFile,lines);premiumLab.logged();
     }catch(e){premiumLab.fail();note('Premium journal failed · '+where(e));}
+    // All accounts have finished observing this publication. Only the
+    // account and events vary between journal lines of each family. Share
+    // the remaining bytes locally, never across publications. Appends and
+    // their success or failure are still handled independently.
+    let rankedTail,labTail;
     for(const b of books){
       const a=b.account, events=a.events();
       if(!b.initial&&!events.length)continue;
-      if(a.snapshot()?.disabled)continue;
+      const account=a.snapshot();
+      if(account?.disabled)continue;
       try{
         // An opening checkpoint distinguishes an idle account from a missing one.
-        const line=JSON.stringify({account:a.snapshot(),events,gatewayBuild,srHistory:b.lab?undefined:ranks,observer:obs})+'\n';
+        const head=JSON.stringify({account,events});
+        const tail=b.lab?(labTail??=JSON.stringify({gatewayBuild,observer:obs}).slice(1)):
+          (rankedTail??=JSON.stringify({gatewayBuild,srHistory:ranks,observer:obs}).slice(1));
+        const line=head.slice(0,-1)+','+tail+'\n';
         if(Buffer.byteLength(line)>60000)throw Error('Oversized paper event');
         fs.appendFileSync(b.file,line);
         a.logged();b.initial=false;
         paperDirty=true;paperGeneration++;
       }catch(e){stopBook(b,e);}
     }
+    forwardStep(s,f,terminal);
     if(receiptDue){
       // One receipt per startup, after journals are open and every account has
       // consumed its first publication. A process existing is insufficient.
@@ -308,7 +444,7 @@ function main(dir,live,suffix='',timers=null) {
   const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
   const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
   function get(p){
-    try{ if(fs.statSync(p).size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
+    try{ if(fs.statSync(p,{throwIfNoEntry:false})?.size<=1500000)return JSON.parse(fs.readFileSync(p,'utf8')); }catch{}
     return null;
   }
   // A side file is read again only when it has changed. Missing or half-written is null, and
@@ -317,7 +453,9 @@ function main(dir,live,suffix='',timers=null) {
   function side(name){
     const p=path.join(live,name+suffix+'.json');
     try{
-      const {size,mtimeMs,ctimeMs}=fs.statSync(p),mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
+      const stat=fs.statSync(p,{throwIfNoEntry:false});
+      if(!stat){sideFiles.delete(name);return null;}
+      const {size,mtimeMs,ctimeMs}=stat,mark=size+'/'+mtimeMs+'/'+ctimeMs,had=sideFiles.get(name);
       if(Number.isFinite(mtimeMs)&&had?.mark===mark)return had.data;
       const data=size<=1500000?JSON.parse(fs.readFileSync(p,'utf8')):null;
       sideFiles.set(name,{mark,data});
@@ -437,6 +575,8 @@ function main(dir,live,suffix='',timers=null) {
       (a.peak==null||Array.isArray(a.peak.values)&&a.peak.values.length===6&&Number.isFinite(a.peak.netRs)&&a.peak.at<=at);
   }
   function startDay(day,now){
+    firstState=true;
+    previousPosition=null;
     session=day;extremes.reset();recentSR.reset();stageSeen.clear();owed=false;lastAnalysis=null;record.reset();
     // A regressive first delivery must not discard the recovered watermark.
     // Never restore an invalid, future, wrong-build or other-session snapshot.
@@ -531,6 +671,14 @@ function main(dir,live,suffix='',timers=null) {
         win.apexSideWatch=side('side_watch');
       }
       tm[2]=mono();
+      const position=s.pos&&!s.pos.adjustment?s.pos:null;
+      tm.width=Array.isArray(s.heroes)?s.heroes.length:0;
+      tm.entry=!!position && (!previousPosition || position.t_in!==previousPosition.t_in ||
+        position.key!==previousPosition.key || position.src!==previousPosition.src ||
+        position.trigger_t!==previousPosition.trigger_t);
+      tm.held=!!position && !tm.entry;
+      previousPosition=position;
+      const detailTiming=!!position || tm.width>=100;
       const recovered=restore?.analysis;
       if(restore){
         calc.merge(s,restore.journal);
@@ -550,20 +698,32 @@ function main(dir,live,suffix='',timers=null) {
       const repeat=wrote===sec&&lastTx===tx&&lagValid===lastLagValid&&!terminal&&!s.pos&&
         writtenRevision===calc.stageRevision()&&calc.idle?.()===true;
       panelData(s,sec);
+      // Exactly one immutable publication. Share input validation between
+      // consumers, never account decisions, quote sizes or execution prices.
+      win.observerInputs={state:s,heroes:null,quotes:null,source:null,candidateRows:null,heldCall:null,
+        deferHeldText:!!s.pos && wrote===sec};
+      if(detailTiming)tm.scoreStart=performance.now();
       const f=calc.next(s,'CE',null,seq,worker,repeat);
+      if(detailTiming)tm.scoreEnd=performance.now();
       // Every accepted publication, including a change between journal seconds.
       // Persist both summaries with the next ordinary snapshot.
       extremes.observe(s,f.current);
       try{recentSR.observe(s,f.current);}catch(e){recordFault(e);}
       paperStep(s,terminal,f);
+      if(detailTiming)tm.booksEnd=performance.now();
       // Memory only, and never a reason to lose the row or the snapshot.
       try{record.note(s,f,s.pos?win.apexPanelData:flatPanel,seq,now,calc.recovery?.());}catch(e){recordFault(e);}
+      if(detailTiming)tm.recordEnd=performance.now();
       tm[3]=mono();
       const revision=calc.stageRevision();
       // A committed paper event is visible even if an earlier publication in
       // this second already produced a market sample. detailLogged below still
       // prevents a duplicate detail record for the same trade and wall second.
       if(wrote===sec && lastTx===tx && lagValid===lastLagValid && writtenRevision===revision && !paperDirty)return;
+      // A same-second fill, new stage or paper event still needs the full
+      // paragraph. Scores, histories, marks and account steps above always run.
+      if(win.observerInputs.deferHeldText && f.current.text===null)
+        f.current.text=win.ApexEvidence.describe(f.current);
       // A terminal publication can carry a final sale. Keep only its
       // journal delta. It is never an extra second of market coverage.
       // docs/186 B5: a stage whose append failed is still owed on a terminal publication.
@@ -677,6 +837,7 @@ function main(dir,live,suffix='',timers=null) {
       if(!paperDirty && every>1 && detailLogged && !terminal && !s.pos && !stageRows.length && !pending && wrote && tx===lastTx &&
           lagValid===lastLagValid && revision===writtenRevision && sec-snapAt<every){wrote=sec;return;}
       publishing=true;
+      tm[7]=performance.now();
       // The candidates already contain both ATM readings. Do not duplicate them.
       const pack={version:1,build,day,at:t,tx,journal,analysis,evidenceSchema,gatewayBuild,
         extremes:extremes.snapshot(),srHistory:recentSR.snapshot(),held:s.pos?a:null,candidates:f.candidates?[...f.candidates]:[],
@@ -702,12 +863,15 @@ function main(dir,live,suffix='',timers=null) {
             terminal&&v?.ended&&v.at<t?{...v,closedAt:v.closedAt??v.at,at:t}:v;
         }
         pack.srObserver=srObserver;
+        if(forwardView&&(forwardView.at===t||forwardView.ended||forwardView.disabled))
+          pack.opportunity=forwardView;
       }
       // Keep this generation marker last. The gateway checks both ends of
       // the envelope even when a stale file has a recent modification time.
       pack.worker=worker;
       // Encode once: the same bytes are measured and written.
       let bytes=encode(pack,sec);
+      if(pack.opportunity&&bytes.length>1500000){delete pack.opportunity;bytes=encode(pack,sec);}
       // Protect the existing charts and raw account under payload pressure.
       // Omitting a UI copy cannot affect either account or its event journal.
       if(premiumLab&&bytes.length>1500000){
@@ -726,8 +890,10 @@ function main(dir,live,suffix='',timers=null) {
       if(bytes.length>1500000 && pack.srPaper){delete pack.srPaper;bytes=encode(pack,sec);}
       if(bytes.length>1500000 && pack.srHistory){delete pack.srHistory;bytes=encode(pack,sec);}
       if(bytes.length>1500000)throw Error('snapshot limit');
+      tm[8]=performance.now();
       cancelSwap();
       fs.writeFileSync(tmp,bytes);
+      tm[9]=performance.now();
       // Windows can deny a rename while the gateway briefly has the old
       // snapshot open. Retry only here, in the isolated observer, never on
       // the engine or gateway. Keep the original market timestamp.
@@ -738,6 +904,7 @@ function main(dir,live,suffix='',timers=null) {
         if(!terminal || detailLogged || capped)writtenRevision=revision;
       };
       if(place(commit))commit();
+      tm[10]=performance.now();
       tm[6]=mono();
     }catch(e){
       if(publishing)snapshotFailures++;
@@ -745,9 +912,10 @@ function main(dir,live,suffix='',timers=null) {
         if(sink)note('failure '+failures+(publishing?' writing the snapshot':'')+' · '+where(e));
         else console.error('Observer failure',failures,e.name);
       }
-    }finally{account(tm,line);}
+    }finally{win.observerInputs=null;account(tm,line);}
   });
   lines.on('close',()=>{
+    collections?.disconnect();
     // A swap still waiting for a reader gets one last try: it may be the session's final snapshot.
     if(pending){cancelSwap();try{fs.renameSync(tmp,current);}catch{}}
     closeLog();
@@ -793,7 +961,15 @@ const VECTOR_SCHEMA=194;
 function recorder(win,panelWhy=()=>({})){
   const BEFORE_AGE=2,FILL_LAG=2,SALE_AGE=5,KEEP_S=10,WAIT_S=900;
   const ok=x=>typeof x==='number'&&Number.isFinite(x);
-  const near=(x,d=3)=>ok(x)?Number(x.toFixed(d)):null;
+  // Same decimal guard as the score journal. The fallback covers epoch
+  // timestamps, ties and very large numbers. Keep the sign of small losses.
+  const scale=[1,10,100,1000,10000];
+  function near(x,d=3){
+    if(!ok(x))return null;
+    if(Number.isInteger(x))return x===0?0:x;
+    const m=scale[d],r=x*m,n=Math.round(r);
+    return Math.abs(r-n)<.4999 && Math.abs(n)<1e11?n/m:Number(x.toFixed(d));
+  }
   const idOf=p=>JSON.stringify([p.key,p.t_in,p.src,p.trigger_t]);
   let frames=[],held=null,waiting=[],queue=[],done=new Set(),lastAt=null,stream='',counts='',broke=null,shown='',shownAt=0;
   function reset(){frames=[];held=null;waiting=[];queue=[];done=new Set();lastAt=null;stream='';counts='';broke=null;shown='';shownAt=0;}
@@ -809,31 +985,89 @@ function recorder(win,panelWhy=()=>({})){
   }
   // The reading's own raw input, its time, and for an empty one why it is empty. Raw on purpose: which forecast
   // row is used is the page's rule, so all rows of that side are kept with their strikes.
-  const raw={
-    evidence:(s,a)=>[a?.at,{net:near(a?.net),cov:near(a?.coverage,1)}],
-    winchance:s=>[s.published_s,{p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null}],
-    reach:s=>[s.published_s,{chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null}],
-    forecast:(s,a)=>[s.forecast?.t,{rows:(Array.isArray(s.forecast?.rows)?s.forecast.rows:[]).filter(r=>r?.side===a?.side).slice(0,6).map(r=>[r.strike,r.tag,r.up,r.down])}],
-    conditions:s=>[s.voice?.t,{dirs:Array.isArray(s.voice?.hold?.cond?.readings)?s.voice.hold.cond.readings.slice(0,12).map(r=>r?.dir??null):null}],
-    sidenow:s=>[s.voice?.t,{side:s.voice?.now?.side??null,score:s.voice?.now?.score??null}],
-    books:(s,a,x)=>{const v=x?.agree;return v?[v.made,{from:'all books',agree:v.agree?.length??null,disagree:v.disagree?.length??null,
-        held:[v.agree,v.disagree].map(l=>Array.isArray(l)?l.filter(r=>r?.held===true).length:null)}]:
-      [s.published_s,{from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null}];},
-    sidewatch:(s,a,x)=>[x?.side?.made,{calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null,expiry:x?.side?.expiry??null}],
-    premium:(s,a,x)=>[null,{t:x?.hold?.t??null,expiry:x?.hold?.expiry??null,active:Array.isArray(x?.hold?.events)?x.hold.events.filter(e=>e?.active).slice(0,8).map(e=>[e.side,e.strike]):null}],
-    desks:(s,a,x)=>[x?.card?.made,{ready:x?.card?.ready??null}],
-    // The two horizons the page reads: [seconds ahead, expected move, its size].
-    lab:(s,a,x)=>[x?.lab?.t,{path:(Array.isArray(x?.lab?.path)?x.lab.path:[]).filter(r=>r?.h===60||r?.h===120).map(r=>[r.h,near(r.mu),near(r.sd)]),stale:x?.lab?.stale??null,warm:x?.lab?.warm??null}]
-  };
+  // One dispatch for the cold entry path. Stop once the recorder's own
+  // limit is reached. The page and its scores still use the complete inputs.
+  // Parenthesized function expressions let V8 prepare first-fill code
+  // at setup. No function is called and no market state is created here.
+  const raw=(function raw(id,s,a,x,v){
+    switch(id){
+      case 'evidence': v.from={net:near(a?.net),cov:near(a?.coverage,1)};return a?.at;
+      case 'winchance': v.from={p:s.pos?.win_chance?.p_show??s.pos?.win_chance?.p??null};return s.published_s;
+      case 'reach':
+        v.from={chips:(s.pos?.conviction?.chips_checked?.chips??s.pos?.conviction?.chips)?.slice?.(0,3).map(c=>c?.[1]??null)??null};
+        return s.published_s;
+      case 'forecast': {
+        const rows=[];
+        if(Array.isArray(s.forecast?.rows))for(const r of s.forecast.rows){
+          if(r?.side!==a?.side)continue;
+          rows.push([r.strike,r.tag,r.up,r.down]);
+          if(rows.length===6)break;
+        }
+        v.from={rows};return s.forecast?.t;
+      }
+      case 'conditions': {
+        const list=s.voice?.hold?.cond?.readings;
+        v.from={dirs:Array.isArray(list)?list.slice(0,12).map(r=>r?.dir??null):null};return s.voice?.t;
+      }
+      case 'sidenow': v.from={side:s.voice?.now?.side??null,score:s.voice?.now?.score??null};return s.voice?.t;
+      case 'books': {
+        const b=x?.agree;
+        if(!b){
+          v.from={from:'conductor',rows:a?.context?.peers?.rows?.slice(0,12).map(r=>[r.book??r.name??null,r.state])??null};
+          return s.published_s;
+        }
+        const held=[];
+        for(const list of [b.agree,b.disagree]){
+          if(!Array.isArray(list)){held.push(null);continue;}
+          let count=0;
+          for(const r of list)if(r?.held===true)count++;
+          held.push(count);
+        }
+        v.from={from:'all books',agree:b.agree?.length??null,disagree:b.disagree?.length??null,held};
+        return b.made;
+      }
+      case 'sidewatch':
+        v.from={calls:x?.side?.calls??null,puts:x?.side?.puts??null,t:x?.side?.t??null,expiry:x?.side?.expiry??null};
+        return x?.side?.made;
+      case 'premium': {
+        const list=x?.hold?.events,active=Array.isArray(list)?[]:null;
+        if(active)for(const e of list){
+          if(!e?.active)continue;
+          active.push([e.side,e.strike]);
+          if(active.length===8)break;
+        }
+        v.from={t:x?.hold?.t??null,expiry:x?.hold?.expiry??null,active};return null;
+      }
+      case 'desks': v.from={ready:x?.card?.ready??null};return x?.card?.made;
+      case 'lab': {
+        const path=[];
+        if(Array.isArray(x?.lab?.path))for(const r of x.lab.path)
+          if(r?.h===60||r?.h===120)path.push([r.h,near(r.mu),near(r.sd)]);
+        v.from={path,stale:x?.lab?.stale??null,warm:x?.lab?.warm??null};return x?.lab?.t;
+      }
+    }
+  });
   // Where the page's own age limit for a reading is kept (insight-model.js CALL.old).
   const LIMIT={forecast:'forecast',conditions:'voice',sidenow:'voice',sidewatch:'sidewatch',desks:'card',lab:'lab'};
   const FILE={sidewatch:'side',premium:'hold',desks:'card',lab:'lab'},NAME={hold:'premium_hold',card:'trade_card',lab:'forecast_lab',side:'side_watch'};
-  function vector(m){
-    const {s,a,x}=m,c=E().callTotal(s,a,x),out={};
+  function heldCall(s,a,x){
+    const batch=win.observerInputs;
+    const cached=s.pos && batch?.state===s ? batch.heldCall : null;
+    return cached && cached.reading===a && cached.panel===x ? cached.value : null;
+  }
+  const vector=(function vector(m,call=null,a=m.a){
+    const {s,x}=m,c=call??E().callTotal(s,a,x),out={};
+    // Several inputs are stamped with this publication's epoch. Reuse its
+    // rounded timestamp only on an exact match, never to decide eligibility.
+    const stamp=near(s.published_s);
     for(const r of c.rows){
-      let at=null,from=null;
-      try{[at,from]=raw[r.id]?.(s,a,x)??[null,null];}catch{}
-      const v=out[r.id]={v:near(r.x),at:ok(at)?near(at):null,age:ok(at)?near(s.published_s-at,1):null,from};
+      const v=out[r.id]={v:near(r.x),at:null,age:null,from:null};
+      let at;
+      try{at=raw(r.id,s,a,x,v);}catch{v.from=null;}
+      if(ok(at)){
+        v.at=at===s.published_s?stamp:near(at);
+        v.age=near(s.published_s-at,1);
+      }
       if(r.weight!==1)v.weight=r.weight;
       if(r.x==null){const f=FILE[r.id],limit=r.id==='lab'&&x?.labOld||E().CALL.old[LIMIT[r.id]];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':v.age>limit?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
     }
@@ -845,29 +1079,49 @@ function recorder(win,panelWhy=()=>({})){
       size:{qty:a.qty??null,topBid:a.bidQty??null,test:a.sizeBasis??null,exit:a.exitVerdict??null},
       quote:h?{bid:h.bid??null,ask:h.ask??null,age:near(h.age_s),depthAge:near(h.depth_age_s)}:null,
       ages:ages(s,x,m.b),stockWeights:m.b?.asof??null};
-  }
-  function put(trade,stage,event,body,key=stage){
+  });
+  const put=(function put(trade,stage,event,body,key=stage,age){
     const k=trade+'|'+key;
     if(done.has(k))return;
     done.add(k);while(done.size>800)done.delete(done.values().next().value);
-    queue.push({trade,stage,event:ok(event)?event:null,...body});
-  }
+    const item={trade,stage,event:ok(event)?event:null,...body};
+    if(age!==undefined)item.age=age;
+    queue.push(item);
+  });
   const gap=(why,m)=>({schema:VECTOR_SCHEMA,missing:true,why,...(m?{nearest:m.s.published_s}:{})});
   const told=m=>'scores were paused: '+m.pause;
-  function opened(p,id,first){
+  const opened=(function opened(p,id,first){
     const t=p.trigger_t;
     if(!ok(t)||t<=0||t>p.t_in){put(id,'before',t,gap('the trade has no usable signal time'));put(id,'signal',t,gap('the trade has no usable signal time'));return;}
     // One step back only. An older reading behind a pause does not describe this signal.
-    const at=m=>m.s.published_s,view=m=>m.all?.get(p.key);
-    const b=frames.findLast(m=>at(m)<=t&&m.received<=t+.001),n=frames.find(m=>at(m)>=t&&at(m)<p.t_in);
-    const say=(m,stage,none,old)=>{
-      const a=m&&view(m);
-      put(id,stage,t,!m?gap(none):old?gap('the nearest reading was '+near(t-at(m),1)+' s old',m):m.pause?gap(told(m),m):
-        !a?gap('this contract was not among the candidates',m):{...vector({...m,a}),age:near(Math.abs(t-at(m)))});
-    };
-    say(b,'before',first?'the recorder started after the signal':'no reading in the 10 s before the signal',b&&t-at(b)>BEFORE_AGE);
-    say(n,'signal',first?'the recorder started after the signal':'bought before the next publication',false);
-  }
+    let before,signal;
+    for(let i=frames.length-1;i>=0;i--){
+      const m=frames[i];
+      if(m.s.published_s<=t&&m.received<=t+.001){before=m;break;}
+    }
+    for(const m of frames){
+      if(m.s.published_s>=t&&m.s.published_s<p.t_in){signal=m;break;}
+    }
+    // A single immutable publication may serve both stages. Each still
+    // gets its own time checks, age, key and write-once queue entry.
+    let captured;
+    for(let i=0;i<2;i++){
+      const m=i?signal:before,stage=i?'signal':'before';
+      if(!m){
+        put(id,stage,t,gap(first?'the recorder started after the signal':
+          i?'bought before the next publication':'no reading in the 10 s before the signal'));
+        continue;
+      }
+      const dt=t-m.s.published_s,a=m.all?.get(p.key);
+      if(!i&&dt>BEFORE_AGE)put(id,stage,t,gap('the nearest reading was '+near(dt,1)+' s old',m));
+      else if(m.pause)put(id,stage,t,gap(told(m),m));
+      else if(!a)put(id,stage,t,gap('this contract was not among the candidates',m));
+      else{
+        if(!captured||before!==signal)captured=vector(m,a===m.a?m.flatCall:null,a);
+        put(id,stage,t,captured,stage,near(Math.abs(dt)));
+      }
+    }
+  });
   function note(s,f,x,sequence,received,recovery){
     const t=s.published_s,p=s.pos&&!s.pos.adjustment?s.pos:null,a=f?.current;
     const paused=s.pos?causes(s,a):f?.candidates?[]:causes(s,a);
@@ -882,10 +1136,19 @@ function recorder(win,panelWhy=()=>({})){
     }
     const first=lastAt===null;
     stream=key;lastAt=t;
-    // Only the parts a record reads are held, so a whole publication is never kept alive.
-    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,trades:s.pos?s.trades:undefined,health:s.health,forecast:s.forecast,voice:s.voice,heroes:s.heroes,
+    // A stage vector only uses the first raw match. Keep the exact flat
+    // candidate prefix, or the held match anywhere in the original list.
+    // The complete list has already been used for validation and execution.
+    let heroes=s.heroes;
+    if(Array.isArray(heroes)&&heroes.length>16){
+      if(p&&a)heroes=[heroes.find(r=>r?.rr===a.side&&r.strike===a.strike)];
+      else if(!s.pos && win.observerInputs?.state===s)heroes=win.observerInputs.candidateRows??heroes;
+    }
+    // Settlement reads the incoming trade list directly below. Historical
+    // vectors only need the open position, never copies of every prior sale.
+    const m={s:{published_s:t,now:s.now,mode:s.mode,w0:s.w0,pos:s.pos,health:s.health,forecast:s.forecast,voice:s.voice,heroes,
         fut_age:s.fut_age,fut_trade_age_s:s.fut_trade_age_s,greek_age_s:s.greek_age_s,chain_stamp_s:s.chain_stamp_s},
-      a,all:f?.candidates,x,b,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
+      a,all:f?.candidates,x,b:b?{made:b.made,asof:b.asof}:null,files:{...panelWhy()},pause:paused[0]??null,sequence,received};
     const id=p&&ok(p.t_in)?idOf(p):null;
     if(held&&held.id!==id){waiting.push({...held,left:t});held=null;while(waiting.length>4)waiting.shift();}
     if(id&&!held){
@@ -897,14 +1160,15 @@ function recorder(win,panelWhy=()=>({})){
       const good=!m.pause&&!a?.holdReason&&a?.at===t&&a.side===p.rr&&a.strike===p.strike;
       if(good&&!held.empty){
         const lag=near(t-p.t_in),on=lag<=FILL_LAG;
-        const v=vector(m);
+        const v=vector(m,heldCall(s,a,x));
         if(!on)put(id,'fill',p.t_in,gap('the first reading came '+near(lag,1)+' s after the fill',m));
-        put(id,on?'fill':'first',p.t_in,{...v,age:lag});
+        const stage=on?'fill':'first';
+        put(id,stage,p.t_in,v,stage,lag);
         held.empty=Object.keys(v.readings).filter(k=>v.readings[k].v==null&&v.readings[k].weight!==0);
       }else if(good&&held.empty.length){
-        const c=E().callTotal(s,a,x);
+        const c=heldCall(s,a,x)??E().callTotal(s,a,x);
         if(held.empty.some(k=>c.rows.find(r=>r.id===k)?.x!=null)){
-          const v=vector(m);
+          const v=vector(m,c);
           held.empty=held.empty.filter(k=>{
             if(v.readings[k]?.v==null)return true;
             put(id,'late',p.t_in,{schema:VECTOR_SCHEMA,at:t,sequence,age:near(t-p.t_in,1),call:v.call,reading:k,...v.readings[k],age_of_source:v.readings[k].age,after:near(t-p.t_in,1)},'late '+k);
@@ -940,7 +1204,13 @@ function recorder(win,panelWhy=()=>({})){
     if(analysis?.paused)out.pause=analysis.reason??all[0]??null;
     else{
       const m=held?held.seen.at(-1):frames.at(-1);
-      if(m&&a?.at===s.published_s){const c=E().callTotal(m.s,a,m.x);out.call=[E().CALL.version,near(c.total,1),c.n,c.of,...c.rows.map(r=>near(r.x,2))];}
+      if(m&&a?.at===s.published_s){
+        const c=(m.a===a?heldCall(s,a,m.x):null)??E().callTotal(m.s,a,m.x);
+        // Keep only the already-computed call for this exact immutable flat
+        // reading. A different candidate or publication computes its own.
+        if(!s.pos && m.a===a && m.all)m.flatCall=c;
+        out.call=[E().CALL.version,near(c.total,1),c.n,c.of,...c.rows.map(r=>near(r.x,2))];
+      }
     }
     const px=held?held.seen.at(-1)?.x:frames.at(-1)?.x??x,age=ages(s,px,b),files=panelWhy();
     // A source is written again when it goes missing, comes back or turns late, not when its age ticks.
@@ -959,6 +1229,15 @@ function recorder(win,panelWhy=()=>({})){
   function written(){if(pending)[shown,shownAt]=pending;pending=null;queue.splice(0,sent);sent=0;}
   return {note,row,written,reset,owed:()=>queue.length>0};
 }
+// GC events can overlap each other. Count their union, clipped to the
+// handler, in delivery order. A later worst handler gets a fresh interval.
+function overlap(t,entries){
+  if(!t.peak||!Number.isFinite(t.until))return;
+  for(const entry of entries){
+    const start=Math.max(t.from,entry.startTime),end=Math.min(t.until,entry.startTime+entry.duration);
+    if(end>start){t.gcMs+=end-start;t.from=end;}
+  }
+}
 function identity(s){
   const p=s.pos;
   return JSON.stringify([s.mode,s.now.slice(0,10),s.w0,s.atm,s.reconnects,s.blackout?.gaps_today,
@@ -971,7 +1250,8 @@ function identity(s){
 // Whatever was already printed is copied. The bytes are the same as the plain way's, always:
 // tests/observer187.cjs and tests/observer_24dec.cjs compare them.
 function encoder(origin){
-  let out=Buffer.allocUnsafe(1<<20),n=0,text='',seen=new Map();
+  let out=Buffer.allocUnsafe(1<<20),n=0,text='';
+  const seen=new Map();
   // What cannot change once made: ladder events, journal records, all chart points but the last.
   const lasting=new WeakMap();
   const room=k=>{
@@ -980,7 +1260,11 @@ function encoder(origin){
     out.copy(more,0,0,n);out=more;
   };
   const flush=()=>{if(text){room(text.length*3);n+=out.write(text,n,'utf8');text='';}};
-  const plain=v=>{text+=JSON.stringify(v);};
+  // Finite numbers have the same ECMAScript decimal representation in JSON
+  // (including -0). Leave escaping and non-finite values to the standard writer.
+  const plain=v=>{
+    text+=v===null?'null':typeof v==='boolean'||Number.isFinite(v)?v:JSON.stringify(v);
+  };
   // The first time through `print`, after that a copy of those bytes. For this snapshot only.
   function once(o,print){
     const at=seen.get(o);
@@ -1001,21 +1285,23 @@ function encoder(origin){
   function key(k){
     const cached=names.get(k);
     if(cached!==undefined)return cached;
-    const value=JSON.stringify(k)+':';
+    const name=JSON.stringify(k)+':',value=[name,','+name];
     if(names.size<256 && k.length<=48)names.set(k,value);
     return value;
   }
   // Own keys in order, undefined left out, as JSON.stringify does.
   function object(o,special){
-    let sep='{';
-    for(const k of Object.keys(o)){
+    let sep=0;
+    text+='{';
+    for(const k in o){
+      if(!Object.hasOwn(o,k))continue;
       const v=o[k];
       if(v===undefined)continue;
-      text+=sep+key(k);sep=',';
-      const own=v!==null&&typeof v==='object'?special[k]:undefined;
+      text+=key(k)[sep];sep=1;
+      const own=v!==null&&typeof v==='object'&&Object.hasOwn(special,k)?special[k]:undefined;
       if(own)own(v);else plain(v);
     }
-    text+=sep==='{'?'{}':'}';
+    text+='}';
   }
   function list(a,item){
     text+='[';
@@ -1028,19 +1314,40 @@ function encoder(origin){
   }
   const shared=o=>once(o,plain);
   const rowParts={breakdown:shared,levels:shared,reactions:shared,matrix:shared,facts:shared};
-  const row=r=>once(r,x=>object(x,rowParts));
-  const reading=r=>object(r,{rows:a=>list(a,row)});
-  const pulse=p=>once(p,x=>{
+  const fields=x=>object(x,rowParts);
+  // Flow is contract-specific. Compact rows, including anchors, can
+  // share references across strikes within this pack. Keep the original
+  // sub-table handling for the larger, detailed rows.
+  const row=r=>{
+    if(r.id==='flow')plain(r);
+    else once(r,r.facts&&r.id!=='anchor'?fields:plain);
+  };
+  const readingParts={rows:a=>list(a,row)};
+  const reading=r=>object(r,readingParts);
+  // The held reading is a single contract. Its two large shared fact tables
+  // were already printed in analysis. Other rows need no per-field walk,
+  // intermediate flush or offset map. Candidate lists still share full rows.
+  const heldRow=r=>r.facts&&seen.has(r.facts)?fields(r):plain(r);
+  const heldParts={rows:a=>list(a,heldRow)};
+  const printPulse=x=>{
     const e=origin?.(x);
     if(!e){plain(x);return;}
     keep(e,v=>JSON.stringify(v).slice(0,-1));
     const {response,age,state,now}=x;
     text+=','+JSON.stringify({response,age,state,now}).slice(1);
-  });
+  };
+  const pulse=p=>once(p,printPulse);
   const pulses=a=>list(a,pulse);
   const book={pulses,pulse,strongest:pulse};
   const queue={events:pulses,strongest:pulse,strongestAny:pulse};
-  const analysis={books:a=>list(a,b=>object(b,book)),queue:q=>object(q,queue),
+  // With no events there are no pulse bytes to reuse. Let V8 encode the
+  // entire ladder array in one pass. A single active ladder uses the original
+  // sharing path for the queue and books within this exact snapshot.
+  const printBook=b=>object(b,book);
+  const active=b=>b?.pulses?.length||b?.pulse||b?.strongest;
+  const books=a=>a.some(active)?list(a,printBook):plain(a);
+  const printQueue=q=>q.events?.length||q.strongest||q.strongestAny?object(q,queue):plain(q);
+  const analysis={oiFacts:shared,sellerFacts:shared,books,queue:printQueue,
     series:a=>list(a,(r,i)=>{if(i===a.length-1)plain(r);else{
       let s=lasting.get(r);
       if(!s)lasting.set(r,s=JSON.stringify(r));
@@ -1050,16 +1357,26 @@ function encoder(origin){
   const stages={fill:record,first:record,verified:record,decision:record,close:record};
   const pair=print=>e=>list(e,print);
   const journal={entries:a=>list(a,pair(record)),stages:a=>list(a,pair(st=>object(st,stages)))};
-  const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:reading,
+  // sr-history.js freezes each rank list, its points and both nested levels.
+  // A changed rank replaces the list. Never memoize the latest observation
+  // or its clock. A restored, mutable input gets normal JSON treatment.
+  const ranks=a=>{
+    if(!Array.isArray(a)||!Object.isFrozen(a)||
+       !lasting.has(a)&&!a.every(p=>p&&Object.isFrozen(p)&&Object.isFrozen(p.support)&&Object.isFrozen(p.resistance)))
+      return plain(a);
+    record(a);
+  };
+  const history={support:ranks,resistance:ranks,supportPoints:ranks,resistancePoints:ranks};
+  const top={journal:j=>object(j,journal),analysis:a=>object(a,analysis),held:r=>object(r,heldParts),
+    srHistory:h=>object(h,history),
     candidates:a=>list(a,pair(reading))};
   return pack=>{
-    n=0;text='';seen=new Map();
-    object(pack,top);flush();
-    seen=new Map();
+    n=0;text='';
+    try{object(pack,top);flush();}finally{seen.clear();}
     return out.subarray(0,n);
   };
 }
-module.exports={identity,main,encoder,recorder};
+module.exports={identity,main,encoder,recorder,overlap};
 if(require.main===module){
   const background=(fn,ms)=>{const h=setInterval(fn,ms);h.unref?.();return h;};
   main(process.argv[2],process.argv[3],process.argv[4],{set:(fn,ms)=>setTimeout(fn,ms),clear:h=>clearTimeout(h),every:background});

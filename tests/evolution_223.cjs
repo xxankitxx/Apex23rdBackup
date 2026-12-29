@@ -37,6 +37,16 @@ function checks(){
   assert.match(render(sample),/5 of 20/);
   assert.match(render(sample),/Weekly review/);
   assert.match(render(sample),/Where evidence is thin/);
+  const study=render({...sample,metrics:[
+    {label:'Recorded · Adaptive exit',value:'1 better · 1 worse',note:'Separate books'},
+    {label:'Partial · Range turns',value:'1/3 later asks'},
+    {label:'Full sessions · 60s forecast vs unchanged bid',value:'Waiting'},
+    {label:'Regime at signal · live sources',value:'3 groups'},
+    {label:'After-cost win probability · earlier days only',value:'Collecting evidence'}
+  ]},'scores');
+  assert.match(study,/Missed moves, full-size bids and profit protection · 3/);
+  assert.match(study,/Signal regimes and probability accuracy · 2/);
+  assert.match(study,/1 better · 1 worse/);
   for(const d of [null,{}, {...sample,schema:2},{...sample,day:'2026-02-30'}])assert.match(render(d),/No valid review/);
   const gaps={schema:1,day:'2026-12-29',live:{},round:{done:0,sessions:20,rows:[row]}};
   for(const page of ['summary','round','cases','scores','shadow','next']){
@@ -139,6 +149,14 @@ async function browser(){
     const fixture=JSON.parse(bytes);
     assert.ok(fixture.live?.valid && fixture.shadow?.length===24 && fixture.scores?.length===7);
     console.log('Archived snapshot',fixture.day,require('node:crypto').createHash('sha256').update(bytes).digest('hex'),'Chromium',browser.version());
+    if(process.env.EV_FORWARD_TEST==='1'){
+      console.log('Appending generated forward metrics in memory only');
+      fixture.metrics.push({label:'Recorded · Adaptive exit',value:'1 better · 1 worse · 3 equal',
+        note:'Missed 1 winner. Separate results. '+['Raw','Weighted','Level','Agreement','Failed break','Premium','Trend','Protection']
+          .map(k=>k+' ₹+1,234.50 (3 matched), missed controls ₹-1,000.00').join(' · ')},
+        {label:'After-cost win probability · earlier days only',value:'Brier 0.250 shown vs 0.260 adjusted',
+          note:'Example evidence. Live odds unchanged.'});
+    }
     await page.evaluate(({fixture,source,names,navigation})=>{
       window.fetch=async (url)=>{if(url!=='/api/evolution')throw Error('Unexpected request');return {ok:true,json:async()=>fixture}};
       new Function('window',names)(window);
@@ -169,6 +187,11 @@ async function browser(){
       for(const view of ['summary','round','cases','scores','shadow','next']){
         await page.locator('.ev-nav button[data-view="'+view+'"]').click();
         assert.equal(await page.locator('.ev-nav button[aria-pressed=true]').getAttribute('data-view'),view);
+        if(view==='scores'&&process.env.EV_FORWARD_TEST==='1'){
+          const summary=await page.locator('#ev-body').textContent();
+          assert.match(summary,/Signal regimes and probability accuracy/);
+          assert.match(summary,/Missed moves, full-size bids and profit protection/);
+        }
         if(width===1366 && process.env.EV_SNAPSHOT && process.env.EV_SHOTS){
           if(view==='cases')await page.locator('#ev-body details').evaluateAll(els=>els.slice(0,4).forEach(el=>el.open=true));
           if(view==='round')await page.locator('#ev-body details').first().evaluate(el=>{el.open=true;});

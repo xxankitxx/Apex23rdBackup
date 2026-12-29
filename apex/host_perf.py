@@ -104,9 +104,15 @@ def live_dispatch(role, log):
 
 _PATHS = {
     "actual_mhz": r"\Processor Information(_Total)\Actual Frequency",
+    # Windows exposes its requested frequency separately from what the CPU
+    # delivered. The counters below are optional even on a Windows system.
+    "requested_mhz": r"\Processor Information(_Total)\Processor Frequency",
     "perf_pct": r"\Processor Information(_Total)\% Processor Performance",
     "limit_pct": r"\Processor Information(_Total)\% Performance Limit",
+    "limit_flags": r"\Processor Information(_Total)\Performance Limit Flags",
     "busy_pct": r"\Processor Information(_Total)\% Processor Time",
+    "utility_pct": r"\Processor Information(_Total)\% Processor Utility",
+    "package0_mw": r"\Energy Meter(RAPL_Package0_PKG)\Power",
     "queue": r"\System\Processor Queue Length",
     "available_mb": r"\Memory\Available MBytes",
     "page_faults_s": r"\Memory\Page Faults/sec",
@@ -114,6 +120,13 @@ _PATHS = {
     "disk_ms": r"\PhysicalDisk(_Total)\Avg. Disk sec/Transfer",
     "disk_transfers_s": r"\PhysicalDisk(_Total)\Disk Transfers/sec",
 }
+
+# Keep simultaneous values, including the end of each rate-counter interval.
+# A minute's minimum may be nearly a minute away from a slow publication.
+# This is one bounded array on the existing supervisor write, no new sampler.
+_TRACE = ("ist", "interval_s", "power", "actual_mhz", "requested_mhz", "perf_pct",
+          "limit_pct", "limit_flags", "busy_pct", "utility_pct", "package0_mw",
+          "queue", "available_mb", "pages_input_s", "disk_ms")
 
 
 class _Value(C.Structure):
@@ -199,15 +212,21 @@ def _counters(stop):
 def _summary(minute, rows):
     stats = {}
     for key in (*_PATHS, "interval_s"):
+        if key == "limit_flags":
+            # Categorical bit field. An interpolated median would invent flags.
+            continue
         xs = [row[key] for row in rows if row[key] is not None]
         stats[key] = dict(n=len(xs), min=min(xs, default=None), median=median(xs) if xs else None,
                           max=max(xs, default=None))
     # Keep the other counters from the exact sample with the lowest measured performance.
     lowest = min((r for r in rows if r["perf_pct"] is not None), key=lambda r: r["perf_pct"], default=None)
     power = [row["power"] for row in rows]
+    trace = []
+    for row in rows:
+        trace.append([round(v, 3) if isinstance(v, float) else v for v in (row[k] for k in _TRACE)])
     return dict(monotonic_minute=minute, first_ist=rows[0]["ist"], last_ist=rows[-1]["ist"], n=len(rows),
                 power=dict(ac=power.count("ac"), battery=power.count("battery"), unknown=power.count(None)),
-                metrics=stats, at_min_perf=lowest)
+                metrics=stats, at_min_perf=lowest, trace=dict(fields=_TRACE, rows=trace))
 
 
 def _append(log_dir, minute, rows):

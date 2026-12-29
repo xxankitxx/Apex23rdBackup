@@ -705,6 +705,10 @@ def analyze(data_dir, day):
     section("S/R extremes paper books", _sr, base, day)
     section("S/R level paper books", _sr_levels, base, day)
     section("Premium experiments", _premium, base, day, trades)
+    opportunity = base / "evidence" / f"opportunity-{day}.jsonl"
+    if opportunity.exists() or day >= "2026-12-30":
+        from .opportunity234 import analyze as opportunities
+        section("Opportunity study", opportunities, opportunity, day)
     section("Pair calibration file", _pair_table, Path(__file__).parents[1] / "engine" / "summit_odds_pair.json", day)
     section("5-minute option forecasts", _forecasts, paper, day, start)
     section("Forecast Lab", _lab, base / "forecast_lab" / "record_summary.json", day)

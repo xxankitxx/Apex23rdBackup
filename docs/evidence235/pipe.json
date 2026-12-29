@@ -1,0 +1,170 @@
+[
+  {
+    "width": 8,
+    "generated_only": true,
+    "serial": false,
+    "sent": 61,
+    "seen": 61,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "71 ms \u00b7 peak seq 2 stages ms 0/4/45/11/4/7 (encode/write/swap 4/1/1)",
+    "first_send_ms": 161.973,
+    "subsequent_send_median_ms": 0.0595,
+    "subsequent_send_peak_ms": 0.284,
+    "poll": false
+  },
+  {
+    "width": 150,
+    "generated_only": true,
+    "serial": false,
+    "sent": 61,
+    "seen": 61,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "149 ms \u00b7 peak seq 2 stages ms 2/15/97/18/7/11 (encode/write/swap 6/1/2)",
+    "first_send_ms": 399.555,
+    "subsequent_send_median_ms": 0.214,
+    "subsequent_send_peak_ms": 165.42,
+    "poll": false
+  },
+  {
+    "width": 8,
+    "generated_only": true,
+    "serial": true,
+    "sent": 61,
+    "seen": 61,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "100 ms \u00b7 peak seq 2 stages ms 0/4/70/13/4/9 (encode/write/swap 4/1/1)",
+    "first_send_ms": 196.756,
+    "subsequent_send_median_ms": 0.052,
+    "subsequent_send_peak_ms": 0.156,
+    "poll": false
+  },
+  {
+    "width": 150,
+    "generated_only": true,
+    "serial": true,
+    "sent": 61,
+    "seen": 61,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "114 ms \u00b7 peak seq 2 stages ms 1/9/64/21/5/15 (encode/write/swap 7/1/1)",
+    "first_send_ms": 409.91,
+    "subsequent_send_median_ms": 0.161,
+    "subsequent_send_peak_ms": 118.023,
+    "poll": false
+  },
+  {
+    "width": 8,
+    "generated_only": true,
+    "poll": true,
+    "serial": false,
+    "sent": 49,
+    "seen": 49,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "77 ms \u00b7 peak seq 2 stages ms 0/5/50/11/4/7 (encode/write/swap 4/1/1)",
+    "first_send_ms": 0.218,
+    "subsequent_send_median_ms": 0.039,
+    "subsequent_send_peak_ms": 0.36
+  },
+  {
+    "width": 150,
+    "generated_only": true,
+    "poll": true,
+    "serial": false,
+    "sent": 49,
+    "seen": 49,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "163 ms \u00b7 peak seq 2 stages ms 0/4/103/38/6/12 (encode/write/swap 7/2/1)",
+    "first_send_ms": 0.412,
+    "subsequent_send_median_ms": 0.1625,
+    "subsequent_send_peak_ms": 1.135
+  },
+  {
+    "width": 8,
+    "generated_only": true,
+    "poll": true,
+    "serial": true,
+    "sent": 49,
+    "seen": 49,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "67 ms \u00b7 peak seq 2 stages ms 0/3/40/12/3/8 (encode/write/swap 3/1/1)",
+    "first_send_ms": 76.979,
+    "subsequent_send_median_ms": 0.039,
+    "subsequent_send_peak_ms": 0.202
+  },
+  {
+    "width": 150,
+    "generated_only": true,
+    "poll": true,
+    "serial": true,
+    "sent": 49,
+    "seen": 49,
+    "books": 8,
+    "gaps": 0,
+    "stages": [
+      "before",
+      "signal",
+      "fill",
+      "sale"
+    ],
+    "rows": 15,
+    "worker_peak": "120 ms \u00b7 peak seq 2 stages ms 0/4/71/19/5/22 (encode/write/swap 7/2/1)",
+    "first_send_ms": 107.576,
+    "subsequent_send_median_ms": 0.12,
+    "subsequent_send_peak_ms": 0.189
+  }
+]

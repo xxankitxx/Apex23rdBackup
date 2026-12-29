@@ -1,0 +1,102 @@
+levels237 PASS S/R levels, both directions, interruption, quote identity and size · identical to baseline
+
+width238 PASS wide option rejection, ATM change, queue history, seller projections on 31 generated states · 372 readings and all scenarios identical to reference
+
+observer238 PASS 30 wide quote scenarios with entry, sale and alias guards · identical snapshots and normalized rows
+PASS off-band explicit rejection, missing-row fallback and fresh invalidation
+
+live239 {"cases":12,"ordinaryFrames":16,"original":{"draws":16,"lineTo":89712},"updated":{"draws":0,"lineTo":0}}
+
+held239 PASS {"closed":0,"delayed":false,"snapshots":45,"before":{"reviews":41,"calls":95,"matches":124,"paragraphs":42,"retained":null},"after":{"reviews":41,"calls":42,"matches":41,"paragraphs":12,"retained":null}}
+PASS {"closed":25,"delayed":false,"snapshots":45,"before":{"reviews":1066,"calls":95,"matches":2297,"paragraphs":42,"retained":1025},"after":{"reviews":41,"calls":42,"matches":44,"paragraphs":12,"retained":0}}
+PASS {"closed":25,"delayed":true,"snapshots":46,"before":{"reviews":1066,"calls":95,"matches":2297,"paragraphs":42,"retained":1025},"after":{"reviews":41,"calls":42,"matches":44,"paragraphs":12,"retained":0}}
+
+sample239 PASS flat 180 samples identical to reference {"untimed":40,"n":140,"order":"p50 p95 p99 max ms","prior":[2.1373,7.8458,10.262,14.0163],"next":[2.0259,5.8779,8.3383,8.5568]}
+PASS held 180 samples identical to reference {"untimed":40,"n":140,"order":"p50 p95 p99 max ms","prior":[1.4002,3.2207,11.354,12.5567],"next":[1.4145,3.3719,11.0459,11.1367]}
+PASS 121 irregular microstructure windows
+PASS 750 changing, repeated and missing five-level ladder comparisons
+
+snap240 PASS 132 snapshots, five same-second updates, 16 journal lines, byte identical to Doc 239
+
+sample240 PASS 100 held samples, 1200 call marks [{"sweep":false,"before":{"required":6,"heldBasis":1,"minutesLeft":1,"heldQuote":1},"after":{"required":6,"heldBasis":1,"minutesLeft":1,"heldQuote":1}},{"sweep":true,"before":{"required":12,"heldBasis":1,"minutesLeft":1,"heldQuote":1},"after":{"required":12,"heldBasis":1,"minutesLeft":1,"heldQuote":1}}]
+
+snap241 Quiet held frame { stringifies: 45, writes: 21 } → { stringifies: 16, writes: 7 }
+PASS 150 generated held/flat snapshots including quiet, mixed and active ladders
+
+observer241 PASS 9387 cross readings, 149 OI comparisons; same receipt strike reads across 13 publications 3276 -> 0 · identical to reference
+
+held242 {
+  observer: true,
+  width: 8,
+  checked: 23,
+  first: { matches: 1, ids: 1, scans: 0 },
+  held: { matches: 1, ids: 1, scans: 0 },
+  prior: [
+    { matches: 3, ids: 4, scans: 1 },
+    { matches: 2, ids: 3, scans: 1 }
+  ]
+}
+{
+  observer: true,
+  width: 10,
+  checked: 23,
+  first: { matches: 1, ids: 1, scans: 0 },
+  held: { matches: 1, ids: 1, scans: 0 },
+  prior: [
+    { matches: 3, ids: 4, scans: 1 },
+    { matches: 2, ids: 3, scans: 1 }
+  ]
+}
+{
+  observer: true,
+  width: 150,
+  checked: 23,
+  first: { matches: 1, ids: 1, scans: 0 },
+  held: { matches: 1, ids: 1, scans: 0 },
+  prior: [
+    { matches: 3, ids: 4, scans: 1 },
+    { matches: 2, ids: 3, scans: 1 }
+  ]
+}
+{
+  observer: false,
+  width: 8,
+  checked: 23,
+  first: { matches: 2, ids: 2, scans: 0 },
+  held: { matches: 2, ids: 2, scans: 0 },
+  prior: [
+    { matches: 3, ids: 4, scans: 1 },
+    { matches: 2, ids: 3, scans: 1 }
+  ]
+}
+{
+  observer: false,
+  width: 10,
+  checked: 23,
+  first: { matches: 2, ids: 2, scans: 0 },
+  held: { matches: 2, ids: 2, scans: 0 },
+  prior: [
+    { matches: 3, ids: 4, scans: 1 },
+    { matches: 2, ids: 3, scans: 1 }
+  ]
+}
+{
+  observer: false,
+  width: 150,
+  checked: 23,
+  first: { matches: 2, ids: 2, scans: 0 },
+  held: { matches: 2, ids: 2, scans: 0 },
+  prior: [
+    { matches: 3, ids: 4, scans: 1 },
+    { matches: 2, ids: 3, scans: 1 }
+  ]
+}
+
+wide242 Raw-map rows revisited after validation on a fresh 150-row receipt 450 → 0
+Quote field reads in one target search 221 → 5
+PASS 1024 readings and 12000 Greek moves and target searches identical to reference
+
+test174_ui OK canvas sizing, geometry, stable ordering, tile and book changes
+OK differential canvas operations 130409 baseline { scheduled: 114, exp: 46, trig: 47396, rows: 18 } current { scheduled: 114, exp: 46, trig: 47396, rows: 18 }
+OK 95 changing book frames match fresh output
+

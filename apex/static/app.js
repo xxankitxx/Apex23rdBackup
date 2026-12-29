@@ -56,6 +56,8 @@ let quotes = Object.create(null), tickDown = false;
 const validPrice = (x) => Number.isFinite(x) && x > 0;
 const recentQuote = (q, now) => !tickDown && q && now >= q.at && now - q.at <= QUOTE_MS;
 const twoSided = (q) => validPrice(q?.bid) && validPrice(q.ask) && q.ask >= q.bid;
+const heldBlocked = (s, p) => p.mark_stale || p.stale || p.adjustment || p.unresolved ||
+  s.blackout?.on && !s.blackout.exits_ok || s.mode === "live" && (s.feed !== "LIVE" || s.phase === "CLOSED");
 function heldQuote(p, now) {
   const q = quotes[p.id], owner = q?.owner;
   if (!owner || !recentQuote(q, now) || INST[p.id]?.key !== p.key) return null;
@@ -65,7 +67,7 @@ function heldQuote(p, now) {
 }
 // Publication time is not the time of the held quote. A newer state can
 // contain an older sample. Only trust an age tied to this exact contract.
-function heldSampleAt(s, p, seen) {
+function heldSampleAt(s, p, seen, held) {
   if (s?.mode !== "live" || !Array.isArray(s.heroes) || !Number.isInteger(p.id) ||
       s.w0 !== p.expiry || p.key !== `NIFTY|OPT|${s.w0}|${p.strike}|${p.rr}`) return seen;
   let match = null;
@@ -75,6 +77,10 @@ function heldSampleAt(s, p, seen) {
         h.key != null && h.key !== p.key || h.expiry != null && h.expiry !== p.expiry) return seen;
     match = h;
   }
+  // The option may move outside the eight published rows. A repeated,
+  // unchanged mark without an observation time cannot supersede a fresh
+  // exact-fill tick that already beat it. Never extend the tick's own age.
+  if (!match && held?.beatMark && held.owner.last === p.last) return held.beatMark;
   return Number.isFinite(match?.age_s) && match.age_s >= 0 ? seen - match.age_s * 1000 : seen;
 }
 let heroSig = "";
@@ -167,7 +173,7 @@ function tickSampleAt(d, received) {
 }
 
 function connectTicks() {
-  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1`);
+  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1&cadence=1`);
   ws.onopen = () => { tries.ticks = 0; REGV = -2; tickQ.length = 0; };      // a system started again can give the same number to another list (K2-6)
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
@@ -198,12 +204,12 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
   if (!validPrice(ltp) || !Number.isFinite(age) || age < 0) return;
   const q = quotes[id] ??= {};
   const at = received - age;
-  // A delayed registry batch must never replace a newer quote. Small
-  // rounding differences can occur on the two clocks for the same sample.
-  if (!Number.isFinite(at) || at <= 0 || at + .25 < q.at) return;
+  // A delayed registry batch must never replace a newer quote. Equal
+  // timestamps preserve arrival order for gateways with coarser clocks.
+  if (!Number.isFinite(at) || at <= 0 || at < q.at) return;
   // Include time waiting on the socket, registry lookup and browser queue.
   ages.push(Math.max(age, Date.now() - at)); if (ages.length > 500) ages.shift();
-  q.at = at; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null;
+  q.at = at; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null; q.beatMark = null;
   const prev = last[id]; last[id] = ltp;
   const it = INST[id];
   if (it && it.key === "NIFTY|FUT") {
@@ -227,7 +233,7 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
     put(L.ba, `${fmt(bid)} / ${fmt(ask)}`);
   }
   if (S?.pos?.id === id && S.phase !== "CLOSED" && S.feed !== "DONE" && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
-      window.ApexTrade?.observe?.(S.pos, ltp, q.at)) {
+      window.ApexTrade?.observe?.(S.pos, ltp, q.at, q)) {
     // Record every accepted high/low above. A burst gets one trailing paint
     // with the newest packet. A sale or new purchase invalidates this owner.
     q.owner = S.pos;
@@ -238,7 +244,7 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
         const held = S?.pos && heldQuote(S.pos, Date.now());
         if (!held || S.phase === "CLOSED" || S.feed === "DONE") return;
         const view = window.ApexTrade.refresh(undefined, true);
-        if (view?.state === "live" && validPrice(view.now)) livePos(view.now, true, false, view.premiumHigh);
+        if (view?.state === "live" && validPrice(view.now)) livePos(view.now, false, false, view.premiumHigh);
       });
     }
   }
@@ -248,12 +254,24 @@ function paintPx(el, v, prev, quiet) {
   const text = fmt(v);
   if (!el.firstChild) el.textContent = text;
   else if (el.firstChild.nodeValue !== text) el.firstChild.nodeValue = text;
-  if (prev === undefined || v === prev || quiet || RM.matches) return;
+  // Every price above is written immediately. Only the decorative colour
+  // waits for a frame. In a burst the last move wins, even on a reversal.
+  if (quiet || RM.matches) { el._flashDir = null; return; }
+  if (prev === undefined || v === prev) return;
+  el._flashDir = v > prev ? "flash-up" : "flash-down";
+  el._flashUntil = performance.now() + 320;
+  if (el._flashQueued) return;
+  el._flashQueued = true;
+  clearTimeout(el._t);
   el.classList.remove("flash-up", "flash-down");
   requestAnimationFrame(() => {
-    el.classList.add(v > prev ? "flash-up" : "flash-down");
+    el._flashQueued = false;
+    const left = el._flashUntil - performance.now();
+    // A suspended tab can resume after the whole flash has expired.
+    if (left <= 0 || !el._flashDir || RM.matches || el.isConnected === false) return;
+    el.classList.add(el._flashDir);
+    el._t = setTimeout(() => el.classList.remove("flash-up", "flash-down"), left);
   });
-  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("flash-up", "flash-down"), 320);
 }
 
 // Staleness (C-08). The gateway stamps every state frame with engine_age_ms, and sends a small
@@ -1743,7 +1761,7 @@ function renderPos(s, now) {
   }
   const key = JSON.stringify([p.key,p.t_in ?? p.time_in,p.trigger_t,p.src,p.source_instance,p.exit_plan]);
   const held = heldQuote(p, Date.now());
-  const ltp = !p.mark_stale && held && held.at > heldSampleAt(s,p,live.sourceSeen) ? held.px : p.last;
+  const ltp = !heldBlocked(s,p) && held && held.at > heldSampleAt(s,p,live.sourceSeen,held) ? held.px : p.last;
   if (key !== posKey) {
     const fresh = prevHad === false;               // we saw it flat, then saw it open: a real entry
     posKey = key; pnlBuf.length = 0; receipt = null; tz.cur = tz.cand = ""; bandMode = "";
@@ -1771,7 +1789,7 @@ function renderPos(s, now) {
   if (isStale()) { $("posband").dataset.state = "stale"; if (E.pospnl?.textContent === "—") livePos(ltp, true, true); oldTag(s, key); return; }     // frozen: keep the last good picture (D4); a page opened now shows the last known one
   if ($("netForecast")) refreshNet($("netForecast"), p);
   exitClock(s, p, now); bandChips(s, p);        // before the return below: timed sales still happen while the quote is old
-  if (p.mark_stale) {                            // the figures stay where they are, with the time they were last true
+  if (heldBlocked(s,p)) {                        // the figures stay where they are, with the time they were last true
     $("posband").dataset.state = "stale"; if (E.pospnl?.textContent === "—") livePos(ltp, true, true);
     oldTag(s, key); return;
   }
@@ -1988,11 +2006,12 @@ function liveHeader(p, pa, own, rs, atLast) {
   if ($("daypnl").dataset.h !== dp) { $("daypnl").innerHTML = dp; $("daypnl").dataset.h = dp; }
   $("daypnl").className = "";
 }
-function livePos(ltp, force, old, observedHigh) {       // old = a price known to be old: paint the figures once, no colour, no state
+function livePos(ltp, stateFrame, old, observedHigh) {       // old = a price known to be old: paint the figures once, no colour, no state
   const p = S && S.pos; if (!p || !old && (p.mark_stale || isStale()) || !E.pospnl || !E.pospnl.isConnected) return;
   if (!validPrice(ltp)) return;
   const high = Math.max(ltp, observedHigh ?? 0);
-  if (high > st.bestPx) { st.bestPx = high; put(E.pospeak, fmt(high)); }
+  const peakChanged = high > st.bestPx;
+  if (peakChanged) { st.bestPx = high; put(E.pospeak, fmt(high)); }
   const qty = p.qty || p.lots * LOT, pts = ltp - p.entry, rs = pts * qty;
   // docs/184, 25 Dec: the big figure is the ACCOUNT's own open money: the price it paid, its buy charge taken off. The
   // rule's figure (what the stops and targets act on) is written under it. A trade without the account's own fill keeps the rule figure.
@@ -2044,7 +2063,10 @@ function livePos(ltp, force, old, observedHigh) {       // old = a price known t
   if (E.hudlivemsg && E.hudlivemsg.textContent !== ls.msg) {
     E.hudlivemsg.textContent = ls.msg;
   }
-  if ($("fold-trade")?.open !== false) drawPosLine(p);
+  // Only renderPos appends to the premium curve or changes its lock floor.
+  // Between publications only a new peak can change this canvas. Skip its
+  // layout read and two path traversals, never the quote or account updates.
+  if ((stateFrame || peakChanged) && $("fold-trade")?.open !== false) drawPosLine(p);
 }
 
 // ── canvases ───────────────────────────────────────────────────────────────
@@ -2378,6 +2400,13 @@ function rankedTiles(tiles) {
   return sorted;
 }
 
+// The next publication always has its own state object. Between publications
+// a spot tick (or its expiry), fonts and the display can still change.
+let stillTriangle;
+function invalidateTriangle() { stillTriangle = null; }
+document.fonts?.addEventListener?.("loadingdone", invalidateTriangle);
+$("tri")?.addEventListener?.("contextrestored", invalidateTriangle);
+
 // 23 Dec: the loop runs only while the triangle is on or near the screen. Out of view it stops asking for frames;
 // the next state (render) or its return to view starts it again.
 let spinning = false;
@@ -2391,9 +2420,13 @@ function frame(tms) {
 }
 
 function drawTriangle(dt, tms) {
-  const cv = $("tri"); const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
+  const cv = $("tri"); const [g, w, h] = fit(cv);
   const still = RM.matches;                          // reduced motion: values snap, nothing turns
   const c = corners(S), k = still ? 1 : 1 - Math.exp(-dt * 6);
+  if (still && stillTriangle?.state === S && stillTriangle.sp === c.sp && stillTriangle.stale === isStale() &&
+      stillTriangle.cv === cv && stillTriangle.w === w && stillTriangle.h === h && stillTriangle.dpr === DPR) return;
+  stillTriangle = null;
+  g.clearRect(0, 0, w, h);
   for (const n of ["push", "crowd", "fresh"]) anim[n] += (clamp(c[n], 0, 1.35) - anim[n]) * k;
   const near = clamp(Math.min(anim.push, anim.crowd, c.ep ? anim.fresh : 0), 0, 1.2);
   anim.glow += ((S.pos ? 0.1 : c.closed ? 1 : near * near) - anim.glow) * k;   // holding: the triangle is background
@@ -2494,6 +2527,7 @@ function drawTriangle(dt, tms) {
     if (t.w >= 3.3 || t.sym === first) { g.font = `600 ${Math.max(11, R * .05)}px ${NUMF}`; halo(g); g.fillStyle = t.sym === first ? C.beacon : C.ink; g.fillText(t.sym, x, y - rad - 5); unlit(g); }
   });
   g.textAlign = "left";
+  if (still) stillTriangle = {state: S, sp: c.sp, stale: isStale(), cv, w, h, dpr: DPR};
 }
 
 // ── straddle watch ─────────────────────────────────────────────────────────
@@ -3211,19 +3245,27 @@ window.ApexTrade = (() => {
   // Display-only extrema for this exact purchase. Keep a brief high or low
   // even between screen repaints. Never use a cached
   // pre-entry last price or the account's estimated ask as a trade print.
-  function markPremium(px) {
+  function markPremium(px, at = null) {
     if (!Number.isFinite(px) || px <= 0) return;
-    if (mem.high == null || px > mem.high) mem.high = px;
-    if (mem.low == null || px < mem.low) mem.low = px;
+    if (mem.high == null || px > mem.high) { mem.high = px; mem.highAt = at; }
+    if (mem.low == null || px < mem.low) { mem.low = px; mem.lowAt = at; }
   }
-  function observe(p, px, at) {
-    if (!mem.held || mem.current !== p || p.mark_stale || p.stale || p.unresolved ||
-        p.adjustment || !validPrice(px) || isStale() || S?.blackout?.on && !S.blackout.exits_ok) return false;
+  function observe(p, px, at, q) {
+    if (!mem.held || mem.current !== p || !validPrice(px) || isStale() || heldBlocked(S,p)) return false;
     // A registry fetch can finish after the purchase and deliver earlier rows.
     if (Number.isFinite(at) && S?.mode === "live" && Number.isFinite(p.t_in) &&
         Number.isFinite(S.published_s) && at < live.sourceSeen - (S.published_s - p.t_in) * 1000) return false;
-    markPremium(px);
+    markPremium(px, Number.isFinite(at) ? at / 1000 : null);
     mem.best = Math.max(mem.best ?? 0, px);
+    if (q && at > mem.sampled) {
+      q.beatMark = mem.sampled;
+      mem.now = px; mem.at = at; mem.pendingQuote = true;
+      // The visible LTP need not wait for a full trade, risk and score
+      // refresh. The trailing frame below remains authoritative for all.
+      const both = twoSided(q);
+      try { window.ApexLiveCard?.quote?.(mem.fill, px, both ? q.bid : null, both ? q.ask : null, at); }
+      catch (e) { console.log(e); }
+    }
     return true;
   }
   function waits(s) {
@@ -3245,25 +3287,37 @@ window.ApexTrade = (() => {
   // from 09:15:00 to 09:15:20 on 10 of 13 days.
   const whyPaused = (w) => !w ? "data gap" : /^feed stale: futures quote/.test(w) ? "waiting for fresh futures prices" : /^feed /.test(w) ? "prices are stopped or just back" :
     /^engine paused/.test(w) ? "the engine stood still for a moment" : /^implausible/.test(w) ? "a price that cannot be right" : w;
-  function compute(s, tick) {
+  function compute(s, tick, priceFrame = false) {
     const nowMs = Date.now(), v = { status: "flat", src: null, name: null, strike: null, side: null, expiry: null, lots: null, units: null, paid: null, entry: null, now: null, netRs: null, netPct: null,
       bestRs: null, best: null, stop: null, stopKind: null, stopEst: false, stopNifty: null, niftyToStop: null, target: null, targetNifty: null, niftyToTarget: null, floor: null, floorArms: null, near: null,
       heldS: null, leavesInS: null, leavesAt: null, fill: null, at: null, ageMs: null, state: "waiting", why: "", key: null, waits: [], skipped: [], skippedN: 0, buysUntil: null, buysOpen: null, receipt: null, today: { rs: null, won: null, lost: null },
       tradeBackRs: null, dayBestRs: null, dayBestAt: null, dayBackRs: null };      // two different facts: this trade's giveback, the day's
     if (!s) return v;
     const p = s.pos, frozen = isStale(), bo = s.blackout || {}, seen = Number.isFinite(live.sourceSeen) ? live.sourceSeen : live.at;
-    v.waits = waits(s); v.skipped = skipped(s); v.skippedN = s.conductor?.refused_n || v.skipped.length;
-    v.buysUntil = buysUntil(s);
+    // A price-only frame between publications cannot change closed trades,
+    // refused signals or entry probabilities. Reuse those frozen values only
+    // for this exact state and purchase. Recompute all quote-sensitive fields.
+    const cached = priceFrame && mem.source === s && mem.current === p && cur?.status === "held" && cur.state === "live" ? cur : null;
+    mem.source = s;
+    v.waits = cached ? cached.waits : waits(s);
+    v.skipped = cached ? cached.skipped : skipped(s);
+    v.skippedN = s.conductor?.refused_n || v.skipped.length;
+    v.buysUntil = cached ? cached.buysUntil : buysUntil(s);
     const clock = clockSecs(s.now), from = hms((s.entry_window || ENTRY_WINDOW).split("-")[0]);
     v.buysOpen = v.buysUntil ? clock >= from && clock < hms(v.buysUntil) && !bo.on && !frozen : null;
     v.buysFrom = v.buysUntil && clock < from ? (s.entry_window || ENTRY_WINDOW).split("-")[0] : null;
-    const b = s.book || {}, a = b.acct;
-    v.today = b.trades ? { rs: a ? a.day_rs ?? null : b.pnl_rs ?? null, won: a ? a.wins ?? null : b.wins ?? null, lost: a ? a.losses ?? null : Number.isFinite(b.wins) ? b.trades - b.wins : null } : { rs: 0, won: 0, lost: 0 };
-    Object.assign(v, dayBest(s.trades, v.today.rs));
+    if (cached) {
+      v.today = cached.today; v.dayBestRs = cached.dayBestRs;
+      v.dayBestAt = cached.dayBestAt; v.dayBackRs = cached.dayBackRs;
+    } else {
+      const b = s.book || {}, a = b.acct;
+      v.today = b.trades ? { rs: a ? a.day_rs ?? null : b.pnl_rs ?? null, won: a ? a.wins ?? null : b.wins ?? null, lost: a ? a.losses ?? null : Number.isFinite(b.wins) ? b.trades - b.wins : null } : { rs: 0, won: 0, lost: 0 };
+      Object.assign(v, dayBest(s.trades, v.today.rs));
+    }
     const closed = s.phase === "CLOSED" || clock >= hms(s.fo_close || "15:45"), pre = s.phase === "PRE";
     if (p) {
       const fill = JSON.stringify([p.key, p.t_in ?? p.time_in, p.trigger_t, p.src, p.source_instance, p.exit_plan]);
-      if (mem.fill !== fill) Object.assign(mem, { fill, stop: {}, target: {}, best: null, now: null, at: 0, high: null, low: null });
+      if (mem.fill !== fill) Object.assign(mem, { fill, stop: {}, target: {}, best: null, now: null, at: 0, high: null, low: null, highAt: null, lowAt: null });
       mem.current = p;
       if (Number.isFinite(p.entry)) {
         markPremium(p.entry);
@@ -3271,33 +3325,42 @@ window.ApexTrade = (() => {
         if (Number.isFinite(p.worst_pts)) markPremium(p.entry + p.worst_pts);
       }
       markPremium(p.best_prem);
-      if (!frozen && !p.mark_stale && (!bo.on || bo.exits_ok) && !p.stale && !p.adjustment && !p.unresolved) {
+      const old = frozen || heldBlocked(s,p);
+      if (!old) {
         markPremium(p.last);
         markPremium(tick);
       }
       v.premiumHigh = mem.high;
       v.premiumLow = mem.low;
+      v.premiumHighAt = mem.highAt;
+      v.premiumLowAt = mem.lowAt;
       v.rangeSampled = !Number.isFinite(p.worst_pts);
       // A quote refresh must not give an old probability a new observation time.
       v.instrument = p.key;
       const wc = p.win_chance;
-      if (wc && typeof wc === "object") {
+      if (cached?.chance) v.chance = cached.chance;
+      else if (wc && typeof wc === "object") {
         const {source, method, basis, reason, p: estimate, p_show, book_n, book_won, book_p, band, age, clipped} = wc;
         v.chance = Object.freeze({source, method, basis, reason, p: estimate, p_show, book_n, book_won, book_p, age, clipped, days: wc.days, last: wc.last,
           band: band && Object.freeze({n: band.n, won: band.won, days: band.days, low: band.low, high: band.high}),
           at: Number.isFinite(seen) ? seen / 1000 : null});
       }
       const chips = p.conviction?.chips_checked;
-      if (Array.isArray(chips?.chips) && chips.chips.length === 3 && chips.chips.every(q => Array.isArray(q) && Number.isFinite(q[1]) && q[1] >= 0 && q[1] <= 100)) {
+      if (cached?.entryRace) v.entryRace = cached.entryRace;
+      else if (Array.isArray(chips?.chips) && chips.chips.length === 3 && chips.chips.every(q => Array.isArray(q) && Number.isFinite(q[1]) && q[1] >= 0 && q[1] <= 100)) {
         const [touch, target, stop] = chips.chips.map(q => q[1]);
         if (touch >= target && target + stop <= 100) v.entryRace = Object.freeze({touch, target, stop, n: chips.n, ...(Number.isFinite(p.conviction?.reach?.minutes) ? {minutes: p.conviction.reach.minutes} : {}), guide: p.conviction?.reach?.status === 'first_passage_v3_guide'});
       }
-      const old = frozen || p.mark_stale || bo.on && !bo.exits_ok;
-      const sampled = heldSampleAt(s,p,seen);
-      const q = !old && heldQuote(p, nowMs), newer = q && q.at > sampled;
+      const q = !old && heldQuote(p, nowMs);
+      const sampled = mem.sampled = heldSampleAt(s,p,seen,q);
+      const newer = q && q.at > sampled;
+      if (q) q.beatMark = newer ? sampled : null;
       const px = old ? mem.now ?? p.last : validPrice(tick) ? tick : newer ? q.px : p.last;
-      v.bid = twoSided(q) ? q.bid : null;
-      v.ask = twoSided(q) ? q.ask : null;
+      // A newer engine mark can replace the last price before a matching
+      // quote arrives. Do not attach the displaced packet's spread to it.
+      const spread = q && q.px === px && twoSided(q);
+      v.bid = spread ? q.bid : null;
+      v.ask = spread ? q.ask : null;
       if ((!old || !mem.at) && validPrice(px)) {
         mem.now = px;
         mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(sampled, live.at - (live.feedAge ?? 0));
@@ -3351,8 +3414,9 @@ window.ApexTrade = (() => {
     return v;
   }
   function refresh(tick, priceFrame = false) {
+    mem.pendingQuote = false;
     let v;
-    try { v = compute(S, tick); }
+    try { v = compute(S, tick, priceFrame); }
     catch (e) { console.log(e); v = { ...(cur || compute(null)), state: "failed", near: null, why: "the trade could not be read" }; }
     for (const k of ["waits", "skipped", "today"]) Object.freeze(v[k]);
     cur = Object.freeze(v);
@@ -3369,7 +3433,19 @@ window.ApexTrade = (() => {
   }
   // the age ticks on between publications: it is worked out when view() is called
   const view = () => { if (!cur) refresh(); return cur.at === null ? cur : Object.freeze({ ...cur, ageMs: Math.max(0, Date.now() - 1000 * cur.at) }); };
-  return Object.freeze({ view, refresh, observe });
+  // The previous publication's age can change without emitting an event.
+  // Ask the actual owner if an interim direct paint is still outstanding.
+  const quotePending = (key, at) => {
+    const p = S?.pos;
+    if (!mem.pendingQuote || mem.fill !== key || mem.at !== at || !p || isStale() || heldBlocked(S, p)) return false;
+    const q = heldQuote(p, Date.now());
+    return q?.at === at && at > heldSampleAt(S, p, live.sourceSeen, q);
+  };
+  // installState can synchronously emit an insight update after accepting
+  // the new publication but before computing its trade. The prior model
+  // cannot settle a pending quote for that new publication.
+  const publicationPending = () => mem.pendingQuote && mem.source !== S;
+  return Object.freeze({ view, refresh, observe, quotePending, publicationPending });
 })();
 
 // The source waits only change with the state. Skip their DOM work on price frames.
@@ -3596,6 +3672,11 @@ for (const evn of ["pointerdown", "keydown", "touchstart"]) window.addEventListe
 }, { passive: true });
 setInterval(soundLabel, 2000);
 window.addEventListener("resize", () => S && render(S));
+// The curve continues collecting points behind the closed Trade details fold.
+// Restore it on expansion even if there is no new quote or publication.
+$("fold-trade")?.addEventListener?.("toggle", function () {
+  if (this.open && S?.pos && !isStale() && !heldBlocked(S, S.pos)) drawPosLine(S.pos);
+});
 
 // One-time snapshot from /api/state so the page is painted before the first /ws/state frame lands
 // (and still paints something useful if the socket is slow to come up). A ws frame always wins.
