@@ -71,12 +71,59 @@
    "status": "ok",
    "secs": 47.3,
    "why": null
+  },
+  "2026-12-29 fall_levels": {
+   "status": "ok",
+   "secs": 88.7,
+   "why": null
+  },
+  "2026-12-29 indicators": {
+   "status": "ok",
+   "secs": 455.8,
+   "why": null
+  },
+  "2026-12-29 spot_extract": {
+   "status": "ok",
+   "secs": 11.5,
+   "why": null
+  },
+  "2026-12-29 premium_hold": {
+   "status": "ok",
+   "secs": 21.7,
+   "why": null
+  },
+  "2026-12-29 premium_pcr": {
+   "status": "ok",
+   "secs": 11.0,
+   "why": null
+  },
+  "2026-12-29 premium_sat": {
+   "status": "ok",
+   "secs": 16.1,
+   "why": null
+  },
+  "2026-12-29 premium_grid": {
+   "status": "ok",
+   "secs": 30.2,
+   "why": null
+  },
+  "2026-12-29 premium_prob": {
+   "status": "ok",
+   "secs": 128.5,
+   "why": null
+  },
+  "2026-12-29 replay_parity": {
+   "status": "skip",
+   "secs": 0,
+   "why": "research/conductor/parity.py not present"
   }
  },
  "missed_days": [],
- "processed_days": [],
- "outcome": "running",
- "end_t": null,
+ "processed_days": [
+  "2026-12-29"
+ ],
+ "outcome": "ok",
+ "end_t": "2026-12-29 17:01:44",
  "notes": [],
  "history": {
   "lab": 326.8,
@@ -91,49 +138,16 @@
   "conditions": 176.9,
   "avwap": 200.3,
   "opt_extract": 47.3,
-  "indicators": 839.7,
-  "spot_extract": 11.8,
-  "premium_hold": 33.2,
-  "premium_pcr": 9.6,
-  "premium_sat": 12.3,
-  "premium_grid": 49.6,
-  "premium_prob": 95.9,
+  "indicators": 455.8,
+  "spot_extract": 11.5,
+  "premium_hold": 21.7,
+  "premium_pcr": 11.0,
+  "premium_sat": 16.1,
+  "premium_grid": 30.2,
+  "premium_prob": 128.5,
   "win_chance": 11.0,
-  "fall_levels": 24.7
+  "fall_levels": 88.7
  },
- "pending_steps": {
-  "2026-12-29 fall_levels": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 indicators": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 spot_extract": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 premium_hold": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 premium_pcr": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 premium_sat": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 premium_grid": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 premium_prob": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  }
- },
+ "pending_steps": {},
  "planned_end": "2026-12-29 17:03:36"
 }

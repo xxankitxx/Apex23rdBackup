@@ -5,7 +5,8 @@ from apex import audio
 
 
 def test_four_cues_only_trade_events():
-    assert set(audio.CUES) == {"entry", "win", "loss", "learn", "premium"}      # no "armed", no spike, no commentary
+    assert set(audio.CUES) == {"entry", "win", "loss", "learn", "premium",      # no "armed", no spike, no commentary
+                               "entry_ce", "entry_pe"}                          # 29 Dec: the entry cue by side
 
 
 def test_cues_are_loud_short_and_click_free():
@@ -95,3 +96,96 @@ def test_cue_is_queued_and_falls_back_15dec(monkeypatch):
     audio.play("learn"); wait(4)
     assert audio.played["failed"] == 1 and "COULD NOT BE PLAYED" in said[-1]
     assert audio._worker.is_alive()                                     # a failure never kills the audio thread
+
+
+# ---- 29 Dec, owner: "Aye bhaai, Call utha Call utha. Jaldi kar" for a CE bought, "... Put utha ..." for a PE bought ----
+
+def _wav(name):
+    import os, wave
+    import numpy as np
+    with wave.open(os.path.join(audio.config.STATIC_DIR, "sounds", name), "rb") as w:
+        assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, audio.SR)
+        return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(float) / 32768.0
+
+
+def test_call_and_put_files_keep_the_opening_and_are_louder_than_the_old_voice():
+    import os
+    import numpy as np
+    old = _wav("trade_bell_voice.wav")
+    cut = int(2.0 * audio.SR)
+    rms = lambda a: float(np.sqrt((a ** 2).mean()))
+    for name in ("call_utha", "put_utha"):
+        a = _wav(name + ".wav")
+        assert 4.0 < len(a) / audio.SR < 5.5
+        assert np.max(np.abs(a[:cut] - old[:cut])) < 3 / 32768               # the loud opening the owner likes, untouched
+        assert np.max(np.abs(a)) <= 1.0 and rms(a[int(2.4 * audio.SR):]) > 1.5 * rms(old[int(2.4 * audio.SR):])
+        assert os.path.getsize(os.path.join(audio.config.STATIC_DIR, "sounds", name + ".mp3")) > 50_000   # the browser's copy
+    assert not np.array_equal(_wav("call_utha.wav"), _wav("put_utha.wav")[:len(_wav("call_utha.wav"))])
+    assert audio.recorded("entry_ce") and audio.recorded("entry_pe") and audio.recorded("entry_ce") != audio.recorded("entry_pe")
+
+
+def test_entry_kind_by_side():
+    assert audio.entry_kind("CE") == "entry_ce" and audio.entry_kind("pe") == "entry_pe"
+    assert audio.entry_kind(None) == audio.entry_kind("") == audio.entry_kind("FUT") == "entry"
+
+
+def _queued(monkeypatch):
+    got = []
+    monkeypatch.setattr(audio, "_ready", True)
+    monkeypatch.setattr(audio, "_sounds", {k: object() for k in audio.CUES})
+    monkeypatch.setattr(audio, "_start_worker", lambda: None)
+    monkeypatch.setattr(audio, "_worker", type("W", (), {"is_alive": lambda self: True})())
+    monkeypatch.setattr(audio, "_q", type("Q", (), {"put_nowait": lambda self, k: got.append(k)})())
+    return got
+
+
+def test_play_entry_takes_the_side_given_or_the_callers_trade(monkeypatch):
+    got = _queued(monkeypatch)
+    audio.play("entry", "CE"); audio.play("entry", "PE"); audio.play("entry")
+    assert got == ["entry_ce", "entry_pe", "entry"]
+
+    def as_the_account_does(rr):                 # engine_main: the trade is a local named x
+        x = {"rr": rr, "strike": 25300.0}
+        audio.play("entry")
+        return x
+
+    def as_the_old_paths_do(rr):                 # engine_main: the trade is a local named pos
+        pos = {"rr": rr}
+        audio.play("entry")
+        return pos
+
+    del got[:]
+    as_the_account_does("CE"); as_the_account_does("PE"); as_the_old_paths_do("PE"); as_the_old_paths_do("CE"); as_the_account_does("??")
+    assert got == ["entry_ce", "entry_pe", "entry_pe", "entry_ce", "entry"]
+    del got[:]
+    x = {"rr": "CE"}                             # a side in scope must not turn a win into an entry line
+    audio.play("win"); audio.play("premium")
+    assert got == ["win", "premium"] and x
+
+
+def test_missing_side_file_falls_back_to_the_plain_entry_alarm(monkeypatch):
+    monkeypatch.setitem(audio.FILES, "entry_ce", "no_such_file.wav")
+    assert audio.recorded("entry_ce") is None and audio.sound_bytes("entry_ce") == audio.recorded("entry")
+
+
+def test_every_engine_entry_sound_sits_beside_a_trade_named_x_or_pos():
+    """_caller_side reads the side from the caller's local x or pos. If the engine ever plays the entry sound from a
+    function that has neither, the call/put line would silently become the plain one: this fails first."""
+    import ast, os
+    src = open(os.path.join(os.path.dirname(audio.__file__), "engine_main.py"), encoding="utf-8").read()
+    sites = 0
+    for fn in ast.walk(ast.parse(src)):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        inner = {id(n) for sub in ast.walk(fn) if sub is not fn and isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda))
+                 for n in ast.walk(sub)}
+        own = [n for n in ast.walk(fn) if id(n) not in inner]
+        plays = [n for n in own if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "play"
+                 and isinstance(n.func.value, ast.Name) and n.func.value.id == "audio"
+                 and n.args and isinstance(n.args[0], ast.Constant) and n.args[0].value == "entry" and len(n.args) == 1]
+        if not plays:
+            continue
+        sites += len(plays)
+        names = {n.id for n in own if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        assert names & {"x", "pos"}, f"{fn.name}: audio.play('entry') with no local x or pos"
+    assert sites == 3

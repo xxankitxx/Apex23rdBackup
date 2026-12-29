@@ -3339,6 +3339,12 @@ function exitCue(x) {
   const m = /= ([+-])([\d.]+) pts/.exec(x || "");
   return m && m[1] === "+" && +m[2] > 0 ? "win" : "loss";
 }
+// 29 Dec (owner): a call bought says "Call utha", a put bought says "Put utha". The side is read from the entry line
+// itself ("BUY 2 lots NIFTY 25300 CE (...)"); a line with no side keeps the plain entry sound.
+function entryCue(text) {
+  const m = /\bNIFTY\s+\d+(?:\.\d+)?\s+(CE|PE)\b/.exec(String(text || ""));
+  return m ? (m[1] === "CE" ? "entryCE" : "entryPE") : "entry";
+}
 function tapeSound(s) {
   const ev = (s.events || []).filter(e => e.k === "ENTRY" || e.k === "EXIT" || e.k === "LEARN" || e.k === "PREMIUM");
   const fresh = [];
@@ -3354,9 +3360,9 @@ function tapeSound(s) {
     // a browser holds back the timers of a tab that is not in front (by a second, and by up to a minute once it has
     // been hidden for a while), so a cue started by a timer came late or not at all. The cue is now handed to the audio
     // clock at once, which a hidden tab does not slow down; only the banner, which nobody can see then, waits on a timer.
-    sfx(kind === "flat" || kind === "unknown" ? "ui" : kind, at);
+    sfx(kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind, at);
     if (at) setTimeout(() => tradeFlash(e, kind), at); else tradeFlash(e, kind);
-    at += kind === "premium" ? 4400 : kind === "entry" ? 3200 : 1700;      // the two recorded alarms are 4.2 s and 3.0 s
+    at += kind === "premium" ? 4400 : kind === "entry" ? 5100 : 1700;      // room for the recorded alarms (29 Dec: the entry lines are 4.9 s)
   }
 }
 function flashText(e, kind) {
@@ -3441,7 +3447,8 @@ const SFX = {
 // 7 Dec (owner: "very loud" entry sound, and a different very loud one for a growth event): two recorded alarms
 // (apex/static/sounds, see apex/audio.py). They are already at full scale, so they go straight to the speaker at gain 1:
 // through the master chain the limiter would only squash them. Until a file has loaded the synth cue plays instead.
-const ALARM = { entry: "/static/sounds/trade_bell_voice.mp3", premium: "/static/sounds/premium_chime.mp3" };   // 10 Dec: new files (apex/audio.py)
+const ALARM = { entry: "/static/sounds/trade_bell_voice.mp3", premium: "/static/sounds/premium_chime.mp3",   // 10 Dec: new files (apex/audio.py)
+  entryCE: "/static/sounds/call_utha.mp3", entryPE: "/static/sounds/put_utha.mp3" };                          // 29 Dec: a call bought, a put bought
 const alarmBuf = {};
 function loadAlarms() {
   for (const [k, url] of Object.entries(ALARM)) {
@@ -3452,13 +3459,15 @@ function loadAlarms() {
   }
 }
 function playAlarm(kind, delay = 0) {
-  const buf = alarmBuf[kind];
-  if (!buf || buf === "loading") return false;
+  const ready = k => (alarmBuf[k] && alarmBuf[k] !== "loading" ? alarmBuf[k] : null);
+  const buf = ready(kind) || ((kind === "entryCE" || kind === "entryPE") ? ready("entry") : null);   // side file not in yet: the plain entry alarm
+  if (!buf) return false;
   const c = audioCtx(), src = c.createBufferSource(), g = c.createGain();
   src.buffer = buf; g.gain.value = 1.0; src.connect(g); g.connect(c.destination); src.start(c.currentTime + delay / 1000);
   window.__lastAlarm = { kind, at: Date.now(), seconds: buf.duration };
   return true;
 }
+SFX.entryCE = SFX.entryPE = () => SFX.entry();          // only if no recorded file has loaded at all
 SFX.premium = () => { for (let i = 0; i < 4; i++) { voice(i * 380, hz("A5"), 190, "square", .6, { decay: .1 }); voice(i * 380 + 190, hz("E6"), 190, "square", .6, { decay: .1 }); } };
 let sfxDelay = 0;          // ms from now at which the cue being built starts (read by voice())
 function sfx(kind, delay = 0) {

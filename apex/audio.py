@@ -30,6 +30,12 @@ still ... heard from far"): entry is now trade_bell_voice, 4.1 s: a fast ringing
 ding", cut and repeated nine times) and then a voice saying "Trade taken" twice (Windows' own speech voice, made on
 this PC). Mean level -9.2 dB: the bell part is as loud as before, the voice part is quieter than a pure alarm.
 The earlier files (entry_alarm, premium_alarm, trade_alarm) stay in the folder, unused.
+29 Dec 2026 (owner: keep the loud opening, but in place of "Trade taken" say "Aye bhaai, Call utha Call utha. Jaldi kar"
+for a CE bought and "Aye bhaai, Put utha Put utha. Jaldi kar" for a PE bought, "too loud", Indian accent, urgent): two more
+files, call_utha and put_utha (.wav for the engine, .mp3 for the browser), about 4.8 s each: the first 2.2 s of
+trade_bell_voice unchanged, then the line spoken by an ElevenLabs Hindi voice ("Gautam"), compressed and driven to full
+scale (voice part about -7 dB mean against -13 dB for the old "Trade taken"). play("entry") picks the file by the side
+of the trade just bought; trade_bell_voice stays as the entry sound when the side is not known or a file is missing.
 Most of their energy sits between 1 and 5 kHz, where small speakers and the ear are strongest. If a file is missing
 the synthesised cue plays instead.
 
@@ -160,8 +166,11 @@ def cue_premium():
     return _render(parts, t)
 
 
-CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn, "premium": cue_premium}
-FILES = {"entry": "trade_bell_voice.wav", "premium": "premium_chime.wav"}        # recorded alarms, louder than any synth cue
+CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn, "premium": cue_premium,
+        "entry_ce": cue_entry, "entry_pe": cue_entry}                            # 29 Dec: a call bought, a put bought
+FILES = {"entry": "trade_bell_voice.wav", "premium": "premium_chime.wav",        # recorded alarms, louder than any synth cue
+         "entry_ce": "call_utha.wav", "entry_pe": "put_utha.wav"}
+SIDE_CUE = {"CE": "entry_ce", "PE": "entry_pe"}
 
 
 def recorded(kind):
@@ -188,7 +197,28 @@ def recorded(kind):
 
 def sound_bytes(kind):
     """what plays for this cue: the recorded alarm when there is one, else the synthesised cue."""
-    return recorded(kind) or CUES[kind]()
+    return recorded(kind) or (recorded("entry") if kind in SIDE_CUE.values() else None) or CUES[kind]()
+
+
+def entry_kind(side):
+    """the entry cue for an option side: "CE" -> the call line, "PE" -> the put line, anything else -> the plain one."""
+    return SIDE_CUE.get(str(side or "").strip().upper(), "entry")
+
+
+def _caller_side(depth=2):
+    """the side ("CE"/"PE") of the trade the caller has just bought, or None. The engine calls play("entry") with no
+    side, straight after it has built the trade as a local named x or pos (apex/engine_main.py); the side is read
+    from there so the engine's own file does not have to change. Never raises; tests/test_audio.py pins the names."""
+    try:
+        import sys
+        loc = sys._getframe(depth).f_locals
+        for name in ("x", "pos"):
+            d = loc.get(name)
+            if isinstance(d, dict) and str(d.get("rr") or "").upper() in SIDE_CUE:
+                return str(d["rr"]).upper()
+    except Exception:
+        pass
+    return None
 
 _ready = False
 _sounds = {}
@@ -356,8 +386,11 @@ def _start_worker():
     _worker.start()
 
 
-def play(kind):
-    """Non-blocking (the cue is queued for the audio thread); unknown kinds, and anything before init(), are silent."""
+def play(kind, side=None):
+    """Non-blocking (the cue is queued for the audio thread); unknown kinds, and anything before init(), are silent.
+    29 Dec: an "entry" becomes the call line or the put line by SIDE ("CE"/"PE"), or by the caller's own trade."""
+    if kind == "entry":
+        kind = entry_kind(side or _caller_side())
     if not _ready or kind not in _sounds:
         return
     try:
