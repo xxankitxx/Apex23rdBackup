@@ -1,25 +1,96 @@
 {
  "day": "2026-12-29",
  "started": "2026-12-29 16:30:02",
- "steps": {},
+ "steps": {
+  "2026-12-29 lab": {
+   "status": "ok",
+   "secs": 326.8,
+   "why": null
+  },
+  "2026-12-29 hazard": {
+   "status": "ok",
+   "secs": 261.6,
+   "why": null
+  },
+  "2026-12-29 label_parity": {
+   "status": "ok",
+   "secs": 2.4,
+   "why": null
+  },
+  "2026-12-29 lab_parity": {
+   "status": "skip",
+   "secs": 0,
+   "why": "research/forecast_lab/decision_card.py not present"
+  },
+  "2026-12-29 standard": {
+   "status": "ok",
+   "secs": 39.9,
+   "why": null
+  },
+  "2026-12-29 reprice": {
+   "status": "ok",
+   "secs": 7.5,
+   "why": null
+  },
+  "2026-12-29 straddle_clock": {
+   "status": "ok",
+   "secs": 1.1,
+   "why": null
+  },
+  "2026-12-29 prob_record": {
+   "status": "ok",
+   "secs": 17.2,
+   "why": null
+  },
+  "2026-12-29 win_chance": {
+   "status": "ok",
+   "secs": 11.0,
+   "why": null
+  },
+  "2026-12-29 noise_band": {
+   "status": "ok",
+   "secs": 5.3,
+   "why": null
+  },
+  "2026-12-29 side_now": {
+   "status": "ok",
+   "secs": 38.6,
+   "why": null
+  },
+  "2026-12-29 conditions": {
+   "status": "ok",
+   "secs": 176.9,
+   "why": null
+  },
+  "2026-12-29 avwap": {
+   "status": "ok",
+   "secs": 200.3,
+   "why": null
+  },
+  "2026-12-29 opt_extract": {
+   "status": "ok",
+   "secs": 47.3,
+   "why": null
+  }
+ },
  "missed_days": [],
  "processed_days": [],
  "outcome": "running",
  "end_t": null,
  "notes": [],
  "history": {
-  "lab": 130.3,
-  "label_parity": 2.9,
-  "reprice": 6.4,
+  "lab": 326.8,
+  "label_parity": 2.4,
+  "reprice": 7.5,
   "straddle_clock": 1.1,
-  "hazard": 232.2,
-  "standard": 37.6,
-  "prob_record": 18.5,
-  "noise_band": 5.2,
-  "side_now": 33.1,
-  "conditions": 205.5,
-  "avwap": 218.2,
-  "opt_extract": 33.1,
+  "hazard": 261.6,
+  "standard": 39.9,
+  "prob_record": 17.2,
+  "noise_band": 5.3,
+  "side_now": 38.6,
+  "conditions": 176.9,
+  "avwap": 200.3,
+  "opt_extract": 47.3,
   "indicators": 839.7,
   "spot_extract": 11.8,
   "premium_hold": 33.2,
@@ -27,62 +98,10 @@
   "premium_sat": 12.3,
   "premium_grid": 49.6,
   "premium_prob": 95.9,
-  "win_chance": 12.4,
+  "win_chance": 11.0,
   "fall_levels": 24.7
  },
  "pending_steps": {
-  "2026-12-29 lab": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 hazard": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 label_parity": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 standard": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 reprice": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 straddle_clock": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 prob_record": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 win_chance": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 noise_band": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 side_now": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 conditions": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 avwap": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
-  "2026-12-29 opt_extract": {
-   "status": "pending",
-   "why": "the run stopped before this step"
-  },
   "2026-12-29 fall_levels": {
    "status": "pending",
    "why": "the run stopped before this step"

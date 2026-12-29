@@ -1,0 +1,29 @@
+sessions 474 2024-11-14 2026-10-16
+
+1A base trade, live lock plan
+  all         trades 544 lost 366 (67 %) | per trade -0.71 % (-2.06 to +0.70) | days with trades 445, losing 289 | best five trades +381 of sum -388
+  first half  trades 262 lost 172 (66 %) | per trade +0.26 % (-1.85 to +2.57) | days with trades 218, losing 139 | best five trades +379 of sum +68
+  second half trades 282 lost 194 (69 %) | per trade -1.61 % (-3.28 to +0.15) | days with trades 227, losing 150 | best five trades +275 of sum -455
+  expiry days trades 107 lost 80 (75 %) | per trade -2.44 % (-5.43 to +0.90) | days with trades 91, losing 68 | best five trades +261 of sum -261
+  other days  trades 437 lost 286 (65 %) | per trade -0.29 % (-1.81 to +1.30) | days with trades 354, losing 221 | best five trades +373 of sum -127
+
+1B base trade, Pullback plan
+  all         trades 544 lost 357 (66 %) | per trade -1.31 % (-2.27 to -0.29) | days with trades 445, losing 270 | best five trades +97 of sum -714
+  first half  trades 262 lost 166 (63 %) | per trade -0.62 % (-2.05 to +0.85) | days with trades 218, losing 128 | best five trades +97 of sum -161
+  second half trades 282 lost 191 (68 %) | per trade -1.96 % (-3.34 to -0.55) | days with trades 227, losing 142 | best five trades +97 of sum -552
+  expiry days trades 107 lost 82 (77 %) | per trade -3.44 % (-5.78 to -1.03) | days with trades 91, losing 68 | best five trades +97 of sum -368
+  other days  trades 437 lost 275 (63 %) | per trade -0.79 % (-1.88 to +0.33) | days with trades 354, losing 202 | best five trades +97 of sum -345
+
+2 go again after a winning A
+  all         trades 141 lost 103 (73 %) | per trade -2.63 % (-4.85 to -0.49) | days with trades 115, losing 91 | best five trades +97 of sum -371
+  first half  trades 67 lost 54 (81 %) | per trade -4.61 % (-7.90 to -1.39) | days with trades 59, losing 51 | best five trades +97 of sum -309
+  second half trades 74 lost 49 (66 %) | per trade -0.83 % (-3.71 to +1.93) | days with trades 56, losing 40 | best five trades +97 of sum -62
+  expiry days trades 23 lost 18 (78 %) | per trade -3.99 % (-9.15 to +1.68) | days with trades 18, losing 14 | best five trades +97 of sum -92
+  other days  trades 118 lost 85 (72 %) | per trade -2.36 % (-4.74 to -0.06) | days with trades 97, losing 77 | best five trades +97 of sum -279
+
+2 go again after a winning B
+  all         trades 191 lost 127 (66 %) | per trade -1.66 % (-3.40 to +0.04) | days with trades 149, losing 110 | best five trades +97 of sum -316
+  first half  trades 96 lost 67 (70 %) | per trade -2.86 % (-5.47 to -0.36) | days with trades 76, losing 59 | best five trades +97 of sum -275
+  second half trades 95 lost 60 (63 %) | per trade -0.44 % (-2.74 to +1.86) | days with trades 73, losing 51 | best five trades +97 of sum -42
+  expiry days trades 22 lost 20 (91 %) | per trade -7.78 % (-10.51 to -3.84) | days with trades 20, losing 18 | best five trades +7 of sum -171
+  other days  trades 169 lost 107 (63 %) | per trade -0.86 % (-2.70 to +0.98) | days with trades 129, losing 92 | best five trades +97 of sum -145
