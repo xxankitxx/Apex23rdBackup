@@ -36,6 +36,13 @@ files, call_utha and put_utha (.wav for the engine, .mp3 for the browser), about
 trade_bell_voice unchanged, then the line spoken by an ElevenLabs Hindi voice ("Gautam"), compressed and driven to full
 scale (voice part about -7 dB mean against -13 dB for the old "Trade taken"). play("entry") picks the file by the side
 of the trade just bought; trade_bell_voice stays as the entry sound when the side is not known or a file is missing.
+29 Dec 2026, later (owner: a loud line in "the original voice", "during a stoploss. Not during a trailing stop loss but
+when it makes a loss"; the owner then chose the clip): stoploss_line (.wav and .mp3), 5.5 s, cut from two YouTube shorts
+the owner named: 9.3 to 10.5 s of the first, then the second with its 2.3 s silent pause shortened to a quarter second,
+driven to full scale. (The first choice, "Arre maalik woh thoda sa galti ho gayi", is kept only as a sample in
+research/sound29dec.) play("loss") becomes this cue
+when the trade just closed was sold by its stop-loss: its reason begins "STOP" or "COUNCIL SL" (is_stop_loss). Trail,
+lock, stall and time exits that lose keep the synthesised loss cue, which is also the fallback if the file is missing.
 Most of their energy sits between 1 and 5 kHz, where small speakers and the ear are strongest. If a file is missing
 the synthesised cue plays instead.
 
@@ -167,9 +174,10 @@ def cue_premium():
 
 
 CUES = {"entry": cue_entry, "win": cue_win, "loss": cue_loss, "learn": cue_learn, "premium": cue_premium,
-        "entry_ce": cue_entry, "entry_pe": cue_entry}                            # 29 Dec: a call bought, a put bought
+        "entry_ce": cue_entry, "entry_pe": cue_entry,                            # 29 Dec: a call bought, a put bought
+        "stoploss": cue_loss}                                                    # 29 Dec: sold by the stop-loss at a loss
 FILES = {"entry": "trade_bell_voice.wav", "premium": "premium_chime.wav",        # recorded alarms, louder than any synth cue
-         "entry_ce": "call_utha.wav", "entry_pe": "put_utha.wav"}
+         "entry_ce": "call_utha.wav", "entry_pe": "put_utha.wav", "stoploss": "stoploss_line.wav"}
 SIDE_CUE = {"CE": "entry_ce", "PE": "entry_pe"}
 
 
@@ -205,6 +213,13 @@ def entry_kind(side):
     return SIDE_CUE.get(str(side or "").strip().upper(), "entry")
 
 
+def is_stop_loss(reason):
+    """True when an exit reason is the stop-loss itself: "STOP (premium -10.3 %)", "STOP", "COUNCIL SL". Not a trail,
+    a lock, a stall or a time exit ("TRAIL ...", "LOCK ...", "COUNCIL FWD_TRAIL", "COUNCIL STALL", "TIME ...")."""
+    import re
+    return bool(re.match(r"\s*(?:STOP|COUNCIL SL)\b", str(reason or "")))
+
+
 def _caller_side(depth=2):
     """the side ("CE"/"PE") of the trade the caller has just bought, or None. The engine calls play("entry") with no
     side, straight after it has built the trade as a local named x or pos (apex/engine_main.py); the side is read
@@ -216,6 +231,21 @@ def _caller_side(depth=2):
             d = loc.get(name)
             if isinstance(d, dict) and str(d.get("rr") or "").upper() in SIDE_CUE:
                 return str(d["rr"]).upper()
+    except Exception:
+        pass
+    return None
+
+
+def _caller_reason(depth=2):
+    """the exit reason of the trade the caller has just closed, or None: the engine plays "loss" straight after it
+    has the closed trade as a local named t or x (apex/engine_main.py). Never raises; tests/test_audio.py pins it."""
+    try:
+        import sys
+        loc = sys._getframe(depth).f_locals
+        for name in ("t", "x"):
+            d = loc.get(name)
+            if isinstance(d, dict) and d.get("reason"):
+                return str(d["reason"])
     except Exception:
         pass
     return None
@@ -386,11 +416,14 @@ def _start_worker():
     _worker.start()
 
 
-def play(kind, side=None):
+def play(kind, side=None, reason=None):
     """Non-blocking (the cue is queued for the audio thread); unknown kinds, and anything before init(), are silent.
-    29 Dec: an "entry" becomes the call line or the put line by SIDE ("CE"/"PE"), or by the caller's own trade."""
+    29 Dec: an "entry" becomes the call line or the put line by SIDE ("CE"/"PE"), or by the caller's own trade;
+    a "loss" becomes the stop-loss line when REASON, or the caller's own closed trade, says the stop-loss sold it."""
     if kind == "entry":
         kind = entry_kind(side or _caller_side())
+    elif kind == "loss" and is_stop_loss(reason or _caller_reason()):
+        kind = "stoploss"
     if not _ready or kind not in _sounds:
         return
     try:

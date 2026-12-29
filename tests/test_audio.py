@@ -6,7 +6,7 @@ from apex import audio
 
 def test_four_cues_only_trade_events():
     assert set(audio.CUES) == {"entry", "win", "loss", "learn", "premium",      # no "armed", no spike, no commentary
-                               "entry_ce", "entry_pe"}                          # 29 Dec: the entry cue by side
+                               "entry_ce", "entry_pe", "stoploss"}              # 29 Dec: the entry cue by side, the stop-loss line
 
 
 def test_cues_are_loud_short_and_click_free():
@@ -189,3 +189,96 @@ def test_every_engine_entry_sound_sits_beside_a_trade_named_x_or_pos():
         names = {n.id for n in own if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
         assert names & {"x", "pos"}, f"{fn.name}: audio.play('entry') with no local x or pos"
     assert sites == 3
+
+
+# ---- 29 Dec, owner: a chosen loud line on a stop-loss that loses; not on a trailing stop ----
+
+def test_stop_loss_reasons():
+    for r in ("STOP", "STOP (premium -10.3 %)", "STOP (premium -10.0 %, hard stop -10 %)", "STOP (impulse origin 25650.2)",
+              "STOP (filler premium -10.1 %)", "STOP (back through the opening range 25300)", "COUNCIL SL", " COUNCIL SL "):
+        assert audio.is_stop_loss(r), r
+    for r in ("TRAIL", "TRAIL (locked 5 % at 10:01:02)", "LOCK (60.00 fell 11.8 % from best 68.00; armed)", "COUNCIL FWD_TRAIL",
+              "COUNCIL BE_LOCK", "COUNCIL STALL", "COUNCIL STALL_LOCK", "COUNCIL SLOW", "STOPPED", "TIME (max hold 30 min)",
+              "TARGET (premium +20.2 %)", "COUNCIL TP", "BOOK at 25800", "", None):
+        assert not audio.is_stop_loss(r), r
+
+
+def test_stop_loss_file_is_loud_and_short():
+    import numpy as np
+    a = _wav("stoploss_line.wav")
+    assert 4.5 < len(a) / audio.SR < 6.5 and np.max(np.abs(a)) <= 1.0
+    assert np.max(np.abs(a)) > 0.95 and float(np.sqrt((a ** 2).mean())) > 0.35  # full scale; about -7 dB mean with its pauses
+    assert audio.recorded("stoploss") and audio.recorded("stoploss") != audio.recorded("entry")
+
+
+def test_loss_becomes_the_stop_loss_line_only_for_a_stop_loss(monkeypatch):
+    got = _queued(monkeypatch)
+    audio.play("loss", reason="STOP (premium -10.2 %)"); audio.play("loss", reason="COUNCIL FWD_TRAIL"); audio.play("loss")
+    assert got == ["stoploss", "loss", "loss"]
+
+    def old_paths(reason, cue):                  # engine_main: the closed trade is a local named t
+        t = {"reason": reason, "pnl_pts": -3.0}
+        audio.play(cue)
+        return t
+
+    def the_account(reason, cue):                # engine_main: the closed trade is a local named x
+        x = {"reason": reason, "net_rs": -900.0}
+        audio.play(cue)
+        return x
+
+    del got[:]
+    old_paths("STOP (premium -10.4 %)", "loss"); the_account("COUNCIL SL", "loss"); the_account("STOP (premium -10 %, hard stop -10 %)", "loss")
+    old_paths("TRAIL (locked 4 % at 10:02:03)", "loss"); the_account("LOCK (60 fell 11 % from best 68)", "loss"); the_account("TIME (max hold 30 min)", "loss")
+    assert got == ["stoploss", "stoploss", "stoploss", "loss", "loss", "loss"]
+    del got[:]
+    the_account("STOP (premium +0.4 %)", "win"); old_paths("COUNCIL SL", "win")       # a stop that still made money is a win
+    assert got == ["win", "win"]
+
+
+def test_missing_stop_loss_file_falls_back_to_the_loss_cue(monkeypatch):
+    monkeypatch.setitem(audio.FILES, "stoploss", "no_such_file.wav")
+    assert audio.recorded("stoploss") is None and audio.sound_bytes("stoploss") == audio.cue_loss()
+
+
+def test_every_engine_loss_sound_sits_beside_a_closed_trade_named_t_or_x():
+    """_caller_reason reads the exit reason from the caller's local t or x. If the engine ever plays the loss sound
+    from a function that has neither, the stop-loss line would silently become the plain loss cue: this fails first."""
+    import ast, os
+    src = open(os.path.join(os.path.dirname(audio.__file__), "engine_main.py"), encoding="utf-8").read()
+    sites = 0
+    for fn in ast.walk(ast.parse(src)):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        inner = {id(n) for sub in ast.walk(fn) if sub is not fn and isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda))
+                 for n in ast.walk(sub)}
+        own = [n for n in ast.walk(fn) if id(n) not in inner]
+        plays = [n for n in own if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "play"
+                 and isinstance(n.func.value, ast.Name) and n.func.value.id == "audio" and len(n.args) == 1
+                 and any(isinstance(c, ast.Constant) and c.value == "loss" for c in ast.walk(n.args[0]))]
+        if not plays:
+            continue
+        sites += len(plays)
+        names = {n.id for n in own if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)} | {a.arg for a in fn.args.args}
+        for call in plays:                                   # the reason must come from the very dict the cue is decided on
+            used = {n.value.id for n in ast.walk(call.args[0]) if isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name)}
+            assert used & {"t", "x"} and used <= names | {"t", "x"}, f"{fn.name}: loss cue not decided on a trade named t or x"
+    assert sites == 3
+
+
+def test_the_accounts_real_exit_line_carries_the_reason_the_page_reads():
+    """The page decides the stop-loss line from the engine's own EXIT text (app.js stopLossExit). Build that text with
+    the engine's function for real recorded trades and check the page's pattern agrees with is_stop_loss on each."""
+    import glob, json, os, re
+    from apex.engine_main import conductor_exit_text
+    page = re.compile(r"· (?:STOP|COUNCIL SL)(?![A-Za-z_])")                    # the same pattern as app.js stopLossExit
+    js = open(os.path.join(os.path.dirname(audio.__file__), "static", "app.js"), encoding="utf-8").read()
+    assert "/· (?:STOP|COUNCIL SL)(?![A-Za-z_])/" in js
+    seen = {True: 0, False: 0}
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(audio.__file__), "..", "data", "paper", "2026-12-*.json")))[-12:]:
+        for t in (json.load(open(f, encoding="utf-8")).get("conductor") or {}).get("trades", []):
+            if not t.get("reason"):
+                continue
+            text = conductor_exit_text(t, 100000.0)
+            assert bool(page.search(text)) == audio.is_stop_loss(t["reason"]), text
+            seen[audio.is_stop_loss(t["reason"])] += 1
+    assert seen[True] >= 5 and seen[False] >= 5                                # both kinds were really checked

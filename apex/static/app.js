@@ -3345,6 +3345,10 @@ function entryCue(text) {
   const m = /\bNIFTY\s+\d+(?:\.\d+)?\s+(CE|PE)\b/.exec(String(text || ""));
   return m ? (m[1] === "CE" ? "entryCE" : "entryPE") : "entry";
 }
+// 29 Dec (owner): a loss taken by the stop-loss itself plays the owner's chosen line (stoploss_line). The reason is read
+// from the exit line ("... · STOP (premium -10.3 %) · via ...", "... · COUNCIL SL · ..."); a trail, a lock, a stall or a
+// time exit that loses keeps the plain loss cue (apex/audio.py is_stop_loss is the same rule for the speaker).
+function stopLossExit(text) { return /· (?:STOP|COUNCIL SL)(?![A-Za-z_])/.test(String(text || "")); }
 function tapeSound(s) {
   const ev = (s.events || []).filter(e => e.k === "ENTRY" || e.k === "EXIT" || e.k === "LEARN" || e.k === "PREMIUM");
   const fresh = [];
@@ -3360,9 +3364,10 @@ function tapeSound(s) {
     // a browser holds back the timers of a tab that is not in front (by a second, and by up to a minute once it has
     // been hidden for a while), so a cue started by a timer came late or not at all. The cue is now handed to the audio
     // clock at once, which a hidden tab does not slow down; only the banner, which nobody can see then, waits on a timer.
-    sfx(kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind, at);
+    const cue = kind === "flat" || kind === "unknown" ? "ui" : kind === "entry" ? entryCue(e.x) : kind === "loss" && stopLossExit(e.x) ? "stoploss" : kind;
+    sfx(cue, at);
     if (at) setTimeout(() => tradeFlash(e, kind), at); else tradeFlash(e, kind);
-    at += kind === "premium" ? 4400 : kind === "entry" ? 5100 : 1700;      // room for the recorded alarms (29 Dec: the entry lines are 4.9 s)
+    at += kind === "premium" ? 4400 : kind === "entry" ? 5100 : cue === "stoploss" ? 5700 : 1700;      // room for the recorded alarms (29 Dec: the entry lines are 4.9 s)
   }
 }
 function flashText(e, kind) {
@@ -3448,7 +3453,8 @@ const SFX = {
 // (apex/static/sounds, see apex/audio.py). They are already at full scale, so they go straight to the speaker at gain 1:
 // through the master chain the limiter would only squash them. Until a file has loaded the synth cue plays instead.
 const ALARM = { entry: "/static/sounds/trade_bell_voice.mp3", premium: "/static/sounds/premium_chime.mp3",   // 10 Dec: new files (apex/audio.py)
-  entryCE: "/static/sounds/call_utha.mp3", entryPE: "/static/sounds/put_utha.mp3" };                          // 29 Dec: a call bought, a put bought
+  entryCE: "/static/sounds/call_utha.mp3", entryPE: "/static/sounds/put_utha.mp3",                            // 29 Dec: a call bought, a put bought
+  stoploss: "/static/sounds/stoploss_line.mp3" };                                                             // 29 Dec: sold by the stop-loss at a loss
 const alarmBuf = {};
 function loadAlarms() {
   for (const [k, url] of Object.entries(ALARM)) {
@@ -3468,6 +3474,7 @@ function playAlarm(kind, delay = 0) {
   return true;
 }
 SFX.entryCE = SFX.entryPE = () => SFX.entry();          // only if no recorded file has loaded at all
+SFX.stoploss = () => SFX.loss();                        // the plain loss cue until the recorded line has loaded
 SFX.premium = () => { for (let i = 0; i < 4; i++) { voice(i * 380, hz("A5"), 190, "square", .6, { decay: .1 }); voice(i * 380 + 190, hz("E6"), 190, "square", .6, { decay: .1 }); } };
 let sfxDelay = 0;          // ms from now at which the cue being built starts (read by voice())
 function sfx(kind, delay = 0) {
