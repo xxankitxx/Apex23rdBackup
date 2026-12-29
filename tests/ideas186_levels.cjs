@@ -16,7 +16,8 @@ try{
   console.error('FAIL ideas186_levels · the producer scenarios could not be generated with py -3.13 ·',e.message);
   process.exit(1);
 }
-const day='2026-12-22',expiry='2026-12-29',start=100000;
+let day='2026-12-22';
+const expiry='2026-12-29',start=100000;
 const CALLS=[25000,24950,24900,25050],PUTS=[25000,25050,25100,24950];
 let passed=0,failed=0;
 function check(name,fn){
@@ -140,5 +141,14 @@ check('F2 · after an ATM move the queue reason says so, and every number is unc
   });
 });
 
+day='2026-12-29';
+check('D229 ordered charts use 8 of 15 points, never transferred to mere position',()=>{
+  const full=read();confirmed(full,'verified sequence');
+  const unknown=read('10:21:05',a=>{for(const d of Object.values(a.swings.days))delete d.stages;});
+  refused(unknown,'timing unavailable');
+  assert.equal(full.breakdown.covered-unknown.breakdown.covered,8);
+  assert.ok(unknown.breakdown.covered<=7);
+  assert.equal(unknown.breakdown.pairs[0].call.capacity,.5);
+});
 console.log(failed?'FAIL':'PASS','ideas186_levels ·',passed,'passed ·',failed,'failed');
 process.exit(failed?1:0);

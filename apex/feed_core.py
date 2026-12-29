@@ -228,12 +228,17 @@ def apply_packet(table, by_token, raw, recv_ns: int) -> int:
         return i
     if kind == "1" and n >= 6:            # unexpected layout: keep at least the price
         ltp = _f(raw[2])
-        if ltp == ltp and ltp > 0:
+        if isfinite(ltp) and ltp > 0:
+            # Unknown layouts resolve only to cash above. A price-only packet
+            # cannot renew a retained bid or ask. A price-only index with no
+            # quote sides still needs its receipt clock to advance. Like depth
+            # below, keep the tick and complete the seqlock in either case.
+            stamp = int(r["recv_ns"][i]) if r["bid"][i] > 0 or r["ask"][i] > 0 else recv_ns
             table.begin(i)
             try:
                 r["ltp"][i] = ltp
             finally:
-                table.end(i, recv_ns)
+                table.end(i, stamp)
             return i
         return -1
     if kind == "2" and n >= 3 and isinstance(raw[2], (list, tuple)):

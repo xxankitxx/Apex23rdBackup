@@ -11,7 +11,8 @@ for(const name of ['flows','research']){
   vm.runInNewContext(fs.readFileSync(filename,'utf8'),{window},{filename});
 }
 const flow=window.ApexFlows;
-const day='2026-12-22',T=Date.parse(day+'T10:00:00+05:30')/1000,K=25300,SIDE=1000000;
+let day='2026-12-22',T=Date.parse(day+'T10:00:00+05:30')/1000;
+const K=25300,SIDE=1000000;
 const plain=x=>JSON.parse(JSON.stringify(x));
 const near=(a,b,eps=1e-9)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=eps,a+' is not near '+b);
 const base=k=>k===K-500?47620:47619;      // 21 strikes, 1,000,000 a side as in the 183 table
@@ -589,4 +590,20 @@ test('tracked price levels are dropped by an interruption',()=>{
   assert.equal(events(true),0);      // across a break it is never compared
   envelope=null;
 });
+day='2026-12-29';T=Date.parse(day+'T10:00:00+05:30')/1000;
+for(const rr of ['CE','PE']){
+  test(rr+' D229 no proxy votes or quality for unsupported OI changes',()=>{
+    const key=K+rr, far=(K+500)+rr;
+    const position=cfg=>{run(cfg,0,90);return read(make(90,cfg),rr).position;};
+    const unknown=position({oi:{[far]:10000}});
+    assert.equal(unknown.facts.record.oi_half,0);
+    assert.equal(unknown.facts.record.oi_set_aside,1);
+    assert.equal(unknown.quality,0);assert.equal(unknown.value,null);
+    const mixed=position({oi:{[far]:30000,[key]:10000},px:(leg,i)=>i>=90&&leg===key?{bid:98,iv:14}:null});
+    assert.equal(mixed.facts.record.oi_confirmed,1);
+    assert.equal(mixed.facts.record.oi_set_aside,1);
+    near(mixed.quality,.25);
+    reconciles(mixed,rr);
+  });
+}
 console.log('PASS '+cases+' doc 184 cases: OI netting and reconciliation, one-contract covering, queue rule shares, interruption (ideas184_flows)');

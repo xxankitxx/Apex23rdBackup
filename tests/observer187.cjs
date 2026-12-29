@@ -17,7 +17,7 @@ function rig({script=current,env={},timers=false,hrtime=null,disk=null}={}){
       if(path.extname(p)==='.jsonl')return {size:Buffer.byteLength(r.logs)};
       return {size:r.stored.has(p)?Buffer.byteLength(r.stored.get(p)):Infinity};
     },
-    readFileSync:p=>r.stored.get(p),
+    readFileSync:(p,...args)=>path.dirname(p)===path.join(apex,'static')?fs.readFileSync(p,...args):r.stored.get(p),
     writeFileSync:(p,data)=>r.stored.set(p,String(data)),
     appendFileSync(p,data){r.appendCalls++;r.logs+=data;},
     renameSync(p,to){
@@ -121,8 +121,10 @@ test('rows, journal and snapshot are the same as before the change for the same 
   const a=rig({script:before});day1(a);
   const b=rig();day1(b);
   // Validate newer fields separately, retaining the full legacy projection byte for byte.
-  const added=['rules','call','pause','input','vectors','proof','otherProof','gradeVersion','quoteClock'],strip=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!added.includes(k)));
+  const added=['rules','call','pause','input','vectors','proof','otherProof','gradeVersion','quoteClock','scoreBuild','srMarket'],strip=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!added.includes(k)));
   const ra=a.rows(),full=b.rows(),rb=full.map(strip);
+  assert.ok(full.every(r=>/^[a-f0-9]{24}$/.test(r.scoreBuild) && r.scoreBuild===full[0].scoreBuild));
+  assert.ok(full.every(r=>!r.srMarket || r.srMarket.length===2 && r.srMarket.every(x=>x===null||x>0)));
   assert.ok(full.every(r=>r.gradeVersion===2 && r.quoteClock?.lag===.1 && r.quoteClock.feed===(r.at>=base+12?'DONE':'LIVE')));
   assert.ok(full.every(r=>!r.heldExit||r.trade&&r.heldExit.units===pos.qty&&r.heldExit.paperEntry===pos.entry));
   assert.ok(full.every(r=>r.proof?.v===1 && r.proof.overlap.length===6 && r.proof.range.length===2 &&

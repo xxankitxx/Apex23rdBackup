@@ -84,7 +84,8 @@ def test_six_tests_not_early_and_measured_quality_separate():
     assert a["ahead_rs"] == 20000 and a["stressed_ahead_rs"] == 20000 and a["drawdown_rs"] == 1050
     assert b["stressed_ahead_rs"] == 0 and a["estimated_pct"] == 25.0
     assert a["luck_pct"] == 0.0 and b["luck_pct"] is None
-    assert a["status"] == "Candidate · confirm next round"
+    assert a["status"] == "Candidate · review concerns"
+    assert a["depth_days"] == 0 and any("No matched day" in note for note in a["guard_notes"])
     assert a["runners"] == a["matched_live_runners"] == a["depth_trades"] == 20
     assert not b["passed"] and b["same"] == 20
     assert "owner's decision" in "\n".join(scorecard._round_lines(end))
@@ -173,11 +174,15 @@ def test_manifest_and_restart_keep_first_stamp(tmp_path, monkeypatch):
     # A late morning start is stamped (before the engine exists) and keeps its day.
     er.capture_open(tmp_path, datetime(2026,12,30,10,5))
     late = er.read(er.folder(tmp_path)/"open"/"2026-12-30.json")
-    assert late["late_start"] is True and not er.verify_open(tmp_path, er.window("2026-12-30")[0], "2026-12-30")[1]
-    # A day filled in afterwards rests on its own launch stamp, not on today's files.
+    witnessed, notices = er.verify_open(tmp_path, er.window("2026-12-30")[0], "2026-12-30")
+    assert late["late_start"] is True and witnessed == first and not notices
+    # A later review cannot certify the original session under a different depth safeguard.
     monkeypatch.setattr(rounds, "MIN_DIFFERENT", 9)
     mark, issues = er.verify_open(tmp_path, er.window("2026-12-30")[0], "2026-12-30", late=True)
-    assert mark == late["mark"] and not issues
+    assert mark is None and issues == ["Review safeguards at launch cannot be matched"]
+    monkeypatch.setattr(rounds, "MIN_DIFFERENT", 8)
+    mark, issues = er.verify_open(tmp_path, er.window("2026-12-30")[0], "2026-12-30", late=True)
+    assert mark == witnessed and not issues
     assert er.verify_open(tmp_path, er.window("2026-12-30")[0], "2026-12-31", late=True) == (None, ["Missing launch record of the trading rules"])
     # Opening the app after the close stamps nothing and compares nothing.
     monkeypatch.setattr(er, "manifest", lambda *a: pytest.fail("No scan after the close"))
@@ -343,7 +348,10 @@ def test_rolling_change_requires_ten_consecutive_verified_reviews():
 
 def test_bid_peak_evidence_attaches_to_exact_trade_only_and_keeps_zero_odds():
     t = dict(book="b", contract="k", filled_at=1.02, net=-2, probability=0,
-             full_bid_peak=32, peak_at="09:30:20", bid_samples=5, before="Mixed")
+             full_bid_peak=32, peak_at="09:30:20", bid_samples=5, before="Mixed", five_pct_run=3, five_pct_span_s=2)
+    single = dict(identity=("b","k",1.02), impact_rs=-2, detail="", kind="Loss", paid_rs=600)
+    ev._attach_trade_evidence([single], [dict(t, five_pct_run=1)])
+    assert single["kind"] == "Loss"
     a = dict(identity=("b","k",1.02), impact_rs=-2, detail="", kind="Loss", paid_rs=600)
     b = dict(a,identity=("b","k",1.01))
     # A peak under 5 % of the money paid is noise, not a profit given back (28 Dec: +584 for 8 seconds).
@@ -398,7 +406,7 @@ def test_ideas_ledger_ranks_by_measured_cost_and_never_relists_a_closed_idea():
         f = ideas.followups([("2026-12-24", {"entry_rs": 100}), ("2026-12-28", {"entry_rs": 300}), ("2026-12-29", {"entry_rs": 50})])
     finally:
         ideas.LEDGER.remove(monkey)
-    assert f == [dict(id="A", idea="i", figure="Buy price above the rule price", since="2026-12-29",
+    assert f == [dict(id="A", idea="i", figure="Buy minus in-spread print", since="2026-12-29",
                       before=200, after=50, days_before=2, days_after=1)]
 
 
@@ -407,7 +415,7 @@ def test_health_notice_only_when_clearly_worse_than_recent_days():
     rows, notes = ev._health([day(1), day(1.2), day(.8), day(1.1)])
     assert rows[0]["label"].startswith("Slow engine") and not notes
     assert "Check the machine" in ev._health([day(1), day(1.2), day(.8), day(3.3)])[1][0]
-    assert ev._health([day(1), day(9)])[1] == []
+    assert "Early warning" in ev._health([day(1), day(9)])[1][0]
 
 
 def test_refusal_evidence_counts_exact_trigger_once_without_adding_peers():

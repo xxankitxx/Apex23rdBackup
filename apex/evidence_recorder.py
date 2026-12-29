@@ -237,9 +237,11 @@ class Recorder:
             return
         if self._pending is pending and not self.done.is_set():
             self.status = "stalled"
+            # Capture counters before a stopped worker unblocks its writer and resets them.
+            account = self._account(now, since)
             self._terminate(proc)
             # A blocked log sink must not hold up release of the input pipe.
-            self.log("evidence-stall", "Session observer stopped accepting input. Restarting it. " + self._account(now, since))
+            self.log("evidence-stall", "Session observer stopped accepting input. Restarting it. " + account)
 
     def _write_limit(self):
         """Seconds one write may wait. A worker that has taken nothing yet is still starting (START_LIMIT_S)."""

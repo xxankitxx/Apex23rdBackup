@@ -12,6 +12,9 @@
   const missing = (reason, detail = reason, items = []) => ({value: null, quality: 0, reason, detail, items});
   const reading = (v, quality, reason, detail, items) =>
     ({value: Math.max(-100,Math.min(100,v)) || 0, quality:Math.min(1,quality), reason, detail, items});
+  // D229: frozen earlier-day definitions stay comparable to their published scores.
+  const strictEvidence=s=>typeof s?.now!=='string' || s.now.slice(0,10)>='2026-12-29';
+  const completeExit=exit=>exit?.verdict==='top'||exit?.verdict==='sweep';
   const step = 50; // NIFTY strike spacing in config.STRIKE_STEP
   const strikeOK=k=>units(k)&&k%step===0;
   const rowID=x=>Number.isSafeInteger(x)&&x>=0;
@@ -126,6 +129,42 @@
 
   // Reconcile the row number, key and declared strike before either the
   // score or the separate full-size estimate can use a premium.
+  // Outside the ATM band the independent observer already reads the held
+  // book. Keep the source explicit. Never borrow a neighbouring strike's
+  // rates, Greeks or depth, or insert this row in the trading universe.
+  function heldEndpoint(s) {
+    const p=s.pos, t=s.published_s;
+    if(!p || s.mode!=='live'||s.feed!=='LIVE'||s.blackout?.on||s.conductor?.inputs?.paused||
+      p.unresolved||p.adjustment||p.stale||p.mark_stale||!rowID(p.id)||!units(p.qty)||
+      !strikeOK(s.atm)||!strikeOK(p.strike)||Math.abs(p.strike-s.atm)<=2*step||
+      !['CE','PE'].includes(p.rr)||!positive(p.t_in)||p.t_in>t||!rowID(s.reconnects)||
+      p.key!=='NIFTY|OPT|'+s.w0+'|'+p.strike+'|'+p.rr||p.expiry!=null&&p.expiry!==s.w0||
+      !Array.isArray(s.heroes)||s.heroes.some(r=>r?.id===p.id||r?.key===p.key||r?.strike===p.strike&&r.rr===p.rr))return null;
+    let a;
+    try { a=window.ApexLevels?.source?.(s)?.a; }catch { return null; }
+    const name=p.strike+'|'+p.rr,d=a?.context?.depth?.[name],q=a?.context?.terms?.[s.w0]?.[name];
+    if(!a||a.day!==s.now.slice(0,10)||a.expiry!==s.w0||a.generation!==s.reconnects||
+       !fresh(t-a.made)||!d||d.rowId!==p.id||!Array.isArray(q)||q[2]!==d.received||
+       !fresh(t-d.received)||!fresh(t-d.stamp)||d.stamp>a.made||d.received>a.made||
+       d.stamp<p.t_in||d.received<p.t_in||!positive(q[0])||!positive(q[1])||q[1]<q[0]||!units(d.volume))return null;
+    function totals(rows,dir,px){
+      if(!Array.isArray(rows)||!rows.length||rows.length>5||Math.abs(rows[0]?.[0]-px)>.011)return null;
+      let size=0,orders=0,last=null;
+      for(const row of rows){
+        if(!Array.isArray(row)||!positive(row[0])||!units(row[1])||!rowID(row[2])||
+           last!==null&&dir*(row[0]-last)<=0)return null;
+        last=row[0]; size+=row[1]; orders+=row[2];
+      }
+      return units(size)&&units(orders)?[size,orders]:null;
+    }
+    const b=totals(d.bids,-1,q[0]), c=totals(d.asks,1,q[1]);
+    if(!b||!c||d.bids[0][0]>d.asks[0][0])return null;
+    const imbalance=i=>Math.round(100*(b[i]-c[i])/(b[i]+c[i]))/100;
+    return {id:p.id,key:p.key,rr:p.rr,strike:p.strike,expiry:s.w0,observerHeld:true,
+      age_s:t-d.received,depth_age_s:t-d.stamp,bid:q[0],ask:q[1],ttq:d.volume,
+      bqty:d.bids[0][1],aqty:d.asks[0][1],depth_bid:d.bids[0][0],depth_bqty:d.bids[0][1],
+      sb:b[0],ss:c[0],sbo:b[1],sso:c[1],imb_q:imbalance(0),imb_o:imbalance(1)};
+  }
   function heroRows(s) {
     const rows = new Map(), ids=new Map();
     const prefix='NIFTY|OPT|'+s.w0+'|';
@@ -157,6 +196,8 @@
     stream = link;
     last = t;
     const rows=heroRows(s);
+    const held=heldEndpoint(s);
+    if(held&&!rows.has(held.strike+held.rr))rows.set(held.strike+held.rr,held);
     // A stale mark belongs to the held contract. Exclude that endpoint
     // without erasing independent chain and wing histories on every update.
     if(s.pos?.mark_stale) rows.delete(s.pos.strike+s.pos.rr);
@@ -293,7 +334,7 @@
     else {
       badges.push({text:'Size test for the grade: '+(!sized?'bid unverified':
         exit.verdict==='sweep'?'sweep of visible bids · met':
-        exit.verdict==='top'?'top bid covers all':'bid verified · full exit '+(exit.verdict==='short'?'short':'unknown')),tone:sized?'plus':'need'});
+        exit.verdict==='top'?'top bid covers all':'bid verified · full exit '+(exit.verdict==='short'?'short':'unknown')),tone:sized && completeExit(exit)?'plus':'need'});
       if(sized && exit.verdict!=='top' && exit.verdict!=='sweep') badges.push({text:(exit.verdict==='short'?'Depth short · ':'Depth not read · ')+
         (sw?`visible bids take ${num(sw.units)} of ${num(qty)}`:`only the top bid is visible, ${num(top.units)} of ${num(qty)}`),tone:'need'});
     }
@@ -344,13 +385,13 @@
       rows:track.pulses.slice(0,8).map(p=>[sideWord[p.side]+' @ '+p.mark.toFixed(2)+(p.from!=null?' from '+p.from.toFixed(2):''),
         p.cls,p.size,p.rel,p.volume,p.explained,p.age,p.state+(p.now?' '+p.now:''),p.confidence])});
     const record={qty:units(qty)?qty:null,exit_verdict:exit?exit.verdict:null,exit_source:exit?.source??null,
-      size_test_top_only:!!full,size_test:bySweep?'sweep':'top',size_test_met:bySweep?sized:!!full,
+      size_test_top_only:!!full,size_test:bySweep?'sweep':'top',size_test_met:bySweep?sized&&(!strictEvidence(s)||completeExit(exit)):!!full,
       depth_short:bySweep?sized && exit.verdict==='short':null,depth_unknown:bySweep?sized && exit.verdict==='unknown':null,top_bid:top?top.price:null,top_shown:top?top.shown:null,top_units:top?top.units:null,
       top_gross:top?top.gross:null,top_fees:top?top.fees:null,top_net:top?top.net:null,
       sweep_avg:sw?sw.avg:null,sweep_units:sw?sw.units:null,sweep_levels:sw?sw.levels:null,
       sweep_gross:sw?sw.gross:null,sweep_fees:sw?sw.fees:null,sweep_net:sw?sw.net:null,
       unfilled:exit?.unfilled??null,walk_cost:exit?.walk??null,
-      own_class:own?own.kind:null,own_response:finite(credit)?+credit.toFixed(2):null,own_volume:own?.dv??null,
+      own_class:own?own.kind:null,own_response:finite(credit)&&!(strictEvidence(s)&&r?.observerHeld)?+credit.toFixed(2):null,own_volume:own?.dv??null,
       buy_rate:own?.buy??null,sell_rate:own?.sell??null,engine_cls:own?.cls??null,
       rate_older_min_pct:own&&finite(own.older)?Math.floor(100*own.older):null,
       fut_class:now.baseline?now.futureKind?.kind??null:null,
@@ -382,11 +423,14 @@
     // Earlier session dates keep the top-bid test, so their records replay unchanged.
     const bySweep = sweepDay(s);
     const drill=queueFacts(side,k,qty,now,s,r,full,fill,bidQty,bySweep,valid,slim), exit=drill.exit;
-    const sized = bySweep ? !!(valid && units(qty) && exit?.top) : full;
-    const depthShort = bySweep && sized && exit.verdict==='short', depthUnknown = bySweep && sized && exit.verdict==='unknown';
+    const verified = bySweep && !!(valid && units(qty) && exit?.top);
+    const strict = strictEvidence(s);
+    const sized = bySweep ? verified && (!strict || completeExit(exit)) : full;
+    const depthShort = verified && exit.verdict==='short', depthUnknown = verified && exit.verdict==='unknown';
     const meta = {strike:k, ready, essential: !!(sized && ready),
       bid:valid ? r.bid : null, bidQty, fullBid:full ? r.bid : null,
       sizeBasis:bySweep?'sweep':'top', depthShort, depthUnknown};
+    if(valid && r.observerHeld)meta.heldQuote={id:r.id,key:r.key,bid:r.bid,ask:r.ask,age_s:r.age_s,depth_age_s:r.depth_age_s};
     // Keep only the validated current endpoint and an observed baseline clock.
     // A prior row that exists but fails matching is never a cold tab.
     if(sized && (!old || ready) && synced(r) && units(r.ttq) && units(r.aqty) &&
@@ -431,7 +475,10 @@
       pos+=w*Math.max(x,0);neg+=w*Math.max(-x,0);q+=w;
       if(kind==='unverified') plain+=w*Math.abs(x); else signed+=w*Math.abs(x);
     };
-    add(own,.40,now.kinds.get(leg)?.kind);
+    // The observer can verify the held bid and continuity, never its signed flow.
+    const heldOnly=strict && r?.observerHeld;
+    if(heldOnly) items.push('Held quote outside the engine band. Size and history only. Its 40% of flow is unanswered.');
+    else add(own,.40,now.kinds.get(leg)?.kind);
     const peers=[];
     if(positive(now.atm))for(const rr of ['CE','PE']) for(const n of [0,1,2,-1]) {
       const key=(now.atm+(rr==='CE'?-step:step)*n)+rr;
@@ -459,10 +506,10 @@
     const kind=now.kinds.get(leg);
     if(kind) items.push('Class of the '+leg+' change · '+kindWord(kind.kind)+(kind.kind==='quiet'?' · no trade in the window, a valid zero':
       kind.kind==='unverified'?' · signed prints not published':kind.buy!=null?' · engine rates buy '+kind.buy+'/s, sell '+kind.sell+'/s, averaged with a ten-second half-life, may include older prints':'')+'.');
-    items.push(`Direction-adjusted queue response · ${leg} ${own===null?'missing':sign(own,0)} · futures ${adjustedFuture===null?'missing':sign(adjustedFuture,0)}.`,
+    items.push(`Direction-adjusted queue response · ${leg} ${heldOnly?'quote only':own===null?'missing':sign(own,0)} · futures ${adjustedFuture===null?'missing':sign(adjustedFuture,0)}.`,
       names.join(' · '),'Target 40%, other premiums 35%, futures 25%. Measures change, so sustained imbalances can read zero. Volume cannot identify a particular fill or buyer.');
     const x=now.changes.get(leg);
-    const face=own===null ? 'Waiting for queue history' : {aggression:x>0?'Buyers lifting the ask':x<0?'Sellers hitting the bid':'Call and put moved together',
+    const face=heldOnly?'Held quote only · peer and futures flow':own===null ? 'Waiting for queue history' : {aggression:x>0?'Buyers lifting the ask':x<0?'Sellers hitting the bid':'Call and put moved together',
       unverified:'Price followed, trades unproven',withdrawal:'Orders cancelled, not traded',build:'New orders, nothing traded',
       quiet:'No trades in ten seconds',absorption:kind?.against==='ask'?'Buying absorbed at the ask':'Selling absorbed at the bid'}[kind?.kind]||'No clear buyer or seller';
     const why = Math.round(v) > 0 ? 'Supportive queues' : Math.round(v) < 0 ? 'Opposing queues' : 'No net confirmation';
@@ -522,11 +569,11 @@
   //               strikes carry unequal weights. Shown, never scored.
   // Each row keeps weight x change x (counted / weighted), so the Counted
   // column adds up to the scored change. A change under 0.1% of its own
-  // starting OI is too small to class: it stays at the proxy half weight,
-  // is counted as a proxy and is labelled so.
+  // starting OI is too small to class. Under D229 only corroborated changes
+  // score. The earlier half-weight proxy is kept only for older sessions.
   const oiClass={'1,1':'Long build-up','1,-1':'Short build-up','-1,1':'Short covering','-1,-1':'Long unwinding'};
-  function qualify(current, prior, k) {
-    if(current.audit?.from===prior.stamp) return current.audit;
+  function qualify(current, prior, k, strict) {
+    if(current.audit?.from===prior.stamp && current.audit.strict===strict && current.audit.center===k) return current.audit;
     const m1=current.mark, m0=prior.mark;
     // Premiums frozen on either side of a stream break are not compared.
     const broken=!!(m1&&m0&&m1.epoch!==m0.epoch), paired=!!(m1&&m0)&&!broken;
@@ -548,7 +595,7 @@
         const small=d!==0&&Math.abs(d)<.001*b[j];
         const dir=small?0:Math.sign(d);
         const row={leg,strike,rr,d,base:b[j],dir,small,seen,mid:null,through:null,prem:null,iv:null,ivSign:null,
-          volume:null,cls:'',w:.5,counted:0,checks:null,cover:null};
+          volume:null,cls:'',w:strict?0:.5,counted:0,checks:null,cover:null};
         if(seen){
           row.mid=((x.bid+x.ask)-(y.bid+y.ask))/2;
           const noise=(x.ask-x.bid+y.ask-y.bid)/4+.05;
@@ -593,7 +640,7 @@
     }
     for(const row of rows) row.counted=row.w*row.d*side[row.rr].keep||0;
     const lean=calls&&puts?Math.sign(sum.PE/puts-sum.CE/calls):0;
-    return current.audit={from:prior.stamp,rows,sum,side,count,shift,paired,broken,lean,
+    return current.audit={from:prior.stamp,strict,center:k,rows,sum,side,count,shift,paired,broken,lean,
       previous:prior.audit?prior.audit.lean:null,marks:[m1?m1.t:null,m0?m0.t:null]};
   }
 
@@ -643,7 +690,7 @@
     // Net within each side FIRST to remove same-side strike migration.
     // Separate call and put contributions share a single saturating scale.
     const direction=side==='CE'?1:-1;
-    const audit=qualify(current,prior,k);
+    const strict=strictEvidence(s), audit=qualify(current,prior,k,strict);
     const score=(c,p)=>{
       const gross=Math.abs(c)+Math.abs(p);
       return {c,p,scale:gross?100*Math.tanh(10*gross)/gross:0};
@@ -653,7 +700,10 @@
     const used=score(-direction*audit.sum.CE/calls,direction*audit.sum.PE/puts);
     const {c:ce,p:pe,scale}=used;
     const v=(ce+pe)*scale;
-    const q=n/21*Math.min(1,(180-elapsed)/90);
+    // A confirmed minority cannot claim full coverage of all changed contracts.
+    const moved=audit.side.CE.gross+audit.side.PE.gross;
+    const corroboration=moved?(audit.side.CE.full+audit.side.PE.full)/moved:1;
+    const q=n/21*Math.min(1,(180-elapsed)/90)*(strict?corroboration:1);
     const scope=n+'/21 strikes';
     const items = [receipt+' · '+s.w0+' expiry · '+scope+' matched around '+k+'.',
       `Call change ${sign(100*dc/calls,2)}%, put change ${sign(100*dp/puts,2)}% of their own starting OI.`,
@@ -674,8 +724,9 @@
     if (windows.length) items.push('Other windows · CE / PE · display only, no points · ' + windows.join(' · '));
     const {count}=audit;
     items.push(`Counted · ${count.confirmed} changes in full, ${count.proxy} at half weight, ${count.aside} set aside. `+
-      `The unqualified positioning proxy would read ${sign((proxy.c+proxy.p)*proxy.scale,1)}. This reading is ${sign(v,1)}.`);
-    items.push('Positioning proxy only. Relative put additions or call reductions favour calls in this model. A change counts in full only where that contract’s own premium and residual IV both moved the way writing or covering would move them, at half weight where that is unknown or the change is under 0.1% of its own OI, and not at all where both moved the other way. The weighted total of a side is then limited to that side’s raw net change. Calls and puts are polled separately. OI cannot identify a writer or a roll.');
+      `The unqualified positioning proxy would read ${sign((proxy.c+proxy.p)*proxy.scale,1)}. ${q?'This reading is '+sign(v,1)+'.':'No corroborated reading.'}`);
+    if(strict) items.push('Only changes of at least 0.1% with both premium and residual IV corroboration count. The matched-strike and freshness budget is scaled by the corroborated share of changed OI. Calls and puts are polled separately. OI cannot identify a writer or roll.');
+    else items.push('Positioning proxy only. Relative put additions or call reductions favour calls in this model. A change counts in full only where that contract’s own premium and residual IV both moved the way writing or covering would move them, at half weight where that is unknown or the change is under 0.1% of its own OI, and not at all where both moved the other way. The weighted total of a side is then limited to that side’s raw net change. Calls and puts are polled separately. OI cannot identify a writer or a roll.');
     const overlap=ce*pe<0?12*q*Math.min(Math.abs(ce),Math.abs(pe))*scale/100:0;
     // One table row per contract. Strikes without a premium are summed by
     // right, so the Counted column adds up to the scored change exactly.
@@ -694,7 +745,7 @@
       }
       for(const rr of ['CE','PE']) if(rest[rr][0])
         rows.push(['Other '+rest[rr][0]+' strikes · '+rr,sign(rest[rr][1],0),sign(100*rest[rr][1]/rest[rr][2],2)+'%',
-          null,null,null,'OI only · no premium in the feed',null,'×½ proxy',rest[rr][3]]);
+          null,null,null,'OI only · no premium in the feed',null,strict?'×0 set aside':'×½ proxy',rest[rr][3]]);
       audit.recon={title:'How the OI score is built · net first, then the weights',
         note:'Gross moved − 2 × offsetting = raw net, ignoring sign. After weights − residual = counted. Counted is never larger than the raw net and is zero when the raw net is zero or points the other way. A residual arises only where offsetting strikes are confirmed unequally. '+
           'Score for a call = 100 × tanh(10 × (|call %| + |put %|)) × (put % − call %) ÷ (|call %| + |put %|) on the counted % of starting OI. A put reads the negative.',
@@ -712,7 +763,7 @@
     const drops=audit.rows.filter(r=>r.cover);
     const best=drops.filter(r=>r.cover==='plausible'||r.cover==='weak').sort((x,y)=>y.checks-x.checks||x.d-y.d)[0];
     const conflicts=drops.filter(r=>r.cover!=='plausible'&&r.cover!=='weak').sort((x,y)=>x.d-y.d);
-    const aside=audit.rows.filter(r=>r.w===0&&r.dir>0).sort((x,y)=>y.d-x.d)[0];
+    const aside=audit.rows.filter(r=>r.w===0&&r.dir>0&&r.prem===1&&r.ivSign===1).sort((x,y)=>y.d-x.d)[0];
     const badges=[timing];
     // The receipt is new, the figures are not: say their true age (docs/194 part 9). The points are not touched.
     const sameS=current.same==null?0:Math.round(s.published_s-current.same), figures=sameS||age;
@@ -726,7 +777,7 @@
       tone:best.cover==='plausible'?tone(best.rr===side):'quiet'});
     for(const r of conflicts.slice(0,2)) badges.push({text:'Conflict: '+r.leg+' OI down, '+r.cover,tone:'need'});
     if(aside) badges.push({text:aside.leg+' OI up with premium and IV up · not read as writing',tone:'quiet'});
-    const changed=count.confirmed+count.proxy+count.aside, moved=sides.CE.gross+sides.PE.gross;
+    const changed=count.confirmed+count.proxy+count.aside;
     const share=x=>moved?+(100*(sides.CE[x]+sides.PE[x])/moved).toFixed(1):null;
     // Chain availability (the strike count) is one thing. How much of the
     // change the contract's own premium and IV corroborate is another.
@@ -742,7 +793,7 @@
       {text:'Same lean as the previous poll interval',tone:'quiet'}:{text:'Lean differs from the previous poll interval',tone:'need'});
     const record={oi_polls:polls.length,oi_age_s:age,oi_prior_age_s:priorAge,oi_interval_s:duration,
       oi_skew_s:Number.isFinite(skew)?skew:null,oi_strikes:n,oi_dc:dc,oi_dp:dp,
-      oi_fut_move:audit.shift,oi_value:+v.toFixed(2),oi_proxy_value:+((proxy.c+proxy.p)*proxy.scale).toFixed(2),
+      oi_fut_move:audit.shift,oi_value:strict&&!q?null:+v.toFixed(2),oi_proxy_value:+((proxy.c+proxy.p)*proxy.scale).toFixed(2),
       oi_confirmed:count.confirmed,oi_half:count.proxy,oi_set_aside:count.aside,oi_premium_seen:count.seen,
       oi_cover_leg:best?best.leg:null,oi_cover_checks:best?best.checks:null,oi_conflicts:conflicts.length,
       oi_lean_ce:audit.lean,oi_prev_lean_ce:audit.previous,
@@ -753,10 +804,12 @@
       oi_changed:changed,oi_small:count.small,
       oi_corrob_pct:share('full'),oi_proxy_pct:share('half'),oi_aside_pct:share('none'),
       oi_marks:audit.paired?'paired':audit.broken?'break':'late'};
+    const details={scope,face:oi.line,overlap,levels,
+      facts:{...oiFacts(badges.slice(0,10),sameS?{...record,oi_same_s:sameS}:record,audit.table,audit.recon),oi}};
+    if(!q && strict) return {...missing('OI change unconfirmed','No changed leg qualifies. OI remains visible as context only.',items),...details};
     return {...reading(v,q,Math.round(v) === 0 ? 'Balanced change' : v > 0 ? 'Supportive OI change' : 'Opposing OI change',
       `Across ${scope} over ${duration}s, call OI ${sign(dc,0)} and put OI ${sign(dp,0)}. ${receipt}.`+
-        (sameS?' The broker has sent the same figures again: they are '+since(sameS)+' old.':''),items),scope,face:oi.line,overlap,levels,
-      facts:{...oiFacts(badges.slice(0,10),sameS?{...record,oi_same_s:sameS}:record,audit.table,audit.recon),oi}};
+        (sameS?' The broker has sent the same figures again: they are '+since(sameS)+' old.':''),items),...details};
   }
 
   // Idea 6. Test a short strangle against an iron condor on the same expiry.
@@ -1116,6 +1169,9 @@
       book:null,tracks:new Map()};
     if(prior)for(const [key,r] of now.rows){
       const kind=judge(r,prior.rows.get(key));
+      // A carried ladder has no engine-signed prints. Keep the quote for
+      // the size/continuity check without awarding it an aggression vote.
+      if(r?.observerHeld && kind.kind==='unverified')kind.x=0;
       batch.kinds.set(key,kind);batch.changes.set(key,kind.x);
     }
     // Five-level ladders reach the page in the anchors packet. Take the same
@@ -1126,6 +1182,7 @@
       if(c?.depth && typeof c.depth==='object' && R?.bookEvents){
         const subset={}, signed=new Map();
         for(const [key,r] of now.rows){
+          if(!r||r.observerHeld)continue;
           const name=key.slice(0,-2)+'|'+key.slice(-2);
           if(c.depth[name]) subset[name]=c.depth[name];
           const sg=quote(r) ? prints(r) : null;

@@ -443,6 +443,33 @@ def _stop_host(stop):
             pass
 
 
+def _stamp_live_policy(data_dir, opening, *, inherited=None):
+    """Use the environment the engine child actually receives, before subscriptions."""
+    try:
+        from apex.conductor.evolution_round import capture_open
+        return capture_open(data_dir, opening, engine_env=child_env("live", data_dir), inherited=inherited)
+    except Exception as exc:
+        print(f"  [WARN] Round record of today's trading rules not written ({type(exc).__name__}: {exc}). "
+              "Paper startup continues.", flush=True)
+
+
+def _roll_policy(config, data_dir, stamped, now, launch_id):
+    """A launcher left up overnight gets a new dated witness before opening.
+
+    Never hash files during trading. If the entire pre-open period was missed,
+    report the missing witness instead of manufacturing one after the fact.
+    """
+    today = now.date()
+    if today <= stamped:
+        return stamped
+    if config.is_trading_day(today):
+        if launch_id and (now.hour, now.minute) < config.MARKET_OPEN:
+            _stamp_live_policy(data_dir, now, inherited=launch_id)
+        else:
+            print(f"  [WARN] No pre-open round witness on rollover to {today}.", flush=True)
+    return today
+
+
 def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, helpers=None, stay_open=False):
     data_dir = data_dir or data_dir_for(mode)
     os.environ["APEX_DATA"] = data_dir
@@ -462,12 +489,8 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
         opening = config.now_ist()
         # Before the engine, the feed or any subscription exists, so it costs the session nothing. Taken on
         # every live start before the close: a late start keeps its day and a changed restart is always seen.
-        try:
-            from apex.conductor.evolution_round import capture_open
-            capture_open(data_dir, opening)
-        except Exception as exc:
-            print(f"  [WARN] Round record of today's trading rules not written ({type(exc).__name__}: {exc}). "
-                  "Paper startup continues.")
+        launch_id = _stamp_live_policy(data_dir, opening)
+        stamped = opening.date()
     t, b = create_shared(Table, StateBlob, data_dir)
     t.set("speed", speed)
     feed_mod = {"live": "apex.feed_breeze", "sim": "apex.feed_sim", "replay": "apex.feed_replay"}[mode]
@@ -618,7 +641,10 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
             if mode == "live":
                 # C-08: a stale heartbeat is warned about. 15 Nov: an engine hung for ENGINE_HUNG_S is also restarted
                 try:
-                    if in_market_hours(config, config.now_ist()):
+                    wall = config.now_ist()
+                    if wall.date() > stamped:
+                        stamped = _roll_policy(config, data_dir, stamped, wall, launch_id)
+                    if in_market_hours(config, wall):
                         hung = engine_hung(time.time_ns(), t.c("engine_hb_ns"), eng["spawned_ns"])
                         if hung is not None and procs["engine"].poll() is None:
                             say(f"ENGINE HUNG: no heartbeat for {hung:.0f} s. Stopping it; it restarts from the books on disk")
@@ -682,28 +708,51 @@ def supervise(mode, feed_args, speed=1.0, open_browser=True, data_dir=None, help
             pass
         print(f"stopped. Paper books: {os.path.join(data_dir, 'paper')}", flush=True)
         if mode == "live":
-            session, write = None, True
             try:                                # nothing here may change how a session ends
-                ended, close = config.now_ist(), getattr(config, "MARKET_CLOSE", (15, 45))
-                after = (ended.hour, ended.minute) >= close
-                if ended.date() > opening.date() or after:
-                    # the session that just closed: the launch date, or the stop date when left running overnight
-                    session = ended.date() if after else opening.date()
-                    if not config.is_trading_day(session):
-                        print("Not a trading day. No scorecard written.", flush=True)
-                        write = False
+                ended = config.now_ist()
+                session, after = _stopped_session(config, opening, ended)
+                if session is None:
+                    print("No trading session to report. No scorecard written.", flush=True)
+                elif after and _review_near_open(config, ended):
+                    print(f"Deferring {session} review to the next close. Insufficient time before opening.", flush=True)
+                elif after:
+                    scorecard_after_close(data_dir, day=session)
                 else:
-                    print("Session stopped before the close. Scorecard so far written; the Progress review "
-                          "runs after 15:45.", flush=True)
+                    print("Stopped early. Saving the dated interim scorecard only.", flush=True)
+                    scorecard_after_close(data_dir, partial_day=session)
             except Exception as exc:
-                print(f"  [WARN] Could not tell which session closed ({type(exc).__name__}: {exc}). "
-                      "Writing the plain scorecard.", flush=True)
-                session, write = None, True
-            if write:
-                scorecard_after_close(data_dir, day=session.isoformat() if session else None)
+                print(f"  [WARN] Session report unavailable ({type(exc).__name__}: {exc}).", flush=True)
 
 
-def scorecard_after_close(data_dir, run=None, day=None):
+def _stopped_session(config, opening, ended):
+    """Return (date, complete). Never let an early or holiday stop rewrite the latest older journal."""
+    from datetime import timedelta
+    start, day = opening.date(), ended.date()
+    minute = (ended.hour, ended.minute)
+    if day < start:
+        return None, False
+    if minute >= getattr(config, "MARKET_OPEN", (9, 15)) and config.is_trading_day(day):
+        return day.isoformat(), minute >= getattr(config, "MARKET_CLOSE", (15, 45))
+    # A run left open past midnight or into a holiday belongs to its latest trading date.
+    while day > start:
+        day -= timedelta(days=1)
+        if config.is_trading_day(day):
+            return day.isoformat(), True
+    return None, False
+
+
+_REVIEW_TIMEOUT = 420
+
+
+def _review_near_open(config, ended):
+    if not config.is_trading_day(ended.date()):
+        return False
+    hour, minute = config.MARKET_OPEN
+    start = ended.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return 0 < (start - ended).total_seconds() <= _REVIEW_TIMEOUT + 60
+
+
+def scorecard_after_close(data_dir, run=None, day=None, partial_day=None):
     """23 Dec (docs/187): after a live session has stopped, write the day's scorecard (every account side by side,
     losers first, after charges) to data/conductor/scorecards/. Read-only on the journals; a failure here is only
     printed, it never changes how the session ended."""
@@ -711,17 +760,23 @@ def scorecard_after_close(data_dir, run=None, day=None):
         cmd = [sys.executable, "-B", "-m", "apex.conductor.scorecard", "--data", data_dir]
         if day:
             cmd.extend([day, "--after-close"])
-        r = (run or subprocess.run)(cmd,
+        elif partial_day:
+            cmd.extend([partial_day, "--interim"])
+        r = (run or subprocess.run)(cmd, env=child_env("live", data_dir),
+                                    creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0),
                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                                    timeout=420 if day else 120)
+                                    timeout=_REVIEW_TIMEOUT if day else 120)
         line = next((x for x in (r.stdout or "").splitlines() if x.strip() and not x.startswith("#")), "")
         print("scorecard: " + (line.strip() or f"not written (exit code {r.returncode})"), flush=True)
         if r.returncode:
             print("scorecard error: " + " | ".join((r.stderr or "").strip().splitlines()[-3:]), flush=True)
         print(f"scorecard folder: {os.path.join(data_dir, 'conductor', 'scorecards')}", flush=True)
         if day:
-            status = next((s for s in (r.stdout or "").splitlines() if s.startswith("Progress review ")), None)
-            print(status or f"Progress review unavailable (scorecard exit {r.returncode})", flush=True)
+            # A successful backfill can be followed by today's failure. Report both.
+            statuses = [s for s in (r.stdout or "").splitlines() if s.startswith("Progress review ")]
+            print("\n".join(statuses) or f"Progress review unavailable (scorecard exit {r.returncode})", flush=True)
+    except subprocess.TimeoutExpired:
+        print("Session report timed out. Check the dated scorecard and Progress separately.", flush=True)
     except Exception as e:
         print(f"scorecard not written: {type(e).__name__} {e}", flush=True)
 

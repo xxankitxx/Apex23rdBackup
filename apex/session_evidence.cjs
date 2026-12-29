@@ -174,6 +174,16 @@ function main(dir,live,suffix='',timers=null) {
     }
   }
   const recentSR=win.ApexSRHistory.create();
+  // Once per observer start. A dashboard template edit must not split identical score histories.
+  let scoreBuild=null;
+  try{
+    const digest=require('node:crypto').createHash('sha256');
+    for(const name of ['levels','stocks','flows','model','research']){
+      const source=fs.readFileSync(path.join(__dirname,'static','insight-'+name+'.js'),'utf8');
+      digest.update(name+'\0'+source.replace(/\r\n/g,'\n')+'\0');
+    }
+    scoreBuild=digest.digest('hex').slice(0,24);
+  }catch(e){note('Score history version unavailable');}
   const calc=win.ApexEvidence.create(), history=win.ApexResearch.create(), extremes=win.ApexExtremes.create();
   const current=path.join(dir,'current.json'), tmp=path.join(dir,'snapshot-'+process.pid+'.tmp');
   function get(p){
@@ -475,7 +485,9 @@ function main(dir,live,suffix='',timers=null) {
         level:[sr.remainingFor??null,sr.remainingAgainst??null],gaps:f?.gaps,continuity:f?.continuity,
         exit:r.exitVerdict??null};
     };
-    const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
+    const srPoint=recentSR.snapshot()?.rows?.[0];
+    const observed={at:t,w0:s.w0,day,build,evidenceSchema,gatewayBuild,scoreBuild,worker,sequence:seq,received:now,stream:[s.reconnects,s.blackout?.gaps_today,b?.stream],
+        srMarket:srPoint?.at===t?[srPoint.spot,srPoint.fut]:undefined,
         recovery:calc.recovery?.(),stages:stageRows.length?stageRows:undefined,
         controller:a.context?.controller?.plan,exitPending:a.context?.exitPending?.since,order:a.context?.order?.leg,
         gaps,ageRejected,reordered,seqResets,detailFailures,snapshotFailures,inputRejected,restoreFailures,
@@ -677,7 +689,7 @@ function recorder(win,panelWhy=()=>({})){
       if(r.weight!==1)v.weight=r.weight;
       if(r.x==null){const f=FILE[r.id],limit=r.id==='lab'&&x?.labOld||E().CALL.old[LIMIT[r.id]];v.why=f&&!x?.[f]?m.files[NAME[f]]||'no file':v.age>limit?'source is '+Math.round(v.age)+' s old':'source is there, it gives no reading';}
     }
-    const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike);
+    const h=(s.heroes||[]).find(r=>r?.rr===a.side&&r.strike===a.strike)??a.heldQuote;
     return {schema:VECTOR_SCHEMA,at:s.published_s,delivered:near(m.received),sequence:m.sequence,holding:!!s.pos,
       contract:[a.strike,a.side],call:{version:E().CALL.version,sw:E().turned(),total:near(c.total,1),n:c.n,of:c.of,state:c.bucket},readings:out,
       six:{net:near(a.net),coverage:near(a.coverage,1),score:near(a.score),grade:a.grade??null,gradeVersion:a.gradeVersion,strictGrade:a.strictGrade,essential:a.essential===true,pending:a.pending===true,

@@ -376,6 +376,7 @@
     if(q){
       lead+=note('Full-quantity exit · '+leg(q.k)+' · '+(q.qty??'—')+' units'+(q.held?' held':' estimated')+(q.offBand?' · outside the ATM band':'')+
         ' · '+(word[x?.verdict]||'Not known')+(x?.why?' · '+x.why:'')+(q.gate==='Top bid only'?' · the grade’s size test stays top bid only.':
+        q.gate==='Full visible quantity'?' · The grade requires visible bids for the full quantity. A short or unknown exit fails the size check.':
         ' · A verified bid qualifies the quote. Full exit depth is checked separately.'));
       if(x&&(x.top||x.sweep))lead+=table('Selling the full quantity now · '+(x.source||'source unknown')+' · '+(x.levels??'—')+' levels · quote '+clock(x.quoteAt),
         ['Basis','Units','Avg ₹','Gross ₹','Charges ₹','Net ₹','Left unfilled'],

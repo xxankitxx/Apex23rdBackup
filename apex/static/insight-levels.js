@@ -708,6 +708,10 @@
       (Number(s.now.slice(-2))<=4&&endT+60===clock(s.now.slice(11,16)));
     // Day-history packets use ordered chart candles. Rolling runs are context.
     const modern=!!a.swings?.days;
+    // D229 display budgets. Correlated premium levels share four points.
+    // Reserve eight for the ordered chart tests, three for futures. An
+    // unanswered test leaves its budget unused. Preserve earlier sessions.
+    const ordered=s.now.slice(0,10)>='2026-12-29', legPart=ordered ? .25 : .5, pairBudget=ordered?2:1;
     // A strike outside the first frame's focus is read from the same packet.
     const ondemand=new Map();
     const swingRow=key=>{
@@ -744,7 +748,7 @@
       });
       // A swing line whose own rounding bound reaches the price is 'at' it.
       const usable=p=>!p ? undefined : valid(p.err) && Math.abs(px-p.line)<=p.err ? px : p.line;
-      const reading=exposure(px,location,[usable(swing?.high),usable(swing?.low)],.5,rr===side?1:-1);
+      const reading=exposure(px,location,[usable(swing?.high),usable(swing?.low)],legPart,rr===side?1:-1);
       const exact=a.exactLines?.[key];
       const line=i=>px===lines[i] && Array.isArray(exact) && valid(exact[i]) &&
         Math.abs(exact[i]-lines[i])<=.0050000001 ? exact[i] : lines[i];
@@ -884,14 +888,14 @@
       // Only one ordered event per moneyness pair. Rechecks of the same
       // minutes and individual 15/5/1 stages never add votes. A rolling
       // early indication is neither a vote nor a tested zero: sequence stays
-      // null, so its one point is left uncovered and the pair stays pending.
+      // null, so its budget is left uncovered and the pair stays pending.
       let sequence=null,fwd=null,rev=null,legacy=false;
       if(modern) {
         fwd=setup(own,opp); rev=setup(opp,own);
         if(fwd.ok===true) sequence=1;
         else if(rev.ok===true) sequence=-1;
         else if(fwd.ok===false && rev.ok===false) sequence=0;
-      } else if(own?.timing && opp?.timing) {
+      } else if(!ordered && own?.timing && opp?.timing) {
         legacy=true;
         const forward=complete(own,opp), reverse=complete(opp,own);
         if ((forward && reverse) || (forward && aligned(own,opp)) || (reverse && aligned(opp,own)))
@@ -908,13 +912,13 @@
         withSide+=Number(leg.points>0); against+=Number(leg.points<0);
         record(leg.points,leg.capacity,leg.overlap);
       }
-      if(row.sequence!==null){record(row.sequence,1); paths++; matched+=Number(row.sequence!==0);}
+      if(row.sequence!==null){record(row.sequence*pairBudget,pairBudget); paths++; matched+=Number(row.sequence!==0);}
       pairs.push(row); byStrike.set(dir===1?row.ce:row.pe,row);
     }
     const optionNet=plus-minus;
     if(future) record(future.points,future.capacity,future.overlap);
     const scope=observed+'/8 · '+(future?'Fut':'No fut');
-    const breakdown={pairs,future,through,covered,side};
+    const breakdown={pairs,future,through,covered,side,pairBudget};
     const net=plus-minus;
     const disagree=!!future && future.points*optionNet<0;
     // A held or selected strike outside the eight adds no points. It still
@@ -1037,7 +1041,7 @@
         rows},
         {title:'Setup by pair · '+(side==='CE'?'call':'put')+' · chart candles confirm, rolling minutes only indicate',
           note:'Chart confirmed = opposing 15m chart candle wholly under its previous-session line, closed before a 5m chart candle bounce began, '+
-            'then the next 1m candle. Only that earns the pair’s point. A rolling 21-minute run is an early indication: no point. '+
+            'then the next 1m candle. Only that earns the pair’s points. A rolling 21-minute run is an early indication: no point. '+
             'One look a second, not exchange OHLC. Put mirrors call (design choice).',
           head:['Pair','State','15m chart candle','5m chart bounce','1m follow','Rolling run','Looks','Result or waiting for'],
           rows:[...pairs,...(outside&&r?[r]:[])].map(stage)}];
@@ -1081,15 +1085,16 @@
     const result={scope,breakdown,value:Math.max(-100,Math.min(100,100*net/covered)),quality:covered/15,
       overlap:Math.min(plus,minus),
       items:[`${paths}/4 pairs have complete directional tests. ${matched} show a chart-confirmed setup. Only the eight specified contracts and Nifty futures can add points.`,
+        ordered?'Each premium has ¼ point for opening lines and ¼ for distinct swings. Each confirmed 15/5/1 sequence earns two points. Futures have three points.':
         'Each option has half a point for opening lines and half for distinct swings. Each pair has one point for the whole chart-confirmed 15/5/1 sequence. Futures have three points.',
         'Chart confirmation · a 15m chart candle (09:15 grid) of the opposing premium wholly under its previous-session line, closed before a 5m chart candle bounce began, then the next 1m candle holding above and closing higher. A later close never validates an earlier bounce.',
-        'Early indication · the same pattern on any 21 completed minutes in a row. It earns no point, leaves the pair’s point uncovered and stays pending. Candles are sampled once a second (45 of 60 looks make a minute), not exchange OHLC.',
+        'Early indication · the same pattern on any 21 completed minutes in a row. It earns no point, leaves the pair’s budget uncovered and stays pending. Candles are sampled once a second (45 of 60 looks make a minute), not exchange OHLC.',
         'Swings are ranked by prominence, not age, over the whole session. The put setup mirrors the call setup; that mirror is a design choice.',
         'When both mirrored premiums sit on the same side of an earlier session’s line, that line is left out for both. Decay or volatility, not direction.']};
     const futPart=v=>v==null?'unverified':signed(v)+' pts';
     const futureText=future ? `Nifty futures at ${price(fp)} are ${fp>f.today?'above':fp<f.today?'below':'at'} today's ${price(f.today)} anchor. Futures for this ${side==='CE'?'call':'put'} · session lines ${futPart(future.open)}, swings ${futPart(future.swing)}, net ${signed(future.points)} pts.` :
       'A fresh futures comparison is missing.';
-    const againstPairs=pairs.filter(r=>(r.call?.points||0)+(r.put?.points||0)+(r.sequence||0)<0)
+    const againstPairs=pairs.filter(r=>(r.call?.points||0)+(r.put?.points||0)+pairBudget*(r.sequence||0)<0)
       .map(r=>r.label);
     const objections=againstPairs.length?` Opposing pairs include ${againstPairs.join(', ')}.`:'';
     const counts=observed?`Of ${observed}/8 fresh options, ${withSide} support this ${side==='CE'?'call':'put'}, ${against} oppose and ${observed-withSide-against} are balanced.`:'No matching option prices are fresh.';

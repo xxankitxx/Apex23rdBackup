@@ -522,6 +522,7 @@
       if (!Number.isSafeInteger(a.qty) || a.qty<1) parts.push('The full quantity cannot be verified.');
       else if (!Number.isSafeInteger(a.bidQty) || a.bidQty<1) parts.push('Fresh top-bid size is unavailable.');
       else if (a.bidQty<a.qty && a.sizeBasis!=='sweep') parts.push(`The top bid falls short by ${a.qty-a.bidQty} units.`);
+      else if (a.sizeBasis==='sweep' && !['top','sweep'].includes(a.exitVerdict)) parts.push(a.exitVerdict==='short'?'Visible bids fall short of the full quantity.':'Full exit depth is unknown.');
       else if (a.flowReady===false) parts.push('The size check passes, while flow remains unverified.');
       else if(!a.holdReason) parts.push('The selected contract has not passed the combined flow and size check.');
       if(flow.reason && !flow.quality && flow.reason!==flow.detail)parts.push(sentence(flow.reason));
@@ -551,13 +552,14 @@
   // DISPLAY ONLY. Nothing in the engine reads this and it changes no order.
   // Every reading the page already has for the contract is mapped to -1 (fully
   // against) … +1 (fully for), averaged by the weights below and shown as one
-  // total from -100 to +100 with one call. A missing reading is left out and
-  // counted ("5 of 9 readings"), never treated as zero.
+  // total from -100 to +100 with one call. A missing reading stays null and
+  // contributes no points. Its budget never transfers to the remaining answers.
   // CHANGE THE NUMBERS HERE, nowhere else.
   const CALL=Object.freeze({
     // Goes up by one with EVERY change to a weight, a threshold, a scale or a reader below.
     // Trades taken under different versions are counted apart, never together.
-    version:4,      // 4 (25 Dec, docs/194): the forecast is for this exact strike and expiry, every reading has an age
+    version:5,      // 5 (29 Dec, docs/229): fixed applicable denominator, revised evidence inputs.
+                    // 4 (25 Dec, docs/194): the forecast is for this exact strike and expiry, every reading has an age
                     //   limit, the forecaster's lean is read as numbers. A turned SWITCH is written beside the version.
                     // 3 (24 Dec): the forecast is read while holding under either engine label
     // Equal weights, except two that are shown and not counted (weight 0, from version 2;
@@ -598,7 +600,10 @@
   // `x` is the set of side-file payloads the tab has. The observer reads the same files
   // itself while a trade is held (session_evidence.cjs, panelData).
   const CALL_READ={
-    evidence:(s,a)=>num(a?.coverage) && a.coverage>=THIN && num(a.net) ? unit(a.net/a.coverage) : null,
+    // A quarter of the evidence is worth at most a quarter of this input.
+    // Preserve the earlier definition for inspecting pre-D229 observations.
+    evidence:(s,a)=>num(a?.coverage) && a.coverage>=THIN && num(a.net) ?
+      unit(a.net/(typeof s?.now==='string' && s.now.slice(0,10)<'2026-12-29'?a.coverage:100)) : null,
     winchance:s=>{
       const w=s.pos?.win_chance, v=w && (num(w.p_show)?w.p_show:w.p);
       return num(v) && v>=0 && v<=100 ? (v-50)/50 : null;
@@ -689,14 +694,14 @@
       const w=CALL.weights[id];
       if(!(w>=0)) continue;
       const counted=w>0;            // weight 0: the row is returned with its value and enters nothing
-      if(counted) of++;
+      if(counted){ of++; wsum+=w; }
       let v=null;
       try { v=CALL_READ[id](s,a,x||{}); } catch { v=null; }
-      if(!num(v)) v=null; else { v=unit(v)||0; if(counted){ sum+=w*v; wsum+=w; n++; } }
+      if(!num(v)) v=null; else { v=unit(v)||0; if(counted){ sum+=w*v; n++; } }
       rows.push({id,label:CALL_LABEL[id],x:v,weight:w});
     }
     const total=n ? 100*sum/wsum : null;
-    return {total,n,of,holding,rows,...callState(total,n,holding)};
+    return {total,n,of,holding,rows,denominator:wsum,...callState(total,n,holding)};
   }
   // How solid a total is, for the eye only (docs/194 3.1). Nothing here changes the total, its weights or its badge.
   // marks: one per counted reading, in the fixed order: 1 for, -1 against, 0 answered neither way, null no answer.
@@ -718,15 +723,17 @@
     if(!a || !b || a.holding!==b.holding || !num(a.total) || !num(b.total)) return null;
     const had=new Map(a.rows.filter(x=>x.weight>0&&x.x!=null).map(x=>[x.id,x])), has=b.rows.filter(x=>x.weight>0&&x.x!=null);
     const both=has.filter(x=>had.has(x.id)), joined=has.filter(x=>!had.has(x.id)), left=[...had.values()].filter(x=>!has.some(y=>y.id===x.id));
-    if(!both.length || !joined.length && !left.length) return null;
-    const w=both.reduce((n,x)=>n+x.weight,0), mean=pick=>100*both.reduce((n,x)=>n+x.weight*pick(x),0)/w;
+    if(!joined.length && !left.length) return null;
+    const w=b.denominator||both.reduce((n,x)=>n+x.weight,0);
+    if(!w || a.denominator!==b.denominator) return null;
+    const mean=pick=>100*both.reduce((n,x)=>n+x.weight*pick(x),0)/w;
     const by=mean(x=>had.get(x.id).x)-a.total + b.total-mean(x=>x.x);
     return Math.abs(by)>=3 ? {by,left:left.map(x=>x.label),joined:joined.map(x=>x.label)} : null;
   }
   // The printed total and each reading's part of it, in whole points that add up to it exactly.
   // A total that has not reached a line never prints as the line: +19.6 is +19. The model's total is untouched.
   function callShares(c) {
-    const on=(c?.rows||[]).filter(r=>r.weight>0 && r.x!=null), all=on.reduce((n,r)=>n+r.weight,0);
+    const on=(c?.rows||[]).filter(r=>r.weight>0 && r.x!=null), all=c?.denominator||on.reduce((n,r)=>n+r.weight,0);
     if(!all || !num(c.total)) return {total:null,by:{}};
     let want=Math.round(c.total);
     if(c.total<CALL.take && want>=CALL.take) want=CALL.take-1;
@@ -887,7 +894,9 @@
       Number.isSafeInteger(pos.strike) && pos.strike>0 && pos.strike===strike &&
       pos.key===contract(s,side,strike) && (!pos.expiry||pos.expiry===s.w0);
     const unavailable={reason:f.reason || 'The selected contract has no matching current quote.'};
-    const offBand=pos && !quote && Math.abs(s.atm-strike)>100;
+    const carried=same&&pos&&!matches?.length&&f.flow?.strike===strike&&f.flow.heldQuote;
+    const heldQuote=carried&&carried.id===pos.id&&carried.key===pos.key?carried:null;
+    const offBand=pos && !quote && !heldQuote && Math.abs(s.atm-strike)>100;
     const flow=offBand ? {reason:'Held strike outside ATM ±100. A separate depth estimate cannot qualify the live queue.'}
       : same && f.flow?.strike===strike ? f.flow : unavailable;
     const holdReason=!pos ? '' :
@@ -895,7 +904,7 @@
       pos.trigger_t!=null && (!valid(pos.trigger_t) || pos.trigger_t<=0 || pos.trigger_t>pos.t_in) ||
       h && (!quote || !sameRow(pos.id,h.id)) ? 'Held identity does not match the current publication.' :
       pos.mark_stale ? 'The held mark is stale. A fresh mark is required for a LIVE score.' : '';
-    const essential=!holdReason && !!quote && flow.essential===true && Number.isSafeInteger(qty) && qty>0;
+    const essential=!holdReason && !!(quote||heldQuote) && flow.essential===true && Number.isSafeInteger(qty) && qty>0;
     let anchor;
     try { anchor=base.anchor?.forStrike?.(strike,display,slim||!!brief) || base.anchor; }
     catch { anchor={reason:'Strike-specific anchor calculation failed.'}; }
@@ -916,7 +925,8 @@
     if(!slim)result.context=context(s);
     if(holdReason)result.holdReason=holdReason;
     if(quote)result.quoteId=quote.id;
-    if(!holdReason && quote && flow.flowProof)result.flowProof=flow.flowProof;
+    if(!holdReason && heldQuote){result.quoteId=heldQuote.id;result.heldQuote=heldQuote;}
+    if(!holdReason && (quote||heldQuote) && flow.flowProof)result.flowProof=flow.flowProof;
     if(!slim && !brief) result.text=describe(result);
     return result;
   }

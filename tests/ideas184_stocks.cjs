@@ -46,6 +46,18 @@ function check(name,fn) {
   try{fn();console.log('ok',name);passed++;}
   catch(e){console.error('FAIL',name,'\n',e.stack||e.message);process.exitCode=1;}
 }
+check('D229 dated CSV weights show their true age and never claim a live verification',()=>{
+  const sample=sec=>{
+    const s=state(sec);
+    const p=w.niftyBreadth[0];
+    p.weights_source='dated_csv';delete p.verified;
+    return w.ApexStocks(s,'CE');
+  };
+  for(let i=0;i<60;i+=5)sample(i);
+  const row=sample(60);
+  assert.equal(row.facts.record.weights_asof,'2026-11-25');
+  assert.match(badge(row,/scored/).text,/static weights 27d old/);
+});
 // Two thirds of the names rise 0.04% over the first minute, one third fall.
 const drift=(sym,sec,i)=>100*(1+(i%3?1:-1)*Math.min(sec,60)/60*.0004);
 const expected=100*ROSTER.reduce((n,r,i)=>n+(i%3?1:-1)*r[1]*.4,0)/100;     // 0.04% against the plain 0.10% scale

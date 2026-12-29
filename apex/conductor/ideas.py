@@ -35,17 +35,16 @@ LEDGER = [
 
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
     dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
-         idea="Buys booked well above the last traded price (two such buys on 28 Dec)",
-         measure="First record quote age and ask size at every buy. Then a paper account that waits up to 10 s "
-                 "for an ask within 1 % of the last trade; judged on net after charges and runners kept."),
+         idea="Investigate expensive entries where the rule print was inside the spread",
+         measure="Separate clock disagreement from a valid price comparison. Require a contemporaneous print, "
+                 "quotes and size before drawing a conclusion about better fills."),
     dict(id="W-giveback", day="2026-12-28", who="Gemini", status="waiting", leak="giveback_rs",
          idea="One exit idea judged on observed full-size bid peaks, not rule prices",
          measure="Net after charges and winners of 20 %+ kept, against the same entries on the live exit."),
     dict(id="W-idle", day="2026-12-28", who="Claude (docs/225)", status="waiting", leak="idle_min",
-         idea="The account sat flat 308 minutes on 28 Dec: Opening range trades once a side a day and both "
-              "books stop buying at 14:45",
-         measure="Per session, the middle result of the five challengers on trades wholly inside the live "
-                 "account's flat time, as % of capital; sign test over a round."),
+         idea="What did other accounts earn while the live account was free? Separate eligible time from the 14:45 cutoff.",
+         measure="Mean across distinct signals traded entirely inside idle intervals. Take the median of distinct "
+                 "returns on capital for each signal. Skip non-participating days in the directional check."),
     dict(id="W-sr", day="2026-12-28", who="owner", status="waiting",
          idea="S/R extremes paper book, once it has a clean record of its own",
          measure="Its own settled journal over a round: net after charges, losing days, runners kept."),
@@ -57,7 +56,7 @@ LEDGER = [
          measure="Each reading against the same option's bid 5 and 15 minutes later; rank agreement per score "
                  "and what each adds beyond the others."),
 
-    # --- leads: counted, not acted on ---------------------------------------------------------------------------------------------
+    # --- research leads without an automated counter ---
     dict(id="L-heavy", day="2026-12-03", who="Claude", status="lead", doc="memory: tape-bench-nonprice-3dec",
          idea="Heavyweight stocks moving ahead of the index by 5 minutes", result="Held on 31 tapes; tape evidence only."),
     dict(id="L-pb-checks", day="2026-12-25", who="Claude", status="lead", doc="docs/193",
@@ -104,9 +103,9 @@ LEDGER = [
          idea="A price check that stops straight losers", result="Straight losers are chance; no price check pays."),
 ]
 
-LEAKS = {"entry_rs": "Buy price above the rule price", "exit_rs": "Sale price below the rule price",
+LEAKS = {"entry_rs": "Buy minus in-spread print", "exit_rs": "In-spread print minus sale",
          "charges_rs": "Charges", "losers_rs": "Losing trades", "giveback_rs": "Given back from the best bid on winners",
-         "idle_min": "Minutes flat with no signal", "far_buys": "Buys 1 % or more above the rule price"}
+         "idle_min": "Eligible minutes flat with no signal", "far_buys": "Buys 1 % or more above the rule price"}
 
 
 def by_status(status):
@@ -117,14 +116,14 @@ def queue(leaks=None, days=0):
     """The night's research list: waiting ideas ranked by what their leak cost, then the leads.
     leaks: {name: total over the reviewed sessions}. Rejected ideas never appear; their count does."""
     leaks = leaks or {}
-    cost = lambda x: abs(leaks.get(x.get("leak"), 0) or 0) if x.get("leak", "").endswith("_rs") else 0
+    cost = lambda x: max(0, leaks.get(x.get("leak"), 0) or 0) if x.get("leak", "").endswith("_rs") else 0
     waiting = sorted(by_status("waiting"), key=lambda x: (-cost(x), "leak" not in x, x["id"]))
     out = []
     for x in waiting:
         leak = x.get("leak")
         if leak and leaks.get(leak) is not None:
             amount = leaks[leak]
-            size = (f"Rs {abs(amount):,.0f}" if leak.endswith("_rs") else f"{amount:,.0f} min" if leak == "idle_min"
+            size = (f"Rs {amount:,.0f}" if leak.endswith("_rs") else f"{amount:,.0f} min" if leak == "idle_min"
                     else f"{amount:,.0f}")
             status = f"{LEAKS[leak]} · {size} over {days} reviewed session{'s' if days != 1 else ''}"
         else:
@@ -132,8 +131,47 @@ def queue(leaks=None, days=0):
         out.append(dict(name=x["idea"], status=status, why="Proposed " + x["day"] + " · " + x["who"],
                         measure=x["measure"], id=x["id"]))
     for x in by_status("lead"):
-        out.append(dict(name=x["idea"], status="Lead · being counted", why=x.get("result", ""),
+        out.append(dict(name=x["idea"], status="Research lead · unmeasured", why=x.get("result", ""),
                         measure="See " + x.get("doc", "the ledger"), id=x["id"]))
+    normal = lambda name: "".join(c for c in name.casefold() if c.isalnum())
+    done = [x for x in LEDGER if x["status"] in ("adopted", "testing", "rejected")]
+    ids, names = {x["id"] for x in done}, {normal(x["idea"]) for x in done}
+    unique = []
+    for row in out:
+        if row["id"] in ids or normal(row["name"]) in names:
+            continue
+        ids.add(row["id"])
+        names.add(normal(row["name"]))
+        unique.append(row)
+    return unique
+
+
+def diagnostics(reviews):
+    """Surface repeatable evidence questions only. No allocation, trading, or automatic promotion."""
+    from statistics import fmean
+    out = []
+    usable = [r for r in reviews if r.get("live",{}).get("valid") and not r.get("issues")]
+    if not usable:
+        return out
+    key = usable[-1].get("mark")
+    same = [r for r in usable if r.get("mark")==key]
+    if key and len(same)>=10:
+        earlier, now = same[-10:-5],same[-5:]
+        a,b = (fmean(r["live"]["net_rs"] for r in rows) for rows in (earlier,now))
+        if b < a and b < 0:
+            out.append(dict(name="Investigate deterioration under unchanged rules",
+                            status=f"Mean daily net ₹{a:+,.2f} → ₹{b:+,.2f}",
+                            why="The latest five reviewed sessions lost money on average and fell behind the preceding five.",
+                            measure="Compare the same entry source and regime, including depth, charges and missed winners. Exploratory."))
+    for kind, title, test in (
+            ("Reversal","Are repeat givebacks concentrated in one entry source?",
+             "Compare verified depth spans, eventual exits and 20% runners on new dates."),
+            ("Loss","Are the repeated losses concentrated before the first positive full-size bid?",
+             "Separate never-positive bids from missing depth. Check matched winners before proposing an entry change.")):
+        dates = [r for r in same if any(c.get("kind")==kind for c in r.get("cases",()))]
+        if len(dates)>=3:
+            out.append(dict(name=title,status=f"Observed on {len(dates)} of {len(same)} reviewed days",
+                            why="Recurring live-paper trade classification. The cause is still open.",measure=test))
     return out
 
 
@@ -151,8 +189,8 @@ def followups(history):
         key, since = x.get("watch"), x.get("since")
         if not key or not since:
             continue
-        before = [v[key] for d, v in history if d < since and v.get(key) is not None]
-        after = [v[key] for d, v in history if d >= since and v.get(key) is not None]
+        before = [v[key] for d, v in history if d < since and v.get(key) is not None][-20:]
+        after = [v[key] for d, v in history if d >= since and v.get(key) is not None][:20]
         if before and after:
             out.append(dict(id=x["id"], idea=x["idea"], figure=LEAKS.get(key, key), since=since,
                             before=round(sum(before) / len(before), 2), after=round(sum(after) / len(after), 2),

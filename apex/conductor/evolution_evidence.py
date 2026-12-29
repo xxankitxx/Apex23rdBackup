@@ -86,7 +86,13 @@ def _closed_units(entry, sale):
 
 def _journal(path, start, out):
     """Count sibling signals once per engine moment using the funnel's event keys."""
+    from apex import config
+    ends = [config.VARIANTS[name].get("pb_entry_end") for name in config.PAIR_BOOKS]
+    opening = start + config.mins(config.SUPPRESS_UNTIL)*60
+    cutoff = start + max(config.mins(end or config.LAST_ENTRY) for end in ends)*60
+    eligible = before_open = after_cutoff = unknown = 0.
     entries, counts, fired = {}, Counter(), set()
+    used, exhausted, single_book_s = set(), None, 0.
     active = None
     previous = start
     flat, last, waiting = 0.0, start + 9 * 3600 + 15 * 60, False
@@ -101,7 +107,15 @@ def _journal(path, start, out):
         if kind == "flat" and "blackout" in str(row.get("why") or "") and start + 9 * 3600 + 900 <= ts <= close:
             counts["flat_blackout"] += 1
         now = min(close, max(ts, last))
-        flat += (now - last) if waiting else 0
+        if waiting:
+            until = min(now, last+60) if now-last > 180 else now
+            unknown += now-until
+            flat += until-last
+            eligible += max(0, min(until, cutoff)-max(last, opening))
+            if exhausted is not None:
+                single_book_s += max(0, min(until, cutoff)-max(last, opening, exhausted))
+            before_open += max(0, min(until, opening)-last)
+            after_cutoff += max(0, until-max(last, cutoff))
         last = now
         if kind in {"owner", "occupied", "pending", "lost_priority", "rule_block", "unaffordable"}:
             fired.add(round(ts, 3))
@@ -112,6 +126,10 @@ def _journal(path, start, out):
         elif kind in {"owner", "entry"}:
             waiting = False
         if kind == "entry":
+            if row.get("book") == "spot_orb45":
+                used.add(str(row.get("key")).split("|")[-1])
+                if exhausted is None and {"CE", "PE"} <= used:
+                    exhausted = ts
             trigger = row.get("trigger")
             key = (row["key"], ts, row["book"], trigger)
             if (active or key in entries or not _number(trigger) or not start <= trigger <= ts
@@ -127,19 +145,38 @@ def _journal(path, start, out):
                     and row.get("fill_out") in ("sweep", "touch") and not row.get("unpriced")):
                 active["net"] = row["net_rs"]
                 active["units"] = _closed_units(active, row)
+                if active["units"]:
+                    active["paid_rs"] = round(active["units"] * row["fill_entry"], 2)
                 active["fill_basis"] = row["fill_in"] + "/" + row["fill_out"]
             active = None
         if len(entries) > 512:
             raise ValueError
     if waiting:
-        flat += max(0, min(close, previous + 60 if previous < close - 120 else close) - last)
+        until = min(close, previous + 60 if previous < close - 120 else close)
+        flat += max(0, until-last)
+        unknown += max(0, close-until)
+        eligible += max(0, min(until, cutoff)-max(last, opening))
+        if exhausted is not None:
+            single_book_s += max(0, min(until, cutoff)-max(last, opening, exhausted))
+        before_open += max(0, min(until, opening)-last)
+        after_cutoff += max(0, until-max(last, cutoff))
     funnel = {name: counts[name] for name in ("owner", "occupied", "rule_block", "release", "unaffordable", "pending",
                                              "lost_priority", "entry", "exit")}
-    funnel.update(moments=len(fired), quiet_minutes=round(flat / 60), blackout=counts["flat_blackout"])
+    funnel.update(moments=len(fired), quiet_minutes=round(flat / 60), blackout_rows=counts["flat_blackout"],
+                  eligible_quiet_minutes=round(eligible/60,1), pre_entry_minutes=round(before_open/60,1),
+                  after_cutoff_minutes=round(after_cutoff/60,1), unwitnessed_minutes=round(unknown/60,1))
     out["detail"]["funnel"] = funnel
+    funnel.update(orb_both_seen=_clock(exhausted) if exhausted else None, quiet_after_orb_min=round(single_book_s/60,1))
+    if exhausted:
+        _metric(out, "Opening range · both sides used", _clock(exhausted),
+                f"Both directions filled by this time. {single_book_s/60:.1f} of the quiet buying minutes "
+                "came afterwards. Only the pullback could still fire, subject to its own rules.")
     _metric(out, "Pool signals", f"{len(fired)} moments · {len(entries)} fills",
             f"{counts['rule_block']} blocked · {counts['occupied']} occupied · {counts['release']} released. "
-            f"About {flat/60:.0f} min flat without a trigger, 09:15–15:30 IST.")
+            f"Flat without a recorded eligible trigger · {flat/60:.1f} min. Within configured buying hours "
+            f"{_clock(opening)[:5]}–{_clock(cutoff)[:5]} · {eligible/60:.1f} min. Before · {before_open/60:.1f}, "
+            f"after · {after_cutoff/60:.1f}. Unwitnessed gaps · {unknown/60:.1f} min. "
+            "A book can finish earlier. Internal refusals may be unrecorded.")
     if active:
         out["issues"].append("An entry has no recorded exit. Its outcome is excluded.")
     if sum(e["net"] is not None for e in entries.values()) < counts["exit"]:
@@ -227,7 +264,9 @@ def _observe(path, day, start, trades, out):
     for e in trades.values():
         e.update(points={}, held=0, graded=0, first_grade_s=None, full_bid_peak=None, probability=None,
                  before=None, fill=None, sale=None, missing_bid=False, bid_samples=0, last_bid_s=None,
-                 lowest_bid_net=None, held_drawdown=0, first_positive_s=None)
+                 lowest_bid_net=None, held_drawdown=0, first_positive_s=None,
+                 longest_gap_s=0, five_pct_run=0, five_pct_span_s=0, bid_gaps=0, _run=0,
+                 _last_depth=None, _since=None, _worker=None, off_band=0)
     for row in _rows(path, limit=320, maximum=90000):
         if row.get("day") != day or not _number(row.get("at")) or not start <= row["at"] < start + 86400:
             raise ValueError
@@ -252,6 +291,10 @@ def _observe(path, day, start, trades, out):
             if stage == "before":
                 call = v.get("call") or {}
                 version = [v.get("schema"), six.get("gradeVersion"), call.get("version"), call.get("sw")]
+                if "scoreBuild" in row:
+                    if not isinstance(row["scoreBuild"], str) or len(row["scoreBuild"]) != 24:
+                        versions.add(None)
+                    version.append(row["scoreBuild"])
                 if not all(type(x) is int for x in version[:3]) or not isinstance(version[3], list):
                     versions.add(None)
                 else:
@@ -274,11 +317,18 @@ def _observe(path, day, start, trades, out):
             continue
         e["held"] += 1
         reading = row.get("reading")
+        reason = (row.get("detail") or [])[2:3]
+        if reason and isinstance(reason[0],list) and len(reason[0]) >= 5 and "outside ATM" in str(reason[0][4]):
+            e["off_band"] += 1
         if reading and _number(reading[2]) and reading[4] is True and not row.get("pause") and not row.get("halted"):
             e["graded"] += 1
             if e["first_grade_s"] is None:
                 e["first_grade_s"] = round(t - at, 3)
         bid = row.get("heldExit") or {}
+        if row.get("halted") or row.get("pause") or row.get("worker") != e["_worker"] or (row.get("quoteClock") or {}).get("guard"):
+            e["_run"], e["_since"], e["_worker"] = 0, None, row.get("worker")
+            if row.get("halted") or row.get("pause") or (row.get("quoteClock") or {}).get("guard"):
+                continue
         net = bid.get("netRs")
         if (_number(net) and _number(bid.get("bidSweep")) and bid["bidSweep"] > 0
                 and e["exit"] is not None and t < e["exit"]
@@ -287,9 +337,22 @@ def _observe(path, day, start, trades, out):
                 and row["contract"][2] == bid["units"]
                 and all(_number(bid.get(k)) and at <= bid[k] <= t for k in ("quoteAt", "depthAt"))
                 and _number(bid.get("validUntil")) and t <= bid["validUntil"]
-                and t - min(bid["quoteAt"], bid["depthAt"]) <= 3 and not row.get("halted")):
+                and t - min(bid["quoteAt"], bid["depthAt"]) <= 3 and not row.get("halted") and not row.get("pause")):
             if e["last_bid_s"] is not None and t <= e["last_bid_s"]:
                 continue
+            gap = t - (e["last_bid_s"] or at)
+            e["longest_gap_s"] = max(e["longest_gap_s"], gap)
+            e["bid_gaps"] += int(gap > 3)
+            if gap > 3 or (e["_last_depth"] and bid["depthAt"]-e["_last_depth"] > 3) or not e.get("paid_rs") or net < .05 * e["paid_rs"]:
+                e["_run"] = 0
+                e["_since"] = None
+            if e.get("paid_rs") and net >= .05 * e["paid_rs"] and (e["_last_depth"] is None or bid["depthAt"] > e["_last_depth"]):
+                e["_since"] = e["_since"] or bid["depthAt"]
+                e["_run"] += 1
+                e["five_pct_run"] = max(e["five_pct_run"], e["_run"])
+                if e["_run"] >= 3:
+                    e["five_pct_span_s"] = max(e["five_pct_span_s"], round(bid["depthAt"]-e["_since"], 3))
+            e["_last_depth"] = max(e["_last_depth"] or 0, bid["depthAt"])
             e["last_bid_s"] = t
             e["bid_samples"] += 1
             if net > 0 and e["first_positive_s"] is None:
@@ -300,12 +363,25 @@ def _observe(path, day, start, trades, out):
                 e["full_bid_peak"] = net
                 e["peak_at"] = _clock(t)
             e["held_drawdown"] = max(e["held_drawdown"], round(e["full_bid_peak"] - net, 3))
+        else:
+            e["_run"], e["_since"] = 0, None
     records = list(trades.values())
+    for e in records:
+        e.pop("_run")
+        e.pop("_since")
+        e.pop("_worker")
+        e.pop("_last_depth")
+        if e.get("exit") is not None:
+            e["longest_gap_s"] = round(max(e["longest_gap_s"], e["exit"]-(e["last_bid_s"] or e["filled_at"])), 3)
+        else:
+            e["longest_gap_s"] = None
     count = len(records)
     path_stats = _sampled_path(records)
+    path_stats["longest_gap_s"] = max((t["longest_gap_s"] for t in records if t["longest_gap_s"] is not None), default=None)
+    path_stats["outside_band"] = sum(t["off_band"] for t in records)
     path_stats["counter_max"] = counters
     if counters.get("gaps") or counters.get("ageRejected"):
-        out["issues"].append(f"{counters.get('gaps', 'An unknown number of')} readings arrived late and "
+        out["issues"].append(f"{counters.get('gaps', 'An unknown number of')} gaps between updates and "
                              f"{counters.get('ageRejected', 'an unknown number')} were refused as too old. "
                              "Whether every exchange price was received cannot be proven.")
     if not count:
@@ -328,17 +404,22 @@ def _observe(path, day, start, trades, out):
     out["detail"]["observer"] = dict(workers=len(workers), before=before, fills=fills, sales=sales,
                                      graded_before=graded_before,
                                      held=held, graded=graded, closed=closed, missing_bid=missing_bid, **path_stats)
-    _metric(out, "Evidence at entry", f"{graded_before}/{count} graded before the trigger",
-            f"{before}/{count} had readings just before the signal. The reading at the fill instant is never "
-            "available: the order-book frame is always a second older than the fill. The reading before the signal is the entry grade.")
+    _metric(out, "Evidence at entry", f"{graded_before}/{count} graded before the trigger" if before else "Pre-trigger readings unavailable",
+            f"{before}/{count} had readings before the signal. {fills}/{count} graded on the first held frame. "
+            "Depth predating purchase cannot qualify that frame. Only the earlier pre-trigger reading grades entry.")
+    if path_stats["outside_band"]:
+        out["issues"].append(f"{path_stats['outside_band']:,} held readings lacked queue evidence outside the ATM band.")
     _metric(out, "While holding", f"{graded:,}/{held:,} rows graded" if held else "No held rows",
             f"{sales}/{closed} exits with evidence · {len(workers)} observer instances. Rows describe coverage during trades.")
     dd = path_stats["sampled_drawdown_rs"]
     _metric(out, "Sampled intraday drawdown", f"₹{dd:,.2f}" if dd is not None else "Unavailable",
             f"At least this much. Full-size bid on {path_stats['bid_samples']:,} of {held:,} readings while holding "
-            f"({path_stats['marked_trades']}/{count} trades). A deeper fall between readings would not show.")
+            f"({path_stats['marked_trades']}/{count} trades). Longest gap including entry and exit · "
+            f"{path_stats['longest_gap_s'] if path_stats['longest_gap_s'] is not None else 'unknown'} s. A deeper fall may be hidden.")
     if before < count:
         out["issues"].append(f"Timely pre-trigger evidence missing on {count-before} of {count} entries.")
+    if before > graded_before:
+        out["issues"].append(f"{before-graded_before} pre-trigger readings had partial evidence only. Entry grades withheld on these trades.")
     if sales < closed:
         out["issues"].append(f"Evidence at exit was missing on {closed-sales} of {closed} closes.")
     matched = [(e["probability"] / 100, e["net"] > 0) for e in records if e["probability"] is not None and e["net"] is not None]
@@ -346,11 +427,16 @@ def _observe(path, day, start, trades, out):
         error = sum((p - y) ** 2 for p, y in matched) / len(matched)
         out["detail"]["fill_brier"] = round(error, 6)
         # One number per book, the same for every one of its trades: a record, not a forecast.
-        constant = len({round(p, 4) for p, _ in matched}) <= 2
+        by_book = {}
+        for e in records:
+            if e["probability"] is not None and e["net"] is not None:
+                by_book.setdefault(e["book"], set()).add(e["probability"])
+        constant = all(len(values) == 1 for values in by_book.values())
+        out["detail"]["within_book_variation"] = not constant
         _metric(out, "Book's past win rate at entry", f"{sum(p for p, _ in matched)/len(matched):.1%} mean",
                 f"{sum(y for _, y in matched)}/{len(matched)} won after charges today. "
-                + ("The same figure for every trade of a book, so it cannot tell one trade from another."
-                   if constant else f"Error {error:.3f}; a coin toss scores 0.250, lower is better."))
+                + ("No variation within books. Individual forecast comparison withheld. Coin-toss reference 0.250."
+                   if constant else f"Record error {error:.3f} vs 0.250 for a coin toss. Lower is better."))
     else:
         _metric(out, "Book's past win rate at entry", "Unavailable", "No recorded figure matched to an after-cost close.")
 
@@ -407,15 +493,53 @@ def _forecasts(paper, day, start, out):
                                       unlinked=unlinked, excluded=other,
                                       brier=round(error, 6) if error is not None else None)
     _metric(out, "5-minute option forecasts", f"{len(scored):,}/{len(issued):,} scored" if issued else "No samples",
-            (f"+5% before −5% · error {error:.3f}; always saying the day's rate would score {rate*(1-rate):.3f}, "
+            (f"+5% before −5% · error {error:.3f}. The day's rate, known only afterwards, scores {rate*(1-rate):.3f}, "
              f"a coin toss 0.250. Lower is better. " if scored else "") +
             f"{lapse} lapsed · {unlinked} unlinked · {other} excluded. Overlapping samples, separate from trades.")
+
+
+def _guard(path, start, trades, out):
+    opening, end = start+33300, start+56700
+    active, intervals, unmatched, events = None, [], 0, 0
+    for row in _rows(path):
+        if row.get("k") != "GAP":
+            continue
+        ts = row["mkt_t"]
+        if not _number(ts) or not start <= ts < start+86400 or _clock(ts) != row["t"]:
+            raise ValueError
+        events += 1
+        if row["x"].startswith("data gap:"):
+            unmatched += int(active is not None)
+            active = ts
+        elif row["x"].startswith("data back after ") and active is not None and ts > active:
+            bucket = ("outside" if ts <= opening or active >= end else "opening"
+                      if active < opening + 1 else "session")
+            intervals.append(dict(at=_clock(active), back=_clock(ts), seconds=round(ts-active,3),
+                                  session_s=max(0,min(end,ts)-max(opening,active)), bucket=bucket,
+                                  held=any(t["filled_at"] < ts and (t.get("exit") or end)>active
+                                           for t in (trades or {}).values()) if trades is not None else None))
+            active = None
+        else:
+            unmatched += 1
+    unmatched += int(active is not None)
+    inner = [i for i in intervals if i["bucket"] == "session"]
+    seconds = round(sum(i["session_s"] for i in inner), 3)
+    held = sum(i["held"] is True for i in inner) if trades is not None else None
+    out["detail"]["guard"] = dict(intervals=intervals, unmatched=unmatched, held=held,
+                                   observed_s=seconds if events else None, complete=bool(events and not unmatched))
+    _metric(out, "Engine entry pauses", (f"{seconds:.1f}s across {len(inner)} pauses" if events else "No paired evidence"),
+            f"After opening through 15:45 · {held if held is not None else 'unknown'} while holding. "
+            f"{unmatched} unmatched guard events. Opening and post-close pauses separate. "
+            "Captured intervals only. Entry pauses do not establish missing ticks.")
+    if unmatched:
+        out["issues"].append("Incomplete engine pause log. Timed intervals are a lower bound.")
 
 
 def _performance(path, day, out):
     count = slow = windows = 0
     worst = worst_p95 = 0.0
-    minute = ""
+    minute, ended = "", ""
+    first = last = None
     for r in _rows(path, maximum=5000):
         if r["wall"][:10] != day:
             raise ValueError
@@ -432,14 +556,24 @@ def _performance(path, day, out):
         count += r["n"]
         slow += r["over300"]
         if r["max"] > worst:
-            worst, minute = r["max"], r["mkt"][:5]
+            worst, minute, ended = r["max"], r["mkt"][:5], r["wall"][11:19]
+            first, last = r.get("first_ist"), r.get("last_ist")
+            if first and last and not (first[:10] == last[:10] == day and first <= last):
+                raise ValueError
         worst_p95 = max(worst_p95, r["p95"])
     if not windows or not count:
         raise ValueError
-    out["detail"]["performance"] = dict(windows=windows, cycles=count, over300=slow, worst_ms=worst,
-                                        peak_window=minute, worst_window_p95=worst_p95)
+    rate = round(count / (390*60), 2)
+    out["detail"]["performance"] = dict(windows=windows, cycles=count, over300=slow, worst_ms=worst, looks_s=rate,
+                                        first_ist=first, last_ist=last,
+                                        peak_window=minute, written_at=ended, worst_window_p95=worst_p95)
     _metric(out, "Engine cycles over 300 ms", f"{slow:,} of {count:,}",
-            f"Slowest {worst:,.1f} ms around {minute}. In the worst minute, 95 in 100 cycles took under {worst_p95:,.1f} ms. 09:15–15:44.")
+            f"Peak {worst:,.1f} ms in window labelled {minute}, written at {ended or 'unknown'}. Worst 95th percentile {worst_p95:,.1f} ms. "
+            f"Observed window {first[11:23]}–{last[11:23]} IST." if first and last else
+            f"Peak {worst:,.1f} ms, window label {minute}. Exact times unavailable.")
+    _metric(out, "Recorded engine cycles per second", f"{rate:.2f} / 10",
+            f"{windows} logged windows labelled 09:15–15:44 over 23,400 scheduled seconds. "
+            "Includes downtime and boundary effects. This is not a count of exchange ticks.")
 
 
 def _sr(path, day, out):
@@ -481,11 +615,12 @@ def _sr(path, day, out):
     if not last["signals"] and not last["closed"]:
         out["highlights"].append("The S/R paper book has not traded yet.")
     out["detail"]["sr"] = dict(signals=last["signals"], closes=last["closed"], skipped=last["skipped"],
-                               settled=settled, reported_net=net)
+                               settled=settled, reported_net=net, observed_sold_rs=total/100)
     if not settled:
         out["issues"].append("S/R paper journal unfinished, warned or still holding. Net withheld.")
     _metric(out, "S/R extremes paper book", f"{last['signals']} signals · {last['closed']} closed",
-            (f"Observer reports ₹{net:+,.2f} net. " if settled else "Result withheld. ") +
+            (f"Observer reports ₹{net:+,.2f} net. " if settled else
+             f"Closed entries total ₹{total/100:+,.2f} before journal checks. Full result withheld. " if sold else "Result withheld. ") +
             "Independent observer experiment, outside the live account.")
 
 
@@ -544,6 +679,7 @@ def analyze(data_dir, day):
         return result
 
     trades = section("Live journal", _journal, paper / f"conductor_{day}.jsonl", start)
+    section("Engine entry pauses", _guard, paper / f"events_{day}.jsonl", start, trades)
     if trades is not None:
         section("Observer evidence", _observe, base / "evidence" / f"{day}.jsonl", day, start, trades)
         f = out["detail"]["funnel"]

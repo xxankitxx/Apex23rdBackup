@@ -107,7 +107,7 @@ function fillWith(change){
 test('the call kept with a fill has its version and every reading, side files included',()=>{
   const c=fillWith();
   assert.deepEqual(Object.keys(c),['v',...(global.window.ApexEvidence.turned().length?['sw']:[]),'b','total','n','of','x']);   // sw: the switches turned, when any is
-  assert.equal(c.v,4);assert.equal(c.of,9);
+  assert.equal(c.v,5);assert.equal(c.of,9);
   assert.deepEqual(Object.keys(c.x),['evidence','winchance','reach','forecast','conditions','sidenow','books','sidewatch','premium','desks','lab']);
   assert.deepEqual([c.x.books,c.x.sidewatch,c.x.premium,c.x.desks,c.x.lab],[.5,1,.5,.333,.5]);
   assert.deepEqual([c.x.winchance,c.x.reach],[null,null]);
@@ -144,7 +144,7 @@ test('while flat the files about a trade are never opened (docs/194: the two abo
   for(const k of ['premium_hold','agree','trade_card','forecast_lab'])assert.equal(reads[k+'_42006.json'],at[k+'_42006.json'],k);
   r.stop();
   // a real file: parsed once until it changes
-  const js=fs.readFileSync(path.join(apex,'session_evidence.cjs'),'utf8'),body=/ {2}const sideFiles=new Map\(\);\n {2}function side\(name\)\{[\s\S]*?\n {2}\}\n/.exec(js)[0];
+  const js=fs.readFileSync(path.join(apex,'session_evidence.cjs'),'utf8'),body=/ {2}const sideFiles=new Map\(\);\n {2}function side\(name\)\{[\s\S]*?\n {2}\}\n/.exec(js.replace(/\r/g,''))[0];
   let mtimeMs=1,parsed=0,text='{"ok":true}';
   const side=new Function('fs','path','live','suffix',body+'return side;')(
     {statSync:()=>({size:text.length,mtimeMs,ctimeMs:mtimeMs}),readFileSync:()=>{parsed++;return text;}},path,'x','');
@@ -154,17 +154,18 @@ test('while flat the files about a trade are never opened (docs/194: the two abo
 });
 test('the call record keeps versions apart; a record without one is version 1',()=>{
   const E=D.model().ApexEvidence,mk=(i,b,money,v)=>({held:false,trade:{key:'K'+i,t_in:i,pnl_rs:money},stages:{fill:{call:{...(v===undefined?{}:{v}),b,total:1,n:3,of:9}}}});
-  const r=E.callRecord([mk(1,'take',5),mk(2,'take',-5),mk(3,'take',5,2),mk(4,'away',-5,2),mk(5,'take',5,4),mk(6,'take',5,'2')]);
+  const r=E.callRecord([mk(1,'take',5),mk(2,'take',-5),mk(3,'take',5,2),mk(4,'away',-5,2),mk(5,'take',5,4),mk(6,'take',5,'2'),mk(7,'away',-5,5)]);
   assert.deepEqual(plain(r.versions),{1:{take:[1,2],cheaper:[0,0],away:[0,0],none:[0,0]},
-    2:{take:[1,1],cheaper:[0,0],away:[0,1],none:[0,0]},4:{take:[1,1],cheaper:[0,0],away:[0,0],none:[0,0]}});
-  assert.deepEqual(plain(r.counts),plain(r.versions[4]));
-  assert.deepEqual(r.rows.map(x=>x.id),['K5@5']);
+    2:{take:[1,1],cheaper:[0,0],away:[0,1],none:[0,0]},4:{take:[1,1],cheaper:[0,0],away:[0,0],none:[0,0]},
+    5:{take:[0,0],cheaper:[0,0],away:[0,1],none:[0,0]}});
+  assert.deepEqual(plain(r.counts),plain(r.versions[5]));
+  assert.deepEqual(r.rows.map(x=>x.id),['K7@7']);
 });
 test('after a restart both the old and the larger call come back whole, and a full day stays inside the limits',()=>{
   const first=rig();for(const [k,v] of Object.entries(files()))first.stored.set(LIVE(k),JSON.stringify(v));
   day1(first);
   const saved=first.read(),snap=saved.journal.stages[0][1];
-  assert.equal(snap.fill.call.v,4);assert.ok(snap.close.call);
+  assert.equal(snap.fill.call.v,5);assert.ok(snap.close.call);
   first.stop();
   for(const old of [false,true]){
     const r=rig(),pack=plain(saved);

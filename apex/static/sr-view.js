@@ -45,25 +45,42 @@
       });
       return {count,wait,slots};
     });
-    return {jump,score,info,panel,status,empty,coverage,rankClock,tracks};
+    const mode=el('srRankMode');
+    if(mode) mode.onclick=()=>{ui.byPoints=!ui.byPoints;render(ui.last);};
+    const heads=['srSupports','srResistances'].map(id=>el(id)?.querySelector?.('th'));
+    return {jump,score,info,panel,status,empty,coverage,rankClock,tracks,mode,heads,byPoints:true};
   }
-  function fill(slot,p,zone) {
-    if (slot.last===p) return;
+  function fill(slot,p,zone,weighted) {
+    if (slot.last===p && slot.weighted===weighted) return;
     slot.last=p;
+    slot.weighted=weighted;
     if(!p){hide(slot.tr,true); return;}
     put(slot.time,clock(p.at));
     put(slot.level,px(zone?.level));
     put(slot.strength,zone?String(zone.strength)+'/100':'—');
-    put(slot.value,signed(p.value));
-    tag(slot.value,'tone',tone(p.value));
-    slot.value.title='At this score · '+(100*p.quality).toFixed(1)+'% covered · '+signed(p.points)+' of 15 points';
+    const rank=weighted?p.points:p.value;
+    put(slot.value,signed(rank));
+    if(slot.value.previousElementSibling)put(slot.value.previousElementSibling,weighted?'Points /15':'S/R score');
+    tag(slot.value,'tone',tone(rank));
+    slot.value.title='Raw '+signed(p.value)+' · '+(100*p.quality).toFixed(1)+'% covered · '+signed(p.points)+' of 15 points';
     put(slot.spot,px(p.spot));
     put(slot.fut,px(p.fut));
     hide(slot.tr,false);
   }
-  function render({rows,support,resistance,quality,now,last,state,source,reason,rankSource,frozen,partial}={}) {
+  function render(data={}) {
+    const {rows,support,resistance,supportPoints,resistancePoints,quality,now,last,state,source,reason,rankSource,frozen,partial}=data;
     if (!ui) ui=mount(root.document);
     if (!ui) return;
+    ui.last=data;
+    const available=Array.isArray(supportPoints)&&Array.isArray(resistancePoints);
+    const weighted=!!(ui.mode && available && ui.byPoints);
+    if(ui.mode){
+      hide(ui.mode,!available);
+      const state=String(weighted);
+      if(ui.mode.getAttribute('aria-pressed')!==state)ui.mode.setAttribute('aria-pressed',state);
+      put(ui.mode,weighted?'Points /15 · Show raw':'Raw /100 · Show points');
+      for(const head of ui.heads)if(head)put(head,weighted?'Points /15':'S/R score');
+    }
     const input=Array.isArray(rows)?rows:[];
     const valid=p=>timeOK(p?.at) && finite(p.value) && Math.abs(p.value)<=100 &&
       (!timeOK(now) || p.at<=now);
@@ -95,16 +112,17 @@
       let n=0;
       for(const slot of track.slots) {
         const row=list?.[n], zone=row?.[key];
-        const ok=valid(row) && dir*row.value>0 && (!n || dir*(row.value-list[n-1].value)<0);
-        fill(slot,ok?row:null,zone);
+        const field=weighted?'points':'value';
+        const ok=valid(row) && dir*row[field]>0 && (!n || dir*(row[field]-list[n-1][field])<0);
+        fill(slot,ok?row:null,zone,weighted);
         if(ok) n++;
       }
       put(track.count,n+' of 5');
       hide(track.wait,n>0);
       if(!n)put(track.wait,(frozen||stage==='closed'?'No recorded ':'Waiting for a ')+(dir===1?'positive':'negative')+' score.');
     }
-    paint(ui.tracks[0],support,'support');
-    paint(ui.tracks[1],resistance,'resistance');
+    paint(ui.tracks[0],weighted?supportPoints:support,'support');
+    paint(ui.tracks[1],weighted?resistancePoints:resistance,'resistance');
   }
   root.ApexSRView=Object.freeze({render});
 })(window);

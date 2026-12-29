@@ -146,7 +146,7 @@ check('matrix · futures and eight contracts with source, expiry, time, importan
   assert.deepEqual(r.facts.tables[1].head,['Pair','State','15m chart candle','5m chart bounce','1m follow','Rolling run','Looks','Result or waiting for']);
   assert.deepEqual(r.facts.tables[1].rows[0],['ATM 25000/25000','Chart confirmed','09:45–10:00 ✓','10:05–10:10 ✓ off yesterday’s line','✓ 10:11',
     '28m under (needs 23) · 5m to 10:10 off yesterday’s line · 1m ✓','15m 900/900 · 5m 300/300 · 1m 60/60','chart confirmed']);
-  assert.match(r.facts.tables[1].note,/Only that earns the pair’s point\. A rolling 21-minute run is an early indication: no point\. One look a second, not exchange OHLC/);
+  assert.match(r.facts.tables[1].note,/Only that earns the pair’s points\. A rolling 21-minute run is an early indication: no point\. One look a second, not exchange OHLC/);
   // Bounded and serialisable, as the shared slot requires.
   assert.ok(r.facts.badges.length<=10 && r.facts.badges.every(b=>b.text.length<=72));
   assert.ok(Object.keys(r.facts.record).length<=40);

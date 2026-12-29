@@ -14,7 +14,7 @@ import hashlib
 import json
 import os
 
-SESSIONS = 20          # sessions on which the live account has a journal
+SESSIONS = 20          # scheduled trading dates, including absent or interrupted sessions
 RUNNER_PCT = 20.0      # a trade that returned at least this much: counted beside the tests, never one of them
 WARN_LAST = 5          # from this many sessions before the end, the scorecard says if no next round is registered
 MIN_DIFFERENT = 8      # a challenger must have differed from the live account on at least this many days
@@ -37,7 +37,7 @@ ROUNDS = [
             "conductor_p4",                 # the pair, then Leader and Breakout: more trades
             "conductor_pl",                 # the pair, no late Opening range buys
             "conductor_pf",                 # the pair with a +3 % profit floor: the test of "protect the profit"
-            "conductor_fd",                 # the older account plus three bets against the move: a different kind
+            "conductor_fd",                 # all pool books plus three bets against the move
         ],
     },
 ]
@@ -153,7 +153,7 @@ def standing(rnd, slim, day, stamped=None):
                      "ahead_rs": ahead, "ahead_without_best_rs": without_best, "losing_days": losing,
                      "trades": sum(mine[d]["trades"] for d in both), "tests": tests,
                      "runners": runners(acct, both), "estimated": guessed(acct, both),
-                     "passed": all(tests.values()) and not (done - len(both))})
+                     "passed": done == of and all(tests.values()) and not (done - len(both))})
     over = done >= of
     lead = max(rows, key=lambda r: r["ahead_rs"], default=None)
     return {"name": rnd["name"], "from": rnd["from"], "sessions": of, "done": done, "over": over,

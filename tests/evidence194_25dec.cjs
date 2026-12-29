@@ -57,7 +57,7 @@ test('every stage is kept with its readings, their times and the reason for each
   r.stop();
   assert.deepEqual([b.at-base,s.at-base,f.at-base,z.at-base].map(v=>+v.toFixed(2)),[2.5,3.05,3.2,6.9]);
   assert.deepEqual([b.holding,s.holding,f.holding,z.holding],[false,false,true,true]);
-  assert.deepEqual([b.call.of,f.call.of,f.call.version],[6,9,4]);
+  assert.deepEqual([b.call.of,f.call.of,f.call.version],[6,9,5]);
   assert.ok(b.delivered<=pos.trigger_t);assert.equal(b.event,pos.trigger_t);
   assert.equal(b.readings.forecast.v,.4);assert.equal(b.readings.forecast.age,3.5);assert.deepEqual(b.readings.forecast.from.rows,[[25000,'exe',.4,.3]]);
   assert.equal(b.readings.sidewatch.v,1);assert.equal(b.readings.sidewatch.at,base-60);
@@ -113,14 +113,14 @@ test('the recorder cannot stop the row, the snapshot or the page data',()=>{
 });
 test('every publication carries the call it was made of',()=>{
   const r=start();r.send(2,0,flat);r.send(4,3.2,held);const x=r.rows();r.stop();
-  assert.equal(x[0].call[0],4);assert.equal(x[0].call[3],6);assert.equal(x[1].call[3],9);assert.equal(x[1].call.length,4+11);assert.equal(x[0].call.length,4+6);
+  assert.equal(x[0].call[0],5);assert.equal(x[0].call[3],6);assert.equal(x[1].call[3],9);assert.equal(x[1].call.length,4+11);assert.equal(x[0].call.length,4+6);
 });
 test('every row names the version and the switches that made it, paused rows too; a turned switch is written, and the vectors repeat both',()=>{
   const r=start();r.send(2,0,flat);r.send(4,1,{...flat,feed:'DOWN'});
   const sw=[...global.window.ApexEvidence.turned()];
   r.send(6,3.2,held);const x=r.rows(),f=only(r,'fill'),snap=r.read();r.stop();
-  for(const row of x)assert.deepEqual(row.rules,{v:4,sw});
-  assert.deepEqual([f.call.version,f.call.sw],[4,sw]);
+  for(const row of x)assert.deepEqual(row.rules,{v:5,sw});
+  assert.deepEqual([f.call.version,f.call.sw],[5,sw]);
   assert.equal(f.call.total,snap.journal.stages[0][1].fill.call.total,'the vector and the stage carry one total');
   // run on a copy of the page with the switches turned, `sw` names all of them (B1 ran it both ways)
 });

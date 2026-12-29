@@ -133,6 +133,7 @@
     const ranked=saved?.last<=t?saved:local;
     const archive=!!ranked&&ranked===saved;
     window.ApexSRView.render({rows:pick?.rows||[],support:ranked?.support,resistance:ranked?.resistance,
+      supportPoints:ranked?.supportPoints,resistancePoints:ranked?.resistancePoints,
       quality:pick?.quality,last,now,state:kind,reason,frozen:h>='15:00:00',
       rankSource:archive?(t-ranked.last>5?'Observer · last update '+new Date((ranked.last+19800)*1000).toISOString().slice(11,19):'Observer'):ranked?'This tab only':'',
       partial:archive&&window.SessionPanel?.dayInterrupted?.(s),
@@ -795,14 +796,15 @@
     const pts=n=>Number.isFinite(n)?`<b class="ins-${tone(n)}">${sig(n)}</b>`:'—';
     const leg=(k,v)=>`<td>${pts(v?.points)}<small>${k}</small></td>`;
     const rows=b.pairs.map(p=>{
-      const total=p.call || p.put ? (p.call?.points||0)+(p.put?.points||0)+(p.sequence||0) : null;
+      const seq=Number.isFinite(p.sequence)?p.sequence*(b.pairBudget||1):null;
+      const total=p.call || p.put ? (p.call?.points||0)+(p.put?.points||0)+(seq||0) : null;
       const focus=r.matrix?.selected===(b.side==='CE'?p.ce:p.pe)+' '+b.side;
       return `<tr${focus?' class="ins-focus"':''}><th scope="row">${p.label}</th>${leg(p.ce,p.call)}${leg(p.pe,p.put)}`+
-        `<td>${pts(p.sequence)}</td><td>${pts(total)}</td></tr>`;
+        `<td>${pts(seq)}</td><td>${pts(total)}</td></tr>`;
     }).join('');
     const f=b.future;
     return `<table class="ins-avwap ins-contributions"><caption>AVWAP points for the ${b.side==='CE'?'call':'put'} · ${number(b.covered)} of 15 covered`+
-      `<small>Strike below each reading · 15/5/1 counts once per pair${b.through?' · through '+esc(b.through):''}</small></caption>`+
+      `<small>Strike below each reading · 15/5/1 counts once per pair${b.pairBudget>1?' · 2 points per confirmed pair':''}${b.through?' · through '+esc(b.through):''}</small></caption>`+
       '<thead><tr><th scope="col">Pair</th><th scope="col">Call</th><th scope="col">Put</th><th scope="col">15/5/1</th><th scope="col">Net</th></tr></thead>'+
       `<tbody>${rows}<tr><th scope="row">Futures</th><td colspan="3">Open ${pts(f?.open)} · Swing ${pts(f?.swing)}</td><td>${pts(f?.points)}</td></tr>`+
       `<tr><th scope="row">Total</th><td colspan="3">For ${sig(Math.max(0,r.points)+r.overlap)} · Against ${sig(-Math.max(0,-r.points)-r.overlap)}</td><td>${pts(r.points)}</td></tr></tbody></table>`;
@@ -1006,13 +1008,14 @@
     const gap=75-a.coverage;
     const qty=Number.isSafeInteger(a.qty)&&a.qty>0?a.qty:null;
     const depth=Number.isFinite(a.bidQty)?a.bidQty:null;
-    const sweep=a.sizeBasis==='sweep';       // Strict score needs a verified bid, executable depth stays separate
-    const size=depth!==null && qty!==null && (sweep ? depth>0 : depth>=qty);
+    const sweep=a.sizeBasis==='sweep';
+    const complete=sweep && a.exitVerdict==='sweep';
+    const size=depth!==null && qty!==null && (sweep ? complete && depth>0 || a.exitVerdict==='top' && depth>=qty : depth>=qty);
     const pill=(label,ok)=>`<span class="${ok?'met':'need'}">${esc(label)}</span>`;
     // K4-5: it read "Need 31 more coverage pts" and "Coverage ≥ 75 (grade needs more)"
     return pill(enough?'75 of 100 points answered, or more':`${gap<.01?'Under 0.01':Number(gap.toFixed(2))} more points needed for a score`,enough)+
       pill(a.flowReady?'10s flow matched':'Need matched 10s flow',a.flowReady)+
-      pill(sweep?`Quote · top bid ${depth??'—'} / ${qty??'—'} units`:`Top bid ${depth??'—'} / ${qty??'—'} units`,size)+
+      pill(sweep?`${complete?'Full sweep':size?'Quote':a.exitVerdict==='short'?'Depth short':'Full depth unknown'} · top bid ${depth??'—'} / ${qty??'—'} units`:`Top bid ${depth??'—'} / ${qty??'—'} units`,size)+
       (a.rows[1].observer && a.rows[1].observer!=='Streaming'?pill(a.rows[1].observer,false):'');
   }
   function basketRows() {
@@ -1092,7 +1095,7 @@
     } catch { three=''; }
     const status=a.score!=null?'Strict range' : 'Grade withheld';
     const bits=model.gradeChecks?.(a)||0;
-    const missing=['coverage below 75','quote or quantity unverified','queue unavailable','chart setup pending',
+    const missing=['coverage below 75','full exit or identity unverified','queue unavailable','chart setup pending',
       'chart opposes the score','conflicting votes','three-to-one test failed','strict range overlaps the −35 to +35 band'];
     const reasons=a.gradeVersion===2?
       '<div class="ins-meta">'+esc(model.supportText(a) || missing.slice(0,3).filter((_,i)=>bits&(1<<i)).join(' · '))+

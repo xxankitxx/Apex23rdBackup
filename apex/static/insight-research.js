@@ -1067,7 +1067,8 @@
     return {k,qty:units(qty)?qty:null,held:!!p,offBand:h?.offBand===true,exit,result,impact:cost,
       events:(book?.pulses||[]).slice(0,8),strongest:book?.strongest||null,
       strongestAny:best(books.flatMap(r=>r.strongest?[r.strongest]:[])),
-      tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?'Verified bid':'Top bid only'};
+      tracked:!!book,models:models(m,cost),gate:a?.sizeBasis==='sweep'?
+        (s.now?.slice(0,10)>='2026-12-29'?'Full visible quantity':'Verified bid'):'Top bid only'};
   }
   function create(){
     let token=null,prev=new Map(),events=new Map(),hist=[],lastSec=0,series=[],peak=null,counts=null,ledger=[];

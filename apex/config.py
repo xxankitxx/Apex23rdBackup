@@ -925,10 +925,9 @@ NSE_HOLIDAYS = {
     "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26",
     "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24",
     "2026-12-25",
-    # 2027, weekday closures. NSE published the list on 22 Dec 2026 (F&O circular FAOP78112, 179/2026). The dates here
-    # come from a search summary of that circular and INDmoney's copy of it, which agree; the PDF itself could not be
-    # opened. BSE's notice 20261222-8 (22 Dec 2026), as a search summary gives it, has the same ten
-    # dates. 29 Oct also has a Muhurat (evening) session, not modelled here.
+    # All ten 2027 weekday closures checked against NSE/FAOP/78112, page 1, 22 Dec 2026.
+    # https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf
+    # 29 Oct also has a special Muhurat evening session, not modelled here.
     "2027-01-26",  # Republic Day (a Tuesday: that week's and the monthly contract expire on 25 Jan)
     "2027-03-10",  # Ramzan Id (Id-ul-Fitr)
     "2027-03-22",  # Holi

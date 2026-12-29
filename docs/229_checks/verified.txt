@@ -1,0 +1,18 @@
+118 original files. Input manifest b285fea394a9291a61d8945da66a6048cf12462e02c09a41762582d26f1b426a
+2026-12-24 14.56s net 18631.08 review 7d2e0b5f6aa11a003f4700c74d28531236d90f3678f8eb28423646ac9fb9f7b7 published bytes 32240
+health {'slow_pct': 0.18, 'worst_ms': 1531.85, 'gaps': 138, 'age_rejected': 13, 'observers': 1, 'looks_s': 9.09, 'blackout_min': None} guard {'unmatched': 1, 'held': 1, 'observed_s': 184.611, 'complete': False}
+funnel {'owner': 4, 'occupied': 0, 'rule_block': 0, 'release': 0, 'unaffordable': 0, 'pending': 0, 'lost_priority': 0, 'entry': 4, 'exit': 4, 'moments': 4, 'quiet_minutes': 278, 'blackout_rows': 5, 'eligible_quiet_minutes': 225.6, 'pre_entry_minutes': 9.7, 'after_cutoff_minutes': 42.3, 'unwitnessed_minutes': 16.5, 'orb_both_seen': None, 'quiet_after_orb_min': 0.0}
+5m {'matched': 5659, 'size_changed': 2410, 'across_break': 506, 'spaced': 33, 'move_bounds_pct': {'size_changed': [-20.30129236923942, 22.443953496794734], 'same_size': [-14.117734063008436, 22.152982763018827]}, 'missing': {'missing_later_bid': 5097, 'outside_tolerance': 374, 'invalid_endpoint': 28, 'end_of_record': 0}}
+15m {'matched': 4132, 'size_changed': 2579, 'across_break': 1444, 'spaced': 11, 'move_bounds_pct': {'size_changed': [-26.699198326943176, 38.164955075631156], 'same_size': [-14.651660136432476, 33.124158855805]}, 'missing': {'missing_later_bid': 5955, 'outside_tolerance': 1048, 'invalid_endpoint': 23, 'end_of_record': 0}}
+2026-12-28 41.88s net 13870.18 review 7d2e0b5f6aa11a003f4700c74d28531236d90f3678f8eb28423646ac9fb9f7b7 published bytes 56145
+health {'slow_pct': 1.75, 'worst_ms': 1068.26, 'gaps': 4250, 'age_rejected': 137, 'observers': 10, 'looks_s': 8.3, 'blackout_min': 4.938} guard {'unmatched': 0, 'held': 2, 'observed_s': 296.298, 'complete': True}
+funnel {'owner': 4, 'occupied': 0, 'rule_block': 0, 'release': 0, 'unaffordable': 0, 'pending': 0, 'lost_priority': 0, 'entry': 4, 'exit': 4, 'moments': 4, 'quiet_minutes': 308, 'blackout_rows': 9, 'eligible_quiet_minutes': 253.0, 'pre_entry_minutes': 9.7, 'after_cutoff_minutes': 45.0, 'unwitnessed_minutes': 0.0, 'orb_both_seen': '10:19:47', 'quiet_after_orb_min': 212.3}
+5m {'matched': 12263, 'size_changed': 8399, 'across_break': 3479, 'spaced': 75, 'move_bounds_pct': {'size_changed': [-40.60389801034351, 96.11859066170155], 'same_size': [-13.388759561024276, 19.914960629921264]}, 'missing': {'missing_later_bid': 9371, 'invalid_endpoint': 238, 'outside_tolerance': 636, 'end_of_record': 302}}
+15m {'matched': 10617, 'size_changed': 8164, 'across_break': 7183, 'spaced': 24, 'move_bounds_pct': {'size_changed': [-41.16553617372251, 111.71796707229777], 'same_size': [-12.368693402328578, 30.36562693658338]}, 'missing': {'missing_later_bid': 10379, 'invalid_endpoint': 291, 'outside_tolerance': 617, 'end_of_record': 906}}
+checks {'rows': 420, 'distinct': 340, 'triggers': 332, 'mixed': 0}
+days/2026-12-24.json e2a4431a5949a64152882b7df19f0931988a3700314fa032106969ece6f29779
+days/2026-12-28.json 9b249d586b8c39134b8c5a7e870209bcc20372c0f4ac1adbedc459c2b33d2c85
+latest.json 2b34bcdb279daab5ff0e09bc3d8eb4286d3f11ab8829435ce819895e2157e7d5
+reviews/2026-12-24.json 9d0918f09385c23c8b2051bd182a35d18580d343d81c6da9897ad120536acb17
+reviews/2026-12-28.json 9bbf01ce1843028388ddd3c712022bd67eebd0f3ce39ca427703b404b1283759
+PASS archived ledger, launcher child, HTTP payload, missing-data guards, sources unchanged, temporary folder cleared

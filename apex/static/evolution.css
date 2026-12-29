@@ -105,6 +105,14 @@
 #evolution thead th { text-transform:none; font:600 14px/1.3 var(--num); letter-spacing:0; }
 #evolution tbody th { background:none; font:600 14px/1.4 var(--txt); letter-spacing:0; text-transform:none; color:var(--ink); }
 #evolution :is(th,td):first-child { width:22%; }
+@container ev (min-width:701px) {
+  #evolution table[aria-label="Revised books against originals"] :is(th,td):nth-child(2) {
+    width: 110px; white-space: nowrap; overflow-wrap: normal;
+  }
+  #evolution table[aria-label="Revised books against originals"] :is(th,td):nth-child(3) { width: 146px; }
+}
+#evolution td details { margin:0; }
+#evolution .ev-badges [hidden] { display:none; }
 #evolution td :is(.ev-loss,.ev-gain,.ev-even) { font-family:var(--num); white-space:nowrap; }
 #evolution tbody tr:hover { background:var(--s2); }
 @container ev (max-width:880px) {

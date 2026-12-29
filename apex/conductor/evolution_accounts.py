@@ -11,14 +11,14 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from statistics import median
+from statistics import fmean, median
 
 from apex import book_names
+from .rounds import ROUNDS
 
 
-_LEAD = "conductor"
-_REQUIRED = (_LEAD, "conductor_y23", "conductor_pp", "conductor_p4", "conductor_pl",
-             "conductor_pf", "conductor_fd")
+_LEAD = ROUNDS[0]["live"]
+_REQUIRED = (_LEAD, "conductor_y23", *ROUNDS[0]["challengers"])
 _CASH = 100_000.0
 _IST = timezone(timedelta(hours=5, minutes=30))
 _MB = 1024 ** 2
@@ -66,17 +66,30 @@ def _empty():
     row = dict.fromkeys(("trades won lost runners runner_net_rs max_drawdown_rs giveback_rs "
                          "sweep_legs touch_legs unpriced_legs matched lost_runners displaced added "
                          "full_depth_trades bad_lines still_open touch_notional_rs worst_trade_rs "
-                         "sampled_peak_losses sweep_samples estimated max_gap_s blackout_rows").split(), 0)
-    row.update(valid=False, reasons=[], net_rs=None, end_capital=None, coverage_issues=[])
+                         "sampled_peak_losses sweep_samples estimated max_gap_s blackout_rows "
+                         "stale_path_rows").split(), 0)
+    row.update(valid=False, reasons=[], net_rs=None, end_capital=None, coverage_issues=[],
+               blackout_s=None, max_blackout_s=None)
     return row
 
 
 def _journal(path, day, row):
     """Pair entries and exits in recorded order. No nearest-time joins or repairs."""
+    row.update(blackout_s=0., max_blackout_s=0.)
     reasons = set()
     closed, held, first, prev = [], None, None, None
     low = datetime.fromisoformat(day).replace(tzinfo=_IST).timestamp()
     begin, end = low + 9*3600 + 25*60, low + 15*3600 + 40*60
+    blackout = None
+
+    def finish_blackout(at):
+        nonlocal blackout
+        if blackout is not None and at >= blackout:
+            span = max(0, min(end, at) - max(begin, blackout))
+            row["blackout_s"] += span
+            row["max_blackout_s"] = max(row["max_blackout_s"], span)
+            blackout = None
+
     for o in _lines(path, 12 * _MB):
         if not o or not isinstance(o.get("event"), str) or not _num(o.get("t")):
             row["bad_lines"] += 1
@@ -85,19 +98,39 @@ def _journal(path, day, row):
         if (not low <= at < low + 86400 or
                 datetime.fromtimestamp(at, _IST).strftime("%H:%M:%S") != o.get("time")):
             reasons.add("Wrong journal date or clock")
-        if o["event"] == "flat" and "blackout" in str(o.get("why") or ""):
-            # Written once a minute while the feed is dead. It proves the engine was alive, not
-            # that prices were seen, so it is no witness of coverage: the gap below keeps growing.
+        if o["event"] == "flat" and "blackout" in str(o.get("why") or "").lower():
+            # The writer emits on changes of state AND once a minute. Ten rows
+            # can represent ten brief interruptions, not ten minutes offline.
+            if blackout is None:
+                blackout = at
             row["blackout_rows"] += int(begin <= at <= end)
             continue
+        if o["event"] == "flat" and o.get("why") == "pool empty":
+            if begin <= at <= end:
+                reasons.add("No active source books")
+            continue
+        if o["event"] not in ("entry", "exit", "path", "flat", "owner", "rule_block",
+                              "occupied", "lost_priority", "pending", "release", "unaffordable"):
+            # Administrative events and log messages cannot bridge a gap in market activity.
+            continue
+        if o["event"] == "path" and (not _num(o.get("bid")) or o["bid"] <= 0 or
+                ("age" in o and (not _num(o["age"]) or not 0 <= o["age"] <= 5))):
+            # A stale mark on an open trade is not a fresh quote or an observable exit.
+            row["stale_path_rows"] += 1
+            continue
+        finish_blackout(at)
         # A takeover can write its original owner signal *after* the preceding
         # exit. Only the booked entry/exit sequence defines the cash path.
         if prev is not None:
             row["max_gap_s"] = max(row["max_gap_s"], round(min(end, at) - max(begin, prev), 3))
         first, prev = at if first is None else min(first, at), max(prev or at, at)
-        if o["event"] == "rule_block":
-            row.setdefault("_blocks", []).append((o.get("book"), o.get("key"), o.get("trigger"),
-                                                   str(o.get("why") or "Reason unavailable")[:120]))
+        if o["event"] in ("rule_block", "occupied"):
+            occupied = o["event"] == "occupied"
+            reason = ("Holding " + _short(str(o.get("by") or "another trade")) if occupied
+                      else str(o.get("why") or "Reason unavailable"))
+            # Conductor._fired admits occupied attempts only on their exact trigger step.
+            row.setdefault("_blocks", []).append((o.get("book"), o.get("key"),
+                                                   at if occupied else o.get("trigger"), reason[:120], o["event"]))
         elif o["event"] == "entry":
             if closed and at < closed[-1][1]["t"]:
                 reasons.add("Entry predates prior sale")
@@ -116,6 +149,8 @@ def _journal(path, day, row):
                 continue
             closed.append((held, o))
             held = None
+    finish_blackout(end)
+    row.update(blackout_s=round(row["blackout_s"], 3), max_blackout_s=round(row["max_blackout_s"], 3))
     row["still_open"] += int(held is not None)
     # Boundary witnesses for the comparison, never restrictions on trading.
     if first is None or first > begin or prev < end:
@@ -124,8 +159,8 @@ def _journal(path, day, row):
         # Three normal journal periods without a witness. Cash can reconcile
         # through an outage even though the day is unsafe to compare.
         row["coverage_issues"].append(f'Journal gap {row["max_gap_s"]:.1f}s')
-    if row["blackout_rows"] > 3:
-        row["coverage_issues"].append(f'Feed blackout about {row["blackout_rows"]} min')
+    if row["max_blackout_s"] > 180:
+        row["coverage_issues"].append(f'Continuous guard blackout about {row["max_blackout_s"]/60:g} min')
     if row["bad_lines"]:
         reasons.add("Unreadable journal rows")
     return closed, reasons
@@ -137,8 +172,10 @@ def _priced(t, cash):
                                           "t_in", "t_out", "capital_after", "qty")):
         return False
     q, paid, sold = t["qty"], t["fill_entry"], t["fill_exit"]
+    fee = t.get("buy_fee", 0)
     return (type(q) is int and q > 0 and min(paid, sold) > 0 and t["fees_rs"] >= 0
-            and paid*q <= cash + .005 and t["t_in"] <= t["t_out"]
+            and _num(fee) and 0 <= fee <= t["fees_rs"] + .005
+            and paid*q + fee <= cash + .005 and t["t_in"] <= t["t_out"]
             and _eq(q*(sold-paid)-t["fees_rs"], t["net_rs"], .01001)
             and _eq(cash + t["net_rs"], t["capital_after"]))
 
@@ -150,9 +187,12 @@ def _same_fill(en, ex, t):
             and en.get("key") == ex.get("key") == t["key"]
             and en.get("book") == ex.get("book") == t["src"]
             and en["t"] == t["t_in"] and ex["t"] == t["t_out"]
+            and (t.get("trigger_t") is None or (en.get("trigger") == t["trigger_t"]
+                                                and _num(t["trigger_t"]) and t["trigger_t"] <= t["t_in"]))
             and en["time"] == t.get("time_in") and ex["time"] == t.get("time_out")
             and type(t.get("lots")) is int and t["lots"] > 0 and t["qty"] % t["lots"] == 0
             and _eq(en.get("lots"), t.get("lots")) and _eq(en.get("entry"), t.get("entry"))
+            and t["entry"] > 0 and _num(t.get("exit")) and t["exit"] > 0
             and _eq(ex.get("capital"), t["capital_after"])
             and all(_eq(ex.get(k), t.get(k)) for k in ("fill_entry", "fill_exit", "net_rs", "fees_rs", "exit"))
             and all(ex.get(k) == t.get(k) for k in ("fill_in", "fill_out")))
@@ -169,6 +209,8 @@ def _account(paper, day, name, saved):
         closed, reasons = _journal(journal, day, row)
     except _ERRORS:
         closed, reasons = [], {"Journal missing or unreadable"}
+    if reasons:
+        row.update(blackout_s=None, max_blackout_s=None)
     b = saved.get(name)
     if not isinstance(b, dict) or b.get("day") != day or not isinstance(b.get("trades"), list) or "pos" not in b:
         reasons.add("Final account missing, incomplete or wrong day")
@@ -219,7 +261,8 @@ def _account(paper, day, name, saved):
     if reasons:
         invalid = _empty()
         invalid.update(reasons=sorted(reasons), bad_lines=row["bad_lines"], still_open=row["still_open"],
-                       blackout_rows=row["blackout_rows"],
+                       blackout_rows=row["blackout_rows"], blackout_s=row["blackout_s"],
+                       max_blackout_s=row["max_blackout_s"], stale_path_rows=row["stale_path_rows"],
                        unpriced_legs=row["unpriced_legs"], max_gap_s=row["max_gap_s"],
                        coverage_issues=row["coverage_issues"])
         return invalid, []
@@ -231,7 +274,29 @@ def _account(paper, day, name, saved):
                  for t, (held, _) in zip(trades, closed)]
 
 
-def _refusal_evidence(accounts, paths, selected):
+def _source_returns(saved, day):
+    """Source rule outcomes, gross only. Ambiguous or incomplete matches stay unknown."""
+    evidence = {}
+    for name, book in saved.items():
+        if not isinstance(book, dict) or book.get("day") != day or not isinstance(book.get("trades"), list):
+            continue
+        for t in book["trades"]:
+            if not isinstance(t, dict) or not isinstance(t.get("key"), str):
+                continue
+            trigger = t.get("trigger_t")
+            if not _num(trigger) or not _num(t.get("t_in")) or trigger > t["t_in"]:
+                continue
+            key = name, t["key"], trigger
+            if (key in evidence or t.get("adjustment") or t.get("unresolved") or t.get("gap")
+                    or not _num(t.get("t_out")) or t["t_out"] < t["t_in"]
+                    or not all(_num(t.get(k)) and t[k] > 0 for k in ("entry", "exit"))):
+                evidence[key] = None
+            else:
+                evidence[key] = t["exit"] - t["entry"]
+    return evidence
+
+
+def _refusal_evidence(accounts, paths, selected, source_returns=None):
     """One recorded refusal, one classification. Never price an unfilled signal from a nearby print."""
     peers = defaultdict(list)
     for name in selected:
@@ -246,7 +311,8 @@ def _refusal_evidence(accounts, paths, selected):
         blocks = accounts[name].pop("_blocks", [])
         if not accounts[name]["valid"] or accounts[name]["coverage_issues"]:
             continue
-        for source, key, when, reason in blocks:
+        for source, key, when, reason, *category in blocks:
+            kind = category[0] if category else "rule_block"
             valid = _num(when) and all(isinstance(v,str) and v for v in (source, key))
             if valid and (source, key, when) in seen:
                 continue
@@ -255,10 +321,18 @@ def _refusal_evidence(accounts, paths, selected):
             outcomes = [net for peer, net in peers[source, key, when] if peer != name] if valid else []
             classification = ("unknown" if not outcomes else "won" if min(outcomes) > 0 else
                               "lost" if max(outcomes) < 0 else "mixed")
-            grouped[reason][classification] += 1
-        for reason, counts in grouped.items():
-            totals.append(dict(account=name, reason=reason, total=sum(counts.values()),
-                               **{k: counts[k] for k in ("won", "lost", "mixed", "unknown")}))
+            counts = grouped[kind, reason]
+            counts[classification] += 1
+            if source_returns is not None:
+                gross = source_returns.get((source, key, when)) if valid else None
+                counts["source_" + ("unknown" if gross is None else "won" if gross > 0 else
+                                    "lost" if gross < 0 else "flat")] += 1
+        for (kind, reason), counts in grouped.items():
+            net = {k: counts[k] for k in ("won", "lost", "mixed", "unknown")}
+            item = dict(account=name, reason=reason, total=sum(net.values()), **net)
+            if source_returns is not None:
+                item.update(kind=kind, source_gross={k: counts["source_"+k] for k in ("won", "lost", "flat", "unknown")})
+            totals.append(item)
     return totals
 
 
@@ -280,14 +354,26 @@ def _compare(live, alternative, row):
                displaced_net_rs=round(sum(t["net_rs"] for k, t in base.items() if k not in other), 2))
 
 
-def _leaks(lead):
-    """Where the live account's money went today, from its own booked trades. Rupees, positive = cost."""
-    buy = sum((t["fill_entry"] - t["entry"]) * t["qty"] for t in lead if _num(t.get("entry")))
-    sell = sum((t["exit"] - t["fill_exit"]) * t["qty"] for t in lead if _num(t.get("exit")))
-    return dict(entry_rs=round(buy, 2), exit_rs=round(sell, 2),
+def _price_bridge(lead):
+    """Every booked difference is included for reconciliation, regardless of benchmark quality."""
+    gross = round(sum((t["exit"] - t["entry"]) * t["qty"] for t in lead), 2)
+    buy = round(sum((t["fill_entry"] - t["entry"]) * t["qty"] for t in lead), 2)
+    sell = round(sum((t["exit"] - t["fill_exit"]) * t["qty"] for t in lead), 2)
+    charges = round(sum(t["fees_rs"] for t in lead), 2)
+    net = round(sum(t["net_rs"] for t in lead), 2)
+    return dict(rule_gross_rs=gross, entry_rs=buy, exit_rs=sell, charges_rs=charges,
+                net_rs=net, rounding_rs=round(net - gross + buy + sell + charges, 2) or 0.,
+                net_loss_subset_rs=round(-sum(t["net_rs"] for t in lead if t["net_rs"] < 0), 2))
+
+
+def _leaks(lead, buys, sales):
+    """Only in-spread prints qualify as benchmarks. A print never guarantees fillability."""
+    def usable_difference(rows):
+        good = [q["fill_gap_rs"] for q in rows if q["print_location"] == "inside"]
+        return round(sum(good), 2) if good else None
+    return dict(entry_rs=usable_difference(buys), exit_rs=usable_difference(sales),
                 charges_rs=round(sum(t["fees_rs"] for t in lead), 2),
-                losers_rs=round(-sum(t["net_rs"] for t in lead if t["net_rs"] < 0), 2),
-                far_buys=sum(_num(t.get("entry")) and t["entry"] > 0 and t["fill_entry"] >= 1.01 * t["entry"] for t in lead))
+                far_buys=sum(q["far"] is True and q["print_location"] == "inside" for q in buys))
 
 
 def _native(saved, day):
@@ -357,40 +443,176 @@ def _sources(trades):
     return list(groups.values())
 
 
-def _opportunities(paths, lead, cases):
+def _signal(t):
+    trigger = t.get("journal_trigger")
+    if _num(trigger) and 0 < trigger <= t["t_in"]:
+        return t.get("src"), t.get("key"), "trigger", trigger
+    return t.get("src"), t.get("key"), "fill", t["t_in"]
+
+
+def _outcome(t):
+    return (t["t_in"], t["t_out"], t.get("fill_entry"), t.get("fill_exit"), t.get("qty"), t["net_rs"])
+
+
+def _idle_measure(paths, accounts, participants, evidence=None):
+    """Mean per distinct trigger of median returns on pre-trade capital.
+
+    Preserve each account's own contribution, including inactivity. The three
+    pair-derived challengers need not be active for another book's hold to count.
+    Missing records remain unknown. Equal timestamps are not evidence of free cash.
+    """
+    if (len(participants) != 6 or len(set(participants)) != 6 or any(
+            not accounts[n]["valid"] or accounts[n]["coverage_issues"] for n in participants)):
+        return None, {}
+    lead = paths[participants[0]]
+    starts = [t["t_in"] for t in lead]
+    values, signals = {}, defaultdict(dict)
+    for n in participants[1:]:
+        cash, count, pct = _CASH, 0, 0.0
+        for trade in paths[n]:
+            i = bisect_right(starts, trade["t_out"]) - 1
+            signal = _signal(trade)
+            if signal[2] == "trigger" and (i < 0 or lead[i]["t_out"] < signal[-1]):
+                ret = 100.0 * trade["net_rs"] / cash
+                signals[signal][_outcome(trade), cash] = ret
+                pct += ret
+                count += 1
+            cash = trade["capital_after"]
+        values[n] = dict(pct=round(pct, 8), included=count)
+    centers = {k: median(group.values()) for k, group in signals.items()}
+    if evidence is not None:
+        for (source, key, _, trigger), center in centers.items():
+            evidence.append(dict(source=source, contract=key, trigger=trigger,
+                                 median_pct=round(center, 8), outcomes=len(signals[source, key, "trigger", trigger])))
+    result = fmean(centers.values()) if centers else None
+    return (round(result, 8) if result is not None else None), values
+
+
+def _opportunities(paths, lead, cases, lead_name=_LEAD):
     """External fills outside lead positions. Never assume concurrent orders could all fit."""
     starts = [t["t_in"] for t in lead]
-    groups = defaultdict(list)
+    groups = []
+    pct = lambda t: 100.0 * t["net_rs"] / (t["qty"] * t["fill_entry"])
+    signals = defaultdict(dict)
+    count, sources = 0, set()
     for name, trades in paths.items():
-        if name == _LEAD:
+        if name == lead_name:
             continue
         for t in trades:
             i = bisect_right(starts, t["t_in"]) - 1
             if i < 0 or lead[i]["t_out"] < t["t_in"]:
-                # One market moment, not one account: the same signal copied by thirty accounts,
-                # or the same move bought on three strikes, is a single observation.
-                groups[t["key"].split("|")[-1], int(t["t_in"] // 300)].append((name, t))
-    pct = lambda t: 100.0 * t["net_rs"] / (t["qty"] * t["fill_entry"])
-    middle = lambda g: median(pct(t) for _, t in g)
-    winners = [g for g in groups.values() if middle(g) > 0]
-    losers = [g for g in groups.values() if middle(g) < 0]
-    medians = sorted(middle(g) for g in groups.values())
+                count += 1
+                sources.add(t["src"])
+                signals[_signal(t)].setdefault(_outcome(t), (name, t))
+    for outcomes in signals.values():
+        groups.append([(pct(t), name, t) for name, t in outcomes.values()])
+    middle = lambda g: median(value for value, _, _ in g)
+    winners = [g for g in groups if middle(g) > 0]
+    losers = [g for g in groups if middle(g) < 0]
+    medians = sorted(middle(g) for g in groups)
     for subset, direction in ((winners, 1), (losers, -1)):
-        # Keep one actual account example per moment: the middle result, including losses.
-        examples = [sorted(group, key=lambda a: pct(a[1]))[len(group) // 2] for group in subset]
+        # Keep actual, sign-consistent examples. The median need not be an obtainable result.
+        examples = []
+        for group in subset:
+            center = middle(group)
+            choices = [(name, t) for _, name, t in group if direction * t["net_rs"] > 0]
+            if choices:
+                examples.append(min(choices, key=lambda pair: (abs(pct(pair[1])-center), pair[0])))
         for name, t in sorted(examples, key=lambda a: -direction*a[1]["net_rs"])[:3]:
             kind = "Other runner" if _runner(t) else "Other account"
-            cases.append(_case(kind, f'Other · {_title(t)}',
-                               f'{_short(name)} booked this result outside lead holds. {_basis(t)} '
-                               'Overlaps, pending orders and available cash may differ.', t["net_rs"]))
-    return dict(rows=sum(map(len, groups.values())), distinct=len(groups), positive=len(winners),
+            cases.append(dict(_case(kind, f'Other · {_title(t)}',
+                                    f'{_short(name)} bought while live was flat. {_basis(t)} '
+                                    'Overlaps, pending orders and available cash may differ.', t["net_rs"]),
+                              peer_sensitive=True))
+    return dict(rows=count, distinct=len(groups), positive=len(winners),
                 negative=len(losers), other=len(groups)-len(winners)-len(losers),
-                sources=len({t["src"] for g in groups.values() for _, t in g}),
+                sources=len(sources), fill_time_only=sum(s[2] == "fill" for s in signals),
                 median_pct=round(median(medians), 2) if medians else None)
 
 
-def _lead_cases(lead, accounts, paths, cases, participants):
-    others = {n: {_identity(t): t for t in paths[n]} for n in participants if n != _LEAD and accounts[n]["valid"]}
+def _quote(t, name, kind):
+    """Compare the recorded print, quote and fill. Never infer top size from depth."""
+    buy = kind == "buy"
+    side, leg = ("entry", "in") if buy else ("exit", "out")
+    stamp, price, basis = t["t_"+leg], t[side], t["fill_"+leg]
+    fill = t["fill_"+side]
+    obs = t.get("live_"+kind)
+    bid, ask = t.get(side+"_bid"), t.get(side+"_ask")
+    verified = obs is None
+    if obs is None:
+        obs = {}
+    elif (isinstance(obs, dict) and obs.get("kind") == kind and obs.get("book") == name
+          and obs.get("key") == t["key"] and obs.get("tin") == t["t_in"]
+          and obs.get("t") == stamp and not obs.get("error")):
+        verified = all(q is None or k not in obs or _eq(q, obs[k]) for k, q in (("ask", ask), ("bid", bid)))
+        bid, ask = obs.get("bid", bid), obs.get("ask", ask)
+    bid = bid if _num(bid) and bid > 0 else None
+    ask = ask if _num(ask) and ask > 0 else None
+    touch = ask if buy else bid
+    if (not verified or touch is None or (bid and ask and bid > ask)
+            or (basis == "touch" and not _eq(touch, fill))):
+        obs, bid, ask, touch = {}, None, None, None
+
+    def age(value):
+        return round(value, 4) if _num(value) and value >= 0 else None
+    # A late owner sale rewrites t_out to the source time after closing.
+    # Its observer clock, if present, is from the later step.
+    print_age = None if not buy and t.get("late_source_exit") else age(t.get("trade_age_"+leg))
+    quote_age = age(obs.get("age", t.get("fill_in_age" if buy else "exit_quote_age"))) if touch else None
+    size = obs.get("top_qty")
+    size = size if type(size) is int and size > 0 else None
+    price = price if _num(price) and price > 0 else None
+    position = ("unknown" if not (bid and ask and price) else "below_bid" if price < bid else
+                "above_ask" if price > ask else "inside")
+    sign = 1 if buy else -1
+    gap = sign*100*(touch/price-1) if touch and price else None
+    # recv_ns is a row receipt stamp. It does not certify that every component
+    # was refreshed, or identify the exchange clock for either quote side.
+    receipt = obs.get("quote_ns")
+    return dict(time=t["time_"+leg], book=t["src"], contract=t["key"], print=price, ask=ask, bid=bid,
+                print_location=position, print_age_s=print_age,
+                print_at=round(stamp-print_age, 3) if print_age is not None else None,
+                row_received_at=round(receipt/1e9, 6) if type(receipt) is int and 0 < receipt < 2**63 else None,
+                quote_age_s=quote_age, depth_age_s=age(obs.get("depth_age")), top_qty=size, qty=t["qty"],
+                basis=basis, short=size < t["qty"] if size else None,
+                gap_pct=round(gap, 5) if gap is not None else None,
+                far=gap + 1e-9 >= 1 if gap is not None else None,
+                gap_rs=round(sign*(touch-price)*t["qty"], 2) if gap is not None else None,
+                fill_gap_rs=round(sign*(fill-price)*t["qty"], 2) if price else None)
+
+
+def _entry_quote(t, lead_name):
+    return _quote(t, lead_name, "buy")
+
+
+def _sale_quote(t, lead_name):
+    return _quote(t, lead_name, "sell")
+
+
+def _quote_summary(quotes):
+    counts = Counter(q["print_location"] for q in quotes)
+    counts = {k: counts[k] for k in ("inside", "below_bid", "above_ask", "unknown")}
+    return dict(legs=len(quotes), sizes=sum(q["short"] is not None for q in quotes),
+                short=sum(q["short"] is True for q in quotes),
+                touch_sizes=sum(q["short"] is not None and q["basis"] == "touch" for q in quotes),
+                touch_short=sum(q["short"] is True and q["basis"] == "touch" for q in quotes), **counts)
+
+
+def _quote_note(q, side):
+    def age(v):
+        return "unknown" if v is None else f"{v:.3f}s"
+    def money(v):
+        return "unknown" if v is None else f"₹{v:.2f}"
+    size = q["top_qty"] or "unknown"
+    place = {"inside": "in spread", "unknown": "spread unknown",
+             "above_ask": "above ask", "below_bid": "below bid"}[q["print_location"]]
+    return (f'{side} · {size}/{q["qty"]} units recorded. Bid / ask {money(q["bid"])} / {money(q["ask"])}. '
+            f'Rule price {money(q["print"])} ({place}). Trade / row receipt ages {age(q["print_age_s"])} / '
+            f'{age(q["quote_age_s"])}.')
+
+
+def _lead_cases(lead, accounts, paths, cases, participants, lead_name=_LEAD):
+    others = {n: {_identity(t): t for t in paths[n]} for n in participants if n != lead_name and accounts[n]["valid"]}
     # Retain the full breakdown for the usual small account. Bound the page
     # even if a future account trades hundreds of times or journals are damaged.
     selected = lead
@@ -399,25 +621,26 @@ def _lead_cases(lead, accounts, paths, cases, participants):
                           t["net_rs"] < 0 and (t["sampled_bid"] or 0) >= 1.05*t["fill_entry"])),
                           -abs(t["net_rs"])))[:18]
     for t in selected:
-        slip = (t["fill_entry"] - t["entry"]) * t["qty"]
         kind = "Loss" if t["net_rs"] < 0 else "Win" if t["net_rs"] > 0 else "Flat"
-        details = [_basis(t), f'Entry price difference vs rule {slip:+,.2f} rupees on {t["qty"]} units. '
-                   f'Closed {t["time_out"]} · {str(t.get("reason", ""))[:100]}.']
+        details = [_basis(t), f'Closed {t["time_out"]} · {str(t.get("reason", ""))[:100]}.',
+                   _quote_note(_entry_quote(t, lead_name), "Buy · top ask"),
+                   _quote_note(_sale_quote(t, lead_name), "Sale · top bid")]
+        peers = []
         if _runner(t):
             kind = "Runner"
             missing = [_short(n) for n, book in others.items() if _identity(t) not in book]
             smaller = [_short(n) for n, book in others.items() if _identity(t) in book and not _runner(book[_identity(t)])]
             details.append("Lead net reached at least 20% of premium paid.")
             if missing:
-                details.append(f'No exact entry in {", ".join(missing)}.')
+                peers.append(f'No exact entry in {", ".join(missing)}.')
             if smaller:
-                details.append(f'Below 20% in {", ".join(smaller)}.')
+                peers.append(f'Below 20% in {", ".join(smaller)}.')
         if t["sampled_bid"] and t["sampled_bid"] >= 1.05 * t["fill_entry"] and t["net_rs"] < 0:
             kind = "Reversal"
             pct = 100 * (t["sampled_bid"] / t["fill_entry"] - 1)
             details.append(f'Highest sampled whole-order bid ₹{t["sampled_bid"]:.2f} (+{pct:.1f}% before charges).')
         cases.append(dict(_case(kind, f'Lead · {_title(t)}', ' '.join(details), t["net_rs"]),
-                          identity=_identity(t), paid_rs=round(t["fill_entry"] * t["qty"], 2)))
+                          peer_detail=" ".join(peers), identity=_identity(t), paid_rs=round(t["fill_entry"] * t["qty"], 2)))
 
 
 def _shadow_cash(rows, side):
@@ -460,9 +683,9 @@ def _control_matches(book, day, rows, side):
     return True
 
 
-def _shadow(root, day, issues, saved):
+def _shadow(root, day, issues, saved, details=None):
     """Read one unambiguous session for the requested day, never a newer current.txt."""
-    from research.audits.doc210.rules import PROFILES
+    from .evolution_shadow import PROFILES, attribution, decisions, distinct_checks, states, state_note
     from itertools import islice
     paths = list(islice((root/"shadow24"/day).glob("*/comparison.json"), 2))
     if len(paths) != 1:
@@ -479,52 +702,75 @@ def _shadow(root, day, issues, saved):
         issues.append("Shadow 24 session, profiles or frame counts incomplete. No differences shown.")
         return []
     if c.get("outages"):
-        issues.append(f'Shadow 24 reported {c["outages"]} feed outages. Coverage is uncertain.')
+        issues.append(f'Shadow 24 reported {c["outages"]} completed engine guard interruptions. '
+                      'This counter cannot identify exchange tick loss.')
     trades = defaultdict(list)
     low = datetime.fromisoformat(day).replace(tzinfo=_IST).timestamp()
     for t in _lines(folder/"trades.jsonl", 24*_MB):
         if (not t or t.get("book") not in PROFILES or t.get("side") not in ("native", "variant")
+                or not isinstance(t.get("key"), str) or not t["key"]
+                or (t.get("src") is not None and not isinstance(t["src"], str))
                 or not _num(t.get("t_in")) or not _num(t.get("t_out"))
                 or not low <= t["t_in"] <= t["t_out"] < low+86400):
             raise ValueError("Bad shadow close")
         trades[t["book"], t["side"]].append(t)
+    actions, regimes, links = None, {}, {}
+    try:
+        actions = decisions(_lines(folder/"decisions.jsonl", 24*_MB), c["books"], low)
+    except _ERRORS:
+        issues.append("Shadow 24 decision records unavailable or inconsistent. State analysis withheld.")
     out = []
     for name, rule in PROFILES.items():
         b = c["books"][name]
         a, z = b["native"], b["variant"]
         control = _control_matches(saved.get(name), day, trades[name, "native"], a)
-        ok = (control and b.get("rule") == rule and b.get("forecast_exit_gaps") == 0 and
+        entry = lambda t: (t.get("src"), t["key"], t["t_in"])
+        native = {entry(t): t for t in trades[name, "native"]}
+        trial = {entry(t): t for t in trades[name, "variant"]}
+        ok = (control and len(native) == len(trades[name, "native"]) and len(trial) == len(trades[name, "variant"])
+              and b.get("rule") == rule and b.get("forecast_exit_gaps") == 0 and
               all(_shadow_cash(trades[name, side], b[side]) for side in ("native", "variant")))
         delta = round(z["net"] - a["net"], 2) if ok else None
         status = "Excluded" if not ok else "Better" if delta > 0 else "Worse" if delta < 0 else "Equal"
-        extra = {}
+        extra = {"unknown": b.get("unknown"), "veto": b.get("veto"), "rule": rule}
         if ok:
-            entry = lambda t: (t.get("src"), t["key"], t["t_in"])
-            native = {entry(t): t for t in trades[name, "native"]}
-            trial = {entry(t): t for t in trades[name, "variant"]}
             removed, added = native.keys()-trial.keys(), trial.keys()-native.keys()
-            ledger = lambda side: tuple(sorted((k, t["qty"], t["net_rs"]) for k, t in side.items()))
-            if not removed and not added and ledger(native) == ledger(trial):
+            extra.update(attribution(native, trial, delta))
+            if extra["ledger"][0] == extra["ledger"][1]:
                 # The changed rule altered no trade today. That is no evidence for or against it.
                 status = "No effect"
-            # Why the money differs: trades the rule refused, trades taken in their place, and the
-            # rest, which is the same trades at a different size because each side compounds.
-            refused = round(-sum(native[k]["net_rs"] for k in removed), 2)
-            replaced = round(sum(trial[k]["net_rs"] for k in added), 2)
-            extra = dict(refused_rs=refused, replaced_rs=replaced, sizing_rs=round(delta - refused - replaced, 2),
-                         ledger=hash((ledger(native), ledger(trial))))
             note = (f'{a["trades"]} → {z["trades"]} trades. Net ₹{a["net"]:,.2f} → ₹{z["net"]:,.2f}. '
                     f'{a["touch"]} → {z["touch"]} top-quote legs. '
-                    f'{len(removed)} absent ({sum(native[k]["net_rs"]>0 for k in removed)} winners), '
-                    f'{len(added)} added ({sum(trial[k]["net_rs"]<0 for k in added)} losses).')
+                    f'{len(removed)} absent (wins · {sum(native[k]["net_rs"]>0 for k in removed)}), '
+                    f'{len(added)} added (losses · {sum(trial[k]["net_rs"]<0 for k in added)}).')
             if status != "No effect":
-                note += (f' Refused trades ₹{refused:+,.2f} · trades in their place ₹{replaced:+,.2f} · '
-                         f'same trades at another size ₹{extra["sizing_rs"]:+,.2f}.')
+                note += (f' Accounting split · omitted originals ₹{extra["omitted_rs"]:+,.2f} · '
+                         f'added ₹{extra["added_rs"]:+,.2f} · size ₹{extra["sizing_rs"]:+,.2f} · '
+                         f'fills or timing ₹{extra["execution_timing_rs"]:+,.2f} · '
+                         f'shared fees ₹{extra["shared_fees_rs"]:+,.2f} · rounding ₹{extra["rounding_rs"]:+,.2f}.')
         else:
             note = str(a.get("issue") or z.get("issue") or
                        ("Native fills differ or the final book is missing." if not control else
                         "Check forecast coverage, rule and funded ledgers."))[:180]
-        out.append(dict(name=name, status=status, delta_rs=delta, note=note, **extra))
+        if b.get("unknown"):
+            note += f' Rule unknown on {b["unknown"]} checks. These do not veto an entry.'
+        if actions is not None:
+            try:
+                matches = []
+                regimes[name] = states(name, actions[name], saved[name]["trades"] if ok else [],
+                                       native, trial, matches)
+                if ok:
+                    links[name] = matches
+                    note += state_note(regimes[name])
+            except _ERRORS:
+                issues.append(f"Ambiguous decision matches for {name}. State analysis withheld.")
+        out.append(dict(name=name, status=status, delta_rs=delta, note=note,
+                        original_rs=a["net"] if ok else None, revised_rs=z["net"] if ok else None, **extra))
+    if details is not None:
+        details["shadow_regimes"] = regimes
+        details["shadow_links"] = links
+        details["shadow_checks"] = distinct_checks(actions) if actions is not None else None
+        details["guard_interruptions"] = c.get("outages")
     # Books that made exactly the same trades on both sides are one observation, not several.
     first = {}
     for row in out:
@@ -534,6 +780,69 @@ def _shadow(root, day, issues, saved):
                 row["same_as"] = first[mark]
             first.setdefault(mark, row["name"])
     return out
+
+
+def _range_gate_evidence(saved, day):
+    """Only the first divergent entry of otherwise identical, completed sibling books.
+
+    A regime label alone does not establish that the range_on flag fired.
+    This is sibling evidence, never a causal label for the lead account.
+    """
+    base, gated = saved.get("spot_dual"), saved.get("spot_dual_rg")
+    if any(not isinstance(b, dict) or b.get("day") != day or "pos" not in b or b["pos"] is not None
+           or b.get("pending") or b.get("owner") or not isinstance(b.get("p"), dict)
+           or not isinstance(b.get("trades"), list) or not all(isinstance(t, dict) for t in b["trades"])
+           for b in (base, gated)):
+        return None
+    if base["p"].get("range_gate") or gated["p"] != dict(base["p"], range_gate=True):
+        return None
+    original, filtered = base["trades"], gated["trades"]
+    low = datetime.fromisoformat(day).replace(tzinfo=_IST).timestamp()
+    for trades in (original, filtered):
+        prior_exit = low
+        for t in trades:
+            if (any(not _num(t.get(k)) for k in ("trigger_t", "t_in", "t_out", "entry", "exit"))
+                    or not isinstance(t.get("key"), str) or not t["key"]
+                    or not prior_exit <= t["trigger_t"] <= t["t_in"] <= t["t_out"] < low+86400
+                    or min(t["entry"], t["exit"]) <= 0 or t.get("unresolved")):
+                return None
+            prior_exit = t["t_out"]
+    n = 0
+    while n < min(len(original), len(filtered)):
+        a, b = original[n], filtered[n]
+        if any(a.get(k) != b.get(k) for k in ("trigger_t", "key", "t_in", "t_out", "entry", "exit", "gap")):
+            break
+        n += 1
+    if n >= len(original):
+        return None
+    t = original[n]
+    trigger, entered, key = t.get("trigger_t"), t.get("t_in"), t.get("key")
+    if (not t.get("pb") or not isinstance(t.get("signal_trig"), dict)
+            or t["signal_trig"].get("regime") != "RANGE"
+            or (n and original[n-1]["t_out"] >= trigger)
+            or any(other["trigger_t"] <= entered for other in filtered[n:])):
+        return None
+    return dict(contract=key, trigger=trigger, t_in=entered, prior_matches=n, hold_gap=bool(t.get("gap")),
+                time=datetime.fromtimestamp(entered, _IST).strftime("%H:%M:%S"),
+                source="spot_dual", gated="spot_dual_rg")
+
+
+def _coverage(saved, day):
+    """All recorded funded legs, even when one side lacks a usable quote."""
+    sides = {"buy": [], "sale": []}
+    for name, book in saved.items():
+        if not isinstance(book, dict) or book.get("day") != day or not isinstance(book.get("trades"), list):
+            continue
+        for t in book["trades"]:
+            if not isinstance(t, dict) or t.get("true_fill") is not True:
+                continue
+            for side, quote in (("buy", _entry_quote), ("sale", _sale_quote)):
+                try:
+                    row = quote(t, name)
+                except _ERRORS:
+                    row = dict(print_location="unknown", short=None, basis=None)
+                sides[side].append(row)
+    return {side: _quote_summary(rows) for side, rows in sides.items()}
 
 
 def analyze(data_dir, day, participants=()):
@@ -550,7 +859,7 @@ def analyze(data_dir, day, participants=()):
         issues.append("Final paper save unavailable. Account comparisons withheld.")
     native = _native(saved, day)
     participants = tuple(participants)
-    selected = list(_REQUIRED)
+    selected = list(_REQUIRED if len(participants) < 2 else ("conductor_y23",))
     for account in participants:
         if not isinstance(account, str) or not re.fullmatch(r"[A-Za-z0-9_]{1,64}", account):
             raise ValueError("Invalid account name")
@@ -565,10 +874,38 @@ def analyze(data_dir, day, participants=()):
         except _ERRORS:
             accounts[name], paths[name] = _empty(), []
             accounts[name]["reasons"].append("Unreadable account evidence")
-    lead = accounts[_LEAD]
-    details = {"native": native, "refusals": _refusal_evidence(accounts, paths, selected)}
-    def metric(label, value, note):
-        metrics.append(dict(label=label, value=str(value), note=note))
+    lead_name = participants[0] if len(participants) >= 2 else _LEAD
+    lead = accounts[lead_name]
+    details = {"native": native, "refusals": _refusal_evidence(accounts, paths, selected, _source_returns(saved, day))}
+    details["idle_signals"] = []
+    details["idle_pct"], details["idle_accounts"] = _idle_measure(paths, accounts, participants, details["idle_signals"])
+    idle = details["idle_accounts"]
+    details["idle_all_accounts_median_pct"] = median(x["pct"] for x in idle.values()) if idle else None
+    def metric(label, value, note, **flags):
+        metrics.append(dict(label=label, value=str(value), note=note, **flags))
+    gate = details["range_gate"] = _range_gate_evidence(saved, day)
+    if gate:
+        metric("Range gate · sibling evidence", gate["time"],
+               f'Spot dual took {gate["contract"]} in RANGE. Its range-gated sibling did not. '
+               f'{gate["prior_matches"]} prior trades matched. This does not establish a live refusal or its duration.'
+               + (' The sibling hold has a data gap.' if gate["hold_gap"] else ''))
+    coverage = details["quote_coverage"] = _coverage(saved, day)
+    for name, account in accounts.items():
+        if account["valid"]:
+            account["quote_coverage"] = dict(buy=_quote_summary([_entry_quote(t, name) for t in paths[name]]),
+                                             sale=_quote_summary([_sale_quote(t, name) for t in paths[name]]))
+    buys, sales = coverage["buy"], coverage["sale"]
+    if buys["legs"]:
+        fd = accounts.get("conductor_fd", {}).get("quote_coverage")
+        warning = ""
+        if fd and any(q["sizes"] < q["legs"] for q in fd.values()):
+            warning = (f' Adds fades has size for {fd["buy"]["sizes"]}/{fd["buy"]["legs"]} buys '
+                       f'and {fd["sale"]["sizes"]}/{fd["sale"]["legs"]} sales. Execution cannot be verified from these sizes.')
+        metric("Top size · all saved funded trades", f'{buys["sizes"]}/{buys["legs"]} buys · '
+               f'{sales["sizes"]}/{sales["legs"]} sales',
+               f'Buy rule prices · {buys["below_bid"]} below bid · {buys["inside"]} in spread · '
+               f'{buys["above_ask"]} above ask · {buys["unknown"]} unknown. '
+               'Row receipt time cannot establish bid or ask freshness or which feed lagged.' + warning)
     incomplete = [n for n in names if not accounts[n]["valid"]]
     if incomplete:
         issues.append(f'{len(incomplete)} account records excluded. Check {", ".join(sorted(incomplete)[:6])}.')
@@ -576,14 +913,31 @@ def analyze(data_dir, day, participants=()):
     metric("Books recorded", len(native), f'{counts["net"]} after costs · {counts["gross"]} gross · '
            f'{counts["idle"]} without closes · {counts["unavailable"]} unavailable. Separate accounts.')
     if lead["valid"]:
-        details["sources"] = _sources(paths[_LEAD])
+        details["sources"] = _sources(paths[lead_name])
+        quotes = details["entry_quotes"] = [_entry_quote(t, lead_name) for t in paths[lead_name]]
+        sales = details["sale_quotes"] = [_sale_quote(t, lead_name) for t in paths[lead_name]]
+        details["price_bridge"] = _price_bridge(paths[lead_name])
+        details["leaks"] = _leaks(paths[lead_name], quotes, sales)
+        if quotes:
+            for label, side in (("Ask at purchase", "buy"), ("Bid at sale", "sale")):
+                counts = lead["quote_coverage"][side]
+                metric(label, f'{counts["touch_short"]}/{counts["touch_sizes"]} top quotes short'
+                       if counts["touch_sizes"] else "No top-quote size comparison",
+                       f'{counts["sizes"]}/{counts["legs"]} sizes known across all fills. Rule prints · '
+                       f'{counts["below_bid"]} below bid · {counts["inside"]} within spread · '
+                       f'{counts["above_ask"]} above ask · {counts["unknown"]} unknown. '
+                       'Only in-spread prints enter price comparisons. They do not guarantee execution.')
+        if lead["blackout_rows"] or lead["stale_path_rows"]:
+            metric("Guard · flat journal only", f'{lead["blackout_s"]:.1f}s observed',
+                   f'Longest {lead["max_blackout_s"]:.1f}s from blackout to next journal witness. '
+                   f'{lead["stale_path_rows"]} stale or missing bid marks excluded.')
         for n in names:
             if accounts[n]["valid"]:
-                _compare(paths[_LEAD], paths[n], accounts[n])
-        _lead_cases(paths[_LEAD], accounts, paths, cases, selected)
-        if len(paths[_LEAD]) > len(cases):
+                _compare(paths[lead_name], paths[n], accounts[n])
+        _lead_cases(paths[lead_name], accounts, paths, cases, selected, lead_name)
+        if len(paths[lead_name]) > len(cases):
             highlights.append("Trade details prioritise large moves, runners and reversals. Totals use all closes.")
-        flat = _opportunities(paths, paths[_LEAD], cases)
+        flat = _opportunities(paths, paths[lead_name], cases, lead_name)
         details["outside_holds"] = flat
         metric("Depth on both legs", f'{lead["full_depth_trades"]}/{lead["trades"]}',
                f'{lead["touch_legs"]} top-quote estimates across all lead buys and sales.')
@@ -591,23 +945,31 @@ def analyze(data_dir, day, participants=()):
                f'Largest peak to trough at closes. ₹{lead["giveback_rs"]:,.2f} below the booked peak at close.')
         metric("Net runners", lead["runners"],
                f'At least 20% of premium paid. Their recorded net was ₹{lead["runner_net_rs"]:,.2f}.')
-        metric("Bid up 5% then a loss", lead["sampled_peak_losses"],
-               f'Bid rose at least 5% over paid before a net loss. {lead["sweep_samples"]} sampled '
-               'full-size bids before fees. Peaks between samples are unknown.')
-        metric("While the account was flat", f'{flat["distinct"]} moments',
-               f'{flat["rows"]} fills by other accounts from {flat["sources"]} books, counted once per direction '
-               f'and five minutes. {flat["positive"]} up · {flat["negative"]} down · {flat["other"]} flat. '
-               + (f'Middle result {flat["median_pct"]:+.1f}% of the money used.' if flat["median_pct"] is not None else ''))
-        details["leaks"] = _leaks(paths[_LEAD])
+        metric("Single sampled bid up 5% before a loss", lead["sampled_peak_losses"],
+               f'One gross mark suffices here. {lead["sweep_samples"]} sampled full-size bids before fees. '
+               'Reversal labels require three distinct +5% net depth marks in succession.')
+        metric("While the account was flat", f'{flat["distinct"]} signals',
+               f'{flat["rows"]} fills from {flat["sources"]} sources. Group by source, contract and trigger '
+               f'({flat["fill_time_only"]} using fill time only). {flat["positive"]} up · {flat["negative"]} down · '
+               f'{flat["other"]} flat. '
+               + (f'Median of distinct-outcome medians {flat["median_pct"]:+.2f}% of premium. '
+                  'Holds may extend into live trades.' if flat["median_pct"] is not None else ''),
+               round_sensitive=True)
         highlights.append("Other-account trades may overlap or displace later winners. Their profits cannot be added.")
         if lead["touch_legs"]:
             issues.append("Lead net includes best-quote estimates. Full-size execution remains unverified.")
     try:
-        shadow = _shadow(root, day, issues, saved)
+        shadow = _shadow(root, day, issues, saved, details)
     except _ERRORS + (ImportError, AttributeError):
         shadow = []
         issues.append("Shadow 24 records could not be verified. Differences withheld.")
     if shadow:
+        checks = details.get("shadow_checks")
+        if checks:
+            metric("Shadow 24 · distinct checks", f'{checks["distinct"]} from {checks["rows"]} decisions',
+                   f'{checks["triggers"]} source, contract and trigger combinations. '
+                   f'Count each rule once per combination. {checks["mixed"]} had conflicting decisions.',
+                   round_sensitive=True)
         statuses = Counter(s["status"] for s in shadow)
         distinct = sum("same_as" not in s for s in shadow if s["status"] != "Excluded")
         highlights.append("Shadow 24 · " + ", ".join(f"{statuses[s]} {s.lower()}" for s in
@@ -615,6 +977,7 @@ def analyze(data_dir, day, participants=()):
                           f" · {distinct} different sets of trades. 'No effect' means the changed rule altered no trade today.")
     coverage = [f'{n} · {issue}' for n in (participants or selected) for issue in accounts[n]["coverage_issues"]]
     if coverage:
-        issues.append(f'{len(coverage)} account journals contain a gap over three minutes. Check coverage.')
+        affected = sum(bool(accounts[n]["coverage_issues"]) for n in (participants or selected))
+        issues.append(f'Account journals with gaps over three minutes · {affected}. Check coverage.')
     return dict(highlights=highlights, issues=issues, coverage_issues=coverage, metrics=metrics, cases=cases,
                 accounts={n: accounts[n] for n in selected}, shadow=shadow, details=details)

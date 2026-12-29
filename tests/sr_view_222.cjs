@@ -58,6 +58,11 @@ module.exports=async (page,read)=>{
   await page.locator('#srPaper summary').click();
   assert.match(await page.locator('#srPaper').innerText(),/Independent paper experiment/);
   await page.locator('#srPaper summary').click();
+  assert.equal(await page.locator('#srRankMode').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#srSupports .sr-col-0 .sr-val').first().innerText(),'+3.37');
+  assert.equal(await page.locator('#srResistances .sr-col-0 .sr-val').first().innerText(),'−4.32');
+  await page.locator('#srRankMode').click();
+  assert.equal(await page.locator('#srRankMode').getAttribute('aria-pressed'),'false');
   for (const [id,expected] of [['srSupports',['+28.12','+19.55','+13.70','+8.32','+5.70']],
       ['srResistances',['−36.00','−28.46','−19.00','−17.32','−12.00']]]) {
     assert.deepEqual(await page.locator('#'+id+' .sr-col-0 .sr-val').allTextContents(),expected);

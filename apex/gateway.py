@@ -60,13 +60,13 @@ _LOGGED = {}               # key -> [last wall time logged, suppressed count]
 
 
 def _log(key, msg):
-    """At most one line per key per minute (gateway errors used to be swallowed, C-103)."""
+    """Throttle repeated errors. Preserve each discrete observer lifecycle event."""
     now = time.time()
     ent = _LOGGED.setdefault(key, [0.0, 0])
-    if now - ent[0] < 60:
+    if now - ent[0] < 60 and key not in {"evidence", "evidence-stall", "evidence-exit", "evidence-retry", "evidence-stop"}:
         ent[1] += 1
         return
-    extra = f" (+{ent[1]} more in the last minute)" if ent[1] else ""
+    extra = f" (+{ent[1]} more since the previous message)" if ent[1] else ""
     ent[0], ent[1] = now, 0
     line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} gateway {key}: {msg}{extra}"
     try:
@@ -268,7 +268,8 @@ def record_summary(folder=None):
         if not names:
             return None
         path = os.path.join(folder, names[-1])
-        key = (path, os.path.getmtime(path))
+        meta = os.stat(path)
+        key = (path, meta.st_mtime_ns, meta.st_size, meta.st_ino)
         if _RECORD["key"] == key:
             return _RECORD["body"]
         with open(path, encoding="utf-8") as f:
@@ -280,17 +281,36 @@ def record_summary(folder=None):
         if (today.get("has_journal") is False or today.get("bad_lines") or today.get("still_open")
                 or today.get("repeated") or card.get("live_reconciled") is False):
             today = {}
-        body = {"day": card.get("day"), "basis": card.get("basis"),
+        body = {"day": card.get("day"), "basis": card.get("basis"), "interim": bool(card.get("interim")),
                 "last": pick(today, ("trades", "lost", "won", "net_rs")),
                 "record": dict(pick(live(rec.get("rows")), ("days", "losing_days", "winning_days", "trades", "lost", "won", "net_rs")),
                                since=rec.get("since")),
                 "enough": pick(rec.get("enough_to_tell") or {}, ("trades", "days", "mean", "call"))}
-        rnd = card.get("round")
+        if body["interim"]:
+            body.update(last={}, record={}, enough={})
+            # A partial ledger has no comparable P&L. Retain the actual date of the last close.
+            for old in reversed(names[-8:-1]):
+                try:
+                    with open(os.path.join(folder, old), encoding="utf-8") as f:
+                        prior = json.load(f)
+                    row = live(prior.get("today"))
+                    if (prior.get("interim") or prior.get("live_reconciled") is False or
+                            row.get("has_journal") is False or any(row.get(k) for k in ("bad_lines","repeated","still_open"))
+                            or not isinstance(row.get("net_rs"), (float,int)) or old != f"scorecard_{prior['day']}.json"):
+                        continue
+                    body["previous"] = dict(day=prior["day"], net_rs=row["net_rs"])
+                    break
+                except (ValueError, KeyError, OSError, TypeError, AttributeError):
+                    continue
+        rnd = None if body["interim"] else card.get("round")
         if rnd:                                                    # the improvement loop, apex/conductor/rounds.py
             from . import book_names
-            body["round"] = dict(pick(rnd, ("name", "done", "sessions", "over", "leader_ahead_rs", "incomplete", "tied", "eligible_days")),
-                                 leader=book_names.short(rnd["leader"]) if rnd.get("leader") else None,
-                                 passed=[book_names.short(a) for a in rnd.get("passed") or []],
+            visible = rnd.get("over") and not (rnd.get("review_pending") or rnd.get("incomplete"))
+            flagged = {x.get("account") for x in rnd.get("rows") or [] if x.get("guard_notes")}
+            body["round"] = dict(pick(rnd, ("name", "done", "sessions", "over", "incomplete", "eligible_days", "review_pending")),
+                                 passed=[book_names.short(a) for a in rnd.get("passed") or [] if a not in flagged] if visible else [],
+                                 flagged=[book_names.short(a) for a in rnd.get("passed") or [] if a in flagged] if visible else [],
+                                 confirmed=[book_names.short(a) for a in rnd.get("confirmed") or [] if a not in flagged] if visible else [],
                                  challengers=len(rnd.get("rows") or []))
         _RECORD.update(key=key, body=body)
         return body

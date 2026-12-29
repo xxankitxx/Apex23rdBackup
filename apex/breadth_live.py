@@ -17,8 +17,9 @@ from pathlib import Path
 from . import config, fsutil
 
 WEIGHTS = Path(__file__).with_name("rules") / "nifty50_20261125.csv"
-ASOF = "2026-11-25"
-VERIFIED = "2026-12-21"
+# The basket is a dated file, not a live composition check. Resolve()
+# validates symbol identities only and cannot verify index weights.
+ASOF = datetime.strptime(WEIGHTS.stem.rsplit("_", 1)[1], "%Y%m%d").date().isoformat()
 MAX_AGE = 5.0
 AHEAD = 5.0      # a slow laptop clock stamps honest candles a little in the future; up to this far ahead counts as now
 STREAM = "https://breezeapi.icicidirect.com"
@@ -244,7 +245,7 @@ class Basket:
         fresh = [sym for sym,row in rows.items() if 0 <= now-row[0] <= MAX_AGE]
         if status == "Streaming" and len(fresh) < len(self.weights):
             status = "Partial cash coverage" if fresh else "No fresh cash candles"
-        return dict(day=self.day, made=now, asof=ASOF, verified=VERIFIED, status=status,
+        return dict(day=self.day, made=now, asof=ASOF, weights_source='dated_csv', status=status,
                     stream=f"{self.serial}-{generation}", resolved=len(self.rooms),
                     stats=summary, attempts=attempts, last_seen=history, av=av, cash_health=health,
                     reader=self.reader_health(),

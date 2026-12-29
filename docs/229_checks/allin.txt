@@ -1,0 +1,8 @@
+Reference 9817e731d9e11168be7e2fc3428251ffa18fc642
+Protected paths unchanged apex/engine apex/rules apex/predict apex/table.py apex/feed_breeze.py
+Config syntax tree identical 3af51c14ff4494fea30212e2d31b3b693418fc8d8328cc9b5b8e1f9e5f4dea17
+apex/engine/conductor.py a07451362a193d5d81822df3b9024f55b5b5ab07ecc0d4f0ee3d3cefd8746f6b
+apex/engine/paper.py aca3f2480bfd45449840348f484e501a4784300c68745ab0218795595bebc143
+apex/engine/truefill.py d67831322722a3a9a19e1a3d1ec632e2112999012bf703a852639fa9661a817f
+Unchanged live policy defaults, gate and child environment
+PASS 72 whole-lot maximum-affordability boundaries. No strategy evaluation or market access.

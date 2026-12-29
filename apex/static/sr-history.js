@@ -55,6 +55,7 @@
   // Match the score the user sees. Equal display values keep their first
   // observation, including a missing spot or futures price at that time.
   const displayed=p=>Number(p.value.toFixed(2));
+  const weighted=p=>Number(p.points.toFixed(2));
   const rankedTime=(t,start)=>inside(t,start)&&t<start+STOP;
   const point=(at,value,quality,points,spot,fut,support,resistance)=>Object.freeze({
     at,clock:clock(at),value,quality,points,spot,fut,support:zone(support),resistance:zone(resistance)
@@ -77,15 +78,15 @@
   const sameMark=(x,y)=>x===y||!!(x&&y&&x.level===y.level&&x.strength===y.strength);
   const samePoint=(a,b)=>a.at===b.at&&a.value===b.value&&a.quality===b.quality&&a.points===b.points&&
     a.spot===b.spot&&a.fut===b.fut&&sameMark(a.support,b.support)&&sameMark(a.resistance,b.resistance);
-  const pack=(k,current,support,resistance)=>Object.freeze({
+  const pack=(k,current,support,resistance,supportPoints,resistancePoints)=>Object.freeze({
     v:VERSION,day:k.day,mode:k.mode,expiry:k.expiry,last:current.at,quality:current.quality,
-    rows:Object.freeze([current]),support,resistance
+    rows:Object.freeze([current]),support,resistance,supportPoints,resistancePoints
   });
-  function insert(list,p,rank,sign) {
+  function insert(list,p,rank,sign,measure=displayed) {
     // Both lists are ordered strongest first. sign=-1 makes -30 outrank -10.
     let i=0;
     for(;i<list.length;i++){
-      const prior=sign*displayed(list[i]);
+      const prior=sign*measure(list[i]);
       if(prior===rank)return list;
       if(prior<rank)break;
     }
@@ -95,14 +96,14 @@
     return Object.freeze(next);
   }
   const copyPoint=p=>point(p.at,p.value,p.quality,p.points,p.spot,p.fut,p.support,p.resistance);
-  function readRanks(x,key,sign,start,old,points,current) {
+  function readRanks(x,key,sign,start,old,points,current,measure=displayed) {
     const list=x[key];
     if(!Array.isArray(list)||list.length>LIMIT)return null;
     let weakest=Infinity;
     const rows=[];
     for(const p of list){
-      if(!validPoint(p,start)||!rankedTime(p.at,start)||p.at>x.last)return null;
-      const rank=sign*displayed(p);
+      if(!validPoint(p,start)||p.quality<FLOOR||!rankedTime(p.at,start)||p.at>x.last)return null;
+      const rank=sign*measure(p);
       if(!(rank>0&&rank<weakest))return null;
       weakest=rank;
       const seen=points.get(p.at);
@@ -116,10 +117,10 @@
     // The original first observation must survive unless five strictly
     // stronger scores have displaced it. Time order is irrelevant to rank.
     if(old&&old[key].some(p=>!rows.some(q=>samePoint(p,q))&&
-       (rows.length<LIMIT||sign*displayed(p)>=weakest)))return null;
+       (rows.length<LIMIT||sign*measure(p)>=weakest)))return null;
     if(rankedTime(current.at,start)&&current.quality>=FLOOR){
-      const rank=sign*displayed(current);
-      if(rank>0&&(rows.length<LIMIT||rank>=weakest)&&!rows.some(p=>sign*displayed(p)===rank))return null;
+      const rank=sign*measure(current);
+      if(rank>0&&(rows.length<LIMIT||rank>=weakest)&&!rows.some(p=>sign*measure(p)===rank))return null;
     }
     return Object.freeze(rows);
   }
@@ -144,14 +145,21 @@
       if(sup&&res&&sup.level>res.level)return saved;
       const current=sample(s,r,sign,k.start,sup,res);
       let support=saved?.support||EMPTY, resistance=saved?.resistance||EMPTY;
+      // Independent rankings, not a re-sort of the five raw winners. Preserve
+      // the raw lists for the existing paper book. The score with less coverage
+      // can win the raw list and still rank lower by contribution.
+      let supportPoints=saved?.supportPoints||EMPTY, resistancePoints=saved?.resistancePoints||EMPTY;
       // Daily ranks close at 15:00 just like the separate extrema tracker.
       // The header may continue to receive verified readings after that.
       if(rankedTime(t,k.start)&&current.quality>=FLOOR){
         const score=displayed(current);
         if(score>0)support=insert(support,current,score,1);
         if(score<0)resistance=insert(resistance,current,-score,-1);
+        const pts=weighted(current);
+        if(pts>0)supportPoints=insert(supportPoints,current,pts,1,weighted);
+        if(pts<0)resistancePoints=insert(resistancePoints,current,-pts,-1,weighted);
       }
-      saved=pack(k,current,support,resistance);
+      saved=pack(k,current,support,resistance,supportPoints,resistancePoints);
       return saved;
     }
     function restore(x,s) {
@@ -168,8 +176,15 @@
       const support=readRanks(x,'support',1,k.start,old,points,current);
       const resistance=readRanks(x,'resistance',-1,k.start,old,points,current);
       if(!support||!resistance)return false;
+      // Old raw-only snapshots cannot reconstruct the other winners. Never
+      // infer them from the raw five or discard a newer points history.
+      const legacy=k.day<'2026-12-29' && x.supportPoints===undefined && x.resistancePoints===undefined &&
+        !old?.supportPoints.length && !old?.resistancePoints.length;
+      const supportPoints=legacy?EMPTY:readRanks(x,'supportPoints',1,k.start,old,points,current,weighted);
+      const resistancePoints=legacy?EMPTY:readRanks(x,'resistancePoints',-1,k.start,old,points,current,weighted);
+      if(!supportPoints||!resistancePoints)return false;
       scope=k; watermark=s.published_s;
-      saved=pack(k,current,support,resistance);
+      saved=pack(k,current,support,resistance,supportPoints,resistancePoints);
       return true;
     }
     return Object.freeze({observe,restore,snapshot:()=>saved,reset});

@@ -97,6 +97,7 @@ def test_market_context_excludes_torn_or_inconsistent_books():
         r[side+"o"][0]=4
     seen=a.market_context(rows,[True],1020.,DAY)
     assert seen["depth"]["25000|CE"]["bids"][0] == [100.,100,4]
+    assert seen["depth"]["25000|CE"]["rowId"] == 0
     assert seen["terms"][DAY]["25000|CE"][:2] == [100.,102.]
     assert seen["oi"][DAY]["25000|CE"] == [650,1019.]
     assert not a.market_context(rows,[False],1020.,DAY)["depth"]

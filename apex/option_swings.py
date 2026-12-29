@@ -347,6 +347,7 @@ class _Day:
         if self.first is None:
             return
         final = max(self.bars)
+        self.sig_at = final + 1   # never give a recovered bar the restart time
         idx = range(self.first, final+1)
         get = self.bars.get
         rows = [get(m) for m in idx]
@@ -572,6 +573,56 @@ class OptionSwings:
                 if rows:
                     out[key] = rows
         return out
+
+    def closed_minute(self, minute):
+        """One unambiguous bar per contract for the observer's recovery journal.
+        Never save an open candle, a clock test, a quote, or a decision."""
+        return [[key, d.token, d.first, d.bars[minute][:10]] for key, d in self.days.items()
+                if minute in d.bars and type(d.token) in (str, int) and d.token]
+
+    def recover(self, expiry, generation, minute, records):
+        """Restore completed bars only, before the first observation of this run.
+
+        A missing minute is a hole. Never bridge timing tests or sampled
+        turnover over an observer restart. A contract is invisible until a
+        fresh row passes remember()'s normal token and cumulative volume checks.
+        """
+        if self.day_key is not None or not expiry or not 0 < minute < FO_BAR_CAPACITY:
+            return
+        days = {}
+        for m, rows in records:
+            if type(m) is not int or not 0 <= m < minute or not isinstance(rows, list):
+                continue
+            for row in rows:
+                if not isinstance(row, list) or len(row) != 4:
+                    continue
+                key, token, first, bar = row
+                if not (isinstance(key, str) and key.startswith(expiry+"|") and
+                        type(token) in (str, int) and token and type(first) is int and 0 <= first <= m
+                        and isinstance(bar, list) and len(bar) == 10):
+                    continue
+                hi, lo, op, close, q, turn, pv, seen, traded, before = bar
+                if not (all(type(x) in (int, float) and 0 <= x <= 1e30
+                            for x in (hi, lo, op, close, q, turn, pv, before)) and
+                        0 < lo <= op <= hi and lo <= close <= hi and turn > 0 and q >= before > 0 and
+                        type(seen) is int and SEEN <= seen <= 60 and traded is (q > before)):
+                    continue
+                d = days.get(key)
+                # A reset volume series or registry replacement starts over,
+                # even if the old token was reused later in the day.
+                if not d or d.token != token or d.first != first:
+                    d = days[key] = _Day(token)
+                    d.first = first
+                    d.minute, d.since = minute, minute+1
+                    d.why, d.breaks = "observer restart; timing reset", 1
+                if m in d.bars or before < d.qty or pv < d.pv:
+                    continue
+                d.bars[m] = (*bar, None, None)
+                d.qty, d.turn, d.pv, d.dirty = q, turn, pv, True
+        # If the first checkpoint was lost, do not infer an opening shoulder.
+        for d in days.values():
+            d.first = min(d.bars)
+        self.days, self.day_key = days, (expiry, generation)
 
     def remember(self, slot, expiry, generation, samples, previous):
         if self.day_key is None or self.day_key[0] != expiry or (self.day_last is not None and slot < self.day_last):

@@ -12,7 +12,8 @@ for(const name of ['flows','research']){
   vm.runInNewContext(fs.readFileSync(filename,'utf8'),{window},{filename});
 }
 const flow=window.ApexFlows,R=window.ApexResearch;
-const day='2026-12-22',T=Date.parse(day+'T10:00:00+05:30')/1000,K=25000,SLICE=1755;
+let day='2026-12-22',T=Date.parse(day+'T10:00:00+05:30')/1000;
+const K=25000,SLICE=1755;
 const key=(k,rr)=>'NIFTY|OPT|'+day+'|'+k+'|'+rr;
 // Values come from another realm. Compare plain copies.
 const plain=x=>JSON.parse(JSON.stringify(x));
@@ -72,6 +73,35 @@ const badge=(f,start)=>f.badges.find(b=>b.text.startsWith(start));
 
 // ---- Full-quantity exit: top quote against the five-level sweep ----
 for(const rr of ['CE','PE']){
+  test(rr+' off-band score requires the exact held registry row and ten seconds of matching observations',()=>{
+    const original=flow.SWEEP_FROM;
+    flow.SWEEP_FROM=day;
+    const strike=K+(rr==='CE'?-150:150);
+    const point=(i,change=()=>{})=>{
+      const s=hold(make(i),rr,strike,390);
+      s.pos.t_in=T-1;s.pos.trigger_t=T-2;
+      const d=ladder(T+i-.3,[[100,200,2],[99,200,3]],[[101,400,2]],100+i);
+      d.rowId=s.pos.id;
+      carry(s,d,[100,101,d.received]);
+      change(s,d);
+      return read(s);
+    };
+    flow.reset();
+    assert.equal(point(0).essential,false);
+    for(let i=1;i<10;i++)point(i);
+    const known=point(10);
+    assert.equal(known.essential,true);
+    assert.equal(known.heldQuote.key,key(strike,rr));
+    assert.equal(known.exitVerdict,'sweep');
+    for(const mutate of [(s,d)=>{d.rowId++},(s,d)=>{d.stamp=T-2},
+        (s,d)=>{d.asks[0][0]+=2},()=>{envelope.generation++},()=>{envelope.made++},
+        (s,d)=>{s.pos.t_in=T+10.9},(s,d)=>{s.pos.mark_stale=true},
+        (s,d)=>{d.bids[0][2]=-1},(s,d)=>{s.heroes[0].id=d.rowId}]){
+      assert.equal(point(11,mutate).essential,false);
+    }
+    flow.SWEEP_FROM=original;
+    flow.reset();
+  });
   test(rr+' sweep covers what the top bid cannot · arithmetic with charges · size test unchanged',()=>{
     warm(10);
     const s=hold(make(10),rr);hero(s).bqty=hero(s).depth_bqty=260;
@@ -440,4 +470,61 @@ test('walk and proceeds reject malformed ladders and keep partial fills honest',
   assert.equal(R.proceeds([[100,200]],130,null,false).top.fees,null);
   assert.equal(R.sweep([[100,10],[99,10]],15,false),1495/15);
 });
+for(const rr of ['CE','PE'])test(rr+' independent envelope through the real selector and shared model',()=>{
+  const page={evidenceObserver:true};
+  for(const name of ['levels','research','flows','model']){
+    const filename=path.resolve(__dirname,'../apex/static/insight-'+name+'.js');
+    vm.runInNewContext(fs.readFileSync(filename,'utf8'),{window:page},{filename});
+  }
+  page.ApexFlows.SWEEP_FROM=day;
+  const shared=page.ApexEvidence.create();
+  for(let i=0;i<13;i++){
+    const s=hold(make(i),rr,K+(rr==='CE'?-150:150),390);
+    s.pos.t_in=T-1;s.pos.trigger_t=T-2;
+    const d=ladder(T+i-.3,[[100,200,2],[99,200,3]],[[101,400,2]],100+i);
+    d.rowId=s.pos.id+(i===12?1:0);
+    carry(s,d,[100,101,d.received]);
+    page.niftyBreadth=[{day,made:s.published_s,anchors:envelope}];
+    const a=shared.next(s,rr,undefined,i+1,'observer').current;
+    if(i===0||i===12)assert.equal(a.essential,false);
+    if(i===10||i===11){
+      assert.equal(a.essential,true);
+      assert.equal(a.quoteId,s.pos.id);
+      assert.equal(a.heldQuote.key,s.pos.key);
+      assert.equal(a.exitVerdict,'sweep');
+    }
+    assert.equal(s.heroes.length,10);
+  }
+});
+day='2026-12-29';T=Date.parse(day+'T10:00:00+05:30')/1000;
+for(const rr of ['CE','PE']){
+  test(rr+' D229 off-band quote verifies continuity but never adds its 40% to coverage',()=>{
+    flow.reset();
+    let f;
+    for(let i=0;i<=10;i++){
+      const s=hold(make(i),rr,K+(rr==='CE'?-150:150),390);
+      s.pos.t_in=T-1;s.pos.trigger_t=T-2;
+      const d=ladder(T+i-.3,[[100,200,2],[99,200,3]],[[101,400,2]],100+i);
+      d.rowId=s.pos.id;
+      carry(s,d,[100,101,d.received]);
+      f=read(s);
+    }
+    assert.equal(f.ready,true);assert.equal(f.essential,true);
+    assert.ok(f.quality>0&&f.quality<=.600001);
+    assert.match(f.face,/quote only/);
+  });
+  test(rr+' D229 grade requires full visible size, not a partial or unknown exit',()=>{
+    for(const verdict of ['unknown','short','sweep','top']){
+      warm(10);
+      const s=hold(make(10),rr,K,390);
+      const bids=verdict==='top'?[[100,400,3]]:[[100,200,3],[99.5,verdict==='short'?50:300,4]];
+      if(verdict==='top') Object.assign(hero(s),{bqty:400,depth_bqty:400});
+      carry(s,verdict==='unknown'?null:ladder(T+9.9,bids));
+      const f=read(s), met=['top','sweep'].includes(verdict);
+      assert.equal(f.exitVerdict,verdict);assert.equal(f.essential,met);
+      assert.equal(f.facts.record.size_test_met,met);
+      assert.equal(badge(f.facts,'Size test').tone,met?'plus':'need');
+    }
+  });
+}
 console.log('PASS '+cases+' queue, price-level, full-exit and model cases (ideas182_queue)');

@@ -35,6 +35,25 @@ function test(name,check){
   try{ check(); passed++; }catch(err){console.error('FAIL '+name);throw err;}
 }
 
+test('D229 points ranking is independent, capped, immutable and round-trips',()=>{
+  const h=create();
+  [99,96,94,90,87,-99,-96,-94,-90,-87].forEach((v,i)=>zones(h,i,null,null,v,.2));
+  const top=zones(h,10,null,null,60,1,'PE');
+  const x=zones(h,11,null,null,-60,1);
+  assert.equal(x.support[0].value,99);
+  assert.equal(x.resistance[0].value,-99);
+  assert.equal(x.supportPoints.length,5);
+  assert.equal(x.resistancePoints.length,5);
+  assert.equal(x.supportPoints[0],top.rows[0]);
+  assert.deepEqual([x.supportPoints[0].points,x.supportPoints[0].spot,x.supportPoints[0].fut],[9,25110,25185]);
+  assert.equal(x.resistancePoints[0].points,-9);
+  assert.equal(zones(h,12,null,null,75,.8).supportPoints[0],top.rows[0]);
+  const fresh=create();assert.ok(fresh.restore(copy(x),state(base+12)));
+  assert.deepEqual(fresh.snapshot(),x);
+  const forged=copy(x);forged.supportPoints.reverse();
+  assert.equal(create().restore(forged,state(base+12)),false);
+  assert.equal(see(fresh,state(cutoff),100,'CE',{quality:1,points:15}).supportPoints[0].at,base+10);
+});
 test('one market orientation, no handoff of support and resistance on PUT',()=>{
   const h=create(),s=state(base+.125);
   const x=see(h,s,-6.75,'PE'),r=x.rows[0];

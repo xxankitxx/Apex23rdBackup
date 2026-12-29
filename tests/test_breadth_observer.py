@@ -32,6 +32,8 @@ def test_all_rows_and_reconnect():
         assert b.receive(raw,g,NOW+.2)
         assert not b.receive(raw,g,NOW+.3)
     data=b.snapshot(NOW+.5)
+    assert data['weights_source']=='dated_csv' and 'verified' not in data
+    assert data['asof'].replace('-', '') == live.WEIGHTS.stem.split('_')[-1]
     assert len(data['stocks'])==50 and all(r[4]==124.5 for r in data['stocks'])
     assert data['resolved']==50
     b.reset('lost')

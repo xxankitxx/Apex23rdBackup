@@ -34,6 +34,7 @@ for(const rr of ['CE','PE'])test(rr+' queue panel shows the full-quantity exit, 
   const html=P.Queue(d);
   assert.match(html,/Full-quantity exit · 25000 (CALL|PUT) · 1040 units held/);
   assert.match(html,/the grade’s size test stays top bid only/);
+  assert.match(P.Queue({...d,queue:{...d.queue,gate:'Full visible quantity'}}),/short or unknown exit fails/);
   assert.match(html,/Selling the full quantity now/);
   assert.match(html,/Sweep of visible bids/);
   assert.match(html,/Six execution models · status and evidence · no score credit/);

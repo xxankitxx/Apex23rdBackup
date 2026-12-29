@@ -89,7 +89,7 @@ test('every state of the badge, holding and flat, at the documented thresholds',
   assert.deepEqual([b(20,3,false),b(0,5,false),b(-20,3,false)],['TAKE','NO CLEAR LEAD','STAY AWAY']);
   for(const [t,n] of [[80,2],[80,0],[null,5],[NaN,5]])assert.deepEqual(plain(E.callState(t,n,true)),{bucket:'none',badge:'TOO FEW ANSWERS',tone:'quiet'});
   // 23 Dec: a change to a weight needs a new version, or the call's own record mixes two different calls
-  assert.equal(E.CALL.version,4);
+  assert.equal(E.CALL.version,5);
   assert.deepEqual(plain(E.CALL.weights),{evidence:1,winchance:0,reach:0,forecast:1,conditions:1,sidenow:1,books:1,sidewatch:1,premium:1,desks:1,lab:1});
   assert.deepEqual([E.CALL.take,E.CALL.away,E.CALL.min],[20,-20,3]);
 });
@@ -130,24 +130,35 @@ test('holding: the forecast counts under either engine label, for the held contr
 test('the size pill follows the score\u2019s own size check: a fresh bid when the sale sweeps the visible bids',()=>{
   const js=source('insights.js'),cut=/  function checks\(a\) \{[\s\S]*?\n  \}\n/.exec(js.replace(/\r/g,''))[0];
   const checks=new Function('esc',cut+'return checks;')(String),base={coverage:80,qty:1040,bidQty:260,flowReady:true,rows:[{},{}]};
-  assert.match(checks({...base,sizeBasis:'sweep'}),/<span class="met">Quote · top bid 260 \/ 1040 units<\/span>/);
+  assert.match(checks({...base,sizeBasis:'sweep'}),/<span class="need">Full depth unknown/);
+  assert.match(checks({...base,sizeBasis:'sweep',exitVerdict:'short'}),/<span class="need">Depth short/);
+  assert.match(checks({...base,sizeBasis:'sweep',exitVerdict:'sweep'}),/<span class="met">Full sweep · top bid 260 \/ 1040 units<\/span>/);
   assert.match(checks({...base,sizeBasis:'top'}),/<span class="need">Top bid 260 \/ 1040 units<\/span>/);
-  assert.match(checks({...base,sizeBasis:'sweep',bidQty:0}),/<span class="need">Quote/);
+  assert.match(checks({...base,sizeBasis:'sweep',bidQty:0}),/<span class="need">Full depth unknown/);
 });
 test('the help text says what the total is, uses the words of the card, and that it trades nothing',()=>{
   const html=source('index.html'),held=E.callTotal(heldState(),reading(),sideFiles()),s=heldState();s.pos=null;
   const flat=E.callTotal(s,reading(),sideFiles()),help=/<details id="insHow">[\s\S]*?<\/details>/.exec(html)[0];
   assert.deepEqual([held.of,flat.of],[9,6]);
   for(const word of ['HOLD','SPLIT','AGAINST','TAKE','NO CLEAR LEAD','STAY AWAY'])assert.ok(help.includes(word),word);
-  assert.match(help,/readings that have something to say/);assert.match(help,/not proven to pick winners/);
+  assert.match(help,/one ninth while holding or one sixth while flat/);assert.match(help,/not proven to pick winners/);
   assert.doesNotMatch(html,/of 11 readings|averages every reading on the screen|TAKE CHEAPER/);
 });
-test('a missing reading is left out and counted, never scored as zero; under three there is no call',()=>{
+test('a missing reading stays null with its share unearned; under three there is no call',()=>{
   const s=heldState();
   let c=E.callTotal(s,reading(),{});                     // the observer: no side files
   assert.deepEqual([c.n,c.of],[4,9]);
   assert.deepEqual(c.rows.filter(r=>r.x==null).map(r=>r.id),['books','sidewatch','premium','desks','lab']);
-  assert.ok(Math.abs(c.total-(.5+1+.25+.5)/4*100)<1e-9);
+  assert.ok(Math.abs(c.total-(.5+1+.25+.5)/9*100)<1e-9);
+  assert.equal(Object.values(E.callShares(c).by).reduce((a,b)=>a+b,0),25);
+  const positive=heldState();positive.voice={now:{side:'CE',score:4}};
+  const three=E.callTotal(positive,reading({net:80}),{});
+  assert.equal(three.n,3);
+  assert.ok(Math.abs(three.total-100/3)<1e-9);
+  assert.equal(E.callShares(three).total,33);
+  const partial=E.callTotal({...positive,now:'2026-12-29 10:15:00'},reading({net:25,coverage:25}),{});
+  assert.equal(partial.rows.find(r=>r.id==='evidence').x,.25);
+  assert.equal(E.callMoved(c,three),null); // the missing .25 / 9 is less than three points
   s.pos={...pos};s.forecast=null;s.voice={};
   c=E.callTotal(s,reading(),null);
   assert.deepEqual([c.n,c.of,c.badge,c.bucket],[1,9,'TOO FEW ANSWERS','none']);
@@ -344,7 +355,7 @@ test('under three answers: the number stands, the word says so, no colour',()=>{
   assert.deepEqual([v.state,v.shown,v.answered,v.possible],['waiting','–',1,9]);
   q.w.ApexInsights.update({...few,published_s:104});v=q.view();assert.equal(v.state,'waiting');
   q.w.ApexInsights.update({...few,published_s:107});v=q.view();
-  assert.deepEqual([v.word,v.tone,v.shown,v.answered,v.note],['TOO FEW ANSWERS','none','+50',1,'']);      // K3-14: the count stands once, beside the word
+  assert.deepEqual([v.word,v.tone,v.shown,v.answered,v.note],['TOO FEW ANSWERS','none','+6',1,'']);      // K3-14: the count stands once, beside the word
   few.voice={};few.published_s=108;q.w.ApexInsights.update({...few,pos:{...pos,t_in:102.5}});
   const none=q.view();assert.deepEqual([none.total,none.shown,none.word,none.state],[null,'–','','waiting']);
 });

@@ -1,0 +1,130 @@
+# 229 | Doc 228 verification and market-open handover
+
+**29 December 2026 · ApexOptions · live-data paper trading**
+
+**Decision.** Use the verified updated build on the standard launcher, as explicitly requested after the earlier freeze. The round starts on 29 December. Neither 24 nor 28 December gets a vote. No historical session was played back. This work does not claim a profit increase.
+
+## What can be relied upon
+
+- **All-in remains in force.** Same capital, whole-lot arithmetic, live pair, entry order, exit logic, clock limits, account routing, thread boost and 24 comparison rules. The test in [boundary229.py](../research/audits/boundary229.py) checks all of `apex/engine`, `apex/rules`, `apex/predict`, the table and normal feed adapter against the previous tree, compares the entire parsed configuration, and checks the launcher's account defaults, gate and child environment. All 72 affordability boundaries passed, including exact multiples and one paisa short. [Evidence](229_checks/allin.txt)
+- **What changed during market hours.** Read-only dashboard interpretation, observer diagnostics, checkpointing of completed option bars, recording of rank context, startup evidence, gateway incident logging and one cash-packet freshness correction. These can change displayed scores and what is considered fresh. No change to the normal option packet writer, the execution model or the S/R paper entry rule. The only Doc 210 live comparison change is the wording of a guard count.
+- **What was exercised.** Offline branch checks, disposable processes using the actual after-close launcher, two sets of closed ledgers and published observer readings, and a local browser with networking blocked. No broker login, market subscription, live process, tape reader, strategy replay, simulated signal path, or new trading day was started.
+- **What remains unproved.** Real-time latency on this laptop during the next session, exchange tick completeness, live execution at the displayed size, predictive value of the revised scores, and two real prospective rounds. The observer and browser share machine resources with the engine. Moving analysis out of the engine reduces direct exposure but does not prove zero contention.
+
+## 1 | Reconciliation first
+
+The independent input inventory is in [verified.txt](229_checks/verified.txt). The script copies 118 files to an empty temporary folder, hashes them before and after, invokes the real child-process launcher on both dates in order and checks the ordinary scorecard, sealed record, gateway payload and local review. These are actual recorded paper outcomes. The old and new reviews use the same transactions.
+
+| Recorded close | 24 Dec | 28 Dec |
+|---|---:|---:|
+| Paper trades | 4 | 4 |
+| Gross on rule prices | ₹18,629.00 | ₹21,196.50 |
+| Entry difference subtracted | −₹1,199.25 | ₹5,772.00 |
+| Exit difference subtracted | −₹123.50 | ₹396.50 |
+| Charges subtracted | ₹1,320.67 | ₹1,157.82 |
+| **Net** | **₹18,631.08** | **₹13,870.18** |
+| In-spread entry difference eligible for investigation | ₹9.75 | unavailable |
+| In-spread exit difference eligible for investigation | ₹286.00 | ₹396.50 |
+| Distinct source, contract and trigger while flat | 25 | 65 |
+| Median among those distinct signals | −1.46% | +0.66% |
+| Engine-wide timed pauses after opening | ≥184.611 s, unmatched event | 296.298 s, 2 while holding |
+| Logged cycles per scheduled second | 9.09 | 8.30 |
+| Cycles over 300 ms | 389 / 212,733 | 3,400 / 194,165 |
+
+A negative subtraction improves the recorded result. A price bridge reconciles two ledgers. It cannot establish a price obtainable by waiting. On 28 December the 09:45:32 print was ₹120.85, below the ₹124.10 bid. The recorded ask was ₹124.45 and displayed 260 units for an order of 780. The two big differences at 09:45:32 and 10:14:54 total ₹5,356. Treating them as recoverable would exaggerate the opportunity. All four live-paper trades had at least one estimated leg. The runner's 130 units at the bid against 650 held illustrate the sale-side problem. The report now separates these numbers, including missing sizes, from live account P&L.
+
+## 2 | Cross-check of all new findings
+
+References use the identifiers in [Claude's audit](228_INDEPENDENT_AUDIT_OF_DOC226_29DEC.md). The table distinguishes a corrected implementation from a deliberate research or execution decision. All conductor paths below start in `apex/conductor/`.
+
+| Finding | Direct check and resulting behaviour | Where to challenge it |
+|---|---|---|
+| N-1 | A one-paisa worse day used to veto confirmation. Tolerance now uses 10% of the median absolute deviation of **matched live** daily net, bounded to ₹10–₹1,000. This is a disclosed diagnostic choice, not an estimated optimum. | `evolution_round.py` · `_loss_tolerance`, `assess` |
+| N-2 | A completely estimated lead passed without a depth objection. Missing coverage gets no depth credit. For mixed samples a positive depth-only lead needs at least eight days of actual difference and an average edge of ₹10 per differing day. A single one-paisa day cannot qualify. | `review_policy`, `_estimated`, `test_policy229.py` |
+| N-3 | Equal quantity selected quiet prices. Compare later and initial per-unit sweep bids, keeping quantities tagged. The start must still have a bid for its recorded size. | `evolution_observations.py` · `resolve` |
+| N-4 | Interior gaps no longer erase valid endpoints. Mark the broken path, reject stale or guarded endpoints and never skip to the next favourable quote. A change in expiry breaks the match. | `_audit`, `test_observations226.py` |
+| N-5 | Score history keys now use a source digest over the five scoring scripts plus recorded rules, version and clock metadata. Legacy gateway digests stay isolated. A change inside those scripts can still split history. | `apex/session_evidence.cjs`, `compact`, `history` |
+| N-6 | A new fill in the same contract and source during the original hold counts separately as delayed. The two n06 cases were 11.437 and 19.952 seconds later. Original/revised results were −₹6,187.96/−₹11,718.40 and −₹3,950.75/−₹3,261.65. Neither was a clean avoided loss. | `evolution_shadow.py` · veto linkage, `test_accounts229.py` |
+| N-7 | Startup records file bytes before subscriptions. Close checks those bytes and then normalizes Python syntax. A comment between sessions leaves the comparison intact. A byte change while running is conservatively unverified. Registered rules and safeguards have separate identities. | `manifest`, `capture_open`, `verify_open` |
+| N-8 | The five-second touch policy remains in force. The report checks rule price, print time, row receipt time, bid, ask, quantity and age wherever saved. The unexpected cash price-only fallback now retains the old quote clock when a side exists. The 23-field derivative branch never used that fallback. | `evolution_accounts.py`, `apex/feed_core.py`, `test_feed229.py` |
+| N-9 | Separate top five high and low lists for raw readings and weighted points, in signed Nifty direction. Weight equals 15 × quality × raw/100, reversing PUT orientation. Distinct two-decimal values retain the first equal mark. Coverage floor 20%, strictly after 09:15 and before 15:00 IST. | `sr-history.js`, `sr-view.js`, `_final_ranks` |
+| N-10 | Open-round public reports omit participating shadow results, all absolute shadow totals and duplicate attribution, peer details, comparison cases, refusal outcomes and weekly peer hints. Other shadow books retain their delta against their own original. Closed reports and local research files retain detail. This is dashboard blinding, not a permissions boundary. | `evolution.py` · `_dashboard`, `gateway.record_summary` |
+| N-11 | Recompute the previous round from its checked records. Compare decision fields, daily pairs and policy identifiers rather than whole extensible rows. A new tooltip survives, a changed lead does not. | `_decision_rows`, `_previous_passed`, `test_review229.py` |
+| N-12 | Five-minute buckets could reverse the headline. Exact shared triggers now count once per source and contract, with fill-only fallbacks labelled. The underlying rows were 104 and 134. Median aggregation is descriptive. | `_opportunities` |
+| N-13 | Three nonparticipating accounts forced a zero median. Now take the median of distinct funded returns on starting cash for each fully idle trigger, then a mean across triggers. No participation is missing. On 28 Dec a single trigger gave +0.22198%, with the earlier all-account median zero. This differs from the wider entry-while-flat population above. | `_idle_measure`, `_idle_summary` |
+| N-14 | Separate peak magnitude from sampled persistence. A reversal flag requires a loss and at least three distinct verified net +5% depth observations spanning ≥2 seconds with gaps ≤3 seconds. Interruptions and bad samples break runs. Elapsed span, peak and gaps are visible. This definition cannot prove continuous liquidity. | `_observe`, `_attach_trade_evidence` |
+| N-15 | Opening range consumes one attempt per direction. On 28 Dec both fills had been seen by 10:19:47. Of 253 in-window quiet minutes, 212.3 followed that point. At 12:25 the dual and range-filtered siblings diverged after two shared fills. A gap was present. It cannot prove the lead's exact internal refusal. The existing 14:45 cutoff stays. | `_journal`, `evolution_accounts.py` range comparison, `apex/engine/paper.py` |
+| N-16 | Pauses now pair engine GAP events independently of the flat account. Split opening and post-close, mark overlap with holds, flag unmatched events. Flat-journal 231.57 seconds was a different measure. | `_guard`, `_health_day` |
+| N-17 | Health limits use separate units, early absolute alarms, provisional warnings and a per-metric median excluding previously alerted records. A rise from 0.22% to 1.2% now alerts. These are operational warnings only. | `_health`, `test_review229.py` |
+| N-18 | Report logged cycle counts divided by the 23,400 scheduled seconds in the 09:15–15:44 performance bins. Includes missing windows and boundary effects. Actual first and last timestamps describe the worst window. | `_performance` |
+| N-19 | Seal reports and day records with a separate digest of the calculation code. Reject incompatible overwrites. The five revised **pre-round** summaries were generated separately, verified and explicitly integrated. Originals remain in Git at the base commit. | `_review_version`, `publish`, `verify229.py` |
+| N-20 | Write the sealed day first. Restore a missing day only from its identical verified backup in the dated review. A missing backup, corruption or legacy ambiguity cannot become a clean session by rerunning. Hashes check accidental changes, not malicious replacement of every file. | `publish`, `test_review229.py` |
+| N-21 | A qualifying second pre-open launch may replace a provisional build with a record of its predecessor. Changes after open remain flagged. The launcher witnesses the effective child environment and handles overnight rollover before market hours. | `run_apex.py`, `capture_open` |
+| N-22 | An out-of-band contract can establish identity and held size, but does not add the 40% option basket quality. Missing coverage can now correctly prevent a grade. | `insight-flows.js`, `ideas182_queue.cjs` |
+| N-23 | Separate a verified top, a complete visible sweep, insufficient size and unknown depth. A known bid alone cannot certify the order. | `insight-flows.js`, `insight-model.js` |
+| N-24 | An unseen OI leg no longer votes by convention. Require premium and residual-IV corroboration and scale credit by the supported share of gross change. No claim to identify writers, their motivations or closing trades. | `insight-flows.js`, `ideas184_flows.cjs` |
+| N-25 | The 15 AVWAP points allocate 8 to the ordered confirmations, 4 to option location and 3 to futures. Previously location dominated. Missing evidence stays missing. The 15-minute opposing candle, 5-minute bounce and 1-minute timing conditions stay intact. The new weights are a display choice without return calibration. | `insight-levels.js`, `ideas182_avwap.cjs` |
+| N-26 | The version 5 total uses the applicable weight budget across six flat or nine held inputs. Missing inputs cannot magnify available votes. All missing means unavailable. Market evidence uses net points over 100. The six-factor grade remains separate. | `insight-model.js`, `session-panel.js`, `live187_panel.cjs` |
+| N-27 | Compare both buy and sell top quantities with actual units. Only 28 of 216 funded trades on 28 Dec had recorded top-size evidence per leg. | `_sale_quote`, `_quote_summary` |
+| N-28 | The fades challenger lacks size evidence on all five entries that day. Mark missing explicitly. Stress both accounts at 25, 100 and 300 basis points on estimated legs. Only the existing 25 bp sensitivity enters the confirmation screen. These are scenarios, not measured slippage. | `evolution_accounts.py`, `evolution_round.py` |
+| N-29 | Across 216 buys, 148 prints were below bid, 41 inside including boundaries and 27 above ask. Only comparable in-spread differences enter the research ranking. The complete signed reconciliation remains available. Losing results are excluded from the displayed cost components. | `_leaks`, `ideas.py` |
+| N-30 | Unmeasured leads are labelled as such. Ideas now include the latest closed verdict and diagnostic questions generated from repeated losses or reversals on at least three dates, and from deteriorating same-build five-versus-five net. These are hypotheses for review. | `ideas.diagnostics`, `_project` |
+| N-31 | Age advances on the existing timer and visibility events even with identical content. Refresh updates the chip without discarding expanded detail. Partial sessions keep a dated previous complete net if available. Flagged passes are distinct from confirmation. | `evolution.js`, `record-strip.js`, `gateway.py` |
+| N-32 | Reserve result width on desktop, fold lengthy shadow notes and group evidence. Timing alarm and booked giveback remain visible above details. | `evolution.css`, `evolution.js` |
+| N-33 | Browser certification requires an explicit real snapshot, validates its shape and identifies day, hash and Chromium version. Added age and word-splitting assertions. | `tests/evolution_223.cjs` |
+| N-34 | Ordinary source tests can skip local-only records. The dedicated archive command fails when originals are missing. A fresh public clone cannot certify those private records on its own. | `research/audits/verify229.py` |
+| N-35 | A real temporary launcher child hits the timeout handler. A separate test kills a sleeping publication after a ledger save. Today's report precedes backfill with explicit recovery status, then refreshes. | `test_policy229.py`, `test_integration226.py`, `scorecard.py` |
+| N-36 | A separate observer saves completed option bars by minute and checks day, expiry, token and cumulative consistency on restart. Never restore partial candles or timing confirmations across a break. A crash can lose the latest unsaved bar. | `dashboard_anchors.py`, `option_swings.py`, `test_ideas182_avwap_producer.py` |
+
+## 3 | Limits, rebuttals and the remaining questions
+
+**Questions 1–8 · what confirmation means.** The registered six screens and the 15-of-20 requirement are unchanged. Sign-flip arithmetic uses paise and nonzero paired days. Multiply by the number of challengers in that round. The adjusted 5% rule is a genuine objection, so short samples and runner-driven profiles can have very low power. Multiplicity across future rounds, correlated days and asymmetric losses are unresolved. The audit's distribution-dependent percentages cannot be treated as observed system performance. Its own table shows 14.4% versus 13.7% for one runner example, which contradicts its general sentence that the runner passed less often than no edge. There is no measured false-flag rate for this new tolerance. No pooled retrospective selection, automatic promotion or new entry rule was introduced. Tests include two genuine comparison windows constructed from controlled daily ledger rows, not two elapsed real rounds.
+
+**Questions 9–18 · which prices qualified.** See sections 1–2. The initial and final publication now share one clock, for the same strike, right and expiry. The first publication in the three-second tolerance is binding, including a bad endpoint. A matched observation can change quantity and depth mix. Directional summaries split calls and puts while flat. History compares both signs within the same side, then equally weights available sides and days. It does not count mirrored quotes as independent trials.
+
+| Date | Horizon | Former matched | Corrected matched | Changed size | Crossed break | Time-spaced matched |
+|---|---|---:|---:|---:|---:|---:|
+| 24 Dec | 5 min | 2,901 | 5,659 | 2,410 | 506 | 33 |
+| 24 Dec | 15 min | 1,212 | 4,132 | 2,579 | 1,444 | 11 |
+| 28 Dec | 5 min | 3,042 | 12,263 | 8,399 | 3,479 | 75 |
+| 28 Dec | 15 min | 771 | 10,617 | 8,164 | 7,183 | 24 |
+
+The start populations with sized bids were 11,158 and 22,810. Columns overlap. On 28 Dec the changed-size five-minute range reached +96.12% and −40.60%. Those are bid changes. The account never earned those amounts in this exercise. A spaced slot is consumed even when its later price is missing. Unknown quote age on historical flat quotes still limits inference.
+
+**Questions 19–26 · trade attribution.** Across the 24 changed books, 420 decisions reduced to 340 distinct signal/rule checks on 332 triggers. Shared outcomes such as the same refused trade in two accounts are economically real in each account but not independent evidence. The shared-entry timing term is independently priced as revised quantity times the change in gross move. Size uses the change of quantity times the original move. Fees, added and missing trades and rounding reconcile separately. The delayed-fills linkage describes a subsequent order, not proven causation. The range diagnostic and sampled reversal flag cannot reconstruct the unseen path. No automatic adoption or retirement test exists for the 24. Register any such test prospectively with exposure, changed-day minimum, costs, runner retention and dependence controls before using it to select books.
+
+**Questions 27 and 37 · incident investigation.** On 28 Dec the feed log records the WebSocket reader starting at 09:45:05, 10:45:04, 11:45:06, 12:45:05, 13:45:06 and 14:45:04. Four pauses began near that pattern. The scheduling message is emitted at reader entry in `feed_breeze.py`. This establishes connection turnover around those times. It cannot tell which endpoint initiated it. The 1,068.26 ms worst cycle belongs to the window 13:56:30.064–13:57:29.998. It is not a timestamp for the single slow cycle.
+
+Separately, gateway and observer logs show 13 launches, 11 initialized workers, 10 successful resumptions and two starts without an initialization line. The gateway watchdog stopped workers after blocked writes. Ordinary stalled writes waited roughly 8–9 seconds, and an initial write waited about 45 seconds. Broken pipes followed termination. Distinct events were previously suppressed, sometimes summarized much later as occurring in the last minute. Lifecycle events now remain distinct and the watchdog captures counters before terminating a worker. The existing watchdog limits and feed priorities are unchanged. Slow snapshot, parsing and calculation stages were all seen. No single underlying OS cause, memory exhaustion or missing exchange tick count can be established. The 4,250 recorder gaps, 137 age rejections and 8.30 engine cycles per scheduled second measure different things.
+
+**Questions 28–33 · reading the screen.** A strong evidence grade needs qualified coverage, greater than three-to-one directional agreement, and margins of at least 35 both after removing the strongest family and allowing for missing evidence. This is evidence strength, not win probability. The score and AVWAP allocations are uncalibrated. The paper S/R trigger retains its original definition. The after-close screen distinguishes full observer rankings from a journal sample. Saved spot and futures are taken at the observation, with no nearest-price substitution. Missing legacy values stay blank. The exact source, raw/point rankings and later-bid reasons remain in dated reviews. A missing initial bid, omitted intra-second row or invalid endpoint can leave a rank without a follow-up.
+
+**Questions 34–36 · provenance.** The earlier browser log cannot prove which input was used. The replacement run records the SHA-256. The earlier shutdown log by itself cannot demonstrate an opening stamp. In the current implementation an early close saves the plain ledger separately from the dated launch witness. The automated tests check those paths independently. The original 24/28 day files were already different between the base and the shelved changes. Their earlier creation mechanism cannot be established from file contents. This release rebuilds only those pre-round previews outside the checkout. No scored day is backdated or credited.
+
+**Additional audit scope.** Stock weights now identify the dated source rather than a constant verification claim. Observation age and weight vintage are different. Production still depends on the existing Doc 210 worker package when Shadow 24 is enabled. It ships with the runtime and the clean checkout passes the import check. Moving the live worker would be a separate packaging migration. The exact methods for replacing the late-entry challenger, changing 14:45, selecting ranks for the paper trigger or making different fills are deliberately outside this release. Intraday entry-regime groupings remain descriptive. No independent full-day volatility/trend classification or autonomous strategy generator is claimed. A differently worded research proposal can still need human duplicate review. All ten regular weekday closures in the 2027 F&O calendar agree with [NSE/FAOP/78112, page 1](https://nsearchives.nseindia.com/content/circulars/FAOP78112.pdf). The separate Muhurat evening session is outside the ordinary calendar model.
+
+## 4 | Reproduce without replay
+
+Use the installed Python environment and the repository root. The two base references are `9817e731` on the operating branch and `d2b06abf` on ApexOptionsLatest. Use the corresponding parent in the boundary check. The tracked previews on the operating branch are derived reports. ApexOptionsLatest receives code, tests and the verification notes, without adding private journals or user state.
+
+```powershell
+py -3.13 -B run_apex.py check
+py -3.13 -B research/audits/boundary229.py 9817e731
+py -3.13 -B -m pytest --tb=short -q -p no:cacheprovider tests/test_evolution_223.py tests/test_evolution_accounts_223.py tests/test_evolution_evidence_223.py tests/test_scorecard_24dec.py tests/test_rounds_28dec.py tests/test_record_strip_28dec.py tests/test_install.py tests/test_ops169.py tests/test_policy226.py tests/test_accounting226.py tests/test_observations226.py tests/test_session_evidence_168.py tests/test_integration226.py tests/test_review229.py tests/test_policy229.py tests/test_accounts229.py tests/test_feed229.py tests/test_feed_24dec.py tests/test_breadth_observer.py tests/test_ideas184_breadth.py tests/test_ideas182_avwap_producer.py
+py -3.13 -B -m pytest -q -p no:cacheprovider --tb=short tests/test_page_scripts.py tests/test_page_25dec.py tests/test_page188.py tests/test_ui_layout.py
+py -3.13 -B research/audits/verify229.py
+```
+
+For a new browser run use `--export` on the last command with a new directory outside the checkout, then set `EV_SNAPSHOT` to its latest.json. Use an installed Playwright module and set `UI_CHROME` to the local Chromium executable if needed. Enable `UI_BROWSER_EVO=1` and run `node tests/evolution_223.cjs`. Using exported bytes matters because a newly generated report carries a different generation timestamp.
+
+- [264 Python checks and 24 subtests](229_checks/pythonfinal.txt). Includes clean and obstructed second rounds, a real timeout path, changed-size endpoints, current versus stale health, lost records, proof of price quantity and the effective launcher environment. The tests use controlled cases where the old archives lack a new field.
+- [98 page and component checks](229_checks/pagechecks.txt). Initial failures included older version assertions and an outdated AVWAP message. The final run is after those corrections.
+- [Offline Chrome, 66 section/viewport combinations](229_checks/browserfinal.txt). The exact exported 28 December payload has SHA-256 `2b34bcdb279daab5ff0e09bc3d8eb4286d3f11ab8829435ce819895e2157e7d5`. The viewport sweep covers Progress. It cannot certify a real-time entry/exit transition.
+- [Actual after-close subprocess and regenerated ledger hashes](229_checks/verified.txt). In this run the two calls took 14.56 s and 41.88 s. They run after the session, not per market update. Hashes are for generated bytes before any Git newline conversion. This command requires private originals, and deliberately exits with failure if they are missing.
+
+## 5 | What to inspect on the next real session
+
+1. Check the dated pre-subscription witness, active pair, Shadow 24 and thread boost in the normal launcher. An offline check does not authenticate the feed.
+2. Look for the first new observer publication with a scoring-build digest, monotonic age and no repeated stall events. Compare engine performance and observer gaps separately at the same option count. Keep original logs.
+3. Check that S/R ranks show points and raw readings with independent coverage, time, spot and futures when fresh. On a held contract, compare depth and quantity before interpreting the size label.
+4. At close verify the scorecard is written before the review, that a recorded first session is either explicitly counted or explained, and that no hidden challenger absolute result appears in Progress. No promotion follows from a single day's outcome.

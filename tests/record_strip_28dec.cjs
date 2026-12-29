@@ -3,6 +3,9 @@
 const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const w={};new Function('window',fs.readFileSync(path.join(__dirname,'../apex/static/record-strip.js'),'utf8'))(w);
 const L=w.ApexRecordStrip.lines;
+const partial=L({day:'2026-12-28',interim:true,last:{net_rs:30000}});
+A.equal(partial.length,1);A.equal(partial[0][1],'Closed early');
+A.equal(L({day:'2026-12-28',round:{review_pending:true,name:'Round',done:3,sessions:20}})[3][1],'Review pending');
 const d={day:'2026-12-28',basis:'order-book prices less charges',last:{trades:4,lost:2,won:2,net_rs:13870.18},
   record:{since:'2026-12-24',days:2,losing_days:0,winning_days:2,trades:8,lost:4,won:4,net_rs:32501.26},enough:{trades:8,days:2,mean:4.81,call:'too early'}};
 A.deepEqual(L(d),[['LAST SESSION · 28 Dec','+₹13,870','up','2 won · 2 lost'],

@@ -194,11 +194,12 @@ class Accounts(unittest.TestCase):
         self.assertEqual((alt["matched"],alt["lost_runners"],alt["added"]), (1,1,1))
         self.assertEqual((alt["added_net_rs"],alt["shared_delta_rs"]), (1000,-10000))
         self.assertEqual(r["accounts"]["trial_extra"]["displaced"],1)
-        # Four fills by three accounts in one direction inside five minutes are ONE market moment
-        # (docs/225 H-11), judged by its middle result as a share of the money used.
-        self.assertEqual(r["details"]["outside_holds"], dict(rows=4, distinct=1, positive=1, negative=0, other=0,
-                                                             sources=1, median_pct=0.38))
-        self.assertEqual(set(r["details"]["leaks"]), {"entry_rs", "exit_rs", "charges_rs", "losers_rs", "far_buys"})
+        # No trigger timestamps here. Group only identical source/contract/fill times.
+        # The duplicated +1000 and single -1000 at 36101 count as two distinct outcomes.
+        self.assertEqual(r["details"]["outside_holds"], dict(rows=4, distinct=2, positive=0, negative=1, other=1,
+                                                             fill_time_only=2, sources=1, median_pct=-0.38))
+        self.assertEqual(r["details"]["leaks"], dict(entry_rs=None, exit_rs=None, charges_rs=50, far_buys=0))
+        self.assertEqual(r["details"]["price_bridge"]["net_loss_subset_rs"], 0)
         # what a lost runner cost is the difference on that trade, not the live account's whole trade
         self.assertLessEqual(alt["lost_runner_net_rs"], 13000)
         self.assertEqual(r["details"]["native"]["gross"]["basis"],"gross")
@@ -233,8 +234,9 @@ class Accounts(unittest.TestCase):
         rows = audit.analyze(self.root,DAY)["shadow"]
         self.assertEqual(len(rows),24)
         self.assertEqual((rows[0]["status"],rows[0]["delta_rs"]), ("Worse",-13000))
-        self.assertEqual((rows[0]["refused_rs"],rows[0]["replaced_rs"],rows[0]["sizing_rs"]), (-13000,0,0))
-        self.assertIn("Refused trades", rows[0]["note"])
+        self.assertEqual((rows[0]["omitted_rs"],rows[0]["added_rs"],rows[0]["sizing_rs"]), (-13000,0,0))
+        self.assertIn("omitted originals", rows[0]["note"])
+        self.assertNotIn("Refused trades", rows[0]["note"])
         self.assertEqual(sum(r["status"]=="Excluded" and r["delta_rs"] is None for r in rows),3)
         # Twenty books that made no trade on either side: the rule changed nothing, and they are one observation.
         quiet = [r for r in rows if r["status"]=="No effect"]

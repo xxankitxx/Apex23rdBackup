@@ -1,6 +1,6 @@
 """24 Dec: the daily live scorecard. Read-only, run after the close:
 
-    py -3.13 -m apex.conductor.scorecard [DAY] [--data DIR] [--no-save | --after-close]
+    py -3.13 -m apex.conductor.scorecard [DAY] [--data DIR] [--no-save | --after-close | --interim]
 
 --after-close is the launcher's post-shutdown review. It also writes the session
 analysis, continuity records and compact Progress dashboard under conductor/evolution.
@@ -9,8 +9,9 @@ DAY defaults to the latest day the live account has a journal for. It reads the 
 data/paper/<account>_<DAY>.jsonl (and data/learning/days.jsonl for the turned-away signals), prints a plain-language
 scorecard and saves it as data/conductor/scorecards/scorecard_<DAY>.md and .json.
 
-It never imports the engine or apex.config (config makes folders on import); the data folder is APEX_DATA, else
-<repo>/data, else --data. The only files it writes are the two scorecard files and read_days.json beside them: the
+Importing this module does not load the engine or config. A review reads the calendar from config.
+The data folder is --data, else APEX_DATA, else the loaded config or <repo>/data. The plain ledger
+writes its dated scorecard, round settings record and read_days.json: the
 totals of the earlier days' journals, so that a finished day is read once and not again every evening. A journal whose
 size or time changed, or any change of this file, is read afresh; deleting read_days.json is always safe.
 
@@ -62,6 +63,10 @@ def default_data_dir():
     env = os.environ.get("APEX_DATA")
     if env:
         return env
+    # Respect a data directory already established in an embedding process.
+    configured = getattr(sys.modules.get("apex.config"), "DATA_DIR", None)
+    if configured:
+        return str(configured)
     return os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data")
 
 
@@ -647,14 +652,21 @@ def build(day=None, data_dir=None, cache=None):
         except Exception:
             review = None
     if not review:
-        spec = rounds.shown(day)
+        spec, dates = rounds.shown(day), []
         try:
             if day >= rounds.ROUNDS[0]["from"]:
                 from .evolution_round import window
-                spec = window(day)[0]
+                spec, dates = window(day)
         except Exception:
             pass
         review = rounds.standing(spec, slim, day)
+        if day >= rounds.ROUNDS[0]["from"]:
+            # An unreconciled journal tally is never a formal result, even on session 20.
+            review.update(review_pending=True, over=False, passed=[], leader=None, leader_ahead_rs=None)
+            if dates:
+                review["done"] = len(dates)
+            for row in review["rows"]:
+                row["passed"] = False
     # 5. the verdict
     verdict = _verdict_part("Live account", live) + " " + _verdict_part("The live rules of 23 December on the same day", base)
 
@@ -734,28 +746,67 @@ def _round_lines(r):
         return []
     name = lambda a: book_names.name(a) if a != LIVE else "Live account"
     L = [f'## The round: {r["name"]}, session {r["done"]} of {r["sessions"]} (from {r["from"]})', ""]
+    if r.get("recovery_pending"):
+        return L + ["Today's review is saved. Earlier sessions still need reconciliation. "
+                    "The round decision is withheld until recovery completes.", ""]
+    if r.get("review_pending"):
+        return L + ["Reconciliation pending or unavailable. No candidate can be named from the plain ledger.", ""]
     if not r["done"]:
         return L + ["Not begun yet. The live account stays as it is for the whole round; the challengers below are only counted.",
                     "", "Challengers: " + "; ".join(name(x["account"]) for x in r["rows"]) + ".", ""]
+    if not r["over"]:
+        left = r["sessions"] - r["done"]
+        if "eligible_days" in r:
+            L.append(f'{r["eligible_days"]} of {r["done"]} scheduled live sessions eligible. '
+                     f'{r["clean_days_needed"]} matched days needed by the end.')
+            L.extend(f"- {reason}" for reason in r["issues"])
+            L.extend(f"- {name(x['account'])} · {reason}" for x in r["rows"] for reason in x["issues"])
+        L.append(f"{left} sessions left. Read the comparisons once, after the last session.")
+        if left <= rounds.WARN_LAST and not r.get("next_registered"):
+            L.append("**The next round is not registered yet.** The same policies will repeat by default.")
+        return L + [""]
+    if r.get("eligible_days") == 0:
+        return L + ["No eligible live days. No result can be reported.", *r.get("issues", []), ""]
     L += [f'Live account over the round: {rupees(r["live_net_rs"])} after charges, {r["live_trades"]} trades, '
           f'{r["live_losing_days"]} losing day{"s" if r["live_losing_days"] != 1 else ""}, '
-          f'{r["live_runners"]} trade{"s" if r["live_runners"] != 1 else ""} of +{rounds.RUNNER_PCT:.0f} % or more. '
-          "It is not changed during a round.", ""]
+          f'{r["live_runners"]} trade{"s" if r["live_runners"] != 1 else ""} of +{rounds.RUNNER_PCT:.0f} % or more.', ""]
     if r.get("rules_changed"):
         L += ["**The settings of the round's accounts changed on " + ", ".join(r["rules_changed"]) +
               ".** The days before and after are not one test; say so when the round is read.", ""]
     if "eligible_days" in r:
         L += [f'{r["eligible_days"]} of {r["done"]} scheduled live sessions eligible. Challenger comparisons use matched days only.',
-              "A missing, partial, unreconciled or version-mismatched day prevents an affected account from passing.", ""]
+              f'At least {r["clean_days_needed"]} clean matched sessions are required. '
+              "Missing, incomplete or incompatible dates are excluded.", ""]
         L.extend(f"- {reason}" for reason in r.get("issues", []))
+        L.extend(f"- Owner recorded a policy change · {reason}" for reason in r.get("rebaselined", []))
         L += ["", "| Account | Full depth on both sides | Best-quote legs | Largest booked fall | Missed live runners |",
               "|---|---:|---:|---:|---:|"]
         for x in [dict(r["live_risk"], account=LIVE, trades=r["live_trades"]), *r["rows"]]:
             L.append(f'| {name(x["account"])} | {x["depth_trades"]}/{x["trades"]} | {x["touch_legs"]} | '
                      f'{rupees(x["drawdown_rs"], 2, sign=False)} | {x["lost_runners"]} |')
-        L += ["", "Booked drawdown uses after-charge closes. It cannot measure an intervening unrealized low.", ""]
+        L += ["", "Booked drawdown uses after-charge closes. It cannot measure an intervening unrealized low.",
+              "Six screens select candidates only. A concern blocks two-round confirmation. With any estimated fills, "
+              f'confirmation needs at least {rounds.MIN_DIFFERENT} differing days without estimates and a lead '
+              "averaging at least ₹10 per differing day on that subset. The adjusted 5% gate assumes independent "
+              "days and symmetric differences. It can miss rare runners or mislead when losses cluster. "
+              "Power for the actual books is unknown. The adjustment covers one round only.",
+              "The worst-loss tolerance is 10% of the matched live daily median absolute deviation, "
+              "bounded at ₹10 and ₹1,000. This is a materiality convention.",
+              "Estimated-leg price sensitivities charge both accounts. Only the 25 bp case gates confirmation. "
+              "The other rates illustrate sensitivity, without predicting executable cost.", ""]
         for x in r["rows"]:
+            if not x["tests"]["days"]:
+                L.append(f'- {name(x["account"])} · too few differing days to decide between the accounts.')
             L.extend(f'- {name(x["account"])} · {reason}' for reason in x["issues"])
+            L.extend(f'- {name(x["account"])} · {reason}' for reason in x.get("guard_notes", []))
+            if x.get("execution_unverified"):
+                L.append(f'- {name(x["account"])} · whole-position execution unverified on one or both accounts.')
+            if x.get("stress_table"):
+                L.append(f'- {name(x["account"])} · price sensitivities · ' + " · ".join(
+                    f'{p["bps"]} bp → {rupees(p["ahead_rs"],2)}' for p in x["stress_table"]))
+            if x.get("adjusted_pct") is not None:
+                L.append(f'- {name(x["account"])} · paired sign-flip confirmation gate across all challengers '
+                         f'{x["adjusted_pct"]:.6g}%. Assumes independent days and symmetric differences.')
         L.append("")
     L += ["| Challenger | Days | Better than live | Worse | Same | Losing days | Trades | Trades of +20 % or more | Ahead of live | Ahead without its best day | Tests passed |",
           "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
@@ -771,15 +822,11 @@ def _round_lines(r):
         L.append(("Trades with a best-quote estimate on at least one leg · " if "eligible_days" in r
                   else "Trades whose result was estimated, not read from fills: ") +
                  "; ".join([f'Live account {r["live_estimated"]}'] * bool(r["live_estimated"]) + [f"{a} {n}" for a, n in est]) + ".")
-    if r["over"]:
-        L.append("**The round is over.** " + ("Passed every test: " + ", ".join(name(a) for a in r["passed"]) +
-                                               ". Making one of them the live account is the owner's decision."
-                                               if r["passed"] else "No challenger qualified for review. The live account stays."))
-    else:
-        left = r["sessions"] - r["done"]
-        L.append(f'{left} session{"s" if left != 1 else ""} to go. Nothing is read into this table before then.')
-        if left <= rounds.WARN_LAST and not r.get("next_registered"):
-            L.append("**The next round is not registered yet.** Its challengers need an account and a written rule before this one ends.")
+    L.append("**The round is over.** " + ("Candidates passing all six screens · " + ", ".join(name(a) for a in r["passed"]) +
+                                           ". Check concerns and seek independent confirmation. Any change is the owner's decision."
+                                           if r["passed"] else "No challenger qualified for review. The live account stays."))
+    if r.get("confirmed"):
+        L.append("Repeated in the next comparison · " + ", ".join(name(a) for a in r["confirmed"]))
     if r.get("next"):
         L += ["", "Waiting for the next round: " + "; ".join(f"{what} ({who}, {d})" for d, who, what in r["next"]) + "."]
     if "eligible_days" in r:
@@ -790,6 +837,8 @@ def _round_lines(r):
 def render(card):
     day, tf = card["day"], card["true_fill"]
     L = [f"# Scorecard {day}", "", card["verdict"], ""]
+    if card.get("interim"):
+        L[2] = "Interim ledger at an early stop. No final session result."
     L += [f"Figures for this day: {card['basis']}. Every account starts each day with {rupees(START_CAPITAL, sign=False)}, all in.", ""]
 
     L += ["## 1. Today, account by account", ""]
@@ -890,7 +939,7 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
-    day, data_dir, do_save, after_close = None, None, True, False
+    day, data_dir, do_save, after_close, interim = None, None, True, False, False
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -901,28 +950,38 @@ def main(argv=None):
             do_save = False
         elif a == "--after-close":
             after_close = True
+        elif a == "--interim":
+            interim = True
         elif a in ("-h", "--help"):
             print(__doc__)
             return 0
         else:
             day = a
         i += 1
+    if interim and (not day or not data_dir or after_close or not do_save):
+        raise SystemExit("--interim requires a dated plain ledger with an explicit data folder")
     if after_close:
         if not day or not do_save:
             raise SystemExit("--after-close requires an explicit completed DAY and saving enabled")
         from apex import config
+        from datetime import date
         now = config.now_ist()
         today = now.date().isoformat()
+        if not config.is_trading_day(date.fromisoformat(day)):
+            raise SystemExit("No scheduled session on this date")
         if (day > today or (day == today and (now.hour, now.minute) < config.MARKET_CLOSE)
                 or (config.is_trading_day(now.date()) and config.MARKET_OPEN <= (now.hour, now.minute) < config.MARKET_CLOSE)):
             raise SystemExit("Progress review only runs outside the session on a closed day")
     cache = load_cache(data_dir)
     before = dict(cache)
     card = build(day, data_dir, cache)
+    if interim:
+        card.update(interim=True, live_reconciled=False)
 
     def finish(announce=True):
         rnd = rounds.shown(card["day"])
-        if do_save and rnd and card.get("round") and "eligible_days" not in card["round"]:
+        if (do_save and not interim and rnd and card.get("round") and not card["round"].get("review_pending")
+                and "eligible_days" not in card["round"]):
             rec = rounds.stamp(data_dir or default_data_dir(), rnd, card["day"])
             card["round"]["rules_changed"] = [c["day"] for c in (rec or {}).get("changes", [])]
         text = render(card)
@@ -937,22 +996,62 @@ def main(argv=None):
 
     # The ordinary scorecard is written FIRST. The Progress review is the slower, newer step; if it fails,
     # is killed or runs out of time, the day's scorecard and the record strip are already safe.
-    finish()
+    # A manual rerun must not downgrade a completed scorecard before a conflicting
+    # settings record has been checked. Only replace that report on a successful review.
+    protected = False
+    if do_save and card["day"] >= rounds.ROUNDS[0]["from"]:
+        try:
+            path = os.path.join(data_dir or default_data_dir(), "conductor", "scorecards",
+                                f'scorecard_{card["day"]}.json')
+            with open(path, encoding="utf-8") as f:
+                previous = json.load(f)
+            protected = (previous.get("day") == card["day"] and "eligible_days" in (previous.get("round") or {}))
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+    if protected:
+        print(f'Existing reviewed scorecard retained for {card["day"]} pending reconciliation.')
+    else:
+        finish()
     if after_close:
         base = data_dir or default_data_dir()
         try:
             from .evolution import publish, missed_days
-            for earlier in missed_days(base, card["day"]):
-                # A session whose review never ran is filled in from its intact journals, oldest first.
+            # Snapshot the recovery list before the current review closes an old window.
+            # Even a stalled earlier journal must not consume today's publication budget.
+            try:
+                missing = missed_days(base, card["day"])
+            except Exception as exc:
+                print(f"Progress review backlog unavailable ({type(exc).__name__}: {exc})")
+                missing = []
+
+            def publish_today(defer_close=False):
+                # Settle yesterday's evidence before deciding the prior window.
+                opts = {"defer_close": True} if defer_close else {}
+                card["round"], dashboard = publish(base, card, **opts)
+                if defer_close:
+                    card["round"] = dict(card["round"], recovery_pending=True, review_pending=True,
+                                         over=False, passed=[], confirmed=[], rows=[], leader=None, leader_ahead_rs=None)
+                card["live_reconciled"] = dashboard["live"]["valid"]
+                finish(announce=False)
+                print(f'Progress review published for {day} · {len(dashboard["issues"])} evidence notices', flush=True)
+
+            try:
+                publish_today(defer_close=bool(missing))
+            except Exception as exc:
+                print(f"Progress review failed for {day} ({type(exc).__name__}: {exc}). The plain ledger is retained.", flush=True)
+            for earlier in missing:
                 try:
-                    publish(base, build(earlier, data_dir, cache))
-                    print(f"Progress review filled in for {earlier}")
+                    old = build(earlier, data_dir, cache)
+                    old["round"], dashboard = publish(base, old, late=True)
+                    old["live_reconciled"] = dashboard["live"]["valid"]
+                    save(old, render(old), data_dir)
+                    print(f"Progress review filled in for {earlier}", flush=True)
                 except Exception as exc:
                     print(f"Progress review for {earlier} not filled in ({type(exc).__name__}: {exc})")
-            card["round"], dashboard = publish(base, card)
-            card["live_reconciled"] = dashboard["live"]["valid"]
-            finish(announce=False)
-            print(f'Progress review published for {day} · {len(dashboard["issues"])} evidence notices')
+            if missing:
+                # Re-read the matched dates now that new comparison days are available.
+                # A crash here still leaves today's first report in place.
+                publish_today()
         except Exception as exc:
             print(f"Progress review failed ({type(exc).__name__}: {exc}). The scorecard above is saved; "
                   f"run the review again with: py -3.13 -m apex.conductor.scorecard {day} --after-close")

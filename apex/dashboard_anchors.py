@@ -11,7 +11,7 @@ import statistics
 import time
 
 from . import config, fsutil
-from .option_swings import OptionSwings, prominent
+from .option_swings import GAP, OptionSwings, prominent
 
 
 def prior_day(day):
@@ -274,6 +274,57 @@ class Anchors:
         self.end, self.pivots, self.last_save = -1, [], 0.
         self.version, self.items = None, []
         self.swings = OptionSwings()
+        self._pivot_path = self.folder / ("observer_pivots_"+day+".jsonl")
+        self._pivot_loaded = False
+        self._pivot_saved = -1
+
+    def _saved_minutes(self, expiry):
+        """Bounded day journal. An incomplete last write cannot create a bar."""
+        last = -1
+        try:
+            with self._pivot_path.open("rb") as src:
+                for _ in range(config.FO_BAR_CAPACITY*3):
+                    line = src.readline(256*1024)
+                    if not line or len(line)>=256*1024:
+                        break
+                    if not line.endswith(b"\n"):
+                        continue
+                    try:
+                        packet = json.loads(line)
+                    except (ValueError, RecursionError):
+                        continue
+                    if not (isinstance(packet, list) and len(packet)==5 and
+                            packet[:3]==[1, self.day, expiry] and type(packet[3]) is int
+                            and last<packet[3]<config.FO_BAR_CAPACITY):
+                        continue
+                    last = packet[3]
+                    yield last, packet[4]
+        except OSError:
+            return
+
+    def _sample_swings(self, elapsed, expiry, generation, samples, wide):
+        minute, second = divmod(int(elapsed), 60)
+        active = self.persist and expiry and 0 <= elapsed < config.FO_BAR_CAPACITY*60
+        if active and not self._pivot_loaded:
+            self._pivot_loaded = True
+            self.swings.recover(expiry, generation, minute, self._saved_minutes(expiry))
+            self._pivot_saved = minute-1
+        result = self.swings.update(elapsed, expiry, generation, samples, self.closes[self.prev], wide)
+        # After GAP seconds no additional valid bar can close for minute-1.
+        # This runs only in the independent writer. No retry or lock on the
+        # market path, and no snapshot of the whole day on each observation.
+        if active and second > GAP and minute-1 > self._pivot_saved:
+            self._pivot_saved = minute-1
+            bars = self.swings.closed_minute(minute-1)
+            if bars:
+                try:
+                    packet = json.dumps([1,self.day,expiry,minute-1,bars],allow_nan=False,separators=(",",":"))
+                    with self._pivot_path.open("a", encoding="utf-8", newline="\n") as out:
+                        # A torn line at restart must not swallow the next good one.
+                        out.write("\n"+packet+"\n")
+                except (OSError, ValueError, TypeError):
+                    pass   # Keep the observation. A missed checkpoint leaves a hole on restart.
+        return result
 
     def view(self, now, active, far, future, expiry, future_exp, *, marks=None):
         end = int((now-self.open)//60)
@@ -414,6 +465,11 @@ class Anchors:
             if not buys[0][1] or not sells[0][1]:
                 continue
             depth[name]=dict(stamp=ds,received=received,volume=ttq,bids=buys,asks=sells)
+            if kind == "opt" and k == f"NIFTY|OPT|{expiry}|{name}":
+                # This independent observer cannot identify the held position.
+                # Every validated front-week option ladder carries its registry
+                # id. The consumer selects only the exact held contract.
+                depth[name]["rowId"] = i
         return dict(markets=markets,depth=depth,oi=interest,oiClock="field",monthly=self.month,terms=terms)
 
     def sample(self, table):
@@ -426,7 +482,7 @@ class Anchors:
             self.version = v
             # Depth-room changes can update the registry while all option
             # identities remain stable. OptionSwings tracks token and expiry
-            # per contract and resets its full history on primary reconnect.
+            # per contract. Reconnects cut timing continuity, not completed bars.
         if int(table.c("feed_state"))!=2:
             self.swings.interrupt("feed not live")
             return None
@@ -454,8 +510,7 @@ class Anchors:
             if obs[4] != self.month:
                 marks.pop("FUT",None)
             result.update(marks=marks, generation=generation)
-            result["swings"] = self.swings.update(now-self.open,obs[3],generation,samples,
-                                                  self.closes[self.prev],wide)
+            result["swings"] = self._sample_swings(now-self.open,obs[3],generation,samples,wide)
             result["common"] = self.swings.common(int((now-self.open)//60),result["future"]["pivots"])
             try:
                 result["context"] = self.market_context(snap,stable,now,obs[3])

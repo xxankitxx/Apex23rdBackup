@@ -52,13 +52,18 @@ function checks(){
   assert.match(active,/read once, after session 20/);assert.match(active,/1 missing/);
   assert.match(active,/Positive net profit/);assert.match(active,/Previous rounds/);
   assert.doesNotMatch(active,/₹3,375|₹2,034|₹855|₹411|Yes<\/b>|No<\/b>|Day by day|Candidate/);
-  const over={...sample.round,over:true,done:20,passed:['Book A'],rows:[{...row,luck_pct:3.1,estimated_pct:36.8,status:'Candidate · confirm next round'}]};
+  const over={...sample.round,over:true,done:20,passed:['Book A'],rows:[{...row,sign_flip_pct:3.125,adjusted_pct:15.625,estimated_pct:36.8,execution_unverified:true,depth_days:2,guard_notes:['Worst loss grew.'],status:'Candidate · review concerns'}]};
   const closed=render({...sample,round:over},'round');
-  assert.match(closed,/Candidate · Book A · must be ahead again next round/);
+  assert.match(closed,/Six tests passed · Book A · objections block confirmation/);
   assert.match(closed,/−₹3,375\.60/);assert.match(closed,/−₹2,034\.57/);assert.match(closed,/Missed or below 20% · 1/);assert.match(closed,/3 live entries/);
-  assert.match(closed,/−₹411\.52/);assert.match(closed,/on both accounts/);assert.match(closed,/Not one of the six tests/);
-  assert.match(closed,/no better than the live account · 3\.1%/);assert.match(closed,/36\.8% of this account/);
-  assert.match(render({...sample,round:{...over,confirmed:['Book A']}},'round'),/Ahead two rounds running · Book A · your decision/);
+  assert.match(closed,/−₹411\.52/);assert.match(closed,/on both accounts/);assert.match(closed,/25 bp test gates confirmation/);
+  assert.match(closed,/3\.125% raw · 15\.625% adjusted/);assert.match(closed,/36\.8% of this account/);
+  assert.match(closed,/Execution unverified · 2 days/);assert.match(closed,/Worst loss grew/);
+  assert.match(render({...sample,round:{...over,confirmed:['Book A']}},'round'),/Two matching rounds · Book A · review execution/);
+  const slots=render({...sample,round:{...sample.round,scheduled_days:['2026-12-29','2026-12-30'],eligible_dates:['2026-12-30']},
+      trend:[{day:'2026-12-30',valid:true,net_rs:1}]});
+  assert.match(slots,/ev-box-gap" title="29 Dec 2026 · not counted".*ev-box-gain" title="30 Dec 2026/);
+  assert.match(render({...sample,live:{...sample.live,valid:true},round:{...sample.round,done:0}}),/Pre-round/);
   assert.match(render({...sample,round:{...over,passed:[]}},'round'),/No challenger passed/);
   // the glance row: trust badge, estimated-price badge, one box per session of the round, a fold for the rest
   const top=render({...sample,live:{...sample.live,valid:true},trend:[{day:'2026-12-24',valid:true,net_rs:5},{day:'2026-12-29',valid:true,net_rs:3234.57},{day:'2026-12-30',valid:true,net_rs:-10},{day:'2026-12-31',valid:false}]});
@@ -73,6 +78,8 @@ function checks(){
   assert.match(render({...sample,cases:[{kind:'Review',title:'Sold the 25300 PE and the 25250 CE'}]},'cases'),/25300 PUT and the 25250 CALL/);
   assert.match(render(sample,'cases'),/−₹3,500\.12/);
   assert.match(render(sample,'scores'),/2 for, 1 against/);
+  const clean=render({...sample,metrics:[{label:'Rule refusal · regime: quant veto (falling knife: domino z -3.15 < -1.50)'}]},'scores');
+  assert.match(clean,/Idle periods and refused signals/);assert.match(clean,/directional pressure -3.15 below -1.50/);assert.doesNotMatch(clean,/quant veto/);
   assert.match(render({...sample,metrics:[{group:'score_history',name:'AVWAP',for_net:'₹+2,345.60 (2)',against_net:'₹-5.90 (1)'}]},'scores'),/−₹5\.90 \(1\)/);
   assert.match(render({...sample,cases:[{kind:'Review',title:'NIFTY|OPT|2026-12-29|25400|PE'}]},'cases'),/25400 PUT · 29 Dec 2026/);
   assert.match(render(sample,'next'),/S\/R extremes/);
@@ -116,6 +123,7 @@ async function transfer(){
 }
 
 async function browser(){
+  assert.ok(process.env.EV_SNAPSHOT,'Browser certification requires an explicit archived EV_SNAPSHOT');
   const {chromium}=require('playwright');
   const browser=await chromium.launch({headless:true,executablePath:process.env.UI_CHROME||undefined,
     args:['--disable-background-networking','--disable-extensions','--disable-gpu','--disable-sync','--no-first-run']});
@@ -127,7 +135,10 @@ async function browser(){
     // Load real markup and panel navigation only, without app.js, the trading page URL or any network source.
     const layout=read('index.html').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*>/gi,'');
     await page.setContent(layout.replace('</head>',()=>'<style>'+css.map(read).join('\n')+'</style></head>'));
-    const fixture=process.env.EV_SNAPSHOT?JSON.parse(fs.readFileSync(process.env.EV_SNAPSHOT,'utf8')):sample;
+    const bytes=fs.readFileSync(process.env.EV_SNAPSHOT);
+    const fixture=JSON.parse(bytes);
+    assert.ok(fixture.live?.valid && fixture.shadow?.length===24 && fixture.scores?.length===7);
+    console.log('Archived snapshot',fixture.day,require('node:crypto').createHash('sha256').update(bytes).digest('hex'),'Chromium',browser.version());
     await page.evaluate(({fixture,source,names,navigation})=>{
       window.fetch=async (url)=>{if(url!=='/api/evolution')throw Error('Unexpected request');return {ok:true,json:async()=>fixture}};
       new Function('window',names)(window);
@@ -140,6 +151,15 @@ async function browser(){
     await page.waitForSelector('.ev-more');
     await page.locator('.ev-more > summary').click();          // the details are folded until asked for
     await page.waitForSelector('.ev-nav');
+    await page.evaluate(day=>{
+      const real=Date.now;
+      Date.now=()=>Date.parse(day+'T10:00:00+05:30')+2*86400000;
+      document.dispatchEvent(new Event('visibilitychange'));
+      const age=document.querySelector('[data-review-age]').textContent;
+      Date.now=real;
+      if(age!=='Report is 2 days old')throw Error('Age did not advance on an unchanged report. '+age);
+    },fixture.day);
+    await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
     assert.ok(await page.evaluate(()=>document.querySelector('#evolution').getBoundingClientRect().top >=
       document.querySelector('header.bar').getBoundingClientRect().bottom-1),'Progress jump should clear the sticky market header');
     await page.locator('#liveJump').focus();
@@ -164,6 +184,10 @@ async function browser(){
           document.querySelectorAll('#evolution details').forEach(node=>node.open=true);
           const box=document.querySelector('#evolution'), rect=box.getBoundingClientRect();
           const cell=box.querySelector('td');
+          if(innerWidth>=1100)for(const td of box.querySelectorAll('table[aria-label="Revised books against originals"] tbody td:nth-child(2)')){
+            const range=document.createRange(); range.selectNodeContents(td);
+            if(range.getClientRects().length>1)throw Error('Split result label '+td.textContent);
+          }
           if(cell && innerWidth<700 && getComputedStyle(cell).display!=='grid')throw Error('Mobile row labels run into their values');
           return [...box.querySelectorAll('*')].filter(el=>{
             const b=el.getBoundingClientRect();

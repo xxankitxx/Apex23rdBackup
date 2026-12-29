@@ -336,3 +336,45 @@ def test_swing_sums_saved_at_the_close_carry_exactly_into_later_sessions(tmp_pat
     b.view(close-10, {CE: (100., 3000.)}, {}, None, EXP, None)
     saved = json.loads((tmp_path/("observer_close_"+day+".json")).read_text())
     assert saved["swings"][CE][0][:2] == ["high", "09:25"] and saved["options"][CE] == [100., 3000.]
+
+
+def test_d229_restart_keeps_observed_swings_but_resets_all_timing(tmp_path):
+    def make(persist=True):
+        return av.Anchors("2026-12-28", tmp_path, tmp_path, persist=persist)
+
+    def sample(a, slot, token=123, volume=None):
+        rows = {CE: (token, spike(slot, CE), 100., volume or (slot+1)*10.)}
+        return a._sample_swings(slot+.25, EXP, 3, rows, rows)["days"]["25000|CE"]
+
+    source = make()
+    for slot in range(16*60+10):
+        live = sample(source, slot)
+    assert len(list(source._saved_minutes(EXP))) == 16
+    assert not list(source._saved_minutes("2027-01-05"))
+    with source._pivot_path.open("ab") as out:
+        out.write(b'[1,"2026-12-28",')
+    recovered = make()
+    row = sample(recovered, 20*60+20)
+    assert row["sig"] == live["sig"] and row["sig"][0]["t"] == "09:25"
+    assert row["sig_at"] == live["sig_at"] == "09:31"
+    assert row["holes"] == 4 and row["breaks"] == 1 and "stages" not in row
+    # Never stitch a different token, a reset volume series or a backup reader.
+    assert sample(make(), 20*60+20, token=456)["bars"] == 0
+    assert sample(make(), 20*60+20, volume=15)["bars"] == 0
+    assert sample(make(False), 20*60+20)["bars"] == 0
+    for slot in range(20*60+21, 22*60+9):
+        row = sample(recovered, slot)
+    assert row["bars"] == 17 and row["holes"] == 5
+    assert row["stages"]["span"] == 1 and row["sig"][0]["t"] == "09:25"
+    assert len(list(recovered._saved_minutes(EXP))) == 17
+    assert sample(make(), 23*60+1)["bars"] == 17
+
+
+def test_d229_recovery_rejects_bad_and_future_candles():
+    sw = OptionSwings()
+    good = [103, 98, 100, 101, 200, 20000, 10000, 60, True, 100]
+    wrong = [[CE, 1, 0, good[:j]+[bad]+good[j+1:]]
+             for j, bad in [(0, 90), (3, None), (4, float("inf")), (7, 44), (9, 700)]]
+    sw.recover(EXP, 2, 2, [(0, wrong), (1, [[CE, 1, 1, good]]), (2, [[PE, 1, 2, good]])])
+    assert list(sw.days) == [CE] and list(sw.days[CE].bars) == [1]
+    assert sw.view(2)["days"] == {}  # no current live sample yet

@@ -92,6 +92,7 @@
     <div class="sr-ledger">
       <div class="sr-heading">
         <h2 id="srHistoryTitle">Support &amp; resistance · ranked scores</h2>
+        <button id="srRankMode" type="button" aria-pressed="false" hidden>Rank by points</button>
         <span id="srCoverage"></span>
         <span id="srHistoryState">Waiting for data</span>
       </div>
@@ -128,6 +129,7 @@
         <span>Strength out of 100</span>
         <span>— missing, stale or clock ahead</span>
         <details><summary>How to read</summary>
+          <p>Rank by points uses the score × coverage × 15 / 100. A smaller reading with broad coverage can outrank a larger thin reading. Raw scores and points have separate top fives. The paper book uses raw scores. Both lists require at least 20% coverage.</p>
           <p>The highest positive and lowest negative Nifty scores are ranked separately, after 09:15 and before 15:00 IST. Each distinct score counts once, with its first timestamp, spot and futures. A zero belongs to neither list. The current score above continues updating after the rankings freeze.</p>
           <p>The optional futures level and its strength describe the tested support or resistance at that moment. Options can also contribute, even when the futures level is unavailable. The signed score combines futures and option premium evidence from −100 to +100. Coverage shows how much of the 15 available points has evidence. A strong score with little coverage contributes very little. None of these numbers is a win probability.</p>
           <p>After the 15:30 cash close only verified, unexpired derivatives can update the score. Spot then stays blank. Only observed scores count. Missing data can hide an extreme. Times describe the observations received by the displayed source.</p>
@@ -190,7 +192,7 @@
           <div id="insCall" role="group" aria-label="One total and one call"></div>
           <details id="insHow"><summary>How to read this</summary>
             <ul>
-              <li><b>Total score</b>: the average of the readings that have something to say, from −100 (against this option) to +100 (for it).</li>
+              <li><b>Total score</b> runs from −100 (against this option) to +100 (for it). Each answer has a fixed share of the total, one ninth while holding or one sixth while flat. Missing answers leave that share unearned.</li>
               <li><b>With a trade on</b>: HOLD is +20 or more, AGAINST is −20 or less, SPLIT is in between. <b>With none</b>: TAKE, STAY AWAY, NO CLEAR LEAD. The word waits 10 seconds near a line; the number never waits.</li>
               <li>It is not proven to pick winners, and it buys and sells nothing. The trade’s own exit rules decide.</li>
             </ul>

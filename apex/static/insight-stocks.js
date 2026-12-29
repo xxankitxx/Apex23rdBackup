@@ -205,7 +205,10 @@
     const invalid=()=>{roster=null;return null;};
     const dated=x=>typeof x==='string' && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
       Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0,10)===x;
-    if(!b || !dated(b.asof) || !dated(b.verified) || b.asof>b.verified || b.verified>day ||
+    // D229 publishes the date of the actual weight file, never a claim of
+    // live weight verification. Still validate the original dated packets.
+    const file=b?.weights_source==='dated_csv';
+    if(!b || !dated(b.asof) || b.asof>day || (!file && (!dated(b.verified) || b.asof>b.verified || b.verified>day)) ||
        !b.stream || !Array.isArray(b.stocks) || b.stocks.length!==50) return invalid();
     const seen=new Set(), primary=new Map(), rows=[], ids=new Set(), ambiguous=new Set();
     for (const e of s.eq||[]) if(e?.sym) {
@@ -233,8 +236,8 @@
     }
     if(Math.abs(weight-100)>.001) return invalid();
     if(packet && !gens.has(b.stream))gens.set(b.stream,gen);
-    if(roster?.stream!==b.stream || roster?.asof!==b.asof || roster?.verified!==b.verified)
-      roster={day,stream:b.stream,asof:b.asof,verified:b.verified,resolved:b.resolved,
+    if(roster?.stream!==b.stream || roster?.asof!==b.asof || roster?.verified!==b.verified || roster?.weights_source!==b.weights_source)
+      roster={day,stream:b.stream,asof:b.asof,verified:b.verified,weights_source:b.weights_source,resolved:b.resolved,
         stocks:b.stocks.map(([sym,w,group])=>[sym,w,group])};
     // A mapped name, a fresh price and a matched return are three different facts.
     const observer=cashStatus(b===roster?null:s.published_s-b.made,b.status,candles,fallback);
@@ -244,8 +247,9 @@
     const lateNames=new Set();
     if(packet && b.cash_health && typeof b.cash_health==='object')
       for(const sym of seen) if(Array.isArray(b.cash_health[sym]) && b.cash_health[sym][3]==='stale')lateNames.add(sym);
-    return {rows,observer,late,lateNames,mapped:Number.isInteger(b.resolved)?b.resolved:null,asof:b.asof,
-      summary:`${alive?b.status:'Candle feed stale'} · ${b.resolved}/50 mapped · ${candles} candles · ${fallback} primary quotes. Weights as of ${b.asof}.`};
+    const weightDays=file?(Date.parse(day)-Date.parse(b.asof))/86400000:null;
+    return {rows,observer,late,lateNames,weightDays,mapped:Number.isInteger(b.resolved)?b.resolved:null,asof:b.asof,
+      summary:`${alive?b.status:'Candle feed stale'} · ${b.resolved}/50 mapped · ${candles} candles · ${fallback} primary quotes. Weights as of ${b.asof}.${file?' Static file, '+weightDays+' calendar days old. No live weight verification.':''}`};
   }
 
   function cashStatus(age,status,candles,fallback){
@@ -299,7 +303,7 @@
       at:s.published_s, quotes, omitted:rows.size-quotes.size, summary:full?.summary, observer:full?.observer,
       feed, late:full ? full.late : null, lateNames:full?.lateNames || null,
       missing:[...rows.keys()].filter(k=>!quotes.has(k)),
-      listed, mapped:full ? full.mapped : rows.size, asof:full?.asof,
+      listed, mapped:full ? full.mapped : rows.size, asof:full?.asof,weightDays:full?.weightDays,
       fut:fut ? s.fut_ltp : null, futAt:fut ? s.published_s-s.fut_trade_age_s : null,
       spot:positive(s.spot) && fresh(s.spot_range?.age) ? s.spot : null
     };
@@ -726,7 +730,7 @@
     const badges=[];
     const count=moves.size, scoredN=score ? score.byWeight.length : 0;
     const since=cutAt==null ? null : t-cutAt, kept=score?.kept||0;
-    badges.push({text:`${count}/50 scored · ${Number(weight1.toFixed(1))}% weight`,
+    badges.push({text:`${count}/50 scored · ${Number(weight1.toFixed(1))}% weight${finite(frame.weightDays)?' · static weights '+frame.weightDays+'d old':''}`,
       tone:weight1>=90?'plus':count?'need':'quiet'});
     badges.push({text:`${frame.mapped??'?'} mapped · ${frame.quotes.size} fresh · ${count} matched 1m · ${full} full 15m`,tone:'quiet'});
     if(score) badges.push({text:`Weight 1m ${Number(horizons[0].toFixed(1))}% · 4m ${Number(horizons[1].toFixed(1))}% · 10m ${Number(horizons[2].toFixed(1))}%`,tone:'quiet'});

@@ -342,7 +342,7 @@ class Comparison:
             issues.append("The comparison is more than three seconds behind the engine.")
         coverage = list(self.coverage)
         if self.outages or self.long_steps or self.dropped or self.torn or self.packet_errors:
-            coverage.append(f"Shared input diagnostics · {self.outages} feed outages · {self.long_steps} "
+            coverage.append(f"Shared input diagnostics · {self.outages} engine guard interruptions · {self.long_steps} "
                             f"steps over 1 s · {self.dropped} recorder drops · {self.packet_errors} "
                             f"packet errors · {self.torn} unstable rows. Check coverage before drawing conclusions.")
         return dict(day=self.day, start=self.start, asof=self.now_dt.strftime("%H:%M:%S"), written_at=time.time(),
