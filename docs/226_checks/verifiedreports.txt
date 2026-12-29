@@ -1,0 +1,15 @@
+2026-12-24 elapsed 9.25 net 18631.08 health {'slow_pct': 0.18, 'worst_ms': 1531.85, 'gaps': 138, 'age_rejected': 13, 'observers': 1, 'blackout_min': 3.083} costs {'entry_rs': -1199.25, 'exit_rs': -123.5, 'charges_rs': 1320.67, 'losers_rs': 15517.66, 'giveback_rs': 14489.87, 'idle_min': 225.6, 'far_buys': 0}
+cases [('Runner', 20810.44), ('Win', 13338.3), ('Loss', -13463.87), ('Reversal', -2053.79)]
+observer {'workers': 2, 'before': 0, 'fills': 0, 'sales': 0, 'graded_before': 0, 'held': 4661, 'graded': 4401, 'closed': 4, 'missing_bid': 0, 'bid_samples': 2702, 'marked_trades': 4, 'latest_bid_at': '12:15:57', 'sampled_drawdown_rs': 38551.59, 'longest_gap_s': 22.423, 'outside_band': 0, 'counter_max': {'gaps': 138, 'ageRejected': 13}}
+evidence [('5m', 2901, 16), ('15m', 1212, 3)]
+outside {'rows': 104, 'distinct': 21, 'positive': 11, 'negative': 10, 'other': 0, 'sources': 8, 'median_pct': 0.06} idle median None
+2026-12-28 elapsed 16.66 net 13870.18 health {'slow_pct': 1.75, 'worst_ms': 1068.26, 'gaps': 4250, 'age_rejected': 137, 'observers': 10, 'blackout_min': 3.859} costs {'entry_rs': 5772.0, 'exit_rs': 396.5, 'charges_rs': 1157.82, 'losers_rs': 25160.99, 'giveback_rs': 12034.34, 'idle_min': 253.0, 'far_buys': 2}
+cases [('Win', 16032.28), ('Loss', -11473.16), ('Loss', -13687.83), ('Runner', 22998.89)]
+observer {'workers': 11, 'before': 4, 'fills': 0, 'sales': 3, 'graded_before': 3, 'held': 3824, 'graded': 2193, 'closed': 4, 'missing_bid': 4, 'bid_samples': 2698, 'marked_trades': 4, 'latest_bid_at': '11:09:32', 'sampled_drawdown_rs': 30629.34, 'longest_gap_s': 34.015, 'outside_band': 1427, 'counter_max': {'gaps': 4250, 'ageRejected': 137}}
+evidence [('5m', 3042, 15), ('15m', 771, 2)]
+outside {'rows': 134, 'distinct': 47, 'positive': 26, 'negative': 21, 'other': 0, 'sources': 8, 'median_pct': 0.66} idle median 0.0
+days/2026-12-24.json 13453 427a3cbcf297efc2cac69a078204c053499f225dd28707d4aa214cd3631604f9
+days/2026-12-28.json 27078 075c9df1e8e185255b94304040b6bb63bdf250db188765339a394c8d3d8db758
+reviews/2026-12-24.json 68627 34acd579b77392866b4757836fc333eab2674f9cb7d0877856d21fbc151c07ed
+reviews/2026-12-28.json 105705 d3355505d7d268e682e04a0763effcd89267f83eb37881dcce36b7e96dc607ac
+latest.json 42004 c192243a8458a60938c112043e5a6ff33b76d00fa092e9c467c3151659502413

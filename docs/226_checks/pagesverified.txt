@@ -1,0 +1,8 @@
+........................................................................ [ 73%]
+..........................E                                              [100%]
+=================================== ERRORS ====================================
+_________ ERROR at teardown of test_entry_label_and_forecast_headings _________
+the test session touched the LIVE data tree: D:\ApexOptions\data\conductor\evolution\days\2026-12-24.json, D:\ApexOptions\data\conductor\evolution\days\2026-12-28.json, D:\ApexOptions\data\conductor\evolution\latest.json, D:\ApexOptions\data\conductor\evolution\reviews\2026-12-24.json, D:\ApexOptions\data\conductor\evolution\reviews\2026-12-28.json
+=========================== short test summary info ===========================
+ERROR tests/test_ui_layout.py::test_entry_label_and_forecast_headings - Faile...
+98 passed, 1 error in 100.00s (0:01:40)

@@ -1,0 +1,42 @@
+..............F......................................................... [ 73%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+_______________________ test_page_script[flows171.cjs] ________________________
+
+script = 'flows171.cjs'
+
+    @pytest.mark.parametrize("script", OWN)
+    def test_page_script(script):
+        node = shutil.which("node")
+        if not node:
+            pytest.skip("node is not on this machine")
+        run = subprocess.run([node, os.path.join(HERE, script)], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                             timeout=600, cwd=os.path.dirname(HERE))
+>       assert run.returncode == 0, (run.stdout[-3000:] + "\n" + run.stderr[-3000:])
+E       AssertionError: 
+E         CE s=>s.heroes.push({...hero(s)})
+E         D:\ApexOptions\tests\flows171.cjs:47
+E           try{fn();cases++;}catch(e){console.error(label);throw e;}
+E                                                           ^
+E         
+E         TypeError: Cannot read properties of null (reading 'observerHeld')
+E             at prepare (D:\ApexOptions\apex\static\insight-flows.js:1160:12)
+E             at evaluate (D:\ApexOptions\apex\static\insight-flows.js:1211:40)
+E             at read (D:\ApexOptions\tests\flows171.cjs:31:15)
+E             at D:\ApexOptions\tests\flows171.cjs:68:18
+E             at test (D:\ApexOptions\tests\flows171.cjs:47:7)
+E             at Object.<anonymous> (D:\ApexOptions\tests\flows171.cjs:65:5)
+E             at Module._compile (node:internal/modules/cjs/loader:1929:14)
+E             at Object..js (node:internal/modules/cjs/loader:2060:10)
+E             at Module.load (node:internal/modules/cjs/loader:1651:32)
+E             at Module._load (node:internal/modules/cjs/loader:1443:12)
+E         
+E         Node.js v24.22.1
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Program Files\\nodejs\\node.EXE', 'D:\\ApexOptions\\tests\\flows171.cjs'], returncode=1, s...nal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n\nNode.js v24.22.1\n").returncode
+
+tests\test_page_scripts.py:37: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_page_scripts.py::test_page_script[flows171.cjs] - Assertion...
+1 failed, 97 passed in 79.91s (0:01:19)
