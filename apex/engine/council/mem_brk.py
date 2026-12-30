@@ -28,10 +28,10 @@ Evidence (research/setups16dec, memory owner-memory-break-avwap-setups), stated 
 A shadow book in no pool: it trades on paper beside the others and the account never sees it."""
 import json
 import os
-import sys
 from datetime import date, timedelta
 
 from ... import config
+from .. import enginelog
 
 PATH = os.path.join(config.LEARN_DIR, "fall_levels.json")
 N = dict(LAST_MIN=4, VOL_X=5.0, SL=0.10, ARM=0.15, LOCK=0.10, HOLD_S=3600, MIN_DELTA=0.50, MAX_AGE_DAYS=4, MIN_PX=10.0, LATE_S=5)
@@ -39,13 +39,7 @@ N = dict(LAST_MIN=4, VOL_X=5.0, SL=0.10, ARM=0.15, LOCK=0.10, HOLD_S=3600, MIN_D
 
 def _say(msg):
     """One line in the engine's log, only inside a running engine (a test or a study prints nothing)."""
-    if "apex.engine_main" not in sys.modules and not str(getattr(sys.modules.get("__main__"), "__file__", "")).endswith("engine_main.py"):
-        return
-    try:
-        from ...engine_main import log
-        log(msg)
-    except Exception:
-        pass
+    enginelog.say(msg)                                    # 30 Dec: the old import loaded a second engine module; every line was lost
 
 
 def prev_session(day):

@@ -1,0 +1,10 @@
+/* 30 Dec: Memory break panel. Nothing under 12 px. */
+.mb-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.mb-card { border: 1px solid rgba(148, 163, 184, .25); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.mb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mb-top h3 { margin: 0; font-size: 15px; }
+.mb-state { font-size: 13px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.mb-state[data-s="armed"] { color: #fbbf24; } .mb-state[data-s="holding"] { color: #38bdf8; }
+.mb-line { margin: 6px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.mb-line.up b { color: #34d399; } .mb-line.down b { color: #f87171; }
+.mb-note, .mb-foot { opacity: .8; } .mb-rec { font-weight: 600; }

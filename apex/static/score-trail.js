@@ -118,14 +118,17 @@
   const reach = v => { let m = 0; for (const e of v.b) m = Math.max(m, Math.abs(e[2]), Math.abs(e[3])); return m > 80 ? 100 : m > 60 ? 80 : m > 40 ? 60 : 40; };
   // The words of the line, apart from the drawing so that they can be tested. final: the trade is sold.
   function words(v, final) {
-    if (!v) return { since: '', plain: '', way: 0, back: final ? 'No line was kept' : 'The line starts at the purchase', dir: 0, ends: '', x0: '', x1: '' };
+    if (!v) return { since: '', plain: '', way: 0, back: final ? 'No line was kept' : 'Waiting for a trade score', dir: 0, ends: '', x0: '', x1: '' };
     const s = v.start, way = s ? Math.sign(s.change) : 0;
     // One arrow on this line, the last minute (`back`). The change since the purchase is a plain signed number beside it (`plain`), with no arrow and
     // no colour, so the two can never point two ways. `since` is the whole sentence, with the total it started from: it stands under the pointer.
     const plain = !s ? 'Waiting for all the answers' : (sg(s.change) || '0') + (!s.atStart ? ' since ' + hm(s.at) : s.at - v.tin <= CFG.once ? ' since bought' : s.full ? ' since the first full score' : ' since the first score');
     const since = !s ? plain : (way ? plain : plain.replace(/^0/, 'No change')) + ' (was ' + (sg(s.v) || '0') + (s.n !== v.n ? ' on ' + s.n + ' answers' : '') + ')';
     const quiet = final || v.old || v.back == null, dir = quiet || Math.abs(v.back) < CFG.still ? 0 : Math.sign(v.back);
-    const back = final ? 'Final' : v.old ? 'No new total' : v.back == null ? (v.held < 2 * CFG.back ? 'Just bought' : '') :
+    // A tab may have opened well into an existing trade. With too few
+    // comparable samples, describe the chart, not a new account event.
+    const back = final ? 'Final' : v.old ? 'No new total' : v.back == null ?
+      (v.held <= CFG.late ? 'Just bought' : 'No 1 min comparison') :
       dir ? `${dir > 0 ? '▲' : '▼'} ${Math.abs(v.back)} in the last minute` : '● Steady for a minute';
     const range = v.observed;
     return { since, plain, way, back, dir, ends: range ? `high ${sg(range.high)} · low ${sg(range.low)}` : s ? `high ${sg(v.hi.v)} · low ${sg(v.lo.v)}` : '',

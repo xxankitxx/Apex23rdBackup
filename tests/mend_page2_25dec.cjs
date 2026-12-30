@@ -88,14 +88,14 @@ test('panels 10 246 RECORDER STOPPED, FROZEN and FEED SLOW MODE reach the header
 });
 test('panels 10 246, K6-11 the 1 s timer turns the light red for these reasons and whenever the page says the data stands still',()=>{
   const dot={className:''},lat={textContent:''};let stale=false,S={feed:'LIVE'};const ages=[],rh={bad:''};let tick=null;
-  let quotePaints=0,extraPaints=0;
-  new Function('$','ages','S','renderHealth','isStale','fmt','setInterval','paintQuoteStrip','paintQuoteExtras',cut('setInterval(() => {\n  const el = $("lat"), dot = $("dot");','// D-103: data health'))
-    (id=>id==='dot'?dot:lat,ages,S,rh,()=>stale,fmt,f=>{tick=f;},()=>{quotePaints++;},()=>{extraPaints++;});
+  let atmPaints=0;
+  new Function('$','ages','S','renderHealth','isStale','fmt','setInterval','renderAtm',cut('setInterval(() => {\n  const el = $("lat"), dot = $("dot");','// D-103: data health'))
+    (id=>id==='dot'?dot:lat,ages,S,rh,()=>stale,fmt,f=>{tick=f;},()=>{atmPaints++;});
   ages.push(40,60,50);tick();A.equal(dot.className,'live');
   ages.push(40,60,50);rh.bad='Recorder stopped';tick();A.equal(dot.className,'bad');
   tick();A.equal(dot.className,'bad');rh.bad='';tick();A.equal(dot.className,'warn');      // no prices this second
   ages.push(40);stale=true;tick();A.equal(dot.className,'bad');A.equal(ages.length,0);
-  A.equal(quotePaints,5);A.equal(extraPaints,5);
+  A.equal(atmPaints,5);
 });
 
 // ---- the word beside the light (K2-5, K6-12, K2-10, panels 10 and 246)
@@ -183,7 +183,7 @@ test('K2-1 a page opened while the engine is away takes the last publication of 
 test('K2-6 after every connection of the price stream the list of options is read again',()=>{
   let ws,loads=0,retried='';
   const api=new Function('WebSocket','location','loadInstruments','retry',
-    'let REGV=7,loading=false,tickDown=false;const tries={ticks:3},tickQ=[{v:7}];'+cut('function tickSampleAt(', 'function onTick(')+
+    'let S=null,REGV=7,loading=false,tickDown=false;const QUOTE_MS=4500,tries={ticks:3},tickQ=[{v:7}];'+cut('function tickSampleAt(', 'function onTick(')+
     'return {connectTicks,info:()=>[REGV,tries.ticks,tickQ.length,tickDown]};')
     (class {constructor(){ws=this;}},{host:'local.invalid'},()=>{loads++;return {finally(){}};},name=>{retried=name;});
   api.connectTicks();ws.onopen();A.deepEqual(api.info(),[-2,0,0,false]);

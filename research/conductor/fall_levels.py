@@ -115,6 +115,18 @@ def levels(S):
     return out
 
 
+def highs(S):
+    """{"strike|rr": the session's highest last traded price}. 30 Dec (mem_day): a fall two or three sessions old still
+    counts only if no session since then traded back to its top."""
+    out = {}
+    for j, K in enumerate(S["K"]):
+        for r, rr in ((0, "CE"), (1, "PE")):
+            h = S["mh"][:, j, r]
+            if np.isfinite(h).any():
+                out[f"{int(K)}|{rr}"] = round(float(np.nanmax(h)), 2)
+    return out
+
+
 def prev_source(day, src=SRC, extract=True):
     """The file holding, for session `day`, the contracts the NEXT session trades: the day's own weekly, or next
     week's when `day` is its expiry day. (path, expiry) or (None, why)."""
@@ -144,7 +156,7 @@ def build(out=None, src=SRC, extract=True):
             print(d, exp)
             continue
         S = load(p)
-        made[d] = {"asof": d, "expiry": exp, "levels": levels(S), "avwap": avwap_facts(S)}
+        made[d] = {"asof": d, "expiry": exp, "levels": levels(S), "high": highs(S), "avwap": avwap_facts(S)}
     for a, b in zip(days, days[1:]):
         if a in made:
             rec["days"][b] = made[a]

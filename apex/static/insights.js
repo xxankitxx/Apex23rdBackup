@@ -29,14 +29,26 @@
   let lastStamp=null, arrived=0, menuKey='';
   let painted=-Infinity,queued=null,paintKey='';
   // The sale line lives outside the score host: a pause or the original view never hides it, its age just grows.
-  const saleBox=el('saleLine'); let sale=null, saleClock=null;
+  const saleBox=el('saleLine'); let sale=null, saleClock=null, saleFrame=null, bidPreview=null, saleView=null;
   // Seconds on the market clock: the last publication's own time plus the time since it came.
   const clockNow=()=>saleClock?saleClock.t+(performance.now()-saleClock.p)/1000:NaN;
+  function bidNow(s){
+    const t=clockNow(),received=window.ApexTrade?.marketTime?.(s,Date.now());
+    return Number.isFinite(received)?Math.max(t,received):t;
+  }
   function saleTick() {
     if(!model?.saleLine) return;
-    const s=state, held=s?.mode==='live' && !!s.pos;
-    const v=model.saleLine(sale,held?s:null,held?frame?.pack:null,clockNow());
+    const s=state, held=s?.mode==='live' && !!s.pos && s.phase!=='CLOSED' && s.feed!=='DONE';
+    // One contract per publication. No fetching, work on raw ticks, new
+    // timers or rescoring. The depth can still arrive if the observer stalls.
+    if(saleFrame!==s){
+      saleFrame=s;bidPreview=null;
+      if(held)try{bidPreview=window.ApexHeldSale?.(s);}catch{/* the published sale remains independent */}
+    }
+    const v=model.saleLine(sale,held?s:null,held?frame?.pack:null,held?bidNow(s):NaN,bidPreview,
+      held?window.ApexTrade?.bidSample?.(s.pos):null);
     sale=v.keep;
+    saleView=v.view;
     if(!saleBox) return;
     saleBox.hidden=!held;
     text(saleBox,v.text);
@@ -188,7 +200,8 @@
     const row=(name,p)=>`<div class="sr-event">${cell(name+' · '+(p.quality*100).toFixed(1)+'% covered',tag(p.value,(p.value>0?'+':'')+p.value.toFixed(2)))}${cell('Time · IST',esc(p.clock))}${cell('Nifty spot',srPrice(p.spot))}${cell('Futures',srPrice(p.fut))}</div>`;
     set(target,`<div class="sr-head"><strong>Support &amp; resistance · daily high and low</strong><span>${stage} · ${span}</span></div>`+
       (r?`<div class="sr-events">${row('Highest',r.high)}${row('Lowest',r.low)}</div>`+
-        '<div class="sr-key">Nifty direction · + bullish, − bearish · first occurrence · after 09:15 and before 15:00 IST</div>':
+        '<div class="sr-key">All measured scores, including below 20% coverage · + bullish, − bearish · first occurrence · after 09:15 and before 15:00 IST'+
+        (Number.isFinite(r.high.spot)&&Number.isFinite(r.low.spot)?'':' · Unavailable spot = no verified spot at capture')+'</div>':
         `<div class="sr-key">${h>='15:00:00'?'No eligible readings recorded':'Waiting for the first tested level'} · only observed scores count</div>`)+
       (issue?'<div class="sr-key"><strong class="ins-need">'+esc(issue)+'</strong></div>':''));
   }
@@ -370,12 +383,13 @@
       const all=model.SWITCH?.SOLD_BOOKS_COUNT===true, v=data?.agree;
       if(Array.isArray(v?.agree) && Array.isArray(v?.disagree) && v.agree.length+v.disagree.length){
         const size=list=>all?list.length:list.filter(r=>r?.held===true).length;
-        return sentence('Book comparisons show '+size(v.agree)+' on the same side and '+size(v.disagree)+' opposite'+
-          (all?', including any that already sold.':' among positions still open.'));
+        return [all?'Wider set incl. sold':'Wider set · open',
+          'Book comparisons show '+size(v.agree)+' on the same side and '+size(v.disagree)+' opposite'+
+          (all?', including any that already sold.':' among positions still open.')];
       }
       const peers=a.context?.peers?.rows;
       if(!all || !Array.isArray(peers))return null;
-      return sentence('Conductor peers show '+peers.filter(r=>r.state==='for').length+' on the same side and '+peers.filter(r=>r.state==='against').length+' opposite.');
+      return ['Conductor only','Conductor peers show '+peers.filter(r=>r.state==='for').length+' on the same side and '+peers.filter(r=>r.state==='against').length+' opposite.'];
     }
     if(id==='sidewatch'){
       if(x==null)return sentence('The paired option charts have no current signal for this expiry.');
@@ -674,6 +688,29 @@
     shelve(at);
   }
   const signOf=x=>x>.05?'with':x<-.05?'against':'neither';
+  // Reuse the expanded panel's purchase-checked member classifier. This is
+  // display context only, separate from the broader "Other books" score.
+  // Capture once per state publication, never on a price repaint.
+  let peerStrip=null;
+  function conductorPeers(s) {
+    const p=s?.pos;
+    if(!p || p.mark_stale || s.champion!=='conductor')return null;
+    try {
+      const group=model?.peerView?.(s);
+      if(!group || !['complete','partial'].includes(group.state) || group.src!==p.src ||
+         !Array.isArray(group.rows) || !group.rows.length || group.rows.length!==group.expected)return null;
+      const rows=group.rows.map(r=>{
+        const label={for:'In favour',against:'Against',neutral:'Neutral',unavailable:'Unavailable'}[r.state];
+        const position=r.pending?'pending':r.rr?r.strike+' '+(r.rr==='CE'?'CALL':'PUT'):'';
+        return Object.freeze({tone:r.state,text:[label,model.bookName(r.book),position].filter(Boolean).join(' · ')});
+      });
+      // Same fill token as ApexTrade. An insight event can reach the card
+      // before its replacement trade frame on a source/plan transition.
+      const purchase=JSON.stringify([p.key,p.t_in,p.trigger_t,p.src,p.source_instance,p.exit_plan]);
+      return Object.freeze({at:s.published_s,src:p.src,key:p.key,fill:p.t_in,units:p.qty,purchase,
+        declared:group.declared,rows:Object.freeze(rows)});
+    } catch { return null; }
+  }
   function viewNow() {
     const s=state, p=s?.pos||null, now=clockNow(), closed=s?.phase==='CLOSED'||s?.feed==='DONE';
     const bad=!!p && !!(p.unresolved||p.adjustment||p.stale), leg=p?{strike:p.strike,side:p.rr}:pick;
@@ -717,7 +754,12 @@
     const cash=typeof s?.now==='string' && s.now.slice(11,16)>='15:30';
     const track=p && !cash && state1==='live' && stockTrack?.key===key ? stockTrack:null;
     const event=track?.event, drivers=stockDrivers(track,now);
-    const ours=!!sale && !!p && !bad && !closed && sale.key===JSON.stringify([p.key,p.t_in,p.qty]), sAge=ours?age(sale.at):null;
+    const ours=!!saleView && !!p && !p.unresolved && !p.adjustment && !closed && saleFrame===s;
+    const saleAge=ours&&Number.isFinite(saleView.at)?bidNow(s)-saleView.at:null;
+    const shownSale=ours?{...saleView,ageMs:saleAge==null?null:Math.ceil(1000*saleAge)}:null;
+    if(shownSale?.state==='live' && (!Number.isFinite(saleAge)||saleAge<0||saleAge>model.SALE.fresh_s)){
+      shownSale.state='old';shownSale.net=null;shownSale.reason='Depth out of date';
+    }
     const o=!p&&!closed&&pick?.other?memory.get(model.steadyKey(s,pick.other)):null, oFresh=o&&Number.isFinite(o.at)&&age(o.at)<=5;
     return Object.freeze({key:closed||bad?null:key,held:!!p,fill:Number.isFinite(p?.t_in)?p.t_in:null,strike:leg?.strike??null,side:leg?.side??null,
       expiry:p?.expiry||s?.w0||null,at:has?m.at:null,ageMs:old==null?null:Math.round(1000*old),state:state1,
@@ -725,11 +767,12 @@
       word:!has||state1==='old'?'':said?said.badge:'TOO FEW ANSWERS',tone:said&&fresh?words[said.bucket]||'none':'none',
       answered:has?m.call.n:m?.part?.[0]??0,possible:has?m.call.of:m?.part?.[1]??(p?NINE.length:NINE.length-NOT_FLAT.size),thin:has?!!m.depth?.thin:false,note:line,
       lo:has&&m.depth?one(m.depth.lo):null,hi:has&&m.depth?one(m.depth.hi):null,
-      rows,sale:ours?{net:sale.net,units:sale.units,of:sale.qty,ageMs:sAge==null?null:Math.round(1000*sAge),state:sAge!=null&&sAge<=(model.SALE?.fresh_s??3)?'live':'old',est:sale.est}:null,
+      rows,sale:shownSale,
       cost:has&&m.cost&&(p?m.cost.rs!=null:m.cost.inOut!=null&&state1==='live')?m.cost:null,avwap:has&&m.steps?m.steps.map(x=>({label:x.label,state:x.state})):[],
       stocks:said1('stocks',closed||cash?'Cash market closed at 15:30':'Waiting for the stocks'),queue:said1('queue',closed?'Session closed':'Waiting for order changes'),
       ...(event && now>=event.at && now<=event.validUntil ? {stockEvent:{...event,ageMs:Math.round(1000*(now-event.at))}}:{}),
       ...(drivers?{stockDrivers:drivers}:{}),
+      ...(p && peerStrip && !paused && !bad && !closed ? {peers:peerStrip}:{}),
       levels:has?mem(m.levels):null,oi:has?mem(m.oi):null,tilt:has?mem(m.tilt):null,
       other:oFresh?{strike:pick.other.strike,side:pick.other.side,shown:whole(o.share.total),word:o.call.n>=callCfg.min?o.said.badge:'TOO FEW ANSWERS',tone:o.call.n>=callCfg.min?words[o.said.bucket]||'none':'none'}:null});
   }
@@ -1259,12 +1302,16 @@
     else return;
     try{remember();}catch{ /* the last kept answer stands */ }
     try{steadyNow();}catch{ /* the reading itself is unaffected */ }
-    delayedPaint();announce();
+    // A matched observer may supply the first full ladder, or contradict the
+    // previous one, between two state publications. Update the held estimate
+    // before painting the evidence fold, without waiting for the age timer.
+    if(s.pos)try{saleTick();}catch{ /* the preceding bid still ages */ }
+    announce();delayedPaint();
   }
   function update(s,interactive=false) {
     try {
       if (!s) return;
-      state=s; host.hidden=classic;
+      state=s; peerStrip=conductorPeers(s); host.hidden=classic;
       if(!srScope || srScope!==[s.mode,s.now?.slice(0,10),s.w0].join('/'))dayLevels(s);
       if(s.now && Number.isFinite(s.published_s)) restore(s);
       if(Number.isFinite(s.gateway_time_s??s.published_s)) saleClock={t:s.gateway_time_s??s.published_s,p:performance.now()};

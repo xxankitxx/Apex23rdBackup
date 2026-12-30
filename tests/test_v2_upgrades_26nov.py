@@ -16,7 +16,7 @@ from apex.engine.trade_conviction import compute_trade_conviction, get_live_hold
 
 def test_config_validate_clean_and_variant_count():
     assert config.validate() == []
-    assert len(config.VARIANTS) == 165      # +1 conductor_pl (24 Dec, docs/189); +3 conductor_pf, conductor_p4, conductor_pp (23 Dec, docs/187); +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec); +conductor_cxe (15 Dec); +conductor_c9s (13 Dec); +conductor_cy, conductor_p1 (12 Dec); +noise_brk (2 Dec, shadow)
+    assert len(config.VARIANTS) == 166      # +1 conductor_pl (24 Dec, docs/189); +3 conductor_pf, conductor_p4, conductor_pp (23 Dec, docs/187); +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec); +conductor_cxe (15 Dec); +conductor_c9s (13 Dec); +conductor_cy, conductor_p1 (12 Dec); +noise_brk (2 Dec, shadow)
 
 
 def test_conviction_no_false_armed_claims_and_honest_plans():
@@ -201,7 +201,7 @@ const sandbox = {
   location: { host: "localhost:8000" },
   getComputedStyle: () => ({ getPropertyValue: () => "#000000" }),
   WebSocket: class { constructor() {} },
-  Intl, Math, Number, String, Array, Object, JSON, Map, Date, Promise,
+  Intl, Math, Number, String, Array, Object, JSON, Map, Date, Promise, AbortController, performance,
   fetch: async () => ({ json: async () => ({ version: 2, items: [{ id: 10, key: "NIFTY|FUT" }] }) }),
   setTimeout, clearTimeout, setInterval, clearInterval,
   put: () => {},        // 28 Dec: the header strip's writer, defined further down the page than this extract reaches

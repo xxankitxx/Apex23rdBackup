@@ -13,13 +13,14 @@ let n=0;const test=(name,fn)=>{n++;try{fn();}catch(e){console.error('FAIL',name,
 function page(){
   const els={},$=id=>els[id]??={textContent:'',dataset:{}};
   const code=[...['nil','NFC','NF','fmt','sgn','tone','validPrice','put','QUOTE_MS','recentQuote'].map(line),cut('const H = {','const hms ='),
-    cut('const STRADDLE_WORD','function renderHeader('),
-    'return {ATM,quotes,paintQuoteExtras,text:id=>$(id).textContent,data:id=>$(id).dataset};'].join('\n');
+    'const live={sourceSeen:Date.now()}, INST={7:{key:"NIFTY|OPT|2026-12-29|25500|CE"},8:{key:"NIFTY|OPT|2026-12-29|25500|PE"}}, idOf=key=>+Object.keys(INST).find(id=>INST[id]?.key===key)||-1;',
+    cut('function setAtmIds(','function renderHeader('),
+    'return {ATM,quotes,INST,paintQuoteExtras:s=>{setAtmIds(s);return paintQuoteExtras(s);},text:id=>$(id).textContent,data:id=>$(id).dataset};'].join('\n');
   const now=Date.now();
-  return new Function('$','ATM','quotes','tickDown','isStale',code)($,{ce:7,pe:8},{7:{at:now},8:{at:now}},false,()=>false);
+  return new Function('$','ATM','quotes','tickDown','isStale',code)($,{ce:7,pe:8},{7:{at:now,px:100},8:{at:now,px:120}},false,()=>false);
 }
 const hero=(id,iv,delta)=>({id,iv,delta,strike:25500,rr:id===7?'CE':'PE'});
-const base={now:'2026-12-29 11:16:54',w0:'2026-12-29',atm:25500,phase:'CTS'};
+const base={now:'2026-12-29 11:16:54',w0:'2026-12-29',atm:25500,phase:'CTS',spot:25500,spot_range:{age:0},mode:'live',feed:'LIVE'};
 
 test('each leg shows its own IV and delta, from the heroes row of the at-the-money contract',()=>{
   const g=page();g.ATM.ce=7;g.ATM.pe=8;
@@ -60,7 +61,7 @@ test('a figure that is not there is a dash, never an old one',()=>{
   assert.equal(g.text('topStraddle'),'—');
   g.paintQuoteExtras({...base,straddle:{atm:25500,px:250,vwap:null,state:'EXPANDING'}});
   assert.equal(g.text('topStraddle'),'250.00');assert.equal(g.text('topStraddleInfo'),'VWAP —');assert.equal(g.text('topStraddleState'),'');
-  g.ATM.ce=-1;g.paintQuoteExtras({...base,heroes:[hero(-1,9,.1),hero(7,12.3,.52)]});                           // contract not in the feed
+  delete g.INST[7];g.paintQuoteExtras({...base,heroes:[hero(-1,9,.1),hero(7,12.3,.52)]});                           // contract not in the feed
   assert.equal(g.text('topCEIv'),'IV — · Δ —');
 });
 test('stale, rolled or unavailable ATM legs cannot carry the last straddle or IV into the new header',()=>{
@@ -93,10 +94,10 @@ test('the page has the seven cells in order, every old id, and the new ones once
   const strip=html.slice(html.indexOf('<div class="quote-strip"'),html.indexOf('<div class="strip" id="strip">'));
   const ids=[...strip.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(ids,['topFut','topFutInfo','topFutRange','topStrike','topExpiry','topExpiryLeft','topCEHeld','topCE','topCEInfo','topCEIv',
-    'topPEHeld','topPE','topPEInfo','topPEIv','topIvCell','topIv','topIvInfo','topIvTag','topStraddle','topStraddleInfo','topStraddleState',
+    'topPEHeld','topPE','topPEInfo','topPEIv','topIvCell','topIv','topIvInfo','topModelStrike','topIvTag','topStraddle','topStraddleInfo','topStraddleState',
     'topSRJump','topSR','topSRInfo']);
   for(const id of ids) assert.equal(html.split(' id="'+id+'"').length,2,id+' twice');
-  assert.deepEqual([...strip.matchAll(/<small>([^<]+)/g)].map(m=>m[1].trim()),['Nifty futures','ATM strike','ATM call','ATM put','ATM IV','Straddle','Nifty S/R']);
+  assert.deepEqual([...strip.matchAll(/<small>([^<]+)/g)].map(m=>m[1].trim()),['Nifty futures','Spot ATM','ATM call','ATM put','Model ATM IV','Model straddle','Nifty S/R']);
   assert.equal((strip.match(/<(span|a) [^>]*class="qc |<a id="topSRJump"/g)||[]).length,7);
   assert.match(css,/\.bar \.quote-strip \{\s*grid-template-columns: 1\.2fr \.8fr 1\.15fr 1\.15fr \.85fr \.9fr \.95fr;/);
   assert.match(css,/font-variant-numeric: tabular-nums/);

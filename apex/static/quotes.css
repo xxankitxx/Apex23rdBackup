@@ -43,7 +43,11 @@
 #topIvCell[data-tone=up] #topIvInfo { color: var(--up); }
 #topIvCell[data-tone=down] #topIvInfo { color: var(--down); }
 /* POP / CRUSH: a filled badge. "Steady" stays plain. */
-#topIvCell .q-tag { padding: 0 8px; border-radius: 4px; font-weight: 700; letter-spacing: .04em; }
+#topModelStrike { color: var(--c-iv); }
+.bar .quote-strip :is(.qc-iv, .qc-straddle) small { letter-spacing: .015em; }
+.lad .k.atm::before { content: "SPOT"; }
+.lad .k.model-atm::after { content: "MODEL"; font: 700 12px/1 var(--num); color: var(--c-iv); }
+#topIvCell .q-tag { padding: 0 4px; border-radius: 4px; font-weight: 700; letter-spacing: .04em; }
 #topIvCell[data-kind=POP] .q-tag { background: var(--c-iv); color: var(--deep); }
 #topIvCell[data-kind=CRUSH] .q-tag { background: var(--down); color: var(--deep); }
 .bar .quote-strip small em {

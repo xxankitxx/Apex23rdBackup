@@ -96,3 +96,27 @@ def test_side_watch_feed_writes_clears_and_reads_back(rig, tmp_path):
     eng._sidewatch_feed(eng.ctx["now_s"] + 60.0, L, True)
     assert eng.sidewatch.st[(25200, "CE")] == 0 and eng.sidewatch.since[(25200, "CE")] == 0
     assert any("read back after the restart" in x for x in rig.lines)
+
+
+def test_memory_break_panel_is_written_by_the_whole_engine(rig, tmp_path, monkeypatch):
+    """30 Dec: both books reach the panel's file with their state; a replay never touches the record across days."""
+    from apex.engine import council, mempanel
+    monkeypatch.setattr(mempanel, "RECORD", str(tmp_path / "memory_record.json"))
+    council._DAYS.clear()                                                  # the tests above filled this same day's shared table
+    rig.warm(25300.0)
+    eng = rig.eng
+    assert "mem_day" in eng.books
+    _to(rig, "09:16:03", 25300.0)
+    L = council.shared_day(DAY, EXP)
+    eng._mb_m, eng._mb_busy = -1, False
+    eng._memory_feed(rig.now, L, True)
+    for _ in range(100):
+        if not eng._mb_busy:
+            break
+        __import__("time").sleep(0.02)
+    v = json.load(open(os.path.join(ipm.LIVE_DIR, ipm.live_name("memory_break")), encoding="utf-8"))
+    b = {r["book"]: r for r in v["books"]}
+    book = eng.books["mem_brk"]                                            # "done" when the first test's trade was read back
+    assert bool(book.pos) != bool(book.trades)
+    assert v["day"] == DAY and b["mem_brk"]["state"] == ("holding" if book.pos else "done") and b["mem_day"]["state"] in ("armed", "none", "holding")
+    assert any(x.startswith("mem_day: 2 unbroken falls") for x in rig.lines)

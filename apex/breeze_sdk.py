@@ -32,7 +32,10 @@ def ready(log=None, opener=None):
     if cfg is None or not hasattr(cfg, "SECURITY_MASTER_URL"):
         # The library reads its settings with a bare `import config` from its own folder. Load that file alone
         # under the same name first: importing the package itself would start the download.
-        spec = importlib.util.find_spec("breeze_connect")          # finds the folder, imports nothing
+        try:
+            spec = importlib.util.find_spec("breeze_connect")      # finds the folder, imports nothing
+        except ValueError:                                         # already loaded and without a file of its own (a
+            return ""                                              # stand-in in a test): there is nothing to look up
         if spec is None or not spec.submodule_search_locations:
             return ""
         path = os.path.join(list(spec.submodule_search_locations)[0], "config.py")

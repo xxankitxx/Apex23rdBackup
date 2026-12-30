@@ -20,7 +20,7 @@ from datetime import datetime
 import numpy as np
 
 from ... import config
-from .. import paper
+from .. import enginelog, paper
 
 N_ROWS = 6 * 3600 + 15 * 60 + 1          # 09:15:00 .. 15:30:00
 
@@ -152,12 +152,8 @@ class LiveDay:
                 if len(self.col) >= MAXC:
                     if not getattr(self, "_full_warned", False):     # 7 Nov: never drop contracts silently
                         self._full_warned = True
-                        try:
-                            from ...engine_main import log
-                            log(f"council LiveDay: {MAXC} option columns full on {self.day}; "
-                                f"{key[0]} {key[1]} and later contracts are not tracked")
-                        except Exception:
-                            pass
+                        enginelog.say(f"council LiveDay: {MAXC} option columns full on {self.day}; "
+                                      f"{key[0]} {key[1]} and later contracts are not tracked")
                     continue
                 c = self.col[key] = len(self.col)
                 new = True
@@ -491,8 +487,4 @@ class Adapter:
     def _warn(self, msg):
         self._warned += 1
         if self._warned <= 3:                                # at most three lines a day per book
-            try:
-                from ...engine_main import log
-                log(msg)
-            except Exception:
-                pass
+            enginelog.say(msg)

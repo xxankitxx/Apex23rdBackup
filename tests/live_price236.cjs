@@ -3,6 +3,7 @@
 // are supplied by this test. Run with --baseline PATH to compare a captured
 // apex/static directory. The source of every CSS file is the current working tree.
 // --options 8|150 sets generated quote width. --samples includes raw timings.
+// --moving changes every background premium too, so no repeating-price shortcut can dominate.
 // --trace instruments the NOW setter throughout the loop for rollback diagnosis.
 // domMs stops at the mutation microtask, frameLatencyMs at the first rAF where
 // the right text is present. Neither measures exchange transport or panel pixels.
@@ -56,7 +57,7 @@ async function run(browser,dir,label){
     await page.addInitScript(fixture,width);
     await page.goto(origin,{waitUntil:'load',timeout:10000});
     await page.waitForFunction(()=>window.fixture?.sockets?.state?.onmessage&&window.ApexLiveCard&&window.ApexTrade,null,{timeout:3000});
-    const result=await page.evaluate(async ({count,trace})=>{
+    const result=await page.evaluate(async ({count,trace,heldLast,moving})=>{
       const {data,sockets}=window.fixture;
       const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
       const settle=async()=>{await frame();await frame();};
@@ -81,6 +82,7 @@ async function run(browser,dir,label){
       const tile=k=>document.querySelector('#liveCard .lc-board li[data-k="'+k+'"]');
       const price=k=>tile(k)?.querySelector('b')?.textContent||null;
       const current=()=>({now:price('now'),best:price('best'),low:price('low'),label:tile('now')?.textContent,sold:price('sold'),
+        saleLabel:tile('sold')?.querySelector('small')?.textContent,
         status:ApexTrade.view().status,live:ApexTrade.view().state,at:ApexTrade.view().at,chance:ApexTrade.view().chance?.at});
       state();push([]);await settle();await settle();
       const first=current(),el=tile('now');
@@ -105,11 +107,11 @@ async function run(browser,dir,label){
       // ApexTrade is still waiting for the trailing calculation. Trace the
       // exact first rollback. Only --trace also instruments the measured loop.
       const figure=el.querySelector('b'),desc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
-      const rollbacks=[],priorLimit=Error.stackTraceLimit;
+      const rollbacks=[],setter=[],priorLimit=Error.stackTraceLimit;
       Error.stackTraceLimit=25;
       let expected='₹115.00',seen=false,since=performance.now(),iteration='score';
       Object.defineProperty(figure,'textContent',{configurable:true,get:desc.get,set(value){
-        if(value===expected)seen=true;
+        if(value===expected){if(!seen&&typeof iteration==='number')setter.push(performance.now()-since);seen=true;}
         else if(seen&&rollbacks.length<3)rollbacks.push({iteration,expected,value,elapsed:performance.now()-since,
           stack:new Error().stack.replaceAll(location.origin,'')});
         desc.set.call(this,value);
@@ -146,7 +148,8 @@ async function run(browser,dir,label){
         // simultaneous state refresh, as well as pure price packets.
         await wait(2+i%7);
         const px=110+(i%18),want='₹'+px.toFixed(2);
-        const payload=data.map((h,n)=>row(n?60+n:px,h.id));
+        const payload=data.map((h,n)=>row(n?60+n+(moving?(i%5)*.1:0):px,h.id));
+        if(heldLast)payload.push(payload.shift());
         const msg=JSON.stringify({v:12,gateway_time_s:tm(),r:payload});
         const got=performance.now();
         if(trace){expected=want;since=got;seen=false;iteration=i;}
@@ -215,18 +218,19 @@ async function run(browser,dir,label){
       return {first,visible,direct,extremes,spreadOnly,pendingRefresh,scoreRace,repeated,replaced,rollbacks,trace,after,late,stale,olderState,rapid,offBand,unchanged,changed,freshHero,paused,
         closed,again,preFill,second,reconnect,delayed,recovered,frames,queued,timings,mixed,
         dom,quoteOnly,immediate:immediate.filter(Boolean).length,
-        socket:new URL(sockets.ticks.url).search,dependencies:document.scripts.length};
-    },{count,trace:process.argv.includes('--trace')});
+        setter,heldLast,moving,socket:new URL(sockets.ticks.url).search,dependencies:document.scripts.length};
+    },{count,trace:process.argv.includes('--trace'),heldLast:process.argv.includes('--held-last'),moving:process.argv.includes('--moving')});
     const stats=a=>{
       const b=a.slice().sort((x,y)=>x-y);
       return [.5,.95,.99,1].map(q=>+b[Math.ceil(b.length*q)-1].toFixed(3));
     };
-    const {timings,frames,mixed,queued,dom,quoteOnly,...rest}=result;
+    const {timings,frames,mixed,queued,dom,quoteOnly,setter,...rest}=result;
     const hash=createHash('sha256');
     for(const name of [...assets.keys()].sort())hash.update(name+'\0').update(assets.get(name));
     const record={label,served:assets.size,sourceHash:hash.digest('hex'),browser:browser.version(),errors,...rest,...(timings&&{count,width,percentiles:[50,95,99,100],domMs:stats(dom),tickOnlyDOMms:stats(quoteOnly),
       frameLatencyMs:stats(timings),frameCount:stats(frames),mixedMs:stats(mixed),handlerMs:stats(queued)})};
-    if(process.argv.includes('--samples'))record.samples={timings,frames,queued,mixed,dom,quoteOnly};
+    if(setter?.length){record.firstSetterMs=stats(setter);record.written=setter.length;}
+    if(process.argv.includes('--samples'))record.samples={timings,frames,queued,mixed,dom,quoteOnly,setter};
     console.log(JSON.stringify(record));
     assert.deepEqual(errors,[]);
     const board=(v,n,h,l)=>{
@@ -237,7 +241,12 @@ async function run(browser,dir,label){
     board(record.extremes,111,147,87);
     assert.match(record.extremes.label,/Bid 110\.90.*Ask 111\.10/);
     assert.equal(record.first.chance,record.extremes.chance,'price-only event restamped probability');
-    assert.equal(record.extremes.sold,'—','last trade is not a full-size sale');
+    if(label==='updated'){
+      assert.equal(record.first.sold,'−₹1,234','975 at bid 99, entry 100 plus booked 50 and exit charges');
+      assert.equal(record.extremes.saleLabel,'LAST FULL BID','changed bid cannot support the old sale');
+      assert.equal(record.extremes.sold,record.first.sold,'last full-size sale remains visibly historical');
+      assert.equal(record.preFill.sold,'—','a new purchase cannot inherit the last bid');
+    }else assert.equal(record.extremes.sold,'—','last trade is not a full-size sale');
     assert.match(record.spreadOnly.label,/Bid 110\.75.*Ask 111\.25/);
     board(record.spreadOnly,111,147,87);
     assert.equal(record.spreadOnly.chance,record.extremes.chance);
@@ -274,7 +283,8 @@ async function run(browser,dir,label){
     return record;
   }finally{await page.close();}
 }
-(async()=>{
+module.exports={fixture};
+if(require.main===module)(async()=>{
   const browser=await chromium.launch({headless:true,executablePath:process.env.UI_CHROME||undefined,
     args:['--disable-background-networking','--disable-sync','--no-first-run','--disable-extensions']});
   try{

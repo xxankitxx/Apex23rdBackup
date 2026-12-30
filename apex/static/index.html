@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/static/sr-view.css">
 <link rel="stylesheet" href="/static/sr-paper.css">
 <link rel="stylesheet" href="/static/evolution.css">
+<link rel="stylesheet" href="/static/memory-break.css">
 </head>
 <body>
 <!-- 25 Dec 2026: one screen, one score (docs/188). The order below is the same with a trade on and with none:
@@ -64,22 +65,22 @@
   </div>
   <!-- 29 Dec: seven cells in one row, each a label, one large figure and one or two short lines. The implied volatility of the
        at-the-money call and put, the at-the-money volatility with its 5-minute change, and the straddle stand here again. -->
-  <div class="quote-strip" role="group" aria-label="Nifty futures, the at-the-money call and put with their implied volatility, the at-the-money volatility, the straddle and the Nifty support and resistance score.">
+  <div class="quote-strip" role="group" aria-label="Nifty futures, spot ATM call and put, model ATM strike, volatility and straddle, and Nifty support and resistance.">
     <span class="qc qc-fut" title="Nifty futures last traded price. Basis is futures minus spot when both feeds have recent packets. Under it the futures' high and low of today.">
       <small>Nifty futures</small><b id="topFut">—</b><span id="topFutInfo">Awaiting price</span><span id="topFutRange" class="q-more">H — · L —</span>
     </span>
-    <span class="qc qc-strike" title="The at-the-money strike and this week's expiry."><small>ATM strike</small><b id="topStrike">—</b><span id="topExpiry">Expiry pending</span><span id="topExpiryLeft" class="q-more">—</span></span>
-    <span class="qc qc-ce" title="At-the-money call last traded price. Bid and ask are from the latest received packet, not guaranteed fills. Under them its implied volatility (IV) and delta (Δ).">
+    <span class="qc qc-strike" title="Nearest 50-point strike to the latest verified Nifty spot. At the midpoint the lower strike wins. Both weekly contracts must be available."><small>Spot ATM</small><b id="topStrike">—</b><span id="topExpiry">Expiry pending</span><span id="topExpiryLeft" class="q-more">—</span></span>
+    <span class="qc qc-ce" title="Spot ATM call last traded price. Bid and ask are from the latest received packet, not guaranteed fills. Under them its implied volatility (IV) and delta (Δ).">
       <small>ATM call <em id="topCEHeld" hidden>Held</em></small><b id="topCE">—</b><span id="topCEInfo">Awaiting price</span><span id="topCEIv" class="q-more q-iv">IV — · Δ —</span>
     </span>
-    <span class="qc qc-pe" title="At-the-money put last traded price. Bid and ask are from the latest received packet, not guaranteed fills. Under them its implied volatility (IV) and delta (Δ).">
+    <span class="qc qc-pe" title="Spot ATM put last traded price. Bid and ask are from the latest received packet, not guaranteed fills. Under them its implied volatility (IV) and delta (Δ).">
       <small>ATM put <em id="topPEHeld" hidden>Held</em></small><b id="topPE">—</b><span id="topPEInfo">Awaiting price</span><span id="topPEIv" class="q-more q-iv">IV — · Δ —</span>
     </span>
-    <span class="qc qc-iv" id="topIvCell" title="Implied volatility at the money, its change over the last 5 minutes, and POP or CRUSH when that change is 1.0 or more.">
-      <small>ATM IV</small><b id="topIv">—</b><span id="topIvInfo">—</span><span id="topIvTag" class="q-more q-tag"></span>
+    <span class="qc qc-iv" id="topIvCell" title="Model ATM strike from the weekly forward estimate. The 5-minute IV comparison follows model ATM across strike changes. Current IV, its change, and POP or CRUSH when that change is 1.0 or more.">
+      <small>Model ATM IV</small><b id="topIv">—</b><span id="topIvInfo">—</span><span class="q-more"><span id="topModelStrike">—</span> <span id="topIvTag" class="q-tag"></span></span>
     </span>
-    <span class="qc qc-straddle" title="At-the-money straddle: the call plus the put. Under it the distance from its average price of today (VWAP) and whether it is expanding or compressing.">
-      <small>Straddle</small><b id="topStraddle">—</b><span id="topStraddleInfo">—</span><span id="topStraddleState" class="q-more"></span>
+    <span class="qc qc-straddle" title="Model ATM straddle at the model strike shown beside IV. The call plus the put. VWAP restarts when the model strike changes. Below are the distance from VWAP and whether it is expanding or compressing.">
+      <small>Model straddle</small><b id="topStraddle">—</b><span id="topStraddleInfo">—</span><span id="topStraddleState" class="q-more"></span>
     </span>
     <a id="topSRJump" href="#srHistory" data-state="waiting" title="Nifty support and resistance score. Jump to the five most positive and five most negative readings and the daily extremes.">
       <small>Nifty S/R</small><b id="topSR">—</b><span id="topSRInfo">Awaiting score</span>
@@ -241,12 +242,16 @@
       </div>
     </details>
     <details class="fold" id="fold-before">
-      <summary><b>Before a trade</b><span class="glance"><span data-glance="side">waiting</span> · held up: <span data-glance="hold">waiting</span></span></summary>
+      <summary><b>Before a trade</b><span class="glance"><span data-glance="side">waiting</span> · memory: <span data-glance="memory">waiting</span> · held up: <span data-glance="hold">waiting</span></span></summary>
       <div class="fold-in">
   <section class="swatch" id="swatch" aria-label="Side watch">
     <div class="sec-head"><h2>Side watch <small>the call and put charts against yesterday's average-price line · display only</small></h2><span id="swatchhint"></span></div>
     <div id="swatchbody"><p class="ph-none">Waiting for the session's first minute.</p></div>
     <details id="insWatch" hidden><summary>Anchor confirmations &amp; nearby levels<span id="insWatchStatus"></span></summary><div id="sessionWatch"></div><div id="insAnchors"></div><div id="insPositioning"></div></details>
+  </section>
+  <section class="memory" id="memory" aria-label="Memory break">
+    <div class="sec-head"><h2>Memory break <small>an option bursting back over a recent fall · two paper books</small></h2></div>
+    <div id="membody"><p class="ph-none">Waiting for the session's first minute.</p></div>
   </section>
   <section class="phold" id="phold" aria-label="Premium held up">
     <div class="sec-head"><h2>Premium held up <small>an option that costs more than last time the index stood here · display only</small></h2><span id="pholdhint"></span></div>
@@ -440,19 +445,19 @@
       <span class="sub"><span id="futchg"></span> <span id="dayrange" class="mist" title="Today's futures high and low"></span></span>
     </div>
 <div class="ht ht-opt ht-ce nodata" id="t-ce" title="This week's at-the-money call: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
-      <span class="lbl"><span class="atmw">ATM </span>CALL <span id="cek"></span></span>
+      <span class="lbl"><span class="atmw">SPOT ATM </span>CALL <span id="cek"></span></span>
     <b class="val" id="atmce">—</b>
     <span class="sub" id="cesub"></span>
     <span class="held-tag" id="ceheld" hidden>HELD</span>
   </div>
     <div class="ht ht-opt ht-pe nodata" id="t-pe" title="This week's at-the-money put: last traded price, straight from the tick stream. Below it the bid / ask, delta and IV.">
-    <span class="lbl"><span class="atmw">ATM </span>PUT <span id="pek"></span></span>
+    <span class="lbl"><span class="atmw">SPOT ATM </span>PUT <span id="pek"></span></span>
     <b class="val" id="atmpe">—</b>
     <span class="sub" id="pesub"></span>
     <span class="held-tag" id="peheld" hidden>HELD</span>
   </div>
-    <div class="ht ht-iv nodata" id="t-iv" title="Implied volatility of the at-the-money straddle, this week's expiry.">
-    <span class="lbl">ATM IV <span id="ivk"></span></span>
+    <div class="ht ht-iv nodata" id="t-iv" title="Implied volatility at the model ATM strike, this week's expiry.">
+    <span class="lbl">Model IV <span id="ivk"></span></span>
     <b class="val" id="atmiv">—</b>
     <span class="sub" id="ivsub"></span>
   </div>
@@ -484,6 +489,7 @@
 <script src="/static/insight-levels.js" defer></script>
 <script src="/static/insight-stocks.js" defer></script>
 <script src="/static/insight-flows.js" defer></script>
+<script src="/static/insight-research.js" data-sale-only defer></script>
 <script src="/static/insight-model.js" defer></script>
 <script src="/static/insight-extremes.js" defer></script>
 <script src="/static/sr-history.js" defer></script>
@@ -499,6 +505,7 @@
 <script src="/static/voice.js"></script>
 <script src="/static/panels.js"></script>
 <script src="/static/held.js" defer></script>
+<script src="/static/memory-break.js" defer></script>
 <script src="/static/score-trail.js" defer></script>
 <script src="/static/live-card.js" defer></script>
 <script src="/static/folds.js" defer></script>

@@ -34,6 +34,7 @@
       catch(e){
         count.errors++;count.status='Render failed';
         if(name==='agree'||name==='trade_card')rest(name==='agree'?'agree':'tcard','failed','This update could not be drawn.');
+        if(daily[name]) dayWait(name,'Could not draw this update.',true);
         console.warn('panels:',name,e);
       }
     }
@@ -61,14 +62,81 @@
     if (box) box.innerHTML = `<p class="ph-none">${esc(blank || why)}</p>`;
     return false;
   }
-  // a file older than this is OLD on the screen, whatever the poll says
-  const lateFile = (v, s) => !!(v && Number.isFinite(v.made) && Date.now() / 1000 - v.made > s);
-  const notToday = (v) => (!SUF && v && v.day && v.day !== new Date().toLocaleDateString("en-CA") ? v.day + ", not today · " : "");
   // a few words on a closed fold's own line: <span data-glance="agree"></span>, placed by index.html
   function glance(name, text) {
     if (typeof document === "undefined" || !document.querySelectorAll) return;
     for (const el of document.querySelectorAll(`[data-glance="${name}"]`)) if (el.textContent !== text) el.textContent = text;
   }
+  // The outer fold and the inner panels must agree. The money map has no
+  // "made" in production. Its t is the closed minute in IST for BOTH walls.
+  const daily = {
+    indicators:{ids:["indc","indb"], hints:["indchint","indbhint"], fold:"ind", sig:"indSig", ttl:200, wait:"Waiting for today's first closed minute"},
+    shadow_books:{ids:["shadow"], hints:["shhint"], fold:"shadow", sig:"shSig", ttl:60, wait:"Waiting for today's books"},
+    money_map:{ids:["mmap"], hints:["mmaphint"], fold:"money", sig:"mmSig", ttl:300, wait:"Waiting for today's option chain"}
+  };
+  const ist = t => Number.isFinite(t) && t>0 && t<1e11 ? new Date((t+19800)*1000).toISOString() : "";
+  const panelNow = () => reference && reference.mode!=="live" ? reference.t : Date.now()/1000;
+  const today = () => ist(panelNow()).slice(0,10);
+  function dayWait(name, why, clear=false) {
+    const d=daily[name], old=P["on_"+d.ids[0]];
+    const keep=!clear && old && old.day===today() && (!reference || old.day===reference.day) &&
+      (name!=="money_map" || old.expiry===reference?.expiry);
+    if(!keep) {
+      P[d.sig]="";
+      if(name==="shadow_books") {P.sh=null; P.open.clear();}
+      if(name==="indicators") {P.ind=null; P.seen.clear(); P.first=true;}
+      for(const id of d.hints) if($(id)) $(id).textContent="";
+    }
+    for(const id of d.ids){
+      if(!keep) P["on_"+id]=null;
+      panelRest(id,why||d.wait,why||d.wait);
+    }
+    d.until=null;
+    glance(d.fold,keep?"Old · "+ist(old.at).slice(11,19)+" IST":d.wait);
+  }
+  function dayFile(name,v,summary) {
+    const d=daily[name], money=name==="money_map", now=panelNow(), day=today();
+    // A delayed calculation can write an old bar with a new "made". Check
+    // both clocks in live mode. Off the live clock only t uses session time.
+    const validTime=/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(v.t);
+    const stamp=validTime?Date.parse(v.day+"T"+v.t+"+05:30")/1000:NaN;
+    const published=!money && (!reference || reference.mode==="live") ? v.made : stamp;
+    const at=Math.min(stamp,published);
+    if(!day || v.day!==day || reference && reference.day!==day || !Number.isFinite(published) || ist(at).slice(0,10)!==day ||
+       Math.max(stamp,published)>now+1 ||
+       (money && (!reference?.expiry || v.expiry!==reference.expiry || v.expiry<day))) {
+      dayWait(name,money?"Waiting for today's option chain and matching expiry.":d.wait,true);
+      return false;
+    }
+    const old=P["on_"+d.ids[0]];
+    if(old && old.day===day && old.at>at) {
+      dayWait(name,"An earlier file arrived. Waiting for the next update.");
+      return false;
+    }
+    // The full broker chain can lag the minute even if the file was just written.
+    const chainLag=!money ? 0 : Number.isFinite(v.chain_age) && v.chain_age>=0 ? v.chain_age : Infinity;
+    d.until=at+d.ttl-chainLag;
+    for(const id of d.ids) panelLive(id,day,at);
+    if(money) P.on_mmap.expiry=v.expiry;
+    if(now>d.until) dayWait(name,!Number.isFinite(chainLag)?"Chain age unavailable.":chainLag?"Option chain is old.":"No recent file update.");
+    else glance(d.fold,summary);
+    return true;
+  }
+  // Reuse the state heartbeat. A rollover or expiry change invalidates the
+  // previous picture immediately, even if a file poll is still in flight.
+  P.syncDaily=(scopeChanged)=>{
+    const now=panelNow();
+    if(!scopeChanged && now<P.nextDailyCheck && now>=P.nextDailyCheck-1)return;
+    P.nextDailyCheck=Math.floor(now)+1;
+    const day=today();
+    for(const [name,d] of Object.entries(daily)) {
+      const old=P["on_"+d.ids[0]];
+      if(!old)continue;
+      if(old.day!==day || (reference && old.day!==reference.day) || name==="money_map" && old.expiry!==reference?.expiry)
+        dayWait(name,d.wait,true);
+      else if(d.until!=null && now>d.until) dayWait(name,"No recent file update.");
+    }
+  };
   // a bar split in two or three, with its counts in words beside it: colour is never the only sign
   function split(parts, label) {
     const t = Math.max(1, parts.reduce((a, x) => a + x[0], 0));
@@ -142,29 +210,22 @@
     </div>`;
   }
 
-  function stale(v) {
-    if (!v || !v.made) return "";
-    const age = Date.now() / 1000 - v.made;
-    return age > 200 ? ` <span class="pn-stale">· ${age > 43200 ? "from " + esc(v.day) + ", not today" : "last computed " + Math.round(age / 60) + " min ago"}</span>` : "";
-  }
-
   function renderInd(v) {
-    const invalid = !v?.ok || !v.count || !Number.isInteger(v.nb) || v.nb <= 0;
+    const invalid = !v?.ok || !v.count || !Number.isInteger(v.nb) || v.nb <= 0 ||
+      ![v.count.bull,v.count.side,v.count.bear].every(n=>Number.isSafeInteger(n)&&n>=0);
     const mismatch = !invalid && (["bull","side","bear"].some(k=>!Array.isArray(v.hist?.[k]) || v.hist[k].length!==v.nb)
       || [v.breaches,v.setups,v.rows].some(list=>Array.isArray(list) && list.some(row=>(row?.t||row?.since||"")>v.t)));
     if (invalid || mismatch) {
       const why = mismatch ? "This minute's file does not agree with itself. The next good one replaces it."
         : v?.ok === false ? "The indicators could not be worked out this minute." : "The first closed minute of the session brings them.";
-      for (const id of ["indc", "indb"]) if (!panelRest(id, why, why, v?.day)) P.indSig = "";
-      if (!P.on_indc) glance("ind", "waiting for the first minute");
+      dayWait("indicators",why);
       return;
     }
+    if(!dayFile("indicators",v,`${v.count.bull} up · ${v.count.side} flat · ${v.count.bear} down`))return;
     P.ind = v;
-    const sig = `${v.day}|${v.nb}|${v.made}`, lateInd = lateFile(v, 200);
-    for (const id of ["indc", "indb"]) { panelLive(id, v.day, v.made); if (lateInd) panelRest(id, "The indicator file has stopped renewing."); }
-    glance("ind", `${v.count.bull} up · ${v.count.side} flat · ${v.count.bear} down`);
-    $("indchint").innerHTML = `${esc(v.t)}${v.count.off ? ` · ${v.count.off} of ${v.count.n} still filling` : ""}${stale(v)}`;
-    $("indbhint").innerHTML = `${(v.breaches || []).length} newest turns · ${v.n_setups || 0} setups today${stale(v)}`;
+    const sig = `${v.day}|${v.nb}|${v.made}`;
+    $("indchint").innerHTML = `${esc(v.t)}${v.count.off ? ` · ${v.count.off} of ${v.count.n} still filling` : ""}`;
+    $("indbhint").innerHTML = `${(v.breaches || []).length} newest turns · ${v.n_setups || 0} setups today`;
     if (sig === P.indSig) return;
     P.indSig = sig;
     const c = v.count, lead = c.bull > c.bear && c.bull > c.side ? "bull" : c.bear > c.bull && c.bear > c.side ? "bear" : "side";
@@ -224,15 +285,21 @@
       Left out of your list: ${(v.left_out || []).map((x) => `${esc(x.name)} (${esc(x.why)})`).join("; ")}.</p>`)}`;
   }
 
-  function renderShadow(v) {
-    if (!v || !v.ok) { panelRest("shadow", "The shadow books' file has not arrived.", "No shadow book has traded yet today."); return; }
+  function renderShadow(v,redraw=false) {
+    if (!v?.ok || !v.total || !Array.isArray(v.rows) ||
+        ![v.total.up,v.total.down].every(n=>Number.isSafeInteger(n)&&n>=0)) {
+      dayWait("shadow_books","Waiting for today's complete shadow book summary.");
+      return;
+    }
+    const t = v.total;
+    // A local filter click is never a successful refresh after a failed poll.
+    if(redraw) {
+      P.syncDaily(true);
+      if(P.sh!==v)return;
+    } else if(!dayFile("shadow_books",v,`${t.up || 0} up · ${t.down || 0} down`))return;
     P.sh = v;
-    const t = v.total || {};
-    panelLive("shadow", v.day, v.made);
-    if (lateFile(v, 60)) panelRest("shadow", "The shadow books' file has stopped renewing.");
-    $("shhint").textContent = `${notToday(v)}${v.t || ""}`;
-    glance("shadow", `${t.up || 0} up · ${t.down || 0} down`);
-    const sig = JSON.stringify([v.rows, P.filter, P.copies, P.liveBooks, [...P.open]]);
+    $("shhint").textContent = v.t || "";
+    const sig = JSON.stringify([v.day, t, v.rows, P.filter, P.copies, P.liveBooks, [...P.open]]);
     if (sig === P.shSig) return;
     P.shSig = sig;
     const isLive = (r) => (P.liveBooks || []).includes(r.name);
@@ -279,10 +346,10 @@
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("#shbody .sh-tools button");
-    if (b && b.dataset.copies != null) { P.copies = !P.copies; P.shSig = ""; renderShadow(P.sh); return; }
-    if (b) { P.filter = b.dataset.f; P.shSig = ""; renderShadow(P.sh); return; }
+    if (b && b.dataset.copies != null) { P.copies = !P.copies; P.shSig = ""; renderShadow(P.sh,true); return; }
+    if (b) { P.filter = b.dataset.f; P.shSig = ""; renderShadow(P.sh,true); return; }
     const r = e.target.closest && e.target.closest("#shbody tr.bk");
-    if (r) { const n = r.dataset.n; if (P.open.has(n)) P.open.delete(n); else P.open.add(n); P.shSig = ""; renderShadow(P.sh); }
+    if (r) { const n = r.dataset.n; if (P.open.has(n)) P.open.delete(n); else P.open.add(n); P.shSig = ""; renderShadow(P.sh,true); }
   });
 
 
@@ -469,8 +536,10 @@
     const active=held&&!stale&&!s.blackout?.on&&!s.conductor?.inputs?.paused&&(s.mode!=='live'||s.feed==='LIVE');
     const day=s?.now?.slice(0,10),fill=held?JSON.stringify([s.mode,day,s.champion,p.key,p.t_in,p.src]):null;
     const changed=!reference||reference.fill!==fill||reference.day!==day, was=reference?.active;
-    reference={fill,held,active,mode:s?.mode,day,t:s?.published_s,
+    const scopeChanged=reference?.day!==day || reference?.expiry!==s?.w0 || reference?.mode!==s?.mode;
+    reference={fill,held,active,mode:s?.mode,day,t:s?.published_s,expiry:s?.w0,
       contract:p?.key,side:p?.rr,strike:p?.strike,src:p?.src||s?.champion,at:p?.t_in};
+    P.syncDaily?.(scopeChanged);
     P.liveBooks=s?.conductor?.policy==='pair'?(s.conductor.members||[]).map(m=>m.book):[];
     if(changed){
       lastStamp.tcard=lastStamp.agree=0;
@@ -558,18 +627,19 @@
   function renderMoney(v) {
     const box = $("mmapbody"), hint = $("mmaphint");
     if (!box) return;
-    if (!v || !v.ok) { if (!panelRest("mmap", (v && v.why) || "The open-interest file has not arrived.", "The session's first open-interest reading brings this.")) { P.mmSig = ""; glance("money", "waiting"); } return; }
-    panelLive("mmap", v.day, v.made);
-    if (lateFile(v, 300)) panelRest("mmap", "The open-interest file has stopped renewing.");
+    if (!v?.ok || !v.call || !v.put || [v.cwall,v.pwall].some(w=>w!=null && !(Number.isFinite(w.k)&&w.k>0))) {
+      dayWait("money_map",v?.why||"Waiting for both sides of the option chain.");
+      return;
+    }
+    if(!dayFile("money_map",v,v.cwall && v.pwall ? `calls ${cr(v.cwall.k)} · puts ${cr(v.pwall.k)}` : "No paired walls"))return;
     const minutes = Number.isFinite(v.ref_min) && v.ref_min > 0 ? v.ref_min : 30;
-    const sig = [v.day,v.t,v.expiry,v.F,minutes].join('|'); if (sig === P.mmSig) return;
+    const sig = [v.day,v.t,v.expiry,v.F,minutes,v.cwall?.k,v.pwall?.k,v.chain_age].join('|'); if (sig === P.mmSig) return;
     const mp = v.gap, sl = v.step_cr_100 == null ? v.slope_cr_100 : v.step_cr_100;
     const inTable = (k) => (v.rows || []).some((x) => x.k === k), out = [v.cwall, v.pwall].filter((x) => x && !inTable(x.k)).map((x) => cr(x.k));
     const three = (lab, val, sub, c) => `<div class="gl-fig ${c}"><small>${lab}</small><b>${val}</b><span>${sub}</span></div>`;
     const top = `<div class="gl-figs">` + three("Most calls at", v.cwall ? cr(v.cwall.k) : "–", v.cwall ? cr(v.cwall.dist) + " points up" : "", "ce") +
       three("Most puts at", v.pwall ? cr(v.pwall.k) : "–", v.pwall ? cr(v.pwall.dist) + " points down" : "", "pe") +
       three("Settle level", cr(v.maxpain), Math.abs(mp) < 5 ? "Nifty is on it" : cr(Math.abs(mp)) + " points " + (mp > 0 ? "down" : "up"), "") + `</div><p class="gl-note">Where the big positions are. Follows Nifty, does not lead it.</p>`;
-    glance("money", v.cwall && v.pwall ? `calls ${cr(v.cwall.k)} · puts ${cr(v.pwall.k)}` : "");
     let h = `<div class="mm-top">` +
       `<div class="mm-st"><span>Forward</span><b>${cr(v.F, 1)}</b><i>${v.f30 == null ? "" : sgn(v.f30, 0) + " points in " + minutes + " min"}</i></div>` +
       mmSide("Call", v.call, "ce", minutes) + mmSide("Put", v.put, "pe", minutes) +

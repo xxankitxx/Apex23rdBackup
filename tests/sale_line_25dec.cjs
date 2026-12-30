@@ -28,20 +28,20 @@ test('the whole position: money after charges, units, age, eight words at most',
   const v=E.saleLine(null,S(pos),pack(110,'sweep'),111);
   assert.equal(v.text,'Net if sold −₹859 · 845/845 units · 1s ago');assert.equal(v.tone,'minus');assert.ok(words(v.text)<=8);
 });
-test('an unread second keeps the last full sale with its age; amber after 3 s; withheld after 10 s',()=>{
+test('an explicit unknown dates the last full sale immediately, even when only 2s old',()=>{
   let v=E.saleLine(null,S(pos),pack(110,'sweep'),111);
-  v=E.saleLine(v.keep,S(pos),pack(112,'unknown'),112);assert.equal(v.state,'live');assert.match(v.text,/−₹859 · 845\/845 units · 2s ago/);
+  v=E.saleLine(v.keep,S(pos),pack(112,'unknown'),112);assert.equal(v.state,'old');assert.match(v.text,/Last full bid −₹859 · 2s ago/);assert.equal(v.view.net,null);
   v=E.saleLine(v.keep,S(pos),null,116);assert.equal(v.tone,'need');assert.match(v.text,/6s ago/);
-  v=E.saleLine(v.keep,S(pos),null,121);assert.equal(v.text,'Net if sold unknown');
+  v=E.saleLine(v.keep,S(pos),null,121);assert.match(v.text,/Last full bid −₹859 · 11s ago/);assert.equal(v.view.net,null);
 });
 test('truly short: units covered, no money invented',()=>{
   const p=pack(110,'short');p.analysis.queue.exit.sweep.units=715;
-  const v=E.saleLine(null,S(pos),p,111);assert.equal(v.text,'Net if sold unknown · 715/845 units · 1s ago');assert.equal(v.tone,'need');assert.ok(words(v.text)<=8);
+  const v=E.saleLine(null,S(pos),p,111);assert.equal(v.text,'Net if sold unknown · 715 of 845 visible');assert.equal(v.tone,'need');assert.ok(words(v.text)<=8);
 });
 test('another fill, contract, quantity or a sale never inherits the money',()=>{
   const k=E.saleLine(null,S(pos),pack(110,'sweep'),111).keep;
   for(const o of [{t_in:120},{key:'L',strike:25450},{qty:780}])
-    assert.equal(E.saleLine(k,S({...pos,...o}),pack(110,'sweep'),121).text,'Net if sold unknown');
+    assert.equal(E.saleLine(k,S({...pos,...o}),pack(110,'sweep'),121).view.full,null);
   assert.equal(E.saleLine(k,S(null),null,112).keep,null);
   assert.equal(E.saleLine(null,S({...pos,fill_entry:150}),pack(110,'sweep'),111).keep.net,null);   // debit is not this fill's
 });
@@ -52,6 +52,54 @@ test('end to end: the observer\'s own published sale of the worked example feeds
   for(const rr of ['CE','PE']){
     const s=H.heldCase(rr),d=plain(H.view(s)),v=E.saleLine(null,s,{analysis:d},s.published_s+1);
     assert.match(v.text,/^Net if sold −₹1,576 · 975\/975 units · 1s ago$/);
+  }
+});
+test('fresh state cannot revive a sweep invalidated by a more recent size loss',()=>{
+  const full=pack(110,'sweep').analysis.queue;
+  const short=pack(111,'unknown');short.at=111;short.analysis.queue.exit.top.units=65;
+  const first=E.saleLine(null,{...S(pos),published_s:110},null,110.1,full);
+  const loss=E.saleLine(first.keep,{...S(pos),published_s:111.2},short,111.3,full);
+  assert.equal(loss.view.net,null);assert.equal(loss.view.full.net,-859.4);assert.equal(loss.state,'old');
+  const b=E.saleLine(loss.keep,{...S(pos),published_s:111.4},null,111.5,full);
+  assert.equal(b.view.net,null);
+  const recovered=E.saleLine(b.keep,{...S(pos),published_s:112},null,112.1,pack(112,'sweep').analysis.queue);
+  assert.equal(recovered.view.net,-859.4);
+});
+test('a changed top, stale mark or silence marks the last result historical until new depth',()=>{
+  const q=pack(110,'sweep');q.analysis.queue.exit.top.price=155;
+  const k=E.saleLine(null,S(pos),q,110.1).keep;
+  for(const [state,tick] of [[S(pos),{time:110.2,bid:154,ask:155,bq:300}],
+    [S(pos),{time:110.2,bid:155,ask:154,bq:300}],[S(pos),{time:110.2,bid:155,ask:156,bq:5}],
+    [S({...pos,stale:true}),null],[S({...pos,mark_stale:true}),null],
+    [{...S(pos),health:{lag_s:6}},null],[{...S(pos),blackout:{on:true}},null]]){
+    const v=E.saleLine(k,state,q,110.2,null,tick);
+    assert.equal(v.view.net,null);assert.equal(v.state,'old');assert.equal(v.view.full.net,-859.4);
+  }
+  assert.equal(E.saleLine(k,S(pos),null,112.7).view.net,-859.4);
+  assert.equal(E.saleLine(k,S(pos),null,112.71).view.net,null);
+  assert.equal(E.saleLine(k,S({...pos,buy_fee:68}),null,111).view.full,null);
+  assert.equal(E.saleLine(k,{...S(pos),phase:'CLOSED'},null,111).view,null);
+});
+test('the browser-only estimator agrees with the five-level observer independently of score delivery',()=>{
+  const H=helpers('ideas184_research',"test('the charges in the worked example",'window,heldCase,view,T');
+  const browser={ApexLevels:H.window.ApexLevels,ApexFlows:H.window.ApexFlows};
+  require('node:vm').runInNewContext(fs.readFileSync(path.resolve(__dirname,'../apex/static/insight-research.js'),'utf8'),
+    {window:browser,document:{currentScript:{hasAttribute:k=>k==='data-sale-only'}}});
+  assert.equal(browser.ApexResearch,undefined);
+  for(const side of ['CE','PE']){
+    const s=H.heldCase(side);s.pos.expiry=s.w0;s.lot_size=65;s.phase='CTS';s.feed='LIVE';s.mode='live';
+    const l=browser.ApexHeldSale(s),now=s.published_s+.5;
+    assert.equal(l.exit.verdict,'sweep');
+    const v=E.saleLine(null,s,null,now,l);assert.equal(v.state,'live');
+    assert.equal(v.view.net,H.view(s).queue.result.netRs);
+    assert.ok(Math.abs(v.view.net+1576.25)<.01);
+    for(const o of [{netRs:999999},{sellFees:-1},{debit:0},{proceeds:123}]){
+      const fake={...l,result:{...l.result,...o}};
+      assert.equal(E.saleLine(null,s,null,now,fake).view.net,null);
+    }
+    assert.equal(E.saleLine(null,s,null,now+3,l).view.net,null);
+    assert.equal(browser.ApexHeldSale({...s,pos:{...s.pos,id:-1}})?.result,undefined);
+    assert.equal(browser.ApexHeldSale({...s,pos:{...s.pos,expiry:'2026-12-22'}})?.result,undefined);
   }
 });
 console.log(n-bad+' of '+n);process.exitCode=bad?1:0;

@@ -240,6 +240,17 @@ body.stale .quote-strip b { color:var(--beacon); }
 .lc[data-status=held] .lc-mlabel { color:var(--ink); }
 .lc[data-status=held] .lc-mtag { font:600 12px/17px var(--txt); letter-spacing:0; }
 .lc[data-status=held] .lc-focus { grid-template-columns:1fr 1.6fr; padding:7px 10px; margin-bottom:3px; }
+.lc-peers { display:none; }
+.lc[data-status=held] .lc-peers { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:5px 0; border-top:1px solid var(--hair-2); }
+.lc-peers small { color:var(--ink-2); font:600 12px/17px var(--txt); }
+.lc-peers small:first-child { letter-spacing:.04em; text-transform:uppercase; }
+.lc-peers .lc-peerNote { margin-left:auto; font-variant-numeric:tabular-nums; }
+.lc-peers span { font:650 14px/19px var(--num); color:var(--ink); overflow-wrap:anywhere; }
+.lc-peers [data-tone=for] { color:var(--up); }
+.lc-peers [data-tone=against] { color:var(--down); }
+.lc-peers [data-tone=unavailable] { color:var(--ink-2); }
+.lc-peers span:empty { display:none; }
+.lc-driver .lc-earlier { color:var(--ink-2); font:500 12px/17px var(--txt); overflow-wrap:anywhere; }
 .lc-focus > div { padding-inline:12px; }
 .lc-oddsBand, .lc-oddsPin { display:block; position:absolute; height:100%; background:#4692b4; border-radius:5px; }
 .lc-oddsPin { border:1px solid #081926; width:6px; top:-4px; height:14px; background:#a5eaff; transform:translateX(-50%); }

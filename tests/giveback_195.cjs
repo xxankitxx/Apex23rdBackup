@@ -77,8 +77,9 @@ test('the live card: the trade in its money line, the day in the line of the day
   const box={getItem:()=>null,setItem(){}},step=v=>w.ApexLiveCard.control({store:box,clock:()=>0,wall:()=>1798088000}).step(null,v).m,g=page();
   g.set(holding(D24,1,186.4));g.refresh();g.set(holding(D24,1,167.6));let m=step(g.refresh());
   assert.equal(m.money.b,'best +₹28,394 ▼ ₹14,664');assert.doesNotMatch(m.money.b+m.money.c+m.money.d,/day/i);assert.equal(m.small[0].label,'BOOKED TODAY');
-  // 28 Dec: after a sale the card is back at the market at once (docs/218 UI-02); the sold trade's best and giveback stand in the receipt line
-  g.set(after(D24,2));m=step(g.refresh());assert.match(m.foot,/^SOLD \+₹13,338 .* · best \+₹28,119 ▼ ₹14,781$/);assert.deepEqual([m.money.label,m.money.text,m.money.b,m.money.d],['TODAY AFTER CHARGES','+₹34,149','2 won · 0 lost','']);
+  // 30 Dec: a premium high cannot establish an attainable full-size profit.
+  g.set(after(D24,2));m=step(g.refresh());assert.match(m.foot,/^SOLD \+₹13,338 .* · High print ₹186\.40 · Paper exit ₹167\.45$/);assert.deepEqual([m.money.label,m.money.text,m.money.b,m.money.d],['TODAY AFTER CHARGES','+₹34,149','2 won · 0 lost','']);
+  assert.doesNotMatch(m.foot,/28,119|14,781/);assert.match(m.footMore,/full order/i);
   g.set(holding(D24,2,154.2));g.refresh();g.set(after(D24,3));m=step(g.refresh());assert.doesNotMatch(m.money.b,/▼/);assert.deepEqual([m.money.text,m.money.b],['+₹20,685','2 won · 1 lost']);assert.equal(m.money.d,'Day best +₹34,149 ▼ ₹13,464');
   g.set(holding(D24,3,139));m=step(g.refresh());assert.equal(m.small[0].label,'BOOKED TODAY · BEST +₹34,149 ▼ ₹13,464');assert.equal(m.small[0].text,'+₹20,685');assert.match(m.small[0].tip,/closed trades only/i);
   for(const s of [m.money.b,m.money.c,m.small[0].label])assert(s.split(/\s+/).length<=12,s);
@@ -90,7 +91,7 @@ test('a fall larger than the best is ALL, never more than the gain (23 Dec 10:22
   const box={getItem:()=>null,setItem(){}},step=v=>w.ApexLiveCard.control({store:box,clock:()=>0,wall:()=>1798003000}).step(null,v).m,g=page();
   g.set(holding(D23,2,208.65,{buy_fee:71.7}));g.refresh();g.set(holding(D23,2,166.05,{buy_fee:71.7}));let m=step(g.refresh());
   assert.equal(m.money.b,'best +₹15,197 ▼ ALL');assert.equal(m.small[0].label,'BOOKED TODAY');
-  g.set(after(D23,3));m=step(g.refresh());assert.match(m.foot,/ · best \+₹14,987 ▼ ALL$/);assert.deepEqual([m.money.text,m.money.b],['−₹1,920','1 won · 2 lost']);assert.equal(m.money.d,'Day best +₹8,273 ▼ ALL');
+  g.set(after(D23,3));m=step(g.refresh());assert.match(m.foot,/ · High print ₹208\.65 · Paper exit ₹165\.61$/);assert.deepEqual([m.money.text,m.money.b],['−₹1,920','1 won · 2 lost']);assert.equal(m.money.d,'Day best +₹8,273 ▼ ALL');
   g.set(holding(D23,3,150,{buy_fee:75}));m=step(g.refresh());assert.equal(m.small[0].label,'BOOKED TODAY · BEST +₹8,273 ▼ ALL');assert.equal(m.small[0].text,'−₹1,920');
 });
 console.log(process.exitCode?'FAILED':'PASS',n,'giveback cases');

@@ -759,6 +759,10 @@ for _account in ("pf", "p4", "pp", "pl"):
 # Two years of real minute bars: 88 days, +6.9 % a trade, but 2026 H1 lost and the 40 recorded days were 6 up 7 down.
 # Shadow only, in no pool.
 VARIANTS["mem_brk"] = dict(_G, council="mem_brk", twin=True)
+# 30 Dec (owner: "Then you have not built it properly"): mem_day = the same setup as the owner described it, all day: falls
+# of today and the last three sessions, bought 10 % over the top on 3 x the fall's volume, the same exit, no trade limit
+# (apex/engine/council/mem_day.py). On 48 recorded days it lost 96 of 154 trades. Shadow only, in no pool.
+VARIANTS["mem_day"] = dict(_G, council="mem_day", twin=True)
 # 5 Dec (owner: "Yes, build it"; research/itm5dec): itm_vw = on expiry days, buy with the in-the-money call, the
 # in-the-money put and the future when all three sit on one side of their own VWAP (apex/engine/council/itm_vw.py).
 # 101 expiry days of real option minute bars: +1.05 % a trade, both halves up, 71 % of trades lost; it loses on normal

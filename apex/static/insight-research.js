@@ -613,7 +613,7 @@
   // The S/R observer has its own capital and holding. Never borrow a price,
   // quantity, expiry or account balance from the lead book. An answer with
   // "why" may describe a fresh reference quote, but it is never a fill.
-  function shadowQuote(s,leg,after,cash,includeWorst=false){
+  function shadowQuote(s,leg,after,cash,includeWorst=false,display=false){
     let ref={};
     const fail=why=>({...ref,why});
     try{
@@ -633,6 +633,7 @@
       const c=usable?src.context:null,d=c?.depth?.[k];
       const h=buy?byKey.get(k):heldQuote({...s,pos:leg},byKey,c,src?.made);
       if(!freshContract(s,h))return fail('No unique fresh quote');
+      if(display && !h.offBand && h.id!==leg.id)return fail('Contract ID changed');
       const heroAt=t-h.age_s;
       ref={bid:h.bid,ask:h.ask,quoteAt:heroAt};
       if(!units(s.lot_size)||!units(s.slice_limit))return fail('Lot size or order slice unavailable');
@@ -641,6 +642,11 @@
       // Bid and ask quantities in a later hero packet constrain older
       // ladders. Do not borrow the rest of the ladder after the top shrinks.
       const lad=bidLadder(s,h,d,src?.made,leg.qty);
+      if(display){
+        const best=lad.bids?.[0]||lad.top?.[0];
+        if(best && lad.quoteAt>after+.00005 && lad.depthAt>after+.00005)
+          Object.assign(ref,{topUnits:Math.min(leg.qty,best[1]),depthAt:lad.depthAt});
+      }
       if(!lad.bids&&(buy||!lad.top))return fail(lad.why||'Depth unavailable');
       const {quoteAt,depthAt}=lad;
       // A current independent bid is usable on its own. An older top
@@ -1427,6 +1433,28 @@ micro:microView,pivots:distinct,common:source?.common||[],
         route:selected?.route||(present?'independent':'waiting')};
     }
     return {sample};
+  }
+  // The dashboard needs just one read-only operation on an existing publication.
+  // Do not install the observer's research/score hooks in the browser.
+  if(typeof document!=='undefined' && document.currentScript?.hasAttribute?.('data-sale-only')){
+    window.ApexHeldSale=function(s){
+      const p=s?.pos,qty=p?.qty;
+      if(!p || !units(qty) || !positive(p.t_in) || p.unresolved || p.stale || p.mark_stale || p.adjustment)return null;
+      const hb=heldBasis(p,qty,s.slice_limit);
+      if(hb.kind!=='account'||hb.unpriced)return null;
+      // shadowQuote on a held leg uses the entire supplied quantity, the
+      // existing depth clocks and the same sweep as a full-quantity exit.
+      const q=shadowQuote(s,p,p.t_in,null,false,true);
+      const k=id(p.strike,p.rr);
+      if(q.why || !positive(q.price) || q.qty!==qty)return {k,qty,held:true,why:q.why,bid:q.bid,
+        quoteAt:q.quoteAt,depthAt:q.depthAt,topUnits:q.topUnits};
+      const gross=qty*q.price,charge=fees(qty,gross,false,s.slice_limit);
+      const top=q.topUnits===qty;
+      return {k,qty,held:true,exit:{verdict:top?'top':'sweep',quoteAt:q.quoteAt,depthAt:q.depthAt,
+        top:{price:q.bid,avg:top?q.price:null,units:q.topUnits},sweep:{units:qty,avg:q.price}},
+        result:heldResult(hb,qty,gross,charge)};
+    };
+    return;
   }
   window.ApexResearch={pauseCauses,create,writers,costContext,move,required,sweep,fees,scenarios,termView,termChanges,priceCandidate,exits,affordable,micro,bookEvents,origin,
     walk,proceeds,exitView,impact,models,heldBasis,heldResult,shadowQuote};

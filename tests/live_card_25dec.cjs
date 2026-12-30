@@ -43,7 +43,7 @@ test('a pause keeps the word and the total and says how old they are; the word i
 test('flat: the other side of the same strike stands beside the candidate; a short silence dates it, a long one or another candidate removes it',()=>{const c=ctl(),t=STATES.flat[1],v=STATES.flat[0];let o=c.step(v,t,0).m.other;A.deepEqual([o.leg,o.text,o.more,o.tone],['25500 CALL','▼ −31','STAY AWAY','against']);o=c.step({...v,other:null,at:T+612},t,12).m.other;A.deepEqual([o.leg,o.text,o.more,o.tone],['25500 CALL','−31','12 s old','none']);A.equal(c.step({...v,other:null,at:T+613,strike:25450},t,13).m.other.text,'–');A.equal(c.step({...v,other:null,at:T+700},t,100).m.other.text,'–');});
 test('the card says itself what its big number is, for the page’s health check: the view’s now, an earlier one, or none',()=>{const c=ctl(),go=(q,s)=>{const m=c.step(...STATES[q],s).m;return [m.shows,m.mirror];};A.deepEqual(go('for',0),['now',true]);A.deepEqual(go('other',2),['before',false]);A.deepEqual(go('sold',3),['now',true]);A.deepEqual(go('flat',9),['now',true]);A.equal(ctl().step(...STATES.other).m.shows,'none');
   const w0={...STATES.for[0],total:null,shown:'–',word:'',answered:0,state:'waiting',at:null,rows:[]},m=ctl().step(w0,RIG.trade()).m;A.deepEqual([m.shows,m.total,m.word,m.alt],['now','–','','WAITING']);});
-test('what the sale would bring: said once, “about” for an estimate, and only what the bids can take',()=>{const c1=o=>ctl().step({...STATES.for[0],sale:o},RIG.trade()).m.money.c;A.equal(c1({net:2190,units:715,of:715,ageMs:900,est:true}),'If sold now, after charges about +₹2,190');A.equal(c1({net:null,units:390,of:715,ageMs:900}),'Bids seen take only 390 of 715');A.equal(c1({net:-900,units:715,of:715,ageMs:14000}),'If sold now, after charges −₹900 · 14 s old');A.equal(c1(null),'If sold now: waiting for bids');});
+test('what the sale would bring: said once, “about” for an estimate, and only what the bids can take',()=>{const c1=o=>ctl().step({...STATES.for[0],sale:o},RIG.trade()).m.money.c;A.equal(c1({net:2190,units:715,of:715,ageMs:900,est:true}),'If sold now, after charges about +₹2,190');A.equal(c1({net:null,units:390,of:715,ageMs:900}),'Bids seen take only 390 of 715');A.equal(c1({net:-900,units:715,of:715,ageMs:14000}),'No current full bid · 14 s old');A.equal(c1(null),'If sold now: waiting for bids');});
 test('the levels are the levels of the futures: the card says so and prints the futures price they are measured from',()=>{const one1=lv=>ctl().step({...STATES.for[0],levels:lv},RIG.trade()).m.small[1],lv=STATES.for[0].levels;let q=one1(lv);A.deepEqual([q.label,q.text,q.more],['FUTURES LEVELS · NOW 25,410','▲ 40 to 25,450 · ▼ 10 to 25,400','']);
   q=one1({...lv,above:{...lv.above,away:.3,at:25410}});A.equal(q.text,'▲ at 25,410 · ▼ 10 to 25,400');q=one1({...lv,ageMs:42000});A.deepEqual([q.label,q.more],['FUTURES LEVELS · NOW 25,410','42 s old']);q=one1({...lv,price:null});A.equal(q.label,'FUTURES LEVELS');q=one1(null);A.deepEqual([q.label,q.text],['FUTURES LEVELS','Waiting for the levels']);A.equal(once('closed').small[1].label,'FUTURES LEVELS');});
 test('stocks: the usual line has the orders beside it, a longer one has them under it; a line of two rows takes the whole card, and the orders wait under the pointer',()=>{const m1=s=>ctl().step({...STATES.for[0],stocks:{line:s},queue:{line:'Buyers lead'}},RIG.trade()).m.small[2];let q=m1('62% of Nifty for it · 30% against');A.deepEqual([q.text,q.more,q.long,q.tip],['62% of Nifty for it · 30% against','Buyers lead',false,'62% of Nifty for it · 30% against']);
@@ -191,11 +191,11 @@ test('a full exit requires matching quantity and a live depth reading; stale mar
  const q={net:2101,units:715,of:715,ageMs:3000,state:'live'};
  const check=(x={},t={})=>read(120,t,{sale:{...q,...x}}).cash;
  A.equal(check().text,'+₹2,101'); A.equal(check({net:0}).text,'₹0');
- // 28 Dec evening: healthy bids carry stamps 3 to 5 s old, so the figure stays to 6 s (a 3 s limit blanked it every six seconds)
- A.equal(check({ageMs:5900,state:'old'}).text,'+₹2,101');
+ // Expired bids without a dated observation are never promoted to current.
+ A.equal(check({ageMs:5900,state:'old'}).text,'–');
  for(const x of [{ageMs:6001},{ageMs:null},{units:65},{of:780},{net:null}]) A.equal(check(x).text,'–');
- // and never more than the price now would leave after the charge of selling
- A.equal(read(120,{netRs:-4000},{sale:q,cost:{sell:320}}).cash.text,'−₹4,320');
+ // A print is not a bid. The latest matched bid has its own fee and clock.
+ A.equal(read(120,{netRs:-4000},{sale:q,cost:{sell:320}}).cash.text,'+₹2,101');
  A.match(check({units:65}).tag,/65 of 715/);
  A.equal(check({},{state:'paused'}).text,'–');A.equal(check({},{ageMs:5000}).text,'–');
  A.equal(read(120,{}, {fill:T-1,sale:q}).cash.text,'–');

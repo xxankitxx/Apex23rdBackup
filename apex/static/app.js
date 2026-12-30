@@ -125,9 +125,15 @@ const RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduc
 
 // ── data in ─────────────────────────────────────────────────────────────────
 async function loadInstruments() {
+  // A hung registry request must not hold up both sockets on startup or
+  // keep a recovered socket queued behind a previous connection's loader.
+  const ws = tickLink.socket, request = new AbortController();
+  tickLink.request = request;
+  const deadline = setTimeout(() => request.abort(), 3000);
   try {
     const prevV = REGV;
-    const d = await (await fetch("/api/instruments")).json();
+    const d = await (await fetch("/api/instruments", { cache: "no-store", signal: request.signal })).json();
+    if (ws !== tickLink.socket || request.signal.aborted || tickLink.request !== request) return;
     if (prevV !== -1 && prevV !== d.version) {
       for (const k in last) delete last[k];
       ATM.ce = -1; ATM.pe = -1; quotes = Object.create(null);
@@ -140,19 +146,24 @@ async function loadInstruments() {
       if (!instrumentIds.has(key)) instrumentIds.set(key, +id);
     }
     REGV = d.version;
+    if (tickDown && tickQ.some(b => b.v === REGV && b.rows.length && b.at > 0 && Date.now() - b.at <= QUOTE_MS)) tickDown = false;
     if (S) setAtmIds(S);
     if (tickQ.length) {
       const pending = tickQ.splice(0, tickQ.length);
       for (const batch of pending) {
         if (batch.v === REGV) {
-          for (const r of batch.rows) onTick(r, batch.at);
+          applyTicks(batch.rows, batch.at);
         } else if (batch.v > REGV) {
           tickQ.push(batch);
         }
       }
     }
-    if (S) paintQuoteStrip();
-  } catch (e) { /* retried on next version change */ }
+    if (S) renderAtm(S);
+  } catch (e) { /* retried when the next batch needs this version */ }
+  finally {
+    clearTimeout(deadline);
+    if (tickLink.request === request) tickLink.request = null;
+  }
 }
 
 // Reconnect with jittered backoff: 1 s × 1.3^n (±25 %), capped at 10 s; n resets on open.
@@ -172,32 +183,87 @@ function tickSampleAt(d, received) {
   return at > received + 250 ? 0 : Math.min(received, at);
 }
 
+// Independent from /ws/state. A healthy state socket says nothing about this tab's
+// tick transport. Only a timely packet (or the opt-in quiet pulse) proves it is alive.
+const tickLink = { socket: null, heard: 0, next: 0, delay: 6000, request: null };
+function recoverTicks() {
+  const old = tickLink.socket;
+  if (!old || old.readyState === 3 || S?.mode !== "live" || S.phase !== "CTS" || S.feed !== "LIVE") return;
+  const now = performance.now(), limit = old.readyState === 0 ? 12000 : QUOTE_MS;
+  if (now < tickLink.next || now - tickLink.heard < limit) return;
+  tickLink.next = now + tickLink.delay;
+  tickLink.delay = Math.min(24000, tickLink.delay * 2);
+  tickLink.socket = null;    // invalidate callbacks before close, even on a synchronous close
+  tickDown = true;
+  old.close();
+  connectTicks();
+}
+
+function applyTicks(rows, at) {
+  // A held row can be at the back of a wide packet. Pass its first
+  // occurrence through immediately. Every other row, including later
+  // observations for the same instrument, still runs once in order.
+  const id = S?.pos?.id;
+  let first = -1;
+  if (Number.isInteger(id) && rows.length > 1) {
+    for (let i=0; i<rows.length; i++) {
+      if (rows[i][0] === id) { first=i; onTick(rows[i], at); break; }
+    }
+  }
+  for (let i=0; i<rows.length; i++) if (i !== first) onTick(rows[i], at);
+}
+
 function connectTicks() {
-  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1&cadence=1`);
-  ws.onopen = () => { tries.ticks = 0; REGV = -2; tickQ.length = 0; };      // a system started again can give the same number to another list (K2-6)
+  const ws = new WebSocket(`ws://${location.host}/ws/ticks?clock=1&fast=1&cadence=1&hb=1`);
+  tickLink.socket = ws;
+  tickLink.heard = performance.now();
+  tickLink.request?.abort();
+  loading = false;
+  ws.onopen = () => {
+    if (ws !== tickLink.socket) return;
+    tickLink.heard = performance.now();
+    tries.ticks = 0; REGV = -2; tickQ.length = 0;  // a restart can assign the same version to a different list
+  };
   ws.onmessage = (m) => {
+    if (ws !== tickLink.socket) return;
     const d = JSON.parse(m.data);
-    if (!d.r) return;
-    const at = tickSampleAt(d, Date.now());
-    tickDown = false;
+    const pulse = d.hb === 1 && Number.isFinite(d.gateway_time_s);
+    // An empty initial batch can carry a registry version. Load that
+    // mapping before the first price, without counting it as a live quote.
+    if (!pulse && (!Array.isArray(d.r) || (!d.r.length && (!Number.isInteger(d.v) || d.v===REGV || loading)))) return;
+    const received = Date.now(), at = tickSampleAt(d, received);
+    const timely = (pulse || d.r.length>0) && at > 0 && received - at <= QUOTE_MS;
+    if (timely) {
+      tickLink.heard = Math.max(tickLink.heard, performance.now() - (received - at));
+      tickLink.delay = 6000;
+    }
+    if (pulse || !at) return;    // a pulse is not a quote or registry update
     if (d.v !== REGV || loading) {
+      if (REGV >= 0 && d.v !== REGV) tickDown = true;
       tickQ.push({ v: d.v, rows: d.r, at });
       if (tickQ.length > 512) tickQ.shift();
       if (!loading) {
         loading = true;
         loadInstruments().finally(() => {
+          if (ws !== tickLink.socket) return;
           loading = false;
           if (tickQ.some((b) => b.v !== REGV)) {
             loading = true;
-            loadInstruments().finally(() => { loading = false; });
+            loadInstruments().finally(() => { if (ws === tickLink.socket) loading = false; });
           }
         });
       }
       return;
     }
-    for (const r of d.r) onTick(r, at);
+    if (timely) tickDown = false;
+    applyTicks(d.r, at);
   };
-  ws.onclose = () => { tickDown = true; retry("ticks", connectTicks); };
+  ws.onclose = () => {
+    if (ws !== tickLink.socket) return;
+    tickLink.socket = null;
+    tickDown = true;
+    retry("ticks", () => { if (!tickLink.socket) connectTicks(); });
+  };
 }
 
 function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()) {
@@ -208,10 +274,39 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
   // timestamps preserve arrival order for gateways with coarser clocks.
   if (!Number.isFinite(at) || at <= 0 || at < q.at) return;
   // Include time waiting on the socket, registry lookup and browser queue.
-  ages.push(Math.max(age, Date.now() - at)); if (ages.length > 500) ages.shift();
+  // Health reads a sorted distribution. Replace the oldest sample in
+  // place rather than shifting 499 entries for each packet in a burst.
+  const receivedAge = Math.max(age, Date.now() - at);
+  if (ages.length < 500) { ages.push(receivedAge); ages.next = 0; }
+  else { ages[ages.next] = receivedAge; ages.next = (ages.next+1)%500; }
+  const priorBid = q.bid;
   q.at = at; q.px = ltp; q.bid = bid; q.ask = ask; q.owner = null; q.beatMark = null;
   const prev = last[id]; last[id] = ltp;
   const it = INST[id];
+  if (S?.pos?.id === id && S.phase !== "CLOSED" && S.feed !== "DONE" && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
+      window.ApexTrade?.observe?.(S.pos, ltp, q.at, q)) {
+    // Record every accepted high/low above. A burst gets one trailing paint
+    // with the newest packet. A sale or new purchase invalidates this owner.
+    q.owner = S.pos;
+    // A temporary loss of cover must survive coalescing. A later tick can
+    // restore the top before the next paint, but cannot verify a past ladder.
+    // Ignore fluctuations in surplus quantity above the entire holding.
+    if (!twoSided(q) || !Number.isSafeInteger(bq) || bq <= 0 ||
+        priorBid !== undefined && priorBid !== bid ||
+        q.bq !== undefined && q.bq !== bq && (q.bq < S.pos.qty || bq < S.pos.qty))
+      q.bidRevision = at;
+    q.bq = bq;
+    if (!onTick.queued) {
+      onTick.queued = true;
+      requestAnimationFrame(() => {
+        onTick.queued = false;
+        const held = S?.pos && heldQuote(S.pos, Date.now());
+        if (!held || S.phase === "CLOSED" || S.feed === "DONE") return;
+        const view = window.ApexTrade.refresh(undefined, true);
+        if (view?.state === "live" && validPrice(view.now)) livePos(view.now, false, false, view.premiumHigh);
+      });
+    }
+  }
   if (it && it.key === "NIFTY|FUT") {
     paintPx($("fut"), ltp, prev);   // 29 Oct: never paint a 0 / missing print
     paintQuoteStrip(id);
@@ -224,30 +319,40 @@ function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()
     updateDayRange();
   }
   if (id === ATM.ce || id === ATM.pe) {                             // the ATM CE / PE tiles likewise
-    hdrNum(id === ATM.ce ? "atmce" : "atmpe", ltp);
     paintQuoteStrip(id);
   }
   const L = legs[id];
   if (L) {
+    if (S?.pos && S.pos.id !== id && id !== ATM.ce && id !== ATM.pe) {
+      if (L.lastPx !== ltp || L.lastBid !== bid || L.lastAsk !== ask) queueOtherLeg(id);
+      return;
+    }
     paintPx(L.px, ltp, prev, !!(S && S.pos && S.pos.id !== id));   // while holding, only the held leg flashes
     put(L.ba, `${fmt(bid)} / ${fmt(ask)}`);
+    L.lastPx=ltp; L.lastBid=bid; L.lastAsk=ask;
   }
-  if (S?.pos?.id === id && S.phase !== "CLOSED" && S.feed !== "DONE" && it?.key === S.pos.key && recentQuote(q, Date.now()) &&
-      window.ApexTrade?.observe?.(S.pos, ltp, q.at, q)) {
-    // Record every accepted high/low above. A burst gets one trailing paint
-    // with the newest packet. A sale or new purchase invalidates this owner.
-    q.owner = S.pos;
-    if (!onTick.queued) {
-      onTick.queued = true;
-      requestAnimationFrame(() => {
-        onTick.queued = false;
-        const held = S?.pos && heldQuote(S.pos, Date.now());
-        if (!held || S.phase === "CLOSED" || S.feed === "DONE") return;
-        const view = window.ApexTrade.refresh(undefined, true);
-        if (view?.state === "live" && validPrice(view.now)) livePos(view.now, false, false, view.premiumHigh);
-      });
+}
+
+// All samples have already updated the quote table. Only formatting the
+// unrelated lower ladder waits until the held price gets its paint turn.
+// Bounded by the current ladder. Never retain or apply an old DOM node.
+const otherLegs = new Set();
+function queueOtherLeg(id) {
+  otherLegs.add(id);
+  if (queueOtherLeg.pending) return;
+  queueOtherLeg.pending = true;
+  requestAnimationFrame(() => setTimeout(() => {
+    queueOtherLeg.pending = false;
+    const now = Date.now();
+    for (const i of otherLegs) {
+      const leg = legs[i], quote = quotes[i];
+      if (!leg || !recentQuote(quote, now)) continue;
+      paintPx(leg.px, quote.px, undefined, true);
+      put(leg.ba, `${fmt(quote.bid)} / ${fmt(quote.ask)}`);
+      leg.lastPx=quote.px; leg.lastBid=quote.bid; leg.lastAsk=quote.ask;
     }
-  }
+    otherLegs.clear();
+  }, 0));
 }
 
 function paintPx(el, v, prev, quiet) {
@@ -308,7 +413,7 @@ function installState(d) {
     ? Math.min(live.sourceSeen,observed) : observed;
   live.rejected='';
   S=d;
-  checkStale();
+  checkStale(true);
   try { render(d); }
   finally {
     // docs/194 row 2: the old fill's book list and desk card go BEFORE the new fill is scored, shown or saved.
@@ -433,7 +538,8 @@ function connectState() {
 }
 
 const STALE_MS = 4500;
-function checkStale() {
+function checkStale(installing = false) {
+  if (typeof recoverTicks === "function") recoverTicks();
   const since = Date.now() - live.at;
   let msg = "";
   let more = "";
@@ -457,8 +563,10 @@ function checkStale() {
     window.ApexPeers?.pause(S);
     window.syncTradePanels?.(S,true);
     window.ApexInsights?.pause();
-  } else window.ApexInsights?.checkAge(STALE_MS);
-  if (msg || Date.now() - (checkStale.at || 0) > 1000) { checkStale.at = Date.now(); window.ApexTrade?.refresh(); }
+  } else if (!installing) window.ApexInsights?.checkAge(STALE_MS);
+  // An accepted state refreshes both views below. Avoid repeating the
+  // previous publication's score and trade work before the new one.
+  if (msg || !installing && Date.now() - (checkStale.at || 0) > 1000) { checkStale.at = Date.now(); window.ApexTrade?.refresh(); }
   window.DashboardHealth?.tick(msg);
   const fz = $("pbfrozen");
   if (fz && msg) {
@@ -608,7 +716,7 @@ setInterval(updateLiveHold, 1000);
 
 setInterval(() => {
   const el = $("lat"), dot = $("dot");
-  if (S) { paintQuoteStrip(); paintQuoteExtras(S); }  // age even without another publication
+  if (S) renderAtm(S);  // age both the strip and the fold, even without another publication
   // The light is red whenever the page says so in words: data stopped (K6-11), or the recording stopped, the quotes frozen or the
   // feed in its slow mode (docs/194 panels 10 and 246: these stood only in a closed fold).
   if (isStale()) { ages.length = 0; dot.className = "bad"; return; }
@@ -712,26 +820,69 @@ function vixBeside(vix, prev, fear) {
   return [`${delta(vix, prev)}${fear ? "<i>FEAR</i>" : ""}`,
     `India VIX${nil(prev) ? "" : `: ${sgn(vix - prev)} since yesterday's close`}${fear ? `. FEAR: at or above ${H.VIX_HOT}` : ""}.`];
 }
-function setAtmIds(s) {
-  const prefix = validPrice(s.atm) && s.w0 ? `NIFTY|OPT|${s.w0}|${Math.round(s.atm)}|` : "";
-  ATM.ce = prefix ? idOf(prefix + "CE") : -1;
-  ATM.pe = prefix ? idOf(prefix + "PE") : -1;
+function setAtmIds(s, now = Date.now()) {
+  // A display-only reference. Never write it back into s.atm, the strategies or the observer.
+  // Only published spot has passed the engine's stale/invalid index guard. A raw spot tick or
+  // last known number in spotNow() cannot move this pair. Prices still paint directly on ticks.
+  const day = s.now?.slice(0, 10), age = s.spot_range?.age;
+  const elapsed = now - live.sourceSeen;
+  const fresh = Number.isFinite(live.sourceSeen) && elapsed >= 0 && elapsed <= QUOTE_MS &&
+    !tickDown && !isStale() && !s.blackout?.on && (s.mode !== "live" || s.feed === "LIVE");
+  const expiry = /^\d{4}-\d{2}-\d{2}$/.test(s.w0) && day && (!s.day || s.day === day) &&
+    s.w0 >= day && Number.isFinite(Date.parse(s.w0)) && new Date(s.w0).toISOString().slice(0, 10) === s.w0;
+  const active = fresh && expiry && s.phase === "CTS";
+  const trusted = active && validPrice(s.spot) && Number.isFinite(age) && age >= 0 && 1000 * age + elapsed <= 5000;
+  // Nifty weekly contracts are 50 points apart. Keep the lower strike at the exact midpoint.
+  const near = trusted ? Math.ceil((s.spot - 25) / 50) * 50 : null;
+  const strike = validPrice(near) ? near : null;
+  const model = active && validPrice(s.atm) && s.atm % 50 === 0 ? s.atm : null;
+  const [ce, pe] = weeklyPair(s, strike);
+  const [modelCE, modelPE] = model === strike ? [ce, pe] : weeklyPair(s, model);
+  const missing = !expiry ? "Awaiting expiry" : !active ? "Awaiting market" :
+    !trusted ? validPrice(s.spot) ? "Spot out of date" : "Awaiting spot" : "Pair unavailable";
+  const until = trusted ? live.sourceSeen + Math.min(QUOTE_MS, 5000 - age * 1000) : 0;
+  Object.assign(ATM, { strike, ce, pe, model, modelCE, modelPE, missing, elapsed, until, expiry: expiry ? s.w0 : null });
+}
+function weeklyPair(s, strike) {
+  if (!strike) return [-1, -1];
+  const prefix = `NIFTY|OPT|${s.w0}|${strike}|`;
+  function lookup(rr) {
+    const key = prefix + rr, id = idOf(key), it = INST[id];
+    return id >= 0 && it?.key === key && (it.id == null || it.id === id) &&
+      (it.strike == null || it.strike === strike) && (it.expiry == null || it.expiry === s.w0) &&
+      (it.rr == null || it.rr === rr) ? id : -1;
+  }
+  const ce = lookup("CE"), pe = lookup("PE");
+  // Never display an orphaned leg, an adjacent strike, or a different expiry as its mate.
+  return ce >= 0 && pe >= 0 && ce !== pe ? [ce, pe] : [-1, -1];
+}
+function exactOption(s, id, strike, rr) {
+  const p = s.pos;
+  return !!(p && id >= 0 && !p.unresolved && p.id === id && p.strike === strike && p.rr === rr &&
+    p.expiry === s.w0 && p.key === `NIFTY|OPT|${s.w0}|${strike}|${rr}` && INST[id]?.key === p.key);
 }
 function paintQuoteStrip(changed) {
   const now = Date.now(), s = S || {}, closed = s.phase === "CLOSED";
   const halted = closed ? "Closed" : isStale() ? "Paused" : tickDown ? "Feed reconnecting" : "";
   const all = changed === undefined;
+  if (all) setAtmIds(s, now);
+  // A new option packet cannot renew the spot snapshot between age checks.
+  else if (ATM.strike && (halted || now > ATM.until)) return renderAtm(s);
   const spot = quotes[idOf("NIFTY|SPOT")], fid = idOf("NIFTY|FUT");
   function show(name, id, fallback) {
     const q = quotes[id], active = recentQuote(q, now);
-    const snap = !active && validPrice(fallback), px = snap ? fallback : q?.px;
+    const leg = name !== "topFut";
+    const snap = !active && validPrice(fallback), px = snap ? fallback : leg && !active ? null : q?.px;
+    if (leg && !all) hdrNum(id === ATM.ce ? "atmce" : "atmpe", px);
     let info = halted, stale = !!halted;
-    if (!info && !validPrice(px)) info = id < 0 ? "Awaiting contract" : "Awaiting price";
+    if (!info && leg && id < 0) info = ATM.missing;
+    else if (!info && leg && q && !active) { info = "Quote too old"; stale = true; }
+    else if (!info && !validPrice(px)) info = id < 0 ? "Awaiting contract" : "Awaiting price";
     else if (!info && !active) {
       info = snap ? "Last known" : `Last · ${Math.ceil((now - q.at) / 1000)}s old`;
       stale = true;
     } else if (!info && name === "topFut") {
-      info = recentQuote(spot, now) ? `${sgn(px - spot.px)} vs spot` : "Last traded price";
+      info = ATM.strike && recentQuote(spot, now) ? `${sgn(px - s.spot)} vs spot` : "Last traded price";
     } else if (!info) {
       info = twoSided(q) ? `Bid ${fmt(q.bid)} · Ask ${fmt(q.ask)}` : "Bid / ask unavailable";
     }
@@ -744,8 +895,12 @@ function paintQuoteStrip(changed) {
   if (all || changed === ATM.ce) show("topCE", ATM.ce);
   if (all || changed === ATM.pe) show("topPE", ATM.pe);
   if (all) {
-    put($("topStrike"), validPrice(s.atm) ? fmt(s.atm, 0) : "—");
-    put($("topExpiry"), s.w0 ? `Expires ${dmy(s.w0)}` : "Expiry pending");
+    put($("topStrike"), ATM.strike ? fmt(ATM.strike, 0) : "—");
+    put($("topModelStrike"), ATM.model ? fmt(ATM.model, 0) : "—");
+    put($("topExpiry"), ATM.expiry ? `Expires ${dmy(ATM.expiry)}` : "Expiry pending");
+    const label = $("topStrike");
+    const hint = ATM.strike ? `Verified Nifty spot ${fmt(s.spot)} · nearest weekly 50-point strike, lower on a tie.` : ATM.missing;
+    if (label && label.title !== hint) label.title = hint;
   }
 }
 // 29 Dec: the second and third lines of the header's cells, from the engine's publication (the first lines come from the tick stream,
@@ -756,13 +911,20 @@ function paintQuoteStrip(changed) {
 const STRADDLE_WORD = { EXPANDING: "Expanding", COMPRESSING: "Compressing", "ABOVE VWAP": "Above VWAP", "BELOW VWAP": "Below VWAP" };
 const ivDelta = (h) => `IV ${h && !nil(h.iv) ? fmt(h.iv, 1) : "—"} · Δ ${h && !nil(h.delta) ? (h.delta < 0 ? "−" : "") + fmt(Math.abs(h.delta), 2) : "—"}`;
 function atmReading(s) {
-  const now = Date.now(), active = validPrice(s.atm) && s.w0 && !/^PRE|^CLOSED/.test(s.phase) && !isStale() && !s.blackout?.on;
-  const fresh = id => active && id >= 0 && recentQuote(quotes[id], now);
-  const leg = (id, rr) => fresh(id) && s.heroes?.find(x => x.id === id && x.strike === s.atm && x.rr === rr);
-  const ce = leg(ATM.ce, "CE"), pe = leg(ATM.pe, "PE"), both = fresh(ATM.ce) && fresh(ATM.pe);
+  const now = Date.now();
+  const fresh = id => id >= 0 && recentQuote(quotes[id], now) && validPrice(quotes[id].px);
+  const leg = (id, strike, rr) => fresh(id) && s.heroes?.find(x =>
+    x.id === id && x.strike === strike && x.rr === rr && (x.expiry == null || x.expiry === s.w0) &&
+    (x.key == null || x.key === INST[id]?.key) &&
+    (x.age_s === undefined || Number.isFinite(x.age_s) && x.age_s >= 0 && 1000 * x.age_s + ATM.elapsed <= QUOTE_MS));
+  const ce = leg(ATM.ce, ATM.strike, "CE"), pe = leg(ATM.pe, ATM.strike, "PE");
+  const mc = ATM.model === ATM.strike ? ce : leg(ATM.modelCE, ATM.model, "CE");
+  const mp = ATM.model === ATM.strike ? pe : leg(ATM.modelPE, ATM.model, "PE");
+  const both = ATM.model != null && fresh(ATM.modelCE) && fresh(ATM.modelPE);
   // The engine can keep its previous IV when neither leg has one, and its old straddle across a strike roll.
-  const iv = both && (validPrice(ce?.iv) || validPrice(pe?.iv)) && validPrice(s.atm_iv) ? s.atm_iv : null;
-  const st = both && s.straddle?.atm === s.atm && validPrice(s.straddle.px) ? s.straddle : {};
+  const iv = both && (validPrice(mc?.iv) || validPrice(mp?.iv)) && validPrice(s.atm_iv) ? s.atm_iv : null;
+  const st = both && s.straddle?.atm === ATM.model && (s.straddle.expiry == null || s.straddle.expiry === s.w0) &&
+    validPrice(s.straddle.px) ? s.straddle : {};
   return { ce, pe, iv, iv5: iv && Number.isFinite(s.iv5) ? s.iv5 : null, st };
 }
 function paintQuoteExtras(s) {
@@ -783,10 +945,55 @@ function paintQuoteExtras(s) {
   put($("topStraddle"), nil(spx) ? "—" : fmt(spx, 2));
   put($("topStraddleInfo"), nil(spx) ? "—" : validPrice(st.vwap) ? `${sgn(spx - st.vwap, 1)} vs VWAP` : "VWAP —");
   put($("topStraddleState"), validPrice(st.vwap) ? STRADDLE_WORD[st.state] || "" : "");
-  const left = s.w0 && s.now ? Math.round((Date.parse(s.w0) - Date.parse(s.now.slice(0, 10))) / 864e5) : NaN;
+  const left = ATM.expiry && s.now ? Math.round((Date.parse(ATM.expiry) - Date.parse(s.now.slice(0, 10))) / 864e5) : NaN;
   put($("topExpiryLeft"), !(left >= 0) ? "—" : left === 0 ? "Expiry day" : left === 1 ? "1 day left" : `${left} days left`);
   return reading;
 }
+function renderAtm(s) {
+  paintQuoteStrip();
+  const reading = paintQuoteExtras(s);
+  const K = ATM.strike, now = Date.now();
+  for (const rr of ["CE", "PE"]) {
+    const lc = rr.toLowerCase();
+    const id = ATM[lc];
+    const px = id >= 0 && recentQuote(quotes[id], now) ? quotes[id].px : null, h = reading[lc];
+    const held = exactOption(s, id, K, rr), tile = $(`t-${lc}`);
+    tile.classList.toggle("nodata", nil(px));
+    tile.classList.toggle("held", held);
+    $(`${lc}held`).hidden = !held;
+    hdrNum(`atm${lc}`, px);
+    const flag = $(rr === "CE" ? "topCEHeld" : "topPEHeld");
+    if (flag) flag.hidden = !held;
+    const kTxt = nil(K) ? "" : `· ${fmt(K, 0)}`;
+    if ($(`${lc}k`).textContent !== kTxt) $(`${lc}k`).textContent = kTxt;
+    const ba = quotes[id];
+    setHTML($(`${lc}sub`), nil(px) ? `<span class="mist">${nil(K) ? (s.phase === "PRE" ? "chain after the open" : ATM.missing) : id < 0 ? "contract not in the feed" : ba ? "quote too old" : "waiting for a print"}</span>` :
+      (twoSided(ba) ? `<b class="ba">${fmt(ba.bid)} / ${fmt(ba.ask)}</b>` : "") +
+      (h ? `<span class="mist">Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span>` : ""));
+    // Tick timestamps use the browser's clock. Undo the measured gateway offset for the IST tooltip.
+    const at = nil(px) ? "" : new Date(ba.at - (live.quick || 0) * 1000 + 19800000).toISOString().slice(11, 19);
+    const ttl = nil(K) ? ATM.missing :
+      `NIFTY ${K} ${sideWord(rr)}, expiry ${s.w0} (spot ATM). ${at ? "Quote at refresh " + at + " IST. IV and delta from the engine." : "Waiting for a fresh quote."}`;
+    if (tile.title !== ttl) tile.title = ttl;
+    const price = $("top" + rr);
+    if (price && price.title !== ttl) price.title = ttl;
+  }
+
+  // ── ATM IV: cyan; sub-line = 5-min change with arrow; POP / CRUSH tag at ±IV_JUMP ────────
+  const { iv, iv5 } = reading;
+  const ti = $("t-iv");
+  ti.classList.toggle("nodata", nil(iv));
+  ti.classList.toggle("pop", !nil(iv5) && iv5 >= H.IV_JUMP);
+  ti.classList.toggle("crush", !nil(iv5) && iv5 <= -H.IV_JUMP);
+  hdrNum("atmiv", iv);
+  const ivk = nil(ATM.model) ? "" : `· ${fmt(ATM.model, 0)}`;
+  if ($("ivk").textContent !== ivk) $("ivk").textContent = ivk;
+  setHTML($("ivsub"), nil(iv) ? (s.phase === "PRE" ? "chain after the open" : "no chain yet") :
+    nil(iv5) ? `<span class="mist">5-min change soon</span>` :
+    `<b class="${tone(iv5)}">${iv5 > 0 ? "▲" : iv5 < 0 ? "▼" : "•"} ${sgn(iv5)} · 5m</b>` +
+    (iv5 >= H.IV_JUMP ? `<span class="tag">POP</span>` : iv5 <= -H.IV_JUMP ? `<span class="tag">CRUSH</span>` : ""));
+}
+
 function renderHeader(s, now) {
   // ── Spot: gold numeral; sub-line = change vs previous close (green/red) ─────────────────
   const spot = spotNow(s);
@@ -801,33 +1008,7 @@ function renderHeader(s, now) {
     `${delta(spot, spotRef, 2, true)}<span class="mist">${!nil(s.spot_prev) ? "vs close" : "vs first"}</span>` +
     (nil(r.hi) || nil(r.lo) ? "" : `<span class="mist rng">12-min range ${fmt(r.lo, 0)} – ${fmt(r.hi, 0)}</span>`));
 
-  // ── ATM CE / PE: this week's at-the-money call and put, the last print from the tick stream ──
-  // (the engine's "atm" strike and "w0" expiry pick the contract; the numeral is painted by onTick)
-  const K = s.atm;
-  setAtmIds(s);
-  paintQuoteStrip();
-  const reading = paintQuoteExtras(s);
-  for (const rr of ["CE", "PE"]) {
-    const lc = rr.toLowerCase();
-    const id = ATM[lc];
-    const px = id >= 0 ? last[id] : undefined, h = reading[lc];
-    const held = !!(s.pos && id >= 0 && s.pos.id === id), tile = $(`t-${lc}`);
-    tile.classList.toggle("nodata", nil(px));
-    tile.classList.toggle("held", held);
-    $(`${lc}held`).hidden = !held;
-    hdrNum(`atm${lc}`, px);
-    const flag = $(rr === "CE" ? "topCEHeld" : "topPEHeld");
-    if (flag) flag.hidden = !held;
-    const kTxt = nil(K) ? "" : `· ${fmt(K, 0)}`;
-    if ($(`${lc}k`).textContent !== kTxt) $(`${lc}k`).textContent = kTxt;
-    const ba = quotes[id];
-    setHTML($(`${lc}sub`), nil(px) ? `<span class="mist">${nil(K) ? (s.phase === "PRE" ? "chain after the open" : "no chain yet") : id < 0 ? "contract not in the feed" : "waiting for a print"}</span>` :
-      (recentQuote(ba, Date.now()) && twoSided(ba) ? `<b class="ba">${fmt(ba.bid)} / ${fmt(ba.ask)}</b>` : "") +
-      (h ? `<span class="mist">Δ <b>${fmt(h.delta, 2)}</b> IV <b>${fmt(h.iv, 1)}</b></span>` : ""));
-    const ttl = nil(K) ? `This week's at-the-money ${rr === "CE" ? "call" : "put"}: last traded price, straight from the tick stream.` :
-      `NIFTY ${Math.round(K)} ${sideWord(rr)}, expiry ${s.w0} (this week's at-the-money ${rr === "CE" ? "call" : "put"}). Last traded price from the tick stream; below it the bid / ask, delta and IV.`;
-    if (tile.title !== ttl) tile.title = ttl;
-  }
+  renderAtm(s);
 
   // ── VIX: violet → magenta by level; sub-line = day change and 5-min arrow in the tile hue ──
   const vix = s.vix > 0 ? s.vix : null;
@@ -845,20 +1026,6 @@ function renderHeader(s, now) {
     (lv === 4 ? ` <b class="vup">FEAR</b>` : ""));
   const vc = $("vixchg");
   if (vc) { const [vh, vt] = vixBeside(vix, s.vix_prev, lv === 4); setHTML(vc, vh); if (vc.title !== vt) vc.title = vt; }
-
-  // ── ATM IV: cyan; sub-line = 5-min change with arrow; POP / CRUSH tag at ±IV_JUMP ────────
-  const { iv, iv5 } = reading;
-  const ti = $("t-iv");
-  ti.classList.toggle("nodata", nil(iv));
-  ti.classList.toggle("pop", !nil(iv5) && iv5 >= H.IV_JUMP);
-  ti.classList.toggle("crush", !nil(iv5) && iv5 <= -H.IV_JUMP);
-  hdrNum("atmiv", iv);
-  const ivk = nil(s.atm) ? "" : `· ${fmt(s.atm, 0)}`;
-  if ($("ivk").textContent !== ivk) $("ivk").textContent = ivk;
-  setHTML($("ivsub"), nil(iv) ? (s.phase === "PRE" ? "chain after the open" : "no chain yet") :
-    nil(iv5) ? `<span class="mist">5-min change soon</span>` :
-    `<b class="${tone(iv5)}">${iv5 > 0 ? "▲" : iv5 < 0 ? "▼" : "•"} ${sgn(iv5)} · 5m</b>` +
-    (iv5 >= H.IV_JUMP ? `<span class="tag">POP</span>` : iv5 <= -H.IV_JUMP ? `<span class="tag">CRUSH</span>` : ""));
 
   // ── Clock: white on ink; phase chip; ring = where we are in the entry window ─────────────
   const t = (s.now || "").slice(11);
@@ -955,10 +1122,26 @@ function render(s) {
   renderVerdict(s); renderLadder(s); renderPos(s, now);
   if (typeof renderVoice === "function") { try { renderVoice(s); } catch (e) { const v = $("voicecard"); if (v) { v._body = null; v.textContent = "Voice panel error: " + e.message; } } }   // voice.js (13 Nov)
   if (typeof renderCommentary === "function") renderCommentary(s, now);   // commentary.js (T09)
+  // No sampled input, score, audio, history or trade event goes through
+  // this visual-only queue. Do not force canvas layout before a held quote.
+  if (s.pos && s.mode === 'live' && s.phase === 'CTS') {
+    if (!secondaryViews.pending) {
+      secondaryViews.pending = true;
+      requestAnimationFrame(() => setTimeout(() => {
+        secondaryViews.pending = false;
+        if (S?.pos && S.mode === 'live' && S.phase === 'CTS' && !isStale()) secondaryViews(S);
+      }, 0));
+    }
+  } else secondaryViews(s);
+  renderHeavy(s); renderTrades(s); renderBooks(s); renderTape(s);
+}
+
+function secondaryViews(s) {
+  paintLadderDetails(s);
+  renderStraddle(s, clockSecs(s.now));
   drawTrace(s); drawOI(s); renderQuant(s);
   renderIdeas(s);
-  try { renderForecast(s); } catch (e) { const g = $("fcgrid"); if (g) g.textContent = "Forecast panel error: " + e.message; }   // never breaks the page
-  renderStraddle(s, now); renderHeavy(s); renderTrades(s); renderBooks(s); renderTape(s);
+  try { renderForecast(s); } catch (e) { const g = $("fcgrid"); if (g) g.textContent = "Forecast panel error: " + e.message; }
 }
 
 const idOf = (key) => instrumentIds.get(key) ?? -1;
@@ -1123,18 +1306,25 @@ function renderVerdict(s) {
 
 function renderLadder(s) {
   const hs = s.heroes || [];
-  const sig = hs.map(h => h.id).join(",") + "|" + s.atm;
-  const by = {};
-  for (const h of hs) (by[h.strike] = by[h.strike] || {})[h.rr] = h;
-  const ks = Object.keys(by).map(Number).sort((a, b) => b - a);
+  // Moving a highlight does not change the contracts. Keep their price
+  // nodes and the latest spread intact when spot crosses a half-strike.
+  const sig = hs.map(h => h.id + ":" + h.strike + h.rr).join(",") + "|" + s.w0;
   if (sig !== heroSig) {
+    const by = {};
+    for (const h of hs) (by[h.strike] = by[h.strike] || {})[h.rr] = h;
+    const ks = Object.keys(by).map(Number).sort((a, b) => b - a);
     heroSig = sig;
+    renderLadder.strikes=new Map();
+    renderLadder.highlight=null;
     const box = $("lad"); box.innerHTML = "";
     for (const k in legs) delete legs[k];
     for (const k of ks) {
       for (const side of ["CE", "K", "PE"]) {
         const el = document.createElement("div");
-        if (side === "K") { el.className = "k" + (k === s.atm ? " atm" : ""); el.textContent = k; box.appendChild(el); continue; }
+        if (side === "K") {
+          renderLadder.strikes.set(k,el);
+          el.textContent = k; box.appendChild(el); continue;
+        }
         const h = by[k][side];
         el.className = "leg " + side.toLowerCase();
         el.innerHTML = `<div class="px">—<small></small></div><div class="tug"><i></i></div><div class="meta"></div><div class="meta ord"></div>`;
@@ -1147,7 +1337,25 @@ function renderLadder(s) {
       }
     }
   }
+  const highlight = [ATM.strike,ATM.ce,ATM.model].join("|");
+  if (highlight !== renderLadder.highlight) {
+    for (const [k,el] of renderLadder.strikes) {
+      const spot=k===ATM.strike && ATM.ce>=0, model=k===ATM.model;
+      el.className="k"+(spot?" atm":"")+(model?" model-atm":"");
+      el.title=spot&&model?"Spot and model ATM":spot?"Spot ATM":model?"Model ATM":"Strike";
+    }
+    renderLadder.highlight=highlight;
+  }
   for (const h of hs) {
+    const L=legs[h.id];
+    if (L) L.el.classList.toggle("held", exactOption(s,h.id,h.strike,h.rr));
+  }
+}
+
+// Only descriptive cells of the lower ladder move out of the held-price
+// path. Quote storage, high/low tracking and contract identity stay synchronous.
+function paintLadderDetails(s) {
+  for (const h of s.heroes || []) {
     const L = legs[h.id]; if (!L) continue;
     const b = h.sb, a = h.ss;
     const sized = Number.isFinite(b) && Number.isFinite(a) && b >= 0 && a >= 0 && b + a > 0;
@@ -1158,10 +1366,9 @@ function renderLadder(s) {
     const leadCls = h.lead >= 0.3 ? "up" : h.lead <= -0.3 ? "down" : "mist";
     L.ord.hh = `<span title="Resting orders · bid vs ask">orders <b>${fmt(h.sbo, 0)}</b> v <b>${fmt(h.sso, 0)}</b></span><span class="c-${oppO}" title="Change in resting order count">${h.rr === "CE" ? "ask" : "bid"} orders ${SH[oppO] || "—"}</span><span class="${leadCls}" title="does this contract's book lead its price? (−1 to +1)">book→px ${sgn(h.lead, 2)}</span>`;
     L.el.classList.toggle("hot", (h.run_up || 0) >= 0.3);
-    L.el.classList.toggle("held", !!(s.pos && s.pos.id === h.id));
   }
   const st = atmReading(s).st;
-  $("expiry").hh = `expiry ${s.w0 || "—"}, ATM ${s.atm ?? "—"} · straddle <b>${fmt(st.px, 1)}</b>${st.vwap ? ` vs VWAP ${fmt(st.vwap, 1)} <b class="${/EXPAND|ABOVE/.test(st.state) ? "up" : "down"}">${(st.state || "").toLowerCase()}</b>` : ""} · together up ${pct(s.K_up)} down ${pct(s.K_dn)}`;
+  $("expiry").hh = `expiry ${s.w0 || "—"}, spot ATM ${ATM.strike ?? "—"} · model ATM ${ATM.model ?? "—"} · model straddle <b>${fmt(st.px, 1)}</b>${st.vwap ? ` vs VWAP ${fmt(st.vwap, 1)} <b class="${/EXPAND|ABOVE/.test(st.state) ? "up" : "down"}">${(st.state || "").toLowerCase()}</b>` : ""} · together up ${pct(s.K_up)} down ${pct(s.K_dn)}`;
 }
 const SH = { "REFILLING": "refill", "HOLDING": "hold", "DRAIN-SLOW": "drain", "DRAIN-FAST": "drain fast", "PULLED": "pulled" };
 const pct = (x) => nil(x) ? "—" : Math.round(x * 100) + "%";
@@ -2543,7 +2750,7 @@ function renderStraddle(s, now) {
     hint.hh = ""; stateEl.hh = "Waiting for the ATM straddle"; legsEl.hh = ""; tb.hh = ""; swSig = null;
     drawStraddle(null); return;
   }
-  hint.hh = `strike <b>${w.K}</b> since ${w.since || "—"}${s.atm !== w.K ? ` · live ATM ${s.atm}` : ""} · straddle <b>${fmt(w.px, 1)}</b> from ${fmt(w.open_px, 1)}${nil(w.vwap) ? "" : `, VWAP ${fmt(w.vwap, 1)}`}`;
+  hint.hh = `strike <b>${w.K}</b> since ${w.since || "—"}${s.atm !== w.K ? ` · model ATM ${s.atm}` : ""} · straddle <b>${fmt(w.px, 1)}</b> from ${fmt(w.open_px, 1)}${nil(w.vwap) ? "" : `, VWAP ${fmt(w.vwap, 1)}`}`;
   const L = w.legs || {}, sp = w.spike;
   legsEl.hh = ["CE", "PE"].map(rr => {
     const l = L[rr] || {};
@@ -3361,6 +3568,8 @@ window.ApexTrade = (() => {
       const spread = q && q.px === px && twoSided(q);
       v.bid = spread ? q.bid : null;
       v.ask = spread ? q.ask : null;
+      if (q) v.bidCheck = { at:marketTime(s,q.at), bid:q.bid, ask:q.ask, qty:q.bq,
+        revised:Number.isFinite(q.bidRevision) ? marketTime(s,q.bidRevision) : null };
       if ((!old || !mem.at) && validPrice(px)) {
         mem.now = px;
         mem.at = !old && validPrice(tick) ? nowMs : newer ? q.at : Math.min(sampled, live.at - (live.feedAge ?? 0));
@@ -3395,10 +3604,16 @@ window.ApexTrade = (() => {
     const t = (s.trades || [])[0];
     if (t) {
       const l = soldLine(t), ac = acctOf(t);
-      // the trade's best, valued like its result: after both charges. What this page saw and what the engine sends; else nothing.
-      const top = Math.max(mem.leg === `${t.key}|${t.t_in}` ? mem.best : 0, Number.isFinite(t.peak_pts) ? t.entry + t.peak_pts : 0);
+      // A print does not establish the size or fees of an exit at that price.
+      // Keep the legacy final-cost projection for readers of the view API
+      // only. The receipt displays the observed premium and actual paper exit.
+      const top = Math.max(mem.leg === `${t.key}|${t.t_in}` && Number.isFinite(mem.best) ? mem.best : 0,
+        Number.isFinite(t.peak_pts) && Number.isFinite(t.entry) ? t.entry + t.peak_pts : 0,
+        Number.isFinite(t.best_prem) ? t.best_prem : 0);
       const top1 = !(top > 0) ? NaN : ac ? (top - t.fill_entry) * t.qty - t.fees_rs : (top - t.entry) * t.qty, bestRs = top1 > 0 ? top1 : null;
       v.receipt = Object.freeze({ key: t.key, t_in: t.t_in, t_out: t.t_out, rr: t.rr, bestRs, backRs: bestRs > 0 && Number.isFinite(l.rs) ? Math.max(0, bestRs - l.rs) : null, text: l.text, src: t.src || null, name: bookFull(t.src), strike: t.strike, side: t.rr, rs: l.rs, pct: Number.isFinite(l.rs) && (ac ? t.fill_entry : t.entry) * t.qty > 0 ? 100 * l.rs / ((ac ? t.fill_entry : t.entry) * t.qty) : null, words: l.words, at: t.time_out, in: t.time_in,
+        printHigh: top > 0 ? top : null, paperExit: ac && Number.isFinite(t.fill_exit) && t.fill_exit > 0 ? t.fill_exit : null,
+        bestBasis: ac ? "hypothetical print at final fees" : "hypothetical print before fees",
         detail: `${t.lots} lots · in ${t.time_in} at ${fmt(ac ? t.fill_entry : t.entry)} · out ${t.time_out} at ${fmt(ac ? t.fill_exit : t.exit)} · ${plainWhy(t.reason)}${ac ? ` · charges ${Number.isFinite(t.fees_rs) ? inr(t.fees_rs) : "—"} · ${ac.legs} · signal price ${sinr(t.pnl_rs)} before charges` : ""}` });
     }
     const pe = s.pos_pending;
@@ -3445,7 +3660,17 @@ window.ApexTrade = (() => {
   // the new publication but before computing its trade. The prior model
   // cannot settle a pending quote for that new publication.
   const publicationPending = () => mem.pendingQuote && mem.source !== S;
-  return Object.freeze({ view, refresh, observe, quotePending, publicationPending });
+  // A newer top can contradict an older sweep. It cannot price missing levels.
+  // sourceSeen is the publication on this browser's wall clock after
+  // transport correction. Keep bid, depth and expiry on one market clock.
+  const marketTime = (s, ms) => s && s===S && Number.isFinite(s.published_s) && Number.isFinite(live.sourceSeen)
+    ? s.published_s + (ms - live.sourceSeen)/1000 : null;
+  const bidSample = p => {
+    const q = p && S?.pos === p && heldQuote(p, Date.now());
+    return q ? {time:marketTime(S,q.at),bid:q.bid,ask:q.ask,bq:q.bq,
+      revised:Number.isFinite(q.bidRevision) ? marketTime(S,q.bidRevision) : null} : null;
+  };
+  return Object.freeze({ view, refresh, observe, quotePending, publicationPending, bidSample, marketTime });
 })();
 
 // The source waits only change with the state. Skip their DOM work on price frames.

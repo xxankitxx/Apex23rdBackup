@@ -74,9 +74,21 @@
    "event": "backfilled",
    "day": "2026-11-09",
    "on": "2026-11-11"
+  },
+  {
+   "day": "2026-12-30",
+   "event": "record-only",
+   "would_have": [
+    {
+     "day": "2026-12-30",
+     "event": "champion",
+     "from": "conductor",
+     "to": "edge_bracket_only"
+    }
+   ]
   }
  ],
- "status": "COLLECTING",
+ "status": "KILL",
  "candidates": {},
  "streak": {},
  "gate_streak": {},
@@ -84,13 +96,13 @@
   "conductor",
   "2026-11-09"
  ],
- "looked_day": "2026-12-29",
+ "looked_day": "2026-12-30",
  "scoreboard": {
-  "n": 199,
-  "sum": 188.15,
-  "go_line": 1246.9,
-  "kill_line": -312.2,
-  "sd_obs": 17.09
+  "n": 204,
+  "sum": 196.14,
+  "go_line": 1253.1,
+  "kill_line": -305.9,
+  "sd_obs": 16.98
  },
- "learned_day": "2026-12-29"
+ "learned_day": "2026-12-30"
 }

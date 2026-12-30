@@ -16,6 +16,7 @@
   "spot_ft_prem10": {"kind": "book", "short": "Breakout 10/10", "name": "12-minute range break, +10 % / -10 % exit", "what": "Buys the first touch of a 12-minute range break and sells at +10 % or -10 %."},
   "orbfade": {"kind": "book", "short": "Opening fade", "name": "Bets against the first 15-minute break", "what": "Normal days: buys the opposite side of the first break of the 09:15 to 09:30 range."},
   "mem_brk": {"kind": "book", "short": "Memory break", "name": "Option climbs back over yesterday's fall", "what": "First five minutes only: buys an option that closes back over the top of yesterday's big fall on heavy volume."},
+  "mem_day": {"kind": "book", "short": "Memory all day", "name": "Option explodes back over a recent fall", "what": "All day: buys the at-the-money option when a contract closes 10 % over the top of a fall from today or the last three sessions, on heavy volume."},
   "spot_dc12_t12": {"kind": "book", "short": "12-min retest", "name": "12-minute range break, bought on the retest", "what": "Buys after Nifty breaks its 12-minute range, runs on and comes back to the level."},
   "spot_dc12_t12_first": {"kind": "book", "short": "12-min touch", "name": "12-minute range break, bought at first touch", "what": "Buys the first second Nifty breaks its 12-minute range."},
   "spot_dc12_t12_1130": {"kind": "book", "short": "12-min to 11:30", "name": "12-minute retest, expiry buys end at 11:30", "what": "The 12-minute retest with no expiry-day purchase from 11:30."},

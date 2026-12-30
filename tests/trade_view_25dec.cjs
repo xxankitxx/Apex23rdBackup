@@ -189,15 +189,15 @@ test('one frame caches only publication fields and dates high/low to their actua
   g.clock.ms+=10;g.set(held({...p,win_chance:{p_show:45}}));assert.equal(g.refresh().chance.p_show,45);
 });
 test('quote strip displays futures LTP and ATM legs, rolls strike, shows quote age and excludes a stale basis',()=>{
-  const g=page(),s=flat({atm:25000,w0:P.expiry,fut:24977,fut_ltp:25002});
+  const g=page(),s=flat({atm:25000,spot_range:{age:0},w0:P.expiry,fut:24977,fut_ltp:25002});
   g.register(0,'NIFTY|SPOT');g.register(1,'NIFTY|FUT');g.register(2,P.key);g.register(3,P.key.replace('CE','PE'));
   g.set(s);g.strip();const label=id=>g.els[id].textContent;
   assert.equal(label('topFut'),'25,002.00');assert.equal(label('topFutInfo'),'Last known');
   [25000,25007,98,99].forEach((px,id)=>g.onTick(packet(id,px)));
   assert.equal(label('topFutInfo'),'+7.00 vs spot');assert.equal(label('topCE'),'98.00');assert.equal(label('topPE'),'99.00');
   assert.equal(label('topCEInfo'),'Bid 97.90 · Ask 98.10');assert.equal(label('topExpiry'),'Expires 29 Dec');
-  g.clock.ms+=5100;g.strip();assert.match(label('topCEInfo'),/old/);assert.equal(label('topFutInfo'),'Last known');
-  g.set({...s,atm:25050});g.strip();assert.equal(label('topCE'),'—');assert.equal(label('topPE'),'—');
+  g.clock.ms+=5100;g.set(s);g.strip();assert.match(label('topCEInfo'),/old/);assert.equal(label('topFutInfo'),'Last known');
+  g.set({...s,spot:25050});g.strip();assert.equal(label('topCE'),'—');assert.equal(label('topPE'),'—');
 });
 test('sold: receipt of that trade, then flat with the same last trade; a new purchase removes it',()=>{
   const g=page();g.set(held(PB,{pos:{last:120}}));g.refresh();

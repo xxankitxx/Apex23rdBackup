@@ -799,32 +799,99 @@
       return {keep:prev,value:prev.value,age:at-prev.at,held:true};
     return {keep:null,value:null,age:null,held:false};
   }
-  // One line for the held trade: what the account would have left or lost if
-  // the WHOLE position were sold at the bids last seen, after charges. Read
-  // from the observer's published sale (analysis.queue). Display only.
-  // `prev` is the last full reading {key,...}. It is kept for the same fill
-  // with its real age, and withheld after SALE.drop_s. Nothing is estimated.
-  const SALE=Object.freeze({fresh_s:3,drop_s:10});
-  function saleLine(prev,s,pack,now) {
+  // One exact purchase, one current estimate, one clearly dated prior observation.
+  // The latter never supplies a live net, exit decision, score or account mark.
+  const SALE=Object.freeze({fresh_s:3});
+  function saleLine(prev,s,pack,now,local,tick) {
     const p=s?.pos;
-    if(!p) return {keep:null,text:'',tone:'quiet',state:'flat'};
-    const key=JSON.stringify([p.key,p.t_in,p.qty]), q=pack?.analysis?.queue, x=q?.exit, r=q?.result;
-    let keep=prev?.key===key?prev:null;
-    const at=x?Math.min(x.quoteAt,x.depthAt):NaN, units=x?.verdict==='top'?x.top?.units:x?.sweep?.units;
-    const paid=num(p.fill_entry)&&num(p.buy_fee)?p.fill_entry*p.qty+p.buy_fee:null;
-    // The same contract, quantity and fill, priced after the purchase. The
-    // debit ties the money to this fill, so an earlier trade's cannot appear.
-    const ours=q?.held===true && q.k===p.strike+'|'+p.rr && q.qty===p.qty && num(at) && num(p.t_in) && at>=p.t_in &&
-      num(now) && at<=now+1 && (!keep || at>=keep.at);
-    if(ours && ['top','sweep','short'].includes(x.verdict) && Number.isSafeInteger(units))
-      keep={key,at,units,qty:p.qty,net:x.verdict!=='short' && units===p.qty && r?.basisKind==='account' && !r.unpriced &&
-        num(r.netRs) && paid!==null && num(r.debit) && Math.abs(r.debit-paid)<.02 ? r.netRs : null,est:p.fill_in!=='sweep'};
-    const age=keep && num(now)?Math.max(0,now-keep.at):Infinity;
-    if(!keep || age>SALE.drop_s) return {keep,text:'Net if sold unknown',tone:'need',state:'unknown'};
-    const n=Math.round(keep.net);
-    const money=keep.net===null?'unknown':(keep.est?'~':'')+(n<0?'−':n>0?'+':'')+'₹'+Math.abs(n).toLocaleString('en-IN');
-    return {keep,text:`Net if sold ${money} · ${whole(keep.units)}/${whole(keep.qty)} units · ${Math.round(age)}s ago`,
-      tone:keep.net===null||age>SALE.fresh_s?'need':n>0?'plus':n<0?'minus':'quiet',state:keep.units<keep.qty?'short':age>SALE.fresh_s?'old':'live'};
+    if(!p || p.adjustment || p.unresolved || s.phase==='CLOSED' || s.feed==='DONE')
+      return {keep:null,text:'',tone:'quiet',state:'flat',view:null};
+    const key=JSON.stringify([p.key,p.t_in,p.qty,p.src,p.source_instance,p.trigger_t,p.fill_entry,p.buy_fee,p.fill_in,s.mode,s.now?.slice(0,10),s.w0]);
+    const qty=p.qty,okQty=Number.isSafeInteger(qty)&&qty>0;
+    const paid=okQty&&num(p.fill_entry)&&p.fill_entry>0&&num(p.buy_fee)&&p.buy_fee>=0?p.fill_entry*qty+p.buy_fee:null;
+    const valid=paid!==null&&num(p.t_in)&&p.t_in>0&&p.fill_in!=='ltp'&&!p.unpriced&&p.true_fill!==false&&
+      (!s.w0||(!p.expiry||p.expiry===s.w0)&&p.key==='NIFTY|OPT|'+s.w0+'|'+p.strike+'|'+p.rr);
+    const same=valid && prev?.key===key;
+    let full=same?prev.full:null, blocked=same?prev.blocked:0;
+    let reason=same?prev.reason:'', seen=same?prev.seen:0, shown=same?prev.units:0;
+    const live=valid && num(now) && !p.stale&&!p.mark_stale&&!s.blackout?.on&&(!s.feed||s.feed==='LIVE')&&s.phase!=='PRE'&&
+      !(num(s.health?.lag_s)&&Math.abs(s.health.lag_s)>5)&&
+      !(num(s.feed_age_ms)&&s.feed_age_ms>4500)&&!(num(s.engine_age_ms)&&s.engine_age_ms>4500);
+    const pause=why=>{reason=why;};
+    const partial=n=>Number.isSafeInteger(n)&&n>=0&&n<qty;
+    function sample(q,stamp){
+      if(!q?.held || q.k!==p.strike+'|'+p.rr || q.qty!==qty || !live)return;
+      const x=q.exit,r=q.result;
+      const at=num(x?.quoteAt)&&num(x?.depthAt)?Math.min(x.quoteAt,x.depthAt):null;
+      const asof=num(stamp)?stamp:at;
+      if(!num(asof)||asof<seen||asof>now+.001||asof<p.t_in)return;
+      const leg=x?.verdict==='top'?x.top:x?.sweep, n=leg?.units??x?.top?.units??q.topUnits;
+      const coherent=s.mode!=='live' || (num(r?.proceeds)&&r.proceeds>0&&num(r.sellFees)&&r.sellFees>=0&&
+        Math.abs(r.proceeds-r.sellFees-r.debit-r.netRs)<.005 && num(leg?.avg)&&leg.avg>0&&
+        Math.abs(r.proceeds/qty-leg.avg)<.001&&num(x.top?.price)&&r.proceeds/qty<=x.top.price+.011);
+      const priced=coherent&&(x?.verdict==='top'||x?.verdict==='sweep')&&(x.qty==null||x.qty===qty)&&n===qty&&r?.basisKind==='account'&&!r.unpriced&&
+        num(r.netRs)&&num(r.debit)&&Math.abs(r.debit-paid)<.02;
+      if(num(at)){
+        const newest=Math.max(x.quoteAt,x.depthAt);
+        if(at<p.t_in || newest>now+.001 || num(stamp)&&newest>asof+.001)return;
+      }
+      if(full && num(at) && at<full.at && priced)return;
+      if(priced && num(at) && at>blocked && now-at<=SALE.fresh_s){
+        const bid=x.top?.price??x.top?.avg;
+        if(num(bid)&&(!(bid>0)||num(leg.avg)&&leg.avg>bid+.011))return;
+        full={net:r.netRs,at,bid,top:x.top?.units,avg:leg.avg,quoteAt:x.quoteAt,depthAt:x.depthAt,
+          fees:num(r.sellFees)?r.sellFees+p.buy_fee:null,est:p.fill_in!=='sweep',basis:x.verdict};
+        seen=asof;shown=qty;reason='';
+      }else if(!priced){
+        // A local miss may simply mean this tab has no ladder. A separate
+        // observer may have it. Never discard its matched, newer complete bid.
+        if(!x && full){
+          const moved=num(q.bid)&&num(full.bid)&&Math.abs(q.bid-full.bid)>.011;
+          const shrank=num(q.topUnits)&&num(full.top)&&q.topUnits<full.top;
+          if(!num(q.quoteAt)||q.quoteAt<full.quoteAt||!moved&&!shrank)return;
+          blocked=Math.max(blocked,q.quoteAt-.00005);
+        }
+        if(!x && !full && shown>0 && !partial(n))return;
+        seen=asof;shown=partial(n)?n:0;
+        pause(shown?whole(shown)+' of '+whole(qty)+' visible':x?.verdict==='short'?'Depth short':'Awaiting full bids');
+        if(num(at) && (x.verdict==='short'||x.verdict==='unknown'||!coherent))blocked=Math.max(blocked,at);
+      }
+    }
+    // Older sources cannot replace a more recent observation. Local depth
+    // needs no observer process, scoring calculation or extra subscription.
+    sample(pack?.analysis?.queue,pack?.at);
+    sample(local,s?.published_s);
+    if(!valid)pause('Check purchase price');
+    else if(!live){
+      pause(s.blackout?.on?'Feed paused':'Price paused');
+      if(num(s.published_s))blocked=Math.max(blocked,s.published_s);
+    }
+    if(full && tick && num(tick.time) && tick.time>=full.quoteAt-.00005){
+      const changed=!num(tick.bid)||!num(tick.ask)||!(tick.bid>0)||tick.ask<tick.bid||
+        num(full.bid)&&Math.abs(tick.bid-full.bid)>.011 || num(full.avg)&&tick.bid+.011<full.avg;
+      const smaller=num(full.top)&&num(tick.bq)&&tick.bq<full.top;
+      if(changed||smaller){
+        blocked=Math.max(blocked,tick.time-.00005);
+        shown=partial(tick.bq)?tick.bq:0;
+        pause(changed?'Bid changed':whole(shown)+' of '+whole(qty)+' visible');
+      }else if(num(tick.revised) && tick.revised>full.at+.00005){
+        blocked=Math.max(blocked,tick.revised-.00005);
+        pause('Awaiting new depth');
+      }
+    }
+    const age=full&&num(now)?now-full.at:Infinity;
+    if(full&&!reason&&(age<0||age>SALE.fresh_s||full.at<=blocked))pause('Depth out of date');
+    const active=!!full && live && !reason;
+    const net=active?full.net:null;
+    const keep={key,full,blocked,seen,reason,units:shown,qty,net};
+    const view={net,at:full?.at,units:shown,of:qty,ageMs:Number.isFinite(age)?Math.ceil(age*1000):null,
+      state:active?'live':full?'old':'waiting',est:full?.est,reason,full};
+    if(!full)return {keep,view,text:'Net if sold unknown · '+(reason||'Awaiting full bids'),tone:'need',state:shown?'short':'unknown'};
+    const n=Math.round(full.net),money=(full.est?'~':'')+(n<0?'−':n>0?'+':'')+'₹'+Math.abs(n).toLocaleString('en-IN');
+    const elapsed=Number.isFinite(age)&&age>=0?Math.round(age)+'s ago':'age unknown';
+    const text=active?'Net if sold '+money+' · '+whole(qty)+'/'+whole(qty)+' units · '+elapsed:
+      'Last full bid '+money+' · '+elapsed+' · '+reason;
+    return {keep,view,text,tone:!active?'need':n>0?'plus':n<0?'minus':'quiet',state:active?'live':'old'};
   }
   // The switches standing on the recommended side, by name. Empty = the counting of before 25 Dec.
   const STANDS={SOLD_BOOKS_COUNT:true,CANCELLED_QUEUE_RULE:false,ANCHOR_BLOCKS_GRADE:true,LEVEL_HISTORY_REPAIR:false,REPEATED_OI_POLL_REPAIR:false};

@@ -184,19 +184,22 @@
       count(m.episodes)+' level visits',count(m.counts.touch)+' touches',count(m.counts.rejection)+' rejections',
       count(m.counts.failedBreak)+' failed breaks',last?time(last.at)+' '+last.kind+' at '+points.format(last.level):'',
       m.gaps?m.gaps+' gaps':''].filter(Boolean).join(' · '));
-    const x=lab&&lab.day===local(now).slice(0,10)&&lab.at<=now?lab:null;
+    const x=lab&&lab.day===local(now).slice(0,10)&&epoch(lab.at)&&lab.at<=now&&local(lab.at).slice(0,10)===lab.day?lab:null;
+    const beforeOpen=!ended&&time(now)<'09:15:00';
     forwardPanel(x,now,ended);
     const stale=x&&!x.ended&&now-x.at>5;
-    const label=x?.ended?'Session ended':ended?'Close unverified':stale?'Stale':x?.awaitingPrice?'Waiting for futures':
+    const label=x?.disabled?'Observer stopped':x?.ended?'Session ended':ended?'Close unverified':stale?'Stale':x?.awaitingPrice?'Waiting for futures':
       x?.ready?'Watching':'Collecting 3 minutes';
-    text(ui.status,!x?'Waiting for this session’s evidence observer':[
+    text(ui.status,!x?(ended?'No closing observation received':beforeOpen?'Before market open · readings start at 09:15 IST':
+      'Waiting for this session’s evidence observer'):[
       label+' · '+time(x.at),'Pair '+(x.live?.state||'unknown'),count(x.breaks)+' breaks',
       ...(x.live?.books||[]).map(b=>(b.book==='apex_edge'?'Pullback':b.book==='spot_orb45'?'Opening range':b.book)+' · '+b.state),
       x.interruptions?x.interruptions+' interruptions':'',x.warning].filter(Boolean).join(' · '));
     const c=x?.latest,e=c?.econ;
-    text(ui.detail,c?['Last break '+time(c.signal)+' · '+leg(c),finite(e?.mid)?
+    text(ui.detail,!x||x.disabled?'':c?['Last break '+time(c.signal)+' · '+leg(c),finite(e?.mid)?
       '1 min net scenarios on starting cash · low '+cash(e.low)+' / middle '+cash(e.mid)+' / high '+cash(e.high):'',
       e?.why||c.confirm?.reason||'Passed the market checks', 'Scenarios only. Fills require later quotes.'].filter(Boolean).join(' · '):
+      x.ended||ended?'No recorded break.':stale?'Waiting for a fresh observation.':
       'Watching for a new break of the prior minute’s range. The pair keeps priority.');
     for(const u of ui.stages){
       const a=x?.[u.id],ok=a&&a.ranking===u.id&&a.at===x.at&&!a.disabled&&!x.disabled;
@@ -204,7 +207,8 @@
       text(u.net,finite(n)?cash(n)+' booked':'—');tone(u.net,n);
       text(u.stats,ok?count(a.losses)+' lost · '+count(a.wins)+' won · '+count(a.skipped)+' skipped':'');
       const current=p&&finite(p.net)&&epoch(p.markAt)&&now>=p.markAt&&now-p.markAt<=3&&!ended&&!stale&&!x.ended;
-      text(u.why,!ok?a?.warning||'No verified account':[
+      text(u.why,!ok?a?.warning||(x?.disabled||a?.disabled?'Account stopped':ended||x?.ended?'No verified close':
+        !x&&beforeOpen?'':!x?'Waiting for observer':stale?'Last snapshot is stale':'Account missing from this update'):[
         p?(ended||x.ended?'Unresolved ':'Open ')+leg(p)+(current?' '+cash(p.net):''):'',
         p?.liveConflict?'Overlaps pair':'',stale?'Last update':a.why,a.lastSkip&&a.lastSkip!==a.why?'Last skip · '+a.lastSkip:'',
         a.warning].filter(Boolean).join(' · '));

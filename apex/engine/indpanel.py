@@ -236,7 +236,7 @@ class Panel:
         self.live = self.spawn         # this run writes the dashboard's files (the live engine, or a replay with a screen)
         self.out = out or os.path.join(LIVE_DIR, live_name("indicators"))
         if self.spawn and out is None and int(config.PORT) != DEFAULT_PORT:
-            for stem in ("indicators", "shadow_books", "premium_hold", "agree", "money_map", "trade_card", "side_watch"):          # an earlier run on this port: not this day's readings
+            for stem in ("indicators", "shadow_books", "premium_hold", "agree", "money_map", "trade_card", "side_watch", "memory_break"):          # an earlier run on this port: not this day's readings
                 try:
                     os.remove(os.path.join(LIVE_DIR, live_name(stem)))
                 except OSError:

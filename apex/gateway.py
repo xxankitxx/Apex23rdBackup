@@ -447,6 +447,10 @@ async def _ticks_pump(ws: WebSocket):
     clocked = options.get("clock") == "1"
     fast = clocked and options.get("fast") == "1"
     cadence = fast and options.get("cadence") == "1"
+    # Only an opted-in tab gets a quiet pulse. It carries no quotes and
+    # cannot extend the age of an instrument, the engine or the feed.
+    pulse = clocked and options.get("hb") == "1"
+    quiet_since = None
     interval = 0.004 if fast else 0.02
     age_digits = 3 if cadence else 1
     sent = np.zeros(config.MAX_ROWS, dtype=np.uint64)
@@ -496,7 +500,15 @@ async def _ticks_pump(ws: WebSocket):
                     if clocked:
                         packet["gateway_time_s"] = sampled_s
                     await ws.send_text(json.dumps(packet, separators=(",", ":")))
+                    quiet_since = None
         t = time.monotonic()
+        if pulse:
+            if quiet_since is None:
+                quiet_since = t
+            elif t - quiet_since >= 1.0:
+                await ws.send_text(json.dumps({"hb": 1, "gateway_time_s": time.time_ns() / 1e9},
+                                              separators=(",", ":")))
+                t = quiet_since = time.monotonic()
         if t - last_hdr >= 1.0:
             last_hdr = t
             T.set("gateway_hb_ns", time.time_ns())
@@ -540,7 +552,7 @@ def _n(x, _inf=float("inf")):
     return round(x, 2) if -_inf < x < _inf else None
 
 
-_LIVE_RE = re.compile(r"^(forecast_lab|indicators|shadow_books|premium_hold|agree|money_map|trade_card|side_watch|nifty_breadth)(_\d+)?\.json$")
+_LIVE_RE = re.compile(r"^(forecast_lab|indicators|shadow_books|premium_hold|agree|money_map|trade_card|side_watch|memory_break|nifty_breadth)(_\d+)?\.json$")
 LAB_MEM = {}               # 13 Nov (R13 idea 3): name -> (bytes, wall time); the Forecast Lab posts here once a second
 LAB_FRESH_S = 30.0
 LAB_MAX_BYTES = 4_000_000

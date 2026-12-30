@@ -1,0 +1,20 @@
+{
+ "part": "2026-12-30.p11",
+ "version": 2,
+ "rows": 0,
+ "first": null,
+ "last": null,
+ "packets": 0,
+ "disorder": 0,
+ "tape_end_marker": true,
+ "tape_torn": false,
+ "expiry": null,
+ "expiry2": null,
+ "strikes": 0,
+ "strikes2": 0,
+ "stocks": 0,
+ "stock_futures": 0,
+ "tape_sha256": "faf319fc406bd03ec8639b8f1ebdeec8297214011850e175affc7ee4866a151f",
+ "tape_bytes": 225,
+ "npz_sha256": "a1b0f02548039faee262a78804bd5b4b4fc92cce1974fef7c09084d5910de417"
+}

@@ -2,7 +2,7 @@
 
 Static checks only (no browser): the two tiles exist, every header layout places them, every grid-template-areas
 in the stylesheet is rectangular (a missing or extra cell silently breaks a CSS grid), and app.js feeds the tiles
-from the tick stream for the engine's ATM strike and this week's expiry.
+from the tick stream for the nearest spot ATM strike and this week's expiry.
 """
 import os
 import re
@@ -47,8 +47,9 @@ def test_every_grid_is_rectangular_and_the_header_is_one_line():
 def test_app_js_feeds_the_tiles_from_the_tick_stream():
     js = _read("app.js")
     assert "const ATM = { ce: -1, pe: -1 }" in js                         # 28 Dec: bid and ask now come from the quote store
-    assert "`NIFTY|OPT|${s.w0}|${Math.round(s.atm)}|`" in js               # the engine's strike and this week's expiry
-    assert 'hdrNum(id === ATM.ce ? "atmce" : "atmpe", ltp)' in js         # painted on the tick, like Spot
+    assert "`NIFTY|OPT|${s.w0}|${strike}|`" in js
+    assert "Math.ceil((s.spot - 25) / 50) * 50" in js                      # nearest strike, tie to the lower one
+    assert 'hdrNum(id === ATM.ce ? "atmce" : "atmpe", px)' in js         # painted on the tick, like Spot
     assert "tile.classList.toggle(\"held\", held)" in js
     for msg in ("chain after the open", "no chain yet", "contract not in the feed", "waiting for a print"):
         assert msg in js, msg

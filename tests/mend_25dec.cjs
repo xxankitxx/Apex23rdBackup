@@ -25,11 +25,11 @@ test('24, K3-18 on its last day the option "expires TODAY"',()=>{
   const day=e=>ctl().step({...STATES.for[0],expiry:e},RIG.trade({expiry:e})).m.lots;           // the made-up trade is of 24 December
   A.equal(day('2026-12-29'),'11 lots · expires 29 Dec');const at=STATES.for[0].at,d=new Date((at+19800)*1000).toISOString().slice(0,10);A.equal(day(d),'11 lots · expires TODAY');
 });
-test('K1-11 "If sold now" is never above what the price now would leave after the charge of selling',()=>{
+test('K1-11 a matched bid is independent of a lagging last print',()=>{
   const c=(net,rs1,sell)=>ctl().step({...STATES.for[0],sale:{net,units:715,of:715,ageMs:900,est:true},cost:{rs:612.6,points:.86,sell}},RIG.trade({netRs:rs1})).m.money.c;
-  A.equal(c(2614,275,310),'If sold now, after charges about −₹35');A.equal(c(2190,2753,310),'If sold now, after charges about +₹2,190');A.equal(c(2614,275),'If sold now, after charges about +₹275');
+  A.equal(c(2614,275,310),'If sold now, after charges about +₹2,614');A.equal(c(2190,2753,310),'If sold now, after charges about +₹2,190');A.equal(c(2614,275),'If sold now, after charges about +₹2,614');
 });
-test('K3-4, K2-13 its age is said from 6 seconds on: the bids are 3 to 5 s old on a healthy page, and at 3 s the words came and went',()=>{const c=ms=>ctl().step({...STATES.for[0],sale:{net:2190,units:715,of:715,ageMs:ms}},RIG.trade()).m.money.c;for(const ms of [900,3100,4900,5900])A.doesNotMatch(c(ms),/ s old$/,ms+'');A.match(c(6100),/ · 6 s old$/);A.match(c(14000),/ · 14 s old$/);});
+test('K3-4, K2-13 a bid older than the three-second validity cannot be sold now',()=>{const c=ms=>ctl().step({...STATES.for[0],sale:{net:2190,units:715,of:715,ageMs:ms}},RIG.trade()).m.money.c;for(const ms of [900,3000])A.match(c(ms),/If sold now/);for(const ms of [3001,3100,4900,5900,6100,14000])A.match(c(ms),/^No current full bid · .* s old$/);});
 test('K3-19 all the bids are there but the money is not known: no "only 845 of 845"',()=>{const c=o=>ctl().step({...STATES.for[0],sale:o},RIG.trade()).m.money.c;A.equal(c({net:null,units:845,of:845,ageMs:900}),'If sold now: not known yet');A.equal(c({net:null,units:390,of:845,ageMs:900}),'Bids seen take only 390 of 845');});
 test('K3-7 a page closed during the trade and opened after the sale: the total is the last one seen, not the one at the sale',()=>{
   const c=ctl();c.step(...STATES.for,0);c.k.save();const f=STATES.for[0].at,clock=s=>new Date((s+19800)*1000).toISOString().slice(11,19),sold=(at)=>({...STATES.sold[1],receipt:{...STATES.sold[1].receipt,in:clock(T),at}});
@@ -57,8 +57,8 @@ test('K2-8 the line about the stocks says its age in a pause, as the levels besi
 });
 test('K2-9 in a pause the money has one age, the one of the price; beside a fresh price, or when they are much older, the bids keep their own',()=>{
   const mo=(tAge,sAge)=>{const m=ctl().step({...STATES.for[0],sale:{net:2190,units:715,of:715,ageMs:sAge}},RIG.trade({ageMs:tAge,state:tAge>3000?'paused':'live'})).m.money;return [m.tag,m.c];};
-  A.deepEqual(mo(16000,21000),['16 s old','If sold now, after charges +₹2,190']);A.deepEqual(mo(16000,900),['16 s old','If sold now, after charges +₹2,190']);
-  A.deepEqual(mo(400,14000),['','If sold now, after charges +₹2,190 · 14 s old']);A.deepEqual(mo(5000,58000),['5 s old','If sold now, after charges +₹2,190 · 58 s old']);
+  A.deepEqual(mo(16000,21000),['16 s old','No current full bid · 21 s old']);A.deepEqual(mo(16000,900),['16 s old','If sold now: not known yet']);
+  A.deepEqual(mo(400,14000),['','No current full bid · 14 s old']);A.deepEqual(mo(5000,58000),['5 s old','No current full bid · 58 s old']);
 });
 test('137 without a trade the card says what buying and selling the candidate now would cost, when the score gives it',()=>{
   const c=(o,t=STATES.flat[1])=>ctl().step({...STATES.flat[0],...o},t).m.money.c;
@@ -85,8 +85,10 @@ test('K5-2 before the open the card shows no option, no total, no points and no 
   const one=RIG.view([.3,null,null,null,null,null,null,null,null],{held:false,state:'paused',ageMs:48000});          // one answer of six, as on 24 December at 09:10
   for(const v of [one,{...one,state:'old',ageMs:400000},STATES.flat[0],null]){const m=ctl().step(v,pre).m;
     A.deepEqual([m.name,m.own,m.leg,m.lots,m.total,m.alt,m.word,m.count,m.fresh,m.shows,m.plus],['Market not open yet','○ NOT BOUGHT','No option yet','','–','WAITING','','','Live','none',null]);
-    A.ok(m.tiles.every(q=>q.text==='–'&&!/old/.test(q.sub)));A.deepEqual([m.other.text,m.other.more,m.time,m.skips.rows[0].why],['–','','Not buying now','the market is not open yet']);A.equal(m.small[2].text,'Waiting for the stocks');}
-  A.equal(ctl().step(one,{...pre,buysFrom:'09:25'}).m.time,'Buys from 09:25');          // a time only when the trade view carries it
+    A.ok(m.tiles.every(q=>q.text==='–'&&!/old/.test(q.sub)));A.deepEqual([m.other.text,m.other.more,m.time,m.skips.rows],['–','','Not buying now',[]]);A.equal(m.small[2].text,'Waiting for the stocks');}
+  const card=ctl().step(one,{...pre,buysFrom:'09:25'}).m;
+  A.equal(card.time,'Buys from 09:25');          // a time only when the trade view carries it
+  A.doesNotMatch(card.brief.headline+card.brief.change,/Buys from|market .*open yet/i);
   const o=ctl();A.equal(o.step(one,pre,0).m.fresh,'Live');A.equal(o.step(one,pre,70).m.fresh,'OLD');          // the trade view itself stopped: its words are old, and the light says so
   A.match(fs.readFileSync(path.join(S,'app.js'),'utf8'),/v\.why = pre \? "the market is not open yet"/);          // the words the card knows the state by are the trade view's own
 });
@@ -179,7 +181,7 @@ test('K5-12 one arrow on the line, the last minute; the change since the purchas
   m.draw(k.view());A.deepEqual([nodes['.sct-back'].textContent,nodes['.sct-back'].className,nodes['.sct-since'].textContent,nodes['.sct-since'].className??''],['▲ 18 in the last minute','sct-back sct-good','−10 since bought','']);
   A.match(h.title,/^−10 since bought \(was \+40\)\. Highest \+40 /);
   const j=TR.create({store:box(),clock:()=>0});go(j,1,31);go(j,5,36);w=TR.words(j.view());A.deepEqual([w.back,w.plain],['Just bought','+5 since bought']);          // no minute yet: a word, no arrow
-  w=TR.words(j.view(),true);A.deepEqual([w.back,w.plain],['Final','+5 since bought']);A.deepEqual([TR.words(null).back,TR.words(null).plain,TR.words(null,true).back],['The line starts at the purchase','','No line was kept']);
+  w=TR.words(j.view(),true);A.deepEqual([w.back,w.plain],['Final','+5 since bought']);A.deepEqual([TR.words(null).back,TR.words(null).plain,TR.words(null,true).back],['Waiting for a trade score','','No line was kept']);
 });
 // ---- the score -------------------------------------------------------------------------------------------------------
 const js=fs.readFileSync(path.join(__dirname,'live187_panel.cjs'),'utf8'),stop="test('fold closed: word";A.ok(js.indexOf(stop)>0);

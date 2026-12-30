@@ -73,6 +73,7 @@
     tag(slot.value,'tone',tone(rank));
     slot.value.title='S/R score '+signed(p.value)+(finite(p.quality)?' · '+(100*p.quality).toFixed(1)+'% covered':'')+(finite(p.points)?' · weighted '+signed(p.points)+' of 15 points':'');
     put(slot.spot,px(p.spot));
+    slot.spot.title=positive(p.spot)?'Nifty spot at this observation':'No verified Nifty spot at this observation';
     put(slot.fut,px(p.fut));
     hide(slot.tr,false);
   }
@@ -112,9 +113,9 @@
     hide(ui.empty,!!head && !note);
     if (!ui.empty.hidden) put(ui.empty,message);
     const covered=positive(quality)&&quality<=1&&head;
-    put(ui.coverage,covered ? 'Now '+(100*quality).toFixed(1)+'% covered' : '');
+    put(ui.coverage,covered ? (stage==='live'?'Now ':'Last ')+(100*quality).toFixed(1)+'% covered' : '');
     tag(ui.coverage,'depth',!covered?'none':quality<.2?'thin':quality<.5?'partial':'broad');
-    put(ui.rankClock,[rankSource, frozen?'Frozen at 15:00 IST':'09:15 – 15:00 IST',partial?'Gaps recorded':''].filter(Boolean).join(' · '));
+    let missingSpot=false;
     function paint(track,list,key){
       const dir=key==='support'?1:-1;
       let n=0;
@@ -123,14 +124,17 @@
         const field=weighted?'points':'value';
         const ok=valid(row) && dir*row[field]>0 && (!n || dir*(row[field]-list[n-1][field])<0);
         fill(slot,ok?row:null,zone,weighted);
-        if(ok) n++;
+        if(ok) {n++; if(!positive(row.spot))missingSpot=true;}
       }
       put(track.count,n+' of 5');
       hide(track.wait,n>0);
-      if(!n)put(track.wait,(frozen||stage==='closed'?'No recorded ':'Waiting for a ')+(dir===1?'positive':'negative')+' score.');
+      if(!n)put(track.wait,(frozen||stage==='closed'?'No recorded ':'Waiting for a ')+(dir===1?'positive':'negative')+
+        (weighted?' weighted reading':' score')+' with at least 20% coverage.');
     }
     paint(ui.tracks[0],weighted?supportPoints:support,'support');
     paint(ui.tracks[1],weighted?resistancePoints:resistance,'resistance');
+    put(ui.rankClock,[rankSource, frozen?'Frozen at 15:00 IST':'09:15 – 15:00 IST','Ranks require ≥20% coverage',
+      missingSpot?'Spot — means no verified spot at capture':'',partial?'Gaps recorded':''].filter(Boolean).join(' · '));
   }
   root.ApexSRView=Object.freeze({render});
 })(window);

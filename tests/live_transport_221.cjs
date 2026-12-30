@@ -10,7 +10,7 @@ A.equal(local({gateway_time_s:2},9000),2000);
 A.equal(local({gateway_time_s:9.1},9000),9000);
 A.equal(local({gateway_time_s:10},9000),0);
 A.equal(remote({gateway_time_s:1},15000),13000);
-const code = src.slice(src.indexOf('const live = { at:'),src.indexOf('function checkStale() {'));
+const code = src.slice(src.indexOf('const live = { at:'),src.indexOf('function checkStale('));
 function setup(hostname='127.0.0.1'){
   let now=1000000, completed, calls=0;
   const sockets=[], draws=[], retries=[];

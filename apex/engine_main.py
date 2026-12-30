@@ -2013,6 +2013,10 @@ class Engine:
                 except Exception as e:                       # a display reading must never stop the engine's second
                     self._panel_warning("_sw_warned", "side-watch", e)
                 try:
+                    self._memory_feed(now_s, L, ip.live)
+                except Exception as e:                       # a display reading must never stop the engine's second
+                    self._panel_warning("_mb_warned", "memory-break", e)
+                try:
                     self._tradecard_feed(now_s, ip.live)
                 except Exception as e:                       # a display reading must never stop the engine's second
                     self._panel_warning("_tc_warned", "trade card", e)
@@ -2226,6 +2230,30 @@ class Engine:
             finally:
                 self._sw_busy = False
         self._send_minute("side-watch", work, "_sw", m)
+
+    def _memory_feed(self, now_s, L, write):
+        """30 Dec (owner: "I do not find it any where in the UI"): once a minute, what the two memory-break paper books
+        watch and why they did or did not trade (apex/engine/mempanel.py). Display only. The view is read here, between
+        two steps of the books; a worker writes the files."""
+        if L is None or not self.w0 or not write or getattr(self, "_mb_busy", False):
+            return
+        if getattr(self, "_mb_day", None) != self.day:
+            self._mb_day, self._mb_m = self.day, -1
+        m = int(now_s - L.t_open) // 60 - 1
+        if m <= self._mb_m or m < 0 or L.i < 0:
+            return
+        from .engine import indpanel as ipm, mempanel
+        v = dict(mempanel.view(self.day, self.w0, L, int(L.i), self.books, getattr(self, "_council_ad", None)), made=time.time())
+        path, live = os.path.join(ipm.LIVE_DIR, ipm.live_name("memory_break")), self.mode == "live"
+
+        def work():
+            try:
+                ipm.write_panel(path, mempanel.record(v) if live else v)
+            except Exception as e:
+                self._panel_warning("_mb_warned", "memory-break", e)
+            finally:
+                self._mb_busy = False
+        self._send_minute("memory-break", work, "_mb", m)
 
     TRADECARD_EVERY_S = 5.0
 
