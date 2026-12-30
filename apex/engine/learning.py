@@ -83,7 +83,8 @@ SHADOW_ACCOUNTS = ("conductor", "conductor_v1", "conductor_candidate", "conducto
                    "conductor_xs", "conductor_cy", "conductor_p1", "conductor_fl",
                    "conductor_c9s", "conductor_cxe", "conductor_four", "conductor_alpha", "conductor_s17",
                    # 23 Dec (docs/187): the pair's four shadows (the pair itself is "conductor" from config.PAIR_FROM)
-                   "conductor_y23", "conductor_pf", "conductor_p4", "conductor_pp", "conductor_pl")
+                   "conductor_y23", "conductor_pf", "conductor_p4", "conductor_pp", "conductor_pl",
+                   "conductor_ee", "conductor_e50")     # 30 Dec (docs/245): expiry day and its eve
 SHADOW_BOOKS = ("fade20", "fade60", "orbfade", "fade60x", "fade3x", "thr_sis", "thr_hw", "st15_c20_9y", "tp_c20_9y", "pgb_c20_9y", "pm_c20_9y",
                 "lw_c20_9y", "ts_c20_9y", "c20_9y", "lvl_trail_re", "sq_expand", "rev_fbreak", "noise_brk", "itm_vw", "ec_noise_brk", "mem_brk", "mem_day")
 SHADOW_FROM = "2026-11-16"     # the first session with every 13 and 14 Nov shadow loaded (docs/59)

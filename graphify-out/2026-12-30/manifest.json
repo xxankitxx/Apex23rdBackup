@@ -774,9 +774,9 @@
     "semantic_hash": "5462c30fd91cd8a62027ff10248997ef"
   },
   "apex/gateway.py": {
-    "mtime": 1798628693.0041077,
-    "seen": 1798630607.2705834,
-    "ast_hash": "10beef18dd2add1909a5267047b060c3",
+    "mtime": 1798634681.7082958,
+    "seen": 1798635099.9938717,
+    "ast_hash": "4a745f710d2515033b20eeea97435668",
     "semantic_hash": ""
   },
   "apex/greeks.py": {
@@ -930,9 +930,9 @@
     "semantic_hash": ""
   },
   "apex/static/panels.js": {
-    "mtime": 1798626228.2519565,
-    "seen": 1798630607.2711146,
-    "ast_hash": "72936b9485637dafcff999afbe76c03c",
+    "mtime": 1798634608.0656757,
+    "seen": 1798635099.9940665,
+    "ast_hash": "be36732bb63089199b202f56f6d9f750",
     "semantic_hash": ""
   },
   "apex/static/style.css": {
@@ -2832,9 +2832,9 @@
     "semantic_hash": "bcfa76a8271cf74cd15526890550eb3d"
   },
   "run_apex.py": {
-    "mtime": 1798598152.9313757,
-    "seen": 1798598785.852055,
-    "ast_hash": "37ae261d99622545f12bbb8d2deb1a38",
+    "mtime": 1798634646.0407672,
+    "seen": 1798635100.0195708,
+    "ast_hash": "95b29456ccfd362ad59ef6ee75330ae4",
     "semantic_hash": ""
   },
   "tests/conftest.py": {
@@ -7920,9 +7920,9 @@
     "semantic_hash": ""
   },
   "apex/engine/sidewatch.py": {
-    "mtime": 1797955486.37648,
-    "seen": 1797967491.4567127,
-    "ast_hash": "30c760e79f8060094999f37c34c8d430",
+    "mtime": 1798634527.7664578,
+    "seen": 1798635099.9937334,
+    "ast_hash": "e83ade01af9fc5f4e7d5388d02a4ad1f",
     "semantic_hash": ""
   },
   "tests/test_sidewatch_16dec.py": {
@@ -14532,9 +14532,9 @@
     "semantic_hash": ""
   },
   "apex/static/live-card.js": {
-    "mtime": 1798627339.1322029,
-    "seen": 1798630607.2710657,
-    "ast_hash": "053808cf2e748ba746b2f0223782793e",
+    "mtime": 1798634608.0626168,
+    "seen": 1798635099.994048,
+    "ast_hash": "cddd48fe3994c07db02e57ef6691403f",
     "semantic_hash": ""
   },
   "apex/static/panel-state.css": {
@@ -60669,6 +60669,42 @@
     "mtime": 1798632239.2932224,
     "seen": 1798632617.9654548,
     "ast_hash": "f66dfc674e9b615f4278aaa8d4c40c93",
+    "semantic_hash": ""
+  },
+  "apex/pinrisk.py": {
+    "mtime": 1798634527.6976337,
+    "seen": 1798635099.99389,
+    "ast_hash": "38215bc3dd06e5dd7a9f543084a83ccd",
+    "semantic_hash": ""
+  },
+  "apex/static/side-support.css": {
+    "mtime": 1798634607.992874,
+    "seen": 1798635099.9941003,
+    "ast_hash": "37ce1fe4d309998db0f062846d91c309",
+    "semantic_hash": ""
+  },
+  "apex/static/side-view.js": {
+    "mtime": 1798634773.5366342,
+    "seen": 1798635099.994104,
+    "ast_hash": "0fa4f593fb3acf7f8cce72854f93d4d3",
+    "semantic_hash": ""
+  },
+  "apex/static/trade-support.js": {
+    "mtime": 1798634646.0407672,
+    "seen": 1798635099.994143,
+    "ast_hash": "1355a2b98bddfd41ebd4bbd310a1d79d",
+    "semantic_hash": ""
+  },
+  "tests/test_pin_side_30dec.py": {
+    "mtime": 1798634666.923669,
+    "seen": 1798635100.0206795,
+    "ast_hash": "2ffbb3c388a5c4c1e6079f2b51d5074b",
+    "semantic_hash": ""
+  },
+  "tests/trade_support_30dec.cjs": {
+    "mtime": 1798634666.923669,
+    "seen": 1798635100.0209718,
+    "ast_hash": "bc82f55b27b9668864f3b9153d3ad7ab",
     "semantic_hash": ""
   }
 }

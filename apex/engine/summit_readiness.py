@@ -28,8 +28,17 @@ PAIR_ACCOUNTS = {
 }
 
 
+# 30 Dec (docs/245): two more pair accounts, required from config.EVE_FROM.
+EVE_ACCOUNTS = {"conductor_ee": ("pair", "ee"), "conductor_e50": ("pair", "e50")}
+
+
 def pair_day(day):
     return bool(day) and config.pair_on(day)
+
+
+def pair_accounts(day):
+    """PAIR_ACCOUNTS of a session day."""
+    return dict(PAIR_ACCOUNTS, **EVE_ACCOUNTS) if config.eve_on(day) else PAIR_ACCOUNTS
 
 
 def account_sources(day):
@@ -38,7 +47,7 @@ def account_sources(day):
     if not pair_day(day):
         return {name: None for name in FEATURES}
     return {name: (PAIR_POLICIES[what] if kind == "pair" else summit_books(day))
-            for name, (kind, what) in PAIR_ACCOUNTS.items()}
+            for name, (kind, what) in pair_accounts(day).items()}
 
 
 def _check_pair_accounts(champion, order, lead, parallel):
@@ -47,15 +56,17 @@ def _check_pair_accounts(champion, order, lead, parallel):
     from .conductor import AdaptiveConductor, PairConductor, PAIR_POLICIES, summit_books, tier_of
     from .summit_policy import ManagedSummit
 
-    if (champion != "conductor" or set(config.live_books(lead.day)) != set(PAIR_ACCOUNTS)
+    accounts = pair_accounts(lead.day)
+    if (champion != "conductor" or set(config.live_books(lead.day)) != set(accounts)
             or tuple(config.panel_books(lead.day)) != ("conductor",) + tuple(config.PAIR_SHADOWS)
+            + (tuple(config.EVE_SHADOWS) if config.eve_on(lead.day) else ())
             or tuple(config.PAIR_BOOKS) != ("apex_edge", "spot_orb45")
             or not config.PAPER_ONLY or not config.FILL_NEXT_PRINT or not config.SUMMIT_ENTRY_ENABLED
             or "summit_turn" not in order or "edge_clock" in order):
         raise ValueError("Check the lead account, paper fills and Summit settings")
     summit_expected = summit_books(lead.day)
     reference = parallel.get("conductor_y23")
-    for name, (kind, what) in PAIR_ACCOUNTS.items():
+    for name, (kind, what) in accounts.items():
         policy = lead if name == champion else parallel.get(name)
         params = config.VARIANTS.get(name, {})
         want_policy = what if kind == "pair" else "summit"
@@ -115,7 +126,7 @@ def _check_first_start(day):
     import re
 
     activity = ("entry", "exit", "management", "adjustment", "takeover")
-    for name in (PAIR_ACCOUNTS if pair_day(day) else FEATURES):
+    for name in (pair_accounts(day) if pair_day(day) else FEATURES):
         path = os.path.join(config.PAPER_DIR, f"{name}_{day}.jsonl")
         try:
             handle = open(path, encoding="utf-8")

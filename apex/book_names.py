@@ -179,6 +179,8 @@ conductor_pf|account|Pair + floor|Live pair with a +3 % profit floor|The live pa
 conductor_p4|account|Pair + two|Live pair plus the Leader and the Breakout|The live pair, then Leader and Breakout; a book rests for the day after two losing trades.
 conductor_pp|account|Pair, 20 % plan|Live pair, Opening range on Pullback's exits|The live pair with Opening range trades sold at +20 %, -10 % or after 30 minutes.
 conductor_pl|account|Pair, not late|Live pair, no late Opening range buys|The live pair; no Opening range trade once Nifty is 0.5 % from its open that way.
+conductor_ee|account|Expiry & eve|Expiry and eve: one trade, +10 %, no stop|Expiry day and the session before: the pair's first trade, sold at +10 % after charges or at 15:25. It ignores the book's own exit and has no stop.
+conductor_e50|account|Eve, 50 % stop|Expiry and eve: one trade, +10 %, 50 % stop|Expiry day and the session before: the pair's first trade, sold at +10 % after charges, at half the price paid, or at 15:25.
 trial_summit|account|Summit|Summit: four books, filler, many refusals|The account that was live from 16 December, without the later additions.
 trial_plan_pressure|account|Summit exits|Summit with planned exits and a turn check|Summit plus its own selling plans and a sale when Confirmed turn signals against the trade.
 trial_entry|account|Summit entry|Summit with an extra check before buying|Summit plus a check of recent price paths and index support before each purchase.

@@ -33,6 +33,14 @@ LEDGER = [
          idea="Every pool book plus three bets against the move: a different kind of account",
          measure="The six round tests against the live account"),
 
+    # --- a shadow outside the round (it changes nothing in Round 1) ---
+    dict(id="L-eve", day="2026-12-30", who="owner", status="lead", doc="docs/245",
+         where="conductor_ee (no stop) and conductor_e50 (sells at half the price paid), from 31 Dec 2026",
+         idea="Trade only on expiry day and the session before: the pair's first trade, sold at +10 % after charges",
+         result="Recorded and older days together: 25 of 213 lost, worst day the whole stake; older years alone not proven",
+         measure="About 40 such days, roughly five months. Wins on at least 8 of 10 days traded, and money after "
+                 "charges above zero with the best day left out. One loss can cost the whole stake without the stop."),
+
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
     dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
          idea="Investigate expensive entries where the rule print was inside the spread",

@@ -67,3 +67,17 @@ The most winning days came with one of the worst results. Of the 37 settings tha
 1. Do not switch the live pair to a "perfect" group from section 1.
 2. Run the lead beside the live account on paper, with no stop and with a -50 % stop, and count it. About 40 more expiry days and eves (some five months) are needed before the losing days show their true size.
 3. Keep the live pair unchanged until 25 January, as agreed.
+
+## 6. Built the same evening: two paper accounts
+| Account | Stop | First day it may load |
+|-|-|-|
+| `conductor_ee` | none | 31 December 2026 |
+| `conductor_e50` | half the price paid | 31 December 2026 |
+
+- **Rule:** only on expiry day and the session before it (by the option's own expiry date and the exchange calendar). The day's first trade of Pullback or Opening range; Pullback wins a tie. One trade, a fresh Rs 1 lakh, all in.
+- **Exit:** the source book's own exit is ignored. It sells when the whole position returns +10 % after both charges at order-book prices, else at 15:25. A signal that never filled does not use up the day.
+- **First possible trades:** Monday 4 January (eve) and Tuesday 5 January (expiry). It is silent on 31 December and 1 January.
+- **Not changed:** the live pair, its two books, and the five challengers of Round 1. The two accounts are outside the round. Engine files did change on 30 December, so 31 December is marked as a changed day in the round's record.
+- **How it is judged:** idea `L-eve` in `apex/conductor/ideas.py`. About 40 such days; at least 8 wins in 10 days traded, and money above zero with the best day left out.
+- **Difference from the study:** the older years used minute bars and assumed fills. The accounts buy at the offers and sell at the bids for their full size.
+- **Tested:** `tests/test_eve_30dec.py`, `tests/test_eve_engine_30dec.py` (the whole engine with the launcher's settings, a restart in mid-trade, the +10 % sale). Not yet seen on a live session.

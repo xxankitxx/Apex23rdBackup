@@ -474,7 +474,7 @@ class Conductor:
                 counters[label] = counters.get(label, 0) + 1
 
             if event == "management":
-                count("plan_owned" if kw.get("plan") in ("premium", "structure") else "source_owned")
+                count("plan_owned" if kw.get("plan") in ("premium", "structure", "hold") else "source_owned")
             else:
                 count(event)
             if event == "entry_model":
@@ -1142,8 +1142,12 @@ def account_books(day):
 #   "p4"   conductor_p4: the pair, then the Leader and the Breakout; a book rests after its own second losing trade
 #   "pp"   conductor_pp: the pair, Opening-range trades managed on Pullback's premium plan
 #   "pl"   conductor_pl: the pair, no Opening-range trade once Nifty is config.PAIR_LATE_PCT % from its open that way
+#   "ee"   conductor_ee: 30 Dec (docs/245): the pair's first trade of an expiry session or its eve, held for +10 %
+#   "e50"  conductor_e50: the same with a sale at half the price paid
 PAIR_POLICIES = {"pair": tuple(config.PAIR_BOOKS), "pf": tuple(config.PAIR_BOOKS), "p4": tuple(config.PAIR_P4_BOOKS),
-                 "pp": tuple(config.PAIR_BOOKS), "pl": tuple(config.PAIR_BOOKS)}
+                 "pp": tuple(config.PAIR_BOOKS), "pl": tuple(config.PAIR_BOOKS),
+                 "ee": tuple(config.PAIR_BOOKS), "e50": tuple(config.PAIR_BOOKS)}
+EVE_POLICIES = ("ee", "e50")                                  # one held trade on an expiry session or its eve
 PAIR_PLAN_SRC, PAIR_PLAN_BOOK = "spot_orb45", "apex_edge"      # "pp": this book's trades, on that book's exit numbers
 PAIR_LATE_SRC = "spot_orb45"                                  # "pl": the only book its rule reads
 PAIR_NAMES = {b: _short_name(b) for b in ("apex_edge", "spot_orb45", "ts_c20_9y", "noise_brk")}     # words only
@@ -1657,7 +1661,7 @@ def shadow_members(policy, members, order, day, name):
                 "bench": False, "note": f"{name}: {doc}"}
     ms = list(members)
     if policy in PAIR_POLICIES:                         # 23 Dec: the listed books in the listed order, nothing else
-        if not config.pair_on(day):
+        if not config.pair_on(day) or (policy in EVE_POLICIES and not config.eve_on(day)):
             return []                                   # an earlier day: these accounts did not exist, they never trade
         out = []
         for b in PAIR_POLICIES[policy]:
@@ -1961,6 +1965,10 @@ class PairConductor(AdaptiveConductor):
       "pp"  manages an Opening-range trade itself on Pullback's premium numbers (target, stop, hold clock);
       "pl"  leaves an Opening-range signal alone when Nifty is already config.PAIR_LATE_PCT % or more from its open in
             the trade's direction (24 Dec, docs/189). With no reading of the open or of Nifty it takes the trade.
+      "ee" and "e50" (30 Dec, docs/245) are not followers after the purchase: the day's first trade of the pair, only on
+            an expiry session or the session before it, held past the source book's own exit until the whole position
+            returns config.EVE_TARGET_PCT % after charges ("e50": or falls to config.EVE_STOP_PCT % under the price
+            paid), and sold by config.EXPIRY_FLATTEN at the latest.
     Before config.PAIR_FROM these accounts have no books and never trade."""
 
     def __init__(self, day, book_order, policy, name, **kw):
@@ -1972,7 +1980,13 @@ class PairConductor(AdaptiveConductor):
 
     def describe(self):
         if not self.members:
-            return [f"PAIR account {self.name}: no books before {config.PAIR_FROM}; it does not trade today"]
+            since = config.EVE_FROM if self.policy in EVE_POLICIES else config.PAIR_FROM
+            return [f"PAIR account {self.name}: no books before {since}; it does not trade today"]
+        if self.policy in EVE_POLICIES:
+            stop = f", or at -{config.EVE_STOP_PCT:g} % on the price paid" if self.policy == "e50" else ", no stop"
+            return [f"EVE account {self.name}: the first Pullback or Opening range trade of an expiry session or its eve, "
+                    f"sold at +{config.EVE_TARGET_PCT:g} % after charges{stop}, out by %02d:%02d; one trade a day (docs/245)"
+                    % config.EXPIRY_FLATTEN]
         ranks = ("first", "second", "third", "fourth")
         books = ", ".join(f"{PAIR_NAMES.get(m['book'], m['book'])} ({m['book']}) {ranks[i] if i < len(ranks) else i + 1}"
                           for i, m in enumerate(self.members))
@@ -2011,13 +2025,66 @@ class PairConductor(AdaptiveConductor):
             return pair_rest(m.get("book"), cb.trades)
         if self.policy == "pl":
             return pair_late(m.get("book"), pe.get("key"), index_move(ctx))
+        if self.policy in EVE_POLICIES:
+            return eve_block(self.day, _expiry_of(pe), cb.trades, [books.get(x["book"]) for x in self.members], ctx["now_s"])
         return None
+
+    def _risk_exit(self, cb, books, ctx, held_by):
+        """The held trade of "ee"/"e50" reads the option's own price only, so a silent index is no reason to sell it."""
+        return None if (cb.pos or {}).get("exit_plan") == "hold" else super()._risk_exit(cb, books, ctx, held_by)
+
+    def _hold(self, cb, ctx):
+        """"ee" and "e50": the account's own exit; the source book's position is not looked at. Prices are what the whole
+        position fetches on the visible order book. The stop, not the target, may also use a fresh best bid when the
+        five levels do not cover the size. No price decision while the data is frozen; the clock always sells."""
+        pos = cb.pos
+        o = (ctx.get("by_key") or {}).get(pos["key"])
+        if o and o.get("id") is not None:
+            pos["id"] = o["id"]                         # the contract's row moves when the feed restarts
+        bo = ctx.get("blackout") or {}
+        usable = (o is not None and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
+                  and not (bo.get("on") and not bo.get("exits_ok", False)))
+        reason = px = None
+        if usable and _finite_float(o, "ltp"):
+            last = pos["last"] = float(o["ltp"])
+            pos["best_prem"] = max(pos.get("best_prem") or pos["entry"], last)
+            pos["worst_pts"] = min(pos.get("worst_pts") or 0.0, last - pos["entry"])
+        if usable:
+            from . import truefill
+            from .summit_entry import fees
+            bid, basis = truefill.sell(ctx, o, pos, 0.0)
+            ltp = _finite_float(o, "ltp")
+            if basis != truefill.LTP and bid > 0 and (ltp is None or bid >= 0.5 * ltp):   # under half: a junk or torn quote
+                qty, paid = pos["qty"], float(pos.get("fill_entry") or pos["entry"])
+                net = (bid - paid) * qty - float(pos.get("buy_fee") or 0.0) - fees(qty, bid * qty, False, self.day)
+                if basis == truefill.SWEEP and net >= paid * qty * config.EVE_TARGET_PCT / 100.0:
+                    reason = f"TARGET (+{config.EVE_TARGET_PCT:g} % after charges)"
+                elif self.policy == "e50" and bid <= paid * (1.0 - config.EVE_STOP_PCT / 100.0):
+                    reason = f"STOP (-{config.EVE_STOP_PCT:g} % on the price paid)"
+                if reason:
+                    px = bid
+                    if basis == truefill.SWEEP:
+                        pos["exit_basis"] = "visible_bid_vwap"
+        if reason is None and config.hm(ctx["now_dt"]) >= config.mins(config.EXPIRY_FLATTEN):
+            reason, px = "TIME (%02d:%02d flatten)" % config.EXPIRY_FLATTEN, pos.get("last") or pos["entry"]
+            if not usable:
+                pos["stale_exit"] = True
+        if reason is None:
+            return None
+        src = pos.get("src")
+        closed = paper.close_trade(cb, ctx, px, reason, o)
+        self._log(ctx, "exit", book=src, rule=closed.get("rule"), key=closed["key"], exit=closed["exit"],
+                  reason=reason, pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital, plan="hold",
+                  **exit_fill(self.day, closed))
+        self.reason = f"flat after {src} {reason}"
+        return ("exit", closed)
 
     def _open(self, cb, spos, ctx, own):
         p = super()._open(cb, spos, ctx, own)
         if p is not None:
             p["plan_day"] = self.day
-            p["exit_plan"] = "premium" if self.policy == "pp" and p.get("src") == PAIR_PLAN_SRC else "source"
+            p["exit_plan"] = ("hold" if self.policy in EVE_POLICIES else
+                              "premium" if self.policy == "pp" and p.get("src") == PAIR_PLAN_SRC else "source")
             p["source_instance"] = p["src"]
             if self.policy == "pl":                     # evidence: how far Nifty had moved, or None when not readable
                 p["index_move_pct"] = index_move(ctx)
@@ -2027,6 +2094,8 @@ class PairConductor(AdaptiveConductor):
 
     def _follow(self, cb, books, ctx):
         pos = cb.pos
+        if pos.get("exit_plan") == "hold":
+            return self._hold(cb, ctx)
         if pos.get("exit_plan") != "premium":
             return super()._follow(cb, books, ctx)      # the source book's own exit is the account's exit
         if ctx.get("risk_only"):
@@ -2111,6 +2180,25 @@ def pair_late(book, key, move):
     way = move if side == "CE" else -move
     if way >= config.PAIR_LATE_PCT:
         return f"late: Nifty is already {way:.2f} % from its open in this direction (limit {config.PAIR_LATE_PCT:g} %)"
+    return None
+
+
+def eve_block(day, expiry, trades, sources, now_s):
+    """conductor_ee and conductor_e50: None, or why the signal is left alone. The option's own expiry decides the day,
+    with the exchange calendar for the session before it, so a holiday moves both."""
+    from ..conductor.register import next_trading_day
+    try:
+        d = datetime.strptime(str(day), "%Y-%m-%d").date()
+        e = datetime.strptime(str(expiry), "%Y-%m-%d").date()
+    except ValueError:
+        return "not traded: the option's expiry date could not be read"
+    if e != d and e != next_trading_day(d):
+        return "waits: it trades only on expiry day and the session before"
+    if trades:
+        return "one trade a day: it has had today's"
+    for b in sources:
+        if b is not None and (any(not t.get("adjustment") for t in b.trades) or (b.pos and b.pos.get("t_in") != now_s)):
+            return "not the pair's first trade of the day"
     return None
 
 
@@ -2273,6 +2361,10 @@ def offline_admit(policy):
             # 23 Dec: the pair accounts' admission. The floor (pf) and the premium plan (pp) are exits, not admissions,
             # and saved trades do not hold Nifty's open (pl): the offline twin gives those three the plain pair's trades.
             **{k: (lambda trig, m, t, taken, books: None) for k in PAIR_POLICIES if k != "p4"},
+            # 30 Dec: the entries of conductor_ee and conductor_e50. Their exits are their own and are not in saved trades.
+            **{k: (lambda trig, m, t, taken, books: eve_block(
+                datetime.fromtimestamp(float(trig), config.IST).date().isoformat(), _expiry_of(t), taken, (), float(trig)))
+               for k in EVE_POLICIES},
             "p4": lambda trig, m, t, taken, books: pair_rest(m.get("book"), taken),
             **{f: (lambda trig, m, t, taken, books: None) for f in tuple(SHADOW_FILLERS) + tuple(LEADER_SWAP)},
             **{g: (lambda trig, m, t, taken, books, rid=rid: None if tier_of(m) != 1 else rules.check_rule(
