@@ -330,11 +330,24 @@ def record_summary(folder=None):
         return None
 
 
+def overnight_summary(path=None):
+    """The overnight rule followed on paper (docs/248), cut to one line for the page. None when there is no record."""
+    try:
+        with open(path or os.path.join(config.LEARN_DIR, "overnight_credit.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        t = d.get("open")
+        return {**{k: d[k] for k in ("asof", "since", "trades", "lost", "won", "net_rs", "need", "verdict")},
+                "open": None if not t else {"day": t["day"], "expiry": t["expiry"], "worth_rs": t["marks"][-1][2] if t.get("marks") else None}}
+    except (OSError, ValueError, KeyError, IndexError, AttributeError, TypeError):
+        return None
+
+
 @app.get("/api/record")
 def record():
     body = record_summary()
     if body is None:
         return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    body = dict(body, overnight=overnight_summary())
     return Response(json.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 

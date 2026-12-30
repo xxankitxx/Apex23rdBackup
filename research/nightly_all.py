@@ -57,6 +57,7 @@ STEPS = (
     ('conditions', 'research/conductor/conditions.py', (), 900, (), None),   # 3 Dec: the counted record of the held trade's conditions line
     ('avwap', 'research/conductor/avwap.py', (), 900, (), None),   # 5 Dec: the future's minute bars and the AVWAP card's counted record
     ('opt_extract', 'research/itm5dec/extract.py', (), 900, (), None),        # 6 Dec: the day's option ticks (OI, traded and resting quantities) for the indicator study
+    ('overnight_credit', 'research/conductor/overnight_credit.py', (), 600, (), None),  # 31 Dec: the one overnight rule of docs/248, on paper (needs opt_extract)
     ('fall_levels', 'research/conductor/fall_levels.py', (), 900, ('research/itm5dec/out/opt_{day}.npz',), None),  # 16 Dec: tomorrow's fall tops for the mem_brk shadow (needs opt_extract)
     ('indicators', 'research/indicators/study.py', (), 1800, (), None),       # 6 Dec: the counted record beside every indicator turn and setup on the dashboard
     ('spot_extract', 'research/reprice7dec/extract_spot.py', (), 900, (), None),     # 7 Dec: the index print per second

@@ -43,3 +43,19 @@ Iron fly with wings 150, sold 15:15 and closed 15:15 next day: +7 a trade before
 - Not tested: entry on expiry day into the next expiry (not stored), monthly expiries, naked selling.
 - Stops are seen every five minutes; a gap past the stop is taken in full. The bought option caps the loss.
 - The hidden sessions are now used for this family too. Only new days can settle it.
+
+## Followed on paper from 31 December 2026 (the owner's word, 31 Dec)
+
+The one rule that passed is now worked out every evening from the day's recorded bid and ask prices, unchanged. No account trades it, and
+the live engine and the live pair are not touched. The record is `data/learning/overnight_credit.md`, with one line on the dashboard's record strip.
+
+Fixed before the first trade:
+
+- Only sessions from 31 December 2026 count, starting with no position. The trade the rule would have opened on 30 December is not counted.
+- It is judged once, at 40 settled trades. To pass it needs all four: money above zero after charges, still above zero without its best trade,
+  under half the trades lost, and more money than the opposite side taken at the same moments.
+- It is dropped earlier if the total falls Rs 50,000 or more from its highest point.
+- A settled trade is written once and never worked out again. If expiry day has no recording, the trade is listed as not settled, never guessed.
+
+A pass at 40 trades would still be weak proof: a usual win or loss is about Rs 5,000, so 40 trades can only show a large edge.
+Check: run over the recorded sessions, the new code gives the same 11 trades as this report, to the rupee.

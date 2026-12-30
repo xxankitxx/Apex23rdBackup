@@ -34,3 +34,11 @@ A.deepEqual(rd({done:20,over:true}),['ROUND 1 · OVER','Live account stays','','
 A.deepEqual(rd({done:20,over:true,passed:['Pair + two']}),['ROUND 1 · OVER','Pair + two is a candidate','','must lead again next round']);
 A.deepEqual(rd({done:20,over:true,incomplete:true}),['ROUND 1 · OVER','Too few clean sessions','','see Progress for which days']);
 console.log('PASS record strip: the round line');
+// 31 Dec (docs/248): the overnight rule followed on paper, always named as paper
+const ov=(o,p={})=>L({...d,overnight:{trades:0,lost:0,won:0,net_rs:0,need:40,verdict:'counting: 0 of 40 trades',open:null,...o},...p})[3];
+A.deepEqual(ov({}),['OVERNIGHT RULE · PAPER ONLY','No trade yet','','judged at 40 trades']);
+A.deepEqual(ov({open:{day:'2026-12-31',expiry:'2027-01-05',worth_rs:null}}),['OVERNIGHT RULE · PAPER ONLY','First trade open','','judged at 40 trades']);
+A.deepEqual(ov({trades:3,lost:2,won:1,net_rs:-4210.4,open:{}}),['OVERNIGHT RULE · PAPER ONLY','−₹4,210','down','2 lost · 1 won · one open · judged at 40 trades']);
+A.equal(ov({trades:40,lost:25,won:15,net_rs:-900,verdict:'FAIL: drop it'})[3],'25 lost · 15 won · failed');
+A.equal(L({...d,overnight:null}).length,3);
+console.log('PASS record strip: the overnight paper line');

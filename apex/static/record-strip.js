@@ -35,6 +35,13 @@
       else if (!k.done) out.push([head, n(k.challengers || 0, 'challenger'), '', 'first session is counted after its close']);
       else out.push([head, 'Counting', '', n(k.challengers || 0, 'challenger') + ' · read once, at the end']);
     }
+    const v = d.overnight;                               // docs/248: one overnight rule on paper; no account trades it
+    if (v && num(v.trades)) {
+      const settled = /^(PASS|FAIL|DROP)/.exec(v.verdict || ''), o = v.open;
+      out.push(['OVERNIGHT RULE · PAPER ONLY', v.trades ? rs(v.net_rs) : o ? 'First trade open' : 'No trade yet', v.trades ? tone(v.net_rs) : '',
+        [v.trades ? v.lost + ' lost · ' + v.won + ' won' : '', v.trades && o ? 'one open' : '',
+          settled ? { PASS: 'passed', FAIL: 'failed', DROP: 'dropped' }[settled[1]] : 'judged at ' + v.need + ' trades'].filter(Boolean).join(' · ')]);
+    }
     return out;
   }
 

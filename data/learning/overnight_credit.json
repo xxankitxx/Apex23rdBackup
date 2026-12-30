@@ -1,0 +1,19 @@
+{
+ "rule": "sell 50 away, buy 100 further, behind the day's move at 10:00; to expiry, out when the loss reaches the premium; 2 lots",
+ "since": "2026-12-31",
+ "asof": null,
+ "need": 40,
+ "trades": 0,
+ "lost": 0,
+ "won": 0,
+ "net_rs": 0,
+ "opposite_rs": 0,
+ "deepest_fall_rs": 0.0,
+ "verdict": "counting: 0 of 40 trades",
+ "open": null,
+ "closed_waiting": [],
+ "settled": [],
+ "not_settled": [],
+ "no_trade": {},
+ "sessions_without_recording": []
+}

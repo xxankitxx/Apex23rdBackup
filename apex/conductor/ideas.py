@@ -47,6 +47,13 @@ LEDGER = [
          measure="Against the live pair to 25 Jan 2027: fewer losing days and a lower share of losing trades, "
                  "with no less money after charges."),
 
+    dict(id="L-overnight", day="2026-12-31", who="owner", status="lead", doc="docs/248",
+         where="paper record data/learning/overnight_credit.md, from 31 Dec 2026",
+         idea="Overnight, capped loss: at 10:00 sell the option 50 points behind the day's move, buy 100 further, hold to expiry",
+         result="52 of 135 lost on stored prices; 1 of the best 20 rules passed; no edge does as well 25 % of the time on the later trades",
+         measure="Judged once at 40 settled trades: money above zero, also without the best trade, under half lost, "
+                 "and more than the opposite side at the same moments. Dropped at a fall of Rs 50,000."),
+
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
     dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
          idea="Investigate expensive entries where the rule print was inside the spread",
