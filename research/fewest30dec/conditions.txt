@@ -1,0 +1,256 @@
+48 sessions 2026-10-21 2026-12-30 | expiry ['10-27', '11-03', '11-09', '11-17', '11-23', '12-01', '12-08', '12-15', '12-22', '12-29'] | eve ['10-26', '11-02', '11-06', '11-16', '11-20', '11-30', '12-07', '12-14', '12-21', '12-28'] | Fri 9
+books on every session 112
+MOST MONEY
+  tp_c20_9y                          lost 137/261   52 %  avg  +3.49  days lost 21/45  Rs lakh +13.50  w/o best 3  +2.99  worst day   -79
+  pgb_c20_9y                         lost 135/259   52 %  avg  +3.57  days lost 19/45  Rs lakh +13.11  w/o best 3  +3.12  worst day   -79
+  rx_c20_9y                          lost 137/261   52 %  avg  +3.48  days lost 20/45  Rs lakh +13.00  w/o best 3  +3.01  worst day   -79
+  c20_9y                             lost 136/259   53 %  avg  +3.47  days lost 20/45  Rs lakh +12.84  w/o best 3  +2.85  worst day   -79
+  lw_c20_9y                          lost 136/259   53 %  avg  +3.47  days lost 20/45  Rs lakh +12.84  w/o best 3  +2.85  worst day   -79
+  ts_c20_9y                          lost 145/272   53 %  avg  +2.96  days lost 27/45  Rs lakh +12.60  w/o best 3  +2.08  worst day   -79
+  fr_c20_9y                          lost 141/259   54 %  avg  +3.38  days lost 20/45  Rs lakh +12.26  w/o best 3  +2.85  worst day   -78
+  c20_9s                             lost 138/264   52 %  avg  +3.02  days lost 20/45  Rs lakh +12.20  w/o best 3  +2.21  worst day   -79
+  c20_9v                             lost 145/285   51 %  avg  +2.63  days lost 17/45  Rs lakh +11.94  w/o best 3  +1.95  worst day   -79
+  st15_c20_9y                        lost 144/270   53 %  avg  +2.93  days lost 26/45  Rs lakh +11.94  w/o best 3  +1.95  worst day   -79
+  c20_9x                             lost 150/281   53 %  avg  +2.68  days lost 19/45  Rs lakh +11.61  w/o best 3  +1.62  worst day   -79
+  pm_c20_9y                          lost 116/225   52 %  avg  +3.70  days lost 20/45  Rs lakh +10.55  w/o best 3  +3.66  worst day   -76
+  c20_9x_r004                        lost 119/224   53 %  avg  +2.90  days lost 17/41  Rs lakh +10.18  w/o best 3  +0.78  worst day   -79
+  c20_9x_r002                        lost  89/168   53 %  avg  +2.22  days lost  4/11  Rs lakh  +7.24  w/o best 3  -1.62  worst day   -79
+  c20_9h                             lost 149/296   50 %  avg  +1.41  days lost 20/45  Rs lakh  +4.60  w/o best 3  +0.42  worst day   -86
+  c20_8x                             lost 166/303   55 %  avg  +1.10  days lost 24/45  Rs lakh  +4.19  w/o best 3  -1.29  worst day   -82
+MOST MONEY without best 3 days
+  pm_c20_9y                          lost 116/225   52 %  avg  +3.70  days lost 20/45  Rs lakh +10.55  w/o best 3  +3.66  worst day   -76
+  pgb_c20_9y                         lost 135/259   52 %  avg  +3.57  days lost 19/45  Rs lakh +13.11  w/o best 3  +3.12  worst day   -79
+  rx_c20_9y                          lost 137/261   52 %  avg  +3.48  days lost 20/45  Rs lakh +13.00  w/o best 3  +3.01  worst day   -79
+  tp_c20_9y                          lost 137/261   52 %  avg  +3.49  days lost 21/45  Rs lakh +13.50  w/o best 3  +2.99  worst day   -79
+  fr_c20_9y                          lost 141/259   54 %  avg  +3.38  days lost 20/45  Rs lakh +12.26  w/o best 3  +2.85  worst day   -78
+  c20_9y                             lost 136/259   53 %  avg  +3.47  days lost 20/45  Rs lakh +12.84  w/o best 3  +2.85  worst day   -79
+FEWEST LOSSES
+  spot_pb45_r002                     lost  12/ 37   32 %  avg  -5.26  days lost  5/10  Rs lakh  -1.56  w/o best 3  -2.77  worst day   -93
+  fx_c20_9y                          lost 147/426   35 %  avg  +0.74  days lost 26/45  Rs lakh  +3.95  w/o best 3  -1.72  worst day   -73
+  spot_orb45_r003                    lost  19/ 48   40 %  avg  +3.20  days lost 15/40  Rs lakh  +1.49  w/o best 3  +0.69  worst day   -22
+  c20_9t                             lost 125/300   42 %  avg  +1.07  days lost 20/45  Rs lakh  +3.35  w/o best 3  -1.46  worst day   -60
+  spot_orb45                         lost  23/ 54   43 %  avg  +2.50  days lost 19/46  Rs lakh  +1.31  w/o best 3  +0.50  worst day   -22
+  spot_orb45_r005                    lost  23/ 53   43 %  avg  +2.43  days lost 19/45  Rs lakh  +1.25  w/o best 3  +0.45  worst day   -22
+  s01_ctl_cash                       lost 186/406   46 %  avg  -0.05  days lost 25/46  Rs lakh  -0.49  w/o best 3  -1.54  worst day   -31
+  apex_edge                          lost  61/130   47 %  avg  +2.98  days lost 14/42  Rs lakh  +3.51  w/o best 3  +1.82  worst day   -23
+  c20_9e                             lost 160/333   48 %  avg  +0.73  days lost 21/45  Rs lakh  +3.21  w/o best 3  -0.79  worst day   -84
+  m2.0_s0.5_trend                    lost  18/ 37   49 %  avg  +2.00  days lost 15/25  Rs lakh  +0.87  w/o best 3  -0.40  worst day   -18
+  spot_ft_prem10                     lost 747/1526   49 %  avg  -0.06  days lost 29/47  Rs lakh  -4.30  w/o best 3  -6.81  worst day   -78
+  thr_hw                             lost  77/156   49 %  avg  -0.11  days lost  6/10  Rs lakh  +1.12  w/o best 3  -2.74  worst day   -78
+  spot_pb45                          lost  84/170   49 %  avg  -1.82  days lost 29/47  Rs lakh  -2.68  w/o best 3  -5.19  worst day   -93
+  c20_9h                             lost 149/296   50 %  avg  +1.41  days lost 20/45  Rs lakh  +4.60  w/o best 3  +0.42  worst day   -86
+
+===== tp_c20_9y missing days []
+  all                                lost 137/261   52 %  avg  +3.49  days lost 21/45  Rs lakh +13.50  w/o best 3  +2.99  worst day   -79
+  best days [('2026-10-27', np.float64(5.71), 'expiry'), ('2026-11-17', np.float64(2.54), 'expiry'), ('2026-10-26', np.float64(2.27), ''), ('2026-12-01', np.float64(1.3), 'expiry')]
+  day type
+    1 expiry                         lost  84/160   52 %  avg  +2.95  days lost  5/10  Rs lakh  +8.54  w/o best 3  -1.01  worst day   -79
+    2 not expiry                     lost  53/101   52 %  avg  +4.34  days lost 16/35  Rs lakh  +4.96  w/o best 3  +1.18  worst day   -30
+  eve of expiry                      lost   9/ 22   41 %  avg  +8.18  days lost  5/ 8  Rs lakh  +2.70  w/o best 3  -0.92  worst day   -29
+  Friday                             lost  14/ 25   56 %  avg  +6.39  days lost  4/ 9  Rs lakh  +1.52  w/o best 3  -0.43  worst day   -28
+  other normal (not eve, not Fri)    lost  32/ 59   54 %  avg  +2.84  days lost  8/20  Rs lakh  +1.55  w/o best 3  -0.03  worst day   -30
+  half
+    first                            lost  75/138   54 %  avg  +5.30  days lost 11/24  Rs lakh +12.48  w/o best 3  +1.96  worst day   -79
+    second                           lost  62/123   50 %  avg  +1.45  days lost 10/21  Rs lakh  +1.03  w/o best 3  -1.31  worst day   -68
+  side
+    CE                               lost  66/126   52 %  avg  +3.45  days lost 23/40  Rs lakh  +4.78  w/o best 3  +0.74  worst day   -53
+    PE                               lost  71/135   53 %  avg  +3.52  days lost 18/38  Rs lakh  +5.13  w/o best 3  +1.61  worst day   -72
+  -- conditions at purchase (normal days only)
+  regime
+    COMPRESSION                      lost  10/ 17   59 %  avg  +2.14  days lost  8/13  Rs lakh  +0.35  w/o best 3  -0.65  worst day   -17
+    DIRECTIONAL                      lost  17/ 31   55 %  avg  +5.14  days lost 10/20  Rs lakh  +1.52  w/o best 3  -0.23  worst day   -22
+    EXHAUSTION                       lost   2/  3   67 %  avg  -2.04  days lost  2/ 3  Rs lakh  -0.06  w/o best 3   +nan  worst day    -7
+    RANGE                            lost   9/ 19   47 %  avg  +1.55  days lost  8/16  Rs lakh  +0.28  w/o best 3  -0.45  worst day   -16
+    UNCERTAIN                        lost  13/ 19   68 %  avg  +2.07  days lost 11/17  Rs lakh  +0.30  w/o best 3  -0.80  worst day   -16
+    WARMING                          lost   2/ 12   17 %  avg +14.98  days lost  1/10  Rs lakh  +1.97  w/o best 3  +0.39  worst day   -16
+  time
+    10:30-12                         lost  13/ 25   52 %  avg  +6.78  days lost 10/21  Rs lakh  +1.77  w/o best 3  -0.32  worst day   -31
+    after 12                         lost  29/ 52   56 %  avg  +1.97  days lost 17/28  Rs lakh  +0.94  w/o best 3  -0.59  worst day   -20
+    before 10:30                     lost  11/ 24   46 %  avg  +6.93  days lost 10/22  Rs lakh  +1.66  w/o best 3  -0.46  worst day   -16
+  vix (middle 15.78)
+    high                             lost  23/ 51   45 %  avg  +7.36  days lost  8/19  Rs lakh  +4.60  w/o best 3  +0.82  worst day   -28
+    low                              lost  30/ 50   60 %  avg  +1.26  days lost 12/20  Rs lakh  +0.42  w/o best 3  -1.16  worst day   -29
+  er60 (middle 0.11)
+    high                             lost  18/ 38   47 %  avg  +6.04  days lost 10/25  Rs lakh  +2.37  w/o best 3  +0.22  worst day   -24
+    low                              lost  22/ 38   58 %  avg  +1.28  days lost 12/22  Rs lakh  +0.40  w/o best 3  -0.93  worst day   -28
+    no reading                       lost  13/ 25   52 %  avg  +6.40  days lost 10/19  Rs lakh  +1.71  w/o best 3  -0.62  worst day   -16
+  breadth_dir (middle 0.21)
+    high                             lost  27/ 51   53 %  avg  +3.96  days lost 14/27  Rs lakh  +2.25  w/o best 3  -0.48  worst day   -29
+    low                              lost  26/ 50   52 %  avg  +4.73  days lost 14/28  Rs lakh  +2.36  w/o best 3  +0.28  worst day   -28
+  range_vs_norm (middle 0.96)
+    high                             lost  26/ 47   55 %  avg  +1.69  days lost 12/21  Rs lakh  +0.96  w/o best 3  -0.96  worst day   -30
+    low                              lost  22/ 46   48 %  avg  +6.41  days lost  9/21  Rs lakh  +3.20  w/o best 3  +0.41  worst day   -28
+    no reading                       lost   5/  8   62 %  avg  +7.99  days lost  1/ 3  Rs lakh  +0.50  w/o best 3   +nan  worst day    -7
+  rv15_spot (middle 9.57)
+    high                             lost  22/ 50   44 %  avg  +8.83  days lost 12/25  Rs lakh  +5.16  w/o best 3  +1.29  worst day   -16
+    low                              lost  30/ 50   60 %  avg  +0.07  days lost 18/29  Rs lakh  +0.01  w/o best 3  -1.28  worst day   -31
+    no reading                       lost   1/  1  100 %  avg  -6.94  days lost  1/ 1  Rs lakh  -0.07  w/o best 3   +nan  worst day    -7
+  gap at open
+    60+                              lost  33/ 60   55 %  avg  +4.04  days lost  9/21  Rs lakh  +2.15  w/o best 3  +0.52  worst day   -29
+    no reading                       lost   3/  3  100 %  avg  -8.10  days lost  1/ 1  Rs lakh  -0.22  w/o best 3   +nan  worst day   -22
+    under 60                         lost  17/ 38   45 %  avg  +5.79  days lost  6/13  Rs lakh  +3.04  w/o best 3  -0.44  worst day   -30
+  with the day's move
+    False                            lost  21/ 46   46 %  avg  +3.09  days lost 13/25  Rs lakh  +1.86  w/o best 3  -0.73  worst day   -29
+    True                             lost  31/ 54   57 %  avg  +5.61  days lost 15/31  Rs lakh  +3.04  w/o best 3  +0.77  worst day   -31
+    no reading                       lost   1/  1  100 %  avg  -6.94  days lost  1/ 1  Rs lakh  -0.07  w/o best 3   +nan  worst day    -7
+
+===== pm_c20_9y missing days []
+  all                                lost 116/225   52 %  avg  +3.70  days lost 20/45  Rs lakh +10.55  w/o best 3  +3.66  worst day   -76
+  best days [('2026-11-17', np.float64(2.45), 'expiry'), ('2026-10-26', np.float64(2.27), ''), ('2026-10-27', np.float64(2.16), 'expiry'), ('2026-12-01', np.float64(1.02), 'expiry')]
+  day type
+    1 expiry                         lost  63/124   51 %  avg  +3.19  days lost  4/10  Rs lakh  +5.58  w/o best 3  -0.05  worst day   -76
+    2 not expiry                     lost  53/101   52 %  avg  +4.34  days lost 16/35  Rs lakh  +4.96  w/o best 3  +1.18  worst day   -30
+  eve of expiry                      lost   9/ 22   41 %  avg  +8.18  days lost  5/ 8  Rs lakh  +2.70  w/o best 3  -0.92  worst day   -29
+  Friday                             lost  14/ 25   56 %  avg  +6.39  days lost  4/ 9  Rs lakh  +1.52  w/o best 3  -0.43  worst day   -28
+  other normal (not eve, not Fri)    lost  32/ 59   54 %  avg  +2.84  days lost  8/20  Rs lakh  +1.55  w/o best 3  -0.03  worst day   -30
+  half
+    first                            lost  69/127   54 %  avg  +4.95  days lost 11/24  Rs lakh  +8.87  w/o best 3  +1.99  worst day   -76
+    second                           lost  47/ 98   48 %  avg  +2.10  days lost  9/21  Rs lakh  +1.68  w/o best 3  -0.50  worst day   -64
+  side
+    CE                               lost  56/108   52 %  avg  +3.79  days lost 22/40  Rs lakh  +4.08  w/o best 3  +1.09  worst day   -53
+    PE                               lost  60/117   51 %  avg  +3.63  days lost 17/38  Rs lakh  +4.42  w/o best 3  +1.70  worst day   -68
+  -- conditions at purchase (normal days only)
+  regime
+    COMPRESSION                      lost  10/ 17   59 %  avg  +2.14  days lost  8/13  Rs lakh  +0.35  w/o best 3  -0.65  worst day   -17
+    DIRECTIONAL                      lost  17/ 31   55 %  avg  +5.14  days lost 10/20  Rs lakh  +1.52  w/o best 3  -0.23  worst day   -22
+    EXHAUSTION                       lost   2/  3   67 %  avg  -2.04  days lost  2/ 3  Rs lakh  -0.06  w/o best 3   +nan  worst day    -7
+    RANGE                            lost   9/ 19   47 %  avg  +1.55  days lost  8/16  Rs lakh  +0.28  w/o best 3  -0.45  worst day   -16
+    UNCERTAIN                        lost  13/ 19   68 %  avg  +2.07  days lost 11/17  Rs lakh  +0.30  w/o best 3  -0.80  worst day   -16
+    WARMING                          lost   2/ 12   17 %  avg +14.98  days lost  1/10  Rs lakh  +1.97  w/o best 3  +0.39  worst day   -16
+  time
+    10:30-12                         lost  13/ 25   52 %  avg  +6.78  days lost 10/21  Rs lakh  +1.77  w/o best 3  -0.32  worst day   -31
+    after 12                         lost  29/ 52   56 %  avg  +1.97  days lost 17/28  Rs lakh  +0.94  w/o best 3  -0.59  worst day   -20
+    before 10:30                     lost  11/ 24   46 %  avg  +6.93  days lost 10/22  Rs lakh  +1.66  w/o best 3  -0.46  worst day   -16
+  vix (middle 15.78)
+    high                             lost  23/ 51   45 %  avg  +7.36  days lost  8/19  Rs lakh  +4.60  w/o best 3  +0.82  worst day   -28
+    low                              lost  30/ 50   60 %  avg  +1.26  days lost 12/20  Rs lakh  +0.42  w/o best 3  -1.16  worst day   -29
+  er60 (middle 0.11)
+    high                             lost  18/ 38   47 %  avg  +6.04  days lost 10/25  Rs lakh  +2.37  w/o best 3  +0.22  worst day   -24
+    low                              lost  22/ 38   58 %  avg  +1.28  days lost 12/22  Rs lakh  +0.40  w/o best 3  -0.93  worst day   -28
+    no reading                       lost  13/ 25   52 %  avg  +6.40  days lost 10/19  Rs lakh  +1.71  w/o best 3  -0.62  worst day   -16
+  breadth_dir (middle 0.21)
+    high                             lost  27/ 51   53 %  avg  +3.96  days lost 14/27  Rs lakh  +2.25  w/o best 3  -0.48  worst day   -29
+    low                              lost  26/ 50   52 %  avg  +4.73  days lost 14/28  Rs lakh  +2.36  w/o best 3  +0.28  worst day   -28
+  range_vs_norm (middle 0.96)
+    high                             lost  26/ 47   55 %  avg  +1.69  days lost 12/21  Rs lakh  +0.96  w/o best 3  -0.96  worst day   -30
+    low                              lost  22/ 46   48 %  avg  +6.41  days lost  9/21  Rs lakh  +3.20  w/o best 3  +0.41  worst day   -28
+    no reading                       lost   5/  8   62 %  avg  +7.99  days lost  1/ 3  Rs lakh  +0.50  w/o best 3   +nan  worst day    -7
+  rv15_spot (middle 9.57)
+    high                             lost  22/ 50   44 %  avg  +8.83  days lost 12/25  Rs lakh  +5.16  w/o best 3  +1.29  worst day   -16
+    low                              lost  30/ 50   60 %  avg  +0.07  days lost 18/29  Rs lakh  +0.01  w/o best 3  -1.28  worst day   -31
+    no reading                       lost   1/  1  100 %  avg  -6.94  days lost  1/ 1  Rs lakh  -0.07  w/o best 3   +nan  worst day    -7
+  gap at open
+    60+                              lost  33/ 60   55 %  avg  +4.04  days lost  9/21  Rs lakh  +2.15  w/o best 3  +0.52  worst day   -29
+    no reading                       lost   3/  3  100 %  avg  -8.10  days lost  1/ 1  Rs lakh  -0.22  w/o best 3   +nan  worst day   -22
+    under 60                         lost  17/ 38   45 %  avg  +5.79  days lost  6/13  Rs lakh  +3.04  w/o best 3  -0.44  worst day   -30
+  with the day's move
+    False                            lost  21/ 46   46 %  avg  +3.09  days lost 13/25  Rs lakh  +1.86  w/o best 3  -0.73  worst day   -29
+    True                             lost  31/ 54   57 %  avg  +5.61  days lost 15/31  Rs lakh  +3.04  w/o best 3  +0.77  worst day   -31
+    no reading                       lost   1/  1  100 %  avg  -6.94  days lost  1/ 1  Rs lakh  -0.07  w/o best 3   +nan  worst day    -7
+
+===== apex_edge missing days []
+  all                                lost  61/130   47 %  avg  +2.98  days lost 14/42  Rs lakh  +3.51  w/o best 3  +1.82  worst day   -23
+  best days [('2026-11-20', np.float64(0.72), ''), ('2026-10-23', np.float64(0.49), ''), ('2026-11-25', np.float64(0.48), ''), ('2026-11-02', np.float64(0.43), '')]
+  day type
+    1 expiry                         lost  13/ 25   52 %  avg  +3.89  days lost  3/ 9  Rs lakh  +0.78  w/o best 3  +0.08  worst day   -11
+    2 not expiry                     lost  48/105   46 %  avg  +2.77  days lost 11/33  Rs lakh  +2.73  w/o best 3  +1.04  worst day   -23
+  eve of expiry                      lost   7/ 19   37 %  avg  +6.74  days lost  1/ 8  Rs lakh  +1.37  w/o best 3  +0.03  worst day   -18
+  Friday                             lost  13/ 34   38 %  avg  +4.12  days lost  2/ 9  Rs lakh  +1.41  w/o best 3  +0.08  worst day   -15
+  other normal (not eve, not Fri)    lost  29/ 58   50 %  avg  +1.61  days lost  8/18  Rs lakh  +0.77  w/o best 3  -0.10  worst day   -23
+  half
+    first                            lost  30/ 71   42 %  avg  +3.71  days lost  7/24  Rs lakh  +2.68  w/o best 3  +0.99  worst day   -23
+    second                           lost  31/ 59   53 %  avg  +2.11  days lost  7/18  Rs lakh  +0.83  w/o best 3  +0.27  worst day   -14
+  side
+    CE                               lost  27/ 59   46 %  avg  +3.98  days lost 13/35  Rs lakh  +2.31  w/o best 3  +1.05  worst day   -21
+    PE                               lost  34/ 71   48 %  avg  +2.16  days lost 12/35  Rs lakh  +1.29  w/o best 3  +0.24  worst day   -21
+  -- conditions at purchase (normal days only)
+  regime
+    COMPRESSION                      lost  11/ 23   48 %  avg  +3.05  days lost  8/19  Rs lakh  +0.68  w/o best 3  +0.01  worst day   -21
+    DIRECTIONAL                      lost  23/ 42   55 %  avg  +0.78  days lost 14/24  Rs lakh  +0.22  w/o best 3  -0.52  worst day   -11
+    EXHAUSTION                       lost   1/  1  100 %  avg  -9.81  days lost  1/ 1  Rs lakh  -0.10  w/o best 3   +nan  worst day   -10
+    RANGE                            lost   4/ 10   40 %  avg  +6.52  days lost  2/ 8  Rs lakh  +0.63  w/o best 3  +0.05  worst day   -11
+    UNCERTAIN                        lost   6/ 14   43 %  avg  +1.96  days lost  6/13  Rs lakh  +0.28  w/o best 3  -0.32  worst day   -12
+    WARMING                          lost   3/ 15   20 %  avg  +7.01  days lost  3/14  Rs lakh  +1.09  w/o best 3  +0.26  worst day   -11
+  time
+    10:30-12                         lost  15/ 25   60 %  avg  -1.23  days lost 10/19  Rs lakh  -0.30  w/o best 3  -0.89  worst day   -21
+    after 12                         lost   9/ 31   29 %  avg  +5.19  days lost  5/18  Rs lakh  +1.63  w/o best 3  +0.88  worst day   -11
+    before 10:30                     lost  24/ 49   49 %  avg  +3.27  days lost 10/30  Rs lakh  +1.50  w/o best 3  +0.36  worst day   -22
+  vix (middle 15.96)
+    high                             lost  19/ 53   36 %  avg  +4.85  days lost  2/17  Rs lakh  +2.64  w/o best 3  +0.95  worst day   -23
+    low                              lost  29/ 52   56 %  avg  +0.64  days lost 10/19  Rs lakh  +0.14  w/o best 3  -0.60  worst day   -25
+  er60 (middle 0.13)
+    high                             lost   9/ 27   33 %  avg  +4.70  days lost  6/19  Rs lakh  +1.22  w/o best 3  +0.64  worst day   -11
+    low                              lost  11/ 27   41 %  avg  +3.46  days lost  7/19  Rs lakh  +0.95  w/o best 3  +0.08  worst day   -21
+    no reading                       lost  28/ 51   55 %  avg  +1.38  days lost 12/30  Rs lakh  +0.55  w/o best 3  -0.16  worst day   -22
+  breadth_dir (middle 0.14)
+    high                             lost  25/ 53   47 %  avg  +3.37  days lost  9/28  Rs lakh  +1.62  w/o best 3  +0.68  worst day   -19
+    low                              lost  23/ 52   44 %  avg  +2.15  days lost 12/29  Rs lakh  +1.06  w/o best 3  +0.20  worst day   -19
+  range_vs_norm (middle 1.01)
+    high                             lost  22/ 48   46 %  avg  +1.67  days lost  9/21  Rs lakh  +0.81  w/o best 3  -0.34  worst day   -27
+    low                              lost  20/ 47   43 %  avg  +4.28  days lost  7/23  Rs lakh  +1.94  w/o best 3  +0.64  worst day   -15
+    no reading                       lost   6/ 10   60 %  avg  +0.96  days lost  1/ 2  Rs lakh  +0.05  w/o best 3   +nan  worst day   -11
+  rv15_spot (middle 10.67)
+    high                             lost  23/ 53   43 %  avg  +3.48  days lost 10/29  Rs lakh  +1.81  w/o best 3  +0.73  worst day   -24
+    low                              lost  25/ 52   48 %  avg  +2.04  days lost 11/27  Rs lakh  +1.01  w/o best 3  +0.09  worst day   -16
+  gap at open
+    60+                              lost  28/ 66   42 %  avg  +3.17  days lost  7/18  Rs lakh  +2.15  w/o best 3  +0.46  worst day   -23
+    under 60                         lost  20/ 39   51 %  avg  +2.09  days lost  4/15  Rs lakh  +0.58  w/o best 3  +0.05  worst day   -18
+  with the day's move
+    False                            lost  14/ 36   39 %  avg  +4.33  days lost  7/26  Rs lakh  +1.49  w/o best 3  +0.83  worst day   -12
+    True                             lost  34/ 69   49 %  avg  +1.96  days lost 14/31  Rs lakh  +1.23  w/o best 3  -0.01  worst day   -27
+
+===== spot_orb45_r003 missing days []
+  all                                lost  19/ 48   40 %  avg  +3.20  days lost 15/40  Rs lakh  +1.49  w/o best 3  +0.69  worst day   -22
+  best days [('2026-11-25', np.float64(0.34), ''), ('2026-10-28', np.float64(0.24), ''), ('2026-11-05', np.float64(0.22), ''), ('2026-10-30', np.float64(0.21), '')]
+  day type
+    1 expiry                         lost   3/  8   38 %  avg  +1.39  days lost  3/ 7  Rs lakh  +0.12  w/o best 3  -0.25  worst day   -12
+    2 not expiry                     lost  16/ 40   40 %  avg  +3.56  days lost 12/33  Rs lakh  +1.38  w/o best 3  +0.57  worst day   -22
+  eve of expiry                      lost   8/ 10   80 %  avg  -4.99  days lost  6/ 8  Rs lakh  -0.51  w/o best 3  -0.64  worst day   -22
+  Friday                             lost   5/ 12   42 %  avg  +4.48  days lost  3/ 9  Rs lakh  +0.50  w/o best 3  -0.05  worst day   -21
+  other normal (not eve, not Fri)    lost   4/ 20   20 %  avg  +6.92  days lost  4/18  Rs lakh  +1.39  w/o best 3  +0.59  worst day   -11
+  half
+    first                            lost  11/ 25   44 %  avg  +3.32  days lost  8/20  Rs lakh  +0.83  w/o best 3  +0.03  worst day   -22
+    second                           lost   8/ 23   35 %  avg  +3.06  days lost  7/20  Rs lakh  +0.66  w/o best 3  +0.17  worst day   -11
+  side
+    CE                               lost  10/ 24   42 %  avg  +4.73  days lost 10/24  Rs lakh  +1.14  w/o best 3  +0.17  worst day   -12
+    PE                               lost   9/ 24   38 %  avg  +1.66  days lost  9/24  Rs lakh  +0.40  w/o best 3  -0.08  worst day   -13
+  -- conditions at purchase 
+  regime
+    BREAKOUT                         lost   0/  4    0 %  avg +13.92  days lost  0/ 4  Rs lakh  +0.56  w/o best 3  +0.06  worst day    +6
+    COMPRESSION                      lost   4/  7   57 %  avg  +1.63  days lost  4/ 7  Rs lakh  +0.11  w/o best 3  -0.43  worst day   -11
+    DIRECTIONAL                      lost   5/ 14   36 %  avg  +4.57  days lost  4/13  Rs lakh  +0.65  w/o best 3  -0.02  worst day   -22
+    EXHAUSTION                       lost   4/  9   44 %  avg  +2.35  days lost  4/ 9  Rs lakh  +0.21  w/o best 3  -0.27  worst day   -11
+    None                             lost   1/  5   20 %  avg  +5.10  days lost  1/ 5  Rs lakh  +0.26  w/o best 3  -0.06  worst day   -10
+    RANGE                            lost   2/  3   67 %  avg  -5.25  days lost  2/ 3  Rs lakh  -0.16  w/o best 3   +nan  worst day   -11
+    UNCERTAIN                        lost   3/  6   50 %  avg  -1.43  days lost  3/ 6  Rs lakh  -0.09  w/o best 3  -0.33  worst day   -12
+  time
+    10:30-12                         lost   3/ 10   30 %  avg  +4.98  days lost  3/10  Rs lakh  +0.50  w/o best 3  -0.09  worst day   -11
+    after 12                         lost   3/ 10   30 %  avg  +4.70  days lost  3/10  Rs lakh  +0.47  w/o best 3  -0.03  worst day   -13
+    before 10:30                     lost  13/ 28   46 %  avg  +2.02  days lost 12/26  Rs lakh  +0.53  w/o best 3  -0.14  worst day   -12
+  vix (middle 15.80)
+    high                             lost  10/ 22   45 %  avg  +1.74  days lost  9/20  Rs lakh  +0.40  w/o best 3  -0.27  worst day   -21
+    low                              lost   8/ 21   38 %  avg  +4.27  days lost  6/18  Rs lakh  +0.82  w/o best 3  +0.24  worst day   -12
+    no reading                       lost   1/  5   20 %  avg  +5.10  days lost  1/ 5  Rs lakh  +0.26  w/o best 3  -0.06  worst day   -10
+  er60 (middle 0.15)
+    high                             lost   5/ 13   38 %  avg  +5.03  days lost  4/12  Rs lakh  +0.67  w/o best 3  -0.11  worst day   -22
+    low                              lost   6/ 13   46 %  avg  +3.43  days lost  6/12  Rs lakh  +0.44  w/o best 3  -0.31  worst day   -11
+    no reading                       lost   8/ 22   36 %  avg  +1.97  days lost  8/19  Rs lakh  +0.44  w/o best 3  -0.08  worst day   -12
+  breadth_dir (middle 0.83)
+    high                             lost   6/ 22   27 %  avg  +7.12  days lost  6/21  Rs lakh  +1.56  w/o best 3  +0.73  worst day   -13
+    low                              lost  12/ 21   57 %  avg  -1.37  days lost 11/19  Rs lakh  -0.32  w/o best 3  -0.78  worst day   -12
+    no reading                       lost   1/  5   20 %  avg  +5.10  days lost  1/ 5  Rs lakh  +0.26  w/o best 3  -0.06  worst day   -10
+  range_vs_norm (middle 0.75)
+    high                             lost   6/ 21   29 %  avg  +5.49  days lost  5/19  Rs lakh  +1.11  w/o best 3  +0.48  worst day   -11
+    low                              lost  11/ 20   55 %  avg  +0.67  days lost  8/15  Rs lakh  +0.12  w/o best 3  -0.50  worst day   -22
+    no reading                       lost   2/  7   29 %  avg  +3.55  days lost  2/ 7  Rs lakh  +0.25  w/o best 3  -0.07  worst day   -10
+  rv15_spot (middle 9.60)
+    high                             lost   7/ 22   32 %  avg  +4.66  days lost  5/18  Rs lakh  +1.00  w/o best 3  +0.38  worst day   -22
+    low                              lost  11/ 21   52 %  avg  +1.21  days lost  9/18  Rs lakh  +0.22  w/o best 3  -0.40  worst day   -21
+    no reading                       lost   1/  5   20 %  avg  +5.10  days lost  1/ 5  Rs lakh  +0.26  w/o best 3  -0.06  worst day   -10
+  gap at open
+    60+                              lost  11/ 26   42 %  avg  +2.37  days lost  9/22  Rs lakh  +0.65  w/o best 3  -0.16  worst day   -22
+    no reading                       lost   0/  1    0 %  avg  +4.18  days lost  0/ 1  Rs lakh  +0.04  w/o best 3   +nan  worst day    +4
+    under 60                         lost   8/ 21   38 %  avg  +4.17  days lost  6/17  Rs lakh  +0.80  w/o best 3  +0.30  worst day   -12
+  with the day's move
+    True                             lost  18/ 43   42 %  avg  +2.97  days lost 14/36  Rs lakh  +1.22  w/o best 3  +0.45  worst day   -22
+    no reading                       lost   1/  5   20 %  avg  +5.10  days lost  1/ 5  Rs lakh  +0.26  w/o best 3  -0.06  worst day   -10

@@ -21,7 +21,7 @@ def load():
     for b in ("spot_orb45", "spot_orb45_r002", "spot_orb45_r003", "spot_orb45_r005"):
         for i, d in enumerate(days):
             if d > "2026-12-24" or i not in X.get(b, {}): continue
-            t0 = datetime.fromisoformat(d + "T09:15:00+05:30").timestamp(); side = {t[4] for t in X[b][i]}
+            t0 = datetime.fromisoformat(d + "T09:00:00+05:30").timestamp(); side = {t[4] for t in X[b][i]}
             X[b][i] = sorted((t0 + t["a"], t0 + t["z"], t["cost"], t["strike"], t["rr"]) for t in o if t["day"] == d and (b == "spot_orb45" or t["rr"] in side))
     return X
 
