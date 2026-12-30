@@ -398,6 +398,8 @@ def launch(breeze, day, stop):
     if os.environ.get("APEX_NIFTY50", "1").lower() in {"0", "off", "false"}:
         return None
     import subprocess
+    from . import breeze_sdk
+    breeze_sdk.ready()
     from breeze_connect import breeze_connect as bc, config as bcfg
     master = bc.zip.read(bcfg.ISEC_NSE_CODE_MAP_FILE["nse"])
     auth = dict(user=breeze.user_id, token=breeze.session_key)

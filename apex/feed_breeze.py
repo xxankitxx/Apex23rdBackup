@@ -23,7 +23,7 @@ import time
 import traceback
 from datetime import datetime
 
-from . import config, fsutil, universe
+from . import breeze_sdk, config, fsutil, universe
 from .feed_core import HotStats, Recorder, Registry, apply_packet, replace_retry
 from .table import Table
 
@@ -110,6 +110,7 @@ def stream_versions():
 
 
 def stream_url(path="/socket.io/?EIO=4&transport=websocket"):
+    breeze_sdk.ready(log)
     from breeze_connect import config as bcfg
     base = bcfg.LIVE_STREAM_URL.rstrip("/")
     return base.replace("https://", "wss://", 1).replace("http://", "ws://", 1) + path
@@ -427,6 +428,7 @@ class BreezeFeed:
         prev_to = socket.getdefaulttimeout()
         socket.setdefaulttimeout(60)
         try:
+            breeze_sdk.ready(log)                   # 30 Dec: the broker refused the SDK's download address
             from breeze_connect import BreezeConnect
             c = load_credentials(self.profile)
             self.breeze = BreezeConnect(api_key=c["api_key"])

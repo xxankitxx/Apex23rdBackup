@@ -1271,6 +1271,8 @@ def cmd_preflight(profile, *, offline=False):
         previous_timeout = socket.getdefaulttimeout()
         try:
             socket.setdefaulttimeout(60)
+            from apex import breeze_sdk
+            breeze_sdk.ready(print)
             from breeze_connect import BreezeConnect
             sdk_loaded = True
             br = BreezeConnect(api_key=c["api_key"])
