@@ -1,0 +1,61 @@
+
+ALL 30
+pair alone                         lost  48/107 45 % | days lost  7 worst -23 % | Rs lakh +3.66 w/o best 3 +1.87 | extras lost 0/0 avg +0.00 %, traded on 0 days
+1 book, chosen at 10:15            lost  74/180 41 % | days lost 11 worst -23 % | Rs lakh +5.01 w/o best 3 +2.05 | extras lost 27/75 avg +1.16 %, traded on 18 days
+1 book, any time from 10:15        lost 114/258 44 % | days lost 12 worst -48 % | Rs lakh +5.03 w/o best 3 +1.90 | extras lost 71/158 avg +0.37 %, traded on 29 days
+2 book, chosen at 10:15            lost  80/188 43 % | days lost 11 worst -23 % | Rs lakh +4.81 w/o best 3 +1.98 | extras lost 33/83 avg +0.98 %, traded on 20 days
+2 book, any time from 10:15        lost 141/302 47 % | days lost 13 worst -56 % | Rs lakh +4.94 w/o best 3 +1.85 | extras lost 99/205 avg +0.45 %, traded on 30 days
+2 books at 10:15, never removed    lost 317/625 51 % | days lost 14 worst -41 % | Rs lakh +1.22 w/o best 3 -0.90 | extras lost 273/529 avg -0.24 %, traded on 22 days
+
+FIRST 15
+pair alone                         lost  21/ 53 40 % | days lost  2 worst -11 % | Rs lakh +2.70 w/o best 3 +0.98 | extras lost 0/0 avg +0.00 %, traded on 0 days
+1 book, chosen at 10:15            lost  39/108 36 % | days lost  4 worst -14 % | Rs lakh +4.49 w/o best 3 +1.53 | extras lost 19/57 avg +2.11 %, traded on 11 days
+1 book, any time from 10:15        lost  66/153 43 % | days lost  6 worst -48 % | Rs lakh +3.80 w/o best 3 +0.67 | extras lost 47/103 avg +0.27 %, traded on 15 days
+2 book, chosen at 10:15            lost  44/113 39 % | days lost  4 worst -14 % | Rs lakh +4.11 w/o best 3 +1.28 | extras lost 24/62 avg +1.58 %, traded on 13 days
+2 book, any time from 10:15        lost  84/176 48 % | days lost  6 worst -56 % | Rs lakh +2.76 w/o best 3 -0.07 | extras lost 66/128 avg -0.17 %, traded on 15 days
+2 books at 10:15, never removed    lost 195/408 48 % | days lost  5 worst -39 % | Rs lakh +2.12 w/o best 3 -0.00 | extras lost 178/364 avg +0.06 %, traded on 14 days
+
+LAST 15
+pair alone                         lost  27/ 54 50 % | days lost  5 worst -23 % | Rs lakh +0.96 w/o best 3 +0.17 | extras lost 0/0 avg +0.00 %, traded on 0 days
+1 book, chosen at 10:15            lost  35/ 72 49 % | days lost  7 worst -23 % | Rs lakh +0.52 w/o best 3 -0.14 | extras lost 8/18 avg -1.84 %, traded on 7 days
+1 book, any time from 10:15        lost  48/105 46 % | days lost  6 worst -22 % | Rs lakh +1.23 w/o best 3 +0.14 | extras lost 24/55 avg +0.56 %, traded on 14 days
+2 book, chosen at 10:15            lost  36/ 75 48 % | days lost  7 worst -23 % | Rs lakh +0.70 w/o best 3 -0.05 | extras lost 9/21 avg -0.81 %, traded on 7 days
+2 book, any time from 10:15        lost  57/126 45 % | days lost  7 worst -21 % | Rs lakh +2.19 w/o best 3 +0.19 | extras lost 33/77 avg +1.48 %, traded on 15 days
+2 books at 10:15, never removed    lost 122/217 56 % | days lost  9 worst -41 % | Rs lakh -0.90 w/o best 3 -1.47 | extras lost 95/165 avg -0.90 %, traded on 8 days
+
+WITHOUT 17 NOV
+pair alone                         lost  47/104 45 % | days lost  7 worst -23 % | Rs lakh +3.36 w/o best 3 +1.57 | extras lost 0/0 avg +0.00 %, traded on 0 days
+1 book, chosen at 10:15            lost  69/155 45 % | days lost 11 worst -23 % | Rs lakh +3.58 w/o best 3 +1.38 | extras lost 23/53 avg +0.24 %, traded on 17 days
+1 book, any time from 10:15        lost 109/233 47 % | days lost 12 worst -48 % | Rs lakh +3.60 w/o best 3 +1.30 | extras lost 67/136 avg -0.11 %, traded on 28 days
+2 book, chosen at 10:15            lost  74/162 46 % | days lost 11 worst -23 % | Rs lakh +3.50 w/o best 3 +1.42 | extras lost 28/60 avg +0.21 %, traded on 19 days
+2 book, any time from 10:15        lost 134/277 48 % | days lost 13 worst -56 % | Rs lakh +4.03 w/o best 3 +0.97 | extras lost 93/183 avg +0.24 %, traded on 29 days
+2 books at 10:15, never removed    lost 286/553 52 % | days lost 14 worst -41 % | Rs lakh +0.59 w/o best 3 -1.54 | extras lost 243/460 avg -0.36 %, traded on 21 days
+
+qualifying books at 10:15, per day: [2, 1, 4, 1, 3, 1, 2, 3, 2, 5, 2, 1, 1, 0, 2, 2, 0, 1, 1, 0, 4, 1, 1, 1, 0, 0, 2, 0, 2, 0]
+
+EVERY book with 4+ finished trades at 10:15: what it did afterwards
+  50-75         book-days 263 on 30 days | next trade won 136/263 = 52 % | later trades won 46 % avg -0.47 %
+  under 50      book-days 427 on 30 days | next trade won 153/427 = 36 % | later trades won 40 % avg -0.57 %
+  75 % or more  book-days  44 on 23 days | next trade won 19/44 = 43 % | later trades won 48 % avg -0.43 %
+
+day by day, 2 books at 10:15 (day result %, pair alone %, extras)
+   2026-11-17 +131.0 |  +30.7 | fx_c20_9y 18/22, p02_clock 0/1
+   2026-11-19   +7.2 |  +20.7 | spot_ft_prem10 0/1
+   2026-11-20  +67.3 |  +53.2 | s01_ctl_cash 2/2
+   2026-11-23  +52.8 |  +12.4 | n06_ctl_breadth 0/1, spot_ft_prem10 9/13
+   2026-11-25  +84.7 |  +85.0 | futures_only 2/3
+   2026-11-26  +56.4 |  +18.7 | adv_expand 4/5, n02_relax 0/1
+   2026-11-27  +27.7 |  +33.5 | n02_relax 0/1
+   2026-11-30  -12.5 |  -11.2 | spot_dc12_t12_first_r003 0/1
+   2026-12-01   -4.8 |   +7.0 | s01_ctl_cash 1/4
+   2026-12-02   +0.8 |   +4.8 | fade_switch 0/1
+   2026-12-03   +7.8 |   +5.9 | n02_relax 2/3
+   2026-12-04   -7.0 |   -6.8 | fade_switch_r002 0/1
+   2026-12-08  -14.0 |   +2.1 | fade_switch 0/2
+   2026-12-09   +1.4 |   +4.2 | fade_switch 0/1
+   2026-12-11  +23.0 |  +16.4 | p02_top1 1/1
+   2026-12-14  -12.2 |   +3.7 | thr_sis 0/1
+   2026-12-17   -0.4 |   +6.8 | n02_relax 3/5
+   2026-12-18  +16.8 |  +18.7 | t28_fill 0/1
+   2026-12-24  +22.9 |  +16.9 | p02_top1 1/1
+   2026-12-29  +29.8 |  +40.6 | fx_c20_9y 5/8, n01_ctl_flow 2/3
