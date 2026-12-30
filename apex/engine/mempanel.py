@@ -31,7 +31,8 @@ def _levels(name, s):
     """[(strike, rr, trigger price, top, where the fall came from)] still unused."""
     if name == "mem_brk":
         return [(k, rr, L["H"], L["H"], "yesterday") for (k, rr), L in (s.lv or {}).items()]
-    return [(k, rr, 1.10 * x["H"], x["H"], x["from"]) for (k, rr), L in s.lv.items() for x in L]
+    from .council import mem_day as MD                                     # the book's own number, so the panel cannot drift from it
+    return [(k, rr, MD.N["OVER"] * x["H"], x["H"], x["from"]) for (k, rr), L in s.lv.items() for x in L]
 
 
 def view(day, expiry, D, i, books, adapters):

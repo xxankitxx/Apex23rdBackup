@@ -11,7 +11,8 @@ Rules, fixed before the first test:
            may start once the price is 30 % off its low. TOP = the high it fell from. VF = contracts traded per minute
            while it fell. Falls of today are found live; those of the last three sessions come from the nightly file
            (data/learning/fall_levels.json), only if no session since then traded back to the top.
-  SIGNAL   at a minute's close: the last price is at or over 1.10 x TOP, the close before it was under, and that minute
+  SIGNAL   at a minute's close: the last price is at or over 1.20 x TOP (30 Dec night, the owner: "after 15-20 % minimum";
+           it was 1.10), the close before it was under, and that minute
            traded 3 x VF or more. A fall is used once.
   BUY      the side with more contracts signalling (a tie buys nothing); the contract nearest the money of that side
            with |delta| 0.50 or more, whichever strike gave the signal. Any time of day until five minutes before the
@@ -28,7 +29,7 @@ import numpy as np
 from .. import enginelog
 from . import mem_brk as MB
 
-N = dict(FALL=0.30, NEWLEG=0.30, OVER=1.10, VOL_X=3.0, SL=0.10, ARM=0.15, LOCK=0.10, MIN_DELTA=0.50, MIN_PX=10.0,
+N = dict(FALL=0.30, NEWLEG=0.30, OVER=1.20, VOL_X=3.0, SL=0.10, ARM=0.15, LOCK=0.10, MIN_DELTA=0.50, MIN_PX=10.0,
          LATE_S=5, SESSIONS=3, LAST=15 * 60 + 15, LAST_EXPIRY=14 * 60 + 55)
 
 
@@ -191,7 +192,7 @@ class Strategy:
             if rr == side and d >= N["MIN_DELTA"] and px >= N["MIN_PX"] and (best is None or d < best[1]):
                 best = (k, d, px)
         k0, _, px0, x0, L = max((x for x in t if x[1] == side), key=lambda r: r[3])
-        said = (f"{k0} {side} at {px0:.2f}, 10 % over its fall top {L['H']:.2f} (fell {100 * L['fall']:.0f} %, {L['from']}), "
+        said = (f"{k0} {side} at {px0:.2f}, over {100 * N['OVER'] - 100:.0f} % above its fall top {L['H']:.2f} (fell {100 * L['fall']:.0f} %, {L['from']}), "
                 f"volume {x0:.1f}x, {max(nc, np_)} contracts with it")
         if best is None:
             self._note(i, side, None, f"signal {said}; no {side} with delta 0.50 or more to buy")

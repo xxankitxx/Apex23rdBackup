@@ -152,7 +152,7 @@ async function loadInstruments() {
       const pending = tickQ.splice(0, tickQ.length);
       for (const batch of pending) {
         if (batch.v === REGV) {
-          applyTicks(batch.rows, batch.at);
+          applyTicks(batch.rows, batch.at, batch.sample);
         } else if (batch.v > REGV) {
           tickQ.push(batch);
         }
@@ -179,8 +179,9 @@ function tickSampleAt(d, received) {
   if (!Number.isFinite(d.gateway_time_s)) return received;
   const offset = localGateway() ? (live.skew || 0) : live.quick;
   if (!Number.isFinite(offset)) return received;
-  const at = 1000 * (d.gateway_time_s + offset);
-  return at > received + 250 ? 0 : Math.min(received, at);
+  // A wait can only make a tick look older. One that looks newer than now means the clock correction is wrong,
+  // never that the price is: it counts as arriving now. (30 Dec: these were thrown away, and prices vanished.)
+  return Math.min(received, 1000 * (d.gateway_time_s + offset));
 }
 
 // Independent from /ws/state. A healthy state socket says nothing about this tab's
@@ -199,7 +200,7 @@ function recoverTicks() {
   connectTicks();
 }
 
-function applyTicks(rows, at) {
+function applyTicks(rows, at, sample) {
   // A held row can be at the back of a wide packet. Pass its first
   // occurrence through immediately. Every other row, including later
   // observations for the same instrument, still runs once in order.
@@ -207,10 +208,10 @@ function applyTicks(rows, at) {
   let first = -1;
   if (Number.isInteger(id) && rows.length > 1) {
     for (let i=0; i<rows.length; i++) {
-      if (rows[i][0] === id) { first=i; onTick(rows[i], at); break; }
+      if (rows[i][0] === id) { first=i; onTick(rows[i], at, sample); break; }
     }
   }
-  for (let i=0; i<rows.length; i++) if (i !== first) onTick(rows[i], at);
+  for (let i=0; i<rows.length; i++) if (i !== first) onTick(rows[i], at, sample);
 }
 
 function connectTicks() {
@@ -240,7 +241,7 @@ function connectTicks() {
     if (pulse || !at) return;    // a pulse is not a quote or registry update
     if (d.v !== REGV || loading) {
       if (REGV >= 0 && d.v !== REGV) tickDown = true;
-      tickQ.push({ v: d.v, rows: d.r, at });
+      tickQ.push({ v: d.v, rows: d.r, at, sample: 1000 * d.gateway_time_s });
       if (tickQ.length > 512) tickQ.shift();
       if (!loading) {
         loading = true;
@@ -256,7 +257,7 @@ function connectTicks() {
       return;
     }
     if (timely) tickDown = false;
-    applyTicks(d.r, at);
+    applyTicks(d.r, at, 1000 * d.gateway_time_s);
   };
   ws.onclose = () => {
     if (ws !== tickLink.socket) return;
@@ -266,13 +267,19 @@ function connectTicks() {
   };
 }
 
-function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now()) {
+function onTick([id, ltp, bid, ask, bq, aq, ttq, oi, age], received = Date.now(), sample = NaN) {
   if (!validPrice(ltp) || !Number.isFinite(age) || age < 0) return;
   const q = quotes[id] ??= {};
-  const at = received - age;
-  // A delayed registry batch must never replace a newer quote. Equal
-  // timestamps preserve arrival order for gateways with coarser clocks.
-  if (!Number.isFinite(at) || at <= 0 || at < q.at) return;
+  let at = received - age;
+  if (!Number.isFinite(at) || at <= 0) return;
+  // An older quote must never replace a newer one. Judge that by the server's own times: they do not move when this
+  // page's clock correction does. A sampling time that itself runs backwards means the server's clock was set back.
+  const made = Number.isFinite(sample) ? sample - age : NaN;
+  if (Number.isFinite(made) && Number.isFinite(q.made)) {
+    if (sample >= q.sample && made < q.made) return;
+    if (at < q.at && q.at <= Date.now()) at = q.at;      // the correction changed in between: the price is new, its time never runs back
+  } else if (at < q.at && q.at <= Date.now()) return;
+  q.made = made; q.sample = sample;
   // Include time waiting on the socket, registry lookup and browser queue.
   // Health reads a sorted distribution. Replace the oldest sample in
   // place rather than shifting 499 entries for each packet in a burst.
@@ -455,7 +462,12 @@ function waited(d) {
     // The page and the gateway read one clock, yet a browser can lag a Windows clock correction by up to a
     // minute. A queue drains in a burst; a set clock shows the same offset on frames that keep their rhythm.
     const off = late - (live.skew || 0), p = performance.now(), k = live.step;
-    if (off >= -.25 && off <= 1.5) live.step = null;
+    if (late >= -.25 && late <= .5) { live.skew = 0; live.step = null; }      // the clocks agree: no correction outlives that
+    else if (off >= -.25 && off <= 1.5) live.step = null;
+    // A queue only adds delay. A frame less late than the correction allows proves the correction wrong at once:
+    // a busy spell had been taken for a clock change, or the clock was set again. No three-second wait for that.
+    else if (late >= -.25 && late <= 1.5) { live.skew = 0; live.step = null; }
+    else if (off < 0) { live.skew = late; live.step = null; }
     else if (k && Math.abs(late - k.late) <= .3 && Math.abs((p - k.p) / 1000 - (d.gateway_time_s - k.g)) <= .3) {
       if (++k.n >= 3 && p - k.p >= 3000) { live.skew = late; live.step = null; }
       else return true;

@@ -24,7 +24,7 @@ spot_orb45_r005|book|Opening to 14:30|First-45-minute break, no buys from 14:30|
 spot_ft_prem10|book|Breakout 10/10|12-minute range break, +10 % / -10 % exit|Buys the first touch of a 12-minute range break and sells at +10 % or -10 %.
 orbfade|book|Opening fade|Bets against the first 15-minute break|Normal days: buys the opposite side of the first break of the 09:15 to 09:30 range.
 mem_brk|book|Memory break|Option climbs back over yesterday's fall|First five minutes only: buys an option that closes back over the top of yesterday's big fall on heavy volume.
-mem_day|book|Memory all day|Option explodes back over a recent fall|All day: buys the at-the-money option when a contract closes 10 % over the top of a fall from today or the last three sessions, on heavy volume.
+mem_day|book|Memory all day|Option explodes back over a recent fall|All day: buys the at-the-money option when a contract closes 20 % over the top of a fall from today or the last three sessions, on heavy volume.
 spot_dc12_t12|book|12-min retest|12-minute range break, bought on the retest|Buys after Nifty breaks its 12-minute range, runs on and comes back to the level.
 spot_dc12_t12_first|book|12-min touch|12-minute range break, bought at first touch|Buys the first second Nifty breaks its 12-minute range.
 spot_dc12_t12_1130|book|12-min to 11:30|12-minute retest, expiry buys end at 11:30|The 12-minute retest with no expiry-day purchase from 11:30.

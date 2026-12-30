@@ -8,7 +8,7 @@ const local = quoteTime(()=>true,{}), remote = quoteTime(()=>false,{quick:12});
 A.equal(local({},9000),9000);
 A.equal(local({gateway_time_s:2},9000),2000);
 A.equal(local({gateway_time_s:9.1},9000),9000);
-A.equal(local({gateway_time_s:10},9000),0);
+A.equal(local({gateway_time_s:10},9000),9000);   // 30 Dec: a wait cannot make a tick newer; the correction is wrong, the tick is not
 A.equal(remote({gateway_time_s:1},15000),13000);
 const code = src.slice(src.indexOf('const live = { at:'),src.indexOf('function checkStale('));
 function setup(hostname='127.0.0.1'){
@@ -70,11 +70,14 @@ function setup(hostname='127.0.0.1'){
   c.reply(c.data());await new Promise(r=>setImmediate(r));
   A.equal(c.draws.length,2);
   // 28 Dec: a Windows clock correction the browser has not picked up yet. Frames keep their rhythm with one
-  // constant offset, in either direction: the page pauses about three seconds and carries on, on the same socket.
+  // constant offset. Ahead: it could be a queue, so the page waits about three seconds. Behind: no queue does that, so it
+  // carries on at once (30 Dec). Always on the same socket.
   for (const skew of [3, -2, -.6]) {
     const d=setup(); for (let i=0;i<50;i++) { d.tick(100); d.sockets[0].push(d.data(skew)); }
-    A.ok(d.draws.length>=15 && d.draws.length<=21, `clock step ${skew}: ${d.draws.length} drawn`); A.equal(d.sockets.length,1);
+    A.ok(skew>0 ? d.draws.length>=15 && d.draws.length<=21 : d.draws.length===50, `clock step ${skew}: ${d.draws.length} drawn`); A.equal(d.sockets.length,1);
   }
+  // One odd clock reading leaves no correction behind once the clocks agree again (30 Dec).
+  const o=setup(); o.sockets[0].push(o.data(-1)); A.equal(Math.round(o.live.skew),-1); o.tick(100); o.sockets[0].push(o.data(.05)); A.equal(o.live.skew,0);
   // A queue that drains in a burst is not a clock step: nothing older than 1.5 s is drawn.
   const e=setup(); for (let i=0;i<50;i++) e.sockets[0].push(e.data(5-i*.1));
   A.ok(e.draws.length>=14 && e.draws.length<=16, `burst: ${e.draws.length} drawn`);

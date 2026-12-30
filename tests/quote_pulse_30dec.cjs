@@ -39,9 +39,11 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
   A.match(old.url,/clock=1&fast=1&cadence=1&hb=1/);
   for(let i=0;i<10;i++){a.advance(1000);old.pulse();}
   A.equal(a.sockets.length,1);A.equal(a.requests.length,0);A.equal(a.seen.length,0);
+  // 30 Dec: a pulse stamped ahead of this clock did arrive, so the link is alive; only the clock correction is off.
+  a.advance(4499);old.pulse(-1000);a.advance(4000);A.equal(a.sockets.length,1);old.pulse();
   old.row(99);a.requests[0].reply(1);await flush();
   A.deepEqual(a.seen,[[99,a.clock.now,'NIFTY|FUT']]);
-  a.advance(4499);old.pulse(6000);old.pulse(-1000);a.advance(1);
+  a.advance(4499);old.pulse(6000);a.advance(1);
   A.equal(a.sockets.length,2);A(a.down());A.equal(a.retries.length,0);
   const fresh=a.sockets[1];fresh.open();fresh.pulse();A(a.down(),'heartbeat cannot revive quotes');
   old.row(777);old.onclose();A.equal(a.retries.length,0);A.equal(a.seen.length,1);

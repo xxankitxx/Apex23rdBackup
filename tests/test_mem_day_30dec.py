@@ -44,21 +44,21 @@ def _run(D, path, n=6000, pos=None):
     return s, out
 
 
-FALL = [(0, 200.0), (600, 200.0), (1500, 120.0), (3000, 120.0), (3300, 215.0), (3420, 225.0), (6000, 225.0)]
+FALL = [(0, 200.0), (600, 200.0), (1500, 120.0), (3000, 120.0), (3300, 245.0), (3420, 250.0), (6000, 250.0)]
 
 
-def test_a_fall_of_today_is_bought_later_in_the_day_when_it_bursts_ten_percent_over_its_top(tmp_path):
+def test_a_fall_of_today_is_bought_later_in_the_day_when_it_bursts_twenty_percent_over_its_top(tmp_path):
     s, out = _run(_day(FALL, burst=(3000, 3600, 6000.0)), _file(tmp_path))
     assert len(out) == 1
     i, a = out[0]
-    assert i > 3300 and (i + 1) % 60 == 0 and a[:3] == ("BUY", 25050, "CE")       # after 10:09; the strike nearest the money, not the one that signalled
+    assert i >= 3299 and (i + 1) % 60 == 0 and a[:3] == ("BUY", 25050, "CE")       # after 10:09; the strike nearest the money, not the one that signalled
     assert "25000 CE" in a[3] and "today" in a[3]
 
 
-def test_no_purchase_without_the_volume_or_before_ten_percent_over(tmp_path):
+def test_no_purchase_without_the_volume_or_before_twenty_percent_over(tmp_path):
     assert _run(_day(FALL), _file(tmp_path))[1] == []                              # the crossing trades no more than the fall did
-    low = FALL[:4] + [(3300, 210.0), (6000, 215.0)]
-    assert _run(_day(low, burst=(3000, 6000, 6000.0)), _file(tmp_path))[1] == []   # back over the top, but not by 10 %
+    low = FALL[:4] + [(3300, 230.0), (6000, 238.0)]
+    assert _run(_day(low, burst=(3000, 6000, 6000.0)), _file(tmp_path))[1] == []   # back over the top, 19 % is not enough (30 Dec: the owner's 15-20 % minimum)
 
 
 def test_older_falls_count_only_while_unbroken(tmp_path):
@@ -124,7 +124,7 @@ def test_the_panel_view_and_the_record(tmp_path):
     books = {"mem_day": SimpleNamespace(trades=[t], pos=None), "mem_brk": SimpleNamespace(trades=[], pos=None)}
     v = mempanel.view(DAY, EXP, D, 200, books, {"mem_day": SimpleNamespace(strat=s)})
     a = {r["book"]: r for r in v["books"]}["mem_day"]
-    assert a["state"] == "armed" and a["levels"] == 1 and a["near"][0]["trigger"] == 110.0 and a["near"][0]["away"] == 37.5
+    assert a["state"] == "armed" and a["levels"] == 1 and a["near"][0]["trigger"] == 120.0 and a["near"][0]["away"] == 50.0
     p = str(tmp_path / "rec.json")
     mempanel.record(v, p)
     v = mempanel.record(mempanel.view(DAY, EXP, D, 200, books, {}), p)              # a second minute does not count it twice
