@@ -1,0 +1,95 @@
+OPEN sessions 318 rules 37632
+share of days a structure could not be priced: {'iron fly 100': 0.0, 'iron fly 150': 0.0, 'iron fly 200': 0.01, 'condor 50/100': 0.0, 'condor 100/100': 0.01, 'condor 50/150': 0.01, 'condor 100/150': 0.43, 'BUY fly 150': 0.0, 'BUY fly 200': 0.01, 'credit 0/100, day with': 0.0, 'credit 50/100, day with': 0.0, 'credit 100/100, day with': 0.0, 'debit 0/50, day with': 0.0, 'debit 0/100, day with': 0.0, 'debit 0/150, day with': 0.0, 'debit -50/50, day with': 0.0}
+rules with money above zero 10% | in both halves 3%
+best rule's strength 4.34 | luck alone gives 3.45 usually; share of luck runs at least as good 0.045
+iron fly 100                   all entries and exits, all days: middle Rs  -109,983  best   -37,202  share above zero 0%
+iron fly 150                   all entries and exits, all days: middle Rs   -93,675  best   -12,113  share above zero 0%
+iron fly 200                   all entries and exits, all days: middle Rs   -73,548  best   +19,990  share above zero 4%
+condor 50/100                  all entries and exits, all days: middle Rs   -90,009  best   +22,339  share above zero 4%
+condor 100/100                 all entries and exits, all days: middle Rs   -84,611  best    +8,069  share above zero 1%
+condor 50/150                  all entries and exits, all days: middle Rs   -71,788  best   +89,891  share above zero 9%
+condor 100/150                 all entries and exits, all days: middle Rs   -43,740  best   +49,971  share above zero 6%
+BUY fly 150                    all entries and exits, all days: middle Rs  -153,331  best  -101,456  share above zero 0%
+BUY fly 200                    all entries and exits, all days: middle Rs  -157,809  best   -96,917  share above zero 0%
+credit 0/100, day with         all entries and exits, all days: middle Rs   -48,299  best   +12,376  share above zero 3%
+credit 50/100, day with        all entries and exits, all days: middle Rs   -41,374  best   +64,762  share above zero 15%
+credit 100/100, day with       all entries and exits, all days: middle Rs   -42,570  best    -3,233  share above zero 0%
+debit 0/50, day with           all entries and exits, all days: middle Rs   -64,148  best   -27,941  share above zero 0%
+debit 0/100, day with          all entries and exits, all days: middle Rs   -65,905  best    -7,576  share above zero 0%
+debit 0/150, day with          all entries and exits, all days: middle Rs   -67,529  best    -1,305  share above zero 0%
+debit -50/50, day with         all entries and exits, all days: middle Rs   -65,921  best    -6,129  share above zero 0%
+credit 0/100, day against      all entries and exits, all days: middle Rs   -62,285  best      +541  share above zero 1%
+credit 50/100, day against     all entries and exits, all days: middle Rs   -52,255  best   -11,314  share above zero 0%
+credit 100/100, day against    all entries and exits, all days: middle Rs   -47,848  best    +4,741  share above zero 1%
+debit 0/50, day against        all entries and exits, all days: middle Rs   -71,078  best   +29,033  share above zero 13%
+debit 0/100, day against       all entries and exits, all days: middle Rs   -80,321  best   -13,334  share above zero 0%
+debit 0/150, day against       all entries and exits, all days: middle Rs   -84,462  best    +3,258  share above zero 2%
+debit -50/50, day against      all entries and exits, all days: middle Rs   -78,269  best   +33,739  share above zero 4%
+credit 0/100, 30 min with      all entries and exits, all days: middle Rs   -39,102  best   +12,122  share above zero 1%
+credit 50/100, 30 min with     all entries and exits, all days: middle Rs   -40,141  best    +5,552  share above zero 1%
+credit 100/100, 30 min with    all entries and exits, all days: middle Rs   -40,109  best      +728  share above zero 1%
+debit 0/50, 30 min with        all entries and exits, all days: middle Rs   -58,524  best        +0  share above zero 0%
+debit 0/100, 30 min with       all entries and exits, all days: middle Rs   -53,044  best        +0  share above zero 0%
+debit 0/150, 30 min with       all entries and exits, all days: middle Rs   -50,598  best        +0  share above zero 0%
+debit -50/50, 30 min with      all entries and exits, all days: middle Rs   -56,755  best        +0  share above zero 0%
+credit 0/100, 30 min against   all entries and exits, all days: middle Rs   -34,529  best    +3,083  share above zero 2%
+credit 50/100, 30 min against  all entries and exits, all days: middle Rs   -29,811  best   +29,452  share above zero 4%
+credit 100/100, 30 min against all entries and exits, all days: middle Rs   -28,831  best   +21,885  share above zero 4%
+debit 0/50, 30 min against     all entries and exits, all days: middle Rs   -62,684  best        +0  share above zero 0%
+debit 0/100, 30 min against    all entries and exits, all days: middle Rs   -63,141  best        +0  share above zero 0%
+debit 0/150, 30 min against    all entries and exits, all days: middle Rs   -62,672  best    +4,997  share above zero 2%
+debit -50/50, 30 min against   all entries and exits, all days: middle Rs   -69,888  best        +0  share above zero 0%
+pair with credit 0/100   middle   -80,286 best   +42,764
+pair with credit 50/100  middle   -94,208 best   +37,834
+pair with credit 100/100 middle   -92,041 best    +6,437
+pair with debit 0/50     middle  -126,390 best   -27,686
+pair with debit 0/100    middle  -131,740 best   -28,536
+pair with debit 0/150    middle  -143,477 best   -13,054
+pair with debit -50/50   middle  -115,513 best   +12,382
+pair AGAINST credit 0/100   middle  -115,336 best   -79,751
+pair AGAINST credit 50/100  middle   -86,260 best   -33,333
+pair AGAINST credit 100/100 middle   -81,964 best    -3,772
+pair AGAINST debit 0/50     middle  -143,230 best   -95,096
+pair AGAINST debit 0/100    middle  -159,456 best  -125,810
+pair AGAINST debit 0/150    middle  -155,821 best  -137,669
+pair AGAINST debit -50/50   middle  -166,394 best  -123,927
+4.34 credit 100/100, day against at 09:30, expiry day, take 50 %, no stop, to 15:20
+       days lost   4/ 66   6 % | Rs   +47,728 | usual win   +978 loss  -3,225 worst  -4,237
+3.91 credit 100/100, 30 min with at 14:00, expiry day, take 25 %, no stop, to 15:20
+       days lost  15/ 68  22 % | Rs    +9,025 | usual win   +179 loss     -32 worst     -78
+3.78 credit 100/100, 30 min with at 14:00, expiry day, take 50 %, no stop, 60 min
+       days lost  18/ 68  26 % | Rs   +11,829 | usual win   +270 loss     -94 worst    -545
+3.62 credit 100/100, day against at 09:30, expiry and eve, take 50 %, no stop, to 15:20
+       days lost  24/131  18 % | Rs   +64,350 | usual win +1,089 loss  -2,174 worst  -5,923
+3.55 credit 100/100, day against at 14:00, expiry day, take 50 %, no stop, 60 min
+       days lost  18/ 68  26 % | Rs   +14,542 | usual win   +325 loss     -94 worst    -591
+3.47 credit 100/100, day against at 09:30, expiry day, take 25 %, no stop, to 15:20
+       days lost   3/ 66   5 % | Rs   +25,622 | usual win   +544 loss  -2,888 worst  -4,162
+3.29 credit 100/100, 30 min with at 14:00, expiry day, take 50 %, no stop, to 15:20
+       days lost  16/ 68  24 % | Rs   +11,610 | usual win   +266 loss    -139 worst  -1,732
+3.20 credit 100/100, 30 min with at 14:00, expiry day, take 25 %, no stop, 60 min
+       days lost  17/ 68  25 % | Rs    +7,700 | usual win   +183 loss     -96 worst    -545
+3.02 credit 50/100, 30 min against at 10:00, expiry day, take 25 %, no stop, to 15:20
+       days lost   2/ 68   3 % | Rs   +36,135 | usual win   +750 loss  -6,670 worst  -8,727
+2.74 credit 100/100, day against at 14:00, expiry day, take 50 %, no stop, to 15:20
+       days lost  15/ 68  22 % | Rs   +13,616 | usual win   +320 loss    -224 worst  -2,861
+2.71 credit 100/100, 30 min against at 10:00, expiry day, no target, stop 100 %, to 15:20
+       days lost  20/ 68  29 % | Rs   +39,522 | usual win +1,508 loss  -1,644 worst  -3,635
+2.67 credit 100/100, day against at 14:00, expiry day, take 25 %, no stop, 60 min
+       days lost  19/ 68  28 % | Rs    +8,097 | usual win   +202 loss     -94 worst    -591
+2.60 credit 100/100, 30 min with at 14:00, expiry day, no target, no stop, to 15:20
+       days lost  17/ 68  25 % | Rs   +14,997 | usual win   +386 loss    -275 worst  -2,453
+2.42 credit 100/100, day against at 14:00, expiry day, no target, no stop, to 15:20
+       days lost  16/ 68  24 % | Rs   +16,265 | usual win   +425 loss    -363 worst  -2,861
+2.38 credit 100/100, 30 min against at 10:00, expiry day, no target, no stop, 60 min
+       days lost  19/ 68  28 % | Rs   +20,945 | usual win   +782 loss    -913 worst  -2,342
+2.37 credit 100/100, day against at 09:30, expiry and eve, take 25 %, no stop, to 15:20
+       days lost  17/131  13 % | Rs   +33,361 | usual win   +665 loss  -2,498 worst  -5,923
+2.32 credit 100/100, 30 min against at 10:00, expiry day, take 50 %, no stop, 60 min
+       days lost  19/ 68  28 % | Rs   +19,227 | usual win   +747 loss    -913 worst  -2,342
+2.29 credit 50/100, 30 min against at 10:00, expiry day, no target, no stop, 60 min
+       days lost  19/ 68  28 % | Rs   +28,433 | usual win +1,134 loss  -1,427 worst  -3,270
+2.25 credit 50/100, 30 min against at 10:00, expiry day, no target, stop 100 %, to 15:20
+       days lost  22/ 68  32 % | Rs   +50,675 | usual win +2,428 loss  -2,774 worst  -5,647
+2.24 credit 100/100, 30 min against at 10:00, expiry day, take 50 %, stop 100 %, to 15:20
+       days lost  16/ 68  24 % | Rs   +22,208 | usual win   +894 loss  -1,516 worst  -3,635

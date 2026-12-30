@@ -1,0 +1,21 @@
+2025-03-20 by hand -9580.2 bench -9580.2
+2025-09-10 by hand 384.5 bench 384.5
+2026-08-05 by hand -288.6 bench -288.6
+held to 15:20, entry 10:00, all days, 2 lots: Rs a day before costs (open, hidden) | after costs
+iron fly 100                  +205     -54  |     -201    -514
+iron fly 150                  +329     -58  |      -61    -500
+iron fly 200                  +427     +52  |      +48    -375
+condor 50/100                 +229     -19  |     -136    -433
+condor 100/100                +221     +77  |     -111    -300
+condor 50/150                 +326     +83  |      -26    -317
+condor 100/150                +233    +157  |     -101    -212
+BUY fly 150                   -329     +58  |     -720    -384
+BUY fly 200                   -427     -52  |     -805    -480
+credit 0/100, day with        +143     -57  |      -60    -291
+credit 50/100, day with       +158     -82  |      -25    -293
+credit 100/100, day with      +140     -36  |      -26    -228
+debit 0/50, day with           -35     +14  |     -250    -223
+debit 0/100, day with          -63      -3  |     -266    -229
+debit 0/150, day with         -107     -49  |     -303    -266
+debit -50/50, day with         +19     -25  |     -212    -279
+all entries: iron fly 150 before costs ['09:20 +135 / -17', '09:30 +299 / +93', '10:00 +329 / -58', '11:00 +130 / -134', '12:00 +250 / -119', '13:00 +10 / +156', '14:00 +238 / +154']
