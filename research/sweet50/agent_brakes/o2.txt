@@ -1,0 +1,63 @@
+wide while behind, stop+15                     +3.69 [+1.83 +1.86] lost  29/ 73 40% days 23+  6- q 1 worst  -14 Rs +4.69 no3 +3.09
+wide until ahead 10                            +3.33 [+1.61 +1.72] lost  70/150 47% days 21+  9- q 0 worst  -23 Rs +7.02 no3 +4.40
+T goal falls w losses                          +3.10 [+1.50 +1.60] lost  51/108 47% days 21+  9- q 0 worst  -23 Rs +5.61 no3 +3.11
+T goal falls w trades                          +2.80 [+1.32 +1.48] lost  57/116 49% days 20+ 10- q 0 worst  -23 Rs +5.82 no3 +3.25
+P big win rest60                               +2.77 [+1.39 +1.38] lost  32/ 86 37% days 20+  9- q 1 worst  -11 Rs +3.83 no3 +2.43
+P 1 win/half day                               +2.65 [+1.52 +1.13] lost  20/ 59 34% days 22+  7- q 1 worst  -11 Rs +3.28 no3 +2.10
+wide until first win                           +2.62 [+0.82 +1.80] lost  52/120 43% days 20+ 10- q 0 worst  -23 Rs +5.08 no3 +2.62
+P skip next sig after win                      +2.59 [+1.09 +1.50] lost  23/ 67 34% days 20+  9- q 1 worst  -11 Rs +3.85 no3 +2.47
+P big win done                                 +2.57 [+1.26 +1.31] lost  22/ 62 35% days 22+  7- q 1 worst  -11 Rs +2.92 no3 +2.28
+wide if idle 30 min                            +2.56 [+1.43 +1.14] lost  70/154 45% days 19+ 11- q 0 worst  -26 Rs +5.19 no3 +2.99
+wide not ahead                                 +2.54 [+1.09 +1.45] lost  65/141 46% days 22+  8- q 0 worst  -40 Rs +4.90 no3 +2.44
+wide while behind                              +2.54 [+1.45 +1.10] lost  59/131 45% days 22+  7- q 1 worst  -40 Rs +5.09 no3 +2.58
+P goal falls                                   +2.44 [+1.24 +1.20] lost  34/ 83 41% days 20+  9- q 1 worst  -11 Rs +3.12 no3 +2.00
+T goal falls                                   +2.43 [+0.89 +1.54] lost  54/109 50% days 20+ 10- q 0 worst  -23 Rs +5.44 no3 +2.88
+P goal falls w trades                          +2.43 [+0.99 +1.44] lost  38/ 91 42% days 19+ 10- q 1 worst  -11 Rs +3.16 no3 +2.03
+P after win, spot further                      +2.43 [+1.53 +0.90] lost  38/ 95 40% days 21+  8- q 1 worst  -11 Rs +3.75 no3 +2.07
+wide after loss                                +2.25 [+1.48 +0.77] lost  68/144 47% days 19+ 10- q 1 worst  -67 Rs +5.62 no3 +2.41
+wide if idle 60 min                            +2.08 [+1.03 +1.05] lost  60/137 44% days 17+ 13- q 0 worst  -20 Rs +4.40 no3 +2.27
+P stop when w>l                                +1.98 [+0.76 +1.22] lost  22/ 59 37% days 19+ 10- q 1 worst  -11 Rs +2.48 no3 +1.85
+P pace                                         +1.97 [+0.65 +1.32] lost  35/ 86 41% days 18+ 11- q 1 worst  -11 Rs +2.60 no3 +1.68
+P after win flawless>=2 friends                +1.95 [+0.76 +1.19] lost  30/ 72 42% days 19+ 10- q 1 worst  -11 Rs +2.94 no3 +1.56
+wide after win streak2                         +1.84 [+0.68 +1.17] lost  51/115 44% days 18+ 11- q 1 worst  -11 Rs +3.52 no3 +1.60
+P w>=l+2                                       +1.81 [+0.77 +1.04] lost  42/ 95 44% days 18+ 11- q 1 worst  -11 Rs +2.60 no3 +1.47
+wide if no trade by 60                         +1.79 [+0.65 +1.14] lost  49/113 43% days 19+ 11- q 0 worst  -11 Rs +3.60 no3 +1.44
+T pace                                         +1.78 [+1.01 +0.78] lost  74/147 50% days 20+ 10- q 0 worst  -54 Rs +4.59 no3 +2.32
+P ratchet peak15 give1/3                       +1.76 [+0.66 +1.10] lost  38/ 91 42% days 19+ 10- q 1 worst  -11 Rs +3.15 no3 +1.38
+P after win foes<=5                            +1.63 [+0.71 +0.92] lost  16/ 45 36% days 20+  9- q 1 worst  -11 Rs +2.08 no3 +1.46
+P floor 5 after 10                             +1.53 [+0.61 +0.92] lost  36/ 87 41% days 19+ 10- q 1 worst  -11 Rs +3.29 no3 +1.13
+wide once ahead10                              +1.40 [+0.65 +0.75] lost  57/123 46% days 17+ 12- q 1 worst  -20 Rs +3.42 no3 +1.27
+P earn: P first,ORB after win                  +1.08 [+0.21 +0.86] lost  48/104 46% days 18+ 11- q 1 worst  -22 Rs +2.88 no3 +0.73
+P win rate>=50 after 2                         +1.05 [-0.08 +1.13] lost  41/ 93 44% days 14+ 15- q 1 worst  -11 Rs +3.06 no3 +0.90
+P loss budget -20 gross                        +1.03 [+0.10 +0.93] lost  44/ 95 46% days 16+ 13- q 1 worst  -17 Rs +2.57 no3 +0.80
+P skip next sig after loss                     +0.13 [-0.12 +0.25] lost  36/ 72 50% days 15+ 14- q 1 worst  -22 Rs +1.99 no3 -0.07
+P house money                                  -0.97 [-0.84 -0.14] lost  35/ 66 53% days  9+ 20- q 1 worst  -12 Rs +1.28 no3 -0.87
+
+T big win done                                 +3.18 [+1.46 +1.72] lost  41/ 90 46% days 22+  8- q 0 worst  -23 Rs +4.77 no3 +2.91
+T stop when w>l                                +2.95 [+1.03 +1.92] lost  44/ 95 46% days 23+  7- q 0 worst  -23 Rs +6.47 no3 +2.58
+T ratchet peak15 give1/3                       +2.55 [+1.12 +1.44] lost  70/144 49% days 22+  8- q 0 worst  -23 Rs +6.76 no3 +2.74
+P rest=2min per % won                          +2.52 [+1.21 +1.32] lost  35/ 87 40% days 21+  8- q 1 worst  -11 Rs +3.56 no3 +2.02
+T w>=l+2                                       +2.43 [+1.26 +1.16] lost  79/162 49% days 19+ 11- q 0 worst  -23 Rs +7.93 no3 +3.25
+P after win opp or 30                          +2.41 [+1.29 +1.12] lost  35/ 88 40% days 23+  6- q 1 worst  -11 Rs +3.80 no3 +1.88
+T big win rest60                               +2.38 [+1.65 +0.73] lost  76/159 48% days 19+ 11- q 0 worst  -23 Rs +6.77 no3 +3.16
+T floor 5 after 10                             +2.29 [+0.95 +1.33] lost  67/140 48% days 22+  8- q 0 worst  -23 Rs +8.60 no3 +2.93
+P rest= hold time win                          +2.08 [+0.82 +1.25] lost  43/101 43% days 20+  9- q 1 worst  -11 Rs +3.35 no3 +1.70
+P after win other book                         +2.03 [+0.69 +1.35] lost  38/ 90 42% days 19+ 10- q 1 worst  -11 Rs +3.25 no3 +1.65
+P after win, pulled back                       +1.86 [+0.48 +1.38] lost  37/ 86 43% days 20+  9- q 1 worst  -11 Rs +3.06 no3 +1.41
+T rest=2min per % won                          +1.85 [+1.57 +0.28] lost  75/149 50% days 19+ 11- q 0 worst  -81 Rs +5.87 no3 +2.49
+T 1 win/half day                               +1.85 [+1.60 +0.25] lost  38/ 87 44% days 21+  9- q 0 worst  -50 Rs +4.89 no3 +1.61
+T after win foes<=5                            +1.69 [+0.47 +1.22] lost  31/ 69 45% days 18+ 12- q 0 worst  -24 Rs +4.70 no3 +1.39
+T win rate>=50 after 2                         +1.64 [+0.49 +1.15] lost  63/136 46% days 17+ 13- q 0 worst  -24 Rs +7.36 no3 +2.61
+T rest= hold time win                          +1.64 [+1.41 +0.23] lost  93/185 50% days 17+ 13- q 0 worst  -80 Rs +9.18 no3 +2.55
+P won side banned day                          +1.55 [+0.31 +1.24] lost  28/ 65 43% days 19+ 10- q 1 worst  -16 Rs +2.32 no3 +1.15
+T after win, spot further                      +1.48 [+1.37 +0.11] lost 102/199 51% days 17+ 13- q 0 worst  -76 Rs +7.48 no3 +2.46
+T after win other book                         +1.40 [+0.81 +0.59] lost  82/160 51% days 17+ 13- q 0 worst  -53 Rs +6.21 no3 +2.71
+T loss budget -20 gross                        +1.28 [+0.34 +0.94] lost  66/131 50% days 16+ 14- q 0 worst  -24 Rs +6.71 no3 +2.20
+T after win, pulled back                       +1.10 [+0.48 +0.61] lost  90/179 50% days 17+ 13- q 0 worst  -48 Rs +8.52 no3 +2.97
+T skip next sig after win                      +0.97 [+1.13 -0.16] lost  74/145 51% days 18+ 12- q 0 worst  -83 Rs +6.88 no3 +2.27
+T after win opp or 30                          +0.74 [+0.65 +0.09] lost  92/179 51% days 17+ 13- q 0 worst  -77 Rs +7.29 no3 +2.47
+T won side banned day                          +0.67 [+0.04 +0.63] lost  46/ 90 51% days 16+ 14- q 0 worst  -24 Rs +3.34 no3 +1.01
+T after win flawless>=2 friends                +0.41 [+0.72 -0.31] lost  85/158 54% days 17+ 13- q 0 worst  -81 Rs +4.66 no3 +0.96
+T skip next sig after loss                     -1.28 [-0.08 -1.19] lost  75/138 54% days 11+ 19- q 0 worst  -50 Rs +2.67 no3 -0.68
+T house money                                  -1.53 [-0.87 -0.66] lost  47/ 84 56% days  6+ 24- q 0 worst  -16 Rs +0.99 no3 -1.15
+

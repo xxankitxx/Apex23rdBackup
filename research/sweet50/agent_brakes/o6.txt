@@ -1,0 +1,44 @@
+goal20 sb helper c20_9y                        +4.37 [+2.38 +1.99] lost  36/ 95 38% days 26+  3- q 1 worst  -11 Rs +4.88 no3 +3.64
+CU goal20 repair                               +4.26 [+2.24 +2.02] lost  34/ 95 36% days 27+  2- q 1 worst  -11 Rs +4.59 no3 +3.46
+CU goal shrinks w losses                       +4.14 [+2.10 +2.04] lost  32/ 84 38% days 25+  4- q 1 worst  -13 Rs +5.28 no3 +3.55
+losers add leader even ahead goal15            +3.86 [+2.08 +1.78] lost  33/ 84 39% days 24+  5- q 1 worst  -15 Rs +4.82 no3 +3.22
+CU goal20 sb last3                             +3.85 [+2.09 +1.76] lost  42/103 41% days 26+  3- q 1 worst  -17 Rs +4.37 no3 +3.12
+CU big win done                                +3.77 [+2.01 +1.76] lost  27/ 73 37% days 26+  3- q 1 worst  -13 Rs +4.63 no3 +3.05
+CU big win done if green                       +3.77 [+2.01 +1.76] lost  27/ 73 37% days 26+  3- q 1 worst  -13 Rs +4.63 no3 +3.05
+swap lost book, goal15                         +3.72 [+2.42 +1.30] lost  33/ 77 43% days 24+  5- q 1 worst  -29 Rs +5.48 no3 +3.34
+CU ahead: rest30 goal20 sb                     +3.62 [+2.18 +1.44] lost  32/ 87 37% days 27+  2- q 1 worst  -19 Rs +4.30 no3 +2.90
+CU goal30 sb                                   +3.60 [+1.81 +1.79] lost  50/119 42% days 26+  3- q 1 worst  -17 Rs +4.58 no3 +3.05
+CU goal25 sb                                   +3.59 [+1.80 +1.78] lost  49/115 43% days 26+  3- q 1 worst  -17 Rs +4.10 no3 +2.86
+CU goal shrinks w trades sb                    +3.59 [+1.69 +1.89] lost  43/103 42% days 26+  3- q 1 worst  -17 Rs +3.97 no3 +2.84
+CU goal20 w-loss skip sb: after win skip next  +3.55 [+1.77 +1.79] lost  28/ 79 35% days 27+  2- q 1 worst  -11 Rs +4.11 no3 +2.84
+CU bare sb                                     +3.47 [+1.67 +1.79] lost  56/134 42% days 26+  3- q 1 worst  -17 Rs +5.04 no3 +2.89
+CU ahead: morning trend                        +3.46 [+1.85 +1.61] lost  42/106 40% days 25+  4- q 1 worst  -13 Rs +5.83 no3 +3.27
+CU w>l stop                                    +3.40 [+1.70 +1.70] lost  23/ 62 37% days 26+  3- q 1 worst  -13 Rs +4.58 no3 +2.74
+CU goal shrinks w trades                       +3.35 [+1.96 +1.38] lost  43/101 43% days 24+  5- q 1 worst  -40 Rs +4.53 no3 +2.80
+CU ratchet sb                                  +3.30 [+1.70 +1.60] lost  44/107 41% days 27+  2- q 1 worst  -11 Rs +4.46 no3 +2.56
+CU ahead: flip only                            +3.22 [+1.65 +1.56] lost  34/ 82 41% days 25+  4- q 1 worst  -13 Rs +4.57 no3 +2.76
+CU 1 win/half day                              +3.10 [+1.80 +1.29] lost  31/ 78 40% days 24+  5- q 1 worst  -30 Rs +4.56 no3 +2.60
+CU ahead: flip only goal20 sb                  +3.02 [+1.75 +1.28] lost  30/ 78 38% days 26+  3- q 1 worst  -11 Rs +3.41 no3 +2.27
+CU ratchet                                     +3.00 [+1.50 +1.50] lost  43/100 43% days 25+  4- q 1 worst  -13 Rs +4.82 no3 +2.52
+swap if last lost                              +2.93 [+2.16 +0.77] lost  55/125 44% days 20+  9- q 1 worst  -21 Rs +7.44 no3 +3.99
+CU bare                                        +2.76 [+1.60 +1.16] lost  56/129 43% days 24+  5- q 1 worst  -40 Rs +5.21 no3 +2.69
+CU cushion11 goal30 sb                         +2.71 [+1.71 +1.00] lost  28/ 73 38% days 28+  1- q 1 worst  -11 Rs +3.42 no3 +1.89
+CU cushion11                                   +2.65 [+1.52 +1.12] lost  37/ 89 42% days 26+  3- q 1 worst  -13 Rs +4.99 no3 +2.48
+CU ahead: friends>foes                         +2.60 [+1.59 +1.01] lost  48/111 43% days 25+  4- q 1 worst  -37 Rs +4.79 no3 +2.06
+CU cushion11 sb                                +2.57 [+1.58 +1.00] lost  34/ 88 39% days 28+  1- q 1 worst  -11 Rs +3.88 no3 +1.72
+CU cushion15                                   +2.57 [+1.45 +1.12] lost  36/ 86 42% days 26+  3- q 1 worst  -13 Rs +4.92 no3 +2.40
+CU ahead: rest30                               +2.56 [+1.53 +1.03] lost  44/101 44% days 23+  6- q 1 worst  -37 Rs +4.59 no3 +2.41
+CU cushion11 repair                            +2.52 [+1.52 +1.00] lost  31/ 79 39% days 28+  1- q 1 worst  -11 Rs +3.83 no3 +1.67
+CU cushion6                                    +2.39 [+1.37 +1.02] lost  48/110 44% days 25+  4- q 1 worst  -13 Rs +4.79 no3 +2.28
+CU cushion8                                    +2.39 [+1.33 +1.06] lost  41/ 97 42% days 25+  4- q 1 worst  -13 Rs +4.79 no3 +2.27
+swap lost book for leader                      +2.04 [+1.94 +0.09] lost  92/175 53% days 21+  8- q 1 worst  -81 Rs +8.42 no3 +3.26
+
+goal20 sb helper c20_9v                        +4.57 [+2.52 +2.05] lost  35/ 96 36% days 28+  1- q 1 worst  -11 Rs +4.98 no3 +3.74
+goal20 sb helper c20_9e                        +4.47 [+2.39 +2.08] lost  32/ 93 34% days 27+  2- q 1 worst  -11 Rs +4.93 no3 +3.69
+goal20 sb last hour none                       +4.45 [+2.40 +2.05] lost  35/ 95 37% days 27+  2- q 1 worst  -11 Rs +4.91 no3 +3.66
+double goal: 20 morning, any green pm          +4.03 [+2.26 +1.77] lost  35/ 92 38% days 27+  2- q 1 worst  -11 Rs +4.38 no3 +3.23
+goal20 sb helper t28_tt8                       +3.79 [+1.77 +2.02] lost  36/ 96 38% days 25+  4- q 1 worst  -11 Rs +4.22 no3 +3.10
+goal20 sb helper fx_c20_9y                     +3.66 [+1.68 +1.98] lost  35/ 99 35% days 24+  5- q 1 worst  -11 Rs +4.14 no3 +3.01
+goal20 sb no helper                            +3.07 [+1.39 +1.67] lost  32/ 83 39% days 23+  6- q 1 worst  -11 Rs +3.60 no3 +2.47
+
+END

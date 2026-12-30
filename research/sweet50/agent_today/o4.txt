@@ -1,0 +1,36 @@
+34
+side avg margin 1                                          score +2.49 | lost  24/ 69  35 % | days won 20 lost  7 quiet  3 worst  -21 % | +3.88 w/o best 3 +2.00 | +1.35 +1.14
+side avg margin -1                                         score +2.56 | lost  35/ 90  39 % | days won 21 lost  8 quiet  1 worst  -21 % | +3.95 w/o best 3 +2.07 | +1.25 +1.31
+side avg margin 2                                          score +2.25 | lost  20/ 61  33 % | days won 17 lost  8 quiet  5 worst  -21 % | +3.69 w/o best 3 +1.81 | +1.01 +1.24
+side avg margin 3                                          score +1.68 | lost  18/ 53  34 % | days won 16 lost  8 quiet  6 worst  -21 % | +2.90 w/o best 3 +1.19 | +0.67 +1.01
+opp books ahead <0.3                                       score +2.57 | lost  21/ 63  33 % | days won 18 lost  7 quiet  5 worst  -11 % | +3.62 w/o best 3 +2.05 | +1.18 +1.39
+opp books ahead <0.35                                      score +3.00 | lost  24/ 70  34 % | days won 20 lost  5 quiet  5 worst  -11 % | +3.95 w/o best 3 +2.38 | +1.47 +1.53
+opp books ahead <0.45                                      score +2.51 | lost  31/ 80  39 % | days won 20 lost  7 quiet  3 worst  -18 % | +3.56 w/o best 3 +2.00 | +1.14 +1.38
+opp books ahead <0.5                                       score +1.96 | lost  36/ 86  42 % | days won 19 lost  9 quiet  2 worst  -25 % | +3.11 w/o best 3 +1.55 | +0.81 +1.15
+half books 0.5                                             score +1.73 | lost  27/ 67  40 % | days won 18 lost 10 quiet  2 worst  -17 % | +2.70 w/o best 3 +1.33 | +0.62 +1.11
+half books 0.55                                            score +1.97 | lost  30/ 74  41 % | days won 18 lost 10 quiet  2 worst  -17 % | +2.99 w/o best 3 +1.65 | +0.56 +1.41
+half books 0.65                                            score +1.99 | lost  40/ 92  43 % | days won 20 lost  9 quiet  1 worst  -11 % | +2.94 w/o best 3 +1.54 | +0.61 +1.38
+half books 0.7                                             score +2.06 | lost  43/ 99  43 % | days won 19 lost 10 quiet  1 worst  -11 % | +3.48 w/o best 3 +1.70 | +0.68 +1.38
+giveback 30 0.5                                            score +2.31 | lost  44/107  41 % | days won 19 lost  9 quiet  2 worst  -11 % | +4.01 w/o best 3 +1.86 | +0.90 +1.40
+giveback 30 0.75                                           score +2.33 | lost  42/103  41 % | days won 20 lost  8 quiet  2 worst  -11 % | +3.78 w/o best 3 +1.83 | +1.15 +1.18
+giveback 20 0.6                                            score +2.43 | lost  39/100  39 % | days won 20 lost  8 quiet  2 worst  -11 % | +4.09 w/o best 3 +1.93 | +1.07 +1.36
+giveback 50 0.6                                            score +1.74 | lost  47/109  43 % | days won 18 lost 11 quiet  1 worst  -11 % | +3.54 w/o best 3 +1.39 | +0.69 +1.04
+L10+opp43                                                  score +3.09 | lost  18/ 55  33 % | days won 20 lost  6 quiet  4 worst  -11 % | +3.60 w/o best 3 +2.49 | +1.53 +1.56
+L10+opp43+second                                           score +3.35 | lost  22/ 64  34 % | days won 22 lost  6 quiet  2 worst  -11 % | +3.96 w/o best 3 +2.75 | +1.73 +1.62
+L10+sideavg                                                score +3.23 | lost  15/ 50  30 % | days won 22 lost  5 quiet  3 worst  -11 % | +3.70 w/o best 3 +2.59 | +2.02 +1.21
+L10+tstat                                                  score +3.21 | lost  29/ 89  33 % | days won 21 lost  9 quiet  0 worst  -14 % | +4.61 w/o best 3 +2.97 | +1.49 +1.72
+L10+obk                                                    score +2.74 | lost  19/ 54  35 % | days won 20 lost  6 quiet  4 worst  -11 % | +3.31 w/o best 3 +2.14 | +1.15 +1.59
+L10+giveback                                               score +3.19 | lost  23/ 69  33 % | days won 22 lost  6 quiet  2 worst  -11 % | +4.10 w/o best 3 +2.70 | +1.53 +1.67
+L10+persist                                                score +3.65 | lost  33/ 92  36 % | days won 25 lost  5 quiet  0 worst  -13 % | +4.92 w/o best 3 +3.11 | +1.67 +1.98
+L10+second                                                 score +3.11 | lost  31/ 82  38 % | days won 23 lost  7 quiet  0 worst  -11 % | +4.06 w/o best 3 +2.67 | +1.31 +1.80
+account stop +10 (compare)                                 score +2.14 | lost  23/ 61  38 % | days won 20 lost  9 quiet  1 worst  -11 % | +2.59 w/o best 3 +1.96 | +0.75 +1.39
+loser yields seat to leader                                score +0.96 | lost  57/130  44 % | days won 15 lost 14 quiet  1 worst  -29 % | +3.56 w/o best 3 +1.15 | +1.00 -0.04
+won while pair lost                                        score +1.39 | lost  61/130  47 % | days won 20 lost  9 quiet  1 worst  -25 % | +3.46 w/o best 3 +0.99 | +0.63 +0.76
+in at 75 out at 50                                         score +1.69 | lost  65/140  46 % | days won 20 lost 10 quiet  0 worst  -17 % | +3.37 w/o best 3 +1.29 | +0.58 +1.11
+rank sum best                                              score +1.54 | lost  64/140  46 % | days won 19 lost 11 quiet  0 worst  -20 % | +3.16 w/o best 3 +1.19 | +0.76 +0.78
+both halves of its day                                     score +1.79 | lost  54/124  44 % | days won 20 lost 10 quiet  0 worst  -20 % | +3.87 w/o best 3 +1.39 | +0.79 +1.00
+most per minute held                                       score +1.36 | lost  65/140  46 % | days won 18 lost 12 quiet  0 worst  -20 % | +3.03 w/o best 3 +1.06 | +0.76 +0.60
+had a 30 winner, last won                                  score +1.88 | lost  56/131  43 % | days won 19 lost 11 quiet  0 worst  -25 % | +4.05 w/o best 3 +1.65 | +1.49 +0.40
+forgive the first loss                                     score +1.64 | lost  59/129  46 % | days won 18 lost 12 quiet  0 worst  -16 % | +3.73 w/o best 3 +1.42 | +0.77 +0.86
+late starter unbeaten                                      score +1.43 | lost  54/117  46 % | days won 17 lost 12 quiet  1 worst  -13 % | +2.83 w/o best 3 +1.13 | +0.32 +1.11
+135 s

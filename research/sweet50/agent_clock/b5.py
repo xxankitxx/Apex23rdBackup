@@ -1,0 +1,5 @@
+exec(open("D:/ApexOptions/research/sweet50/agent_clock/new.py",encoding="utf8").read()); M.clear()
+for k in range(0,345,15): add(f"placebo Leader {k}-{k+15}","")((lambda k:lambda:(lambda s:pick(s,[L] if k<=s.min<k+15 else PAIR)))(k))
+for e,q in (("sell +15",.045),("sell +15",.08),("sell +15",.04),("sell +10",.06),("sell +20",.06)): add(f"full {e} {q}","")((lambda e,q:lambda:c5(e,q))(e,q))
+add("full, orb near expiry too","")(lambda:(lambda s:None if melting(s) else pick(s,[L] if quarter_(s) else [(T,"sell +10")] if mid_(s) else PAIR,"sell +15")))
+add("full, no leader","")(lambda:(lambda s:None if melting(s) else pick(s,[(T,"sell +10")] if mid_(s) else base(s),"sell +15")))

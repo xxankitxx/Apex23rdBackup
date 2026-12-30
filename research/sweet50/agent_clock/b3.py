@@ -1,0 +1,23 @@
+src=open("D:/ApexOptions/research/sweet50/agent_clock/b2.py").read(); exec(src)
+B={x["name"]:x["make"] for x in M}; M.clear()
+for k in [(10,30),(12,30),(15,35),(15,45),(20,30),(15,25)]: add(f"quarter {k}","")((lambda k:lambda:B["Leader's quarter-hour"](*k))(k))
+for k in (30,45,75,90): add(f"hour_range {k}","")((lambda k:lambda:B["first hour picks the roster"](k))(k))
+add("hour_range inverse","")(lambda:B["first hour picks the roster"](60,True))
+for k in (150,240,362): add(f"leadgap {k}","")((lambda k:lambda:B["Leader against the gap"](k))(k))
+for k in ((60,105),(75,120),(90,105),(75,90)): add(f"midm {k}","")((lambda k:lambda:B["steady book mid-morning"](*k))(k))
+for k in (30,45,90): add(f"newext {k}","")((lambda k:lambda:B["new high or low by the clock"](k))(k))
+near=lambda s:s.facts["expiry"] or s.facts["eve"]
+base=lambda s:[A] if near(s) else PAIR
+Q=lambda s:15<=s.min<30; Mi=lambda s:75<=s.min<105
+def dec(s,q=.06): v=s.straddle; return len(v)>31 and v[-1]<v[-31]*(1-q)
+def C(n,f): add("C "+n,"")(lambda:f)
+C("quarter+near",lambda s:pick(s,[L] if Q(s) else base(s)))
+C("quarter+near+mid",lambda s:pick(s,[L] if Q(s) else [(T,"sell +10")] if Mi(s) else base(s)))
+C("quarter+mid",lambda s:pick(s,[L] if Q(s) else [(T,"sell +10")] if Mi(s) else PAIR))
+C("quarter+near+decay",lambda s:None if dec(s) else pick(s,[L] if Q(s) else base(s)))
+C("quarter+near+mid+decay",lambda s:None if dec(s) else pick(s,[L] if Q(s) else [(T,"sell +10")] if Mi(s) else base(s)))
+C("3shift+near",lambda s:pick(s,[L] if Q(s) or (150<=s.min<285 and not near(s)) else base(s)))
+C("quarter+leadgap",lambda s:pick(s,[L]) if Q(s) else pick(s,PAIR) or (pick(s,[L],ok=lambda x:gap(s)*sgn(x)<0) if s.min<285 else None))
+C("quarter+near+leadgap",lambda s:pick(s,[L]) if Q(s) else pick(s,base(s)) or (pick(s,[L],ok=lambda x:gap(s)*sgn(x)<0) if s.min<285 and not near(s) else None))
+C("quarter+near sell15",lambda s:pick(s,[L] if Q(s) else base(s),"sell +15"))
+C("quarter+near+mid exam",lambda s:None if s.min>=150 and s.pnl>=15 else pick(s,[L] if Q(s) else [(T,"sell +10")] if Mi(s) else base(s)))

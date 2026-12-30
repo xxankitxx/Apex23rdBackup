@@ -1,0 +1,335 @@
+[
+ {
+  "agent": "today",
+  "built": 50,
+  "tried_in_total": 231,
+  "top3": [
+   {
+    "name": "up-10 leave + other side + top-five",
+    "rule": "The live pair trades as usual, with two limits. (1) Add up the pair's own finished paper trades today; once they reach +10 % or more, everything stops for the day. (2) A pair signal is taken only while fewer than 43 % of today's finished paper trades on the opposite side (calls against puts, all books) have won; with fewer than 5 such trades it is taken anyway. Before the stop, one extra trade a day is allowed from a paper book that was in the top five by today's profit at each of the last three half-hour marks (possible from 10:45). A pair signal goes first. Every trade uses its book's own exit.",
+    "score": 4.61,
+    "why_it_could_be_real": "Lost 21 of 73 trades and 5 of 30 days, against 48 of 111 and 11 of 30 for the pair. Both halves beat the pair's total pace (+2.95 and +1.66), and it scores +4.11 in rupee lakh without its best 3 days. Each part also scores above the pair by itself: stop at +10 scores +2.86, other side losing +3.05, top-five joiner +3.08.",
+    "doubt": "It is the best of about 230 tries, so part of the score is luck. The top-five seat is the weakest part: it gives 4.25 with the up-10 stop, but top 10, 15 and 20 give 3.65, 3.31 and 3.12, and randomly picked joiners gave 2.47 to 3.31. The second half was weaker than the first."
+   },
+   {
+    "name": "up-10 leave + other side losing",
+    "rule": "Only the live pair trades, no paper book joins. The pair stops for the day once its own finished paper trades today add up to +10 % or more. Until then a pair signal is taken only while fewer than 43 % of today's finished opposite-side paper trades have won (taken anyway with fewer than 5 such trades). Own exits.",
+    "score": 3.09,
+    "why_it_could_be_real": "Two simple reasons: if the other side is winning, our side is probably wrong; and once the pair has had its good trade, later ones were poor. Lost 18 of 55 trades and 6 of 30 days. The halves are almost equal (+1.53 and +1.56), and the worst day is -11 %.",
+    "doubt": "The 43 % line is not firm: 37 and 40 score 2.51 and 2.28, while 46 and 50 fall to 1.98 and 1.89, close to the pair. It was quiet on 4 of 30 days. Only 55 trades stand behind it."
+   },
+   {
+    "name": "pair leaves once up 10",
+    "rule": "The live pair trades as usual until its own finished paper trades today add up to +10 % or more; then it leaves for the rest of the day. No paper book joins. Own exits.",
+    "score": 2.86,
+    "why_it_could_be_real": "The simplest rule and the steadiest to its setting: stopping at 5, 8, 10, 12, 15 or 20 % all score between 2.59 and 3.03. After the pair was up about 10 %, its next 38 signals won 42 % and lost 0.8 % each on average; the 31 signals taken while it was level or down won 77 %. Lost 27 of 74 trades against 48 of 111, and total money did not fall (Rs 3.91 lakh against 3.60).",
+    "doubt": "It hardly cuts losing days (9 against 11); it mainly cuts losing trades. It gives up the later trades on a strong day. The 38 late signals are a small sample, and I saw all 30 days before choosing the rule."
+   }
+  ],
+  "learned": [
+   "Today's hot paper books do not stay hot. A signal from a book with 4 or more trades and 75 % wins so far that day won 43 % of 820 times and lost 1.0 % on average, the same win share as any signal (43 % of 36,880).",
+   "The owner's rules as stated do worse than the pair's +1.80. 75 % wins after 10:15 with 4 trades scores -0.30 (152 of 300 trades lost, 13 losing days). Top two at 10:00, staying while up 80 %, scores +0.84 (85 of 178 lost, 14 losing days).",
+   "More seats means more losing days. All 32 joiner rules without a daily limit scored below the pair, the best +1.10 and the worst -10.82; without the pair every one was negative. Limited to one extra trade a day, most scored about 1 to 2.6, roughly level with the pair.",
+   "Throwing the pair out helps more than letting others in. Leaving once its own paper day is up 10 % scores +2.86, and every stop from 5 to 20 % beat the pair.",
+   "The opposite side's finished trades are a useful warning. When about 43 % or more of them had won, the pair won only 37 % of 35 signals; below about 32 % it won 66 % of 35.",
+   "Punishing the pair for a loss clearly fails. A one-hour rest scores +0.69, waiting for a paper win +0.53, and out after one loss +0.32. The pair's signal after a big loss won 65 % of 20."
+  ],
+  "broken": "The final file has exactly 50 mechanisms, unique names and no ERROR lines. The final bench run took over 2 minutes in total because the machine was shared. The 231 counts every variant written, including 6 random-joiner controls; about 9 were cut off by the time limit and never gave a score, and one crashed, was mended and rerun. The two halves are not a true unseen check, because I looked at all 30 open days before choosing rules. 7 of the 50 are combinations. Several joiner rules are close relatives of each other and score within the range of luck."
+ },
+ {
+  "agent": "record",
+  "built": 50,
+  "tried_in_total": 232,
+  "top3": [
+   {
+    "name": "rest + objection + usual good day",
+    "rule": "Trade the live pair: Pullback first, then Opening range, each with its own exit. (1) A book sits out while its last two trading days on paper were both losing, and returns after a winning paper day. (2) Refuse a signal while any of the ten best books of the earlier days holds an open paper trade on the other side. Those ten are the regular books (traded on at least half the earlier days, at most 8 trades a day) with the best positive average day, each day limited to plus or minus 30 %, minus 5 points times the share of losing days, one per family of look-alike books. (3) Stop buying once the day's profit reaches the middle size of the pair's earlier winning days. Until 3 earlier sessions exist, trade the plain pair.",
+    "score": 3.37,
+    "why_it_could_be_real": "Losing trades fall from 48 of 111 to 20 of 62, and losing days from 11 to 4, with 3 quiet days. It earns Rs 3.98 lakh against Rs 3.60 lakh, and Rs 2.75 lakh without its best 3 days against Rs 1.45 lakh. Both halves are good (+1.46 and +1.91). Each of the three parts also beats the pair alone (+2.33, +2.78, +2.23), and stopping at a smaller or larger good day gave +1.99 to +2.24.",
+    "doubt": "It is a stack of three rules chosen after seeing these same 30 days, so expect less on hidden days. Resting after one bad day (+1.78) or three (+2.01) is clearly weaker than after two. The objection changes only about 19 trades."
+   },
+   {
+    "name": "losing crowd is with us",
+    "rule": "Trade the live pair. Each morning list the 15 paper books that have lost the most in total on all earlier sessions. When the pair gives a signal, count the signals those 15 books gave in the last 15 minutes. If they gave over four more on our side than on the other side, refuse the trade. Until 3 earlier sessions exist, trade the plain pair.",
+    "score": 2.98,
+    "why_it_could_be_real": "The books that lose most are mostly ones that trade very often, so when they pile in on our side the move may already be crowded or late. Losing trades fall to 31 of 83, losing days to 6, and money rises to Rs 4.36 lakh. The halves are even (+1.60 and +1.38). Limits of 2, 3, 5, 6 and 8 gave +2.57, +2.66, +2.77, +2.44 and +2.33; watching 20 or 25 books gave +2.79 and +3.06.",
+    "doubt": "Watching only the 8 or 10 worst books gives a much smaller gain (+2.07 and +2.12). The explanation was found after the result. A change in the list of paper books would change the count."
+   },
+   {
+    "name": "good list objects",
+    "rule": "Trade the live pair, but refuse a signal while any of the ten best books of the earlier days (chosen as in part 2 of the first rule) holds an open paper trade on the other side. Nothing else changes. Until 3 earlier sessions exist, trade the plain pair.",
+    "score": 2.78,
+    "why_it_could_be_real": "One simple rule: do not buy against a book with a good record that is already in the market. Losing trades fall to 37 of 92, losing days from 11 to 7, and money rises to Rs 4.21 lakh. Both halves are good (+1.26 and +1.52). Longer good lists gave the same result, and a top five gave about the same as the plain pair.",
+    "doubt": "It acts on only about 19 trades. The top 3, or needing two objectors, made no difference at all, so the gain comes from single objections by books ranked lower on the list. Worst day is -21 % against -11 % for the pair."
+   }
+  ],
+  "learned": [
+   "Letting a book with a good past record into the live account clearly fails. In the final file, of 21 ways to give a record-picked book a regular seat without conditions, none beat the pair's +1.80. The best was +1.42, and most lost 50 to 57 % of their trades.",
+   "A good past record hardly carried forward: books picked by average day, days won, middle day, recency, chess-style rating, league table, same weekday or expiry-type day mostly did worse in the second 15 sessions than in the first. The best weekday specialist version scored -0.46 and the expiry, eve or plain day specialist -0.91.",
+   "The record helped when used to say no to the pair's own signals. Of the 17 single rules that rest, limit or check the pair, 10 beat it. The three strongest took losing days from 11 of 30 down to 6 or 7.",
+   "A new book earned its place only as a reserve. Letting it give the first trade if the account is still silent at 12:00 scored +2.10, but that rests on one extra trade, and 11:15, 11:30, 12:30 and 13:00 gave +1.65, +1.66, +2.04 and +1.63. Allowing it whenever the day is below zero scored +2.02, with a worst day of -40 %.",
+   "Stopping when the day turns bad hurts: quitting at the pair's usual losing-day size scored -0.64 with 19 losing days. Stopping at a usual good day helps: +2.23, with 33 of 84 trades lost.",
+   "Luck check: I refused the pair's signals at random, 800 runs in four groups of 200. At most 1 run in 200 reached +2.78 and none reached +2.98. That tests one rule at a time; I tried about 232 variants on the same 30 days, so part of the top scores is still luck."
+  ],
+  "broken": "No errors; the final file has exactly 50 mechanisms and the last full run printed all 50. Three limits. (1) That full run, and three test batches before it, took longer than the 2-minute limit on the shared machine, so they finished in the background; one earlier full run was cut off at 2 minutes and repeated. (2) The pair was already chosen as live before this test, partly on sessions that may overlap these 30, so its own score may be flattering, and most of my best rules are built on it. (3) Rules trade the plain pair until 3 or 6 earlier sessions exist; if the 18 hidden sessions start with no history, the first few days will show no difference from the pair."
+ },
+ {
+  "agent": "vote",
+  "built": 50,
+  "tried_in_total": 226,
+  "top3": [
+   {
+    "name": "trend leader both ways",
+    "rule": "Three books: Pullback first, then Opening range, then the trend leader c20_9s, each with its own exit. A Pullback or Opening range signal is taken only if the trend leader's last signal today was on the same side, or it has not signalled yet. The trend leader itself may trade only when (a) at most three families of books signalled the other side in the last 5 minutes, and (b) its majority of families holding its side has grown by at least three compared with 10 minutes ago. A family is a group of books sharing one idea, so many copies count once.",
+    "score": 4.32,
+    "why_it_could_be_real": "47 of 125 trades lost against 48 of 111 for the pair, and 4 losing days of 30 against 11. Worst day -11 %, Rs 8.29 lakh, and Rs 4.96 lakh without its best three days. Both halves beat the pair's whole-period 1.80 or come close (+1.60 and +2.73). Changing the two numbers gave 3.54 to 4.22 every time, and swapping in four other books of the trend family gave 3.75 to 4.15.",
+    "doubt": "It is the product of about 226 tries on 30 days. Most of the extra money comes from the trend leader on a few expiry days, so a hidden set with calm expiry days would shrink it. Expect clearly less than 4.32 on unseen days."
+   },
+   {
+    "name": "trend leader both ways, winning side",
+    "rule": "Exactly as 'trend leader both ways', plus one more test on Pullback and Opening range: the signal's side must be the one whose finished paper trades won at least as often as the other side's over the last 45 minutes.",
+    "score": 4.33,
+    "why_it_could_be_real": "Fewest losses of all fifty: 35 of 102 trades and 3 losing days of 30, worst day -11 %, Rs 8.05 lakh. Halves +1.73 and +2.61. The extra test also helped the plain pair on its own (2.35 against 1.80).",
+    "doubt": "Three conditions stacked, so it is the most fitted of the three. The 45-minute window is a mild peak: 20, 30, 60 and 90 minutes gave the plain pair only 1.50 to 1.86."
+   },
+   {
+    "name": "seat: other side has gone quiet",
+    "rule": "The live pair trades exactly as today. A third seat is added: the trend leader c20_9s may trade, with its own exit, when at most three families of books signalled the other side in the last 5 minutes.",
+    "score": 3.59,
+    "why_it_could_be_real": "One plain condition and no change to the pair. 8 losing days instead of 11, Rs 8.67 lakh, and Rs 4.63 lakh without its best three days. Halves +1.42 and +2.18. Allowing one or two families instead of three, or looking back 10 minutes, gave 2.90 to 3.47. Two sister trend books gave 3.26 and 3.43.",
+    "doubt": "It adds trades: 80 of 180 lost, the same loss rate as the pair (44 %). It improves the days, not the share of winning trades. With other kinds of book in the seat it was weaker (1.24 to 2.77)."
+   }
+  ],
+  "learned": [
+   "Agreement is useful for deciding when to let the trend leader c20_9s in. With no condition it scores 1.59, with 113 of 223 trades lost and a worst day of -76 %. With almost any sensible agreement test it scores 2.3 to 3.6. Of the 29 single-idea seat tests kept, 28 beat both that 1.59 and the plain pair's 1.80; only 'two rivals agree' (0.53) did not.",
+   "Agreement does not help the pair itself in the same way. Demanding that other families already hold the pair's side scored between -0.67 and +0.31 in the six versions that counted a jury, a steady majority, or long-held trades. What helps the pair is a refusal: skip it when the trend leader's last call was the other way (2.71, 36 of 93 lost, 7 losing days). Four trend books gave 2.47 to 2.71 with this; a t28 book or a breakout book gave about 0.",
+   "Silence from the other side is the best single sign (3.59), then growing support over 10 minutes (3.36), then a plain majority of three families (3.03). Joined together, and with the refusal above, they give 4.32.",
+   "Opening the panel to every book that has a crowd behind it clearly fails. Any non-crowd book with a majority of 4, 5 or 6 families scored -0.14, +0.93 and +0.17, with 281 to 439 trades and about half of them lost. Three or four families signalling in the same second scored -0.99 and +0.58.",
+   "Grouping the books by name is not what makes it work: families learned from which books fired together on earlier days gave a similar result (2.64 against 3.03). Cleverer vote weights (independent voices, trusted witnesses, today's scorecard) did no better than simple counting (1.92 to 2.71).",
+   "Luck check: letting the trend leader in at random (30 runs, about the same number of trades) averaged 2.07, with a best of 3.22. Random refusals on all three books averaged 1.69, with a best of 3.33 and never fewer than 6 losing days. So single tests near 2 to 3 prove little; only the ones above about 3.4 stand clear, and those were picked from 226 tries."
+  ],
+  "broken": "None in the final file: 50 mechanisms, no error lines (output in D:/ApexOptions/research/sweet50/agent_vote/final.txt). The final run takes more than 2 minutes on the shared machine, so it was run once in the background; two or three earlier test runs also went past the 2-minute limit and I ended the leftover processes of one of them, my own only. The 50 are 44 single ideas and 6 combinations, and some of the single ideas are weak on purpose, kept as evidence of what fails."
+ },
+ {
+  "agent": "market",
+  "built": 50,
+  "tried_in_total": 405,
+  "top3": [
+   {
+    "name": "C1 alive, no range, coiled Leader",
+    "rule": "Three books: Pullback (apex_edge), Opening range (spot_orb45), Leader (c20_9s), in that order. Nobody buys unless motion (the last 15 minutes' realised movement, rv15_spot) is at least 0.8 of its own middle value so far today. While it is, Pullback and Opening range may buy unless the market reading is RANGE or EXHAUSTION, and the Leader may buy only when the last hour went nowhere in net terms (er60 at most 0.12). Each trade uses the book's own exit. One position at a time.",
+    "score": 5.05,
+    "why_it_could_be_real": "Each part has a reason: a bought option loses value when movement dies, and the Leader catches the move that follows a quiet hour. 26 days won, 4 lost, worst day -11 %, 45 of 122 trades lost (37 %). The halves score +2.94 and +2.12, and Rs 7.72 lakh of 11.80 remains without the best three days. Neighbouring settings all beat the live pair: motion limits 0.6 to 0.9 score 3.2 to 5.1, and er60 limits 0.06 to 0.20 score 4.1 to 5.1. Five sister versions of the Leader score 4.0 to 4.7; a sixth, c20_9t, scores 2.9.",
+    "doubt": "It was put together after seeing these same 30 days, so expect the hidden days to be clearly worse. With the market readings swapped in from other days, this rule scored between 0.0 and 3.0 over six tries. The money leans on the Leader, whose results are uneven."
+   },
+   {
+    "name": "rest in range and exhaustion",
+    "rule": "The live pair exactly as it is today, Pullback first and then Opening range with their own exits, but nothing is bought while the market reading at that moment is RANGE or EXHAUSTION.",
+    "score": 2.75,
+    "why_it_could_be_real": "It is the simplest change to the live account and has almost equal halves (+1.39 and +1.36). Lost days fall from 11 to 5 and lost trades from 48 of 111 to 34 of 91. Breakout and pullback buying needs a market that is going somewhere. Refusing 20 % of the pair's trades at random, 110 times, never did better than 2.58.",
+    "doubt": "The market reading changes from minute to minute. Using the commonest reading of the last 5 minutes drops the score to 1.31, below the live pair, so the benefit depends on the reading at the exact second. Only about 20 trades make the difference."
+   },
+   {
+    "name": "market still alive",
+    "rule": "Pullback, Opening range and Leader, in that order with their own exits. They buy only while motion (rv15_spot) is at least 0.8 of its own middle value so far today. Before 20 readings exist the rule does not refuse anything.",
+    "score": 3.42,
+    "why_it_could_be_real": "It is one plain idea with even halves (+1.77 and +1.65) and a worst day of -18 %, against -76 % for the same three books with no rule. The same idea on the pair alone gives 2.31, with 6 lost days. Three other ways of asking whether the market is still moving also beat the live pair.",
+    "doubt": "It still loses 9 days and 76 of 173 trades, so it cuts bad days more than bad trades. At a limit of 1.0 instead of 0.8 the score falls to 1.60, partly because it is silent on 10 days."
+   }
+  ],
+  "learned": [
+   "What helped most was refusing to buy when the market goes quiet or directionless. The pair without RANGE and EXHAUSTION lost 5 days instead of 11. With motion not falling over 20 minutes it lost 4 days and 14 of 46 trades, but was silent on 7 days.",
+   "Adding more books without a market rule does not help. Pair plus Leader makes Rs 9.03 lakh but loses 113 of 223 trades and has a -76 % day (score 1.59). Six books together lose 158 of 298 (score 1.24). The Leader earns its place only after a quiet hour (score 3.29, 22 days won, 8 lost).",
+   "The fewest losing days came from buying only when motion is at least as high as VIX: 15 days won, 1 lost, 4 of 19 trades lost. It is silent on 14 of 30 days, so it is a safety rule and not a full account.",
+   "Rules that learn from remembered trades mostly fail. Letting in the best books learnt by motion or by option positioning scored between -1.00 and +0.30, and the learning score formula 0.0 to 1.6. The best learners, three books per market reading (2.37) and a record by VWAP state (2.16), beat the pair only a little.",
+   "How much is luck: I ran the fifty on the same trades with market readings taken from other days, six times. The best of the fifty reached 2.4 to 3.3 each time, against 5.2 for real, and the middle one 1.0 to 1.5, against 2.36 for real. So the readings seem to carry something, but any single score under about 3.3 could be chance. This check does not allow for my picking from about 405 variants.",
+   "Book-to-reading maps are easy to fool yourself with. The top of 110 random maps scored 4.2, and doing well in the first half said nothing about the second. My book map (4.57) should therefore not be trusted on its score alone."
+  ],
+  "broken": "None in the bench: the final file has exactly 50 mechanisms and no ERROR lines. The 405 leaves out 220 random rules run only as luck checks. I tested in a faster copy of the bench, and the final run on the real bench gave the same figures for the results I compared. A policy sees the market only at seconds when some book signals and the account is flat, so motion's 'middle value today' is built from those moments and a live version would have to copy that. C2, the highest score (5.21), is C1 plus one more condition; I bet on the simpler C1."
+ },
+ {
+  "agent": "clock",
+  "built": 50,
+  "tried_in_total": 217,
+  "top3": [
+   {
+    "name": "full timetable, sell at +15",
+    "rule": "09:30 to 09:45: only the Leader book (c20_9y) may trade. 10:30 to 11:00: only the steady book (t28_tt8) may trade, sold at +10 %. All other times: Pullback (apex_edge) then Opening range (spot_orb45), except that on expiry day and the day before only Pullback trades. Outside the 10:30 slot every trade is sold at +15 % or by its book's own exit, whichever comes first. Nothing is bought while the at-the-money straddle has lost more than 6 % in the last 30 minutes.",
+    "score": 4.71,
+    "why_it_could_be_real": "28 of 94 trades and 3 of 30 days lost, against 48 of 111 and 11 of 30 for the live pair. Both halves are positive (+1.98 and +2.74), and it makes Rs 5.76 lakh, or Rs 4.13 lakh without its best 3 days. Nearby settings hold: a straddle limit of 4, 4.5 or 8 % scores +4.19 to +4.76, and selling at +10 or +20 % scores +3.70 and +4.00. Each part also beat the pair on its own, except the +15 % target (+1.88 against +1.80), which adds almost nothing alone.",
+    "doubt": "Five choices were stacked after looking at the same 30 days, so part of the score is hindsight. Expect clearly less on hidden days."
+   },
+   {
+    "name": "calendar panel, silent in a melt",
+    "rule": "09:30 to 09:45: only the Leader book (c20_9y). Otherwise Pullback then Opening range, but Pullback alone on expiry day and the day before. Nothing is bought while the at-the-money straddle has lost more than 6 % in the last 30 minutes. Every book uses its own exit.",
+    "score": 3.62,
+    "why_it_could_be_real": "30 of 90 trades and 4 of 30 days lost, Rs 6.30 lakh, Rs 3.45 lakh without the best 3 days. It has fewer parts than the first rule. The reason is plain: options that are melting quickly punish buyers, and Opening range won only 3 of its 12 trades on expiry day and its eve.",
+    "doubt": "The first half is weaker (+1.16 against +2.46). The expiry part rests on only 12 Opening range trades."
+   },
+   {
+    "name": "Leader's quarter-hour",
+    "rule": "From 09:30 to 09:45 only the Leader book (c20_9y) may trade. At every other time the live pair trades exactly as today. Own exits.",
+    "score": 2.97,
+    "why_it_could_be_real": "One change to today's account. 40 of 104 trades and 7 of 30 days lost, Rs 5.44 lakh, similar halves (+1.33 and +1.64). All 10 of the Leader's paper trades bought in that window won. Shifting the window edges by 3 to 15 minutes gives +2.11 to +3.36.",
+    "doubt": "It rests on 10 trades. I tried the Leader in all 23 quarter-hours of the day and this was the best one. The others ran from +1.22 to +2.66, so some of it is picking the lucky slot."
+   }
+  ],
+  "learned": [
+   "Who trades at which time matters more than trading less. Of the 50 rules, 34 beat the pair's +1.80, one ties it and 15 do worse. The best single idea is giving 09:30 to 09:45 to the Leader (7 losing days instead of 11).",
+   "Letting the Leader in for long stretches brings the most money but the worst days. As a guest from 11:45 to 14:00 it makes Rs 7.91 lakh with 11 losing days and a worst day of -60 %, and the bad days come mostly from repeated losses on expiry day.",
+   "Opening range is weak near expiry: 3 wins in 12 trades on expiry day and its eve. Using Pullback alone there cuts losing days from 11 to 7, but nearly all the gain is in the second half of the days (+0.53 and +2.00).",
+   "Resting on the clock after trades clearly fails: a 60-minute wait after every close scores +0.77, a rest after a loss that shrinks through the day +0.18, and sitting out until 11:45 when down early +0.64. The winners that follow are lost too.",
+   "Letting the system learn its own timetable from past days fails: each hour's best book so far scores +0.64 (16 losing days), and a weekday roster learned from earlier weeks +0.06.",
+   "Small-target, wait-for-it exits on the pair win most trades but lose money: waiting for +5 % with no stop lost only 12 of 78 trades, yet ended Rs 1.90 lakh down with a worst day of -79 %."
+  ],
+  "broken": "The bench works and the final run shows 50 rules with no errors. It took 3 min 14 s, over the 2-minute limit, so it ran in the background; I stopped two earlier, slower runs of my own. My quicker test runs only called the rules at seconds when the main books signalled. That matched the bench for most rules but not for two that keep a memory: 'busy for the hour' (+1.80 quick, +0.92 bench) and 'each hour's learned book' (+1.15 quick, +0.64 bench). The bench figures are the ones to use. The 217 count is rule variants run. It does not include the tables of each book by hour, weekday and exit that I read first to get ideas, which are a further source of hindsight."
+ },
+ {
+  "agent": "exits",
+  "built": 50,
+  "tried_in_total": 777,
+  "top3": [
+   {
+    "name": "COMBO climb out, then protect",
+    "rule": "Buy exactly as today: Pullback first, then Opening range, every signal taken when the account is flat. Only the selling changes, decided at the moment of buying from the day's result so far. (1) Day below zero: sell at the smallest target out of +5, +8, +10 or +15 % that brings the day back above +1 %; if none is enough, use the book's own exit. (2) Day at +5 % or better: sell at +8 %. (3) Otherwise use the book's own exit. A -10 % stop applies always.",
+    "score": 2.89,
+    "why_it_could_be_real": "There is a plain reason: when the day needs only a small win to turn positive, or is already positive, a smaller and surer sale protects the day. Days lost fell from 11 to 7 and trades lost from 48 to 41. The halves scored +1.55 and +1.34. All 20 or so nearby settings scored between +2.3 and +3.1, against +1.80 for the live pair. In 200 runs that used the same mix of exits in random order, the best score was +2.79 and the usual one +1.38, so the timing of the smaller target matters.",
+    "doubt": "It caps the best days: one +97 % day became +77 % and one +67 % day became +43 %. Some small winning days turned into small losses. The 30 sessions were used both to choose the rule and to score it, so expect less on hidden days."
+   },
+   {
+    "name": "COMBO climb out, protect, expiry waits",
+    "rule": "The same as 'climb out, then protect' on normal days. On expiry day only, ignore the book's exit and hold each trade until it is +10 %, with no stop, and sell at 15:25 at the latest if it never gets there.",
+    "score": 3.96,
+    "why_it_could_be_real": "This is the highest score of the 50: 34 of 109 trades lost, 5 of 30 days lost, Rs 5.39 lakh, halves +1.73 and +2.23. On expiry day option prices swing widely, so a trade that is down often touches +10 % later. Across all the paper books, holding for +10 % with no stop ended in a loss on only 7 to 11 % of expiry-day trades.",
+    "doubt": "The pair traded on only 4 expiry days here, so the extra over the first rule rests on very few days. With no stop, one bad trade can take most of the account; the same exit used on every day had a worst day of -79 %. Versions with a -30 % stop scored +3.1 to +3.4, but the +8 and +10 % targets had a worst day of about -41 %."
+   },
+   {
+    "name": "quick sale once the day is 5 % up",
+    "rule": "Buy as today. If the account is already +5 % or more on the day, sell the next trades at +8 %, with a -10 % stop. Otherwise use the book's own exit with a -10 % stop.",
+    "score": 2.69,
+    "why_it_could_be_real": "This is the simplest form of the first rule, with one condition and one number. Starting points from 1 to 6 % up, with a target of 8 or 10 %, all scored +2.4 to +2.7. The halves scored +1.16 and +1.53. Trades lost fell from 48 to 42 and days lost from 11 to 9.",
+    "doubt": "It is part of the first rule, so it is not separate evidence; the two will probably succeed or fail together. It does nothing for days that start with losses."
+   }
+  ],
+  "learned": [
+   "The day's own result is the best guide to how to sell. Smaller targets once the day is up scored +2.2 to +2.7. The reverse, letting trades run when up and selling quickly when flat or down, scored +0.9 with a +10 % target.",
+   "One fixed exit for every trade hardly helps. Of 25 exits on the pair, the best was sell at +15 % with a -10 % stop: +1.99 against +1.80, 8 losing days instead of 11.",
+   "Clear failures on the pair: always selling at +3 or +5 % scored -0.8 to -0.6 with 15 or 16 losing days; a 5 % stop on every trade scored about 0.0 with 74 of 113 trades lost; waiting for a target every day scored -1.6 to -3.2 with worst days of -45 to -79 %.",
+   "About 30 rules based on market readings (volatility, VIX, gap, breadth, spread, round numbers, other books' results) scored only +2.0 to +2.6. Random exit choices reached +2.1 in 5 % of 200 runs, so most of these may be luck.",
+   "Risking only 5 % when the index moved under 15 points in five minutes gave 24 winning and 5 losing days (+2.76). It is fragile: limits of 15 to 18 points worked, but 12 gave +2.15, 20 gave +1.90 and 25 gave +1.58.",
+   "Adding a fixed third book did not reduce losing trades. With the channel breakout book, money rose to Rs 6.42 lakh and days lost fell to 7, but 81 of 165 trades lost. With the c20_9s trend book, worst days reached -48 to -76 %."
+  ],
+  "broken": "Nothing unfinished: the final bench run shows exactly 50 mechanisms and no errors. The first full run overran its 2-minute limit because the machine was shared, and was stopped; the last run was done in the background and took longer than 2 minutes. Exploration used my own faster copy of the bench loop, and its scores matched the real bench on every line I compared. 8 of the 50 are combinations. Many of the single rules share one form (one condition, then a smaller target or tighter stop) and differ in what they look at. For most of them I kept the better of several settings, so their scores are flattering."
+ },
+ {
+  "agent": "brakes",
+  "built": 50,
+  "tried_in_total": 371,
+  "top3": [
+   {
+    "name": "C: call-up, sell 15 behind, goal 20",
+    "rule": "Pullback first, then Opening range, as today. While the day's account is negative, the Leader (book c20_9s) may also trade, as third choice, and any trade taken while negative is sold at +15 % (or at the book's own exit if that comes first). As soon as the day is no longer negative, only the pair trades and trades use the book's own exit. No new trade once the day is at +20 % or more.",
+    "score": 4.45,
+    "why_it_could_be_real": "It lost 35 of 95 trades and 2 of 30 days (live pair: 48 of 111 trades and 11 days). Both halves are alike (+2.40 and +2.05), and it makes Rs 3.66 lakh without its best 3 days. The neighbours also work: goals of 12, 15, 25 and 30 % score 3.6 to 4.0, and other books of the Leader family as helper score 4.4 to 4.6. The reason is plain: a red day gets more chances to recover, and a won day stops taking risk.",
+    "doubt": "Expect less than this on new days. When I drew the recorded trades in random order, with no memory between them, a simplified version of the rule averaged about +2.5 and 7 losing days in 30, against +1.5 and 11 for the pair. So 2 losing days is a lucky run. The rule also depends on the Leader staying good and keeps trading on red days, so a bad Leader day could go deep. Selling at +15 % rather than +10 or +20 % is partly fitted."
+   },
+   {
+    "name": "C: call-up, goal 15",
+    "rule": "Pullback first, then Opening range. The Leader (c20_9s) may trade too only while the day's account is negative. No new trade once the day is at +15 % or more. Every trade uses its book's own exit.",
+    "score": 3.9,
+    "why_it_could_be_real": "This is the simplest form, with only two moving parts. It lost 26 of 71 trades and 4 of 30 days, the halves are equal (+1.98 and +1.92), and it makes Rs 3.21 lakh without its best 3 days. With a close relative of this Leader book as helper, all 20 nearby settings (when to call it, and where to stop) scored between 2.8 and 3.7.",
+    "doubt": "It has the same dependence on the Leader. Eleven other helpers also beat the pair, but those outside the Leader family mostly gave 2.0 to 3.3, so part of the result is this family's good spell. Without the Leader, a +15 % goal on the pair scores only 2.38."
+   },
+   {
+    "name": "C: call-up, goal falls with each loss",
+    "rule": "Pullback first, then Opening range. The Leader (c20_9s) may trade too only while the day's account is negative. The day's stopping goal starts at +20 % and drops 5 points for every losing trade so far, never below +1 %. Every trade uses its book's own exit.",
+    "score": 4.14,
+    "why_it_could_be_real": "A day that has already lost several times is content to finish slightly green, while a clean day may run further. It lost 32 of 84 trades and 4 of 30 days, the halves are +2.10 and +2.04, and it has the most money of the three (Rs 5.28 lakh).",
+    "doubt": "It is closely related to the other two, so if one fails on the hidden days all three probably will. The 5-point step was not tested against neighbouring steps."
+   }
+  ],
+  "learned": [
+   "Stopping after losses hurts. On the pair, stopping after the first loss scored -0.37 (15 losing days of 30), after two losses +0.83, and at -10 % on the day -0.31, against +1.80 for the pair left alone. Resting 60 minutes after a loss gave +0.21.",
+   "Braking after gains helps. The pair won 20 of its 37 or so trades taken after a loss-heavy start or better: 71 % of 28 trades after one loss, but only 38 % of 32 trades after a single win. Resting 30 minutes after a win raised the score to +2.55 and cut losing days from 11 to 6. These counts are small and could be partly chance.",
+   "A daily goal works across a wide range. With the Leader in the panel all day, stopping at +10, +15, +20 or +30 % scored 2.9 to 3.5, but the worst day was -23 %.",
+   "Adding the Leader without a brake is dangerous: Rs 9 lakh in total, but 113 of 223 trades lost, 11 losing days and a worst day of -76 %. Letting it in only while the account is negative, with a goal, brought losing days down to 2 to 4 and the worst day to about -11 to -13 %.",
+   "Playing only with the day's winnings clearly fails: one free trade, then trading only while in profit, lost 20 of 30 days with the pair and 24 with the Leader added. Letting the Leader in only once the day is +10 % also did worse than the pair (+1.40).",
+   "The fewest losing days came from the call-up panel with trades taken while negative sold at +15 %, and trading in profit only at +11 % or more: 28 days won and 1 lost, but a lower score (2.57) and unequal halves (+1.58 and +1.00). All 50 rules beat the pair on these 30 days, which is expected since I kept the better ones out of 371 tries."
+  ],
+  "broken": "No bench problems: the final run has exactly 50 rules and no ERROR lines. The 371 tries are my count of runs, with the last 21 estimated (rules rerun with a different Leader version or new in the final file). Some of the 42 single-idea rules use the pair plus the Leader all day as their panel instead of the pair alone; the 8 marked C: are combinations. The random-order check was a simplified simulation, not the bench. Files: D:/ApexOptions/research/sweet50/agent_brakes/mech.py (the rules) and D:/ApexOptions/research/sweet50/agent_brakes/final.txt (the final run)."
+ },
+ {
+  "agent": "price",
+  "built": 50,
+  "tried_in_total": 4691,
+  "top3": [
+   {
+    "name": "COMBI opening range and no worse rebuy",
+    "rule": "Listen to ten books in this order: Pullback (apex_edge), Opening range (spot_orb45), c20_9s, edge_gate_trail, edge_bracket_only, m2.0_s0.5, sq_expand, ch_break, t28_st20, spot_pb45. One trade at a time, each with the book's own exit. After 09:30 refuse a call when the index is below the low of the first 15 minutes, and refuse a put when it is above their high. After a losing trade, buy that same side again only when the index is at or beyond the level where the losing trade was bought. Stop for the day once ahead 10 %.",
+    "score": 4.07,
+    "why_it_could_be_real": "Both parts also helped when I swapped my ten books for 25 random sets of ten. The no-worse-rebuy part added 1.41 to the score (error about 0.30) and the opening-range part added 0.69 (error about 0.19). They stop the account fighting the day's direction and paying again for an idea the index has already rejected. On the open days it lost 5 of 30 days and 37 of 86 trades.",
+    "doubt": "It scores below the same ten books with no path rule at all (+5.23). I tested the two parts on random books separately, never together. The first half (+1.35) is weaker than the second (+2.72), and the worst day was -33 %."
+   },
+   {
+    "name": "COMBI lively or turning",
+    "rule": "Same ten books, same order, own exits, stop for the day once ahead 10 %. Buy only if one of two things is true. Either the last hour's minute-by-minute movement, scaled to a full day, is more than 80 % of the straddle price. Or the index made the opposite extreme of the day 5 to 60 minutes ago, has won back at least a third of the day's range, and that range is over a quarter of the straddle.",
+    "score": 4.12,
+    "why_it_could_be_real": "An option buyer needs the index to move more than the option price already charges for. It has the lowest share of losing trades among my entries that trade every day (23 of 62), a worst day of -14 %, and even halves (+1.95 and +2.18). On 25 random sets of books it added 0.93 (error about 0.28).",
+    "doubt": "Only 62 trades in 30 days. On the random sets it did not reduce the number of losing days; the gain came from better trades and smaller losses."
+   },
+   {
+    "name": "cheaper than its half-hour peak",
+    "rule": "Same ten books, same order, own exits, stop for the day once ahead 10 %. Buy only when the straddle is at least 1.5 % below its highest value of the last 30 minutes, so never at the moment options are dearest.",
+    "score": 5.5,
+    "why_it_could_be_real": "Highest score of the fifty, with even halves (+2.74 and +2.76) and Rs 5.31 lakh left without the best three days. It lost 2 of 30 days. It avoids buying premium at a spike, and stopping at +5 % or +15 % instead of +10 % also works (+4.60 and +5.67).",
+    "doubt": "It beats the same ten books with no path rule by only 0.27, which is within luck. On random books it added a small 0.42 (error about 0.18). Most of its score comes from the choice of books and the stop when ahead, not from the straddle. The worst day was -24 %."
+   }
+  ],
+  "learned": [
+   "The biggest gain is not a price-path rule. The ten hand-picked books with a stop once 10 % ahead, and no path rule, score +5.23 (43 of 100 trades lost, 3 of 30 days lost), against +1.80 for the live pair. I chose those ten after seeing their results on these same 30 days, so expect a good part of it to vanish on hidden days. All 50 entries share this base, and only 2 of them beat +5.23.",
+   "How much is book choice: 25 random sets of ten books with the same 10 % stop average -1.37 and lose about 10 of 30 days. With no stop at all they lose about 21 of 30 days. Stopping when ahead helps any set of books, but does not make a poor set profitable. It also overlaps with rules about the account's own profit, which may be another researcher's territory.",
+   "Path rules that helped on 25 random sets of books: no rebuying at a worse index level after a loss (+1.41), index moving more than options charge (+1.26), last 15 minutes awake (+1.04), better half of the earlier day (+0.84), never against the opening range (+0.69). None of them made the average random set clearly profitable; the best average was +0.04.",
+   "What clearly fails with the ten books and the 10 % stop: buying the retest of the opening range (-1.28, 13 days lost), following a fresh 5-minute turn (-0.69, 14 days lost), a second test of the day's low or high (-0.01, 14 days lost), and following the two-day drift (-1.90, 15 days lost).",
+   "Quiet markets are bad for buying. On 16 random sets, taking signals only in a narrow last quarter hour scored -2.33 and only with a steady straddle -2.16, against -0.11 with no rule (5 % stop). Letting signals in at random scored -0.36 to +0.04, so differences of a few tenths mean nothing.",
+   "Waiting for +5 % or +10 % with a -30 % stop wins about 70 to 85 % of trades but loses money: on the live pair it scored -2.17 and -1.80, with worst days of -46 % and -70 %. A high share of winning trades is misleading here."
+  ],
+  "broken": "No bench faults. The final run of D:/ApexOptions/research/sweet50/agent_price/mech.py gave exactly 50 results, no ERROR lines, all names unique. It took 1 minute 47 seconds, close to the 2-minute limit on this busy machine. Limits: (1) all 50 share the same ten books and the 10 % stop, so their results move together and are not 50 independent bets; (2) 8 of the 50 are combinations; (3) the broader random-books check of the later ideas ran on only one set because the machine was slow, so just 14 ideas had the full 25-set check; (4) some of my test runs went past the 2-minute limit and carried on in the background; all have ended; (5) tried_in_total is about 4,691 test runs, roughly 1,600 of them on hand-chosen books and the rest random-books controls, and it includes some repeats of the same rule. Working scripts are left in the same folder; only mech.py matters."
+ },
+ {
+  "agent": "learn",
+  "built": 50,
+  "tried_in_total": 137,
+  "top3": [
+   {
+    "name": "usual best + Elo",
+    "rule": "Trade only the live pair, Pullback first and Opening range second, with their own exits. (1) Every morning, look at how high the pair's profit got at its best moment on each past day and take the middle value. Once today's profit reaches that level (never less than +8 %), stop buying for the day. (2) Every paper book carries a rating, as in chess: books that traded in the same 20 minutes play a match, and the better result gains points. When a pair signal comes, look at the open trades of the 25 highest-rated books. If more of them are on the opposite side than on the same side, skip the signal. Learning starts after three sessions; before that it is the plain pair.",
+    "score": 2.65,
+    "why_it_could_be_real": "Both parts have a plain reason: keep a good day once it is as good as this pair usually gets, and do not buy against the open trades of the strongest books. It lost 23 of 64 trades and 7 of 30 days, against 48 of 111 and 11 of 30 for the pair. Both halves are positive (+1.17 and +1.49), and it keeps +2.17 lakh without its best three days. Using the top 12 or top 40 books instead of 25 also works (3.00 and 2.55). I kept 25, which I had set before testing the others.",
+    "doubt": "Skipping 20 % of the pair's trades at random beats 2.45 about one time in twenty, and I tried 137 variants, so luck can explain much of the gain. On all paper trades the rating vote separates good from bad only weakly (about half a per cent a trade, not proven)."
+   },
+   {
+    "name": "usual best + full-stop alarm",
+    "rule": "Trade only the live pair with its own exits. (1) Stop buying for the day once today's profit reaches the middle value of the pair's best points on past days (never less than +8 %). (2) Every morning a simple formula is refitted on all past paper trades to estimate one thing: the chance that a trade ends in a full loss, worse than -8 %. It uses 16 readings, such as the index's recent moves, the day's range, the straddle, how many books just bought, and how today's paper trades have gone. Skip a pair signal when its chance of a full loss is higher than for 70 % of past pair trades.",
+    "score": 2.83,
+    "why_it_could_be_real": "This is the highest score of the 50. It lost 25 of 72 trades and 7 of 30 days, the worst day was -11 %, and it keeps +2.37 lakh without its best three days. Skipping the riskiest 20 % or 40 % instead of 30 % also beats the pair (2.69 and 2.28).",
+    "doubt": "Checked on all paper trades day by day, the alarm hardly separates good trades from bad. The day stop is the part I trust more. The first half (+1.02) is weaker than the second (+1.81)."
+   },
+   {
+    "name": "usual best point",
+    "rule": "Trade the live pair exactly as today, with its own exits. The only change: each morning take the middle value of the pair's best profit point on every past day (never less than +8 %), and once today's profit reaches it, buy nothing more that day. It needs five past sessions; before that it is the plain pair.",
+    "score": 2.23,
+    "why_it_could_be_real": "It is the simplest of the three and does not claim to pick winners. It lost 30 of 78 trades against 48 of 111 for the pair, with both halves positive (+0.87 and +1.36). All four neighbouring settings also beat the pair (2.03 to 2.46).",
+    "doubt": "It gives up part of the biggest days: Rs 3.10 lakh against Rs 3.60 lakh. It hardly changes the number of losing days (10 against 11), because it cannot help on a day that starts badly."
+   }
+  ],
+  "learned": [
+   "Letting extra paper books into the live account mostly hurt. Of my nine ways to add a guest book, seven scored below the pair. The safest-looking guest gave 113 losing trades of 217 and a worst day of -76 %. The guests made more money in total (up to Rs 5.65 lakh), but it came from a few huge days.",
+   "The one guest rule that looked better (one trade a day, only the safest third of signals) scored 2.24, but its neighbouring settings gave 2.00 and 1.77. It is only a weak lead.",
+   "Skipping some of the pair's trades, or stopping early, did better than adding books. 29 of the 50 beat the pair's 1.80, nearly all of them this kind. The four best cut losing days from 11 to between 5 and 7.",
+   "Luck can explain most of this. Skipping 20 % of the pair's trades at random averages 1.53 but passes 2.45 one time in twenty, and I tried 137 variants. A best score of 2.83 is not proof.",
+   "The learning models do not really predict winners. On all paper trades across 27 sessions, the formulas, trees and similar-situation models did not reliably separate good trades from bad. The neural network, random forest and signal-facts model scored below the pair.",
+   "The contrarian idea (skip a trade when proven losing books crowd the same side) scored 2.63 with 6 losing days, but its other settings ranged from 1.48 to 2.15. Once near-copies of a trade were counted once, its wider support disappeared, so I left it out of the top three."
+  ],
+  "broken": "Nothing is unfinished: the last bench run on D:/ApexOptions/research/sweet50/agent_learn/mech.py shows exactly 50 mechanisms and no ERROR lines. That run took 3 min 42 s in the background, over the one-minute target, because the laptop was shared and the bench's own walk was slow (about 6 seconds a rule when I timed it). A few test runs also passed the two-minute limit and were finished or stopped in the background. For speed I tested with my own faster copy of the bench walk; all final scores come from bench.py itself. mech.py is generated by build.py from the working parts b1 to b7 and learn_base.py in the same folder, and it runs on its own without them."
+ }
+]

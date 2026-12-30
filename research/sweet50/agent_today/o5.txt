@@ -1,0 +1,17 @@
+15
+L10+persist top10 x3                                       score +3.65 | lost  33/ 92  36 % | days won 25 lost  5 quiet  0 worst  -13 % | +4.92 w/o best 3 +3.11 | +1.67 +1.98
+L10+persist top5 x3                                        score +4.25 | lost  30/ 90  33 % | days won 26 lost  4 quiet  0 worst  -16 % | +5.46 w/o best 3 +3.65 | +2.41 +1.83
+L10+persist top15 x3                                       score +3.31 | lost  35/ 94  37 % | days won 23 lost  7 quiet  0 worst  -13 % | +4.68 w/o best 3 +2.87 | +1.50 +1.81
+L10+persist top10 x2                                       score +2.54 | lost  38/ 95  40 % | days won 22 lost  8 quiet  0 worst  -33 % | +3.72 w/o best 3 +2.13 | +1.24 +1.30
+L10+persist top20 x3                                       score +3.12 | lost  36/ 95  38 % | days won 22 lost  8 quiet  0 worst  -17 % | +4.54 w/o best 3 +2.72 | +1.41 +1.71
+L10+persist top10 x4                                       score +3.04 | lost  35/ 91  38 % | days won 24 lost  6 quiet  0 worst  -19 % | +4.36 w/o best 3 +2.55 | +1.70 +1.35
+CONTROL L10+random book after 10:45 seed0                  score +3.03 | lost  39/ 93  42 % | days won 22 lost  8 quiet  0 worst  -18 % | +4.31 w/o best 3 +2.80 | +0.72 +2.31
+CONTROL L10+random book after 10:45 seed1                  score +3.30 | lost  35/ 93  38 % | days won 25 lost  5 quiet  0 worst  -20 % | +4.09 w/o best 3 +2.76 | +1.88 +1.43
+CONTROL L10+random book after 10:45 seed2                  score +2.67 | lost  39/ 93  42 % | days won 22 lost  8 quiet  0 worst  -18 % | +3.53 w/o best 3 +2.19 | +0.98 +1.69
+CONTROL L10+random book after 10:45 seed3                  score +3.31 | lost  35/ 92  38 % | days won 26 lost  4 quiet  0 worst  -18 % | +4.04 w/o best 3 +2.69 | +1.25 +2.06
+CONTROL L10+random book after 10:45 seed4                  score +2.94 | lost  36/ 94  38 % | days won 22 lost  8 quiet  0 worst  -18 % | +4.09 w/o best 3 +2.55 | +1.13 +1.81
+CONTROL L10+random book after 10:45 seed5                  score +2.47 | lost  37/ 92  40 % | days won 20 lost 10 quiet  0 worst  -18 % | +3.55 w/o best 3 +2.18 | +0.62 +1.85
+persist10x3 opp43                                          score +4.01 | lost  25/ 75  33 % | days won 24 lost  6 quiet  0 worst  -13 % | +5.02 w/o best 3 +3.49 | +2.25 +1.76
+persist10x3 sideavg                                        score +3.82 | lost  23/ 69  33 % | days won 25 lost  5 quiet  0 worst  -13 % | +4.52 w/o best 3 +3.25 | +2.28 +1.55
+persist two                                                score +3.85 | lost  42/107  39 % | days won 24 lost  6 quiet  0 worst  -20 % | +5.00 w/o best 3 +3.41 | +1.73 +2.12
+61 s

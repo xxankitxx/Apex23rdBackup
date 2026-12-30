@@ -1,0 +1,217 @@
+L alone
+A alone
+pair+L
+pair,L150-285
+shift L only midday
+pair, L15-30+150-285
+L first 15-30+150-285 else pair
+L only in 15-30+150-285, else pair
+pair until 60
+pair until 105
+pair until 150
+pair until 240
+pair until 285
+pair from 15
+pair from 45
+pair from 75
+no 105-150
+no 15-45
+gap after close 15
+gap after close 30
+gap after close 60
+max 1
+max 2
+max 3
+max 4
+no expiry
+expiry L, else pair
+eve pull only
+eve pull only no exp
+gap<75 L, >75 pair
+gap<75 pair+L, >75 pair
+pair sell +10
+pair sell +15
+pair sell +20
+pair stop -5
+pair after +10 keep +3
+pair wait for +5, stop -30
+pair wait for +10, stop -30
+pair wait for +5, no stop
+pair wait for +3, no stop
+pair wait for +10, no stop
+first trade only wait for +10, no stop
+first trade only wait for +5, no stop
+first trade only sell +10
+0 three shifts
+1 lunch guest
+2 quiet second quarter-hour
+3 late-morning silence
+4 home by two
+5 sleep in
+6 two sessions with a siesta
+7 one trade per shift
+8 earned by the clock
+9 spacing after a close
+10 rest that shrinks
+11 hourly rotation
+12 baton by trade number
+13 one day pair, next day Leader
+14 Pullback alone near expiry
+15 expiry day off
+16 expiry shift for the Leader
+17 expiry afternoon silent
+18 days from expiry
+19 first session of the week
+20 weekday roster learned
+21 exit by days to expiry
+22 month-end rest
+23 small gap Leader, big gap pair
+24 fight the gap early
+25 follow the gap early
+26 gap wait
+27 gap filled first
+28 exit by the hour
+29 quick opening, patient rest
+30 each hour's learned book
+31 hours that have paid the pair
+32 whole room's bad hours
+33 time left to work
+34 busy for the hour
+35 side of the first half-hour
+36 lunch box break
+37 late trades need a day that has moved
+38 decay faster than the clock
+shifts (15, 30, 120, 285)
+shifts (15, 30, 135, 285)
+shifts (15, 30, 165, 285)
+shifts (15, 30, 150, 240)
+shifts (15, 30, 150, 300)
+shifts (10, 30, 150, 285)
+shifts (15, 40, 150, 285)
+shifts (99, 99, 150, 285)
+shifts (15, 30, 999, 999)
+shifts (5, 30, 150, 285)
+decay 0.03
+decay 0.045
+decay 0.08
+gapsize 50
+gapsize 100
+gapsize 130
+gapfill 0
+gapfill 75
+gapfill 100
+exp pm 90
+exp pm 210
+exp pm 285
+0 Leader's quarter-hour
+1 noon exam
+2 noon exam, losers go home
+3 one shot near expiry
+4 start of the candle
+5 fresh book only
+6 filler after a long silence
+7 late to the wave
+8 time to turn round
+9 no repeat in a hurry
+10 first hour picks the roster
+11 Opening range by its own clock
+12 early loss, long lunch
+13 noon direction
+14 Leader against the gap
+15 same hour yesterday
+16 45-minute lease
+17 closing specialist
+18 opening specialist
+19 steady book mid-morning
+20 closing bell nerves
+21 opening half-hour one trade
+22 how long the day's trades last
+23 new high or low by the clock
+24 direction of the first extreme
+25 half-hour before the turn
+26 Leader far from expiry only
+27 early finish on expiry
+28 days without an expiry nearby
+0 quarter (10, 30)
+1 quarter (12, 30)
+2 quarter (15, 35)
+3 quarter (15, 45)
+4 quarter (20, 30)
+5 quarter (15, 25)
+6 hour_range 30
+7 hour_range 45
+8 hour_range 75
+9 hour_range 90
+10 hour_range inverse
+11 leadgap 150
+12 leadgap 240
+13 leadgap 362
+14 midm (60, 105)
+15 midm (75, 120)
+16 midm (90, 105)
+17 midm (75, 90)
+18 newext 30
+19 newext 45
+20 newext 90
+21 C quarter+near
+22 C quarter+near+mid
+23 C quarter+mid
+24 C quarter+near+decay
+25 C quarter+near+mid+decay
+26 C 3shift+near
+27 C quarter+leadgap
+28 C quarter+near+leadgap
+29 C quarter+near sell15
+30 C quarter+near+mid exam
+0 quarter-hour audition
+1 morning's better side
+2 last hour with the day
+3 dead hour
+4 Pullback afternoons
+5 opening premium melt
+6 same weekday last week
+7 first signals only until ten
+8 tide of the last hour
+9 tide inverse
+10 panel grows with the day
+11 panel shrinks with the day
+12 Monday to Friday targets
+13 C quarter+ext
+14 C quarter+near+ext
+15 C quarter+near+ext+decay+mid
+16 C quarter+near+decay sell15
+17 C quarter+near+mid+decay sell15
+18 C quarter+near+decay sell20
+19 C near+decay
+20 C near+exam
+21 C quarter+near+decay+exam
+0 placebo Leader 0-15
+1 placebo Leader 15-30
+2 placebo Leader 30-45
+3 placebo Leader 45-60
+4 placebo Leader 60-75
+5 placebo Leader 75-90
+6 placebo Leader 90-105
+7 placebo Leader 105-120
+8 placebo Leader 120-135
+9 placebo Leader 135-150
+10 placebo Leader 150-165
+11 placebo Leader 165-180
+12 placebo Leader 180-195
+13 placebo Leader 195-210
+14 placebo Leader 210-225
+15 placebo Leader 225-240
+16 placebo Leader 240-255
+17 placebo Leader 255-270
+18 placebo Leader 270-285
+19 placebo Leader 285-300
+20 placebo Leader 300-315
+21 placebo Leader 315-330
+22 placebo Leader 330-345
+23 full sell +15 0.045
+24 full sell +15 0.08
+25 full sell +15 0.04
+26 full sell +10 0.06
+27 full sell +20 0.06
+28 full, orb near expiry too
+29 full, no leader

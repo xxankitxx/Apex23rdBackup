@@ -1,0 +1,316 @@
+315
+weak 5m move -> stop -5                          +2.76 [+1.44 +1.32] 50/111 d 24-5 w -10 m +4.30 no3 +2.12
+fresh peak>5 -> sell +5, stop -10                +2.75 [+1.37 +1.38] 41/111 d 20-9 w -11 m +3.59 no3 +2.33
+fresh peak>5 -> sell +8, stop -10                +2.74 [+1.22 +1.53] 42/111 d 20-9 w -11 m +4.19 no3 +2.42
+fresh peak>5 -> sell +10, stop -10               +2.64 [+1.08 +1.56] 43/111 d 20-9 w -11 m +4.39 no3 +2.41
+same side as last win -> sell +10, stop -10      +2.61 [+1.15 +1.46] 43/111 d 21-8 w -11 m +4.31 no3 +2.19
+same side as last win -> sell +8, stop -10       +2.61 [+1.19 +1.42] 42/111 d 21-8 w -11 m +4.17 no3 +2.16
+straddle since open<-10 -> sell +10, stop -10    +2.59 [+1.04 +1.56] 44/111 d 21-8 w -13 m +4.51 no3 +2.12
+after a win -> sell +8, stop -10                 +2.54 [+1.20 +1.34] 41/111 d 21-8 w -11 m +3.92 no3 +2.16
+after a win -> sell +10, stop -10                +2.54 [+1.15 +1.38] 42/111 d 21-8 w -11 m +4.13 no3 +2.23
+switch exit on loss own/15                       +2.51 [+1.21 +1.30] 48/111 d 22-7 w -11 m +4.03 no3 +2.04
+range>1.4 -> wait for +10, stop -30              +2.51 [+1.01 +1.50] 42/106 d 21-8 w -31 m +3.83 no3 +2.01
+weekday 2 -> sell +15, stop -10                  +2.48 [+1.19 +1.29] 48/111 d 21-8 w -11 m +3.88 no3 +2.07
+exh/range -> stop -5                             +2.47 [+1.03 +1.43] 49/112 d 21-8 w -11 m +4.14 no3 +1.97
+same side again -> sell +8, stop -10             +2.45 [+1.17 +1.28] 41/111 d 20-9 w -11 m +4.01 no3 +2.00
+same side again -> sell +10, stop -10            +2.42 [+1.01 +1.41] 43/111 d 21-8 w -11 m +4.09 no3 +1.97
+same side again -> sell +15, stop -10            +2.40 [+0.95 +1.45] 47/111 d 22-7 w -11 m +4.11 no3 +1.99
+spread<.17 -> sell +10, stop -10                 +2.37 [+0.82 +1.55] 46/111 d 19-10 w -11 m +4.03 no3 +2.03
+round 100 ahead<25 -> sell +10, stop -10         +2.36 [+1.10 +1.26] 45/111 d 21-8 w -15 m +3.91 no3 +1.86
+book big wins last12<0.35 -> sell +15, stop -10  +2.36 [+0.97 +1.39] 47/111 d 22-7 w -11 m +4.03 no3 +1.90
+smooth minutes<.45 -> sell +15, stop -10         +2.36 [+1.15 +1.21] 48/111 d 22-7 w -11 m +3.62 no3 +1.85
+straddle since open<-10 -> sell +15, stop -10    +2.35 [+1.02 +1.33] 47/111 d 21-8 w -11 m +4.39 no3 +1.85
+big gap>100 -> sell +15, stop -10                +2.35 [+1.07 +1.28] 47/111 d 21-8 w -11 m +3.89 no3 +1.85
+weak 5m move -> sell +8, stop -10                +2.34 [+1.00 +1.34] 46/112 d 20-9 w -23 m +3.61 no3 +1.89
+er<.15 -> sell +15, stop -10                     +2.33 [+0.87 +1.46] 47/111 d 22-7 w -11 m +3.88 no3 +1.78
+straddle<0.8% of spot -> wait for +10, stop -30  +2.32 [+1.20 +1.12] 42/109 d 20-9 w -41 m +4.12 no3 +1.94
+range>1.1 -> sell +10, stop -10                  +2.32 [+1.08 +1.24] 44/111 d 19-10 w -11 m +4.14 no3 +2.00
+big gap>50 -> sell +15, stop -10                 +2.31 [+1.08 +1.23] 47/111 d 22-7 w -11 m +3.73 no3 +1.84
+round 100 ahead<25 -> sell +8, stop -10          +2.30 [+1.13 +1.17] 44/111 d 21-8 w -11 m +3.74 no3 +1.80
+switch exit on loss 10/15/20                     +2.29 [+0.95 +1.35] 42/111 d 22-7 w -22 m +3.64 no3 +1.79
+range>1.4 -> sell +10, stop -10                  +2.29 [+0.92 +1.37] 46/111 d 20-9 w -11 m +4.02 no3 +1.84
+breadth<.2 -> sell +15, stop -10                 +2.26 [+0.87 +1.39] 48/111 d 21-8 w -11 m +3.82 no3 +1.79
+book big wins last8<0.35 -> sell +15, stop -10   +2.25 [+0.86 +1.39] 47/111 d 22-7 w -11 m +3.94 no3 +1.79
+weekday 2 -> sell +10, stop -10                  +2.25 [+1.02 +1.23] 47/112 d 21-8 w -11 m +3.69 no3 +1.75
+against day -> sell +15, stop -10                +2.24 [+1.03 +1.21] 48/111 d 21-8 w -11 m +3.93 no3 +1.87
+spread<.17 -> sell +15, stop -10                 +2.24 [+0.94 +1.29] 48/111 d 20-9 w -11 m +3.77 no3 +1.92
+weekday 0 -> wait for +10, stop -30              +2.22 [+1.09 +1.13] 40/108 d 20-9 w -31 m +4.32 no3 +2.02
+yesterday lost -> sell +15, stop -10             +2.22 [+0.79 +1.44] 48/111 d 20-9 w -11 m +4.04 no3 +1.86
+paper winners med<6 -> sell +15, stop -10        +2.21 [+0.79 +1.42] 47/111 d 22-7 w -15 m +3.85 no3 +1.75
+alone -> sell +15, stop -10                      +2.21 [+0.91 +1.29] 47/111 d 21-8 w -12 m +3.99 no3 +1.74
+same side as last win -> sell +15, stop -10      +2.21 [+0.86 +1.35] 47/111 d 20-9 w -11 m +4.01 no3 +1.89
+weak 5m move -> sell +10, stop -10               +2.20 [+0.84 +1.36] 47/112 d 20-9 w -22 m +3.63 no3 +1.81
+after a win -> after +10 keep +3                 +2.20 [+0.95 +1.25] 42/111 d 20-9 w -11 m +4.05 no3 +1.75
+weekday 0 -> sell +10, stop -10                  +2.19 [+0.91 +1.28] 45/111 d 18-11 w -11 m +4.07 no3 +1.89
+spread<.17 -> sell +8, stop -10                  +2.18 [+0.68 +1.50] 46/111 d 18-11 w -11 m +3.66 no3 +1.83
+ladder own,15,10,8                               +2.17 [+1.02 +1.15] 42/112 d 20-9 w -11 m +3.72 no3 +1.77
+same side as last win -> after +10 keep +3       +2.17 [+0.92 +1.25] 43/111 d 20-9 w -11 m +4.24 no3 +1.72
+far from extreme>40 -> sell +15, stop -10        +2.16 [+0.81 +1.35] 48/111 d 20-9 w -11 m +3.60 no3 +1.71
+book won last10<0.5 -> sell +10, stop -10        +2.16 [+0.68 +1.48] 46/111 d 19-10 w -11 m +3.63 no3 +1.79
+straddle<0.8% of spot -> sell +10, stop -10      +2.15 [+0.67 +1.48] 46/111 d 19-10 w -13 m +3.93 no3 +1.75
+few big wins<0.05 -> sell +15, stop -10          +2.15 [+0.76 +1.39] 48/111 d 22-7 w -15 m +3.81 no3 +1.68
+after a win -> sell +15, stop -10                +2.15 [+0.80 +1.35] 47/111 d 20-9 w -11 m +3.87 no3 +1.83
+quick reentry<15m -> sell +15, stop -10          +2.13 [+0.90 +1.23] 47/111 d 20-9 w -11 m +3.86 no3 +1.68
+paper losing>0.55 -> sell +15, stop -10          +2.12 [+0.85 +1.28] 48/111 d 21-8 w -15 m +3.58 no3 +1.62
+fresh peak>5 -> sell +15, stop -10               +2.11 [+0.73 +1.39] 47/111 d 19-10 w -11 m +3.94 no3 +1.85
+weekday 0 -> sell +15, stop -10                  +2.11 [+0.78 +1.33] 48/111 d 21-8 w -11 m +3.79 no3 +1.61
+book won last6>=0.5 -> sell +15, stop -10        +2.11 [+0.93 +1.18] 48/111 d 21-8 w -15 m +3.40 no3 +1.61
+live same more -> sell +15, stop -10             +2.11 [+0.99 +1.11] 47/111 d 20-9 w -15 m +3.75 no3 +1.66
+recent same more -> sell +15, stop -10           +2.11 [+0.95 +1.16] 47/111 d 20-9 w -15 m +3.79 no3 +1.70
+big gap>100 -> sell +10, stop -10                +2.10 [+0.78 +1.33] 45/112 d 19-10 w -11 m +3.60 no3 +1.70
+range>1.1 -> after +10 keep +3                   +2.10 [+1.08 +1.02] 44/111 d 19-10 w -11 m +3.54 no3 +1.70
+last trade held 25m+ -> sell +15, stop -10       +2.09 [+0.80 +1.29] 48/111 d 20-9 w -11 m +3.48 no3 +1.68
+few big wins<0.1 -> sell +15, stop -10           +2.09 [+0.72 +1.37] 47/111 d 22-7 w -15 m +3.73 no3 +1.63
+live opp more -> after +10 keep +3               +2.09 [+1.07 +1.02] 45/112 d 20-9 w -11 m +3.97 no3 +1.64
+alone -> sell +10, stop -10                      +2.09 [+0.69 +1.39] 45/111 d 20-9 w -15 m +3.66 no3 +1.67
+against vwap -> stop -5                          +2.08 [+1.12 +0.96] 52/111 d 21-8 w -15 m +3.86 no3 +1.58
+against vwap -> sell +15, stop -10               +2.08 [+1.01 +1.08] 48/111 d 19-10 w -11 m +3.66 no3 +1.68
+far from extreme>40 -> sell +10, stop -10        +2.08 [+1.20 +0.88] 45/112 d 20-9 w -11 m +3.76 no3 +1.63
+last trade held 25m+ -> sell +10, stop -10       +2.08 [+0.86 +1.22] 47/111 d 20-9 w -11 m +3.28 no3 +1.66
+breadth<.2 -> sell +10, stop -10                 +2.08 [+0.91 +1.17] 46/112 d 19-10 w -11 m +4.07 no3 +1.78
+recent opp more -> after +10 keep +3             +2.08 [+1.20 +0.87] 45/111 d 20-9 w -11 m +3.57 no3 +1.63
+book big wins last12<0.2 -> sell +15, stop -10   +2.07 [+0.63 +1.44] 47/111 d 20-9 w -11 m +3.96 no3 +1.66
+directional -> sell +15, stop -10                +2.07 [+0.87 +1.19] 48/111 d 20-9 w -11 m +3.52 no3 +1.65
+straddle since open<0 -> sell +15, stop -10      +2.06 [+0.79 +1.28] 47/111 d 21-8 w -15 m +3.57 no3 +1.65
+round 100 ahead<25 -> sell +15, stop -10         +2.06 [+0.82 +1.24] 48/111 d 20-9 w -12 m +3.73 no3 +1.65
+big gap>100 -> sell +8, stop -10                 +2.06 [+0.83 +1.23] 44/112 d 20-9 w -11 m +3.31 no3 +1.61
+last30 range<40 -> sell +8, stop -10             +2.06 [+0.85 +1.20] 46/111 d 18-11 w -11 m +3.70 no3 +1.71
+dampen -> sell +15, stop -10                     +2.05 [+0.74 +1.31] 48/111 d 19-10 w -11 m +3.52 no3 +1.68
+straddle<0.8% of spot -> sell +15, stop -10      +2.04 [+0.83 +1.21] 48/111 d 20-9 w -11 m +3.76 no3 +1.59
+book big wins last8<0.2 -> sell +15, stop -10    +2.04 [+0.78 +1.26] 47/111 d 20-9 w -11 m +3.93 no3 +1.62
+book won last10<0.5 -> sell +15, stop -10        +2.03 [+0.74 +1.29] 47/111 d 19-10 w -11 m +3.81 no3 +1.67
+strong 5m -> sell +15, stop -10                  +2.03 [+0.92 +1.10] 48/111 d 21-8 w -11 m +3.29 no3 +1.53
+compression -> sell +8, stop -10                 +2.03 [+0.87 +1.15] 46/112 d 20-9 w -23 m +3.17 no3 +1.58
+alone -> after +10 keep +3                       +2.02 [+0.79 +1.22] 45/111 d 19-10 w -11 m +3.65 no3 +1.62
+straddle since open>=-5 -> sell +15, stop -10    +2.01 [+0.89 +1.13] 48/111 d 20-9 w -11 m +3.23 no3 +1.56
+few big wins<0.15 -> sell +15, stop -10          +2.01 [+0.81 +1.20] 47/111 d 21-8 w -15 m +3.55 no3 +1.60
+breadth<.2 -> after +10 keep +3                  +2.01 [+0.87 +1.14] 46/112 d 20-9 w -11 m +3.77 no3 +1.56
+compression -> after +10 keep +3                 +2.01 [+0.92 +1.08] 46/111 d 20-9 w -11 m +3.48 no3 +1.56
+range>1.1 -> wait for +10, stop -30              +2.00 [+1.39 +0.61] 36/103 d 20-9 w -34 m +4.29 no3 +1.80
+same side again -> after +10 keep +3             +2.00 [+0.91 +1.09] 43/111 d 20-9 w -11 m +4.07 no3 +1.55
+book won last10<0.6 -> sell +15, stop -10        +2.00 [+0.61 +1.39] 47/111 d 20-9 w -15 m +3.73 no3 +1.58
+30m+ rest since last -> sell +15, stop -10       +2.00 [+0.65 +1.34] 48/111 d 20-9 w -11 m +3.68 no3 +1.58
+trade 3+ -> after +10 keep +3                    +1.99 [+0.92 +1.07] 43/112 d 19-10 w -11 m +3.85 no3 +1.59
+live opp more -> sell +10, stop -10              +1.99 [+0.96 +1.04] 46/113 d 20-9 w -22 m +4.08 no3 +1.55
+book won last10>=0.6 -> sell +15, stop -10       +1.99 [+0.91 +1.09] 48/111 d 20-9 w -11 m +3.49 no3 +1.54
+er<.15 -> sell +10, stop -10                     +1.99 [+0.73 +1.26] 47/112 d 20-9 w -22 m +3.22 no3 +1.56
+gave back>8 from peak>5 -> after +10 keep +3     +1.98 [+0.74 +1.24] 46/111 d 19-10 w -11 m +3.43 no3 +1.58
+last trade held 25m+ -> after +10 keep +3        +1.98 [+0.80 +1.18] 47/111 d 20-9 w -11 m +3.39 no3 +1.53
+near day extreme<15 -> sell +15, stop -10        +1.98 [+0.81 +1.17] 47/111 d 19-10 w -11 m +3.86 no3 +1.62
+breadth<.2 -> sell +8, stop -10                  +1.98 [+0.92 +1.06] 45/112 d 19-10 w -12 m +3.91 no3 +1.65
+compression -> sell +10, stop -10                +1.98 [+0.69 +1.29] 47/112 d 19-10 w -22 m +3.32 no3 +1.60
+paper winners med<8 -> sell +15, stop -10        +1.98 [+0.68 +1.30] 47/111 d 21-8 w -15 m +3.66 no3 +1.56
+book big wins last12<0.2 -> sell +10, stop -10   +1.98 [+0.33 +1.65] 45/111 d 18-11 w -11 m +3.81 no3 +1.66
+30m+ rest since last -> sell +10, stop -10       +1.97 [+0.58 +1.39] 46/113 d 19-10 w -22 m +3.93 no3 +1.65
+trade 3+ -> sell +10, stop -10                   +1.97 [+0.84 +1.14] 43/112 d 19-10 w -15 m +3.82 no3 +1.77
+winners slow>8m -> sell +10, stop -10            +1.97 [+0.74 +1.23] 48/111 d 19-10 w -11 m +3.75 no3 +1.57
+winners slow>12m -> sell +10, stop -10           +1.97 [+0.74 +1.23] 48/111 d 19-10 w -11 m +3.75 no3 +1.57
+winners slow>18m -> sell +10, stop -10           +1.97 [+0.74 +1.23] 48/111 d 19-10 w -11 m +3.75 no3 +1.57
+straddle<1% of spot -> sell +15, stop -10        +1.97 [+0.81 +1.16] 47/111 d 20-9 w -11 m +4.05 no3 +1.52
+straddle since open<-5 -> sell +15, stop -10     +1.96 [+0.62 +1.35] 47/111 d 20-9 w -12 m +3.97 no3 +1.55
+paper losing>0.65 -> sell +15, stop -10          +1.96 [+0.77 +1.19] 48/111 d 20-9 w -15 m +3.69 no3 +1.51
+smooth minutes<.45 -> sell +10, stop -10         +1.96 [+0.77 +1.19] 46/112 d 20-9 w -22 m +3.30 no3 +1.51
+book won last10>=0.5 -> sell +15, stop -10       +1.96 [+0.78 +1.18] 48/111 d 21-8 w -15 m +3.40 no3 +1.46
+winners slow>8m -> sell +15, stop -10            +1.96 [+0.73 +1.23] 48/111 d 19-10 w -11 m +3.74 no3 +1.56
+winners slow>12m -> sell +15, stop -10           +1.96 [+0.73 +1.23] 48/111 d 19-10 w -11 m +3.74 no3 +1.56
+winners slow>18m -> sell +15, stop -10           +1.96 [+0.73 +1.23] 48/111 d 19-10 w -11 m +3.74 no3 +1.56
+range>1.1 -> sell +15, stop -10                  +1.95 [+0.72 +1.24] 48/111 d 18-11 w -11 m +3.67 no3 +1.63
+exh/range -> sell +15, stop -10                  +1.94 [+0.85 +1.09] 48/111 d 19-10 w -11 m +3.67 no3 +1.54
+paper winners med<10 -> sell +15, stop -10       +1.94 [+0.69 +1.25] 47/111 d 21-8 w -15 m +3.63 no3 +1.53
+range>1.4 -> after +10 keep +3                   +1.94 [+0.92 +1.03] 46/111 d 19-10 w -11 m +3.60 no3 +1.54
+straddle since open<-5 -> sell +10, stop -10     +1.94 [+0.48 +1.46] 44/112 d 19-10 w -22 m +3.89 no3 +1.75
+straddle<0.6% of spot -> sell +10, stop -10      +1.93 [+0.73 +1.21] 47/111 d 19-10 w -13 m +3.71 no3 +1.53
+weekday 1 -> sell +10, stop -10                  +1.93 [+0.73 +1.21] 47/111 d 19-10 w -13 m +3.71 no3 +1.53
+range<1 -> sell +15, stop -10                    +1.93 [+0.70 +1.23] 47/111 d 20-9 w -15 m +3.62 no3 +1.48
+last trade held 25m+ -> sell +8, stop -10        +1.93 [+0.74 +1.19] 47/111 d 20-9 w -11 m +3.03 no3 +1.48
+trade 4+ -> after +10 keep +3                    +1.93 [+0.68 +1.25] 46/112 d 18-11 w -11 m +3.64 no3 +1.58
+round 100 ahead<25 -> after +10 keep +3          +1.93 [+0.92 +1.01] 45/111 d 21-8 w -11 m +3.32 no3 +1.43
+last30 range<20 -> sell +15, stop -10            +1.93 [+0.70 +1.23] 48/111 d 19-10 w -11 m +3.70 no3 +1.53
+last30 range<30 -> sell +15, stop -10            +1.93 [+0.70 +1.23] 48/111 d 19-10 w -11 m +3.70 no3 +1.53
+er<.15 -> sell +8, stop -10                      +1.92 [+0.73 +1.19] 46/112 d 19-10 w -23 m +3.22 no3 +1.52
+trade 4+ -> sell +10, stop -10                   +1.92 [+0.57 +1.35] 46/112 d 19-10 w -15 m +3.77 no3 +1.58
+range>1.4 -> sell +15, stop -10                  +1.92 [+0.64 +1.28] 48/111 d 19-10 w -11 m +3.70 no3 +1.52
+recent opp more -> sell +10, stop -10            +1.92 [+1.02 +0.90] 46/112 d 19-10 w -22 m +3.58 no3 +1.56
+against day -> sell +10, stop -10                +1.91 [+0.61 +1.30] 48/113 d 18-11 w -22 m +3.52 no3 +1.61
+live opp more -> sell +15, stop -10              +1.91 [+0.54 +1.37] 48/111 d 20-9 w -11 m +3.54 no3 +1.49
+alone -> sell +8, stop -10                       +1.90 [+0.58 +1.32] 44/111 d 18-11 w -16 m +3.53 no3 +1.61
+not dampen -> sell +15, stop -10                 +1.89 [+0.78 +1.12] 47/111 d 20-9 w -15 m +3.67 no3 +1.44
+weak 5m move -> sell +15, stop -10               +1.89 [+0.70 +1.19] 48/111 d 19-10 w -11 m +3.51 no3 +1.49
+er<.15 -> after +10 keep +3                      +1.89 [+0.77 +1.12] 46/111 d 18-11 w -11 m +3.68 no3 +1.54
+er>.2 -> after +10 keep +3                       +1.88 [+0.70 +1.18] 47/112 d 19-10 w -11 m +3.88 no3 +1.48
+smooth minutes<.45 -> after +10 keep +3          +1.88 [+0.74 +1.14] 45/111 d 20-9 w -11 m +3.49 no3 +1.43
+spread<.17 -> after +10 keep +3                  +1.88 [+0.52 +1.37] 46/111 d 18-11 w -11 m +3.72 no3 +1.53
+after a loss -> sell +15, stop -10               +1.88 [+0.72 +1.16] 48/111 d 20-9 w -12 m +3.57 no3 +1.43
+straddle since open>=0 -> sell +15, stop -10     +1.88 [+0.73 +1.15] 48/111 d 19-10 w -11 m +3.62 no3 +1.48
+book won last6<0.5 -> sell +15, stop -10         +1.88 [+0.59 +1.29] 47/111 d 19-10 w -11 m +3.82 no3 +1.52
+last30 range<40 -> sell +15, stop -10            +1.88 [+0.65 +1.23] 48/111 d 19-10 w -11 m +3.59 no3 +1.48
+straddle<0.6% of spot -> wait for +10, stop -30  +1.88 [+0.73 +1.15] 45/110 d 19-10 w -41 m +3.70 no3 +1.53
+weekday 1 -> wait for +10, stop -30              +1.88 [+0.73 +1.15] 45/110 d 19-10 w -41 m +3.70 no3 +1.53
+book big wins last12<0.35 -> sell +10, stop -10  +1.88 [+0.37 +1.51] 46/112 d 19-10 w -22 m +3.29 no3 +1.51
+book big wins last8<0.2 -> sell +10, stop -10    +1.86 [+0.29 +1.57] 46/112 d 19-10 w -22 m +3.64 no3 +1.49
+exh/range -> sell +10, stop -10                  +1.86 [+0.57 +1.29] 47/111 d 19-10 w -11 m +3.53 no3 +1.46
+trade 4+ -> sell +15, stop -10                   +1.86 [+0.61 +1.24] 48/111 d 18-11 w -12 m +3.60 no3 +1.55
+last30 range<20 -> sell +10, stop -10            +1.86 [+0.63 +1.23] 48/111 d 19-10 w -11 m +3.63 no3 +1.46
+with vwap -> sell +15, stop -10                  +1.85 [+0.50 +1.35] 47/111 d 20-9 w -15 m +3.52 no3 +1.44
+against day -> sell +8, stop -10                 +1.85 [+0.64 +1.21] 47/113 d 19-10 w -23 m +3.37 no3 +1.45
+last30 range<30 -> sell +10, stop -10            +1.85 [+0.63 +1.22] 48/111 d 19-10 w -11 m +3.62 no3 +1.45
+last30 range<20 -> sell +8, stop -10             +1.84 [+0.61 +1.23] 48/111 d 19-10 w -11 m +3.62 no3 +1.44
+breadth>.5 -> sell +15, stop -10                 +1.84 [+0.77 +1.07] 47/111 d 19-10 w -12 m +3.69 no3 +1.48
+30m+ rest since last -> sell +8, stop -10        +1.84 [+0.54 +1.29] 45/113 d 18-11 w -23 m +3.79 no3 +1.54
+yesterday lost -> sell +10, stop -10             +1.83 [+0.34 +1.49] 48/112 d 19-10 w -22 m +3.61 no3 +1.43
+30m+ rest since last -> after +10 keep +3        +1.83 [+0.66 +1.17] 46/112 d 18-11 w -11 m +3.88 no3 +1.48
+recent opp more -> sell +15, stop -10            +1.83 [+0.56 +1.27] 48/111 d 19-10 w -11 m +3.46 no3 +1.43
+last30 range<30 -> sell +8, stop -10             +1.82 [+0.61 +1.20] 48/111 d 19-10 w -11 m +3.60 no3 +1.42
+yesterday lost -> after +10 keep +3              +1.81 [+0.45 +1.36] 47/111 d 19-10 w -11 m +3.59 no3 +1.41
+quick reentry<15m -> after +10 keep +3           +1.81 [+0.61 +1.20] 47/111 d 19-10 w -11 m +3.53 no3 +1.41
+small gap<50 -> after +10 keep +3                +1.81 [+0.65 +1.16] 46/111 d 19-10 w -11 m +3.58 no3 +1.41
+straddle<0.6% of spot -> sell +15, stop -10      +1.79 [+0.73 +1.06] 48/111 d 18-11 w -11 m +3.62 no3 +1.44
+weekday 1 -> sell +15, stop -10                  +1.79 [+0.73 +1.06] 48/111 d 18-11 w -11 m +3.62 no3 +1.44
+turned side -> after +10 keep +3                 +1.79 [+0.68 +1.11] 48/112 d 19-10 w -11 m +3.23 no3 +1.39
+compression -> sell +15, stop -10                +1.79 [+0.48 +1.31] 48/111 d 19-10 w -12 m +3.36 no3 +1.39
+round 50 ahead<15 -> sell +15, stop -10          +1.78 [+0.58 +1.21] 48/111 d 19-10 w -15 m +3.45 no3 +1.41
+book won last6<0.5 -> sell +10, stop -10         +1.78 [+0.30 +1.48] 46/111 d 17-12 w -11 m +3.66 no3 +1.51
+crowd -> sell +15, stop -10                      +1.78 [+0.59 +1.18] 48/111 d 19-10 w -11 m +3.22 no3 +1.38
+far from extreme>40 -> after +10 keep +3         +1.77 [+1.08 +0.69] 45/112 d 18-11 w -11 m +3.36 no3 +1.42
+trade 4+ -> sell +8, stop -10                    +1.77 [+0.50 +1.27] 45/112 d 18-11 w -11 m +3.63 no3 +1.42
+first trade only -> sell +15, stop -10           +1.77 [+0.71 +1.06] 48/111 d 18-11 w -11 m +3.44 no3 +1.42
+trade 3+ -> sell +8, stop -10                    +1.76 [+0.75 +1.02] 42/112 d 18-11 w -11 m +3.46 no3 +1.48
+straddle<1% of spot -> sell +10, stop -10        +1.76 [+0.51 +1.25] 45/111 d 17-12 w -13 m +3.84 no3 +1.46
+quick reentry<15m -> sell +10, stop -10          +1.75 [+0.69 +1.06] 47/111 d 19-10 w -13 m +3.27 no3 +1.35
+after a loss -> after +10 keep +3                +1.75 [+0.84 +0.92] 48/112 d 19-10 w -11 m +3.41 no3 +1.35
+last trade died <5m -> sell +15, stop -10        +1.75 [+0.71 +1.03] 48/111 d 19-10 w -11 m +3.53 no3 +1.35
+round 50 ahead<15 -> after +10 keep +3           +1.74 [+0.74 +1.01] 45/111 d 20-9 w -13 m +3.63 no3 +1.29
+not dampen -> after +10 keep +3                  +1.74 [+0.81 +0.93] 43/111 d 19-10 w -11 m +3.14 no3 +1.34
+trade 3+ -> sell +15, stop -10                   +1.74 [+0.57 +1.18] 47/111 d 18-11 w -12 m +3.69 no3 +1.53
+straddle<1.2% of spot -> sell +15, stop -10      +1.74 [+0.53 +1.21] 47/111 d 19-10 w -12 m +3.75 no3 +1.34
+straddle<1% of spot -> wait for +10, stop -30    +1.73 [+0.68 +1.05] 39/107 d 19-10 w -41 m +3.80 no3 +1.41
+weekday 3 -> sell +15, stop -10                  +1.73 [+0.61 +1.12] 48/111 d 19-10 w -11 m +3.51 no3 +1.33
+strong 5m -> after +10 keep +3                   +1.72 [+0.89 +0.83] 47/112 d 19-10 w -22 m +3.44 no3 +1.32
+gave back>8 from peak>5 -> sell +8, stop -10     +1.71 [+0.80 +0.92] 46/111 d 18-11 w -11 m +3.44 no3 +1.36
+small gap<50 -> sell +10, stop -10               +1.71 [+0.63 +1.08] 46/111 d 18-11 w -22 m +3.59 no3 +1.41
+weekday 4 -> sell +15, stop -10                  +1.71 [+0.38 +1.33] 47/111 d 18-11 w -15 m +3.62 no3 +1.36
+paper winners med<8 -> sell +10, stop -10        +1.71 [+0.49 +1.22] 43/113 d 20-9 w -22 m +3.33 no3 +1.34
+range<0.8 -> sell +15, stop -10                  +1.70 [+0.42 +1.28] 48/111 d 18-11 w -15 m +3.21 no3 +1.35
+two losses running -> sell +8, stop -10          +1.70 [+0.60 +1.10] 48/112 d 17-12 w -11 m +3.56 no3 +1.40
+straddle since open>=0 -> sell +10, stop -10     +1.69 [+0.73 +0.97] 48/112 d 18-11 w -11 m +3.82 no3 +1.34
+exh/range -> sell +8, stop -10                   +1.69 [+0.46 +1.23] 47/111 d 18-11 w -12 m +3.38 no3 +1.34
+smooth minutes<.45 -> sell +8, stop -10          +1.69 [+0.66 +1.03] 45/112 d 19-10 w -23 m +2.96 no3 +1.35
+small gap<50 -> sell +8, stop -10                +1.69 [+0.65 +1.04] 45/111 d 18-11 w -11 m +3.52 no3 +1.34
+last30 range<40 -> sell +10, stop -10            +1.68 [+0.46 +1.22] 48/111 d 18-11 w -11 m +3.37 no3 +1.33
+few big wins<0.05 -> sell +10, stop -10          +1.68 [+0.35 +1.33] 46/112 d 21-8 w -22 m +3.24 no3 +1.18
+paper losing>0.65 -> sell +10, stop -10          +1.68 [+0.60 +1.08] 48/111 d 19-10 w -22 m +3.47 no3 +1.28
+paper winners med<6 -> sell +10, stop -10        +1.67 [+0.27 +1.40] 44/112 d 20-9 w -22 m +3.32 no3 +1.28
+dampen -> sell +10, stop -10                     +1.67 [+0.60 +1.06] 47/112 d 18-11 w -13 m +3.40 no3 +1.32
+gave back>8 from peak>5 -> sell +10, stop -10    +1.67 [+0.70 +0.97] 47/111 d 18-11 w -15 m +3.32 no3 +1.34
+book big wins last8<0.35 -> sell +10, stop -10   +1.66 [+0.15 +1.51] 46/112 d 18-11 w -22 m +3.18 no3 +1.34
+with day -> sell +15, stop -10                   +1.66 [+0.48 +1.18] 47/111 d 19-10 w -12 m +3.26 no3 +1.26
+near day extreme<15 -> sell +10, stop -10        +1.65 [+0.48 +1.17] 46/111 d 18-11 w -11 m +3.28 no3 +1.30
+paper winners med<10 -> sell +10, stop -10       +1.65 [+0.49 +1.16] 43/113 d 20-9 w -22 m +3.24 no3 +1.25
+strong 5m -> sell +10, stop -10                  +1.65 [+0.81 +0.84] 47/112 d 19-10 w -13 m +2.74 no3 +1.25
+recent opp more -> sell +8, stop -10             +1.65 [+0.89 +0.76] 46/112 d 19-10 w -23 m +3.20 no3 +1.25
+with vwap -> sell +10, stop -10                  +1.65 [+0.30 +1.35] 43/113 d 19-10 w -22 m +3.36 no3 +1.32
+against vwap -> sell +10, stop -10               +1.64 [+0.89 +0.75] 48/111 d 18-11 w -11 m +3.00 no3 +1.32
+far from extreme>40 -> sell +8, stop -10         +1.64 [+0.98 +0.66] 45/112 d 20-9 w -12 m +3.19 no3 +1.19
+not dampen -> sell +10, stop -10                 +1.64 [+0.58 +1.06] 44/112 d 19-10 w -22 m +2.92 no3 +1.27
+small gap<50 -> sell +15, stop -10               +1.64 [+0.43 +1.20] 48/111 d 18-11 w -15 m +3.47 no3 +1.29
+directional -> sell +10, stop -10                +1.63 [+0.72 +0.91] 47/111 d 18-11 w -13 m +2.94 no3 +1.28
+straddle<1.2% of spot -> sell +10, stop -10      +1.63 [+0.51 +1.12] 43/111 d 16-13 w -15 m +3.57 no3 +1.42
+book won last10<0.6 -> sell +10, stop -10        +1.63 [+0.17 +1.46] 46/112 d 18-11 w -22 m +3.10 no3 +1.31
+turned side -> sell +15, stop -10                +1.63 [+0.57 +1.06] 48/111 d 18-11 w -12 m +3.37 no3 +1.28
+two losses running -> sell +15, stop -10         +1.62 [+0.49 +1.13] 48/111 d 17-12 w -12 m +3.50 no3 +1.32
+live opp more -> sell +8, stop -10               +1.61 [+0.71 +0.90] 46/113 d 19-10 w -23 m +3.62 no3 +1.21
+paper losing>0.65 -> stop -5                     +1.60 [+0.30 +1.31] 52/111 d 18-11 w -27 m +3.20 no3 +1.25
+small gap<100 -> sell +15, stop -10              +1.59 [+0.44 +1.15] 48/111 d 19-10 w -15 m +3.30 no3 +1.28
+yesterday won -> sell +15, stop -10              +1.59 [+0.57 +1.02] 47/111 d 19-10 w -15 m +3.08 no3 +1.19
+big gap>50 -> sell +10, stop -10                 +1.59 [+0.51 +1.08] 45/113 d 19-10 w -22 m +2.73 no3 +1.19
+straddle since open>=-10 -> sell +15, stop -10   +1.59 [+0.49 +1.10] 48/111 d 19-10 w -15 m +2.83 no3 +1.27
+round 50 ahead<15 -> sell +10, stop -10          +1.58 [+0.37 +1.21] 45/111 d 18-11 w -22 m +3.39 no3 +1.23
+yesterday lost -> sell +8, stop -10              +1.57 [+0.20 +1.37] 48/112 d 19-10 w -23 m +3.35 no3 +1.17
+strong 5m -> sell +8, stop -10                   +1.57 [+0.81 +0.77] 46/112 d 19-10 w -14 m +2.55 no3 +1.17
+near day extreme<15 -> sell +8, stop -10         +1.57 [+0.51 +1.05] 45/111 d 17-12 w -11 m +3.14 no3 +1.27
+straddle since open<0 -> sell +10, stop -10      +1.55 [+0.41 +1.14] 43/112 d 18-11 w -22 m +2.59 no3 +1.26
+few big wins<0.1 -> sell +10, stop -10           +1.54 [+0.27 +1.27] 45/113 d 21-8 w -22 m +3.00 no3 +1.04
+quick reentry<15m -> sell +8, stop -10           +1.54 [+0.56 +0.98] 47/111 d 18-11 w -14 m +3.13 no3 +1.19
+with day -> after +10 keep +3                    +1.53 [+0.45 +1.08] 43/111 d 18-11 w -20 m +3.47 no3 +1.18
+er>.2 -> sell +8, stop -10                       +1.52 [+0.59 +0.94] 46/112 d 18-11 w -16 m +3.68 no3 +1.17
+last trade died <5m -> stop -5                   +1.52 [+0.69 +0.84] 52/111 d 18-11 w -20 m +3.35 no3 +1.17
+er>.2 -> sell +15, stop -10                      +1.52 [+0.43 +1.09] 48/111 d 17-12 w -12 m +3.40 no3 +1.22
+small gap<100 -> after +10 keep +3               +1.51 [+0.67 +0.84] 45/111 d 19-10 w -20 m +2.95 no3 +1.11
+against day -> after +10 keep +3                 +1.50 [+0.69 +0.80] 47/112 d 18-11 w -11 m +2.99 no3 +1.15
+weekday 4 -> wait for +10, stop -30              +1.49 [+0.14 +1.35] 42/104 d 19-10 w -70 m +2.87 no3 +1.10
+turned side -> sell +10, stop -10                +1.48 [+0.62 +0.86] 49/113 d 19-10 w -22 m +3.01 no3 +1.08
+range<0.8 -> sell +8, stop -10                   +1.48 [+0.21 +1.27] 45/111 d 17-12 w -11 m +2.84 no3 +1.18
+book won last10>=0.6 -> sell +10, stop -10       +1.48 [+0.90 +0.58] 45/112 d 18-11 w -22 m +3.37 no3 +1.13
+spread>.2 -> after +10 keep +3                   +1.47 [+0.92 +0.55] 43/111 d 20-9 w -22 m +3.00 no3 +1.02
+after a loss -> sell +10, stop -10               +1.47 [+0.60 +0.87] 49/113 d 19-10 w -22 m +3.19 no3 +1.10
+choppy minutes>.55 -> after +10 keep +3          +1.47 [+0.68 +0.78] 45/111 d 17-12 w -14 m +3.24 no3 +1.17
+weekday 4 -> sell +10, stop -10                  +1.46 [+0.24 +1.22] 48/112 d 18-11 w -22 m +2.90 no3 +1.11
+after a loss -> sell +8, stop -10                +1.46 [+0.75 +0.71] 48/113 d 18-11 w -23 m +3.21 no3 +1.11
+er>.2 -> sell +10, stop -10                      +1.46 [+0.48 +0.98] 47/112 d 18-11 w -15 m +3.69 no3 +1.11
+gave back>8 from peak>5 -> sell +15, stop -10    +1.45 [+0.39 +1.06] 48/111 d 17-12 w -12 m +3.23 no3 +1.15
+big gap>100 -> after +10 keep +3                 +1.45 [+0.48 +0.97] 45/112 d 17-12 w -11 m +3.43 no3 +1.15
+two losses running -> sell +5, stop -10          +1.45 [+0.38 +1.07] 48/112 d 16-13 w -11 m +3.32 no3 +1.20
+spread>.2 -> sell +15, stop -10                  +1.44 [+0.49 +0.95] 47/111 d 18-11 w -11 m +3.31 no3 +1.09
+with vwap -> after +10 keep +3                   +1.44 [+0.56 +0.88] 42/112 d 18-11 w -20 m +3.51 no3 +1.09
+directional -> sell +8, stop -10                 +1.43 [+0.64 +0.78] 46/111 d 18-11 w -14 m +2.73 no3 +1.13
+recent same more -> sell +10, stop -10           +1.42 [+0.22 +1.21] 45/112 d 18-11 w -22 m +3.07 no3 +1.10
+with vwap -> sell +8, stop -10                   +1.42 [+0.28 +1.14] 41/113 d 19-10 w -23 m +2.90 no3 +1.02
+two losses running -> sell +10, stop -10         +1.40 [+0.29 +1.12] 49/112 d 17-12 w -15 m +3.29 no3 +1.10
+range<0.8 -> after +10 keep +3                   +1.40 [+0.20 +1.20] 47/111 d 17-12 w -14 m +3.28 no3 +1.10
+book won last6>=0.5 -> sell +10, stop -10        +1.39 [+0.84 +0.56] 45/113 d 19-10 w -22 m +2.78 no3 +0.99
+directional -> after +10 keep +3                 +1.39 [+0.63 +0.76] 47/111 d 18-11 w -14 m +3.11 no3 +1.04
+yesterday won -> sell +10, stop -10              +1.39 [+0.57 +0.81] 43/111 d 18-11 w -22 m +2.63 no3 +1.07
+live same more -> sell +10, stop -10             +1.39 [+0.27 +1.12] 45/111 d 19-10 w -22 m +2.62 no3 +0.99
+against vwap -> sell +8, stop -10                +1.38 [+0.76 +0.62] 48/111 d 17-12 w -11 m +2.68 no3 +1.08
+switch K10                                       +1.36 [+0.83 +0.52] 44/111 d 18-11 w -20 m +3.11 no3 +1.01
+breadth>.5 -> sell +10, stop -10                 +1.35 [+0.35 +1.00] 46/111 d 17-12 w -15 m +2.94 no3 +1.05
+ladder own,own,10,5                              +1.35 [+0.47 +0.88] 41/112 d 16-13 w -11 m +2.81 no3 +1.11
+choppy minutes>.55 -> sell +15, stop -10         +1.35 [+0.31 +1.04] 47/111 d 17-12 w -15 m +3.49 no3 +1.07
+dampen -> sell +8, stop -10                      +1.35 [+0.39 +0.95] 47/112 d 18-11 w -14 m +2.97 no3 +1.00
+first trade only -> sell +10, stop -10           +1.34 [+0.34 +1.01] 47/111 d 16-13 w -11 m +2.91 no3 +1.09
+weekday 3 -> sell +10, stop -10                  +1.34 [+0.42 +0.92] 48/111 d 18-11 w -11 m +3.17 no3 +0.99
+round 50 ahead<15 -> sell +8, stop -10           +1.32 [+0.20 +1.12] 45/111 d 17-12 w -24 m +2.95 no3 +1.02
+not dampen -> sell +8, stop -10                  +1.32 [+0.53 +0.79] 42/112 d 17-12 w -23 m +2.59 no3 +1.04
+last trade died <5m -> sell +10, stop -10        +1.31 [+0.45 +0.86] 49/112 d 18-11 w -22 m +3.14 no3 +0.96
+range<0.8 -> sell +10, stop -10                  +1.30 [-0.05 +1.35] 47/111 d 16-13 w -22 m +2.77 no3 +1.05
+last trade died <5m -> sell +8, stop -10         +1.29 [+0.52 +0.78] 48/112 d 17-12 w -23 m +3.17 no3 +0.99
+switch exit on loss own/10                       +1.29 [+0.57 +0.72] 44/112 d 17-12 w -22 m +3.18 no3 +1.04
+with day -> sell +10, stop -10                   +1.28 [+0.45 +0.83] 43/111 d 17-12 w -15 m +2.82 no3 +1.03
+paper losing>0.55 -> sell +10, stop -10          +1.27 [+0.38 +0.89] 47/112 d 19-10 w -22 m +2.57 no3 +0.91
+near day extreme<15 -> after +10 keep +3         +1.26 [+0.36 +0.90] 46/111 d 17-12 w -13 m +3.33 no3 +0.96
+recent same more -> sell +8, stop -10            +1.26 [+0.29 +0.97] 43/112 d 18-11 w -16 m +2.75 no3 +0.91
+range<1 -> after +10 keep +3                     +1.24 [+0.21 +1.03] 46/111 d 17-12 w -14 m +3.31 no3 +0.94
+yesterday won -> sell +8, stop -10               +1.23 [+0.64 +0.59] 41/111 d 18-11 w -16 m +2.21 no3 +0.88
+few big wins<0.15 -> sell +10, stop -10          +1.21 [+0.27 +0.93] 44/113 d 18-11 w -22 m +2.48 no3 +0.86
+two losses running -> wait for +10, stop -30     +1.21 [+0.09 +1.12] 49/111 d 17-12 w -35 m +3.09 no3 +0.91
+small gap<100 -> sell +10, stop -10              +1.20 [+0.36 +0.84] 46/112 d 18-11 w -22 m +2.72 no3 +0.88
+straddle since open>=-5 -> sell +10, stop -10    +1.19 [+0.57 +0.62] 47/112 d 17-12 w -11 m +2.46 no3 +0.89
+dampen -> after +10 keep +3                      +1.19 [+0.37 +0.82] 47/112 d 17-12 w -14 m +3.22 no3 +0.89
+breadth>.5 -> after +10 keep +3                  +1.19 [+0.43 +0.76] 46/111 d 16-13 w -20 m +3.08 no3 +0.94
+breadth>.5 -> sell +8, stop -10                  +1.18 [+0.33 +0.85] 45/111 d 16-13 w -16 m +2.75 no3 +0.98
+first trade only -> after +10 keep +3            +1.16 [+0.37 +0.79] 47/111 d 17-12 w -14 m +2.83 no3 +0.86
+yesterday won -> after +10 keep +3               +1.16 [+0.71 +0.45] 43/111 d 17-12 w -20 m +2.81 no3 +0.86
+big gap>50 -> after +10 keep +3                  +1.15 [+0.50 +0.66] 44/112 d 17-12 w -20 m +2.80 no3 +0.85
+turned side -> sell +8, stop -10                 +1.14 [+0.38 +0.76] 49/113 d 18-11 w -23 m +2.69 no3 +0.79
+spread>.2 -> sell +10, stop -10                  +1.14 [+0.51 +0.63] 44/112 d 17-12 w -22 m +2.60 no3 +0.88
+big gap>50 -> sell +8, stop -10                  +1.10 [+0.35 +0.75] 44/113 d 19-10 w -23 m +2.03 no3 +0.70
+crowd -> sell +10, stop -10                      +1.09 [+0.45 +0.65] 46/113 d 16-13 w -22 m +2.71 no3 +0.89
+straddle<1.2% of spot -> wait for +10, stop -30  +1.07 [+0.33 +0.74] 35/105 d 17-12 w -41 m +3.35 no3 +1.05
+choppy minutes>.55 -> sell +10, stop -10         +1.05 [+0.21 +0.84] 45/111 d 15-14 w -22 m +3.22 no3 +1.00
+first trade only -> sell +8, stop -10            +1.05 [+0.15 +0.90] 47/111 d 15-14 w -11 m +2.57 no3 +0.85
+with day -> sell +8, stop -10                    +1.03 [+0.43 +0.60] 42/111 d 18-11 w -16 m +2.25 no3 +0.68
+weekday 2 -> wait for +10, stop -30              +1.03 [+0.11 +0.92] 44/106 d 18-11 w -46 m +2.70 no3 +0.68
+book won last10>=0.5 -> sell +10, stop -10       +1.01 [+0.45 +0.56] 45/113 d 17-12 w -22 m +2.80 no3 +0.71
+choppy minutes>.55 -> sell +8, stop -10          +1.00 [+0.26 +0.74] 44/111 d 15-14 w -16 m +3.17 no3 +0.87
+range<1 -> sell +10, stop -10                    +0.98 [+0.07 +0.91] 47/112 d 17-12 w -22 m +2.49 no3 +0.68
+range<1 -> sell +8, stop -10                     +0.98 [+0.26 +0.72] 45/112 d 18-11 w -23 m +2.31 no3 +0.63
+crowd -> after +10 keep +3                       +0.97 [+0.39 +0.58] 45/112 d 17-12 w -22 m +2.79 no3 +0.67
+recent same more -> after +10 keep +3            +0.97 [+0.03 +0.94] 45/112 d 17-12 w -20 m +2.83 no3 +0.67
+live same more -> sell +8, stop -10              +0.96 [+0.10 +0.86] 44/111 d 17-12 w -24 m +2.09 no3 +0.66
+live same more -> after +10 keep +3              +0.91 [+0.12 +0.79] 45/111 d 16-13 w -20 m +2.45 no3 +0.66
+spread>.2 -> sell +8, stop -10                   +0.82 [+0.42 +0.40] 43/112 d 17-12 w -23 m +2.22 no3 +0.58
+straddle since open>=-10 -> sell +10, stop -10   +0.77 [+0.21 +0.56] 47/113 d 17-12 w -22 m +1.84 no3 +0.47
+paper losing>0.55 -> stop -5                     +0.73 [+0.56 +0.17] 62/112 d 17-12 w -17 m +2.47 no3 +0.43
+small gap<100 -> sell +8, stop -10               +0.73 [+0.17 +0.56] 45/112 d 17-12 w -23 m +2.24 no3 +0.43
+crowd -> sell +8, stop -10                       +0.66 [+0.35 +0.31] 45/113 d 17-12 w -23 m +2.14 no3 +0.44
+weekday 3 -> wait for +10, stop -30              -0.58 [-0.75 +0.17] 46/107 d 14-15 w -40 m +1.45 no3 -0.73

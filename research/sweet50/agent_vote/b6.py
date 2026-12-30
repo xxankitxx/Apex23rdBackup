@@ -1,0 +1,16 @@
+exec(open('D:/ApexOptions/research/sweet50/agent_vote/b5.py').read().split('C("lead_ok + quiet3"')[0])
+import numpy as np
+def splitnow(v,x): return not any(y.rr!=x.rr for y in v.s.sigs)
+def side45(v,x): w=lambda rr:np.mean([y.r>0 for y in v.ended(rr,45)] or [.5]); return w(x.rr)>=w(opp(x.rr))
+qr=lambda q,r,m=5:AND(quiet(q,m),rise(r))
+C("quiet3 rise3 + pair split veto",qr(3,3),both(AND(lead_ok,splitnow)))
+C("quiet3 rise3 + pair side45",qr(3,3),both(AND(lead_ok,side45)))
+for b in("c20_9y","c20_9x","c20_9v","pm_c20_9y","edge_bracket_only"): C(f"quiet3 rise3 seat {b}",qr(3,3),who=b)
+for q,r in((3,2),(4,3),(2,3),(3,4),(4,2)): C(f"quiet{q} rise{r}",qr(q,r))
+C("quiet3 OR rise3",OR(quiet(),rise(3)))
+C("quiet10 rise2",AND(quiet(3,10),rise(2)))
+def defect(v,x,m=10):
+    L=v.at(m); a={fam(y.book) for y in L if y.rr!=x.rr}-{fam(y.book) for y in L if y.rr==x.rr}; return len(a&(v.lf(x.rr)-v.lf(opp(x.rr))))
+for k in(1,2): S(f"defectors>={k}",lambda v,x,k=k:defect(v,x)>=k)
+for k in(4,6): S(f"attendance>={k}",lambda v,x,k=k:len(v.lf("CE")|v.lf("PE"))>=k)
+S("minutes held ballot",lambda v,x:sum(v.s.t-y.i for y in v.lv(x.rr))>2*sum(v.s.t-y.i for y in v.lv(opp(x.rr))))

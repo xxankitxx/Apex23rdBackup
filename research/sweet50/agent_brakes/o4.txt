@@ -1,0 +1,62 @@
+T target=yesterday-based                       +3.28 [+1.30 +1.98] lost  51/114 45% days 21+  9- q 0 worst  -23 Rs +6.86 no3 +4.29
+P one rest at first win till 60m               +2.71 [+1.68 +1.03] lost  29/ 78 37% days 22+  7- q 1 worst  -11 Rs +3.46 no3 +2.20
+P recovered -> +10 only                        +2.64 [+1.13 +1.52] lost  30/ 78 38% days 20+  9- q 1 worst  -11 Rs +3.33 no3 +2.20
+P after win wait for pair paper loss           +2.64 [+1.26 +1.38] lost  23/ 66 35% days 21+  8- q 1 worst  -11 Rs +3.49 no3 +2.16
+P after win wait any-book tide turn            +2.48 [+1.39 +1.09] lost  28/ 71 39% days 20+  9- q 1 worst  -11 Rs +3.45 no3 +2.03
+P ahead: only with morning trend               +2.37 [+1.03 +1.34] lost  38/ 97 39% days 19+ 10- q 1 worst  -11 Rs +3.86 no3 +1.98
+P after win need more friends than foes        +2.28 [+1.00 +1.27] lost  39/ 96 41% days 22+  7- q 1 worst  -11 Rs +3.46 no3 +1.73
+P straddle: after win need expansion           +2.24 [+0.91 +1.33] lost  23/ 61 38% days 21+  8- q 1 worst  -11 Rs +3.01 no3 +1.76
+P ahead: only against day move                 +2.24 [+1.01 +1.23] lost  26/ 66 39% days 23+  6- q 1 worst  -11 Rs +2.55 no3 +1.71
+T after win need more friends than foes        +2.22 [+1.23 +0.99] lost  89/183 49% days 19+ 11- q 0 worst  -73 Rs +9.69 no3 +4.23
+P recovered -> stop                            +2.21 [+1.13 +1.08] lost  39/ 93 42% days 23+  6- q 1 worst  -11 Rs +3.77 no3 +1.61
+P stop at +5 after 11                          +2.21 [+1.13 +1.08] lost  37/ 89 42% days 20+  9- q 1 worst  -11 Rs +3.38 no3 +1.76
+P target=median past best                      +2.15 [+0.86 +1.29] lost  25/ 66 38% days 19+ 10- q 1 worst  -11 Rs +2.65 no3 +2.02
+P dead zone reverse: 0<pnl<8 go                +2.14 [+0.75 +1.39] lost  23/ 61 38% days 20+  9- q 1 worst  -11 Rs +2.59 no3 +1.96
+T after loss need friends>foes                 +2.14 [+1.27 +0.87] lost  86/174 49% days 19+ 11- q 0 worst  -54 Rs +8.39 no3 +3.55
+P quick win done                               +2.09 [+0.96 +1.13] lost  24/ 62 39% days 21+  8- q 1 worst  -11 Rs +2.61 no3 +1.69
+P time in market 60                            +2.05 [+0.97 +1.08] lost  41/ 95 43% days 19+ 10- q 1 worst  -11 Rs +3.28 no3 +1.67
+P exit chases goal15                           +1.94 [+0.91 +1.03] lost  22/ 62 35% days 20+  9- q 1 worst  -14 Rs +2.39 no3 +1.86
+P near eq: day wins by exits                   +1.90 [+0.67 +1.23] lost  44/111 40% days 17+ 12- q 1 worst  -11 Rs +3.29 no3 +1.67
+P both sides won                               +1.89 [+0.69 +1.20] lost  43/100 43% days 20+  9- q 1 worst  -11 Rs +3.65 no3 +1.44
+P noon settle: after 12 stop if green          +1.89 [+0.90 +0.99] lost  39/ 88 44% days 21+  8- q 1 worst  -11 Rs +2.92 no3 +1.39
+P cushion: pnl>10 trade only                   +1.82 [+1.01 +0.82] lost  29/ 74 39% days 23+  6- q 1 worst  -11 Rs +3.38 no3 +1.22
+P tight when up: after+10keep3                 +1.82 [+0.58 +1.25] lost  45/111 41% days 18+ 11- q 1 worst  -11 Rs +3.66 no3 +1.47
+P target=yesterday-based                       +1.70 [+0.73 +0.97] lost  39/ 89 44% days 18+ 11- q 1 worst  -11 Rs +2.48 no3 +1.38
+P slow loss long rest                          +1.56 [+0.48 +1.08] lost  46/103 45% days 17+ 12- q 1 worst  -15 Rs +2.95 no3 +1.27
+P straddle: after win need contraction         +1.55 [+0.60 +0.95] lost  42/100 42% days 18+ 11- q 1 worst  -11 Rs +3.71 no3 +1.20
+P ahead need slower 1/hr                       +1.55 [+0.36 +1.18] lost  38/ 90 42% days 18+ 11- q 1 worst  -11 Rs +2.88 no3 +1.22
+P both books/any two won                       +1.50 [+0.58 +0.92] lost  41/ 92 45% days 18+ 11- q 1 worst  -11 Rs +2.98 no3 +1.15
+T after win wait for pair paper loss           +1.27 [+0.67 +0.60] lost  45/ 97 46% days 20+ 10- q 0 worst  -63 Rs +5.47 no3 +1.60
+P fast loss long rest                          +1.16 [+0.57 +0.59] lost  45/101 45% days 17+ 12- q 1 worst  -11 Rs +3.02 no3 +0.86
+T after win wait any-book tide turn            +1.13 [+1.01 +0.12] lost  79/154 51% days 21+  9- q 0 worst  -85 Rs +4.81 no3 +1.28
+T after 2 losses wait for pair paper win       +0.94 [+0.39 +0.55] lost  69/139 50% days 17+ 13- q 0 worst  -36 Rs +6.14 no3 +1.69
+P after loss need friends>foes                 +0.64 [+0.20 +0.45] lost  45/ 96 47% days 15+ 14- q 1 worst  -22 Rs +2.38 no3 +0.46
+P after 2 losses wait for pair paper win       +0.53 [-0.43 +0.96] lost  48/102 47% days 14+ 15- q 1 worst  -20 Rs +2.39 no3 +0.38
+
+T recovered -> +10 only                        +3.66 [+1.86 +1.80] lost  47/109 43% days 22+  8- q 0 worst  -23 Rs +6.43 no3 +3.94
+T target=median past best                      +3.40 [+1.57 +1.82] lost  40/ 92 43% days 23+  7- q 0 worst  -23 Rs +5.01 no3 +3.13
+T dead zone reverse: 0<pnl<8 go                +3.36 [+1.58 +1.78] lost  37/ 84 44% days 24+  6- q 0 worst  -23 Rs +4.93 no3 +3.04
+T quick win done                               +2.58 [+1.13 +1.45] lost  37/ 81 46% days 21+  9- q 0 worst  -23 Rs +5.86 no3 +3.05
+T exit chases goal15                           +2.38 [+1.11 +1.27] lost  31/ 86 36% days 23+  7- q 0 worst  -23 Rs +2.73 no3 +2.15
+T cushion: pnl>10 trade only                   +2.22 [+1.08 +1.14] lost  62/132 47% days 26+  4- q 0 worst  -23 Rs +8.47 no3 +2.54
+T ahead: only with morning trend               +2.13 [+1.33 +0.79] lost  90/179 50% days 21+  9- q 0 worst  -72 Rs +6.51 no3 +3.36
+T stop at +5 after 11                          +2.08 [+1.22 +0.85] lost  74/143 52% days 22+  8- q 0 worst  -76 Rs +5.56 no3 +2.36
+T fast loss long rest                          +2.06 [+1.45 +0.61] lost  86/174 49% days 19+ 11- q 0 worst  -23 Rs +6.89 no3 +2.94
+T both books/any two won                       +1.95 [+1.28 +0.66] lost  86/168 51% days 21+  9- q 0 worst  -76 Rs +8.46 no3 +3.90
+T near eq: day wins by exits                   +1.83 [+1.43 +0.41] lost 107/233 46% days 19+ 11- q 0 worst  -76 Rs +6.48 no3 +2.26
+T slow loss long rest                          +1.77 [+1.33 +0.44] lost 101/205 49% days 19+ 11- q 0 worst  -80 Rs +9.41 no3 +3.39
+T one rest at first win till 60m               +1.68 [+1.79 -0.11] lost  81/168 48% days 20+ 10- q 0 worst  -56 Rs +8.00 no3 +2.66
+T ahead need slower 1/hr                       +1.62 [+0.89 +0.74] lost  81/161 50% days 19+ 11- q 0 worst  -67 Rs +6.74 no3 +2.48
+T straddle: after win need contraction         +1.62 [+1.00 +0.63] lost 103/206 50% days 18+ 12- q 0 worst  -76 Rs +8.44 no3 +3.67
+T straddle: after win need expansion           +1.55 [+1.30 +0.24] lost  60/118 51% days 21+  9- q 0 worst  -84 Rs +6.32 no3 +1.63
+T tight when up: after+10keep3                 +1.38 [+1.24 +0.13] lost 101/224 45% days 18+ 12- q 0 worst  -76 Rs +8.19 no3 +3.26
+T noon settle: after 12 stop if green          +1.37 [+0.60 +0.77] lost  86/159 54% days 22+  8- q 0 worst  -76 Rs +5.59 no3 +2.18
+T both sides won                               +1.36 [+0.41 +0.95] lost  75/143 52% days 19+ 11- q 0 worst  -59 Rs +5.60 no3 +2.60
+T recovered -> stop                            +1.34 [+1.29 +0.04] lost  83/156 53% days 22+  8- q 0 worst  -76 Rs +4.35 no3 +2.17
+T time in market 60                            +1.26 [+0.89 +0.37] lost  85/160 53% days 21+  9- q 0 worst  -76 Rs +5.18 no3 +1.59
+T ahead: only against day move                 +0.26 [+0.64 -0.38] lost  78/145 54% days 21+  9- q 0 worst  -79 Rs +4.31 no3 +0.26
+
+
+real	5m7.862s
+user	0m0.312s
+sys	0m0.638s

@@ -1,0 +1,41 @@
+pair-only rules with a fair older test: 162 | fewer losing days AND lower loss rate AND more money in ALL THREE sets: 13
+LIVE PAIR                                      days lost  11/ 29 trades  48/ 111  43 % Rs +3.60 worst -11 || days lost   6/ 18 trades  31/  65  48 % Rs +1.21 worst -22 || days lost 263/468 trades 867/1455  60 % Rs -1.69 worst -49
+exits: nobody agrees                           days lost   8/ 29 trades  47/ 111  42 % Rs +3.99 worst -12 || days lost   3/ 18 trades  29/  65  45 % Rs +2.32 worst -22 || days lost 241/468 trades 843/1468  57 % Rs -0.37 worst -51
+      gain a day over the pair: older +0.28 % (90 % range -0.40 to +0.98), recent 48 +3.11 (+0.73 to +5.64) | on random entries: days lost 24 against 23, Rs +0.15 against +1.56
+      If fewer than three other books agree with the signal, sell at +15 %; otherwise normal.
+record: rest + objection + usual good day      days lost   7/ 27 trades  27/  74  36 % Rs +3.75 worst -11 || days lost   4/ 18 trades  16/  40  40 % Rs +1.61 worst -22 || days lost 220/407 trades 474/ 812  58 % Rs +0.46 worst -49
+      gain a day over the pair: older +0.46 % (90 % range -0.80 to +1.69), recent 48 +1.12 (-2.77 to +4.60) | on random entries: days lost 19 against 23, Rs +0.27 against +1.56
+      Rest after two bad days, refuse while a good-list book is open on the other side, and stop at the usual good day. Starts after 3 sessions.
+today: pair leaves once up 10                  days lost   9/ 29 trades  27/  74  36 % Rs +3.91 worst -11 || days lost   4/ 18 trades  23/  51  45 % Rs +1.55 worst -22 || days lost 238/468 trades 700/1182  59 % Rs +0.80 worst -49
+      gain a day over the pair: older +0.53 % (90 % range -0.42 to +1.49), recent 48 +1.33 (-3.38 to +5.71) | on random entries: days lost 18 against 23, Rs +2.05 against +1.56
+      The live pair trades as usual until its own finished paper trades today add up to +10 % or more; then it leaves for the day.
+learn: after-the-last-trade habit              days lost   8/ 29 trades  38/  91  42 % Rs +3.77 worst -11 || days lost   4/ 15 trades  21/  50  42 % Rs +2.01 worst -22 || days lost 207/372 trades 352/ 598  59 % Rs -0.42 worst -49
+      gain a day over the pair: older +0.27 % (90 % range -1.09 to +1.65), recent 48 +2.00 (-0.43 to +4.50) | on random entries: days lost 23 against 23, Rs +1.42 against +1.56
+      Refuse when this book, after a last pair trade with the same result and the same or other side, has lost on average (shrunk).
+exits: COMBO climb out, then protect           days lost   7/ 29 trades  41/ 111  37 % Rs +4.09 worst -11 || days lost   4/ 18 trades  27/  66  41 % Rs +2.15 worst -22 || days lost 238/468 trades 809/1465  55 % Rs +0.18 worst -49
+      gain a day over the pair: older +0.40 % (90 % range -0.34 to +1.12), recent 48 +2.97 (+0.21 to +5.68) | on random entries: days lost 21 against 23, Rs +0.47 against +1.56
+      Day below zero: the smallest target (5, 8, 10, 15 %) that brings it back above +1 %. Day +5 % or more: sell at +8 %. Otherwise normal.
+exits: the pair is cold this week              days lost   9/ 29 trades  47/ 111  42 % Rs +3.94 worst -11 || days lost   4/ 18 trades  29/  65  45 % Rs +1.56 worst -22 || days lost 244/468 trades 851/1465  58 % Rs +0.19 worst -51
+      gain a day over the pair: older +0.40 % (90 % range -0.18 to +1.01), recent 48 +1.42 (-0.24 to +3.31) | on random entries: days lost 24 against 23, Rs +0.48 against +1.56
+      If the two books together averaged less than +2 % a trade over the last five sessions, sell at +15 %; otherwise normal.
+exits: calm index                              days lost   7/ 29 trades  47/ 111  42 % Rs +4.12 worst -15 || days lost   4/ 18 trades  29/  66  44 % Rs +2.15 worst -22 || days lost 241/468 trades 843/1468  57 % Rs -0.37 worst -51
+      gain a day over the pair: older +0.28 % (90 % range -0.44 to +0.98), recent 48 +3.05 (+0.94 to +5.22) | on random entries: days lost 24 against 23, Rs +0.63 against +1.56
+      If the 15-minute volatility of the index is under 12, sell at +15 %; otherwise normal.
+exits: the book has few big winners lately     days lost   8/ 29 trades  47/ 111  42 % Rs +3.96 worst -11 || days lost   4/ 18 trades  29/  66  44 % Rs +1.70 worst -22 || days lost 244/468 trades 847/1467  58 % Rs -0.96 worst -51
+      gain a day over the pair: older +0.16 % (90 % range -0.52 to +0.85), recent 48 +1.77 (-0.34 to +3.88) | on random entries: days lost 24 against 23, Rs +0.15 against +1.56
+      If fewer than 35 % of the book's last 12 trades on earlier days made 15 % or more, sell at +15 %; otherwise normal.
+exits: keep the exit that won, change it after days lost   8/ 29 trades  47/ 111  42 % Rs +3.63 worst -11 || days lost   4/ 18 trades  28/  65  43 % Rs +2.02 worst -22 || days lost 253/468 trades 853/1462  58 % Rs -0.69 worst -49
+      gain a day over the pair: older +0.21 % (90 % range -0.32 to +0.76), recent 48 +1.75 (-0.07 to +3.64) | on random entries: days lost 23 against 23, Rs +0.74 against +1.56
+      Two exits, normal and sell at +15 %: stay with the one in use while it wins, change to the other after each losing trade, carried over to the next day.
+exits: quick sale once the day is 5 % up       days lost   9/ 29 trades  42/ 111  38 % Rs +4.06 worst -11 || days lost   5/ 18 trades  27/  66  41 % Rs +1.92 worst -22 || days lost 254/468 trades 817/1462  56 % Rs +0.38 worst -49
+      gain a day over the pair: older +0.44 % (90 % range -0.25 to +1.13), recent 48 +2.42 (+0.07 to +5.01) | on random entries: days lost 23 against 23, Rs +1.00 against +1.56
+      When the account is already +5 % or more on the day, sell the next trades at +8 %; otherwise normal.
+exits: COMBO weak push half stop, then protect days lost   5/ 29 trades  46/ 111  41 % Rs +4.44 worst -10 || days lost   5/ 18 trades  31/  66  47 % Rs +1.52 worst -19 || days lost 254/468 trades 817/1462  56 % Rs +0.38 worst -49
+      gain a day over the pair: older +0.44 % (90 % range -0.26 to +1.13), recent 48 +2.40 (-0.43 to +5.10) | on random entries: days lost 25 against 23, Rs +0.40 against +1.56
+      Index moved under 15 points in five minutes: risk 5 %. Else, day +5 % or more: sell at +8 %. Otherwise normal.
+exits: one exit per book                       days lost   9/ 29 trades  47/ 111  42 % Rs +3.91 worst -12 || days lost   4/ 18 trades  30/  65  46 % Rs +1.99 worst -22 || days lost 249/468 trades 858/1459  59 % Rs -1.49 worst -49
+      gain a day over the pair: older +0.04 % (90 % range -0.49 to +0.56), recent 48 +2.27 (+0.12 to +4.69) | on random entries: days lost 24 against 23, Rs +0.74 against +1.56
+      Pullback trades normal; Opening range trades sold at +15 %.
+brakes: ahead: take 10                         days lost  10/ 29 trades  43/ 111  39 % Rs +4.16 worst -11 || days lost   5/ 18 trades  29/  66  44 % Rs +1.69 worst -22 || days lost 258/468 trades 837/1461  57 % Rs +0.05 worst -49
+      gain a day over the pair: older +0.37 % (90 % range -0.27 to +1.01), recent 48 +2.17 (+0.03 to +4.62) | on random entries: days lost 21 against 23, Rs +1.51 against +1.56
+      Live pair only; when the day is over +5 % sell at +10 %, otherwise the book's own exit.
