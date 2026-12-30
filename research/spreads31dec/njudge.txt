@@ -1,0 +1,174 @@
+{'open': (250, 'nights', 68, 'expiries'), 'hidden': (119, 'nights', 32, 'expiries'), 'quotes': (37, 'nights', 10, 'expiries'), 'o2': (250, 'nights', 68, 'expiries'), 'h2': (119, 'nights', 32, 'expiries')}
+PASS credit 50/100, day with at 10:00, any day, out expiry 15:20, no target, stop 100 %
+        open    trades lost  29/ 85  34 % | Rs  +119,468 | usual win +4,630 loss  -4,822 worst  -6,800
+        hidden  trades lost  18/ 39  46 % | Rs   +19,040 | usual win +5,201 loss  -5,010 worst  -6,844
+        quotes  trades lost   5/ 11  45 % | Rs    +6,002 | usual win +4,887 loss  -4,664 worst  -6,312
+        double gap: open +115,336 hidden +19,708
+     credit 50/100, day with at 10:00, any day, volatility down, out expiry 15:20, no target, stop 100 %
+        open    trades lost  23/ 71  32 % | Rs  +109,352 | usual win +4,522 loss  -4,682 worst  -6,140
+        hidden  trades lost  14/ 31  45 % | Rs   +12,799 | usual win +4,979 loss  -5,132 worst  -6,370
+        quotes  trades lost   5/  9  56 % | Rs    -8,476 | usual win +4,743 loss  -5,489 worst  -6,312
+        double gap: open +97,853 hidden +12,306
+     credit 50/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 100 %
+        open    trades lost   3/ 31  10 % | Rs   +43,116 | usual win +2,068 loss  -4,932 worst  -6,050
+        hidden  trades lost   6/ 14  43 % | Rs   -21,069 | usual win +1,234 loss  -5,157 worst  -6,376
+        quotes  trades lost   1/  6  17 % | Rs    +2,768 | usual win +1,859 loss  -6,528 worst  -6,528
+        double gap: open +41,681 hidden -28,397
+     credit 50/100, 5 days against at 10:00, 3+ sessions left, volatility up, out second day 15:15, take 25 %, stop 100 %
+        open    trades lost   3/ 30  10 % | Rs   +38,870 | usual win +1,849 loss  -3,684 worst  -6,165
+        hidden  trades lost   7/ 13  54 % | Rs   -27,521 | usual win +1,525 loss  -5,239 worst  -6,444
+        quotes  trades lost   1/  6  17 % | Rs    +2,842 | usual win +1,783 loss  -6,072 worst  -6,072
+        double gap: open +30,288 hidden -28,427
+     credit 0/100, 5 days against at 10:00, 3+ sessions left, volatility up, out second day 15:15, take 25 %, stop 100 %
+        open    trades lost   4/ 30  13 % | Rs   +40,696 | usual win +2,008 loss  -2,876 worst  -5,470
+        hidden  trades lost   7/ 13  54 % | Rs   -28,357 | usual win +1,544 loss  -5,374 worst  -6,393
+        quotes  trades lost   1/  6  17 % | Rs    +3,977 | usual win +1,997 loss  -6,007 worst  -6,007
+        double gap: open +38,942 hidden -29,261
+     credit 100/100, day with at 10:00, any day, volatility down, out expiry 15:20, no target, stop 100 %
+        open    trades lost  23/ 72  32 % | Rs   +90,417 | usual win +3,815 loss  -4,196 worst  -5,333
+        hidden  trades lost  15/ 32  47 % | Rs    -1,267 | usual win +4,328 loss  -4,989 worst  -7,976
+        quotes  trades lost   5/ 10  50 % | Rs    -3,322 | usual win +4,145 loss  -4,810 worst  -6,189
+        double gap: open +88,236 hidden -2,712
+     credit 100/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 100 %
+        open    trades lost   3/ 32   9 % | Rs   +39,290 | usual win +1,797 loss  -4,270 worst  -5,233
+        hidden  trades lost   7/ 14  50 % | Rs   -25,727 | usual win +1,288 loss  -4,964 worst  -6,404
+        quotes  trades lost   2/  6  33 % | Rs    -4,883 | usual win +1,717 loss  -5,876 worst  -6,937
+        double gap: open +38,887 hidden -26,757
+     credit 0/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 100 %
+        open    trades lost   3/ 31  10 % | Rs   +46,288 | usual win +2,252 loss  -5,586 worst  -6,434
+        hidden  trades lost   6/ 13  46 % | Rs   -23,102 | usual win +1,494 loss  -5,593 worst  -6,167
+        quotes  trades lost   1/  6  17 % | Rs    +3,363 | usual win +1,947 loss  -6,373 worst  -6,373
+        double gap: open +38,961 hidden -23,326
+     credit 0/100, 30 min against at 13:00, 2 sessions left, volatility down, out expiry 15:20, no target, stop 50 %
+        open    trades lost  16/ 40  40 % | Rs   +82,279 | usual win +5,397 loss  -2,953 worst  -5,112
+        hidden  trades lost  18/ 25  72 % | Rs   -28,756 | usual win +5,440 loss  -3,713 worst  -5,666
+        quotes  trades lost   7/  9  78 % | Rs    -8,262 | usual win +5,644 loss  -2,793 worst  -3,611
+        double gap: open +81,039 hidden -28,863
+     credit 0/100, 30 min against at 13:00, 2 sessions left, volatility down, out second day 15:15, no target, stop 50 %
+        open    trades lost  16/ 40  40 % | Rs   +81,530 | usual win +5,366 loss  -2,953 worst  -5,112
+        hidden  trades lost  18/ 25  72 % | Rs   -28,378 | usual win +5,494 loss  -3,713 worst  -5,666
+        quotes  trades lost   7/  9  78 % | Rs    -8,262 | usual win +5,644 loss  -2,793 worst  -3,611
+        double gap: open +80,284 hidden -28,485
+     credit 100/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 50 %
+        open    trades lost   6/ 32  19 % | Rs   +35,322 | usual win +1,856 loss  -2,156 worst  -3,195
+        hidden  trades lost   9/ 15  60 % | Rs   -17,710 | usual win +1,146 loss  -2,732 worst  -4,910
+        quotes  trades lost   3/  7  43 % | Rs    -5,505 | usual win +1,666 loss  -4,056 worst  -6,937
+        double gap: open +35,419 hidden -18,207
+     credit 50/100, 30 min against at 13:00, 2 sessions left, volatility down, out second day 15:15, no target, stop 50 %
+        open    trades lost  15/ 40  38 % | Rs   +64,969 | usual win +4,120 loss  -2,535 worst  -5,176
+        hidden  trades lost  18/ 25  72 % | Rs   -31,201 | usual win +4,697 loss  -3,560 worst  -5,152
+        quotes  trades lost   6/  9  67 % | Rs    -8,449 | usual win +3,377 loss  -3,097 worst  -4,733
+        double gap: open +64,635 hidden -33,187
+     credit 50/100, 30 min against at 13:00, 2 sessions left, volatility down, out expiry 15:20, no target, stop 50 %
+        open    trades lost  15/ 40  38 % | Rs   +64,956 | usual win +4,120 loss  -2,535 worst  -5,176
+        hidden  trades lost  18/ 25  72 % | Rs   -31,401 | usual win +4,668 loss  -3,560 worst  -5,152
+        quotes  trades lost   6/  9  67 % | Rs    -8,436 | usual win +3,381 loss  -3,097 worst  -4,733
+        double gap: open +64,629 hidden -33,391
+     debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, no target, no stop
+        open    trades lost  10/ 33  30 % | Rs   +57,942 | usual win +3,129 loss  -1,402 worst  -3,396
+        hidden  trades lost  10/ 16  62 % | Rs    -8,542 | usual win +2,178 loss  -2,161 worst  -5,131
+        quotes  trades lost   4/  8  50 % | Rs    -8,715 | usual win +1,140 loss  -3,319 worst  -7,381
+        double gap: open +54,927 hidden -10,070
+     debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, no target, stop 50 %
+        open    trades lost  10/ 33  30 % | Rs   +57,942 | usual win +3,129 loss  -1,402 worst  -3,396
+        hidden  trades lost  10/ 16  62 % | Rs    -8,542 | usual win +2,178 loss  -2,161 worst  -5,131
+        quotes  trades lost   4/  8  50 % | Rs    -8,262 | usual win +1,140 loss  -3,206 worst  -6,928
+        double gap: open +54,927 hidden -10,070
+     debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, no target, stop 100 %
+        open    trades lost  10/ 33  30 % | Rs   +57,942 | usual win +3,129 loss  -1,402 worst  -3,396
+        hidden  trades lost  10/ 16  62 % | Rs    -8,542 | usual win +2,178 loss  -2,161 worst  -5,131
+        quotes  trades lost   4/  8  50 % | Rs    -8,715 | usual win +1,140 loss  -3,319 worst  -7,381
+        double gap: open +54,927 hidden -10,070
+     credit 100/100, 5 days against at 13:00, 3+ sessions left, volatility up, out second day 15:15, take 25 %, stop 100 %
+        open    trades lost   5/ 32  16 % | Rs   +32,818 | usual win +1,618 loss  -2,176 worst  -5,071
+        hidden  trades lost   8/ 14  57 % | Rs   -28,618 | usual win +1,146 loss  -4,437 worst  -6,404
+        quotes  trades lost   2/  6  33 % | Rs    -4,883 | usual win +1,717 loss  -5,876 worst  -6,937
+        double gap: open +32,355 hidden -29,665
+     debit 0/50, 30 min against at 13:00, 2 sessions left, volatility down, out expiry 15:20, no target, stop 50 %
+        open    trades lost  18/ 40  45 % | Rs   +46,986 | usual win +3,382 loss  -1,523 worst  -2,209
+        hidden  trades lost  18/ 25  72 % | Rs   -15,195 | usual win +2,837 loss  -1,948 worst  -2,967
+        quotes  trades lost   8/  9  89 % | Rs    -9,572 | usual win +2,944 loss  -1,565 worst  -1,841
+        double gap: open +44,828 hidden -16,759
+     debit 0/50, 30 min against at 13:00, 2 sessions left, volatility down, out second day 15:15, no target, stop 50 %
+        open    trades lost  18/ 40  45 % | Rs   +46,944 | usual win +3,380 loss  -1,523 worst  -2,209
+        hidden  trades lost  18/ 25  72 % | Rs   -14,395 | usual win +2,952 loss  -1,948 worst  -2,967
+        quotes  trades lost   8/  9  89 % | Rs    -9,603 | usual win +2,914 loss  -1,565 worst  -1,841
+        double gap: open +44,780 hidden -15,967
+     debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, take 50 %, stop 100 %
+        open    trades lost  10/ 33  30 % | Rs   +54,159 | usual win +2,964 loss  -1,402 worst  -3,396
+        hidden  trades lost  10/ 16  62 % | Rs    -8,273 | usual win +2,223 loss  -2,161 worst  -5,131
+        quotes  trades lost   4/  8  50 % | Rs    -8,715 | usual win +1,140 loss  -3,319 worst  -7,381
+        double gap: open +51,222 hidden -10,070
+passed 1 of 20
+
+SHARE OF RULES ABOVE ZERO and middle Rs (any day, all entries and exits): open | hidden | quotes
+iron fly 100                     2%  -76,626 |   9%  -43,346 |   0%  -16,578
+iron fly 150                    12%  -71,336 |  13%  -28,954 |  12%  -16,565
+iron fly 200                    20%  -65,773 |  24%  -10,647 |  25%  -18,462
+condor 50/100                    6%  -67,635 |  14%  -27,526 |   6%  -16,445
+condor 100/100                   6%  -68,387 |  17%  -15,239 |  20%  -15,679
+condor 50/150                   12%  -64,447 |  28%   -8,847 |  23%  -16,655
+BUY fly 150                      0%  -97,745 |   6%  -69,765 |   8%  -13,790
+BUY fly 200                      2% -100,023 |   4%  -84,869 |  10%  -12,799
+credit 0/100, day with          51%     +105 |   3%  -47,271 |  63%  +15,886
+credit 50/100, day with         52%   +1,849 |   6%  -40,289 |  68%  +14,838
+credit 100/100, day with        51%     +298 |   9%  -33,427 |  66%   +8,840
+debit 0/50, day with            14%  -33,499 |   0%  -40,459 |  57%   +2,547
+debit 0/100, day with           33%  -17,309 |   0%  -56,676 |  62%  +11,149
+debit 0/150, day with           56%     +843 |   0%  -80,216 |  66%  +20,175
+debit -50/50, day with          35%  -10,924 |   1%  -53,776 |  60%   +7,581
+credit 0/100, day against        2%  -79,355 |  65%   +6,058 |  25%  -23,825
+credit 50/100, day against       0%  -75,450 |  70%  +16,702 |  15%  -26,521
+credit 100/100, day against      0%  -75,520 |  72%  +17,963 |  18%  -24,609
+debit 0/50, day against          0%  -64,026 |  13%  -17,324 |  10%  -16,503
+debit 0/100, day against         1%  -88,377 |  33%  -14,949 |  19%  -24,569
+debit 0/150, day against         1% -104,464 |  44%   -5,754 |  27%  -35,023
+debit -50/50, day against        1%  -89,873 |  39%  -13,089 |  19%  -24,918
+credit 0/100, 30 min with        9%  -53,398 |  12%  -23,221 |  49%     -514
+credit 50/100, 30 min with      12%  -47,488 |  18%  -19,136 |  52%   +1,247
+credit 100/100, 30 min with      7%  -48,703 |  26%  -13,783 |  41%   -1,737
+debit 0/50, 30 min with          1%  -53,575 |   5%  -31,793 |  38%   -5,082
+debit 0/100, 30 min with         6%  -56,059 |   9%  -40,533 |  44%   -5,183
+debit 0/150, 30 min with         7%  -55,212 |  10%  -47,714 |  49%   -1,313
+debit -50/50, 30 min with        5%  -54,978 |  12%  -38,219 |  48%     -356
+credit 0/100, 30 min against    24%  -28,792 |  23%  -10,075 |  35%  -14,471
+credit 50/100, 30 min against   26%  -31,486 |  36%   -4,878 |  34%  -16,414
+credit 100/100, 30 min against  16%  -30,187 |  41%     -618 |  36%  -16,976
+debit 0/50, 30 min against       4%  -46,016 |   3%  -25,558 |  30%  -11,247
+debit 0/100, 30 min against      9%  -40,162 |   6%  -24,838 |  35%  -15,987
+debit 0/150, 30 min against     15%  -33,148 |  10%  -26,146 |  38%  -17,893
+debit -50/50, 30 min against    13%  -42,869 |   6%  -23,595 |  34%  -17,211
+credit 0/100, 5 days with        9%  -52,605 |  67%   +7,975 |  95%  +15,335
+credit 50/100, 5 days with      11%  -41,848 |  75%  +14,147 | 100%  +14,753
+credit 100/100, 5 days with      6%  -39,360 |  72%  +12,790 |  92%   +9,965
+debit 0/50, 5 days with          0%  -53,667 |  29%   -8,835 |  81%   +4,242
+debit 0/100, 5 days with         1%  -59,520 |  50%      -60 |  99%  +16,313
+debit 0/150, 5 days with         1%  -70,516 |  52%     +995 | 100%  +25,599
+debit -50/50, 5 days with        2%  -63,806 |  54%   +8,157 |  95%  +11,853
+credit 0/100, 5 days against    19%  -28,963 |   2%  -47,314 |   2%  -28,185
+credit 50/100, 5 days against   19%  -27,389 |   2%  -37,803 |   4%  -27,409
+credit 100/100, 5 days against  17%  -22,389 |   3%  -28,349 |   3%  -24,311
+debit 0/50, 5 days against       2%  -45,716 |   0%  -45,721 |   1%  -18,979
+debit 0/100, 5 days against     10%  -41,587 |   1%  -63,183 |   6%  -28,286
+debit 0/150, 5 days against     17%  -46,542 |   1%  -82,546 |   5%  -36,300
+debit -50/50, 5 days against     9%  -41,301 |   1%  -60,998 |   1%  -27,536
+
+CREDIT/DEBIT WITH THE DAY, held to expiry, no target, no stop: open | hidden | quotes
+credit 0/100, day with     10:00 trades lost  23/ 68  34 % | Rs   +81,885 | usual win +5,332 loss  -6,873 worst  -9,455 | trades lost  13/ 32  41 % | Rs   +15,218 | usual win +5,631 loss  -7,060 worst  -9,858 | trades lost   5/ 10  50 % | Rs    +2,435 | usual win +5,543 loss  -5,056 worst  -7,839
+credit 0/100, day with     13:00 trades lost  30/ 68  44 % | Rs    -5,447 | usual win +5,281 loss  -6,871 worst  -9,672 | trades lost  15/ 32  47 % | Rs   -16,882 | usual win +5,679 loss  -7,561 worst  -8,990 | trades lost   5/ 10  50 % | Rs    -8,737 | usual win +5,080 loss  -6,828 worst  -7,794
+credit 0/100, day with     15:15 trades lost  28/ 68  41 % | Rs    +3,780 | usual win +5,156 loss  -7,231 worst  -9,282 | trades lost  21/ 32  66 % | Rs   -94,429 | usual win +5,884 loss  -7,579 worst  -9,255 | trades lost   6/ 10  60 % | Rs   -12,952 | usual win +5,746 loss  -5,989 worst  -8,119
+credit 50/100, day with    10:00 trades lost  19/ 68  28 % | Rs   +87,347 | usual win +4,728 loss  -7,597 worst -10,025 | trades lost  12/ 32  38 % | Rs   +15,458 | usual win +5,074 loss  -7,168 worst -10,456 | trades lost   3/ 10  30 % | Rs    +9,716 | usual win +4,427 loss  -7,091 worst  -8,389
+credit 50/100, day with    13:00 trades lost  25/ 68  37 % | Rs   +20,440 | usual win +4,559 loss  -7,023 worst -10,225 | trades lost  14/ 32  44 % | Rs   -25,255 | usual win +4,922 loss  -8,132 worst  -9,627 | trades lost   4/ 10  40 % | Rs    -2,489 | usual win +4,380 loss  -7,192 worst  -8,559
+credit 50/100, day with    15:15 trades lost  27/ 68  40 % | Rs      -834 | usual win +4,657 loss  -7,103 worst  -9,834 | trades lost  21/ 32  66 % | Rs   -96,001 | usual win +5,208 loss  -7,299 worst  -9,666 | trades lost   4/ 10  40 % | Rs    -4,190 | usual win +4,025 loss  -7,085 worst  -8,687
+credit 100/100, day with   10:00 trades lost  17/ 68  25 % | Rs   +86,786 | usual win +4,155 loss  -7,359 worst -10,767 | trades lost   9/ 32  28 % | Rs   +16,647 | usual win +4,122 loss  -8,684 worst -10,661 | trades lost   2/ 10  20 % | Rs   +16,268 | usual win +4,196 loss  -8,652 worst  -8,998
+credit 100/100, day with   13:00 trades lost  18/ 68  26 % | Rs   +49,869 | usual win +3,784 loss  -7,742 worst -10,634 | trades lost  14/ 32  44 % | Rs   -16,664 | usual win +4,444 loss  -6,904 worst -10,299 | trades lost   4/ 10  40 % | Rs    +4,555 | usual win +4,441 loss  -5,522 worst  -9,129
+credit 100/100, day with   15:15 trades lost  22/ 68  32 % | Rs   +12,673 | usual win +3,964 loss  -7,713 worst -10,496 | trades lost  18/ 32  56 % | Rs   -66,278 | usual win +4,043 loss  -6,826 worst -10,317 | trades lost   3/ 10  30 % | Rs    +1,494 | usual win +3,941 loss  -8,697 worst  -9,160
+debit 0/150, day with      10:00 trades lost  34/ 68  50 % | Rs   +90,083 | usual win +9,975 loss  -7,325 worst -11,365 | trades lost  18/ 32  56 % | Rs    -4,022 | usual win +10,122 loss  -8,096 worst -11,152 | trades lost   5/ 10  50 % | Rs    +7,383 | usual win +10,211 loss  -8,735 worst  -8,977
+debit 0/150, day with      13:00 trades lost  40/ 68  59 % | Rs   -28,134 | usual win +9,883 loss  -7,622 worst -11,115 | trades lost  19/ 32  59 % | Rs   -33,011 | usual win +9,080 loss  -7,950 worst -11,178 | trades lost   6/ 10  60 % | Rs    -9,794 | usual win +10,263 loss  -8,474 worst  -9,054
+debit 0/150, day with      15:15 trades lost  40/ 68  59 % | Rs    -3,870 | usual win +9,767 loss  -6,934 worst -10,641 | trades lost  22/ 32  69 % | Rs   -89,944 | usual win +10,206 loss  -8,728 worst -11,132 | trades lost   6/ 10  60 % | Rs   -11,532 | usual win +10,270 loss  -8,769 worst  -9,882
+iron fly 150               10:00 trades lost  47/ 68  69 % | Rs    +6,335 | usual win +8,321 loss  -3,583 worst  -5,125 | trades lost  22/ 32  69 % | Rs   +13,915 | usual win +8,509 loss  -3,235 worst  -4,800 | trades lost   7/ 10  70 % | Rs    -3,167 | usual win +6,049 loss  -3,045 worst  -3,749
+iron fly 150               13:00 trades lost  42/ 68  62 % | Rs   +15,657 | usual win +7,019 loss  -3,972 worst  -5,593 | trades lost  24/ 32  75 % | Rs    -9,894 | usual win +7,927 loss  -3,055 worst  -4,857 | trades lost   8/ 10  80 % | Rs    -3,884 | usual win +8,986 loss  -2,732 worst  -4,013
+iron fly 150               15:15 trades lost  46/ 68  68 % | Rs   -14,821 | usual win +7,766 loss  -4,036 worst  -5,757 | trades lost  26/ 32  81 % | Rs   -58,460 | usual win +3,836 loss  -3,134 worst  -5,407 | trades lost   6/ 10  60 % | Rs    -6,196 | usual win +4,492 loss  -4,027 worst  -7,282
+condor 50/150              10:00 trades lost  39/ 68  57 % | Rs   +36,526 | usual win +8,929 loss  -5,703 worst  -8,017 | trades lost  21/ 32  66 % | Rs    +8,478 | usual win +9,991 loss  -4,830 worst  -7,199 | trades lost   6/ 10  60 % | Rs    +1,347 | usual win +7,787 loss  -4,967 worst  -5,774
+condor 50/150              13:00 trades lost  37/ 68  54 % | Rs   +37,585 | usual win +8,667 loss  -6,245 worst  -9,073 | trades lost  19/ 32  59 % | Rs    +1,928 | usual win +7,275 loss  -4,876 worst  -7,465 | trades lost   6/ 10  60 % | Rs    +2,358 | usual win +7,140 loss  -4,367 worst  -6,278
+condor 50/150              15:15 trades lost  40/ 68  59 % | Rs    +7,015 | usual win +8,737 loss  -5,940 worst -10,199 | trades lost  21/ 32  66 % | Rs   -45,998 | usual win +4,481 loss  -4,538 worst  -8,152 | trades lost   6/ 10  60 % | Rs    +3,896 | usual win +8,683 loss  -5,140 worst  -6,283

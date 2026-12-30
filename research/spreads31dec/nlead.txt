@@ -1,0 +1,30 @@
+ENTRY TIME, behind the day's move (Rs open | hidden | quotes), stop 100 %
+09:30 lost 40/89   +31,594 | lost 22/44    -9,827 | lost  7/14    -2,920
+09:45 lost 39/85   +14,587 | lost 20/42    +2,043 | lost  7/14    +2,693
+10:00 lost 29/85  +119,468 | lost 18/39   +19,040 | lost  5/11    +6,002
+10:10 lost 33/85   +71,688 | lost 19/42   +21,306 | lost  5/12    +7,111
+10:20 lost 36/86   +41,115 | lost 19/42   +17,925 | lost  5/13   +10,116
+10:30 lost 32/83   +58,697 | lost 19/42    +2,514 | lost  4/12   +14,720
+10:45 lost 34/88   +59,607 | lost 20/42    +1,443 | lost  4/12   +19,145
+11:00 lost 43/91    -3,995 | lost 22/42   -18,650 | lost  3/11   +24,320
+11:30 lost 33/87   +76,745 | lost 24/43   -23,267 | lost  3/11   +22,497
+12:00 lost 41/92   +18,445 | lost 20/42   +11,762 | lost  7/14    -4,576
+
+AT 10:00, HOW THE SIDE IS CHOSEN
+behind the move    lost 29/85  +119,468 | lost 18/39   +19,040 | lost  5/11    +6,002
+against the move   lost 50/93   -72,495 | lost 21/44    -8,168 | lost  9/14   -27,429
+always sell puts   lost 49/97   -58,445 | lost 29/49   -57,763 | lost  4/12   +16,572
+always sell calls  lost 31/81   +84,653 | lost 12/37   +64,338 | lost  8/13   -22,227
+open: a coin toss for the side makes +9,865 usually; as good as the rule in 0.6% of 1,000
+hidden: a coin toss for the side makes +2,348 usually; as good as the rule in 30.1% of 1,000
+quotes: a coin toss for the side makes +1,775 usually; as good as the rule in 41.2% of 1,000
+
+ALL trades lost  52/135  39 % | Rs  +144,510 | usual win +4,793 loss  -4,872 worst  -6,844 | deepest fall from a peak 41,651 | longest run of losses 5
+hidden and quotes together: 50 trades, Rs +501 a trade; a rule with no edge does this well 25% of the time
+sessions left at entry {1: 9, 2: 14, 3: 33, 4: 79, 5: 0}
+2024 H2 trades lost   4/  9  44 % | Rs    +4,326 | usual win +4,984 loss  -5,148 worst  -5,754
+2025 H1 trades lost   8/ 31  26 % | Rs   +74,807 | usual win +4,886 loss  -4,695 worst  -6,643
+2025 H2 trades lost  10/ 32  31 % | Rs   +45,958 | usual win +4,235 loss  -4,721 worst  -6,165
+2026 H1 trades lost  18/ 34  53 % | Rs   -13,142 | usual win +5,237 loss  -5,386 worst  -6,844
+2026 H2 trades lost  12/ 29  41 % | Rs   +32,562 | usual win +4,917 loss  -4,253 worst  -6,312
+quotes, each trade: [('2026-10-21', 4768), ('2026-10-28', 5012), ('2026-11-04', 5474), ('2026-11-11', 3613), ('2026-11-18', -5329), ('2026-11-25', 5388), ('2026-12-02', -6312), ('2026-12-09', -5614), ('2026-12-14', -494), ('2026-12-16', 5067), ('2026-12-23', -5572)]

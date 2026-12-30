@@ -1,0 +1,92 @@
+OPEN expiries 68 nights 250 rules 97200 with 30+ trades 77548 | money above zero 23% | in both halves 8%
+best strength 3.14 | luck alone usually 3.39 | share of luck runs at least as good 0.722
+iron fly 100                 any day, all exits: middle Rs   -76,626 best    +5,981 above zero 2%
+iron fly 150                 any day, all exits: middle Rs   -71,336 best   +28,177 above zero 12%
+iron fly 200                 any day, all exits: middle Rs   -65,773 best   +43,075 above zero 20%
+condor 50/100                any day, all exits: middle Rs   -67,635 best   +12,092 above zero 6%
+condor 100/100               any day, all exits: middle Rs   -68,387 best   +29,175 above zero 6%
+condor 50/150                any day, all exits: middle Rs   -64,447 best   +41,024 above zero 12%
+BUY fly 150                  any day, all exits: middle Rs   -97,745 best   -11,306 above zero 0%
+BUY fly 200                  any day, all exits: middle Rs  -100,023 best   +27,082 above zero 2%
+credit 0/100, day with       any day, all exits: middle Rs      +105 best  +117,381 above zero 51%
+credit 50/100, day with      any day, all exits: middle Rs    +1,849 best  +119,468 above zero 52%
+credit 100/100, day with     any day, all exits: middle Rs      +298 best   +92,758 above zero 51%
+debit 0/50, day with         any day, all exits: middle Rs   -33,499 best   +25,819 above zero 14%
+debit 0/100, day with        any day, all exits: middle Rs   -17,309 best   +65,963 above zero 33%
+debit 0/150, day with        any day, all exits: middle Rs      +843 best  +123,274 above zero 56%
+debit -50/50, day with       any day, all exits: middle Rs   -10,924 best   +77,978 above zero 35%
+credit 0/100, day against    any day, all exits: middle Rs   -79,355 best   +15,316 above zero 2%
+credit 50/100, day against   any day, all exits: middle Rs   -75,450 best    -6,346 above zero 0%
+credit 100/100, day against  any day, all exits: middle Rs   -75,520 best    -2,839 above zero 0%
+debit 0/50, day against      any day, all exits: middle Rs   -64,026 best   -11,524 above zero 0%
+debit 0/100, day against     any day, all exits: middle Rs   -88,377 best    +2,125 above zero 1%
+debit 0/150, day against     any day, all exits: middle Rs  -104,464 best   +20,215 above zero 1%
+debit -50/50, day against    any day, all exits: middle Rs   -89,873 best    +9,108 above zero 1%
+credit 0/100, 30 min with    any day, all exits: middle Rs   -53,398 best   +30,433 above zero 9%
+credit 50/100, 30 min with   any day, all exits: middle Rs   -47,488 best   +32,704 above zero 12%
+credit 100/100, 30 min with  any day, all exits: middle Rs   -48,703 best   +40,558 above zero 7%
+debit 0/50, 30 min with      any day, all exits: middle Rs   -53,575 best    +4,886 above zero 1%
+debit 0/100, 30 min with     any day, all exits: middle Rs   -56,059 best   +13,299 above zero 6%
+debit 0/150, 30 min with     any day, all exits: middle Rs   -55,212 best   +40,379 above zero 7%
+debit -50/50, 30 min with    any day, all exits: middle Rs   -54,978 best   +16,029 above zero 5%
+credit 0/100, 30 min against any day, all exits: middle Rs   -28,792 best   +65,378 above zero 24%
+credit 50/100, 30 min against any day, all exits: middle Rs   -31,486 best   +67,294 above zero 26%
+credit 100/100, 30 min against any day, all exits: middle Rs   -30,187 best   +54,768 above zero 16%
+debit 0/50, 30 min against   any day, all exits: middle Rs   -46,016 best   +18,496 above zero 4%
+debit 0/100, 30 min against  any day, all exits: middle Rs   -40,162 best   +59,673 above zero 9%
+debit 0/150, 30 min against  any day, all exits: middle Rs   -33,148 best   +87,532 above zero 15%
+debit -50/50, 30 min against any day, all exits: middle Rs   -42,869 best   +61,891 above zero 13%
+credit 0/100, 5 days with    any day, all exits: middle Rs   -52,605 best   +36,906 above zero 9%
+credit 50/100, 5 days with   any day, all exits: middle Rs   -41,848 best   +46,619 above zero 11%
+credit 100/100, 5 days with  any day, all exits: middle Rs   -39,360 best   +22,873 above zero 6%
+debit 0/50, 5 days with      any day, all exits: middle Rs   -53,667 best   -16,568 above zero 0%
+debit 0/100, 5 days with     any day, all exits: middle Rs   -59,520 best    +8,653 above zero 1%
+debit 0/150, 5 days with     any day, all exits: middle Rs   -70,516 best    +3,213 above zero 1%
+debit -50/50, 5 days with    any day, all exits: middle Rs   -63,806 best   +13,518 above zero 2%
+credit 0/100, 5 days against any day, all exits: middle Rs   -28,963 best   +39,587 above zero 19%
+credit 50/100, 5 days against any day, all exits: middle Rs   -27,389 best   +53,821 above zero 19%
+credit 100/100, 5 days against any day, all exits: middle Rs   -22,389 best   +56,816 above zero 17%
+debit 0/50, 5 days against   any day, all exits: middle Rs   -45,716 best    +9,141 above zero 2%
+debit 0/100, 5 days against  any day, all exits: middle Rs   -41,587 best   +49,757 above zero 10%
+debit 0/150, 5 days against  any day, all exits: middle Rs   -46,542 best   +79,401 above zero 17%
+debit -50/50, 5 days against any day, all exits: middle Rs   -41,301 best   +57,703 above zero 9%
+3.14 credit 50/100, day with at 10:00, any day, out expiry 15:20, no target, stop 100 %
+       trades lost  29/ 85  34 % | Rs  +119,468 | usual win +4,630 loss  -4,822 worst  -6,800
+3.14 credit 50/100, day with at 10:00, any day, volatility down, out expiry 15:20, no target, stop 100 %
+       trades lost  23/ 71  32 % | Rs  +109,352 | usual win +4,522 loss  -4,682 worst  -6,140
+3.11 credit 50/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 100 %
+       trades lost   3/ 31  10 % | Rs   +43,116 | usual win +2,068 loss  -4,932 worst  -6,050
+3.07 credit 50/100, 5 days against at 10:00, 3+ sessions left, volatility up, out second day 15:15, take 25 %, stop 100 %
+       trades lost   3/ 30  10 % | Rs   +38,870 | usual win +1,849 loss  -3,684 worst  -6,165
+3.06 credit 0/100, 5 days against at 10:00, 3+ sessions left, volatility up, out second day 15:15, take 25 %, stop 100 %
+       trades lost   4/ 30  13 % | Rs   +40,696 | usual win +2,008 loss  -2,876 worst  -5,470
+3.04 credit 100/100, day with at 10:00, any day, volatility down, out expiry 15:20, no target, stop 100 %
+       trades lost  23/ 72  32 % | Rs   +90,417 | usual win +3,815 loss  -4,196 worst  -5,333
+3.03 credit 100/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 100 %
+       trades lost   3/ 32   9 % | Rs   +39,290 | usual win +1,797 loss  -4,270 worst  -5,233
+3.01 credit 0/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 100 %
+       trades lost   3/ 31  10 % | Rs   +46,288 | usual win +2,252 loss  -5,586 worst  -6,434
+2.94 credit 0/100, 30 min against at 13:00, 2 sessions left, volatility down, out expiry 15:20, no target, stop 50 %
+       trades lost  16/ 40  40 % | Rs   +82,279 | usual win +5,397 loss  -2,953 worst  -5,112
+2.93 credit 0/100, 30 min against at 13:00, 2 sessions left, volatility down, out second day 15:15, no target, stop 50 %
+       trades lost  16/ 40  40 % | Rs   +81,530 | usual win +5,366 loss  -2,953 worst  -5,112
+2.92 credit 100/100, 5 days against at 13:00, 3+ sessions left, volatility up, out expiry 15:20, take 25 %, stop 50 %
+       trades lost   6/ 32  19 % | Rs   +35,322 | usual win +1,856 loss  -2,156 worst  -3,195
+2.89 credit 50/100, 30 min against at 13:00, 2 sessions left, volatility down, out second day 15:15, no target, stop 50 %
+       trades lost  15/ 40  38 % | Rs   +64,969 | usual win +4,120 loss  -2,535 worst  -5,176
+2.89 credit 50/100, 30 min against at 13:00, 2 sessions left, volatility down, out expiry 15:20, no target, stop 50 %
+       trades lost  15/ 40  38 % | Rs   +64,956 | usual win +4,120 loss  -2,535 worst  -5,176
+2.88 debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, no target, no stop
+       trades lost  10/ 33  30 % | Rs   +57,942 | usual win +3,129 loss  -1,402 worst  -3,396
+2.88 debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, no target, stop 50 %
+       trades lost  10/ 33  30 % | Rs   +57,942 | usual win +3,129 loss  -1,402 worst  -3,396
+2.88 debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, no target, stop 100 %
+       trades lost  10/ 33  30 % | Rs   +57,942 | usual win +3,129 loss  -1,402 worst  -3,396
+2.87 credit 100/100, 5 days against at 13:00, 3+ sessions left, volatility up, out second day 15:15, take 25 %, stop 100 %
+       trades lost   5/ 32  16 % | Rs   +32,818 | usual win +1,618 loss  -2,176 worst  -5,071
+2.86 debit 0/50, 30 min against at 13:00, 2 sessions left, volatility down, out expiry 15:20, no target, stop 50 %
+       trades lost  18/ 40  45 % | Rs   +46,986 | usual win +3,382 loss  -1,523 worst  -2,209
+2.86 debit 0/50, 30 min against at 13:00, 2 sessions left, volatility down, out second day 15:15, no target, stop 50 %
+       trades lost  18/ 40  45 % | Rs   +46,944 | usual win +3,380 loss  -1,523 worst  -2,209
+2.84 debit 0/150, 5 days against at 15:15, 3+ sessions left, volatility up, out next day 10:00, take 50 %, stop 100 %
+       trades lost  10/ 33  30 % | Rs   +54,159 | usual win +2,964 loss  -1,402 worst  -3,396
