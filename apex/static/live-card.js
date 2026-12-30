@@ -627,6 +627,7 @@
 <p class="lc-sr" role="status" aria-live="polite"></p>
 <div class="lc-head"><h2 class="lc-name"></h2><span class="lc-own"></span><span class="lc-fresh"><i aria-hidden="true"></i><span class="lc-freshw"></span></span></div>
 <div class="lc-line"><b class="lc-leg"></b><span class="lc-lots"></span><span class="lc-near"></span><span class="lc-time"></span></div>
+<div class="lc-support" id="liveSupport" role="group" aria-label="Do Side watch and pin risk support this trade"></div>
 <div class="lc-peers" aria-label="Other books in the same conductor">
   <small>Conductor peers</small><span class="lc-peer0"></span><span class="lc-peer1"></span><span class="lc-peer2"></span><span class="lc-peer3"></span><small class="lc-peerNote"></small>
 </div>

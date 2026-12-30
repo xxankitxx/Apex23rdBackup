@@ -19,6 +19,10 @@ Here, once a minute:
   CALLS     STAY AWAY when the put is ABOVE its line or the call is BELOW its line; CLEAR when the put is BELOW and the
               call is ABOVE; otherwise UNSETTLED. PUTS: the mirror.
 
+30 Dec (owner: "develop the side watch panel in a more thorough manner"): the view also carries, for the two contracts,
+the day's 15-minute candles with the line at each close, the candle now forming, how many of the watched strikes stand
+above and below their lines, and each change of the verdict with its time. The verdict itself is unchanged.
+
 Evidence, said on the panel too (research/setups16dec/avwap_acc.py, 38 recorded days): this reading did NOT separate
 winning trades from losing ones: the account's refused trades lost 25 of 85, the allowed ones 26 of 101, and the
 refused ones made more a trade. It is the owner's chart discipline put on the screen, not a tested filter."""
@@ -78,11 +82,14 @@ class Live:
         self.since = {}                                        # contract -> candle index today that last set its state
         self.done = -1                                         # the last 15-minute candle judged
         self.missed = 0                                        # candles the engine did not watch whole (a restart)
+        self.bars = {}                                         # contract -> today's judged candles [n, open, high, low, close, line]
+        self.turns = []                                        # [time, calls, puts] each time the verdict changed today
         self.v, self.err = None, None
 
     def saved(self):
         """What a restart needs: every contract's state and the candle that set it (kept in the screen's own file)."""
-        return {"done": int(self.done), "missed": int(self.missed),
+        return {"done": int(self.done), "missed": int(self.missed), "turns": self.turns,
+                "bars": {f"{k}|{rr}": b for (k, rr), b in self.bars.items()},
                 "st": {f"{k}|{rr}": [int(self.st.get((k, rr), -1)), self.since.get((k, rr))] for (k, rr) in self.prev}}
 
     def restore(self, view):
@@ -107,6 +114,16 @@ class Live:
         except (KeyError, ValueError, TypeError, AttributeError):
             return False
         self.st, self.since, self.done, self.missed = new_st, new_since, done, int(sv.get("missed") or 0)
+        try:                                                   # the drawing's history: worth keeping, never worth losing the states for
+            bars = {}
+            for key, rows in (sv.get("bars") or {}).items():
+                k, rr = key.split("|")
+                if (int(k), rr) in self.prev:
+                    bars[(int(k), rr)] = [[int(r[0])] + [float(x) for x in r[1:6]] for r in rows if len(r) == 6 and 0 <= int(r[0]) <= done]
+            self.turns = [[str(t), str(a), str(b)] for t, a, b in (sv.get("turns") or [])][-40:]
+            self.bars = bars
+        except (KeyError, ValueError, TypeError, AttributeError):
+            self.bars, self.turns = {}, []
         return True
 
     def line(self, D, i, key):
@@ -153,12 +170,46 @@ class Live:
                     if ln is None or not np.isfinite(seg).any():
                         continue
                     lo, hi = float(np.nanmin(seg)), float(np.nanmax(seg))
+                self._bar(D, b * c, e, j, key, b, lo, hi, ln)
                 s = 1 if lo > ln else 0 if hi < ln else None
                 if s is not None:
                     if s != self.st.get(key):
                         self.since[key] = b
                     self.st[key] = s
         self.done = max(self.done, last)
+
+    def _bar(self, D, a, e, j, key, b, lo, hi, ln):
+        seg = D.ltp[a:e + 1, j]
+        ok = seg[np.isfinite(seg)]
+        if len(ok):
+            self.bars.setdefault(key, []).append([int(b)] + [round(float(x), 2) for x in (ok[0], hi, lo, ok[-1], ln)])
+
+    def _forming(self, D, i, key):
+        """The candle not closed yet: [n, open, high, low, last, line now], or None."""
+        c, j, ln = N["CANDLE_S"], D.col.get(key), self.line(D, i, key)
+        a = (i + 1) // c * c
+        if j is None or ln is None or a > i:
+            return None
+        ok = D.ltp[a:i + 1, j]
+        ok = ok[np.isfinite(ok)]
+        return [int(a // c)] + [round(float(x), 2) for x in (ok[0], ok.max(), ok.min(), ok[-1], ln)] if len(ok) else None
+
+    def _story(self, D, i, c, p, t):
+        """What the panel draws besides the verdict (30 Dec). Nothing here decides anything."""
+        out = {}
+        for o, name in ((c, "call"), (p, "put")):
+            key = (o["strike"], o["side"])
+            st = [s for (k, rr), s in self.st.items() if rr == o["side"] and (k, rr) in D.col]
+            out[name] = {"bars": self.bars.get(key, []), "now": self._forming(D, i, key),
+                         "above": st.count(1), "below": st.count(0), "of": len(st)}
+        n = (i + 1) // N["CANDLE_S"] + 1
+        m = 9 * 60 + 15 + 15 * n
+        out["next"] = f"{m // 60:02d}:{m % 60:02d}" if n <= 25 else None
+        now = [verdict(p["state"], c["state"]), verdict(c["state"], p["state"])]
+        if not self.turns or self.turns[-1][1:] != now:
+            self.turns = (self.turns + [[t] + now])[-40:]
+        out["turns"] = self.turns
+        return out
 
     def _one(self, D, i, key):
         j = D.col.get(key)
@@ -196,7 +247,11 @@ class Live:
         kp = int(np.ceil(F / N["STEP"]) * N["STEP"] + N["ITM"])
         c, p = self._one(D, i, self._near(D, kc, "CE")), self._one(D, i, self._near(D, kp, "PE"))
         c["want"], p["want"] = kc, kp                         # the strike asked for; "strike" is the one read
-        self.v = dict(base, ok=True, F=round(F, 1), call=c, put=p, missed=int(self.missed),
+        try:
+            story = self._story(D, i, c, p, base["t"])
+        except Exception:                                      # the drawing may be missing; the verdict may not
+            story = None
+        self.v = dict(base, ok=True, story=story, F=round(F, 1), call=c, put=p, missed=int(self.missed),
                       calls=verdict(p["state"], c["state"]), puts=verdict(c["state"], p["state"]), state=self.saved())
         # Isolated optional evidence for the dashboard. Keep the original verdict,
         # saved state and publication working even if a new input is absent.

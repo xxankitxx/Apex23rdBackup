@@ -938,11 +938,12 @@
     P.swShown = v; glance("side", `calls ${SW_WORD[v.calls] || "–"} · puts ${SW_WORD[v.puts] || "–"}`.toLowerCase()); drawLights();
     const sig = v.day + v.t + v.calls + v.puts + v.call.px + v.put.px + (old ? "old" + old.min : ""); if (sig === P.swSig) return; P.swSig = sig;
     if (hint) hint.textContent = v.t || "";
-    box.innerHTML = `<div class="sw-top gl-two">` + swBadge("Chart for calls", v.calls, v.put, v.call) + swBadge("Chart for puts", v.puts, v.call, v.put) + `</div>` +
-      `<p class="gl-note">For a new trade, not the one held.</p>` +
-      foldMore(box, "the two charts behind it", `<p class="ph-line">${swWhy(v.put)}</p><p class="ph-line">${swWhy(v.call)}</p>` +
+    const more = (() => { try { return window.ApexSideView?.html(v) || null; } catch { return null; } })();      // 30 Dec: the charts, what is missing, the day's turns
+    box.innerHTML = (more?.head || "") + `<div class="sw-top gl-two">` + swBadge("Chart for calls", v.calls, v.put, v.call) + swBadge("Chart for puts", v.puts, v.call, v.put) + `</div>` +
+      (more?.body || "") +
+      foldMore(box, "how it is read, and its record", `<p class="ph-line">${swWhy(v.put)}</p><p class="ph-line">${swWhy(v.call)}</p>` +
       (v.missed ? `<p class="ph-line">${v.missed} candle${v.missed > 1 ? "s" : ""} not watched (restart).</p>` : "") +
-      `<p class="ph-foot">The line is the average price since 09:15 on ${esc(v.asof || "the day before")}. Each badge comes from the last 15-minute candle that stayed wholly on one side of it, so it can be hours old.</p>`);
+      `<p class="ph-foot">The line is the average price since 09:15 on ${esc(v.asof || "the day before")}. Each badge comes from the last 15-minute candle that stayed wholly on one side of it, so it can be hours old. Counted on 38 recorded days it did not pick winners: trades against it lost 25 of 85, trades with it 26 of 101.</p>`);
   }
 
   // 25 Dec: the row of lights on the page itself. Sign, word and colour, always the same places: the chart rule for calls and

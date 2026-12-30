@@ -1060,7 +1060,7 @@ DASHBOARD_ASSETS = {
     "sr-history.js", "sr-view.js", "sr-view.css", "sr-paper-view.js", "sr-paper.css", "quotes.css", "trade-history.css", "record-strip.js",
     "session-panel.js", "session-panel.css",
     # 25 Dec 2026: one screen, one score (docs/188)
-    "book-names.js", "panel-state.js", "panel-state.css", "live-card.js", "live-card.css", "score-trail.js", "score-trail.css",
+    "book-names.js", "panel-state.js", "panel-state.css", "live-card.js", "live-card.css", "side-view.js", "trade-support.js", "side-support.css", "score-trail.js", "score-trail.css",
     "folds.js", "commentary.js", "voice.js", "panels.js",
 }
 

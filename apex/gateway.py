@@ -596,6 +596,13 @@ def live_file(name: str):
     return Response(data, media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
+@app.get("/api/pin")
+def pin_levels():
+    """30 Dec: Vajra's pin risk levels for the live panel, from the end of Vajra's own tape (apex/pinrisk.py). Display only."""
+    from . import pinrisk
+    return Response(json.dumps(pinrisk.current(), allow_nan=False), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
 GATEWAY_BUILD = "171.1"
 OBSERVER = None
 
