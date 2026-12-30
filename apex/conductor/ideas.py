@@ -41,6 +41,12 @@ LEDGER = [
          measure="About 40 such days, roughly five months. Wins on at least 8 of 10 days traded, and money after "
                  "charges above zero with the best day left out. One loss can cost the whole stake without the stop."),
 
+    dict(id="L-climb", day="2026-12-30", who="owner", status="lead", doc="docs/246", where="conductor_cp, from 31 Dec 2026",
+         idea="Climb out, then protect: the live pair's trades; day at +5 % sells at +8 %, day below zero sells once back at +1 %",
+         result="Losing days 11 to 7 of 29, 6 to 4 of 18, and 263 to 238 of 468 older ones; more money is not proven",
+         measure="Against the live pair to 25 Jan 2027: fewer losing days and a lower share of losing trades, "
+                 "with no less money after charges."),
+
     # --- waiting, tied to a figure measured every night ----------------------------------------------------------------
     dict(id="W-entry", day="2026-12-28", who="Claude (docs/225 H-03)", status="waiting", leak="entry_rs",
          idea="Investigate expensive entries where the rule print was inside the spread",

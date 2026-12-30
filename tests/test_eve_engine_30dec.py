@@ -13,6 +13,7 @@ from tests import test_pair_engine_24dec as pair
 EVE, EXP, QUIET, BEFORE = "2027-01-04", "2027-01-05", "2026-12-31", "2026-12-30"
 KEY = f"NIFTY|OPT|{EXP}|25200|CE"
 NEW = ("conductor_ee", "conductor_e50")
+CP = "conductor_cp"                                             # docs/246: climb out, then protect
 
 
 @pytest.mark.parametrize("part,port", [("readiness", "32983"), ("session", "32984")])
@@ -32,7 +33,7 @@ def test_with_the_launchers_settings(part, port, tmp_path, monkeypatch):
 def live_readiness():
     cfg, _ = pair._live_setup()
     from apex.engine import conductor, summit_readiness as ready
-    for day, extra in ((BEFORE, set()), (QUIET, set(NEW)), (EVE, set(NEW)), (EXP, set(NEW))):
+    for day, extra in ((BEFORE, set()), (QUIET, {*NEW, CP}), (EVE, {*NEW, CP}), (EXP, {*NEW, CP})):
         order, lead, par = pair._built(day)
         assert set(par) == set(pair.OLDS) | set(pair.PAIRS[1:]) | extra
         ready.check_accounts("conductor", order, lead, par)
@@ -46,6 +47,12 @@ def live_readiness():
             assert "conductor_e50" in str(e)
         else:
             raise AssertionError("a wrong or missing account passed")
+    try:
+        ready.check_accounts("conductor", order, lead, {k: v for k, v in par.items() if k != CP})
+    except ValueError as e:
+        assert CP in str(e)
+    else:
+        raise AssertionError("a missing conductor_cp passed")
     print("EVE readiness OK")
 
 
@@ -62,6 +69,7 @@ def live_session():
         rig.warm(25240.0)
         eng = rig.eng
         assert [eng.shadow_conductors[k].policy for k in NEW] == ["ee", "e50"]
+        eng.books[CP].capital = 1.06 * cfg.START_CAPITAL                 # a day already 6 % up: its goal is +8 %
         src = pair.fire(eng, "apex_edge", "PULLBACK test", key=KEY)
         assert all(eng.books[k].ctl.get("owner") for k in pair.PAIRS + NEW)
         rig.step(25241.0, 30)
@@ -69,16 +77,19 @@ def live_session():
             p = eng.books[k].pos
             assert p and p["key"] == KEY and p["exit_plan"] == "hold" and p["true_fill"] and "funded" in p, eng.books[k].blocked
             assert p["live_buy"]["book"] == k
+        p = eng.books[CP].pos
+        assert p and p["day_goal"] == 8. and p["exit_plan"] == "source" and "funded" in p and p["live_buy"]["book"] == CP
         o = eng.ctx["by_key"][KEY]
         paper.close_trade(src, eng.ctx, o["bid"], "TEST close", o)
         rig.step(25241.0, 5)
         assert all(eng.books[k].pos is None and len(eng.books[k].trades) == 1 for k in pair.PAIRS)
         assert all(eng.books[k].pos and not eng.books[k].trades for k in NEW)
+        assert eng.books[CP].pos is None and len(eng.books[CP].trades) == 1       # it leaves with its source too
         rows = eng._conductor_view()["parallel"]
-        assert [r["book"] for r in rows] == list(cfg.PAIR_PANEL) + list(NEW) and all(r["active"] for r in rows)
-        assert [r["holding"] for r in rows[-2:]] == [True, True] and rows[-1]["label"].startswith("Expiry and eve")
+        assert [r["book"] for r in rows] == list(cfg.PAIR_PANEL) + list(NEW) + [CP] and all(r["active"] for r in rows)
+        assert [r["holding"] for r in rows[-3:]] == [True, True, False] and rows[-2]["label"].startswith("Expiry and eve")
         eng.publish()
-        assert len(json.loads(eng.blob.read()[1])["conductor"]["parallel"]) == 8
+        assert len(json.loads(eng.blob.read()[1])["conductor"]["parallel"]) == 9
         # a restart while they hold and their source does not
         eng._shadow_save_t = eng._exit_sig_t = None
         rig.step(25241.0, 1)
@@ -109,6 +120,18 @@ def live_session():
         pair.fire(eng, "apex_edge", "PULLBACK two", key=KEY)
         assert eng.books["conductor"].ctl.get("owner") and not any(eng.books[k].ctl.get("owner") for k in NEW)
         assert "one trade" in pair.journal(NEW[0], "rule_block", EVE)[-1]["why"]
+        # conductor_cp sells the second trade by itself at its goal while the source book and the live pair still hold
+        spot += 1.0
+        rig.step(spot, 30)                                # a changed price is the print that fills the order
+        assert eng.books[CP].pos and eng.books["conductor"].pos, (eng.books[CP].ctl, eng.books["apex_edge"].blocked)
+        while eng.books[CP].pos and spot < 25800:
+            assert eng.books["apex_edge"].pos, "the source left first: the test shows nothing"
+            spot += 1.0
+            rig.step(spot, 1)
+        t = eng.books[CP].trades[-1]
+        assert len(eng.books[CP].trades) == 2 and t["reason"].startswith("TARGET (+"), (spot, t["reason"])
+        assert eng.books["apex_edge"].pos and eng.books["conductor"].pos and t["live_sell"]["book"] == CP
+        assert t["net_rs"] >= .0499 * t["fill_entry"] * t["qty"]
         assert not eng._err_t, eng._err_t
         assert type(eng.conductor) is conductor.PairConductor and eng.conductor.policy == "pair"
         print("EVE session OK")

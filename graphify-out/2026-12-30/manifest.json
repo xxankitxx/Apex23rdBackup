@@ -60790,5 +60790,23 @@
     "seen": 1798641280.6981175,
     "ast_hash": "940802d4fa2ce096963df36c62002086",
     "semantic_hash": ""
+  },
+  "research/hot75_30dec/more.py": {
+    "mtime": 1798642615.4784496,
+    "seen": 1798642824.7130423,
+    "ast_hash": "0c78063b1bc9bc66e8977f6e696fc3db",
+    "semantic_hash": ""
+  },
+  "research/hot75_30dec/older.py": {
+    "mtime": 1798642653.3119445,
+    "seen": 1798642824.7130477,
+    "ast_hash": "233188283eb9431d2dcd095fd55b8bc6",
+    "semantic_hash": ""
+  },
+  "research/hot75_30dec/run.py": {
+    "mtime": 1798642554.413259,
+    "seen": 1798642824.7130508,
+    "ast_hash": "ea3bcba13ff7211ca2e8b83eba173fa9",
+    "semantic_hash": ""
   }
 }

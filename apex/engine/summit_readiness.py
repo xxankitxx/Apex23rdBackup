@@ -28,8 +28,8 @@ PAIR_ACCOUNTS = {
 }
 
 
-# 30 Dec (docs/245): two more pair accounts, required from config.EVE_FROM.
-EVE_ACCOUNTS = {"conductor_ee": ("pair", "ee"), "conductor_e50": ("pair", "e50")}
+# 30 Dec (docs/245, docs/246): three more pair accounts, required from config.EVE_FROM.
+DEC31_ACCOUNTS = {"conductor_ee": ("pair", "ee"), "conductor_e50": ("pair", "e50"), "conductor_cp": ("pair", "cp")}
 
 
 def pair_day(day):
@@ -38,7 +38,7 @@ def pair_day(day):
 
 def pair_accounts(day):
     """PAIR_ACCOUNTS of a session day."""
-    return dict(PAIR_ACCOUNTS, **EVE_ACCOUNTS) if config.eve_on(day) else PAIR_ACCOUNTS
+    return dict(PAIR_ACCOUNTS, **DEC31_ACCOUNTS) if config.eve_on(day) else PAIR_ACCOUNTS
 
 
 def account_sources(day):
@@ -59,7 +59,7 @@ def _check_pair_accounts(champion, order, lead, parallel):
     accounts = pair_accounts(lead.day)
     if (champion != "conductor" or set(config.live_books(lead.day)) != set(accounts)
             or tuple(config.panel_books(lead.day)) != ("conductor",) + tuple(config.PAIR_SHADOWS)
-            + (tuple(config.EVE_SHADOWS) if config.eve_on(lead.day) else ())
+            + tuple(config.dec31_shadows(lead.day))
             or tuple(config.PAIR_BOOKS) != ("apex_edge", "spot_orb45")
             or not config.PAPER_ONLY or not config.FILL_NEXT_PRINT or not config.SUMMIT_ENTRY_ENABLED
             or "summit_turn" not in order or "edge_clock" in order):

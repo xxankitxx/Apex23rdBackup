@@ -763,6 +763,17 @@ EVE_TARGET_PCT = 10.0
 EVE_STOP_PCT = 50.0
 for _account in ("ee", "e50"):
     VARIANTS["conductor_" + _account] = dict(_G, conductor=True, shadow_policy=_account, twin=True, raw_of="c20_9x")
+# 30 Dec (owner: "Build the shadow"; docs/246): conductor_cp, "climb out, then protect". It buys what the live pair buys.
+# The sale is chosen at the purchase from the account's own day: at CLIMB_GOOD_DAY_PCT % or more, sell at
+# CLIMB_PROTECT_PCT % after charges; below zero, at the smallest CLIMB_TARGETS_PCT that lifts the day to CLIMB_BACK_PCT %;
+# otherwise the book's own exit. That exit always counts, and so does a stop CLIMB_STOP_PCT % under the price paid.
+# Fewer losing days than the pair on all three sets of days tested; more money is not proven. Shadow only.
+CLIMB_FROM = "2026-12-31"
+CLIMB_SHADOWS = ("conductor_cp",)
+CLIMB_GOOD_DAY_PCT, CLIMB_PROTECT_PCT = 5.0, 8.0
+CLIMB_TARGETS_PCT, CLIMB_BACK_PCT = (5.0, 8.0, 10.0, 15.0), 1.0
+CLIMB_STOP_PCT = 10.0
+VARIANTS["conductor_cp"] = dict(_G, conductor=True, shadow_policy="cp", twin=True, raw_of="c20_9x")
 # 16 Dec (owner: "Build shadow book"; research/setups16dec): mem_brk = the owner's memory break. An option that fell 30 %
 # or more in the previous session and closes one of today's first five minutes back over that fall's top on 5 x volume
 # is bought; stop -10 %, +10 % locked once +15 % is touched, out after 60 minutes; one trade a day
@@ -822,10 +833,11 @@ if SUMMIT_LIVE_PARALLEL:
 PAIR_SHADOWS = ("conductor_y23", "conductor_pf", "conductor_p4", "conductor_pp", "conductor_pl")
 PAIR_PANEL = ("conductor",) + PAIR_SHADOWS               # the dashboard's account panel from PAIR_FROM, in this order
 # what the page and the reports call each account: the one table (apex/book_names.py)
-PAIR_LABELS = {k: _book_name(k) for k in PAIR_PANEL + EVE_SHADOWS + ("trial_summit", "trial_plan_pressure", "trial_entry")}
+PAIR_LABELS = {k: _book_name(k) for k in PAIR_PANEL + EVE_SHADOWS + CLIMB_SHADOWS + ("trial_summit", "trial_plan_pressure", "trial_entry")}
 _PAIR_LIVE_BOOKS = SUMMIT_LIVE_BOOKS + PAIR_SHADOWS
-_EVE_LIVE_BOOKS = _PAIR_LIVE_BOOKS + EVE_SHADOWS
-_EVE_PANEL = PAIR_PANEL + EVE_SHADOWS
+DEC31_SHADOWS = EVE_SHADOWS + CLIMB_SHADOWS              # the three paper accounts whose first day is 31 December
+_DEC31_LIVE_BOOKS = _PAIR_LIVE_BOOKS + DEC31_SHADOWS
+_DEC31_PANEL = PAIR_PANEL + DEC31_SHADOWS
 
 
 def pair_on(day):
@@ -838,21 +850,26 @@ def eve_on(day):
     return pair_on(day) and str(day) >= EVE_FROM
 
 
+def dec31_shadows(day):
+    """DEC31_SHADOWS from their first day (EVE_FROM and CLIMB_FROM are the same day; validate() holds them so)."""
+    return DEC31_SHADOWS if eve_on(day) else ()
+
+
 def live_books(day):
     """the accounts that must exist in a live session and that keep the order-book evidence of their own fills and
     the funded ledger: the four of 21 Dec, and from PAIR_FROM the pair's four shadows as well. SUMMIT_LIVE_BOOKS
     itself is unchanged, so the three trial accounts keep everything they had. From EVE_FROM the two expiry-and-eve
-    accounts as well."""
+    accounts and conductor_cp as well."""
     if not pair_on(day):
         return SUMMIT_LIVE_BOOKS
-    return _EVE_LIVE_BOOKS if eve_on(day) else _PAIR_LIVE_BOOKS
+    return _DEC31_LIVE_BOOKS if eve_on(day) else _PAIR_LIVE_BOOKS
 
 
 def panel_books(day):
     """the accounts of the dashboard's account panel, in its order."""
     if not pair_on(day):
         return SUMMIT_LIVE_BOOKS
-    return _EVE_PANEL if eve_on(day) else PAIR_PANEL
+    return _DEC31_PANEL if eve_on(day) else PAIR_PANEL
 CHAMPION_DEFAULT = "c20_9x"  # 1 Nov (owner): back from c20_9t after its 8-day replay; before: c20_9t (31 Oct, never live), t28_gap (29 Oct 11:40), t28_cheap (29 Oct morning), t28_gap (28 Oct evening), lvl_trail_re (28 Oct), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142), edge_gate_trail and edge_gate_only (27 Oct), spot_dual_lvl (D-142)
 # D-124 (owner, 20 Oct 16:16: "Apply spot_dc12_t12 thoroughly on my code"): the champion is the owner's choice.
 # learning.load_state applies it ONCE to an existing state (the champion lives in data/learning/state.json,
@@ -1174,6 +1191,8 @@ def validate() -> list:
             bad.append(f"variant {name} has an out-of-range parameter: {p}")
     if CHAMPION_DEFAULT not in VARIANTS or CHAMPION_DEFAULT in CONTROLS:
         bad.append("CHAMPION_DEFAULT must be a registered, non-control variant")
+    if CLIMB_FROM != EVE_FROM:
+        bad.append("CLIMB_FROM and EVE_FROM must be the same day (dec31_shadows)")
     if not set(CONTROLS) <= set(VARIANTS):
         bad.append("every CONTROL must be registered in VARIANTS")
     for k, (lo, hi) in DELTA_BANDS.items():

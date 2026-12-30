@@ -44,8 +44,9 @@ RECORD_FROM = "2026-12-24"          # the running record starts here
 LIVE = "conductor"
 BASELINE = "conductor_y23"          # the live rules as they were on 23 December
 PRIMARY = (LIVE, BASELINE, "conductor_pf", "conductor_p4", "conductor_pp", "conductor_pl",
-           "conductor_ee", "conductor_e50")                    # 30 Dec (docs/245): expiry day and its eve
-SINCE = {"conductor_ee": "2026-12-31", "conductor_e50": "2026-12-31"}   # config.EVE_FROM: no empty row for a day before it
+           "conductor_ee", "conductor_e50", "conductor_cp")    # 30 Dec (docs/245, docs/246)
+SINCE = {"conductor_ee": "2026-12-31", "conductor_e50": "2026-12-31",     # config.EVE_FROM and CLIMB_FROM: no empty row
+         "conductor_cp": "2026-12-31"}                                    # for a day before it
 LABELS = {k: book_names.name(k) for k in PRIMARY}           # the one table of names, as config.PAIR_LABELS
 LABELS[LIVE] = "Live account"       # its complete name carries a colon, and this one starts a sentence
 MATCH_BEFORE_S, MATCH_AFTER_S = 10, 180     # a book's own trade for a signal starts within this window of it

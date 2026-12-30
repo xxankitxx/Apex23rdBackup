@@ -216,8 +216,8 @@ def test_registration_is_dated_and_leaves_the_pair_and_the_round_alone():
         p = config.VARIANTS[name]
         assert p["conductor"] and p["shadow_policy"] == policy and p["twin"]
         assert name in learning.SHADOW_ACCOUNTS
-    assert config.panel_books(BEFORE) == config.PAIR_PANEL and config.panel_books(OTHER) == config.PAIR_PANEL + BOTH
-    assert set(config.live_books(OTHER)) - set(config.live_books(BEFORE)) == set(BOTH)
+    assert config.panel_books(BEFORE) == config.PAIR_PANEL and config.panel_books(OTHER) == config.PAIR_PANEL + BOTH + config.CLIMB_SHADOWS
+    assert set(config.live_books(OTHER)) - set(config.live_books(BEFORE)) == set(BOTH + config.CLIMB_SHADOWS)
     assert set(config.live_books(OTHER)) == set(summit_readiness.account_sources(OTHER))
     assert set(config.live_books(BEFORE)) == set(summit_readiness.account_sources(BEFORE))
     assert conductor.live_conductor(OTHER, list(config.VARIANTS), log_dir="").policy == "pair"
@@ -238,7 +238,7 @@ def test_the_live_pair_still_leaves_with_its_source_on_an_eve(tmp_path):
 def test_the_nightly_scorecard_lists_them_from_their_first_day(tmp_path, day, shown):
     from apex.conductor import scorecard
     names = [r["account"] for r in scorecard.build(day, str(tmp_path))["today"]]
-    assert scorecard.SINCE == {n: config.EVE_FROM for n in BOTH}
+    assert scorecard.SINCE == {n: config.EVE_FROM for n in BOTH + config.CLIMB_SHADOWS}
     assert (set(BOTH) <= set(names)) is shown and names[0] == "conductor"
 
 

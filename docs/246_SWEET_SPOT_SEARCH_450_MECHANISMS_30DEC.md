@@ -44,4 +44,10 @@ Scripts and full output: `research/sweet50/` (`bench.py`, one folder per agent, 
 
 ## Next
 Rule A is the candidate, B the simpler reserve. The live pair stays frozen until 25 January.
+
+**Built the same night (owner: "Build the shadow"):** paper account `conductor_cp`, "Live pair, climb out then protect", from 31 December.
+- The engine's own rule, run on the bench (`check_cp.py`), gives the table's figures for A exactly on all three sets of days.
+- The target is after both charges and needs the order book to cover the whole position. The stop reads the best bid, as on the bench, so a thin book is not taken for a fall.
+- One difference: live, the target when the day is down counts the cash left idle by whole lots, so it can be one size larger than on the bench.
+- Judged against the live pair to 25 January: fewer losing days, a lower share of losing trades, and no less money.
 Rebuild the bench data with `pack.py open`, `pack.py hidden` and `old.py` (about two minutes).

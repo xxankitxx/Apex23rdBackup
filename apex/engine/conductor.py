@@ -1144,10 +1144,12 @@ def account_books(day):
 #   "pl"   conductor_pl: the pair, no Opening-range trade once Nifty is config.PAIR_LATE_PCT % from its open that way
 #   "ee"   conductor_ee: 30 Dec (docs/245): the pair's first trade of an expiry session or its eve, held for +10 %
 #   "e50"  conductor_e50: the same with a sale at half the price paid
+#   "cp"   conductor_cp: 30 Dec (docs/246): the pair, sold by what the account's own day still needs (climb_goal)
 PAIR_POLICIES = {"pair": tuple(config.PAIR_BOOKS), "pf": tuple(config.PAIR_BOOKS), "p4": tuple(config.PAIR_P4_BOOKS),
                  "pp": tuple(config.PAIR_BOOKS), "pl": tuple(config.PAIR_BOOKS),
-                 "ee": tuple(config.PAIR_BOOKS), "e50": tuple(config.PAIR_BOOKS)}
+                 "ee": tuple(config.PAIR_BOOKS), "e50": tuple(config.PAIR_BOOKS), "cp": tuple(config.PAIR_BOOKS)}
 EVE_POLICIES = ("ee", "e50")                                  # one held trade on an expiry session or its eve
+DEC31_POLICIES = EVE_POLICIES + ("cp",)                       # first day config.EVE_FROM
 PAIR_PLAN_SRC, PAIR_PLAN_BOOK = "spot_orb45", "apex_edge"      # "pp": this book's trades, on that book's exit numbers
 PAIR_LATE_SRC = "spot_orb45"                                  # "pl": the only book its rule reads
 PAIR_NAMES = {b: _short_name(b) for b in ("apex_edge", "spot_orb45", "ts_c20_9y", "noise_brk")}     # words only
@@ -1661,7 +1663,7 @@ def shadow_members(policy, members, order, day, name):
                 "bench": False, "note": f"{name}: {doc}"}
     ms = list(members)
     if policy in PAIR_POLICIES:                         # 23 Dec: the listed books in the listed order, nothing else
-        if not config.pair_on(day) or (policy in EVE_POLICIES and not config.eve_on(day)):
+        if not config.pair_on(day) or (policy in DEC31_POLICIES and not config.eve_on(day)):
             return []                                   # an earlier day: these accounts did not exist, they never trade
         out = []
         for b in PAIR_POLICIES[policy]:
@@ -1968,7 +1970,9 @@ class PairConductor(AdaptiveConductor):
       "ee" and "e50" (30 Dec, docs/245) are not followers after the purchase: the day's first trade of the pair, only on
             an expiry session or the session before it, held past the source book's own exit until the whole position
             returns config.EVE_TARGET_PCT % after charges ("e50": or falls to config.EVE_STOP_PCT % under the price
-            paid), and sold by config.EXPIRY_FLATTEN at the latest.
+            paid), and sold by config.EXPIRY_FLATTEN at the latest;
+      "cp"  (30 Dec, docs/246) buys and follows as the pair does, and also sells by itself at climb_goal's target, fixed at
+            the purchase, or at config.CLIMB_STOP_PCT % under the price paid, whichever comes before the source's exit.
     Before config.PAIR_FROM these accounts have no books and never trade."""
 
     def __init__(self, day, book_order, policy, name, **kw):
@@ -1980,7 +1984,7 @@ class PairConductor(AdaptiveConductor):
 
     def describe(self):
         if not self.members:
-            since = config.EVE_FROM if self.policy in EVE_POLICIES else config.PAIR_FROM
+            since = config.EVE_FROM if self.policy in DEC31_POLICIES else config.PAIR_FROM
             return [f"PAIR account {self.name}: no books before {since}; it does not trade today"]
         if self.policy in EVE_POLICIES:
             stop = f", or at -{config.EVE_STOP_PCT:g} % on the price paid" if self.policy == "e50" else ", no stop"
@@ -2000,6 +2004,9 @@ class PairConductor(AdaptiveConductor):
             out.append(f"PAIR rest: a book gives no more trades today after {config.PAIR_P4_MAX_LOSSES} losing account trades of its own")
         elif self.policy == "pp":
             out.append(f"PAIR plan: {PAIR_PLAN_SRC} trades are managed on {PAIR_PLAN_BOOK}'s premium target, stop and hold clock")
+        elif self.policy == "cp":
+            out.append(f"PAIR climb: day at +{config.CLIMB_GOOD_DAY_PCT:g} % sells at +{config.CLIMB_PROTECT_PCT:g} %; day below zero sells once it is "
+                       f"back at +{config.CLIMB_BACK_PCT:g} %; stop -{config.CLIMB_STOP_PCT:g} % on the price paid (docs/246)")
         elif self.policy == "pl":
             out.append(f"PAIR late: no {PAIR_LATE_SRC} trade once Nifty is {config.PAIR_LATE_PCT:g} % or more from its open that way")
         return out
@@ -2033,6 +2040,25 @@ class PairConductor(AdaptiveConductor):
         """The held trade of "ee"/"e50" reads the option's own price only, so a silent index is no reason to sell it."""
         return None if (cb.pos or {}).get("exit_plan") == "hold" else super()._risk_exit(cb, books, ctx, held_by)
 
+    def _whole_sale(self, ctx, o, pos):
+        """(bid, basis, rupees after both charges) for selling the whole position now, or None when no such price can be
+        trusted. basis SWEEP = the visible order book covers the size; else a fresh best bid."""
+        from . import truefill
+        from .summit_entry import fees
+        bid, basis = truefill.sell(ctx, o, pos, 0.0)
+        ltp = _finite_float(o, "ltp")
+        if basis == truefill.LTP or not bid > 0 or (ltp is not None and bid < 0.5 * ltp):  # under half: a junk or torn quote
+            return None
+        qty, paid = pos["qty"], float(pos.get("fill_entry") or pos["entry"])
+        return bid, basis, (bid - paid) * qty - float(pos.get("buy_fee") or 0.0) - fees(qty, bid * qty, False, self.day)
+
+    @staticmethod
+    def _quote_usable(ctx, o):
+        """a fresh quote of the held option, and the data guard not holding exits back."""
+        bo = ctx.get("blackout") or {}
+        return (o is not None and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
+                and not (bo.get("on") and not bo.get("exits_ok", False)))
+
     def _hold(self, cb, ctx):
         """"ee" and "e50": the account's own exit; the source book's position is not looked at. Prices are what the whole
         position fetches on the visible order book. The stop, not the target, may also use a fresh best bid when the
@@ -2041,9 +2067,7 @@ class PairConductor(AdaptiveConductor):
         o = (ctx.get("by_key") or {}).get(pos["key"])
         if o and o.get("id") is not None:
             pos["id"] = o["id"]                         # the contract's row moves when the feed restarts
-        bo = ctx.get("blackout") or {}
-        usable = (o is not None and o.get("age") is not None and 0 <= o["age"] <= config.EXIT_QUOTE_STALE_S
-                  and not (bo.get("on") and not bo.get("exits_ok", False)))
+        usable = self._quote_usable(ctx, o)
         reason = px = None
         if usable and _finite_float(o, "ltp"):
             last = pos["last"] = float(o["ltp"])
@@ -2051,12 +2075,10 @@ class PairConductor(AdaptiveConductor):
             pos["worst_pts"] = min(pos.get("worst_pts") or 0.0, last - pos["entry"])
         if usable:
             from . import truefill
-            from .summit_entry import fees
-            bid, basis = truefill.sell(ctx, o, pos, 0.0)
-            ltp = _finite_float(o, "ltp")
-            if basis != truefill.LTP and bid > 0 and (ltp is None or bid >= 0.5 * ltp):   # under half: a junk or torn quote
+            sale = self._whole_sale(ctx, o, pos)
+            if sale:
+                bid, basis, net = sale
                 qty, paid = pos["qty"], float(pos.get("fill_entry") or pos["entry"])
-                net = (bid - paid) * qty - float(pos.get("buy_fee") or 0.0) - fees(qty, bid * qty, False, self.day)
                 if basis == truefill.SWEEP and net >= paid * qty * config.EVE_TARGET_PCT / 100.0:
                     reason = f"TARGET (+{config.EVE_TARGET_PCT:g} % after charges)"
                 elif self.policy == "e50" and bid <= paid * (1.0 - config.EVE_STOP_PCT / 100.0):
@@ -2088,8 +2110,13 @@ class PairConductor(AdaptiveConductor):
             p["source_instance"] = p["src"]
             if self.policy == "pl":                     # evidence: how far Nifty had moved, or None when not readable
                 p["index_move_pct"] = index_move(ctx)
+            more = {"index_move_pct": p["index_move_pct"]} if self.policy == "pl" else {}
+            if self.policy == "cp":                     # fixed here: the day cannot change while the trade is held
+                p["day_goal"] = climb_goal(cb.capital, float(p.get("fill_entry") or p["entry"]) * p["qty"])
+                p["day_before_pct"] = round(100.0 * (cb.capital / config.START_CAPITAL - 1.0), 2)
+                more = {"day_goal": p["day_goal"], "day_before_pct": p["day_before_pct"]}
             self._log(ctx, "management", book=p["src"], key=p["key"], plan=p["exit_plan"], instance=p["src"],
-                      policy=self.policy, **({"index_move_pct": p["index_move_pct"]} if self.policy == "pl" else {}))
+                      policy=self.policy, **more)
         return p
 
     def _follow(self, cb, books, ctx):
@@ -2122,6 +2149,8 @@ class PairConductor(AdaptiveConductor):
         the bid for its WHOLE position on the visible order book is at PAIR_FLOOR_PCT % over the entry or less. Only
         on a fresh, untorn quote; never in a blackout, on an unresolved position or while the source's own exit is
         already waiting for its print. The numbers are read from config at use. The source keeps its own position."""
+        if self.policy == "cp":
+            return self._climb_exit(cb, ctx, held_by)
         if self.policy != "pf":
             return None
         pos = cb.pos
@@ -2154,6 +2183,56 @@ class PairConductor(AdaptiveConductor):
                   **exit_fill(self.day, closed))
         self.reason = f"flat after the profit floor on {held_by}'s trade"
         return ("exit", closed)
+
+
+    def _climb_exit(self, cb, ctx, held_by):
+        """"cp": sell the whole position at the goal set at the purchase (after both charges, order book covering the whole
+        size), or once the best bid is at the stop under the price paid. The source book keeps its own position."""
+        pos = cb.pos
+        if not pos or pos.get("pending") or pos.get("unresolved"):
+            return None                                 # the source's own exit is already waiting for its print
+        o = (ctx.get("by_key") or {}).get(pos["key"])
+        try:                                            # a reading that cannot be taken is "not now", never a fault
+            sale = self._whole_sale(ctx, o, pos) if self._quote_usable(ctx, o) else None
+            if sale is None:
+                return None
+            from . import truefill
+            bid, basis, net = sale
+            goal, paid = pos.get("day_goal"), float(pos.get("fill_entry") or pos["entry"])
+            if goal and basis == truefill.SWEEP and net >= paid * pos["qty"] * goal / 100.0:
+                reason = f"TARGET (+{goal:g} % after charges, day was {pos.get('day_before_pct') or 0.0:+.1f} %)"
+            elif float(o["bid"]) <= paid * (1.0 - config.CLIMB_STOP_PCT / 100.0):   # the best bid: a thin book is no fall
+                reason = f"STOP (-{config.CLIMB_STOP_PCT:g} % on the price paid)"
+            else:
+                return None
+        except (TypeError, ValueError, KeyError):
+            return None
+        if basis == truefill.SWEEP:
+            pos["exit_basis"] = "visible_bid_vwap"
+        closed = paper.close_trade(cb, ctx, bid, reason, o)
+        self._log(ctx, "exit", book=held_by, rule=closed.get("rule"), key=closed["key"], exit=closed["exit"], reason=reason,
+                  pnl_rs=closed["pnl_rs"], ret_pct=closed["ret_pct"], capital=cb.capital, **exit_fill(self.day, closed))
+        self.reason = f"flat after {held_by} {reason}"
+        return ("exit", closed)
+
+
+def climb_goal(capital, cost):
+    """conductor_cp's target for a trade bought now, in % after charges on the money paid, or None for the book's own exit.
+    capital = the account's cash before the purchase, cost = what the whole position costs."""
+    try:
+        capital, cost = float(capital), float(cost)
+    except (TypeError, ValueError):
+        return None
+    start = float(config.START_CAPITAL)
+    if not (math.isfinite(capital) and math.isfinite(cost) and capital > 0 and cost > 0):
+        return None
+    if capital >= start * (1.0 + config.CLIMB_GOOD_DAY_PCT / 100.0):
+        return config.CLIMB_PROTECT_PCT
+    if capital < start:
+        for t in config.CLIMB_TARGETS_PCT:
+            if capital + cost * t / 100.0 >= start * (1.0 + config.CLIMB_BACK_PCT / 100.0):
+                return t
+    return None
 
 
 def index_move(ctx):

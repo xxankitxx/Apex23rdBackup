@@ -16,7 +16,7 @@ from apex.engine.trade_conviction import compute_trade_conviction, get_live_hold
 
 def test_config_validate_clean_and_variant_count():
     assert config.validate() == []
-    assert len(config.VARIANTS) == 168      # +2 conductor_ee, conductor_e50 (30 Dec, docs/245); +1 conductor_pl (24 Dec, docs/189); +3 conductor_pf, conductor_p4, conductor_pp (23 Dec, docs/187); +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec); +conductor_cxe (15 Dec); +conductor_c9s (13 Dec); +conductor_cy, conductor_p1 (12 Dec); +noise_brk (2 Dec, shadow)
+    assert len(config.VARIANTS) == 169      # +1 conductor_cp (30 Dec, docs/246); +2 conductor_ee, conductor_e50 (30 Dec, docs/245); +1 conductor_pl (24 Dec, docs/189); +3 conductor_pf, conductor_p4, conductor_pp (23 Dec, docs/187); +1 conductor_s17 (17 Dec, docs/147); +mem_brk (16 Dec); +conductor_cxe (15 Dec); +conductor_c9s (13 Dec); +conductor_cy, conductor_p1 (12 Dec); +noise_brk (2 Dec, shadow)
 
 
 def test_conviction_no_false_armed_claims_and_honest_plans():

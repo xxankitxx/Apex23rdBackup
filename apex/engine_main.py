@@ -2522,7 +2522,7 @@ class Engine:
         for nm, b in self.books.items():            # act on a forecast, then every other book (docs/42 review, 11 Nov)
             # Held-contract samples train p05_adaptive, a voter in Summit's fixed crowd.
             # An auxiliary account must never change the reference forecasts or votes.
-            if nm in config.SUMMIT_AUXILIARY or nm in config.PAIR_SHADOWS or nm in config.EVE_SHADOWS:     # 23 Dec review: nor the pair's shadows
+            if nm in config.SUMMIT_AUXILIARY or nm in config.PAIR_SHADOWS or nm in config.DEC31_SHADOWS:     # 23 Dec review: nor the pair's shadows
                 continue
             if config.SUMMIT_LIVE_PARALLEL and nm == "conductor" and "trial_summit" in getattr(self, "shadow_conductors", {}) and "trial_summit" in self.books:
                 # The same reference holding supplies the adaptive voter as in the paired replay.
