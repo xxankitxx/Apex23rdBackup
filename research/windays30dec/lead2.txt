@@ -1,0 +1,40 @@
+2026-10-26 eve    PE 09:29 held min 10 +9 +9 +9 +9 +9 +9 | lowest on the way -11 %
+2026-10-27 expiry CE 09:28 held min 0 +12 +12 +12 +12 +12 +12 | lowest on the way -1 %
+2026-11-02 eve    CE 09:25 held min 5 +10 +10 +10 +10 +10 +10 | lowest on the way -1 %
+2026-11-03 expiry CE 09:28 held min 58 +12 +12 +12 +12 +12 +12 | lowest on the way -18 %
+2026-11-06 eve    CE 10:28 held min 163 +11 -21 +11 +11 +11 +11 | lowest on the way -26 %
+2026-11-09 expiry PE 09:44 held min 55 +11 -22 +11 +11 +11 +11 | lowest on the way -25 %
+2026-11-16 eve    PE 10:46 held min 197 +11 -21 -31 -42 +11 +11 | lowest on the way -42 %
+2026-11-17 expiry PE 09:35 held min 1 +10 +10 +10 +10 +10 +10 | lowest on the way -2 %
+2026-11-20 eve    CE 09:26 held min 6 +11 +11 +11 +11 +11 +11 | lowest on the way -5 %
+2026-11-23 expiry PE 09:27 held min 1 +10 +10 +10 +10 +10 +10 | lowest on the way -10 %
+2026-11-30 eve    CE 11:20 held min 48 +10 +10 +10 +10 +10 +10 | lowest on the way -12 %
+  ask missing at the fill second 2026-12-01 PE 26050.0 recorded entry None next ask [np.float32(144.8)]
+2026-12-01 expiry PE 10:23 held min 6 +9 +9 +9 +9 +9 +9 | lowest on the way -10 %
+2026-12-07 eve    CE 09:25 held min 8 +10 +10 +10 +10 +10 +10 | lowest on the way -8 %
+2026-12-08 expiry CE 09:32 held min 2 +10 +10 +10 +10 +10 +10 | lowest on the way -5 %
+2026-12-14 eve    PE 09:43 held min 7 +10 +10 +10 +10 +10 +10 | lowest on the way -6 %
+2026-12-15 expiry PE 09:27 held min 6 +10 +10 +10 +10 +10 +10 | lowest on the way -16 %
+2026-12-21 eve    PE 10:09 held min 5 +10 +10 +10 +10 +10 +10 | lowest on the way -4 %
+2026-12-22 expiry PE 09:30 held min 0 +10 +10 +10 +10 +10 +10 | lowest on the way -5 %
+2026-12-28 eve    PE 09:45 held min 2 +11 +11 +11 +11 +11 +11 | lowest on the way -5 %
+2026-12-29 expiry CE 09:33 held min 2 +12 +12 +12 +12 +12 +12 | lowest on the way -3 %
+no stop   older  won 168 of 193 ( 87 %) +1.96 a day traded (range -0.94 to +4.62) sum Rs lakh  +3.79 worst -100 avg loss -52 | 1 lakh growing: 0.00 lakh
+no stop   recent won  20 of  20 (100 %) +10.45 a day traded (range +10.19 to +10.71) sum Rs lakh  +2.09 worst +9 avg loss +0 | 1 lakh growing: 7.30 lakh
+no stop   both   won 188 of 213 ( 88 %) +2.76 a day traded (range +0.10 to +5.17) sum Rs lakh  +5.88 worst -100 avg loss -52 | 1 lakh growing: 0.00 lakh
+stop -20  older  won 130 of 193 ( 67 %) -0.31 a day traded (range -2.11 to +1.46) sum Rs lakh  -0.60 worst -31 avg loss -22 | 1 lakh growing: 0.05 lakh
+stop -20  recent won  17 of  20 ( 85 %) +5.62 a day traded (range +0.89 to +9.04) sum Rs lakh  +1.12 worst -22 avg loss -22 | 1 lakh growing: 2.60 lakh
+stop -20  both   won 147 of 213 ( 69 %) +0.25 a day traded (range -1.44 to +1.88) sum Rs lakh  +0.53 worst -31 avg loss -22 | 1 lakh growing: 0.13 lakh
+stop -30  older  won 147 of 193 ( 76 %) +0.29 a day traded (range -1.87 to +2.39) sum Rs lakh  +0.55 worst -39 avg loss -31 | 1 lakh growing: 0.05 lakh
+stop -30  recent won  19 of  20 ( 95 %) +8.37 a day traded (range +4.27 to +10.62) sum Rs lakh  +1.67 worst -31 avg loss -31 | 1 lakh growing: 4.56 lakh
+stop -30  both   won 166 of 213 ( 78 %) +1.04 a day traded (range -0.91 to +2.98) sum Rs lakh  +2.23 worst -39 avg loss -31 | 1 lakh growing: 0.21 lakh
+stop -40  older  won 156 of 193 ( 81 %) +0.80 a day traded (range -1.57 to +3.09) sum Rs lakh  +1.54 worst -50 avg loss -38 | 1 lakh growing: 0.04 lakh
+stop -40  recent won  19 of  20 ( 95 %) +7.82 a day traded (range +2.59 to +10.61) sum Rs lakh  +1.56 worst -42 avg loss -42 | 1 lakh growing: 3.83 lakh
+stop -40  both   won 175 of 213 ( 82 %) +1.46 a day traded (range -0.74 to +3.51) sum Rs lakh  +3.11 worst -50 avg loss -38 | 1 lakh growing: 0.16 lakh
+stop -50  older  won 162 of 193 ( 84 %) +1.09 a day traded (range -1.45 to +3.57) sum Rs lakh  +2.11 worst -56 avg loss -45 | 1 lakh growing: 0.02 lakh
+stop -50  recent won  20 of  20 (100 %) +10.45 a day traded (range +10.19 to +10.71) sum Rs lakh  +2.09 worst +9 avg loss +0 | 1 lakh growing: 7.30 lakh
+stop -50  both   won 182 of 213 ( 85 %) +1.97 a day traded (range -0.38 to +4.19) sum Rs lakh  +4.20 worst -56 avg loss -45 | 1 lakh growing: 0.12 lakh
+stop -60  older  won 164 of 193 ( 85 %) +1.54 a day traded (range -1.07 to +3.99) sum Rs lakh  +2.97 worst -63 avg loss -46 | 1 lakh growing: 0.02 lakh
+stop -60  recent won  20 of  20 (100 %) +10.45 a day traded (range +10.19 to +10.70) sum Rs lakh  +2.09 worst +9 avg loss +0 | 1 lakh growing: 7.30 lakh
+stop -60  both   won 184 of 213 ( 86 %) +2.38 a day traded (range -0.03 to +4.62) sum Rs lakh  +5.06 worst -63 avg loss -46 | 1 lakh growing: 0.14 lakh
+longest winning run in the older years: 20 | losses fell on [('2025-11-03', -39), ('2025-09-15', -17), ('2025-08-21', -77), ('2025-07-16', -58), ('2025-06-18', -16), ('2025-06-04', -29), ('2025-05-28', -44), ('2025-04-17', -100), ('2025-04-09', -43), ('2025-04-02', -54), ('2025-01-16', -84), ('2024-12-04', -37)]

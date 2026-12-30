@@ -1,0 +1,32 @@
+467 days with a trade and all readings
+
+the pair as it trades today won 44 % of days, -0.44 a day
+   each reading alone (0.50 = useless), first half / second half: gap size 0.49/0.54; VIX 0.44/0.46; VIX change since open 0.49/0.47; minutes since open 0.52/0.52; range so far / usual day 0.51/0.49; straightness so far 0.53/0.51; speed last 15 min 0.47/0.45; speed / earlier today 0.48/0.49; yesterday's range 0.47/0.54; yesterday straight or choppy 0.51/0.52; days to expiry 0.48/0.51; trade follows the day 0.52/0.50; price inside yesterday's range 0.46/0.46; yesterday the pair won 0.50/0.52
+   model on 347 unseen days: 0.47 (chance gives up to 0.55)
+   trade the best 100 % of days: won 154 of 347 ( 44 %), +0.16 a day, worst -49
+   trade the best  75 % of days: won 112 of 260 ( 43 %), -0.17 a day, worst -49
+   trade the best  50 % of days: won  73 of 174 ( 42 %), -1.33 a day, worst -47
+   trade the best  25 % of days: won  36 of  87 ( 41 %), -0.49 a day, worst -39
+   trade the best  10 % of days: won  15 of  35 ( 43 %), +0.72 a day, worst -36
+
+one trade, wait for +10, no stop won 81 % of days, +0.50 a day
+   each reading alone (0.50 = useless), first half / second half: gap size 0.54/0.52; VIX 0.46/0.50; VIX change since open 0.54/0.51; minutes since open 0.42/0.52; range so far / usual day 0.51/0.47; straightness so far 0.52/0.51; speed last 15 min 0.62/0.51; speed / earlier today 0.58/0.53; yesterday's range 0.58/0.54; yesterday straight or choppy 0.52/0.56; days to expiry 0.39/0.39; trade follows the day 0.50/0.50; price inside yesterday's range 0.46/0.45; yesterday the pair won 0.56/0.49
+   model on 347 unseen days: 0.65 (chance gives up to 0.56)
+   trade the best 100 % of days: won 282 of 347 ( 81 %), +1.12 a day, worst -100
+   trade the best  75 % of days: won 219 of 260 ( 84 %), +2.21 a day, worst -100
+   trade the best  50 % of days: won 152 of 174 ( 87 %), +3.21 a day, worst -100
+   trade the best  25 % of days: won  79 of  87 ( 91 %), +4.75 a day, worst -95
+   trade the best  10 % of days: won  32 of  35 ( 91 %), +4.78 a day, worst -90
+
+one trade, wait for +10, stop -30 won 74 % of days, -0.21 a day
+   each reading alone (0.50 = useless), first half / second half: gap size 0.52/0.52; VIX 0.42/0.52; VIX change since open 0.53/0.49; minutes since open 0.47/0.54; range so far / usual day 0.52/0.51; straightness so far 0.45/0.47; speed last 15 min 0.57/0.51; speed / earlier today 0.53/0.52; yesterday's range 0.54/0.53; yesterday straight or choppy 0.50/0.54; days to expiry 0.42/0.50; trade follows the day 0.51/0.51; price inside yesterday's range 0.47/0.45; yesterday the pair won 0.58/0.50
+   model on 347 unseen days: 0.56 (chance gives up to 0.56)
+   trade the best 100 % of days: won 258 of 347 ( 74 %), -0.10 a day, worst -42
+   trade the best  75 % of days: won 197 of 260 ( 76 %), +0.46 a day, worst -42
+   trade the best  50 % of days: won 136 of 174 ( 78 %), +1.30 a day, worst -38
+   trade the best  25 % of days: won  69 of  87 ( 79 %), +1.72 a day, worst -38
+   trade the best  10 % of days: won  28 of  35 ( 80 %), +1.80 a day, worst -38
+
+real	0m4.624s
+user	0m0.077s
+sys	0m0.076s

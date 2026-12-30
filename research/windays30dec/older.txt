@@ -1,0 +1,43 @@
+471 sessions 2024-11-14 2026-10-16 1520 trades of the two books
+as it trades today         won 206 lost 262 silent   3 ( 44 % of days traded won) | Rs lakh   -1.66 | average winning day +19.6 losing day  -16.0 | worst  -48.6
+
+MOST WINNING DAYS over the older two years
+wait for +3, no stop     one trade                    won 427 lost  41 silent   3 ( 91 % of days traded won) | Rs lakh   -4.84 | average winning day  +3.0 losing day  -43.0 | worst -100.5
+wait for +3, no stop     stop after a win             won 427 lost  41 silent   3 ( 91 % of days traded won) | Rs lakh   -4.84 | average winning day  +3.0 losing day  -43.0 | worst -100.5
+wait for +3, no stop     stop after a win or 2 losses won 427 lost  41 silent   3 ( 91 % of days traded won) | Rs lakh   -4.84 | average winning day  +3.0 losing day  -43.0 | worst -100.5
+wait for +3, no stop     stop at +3 %                 won 427 lost  41 silent   3 ( 91 % of days traded won) | Rs lakh   -4.84 | average winning day  +3.0 losing day  -43.0 | worst -100.5
+wait for +3, no stop     stop at +3 % or -10 %        won 427 lost  41 silent   3 ( 91 % of days traded won) | Rs lakh   -4.84 | average winning day  +3.0 losing day  -43.0 | worst -100.5
+wait for +3, stop -30    one trade                    won 409 lost  59 silent   3 ( 87 % of days traded won) | Rs lakh   -6.36 | average winning day  +3.0 losing day  -31.6 | worst  -41.5
+wait for +3, stop -30    stop after a win             won 409 lost  59 silent   3 ( 87 % of days traded won) | Rs lakh   -6.40 | average winning day  +3.0 losing day  -31.6 | worst  -55.1
+wait for +3, stop -30    stop after a win or 2 losses won 409 lost  59 silent   3 ( 87 % of days traded won) | Rs lakh   -6.45 | average winning day  +3.0 losing day  -31.7 | worst  -56.4
+wait for +3, stop -30    stop at +3 %                 won 409 lost  59 silent   3 ( 87 % of days traded won) | Rs lakh   -7.76 | average winning day  +3.0 losing day  -33.9 | worst  -68.8
+wait for +3, stop -30    stop at +3 % or -10 %        won 409 lost  59 silent   3 ( 87 % of days traded won) | Rs lakh   -6.36 | average winning day  +3.0 losing day  -31.6 | worst  -41.5
+wait for +5, no stop     one trade                    won 406 lost  62 silent   3 ( 87 % of days traded won) | Rs lakh   -6.42 | average winning day  +5.0 losing day  -43.1 | worst -100.5
+wait for +5, no stop     stop after a win             won 406 lost  62 silent   3 ( 87 % of days traded won) | Rs lakh   -6.42 | average winning day  +5.0 losing day  -43.1 | worst -100.5
+
+MOST MONEY
+wait for +10, no stop    one trade                    won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+wait for +10, no stop    stop after a win             won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+wait for +10, no stop    stop after a win or 2 losses won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+wait for +10, no stop    stop at +3 %                 won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+wait for +10, no stop    stop at +5 %                 won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+wait for +10, no stop    stop at +10 %                won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+wait for +10, no stop    stop at +3 % or -10 %        won 378 lost  90 silent   3 ( 81 % of days traded won) | Rs lakh   +2.42 | average winning day  +9.9 losing day  -39.0 | worst -100.5
+sell +30                 stop after a win or 2 losses won 249 lost 219 silent   3 ( 53 % of days traded won) | Rs lakh   +2.17 | average winning day +13.7 losing day  -14.6 | worst  -20.8
+
+settings with a profit: 51 of 250 | with 80 %+ winning days: 37 | both: 13 | 60 %+ and a profit: 13
+
+ONE TRADE A DAY, first signal of the pair, against a random at-the-money buy the same days (average of 12)
+wait for +3, stop -30  pair won  87 % of days, -1.36 a day (range -2.25 to -0.50), halves -1.37 -1.34 | random won  84 %, -1.92 a day; pair better by -0.34 to +1.46 | expiry -0.90 other -1.48
+wait for +5, stop -30  pair won  82 % of days, -1.46 a day (range -2.53 to -0.41), halves -1.27 -1.66 | random won  77 %, -2.19 a day; pair better by -0.39 to +1.84 | expiry -1.40 other -1.48
+wait for +8, stop -30  pair won  77 % of days, -0.54 a day (range -1.76 to +0.66), halves -0.74 -0.34 | random won  70 %, -2.31 a day; pair better by +0.48 to +3.04 | expiry -0.63 other -0.51
+wait for +10, stop -30 pair won  74 % of days, -0.29 a day (range -1.66 to +1.03), halves +0.21 -0.79 | random won  65 %, -2.47 a day; pair better by +0.75 to +3.60 | expiry -0.68 other -0.19
+wait for +3, no stop   pair won  91 % of days, -1.03 a day (range -2.16 to +0.04), halves -1.17 -0.90 | random won  87 %, -2.21 a day; pair better by -0.00 to +2.31 | expiry -0.68 other -1.13
+wait for +5, no stop   pair won  86 % of days, -1.37 a day (range -2.80 to -0.02), halves -2.07 -0.67 | random won  82 %, -2.34 a day; pair better by -0.53 to +2.39 | expiry -0.77 other -1.54
+wait for +8, no stop   pair won  83 % of days, +0.24 a day (range -1.35 to +1.68), halves -0.77 +1.24 | random won  75 %, -2.39 a day; pair better by +0.95 to +4.22 | expiry +1.54 other -0.12
+wait for +10, no stop  pair won  80 % of days, +0.52 a day (range -1.21 to +2.10), halves -0.08 +1.12 | random won  71 %, -2.58 a day; pair better by +1.33 to +4.81 | expiry +2.25 other +0.05
+own                    pair won  40 % of days, +0.20 a day (range -0.81 to +1.25), halves -0.95 +1.35 | expiry +0.41 other +0.14
+
+real	0m20.506s
+user	0m0.077s
+sys	0m0.109s

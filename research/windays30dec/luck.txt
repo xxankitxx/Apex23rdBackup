@@ -1,0 +1,31 @@
+luck 141 books and conductors; 846000 single settings
+best single book, all days: ('n06_ctl_breadth', 'puts', 'wait for +3, no stop', 'stop at +3 %') won 48 lost  0 silent  0 of 48 | Rs lakh  +1.94 | worst day   +3.0 | middle winning day  +3.6
+
+CHOSEN FOR days
+ all days (hindsight): (['s03_recruit', 'spot_dc12_t12_nolock', 'spot_dc12_t12_1130', 't28_gap_ts'], 'right side of VWAP', 'wait for +8, stop -30', 'one trade') 
+     won 48 lost  0 silent  0 of 48 | Rs lakh  +4.21 | worst day   +7.4 | middle winning day  +8.5
+ chosen on first half: (['p02_clock', 't28_core', 'pm_c20_9y', 'spot_pb45'], "with the day's move", 'wait for +10, no stop', 'two trades') 
+     first half  won 24 lost  0 silent  0 of 24 | Rs lakh  +5.45 | worst day  +20.1 | middle winning day +22.2 
+     UNSEEN half won 17 lost  6 silent  1 of 24 | Rs lakh  +1.08 | worst day -100.1 | middle winning day +22.1
+ chosen on second half: (['s01_ctl_sfut', 'conductor_rg', 'conductor_f7', 'm1.5_s0.5'], 'big stocks 60 %+', 'wait for +10, no stop', 'two trades') 
+     second half won 24 lost  0 silent  0 of 24 | Rs lakh  +5.36 | worst day   +3.8 | middle winning day +22.0 
+     UNSEEN half won 14 lost  9 silent  1 of 24 | Rs lakh  -1.46 | worst day -100.1 | middle winning day +23.0
+ walking forward: won 23 lost  9 silent  0 of 32 | Rs lakh  -0.73 | worst day  -99.3 | middle winning day +11.7
+   looked like at each choice: ['won 16 lost  0 silent  0', 'won 20 lost  0 silent  0', 'won 24 lost  0 silent  0', 'won 28 lost  0 silent  0', 'won 32 lost  0 silent  0', 'won 36 lost  0 silent  0', 'won 40 lost  0 silent  0', 'won 44 lost  0 silent  0']
+
+CHOSEN FOR money
+ all days (hindsight): (['n01_ctl_price', 't28_fwd', 'c20_9y', 't28_mh15'], 'no eve', 'wait for +8, no stop', 'no stop') 
+     won 15 lost 23 silent 10 of 48 | Rs lakh +132.24 | worst day -100.3 | middle winning day +37.7
+ chosen on first half: (['n01_ctl_price', 'fade_switch_r002', 't28_gap', 't28_core_fill'], 'VIX 16+', 'wait for +10, no stop', 'no stop') 
+     first half  won  5 lost 13 silent  6 of 24 | Rs lakh +90.96 | worst day -100.2 | middle winning day +56.7 
+     UNSEEN half won  1 lost  4 silent 19 of 24 | Rs lakh  +1.26 | worst day  -99.5 | middle winning day +345.0
+ chosen on second half: (['p05_adaptive', 't28_mh15', 't28_tt8', 't28_fwd'], 'right side of VWAP', 'wait for +10, no stop', 'no stop') 
+     second half won 11 lost 13 silent  0 of 24 | Rs lakh +130.61 | worst day -100.1 | middle winning day +18.7 
+     UNSEEN half won  7 lost 17 silent  0 of 24 | Rs lakh  -7.53 | worst day -100.1 | middle winning day +17.9
+ walking forward: won  7 lost 17 silent  8 of 32 | Rs lakh  -3.45 | worst day -100.3 | middle winning day +37.7
+   looked like at each choice: ['won  3 lost 10 silent  3', 'won  6 lost 10 silent  4', 'won  5 lost 13 silent  6', 'won  8 lost 14 silent  6', 'won  9 lost 16 silent  7', 'won 12 lost 17 silent  7', 'won 13 lost 19 silent  8', 'won 15 lost 20 silent  9']
+sec 623
+
+real	10m37.192s
+user	0m0.015s
+sys	0m0.062s
