@@ -918,9 +918,9 @@
     "semantic_hash": "1c0168c8f82e8c51ab85325899e6b225"
   },
   "apex/static/app.js": {
-    "mtime": 1798632239.2911844,
-    "seen": 1798632617.9404845,
-    "ast_hash": "11d27704d5cb4573363b6429ffc36b50",
+    "mtime": 1798632675.1201339,
+    "seen": 1798633586.1443071,
+    "ast_hash": "792988f745fea67d97f285f4139734c5",
     "semantic_hash": ""
   },
   "apex/static/commentary.js": {
@@ -14502,9 +14502,9 @@
     "semantic_hash": ""
   },
   "apex/book_names.py": {
-    "mtime": 1798631938.8427513,
-    "seen": 1798632617.9399877,
-    "ast_hash": "c1b24760ff11b37f840f16fb1eb291f4",
+    "mtime": 1798633092.0810573,
+    "seen": 1798633586.1437519,
+    "ast_hash": "b4fa0e414e6e99650bcbb6b834d04e45",
     "semantic_hash": ""
   },
   "apex/engine/cmt_pair.py": {
@@ -14514,9 +14514,9 @@
     "semantic_hash": ""
   },
   "apex/static/book-names.js": {
-    "mtime": 1798631939.4622538,
-    "seen": 1798632617.9404871,
-    "ast_hash": "38dfa63446c8b6bdc01eb64810c09dd1",
+    "mtime": 1798633092.4734125,
+    "seen": 1798633586.1443105,
+    "ast_hash": "4ac132173a138ddd62a07d36056e9c6e",
     "semantic_hash": ""
   },
   "apex/static/folds.js": {
@@ -57450,9 +57450,9 @@
     "semantic_hash": ""
   },
   "tests/live_transport_221.cjs": {
-    "mtime": 1798631938.843864,
-    "seen": 1798632617.9654443,
-    "ast_hash": "6f29421086851bcb829f1c31e7ac8b94",
+    "mtime": 1798632771.7476764,
+    "seen": 1798633586.1648726,
+    "ast_hash": "78842a8724ffc0d776eeace2edc15ded",
     "semantic_hash": ""
   },
   "tests/live_ui219.cjs": {
@@ -60570,9 +60570,9 @@
     "semantic_hash": ""
   },
   "apex/engine/council/mem_day.py": {
-    "mtime": 1798631938.8427513,
-    "seen": 1798632617.9401708,
-    "ast_hash": "58c791b556ea832233642be696abc2d1",
+    "mtime": 1798633081.0977683,
+    "seen": 1798633586.1439536,
+    "ast_hash": "89b4a1d9e0114002f07b6044e4be8625",
     "semantic_hash": ""
   },
   "apex/engine/enginelog.py": {
@@ -60600,9 +60600,9 @@
     "semantic_hash": ""
   },
   "research/setups16dec/mem_day_check.py": {
-    "mtime": 1798628544.9666326,
-    "seen": 1798630607.302319,
-    "ast_hash": "034d652796e2b2cd91a1a0cb7659280c",
+    "mtime": 1798633081.0988767,
+    "seen": 1798633586.153572,
+    "ast_hash": "856ad13ddccb24142997434cabee5e94",
     "semantic_hash": ""
   },
   "tests/fold_freshness_30dec.cjs": {
@@ -60642,9 +60642,9 @@
     "semantic_hash": ""
   },
   "tests/test_mem_day_30dec.py": {
-    "mtime": 1798632152.9007623,
-    "seen": 1798632617.9660592,
-    "ast_hash": "4f4099b27e765e3191fe86bb599a0fe6",
+    "mtime": 1798633092.0790088,
+    "seen": 1798633586.165472,
+    "ast_hash": "81ec5435d38d6a3a50e9f2e1ddc0d2c8",
     "semantic_hash": ""
   },
   "tests/test_quote_pulse_30dec.py": {

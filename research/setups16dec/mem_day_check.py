@@ -52,11 +52,11 @@ def one(a):
             c = [(abs(D.delta[i, jn]), k) for (k, x), jn in D.col.items() if x == rr and abs(D.delta[i, jn]) >= 0.5 and D.ltp[i, jn] >= 10]
             p = buy(i, (min(c)[1], rr)) if c else None
             if not p: continue
-            e, x = p["entry"], D.bid[p["i_in"]:(flat - 555) * 60 + 1, p["j"]].astype(float); arm = False; ret = None
+            e, x = p["entry"], D.bid[p["i_in"]:(flat - 555) * 60 + 1, p["j"]].astype(float); pk = 0.0; ret = None
             for v in x:
                 if v != v: continue
-                if v <= 0.9 * e or (arm and v <= 1.1 * e): ret = v; break
-                arm = arm or v >= 1.15 * e
+                pk = max(pk, v / e - 1); f = MD.trail(pk)
+                if v <= 0.9 * e or (f is not None and v <= e * (1 + f) + 1e-9): ret = v; break
             if ret is None: f = x[np.isfinite(x)]; ret = f[-1] if len(f) else e
             base.append(dict(day=d, i=i, rr=rr, ret=100 * (ret / e - 1)))
     return rows, base, d, s.n_old

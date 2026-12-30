@@ -17,7 +17,10 @@ Rules, fixed before the first test:
   BUY      the side with more contracts signalling (a tie buys nothing); the contract nearest the money of that side
            with |delta| 0.50 or more, whichever strike gave the signal. Any time of day until five minutes before the
            council's forced sale. No limit on the number of trades; one position at a time.
-  SELL     the bid 10 % under the entry; once the bid has been 15 % over it, the bid back to +10 %. No time limit.
+  SELL     the bid 10 % under the entry; once the bid has been 3 % over it, the bid 2 points under its best since the
+           purchase (best +3 % sells at +1 %, best +20 % at +18 %). No time limit. 30 Dec night, the owner: the book
+           loses "if you are not tightly trailing after going into a profit"; it was +15 % back to +10 %, and 42 of
+           its 77 losers on the tape had been 3 % up first.
 
 Evidence against it, known before it was built (memory owner-memory-break-avwap-setups): on two years of minute bars and
 40 recorded days a crossing after 10:00 did no better than a purchase for no reason. It is on paper so that the
@@ -29,8 +32,13 @@ import numpy as np
 from .. import enginelog
 from . import mem_brk as MB
 
-N = dict(FALL=0.30, NEWLEG=0.30, OVER=1.20, VOL_X=3.0, SL=0.10, ARM=0.15, LOCK=0.10, MIN_DELTA=0.50, MIN_PX=10.0,
+N = dict(FALL=0.30, NEWLEG=0.30, OVER=1.20, VOL_X=3.0, SL=0.10, TRAIL_FROM=0.03, TRAIL_GIVE=0.02, MIN_DELTA=0.50, MIN_PX=10.0,
          LATE_S=5, SESSIONS=3, LAST=15 * 60 + 15, LAST_EXPIRY=14 * 60 + 55)
+
+
+def trail(g):
+    """The gain the trade is now held to, given its best gain so far; None before it has been 3 % up."""
+    return g - N["TRAIL_GIVE"] if g >= N["TRAIL_FROM"] - 1e-9 else None
 
 
 def old_levels(day, expiry, path=None):
@@ -118,7 +126,8 @@ class Strategy:
         enginelog.say(f"mem_day {hm // 3600:02d}:{hm % 3600 // 60:02d}:{hm % 60:02d}: {note}")
 
     def _floor(self, e, g, dte0):
-        return (e * (1.0 + N["LOCK"]), "LOCK +10 %") if g >= N["ARM"] else (None, None)
+        f = trail(g)
+        return (None, None) if f is None else (e * (1.0 + f), f"TRAIL {100 * f:+.0f} %")
 
     def _minute(self, m, D):
         """Take in closed minute m; [(strike, rr, last, volume multiple, level)] of the contracts that signal on it."""
@@ -167,8 +176,10 @@ class Strategy:
             if bid == bid and bid > 0:
                 if bid <= e * (1.0 - N["SL"]):
                     return ("SELL", f"MEMORY DAY stop: bid {bid:.2f} is 10 % under {e:.2f}")
-                if float(pos.get("peak_bid") or 0.0) >= e * (1.0 + N["ARM"]) and bid <= e * (1.0 + N["LOCK"]):
-                    return ("SELL", f"MEMORY DAY lock: touched +15 %, bid {bid:.2f} back to +10 %")
+                g = float(pos.get("peak_bid") or 0.0) / e - 1.0
+                f = trail(g)
+                if f is not None and bid <= e * (1.0 + f) + 1e-9:
+                    return ("SELL", f"MEMORY DAY trail: best {100 * g:+.1f} %, bid {bid:.2f} is {100 * N['TRAIL_GIVE']:.0f} points under it")
             if t:
                 self._note(i, None, None, f"{len(t)} contracts signalled while a trade was held; nothing added")
             return None

@@ -80,8 +80,12 @@ def test_the_owners_exit(tmp_path):
     pos = lambda peak: {"j": 0, "entry": 100.0, "i_in": 1, "peak_bid": peak, "st": {}}
     D.bid[100, 0] = 90.0
     assert "stop" in s.on_second(100, D, pos(100.0))[1]
-    D.bid[101, 0] = 109.9
-    assert "lock" in s.on_second(101, D, pos(115.0))[1] and s.on_second(101, D, pos(114.9)) is None
+    D.bid[101, 0] = 101.0                                                          # 30 Dec night: held tightly from +3 %, two points under the best
+    assert "trail" in s.on_second(101, D, pos(103.0))[1] and s.on_second(101, D, pos(102.9)) is None
+    D.bid[103, 0] = 118.0
+    assert "trail" in s.on_second(103, D, pos(120.0))[1] and s.on_second(103, D, pos(119.9)) is None
+    assert s._floor(100.0, 0.029, False) == (None, None)
+    assert round(s._floor(100.0, 0.20, False)[0], 6) == 118.0 and s._floor(100.0, 0.20, False)[1] == "TRAIL +18 %"
     D.bid[102, 0] = 90.1
     assert s.on_second(102, D, pos(100.0)) is None
 
