@@ -1,0 +1,10 @@
+471 sessions 2026-10-16 2024-11-14
+('apex_edge', 'after a loss') won 127 / 356 36 % avg -1.23 %
+('apex_edge', 'after a win') won 94 / 212 44 % avg +0.40 %
+('spot_orb45', 'after a loss') won 42 / 87 48 % avg +0.71 %
+('spot_orb45', 'after a win') won 16 / 32 50 % avg +4.30 %
+no rule                    lost 867/1455 60 % | days lost 263/468 | Rs lakh -1.69 | worst -49 %
+stop after a win           lost 508/858 59 % | days lost 216/468 | Rs lakh +1.05 | worst -49 %
+stop after a loss          lost 402/668 60 % | days lost 306/468 | Rs lakh -0.89 | worst -12 %
+rest below 75 % after 2+   lost 701/1181 59 % | days lost 263/468 | Rs lakh -0.48 | worst -36 %
+rest below 50 % after 2+   lost 759/1286 59 % | days lost 263/468 | Rs lakh -0.14 | worst -36 %

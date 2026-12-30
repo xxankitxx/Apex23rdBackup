@@ -78,9 +78,9 @@
     "semantic_hash": "1e4e6e677356fb5efe7e0cfb62797d84"
   },
   "apex/config.py": {
-    "mtime": 1798628693.0041077,
-    "seen": 1798630607.2692273,
-    "ast_hash": "c901f48f8acdc6cf2e92d75072b96ea3",
+    "mtime": 1798640068.633121,
+    "seen": 1798641280.6026127,
+    "ast_hash": "50ac3654afbd4e7bd5a32100ecce8784",
     "semantic_hash": ""
   },
   "apex/engine/__init__.py": {
@@ -132,9 +132,9 @@
     "semantic_hash": "30ac2d22417c7719ec28c63eb67cf4ee"
   },
   "apex/engine/conductor.py": {
-    "mtime": 1798216021.8580654,
-    "seen": 1798227866.8241866,
-    "ast_hash": "6e66d2589edb2dfe198751de0c487780",
+    "mtime": 1798640087.696332,
+    "seen": 1798641280.6027057,
+    "ast_hash": "15baedcdb3b235072fd82f97d80f31e5",
     "semantic_hash": ""
   },
   "apex/engine/council/__init__.py": {
@@ -546,9 +546,9 @@
     "semantic_hash": "9849b210b1aea2812d5e329b210e305d"
   },
   "apex/engine/learning.py": {
-    "mtime": 1798628693.0041077,
-    "seen": 1798630607.2700486,
-    "ast_hash": "dbb04cd991b176dd873ee24669c9d264",
+    "mtime": 1798640068.6393638,
+    "seen": 1798641280.6032634,
+    "ast_hash": "a9d99dccf99d52ebcffbb9c7d173b052",
     "semantic_hash": ""
   },
   "apex/engine/ledger.py": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "apex/engine_main.py": {
-    "mtime": 1798628693.0202076,
-    "seen": 1798630607.2704566,
-    "ast_hash": "89b58874a37aa8cbff5d618c4889e27e",
+    "mtime": 1798640068.6425242,
+    "seen": 1798641280.6036239,
+    "ast_hash": "f6c4fa4674b70925c7724189fba3cda8",
     "semantic_hash": ""
   },
   "apex/fastlab.py": {
@@ -2922,9 +2922,9 @@
     "semantic_hash": "12a8c69df9cec0e3769c9f40e4c367bd"
   },
   "tests/test_c13_team.py": {
-    "mtime": 1798628735.224231,
-    "seen": 1798630607.3422644,
-    "ast_hash": "eba3e800f7fa31a8387930dae1e4c5ad",
+    "mtime": 1798640088.3143184,
+    "seen": 1798641280.686201,
+    "ast_hash": "daa26bc35db7cf621e1270ad47f45486",
     "semantic_hash": ""
   },
   "tests/test_c14_ideas.py": {
@@ -3486,9 +3486,9 @@
     "semantic_hash": ""
   },
   "tests/test_v2_upgrades_26nov.py": {
-    "mtime": 1798628735.224231,
-    "seen": 1798630607.34375,
-    "ast_hash": "f55cb5fbd02d075fae80acb93330bcb6",
+    "mtime": 1798640088.3778172,
+    "seen": 1798641280.691563,
+    "ast_hash": "9db97fae824f555642fa0dff70f3b022",
     "semantic_hash": ""
   },
   "tests/test_voice.py": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "tests/test_wp6.py": {
-    "mtime": 1798628735.2252476,
-    "seen": 1798630607.3438447,
-    "ast_hash": "3c0b42998fe21b4a72c77f2ba129e6f8",
+    "mtime": 1798640088.4171846,
+    "seen": 1798641280.6918523,
+    "ast_hash": "09e498970d80dd4c8774972557ef1e39",
     "semantic_hash": ""
   },
   "tests/test_wp7.py": {
@@ -8070,9 +8070,9 @@
     "semantic_hash": ""
   },
   "apex/engine/summit_readiness.py": {
-    "mtime": 1798107755.2400014,
-    "seen": 1798112418.580741,
-    "ast_hash": "9e75691ee151114140bb6710b8054536",
+    "mtime": 1798640068.6393638,
+    "seen": 1798641280.6034844,
+    "ast_hash": "8b19b5476c819008072f111643796b0a",
     "semantic_hash": ""
   },
   "apex/engine/truefill.py": {
@@ -10842,9 +10842,9 @@
     "semantic_hash": ""
   },
   "apex/conductor/scorecard.py": {
-    "mtime": 1798508651.1059024,
-    "seen": 1798540698.398694,
-    "ast_hash": "45a5f3f2f85409933ebc1e7428e86abe",
+    "mtime": 1798640850.885121,
+    "seen": 1798641280.6025958,
+    "ast_hash": "352ada57edd61678c38c8e50534db6c1",
     "semantic_hash": ""
   },
   "research/live23dec/exits/evalx.py": {
@@ -14502,9 +14502,9 @@
     "semantic_hash": ""
   },
   "apex/book_names.py": {
-    "mtime": 1798633092.0810573,
-    "seen": 1798633586.1437519,
-    "ast_hash": "b4fa0e414e6e99650bcbb6b834d04e45",
+    "mtime": 1798640937.8373764,
+    "seen": 1798641280.602347,
+    "ast_hash": "716e350e6e9afecbdd3074575996af7e",
     "semantic_hash": ""
   },
   "apex/engine/cmt_pair.py": {
@@ -14514,9 +14514,9 @@
     "semantic_hash": ""
   },
   "apex/static/book-names.js": {
-    "mtime": 1798633092.4734125,
-    "seen": 1798633586.1443105,
-    "ast_hash": "4ac132173a138ddd62a07d36056e9c6e",
+    "mtime": 1798640938.028978,
+    "seen": 1798641280.6039634,
+    "ast_hash": "357e37afc59948f4e962bd3516fc176e",
     "semantic_hash": ""
   },
   "apex/static/folds.js": {
@@ -59274,9 +59274,9 @@
     "semantic_hash": ""
   },
   "apex/conductor/ideas.py": {
-    "mtime": 1798508651.103889,
-    "seen": 1798540698.3986518,
-    "ast_hash": "3c83a975a0f4ebf6fe61243f0c23e3ab",
+    "mtime": 1798640095.7444046,
+    "seen": 1798641280.6025333,
+    "ast_hash": "dda58e29c073fbdc6baf97bd4157fc69",
     "semantic_hash": ""
   },
   "apex/static/evolution.css": {
@@ -60705,6 +60705,90 @@
     "mtime": 1798634666.923669,
     "seen": 1798635100.0209718,
     "ast_hash": "bc82f55b27b9668864f3b9153d3ad7ab",
+    "semantic_hash": ""
+  },
+  "research/fewest30dec/conditions.py": {
+    "mtime": 1798637221.567761,
+    "seen": 1798641280.6261108,
+    "ast_hash": "10fe1b03cf85c6c2543af6099ced68ff",
+    "semantic_hash": ""
+  },
+  "research/fewest30dec/count.py": {
+    "mtime": 1798637221.5059323,
+    "seen": 1798641280.626121,
+    "ast_hash": "2b9a60387ee06adafee63591ede656d9",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/build.py": {
+    "mtime": 1798637803.3040104,
+    "seen": 1798641280.682869,
+    "ast_hash": "f6457595c44e4ee374d21804ab3de828",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/everybook.py": {
+    "mtime": 1798639363.503278,
+    "seen": 1798641280.6828845,
+    "ast_hash": "cf22f24c4cb7f8c0cc57f1f0a058372c",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/lead.py": {
+    "mtime": 1798638629.4191904,
+    "seen": 1798641280.6828954,
+    "ast_hash": "e228411f5e36b8f3ed503bc96c6c635c",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/lead2.py": {
+    "mtime": 1798639290.5175002,
+    "seen": 1798641280.68291,
+    "ast_hash": "f265d736745fabfccd4a911a7de6e9b1",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/older.py": {
+    "mtime": 1798638553.1637557,
+    "seen": 1798641280.68292,
+    "ast_hash": "854b687affb863812244ed37b5cb316e",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/search.py": {
+    "mtime": 1798638283.8567913,
+    "seen": 1798641280.68293,
+    "ast_hash": "11657592d14530cde557e335986013c9",
+    "semantic_hash": ""
+  },
+  "research/windays30dec/silent.py": {
+    "mtime": 1798638600.913802,
+    "seen": 1798641280.6829405,
+    "ast_hash": "e55dafe9e9792b1d723be453304a7e77",
+    "semantic_hash": ""
+  },
+  "tests/test_eve_30dec.py": {
+    "mtime": 1798640850.885121,
+    "seen": 1798641280.6870615,
+    "ast_hash": "7de2fbf66b8e59289aa16a799c4d9f52",
+    "semantic_hash": ""
+  },
+  "tests/test_eve_engine_30dec.py": {
+    "mtime": 1798640118.2041829,
+    "seen": 1798641280.6870842,
+    "ast_hash": "feffe299a87dc177ede63f73b05db40a",
+    "semantic_hash": ""
+  },
+  "docs/244_FEWEST_LOSSES_WHICH_BOOKS_AND_CONDUCTOR_30DEC.md": {
+    "mtime": 1798637357.4322326,
+    "seen": 1798641280.6969364,
+    "ast_hash": "75c6e575bb297204c960ec16956b4048",
+    "semantic_hash": ""
+  },
+  "docs/245_CAN_IT_WIN_ALMOST_EVERY_DAY_30DEC.md": {
+    "mtime": 1798641187.0255039,
+    "seen": 1798641280.6969588,
+    "ast_hash": "46b3c69fac205b8ea1d58addc110172b",
+    "semantic_hash": ""
+  },
+  "docs/VIBE_TRADING_AND_APEXOPTIONS_30DEC_2026.md": {
+    "mtime": 1798639610.3768897,
+    "seen": 1798641280.6981175,
+    "ast_hash": "940802d4fa2ce096963df36c62002086",
     "semantic_hash": ""
   }
 }
