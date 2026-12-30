@@ -1,0 +1,159 @@
+sessions 30 2026-11-17 to 2026-12-30 | halves split at 2026-12-09
+
+-- the live pair and its parts, all sessions from 28 Oct
+apex_edge                                            lost   49/ 106  46.2 %  avg  +3.08  days lost 13/43 worst day  -15.1  Rs lakh made  +2.89  w/o best 3 days  +1.40
+spot_orb45                                           lost   22/  48  45.8 %  avg  +1.85  days lost 18/43 worst day  -21.7  Rs lakh made  +0.84  w/o best 3 days  +0.04
+apex_edge+spot_orb45                                 lost   68/ 145  46.9 %  avg  +2.71  days lost 14/43 worst day  -22.7  Rs lakh made  +3.40  w/o best 3 days  +1.81
+
+-- two books against the old four, same sessions
+2 Dec to 30 Dec pair                                                 lost   35/  70  50.0 %  avg  +1.90  days lost  7/20 worst day  -22.7  Rs lakh made  +0.95  w/o best 3 days  +0.16
+2 Dec to 30 Dec four                                                 lost   90/ 168  53.6 %  avg  -0.04  days lost 12/20 worst day  -72.3  Rs lakh made  -0.73  w/o best 3 days  -2.16
+2 Dec to 30 Dec pair+Leader                                          lost   85/ 149  57.0 %  avg  -0.20  days lost 12/20 worst day  -72.3  Rs lakh made  -1.00  w/o best 3 days  -2.11
+2 Dec to 30 Dec pair+Breakout                                        lost   42/  91  46.2 %  avg  +1.36  days lost  8/20 worst day  -34.7  Rs lakh made  +0.99  w/o best 3 days  -0.21
+     alone ts_c20_9y                                            lost   63/ 106  59.4 %  avg  -1.26  days lost 15/20 worst day  -68.2  Rs lakh made  -2.00  w/o best 3 days  -2.74
+     alone apex_edge                                            lost   27/  50  54.0 %  avg  +1.90  days lost  7/20 worst day  -13.8  Rs lakh made  +0.58  w/o best 3 days  +0.03
+     alone spot_orb45                                           lost    9/  22  40.9 %  avg  +1.49  days lost  8/20 worst day  -12.0  Rs lakh made  +0.28  w/o best 3 days  -0.15
+     alone noise_brk                                            lost   13/  30  43.3 %  avg  -1.61  days lost  6/20 worst day  -32.9  Rs lakh made  -0.38  w/o best 3 days  -1.19
+16 Dec to 30 Dec pair                                                 lost   21/  40  52.5 %  avg  +1.79  days lost  4/10 worst day  -22.7  Rs lakh made  +0.54  w/o best 3 days  -0.25
+16 Dec to 30 Dec four                                                 lost   45/  83  54.2 %  avg  +0.51  days lost  5/10 worst day  -72.3  Rs lakh made  +0.33  w/o best 3 days  -1.10
+16 Dec to 30 Dec pair+Leader                                          lost   43/  73  58.9 %  avg  +0.28  days lost  4/10 worst day  -72.3  Rs lakh made  +0.05  w/o best 3 days  -1.00
+16 Dec to 30 Dec pair+Breakout                                        lost   25/  53  47.2 %  avg  +1.19  days lost  5/10 worst day  -34.7  Rs lakh made  +0.60  w/o best 3 days  -0.61
+     alone ts_c20_9y                                            lost   28/  44  63.6 %  avg  -1.31  days lost  6/10 worst day  -68.2  Rs lakh made  -0.72  w/o best 3 days  -1.28
+     alone apex_edge                                            lost   17/  30  56.7 %  avg  +1.40  days lost  5/10 worst day  -13.8  Rs lakh made  +0.20  w/o best 3 days  -0.21
+     alone spot_orb45                                           lost    5/  12  41.7 %  avg  +2.06  days lost  4/10 worst day  -12.0  Rs lakh made  +0.21  w/o best 3 days  -0.18
+     alone noise_brk                                            lost   10/  20  50.0 %  avg  -2.87  days lost  5/10 worst day  -32.9  Rs lakh made  -0.45  w/o best 3 days  -1.07
+-- the live account itself
+as traded, 9 Nov to 23 Dec                           lost  114/ 189  60.3 %  avg  +0.03  days lost 18/31 worst day  -70.1  Rs lakh made  +0.56  w/o best 3 days  -3.40
+as traded, the pair, from 24 Dec                     lost    6/  15  40.0 %  avg  +5.68  days lost  0/ 4 worst day   +2.2  Rs lakh made  +0.79  w/o best 3 days  +0.02
+old rules (y23), from 24 Dec                         lost   10/  18  55.6 %  avg  -4.57  days lost  3/ 4 worst day  -61.2  Rs lakh made  -0.64  w/o best 3 days  -0.61
+
+books with the whole period: 118 | started later: 8
+-- fewest losses, 20+ trades
+spot_pb45_r002                                       lost    7/  26  26.9 %  avg  -0.26  days lost  3/30 worst day  -56.7  Rs lakh made  -0.39  w/o best 3 days  -1.48
+fx_c20_9y                                            lost   91/ 269  33.8 %  avg  +0.03  days lost 15/30 worst day  -72.7  Rs lakh made  -0.20  w/o best 3 days  -2.23
+spot_orb45_r003                                      lost   10/  28  35.7 %  avg  +3.66  days lost  9/30 worst day  -11.7  Rs lakh made  +0.98  w/o best 3 days  +0.30
+spot_orb45                                           lost   13/  32  40.6 %  avg  +2.34  days lost 12/30 worst day  -12.0  Rs lakh made  +0.70  w/o best 3 days  +0.02
+spot_orb45_r005                                      lost   13/  31  41.9 %  avg  +2.22  days lost 12/30 worst day  -12.0  Rs lakh made  +0.64  w/o best 3 days  -0.04
+orbfade                                              lost   10/  23  43.5 %  avg  +1.21  days lost 10/30 worst day  -15.2  Rs lakh made  +0.28  w/o best 3 days  -0.32
+thr_hw                                               lost   46/ 103  44.7 %  avg  -1.39  days lost  5/30 worst day  -63.3  Rs lakh made  -1.56  w/o best 3 days  -1.46
+m2.0_s0.5_d20                                        lost   10/  22  45.5 %  avg  +1.34  days lost  7/30 worst day  -40.1  Rs lakh made  -0.03  w/o best 3 days  -0.57
+s01_ctl_cash                                         lost  111/ 244  45.5 %  avg  -0.08  days lost 14/30 worst day  -31.0  Rs lakh made  -0.36  w/o best 3 days  -1.08
+c20_9t                                               lost   88/ 189  46.6 %  avg  +0.17  days lost 13/30 worst day  -68.6  Rs lakh made  +0.53  w/o best 3 days  -2.49
+apex_edge                                            lost   38/  79  48.1 %  avg  +3.60  days lost  8/30 worst day  -13.8  Rs lakh made  +2.53  w/o best 3 days  +1.15
+thr_sis                                              lost   51/ 106  48.1 %  avg  -1.69  days lost  6/30 worst day  -55.4  Rs lakh made  -2.27  w/o best 3 days  -1.60
+s01_ctl_sfut                                         lost  118/ 242  48.8 %  avg  -0.46  days lost 16/30 worst day  -38.8  Rs lakh made  -1.19  w/o best 3 days  -1.50
+m2.0_s0.5_bookexit                                   lost   12/  24  50.0 %  avg  +1.16  days lost  9/30 worst day  -10.2  Rs lakh made  +0.27  w/o best 3 days  -0.24
+spot_pb45                                            lost   51/ 102  50.0 %  avg  -2.41  days lost 19/30 worst day  -56.7  Rs lakh made  -2.58  w/o best 3 days  -4.56
+c20_9h                                               lost   94/ 188  50.0 %  avg  -0.02  days lost 12/30 worst day  -86.1  Rs lakh made  +0.03  w/o best 3 days  -1.65
+-- most money
+c20_9x_r004                                          lost   79/ 146  54.1 %  avg  +1.59  days lost 10/30 worst day  -79.3  Rs lakh made  +3.72  w/o best 3 days  -1.49
+pgb_c20_9y                                           lost   90/ 166  54.2 %  avg  +1.54  days lost 12/30 worst day  -71.0  Rs lakh made  +3.62  w/o best 3 days  -1.47
+c20_9y                                               lost   90/ 166  54.2 %  avg  +1.50  days lost 12/30 worst day  -71.0  Rs lakh made  +3.56  w/o best 3 days  -1.52
+lw_c20_9y                                            lost   90/ 166  54.2 %  avg  +1.50  days lost 12/30 worst day  -71.0  Rs lakh made  +3.56  w/o best 3 days  -1.52
+rx_c20_9y                                            lost   91/ 167  54.5 %  avg  +1.46  days lost 12/30 worst day  -71.0  Rs lakh made  +3.55  w/o best 3 days  -1.54
+tp_c20_9y                                            lost   91/ 168  54.2 %  avg  +1.37  days lost 13/30 worst day  -71.0  Rs lakh made  +3.45  w/o best 3 days  -1.81
+fr_c20_9y                                            lost   95/ 166  57.2 %  avg  +1.35  days lost 13/30 worst day  -73.3  Rs lakh made  +3.43  w/o best 3 days  -1.67
+pm_c20_9y                                            lost   74/ 139  53.2 %  avg  +1.89  days lost 12/30 worst day  -63.8  Rs lakh made  +3.27  w/o best 3 days  -0.79
+c20_9x_r002                                          lost   64/ 117  54.7 %  avg  +1.64  days lost  3/30 worst day  -79.3  Rs lakh made  +3.26  w/o best 3 days  -1.80
+c20_9x                                               lost   98/ 179  54.7 %  avg  +0.98  days lost 12/30 worst day  -79.3  Rs lakh made  +3.15  w/o best 3 days  -1.94
+c20_9s                                               lost   93/ 169  55.0 %  avg  +0.91  days lost 13/30 worst day  -79.3  Rs lakh made  +2.86  w/o best 3 days  -2.25
+c20_9v                                               lost   99/ 182  54.4 %  avg  +0.76  days lost 12/30 worst day  -79.3  Rs lakh made  +2.76  w/o best 3 days  -2.29
+books over 50 % won: 13 of 104 | with a profit: 37
+-- live since 2 Dec or later
+spot_dc12_t12_first_r002 (from 2026-11-09)           lost    9/  16  56.2 %  avg  -0.39  days lost  2/ 4 worst day   -9.2  Rs lakh made  -0.11  w/o best 3 days  +0.00
+ch_break (from 2026-11-18)                           lost   49/ 105  46.7 %  avg  +0.17  days lost 12/29 worst day  -52.0  Rs lakh made  +0.49  w/o best 3 days  -1.52
+adv_expand (from 2026-11-23)                         lost  208/ 371  56.1 %  avg  -0.20  days lost 18/26 worst day  -76.4  Rs lakh made  -2.57  w/o best 3 days  -5.02
+noise_brk (from 2026-12-02)                          lost   13/  30  43.3 %  avg  -1.61  days lost  6/20 worst day  -32.9  Rs lakh made  -0.38  w/o best 3 days  -1.19
+itm_vw (from 2026-12-07)                             lost   13/  27  48.1 %  avg  -1.53  days lost  3/17 worst day  -42.1  Rs lakh made  -0.27  w/o best 3 days  -0.42
+ec_noise_brk (from 2026-12-14)                       lost   13/  22  59.1 %  avg  -3.53  days lost  6/12 worst day  -28.0  Rs lakh made  -0.75  w/o best 3 days  -1.02
+summit_turn (from 2026-12-21)                        lost   20/  33  60.6 %  avg  +0.55  days lost  4/ 7 worst day  -24.3  Rs lakh made  +0.06  w/o best 3 days  -0.72
+
+-- accounts, whole period
+conductor_pl (from 12-28)                            lost    4/  11  36.4 %  avg  +6.07  days lost  0/ 3 worst day   +2.2  Rs lakh made  +0.63  w/o best 3 days  +0.00
+conductor_pf (from 12-24)                            lost    6/  15  40.0 %  avg  -0.37  days lost  3/ 4 worst day  -18.4  Rs lakh made  -0.06  w/o best 3 days  -0.18
+conductor_pp (from 12-24)                            lost    6/  15  40.0 %  avg  +6.90  days lost  0/ 4 worst day  +10.6  Rs lakh made  +0.99  w/o best 3 days  +0.11
+conductor_p4 (from 12-24)                            lost    9/  21  42.9 %  avg  +1.24  days lost  2/ 4 worst day  -18.5  Rs lakh made  +0.13  w/o best 3 days  -0.19
+conductor_av (from 12-07)                            lost   38/  80  47.5 %  avg  +2.07  days lost  8/17 worst day  -33.7  Rs lakh made  +2.36  w/o best 3 days  -1.12
+conductor_cxe (from 12-16)                           lost   34/  67  50.7 %  avg  +0.56  days lost  6/10 worst day  -25.0  Rs lakh made  -0.11  w/o best 3 days  -0.97
+conductor_c9s (from 12-14)                           lost   45/  87  51.7 %  avg  -0.41  days lost  8/12 worst day  -39.3  Rs lakh made  -0.87  w/o best 3 days  -1.72
+conductor_cy (from 12-14)                            lost   45/  86  52.3 %  avg  +0.13  days lost  7/12 worst day  -35.7  Rs lakh made  -0.56  w/o best 3 days  -1.48
+conductor_s17 (from 12-18)                           lost   21/  39  53.8 %  avg  -3.86  days lost  5/ 8 worst day  -72.1  Rs lakh made  -1.27  w/o best 3 days  -1.47
+conductor_v1 (from 11-17)                            lost  101/ 186  54.3 %  avg  +0.79  days lost 14/30 worst day  -79.3  Rs lakh made  +2.35  w/o best 3 days  -2.05
+conductor_four (from 12-16)                          lost   36/  66  54.5 %  avg  +0.41  days lost  6/10 worst day  -25.0  Rs lakh made  -0.21  w/o best 3 days  -1.03
+conductor_rt (from 11-16)                            lost  152/ 277  54.9 %  avg  +0.30  days lost 18/30 worst day  -69.0  Rs lakh made  +0.49  w/o best 3 days  -2.79
+conductor_p1 (from 12-14)                            lost  134/ 244  54.9 %  avg  -0.57  days lost  9/12 worst day  -65.8  Rs lakh made  -1.90  w/o best 3 days  -2.42
+conductor_y23 (from 12-24)                           lost   10/  18  55.6 %  avg  -4.57  days lost  3/ 4 worst day  -61.2  Rs lakh made  -0.64  w/o best 3 days  -0.61
+conductor_f5 (from 11-17)                            lost  321/ 577  55.6 %  avg  -0.05  days lost 18/30 worst day  -80.8  Rs lakh made  +0.37  w/o best 3 days  -4.11
+conductor_f4 (from 11-17)                            lost  285/ 511  55.8 %  avg  -0.04  days lost 19/30 worst day  -70.0  Rs lakh made  -0.49  w/o best 3 days  -4.00
+conductor_fl (from 12-14)                            lost   51/  91  56.0 %  avg  -0.56  days lost  8/12 worst day  -30.7  Rs lakh made  -1.25  w/o best 3 days  -1.65
+conductor_wp60 (from 11-16)                          lost  137/ 244  56.1 %  avg  +0.44  days lost 18/30 worst day  -64.3  Rs lakh made  -0.44  w/o best 3 days  -2.21
+conductor_f6 (from 11-17)                            lost  174/ 309  56.3 %  avg  +0.28  days lost 18/30 worst day  -68.2  Rs lakh made  +0.93  w/o best 3 days  -3.18
+conductor_d1 (from 11-16)                            lost  210/ 371  56.6 %  avg  -0.43  days lost 22/30 worst day  -70.0  Rs lakh made  -1.70  w/o best 3 days  -5.44
+conductor_rg (from 11-23)                            lost   92/ 162  56.8 %  avg  +0.18  days lost 17/26 worst day  -30.7  Rs lakh made  -0.91  w/o best 3 days  -2.31
+conductor_ts (from 11-17)                            lost  164/ 288  56.9 %  avg  +0.83  days lost 17/30 worst day  -70.0  Rs lakh made  +2.48  w/o best 3 days  -2.24
+conductor_f7 (from 11-17)                            lost  167/ 292  57.2 %  avg  +0.41  days lost 19/30 worst day  -74.8  Rs lakh made  +3.31  w/o best 3 days  -3.42
+conductor_candidate (from 11-17)                     lost  131/ 229  57.2 %  avg  +0.53  days lost 19/30 worst day  -72.6  Rs lakh made  +3.37  w/o best 3 days  -3.16
+conductor_alpha (from 12-16)                         lost   31/  54  57.4 %  avg  -2.31  days lost  7/10 worst day  -75.5  Rs lakh made  -1.12  w/o best 3 days  -1.92
+conductor_g4 (from 11-17)                            lost  108/ 188  57.4 %  avg  +0.83  days lost 13/30 worst day  -70.0  Rs lakh made  +1.71  w/o best 3 days  -2.18
+conductor_g3 (from 11-17)                            lost  126/ 219  57.5 %  avg  +0.04  days lost 17/30 worst day  -62.4  Rs lakh made  -0.71  w/o best 3 days  -3.10
+conductor_f3 (from 11-17)                            lost  222/ 385  57.7 %  avg  +0.31  days lost 20/30 worst day  -70.0  Rs lakh made  +1.68  w/o best 3 days  -3.25
+conductor_f8 (from 11-17)                            lost  165/ 286  57.7 %  avg  +0.29  days lost 19/30 worst day  -70.0  Rs lakh made  +1.15  w/o best 3 days  -3.44
+conductor_xs (from 11-16)                            lost  158/ 273  57.9 %  avg  +0.27  days lost 18/30 worst day  -70.0  Rs lakh made  +0.81  w/o best 3 days  -3.10
+conductor_m (from 11-17)                             lost  158/ 273  57.9 %  avg  +0.27  days lost 18/30 worst day  -70.0  Rs lakh made  +0.81  w/o best 3 days  -3.10
+conductor_f2 (from 11-17)                            lost  158/ 273  57.9 %  avg  +0.27  days lost 18/30 worst day  -70.0  Rs lakh made  +0.81  w/o best 3 days  -3.10
+conductor_alt (from 11-17)                           lost  158/ 273  57.9 %  avg  +0.35  days lost 18/30 worst day  -70.0  Rs lakh made  +1.04  w/o best 3 days  -2.87
+trial_summit (from 12-21)                            lost   18/  31  58.1 %  avg  -4.40  days lost  5/ 7 worst day  -62.1  Rs lakh made  -1.20  w/o best 3 days  -1.35
+trial_plan_pressure (from 12-21)                     lost   18/  31  58.1 %  avg  -4.34  days lost  5/ 7 worst day  -61.2  Rs lakh made  -1.19  w/o best 3 days  -1.34
+trial_entry (from 12-21)                             lost   18/  31  58.1 %  avg  -4.40  days lost  5/ 7 worst day  -62.1  Rs lakh made  -1.20  w/o best 3 days  -1.35
+conductor_fd (from 11-16)                            lost  171/ 294  58.2 %  avg  +0.35  days lost 18/30 worst day  -70.0  Rs lakh made  +1.15  w/o best 3 days  -2.89
+conductor (from 11-09)                               lost  106/ 181  58.6 %  avg  +0.32  days lost 16/30 worst day  -70.1  Rs lakh made  +1.15  w/o best 3 days  -2.66
+conductor_sl (from 11-16)                            lost  112/ 188  59.6 %  avg  +0.03  days lost 19/30 worst day  -55.8  Rs lakh made  -0.10  w/o best 3 days  -2.99
+conductor_f1 (from 11-17)                            lost  212/ 355  59.7 %  avg  +0.01  days lost 20/30 worst day  -70.0  Rs lakh made  +1.18  w/o best 3 days  -4.24
+conductor_g1 (from 11-17)                            lost  133/ 220  60.5 %  avg  +0.37  days lost 17/30 worst day  -70.0  Rs lakh made  +0.88  w/o best 3 days  -2.88
+conductor_g2 (from 11-17)                            lost  125/ 206  60.7 %  avg  -0.61  days lost 18/30 worst day  -81.6  Rs lakh made  +0.19  w/o best 3 days  -3.59
+conductor_nd (from 11-23)                            lost  181/ 292  62.0 %  avg  -0.34  days lost 10/26 worst day  -65.0  Rs lakh made  -0.24  w/o best 3 days  -2.21
+conductor_fo (from 11-16)                            lost   11/  16  68.8 %  avg  -5.29  days lost  7/30 worst day  -23.0  Rs lakh made  -0.83  w/o best 3 days  -0.66
+
+distinct books 42 groups tried 18411
+LIVE PAIR all                                        lost   50/ 107  46.7 %  avg  +3.16  days lost  9/30 worst day  -22.7  Rs lakh made  +3.04  w/o best 3 days  +1.45
+LIVE PAIR A                                          lost   22/  52  42.3 %  avg  +4.44  days lost  3/15 worst day  -11.2  Rs lakh made  +2.23  w/o best 3 days  +0.76
+LIVE PAIR B                                          lost   28/  55  50.9 %  avg  +1.95  days lost  6/15 worst day  -22.7  Rs lakh made  +0.81  w/o best 3 days  +0.02
+-- groups, fewest losses, 40+ trades
+spot_pb45_r002+spot_orb45_r003                       lost   17/  54  31.5 %  avg  +1.77  days lost 11/30 worst day  -60.7  Rs lakh made  +0.54  w/o best 3 days  -0.69
+spot_orb45+spot_pb45_r002                            lost   19/  57  33.3 %  avg  +1.57  days lost 12/30 worst day  -60.7  Rs lakh made  +0.49  w/o best 3 days  -0.79
+spot_orb45+spot_pb45_r002+spot_orb45_r003            lost   19/  57  33.3 %  avg  +1.57  days lost 12/30 worst day  -60.7  Rs lakh made  +0.49  w/o best 3 days  -0.79
+spot_pb45_r002+spot_orb45_r003+orbfade               lost   26/  76  34.2 %  avg  +1.77  days lost 15/30 worst day  -60.7  Rs lakh made  +0.96  w/o best 3 days  -0.45
+spot_pb45_r002+orbfade                               lost   17/  49  34.7 %  avg  +0.43  days lost 13/30 worst day  -56.7  Rs lakh made  -0.11  w/o best 3 days  -1.29
+spot_orb45+spot_pb45_r002+orbfade                    lost   28/  79  35.4 %  avg  +1.62  days lost 15/30 worst day  -60.7  Rs lakh made  +0.92  w/o best 3 days  -0.49
+spot_orb45+spot_pb45_r002+spot_orb45_r003+orbfade    lost   28/  79  35.4 %  avg  +1.62  days lost 15/30 worst day  -60.7  Rs lakh made  +0.92  w/o best 3 days  -0.49
+spot_pb45_r002+spot_orb45_r003+orbfade+m1.5_s0.5     lost   34/  91  37.4 %  avg  +2.11  days lost 13/30 worst day  -54.7  Rs lakh made  +1.58  w/o best 3 days  -0.16
+spot_pb45_r002+orbfade+m1.5_s0.5                     lost   26/  69  37.7 %  avg  +1.69  days lost 14/30 worst day  -56.7  Rs lakh made  +0.96  w/o best 3 days  -0.77
+spot_orb45_r003+orbfade                              lost   19/  50  38.0 %  avg  +2.83  days lost 13/30 worst day  -15.2  Rs lakh made  +1.40  w/o best 3 days  +0.28
+-- groups making at least the pair's money: 1422
+apex_edge+spot_pb45_r002+orbfade+m1.5_s0.5           lost   57/ 131  43.5 %  avg  +2.73  days lost 12/30 worst day  -49.8  Rs lakh made  +3.09  w/o best 3 days  +0.70
+apex_edge+spot_pb45_r002+spot_orb45_r003+m1.5_s0.5   lost   63/ 143  44.1 %  avg  +2.66  days lost 13/30 worst day  -46.2  Rs lakh made  +3.05  w/o best 3 days  +0.70
+apex_edge+spot_orb45+spot_pb45_r002+m1.5_s0.5        lost   65/ 146  44.5 %  avg  +2.56  days lost 13/30 worst day  -46.2  Rs lakh made  +3.08  w/o best 3 days  +0.63
+apex_edge+spot_orb45_r003+orbfade                    lost   50/ 112  44.6 %  avg  +3.47  days lost  9/30 worst day  -20.2  Rs lakh made  +3.72  w/o best 3 days  +1.91
+spot_orb45+spot_pb45_r002+thr_hw+pm_c20_9y           lost  113/ 253  44.7 %  avg  +1.75  days lost 15/30 worst day  -58.6  Rs lakh made  +4.12  w/o best 3 days  -0.58
+apex_edge+spot_pb45_r002+s01_ctl_cash+sq_expand      lost  147/ 329  44.7 %  avg  +1.37  days lost 17/30 worst day  -47.7  Rs lakh made  +3.93  w/o best 3 days  +0.35
+spot_pb45_r002+spot_orb45_r003+thr_hw+pm_c20_9y      lost  112/ 250  44.8 %  avg  +1.68  days lost 15/30 worst day  -57.3  Rs lakh made  +3.93  w/o best 3 days  -0.77
+spot_pb45_r002+spot_orb45_r003+s01_ctl_cash+pm_c20_9y lost  158/ 350  45.1 %  avg  +1.29  days lost 16/30 worst day  -51.2  Rs lakh made  +5.05  w/o best 3 days  -0.65
+-- groups, most money
+apex_edge+s01_ctl_cash+sq_expand+ts_c20_9y           lost  205/ 407  50.4 %  avg  +1.26  days lost 17/30 worst day  -62.7  Rs lakh made +12.13  w/o best 3 days  -0.80
+apex_edge+s01_ctl_cash+c20_9x_r004+sq_expand         lost  194/ 392  49.5 %  avg  +1.19  days lost 17/30 worst day  -75.6  Rs lakh made +11.45  w/o best 3 days  -0.75
+apex_edge+m1.5_s0.5+sq_expand+ts_c20_9y              lost  149/ 274  54.4 %  avg  +1.71  days lost 17/30 worst day  -70.1  Rs lakh made +10.97  w/o best 3 days  -1.11
+s01_ctl_cash+sq_expand+edge_breakout+ts_c20_9y       lost  235/ 451  52.1 %  avg  +0.81  days lost 18/30 worst day  -58.8  Rs lakh made +10.75  w/o best 3 days  -2.76
+apex_edge+s01_ctl_sfut+sq_expand+ts_c20_9y           lost  216/ 412  52.4 %  avg  +0.89  days lost 17/30 worst day  -75.1  Rs lakh made +10.71  w/o best 3 days  -1.96
+apex_edge+s01_ctl_sfut+c20_9x_r004+sq_expand         lost  204/ 397  51.4 %  avg  +0.90  days lost 19/30 worst day  -77.3  Rs lakh made +10.71  w/o best 3 days  -1.68
+
+== picked on the first half only, then judged on the second
+fewest losses top 20: first half loss rate 40.2 -> second 41.8 | avg trade 1.64 -> 1.52 | groups with a profit after: 20 of 20
+   the winner: spot_orb45+spot_pb45_r002                            lost    8/  27  29.6 %  avg  +2.11  days lost  5/15 worst day  -50.2  Rs lakh made  +0.61  w/o best 3 days  -0.27
+most money top 20: first half loss rate 47.9 -> second 55.3 | avg trade 1.19 -> -0.26 | groups with a profit after: 0 of 20
+   the winner: p02_clock+n06_ctl_breadth+sq_expand+ts_c20_9y        lost  604/1126  53.6 %  avg  -0.66  days lost 13/15 worst day  -98.5  Rs lakh made  -4.52  w/o best 3 days  -6.32
+groups that beat the pair on losses AND money in BOTH halves:
+apex_edge+spot_orb45_r003                            lost   47/ 103  45.6 %  avg  +3.55  days lost  9/30 worst day  -13.8  Rs lakh made  +3.32  w/o best 3 days  +1.73
+apex_edge+spot_pb45_r002+spot_orb45_r003+sq_expand   lost   75/ 165  45.5 %  avg  +3.07  days lost 12/30 worst day  -35.5  Rs lakh made  +4.05  w/o best 3 days  +1.48
+apex_edge+spot_orb45+spot_pb45_r002+sq_expand        lost   77/ 168  45.8 %  avg  +2.98  days lost 11/30 worst day  -35.5  Rs lakh made  +4.04  w/o best 3 days  +1.46
+pair, 90 % range by days: loss rate [40.8 52.5] avg trade [1.69 4.7 ]
+all groups, second half: middle loss rate 52.8 | pair beaten on losses by 4358 of 18411 and on both by 697
